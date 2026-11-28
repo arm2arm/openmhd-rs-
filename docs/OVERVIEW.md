@@ -79,7 +79,7 @@ With the fluid initially at rest, the double-harmonic field reached 0.522% error
 
 ![Magnetic-field timestep error for the translating and stationary helices on 216 deforming cells](galaxy/results/m2c_temporal/9d1c92a4f8/temporal-6.png)
 
-Halving the timestep reduced the final magnetic-field error about fourfold on both 64 and 216 cells. The older finite-endpoint update had final orders between 1.00 and 1.19 even though its first predictor was second order. Every curve uses the same spatial equations and a separately integrated RK4 trajectory. [Equations, 4³ comparison and original REANA outputs](galaxy/M2C_TEMPORAL_REFERENCE.md#measured-temporal-convergence).
+Halving the timestep reduced the final magnetic-field error about fourfold on both 64 and 216 cells. The older finite-endpoint update had final orders between 1.00 and 1.19 even though its first predictor was second order. Every curve uses the same spatial equations and a separately integrated RK4 trajectory. [Equations, 4³ comparison and original REANA outputs](galaxy/M2C_TEMPORAL_REFERENCE.md#measured-temporal-convergence) · [Illustrated report, page 30](OVERVIEW.pdf#page=30).
 
 ### A collisionless merger with 100 particles per galaxy
 
