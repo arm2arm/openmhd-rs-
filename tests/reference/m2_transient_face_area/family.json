@@ -1,0 +1,19 @@
+{
+  "cases": 108,
+  "direct_controls": 5,
+  "effective_depth_powers": [
+    2.4999842495455553,
+    2.4999998109152664
+  ],
+  "global_physical_bounds": [
+    2.8394350028992014e-25,
+    5.650973465457675e-10
+  ],
+  "max_relative_interval_width": 1.9102232695193582e-06,
+  "max_relative_root_contribution": 8.938193107869302e-92,
+  "passed": true,
+  "permutation_groups": 18,
+  "schema": "s20-area-family-review-v1",
+  "source": "b0fcb2d1da3ace9b9283d3889db3dccab2cdc925",
+  "unique_derived_workflows": 114
+}
