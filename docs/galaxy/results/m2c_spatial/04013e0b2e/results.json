@@ -1,5 +1,121 @@
 {
   "cases": {
+    "p04013e-n16-s32": {
+      "metrics": {
+        "absolute_transfer": [
+          9.709342468981209e-05,
+          6.551894424311403e-05,
+          1.6710589152792698e-05
+        ],
+        "analytic_agreement": {
+          "final": {
+            "absolute_rms": 0.0005400334082005446,
+            "alignment_cosine": 0.9999712258175599,
+            "relative_rms": 0.011035186918119479
+          },
+          "initial": {
+            "absolute_rms": 0.00029296499425093825,
+            "alignment_cosine": 0.9999908704942082,
+            "relative_rms": 0.005977523566138213
+          }
+        },
+        "checks_pass": true,
+        "divergence_rms": [
+          0.009423568449072224,
+          0.01759198582210069,
+          0.017892262682109403
+        ],
+        "final_EB": 0.0011782503157564148,
+        "final_analytic_field_rms": 0.0005400334082005446,
+        "finite_target_rms": 1.9574568666379583e-05,
+        "gas_budget": 0.0,
+        "gcl": 2.5164931818442822e-17,
+        "geometry_error": 0.0,
+        "initial_EB": 0.0011910024462309398,
+        "initial_analytic_field_rms": 0.00029296499425093825,
+        "max_iterations": 32,
+        "mean_error": 7.420008617947671e-18,
+        "min_density": 0.9999836338219891,
+        "min_pressure": 1.0000147315634729,
+        "n": 16,
+        "normal_residual": 9.78457270638246e-12,
+        "partition_residual": 9.956706049670703e-18,
+        "relative_l1": {
+          "final": 0.010337919712674625,
+          "initial": 0.005629536682834353
+        },
+        "signed_transfer": [
+          -2.8718244244057053e-06,
+          -1.8900492097016648e-05,
+          9.020186046897287e-06
+        ],
+        "steps": 32,
+        "uniform_drift": 0.0
+      },
+      "native": "8082ec01-9b5c-497b-b91d-08c67ba6c51f",
+      "overlap_max_abs": null,
+      "peak_rss_kib": 213132,
+      "review": "1bc6905c-620c-426a-8ce8-b9fba8aede83",
+      "seconds": 43.81973920715973
+    },
+    "p04013e-n16-s64": {
+      "metrics": {
+        "absolute_transfer": [
+          9.70759139498517e-05,
+          6.550925688610146e-05,
+          1.6709419281145527e-05
+        ],
+        "analytic_agreement": {
+          "final": {
+            "absolute_rms": 0.0005400739314669451,
+            "alignment_cosine": 0.9999712151123346,
+            "relative_rms": 0.011036014981369772
+          },
+          "initial": {
+            "absolute_rms": 0.00029296499425093825,
+            "alignment_cosine": 0.9999908704942082,
+            "relative_rms": 0.005977523566138213
+          }
+        },
+        "checks_pass": true,
+        "divergence_rms": [
+          0.009423479703990588,
+          0.01759188269677228,
+          0.017892507499276324
+        ],
+        "final_EB": 0.0011782507547503196,
+        "final_analytic_field_rms": 0.0005400739314669451,
+        "finite_target_rms": 9.806960380313553e-06,
+        "gas_budget": 0.0,
+        "gcl": 6.775173951119221e-18,
+        "geometry_error": 0.0,
+        "initial_EB": 0.0011910024462309398,
+        "initial_analytic_field_rms": 0.00029296499425093825,
+        "max_iterations": 32,
+        "mean_error": 5.793705359219414e-18,
+        "min_density": 0.9999836403830513,
+        "min_pressure": 1.0000147886746131,
+        "n": 16,
+        "normal_residual": 9.8906625902076e-12,
+        "partition_residual": 1.7779832231554828e-16,
+        "relative_l1": {
+          "final": 0.010338665942904753,
+          "initial": 0.005629536682834353
+        },
+        "signed_transfer": [
+          -2.9129512956845148e-06,
+          -1.884958006937477e-05,
+          9.01083988443883e-06
+        ],
+        "steps": 64,
+        "uniform_drift": 0.0
+      },
+      "native": "ed954cd8-6b5c-4299-a6da-b0a72072a112",
+      "overlap_max_abs": null,
+      "peak_rss_kib": 216720,
+      "review": "4d347d44-aede-4870-8370-41fc4b7a2de1",
+      "seconds": 84.1476605180651
+    },
     "p04013e-n3-s16": {
       "metrics": {
         "absolute_transfer": [
@@ -316,6 +432,11 @@
       "bytes": 27012,
       "files": 11,
       "sha256": "520864483d44b940fe9a2de7b2b6fa561b0f3d9a3bb1ebdc52665a10fee04478"
+    },
+    "level-16": {
+      "bytes": 3199618,
+      "files": 31,
+      "sha256": "fd08f4d7d4d91c497ad939ce8a818f30f2dec33eda7b0544b727c18efb003be3"
     },
     "level-8": {
       "bytes": 313328,
