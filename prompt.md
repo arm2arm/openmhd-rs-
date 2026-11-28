@@ -1201,3 +1201,21 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > > Should the redacted prompt history also be published to the public GitHub repository? Your earlier sync requests covered project work, and this file includes the conversation itself.
 >
 > Publish the redacted tracker
+
+**23:34:29 · Orca**
+
+> check if old issues are resolved  already: https://github.com/arm2arm/openmhd-rs-/issues
+
+**23:39:54 · Orca**
+
+> close finished issues
+
+**23:49:16 · Orca**
+
+> could you implement this independent of other parallel implementations: https://github.com/arm2arm/openmhd-rs-/issues/17
+
+**23:52:02 · Orca**
+
+> > Issue #17 asks for your explicit licensing decision. Should new original Rust contributions continue under the repository’s existing MIT license, with contributors retaining their copyright?
+>
+> Yes, continue with MIT

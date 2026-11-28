@@ -243,4 +243,5 @@ labelled AI reviews; human peer review and author confirmation are not claimed.
 [Roadmap](docs/ROADMAP.md) · [Validation requirements](docs/VALIDATION.md) ·
 [Architecture](docs/ARCHITECTURE.md) · [Current handoff](docs/CODEX_HANDOFF.md) ·
 [Earlier results and reproduction commands](HISTORY.md) ·
-[Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
+[Contributing and scientific review](CONTRIBUTING.md) · [Cite the software](CITATION.cff) ·
+[MIT license](LICENSE) · [Third-party notices](THIRD_PARTY.md)
