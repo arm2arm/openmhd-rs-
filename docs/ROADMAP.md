@@ -103,6 +103,7 @@ with its results. [Scoped acceptance](../tests/reference/m2b_static_operators/ac
 - [x] Recover the static field with zero and nonzero periodic imposed mean.
 - [x] Resume smooth periodic 3D MHD from an accepted step. Four fresh-process restarts reproduced every cell and stage byte for byte across one- and two-thread layouts. [Checkpoint format and measurements](galaxy/M2C_SMOOTH_RESTART.md#measured-results).
 - [ ] Validate the evolving advective gauge and preservation of the mean field on moving cells.
+- [x] Establish the analytic travelling and standing oblique Alfvén wave references for C02. Ten independent controls passed, and both wave exports resolve centroid and cell-average fields at four times. The coupled solver campaign follows F01, F02 and C01. [Reference equations and measured values](../benchmarks/m2/alfven/README.md#measured-analytic-references).
 - [x] Validate shared swept volumes against rebuilt cell volumes, including a face birth, and certify the independent 108-case transient-face geometry reference. [Swept-volume measurements and vertex controls](galaxy/M2_BACKEND_COMPARISON.md#geometric-conservation-through-a-flip).
 - [ ] Validate coupled moving-face MHD fluxes and magnetic evolution through topology changes.
 
