@@ -81,9 +81,12 @@ if __name__ == "__main__":
     kind.add_argument("--kinetic-circuit", action="store_true")
     kind.add_argument("--kinetic-planes", action="store_true")
     kind.add_argument("--kinetic-vertex", action="store_true")
+    kind.add_argument("--kinetic-exchange", action="store_true")
     kind.add_argument("--kinetic-contact", action="store_true")
     args = parser.parse_args()
-    if args.kinetic_vertex:
+    if args.kinetic_exchange:
+        main("moving-mesh", "kinetic-exchange3", "kinetic_exchange3", "three_d::kinetic::", "kinetic")
+    elif args.kinetic_vertex:
         main("moving-mesh", "kinetic-vertex3", "kinetic_vertex3", "three_d::kinetic::", "kinetic")
     elif args.kinetic_contact:
         main("moving-mesh", "kinetic-contact3", "kinetic_contact3", "three_d::kinetic::", "kinetic")

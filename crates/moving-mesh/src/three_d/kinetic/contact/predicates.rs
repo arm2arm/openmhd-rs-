@@ -1,4 +1,5 @@
 //! Exact CL2 and CL4 polynomials in normalized time on one owner path.
+pub mod clock;
 mod triangle;
 use super::{KineticCellPath3, MovingPlane, OwnerConstraint3};
 use crate::three_d::{
@@ -68,6 +69,7 @@ impl KineticPredicate3 {
 }
 
 pub struct KineticHalfspaces3 {
+    duration: f64,
     rows: BTreeMap<OwnerConstraint3, Vec<Polynomial>>,
 }
 
@@ -119,7 +121,10 @@ impl KineticCellPath3 {
             };
             rows.insert(key, row);
         }
-        Ok(KineticHalfspaces3 { rows })
+        Ok(KineticHalfspaces3 {
+            duration: self.duration,
+            rows,
+        })
     }
 }
 

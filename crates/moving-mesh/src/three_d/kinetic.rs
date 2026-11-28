@@ -2,6 +2,7 @@
 //! A circuit is one predicate. Determining which circuits support actual Voronoi faces
 //! requires the remaining halfspace inequalities and a complete image inventory.
 use super::{Generator3, GeometryError3, Vec3, exact::D};
+pub use contact::predicates::clock;
 pub mod contact;
 pub mod inventory;
 mod polynomial;

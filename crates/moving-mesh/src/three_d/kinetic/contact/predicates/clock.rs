@@ -1,0 +1,367 @@
+//! Physical timestep placement for a certified transient triangle (CL6).
+#[cfg(test)]
+mod tests;
+use super::{KineticPredicate3, TransientTriangle3};
+use crate::three_d::{
+    GeometryError3,
+    exact::D,
+    kinetic::{
+        CircuitRoots3, DyadicRoot3, Result,
+        polynomial::{Polynomial, sign_at_root},
+    },
+};
+use std::cmp::Ordering;
+
+/// The tick represents the exact product H * tick / 2^fraction_bits.
+/// The two binary64 arguments have separate single-rounding contracts.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct StageTime3 {
+    pub tick: u32,
+    pub fraction_bits: u8,
+    pub elapsed_arg: f64,
+    pub time_arg: f64,
+}
+
+/// The predictor advances by step_arg. Each endpoint contributes half this
+/// duration to the corrector's trapezoidal physical exchange.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct HeunInterval3 {
+    pub begin: StageTime3,
+    pub end: StageTime3,
+    pub step_arg: f64,
+    pub endpoint_weight: f64,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct DyadicClock3 {
+    start: f64,
+    duration: f64,
+    bits: u8,
+}
+
+impl DyadicClock3 {
+    /// Use the finest clock whose exact quantum is at least
+    /// max(H/2^20, 128 ε max(|t0|, H, T_unit)). Levels 8, 9 and 10 are required.
+    pub fn new(start: f64, duration: f64, time_unit: f64) -> Result<Self> {
+        if !start.is_finite()
+            || !duration.is_finite()
+            || duration <= 0.
+            || !time_unit.is_finite()
+            || time_unit <= 0.
+            || !(start + duration).is_finite()
+        {
+            return Err(GeometryError3::InvalidTopology(
+                "invalid physical event clock",
+            ));
+        }
+        let h = D::from_f64(duration);
+        let min_clock =
+            D::from_f64(start.abs().max(duration).max(time_unit)).mul(&D::dyadic(1, 45))?;
+        for bits in (10..=20).rev() {
+            if h.mul(&D::dyadic(1, bits))?.cmp(&min_clock)? != Ordering::Less {
+                let clock = Self {
+                    start,
+                    duration,
+                    bits,
+                };
+                clock.interval(0, 1)?;
+                return Ok(clock);
+            }
+        }
+        Err(GeometryError3::Unrepresentable(
+            "initial physical event levels 8/9/10",
+        ))
+    }
+
+    pub fn fraction_bits(&self) -> u8 {
+        self.bits
+    }
+
+    pub fn ticks(&self) -> u32 {
+        1 << self.bits
+    }
+
+    pub fn stage(&self, tick: u32) -> Result<StageTime3> {
+        if tick > self.ticks() {
+            return Err(GeometryError3::InvalidTopology(
+                "physical event tick outside macrostep",
+            ));
+        }
+        let fraction = f64::from(tick) / f64::from(self.ticks());
+        // The fused operation here is for the absolute clock only: RN(t0+H*s).
+        // The cloud separately multiplies its speed by elapsed_arg before adding.
+        Ok(StageTime3 {
+            tick,
+            fraction_bits: self.bits,
+            elapsed_arg: self.duration * fraction,
+            time_arg: self.duration.mul_add(fraction, self.start),
+        })
+    }
+
+    pub fn interval(&self, begin: u32, end: u32) -> Result<HeunInterval3> {
+        if begin >= end {
+            return Err(GeometryError3::InvalidTopology(
+                "nonpositive event interval",
+            ));
+        }
+        let step = self.stage(end - begin)?.elapsed_arg;
+        let begin = self.stage(begin)?;
+        let end = self.stage(end)?;
+        let weight = 0.5 * step;
+        if begin.time_arg >= end.time_arg || weight <= 0. || !weight.is_finite() {
+            return Err(GeometryError3::Unrepresentable(
+                "positive Heun time or weight",
+            ));
+        }
+        Ok(HeunInterval3 {
+            begin,
+            end,
+            step_arg: step,
+            endpoint_weight: weight,
+        })
+    }
+
+    /// Uniform nodes and compulsory interior stages on one common grid.
+    pub fn branch(&self, level: u8, witnesses: &[u32]) -> Result<Vec<u32>> {
+        if !(8..=self.bits).contains(&level)
+            || witnesses.iter().any(|&k| k == 0 || k >= self.ticks())
+        {
+            return Err(GeometryError3::InvalidTopology(
+                "invalid physical branch level or witness",
+            ));
+        }
+        let shift = self.bits - level;
+        let mut knots: Vec<_> = (0..=1u32 << level).map(|k| k << shift).collect();
+        knots.extend_from_slice(witnesses);
+        knots.sort_unstable();
+        knots.dedup();
+        Ok(knots)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MissedStage3 {
+    /// The rounded absolute or elapsed clock placed this sample outside.
+    TimeOutsideComponent,
+    /// The all-halfspace test on the materialized cloud found no positive face.
+    CloudFaceAbsent,
+}
+
+/// A clock selection records each rejected candidate and can explicitly lack
+/// an interior stage. A positive choice still requires its actual backend
+/// face, state and weighted rate in an accepted physical update.
+pub struct FaceClockSelection3<T> {
+    pub chosen: Option<(StageTime3, T)>,
+    pub rejected: Vec<(StageTime3, MissedStage3)>,
+}
+
+struct Window<'a> {
+    polynomial: &'a Polynomial,
+    roots: [DyadicRoot3; 2],
+    bits: u8,
+    inner_sign: i8,
+}
+
+impl<'a> Window<'a> {
+    fn new(p: &'a KineticPredicate3, bits: u8, sign: i8) -> Result<Self> {
+        let invalid =
+            || GeometryError3::InvalidTopology("clock requires one certified positive interval");
+        let CircuitRoots3::Isolated {
+            roots,
+            start_sign,
+            end_sign,
+            ..
+        } = p.roots(bits)?
+        else {
+            return Err(invalid());
+        };
+        let [a, b] = <[DyadicRoot3; 2]>::try_from(roots).map_err(|_| invalid())?;
+        if a.multiplicity != 1
+            || b.multiplicity != 1
+            || a.upper >= b.lower
+            || start_sign != -sign
+            || end_sign != -sign
+            || sign == 0
+        {
+            return Err(invalid());
+        }
+        Ok(Self {
+            polynomial: &p.0,
+            roots: [a, b],
+            bits,
+            inner_sign: sign,
+        })
+    }
+
+    // Compare the sum of the two algebraic roots with q. This orders pairs
+    // of grid points by distance from their exact midpoint, including a tie.
+    fn sum_cmp(&self, q: &D) -> Result<Ordering> {
+        let [a, b] = self.roots;
+        let exact = a.lower == a.upper && b.lower == b.upper;
+        let edge = |v| D::dyadic(v, self.bits);
+        let lo = edge(a.lower + b.lower).cmp(q)?;
+        if lo != Ordering::Less {
+            return Ok(if lo == Ordering::Equal && !exact {
+                Ordering::Greater
+            } else {
+                lo
+            });
+        }
+        let hi = edge(a.upper + b.upper).cmp(q)?;
+        if hi != Ordering::Greater {
+            return Ok(if hi == Ordering::Equal && !exact {
+                Ordering::Less
+            } else {
+                hi
+            });
+        }
+        if let [_, linear, square] = self.polynomial.coefficients() {
+            // Vieta's formula, with the sign of the quadratic coefficient.
+            return Ok((linear.neg().sub(&square.mul(q)?)?.sign() * square.sign()).cmp(&0));
+        }
+        let reflected_arg = Polynomial::new(vec![q.clone(), D::one().neg()]);
+        let relative_to = |v| -> Result<i8> {
+            let probe = reflected_arg.add(&Polynomial::new(vec![edge(v).neg()]))?;
+            sign_at_root(&probe, self.polynomial, 0, self.bits)
+        };
+        let lower = relative_to(b.lower)?;
+        if b.lower == b.upper {
+            return Ok(0.cmp(&lower));
+        }
+        if lower <= 0 {
+            return Ok(Ordering::Greater);
+        }
+        if relative_to(b.upper)? >= 0 {
+            return Ok(Ordering::Less);
+        }
+        // q-a lies strictly inside the isolator for b. Its only possible
+        // zero there is b itself; gcd gives true equality at a shared root.
+        let mut reflected = Polynomial::zero();
+        for c in self.polynomial.coefficients().iter().rev() {
+            reflected = reflected
+                .mul(&reflected_arg)?
+                .add(&Polynomial::new(vec![c.clone()]))?;
+        }
+        Ok((sign_at_root(&reflected, self.polynomial, 0, self.bits)? * self.inner_sign).cmp(&0))
+    }
+
+    fn contains_elapsed(&self, n: &D, h: &D) -> Result<bool> {
+        if n.sign() < 0 || n.cmp(h)? == Ordering::Greater {
+            return Ok(false);
+        }
+        let [a, b] = self.roots;
+        let limit = |tag| h.mul(&D::dyadic(tag, self.bits));
+        if n.cmp(&limit(a.upper)?)? == Ordering::Greater
+            && n.cmp(&limit(b.lower)?)? == Ordering::Less
+        {
+            return Ok(true);
+        }
+        if n.cmp(&limit(a.lower)?)? != Ordering::Greater
+            || n.cmp(&limit(b.upper)?)? != Ordering::Less
+        {
+            return Ok(false);
+        }
+        // Evaluate H^degree P(n/H) without rounding n/H.
+        let mut rev = self.polynomial.coefficients().iter().rev();
+        let mut value = rev
+            .next()
+            .ok_or(GeometryError3::SingularIntersection)?
+            .clone();
+        let mut power = D::one();
+        for c in rev {
+            power = power.mul(h)?;
+            value = value.mul(n)?.add(&c.mul(&power)?)?;
+        }
+        Ok(value.sign() == self.inner_sign)
+    }
+
+    fn select<T>(
+        &self,
+        clock: DyadicClock3,
+        mut cloud: impl FnMut(StageTime3) -> Result<Option<T>>,
+    ) -> Result<FaceClockSelection3<T>> {
+        let [a, b] = self.roots;
+        let stride = 1u64 << (self.bits - clock.bits);
+        let first = (a.lower / stride + 1) as u32;
+        let last = (b.upper.div_ceil(stride) - 1) as u32;
+        let mut report = FaceClockSelection3 {
+            chosen: None,
+            rejected: Vec::new(),
+        };
+        if first > last {
+            return Ok(report);
+        }
+        let mut lo = first;
+        let mut hi = last + 1;
+        while lo < hi {
+            let mid = lo + (hi - lo) / 2;
+            if self.sum_cmp(&D::dyadic(u64::from(2 * mid), clock.bits))? == Ordering::Less {
+                hi = mid;
+            } else {
+                lo = mid + 1;
+            }
+        }
+        let (mut left, mut right) = (
+            lo.checked_sub(1).filter(|&k| k >= first),
+            (lo <= last).then_some(lo),
+        );
+        let start = D::from_f64(clock.start);
+        let duration = D::from_f64(clock.duration);
+        while left.is_some() || right.is_some() {
+            let take_left = match (left, right) {
+                (Some(l), Some(r)) => {
+                    self.sum_cmp(&D::dyadic(u64::from(l + r), clock.bits))? != Ordering::Greater
+                }
+                (Some(_), None) => true,
+                _ => false,
+            };
+            let tick = if take_left {
+                let k = left.unwrap();
+                left = k.checked_sub(1).filter(|&v| v >= first);
+                k
+            } else {
+                let k = right.unwrap();
+                right = (k < last).then_some(k + 1);
+                k
+            };
+            let t = clock.stage(tick)?;
+            let elapsed = D::from_f64(t.elapsed_arg);
+            let absolute = D::from_f64(t.time_arg).sub(&start)?;
+            if !self.contains_elapsed(&elapsed, &duration)?
+                || !self.contains_elapsed(&absolute, &duration)?
+            {
+                report
+                    .rejected
+                    .push((t, MissedStage3::TimeOutsideComponent));
+                continue;
+            }
+            if let Some(evidence) = cloud(t)? {
+                report.chosen = Some((t, evidence));
+                break;
+            }
+            report.rejected.push((t, MissedStage3::CloudFaceAbsent));
+        }
+        Ok(report)
+    }
+}
+
+impl TransientTriangle3<'_> {
+    /// Choose a target-interior tick using only the path certificate and an
+    /// exact positive-face test on its materialized cloud. A failed predicate
+    /// returns its error. Fluid states and backend success never order ticks.
+    pub fn choose_clock_stage<T>(
+        &self,
+        clock: DyadicClock3,
+        cloud: impl FnMut(StageTime3) -> Result<Option<T>>,
+    ) -> Result<FaceClockSelection3<T>> {
+        if self.vertices[0].planes.duration.to_bits() != clock.duration.to_bits() {
+            return Err(GeometryError3::EpochMismatch);
+        }
+        Window::new(
+            &self.contact_polynomial,
+            self.fraction_bits.max(clock.bits),
+            self.determinant_sign,
+        )?
+        .select(clock, cloud)
+    }
+}

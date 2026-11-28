@@ -8,7 +8,7 @@ use super::{
 use crate::three_d::{
     Boundary3, BoundaryPatch3, Domain3, Generator3, GeometryError3, Image3, Vec3,
     clip::{self, Budget, Halfspace, Vertex},
-    exact::{Point, dot},
+    exact::{Point, det, dot},
 };
 use galaxy_types::CellId;
 use std::{
@@ -27,6 +27,53 @@ pub enum OwnerConstraint3 {
 struct Equation {
     n: [D; 3],
     h: D,
+}
+
+/// Sufficient exclusion of a positive-area face on a materialized cloud.
+/// Coordinates must be in one common chart. If the three projected side
+/// normals positively span the bisector plane, the fourth slack decides
+/// whether their triangle is empty or a point. Further sites and domain
+/// constraints can only shrink this intersection. False requires clipping.
+pub fn three_sides_exclude_face3(owner: Vec3, peer: Vec3, sides: [Vec3; 3]) -> Result<bool> {
+    if !owner
+        .into_iter()
+        .chain(peer)
+        .chain(sides.into_iter().flatten())
+        .all(f64::is_finite)
+    {
+        return Err(GeometryError3::Unrepresentable(
+            "nonfinite face-exclusion coordinate",
+        ));
+    }
+    if owner == peer {
+        return Err(GeometryError3::InvalidTopology("coincident face owners"));
+    }
+    let mut planes = Vec::with_capacity(4);
+    for point in [peer, sides[0], sides[1], sides[2]] {
+        let mut n = [D::zero(), D::zero(), D::zero()];
+        for j in 0..3 {
+            n[j] = D::from_f64(point[j]).sub(&D::from_f64(owner[j]))?;
+        }
+        planes.push(Equation {
+            h: dot(&n, &n)?.half(),
+            n,
+        });
+    }
+    let orientation = |j: usize, k: usize| -> Result<i8> {
+        Ok(det(&[
+            planes[0].n.clone(),
+            planes[j].n.clone(),
+            planes[k].n.clone(),
+        ])?
+        .sign())
+    };
+    let sign = orientation(1, 2)?;
+    if sign == 0 || orientation(2, 3)? != sign || orientation(3, 1)? != sign {
+        return Ok(false);
+    }
+    let mut budget = Budget::default();
+    let corner = clip::intersection([0, 1, 2], &planes, &mut budget)?;
+    Ok(planes[3].side(&corner.point, &mut budget)? >= 0)
 }
 
 impl Halfspace for Equation {
@@ -78,6 +125,7 @@ impl MovingPlane {
 /// An immutable, owner-specific linear path. Its constraints are built from
 /// the verified whole-interval inventory and the six enclosing box planes.
 pub struct KineticCellPath3 {
+    duration: f64,
     owner: CellId,
     boundary: Boundary3,
     width: [D; 3],
@@ -184,6 +232,7 @@ impl KineticCellPath3 {
             }
         }
         Ok(Self {
+            duration: dt,
             owner,
             boundary: domain.boundary,
             width,

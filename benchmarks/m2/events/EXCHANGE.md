@@ -1,0 +1,32 @@
+# Sampling mass and magnetic flux during a Voronoi face transition
+
+The two cells exchange material only while their shared face has positive area. A coarse timestep can miss this interval. Adding an interior stage can recover coverage while still giving a poor integral of the area or mass. This experiment measures both errors on the original periodic 69-generator trajectories. It follows the [event clock](../../../docs/galaxy/CERTIFIED_LINEAR_PATH_EVENT_SPEC.md#5-candidate-clock-and-compulsory-physical-interior-stages), [triangle certificate](VERTICES.md), [area](AREA.md) and [mass](MASS.md) specifications.
+
+## Stage clock and face reconstruction
+
+Let $s=k/2^L$ denote normalized time. Choose the largest $L\le20$ for which $H\,2^{-L}\ge128\epsilon\max(|t_0|,H,T_\mathrm{unit})$. The three initial uniform levels are 8, 9 and 10. For each stage compute both $\mathrm{RN}(Hs)$ and $\mathrm{RN}(t_0+Hs)$ from the original words. At nonzero start time these give distinct rounding tests. A cloud coordinate is formed by two successive binary64 operations on the original starting coordinate, velocity and rounded elapsed time. The S20 fixture stays in its original primary-box chart.
+
+For the D–E face, both owner charts must certify the same two simple roots against their full path constraints. Enumerate eligible finest-grid ticks by distance from the exact algebraic midpoint, ties to the earlier tick. Comparing two distances amounts to comparing the sum of the birth and death roots with the sum of the ticks. Vieta's relation resolves the quadratic case. For higher degree, evaluate the reflected polynomial at the first algebraic root and use a polynomial gcd for exact ties. Require the target, the rounded absolute and elapsed clocks, and both exact, fully clipped rounded-cloud owner incidences to support the selected tick. The rate calculation uses the ordinary mesh backend at each positive stage.
+
+Each branch contains its uniform knots and the selected tick, sorted and deduplicated. For an inexpensive strict exclusion at a materialized stage, the D–E bisector and the three ABC side constraints suffice if their projected normals positively span the plane and the remaining side excludes their corner or touches it at equality. Adding constraints can only shrink the intersection. All other stages receive a fresh full-cloud check. A target/cloud discrepancy or backend failure rejects the branch. The uniform-only control uses the identical cloud recipe at its own stages.
+
+## What is integrated
+
+Sample the registered translated density and analytic curl at the actual polygon centroid. With $v$ and $B$ in laboratory coordinates, $v_n=v\cdot n$, $B_n=B\cdot n$, $P_t=p+|B|^2/2$, and $E=p/(\gamma-1)+\rho |v|^2/2+|B|^2/2$, the outward fluxes per unit area are
+
+$$
+\begin{aligned}
+F_\rho&=\rho(v_n-w_n),\\
+F_{\rho v}&=\rho v(v_n-w_n)+P_t n-B_nB,\\
+F_E&=E(v_n-w_n)+P_t v_n-B_n(v\cdot B),\\
+F_{T}&=(v_n-w_n)B .
+\end{aligned}
+$$
+
+The last expression includes the prescribed frame completion with $V_\mathrm{ref}=v$. The mesh supplies the oriented area, centroid and normal velocity. Every actual interval advances the signed exchange by its endpoint trapezoid. For absolute exchange split the linear interpolant at a change of sign. Output retains each knot and all eight physical fluxes, the interval duration and positive endpoint weight, and the separate area integral. The state and flux rule are prescribed analytic data. Coupled gas and potential evolution and the other faces in the mesh have their own gates.
+
+## Registered comparison
+
+Keep the original $J_\mathrm{area}$ and $J_{\mathrm{cent},\rho}$ lower and upper bounds. For each quantity require the absolute difference from the interval midpoint plus its half-width, divided by the positive lower bound, to be at most 1%. Report signed centroid mass and signed surface mass separately. The existing net-rate ledger cannot determine spatial absolute flux; retain its time-absolute integral for each component. Require exact knot coverage and positive Heun weight for the specified face. A missed or badly integrated contact is a measured failure at that resolution.
+
+Test the clock precision limit, nonzero start rounding, exact and near midpoint ties, tangencies, sub-grid contacts, unknown cloud results, branch weights, paired signed fluxes, analytic curl signs, zero crossings, co-spherical exclusions and duration mismatch independently on REANA. Begin physical calibration only after the original positive-geometry pilot and the whole-trajectory support check pass. Compare witness and uniform clocks first on the shortest periodic unshifted case at levels 8, 9 and 10. If the prescribed coverage and exchange criteria still fail, refine the same original branch on the dyadic grid up to its declared level or resource limit. Preserve the original outcomes. Each individual calibration requests one CPU and 4 GiB, with a two-hour timeout.
