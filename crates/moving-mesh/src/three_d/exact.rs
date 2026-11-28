@@ -86,6 +86,15 @@ impl D {
         }
     }
 
+    /// Lossless sign, binary exponent and unsigned little-endian 32-bit limbs.
+    pub(super) fn components(&self) -> (i8, i32, &[u32]) {
+        (
+            self.sign,
+            if self.sign == 0 { 0 } else { self.exponent },
+            &self.words,
+        )
+    }
+
     pub fn sign(&self) -> i8 {
         self.sign
     }

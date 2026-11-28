@@ -48,12 +48,24 @@ pub(crate) struct Plane {
     pub wrapped_image: Image3,
 }
 
-impl Plane {
-    pub(super) fn side(&self, point: &Point, budget: &mut Budget) -> Result<i8> {
+pub(super) trait Halfspace {
+    fn normal(&self) -> &[D; 3];
+    fn offset(&self) -> &D;
+
+    fn side(&self, point: &Point, budget: &mut Budget) -> Result<i8> {
         budget.tick()?;
-        Ok(dot(&self.n, &point.numerator)?
-            .sub(&self.h.mul(&point.denominator)?)?
+        Ok(dot(self.normal(), &point.numerator)?
+            .sub(&self.offset().mul(&point.denominator)?)?
             .sign())
+    }
+}
+
+impl Halfspace for Plane {
+    fn normal(&self) -> &[D; 3] {
+        &self.n
+    }
+    fn offset(&self) -> &D {
+        &self.h
     }
 }
 
@@ -84,11 +96,11 @@ pub(crate) struct Polygon {
 
 pub(super) fn intersection(
     indices: [usize; 3],
-    planes: &[Plane],
+    planes: &[impl Halfspace],
     budget: &mut Budget,
 ) -> Result<Vertex> {
     budget.tick()?;
-    let rows = indices.map(|i| planes[i].n.clone());
+    let rows = indices.map(|i| planes[i].normal().clone());
     let mut denominator = det(&rows)?;
     if denominator.sign() == 0 {
         return Err(GeometryError3::SingularIntersection);
@@ -97,7 +109,7 @@ pub(super) fn intersection(
     for (a, value) in numerator.iter_mut().enumerate() {
         let mut replaced = rows.clone();
         for k in 0..3 {
-            replaced[k][a] = planes[indices[k]].h.clone();
+            replaced[k][a] = planes[indices[k]].offset().clone();
         }
         *value = det(&replaced)?;
     }
@@ -121,7 +133,7 @@ fn crossing(
     a: &Vertex,
     b: &Vertex,
     new: usize,
-    planes: &[Plane],
+    planes: &[impl Halfspace],
     budget: &mut Budget,
 ) -> Result<Vertex> {
     let common: Vec<_> = a
@@ -256,7 +268,7 @@ pub(crate) fn convex_loop(
     Ok(lower)
 }
 
-pub(crate) fn initial_box(planes: &[Plane], budget: &mut Budget) -> Result<Vec<Polygon>> {
+pub(super) fn initial_box(planes: &[impl Halfspace], budget: &mut Budget) -> Result<Vec<Polygon>> {
     let mut corners = Vec::new();
     for z in 0..2 {
         for y in 0..2 {
@@ -274,16 +286,16 @@ pub(crate) fn initial_box(planes: &[Plane], budget: &mut Budget) -> Result<Vec<P
             .collect();
         faces.push(Polygon {
             plane: p,
-            vertices: convex_loop(points, &plane.n, budget)?,
+            vertices: convex_loop(points, plane.normal(), budget)?,
         });
     }
     Ok(faces)
 }
 
-pub(crate) fn clip(
+pub(super) fn clip(
     faces: &mut Vec<Polygon>,
     new: usize,
-    planes: &[Plane],
+    planes: &[impl Halfspace],
     budget: &mut Budget,
 ) -> Result<()> {
     budget.planes += 1;
@@ -329,7 +341,7 @@ pub(crate) fn clip(
                 kept.push(vertex);
             }
         }
-        let vertices = convex_loop(kept, &planes[face.plane].n, budget)?;
+        let vertices = convex_loop(kept, planes[face.plane].normal(), budget)?;
         if !vertices.is_empty() {
             result.push(Polygon {
                 plane: face.plane,
@@ -337,7 +349,7 @@ pub(crate) fn clip(
             });
         }
     }
-    let vertices = convex_loop(cap, &plane.n, budget)?;
+    let vertices = convex_loop(cap, plane.normal(), budget)?;
     if vertices.is_empty() {
         return Err(GeometryError3::InvalidTopology(
             "strict cut without positive cap",
@@ -364,11 +376,15 @@ pub(crate) fn clip(
 
 /// Exact edge-manifold, plane-containment and positive-generator checks. Faces
 /// have independent vertex copies; compare rational coordinates, not f64 bits.
-pub(crate) fn validate(faces: &[Polygon], planes: &[Plane], budget: &mut Budget) -> Result<()> {
+pub(super) fn validate(
+    faces: &[Polygon],
+    planes: &[impl Halfspace],
+    budget: &mut Budget,
+) -> Result<()> {
     let mut points: Vec<Point> = Vec::new();
     let mut edges = std::collections::BTreeMap::<(usize, usize), (usize, i32)>::new();
     for face in faces {
-        if planes[face.plane].h.sign() <= 0 {
+        if planes[face.plane].offset().sign() <= 0 {
             return Err(GeometryError3::InvalidTopology(
                 "generator not strictly interior",
             ));
