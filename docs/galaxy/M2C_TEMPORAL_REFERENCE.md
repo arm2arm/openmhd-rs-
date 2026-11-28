@@ -40,3 +40,31 @@ For each admitted fixed-mesh-resolution ladder, run all five historical step cou
 The original RK4 build passed 18 of 19 independent selections. The original finite-endpoint build passed 20 of 21. Both failed the same rollback test during initial geometry construction. Changing one generator velocity on a multiply supported product vertex made its instantaneous velocity inconsistent. The constructor returned `InvalidTopology("non-simple moving periodic vertex")` before the intended timestep rejection. Both releases stopped before running a physical ladder. [Original RK4 executions](results/m2c_temporal/b60c7a07ae/original-controls.json) · [Original finite-endpoint executions](results/m2c_temporal/f7ce890ed5/original-controls.json).
 
 The corrected test starts from the already exercised 27-site irregular input with a well-defined initial velocity. It checks the specific error for each invalid timestep, checks the separate event-resolution error for a small nonseparable step, and compares the full checkpoint bytes and geometry epoch after each rejection. The change affects the test fixture only. The two original scientific implementations are retained at commits `b60c7a0` and `f7ce890`.
+
+## Measured temporal convergence
+
+Halving the timestep reduced the corrected magnetic-field error about fourfold for both the translating and stationary helices at both spatial resolutions. The historical finite-endpoint rule had a second-order first predictor but about first-order accumulated error at the final time. Both rules used the same spatial operators and the independent 2,048-step RK4 reference.
+
+| Cells | Field | Heun predictor order | Heun final order | Endpoint predictor order | Endpoint final order | Finest Heun final B RMS error / 0.05 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 4³ | Translating | 1.998 | 2.038 | 1.998 | 1.096 | 3.836e-08 |
+| 4³ | Stationary | 2.000 | 2.002 | 1.999 | 1.001 | 5.368e-10 |
+| 6³ | Translating | 2.000 | 2.004 | 2.000 | 1.187 | 4.188e-08 |
+| 6³ | Stationary | 2.000 | 2.008 | 2.000 | 1.000 | 2.245e-10 |
+
+The combined state, vector potential and magnetic field each decreased strictly through every timestep halving, for the predictor and the final update. All 24 fitted orders exceeded 1.8. The smallest error divided by its own reference floor across these tests was 26.9. The historical method’s curves were measured without a prescribed passing order. [4³ translating](results/m2c_temporal/5bb4df82c0/advection-4.json) · [4³ stationary](results/m2c_temporal/5bb4df82c0/stationary-4.json) · [6³ translating](results/m2c_temporal/5bb4df82c0/advection-6.json) · [6³ stationary](results/m2c_temporal/5bb4df82c0/stationary-6.json).
+
+![Predictor and final magnetic errors for the two integrators on 6³ moving cells](results/m2c_temporal/9d1c92a4f8/temporal-6.png)
+
+The dotted lines show the reference floor for each measured time. The field error uses the transverse magnetic amplitude as its scale. A second set of curves repeats the comparison at 4³. [4³ figure](results/m2c_temporal/9d1c92a4f8/temporal-4.png) · [Finite-endpoint records at both resolutions](results/m2c_temporal/9d1c92a4f8).
+
+The two repaired builds passed all 19 and 21 independently selected native tests. Their 60 original trajectory workflows and eight independent remote reductions cover both fields and both mesh sizes. The repeated production and RK4 trajectories agreed byte for byte between builds, and offline replay reproduced each remote summary. These measurements qualify timestep accuracy on the two prescribed smooth paths. Recording discrete stencil, limiter, Riemann, donor and auxiliary sampling choices remains part of the full S-ORDER review. [Production build and trajectories](results/m2c_temporal/5bb4df82c0) · [Finite-endpoint build and trajectories](results/m2c_temporal/9d1c92a4f8).
+
+To replay a measured pair, run
+
+```sh
+base=docs/galaxy/results/m2c_temporal/5bb4df82c0
+historical=docs/galaxy/results/m2c_temporal/9d1c92a4f8
+python3 -B scripts/review_m2c_temporal.py "$base/advection-6.tar.gz" advection 6 /tmp/heun.json
+python3 -B scripts/review_m2c_endpoint_control.py "$base/advection-6.tar.gz" "$historical/advection-6.tar.gz" advection 6 /tmp/endpoint.json
+```
