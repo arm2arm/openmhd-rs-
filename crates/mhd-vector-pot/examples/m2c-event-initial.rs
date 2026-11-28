@@ -1,4 +1,6 @@
 //! Initial coupled state for the periodic 69-generator S20 face-event case.
+#[path = "support/event_branch.rs"]
+mod event_branch;
 #[path = "support/event_material.rs"]
 mod event_material;
 use event_material::InitialFields;
@@ -14,7 +16,19 @@ fn words(out: &mut impl Write, values: impl IntoIterator<Item = f64>) -> io::Res
 }
 
 fn main() -> Result<()> {
-    let mut args = std::env::args().skip(1);
+    let mut args = std::env::args().skip(1).peekable();
+    let branch = if args.next_if(|x| x == "--branch").is_some() {
+        let level = args.next().ok_or("missing branch level")?.parse()?;
+        let steps = args.next().ok_or("missing branch interval count or full")?;
+        let witness = match args.next().as_deref() {
+            Some("witness") => true,
+            Some("uniform") => false,
+            _ => return Err("expected witness or uniform".into()),
+        };
+        Some((level, steps, witness))
+    } else {
+        None
+    };
     let mut word = || -> Result<f64> {
         let s = args.next().ok_or("missing S20 parameter word")?;
         if s.len() != 16 || !s.bytes().all(|c| c.is_ascii_hexdigit()) {
@@ -46,7 +60,7 @@ fn main() -> Result<()> {
     {
         return Err("expected the initial periodic S20 unit-box motion catalog".into());
     }
-    let velocity = catalog
+    let velocity: std::collections::BTreeMap<_, _> = catalog
         .flow
         .iter()
         .map(|(&id, s)| (id, s.velocity))
@@ -55,7 +69,7 @@ fn main() -> Result<()> {
     let sim = PeriodicMhd3::from_material_integrals(
         catalog.domain,
         &catalog.generators,
-        velocity,
+        velocity.clone(),
         model,
         |g, owner| fields.cell(g, owner),
     )?;
@@ -102,6 +116,9 @@ fn main() -> Result<()> {
         || pressure_error > 2e-12 * fields.pressure
     {
         return Err("initial periodic volume, mass or pressure failed its registered check".into());
+    }
+    if let Some((level, steps, witness)) = branch {
+        event_branch::run(&mut out, &sim, &velocity, dt, level, &steps, witness)?;
     }
     Ok(())
 }

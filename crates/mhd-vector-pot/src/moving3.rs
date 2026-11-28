@@ -2,6 +2,7 @@
 //! The finite-step reference supports a rigid translation or a non-crossing
 //! product of moving planes. General deforming topology needs an event controller.
 mod checkpoint;
+pub mod event;
 pub mod ledger;
 mod projection;
 mod stage;
@@ -94,6 +95,7 @@ impl PredictorState3 {
     }
 }
 
+#[derive(Clone, Copy)]
 struct AcceptedStages<'a> {
     predictor: &'a [CellState3],
     field: &'a [Vec3],
@@ -102,8 +104,10 @@ struct AcceptedStages<'a> {
     old: &'a PeriodicMhd3,
     endpoint: &'a ValidatedGeometry3,
     rates: &'a Rates,
+    predictor_sweep: &'a SharedSweeps3,
     sweep: &'a SharedSweeps3,
     dt: f64,
+    end_time: f64,
 }
 
 struct Epoch {
@@ -513,18 +517,34 @@ impl PeriodicMhd3 {
         capture: impl FnOnce(AcceptedStages<'_>) -> Result<T>,
     ) -> Result<(StepReport3, T)> {
         let end_time = self.time + dt;
-        if !dt.is_finite() || !end_time.is_finite() || end_time <= self.time {
+        self.check_interval(dt, end_time)?;
+        let g = self.geometry();
+        smooth_path(g, &self.velocity, dt)?;
+        let sites = generator_endpoints3(g, &self.velocity, dt)?;
+        let end = Epoch::new(g.domain(), &sites, &self.velocity)?;
+        self.epoch.check_smooth_successor(&end)?;
+        self.advance_to::<FINITE_ENDPOINT, T>(dt, end_time, end, capture)
+    }
+
+    fn check_interval(&self, dt: f64, end_time: f64) -> Result<()> {
+        if !dt.is_finite() || dt <= 0. || !end_time.is_finite() || end_time <= self.time {
             return Err("invalid timestep".into());
         }
-        let g = self.geometry();
         if dt > self.staged.timestep_limit {
             return Err("old-stage CFL exceeded".into());
         }
+        Ok(())
+    }
+
+    fn advance_to<const FINITE_ENDPOINT: bool, T>(
+        &mut self,
+        dt: f64,
+        end_time: f64,
+        end: Epoch,
+        capture: impl FnOnce(AcceptedStages<'_>) -> Result<T>,
+    ) -> Result<(StepReport3, T)> {
+        let g = self.geometry();
         let domain = g.domain();
-        smooth_path(g, &self.velocity, dt)?;
-        let sites = generator_endpoints3(g, &self.velocity, dt)?;
-        let end = Epoch::new(domain, &sites, &self.velocity)?;
-        self.epoch.check_smooth_successor(&end)?;
         let old = &self.staged;
         let old_motion = self.epoch.rates.cells_and_faces();
         let end_g = end.support.geometry();
@@ -546,18 +566,12 @@ impl PeriodicMhd3 {
                        tangent_increment: Option<&(Vec<Vec3>, SolveReport)>,
                        origin: AuxiliaryOrigin3|
          -> Result<_> {
-            let integrated = old
-                .face_flux
-                .iter()
-                .map(|(&k, &v)| {
-                    let f = if let Some(next) = new {
-                        add(v, next.face_flux[&k]).map(|x| 0.5 * x)
-                    } else {
-                        v
-                    };
-                    (k, f.map(|x| dt * x))
-                })
-                .collect();
+            let integrated = ledger::integrated_fluxes(
+                sweep.faces().keys(),
+                &old.face_flux,
+                new.map(|r| &r.face_flux),
+                dt,
+            );
             let exchange = sweep.exchanges(&integrated, &old.averages, new.map(|r| &r.averages))?;
             let mut trial = Vec::with_capacity(self.state.len());
             let mut raw_a = Vec::new();
@@ -710,8 +724,10 @@ impl PeriodicMhd3 {
             old: self,
             endpoint: end_g,
             rates: &predicted,
+            predictor_sweep: &predictor_sweep,
             sweep: &heun_sweep,
             dt,
+            end_time,
         })?;
         self.staged = staged;
         self.time = end_time;
