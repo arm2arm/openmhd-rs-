@@ -86,14 +86,13 @@ def pieces(packed, parts):
     need(n == len(packed), "complete native output")
 
 
-def args_for(p):
+def args_for(p, *, inventory=True):
     args = [
         "periodic" if p["periodic"] else "bounded",
         p["dt"],
         *p["anchor"],
         *p["width"],
-        *(["0" * 16] * 3),
-        "100000",
+        *((["0" * 16] * 3 + ["100000"]) if inventory else []),
         str(len(p["sites"])),
     ]
     for s in p["sites"]:
@@ -156,6 +155,9 @@ def verified_cases(
     arguments,
     memory,
     pilot=None,
+    controls=11,
+    helpers=(),
+    original_certificate=False,
 ):
     """Check exact build, native tests, deployed inputs, and independent per-case receipts."""
     idx = json.loads((directory / "index.json").read_bytes())
@@ -183,7 +185,7 @@ def verified_cases(
             expected = {pilot}
     need(
         set(paths) == expected == set(ref["paths"]) == set(idx["input_links"])
-        and len(tests) == 11
+        and len(tests) == controls
         and set(tests) == set(idx["controls"]),
         "complete registered catalog",
     )
@@ -208,7 +210,8 @@ def verified_cases(
     )
     need(
         set(refs)
-        == {"load.py", "review.py"} | {k + "/" + n for k in paths for n in ref_names},
+        == {"load.py", "review.py", *helpers}
+        | {k + "/" + n for k in paths for n in ref_names},
         "complete independent outputs",
     )
     reference_inputs = load_archive(
@@ -249,6 +252,11 @@ def verified_cases(
     need(
         ref["review_sha256"] == sha(refs["review.py"]), "independent arithmetic source"
     )
+    if helpers:
+        need(
+            ref["helpers"] == {name: sha(refs[name]) for name in helpers},
+            "complete arithmetic sources",
+        )
     seen = {idx["parent"]}
     old_ids = set()
     measured = {}
@@ -365,12 +373,30 @@ def verified_cases(
             and rpins["load.py"]["sha256"] == sha(refs["load.py"]),
             k + " two independent inputs",
         )
+        supplemental = set(helpers)
+        for name in helpers:
+            need(
+                rpins[name] == {"bytes": len(refs[name]), "sha256": sha(refs[name])},
+                k + " arithmetic source",
+            )
+        if original_certificate:
+            cert = reference_inputs[k + "/certificate.json"]
+            pin = {"bytes": len(cert), "sha256": sha(cert)}
+            need(
+                origin["outputs"]["certificate.json"]
+                == rpins["certificate.json"]
+                == pin
+                and result["certificate_sha256"] == pin["sha256"],
+                k + " original root and occlusion certificate",
+            )
+            supplemental.add("certificate.json")
         parts = mapping["parts"]
         need(
             parts == [f"raw.part{i:04d}" for i in range((len(z) + 649999) // 650000)]
             and set(rpins)
             == set(parts)
-            | {"mapping.json", "literal.json", "review.py", "load.py", "reana.yaml"},
+            | {"mapping.json", "literal.json", "review.py", "load.py", "reana.yaml"}
+            | supplemental,
             k + " reducer input set",
         )
         for i, part in enumerate(parts):
