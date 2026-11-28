@@ -1,0 +1,131 @@
+{
+  "maximum_geometric_conservation_residual": 2.5050874418080847e-18,
+  "maximum_solve_residual": 9.998581262249064e-12,
+  "minimum_density": 0.9955899503394385,
+  "minimum_pressure": 0.0018378442141734714,
+  "originals": {
+    "advection-comoving-heun-128": [
+      "d01b645b-bf54-44b7-97de-f149bedabd76",
+      "904e7c78864fe3ad5fdb217f9fd68b65dded034660eea6bc7b619b91309e22c7"
+    ],
+    "advection-comoving-heun-16": [
+      "b6e22b96-347d-4c0b-9fc8-b7e0a66920f2",
+      "ddcf0d974617ef709a264f67f76a9ad8eb75baaf24d7781b2b5615da6e5d3922"
+    ],
+    "advection-comoving-heun-32": [
+      "f2320fc1-8508-4219-92ee-7fb4093fcd4c",
+      "d53bdcb211876290c71afa15b744dba3bad69c079dcceb6b70cbe423bc25ad4c"
+    ],
+    "advection-comoving-heun-64": [
+      "2112e22b-7a9e-4b3a-b8a5-b1896ff5f6e3",
+      "b3e573b7a0453e458a6d3fb7029d76ea3aad19920a8a9253fa27487295ee71aa"
+    ],
+    "advection-comoving-heun-8": [
+      "af08319c-4157-41eb-8ecc-9ae35f84e9a3",
+      "1a1bda832018de128ee041fdc8a32b58961ff5a602825184e7d83ae89222de13"
+    ],
+    "advection-deforming-heun-128": [
+      "fcbaf8a9-f15b-43bd-b409-e56adf1ed91e",
+      "43420c3e2ea0defe809ed6fbd9a48831f73b3673ebd27aa16a9d98115333df50"
+    ],
+    "advection-deforming-heun-16": [
+      "a9a8691e-35ff-480b-aa84-8fd9fac28f6a",
+      "ae1c9f82e24c6ef01d94e240249adff95ccd5f92dfa04b984bc46fdecf48c4ce"
+    ],
+    "advection-deforming-heun-32": [
+      "01239b26-2c71-47f7-8c3c-5236936e6eba",
+      "f8b399fac520789baa4b4a7e2f064909110e2dc06853f87fdc54dd2eeb5a7981"
+    ],
+    "advection-deforming-heun-64": [
+      "68ff47e2-090e-4456-a531-794e3f9ac0c7",
+      "5755f81cafca380f82ac342507053d24444caa93dd3cf6b027778e097eed2c98"
+    ],
+    "advection-deforming-heun-8": [
+      "6621ca7d-54f2-4937-8423-c2689e1f67ee",
+      "f951a2ed112a4beac6561dc2eb2bd3aa4c3e54e1494ebdc6c446a421d6b54af2"
+    ],
+    "advection-fixed-heun-128": [
+      "a3332187-9e62-487a-b5d7-72f464bf4c12",
+      "82ec11e72dffe5594f4253f39f513a4725c3bf74fe4179057968d3a866832768"
+    ],
+    "advection-fixed-heun-16": [
+      "959a6fc9-a695-4b0d-87af-9808862168b2",
+      "8d198084cdbd7d48e86b485ee47d49d491c39ff0fe9a9388e17abb3495a43b5b"
+    ],
+    "advection-fixed-heun-32": [
+      "f77425be-a240-46ae-ae70-4a261010624b",
+      "4de27cbb62f642600e87a32b751f04138907c67d13856bf942bc2a74d3e7ab1e"
+    ],
+    "advection-fixed-heun-64": [
+      "94146d21-00b6-4242-ac82-3991799eaaf0",
+      "889e2aa0b9086b274b8def60bf97d2626e6b7f9b0dfa57a525597bc9a079f699"
+    ],
+    "advection-fixed-heun-8": [
+      "54db0e16-60fa-4196-b82b-c0b750e99fb9",
+      "a1213c43a9d27b083d5e37840da7c2cb4bf7abeba203850aba43c6a6ccabc5d0"
+    ],
+    "low-beta-comoving-heun-128": [
+      "afaef1d4-125b-4d7c-8a46-e628972ef574",
+      "db50c3744a6ed7e43505a20d2aee20bc6d8c1df8aa3fa21aab788b42e07580c5"
+    ],
+    "low-beta-comoving-heun-16": [
+      "45da1f2d-64ea-440c-bdd6-33e2ffe938ff",
+      "319e24dd1df71f30dd34cf2594f4be9735561caf5f85a3989b2b0570bffdf06c"
+    ],
+    "low-beta-comoving-heun-32": [
+      "d0dac4c7-51a4-494c-a0b6-b604ddec010c",
+      "a74680c2ab386c770cb4113e70a25a890a141c45b09597968e3e2bf804e85ad0"
+    ],
+    "low-beta-comoving-heun-64": [
+      "84a03fc3-254c-4a2e-88f1-92cd101a69b0",
+      "ebf1c673ccabfcaecf0e5777742021ae35d2f5165492790078186b9fd96f6a7f"
+    ],
+    "low-beta-comoving-heun-8": [
+      "a87b39a0-4c6d-4c52-8b24-702f5de40c85",
+      "48dd914f4646393f5b04e03c48a0454d509d84c41398bdc4e11a28136101491e"
+    ],
+    "low-beta-deforming-heun-128": [
+      "34ad7bcf-2c36-4772-a0f1-43095b786761",
+      "130b6ca43b38c0e4ffda06d2213245d64c5455b81c6f3a10902a5f83a70fac25"
+    ],
+    "low-beta-deforming-heun-16": [
+      "0729cd0a-bdad-46f2-b46b-1418d4b3a2aa",
+      "8d254ed5b432f3473813d088d9c06426769a429fc8243dc3b7aa4a1e5473121c"
+    ],
+    "low-beta-deforming-heun-32": [
+      "cbb561ad-e959-446e-8e6e-0fe74aa6e75a",
+      "a2625810cb54161060e2b15a4ecb29dabbc6b3fd068349ab6f92a42cf732422e"
+    ],
+    "low-beta-deforming-heun-64": [
+      "868358d6-3a37-4d94-92d1-4f20d4c3f38d",
+      "42dbac5bb39a069b627c9ebfc5fc9f605510a2a32b429c66f6ab7981ac6fedd2"
+    ],
+    "low-beta-deforming-heun-8": [
+      "0083c2cd-202f-45e4-a522-d768ac7dec53",
+      "69a122bbb4447087403e1386a9efbaab8bb5048f453a1ccd6a51f3381145e1f1"
+    ],
+    "low-beta-fixed-heun-128": [
+      "4d667b3f-8af0-48fd-803e-bd3a8a864fde",
+      "ad3eb8e1662242fd542a625e3d8d0ec2b858e8cfc07b901865490b8fcca59395"
+    ],
+    "low-beta-fixed-heun-16": [
+      "359a5016-87bc-4193-aa89-0c4220194c2d",
+      "043de1efc276f15bed7548f86d69e9471739031c539a0d0f2570f2c2d569c639"
+    ],
+    "low-beta-fixed-heun-32": [
+      "c236844b-ae94-490b-b739-7f9999e56b3c",
+      "3649e1b098c72bad0291bb31568c07f81ddc3d4aea2f344c9667e131b22fc039"
+    ],
+    "low-beta-fixed-heun-64": [
+      "c72956df-539e-486f-8a60-b512f4125b95",
+      "79ec5e4a4b542150508baaa9377c1f8e7a3956464c56fb4bb525ddb743ef6d53"
+    ],
+    "low-beta-fixed-heun-8": [
+      "67026e7c-fa4a-499f-b44c-ef11bef0c4f7",
+      "bbf7f46c3cb25700b538640dc292c6a37ee42060895f207050e7fedf8909a840"
+    ]
+  },
+  "source": "a83f25dfb309a6127a07649204ac75a1cb9f4e87",
+  "stages": 2976,
+  "trajectories": 30
+}
