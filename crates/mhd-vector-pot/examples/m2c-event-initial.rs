@@ -3,6 +3,8 @@
 mod event_branch;
 #[path = "support/event_material.rs"]
 mod event_material;
+#[path = "support/event_stage.rs"]
+mod event_stage;
 use event_material::InitialFields;
 use mhd_vector_pot::moving3::{PeriodicMhd3, Result};
 use moving_mesh::three_d::{Boundary3, Image3, kinetic::clock::FaceSampling3, motion_io};
@@ -17,7 +19,16 @@ fn words(out: &mut impl Write, values: impl IntoIterator<Item = f64>) -> io::Res
 
 fn main() -> Result<()> {
     let mut args = std::env::args().skip(1).peekable();
-    let branch = if args.next_if(|x| x == "--branch").is_some() {
+    let inspect = if args.next_if(|x| x == "--inspect-tick").is_some() {
+        Some(
+            args.next()
+                .ok_or("missing diagnostic tick")?
+                .parse::<u32>()?,
+        )
+    } else {
+        None
+    };
+    let branch = if inspect.is_none() && args.next_if(|x| x == "--branch").is_some() {
         let level = args.next().ok_or("missing branch level")?.parse()?;
         let steps = args.next().ok_or("missing branch interval count or full")?;
         let sampling: FaceSampling3 = args.next().ok_or("missing face sampling mode")?.parse()?;
@@ -70,6 +81,9 @@ fn main() -> Result<()> {
         |g, owner| fields.cell(g, owner),
     )?;
     let mut out = io::BufWriter::new(io::stdout().lock());
+    if let Some(tick) = inspect {
+        return event_stage::inspect(&mut out, &sim, &velocity, dt, tick);
+    }
     writeln!(out, "m2c-s20-initial-v1 {}", sim.cells().len())?;
     write!(out, "scales")?;
     words(
