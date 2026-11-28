@@ -1,0 +1,281 @@
+"""Analytic controls for comparing committed face exchange to a spacetime reference."""
+
+import struct
+import unittest
+from copy import deepcopy
+from fractions import Fraction as F
+
+from compare_event_bins import (
+    CHANNELS,
+    GRID,
+    KINDS,
+    ZERO,
+    Dose,
+    clipped_moments,
+    decode_band,
+    event_boundaries,
+    native_steps,
+    outward,
+    project,
+    summarize_channel,
+    ladder,
+    trend,
+)
+
+
+def points(*args):
+    return [(F(x), F(x)) for x in args]
+
+
+def bands(name, signed=ZERO, absolute=ZERO, spatial=ZERO, surface_net=ZERO, surface_abs=ZERO):
+    return dict(
+        zip((k + "/" + name for k in KINDS), (signed, absolute, spatial, surface_net, surface_abs))
+    )
+
+
+def coefficient(radius):
+    return (1, -1, F(1, 4) - radius**2)
+
+
+class EventBinTests(unittest.TestCase):
+    def test_root_enclosures_reverse_order_on_negative_z(self):
+        r, delta = F(1, 4), F(1, 2**60)
+        edges = event_boundaries(F(2), coefficient(r), [r - delta, r + delta], 4)
+        self.assertEqual(edges[1], (F(1, 2) - 2 * delta, F(1, 2) + 2 * delta))
+        self.assertEqual(edges[2], (F(3, 4) - delta, F(3, 4) + delta))
+        self.assertEqual(edges[3], (F(1), F(1)))
+        self.assertEqual(edges[4], (F(5, 4) - delta, F(5, 4) + delta))
+        self.assertEqual(edges[5], (F(3, 2) - 2 * delta, F(3, 2) + 2 * delta))
+        self.assertEqual([edges[0], edges[-1]], points(0, 2))
+
+    def test_relative_root_width_can_fail_inside_the_global_allowance(self):
+        r, delta = F(1, 2**24), F(1, 2**40)
+        self.assertLess(2 * delta, F(1, 10**10))
+        with self.assertRaisesRegex(ValueError, "event-relative root width"):
+            event_boundaries(F(1), coefficient(r), [r - delta, r + delta], 8)
+
+    def test_radius_must_enclose_the_original_quadratic_root(self):
+        with self.assertRaisesRegex(ValueError, "enclosed algebraic radius"):
+            event_boundaries(F(1), coefficient(F(1, 4)), [F(1, 5), F(1, 5)], 4)
+
+    def test_clipped_linear_zero_crossing_and_uncertain_strips(self):
+        signed, absolute = clipped_moments(F(0), F(1), -2, 2, (0, F(1, 4)), (F(3, 4), 1))
+        self.assertEqual(signed, (-F(3, 8), F(3, 8)))
+        self.assertEqual(absolute, (F(1, 4), F(1)))
+        signed, absolute = clipped_moments(F(0), F(1), -2, 2, (F(1, 4),) * 2, (F(3, 4),) * 2)
+        self.assertEqual(signed, ZERO)
+        self.assertEqual(absolute, (F(1, 4),) * 2)
+
+    def test_native_weight_and_clock_budget_are_allocated_to_the_same_bins(self):
+        rows = project([(F(0), F(1), F(3, 4), (2,), (2,))], points(0, F(1, 2), 1), ("mass",), 16)
+        for (dose,) in rows:
+            self.assertEqual(dose.signed, (12, 12))
+            self.assertEqual(dose.tag_signed, (16, 16))
+            self.assertEqual(dose.absolute, (12, 12))
+            self.assertEqual(dose.clock, 4)
+
+    def test_outside_leakage_is_retained_before_birth_and_after_death(self):
+        rows = project(
+            [(F(0), F(1), F(1), (0,), (4,))], points(0, F(1, 4), F(3, 4), 1), ("area",), 8
+        )
+        self.assertEqual([r[0].absolute for r in rows], [(1, 1), (8, 8), (7, 7)])
+
+    def test_shared_strips_enclose_a_transfer_on_either_side(self):
+        edges = [(F(0), F(0)), (F(3, 8), F(5, 8)), (F(1), F(1))]
+        rows = project([(F(0), F(1), F(1), (2,), (2,))], edges, ("mass",), 8)
+        for (dose,) in rows:
+            self.assertEqual(dose.absolute, (6, 10))
+        for boundary in (F(3, 8), F(1, 2), F(5, 8)):
+            for (d,), width in zip(rows, (boundary, 1 - boundary)):
+                self.assertLessEqual(d.absolute[0], 16 * width)
+                self.assertGreaterEqual(d.absolute[1], 16 * width)
+
+    def test_gapped_native_steps_and_overlapping_bins_reject(self):
+        with self.assertRaisesRegex(ValueError, "continuous native clock"):
+            project(
+                [(0, F(1, 2), F(1, 2), (1,), (1,)), (F(3, 4), 1, F(1, 4), (0,), (0,))],
+                points(0, 1),
+                ("area",),
+                64,
+            )
+        with self.assertRaisesRegex(ValueError, "ordered physical boundaries"):
+            project([], [(0, 0), (F(1, 4), F(3, 4)), (F(1, 2), 1), (2, 2)], ("area",), 64)
+        with self.assertRaisesRegex(ValueError, "complete projection domain"):
+            project([], points(0, 1), ("area",), 64)
+
+    def test_cancelling_momentum_errors_remain_in_the_time_bin_norm(self):
+        channel = "momentum_x"
+        empty = bands(channel)
+        measured = [
+            Dose(),
+            Dose(signed=(3, 3), absolute=(3, 3)),
+            Dose(signed=(-3, -3), absolute=(3, 3)),
+            Dose(),
+        ]
+        stats, rows = summarize_channel(channel, measured, [empty] * 4, empty, {}, 1, 1)
+        self.assertEqual(
+            stats["sum_absolute_errors_over_fixed_scale"]["surface_signed"], ["6", "6"]
+        )
+        self.assertFalse(stats["zero_exposure_passed"])
+        self.assertFalse(stats["passed"])
+        self.assertEqual(rows[1]["differences"]["surface_signed"], ["3", "3"])
+        self.assertEqual(rows[2]["differences"]["surface_signed"], ["-3", "-3"])
+
+    def test_pointwise_surface_exposure_and_net_exposure_remain_distinct(self):
+        name = "induction_z"
+        zero = bands(name)
+        target = bands(name, surface_abs=(5, 5))
+        stats, rows = summarize_channel(name, [Dose()] * 3, [zero, target, zero], target, {}, 1, 1)
+        self.assertEqual(stats["exposure_status"], "positive")
+        self.assertEqual(
+            stats["sum_absolute_errors_over_fixed_scale"]["surface_signed"], ["0", "0"]
+        )
+        self.assertEqual(rows[1]["differences"]["surface_cancellation"], ["5", "5"])
+        self.assertTrue(stats["passed"])
+
+    def test_absolute_gate_for_an_exact_zero_and_unresolved_nonnegative_exposure(self):
+        name = "induction_x"
+        zero = bands(name)
+        ok, _ = summarize_channel(name, [Dose()] * 3, [zero] * 3, zero, {}, 1, 1)
+        self.assertTrue(ok["passed"])
+        uncertain = bands(name, surface_abs=(0, 1))
+        bad, _ = summarize_channel(
+            name, [Dose()] * 3, [zero, uncertain, zero], uncertain, {}, 100000, 1
+        )
+        self.assertEqual(bad["exposure_status"], "unresolved")
+        self.assertFalse(bad["reference_width_passed"])
+
+    def test_reference_must_meet_both_fixed_and_relative_scales(self):
+        name = "momentum_z"
+        zero = bands(name)
+        narrow = bands(name, spatial=(0, 1), surface_abs=(20, 20))
+        fixed, _ = summarize_channel(name, [Dose()] * 3, [zero, narrow, zero], narrow, {}, 100, 1)
+        self.assertFalse(fixed["reference_width_passed"])
+        broad = bands(name, spatial=(0, 3), surface_abs=(20, 20))
+        relative, _ = summarize_channel(
+            name, [Dose()] * 3, [zero, broad, zero], broad, {}, 100000, 1
+        )
+        self.assertFalse(relative["reference_width_passed"])
+
+    def test_area_inside_and_whole_require_independent_positive_normalizations(self):
+        zero, target = {"Jarea": ZERO}, {"Jarea": (10000, 10000)}
+        rows = [
+            Dose(),
+            Dose(signed=(10000, 10000), absolute=(10000, 10000)),
+            Dose(signed=(101, 101), absolute=(101, 101)),
+        ]
+        info, _ = summarize_channel(
+            "area", rows, [zero, target, zero], target, {"Jarea": 1}, 1, 1000000
+        )
+        a = info["positive_transient"]["Jarea"]
+        self.assertEqual(a["inside_relative_error_upper"], "0")
+        self.assertEqual(a["whole_relative_error_upper"], "101/10000")
+        self.assertFalse(a["passed"])
+        with self.assertRaisesRegex(ValueError, "mandatory positive"):
+            summarize_channel("area", [Dose()] * 3, [zero] * 3, zero, {"Jarea": 0}, 1, 100)
+
+    def test_signed_zero_does_not_waive_positive_mass_and_root_budget(self):
+        zero = bands("mass")
+        positive = bands(
+            "mass", absolute=(10000, 10000), surface_net=(10000, 10000), surface_abs=(10000, 10000)
+        )
+        rows = [Dose(), Dose(absolute=(10000, 10000)), Dose()]
+        stats, _ = summarize_channel(
+            "mass",
+            rows,
+            [zero, positive, zero],
+            positive,
+            {"Jcent/mass": 1, "Jsurf/mass": 2},
+            1,
+            10**7,
+        )
+        self.assertTrue(stats["positive_transient"]["Jcent/mass"]["passed"])
+        self.assertFalse(stats["positive_transient"]["Jsurf/mass"]["passed"])
+        with self.assertRaisesRegex(ValueError, "mandatory positive"):
+            summarize_channel("mass", [Dose()] * 3, [zero] * 3, zero, {}, 1, 1)
+
+    def test_hex_endpoints_and_negative_directed_rounding(self):
+        self.assertEqual(outward((-F(1, 3), F(1, 3)), 8), (-3, 3))
+        self.assertEqual(decode_band(["-a", "a"]), (-10, 10))
+        for bad in (["-0", "a"], ["2", "1"], ["00", "a"]):
+            with self.assertRaisesRegex(ValueError, "canonical"):
+                decode_band(bad)
+
+    def test_oriented_geometric_sweep_uses_area_and_reported_normal_speed(self):
+        def word(x):
+            return struct.pack(">d", x).hex()
+
+        zero = word(0.0)
+        absent = "STAGE 0 " + zero + " " + zero + " 1 0 " + " ".join([zero] * 9)
+        face = f"FACE {GRID} 8 owner neighbour " + " ".join([zero] * 6 + [word(-2.0)])
+        present = f"STAGE {GRID} {word(1.)} {word(1.)} 0 1 " + " ".join([word(3.0)] + [zero] * 8)
+        step = f"STEP 0 {GRID} {word(1.)} {word(0.5)}"
+        raw = "\n".join([absent, face, present, step]).encode()
+        (result,) = native_steps(raw, F(1))
+        self.assertEqual(result[:3], (0, 1, 1))
+        self.assertEqual(dict(zip(CHANNELS, result[-1]))["sweep"], -6)
+        self.assertEqual(dict(zip(CHANNELS, result[-1]))["area"], 3)
+        with self.assertRaisesRegex(ValueError, "face/speed association"):
+            list(native_steps("\n".join([absent, present, step]).encode(), F(1)))
+
+    def test_error_trend_requires_separated_enclosures(self):
+        self.assertEqual(trend(("3/8", "1/2"), ("1/8", "1/4")), "decreased")
+        self.assertEqual(trend(("1/8", "1/4"), ("3/8", "1/2")), "increased")
+        self.assertEqual(trend(("1/8", "1/4"), ("1/5", "3/8")), "overlapping_bounds")
+        self.assertEqual(trend(("0", "0"), ("0", "0")), "unchanged")
+        with self.assertRaisesRegex(ValueError, "ordered nonnegative"):
+            trend(("0", "1"), ("2", "1"))
+
+    def test_ladder_cannot_mix_literals_or_reuse_a_native_identity(self):
+        def sample(level):
+            inputs = {
+                k: "p"
+                for k in (
+                    "literal.json",
+                    "certificate.json",
+                    "area.json",
+                    "mass.json",
+                    "initial.gz",
+                    "initial-review.json",
+                    "spacetime.json.gz",
+                    "native.gz",
+                    "native-review.json",
+                )
+            }
+            return dict(
+                level=level,
+                branch="contact-refined",
+                schema="m2c-analytic-exchange-spacetime-bins-v1",
+                face="toy",
+                passed=True,
+                positive_stages=2,
+                origins=dict(
+                    native_uuid=str(level),
+                    native_review_uuid="r" + str(level),
+                    inputs=inputs,
+                    branch="contact-refined",
+                    level=level,
+                    initial_uuid="initial",
+                    spacetime_uuid="oracle",
+                ),
+                bins=[dict(physical_left=i, physical_right=i + 1) for i in range(130)],
+                channels={
+                    k: dict(
+                        fixed_scale="1",
+                        sum_absolute_errors_over_fixed_scale={
+                            "surface_signed": [str(F(1, 2**level))] * 2
+                        },
+                    )
+                    for k in CHANNELS
+                },
+            )
+
+        inputs = list(map(sample, (8, 9, 10)))
+        self.assertEqual(ladder(inputs)["physical_surface_trend"], ["decreased", "decreased"])
+        changed = deepcopy(inputs)
+        changed[2]["origins"]["inputs"]["literal.json"] = "changed"
+        with self.assertRaisesRegex(ValueError, "same physical bins"):
+            ladder(changed)
+        inputs[2]["origins"]["native_uuid"] = inputs[1]["origins"]["native_uuid"]
+        with self.assertRaisesRegex(ValueError, "distinct complete"):
+            ladder(inputs)
