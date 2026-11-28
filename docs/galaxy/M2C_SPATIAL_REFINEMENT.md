@@ -32,3 +32,34 @@ REANA built revision `04013e0` with Rust 1.85.1 and passed workspace formatting,
 | 64 | 101.75 | 0.476 | 5.49 × 10⁻¹⁷ | 0.660 |
 
 Each time is one end-to-end native execution at two declared threads. Both runs at each size advance the identical initial condition for 16 timesteps. The small meshes reproduce the original method's large spatial error. [Case measurements and workflow IDs](results/m2c_spatial/04013e0b2e/results.json).
+
+## Spatial convergence
+
+The evolved helix reached **0.216% relative L1 magnetic-field error at 32³**, compared with 7.66% at 8³. The fitted spatial order was **2.57**. The separate 8³→16³ and 16³→32³ orders were 2.89 and 2.26. Both the registered minimum order of 1.8 and maximum finest error of 10% were met. The error at initialization decreased from 5.82% to 0.0561%. These measurements apply to this particular translating field and smooth separable deformation. [Full per-case results](results/m2c_spatial/04013e0b2e/results.json) · [Original comparison inputs](results/m2c_spatial/04013e0b2e/ladder.json).
+
+| Cells | Steps, primary / half timestep | Final L1 error, primary | Final L1 error, half timestep | Native seconds, primary / half timestep | Peak child RSS, MiB, primary / half timestep |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 512 | 16 / 32 | 7.65559% | 7.65533% | 2.70 / 5.21 | 29 / 29 |
+| 4,096 | 32 / 64 | 1.03379% | 1.03387% | 43.8 / 84.1 | 208 / 212 |
+| 32,768 | 64 / 128 | 0.215881% | 0.215907% | 758 / 1,534 | 1,692 / 1,722 |
+
+![Evolved and analytic vertical field compared on a 32³ moving mesh, with the signed error on a separate scale](results/m2c_spatial/04013e0b2e/field.png)
+
+The three visible layers carry the actual final cell averages of the vertical magnetic field. The first two panels share a color scale. The third resolves the signed difference across the same cells. Each native benchmark reference value was checked against a separate implementation of the analytic moving-cell integral.
+
+![Spatial magnetic-field errors and the RMS field difference when halving the timestep at each resolution](results/m2c_spatial/04013e0b2e/convergence.png)
+
+Halving the timestep changed the final magnetic vector by 4.45 × 10⁻⁷, 1.90 × 10⁻⁷ and 7.88 × 10⁻⁸ in volume-weighted RMS code units at the three resolutions. These paired comparisons separate the measured timestep sensitivity from the larger absolute error against the analytic solution.
+
+All six physical runs passed the configured mean, gas-budget, positive-state, geometric-conservation, projection-residual and magnetic-energy ledger checks. The largest relative geometric-conservation residual was 5.23 × 10⁻¹⁷. At 32³ and 64 steps the final divergence RMS values in code units were 0.00393 for the cell least-squares operator, 0.01054 for arithmetic face averaging and 0.00765 for the limited face reconstruction. The three diagnostics have distinct truncation errors. [8³ native outputs and reductions](results/m2c_spatial/04013e0b2e/level-8.tar.gz) · [16³ outputs](results/m2c_spatial/04013e0b2e/level-16.tar.gz) · [32³ outputs](results/m2c_spatial/04013e0b2e/level-32.tar.gz).
+
+### Reproduce the measured ladder and figures
+
+Within each original REANA workflow the release example took the field name, motion, total number of steps, boost index, planes per axis and thread count. For example, the primary 32³ command was `m2c-smooth-step advection deforming 64 0 32 2`. Each of the six workflows requested two CPUs and 8 GiB. The published archives include their native outputs, input hashes, timings and independent per-case reductions. A separate REANA job compared the field of each persistent cell across the two timestep choices. [Joint reduction receipt](results/m2c_spatial/04013e0b2e/reduction.json) · [Orders and paired field differences](results/m2c_spatial/04013e0b2e/summary.json).
+
+```sh
+data=docs/galaxy/results/m2c_spatial/04013e0b2e
+python3 scripts/review_m2c_spatial_ladder.py --published "$data" /tmp/m2c-spatial.json
+python3 scripts/plot_m2c_spatial.py /tmp/m2c-spatial.json /tmp/m2c-convergence.png
+python3 scripts/plot_m2c_spatial_field.py "$data/level-32.tar.gz" /tmp/m2c-field.png
+```

@@ -11,7 +11,7 @@ conservative evolution and direct gravity. [Parallel execution](docs/PARALLEL_HP
 It is independently written, rather than an AREPO fork.
 
 [Illustrated overview](docs/OVERVIEW.md) · [Results](#results-at-a-glance) · [The formalism](#the-formalism) ·
-[Code and execution](#code-and-execution) · [Roadmap](docs/GALAXY_MERGER_PLAN.md) ·
+[Code and execution](#code-and-execution) · [Roadmap](docs/ROADMAP.md) ·
 [Development history](HISTORY.md)
 
 ![Animated cutaway of a three-dimensional Voronoi mesh with prescribed generator motion](docs/images/mesh_motion_3d_preview/moving_mesh_3d.gif)
@@ -21,6 +21,13 @@ one cell highlighted. This independent kinematic illustration has no fluid
 or magnetic evolution. [Static figure, renderer and provenance](docs/MESH_MOTION_3D_PREVIEW.md).*
 
 ## Results at a glance
+
+**Moving 3D MHD.** On a smooth periodic deformation, the evolved magnetic helix reached
+0.216% relative L1 field error at 32³ cells, down from 7.66% at 8³. The measured spatial
+order was 2.57. The panels show the vertical magnetic field on the outer cell layers at
+time 1/32. The difference has its own color scale. [Six runs, convergence and raw outputs](docs/galaxy/M2C_SPATIAL_REFINEMENT.md#spatial-convergence).
+
+[![Evolved magnetic helix, analytic cell averages and signed error on a moving 32³ Voronoi mesh](docs/galaxy/results/m2c_spatial/04013e0b2e/field.png)](docs/galaxy/M2C_SPATIAL_REFINEMENT.md#spatial-convergence)
 
 **November 28, 2026. The MPI and Rayon reference reproduced serial results in 21 problem families.**
 One, two and four MPI ranks produced byte-identical scientific output, including shared-face fluxes,

@@ -51,7 +51,7 @@ The coarse meshes poorly resolved the magnetic helix. Its spatial error was alre
 
 ![Measured cell-average field components compared with the analytic helix on 27 and 64 cells, and the temporal convergence on 27 cells](results/m2c_smooth_step/advection.png)
 
-M2c remains open. The next spatial test is the registered 8³, 16³ and 32³ field-advection ladder with independently bounded physical errors. Further gates cover an independent same-ODE temporal reference, magnetic-energy transfer errors, physical fluxes across face births and removals, restart, and the 3D blast and vortex. [Moving-stage gates](MOVING_MHD_STAGE_SPEC.md#11-prospective-independent-reana-packets-and-next-review) · [Shared-face validation](M2C_SHARED_FACE_VALIDATION.md).
+The subsequent 8³, 16³ and 32³ runs measured a spatial order of 2.57 for this translating helix. The 27- and 64-cell results above remain the coarse reference. Other M2c gates cover an independent temporal reference, magnetic-energy transfer errors, physical fluxes across face births and removals, restart, and the 3D blast and vortex. [Spatial refinement](M2C_SPATIAL_REFINEMENT.md#spatial-convergence) · [Moving-stage gates](MOVING_MHD_STAGE_SPEC.md#11-prospective-independent-reana-packets-and-next-review) · [Shared-face validation](M2C_SHARED_FACE_VALIDATION.md).
 
 ### Reproduce the measurements
 
