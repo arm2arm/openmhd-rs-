@@ -1,0 +1,160 @@
+use super::*;
+#[path = "../../examples/support/event_material.rs"]
+mod event_material;
+use event_material::{InitialFields, tetra_harmonic};
+use std::f64::consts::TAU;
+
+fn profile() -> InitialFields {
+    InitialFields {
+        gamma: 5. / 3.,
+        pressure: 1.,
+        density: 1.,
+        density_amplitudes: [0.1, 0.07, 0.03],
+        potential_amplitude: 1e-3,
+        velocity: [0.2, -0.1, 0.05],
+        mean_field: [0.2, 0.1, -0.3],
+    }
+}
+
+#[test]
+fn tetrahedron_mode_matches_analytic_simplex_and_periodic_translation() {
+    // On the unit simplex x has density 3(1-x)^2.
+    let [s, c] = tetra_harmonic(0., [0., 1., 0., 0.]).unwrap();
+    assert!((s - 3. / TAU).abs() < 2e-14 && (c - 6. / TAU.powi(2)).abs() < 2e-14);
+    let rotated = tetra_harmonic(3.25, [0., 0., 1., 0.]).unwrap();
+    assert!((rotated[0] - c).abs() < 2e-14 && (rotated[1] + s).abs() < 2e-14);
+    let constant = tetra_harmonic(-0.125, [0.375; 4]).unwrap();
+    assert!((constant[0] - 1.).abs() < 1e-15 && constant[1].abs() < 1e-15);
+}
+
+#[test]
+fn material_rejects_unbounded_quadrature_and_invalid_physical_scales() {
+    assert!(tetra_harmonic(0., [0., 1., 0., f64::NAN]).is_err());
+    assert!(tetra_harmonic(0., [0., 64., 0., 0.]).is_err());
+    let bad = InitialFields {
+        density: 0.19,
+        ..profile()
+    };
+    assert!(bad.model().is_err());
+    let no_field = InitialFields {
+        potential_amplitude: 0.,
+        mean_field: [0.; 3],
+        ..profile()
+    };
+    assert!(no_field.model().is_err());
+}
+
+fn box_harmonic(x: f64) -> [f64; 2] {
+    let grid = [0.125, 0.4375, 0.8125];
+    let i = grid.iter().position(|&q| q == x).unwrap();
+    let lo = 0.5 * (x + grid[(i + 2) % 3] - if i == 0 { 1. } else { 0. });
+    let hi = 0.5 * (x + grid[(i + 1) % 3] + if i == 2 { 1. } else { 0. });
+    let width = TAU * (hi - lo);
+    [
+        ((TAU * lo).cos() - (TAU * hi).cos()) / width,
+        ((TAU * hi).sin() - (TAU * lo).sin()) / width,
+    ]
+}
+
+#[test]
+fn cell_integrals_match_separable_box_density_and_stored_curl_pressure() {
+    let f = profile();
+    let s = sites();
+    let sim = PeriodicMhd3::from_material_integrals(
+        domain(),
+        &s,
+        flow(&s),
+        f.model().unwrap(),
+        |g, owner| f.cell(g, owner),
+    )
+    .unwrap();
+    let mut total = [0.; 5];
+    let mut amplitude = 0_f64;
+    let mut mean = [0.; 3];
+    for (i, cell) in sim.geometry().cells().iter().enumerate() {
+        let modes = cell.generator.position.map(box_harmonic);
+        let rho = f.density
+            + mhd_core::dot(
+                f.density_amplitudes,
+                [modes[0][0], modes[1][1], modes[2][0]],
+            );
+        let q = sim.cells()[i].conserved;
+        let b = sim.field()[i];
+        let gas = sim.primitives()[i];
+        let e = f.pressure / (f.gamma - 1.)
+            + 0.5 * rho * mhd_core::dot(f.velocity, f.velocity)
+            + 0.5 * mhd_core::dot(b, b);
+        assert!((q[0] / cell.volume - rho).abs() < 2e-13);
+        assert!((q[4] / cell.volume - e).abs() < 2e-13);
+        assert!((gas.pressure - f.pressure).abs() < 2e-13);
+        for (k, &bk) in b.iter().enumerate() {
+            assert!((q[1 + k] / cell.volume - rho * f.velocity[k]).abs() < 2e-13);
+            mean[k] += cell.volume * bk;
+            amplitude = amplitude.max((bk - f.mean_field[k]).abs());
+        }
+        for (t, v) in total.iter_mut().zip(q) {
+            *t += v;
+        }
+    }
+    assert!(amplitude > 1e-5);
+    assert!(
+        mean.into_iter()
+            .zip(f.mean_field)
+            .all(|(b, h)| (b - h).abs() < 2e-13)
+    );
+    assert!((total[0] - 1_f64).abs() < 2e-13);
+    let scales = sim.conservation_scales();
+    assert_eq!(
+        scales,
+        [
+            total[0],
+            (2. * total[4] / total[0]).sqrt() * total[0],
+            scales[1],
+            scales[1],
+            total[4]
+        ]
+    );
+}
+
+#[test]
+fn material_initialization_preserves_uniform_state_and_rejects_negative_thermal_energy() {
+    let s = sites();
+    let m = model();
+    let material = |c: &CellGeometry3| CellMaterial3 {
+        gas_conserved: m
+            .eos
+            .conservative(Primitive {
+                density: 1.,
+                pressure: 1.,
+                velocity: m.reference_velocity,
+                magnetic: [0.; 3],
+            })
+            .unwrap()
+            .map(|x| x * c.volume),
+        potential: [0.; 3],
+        phi: 0.,
+    };
+    let old = PeriodicMhd3::new(domain(), &s, flow(&s), m, init).unwrap();
+    let mut new = PeriodicMhd3::from_material_integrals(domain(), &s, flow(&s), m, |g, r| {
+        Ok(material(g.cell(r)?))
+    })
+    .unwrap();
+    assert_eq!(old.field(), new.field());
+    for (a, b) in old.cells().iter().zip(new.cells()) {
+        assert!(
+            a.conserved
+                .into_iter()
+                .zip(b.conserved)
+                .all(|(x, y)| (x - y).abs() < 2e-15)
+        );
+    }
+    let scales = new.conservation_scales();
+    new.step(1. / 512.).unwrap();
+    assert_eq!(new.conservation_scales(), scales);
+    let rejection = PeriodicMhd3::from_material_integrals(domain(), &s, flow(&s), m, |g, r| {
+        let mut cell = material(g.cell(r)?);
+        cell.gas_conserved[4] = -1.;
+        Ok(cell)
+    });
+    assert!(matches!(rejection,Err(e) if e.to_string().contains("pressure")));
+}

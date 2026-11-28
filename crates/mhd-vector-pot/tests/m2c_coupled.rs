@@ -5,6 +5,8 @@ use std::collections::BTreeMap;
 
 #[path = "m2c_coupled/ledger.rs"]
 mod ledger;
+#[path = "m2c_coupled/material.rs"]
+mod material;
 #[path = "m2c_coupled/restart.rs"]
 mod restart;
 #[path = "m2c_coupled/spatial.rs"]

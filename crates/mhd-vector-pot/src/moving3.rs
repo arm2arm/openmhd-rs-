@@ -38,6 +38,14 @@ pub struct CellState3 {
     pub potential: Vec3,
     pub phi: f64,
 }
+/// Material integrals on one physical cell. The fifth component contains
+/// internal plus kinetic energy. Magnetic energy comes from the stored curl.
+#[derive(Clone, Copy, Debug)]
+pub struct CellMaterial3 {
+    pub gas_conserved: Conservative,
+    pub potential: Vec3,
+    pub phi: f64,
+}
 #[derive(Clone, Copy, Debug)]
 pub struct SolveReport {
     pub iterations: usize,
@@ -299,6 +307,41 @@ impl PeriodicMhd3 {
         Self::assemble(domain, sites, velocity, model, initial, None)
     }
 
+    /// Sample the material and potential on the same tessellation used by the
+    /// solver. Add V |B|² / 2 to each gas-energy integral using its discrete
+    /// cell-average B, including the configured mean field.
+    pub fn from_material_integrals(
+        domain: Domain3,
+        sites: &[Generator3],
+        velocity: BTreeMap<CellId, Vec3>,
+        model: Model3,
+        initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<CellMaterial3>,
+    ) -> Result<Self> {
+        Self::assemble_catalog(domain, sites, velocity, model, None, |epoch| {
+            let geometry = epoch.support.geometry();
+            let material = (0..geometry.cells().len())
+                .map(|i| initial(geometry, geometry.cell_ref(i)?))
+                .collect::<Result<Vec<_>>>()?;
+            let field =
+                epoch.magnetic_field(model.mean_field, material.iter().map(|s| s.potential))?;
+            let state = material
+                .into_iter()
+                .zip(geometry.cells())
+                .zip(&field)
+                .map(|((s, cell), &b)| {
+                    let mut conserved = s.gas_conserved;
+                    conserved[4] += 0.5 * cell.volume * dot(b, b);
+                    CellState3 {
+                        conserved,
+                        potential: s.potential,
+                        phi: s.phi,
+                    }
+                })
+                .collect();
+            Ok((state, field))
+        })
+    }
+
     fn assemble(
         domain: Domain3,
         sites: &[Generator3],
@@ -306,6 +349,28 @@ impl PeriodicMhd3 {
         model: Model3,
         initial: impl Fn(&CellGeometry3) -> Result<CellState3>,
         saved: Option<Continuation>,
+    ) -> Result<Self> {
+        Self::assemble_catalog(domain, sites, velocity, model, saved, |epoch| {
+            let state = epoch
+                .support
+                .geometry()
+                .cells()
+                .iter()
+                .map(initial)
+                .collect::<Result<Vec<_>>>()?;
+            let field =
+                epoch.magnetic_field(model.mean_field, state.iter().map(|s| s.potential))?;
+            Ok((state, field))
+        })
+    }
+
+    fn assemble_catalog(
+        domain: Domain3,
+        sites: &[Generator3],
+        velocity: BTreeMap<CellId, Vec3>,
+        model: Model3,
+        saved: Option<Continuation>,
+        initial: impl FnOnce(&Epoch) -> Result<(Vec<CellState3>, Vec<Vec3>)>,
     ) -> Result<Self> {
         if !model.field_scale.is_finite()
             || model.field_scale <= 0.
@@ -319,13 +384,7 @@ impl PeriodicMhd3 {
             return Err("periodic geometry and finite frame/mean are required".into());
         }
         let epoch = Epoch::new(domain, sites, &velocity)?;
-        let state = epoch
-            .support
-            .geometry()
-            .cells()
-            .iter()
-            .map(initial)
-            .collect::<Result<Vec<_>>>()?;
+        let (state, field) = initial(&epoch)?;
         let current = totals(&state);
         let Continuation {
             time,
@@ -354,7 +413,7 @@ impl PeriodicMhd3 {
         {
             return Err("invalid accepted time, gauge, initial totals or auxiliary origin".into());
         }
-        let closure = epoch.close(&model, &state, origin.position)?;
+        let closure = epoch.close_with_field(&model, &state, origin.position, field)?;
         let staged = epoch.rates(&state, &closure, &model, &velocity)?;
         let momentum_scale =
             initial_totals[0] * (2. * initial_totals[4] / initial_totals[0]).sqrt();
@@ -401,6 +460,10 @@ impl PeriodicMhd3 {
     }
     pub fn primitives(&self) -> &[mhd_core::Primitive] {
         &self.closure.gas
+    }
+    /// Initial scales for the five conservative components, in their stored order.
+    pub fn conservation_scales(&self) -> Conservative {
+        self.budget_scales
     }
     pub fn timestep_limit(&self) -> f64 {
         self.staged.timestep_limit
