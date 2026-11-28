@@ -2,7 +2,6 @@
 
 import argparse
 import gzip
-import itertools
 import json
 from fractions import Fraction as F
 from pathlib import Path
@@ -82,7 +81,7 @@ def coverage(raw, certificate, level, branch, witness):
     if positive:
         times = [F(t, scale) for t in positive]
         largest_middle = max(
-            (y - x for x, y in itertools.pairwise(times)), default=F(0)
+            (times[i] - times[i - 1] for i in range(1, len(times))), default=F(0)
         )
         largest = (
             max(times[0] - b, c - times[-1], largest_middle),
