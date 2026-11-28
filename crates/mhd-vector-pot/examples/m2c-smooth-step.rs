@@ -18,6 +18,7 @@ enum Field {
     ForceFree,
     Alfven,
     LowBeta,
+    StationaryHelix,
 }
 #[derive(Clone, Copy)]
 enum Motion {
@@ -45,11 +46,18 @@ impl Case {
         w.usize(completed);
         w.finish()
     }
+    fn base_velocity(self) -> Vec3 {
+        if self.field == Field::StationaryHelix {
+            [0.; 3]
+        } else {
+            [1., 0.5, -0.25]
+        }
+    }
     fn gas_velocity(self) -> Vec3 {
-        sum([1., 0.5, -0.25], self.boost)
+        sum(self.base_velocity(), self.boost)
     }
     fn guide(self) -> f64 {
-        if self.field == Field::ForceFree {
+        if matches!(self.field, Field::ForceFree | Field::StationaryHelix) {
             0.
         } else {
             0.5
@@ -91,7 +99,7 @@ impl Case {
         };
         let w = match self.motion {
             Motion::Fixed => 0.,
-            Motion::Comoving => [1., 0.5, -0.25][axis],
+            Motion::Comoving => self.base_velocity()[axis],
             Motion::Deforming => {
                 [-0.125, 0.25, -0.0625][axis] + [-0.5, 0.375, 0.125, 0.][(j + axis) % self.n % 4]
             }
@@ -123,20 +131,32 @@ impl Case {
         let (center, width) = self.center_width(id, t);
         let flow = self.gas_velocity();
         let volume = width.iter().product::<f64>();
+        // Both circular modes have k=(1,1,m). The lab-stationary run has
+        // a different vertical harmonic and the same deforming mesh path.
+        let m: f64 = if self.field == Field::StationaryHelix {
+            2.
+        } else {
+            1.
+        };
+        let wave = [1., 1., m];
+        let wave_norm = (2. + m * m).sqrt();
         let phase = TAU
-            * ((0..3).map(|k| center[k] - flow[k] * t).sum::<f64>()
-                - 3.0_f64.sqrt() * self.guide() * t);
+            * ((0..3)
+                .map(|k| wave[k] * (center[k] - flow[k] * t))
+                .sum::<f64>()
+                - wave_norm * self.guide() * t);
         let (s, c) = phase.sin_cos();
         let e = [1. / 2.0_f64.sqrt(), -1. / 2.0_f64.sqrt(), 0.];
-        let f = [
-            1. / 6.0_f64.sqrt(),
-            1. / 6.0_f64.sqrt(),
-            -2. / 6.0_f64.sqrt(),
-        ];
+        let perpendicular_norm = (2. * (2. + m * m)).sqrt();
+        let f = [m, m, -2.].map(|v| v / perpendicular_norm);
         let b: Vec3 = std::array::from_fn(|k| self.amplitude() * (c * e[k] + s * f[k]));
         let form = width
-            .iter()
-            .map(|h| (PI * h).sin() / (PI * h))
+            .into_iter()
+            .zip(wave)
+            .map(|(h, k)| {
+                let arg = PI * h * k;
+                arg.sin() / arg
+            })
             .product::<f64>();
         let bbar = b.map(|x| form * x);
         let v_wave = matches!(self.field, Field::Alfven | Field::LowBeta);
@@ -156,7 +176,7 @@ impl Case {
             + 0.5 * (self.guide().powi(2) + self.amplitude().powi(2));
         let state = CellState3 {
             conserved: [1., mean_v[0], mean_v[1], mean_v[2], energy].map(|x| x * volume),
-            potential: b.map(|v| -v / (TAU * 3.0_f64.sqrt())),
+            potential: b.map(|v| -v / (TAU * wave_norm)),
             phi: 0.,
         };
         (state, sum(self.mean(), bbar), center, width)
@@ -356,6 +376,7 @@ fn main() -> Result<()> {
     let field = match args[0].as_str() {
         "uniform" => Field::Uniform,
         "advection" => Field::ForceFree,
+        "stationary" => Field::StationaryHelix,
         "alfven" => Field::Alfven,
         "low-beta" => Field::LowBeta,
         _ => return Err("unknown field".into()),

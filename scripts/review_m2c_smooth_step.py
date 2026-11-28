@@ -29,10 +29,11 @@ def delta(a, b):
     return [x-y for x, y in zip(a, b)]
 
 
-def cell_oracle(case, n, i, t):
+def cell_oracle(case, n, i, t, phase_shift=0.):
     field, motion, _, boost_index, _, _ = case
     boost = BOOSTS[int(boost_index)]
-    u = [1+boost[0], .5+boost[1], -.25+boost[2]]
+    base_flow = (0,0,0) if field == "stationary" else (1,.5,-.25)
+    u = [a+b for a,b in zip(base_flow,boost)]
     idx = [i % n, i // n % n, i // n**2]
     def base_position(axis, p, size):
         shift, j = divmod(p, size)
@@ -54,12 +55,14 @@ def cell_oracle(case, n, i, t):
         left, here, right = [position(axis, k) for k in (j-1, j, j+1)]
         center.append((left+2*here+right)/4)
         width.append((right-left)/2)
-    guide = 0 if field == 'advection' else .5
+    guide = 0 if field in ('advection','stationary') else .5
     amp = 0 if field == 'uniform' else .05
-    phase = math.tau*(SUM(center)-t*(SUM(u)+math.sqrt(3)*guide))
-    cc, ss = amp*math.cos(phase)/math.sqrt(2), amp*math.sin(phase)/math.sqrt(6)
-    bpoint = [cc+ss,-cc+ss,-2*ss]
-    sinc = math.prod(math.sin(math.pi*h)/(math.pi*h) for h in width)
+    k = (1,1,2) if field == 'stationary' else (1,1,1)
+    k_norm = norm(k)
+    phase = math.tau*(SUM(a*b for a,b in zip(k,center))-t*(SUM(a*b for a,b in zip(k,u))+k_norm*guide)) + phase_shift
+    cc, ss = amp*math.cos(phase)/math.sqrt(2), amp*math.sin(phase)/math.sqrt(2*SUM(v*v for v in k))
+    bpoint = [cc+k[2]*ss,-cc+k[2]*ss,-2*ss]
+    sinc = math.prod(math.sin(math.pi*h*v)/(math.pi*h*v) for h,v in zip(width,k))
     db = [sinc*v for v in bpoint]
     wave = field in ('alfven','low-beta')
     vel = [v-x*wave for v,x in zip(u,db)]
@@ -69,7 +72,7 @@ def cell_oracle(case, n, i, t):
         energy += .5*amp**2-SUM(v*b for v,b in zip(u,db))
     vol = math.prod(width)
     return dict(volume=vol, position=center, width=width, q=[vol*v for v in [1,*vel,energy]],
-                b=[v+guide/math.sqrt(3) for v in db], a=[-v/(math.tau*math.sqrt(3)) for v in bpoint])
+                b=[v+guide/math.sqrt(3) for v in db], a=[-v/(math.tau*k_norm) for v in bpoint])
 
 
 def field_rms(cells, reference):
@@ -126,7 +129,7 @@ def decode(case, raw):
     mass,energy=summed(start,0),summed(start,4)
     scales=[mass,*[mass*math.sqrt(2*energy/mass)]*3,energy]
     budget=max(abs(summed(start,k)-summed(end,k))/scale for k,scale in enumerate(scales))
-    guide=0 if fields=='advection' else .5
+    guide=0 if fields in ('advection','stationary') else .5
     mean=[guide/math.sqrt(3)]*3
     scale=guide+.05
     actual_mean=lambda c:[SUM(a['volume']*a['b'][j] for a in c)/SUM(a['volume'] for a in c) for j in range(3)]
@@ -156,7 +159,8 @@ def decode(case, raw):
             cell=end[int(r[1])]
             mismatches.append(cell['volume']*norm(delta(r[5:8],cell['b']))**2)
     require(len(group['GAUGE'])==1 and len(group['GAUGE'][0])==9,'constant gauge/origin')
-    u=[1+BOOSTS[bi][0],.5+BOOSTS[bi][1],-.25+BOOSTS[bi][2]]
+    base_flow = (0,0,0) if fields == "stationary" else (1,.5,-.25)
+    u=[a+b for a,b in zip(base_flow,BOOSTS[bi])]
     k_ref=[END*(u[(j+1)%3]*mean[(j+2)%3]-u[(j+2)%3]*mean[(j+1)%3]) for j in range(3)]
     require(max(map(abs,delta(group['GAUGE'][0][:3],k_ref)))<1e-12,'constant gauge advance')
     minp=min(stages_min_p,min(c['p'] for c in start+end))

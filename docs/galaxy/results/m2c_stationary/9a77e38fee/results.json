@@ -1,0 +1,641 @@
+{
+  "cases": {
+    "p9a77e3-n16-s32": {
+      "metrics": {
+        "absolute_transfer": [
+          0.00010172449383170317,
+          5.141407214094806e-05,
+          2.2179171023136204e-05
+        ],
+        "analytic_agreement": {
+          "final": {
+            "absolute_rms": 0.0022258003344349077,
+            "alignment_cosine": 0.9996613620811714,
+            "relative_rms": 0.046472750926299336
+          },
+          "initial": {
+            "absolute_rms": 0.0018829159536410346,
+            "alignment_cosine": 0.9997563952343256,
+            "relative_rms": 0.039196795783834816
+          }
+        },
+        "checks_pass": true,
+        "divergence_rms": [
+          0.022283071793534684,
+          0.027142631486816587,
+          0.036975591712664985
+        ],
+        "final_EB": 0.0010595822466285035,
+        "final_analytic_field_rms": 0.0022258003344349077,
+        "finite_target_rms": 1.8827972890606406e-05,
+        "gas_budget": 9.407253060140804e-23,
+        "gcl": 2.5164931818442822e-17,
+        "geometry_error": 0.0,
+        "initial_EB": 0.001079719592006672,
+        "initial_analytic_field_rms": 0.0018829159536410346,
+        "initial_stationary_control": {
+          "half_box_potential_difference": 7.209944447028604e-18,
+          "relative_potential_amplitude_error": 2.220446049250313e-16,
+          "velocity_max": 0.0
+        },
+        "max_iterations": 32,
+        "mean_error": 5.488773498207866e-18,
+        "min_density": 0.9999795855017235,
+        "min_pressure": 1.0000566925779781,
+        "n": 16,
+        "normal_residual": 7.956038721624316e-12,
+        "partition_residual": 2.824176418294203e-17,
+        "relative_l1": {
+          "final": 0.04435286711646443,
+          "initial": 0.0372391313474617
+        },
+        "signed_transfer": [
+          -2.446940349914405e-06,
+          -3.312358552146504e-05,
+          1.5433180493210926e-05
+        ],
+        "steps": 32,
+        "translated_reference_l1": 0.1967113219716657,
+        "uniform_drift": 0.0
+      },
+      "native": "d9299a5b-e90a-4c6f-9bc8-0138437434c2",
+      "overlap_max_abs": null,
+      "peak_rss_kib": 212680,
+      "review": "79ecbf20-f04b-4df3-ac46-5613094fbb0d",
+      "seconds": 43.05627280380577
+    },
+    "p9a77e3-n16-s64": {
+      "metrics": {
+        "absolute_transfer": [
+          0.0001017098024577371,
+          5.139392322698229e-05,
+          2.2170280447888e-05
+        ],
+        "analytic_agreement": {
+          "final": {
+            "absolute_rms": 0.0022258006138249566,
+            "alignment_cosine": 0.9996613588372731,
+            "relative_rms": 0.04647275675971752
+          },
+          "initial": {
+            "absolute_rms": 0.0018829159536410346,
+            "alignment_cosine": 0.9997563952343256,
+            "relative_rms": 0.039196795783834816
+          }
+        },
+        "checks_pass": true,
+        "divergence_rms": [
+          0.022283068246516286,
+          0.027142624667978486,
+          0.03697564072490502
+        ],
+        "final_EB": 0.0010595824096415578,
+        "final_analytic_field_rms": 0.0022258006138249566,
+        "finite_target_rms": 9.424012231732174e-06,
+        "gas_budget": 7.467174943313479e-23,
+        "gcl": 6.775173951119221e-18,
+        "geometry_error": 0.0,
+        "initial_EB": 0.001079719592006672,
+        "initial_analytic_field_rms": 0.0018829159536410346,
+        "initial_stationary_control": {
+          "half_box_potential_difference": 7.209944447028604e-18,
+          "relative_potential_amplitude_error": 2.220446049250313e-16,
+          "velocity_max": 0.0
+        },
+        "max_iterations": 32,
+        "mean_error": 5.251604272976662e-18,
+        "min_density": 0.9999795918389528,
+        "min_pressure": 1.0000567037105572,
+        "n": 16,
+        "normal_residual": 7.955987253563351e-12,
+        "partition_residual": 6.589744976019807e-17,
+        "relative_l1": {
+          "final": 0.04435285506016989,
+          "initial": 0.0372391313474617
+        },
+        "signed_transfer": [
+          -2.4518717264820387e-06,
+          -3.3098519965091654e-05,
+          1.5413209326459503e-05
+        ],
+        "steps": 64,
+        "translated_reference_l1": 0.19671129526628756,
+        "uniform_drift": 0.0
+      },
+      "native": "492dd6ed-ea6d-4584-973e-c564fdf80635",
+      "overlap_max_abs": null,
+      "peak_rss_kib": 212896,
+      "review": "8eff9da1-6d17-49b0-b757-5392b20fa2a7",
+      "seconds": 88.45209098886698
+    },
+    "p9a77e3-n3-s16": {
+      "metrics": {
+        "absolute_transfer": [
+          6.302008511019281e-07,
+          8.347026805238335e-06,
+          2.518731825237892e-06
+        ],
+        "analytic_agreement": {
+          "final": {
+            "absolute_rms": 0.033757585529952124,
+            "alignment_cosine": -0.9904595402420322,
+            "relative_rms": 1.198511420148163
+          },
+          "initial": {
+            "absolute_rms": 0.03477181909728355,
+            "alignment_cosine": -0.9973448016849,
+            "relative_rms": 1.2329636706006284
+          }
+        },
+        "checks_pass": true,
+        "divergence_rms": [
+          0.0005177905095544483,
+          0.0001154856267997296,
+          0.0003589298760442518
+        ],
+        "final_EB": 1.588314973138574e-05,
+        "final_analytic_field_rms": 0.033757585529952124,
+        "finite_target_rms": 2.422085700584747e-05,
+        "gas_budget": 0.0,
+        "gcl": 8.257044365478151e-19,
+        "geometry_error": 0.0,
+        "initial_EB": 2.1675684292650665e-05,
+        "initial_analytic_field_rms": 0.03477181909728355,
+        "max_iterations": 12,
+        "mean_error": 3.1170812458958252e-18,
+        "min_density": 0.9999995222211597,
+        "min_pressure": 1.0008187107010686,
+        "n": 3,
+        "normal_residual": 8.25164351779378e-12,
+        "partition_residual": 7.815512865183172e-17,
+        "relative_l1": {
+          "final": 1.1987060883242115,
+          "initial": 1.2331232961657947
+        },
+        "signed_transfer": [
+          3.576041873551675e-08,
+          -8.347026805238335e-06,
+          2.518731825237892e-06
+        ],
+        "steps": 16,
+        "uniform_drift": 0.0
+      },
+      "native": "e60e04f3-d0c6-43a4-a5a2-61447907cbb8",
+      "overlap_max_abs": {
+        "CELL_LEDGER": 3.469446951953614e-18,
+        "FINAL": 1.0516761073109393e-17,
+        "GAUGE": 0.0,
+        "INITIAL": 1.734723475976807e-18,
+        "STAGE": 6.201222874438665e-17
+      },
+      "peak_rss_kib": 23232,
+      "review": "caa71a16-fb45-4266-bf8d-abefd50add8c",
+      "seconds": 0.1875838851556182
+    },
+    "p9a77e3-n32-s128": {
+      "metrics": {
+        "absolute_transfer": [
+          0.00011733232322833604,
+          0.000136095160489122,
+          6.964844733123884e-06
+        ],
+        "analytic_agreement": {
+          "final": {
+            "absolute_rms": 0.0002808020357816474,
+            "alignment_cosine": 0.9999919377472858,
+            "relative_rms": 0.0056779951191709
+          },
+          "initial": {
+            "absolute_rms": 0.00018948260142308702,
+            "alignment_cosine": 0.9999954577483993,
+            "relative_rms": 0.003827898201905651
+          }
+        },
+        "checks_pass": true,
+        "divergence_rms": [
+          0.009344354551112334,
+          0.014917337279879277,
+          0.013135938445547949
+        ],
+        "final_EB": 0.001213052480757154,
+        "final_analytic_field_rms": 0.0002808020357816474,
+        "finite_target_rms": 1.8442152787020669e-06,
+        "gas_budget": 3.640746603489169e-23,
+        "gcl": 1.3543721919762119e-17,
+        "geometry_error": 0.0,
+        "initial_EB": 0.00121935990487082,
+        "initial_analytic_field_rms": 0.00018948260142308702,
+        "initial_stationary_control": {
+          "half_box_potential_difference": 7.209944447028604e-18,
+          "relative_potential_amplitude_error": 2.220446049250313e-16,
+          "velocity_max": 0.0
+        },
+        "max_iterations": 34,
+        "mean_error": 5.084315265893938e-18,
+        "min_density": 0.9999822946569724,
+        "min_pressure": 0.9999988925928195,
+        "n": 32,
+        "normal_residual": 7.468115959902847e-12,
+        "partition_residual": 1.0141944950390117e-16,
+        "relative_l1": {
+          "final": 0.0052227391005017325,
+          "initial": 0.0034633881079710557
+        },
+        "signed_transfer": [
+          -5.924227582986789e-07,
+          -8.421465319479821e-06,
+          2.7064639641126782e-06
+        ],
+        "steps": 128,
+        "translated_reference_l1": 0.195867279825661,
+        "uniform_drift": 0.0
+      },
+      "native": "eaa42170-35c1-4e21-b025-a6b108982df5",
+      "overlap_max_abs": null,
+      "peak_rss_kib": 1756216,
+      "review": "f25d85e3-ca06-4216-8a08-6b171875d2ce",
+      "seconds": 1569.8604332837276
+    },
+    "p9a77e3-n32-s64": {
+      "metrics": {
+        "absolute_transfer": [
+          0.0001173421837285646,
+          0.00013608352596130763,
+          6.965431593485339e-06
+        ],
+        "analytic_agreement": {
+          "final": {
+            "absolute_rms": 0.00028079904310991324,
+            "alignment_cosine": 0.9999919381474852,
+            "relative_rms": 0.005677934605451856
+          },
+          "initial": {
+            "absolute_rms": 0.00018948260142308702,
+            "alignment_cosine": 0.9999954577483993,
+            "relative_rms": 0.003827898201905651
+          }
+        },
+        "checks_pass": true,
+        "divergence_rms": [
+          0.009344361078550535,
+          0.014917344064684318,
+          0.013135904774424948
+        ],
+        "final_EB": 0.0012130524473866807,
+        "final_analytic_field_rms": 0.00028079904310991324,
+        "finite_target_rms": 3.6853858179463793e-06,
+        "gas_budget": 3.7104413551389396e-23,
+        "gcl": 5.2293815190192625e-17,
+        "geometry_error": 0.0,
+        "initial_EB": 0.00121935990487082,
+        "initial_analytic_field_rms": 0.00018948260142308702,
+        "initial_stationary_control": {
+          "half_box_potential_difference": 7.209944447028604e-18,
+          "relative_potential_amplitude_error": 2.220446049250313e-16,
+          "velocity_max": 0.0
+        },
+        "max_iterations": 34,
+        "mean_error": 4.974200982750879e-18,
+        "min_density": 0.9999822913555811,
+        "min_pressure": 0.9999988895687381,
+        "n": 32,
+        "normal_residual": 7.468184624960611e-12,
+        "partition_residual": 9.030498928429556e-17,
+        "relative_l1": {
+          "final": 0.0052226976505713955,
+          "initial": 0.0034633881079710557
+        },
+        "signed_transfer": [
+          -5.275375342998973e-07,
+          -8.489612155915147e-06,
+          2.7096922060759407e-06
+        ],
+        "steps": 64,
+        "translated_reference_l1": 0.19586727514251115,
+        "uniform_drift": 0.0
+      },
+      "native": "63eca6aa-fff1-4347-bc84-de77c799c304",
+      "overlap_max_abs": null,
+      "peak_rss_kib": 1726120,
+      "review": "d00c80ac-b943-4060-8592-f23cbb46e4a9",
+      "seconds": 775.7099253600463
+    },
+    "p9a77e3-n4-s16": {
+      "metrics": {
+        "absolute_transfer": [
+          4.23394725129126e-06,
+          3.123798947039053e-05,
+          1.1920734898624307e-05
+        ],
+        "analytic_agreement": {
+          "final": {
+            "absolute_rms": 0.02378163027341318,
+            "alignment_cosine": 0.9977447307595168,
+            "relative_rms": 0.6594698899751786
+          },
+          "initial": {
+            "absolute_rms": 0.02238340223271561,
+            "alignment_cosine": 0.9991185100329143,
+            "relative_rms": 0.6175558421731167
+          }
+        },
+        "checks_pass": true,
+        "divergence_rms": [
+          0.0038098979324096118,
+          0.005321365750691434,
+          0.01585158291590725
+        ],
+        "final_EB": 7.591935335758514e-05,
+        "final_analytic_field_rms": 0.02378163027341318,
+        "finite_target_rms": 4.8992349077916124e-05,
+        "gas_budget": 0.0,
+        "gcl": 1.2344297089623803e-18,
+        "geometry_error": 0.0,
+        "initial_EB": 9.634896243553129e-05,
+        "initial_analytic_field_rms": 0.02238340223271561,
+        "max_iterations": 18,
+        "mean_error": 6.2341624917916505e-18,
+        "min_density": 0.99999450931488,
+        "min_pressure": 1.000743410770466,
+        "n": 4,
+        "normal_residual": 9.858849936614126e-12,
+        "partition_residual": 7.033042605485778e-17,
+        "relative_l1": {
+          "final": 0.6599033330436921,
+          "initial": 0.61785775743149
+        },
+        "signed_transfer": [
+          -1.1123545061799198e-06,
+          -3.123798947039053e-05,
+          1.1920734898624307e-05
+        ],
+        "steps": 16,
+        "uniform_drift": 0.0
+      },
+      "native": "fec12fa7-4ef9-4b1d-b4ef-9ae88ff0254f",
+      "overlap_max_abs": {
+        "CELL_LEDGER": 5.204170427930421e-18,
+        "FINAL": 3.9898639947466563e-17,
+        "GAUGE": 0.0,
+        "INITIAL": 1.734723475976807e-17,
+        "STAGE": 5.481916946734743e-17
+      },
+      "peak_rss_kib": 23512,
+      "review": "b0cd10fa-9fdf-4d06-a490-346b62c17767",
+      "seconds": 0.386020353063941
+    },
+    "p9a77e3-n8-s16": {
+      "metrics": {
+        "absolute_transfer": [
+          3.223801882152383e-05,
+          3.26267480892805e-05,
+          1.3490820001620495e-05
+        ],
+        "analytic_agreement": {
+          "final": {
+            "absolute_rms": 0.015024588495227604,
+            "alignment_cosine": 0.9970485693938712,
+            "relative_rms": 0.3548167276848668
+          },
+          "initial": {
+            "absolute_rms": 0.014502612272423514,
+            "alignment_cosine": 0.9974719702822621,
+            "relative_rms": 0.3404114596299663
+          }
+        },
+        "checks_pass": true,
+        "divergence_rms": [
+          0.02230690282863259,
+          0.024368966413949148,
+          0.0342020494874515
+        ],
+        "final_EB": 0.00037952897072484807,
+        "final_analytic_field_rms": 0.015024588495227604,
+        "finite_target_rms": 2.8699287551099266e-05,
+        "gas_budget": 1.40586667996776e-22,
+        "gcl": 1.2751683434927492e-17,
+        "geometry_error": 0.0,
+        "initial_EB": 0.0004007953721528042,
+        "initial_analytic_field_rms": 0.014502612272423514,
+        "initial_stationary_control": {
+          "half_box_potential_difference": 7.209944447028604e-18,
+          "relative_potential_amplitude_error": 2.220446049250313e-16,
+          "velocity_max": 0.0
+        },
+        "max_iterations": 26,
+        "mean_error": 4.065758146820642e-18,
+        "min_density": 0.9999811544011112,
+        "min_pressure": 1.0004942047951113,
+        "n": 8,
+        "normal_residual": 9.479452092280556e-12,
+        "partition_residual": 1.1834928330498924e-16,
+        "relative_l1": {
+          "final": 0.35491850146272375,
+          "initial": 0.34041063462706006
+        },
+        "signed_transfer": [
+          -2.05478755283039e-06,
+          -3.26267480892805e-05,
+          1.3415134214154718e-05
+        ],
+        "steps": 16,
+        "translated_reference_l1": 0.38889721227950147,
+        "uniform_drift": 0.0
+      },
+      "native": "54b85608-fa0b-452a-97fc-ea08040e97ed",
+      "overlap_max_abs": null,
+      "peak_rss_kib": 29588,
+      "review": "30b5189f-6396-409c-9bcf-2cb27d8b3f9a",
+      "seconds": 2.791727083735168
+    },
+    "p9a77e3-n8-s32": {
+      "metrics": {
+        "absolute_transfer": [
+          3.221916307218766e-05,
+          3.264250002227843e-05,
+          1.350056099736634e-05
+        ],
+        "analytic_agreement": {
+          "final": {
+            "absolute_rms": 0.0150245857724653,
+            "alignment_cosine": 0.9970485700334398,
+            "relative_rms": 0.3548166633848288
+          },
+          "initial": {
+            "absolute_rms": 0.014502612272423514,
+            "alignment_cosine": 0.9974719702822621,
+            "relative_rms": 0.3404114596299663
+          }
+        },
+        "checks_pass": true,
+        "divergence_rms": [
+          0.022306908575352398,
+          0.024368970381471514,
+          0.03420204270493692
+        ],
+        "final_EB": 0.00037952904615845914,
+        "final_analytic_field_rms": 0.0150245857724653,
+        "finite_target_rms": 1.4345011564536581e-05,
+        "gas_budget": 1.2948772052334631e-22,
+        "gcl": 3.703289126887141e-18,
+        "geometry_error": 0.0,
+        "initial_EB": 0.0004007953721528042,
+        "initial_analytic_field_rms": 0.014502612272423514,
+        "initial_stationary_control": {
+          "half_box_potential_difference": 7.209944447028604e-18,
+          "relative_potential_amplitude_error": 2.220446049250313e-16,
+          "velocity_max": 0.0
+        },
+        "max_iterations": 26,
+        "mean_error": 6.911788849595091e-18,
+        "min_density": 0.9999811598879677,
+        "min_pressure": 1.0004942494347915,
+        "n": 8,
+        "normal_residual": 9.740337679330486e-12,
+        "partition_residual": 1.690704047214132e-17,
+        "relative_l1": {
+          "final": 0.3549184368611733,
+          "initial": 0.34041063462706006
+        },
+        "signed_transfer": [
+          -2.0486493468797604e-06,
+          -3.264250002227843e-05,
+          1.3424823374813128e-05
+        ],
+        "steps": 32,
+        "translated_reference_l1": 0.38889715052716917,
+        "uniform_drift": 0.0
+      },
+      "native": "5df8c0a8-851a-42f0-8893-98ac6da075ad",
+      "overlap_max_abs": null,
+      "peak_rss_kib": 29932,
+      "review": "d02793f2-88aa-41f0-985f-5e872c73d03d",
+      "seconds": 5.06141900178045
+    },
+    "t9a77e3-screen0": {
+      "native": "0eab848c-5853-4c61-8eda-5d26e12b5879",
+      "peak_rss_kib": 34240,
+      "seconds": 4.7518709329888225,
+      "selector": "moving3::projection::tests::moving_screen_matches_independent_face_actions_and_normal_residual"
+    },
+    "t9a77e3-step0": {
+      "native": "3bdf05ba-b362-4736-abd7-7026f39d6cf6",
+      "peak_rss_kib": 25948,
+      "seconds": 0.09343243204057217,
+      "selector": "finite_step_preserves_uniform_gas_and_advances_constant_gauge"
+    },
+    "t9a77e3-step1": {
+      "native": "acfe59ce-d628-4325-a842-acb3de9a246a",
+      "peak_rss_kib": 25108,
+      "seconds": 0.09032452804967761,
+      "selector": "nonpositive_thermal_energy_is_rejected_at_initialization"
+    },
+    "t9a77e3-step10": {
+      "native": "fbc11a63-94f8-465b-87c7-6e63c345ac3b",
+      "peak_rss_kib": 25588,
+      "seconds": 1.4897139519453049,
+      "selector": "spatial::product_matches_all_pairs_oriented_support_and_motion_across_seams"
+    },
+    "t9a77e3-step11": {
+      "native": "aeff611b-ea8b-4117-a6fa-eb92be30920a",
+      "peak_rss_kib": 25868,
+      "seconds": 0.14243708364665508,
+      "selector": "spatial::product_matches_periodic_self_and_two_plane_images"
+    },
+    "t9a77e3-step12": {
+      "native": "0e8cb94b-3313-4a89-996b-13db6b9ad6cc",
+      "peak_rss_kib": 25944,
+      "seconds": 0.09607985382899642,
+      "selector": "spatial::sparse_grounded_correction_closes_deforming_product_cells"
+    },
+    "t9a77e3-step13": {
+      "native": "1e779701-1c66-4d9a-8477-f7d1a2160f39",
+      "peak_rss_kib": 25860,
+      "seconds": 4.75377609487623,
+      "selector": "unproved_irregular_deformation_keeps_the_accepted_epoch"
+    },
+    "t9a77e3-step2": {
+      "native": "fdf420d3-f45c-4387-93a1-fa7e64826698",
+      "peak_rss_kib": 25012,
+      "seconds": 0.0916930022649467,
+      "selector": "rejected_timestep_preserves_state_origin_gauge_and_geometry"
+    },
+    "t9a77e3-step3": {
+      "native": "5cafd842-1e87-4201-ba10-6c698a59e19b",
+      "peak_rss_kib": 26296,
+      "seconds": 0.15000136476010084,
+      "selector": "restart::corrupt_truncated_and_foreign_format_checkpoints_are_rejected"
+    },
+    "t9a77e3-step4": {
+      "native": "2a45fbde-fd16-4501-bcde-8ed7d76ef06a",
+      "peak_rss_kib": 26468,
+      "seconds": 0.24037882685661316,
+      "selector": "restart::exact_restart_rebuilds_new_epoch_and_matches_every_subsequent_checkpoint"
+    },
+    "t9a77e3-step5": {
+      "native": "a0b079dd-c143-4660-92c5-6b7c79718b08",
+      "peak_rss_kib": 25388,
+      "seconds": 0.1855619321577251,
+      "selector": "restart::rejected_trial_keeps_persisted_origin_gauge_and_accepted_budget"
+    },
+    "t9a77e3-step6": {
+      "native": "8779f65c-a9d8-40fa-a4e6-9c3f2b4a7281",
+      "peak_rss_kib": 24872,
+      "seconds": 0.136242242064327,
+      "selector": "restart::valid_outer_checksum_cannot_hide_an_inconsistent_rebuild_witness"
+    },
+    "t9a77e3-step7": {
+      "native": "5d827738-1ba3-484d-8385-de45379d4d9a",
+      "peak_rss_kib": 26488,
+      "seconds": 0.16047346778213978,
+      "selector": "spatial::grounded_sparse_ring_matches_exact_inverse_row_sum"
+    },
+    "t9a77e3-step8": {
+      "native": "47f5ea39-8e90-4ea8-8399-80cb296b004e",
+      "peak_rss_kib": 25552,
+      "seconds": 0.06507667899131775,
+      "selector": "spatial::incomplete_product_and_invalid_catalogs_fail_closed"
+    },
+    "t9a77e3-step9": {
+      "native": "9022b87c-157c-4178-86f3-e00305bf63e5",
+      "peak_rss_kib": 24592,
+      "seconds": 0.10198590299114585,
+      "selector": "spatial::large_product_retains_all_cells_faces_and_reciprocals"
+    }
+  },
+  "packets": {
+    "build": {
+      "bytes": 27566,
+      "files": 11,
+      "sha256": "ad42b503e7da82c3f64905d3272241c1ee96a94f589a15f955e9d1eb5e656936"
+    },
+    "level-16": {
+      "bytes": 3185834,
+      "files": 31,
+      "sha256": "b73f7914028f421a45d4360975ef3cb566861a242cac4a90981eb52a3544a1a4"
+    },
+    "level-32": {
+      "bytes": 26682151,
+      "files": 31,
+      "sha256": "661ffe337e52a74776f1021420ae0026f26a952b0a4669476a3d026b9a2b17b2"
+    },
+    "level-8": {
+      "bytes": 326174,
+      "files": 31,
+      "sha256": "d9408e20ae9434c361d273a518a177077568c806da9bf61ec1d7c2cc35e65aeb"
+    },
+    "overlap-and-controls": {
+      "bytes": 76596,
+      "files": 166,
+      "sha256": "a2b225fd6e8d1cd5c891aec5339001e9c444401bf8a080487205c5f5662c436f"
+    }
+  },
+  "parent": {
+    "id": "fa770bb9-1425-416e-a52f-1fd15596119a",
+    "name": "openmhd-m2c-static-build-9a77e38fee",
+    "status": "finished",
+    "version": 1,
+    "workflow": "openmhd-m2c-static-build-9a77e38fee.1"
+  },
+  "scientific_source": "9a77e38feeac518aacebd4da3a11a0448c4dc887"
+}

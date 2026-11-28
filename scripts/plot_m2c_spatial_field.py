@@ -14,14 +14,14 @@ from matplotlib.cm import ScalarMappable
 from matplotlib.colors import Normalize
 
 
-def read_cells(packet):
+def read_cells(packet, field):
     with tarfile.open(packet, "r:gz") as archive:
         selected = []
         for name in archive.getnames():
             if name.endswith("/native.json"):
                 case = json.load(archive.extractfile(name))
                 args = case["case"]["args"]
-                if args[:2] == ["advection", "deforming"] and int(args[2]) == 2 * int(args[4]):
+                if args[:2] == [field, "deforming"] and int(args[2]) == 2 * int(args[4]):
                     selected.append((name.rsplit("/", 1)[0], case))
         if len(selected) != 1:
             raise ValueError("expected one registered primary trajectory")
@@ -85,8 +85,8 @@ def cube_panel(ax, edges, values, colors):
     ax.grid(False)
 
 
-def plot(packet, destination):
-    edges, field, reference = read_cells(packet)
+def plot(packet, destination, mode="advection"):
+    edges, field, reference = read_cells(packet, mode)
     diff = field - reference
     maximum = max(np.abs(reference).max(), np.abs(field).max())
     residual = np.abs(diff).max()
@@ -108,7 +108,8 @@ def plot(packet, destination):
         cb.outline.set_visible(False)
         cb.ax.tick_params(labelsize=8, length=2)
         cb.set_label(label, fontsize=9)
-    fig.suptitle(f"Force-free helix on a moving {field.shape[0]}³ Voronoi mesh",
+    name = "Stationary helix" if mode == "stationary" else "Force-free helix"
+    fig.suptitle(f"{name} on a moving {field.shape[0]}³ Voronoi mesh",
                  fontsize=17, color="#182935", y=.96)
     fig.savefig(destination, dpi=180, facecolor="white")
     plt.close(fig)
@@ -118,5 +119,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("packet", type=Path, help="published level-N.tar.gz with both native trajectories")
     parser.add_argument("output", type=Path)
+    parser.add_argument("--field", choices=("advection", "stationary"), default="advection")
     args = parser.parse_args()
-    plot(args.packet, args.output)
+    plot(args.packet, args.output, args.field)

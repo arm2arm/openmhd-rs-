@@ -36,6 +36,8 @@ def final_cells(path):
 
 def measure(path):
     plan = read(path/"ladder.json")
+    field = plan.get("field", "advection")
+    need(field in ("advection", "stationary"), "registered physical field")
     need(set(plan["cases"])=={f"n{n}-s{s}" for n in (8,16,32) for s in (2*n,4*n)},
          "three registered resolutions and both step counts")
     seen = set()
@@ -51,7 +53,7 @@ def measure(path):
             m, native = read(folder/"metrics.json"), read(folder/"native.json")
             case = native["case"]
             need(case==m["input"]["case"] and case["source"]==plan["source"] and case["build"]==plan["build"]
-                 and case["args"]==["advection","deforming",str(steps),"0",str(n),"2"]
+                 and case["args"]==[field,"deforming",str(steps),"0",str(n),"2"]
                  and m["input"]["native_sha256"]==files["native.json"] and m["checks_pass"]
                  and native["returncode"]==0 and not native["timed_out"], "solved and verified "+key)
             uid = m["input"]["uuid"]
@@ -81,8 +83,11 @@ def measure(path):
         # slope is the mean of the two measured adjacent slopes.
         return dict(errors=errors, adjacent_orders=adjacent, order=math.fsum(adjacent)/2)
     initial, final = ladder("initial"), ladder("final")
-    return dict(source=plan["source"], build=plan["build"], levels=levels, initial=initial, final=final,
-                final_field_spatial_gate_pass=final["order"]>=1.8 and final["errors"][-1]<=0.1)
+    summary = dict(source=plan["source"], build=plan["build"], levels=levels, initial=initial, final=final,
+                   final_field_spatial_gate_pass=final["order"]>=1.8 and final["errors"][-1]<=0.1)
+    if "field" in plan:
+        summary["field"] = field
+    return summary
 
 
 def measure_published(directory):
