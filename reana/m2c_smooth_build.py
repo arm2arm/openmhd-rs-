@@ -77,8 +77,13 @@ def main(package="mhd-vector-pot", example="m2c-smooth-step", integration="m2c_c
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
-    parser.add_argument("--kinetic-circuit", action="store_true")
-    if parser.parse_args().kinetic_circuit:
+    kind = parser.add_mutually_exclusive_group()
+    kind.add_argument("--kinetic-circuit", action="store_true")
+    kind.add_argument("--kinetic-planes", action="store_true")
+    args = parser.parse_args()
+    if args.kinetic_planes:
+        main("moving-mesh", "kinetic-planes3", "kinetic_planes3", "three_d::kinetic::", "kinetic")
+    elif args.kinetic_circuit:
         main("moving-mesh", "kinetic-circuit3", "kinetic_circuit3", "three_d::kinetic::", "kinetic")
     else:
         main()
