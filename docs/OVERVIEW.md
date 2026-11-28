@@ -61,6 +61,10 @@ For a rotating face shared by two 3D cells, halving the time offset reduced both
 
 A face shared by two of 69 generators appears and disappears inside one outer timestep. The reference enclosed its positive area integrated over time on all 108 paths. All six permutations of the coordinate axes gave identical rational bounds for each configuration. [How the face was measured](../benchmarks/m2/events/AREA.md#measured-exposure).
 
+![Measured contact intervals and the number of paths with a uniformly spaced time sample](../tests/reference/m2_kinetic_circuits/afda062c3f/clock-coverage.png)
+
+A moving-mesh face can carry mass during a small fraction of one timestep. On the 36 narrowest paths, all ordinary sample times missed the face even at 4,096 uniform subdivisions. The native event calculation located both ends of the contact on every path. [Contact timing](../benchmarks/m2/events/CIRCUITS.md#measured-contact-times) · [Signed and absolute mass transported](../benchmarks/m2/events/MASS.md#measured-mass-transport).
+
 ![Volume-weighted magnetic mean and relative magnetic-field error for the shared-face curl](images/m2c_moving/shared-face-field.png)
 
 The experimental shared-face curl preserved the magnetic mean to a normalized error of $1.77 \times 10^{-17}$. Its cell-average field converged with orders 2.48–2.50 on six irregular mesh families. The separate cubic roundoff revision passed 18 fresh cases. Smooth-motion derivative checks passed on five matched step sizes. Two coarser intervals changed the mesh topology and were excluded from that derivative measurement. [M2c results and remaining gates](galaxy/M2C_MOVING_CURL_RESULTS.md).
