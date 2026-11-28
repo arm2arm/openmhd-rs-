@@ -1,16 +1,18 @@
 //! Per-cell time histories for comparison at matching moving-cell endpoints.
 use super::*;
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq)]
 pub enum Method {
     Heun,
     Rk4,
+    FiniteEndpoint,
 }
 impl Method {
     pub fn parse(s: &str) -> Result<Self> {
         match s {
             "heun" => Ok(Self::Heun),
             "rk4" => Ok(Self::Rk4),
+            "endpoint-v1" => Ok(Self::FiniteEndpoint),
             _ => Err("unknown temporal method".into()),
         }
     }
@@ -67,7 +69,7 @@ pub fn run(case: Case, steps: usize, method: Method) -> Result<()> {
     let first = if case.n == 4 { 8 } else { 16 };
     let heun = [first, 2 * first, 4 * first, 8 * first, 16 * first];
     let valid = match method {
-        Method::Heun => heun.contains(&steps),
+        Method::Heun | Method::FiniteEndpoint => heun.contains(&steps),
         Method::Rk4 => [512, 1024, 2048].contains(&steps),
     };
     if !valid || !matches!(case.n, 4 | 6) {
@@ -79,24 +81,35 @@ pub fn run(case: Case, steps: usize, method: Method) -> Result<()> {
     for j in 1..=steps {
         let limit = sim.timestep_limit();
         match method {
-            Method::Heun => {
-                let report = if j == 1 {
-                    let (report, p) = sim.step_with_predictor(dt)?;
-                    write_state(
-                        "PREDICTOR",
-                        &sim,
-                        &p.cells,
-                        &p.field,
-                        p.origin,
-                        p.gauge_offset,
-                    );
+            Method::Heun | Method::FiniteEndpoint => {
+                let legacy = method == Method::FiniteEndpoint;
+                let report = if j == 1 || legacy {
+                    let (report, p) = if legacy {
+                        sim.step_finite_endpoint_control(dt)?
+                    } else {
+                        sim.step_with_predictor(dt)?
+                    };
+                    if j == 1 {
+                        write_state(
+                            "PREDICTOR",
+                            &sim,
+                            &p.cells,
+                            &p.field,
+                            p.origin,
+                            p.gauge_offset,
+                        );
+                    }
                     report
                 } else {
                     sim.step(dt)?
                 };
                 for (k, s) in [report.predictor, report.corrector].into_iter().enumerate() {
                     row(
-                        "HEUN_STAGE",
+                        if legacy {
+                            "ENDPOINT_STAGE"
+                        } else {
+                            "HEUN_STAGE"
+                        },
                         [
                             j as f64,
                             k as f64,

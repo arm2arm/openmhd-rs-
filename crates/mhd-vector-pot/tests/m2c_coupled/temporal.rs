@@ -121,3 +121,84 @@ fn rk4_moves_nonuniform_fields_conservatively_on_deforming_cells() {
         assert!(drift.abs() < 1e-12);
     }
 }
+
+#[test]
+fn historical_endpoint_reduces_to_current_heun_on_a_fixed_metric() {
+    let sites = sites();
+    let fixed = sites
+        .iter()
+        .map(|g| (g.id, [0.; 3]))
+        .collect::<BTreeMap<_, _>>();
+    let make = || PeriodicMhd3::new(domain(), &sites, fixed.clone(), model(), active).unwrap();
+    let (mut tangent, mut finite) = (make(), make());
+    for _ in 0..2 {
+        let (_, p) = tangent.step_with_predictor(1. / 512.).unwrap();
+        let (report, q) = finite.step_finite_endpoint_control(1. / 512.).unwrap();
+        assert!(
+            report.corrector.solve.rhs_norm > 0. && report.corrector.solve.true_residual < 1e-9
+        );
+        for (x, y) in p
+            .field
+            .iter()
+            .flatten()
+            .zip(q.field.iter().flatten())
+            .chain(
+                tangent
+                    .field()
+                    .iter()
+                    .flatten()
+                    .zip(finite.field().iter().flatten()),
+            )
+        {
+            assert!((x - y).abs() < 5e-12);
+        }
+        for (x, y) in tangent.cells().iter().zip(finite.cells()) {
+            assert!((x.phi - y.phi).abs() < 5e-12);
+            assert!(
+                x.conserved
+                    .iter()
+                    .zip(y.conserved)
+                    .all(|(a, b)| (a - b).abs() < 5e-12)
+            );
+            assert!(
+                x.potential
+                    .iter()
+                    .zip(y.potential)
+                    .all(|(a, b)| (a - b).abs() < 5e-12)
+            );
+        }
+    }
+}
+
+#[test]
+fn historical_endpoint_changes_on_a_deforming_metric_with_the_same_first_gas_exchange() {
+    let sites = sites();
+    let make = || PeriodicMhd3::new(domain(), &sites, flow(&sites), model(), active).unwrap();
+    let (mut tangent, mut finite) = (make(), make());
+    let (r, p) = tangent.step_with_predictor(1. / 256.).unwrap();
+    let (s, q) = finite.step_finite_endpoint_control(1. / 256.).unwrap();
+    assert_eq!(r.predictor.exchanges, s.predictor.exchanges);
+    assert_eq!(r.predictor.target_field, s.predictor.target_field);
+    assert!(
+        p.cells
+            .iter()
+            .zip(&q.cells)
+            .all(|(a, b)| a.conserved == b.conserved)
+    );
+    assert!(
+        p.field
+            .iter()
+            .flatten()
+            .zip(q.field.iter().flatten())
+            .any(|(a, b)| (a - b).abs() > 1e-12)
+    );
+    assert!(
+        tangent
+            .field()
+            .iter()
+            .flatten()
+            .zip(finite.field().iter().flatten())
+            .any(|(a, b)| (a - b).abs() > 1e-12)
+    );
+    assert!(s.predictor.solve.true_residual < 1e-9 && s.corrector.solve.true_residual < 1e-9);
+}

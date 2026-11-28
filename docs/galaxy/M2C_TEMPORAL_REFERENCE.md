@@ -24,3 +24,13 @@ Use the 2048-step RK4 state as the reference. At *each measured time* record bot
 Each regression test has its own 1-CPU, 2-GiB REANA workflow. Each physical step count has its own 2-CPU, 8-GiB workflow with a two-hour limit. A separate 1-CPU, 4-GiB reduction joins the eight original workflow UUIDs and hashed stdout streams for each field and mesh. Preflight builds, formats and lints the exact source and discovers the tests without execution.
 
 These checks measure the coupled solution on the stated smooth trajectories. A full S-ORDER decision also requires the labelled comparison with the old endpoint rule and examination of stencil, limiter, donor and auxiliary branch histories. Topology-changing paths and magnetic–thermal partition accuracy have separate roadmap gates.
+
+## Registered finite-endpoint control
+
+At each predictor and corrector of the historical proposal, the conservative face exchanges give a finite target B_T on the actual endpoint volume. The control solves once with the endpoint operator for
+
+    (C₁ᵀ V₁ C₁ + D₁) z = C₁ᵀ V₁ (B_T − B_mean − C₁ A_raw),    A_end = A_raw + z.
+
+This is the earlier [endpoint-increment projection, equations in the original spec](https://github.com/arm2arm/openmhd-rs-/blob/23ab618/docs/galaxy/MESH_3D_SPEC.md#L658-L667). Its comparison holds the mesh motion, reconstruction, face induction targets, gas sweeps, and raw potential rates fixed across the two algorithms. Each stage reevaluates its own state. The current covariant solver uses S11/S12 and remains the production entry point.
+
+For each admitted fixed-mesh-resolution ladder, run all five historical step counts in their own workflows. Repeat the coarsest current Heun trajectory and the 512-step RK4 reference using the control build. Their complete original stdout and all parsed state points must reproduce the parent build bit for bit. Fixed-metric unit controls require agreement within 5e-12. On deforming cells the first-stage gas, cleaning variable, origin, and constant gauge must agree exactly. Require a resolved difference above 1e-11 in B between the algorithms somewhere on each of the two ladders (first predictor and final state). Retain both algorithms’ full error curves against the original 2048-step RK4 solution. The historical curve has no required order or prescribed winner.

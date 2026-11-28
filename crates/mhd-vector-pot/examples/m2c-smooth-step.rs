@@ -381,7 +381,7 @@ fn main() -> Result<()> {
             };
             (case,mode)
         }
-        _=>return Err("usage: m2c-smooth-step FIELD MOTION STEPS BOOST N [THREADS] [--save-after|--resume-after STEP FILE | --temporal heun|rk4]".into()),
+        _=>return Err("usage: m2c-smooth-step FIELD MOTION STEPS BOOST N [THREADS] [--save-after|--resume-after STEP FILE | --temporal heun|rk4|endpoint-v1]".into()),
     };
     let field = match args[0].as_str() {
         "uniform" => Field::Uniform,

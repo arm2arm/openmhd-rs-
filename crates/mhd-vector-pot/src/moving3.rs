@@ -74,6 +74,22 @@ pub struct PredictorState3 {
     pub gauge_offset: Vec3,
 }
 
+impl PredictorState3 {
+    fn capture(
+        cells: &[CellState3],
+        field: &[Vec3],
+        origin: AuxiliaryOrigin3,
+        gauge_offset: Vec3,
+    ) -> Self {
+        Self {
+            cells: cells.to_vec(),
+            field: field.to_vec(),
+            origin,
+            gauge_offset,
+        }
+    }
+}
+
 struct Epoch {
     support: SupportedGeometry3,
     rates: PrescribedPolygonRates3,
@@ -394,20 +410,24 @@ impl PeriodicMhd3 {
     /// S11–S14 on rebuilt endpoint geometry. All trial data are private until
     /// positive predictor/final closure and both screened solves succeed.
     pub fn step(&mut self, dt: f64) -> Result<StepReport3> {
-        Ok(self.step_observing(dt, |_, _, _, _| ())?.0)
+        Ok(self.step_observing::<false, _>(dt, |_, _, _, _| ())?.0)
     }
 
     /// Retain the actual private Euler predictor only after the full step succeeds.
     pub fn step_with_predictor(&mut self, dt: f64) -> Result<(StepReport3, PredictorState3)> {
-        self.step_observing(dt, |cells, field, origin, gauge_offset| PredictorState3 {
-            cells: cells.to_vec(),
-            field: field.to_vec(),
-            origin,
-            gauge_offset,
-        })
+        self.step_observing::<false, _>(dt, PredictorState3::capture)
     }
 
-    fn step_observing<T>(
+    /// Historical finite-endpoint projection as a measurement control. Each
+    /// stage independently solves against its own finite induction target.
+    pub fn step_finite_endpoint_control(
+        &mut self,
+        dt: f64,
+    ) -> Result<(StepReport3, PredictorState3)> {
+        self.step_observing::<true, _>(dt, PredictorState3::capture)
+    }
+
+    fn step_observing<const FINITE_ENDPOINT: bool, T>(
         &mut self,
         dt: f64,
         capture: impl FnOnce(&[CellState3], &[Vec3], AuxiliaryOrigin3, Vec3) -> T,
@@ -429,7 +449,11 @@ impl PeriodicMhd3 {
         let old_motion = self.epoch.rates.cells_and_faces();
         let end_g = end.support.geometry();
         let predictor_sweep = SharedSweeps3::euler(g, old_motion, end_g, dt)?;
-        let (zp, solve_p) = self.epoch.screen.correction(&old.defect, dt)?;
+        let predictor_increment = if FINITE_ENDPOINT {
+            None
+        } else {
+            Some(self.epoch.screen.correction(&old.defect, dt)?)
+        };
         let op1 = end.op.field();
         let ga: Vec<_> = self.state.iter().map(|s| s.potential).collect();
         let bg: Vec<_> = op1
@@ -439,8 +463,7 @@ impl PeriodicMhd3 {
             .collect();
         let advance = |new: Option<&Rates>,
                        sweep: SharedSweeps3,
-                       correction: &[Vec3],
-                       solve: SolveReport,
+                       tangent_increment: Option<&(Vec<Vec3>, SolveReport)>,
                        origin: AuxiliaryOrigin3|
          -> Result<_> {
             let integrated = old
@@ -473,12 +496,30 @@ impl PeriodicMhd3 {
                 raw_a.push(raw);
                 trial.push(CellState3 {
                     conserved: std::array::from_fn(|k| s.conserved[k] + delta[k]),
-                    potential: add(raw, correction[i]),
+                    potential: raw,
                     phi: s.phi + dt * chi,
                 });
                 target_field.push(std::array::from_fn(|k| {
                     (g.cells()[i].volume * self.field()[i][k] + delta[k + 5]) / c.volume
                 }));
+            }
+            let braw = op1.apply(&raw_a)?;
+            let endpoint_increment;
+            let (correction, solve) = match tangent_increment {
+                Some(pair) => pair,
+                None => {
+                    // Historical v1, using the actual target on V1 and a single endpoint solve.
+                    let mismatch: Vec<_> = target_field
+                        .iter()
+                        .zip(&braw)
+                        .map(|(&target, &curl)| sub(sub(target, self.model.mean_field), curl))
+                        .collect();
+                    endpoint_increment = end.screen.correction(&mismatch, 1.)?;
+                    &endpoint_increment
+                }
+            };
+            for (cell, &z) in trial.iter_mut().zip(correction) {
+                cell.potential = add(cell.potential, z);
             }
             let closed = end.close(&self.model, &trial, origin.position)?;
             if closed.auxiliary.intervals() != self.closure.auxiliary.intervals() {
@@ -492,7 +533,6 @@ impl PeriodicMhd3 {
             {
                 return Err("periodic gas budget exceeded".into());
             }
-            let braw = op1.apply(&raw_a)?;
             let mut mean = [0.; 3];
             let mut vol = 0.;
             let transfers = end_g
@@ -521,7 +561,7 @@ impl PeriodicMhd3 {
                 return Err("nonfinite field ledger".into());
             }
             let report = StageReport3 {
-                solve,
+                solve: *solve,
                 max_gcl_residual: sweep.max_corrected_relative_defect,
                 auxiliary_intervals: closed.auxiliary.intervals(),
                 mean_field: mean.map(|x| x / vol),
@@ -542,24 +582,34 @@ impl PeriodicMhd3 {
             Ok((trial, closed, report))
         };
         let op = self.origin.shifted(domain, self.closure.bulk, dt)?;
-        let (trial, closure_p, predictor) = advance(None, predictor_sweep, &zp, solve_p, op)?;
+        let (trial, closure_p, predictor) =
+            advance(None, predictor_sweep, predictor_increment.as_ref(), op)?;
         let predicted = end.rates(&trial, &closure_p, &self.model, &self.velocity)?;
         if dt > predicted.timestep_limit {
             return Err("predictor CFL exceeded".into());
         }
         let heun_sweep =
             SharedSweeps3::heun(g, old_motion, end_g, end.rates.cells_and_faces(), dt)?;
-        let (mut zh, solve_h) = end.screen.correction(&predicted.defect, 0.5 * dt)?;
-        for (v, p) in zh.iter_mut().zip(zp) {
-            *v = axpy(*v, 0.5, p);
-        }
+        let corrector_increment = if let Some((zp, _)) = predictor_increment {
+            let (mut zh, solve) = end.screen.correction(&predicted.defect, 0.5 * dt)?;
+            for (v, p) in zh.iter_mut().zip(zp) {
+                *v = axpy(*v, 0.5, p);
+            }
+            Some((zh, solve))
+        } else {
+            None
+        };
         let origin = self.origin.shifted(
             domain,
             add(self.closure.bulk, closure_p.bulk).map(|x| 0.5 * x),
             dt,
         )?;
-        let (state, closure, corrector) =
-            advance(Some(&predicted), heun_sweep, &zh, solve_h, origin)?;
+        let (state, closure, corrector) = advance(
+            Some(&predicted),
+            heun_sweep,
+            corrector_increment.as_ref(),
+            origin,
+        )?;
         let offset = axpy(
             self.gauge_offset,
             dt,

@@ -21,21 +21,24 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def load_records(archive, field, n):
+def load_records(archive, field, n, endpoint_control=False):
     """Validate case/command, unique UUID, outputs, stdout part and catalog links."""
     with tarfile.open(archive, "r:gz") as ar:
         require(all(m.isfile() for m in ar.getmembers()), "regular packet members")
         plan = json.load(ar.extractfile("plan.json"))
-        require(plan["schema"] == "m2c-temporal-v1" and plan["field"] == field
+        schema = "m2c-finite-endpoint-control-v1" if endpoint_control else "m2c-temporal-v1"
+        require(plan["schema"] == schema and plan["field"] == field
                 and plan["planes"] == n, "registered measurement")
-        tags = {f"{method}-{steps}" for method, levels in (("heun", HEUN[n]), ("rk4", RK4))
+        catalog = (("endpoint-v1",HEUN[n]),("heun",HEUN[n][:1]),("rk4",RK4[:1])) if endpoint_control else (
+            ("heun",HEUN[n]),("rk4",RK4))
+        tags = {f"{method}-{steps}" for method, levels in catalog
                 for steps in levels}
         require(set(plan["cases"]) == tags, "exact temporal catalog")
         names = {"native.json", "terminal.json", "service.json", "stdout.gz", "stderr.txt"}
         expected = {"plan.json"} | {k+"/"+name for k in tags for name in names}
         require(set(ar.getnames()) == expected and len(ar.getnames()) == len(expected), "packet inventory")
         rows, seen = {}, set()
-        for mode, levels in (("heun", HEUN[n]), ("rk4", RK4)):
+        for mode, levels in catalog:
             for steps in levels:
                 key = f"{mode}-{steps}"
                 data = {name: ar.extractfile(key+"/"+name).read() for name in names}
@@ -87,12 +90,12 @@ def parse(raw, mode, steps, n, args, expected_counts):
             require(all(0 <= p < 1 for p in vals[4:7]), "wrapped origin")
             gauges[key] = vals[1:4] + [p+w for p,w in zip(vals[4:7],vals[7:])]
         else:
-            required_tag = "HEUN_STAGE" if mode == "heun" else "RK4_STAGE"
+            required_tag = {"heun":"HEUN_STAGE", "rk4":"RK4_STAGE", "endpoint-v1":"ENDPOINT_STAGE"}[mode]
             require(word == required_tag, "unknown time series tag")
             stages.append(vals)
     require(counts == expected_counts, "stdout row counts")
     expected_times = {("INITIAL", 0.), ("FINAL", END)}
-    if mode == "heun":
+    if mode in ("heun","endpoint-v1"):
         expected_times.add(("PREDICTOR", END/steps))
         require(len(stages) == 2*steps, "two Heun stages per step")
         for i, row in enumerate(stages):
