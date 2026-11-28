@@ -97,10 +97,11 @@ class EventFluxTests(unittest.TestCase):
             self.assertEqual(area, 0.0)
         for z, record in zip((-0.5, 0, 0.5), cert["quantile_polygons"]):
             area, _, _ = geometry.section(z)
-            lo, hi = map(float, record["area"])
+            lo, hi = map(F, record["area"])
+            margin = 32 * F.from_float(math.ulp(1.0))
             self.assertGreater(area, 0)
-            self.assertGreaterEqual(area, lo * (1 - 32 * math.ulp(1.0)))
-            self.assertLessEqual(area, hi * (1 + 32 * math.ulp(1.0)))
+            self.assertGreaterEqual(F.from_float(area), lo * (1 - margin))
+            self.assertLessEqual(F.from_float(area), hi * (1 + margin))
 
     def test_gaussian_time_weights_integrate_even_moments(self):
         path = SimpleNamespace(

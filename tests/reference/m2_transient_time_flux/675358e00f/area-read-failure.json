@@ -1,0 +1,25 @@
+{
+  "body_files": 5,
+  "controls_passed": 13,
+  "evidence": "failed-outputs.tar.gz",
+  "original_failures": {
+    "t02": {
+      "outputs": {
+        "job.log": {
+          "bytes": 1793,
+          "sha256": "c3d0e42f18dc4b20515125666a25c27b21f31fa5af3e2108001d142a9331289b"
+        },
+        "witness.json": {
+          "bytes": 2523,
+          "sha256": "1d49026e95f2da911feffb444c0d32d9125bd010c4ef4040be615b2f8164426e"
+        }
+      },
+      "source_file": "test_s20_event_flux.py",
+      "uuid": "377e4a5b-5a78-4df9-9e07-e67d84c4b4b7",
+      "workflow": "openmhd-s20-st-675358e0-t02.1"
+    }
+  },
+  "reference_gate_passed": false,
+  "sha256": "b3ff18f55dd2d75e50a4bb815bcda894790d416c61fc49e9e44ab6a95ae443df",
+  "source": "675358e00f667801d1e12f8e71693e839970e45a"
+}
