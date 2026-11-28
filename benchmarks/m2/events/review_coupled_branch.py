@@ -261,14 +261,14 @@ def inspect(stream, literal, pins):
     need(
         10 <= bits <= 20
         and 8 <= level <= bits
-        and chosen in (0, 1)
+        and chosen in (0, 1, 2)
         and 0 < w < 2**bits
         and 0 < rootbits <= 60
         and 0 <= lo0 <= hi0 < lo1 <= hi1 <= 2**rootbits
         and F(hi0, 2**rootbits) < F(w, 2**bits) < F(lo1, 2**rootbits),
         "separate positive component",
     )
-    need(level == pins["level"] and bool(chosen) == pins["witness"], "requested branch")
+    need(level == pins["level"] and chosen == contact.sampling_code(pins), "requested branch")
     duration = contact.word_number(literal["dt"])
     starts = lift(literal, F(0))
     velocities = [tuple(map(contact.word_number, g["velocity"])) for g in literal["sites"]]
@@ -282,7 +282,8 @@ def inspect(stream, literal, pins):
         contact_area(lift(literal, F(w, 2**bits) * duration)) > 0,
         "positive witness in actual rounded cloud",
     )
-    knots = sorted(set(range(0, 2**bits + 1, 2 ** (bits - level))) | ({w} if chosen else set()))
+    extra = contact.extra_ticks(bits, level, w, F(lo0, 2**rootbits), F(hi1, 2**rootbits), chosen)
+    knots = sorted(set(range(0, 2**bits + 1, 2 ** (bits - level))).union(extra))
     requested = pins["steps"]
     need(
         total == len(knots) - 1

@@ -9,7 +9,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from clip_exchange_window import integrate
-from review_contact_path import require, sqrt_bounds
+from review_contact_path import require, sampling_code, sqrt_bounds
 from review_event_initial import number
 
 CHANNELS = (
@@ -96,7 +96,7 @@ def records(stream, prior):
         2**bits == measured["ticks"]
         and level == origin["level"]
         and witness == measured["witness_tick"]
-        and chosen == int(origin["witness"])
+        and chosen == sampling_code(origin)
         and count == measured["intervals"]
         and 0 < count <= total
         and (count == total) == measured["whole_branch"],
@@ -431,6 +431,7 @@ def main():
     )
     require(
         all(ca[k] == fa[k] for k in shared)
+        and sampling_code(ca) == sampling_code(fa)
         and ca["candidate"] != fa["candidate"]
         and pins["coarse"]["review_uuid"] != pins["fine"]["review_uuid"],
         "distinct same-generation trials",

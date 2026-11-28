@@ -11,8 +11,10 @@ from pathlib import Path
 
 from review_contact_path import (
     AXES,
+    CLOCK_MODES,
     cross,
     dot,
+    extra_ticks,
     minus,
     plus,
     reference,
@@ -148,8 +150,8 @@ class Trajectory:
             bits == 20
             and l == level
             and 8 <= level <= bits
-            and branch in ("uniform", "witness")
-            and include == int(branch == "witness")
+            and branch in CLOCK_MODES
+            and include == CLOCK_MODES.index(branch)
             and root_bits == 48,
             "clock levels and branch",
         )
@@ -291,7 +293,10 @@ def verify(folder, raw, level, branch):
     hits = 0
     occupied_intervals = 0
     stages = 0
-    extra = [witness] if branch == "witness" and witness % stride else []
+    extra = extra_ticks(
+        20, level, witness, path.roots[0][0], path.roots[1][1],
+        CLOCK_MODES.index(branch),
+    )
     for tick in heapq.merge(range(0, GRID + 1, stride), extra):
         s = F(tick, GRID)
         exact_t = s * path.dt
@@ -391,7 +396,7 @@ if __name__ == "__main__":
     parser.add_argument("originals", type=Path)
     parser.add_argument("native", type=Path)
     parser.add_argument("level", type=int)
-    parser.add_argument("branch", choices=("witness", "uniform"))
+    parser.add_argument("branch", choices=CLOCK_MODES)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     report = verify(

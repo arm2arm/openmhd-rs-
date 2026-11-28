@@ -4,6 +4,7 @@ import struct
 import unittest
 from fractions import Fraction as F
 
+from review_contact_path import extra_ticks, sampling_code
 from compare_coupled_branches import (
     Bounds,
     ExchangeDifference,
@@ -37,6 +38,63 @@ def step(left, right, width, start, end, gcl=0, key=KEY):
 
 
 class CoupledRefinementTests(unittest.TestCase):
+    def test_refined_clock_outer_guards_and_interior_ticks_survive_level_doubling(self):
+        grid = 1 << 20
+        birth, death = F(100001 * 16 + 1, grid * 16), F(101301 * 16 - 1, grid * 16)
+        witness = 100653
+        previous = set()
+        for level, spacing in ((8, 32), (9, 16), (10, 8)):
+            regular = set(range(0, grid + 1, grid >> level))
+            added = extra_ticks(20, level, witness, birth, death, 2)
+            expected = {100001, 101301, witness} | set(range(100000 + spacing, 101301, spacing))
+            self.assertEqual(added, sorted(expected - regular))
+            self.assertTrue(previous <= regular.union(added))
+            previous = regular.union(added)
+
+    def test_local_refinement_saturates_without_zero_or_duplicate_steps(self):
+        grid = 1 << 20
+        birth, death = F(0), F(2 * (1 << 40) + 1, 1 << 60)
+        self.assertEqual(extra_ticks(20, 8, 1, birth, death, 2), [1, 2, 3])
+        self.assertEqual(extra_ticks(20, 20, 1, birth, death, 2), [])
+        right = extra_ticks(20, 8, grid - 1, 1 - F(3, grid), F(1), 2)
+        self.assertEqual(right, [grid - 3, grid - 2, grid - 1])
+        with self.assertRaisesRegex(ValueError, "interior clock"):
+            extra_ticks(20, 8, 3, birth, death, 2)
+
+    def test_archived_uniform_and_witness_labels_keep_their_original_meaning(self):
+        for name, code, witness in (("uniform", 0, False), ("witness", 1, True)):
+            self.assertEqual(sampling_code({"witness": witness}), code)
+            self.assertEqual(sampling_code({"witness": witness, "clock_mode": name}), code)
+            self.assertEqual(
+                extra_ticks(10, 8, 3, F(1, 1024), F(7, 1024), code), [3] if witness else []
+            )
+        self.assertEqual(sampling_code({"witness": True, "clock_mode": "contact-refined"}), 2)
+        with self.assertRaisesRegex(ValueError, "requested clock mode"):
+            sampling_code({"witness": False, "clock_mode": "contact-refined"})
+
+    def test_refined_contact_integrates_a_compact_positive_pulse_at_three_levels(self):
+        grid = 1 << 20
+        a, b, witness = 100100, 101124, 100612
+        birth, death = F(a, grid), F(b, grid)
+        analytic = (death - birth) / 6
+
+        def error(level, mode):
+            added = extra_ticks(20, level, witness, birth, death, mode)
+            ticks = sorted(set(range(0, grid + 1, grid >> level)).union(added))
+            values = []
+            for k in ticks:
+                x = F(k - a, b - a)
+                values.append(max(0, x * (1 - x)))
+            measured = sum(
+                F(right - left, 2 * grid) * (u + v)
+                for left, right, u, v in zip(ticks, ticks[1:], values, values[1:])
+            )
+            return abs(measured / analytic - 1)
+
+        self.assertGreater(error(8, 1), F(1, 100))
+        coarse, middle, fine = [error(level, 2) for level in (8, 9, 10)]
+        self.assertTrue(0 < fine < middle < coarse < F(1, 100))
+
     def test_nested_affine_bins_recover_both_signed_and_absolute_heun_exchange(self):
         acc = ExchangeDifference(ONE, F(1, 4))
         coarse = step(0, 4, 1, -1, 3, 8)
