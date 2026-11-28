@@ -31,3 +31,9 @@ Run the import prerequisite and eleven independent controls, including a moving 
 ## Original polygon-area comparison
 
 The first REANA run passed all eleven controls. Both physical calibrations produced their surface enclosures, then stopped during the independent area check. The certificate stores each area endpoint as an exact fraction. The reviewer attempted to parse that text as a decimal. The revised check parses the fraction directly and compares the binary64 cross-product area with the original 32-epsilon allowance. Its triangle control checks a fractional input, the exact inclusive boundary and the next binary64 value outside it. [Original calibration outputs](../../../tests/reference/m2_transient_surface_flux/dd0fe0433a/area-read-failure.json)
+
+## Measured instantaneous flux
+
+All 54 periodic paths passed. The three interior samples per path supplied 162 triangle geometries. For all nine channels, the largest gap between a Gaussian value and its interval enclosure was 0.00371 of the registered roundoff allowance. A separate REANA workflow repeated the Gaussian calculation from the retained inputs at orders 8, 12 and 16 and reproduced the full result. [Measurements and reduction receipt](../../../tests/reference/m2_transient_surface_flux/a78907b286/)
+
+One original workflow encountered a database connection failure. Its replacement used the same checked inputs and returned identical surface and comparison files. The measurements cover instantaneous physical flux. Time-integrated exchange and the coupled evolution have separate validation gates. [Original and replacement records](../../../tests/reference/m2_transient_surface_flux/a78907b286/original-service-failure.json)
