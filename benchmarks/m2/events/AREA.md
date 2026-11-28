@@ -43,3 +43,5 @@ To replay the two original archives and render the figure, run
 python3 benchmarks/m2/events/review_area.py tests/reference/m2_transient_face_area tests/reference/m2_transient_face /tmp/face-area-family.json
 python3 benchmarks/m2/events/plot_area.py tests/reference/m2_transient_face_area tests/reference/m2_transient_face /tmp/face-area.png
 ```
+
+The subsequent periodic reference integrates the prescribed density and moving-face velocity across these polygons. [Measured mass and transport direction](MASS.md#measured-mass-transport).

@@ -61,6 +61,14 @@ For a rotating face shared by two 3D cells, halving the time offset reduced both
 
 A face shared by two of 69 generators appears and disappears inside one outer timestep. The reference enclosed its positive area integrated over time on all 108 paths. All six permutations of the coordinate axes gave identical rational bounds for each configuration. [How the face was measured](../benchmarks/m2/events/AREA.md#measured-exposure).
 
+![Measured contact intervals and the number of paths with a uniformly spaced time sample](../tests/reference/m2_kinetic_circuits/afda062c3f/clock-coverage.png)
+
+A moving-mesh face can carry mass during a small fraction of one timestep. On the 36 narrowest paths, all ordinary sample times missed the face even at 4,096 uniform subdivisions. The native event calculation located both ends of the contact on every path. [Contact timing](../benchmarks/m2/events/CIRCUITS.md#measured-contact-times) · [Signed and absolute mass transported](../benchmarks/m2/events/MASS.md#measured-mass-transport).
+
+![The images of a periodic generator around its neighbour and the numbers retained across all 54 periodic paths](../tests/reference/m2_kinetic_planes/ff2b0abfd6/planes.png)
+
+A moving cell can encounter several periodic copies of the same generator. Across 54 periodic paths, the box test ruled out 93.89% of other-generator image planes for the entire timestep. The neighbouring pair that briefly shared a face survived in both orientations on every path. [Plane inventory and independent measurements](../benchmarks/m2/events/PLANES.md#measured-plane-choices).
+
 ![Volume-weighted magnetic mean and relative magnetic-field error for the shared-face curl](images/m2c_moving/shared-face-field.png)
 
 The experimental shared-face curl preserved the magnetic mean to a normalized error of $1.77 \times 10^{-17}$. Its cell-average field converged with orders 2.48–2.50 on six irregular mesh families. The separate cubic roundoff revision passed 18 fresh cases. Smooth-motion derivative checks passed on five matched step sizes. Two coarser intervals changed the mesh topology and were excluded from that derivative measurement. [M2c results and remaining gates](galaxy/M2C_MOVING_CURL_RESULTS.md).
@@ -74,6 +82,12 @@ The gas and magnetic potential evolved together to time 1/32. The relative L1 er
 ![Spatial error and timestep sensitivity for the two analytic magnetic fields on identical moving meshes](galaxy/results/m2c_stationary/9a77e38fee/comparison.png)
 
 With the fluid initially at rest, the double-harmonic field reached 0.522% error at 32³ against the stationary solution. Shifting the reference by the other run’s fluid velocity gave 19.6% error. The half-timestep run recovered the same phase distinction. [Stationary field, 3D plot and raw measurements](galaxy/M2C_STATIONARY_HELIX.md#measured-laboratory-frame-field) · [Illustrated comparison, page 29](OVERVIEW.pdf#page=29).
+
+### Time accuracy on a deforming mesh
+
+![Magnetic-field timestep error for the translating and stationary helices on 216 deforming cells](galaxy/results/m2c_temporal/9d1c92a4f8/temporal-6.png)
+
+Halving the timestep reduced the final magnetic-field error about fourfold on both 64 and 216 cells. The older finite-endpoint update had final orders between 1.00 and 1.19 even though its first predictor was second order. Every curve uses the same spatial equations and a separately integrated RK4 trajectory. [Equations, 4³ comparison and original REANA outputs](galaxy/M2C_TEMPORAL_REFERENCE.md#measured-temporal-convergence) · [Illustrated report, page 30](OVERVIEW.pdf#page=30).
 
 ### A collisionless merger with 100 particles per galaxy
 

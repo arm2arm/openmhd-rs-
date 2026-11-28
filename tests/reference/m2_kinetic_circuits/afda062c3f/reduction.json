@@ -1,0 +1,55 @@
+{
+  "inputs": {
+    "native/evidence.tar.gz": {
+      "bytes": 76940,
+      "parts": [
+        "native-evidence.tar.gz.part0000"
+      ],
+      "sha256": "c2f1f0f8afe78155934b7a801dd91f7c05b724e009ed42cf66d753b2a884e683"
+    },
+    "native/index.json": {
+      "bytes": 117980,
+      "parts": [
+        "native-index.json.part0000"
+      ],
+      "sha256": "2a5e4f14036d54f573b9cdc266f23bc11c50ac4e38b2b6536ff363f7b3667e8c"
+    },
+    "original/evidence.tar.gz": {
+      "bytes": 1154216,
+      "parts": [
+        "original-evidence.tar.gz.part0000",
+        "original-evidence.tar.gz.part0001"
+      ],
+      "sha256": "8b153e4b4f282ddb63362d667b6f6e90da4a6c49534c1341d760a527c153bc2e"
+    },
+    "original/index.json": {
+      "bytes": 108270,
+      "parts": [
+        "original-index.json.part0000"
+      ],
+      "sha256": "867c5d460d460e85aff98e5aaa0eb5223f2874a64e61ec4b58f21d7a03246ada"
+    }
+  },
+  "receipt": {
+    "inputs": "050aa6eb7d657bf8d41886e2fa59d63c59f91ad03900b9113b81541e5f3d9e89",
+    "outputs": {
+      "summary.json": {
+        "bytes": 399,
+        "sha256": "eb70c6aba92dbe9b12b2de2470814d0c737d810788260a72863b73f467d6a642"
+      }
+    },
+    "spec": "1e1772c4b3030ada86980f575662b88741d0ab12eac11ffb6d675a84209a5ecc",
+    "uuid": "94635559-af5d-47bb-b87f-3653d3d86206",
+    "workflow": "openmhd-m2c-circuit-review-afda062-2f89062-1e1772c4.1"
+  },
+  "review_sha256": "f12f505473e98a2660d1c10cbd15e4a1773dee2b5812ddedb2f1876556af3f08",
+  "review_source": "2f89062ec4060e27e11ee52823816a9ee1eeee2c",
+  "source": "afda062c3ff75a01259bf15350e6b4a580360b24",
+  "terminal": {
+    "id": "94635559-af5d-47bb-b87f-3653d3d86206",
+    "name": "openmhd-m2c-circuit-review-afda062-2f89062-1e1772c4",
+    "status": "finished",
+    "version": 1,
+    "workflow": "openmhd-m2c-circuit-review-afda062-2f89062-1e1772c4.1"
+  }
+}
