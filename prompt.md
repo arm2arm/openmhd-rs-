@@ -1195,3 +1195,9 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **21:27:37 · Orca**
 
 > make a prompt.md tracking to put in that document all our prompts in this project.
+
+**22:24:50 · Orca**
+
+> > Should the redacted prompt history also be published to the public GitHub repository? Your earlier sync requests covered project work, and this file includes the conversation itself.
+>
+> Publish the redacted tracker
