@@ -1,4 +1,4 @@
-"""Build the frozen M2c smooth-step executable and discover its regression controls."""
+"""Build an M2c executable from frozen inputs and discover its regression controls."""
 import gzip
 import json
 from pathlib import Path
@@ -6,7 +6,8 @@ import subprocess
 from remote import OUTPUT, RUNTIME, SOURCE, WORK, environment, extract, sha, verify_source
 
 
-def main():
+def main(package="mhd-vector-pot", example="m2c-smooth-step", integration="m2c_coupled",
+         unit_prefix="moving3::", output_dir="smooth"):
     snapshot = json.loads((WORK / "snapshot.json").read_bytes())
     verify_source(snapshot)
     vendor = RUNTIME / "vendor"
@@ -17,7 +18,7 @@ def main():
     (cargo / "config.toml").write_text('[source.crates-io]\nreplace-with="vendored"\n'
         '[source.vendored]\ndirectory=' + json.dumps(str(vendor)) + '\n')
     env = dict(environment(), CARGO_NET_OFFLINE="true", CARGO_BUILD_JOBS="4")
-    out = OUTPUT / "smooth"
+    out = OUTPUT / output_dir
     out.mkdir()
     report = dict(source=snapshot["source_revision"], lock=sha(SOURCE / "Cargo.lock"),
                   vendor=sha(WORK / "vendor.tar.gz"), runtime=sha(OUTPUT / "runtime.json"),
@@ -26,11 +27,12 @@ def main():
         ["cargo", "fmt", "--all", "--", "--check"],
         ["cargo", "clippy", "--workspace", "--all-targets", "--all-features", "--locked",
          "--offline", "--", "-D", "warnings"],
-        ["cargo", "build", "--release", "--locked", "--offline", "-p", "mhd-vector-pot",
-         "--example", "m2c-smooth-step", "--message-format=json"],
-        ["cargo", "test", "--release", "--locked", "--offline", "-p", "mhd-vector-pot",
-         "--lib", "--test", "m2c_coupled", "--no-run", "--message-format=json"],
+        ["cargo", "build", "--release", "--locked", "--offline", "-p", package,
+         "--example", example, "--message-format=json"],
+        ["cargo", "test", "--release", "--locked", "--offline", "-p", package,
+         "--lib", "--test", integration, "--no-run", "--message-format=json"],
     ]
+    expected = {example, integration, package.replace("-", "_")}
     def save():
         (out / "build.json").write_text(json.dumps(report, indent=2) + "\n")
     for i, cmd in enumerate(commands):
@@ -49,14 +51,14 @@ def main():
                 if msg.get("reason") != "compiler-artifact" or not msg.get("executable"):
                     continue
                 program = msg["target"]["name"]
-                if program not in ("m2c-smooth-step", "m2c_coupled", "mhd_vector_pot"):
+                if program not in expected:
                     continue
                 binary = Path(msg["executable"])
                 selectors = []
                 if i == 3:
                     listing = subprocess.check_output([binary, "--list", "--format", "terse"], text=True)
                     selectors = [s[:-6] for s in listing.splitlines() if s.endswith(": test")
-                                 and (program == "m2c_coupled" or s.startswith("moving3::"))]
+                                 and (program == integration or s.startswith(unit_prefix))]
                     if not selectors:
                         raise ValueError("missing test selectors")
                 stripped = out / program
@@ -66,11 +68,17 @@ def main():
                 zipped.write_bytes(gzip.compress(data, compresslevel=6, mtime=0))
                 report["programs"][program] = dict(sha256=sha(stripped), bytes=len(data),
                     compressed_sha256=sha(zipped), selectors=selectors)
-    if set(report["programs"]) != {"m2c-smooth-step", "m2c_coupled", "mhd_vector_pot"}:
+    if set(report["programs"]) != expected:
         raise ValueError("incomplete program catalog")
     verify_source(snapshot)
     save()
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--kinetic-circuit", action="store_true")
+    if parser.parse_args().kinetic_circuit:
+        main("moving-mesh", "kinetic-circuit3", "kinetic_circuit3", "three_d::kinetic::", "kinetic")
+    else:
+        main()

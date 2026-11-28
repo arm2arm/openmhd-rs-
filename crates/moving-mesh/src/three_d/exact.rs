@@ -26,6 +26,18 @@ impl D {
         Self::from_f64(1.0)
     }
 
+    /// Exact unsigned numerator divided by a power of two, including tags
+    /// and image indices too large to pass through binary64 unchanged.
+    pub fn dyadic(numerator: u64, fraction_bits: u8) -> Self {
+        let mut value = Self {
+            sign: 1,
+            words: vec![numerator as u32, (numerator >> 32) as u32],
+            exponent: -i32::from(fraction_bits),
+        };
+        value.normalize();
+        value
+    }
+
     /// Caller validates finite input first; no arithmetic rounding occurs here.
     pub fn from_f64(x: f64) -> Self {
         let bits = x.to_bits();

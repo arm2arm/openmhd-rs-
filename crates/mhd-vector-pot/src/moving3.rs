@@ -2,6 +2,7 @@
 //! The finite-step reference supports a rigid translation or a non-crossing
 //! product of moving planes. General deforming topology needs an event controller.
 mod checkpoint;
+pub mod ledger;
 mod projection;
 mod stage;
 mod time_reference;
@@ -76,19 +77,26 @@ pub struct PredictorState3 {
 }
 
 impl PredictorState3 {
-    fn capture(
-        cells: &[CellState3],
-        field: &[Vec3],
-        origin: AuxiliaryOrigin3,
-        gauge_offset: Vec3,
-    ) -> Self {
-        Self {
-            cells: cells.to_vec(),
-            field: field.to_vec(),
-            origin,
-            gauge_offset,
-        }
+    fn capture(step: AcceptedStages<'_>) -> Result<Self> {
+        Ok(Self {
+            cells: step.predictor.to_vec(),
+            field: step.field.to_vec(),
+            origin: step.origin,
+            gauge_offset: step.gauge_offset,
+        })
     }
+}
+
+struct AcceptedStages<'a> {
+    predictor: &'a [CellState3],
+    field: &'a [Vec3],
+    origin: AuxiliaryOrigin3,
+    gauge_offset: Vec3,
+    old: &'a PeriodicMhd3,
+    endpoint: &'a ValidatedGeometry3,
+    rates: &'a Rates,
+    sweep: &'a SharedSweeps3,
+    dt: f64,
 }
 
 struct Epoch {
@@ -411,7 +419,16 @@ impl PeriodicMhd3 {
     /// S11–S14 on rebuilt endpoint geometry. All trial data are private until
     /// positive predictor/final closure and both screened solves succeed.
     pub fn step(&mut self, dt: f64) -> Result<StepReport3> {
-        Ok(self.step_observing::<false, _>(dt, |_, _, _, _| ())?.0)
+        Ok(self.step_observing::<false, _>(dt, |_| Ok(()))?.0)
+    }
+
+    /// Report the sampled physical fluxes from the two stages that actually
+    /// advance this step, with the geometric-conservation correction recorded separately.
+    pub fn step_with_face_ledger(
+        &mut self,
+        dt: f64,
+    ) -> Result<(StepReport3, ledger::HeunFaceLedger3)> {
+        self.step_observing::<false, _>(dt, ledger::HeunFaceLedger3::capture)
     }
 
     /// Retain the actual private Euler predictor only after the full step succeeds.
@@ -431,7 +448,7 @@ impl PeriodicMhd3 {
     fn step_observing<const FINITE_ENDPOINT: bool, T>(
         &mut self,
         dt: f64,
-        capture: impl FnOnce(&[CellState3], &[Vec3], AuxiliaryOrigin3, Vec3) -> T,
+        capture: impl FnOnce(AcceptedStages<'_>) -> Result<T>,
     ) -> Result<(StepReport3, T)> {
         let end_time = self.time + dt;
         if !dt.is_finite() || !end_time.is_finite() || end_time <= self.time {
@@ -463,7 +480,7 @@ impl PeriodicMhd3 {
             .map(|v| add(v, self.model.mean_field))
             .collect();
         let advance = |new: Option<&Rates>,
-                       sweep: SharedSweeps3,
+                       sweep: &SharedSweeps3,
                        tangent_increment: Option<&(Vec<Vec3>, SolveReport)>,
                        origin: AuxiliaryOrigin3|
          -> Result<_> {
@@ -584,7 +601,7 @@ impl PeriodicMhd3 {
         };
         let op = self.origin.shifted(domain, self.closure.bulk, dt)?;
         let (trial, closure_p, predictor) =
-            advance(None, predictor_sweep, predictor_increment.as_ref(), op)?;
+            advance(None, &predictor_sweep, predictor_increment.as_ref(), op)?;
         let predicted = end.rates(&trial, &closure_p, &self.model, &self.velocity)?;
         if dt > predicted.timestep_limit {
             return Err("predictor CFL exceeded".into());
@@ -607,7 +624,7 @@ impl PeriodicMhd3 {
         )?;
         let (state, closure, corrector) = advance(
             Some(&predicted),
-            heun_sweep,
+            &heun_sweep,
             corrector_increment.as_ref(),
             origin,
         )?;
@@ -623,7 +640,17 @@ impl PeriodicMhd3 {
         if dt > staged.timestep_limit {
             return Err("corrector CFL exceeded".into());
         }
-        let observed = capture(&trial, &closure_p.b, op, offset);
+        let observed = capture(AcceptedStages {
+            predictor: &trial,
+            field: &closure_p.b,
+            origin: op,
+            gauge_offset: offset,
+            old: self,
+            endpoint: end_g,
+            rates: &predicted,
+            sweep: &heun_sweep,
+            dt,
+        })?;
         self.staged = staged;
         self.time = end_time;
         self.epoch = end;
