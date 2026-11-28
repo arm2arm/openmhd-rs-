@@ -46,3 +46,9 @@ A freshly created polygon can be much smaller than its distance from either gene
 $$d_i = \frac{N_i D_0-N_0 D_i}{D_i D_0 L}.$$
 
 The surface centroid and covariance are integrated in this translated chart using the fan area fractions $A_k/A$. The published centroid returns to the generator chart. The polygon-rate calculation retains the translated, centroid-relative vertices for differentiating the same fan. The REANA regression cases cover unequal homogeneous denominators, a tilted triangle, unequal triangle weights on a trapezoid, and a representable covariance whose product with area underflows. The existing moving-curl tangency and positivity tolerances apply to the resulting tensor. [Geometry implementation](../../../crates/moving-mesh/src/three_d/moments.rs)
+
+### Original nonlinear rejection
+
+The 69-cell single-witness run requested 87 intervals and completed 85. Separate REANA runs reconstructed three endpoints from the same input. At ticks 348160 and 352256, all 243 faces passed both the shared-face curl and its moving counterpart. At tick 349525 the new D–E face brought the count to 244. Polygon rates, the operator mesh and quadratic fits succeeded. The shared-face curl then returned `InvalidSample`. [Original endpoint streams and workflow records](../../../tests/reference/m2_event_stage_moments/fbc49c989e/index.json)
+
+D–E was the only face with a failing covariance check. Its area in the unit box was $4.62565\times10^{-20}$. Its normalized covariance residual along the face normal was $7.7310\times10^{-9}$, above the $10^{-9}$ limit. Independent clipping found a relative area error below $1.17\times10^{-17}$. The archived seven-node contact reproduced the same midpoint residual from a separate native run. [Measured tensors, exact rational values and replay inputs](../../../tests/reference/m2_event_stage_moments/fbc49c989e/evidence.tar.gz)

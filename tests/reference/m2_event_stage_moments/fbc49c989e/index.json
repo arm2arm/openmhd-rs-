@@ -1,0 +1,195 @@
+{
+  "archive_replay": "add9601d-32ff-40c7-9e6c-3b681cf66d0d",
+  "archive_sha256": "ef862d8f48eeba6fd935a07457a35b7dfe4835e87abd11c055762617197ddb7e",
+  "files": {
+    "after/native/acquisition.json": "7acb3277cf15a53357e9052bae0f9bce9ff43514fbbb03115cc3235422221b6e",
+    "after/native/case.json": "f45b7ffae1a270df0ee10cd1be7db61e4cf0e74c16ab6d73478697790562cdec",
+    "after/native/reana.yaml": "43eda0bb7ff014fe122ec4e2afbae1d1745f671ec7d955fa0e55d79c86228019",
+    "after/native/result.json": "c53316e658af659c5821731d300cb0c52219272e58930392bbd418bb24c2af44",
+    "after/native/service/inputs.json": "019b3fb66f36622f9717812731af8dbdd16aeca1ea82ac4a5ed7e82225805f83",
+    "after/native/service/result.json": "b488a094e3f0cb32d1cc3205d52bb1a6b092b1bcbb58504686c6933b4b637126",
+    "after/native/service/terminal.json": "8ed70f9246cf437a616da4cbc70d314346875abb53524ba69cfe107547c48859",
+    "after/native/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "after/review-input/native.gz": "0a21509ba8e371fcf33f9213dfbee9844df9aa2a5687daee5513aa6909c84f14",
+    "after/review-input/observation.json": "5b251144a0843d2e78b79997b92792025a2f9e4bf052d13362cc52c09fab622a",
+    "after/review-input/origins.json": "044c51e90903ff24e75f030a4486bbc45fb2052b20bb88e7ba4a0d09ebe4a54d",
+    "after/review/reana.yaml": "db12ca051f8b7aa964e13232715b2b1e5796b5b167a709683844d7002677b077",
+    "after/review/result.json": "63f3c343ab67eaca6ea203aae88ea0e380cd7ed487b82a3e66728154f1fa599c",
+    "after/review/service/inputs.json": "d0f4445b9c83c0567ce059b0d156145e46b3eb6284d189d4cf26f09ead1dde60",
+    "after/review/service/result.json": "fbe1e0e5051fa1efa774c4e71a0d3db680a160e3ac917629c1e44a95a2f22999",
+    "after/review/service/terminal.json": "8a82c7761c1891749a81fa522e4fa049a0c7958d9417ddd6647a1a0e457cfc21",
+    "after/review/verified.json": "3e4e23a726ce84aa8c075ffbdfb208044603a876c433727a46de795a15af76bf",
+    "archive/review-input/native.gz": "ef7b7a92c1656cd49c4a5cc1bbb2d330afdd9ae0fdeaae72f6f24834a61e9800",
+    "archive/review-input/observation.json": "15f52b4c6b9bb96038a85fe9479030de5278c5daf1442493373b9f9c97c1ccf7",
+    "archive/review-input/origins.json": "446342480b810cfb50caa4e04295e3a36a1d113fe8c5e087490c1be34533adaa",
+    "archive/review/reana.yaml": "12a47ab413aece09f3b4ccefbe1cb5a80272580e16ad9607e027f279ae9cf7ab",
+    "archive/review/result.json": "c0e8cbc6621229c24c47cd52df6ea75faaabf5535d22c29c1221f8cf3cde70c7",
+    "archive/review/service/inputs.json": "787356c065cf0b21da6ec67552048bb5e0cbf4e74533a3df590f52ee7da8bb91",
+    "archive/review/service/result.json": "f414f2834f21b1c2bc05b1eae6d96b31036af583bf3aa8b04aa39018d878956f",
+    "archive/review/service/terminal.json": "ffd46e98671065eebe9e1b4cf4e465f72696c11e925e9b219b412f86a93bb4b3",
+    "archive/review/verified.json": "4f7b954f192b3cdf1ef9212a993de294f86f454795332820c60bd0d5c027dd31",
+    "before/native/acquisition.json": "20d0bb94a79dd50780da57bd1184ce38fdf56f3a2bc8cece7fbdac2fa917d98b",
+    "before/native/case.json": "1f19328bb443181195b7bed285028938d57e5cc952da9c7647b4f70efd0db7db",
+    "before/native/reana.yaml": "43eda0bb7ff014fe122ec4e2afbae1d1745f671ec7d955fa0e55d79c86228019",
+    "before/native/result.json": "ad95b893a7d1f6ca39ef0af3d61209ce6aec420e998d977e5380d8e1665b493d",
+    "before/native/service/inputs.json": "7721f9aa8af1bf4aadb74889e458a779310a569c5f81788919dc5056479e2221",
+    "before/native/service/result.json": "eaf4d136f2054d2e5ee10752fa8381af1e88c406a873654ae55acb8dceb04be9",
+    "before/native/service/terminal.json": "7a3ee9dfb213b29d897a2458ea2e9215ddbacc9b82e2e9da8f881bd86c6825d0",
+    "before/native/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "before/review-input/native.gz": "4a367f06f48cadaa81402ee6d137984d9542d8c17f1d6460556e4d68ec91b49e",
+    "before/review-input/observation.json": "1907784f53f76639bbfa7f824a0d135e3804314612da4ced0739c0a54818f927",
+    "before/review-input/origins.json": "e1156f15f83ff4a9c0b8bf86caeb88e83cda0993ba6ed2bf8db99c679cf643f3",
+    "before/review/reana.yaml": "db12ca051f8b7aa964e13232715b2b1e5796b5b167a709683844d7002677b077",
+    "before/review/result.json": "6eda914eac3fe9a9c0bc751bb994025c74224bf3b1881155a23e50bdeb5be93c",
+    "before/review/service/inputs.json": "5482bcde6929ff61afa61e385a339629181fd4f8cb6b872b8865890cd36c6abc",
+    "before/review/service/result.json": "bace9885541649b053071e8086ae09551075e7d45f819d2440abc7002eab3dfd",
+    "before/review/service/terminal.json": "5f80103dec0168a85c465096d4c9236c720272b5958d5e2b0e353665a81e8e45",
+    "before/review/verified.json": "5e83ef8ac80da9511f163c5cff9913d257c6200197b39c2b7cd0a2f0f50a4bbe",
+    "native/observations.json": "fafe2c6e33644e1d836c23ef76b71e92ff456b3610d830edc7fddf498be69827",
+    "native/release.json": "c349fc7f9267ff3cb91f05a97ca70c2d853d0a573159bbcb0e990b0b1f3869d5",
+    "positive/native/acquisition.json": "7fc0dfc4681bba4cd0c91d9e86396e4b71006d53d5b2adde11408cbbb33485d8",
+    "positive/native/case.json": "8a3cd3b82fbde03330d98e05f5f622ee9b3e09358800dfa79317e653e83a59ec",
+    "positive/native/reana.yaml": "43eda0bb7ff014fe122ec4e2afbae1d1745f671ec7d955fa0e55d79c86228019",
+    "positive/native/result.json": "9cafb28b04fe791e4a04f4a07f96894c16c5c73c4205100e46c7981c6578a137",
+    "positive/native/service/inputs.json": "b0dc6a33b2bd39ec7e4d5e02f193ad236a2c5343a3118ca9fed5e021c8028ca4",
+    "positive/native/service/result.json": "e4c92f3f65714e520cb29a7b6136ef49fc1b9097a8a2fc43e46aed96f655fd95",
+    "positive/native/service/terminal.json": "6d6f746749654e837bec4a1803bc382ed694ab56b17727c8d7738b9b960c55c9",
+    "positive/native/stderr.txt": "2c956452b3fbb143ae1f19269d8466e5642408d058cd3fb87fb69af2f8f00fa0",
+    "positive/review-input/native.gz": "4ff5fd2cee5de8037e1412562463f7c6a5d3e87d42a81b7fc1b1ddc13aad6552",
+    "positive/review-input/observation.json": "282711be079ff2da3263cdd7aad4e75b91992aa56e4e047a7fbfdd23a9c5cf5d",
+    "positive/review-input/origins.json": "17e3a2999c90eea74a28f817293effd1ec04e6d18a76e155f7ba570b2fc3d074",
+    "positive/review/reana.yaml": "db12ca051f8b7aa964e13232715b2b1e5796b5b167a709683844d7002677b077",
+    "positive/review/result.json": "3e60483c466e3e1d75234ef00ebbe2f673c3840b232f784ffd17c56506cfc870",
+    "positive/review/service/inputs.json": "036f638c80ab97daa3236df1e512819ac68d77e65ec678861f4090ee5bd6300b",
+    "positive/review/service/result.json": "fad3b821c821f6ed85b037803df204dbe40dd15a45dd53ba376d4ef6ff1e49d3",
+    "positive/review/service/terminal.json": "e0b13ce24ab66c3041c63357ed4cabd7c8b17b86d03a4c0cd10c4446ac530756",
+    "positive/review/verified.json": "8abd0ec98dae2d4ecdb189302b99ab09498da52a6e867202c15f77a155dba0cc",
+    "references/area.json": "95adf5a6ed33bbf302056dc58e6f8f1273e463d823a5b9d341f5e26c12111c7a",
+    "references/certificate.json": "9f40e82c941b46cce846a2647f1fb6c8f17c31cdba767378628c50d7fe8b8907",
+    "references/controls.json": "bb06569f32816f4b136652614192e25b4162ece4e39a0f83ae62848235dfbf3a",
+    "references/family.json": "a94f9e6021cf1da787382f49767c9c5641352b1e71c92df8cdf28413ac9e66ae",
+    "references/literal.json": "019af2eb5a01fe7a271a51eae0fe0418a93193e13d4c17ab2a16a40793057bbc",
+    "references/mass.json": "0282ac05273d40bd35520a760f7dc00acc03ec9943fd5c6de6388623ecf2b36b"
+  },
+  "measurements": {
+    "after": {
+      "completed": [
+        "polygon_rates",
+        "operator_mesh",
+        "quadratic_fits",
+        "shared_face_curl",
+        "moving_shared_face_curl"
+      ],
+      "faces": 243,
+      "guard_failures": [],
+      "native": "c4a49e1b-e202-49c9-87b8-fadcc0f8f9b7",
+      "review": "bdd09375-0316-47aa-a9cd-9b97050f8285",
+      "stderr": "",
+      "tick": 352256,
+      "triangle": null
+    },
+    "before": {
+      "completed": [
+        "polygon_rates",
+        "operator_mesh",
+        "quadratic_fits",
+        "shared_face_curl",
+        "moving_shared_face_curl"
+      ],
+      "faces": 243,
+      "guard_failures": [],
+      "native": "f8f1c651-6e5b-41c5-8e62-77a5605ef9c2",
+      "review": "d26c1067-044b-4cf2-915d-40ed3797452f",
+      "stderr": "",
+      "tick": 348160,
+      "triangle": null
+    },
+    "positive": {
+      "completed": [
+        "polygon_rates",
+        "operator_mesh",
+        "quadratic_fits"
+      ],
+      "faces": 244,
+      "guard_failures": [
+        {
+          "area": 4.6256501459903045e-20,
+          "face": [
+            "00000000000000010000000000000004",
+            "00000000000000010000000000000005",
+            0,
+            0,
+            0
+          ],
+          "failed": [
+            "normal"
+          ],
+          "maximum_asymmetry": 0.0,
+          "minimum_scaled_diagonal": 4.5799481452097185e-14,
+          "minimum_scaled_minor": 0.0,
+          "normal_residual": 7.730999967467825e-09,
+          "scale": 5.782060384902433e-21
+        }
+      ],
+      "native": "821e3cac-86dc-4ef6-bb65-8a620f5fbd69",
+      "review": "e23861ba-5e54-4360-9ffe-78ea73aaffa2",
+      "stderr": "Error: \"shared-face curl at tick 349525: InvalidSample\"",
+      "tick": 349525,
+      "triangle": {
+        "centroid_max_error": 6.630429755989872e-18,
+        "corner_max_error": 1.8514858354240905e-18,
+        "covariance_checks": {
+          "failed": [
+            "normal"
+          ],
+          "maximum_asymmetry": 0.0,
+          "minimum_scaled_diagonal": 4.5799481452097185e-14,
+          "minimum_scaled_minor": 0.0,
+          "normal_residual": 7.730999967467825e-09,
+          "scale": 5.782060384902433e-21
+        },
+        "exact_covariance": [
+          [
+            "2292551033262360363459012633978901475466682295646430849456483086303356991814023584498271585311247036544505397663940960050025/669082738081020124472376860410076994913135617995908657173268164705426879947091683567621932425522195268446925408140077918607717653479743069093888",
+            "-17378592036577911621715877144661244661336687717272492287983387954338181173503769716700974332488765/9745947413746695535554285451564035564346411043469215504534636133040240367013679558618859585896309657129942590053311927103796031782912",
+            "19997076636416222020939780090484111131360098247621491964167389114256151550679800527225466245944408855126660175217725/24478636759061711870940616844271109569992766512045438677070786513613178534649695740278851186299592509821228978346588216534428694639502795210752"
+          ],
+          [
+            "-17378592036577911621715877144661244661336687717272492287983387954338181173503769716700974332488765/9745947413746695535554285451564035564346411043469215504534636133040240367013679558618859585896309657129942590053311927103796031782912",
+            "205206415150138634460990551712283938309421376788226380092779296709899842919287244461253185017237947249/35490188875570058920963384237996908480699330216051422601439497781504388877807496829645660145244324154466298317150797955072",
+            "-151587045063040363012247443297780610921938001517597110538848125506411899585430748846884385/356559051722440080569059223837708618207795525980581055043950102428301476841963886290933887288889377699875948416584582698919367016448"
+          ],
+          [
+            "19997076636416222020939780090484111131360098247621491964167389114256151550679800527225466245944408855126660175217725/24478636759061711870940616844271109569992766512045438677070786513613178534649695740278851186299592509821228978346588216534428694639502795210752",
+            "-151587045063040363012247443297780610921938001517597110538848125506411899585430748846884385/356559051722440080569059223837708618207795525980581055043950102428301476841963886290933887288889377699875948416584582698919367016448",
+            "174427119920492850035225851465399072764305489250928982749517922350257148951481186981157107515703392052117025/895559881429087019668559152839186935487540238245564829648931213912677263462793746595567726328033872310532767500484934751259586389250102263808"
+          ]
+        ],
+        "normal_max_error_bound": 1.588174727483946e-22,
+        "relative_area_error_bound": 1.1689667981764698e-17,
+        "relative_covariance_error": 7.73099996746808e-09,
+        "stored_covariance": [
+          [
+            "4554478604421807/1329227995784915872903807060280344576",
+            "-5254199565265579/2993155353253689176481146537402947624255349848014848",
+            "4803695625657247/5575186299632655785383929568162090376495104"
+          ],
+          [
+            "-5254199565265579/2993155353253689176481146537402947624255349848014848",
+            "1921419134232805/332306998946228968225951765070086144",
+            "-5254199565265579/12554203470773361527671578846415332832204710888928069025792"
+          ],
+          [
+            "4803695625657247/5575186299632655785383929568162090376495104",
+            "-5254199565265579/12554203470773361527671578846415332832204710888928069025792",
+            "6192449487634431/23384026197294446691258957323460528314494920687616"
+          ]
+        ]
+      }
+    }
+  },
+  "native": "fbc49c989ef768c1ec9ecd3a3a483d99cafa108c",
+  "original_nonlinear": "abbe64cc-1257-4bbb-9f25-197ed62130a8",
+  "reference_cases": 3,
+  "reviewer": "a0fb3260d7dbc13515ab93eb3da91b0b2d4aeefe"
+}
