@@ -10,6 +10,12 @@ For the D–E face, both owner charts must certify the same two simple roots aga
 
 Each branch contains its uniform knots and the selected tick, sorted and deduplicated. For an inexpensive strict exclusion at a materialized stage, the D–E bisector and the three ABC side constraints suffice if their projected normals positively span the plane and the remaining side excludes their corner or touches it at equality. Adding constraints can only shrink the intersection. All other stages receive a fresh full-cloud check. A target/cloud discrepancy or backend failure rejects the branch. The uniform-only control uses the identical cloud recipe at its own stages.
 
+## Contact-local time refinement
+
+The separately selectable `contact-refined` clock keeps the original uniform nodes and the compulsory positive-face witness. It also places a physical stage on each side of the positive interval using only the two candidate root isolators. On the finest integer clock, the left guard is the floor of the lower birth bound and the right guard is the ceiling of the upper death bound. They have separation $W$ ticks. Between them the target at level $\ell$ is $32\,2^{\ell-8}$ intervals. Choose the largest power-of-two stride no greater than both the global stride and $W/(32\,2^{\ell-8})$, with a floor of one tick. Insert every multiple of that stride between the guards. The finest quantum, common witness and guards stay fixed across levels, so adjacent levels remain nested even when local refinement saturates.
+
+Both the prescribed-flow exchange and the coupled Riemann branch use this clock through their normal integration paths. Each interval contributes its own Heun weights. The independent area and mass limits remain 1% and the two earlier sampling modes remain available. A face predicate disagreement, an unrepresentable backend face, or a measured flux error still fails its own gate.
+
 ## What is integrated
 
 Sample the registered translated density and analytic curl at the actual polygon centroid. With $v$ and $B$ in laboratory coordinates, $v_n=v\cdot n$, $B_n=B\cdot n$, $P_t=p+|B|^2/2$, and $E=p/(\gamma-1)+\rho |v|^2/2+|B|^2/2$, the outward fluxes per unit area are

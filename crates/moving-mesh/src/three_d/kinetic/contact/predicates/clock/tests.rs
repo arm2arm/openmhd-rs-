@@ -180,3 +180,87 @@ fn compulsory_knots_enter_heun_with_the_two_actual_neighbour_weights() {
     assert!(c.branch(10, &[c.ticks()]).is_err());
     assert_eq!(c.branch(8, &[c.ticks() / 2]).unwrap().len(), 257);
 }
+
+fn bracket(lower: u64, upper: u64) -> DyadicRoot3 {
+    DyadicRoot3 {
+        lower,
+        upper,
+        multiplicity: 1,
+    }
+}
+
+#[test]
+fn refined_contact_levels_preserve_guards_and_nest_on_the_same_clock() {
+    let c = DyadicClock3::new(0., 1., 1.).unwrap();
+    let left = 100_001;
+    let right = 101_301;
+    let witness = 100_653;
+    let roots = [
+        bracket(u64::from(left) * 16 + 2, u64::from(left) * 16 + 3),
+        bracket(u64::from(right) * 16 - 7, u64::from(right) * 16 - 6),
+    ];
+    let mut previous = Vec::new();
+    for (level, max_gap) in [(8, 32), (9, 16), (10, 8), (20, 1)] {
+        let set = contact_ticks(c, level, roots, 24, witness).unwrap();
+        assert_eq!(set.first(), Some(&left));
+        assert_eq!(set.last(), Some(&right));
+        assert!(set.binary_search(&witness).is_ok());
+        assert!(
+            set.windows(2)
+                .all(|p| p[1] > p[0] && p[1] - p[0] <= max_gap)
+        );
+        assert!(previous.iter().all(|k| set.binary_search(k).is_ok()));
+        previous = set;
+    }
+    assert_eq!(previous.len(), (right - left + 1) as usize);
+}
+
+#[test]
+fn refined_clock_resolves_exposure_with_the_actual_trapezoid_weights() {
+    let c = DyadicClock3::new(0., 1., 1.).unwrap();
+    let birth = 100_100;
+    let death = 101_124;
+    let witness = (birth + death) / 2;
+    let roots = [birth, death].map(|k| bracket(u64::from(k), u64::from(k)));
+    let sample = |k: u32| {
+        let x = (f64::from(k) - f64::from(birth)) / f64::from(death - birth);
+        (x * (1. - x)).max(0.)
+    };
+    let integrate = |extra: &[u32]| {
+        c.branch(8, extra)
+            .unwrap()
+            .windows(2)
+            .map(|p| {
+                c.interval(p[0], p[1]).unwrap().endpoint_weight * (sample(p[0]) + sample(p[1]))
+            })
+            .sum::<f64>()
+    };
+    let exact = f64::from(death - birth) / (6. * f64::from(c.ticks()));
+    assert!((integrate(&[witness]) / exact - 1.).abs() > 0.01);
+    let refined = contact_ticks(c, 8, roots, 20, witness).unwrap();
+    assert!((integrate(&refined) / exact - 1.).abs() < 0.001);
+}
+
+#[test]
+fn component_grid_saturates_at_one_tick_and_rejects_unusable_witnesses() {
+    let c = DyadicClock3::new(0., 1., 1.).unwrap();
+    let shift = 1u64 << 40;
+    let top = 1u64 << 60;
+    let lower = [bracket(0, 1), bracket(2 * shift + 1, 2 * shift + 2)];
+    assert_eq!(contact_ticks(c, 8, lower, 60, 1).unwrap(), [1, 2, 3]);
+    let upper = [
+        bracket(top - 3 * shift, top - 3 * shift),
+        bracket(top - 1, top),
+    ];
+    let end = c.ticks();
+    assert_eq!(
+        contact_ticks(c, 8, upper, 60, end - 1).unwrap(),
+        [end - 3, end - 2, end - 1]
+    );
+    assert!(contact_ticks(c, 8, lower, 60, 3).is_err());
+    assert!(contact_ticks(c, 7, lower, 60, 1).is_err());
+    assert!(contact_ticks(c, 8, lower, 0, 1).is_err());
+    assert!(contact_ticks(c, 8, [lower[1], lower[0]], 60, 1).is_err());
+    assert!("contact".parse::<FaceSampling3>().is_err());
+    assert_eq!("contact-refined".parse::<FaceSampling3>().unwrap() as u8, 2);
+}

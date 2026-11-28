@@ -12,6 +12,30 @@ use crate::three_d::{
 };
 use std::cmp::Ordering;
 
+/// How to place physical stages on a branch with a certified positive face.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[repr(u8)]
+pub enum FaceSampling3 {
+    Uniform = 0,
+    Witness = 1,
+    ContactRefined = 2,
+}
+
+impl std::str::FromStr for FaceSampling3 {
+    type Err = GeometryError3;
+
+    fn from_str(s: &str) -> Result<Self> {
+        match s {
+            "uniform" => Ok(Self::Uniform),
+            "witness" => Ok(Self::Witness),
+            "contact-refined" => Ok(Self::ContactRefined),
+            _ => Err(GeometryError3::InvalidTopology(
+                "unknown face sampling mode",
+            )),
+        }
+    }
+}
+
 /// The tick represents the exact product H * tick / 2^fraction_bits.
 /// The two binary64 arguments have separate single-rounding contracts.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -346,6 +370,39 @@ impl<'a> Window<'a> {
 }
 
 impl TransientTriangle3<'_> {
+    /// Extra knots for the physical integrator. The witness comes from
+    /// choose_clock_stage on this same trajectory and clock.
+    pub fn compulsory_ticks(
+        &self,
+        clock: DyadicClock3,
+        level: u8,
+        witness: u32,
+        sampling: FaceSampling3,
+    ) -> Result<Vec<u32>> {
+        if self.vertices[0].planes.duration.to_bits() != clock.duration.to_bits() {
+            return Err(GeometryError3::EpochMismatch);
+        }
+        if !(8..=clock.bits).contains(&level)
+            || witness == 0
+            || witness >= clock.ticks()
+            || self
+                .contact_polynomial
+                .sign_at_dyadic(u64::from(witness), clock.bits)?
+                != self.determinant_sign
+        {
+            return Err(GeometryError3::InvalidTopology(
+                "invalid contact witness or level",
+            ));
+        }
+        match sampling {
+            FaceSampling3::Uniform => Ok(Vec::new()),
+            FaceSampling3::Witness => Ok(vec![witness]),
+            FaceSampling3::ContactRefined => {
+                contact_ticks(clock, level, self.roots, self.fraction_bits, witness)
+            }
+        }
+    }
+
     /// Choose a target-interior tick using only the path certificate and an
     /// exact positive-face test on its materialized cloud. A failed predicate
     /// returns its error. Fluid states and backend success never order ticks.
@@ -364,4 +421,44 @@ impl TransientTriangle3<'_> {
         )?
         .select(clock, cloud)
     }
+}
+
+fn contact_ticks(
+    clock: DyadicClock3,
+    level: u8,
+    [birth, death]: [DyadicRoot3; 2],
+    root_bits: u8,
+    witness: u32,
+) -> Result<Vec<u32>> {
+    let grid = clock.ticks();
+    if !(8..=clock.bits).contains(&level)
+        || !(1..=60).contains(&root_bits)
+        || birth.multiplicity != 1
+        || death.multiplicity != 1
+        || birth.lower > birth.upper
+        || birth.upper >= death.lower
+        || death.lower > death.upper
+        || death.upper > 1u64 << root_bits
+    {
+        return Err(GeometryError3::InvalidTopology("invalid contact window"));
+    }
+    let denominator = 1u128 << root_bits;
+    let left = (u128::from(birth.lower) * u128::from(grid) / denominator) as u32;
+    let right = (u128::from(death.upper) * u128::from(grid)).div_ceil(denominator) as u32;
+    if witness <= left || witness >= right {
+        return Err(GeometryError3::Unrepresentable(
+            "no interior contact witness",
+        ));
+    }
+    // Anchor the fine grid at macro time zero. The event guards, witness
+    // and earlier knots then survive level doubling, including saturation.
+    let intervals = 32u32 << (level - 8);
+    let stride_limit = ((right - left) / intervals).clamp(1, grid >> level);
+    let stride = 1 << stride_limit.ilog2();
+    let mut knots = vec![left, witness, right];
+    knots.extend((left.next_multiple_of(stride)..right).step_by(stride as usize));
+    knots.retain(|&k| k != 0 && k != grid);
+    knots.sort_unstable();
+    knots.dedup();
+    Ok(knots)
 }

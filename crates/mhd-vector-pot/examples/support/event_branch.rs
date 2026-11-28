@@ -4,7 +4,7 @@ use mhd_vector_pot::moving3::{PeriodicMhd3, Result};
 use moving_mesh::three_d::{
     FaceKey3, Image3, Vec3,
     kinetic::{
-        clock::DyadicClock3,
+        clock::{DyadicClock3, FaceSampling3},
         contact::{KineticCellPath3, OwnerConstraint3},
         frozen_periodic_cloud3,
     },
@@ -19,7 +19,7 @@ pub fn run(
     duration: f64,
     level: u8,
     prefix: &str,
-    insert_witness: bool,
+    sampling: FaceSampling3,
 ) -> Result<()> {
     let g = sim.geometry();
     let sites = g.cells().iter().map(|c| c.generator).collect::<Vec<_>>();
@@ -91,12 +91,8 @@ pub fn run(
         Ok(first.then_some(()))
     })?;
     let tick = chosen.chosen.ok_or("no positive S20 cloud tick")?.0.tick;
-    let witnesses = if insert_witness {
-        std::slice::from_ref(&tick)
-    } else {
-        &[]
-    };
-    let mut branch = sim.event_branch(clock, level, witnesses)?;
+    let compulsory = a.compulsory_ticks(clock, level, tick, sampling)?;
+    let mut branch = sim.event_branch(clock, level, &compulsory)?;
     let total = branch.knots().len() - 1;
     let count = if prefix == "full" {
         total
@@ -115,7 +111,7 @@ pub fn run(
         out,
         "BRANCH {} {level} {tick} {} {count} {total} {} {} {} {} {}",
         clock.fraction_bits(),
-        u8::from(insert_witness),
+        sampling as u8,
         a.fraction_bits,
         a.roots[0].lower,
         a.roots[0].upper,
@@ -257,7 +253,7 @@ pub fn run(
         }
         out.flush()?;
     }
-    if insert_witness && last >= tick && selected == 0 {
+    if sampling != FaceSampling3::Uniform && last >= tick && selected == 0 {
         return Err("compulsory positive face absent from actual Heun stages".into());
     }
     writeln!(

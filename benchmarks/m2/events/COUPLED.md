@@ -23,6 +23,8 @@ The first physical run advances one interval of the shortest-lifetime case. It r
 
 The [independent replay](review_coupled_branch.py) checks the original initial-state bytes and reconstructs both updates from the signed face contributions. It compares the reported cloud to the rounded macro trajectory, checks the two contact roots against the exact circumsphere, and measures the D–E triangle against all 69 generators. The replay checks volumes, finite-volume induction targets, gas conservation, mean field, pressure and magnetic-energy changes at both stages. [Sensitivity controls](check_coupled_branch_sensitivity.py) edit one word or count in the first actual interval and require the corresponding check to reject it.
 
+The optional `contact-refined` branch uses the [contact-local time grid](EXCHANGE.md#contact-local-time-refinement). Every inserted knot advances the gas, vector potential and face exchanges with the same predictor and corrector as an ordinary knot. Its branch header carries clock mode 2. Uniform and single-witness runs retain modes 0 and 1.
+
 ## Comparing consecutive refinement levels
 
 The [branch comparison](compare_coupled_branches.py) reads the original native streams and their separate positive reviews. The branches must start from identical initial-state bytes, use adjacent refinement levels on the same prescribed path and finish at the same clock tick. Each fine time bin must lie inside its coarse time bin. The reducer compares every canonical face, keeping separate images of an owner pair. A face missing from one bin has zero sampled rate there.

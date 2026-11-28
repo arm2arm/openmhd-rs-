@@ -5,7 +5,7 @@ mod event_branch;
 mod event_material;
 use event_material::InitialFields;
 use mhd_vector_pot::moving3::{PeriodicMhd3, Result};
-use moving_mesh::three_d::{Boundary3, Image3, motion_io};
+use moving_mesh::three_d::{Boundary3, Image3, kinetic::clock::FaceSampling3, motion_io};
 use std::io::{self, Write};
 
 fn words(out: &mut impl Write, values: impl IntoIterator<Item = f64>) -> io::Result<()> {
@@ -20,12 +20,8 @@ fn main() -> Result<()> {
     let branch = if args.next_if(|x| x == "--branch").is_some() {
         let level = args.next().ok_or("missing branch level")?.parse()?;
         let steps = args.next().ok_or("missing branch interval count or full")?;
-        let witness = match args.next().as_deref() {
-            Some("witness") => true,
-            Some("uniform") => false,
-            _ => return Err("expected witness or uniform".into()),
-        };
-        Some((level, steps, witness))
+        let sampling: FaceSampling3 = args.next().ok_or("missing face sampling mode")?.parse()?;
+        Some((level, steps, sampling))
     } else {
         None
     };
@@ -117,8 +113,8 @@ fn main() -> Result<()> {
     {
         return Err("initial periodic volume, mass or pressure failed its registered check".into());
     }
-    if let Some((level, steps, witness)) = branch {
-        event_branch::run(&mut out, &sim, &velocity, dt, level, &steps, witness)?;
+    if let Some((level, steps, sampling)) = branch {
+        event_branch::run(&mut out, &sim, &velocity, dt, level, &steps, sampling)?;
     }
     Ok(())
 }
