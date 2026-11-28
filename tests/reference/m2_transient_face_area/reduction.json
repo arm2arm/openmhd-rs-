@@ -1,0 +1,55 @@
+{
+  "inputs": {
+    "area/evidence.tar.gz": {
+      "bytes": 59481,
+      "parts": [
+        "area-evidence.tar.gz.part0000"
+      ],
+      "sha256": "50f07877842c7b59c834fcbadeb30cac850116ad3c94bb9e9a5d737b5435cf3c"
+    },
+    "area/index.json": {
+      "bytes": 150267,
+      "parts": [
+        "area-index.json.part0000"
+      ],
+      "sha256": "f87152ecf0a61c96df005e6f4d93e68ed9015501d5cef9c88d9569ede5e711cc"
+    },
+    "original/evidence.tar.gz": {
+      "bytes": 1154216,
+      "parts": [
+        "original-evidence.tar.gz.part0000",
+        "original-evidence.tar.gz.part0001"
+      ],
+      "sha256": "8b153e4b4f282ddb63362d667b6f6e90da4a6c49534c1341d760a527c153bc2e"
+    },
+    "original/index.json": {
+      "bytes": 108270,
+      "parts": [
+        "original-index.json.part0000"
+      ],
+      "sha256": "867c5d460d460e85aff98e5aaa0eb5223f2874a64e61ec4b58f21d7a03246ada"
+    }
+  },
+  "receipt": {
+    "inputs": "d9aed034b4676befe155e835164802cc76ced5dc1f7d53d55d4d1d95762eb049",
+    "outputs": {
+      "family.json": {
+        "bytes": 508,
+        "sha256": "81833577df4f0537f166904635ccf1349537fc132762e3700bafcebbfa281ebf"
+      }
+    },
+    "spec": "ccf16a8afc5aea8af8acbbfcddcd01561e0cc4c57d1ea7dec91c45ac3d5ff0f7",
+    "uuid": "eee7d6b0-7d0f-4f1d-9c5b-1851a7ca45d5",
+    "workflow": "openmhd-s20-area-joint-b0fcb2d-8e9b553-50f07877.1"
+  },
+  "review_sha256": "ee59308c1b4368c918098342e7d80f60e494da1bad959fab662f22a3a9741df1",
+  "review_source": "8e9b553a2804dc92fb2674ce30e73f1341a56fad",
+  "source": "b0fcb2d1da3ace9b9283d3889db3dccab2cdc925",
+  "terminal": {
+    "id": "eee7d6b0-7d0f-4f1d-9c5b-1851a7ca45d5",
+    "name": "openmhd-s20-area-joint-b0fcb2d-8e9b553-50f07877",
+    "status": "finished",
+    "version": 1,
+    "workflow": "openmhd-s20-area-joint-b0fcb2d-8e9b553-50f07877.1"
+  }
+}

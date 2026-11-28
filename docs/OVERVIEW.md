@@ -57,6 +57,10 @@ The cutaway follows one cell through a full cycle of prescribed motion for 27 ge
 
 For a rotating face shared by two 3D cells, halving the time offset reduced both the volume-rate and centroid-velocity errors by about a factor of four. The 42 oblique cases covered six axis permutations, and eight additional controls passed. [Centroid-rate measurements](galaxy/M2C_CENTROID_RATES.md#measured-reana-results).
 
+![The same transient 3D face at three instants and its measured time-integrated area across three perturbation depths](../tests/reference/m2_transient_face_area/face-area.png)
+
+A face shared by two of 69 generators appears and disappears inside one outer timestep. The reference enclosed its positive area integrated over time on all 108 paths. All six permutations of the coordinate axes gave identical rational bounds for each configuration. [How the face was measured](../benchmarks/m2/events/AREA.md#measured-exposure).
+
 ![Volume-weighted magnetic mean and relative magnetic-field error for the shared-face curl](images/m2c_moving/shared-face-field.png)
 
 The experimental shared-face curl preserved the magnetic mean to a normalized error of $1.77 \times 10^{-17}$. Its cell-average field converged with orders 2.48–2.50 on six irregular mesh families. The separate cubic roundoff revision passed 18 fresh cases. Smooth-motion derivative checks passed on five matched step sizes. Two coarser intervals changed the mesh topology and were excluded from that derivative measurement. [M2c results and remaining gates](galaxy/M2C_MOVING_CURL_RESULTS.md).

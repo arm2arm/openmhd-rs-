@@ -1,0 +1,103 @@
+{
+  "acquired_output_sha256": "c169c753c526bb0c2acda1fc0496f32fa99bf17e71d858514a036fbcabb6b279",
+  "case": "p-9-1-102",
+  "inspection": {
+    "after_input_check": {
+      "id": "51ccbe79-8a4e-4ac0-a948-7c93f805fd00",
+      "name": "openmhd-s20-area-b0fcb2d1-p-9-1-102",
+      "status": "created",
+      "version": 1,
+      "workflow": "openmhd-s20-area-b0fcb2d1-p-9-1-102.1"
+    },
+    "before": {
+      "id": "51ccbe79-8a4e-4ac0-a948-7c93f805fd00",
+      "name": "openmhd-s20-area-b0fcb2d1-p-9-1-102",
+      "status": "created",
+      "version": 1,
+      "workflow": "openmhd-s20-area-b0fcb2d1-p-9-1-102.1"
+    },
+    "checked": {
+      "area_job.py": {
+        "bytes": 3361,
+        "sha256": "0111f3a5ae2bb38620c88ed42c5522a75c0e4d23985e1f2b7080d7b1b8c550bd"
+      },
+      "certificate.json": {
+        "bytes": 22846,
+        "sha256": "4ec3339f472ce7c44eb2c9d40904a9541dbf46260d56c1d306b020d0f0db13c5"
+      },
+      "job.json": {
+        "bytes": 1444,
+        "sha256": "bb0a6f7ccb122e7f2bc98d219a24465b40754c80ab41c4051522f952ed2e3c45"
+      },
+      "literal.json": {
+        "bytes": 24698,
+        "sha256": "9f0d720bd9db310d2c884ea12e0952f4f95256c09a8979cf9bed60f754db7d1d"
+      },
+      "reana.yaml": {
+        "bytes": 941,
+        "sha256": "7221f86924b3632a07cdc6fd52cada805e290158afdb4ccc59639dd7cd936449"
+      },
+      "s20_area.py": {
+        "bytes": 7124,
+        "sha256": "00f677757eda2ade5f77f014acbf113da071bdd1c7deda9c42430ce7f97eace4"
+      },
+      "s20_reference.py": {
+        "bytes": 8167,
+        "sha256": "76bfc26003c541c0fcd3b7a928bfa22eca2a195fc3f059336921d04ea9ab94ba"
+      },
+      "test_s20_area.py": {
+        "bytes": 2047,
+        "sha256": "eded6f87253e893f4013aa4ad60d09d9a3d132f8d7ebfc52c119260e231c19ed"
+      }
+    },
+    "job_logs_empty": true,
+    "name": "openmhd-s20-area-b0fcb2d1-p-9-1-102",
+    "original_intent_sha256": "4426c76d4fbf9030d61b5cd09e7ca3306d7f568d35bccfae9e631808dc7df7c0",
+    "original_start": {
+      "error_type": "URLError",
+      "http": null,
+      "utc": "2026-11-28T16:05:32.762451+00:00"
+    },
+    "original_start_sha256": "625123e716cb0e3259771facf362dfab0f7d433031869c432b6d5dc6d8624ea4",
+    "utc": "2026-11-28T16:34:57.782448+00:00",
+    "uuid": "51ccbe79-8a4e-4ac0-a948-7c93f805fd00",
+    "workflow_logs_empty": true
+  },
+  "original_start_intent": {
+    "utc": "2026-11-28T16:05:21.835909+00:00",
+    "uuid": "51ccbe79-8a4e-4ac0-a948-7c93f805fd00"
+  },
+  "original_terminal": {
+    "id": "51ccbe79-8a4e-4ac0-a948-7c93f805fd00",
+    "name": "openmhd-s20-area-b0fcb2d1-p-9-1-102",
+    "status": "finished",
+    "version": 1,
+    "workflow": "openmhd-s20-area-b0fcb2d1-p-9-1-102.1"
+  },
+  "post_start": {
+    "row": {
+      "id": "51ccbe79-8a4e-4ac0-a948-7c93f805fd00",
+      "name": "openmhd-s20-area-b0fcb2d1-p-9-1-102",
+      "status": "queued",
+      "version": 1,
+      "workflow": "openmhd-s20-area-b0fcb2d1-p-9-1-102.1"
+    },
+    "utc": "2026-11-28T16:34:58.191867+00:00"
+  },
+  "recovery_intent": {
+    "observation_sha256": "047e68a93de40d7b7c664f0809bc06e966809f765fc007bfd980042b3e312e62",
+    "utc": "2026-11-28T16:34:57.783472+00:00",
+    "uuid": "51ccbe79-8a4e-4ac0-a948-7c93f805fd00"
+  },
+  "recovery_response": {
+    "body": {
+      "run_number": "1",
+      "status": "queued",
+      "workflow_id": "51ccbe79-8a4e-4ac0-a948-7c93f805fd00",
+      "workflow_name": "openmhd-s20-area-b0fcb2d1-p-9-1-102"
+    },
+    "http": 200,
+    "utc": "2026-11-28T16:34:57.999179+00:00"
+  },
+  "source": "b0fcb2d1da3ace9b9283d3889db3dccab2cdc925"
+}

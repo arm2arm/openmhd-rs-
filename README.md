@@ -123,7 +123,7 @@ views, retaining periodic owner/image charts.
 [More figures and rendering provenance](docs/galaxy/STATIC_GEOMETRY_VISUALIZATION.md) ·
 [All 252 analytic comparisons](docs/galaxy/STATIC_GEOMETRY_COMPARISON_RESULTS.md).*
 
-The moving-mesh driver exports the outward polygon loop for each cell at every requested step. A five-generator example shows two cells first touching at a point, then opening a triangular face of area $1/192$. [See the measured face birth and run the example](docs/galaxy/DYNAMIC_TESSELLATION_3D.md#measured-results).
+The moving-mesh driver exports the outward polygon loop for each cell at every requested step. A five-generator example shows two cells first touching at a point, then opening a triangular face of area $1/192$. [See the measured face birth and run the example](docs/galaxy/DYNAMIC_TESSELLATION_3D.md#measured-results). A separate 69-generator experiment measures how much face area exists between its birth and disappearance. [Three views of the transient face and the area integral](benchmarks/m2/events/AREA.md#measured-exposure).
 
 ### A collisionless galaxy merger in 3D
 
