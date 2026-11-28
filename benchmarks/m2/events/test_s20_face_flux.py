@@ -4,7 +4,7 @@ import math
 import unittest
 from fractions import Fraction as F
 
-from review_face_flux import gauss, quadrature
+from review_face_flux import check_polygon_area, gauss, quadrature
 from s20_face_flux import lattice_triangles, sample, snapshots, spatial_bounds
 from s20_flux_interval import CHANNELS, Arithmetic, Fields, Phase
 from s20_reference import oracle, payload, word
@@ -51,6 +51,11 @@ class SurfaceFluxTests(unittest.TestCase):
                 self.assertLess(abs(value - 1 / (power + 1)), 2e-14)
 
     def test_independent_surface_quadrature_includes_the_triangle_jacobian(self):
+        check_polygon_area(2 / 3, ["2/3", "2/3"])
+        edge = 1.0 + 32 * math.ulp(1.0)
+        check_polygon_area(edge, ["7/7", "7/7"])
+        with self.assertRaisesRegex(ValueError, "independent area"):
+            check_polygon_area(math.nextafter(edge, math.inf), ["7/7", "7/7"])
         xyz = [(0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0)]
 
         def polynomial(point):
