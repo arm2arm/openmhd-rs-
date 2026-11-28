@@ -253,19 +253,13 @@ def difference(x, y, k, eb0):
     return {"absolute_signed": abs(SUM(v)), "sum_absolute": SUM(map(abs, v))}
 
 
-def verify(packet, controls):
-    data = contents(packet.read_bytes())
-    idx = json.loads(data.pop("index.json"))
-    require(
-        {k: sha(v) for k, v in data.items()} == idx["members"],
-        "all archived case members",
-    )
+def verify_build(controls, source, parent):
     inventory = json.loads((controls / "results.json").read_bytes())
     control_blob = (controls / "controls.tar.gz").read_bytes()
     require(
         sha(control_blob) == inventory["archive_sha256"]
-        and idx["source"] == inventory["source"]
-        and idx["build"] == inventory["parent"]
+        and source == inventory["source"]
+        and parent == inventory["parent"]
         and inventory["passed"] == 26
         and inventory["original_workflows"] == 27,
         "native prerequisites",
@@ -282,9 +276,12 @@ def verify(packet, controls):
     require(
         bt["version"] == 1
         and bt["status"] == "finished"
-        and bt["id"] == bp["uuid"] == idx["build"]
-        and build["source"] == snapshot["source_revision"] == idx["source"]
+        and bt["id"] == bp["uuid"] == parent
+        and build["source"] == snapshot["source_revision"] == source
         and build["runtime"] == sha(compiled["build/runtime.json"])
+        and bp["outputs"]["outputs/smooth/build.json"]["sha256"]
+        == sha(compiled["build/build.json"])
+        and bp["outputs"]["outputs/runtime.json"]["sha256"] == build["runtime"]
         and len(build["commands"]) == 4
         and all(
             c["returncode"] == 0
@@ -293,9 +290,8 @@ def verify(packet, controls):
         ),
         "original compiler",
     )
-    program = build["programs"]["m2c-smooth-step"]
     verified_tests = set()
-    test_uuids = {idx["build"]}
+    test_uuids = {parent}
     for item in json.loads(compiled["selections.json"]):
         key = item["key"]
         sel = item["selector"]
@@ -326,6 +322,8 @@ def verify(packet, controls):
             and sel in testprog["selectors"]
             and native["case"]["args"]
             == ["--exact", sel, "--nocapture", "--test-threads=1"]
+            and native["case"]["source"] == native["case"]["protocol"] == source
+            and native["case"]["build"] == parent
             and native["case"]["binary"] == testprog["sha256"]
             and inputs["files"]["program.gz"]["sha256"] == testprog["compressed_sha256"]
             and raw.count(b"running 1 test\n") == 1
@@ -341,6 +339,140 @@ def verify(packet, controls):
         == {sel for prog in build["programs"].values() for sel in prog["selectors"]},
         "complete original source suite",
     )
+    return {
+        "source": source,
+        "parent": parent,
+        "program": build["programs"]["m2c-smooth-step"],
+        "lock": build["lock"],
+        "vendor": build["vendor"],
+        "source_files": snapshot["source_sha256"],
+        "snapshot_digest": sha(compiled["build/snapshot.json"]),
+        "input_digest": bp["inputs"],
+        "executions": test_uuids,
+    }
+
+
+def verify_recorder_revision(data, original, revision):
+    path = "crates/mhd-vector-pot/examples/m2c_smooth/partition.rs"
+    old = data["recorders/heun.rs"]
+    new = data["recorders/reference.rs"]
+    first = b"if method == Method::Rk4 {"
+    second = b"if matches!(method, Method::Rk4 | Method::Rk4Gcl) {"
+    require(
+        original["source"] == "a83f25dfb309a6127a07649204ac75a1cb9f4e87"
+        and revision["source"] == "94ad79972ca069532c8e21629fb29e1b63ff364c"
+        and old.count(first) == 1
+        and old.replace(first, second) == new
+        and original["lock"] == revision["lock"]
+        and original["vendor"] == revision["vendor"]
+        and not original["executions"] & revision["executions"],
+        "original and repaired compilers",
+    )
+
+    def compiled_files(p):
+        return {
+            k: v
+            for k, v in p["source_files"].items()
+            if k.startswith(("crates/", "apps/", "reana/", "docs/galaxy/fixtures/"))
+            or k in ("Cargo.toml", "Cargo.lock", "rust-toolchain.toml")
+        }
+
+    files = compiled_files(original)
+    require(files[path] == sha(old), "original writer in the compiled snapshot")
+    files[path] = sha(new)
+    require(
+        files == compiled_files(revision),
+        "one writer condition across both compiled applications",
+    )
+    for label, p in (("heun", original), ("reference", revision)):
+        body = data["recorders/" + label + "-build-inputs.json"]
+        inputs = json.loads(body)
+        require(
+            sha(body) == p["input_digest"]
+            and inputs["uuid"] == p["parent"]
+            and inputs["files"]["snapshot.json"]["sha256"] == p["snapshot_digest"],
+            "snapshot downloaded from its unique original build",
+        )
+
+
+def check_output_prerequisite(data, proof):
+    gate = json.loads(data["output-control/receipt.json"])
+    raw = data["output-control/summary.json"]
+    findings = json.loads(raw)
+    inputs = data["output-control/inputs.json"]
+    staged = json.loads(inputs)
+    receipt = gate["reduction"]
+    terminal = gate["terminal"]
+    require(
+        gate["source"] == proof["source"]
+        and gate["checker"]
+        == proof["source_files"]["scripts/check_m2c_partition_output.py"]
+        and gate["summary"] == findings
+        and gate["summary_sha256"] == sha(raw)
+        and receipt["outputs"]["summary.json"]["sha256"] == sha(raw)
+        and terminal["id"] == staged["uuid"] == receipt["uuid"]
+        and terminal["status"] == "finished"
+        and terminal["version"] == 1
+        and terminal["workflow"] == receipt["workflow"]
+        and terminal["id"] not in proof["executions"]
+        and receipt["inputs"] == sha(inputs)
+        and staged["files"]["check.py"]["sha256"] == gate["checker"]
+        and findings["passed"] is True
+        and findings["original_rejection"] == "incomplete cell transfer bins"
+        and [
+            findings[k] for k in ("owners", "bins", "states", "stages", "transfer_rows")
+        ]
+        == [64, 4, 320, 128, 256],
+        "actual fixed-mesh recorder prerequisite",
+    )
+    origins = gate["origins"]
+    require(
+        set(origins) == {"original", "legacy", "balanced"}
+        and len({v["terminal"]["id"] for v in origins.values()}) == 3,
+        "three output control identities",
+    )
+    for mode, row in origins.items():
+        acquisition = row["acquisition"]
+        require(
+            row["terminal"]["id"] == acquisition["uuid"]
+            and row["terminal"]["status"] == "finished"
+            and row["terminal"]["version"] == 1
+            and acquisition["result"] == row["native_sha256"]
+            and findings["compressed_inputs"][mode]
+            == acquisition["compressed_sha256"]
+            == staged["files"][mode + ".gz"]["sha256"],
+            "control input " + mode,
+        )
+        if mode != "original":
+            require(
+                acquisition["parent"] == proof["parent"]
+                and acquisition["raw_sha256"] == findings["common_stdout_sha256"],
+                "matching fixed reference " + mode,
+            )
+    return gate
+
+
+def verify(packet, controls):
+    data = contents(packet.read_bytes())
+    idx = json.loads(data.pop("index.json"))
+    require(
+        {k: sha(v) for k, v in data.items()} == idx["members"],
+        "all archived case members",
+    )
+    reference = verify_build(controls, idx["source"], idx["build"])
+    original = reference
+    gate = None
+    if "heun_source" in idx:
+        original = verify_build(
+            controls / "heun", idx["heun_source"], idx["heun_build"]
+        )
+        verify_recorder_revision(data, original, reference)
+        gate = check_output_prerequisite(data, reference)
+        require(
+            gate["origins"]["original"]["acquisition"]["parent"] == original["parent"],
+            "original incomplete control source",
+        )
+    test_uuids = original["executions"] | reference["executions"]
     field, motion = idx["field"], idx["motion"]
     require(
         field in ("advection", "low-beta")
@@ -355,6 +487,8 @@ def verify(packet, controls):
     runs = {}
     initial = None
     for method, n in sorted(expected):
+        proof = original if method == "heun" else reference
+        program = proof["program"]
         k = f"{field}-{motion}-{method}-{n}"
 
         def b(name, key=k):
@@ -377,7 +511,7 @@ def verify(packet, controls):
         require(
             idx["steps"][k] == uid == svc["uuid"] == inputs["uuid"]
             and uid not in seen
-            and uid != idx["build"]
+            and uid != proof["parent"]
             and term["version"] == 1
             and term["status"] == "finished"
             and term["workflow"] == svc["workflow"],
@@ -387,9 +521,9 @@ def verify(packet, controls):
         require(
             plan["case"] == case == native["case"]
             and case["program"] == "m2c-smooth-step"
-            and case["source"] == case["protocol"] == idx["source"]
+            and case["source"] == case["protocol"] == proof["source"]
             and case["binary"] == program["sha256"]
-            and case["build"] == idx["build"]
+            and case["build"] == proof["parent"]
             and case["args"]
             == [field, motion, str(n), "0", "4", "2", "--partition", method],
             k + " original calculation",
@@ -403,7 +537,7 @@ def verify(packet, controls):
             and pins["program.gz"]["sha256"] == program["compressed_sha256"]
             and pins["run.py"]["sha256"]
             == case["runner"]
-            == snapshot["source_sha256"]["reana/m2c_spatial_case.py"]
+            == proof["source_files"]["reana/m2c_spatial_case.py"]
             and pins["case.json"]["sha256"] == sha(b("case.json"))
             and len(steps) == 1
             and steps[0]["kubernetes_cpu_limit"]
@@ -438,6 +572,17 @@ def verify(packet, controls):
             )
             pos += size
         require(pos == len(z), k + " complete original stdout")
+        if gate and (field, motion, method, n) == (
+            "advection",
+            "fixed",
+            "rk4-gcl",
+            128,
+        ):
+            calibration = gate["origins"]["balanced"]["acquisition"]
+            require(
+                calibration["uuid"] == uid and calibration["raw_sha256"] == sha(raw),
+                "same pilot within the scientific cadence",
+            )
         e, transfers, run = trajectory(raw, case)
         if initial is None:
             initial = e
@@ -451,11 +596,14 @@ def verify(packet, controls):
     channels = {}
     for k, name in enumerate(CHANNELS):
         uncertainty = max(
-            difference(powers["rk4-gcl", a], powers["rk4-gcl", b], k, initial)["sum_absolute"]
+            difference(powers["rk4-gcl", a], powers["rk4-gcl", b], k, initial)[
+                "sum_absolute"
+            ]
             for a, b in ((128, 256), (256, 512))
         )
         errs = [
-            difference(powers["heun", n], powers["rk4-gcl", 512], k, initial) for n in HEUN
+            difference(powers["heun", n], powers["rk4-gcl", 512], k, initial)
+            for n in HEUN
         ]
         l1 = [e["sum_absolute"] for e in errs]
         zero = k == 0 and motion in ("fixed", "comoving")
@@ -486,12 +634,24 @@ def verify(packet, controls):
         x["passed"] for x in channels.values()
     )
     return {
-        "schema": "m2c-cellwise-energy-comparison-v2",
+        "schema": "m2c-cellwise-energy-comparison-v3"
+        if gate
+        else "m2c-cellwise-energy-comparison-v2",
+        **(
+            {
+                "heun_source": original["source"],
+                "heun_build": original["parent"],
+                "reference_build": reference["parent"],
+                "output_control": gate["terminal"]["id"],
+            }
+            if gate
+            else {}
+        ),
         "source": idx["source"],
         "field": field,
         "motion": motion,
         "passed": passing,
-        "controls": 26,
+        "controls": 52 if gate else 26,
         "originals": idx["steps"],
         "heun_steps": HEUN,
         "rk4_steps": RK4,
