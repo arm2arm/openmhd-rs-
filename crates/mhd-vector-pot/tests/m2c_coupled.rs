@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 mod restart;
 #[path = "m2c_coupled/spatial.rs"]
 mod spatial;
+#[path = "m2c_coupled/temporal.rs"]
+mod temporal;
 
 fn sites() -> Vec<Generator3> {
     (0..27)
