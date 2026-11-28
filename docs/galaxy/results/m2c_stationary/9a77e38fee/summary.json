@@ -1,0 +1,125 @@
+{
+  "build": "fa770bb9-1425-416e-a52f-1fd15596119a",
+  "field": "stationary",
+  "final": {
+    "adjacent_orders": [
+      3.000388509021301,
+      3.086160276571004
+    ],
+    "errors": [
+      0.35491850146272375,
+      0.04435286711646443,
+      0.0052226976505713955
+    ],
+    "order": 3.0432743927961523
+  },
+  "final_field_spatial_gate_pass": true,
+  "initial": {
+    "adjacent_orders": [
+      3.192384782752962,
+      3.4265634500935587
+    ],
+    "errors": [
+      0.34041063462706006,
+      0.0372391313474617,
+      0.0034633881079710557
+    ],
+    "order": 3.30947411642326
+  },
+  "levels": [
+    {
+      "cells": 512,
+      "planes": 8,
+      "runs": [
+        {
+          "alignment": 0.9970485693938712,
+          "elapsed_seconds": 2.791727083735168,
+          "peak_rss_kib": 29588,
+          "relative_l1": {
+            "final": 0.35491850146272375,
+            "initial": 0.34041063462706006
+          },
+          "relative_rms": 0.3548167276848668,
+          "steps": 16,
+          "uuid": "54b85608-fa0b-452a-97fc-ea08040e97ed"
+        },
+        {
+          "alignment": 0.9970485700334398,
+          "elapsed_seconds": 5.06141900178045,
+          "peak_rss_kib": 29932,
+          "relative_l1": {
+            "final": 0.3549184368611733,
+            "initial": 0.34041063462706006
+          },
+          "relative_rms": 0.3548166633848288,
+          "steps": 32,
+          "uuid": "5df8c0a8-851a-42f0-8893-98ac6da075ad"
+        }
+      ],
+      "timestep_field_rms": 9.936857102749453e-09
+    },
+    {
+      "cells": 4096,
+      "planes": 16,
+      "runs": [
+        {
+          "alignment": 0.9996613620811714,
+          "elapsed_seconds": 43.05627280380577,
+          "peak_rss_kib": 212680,
+          "relative_l1": {
+            "final": 0.04435286711646443,
+            "initial": 0.0372391313474617
+          },
+          "relative_rms": 0.046472750926299336,
+          "steps": 32,
+          "uuid": "d9299a5b-e90a-4c6f-9bc8-0138437434c2"
+        },
+        {
+          "alignment": 0.9996613588372731,
+          "elapsed_seconds": 88.45209098886698,
+          "peak_rss_kib": 212896,
+          "relative_l1": {
+            "final": 0.04435285506016989,
+            "initial": 0.0372391313474617
+          },
+          "relative_rms": 0.04647275675971752,
+          "steps": 64,
+          "uuid": "492dd6ed-ea6d-4584-973e-c564fdf80635"
+        }
+      ],
+      "timestep_field_rms": 1.950651822967721e-08
+    },
+    {
+      "cells": 32768,
+      "planes": 32,
+      "runs": [
+        {
+          "alignment": 0.9999919381474852,
+          "elapsed_seconds": 775.7099253600463,
+          "peak_rss_kib": 1726120,
+          "relative_l1": {
+            "final": 0.0052226976505713955,
+            "initial": 0.0034633881079710557
+          },
+          "relative_rms": 0.005677934605451856,
+          "steps": 64,
+          "uuid": "63eca6aa-fff1-4347-bc84-de77c799c304"
+        },
+        {
+          "alignment": 0.9999919377472858,
+          "elapsed_seconds": 1569.8604332837276,
+          "peak_rss_kib": 1756216,
+          "relative_l1": {
+            "final": 0.0052227391005017325,
+            "initial": 0.0034633881079710557
+          },
+          "relative_rms": 0.0056779951191709,
+          "steps": 128,
+          "uuid": "eaa42170-35c1-4e21-b025-a6b108982df5"
+        }
+      ],
+      "timestep_field_rms": 1.545341454571863e-08
+    }
+  ],
+  "source": "9a77e38feeac518aacebd4da3a11a0448c4dc887"
+}

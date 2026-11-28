@@ -18,7 +18,7 @@ The method evolves a vector potential **A** on a moving Voronoi mesh and obtains
 | M1 | Periodic fixed or rigidly translating 2.5D MHD, single process | **Accepted** for the named iterative profile. [214 fresh cases and 58 checks](../tests/reference/m1_final_acceptance/README.md) |
 | M2a | Static bounded and periodic 3D Voronoi geometry | **Accepted.** [Geometry decision and scope](../tests/reference/m2a_static_geometry/acceptance.json) |
 | M2b | Static 3D spatial operators, including the quadratic curl | **Accepted** under revision 2. [Operator decision](../tests/reference/m2b_static_operators/acceptance.json) |
-| M2c | Coupled MHD on moving 3D meshes | **In progress.** The smooth translating helix converged with spatial order 2.57 on deforming meshes. Coupled evolution through face topology changes and the 3D blast and vortex benchmarks remain open. [Field measurements](galaxy/M2C_SPATIAL_REFINEMENT.md#spatial-convergence) |
+| M2c | Coupled MHD on moving 3D meshes | **In progress.** The translating and stationary helices converged with spatial orders 2.57 and 3.04 on deforming meshes. Coupled evolution through face topology changes and the 3D blast and vortex benchmarks remain open. [Field measurements](galaxy/M2C_SPATIAL_REFINEMENT.md#spatial-convergence) |
 | M3 | MPI ranks and Rayon threads | All 21 measured problem families matched serial output on one, two and four ranks. Alfvén-wave and gravity checkpoints resumed on a different rank count. [Parallel results](M3_PARALLEL_RESULTS.md) |
 | M4 | Refinement, local time steps and gravity | Direct collisionless gravity and a mesh-refinement visualization are implemented. Coupled adaptive MHD and local stepping remain open. [Roadmap](ROADMAP.md) |
 | M5 | Validation and release report | Scoped milestone reports are available. The full release remains open. [Validation plan](VALIDATION.md) |
@@ -57,6 +57,10 @@ The cutaway follows one cell through a full cycle of prescribed motion for 27 ge
 
 For a rotating face shared by two 3D cells, halving the time offset reduced both the volume-rate and centroid-velocity errors by about a factor of four. The 42 oblique cases covered six axis permutations, and eight additional controls passed. [Centroid-rate measurements](galaxy/M2C_CENTROID_RATES.md#measured-reana-results).
 
+![The same transient 3D face at three instants and its measured time-integrated area across three perturbation depths](../tests/reference/m2_transient_face_area/face-area.png)
+
+A face shared by two of 69 generators appears and disappears inside one outer timestep. The reference enclosed its positive area integrated over time on all 108 paths. All six permutations of the coordinate axes gave identical rational bounds for each configuration. [How the face was measured](../benchmarks/m2/events/AREA.md#measured-exposure).
+
 ![Volume-weighted magnetic mean and relative magnetic-field error for the shared-face curl](images/m2c_moving/shared-face-field.png)
 
 The experimental shared-face curl preserved the magnetic mean to a normalized error of $1.77 \times 10^{-17}$. Its cell-average field converged with orders 2.48–2.50 on six irregular mesh families. The separate cubic roundoff revision passed 18 fresh cases. Smooth-motion derivative checks passed on five matched step sizes. Two coarser intervals changed the mesh topology and were excluded from that derivative measurement. [M2c results and remaining gates](galaxy/M2C_MOVING_CURL_RESULTS.md).
@@ -66,6 +70,16 @@ The experimental shared-face curl preserved the magnetic mean to a normalized er
 ![Vertical magnetic field on the visible layers of a 32³ moving mesh, with analytic cell averages and signed differences](galaxy/results/m2c_spatial/04013e0b2e/field.png)
 
 The gas and magnetic potential evolved together to time 1/32. The relative L1 error in the full magnetic vector fell from 7.66% at 8³ cells to 1.03% at 16³ and 0.216% at 32³. The plotted component shares one color scale across the evolved and analytic fields. The third panel uses a separate scale to resolve their signed difference. [Convergence and time refinement](galaxy/M2C_SPATIAL_REFINEMENT.md#spatial-convergence) · [Illustrated update, page 28](OVERVIEW.pdf#page=28).
+
+![Spatial error and timestep sensitivity for the two analytic magnetic fields on identical moving meshes](galaxy/results/m2c_stationary/9a77e38fee/comparison.png)
+
+With the fluid initially at rest, the double-harmonic field reached 0.522% error at 32³ against the stationary solution. Shifting the reference by the other run’s fluid velocity gave 19.6% error. The half-timestep run recovered the same phase distinction. [Stationary field, 3D plot and raw measurements](galaxy/M2C_STATIONARY_HELIX.md#measured-laboratory-frame-field) · [Illustrated comparison, page 29](OVERVIEW.pdf#page=29).
+
+### Time accuracy on a deforming mesh
+
+![Magnetic-field timestep error for the translating and stationary helices on 216 deforming cells](galaxy/results/m2c_temporal/9d1c92a4f8/temporal-6.png)
+
+Halving the timestep reduced the final magnetic-field error about fourfold on both 64 and 216 cells. The older finite-endpoint update had final orders between 1.00 and 1.19 even though its first predictor was second order. Every curve uses the same spatial equations and a separately integrated RK4 trajectory. [Equations, 4³ comparison and original REANA outputs](galaxy/M2C_TEMPORAL_REFERENCE.md#measured-temporal-convergence) · [Illustrated report, page 30](OVERVIEW.pdf#page=30).
 
 ### A collisionless merger with 100 particles per galaxy
 

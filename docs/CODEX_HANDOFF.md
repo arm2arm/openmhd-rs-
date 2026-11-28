@@ -2,6 +2,10 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## M2c checkpoint (2026-11-28, spatial refinement of a stationary field)
+
+The periodic double-harmonic helix with zero initial fluid velocity passed both 32³ phase comparisons. The final relative L1 error at the primary timestep was 0.522% against the stationary solution and 19.6% against a deliberately translated reference. The 8³–32³ order was 3.04. Smooth restart and both short-time helix ladders are now measured. The temporal reference, magnetic-energy accuracy, coupled topology changes, one-box transport and 3D blast and vortex have separate gates. [Measurements and replay](galaxy/M2C_STATIONARY_HELIX.md#measured-laboratory-frame-field).
+
 ## M2c checkpoint (2026-11-28, spatial refinement of the translating helix)
 
 The separable moving-plane geometry and sparse geometric-conservation solve reached 32,768 cells. The 27- and 64-cell coupled outputs reproduced the original all-pairs reference within 6.3 × 10⁻¹⁷ in the compared columns. The final relative L1 field error on the smooth translating helix fell from 7.66% at 8³ to 0.216% at 32³. The original 512-cell predicate-budget failure is retained. Remaining physical gates include the stationary-field and predictor-order references, topology-changing exchanges, magnetic-energy transfer errors, an oblique Alfvén campaign, and the blast and vortex. [Spatial study, measurements and replay](galaxy/M2C_SPATIAL_REFINEMENT.md).
