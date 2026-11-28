@@ -1,0 +1,72 @@
+{
+  "inputs": {
+    "native/evidence.tar.gz": {
+      "bytes": 2500027,
+      "parts": [
+        "native-evidence.tar.gz.part0000",
+        "native-evidence.tar.gz.part0001",
+        "native-evidence.tar.gz.part0002",
+        "native-evidence.tar.gz.part0003"
+      ],
+      "sha256": "9ab5e09973e78a3e758767cb7a338c61b1ca8744707d75824e0cd14cb0c7fa76"
+    },
+    "native/index.json": {
+      "bytes": 120806,
+      "parts": [
+        "native-index.json.part0000"
+      ],
+      "sha256": "0e89baeea211e89625c72ad484a256caf0c5948664e23be3e50d7ab386bc3dc7"
+    },
+    "native/reference.json": {
+      "bytes": 88580,
+      "parts": [
+        "native-reference.json.part0000"
+      ],
+      "sha256": "7bbfda8cbde4e34b7104dbeccd12c7f48c866ccfd116dcca9dacd0911ec8e382"
+    },
+    "native/reference.tar.gz": {
+      "bytes": 39584,
+      "parts": [
+        "native-reference.tar.gz.part0000"
+      ],
+      "sha256": "2634db384489e862a5d0df462d248a1d10f67d927fefeebcf95446e326b3a1d2"
+    },
+    "original/evidence.tar.gz": {
+      "bytes": 1154216,
+      "parts": [
+        "original-evidence.tar.gz.part0000",
+        "original-evidence.tar.gz.part0001"
+      ],
+      "sha256": "8b153e4b4f282ddb63362d667b6f6e90da4a6c49534c1341d760a527c153bc2e"
+    },
+    "original/index.json": {
+      "bytes": 108270,
+      "parts": [
+        "original-index.json.part0000"
+      ],
+      "sha256": "867c5d460d460e85aff98e5aaa0eb5223f2874a64e61ec4b58f21d7a03246ada"
+    }
+  },
+  "receipt": {
+    "inputs": "92ec1f99cb3972522df5cac3ca43ab0c1b786bc45bd2a129e5e56f701fea6779",
+    "outputs": {
+      "summary.json": {
+        "bytes": 731,
+        "sha256": "344e7abedeb2f24eb81902afbef28711c2c3f825cf59052a252efe22d5842e37"
+      }
+    },
+    "spec": "1885bbb908f5e42cd1ec8478360356a4d86fd233477f37f47d12de234e75f463",
+    "uuid": "4c2f3bd3-a2db-4bf4-80e1-0664a892e077",
+    "workflow": "openmhd-m2c-planes-review-ff2b0ab-8670aac-1885bbb9.1"
+  },
+  "review_sha256": "9ca6bcaec5a468c366582bb3be1975072011ddfc16109f332a71932f4e8ba3ec",
+  "review_source": "8670aac30de9080676886571f743c61f7887dc93",
+  "source": "ff2b0abfd657af225dd9c5e01a3a9a78ee7ee613",
+  "terminal": {
+    "id": "4c2f3bd3-a2db-4bf4-80e1-0664a892e077",
+    "name": "openmhd-m2c-planes-review-ff2b0ab-8670aac-1885bbb9",
+    "status": "finished",
+    "version": 1,
+    "workflow": "openmhd-m2c-planes-review-ff2b0ab-8670aac-1885bbb9.1"
+  }
+}
