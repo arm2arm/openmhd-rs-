@@ -1,0 +1,115 @@
+{
+  "bytes": 12204,
+  "cases": {
+    "import": {
+      "job_sha256": "6eab64211d671f9ef07cfdad99f18cf42206e02fe11d615f89eb37d8f249f558",
+      "passed": true,
+      "role": "import",
+      "uuid": "7b1b3b36-a5fd-4cd1-a520-7a2da9a809c6",
+      "witness_sha256": "401ff7fd9f5165b32a8246bfefbd65f1ccc16781f44f3f7153ba4cc2f7fdc236"
+    },
+    "standing": {
+      "job_sha256": "c8d2acf6c0c106adce5eee0c07cbe52e46d19351f88484a35400ed9081f85289",
+      "passed": true,
+      "role": "fixture",
+      "uuid": "52723dc5-4e35-4a77-8c05-d7c815932a54",
+      "witness_sha256": "2d4bdb4616b4e3dc1417896169e5e3818af9cb779fcda3f38f9dccfbde68f037"
+    },
+    "test00": {
+      "job_sha256": "9c04862901aa7ae46cbd9739a709c13541fdc562f060fbc666a5a8744529d148",
+      "passed": true,
+      "role": "control",
+      "selector": "test_colliding_simplex_phases_match_exact_exponential_integral",
+      "uuid": "6235860e-f784-4319-af72-5d19041b11c5",
+      "witness_sha256": "808cbd9599f1e2fce79c25488f44027b0024f5044c05a87772c5812b0f0a3697"
+    },
+    "test01": {
+      "job_sha256": "afe7cb18a155e646e1e484ef0004518832f28c1036fe80c22b2a34bc2f2aa15c",
+      "passed": true,
+      "role": "control",
+      "selector": "test_mean_over_one_full_spatial_period_and_subcell_pressure",
+      "uuid": "08b9d7f4-06d3-4028-93cc-ae50a5644d88",
+      "witness_sha256": "17fce1a8494d3d9d816f4eb8af0a94d9b9c6275a3c10e8fb72eccd2b4ba0a131"
+    },
+    "test02": {
+      "job_sha256": "a5567e69944747c00f512bb730e7388ef792a8f6cf49ad92e20d23260541ed40",
+      "passed": true,
+      "role": "control",
+      "selector": "test_oblique_curl_sign_divergence_and_quarter_period",
+      "uuid": "f9b20312-e9a8-45c3-8267-1c341a041862",
+      "witness_sha256": "175798ecdbdb34a10428de539f97a3c0ede9488da96e2cdb4ae5d0c235f66e5f"
+    },
+    "test03": {
+      "job_sha256": "fec1730d684523cef6c7bb2133d3f019981777a4410328b2d0bc5065ee48b647",
+      "passed": true,
+      "role": "control",
+      "selector": "test_oriented_box_matches_independent_three_axis_sinc",
+      "uuid": "02d40839-56ef-44b6-8b49-6499fa46a814",
+      "witness_sha256": "5e2a5f806267448c1a7e97769c57e22f4aa192bbd2821ee4c54c3078ec2916ac"
+    },
+    "test04": {
+      "job_sha256": "daf6daae1ea72557ad8e1d6795a02bd84776686bc2c1d0557ece9c4eac8f27be",
+      "passed": true,
+      "role": "control",
+      "selector": "test_periodic_cell_shift_face_rotation_and_open_boundary",
+      "uuid": "a17d1619-dd10-4df9-91fa-dc1467375606",
+      "witness_sha256": "05f410142e70c1dba45e351b74d525e941f3fcf975132aed1840c371e76c56ce"
+    },
+    "test05": {
+      "job_sha256": "11b6a3ea94ebdc5c39725adc7592defde704c16e7987f1f5ca0dba808c7cef29",
+      "passed": true,
+      "role": "control",
+      "selector": "test_physical_clock_vs_symbolic_period_and_standing_mode",
+      "uuid": "a5784483-23ee-4044-bc18-4799ab584bde",
+      "witness_sha256": "d9df278ec4e9542c0834ab799c53663f256cb0e604761a58baee3413f94f81e6"
+    },
+    "test06": {
+      "job_sha256": "3df64f893c3ffcc8c93a53a48f7a7f1bdb26082dbdbdd27d786e47bb7d74cd0c",
+      "passed": true,
+      "role": "control",
+      "selector": "test_pi_interval_and_zero_frequency_tetrahedron",
+      "uuid": "dabeed4b-180c-4637-811d-677526ed2620",
+      "witness_sha256": "3d62ea114651e4005ab7084a7b4773303e7296dcba136f69568403bf4c935997"
+    },
+    "test07": {
+      "job_sha256": "07541a3cd4ac61531077183d90ba6310ede014d62f60ca08024703e9e9df5782",
+      "passed": true,
+      "role": "control",
+      "selector": "test_seam_box_and_skew_cell_have_separate_point_and_mean_observations",
+      "uuid": "294eb878-b5b9-4ba1-ac50-ecc0e3f9c955",
+      "witness_sha256": "cebbdc60f9eaa129c434467a5ef5563ce5123760312c507e4e418a54e9bb3e67"
+    },
+    "test08": {
+      "job_sha256": "4a6d81b5b6f686668c31db5ba58d110e9fabbb4222855850135103df4c3575f6",
+      "passed": true,
+      "role": "control",
+      "selector": "test_skew_tetrahedron_against_analytic_repeated_phase_values",
+      "uuid": "315a87a9-8955-427f-85be-166826f8e1d9",
+      "witness_sha256": "85e9761df0ef2eee192cd4de60663d4e8a5114089f44fee18eba17ca094847da"
+    },
+    "test09": {
+      "job_sha256": "53490dae7a604e3e80bc5b4cb11b66d2e020170da417037c48ba74639b993e4f",
+      "passed": true,
+      "role": "control",
+      "selector": "test_travelling_and_standing_conservative_mhd_residuals",
+      "uuid": "61849913-84fc-46f2-a8cf-e01dd9c471c3",
+      "witness_sha256": "ec8c22b8fd582a0c89cf74b35386d44eace10cc56b76796321062874764aab12"
+    },
+    "travelling": {
+      "job_sha256": "62118a729ab7d33ea4103bfd186573ad1a48caa73f860522514fae12e315c6d7",
+      "passed": true,
+      "role": "fixture",
+      "uuid": "3334149a-ca4f-43c4-9af1-d18788fa57ae",
+      "witness_sha256": "1fbed47608eed4b6b3c79c9b06eb2da8e7df1fe12fd275f8f7275da8ee0b971a"
+    }
+  },
+  "sha256": "a39bf7fd3fe4f6e32d688a9914c9d8ee6f0c4ed7d6533686fcdb6ef840727f0e",
+  "source": "a79e223d681b97d431cab9688beb9636a102027d",
+  "sources": {
+    "fourier_cell.py": "a792bd1b04bdc8ef1d268793356be439e883bc068179633bd0278bee779a35b7",
+    "oblique_wave.py": "be3e5454e0251716e999ce2bbcd5e4e0f2a83cfbd1edf00a671c41c175a14752",
+    "reference_case.py": "56e9af02b19b8c1e71b8810e18bcc1f122a0c04df9019f74e75f7198b8f5d2d5",
+    "reference_job.py": "aa3bee6908cb71fb9f346fac1a71de33f1fc4dfe816bc03632a31c728f7fcf16",
+    "test_oblique_wave.py": "6f4600cc49118293488f27823ec6aced5d506aa94bac8bbcc32894ad6208fddd"
+  }
+}
