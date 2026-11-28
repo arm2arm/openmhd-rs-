@@ -85,12 +85,21 @@ impl Fields {
 /// Integral of |linear interpolant| divided by its interval duration.
 pub fn mean_absolute_linear(a: f64, b: f64) -> f64 {
     let (x, y) = (a.abs(), b.abs());
-    if x == 0. || y == 0. || a.is_sign_negative() == b.is_sign_negative() {
-        return 0.5 * x + 0.5 * y;
+    if x == y {
+        return if a == b { x } else { 0.5 * x };
     }
-    let scale = x.max(y);
+    // Divide by an exact power of two before either adding or squaring.
+    // For subnormals the smallest normal power still keeps the squares normal.
+    const EXPONENT_BITS: u64 = 0x7ff0_0000_0000_0000;
+    let scale = f64::from_bits(x.max(y).to_bits() & EXPONENT_BITS).max(f64::MIN_POSITIVE);
     let (u, v) = (x / scale, y / scale);
-    (0.5 * scale) * (u * u + v * v) / (u + v)
+    let mean = if x == 0. || y == 0. || a.is_sign_negative() == b.is_sign_negative() {
+        0.5 * (u + v)
+    } else {
+        // The two triangles at a crossing have total area (u²+v²)/(2(u+v)).
+        (u * u + v * v) / (2. * (u + v))
+    };
+    scale * mean
 }
 
 #[derive(Default)]

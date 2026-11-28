@@ -63,6 +63,15 @@ fn translated_curl_keeps_its_sign_and_uses_the_physical_time() {
 fn zero_crossing_exposures_split_before_time_integration() {
     assert_eq!(mean_absolute_linear(-1., 3.), 1.25);
     assert_eq!(mean_absolute_linear(-3., -1.), 2.);
+    assert_eq!(mean_absolute_linear(3., -1.), 1.25);
+    assert_eq!(mean_absolute_linear(-3., 1.), 1.25);
+    assert_eq!(mean_absolute_linear(-0., 3.), 1.5);
+    assert_eq!(mean_absolute_linear(0., 0.), 0.);
+    let tiny = f64::from_bits(1);
+    assert_eq!(mean_absolute_linear(tiny, tiny), tiny);
+    assert_eq!(mean_absolute_linear(-tiny, 3. * tiny), tiny);
+    assert_eq!(mean_absolute_linear(f64::MAX, f64::MAX), f64::MAX);
+    assert_eq!(mean_absolute_linear(-f64::MAX, f64::MAX), 0.5 * f64::MAX);
     let mut a = [0.; 9];
     let mut b = a;
     a[0] = 1.;
