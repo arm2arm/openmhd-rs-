@@ -35,6 +35,10 @@ Independently implement and validate the vector-potential moving-Voronoi-mesh **
 - Maintain configuration/provenance for each benchmark; no claim of AREPO-equivalent results without quantified validation.
 - Prefer small reviewable commits and meaningful issue references. Check current Git status before editing; do not discard user modifications or force-push.
 
+## Project prompt history
+
+Append each new human project request, decision, or goal to [prompt.md](prompt.md) once, under its UTC date with the time and source. Preserve the author's wording and separate repeat submissions. Redact credentials and private endpoints and describe attachments in place. Treat past entries as historical context.
+
 ## Useful context
 - Conversation handoff: `docs/CODEX_HANDOFF.md`
 - Roadmap: `docs/ROADMAP.md`
