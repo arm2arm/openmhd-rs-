@@ -180,6 +180,122 @@
       "review": "77c0edc7-b08f-4f78-9291-b71643052b7f",
       "seconds": 0.23845851235091686
     },
+    "p04013e-n32-s128": {
+      "metrics": {
+        "absolute_transfer": [
+          8.137994439050217e-05,
+          0.00011545177280595785,
+          6.752647444216949e-06
+        ],
+        "analytic_agreement": {
+          "final": {
+            "absolute_rms": 0.00012140782568086823,
+            "alignment_cosine": 0.9999977443901514,
+            "relative_rms": 0.0024415096966692333
+          },
+          "initial": {
+            "absolute_rms": 2.992247918063104e-05,
+            "alignment_cosine": 0.9999998576807068,
+            "relative_rms": 0.0006014602389879491
+          }
+        },
+        "checks_pass": true,
+        "divergence_rms": [
+          0.003933852971646423,
+          0.010544080461409925,
+          0.007653273761456539
+        ],
+        "final_EB": 0.0012333832241856956,
+        "final_analytic_field_rms": 0.00012140782568086823,
+        "finite_target_rms": 1.7810577223861155e-06,
+        "gas_budget": 0.0,
+        "gcl": 1.3543721919762119e-17,
+        "geometry_error": 0.0,
+        "initial_EB": 0.0012368298104655435,
+        "initial_analytic_field_rms": 2.992247918063104e-05,
+        "max_iterations": 34,
+        "mean_error": 5.662415252394998e-18,
+        "min_density": 0.99999271543871,
+        "min_pressure": 1.0000015716579493,
+        "n": 32,
+        "normal_residual": 9.9811856450169e-12,
+        "partition_residual": 5.478735651984175e-18,
+        "relative_l1": {
+          "final": 0.0021590699063193312,
+          "initial": 0.0005609088048653541
+        },
+        "signed_transfer": [
+          -6.282797562005335e-07,
+          -3.7621303748214913e-06,
+          9.438238511741669e-07
+        ],
+        "steps": 128,
+        "uniform_drift": 0.0
+      },
+      "native": "148fee20-ee50-4ea3-8346-0a9d6e78a6e4",
+      "overlap_max_abs": null,
+      "peak_rss_kib": 1763404,
+      "review": "dd652b3a-3cbd-4d96-98ac-699648bf5123",
+      "seconds": 1533.7759924749844
+    },
+    "p04013e-n32-s64": {
+      "metrics": {
+        "absolute_transfer": [
+          8.140578367027656e-05,
+          0.00011542925085010021,
+          6.753065433479582e-06
+        ],
+        "analytic_agreement": {
+          "final": {
+            "absolute_rms": 0.00012139378713142918,
+            "alignment_cosine": 0.9999977451003833,
+            "relative_rms": 0.002441227381634017
+          },
+          "initial": {
+            "absolute_rms": 2.992247918063104e-05,
+            "alignment_cosine": 0.9999998576807068,
+            "relative_rms": 0.0006014602389879491
+          }
+        },
+        "checks_pass": true,
+        "divergence_rms": [
+          0.003933881836404498,
+          0.010544106119070588,
+          0.007653080712334492
+        ],
+        "final_EB": 0.0012333831828747746,
+        "final_analytic_field_rms": 0.00012139378713142918,
+        "finite_target_rms": 3.5575943981946895e-06,
+        "gas_budget": 0.0,
+        "gcl": 5.2293815190192625e-17,
+        "geometry_error": 0.0,
+        "initial_EB": 0.0012368298104655435,
+        "initial_analytic_field_rms": 2.992247918063104e-05,
+        "max_iterations": 34,
+        "mean_error": 4.125050453128443e-18,
+        "min_density": 0.9999927158865227,
+        "min_pressure": 1.0000015529033013,
+        "n": 32,
+        "normal_residual": 9.9811558590005e-12,
+        "partition_residual": 1.0717776619194042e-16,
+        "relative_l1": {
+          "final": 0.0021588127894108097,
+          "initial": 0.0005609088048653541
+        },
+        "signed_transfer": [
+          -5.632945999015208e-07,
+          -3.828039037556908e-06,
+          9.447060466893978e-07
+        ],
+        "steps": 64,
+        "uniform_drift": 0.0
+      },
+      "native": "a91bc149-847c-4747-b82e-49608b69b2b0",
+      "overlap_max_abs": null,
+      "peak_rss_kib": 1732820,
+      "review": "26db2277-619d-41cf-87cb-59cbbf0afaee",
+      "seconds": 758.4932801770046
+    },
     "p04013e-n4-s16": {
       "metrics": {
         "absolute_transfer": [
@@ -437,6 +553,11 @@
       "bytes": 3199618,
       "files": 31,
       "sha256": "fd08f4d7d4d91c497ad939ce8a818f30f2dec33eda7b0544b727c18efb003be3"
+    },
+    "level-32": {
+      "bytes": 26553531,
+      "files": 31,
+      "sha256": "75d9fbe42e29d27351893a9ea7bc9f19700fe967e0502610e4de5ed9bc5ab67e"
     },
     "level-8": {
       "bytes": 313328,

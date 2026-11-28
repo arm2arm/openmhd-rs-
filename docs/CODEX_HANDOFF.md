@@ -2,6 +2,10 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## M2c checkpoint (2026-11-28, spatial refinement of the translating helix)
+
+The separable moving-plane geometry and sparse geometric-conservation solve reached 32,768 cells. The 27- and 64-cell coupled outputs reproduced the original all-pairs reference within 6.3 × 10⁻¹⁷ in the compared columns. The final relative L1 field error on the smooth translating helix fell from 7.66% at 8³ to 0.216% at 32³. The original 512-cell predicate-budget failure is retained. Remaining physical gates include the stationary-field and predictor-order references, topology-changing exchanges, magnetic-energy transfer errors, an oblique Alfvén campaign, and the blast and vortex. [Spatial study, measurements and replay](galaxy/M2C_SPATIAL_REFINEMENT.md).
+
 ## M2c checkpoint (2026-11-28, coupled gas and magnetic timesteps)
 
 The opt-in periodic 3D reference now advances gas and vector potential together using a shared-face curl on smooth prescribed trajectories. All five Rust regression tests and 24 physical REANA cases passed the finite-step checks. On 27 cells, four timestep-halving orders spanned 1.94–2.07. The spatial error is substantial. At initialization the 27-cell helix points almost opposite to its analytic cell-average field, and the final 64-cell relative field error is 65.9%. M2c remains open for independent physical refinement, events, restart, blast and vortex validation. [Measured outcomes, figure and archived inputs](galaxy/M2C_SMOOTH_STEP.md#measured-results).

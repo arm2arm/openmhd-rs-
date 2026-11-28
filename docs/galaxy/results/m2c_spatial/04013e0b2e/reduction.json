@@ -1,0 +1,50 @@
+{
+  "packet_sha256": "503abac077322979f5ca68cca5b7021374b9a7f5ae00125f6925a66c194b407f",
+  "receipt": {
+    "inputs": "dae3f8ed68eb5c1e2b3a2fbdacd1e67d03de650c271e7222be51c9aebc0dce20",
+    "outputs": {
+      "summary.json": {
+        "bytes": 3429,
+        "sha256": "8d86fb68d613ed3deef5d251684636eb799cee379d540235a35d72ce0e9bf085"
+      }
+    },
+    "spec": "b795438a901b923c5d28ed181ff79d097c5b57ea437e549b11bb070ecf74e159",
+    "uuid": "94a97318-d0a4-48c3-9458-1face9b4b7ed",
+    "workflow": "openmhd-m2c-sp-ladder-04013e0-503abac07.1"
+  },
+  "review_source": "16c7951e014f16ac1425ea9b1936398dc928bf38",
+  "solver_and_per_case_reduction": {
+    "n16-s32": {
+      "review": "1bc6905c-620c-426a-8ce8-b9fba8aede83",
+      "solver": "8082ec01-9b5c-497b-b91d-08c67ba6c51f"
+    },
+    "n16-s64": {
+      "review": "4d347d44-aede-4870-8370-41fc4b7a2de1",
+      "solver": "ed954cd8-6b5c-4299-a6da-b0a72072a112"
+    },
+    "n32-s128": {
+      "review": "dd652b3a-3cbd-4d96-98ac-699648bf5123",
+      "solver": "148fee20-ee50-4ea3-8346-0a9d6e78a6e4"
+    },
+    "n32-s64": {
+      "review": "26db2277-619d-41cf-87cb-59cbbf0afaee",
+      "solver": "a91bc149-847c-4747-b82e-49608b69b2b0"
+    },
+    "n8-s16": {
+      "review": "f4bfc1a3-d62a-47d6-b312-da9f753268f1",
+      "solver": "96dd064b-dec4-4fea-be3a-b8f81f1d214b"
+    },
+    "n8-s32": {
+      "review": "25cc6226-c036-49b4-b146-28d0051f14a3",
+      "solver": "d4690f23-a3ee-4dd5-b854-d983c122ffa3"
+    }
+  },
+  "source": "04013e0b2e6baed912fa4bee774a0800461540dc",
+  "workflow": {
+    "id": "94a97318-d0a4-48c3-9458-1face9b4b7ed",
+    "name": "openmhd-m2c-sp-ladder-04013e0-503abac07",
+    "status": "finished",
+    "version": 1,
+    "workflow": "openmhd-m2c-sp-ladder-04013e0-503abac07.1"
+  }
+}
