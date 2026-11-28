@@ -2,8 +2,10 @@
 //! The finite-step reference supports a rigid translation or a non-crossing
 //! product of moving planes. General deforming topology needs an event controller.
 mod checkpoint;
+pub mod ledger;
 mod projection;
 mod stage;
+mod time_reference;
 use crate::operators3::{MovingSharedFaceCurl3, SharedFaceCurl3};
 use mhd_core::{Conservative, IdealGas, cross, dot};
 use moving_mesh::three_d::{operator_mesh::CellId, sweeps::SharedSweeps3, *};
@@ -64,6 +66,38 @@ pub struct StepReport3 {
     pub corrector: StageReport3,
 }
 
+/// Actual first-stage state on the same endpoint cells as the accepted step.
+#[derive(Debug)]
+pub struct PredictorState3 {
+    pub cells: Vec<CellState3>,
+    pub field: Vec<Vec3>,
+    pub origin: AuxiliaryOrigin3,
+    pub gauge_offset: Vec3,
+}
+
+impl PredictorState3 {
+    fn capture(step: AcceptedStages<'_>) -> Result<Self> {
+        Ok(Self {
+            cells: step.predictor.to_vec(),
+            field: step.field.to_vec(),
+            origin: step.origin,
+            gauge_offset: step.gauge_offset,
+        })
+    }
+}
+
+struct AcceptedStages<'a> {
+    predictor: &'a [CellState3],
+    field: &'a [Vec3],
+    origin: AuxiliaryOrigin3,
+    gauge_offset: Vec3,
+    old: &'a PeriodicMhd3,
+    endpoint: &'a ValidatedGeometry3,
+    rates: &'a Rates,
+    sweep: &'a SharedSweeps3,
+    dt: f64,
+}
+
 struct Epoch {
     support: SupportedGeometry3,
     rates: PrescribedPolygonRates3,
@@ -72,6 +106,42 @@ struct Epoch {
     fits: Vec<CellFits>,
 }
 impl Epoch {
+    fn check_smooth_successor(&self, next: &Self) -> Result<()> {
+        let old = self.support.geometry();
+        let new = next.support.geometry();
+        if !old
+            .cells()
+            .iter()
+            .map(|c| c.generator.id)
+            .eq(new.cells().iter().map(|c| c.generator.id))
+        {
+            return Err("cell owners changed on smooth path".into());
+        }
+        if !old
+            .faces()
+            .iter()
+            .map(|f| f.key)
+            .eq(new.faces().iter().map(|f| f.key))
+        {
+            return Err("face keys changed on smooth path".into());
+        }
+        let a = &self.op.field().fits;
+        let b = &next.op.field().fits;
+        if a.len() != b.len()
+            || !a.iter().zip(b).all(|(a, b)| {
+                a.rings == b.rings
+                    && a.fit.samples().iter().map(|s| s.key).eq(b
+                        .fit
+                        .samples()
+                        .iter()
+                        .map(|s| s.key))
+            })
+        {
+            return Err("quadratic fit support changed on smooth path".into());
+        }
+        Ok(())
+    }
+
     fn new(
         domain: Domain3,
         sites: &[Generator3],
@@ -348,6 +418,37 @@ impl PeriodicMhd3 {
     /// S11–S14 on rebuilt endpoint geometry. All trial data are private until
     /// positive predictor/final closure and both screened solves succeed.
     pub fn step(&mut self, dt: f64) -> Result<StepReport3> {
+        Ok(self.step_observing::<false, _>(dt, |_| Ok(()))?.0)
+    }
+
+    /// Report the sampled physical fluxes from the two stages that actually
+    /// advance this step, with the geometric-conservation correction recorded separately.
+    pub fn step_with_face_ledger(
+        &mut self,
+        dt: f64,
+    ) -> Result<(StepReport3, ledger::HeunFaceLedger3)> {
+        self.step_observing::<false, _>(dt, ledger::HeunFaceLedger3::capture)
+    }
+
+    /// Retain the actual private Euler predictor only after the full step succeeds.
+    pub fn step_with_predictor(&mut self, dt: f64) -> Result<(StepReport3, PredictorState3)> {
+        self.step_observing::<false, _>(dt, PredictorState3::capture)
+    }
+
+    /// Historical finite-endpoint projection as a measurement control. Each
+    /// stage independently solves against its own finite induction target.
+    pub fn step_finite_endpoint_control(
+        &mut self,
+        dt: f64,
+    ) -> Result<(StepReport3, PredictorState3)> {
+        self.step_observing::<true, _>(dt, PredictorState3::capture)
+    }
+
+    fn step_observing<const FINITE_ENDPOINT: bool, T>(
+        &mut self,
+        dt: f64,
+        capture: impl FnOnce(AcceptedStages<'_>) -> Result<T>,
+    ) -> Result<(StepReport3, T)> {
         let end_time = self.time + dt;
         if !dt.is_finite() || !end_time.is_finite() || end_time <= self.time {
             return Err("invalid timestep".into());
@@ -360,31 +461,16 @@ impl PeriodicMhd3 {
         smooth_path(g, &self.velocity, dt)?;
         let sites = generator_endpoints3(g, &self.velocity, dt)?;
         let end = Epoch::new(domain, &sites, &self.velocity)?;
-        if !g
-            .faces()
-            .iter()
-            .map(|f| f.key)
-            .eq(end.support.geometry().faces().iter().map(|f| f.key))
-        {
-            return Err("face keys changed on smooth path".into());
-        }
-        let old_fits = &self.epoch.op.field().fits;
-        let end_fits = &end.op.field().fits;
-        if !old_fits.iter().zip(end_fits).all(|(a, b)| {
-            a.rings == b.rings
-                && a.fit
-                    .samples()
-                    .iter()
-                    .map(|s| s.key)
-                    .eq(b.fit.samples().iter().map(|s| s.key))
-        }) {
-            return Err("quadratic fit support changed on smooth path".into());
-        }
+        self.epoch.check_smooth_successor(&end)?;
         let old = &self.staged;
         let old_motion = self.epoch.rates.cells_and_faces();
         let end_g = end.support.geometry();
         let predictor_sweep = SharedSweeps3::euler(g, old_motion, end_g, dt)?;
-        let (zp, solve_p) = self.epoch.screen.correction(&old.defect, dt)?;
+        let predictor_increment = if FINITE_ENDPOINT {
+            None
+        } else {
+            Some(self.epoch.screen.correction(&old.defect, dt)?)
+        };
         let op1 = end.op.field();
         let ga: Vec<_> = self.state.iter().map(|s| s.potential).collect();
         let bg: Vec<_> = op1
@@ -393,9 +479,8 @@ impl PeriodicMhd3 {
             .map(|v| add(v, self.model.mean_field))
             .collect();
         let advance = |new: Option<&Rates>,
-                       sweep: SharedSweeps3,
-                       correction: &[Vec3],
-                       solve: SolveReport,
+                       sweep: &SharedSweeps3,
+                       tangent_increment: Option<&(Vec<Vec3>, SolveReport)>,
                        origin: AuxiliaryOrigin3|
          -> Result<_> {
             let integrated = old
@@ -428,12 +513,30 @@ impl PeriodicMhd3 {
                 raw_a.push(raw);
                 trial.push(CellState3 {
                     conserved: std::array::from_fn(|k| s.conserved[k] + delta[k]),
-                    potential: add(raw, correction[i]),
+                    potential: raw,
                     phi: s.phi + dt * chi,
                 });
                 target_field.push(std::array::from_fn(|k| {
                     (g.cells()[i].volume * self.field()[i][k] + delta[k + 5]) / c.volume
                 }));
+            }
+            let braw = op1.apply(&raw_a)?;
+            let endpoint_increment;
+            let (correction, solve) = match tangent_increment {
+                Some(pair) => pair,
+                None => {
+                    // Historical v1, using the actual target on V1 and a single endpoint solve.
+                    let mismatch: Vec<_> = target_field
+                        .iter()
+                        .zip(&braw)
+                        .map(|(&target, &curl)| sub(sub(target, self.model.mean_field), curl))
+                        .collect();
+                    endpoint_increment = end.screen.correction(&mismatch, 1.)?;
+                    &endpoint_increment
+                }
+            };
+            for (cell, &z) in trial.iter_mut().zip(correction) {
+                cell.potential = add(cell.potential, z);
             }
             let closed = end.close(&self.model, &trial, origin.position)?;
             if closed.auxiliary.intervals() != self.closure.auxiliary.intervals() {
@@ -447,7 +550,6 @@ impl PeriodicMhd3 {
             {
                 return Err("periodic gas budget exceeded".into());
             }
-            let braw = op1.apply(&raw_a)?;
             let mut mean = [0.; 3];
             let mut vol = 0.;
             let transfers = end_g
@@ -476,7 +578,7 @@ impl PeriodicMhd3 {
                 return Err("nonfinite field ledger".into());
             }
             let report = StageReport3 {
-                solve,
+                solve: *solve,
                 max_gcl_residual: sweep.max_corrected_relative_defect,
                 auxiliary_intervals: closed.auxiliary.intervals(),
                 mean_field: mean.map(|x| x / vol),
@@ -497,24 +599,34 @@ impl PeriodicMhd3 {
             Ok((trial, closed, report))
         };
         let op = self.origin.shifted(domain, self.closure.bulk, dt)?;
-        let (trial, closure_p, predictor) = advance(None, predictor_sweep, &zp, solve_p, op)?;
+        let (trial, closure_p, predictor) =
+            advance(None, &predictor_sweep, predictor_increment.as_ref(), op)?;
         let predicted = end.rates(&trial, &closure_p, &self.model, &self.velocity)?;
         if dt > predicted.timestep_limit {
             return Err("predictor CFL exceeded".into());
         }
         let heun_sweep =
             SharedSweeps3::heun(g, old_motion, end_g, end.rates.cells_and_faces(), dt)?;
-        let (mut zh, solve_h) = end.screen.correction(&predicted.defect, 0.5 * dt)?;
-        for (v, p) in zh.iter_mut().zip(zp) {
-            *v = axpy(*v, 0.5, p);
-        }
+        let corrector_increment = if let Some((zp, _)) = predictor_increment {
+            let (mut zh, solve) = end.screen.correction(&predicted.defect, 0.5 * dt)?;
+            for (v, p) in zh.iter_mut().zip(zp) {
+                *v = axpy(*v, 0.5, p);
+            }
+            Some((zh, solve))
+        } else {
+            None
+        };
         let origin = self.origin.shifted(
             domain,
             add(self.closure.bulk, closure_p.bulk).map(|x| 0.5 * x),
             dt,
         )?;
-        let (state, closure, corrector) =
-            advance(Some(&predicted), heun_sweep, &zh, solve_h, origin)?;
+        let (state, closure, corrector) = advance(
+            Some(&predicted),
+            &heun_sweep,
+            corrector_increment.as_ref(),
+            origin,
+        )?;
         let offset = axpy(
             self.gauge_offset,
             dt,
@@ -527,6 +639,17 @@ impl PeriodicMhd3 {
         if dt > staged.timestep_limit {
             return Err("corrector CFL exceeded".into());
         }
+        let observed = capture(AcceptedStages {
+            predictor: &trial,
+            field: &closure_p.b,
+            origin: op,
+            gauge_offset: offset,
+            old: self,
+            endpoint: end_g,
+            rates: &predicted,
+            sweep: &heun_sweep,
+            dt,
+        })?;
         self.staged = staged;
         self.time = end_time;
         self.epoch = end;
@@ -534,9 +657,12 @@ impl PeriodicMhd3 {
         self.closure = closure;
         self.origin = origin;
         self.gauge_offset = offset;
-        Ok(StepReport3 {
-            predictor,
-            corrector,
-        })
+        Ok((
+            StepReport3 {
+                predictor,
+                corrector,
+            },
+            observed,
+        ))
     }
 }
