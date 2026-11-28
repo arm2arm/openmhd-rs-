@@ -1,0 +1,424 @@
+//! Exact intersection of a moving Voronoi cell and one of its supporting
+//! planes at a specified dyadic time. Coordinates are relative to the owner.
+pub mod predicates;
+use super::{
+    D, Result, exact_image,
+    inventory::{PlaneDecision3, owner_plane_inventory3},
+};
+use crate::three_d::{
+    Boundary3, BoundaryPatch3, Domain3, Generator3, GeometryError3, Image3, Vec3,
+    clip::{self, Budget, Halfspace, Vertex},
+    exact::{Point, dot},
+};
+use galaxy_types::CellId;
+use std::{
+    cmp::Ordering,
+    collections::{BTreeMap, BTreeSet},
+};
+
+/// The image is an additional displacement of the neighbour's continuous
+/// lift in this owner's chart. The two sides of a self-image stay distinct.
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd)]
+pub enum OwnerConstraint3 {
+    Neighbour(CellId, Image3),
+    Wall(BoundaryPatch3),
+}
+
+struct Equation {
+    n: [D; 3],
+    h: D,
+}
+
+impl Halfspace for Equation {
+    fn normal(&self) -> &[D; 3] {
+        &self.n
+    }
+    fn offset(&self) -> &D {
+        &self.h
+    }
+}
+
+enum MovingPlane {
+    Box {
+        axis: usize,
+        positive: bool,
+        offset: D,
+        drift: D,
+    },
+    Bisector {
+        start: [D; 3],
+        drift: [D; 3],
+    },
+}
+
+impl MovingPlane {
+    fn at(&self, s: &D) -> Result<Equation> {
+        let mut n = std::array::from_fn(|_| D::zero());
+        let h = match self {
+            Self::Box {
+                axis,
+                positive,
+                offset,
+                drift,
+            } => {
+                n[*axis] = if *positive { D::one() } else { D::one().neg() };
+                offset.add(&s.mul(drift)?)?
+            }
+            Self::Bisector { start, drift } => {
+                for (k, value) in n.iter_mut().enumerate() {
+                    *value = start[k].add(&s.mul(&drift[k])?)?;
+                }
+                dot(&n, &n)?.half()
+            }
+        };
+        Ok(Equation { n, h })
+    }
+}
+
+/// An immutable, owner-specific linear path. Its constraints are built from
+/// the verified whole-interval inventory and the six enclosing box planes.
+pub struct KineticCellPath3 {
+    owner: CellId,
+    boundary: Boundary3,
+    width: [D; 3],
+    sites: BTreeSet<CellId>,
+    rows: Vec<MovingPlane>,
+    indices: BTreeMap<OwnerConstraint3, usize>,
+}
+
+impl KineticCellPath3 {
+    pub fn new(
+        domain: Domain3,
+        wall_velocity: Vec3,
+        sites: &[Generator3],
+        velocities: &[Vec3],
+        owner: CellId,
+        dt: f64,
+        max_planes: usize,
+    ) -> Result<Self> {
+        let inventory = owner_plane_inventory3(
+            domain,
+            wall_velocity,
+            sites,
+            velocities,
+            owner,
+            dt,
+            max_planes,
+        )?;
+        let lookup: BTreeMap<_, _> = sites
+            .iter()
+            .zip(velocities)
+            .map(|(g, w)| (g.id, (g, w)))
+            .collect();
+        let (base, v0) = lookup[&owner];
+        let width = domain.width.map(D::from_f64);
+        let step = D::from_f64(dt);
+        let periodic = domain.boundary == Boundary3::Periodic;
+        let mut rows = Vec::new();
+        let mut indices = BTreeMap::new();
+        for (axis, length) in width.iter().enumerate() {
+            for side in 0..2 {
+                let positive = side != 0;
+                let (key, offset, drift) = if periodic {
+                    let mut wind = [0; 3];
+                    wind[axis] = if positive { 1 } else { -1 };
+                    (
+                        OwnerConstraint3::Neighbour(owner, Image3(wind)),
+                        length.half(),
+                        D::zero(),
+                    )
+                } else {
+                    let offset =
+                        D::from_f64(base.position[axis]).sub(&D::from_f64(domain.anchor[axis]))?;
+                    let drift = D::from_f64(v0[axis])
+                        .sub(&D::from_f64(wall_velocity[axis]))?
+                        .mul(&step)?;
+                    let patch = OwnerConstraint3::Wall(BoundaryPatch3((2 * axis + side) as u8));
+                    if positive {
+                        (patch, length.sub(&offset)?, drift.neg())
+                    } else {
+                        (patch, offset, drift)
+                    }
+                };
+                indices.insert(key, rows.len());
+                rows.push(MovingPlane::Box {
+                    axis,
+                    positive,
+                    offset,
+                    drift,
+                });
+            }
+        }
+        for group in inventory.neighbours {
+            let (other, velocity) = lookup[&group.neighbour];
+            let mut relative: [D; 3] = std::array::from_fn(|_| D::zero());
+            let mut drift: [D; 3] = std::array::from_fn(|_| D::zero());
+            for (k, value) in relative.iter_mut().enumerate() {
+                let winding =
+                    exact_image(other.winding.0[k]).sub(&exact_image(base.winding.0[k]))?;
+                *value = D::from_f64(other.position[k])
+                    .sub(&D::from_f64(base.position[k]))?
+                    .add(&winding.mul(&width[k])?)?;
+                drift[k] = D::from_f64(velocity[k])
+                    .sub(&D::from_f64(v0[k]))?
+                    .mul(&step)?;
+            }
+            for (image, decision) in group.images() {
+                if !matches!(
+                    decision,
+                    PlaneDecision3::Candidate { .. }
+                        | PlaneDecision3::Bounded
+                        | PlaneDecision3::SelfContact { .. }
+                ) {
+                    continue;
+                }
+                let mut start = relative.clone();
+                for (k, value) in start.iter_mut().enumerate() {
+                    *value = value.add(&exact_image(image.0[k]).mul(&width[k])?)?;
+                }
+                indices.insert(OwnerConstraint3::Neighbour(other.id, image), rows.len());
+                rows.push(MovingPlane::Bisector {
+                    start,
+                    drift: drift.clone(),
+                });
+            }
+        }
+        Ok(Self {
+            owner,
+            boundary: domain.boundary,
+            width,
+            sites: lookup.keys().copied().collect(),
+            rows,
+            indices,
+        })
+    }
+
+    /// Evaluate x(s) from its original words in exact arithmetic before any
+    /// clipping. This is the continuous target at s, including s=0 and s=1.
+    pub fn at(&self, numerator: u64, fraction_bits: u8) -> Result<KineticCell3<'_>> {
+        if fraction_bits > 60 || numerator > (1_u64 << fraction_bits) {
+            return Err(GeometryError3::InvalidTopology(
+                "dyadic cell time outside interval",
+            ));
+        }
+        let s = D::dyadic(numerator, fraction_bits);
+        let planes = self
+            .rows
+            .iter()
+            .map(|row| row.at(&s))
+            .collect::<Result<Vec<_>>>()?;
+        let mut budget = Budget::default();
+        let mut faces = clip::initial_box(&planes, &mut budget)?;
+        for new in 6..planes.len() {
+            clip::clip(&mut faces, new, &planes, &mut budget)?;
+        }
+        clip::validate(&faces, &planes, &mut budget)?;
+        let mut vertices: Vec<Vertex> = Vec::new();
+        for v in faces.into_iter().flat_map(|face| face.vertices) {
+            let mut known = false;
+            for prior in &vertices {
+                if v.point.same(&prior.point)? {
+                    known = true;
+                    break;
+                }
+            }
+            if !known {
+                vertices.push(v);
+            }
+        }
+        Ok(KineticCell3 {
+            path: self,
+            planes,
+            vertices,
+        })
+    }
+}
+
+/// Exact homogeneous owner-relative coordinate. The first three components
+/// are numerators and the last is a positive denominator. Each component is
+/// sign * (little-endian u32-limb magnitude) * 2^binary_exponent.
+#[derive(Clone, Debug)]
+pub struct ContactVertex3(Point);
+
+impl ContactVertex3 {
+    pub fn components(&self) -> [(i8, i32, &[u32]); 4] {
+        let [x, y, z] = &self.0.numerator;
+        [
+            x.components(),
+            y.components(),
+            z.components(),
+            self.0.denominator.components(),
+        ]
+    }
+
+    pub fn owner_offset(&self) -> Result<Vec3> {
+        self.0.scaled_f64(&D::one())
+    }
+}
+
+/// Ordered outward polygon for a positive face. For a lower-dimensional
+/// contact the output has one vertex or the two lexicographic endpoints.
+#[derive(Clone, Debug)]
+pub struct FaceContact3 {
+    vertices: Vec<ContactVertex3>,
+}
+
+impl FaceContact3 {
+    pub fn vertices(&self) -> &[ContactVertex3] {
+        &self.vertices
+    }
+    pub fn dimension(&self) -> Option<u8> {
+        match self.vertices.len() {
+            0 => None,
+            1 => Some(0),
+            2 => Some(1),
+            _ => Some(2),
+        }
+    }
+}
+
+pub struct KineticCell3<'a> {
+    path: &'a KineticCellPath3,
+    planes: Vec<Equation>,
+    vertices: Vec<Vertex>,
+}
+
+impl KineticCell3<'_> {
+    pub fn contact(&self, key: OwnerConstraint3) -> Result<FaceContact3> {
+        let valid = match key {
+            OwnerConstraint3::Wall(BoundaryPatch3(p)) => {
+                self.path.boundary == Boundary3::Bounded && p < 6
+            }
+            OwnerConstraint3::Neighbour(id, n) => {
+                self.path.sites.contains(&id)
+                    && (id != self.path.owner || n != Image3::ZERO)
+                    && (self.path.boundary == Boundary3::Periodic || n == Image3::ZERO)
+            }
+        };
+        if !valid {
+            return Err(GeometryError3::InvalidTopology(
+                "invalid kinetic cell constraint",
+            ));
+        }
+        let Some(&index) = self.path.indices.get(&key) else {
+            // Strictly disjoint on the whole interval (or outside the closed image range).
+            return Ok(FaceContact3 {
+                vertices: Vec::new(),
+            });
+        };
+        let plane = &self.planes[index];
+        let mut budget = Budget::default();
+        let mut on = Vec::new();
+        for v in &self.vertices {
+            if plane.side(&v.point, &mut budget)? == 0 {
+                on.push(v.clone());
+            }
+        }
+        if on.len() >= 3 {
+            let polygon = clip::convex_loop(on.clone(), &plane.n, &mut budget)?;
+            if !polygon.is_empty() {
+                // Three successive strict hull corners span this plane. A
+                // second physical key tight at all three would duplicate a flux.
+                for (i, other) in self.planes.iter().enumerate() {
+                    if i != index
+                        && other.side(&polygon[0].point, &mut budget)? == 0
+                        && other.side(&polygon[1].point, &mut budget)? == 0
+                        && other.side(&polygon[2].point, &mut budget)? == 0
+                    {
+                        return Err(GeometryError3::InvalidTopology(
+                            "ambiguous positive kinetic face",
+                        ));
+                    }
+                }
+                return Ok(FaceContact3 {
+                    vertices: polygon
+                        .into_iter()
+                        .map(|v| ContactVertex3(v.point))
+                        .collect(),
+                });
+            }
+        }
+        if on.len() >= 2 {
+            let lex = |a: &Point, b: &Point| -> Result<Ordering> {
+                for axis in 0..3 {
+                    let ord = a.compare_axis(b, axis)?;
+                    if ord != Ordering::Equal {
+                        return Ok(ord);
+                    }
+                }
+                Ok(Ordering::Equal)
+            };
+            let (mut lo, mut hi) = (&on[0].point, &on[0].point);
+            for v in &on[1..] {
+                if lex(&v.point, lo)? == Ordering::Less {
+                    lo = &v.point;
+                }
+                if lex(&v.point, hi)? == Ordering::Greater {
+                    hi = &v.point;
+                }
+            }
+            return Ok(FaceContact3 {
+                vertices: vec![ContactVertex3(lo.clone()), ContactVertex3(hi.clone())],
+            });
+        }
+        Ok(FaceContact3 {
+            vertices: on.into_iter().map(|v| ContactVertex3(v.point)).collect(),
+        })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use galaxy_types::EntityId;
+
+    #[test]
+    fn target_keeps_sub_ulp_drift_in_its_exact_homogeneous_vertices() {
+        let make = |i, x| Generator3 {
+            id: CellId::new(EntityId::new(1, i)),
+            position: [x, 0.5, 0.5],
+            winding: Image3::ZERO,
+        };
+        let g = [make(1, 0.5), make(2, 0.75)];
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Bounded,
+        };
+        let build = |w| {
+            KineticCellPath3::new(domain, [0.; 3], &g, &[[0.; 3], [w, 0., 0.]], g[0].id, 1., 7)
+                .unwrap()
+        };
+        for (speed, numerator) in [(2.0_f64.powi(-54), (1_u64 << 53) + 1), (0., 1_u64 << 53)] {
+            let path = build(speed);
+            let f = path
+                .at(1, 1)
+                .unwrap()
+                .contact(OwnerConstraint3::Neighbour(g[1].id, Image3::ZERO))
+                .unwrap();
+            assert_eq!(g[1].position[0] + 0.5 * speed, 0.75);
+            assert_eq!(f.dimension(), Some(2));
+            let expected = D::dyadic(numerator, 56);
+            for p in f.vertices() {
+                assert_eq!(
+                    p.0.numerator[0]
+                        .cmp(&p.0.denominator.mul(&expected).unwrap())
+                        .unwrap(),
+                    Ordering::Equal
+                );
+                let components = p.components();
+                for (d, (sign, exp, limbs)) in
+                    p.0.numerator
+                        .iter()
+                        .chain([&p.0.denominator])
+                        .zip(components)
+                {
+                    assert_eq!(sign, d.sign());
+                    assert_eq!(exp, d.components().1);
+                    assert!(!limbs.is_empty() && limbs[0] & 1 == 1);
+                }
+                assert_eq!(components[3].0, 1);
+            }
+        }
+    }
+}

@@ -1,4 +1,4 @@
-use super::clip::{self, Budget, Plane};
+use super::clip::{self, Budget, Halfspace, Plane};
 use super::exact::{D, Point, dot as exact_dot};
 use super::moments::{self, FaceIntegral, Sum};
 use super::*;
