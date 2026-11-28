@@ -36,7 +36,7 @@ def load_archive(p, manifest, body_map=None):
     return files
 
 
-def job(files, key, index, seen):
+def job(files, key, index, seen, memory):
     def data(n):
         return files[key + "/" + n]
 
@@ -66,7 +66,7 @@ def job(files, key, index, seen):
         and steps[0]["kubernetes_cpu_request"]
         == steps[0]["kubernetes_cpu_limit"]
         == "1"
-        and steps[0]["kubernetes_memory_limit"] == "2Gi",
+        and steps[0]["kubernetes_memory_limit"] == memory,
         key + " single-case resources",
     )
     return svc, pins
@@ -146,25 +146,43 @@ def inventory_counts(counts, periodic):
     return c
 
 
-def verify(directory, originals):
+def verified_cases(
+    directory,
+    originals,
+    *,
+    schema,
+    integration,
+    executable,
+    arguments,
+    memory,
+    pilot=None,
+):
+    """Check exact build, native tests, deployed inputs, and independent per-case receipts."""
     idx = json.loads((directory / "index.json").read_bytes())
     ref = json.loads((directory / "reference.json").read_bytes())
     original_b = (originals / "index.json").read_bytes()
     old = json.loads(original_b)
     need(
-        idx["schema"] == "m2c-kinetic-planes-packet-v1"
+        idx["schema"] == schema
         and ref["source"] == idx["source"]
         and sha(original_b) == idx["original_index"]
         and old["archive_sha256"] == idx["original_archive"],
         "three source generations",
     )
     paths, tests = idx["paths"], idx["test_ids"]
+    expected = set(old["cases"])
+    need(len(expected) == 108, "108 original literal inputs")
+    if pilot is not None:
+        calibration = idx["calibration"]
+        need(
+            calibration == {"key": pilot, **ref["paths"][pilot]}
+            and type(calibration["passed"]) is bool,
+            "independent calibration and native identity",
+        )
+        if not calibration["passed"]:
+            expected = {pilot}
     need(
-        len(paths) == 108
-        and set(paths)
-        == set(old["cases"])
-        == set(ref["paths"])
-        == set(idx["input_links"])
+        set(paths) == expected == set(ref["paths"]) == set(idx["input_links"])
         and len(tests) == 11
         and set(tests) == set(idx["controls"]),
         "complete registered catalog",
@@ -223,7 +241,7 @@ def verify(directory, originals):
         )
     programs = build["programs"]
     need(
-        set(programs) == {"moving_mesh", "kinetic_planes3", "kinetic-planes3"}
+        set(programs) == {"moving_mesh", integration, executable}
         and set(idx["controls"].values())
         == {s for v in programs.values() for s in v["selectors"]},
         "original compiled tests",
@@ -233,8 +251,7 @@ def verify(directory, originals):
     )
     seen = {idx["parent"]}
     old_ids = set()
-    groups = defaultdict(dict)
-    totals = {False: Counter(), True: Counter()}
+    measured = {}
     for k in sorted(set(tests) | set(paths)):
 
         def n_data(name, key=k):
@@ -244,7 +261,7 @@ def verify(directory, originals):
             return refs[key + "/" + name]
 
         uid = tests.get(k) if k in tests else paths[k]
-        svc, pins = job(native, k, uid, seen)
+        svc, pins = job(native, k, uid, seen, memory)
         case = json.loads(n_data("case.json"))
         local = json.loads(n_data("native.json"))
         name = case["program"]
@@ -316,16 +333,17 @@ def verify(directory, originals):
         )
         p = json.loads(original)
         need(
-            name == "kinetic-planes3" and case["args"] == args_for(p),
+            name == executable and case["args"] == arguments(p),
             k + " complete native trajectory",
         )
         rr = ref["paths"][k]
-        refsvc, rpins = job(refs, k, rr["uuid"], seen)
+        refsvc, rpins = job(refs, k, rr["uuid"], seen, memory)
         result = json.loads(r_data("review.json"))
         mapping = json.loads(r_data("mapping.json"))
         need(
             rr["native"] == uid
-            and result["passed"] is True
+            and type(result["passed"]) is bool
+            and result["passed"] is (True if pilot is None else rr["passed"])
             and result["raw_sha256"] == sha(raw)
             and result["literal_sha256"] == sha(original)
             and refsvc["outputs"]
@@ -361,6 +379,29 @@ def verify(directory, originals):
                 rpins[part] == {"bytes": len(b), "sha256": sha(b)},
                 k + " original uploaded output",
             )
+        measured[k] = (p, result)
+    need(
+        len(seen) == 1 + len(tests) + 2 * len(paths)
+        and len(old_ids) == len(paths)
+        and not seen & old_ids,
+        "distinct native and reference identities",
+    )
+    return idx, ref, measured, len(seen)
+
+
+def verify(directory, originals):
+    idx, ref, measured, workflows = verified_cases(
+        directory,
+        originals,
+        schema="m2c-kinetic-planes-packet-v1",
+        integration="kinetic_planes3",
+        executable="kinetic-planes3",
+        arguments=args_for,
+        memory="2Gi",
+    )
+    groups = defaultdict(dict)
+    totals = {False: Counter(), True: Counter()}
+    for p, result in measured.values():
         periodic = p["periodic"]
         counts = inventory_counts(result["counts"], periodic)
         totals[periodic].update(counts)
@@ -370,9 +411,7 @@ def verify(directory, originals):
         groups[group][perm] = counts
     need(
         set(groups) == set(product([False, True], [9, 16, 28], [-1, 0, 1]))
-        and len(seen) == 228
-        and len(old_ids) == 108
-        and not seen & old_ids,
+        and workflows == 228,
         "108 new native paths and independent comparisons",
     )
     for group, rows in groups.items():
@@ -386,9 +425,9 @@ def verify(directory, originals):
         "passed": True,
         "source": idx["source"],
         "reference": ref["revision"],
-        "paths": len(paths),
-        "controls": len(tests),
-        "original_workflows": len(seen),
+        "paths": len(measured),
+        "controls": len(idx["test_ids"]),
+        "original_workflows": workflows,
         "permutation_groups": len(groups),
         "bounded": dict(totals[False]),
         "periodic": dict(totals[True]),
