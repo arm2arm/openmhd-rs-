@@ -29,3 +29,22 @@ Run the three algebraic controls and five trajectory controls individually on RE
 For each of the original 108 S20 paths, independently run the Rust executable on the original A–E positions, velocities, lifts, box widths and physical timestep. The executable receives 48 clock bits and only these trajectory words. Keep the independent root and presence certificates outside the solver inputs. Require exactly two interior simple roots, both original rational root enclosures entirely contained in the corresponding Rust intervals, correct oriented signs, and a bracket width below $10^{-8}$ of the independently certified positive contact duration. The six axis permutations must give equal root brackets within each of the 18 path groups. Each comparison uses one CPU and 2 GiB.
 
 This comparison supplies predicate times for the specified five-site circuit. A general topology-changing MHD step still needs a complete owner/image and halfspace inventory, simultaneous-root and cell classification, compulsory physical samples inside every accepted event, and the flux-exposure comparisons. [Original 69-generator clipped-face reference](README.md) · [Integrated face area](AREA.md).
+
+## Measured contact times
+
+The Rust predicate found two simple roots in every trajectory. All 216 brackets enclose the independently calculated root bounds. The physical contact occupied between 0.01151% and 8.3293% of the outer step. Even for the shortest contact, one bracket was at most $3.09\times10^{-11}$ of the contact duration. All six coordinate permutations gave identical intervals in each of the 18 groups.
+
+![The three shortest contact intervals fall between ordinary time samples, with coverage counts for three contact depths at seven grid resolutions](../../../tests/reference/m2_kinetic_circuits/afda062c3f/clock-coverage.png)
+
+The 36 narrowest paths all missed a sample at 4,096 equal subdivisions and all contained one at 8,192. The two wider contact families each contained a sample even at 256 subdivisions. The count uses the strict interior of the certified brackets at each actual shift. A physical step still needs a positive-area polygon and an accepted flux evaluation inside the interval.
+
+The record contains one native build, eight independently selected controls and 108 original REANA path executions. A separate REANA reduction matched the offline replay byte for byte. [Measured summary](../../../tests/reference/m2_kinetic_circuits/afda062c3f/summary.json) · [Original outputs](../../../tests/reference/m2_kinetic_circuits/afda062c3f/evidence.tar.gz) · [Reduction receipt](../../../tests/reference/m2_kinetic_circuits/afda062c3f/reduction.json)
+
+To reproduce the comparison and figure from the repository root, run
+
+```sh
+p=tests/reference/m2_kinetic_circuits/afda062c3f
+python3 benchmarks/m2/events/review_circuit.py "$p" tests/reference/m2_transient_face /tmp/m2c-circuit-summary.json
+cmp "$p/summary.json" /tmp/m2c-circuit-summary.json
+python3 benchmarks/m2/events/plot_circuit.py "$p" tests/reference/m2_transient_face /tmp/m2c-circuit.png
+```

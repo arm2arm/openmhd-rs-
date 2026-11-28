@@ -1,0 +1,46 @@
+{
+  "bounds_across_surface_absolute_mass": [
+    1.326721248709353e-26,
+    1.0566578515639557e-11
+  ],
+  "cases": 54,
+  "controls": 7,
+  "final_bins": {
+    "128": 36,
+    "512": 6,
+    "2048": 12
+  },
+  "maximum_relative_root_contribution": 1.9129427826565552e-90,
+  "maximum_relative_width": 0.0009805356775226051,
+  "passed": true,
+  "physical_mass_signs": {
+    "negative": 18,
+    "positive": 36
+  },
+  "schema": "s20-transient-mass-family-v1",
+  "source": "790d0cab73dcf366f70239bf25b422221f64778b",
+  "unique_workflows": 62,
+  "unshifted_identity_axis_midpoints": {
+    "9": {
+      "I_cent": 2.640707882375123e-12,
+      "I_surface": 2.640707882433367e-12,
+      "Jcent": 2.640707882375123e-12,
+      "Jface": 2.640707882433367e-12,
+      "Jsurf": 2.640707882433367e-12
+    },
+    "16": {
+      "I_cent": 1.4245860660088493e-17,
+      "I_surface": 1.424586066008852e-17,
+      "Jcent": 1.4245860660088493e-17,
+      "Jface": 1.424586066008852e-17,
+      "Jsurf": 1.424586066008852e-17
+    },
+    "28": {
+      "I_cent": 1.3267502414257492e-26,
+      "I_surface": 1.3267502414257492e-26,
+      "Jcent": 1.3267502414257492e-26,
+      "Jface": 1.3267502414257492e-26,
+      "Jsurf": 1.3267502414257492e-26
+    }
+  }
+}

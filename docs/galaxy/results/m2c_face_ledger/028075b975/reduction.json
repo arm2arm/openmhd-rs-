@@ -1,0 +1,47 @@
+{
+  "inputs": {
+    "native/controls.tar.gz": {
+      "bytes": 48955,
+      "parts": [
+        "native-controls.tar.gz.part0000"
+      ],
+      "sha256": "042638d1be5fb5bc560cd2a4266f7e60957679551956b22c170a01b2e44a1c7d"
+    },
+    "native/inputs.tar.gz": {
+      "bytes": 3562,
+      "parts": [
+        "native-inputs.tar.gz.part0000"
+      ],
+      "sha256": "90cd1089a781d4d6317ac819527ef6958dbbafee43f235657b34729d9d3cfdb3"
+    },
+    "native/results.json": {
+      "bytes": 19529,
+      "parts": [
+        "native-results.json.part0000"
+      ],
+      "sha256": "ec8e0bd6c641375ab9d035552126ca0e215d369551ca3c2abab0d405a240d8f2"
+    }
+  },
+  "receipt": {
+    "inputs": "56275331f868fe7077b1d4576bb181d058efe31d748ccb848b4b06834295da21",
+    "outputs": {
+      "summary.json": {
+        "bytes": 796,
+        "sha256": "9fdad9ce6c7164b07f5f5cf8cabe062d419d8e1ae29c6722af058e8dcab3e0ef"
+      }
+    },
+    "spec": "02c80981277eefe14856c96a947658212d2df4c2d6d138394ce305e50fc07d2e",
+    "uuid": "73778c03-d73f-47c6-a448-9a399120101d",
+    "workflow": "openmhd-m2c-ledger-review-028075b-e6711e4-02c80981.1"
+  },
+  "review_sha256": "abf0bb9a2ea8b466b0924539958aad9e39ee93a1f29ff5464e7058ec72979c1b",
+  "review_source": "e6711e4054e8188f09d7cc85686d887cdd395cbc",
+  "source": "028075b975834ed1d9112850f8d2dea461e539a5",
+  "terminal": {
+    "id": "73778c03-d73f-47c6-a448-9a399120101d",
+    "name": "openmhd-m2c-ledger-review-028075b-e6711e4-02c80981",
+    "status": "finished",
+    "version": 1,
+    "workflow": "openmhd-m2c-ledger-review-028075b-e6711e4-02c80981.1"
+  }
+}

@@ -3,10 +3,14 @@ use mhd_vector_pot::moving3::*;
 use moving_mesh::three_d::{fit::SampleKey3, operator_mesh::CellId, *};
 use std::collections::BTreeMap;
 
+#[path = "m2c_coupled/ledger.rs"]
+mod ledger;
 #[path = "m2c_coupled/restart.rs"]
 mod restart;
 #[path = "m2c_coupled/spatial.rs"]
 mod spatial;
+#[path = "m2c_coupled/temporal.rs"]
+mod temporal;
 
 fn sites() -> Vec<Generator3> {
     (0..27)

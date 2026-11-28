@@ -15,3 +15,13 @@ Use all 108 original bounded and periodic S20 trajectories, all 69 owners on eve
 Eight native controls cover own-image contact dimension and exact budget, last-bit equality, an interior-only contact missed at both endpoints, paths exceeding one box and extreme common winds, unsampled collision and a one-ulp near miss, translating walls, all oriented positive faces of a separately built eight-cell mesh, and invalid inputs. The three polynomial controls continue to run with the same build.
 
 The next geometric decision is whether a candidate plane is an actual positive-area face after clipping by the other planes. This inventory and the [five-site event clock](CIRCUITS.md) supply inputs for that decision.
+
+## Measured plane choices
+
+The native inventory and the independent rational calculation agreed for all 7,452 owner trajectories on 54 periodic and 54 bounded paths. On the periodic paths the inventory examined 61,821,036 image planes. Of the 60,546,744 planes belonging to other generators, 56,849,256 (93.89%) stayed strictly outside the owner's enclosing box for the entire timestep. The other 3,697,488 remained eligible for clipping. The plane between D and E survived in both orientations on every path, including the shortest contact. All 18 groups reproduced their counts under all six axis permutations.
+
+![Three-dimensional image positions viewed from one cell and counts of the independently checked plane decisions](../../../tests/reference/m2_kinetic_planes/ff2b0abfd6/planes.png)
+
+The periodic totals also include the owner's own images. On the bounded paths every owner retained its 68 other real generators and six physical walls. This gives 253,368 pair constraints and 22,356 wall constraints. Confirming a positive-area face requires intersecting the surviving constraints.
+
+A release build, 11 controls, 108 native paths and 108 independent per-path comparisons ran on REANA. A further workflow checked those records together and reproduced the offline summary byte for byte. One original create request returned a transport error. Three exact-name queries found the workflow absent before its single version was created and started. [Measured counts](../../../tests/reference/m2_kinetic_planes/ff2b0abfd6/summary.json) · [Joint REANA result](../../../tests/reference/m2_kinetic_planes/ff2b0abfd6/reduction.json) · [Original creation history](../../../tests/reference/m2_kinetic_planes/ff2b0abfd6/creation-history.json).
