@@ -105,6 +105,7 @@ with its results. [Scoped acceptance](../tests/reference/m2b_static_operators/ac
 - [ ] Validate the evolving advective gauge and preservation of the mean field on moving cells.
 - [x] Validate shared swept volumes against rebuilt cell volumes, including a face birth, and certify the independent 108-case transient-face geometry reference. [Swept-volume measurements and vertex controls](galaxy/M2_BACKEND_COMPARISON.md#geometric-conservation-through-a-flip).
 - [x] Enclose the time-integrated area of the transient face on all 108 registered mesh paths. [Clipped face snapshots, area measurements and remaining flux gates](../benchmarks/m2/events/AREA.md#measured-exposure).
+- [x] Bound the mass transported through that face on all 54 periodic paths. The widest enclosure was 0.0981% of its lower bound, and 18 paths reversed the signed transport. [Mass measurements and flux directions](../benchmarks/m2/events/MASS.md#measured-mass-transport).
 - [ ] Validate coupled moving-face MHD fluxes and magnetic evolution through topology changes.
 
 **Gate:** 3D field advection, blast and vortex; quantitative conservation and uniform-boost tests.

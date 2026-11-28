@@ -25,3 +25,25 @@ The five reported mass transfers retain the signed centroid and surface quantiti
 Use 32, 128, 512 and at most 2,048 uniform time bins in $z$. Integrate the quartic weight exactly on each bin against interval bounds for the remaining factor. Intersect the independent enclosures and require strictly positive mass bounds with relative width at most 0.001 for both $J_{\rm cent}$ and $J_{\rm surf}$ after at least two levels. Bound the contribution of both outer root brackets by at most 0.0001 of the positive lower mass bounds. Keep all five signed and absolute intervals, the actual levels used and both original workflow identities.
 
 Run an import-only preflight and seven separate mathematical controls. Calibrate the widest contact and the shortest contact separately before running the remaining 52 cases. Each case is allocated one CPU and 4 GiB. The remaining momentum, energy and induction components, full-domain face budgets and the candidate's actual stage exchanges are separate measurements.
+
+## Measured mass transport
+
+All 54 periodic paths gave strictly positive bounds on the absolute mass transported through the transient face. The largest relative enclosure width was 0.0981%, below the registered 0.1% limit. The two root brackets contributed at most 1.92 × 10⁻⁹⁰ of the lower mass bound. Thirty-six paths reached the requested precision at 128 time bins, six at 512, and twelve at 2,048. [Family measurements](../../../tests/reference/m2_transient_face_mass/790d0cab73/family.json).
+
+| Perturbation depth | Absolute surface mass, unshifted xyz (code mass units) |
+| --- | ---: |
+| 2⁻⁹ | 2.64071 × 10⁻¹² |
+| 2⁻¹⁶ | 1.42459 × 10⁻¹⁷ |
+| 2⁻²⁸ | 1.32675 × 10⁻²⁶ |
+
+![Absolute transported mass across all paths and signed mass per integrated area for six axis orders](../../../tests/reference/m2_transient_face_mass/790d0cab73/mass.png)
+
+The line follows one fixed orientation as the face becomes smaller and shorter-lived. The band includes all shifts and axis orders. The velocity is fixed in the laboratory frame. Rotating the geometry reverses the signed D-to-E transport on 18 of the 54 paths, while the other 36 carry mass in the positive direction. The right panel shows the signed surface transport per unit integrated area.
+
+The import, seven controls and 54 physical-time references ran in 62 distinct REANA workflows. A further workflow independently reassembled the three original archives and checked their identities and numerical intervals. Offline replay reproduced its output byte for byte. [Original inputs and outputs](../../../tests/reference/m2_transient_face_mass/790d0cab73/index.json) · [Independent reduction](../../../tests/reference/m2_transient_face_mass/790d0cab73/reduction.json).
+
+This establishes the mass reference for the transient D–E face. Full E3 still needs the momentum, energy and induction components, the prescribed triangle and time quadrature refinements, and normalized exchanges over the whole domain. E1–E5 also require the candidate to resolve the face during physical updates and reproduce its exposure. [Physical exchange gates](../../../docs/galaxy/MOVING_MHD_STAGE_SPEC.md#9-operational-limited-topologyexchange-controller).
+
+```sh
+python3 benchmarks/m2/events/review_mass.py tests/reference/m2_transient_face_mass/790d0cab73 tests/reference/m2_transient_face_area tests/reference/m2_transient_face /tmp/mass-family.json
+```
