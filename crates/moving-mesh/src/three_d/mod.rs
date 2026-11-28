@@ -8,6 +8,7 @@ mod advance;
 mod clip;
 mod exact;
 pub mod fit;
+pub mod kinetic;
 mod lloyd;
 mod moments;
 mod motion;
