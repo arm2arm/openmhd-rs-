@@ -1,11 +1,13 @@
 //! Probe the registered S20 DE face at clock times derived from the circuit
 //! alone. Emit both owner charts of the exact trajectory, rounded stage cloud
 //! and backend polygon. A backend rejection is retained for the final comparison.
+#[path = "support/kinetic_fixture.rs"]
+mod kinetic_fixture;
 #[path = "support/kinetic_words.rs"]
 mod kinetic_words;
-use kinetic_words::{Result, generator, token, vector, word};
+use kinetic_words::Result;
 use moving_mesh::three_d::{
-    Boundary3, Domain3, Generator3, HalfSpaceOracle3, Image3, ValidatedGeometry3, Vec3,
+    Domain3, Generator3, HalfSpaceOracle3, Image3, ValidatedGeometry3, Vec3,
     kinetic::{
         CircuitRoots3, DyadicRoot3, circumsphere_events3,
         contact::{KineticCellPath3, OwnerConstraint3},
@@ -150,33 +152,13 @@ fn write_backend(out: &mut impl Write, g: &[Generator3], mesh: &ValidatedGeometr
 }
 
 fn main() -> Result<()> {
-    let mut args = std::env::args().skip(1);
-    let boundary = match token(&mut args)?.as_str() {
-        "bounded" => Boundary3::Bounded,
-        "periodic" => Boundary3::Periodic,
-        _ => return Err("unknown boundary".into()),
-    };
-    let dt = word(&mut args)?;
-    let domain = Domain3 {
-        anchor: vector(&mut args)?,
-        width: vector(&mut args)?,
-        boundary,
-    };
-    let n: usize = token(&mut args)?.parse()?;
-    if n != 69 || domain.anchor != [0.; 3] || domain.width != [1.; 3] {
-        return Err("expected the 69-site unit-box family".into());
-    }
-    let mut entries = Vec::with_capacity(n);
-    for _ in 0..n {
-        entries.push(generator(&mut args)?);
-    }
-    if args.next().is_some() {
-        return Err("trailing input".into());
-    }
-    let (g, v): (Vec<_>, Vec<_>) = entries.into_iter().unzip();
-    if g.iter().any(|site| site.winding != Image3::ZERO) {
-        return Err("fixture has a nonzero initial lift".into());
-    }
+    let kinetic_fixture::Fixture {
+        domain,
+        dt,
+        sites: g,
+        velocities: v,
+    } = kinetic_fixture::read(&mut std::env::args().skip(1))?;
+    let n = g.len();
     let roots = match circumsphere_events3(
         g[..5].try_into()?,
         v[..5].try_into()?,

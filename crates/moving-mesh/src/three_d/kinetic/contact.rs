@@ -1,5 +1,6 @@
 //! Exact intersection of a moving Voronoi cell and one of its supporting
 //! planes at a specified dyadic time. Coordinates are relative to the owner.
+pub mod predicates;
 use super::{
     D, Result, exact_image,
     inventory::{PlaneDecision3, owner_plane_inventory3},
@@ -79,6 +80,7 @@ impl MovingPlane {
 pub struct KineticCellPath3 {
     owner: CellId,
     boundary: Boundary3,
+    width: [D; 3],
     sites: BTreeSet<CellId>,
     rows: Vec<MovingPlane>,
     indices: BTreeMap<OwnerConstraint3, usize>,
@@ -184,6 +186,7 @@ impl KineticCellPath3 {
         Ok(Self {
             owner,
             boundary: domain.boundary,
+            width,
             sites: lookup.keys().copied().collect(),
             rows,
             indices,

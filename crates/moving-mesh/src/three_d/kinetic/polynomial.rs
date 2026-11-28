@@ -9,6 +9,9 @@ type Result<T> = std::result::Result<T, GeometryError3>;
 pub(super) struct Polynomial(Vec<D>);
 
 impl Polynomial {
+    pub(super) fn coefficients(&self) -> &[D] {
+        &self.0
+    }
     pub(super) fn new(mut c: Vec<D>) -> Self {
         while c.last().is_some_and(|x| x.sign() == 0) {
             c.pop();
@@ -54,7 +57,7 @@ impl Polynomial {
             .collect::<Result<_>>()?;
         Ok(Self::new(c))
     }
-    fn sign_at(&self, x: &D) -> Result<i8> {
+    pub(super) fn sign_at(&self, x: &D) -> Result<i8> {
         let mut value = D::zero();
         for a in self.0.iter().rev() {
             value = value.mul(x)?.add(a)?;
@@ -261,6 +264,93 @@ pub(super) fn isolate(p: Polynomial, bits: u8) -> Result<CircuitRoots3> {
     })
 }
 
+/// Constant strict sign on the closed interval, or zero if it contains a
+/// root. Horner interval arithmetic usually proves separated guard planes
+/// directly. Sturm's distinct-root count also detects a tangent contact.
+pub(super) fn strict_sign(p: &Polynomial, lo: &D, hi: &D) -> Result<i8> {
+    let (mut lower, mut upper) = (D::zero(), D::zero());
+    for c in p.0.iter().rev() {
+        lower = lower.mul(if lower.sign() >= 0 { lo } else { hi })?.add(c)?;
+        upper = upper.mul(if upper.sign() >= 0 { hi } else { lo })?.add(c)?;
+    }
+    if lower.sign() > 0 {
+        return Ok(1);
+    }
+    if upper.sign() < 0 {
+        return Ok(-1);
+    }
+    let start = p.sign_at(lo)?;
+    if start == 0 || start != p.sign_at(hi)? {
+        return Ok(0);
+    }
+    if Sturm::new(p.clone())?.count_open(lo, hi)? == 0 {
+        Ok(start)
+    } else {
+        Ok(0)
+    }
+}
+
+/// Determine the queried sign at one distinct algebraic root. Overlapping
+/// isolators alone are insufficient to call two roots equal.
+pub(super) fn sign_at_root(
+    query: &Polynomial,
+    defining: &Polynomial,
+    index: usize,
+    bits: u8,
+) -> Result<i8> {
+    let CircuitRoots3::Isolated { roots, .. } = isolate(defining.clone(), bits)? else {
+        return Err(GeometryError3::InvalidTopology(
+            "persistent polynomial has no isolated root",
+        ));
+    };
+    let root = roots.get(index).ok_or(GeometryError3::InvalidTopology(
+        "kinetic root index outside interval",
+    ))?;
+    if query.0.is_empty() || root.lower == root.upper {
+        return query.sign_at(&D::dyadic(root.lower, bits));
+    }
+    let mut tag = root.lower;
+    let mut lo = D::dyadic(tag, bits);
+    let mut hi = D::dyadic(root.upper, bits);
+    let queried = Sturm::new(query.clone())?;
+    if queried.count_open(&lo, &hi)? == 0 {
+        return query.side(&lo, true);
+    }
+
+    let mut a = defining.clone();
+    let mut b = query.clone();
+    while !b.0.is_empty() {
+        let remainder = a.remainder(&b)?;
+        a = b;
+        b = remainder;
+    }
+    if a.0.len() > 1 && Sturm::new(a)?.count_open(&lo, &hi)? == 1 {
+        return Ok(0);
+    }
+
+    let authority = Sturm::new(defining.clone())?;
+    for next_bits in bits + 1..=60 {
+        let mid_tag = 2 * tag + 1;
+        let mid = D::dyadic(mid_tag, next_bits);
+        if defining.sign_at(&mid)? == 0 {
+            return query.sign_at(&mid);
+        }
+        if authority.count_open(&lo, &mid)? == 1 {
+            hi = mid;
+            tag *= 2;
+        } else {
+            lo = mid;
+            tag = mid_tag;
+        }
+        if queried.count_open(&lo, &hi)? == 0 {
+            return query.side(&lo, true);
+        }
+    }
+    Err(GeometryError3::ResourceLimit(
+        "distinct kinetic roots unresolved at 60 fractional bits",
+    ))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -319,5 +409,56 @@ mod tests {
         assert_eq!(roots(f, 10), [(257, 257, 1), (258, 258, 1)]);
         assert_eq!(isolate(p(&[0.]), 12).unwrap(), CircuitRoots3::Persistent);
         assert!(roots(p(&[-2.]), 12).is_empty());
+    }
+    #[test]
+    fn common_irrational_roots_use_gcd_even_at_tangencies() {
+        let q = p(&[1., -8., 8.]);
+        let defining = q.mul(&q).unwrap().mul(&p(&[-1., 2.])).unwrap();
+        let query = q.mul(&p(&[-1., 4.])).unwrap();
+        for (i, value) in [0, -1, 0].into_iter().enumerate() {
+            assert_eq!(sign_at_root(&query, &defining, i, 8).unwrap(), value);
+        }
+        assert_eq!(sign_at_root(&q.neg(), &defining, 0, 4).unwrap(), 0);
+        assert_eq!(
+            sign_at_root(&Polynomial::zero(), &defining, 2, 8).unwrap(),
+            0
+        );
+    }
+
+    #[test]
+    fn distinct_nearby_roots_and_endpoint_neighbors_have_oriented_signs() {
+        let a = p(&[-1., 3.]);
+        let b = p(&[-1048577., 3145728.]);
+        assert_eq!(sign_at_root(&b, &a, 0, 2).unwrap(), -1);
+        assert_eq!(sign_at_root(&a, &b, 0, 2).unwrap(), 1);
+        assert_eq!(sign_at_root(&b.mul(&b).unwrap(), &a, 0, 2).unwrap(), 1);
+        assert_eq!(sign_at_root(&p(&[-1., 4.]), &a, 0, 2).unwrap(), 1);
+        assert_eq!(sign_at_root(&p(&[-1., 2.]), &a, 0, 2).unwrap(), -1);
+        let endpoints = p(&[0., -1., 1.]);
+        assert_eq!(sign_at_root(&a, &endpoints, 0, 4).unwrap(), -1);
+        assert_eq!(sign_at_root(&a, &endpoints, 1, 4).unwrap(), 1);
+    }
+
+    #[test]
+    fn unresolved_close_distinct_roots_and_missing_root_indices_reject() {
+        let a = p(&[-1., 3.]);
+        let b = a.add(&Polynomial::new(vec![D::dyadic(1, 66)])).unwrap();
+        assert!(matches!(
+            sign_at_root(&b, &a, 0, 3),
+            Err(GeometryError3::ResourceLimit(_))
+        ));
+        assert!(sign_at_root(&a, &a, 1, 4).is_err());
+        assert!(sign_at_root(&a, &Polynomial::zero(), 0, 4).is_err());
+        assert!(sign_at_root(&a, &p(&[4.]), 0, 4).is_err());
+    }
+    #[test]
+    fn closed_interval_sign_detects_tangencies_and_certifies_strict_quadratics() {
+        let (a, b) = (D::zero(), D::one());
+        let q = p(&[1., -6., 9.]);
+        assert_eq!(strict_sign(&q, &a, &b).unwrap(), 0);
+        assert_eq!(strict_sign(&p(&[0.125, -0.5, 1.]), &a, &b).unwrap(), 1);
+        assert_eq!(strict_sign(&p(&[-0.125, 0.5, -1.]), &a, &b).unwrap(), -1);
+        assert_eq!(strict_sign(&p(&[-1., 1.]), &a, &b).unwrap(), 0);
+        assert_eq!(strict_sign(&q, &D::dyadic(1, 1), &b).unwrap(), 1);
     }
 }
