@@ -44,11 +44,17 @@ def stages(directory):
         member("reference.tar.gz", comparison["sha256"], comparison["members"])
     )
     require(
-        digest(raw) == review["raw_sha256"]
-        and native["paths"][CASE] == comparison["paths"][CASE]["native"]
-        and review["passed"] is True
+        native["paths"][CASE] == comparison["paths"][CASE]["native"]
         and native["calibration"]["passed"] is True,
         "original pilot agreement",
+    )
+    return observations(raw, review)
+
+
+def observations(raw, review):
+    require(
+        digest(raw) == review["raw_sha256"] and review["passed"] is True,
+        "geometry from the independently checked native output",
     )
     rows = iter(raw.decode("ascii").splitlines())
     hdr = next(rows).split()
@@ -95,7 +101,11 @@ def stages(directory):
 
 
 def draw(directory, out):
-    data, (birth, death) = stages(directory)
+    draw_observations(stages(directory), out)
+
+
+def draw_observations(sample, out):
+    data, (birth, death) = sample
     mid = (birth + death) / 2
     v = data[3]
     owner, peer = sorted(v["backend"])
