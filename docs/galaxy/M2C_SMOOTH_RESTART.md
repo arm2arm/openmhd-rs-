@@ -27,3 +27,24 @@ Use a separate REANA workflow for each row. Run an uninterrupted trajectory and 
 | Uniform gas and field | Comoving | 3 | 16 | 5 | 0 | 1 / 1 / 2 |
 
 Use two CPU threads and 4 GiB per replay. Submit each native regression independently with one CPU and 2 GiB. The native controls cover exact restart/stale-handle rejection, failed-timestep rollback, corrupt and foreign envelopes, and a valid outer checksum with a contradictory reconstruction witness. Other physical M2c gates are specified in [the moving-stage reference](MOVING_MHD_STAGE_SPEC.md).
+
+## Measured results
+
+All four split runs reproduced the uninterrupted output byte for byte, including every predictor, corrector, cell magnetic-energy ledger and final gauge. Each deliberately mismatched resume exited with the expected benchmark error. All 15 native regression workflows passed, including the four checkpoint-specific tests. The Rust 1.85.1 release build used source `a718ffe`. [Native measurements, executables and checkpoints](results/m2c_smooth_restart/measurements.tar.gz).
+
+| Field | Cells | Steps before / after restart | Checkpoint bytes | Matching uncompressed output bytes |
+| --- | ---: | ---: | ---: | ---: |
+| Force-free helix | 64 | 7 / 9 | 10,770 | 148,003 |
+| Boosted Alfvén wave | 27 | 33 / 31 | 4,850 | 115,377 |
+| Low-beta wave | 64 | 11 / 5 | 10,770 | 147,448 |
+| Uniform gas and field | 27 | 5 / 11 | 4,850 | 69,655 |
+
+A separate REANA job verified the original build, per-case input and output hashes, ordered cells, both Heun stages and the checkpoint join in all four runs. The comparison covers the same executable and one- and two-thread layouts on smooth, prescribed periodic trajectories. [Per-test UUIDs, transcript hashes and case results](results/m2c_smooth_restart/summary.json) · [Independent replay receipt](results/m2c_smooth_restart/reduction.json).
+
+The published comparison can be repeated offline.
+
+```sh
+python3 scripts/review_m2c_restart.py \
+  docs/galaxy/results/m2c_smooth_restart/measurements.tar.gz /tmp/m2c-restart-summary.json
+cmp /tmp/m2c-restart-summary.json docs/galaxy/results/m2c_smooth_restart/summary.json
+```

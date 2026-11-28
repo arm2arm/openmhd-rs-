@@ -1,5 +1,7 @@
 # Serial checkpoint and restart
 
+The smooth periodic 3D MHD driver has an accepted-step checkpoint format that rebuilds its geometry and magnetic operators. Four independent split runs reproduced the uninterrupted cell and stage outputs across changes in thread count. [3D commands, format and measured replay](galaxy/M2C_SMOOTH_RESTART.md).
+
 The general 2.5D `vector-potential` driver can save full accepted-step state and resume it. This covers all eight named profiles and fixed, rigid, fluid and prescribed mesh motion.
 
 **On main (merged 2026-11-18).** "All eight named profiles" are the eight of the

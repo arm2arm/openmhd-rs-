@@ -1,0 +1,108 @@
+{
+  "archive_sha256": "2e61968b1e0d30542b1b2e719259f80522f8afea20ba3f1c39e42aaa6afe9a76",
+  "inputs": {
+    "files": {
+      "packet.000": {
+        "bytes": 675000,
+        "sha256": "41c3e8f817e28b3da4e67dd5d3055ae5f7eb3c0154a2d08ed9f38d03fcb224da"
+      },
+      "packet.001": {
+        "bytes": 675000,
+        "sha256": "1d8cdc56a56d699d336f1f71eed664173b1699384904f19727e386ce2339d641"
+      },
+      "packet.002": {
+        "bytes": 675000,
+        "sha256": "186f038973ce8ac9754bf7a30e978f774c4d71097cabb4bd2386e6098ed7f3c6"
+      },
+      "packet.003": {
+        "bytes": 675000,
+        "sha256": "ed4f47076a039023115ac1f04c055416f02433c71651e74adb6a70026397ad19"
+      },
+      "packet.004": {
+        "bytes": 675000,
+        "sha256": "2440fd1899a66a2c26cebfe2e67b6a076235b54167ab53bf05ee250736b49c57"
+      },
+      "packet.005": {
+        "bytes": 675000,
+        "sha256": "bbd6f944c6ffe89c6a8ccf2b081127504faaf02c38c83d417784d9925ac5ddf6"
+      },
+      "packet.006": {
+        "bytes": 227370,
+        "sha256": "c9046b5d76c68907dd90663b93a266f0dd14829dcad494db12c0b057e10d130b"
+      },
+      "packet.sha256": {
+        "bytes": 86,
+        "sha256": "0a91b8c24fc64ea0a6fa0bf5cdb62d98671bfed66ed011748b99aa3564a7ca65"
+      },
+      "reana.yaml": {
+        "bytes": 1051,
+        "sha256": "e9aa621165db61439d2d08a93624647115d02e8d285faf1795bd001ab948c612"
+      },
+      "review.py": {
+        "bytes": 9811,
+        "sha256": "41424f0f8a16d0254729067ff8169a7e60f00974eceb3d46d76a39ab2637588b"
+      }
+    },
+    "uuid": "fcf2b3cc-6b8c-4140-99b7-e7d6dfb73db7"
+  },
+  "receipt": {
+    "inputs": "3f154d466845b6797d397be7bc0c9ce81659fd5a9cb6f292eac9b7b96a5cf2a4",
+    "outputs": {
+      "summary.json": {
+        "bytes": 4666,
+        "sha256": "8ac921779411831192b4a5e3d057fa4839bca40e88ef8e41c46eca93b54f4d1e"
+      }
+    },
+    "spec": "e9aa621165db61439d2d08a93624647115d02e8d285faf1795bd001ab948c612",
+    "uuid": "fcf2b3cc-6b8c-4140-99b7-e7d6dfb73db7",
+    "workflow": "openmhd-m2c-restart-review-a718ffe-41424f0.1"
+  },
+  "review_source": "d2feac23d79ca9e0686d039ad8d9fc2942ccdf3b",
+  "source": "a718ffeaf341347a6776f47e2552899e6ac1ce5a",
+  "spec": {
+    "inputs": {
+      "files": [
+        "packet.000",
+        "packet.001",
+        "packet.002",
+        "packet.003",
+        "packet.004",
+        "packet.005",
+        "packet.006",
+        "packet.sha256",
+        "review.py"
+      ]
+    },
+    "outputs": {
+      "files": [
+        "summary.json"
+      ]
+    },
+    "version": "0.9.0",
+    "workflow": {
+      "specification": {
+        "steps": [
+          {
+            "commands": [
+              "env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=1 timeout 600 sh -ec \"cat packet.[0-9][0-9][0-9] > measurements.tar.gz && sha256sum -c packet.sha256 && python3 -B review.py measurements.tar.gz summary.json\""
+            ],
+            "compute_backend": "kubernetes",
+            "environment": "gitlab-p4n.aip.de:5005/p4nreana/reana-env@sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+            "kubernetes_cpu_limit": "1",
+            "kubernetes_cpu_request": "1",
+            "kubernetes_memory_limit": "2Gi",
+            "name": "m2b"
+          }
+        ]
+      },
+      "type": "serial"
+    }
+  },
+  "workflow": {
+    "id": "fcf2b3cc-6b8c-4140-99b7-e7d6dfb73db7",
+    "name": "openmhd-m2c-restart-review-a718ffe-41424f0",
+    "status": "finished",
+    "version": 1,
+    "workflow": "openmhd-m2c-restart-review-a718ffe-41424f0.1"
+  }
+}
