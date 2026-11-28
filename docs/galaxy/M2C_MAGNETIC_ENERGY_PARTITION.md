@@ -1,6 +1,6 @@
 # Magnetic and thermal energy on smooth moving cells
 
-For a cell of volume \(V\), ideal-MHD units \(\mu_0=1\), and field \(B=\overline B+C(t)A\), its magnetic energy is \(E_B=V|B|^2/2\). Gas total-energy conservation alone does not measure the exchange between this field and internal energy. The accepted Heun step already records three per-cell changes. It first changes the geometry using the old potential, next advances the raw potential on the new geometry, then applies the screened correction. Their sum is the change in magnetic energy. [Finite Heun diagnostics S21 and S22](MOVING_MHD_STAGE_SPEC.md#10-mean-field-magneticthermal-partition-and-positivity)
+For a cell of volume \(V\), ideal-MHD units \(\mu_0=1\), and field \(B=\overline B+C(t)A\), its magnetic energy is \(E_B=V|B|^2/2\). Gas total-energy conservation alone does not measure the exchange between this field and internal energy. The accepted Heun step already records three per-cell changes. It first changes the geometry using the old potential, next advances the raw potential on the new geometry, then applies the screened correction. Their sum is the change in magnetic energy. [Finite Heun diagnostics S21 and S22](MOVING_MHD_STAGE_SPEC.md#10-distinct-errors-mean-failure-and-magneticthermal-transfers)
 
 ## Independent time quadrature
 
