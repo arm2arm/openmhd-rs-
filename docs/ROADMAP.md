@@ -105,6 +105,7 @@ with its results. [Scoped acceptance](../tests/reference/m2b_static_operators/ac
 - [ ] Validate the evolving advective gauge and preservation of the mean field on moving cells.
 - [x] Validate shared swept volumes against rebuilt cell volumes, including a face birth, and certify the independent 108-case transient-face geometry reference. [Swept-volume measurements and vertex controls](galaxy/M2_BACKEND_COMPARISON.md#geometric-conservation-through-a-flip).
 - [ ] Validate coupled moving-face MHD fluxes and magnetic evolution through topology changes.
+- [x] Reconstruct the accepted gas update and induction targets from per-face physical fluxes and the geometric conservation correction on two smooth deforming steps. The maximum error across eight components was $1.39\times10^{-17}$. [Measured face exchanges](galaxy/M2C_PHYSICAL_FACE_LEDGER.md#measured-fluxes-on-a-deforming-mesh).
 
 **Gate:** 3D field advection, blast and vortex; quantitative conservation and uniform-boost tests.
 
