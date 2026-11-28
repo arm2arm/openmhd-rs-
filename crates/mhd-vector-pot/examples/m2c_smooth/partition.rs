@@ -135,7 +135,7 @@ pub fn run(case: Case, steps: usize, method: Method) -> Result<()> {
         }
         if j % (steps / 4) == 0 {
             let bin = j / (steps / 4);
-            if method == Method::Rk4 {
+            if matches!(method, Method::Rk4 | Method::Rk4Gcl) {
                 for (c, (sum, _)) in sim.geometry().cells().iter().zip(&sums) {
                     row(
                         "ENERGY_BIN",
