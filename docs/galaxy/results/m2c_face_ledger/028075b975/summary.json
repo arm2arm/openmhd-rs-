@@ -1,0 +1,37 @@
+{
+  "distinct_native_workflows": 29,
+  "measurements": {
+    "ACTIVE_BUDGET": [
+      {
+        "faces": 81.0,
+        "max_error": 1.3877787807814457e-17,
+        "t": 0.001953125,
+        "varying_induction": 73.0
+      },
+      {
+        "faces": 81.0,
+        "max_error": 1.3877787807814457e-17,
+        "t": 0.0029296875,
+        "varying_induction": 72.0
+      }
+    ],
+    "GCL": [
+      {
+        "max_swept_volume_correction": 2.1019387793166333e-10
+      }
+    ],
+    "MASS_RATES": [
+      {
+        "faces": 81.0,
+        "max_error": 2.7755575615628914e-17,
+        "periodic": 27.0,
+        "varying": 72.0
+      }
+    ]
+  },
+  "native_tests": 28,
+  "new_tests": 7,
+  "passed": true,
+  "schema": "m2c-face-ledger-replay-v1",
+  "source": "028075b975834ed1d9112850f8d2dea461e539a5"
+}

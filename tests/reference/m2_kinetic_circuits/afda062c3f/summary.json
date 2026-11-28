@@ -1,0 +1,16 @@
+{
+  "contact_fraction_range": [
+    0.00011508901652103632,
+    0.08329263329022692
+  ],
+  "controls": 8,
+  "fractional_bits": 48,
+  "max_bracket_width_over_contact": 3.0869267860596624e-11,
+  "parent_and_cases": 117,
+  "passed": true,
+  "paths": 108,
+  "permutation_groups": 18,
+  "roots": 216,
+  "schema": "m2c-kinetic-circuit-results-v1",
+  "source": "afda062c3ff75a01259bf15350e6b4a580360b24"
+}
