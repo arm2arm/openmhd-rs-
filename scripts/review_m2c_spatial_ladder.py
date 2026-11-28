@@ -1,9 +1,11 @@
 """Compare three spatial resolutions and their paired, half-timestep solutions."""
+import argparse
 import gzip
 import hashlib
 import json
 import math
-import sys
+import tarfile
+import tempfile
 from pathlib import Path
 
 
@@ -83,6 +85,56 @@ def measure(path):
                 final_field_spatial_gate_pass=final["order"]>=1.8 and final["errors"][-1]<=0.1)
 
 
+def measure_published(directory):
+    """Reassemble the six original solver and reduction inputs from their released archives."""
+    index = read(directory/"results.json")
+    plan = read(directory/"ladder.json")
+    provenance = read(directory/"reduction.json")
+    need(index["scientific_source"] == plan["source"] == provenance["source"]
+         and index["parent"]["id"] == plan["build"], "published source and parent")
+    with tempfile.TemporaryDirectory() as temp:
+        root = Path(temp)
+        (root/"ladder.json").write_bytes((directory/"ladder.json").read_bytes())
+        for n in (8, 16, 32):
+            level = f"level-{n}"
+            archive = directory/(level+".tar.gz")
+            pin = index["packets"][level]
+            need(archive.stat().st_size == pin["bytes"] and digest(archive) == pin["sha256"], level)
+            with tarfile.open(archive, "r:gz") as reader:
+                members = reader.getmembers()
+                need(len(members) == len(set(reader.getnames())) == pin["files"] and
+                     all(member.isfile() for member in members), level+" members")
+                selection = json.load(reader.extractfile("selection.json"))
+                need(not selection["errors"] and len(selection["results"]) == 2, level+" selections")
+                for row in selection["results"]:
+                    prefix = row["key"]+"/"
+                    case = json.load(reader.extractfile(prefix+"case.json"))
+                    tag = f"n{n}-s{int(case['args'][2])}"
+                    need(case["args"][4] == str(n) and
+                         provenance["solver_and_per_case_reduction"][tag] ==
+                         {"solver": row["solver"], "review": row["review"]}, tag+" workflow identity")
+                    for folder, role, remote_name, local_name in [
+                        ("", "solver", "result.json", "native.json"),
+                        ("review/", "review", "metrics.json", "metrics.json"),
+                    ]:
+                        service = json.load(reader.extractfile(prefix+folder+"service.json"))
+                        terminal = json.load(reader.extractfile(prefix+folder+"terminal.json"))
+                        need(service["uuid"] == terminal["id"] == row[role] and
+                             terminal["status"] == "finished" and
+                             service["outputs"][remote_name]["sha256"] == plan["cases"][tag][local_name],
+                             tag+" "+role)
+                    dest = root/tag
+                    dest.mkdir()
+                    for filename in ("native.json", "stdout.gz", "review/metrics.json"):
+                        (dest/Path(filename).name).write_bytes(reader.extractfile(prefix+filename).read())
+        return measure(root)
+
+
 if __name__ == "__main__":
-    root, output = map(Path, sys.argv[1:])
-    output.write_text(json.dumps(measure(root),sort_keys=True,indent=2,allow_nan=False)+"\n")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--published", action="store_true", help="read the published level archives")
+    parser.add_argument("directory", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    result = measure_published(args.directory) if args.published else measure(args.directory)
+    args.output.write_text(json.dumps(result,sort_keys=True,indent=2,allow_nan=False)+"\n")
