@@ -1,0 +1,26 @@
+# Space and time integrals on the moving D–E face
+
+A face can appear, transport mass, momentum, energy and magnetic flux, and disappear within one solver timestep. This calculation integrates those exchanges throughout the contact on the registered periodic 69-generator paths. The quantity used to compare a centroid flux differs from the flux integrated over the triangle. Its signed integral, its time-absolute integral and the integral of the pointwise absolute surface flux are recorded separately. [Original face and field equations](FACE_FLUX.md) · [Event and exchange specification](../../../docs/galaxy/MOVING_MHD_STAGE_SPEC.md#92-separate-event-coverage-exchange-and-reference-verdicts-e1e5).
+
+## Integrating a triangle born and lost inside the timestep
+
+The original binary64 trajectories and the three stationary side planes fix the circumcentre $O$, the row matrix $G$ and the two roots of the D–E contact. Write the quadratic in normalized macro time as $f(s)=a(s-m)^2+f_{\min}$ with $a>0$, $f_{\min}<0$. The half-duration is $r=\sqrt{-f_{\min}/a}$. Using $s=m+rz$ puts the two roots at $z=-1$ and $1$. For $G^T\alpha=E(s)-D$, the three triangle vertices and its area are
+
+$$
+x_j=O+G^{-1}e_j\frac{f_{\min}(1-z^2)}{2\alpha_j(s)},\qquad
+A=\frac{f_{\min}^2(1-z^2)^2\,|E-D|}{8\,|\det G|\,\alpha_1\alpha_2\alpha_3}.
+$$
+
+The exact all-competitor certificate establishes that these are the active sides throughout the contact. The factor $|E-D|$ cancels the denominator of the outward physical flux evaluated with the unnormalised bisector. It remains in the separate geometric area exposure. The sweep uses the varying normal speed of the actual affine D–E bisector at every point. The root intervals from the original geometry and from a separate square-root enclosure must intersect.
+
+For each normalized time subinterval integrate $W(z)=(1-z^2)^2$ exactly from its polynomial antiderivative. Multiply this positive weight by upper and lower bounds for the remaining flux factor throughout that subinterval. The three registered levels use 32, 64 and 128 time bins. Within each bin use 8, 12 or 16 time subintervals and subdivide the corresponding moving triangle into $8^2$, $12^2$ or $16^2$ equal-area pieces. Each piece contributes a directed enclosure for both signed flux and pointwise absolute flux. Root-neighborhood exposure is bounded by the total width of both root strips times a supremum throughout the contact. The two exterior intervals are provably empty. The primary pass uses 80 decimal digits and records any arithmetic escalation to 160 or 320. A finite spatial or temporal enclosure that misses its registered target retains that outcome.
+
+For the independent calculation, intersect the other two stationary planes with the D–E bisector by their cross-product direction. Form the triangle cross product in coordinates relative to $O$ before adding its world coordinates. A tensor Gauss–Legendre rule integrates along time and the two coordinates of a Duffy triangle map at orders 8, 12 and 16. This calculation uses the lab and mesh terms of the physical flux separately. Compare all 46 integrals in every bin against their directed bounds, with an allowance of 512 binary64 epsilons times the bin area exposure and a characteristic flux density bounded below by one in code units. The outputs retain the Gaussian binary64 words and exact dyadic endpoints for each bin.
+
+## Independent comparisons and release
+
+At one quarter, one half and three quarters of each contact, require intersection with all 45 previous physical enclosures and the geometric area. Across the full contact intersect the five mass integrals and the area exposure with the previously measured independent bounds. Publish the results of the new integration alone and the intersection. For each strictly positive surface-absolute exposure, require the largest interval width among its five physical integrals to be at most 10% of that lower bound. The mass centroid-absolute and surface-absolute exposures and the geometric area each require positive lower bounds, widths at most 0.1% of those lower bounds and root contributions at most 0.01%. Exact zero and an unresolved lower bound are recorded individually.
+
+The global comparison additionally needs the fixed scales from the full initial catalog. For each component report the minimum scale required by the $10^{-4}$ reference-width condition. The physical candidate, its measured area and flux through every other face, and the conservation and magnetic-energy gates enter the subsequent coupled comparison.
+
+Run one immutable import and each of the 14 controls independently. Controls include an exact polynomial integral, a signed reversal with positive absolute exposure, two independent triangle constructions, root collapse, a moving time slab, smallest contacts, a true analytic-flux bin, and bitwise agreement of the serial and two-process ledgers. The physical runs use four processes on four requested CPUs, 16 GiB and a 12-hour limit per trajectory. Time bins are independent, returned in original order and summed deterministically. Prerequisites include the verified instantaneous family and the separate original area and mass packets. Calibrate on the unshifted widest and shortest contacts, then release the remaining 52 periodic cases after both calibrations pass.
