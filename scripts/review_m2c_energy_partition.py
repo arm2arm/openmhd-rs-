@@ -112,14 +112,14 @@ def trajectory(raw, case):
             stages[k] = a[3:]
         elif tag == b"ENERGY_RK4_STAGE":
             require(
-                method == "rk4" and len(a) == 6 and a[1] == a[0] * END / steps,
+                method == "rk4-gcl" and len(a) == 6 and a[1] == a[0] * END / steps,
                 "RK4 stage time",
             )
             k = exact_int(a[0])
             require(k not in stages, "duplicate RK4 stage")
             stages[k] = a[2:]
         elif tag == b"ENERGY_BIN":
-            require(method == "rk4" and len(a) == 5, "RK4 transfers")
+            require(method == "rk4-gcl" and len(a) == 5, "RK4 transfers")
             put(refbins, exact_int(a[0]), exact_int(a[1]), a[2:])
         else:
             raise ValueError("unknown energy record")
@@ -266,8 +266,8 @@ def verify(packet, controls):
         sha(control_blob) == inventory["archive_sha256"]
         and idx["source"] == inventory["source"]
         and idx["build"] == inventory["parent"]
-        and inventory["passed"] == 24
-        and inventory["original_workflows"] == 25,
+        and inventory["passed"] == 26
+        and inventory["original_workflows"] == 27,
         "native prerequisites",
     )
     compiled = contents(control_blob)
@@ -336,7 +336,7 @@ def verify(packet, controls):
         test_uuids.add(term["id"])
         verified_tests.add(sel)
     require(
-        len(test_uuids) == 25
+        len(test_uuids) == 27
         and verified_tests
         == {sel for prog in build["programs"].values() for sel in prog["selectors"]},
         "complete original source suite",
@@ -348,7 +348,7 @@ def verify(packet, controls):
         "registered configuration",
     )
     expected = {
-        (method, n) for method, ns in (("heun", HEUN), ("rk4", RK4)) for n in ns
+        (method, n) for method, ns in (("heun", HEUN), ("rk4-gcl", RK4)) for n in ns
     }
     seen = set()
     powers = {}
@@ -451,11 +451,11 @@ def verify(packet, controls):
     channels = {}
     for k, name in enumerate(CHANNELS):
         uncertainty = max(
-            difference(powers["rk4", a], powers["rk4", b], k, initial)["sum_absolute"]
+            difference(powers["rk4-gcl", a], powers["rk4-gcl", b], k, initial)["sum_absolute"]
             for a, b in ((128, 256), (256, 512))
         )
         errs = [
-            difference(powers["heun", n], powers["rk4", 512], k, initial) for n in HEUN
+            difference(powers["heun", n], powers["rk4-gcl", 512], k, initial) for n in HEUN
         ]
         l1 = [e["sum_absolute"] for e in errs]
         zero = k == 0 and motion in ("fixed", "comoving")
@@ -486,12 +486,12 @@ def verify(packet, controls):
         x["passed"] for x in channels.values()
     )
     return {
-        "schema": "m2c-cellwise-energy-comparison-v1",
+        "schema": "m2c-cellwise-energy-comparison-v2",
         "source": idx["source"],
         "field": field,
         "motion": motion,
         "passed": passing,
-        "controls": 24,
+        "controls": 26,
         "originals": idx["steps"],
         "heun_steps": HEUN,
         "rk4_steps": RK4,

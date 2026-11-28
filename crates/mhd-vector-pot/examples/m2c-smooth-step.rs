@@ -272,7 +272,7 @@ enum Segment<'a> {
     Write(usize, &'a Path),
     Resume(usize, &'a Path),
     Temporal(temporal::Method),
-    Partition(temporal::Method),
+    Partition(partition::Method),
 }
 
 fn run(case: Case, steps: usize, segment: Segment<'_>) -> Result<()> {
@@ -378,7 +378,7 @@ fn main() -> Result<()> {
         }
         7|8 if args[args.len()-2] == "--partition" => {
             let (case, tail) = args.split_at(args.len()-2);
-            (case,Segment::Partition(temporal::Method::parse(&tail[1])?))
+            (case,Segment::Partition(partition::Method::parse(&tail[1])?))
         }
         8|9 => {
             let (case,tail)=args.split_at(args.len()-3);
@@ -391,7 +391,7 @@ fn main() -> Result<()> {
             };
             (case,mode)
         }
-        _=>return Err("usage: m2c-smooth-step FIELD MOTION STEPS BOOST N [THREADS] [--save-after|--resume-after STEP FILE | --temporal heun|rk4|endpoint-v1 | --partition heun|rk4]".into()),
+        _=>return Err("usage: m2c-smooth-step FIELD MOTION STEPS BOOST N [THREADS] [--save-after|--resume-after STEP FILE | --temporal heun|rk4|endpoint-v1 | --partition heun|rk4|rk4-gcl]".into()),
     };
     let field = match args[0].as_str() {
         "uniform" => Field::Uniform,

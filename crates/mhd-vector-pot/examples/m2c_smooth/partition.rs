@@ -1,6 +1,21 @@
 //! S21/S22 on the accepted cells and independent RK4 integration of magnetic power.
 use super::*;
-use temporal::Method;
+#[derive(Clone, Copy, PartialEq)]
+pub enum Method {
+    Heun,
+    Rk4,
+    Rk4Gcl,
+}
+impl Method {
+    pub fn parse(s: &str) -> Result<Self> {
+        match s {
+            "heun" => Ok(Self::Heun),
+            "rk4" => Ok(Self::Rk4),
+            "rk4-gcl" => Ok(Self::Rk4Gcl),
+            _ => Err("unknown magnetic power quadrature".into()),
+        }
+    }
+}
 
 fn endpoints(sim: &PeriodicMhd3, bin: usize) {
     for (i, c) in sim.geometry().cells().iter().enumerate() {
@@ -80,8 +95,7 @@ fn heun_rows(
 pub fn run(case: Case, steps: usize, method: Method) -> Result<()> {
     let allowed = match method {
         Method::Heun => [8, 16, 32, 64, 128].contains(&steps),
-        Method::Rk4 => [128, 256, 512].contains(&steps),
-        Method::FiniteEndpoint => false,
+        Method::Rk4 | Method::Rk4Gcl => [128, 256, 512].contains(&steps),
     };
     if case.n != 4
         || case.boost != [0.; 3]
@@ -101,7 +115,11 @@ pub fn run(case: Case, steps: usize, method: Method) -> Result<()> {
             let (report, pred) = sim.step_with_predictor(dt)?;
             heun_rows(j, &sim, &pred, &report, eos)?;
         } else {
-            let q = sim.step_rk4_partition_reference(dt)?;
+            let q = if method == Method::Rk4Gcl {
+                sim.step_rk4_gcl_partition_reference(dt)?
+            } else {
+                sim.step_rk4_partition_reference(dt)?
+            };
             row(
                 "ENERGY_RK4_STAGE",
                 [j as f64, sim.time()].into_iter().chain(q.residuals),

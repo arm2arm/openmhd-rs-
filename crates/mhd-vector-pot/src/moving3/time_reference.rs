@@ -8,6 +8,7 @@ struct Derivative {
     bulk: Vec3,
     residual: f64,
     magnetic_power: Vec<Vec3>,
+    volume_rate: Vec<f64>,
 }
 
 /// Four independent stage residuals and RK4 integrals of the geometry, raw
@@ -49,7 +50,9 @@ impl PeriodicMhd3 {
             .collect()
     }
 
-    fn instantaneous_derivative<const PARTITION: bool>(&self) -> Result<Derivative> {
+    fn instantaneous_derivative<const PARTITION: bool, const BALANCED: bool>(
+        &self,
+    ) -> Result<Derivative> {
         let geometry = self.geometry();
         let indices: BTreeMap<_, _> = geometry
             .cells()
@@ -87,7 +90,16 @@ impl PeriodicMhd3 {
                 }
             }
         }
+        let volume_rate = if BALANCED {
+            let motion = self.epoch.rates.cells_and_faces();
+            (0..cells.len())
+                .map(|i| Ok(motion.cell(geometry.cell_ref(i)?)?.volume_rate))
+                .collect::<Result<Vec<_>>>()?
+        } else {
+            Vec::new()
+        };
         Ok(Derivative {
+            volume_rate,
             cells,
             bulk: self.closure.bulk,
             residual: solve.true_residual,
@@ -103,6 +115,7 @@ impl PeriodicMhd3 {
         interval: f64,
         weights: &[(&Derivative, f64)],
         full_dt: f64,
+        uniform: Option<&Conservative>,
     ) -> Result<Self> {
         let mut state = BTreeMap::new();
         for (i, (cell, &base)) in self.geometry().cells().iter().zip(&self.state).enumerate() {
@@ -114,13 +127,24 @@ impl PeriodicMhd3 {
                 a = axpy(a, w, d.cells[i].potential);
                 phi += w * d.cells[i].phi;
             }
+            let quadrature_volume = uniform.map_or(0., |_| {
+                interval
+                    * weights
+                        .iter()
+                        .map(|(d, w)| w * d.volume_rate[i])
+                        .sum::<f64>()
+            });
             state.insert(
                 cell.generator.id,
-                CellState3 {
-                    conserved: axpy(base.conserved, interval, q),
-                    potential: axpy(base.potential, interval, a),
-                    phi: base.phi + interval * phi,
-                },
+                (
+                    cell.volume,
+                    quadrature_volume,
+                    CellState3 {
+                        conserved: axpy(base.conserved, interval, q),
+                        potential: axpy(base.potential, interval, a),
+                        phi: base.phi + interval * phi,
+                    },
+                ),
             );
         }
         let bulk = weights
@@ -143,10 +167,15 @@ impl PeriodicMhd3 {
             self.velocity.clone(),
             self.model,
             |c| {
-                state
-                    .get(&c.generator.id)
-                    .copied()
-                    .ok_or_else(|| "unknown RK4 cell".into())
+                let &(base_volume, quadrature_volume, mut trial) =
+                    state.get(&c.generator.id).ok_or("unknown RK4 cell")?;
+                if let Some(mean) = uniform {
+                    // Classical RK4 in Q_i - U* V_i. All stages use the same
+                    // U*. On a closed box the reinserted volume defects sum to zero.
+                    let defect = (c.volume - base_volume) - quadrature_volume;
+                    trial.conserved = axpy(trial.conserved, defect, *mean);
+                }
+                Ok(trial)
             },
             Some(continuation),
         )?;
@@ -163,16 +192,30 @@ impl PeriodicMhd3 {
     /// A same-spatial-ODE time reference for smooth prescribed paths. Returns the
     /// four true screened-rate residuals. Failed intermediate states are discarded.
     pub fn step_rk4_reference(&mut self, dt: f64) -> Result<[f64; 4]> {
-        Ok(self.advance_rk4::<false>(dt)?.residuals)
+        Ok(self.advance_rk4::<false, false>(dt)?.residuals)
     }
 
     /// Integrate the instantaneous product-rule channels at each of the four
     /// independent geometries while advancing the same semidiscrete state.
     pub fn step_rk4_partition_reference(&mut self, dt: f64) -> Result<PartitionQuadrature3> {
-        self.advance_rk4::<true>(dt)
+        self.advance_rk4::<true, false>(dt)
     }
 
-    fn advance_rk4<const PARTITION: bool>(&mut self, dt: f64) -> Result<PartitionQuadrature3> {
+    /// Integrate extensive perturbations about the conserved box-average gas.
+    /// This form satisfies geometric conservation at each RK4 intermediate state.
+    pub fn step_rk4_gcl_reference(&mut self, dt: f64) -> Result<[f64; 4]> {
+        Ok(self.advance_rk4::<false, true>(dt)?.residuals)
+    }
+
+    /// The same geometry-balanced stages with four-stage magnetic power integration.
+    pub fn step_rk4_gcl_partition_reference(&mut self, dt: f64) -> Result<PartitionQuadrature3> {
+        self.advance_rk4::<true, true>(dt)
+    }
+
+    fn advance_rk4<const PARTITION: bool, const BALANCED: bool>(
+        &mut self,
+        dt: f64,
+    ) -> Result<PartitionQuadrature3> {
         let t = self.time + dt;
         if !dt.is_finite()
             || !t.is_finite()
@@ -183,19 +226,29 @@ impl PeriodicMhd3 {
             return Err("invalid RK4 timestep or old-stage CFL exceeded".into());
         }
         let g = self.geometry();
+        let uniform = if BALANCED {
+            let volume: f64 = g.domain().width.into_iter().product();
+            let mean = self.initial_totals.map(|x| x / volume);
+            if !mean.into_iter().all(f64::is_finite) {
+                return Err("nonfinite RK4 reference density".into());
+            }
+            Some(mean)
+        } else {
+            None
+        };
         smooth_path(g, &self.velocity, dt)?;
         let middle = generator_endpoints3(g, &self.velocity, 0.5 * dt)?;
         let end = generator_endpoints3(g, &self.velocity, dt)?;
-        let k1 = self.instantaneous_derivative::<PARTITION>()?;
+        let k1 = self.instantaneous_derivative::<PARTITION, BALANCED>()?;
         let k2 = self
-            .rk_stage(&middle, 0.5 * dt, &[(&k1, 1.)], dt)?
-            .instantaneous_derivative::<PARTITION>()?;
+            .rk_stage(&middle, 0.5 * dt, &[(&k1, 1.)], dt, uniform.as_ref())?
+            .instantaneous_derivative::<PARTITION, BALANCED>()?;
         let k3 = self
-            .rk_stage(&middle, 0.5 * dt, &[(&k2, 1.)], dt)?
-            .instantaneous_derivative::<PARTITION>()?;
+            .rk_stage(&middle, 0.5 * dt, &[(&k2, 1.)], dt, uniform.as_ref())?
+            .instantaneous_derivative::<PARTITION, BALANCED>()?;
         let k4 = self
-            .rk_stage(&end, dt, &[(&k3, 1.)], dt)?
-            .instantaneous_derivative::<PARTITION>()?;
+            .rk_stage(&end, dt, &[(&k3, 1.)], dt, uniform.as_ref())?
+            .instantaneous_derivative::<PARTITION, BALANCED>()?;
         let next = self.rk_stage(
             &end,
             dt,
@@ -206,6 +259,7 @@ impl PeriodicMhd3 {
                 (&k4, 1. / 6.),
             ],
             dt,
+            uniform.as_ref(),
         )?;
         let mut transfers = Vec::with_capacity(k1.magnetic_power.len());
         for (((a, b), c), d) in k1

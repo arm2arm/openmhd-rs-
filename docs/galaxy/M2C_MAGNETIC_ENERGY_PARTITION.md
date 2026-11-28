@@ -21,3 +21,21 @@ Use 64 periodic cells, \(\gamma=5/3\), and \(T=1/32\). Run the weak force-free h
 Retain each predictor and corrected Heun transfer per real owner and step. The preceding accepted state is the common base for both. Measure local S21 telescoping and S22 thermal balance using the recorded density, momenta, energy, field, volume and pressure. Record the signed and summed absolute transfers. Integrate only the corrected transfers for comparison with RK4. Keep individual RK4 solve residuals and independent integrated powers per owner in each of four equal time bins.
 
 For each configuration normalize by its positive initial **discrete** magnetic energy. For each channel compare four matched bins and 64 owner identities. Report both the absolute signed sum of differences and the sum of their absolute values. The larger of the 128–256 and 256–512 RK4 differences in the latter norm must be at most \(10^{-5}\) of initial magnetic energy. The finest Heun excess must be at most \(10^{-3}\) in both norms. For physically active channels require the summed absolute error to decrease strictly at all four halvings. For the structurally zero geometric power on fixed or rigid translations require all measured geometric errors to be within \(256\epsilon_{64}\) of initial magnetic energy. Record each local budget defect and require the maximum normalized absolute residual below \(10^{-10}\), positive density and pressure, periodic gas budgets below \(10^{-10}\), mean-field error below \(10^{-9}\) of the configured field scale, and true solve residuals at most \(10^{-9}\). These temporal tests address six smooth paths. Independent spatial accuracy, topology-changing fluxes and the full moving-MHD benchmarks have their own gates.
+
+## Geometric conservation at intermediate reference stages
+
+The original 27-cell uniform-field control on source `7d2ddb5` failed its bound on the raw and projected energy channels in REANA workflow `95bf25e7-b546-40e6-9165-11b2491ada8c`. Its stdout, stderr and numeric exit are retained with that generation. The failure stopped release of its 48 trajectories.
+
+The first classical RK4 midpoint evolves the extensive gas with a first-order estimate of the new cell volume. The magnetic and pressure operators see the actual rebuilt volume. A central Cartesian test cell deforms on all three axes, so its volume is proportional to the cube of the linear scale. The midpoint discrepancy is second order even though the final RK4 quadrature has higher order. This can perturb an initially uniform intensive state at intermediate evaluations.
+
+The separately named `--partition rk4-gcl` integrates the extensive perturbation about the constant conserved box average. With gas vector (Q_i), cell volume (V_i) and fixed density vector (U_*=(\sum_i Q_i(0))/V_{\rm box}), the stage equations are
+
+\[
+Z_i=Q_i-U_*V_i,\qquad \dot Z_i=\dot Q_i-U_*\dot V_i,\qquad
+Q_i^{(s)}=Q_i^0+h\sum_j a_{sj}\dot Q_i^{(j)}
++U_*\left[V_i^{(s)}-V_i^0-h\sum_j a_{sj}\dot V_i^{(j)}\right].
+\]
+
+All cells use one (U_*). The correction sums to zero in exact arithmetic in a closed periodic box. For a uniform gas it restores the uniform intensive state at each geometry. Magnetic potential, gauge and physical power formulas retain the original RK4 stage weights. The temporal benchmark remains reproducible through the original `--temporal rk4` and the earlier partition integrator through `--partition rk4`.
+
+The revised prerequisite includes the same three-axis uniform transfer bounds, a direct legacy/balanced comparison, fixed-geometry identity, nonuniform cell-energy and global gas checks, and the full existing suite. Use the registered six configurations, step sizes, reference uncertainty and physical thresholds above. Only the balanced reference is eligible for this new comparison.

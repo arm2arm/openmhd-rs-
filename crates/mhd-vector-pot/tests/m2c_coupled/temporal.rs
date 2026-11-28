@@ -7,7 +7,7 @@ fn partition_reference_integrates_uniform_field_volume_work_on_each_deforming_ce
     let volumes: Vec<_> = sim.geometry().cells().iter().map(|c| c.volume).collect();
     let initial = model().mean_field;
     let density = 0.5 * mhd_core::dot(initial, initial);
-    let report = sim.step_rk4_partition_reference(1. / 256.).unwrap();
+    let report = sim.step_rk4_gcl_partition_reference(1. / 256.).unwrap();
     assert_eq!(report.transfers.len(), volumes.len());
     let mut largest = 0.0_f64;
     for ((v, c), power) in volumes
@@ -17,8 +17,14 @@ fn partition_reference_integrates_uniform_field_volume_work_on_each_deforming_ce
     {
         let expected = density * (c.volume - v);
         largest = largest.max(expected.abs());
-        assert!((power[0] - expected).abs() < 2e-14);
-        assert!(power[1].abs() < 2e-14 && power[2].abs() < 2e-14);
+        assert!(
+            (power[0] - expected).abs() < 2e-14,
+            "volume {expected:e}, channels {power:?}"
+        );
+        assert!(
+            power[1].abs() < 2e-14 && power[2].abs() < 2e-14,
+            "uniform channels {power:?}"
+        );
     }
     assert!(largest > 1e-9);
     assert!(report.residuals.into_iter().all(|r| r <= 1e-9));
@@ -67,6 +73,7 @@ fn partition_reference_rejects_invalid_time_without_committing_trial_state() {
     let bytes = sim.checkpoint_bytes(b"rejected power").unwrap();
     for dt in [0., f64::NAN, 128.] {
         assert!(sim.step_rk4_partition_reference(dt).is_err());
+        assert!(sim.step_rk4_gcl_partition_reference(dt).is_err());
         assert_eq!(sim.checkpoint_bytes(b"rejected power").unwrap(), bytes);
     }
 }
@@ -292,4 +299,103 @@ fn historical_endpoint_changes_on_a_deforming_metric_with_the_same_first_gas_exc
             .any(|(a, b)| (a - b).abs() > 1e-12)
     );
     assert!(s.predictor.solve.true_residual < 1e-9 && s.corrector.solve.true_residual < 1e-9);
+}
+
+#[test]
+fn partition_reference_balanced_three_axis_free_stream_removes_internal_geometry_defect() {
+    let s = sites();
+    let create = || PeriodicMhd3::new(domain(), &s, flow(&s), model(), init).unwrap();
+    let mut original = create();
+    let mut balanced = create();
+    let dt = 1. / 256.;
+    let half = 0.5 * dt;
+    // At the central generator each Cartesian cell width grows as l(t)=l(0)(1+t).
+    let centre = original
+        .geometry()
+        .cells()
+        .iter()
+        .find(|c| c.generator.position == [0.4375; 3])
+        .unwrap();
+    let width = 0.5_f64 * (0.8125 - 0.125);
+    assert!((centre.volume - width.powi(3)).abs() < 1e-15);
+    let defect = centre.volume * (3. * half * half + half * half * half);
+    assert!(defect > 1e-7);
+    let summarize = |q: PartitionQuadrature3| {
+        q.transfers.iter().fold([0.0_f64; 3], |a, p| {
+            std::array::from_fn(|k| a[k].max(p[k].abs()))
+        })
+    };
+    let legacy = summarize(original.step_rk4_partition_reference(dt).unwrap());
+    let current = summarize(balanced.step_rk4_gcl_partition_reference(dt).unwrap());
+    println!("UNIFORM_VOLUME {defect:.17e} ORIGINAL {legacy:?} BALANCED {current:?}");
+    assert!(legacy[1].max(legacy[2]) > 2e-14);
+    assert!(current[1].max(current[2]) < 2e-14);
+    for (gas, b) in balanced.primitives().iter().zip(balanced.field()) {
+        assert!((gas.pressure - 1.).abs() < 2e-13 && (gas.density - 1.).abs() < 2e-13);
+        for (actual, expected) in b.iter().zip(model().mean_field) {
+            assert!((actual - expected).abs() < 2e-13);
+        }
+    }
+}
+
+#[test]
+fn partition_reference_balanced_nonuniform_quadrature_preserves_gas_and_active_cell_energy() {
+    let s = sites();
+    let stationary: BTreeMap<_, _> = s.iter().map(|g| (g.id, [0.; 3])).collect();
+    let energy = |sim: &PeriodicMhd3| {
+        sim.geometry()
+            .cells()
+            .iter()
+            .zip(sim.field())
+            .map(|(c, b)| 0.5 * c.volume * mhd_core::dot(*b, *b))
+            .collect::<Vec<_>>()
+    };
+    for (fixed, motion) in [(true, stationary), (false, flow(&s))] {
+        let create = || PeriodicMhd3::new(domain(), &s, motion.clone(), model(), active).unwrap();
+        let mut plain = create();
+        let mut powered = create();
+        let before = energy(&powered);
+        let totals = |sim: &PeriodicMhd3| {
+            sim.cells().iter().fold([0.; 5], |q, c| {
+                std::array::from_fn(|i| q[i] + c.conserved[i])
+            })
+        };
+        let q0 = totals(&powered);
+        let dt = 1. / 4096.;
+        let residuals = plain.step_rk4_gcl_reference(dt).unwrap();
+        let report = powered.step_rk4_gcl_partition_reference(dt).unwrap();
+        assert_eq!(report.residuals, residuals);
+        assert_eq!(
+            plain.checkpoint_bytes(b"balanced").unwrap(),
+            powered.checkpoint_bytes(b"balanced").unwrap()
+        );
+        if fixed {
+            let mut legacy = create();
+            let other = legacy.step_rk4_partition_reference(dt).unwrap();
+            assert_eq!(report.transfers, other.transfers);
+            assert_eq!(
+                legacy.checkpoint_bytes(b"balanced").unwrap(),
+                powered.checkpoint_bytes(b"balanced").unwrap()
+            );
+        }
+        let q1 = totals(&powered);
+        for (old, new) in q0.into_iter().zip(q1) {
+            assert!((new - old).abs() < 2e-13);
+        }
+        let mut largest = [0.0_f64; 3];
+        for ((e0, e1), power) in before
+            .into_iter()
+            .zip(energy(&powered))
+            .zip(&report.transfers)
+        {
+            assert!((e1 - e0 - power.iter().sum::<f64>()).abs() < 2e-13);
+            for (a, x) in largest.iter_mut().zip(power) {
+                *a = a.max(x.abs());
+            }
+        }
+        assert!(largest[1..].iter().all(|&p| p > 1e-13));
+        if !fixed {
+            assert!(largest[0] > 1e-13);
+        }
+    }
 }
