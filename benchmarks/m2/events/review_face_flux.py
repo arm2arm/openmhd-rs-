@@ -97,6 +97,17 @@ def quadrature(corners, evaluate, order):
     return tuple(map(math.fsum, signed)), tuple(map(math.fsum, absolute))
 
 
+def check_polygon_area(area, bounds):
+    lo, hi = map(F, bounds)
+    tolerance = 32 * F.from_float(math.ulp(1.0))
+    need(
+        0 < lo <= hi
+        and math.isfinite(area) and area > 0
+        and lo * (1 - tolerance) <= F.from_float(area) <= hi * (1 + tolerance),
+        "independent area from polygon offsets",
+    )
+
+
 def review(literal, certificate, computed):
     need(
         computed["channels"] == list(NAMES)
@@ -143,12 +154,7 @@ def review(literal, certificate, computed):
             for i in range(3)
         ]
         area = 0.5 * math.sqrt(dot(normal_area, normal_area))
-        lo, hi = map(float, polygon["area"])
-        need(
-            lo * (1 - 32 * math.ulp(1.0)) <= area <= hi * (1 + 32 * math.ulp(1.0))
-            and area > 0,
-            "independent area from polygon offsets",
-        )
+        check_polygon_area(area, polygon["area"])
         off = [float(v - c) for v, c in zip(site, centroid)]
 
         def evaluate(dx, off=off, length=length, centroid=centroid, t=t, normal=normal):
