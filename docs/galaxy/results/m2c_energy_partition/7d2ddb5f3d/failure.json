@@ -1,0 +1,162 @@
+{
+  "accepted": false,
+  "archive": {
+    "bytes": 74915,
+    "members": 306,
+    "sha256": "32cfe8a1b576ba15065029b50afd9ecb4fc77b9f308b51d3172383c1a581704d"
+  },
+  "build_uuid": "4a2f39cf-b5b2-4fd0-bec3-845c2adaa768",
+  "controls": [
+    {
+      "program": "m2c_coupled",
+      "returncode": 0,
+      "selector": "finite_step_preserves_uniform_gas_and_advances_constant_gauge",
+      "uuid": "1fd48f83-94e4-4acc-9064-cf0323d0b543"
+    },
+    {
+      "program": "m2c_coupled",
+      "returncode": 0,
+      "selector": "nonpositive_thermal_energy_is_rejected_at_initialization",
+      "uuid": "728f101c-c532-483f-b550-5d63ccd0be14"
+    },
+    {
+      "program": "m2c_coupled",
+      "returncode": 0,
+      "selector": "rejected_timestep_preserves_state_origin_gauge_and_geometry",
+      "uuid": "1fdcfad1-1c21-4ff2-a438-71f822f52c07"
+    },
+    {
+      "program": "m2c_coupled",
+      "returncode": 0,
+      "selector": "restart::corrupt_truncated_and_foreign_format_checkpoints_are_rejected",
+      "uuid": "f3d3a664-b282-4d0a-98d6-b6680551cc6c"
+    },
+    {
+      "program": "m2c_coupled",
+      "returncode": 0,
+      "selector": "restart::exact_restart_rebuilds_new_epoch_and_matches_every_subsequent_checkpoint",
+      "uuid": "25268a1e-3f20-45c0-abf8-75c013e9fbba"
+    },
+    {
+      "program": "m2c_coupled",
+      "returncode": 0,
+      "selector": "restart::rejected_trial_keeps_persisted_origin_gauge_and_accepted_budget",
+      "uuid": "333cfed7-dbd3-4f9b-a8f2-5354fbccd9c6"
+    },
+    {
+      "program": "m2c_coupled",
+      "returncode": 0,
+      "selector": "restart::valid_outer_checksum_cannot_hide_an_inconsistent_rebuild_witness",
+      "uuid": "1e79164d-16cd-49cc-8710-05d07130b8d8"
+    },
+    {
+      "program": "m2c_coupled",
+      "returncode": 0,
+      "selector": "spatial::grounded_sparse_ring_matches_exact_inverse_row_sum",
+      "uuid": "5d92acdb-4bf0-4378-a123-c77d071bfe8b"
+    },
+    {
+      "program": "m2c_coupled",
+      "returncode": 0,
+      "selector": "spatial::incomplete_product_and_invalid_catalogs_fail_closed",
+      "uuid": "fa4a275a-6503-45b2-a404-8e7cf18dd7e4"
+    },
+    {
+      "program": "m2c_coupled",
+      "returncode": 0,
+      "selector": "spatial::large_product_retains_all_cells_faces_and_reciprocals",
+      "uuid": "751d35c5-763e-4bf9-b824-4b5b35648db9"
+    },
+    {
+      "program": "m2c_coupled",
+      "returncode": 0,
+      "selector": "spatial::product_matches_all_pairs_oriented_support_and_motion_across_seams",
+      "uuid": "0ef87828-55e3-41fd-b2b5-399389324778"
+    },
+    {
+      "program": "m2c_coupled",
+      "returncode": 0,
+      "selector": "spatial::product_matches_periodic_self_and_two_plane_images",
+      "uuid": "aa435baf-8c6d-4d2e-a2b4-2cab9c5df383"
+    },
+    {
+      "program": "m2c_coupled",
+      "returncode": 0,
+      "selector": "spatial::sparse_grounded_correction_closes_deforming_product_cells",
+      "uuid": "985698dc-c090-4752-b7f7-48d611a43ef2"
+    },
+    {
+      "program": "m2c_coupled",
+      "returncode": 0,
+      "selector": "temporal::historical_endpoint_changes_on_a_deforming_metric_with_the_same_first_gas_exchange",
+      "uuid": "71251b8b-7823-4ca0-9cf1-d72b77d4101e"
+    },
+    {
+      "program": "m2c_coupled",
+      "returncode": 0,
+      "selector": "temporal::historical_endpoint_reduces_to_current_heun_on_a_fixed_metric",
+      "uuid": "c0ed9275-fb1a-492f-afd6-5b62baa1eff9"
+    },
+    {
+      "program": "m2c_coupled",
+      "returncode": 0,
+      "selector": "temporal::observed_predictor_uses_ordinary_step_and_differs_from_the_corrector",
+      "uuid": "1fe2acd9-82ab-44f8-8fa4-b55ef7007c78"
+    },
+    {
+      "program": "m2c_coupled",
+      "returncode": 101,
+      "selector": "temporal::partition_reference_integrates_uniform_field_volume_work_on_each_deforming_cell",
+      "uuid": "95bf25e7-b546-40e6-9165-11b2491ada8c"
+    },
+    {
+      "program": "m2c_coupled",
+      "returncode": 0,
+      "selector": "temporal::partition_reference_matches_independent_cell_energy_and_keeps_original_rk4_state",
+      "uuid": "dbfdf8ea-a4ec-4258-9a05-fbbce452cabf"
+    },
+    {
+      "program": "m2c_coupled",
+      "returncode": 0,
+      "selector": "temporal::partition_reference_rejects_invalid_time_without_committing_trial_state",
+      "uuid": "787fbacf-670b-4635-a877-d6633405a73f"
+    },
+    {
+      "program": "m2c_coupled",
+      "returncode": 0,
+      "selector": "temporal::rk4_moves_nonuniform_fields_conservatively_on_deforming_cells",
+      "uuid": "a5f6f8d8-926b-4711-8373-cefeaef11f19"
+    },
+    {
+      "program": "m2c_coupled",
+      "returncode": 0,
+      "selector": "temporal::rk4_rejects_invalid_steps_and_nonseparable_trajectory_atomically",
+      "uuid": "fbc0071a-3942-4f9c-b37a-6b4af6c9ed5d"
+    },
+    {
+      "program": "m2c_coupled",
+      "returncode": 0,
+      "selector": "temporal::rk4_rigid_uniform_solution_advances_gauge_and_lifted_origin",
+      "uuid": "500fb8f2-e2e0-44c7-9cdc-9322c57af0d6"
+    },
+    {
+      "program": "m2c_coupled",
+      "returncode": 0,
+      "selector": "unproved_irregular_deformation_keeps_the_accepted_epoch",
+      "uuid": "5eb31bc3-e8d3-4e8c-9ac7-d2ee88471c53"
+    },
+    {
+      "program": "mhd_vector_pot",
+      "returncode": 0,
+      "selector": "moving3::projection::tests::moving_screen_matches_independent_face_actions_and_normal_residual",
+      "uuid": "b0b361a4-c905-4427-a636-ea608f71b025"
+    }
+  ],
+  "controls_failed": 1,
+  "controls_passed": 23,
+  "failed_selector": "temporal::partition_reference_integrates_uniform_field_volume_work_on_each_deforming_cell",
+  "native_returncode": 101,
+  "schema": "m2c-energy-partition-failed-prerequisite-v1",
+  "source": "7d2ddb5f3d5c3d484b7fe3484876e2f53f1df484",
+  "trajectory_workflows_released": 0
+}

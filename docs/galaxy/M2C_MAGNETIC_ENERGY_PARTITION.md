@@ -24,18 +24,18 @@ For each configuration normalize by its positive initial **discrete** magnetic e
 
 ## Geometric conservation at intermediate reference stages
 
-The original 27-cell uniform-field control on source `7d2ddb5` failed its bound on the raw and projected energy channels in REANA workflow `95bf25e7-b546-40e6-9165-11b2491ada8c`. Its stdout, stderr and numeric exit are retained with that generation. The failure stopped release of its 48 trajectories.
+The original 27-cell uniform-field control on source `7d2ddb5` failed the joint roundoff check on raw and projected magnetic energy transfer in REANA workflow `95bf25e7-b546-40e6-9165-11b2491ada8c`. The native process exited 101. The other 23 controls passed. The production campaign stopped before any of its 48 trajectories were released. [Original 24 results and workflow identities](results/m2c_energy_partition/7d2ddb5f3d/failure.json) · [Build logs, original stdout and stderr](results/m2c_energy_partition/7d2ddb5f3d/failed-controls.tar.gz)
 
 The first classical RK4 midpoint evolves the extensive gas with a first-order estimate of the new cell volume. The magnetic and pressure operators see the actual rebuilt volume. A central Cartesian test cell deforms on all three axes, so its volume is proportional to the cube of the linear scale. The midpoint discrepancy is second order even though the final RK4 quadrature has higher order. This can perturb an initially uniform intensive state at intermediate evaluations.
 
-The separately named `--partition rk4-gcl` integrates the extensive perturbation about the constant conserved box average. With gas vector (Q_i), cell volume (V_i) and fixed density vector (U_*=(\sum_i Q_i(0))/V_{\rm box}), the stage equations are
+The separately named `--partition rk4-gcl` integrates the extensive perturbation about the constant conserved box average. With gas vector $Q_i$, cell volume $V_i$ and fixed density vector $U_*=(\sum_i Q_i(0))/V_{\rm box}$, the stage equations are
 
-\[
+$$
 Z_i=Q_i-U_*V_i,\qquad \dot Z_i=\dot Q_i-U_*\dot V_i,\qquad
 Q_i^{(s)}=Q_i^0+h\sum_j a_{sj}\dot Q_i^{(j)}
 +U_*\left[V_i^{(s)}-V_i^0-h\sum_j a_{sj}\dot V_i^{(j)}\right].
-\]
+$$
 
-All cells use one (U_*). The correction sums to zero in exact arithmetic in a closed periodic box. For a uniform gas it restores the uniform intensive state at each geometry. Magnetic potential, gauge and physical power formulas retain the original RK4 stage weights. The temporal benchmark remains reproducible through the original `--temporal rk4` and the earlier partition integrator through `--partition rk4`.
+All cells use one $U_*$. The correction sums to zero in exact arithmetic in a closed periodic box. For a uniform gas it restores the uniform intensive state at each geometry. Magnetic potential, gauge and physical power formulas retain the original RK4 stage weights. The temporal benchmark remains reproducible through the original `--temporal rk4` and the earlier partition integrator through `--partition rk4`.
 
 The revised prerequisite includes the same three-axis uniform transfer bounds, a direct legacy/balanced comparison, fixed-geometry identity, nonuniform cell-energy and global gas checks, and the full existing suite. Use the registered six configurations, step sizes, reference uncertainty and physical thresholds above. Only the balanced reference is eligible for this new comparison.
