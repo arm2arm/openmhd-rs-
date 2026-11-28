@@ -1,0 +1,24 @@
+{
+  "bytes": 534338,
+  "packet": "a37e1bb84b828b30ec32234bb186075526c62ac63f7f002d5daa6b7c73413c09",
+  "receipt": {
+    "inputs": "b7a3b17451c20028483daaa694e08018e6ed8e1c7ae33b7ef12041d6e29da515",
+    "outputs": {
+      "summary.json": {
+        "bytes": 14213,
+        "sha256": "f69bc951a95bf91ec9807910612c79768a6c15c0266a7bd9a33b4003ea06fda8"
+      }
+    },
+    "spec": "faa64feada289dfe1313005d50b8941cc02e61351a4f9bc4011d2615988acaf1",
+    "uuid": "02dd4d09-cf43-4002-b749-0a8490dee9bf",
+    "workflow": "openmhd-m2c-time-review-5bb4df8-stationary-4-a37e1bb.1"
+  },
+  "source": "5bb4df82c08c117e6ee5970126f3b77c64278c65",
+  "terminal": {
+    "id": "02dd4d09-cf43-4002-b749-0a8490dee9bf",
+    "name": "openmhd-m2c-time-review-5bb4df8-stationary-4-a37e1bb",
+    "status": "finished",
+    "version": 1,
+    "workflow": "openmhd-m2c-time-review-5bb4df8-stationary-4-a37e1bb.1"
+  }
+}

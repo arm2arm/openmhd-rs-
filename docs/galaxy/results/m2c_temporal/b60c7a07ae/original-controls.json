@@ -1,0 +1,125 @@
+{
+  "body_files": 122,
+  "build": "9e378ea0-51fd-424e-a9c3-221b13347864",
+  "cases": [
+    {
+      "key": "tb60c7a-step0",
+      "returncode": 0,
+      "selector": "finite_step_preserves_uniform_gas_and_advances_constant_gauge",
+      "uuid": "af446e1f-abe7-4324-8065-00330b387076"
+    },
+    {
+      "key": "tb60c7a-step1",
+      "returncode": 0,
+      "selector": "nonpositive_thermal_energy_is_rejected_at_initialization",
+      "uuid": "bd55f094-8a65-4959-bcc8-4de72f573df3"
+    },
+    {
+      "key": "tb60c7a-step2",
+      "returncode": 0,
+      "selector": "rejected_timestep_preserves_state_origin_gauge_and_geometry",
+      "uuid": "ec0294e9-aaf6-4ada-a9af-a01c1ac26715"
+    },
+    {
+      "key": "tb60c7a-step3",
+      "returncode": 0,
+      "selector": "restart::corrupt_truncated_and_foreign_format_checkpoints_are_rejected",
+      "uuid": "be22a2d1-2518-460e-b4ff-e59e82aa4876"
+    },
+    {
+      "key": "tb60c7a-step4",
+      "returncode": 0,
+      "selector": "restart::exact_restart_rebuilds_new_epoch_and_matches_every_subsequent_checkpoint",
+      "uuid": "da8aef55-f853-47eb-b155-c61545552c78"
+    },
+    {
+      "key": "tb60c7a-step5",
+      "returncode": 0,
+      "selector": "restart::rejected_trial_keeps_persisted_origin_gauge_and_accepted_budget",
+      "uuid": "f7f42a16-1a63-4ea1-ab92-3509273fefb2"
+    },
+    {
+      "key": "tb60c7a-step6",
+      "returncode": 0,
+      "selector": "restart::valid_outer_checksum_cannot_hide_an_inconsistent_rebuild_witness",
+      "uuid": "7d11f843-3a43-4ee1-ac9a-de5e1961da2a"
+    },
+    {
+      "key": "tb60c7a-step7",
+      "returncode": 0,
+      "selector": "spatial::grounded_sparse_ring_matches_exact_inverse_row_sum",
+      "uuid": "fdc86551-645f-4453-a244-980e0c025216"
+    },
+    {
+      "key": "tb60c7a-step8",
+      "returncode": 0,
+      "selector": "spatial::incomplete_product_and_invalid_catalogs_fail_closed",
+      "uuid": "1fcf16ab-b586-4728-8f58-d10d588eb511"
+    },
+    {
+      "key": "tb60c7a-step9",
+      "returncode": 0,
+      "selector": "spatial::large_product_retains_all_cells_faces_and_reciprocals",
+      "uuid": "f03e59e9-e557-4c40-a9f1-f87238d549b0"
+    },
+    {
+      "key": "tb60c7a-step10",
+      "returncode": 0,
+      "selector": "spatial::product_matches_all_pairs_oriented_support_and_motion_across_seams",
+      "uuid": "0f5793c2-4cf5-4dff-81b1-6be726b14356"
+    },
+    {
+      "key": "tb60c7a-step11",
+      "returncode": 0,
+      "selector": "spatial::product_matches_periodic_self_and_two_plane_images",
+      "uuid": "e09bf3a5-18f1-4088-aa06-525dcecdac3b"
+    },
+    {
+      "key": "tb60c7a-step12",
+      "returncode": 0,
+      "selector": "spatial::sparse_grounded_correction_closes_deforming_product_cells",
+      "uuid": "191c671f-c54d-48ec-826c-ee28f69c35c9"
+    },
+    {
+      "key": "tb60c7a-step13",
+      "returncode": 0,
+      "selector": "temporal::observed_predictor_uses_ordinary_step_and_differs_from_the_corrector",
+      "uuid": "3acabe34-7235-4741-a804-d8214a026358"
+    },
+    {
+      "key": "tb60c7a-step14",
+      "returncode": 0,
+      "selector": "temporal::rk4_moves_nonuniform_fields_conservatively_on_deforming_cells",
+      "uuid": "052a3ed1-8a0c-4a3f-8d31-3e8ce3b1f759"
+    },
+    {
+      "key": "tb60c7a-step15",
+      "returncode": 101,
+      "selector": "temporal::rk4_rejects_invalid_steps_and_nonseparable_trajectory_atomically",
+      "uuid": "8d867910-722b-4f7d-ba14-d3d017531da7"
+    },
+    {
+      "key": "tb60c7a-step16",
+      "returncode": 0,
+      "selector": "temporal::rk4_rigid_uniform_solution_advances_gauge_and_lifted_origin",
+      "uuid": "70d0d0de-8d8a-412b-8c3c-a1107546aa7f"
+    },
+    {
+      "key": "tb60c7a-step17",
+      "returncode": 0,
+      "selector": "unproved_irregular_deformation_keeps_the_accepted_epoch",
+      "uuid": "cd2ab605-988f-4b8f-9469-b47b9b23ee2f"
+    },
+    {
+      "key": "tb60c7a-screen0",
+      "returncode": 0,
+      "selector": "moving3::projection::tests::moving_screen_matches_independent_face_actions_and_normal_residual",
+      "uuid": "a13ceb4e-e382-4e2d-b0cc-4144990ef6f4"
+    }
+  ],
+  "failed": 1,
+  "passed": 18,
+  "physical_workflows_released": 0,
+  "sha256": "6f21fbee2ffdf4a31e2408c627ee7800b641ced1dd08b4d18f8f8906591abbe9",
+  "source": "b60c7a07aee4420042502467eec0d81fb6ab1220"
+}

@@ -1,0 +1,25 @@
+{
+  "bytes": 757193,
+  "original_packet_sha256": "10dfbabb942a1ed309ec4de6a68a004ccfa9901b2e0e58f6ce1ece64f62c719c",
+  "packet": "cb08769956685ee294265b25e4e238525f1f9ed2005e0462b975f9b6980db7bc",
+  "receipt": {
+    "inputs": "ce3c1208e9696a3c59d706b1a8e933d8da4b128a7770cc5bf0529abaddce62c4",
+    "outputs": {
+      "summary.json": {
+        "bytes": 11463,
+        "sha256": "da7472648a4bf4300ffe40ec8ec1ca046bd28fdb84c5b5c84c1e40317e74c919"
+      }
+    },
+    "spec": "1d2b3d63f333f0fbb0a4aaf7b545cf673118a977ff76dc8f15ba1a918dff9530",
+    "uuid": "efa43128-d687-4f3e-881d-60d8c9655486",
+    "workflow": "openmhd-m2c-endpoint-review-9d1c92a-stationary-6-cb08769.1"
+  },
+  "source": "9d1c92a4f801992ff65739588c5bfc3bf2704424",
+  "terminal": {
+    "id": "efa43128-d687-4f3e-881d-60d8c9655486",
+    "name": "openmhd-m2c-endpoint-review-9d1c92a-stationary-6-cb08769",
+    "status": "finished",
+    "version": 1,
+    "workflow": "openmhd-m2c-endpoint-review-9d1c92a-stationary-6-cb08769.1"
+  }
+}

@@ -7,3 +7,5 @@ Four stationary generators A, B, C and D define the circumcentre O. Write G with
 Each certificate encloses the entire family of triangles between the two actual roots. Against this enclosure it checks every other seed and potentially nearest periodic image along its complete linear path. The triangle stays strictly inside the unit box. Roots and the three interior comparison polygons are enclosed with exact fractions and 384-bit outward square-root brackets. Rigid axis permutations and the two boundary/time profiles each retain their own numerical input. The outputs establish event times and face presence for the reference. A moving solver must still visit the event on its own physical schedule and measure its exchanges.
 
 The [area integral](AREA.md) uses these same input trajectories to measure how much face area is available for flux exchange during the contact.
+
+The moving-mesh Rust predicate also located both ends of the contact on all 108 paths from the five generating trajectories. [Contact-time measurements and timestep coverage](CIRCUITS.md#measured-contact-times) · [Signed mass through the moving face](MASS.md#measured-mass-transport).
