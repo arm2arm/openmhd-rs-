@@ -261,7 +261,10 @@ impl HalfSpaceOracle3 {
                     chart_translation: f.normal.map(|n| -n * (2. * f.plane_distance)),
                 });
             faces.push(f);
-            support.push(active);
+            support.push(FaceSupport3 {
+                planes: active,
+                centered_vertices: None,
+            });
         }
         let length = domain.width.into_iter().fold(0.0, f64::max);
         let geometry = publish_geometry(domain, cells, faces, length, GeometryQuality3::default())?;

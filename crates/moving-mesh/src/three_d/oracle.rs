@@ -593,7 +593,7 @@ impl HalfSpaceOracle3 {
     fn build_inner(
         domain: Domain3,
         input: &[Generator3],
-        catalog: Option<&mut Vec<FaceVertexSupports3>>,
+        catalog: Option<&mut Vec<FaceSupport3>>,
         use_motion_bounds: bool,
     ) -> Result<ValidatedGeometry3> {
         let generators = inputs(domain, input)?;
@@ -645,7 +645,7 @@ impl HalfSpaceOracle3 {
         domain: Domain3,
         width: [D; 3],
         length: f64,
-        mut catalog: Option<&mut Vec<FaceVertexSupports3>>,
+        mut catalog: Option<&mut Vec<FaceSupport3>>,
     ) -> Result<ValidatedGeometry3> {
         let OwnerAssembly {
             mut cells,
@@ -721,7 +721,10 @@ impl HalfSpaceOracle3 {
             }
             let integral = &left.integral;
             if let Some(output) = catalog.as_mut() {
-                output.push(left.support.clone());
+                output.push(FaceSupport3 {
+                    planes: left.support.clone(),
+                    centered_vertices: integral.centered_vertices.clone(),
+                });
             }
             faces.push(SharedFace3 {
                 key,

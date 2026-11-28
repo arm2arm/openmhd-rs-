@@ -7,7 +7,7 @@ from remote import OUTPUT, RUNTIME, SOURCE, WORK, environment, extract, sha, ver
 
 
 def main(package="mhd-vector-pot", example="m2c-smooth-step", integration="m2c_coupled",
-         unit_prefix="moving3::", output_dir="smooth"):
+         unit_prefix="moving3::", output_dir="smooth", related_packages=(), additional_suites=()):
     snapshot = json.loads((WORK / "snapshot.json").read_bytes())
     verify_source(snapshot)
     vendor = RUNTIME / "vendor"
@@ -23,16 +23,20 @@ def main(package="mhd-vector-pot", example="m2c-smooth-step", integration="m2c_c
     report = dict(source=snapshot["source_revision"], lock=sha(SOURCE / "Cargo.lock"),
                   vendor=sha(WORK / "vendor.tar.gz"), runtime=sha(OUTPUT / "runtime.json"),
                   commands=[], programs={})
+    packages = (package, *related_packages)
+    suites = (integration, *additional_suites)
     commands = [
         ["cargo", "fmt", "--all", "--", "--check"],
         ["cargo", "clippy", "--workspace", "--all-targets", "--all-features", "--locked",
          "--offline", "--", "-D", "warnings"],
         ["cargo", "build", "--release", "--locked", "--offline", "-p", package,
          "--example", example, "--message-format=json"],
-        ["cargo", "test", "--release", "--locked", "--offline", "-p", package,
-         "--lib", "--test", integration, "--no-run", "--message-format=json"],
+        ["cargo", "test", "--release", "--locked", "--offline",
+         *[arg for name in packages for arg in ("-p", name)], "--lib",
+         *[arg for suite in suites for arg in ("--test", suite)],
+         "--no-run", "--message-format=json"],
     ]
-    expected = {example, integration, package.replace("-", "_")}
+    expected = {example, *suites, *(name.replace("-", "_") for name in packages)}
     def save():
         (out / "build.json").write_text(json.dumps(report, indent=2) + "\n")
     for i, cmd in enumerate(commands):
@@ -58,7 +62,7 @@ def main(package="mhd-vector-pot", example="m2c-smooth-step", integration="m2c_c
                 if i == 3:
                     listing = subprocess.check_output([binary, "--list", "--format", "terse"], text=True)
                     selectors = [s[:-6] for s in listing.splitlines() if s.endswith(": test")
-                                 and (program == integration or s.startswith(unit_prefix))]
+                                 and (program in suites or s.startswith(unit_prefix))]
                     if not selectors:
                         raise ValueError("missing test selectors")
                 stripped = out / program
@@ -83,9 +87,17 @@ if __name__ == "__main__":
     kind.add_argument("--kinetic-vertex", action="store_true")
     kind.add_argument("--kinetic-exchange", action="store_true")
     kind.add_argument("--event-initial", action="store_true")
+    kind.add_argument("--event-face-moments", action="store_true")
     kind.add_argument("--kinetic-contact", action="store_true")
     args = parser.parse_args()
-    if args.event_initial:
+    if args.event_face_moments:
+        main(example="m2c-event-initial", related_packages=("moving-mesh",),
+             unit_prefix=("moving3::", "operators3::", "three_d::"),
+             additional_suites=("geometry3_analytic", "geometry3_controls", "parallel_geometry3",
+                               "centroid_rates3", "persistent_vertex3", "shared_sweeps3",
+                               "dynamic_tessellation3", "kinetic_exchange3", "m2b_operators",
+                               "m2c_motion", "m2c_shared_motion"))
+    elif args.event_initial:
         main(example="m2c-event-initial")
     elif args.kinetic_exchange:
         main("moving-mesh", "kinetic-exchange3", "kinetic_exchange3", "three_d::kinetic::", "kinetic")
