@@ -10,7 +10,7 @@ include!(concat!(env!("OUT_DIR"), "/restart_build.rs"));
 const VERSION: u64 = 1;
 // Include the actual artifact as well as source/build metadata: Cargo configuration
 // can alter code generation without exposing every effective setting to build.rs.
-fn executable_fingerprint() -> Result<[u8; 32], String> {
+pub(crate) fn executable_fingerprint() -> Result<[u8; 32], String> {
     static HASH: OnceLock<Result<[u8; 32], String>> = OnceLock::new();
     HASH.get_or_init(|| {
         let path = std::env::current_exe().map_err(|e| e.to_string())?;
