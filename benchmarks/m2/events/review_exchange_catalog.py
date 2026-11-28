@@ -2,7 +2,9 @@
 
 import argparse
 import gzip
+import itertools
 import json
+from fractions import Fraction as F
 from pathlib import Path
 
 from review_exchange_path import FIELD_ORDER, NAMES, interval_error, sha, word_number
@@ -41,6 +43,68 @@ def check_service(files, prefix, seen):
     )
     seen.add(uid)
     return uid, issued["files"], result["outputs"]
+
+
+def coverage(raw, certificate, level, branch, witness):
+    """Measure the largest time gap including both algebraic contact endpoints."""
+    scale = 1 << 20
+    (a, b), (c, d) = [tuple(map(F, row)) for row in certificate["root_s_bounds"]]
+    width_lo, width_hi = c - b, d - a
+    need(0 < a <= b < c <= d < 1 and width_lo > 0, "positive certified contact width")
+    floor = lambda x: x.numerator // x.denominator
+    ceiling = lambda x: -floor(-x)
+    first = floor(a * scale) + 1
+    last = ceiling(d * scale) - 1
+    need(
+        first == floor(b * scale) + 1 and last == ceiling(c * scale) - 1,
+        "finest eligible tick range",
+    )
+    positive = []
+    epochs = []
+    for line in raw.splitlines():
+        if line.startswith(b"FACE "):
+            words = line.split()
+            positive.append(int(words[1]))
+            epochs.append(words[2].decode())
+            need(
+                [s.decode() for s in words[3:5]] == certificate["pair"],
+                "positive rate owner key",
+            )
+    need(
+        positive == sorted(set(positive))
+        and all(first <= k <= last for k in positive)
+        and all(
+            k % (scale >> level) == 0 or (branch == "witness" and k == witness)
+            for k in positive
+        ),
+        "observed eligible positive time tags",
+    )
+    if positive:
+        times = [F(t, scale) for t in positive]
+        largest_middle = max(
+            (y - x for x, y in itertools.pairwise(times)), default=F(0)
+        )
+        largest = (
+            max(times[0] - b, c - times[-1], largest_middle),
+            max(times[0] - a, d - times[-1], largest_middle),
+        )
+        span = times[-1] - times[0]
+        max_gap = (largest[0] / width_hi, min(1, largest[1] / width_lo))
+        sampled_span = (span / width_hi, min(1, span / width_lo))
+    else:
+        max_gap = (1, 1)
+        sampled_span = (0, 0)
+    count = last - first + 1
+    need(count > 0 and 0 <= len(positive) <= count, "admissible target clock count")
+    return {
+        "disposition": "covered" if positive else "EventCoverageMiss",
+        "positive_ticks": positive,
+        "geometry_epochs": epochs,
+        "eligible_finest_ticks": count,
+        "sampled_tick_fraction": len(positive) / count,
+        "sampled_span_fraction_bounds": [str(v) for v in sampled_span],
+        "largest_unsampled_gap_fraction_bounds": [str(v) for v in max_gap],
+    }
 
 
 def verify(catalog):
@@ -231,7 +295,18 @@ def verify(catalog):
             and absolute[0] == signed[0],
             key + " re-evaluated physical exposure gates",
         )
+        visited = coverage(
+            raw,
+            json.loads(files["original/certificate.json"]),
+            level,
+            branch,
+            cmp["witness_tick"],
+        )
+        need(
+            len(visited["positive_ticks"]) == cmp["positive_stages"], "all sampled hits"
+        )
         values[level, branch] = {
+            "coverage": visited,
             "positive_stages": cmp["positive_stages"],
             "knots": cmp["knots"],
             "area_error_upper": float(ea),
@@ -265,6 +340,12 @@ def verify(catalog):
         "both_within_one_percent": all(
             values[last_level, b]["passed"] for b in ("uniform", "witness")
         ),
+        "face_event": {
+            "pair": a["pair"],
+            "image": a["image"],
+            "component": 0,
+            "certificate_sha256": original["certificate"],
+        },
         "native_cases": len(rows),
         "control_workflows": len(controls["tests"]),
         "raw_sha256": index["sha256"],
