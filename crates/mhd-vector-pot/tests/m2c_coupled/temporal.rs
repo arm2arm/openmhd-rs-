@@ -80,14 +80,34 @@ fn rk4_rigid_uniform_solution_advances_gauge_and_lifted_origin() {
 
 #[test]
 fn rk4_rejects_invalid_steps_and_nonseparable_trajectory_atomically() {
-    let sites = sites();
-    let mut nonseparable = flow(&sites);
-    nonseparable.get_mut(&sites[0].id).unwrap()[0] += 0.25;
-    let mut sim = PeriodicMhd3::new(domain(), &sites, nonseparable, model(), active).unwrap();
+    // This generic, nondegenerate initial mesh has a valid instantaneous
+    // velocity at every vertex, but its finite deformation is unsupported.
+    let coordinates = include_str!("../fixtures/m2c_shared_jitter.bits");
+    let irregular: Vec<_> = coordinates
+        .lines()
+        .zip(sites())
+        .map(|(line, mut site)| {
+            let words: Vec<_> = line
+                .split_whitespace()
+                .map(|w| f64::from_bits(u64::from_str_radix(w, 16).unwrap()))
+                .collect();
+            site.position = words.try_into().unwrap();
+            site
+        })
+        .collect();
+    assert_eq!(irregular.len(), 27);
+    let mut sim = PeriodicMhd3::new(domain(), &irregular, flow(&irregular), model(), init).unwrap();
     let epoch = sim.geometry().epoch();
     let before = sim.checkpoint_bytes(b"reference").unwrap();
-    for dt in [f64::NAN, -1., 0., 2. * sim.timestep_limit(), 1. / 4096.] {
-        assert!(sim.step_rk4_reference(dt).is_err());
+    for (dt, expected) in [
+        (f64::NAN, "invalid RK4 timestep"),
+        (-1., "invalid RK4 timestep"),
+        (0., "invalid RK4 timestep"),
+        (2. * sim.timestep_limit(), "invalid RK4 timestep"),
+        (1. / 4096., "event resolution"),
+    ] {
+        let error = sim.step_rk4_reference(dt).unwrap_err();
+        assert!(error.to_string().contains(expected), "{error}");
         assert_eq!(sim.geometry().epoch(), epoch);
         assert_eq!(sim.checkpoint_bytes(b"reference").unwrap(), before);
     }
