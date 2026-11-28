@@ -11,6 +11,7 @@ use moving_mesh::three_d::{operator_mesh::CellId, sweeps::SharedSweeps3, *};
 use projection::ScreenedCurl;
 use stage::{CellFits, Closure};
 use std::collections::BTreeMap;
+pub use time_reference::PartitionQuadrature3;
 
 pub type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
 fn axpy<const N: usize>(a: [f64; N], s: f64, b: [f64; N]) -> [f64; N] {

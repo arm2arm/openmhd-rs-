@@ -1,4 +1,75 @@
 use super::*;
+
+#[test]
+fn partition_reference_integrates_uniform_field_volume_work_on_each_deforming_cell() {
+    let s = sites();
+    let mut sim = PeriodicMhd3::new(domain(), &s, flow(&s), model(), init).unwrap();
+    let volumes: Vec<_> = sim.geometry().cells().iter().map(|c| c.volume).collect();
+    let initial = model().mean_field;
+    let density = 0.5 * mhd_core::dot(initial, initial);
+    let report = sim.step_rk4_partition_reference(1. / 256.).unwrap();
+    assert_eq!(report.transfers.len(), volumes.len());
+    let mut largest = 0.0_f64;
+    for ((v, c), power) in volumes
+        .iter()
+        .zip(sim.geometry().cells())
+        .zip(report.transfers)
+    {
+        let expected = density * (c.volume - v);
+        largest = largest.max(expected.abs());
+        assert!((power[0] - expected).abs() < 2e-14);
+        assert!(power[1].abs() < 2e-14 && power[2].abs() < 2e-14);
+    }
+    assert!(largest > 1e-9);
+    assert!(report.residuals.into_iter().all(|r| r <= 1e-9));
+}
+
+#[test]
+fn partition_reference_matches_independent_cell_energy_and_keeps_original_rk4_state() {
+    let s = sites();
+    let create = || PeriodicMhd3::new(domain(), &s, flow(&s), model(), active).unwrap();
+    let mut sim = create();
+    let mut original = create();
+    let energy = |s: &PeriodicMhd3| {
+        s.geometry()
+            .cells()
+            .iter()
+            .zip(s.field())
+            .map(|(c, &b)| 0.5 * c.volume * mhd_core::dot(b, b))
+            .collect::<Vec<_>>()
+    };
+    let before = energy(&sim);
+    let dt = 1. / 4096.;
+    let original_residuals = original.step_rk4_reference(dt).unwrap();
+    let report = sim.step_rk4_partition_reference(dt).unwrap();
+    assert_eq!(report.residuals, original_residuals);
+    assert_eq!(
+        sim.checkpoint_bytes(b"powers").unwrap(),
+        original.checkpoint_bytes(b"powers").unwrap()
+    );
+    let mut active_channels = [0.0_f64; 3];
+    for ((e0, e1), p) in before.into_iter().zip(energy(&sim)).zip(report.transfers) {
+        assert!((e1 - e0 - p.iter().sum::<f64>()).abs() < 2e-13);
+        for (a, v) in active_channels.iter_mut().zip(p) {
+            *a = a.max(v.abs());
+        }
+    }
+    assert!(
+        active_channels.iter().all(|&x| x > 1e-13),
+        "{active_channels:?}"
+    );
+}
+
+#[test]
+fn partition_reference_rejects_invalid_time_without_committing_trial_state() {
+    let s = sites();
+    let mut sim = PeriodicMhd3::new(domain(), &s, flow(&s), model(), active).unwrap();
+    let bytes = sim.checkpoint_bytes(b"rejected power").unwrap();
+    for dt in [0., f64::NAN, 128.] {
+        assert!(sim.step_rk4_partition_reference(dt).is_err());
+        assert_eq!(sim.checkpoint_bytes(b"rejected power").unwrap(), bytes);
+    }
+}
 use mhd_vector_pot::moving3::Result;
 
 fn active(c: &CellGeometry3) -> Result<CellState3> {

@@ -9,6 +9,8 @@ use moving_mesh::three_d::{
 };
 use std::f64::consts::{PI, TAU};
 use std::path::Path;
+#[path = "m2c_smooth/partition.rs"]
+mod partition;
 #[path = "m2c_smooth/temporal.rs"]
 mod temporal;
 
@@ -270,11 +272,15 @@ enum Segment<'a> {
     Write(usize, &'a Path),
     Resume(usize, &'a Path),
     Temporal(temporal::Method),
+    Partition(temporal::Method),
 }
 
 fn run(case: Case, steps: usize, segment: Segment<'_>) -> Result<()> {
     if let Segment::Temporal(method) = segment {
         return temporal::run(case, steps, method);
+    }
+    if let Segment::Partition(method) = segment {
+        return partition::run(case, steps, method);
     }
     if !(1..=8192).contains(&steps) || !matches!(case.n, 3..=8 | 16 | 32) {
         return Err("expected 1..8192 steps and 3..8, 16 or 32 planes".into());
@@ -370,6 +376,10 @@ fn main() -> Result<()> {
             let (case, tail) = args.split_at(args.len()-2);
             (case,Segment::Temporal(temporal::Method::parse(&tail[1])?))
         }
+        7|8 if args[args.len()-2] == "--partition" => {
+            let (case, tail) = args.split_at(args.len()-2);
+            (case,Segment::Partition(temporal::Method::parse(&tail[1])?))
+        }
         8|9 => {
             let (case,tail)=args.split_at(args.len()-3);
             let j=tail[1].parse()?;
@@ -381,7 +391,7 @@ fn main() -> Result<()> {
             };
             (case,mode)
         }
-        _=>return Err("usage: m2c-smooth-step FIELD MOTION STEPS BOOST N [THREADS] [--save-after|--resume-after STEP FILE | --temporal heun|rk4|endpoint-v1]".into()),
+        _=>return Err("usage: m2c-smooth-step FIELD MOTION STEPS BOOST N [THREADS] [--save-after|--resume-after STEP FILE | --temporal heun|rk4|endpoint-v1 | --partition heun|rk4]".into()),
     };
     let field = match args[0].as_str() {
         "uniform" => Field::Uniform,
