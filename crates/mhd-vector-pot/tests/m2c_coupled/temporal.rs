@@ -1,0 +1,123 @@
+use super::*;
+use mhd_vector_pot::moving3::Result;
+
+fn active(c: &CellGeometry3) -> Result<CellState3> {
+    let mut s = init(c)?;
+    let phase = std::f64::consts::TAU * (c.generator.position[0] + c.generator.position[1]);
+    s.potential = [
+        0.001 * phase.cos(),
+        -0.002 * phase.sin(),
+        0.003 * phase.cos(),
+    ];
+    s.phi = 0.002 * phase.sin();
+    Ok(s)
+}
+
+#[test]
+fn observed_predictor_uses_ordinary_step_and_differs_from_the_corrector() {
+    let sites = sites();
+    let make = || PeriodicMhd3::new(domain(), &sites, flow(&sites), model(), active).unwrap();
+    let (mut probe, mut ordinary) = (make(), make());
+    let dt = 1. / 256.;
+    let (actual, predicted) = probe.step_with_predictor(dt).unwrap();
+    let baseline = ordinary.step(dt).unwrap();
+    assert_eq!(
+        probe.checkpoint_bytes(b"trial").unwrap(),
+        ordinary.checkpoint_bytes(b"trial").unwrap()
+    );
+    assert_eq!(actual.predictor.exchanges, baseline.predictor.exchanges);
+    assert_eq!(predicted.cells.len(), sites.len());
+    assert_eq!(predicted.field.len(), sites.len());
+    assert!(
+        predicted
+            .cells
+            .iter()
+            .zip(probe.cells())
+            .any(|(p, s)| (p.phi - s.phi).abs() > 1e-12)
+    );
+    assert!(
+        predicted
+            .field
+            .iter()
+            .flatten()
+            .zip(probe.field().iter().flatten())
+            .any(|(a, b)| (a - b).abs() > 1e-12)
+    );
+    assert_eq!(predicted.gauge_offset, probe.gauge_offset());
+}
+
+#[test]
+fn rk4_rigid_uniform_solution_advances_gauge_and_lifted_origin() {
+    let sites = sites();
+    let m = model();
+    let rigid = sites.iter().map(|g| (g.id, m.reference_velocity)).collect();
+    let mut sim = PeriodicMhd3::new(domain(), &sites, rigid, m, init).unwrap();
+    let dt = 1. / 256.;
+    for _ in 0..2 {
+        assert!(
+            sim.step_rk4_reference(dt)
+                .unwrap()
+                .iter()
+                .all(|r| r.is_finite() && *r <= 1e-9)
+        );
+    }
+    assert_eq!(sim.time(), 2. * dt);
+    let rate = mhd_core::cross(m.reference_velocity, m.mean_field);
+    for (k, v) in rate.into_iter().enumerate() {
+        let lifted = sim.origin().position[k] + sim.origin().winding.0[k] as f64;
+        assert!((lifted - 2. * dt * m.reference_velocity[k]).abs() < 2e-14);
+        assert!((sim.gauge_offset()[k] - 2. * dt * v).abs() < 2e-14);
+    }
+    assert_eq!(sim.origin().winding.0, [0, -1, 0]);
+    for q in sim.primitives() {
+        assert!((q.density - 1.).abs() < 5e-12 && (q.pressure - 1.).abs() < 5e-12);
+        for k in 0..3 {
+            assert!((q.velocity[k] - m.reference_velocity[k]).abs() < 5e-12);
+            assert!((q.magnetic[k] - m.mean_field[k]).abs() < 5e-12);
+        }
+    }
+}
+
+#[test]
+fn rk4_rejects_invalid_steps_and_nonseparable_trajectory_atomically() {
+    let sites = sites();
+    let mut nonseparable = flow(&sites);
+    nonseparable.get_mut(&sites[0].id).unwrap()[0] += 0.25;
+    let mut sim = PeriodicMhd3::new(domain(), &sites, nonseparable, model(), active).unwrap();
+    let epoch = sim.geometry().epoch();
+    let before = sim.checkpoint_bytes(b"reference").unwrap();
+    for dt in [f64::NAN, -1., 0., 2. * sim.timestep_limit(), 1. / 4096.] {
+        assert!(sim.step_rk4_reference(dt).is_err());
+        assert_eq!(sim.geometry().epoch(), epoch);
+        assert_eq!(sim.checkpoint_bytes(b"reference").unwrap(), before);
+    }
+}
+
+#[test]
+fn rk4_moves_nonuniform_fields_conservatively_on_deforming_cells() {
+    let sites = sites();
+    let mut sim = PeriodicMhd3::new(domain(), &sites, flow(&sites), model(), active).unwrap();
+    let before = sim.cells().to_vec();
+    let b0 = sim.field().to_vec();
+    sim.step_rk4_reference(1. / 512.).unwrap();
+    assert!(
+        before
+            .iter()
+            .zip(sim.cells())
+            .any(|(a, b)| (a.phi - b.phi).abs() > 1e-9)
+    );
+    assert!(
+        b0.iter()
+            .flatten()
+            .zip(sim.field().iter().flatten())
+            .any(|(a, b)| (a - b).abs() > 1e-9)
+    );
+    for k in 0..5 {
+        let drift: f64 = before
+            .iter()
+            .zip(sim.cells())
+            .map(|(a, b)| b.conserved[k] - a.conserved[k])
+            .sum();
+        assert!(drift.abs() < 1e-12);
+    }
+}

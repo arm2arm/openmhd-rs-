@@ -4,6 +4,7 @@
 mod checkpoint;
 mod projection;
 mod stage;
+mod time_reference;
 use crate::operators3::{MovingSharedFaceCurl3, SharedFaceCurl3};
 use mhd_core::{Conservative, IdealGas, cross, dot};
 use moving_mesh::three_d::{operator_mesh::CellId, sweeps::SharedSweeps3, *};
@@ -64,6 +65,15 @@ pub struct StepReport3 {
     pub corrector: StageReport3,
 }
 
+/// Actual first-stage state on the same endpoint cells as the accepted step.
+#[derive(Debug)]
+pub struct PredictorState3 {
+    pub cells: Vec<CellState3>,
+    pub field: Vec<Vec3>,
+    pub origin: AuxiliaryOrigin3,
+    pub gauge_offset: Vec3,
+}
+
 struct Epoch {
     support: SupportedGeometry3,
     rates: PrescribedPolygonRates3,
@@ -72,6 +82,42 @@ struct Epoch {
     fits: Vec<CellFits>,
 }
 impl Epoch {
+    fn check_smooth_successor(&self, next: &Self) -> Result<()> {
+        let old = self.support.geometry();
+        let new = next.support.geometry();
+        if !old
+            .cells()
+            .iter()
+            .map(|c| c.generator.id)
+            .eq(new.cells().iter().map(|c| c.generator.id))
+        {
+            return Err("cell owners changed on smooth path".into());
+        }
+        if !old
+            .faces()
+            .iter()
+            .map(|f| f.key)
+            .eq(new.faces().iter().map(|f| f.key))
+        {
+            return Err("face keys changed on smooth path".into());
+        }
+        let a = &self.op.field().fits;
+        let b = &next.op.field().fits;
+        if a.len() != b.len()
+            || !a.iter().zip(b).all(|(a, b)| {
+                a.rings == b.rings
+                    && a.fit.samples().iter().map(|s| s.key).eq(b
+                        .fit
+                        .samples()
+                        .iter()
+                        .map(|s| s.key))
+            })
+        {
+            return Err("quadratic fit support changed on smooth path".into());
+        }
+        Ok(())
+    }
+
     fn new(
         domain: Domain3,
         sites: &[Generator3],
@@ -348,6 +394,24 @@ impl PeriodicMhd3 {
     /// S11–S14 on rebuilt endpoint geometry. All trial data are private until
     /// positive predictor/final closure and both screened solves succeed.
     pub fn step(&mut self, dt: f64) -> Result<StepReport3> {
+        Ok(self.step_observing(dt, |_, _, _, _| ())?.0)
+    }
+
+    /// Retain the actual private Euler predictor only after the full step succeeds.
+    pub fn step_with_predictor(&mut self, dt: f64) -> Result<(StepReport3, PredictorState3)> {
+        self.step_observing(dt, |cells, field, origin, gauge_offset| PredictorState3 {
+            cells: cells.to_vec(),
+            field: field.to_vec(),
+            origin,
+            gauge_offset,
+        })
+    }
+
+    fn step_observing<T>(
+        &mut self,
+        dt: f64,
+        capture: impl FnOnce(&[CellState3], &[Vec3], AuxiliaryOrigin3, Vec3) -> T,
+    ) -> Result<(StepReport3, T)> {
         let end_time = self.time + dt;
         if !dt.is_finite() || !end_time.is_finite() || end_time <= self.time {
             return Err("invalid timestep".into());
@@ -360,26 +424,7 @@ impl PeriodicMhd3 {
         smooth_path(g, &self.velocity, dt)?;
         let sites = generator_endpoints3(g, &self.velocity, dt)?;
         let end = Epoch::new(domain, &sites, &self.velocity)?;
-        if !g
-            .faces()
-            .iter()
-            .map(|f| f.key)
-            .eq(end.support.geometry().faces().iter().map(|f| f.key))
-        {
-            return Err("face keys changed on smooth path".into());
-        }
-        let old_fits = &self.epoch.op.field().fits;
-        let end_fits = &end.op.field().fits;
-        if !old_fits.iter().zip(end_fits).all(|(a, b)| {
-            a.rings == b.rings
-                && a.fit
-                    .samples()
-                    .iter()
-                    .map(|s| s.key)
-                    .eq(b.fit.samples().iter().map(|s| s.key))
-        }) {
-            return Err("quadratic fit support changed on smooth path".into());
-        }
+        self.epoch.check_smooth_successor(&end)?;
         let old = &self.staged;
         let old_motion = self.epoch.rates.cells_and_faces();
         let end_g = end.support.geometry();
@@ -527,6 +572,7 @@ impl PeriodicMhd3 {
         if dt > staged.timestep_limit {
             return Err("corrector CFL exceeded".into());
         }
+        let observed = capture(&trial, &closure_p.b, op, offset);
         self.staged = staged;
         self.time = end_time;
         self.epoch = end;
@@ -534,9 +580,12 @@ impl PeriodicMhd3 {
         self.closure = closure;
         self.origin = origin;
         self.gauge_offset = offset;
-        Ok(StepReport3 {
-            predictor,
-            corrector,
-        })
+        Ok((
+            StepReport3 {
+                predictor,
+                corrector,
+            },
+            observed,
+        ))
     }
 }
