@@ -29,6 +29,8 @@ time 1/32. The difference has its own color scale. [Six runs, convergence and ra
 
 [![Evolved magnetic helix, analytic cell averages and signed error on a moving 32³ Voronoi mesh](docs/galaxy/results/m2c_spatial/04013e0b2e/field.png)](docs/galaxy/M2C_SPATIAL_REFINEMENT.md#spatial-convergence)
 
+A second 32³ run kept the fluid initially at rest while the mesh deformed. Its magnetic field was 0.522% from the stationary analytic solution and 19.6% from the deliberately shifted reference. [Stationary field and two-field convergence plot](docs/galaxy/M2C_STATIONARY_HELIX.md#measured-laboratory-frame-field).
+
 **November 28, 2026. The MPI and Rayon reference reproduced serial results in 21 problem families.**
 One, two and four MPI ranks produced byte-identical scientific output, including shared-face fluxes,
 mesh motion and collisionless gravity. Alfvén-wave and gravity runs resumed a two-rank checkpoint
@@ -123,7 +125,7 @@ views, retaining periodic owner/image charts.
 [More figures and rendering provenance](docs/galaxy/STATIC_GEOMETRY_VISUALIZATION.md) ·
 [All 252 analytic comparisons](docs/galaxy/STATIC_GEOMETRY_COMPARISON_RESULTS.md).*
 
-The moving-mesh driver exports the outward polygon loop for each cell at every requested step. A five-generator example shows two cells first touching at a point, then opening a triangular face of area $1/192$. [See the measured face birth and run the example](docs/galaxy/DYNAMIC_TESSELLATION_3D.md#measured-results).
+The moving-mesh driver exports the outward polygon loop for each cell at every requested step. A five-generator example shows two cells first touching at a point, then opening a triangular face of area $1/192$. [See the measured face birth and run the example](docs/galaxy/DYNAMIC_TESSELLATION_3D.md#measured-results). A separate 69-generator experiment measures how much face area exists between its birth and disappearance. [Three views of the transient face and the area integral](benchmarks/m2/events/AREA.md#measured-exposure).
 
 ### A collisionless galaxy merger in 3D
 

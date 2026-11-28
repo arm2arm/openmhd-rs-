@@ -23,3 +23,34 @@ Recompute cell centers, widths and the expected stationary three-component field
 Check the native initial momentum of every cell is zero. Initial potential samples separated by half a box in the vertical direction must agree within $10^{-12}$ of the analytic potential amplitude; check the amplitude itself to the same relative tolerance. A single vertical period would reverse those two vectors.
 
 As a phase check, also measure the field error against the same harmonic translated at $(1,1/2,-1/4)$. At the common end time the wrong reference differs in phase by $-2\pi/32$. The separation of the two analytic field vectors relative to their magnitude is $2\sin(\pi/32)$ in every cell. The observed 32³ field must be closer to the stationary solution on both timestep choices. The temporal predictor, old endpoint comparison, coupled topology-change fluxes and blast/vortex benchmarks have their own gates in the [stage specification](MOVING_MHD_STAGE_SPEC.md).
+
+## Measured laboratory-frame field
+
+On the prescribed deforming mesh, the 32³ solution had **0.522% relative L1 magnetic-field error** against the stationary cell averages. Translating the reference at the other experiment’s fluid velocity increased that error to **19.6%**. The half-timestep run gave 0.522% and 19.6% for the same two comparisons. The test distinguishes a field at rest from a transported field on identical moving planes. [Case measurements and workflow identities](results/m2c_stationary/9a77e38fee/results.json).
+
+| Cells | Steps, primary / half timestep | Final relative L1, primary | Final relative L1, half timestep | RMS field change on halving the timestep | Native seconds, primary / half timestep |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 512 | 16 / 32 | 35.4919% | 35.4918% | 9.94e-09 | 2.79 / 5.06 |
+| 4,096 | 32 / 64 | 4.43529% | 4.43529% | 1.95e-08 | 43.1 / 88.5 |
+| 32,768 | 64 / 128 | 0.52227% | 0.522274% | 1.55e-08 | 776 / 1.57e+03 |
+
+The fitted final spatial order was **3.04**. The adjacent orders were 3.00 and 3.09. Both the registered order and finest-error gates passed. For the translating, single-vertical-period helix on the same grids the fitted order was 2.57 and its finest error was 0.216%. The two calculations use different exact solutions. [Three-grid comparison](results/m2c_stationary/9a77e38fee/summary.json) · [Translating field](M2C_SPATIAL_REFINEMENT.md#spatial-convergence).
+
+![Evolved vertical magnetic field, stationary analytic cell averages and signed difference on three outer layers of the moving 32³ mesh](results/m2c_stationary/9a77e38fee/field.png)
+
+The magnetic-field panels use the same physical scale. The difference panel has its own scale. The zero initial fluid velocity and the half-box vertical repetition of the potential were checked from the individual cell records on all six runs.
+
+![Measured spatial field errors of the translating and stationary helices and their separate timestep sensitivity](results/m2c_stationary/9a77e38fee/comparison.png)
+
+All six runs maintained positive gas density and pressure. The largest relative geometric-conservation residual was 5.23e-17, and the largest recorded gas-budget discrepancy was 1.41e-22. At 32³ and 64 steps, the final divergence RMS in code units was 0.009344 for the cell least-squares operator, 0.01492 for arithmetic face averaging and 0.01314 for limited face reconstruction. [Raw 8³ records](results/m2c_stationary/9a77e38fee/level-8.tar.gz) · [16³ records](results/m2c_stationary/9a77e38fee/level-16.tar.gz) · [32³ records](results/m2c_stationary/9a77e38fee/level-32.tar.gz).
+
+Rust 1.85.1 built source `9a77e38` after formatting and strict Clippy. All 15 selected native controls passed. Two repeat translating runs at 27 and 64 cells reproduced the original all-pairs output within 6.3 × 10⁻¹⁷ in the compared floating-point columns. Each stationary run used two CPU threads and 8 GiB. A separate REANA reduction at each case independently reconstructed its analytic cell averages. The joint job paired all 32,768 persistent cells across the two finest outputs. [Build](results/m2c_stationary/9a77e38fee/build.tar.gz) · [Controls and original overlap records](results/m2c_stationary/9a77e38fee/overlap-and-controls.tar.gz) · [Joint reduction](results/m2c_stationary/9a77e38fee/reduction.json).
+
+Replay the original six observations with
+
+```sh
+data=docs/galaxy/results/m2c_stationary/9a77e38fee
+python3 scripts/review_m2c_spatial_ladder.py --published "$data" /tmp/m2c-stationary.json
+python3 scripts/plot_m2c_spatial_field.py "$data/level-32.tar.gz" /tmp/m2c-stationary.png --field stationary
+python3 scripts/plot_m2c_helix_comparison.py docs/galaxy/results/m2c_spatial/04013e0b2e "$data" /tmp/m2c-helices.png
+```

@@ -1,0 +1,37 @@
+{
+  "build": "fa770bb9-1425-416e-a52f-1fd15596119a",
+  "cases": {
+    "n16-s32": {
+      "metrics.json": "f5a0a93e7c98c0ef255343a01b54550d492ed657edfee2ab275934e1dce80d7a",
+      "native.json": "3738edc441c56811aaec2d3fddcf81de0dbef8e8da73893c14775a08c646a41d",
+      "stdout.gz": "5006d8a338104b8a4553f8c95899c4310f1deaae21a0290d6eaac7ff973194d7"
+    },
+    "n16-s64": {
+      "metrics.json": "d1fc31c1874ee5502978fa23758533fad5e92e776b802fb1193070df81259aa1",
+      "native.json": "5d8b5e726ca37047f02676984359c94f58a32a4c7b3e1dd6aff2c18876ad1144",
+      "stdout.gz": "f079461720cd7f0d4d48568b37088e14992be55f3f6e543e1c21dbebdfff4d97"
+    },
+    "n32-s128": {
+      "metrics.json": "bdf2f2296c9a9fcb095f3da71605e6490cd8577d8aeae79c38d5fb80101d7165",
+      "native.json": "473b7fd6e63bea87e46f870b73d8c246d67ac0f48c2748922236c82d62d2169c",
+      "stdout.gz": "d12a645b39ff8e46ff6c1f2fdb036ae9e35693d409c7b82331a0e39309fa66ee"
+    },
+    "n32-s64": {
+      "metrics.json": "e2ce2b9ea5b763e96997eabb259131bfb63469ce9a896c84148b571ba6e65085",
+      "native.json": "f3c8369f799e39bda6d9975861a7cc06826ea8cf77b9d0dbf377a48921d987ed",
+      "stdout.gz": "daf3dea7b18ccf436ca631c893746dcdf5c8b1589c1d5cb6bf33a1ab383893b4"
+    },
+    "n8-s16": {
+      "metrics.json": "e2137a3731598c2eee06c887541f3f9c9ec997fbd61bbbd563dd7e08cadccebd",
+      "native.json": "f0b8c60787f04129d55612a0cd3bd9dff203bad183a4a7a5e61710be07aeedd7",
+      "stdout.gz": "2742862a1515faa0b008b9ff8939d362f4333d7839c0d714a9827b4b6eb82e4e"
+    },
+    "n8-s32": {
+      "metrics.json": "687da818b4125087a896c97f9ae33019bd282f80d5afe62e1af86ee97d43993b",
+      "native.json": "8aa9be079a8baf06558ea6b10029dcdfefab77dbbbd67b2fff66aedf8e99d820",
+      "stdout.gz": "5d031bb67ce1d527a1f33c079ef3bfe348964c35fedbf5c78091199696fd4f27"
+    }
+  },
+  "field": "stationary",
+  "source": "9a77e38feeac518aacebd4da3a11a0448c4dc887"
+}
