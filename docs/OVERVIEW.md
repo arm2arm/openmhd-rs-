@@ -69,7 +69,7 @@ The gas and magnetic potential evolved together to time 1/32. The relative L1 er
 
 ![Spatial error and timestep sensitivity for the two analytic magnetic fields on identical moving meshes](galaxy/results/m2c_stationary/9a77e38fee/comparison.png)
 
-With the fluid initially at rest, the double-harmonic field reached 0.522% error at 32³ against the stationary solution. Shifting the reference by the other run’s fluid velocity gave 19.6% error. The half-timestep run recovered the same phase distinction. [Stationary field, 3D plot and raw measurements](galaxy/M2C_STATIONARY_HELIX.md#measured-laboratory-frame-field).
+With the fluid initially at rest, the double-harmonic field reached 0.522% error at 32³ against the stationary solution. Shifting the reference by the other run’s fluid velocity gave 19.6% error. The half-timestep run recovered the same phase distinction. [Stationary field, 3D plot and raw measurements](galaxy/M2C_STATIONARY_HELIX.md#measured-laboratory-frame-field) · [Illustrated comparison, page 29](OVERVIEW.pdf#page=29).
 
 ### A collisionless merger with 100 particles per galaxy
 
