@@ -209,6 +209,8 @@ impl Product {
 }
 
 impl HalfSpaceOracle3 {
+    pub const MAX_PRODUCT_GENERATORS: usize = 32 * 32 * 32;
+
     /// Return supported periodic geometry when the sites fill a Cartesian product.
     /// For other clouds the caller can use the independent all-pairs oracle.
     pub fn try_supported_product(
@@ -218,7 +220,7 @@ impl HalfSpaceOracle3 {
         if domain.boundary != Boundary3::Periodic {
             return Err(GeometryError3::InvalidDomain);
         }
-        let sites = checked_inputs(domain, sites, 32 * 32 * 32)?;
+        let sites = checked_inputs(domain, sites, Self::MAX_PRODUCT_GENERATORS)?;
         let Some(grid) = Product::identify(domain, &sites)? else {
             return Ok(None);
         };

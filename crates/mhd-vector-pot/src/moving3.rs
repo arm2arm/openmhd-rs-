@@ -1,6 +1,7 @@
 //! Coupled ideal MHD on smooth prescribed periodic 3D Voronoi trajectories.
 //! The finite-step reference supports a rigid translation or a non-crossing
 //! product of moving planes. General deforming topology needs an event controller.
+mod checkpoint;
 mod projection;
 mod stage;
 use crate::operators3::{MovingSharedFaceCurl3, SharedFaceCurl3};
@@ -208,6 +209,15 @@ pub struct PeriodicMhd3 {
     origin: AuxiliaryOrigin3,
     gauge_offset: Vec3,
 }
+
+#[derive(Clone, Copy)]
+struct Continuation {
+    time: f64,
+    origin: AuxiliaryOrigin3,
+    gauge_offset: Vec3,
+    initial_totals: Conservative,
+}
+
 impl PeriodicMhd3 {
     pub fn new(
         domain: Domain3,
@@ -215,6 +225,17 @@ impl PeriodicMhd3 {
         velocity: BTreeMap<CellId, Vec3>,
         model: Model3,
         initial: impl Fn(&CellGeometry3) -> Result<CellState3>,
+    ) -> Result<Self> {
+        Self::assemble(domain, sites, velocity, model, initial, None)
+    }
+
+    fn assemble(
+        domain: Domain3,
+        sites: &[Generator3],
+        velocity: BTreeMap<CellId, Vec3>,
+        model: Model3,
+        initial: impl Fn(&CellGeometry3) -> Result<CellState3>,
+        saved: Option<Continuation>,
     ) -> Result<Self> {
         if !model.field_scale.is_finite()
             || model.field_scale <= 0.
@@ -235,13 +256,36 @@ impl PeriodicMhd3 {
             .iter()
             .map(initial)
             .collect::<Result<Vec<_>>>()?;
-        let origin = AuxiliaryOrigin3 {
-            position: domain.anchor,
-            winding: Image3::ZERO,
-        };
+        let current = totals(&state);
+        let Continuation {
+            time,
+            origin,
+            gauge_offset,
+            initial_totals,
+        } = saved.unwrap_or(Continuation {
+            time: 0.,
+            origin: AuxiliaryOrigin3 {
+                position: domain.anchor,
+                winding: Image3::ZERO,
+            },
+            gauge_offset: [0.; 3],
+            initial_totals: current,
+        });
+        if !time.is_finite()
+            || time < 0.
+            || !gauge_offset
+                .iter()
+                .chain(&initial_totals)
+                .all(|v| v.is_finite())
+            || (0..3).any(|k| {
+                !(domain.anchor[k]..domain.anchor[k] + domain.width[k])
+                    .contains(&origin.position[k])
+            })
+        {
+            return Err("invalid accepted time, gauge, initial totals or auxiliary origin".into());
+        }
         let closure = epoch.close(&model, &state, origin.position)?;
         let staged = epoch.rates(&state, &closure, &model, &velocity)?;
-        let initial_totals = totals(&state);
         let momentum_scale =
             initial_totals[0] * (2. * initial_totals[4] / initial_totals[0]).sqrt();
         let budget_scales = [
@@ -254,6 +298,14 @@ impl PeriodicMhd3 {
         if !budget_scales.iter().all(|x| x.is_finite() && *x > 0.) {
             return Err("invalid initial conservation scales".into());
         }
+        if current
+            .iter()
+            .zip(initial_totals)
+            .zip(budget_scales)
+            .any(|((&q, b), s)| !q.is_finite() || (q - b).abs() > 1e-10 * s)
+        {
+            return Err("accepted total disagrees with the initial conservation budget".into());
+        }
         Ok(Self {
             model,
             epoch,
@@ -263,9 +315,9 @@ impl PeriodicMhd3 {
             staged,
             initial_totals,
             budget_scales,
-            time: 0.,
+            time,
             origin,
-            gauge_offset: [0.; 3],
+            gauge_offset,
         })
     }
     pub fn geometry(&self) -> &ValidatedGeometry3 {

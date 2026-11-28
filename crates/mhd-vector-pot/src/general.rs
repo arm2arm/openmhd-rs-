@@ -22,7 +22,7 @@ pub use rate_audit::FrozenRate;
 mod shock_sensor;
 pub use shock_sensor::ShockFaceAudit;
 #[path = "checkpoint.rs"]
-mod checkpoint;
+pub(crate) mod checkpoint;
 pub(crate) mod parallel;
 use self::parallel::StageLayout;
 use moving_mesh::parallel::layout::Exchange;

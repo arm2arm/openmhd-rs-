@@ -8,6 +8,7 @@ use moving_mesh::three_d::{
     *,
 };
 use std::f64::consts::{PI, TAU};
+use std::path::Path;
 
 const END: f64 = 1. / 32.;
 const AMPLITUDE: f64 = 0.05;
@@ -32,6 +33,18 @@ struct Case {
     boost: Vec3,
 }
 impl Case {
+    fn checkpoint_context(self, steps: usize, completed: usize) -> Vec<u8> {
+        let mut w = mhd_io::Encoder::new();
+        w.string("m2c-smooth-step-v1");
+        w.u64(self.field as u64);
+        w.u64(self.motion as u64);
+        w.floats(&self.boost);
+        w.usize(self.n);
+        w.float(END);
+        w.usize(steps);
+        w.usize(completed);
+        w.finish()
+    }
     fn gas_velocity(self) -> Vec3 {
         sum([1., 0.5, -0.25], self.boost)
     }
@@ -192,10 +205,7 @@ fn snapshot(label: &str, sim: &PeriodicMhd3, case: Case) -> Result<()> {
     }
     Ok(())
 }
-fn run(case: Case, steps: usize) -> Result<()> {
-    if !(1..=8192).contains(&steps) || !matches!(case.n, 3..=8 | 16 | 32) {
-        return Err("expected 1..8192 steps and 3..8, 16 or 32 planes".into());
-    }
+fn initialize(case: Case) -> Result<PeriodicMhd3> {
     let mut sites = Vec::new();
     let mut motion = std::collections::BTreeMap::new();
     for j in 0..case.n.pow(3) {
@@ -215,7 +225,7 @@ fn run(case: Case, steps: usize) -> Result<()> {
         reference_velocity: case.gas_velocity(),
         field_scale: case.guide() + AMPLITUDE,
     };
-    let mut sim = PeriodicMhd3::new(
+    PeriodicMhd3::new(
         Domain3 {
             anchor: [0.; 3],
             width: [1.; 3],
@@ -229,10 +239,44 @@ fn run(case: Case, steps: usize) -> Result<()> {
                 .analytic(c.generator.id.entity().counter() as usize, 0.)
                 .0)
         },
-    )?;
-    snapshot("INITIAL", &sim, case)?;
+    )
+}
+
+#[derive(Clone, Copy)]
+enum Segment<'a> {
+    Full,
+    Write(usize, &'a Path),
+    Resume(usize, &'a Path),
+}
+
+fn run(case: Case, steps: usize, segment: Segment<'_>) -> Result<()> {
+    if !(1..=8192).contains(&steps) || !matches!(case.n, 3..=8 | 16 | 32) {
+        return Err("expected 1..8192 steps and 3..8, 16 or 32 planes".into());
+    }
+    if let Segment::Write(j, _) | Segment::Resume(j, _) = segment {
+        if !(1..steps).contains(&j) {
+            return Err("checkpoint step must be inside the run".into());
+        }
+    }
     let dt = END / steps as f64;
-    for j in 0..steps {
+    let (mut sim, start) = if let Segment::Resume(j, path) = segment {
+        let (state, context) = PeriodicMhd3::read_checkpoint(path)?;
+        let expected_time = (0..j).fold(0., |t, _| t + dt);
+        if context != case.checkpoint_context(steps, j) || state.time() != expected_time {
+            return Err("checkpoint does not match the requested benchmark and step".into());
+        }
+        (state, j)
+    } else {
+        let state = initialize(case)?;
+        snapshot("INITIAL", &state, case)?;
+        (state, 0)
+    };
+    let end = if let Segment::Write(j, _) = segment {
+        j
+    } else {
+        steps
+    };
+    for j in start..end {
         let limit = sim.timestep_limit();
         let step = sim.step(dt)?;
         for (stage, report) in [step.predictor, step.corrector].into_iter().enumerate() {
@@ -278,6 +322,10 @@ fn run(case: Case, steps: usize) -> Result<()> {
             }
         }
     }
+    if let Segment::Write(j, path) = segment {
+        sim.write_checkpoint(path, &case.checkpoint_context(steps, j))?;
+        return Ok(());
+    }
     snapshot("FINAL", &sim, case)?;
     row(
         "GAUGE",
@@ -290,9 +338,21 @@ fn run(case: Case, steps: usize) -> Result<()> {
 }
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    if !(5..=6).contains(&args.len()) {
-        return Err("usage: m2c-smooth-step uniform|advection|alfven|low-beta fixed|comoving|deforming STEPS BOOST(0,1,2) N [THREADS]".into());
-    }
+    let (args,segment)=match args.len() {
+        5|6 => (args.as_slice(), Segment::Full),
+        8|9 => {
+            let (case,tail)=args.split_at(args.len()-3);
+            let j=tail[1].parse()?;
+            let path=Path::new(&tail[2]);
+            let mode=match tail[0].as_str() {
+                "--save-after"=>Segment::Write(j,path),
+                "--resume-after"=>Segment::Resume(j,path),
+                _=>return Err("unknown checkpoint operation".into()),
+            };
+            (case,mode)
+        }
+        _=>return Err("usage: m2c-smooth-step FIELD MOTION STEPS BOOST N [THREADS] [--save-after|--resume-after STEP FILE]".into()),
+    };
     let field = match args[0].as_str() {
         "uniform" => Field::Uniform,
         "advection" => Field::ForceFree,
@@ -324,6 +384,7 @@ fn main() -> Result<()> {
                 boost,
             },
             steps,
+            segment,
         )
     })??;
     Ok(())

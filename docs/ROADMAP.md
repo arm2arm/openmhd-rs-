@@ -101,6 +101,7 @@ with its results. [Scoped acceptance](../tests/reference/m2b_static_operators/ac
 - [x] M2b. Qualify the static curl and independent face-divergence measurements under the preregistered revision 2.
 - [x] Validate the static 3D auxiliary interpolation, deposition and curl-adjoint controls.
 - [x] Recover the static field with zero and nonzero periodic imposed mean.
+- [x] Resume smooth periodic 3D MHD from an accepted step. Four fresh-process restarts reproduced every cell and stage byte for byte across one- and two-thread layouts. [Checkpoint format and measurements](galaxy/M2C_SMOOTH_RESTART.md#measured-results).
 - [ ] Validate the evolving advective gauge and preservation of the mean field on moving cells.
 - [x] Validate shared swept volumes against rebuilt cell volumes, including a face birth, and certify the independent 108-case transient-face geometry reference. [Swept-volume measurements and vertex controls](galaxy/M2_BACKEND_COMPARISON.md#geometric-conservation-through-a-flip).
 - [ ] Validate coupled moving-face MHD fluxes and magnetic evolution through topology changes.
