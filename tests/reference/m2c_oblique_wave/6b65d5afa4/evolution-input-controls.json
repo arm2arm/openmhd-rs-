@@ -1,0 +1,79 @@
+{
+  "archive": {
+    "bytes": 80296,
+    "members": 105,
+    "name": "evolution-input-controls.tar.gz",
+    "sha256": "718b32d1c38a54bd958733de31a30341ca3f1303abba4fa69c62430508fee987"
+  },
+  "controls": {
+    "test_all_sizes_use_published_distinct_parents_and_paired_caps": {
+      "name": "openmhd-c02-motion-6b65d5af-t00.1",
+      "passed": true,
+      "result": "995ae4af73fc41a1ffe115557821169de02fcbd192619910f1fe8044f0060c7d",
+      "role": "test",
+      "workflow": "d06685bf-b0d3-4651-ab99-fee98f0bee93"
+    },
+    "test_cli_publishes_four_bound_selections_and_preserves_existing_output": {
+      "name": "openmhd-c02-motion-6b65d5af-t01.1",
+      "passed": true,
+      "result": "1d347ba7b5f29bf8a6f6784f974a778efc39998e102526e33df21bb18361e948",
+      "role": "test",
+      "workflow": "4eb6af36-f8bf-45de-84ac-2a579beb9cbf"
+    },
+    "test_deformation_uses_initial_cross_axis_sines_on_both_meshes": {
+      "name": "openmhd-c02-motion-6b65d5af-t02.1",
+      "passed": true,
+      "result": "1592dd0056e11681fc3c7d10d2faea0d12003110161d21a51755bfa330872bff",
+      "role": "test",
+      "workflow": "454c102f-05ca-4485-88af-1b858fff6f59"
+    },
+    "test_evolution_rejects_initial_mode_wrong_wave_cap_and_resources": {
+      "name": "openmhd-c02-motion-6b65d5af-t03.1",
+      "passed": true,
+      "result": "0aea98e225c9c658536ddb5af6beccbe01989e0c5c32807cbcde1a5f7b67ef90",
+      "role": "test",
+      "workflow": "9f29a6d5-bbec-4266-8130-b84952ef49cd"
+    },
+    "test_fixed_meshes_preserve_published_bytes_and_workflows": {
+      "name": "openmhd-c02-motion-6b65d5af-t04.1",
+      "passed": true,
+      "result": "c3729912ffa39a851467586fde5d7fa39f833d447e3842f46c83e59c4b301555",
+      "role": "test",
+      "workflow": "c7033913-5a16-47ef-a1a8-6ebb8ddd55ce"
+    },
+    "test_modified_coordinates_or_velocities_fail_even_with_new_digests": {
+      "name": "openmhd-c02-motion-6b65d5af-t05.1",
+      "passed": true,
+      "result": "4110082e7ca92a885d062c3fffe3420ee6b180e7b69710db9f7098d94a093690",
+      "role": "test",
+      "workflow": "5752a3f8-fbc0-47ca-8c48-ea6ded1de94e"
+    },
+    "test_rigid_velocity_preserves_ids_coordinates_and_windings": {
+      "name": "openmhd-c02-motion-6b65d5af-t06.1",
+      "passed": true,
+      "result": "4501cf38ea71c70de3ae88f0888e592827c7ec69a3ba0edd9e05f37876b21c2b",
+      "role": "test",
+      "workflow": "ad4f527d-ef7d-4bd7-91b3-8db95d20226a"
+    },
+    "test_source_changes_and_mismatched_metadata_are_rejected": {
+      "name": "openmhd-c02-motion-6b65d5af-t07.1",
+      "passed": true,
+      "result": "5a546457afb6f601636e922a01aa052e65f25cafcca6e0809771616ec0d13250",
+      "role": "test",
+      "workflow": "35bdaf5a-6fd6-4729-9560-7268c61d87d4"
+    }
+  },
+  "preflight": {
+    "name": "openmhd-c02-motion-6b65d5af-import.1",
+    "passed": true,
+    "result": "102930274503caca8814579477a4a496ebfd259fe2a89931a128193a77d21f14",
+    "role": "import",
+    "workflow": "308afae9-4d80-4116-9bac-783de2155844"
+  },
+  "source": "6b65d5afa4c1fb5477e9d5fccb84a775c885c1b8",
+  "sources": {
+    "evolution_input_job.py": "057b17528696e0f1cf40cf6caca7e22a3315b427bfcb1db144c29883ebbf3e75",
+    "evolution_inputs.py": "5494cc908a8787a6a288c537d2ea07a766fe7628d8cd443500b13a99bcfadb37",
+    "test_evolution_inputs.py": "d60a56da21bdfbf15a1a6c59a907161764fa6f1166a40cc7fbf45ab2b545773a"
+  }
+}

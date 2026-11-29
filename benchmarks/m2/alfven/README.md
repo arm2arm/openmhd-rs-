@@ -168,6 +168,8 @@ Only the generator velocity changes. The travelling and standing waves keep thei
 
 At each resolution $N$, both waves have two runs with maximum timesteps $T/(16N)$ and $T/(32N)$, where $T=1/\sqrt{14}$. The solver also applies its CFL limit and clips the last step to reach the same endpoint. These choices give 24 mesh catalogs and 96 physical selections. The convergence analysis compares the two caps separately. Each eventual evolution through $32^3$ requests four threads, 16 GiB and four hours. The $64^3$ runs request eight threads, 32 GiB and twelve hours after calibration. The numerical release requires F01, F02 and C01. On deforming meshes, each accepted step must have a supported geometry path through its entire interval. [C02 gates](../../../docs/galaxy/MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies) · [Native integration and output](../../../crates/mhd-vector-pot/examples/m2c-alfven.rs)
 
+All eight input-preparation controls passed in separate REANA workflows. They cover the parent catalog and coordinate words, the rigid and prescribed shear velocities, and the selection of wave, resource limits and timestep caps. [Control results](../../../tests/reference/m2c_oblique_wave/6b65d5afa4/evolution-input-controls.json) · [Inputs and outputs](../../../tests/reference/m2c_oblique_wave/6b65d5afa4/evolution-input-controls.tar.gz)
+
 For example, the following command prepares the rigid $8^3$ catalog from the published regular mesh. It writes the catalog, its origin, the published index and the four matching selections into a fresh directory. Native execution also requires a qualified binary, build receipt and the released case descriptor.
 
 ```sh
