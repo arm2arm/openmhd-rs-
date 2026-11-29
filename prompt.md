@@ -1237,3 +1237,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **14:03:32 · Orca**
 
 > put in docs and merge
+
+**14:35:42 · Orca**
+
+> add slides with images and implementations. code-internals.pptx

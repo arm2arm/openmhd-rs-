@@ -166,6 +166,8 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 
 The [cosmological galaxy-formation slides (PowerPoint)](slides/cosmological-galaxy-formation.pptx) define the comoving variables and give the equations for gravity, moving-mesh magnetohydrodynamics and two-phase star formation.
 
+The companion [code internals slides (PowerPoint)](slides/code-internals.pptx) trace the Rust solvers for gas, magnetic fields and collisionless particles. Benchmark figures illustrate the code paths for mesh motion, field reconstruction, timestepping and MPI exchange.
+
 The existing collisionless merger starts from two assembled galaxies in isolated, non-expanding coordinates. The cosmological target starts from small density fluctuations and follows the growth of haloes and galaxies. All three stages below are planned. [Isolated merger setup](galaxy/NBODY_MERGER_100.md#initial-conditions-and-evolution)
 
 ### C1 — Periodic dark-matter cosmology
