@@ -1,9 +1,15 @@
 """Analytic controls for comparing committed face exchange to a spacetime reference."""
 
+import gzip
+import hashlib
+import json
 import struct
+import tarfile
+import tempfile
 import unittest
 from copy import deepcopy
 from fractions import Fraction as F
+from pathlib import Path
 
 from compare_event_bins import (
     CHANNELS,
@@ -12,11 +18,13 @@ from compare_event_bins import (
     ZERO,
     Dose,
     clipped_moments,
+    compare,
     decode_band,
     event_boundaries,
     native_steps,
     outward,
     project,
+    reference_rows,
     summarize_channel,
     ladder,
     trend,
@@ -38,6 +46,45 @@ def coefficient(radius):
 
 
 class EventBinTests(unittest.TestCase):
+    def test_original_uniform_clock_compares_against_the_verified_space_time_ledger(self):
+        archive = Path(__file__).with_name("bins_regression_case.tar.gz")
+        self.assertEqual(
+            hashlib.sha256(archive.read_bytes()).hexdigest(),
+            "03e5888639193d9f8975fbaab15e9afb1c2107ca7518971c4155a10a460957ee",
+        )
+        names = {
+            "literal.json", "certificate.json", "area.json", "mass.json", "origins.json",
+            "native.gz", "native-review.json", "initial.gz", "initial-review.json",
+            "spacetime.json.gz",
+        }
+        with tempfile.TemporaryDirectory() as directory, tarfile.open(archive) as saved:
+            root = Path(directory)
+            self.assertEqual(sorted(saved.getnames()), sorted(names))
+            for name in names:
+                (root / name).write_bytes(saved.extractfile(name).read())
+            report = compare(root)
+            self.assertEqual(report["branch"], "uniform")
+            self.assertEqual(report["level"], 10)
+            self.assertEqual(report["positive_stages"], 0)
+            self.assertEqual(len(report["bins"]), 130)
+            self.assertFalse(report["channels"]["area"]["positive_transient"]["Jarea"]["passed"])
+            self.assertFalse(report["passed"])
+
+            document = json.loads(gzip.decompress((root / "spacetime.json.gz").read_bytes()))
+            certificate = json.loads((root / "certificate.json").read_bytes())
+            roles = ("literal", "certificate", "area", "mass")
+            hashes = {
+                role: hashlib.sha256((root / (role + ".json")).read_bytes()).hexdigest()
+                for role in roles
+            }
+            duration = F(document["reference"]["physical_dt"])
+            for invalid in (
+                {name + ".json": value for name, value in hashes.items()},
+                dict(hashes, mass=hashes["area"]),
+            ):
+                with self.assertRaisesRegex(ValueError, "verified space/time reference identity"):
+                    reference_rows(document, certificate, invalid, duration)
+
     def test_root_enclosures_reverse_order_on_negative_z(self):
         r, delta = F(1, 4), F(1, 2**60)
         edges = event_boundaries(F(2), coefficient(r), [r - delta, r + delta], 4)

@@ -446,7 +446,7 @@ def compare(folder):
     )
     reference = json.loads(gzip.decompress(tracked["spacetime.json.gz"]))
     unit, boundaries, reference_bins, common, roots = reference_rows(
-        reference, cert, {k + ".json": v for k, v in parent_hashes.items()}, duration
+        reference, cert, parent_hashes, duration
     )
     doses = project(native_steps(raw, duration), boundaries, CHANNELS, unit)
     channels = {}
