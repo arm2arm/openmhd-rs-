@@ -1,11 +1,13 @@
 //! Reproducible static shared-face maps and cell-average Fourier fields.
+#[path = "support/field_metrics.rs"]
+mod field_metrics;
 use mhd_io::{Decoder, Encoder};
 use mhd_vector_pot::operators3::{SharedFaceCurl3, independent_divergence};
 use moving_mesh::{
     parallel,
     three_d::{
         fit::{FitOrder3, SampleKey3},
-        operator_mesh::{MeshFit3, OperatorCell3, OperatorFace3, OperatorMesh3},
+        operator_mesh::MeshFit3,
         *,
     },
 };
@@ -92,39 +94,12 @@ fn write_map(r: &mut Decoder<'_>, n: usize, out: &mut Encoder) -> Result<()> {
 }
 
 fn write_fields(r: &mut Decoder<'_>, n: usize, out: &mut Encoder) -> Result<()> {
-    let nf = r.usize()?;
-    if nf > 64 * n || nf == 0 {
-        return Err("face count".into());
-    }
-    let mean: Vec3 = r.floats()?;
-    if !mean.iter().all(|x| x.is_finite()) {
-        return Err("harmonic field".into());
-    }
-    let mut cells = Vec::with_capacity(n);
-    let mut a = Vec::with_capacity(n);
-    for i in 0..n {
-        cells.push(OperatorCell3 {
-            id: key(i).owner,
-            winding: Image3::ZERO,
-            volume: r.float()?,
-            centroid: r.floats()?,
-        });
-        a.push(r.floats()?);
-    }
-    let mut faces = Vec::with_capacity(nf);
-    let mut cov = Vec::with_capacity(nf);
-    for _ in 0..nf {
-        faces.push(OperatorFace3 {
-            left: r.usize()?,
-            right: Some(r.usize()?),
-            right_image: Image3([r.i32()?.into(), r.i32()?.into(), r.i32()?.into()]),
-            area: r.float()?,
-            normal: r.floats()?,
-            centroid: r.floats()?,
-        });
-        cov.push([r.floats()?, r.floats()?, r.floats()?]);
-    }
-    let mesh = OperatorMesh3::from_metrics(unit(), cells, faces)?;
+    let field_metrics::MetricField3 {
+        mesh,
+        covariance: cov,
+        values: a,
+        mean,
+    } = field_metrics::read(r, n, unit())?;
     let linear: Vec<MeshFit3> = parallel::map(n, |i| mesh.fit(i, FitOrder3::Linear))
         .into_iter()
         .collect::<std::result::Result<_, _>>()?;

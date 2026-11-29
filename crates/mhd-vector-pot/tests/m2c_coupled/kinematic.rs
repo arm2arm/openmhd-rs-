@@ -1,0 +1,221 @@
+use super::{domain, sites};
+use mhd_core::cross;
+use mhd_vector_pot::{moving3::kinematic::*, operators3::SharedFaceCurl3};
+use moving_mesh::three_d::{operator_mesh::CellId, *};
+use std::collections::BTreeMap;
+
+fn model() -> PrescribedFlow3 {
+    PrescribedFlow3 {
+        velocity: [1., 0.5, -0.25],
+        reference_velocity: [1., 0.5, -0.25],
+        mean_field: [0.25, -0.125, 0.5],
+    }
+}
+
+fn stage(g: &ValidatedGeometry3, velocity: Vec3, m: PrescribedFlow3) -> KinematicStage3 {
+    let rates: Vec<_> = g
+        .cells()
+        .iter()
+        .map(|c| (c.generator.id, velocity))
+        .collect();
+    KinematicStage3::from_curl(SharedFaceCurl3::from_validated(g).unwrap(), &rates, m).unwrap()
+}
+
+fn initial(s: &KinematicStage3) -> Vec<Vec3> {
+    s.mesh()
+        .cells()
+        .iter()
+        .map(|cell| {
+            let [x, y, z] = cell.centroid.map(|p| (std::f64::consts::TAU * p).sin());
+            [y * z, z * x, x * y]
+        })
+        .collect()
+}
+
+fn different(a: &[Vec3], b: &[Vec3]) -> f64 {
+    a.iter()
+        .flatten()
+        .zip(b.iter().flatten())
+        .map(|(a, b)| (a - b).abs())
+        .fold(0., f64::max)
+}
+
+#[test]
+fn rigid_nonuniform_cells_preserve_all_potentials_and_magnetic_components_over_one_box() {
+    let m = model();
+    let g = HalfSpaceOracle3::try_supported_product(domain(), &sites())
+        .unwrap()
+        .unwrap();
+    let op = stage(g.geometry(), m.velocity, m);
+    let a = initial(&op);
+    assert!(op.timestep_limit().is_infinite());
+    let step = op.heun_step(&op, &a, 1.).unwrap();
+    assert_eq!(step.predictor, a);
+    assert_eq!(step.potential, a);
+    assert_eq!(step.gauge_increment, cross(m.velocity, m.mean_field));
+    assert_eq!(
+        op.magnetic(&step.potential).unwrap(),
+        op.magnetic(&a).unwrap()
+    );
+}
+
+#[test]
+fn frame_offset_and_harmonic_source_give_the_complete_uniform_electric_source() {
+    let mut m = model();
+    m.reference_velocity = [0.25, -0.125, 0.5];
+    let g = HalfSpaceOracle3::try_supported_product(domain(), &sites())
+        .unwrap()
+        .unwrap();
+    let op = stage(g.geometry(), [0.; 3], m);
+    let a = vec![[0.5, -0.25, 0.125]; op.mesh().cells().len()];
+    let dt = 1. / 512.;
+    let result = op.heun_step(&op, &a, dt).unwrap();
+    for (&pred, &end) in result.predictor.iter().zip(&result.potential) {
+        let expected = cross(m.velocity, m.mean_field);
+        assert_eq!(pred, end);
+        for i in 0..3 {
+            assert_eq!(
+                end[i] + result.gauge_increment[i],
+                a[0][i] + dt * expected[i]
+            );
+        }
+    }
+    assert!(op.magnetic(&result.potential).unwrap().iter().all(|b| {
+        b.iter()
+            .zip(m.mean_field)
+            .all(|(&x, y)| (x - y).abs() < 1e-13)
+    }));
+}
+
+#[test]
+fn an_independent_joint_velocity_boost_preserves_the_reduced_transport_update() {
+    let m = model();
+    let boost = [2., -1., 0.5];
+    let add = |x: Vec3, y: Vec3| std::array::from_fn(|i| x[i] + y[i]);
+    let w = [-0.125, 0.25, 0.125];
+    let g = HalfSpaceOracle3::try_supported_product(domain(), &sites())
+        .unwrap()
+        .unwrap();
+    let base = stage(g.geometry(), w, m);
+    let boosted = stage(
+        g.geometry(),
+        add(w, boost),
+        PrescribedFlow3 {
+            velocity: add(m.velocity, boost),
+            reference_velocity: add(m.reference_velocity, boost),
+            ..m
+        },
+    );
+    let a = initial(&base);
+    let dt = 1. / 512.;
+    let first = base.heun_step(&base, &a, dt).unwrap();
+    let second = boosted.heun_step(&boosted, &a, dt).unwrap();
+    assert_eq!(base.timestep_limit(), boosted.timestep_limit());
+    assert_eq!(first.predictor, second.predictor);
+    assert_eq!(first.potential, second.potential);
+    assert!(different(&first.potential, &a) > 1e-5);
+    for (i, delta) in cross(boost, m.mean_field).iter().enumerate() {
+        assert_eq!(
+            second.gauge_increment[i] - first.gauge_increment[i],
+            dt * delta
+        );
+    }
+}
+
+#[test]
+fn nonrigid_step_uses_actual_centroid_motion_and_reevaluates_the_endpoint() {
+    let m = model();
+    let s = sites();
+    let dt = 1. / 128.;
+    let velocity: BTreeMap<CellId, Vec3> = s
+        .iter()
+        .map(|p| (p.id, p.position.map(|v| 0.375 * (v - 0.5))))
+        .collect();
+    let displaced: Vec<_> = s
+        .iter()
+        .map(|p| Generator3 {
+            position: std::array::from_fn(|i| p.position[i] + dt * velocity[&p.id][i]),
+            ..*p
+        })
+        .collect();
+    let g = HalfSpaceOracle3::try_supported_product(domain(), &s)
+        .unwrap()
+        .unwrap();
+    let h = HalfSpaceOracle3::try_supported_product(domain(), &displaced)
+        .unwrap()
+        .unwrap();
+    let old = KinematicStage3::from_geometry(g.geometry(), &velocity, m).unwrap();
+    let new = KinematicStage3::from_geometry(h.geometry(), &velocity, m).unwrap();
+    let a = initial(&old);
+    let accepted = old.heun_step(&new, &a, dt).unwrap();
+    let stale = old.heun_step(&old, &a, dt).unwrap();
+    assert_eq!(accepted.predictor, stale.predictor);
+    assert!(different(&accepted.potential, &stale.potential) > 1e-8);
+    let raw: Vec<_> = velocity.iter().map(|(&id, &w)| (id, w)).collect();
+    let generator_rates = KinematicStage3::from_curl(
+        SharedFaceCurl3::from_validated(g.geometry()).unwrap(),
+        &raw,
+        m,
+    )
+    .unwrap();
+    let wrong = generator_rates.heun_step(&new, &a, dt).unwrap();
+    assert!(different(&accepted.predictor, &wrong.predictor) > 1e-6);
+    let field = new.magnetic(&accepted.potential).unwrap();
+    for (k, b0) in m.mean_field.iter().enumerate() {
+        let actual: f64 = new
+            .mesh()
+            .cells()
+            .iter()
+            .zip(&field)
+            .map(|(c, b)| c.volume * b[k])
+            .sum();
+        assert!((actual - b0).abs() < 1e-12);
+    }
+}
+
+#[test]
+fn incompatible_endpoint_and_invalid_input_are_rejected_before_an_update() {
+    let m = model();
+    let g = HalfSpaceOracle3::try_supported_product(domain(), &sites())
+        .unwrap()
+        .unwrap();
+    let slow = stage(g.geometry(), m.velocity, m);
+    let fast = stage(g.geometry(), [-4.; 3], m);
+    let a = initial(&slow);
+    let other = stage(
+        g.geometry(),
+        m.velocity,
+        PrescribedFlow3 {
+            mean_field: [0.; 3],
+            ..m
+        },
+    );
+    assert!(slow.heun_step(&other, &a, 1. / 512.).is_err());
+    assert!(
+        slow.heun_step(&fast, &a, fast.timestep_limit() * 1.01)
+            .is_err()
+    );
+    assert!(slow.heun_step(&slow, &a[..a.len() - 1], 1.).is_err());
+    let mut invalid = a.clone();
+    invalid[3][1] = f64::NAN;
+    assert!(slow.heun_step(&slow, &invalid, 1.).is_err());
+    for dt in [0., -1., f64::NAN, f64::INFINITY] {
+        assert!(slow.heun_step(&slow, &a, dt).is_err());
+    }
+    let mut permuted: Vec<_> = g
+        .geometry()
+        .cells()
+        .iter()
+        .map(|c| (c.generator.id, [0.; 3]))
+        .collect();
+    permuted.swap(0, 1);
+    assert!(
+        KinematicStage3::from_curl(
+            SharedFaceCurl3::from_validated(g.geometry()).unwrap(),
+            &permuted,
+            m
+        )
+        .is_err()
+    );
+    assert_eq!(slow.heun_step(&slow, &a, 1.).unwrap().potential, a);
+}

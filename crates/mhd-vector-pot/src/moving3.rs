@@ -2,6 +2,7 @@
 //! The finite-step reference supports a rigid translation or a non-crossing
 //! product of moving planes. General deforming topology needs an event controller.
 mod checkpoint;
+pub mod kinematic;
 pub mod ledger;
 mod projection;
 mod stage;

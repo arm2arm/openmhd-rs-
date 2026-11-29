@@ -59,6 +59,44 @@ impl CellFits {
             samples,
         })
     }
+    /// S6 evaluates one donor in the face chart. Both the prescribed-flow and
+    /// gas-coupled paths use the same face order, limiter and derivative.
+    pub(super) fn potential_transport(
+        &self,
+        mesh: &OperatorMesh3,
+        i: usize,
+        relative: Vec3,
+        a: &[Vec3],
+        a_lim: &[[Vec3; 3]],
+    ) -> Result<Vec3> {
+        let mut values = Vec::with_capacity(self.samples.len());
+        for &(j, forward) in &self.samples {
+            let (other, dx, dx_other) = side(mesh, i, j, forward);
+            let (donor, d) = if dot(relative, dx) < 0. {
+                (i, dx)
+            } else {
+                (other, dx_other)
+            };
+            values.push(std::array::from_fn::<_, 3, _>(|k| {
+                a[donor][k] + dot(a_lim[donor][k], d)
+            }));
+        }
+        let mut transport = [0.; 3];
+        for (k, rate) in transport.iter_mut().enumerate() {
+            let samples: Vec<_> = values.iter().map(|row| row[k] - a[i][k]).collect();
+            *rate = dot(relative, self.faces.apply(&samples)?.gradient);
+        }
+        Ok(transport)
+    }
+
+    pub(super) fn transport_time(&self, relative: Vec3) -> f64 {
+        let coeff = self.faces.coefficients();
+        let raw_weights: Vec<_> = (0..self.samples.len())
+            .map(|j| dot(relative, [coeff[1][j], coeff[2][j], coeff[3][j]]))
+            .collect();
+        let others = &raw_weights[1..];
+        1. / (others.iter().sum::<f64>().abs() + others.iter().map(|v| v.abs()).sum::<f64>())
+    }
 }
 
 fn pack(q: Primitive) -> [f64; 8] {
@@ -74,7 +112,7 @@ fn primitive([density, x, y, z, pressure, bx, by, bz]: [f64; 8]) -> Primitive {
         magnetic: [bx, by, bz],
     }
 }
-fn gradients<const N: usize>(fit: &MeshFit3, values: &[[f64; N]]) -> Result<[Vec3; N]> {
+pub(super) fn gradients<const N: usize>(fit: &MeshFit3, values: &[[f64; N]]) -> Result<[Vec3; N]> {
     let mut rows = [[0.; 3]; N];
     for (k, row) in rows.iter_mut().enumerate() {
         *row = fit
@@ -84,7 +122,7 @@ fn gradients<const N: usize>(fit: &MeshFit3, values: &[[f64; N]]) -> Result<[Vec
     }
     Ok(rows)
 }
-fn limited<const N: usize>(
+pub(super) fn limited<const N: usize>(
     mesh: &OperatorMesh3,
     i: usize,
     values: &[[f64; N]],
@@ -289,20 +327,11 @@ impl Epoch {
             let u = closed.auxiliary.sample(c.centroid)?;
             let relative = sub(kinematics.centroid_velocity, u.value);
             let fit = &self.fits[i];
-            let mut values = Vec::with_capacity(fit.samples.len());
+            let transport = fit.potential_transport(mesh, i, relative, &a, &a_lim)?;
             let mut emf = [0.; 3];
             let mut area = 0.;
-            for &(j, forward) in &fit.samples {
+            for &(j, _) in &fit.samples {
                 let f = &mesh.faces()[j];
-                let (other, dx, dx_other) = side(mesh, i, j, forward);
-                let (donor, d) = if dot(relative, dx) < 0. {
-                    (i, dx)
-                } else {
-                    (other, dx_other)
-                };
-                values.push(std::array::from_fn::<_, 3, _>(|k| {
-                    a[donor][k] + dot(a_lim[donor][k], d)
-                }));
                 let sol = &solutions[j];
                 emf = axpy(
                     emf,
@@ -314,10 +343,8 @@ impl Epoch {
             let mean_source = cross(sub(u.value, model.reference_velocity), model.mean_field);
             let mut rate = add(phi_grad[i], mean_source);
             for (k, v) in rate.iter_mut().enumerate() {
-                let face_values: Vec<_> = values.iter().map(|r| r[k] - a[i][k]).collect();
-                let transport = dot(relative, fit.faces.apply(&face_values)?.gradient);
                 let distortion: f64 = (0..3).map(|j| u.jacobian[j][k] * a[i][j]).sum();
-                *v += emf[k] / area - distortion + transport;
+                *v += emf[k] / area - distortion + transport[k];
             }
             let cs2 = model.eos.gamma() * q[i][4] / q[i][0];
             let radius = (3. * c.volume / (4. * std::f64::consts::PI)).cbrt();
@@ -331,14 +358,7 @@ impl Epoch {
                 .hyperbolic
                 .min(cleaning.diffusive)
                 .min(c.volume / wave_sum);
-            let coeff = fit.faces.coefficients();
-            let raw_weights: Vec<_> = (0..fit.samples.len())
-                .map(|j| dot(relative, [coeff[1][j], coeff[2][j], coeff[3][j]]))
-                .collect();
-            let others = &raw_weights[1..];
-            let transport =
-                others.iter().sum::<f64>().abs() + others.iter().map(|v| v.abs()).sum::<f64>();
-            bound = bound.min(1. / transport);
+            bound = bound.min(fit.transport_time(relative));
             for k in 0..3 {
                 bound = bound.min(1. / u.jacobian.iter().map(|row| row[k].abs()).sum::<f64>());
             }
