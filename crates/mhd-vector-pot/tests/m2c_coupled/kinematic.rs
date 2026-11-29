@@ -1,7 +1,7 @@
 use super::{domain, sites};
 use mhd_core::cross;
 use mhd_vector_pot::{moving3::kinematic::*, operators3::SharedFaceCurl3};
-use moving_mesh::three_d::{operator_mesh::CellId, *};
+use moving_mesh::three_d::{fit::SampleKey3, operator_mesh::CellId, *};
 use std::collections::BTreeMap;
 
 fn model() -> PrescribedFlow3 {
