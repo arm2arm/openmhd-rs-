@@ -142,7 +142,8 @@ pub(super) fn evolve(n: usize, steps: usize, output: &mut impl Write) -> Result<
     let reference = uniform(gas)?;
     let generators = sites(n, false);
     let speeds = shear_speeds(n, &generators);
-    let initial = HalfSpaceOracle3::build_motion_epoch(domain(Boundary3::Periodic), &generators)?;
+    let periodic = domain(Boundary3::Periodic);
+    let initial = HalfSpaceOracle3::build_indexed_periodic(periodic, &generators)?;
     let mut totals = Cells::new();
     let mut header = Encoder::new();
     header.string("openmhd-m02-periodic-shear-v1");
@@ -170,7 +171,8 @@ pub(super) fn evolve(n: usize, steps: usize, output: &mut impl Write) -> Result<
         let end_time = j as f64 / (10 * steps) as f64;
         let dt = end_time - time;
         let mesh = current.as_ref().unwrap_or(&initial);
-        let end = rebuild(&initial, &speeds, end_time)?;
+        let endpoints = generator_endpoints3(&initial, &speeds, end_time)?;
+        let end = HalfSpaceOracle3::build_indexed_periodic(periodic, &endpoints)?;
         let next_rates = prescribed_motion_rates3(&end, &speeds, [0.; 3])?;
         let euler = SharedSweeps3::euler(mesh, &rates, &end, dt)?;
         let heun = SharedSweeps3::heun(mesh, &rates, &end, &next_rates, dt)?;

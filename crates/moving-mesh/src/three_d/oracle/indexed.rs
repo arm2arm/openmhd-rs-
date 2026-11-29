@@ -225,6 +225,29 @@ impl HalfSpaceOracle3 {
         domain: Domain3,
         sites: &[Generator3],
     ) -> Result<SupportedGeometry3> {
+        let mut support = Vec::new();
+        let geometry = Self::clip_indexed_periodic(domain, sites, Some(&mut support))?;
+        Ok(SupportedGeometry3 {
+            geometry,
+            support,
+            cartesian_product: false,
+        })
+    }
+
+    /// Rebuild the periodic cell and shared-face geometry using exact bin exclusion.
+    /// Volume and face-motion calculations need no vertex-plane support catalog.
+    pub fn build_indexed_periodic(
+        domain: Domain3,
+        sites: &[Generator3],
+    ) -> Result<ValidatedGeometry3> {
+        Self::clip_indexed_periodic(domain, sites, None)
+    }
+
+    fn clip_indexed_periodic(
+        domain: Domain3,
+        sites: &[Generator3],
+        support: Option<&mut Vec<FaceSupport3>>,
+    ) -> Result<ValidatedGeometry3> {
         if domain.boundary != Boundary3::Periodic {
             return Err(GeometryError3::InvalidDomain);
         }
@@ -239,7 +262,7 @@ impl HalfSpaceOracle3 {
             length,
             motion_bounds: false,
             bins: Some(&bins),
-            supported: true,
+            supported: support.is_some(),
         };
         let mut assembly = assembly::PeriodicAssembly::default();
         crate::parallel::visit_ordered(
@@ -252,6 +275,6 @@ impl HalfSpaceOracle3 {
             },
             |owner, piece| assembly.append(owner, piece?, &sites, &width, length),
         )?;
-        assembly.finish(domain, length)
+        assembly.finish(domain, length, support)
     }
 }

@@ -192,19 +192,22 @@ impl PeriodicAssembly {
         Ok(())
     }
 
-    pub(super) fn finish(mut self, domain: Domain3, length: f64) -> Result<SupportedGeometry3> {
+    pub(super) fn finish(
+        mut self,
+        domain: Domain3,
+        length: f64,
+        mut support: Option<&mut Vec<FaceSupport3>>,
+    ) -> Result<ValidatedGeometry3> {
         if let Some((&key, _)) = self.pending.first_key_value() {
             return Err(GeometryError3::FaceMismatch { key });
         }
         let mut faces = Vec::with_capacity(self.closed.len());
-        let mut support = Vec::with_capacity(self.closed.len());
-        for face in self.closed.into_values() {
-            face.publish(&mut self.cells, &mut faces, Some(&mut support))?;
+        if let Some(output) = &mut support {
+            output.reserve(self.closed.len());
         }
-        Ok(SupportedGeometry3 {
-            geometry: publish_geometry(domain, self.cells, faces, length, self.quality)?,
-            support,
-            cartesian_product: false,
-        })
+        for face in self.closed.into_values() {
+            face.publish(&mut self.cells, &mut faces, support.as_deref_mut())?;
+        }
+        publish_geometry(domain, self.cells, faces, length, self.quality)
     }
 }
