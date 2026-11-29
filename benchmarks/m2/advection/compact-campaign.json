@@ -1,0 +1,45 @@
+{
+  "benchmark": "F02",
+  "final_time": 1,
+  "flow": [
+    1,
+    0.5,
+    -0.25
+  ],
+  "mean": "zero",
+  "fields": [
+    "sphere",
+    "tube_x",
+    "tube_y",
+    "tube_z"
+  ],
+  "resolutions": [
+    8,
+    16,
+    32
+  ],
+  "motions": [
+    "fixed",
+    "comoving",
+    "deforming"
+  ],
+  "meshes": [
+    "regular",
+    "original",
+    "fresh-a",
+    "fresh-b"
+  ],
+  "resources": {
+    "cpu_threads": 2,
+    "memory": "8Gi",
+    "timeout_seconds": 7200
+  },
+  "command": "python3 -B m2c_compact_transport.py",
+  "outputs": [
+    "result.json",
+    "observations.npz",
+    "trajectory.jsonl",
+    "native.stderr",
+    "native.bin"
+  ]
+}
