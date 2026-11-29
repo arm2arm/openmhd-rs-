@@ -115,6 +115,16 @@ The prospective limits are $10^{-10}$ of each axis length for the origin, $10^{-
 
 To replay a complete branch, supply its published report, SHA-256 digest, adjacent evidence archive and trajectory parts. Run `python3 -B benchmarks/m2/events/review_advective_origin.py <level-report.json> <report-sha256> <new-output.json>`.
 
+## C01 uniform magnetized gas through a transient face
+
+Use the registered C01 gas and field on the original S20 moving generators. The prepared input preserves the 69 IDs, positions, velocities, windings, domain and macrostep from the selected published path. It sets $\rho=p=1$, $\gamma=5/3$, $\mathbf v=(0.3,-0.2,0.4)$, $\overline{\mathbf B}=(0.2,0.1,-0.3)$ and $\mathbf a=\phi=0$. The first selection is the central periodic `p-28-1-012` path. The native executable accepts the 13 material words followed by the original duration and motion catalog. [Published geometry inputs](../../../tests/reference/m2_transient_face/index.json)
+
+At each predictor and corrector, recover $\rho=M/V$, $\mathbf v=\mathbf P/M$ and $p=(\gamma-1)(E/V-\rho|\mathbf v|^2/2-|\mathbf B|^2/2)$ for every owner. Use the initial unit-volume mass, total energy and $c_*=\sqrt{2E_0/M_0}$ to scale the five global gas budgets. Measure each cell's maximum component drift in density, pressure, velocity, reconstructed magnetic field and finite-volume induction target. Use the initial density, pressure, $c_*$ and $B_*=|\overline{\mathbf B}|$ as the corresponding fixed scales. The constant potential and cleaning field are measured in units $L B_*$ and $L B_* c_*$ with $L=1$. The per-cell and budget limits are $10^{-10}$, with positive density and pressure required at every stage. The report retains the owner and clock tick of each worst drift.
+
+The full branch also replays all shared-face exchanges, per-owner swept volumes, both projections, the frozen geometry and a positive-area D–E sample. It must reproduce the separate measured initialization on the same executable and reach $t=0.1$. The complete C01 campaign follows F01 and F02 and includes prescribed deformation and the oblique-face controls. The registered native resources are two CPU threads, 8 GiB and 30 minutes per case. [C01 gates and dependencies](../../../docs/galaxy/MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies)
+
+Prepare the native arguments from a checkout with `python3 -B benchmarks/m2/events/uniform_flow.py prepare tests/reference/m2_transient_face p-28-1-012 uniform.json`. The `initial` and `full` commands compare an acquired native stream with this selection. Both consume the original case, input manifest, service receipt, terminal status, result and acquisition hashes. The `full` command also takes the independently checked initialization report.
+
 ## Oblique two-cell exchange control
 
 The six coordinate permutations of the 27-site irregular periodic fixture keep the physical state fixed in the laboratory. Each control advances one Heun step of duration $1/1024$ through the coupled solver with $\rho=p=1$, $\gamma=5/3$, $\mathbf v=(0.3,-0.2,0.4)$ and $\mathbf B=(0.2,0.1,-0.3)$. The mesh translates at $\mathbf w=(1/8,-1/4,1/16)$ and the gauge reference velocity is $\mathbf u=(1/16,1/4,-1/8)$. All velocities are in code units. [Fixture coordinates](../../../crates/mhd-vector-pot/tests/fixtures/m2c_shared_jitter.bits)

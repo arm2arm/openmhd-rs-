@@ -105,6 +105,7 @@ def audit_interval(
     h,
     left,
     right,
+    observe_cells=None,
 ):
     cells = {}
     stages = {}
@@ -145,6 +146,8 @@ def audit_interval(
                 "targets": [x[31:34], x[34:37]],
                 "energy": [x[37:40], x[40:43]],
             }
+            if observe_cells is not None:
+                cells[owner]["potential"] = [(x[12:15], x[15]), (x[24:27], x[27])]
         elif tag == "FACE":
             need(len(row) == 62 and tuple(map(int, row[1:3])) == (left, right), "face row")
             a, b = row[3:5]
@@ -234,13 +237,15 @@ def audit_interval(
             all(abs(x - y) <= 1e-10 * s for x, y, s in zip(q, initial_q, scales)),
             "stage global gas budget",
         )
+    if observe_cells is not None:
+        observe_cells(right, cells)
     next_state = {
         k: {"v": c["v"], "q": c["states"][1][0], "b": c["states"][1][1]} for k, c in cells.items()
     }
     return next_state, areas1, samples, (max_flux, max_volume, max_state)
 
 
-def inspect(stream, literal, pins):
+def inspect(stream, literal, pins, *, observe_cells=None):
     sample = b"".join(stream.readline() for _ in range(72))
     need(sha(sample) == pins["original_initial_stdout"], "original initial state identity")
     initial.inspect(literal, sample)
@@ -337,6 +342,7 @@ def inspect(stream, literal, pins):
             h,
             left,
             right,
+            observe_cells,
         )
         maxima = list(map(max, maxima, errors))
         for tick, area in zip((left, right), measured):
