@@ -83,6 +83,8 @@ A separate kinematic pilot evaluates a curvature-corrected slope on each cell's 
 
 A second pilot evaluates the donor's quadratic at each face centroid and removes the receiver's curvature from the face fit. [Operator and registered comparison](QUADRATIC_FACE_TRANSPORT.md)
 
+The fitted Fourier modes isolate strong attenuation at the coarse resolution. A separate compact upwind point derivative uses that diagnosis to target the face stencil. [Endpoint audit, derivation and pilot](COMPACT_UPWIND_POINT.md)
+
 ## Reusing the tessellation at each epoch
 
 The driver accepts `"geometry": "single-tessellation-v1"` to compute face covariances from the same periodic Voronoi diagram used to build the operator mesh. The original driver builds a second diagram for those covariances. The final analytic cell integrals still rebuild the geometry through the reference path. The existing six timed epoch comparisons recovered the same native input bytes and canonical face keys. [Geometry receipts](../../../tests/reference/m2c_compact_donor/8c145121d0/geometry-ridges.json)

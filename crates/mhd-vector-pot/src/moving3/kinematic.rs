@@ -1,7 +1,7 @@
 //! Prescribed uniform-flow reduction of S6: advance all three centroid
 //! potentials and recover their magnetic field with the shared-face curl.
 //! No gas variables are stepped. The analytic advective gauge has phi=0.
-use super::stage::{CellFits, PotentialJet, gradients, limited};
+use super::stage::{CellFits, FacePotential, PotentialJet, gradients, limited};
 use super::{Result, add, axpy, sub};
 use crate::operators3::SharedFaceCurl3;
 use mhd_core::cross;
@@ -28,6 +28,7 @@ pub enum KinematicDonor3 {
     WideQuadratic,
     CompactCurvatureCorrected,
     QuadraticFace,
+    CompactUpwindPoint,
 }
 
 /// Both stages keep centroid point samples in the persistent order of the mesh.
@@ -164,7 +165,12 @@ impl KinematicStage3 {
             KinematicDonor3::WideQuadratic | KinematicDonor3::CompactCurvatureCorrected => {
                 self.linear_transport(potential)?
             }
-            KinematicDonor3::QuadraticFace => self.quadratic_transport(potential)?,
+            KinematicDonor3::QuadraticFace => {
+                self.quadratic_transport(potential, FacePotential::Quadratic)?
+            }
+            KinematicDonor3::CompactUpwindPoint => {
+                self.quadratic_transport(potential, FacePotential::CompactUpwind)?
+            }
         };
         transport
             .into_iter()
@@ -199,15 +205,34 @@ impl KinematicStage3 {
         .collect()
     }
 
-    fn quadratic_transport(&self, potential: &[Vec3]) -> Result<Vec<Vec3>> {
+    fn quadratic_transport(
+        &self,
+        potential: &[Vec3],
+        sampling: FacePotential,
+    ) -> Result<Vec<Vec3>> {
         let mesh = self.mesh();
         let n = mesh.cells().len();
-        let fits = parallel::map(n, |i| PotentialJet::fit(&self.curl.fits[i], potential))
-            .into_iter()
-            .collect::<Result<Vec<_>>>()?;
-        let jets = parallel::map(n, |i| PotentialJet::limited(mesh, i, potential, &fits));
+        let fits = parallel::map(n, |i| {
+            let fit = &self.curl.fits[i];
+            match sampling {
+                FacePotential::Quadratic => PotentialJet::fit(fit, potential),
+                FacePotential::CompactUpwind => self.faces[i].compact_donor_jet(fit, potential),
+            }
+        })
+        .into_iter()
+        .collect::<Result<Vec<_>>>()?;
+        let jets = parallel::map(n, |i| {
+            PotentialJet::limited(mesh, i, potential, &fits, sampling)
+        });
         parallel::map(n, |i| {
-            self.faces[i].quadratic_potential_transport(mesh, i, self.relative[i], potential, &jets)
+            self.faces[i].quadratic_potential_transport(
+                mesh,
+                i,
+                self.relative[i],
+                potential,
+                &jets,
+                sampling,
+            )
         })
         .into_iter()
         .collect()

@@ -128,6 +128,7 @@ impl Evolution {
             KinematicDonor3::WideQuadratic => "openmhd-f01-heun-v1",
             KinematicDonor3::CompactCurvatureCorrected => "openmhd-f01-compact-donor-v1",
             KinematicDonor3::QuadraticFace => "openmhd-f01-quadratic-face-v1",
+            KinematicDonor3::CompactUpwindPoint => "openmhd-f01-compact-upwind-point-v1",
         });
         out.usize(self.b.len());
         out.usize(self.steps);
@@ -247,6 +248,9 @@ fn main() -> Result<()> {
         }
         [i, o, t, profile] if profile == "quadratic-face-v1" => {
             (i, o, t, KinematicDonor3::QuadraticFace)
+        }
+        [i, o, t, profile] if profile == "compact-upwind-point-v1" => {
+            (i, o, t, KinematicDonor3::CompactUpwindPoint)
         }
         _ => return Err("expected initial.bin output.bin threads and optional donor".into()),
     };

@@ -42,6 +42,15 @@ fn different(a: &[Vec3], b: &[Vec3]) -> f64 {
 
 #[test]
 fn quadratic_face_reproduces_the_local_quadratic_rate_on_unequal_cells() {
+    check_quadratic_rate_on_unequal_cells(KinematicDonor3::QuadraticFace);
+}
+
+#[test]
+fn compact_upwind_point_reproduces_the_local_quadratic_rate_on_unequal_cells() {
+    check_quadratic_rate_on_unequal_cells(KinematicDonor3::CompactUpwindPoint);
+}
+
+fn check_quadratic_rate_on_unequal_cells(donor: KinematicDonor3) {
     let axes = [
         [0.054, 0.162, 0.285, 0.414, 0.553, 0.693, 0.813, 0.936],
         [0.071, 0.219, 0.343, 0.449, 0.566, 0.711, 0.826, 0.958],
@@ -59,7 +68,7 @@ fn quadratic_face_reproduces_the_local_quadratic_rate_on_unequal_cells() {
         .unwrap();
     let flow = model();
     let w = [-0.125, 0.25, 0.125];
-    let op = stage(g.geometry(), w, flow).with_donor(KinematicDonor3::QuadraticFace);
+    let op = stage(g.geometry(), w, flow).with_donor(donor);
     let a: Vec<_> = op
         .mesh()
         .cells()
@@ -100,13 +109,22 @@ fn quadratic_face_reproduces_the_local_quadratic_rate_on_unequal_cells() {
 
 #[test]
 fn quadratic_face_retains_boost_covariance_and_separates_rigid_gauge_motion() {
+    check_face_transport_under_boost_and_rigid_motion(KinematicDonor3::QuadraticFace);
+}
+
+#[test]
+fn compact_upwind_point_retains_boost_covariance_and_separates_rigid_gauge_motion() {
+    check_face_transport_under_boost_and_rigid_motion(KinematicDonor3::CompactUpwindPoint);
+}
+
+fn check_face_transport_under_boost_and_rigid_motion(donor: KinematicDonor3) {
     let g = HalfSpaceOracle3::try_supported_product(domain(), &sites())
         .unwrap()
         .unwrap();
     let flow = model();
     let w = [-0.125, 0.25, 0.125];
     let shift = |v: Vec3| [v[0] + 2., v[1] - 1., v[2] + 0.5];
-    let build = |w, flow| stage(g.geometry(), w, flow).with_donor(KinematicDonor3::QuadraticFace);
+    let build = |w, flow| stage(g.geometry(), w, flow).with_donor(donor);
     let op = build(w, flow);
     let other = build(
         shift(w),
@@ -134,6 +152,58 @@ fn quadratic_face_retains_boost_covariance_and_separates_rigid_gauge_motion() {
     );
     let baseline = stage(g.geometry(), flow.velocity, flow);
     assert!(baseline.heun_step(&rigid, &a, dt).is_err());
+}
+
+#[test]
+fn compact_upwind_point_uses_the_cubic_exact_stencil_for_both_flow_signs() {
+    let sites: Vec<_> = (0..512)
+        .map(|i| Generator3 {
+            id: SampleKey3::from_words(7, i as u64, Image3::ZERO).owner,
+            position: [i % 8, (i / 8) % 8, i / 64].map(|j| (2 * j + 1) as f64 / 16.),
+            winding: Image3::ZERO,
+        })
+        .collect();
+    let geometry = HalfSpaceOracle3::try_supported_product(domain(), &sites)
+        .unwrap()
+        .unwrap();
+    let center = sites[4 + 8 * 4 + 64 * 4].id;
+    let dt = 1. / 2048.;
+    for sign in [-1., 1.] {
+        let velocity = [sign, 0., 0.];
+        let flow = PrescribedFlow3 {
+            velocity,
+            reference_velocity: velocity,
+            ..model()
+        };
+        let op = stage(geometry.geometry(), [0.; 3], flow)
+            .with_donor(KinematicDonor3::CompactUpwindPoint);
+        let a: Vec<_> = op
+            .mesh()
+            .cells()
+            .iter()
+            .map(|c| {
+                let x = c.centroid[0];
+                let p = 3. * x + 0.25 * x.powi(3);
+                [p, -p, 2. * p]
+            })
+            .collect();
+        let i = op
+            .mesh()
+            .cells()
+            .iter()
+            .position(|c| c.id == center)
+            .unwrap();
+        let x = op.mesh().cells()[i].centroid[0];
+        let rate = -sign * (3. + 0.75 * x * x);
+        let step = op.heun_step(&op, &a, dt).unwrap();
+        for (k, exact) in [rate, -rate, 2. * rate].into_iter().enumerate() {
+            let observed = (step.predictor[i][k] - a[i][k]) / dt;
+            assert!(
+                (observed - exact).abs() < 5e-12,
+                "{sign}: {observed} versus {exact}"
+            );
+        }
+    }
 }
 
 #[test]
