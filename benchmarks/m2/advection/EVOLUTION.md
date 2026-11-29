@@ -27,3 +27,16 @@ The native build and focused controls can run while M02's topology and physical 
 The REANA build of revision `c3ff2b0` passed formatting, strict Clippy, locked release compilation and test discovery with Rust 1.85.1. Its 862,712-byte Linux x86-64 executable is available with the original workflow records. The build used 224 files from the committed source. The index gives all four command returns and log hashes, the compressed and uncompressed executable hashes, and the build workflow ID. [Build index](../../../tests/reference/m2c_one_box_transport/c3ff2b0b26/build-index.json) · [Executable and original build records](../../../tests/reference/m2c_one_box_transport/c3ff2b0b26/one-box-build.tar.gz)
 
 The [three-resolution reducer](reduce_evolution.py) reads `n8`, `n16` and `n32` from a single motion, mesh and background. Each directory holds its original terminal and service records and the four case outputs. It recomputes the errors from the per-cell arrays, checks the complete step history and reports strict decrease for each divergence operator separately. The [Fourier calibration](../../../reana/m2c_one_box_reference_check.py) compares the production integration against independently bounded component values for both Voronoi shapes at four times.
+
+## Prepare the one-box workflows
+
+From the repository root, stage the Fourier and compact-field inputs in separate new directories.
+
+~~~sh
+python3 scripts/prepare_m2c_transport.py F01 results/f01-one-box-inputs
+python3 scripts/prepare_m2c_transport.py F02 results/f02-one-box-inputs
+~~~
+
+F01 yields 72 REANA workflows and F02 yields 144. To prepare a single case, add `--case f01-deforming-fresh-b-imposed-n32` or `--case f02-deforming-fresh-b-tube-z-n32` to the corresponding command. Each case has its own `reana.yaml`, named selection, input digests, and build and import workflow identities. The preparer reads the measured Linux executable and Python driver bytes from the repository's reference archives. Within a batch, immutable inputs shared by multiple cases are hard-linked. [Preparer](../../../scripts/prepare_m2c_transport.py) · [Driver source and controls](../../../tests/reference/m2c_compact_fields/3b5f79f30a/index.json)
+
+The commands write inputs on disk. Release F01 for physical execution after its moving-target design, static operators and M02 geometric-conservation and event-exchange checks pass. F02 also requires passing F01 transport and the accepted incremental/GCL design. Each ready crossing runs as a separate workflow. [Registered dependencies and numerical gates](../../../docs/galaxy/MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies)
