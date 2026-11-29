@@ -72,13 +72,15 @@ def capture(executable, work, profile, phase, raw, mesh):
 
 def measure(config):
     n = config["n"]
-    need(n in (8, 16), "registered pair")
+    family = config.get("mesh", "fresh-a")
+    need(n in (8, 16) and family in ("fresh-a", "regular"), "registered frozen probe")
     for name, stamp in config["inputs"].items():
         need(sha(Path(name).read_bytes()) == stamp, "same frozen " + name)
     binary = gzip.decompress(Path("backend.part000").read_bytes())
     need(sha(binary) == config["binary"], "immutable native executable")
-    points = positions(n, "fresh-a")
-    mesh, moments, velocity, _ = epoch(points, np.zeros_like(points), "fixed", n, "fresh-a", 0.)
+    points = positions(n, family)
+    mesh, moments, velocity, cubic = epoch(points, np.zeros_like(points), "fixed", n, family, 0.)
+    need(cubic == (family == "regular"), "registered geometry path")
     results = {profile: [] for profile in PROFILES}
     snapshots = {}
     with tempfile.TemporaryDirectory() as tmp:
