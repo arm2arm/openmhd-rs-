@@ -139,13 +139,14 @@ Each owner exports the supporting-plane triples for its vertices, the oriented p
 
 All six reference controls passed on REANA. They include an exhaustive all-image comparison, exact diagonal contact across three periodic seams, replay of vertex support triples, and rejection of mismatched shared polygons. The full $8^3$ run reproduced the G02 volumes, centroids and oriented polygons in all 512 cells. Every old and new sine and cosine enclosure overlapped. [Test results and import workflow](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-reference-controls.json)
 
-| Jittered mesh | Cells | Shared faces | Planes per owner, including six self-image planes | Wall time, four workers |
-|---|---:|---:|---:|---:|
-| [$8^3$](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n8.json) | 512 | 4,063 | 45–58 | 12.6 s |
-| [$16^3$](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n16.json) | 4,096 | 32,404 | 42–57 | 99.2 s |
-| [$32^3$](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n32.json) | 32,768 | 258,850 | 42–59 | 335.1 s |
+| Jittered mesh | Cells | Shared faces | Planes per owner, including six self-image planes | Workers | Wall time |
+|---|---:|---:|---:|---:|---:|
+| [$8^3$](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n8.json) | 512 | 4,063 | 45–58 | 4 | 12.6 s |
+| [$16^3$](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n16.json) | 4,096 | 32,404 | 42–57 | 4 | 99.2 s |
+| [$32^3$](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n32.json) | 32,768 | 258,850 | 42–59 | 4 | 335.1 s |
+| [$64^3$](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n64.json) | 262,144 | 2,070,686 | 42–61 | 8 | 3,252.2 s |
 
-All three meshes closed every exact pair of face polygons and enclosed the unit box volume. The retained files give the cell-average harmonic bounds used to evaluate the travelling and standing waves. The $32^3$ inventory gives the order, sizes and hashes of its two archive parts. [Complete $8^3$ reference](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n8.tar.gz) · [Complete $16^3$ reference](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n16.tar.gz) · [$32^3$ archive inventory](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n32.json)
+At all four resolutions, both owners reproduced the same oriented face polygon after chart translation and reversal, and the sum of the cell-volume enclosures included the unit box volume. The $64^3$ workflow produced 1,884,493,702 bytes of independent cell geometry and Fourier reference data. Its archive inventory gives the part order, sizes and checksums for reconstructing the complete file. [Complete $8^3$ reference](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n8.tar.gz) · [Complete $16^3$ reference](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n16.tar.gz) · [$32^3$ archive inventory](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n32.json) · [$64^3$ archive inventory and original REANA workflow](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n64.json)
 
 ### Native geometry for irregular periodic meshes
 
