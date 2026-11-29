@@ -56,3 +56,14 @@ On each native step the comparator clips the linear interpolant to the interior 
 For each physical channel the comparator sums absolute differences over time bins before applying the fixed scale. It retains the signed error against the centroid reference, the signed error against the surface reference, the spatial difference between those references, and their separate absolute exposures. Area and absolute centroid mass retain the 1% criterion against certified positive lower bounds. The three-level comparison tests step refinement on the same prescribed macro path. [Comparator](compare_event_bins.py) · [Analytic controls](test_event_bins.py) · [Registered exchange criteria](../../../docs/galaxy/MOVING_MHD_STAGE_SPEC.md#92-separate-event-coverage-exchange-and-reference-verdicts-e1e5)
 
 The archived level-10 uniform trajectory provides a control for a missed contact. Its original binary produced zero positive-area stages, while the independent space-time calculation enclosed positive exposure. The control replays the same nine input bodies and their recorded origins. The workflow envelope identifies files by filename. The space-time reference identifies its four source inputs by the roles `literal`, `certificate`, `area` and `mass`, with a SHA-256 digest for each. [Original comparison inputs](bins_regression_case.tar.gz).
+
+### Measured response to a missed or undersampled contact
+
+The revised reader passed all 19 controls on REANA. Two further workflows compared the original level-10 trajectories against the same independent surface reference in 130 time bins. The uniform clock sampled no positive-area stage. The clock with one interior sample detected the face but placed much of the estimated transport outside its lifetime. Both failed the registered 1% exposure criterion. [Exact error bounds and workflow results](../../../tests/reference/m2_event_bin_comparison/2391b41a3c/underresolved.json)
+
+| Level-10 clock | Positive-area stages | Area relative error bound inside the contact | Area relative error bound over the whole macrostep |
+| --- | ---: | ---: | ---: |
+| Uniform | 0 | 100.0% | 100.0% |
+| One interior sample | 1 | 75.1% | 695.4% |
+
+The absolute centroid mass gave the same rounded percentages. The two earlier comparison workflows stopped at input validation because the reader looked up the four role hashes by filename. The archive retains those failed workflow identities and the new comparison outputs. [Control outputs, original inputs and bin reports](../../../tests/reference/m2_event_bin_comparison/2391b41a3c/underresolved.tar.gz)
