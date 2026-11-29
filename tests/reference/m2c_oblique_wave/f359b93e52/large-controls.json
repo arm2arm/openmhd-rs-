@@ -1,0 +1,383 @@
+{
+  "archive": {
+    "bytes": 38869,
+    "members": 317,
+    "name": "large-controls.tar.gz",
+    "sha256": "ac3b71a238f35242f7f3aba06c6ff2d86a6c51e5bcee2236b08a1f8ec6f97b07"
+  },
+  "build": "93d97342-5dae-4ae5-bc06-64932f8fede3",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "returncode": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "returncode": 0,
+      "sha256": "7a154412bc4ad3a4ca556fb0dcf74cde628b0fb59832d341623287f7baec4d5b"
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "mhd-vector-pot",
+        "--features",
+        "moving-mesh/large-geometry-budget",
+        "--example",
+        "m2c-alfven",
+        "--message-format=json"
+      ],
+      "returncode": 0,
+      "sha256": "9ea120e0fa148c8223a8f32863037943942073d81fa9576051a2a28645885aa7"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "mhd-vector-pot",
+        "--lib",
+        "--test",
+        "m2c_coupled",
+        "--features",
+        "moving-mesh/large-geometry-budget",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "returncode": 0,
+      "sha256": "fd9fccd25ec7acf0f6e8ea0b10f66723c15d67ca5cacbe3c32cc94746010a410"
+    }
+  ],
+  "controls": [
+    {
+      "key": "pcl20-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "035ca07ed8bb7d0b737580c8207a2d06c250db49cf23bafee47f02bb065b3413",
+      "result": "af4046db1d3f62de3cd5c8f51621595d9b176fe3e3715ff0192d2af17d2ac7f9",
+      "selector": "finite_step_preserves_uniform_gas_and_advances_constant_gauge",
+      "workflow": "db4e0961-5540-46db-8824-152a264cff93"
+    },
+    {
+      "key": "pcl06-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "dd8ca5303bab7b2f6ffd9d280f49d1979640d3640bc3d2f4d18af73aa281013a",
+      "result": "d5851856f0a98ea062f6dec3cd94fe0a4e4bb8876e077eeb7922cfec95dda0b9",
+      "selector": "material::cell_integrals_match_separable_box_density_and_stored_curl_pressure",
+      "workflow": "cb1e77e8-7613-4fcf-bf6c-ba454d3e6120"
+    },
+    {
+      "key": "pcl07-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "f843e6bc24bc1fab03628cf2a52cb5d3dafe433e57b667a53b1c24a4e4d82097",
+      "result": "34533b27a71e7aba42c53c04abc72a68d1180bf6a2dce295c0fa88e5f220174d",
+      "selector": "material::material_initialization_preserves_uniform_state_and_rejects_negative_thermal_energy",
+      "workflow": "e40f8e63-296e-4944-b3b6-04d03f293364"
+    },
+    {
+      "key": "pcl08-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "59c6fd5564f0ebd2ec00d8804557e86be30a88c6013df7a676a5e848b4368daa",
+      "result": "04c573e632415597779edfafea079d2552e100ef67998ed63606a0d1776bc6df",
+      "selector": "material::material_rejects_unbounded_quadrature_and_invalid_physical_scales",
+      "workflow": "c3de1491-a03e-4cc9-95d5-12600a714ceb"
+    },
+    {
+      "key": "pcl09-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "2506475c5aee7f3678687967a206006246d5f82052cf06073d9211b6419806a8",
+      "result": "b6ed6d9c7b4a6dff843d7093687a56a1972f59f696ddc05282a92dacabb7c197",
+      "selector": "material::tetrahedron_mode_matches_analytic_simplex_and_periodic_translation",
+      "workflow": "2d13a777-af38-43bc-b7e6-dae55d5dc156"
+    },
+    {
+      "key": "pcl24-f359b93",
+      "passed": true,
+      "program": "mhd_vector_pot",
+      "raw": "9b7b47d23826b2b465c217a6827d7d39ef97569f3aad2170cb914c9b63a8c44e",
+      "result": "4ef3847c5eb54f0013f306cfc9c48259a086d68e8ef05857f8552520bc8db6da",
+      "selector": "moving3::projection::tests::moving_screen_matches_independent_face_actions_and_normal_residual",
+      "workflow": "67c20f24-dd6a-4a1b-9fcf-9a5bd83c4f79"
+    },
+    {
+      "key": "pcl21-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "05b2b92d9c14d8eef59b821e27ca3b76505c99681001de2ecc033eb03e47f214",
+      "result": "0f1821392b1eb89f45080f93869dda92c3dbb321207e4a80831f8e3639755446",
+      "selector": "nonpositive_thermal_energy_is_rejected_at_initialization",
+      "workflow": "9f0bc5db-cacf-4675-bf53-2c32234698b5"
+    },
+    {
+      "key": "pcl00-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "2ea0fbc6d56da4c13e2696a8e0b369dc6e9e384e78a5075f08f94d2f872cb095",
+      "result": "6bb4db8d0fbfb153655864250d90c8728d3d91b9f59cecf21727eed351ac773f",
+      "selector": "oblique_wave::coupled_initialization_keeps_integrated_wave_energy_with_the_actual_discrete_curl",
+      "workflow": "7674d123-e506-4157-9885-c30c8a6c02ff"
+    },
+    {
+      "key": "pcl01-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "e1c69f87edfaf91265df7a3a7bacb74e0d734f1f93b30f9937c44a43c639a28c",
+      "result": "410f3af756cf80c78c0739d9e13964fa4a42533dba67d4e99bc0ddb166c64a32",
+      "selector": "oblique_wave::invalid_time_stale_geometry_and_negative_total_energy_are_rejected",
+      "workflow": "97baf33f-9707-4222-940d-1973db6f997e"
+    },
+    {
+      "key": "pcl02-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "2adf9d89f5a801fd8dc89c407d852384356f4bc77e2dc5927db94147123072d1",
+      "result": "c4b04b9ed591625c27653a8de7b3dc8b0e54b7c4adeb816db4158273ec5488f2",
+      "selector": "oblique_wave::irregular_periodic_cells_integrate_the_oblique_mode_and_preserve_the_guide_field",
+      "workflow": "328c61ec-bfa4-4a28-ac62-e30af2e6867d"
+    },
+    {
+      "key": "pcl03-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "7b6ec783eb67bb94dd9205cdb211cb01ea09558a921a3343368fb2122fe9b6c9",
+      "result": "0490098663dd57e8dfe9199b340dd4e8e41e2d8b4fcc91d5cdb49b761c2cc556",
+      "selector": "oblique_wave::seam_cell_matches_independent_analytic_momentum_potential_and_mean_field",
+      "workflow": "29400ec6-7a0e-4f85-949f-87139c30fd6f"
+    },
+    {
+      "key": "pcl04-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "77a3611b02d0f2a25809edd57d8b830eede59349d1df5da2063458b06b6f85f9",
+      "result": "ebaa3441c2f54cccf093d4276a2fc479963babc566e27bab47fe4d3a2c362050",
+      "selector": "oblique_wave::skew_tetrahedron_oblique_projection_matches_independent_harmonic_bounds",
+      "workflow": "e651f777-4a50-4284-a040-ddcd773339a6"
+    },
+    {
+      "key": "pcl05-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "ce593bb8f46cb55c02a26134cd6b40f558c499d68042f37ef57bb57e721c4d77",
+      "result": "44e02650449dbe40291c6d01a3f819c8ab6af3d60c201ddc3bc4ae8da009a4f5",
+      "selector": "oblique_wave::travelling_and_standing_clocks_match_the_quarter_period_reference",
+      "workflow": "79c87f47-07a5-4f32-8965-5bf6e08ca327"
+    },
+    {
+      "key": "pcl22-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "2630f8fca8e194d00fc4f0b1cbf94858c9705b0d1a0b263b9de99c5252e48faf",
+      "result": "c46f8325209a103f287b4bd8d2ccef9fa6be01dcb62e5c7602d1f984a4e14db9",
+      "selector": "rejected_timestep_preserves_state_origin_gauge_and_geometry",
+      "workflow": "84ca78f0-39e9-45c0-9c16-60ca204ddb12"
+    },
+    {
+      "key": "pcl10-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "9b3e19d08ed18514392c0ccf3bd380a5a7a3ada814f3f8e8e427733156d9002a",
+      "result": "3424b5bdfdfbd9bf57bf45c25e923e8c7b7885226ad1e8b054669073788e7366",
+      "selector": "restart::corrupt_truncated_and_foreign_format_checkpoints_are_rejected",
+      "workflow": "38f1358e-3a2a-400d-8e9a-d99aeb467a7e"
+    },
+    {
+      "key": "pcl11-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "2da13a9aa71eafa6dc9eeecb7f67c9f38450dac443a02730b06f30a00a698e7d",
+      "result": "7b7bb3b1e201dc17b43b39d94e6d3b12ac0e388f52462b6b6dad9760513ec26c",
+      "selector": "restart::exact_restart_rebuilds_new_epoch_and_matches_every_subsequent_checkpoint",
+      "workflow": "58f0898c-51ba-4048-ac5a-13c1e96eb048"
+    },
+    {
+      "key": "pcl12-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "06759f499490c0845d957a44102c0fafa573d62b59d652cf070f8d97708f9066",
+      "result": "5e4ccf928f1c78b5aca5c16b0bcd33998298f5b5e429e145cac177bc70f0f4a6",
+      "selector": "restart::rejected_trial_keeps_persisted_origin_gauge_and_accepted_budget",
+      "workflow": "742ffe5a-fb82-4f3a-8181-3ac142345ce5"
+    },
+    {
+      "key": "pcl13-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "5b969f21d1569e3f8ec75f197f0c6065e0f5e65566f9a472be17e408d44a5c76",
+      "result": "a3a2e0243a4cbe115775c2eafe44c71ab9e0032fbe600ec036eba83dbea76dfe",
+      "selector": "restart::valid_outer_checksum_cannot_hide_an_inconsistent_rebuild_witness",
+      "workflow": "c632fef9-9bd5-4c7c-8185-2040a2b163b0"
+    },
+    {
+      "key": "pcl25-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "b18490fd066b93614b96253dee022da03c2c15d3726de74364f424558371ab42",
+      "result": "d90c95f76bfdb21eb605c753d707f70ea6da61a0328126aa4b7fde814a8b13af",
+      "selector": "spatial::grounded_sparse_ring_matches_exact_inverse_row_sum",
+      "workflow": "17be1fd9-d98d-4a1a-b700-f30049b1e276"
+    },
+    {
+      "key": "pcl26-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "5dc04cbdc8e9b77f865b6f755a73ce596da2bd1a711c330135af32f0d8d67233",
+      "result": "3b0e14fc442eabb6b50dfd2852094d1b4eee9cb1ca6b3f72e249c91ff107cde6",
+      "selector": "spatial::incomplete_product_and_invalid_catalogs_fail_closed",
+      "workflow": "99b05d40-f757-4b79-b098-fadea0ff6fc7"
+    },
+    {
+      "key": "pcl27-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "5ae6d2cd0867a9f47a44e3730759fa7360404c270eaf40bc22925512aff87ab5",
+      "result": "e2816d4de145c1fd3376480c9c291ee4c398362d2f81e31887b502ee8b51e8f5",
+      "selector": "spatial::large_product_retains_all_cells_faces_and_reciprocals",
+      "workflow": "1c523ae8-6e0f-468d-aba6-05625a8fc2ee"
+    },
+    {
+      "key": "pcl28-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "7009d502a99a2e369e7e1bab1e458c2fd073504c109a0851c146736fd2d4472a",
+      "result": "0aafd3150ec04ee75c309ad9186d497cdddc3754f90b94db9fb25a8ff96d1164",
+      "selector": "spatial::product_above_32_cubed_obeys_the_selected_budget",
+      "workflow": "f6769959-0886-4f2e-9e62-8c67a8367817"
+    },
+    {
+      "key": "pcl29-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "2d6dbbb99b21c9ca4f57c0445e0b3b9d98d9c5e32f355512e4900fada4de9bf2",
+      "result": "d13d7ec4744f3f6fe359391b874764c29e2dada06720bfb4b823ecb97a35fb47",
+      "selector": "spatial::product_and_all_pairs_enforce_their_own_generator_limits",
+      "workflow": "864c0239-0078-4456-8eda-f96bef99b8cf"
+    },
+    {
+      "key": "pcl30-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "0ef6eaba242d35de89929568991861b8e958d15de5b8e99baa2cb560a7c747f2",
+      "result": "272741f368f16185d527b073ee228605326d3f4880c961c31b8f11cd47775c77",
+      "selector": "spatial::product_matches_all_pairs_oriented_support_and_motion_across_seams",
+      "workflow": "f9f94721-bb5b-40f4-b9c9-2f1d35182e66"
+    },
+    {
+      "key": "pcl31-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "8cf57a2438b539bfd43739cb11fef0eeeea59c3b59951dc354022046eac3c047",
+      "result": "0e56e587e42ffb3f9bc885aac7c2e639cbe8cfe79800481f8fa76c4cbaa5e1c2",
+      "selector": "spatial::product_matches_periodic_self_and_two_plane_images",
+      "workflow": "db4d48ce-66b7-42a7-bc4d-a7013c6d2d7b"
+    },
+    {
+      "key": "pcl32-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "763bd6b67e43d61b542c8c9d9cbc07d9a9757008af2129dd83f168c1d9b89de5",
+      "result": "a2c6c4cb29669a0d55fde2df7cd4b2d1953431980541183f2d72c5084a7f55f0",
+      "selector": "spatial::sparse_grounded_correction_closes_deforming_product_cells",
+      "workflow": "b40205e7-c0cf-4953-ba85-b103cbe26d2b"
+    },
+    {
+      "key": "pcl14-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "c4724def449da3fe5d6cfd373a77641b8c873ebb9dda101ade36ce246cc2118e",
+      "result": "893dc9e318ec6979184bc2775e0ca9221b8a9290225315b4131bf0a9fd3f2053",
+      "selector": "temporal::historical_endpoint_changes_on_a_deforming_metric_with_the_same_first_gas_exchange",
+      "workflow": "d4f65f72-cfcf-4d78-86d7-b0937d8de84e"
+    },
+    {
+      "key": "pcl15-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "b424a33d1bae2a79d5194dcdd50419161ab041a3e9cec15534326387124d4f13",
+      "result": "c8b1d530785f391535320659272083d2e4b401e08b44110929c0538ae5d80d47",
+      "selector": "temporal::historical_endpoint_reduces_to_current_heun_on_a_fixed_metric",
+      "workflow": "2daae4fa-0ed1-4652-a072-7c9eb456c698"
+    },
+    {
+      "key": "pcl16-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "c6a01a6360d6ff13b0f2f7e950f7d106319032d16e61a5eee5b92ba9c993d889",
+      "result": "011bfe32b08081201132d28a0604603f4f43d3238b66cdb851900f58cc540b01",
+      "selector": "temporal::observed_predictor_uses_ordinary_step_and_differs_from_the_corrector",
+      "workflow": "c57dc0ff-bb85-4c0f-93c6-7f276585a5d5"
+    },
+    {
+      "key": "pcl17-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "f39dc303b3135986fd1d7b8c194b8645a67139a23497773d9f47b343ec5b4735",
+      "result": "f42da8115097ece7f234ef510014a962814c6916692e3bb610e4a231f95082f8",
+      "selector": "temporal::rk4_moves_nonuniform_fields_conservatively_on_deforming_cells",
+      "workflow": "f4e45de4-6264-4bdc-9dad-7362b3d3ee72"
+    },
+    {
+      "key": "pcl18-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "9b94155412f4ae600dd0d7f91183fc999fec72f674efd3ada1b10671f31f2ba1",
+      "result": "d62190596eb587d386e3b8ca2c455f51493d76a9e13e08c78ff0f227e1d03369",
+      "selector": "temporal::rk4_rejects_invalid_steps_and_nonseparable_trajectory_atomically",
+      "workflow": "fdf8ea56-1930-4ad4-b12a-abbdbb75123b"
+    },
+    {
+      "key": "pcl19-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "b8b7c717ed0675f672a14a49f4b7e9a3c2874fdcf2cee200210a19c14c30dbcc",
+      "result": "d91785d05c35e4ed38a14a7b5cb6125ec61cce891ce21abe8ca8206e0b73a6f0",
+      "selector": "temporal::rk4_rigid_uniform_solution_advances_gauge_and_lifted_origin",
+      "workflow": "451817fd-69fd-461c-adc1-115860e69c6d"
+    },
+    {
+      "key": "pcl23-f359b93",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "3e2f0e3c202053479b3c6487e10c167e8c91d8866927f271a6495c71e52058e1",
+      "result": "66c684204d5b50be6706dd51bacb316f46d6f2716d9e542283b628fc3316b8a3",
+      "selector": "unproved_irregular_deformation_keeps_the_accepted_epoch",
+      "workflow": "4f8d8876-97c3-4db9-9c5c-de9306698d0a"
+    }
+  ],
+  "profile": "large",
+  "resources": {
+    "cpu": 2,
+    "memory": "8Gi",
+    "seconds": 1800
+  },
+  "source": "f359b93e523da20a7918cd0ba122e8e626f599a1",
+  "test_workflows": 33
+}
