@@ -15,6 +15,8 @@ The F01 endpoint audit fitted the six analytic potential modes with the actual c
 
 The diagnostic uses the identity $a_k=\frac12[\cos(2\pi(x_j-x_l))-\cos(2\pi(x_j+x_l))]$ in the translated chart. Each component fits a constant and both sine and cosine columns for those two waves. The complex fitted coefficient divided by its analytic coefficient gives the amplitude ratio and phase. Weighted least squares makes the residual orthogonal to the fitted span. The squared error splits into the error of the fitted modes and offset plus the squared residual. This describes the potential error. The curl and independent divergence diagnostics still act on the evolved cell data. [Reducer](reduce_fourier_modes.py)
 
+An independent solve of the weighted normal equations on all 13 archived outputs reproduced the amplitude and phase of all 78 modes within $1.0\times10^{-14}$. The largest condition number of the weighted Gram matrices was 2.006.
+
 ## Point derivative at a shared face
 
 For each potential component let $g_j$ be the existing compact curvature-corrected slope and $q_j(d)=d^T H_j d/2$ the quadratic term from the existing wide fit. Choose the S6 upwind donor $j$ for receiver $i$. Let $p$ be the other owner in the donor's face image, $d_j=x_f-c_j$ the donor-to-face offset and $r=c_p-c_j$ the centroid chord. Use the increment
@@ -36,6 +38,8 @@ $$
 The chord sign has no effect on $q_i(r)$. For an exact quadratic with inactive limiting, $a_p-a_j-g_j\cdot r=q_j(r)$. The donor value is then the exact face value reduced by $q_j(r)/12$. The receiver subtraction cancels both curvature terms and leaves $g_i\cdot d_i$. This gives quadratic consistency on skew faces with a well-conditioned fit.
 
 On a uniform line with spacing $h$ and positive physical advection velocity, $d_j=r/2$. The two Taylor curvature terms cancel. The compact gradient is the central difference, so the right face uses the node-derivative pseudo-flux $(-a_{i-1}+5a_i+2a_{i+1})/6$. The receiver curvature is even across the two faces. Subtracting the left face and dividing by $h$ gives the point derivative with weights $(1/6,-1,1/2,1/3)/h$ on nodes $i-2,i-1,i,i+1$. The first three nonconstant Taylor moments reproduce the first derivative through cubic data. Negative advection reflects the stencil. This is the one-dimensional point-difference formula studied in the convection scheme comparison. The skew-face extension, limiter and time integration require their own measurements. [NASA convection scheme analysis, Eq. 20 and Appendix](https://ntrs.nasa.gov/api/citations/19940017115/downloads/19940017115.pdf)
+
+For a Fourier mode with phase increment $\xi$, the unlimited uniform-grid derivative has symbol $[(1-\cos\xi)^2+i(4-\cos\xi)\sin\xi]/(3h)$. The real part gives nonnegative spatial dissipation in the rate $-vD$ for $v>0$. Its leading term is $\xi^4/(12h)$.
 
 ## Registered pilot
 
