@@ -1,0 +1,477 @@
+{
+  "archive": {
+    "bytes": 74084,
+    "file": "control-evidence.tar.gz",
+    "members": 422,
+    "sha256": "47e47e7d29b310d3b27a46a3e835b4d3c83c83e04e46aeb653512b46bb92ee77"
+  },
+  "build": "f0c6cdcc-11a4-4f5d-8a14-fc70743f132f",
+  "build_commands": [
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "returncode": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "returncode": 0,
+      "sha256": "4a5dfd5d56e5d268898eb179a6d37fde74583bdda45eec544a496ca9e851ed51"
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "mhd-vector-pot",
+        "--example",
+        "m2c-event-initial",
+        "--message-format=json"
+      ],
+      "returncode": 0,
+      "sha256": "5a119152c4678a7682befc9087e5a6fe8f39531bc9f74fbdaad6e086a5f71f0d"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "mhd-vector-pot",
+        "-p",
+        "moving-mesh",
+        "--lib",
+        "--test",
+        "m2c_coupled",
+        "--test",
+        "geometry3_analytic",
+        "--test",
+        "geometry3_controls",
+        "--test",
+        "parallel_geometry3",
+        "--test",
+        "centroid_rates3",
+        "--test",
+        "persistent_vertex3",
+        "--test",
+        "shared_sweeps3",
+        "--test",
+        "dynamic_tessellation3",
+        "--test",
+        "kinetic_exchange3",
+        "--test",
+        "m2b_operators",
+        "--test",
+        "m2c_motion",
+        "--test",
+        "m2c_shared_motion",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "returncode": 0,
+      "sha256": "c532b98bc4e7b6359490d31919b99fe7cf4c312438a1a1aa8cc5646fdea1c218"
+    }
+  ],
+  "import_workflow": {
+    "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "passed": true,
+    "result": "f0e887a4a1b80c226297300a4ecfe6993a37ce2677e6a7e3269cb80f300fd613",
+    "uuid": "2818f103-be4b-4763-b2ae-827655202aa1"
+  },
+  "native_control_count": 37,
+  "native_controls": [
+    {
+      "key": "tb00-63c0d54",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "9df3c8fa7b8e06810e3bf969c90bfab647bcc10ff7bda773fbbfa7e7d5e792ef",
+      "result": "156cdc6219841aeac82ce51aacb2eff3af6fb185d877d2be5b84338fe2d7f202",
+      "selector": "event::event_branch_uses_absolute_macro_positions_and_keeps_accepted_state",
+      "workflow": "6a8081ba-56c9-419b-8294-8a568e0a8ae6"
+    },
+    {
+      "key": "tb01-63c0d54",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "036c5a2f13a5805add00d49674f5100a83c0747e134328e4e3f2ed130e4137eb",
+      "result": "5d11e9f7410b03e1f0e7730a4d0152033ff01cbb0b45c8db75b9cdc5a5a55abb",
+      "selector": "event::event_trial_reproduces_the_smooth_solver_on_a_shared_dyadic_step",
+      "workflow": "bf9fbd07-8a74-4526-a274-71b4f17c2d7e"
+    },
+    {
+      "key": "tb02-63c0d54",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "a8d6263f8ad44028decb9c7b8743b7bd49e1362bde726ad121975307b8db79c8",
+      "result": "eb386b01fc718e2edb7cef949844faf1d23923e0f7cbdd3172a636edac838d1b",
+      "selector": "event::failed_event_microstep_preserves_its_knot_and_physical_state",
+      "workflow": "b66ee99e-6941-43e3-8d58-3b522e77d5f0"
+    },
+    {
+      "key": "tb03-63c0d54",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "c019f45331ec5cd4d484dd628568a45ef186e49ac701712c7da011ae62df9bcc",
+      "result": "21f852cc4e8e33ae245453ad8fe29f970ff94befb4d44b36126bbec390f63fb3",
+      "selector": "event::frozen_cloud_preserves_seams_and_rejects_an_inexact_backend_chart",
+      "workflow": "ca632e9a-623d-4051-a0a6-c45b212c51c6"
+    },
+    {
+      "key": "tb04-63c0d54",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "529ad1e25bf36f236c2b6103f9bf641759b56b8851005aebbe497bf2b762f38a",
+      "result": "19d59772a2f05b9b0ed74f326f78bd5743c00680caadd49c5414d13a6acd0961",
+      "selector": "event::private_irregular_trial_rebuilds_geometry_and_closes_uniform_material_budgets",
+      "workflow": "2c064522-2e79-4059-845a-0d6dd6cc2452"
+    },
+    {
+      "key": "tb05-63c0d54",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "bbcb64246003e4698e5da9736fcc49943cf54e3690eeefaf59a294770b3babb5",
+      "result": "488fd2f069c32e993caf39f308fda36a23146b50e4f68bb9cb173555a00148e9",
+      "selector": "ledger::finer_bins_split_at_step_boundaries_and_keep_periodic_images_separate",
+      "workflow": "3dc4ee84-678d-444d-9a8a-3088d9b8873f"
+    },
+    {
+      "key": "tb06-63c0d54",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "e38faead442de0fc870a5f6631e238641b8064c92f2cc9888f362a20ca14c9f0",
+      "result": "e4cc90eba445e9cef03bda92acb1fda130bc57b779c14ddd9fa7acd432f8273b",
+      "selector": "ledger::invalid_bins_and_mixed_trajectories_are_rejected",
+      "workflow": "9da31057-dd41-4f14-800a-f5ddcc1be817"
+    },
+    {
+      "key": "tb07-63c0d54",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "bffa6eb68b29c6ae9013a90680ba813280f96634b9d957b3d0a9da0cf1f918ff",
+      "result": "6dbec6f51ed7882d0f7b4d1f7dc79c36a94d45f9233a67ece4e26bc7f24d33b8",
+      "selector": "ledger::physical_flux_and_independent_gcl_reconstruct_all_eight_corrected_exchanges",
+      "workflow": "bba8d008-842d-4208-8df8-babff3f7234e"
+    },
+    {
+      "key": "tb08-63c0d54",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "051b6872a89f1a2c3d71849c0ce6b8a4b5d38fb9ec0c8a07efe9b75a731f7a6d",
+      "result": "8d95dfd125cbcc7412e4b69a48a08d43f03c7b22863b52c0ace20b4035e64794",
+      "selector": "ledger::recorded_mass_rates_use_stage_areas_and_the_moving_face_frame",
+      "workflow": "afe29007-9602-4373-b0b6-44f180f2582f"
+    },
+    {
+      "key": "tb09-63c0d54",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "2bd66f514a13da84862e20418d6f7e35b6ef73f9d3d872d5f17dfcbcee37fd1f",
+      "result": "f1f87546111995c4c80152cb547ad83af94d14170045ba015f06145226543b34",
+      "selector": "ledger::two_active_steps_reproduce_cell_gas_and_induction_budgets",
+      "workflow": "3f5be42c-8209-4733-a8ee-f0e4ff284510"
+    },
+    {
+      "key": "tb20-63c0d54",
+      "passed": true,
+      "program": "mhd_vector_pot",
+      "raw": "cc079f36914c9d8441fd44dffeaf4170c0d50b992709ab52f21f9faa9cc5c788",
+      "result": "6c3e0049960a8455611816360a8d4d326e495df43df48ef737e0eab03a4d4f34",
+      "selector": "moving3::ledger::tests::large_finite_rates_do_not_overflow_the_zero_crossing_formula",
+      "workflow": "4a117c59-3719-41c0-9eb6-8dfc02ea81f1"
+    },
+    {
+      "key": "tb21-63c0d54",
+      "passed": true,
+      "program": "mhd_vector_pot",
+      "raw": "cc312966e434ef027020ee6010e76d408be75052cf6929334528db749c9731d5",
+      "result": "23290339aa8089965dce0445a5fd9a8d8d6223a953518d3d456dc75dd3b6d121",
+      "selector": "moving3::ledger::tests::predictor_and_corrector_integrate_the_actual_face_key_union",
+      "workflow": "6345617d-0142-4261-a9a4-93cbee8b75bf"
+    },
+    {
+      "key": "tb22-63c0d54",
+      "passed": true,
+      "program": "mhd_vector_pot",
+      "raw": "b06226774ffe088633ddaa127d93019a99c6f5b22bcffb3caa7fd202c2f6a521",
+      "result": "3b2a931f7bfb1dfc7b19d3b12116861599cbc6f3146cdeb9d6c7b80aeb9e49be",
+      "selector": "moving3::ledger::tests::signed_cancellation_keeps_both_absolute_triangles",
+      "workflow": "9ec4bead-4e85-44c9-be7f-c15042d2a31a"
+    },
+    {
+      "key": "tb10-63c0d54",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "e9d51b191f0774c30a3b7e7112fa5c582c773abfb5043fa3332299d89f50cc1d",
+      "result": "0e95df71391ab2b7f96f915894c59e8bc8bbb80afc4d7923ef00193779758325",
+      "selector": "oblique::uniform_face_xyz",
+      "workflow": "992188f9-4ca3-4569-b859-ca580527d863"
+    },
+    {
+      "key": "tb11-63c0d54",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "ddb7d7aa5af3a26f4d2ba9f607b71b3a863f63bfd28847dc400f5ac2fd168694",
+      "result": "212dd5c4377b9ebd9cf0a8d5080dd25dfa9fc6c2d30b50edf6115e525b3833da",
+      "selector": "oblique::uniform_face_xzy",
+      "workflow": "52efe9b6-8b57-40c7-9d5e-ea0ce59d2634"
+    },
+    {
+      "key": "tb12-63c0d54",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "b7b4ee03805958b8ac6499de0d477f4c9fa972fb7c12082c30c2637c7024b97a",
+      "result": "7bcbfef4d858fe7133bb321ca77d9a561f726d346dbcd999a75f4d6998132d08",
+      "selector": "oblique::uniform_face_yxz",
+      "workflow": "3416dd91-b6b2-4be7-9812-94f72897b1ae"
+    },
+    {
+      "key": "tb13-63c0d54",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "7767c1216cc8e3ec9ade57d6096dcdee4e3b1e9b4253fd7949f510ce411df506",
+      "result": "15b5dfb3f820099eda6016aa729d082c9a70316384ae07f0db58986d5369958d",
+      "selector": "oblique::uniform_face_yzx",
+      "workflow": "1fde38c2-a2c9-4b3f-a20d-c53ae387e2de"
+    },
+    {
+      "key": "tb14-63c0d54",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "c42057895e8218b707d23b56a3cbc0de85794686649a23e90d5c4fdefffeb4a1",
+      "result": "3c6a437bdb6dd50182be4c4d90c3b5d1db25197bacf6e62b246fb53082b25980",
+      "selector": "oblique::uniform_face_zxy",
+      "workflow": "570c1dae-d015-42b5-92f9-35350640ccdb"
+    },
+    {
+      "key": "tb15-63c0d54",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "80c3c9a30ae49675389294a7ec8f54306c48743978ce2516f115da048d8deed5",
+      "result": "92377be85171ebf10877479597d7966e7020e318b662f14ce5c268f35874590d",
+      "selector": "oblique::uniform_face_zyx",
+      "workflow": "04434a24-ce3f-4036-b93c-3b12704e315e"
+    },
+    {
+      "key": "tb23-63c0d54",
+      "passed": true,
+      "program": "moving_mesh",
+      "raw": "c176aaf17a70f0f2d4b58d1e1e796c430656b268f8c05d6eef4a32b0fe1f0a94",
+      "result": "62dba150c7b480dc7486dd4f33e356242f7515d9cac3193fe4e23543a6092636",
+      "selector": "three_d::kinetic::contact::predicates::clock::tests::absolute_clock_and_elapsed_clock_round_separately",
+      "workflow": "d3f0da96-87b9-41ae-aeea-d7f48ad45037"
+    },
+    {
+      "key": "tb24-63c0d54",
+      "passed": true,
+      "program": "moving_mesh",
+      "raw": "64b02d97890508de2a52998173419b951235db25ae110cb4e684ebe7c1a2dfea",
+      "result": "3c85cedfa50bb68f2c3ded56bb7fddc01da05a9b2c6c45d6dc60550e2000f636",
+      "selector": "three_d::kinetic::contact::predicates::clock::tests::an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage",
+      "workflow": "8ca2f15a-6efa-4579-8c0c-bb8ba8594531"
+    },
+    {
+      "key": "tb25-63c0d54",
+      "passed": true,
+      "program": "moving_mesh",
+      "raw": "9f85f36c74939bd035d97af8724a7032ff86321a066932f965af956274be69be",
+      "result": "2a5a74f5753243933fe996f114913db972682605655e24c23675587a77cbe33c",
+      "selector": "three_d::kinetic::contact::predicates::clock::tests::an_event_crossing_a_macro_boundary_uses_both_physical_weights_once",
+      "workflow": "498d3def-375e-48cc-83b2-b54f355eaef8"
+    },
+    {
+      "key": "tb26-63c0d54",
+      "passed": true,
+      "program": "moving_mesh",
+      "raw": "1628f94d41f8faed439f07b51c49ec081c8ac432e744a469074576af8a574be5",
+      "result": "34be381a2d0d9a0884ff061b310d8fc4232a64131fd2034b430dccf2463908a2",
+      "selector": "three_d::kinetic::contact::predicates::clock::tests::both_algebraic_midpoint_ties_and_near_ties_use_exact_order",
+      "workflow": "403a6c64-c801-466d-aaee-d913b3c3870b"
+    },
+    {
+      "key": "tb27-63c0d54",
+      "passed": true,
+      "program": "moving_mesh",
+      "raw": "2c1a86e4d8f08e1341bca13723ac41b0a904966f85c13d61f85ad663ecad1284",
+      "result": "0badcaacb2776501610f7fe20a7883655cbd3add3806a520ba2acf390e8fa6b1",
+      "selector": "three_d::kinetic::contact::predicates::clock::tests::component_grid_saturates_at_one_tick_and_rejects_unusable_witnesses",
+      "workflow": "6fed3532-d1b7-49fb-a412-a6b8725e9767"
+    },
+    {
+      "key": "tb28-63c0d54",
+      "passed": true,
+      "program": "moving_mesh",
+      "raw": "4f664b1ead71bf41169d0ea546a0b994ce68d693c2792442363693aea0e0e3f6",
+      "result": "9a7a33d3694f823f4f949633fcc21cfe62e3db80408228250e60bc06d99b7c6a",
+      "selector": "three_d::kinetic::contact::predicates::clock::tests::compulsory_knots_enter_heun_with_the_two_actual_neighbour_weights",
+      "workflow": "b39c6568-e1ce-4006-aa06-0d6709b9b021"
+    },
+    {
+      "key": "tb29-63c0d54",
+      "passed": true,
+      "program": "moving_mesh",
+      "raw": "edc7bf95607e48a11fd96007fa2356466d699ea05633745e53a202c3e622e22e",
+      "result": "4d09c25875bb558596053fc370de710aa1b1e65ee5bae55edc04ea0bcd7c0603",
+      "selector": "three_d::kinetic::contact::predicates::clock::tests::different_local_resolution_limits_reject_unavailable_physical_ticks",
+      "workflow": "61feb746-0790-45f3-b9de-495b1311525d"
+    },
+    {
+      "key": "tb30-63c0d54",
+      "passed": true,
+      "program": "moving_mesh",
+      "raw": "ee8d3d4af95dbbd4353d2467664af105fb1f4b74173aa71f96e80597e3100678",
+      "result": "793e78e5a46d2625f45e41a4a72928e92f6bea0b5be65943dcb6697f0567f6dc",
+      "selector": "three_d::kinetic::contact::predicates::clock::tests::grid_limit_tracks_the_macrostep_start_and_unit_scale",
+      "workflow": "2ec65209-7a1b-4790-82e8-7c2826d687c7"
+    },
+    {
+      "key": "tb31-63c0d54",
+      "passed": true,
+      "program": "moving_mesh",
+      "raw": "f080d9ad903287d8219a7df25a75e0c03c8cb114d091046f82f8b9d6f8665860",
+      "result": "06f8b3d3a3dcf67669aa252de80ba539377fd63a1915a1b662203b18ea31021b",
+      "selector": "three_d::kinetic::contact::predicates::clock::tests::macro_refinement_includes_every_local_contact_tick_and_preserves_the_path",
+      "workflow": "0e8d742a-225f-4670-b923-7bd941659398"
+    },
+    {
+      "key": "tb32-63c0d54",
+      "passed": true,
+      "program": "moving_mesh",
+      "raw": "930dc1cdc0f2b6d648e06b8989eb4860ffa63e2d0318132540555b3fd4799d45",
+      "result": "d383ee9b167ed35b7c34f9064b21e3a7e3f92fdc4ed329ad74dc6cee07594ade",
+      "selector": "three_d::kinetic::contact::predicates::clock::tests::no_grid_tick_and_an_inconclusive_cloud_have_distinct_outcomes",
+      "workflow": "45b73bb7-ab74-4261-81b8-84116e338c8a"
+    },
+    {
+      "key": "tb33-63c0d54",
+      "passed": true,
+      "program": "moving_mesh",
+      "raw": "79f0fdf131bb0e6a9addc87eaa39683ae74f998134f5eb0262f18e17d5014ec9",
+      "result": "d03013a3d5b0f5c70a6f15fc66af6760849066efd781e1a666d752f20bab1a36",
+      "selector": "three_d::kinetic::contact::predicates::clock::tests::partition_rejects_unsupported_splits_durations_and_levels",
+      "workflow": "6759f63d-8039-4e7e-9afe-ad4e1d0da9a7"
+    },
+    {
+      "key": "tb34-63c0d54",
+      "passed": true,
+      "program": "moving_mesh",
+      "raw": "9cc2d5a7a0c90d037e067d4fb5c98584d89a51ec90bd3efa03ae902c48543edf",
+      "result": "81d2fe6ca8f6dbbf28e003ec65ffa2b942683269dc61071bc19f47be4633f95b",
+      "selector": "three_d::kinetic::contact::predicates::clock::tests::refined_clock_resolves_exposure_with_the_actual_trapezoid_weights",
+      "workflow": "1ca32e7e-345c-446d-8ff8-3a0eed0b808a"
+    },
+    {
+      "key": "tb35-63c0d54",
+      "passed": true,
+      "program": "moving_mesh",
+      "raw": "1067e17d7880a59549876298d0bd15189ff75ff72447b03bb43229c8b3b96f52",
+      "result": "a3cc4a8add5d6601bd43bf88b53565d6580b97d54fd39877cfc8950e0dacefd6",
+      "selector": "three_d::kinetic::contact::predicates::clock::tests::refined_contact_levels_preserve_guards_and_nest_on_the_same_clock",
+      "workflow": "e652454d-a425-40a6-bc58-7dbc18eecc0a"
+    },
+    {
+      "key": "tb36-63c0d54",
+      "passed": true,
+      "program": "moving_mesh",
+      "raw": "d47f23ee0d3d2df54a05fc89733e8b7c023c23366628aed477f9d284381b9772",
+      "result": "bdfd34bc743730dd5546472b5d05a9e3e472ac08b6dc4be461ad6515b81b3ca7",
+      "selector": "three_d::kinetic::contact::predicates::clock::tests::zero_area_at_a_root_and_tangencies_never_supply_an_interior_stage",
+      "workflow": "0621fdc5-128d-4306-8740-ec3034415508"
+    },
+    {
+      "key": "tb16-63c0d54",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "cee1e853010ede0e86dddd115045a69d9bcfe07ce3b63fa1dd0018fc2b5a05a9",
+      "result": "b75716a8ff39100a6ec4ffb1daafda2e2fc3ba15364726fc9a5211259013adce",
+      "selector": "tick_bins::integer_bins_resolve_area_when_absolute_timestamps_round",
+      "workflow": "94de1890-e7f6-4e3c-90e3-20e60cad90be"
+    },
+    {
+      "key": "tb17-63c0d54",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "dc7ec70b0b56b358e57fbdd14c88001f2db4428f9653296d9a1ea3d8602d86a7",
+      "result": "8c213105d137d568d46887372ba0f9f04f49fc45f7e6c8346b47beea12179e3c",
+      "selector": "tick_bins::nested_event_branches_share_physical_bins_and_keep_gcl_separate",
+      "workflow": "bf576950-c3f9-4932-8e63-f572482519e4"
+    },
+    {
+      "key": "tb18-63c0d54",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "12c33cb2444ab797eaa81e8449defcfdfba7a3e70ed5c126e4398598164d697a",
+      "result": "ab41134409cca7c648b4d33425f524c0728c77a683ad82f8d47941666c0e5a76",
+      "selector": "tick_bins::signed_duration_residual_includes_halfway_and_underflow_cases",
+      "workflow": "25ffb899-580f-4cfd-8cfb-8537e16415f7"
+    },
+    {
+      "key": "tb19-63c0d54",
+      "passed": true,
+      "program": "m2c_coupled",
+      "raw": "158d0b450029cb401207950c6313aa5b2defab52a15c4cfbc2007820b7ee0cee",
+      "result": "5ae6f37db23b091db32d1216114d5fafb9d03e388a99f09f876ca4ab22584cf1",
+      "selector": "tick_bins::tick_bins_reject_unrelated_origins_clocks_and_extents",
+      "workflow": "3dd88464-8759-4775-bb8b-d05d19445e7c"
+    }
+  ],
+  "replay_controls": {
+    "test_absent_face_requires_zero_area_flux_correction_and_bounds": {
+      "log": "328c3a3400c1612158b24ea98a2b4f2f6aaee782bf89c7e2f10cfa9a027b167c",
+      "passed": true,
+      "result": "38a90b94847ea37ad2e3f404e8b6ea1db63a87f2965e3a3200067030bbae02ef",
+      "uuid": "03e613c0-2fb9-488a-bcd5-fc18632d68a2"
+    },
+    "test_duration_enclosure_and_clock_bound_are_checked_independently": {
+      "log": "356430e6d9ea313678235ed308c9cf3788c08340feea8a360482f9363c2f9b35",
+      "passed": true,
+      "result": "c9907a9f9f388ec3d734af6b4a62499c49a432214cc50c356014bcfb8a1447d8",
+      "uuid": "f9c726ae-bff0-4f99-8a5e-e16ee2744896"
+    },
+    "test_signed_cancellation_has_positive_absolute_exposure_and_separate_gcl": {
+      "log": "316e13829f93adc70d9de33654b554de049d107b01cf9f4e136c274570b3f6c6",
+      "passed": true,
+      "result": "53defc1a5d2d3bccdc4a3b72b33e67bdcce570fc7c92d2c9e096498c03631295",
+      "uuid": "9e5eba6f-8d92-401c-9696-afb60affd939"
+    },
+    "test_tick_bin_reader_requires_each_half_once_at_the_physical_step_end": {
+      "log": "95d3b4bb09084fdbe6fadf280cbc173d4625c35c653fcef058ef65be8d3d921c",
+      "passed": true,
+      "result": "4de29a23113d1141e8a6071c5403e18efd6297d4506dd887204c092b18208b27",
+      "uuid": "41c02038-f836-47cc-9df1-8e4a6c2f4e19"
+    }
+  },
+  "resources": {
+    "native": {
+      "cpu": 2,
+      "memory": "8Gi",
+      "seconds": 1800
+    },
+    "replay": {
+      "cpu": 1,
+      "memory": "2Gi",
+      "seconds": 240
+    }
+  },
+  "source": "63c0d54eb6dc7cf9516f6f7bc2e9a538ed52b05a"
+}
