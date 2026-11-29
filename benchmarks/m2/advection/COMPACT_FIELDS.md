@@ -50,3 +50,9 @@ Supply `schema` equal to `openmhd-f02-cells-v1`, `time` between zero and one, an
 `absolute_width` defaults to `1/10000000` for each magnetic component. `max_triangles_per_cell` defaults to 200,000 triangle evaluations. The output records the centroid potential, the masked point curl, exact volume and centroid, enclosing intervals for the cell-average field, and the actual triangle count. Interval endpoints are rational strings.
 
 Physical F02 acceptance requires an evolved resolution ladder at $8^3$, $16^3$ and $32^3$ after F01 and the geometric conservation checks pass. The targets are smooth-field order at least 1.8, decreasing tube errors, extrema, magnetic energy, topology diagnostics and comoving drift at most $10^{-10}$.
+
+## Measured reference checks
+
+All 11 tests passed in separate REANA workflows. They include independent volume integrals, cells cut by the edge of the support, all three tube orientations, and explicit checks at the tube axis and edge. Eight additional workflows evaluated the sphere and the three tubes at the beginning and end of one crossing. Each used an interior cell and a cell outside the support. Their comoving centroid fields and cell-average intervals matched exactly between times 0 and 1. [Executed tests and workflow identities](../../../tests/reference/m2c_compact_fields/ded4e17440/index.json)
+
+For those cells the widest magnetic component interval was $2.94\times10^{-39}$ for the sphere and below $5.00\times10^{-8}$ for every tube, against the requested absolute width of $10^{-7}$. The periodic box magnetic energies in code units were $2.15092\times10^{-7}$ for the sphere and $1.41372\times10^{-7}$ for each tube. These are analytic endpoint measurements. The moving-solver transport errors require a physical evolution. [Sixteen cell snapshots and exact bounds](../../../tests/reference/m2c_compact_fields/ded4e17440/endpoints.json)
