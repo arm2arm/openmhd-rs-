@@ -23,3 +23,7 @@ Each entry uses its own REANA workflow, two threads, 8 GiB, the original crossin
 | Jitter seed 20261122 | Rigid comoving, imposed background | 8³ | Reproduce the original discrete potential and magnetic field and the harmonic gauge increment. |
 
 All four cases must pass their registered per-case checks, including the stage and final mean-field bounds. A passing pilot permits the 32³ fixed comparison and the 16³ deforming comparison. The complete F01 decision still requires all meshes, means and motions against the published criteria. The separately named result format records the pilot identity in both successful and failed outputs.
+
+## Executable
+
+REANA built this pilot from revision `8c14512` with Rust 1.85.1. Formatting, workspace Clippy with warnings denied, release compilation and test discovery passed. The binary takes the profile name as its fourth argument after the input, output and thread count. The independent reader checks the recorded profile and uses the per-cell arrays to recompute the magnetic and potential errors. [Build records and Linux executable](../../../tests/reference/m2c_compact_donor/8c145121d0/build-index.json) · [Paired comparison](compare_donor_pilot.py)
