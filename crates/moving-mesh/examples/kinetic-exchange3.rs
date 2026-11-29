@@ -59,7 +59,12 @@ fn full_cloud_positive(
 }
 
 fn main() -> Result<()> {
-    let mut args = std::env::args().skip(1);
+    let args: Vec<_> = std::env::args().skip(1).collect();
+    Ok(mhd_parallel::run_cli(&args, run)?)
+}
+
+fn run(args: &[String]) -> Result<()> {
+    let mut args = args.iter().cloned();
     let first = token(&mut args)?;
     let (level, sampling, macro_count): (u8, Option<FaceSampling3>, u32) =
         if first == "--macro-parts" {
