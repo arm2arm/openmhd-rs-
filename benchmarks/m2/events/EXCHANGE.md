@@ -110,6 +110,14 @@ Reuse the published `p-28-1-012` measurements. For each other path, require its 
 
 Independent replays passed for 16 additional level-10 baselines. Every trajectory took 1,147 intervals and sampled the positive-area face at 121 stages. The largest upper bounds on relative area and absolute centroid-mass error were $1.98\times 10^{-7}$ and $7.85\times 10^{-6}$ respectively. These results cover the single prescribed trajectory for each path. The earlier calibration supplies a seventeenth baseline. The spacetime reference for `p-28-0-012` was pending at this release. [Per-path measurements](../../../tests/reference/m2_event_bin_comparison/d55c15ed72/short-family-baselines-16.json) · [Original outputs and independent replays](../../../tests/reference/m2_event_bin_comparison/d55c15ed72/short-family-baselines-16.tar.gz)
 
+### Dyadic refinement for the two wider events
+
+For $\epsilon=2^{-9}$ and $2^{-16}$, measure the same prescribed 69-generator trajectory at levels 8, 9 and 10 of the contact-refined clock. The macrostep duration, initial gas and magnetic scales, geometry, and independent 138-snapshot surface reference stay fixed for a given path. At each level, replay the native stages independently and integrate the original flux stream in all 130 physical-time bins, including the two exterior bins.
+
+Use the published fixed-macro refinement test. Require positive-area samples at every level, the finest-level exposure and flux limits, and strict decreases in both successive fixed-scale surface-error intervals. The upper bound on the finer error must be below the lower bound on the coarser error. Keep a plateau or a failed limit in the results. Changing the number of full macrosteps is a separate test. [Fixed-macro comparison](compare_event_bins.py)
+
+First run the central shift with axis order `012` for each width. After that width passes its three-level comparison, repeat it for the other registered shifts and permutations as their checked material states and original spacetime integrals become available. Each width has 18 paths. Run each level separately with two Rayon threads and 4 GiB, and each independent replay, bin comparison and three-level reduction with one CPU and 4 GiB. Use the same 7,200-second native and review budgets as the short-event campaign. [Thread reproducibility measurement](../../../tests/reference/m2_event_thread_scaling/2274d337f3/one-macro.json)
+
 ### Threaded mesh reconstruction during flux sampling
 
 `kinetic-exchange3 --threads N --macro-parts 1 10 ...` uses a scoped Rayon team to clip independent cells of each moving mesh. Assembly proceeds in generator-ID order. The outer time loop evaluates the stages in order and accumulates the Heun weights in that same order. Omitting `--threads` selects one thread.
