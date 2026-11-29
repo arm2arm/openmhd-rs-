@@ -6,7 +6,7 @@
 dark matter/stars, self-gravitating gas and a published multiphase ISM/star
 formation model. [The staged goal](GALAXY_MERGER_PLAN.md) extends this roadmap
 with gravity/particle, ISM and equilibrium-galaxy gates. M1, M2a static geometry and M2b static spatial operators have scoped acceptance.
-M2c is in progress. It couples gas and magnetic evolution to moving 3D faces.
+M2c is in progress. It couples gas and magnetic evolution to moving 3D faces. The [29 November research handoff](galaxy/RESEARCH_HANDOFF_20261129.md) records the pause, saved outputs and next decision.
 The smooth translating and laboratory-stationary helices passed their 8³–32³ spatial ladders. Their finest relative L1 magnetic-field errors were 0.216% and 0.522%, respectively. One-box field transport, coupled evolution across face connectivity changes, and the 3D blast and vortex benchmarks remain open.
 Collisionless gravity has its own validation sequence.
 

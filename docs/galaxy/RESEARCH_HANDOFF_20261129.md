@@ -1,0 +1,40 @@
+# Research handoff · 29 November 2026
+
+Research is paused at M2c, moving three-dimensional MHD. The immediate open question is whether transporting the centroid vector potential across a deforming mesh gives the required magnetic-field accuracy and decreasing divergence under refinement. The solver source, accepted milestones and experimental profiles have separate records. [Roadmap](../ROADMAP.md) · [F01 numerical protocol](../../benchmarks/m2/advection/EVOLUTION.md)
+
+## Where the evidence stands
+
+| Area | Result at the pause |
+| --- | --- |
+| M0 and M1 | The numerical specification and the named periodic fixed/rigid 2.5D reference have scoped acceptance. [M0 review](../M0_AI_REVIEW.md) · [M1 review](../M1_FINAL_OUTPUT_ARCHIVE_REVIEW.md) |
+| M2a and M2b | Static 3D Voronoi geometry and revision 2 of the static spatial operators have scoped acceptance. [M2a decision](../../tests/reference/m2a_static_geometry/acceptance.json) · [M2b decision](../../tests/reference/m2b_static_operators/acceptance.json) |
+| M2c prescribed motion (M02) | Six smooth shear trajectories and 54 transient shared-face paths passed the registered periodic checks. [Measurements and scope](https://github.com/arm2arm/openmhd-rs-/blob/d179112e8b01a6cc1a6c16f4c073ed9133070351/tests/reference/m2_prescribed_motion/20261129-m02.json) |
+| M2c original one-box transport (F01) | At the pause, all 48 crossings at 8³ and 16³, and 16 fixed or rigid crossings at 32³, had completed. Of 15 independently reviewed three-level comparisons, five passed and ten missed the divergence requirement. All 15 passed their magnetic-field and mean-field checks. [8³ outputs](../../tests/reference/m2c_one_box_transport/bc35d81047/physical-n8.json) · [16³ outputs](../../tests/reference/m2c_one_box_transport/bc35d81047/physical-n16.json) · [32³ fixed and rigid outputs](../../tests/reference/m2c_one_box_transport/bc35d81047/20261129-checkpoint/n32-fixed-and-comoving.json) · [Individual refinement decisions](../../tests/reference/m2c_one_box_transport/bc35d81047/ladders) |
+| M2c wave initialization (C02) | The independent comparisons passed at 16³ and 32³. At 64³ both native initializations finished. Their two independent comparisons were created and were still unstarted at pause. The standing and travelling native UUIDs are `4482f2f2-6021-44c9-8bbd-4f1518f601df` and `82c54513-374d-4170-b66d-48ea0bd85a52`. [Wave and motion research branch](https://github.com/arm2arm/openmhd-rs-/pull/64) |
+| M3 parallel reference | The global-timestep single-node MPI/Rayon comparisons and the separate MPI/OpenMP gravity-kernel measurements are recorded. Distributed tessellation, inter-node scaling and local timesteps remain open. [Parallel results](../M3_SINGLE_NODE_EXTENSION.md) · [Sparse halo results](../M3_SPARSE_HALOS.md) |
+
+## Transport pilot and geometry timings
+
+At 16³ on the original deforming jittered mesh, the normalized magnetic-field error was 0.22955. The transported-potential term contributed 0.21844 in the same norm and the spatial curl term contributed 0.01989. These are norms of vector terms. The measured field and signed error are visible in the retained three-dimensional comparison. [Error decomposition](../../benchmarks/m2/advection/EVOLUTION.md#isolating-spatial-curl-and-potential-transport) · [3D figure](../images/m2c_moving/f01-deforming-n16.png)
+
+The opt-in compact-donor pilot passed its release build, 36 native regressions, six driver tests and three tests of the comparison rules. Two fixed-mesh crossings finished before the running-workflow inventory. Their native reports contain the following measurements for jitter seed 2026112701 and zero background field. Each pair of numbers gives 8³ followed by 16³. [Build and binary](../../tests/reference/m2c_compact_donor/8c145121d0/build-index.json) · [45 test results](../../tests/reference/m2c_compact_donor/8c145121d0/controls.json) · [Two native crossings and raw arrays](../../tests/reference/m2c_compact_donor/8c145121d0/two-fixed-crossings.json)
+
+| Native measurement | Original donor, 8³ → 16³ | Compact donor, 8³ → 16³ |
+| --- | ---: | ---: |
+| Normalized magnetic-field L1 | 0.80508 → 0.23352 | 0.53145 → 0.12227 |
+| Reduced-potential L1 | 0.59755 → 0.17099 | 0.34315 → 0.08762 |
+| Limited-face divergence RMS | 1.14565 → 1.71942 | 2.94810 → 1.94188 |
+| Mean-face divergence RMS | 0.70248 → 1.73547 | 1.62552 → 2.03913 |
+| Cell least-squares divergence RMS | 0.55883 → 1.17796 | 1.29442 → 1.38272 |
+
+The compact donor improved both field errors at each resolution. Its mean-face and cell least-squares divergence RMS increased at the first refinement. The registered pilot requires all three divergence measures to decrease. The independent paired review and the two other pilot crossings are deferred. The available measurements give no basis for expanding the compact-donor campaign. [Prospective criteria](../../benchmarks/m2/advection/COMPACT_DONOR.md)
+
+Reusing the first Voronoi diagram when computing polygon covariances produced byte-identical native geometry inputs at each of six measured epochs. The median epoch speedups ranged from 1.44× to 1.76× across 8³, 16³ and 32³. At 32³ the measured pairs were 6.07 s → 3.50 s and 13.65 s → 9.45 s. These timings cover geometry construction for one epoch. Whole-crossing runtime for this optimization is unmeasured. [Three controls, six timings and raw records](../../tests/reference/m2c_compact_donor/8c145121d0/geometry-ridges.json)
+
+## Running work and restart
+
+The authenticated REANA inventory at **11:59 UTC** identified eight running workflows. All eight were original 32³ F01 deforming crossings, one for each of four meshes and two mean fields. Ten local launchers were retired. Collection from this point uses only GETs against the recorded original UUIDs. Each of these crossings was launched with two CPU threads, 8 GiB and a 7,200-second command timeout. An unfinished trajectory gives the time reached and provides no final error or convergence verdict. [Frozen workflow inventory](../../tests/reference/m2c_one_box_transport/bc35d81047/20261129-checkpoint/inventory.json)
+
+1. Read the eight terminal records and their available outputs before considering further jobs. Match the original UUID and input hashes. Preserve interrupted trajectories as partial observations.
+2. Use the two saved fixed compact-donor crossings for the independent paired comparisons. Investigate the increasing mean-face and cell least-squares divergence before expanding the pilot. The two unstarted compact pilot workspaces have base names of 65 and 67 characters. The host adapter accepts at most 63. Reconcile their existing UUIDs before any later launch.
+3. Two 64³ wave comparison workspaces have partially uploaded inputs. Check them against their existing staged hashes and UUIDs when resuming. Full F02, C01 and coupled C02 crossings depend on the F01 gate. The full moving-MHD merger remains open. [Transport research](https://github.com/arm2arm/openmhd-rs-/pull/63) · [Wave and motion research](https://github.com/arm2arm/openmhd-rs-/pull/64) · [F02 preparation](https://github.com/arm2arm/openmhd-rs-/pull/65)

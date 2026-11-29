@@ -1,0 +1,100 @@
+{
+  "active_originals": {
+    "n32-fresh-a-deforming-imposed": {
+      "created": "2026-11-29T10:46:28",
+      "id": "d37e1da3-8243-44bd-9965-97d845f34cbe",
+      "name": "openmhd-f01-c3ff2b0-5a4150551-n32-fresh-a-deforming-imposed.1",
+      "status": "running"
+    },
+    "n32-fresh-a-deforming-zero": {
+      "created": "2026-11-29T10:46:27",
+      "id": "c397a3cc-5b3b-4a9f-8666-182615051f19",
+      "name": "openmhd-f01-c3ff2b0-9ef6bcf84-n32-fresh-a-deforming-zero.1",
+      "status": "running"
+    },
+    "n32-fresh-b-deforming-imposed": {
+      "created": "2026-11-29T10:46:36",
+      "id": "8e37f188-f6ea-438e-9b53-4e1514f00d24",
+      "name": "openmhd-f01-c3ff2b0-54b88c587-n32-fresh-b-deforming-imposed.1",
+      "status": "running"
+    },
+    "n32-fresh-b-deforming-zero": {
+      "created": "2026-11-29T10:46:34",
+      "id": "0b709957-e281-48fc-8039-fc5320fbe835",
+      "name": "openmhd-f01-c3ff2b0-9848759a0-n32-fresh-b-deforming-zero.1",
+      "status": "running"
+    },
+    "n32-original-deforming-imposed": {
+      "created": "2026-11-29T10:46:19",
+      "id": "f0553ef0-9333-46a5-a488-f795e7d9e2a3",
+      "name": "openmhd-f01-c3ff2b0-dd64872f1-n32-original-deforming-imposed.1",
+      "status": "running"
+    },
+    "n32-original-deforming-zero": {
+      "created": "2026-11-29T10:46:19",
+      "id": "acc3a0ee-b77e-486a-99da-670b663aa6db",
+      "name": "openmhd-f01-c3ff2b0-acfb66601-n32-original-deforming-zero.1",
+      "status": "running"
+    },
+    "n32-regular-deforming-imposed": {
+      "created": "2026-11-29T10:46:07",
+      "id": "59c84c6d-6727-4d56-a862-c449796b79c0",
+      "name": "openmhd-f01-c3ff2b0-70934aa63-n32-regular-deforming-imposed.1",
+      "status": "running"
+    },
+    "n32-regular-deforming-zero": {
+      "created": "2026-11-29T10:46:07",
+      "id": "dc85dd90-ecdf-4e24-87e6-a8cfd4ab2a08",
+      "name": "openmhd-f01-c3ff2b0-5293c84e6-n32-regular-deforming-zero.1",
+      "status": "running"
+    }
+  },
+  "as_of_utc": "2026-11-29T11:59:53.920810+00:00",
+  "deferred_unstarted": {
+    "openmhd-f01-compact-8c145121d0-n8-original-comoving-imposed-fb0b37f.1": {
+      "created": "2026-11-29T11:55:42",
+      "id": "d1df2f81-8d10-4fa0-a04f-c43c063e6015",
+      "name": "openmhd-f01-compact-8c145121d0-n8-original-comoving-imposed-fb0b37f.1",
+      "status": "created"
+    },
+    "openmhd-f01-compact-8c145121d0-n8-original-deforming-zero-c1bc15b.1": {
+      "created": "2026-11-29T11:55:42",
+      "id": "10971cd0-6c9d-483a-8445-7c34c9b739e1",
+      "name": "openmhd-f01-compact-8c145121d0-n8-original-deforming-zero-c1bc15b.1",
+      "status": "created"
+    },
+    "openmhd-m2c-c02-indexed-69e5e1d2-64-standing-compare.1": {
+      "created": "2026-11-29T11:00:12",
+      "id": "1f38b9ad-6c8a-4c78-8554-423d59756c93",
+      "name": "openmhd-m2c-c02-indexed-69e5e1d2-64-standing-compare.1",
+      "status": "created"
+    },
+    "openmhd-m2c-c02-indexed-69e5e1d2-64-travelling-compare.1": {
+      "created": "2026-11-29T10:59:45",
+      "id": "0173d5fa-2c73-471c-b8ff-e00b15f76326",
+      "name": "openmhd-m2c-c02-indexed-69e5e1d2-64-travelling-compare.1",
+      "status": "created"
+    }
+  },
+  "pending_f01_review": {
+    "created": "2026-11-29T11:04:03",
+    "id": "fe57df0a-a071-49ac-9f51-58912b700a18",
+    "name": "openmhd-f01-review-8cca9fdb2-fresh-a-comoving-imposed.1",
+    "status": "pending"
+  },
+  "project_queue_as_observed": {
+    "created": 25,
+    "pending": 14,
+    "queued": 1,
+    "running": 8
+  },
+  "reana_scope": {
+    "existing_running": 8,
+    "post_pause_cancel": 0,
+    "post_pause_restart": 0,
+    "post_pause_submit": 0
+  },
+  "research_branch": "feature/m2c-one-box-transport",
+  "schema": "openmhd-research-pause-v1",
+  "science_revision": "8c145121d00150e652d6f4bff16d6e5758f29e4a"
+}
