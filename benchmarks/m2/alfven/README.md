@@ -156,6 +156,10 @@ The native builder retains every image within $2R$, including equality, and clip
 
 The large-geometry build passed all 141 selected REANA workflows, including the seven irregular-mesh controls and ten explicitly selected release-scale tests. On the default build all 15 native tests reported a pass. REANA marked 14 workflows finished and one failed after its workflow service logged a database hostname lookup error. The original failed workflow and its native output are both retained. [Large-geometry results](../../../tests/reference/m2c_oblique_wave/69e5e1d2ea/large-controls.json) · [Default-build outcomes](../../../tests/reference/m2c_oblique_wave/69e5e1d2ea/default-original-outcomes.json)
 
+The affected default-build selector ran again on the same executable and input files. REANA finished the job and the test passed. The 14 original finished workflows and this rerun cover all 15 selectors. [Per-selector results and original failure](../../../tests/reference/m2c_oblique_wave/69e5e1d2ea/default-reconciled-controls.json).
+
+At $16^3$ the indexed build initialized both the travelling and standing waves on the jittered mesh. An independent comparison checked all 4,096 cells and 32,404 shared faces in each state. The maximum relative volume difference was $2.70\times10^{-16}$. Both comparisons recorded zero scaled mean-field error. The volume-weighted magnetic field error relative to the analytic wave was 0.34554 of its amplitude at the initial time. [Initial measurements, native outputs and independent comparisons](../../../tests/reference/m2c_oblique_wave/69e5e1d2ea/initial-n16-jitter.json).
+
 ## Mesh motion and timestep caps for full-period evolution
 
 Each of the eight measured generator catalogs supplies three trajectories. The fixed trajectory preserves every byte of the original catalog. The rigid trajectory gives every generator the same velocity $(2,-1,0.5)$ in the unit periodic cube. The deforming trajectory follows the M02 prescribed shear. For a generator initially at $(x_0,y_0,z_0)$ its constant velocity is

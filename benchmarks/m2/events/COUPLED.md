@@ -128,6 +128,8 @@ Start at the box anchor and accumulate the displacements using the recorded bina
 
 The prospective limits are $10^{-10}$ of each axis length for the origin, $10^{-10} L_{\max}B_{\rm scale}$ for the offset, and the existing $10^{-9} B_{\rm scale}$ for the magnetic mean. The stored mean must agree with the independently reconstructed value within $2\times10^{-12} B_{\rm scale}$. The replay uses 60-digit decimal arithmetic on the exported binary64 inputs and records separate worst errors and times for the predictor and corrector. The local potential and cleaning-field evolution have their own moving-MHD field tests.
 
+The independent replay passed on all 638 stages of the 319-step trajectory and all 1,270 stages of the 635-step trajectory. Across both runs the largest scaled origin error was below $3.20\times10^{-15}$, the offset error was below $9.32\times10^{-17}$ and the mean-field error was below $1.69\times10^{-17}$. Both trajectories crossed the periodic boundary in the negative $y$ direction. [Five reviewer controls](../../../tests/reference/m2_event_stage_moments/60a562b249/full-contact/advective-origin-controls.json) · [319-step replay](../../../tests/reference/m2_event_stage_moments/60a562b249/full-contact/advective-origin-level-8.json) · [635-step replay](../../../tests/reference/m2_event_stage_moments/60a562b249/full-contact/advective-origin-level-9.json).
+
 To replay a complete branch, supply its published report, SHA-256 digest, adjacent evidence archive and trajectory parts. Run `python3 -B benchmarks/m2/events/review_advective_origin.py <level-report.json> <report-sha256> <new-output.json>`.
 
 ## C01 uniform magnetized gas through a transient face
