@@ -1,0 +1,84 @@
+{
+  "inputs": {
+    "area/evidence.tar.gz": {
+      "bytes": 59481,
+      "parts": [
+        "area-evidence.tar.gz.part0000"
+      ],
+      "sha256": "50f07877842c7b59c834fcbadeb30cac850116ad3c94bb9e9a5d737b5435cf3c"
+    },
+    "area/family.json": {
+      "bytes": 508,
+      "parts": [
+        "area-family.json.part0000"
+      ],
+      "sha256": "81833577df4f0537f166904635ccf1349537fc132762e3700bafcebbfa281ebf"
+    },
+    "area/index.json": {
+      "bytes": 150267,
+      "parts": [
+        "area-index.json.part0000"
+      ],
+      "sha256": "f87152ecf0a61c96df005e6f4d93e68ed9015501d5cef9c88d9569ede5e711cc"
+    },
+    "area/reduction.json": {
+      "bytes": 1814,
+      "parts": [
+        "area-reduction.json.part0000"
+      ],
+      "sha256": "eb019feef514e6edfb7dbda16a070fb4f34d31e464cb60c3b9af99ab317c2486"
+    },
+    "presence/evidence.tar.gz": {
+      "bytes": 1154216,
+      "parts": [
+        "presence-evidence.tar.gz.part0000",
+        "presence-evidence.tar.gz.part0001"
+      ],
+      "sha256": "8b153e4b4f282ddb63362d667b6f6e90da4a6c49534c1341d760a527c153bc2e"
+    },
+    "presence/index.json": {
+      "bytes": 108270,
+      "parts": [
+        "presence-index.json.part0000"
+      ],
+      "sha256": "867c5d460d460e85aff98e5aaa0eb5223f2874a64e61ec4b58f21d7a03246ada"
+    },
+    "surface/evidence.tar.gz": {
+      "bytes": 1065259,
+      "parts": [
+        "surface-evidence.tar.gz.part0000",
+        "surface-evidence.tar.gz.part0001"
+      ],
+      "sha256": "316edbee4e2abf48985ce8f2385a38f28228acdb518c22962edb74b8f9bd837c"
+    },
+    "surface/index.json": {
+      "bytes": 63533,
+      "parts": [
+        "surface-index.json.part0000"
+      ],
+      "sha256": "f1af5ec04b4f7009a61d25b9c628795c5c9d7184a80e70a59b565d7cd59dc3f6"
+    }
+  },
+  "receipt": {
+    "inputs": "4482a6109be1f29be2ef556792d1119b4ad8c617d4db8866802a70ae498a8c83",
+    "outputs": {
+      "family.json": {
+        "bytes": 1339,
+        "sha256": "c8e34854cd31afb2e576397b0758f58df4155658bd1c88bbfa673a961a298188"
+      }
+    },
+    "spec": "a53a0d551917e3f8eb3239ce2dd391129c3e00786d6f27a1408c9d840cb42b91",
+    "uuid": "3a853bfd-5fc5-4f0a-9e6d-2616e3aadbe0",
+    "workflow": "openmhd-s20-surf-j-a78907b-a78907b-316edbee.1"
+  },
+  "review_sha256": "3a206e3ca672441c601081e9faf8aff448655ea95e2a44b9b1e1cfeaf99ae8c6",
+  "review_source": "a78907b286a53e3dedf5f767ce41358bdbcc6231",
+  "source": "a78907b286a53e3dedf5f767ce41358bdbcc6231",
+  "terminal": {
+    "id": "3a853bfd-5fc5-4f0a-9e6d-2616e3aadbe0",
+    "name": "openmhd-s20-surf-j-a78907b-a78907b-316edbee",
+    "status": "finished",
+    "version": 1,
+    "workflow": "openmhd-s20-surf-j-a78907b-a78907b-316edbee.1"
+  }
+}

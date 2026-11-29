@@ -1,0 +1,48 @@
+{
+  "cases": 54,
+  "channels": [
+    "sweep",
+    "mass",
+    "momentum_x",
+    "momentum_y",
+    "momentum_z",
+    "energy",
+    "induction_x",
+    "induction_y",
+    "induction_z"
+  ],
+  "comparisons_by_gauss_order": {
+    "12": 162,
+    "16": 162,
+    "8": 162
+  },
+  "controls": 11,
+  "interior_geometries": 162,
+  "largest_gap_per_area": {
+    "energy": 2.0350257822659474e-16,
+    "induction_x": 1.5254960158522698e-17,
+    "induction_y": 9.436753911533842e-18,
+    "induction_z": 2.154645526521393e-17,
+    "mass": 5.1357239077970717e-17,
+    "momentum_x": 4.39979206188309e-16,
+    "momentum_y": 4.51067994906395e-16,
+    "momentum_z": 3.3828115814715884e-16,
+    "sweep": 1.291146271536145e-18
+  },
+  "largest_signed_interval_width_per_area": {
+    "energy": 9.744182849150101e-05,
+    "induction_x": 1.2219087325817812e-05,
+    "induction_y": 6.109585124832044e-06,
+    "induction_z": 1.8328522870263283e-05,
+    "mass": 5.8015140914847885e-05,
+    "momentum_x": 1.160315217423764e-05,
+    "momentum_y": 5.801841160250371e-06,
+    "momentum_z": 2.900951688991531e-06,
+    "sweep": 6.109481915936646e-05
+  },
+  "maximum_fraction_of_roundoff_allowance": 0.0037103414564876682,
+  "original_workflows": 66,
+  "passed": true,
+  "schema": "s20-instantaneous-surface-family-v1",
+  "source": "a78907b286a53e3dedf5f767ce41358bdbcc6231"
+}

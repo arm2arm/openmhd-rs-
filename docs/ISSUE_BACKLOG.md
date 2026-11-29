@@ -85,6 +85,5 @@ remain authoritative for reproducing earlier executions.
 
 ## Administrative work before a licensed software release
 
-- Review compatibility of the existing MIT `LICENSE` with dependencies and any imported code.
-- Define contribution/review policy and acknowledge source-code dependencies.
-- Add CITATION.cff and release metadata when code/reproducible results exist.
+- Follow the [contribution and review policy](../CONTRIBUTING.md) and update the [license inventory](DEPENDENCIES.md) for changed dependencies or imports.
+- Use the [software citation](../CITATION.cff) and add the release tag and artifact-specific notices when preparing a release.

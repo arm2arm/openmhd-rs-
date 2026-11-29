@@ -1,0 +1,1221 @@
+# OpenMHD-RS prompt history
+
+This log records the project owner's requests, questions, decisions, and commands. Times are UTC. Each distinct submission has its own entry, including repeated approvals. The wording and line breaks come from the retained conversations.
+
+The initial backfill covers **275 submissions** from **2026-11-03 through 2026-11-28** (116 Codex CLI, 53 Claude Code, and 106 Orca). Copies of the same submission across histories were matched once. Credentials and private service addresses have explicit redactions. An attachment is described alongside its prompt.
+
+**Earlier design discussion.** The November 3 handoff preserves a summary of the founding ChatGPT conversation. Its original transcript was unavailable for this backfill. The repository also preserves the written kickoff prompt. [Founding decisions](docs/CODEX_HANDOFF.md#conversation-decisions-in-chronological-order) · [Original Codex kickoff prompt](codex/FIRST_TASK.md)
+
+**Ongoing tracking.** Append new human project prompts and decisions under their UTC date using the same timestamp and source format. Keep quoted questions with their answers. Mark credentials, private endpoints, and attachments in place.
+
+**Jump to** [Nov 3](#2026-11-03) · [Nov 9](#2026-11-09) · [Nov 16](#2026-11-16) · [Nov 23](#2026-11-23) · [Nov 28](#2026-11-28)
+
+## 2026-11-03
+
+**12:55:32 · Codex CLI**
+
+> https://github.com/arm2arm/openmhd-rs-/issues/1 so start with this
+
+**13:02:46 · Codex CLI**
+
+> ok what are you doing?
+
+**16:25:32 · Codex CLI**
+
+> try again
+
+**16:41:57 · Codex CLI**
+
+> ok what is the next steps? can we implement 2D simple case?
+
+**17:21:42 · Codex CLI**
+
+> 1, 2, 3 do them
+
+**17:23:05 · Codex CLI**
+
+> did you push implementation to GITHUB?
+
+## 2026-11-04
+
+**07:09:39 · Codex CLI**
+
+> continue
+
+**07:32:39 · Codex CLI**
+
+> how to run it on my mac?
+
+**07:35:55 · Codex CLI**
+
+> very good, test is done, add those images as a docs with explanations how it was run. nd merge to main
+
+**07:41:32 · Codex CLI**
+
+> cool, now go and implement further
+
+**07:41:45 · Codex CLI**
+
+> is M0 finished?
+
+**07:42:06 · Codex CLI**
+
+> is M0 finished? what is left?
+
+**07:58:04 · Codex CLI**
+
+> can we close M0 ?
+
+**08:14:50 · Codex CLI**
+
+> ok
+
+**08:16:30 · Codex CLI**
+
+> - Use a separate review agent and label it as an AI review
+
+**09:30:38 · Codex CLI**
+
+> how is the https://github.com/arm2arm/openmhd-rs-/issues/3
+
+**09:32:40 · Codex CLI**
+
+> ok do it and close
+
+**09:38:50 · Codex CLI**
+
+> good go for #4
+
+**10:09:25 · Codex CLI**
+
+> good, go ahead
+
+**10:27:53 · Codex CLI**
+
+> go ahead #6
+
+**14:00:16 · Codex CLI**
+
+> any new test plots are done?
+
+**14:01:01 · Codex CLI**
+
+> ok go ahead
+
+**14:21:44 · Codex CLI**
+
+> cool, go ahead and develop further
+
+**14:22:36 · Codex CLI**
+
+> on what test or task are you working?
+
+## 2026-11-05
+
+**05:18:04 · Codex CLI**
+
+> which stage is developement?
+
+**05:24:04 · Codex CLI**
+
+> ok go ahead and finilize  M1 implementation
+
+**09:03:35 · Codex CLI**
+
+> how long will ake your current implementtion? any time estimates
+
+**09:18:02 · Codex CLI**
+
+> any progress estimation ?
+
+**09:34:47 · Codex CLI**
+
+> any time estimation ?
+
+**10:12:26 · Codex CLI**
+
+> we are going to turnoff laptop, any progress to finish this task ?
+
+**12:07:41 · Codex CLI**
+
+> ok continue
+
+**12:09:59 · Codex CLI**
+
+> ok continue
+
+**12:49:43 · Codex CLI**
+
+> what project are you working for ?
+
+**13:47:23 · Codex CLI**
+
+> ny progress?
+
+**13:47:58 · Codex CLI**
+
+> is your code restartable and chek pointing capabiliry?
+
+**13:58:42 · Codex CLI**
+
+> do recommended
+
+**15:05:11 · Codex CLI**
+
+> what is the status of implementation ?
+
+**20:13:06 · Codex CLI**
+
+> https://github.com/arm2arm/openmhd-rs-/issues/7 is it implemented if not do it.
+
+**20:13:23 · Codex CLI**
+
+> can we delete this work tree?
+
+**20:23:10 · Codex CLI**
+
+> yes
+
+**21:02:39 · Codex CLI**
+
+> how log will take the run?
+
+**21:04:12 · Codex CLI**
+
+> do you have any plots to show?
+
+**21:34:47 · Codex CLI**
+
+> any progress?
+
+**22:42:33 · Codex CLI**
+
+> how long will take this run ?
+
+## 2026-11-06
+
+**00:23:24 · Codex CLI**
+
+> how long will take the runs
+
+**02:30:30 · Codex CLI**
+
+> any plots are ready so we can inspect
+
+**02:35:14 · Codex CLI**
+
+> any estimages on finishing?
+
+## 2026-11-08
+
+**11:24:47 · Codex CLI**
+
+> ok wha is the status of develeopment? We can see that the tests are becoming too long, on laptop, we want to move tests to reana. we can give you reana key and server so you can run all tests on reana kubernetes backend. is it doable?
+
+**11:26:11 · Codex CLI**
+
+> here is the connection info : export REANA_SERVER_URL=[private endpoint redacted]
+> export REANA_ACCESS_TOKEN=[credential redacted]
+
+**11:28:45 · Codex CLI**
+
+> here is the examples how to run jobs on reana: https://gitlab-p4n.aip.de/esacchi/reana-test/-/tree/drp-ori
+
+**13:44:25 · Codex CLI**
+
+> ok continue to implement M0/M1 I don't know where we are now
+
+**13:53:48 · Codex CLI**
+
+> for reana jobs , for performance  you can use up to 64GB ram and 24 cores
+
+**14:13:09 · Codex CLI**
+
+> what is the current situation?
+
+**14:20:42 · Codex CLI**
+
+> status of the runs?
+
+**14:32:05 · Codex CLI**
+
+> which test is running so long?
+
+**14:34:13 · Codex CLI**
+
+> should not run this in parallel? to speedup
+
+**14:58:06 · Codex CLI**
+
+> try 24 cores for complex tests. we need to speedup stuff really
+
+**16:00:14 · Codex CLI**
+
+> continue development
+
+**16:43:03 · Codex CLI**
+
+> whats the next milestone to develop?
+
+**16:46:49 · Codex CLI**
+
+> pass m1 gates and merge to main
+
+**16:47:12 · Codex CLI**
+
+> good keep going
+
+**16:55:37 · Codex CLI**
+
+> we have on reana 3 running  jobs,  2 of them are very slow, why?
+
+**17:54:56 · Codex CLI**
+
+> ok, status?
+
+**18:01:05 · Codex CLI**
+
+> ok do it
+
+**18:19:24 · Codex CLI**
+
+> is make sense to keep still running  openmhd-original-20261108
+
+**18:21:13 · Codex CLI**
+
+> can u stop those
+
+**18:32:13 · Codex CLI**
+
+> openmhd-candidate-20261108 also stop
+
+**19:23:40 · Codex CLI**
+
+> ok
+
+**19:26:48 · Codex CLI**
+
+> on what are u working
+
+**19:30:16 · Codex CLI**
+
+> can u estimate when it will finish?
+
+**19:32:20 · Codex CLI**
+
+> do we need need to run so long tests? can we fix based on short tests??
+
+**19:33:27 · Codex CLI**
+
+> good do it and stop long unnecessary tests for now
+
+**19:37:31 · Codex CLI**
+
+> good, are u working on fix?
+
+**19:51:06 · Codex CLI**
+
+> are u working on solutions?
+
+**20:04:37 · Codex CLI**
+
+> is it physics implementation wrong or programming is wrong
+
+**20:12:06 · Codex CLI**
+
+> let me know progress
+
+**20:23:41 · Codex CLI**
+
+> so whats the reson of error dive deep
+
+**20:33:57 · Codex CLI**
+
+> so continue tests to fix the code, we need results
+
+**20:53:30 · Codex CLI**
+
+> so whats next?
+
+**20:55:21 · Codex CLI**
+
+> ok go,
+
+**20:58:53 · Codex CLI**
+
+> are last developments committed?
+
+**21:09:24 · Codex CLI**
+
+> are u able to understand the implementation like in Springels paper on arepo? use that formalizms
+
+**21:23:15 · Codex CLI**
+
+> so what's the plan now?
+
+**21:24:45 · Codex CLI**
+
+> ok make bug reports on steps  and continue  devs tomorrow
+
+## 2026-11-09
+
+**06:23:39 · Codex CLI**
+
+> continue
+
+**06:50:22 · Codex CLI**
+
+> so whats the next
+
+**06:51:43 · Codex CLI**
+
+> ok do it
+
+**07:16:04 · Codex CLI**
+
+> go ahead and investigate
+
+**07:42:26 · Codex CLI**
+
+> do we stack with solution?
+
+**07:53:29 · Codex CLI**
+
+> ok how you can proceed furtger? we are stack on this task think deeper find a solu, we need to finish code
+
+**08:37:18 · Codex CLI**
+
+> try again
+
+**09:58:58 · Codex CLI**
+
+> can u merge to main the arm2arm/m1-run-alfv-n-wave-and-field-loop-benchmarks branch ?
+
+**10:07:07 · Codex CLI**
+
+> ok so whats the now situaion
+
+**10:14:14 · Codex CLI**
+
+> For B stability , I suppose you're using Powell with Dedner cleaning?
+
+**10:41:12 · Codex CLI**
+
+> so why shock is failing in : https://github.com/arm2arm/openmhd-rs-/blob/arm2arm/m1-run-alfv-n-wave-and-field-loop-benchmarks/docs/M1_SHOCK_INVESTIGATION.md what is the reason any ways to fix this problem to tackle it by reading papers, and looking how Athene and AREPO solved it ?
+
+**11:16:44 · Codex CLI**
+
+> ok go ahead, also Use formalisym what Springles opapers on AREPO are doing.
+
+**11:17:03 · Codex CLI**
+
+> would be useful to see the code of AREPO?
+
+**12:14:00 · Codex CLI**
+
+> ok go ahead and continue development
+
+**20:16:55 · Claude Code**
+
+> /restart
+
+**20:17:02 · Claude Code**
+
+> /model
+
+**20:18:55 · Claude Code**
+
+> [M1] Require bounded shock, wave and boost regressions before resuming full validation explore this bug and fix https://github.com/arm2arm/openmhd-rs-/issues/22
+
+**20:35:31 · Claude Code**
+
+> yes
+
+**20:45:06 · Claude Code**
+
+> what are you doing?
+
+**21:08:20 · Claude Code**
+
+> did you fixed the problem?
+
+**21:14:26 · Claude Code**
+
+> can u fix  Bx gate (#21):
+
+**21:15:44 · Claude Code**
+
+> yes
+
+**21:33:08 · Claude Code**
+
+> yes
+
+**21:34:51 · Claude Code**
+
+> can we close this issue?
+
+**21:35:23 · Claude Code**
+
+> fix this:  #22 (bounded regressions before full validation):
+
+**21:57:26 · Claude Code**
+
+> yes
+
+**22:07:10 · Codex CLI**
+
+> list local branches with unfinished jobs
+
+**22:09:14 · Codex CLI**
+
+> use this branch |  |  |  |
+> |---|---:|---|
+> | arm2arm/m1-require-bounded-shock-wave-and-boost-regress | 4 | Bounded validation gate is WIP: end-to-end execution and results section unfinished. 1 commit ahead of its remote-tracking branch. |
+
+**22:15:28 · Codex CLI**
+
+> continue untill M0 and M1 are finished, for tests and long runs use reana, keep going untill all gates for M1 and M0 are over and closed. we need the solution, think deep
+
+## 2026-11-10
+
+**06:17:21 · Codex CLI**
+
+> retry
+
+**06:28:49 · Codex CLI**
+
+> /goal resume
+
+**09:34:33 · Codex CLI**
+
+> try again
+
+**09:41:53 · Codex CLI**
+
+> continue
+
+**09:44:33 · Codex CLI**
+
+> openmhd-m1-pressure-reuse-20261110 job is still running can you estimate how long will run ?
+
+**09:55:05 · Codex CLI**
+
+> Is the job serial or parallel why it is taking so slow?
+
+**11:24:10 · Codex CLI**
+
+> what is missing in M0 ?
+
+**11:25:54 · Codex CLI**
+
+> so we are finished M0 100%?
+
+**11:36:27 · Codex CLI**
+
+> on reana we see only one workflow is running
+
+**11:40:17 · Codex CLI**
+
+> can you rerun on more cores, would be it not faster? just plan not do anything, just answer my question .
+
+**11:46:56 · Codex CLI**
+
+> ok keep running, we will wait till tomorrow.
+
+## 2026-11-11
+
+**11:44:27 · Codex CLI**
+
+> we are already second day, and the task openmhd-m1-pressure-reuse-20261110 not finished, something is wrong .... just check it
+
+**11:53:21 · Codex CLI**
+
+> ok , do your recommendations
+
+**11:53:56 · Codex CLI**
+
+> in future, run all jobs in parallel in separate reana workflows, assuming we have on reana infinite cpu time and resources.
+
+**12:06:27 · Codex CLI**
+
+> ok
+
+## 2026-11-12
+
+**11:25:02 · Claude Code**
+
+> pause implementation we will continue next week
+
+## 2026-11-13
+
+**00:42:04 · Claude Code**
+
+> /resume
+
+**00:51:35 · Claude Code**
+
+> resume and continue research and fix
+
+**00:51:41 · Claude Code**
+
+> /model
+
+**01:47:50 · Claude Code**
+
+> /restart
+
+**06:01:40 · Claude Code**
+
+> continue
+
+**06:44:33 · Claude Code**
+
+> continue,  looks like many workflows on reana are finished
+
+**07:08:42 · Claude Code**
+
+> /btw the performance of tests are very terrible how we should abalyse real world tasks if tests for inly 2d 256x256 takes several hours.  make a full pla. and put in high priority issues  to improve  code performance.  the code in a future  must be fully massively parallel mpi openmp code to tackle real world tasks
+
+**11:40:21 · Claude Code**
+
+> /restart
+
+**22:35:02 · Claude Code**
+
+> /restart
+
+**22:36:15 · Claude Code**
+
+> continue
+
+**22:41:44 · Claude Code**
+
+> can you list which runs are still runnin?
+
+**22:42:27 · Claude Code**
+
+> /model
+
+**22:45:20 · Claude Code**
+
+> go over full code make review looks like code is very slow it is not able to make tests N256 in reasonable time. speed up and optimize the code.
+
+## 2026-11-14
+
+**03:36:00 · Claude Code**
+
+> /rate-limit-options
+
+## 2026-11-16
+
+**16:43:30 · Claude Code**
+
+> continue
+
+## 2026-11-17
+
+**03:06:26 · Claude Code**
+
+> /rate-limit-options
+
+**16:07:53 · Claude Code**
+
+> /model
+
+**16:08:03 · Claude Code**
+
+> continue
+
+**16:54:55 · Claude Code**
+
+> yes push and merge , what teps you are recommend: 1 2 or 3?
+
+**17:15:15 · Claude Code**
+
+> do options 1 and 2
+
+**18:47:49 · Claude Code**
+
+> continue
+
+## 2026-11-18
+
+**08:46:06 · Claude Code**
+
+> /restart
+
+**17:20:23 · Claude Code**
+
+> /restart
+
+**17:20:33 · Claude Code**
+
+> /clear
+
+**17:20:46 · Claude Code**
+
+> can we merge all branches to main, what is missing ?
+
+**17:26:52 · Claude Code**
+
+> we are missing mesh visualisation and other developments, merge what ever you can to the main
+
+**18:20:33 · Claude Code**
+
+> check are failing?
+
+## 2026-11-19
+
+**01:58:40 · Claude Code**
+
+> /restart
+
+**01:59:07 · Claude Code**
+
+> which option is recommended?
+
+**02:00:55 · Claude Code**
+
+> ok make A
+
+**02:04:26 · Claude Code**
+
+> btw in docuemnts write a one document to have  a nice demonstration of the current version of code with plots animations and methods formulas etc, that any external user can see where is the project ?
+
+**02:05:13 · Claude Code**
+
+> instreadof Volker mention in the git readmes, V.Springel
+
+**07:42:14 · Claude Code**
+
+> can you suggest fully what to do
+
+**07:43:55 · Claude Code**
+
+> ok do N 1  Make A's iterative projection the candidate's standard solve.
+
+**07:56:58 · Claude Code**
+
+> resume campaign B;
+
+## 2026-11-20
+
+**22:05:24 · Claude Code**
+
+> /restart
+
+**22:06:00 · Claude Code**
+
+> ok check what is the situation with M0 can we 100% finish it?
+
+**22:22:27 · Claude Code**
+
+> both
+
+**22:23:45 · Claude Code**
+
+> /rate-limit-options
+
+## 2026-11-21
+
+**01:52:24 · Orca**
+
+> ok keep going and developing next phases, M1 must be finished, do not ask anything, keep going make decigions as you assume its good and right
+
+**23:26:29 · Orca**
+
+> status? are u ready to implement  3d moving mesh?
+
+**23:28:51 · Orca**
+
+> /goal implement 3d moving mesh, we want  to simulate nbody galaxy merger: dark matter, gas, stars components,  stars and gas model similar  like arepo multiphase midel with starformation etc
+
+**23:32:34 · Orca**
+
+> you can open as many agents as u can to solve the goal
+
+## 2026-11-22
+
+**15:03:49 · Claude Code**
+
+> /rate-limit-options
+
+**15:18:21 · Orca**
+
+> do you have any plot of gifs from tests in 3D grid?
+
+**20:43:07 · Orca**
+
+> any plots with 3D moving mesh plots or videos?
+
+**21:25:06 · Orca**
+
+> show nice 3D plot for moving mesh in 3D
+
+**22:29:17 · Orca**
+
+> any 3d plots ready?
+
+**22:58:01 · Orca**
+
+> there are so many agents working,  review
+
+## 2026-11-23
+
+**00:30:41 · Orca**
+
+> I want to change model
+
+**06:17:23 · Orca**
+
+> which branch is this? ist it pushed to github?
+
+**06:19:08 · Orca**
+
+> time by time commit , zo sync laptop and server
+
+**11:08:22 · Orca**
+
+> Continue where you left off.
+
+**15:32:59 · Orca**
+
+> so can you merge all branches finally?
+
+**15:51:31 · Orca**
+
+> can we close this worktree?
+
+## 2026-11-24
+
+**11:54:11 · Orca**
+
+> > May I briefly bring Orca to the foreground to choose Sleep for this workspace? Sleep preserves the checkout and local validation evidence.
+>
+> Yes, put it to sleep
+
+**12:18:34 · Orca**
+
+> so what is the goal status?
+
+**12:56:54 · Orca**
+
+> > The REANA endpoint is currently unreachable from this laptop (network error 51). Does it require a VPN or network connection that needs restoring?
+>
+> I’ll restore the connection
+
+**12:57:14 · Orca**
+
+> its online now
+
+**13:59:41 · Orca**
+
+> what is the situation, did you clean up all local branches, and merged to main, or there are any show stopper
+
+**14:04:41 · Orca**
+
+> when we want to delete: [Image #1]  it claims unchanged things are still there
+
+*The attached image showed Orca’s workspace-deletion dialog.*
+
+**14:06:48 · Orca**
+
+> can we cleanup results folder? are they already checked and rendered for docs and code?
+
+**14:34:05 · Orca**
+
+> ok show what is not yet merged to main, we have so many trees
+
+**14:49:43 · Orca**
+
+> clean up branches
+
+**14:57:10 · Orca**
+
+> we have discussed that we want to have nice images and teaser resutls on the main readme page, with already formulas or formalism. can u update readme.md on the main page ?
+
+**15:35:51 · Orca**
+
+> good, now what phase is the project ?
+
+**15:37:28 · Orca**
+
+> can you finalize M2a
+
+**15:54:49 · Orca**
+
+> cau rerun the stalled jobs?
+
+**16:08:12 · Orca**
+
+> what does it mean : M2a remains open for the broader workspace regressions and geometry gates.
+
+**16:09:13 · Orca**
+
+> do them Still required:
+>
+> Full workspace regressions: obtain and verify passing results for the larger test batch.
+> Irregular meshes: validate jittered, clustered, thin/sliver and boundary-near configurations.
+> Difficult inputs: check nearly coincident points and degenerate geometry, including correct rejection.
+> Reproducibility: verify consistent geometry across input ordering, thread counts and periodic boundary crossings.
+
+**16:17:25 · Orca · goal**
+
+> keep going untill M2 implemented
+
+**21:00:20 · Orca**
+
+> ?
+
+**21:52:13 · Orca**
+
+> ?
+
+**22:20:14 · Orca**
+
+> what are you doing? any progress?
+
+**22:26:20 · Orca**
+
+> continue
+
+**22:26:41 · Orca**
+
+> ?
+
+**22:35:58 · Orca**
+
+> ?
+
+**22:59:26 · Orca**
+
+> ok whats the next steps
+
+**23:00:50 · Orca**
+
+> ok go 1,2,3,4
+
+## 2026-11-25
+
+**07:48:22 · Orca**
+
+> good, what is the now status ? reana is online and looks all jobs are finished
+
+**08:12:57 · Orca**
+
+> ok whats the next?
+
+**08:56:57 · Orca**
+
+> ok, pr and mr close m2a
+
+**13:49:59 · Orca**
+
+> can you tell if code already implemented LLoyd regularisation for small volumes? similar technique in AREPO? also if testsa re taking to long mabe speedup by the paralleisation ?
+
+**14:11:45 · Orca**
+
+> can you understand why jobs in reana are sitting in queue, reana is able to handle jobs in parallel, we see only single jobs is always running, check it
+
+**17:58:40 · Orca**
+
+> > Is there a read-only Kubernetes context or an existing admin host I can use for this REANA cluster? I can check the deployed scheduler interval directly there. This laptop has no configured Kubernetes context, and the REANA user API exposes timing but not that setting.
+>
+> for the moment no
+
+**18:05:03 · Orca**
+
+> what are you doing?
+
+**18:08:52 · Orca**
+
+> when it will finish?
+
+**23:08:24 · Orca**
+
+> what is the current status?
+
+## 2026-11-26
+
+**00:05:02 · Orca**
+
+> /goal pick another milestone and keep implementation
+
+**05:59:12 · Orca**
+
+> can u estimate how long will take  the current runs?
+
+**06:10:24 · Orca**
+
+> what running  in the 2  shells ?
+
+**06:19:49 · Orca**
+
+> there are over 220 jobs in reana in running state how are they relevant?
+
+**06:25:11 · Orca**
+
+> can u cancel those old runs
+
+**06:37:26 · Orca**
+
+> all jobs canceled, but 2 are qued, are they still relevant?
+
+**06:52:29 · Orca**
+
+> so what are the current runs around? why we are waiting
+
+**07:01:54 · Orca**
+
+> something hanging on reana,  cancel  all jobs pending and queued, releated to this check, and resubmit
+
+**07:14:44 · Orca**
+
+> > REANA rejected the stop request for all five pending M2a runs. Its supported way to remove them while pending also deletes their remote workspaces. All five have zero recorded jobs. I’m preparing the replacements and checking the original inputs. How should I proceed?
+>
+> Delete only those five after verifying their inputs, then start replacements
+
+**17:09:38 · Orca**
+
+> ?
+
+**17:11:19 · Orca**
+
+> ok go agead and do M2b , also any plots done show them
+
+## 2026-11-27
+
+**08:18:00 · Orca**
+
+> are therd any jobs running on reana?
+
+**10:20:57 · Orca**
+
+> wht is the current status, what stage are we? can we do galaxy merger N-body only with the code?
+
+**12:49:20 · Orca**
+
+> ok
+
+**12:53:26 · Orca**
+
+> we want to see gravity Evolution,  density Evolution  and grid Evolution  animations of gravity run.
+
+**13:39:28 · Orca**
+
+> good, is lloyd regularisation implemented?  as similar in AREPO?
+
+**13:41:47 · Orca**
+
+> can u implement it?
+
+**13:53:31 · Orca**
+
+> summarize all findings with images into one document so we can see the progress of the project
+
+**16:57:39 · Orca**
+
+> make 3d galaxy merger simulation nbody only for 100 points each
+
+**18:24:49 · Orca**
+
+> plot 3 panels video particles, density,  points and voronoy mesh
+
+**19:10:18 · Orca**
+
+> ok, now go over our roadmap, what is the next steps?
+
+**19:14:42 · Orca**
+
+> go close m2b, if m2a over close it
+
+**19:30:57 · Orca**
+
+> > The original M2b test demands a strict decrease even for a cubic case whose exact divergence is zero. May I accept a separately named, prospectively tested revision if it stays below an explicit roundoff bound there and passes strict convergence on the irregular meshes? The original failed result will stay published.
+>
+> Accept the separately validated revision
+
+**19:31:03 · Orca**
+
+> > The original M2b test demands a strict decrease even for a cubic case whose exact divergence is zero. May I accept a separately named, prospectively tested revision if it stays below an explicit roundoff bound there and passes strict convergence on the irregular meshes? The original failed result will stay published.
+>
+> Accept the separately validated revision
+
+**19:31:07 · Orca**
+
+> > The original M2b test demands a strict decrease even for a cubic case whose exact divergence is zero. May I accept a separately named, prospectively tested revision if it stays below an explicit roundoff bound there and passes strict convergence on the irregular meshes? The original failed result will stay published.
+>
+> Accept the separately validated revision
+
+**19:31:08 · Orca**
+
+> > The original M2b test demands a strict decrease even for a cubic case whose exact divergence is zero. May I accept a separately named, prospectively tested revision if it stays below an explicit roundoff bound there and passes strict convergence on the irregular meshes? The original failed result will stay published.
+>
+> Accept the separately validated revision
+
+**19:31:10 · Orca**
+
+> > The original M2b test demands a strict decrease even for a cubic case whose exact divergence is zero. May I accept a separately named, prospectively tested revision if it stays below an explicit roundoff bound there and passes strict convergence on the irregular meshes? The original failed result will stay published.
+>
+> Accept the separately validated revision
+
+**19:31:14 · Orca**
+
+> > The original M2b test demands a strict decrease even for a cubic case whose exact divergence is zero. May I accept a separately named, prospectively tested revision if it stays below an explicit roundoff bound there and passes strict convergence on the irregular meshes? The original failed result will stay published.
+>
+> Accept the separately validated revision
+
+**19:31:18 · Orca**
+
+> > The original M2b test demands a strict decrease even for a cubic case whose exact divergence is zero. May I accept a separately named, prospectively tested revision if it stays below an explicit roundoff bound there and passes strict convergence on the irregular meshes? The original failed result will stay published.
+>
+> Accept the separately validated revision
+
+**20:29:42 · Orca**
+
+> ok pick the next step in roadmap nd staet implementation
+
+**21:11:42 · Orca**
+
+> ok show roadmap and milestones
+
+**21:15:43 · Orca**
+
+> go M2c and finalize
+
+**21:24:18 · Orca**
+
+> > The registered point-sampled curl fails the initial mean-field gate on irregular meshes. The design proposes a shared-face curl that would change the stored field to a cell average. Should I pursue it as a separately named M2c candidate, eligible for adoption only after its own validation passes?
+>
+> Pursue and validate the shared-face candidate
+
+**21:45:47 · Orca**
+
+> go
+
+**22:10:53 · Orca**
+
+> > For M2c, should a separately named validation revision use the published M2b roundoff bound for the cubic Fourier mode whose exact divergence is zero? All 12 irregular ladders and the unequal-wave cubic control decreased strictly. The original M2c result would stay published, and the moving-MHD gates would still apply.
+>
+> Validate the separate cubic roundoff rule
+
+**22:26:15 · Orca**
+
+> Can u make asimilar comparison movie like in V.Springels paper like figure 23: https://arxiv.org/pdf/2609.35989
+
+**22:59:12 · Orca**
+
+> what are u doing?
+
+**23:04:51 · Orca**
+
+> add animation and recent plots in overview doc what we had before
+
+**23:22:53 · Orca**
+
+> make it solution: https://github.com/arm2arm/openmhd-rs-/blob/main/docs/ROADMAP.md  Dynamic 3D tessellation and mesh point motion; ensure oriented shared-face consistency.
+
+## 2026-11-28
+
+**00:22:02 · Orca**
+
+> ok, what is the roadmap achievements?
+
+**00:29:10 · Orca**
+
+> so full M0-M2 are done
+
+**00:31:35 · Orca**
+
+> the  M2 points arr not  100% , finalize them
+
+**00:33:08 · Orca**
+
+> is current implementation openmp parallel?
+
+**00:58:35 · Orca**
+
+> /goal implement next stage parallelization of all algorithms
+
+**07:28:50 · Orca**
+
+> looks like we have  only mesh build in paralke, are there plan to move to tree based gravity solver?
+
+**07:31:37 · Orca**
+
+> good, what do wevfave now next?
+
+**07:37:25 · Orca**
+
+> do you think we need to have now slurm accss?
+
+**07:40:35 · Orca**
+
+> good, lets continue all mpi and openmp   bechnmarks on reana. can u see whats the next in our roadmap
+
+**07:51:48 · Orca**
+
+> > The 21 existing solver benchmarks use MPI and Rayon. Do you also want a separate, actual OpenMP comparison on REANA? That would add a benchmark without changing the Rust solver.
+>
+> Add an MPI/OpenMP gravity-kernel comparison
+
+**09:06:38 · Orca**
+
+> ok go next sparce halo exchange
+
+**09:16:29 · Orca**
+
+> can we see number of tokens spent totally  on this project?
+
+**12:06:36 · Orca**
+
+> ok what is the status of milestones
+
+**12:13:38 · Orca**
+
+> work on : M2c — Moving 3D MHD
+
+**13:25:10 · Orca**
+
+> is adaptive  multi time step integration implemented?
+
+**14:22:30 · Orca**
+
+> ok whats the nwxt milestone
+
+**14:24:28 · Orca**
+
+> 49 is merged
+
+**14:25:50 · Orca · goal**
+
+> follow  roadmap and finalize all steps of implementations
+
+**21:27:37 · Orca**
+
+> make a prompt.md tracking to put in that document all our prompts in this project.
+
+**22:24:50 · Orca**
+
+> > Should the redacted prompt history also be published to the public GitHub repository? Your earlier sync requests covered project work, and this file includes the conversation itself.
+>
+> Publish the redacted tracker
+
+**23:34:29 · Orca**
+
+> check if old issues are resolved  already: https://github.com/arm2arm/openmhd-rs-/issues
+
+**23:39:54 · Orca**
+
+> close finished issues
+
+**23:49:16 · Orca**
+
+> could you implement this independent of other parallel implementations: https://github.com/arm2arm/openmhd-rs-/issues/17
+
+**23:52:02 · Orca**
+
+> > Issue #17 asks for your explicit licensing decision. Should new original Rust contributions continue under the repository’s existing MIT license, with contributors retaining their copyright?
+>
+> Yes, continue with MIT

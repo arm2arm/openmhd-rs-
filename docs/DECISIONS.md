@@ -18,7 +18,7 @@
 
 ## ADR-005 — Public repository with MIT license
 
-**Decision:** the repository is **public** and includes an [MIT License](../LICENSE) created with the repository, with copyright notice for 2026 Arman. The license must be respected when reusing material; any imported code and numerical dependencies must be checked for license compatibility. Contribution policies remain to be refined.
+**Decision:** the repository is **public** and includes an [MIT License](../LICENSE) created with the repository, with copyright notice for 2026 Arman. The license must be respected when reusing material; any imported code and numerical dependencies must be checked for license compatibility. On 2026-11-28 UTC the owner confirmed MIT for new original Rust contributions, with contributors retaining copyright. [Contribution and scientific review policy](../CONTRIBUTING.md) · [Third-party notices](../THIRD_PARTY.md)
 
 ## ADR-006 — Physics correctness before optimization
 

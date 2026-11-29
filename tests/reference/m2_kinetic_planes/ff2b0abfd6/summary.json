@@ -1,0 +1,31 @@
+{
+  "bounded": {
+    "challenge_incidents": 108,
+    "images": 253368,
+    "owners": 3726,
+    "real_kept": 253368,
+    "rows": 253368,
+    "walls": 22356
+  },
+  "controls": 11,
+  "original_workflows": 228,
+  "passed": true,
+  "paths": 108,
+  "periodic": {
+    "challenge_incidents": 108,
+    "images": 61821036,
+    "moving_images": 1600128,
+    "own_axis": 22356,
+    "own_edge": 44712,
+    "own_strict": 1177416,
+    "own_vertex": 29808,
+    "owners": 3726,
+    "real_kept": 3697488,
+    "real_pruned": 56849256,
+    "rows": 257094
+  },
+  "permutation_groups": 18,
+  "reference": "a2e3565eb33c12f83b4ba72c1be0b9ecef8d1d43",
+  "schema": "m2c-complete-plane-inventory-v1",
+  "source": "ff2b0abfd657af225dd9c5e01a3a9a78ee7ee613"
+}
