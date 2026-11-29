@@ -1,0 +1,461 @@
+{
+  "archive": {
+    "bytes": 1142886,
+    "members": 45,
+    "name": "first-verified-crossings.tar.gz",
+    "sha256": "e8ac158da03e15f06f4de7ebf601686618b4775a9eafaed126d05d3fcc8a6c6f"
+  },
+  "comparisons": {
+    "n16-fresh-a-fixed-zero": {
+      "report": {
+        "baseline": {
+          "complete": true,
+          "dimensional_l1": 1.5901034929458238,
+          "dimensional_rms": {
+            "cell_ls": 1.1779613213342177,
+            "face_limited": 1.7194192667461021,
+            "face_mean": 1.7354691786344587
+          },
+          "gauge_error": 0.0,
+          "magnetic_projection_gain": 0.7771823597519498,
+          "max_b_drift": 18.339095289012363,
+          "max_endpoint_mean": 4.306488855122547e-18,
+          "max_reduced_a_drift": 1.718276290493281,
+          "max_stage_mean": 6.414774320931335e-17,
+          "n": 16,
+          "passed": true,
+          "potential_l1": 0.17099251621845196,
+          "reference_bound": 2.000000000225455e-12,
+          "relative_l1": 0.23351696694244223,
+          "spectral": {
+            "energy_fraction_off_mode": 0.0004895592341917538,
+            "max_abs_phase_radians": 0.07699774732061092,
+            "max_gain": 0.8544654539540618,
+            "max_reference_difference": 1.1102230246251565e-15,
+            "min_gain": 0.7198453934063047,
+            "modes": [
+              {
+                "amplitude_ratio": 0.8322032268359956,
+                "component": "x",
+                "phase_radians": -0.037561857653298454,
+                "wavevector": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.8544654539540618,
+                "component": "x",
+                "phase_radians": -0.012628833733833124,
+                "wavevector": [
+                  0,
+                  1,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.7592481497933996,
+                "component": "y",
+                "phase_radians": 0.06353345815392682,
+                "wavevector": [
+                  -1,
+                  0,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.7891067107853573,
+                "component": "y",
+                "phase_radians": -0.03706480251904119,
+                "wavevector": [
+                  1,
+                  0,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.7738020504425337,
+                "component": "z",
+                "phase_radians": -0.023972411003368707,
+                "wavevector": [
+                  1,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "amplitude_ratio": 0.7198453934063047,
+                "component": "z",
+                "phase_radians": -0.07699774732061092,
+                "wavevector": [
+                  1,
+                  1,
+                  0
+                ]
+              }
+            ],
+            "normalized_energy_closure": 4.2906298420979994e-17,
+            "relative_off_mode_l2": 0.004878915065176451,
+            "relative_potential_l2": 0.22050611331848263
+          },
+          "steps": 239,
+          "uuid": "0b181a0a-10fe-4dd3-b208-10f3d6948f03"
+        },
+        "candidate": {
+          "complete": true,
+          "dimensional_l1": 0.2040678154895314,
+          "dimensional_rms": {
+            "cell_ls": 1.483393595365391,
+            "face_limited": 2.2203967509903584,
+            "face_mean": 2.1843393041143964
+          },
+          "gauge_error": 0.0,
+          "magnetic_projection_gain": 0.9804272002971858,
+          "max_b_drift": 20.50519828360037,
+          "max_endpoint_mean": 4.733666396511483e-18,
+          "max_reduced_a_drift": 1.9493423916764892,
+          "max_stage_mean": 7.075232927881292e-17,
+          "n": 16,
+          "passed": true,
+          "potential_l1": 0.009875427294430495,
+          "reference_bound": 2.000000000225455e-12,
+          "relative_l1": 0.029968676589347567,
+          "spectral": {
+            "energy_fraction_off_mode": 0.13662080479010075,
+            "max_abs_phase_radians": 0.014147026352513319,
+            "max_gain": 0.995675046950137,
+            "max_reference_difference": 1.1102230246251565e-15,
+            "min_gain": 0.9906127108369387,
+            "modes": [
+              {
+                "amplitude_ratio": 0.9946631710612066,
+                "component": "x",
+                "phase_radians": 0.00791864458394093,
+                "wavevector": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.995675046950137,
+                "component": "x",
+                "phase_radians": 0.0027000932053568554,
+                "wavevector": [
+                  0,
+                  1,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.9920887950766255,
+                "component": "y",
+                "phase_radians": -0.012500420733821717,
+                "wavevector": [
+                  -1,
+                  0,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.9934282178847358,
+                "component": "y",
+                "phase_radians": 0.008203153325095885,
+                "wavevector": [
+                  1,
+                  0,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.9932623628862202,
+                "component": "z",
+                "phase_radians": 0.005627219814149142,
+                "wavevector": [
+                  1,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "amplitude_ratio": 0.9906127108369387,
+                "component": "z",
+                "phase_radians": 0.014147026352513319,
+                "wavevector": [
+                  1,
+                  1,
+                  0
+                ]
+              }
+            ],
+            "normalized_energy_closure": 9.260677170247315e-19,
+            "relative_off_mode_l2": 0.004615229397775869,
+            "relative_potential_l2": 0.012486331839359334
+          },
+          "steps": 239,
+          "uuid": "b4d9db91-1540-471a-a69b-ef1473d31d22"
+        },
+        "initial_input_sha256": "875991590ac83b1cb210f7fb21b841fd47246ba0207f47323203eea7132716fc",
+        "native_output_sha256": "e10ae6d693da0e1992c84953cde78be4ce1d9ce66caeea135ccad51008b3b178",
+        "selection": {
+          "n": 16,
+          "native_workflows": [
+            "0b181a0a-10fe-4dd3-b208-10f3d6948f03",
+            "b4d9db91-1540-471a-a69b-ef1473d31d22"
+          ],
+          "source": "bcf5ff846c90e326bfbcf48c3593044ad18fad55",
+          "source_inputs": {
+            "compare.py": "6f7bc90e8327f67583f73e70729c2ac50f5c4e47c5ec7d1bca4f9a897f8fb529",
+            "layout.py": "543a3faf2a74e54d05ae49738fb19062dc734aef218afbb2d1b937109917914c",
+            "reduce_evolution.py": "f6467cd96e727558689e0bcdff80de8c50e76d668e7dbaee7124cd584b644a17",
+            "reduce_fourier_modes.py": "c6b1bde43bbe721857b129817519a593d37a93e254acf24bd46883ae58d7a70d",
+            "restore.py": "78fe94688dd46d450b0752f7167710fef6eb366c4621a869d94334e3becfb538"
+          },
+          "transport": "blended-upwind-point-v1"
+        },
+        "trajectory_sha256": "817c77e411108b672345b4f99cb0af7711ecc538dde0bd80daca2e971e5d6176"
+      },
+      "service": {
+        "inputs": "b46978d95578c1dfac6cf9f0441d4cb70cb94aeb1ae9bbf6e88461a6d4d0067c",
+        "outputs": {
+          "pair.json": {
+            "bytes": 6131,
+            "sha256": "9a673aa28588a53ea9164528b37521ec7ed5a44ce7c78c99267975fdd448ec34"
+          }
+        },
+        "spec": "aa8778e96cc2cd67aa8c7e9208ab7a4cbf7e253292ef9c78cc32e36c3272ee8e",
+        "uuid": "2bc434b8-98aa-41eb-8d93-9ab0dbc77dae",
+        "workflow": "openmhd-f01-preduce-9b608b6036cb492f.1"
+      }
+    },
+    "n8-default-regression": {
+      "report": {
+        "baseline": {
+          "complete": true,
+          "dimensional_l1": 5.270075480363092,
+          "dimensional_rms": {
+            "cell_ls": 0.5588292938537317,
+            "face_limited": 1.1456522469698878,
+            "face_mean": 0.7024827458521073
+          },
+          "gauge_error": 0.0,
+          "magnetic_projection_gain": 0.20240409622452024,
+          "max_b_drift": 11.217548888750725,
+          "max_endpoint_mean": 1.1545623149416666e-17,
+          "max_reduced_a_drift": 1.0832228397094976,
+          "max_stage_mean": 2.89894306904227e-17,
+          "n": 8,
+          "passed": true,
+          "potential_l1": 0.5975477831421904,
+          "reference_bound": 2.0000219856652643e-12,
+          "relative_l1": 0.805080918227168,
+          "spectral": {
+            "energy_fraction_off_mode": 0.00018661957165575933,
+            "max_abs_phase_radians": 0.3057229389065996,
+            "max_gain": 0.3719424520220428,
+            "max_reference_difference": 1.0547118733938987e-15,
+            "min_gain": 0.14264481554832195,
+            "modes": [
+              {
+                "amplitude_ratio": 0.32636074640870455,
+                "component": "x",
+                "phase_radians": 0.15637981959590277,
+                "wavevector": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.3719424520220428,
+                "component": "x",
+                "phase_radians": 0.05359049899002074,
+                "wavevector": [
+                  0,
+                  1,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.19083380671496297,
+                "component": "y",
+                "phase_radians": -0.26107046474361595,
+                "wavevector": [
+                  -1,
+                  0,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.2336949238700285,
+                "component": "y",
+                "phase_radians": 0.1630603078442207,
+                "wavevector": [
+                  1,
+                  0,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.20201955451723544,
+                "component": "z",
+                "phase_radians": 0.10804032306465494,
+                "wavevector": [
+                  1,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "amplitude_ratio": 0.14264481554832195,
+                "component": "z",
+                "phase_radians": 0.3057229389065996,
+                "wavevector": [
+                  1,
+                  1,
+                  0
+                ]
+              }
+            ],
+            "normalized_energy_closure": 1.1974157176078937e-16,
+            "relative_off_mode_l2": 0.010443419182107087,
+            "relative_potential_l2": 0.7644764583870203
+          },
+          "steps": 119,
+          "uuid": "a67ff4d7-cf6d-41ed-bdeb-2efb482125b8"
+        },
+        "candidate": {
+          "complete": true,
+          "dimensional_l1": 5.270075480363092,
+          "dimensional_rms": {
+            "cell_ls": 0.5588292938537317,
+            "face_limited": 1.1456522469698878,
+            "face_mean": 0.7024827458521073
+          },
+          "gauge_error": 0.0,
+          "magnetic_projection_gain": 0.20240409622452024,
+          "max_b_drift": 11.217548888750725,
+          "max_endpoint_mean": 1.1545623149416666e-17,
+          "max_reduced_a_drift": 1.0832228397094976,
+          "max_stage_mean": 2.89894306904227e-17,
+          "n": 8,
+          "passed": true,
+          "potential_l1": 0.5975477831421904,
+          "reference_bound": 2.0000219856652643e-12,
+          "relative_l1": 0.805080918227168,
+          "spectral": {
+            "energy_fraction_off_mode": 0.00018661957165575933,
+            "max_abs_phase_radians": 0.3057229389065996,
+            "max_gain": 0.3719424520220428,
+            "max_reference_difference": 1.0547118733938987e-15,
+            "min_gain": 0.14264481554832195,
+            "modes": [
+              {
+                "amplitude_ratio": 0.32636074640870455,
+                "component": "x",
+                "phase_radians": 0.15637981959590277,
+                "wavevector": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.3719424520220428,
+                "component": "x",
+                "phase_radians": 0.05359049899002074,
+                "wavevector": [
+                  0,
+                  1,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.19083380671496297,
+                "component": "y",
+                "phase_radians": -0.26107046474361595,
+                "wavevector": [
+                  -1,
+                  0,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.2336949238700285,
+                "component": "y",
+                "phase_radians": 0.1630603078442207,
+                "wavevector": [
+                  1,
+                  0,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.20201955451723544,
+                "component": "z",
+                "phase_radians": 0.10804032306465494,
+                "wavevector": [
+                  1,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "amplitude_ratio": 0.14264481554832195,
+                "component": "z",
+                "phase_radians": 0.3057229389065996,
+                "wavevector": [
+                  1,
+                  1,
+                  0
+                ]
+              }
+            ],
+            "normalized_energy_closure": 1.1974157176078937e-16,
+            "relative_off_mode_l2": 0.010443419182107087,
+            "relative_potential_l2": 0.7644764583870203
+          },
+          "steps": 119,
+          "uuid": "0f7fddb3-c369-4cd5-b543-8f58f37d7b12"
+        },
+        "initial_input_sha256": "5202004c8e6851918b1565764216601ac9b3f72ff9b29eb07a2ed7d8adb0a6ab",
+        "native_output_sha256": "b99341f1b6ee4071c3bf3c1ba7151fd61ad5b6a2e862a2cc24013fb5b89b4e9c",
+        "selection": {
+          "n": 8,
+          "native_workflows": [
+            "a67ff4d7-cf6d-41ed-bdeb-2efb482125b8",
+            "0f7fddb3-c369-4cd5-b543-8f58f37d7b12"
+          ],
+          "source": "bcf5ff846c90e326bfbcf48c3593044ad18fad55",
+          "source_inputs": {
+            "compare.py": "6f7bc90e8327f67583f73e70729c2ac50f5c4e47c5ec7d1bca4f9a897f8fb529",
+            "layout.py": "543a3faf2a74e54d05ae49738fb19062dc734aef218afbb2d1b937109917914c",
+            "reduce_evolution.py": "f6467cd96e727558689e0bcdff80de8c50e76d668e7dbaee7124cd584b644a17",
+            "reduce_fourier_modes.py": "c6b1bde43bbe721857b129817519a593d37a93e254acf24bd46883ae58d7a70d",
+            "restore.py": "78fe94688dd46d450b0752f7167710fef6eb366c4621a869d94334e3becfb538"
+          },
+          "transport": null
+        },
+        "trajectory_sha256": "defff4c999f8b889d566f365feca2628a831c8080e92bec10bd2b582df96fb8c"
+      },
+      "service": {
+        "inputs": "9dde386f56e52ff43b2bd94ed79eef4d2caaa068a47f4782573610f167d18cad",
+        "outputs": {
+          "pair.json": {
+            "bytes": 6098,
+            "sha256": "d11bcf9fd74e83681aea5e0a4dda92412ee5c6efa0858a3f7efac0942bec4b6c"
+          }
+        },
+        "spec": "a0f433836f8474f0eb6f1ef8d5418be2a6310f295f56bcaff2e810ec4ddeb5f3",
+        "uuid": "9723f67d-738e-44d6-8e0a-7178c6708afe",
+        "workflow": "openmhd-f01-preduce-83a3dc109fb5bd9e.1"
+      }
+    }
+  },
+  "first_refinement_complete": false,
+  "parent": "9e46b386-640a-4fd8-a5e9-917ee03c6f5f",
+  "plan": "fa6cf139485e6f4e25e5e0ee4fe8caef068a89e01c604423bd5218264ce2e822",
+  "schema": "openmhd-f01-blended-crossing-checkpoint-v1",
+  "source": "bcf5ff846c90e326bfbcf48c3593044ad18fad55"
+}

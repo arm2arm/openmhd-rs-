@@ -41,3 +41,9 @@ The two REANA probes verified the archived initial geometry, velocities and pote
 | 16³ | 0.051074 | 0.006418 | 0.016899 | 0.016836 |
 
 The blend reduced the mean decay by 87.4% at both resolutions. Each probe held the grid fixed and sampled the spatial derivative without taking a timestep. The crossings determine the final field errors and divergence trends. [Verified rates](../../../tests/reference/m2c_one_box_transport/blended-upwind-point-v1/frozen-rates.json) · [Raw rates and workflow receipts](../../../tests/reference/m2c_one_box_transport/blended-upwind-point-v1/frozen-rates.tar.gz)
+
+## First verified crossings
+
+The REANA parent at source `bcf5ff8` passed formatting, strict Clippy, release compilation and test discovery. All 44 native and nine Python controls passed in separate workflows. [Build and control records](../../../tests/reference/m2c_one_box_transport/blended-upwind-point-v1/verified-controls.json) · [Retained outputs](../../../tests/reference/m2c_one_box_transport/blended-upwind-point-v1/verified-controls.tar.gz)
+
+At 16³ on the fixed jittered mesh with seed 2026112701, the normalized magnetic L1 error fell from 0.23352 to 0.02997. The normalized mean drift across stages was $7.08\times10^{-17}$. The paired REANA comparison verified identical initial-input and timestep-journal hashes and equal reference arrays. The 8³ original-profile replay reproduced the native endpoint and observations byte for byte. The first refinement also requires the 8³ blended endpoint. [Paired comparisons](../../../tests/reference/m2c_one_box_transport/blended-upwind-point-v1/first-verified-crossings.json) · [Raw arrays and workflow receipts](../../../tests/reference/m2c_one_box_transport/blended-upwind-point-v1/first-verified-crossings.tar.gz)
