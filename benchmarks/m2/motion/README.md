@@ -26,7 +26,16 @@ The uniform gas has $\rho=p=1$, $\gamma=5/3$, $\boldsymbol v=(0.3,-0.2,0.4)$ and
 
 The binary output retains each endpoint volume, wrapped position, provisional and accepted integrals, and every canonical face/image on the union. Each face carries both endpoint areas, signed volume fluxes, eight physical fluxes and both raw sweep/correction pairs. The independent reducer scatters these records afresh, reconstructs all eight per-cell updates and checks the original periodic budgets. It measures $\left|\Delta V_i-\sum_f s_{if} S_f\right|/\max(V_i^0,V_i^1)$ before and after correction, and $|\delta S_f|$ divided by the smallest adjacent volume over both endpoints. Each halving must give order at least 2.8 for the raw Heun defect and Heun correction, and 1.8 for the Euler correction. The finest Heun correction must be at most $10^{-4}$. Corrected local volume residuals must stay below $10^{-12}$ and conservative state and budget errors below $10^{-10}$.
 
-The M02 shear experiment measures the finite-volume geometric conservation law and uniform physical fluxes. The 69-site transient-face test independently measures event coverage and physical exchange through face appearance and disappearance. Both are required for M02. The later F01 and coupled MHD experiments test the evolving vector potential.
+All six indexed shear trajectories reached $t=0.1$ and passed the independent per-cell replay. The 512-cell trajectories completed at all three step sizes. The table gives the smaller of the two measured refinement orders on each mesh. [Per-ladder measurements](../../../tests/reference/m2_prescribed_motion/8477d9f19c-fb79daba86/m02/review.json)
+
+| Cells | Raw Heun volume defect | Heun sweep correction | Euler sweep correction |
+| ---: | ---: | ---: | ---: |
+| 64 | 2.9983 | 2.9979 | 1.9510 |
+| 512 | 2.9994 | 2.9987 | 1.9514 |
+
+Across the six runs, the largest corrected relative volume defect was $3.90\times10^{-14}$, the largest uniform-state error was $4.40\times10^{-14}$ and the largest gas or induction budget error was $1.86\times10^{-16}$. The largest normalized Heun correction on the finest step was $7.48\times10^{-11}$. The build, its 11 native controls, the six trajectories and the independent replay have separate REANA identities. [Workflow index and original measurement parts](../../../tests/reference/m2_prescribed_motion/8477d9f19c-fb79daba86/m02/index.json)
+
+The shear experiment tests smooth deformation. The 69-site transient-face experiment additionally measures physical exchange through a face's birth and disappearance. The subsequent F01 and coupled MHD experiments evolve the vector potential.
 
 ## Executing and reading a case
 
