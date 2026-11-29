@@ -170,6 +170,8 @@ At each resolution $N$, both waves have two runs with maximum timesteps $T/(16N)
 
 All eight input-preparation controls passed in separate REANA workflows. They cover the parent catalog and coordinate words, the rigid and prescribed shear velocities, and the selection of wave, resource limits and timestep caps. [Control results](../../../tests/reference/m2c_oblique_wave/6b65d5afa4/evolution-input-controls.json) · [Inputs and outputs](../../../tests/reference/m2c_oblique_wave/6b65d5afa4/evolution-input-controls.tar.gz)
 
+REANA prepared all 24 catalogs in separate workflows. Each pairs the original coordinates with a fixed, rigid or shearing generator velocity and records four selections for the standing and travelling waves. The 96 selections are ready for full-period evolution once its prerequisites pass. [8³ inputs](../../../tests/reference/m2c_oblique_wave/6b65d5afa4/motion-n8.json) · [16³ inputs](../../../tests/reference/m2c_oblique_wave/6b65d5afa4/motion-n16.json) · [32³ inputs](../../../tests/reference/m2c_oblique_wave/6b65d5afa4/motion-n32.json) · [64³ inputs](../../../tests/reference/m2c_oblique_wave/6b65d5afa4/motion-n64.json)
+
 For example, the following command prepares the rigid $8^3$ catalog from the published regular mesh. It writes the catalog, its origin, the published index and the four matching selections into a fresh directory. Native execution also requires a qualified binary, build receipt and the released case descriptor.
 
 ```sh

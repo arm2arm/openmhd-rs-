@@ -1,0 +1,662 @@
+{
+  "archive": {
+    "bytes": 42564431,
+    "logical_name": "motion-n64.tar.gz",
+    "members": 92,
+    "parts": [
+      {
+        "bytes": 33554432,
+        "name": "motion-n64.tar.gz.part000",
+        "sha256": "2a339e24d736242ff9c4b0cdcf9f2b625dd750e6df06632f062f176f7e7924b1"
+      },
+      {
+        "bytes": 9009999,
+        "name": "motion-n64.tar.gz.part001",
+        "sha256": "2ea26aa43620c9c1fd02b22037bc7f639775594dfe2cd1dff0374a77e2d77072"
+      }
+    ],
+    "sha256": "0306aaee408b70cb07067388689d7e978fdd54300dd9b822019d0a0cd3ad00c0"
+  },
+  "controls": "evolution-input-controls.json",
+  "jobs": [
+    {
+      "catalog": {
+        "catalog_bytes": 21495836,
+        "catalog_sha256": "fbf54e6445e95b2b4b25b12e4923706fb2c10ceae421ac9a7f47c07ff98255ae",
+        "mesh": "regular",
+        "motion": "fixed",
+        "n": 64,
+        "owners": 262144,
+        "parent": {
+          "catalog_sha256": "fbf54e6445e95b2b4b25b12e4923706fb2c10ceae421ac9a7f47c07ff98255ae",
+          "index": "53556f97e7/initial-n64-regular.json",
+          "index_sha256": "af0802a0e0f4d0ba049433d0def742fe2ed05b64580c745de63d97e81ddd2857",
+          "receipt_sha256": "196762712c0b8cfa77572b5550a426dbed994e851cca0a58041d314219a94a88",
+          "workflow": "521c86cf-7b20-4622-87e0-bac9a22206f6"
+        },
+        "schema": "m2c-evolution-catalog-v1"
+      },
+      "mesh": "regular",
+      "motion": "fixed",
+      "result": "97c866fcf4ac7958d697884c5ee1557584bede26a38a9530b5ef3384db008904",
+      "seconds": 5.419576050713658,
+      "selections": [
+        {
+          "args": [
+            "evolve",
+            "travelling",
+            "catalog.txt",
+            "8",
+            "1024"
+          ],
+          "cap_count": 1024,
+          "catalog_receipt_sha256": "d5c32f9d7d6c1f5bdb98c5e24077526a6273007e2459be92ac5f9b5cb2728082",
+          "catalog_sha256": "fbf54e6445e95b2b4b25b12e4923706fb2c10ceae421ac9a7f47c07ff98255ae",
+          "memory": "32Gi",
+          "mesh": "regular",
+          "motion": "fixed",
+          "n": 64,
+          "program": "m2c-alfven",
+          "seconds": 43200,
+          "threads": 8,
+          "wave": "travelling"
+        },
+        {
+          "args": [
+            "evolve",
+            "travelling",
+            "catalog.txt",
+            "8",
+            "2048"
+          ],
+          "cap_count": 2048,
+          "catalog_receipt_sha256": "d5c32f9d7d6c1f5bdb98c5e24077526a6273007e2459be92ac5f9b5cb2728082",
+          "catalog_sha256": "fbf54e6445e95b2b4b25b12e4923706fb2c10ceae421ac9a7f47c07ff98255ae",
+          "memory": "32Gi",
+          "mesh": "regular",
+          "motion": "fixed",
+          "n": 64,
+          "program": "m2c-alfven",
+          "seconds": 43200,
+          "threads": 8,
+          "wave": "travelling"
+        },
+        {
+          "args": [
+            "evolve",
+            "standing",
+            "catalog.txt",
+            "8",
+            "1024"
+          ],
+          "cap_count": 1024,
+          "catalog_receipt_sha256": "d5c32f9d7d6c1f5bdb98c5e24077526a6273007e2459be92ac5f9b5cb2728082",
+          "catalog_sha256": "fbf54e6445e95b2b4b25b12e4923706fb2c10ceae421ac9a7f47c07ff98255ae",
+          "memory": "32Gi",
+          "mesh": "regular",
+          "motion": "fixed",
+          "n": 64,
+          "program": "m2c-alfven",
+          "seconds": 43200,
+          "threads": 8,
+          "wave": "standing"
+        },
+        {
+          "args": [
+            "evolve",
+            "standing",
+            "catalog.txt",
+            "8",
+            "2048"
+          ],
+          "cap_count": 2048,
+          "catalog_receipt_sha256": "d5c32f9d7d6c1f5bdb98c5e24077526a6273007e2459be92ac5f9b5cb2728082",
+          "catalog_sha256": "fbf54e6445e95b2b4b25b12e4923706fb2c10ceae421ac9a7f47c07ff98255ae",
+          "memory": "32Gi",
+          "mesh": "regular",
+          "motion": "fixed",
+          "n": 64,
+          "program": "m2c-alfven",
+          "seconds": 43200,
+          "threads": 8,
+          "wave": "standing"
+        }
+      ],
+      "workflow": "a7eaaaa5-d12e-4672-b6d4-e3ede1b0a2b1"
+    },
+    {
+      "catalog": {
+        "catalog_bytes": 22282268,
+        "catalog_sha256": "483a907824d0d24e5ce00867692ae6e5905f77ebb61656c7c62bb575b28f8ab0",
+        "mesh": "regular",
+        "motion": "rigid",
+        "n": 64,
+        "owners": 262144,
+        "parent": {
+          "catalog_sha256": "fbf54e6445e95b2b4b25b12e4923706fb2c10ceae421ac9a7f47c07ff98255ae",
+          "index": "53556f97e7/initial-n64-regular.json",
+          "index_sha256": "af0802a0e0f4d0ba049433d0def742fe2ed05b64580c745de63d97e81ddd2857",
+          "receipt_sha256": "196762712c0b8cfa77572b5550a426dbed994e851cca0a58041d314219a94a88",
+          "workflow": "521c86cf-7b20-4622-87e0-bac9a22206f6"
+        },
+        "schema": "m2c-evolution-catalog-v1"
+      },
+      "mesh": "regular",
+      "motion": "rigid",
+      "result": "5ccfc562765ebf3c3f829465be8a99f131843ab3b13b68916413a1488159be1e",
+      "seconds": 6.713264538906515,
+      "selections": [
+        {
+          "args": [
+            "evolve",
+            "travelling",
+            "catalog.txt",
+            "8",
+            "1024"
+          ],
+          "cap_count": 1024,
+          "catalog_receipt_sha256": "f2684f890cfa480bb142a0ba732af3aa306c97d904e588a1b067b9c6ebf501e0",
+          "catalog_sha256": "483a907824d0d24e5ce00867692ae6e5905f77ebb61656c7c62bb575b28f8ab0",
+          "memory": "32Gi",
+          "mesh": "regular",
+          "motion": "rigid",
+          "n": 64,
+          "program": "m2c-alfven",
+          "seconds": 43200,
+          "threads": 8,
+          "wave": "travelling"
+        },
+        {
+          "args": [
+            "evolve",
+            "travelling",
+            "catalog.txt",
+            "8",
+            "2048"
+          ],
+          "cap_count": 2048,
+          "catalog_receipt_sha256": "f2684f890cfa480bb142a0ba732af3aa306c97d904e588a1b067b9c6ebf501e0",
+          "catalog_sha256": "483a907824d0d24e5ce00867692ae6e5905f77ebb61656c7c62bb575b28f8ab0",
+          "memory": "32Gi",
+          "mesh": "regular",
+          "motion": "rigid",
+          "n": 64,
+          "program": "m2c-alfven",
+          "seconds": 43200,
+          "threads": 8,
+          "wave": "travelling"
+        },
+        {
+          "args": [
+            "evolve",
+            "standing",
+            "catalog.txt",
+            "8",
+            "1024"
+          ],
+          "cap_count": 1024,
+          "catalog_receipt_sha256": "f2684f890cfa480bb142a0ba732af3aa306c97d904e588a1b067b9c6ebf501e0",
+          "catalog_sha256": "483a907824d0d24e5ce00867692ae6e5905f77ebb61656c7c62bb575b28f8ab0",
+          "memory": "32Gi",
+          "mesh": "regular",
+          "motion": "rigid",
+          "n": 64,
+          "program": "m2c-alfven",
+          "seconds": 43200,
+          "threads": 8,
+          "wave": "standing"
+        },
+        {
+          "args": [
+            "evolve",
+            "standing",
+            "catalog.txt",
+            "8",
+            "2048"
+          ],
+          "cap_count": 2048,
+          "catalog_receipt_sha256": "f2684f890cfa480bb142a0ba732af3aa306c97d904e588a1b067b9c6ebf501e0",
+          "catalog_sha256": "483a907824d0d24e5ce00867692ae6e5905f77ebb61656c7c62bb575b28f8ab0",
+          "memory": "32Gi",
+          "mesh": "regular",
+          "motion": "rigid",
+          "n": 64,
+          "program": "m2c-alfven",
+          "seconds": 43200,
+          "threads": 8,
+          "wave": "standing"
+        }
+      ],
+      "workflow": "eb3880e4-ec17-44d9-848f-13712a1a8ff2"
+    },
+    {
+      "catalog": {
+        "catalog_bytes": 36880412,
+        "catalog_sha256": "42b7787f67fa42ae8df3e5fe152553348fd677898de79dd8c6e8b4566c87d113",
+        "mesh": "regular",
+        "motion": "deforming",
+        "n": 64,
+        "owners": 262144,
+        "parent": {
+          "catalog_sha256": "fbf54e6445e95b2b4b25b12e4923706fb2c10ceae421ac9a7f47c07ff98255ae",
+          "index": "53556f97e7/initial-n64-regular.json",
+          "index_sha256": "af0802a0e0f4d0ba049433d0def742fe2ed05b64580c745de63d97e81ddd2857",
+          "receipt_sha256": "196762712c0b8cfa77572b5550a426dbed994e851cca0a58041d314219a94a88",
+          "workflow": "521c86cf-7b20-4622-87e0-bac9a22206f6"
+        },
+        "schema": "m2c-evolution-catalog-v1"
+      },
+      "mesh": "regular",
+      "motion": "deforming",
+      "result": "567a4d13e0aa65d55ea9a49e5b480a74ca158c6456c94086d958f08384f87a4f",
+      "seconds": 10.47468034690246,
+      "selections": [
+        {
+          "args": [
+            "evolve",
+            "travelling",
+            "catalog.txt",
+            "8",
+            "1024"
+          ],
+          "cap_count": 1024,
+          "catalog_receipt_sha256": "de304d819460dbc6ef6c0e5650baf67a8a7a16895e025b6bd22e6191f1e37915",
+          "catalog_sha256": "42b7787f67fa42ae8df3e5fe152553348fd677898de79dd8c6e8b4566c87d113",
+          "memory": "32Gi",
+          "mesh": "regular",
+          "motion": "deforming",
+          "n": 64,
+          "program": "m2c-alfven",
+          "seconds": 43200,
+          "threads": 8,
+          "wave": "travelling"
+        },
+        {
+          "args": [
+            "evolve",
+            "travelling",
+            "catalog.txt",
+            "8",
+            "2048"
+          ],
+          "cap_count": 2048,
+          "catalog_receipt_sha256": "de304d819460dbc6ef6c0e5650baf67a8a7a16895e025b6bd22e6191f1e37915",
+          "catalog_sha256": "42b7787f67fa42ae8df3e5fe152553348fd677898de79dd8c6e8b4566c87d113",
+          "memory": "32Gi",
+          "mesh": "regular",
+          "motion": "deforming",
+          "n": 64,
+          "program": "m2c-alfven",
+          "seconds": 43200,
+          "threads": 8,
+          "wave": "travelling"
+        },
+        {
+          "args": [
+            "evolve",
+            "standing",
+            "catalog.txt",
+            "8",
+            "1024"
+          ],
+          "cap_count": 1024,
+          "catalog_receipt_sha256": "de304d819460dbc6ef6c0e5650baf67a8a7a16895e025b6bd22e6191f1e37915",
+          "catalog_sha256": "42b7787f67fa42ae8df3e5fe152553348fd677898de79dd8c6e8b4566c87d113",
+          "memory": "32Gi",
+          "mesh": "regular",
+          "motion": "deforming",
+          "n": 64,
+          "program": "m2c-alfven",
+          "seconds": 43200,
+          "threads": 8,
+          "wave": "standing"
+        },
+        {
+          "args": [
+            "evolve",
+            "standing",
+            "catalog.txt",
+            "8",
+            "2048"
+          ],
+          "cap_count": 2048,
+          "catalog_receipt_sha256": "de304d819460dbc6ef6c0e5650baf67a8a7a16895e025b6bd22e6191f1e37915",
+          "catalog_sha256": "42b7787f67fa42ae8df3e5fe152553348fd677898de79dd8c6e8b4566c87d113",
+          "memory": "32Gi",
+          "mesh": "regular",
+          "motion": "deforming",
+          "n": 64,
+          "program": "m2c-alfven",
+          "seconds": 43200,
+          "threads": 8,
+          "wave": "standing"
+        }
+      ],
+      "workflow": "e5214f5d-9db6-4005-bfff-f63b57a4eda2"
+    },
+    {
+      "catalog": {
+        "catalog_bytes": 29360944,
+        "catalog_sha256": "c55bf3ab5e1a267a7695cdbbf6e58f65e198e101f5d8c2a74a15ec78986a6cfa",
+        "mesh": "jitter",
+        "motion": "fixed",
+        "n": 64,
+        "owners": 262144,
+        "parent": {
+          "catalog_sha256": "c55bf3ab5e1a267a7695cdbbf6e58f65e198e101f5d8c2a74a15ec78986a6cfa",
+          "index": "1ef448a3a0/fixed-jitter-catalogs.json",
+          "index_sha256": "90d34bd4623d810396a91392889c93b658a0cefd55a7710be8c4760c2c04d41c",
+          "receipt_sha256": "5f34833215c670b3a86cc74c0991e17d8b09d5e7fca180157617c373d484daec",
+          "workflow": "20f71190-9e7e-4e67-a47c-bd578fb33150"
+        },
+        "schema": "m2c-evolution-catalog-v1"
+      },
+      "mesh": "jitter",
+      "motion": "fixed",
+      "result": "f7b969d92caad9d97e09d58a044908259f6a51c8915acc1b507cdadfae198abf",
+      "seconds": 8.06982298893854,
+      "selections": [
+        {
+          "args": [
+            "evolve",
+            "travelling",
+            "catalog.txt",
+            "8",
+            "1024"
+          ],
+          "cap_count": 1024,
+          "catalog_receipt_sha256": "a5f1423b70773096e994b220c08c89037ce007a7326f690304646d872a16047c",
+          "catalog_sha256": "c55bf3ab5e1a267a7695cdbbf6e58f65e198e101f5d8c2a74a15ec78986a6cfa",
+          "memory": "32Gi",
+          "mesh": "jitter",
+          "motion": "fixed",
+          "n": 64,
+          "program": "m2c-alfven",
+          "seconds": 43200,
+          "threads": 8,
+          "wave": "travelling"
+        },
+        {
+          "args": [
+            "evolve",
+            "travelling",
+            "catalog.txt",
+            "8",
+            "2048"
+          ],
+          "cap_count": 2048,
+          "catalog_receipt_sha256": "a5f1423b70773096e994b220c08c89037ce007a7326f690304646d872a16047c",
+          "catalog_sha256": "c55bf3ab5e1a267a7695cdbbf6e58f65e198e101f5d8c2a74a15ec78986a6cfa",
+          "memory": "32Gi",
+          "mesh": "jitter",
+          "motion": "fixed",
+          "n": 64,
+          "program": "m2c-alfven",
+          "seconds": 43200,
+          "threads": 8,
+          "wave": "travelling"
+        },
+        {
+          "args": [
+            "evolve",
+            "standing",
+            "catalog.txt",
+            "8",
+            "1024"
+          ],
+          "cap_count": 1024,
+          "catalog_receipt_sha256": "a5f1423b70773096e994b220c08c89037ce007a7326f690304646d872a16047c",
+          "catalog_sha256": "c55bf3ab5e1a267a7695cdbbf6e58f65e198e101f5d8c2a74a15ec78986a6cfa",
+          "memory": "32Gi",
+          "mesh": "jitter",
+          "motion": "fixed",
+          "n": 64,
+          "program": "m2c-alfven",
+          "seconds": 43200,
+          "threads": 8,
+          "wave": "standing"
+        },
+        {
+          "args": [
+            "evolve",
+            "standing",
+            "catalog.txt",
+            "8",
+            "2048"
+          ],
+          "cap_count": 2048,
+          "catalog_receipt_sha256": "a5f1423b70773096e994b220c08c89037ce007a7326f690304646d872a16047c",
+          "catalog_sha256": "c55bf3ab5e1a267a7695cdbbf6e58f65e198e101f5d8c2a74a15ec78986a6cfa",
+          "memory": "32Gi",
+          "mesh": "jitter",
+          "motion": "fixed",
+          "n": 64,
+          "program": "m2c-alfven",
+          "seconds": 43200,
+          "threads": 8,
+          "wave": "standing"
+        }
+      ],
+      "workflow": "7c48cca3-2e67-4c99-ab2c-f53b329ce808"
+    },
+    {
+      "catalog": {
+        "catalog_bytes": 30147376,
+        "catalog_sha256": "ff43d52a655b3df4c895cda051e2fbf56bc79a9a79979211bdd3b454090cd3ea",
+        "mesh": "jitter",
+        "motion": "rigid",
+        "n": 64,
+        "owners": 262144,
+        "parent": {
+          "catalog_sha256": "c55bf3ab5e1a267a7695cdbbf6e58f65e198e101f5d8c2a74a15ec78986a6cfa",
+          "index": "1ef448a3a0/fixed-jitter-catalogs.json",
+          "index_sha256": "90d34bd4623d810396a91392889c93b658a0cefd55a7710be8c4760c2c04d41c",
+          "receipt_sha256": "5f34833215c670b3a86cc74c0991e17d8b09d5e7fca180157617c373d484daec",
+          "workflow": "20f71190-9e7e-4e67-a47c-bd578fb33150"
+        },
+        "schema": "m2c-evolution-catalog-v1"
+      },
+      "mesh": "jitter",
+      "motion": "rigid",
+      "result": "f2f2985e69bcc7ccbfc801a4e84acfb8c2a90d6a6d14359347bac59fbb682549",
+      "seconds": 10.742241119965911,
+      "selections": [
+        {
+          "args": [
+            "evolve",
+            "travelling",
+            "catalog.txt",
+            "8",
+            "1024"
+          ],
+          "cap_count": 1024,
+          "catalog_receipt_sha256": "b74234a41b5d8d199b02bc2617c5413a36a073582760a5c8f67957bd40c06c14",
+          "catalog_sha256": "ff43d52a655b3df4c895cda051e2fbf56bc79a9a79979211bdd3b454090cd3ea",
+          "memory": "32Gi",
+          "mesh": "jitter",
+          "motion": "rigid",
+          "n": 64,
+          "program": "m2c-alfven",
+          "seconds": 43200,
+          "threads": 8,
+          "wave": "travelling"
+        },
+        {
+          "args": [
+            "evolve",
+            "travelling",
+            "catalog.txt",
+            "8",
+            "2048"
+          ],
+          "cap_count": 2048,
+          "catalog_receipt_sha256": "b74234a41b5d8d199b02bc2617c5413a36a073582760a5c8f67957bd40c06c14",
+          "catalog_sha256": "ff43d52a655b3df4c895cda051e2fbf56bc79a9a79979211bdd3b454090cd3ea",
+          "memory": "32Gi",
+          "mesh": "jitter",
+          "motion": "rigid",
+          "n": 64,
+          "program": "m2c-alfven",
+          "seconds": 43200,
+          "threads": 8,
+          "wave": "travelling"
+        },
+        {
+          "args": [
+            "evolve",
+            "standing",
+            "catalog.txt",
+            "8",
+            "1024"
+          ],
+          "cap_count": 1024,
+          "catalog_receipt_sha256": "b74234a41b5d8d199b02bc2617c5413a36a073582760a5c8f67957bd40c06c14",
+          "catalog_sha256": "ff43d52a655b3df4c895cda051e2fbf56bc79a9a79979211bdd3b454090cd3ea",
+          "memory": "32Gi",
+          "mesh": "jitter",
+          "motion": "rigid",
+          "n": 64,
+          "program": "m2c-alfven",
+          "seconds": 43200,
+          "threads": 8,
+          "wave": "standing"
+        },
+        {
+          "args": [
+            "evolve",
+            "standing",
+            "catalog.txt",
+            "8",
+            "2048"
+          ],
+          "cap_count": 2048,
+          "catalog_receipt_sha256": "b74234a41b5d8d199b02bc2617c5413a36a073582760a5c8f67957bd40c06c14",
+          "catalog_sha256": "ff43d52a655b3df4c895cda051e2fbf56bc79a9a79979211bdd3b454090cd3ea",
+          "memory": "32Gi",
+          "mesh": "jitter",
+          "motion": "rigid",
+          "n": 64,
+          "program": "m2c-alfven",
+          "seconds": 43200,
+          "threads": 8,
+          "wave": "standing"
+        }
+      ],
+      "workflow": "75e746fc-08f0-4eb8-ad65-94b8a76f1296"
+    },
+    {
+      "catalog": {
+        "catalog_bytes": 44707265,
+        "catalog_sha256": "a3eb84f0629f9d1a7d1312181f91a654c3735510dbb63db46722dcc75ae9bab7",
+        "mesh": "jitter",
+        "motion": "deforming",
+        "n": 64,
+        "owners": 262144,
+        "parent": {
+          "catalog_sha256": "c55bf3ab5e1a267a7695cdbbf6e58f65e198e101f5d8c2a74a15ec78986a6cfa",
+          "index": "1ef448a3a0/fixed-jitter-catalogs.json",
+          "index_sha256": "90d34bd4623d810396a91392889c93b658a0cefd55a7710be8c4760c2c04d41c",
+          "receipt_sha256": "5f34833215c670b3a86cc74c0991e17d8b09d5e7fca180157617c373d484daec",
+          "workflow": "20f71190-9e7e-4e67-a47c-bd578fb33150"
+        },
+        "schema": "m2c-evolution-catalog-v1"
+      },
+      "mesh": "jitter",
+      "motion": "deforming",
+      "result": "a44a8d70dba90a7230a29544289752d16e4e66afed8fd2d1564ee5ebc329119c",
+      "seconds": 15.909994365181774,
+      "selections": [
+        {
+          "args": [
+            "evolve",
+            "travelling",
+            "catalog.txt",
+            "8",
+            "1024"
+          ],
+          "cap_count": 1024,
+          "catalog_receipt_sha256": "416b6bd79785bfa3c0bee1fa847481bf70518e73db7a8acf630b959bcbd97ecb",
+          "catalog_sha256": "a3eb84f0629f9d1a7d1312181f91a654c3735510dbb63db46722dcc75ae9bab7",
+          "memory": "32Gi",
+          "mesh": "jitter",
+          "motion": "deforming",
+          "n": 64,
+          "program": "m2c-alfven",
+          "seconds": 43200,
+          "threads": 8,
+          "wave": "travelling"
+        },
+        {
+          "args": [
+            "evolve",
+            "travelling",
+            "catalog.txt",
+            "8",
+            "2048"
+          ],
+          "cap_count": 2048,
+          "catalog_receipt_sha256": "416b6bd79785bfa3c0bee1fa847481bf70518e73db7a8acf630b959bcbd97ecb",
+          "catalog_sha256": "a3eb84f0629f9d1a7d1312181f91a654c3735510dbb63db46722dcc75ae9bab7",
+          "memory": "32Gi",
+          "mesh": "jitter",
+          "motion": "deforming",
+          "n": 64,
+          "program": "m2c-alfven",
+          "seconds": 43200,
+          "threads": 8,
+          "wave": "travelling"
+        },
+        {
+          "args": [
+            "evolve",
+            "standing",
+            "catalog.txt",
+            "8",
+            "1024"
+          ],
+          "cap_count": 1024,
+          "catalog_receipt_sha256": "416b6bd79785bfa3c0bee1fa847481bf70518e73db7a8acf630b959bcbd97ecb",
+          "catalog_sha256": "a3eb84f0629f9d1a7d1312181f91a654c3735510dbb63db46722dcc75ae9bab7",
+          "memory": "32Gi",
+          "mesh": "jitter",
+          "motion": "deforming",
+          "n": 64,
+          "program": "m2c-alfven",
+          "seconds": 43200,
+          "threads": 8,
+          "wave": "standing"
+        },
+        {
+          "args": [
+            "evolve",
+            "standing",
+            "catalog.txt",
+            "8",
+            "2048"
+          ],
+          "cap_count": 2048,
+          "catalog_receipt_sha256": "416b6bd79785bfa3c0bee1fa847481bf70518e73db7a8acf630b959bcbd97ecb",
+          "catalog_sha256": "a3eb84f0629f9d1a7d1312181f91a654c3735510dbb63db46722dcc75ae9bab7",
+          "memory": "32Gi",
+          "mesh": "jitter",
+          "motion": "deforming",
+          "n": 64,
+          "program": "m2c-alfven",
+          "seconds": 43200,
+          "threads": 8,
+          "wave": "standing"
+        }
+      ],
+      "workflow": "c08c2162-93cd-423c-8bed-6031493f88d0"
+    }
+  ],
+  "n": 64,
+  "physical_evolutions": 0,
+  "preflight": "308afae9-4d80-4116-9bac-783de2155844",
+  "resources": {
+    "cpu": 1,
+    "memory": "2Gi",
+    "seconds": 900
+  },
+  "source": "6b65d5afa4c1fb5477e9d5fccb84a775c885c1b8"
+}
