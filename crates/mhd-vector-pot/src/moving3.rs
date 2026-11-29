@@ -161,6 +161,9 @@ impl Epoch {
     ) -> Result<Self> {
         let support = match HalfSpaceOracle3::try_supported_product(domain, sites)? {
             Some(product) => product,
+            None if sites.len() > HalfSpaceOracle3::MAX_GENERATORS => {
+                HalfSpaceOracle3::build_supported_indexed_periodic(domain, sites)?
+            }
             None => HalfSpaceOracle3::build_supported_periodic(domain, sites)?,
         };
         let rates = PrescribedPolygonRates3::build(&support, velocity)?;

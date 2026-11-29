@@ -91,10 +91,16 @@ if __name__ == "__main__":
     kind.add_argument("--event-face-moments", action="store_true")
     kind.add_argument("--oblique-wave", action="store_true")
     kind.add_argument("--oblique-wave-large-geometry", action="store_true")
+    kind.add_argument("--oblique-wave-indexed-geometry", action="store_true")
     kind.add_argument("--kinetic-contact", action="store_true")
     kind.add_argument("--prescribed-motion", action="store_true")
     args = parser.parse_args()
-    if args.oblique_wave_large_geometry:
+    if args.oblique_wave_indexed_geometry:
+        main(example="m2c-alfven", features=("moving-mesh/large-geometry-budget",),
+             related_packages=("moving-mesh",), unit_prefix=("moving3::", "three_d::"),
+             additional_suites=("geometry3_analytic", "geometry3_controls", "parallel_geometry3",
+                               "centroid_rates3", "dynamic_tessellation3", "shared_sweeps3"))
+    elif args.oblique_wave_large_geometry:
         main(example="m2c-alfven", features=("moving-mesh/large-geometry-budget",))
     elif args.oblique_wave:
         main(example="m2c-alfven")

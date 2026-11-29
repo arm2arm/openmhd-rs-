@@ -154,6 +154,7 @@ impl HalfSpaceOracle3 {
             width: &width,
             length,
             motion_bounds,
+            bins: None,
             supported: catalog.is_some(),
         };
         let mut id = Encoder::new();
