@@ -1,0 +1,40 @@
+{
+  "archive": {
+    "bytes": 3618,
+    "members": 7,
+    "name": "prepared-matrix-audit.tar.gz",
+    "sha256": "7b4dd19bd1a08b99b3981a7740d7a711ba09c535fd0e25019f1a9bc9c765a13d"
+  },
+  "result": {
+    "actual_workflows": 0,
+    "cases": 72,
+    "deformation_cases": 24,
+    "ladders": 24,
+    "passed": true,
+    "physics_steps": 0,
+    "ready_inputs": 69,
+    "reserved_pilot": 3,
+    "schema": "openmhd-f01-blended-matrix-audit-v1",
+    "witness": {
+      "archive": "1de304d61cc1e6d216d353f6be451c891a57deca2b54d6c34c11a13b3112a5a9",
+      "binary_sha256": "4be642cdd56df28c146aea374d6449d2969d0d0b1eb89c178b125d145c92508d",
+      "members": 80,
+      "parent": "9e46b386-640a-4fd8-a5e9-917ee03c6f5f",
+      "plan": "68dabf9aa16e4ce5253e5d25fc4856ff0873f8b6029c2adb4fb98b71f48570de",
+      "source": "bcf5ff846c90e326bfbcf48c3593044ad18fad55"
+    }
+  },
+  "service": {
+    "inputs": "3ade4425cf4b52f759f8684aedcb9bce489816d3964530ae4b931ef47bbabda0",
+    "outputs": {
+      "matrix-audit.json": {
+        "bytes": 625,
+        "sha256": "a49c90d34b2d16ba3bd43ffe56efac83cee7160aa1a32a983e6fb4a3016b29fd"
+      }
+    },
+    "spec": "2a33687483e121da72c80a1de0b91c66ccbc180bec17012d25249a570eed2f32",
+    "uuid": "4cba6105-f38d-4b72-be5a-846eccffa13b",
+    "workflow": "openmhd-f01-matrix-check-a521b84d2a3ec2da.1"
+  },
+  "source": "bcf5ff846c90e326bfbcf48c3593044ad18fad55"
+}
