@@ -1,0 +1,326 @@
+{
+  "methods": {
+    "test_divergence_attribution.DivergenceAttributionTests.test_cubic_discrete_sinusoid_and_independent_multiple_fields": {
+      "receipts": {
+        "inputs": {
+          "files": {
+            "control.py": {
+              "bytes": 1155,
+              "sha256": "64fed9ed92934e8fae94fd64a11d0f09f57a7b862783deb33c0cb29f4a22e051"
+            },
+            "divergence_attribution.py": {
+              "bytes": 6650,
+              "sha256": "cf1e0f8ec285690c5393c5285e7375a51bba399458797c59514205232268a223"
+            },
+            "job.json": {
+              "bytes": 1522,
+              "sha256": "1e7087ea3096e11f3416f9a900e70967f93b0e710f72e950f50dfa6e0d0e5a2d"
+            },
+            "m2b_o02.py": {
+              "bytes": 5639,
+              "sha256": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2"
+            },
+            "m2b_periodic_geometry.py": {
+              "bytes": 5226,
+              "sha256": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a"
+            },
+            "m2c_one_box.py": {
+              "bytes": 12419,
+              "sha256": "cddc9eebebd9c3c6311f880e29e78d9c6366c5caae4494d310362b4efd118f89"
+            },
+            "m2c_shared_face_map.py": {
+              "bytes": 6623,
+              "sha256": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9"
+            },
+            "m2c_shared_face_spatial.py": {
+              "bytes": 10364,
+              "sha256": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e"
+            },
+            "reana.yaml": {
+              "bytes": 1052,
+              "sha256": "370dbc9699c6219f32cb987f26a5bd32f2771a6167143b535afbe2cdc2c3ad8a"
+            },
+            "reduce_evolution.py": {
+              "bytes": 7799,
+              "sha256": "40acd5747d89d0298c31a65fe788939974ec991897d019d596cdc5b8fdaf4c79"
+            },
+            "test_divergence_attribution.py": {
+              "bytes": 2055,
+              "sha256": "aab5632a699369a4a92f5883193eafe90c5048d095e7762835de982933d622a8"
+            }
+          },
+          "uuid": "99105877-3433-4366-a83a-b520600ca94d"
+        },
+        "service": {
+          "inputs": "65eba5379340a6d3829c5d9f4b79889b455fa47ec7f20dcb3d7e779d8c873d7a",
+          "outputs": {
+            "check.json": {
+              "bytes": 1968,
+              "sha256": "c56453613ecc43ee15cf62c4e39862dce6622adc137a574c0c0986ac1dc9d803"
+            },
+            "unittest.log": {
+              "bytes": 283,
+              "sha256": "f3808f434e32ac70134682e1be82368c60311abdbd6f674762c695e05768785d"
+            }
+          },
+          "spec": "370dbc9699c6219f32cb987f26a5bd32f2771a6167143b535afbe2cdc2c3ad8a",
+          "uuid": "99105877-3433-4366-a83a-b520600ca94d",
+          "workflow": "openmhd-f01-div-c49cbc5-control2-8ee2960.1"
+        },
+        "terminal": {
+          "id": "99105877-3433-4366-a83a-b520600ca94d",
+          "name": "openmhd-f01-div-c49cbc5-control2-8ee2960",
+          "status": "finished",
+          "version": 1,
+          "workflow": "openmhd-f01-div-c49cbc5-control2-8ee2960.1"
+        }
+      },
+      "unittest_log": "test_cubic_discrete_sinusoid_and_independent_multiple_fields (test_divergence_attribution.DivergenceAttributionTests.test_cubic_discrete_sinusoid_and_independent_multiple_fields) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.453s\n\nOK\n"
+    },
+    "test_divergence_attribution.DivergenceAttributionTests.test_one_dimensional_extremum_limiter_and_periodic_flux": {
+      "receipts": {
+        "inputs": {
+          "files": {
+            "control.py": {
+              "bytes": 1155,
+              "sha256": "64fed9ed92934e8fae94fd64a11d0f09f57a7b862783deb33c0cb29f4a22e051"
+            },
+            "divergence_attribution.py": {
+              "bytes": 6650,
+              "sha256": "cf1e0f8ec285690c5393c5285e7375a51bba399458797c59514205232268a223"
+            },
+            "job.json": {
+              "bytes": 1517,
+              "sha256": "8f57976818357c152a6a93998c47f05de41d8d78996e9c711175561fb0511b64"
+            },
+            "m2b_o02.py": {
+              "bytes": 5639,
+              "sha256": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2"
+            },
+            "m2b_periodic_geometry.py": {
+              "bytes": 5226,
+              "sha256": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a"
+            },
+            "m2c_one_box.py": {
+              "bytes": 12419,
+              "sha256": "cddc9eebebd9c3c6311f880e29e78d9c6366c5caae4494d310362b4efd118f89"
+            },
+            "m2c_shared_face_map.py": {
+              "bytes": 6623,
+              "sha256": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9"
+            },
+            "m2c_shared_face_spatial.py": {
+              "bytes": 10364,
+              "sha256": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e"
+            },
+            "reana.yaml": {
+              "bytes": 1052,
+              "sha256": "370dbc9699c6219f32cb987f26a5bd32f2771a6167143b535afbe2cdc2c3ad8a"
+            },
+            "reduce_evolution.py": {
+              "bytes": 7799,
+              "sha256": "40acd5747d89d0298c31a65fe788939974ec991897d019d596cdc5b8fdaf4c79"
+            },
+            "test_divergence_attribution.py": {
+              "bytes": 2055,
+              "sha256": "aab5632a699369a4a92f5883193eafe90c5048d095e7762835de982933d622a8"
+            }
+          },
+          "uuid": "d461c8a2-d56b-4ea3-99b5-08b7a6fce940"
+        },
+        "service": {
+          "inputs": "ec2cc2b1a92c21e0ea24d6bae1fe795bd7ad4417fa0980ed25d86bbc9b48a694",
+          "outputs": {
+            "check.json": {
+              "bytes": 1958,
+              "sha256": "81ebd2108f000019acf9d286445bc6066e5a2617baf25d6bfcd119769da0b63c"
+            },
+            "unittest.log": {
+              "bytes": 273,
+              "sha256": "d46dfed855b7a73b16e3534f57b78d570918ec3c795a8cf9fbad538276887965"
+            }
+          },
+          "spec": "370dbc9699c6219f32cb987f26a5bd32f2771a6167143b535afbe2cdc2c3ad8a",
+          "uuid": "d461c8a2-d56b-4ea3-99b5-08b7a6fce940",
+          "workflow": "openmhd-f01-div-c49cbc5-control3-bf90db5.1"
+        },
+        "terminal": {
+          "id": "d461c8a2-d56b-4ea3-99b5-08b7a6fce940",
+          "name": "openmhd-f01-div-c49cbc5-control3-bf90db5",
+          "status": "finished",
+          "version": 1,
+          "workflow": "openmhd-f01-div-c49cbc5-control3-bf90db5.1"
+        }
+      },
+      "unittest_log": "test_one_dimensional_extremum_limiter_and_periodic_flux (test_divergence_attribution.DivergenceAttributionTests.test_one_dimensional_extremum_limiter_and_periodic_flux) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.042s\n\nOK\n"
+    },
+    "test_divergence_attribution.DivergenceAttributionTests.test_periodic_constant_has_zero_flux_and_derivative": {
+      "receipts": {
+        "inputs": {
+          "files": {
+            "control.py": {
+              "bytes": 1155,
+              "sha256": "64fed9ed92934e8fae94fd64a11d0f09f57a7b862783deb33c0cb29f4a22e051"
+            },
+            "divergence_attribution.py": {
+              "bytes": 6650,
+              "sha256": "cf1e0f8ec285690c5393c5285e7375a51bba399458797c59514205232268a223"
+            },
+            "job.json": {
+              "bytes": 1513,
+              "sha256": "8c4e040f20956d6806f9d57c04d02aa52c2d3c5bc6a0724813e510c64275f2bc"
+            },
+            "m2b_o02.py": {
+              "bytes": 5639,
+              "sha256": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2"
+            },
+            "m2b_periodic_geometry.py": {
+              "bytes": 5226,
+              "sha256": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a"
+            },
+            "m2c_one_box.py": {
+              "bytes": 12419,
+              "sha256": "cddc9eebebd9c3c6311f880e29e78d9c6366c5caae4494d310362b4efd118f89"
+            },
+            "m2c_shared_face_map.py": {
+              "bytes": 6623,
+              "sha256": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9"
+            },
+            "m2c_shared_face_spatial.py": {
+              "bytes": 10364,
+              "sha256": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e"
+            },
+            "reana.yaml": {
+              "bytes": 1052,
+              "sha256": "370dbc9699c6219f32cb987f26a5bd32f2771a6167143b535afbe2cdc2c3ad8a"
+            },
+            "reduce_evolution.py": {
+              "bytes": 7799,
+              "sha256": "40acd5747d89d0298c31a65fe788939974ec991897d019d596cdc5b8fdaf4c79"
+            },
+            "test_divergence_attribution.py": {
+              "bytes": 2055,
+              "sha256": "aab5632a699369a4a92f5883193eafe90c5048d095e7762835de982933d622a8"
+            }
+          },
+          "uuid": "2a9ef1a0-d6c9-4a8c-a4ce-c44c10722770"
+        },
+        "service": {
+          "inputs": "7030bad059ced30996c933b3cf513ae5e148e45b49576da2dcddffe1b0626070",
+          "outputs": {
+            "check.json": {
+              "bytes": 1950,
+              "sha256": "12cee6c6d938e7a93c01161db83181e79409e4901de0233105c684af09fcac08"
+            },
+            "unittest.log": {
+              "bytes": 265,
+              "sha256": "63a56678d86088cdc513b4287587e011394c5ceb9d5a6bf1a01babe13265423e"
+            }
+          },
+          "spec": "370dbc9699c6219f32cb987f26a5bd32f2771a6167143b535afbe2cdc2c3ad8a",
+          "uuid": "2a9ef1a0-d6c9-4a8c-a4ce-c44c10722770",
+          "workflow": "openmhd-f01-div-c49cbc5-control1-7d540c8.1"
+        },
+        "terminal": {
+          "id": "2a9ef1a0-d6c9-4a8c-a4ce-c44c10722770",
+          "name": "openmhd-f01-div-c49cbc5-control1-7d540c8",
+          "status": "finished",
+          "version": 1,
+          "workflow": "openmhd-f01-div-c49cbc5-control1-7d540c8.1"
+        }
+      },
+      "unittest_log": "test_periodic_constant_has_zero_flux_and_derivative (test_divergence_attribution.DivergenceAttributionTests.test_periodic_constant_has_zero_flux_and_derivative) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.016s\n\nOK\n"
+    }
+  },
+  "original_protocol": "bc35d81047441c6a30054ea16df1834afe43524f",
+  "parent": {
+    "inputs": {
+      "files": {
+        "control.py": {
+          "bytes": 1155,
+          "sha256": "64fed9ed92934e8fae94fd64a11d0f09f57a7b862783deb33c0cb29f4a22e051"
+        },
+        "divergence_attribution.py": {
+          "bytes": 6650,
+          "sha256": "cf1e0f8ec285690c5393c5285e7375a51bba399458797c59514205232268a223"
+        },
+        "job.json": {
+          "bytes": 1181,
+          "sha256": "ba5c4932833300dd91bb9fc11ac0015034ac32a2602b158cfcf23237709ec7d3"
+        },
+        "m2b_o02.py": {
+          "bytes": 5639,
+          "sha256": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2"
+        },
+        "m2b_periodic_geometry.py": {
+          "bytes": 5226,
+          "sha256": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a"
+        },
+        "m2c_one_box.py": {
+          "bytes": 12419,
+          "sha256": "cddc9eebebd9c3c6311f880e29e78d9c6366c5caae4494d310362b4efd118f89"
+        },
+        "m2c_shared_face_map.py": {
+          "bytes": 6623,
+          "sha256": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9"
+        },
+        "m2c_shared_face_spatial.py": {
+          "bytes": 10364,
+          "sha256": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e"
+        },
+        "reana.yaml": {
+          "bytes": 1052,
+          "sha256": "370dbc9699c6219f32cb987f26a5bd32f2771a6167143b535afbe2cdc2c3ad8a"
+        },
+        "reduce_evolution.py": {
+          "bytes": 7799,
+          "sha256": "40acd5747d89d0298c31a65fe788939974ec991897d019d596cdc5b8fdaf4c79"
+        },
+        "test_divergence_attribution.py": {
+          "bytes": 2055,
+          "sha256": "aab5632a699369a4a92f5883193eafe90c5048d095e7762835de982933d622a8"
+        }
+      },
+      "uuid": "04fb778f-d5ea-42ba-8368-fabdc897e98d"
+    },
+    "service": {
+      "inputs": "cebb068483649fe80eae3432b82dfbb1bf0cf5ee689b0a3a56f0cac3bdc807b1",
+      "outputs": {
+        "check.json": {
+          "bytes": 1478,
+          "sha256": "78c97ea3cec38d3a748fb1acdfc858f009a3fd557801c017a4a0b6dba5765557"
+        },
+        "unittest.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "spec": "370dbc9699c6219f32cb987f26a5bd32f2771a6167143b535afbe2cdc2c3ad8a",
+      "uuid": "04fb778f-d5ea-42ba-8368-fabdc897e98d",
+      "workflow": "openmhd-f01-div-c49cbc5-import-41205e0.1"
+    },
+    "terminal": {
+      "id": "04fb778f-d5ea-42ba-8368-fabdc897e98d",
+      "name": "openmhd-f01-div-c49cbc5-import-41205e0",
+      "status": "finished",
+      "version": 1,
+      "workflow": "openmhd-f01-div-c49cbc5-import-41205e0.1"
+    }
+  },
+  "selectors": [
+    "test_periodic_constant_has_zero_flux_and_derivative",
+    "test_cubic_discrete_sinusoid_and_independent_multiple_fields",
+    "test_one_dimensional_extremum_limiter_and_periodic_flux"
+  ],
+  "source": "c49cbc55dc9e54802aa176a226bd3937988ef3c7",
+  "sources": {
+    "divergence_attribution.py": "cf1e0f8ec285690c5393c5285e7375a51bba399458797c59514205232268a223",
+    "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+    "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+    "m2c_one_box.py": "cddc9eebebd9c3c6311f880e29e78d9c6366c5caae4494d310362b4efd118f89",
+    "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+    "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+    "reduce_evolution.py": "40acd5747d89d0298c31a65fe788939974ec991897d019d596cdc5b8fdaf4c79",
+    "test_divergence_attribution.py": "aab5632a699369a4a92f5883193eafe90c5048d095e7762835de982933d622a8"
+  }
+}
