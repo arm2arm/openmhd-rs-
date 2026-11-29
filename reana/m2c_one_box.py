@@ -10,9 +10,10 @@ from pathlib import Path
 
 import numpy as np
 from m2b_o02 import SCALE, analytical, norms
-from m2b_periodic_geometry import cartesian, irregular
+from m2b_periodic_geometry import cartesian, irregular, irregular_with_ridges
 from m2c_shared_face_map import Stream, sha
-from m2c_shared_face_spatial import encode_fields, positions, surface_quadrature, volume_reference
+from m2c_shared_face_spatial import (encode_fields, ordered_polygons, polygon_moments, positions,
+                                     surface_quadrature, volume_reference)
 
 FLOW = np.array((1., 0.5, -0.25))
 MEANS = {"zero": np.zeros(3), "imposed": np.array((0.3, -0.2, 0.4))}
@@ -64,7 +65,7 @@ def centroid_rates(mesh, covariance, velocity):
     return cvel
 
 
-def epoch(initial, site_velocity, motion, n, family, t):
+def epoch(initial, site_velocity, motion, n, family, t, *, reuse_ridges=False):
     # Rigid runs use a translated chart; the world-coordinate shift is kept at output.
     pts = initial + (t*site_velocity if motion=="deforming" else 0)
     cubic = family=="regular" and (motion!="deforming" or t==0)
@@ -73,13 +74,20 @@ def epoch(initial, site_velocity, motion, n, family, t):
     # 1/(1-.1*pi*t). At t=1 every possible neighbour has initial distance
     # < 4.32/N. An offset of five is at least (5-.30)/N.
     padding = 4 if motion=="deforming" and t>0 else 2
-    mesh = cartesian(n,pts) if cubic else irregular(n,pts,padding)
+    if cubic:
+        mesh = cartesian(n,pts)
+    elif reuse_ridges:
+        mesh, vertices, groups = irregular_with_ridges(n,pts,padding)
+    else:
+        mesh = irregular(n,pts,padding)
     mesh["periodic_padding"] = padding
     if cubic:
         cov = (np.eye(3)[None,:,:]-mesh["normal"][:,:,None]*mesh["normal"][:,None,:])/(12*n*n)
     else:
+        quadrature = (polygon_moments(mesh, ordered_polygons(mesh, vertices, groups))
+                      if reuse_ridges else surface_quadrature(n,mesh))
         cov = np.empty((len(mesh["area"]),3,3))
-        for indices, _, _, _, values in surface_quadrature(n,mesh):
+        for indices, _, _, _, values in quadrature:
             cov[indices] = values
     if motion=="deforming":
         rates = centroid_rates(mesh,cov,site_velocity)

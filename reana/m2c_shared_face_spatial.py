@@ -59,11 +59,16 @@ def polygons(n,mesh):
         vertices=vor.ridge_vertices[ridge]
         if -1 in vertices or len(vertices)<3:raise ValueError("unbounded ridge")
         groups.setdefault(len(vertices),[]).append((index,vertices))
+    yield from ordered_polygons(mesh, vor.vertices, groups)
+
+
+def ordered_polygons(mesh, vertices, groups):
+    """Place each original ridge loop in its owner's face-centred chart."""
     for group in groups.values():
         for start in range(0,len(group),384):
             sub=group[start:start+384]
             ix=np.array([i for i,_ in sub])
-            vert=vor.vertices[np.array([vs for _,vs in sub])]
+            vert=vertices[np.array([vs for _,vs in sub])]
             center=mesh["face"][ix]
             rel=vert-center[:,None,:]
             normal=mesh["normal"][ix]
@@ -112,7 +117,11 @@ def curl_from_waves(waves):
 
 def surface_quadrature(n,mesh):
     """Yield each group of validated polygon moments and its surface triangles."""
-    for ix,d,e in polygons(n,mesh):
+    yield from polygon_moments(mesh, polygons(n,mesh))
+
+
+def polygon_moments(mesh, triangles):
+    for ix,d,e in triangles:
         normals=mesh["normal"][ix]
         w=np.einsum("fvi,fi->fv",np.cross(d,e),normals)/2
         area=w.sum(axis=1)
