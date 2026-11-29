@@ -1241,3 +1241,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **14:35:42 · Orca**
 
 > add slides with images and implementations. code-internals.pptx
+
+**15:09:44 · Orca**
+
+> add movie os voronoi 2d and 3d  images as well
