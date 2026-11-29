@@ -57,3 +57,22 @@ The fixed jittered case (seed 2026112701, zero background) has a smaller limited
 The small native RMS at 8³ coincides with the largest field error and the largest discrepancy from the diagnostic applied to the analytic data. Both discrepancies become smaller under refinement. The 8³–16³ increase in the native RMS is physically resolved and exceeds roundoff by many orders of magnitude. The rightmost column takes the difference after applying the nonlinear limiter to each field. It serves to diagnose the failed gate. The F01 decision still uses the original dimensional RMS.
 
 On the initially Cartesian deforming mesh, the corresponding native RMS rose from 0.79825 to 0.89592 while the analytic-field RMS fell from 3.13160 to 0.94876. The two replays verified the SHA-256 of the accepted final native geometry, including its polygon covariance and centroid velocities. [8³ moving comparison](../../../tests/reference/m2c_one_box_transport/bc35d81047/diagnostics/n8-regular-deforming-zero.json) · [16³ moving comparison](../../../tests/reference/m2c_one_box_transport/bc35d81047/diagnostics/n16-regular-deforming-zero.json)
+
+## Isolating spatial curl and potential transport
+
+Let $C_g$ denote the released shared-face curl on the actual final geometry. For zero harmonic mean, $a_h$ is the transported centroid potential, $a_*$ is the translated analytic point potential at those centroids and $\bar B_*$ is the analytic cell average. Linearity gives
+
+$$
+B_h-\bar B_* = C_g(a_h-a_*) + \bigl(C_g(a_*)-\bar B_*\bigr).
+$$
+
+Three operator evaluations used the exact Rust executable from each original crossing. They took the magnetic field computed by the executable before its first step. A zero-velocity step exposed those values through its existing output interface. The observed potentials and magnetic fields stayed constant during that step. The replay of $C_g(a_h)$ reproduced every component of the original evolved field. A separate application to $a_h-a_*$ checked vector superposition cell by cell. [Operator comparison](curl_error_split.py) · [Independent controls](../../../tests/reference/m2c_one_box_transport/bc35d81047/transport-error/controls.json)
+
+| Mesh and motion | Cells | Total relative $L_1$ | Spatial curl term | Transported-potential term | Field projection gain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Original jitter, deforming](../../../tests/reference/m2c_one_box_transport/bc35d81047/transport-error/n8-original-deforming-zero.json) | 8³ | 0.79606 | 0.15825 | 0.65696 | 0.21079 |
+| [Original jitter, deforming](../../../tests/reference/m2c_one_box_transport/bc35d81047/transport-error/n16-original-deforming-zero.json) | 16³ | 0.22955 | 0.01989 | 0.21844 | 0.78233 |
+| [Original jitter, rigid comoving](../../../tests/reference/m2c_one_box_transport/bc35d81047/transport-error/n16-original-comoving-zero.json) | 16³ | 0.02417 | 0.02417 | $2.3\times10^{-16}$ | 0.98688 |
+| [Jitter seed 2026112701, fixed](../../../tests/reference/m2c_one_box_transport/bc35d81047/transport-error/n16-fresh-a-fixed-zero.json) | 16³ | 0.23352 | 0.02418 | 0.22052 | 0.77718 |
+
+All three error columns use the same volume-weighted analytic-field amplitude. The two component norms can reinforce or cancel as vectors. The gain is $\langle B_h,\bar B_*\rangle_V/\langle\bar B_*,\bar B_*\rangle_V$. On the 16³ original deforming mesh the transported-potential term is about eleven times the spatial-curl term. This localizes the largest measured error to the evolved centroid potential and gives a direct test for a prospective transport improvement. The rigid comoving control reproduces the spatial-curl error by itself.
