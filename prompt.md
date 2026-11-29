@@ -1229,3 +1229,11 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **09:25:22 · Orca**
 
 > put in our roadmap and milestone
+
+**13:55:29 · Orca**
+
+> explain formalism in slides with formulas,  only formalism,
+
+**14:03:32 · Orca**
+
+> put in docs and merge
