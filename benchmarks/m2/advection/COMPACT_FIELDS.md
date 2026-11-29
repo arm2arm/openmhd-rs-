@@ -39,6 +39,12 @@ $$
 
 This gives an independent normalization when comparing the evolved magnetic energy.
 
+### Sampling a solver mesh
+
+The mesh sampler integrates the same surface formula on each oriented face and applies its contribution with opposite signs to the two cells. It uses the stored periodic image to place the face in each owner's chart. Before reporting a field it checks face areas, the vector sum of the outward areas and the volume enclosed by the faces against the stored volume. [Mesh sampler](../../../reana/m2c_compact_mesh.py)
+
+The batched evaluator uses a degree-eight triangle rule inside the sphere. At a tube axis or support edge it refines the triangles and accumulates bounds on the scalar surface integral. Each face uses the tighter of its two cells' volume-to-surface-area ratios to allocate an error budget. Each returned magnetic component must fit in an interval of width at most $10^{-7}$ in code units. The controls include an analytic quarter-disk flux, a triangle intersecting two periodic images, and the box mean on a translated irregular mesh. [Quadrature](../../../reana/m2c_compact_quadrature.py) · [Controls](../../../reana/test_m2c_compact_mesh.py)
+
 ## Running the reference
 
 ~~~sh
