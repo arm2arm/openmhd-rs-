@@ -8,7 +8,7 @@ use mhd_io::{Decoder, Encoder};
 use mhd_vector_pot::{
     moving3::{
         Result,
-        kinematic::{KinematicStage3, KinematicStep3, PrescribedFlow3},
+        kinematic::{KinematicDonor3, KinematicStage3, KinematicStep3, PrescribedFlow3},
     },
     operators3::{SharedFaceCurl3, independent_divergence},
 };
@@ -108,7 +108,13 @@ impl Evolution {
         Ok(())
     }
 
-    fn finish(&self, epoch: &KinematicStage3, chart_shift: Vec3, output: &Path) -> Result<()> {
+    fn finish(
+        &self,
+        epoch: &KinematicStage3,
+        chart_shift: Vec3,
+        output: &Path,
+        donor: KinematicDonor3,
+    ) -> Result<()> {
         if self.time != 1. || self.steps == 0 || !self.offset.into_iter().all(f64::is_finite) {
             return Err("incomplete one-box crossing".into());
         }
@@ -118,7 +124,10 @@ impl Evolution {
             .collect::<std::result::Result<Vec<_>, _>>()?;
         let div = independent_divergence(mesh, &self.b, &linear)?;
         let mut out = Encoder::new();
-        out.string("openmhd-f01-heun-v1");
+        out.string(match donor {
+            KinematicDonor3::WideQuadratic => "openmhd-f01-heun-v1",
+            KinematicDonor3::CompactCurvatureCorrected => "openmhd-f01-compact-donor-v1",
+        });
         out.usize(self.b.len());
         out.usize(self.steps);
         out.floats(&[self.time, self.min_dt, self.max_dt, self.max_mean_error]);
@@ -140,7 +149,7 @@ impl Evolution {
     }
 }
 
-fn run(initial: &Path, output: &Path) -> Result<()> {
+fn run(initial: &Path, output: &Path, donor: KinematicDonor3) -> Result<()> {
     let bytes = fs::read(initial)?;
     let mut r = Decoder::new(&bytes);
     let n = header(&mut r, b"M2CFADV1")?;
@@ -156,7 +165,7 @@ fn run(initial: &Path, output: &Path) -> Result<()> {
     r.finish()?;
     let rigid = velocity.iter().all(|v| *v == velocity[0]);
     let a = std::mem::take(&mut field.values);
-    let mut epoch = stage(field, &velocity, flow)?;
+    let mut epoch = stage(field, &velocity, flow)?.with_donor(donor);
     let initial_b = epoch.magnetic(&a)?;
     let max_mean_error = mean_error(&epoch, &initial_b, flow.mean_field)?;
     let mut evolution = Evolution {
@@ -204,7 +213,7 @@ fn run(initial: &Path, output: &Path) -> Result<()> {
                 let mut field = field_metrics::read(&mut r, n, domain())?;
                 r.finish()?;
                 let rates = std::mem::take(&mut field.values);
-                let next = stage(field, &rates, flow)?;
+                let next = stage(field, &rates, flow)?.with_donor(donor);
                 let bound = epoch.timestep_limit().min(next.timestep_limit());
                 if target - evolution.time > bound {
                     println!("retry {:.17e} {:.17e}", evolution.time, bound);
@@ -216,7 +225,7 @@ fn run(initial: &Path, output: &Path) -> Result<()> {
                 epoch = next;
             }
             ["finish"] => {
-                evolution.finish(&epoch, chart_shift, output)?;
+                evolution.finish(&epoch, chart_shift, output, donor)?;
                 println!("finished {} {:.17e}", evolution.steps, evolution.time);
                 return Ok(());
             }
@@ -230,10 +239,14 @@ fn run(initial: &Path, output: &Path) -> Result<()> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().collect();
-    if args.len() != 4 {
-        return Err("usage: m2c-one-box initial.bin output.bin threads".into());
-    }
-    parallel::with_threads(args[3].parse()?, || {
-        run(Path::new(&args[1]), Path::new(&args[2]))
+    let (initial, output, threads, donor) = match &args[1..] {
+        [i, o, t] => (i, o, t, KinematicDonor3::WideQuadratic),
+        [i, o, t, profile] if profile == "compact-curvature-corrected-donor-v1" => {
+            (i, o, t, KinematicDonor3::CompactCurvatureCorrected)
+        }
+        _ => return Err("expected initial.bin output.bin threads and optional donor".into()),
+    };
+    parallel::with_threads(threads.parse()?, || {
+        run(Path::new(initial), Path::new(output), donor)
     })?
 }

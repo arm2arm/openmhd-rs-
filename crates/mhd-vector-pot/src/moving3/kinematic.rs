@@ -22,6 +22,13 @@ pub struct PrescribedFlow3 {
     pub mean_field: Vec3,
 }
 
+/// Choice of slope for the limited, piecewise-linear kinematic donor.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum KinematicDonor3 {
+    WideQuadratic,
+    CompactCurvatureCorrected,
+}
+
 /// Both stages keep centroid point samples in the persistent order of the mesh.
 pub struct KinematicStep3 {
     pub predictor: Vec<Vec3>,
@@ -32,6 +39,7 @@ pub struct KinematicStep3 {
 pub struct KinematicStage3 {
     curl: SharedFaceCurl3,
     faces: Vec<CellFits>,
+    donor: KinematicDonor3,
     flow: PrescribedFlow3,
     relative: Vec<Vec3>,
     max_dt: f64,
@@ -105,6 +113,7 @@ impl KinematicStage3 {
         Ok(Self {
             curl,
             faces,
+            donor: KinematicDonor3::WideQuadratic,
             flow,
             relative,
             max_dt,
@@ -113,6 +122,12 @@ impl KinematicStage3 {
 
     pub fn mesh(&self) -> &OperatorMesh3 {
         self.curl.mesh()
+    }
+
+    /// Select the donor for both the predictor and the endpoint evaluation.
+    pub fn with_donor(mut self, donor: KinematicDonor3) -> Self {
+        self.donor = donor;
+        self
     }
 
     /// Infinite for rigid comoving transport. A finite requested step also
@@ -145,9 +160,14 @@ impl KinematicStage3 {
         if self.relative.iter().all(|v| *v == [0.; 3]) {
             return Ok(vec![source; n]);
         }
-        let grad = parallel::map(n, |i| gradients(&self.curl.fits[i], potential))
-            .into_iter()
-            .collect::<Result<Vec<_>>>()?;
+        let grad = parallel::map(n, |i| match self.donor {
+            KinematicDonor3::WideQuadratic => gradients(&self.curl.fits[i], potential),
+            KinematicDonor3::CompactCurvatureCorrected => {
+                self.faces[i].compact_donor_slopes(&self.curl.fits[i], potential)
+            }
+        })
+        .into_iter()
+        .collect::<Result<Vec<_>>>()?;
         let slopes = parallel::map(n, |i| limited(mesh, i, potential, &grad, true));
         parallel::map(n, |i| {
             let t =
@@ -169,7 +189,8 @@ impl KinematicStage3 {
         if !dt.is_finite() || dt <= 0. || dt > self.max_dt.min(end.max_dt) {
             return Err("step exceeds the kinematic transport bound".into());
         }
-        if self.flow != end.flow
+        if self.donor != end.donor
+            || self.flow != end.flow
             || self.mesh().domain() != end.mesh().domain()
             || !self
                 .mesh()

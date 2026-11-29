@@ -18,6 +18,15 @@ FLOW = np.array((1., 0.5, -0.25))
 MEANS = {"zero": np.zeros(3), "imposed": np.array((0.3, -0.2, 0.4))}
 MESHES = ("regular", "original", "fresh-a", "fresh-b")
 MOTIONS = ("fixed", "comoving", "deforming")
+COMPACT_DONOR = "compact-curvature-corrected-donor-v1"
+
+
+def transport_profile(selection):
+    if "transport" not in selection:
+        return [], "openmhd-f01-heun-v1", "openmhd-f01-evolution-v1"
+    if selection["transport"] == COMPACT_DONOR:
+        return [COMPACT_DONOR], "openmhd-f01-compact-donor-v1", "openmhd-f01-compact-donor-pilot-v1"
+    raise ValueError("unknown one-box transport profile")
 
 
 def check(value, message):
@@ -93,6 +102,7 @@ def send(proc, command):
 
 
 def execute(selection):
+    arguments, binary_schema, report_schema = transport_profile(selection)
     n, family, motion = selection["n"], selection["mesh"], selection["motion"]
     check(n in (8,16,32) and family in MESHES and motion in MOTIONS and selection["threads"]==2,
           "unregistered physical configuration")
@@ -122,7 +132,7 @@ def execute(selection):
     del data
     diag = {"epoch_attempts":0, "native_steps":0}
     with Path("native.stderr").open("w") as err, Path("trajectory.jsonl").open("w") as journal:
-        proc = subprocess.Popen([str(exe.resolve()),"initial.bin","native.bin","2"],stdin=subprocess.PIPE,
+        proc = subprocess.Popen([str(exe.resolve()),"initial.bin","native.bin","2",*arguments],stdin=subprocess.PIPE,
                                 stdout=subprocess.PIPE,stderr=err,text=True,bufsize=1)
         try:
             def log(data):
@@ -179,7 +189,7 @@ def execute(selection):
     shift = FLOW if motion!="comoving" else np.zeros(3)
     _, harmonic,bound16,gap12 = volume_reference(mesh,n,"regular" if cubic else family if family!="regular" else "sheared",shift)
     actual = Stream("native.bin")
-    check(actual.label()=="openmhd-f01-heun-v1" and actual.count()==n**3,"native output schema")
+    check(actual.label()==binary_schema and actual.count()==n**3,"native output schema")
     steps = actual.count()
     clock,dt_min,dt_max,mean_error = actual.array(4)
     gauge = actual.array(3)
@@ -220,7 +230,7 @@ def execute(selection):
     np.savez_compressed("observations.npz",initial_sites=points,initial_centroids=initial_centroids,initial_volumes=initial_volumes,
                         centroid=center,volumes=volumes,initial_a=a0,potential=a,point_reference_a=a_ref,
                         initial_discrete_b=b0,magnetic=b,volume_reference_b=b_ref,dimensional_divergence=div)
-    return dict(schema="openmhd-f01-evolution-v1",selection=selection,complete=True,passed=all(checks.values()),
+    return dict(schema=report_schema,selection=selection,complete=True,passed=all(checks.values()),
                 checks=checks,steps=steps,time=float(clock),min_dt=float(dt_min),max_dt=float(dt_max),
                 normalized_b_l1=normalized_l1,dimensional_b_l1=float(np.average(error,weights=volumes)),
                 reduced_a_l1=float(np.average(np.linalg.norm(a-a_ref,axis=1),weights=volumes)),
@@ -233,10 +243,12 @@ def execute(selection):
 
 def main():
     selection = json.loads(Path("selection.json").read_bytes())
+    schema = "openmhd-f01-unknown-transport"
     try:
+        _, _, schema = transport_profile(selection)
         result = execute(selection)
     except Exception as exc:
-        result = dict(schema="openmhd-f01-evolution-v1",selection=selection,complete=False,passed=False,
+        result = dict(schema=schema,selection=selection,complete=False,passed=False,
                       error=type(exc).__name__,detail=str(exc),traceback=traceback.format_exc())
     for path in ("trajectory.jsonl","native.stderr"):
         Path(path).touch(exist_ok=True)

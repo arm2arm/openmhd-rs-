@@ -3,11 +3,21 @@ import unittest
 
 import numpy as np
 from m2b_periodic_geometry import irregular
-from m2c_one_box import FLOW, centroid_rates, epoch, shear_velocity
+from m2c_one_box import COMPACT_DONOR, FLOW, centroid_rates, epoch, shear_velocity, transport_profile
 from m2c_shared_face_spatial import positions, volume_reference
 
 
 class OneBoxEvolutionTests(unittest.TestCase):
+    def test_compact_donor_requires_explicit_selection_and_distinct_native_output(self):
+        original = transport_profile({})
+        compact = transport_profile({"transport": COMPACT_DONOR})
+        self.assertEqual(original, ([], "openmhd-f01-heun-v1", "openmhd-f01-evolution-v1"))
+        self.assertEqual(compact, ([COMPACT_DONOR], "openmhd-f01-compact-donor-v1",
+                                   "openmhd-f01-compact-donor-pilot-v1"))
+        for unknown in (None, "", "compact", False):
+            with self.subTest(unknown=unknown), self.assertRaisesRegex(ValueError, "unknown one-box transport"):
+                transport_profile({"transport": unknown})
+
     def test_periodic_shear_is_transverse_in_three_directions_and_preserves_periods(self):
         pts = positions(8, "fresh-b")
         rates = shear_velocity(pts)

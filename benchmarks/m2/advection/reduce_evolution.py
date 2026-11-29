@@ -13,7 +13,7 @@ def need(condition, reason):
         raise ValueError(reason)
 
 
-def observe(directory, n):
+def observe(directory, n, *, compact_donor=False):
     def read(name):
         return json.loads((directory/name).read_bytes())
 
@@ -21,7 +21,12 @@ def observe(directory, n):
     selection = report["selection"]
     need(terminal["status"]=="finished" and terminal["version"]==1 and terminal["id"]==origin["uuid"]
          and terminal["workflow"]==origin["workflow"], "original finished workflow")
-    need(selection["n"]==n and report["schema"]=="openmhd-f01-evolution-v1" and
+    if compact_donor:
+        need(selection.get("transport")=="compact-curvature-corrected-donor-v1"
+             and report["schema"]=="openmhd-f01-compact-donor-pilot-v1","compact-donor pilot identity")
+    else:
+        need("transport" not in selection and report["schema"]=="openmhd-f01-evolution-v1","original F01 identity")
+    need(selection["n"]==n and
          set(origin["outputs"])=={"observations.npz","result.json","native.stderr","trajectory.jsonl"},
          "level and artifact inventory")
     for path,receipt in origin["outputs"].items():
@@ -106,13 +111,14 @@ def observe(directory, n):
                        reference_bound=report["reference_bound"])
 
 
-def reduce(directory):
-    data=[observe(directory/("n"+str(n)),n) for n in (8,16,32)]
+def reduce(directory, *, compact_donor=False):
+    data=[observe(directory/("n"+str(n)),n,compact_donor=compact_donor) for n in (8,16,32)]
     family=data[0][0]
     need(all(key==family for key,_ in data),"mixed physical selection or native source")
     rows=[r for _,r in data]
     need(len({r["uuid"] for r in rows})==3,"three independent physical workflows")
-    result=dict(schema="openmhd-f01-ladder-v1",family=family[0],source=family[1],protocol=family[2],
+    schema="openmhd-f01-compact-donor-ladder-v1" if compact_donor else "openmhd-f01-ladder-v1"
+    result=dict(schema=schema,family=family[0],source=family[1],protocol=family[2],
                 parent=family[3],binary_sha256=family[4],levels=rows,passed=False)
     if not all(r["complete"] for r in rows):
         return result
@@ -134,5 +140,7 @@ def reduce(directory):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory",type=Path)
-    result=reduce(parser.parse_args().directory)
+    parser.add_argument("--compact-donor",action="store_true",help="evaluate the separately named kinematic pilot")
+    options=parser.parse_args()
+    result=reduce(options.directory,compact_donor=options.compact_donor)
     print(json.dumps(result,indent=2,sort_keys=True,allow_nan=False))

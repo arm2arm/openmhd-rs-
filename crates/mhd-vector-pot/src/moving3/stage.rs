@@ -29,6 +29,23 @@ fn side(mesh: &OperatorMesh3, i: usize, j: usize, forward: bool) -> (usize, Vec3
 }
 
 impl CellFits {
+    /// Recover the face-neighbour slope after subtracting the curvature of
+    /// the wider potential fit. Each ring gathers its own owner/image rows.
+    pub(super) fn compact_donor_slopes(&self, wide: &MeshFit3, a: &[Vec3]) -> Result<[Vec3; 3]> {
+        let mut slopes = [[0.; 3]; 3];
+        for (k, slope) in slopes.iter_mut().enumerate() {
+            let sample = |fit: &MeshFit3| fit.owners.iter().map(|&j| a[j][k]).collect::<Vec<_>>();
+            let hessian = wide
+                .fit
+                .apply(&sample(wide))?
+                .hessian
+                .ok_or("compact donor requires a quadratic curvature fit")?;
+            *slope =
+                crate::operators3::compact_slope(&self.linear.fit, &sample(&self.linear), hessian)?;
+        }
+        Ok(slopes)
+    }
+
     pub(super) fn build(mesh: &OperatorMesh3, i: usize) -> Result<Self> {
         let mut samples = Vec::new();
         for &(j, forward) in mesh.incidences(i) {
@@ -412,5 +429,59 @@ impl Epoch {
             face_flux,
             averages,
         })
+    }
+}
+
+#[cfg(test)]
+mod compact_donor_tests {
+    use super::*;
+
+    #[test]
+    fn one_ring_recovers_all_quadratic_slopes_on_an_asymmetric_product() {
+        let planes = [0.0625, 0.21875, 0.46875, 0.59375, 0.90625];
+        let sites: Vec<_> = (0..125)
+            .map(|i| Generator3 {
+                id: SampleKey3::from_words(0, i as u64, Image3::ZERO).owner,
+                position: [i % 5, i / 5 % 5, i / 25].map(|j| planes[j]),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let oracle = HalfSpaceOracle3::try_supported_product(domain, &sites)
+            .unwrap()
+            .unwrap();
+        let mesh = OperatorMesh3::from_validated(oracle.geometry()).unwrap();
+        let owner = 62;
+        let center = mesh.cells()[owner].centroid;
+        let values: Vec<_> = mesh
+            .cells()
+            .iter()
+            .map(|c| {
+                let [x, y, z] = sub(c.centroid, center);
+                [
+                    2. + x + 2. * y - 3. * z + 4. * x * x + x * y,
+                    -1. - 2. * x + y + z + 3. * y * y - x * z,
+                    0.5 + 3. * x - y + z + 2. * z * z + y * z,
+                ]
+            })
+            .collect();
+        let cell = CellFits::build(&mesh, owner).unwrap();
+        let wide = mesh.fit(owner, FitOrder3::Quadratic).unwrap();
+        let corrected = cell.compact_donor_slopes(&wide, &values).unwrap();
+        let raw = gradients(&cell.linear, &values).unwrap();
+        let exact = [[1., 2., -3.], [-2., 1., 1.], [3., -1., 1.]];
+        let error = |g: [Vec3; 3]| {
+            g.into_iter()
+                .flatten()
+                .zip(exact.into_iter().flatten())
+                .map(|(a, b)| (a - b).abs())
+                .fold(0.0_f64, f64::max)
+        };
+        assert!(error(raw) > 1e-3);
+        assert!(error(corrected) < 1e-12);
     }
 }

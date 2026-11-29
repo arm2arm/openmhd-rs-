@@ -1,0 +1,25 @@
+# Compact donor slope for F01
+
+The original one-box crossings isolated an error in transport of the point potential. At 16³ on the deforming jittered mesh, the transported potential contributed 0.2184 in normalized magnetic-field error and the spatial curl contributed 0.0199. A fixed irregular mesh missed all three required divergence decreases between 8³ and 16³. [Original measurements](EVOLUTION.md#isolating-spatial-curl-and-potential-transport)
+
+## Spatial update
+
+The opt-in kinematic profile is named `compact-curvature-corrected-donor-v1`. For each component of the potential at a stage, let $H_i$ be the Hessian of the original unlimited quadratic fit around centroid $c_i$. On the first ring of face neighbours, fit an affine function of the lifted displacements $d_{ij}=c_{j,\mathrm{image}}-c_i$ to
+
+$$
+a_j-\tfrac12 d_{ij}^{\mathsf T} H_i d_{ij}.
+$$
+
+Use the existing linear stencil, its free intercept, face-area weights and baseline subtraction. Use the resulting gradient in the smooth-extrema limiter. Extrapolate the limited slope linearly from the chosen upwind centroid to the face. For quadratic point data the subtraction leaves an affine polynomial, so its fitted gradient recovers the derivative at the centroid. For general data the nearest neighbours determine the variation after the broad-stencil estimate of curvature is removed. The Hessian enters only that slope estimate. Both Heun stages refit at their actual epochs. The curl, flow, centroid motion, timesteps and all three diagnostics follow the original experiment. The coupled gas solver keeps its registered S6 profile.
+
+## Prospective pilot
+
+Each entry uses its own REANA workflow, two threads, 8 GiB, the original crossing time of 1 and its original Fourier reference. Compare against the archived original on identical generators, geometric epochs, timestep sequence and analytic endpoint. Validate the compiled profile from the native output header before calculating errors.
+
+| Mesh | Motion and mean field | Resolution | Measurement |
+| --- | --- | --- | --- |
+| Jitter seed 2026112701 | Fixed, zero background | 8³ and 16³ | Both the magnetic and potential $L_1$ errors must improve at each size. The dimensional RMS from each of the three divergence operators must decrease from 8³ to 16³. |
+| Jitter seed 20261122 | Deforming, zero background | 8³ | Both magnetic and potential $L_1$ errors must improve on the original full crossing. |
+| Jitter seed 20261122 | Rigid comoving, imposed background | 8³ | Reproduce the original discrete potential and magnetic field and the harmonic gauge increment. |
+
+All four cases must pass their registered per-case checks, including the stage and final mean-field bounds. A passing pilot permits the 32³ fixed comparison and the 16³ deforming comparison. The complete F01 decision still requires all meshes, means and motions against the published criteria. The separately named result format records the pilot identity in both successful and failed outputs.

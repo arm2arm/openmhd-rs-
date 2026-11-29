@@ -41,6 +41,66 @@ fn different(a: &[Vec3], b: &[Vec3]) -> f64 {
 }
 
 #[test]
+fn compact_donor_advances_a_distinct_field_and_respects_a_joint_velocity_boost() {
+    let g = HalfSpaceOracle3::try_supported_product(domain(), &sites())
+        .unwrap()
+        .unwrap();
+    let flow = model();
+    let w = [-0.125, 0.25, 0.125];
+    let boost = [2., -1., 0.5];
+    let shift = |v: Vec3| std::array::from_fn(|i| v[i] + boost[i]);
+    let original = stage(g.geometry(), w, flow);
+    let compact =
+        stage(g.geometry(), w, flow).with_donor(KinematicDonor3::CompactCurvatureCorrected);
+    let boosted = stage(
+        g.geometry(),
+        shift(w),
+        PrescribedFlow3 {
+            velocity: shift(flow.velocity),
+            reference_velocity: shift(flow.reference_velocity),
+            ..flow
+        },
+    )
+    .with_donor(KinematicDonor3::CompactCurvatureCorrected);
+    let a = initial(&original);
+    let dt = 1. / 512.;
+    let baseline = original.heun_step(&original, &a, dt).unwrap();
+    let candidate = compact.heun_step(&compact, &a, dt).unwrap();
+    let other = boosted.heun_step(&boosted, &a, dt).unwrap();
+    assert_eq!(original.timestep_limit(), compact.timestep_limit());
+    assert_eq!(candidate.predictor, other.predictor);
+    assert_eq!(candidate.potential, other.potential);
+    assert!(different(&candidate.predictor, &baseline.predictor) > 1e-8);
+    assert!(different(&candidate.potential, &baseline.potential) > 1e-8);
+    assert_eq!(
+        compact.magnetic(&a).unwrap(),
+        original.magnetic(&a).unwrap()
+    );
+}
+
+#[test]
+fn compact_rigid_transport_preserves_the_field_and_rejects_mixed_endpoint_profiles() {
+    let g = HalfSpaceOracle3::try_supported_product(domain(), &sites())
+        .unwrap()
+        .unwrap();
+    let flow = model();
+    let original = stage(g.geometry(), flow.velocity, flow);
+    let compact = stage(g.geometry(), flow.velocity, flow)
+        .with_donor(KinematicDonor3::CompactCurvatureCorrected);
+    let a = initial(&original);
+    let step = compact.heun_step(&compact, &a, 1.).unwrap();
+    assert_eq!(step.predictor, a);
+    assert_eq!(step.potential, a);
+    assert_eq!(step.gauge_increment, cross(flow.velocity, flow.mean_field));
+    assert_eq!(
+        compact.magnetic(&step.potential).unwrap(),
+        original.magnetic(&a).unwrap()
+    );
+    assert!(original.heun_step(&compact, &a, 1.).is_err());
+    assert!(compact.heun_step(&original, &a, 1.).is_err());
+}
+
+#[test]
 fn rigid_nonuniform_cells_preserve_all_potentials_and_magnetic_components_over_one_box() {
     let m = model();
     let g = HalfSpaceOracle3::try_supported_product(domain(), &sites())
