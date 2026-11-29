@@ -1,4 +1,4 @@
-"""Run one immutable C02 or F01 analytic-reference preflight, control, or fixture."""
+"""Run one immutable C02 analytic-reference preflight, control, or fixture."""
 
 import contextlib
 import hashlib
@@ -10,10 +10,12 @@ import traceback
 import unittest
 from pathlib import Path
 
-COMMON_SOURCES = {
+SOURCES = {
     "reference_job.py",
     "reference_case.py",
     "fourier_cell.py",
+    "oblique_wave.py",
+    "test_oblique_wave.py",
 }
 
 
@@ -25,14 +27,7 @@ def encode(value):
 
 def run(job, log):
     files = job["files"]
-    profile = job.get("profile", "C02")
-    if profile == "C02":
-        science, tests = "oblique_wave.py", "test_oblique_wave.py"
-    elif profile == "F01":
-        science, tests = "one_box.py", "test_one_box.py"
-    else:
-        raise ValueError("unknown science profile")
-    if set(files) != COMMON_SOURCES | {science, tests}:
+    if set(files) != SOURCES:
         raise ValueError("source inventory")
     for name, digest in files.items():
         body = Path(name).read_bytes()
@@ -40,14 +35,11 @@ def run(job, log):
             raise ValueError("source digest " + name)
         compile(body, name, "exec")
     from reference_case import compute
-    if profile == "C02":
-        from test_oblique_wave import ObliqueWaveReferenceTests as control_class
-    else:
-        from test_one_box import OneBoxReferenceTests as control_class
+    from test_oblique_wave import ObliqueWaveReferenceTests
 
     methods = sorted(
         name
-        for name, item in vars(control_class).items()
+        for name, item in vars(ObliqueWaveReferenceTests).items()
         if name.startswith("test_") and inspect.isfunction(item)
     )
     if methods != job["methods"]:
@@ -61,7 +53,7 @@ def run(job, log):
         if selector not in methods:
             raise ValueError("unknown method")
         result = unittest.TextTestRunner(stream=log, verbosity=2).run(
-            control_class(selector)
+            ObliqueWaveReferenceTests(selector)
         )
         evidence.update(
             methods_executed=result.testsRun,
@@ -79,7 +71,7 @@ def run(job, log):
         ):
             return evidence, False
     elif role == "fixture":
-        data = encode(compute(job["wave" if profile == "C02" else "case"]))
+        data = encode(compute(job["wave"]))
         with Path("reference.json").open("xb") as handle:
             handle.write(data)
         evidence.update(
