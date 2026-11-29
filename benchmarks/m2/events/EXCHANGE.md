@@ -113,3 +113,13 @@ Reuse the published `p-28-1-012` measurements. For each other path, require its 
 `kinetic-exchange3 --threads N --macro-parts 1 10 ...` uses a scoped Rayon team to clip independent cells of each moving mesh. Assembly proceeds in generator-ID order. The outer time loop evaluates the stages in order and accumulates the Heun weights in that same order. Omitting `--threads` selects one thread.
 
 Before using threaded runs on longer events, run the 28 kinetic controls from the new build and repeat the published one-macro `p-28-1-012` case with one, two and four threads. Give each workflow the matching CPU request and 4 GiB of memory. Require the complete native stdout to reproduce the published serial bytes, including every face epoch, time, state and integral. Record native elapsed time and peak resident memory for each run. One timing per configuration can establish its observed cost on this case.
+
+All 28 kinetic regression tests passed. The one-, two- and four-thread runs each reproduced all 319,504 bytes of the published serial stream, including 1,147 accepted intervals and 121 positive-area face records. The elapsed times below measure the native process. Each setting ran once on REANA. [Measurements and workflow identities](../../../tests/reference/m2_event_thread_scaling/2274d337f3/one-macro.json)
+
+| Rayon threads | Native elapsed time (s) | Peak resident memory (KiB) |
+| ---: | ---: | ---: |
+| 1 | 83.82 | 19,840 |
+| 2 | 77.95 | 19,840 |
+| 4 | 118.00 | 19,584 |
+
+Two threads gave the shortest observed time on this 69-generator case. The four-thread run was slower than the serial run. [Original streams, timings and test receipts](../../../tests/reference/m2_event_thread_scaling/2274d337f3/one-macro.tar.gz)
