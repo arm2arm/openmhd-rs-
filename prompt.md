@@ -1219,3 +1219,33 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > > Issue #17 asks for your explicit licensing decision. Should new original Rust contributions continue under the repository’s existing MIT license, with contributors retaining their copyright?
 >
 > Yes, continue with MIT
+
+## 2026-11-29
+
+**09:21:53 · Orca**
+
+> can u overview  me is project has fully cosmological framework implemented? we are pluning to run simulations like gadget2, gadget3 gadget4 or arepo. galaxy formation in LLS cosmological framework
+
+**09:25:22 · Orca**
+
+> put in our roadmap and milestone
+
+**11:57:05 · Orca**
+
+> sace current state of Research,  we will continue next week.  complete only current running  jobs .
+
+**13:55:29 · Orca**
+
+> explain formalism in slides with formulas,  only formalism,
+
+**14:03:32 · Orca**
+
+> put in docs and merge
+
+**14:35:42 · Orca**
+
+> add slides with images and implementations. code-internals.pptx
+
+**15:09:44 · Orca**
+
+> add movie os voronoi 2d and 3d  images as well
