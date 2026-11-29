@@ -27,3 +27,15 @@ All four cases must pass their registered per-case checks, including the stage a
 ## Executable
 
 REANA built this pilot from revision `8c14512` with Rust 1.85.1. Formatting, workspace Clippy with warnings denied, release compilation and test discovery passed. The binary takes the profile name as its fourth argument after the input, output and thread count. The independent reader checks the recorded profile and uses the per-cell arrays to recompute the magnetic and potential errors. [Build records and Linux executable](../../../tests/reference/m2c_compact_donor/8c145121d0/build-index.json) · [Paired comparison](compare_donor_pilot.py)
+
+## Fixed-mesh comparison
+
+Two independent REANA reviewers matched the initial input, full trajectory and analytic endpoint arrays for each pair. The compact donor lowered the relative magnetic-field L1 error from 0.80508 to 0.53145 at 8³ and from 0.23352 to 0.12227 at 16³. The frozen pilot required all three dimensional divergence RMS values to decrease between these resolutions. [Reviewer decisions and original UUIDs](../../../tests/reference/m2c_compact_donor/8c145121d0/independent-fixed-pairs.json) · [Raw reviewer records](../../../tests/reference/m2c_compact_donor/8c145121d0/independent-fixed-pairs.tar.gz)
+
+| Divergence diagnostic | Compact donor at 8³ | Compact donor at 16³ | Strict decrease |
+| --- | ---: | ---: | --- |
+| Cell least-squares | 1.29442 | 1.38272 | Failed |
+| Mean-face | 1.62552 | 2.03913 | Failed |
+| Limited-face | 2.94810 | 1.94188 | Passed |
+
+The fixed-mesh criterion failed. The two remaining compact-donor crossings were still unstarted when this decision was recorded. A separate experiment evaluates the complete quadratic at the face and corrects for curvature in the receiver's fit. [Quadratic face transport](QUADRATIC_FACE_TRANSPORT.md)
