@@ -1,0 +1,39 @@
+# Prescribed 3D motion and geometric conservation
+
+M01 tests the motion of periodic and bounded Voronoi cells. The smooth part of M02 measures whether a deforming finite volume preserves a uniform magnetized fluid. These experiments use the registered $N=4,8$ grids in a unit cube, with one compute thread per REANA case. Time, mass, length and magnetic field are in ideal-MHD code units. [Registered motion and field gates](../../../docs/galaxy/MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies).
+
+## M01 motion references
+
+Twenty independent cases cover rigid motion and instantaneous rates. For each resolution the rigid cases use the equally spaced lattice and an unequal Cartesian product. A generator on plane $j$ of axis $k$ starts at $(j+1/2+\delta_{kj})/N$. The regular lattice has $\delta=0$. The unequal product uses $\delta_{kj}=(((3j+k+1)\bmod 5)-2)/32$. Owners are numbered with $x$ varying fastest. The translation $(2,-1,1/2)$ is sampled at times $0,5/8,11/8,21/4$. Even its slowest component crosses more than two periods. The independent calculation checks every owner's winding and lifted centroid, each shared-face key, area, offset and oriented speed.
+
+The remaining sixteen cases use the unequal product in a bounded or periodic cube. To separate a smooth derivative from a topology event, all generators on plane $j$ share its axial velocity $u_{kj}=\alpha_k\sin(2\pi x_{kj}(0))$, with $\alpha=(0.05,0.04,0.03)$. The motion is linear in time and ordered throughout the observation interval. Halfway planes between consecutive generators give the true cell limits. The outer faces of a bounded box are fixed. In the periodic box the seam uses the adjacent translated plane.
+
+Let $l_k$ be a cell's width and $\dot l_k$ the difference of its two bounding face speeds. Its volume is the product of the three widths. Its centroid is the midpoint of each pair of limiting planes. For $h=1/256,1/512,1/1024,1/2048$, the native builder produces fresh geometries at $-h,0,+h$. The signed truncation error of the centered volume derivative is exactly $h^2\dot l_x\dot l_y\dot l_z$ in real arithmetic. The maximum derivative error is normalized by each cell's initial volume and unit reference time. Each successive halving must give order between 1.8 and 2.2, with finest error at most $10^{-7}$. The centroid path is linear on this family. Its measured velocity is compared directly to the analytic velocity. Rotating non-axis-aligned faces have separate measured controls. [Centroid-rate measurements](../../../docs/galaxy/M2C_CENTROID_RATES.md).
+
+## M02 periodic shear
+
+Six trajectories cover $4^3$ and $8^3$ cells with 10, 20 and 40 intervals through $t=0.1$. Each initially regular generator keeps its original velocity $0.05(\sin 2\pi y_0,\sin 2\pi z_0,\sin 2\pi x_0)$. The native uses the symmetrically rounded sine values of the cell-center planes. Endpoints are formed from the same original positions at $t_j=j/(10\,n_{\rm steps})$. Equal times on different ladders therefore select the same original trajectory. Every endpoint rebuilds the native periodic tessellation.
+
+The uniform gas has $\rho=p=1$, $\gamma=5/3$, $\boldsymbol v=(0.3,-0.2,0.4)$ and $\boldsymbol B=(0.2,0.1,-0.3)$. The Rust driver carries the integrals of mass, three momenta, total energy and three induction components through every step. It recovers the actual provisional pressure, density, velocity and magnetic field before the second Riemann evaluation. The production laboratory-frame pressure-weighted HLLD flux uses the full generator-average tangential velocity and the actual normal face speed. For this constant-state experiment the pressure weight uses the two face states. Both original owners receive the same physical exchange with opposite signs. The volume correction is applied by the production shared-sweep routine.
+
+The binary output retains each endpoint volume, wrapped position, provisional and accepted integrals, and every canonical face/image on the union. Each face carries both endpoint areas, signed volume fluxes, eight physical fluxes and both raw sweep/correction pairs. The independent reducer scatters these records afresh, reconstructs all eight per-cell updates and checks the original periodic budgets. It measures $\left|\Delta V_i-\sum_f s_{if} S_f\right|/\max(V_i^0,V_i^1)$ before and after correction, and $|\delta S_f|$ divided by the smallest adjacent volume over both endpoints. Each halving must give order at least 2.8 for the raw Heun defect and Heun correction, and 1.8 for the Euler correction. The finest Heun correction must be at most $10^{-4}$. Corrected local volume residuals must stay below $10^{-12}$ and conservative state and budget errors below $10^{-10}$.
+
+The M02 shear experiment measures the finite-volume geometric conservation law and uniform physical fluxes. The 69-site transient-face test independently measures event coverage and physical exchange through face appearance and disappearance. Both are required for M02. The later F01 and coupled MHD experiments test the evolving vector potential.
+
+## Executing and reading a case
+
+The release example is named `m2-motion-gcl`. Its arguments select one case and a new binary output path.
+
+~~~text
+m2-motion-gcl rigid 4 product measurement.bin
+m2-motion-gcl rates 8 bounded 2048 measurement.bin
+m2-motion-gcl shear 8 40 measurement.bin
+~~~
+
+Real workflow downloads use the same binary format in gzip. The following command repeats the per-cell measurement with the [independent reader](evaluate.py).
+
+~~~sh
+python3 benchmarks/m2/motion/evaluate.py measurements.gz shear 8 40
+~~~
+
+Each M01 case requests one CPU, 4 GiB and ten minutes. Each M02 case requests one CPU, 4 GiB and fifteen minutes. The native child has 565 or 845 seconds respectively, leaving time to record partial output and the exit status. The original build, exact selector, input hashes, backend and raw measurement are retained with every workflow. [Release registry and temporal reduction](ladders.py) · [Rust entry point](../../../crates/mhd-vector-pot/examples/m2-motion-gcl.rs).
