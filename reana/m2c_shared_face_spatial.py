@@ -40,7 +40,8 @@ def positions(n,family):
 
 
 def polygons(n,mesh):
-    indices=np.indices((n+4,)*3).reshape(3,-1).T-2
+    padding=mesh.get("periodic_padding",2)
+    indices=np.indices((n+2*padding,)*3).reshape(3,-1).T-padding
     ids=np.ravel_multi_index(tuple((indices%n).T),(n,n,n))
     shifts=indices//n
     vor=Voronoi(mesh["generators"][ids]+shifts,qhull_options="Qbb Qc Qz")
@@ -109,26 +110,22 @@ def curl_from_waves(waves):
     return result
 
 
-def volume_reference(mesh,n,family):
-    nf=len(mesh["area"]); nc=len(mesh["vol"])
-    if family=="regular":
-        cov=(np.eye(3)[None,:,:]-mesh["normal"][:,:,None]*mesh["normal"][:,None,:])/(12*n*n)
-        return cov, analytical(mesh["cell"])[1]*np.sinc(1/n)**2,0.,0.
-    cov=np.zeros((nf,3,3)); volume=np.zeros(nc); high=np.zeros((nc,6)); low=high.copy()
-    bound=0.
+def surface_quadrature(n,mesh):
+    """Yield each group of validated polygon moments and its surface triangles."""
     for ix,d,e in polygons(n,mesh):
         normals=mesh["normal"][ix]
         w=np.einsum("fvi,fi->fv",np.cross(d,e),normals)/2
         area=w.sum(axis=1)
         if np.any(w<=0) or np.max(abs(area/mesh["area"][ix]-1))>2e-9:raise ValueError("ridge area reference")
+        covariance=np.zeros((len(ix),3,3))
         for term in (d,e,d+e):
-            cov[ix]+=np.einsum("fv,fvi,fvj->fij",w,term,term)/(12*area[:,None,None])
+            covariance+=np.einsum("fv,fvi,fvj->fij",w,term,term)/(12*area[:,None,None])
         # Global binary64 Qhull vertices can lose a few ulps when translated
         # to an extremely small face. The physical surface covariance lives
         # in the bisector plane. Repeat its integral in that chart only when
         # the original moments fail the native tangency criterion.
-        scale=np.max(abs(cov[ix]),axis=(1,2))
-        scaled=cov[ix]/scale[:,None,None]
+        scale=np.max(abs(covariance),axis=(1,2))
+        scaled=covariance/scale[:,None,None]
         leak=scaled[:,:,0]*normals[:,None,0]+scaled[:,:,1]*normals[:,None,1]+scaled[:,:,2]*normals[:,None,2]
         redo=np.max(abs(leak),axis=1)>1e-9
         if np.any(redo):
@@ -141,17 +138,31 @@ def volume_reference(mesh,n,family):
                     raise ValueError("polygon leaves its bisector beyond coordinate roundoff")
                 tangents.append(edge-off[:,:,None]*plane[:,None,:])
             u,v=tangents
-            target=ix[redo]
-            cov[target]=0.
+            covariance[redo]=0.
             for term in (u,v,u+v):
-                cov[target]+=np.einsum("fv,fvi,fvj->fij",w[redo],term,term)/(12*area[redo,None,None])
+                covariance[redo]+=np.einsum("fv,fvi,fvj->fij",w[redo],term,term)/(12*area[redo,None,None])
+        yield ix,d,e,w,covariance
+
+
+def volume_reference(mesh,n,family,phase_shift=None):
+    nf=len(mesh["area"]); nc=len(mesh["vol"])
+    if family=="regular":
+        cov=(np.eye(3)[None,:,:]-mesh["normal"][:,:,None]*mesh["normal"][:,None,:])/(12*n*n)
+        centers=mesh["cell"] if phase_shift is None else mesh["cell"]-phase_shift
+        return cov, analytical(centers)[1]*np.sinc(1/n)**2,0.,0.
+    cov=np.zeros((nf,3,3)); volume=np.zeros(nc); high=np.zeros((nc,6)); low=high.copy()
+    bound=0.
+    for ix,d,e,w,face_covariance in surface_quadrature(n,mesh):
+        cov[ix]=face_covariance
+        normals=mesh["normal"][ix]
         for owners,image,sign in [(mesh["left"][ix],0,1),(mesh["right"][ix],mesh["image"][ix],-1)]:
             origin=mesh["generators"][owners]+image
             u=mesh["face"][ix]-origin
             height=sign*np.einsum("fi,fi->f",u,normals)
             if np.any(height<=0):raise ValueError("tetrahedron orientation")
             vol=w*height[:,None]/3
-            ha,la,eb=tet_waves(origin,u,d,e)
+            phase_origin=origin if phase_shift is None else origin-phase_shift
+            ha,la,eb=tet_waves(phase_origin,u,d,e)
             np.add.at(volume,owners,vol.sum(axis=1))
             np.add.at(high,owners,np.einsum("fv,fvk->fk",vol,ha))
             np.add.at(low,owners,np.einsum("fv,fvk->fk",vol,la))

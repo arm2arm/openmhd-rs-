@@ -1,0 +1,25 @@
+# F01 · Prescribed-flow evolution
+
+The Rust solver advances the periodic O02 vector potential for one unit of time under the constant physical velocity $(1,1/2,-1/4)$. The initial condition, harmonic background and sampling convention are in the [analytic reference](README.md). The prescribed advective gauge has $\phi=0$ and the reference frame is the physical flow. Each step accumulates the separate spatially uniform $K$ increment. Gas pressure, velocity and density have no dynamical degrees of freedom in F01.
+
+## Numerical update
+
+At a stage, let $b_i=\dot c_i-v$, with $c_i$ the actual volume centroid. For each component of $a$, the shared production S6 operator reconstructs the upwind potential on each face using the quadratic fit's gradient and its smooth-extrema limiter. It contracts the face least-squares gradient with $b_i$ and adds $(v-V_{\rm ref})\times B_0$. Heun evaluates these rates at the old geometry and again on the predicted endpoint values with the new geometry. The accepted point values supply the periodic shared-face Stokes curl. Its output is the volume-average magnetic field. Both the predictor and accepted fields enter the measured maximum mean error.
+
+The transport time limit comes from the absolute derivative coefficients, including the first sample's baseline contribution, with the production factor 0.3. A steady chart uses equal steps bounded by 0.95 of that limit and lands exactly at time 1. For deformation the next proposal uses 0.90 of the last bound. The driver checks both endpoint bounds before advancing and can return a smaller bound with the old state intact. The saved trajectory includes the times, actual native responses, geometry hashes, and every rejected proposal.
+
+## Geometries and measurements
+
+The 72 physical configurations cross three resolutions (8³, 16³, 32³), both registered means, and three motions on each of the four original O02 families. The three noncubic families use SHA-256 jitter seeds 20261122, 2026112701 and 2026112702. The other family is Cartesian. The previous static curl study also measured three separate mix64 jitter families.
+
+- On the fixed mesh, all three components transport across stationary cells.
+- Rigid comoving cells have constant relative polygon metrics, including when their lifted centroids cross the unit-box boundaries. The driver evolves in the translating chart and reports the final lifted centroids, reduced potential, harmonic offset, and initial and final discrete magnetic fields.
+- For deformation the generator speeds are the registered M02 periodic shears $0.05(\sin(2\pi y_0),\sin(2\pi z_0),\sin(2\pi x_0))$, held on the original generators. Every proposed endpoint has a fresh tessellation. The centroid velocities use the affine normal face speed and the polygon covariance term from equations S3–S4. The maximum difference between the centroid and generator velocities is recorded.
+
+For the deformed clouds the initial covering radius is at most $0.65\sqrt{3}/N$. At time $t$ the upper and lower distance factors of the generator map are $1\pm0.1\pi t$. Thus every incident neighbour at time 1 originated within $4.32/N$ of the owner. An original coordinate index separation of five costs at least $4.7/N$ before the shear, including the original jitter. Four periodic ghost layers cover the candidate neighbour set. The archived generators stay in their original owner's lifted chart throughout the calculation.
+
+The stored measurements include normalized vector magnetic L1, dimensional L1, centroid potential L1, the dimensional RMS of all three divergence estimators, the harmonic offset and mean drift at both Heun stages. The initial and final signed means are also summed independently with compensated arithmetic. Rigid cases compare the evolved discrete values to their own initial discrete values. The cell-average reference is evaluated on the final actual geometry, after the native endpoint has been written.
+
+The [registered gates](../../../docs/galaxy/MESH_3D_SPEC.md) require fixed and deforming L1 order of at least 1.8 over the three levels, finest normalized error at most 0.1, rigid discrete A and B drift at most $10^{-10}$, and normalized mean drift at most $10^{-9}$. The dimensional divergence RMS is checked for strict decrease at both refinements for each independent operator. The reducer retains the three individual verdicts. Original numerical failures, including roundoff-scale observations, remain in the result. Each physical case declares two CPU threads, 8 GiB and two hours on REANA.
+
+The native build and focused controls can run while M02's topology and physical face-exchange validation is in progress. Release of the physical F01 matrix follows the registered M02 prerequisite. The native driver accepts **steady**, **end TIME**, and **finish** over standard input, and reads the next complete metric and centroid-rate epoch from **epoch.bin** on each **end** request. [Evolution code](../../../crates/mhd-vector-pot/src/moving3/kinematic.rs) · [REANA driver](../../../reana/m2c_one_box.py).

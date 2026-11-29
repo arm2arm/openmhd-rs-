@@ -38,11 +38,11 @@ def cartesian(n, points):
                 image=images,normal=normals,area=area,face=points[left]+0.5*normals/n)
 
 
-def irregular(n,points):
+def irregular(n,points,padding=2):
     # Every point of the cube lies within sqrt(3)*(.5+.15)/n of a generator.
     # A bisector farther than twice that distance cannot cut a cell. An index
     # offset of three already separates generators by at least 2.7/n.
-    grid=np.indices((n+4,)*3).reshape(3,-1).T-2
+    grid=np.indices((n+2*padding,)*3).reshape(3,-1).T-padding
     owner=np.ravel_multi_index(tuple((grid%n).T),(n,)*3)
     images=grid//n
     vor=Voronoi(points[owner]+images,qhull_options="Qbb Qc Qz")
