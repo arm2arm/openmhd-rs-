@@ -46,3 +46,37 @@ For a Fourier mode with phase increment $\xi$, the unlimited uniform-grid deriva
 The driver selects `"transport": "compact-upwind-point-v1"`. Both Heun stages use the fitted-face timestep limit, the current centroid velocities and the existing shared-face magnetic curl. The rigid comoving path retains its exact constant gauge increment. The native controls check cubic reproduction in both directions on a uniform product mesh, quadratic reproduction on unequal cells, a joint boost and a rigid translation.
 
 After the immutable build and direct controls pass, compare the 8³ and 16³ fixed runs with seed 2026112701 and zero imposed field against their original crossings. Use two CPU threads and 8 GiB per run. Both crossings must reach $t=1$ and pass their own checks. The field error, Fourier amplitudes and phases and the three dimensional divergence RMS values are recorded. Proceed to 32³ on this fixed family only after all three RMS measures fall on the first refinement. Qualification on the full F01 matrix follows the original field, mean and divergence gates. [F01 gates](EVOLUTION.md#geometries-and-measurements)
+
+The REANA build of revision `d244c25` passed formatting, strict workspace Clippy, release compilation and discovery. All 41 individual Rust controls and eight Python controls passed. The cubic, unequal-cell quadratic and boost tests exercised the new native profile directly. The archive records original build-log hashes and masks private REANA user paths in the published copies. [Build and 49 controls](../../../tests/reference/m2c_one_box_transport/compact-upwind-point-v1/verified-controls.json) · [Logs and executable](../../../tests/reference/m2c_one_box_transport/compact-upwind-point-v1/verified-controls.tar.gz)
+
+## Measured fixed pair
+
+Both crossings reached time 1. The independent reviewers matched the geometry, timestep journals and analytic endpoint arrays against the original runs. The recompiled default reproduced the original 8³ native output and observations byte for byte. [Measurements and workflow identities](../../../tests/reference/m2c_one_box_transport/compact-upwind-point-v1/fixed-comparisons.json) · [Fields and raw receipts](../../../tests/reference/m2c_one_box_transport/compact-upwind-point-v1/fixed-comparisons.tar.gz)
+
+| Measurement | Original 8³ | Original 16³ | Compact upwind point 8³ | Compact upwind point 16³ |
+| --- | ---: | ---: | ---: | ---: |
+| Relative magnetic-field L1 error | 0.80508 | 0.23352 | 0.43183 | 0.06760 |
+| Centroid potential L1 error | 0.59755 | 0.17099 | 0.25043 | 0.04045 |
+| Cell least-squares divergence RMS | 0.55883 | 1.17796 | 1.54756 | 1.41846 |
+| Limited-face divergence RMS | 1.14565 | 1.71942 | 3.46635 | 2.12575 |
+| Mean-face divergence RMS | 0.70248 | 1.73547 | 1.92110 | 2.08926 |
+
+The candidate retained 61–79% of the analytic potential amplitudes at 8³ and 93–97% at 16³. The largest absolute phase error fell from 0.1944 to 0.0141 radians. The mean-face divergence rose by 8.75% at the first refinement, missing the 32³ release condition.
+
+![Complex amplitude ratios for the six potential modes on the two fixed jittered grids](../../../docs/images/m2c_moving/transport-fourier-response.png)
+
+Each marker is a fitted mode divided by its analytic coefficient. Radius measures retained amplitude and angle measures phase error. The cross at $(1,0)$ is the analytic reference. [Plot source](plot_fourier_modes.py)
+
+## Mean-face divergence replay
+
+Two REANA replays applied the same native curl to the fitted potential and its residual on each saved mesh. Applying the curl to the full potential reproduced the native magnetic field byte for byte. The independent arithmetic-face sum reproduced the native divergence within $1.19\times10^{-13}$ per cell. [Replay decisions](../../../tests/reference/m2c_one_box_transport/compact-upwind-point-v1/mean-face-split.json) · [Cell arrays and receipts](../../../tests/reference/m2c_one_box_transport/compact-upwind-point-v1/mean-face-split.tar.gz)
+
+| Input to the mean-face diagnostic | RMS at 8³ | RMS at 16³ |
+| --- | ---: | ---: |
+| Full evolved field | 1.92110 | 2.08926 |
+| Curl of the fitted modes and constant | 1.92081 | 2.08972 |
+| Curl of the potential residual | 0.03442 | 0.02379 |
+| Curl of the exact translated potential | 2.74219 | 2.19931 |
+| Analytic magnetic cell averages | 2.36056 | 1.80115 |
+
+The increase is already present in the fitted modes. The two exact-input measurements both decrease, including the one with the same discrete curl and arithmetic-face sum as the evolved field. The coarse crossing retains a substantially smaller fraction of the analytic modes than the finer crossing. Both amplitude and phase enter that comparison. [Replay source](mean_face_split.py)

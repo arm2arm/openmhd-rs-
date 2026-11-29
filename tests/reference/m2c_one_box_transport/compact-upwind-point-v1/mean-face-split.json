@@ -1,0 +1,216 @@
+{
+  "archive": {
+    "bytes": 256825,
+    "members": 29,
+    "name": "mean-face-split.tar.gz",
+    "sha256": "be6aca4c9b103df3ad9ffaf2d0b78789a7107cdd451288ec4e3c9dc1f030d846"
+  },
+  "plan": "d1ffefc89851f459980197b767e7d416acdd17b4e8f3edb71a46c6ad726c7732",
+  "profile": "d244c25662577d4a513efaaa0c066d08297583f5",
+  "results": {
+    "n16-fresh-a-fixed-zero": {
+      "decision": {
+        "analytic_workflow": "d0348f85-4e69-46a3-a678-b0b8b457b9c8",
+        "applications": {
+          "actual": {
+            "input_sha256": "64ce5442430b08e236ca63690f331037154ec78396884a2197b70c14008c4d6a",
+            "output_sha256": "e1f79b101834a857551dd02cd54ba2ea4b6a0d760f4fd6b76c1680d1b64b3ce0",
+            "returncode": 0,
+            "stderr": "",
+            "stdout": [
+              "ready inf",
+              "at 1.00000000000000000e0 inf",
+              "finished 1 1.00000000000000000e0"
+            ]
+          },
+          "modal": {
+            "input_sha256": "d07de1c3a8a153dd3f044f4c869d1c1524b4bad3d5b5bc6773e2be10a8aa8067",
+            "output_sha256": "f6383113468d087b7293f8821661dbe5bb0398ae1749816c1e32d07484315865",
+            "returncode": 0,
+            "stderr": "",
+            "stdout": [
+              "ready inf",
+              "at 1.00000000000000000e0 inf",
+              "finished 1 1.00000000000000000e0"
+            ]
+          },
+          "residual": {
+            "input_sha256": "8389acc425c8c7509a8abea2a3c7a87244a24b9dba6b01126af6681e57d1c98e",
+            "output_sha256": "7a2dc0ccf4527df008690be2efb5de44f626febdad99f8d88fbb86ddb89f1ce5",
+            "returncode": 0,
+            "stderr": "",
+            "stdout": [
+              "ready inf",
+              "at 1.00000000000000000e0 inf",
+              "finished 1 1.00000000000000000e0"
+            ]
+          }
+        },
+        "arrays_sha256": "e85e522e6d4577a6c998d02ad6d2b18f51bbb2217d4b27e9bb6f4364f0ea0eea",
+        "curl_superposition_error": 1.7898876825128696e-14,
+        "divergence_superposition_error": 2.4852689350929325e-13,
+        "geometry": {
+          "command": "initial",
+          "sha256": "875991590ac83b1cb210f7fb21b841fd47246ba0207f47323203eea7132716fc"
+        },
+        "n": 16,
+        "native": "c320dfe2-08a3-44ac-84ef-ad0e0ba60506",
+        "native_divergence_error": 1.1812772982011666e-13,
+        "norms": {
+          "actual": {
+            "l1": 1.631289957351918,
+            "maximum": 8.899042045304519,
+            "rms": 2.0892582910349833,
+            "signed_mean": 2.992397996059992e-17
+          },
+          "analytic_cell_average": {
+            "l1": 1.3802550696971,
+            "maximum": 7.640196495588983,
+            "rms": 1.80114838627447,
+            "signed_mean": 1.947227101783966e-16
+          },
+          "exact_potential": {
+            "l1": 1.7166867954234835,
+            "maximum": 9.387374774515209,
+            "rms": 2.1993047266579255,
+            "signed_mean": 2.732189474663471e-16
+          },
+          "modal": {
+            "l1": 1.6314043943876606,
+            "maximum": 8.905855945334242,
+            "rms": 2.0897202846185747,
+            "signed_mean": 1.942890293094024e-16
+          },
+          "residual": {
+            "l1": 0.018792934934028088,
+            "maximum": 0.11376242969004417,
+            "rms": 0.023792085029610093,
+            "signed_mean": -4.1335207826009857e-19
+          }
+        },
+        "schema": "openmhd-f01-mean-face-split-v1",
+        "source": "d244c25662577d4a513efaaa0c066d08297583f5",
+        "weighted_rms_squared_cross": -0.0024967245979734326
+      },
+      "workflow": {
+        "inputs": "b9ebd6702351599f133601f90ccc5b4ef29cc8c418ddacc8d407f6c454f6d7bd",
+        "outputs": {
+          "mean-face-arrays.npz": {
+            "bytes": 190066,
+            "sha256": "e85e522e6d4577a6c998d02ad6d2b18f51bbb2217d4b27e9bb6f4364f0ea0eea"
+          },
+          "split.json": {
+            "bytes": 2704,
+            "sha256": "33b591f515bc2406038316937b29a9267502b4240ebca0a32d9e9323332f7124"
+          }
+        },
+        "spec": "302f4be6f1cbd1f41ef27d5edb1b591c4fd67696e170d267ab86fa6ac3286c9d",
+        "uuid": "93369834-dfb3-4683-b97c-9fd5d995d29f",
+        "workflow": "openmhd-f01-meanface-6f5dc0e511a0d4d4.1"
+      }
+    },
+    "n8-fresh-a-fixed-zero": {
+      "decision": {
+        "analytic_workflow": "8ed43542-4c8b-40ab-b253-39202b531560",
+        "applications": {
+          "actual": {
+            "input_sha256": "798cbf89a04508333be065b3ebfcacf09f503f6eb0cebdd751722c1b36a34851",
+            "output_sha256": "2af12fa4940e9a0c6c79cbda31ad541b2e44ef3a453b87237711459816a9b336",
+            "returncode": 0,
+            "stderr": "",
+            "stdout": [
+              "ready inf",
+              "at 1.00000000000000000e0 inf",
+              "finished 1 1.00000000000000000e0"
+            ]
+          },
+          "modal": {
+            "input_sha256": "138d41ed963a3b16c663055a4bac4041db817b05d8498df881303471389b0dd1",
+            "output_sha256": "77d7312e9701f723efd26bd8f010a1c693e34e1a9b027a58228a7b02a1187da4",
+            "returncode": 0,
+            "stderr": "",
+            "stdout": [
+              "ready inf",
+              "at 1.00000000000000000e0 inf",
+              "finished 1 1.00000000000000000e0"
+            ]
+          },
+          "residual": {
+            "input_sha256": "ce327dece3a3b91dbff9c0cac5a71cf9f68a90a3980e253bac1d1669a1825963",
+            "output_sha256": "4d1da4852b094fdd349f7f3d3aeb401b54928ae9780f1b4d82a166ac476dd2fe",
+            "returncode": 0,
+            "stderr": "",
+            "stdout": [
+              "ready inf",
+              "at 1.00000000000000000e0 inf",
+              "finished 1 1.00000000000000000e0"
+            ]
+          }
+        },
+        "arrays_sha256": "f17ccdfdededa8c180052b586482c39a6d1bf50457107a06fa4ed77aeb016dea",
+        "curl_superposition_error": 6.4427629897778615e-15,
+        "divergence_superposition_error": 4.005129561335252e-14,
+        "geometry": {
+          "command": "initial",
+          "sha256": "5202004c8e6851918b1565764216601ac9b3f72ff9b29eb07a2ed7d8adb0a6ab"
+        },
+        "n": 8,
+        "native": "03b56c9d-c801-4633-9774-1822742905c2",
+        "native_divergence_error": 2.1316282072803006e-14,
+        "norms": {
+          "actual": {
+            "l1": 1.5151122402406572,
+            "maximum": 6.091956169831994,
+            "rms": 1.9210981288159341,
+            "signed_mean": 2.0816681711721688e-17
+          },
+          "analytic_cell_average": {
+            "l1": 1.8523146774662782,
+            "maximum": 7.0031454742485,
+            "rms": 2.3605589382946275,
+            "signed_mean": -4.1633363423443376e-17
+          },
+          "exact_potential": {
+            "l1": 2.158954941779269,
+            "maximum": 8.926919689231937,
+            "rms": 2.7421884214757415,
+            "signed_mean": 4.926614671774133e-16
+          },
+          "modal": {
+            "l1": 1.5130748497739177,
+            "maximum": 6.1605358093951725,
+            "rms": 1.9208133710714856,
+            "signed_mean": -1.387778780781446e-16
+          },
+          "residual": {
+            "l1": 0.026926487357923457,
+            "maximum": 0.1114671596727467,
+            "rms": 0.03441477731614888,
+            "signed_mean": 9.757819552369542e-19
+          }
+        },
+        "schema": "openmhd-f01-mean-face-split-v1",
+        "source": "d244c25662577d4a513efaaa0c066d08297583f5",
+        "weighted_rms_squared_cross": -9.036284464267881e-05
+      },
+      "workflow": {
+        "inputs": "2e246faff48f43fde78adcc4c56a06f0ed99f6c4541e9984220c4f9dffbd8c5c",
+        "outputs": {
+          "mean-face-arrays.npz": {
+            "bytes": 25055,
+            "sha256": "f17ccdfdededa8c180052b586482c39a6d1bf50457107a06fa4ed77aeb016dea"
+          },
+          "split.json": {
+            "bytes": 2706,
+            "sha256": "5f060a0f90052ef0f46557ca5be7850c5b5aa1829ef49d3eb674a0236409fe3f"
+          }
+        },
+        "spec": "3064076c55bf044f046decef93b42e34da43326d53647a972f507de532ec3dad",
+        "uuid": "02b35060-bd33-46a5-a304-47632c6b5ae3",
+        "workflow": "openmhd-f01-meanface-819e66a321f929d3.1"
+      }
+    }
+  },
+  "schema": "openmhd-f01-mean-face-refinement-v1",
+  "source": "2a35973ebe1b9493260cc144926629fcf6af651d"
+}

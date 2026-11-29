@@ -1,0 +1,767 @@
+{
+  "acquisitions": {
+    "n16-fresh-a-fixed-zero": {
+      "complete": true,
+      "inputs": "546081d263ebbcd301b6eab242613542601edd2e6927d7a022ff782042d09c53",
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 1002078,
+          "sha256": "7b16f4f34b38571b94c1b8556388e85c844944775715769c60630dc5302505f4"
+        },
+        "result.json": {
+          "bytes": 4559,
+          "sha256": "555d87fd100dad62e7bc6fc07ba35201e54b48d21b43533c0bc6459622ebc28a"
+        },
+        "trajectory.jsonl": {
+          "bytes": 334,
+          "sha256": "817c77e411108b672345b4f99cb0af7711ecc538dde0bd80daca2e971e5d6176"
+        }
+      },
+      "passed": true,
+      "uuid": "c320dfe2-08a3-44ac-84ef-ad0e0ba60506",
+      "workflow": "openmhd-f01-point-a703a0b0e7fa1284.1"
+    },
+    "n8-default-regression": {
+      "complete": true,
+      "inputs": "795774afe80f32f78d2782131b43d33e4d8fe9ecfbf492e1d68c5aa4fcfc8002",
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127321,
+          "sha256": "803a4424dae267e29522b9e9e60554c7a1ff8b90932dded5e3f965dc636f1e17"
+        },
+        "result.json": {
+          "bytes": 4519,
+          "sha256": "1ceda6354ef7a96aeedd8ba9d84e1e84fd9356838d0e143380980ad29aa599e1"
+        },
+        "trajectory.jsonl": {
+          "bytes": 333,
+          "sha256": "defff4c999f8b889d566f365feca2628a831c8080e92bec10bd2b582df96fb8c"
+        }
+      },
+      "passed": true,
+      "uuid": "eed17ced-8cc5-4f09-a1c7-fa9cae6ad77c",
+      "workflow": "openmhd-f01-point-b3545fe2c8f9711b.1"
+    },
+    "n8-fresh-a-fixed-zero": {
+      "complete": true,
+      "inputs": "84dda0d7e0446e67d3b696208853cfea50f360e0ff31c4c52997ce2cc4eb6d14",
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127570,
+          "sha256": "300d698ec276a0343c48309d53cdc9d1aa7c8ba36d8347faa0c42623d28dac22"
+        },
+        "result.json": {
+          "bytes": 4575,
+          "sha256": "e71039f62800642c809a7a0b944c705720be22eff3d0189513210f17c7dba918"
+        },
+        "trajectory.jsonl": {
+          "bytes": 333,
+          "sha256": "defff4c999f8b889d566f365feca2628a831c8080e92bec10bd2b582df96fb8c"
+        }
+      },
+      "passed": true,
+      "uuid": "03b56c9d-c801-4633-9774-1822742905c2",
+      "workflow": "openmhd-f01-point-e7e6c3e210f5121f.1"
+    }
+  },
+  "archive": {
+    "bytes": 1274653,
+    "members": 76,
+    "name": "fixed-comparisons.tar.gz",
+    "sha256": "0ed1f358d73206fdbbd09acdeb2fb3a7eabbce11f474f964b11e5f7be10b99b4"
+  },
+  "fixed_pilot_passed": false,
+  "parent": "e60d747a-9099-45e4-9ecd-a7f83e7458e0",
+  "phase": "fixed",
+  "plan": "181baea819d591f678c1bc27a2d74c2e9f54288b2d90994c075cec40b8c66211",
+  "reviewed": {
+    "n16-fresh-a-fixed-zero": {
+      "report": {
+        "baseline": {
+          "complete": true,
+          "dimensional_l1": 1.5901034929458238,
+          "dimensional_rms": {
+            "cell_ls": 1.1779613213342177,
+            "face_limited": 1.7194192667461021,
+            "face_mean": 1.7354691786344587
+          },
+          "gauge_error": 0.0,
+          "magnetic_projection_gain": 0.7771823597519498,
+          "max_b_drift": 18.339095289012363,
+          "max_endpoint_mean": 4.306488855122547e-18,
+          "max_reduced_a_drift": 1.718276290493281,
+          "max_stage_mean": 6.414774320931335e-17,
+          "n": 16,
+          "passed": true,
+          "potential_l1": 0.17099251621845196,
+          "reference_bound": 2.000000000225455e-12,
+          "relative_l1": 0.23351696694244223,
+          "spectral": {
+            "energy_fraction_off_mode": 0.0004895592341917538,
+            "max_abs_phase_radians": 0.07699774732061092,
+            "max_gain": 0.8544654539540618,
+            "max_reference_difference": 1.1102230246251565e-15,
+            "min_gain": 0.7198453934063047,
+            "modes": [
+              {
+                "amplitude_ratio": 0.8322032268359956,
+                "component": "x",
+                "phase_radians": -0.037561857653298454,
+                "wavevector": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.8544654539540618,
+                "component": "x",
+                "phase_radians": -0.012628833733833124,
+                "wavevector": [
+                  0,
+                  1,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.7592481497933996,
+                "component": "y",
+                "phase_radians": 0.06353345815392682,
+                "wavevector": [
+                  -1,
+                  0,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.7891067107853573,
+                "component": "y",
+                "phase_radians": -0.03706480251904119,
+                "wavevector": [
+                  1,
+                  0,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.7738020504425337,
+                "component": "z",
+                "phase_radians": -0.023972411003368707,
+                "wavevector": [
+                  1,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "amplitude_ratio": 0.7198453934063047,
+                "component": "z",
+                "phase_radians": -0.07699774732061092,
+                "wavevector": [
+                  1,
+                  1,
+                  0
+                ]
+              }
+            ],
+            "normalized_energy_closure": 4.2906298420979994e-17,
+            "relative_off_mode_l2": 0.004878915065176451,
+            "relative_potential_l2": 0.22050611331848263
+          },
+          "steps": 239,
+          "uuid": "0b181a0a-10fe-4dd3-b208-10f3d6948f03"
+        },
+        "candidate": {
+          "complete": true,
+          "dimensional_l1": 0.4603254024214981,
+          "dimensional_rms": {
+            "cell_ls": 1.4184638361331932,
+            "face_limited": 2.1257476037868073,
+            "face_mean": 2.0892582910349824
+          },
+          "gauge_error": 0.0,
+          "magnetic_projection_gain": 0.9379491018936839,
+          "max_b_drift": 19.95641031183341,
+          "max_endpoint_mean": 4.306488855122547e-18,
+          "max_reduced_a_drift": 1.8978086771182343,
+          "max_stage_mean": 6.476894529553669e-17,
+          "n": 16,
+          "passed": true,
+          "potential_l1": 0.04044806813825705,
+          "reference_bound": 2.000000000225455e-12,
+          "relative_l1": 0.06760175816033491,
+          "spectral": {
+            "energy_fraction_off_mode": 0.0019263670379073786,
+            "max_abs_phase_radians": 0.014098056700570863,
+            "max_gain": 0.96790789878356,
+            "max_reference_difference": 1.1102230246251565e-15,
+            "min_gain": 0.9312070185494333,
+            "modes": [
+              {
+                "amplitude_ratio": 0.9609185047403215,
+                "component": "x",
+                "phase_radians": 0.007771284941925974,
+                "wavevector": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.96790789878356,
+                "component": "x",
+                "phase_radians": 0.0027537401253936475,
+                "wavevector": [
+                  0,
+                  1,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.9420606463625946,
+                "component": "y",
+                "phase_radians": -0.012289942895126207,
+                "wavevector": [
+                  -1,
+                  0,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.9510861440602958,
+                "component": "y",
+                "phase_radians": 0.008043396367752729,
+                "wavevector": [
+                  1,
+                  0,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.9482300620139423,
+                "component": "z",
+                "phase_radians": 0.005563770989236568,
+                "wavevector": [
+                  1,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "amplitude_ratio": 0.9312070185494333,
+                "component": "z",
+                "phase_radians": 0.014098056700570863,
+                "wavevector": [
+                  1,
+                  1,
+                  0
+                ]
+              }
+            ],
+            "normalized_energy_closure": 1.9743311986617507e-17,
+            "relative_off_mode_l2": 0.002282993935156529,
+            "relative_potential_l2": 0.05201579476178086
+          },
+          "steps": 239,
+          "uuid": "c320dfe2-08a3-44ac-84ef-ad0e0ba60506"
+        },
+        "initial_input_sha256": "875991590ac83b1cb210f7fb21b841fd47246ba0207f47323203eea7132716fc",
+        "native_output_sha256": "8c4695dbdac6a437b1b6c4601f0b6ed5b7f9d8ade086a51069ba745db48d0bd7",
+        "selection": {
+          "n": 16,
+          "native_workflows": [
+            "0b181a0a-10fe-4dd3-b208-10f3d6948f03",
+            "c320dfe2-08a3-44ac-84ef-ad0e0ba60506"
+          ],
+          "source": "d244c25662577d4a513efaaa0c066d08297583f5",
+          "source_inputs": {
+            "compare.py": "6f7bc90e8327f67583f73e70729c2ac50f5c4e47c5ec7d1bca4f9a897f8fb529",
+            "layout.py": "543a3faf2a74e54d05ae49738fb19062dc734aef218afbb2d1b937109917914c",
+            "reduce_evolution.py": "27953eb48a9fb9e411886280bf17c8518aa3ec375d70a6b2f459c93f32f2b66a",
+            "reduce_fourier_modes.py": "c6b1bde43bbe721857b129817519a593d37a93e254acf24bd46883ae58d7a70d",
+            "restore.py": "78fe94688dd46d450b0752f7167710fef6eb366c4621a869d94334e3becfb538"
+          },
+          "transport": "compact-upwind-point-v1"
+        },
+        "trajectory_sha256": "817c77e411108b672345b4f99cb0af7711ecc538dde0bd80daca2e971e5d6176"
+      },
+      "service": {
+        "inputs": "4222a41eea4b46f63cdaff90e0c938b06d4cbbe39570d667ba42940b6174e294",
+        "outputs": {
+          "pair.json": {
+            "bytes": 6131,
+            "sha256": "8e17fec6ad02097b06e73250622ec8b0b212f1c3b29453250441962d7458bf3e"
+          }
+        },
+        "spec": "aa8778e96cc2cd67aa8c7e9208ab7a4cbf7e253292ef9c78cc32e36c3272ee8e",
+        "uuid": "08d5395a-0828-4318-9b86-a5d7fa184e1f",
+        "workflow": "openmhd-f01-preduce-658d4338d570c638.1"
+      }
+    },
+    "n8-default-regression": {
+      "report": {
+        "baseline": {
+          "complete": true,
+          "dimensional_l1": 5.270075480363092,
+          "dimensional_rms": {
+            "cell_ls": 0.5588292938537317,
+            "face_limited": 1.1456522469698878,
+            "face_mean": 0.7024827458521073
+          },
+          "gauge_error": 0.0,
+          "magnetic_projection_gain": 0.20240409622452024,
+          "max_b_drift": 11.217548888750725,
+          "max_endpoint_mean": 1.1545623149416666e-17,
+          "max_reduced_a_drift": 1.0832228397094976,
+          "max_stage_mean": 2.89894306904227e-17,
+          "n": 8,
+          "passed": true,
+          "potential_l1": 0.5975477831421904,
+          "reference_bound": 2.0000219856652643e-12,
+          "relative_l1": 0.805080918227168,
+          "spectral": {
+            "energy_fraction_off_mode": 0.00018661957165575933,
+            "max_abs_phase_radians": 0.3057229389065996,
+            "max_gain": 0.3719424520220428,
+            "max_reference_difference": 1.0547118733938987e-15,
+            "min_gain": 0.14264481554832195,
+            "modes": [
+              {
+                "amplitude_ratio": 0.32636074640870455,
+                "component": "x",
+                "phase_radians": 0.15637981959590277,
+                "wavevector": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.3719424520220428,
+                "component": "x",
+                "phase_radians": 0.05359049899002074,
+                "wavevector": [
+                  0,
+                  1,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.19083380671496297,
+                "component": "y",
+                "phase_radians": -0.26107046474361595,
+                "wavevector": [
+                  -1,
+                  0,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.2336949238700285,
+                "component": "y",
+                "phase_radians": 0.1630603078442207,
+                "wavevector": [
+                  1,
+                  0,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.20201955451723544,
+                "component": "z",
+                "phase_radians": 0.10804032306465494,
+                "wavevector": [
+                  1,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "amplitude_ratio": 0.14264481554832195,
+                "component": "z",
+                "phase_radians": 0.3057229389065996,
+                "wavevector": [
+                  1,
+                  1,
+                  0
+                ]
+              }
+            ],
+            "normalized_energy_closure": 1.1974157176078937e-16,
+            "relative_off_mode_l2": 0.010443419182107087,
+            "relative_potential_l2": 0.7644764583870203
+          },
+          "steps": 119,
+          "uuid": "a67ff4d7-cf6d-41ed-bdeb-2efb482125b8"
+        },
+        "candidate": {
+          "complete": true,
+          "dimensional_l1": 5.270075480363092,
+          "dimensional_rms": {
+            "cell_ls": 0.5588292938537317,
+            "face_limited": 1.1456522469698878,
+            "face_mean": 0.7024827458521073
+          },
+          "gauge_error": 0.0,
+          "magnetic_projection_gain": 0.20240409622452024,
+          "max_b_drift": 11.217548888750725,
+          "max_endpoint_mean": 1.1545623149416666e-17,
+          "max_reduced_a_drift": 1.0832228397094976,
+          "max_stage_mean": 2.89894306904227e-17,
+          "n": 8,
+          "passed": true,
+          "potential_l1": 0.5975477831421904,
+          "reference_bound": 2.0000219856652643e-12,
+          "relative_l1": 0.805080918227168,
+          "spectral": {
+            "energy_fraction_off_mode": 0.00018661957165575933,
+            "max_abs_phase_radians": 0.3057229389065996,
+            "max_gain": 0.3719424520220428,
+            "max_reference_difference": 1.0547118733938987e-15,
+            "min_gain": 0.14264481554832195,
+            "modes": [
+              {
+                "amplitude_ratio": 0.32636074640870455,
+                "component": "x",
+                "phase_radians": 0.15637981959590277,
+                "wavevector": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.3719424520220428,
+                "component": "x",
+                "phase_radians": 0.05359049899002074,
+                "wavevector": [
+                  0,
+                  1,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.19083380671496297,
+                "component": "y",
+                "phase_radians": -0.26107046474361595,
+                "wavevector": [
+                  -1,
+                  0,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.2336949238700285,
+                "component": "y",
+                "phase_radians": 0.1630603078442207,
+                "wavevector": [
+                  1,
+                  0,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.20201955451723544,
+                "component": "z",
+                "phase_radians": 0.10804032306465494,
+                "wavevector": [
+                  1,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "amplitude_ratio": 0.14264481554832195,
+                "component": "z",
+                "phase_radians": 0.3057229389065996,
+                "wavevector": [
+                  1,
+                  1,
+                  0
+                ]
+              }
+            ],
+            "normalized_energy_closure": 1.1974157176078937e-16,
+            "relative_off_mode_l2": 0.010443419182107087,
+            "relative_potential_l2": 0.7644764583870203
+          },
+          "steps": 119,
+          "uuid": "eed17ced-8cc5-4f09-a1c7-fa9cae6ad77c"
+        },
+        "initial_input_sha256": "5202004c8e6851918b1565764216601ac9b3f72ff9b29eb07a2ed7d8adb0a6ab",
+        "native_output_sha256": "b99341f1b6ee4071c3bf3c1ba7151fd61ad5b6a2e862a2cc24013fb5b89b4e9c",
+        "selection": {
+          "n": 8,
+          "native_workflows": [
+            "a67ff4d7-cf6d-41ed-bdeb-2efb482125b8",
+            "eed17ced-8cc5-4f09-a1c7-fa9cae6ad77c"
+          ],
+          "source": "d244c25662577d4a513efaaa0c066d08297583f5",
+          "source_inputs": {
+            "compare.py": "6f7bc90e8327f67583f73e70729c2ac50f5c4e47c5ec7d1bca4f9a897f8fb529",
+            "layout.py": "543a3faf2a74e54d05ae49738fb19062dc734aef218afbb2d1b937109917914c",
+            "reduce_evolution.py": "27953eb48a9fb9e411886280bf17c8518aa3ec375d70a6b2f459c93f32f2b66a",
+            "reduce_fourier_modes.py": "c6b1bde43bbe721857b129817519a593d37a93e254acf24bd46883ae58d7a70d",
+            "restore.py": "78fe94688dd46d450b0752f7167710fef6eb366c4621a869d94334e3becfb538"
+          },
+          "transport": null
+        },
+        "trajectory_sha256": "defff4c999f8b889d566f365feca2628a831c8080e92bec10bd2b582df96fb8c"
+      },
+      "service": {
+        "inputs": "4d31af68d5c75032ad1c1aaaba573047113613af56bf315fc8af08acbc388a25",
+        "outputs": {
+          "pair.json": {
+            "bytes": 6098,
+            "sha256": "471bd13af51016857cb430a4267b9a130bfb684a021d2316e89bc0b2cae76bcf"
+          }
+        },
+        "spec": "a0f433836f8474f0eb6f1ef8d5418be2a6310f295f56bcaff2e810ec4ddeb5f3",
+        "uuid": "1b4b06a0-ba68-4dc0-9ab9-218068d9c855",
+        "workflow": "openmhd-f01-preduce-d0e874886896aa8a.1"
+      }
+    },
+    "n8-fresh-a-fixed-zero": {
+      "report": {
+        "baseline": {
+          "complete": true,
+          "dimensional_l1": 5.270075480363092,
+          "dimensional_rms": {
+            "cell_ls": 0.5588292938537317,
+            "face_limited": 1.1456522469698878,
+            "face_mean": 0.7024827458521073
+          },
+          "gauge_error": 0.0,
+          "magnetic_projection_gain": 0.20240409622452024,
+          "max_b_drift": 11.217548888750725,
+          "max_endpoint_mean": 1.1545623149416666e-17,
+          "max_reduced_a_drift": 1.0832228397094976,
+          "max_stage_mean": 2.89894306904227e-17,
+          "n": 8,
+          "passed": true,
+          "potential_l1": 0.5975477831421904,
+          "reference_bound": 2.0000219856652643e-12,
+          "relative_l1": 0.805080918227168,
+          "spectral": {
+            "energy_fraction_off_mode": 0.00018661957165575933,
+            "max_abs_phase_radians": 0.3057229389065996,
+            "max_gain": 0.3719424520220428,
+            "max_reference_difference": 1.0547118733938987e-15,
+            "min_gain": 0.14264481554832195,
+            "modes": [
+              {
+                "amplitude_ratio": 0.32636074640870455,
+                "component": "x",
+                "phase_radians": 0.15637981959590277,
+                "wavevector": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.3719424520220428,
+                "component": "x",
+                "phase_radians": 0.05359049899002074,
+                "wavevector": [
+                  0,
+                  1,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.19083380671496297,
+                "component": "y",
+                "phase_radians": -0.26107046474361595,
+                "wavevector": [
+                  -1,
+                  0,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.2336949238700285,
+                "component": "y",
+                "phase_radians": 0.1630603078442207,
+                "wavevector": [
+                  1,
+                  0,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.20201955451723544,
+                "component": "z",
+                "phase_radians": 0.10804032306465494,
+                "wavevector": [
+                  1,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "amplitude_ratio": 0.14264481554832195,
+                "component": "z",
+                "phase_radians": 0.3057229389065996,
+                "wavevector": [
+                  1,
+                  1,
+                  0
+                ]
+              }
+            ],
+            "normalized_energy_closure": 1.1974157176078937e-16,
+            "relative_off_mode_l2": 0.010443419182107087,
+            "relative_potential_l2": 0.7644764583870203
+          },
+          "steps": 119,
+          "uuid": "a67ff4d7-cf6d-41ed-bdeb-2efb482125b8"
+        },
+        "candidate": {
+          "complete": true,
+          "dimensional_l1": 2.8267511984091125,
+          "dimensional_rms": {
+            "cell_ls": 1.5475617705378282,
+            "face_limited": 3.466352532169052,
+            "face_mean": 1.9210981288159341
+          },
+          "gauge_error": 0.0,
+          "magnetic_projection_gain": 0.5833912016720841,
+          "max_b_drift": 14.604897501052296,
+          "max_endpoint_mean": 1.1545623149416666e-17,
+          "max_reduced_a_drift": 1.5308124150413067,
+          "max_stage_mean": 4.3622190943683684e-17,
+          "n": 8,
+          "passed": true,
+          "potential_l1": 0.2504340540219214,
+          "reference_bound": 2.0000219856652643e-12,
+          "relative_l1": 0.43182748689173667,
+          "spectral": {
+            "energy_fraction_off_mode": 0.0015854408077002795,
+            "max_abs_phase_radians": 0.19437089164785934,
+            "max_gain": 0.7901320414870304,
+            "max_reference_difference": 1.0547118733938987e-15,
+            "min_gain": 0.6064208981149178,
+            "modes": [
+              {
+                "amplitude_ratio": 0.7556777671666047,
+                "component": "x",
+                "phase_radians": 0.09894273551420806,
+                "wavevector": [
+                  0,
+                  1,
+                  -1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.7901320414870304,
+                "component": "x",
+                "phase_radians": 0.0323794179329055,
+                "wavevector": [
+                  0,
+                  1,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.659157623734614,
+                "component": "y",
+                "phase_radians": -0.1592448602880827,
+                "wavevector": [
+                  -1,
+                  0,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.7007512096078401,
+                "component": "y",
+                "phase_radians": 0.09883326913492436,
+                "wavevector": [
+                  1,
+                  0,
+                  1
+                ]
+              },
+              {
+                "amplitude_ratio": 0.6835605832062509,
+                "component": "z",
+                "phase_radians": 0.06687088072818392,
+                "wavevector": [
+                  1,
+                  -1,
+                  0
+                ]
+              },
+              {
+                "amplitude_ratio": 0.6064208981149178,
+                "component": "z",
+                "phase_radians": 0.19437089164785934,
+                "wavevector": [
+                  1,
+                  1,
+                  0
+                ]
+              }
+            ],
+            "normalized_energy_closure": 5.790337084844924e-17,
+            "relative_off_mode_l2": 0.012832046133598318,
+            "relative_potential_l2": 0.32227075472854455
+          },
+          "steps": 119,
+          "uuid": "03b56c9d-c801-4633-9774-1822742905c2"
+        },
+        "initial_input_sha256": "5202004c8e6851918b1565764216601ac9b3f72ff9b29eb07a2ed7d8adb0a6ab",
+        "native_output_sha256": "18d46f8b7a8e43e7f9c5e826755d0e7b49de8b34c438bdee5533ca535429959a",
+        "selection": {
+          "n": 8,
+          "native_workflows": [
+            "a67ff4d7-cf6d-41ed-bdeb-2efb482125b8",
+            "03b56c9d-c801-4633-9774-1822742905c2"
+          ],
+          "source": "d244c25662577d4a513efaaa0c066d08297583f5",
+          "source_inputs": {
+            "compare.py": "6f7bc90e8327f67583f73e70729c2ac50f5c4e47c5ec7d1bca4f9a897f8fb529",
+            "layout.py": "543a3faf2a74e54d05ae49738fb19062dc734aef218afbb2d1b937109917914c",
+            "reduce_evolution.py": "27953eb48a9fb9e411886280bf17c8518aa3ec375d70a6b2f459c93f32f2b66a",
+            "reduce_fourier_modes.py": "c6b1bde43bbe721857b129817519a593d37a93e254acf24bd46883ae58d7a70d",
+            "restore.py": "78fe94688dd46d450b0752f7167710fef6eb366c4621a869d94334e3becfb538"
+          },
+          "transport": "compact-upwind-point-v1"
+        },
+        "trajectory_sha256": "defff4c999f8b889d566f365feca2628a831c8080e92bec10bd2b582df96fb8c"
+      },
+      "service": {
+        "inputs": "dad8d3bf8076770c843dcd0dae3ca28669c45cbf1e0e93c2bb02644b89c667ab",
+        "outputs": {
+          "pair.json": {
+            "bytes": 6116,
+            "sha256": "90323ac81be373e00116cf7e627776e0ac0613e7f367201d73a78a09cd0d81a2"
+          }
+        },
+        "spec": "a0f433836f8474f0eb6f1ef8d5418be2a6310f295f56bcaff2e810ec4ddeb5f3",
+        "uuid": "b4b58101-f575-4854-bc29-162220774b5f",
+        "workflow": "openmhd-f01-preduce-1d577e43c9b0e825.1"
+      }
+    }
+  },
+  "schema": "openmhd-f01-compact-upwind-point-fixed-v1",
+  "source": "d244c25662577d4a513efaaa0c066d08297583f5",
+  "strict_divergence_decrease": {
+    "cell_ls": true,
+    "face_limited": true,
+    "face_mean": false
+  }
+}
