@@ -1,0 +1,1656 @@
+{
+  "archive_sha256": "316edbee4e2abf48985ce8f2385a38f28228acdb518c22962edb74b8f9bd837c",
+  "area_family_sha256": "81833577df4f0537f166904635ccf1349537fc132762e3700bafcebbfa281ebf",
+  "area_family_uuid": "eee7d6b0-7d0f-4f1d-9c5b-1851a7ca45d5",
+  "area_sha256": "50f07877842c7b59c834fcbadeb30cac850116ad3c94bb9e9a5d737b5435cf3c",
+  "area_source": "b0fcb2d1da3ace9b9283d3889db3dccab2cdc925",
+  "body_count": 570,
+  "bytes": 1065259,
+  "cases": {
+    "p-16-0-012": {
+      "area_uuid": "d096fa66-5e7d-4009-88ad-ed939d31edf5",
+      "case": {
+        "centre_shift_1024": -1,
+        "epsilon_exponent": 16,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          0,
+          1,
+          2
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "803fe0ace0c0eb07e217b5bd5b1c4067a86aa31aec44498551dbab8ae4483041",
+      "maximum_outside_per_area": {
+        "energy": 1.3716480807126394e-17,
+        "induction_x": 1.217257801336594e-17,
+        "induction_y": 1.4312797864838613e-18,
+        "induction_z": 3.2575133464488613e-18,
+        "mass": 1.5697765419881352e-17,
+        "momentum_x": 1.7141066395954698e-17,
+        "momentum_y": 6.0294067507757036e-18,
+        "momentum_z": 3.3828115814715884e-16,
+        "sweep": 1.7337195452763248e-19
+      },
+      "presence_uuid": "6d8f404d-ecb8-4ba0-bef4-145febcea0be",
+      "sha256": "a38d6883bcefe351f75b59b294063b5a463db84e6427527b3b0ddbf976cb07d1",
+      "uuid": "3297e2f3-f486-4d47-8403-ceefdb53f7fa"
+    },
+    "p-16-0-021": {
+      "area_uuid": "13175dfd-512e-4cf6-8645-c83358925a5c",
+      "case": {
+        "centre_shift_1024": -1,
+        "epsilon_exponent": 16,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          0,
+          2,
+          1
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "3071ed33db7a6ec270e4c08824e25089589950b40463c6e56f54981507428952",
+      "maximum_outside_per_area": {
+        "energy": 1.8437099128698605e-17,
+        "induction_x": 5.96294572060859e-18,
+        "induction_y": 1.6651989185471604e-18,
+        "induction_z": 7.64225217411599e-18,
+        "mass": 1.6616370607453943e-17,
+        "momentum_x": 1.1057330040266563e-17,
+        "momentum_y": 1.9895170406247098e-16,
+        "momentum_z": 6.505943491053484e-18,
+        "sweep": 1.7337195452763248e-19
+      },
+      "presence_uuid": "490e963d-1db4-4e83-939a-47329431be66",
+      "sha256": "e18de5b055e5e8ea90affe1584ac8ae6cd1d676c18ede3957e73a902ee7bf06d",
+      "uuid": "12f9bf02-7bf7-439a-a984-acadbd8b90cd"
+    },
+    "p-16-0-102": {
+      "area_uuid": "b85e301c-7779-4590-93f1-9d528079cd8d",
+      "case": {
+        "centre_shift_1024": -1,
+        "epsilon_exponent": 16,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          1,
+          0,
+          2
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "b457a4823a009f0170ffc63f18e60c7ceb42bc172a8cae3f24f4d87ef670ee4d",
+      "maximum_outside_per_area": {
+        "energy": 4.447619575742912e-17,
+        "induction_x": 8.130715400351961e-18,
+        "induction_y": 2.3190255087352436e-18,
+        "induction_z": 1.601585971555628e-18,
+        "mass": 5.077916128947655e-18,
+        "momentum_x": 2.1754717037255247e-17,
+        "momentum_y": 5.490479878329477e-18,
+        "momentum_z": 1.7587789334493173e-16,
+        "sweep": 1.7337195452763248e-19
+      },
+      "presence_uuid": "f38c282c-f78d-4ba5-9889-e7c0f2cffe3e",
+      "sha256": "2c2e3d7dc152032832ecc8dfa99e2cd34185a93caece8043b88e5128eadc6121",
+      "uuid": "5e13e7cf-ac47-44d4-ad79-fd8a56e4569f"
+    },
+    "p-16-0-120": {
+      "area_uuid": "f5a27d0a-ba26-4163-b6b0-dbac21452752",
+      "case": {
+        "centre_shift_1024": -1,
+        "epsilon_exponent": 16,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          1,
+          2,
+          0
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "de3a03afbbab87c1316ddfc0bdefcd125dc7e34aad204868d18bdfaa7f4d7483",
+      "maximum_outside_per_area": {
+        "energy": 4.025703915177717e-17,
+        "induction_x": 5.608590058070359e-18,
+        "induction_y": 1.698560244831012e-18,
+        "induction_z": 4.774306958146032e-18,
+        "mass": 1.705705174864781e-17,
+        "momentum_x": 5.636111856373808e-18,
+        "momentum_y": 1.9851824451721342e-16,
+        "momentum_z": 1.7671644229745848e-18,
+        "sweep": 1.7337195452763248e-19
+      },
+      "presence_uuid": "19f1f998-2e6a-45a9-8d99-f01c6b1ff121",
+      "sha256": "b07f50c804dff666206e9aa1fdf276c85f640d751ce8d07412ff14318f64fb45",
+      "uuid": "d5eb7b9c-87fa-4b80-a50c-6ceac1374903"
+    },
+    "p-16-0-201": {
+      "area_uuid": "3b7fab0b-bd28-40a7-b695-3abfc99cce6f",
+      "case": {
+        "centre_shift_1024": -1,
+        "epsilon_exponent": 16,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          2,
+          0,
+          1
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "74dd5db10687e60c7cbf6da489649f3e99c21c7c2f44ef73dee24df7128fad5f",
+      "maximum_outside_per_area": {
+        "energy": 2.0350257822659474e-16,
+        "induction_x": 8.656521577808779e-18,
+        "induction_y": 6.543863876382144e-18,
+        "induction_z": 1.6758587949758265e-17,
+        "mass": 2.0559829825412964e-17,
+        "momentum_x": 1.8039809698579683e-16,
+        "momentum_y": 9.923675181449763e-18,
+        "momentum_z": 4.04723211601974e-18,
+        "sweep": 1.7337195452763248e-19
+      },
+      "presence_uuid": "5fb8a218-33ad-4e63-89bc-3cf33c132881",
+      "sha256": "8541168e752a0db2d0a654ebd77699495a1181c5e8fc1d29bbb046c029866048",
+      "uuid": "8a3b892f-178a-440b-9180-d298728d3a6d"
+    },
+    "p-16-0-210": {
+      "area_uuid": "3fabd127-9161-47e7-8a04-24bafd5ff2fd",
+      "case": {
+        "centre_shift_1024": -1,
+        "epsilon_exponent": 16,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "3d22add5628fb92be3426ae7218c0e802dd80387247f95b60f97aa69dd542fc1",
+      "maximum_outside_per_area": {
+        "energy": 1.9506028788503892e-16,
+        "induction_x": 7.583519084710232e-18,
+        "induction_y": 1.955222380028786e-18,
+        "induction_z": 1.2560715173057027e-17,
+        "mass": 3.694675278615936e-17,
+        "momentum_x": 1.658734484445828e-16,
+        "momentum_y": 1.0815158538552878e-17,
+        "momentum_z": 1.0096437075350505e-17,
+        "sweep": 1.7337195452763248e-19
+      },
+      "presence_uuid": "6ae7c2e6-0573-4eb4-8958-e3ff30a42ad2",
+      "sha256": "b57b446e683535b8d481b69d89a2e9648b34e897646a96861c84160c97781444",
+      "uuid": "436881a5-9d9f-4f0f-bdc8-93c4830a0773"
+    },
+    "p-16-1-012": {
+      "area_uuid": "bc05dd87-8bca-4b23-ab83-8115801308c6",
+      "case": {
+        "centre_shift_1024": 0,
+        "epsilon_exponent": 16,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          0,
+          1,
+          2
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "aae17c1e3c08dcd9bcbf6b851ba0ca1e7250c08ebd1b7a1ac09dc5cd6e6865ed",
+      "maximum_outside_per_area": {
+        "energy": 2.8601689038646716e-17,
+        "induction_x": 1.5254960158522698e-17,
+        "induction_y": 1.663996965244006e-18,
+        "induction_z": 1.2528332916371287e-18,
+        "mass": 5.0396605724015055e-18,
+        "momentum_x": 1.89831806524451e-17,
+        "momentum_y": 3.106445393563004e-18,
+        "momentum_z": 1.5652296049433506e-16,
+        "sweep": 1.7337195452763248e-19
+      },
+      "presence_uuid": "4683be12-bb09-4d1e-aed3-07828d12dc55",
+      "sha256": "7f07c213690205a832f9763b2ba321e10bbed4ab23f07d7d2e070b6b9c8b373d",
+      "uuid": "4e4c9bbf-9daa-4322-aa30-5c1d9fb8ca4f"
+    },
+    "p-16-1-021": {
+      "area_uuid": "d75087c2-43df-4952-a365-8681732b0736",
+      "case": {
+        "centre_shift_1024": 0,
+        "epsilon_exponent": 16,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          0,
+          2,
+          1
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "01ff358eb9a74e1f5d8950e42c44553c860bf9b75e4a886ae8f5f54281d3d260",
+      "maximum_outside_per_area": {
+        "energy": 8.395199387037659e-17,
+        "induction_x": 2.870882135967439e-18,
+        "induction_y": 1.8218582725964852e-18,
+        "induction_z": 5.416957804670471e-18,
+        "mass": 8.438288517518536e-18,
+        "momentum_x": 9.642363148476836e-18,
+        "momentum_y": 2.573218635825615e-16,
+        "momentum_z": 5.865713446068471e-18,
+        "sweep": 1.7337195452763248e-19
+      },
+      "presence_uuid": "74ff4390-16d0-49eb-a0b7-b37010479302",
+      "sha256": "e3819265fef1df6608239c1e93837ea8741a0d4c2febc1320e6b4eff7d4f59be",
+      "uuid": "19bb4c05-f737-4d12-b927-c13e454e6ea2"
+    },
+    "p-16-1-102": {
+      "area_uuid": "c8a48924-ad53-44c6-a1fd-ffb122cdc83b",
+      "case": {
+        "centre_shift_1024": 0,
+        "epsilon_exponent": 16,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          1,
+          0,
+          2
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "b38e723bede671203d3d0761d4d196b1d46e08ddbd08a4dcee44d88f0bcffa66",
+      "maximum_outside_per_area": {
+        "energy": 5.09590361254084e-18,
+        "induction_x": 7.487930706120583e-18,
+        "induction_y": 2.051587408483169e-18,
+        "induction_z": 1.715624765753989e-18,
+        "mass": 1.000614229158466e-17,
+        "momentum_x": 2.100853149008228e-17,
+        "momentum_y": 6.0870642027622385e-18,
+        "momentum_z": 1.5972978210589194e-16,
+        "sweep": 1.7337195452763248e-19
+      },
+      "presence_uuid": "bd0c59c0-345e-40ef-aa80-fd49d4798060",
+      "sha256": "d22d4a320402fc172257f5db4294cfc7375265142cc58922bfac3b98a2e0c27d",
+      "uuid": "03f4dad3-eeae-4919-91d4-21636053ed5b"
+    },
+    "p-16-1-120": {
+      "area_uuid": "78d119bd-4aea-4be2-a4a3-d36b70d9853f",
+      "case": {
+        "centre_shift_1024": 0,
+        "epsilon_exponent": 16,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          1,
+          2,
+          0
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "2374a08c3d1365adbda9d17a6ecbe793df83fda5603d7ff8353bcabe1ba3c130",
+      "maximum_outside_per_area": {
+        "energy": 6.996938201762071e-17,
+        "induction_x": 1.0501927110746625e-17,
+        "induction_y": 1.9490371565715542e-18,
+        "induction_z": 5.099798306164974e-18,
+        "mass": 2.327843500842677e-17,
+        "momentum_x": 5.78097722391504e-18,
+        "momentum_y": 3.109303103553325e-16,
+        "momentum_z": 3.2747590863924576e-18,
+        "sweep": 1.7337195452763248e-19
+      },
+      "presence_uuid": "76edd775-5938-4c0c-986f-2642ab49ff8d",
+      "sha256": "4d9ffe487dd6f973ad5301b521c065470d82aa5145abf829dbe06fb3e361c4f7",
+      "uuid": "d83f51e8-50af-47cc-98d4-b8ccb9c0dd93"
+    },
+    "p-16-1-201": {
+      "area_uuid": "e8bd898a-ec57-40f8-9276-bf249e14218b",
+      "case": {
+        "centre_shift_1024": 0,
+        "epsilon_exponent": 16,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          2,
+          0,
+          1
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "476d312b51ecb65a02153f7d777ab95153df4abaa5ffcd9ecbe662bb6c708b9a",
+      "maximum_outside_per_area": {
+        "energy": 8.248967361377663e-17,
+        "induction_x": 2.679619103701539e-18,
+        "induction_y": 9.436753911533842e-18,
+        "induction_z": 7.434842048954498e-18,
+        "mass": 2.73241677361687e-17,
+        "momentum_x": 1.7638909015897754e-16,
+        "momentum_y": 8.476154202044114e-18,
+        "momentum_z": 1.444965865049135e-17,
+        "sweep": 1.7337195452763248e-19
+      },
+      "presence_uuid": "1b862b44-f140-47df-bdc2-9efccad08e74",
+      "sha256": "060a2b01aedcebffe951e06b6f575013de820f12a3fbc2d0e0253f734190d692",
+      "uuid": "56fb6283-3c68-434d-9321-557202fd5c42"
+    },
+    "p-16-1-210": {
+      "area_uuid": "1a30cc1c-d348-49e3-8f89-02ae7f046091",
+      "case": {
+        "centre_shift_1024": 0,
+        "epsilon_exponent": 16,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "788fe37b260440d1afca9c07c1c9c47d41639c7f3f71e9de8758bb33f54678f4",
+      "maximum_outside_per_area": {
+        "energy": 1.2347730311429689e-16,
+        "induction_x": 6.218773852136153e-18,
+        "induction_y": 3.4784993248891045e-18,
+        "induction_z": 1.3374191025423106e-17,
+        "mass": 2.3220342533431162e-17,
+        "momentum_x": 3.549657732225425e-16,
+        "momentum_y": 1.2974658372793508e-17,
+        "momentum_z": 1.730619081772261e-17,
+        "sweep": 1.7337195452763248e-19
+      },
+      "presence_uuid": "abadf995-777c-4021-b31e-711496e35bc0",
+      "sha256": "26dbdb39c9b518cc7eea2c39650a01299757fa3b5257c214f2e11e3ae441762f",
+      "uuid": "54311c4a-994e-4634-a1ad-0e09370f5bc9"
+    },
+    "p-16-2-012": {
+      "area_uuid": "ad2d1918-44d8-4801-8a44-abe669bed1f4",
+      "case": {
+        "centre_shift_1024": 1,
+        "epsilon_exponent": 16,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          0,
+          1,
+          2
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "3abce5c6b264ba07749a8e01590a0258f04634156f464ea2886b30d5fcbcb3d8",
+      "maximum_outside_per_area": {
+        "energy": 3.584621831583224e-17,
+        "induction_x": 8.98086962231123e-18,
+        "induction_y": 8.001400303564916e-19,
+        "induction_z": 1.0658897726135418e-18,
+        "mass": 8.141653202724164e-18,
+        "momentum_x": 2.8041855980906474e-17,
+        "momentum_y": 6.726594183642011e-18,
+        "momentum_z": 1.915360832401355e-16,
+        "sweep": 1.7337195452763248e-19
+      },
+      "presence_uuid": "ae6a29f7-6b6e-439b-8561-03d0aaecf99f",
+      "sha256": "d882de54cc77058792ed28ffb133d9d3c25e6d5826c8e0bc2acae5b3f4e7b6a4",
+      "uuid": "5a9803c1-7789-47c8-922f-bee329229006"
+    },
+    "p-16-2-021": {
+      "area_uuid": "94739436-649a-4cbc-9ec0-3ce297e2ae48",
+      "case": {
+        "centre_shift_1024": 1,
+        "epsilon_exponent": 16,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          0,
+          2,
+          1
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "3391d5931543544a311496ce4c84e8dbb0566d08aa5997b043caf810c1ca4651",
+      "maximum_outside_per_area": {
+        "energy": 6.160630229846818e-17,
+        "induction_x": 4.887856797218837e-18,
+        "induction_y": 1.570812325845132e-18,
+        "induction_z": 4.112138623901962e-18,
+        "mass": 1.5352946263418717e-17,
+        "momentum_x": 2.7110690993624998e-18,
+        "momentum_y": 4.51067994906395e-16,
+        "momentum_z": 6.949668165762768e-18,
+        "sweep": 1.7337195452763248e-19
+      },
+      "presence_uuid": "c4bc46e1-3eee-41ae-ae75-3c51109f851c",
+      "sha256": "2743b95f50f8e8268f94dbeaf1a3f3568bd635d77a046226684e7766fe97fc96",
+      "uuid": "4831c89b-90a5-442d-812e-686b9e375203"
+    },
+    "p-16-2-102": {
+      "area_uuid": "028a0283-4f02-462b-8a80-a24e395c76d9",
+      "case": {
+        "centre_shift_1024": 1,
+        "epsilon_exponent": 16,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          1,
+          0,
+          2
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "e7a655f46526ba55d29770de15e9b025c37be901196efc2aef345fa7ec7aa0c1",
+      "maximum_outside_per_area": {
+        "energy": 3.070823237249463e-17,
+        "induction_x": 1.1650616175028022e-17,
+        "induction_y": 2.2063994647902407e-18,
+        "induction_z": 4.227018894877244e-18,
+        "mass": 1.1823612728892118e-17,
+        "momentum_x": 2.2582061605576875e-17,
+        "momentum_y": 4.894981910594845e-18,
+        "momentum_z": 3.1810718866822127e-16,
+        "sweep": 1.7337195452763248e-19
+      },
+      "presence_uuid": "2264d274-7605-48ad-bc6b-8d6ab73ed8ec",
+      "sha256": "35653a1d0605692816974434229e98c48029f14fc36c4f7bb31dfee1bc8a0754",
+      "uuid": "4df83920-cdd8-421e-88e7-10e6b5cd18f3"
+    },
+    "p-16-2-120": {
+      "area_uuid": "12330b71-6a78-4a02-8b8d-fe4c24ae8427",
+      "case": {
+        "centre_shift_1024": 1,
+        "epsilon_exponent": 16,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          1,
+          2,
+          0
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "01aae30a091d41eba933f9a4dfa2b2cf4da59a0d5dc2e10ab18ab7af231b9ba2",
+      "maximum_outside_per_area": {
+        "energy": 8.622579758155893e-17,
+        "induction_x": 5.5876867762631785e-18,
+        "induction_y": 1.4666369818194384e-18,
+        "induction_z": 9.578076960848941e-18,
+        "mass": 1.3392979341351784e-17,
+        "momentum_x": 4.392356154038197e-18,
+        "momentum_y": 2.9014241457778027e-16,
+        "momentum_z": 6.6523553333951956e-18,
+        "sweep": 1.7337195452763248e-19
+      },
+      "presence_uuid": "1eef006a-be20-4827-b616-480fc969192c",
+      "sha256": "ade7f2c131de40e7c786152a77d8f71a0845ff05275a7f9fc8c2706b40b0905e",
+      "uuid": "2e486621-7f56-4720-917f-032eaa8089e4"
+    },
+    "p-16-2-201": {
+      "area_uuid": "48d48b28-cad2-4765-ac76-aaf215ca47aa",
+      "case": {
+        "centre_shift_1024": 1,
+        "epsilon_exponent": 16,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          2,
+          0,
+          1
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "c748257f59073af0c1ded7be49e5ab4b1a081a12af3a959e675ac95cc0096a9c",
+      "maximum_outside_per_area": {
+        "energy": 1.676829234707167e-16,
+        "induction_x": 1.0763379371902413e-17,
+        "induction_y": 5.225421363882722e-18,
+        "induction_z": 8.630942445906806e-18,
+        "mass": 1.2253944058377584e-17,
+        "momentum_x": 2.9164344543093836e-16,
+        "momentum_y": 3.5909034310590224e-18,
+        "momentum_z": 1.0808671116906798e-17,
+        "sweep": 1.7337195452763248e-19
+      },
+      "presence_uuid": "53e02f2f-d614-406e-b377-8ae52aa5de70",
+      "sha256": "4c9cf24f55b12de1f5f1c5e3f028db28f94615d8e1c43e77c86f3f9a2a8a122b",
+      "uuid": "e31e9d84-f04d-4d2b-87f2-c6a3ba79fb9e"
+    },
+    "p-16-2-210": {
+      "area_uuid": "30a374c0-f9db-4c3a-b639-ed145844fca2",
+      "case": {
+        "centre_shift_1024": 1,
+        "epsilon_exponent": 16,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "b3bc9118445bf42d016b3c1cee8899620686a991bb5c6c31acc0fbc19f8b5a66",
+      "maximum_outside_per_area": {
+        "energy": 1.1440154843345113e-16,
+        "induction_x": 6.3295034870271785e-18,
+        "induction_y": 5.052999159502165e-18,
+        "induction_z": 2.154645526521393e-17,
+        "mass": 2.2951589599922005e-17,
+        "momentum_x": 1.7324216288042453e-16,
+        "momentum_y": 6.397768365438756e-18,
+        "momentum_z": 4.5557571882861924e-18,
+        "sweep": 1.7337195452763248e-19
+      },
+      "presence_uuid": "b780c5c4-832e-4225-bdc3-871ab1dfc161",
+      "sha256": "e52127db53eab76e5cf68d85d3b2d094f29a0d25bb7c095752daf1636df1cac0",
+      "uuid": "7f917c52-9b5c-4d9c-bc3f-5371e951624d"
+    },
+    "p-28-0-012": {
+      "area_uuid": "5db3a800-ec35-42bb-969e-a7cceb5ba385",
+      "case": {
+        "centre_shift_1024": -1,
+        "epsilon_exponent": 28,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          0,
+          1,
+          2
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "ea8fae242fe4092a5bc2757c03f7f5e97a2eba625ecf49fcfa724cabf30f736b",
+      "maximum_outside_per_area": {
+        "energy": 5.081471677338023e-17,
+        "induction_x": 1.800775783648497e-18,
+        "induction_y": 1.8033808501097963e-18,
+        "induction_z": 2.9977181789569963e-18,
+        "mass": 7.424530954443962e-18,
+        "momentum_x": 1.386387300494699e-17,
+        "momentum_y": 8.212676197749196e-18,
+        "momentum_z": 1.110902679795914e-16,
+        "sweep": 9.727747561713244e-22
+      },
+      "presence_uuid": "43c58ba0-8725-43eb-9996-137a12448a7d",
+      "sha256": "478143af5c8b108edc552661699d0d6c22f975bf7f1e50a6d395230da37b2229",
+      "uuid": "fd563aa8-17ba-43ba-be54-9dfca3eab1e3"
+    },
+    "p-28-0-021": {
+      "area_uuid": "0deef6fe-55db-45d4-ae92-74fbe0b3126e",
+      "case": {
+        "centre_shift_1024": -1,
+        "epsilon_exponent": 28,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          0,
+          2,
+          1
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "1dabbe8a972ad5d68de924986616d56c2d9ed507499c839625a4328325f23149",
+      "maximum_outside_per_area": {
+        "energy": 5.936661818729831e-17,
+        "induction_x": 2.056311830295933e-18,
+        "induction_y": 8.768618577447886e-19,
+        "induction_z": 5.428499591625063e-18,
+        "mass": 1.507621360208334e-17,
+        "momentum_x": 4.494132237893018e-18,
+        "momentum_y": 2.737444463653896e-16,
+        "momentum_z": 5.9238911589600456e-18,
+        "sweep": 9.727747561713244e-22
+      },
+      "presence_uuid": "014fbc11-8ef6-4306-bd84-6d7a3d036816",
+      "sha256": "489e4a214099732a2ffbee13006ff49e882f55ac2a9d810bba4265521650674d",
+      "uuid": "c747d8ca-104b-4d96-81c9-6c6bc7542364"
+    },
+    "p-28-0-102": {
+      "area_uuid": "4f0371c2-af2a-4052-92a9-986c1240ca43",
+      "case": {
+        "centre_shift_1024": -1,
+        "epsilon_exponent": 28,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          1,
+          0,
+          2
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "f749bd9584b6bce6700dda49ce089c2fa0c5b4498a7221d4762174df04ec8ef0",
+      "maximum_outside_per_area": {
+        "energy": 4.724359566911509e-17,
+        "induction_x": 5.630400622449869e-18,
+        "induction_y": 3.290676851229369e-18,
+        "induction_z": 1.1994081598441218e-18,
+        "mass": 5.9006220461010005e-18,
+        "momentum_x": 9.253269443519787e-18,
+        "momentum_y": 6.295128747277461e-18,
+        "momentum_z": 2.346643231965362e-16,
+        "sweep": 9.727747561713244e-22
+      },
+      "presence_uuid": "d07a0663-4cb2-4314-85be-376e373b524b",
+      "sha256": "63f13071f4bb35a0684662ffcdab0a602ccea6518b943fe195f3747373befc61",
+      "uuid": "047896ae-0e4a-4dc8-8a41-4883b7f21da8"
+    },
+    "p-28-0-120": {
+      "area_uuid": "b161a3fb-b4d5-4e06-91c3-bb66282ab1c2",
+      "case": {
+        "centre_shift_1024": -1,
+        "epsilon_exponent": 28,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          1,
+          2,
+          0
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "ba6299a000319afc20710d20fb84cfb91e016b233f0a312bbef39645eade190d",
+      "maximum_outside_per_area": {
+        "energy": 6.29733375475083e-17,
+        "induction_x": 3.679502236820996e-18,
+        "induction_y": 2.758961686725764e-18,
+        "induction_z": 5.1563123720519004e-18,
+        "mass": 2.0341928071349597e-17,
+        "momentum_x": 8.704310274208546e-18,
+        "momentum_y": 1.5335921481132324e-16,
+        "momentum_z": 1.6951292641441182e-18,
+        "sweep": 9.727747561713244e-22
+      },
+      "presence_uuid": "51ddb032-cc4f-4d26-a908-f2db4547fed7",
+      "sha256": "ad5c8132a6c725b63ef28cecfedf387fbb858d2e29b316de3b95e4376c8b5f30",
+      "uuid": "e9af4eac-e41b-4268-8278-1359f56cbe8b"
+    },
+    "p-28-0-201": {
+      "area_uuid": "294337ac-b8b0-496d-96c5-e118f323afa4",
+      "case": {
+        "centre_shift_1024": -1,
+        "epsilon_exponent": 28,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          2,
+          0,
+          1
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "aa731c11225a08c1c9d64581ba9f8194893a18d1a1e2ca67582c93f50d37f76c",
+      "maximum_outside_per_area": {
+        "energy": 1.3222664842277418e-16,
+        "induction_x": 9.133709121713119e-18,
+        "induction_y": 4.521836681456095e-18,
+        "induction_z": 7.566130898839769e-18,
+        "mass": 5.1357239077970717e-17,
+        "momentum_x": 2.1583117573718545e-16,
+        "momentum_y": 4.1638478190075324e-18,
+        "momentum_z": 7.182696881202612e-18,
+        "sweep": 9.727747561713244e-22
+      },
+      "presence_uuid": "8f5810af-538a-43a3-8f2c-3768327b070b",
+      "sha256": "f06e2787869957832d29990450e5d475e6a2f22ed5306ad687112e15cdc3de7a",
+      "uuid": "fd20c167-79a8-4f6e-9cb3-afae89ff3042"
+    },
+    "p-28-0-210": {
+      "area_uuid": "9dc94f47-7b36-4fea-b940-2dc0ad43c53e",
+      "case": {
+        "centre_shift_1024": -1,
+        "epsilon_exponent": 28,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "7fafca2aad1912ad5c7f07f93398a4c2d3a9f567e2fc8ec5752fbb87006e6147",
+      "maximum_outside_per_area": {
+        "energy": 1.2227980011430656e-16,
+        "induction_x": 1.0207980493235374e-17,
+        "induction_y": 6.149102644951862e-18,
+        "induction_z": 1.7848707267392965e-17,
+        "mass": 4.3030409997626145e-17,
+        "momentum_x": 8.810438824662514e-17,
+        "momentum_y": 9.013774875519474e-18,
+        "momentum_z": 1.7055490042385008e-17,
+        "sweep": 9.727747561713244e-22
+      },
+      "presence_uuid": "97dbee99-a6b1-4e85-ab9d-59cfa853cfd8",
+      "sha256": "b17dd4ead773def61b5e990fa24bf1699c848cdbca7f8f154889e2e76392ce5a",
+      "uuid": "1959cf00-597d-4afd-a448-ea07e13c27a9"
+    },
+    "p-28-1-012": {
+      "area_uuid": "9a43b684-33e7-494b-a198-7641e42c7837",
+      "case": {
+        "centre_shift_1024": 0,
+        "epsilon_exponent": 28,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          0,
+          1,
+          2
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "349d7573116e8a3f567c10cc7e67d09171576efa1eff87c5da76b3257f13e272",
+      "maximum_outside_per_area": {
+        "energy": 2.5497227825301633e-17,
+        "induction_x": 5.86355091292604e-18,
+        "induction_y": 3.014685395599597e-18,
+        "induction_z": 3.996384420081509e-18,
+        "mass": 6.1815310590762764e-18,
+        "momentum_x": 2.1196062617888364e-17,
+        "momentum_y": 8.807773165193742e-18,
+        "momentum_z": 1.933501506751742e-16,
+        "sweep": 9.727747561713244e-22
+      },
+      "presence_uuid": "8231d3a2-d618-43cf-aaec-54270bfaf87e",
+      "sha256": "2badd358b792b8e9d14c8dbe158b7d9231acb6d27e97b028c076b4f937e53a2b",
+      "uuid": "e8825ba2-4bfe-4a77-bf89-4c13620d3349"
+    },
+    "p-28-1-021": {
+      "area_uuid": "8350468c-bc17-4407-a08e-61cb7f0eda4e",
+      "case": {
+        "centre_shift_1024": 0,
+        "epsilon_exponent": 28,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          0,
+          2,
+          1
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "2329dc10a3f77a706fd6f86588da6f42464ee1b01e11d75a89d7186154d14938",
+      "maximum_outside_per_area": {
+        "energy": 3.621738229409307e-17,
+        "induction_x": 3.959511488713101e-18,
+        "induction_y": 2.00605674029472e-18,
+        "induction_z": 4.785647192653954e-18,
+        "mass": 1.3543566991849002e-17,
+        "momentum_x": 7.024198984149161e-18,
+        "momentum_y": 1.086201368188977e-16,
+        "momentum_z": 6.5746975302226016e-18,
+        "sweep": 9.727747561713244e-22
+      },
+      "presence_uuid": "3a9be1e5-367d-4c65-a79e-4c61c6e7daf8",
+      "sha256": "7144569f7e027090e3ce79eb36736b34f2dce5d11658d1757b36d3872030c5ed",
+      "uuid": "4017242c-8168-41db-a36a-0d925f7b7746"
+    },
+    "p-28-1-102": {
+      "area_uuid": "612de74e-3704-462d-8eb8-31b99e49b29c",
+      "case": {
+        "centre_shift_1024": 0,
+        "epsilon_exponent": 28,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          1,
+          0,
+          2
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "8d274f8ee3a644a925d56648864756d1be32e06a250d87b99b4c8c74e40bf833",
+      "maximum_outside_per_area": {
+        "energy": 1.831628293019105e-17,
+        "induction_x": 5.947109362133325e-18,
+        "induction_y": 2.0485933907950977e-18,
+        "induction_z": 1.5745306778310343e-18,
+        "mass": 6.167909430898767e-18,
+        "momentum_x": 1.0366712957011466e-17,
+        "momentum_y": 5.544264262397896e-18,
+        "momentum_z": 2.651060372500168e-16,
+        "sweep": 9.727747561713244e-22
+      },
+      "presence_uuid": "914a7ed7-7081-45db-9b20-2e75e485f345",
+      "sha256": "f65a76de297798b34cb3878cc19b867673bd1209f0d08431e8a8f2b569eb83d7",
+      "uuid": "6898c132-db37-45cf-bcbb-1c4c1e18c448"
+    },
+    "p-28-1-120": {
+      "area_uuid": "6c30f3e6-df9b-4bab-9482-de3f6213d817",
+      "case": {
+        "centre_shift_1024": 0,
+        "epsilon_exponent": 28,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          1,
+          2,
+          0
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "1563636298b511e08bcb9b3c931e60f16591b8a8d080affdb98bb2ed29f2258d",
+      "maximum_outside_per_area": {
+        "energy": 9.375291605112481e-17,
+        "induction_x": 3.628445980413263e-18,
+        "induction_y": 6.449950749292549e-19,
+        "induction_z": 6.145091163590081e-18,
+        "mass": 1.7629701068376697e-17,
+        "momentum_x": 6.76805524713124e-18,
+        "momentum_y": 2.5012510460654554e-16,
+        "momentum_z": 1.2463091899324267e-18,
+        "sweep": 9.727747561713244e-22
+      },
+      "presence_uuid": "bab0d47a-1b8d-4a88-9181-76fb387daaa6",
+      "sha256": "2212f75858d31dacbb791a303d6036bdb6bf5731d411a2110f5bc13d427f2923",
+      "uuid": "e1dea728-177a-4069-bb06-97f44ec7ec3a"
+    },
+    "p-28-1-201": {
+      "area_uuid": "c9f9b9ee-0bf3-41c3-b97e-fb32846e484f",
+      "case": {
+        "centre_shift_1024": 0,
+        "epsilon_exponent": 28,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          2,
+          0,
+          1
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "3d10e5850dbb4ab44abf70ee4355c9a93f00a45ade4c8a196ed5d7d5ef3a2b48",
+      "maximum_outside_per_area": {
+        "energy": 1.9320018156373265e-16,
+        "induction_x": 5.271247895673627e-18,
+        "induction_y": 2.475114620757423e-18,
+        "induction_z": 2.1423580501784485e-17,
+        "mass": 1.9317926869078517e-17,
+        "momentum_x": 1.8950838488280497e-16,
+        "momentum_y": 7.03871911372324e-18,
+        "momentum_z": 1.880329101240836e-17,
+        "sweep": 9.727747561713244e-22
+      },
+      "presence_uuid": "0cc359ff-f73f-4578-999a-3ebf11d47176",
+      "sha256": "6374191b2ea16b0642abf6a3e337ed7bb72e41da0049edb90df1f35db59f3312",
+      "uuid": "79327892-be88-4495-9d02-18fc90482777"
+    },
+    "p-28-1-210": {
+      "area_uuid": "6887ed51-e7c2-4919-99f8-5a0947ee170f",
+      "case": {
+        "centre_shift_1024": 0,
+        "epsilon_exponent": 28,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "f6ecb2f8e3b9d674904b301afab945ebf42cc5b27f0cf2d34952465e66c7d89c",
+      "maximum_outside_per_area": {
+        "energy": 1.6150233240228088e-16,
+        "induction_x": 6.136004480635081e-18,
+        "induction_y": 2.6391908474215555e-18,
+        "induction_z": 6.438427012021635e-18,
+        "mass": 3.107052051277544e-17,
+        "momentum_x": 1.5680884919709184e-16,
+        "momentum_y": 2.571303851872404e-18,
+        "momentum_z": 7.591276103151113e-18,
+        "sweep": 9.727747561713244e-22
+      },
+      "presence_uuid": "d54a8679-c091-44ab-be28-14003dcf9c50",
+      "sha256": "54f5529ba036630962124d1b4b0403fed73c43853056305feff5aff5230c00ee",
+      "uuid": "123ffb9f-cb1c-4e56-8764-352276a34f76"
+    },
+    "p-28-2-012": {
+      "area_uuid": "4f3f3de1-2e35-4358-879f-7511f8c0e384",
+      "case": {
+        "centre_shift_1024": 1,
+        "epsilon_exponent": 28,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          0,
+          1,
+          2
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "ce1ce3f1a6a16cd20fe4d676fec3caf09894538c2f0d967bc1d9ea6c0ef9fe00",
+      "maximum_outside_per_area": {
+        "energy": 2.0392974649973268e-17,
+        "induction_x": 9.177560529953729e-18,
+        "induction_y": 1.630573962274276e-18,
+        "induction_z": 2.066570509856929e-18,
+        "mass": 5.8182130042541044e-18,
+        "momentum_x": 6.8416108858253685e-18,
+        "momentum_y": 5.700924056881125e-18,
+        "momentum_z": 2.2291877661923557e-16,
+        "sweep": 9.727747561713244e-22
+      },
+      "presence_uuid": "f3a92c95-6521-465f-afd6-8d471464d896",
+      "sha256": "e1432a70f8c598a095ff74229f37ab6289d576b242b64deefae0d2c0ae1937e9",
+      "uuid": "8afa356d-1ca5-40a5-a797-6ea00ed88409"
+    },
+    "p-28-2-021": {
+      "area_uuid": "9d62feb1-2daf-405c-bda2-1b0c4598bd9c",
+      "case": {
+        "centre_shift_1024": 1,
+        "epsilon_exponent": 28,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          0,
+          2,
+          1
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "9c7fd7f7ffd01cda65b2a449da1e5ea68ea391dd6090d122c7d45622ea4eed8d",
+      "maximum_outside_per_area": {
+        "energy": 2.3889915021048992e-17,
+        "induction_x": 5.750363996700725e-18,
+        "induction_y": 4.2192293920714456e-19,
+        "induction_z": 3.546593659558976e-18,
+        "mass": 7.49901326006016e-18,
+        "momentum_x": 4.545002874969675e-18,
+        "momentum_y": 2.460550937368921e-16,
+        "momentum_z": 1.8534910712923767e-18,
+        "sweep": 9.727747561713244e-22
+      },
+      "presence_uuid": "8a0a9fe1-f565-4100-a2f9-e8ca5a89956b",
+      "sha256": "e24135f63f1f4382caa7bd663c74aba5eb0c137cb5f9bcb60a97e63aa3da7a12",
+      "uuid": "07a5e652-c15b-4228-9b09-e34dc2f8b2e9"
+    },
+    "p-28-2-102": {
+      "area_uuid": "f145385a-657a-4cd6-bef4-24088e69a3c5",
+      "case": {
+        "centre_shift_1024": 1,
+        "epsilon_exponent": 28,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          1,
+          0,
+          2
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "48bd4280237674477d43c1c7a60ba94c2caa9cc687f40c84ed574f93779dd8dc",
+      "maximum_outside_per_area": {
+        "energy": 3.6028742695492467e-17,
+        "induction_x": 1.3951342685258396e-17,
+        "induction_y": 2.876338742422249e-18,
+        "induction_z": 2.1269727264365978e-18,
+        "mass": 3.972511313590506e-18,
+        "momentum_x": 1.3122576795550491e-18,
+        "momentum_y": 2.6379640461111956e-18,
+        "momentum_z": 9.590543552694741e-17,
+        "sweep": 9.727747561713244e-22
+      },
+      "presence_uuid": "b19daebf-c511-495c-8291-378ccb64ec26",
+      "sha256": "c829e2e442cb61ce5f1681084af9d61ff87f6e2709d7e74d582748940dbde7e5",
+      "uuid": "328ce271-c390-4c9c-9d6d-e46036bdc5ea"
+    },
+    "p-28-2-120": {
+      "area_uuid": "5ccd983c-14cc-4dfa-9803-e5554078e11e",
+      "case": {
+        "centre_shift_1024": 1,
+        "epsilon_exponent": 28,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          1,
+          2,
+          0
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "ff16fe5a5d6fae883ed3863be75ef6697a94ea2b75695b18b4a980331d411f09",
+      "maximum_outside_per_area": {
+        "energy": 5.943359251817658e-17,
+        "induction_x": 3.0057154904975235e-18,
+        "induction_y": 1.360973101054189e-18,
+        "induction_z": 4.9551128349709285e-18,
+        "mass": 1.7726917845804704e-17,
+        "momentum_x": 1.6025500579415823e-18,
+        "momentum_y": 7.836164615095249e-17,
+        "momentum_z": 7.335192592490293e-18,
+        "sweep": 9.727747561713244e-22
+      },
+      "presence_uuid": "b2d96de1-7a48-4dad-8402-bfa0f8ed260c",
+      "sha256": "6c287c48c19554fdbdcf7028be7cf89aa4ffa6a960d5ba72ed08c4db77e677a5",
+      "uuid": "b4732f5d-2178-45f5-b663-6081a31bcaa0"
+    },
+    "p-28-2-201": {
+      "area_uuid": "3bd9e183-dd2e-4906-8544-065d72f3d5e0",
+      "case": {
+        "centre_shift_1024": 1,
+        "epsilon_exponent": 28,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          2,
+          0,
+          1
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "5de4451175ae175de3944304e6b5fac56ad92b08f768a5fc6f7e9c7429107702",
+      "maximum_outside_per_area": {
+        "energy": 1.0775728502494231e-16,
+        "induction_x": 8.292858666328095e-18,
+        "induction_y": 4.464685718427428e-18,
+        "induction_z": 1.4318622534276268e-17,
+        "mass": 3.6916833382623305e-17,
+        "momentum_x": 1.796077510954959e-16,
+        "momentum_y": 9.620261065686003e-18,
+        "momentum_z": 1.1552522111992231e-17,
+        "sweep": 9.727747561713244e-22
+      },
+      "presence_uuid": "744a963c-5dd1-4a3a-b132-e372057760f1",
+      "sha256": "c3d4ac043ac841f5945c108112a4c2f73564ff79b1869250bee6adc184824d10",
+      "uuid": "9c9db7b1-8967-4843-b47b-1ed3a2a6aa49"
+    },
+    "p-28-2-210": {
+      "area_uuid": "e65bd219-27ab-410e-a4d8-09a384a78861",
+      "case": {
+        "centre_shift_1024": 1,
+        "epsilon_exponent": 28,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "eac284bf496b942100a713710869c1cd0c18cff7ae5abaee2c364c74b7f00d55",
+      "maximum_outside_per_area": {
+        "energy": 1.1030015364346094e-16,
+        "induction_x": 7.721312270105551e-18,
+        "induction_y": 1.6002941551107307e-18,
+        "induction_z": 5.957922651288075e-18,
+        "mass": 1.953875725846036e-17,
+        "momentum_x": 3.8304989118351806e-16,
+        "momentum_y": 6.2598961895964406e-18,
+        "momentum_z": 1.213986427001939e-17,
+        "sweep": 9.727747561713244e-22
+      },
+      "presence_uuid": "af965578-9e0a-4b0b-b1d5-513170bbd80d",
+      "sha256": "9b0882cd18adcd07c761bcb45cf4bc6d6b527fdc130c0f9a68ea57a031b11170",
+      "uuid": "66da1a46-d806-4c3c-bd88-b720e5123c90"
+    },
+    "p-9-0-012": {
+      "area_uuid": "221e2713-2315-462d-921b-448b00893a79",
+      "case": {
+        "centre_shift_1024": -1,
+        "epsilon_exponent": 9,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          0,
+          1,
+          2
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "bf1ffd29f65225eb60c3350a2e5841e150a794fef5bc3918d5c6849633fc35b3",
+      "maximum_outside_per_area": {
+        "energy": 1.3601115497189652e-17,
+        "induction_x": 2.9082085775717968e-18,
+        "induction_y": 1.4541925072736081e-18,
+        "induction_z": 3.604678047798431e-18,
+        "mass": 7.793985237399026e-18,
+        "momentum_x": 1.2741666427237098e-17,
+        "momentum_y": 5.583463987980598e-18,
+        "momentum_z": 2.045948876797064e-16,
+        "sweep": 1.291146271536145e-18
+      },
+      "presence_uuid": "41c775e9-a459-45dd-80f7-816c9143a506",
+      "sha256": "c5d8b42118d9555ce9f06e67b157c2bf4de708431a1ff5ac2c4c2dd21bca4a66",
+      "uuid": "6e83aad2-10b0-4a0f-ab8e-51ece5911ebc"
+    },
+    "p-9-0-021": {
+      "area_uuid": "feda2ebc-40f5-415d-9375-6c857314ba3f",
+      "case": {
+        "centre_shift_1024": -1,
+        "epsilon_exponent": 9,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          0,
+          2,
+          1
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "91b05abf3f7ad4a8b209c8ed5cf277303cf33596779d5b9245545a5eea8a0448",
+      "maximum_outside_per_area": {
+        "energy": 8.363608497966619e-17,
+        "induction_x": 4.1326969662213076e-18,
+        "induction_y": 2.120577434169405e-18,
+        "induction_z": 7.278227391300457e-18,
+        "mass": 6.3984025152696625e-18,
+        "momentum_x": 7.630290581536827e-18,
+        "momentum_y": 9.409464204305013e-17,
+        "momentum_z": 7.2325829912188e-18,
+        "sweep": 1.291146271536145e-18
+      },
+      "presence_uuid": "22d13d1e-2b81-46b7-b0a0-7cd95b6416c9",
+      "sha256": "922e06b48dedbd516241f385f163793cd33f130bfdac9862d8268d95cf5a4707",
+      "uuid": "7f22d92f-e8fe-4c26-aaf6-ef595ef32289"
+    },
+    "p-9-0-102": {
+      "area_uuid": "4f400722-68e0-44f0-9db0-eb09eeb7bc1a",
+      "case": {
+        "centre_shift_1024": -1,
+        "epsilon_exponent": 9,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          1,
+          0,
+          2
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "6b5cdc14ba6e9db93ed33246dbdfd16517aaccd7ec38bf5c3d8c16d9b94165c0",
+      "maximum_outside_per_area": {
+        "energy": 4.027675479131401e-17,
+        "induction_x": 7.394084305521134e-18,
+        "induction_y": 6.213483166324175e-19,
+        "induction_z": 3.175479762096154e-18,
+        "mass": 4.061192745541066e-18,
+        "momentum_x": 1.0496196644705755e-17,
+        "momentum_y": 5.746805768496e-18,
+        "momentum_z": 2.2968866005704286e-16,
+        "sweep": 1.291146271536145e-18
+      },
+      "presence_uuid": "7ddf9631-bea5-4ba3-a0ae-3d132fb4188b",
+      "sha256": "73a1625cb0832a9e496355b16494b24a8d4d032ea506fdcc12ea77f46ff19c4d",
+      "uuid": "d7eae610-df78-49b9-b69f-241f6d12f33a"
+    },
+    "p-9-0-120": {
+      "area_uuid": "f76f5a7d-20b3-4931-923d-3915b3b9a397",
+      "case": {
+        "centre_shift_1024": -1,
+        "epsilon_exponent": 9,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          1,
+          2,
+          0
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "dc2a4b0c0939fd508e1a57a8b6847dc34e554761519d82b4b1344517e5f0dec7",
+      "maximum_outside_per_area": {
+        "energy": 5.470169478085819e-17,
+        "induction_x": 5.780606707279507e-18,
+        "induction_y": 1.4519689731714357e-18,
+        "induction_z": 4.7884482659361095e-18,
+        "mass": 9.566609779519909e-18,
+        "momentum_x": 4.560217887770854e-19,
+        "momentum_y": 1.6374013662033783e-16,
+        "momentum_z": 3.6059174032484195e-18,
+        "sweep": 1.291146271536145e-18
+      },
+      "presence_uuid": "82ffba71-c9b7-4522-9310-a86c5ffc9cbd",
+      "sha256": "57d5206391b209ace61fc2a5719d261ffdc8403dbc3f1c13187cfd0607b36ce7",
+      "uuid": "a8603715-6c28-4ca2-88c7-c3ca2621d81d"
+    },
+    "p-9-0-201": {
+      "area_uuid": "8b6592fe-d4aa-40d9-a251-538793b6949a",
+      "case": {
+        "centre_shift_1024": -1,
+        "epsilon_exponent": 9,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          2,
+          0,
+          1
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "dbb8c9946027e3778207bd0e41e707a7d2724b5e5dfcb89f3397738e2f3369ca",
+      "maximum_outside_per_area": {
+        "energy": 8.285255147712874e-17,
+        "induction_x": 5.2183352014103455e-18,
+        "induction_y": 4.4304270205096346e-18,
+        "induction_z": 1.786155914102149e-17,
+        "mass": 2.985240504205612e-17,
+        "momentum_x": 2.4586978415803823e-16,
+        "momentum_y": 6.937607163014024e-18,
+        "momentum_z": 1.071147783325324e-17,
+        "sweep": 1.291146271536145e-18
+      },
+      "presence_uuid": "fb6ef160-d7c6-4e81-8550-7cbab21baf0a",
+      "sha256": "5fb2db85c0c676f90055258c7546f43f67f346d5c5b0a7f976eb82103ac0e717",
+      "uuid": "a120251a-0ec3-4868-840c-471c103886b9"
+    },
+    "p-9-0-210": {
+      "area_uuid": "df0e1389-27ae-416c-94f7-1bbedc5d404e",
+      "case": {
+        "centre_shift_1024": -1,
+        "epsilon_exponent": 9,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "6a4c56c2a94b9e91a365e1bc04ddc781e73c5bf56b41c588594bcffb06d56b22",
+      "maximum_outside_per_area": {
+        "energy": 5.4319815342240213e-17,
+        "induction_x": 6.946905351656681e-18,
+        "induction_y": 4.7781868344864595e-18,
+        "induction_z": 1.8577252964363492e-17,
+        "mass": 3.87654505948703e-17,
+        "momentum_x": 1.4520969825104435e-16,
+        "momentum_y": 2.3899167962775823e-18,
+        "momentum_z": 1.8640779480227014e-17,
+        "sweep": 1.291146271536145e-18
+      },
+      "presence_uuid": "3a9cb047-64e2-43fa-a738-ea996adedf89",
+      "sha256": "7799681f529e5f88e6417d3154e7b9604f52ba27ae5db911a5ffe041e0549423",
+      "uuid": "7559c180-dcd4-4bb7-84e9-4da0dc84c3a1"
+    },
+    "p-9-1-012": {
+      "area_uuid": "e4c59b64-55c1-46a1-a5d3-69eb693a22ec",
+      "case": {
+        "centre_shift_1024": 0,
+        "epsilon_exponent": 9,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          0,
+          1,
+          2
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "8a89f5499d77ac9ec25e30543a2941f148afe392b7be11d4f9410fad9d5b8547",
+      "maximum_outside_per_area": {
+        "energy": 1.2706468745691507e-17,
+        "induction_x": 6.1155317016334e-18,
+        "induction_y": 1.7577018627569045e-18,
+        "induction_z": 8.901227726699785e-19,
+        "mass": 4.015927940791185e-18,
+        "momentum_x": 5.945251801687526e-18,
+        "momentum_y": 3.746160178564339e-18,
+        "momentum_z": 1.9458422281137053e-16,
+        "sweep": 1.291146271536145e-18
+      },
+      "presence_uuid": "f604591c-9f46-4fb2-a2fd-12bfb2fafeef",
+      "sha256": "1a99fce5e3256dd284d81a33b84817e906d8c44766b704cfe8fe7ad880f67281",
+      "uuid": "b94d97ec-f76e-4f4a-942a-940ab8ded276"
+    },
+    "p-9-1-021": {
+      "area_uuid": "7b9dcbb4-5ff6-4c42-a919-999a545930ea",
+      "case": {
+        "centre_shift_1024": 0,
+        "epsilon_exponent": 9,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          0,
+          2,
+          1
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "5e3a0b29abc7492ce775c076e06caee5ddd4859f54bfa0809ff123a525d01e23",
+      "maximum_outside_per_area": {
+        "energy": 4.0127728985130655e-17,
+        "induction_x": 4.040091856694742e-18,
+        "induction_y": 2.3641661570703496e-18,
+        "induction_z": 6.031148126018954e-18,
+        "mass": 3.240691516188122e-17,
+        "momentum_x": 9.348790840720054e-18,
+        "momentum_y": 1.9922859345705033e-16,
+        "momentum_z": 1.7609154640744352e-18,
+        "sweep": 1.291146271536145e-18
+      },
+      "presence_uuid": "9a2e4a0b-5f43-4d3f-8bcf-09e4f34216b1",
+      "sha256": "a684a59651f1ea879e245deef59b2aacbd7b508701b4f3cfa22b4b7914248990",
+      "uuid": "3b67daec-affe-43fa-92f5-a43361e2e80a"
+    },
+    "p-9-1-102": {
+      "area_uuid": "51ccbe79-8a4e-4ac0-a948-7c93f805fd00",
+      "case": {
+        "centre_shift_1024": 0,
+        "epsilon_exponent": 9,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          1,
+          0,
+          2
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "42ed02e42cde35c3fd6305e61bec770b6433d9cab2889e4e212884f28834d4f7",
+      "maximum_outside_per_area": {
+        "energy": 2.2444977585938342e-17,
+        "induction_x": 7.46537544470379e-18,
+        "induction_y": 1.7297997913821064e-18,
+        "induction_z": 3.692863446972876e-18,
+        "mass": 7.536911920231357e-18,
+        "momentum_x": 1.7053666520251494e-17,
+        "momentum_y": 7.09167370128694e-18,
+        "momentum_z": 5.69319818784097e-17,
+        "sweep": 1.291146271536145e-18
+      },
+      "presence_uuid": "648e22fd-9ed0-48be-b6e4-e4ded61b3d1d",
+      "sha256": "15925c5048f6f840735f63664c2f3e7b9b936a16218877c7318dffe4292e10a8",
+      "uuid": "3d3a915c-05fe-4837-ba15-a9660863b3c8"
+    },
+    "p-9-1-120": {
+      "area_uuid": "a3b18f6a-89e3-4187-ba57-f798d49d5f1c",
+      "case": {
+        "centre_shift_1024": 0,
+        "epsilon_exponent": 9,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          1,
+          2,
+          0
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "224f5c9783a43d13dbe6e849449fd866f3ee307bb396658f9193cf5ecf4fdd30",
+      "maximum_outside_per_area": {
+        "energy": 3.1290441666879875e-17,
+        "induction_x": 3.8577930970266596e-18,
+        "induction_y": 2.05645874811263e-18,
+        "induction_z": 7.791260473343875e-18,
+        "mass": 1.89024434710557e-17,
+        "momentum_x": 1.0815889305120223e-17,
+        "momentum_y": 2.391503330602868e-16,
+        "momentum_z": 7.497434624540037e-18,
+        "sweep": 1.291146271536145e-18
+      },
+      "presence_uuid": "54a28d1a-7900-4711-9676-d3595546f27d",
+      "sha256": "04baf0d1e80a5be8bcb705b74196c02819520894eb0518a3d0223b92db082bfc",
+      "uuid": "53f43f6c-7762-4178-b9a7-701d24db4292"
+    },
+    "p-9-1-201": {
+      "area_uuid": "b327ccb3-689f-48d1-bfe5-bf5a89bd9866",
+      "case": {
+        "centre_shift_1024": 0,
+        "epsilon_exponent": 9,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          2,
+          0,
+          1
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "41dba53eb20de339789bf7aafc43eb2ac9f9a08cd749d2ce99c7fb79c7db6bfb",
+      "maximum_outside_per_area": {
+        "energy": 6.148937328379817e-17,
+        "induction_x": 4.4842816594764995e-18,
+        "induction_y": 7.145655966998551e-18,
+        "induction_z": 8.555304050477752e-18,
+        "mass": 2.9172534596046204e-17,
+        "momentum_x": 1.735159327844999e-16,
+        "momentum_y": 3.341887619962621e-18,
+        "momentum_z": 4.915784484681591e-18,
+        "sweep": 1.291146271536145e-18
+      },
+      "presence_uuid": "8c79a309-9939-4adc-ac7a-5c96a838e670",
+      "sha256": "130dabaf7c48e0dfc3007bf2318814a917aa75fcb93d0d0870a154c0201f83e5",
+      "uuid": "f69aba46-a5bd-4698-b496-82af99e0a0c1"
+    },
+    "p-9-1-210": {
+      "area_uuid": "310fbe71-c1e9-46a0-8333-cd2c44c602d7",
+      "case": {
+        "centre_shift_1024": 0,
+        "epsilon_exponent": 9,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "75e6f37fa3c97ca30a61dec29548dfc85ec1cbc9b63ad7c9f471c37c1831931d",
+      "maximum_outside_per_area": {
+        "energy": 5.681566464850384e-17,
+        "induction_x": 4.890367399433851e-18,
+        "induction_y": 2.785046215724343e-18,
+        "induction_z": 9.36988364823524e-18,
+        "mass": 2.302266514089878e-17,
+        "momentum_x": 4.39979206188309e-16,
+        "momentum_y": 8.730065108639552e-18,
+        "momentum_z": 7.547630857467436e-18,
+        "sweep": 1.291146271536145e-18
+      },
+      "presence_uuid": "ab4068b2-57e4-48c2-8a22-5167cc737f30",
+      "sha256": "573d490961783b808843ad20dd7cb5b98fe9ce5000ce523570eb0af5496cf703",
+      "uuid": "cc7111c8-b651-4a43-bf83-fb86cb7dd11e"
+    },
+    "p-9-2-012": {
+      "area_uuid": "66756d2e-88e2-4e75-b754-2abdb22767fd",
+      "case": {
+        "centre_shift_1024": 1,
+        "epsilon_exponent": 9,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          0,
+          1,
+          2
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "fafdd6211da2e2b0e093db324c5dcbf5f84071988eba2d2f00b83675d8e35b86",
+      "maximum_outside_per_area": {
+        "energy": 1.0415821568396825e-17,
+        "induction_x": 6.453509428531241e-18,
+        "induction_y": 2.7939783826731394e-18,
+        "induction_z": 2.452930828262807e-18,
+        "mass": 4.636919558173848e-18,
+        "momentum_x": 1.0830022331040994e-17,
+        "momentum_y": 7.3603281444267e-18,
+        "momentum_z": 1.41574722800328e-16,
+        "sweep": 1.291146271536145e-18
+      },
+      "presence_uuid": "96a35642-582b-43dc-8768-d8dba6cdb38d",
+      "sha256": "f53ee48b43789391395a3b40bb6edc9180466be4e71a6991f5d4b00066a09c14",
+      "uuid": "b8f5abd7-bcca-4c44-873d-e8d12eddcba7"
+    },
+    "p-9-2-021": {
+      "area_uuid": "50667e54-2ee4-488b-adf3-f3588a85055b",
+      "case": {
+        "centre_shift_1024": 1,
+        "epsilon_exponent": 9,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          0,
+          2,
+          1
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "f67395824717c8cebf1c8132a917a52feafd77d4c616afa2796840b3135daaa6",
+      "maximum_outside_per_area": {
+        "energy": 4.691264116489497e-17,
+        "induction_x": 2.9145131038865074e-18,
+        "induction_y": 1.6259377302678287e-18,
+        "induction_z": 3.899395003149934e-18,
+        "mass": 1.5514828439534775e-17,
+        "momentum_x": 5.9372901714830276e-18,
+        "momentum_y": 1.2866333520889887e-16,
+        "momentum_z": 5.146575077524063e-18,
+        "sweep": 1.291146271536145e-18
+      },
+      "presence_uuid": "58bac521-b09f-4b3a-af92-37173135de0b",
+      "sha256": "a4554e098e4341266e473505c349880879da3b2bd3afd1451781b37fb314b0a2",
+      "uuid": "0ff9f10f-1890-46b7-a238-35566d35f8e4"
+    },
+    "p-9-2-102": {
+      "area_uuid": "b1ffdc28-2240-4680-94d7-49abb6436ae8",
+      "case": {
+        "centre_shift_1024": 1,
+        "epsilon_exponent": 9,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          1,
+          0,
+          2
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "4278e37e8d525d545112821747b6988c0417ed8f140d7e7dd40a0c9d95974afc",
+      "maximum_outside_per_area": {
+        "energy": 1.879008039224237e-17,
+        "induction_x": 4.501188155972069e-18,
+        "induction_y": 8.683329794201758e-19,
+        "induction_z": 2.106907009748387e-18,
+        "mass": 9.047806960616146e-18,
+        "momentum_x": 1.0039417494247023e-17,
+        "momentum_y": 8.676697972060231e-18,
+        "momentum_z": 1.4295541882593496e-16,
+        "sweep": 1.291146271536145e-18
+      },
+      "presence_uuid": "a30881b2-b773-4e25-b64d-5ad6112d8b42",
+      "sha256": "9b19d006b5267684206aa3b6a88851b845cf0ffeaa9d3546a0968d8d269ee383",
+      "uuid": "f0807c75-cd9a-4812-a6be-da6929794147"
+    },
+    "p-9-2-120": {
+      "area_uuid": "cf14040d-9184-4f12-b2b4-93077c69adae",
+      "case": {
+        "centre_shift_1024": 1,
+        "epsilon_exponent": 9,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          1,
+          2,
+          0
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "7d83635b6fd7d6577b4f471e5e738b0a8ff02ce32cd294b8e684bc7f29afacd7",
+      "maximum_outside_per_area": {
+        "energy": 7.82695911116005e-17,
+        "induction_x": 2.7768334919253584e-18,
+        "induction_y": 1.204608047885244e-18,
+        "induction_z": 1.7228588681751639e-18,
+        "mass": 6.821032010783151e-18,
+        "momentum_x": 9.941221110063534e-18,
+        "momentum_y": 3.3046497926308686e-16,
+        "momentum_z": 5.783124846098619e-18,
+        "sweep": 1.291146271536145e-18
+      },
+      "presence_uuid": "76396552-1eec-45a1-b20f-dd8deccdb558",
+      "sha256": "9dd79dde06e89c5b47adfe3798e39675812457e6cf57e9ab9b4f72057318c5f9",
+      "uuid": "e9302028-28a5-4d1a-ac62-5e2183199d60"
+    },
+    "p-9-2-201": {
+      "area_uuid": "f1860e6c-2e91-44f1-9604-f6c68677790b",
+      "case": {
+        "centre_shift_1024": 1,
+        "epsilon_exponent": 9,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          2,
+          0,
+          1
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "113f76717b3e6341f60b060e78c362d8ec9d09b55e4ef7fecd8478caa25577ab",
+      "maximum_outside_per_area": {
+        "energy": 1.1388045554733963e-16,
+        "induction_x": 6.0773858580710445e-18,
+        "induction_y": 2.6651462073333443e-18,
+        "induction_z": 7.050128634002426e-18,
+        "mass": 2.2507513436756316e-17,
+        "momentum_x": 1.9730987565538142e-16,
+        "momentum_y": 1.0856795648330845e-17,
+        "momentum_z": 1.6016468587881322e-17,
+        "sweep": 1.291146271536145e-18
+      },
+      "presence_uuid": "ccefe569-d86e-4777-b5c9-2745655221e9",
+      "sha256": "172348941950d9b1d300f2f9ea542cf70d9842553abe2557b3a16912773e76fd",
+      "uuid": "db5febab-c485-4a9a-a815-86ddc057844e"
+    },
+    "p-9-2-210": {
+      "area_uuid": "bb9b40ce-8494-4d73-80cb-b294562f7d31",
+      "case": {
+        "centre_shift_1024": 1,
+        "epsilon_exponent": 9,
+        "parent": "622c32f5-a653-4016-a222-a15dacd8f0db",
+        "periodic": true,
+        "permutation": [
+          2,
+          1,
+          0
+        ],
+        "source": "132620df41d7a87449ff875e2b5a9adee982ad87"
+      },
+      "comparison_sha256": "f3663a0bd37b52890dbc3902712504e922fb0336c6c10fa8b12f2514e68c0db4",
+      "maximum_outside_per_area": {
+        "energy": 6.732633155595659e-17,
+        "induction_x": 6.366808722231951e-18,
+        "induction_y": 4.7696137860558285e-18,
+        "induction_z": 1.5534990252938306e-17,
+        "mass": 1.8131081740357825e-17,
+        "momentum_x": 2.345945836393305e-16,
+        "momentum_y": 2.5513630668569117e-18,
+        "momentum_z": 1.4115463151146757e-17,
+        "sweep": 1.291146271536145e-18
+      },
+      "presence_uuid": "42a7288c-16aa-41bc-85f4-6c9df25e158d",
+      "sha256": "c0dc4fcda06255e1bc57a3dff1b56de41358772ba189785b70cc27f072292f63",
+      "uuid": "7b7c918c-1248-4b29-947f-60f4f37148ce"
+    }
+  },
+  "files": {
+    "face_flux_job.py": "5d0db6ef4dfe4903e85dd6dbdfd9ddab8a6e3ffc74d84d92103c63d895d4812b",
+    "review_face_flux.py": "76237647cb856ceb3389d414438102e0fda58683f435f954234609b49d4bb3c1",
+    "s20_face_flux.py": "61c24db0b9eda0d5f270d9a9fb9838a980510e0130bdb38c961c8613e3ba15ac",
+    "s20_flux_interval.py": "c12bd97d9aa04226f035c98c4fbc362f44ba0e23483cdd45ade56921ac8d60d6",
+    "s20_reference.py": "76bfc26003c541c0fcd3b7a928bfa22eca2a195fc3f059336921d04ea9ab94ba",
+    "test_s20_face_flux.py": "a9b60f7621ac3747a948eb1219f82752a3a30eeedda49154bb792c1df605f251"
+  },
+  "preflight": "c52cd229-7ea6-4ff2-82db-0e5f6cb04bc9",
+  "presence_sha256": "8b153e4b4f282ddb63362d667b6f6e90da4a6c49534c1341d760a527c153bc2e",
+  "presence_source": "132620df41d7a87449ff875e2b5a9adee982ad87",
+  "source": "a78907b286a53e3dedf5f767ce41358bdbcc6231",
+  "tests": {
+    "test_directed_positive_and_negative_products_and_square_roots": "1845b2c5-2c97-497c-88c0-2efcf40c1d8c",
+    "test_gaussian_rule_integrates_its_registered_polynomial_degrees": "3ab1ccc0-9bd3-4cab-b1d3-9bf3c91c8ff3",
+    "test_hydrodynamic_ale_flux_includes_pressure_work_and_moving_surface": "81fedd57-9efc-4c75-a017-04faeb4051bf",
+    "test_independent_surface_quadrature_includes_the_triangle_jacobian": "72e9e9d8-5fee-406c-b428-d1f3d08c741b",
+    "test_invalid_thermodynamics_precision_and_stale_geometry_rejected": "ecc6a46f-a743-4b3a-848a-46f8c37db9d7",
+    "test_magnetic_tension_energy_and_frame_completed_induction": "dee921fe-c028-4001-9ef8-d968fd49a2ff",
+    "test_periodic_analytic_curl_sign_and_advected_phase": "13135a63-b022-4e5b-b253-cb779d1b317a",
+    "test_transcendentals_resolve_independent_algebraic_values_at_all_precisions": "6e2a6c0d-f89a-40db-9efe-c4286f572bb0",
+    "test_translated_phase_box_encloses_both_sides_of_zero_and_a_stationary_extremum": "8f4be770-3198-4fb1-a4c6-1bec11ea70c5",
+    "test_triangle_partition_signed_and_unsigned_cancellation_are_distinct": "7686327a-21f7-4927-a100-1338d8233035",
+    "test_true_s20_triangle_with_constant_gas_has_coincident_centroid_and_surface_mass": "54418a64-1ca1-4fb1-aaa5-6f24bcfb2a1e"
+  }
+}

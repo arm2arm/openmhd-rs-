@@ -1,0 +1,46 @@
+{
+  "archive_sha256": "316edbee4e2abf48985ce8f2385a38f28228acdb518c22962edb74b8f9bd837c",
+  "original": {
+    "id": "390752f3-af3a-4fca-bdb7-b787819f721a",
+    "name": "openmhd-s20-surface-a78907b2-p-28-0-210",
+    "status": "failed",
+    "version": 1,
+    "workflow": "openmhd-s20-surface-a78907b2-p-28-0-210.1"
+  },
+  "original_family_sha256": "09abada0055b4341d91b28225aa836698dad11bf8e525f375fe2dbe310235528",
+  "original_inputs": "ef76e5c8156192168a6f412bf32ecaf8f9d49fbd2b36580ef3b4a3759407c711",
+  "replacement": "openmhd-s20-surface-a78907b2-p-28-0-210-db1",
+  "retained": {
+    "comparison.json": "7fafca2aad1912ad5c7f07f93398a4c2d3a9f567e2fc8ec5752fbb87006e6147",
+    "job.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "logs.json": "e0d7f6b99753a18f2a3d316aa84601d36d2a543d83ed65284054ecf1359a59b6",
+    "status.json": "bbfef359a148f005492d001a21e3b2720ce18ed5821c945510a45a8068fce1a4",
+    "surface.json": "b17dd4ead773def61b5e990fa24bf1699c848cdbca7f8f154889e2e76392ce5a",
+    "terminal.json": "bcd899254ae34998303b24e95e4696ca02a4ab847aed3a64f09956877498b491",
+    "witness.json": "e40fbdacf944ba498bb10f14ade08d590eb4bb4c5225fd40898bde41b59da510"
+  },
+  "verified_replacement": {
+    "inputs": "df11fc33441d2421538bfb755a11b9928703d60a917b359d59b93d8f837b0ad4",
+    "outputs": {
+      "comparison.json": {
+        "bytes": 2741,
+        "sha256": "7fafca2aad1912ad5c7f07f93398a4c2d3a9f567e2fc8ec5752fbb87006e6147"
+      },
+      "job.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "surface.json": {
+        "bytes": 133603,
+        "sha256": "b17dd4ead773def61b5e990fa24bf1699c848cdbca7f8f154889e2e76392ce5a"
+      },
+      "witness.json": {
+        "bytes": 2939,
+        "sha256": "e40fbdacf944ba498bb10f14ade08d590eb4bb4c5225fd40898bde41b59da510"
+      }
+    },
+    "spec": "9d946fabba1d3105339f1134d10e9d2bd86ae3d212ce0eba76fb57c6c7ff8e1d",
+    "uuid": "1959cf00-597d-4afd-a448-ea07e13c27a9",
+    "workflow": "openmhd-s20-surface-a78907b2-p-28-0-210-db1.1"
+  }
+}
