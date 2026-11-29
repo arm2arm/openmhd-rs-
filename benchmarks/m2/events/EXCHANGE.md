@@ -67,3 +67,15 @@ The revised reader passed all 19 controls on REANA. Two further workflows compar
 | One interior sample | 1 | 75.1% | 695.4% |
 
 The absolute centroid mass gave the same rounded percentages. The two earlier comparison workflows stopped at input validation because the reader looked up the four role hashes by filename. The archive retains those failed workflow identities and the new comparison outputs. [Control outputs, original inputs and bin reports](../../../tests/reference/m2_event_bin_comparison/2391b41a3c/underresolved.tar.gz)
+
+### Contact-refined measurements on the same path
+
+The prescribed-flow run with extra physical stages around the contact met the area, mass and fixed-scale surface-error limits at all three levels. The separate test of strict improvement at both refinements **failed**. Levels 9 and 10 had the same 121 positive-area samples and returned identical error bounds for every physical component. Both used a one-tick local stride on the same finest clock. [Three-level decision and original workflow identities](../../../tests/reference/m2_event_bin_comparison/2391b41a3c/contact-refined.json)
+
+| Level | Positive-area samples | Whole-step area relative error bound | Largest scaled physical surface error interval |
+| --- | ---: | ---: | ---: |
+| 8 | 61 | $1.07\times10^{-5}$ | $[8.149,8.153]\times10^{-29}$ |
+| 9 | 121 | $1.98\times10^{-7}$ | $[2.064,2.067]\times10^{-29}$ |
+| 10 | 121 | $1.98\times10^{-7}$ | $[2.064,2.067]\times10^{-29}$ |
+
+The table rounds upper bounds upward and interval endpoints outward. These measurements use the prescribed exchange integrand on one macro path. Coupled gas and magnetic evolution through the contact has its own validation. [Original inputs, 130-bin reports and refinement output](../../../tests/reference/m2_event_bin_comparison/2391b41a3c/contact-refined.tar.gz)
