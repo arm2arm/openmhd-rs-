@@ -5,7 +5,7 @@ use std::collections::BTreeMap;
 
 /// A missing endpoint face has zero sampled rate. Its real owner states still
 /// enter the swept-volume correction through SharedSweeps3::exchanges.
-pub(super) fn integrated_fluxes<'a>(
+pub fn integrated_fluxes<'a>(
     keys: impl Iterator<Item = &'a FaceKey3>,
     old: &BTreeMap<FaceKey3, [f64; 8]>,
     predicted: Option<&BTreeMap<FaceKey3, [f64; 8]>>,
