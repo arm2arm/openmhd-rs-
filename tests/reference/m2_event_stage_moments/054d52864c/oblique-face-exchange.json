@@ -1,0 +1,419 @@
+{
+  "archive": {
+    "bytes": 14464,
+    "name": "oblique-face-exchange.tar.gz",
+    "sha256": "6f5d68863eae0737ecbb4df75f12b64bf7e3f2c5f908efe8120e55c75699779a"
+  },
+  "binary_sha256": "f590057d8625fbf12a59418c0e7efc05891fd7e2116c4979976402a872425cdf",
+  "build": "75c68433-f207-43f2-99fb-9540458ca69d",
+  "cases": {
+    "xyz": {
+      "face_key": "Interior { lo: CellId(EntityId { namespace: 7, counter: 1 }), hi: CellId(EntityId { namespace: 7, counter: 12 }), hi_image: Image3([0, 0, 0]) }",
+      "faces": 210,
+      "key": "obl-xyz-054d528",
+      "largest_normalized_rate_error": 1.1102230246251565e-15,
+      "passed": true,
+      "result": "50e0f4af3d6e67d7d74b825b1518eeb53f5b5ad352e17781b565d3916813544a",
+      "selector": "oblique::uniform_face_xyz",
+      "signed_exchange": [
+        -4.909299998186417e-07,
+        6.069048093630997e-06,
+        5.220814564420541e-06,
+        -5.105048594939495e-06,
+        -1.9650431725121726e-06,
+        -9.225743577544221e-07,
+        1.5129059937268188e-06,
+        -1.675053159381204e-06
+      ],
+      "stdout": "d41994fba1ee928b61ef92d5f3db950a8bbab0069cf668329003c0c522f5ec9e",
+      "uuid": "8833a450-99d1-46b0-8ac6-fd7b1d75ea93"
+    },
+    "xzy": {
+      "face_key": "Interior { lo: CellId(EntityId { namespace: 7, counter: 1 }), hi: CellId(EntityId { namespace: 7, counter: 12 }), hi_image: Image3([0, 0, 0]) }",
+      "faces": 210,
+      "key": "obl-xzy-054d528",
+      "largest_normalized_rate_error": 1.1102230246251565e-15,
+      "passed": true,
+      "result": "9460b3cffd9cf1b5c6c2bf07072f321ec1a94a94f74cc1360a81bf6d7b126b08",
+      "selector": "oblique::uniform_face_xzy",
+      "signed_exchange": [
+        2.577460424444664e-06,
+        7.843378208531084e-06,
+        -6.385705736053702e-06,
+        6.261336802766312e-06,
+        9.807570435710235e-06,
+        7.050066498982878e-07,
+        -1.0133418599431121e-07,
+        -3.543111941548252e-07
+      ],
+      "stdout": "afe57a9eef9f5874ec426b55356238a07804456efdbb7fd6b45a9e4b4db3a433",
+      "uuid": "94c51bde-91ea-442e-ad2f-3d007b98f09d"
+    },
+    "yxz": {
+      "face_key": "Interior { lo: CellId(EntityId { namespace: 7, counter: 1 }), hi: CellId(EntityId { namespace: 7, counter: 12 }), hi_image: Image3([0, 0, 0]) }",
+      "faces": 210,
+      "key": "obl-yxz-054d528",
+      "largest_normalized_rate_error": 1.1102230246251565e-15,
+      "passed": true,
+      "result": "102b68002f1ef7bfa7482b2bf5be39df4adf4a4320a3dc57701e2c0edcd3a5fa",
+      "selector": "oblique::uniform_face_yxz",
+      "signed_exchange": [
+        -6.592488568993186e-07,
+        4.604674037029106e-06,
+        6.708753261013726e-06,
+        -5.212772663471129e-06,
+        -2.9848871275639914e-06,
+        -9.242575463252287e-07,
+        1.4354793194697072e-06,
+        -1.5538635822831166e-06
+      ],
+      "stdout": "063729a252c58741ed8fdf44b549e6e679fc5099dbae66f75dbda6f696da712d",
+      "uuid": "68b34dbf-bfa8-46c0-850e-58d453b02832"
+    },
+    "yzx": {
+      "face_key": "Interior { lo: CellId(EntityId { namespace: 7, counter: 1 }), hi: CellId(EntityId { namespace: 7, counter: 12 }), hi_image: Image3([0, 0, 0]) }",
+      "faces": 210,
+      "key": "obl-yzx-054d528",
+      "largest_normalized_rate_error": 9.992007221626409e-16,
+      "passed": true,
+      "result": "3a0db28bcc3d24010fb9a6ec06e73754ffaddf316c3f976de37d65f793f9c36b",
+      "selector": "oblique::uniform_face_yzx",
+      "signed_exchange": [
+        2.796274938649545e-06,
+        6.602868231846493e-06,
+        -6.362141096062404e-06,
+        7.587689396562046e-06,
+        1.0273056234966844e-05,
+        9.086724669659071e-07,
+        -3.8242667731904177e-07,
+        -6.64859485468677e-08
+      ],
+      "stdout": "9b273cde5958dceb3d97b692f7f75997d599c410b26d6a2b1ac683a9a6bdf8fa",
+      "uuid": "c0370292-2fce-405f-97ec-04485e1faf00"
+    },
+    "zxy": {
+      "face_key": "Interior { lo: CellId(EntityId { namespace: 7, counter: 1 }), hi: CellId(EntityId { namespace: 7, counter: 12 }), hi_image: Image3([0, 0, 0]) }",
+      "faces": 210,
+      "key": "obl-zxy-054d528",
+      "largest_normalized_rate_error": 9.194034422677078e-16,
+      "passed": true,
+      "result": "7861035efb1ad6e3ebdb852754da148e5c2e55a5d97ba6d2cdc850b972e83074",
+      "selector": "oblique::uniform_face_zxy",
+      "signed_exchange": [
+        1.0750587742060256e-06,
+        -5.227516148545049e-06,
+        6.895524852055842e-06,
+        5.299799746613584e-06,
+        7.045188369143352e-07,
+        6.899826333959011e-07,
+        -7.924389451040845e-07,
+        7.274179940169931e-07
+      ],
+      "stdout": "4521ae8e9ac2099d04e2bf5e7e10dce4094acd8bfd28e5738b9dea8257b4187a",
+      "uuid": "68a9d48d-388a-4aee-9ba3-8e2635179b1c"
+    },
+    "zyx": {
+      "face_key": "Interior { lo: CellId(EntityId { namespace: 7, counter: 1 }), hi: CellId(EntityId { namespace: 7, counter: 12 }), hi_image: Image3([0, 0, 0]) }",
+      "faces": 210,
+      "key": "obl-zyx-054d528",
+      "largest_normalized_rate_error": 8.881784197001252e-16,
+      "passed": true,
+      "result": "3f86303a82723b24811bd2645f02df8fb3ed869ada58c292dd11c6a9c6dca2f7",
+      "selector": "oblique::uniform_face_zyx",
+      "signed_exchange": [
+        1.462192145491583e-06,
+        -5.003652068627747e-06,
+        5.4311507954539505e-06,
+        6.733876408940951e-06,
+        2.189848591222772e-06,
+        8.953316390343269e-07,
+        -9.961047621717035e-07,
+        8.94053662526863e-07
+      ],
+      "stdout": "188bfeebe42167e93b3e8091a3f4cc79d116100a584e14a7c150ca793c25c71e",
+      "uuid": "a20dceb9-d59f-43af-a8a6-68103c307124"
+    }
+  },
+  "controls_sha256": "6b38db609b97294e41a8a7289c695bc3c45737798e842bb1add2743829af694d",
+  "fixture_sha256": "9af26a8993642cda7477c62bb1862609767fbe9fc24bd95f1b82a0fd5f4fdb70",
+  "members": {
+    "build/outputs/runtime.json": {
+      "bytes": 2257,
+      "sha256": "32a099377b1100c816f711f0d2135dca79e7469e23b5405f84b4e19a7afcf528"
+    },
+    "build/outputs/smooth/build.json": {
+      "bytes": 5849,
+      "sha256": "86b99882dec9bb12afd2fbd6ca897ecb0fdbccc174a3a1b9681cf80e75505d2e"
+    },
+    "build/service/inputs.json": {
+      "bytes": 3343,
+      "sha256": "bfec5d4a7d12dae9c88ddf7c2de861dd1ac432b7a8e7d8784133ce6ed1cbc06e"
+    },
+    "build/service/result.json": {
+      "bytes": 1627,
+      "sha256": "e769749f3132a0d0f1554f3085de6bd6f463fef37fd482bed74ae010ffe168ef"
+    },
+    "build/service/terminal.json": {
+      "bytes": 197,
+      "sha256": "ba6306905c0fc5f7accca56bd631e678cc5ff623a250254bfd8810a785690a0f"
+    },
+    "measurements.json": {
+      "bytes": 5424,
+      "sha256": "8ecfb75aefb3ff43169231ff5bb398da69ff0be38081aad7d2c15c0aa00cdaa2"
+    },
+    "release.json": {
+      "bytes": 467,
+      "sha256": "c07586b67629c32039ac5387be3030c11f57b29122733b0a10d4e56fc6a8896b"
+    },
+    "xyz/acquisition.json": {
+      "bytes": 528,
+      "sha256": "f64939201c747f45491d40078348befece1fa096f6748af031b5c3fdef3964ad"
+    },
+    "xyz/output/result.json": {
+      "bytes": 1072,
+      "sha256": "50e0f4af3d6e67d7d74b825b1518eeb53f5b5ad352e17781b565d3916813544a"
+    },
+    "xyz/output/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "xyz/output/stdout.part0000": {
+      "bytes": 389,
+      "sha256": "5f13b492fc309613325d2a04d1f95f21b2260f7c7ebe6c68bdf07be886e740b7"
+    },
+    "xyz/service/inputs.json": {
+      "bytes": 590,
+      "sha256": "4b29783944a0e7746a3379da47bfaf0c40bc00a0a8d865c7446b7a60e7558386"
+    },
+    "xyz/service/result.json": {
+      "bytes": 562,
+      "sha256": "8f64b2e47a33af876c8f2eff1c231580deefcf6db1c579088f390d9f4c7fd774"
+    },
+    "xyz/service/terminal.json": {
+      "bytes": 229,
+      "sha256": "787b582a3bba44279a5ed993db9a57d5b6ea0e7014b2728254c4c27c8bcb1e3f"
+    },
+    "xyz/stage/case.json": {
+      "bytes": 510,
+      "sha256": "d71629b243df6d647f387f2c34c17fbdb0b593e475b18af77cea5e0efc0c37ae"
+    },
+    "xyz/stage/reana.yaml": {
+      "bytes": 815,
+      "sha256": "27efa063a9a1deb08769c461eb2fa7647cd68c474c203477aa2841c71b633190"
+    },
+    "xyz/stage/run.py": {
+      "bytes": 2434,
+      "sha256": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+    },
+    "xzy/acquisition.json": {
+      "bytes": 528,
+      "sha256": "959a1ba05aeeaf5ea390d339eabdca762a5a3d2c4a77a74776e78e19cd14bb94"
+    },
+    "xzy/output/result.json": {
+      "bytes": 1072,
+      "sha256": "9460b3cffd9cf1b5c6c2bf07072f321ec1a94a94f74cc1360a81bf6d7b126b08"
+    },
+    "xzy/output/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "xzy/output/stdout.part0000": {
+      "bytes": 388,
+      "sha256": "0c20e9493e61dc2197acb2304b1556642ee42cdcbd5b80655f646a063320b71a"
+    },
+    "xzy/service/inputs.json": {
+      "bytes": 590,
+      "sha256": "9f4b67567f2e8c9100c22ad8399fe4b7137757bfb6094d04a349f14ebfa30f3c"
+    },
+    "xzy/service/result.json": {
+      "bytes": 562,
+      "sha256": "8e3af710b0bfea579fee0016e4f1d218d7462e74548fbcd7db5781c46ece740b"
+    },
+    "xzy/service/terminal.json": {
+      "bytes": 229,
+      "sha256": "ed30689d091f7ee68e7219fab4a63f6f10eb4dcd8e4a45ba497bcf559b7a8803"
+    },
+    "xzy/stage/case.json": {
+      "bytes": 510,
+      "sha256": "dfd39f0e0b5caba13842efa355b8304445b303ca276e96479295cc0e3e295afa"
+    },
+    "xzy/stage/reana.yaml": {
+      "bytes": 815,
+      "sha256": "27efa063a9a1deb08769c461eb2fa7647cd68c474c203477aa2841c71b633190"
+    },
+    "xzy/stage/run.py": {
+      "bytes": 2434,
+      "sha256": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+    },
+    "yxz/acquisition.json": {
+      "bytes": 528,
+      "sha256": "b36a25dc57b0daa880164ef90936a36b3d94c67b66e0b99e42fc8841bade58c7"
+    },
+    "yxz/output/result.json": {
+      "bytes": 1072,
+      "sha256": "102b68002f1ef7bfa7482b2bf5be39df4adf4a4320a3dc57701e2c0edcd3a5fa"
+    },
+    "yxz/output/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "yxz/output/stdout.part0000": {
+      "bytes": 391,
+      "sha256": "6ac8e047cd213175831a79517d7295da321a6ce22417cd94e8685cdaf5f232ec"
+    },
+    "yxz/service/inputs.json": {
+      "bytes": 590,
+      "sha256": "76eeabbf8d4f3312ac97bdfcd036962b2bbd83f386cf4502e088c064e7497810"
+    },
+    "yxz/service/result.json": {
+      "bytes": 562,
+      "sha256": "378f20ea62d9e18c538c8fc411e5644e9a81d65787438ce154f1e8f75451030e"
+    },
+    "yxz/service/terminal.json": {
+      "bytes": 229,
+      "sha256": "22ad964135d7bb0a8c72353bddf39c2bad10c3ef551a5a6a1457ca156f288496"
+    },
+    "yxz/stage/case.json": {
+      "bytes": 510,
+      "sha256": "923494b3957970c22a4d8d5baaff2c701a5f66ff0792fffae2d19bb75d9dc6d7"
+    },
+    "yxz/stage/reana.yaml": {
+      "bytes": 815,
+      "sha256": "27efa063a9a1deb08769c461eb2fa7647cd68c474c203477aa2841c71b633190"
+    },
+    "yxz/stage/run.py": {
+      "bytes": 2434,
+      "sha256": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+    },
+    "yzx/acquisition.json": {
+      "bytes": 528,
+      "sha256": "2fccb50cb7e8984192a36aee641e7f2f1d266edcb584169f44ed36c815ef0779"
+    },
+    "yzx/output/result.json": {
+      "bytes": 1071,
+      "sha256": "3a0db28bcc3d24010fb9a6ec06e73754ffaddf316c3f976de37d65f793f9c36b"
+    },
+    "yzx/output/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "yzx/output/stdout.part0000": {
+      "bytes": 391,
+      "sha256": "bf5867bca66682bd851ec492d3e842109a4fc3ab3d930ff121b92423cd213b42"
+    },
+    "yzx/service/inputs.json": {
+      "bytes": 590,
+      "sha256": "ccfd3aed39620067828b59331b05a7ac65ca3fc0862cbe62acf17585a87797a1"
+    },
+    "yzx/service/result.json": {
+      "bytes": 562,
+      "sha256": "5af2ad2ffe3d526a6a91634c5ccd56cbcb9fa724185ccc0afdf6638eb166b71e"
+    },
+    "yzx/service/terminal.json": {
+      "bytes": 229,
+      "sha256": "f033eba0384c1802246630c8b636405292407c0f339699fdb06238d3747fee5a"
+    },
+    "yzx/stage/case.json": {
+      "bytes": 510,
+      "sha256": "4094416a419872546e56808b5f326492ecc666cb1003d90a6b6a3b5e00f7b024"
+    },
+    "yzx/stage/reana.yaml": {
+      "bytes": 815,
+      "sha256": "27efa063a9a1deb08769c461eb2fa7647cd68c474c203477aa2841c71b633190"
+    },
+    "yzx/stage/run.py": {
+      "bytes": 2434,
+      "sha256": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+    },
+    "zxy/acquisition.json": {
+      "bytes": 528,
+      "sha256": "1f443713881090a199ebfc67978830064199d12a28069fd388a70c7de7568a86"
+    },
+    "zxy/output/result.json": {
+      "bytes": 1071,
+      "sha256": "7861035efb1ad6e3ebdb852754da148e5c2e55a5d97ba6d2cdc850b972e83074"
+    },
+    "zxy/output/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "zxy/output/stdout.part0000": {
+      "bytes": 387,
+      "sha256": "7132ed95239cde31258ea118d2c3276905d6cd119d6ac95442ef76a4206830f3"
+    },
+    "zxy/service/inputs.json": {
+      "bytes": 590,
+      "sha256": "498c6405b56809cc6f315f9b4d9a6314e157973f9cf6872d341aa91514e986e7"
+    },
+    "zxy/service/result.json": {
+      "bytes": 562,
+      "sha256": "901fde1889f0e1d84b1af6eadd117b33145415361bb0fe27c7e7eff12c38623e"
+    },
+    "zxy/service/terminal.json": {
+      "bytes": 229,
+      "sha256": "b2110e8fa590220cc42a83de59187d86bf65b74adf82f8d108a66d346801f708"
+    },
+    "zxy/stage/case.json": {
+      "bytes": 510,
+      "sha256": "1a5ba05b3f830e8ef599a98c7525d933af3d691789136267a7b115721a505063"
+    },
+    "zxy/stage/reana.yaml": {
+      "bytes": 815,
+      "sha256": "27efa063a9a1deb08769c461eb2fa7647cd68c474c203477aa2841c71b633190"
+    },
+    "zxy/stage/run.py": {
+      "bytes": 2434,
+      "sha256": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+    },
+    "zyx/acquisition.json": {
+      "bytes": 528,
+      "sha256": "964c3911706102d6105121baed6c7f6eac566cdd8f4f1994d2d917c59d8ff6ef"
+    },
+    "zyx/output/result.json": {
+      "bytes": 1072,
+      "sha256": "3f86303a82723b24811bd2645f02df8fb3ed869ada58c292dd11c6a9c6dca2f7"
+    },
+    "zyx/output/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "zyx/output/stdout.part0000": {
+      "bytes": 392,
+      "sha256": "5ee98d24a2bc0e9643db674325f5c3a5cc656e04a47656c4d750cb9d11c3431c"
+    },
+    "zyx/service/inputs.json": {
+      "bytes": 590,
+      "sha256": "ebfed449e10d8459b2cca8fceeef14ca5c7d7f24a00ab4be48043e828699fa1b"
+    },
+    "zyx/service/result.json": {
+      "bytes": 562,
+      "sha256": "d16fbb0880c1fed622f6734cc1faecc7b5b24035503376ac601796452d649e29"
+    },
+    "zyx/service/terminal.json": {
+      "bytes": 229,
+      "sha256": "18a2be2cc16dabd9cd6763f1b0390ebf029a6ac833c4d16361df99e0391bd9df"
+    },
+    "zyx/stage/case.json": {
+      "bytes": 510,
+      "sha256": "4f997d7a0a18b860926942dab020b0045b85ee9591021adfcd1d4220446b56b7"
+    },
+    "zyx/stage/reana.yaml": {
+      "bytes": 815,
+      "sha256": "27efa063a9a1deb08769c461eb2fa7647cd68c474c203477aa2841c71b633190"
+    },
+    "zyx/stage/run.py": {
+      "bytes": 2434,
+      "sha256": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+    }
+  },
+  "passed": true,
+  "selectors": [
+    "oblique::uniform_face_xyz",
+    "oblique::uniform_face_xzy",
+    "oblique::uniform_face_yxz",
+    "oblique::uniform_face_yzx",
+    "oblique::uniform_face_zxy",
+    "oblique::uniform_face_zyx"
+  ],
+  "source": "054d52864c9a7a9c3298242ad0793a22d603c46b"
+}
