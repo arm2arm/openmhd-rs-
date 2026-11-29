@@ -42,6 +42,8 @@ The two REANA probes verified the archived initial geometry, velocities and pote
 
 The blend reduced the mean decay by 87.4% at both resolutions. Each probe held the grid fixed and sampled the spatial derivative without taking a timestep. The crossings determine the final field errors and divergence trends. [Verified rates](../../../tests/reference/m2c_one_box_transport/blended-upwind-point-v1/frozen-rates.json) · [Raw rates and workflow receipts](../../../tests/reference/m2c_one_box_transport/blended-upwind-point-v1/frozen-rates.tar.gz)
 
+Two additional frozen probes on the Cartesian grid found blended rate residuals outside the registered Fourier modes of at most $1.21\times10^{-14}$ in potential units per simulation time. [Cubic modes and independent divergence checks](CUBIC_DIVERGENCE.md#frozen-rates-for-the-new-stencil)
+
 ## First verified crossings
 
 The REANA parent at source `bcf5ff8` passed formatting, strict Clippy, release compilation and test discovery. All 44 native and nine Python controls passed in separate workflows. [Build and control records](../../../tests/reference/m2c_one_box_transport/blended-upwind-point-v1/verified-controls.json) · [Retained outputs](../../../tests/reference/m2c_one_box_transport/blended-upwind-point-v1/verified-controls.tar.gz)
