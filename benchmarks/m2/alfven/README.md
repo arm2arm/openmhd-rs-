@@ -152,3 +152,23 @@ All three meshes closed every exact pair of face polygons and enclosed the unit 
 The coupled solver uses the Cartesian-product geometry when the sites fill a product grid and the all-pairs periodic reference for irregular meshes of up to 512 generators. For larger irregular catalogs, the large-geometry build can clip up to $64^3$ generators. The indexed builder bins the original binary64 positions using exact dyadic comparisons in the physical box. It halves the number of bins per axis until every bin contains a site. Within each bin it selects the site with the smallest maximum squared distance to the bin's corners. The largest of those distances supplies the global squared covering radius $R^2$. This construction also works for rectangular periodic boxes and bins containing several sites.
 
 The native builder retains every image within $2R$, including equality, and clips the owner's polyhedron in persistent-ID and image order. It checks all final vertices against $R^2$. Before releasing an exact polygon, it matches the opposite owner's vertex cycle in the same periodic chart. The final canonical face order supplies both incidence signs and all active supporting planes used by the moving-curl derivative. The implementation applies the existing predicate budget per 512 owners and rejects a mesh if it exceeds 65,536 candidate images per owner, 1,048,576 unmatched vertices or 4,194,304 shared faces. The seven regression controls exercise all-pairs comparisons, contacts across periodic seams, clustered catalogs, thread and input ordering, failure modes and the coupled-solver entry point above 512 sites. [Native bin search](../../../crates/moving-mesh/src/three_d/oracle/indexed.rs) · [Exact face pairing](../../../crates/moving-mesh/src/three_d/oracle/assembly.rs) · [Regression controls](../../../crates/mhd-vector-pot/tests/m2c_coupled/irregular_spatial.rs)
+
+## Mesh motion and timestep caps for full-period evolution
+
+Each of the eight measured generator catalogs supplies three trajectories. The fixed trajectory preserves every byte of the original catalog. The rigid trajectory gives every generator the same velocity $(2,-1,0.5)$ in the unit periodic cube. The deforming trajectory follows the M02 prescribed shear. For a generator initially at $(x_0,y_0,z_0)$ its constant velocity is
+
+$$
+\boldsymbol w=0.05\left(\sin(2\pi y_0),\sin(2\pi z_0),\sin(2\pi x_0)\right).
+$$
+
+Only the generator velocity changes. The travelling and standing waves keep their respective laboratory-frame gas and magnetic initial conditions. The input preparer verifies the published parent checksum and original REANA workflow, then preserves each persistent ID, coordinate, winding and sound-speed placeholder. The launcher independently reconstructs the fixed-catalog checksum from the moving input. [Measured parent catalogs](../../../tests/reference/m2c_oblique_wave/1ef448a3a0/fixed-n8-catalogs.json) · [M02 shear definition](../motion/README.md#m02-periodic-shear) · [Input preparer and launch checks](evolution_inputs.py)
+
+At each resolution $N$, both waves have two runs with maximum timesteps $T/(16N)$ and $T/(32N)$, where $T=1/\sqrt{14}$. The solver also applies its CFL limit and clips the last step to reach the same endpoint. These choices give 24 mesh catalogs and 96 physical selections. The convergence analysis compares the two caps separately. Each eventual evolution through $32^3$ requests four threads, 16 GiB and four hours. The $64^3$ runs request eight threads, 32 GiB and twelve hours after calibration. The numerical release requires F01, F02 and C01. On deforming meshes, each accepted step must have a supported geometry path through its entire interval. [C02 gates](../../../docs/galaxy/MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies) · [Native integration and output](../../../crates/mhd-vector-pot/examples/m2c-alfven.rs)
+
+For example, the following command prepares the rigid $8^3$ catalog from the published regular mesh. It writes the catalog, its origin, the published index and the four matching selections into a fresh directory. Native execution also requires a qualified binary, build receipt and the released case descriptor.
+
+```sh
+python3 -B benchmarks/m2/alfven/evolution_inputs.py prepare 8 regular rigid \
+  regular/outputs/catalog.txt regular/outputs/catalog.json \
+  tests/reference/m2c_oblique_wave/1ef448a3a0/fixed-n8-catalogs.json prepared-rigid-8
+```
