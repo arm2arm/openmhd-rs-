@@ -160,6 +160,8 @@ The affected default-build selector ran again on the same executable and input f
 
 At $16^3$ the indexed build initialized both the travelling and standing waves on the jittered mesh. An independent comparison checked all 4,096 cells and 32,404 shared faces in each state. The maximum relative volume difference was $2.70\times10^{-16}$. Both comparisons recorded zero scaled mean-field error. The volume-weighted magnetic field error relative to the analytic wave was 0.34554 of its amplitude at the initial time. [Initial measurements, native outputs and independent comparisons](../../../tests/reference/m2c_oblique_wave/69e5e1d2ea/initial-n16-jitter.json).
 
+At $32^3$ both waves again passed the independent initial-state comparison on all 32,768 cells and 258,850 shared faces. The magnetic error fell to 0.045491 of the wave amplitude, and both scaled mean-field errors were zero. The largest relative cell-volume discrepancy was $2.84\times10^{-16}$. The endpoint convergence gate applies after one wave period. [Measurements and original REANA workflows](../../../tests/reference/m2c_oblique_wave/69e5e1d2ea/initial-n32-jitter.json)
+
 ## Mesh motion and timestep caps for full-period evolution
 
 Each of the eight measured generator catalogs supplies three trajectories. The fixed trajectory preserves every byte of the original catalog. The rigid trajectory gives every generator the same velocity $(2,-1,0.5)$ in the unit periodic cube. The deforming trajectory follows the M02 prescribed shear. For a generator initially at $(x_0,y_0,z_0)$ its constant velocity is
