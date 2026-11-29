@@ -31,6 +31,8 @@ The compact donor improved both field errors at each resolution. Its mean-face a
 
 Reusing the first Voronoi diagram when computing polygon covariances produced byte-identical native geometry inputs at each of six measured epochs. The median epoch speedups ranged from 1.44× to 1.76× across 8³, 16³ and 32³. At 32³ the measured pairs were 6.07 s → 3.50 s and 13.65 s → 9.45 s. These timings cover geometry construction for one epoch. Whole-crossing runtime for this optimization is unmeasured. [Three controls, six timings and raw records](../../tests/reference/m2c_compact_donor/8c145121d0/geometry-ridges.json)
 
+The one-box driver now exposes the option used in those timings. Two complete 8³ deforming replays matched every original epoch and native endpoint hash. [Two-crossing verification](../../benchmarks/m2/advection/EVOLUTION.md#reusing-the-tessellation-at-each-epoch)
+
 ## Work running at the pause
 
 The authenticated REANA inventory at **11:59 UTC** identified eight running workflows. All eight were original 32³ F01 deforming crossings, one for each of four meshes and two mean fields. Ten local launchers were retired. Subsequent collection used read-only requests against the recorded original UUIDs. Each of these crossings was launched with two CPU threads, 8 GiB and a 7,200-second command timeout. An unfinished trajectory gives the time reached and provides no final error or convergence verdict. [Frozen workflow inventory](../../tests/reference/m2c_one_box_transport/bc35d81047/20261129-checkpoint/inventory.json)
