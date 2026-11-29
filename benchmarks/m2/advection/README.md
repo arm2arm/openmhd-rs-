@@ -27,6 +27,8 @@ Eleven reference tests passed on REANA. Six endpoint workflows covered the fixed
 
 One original mean-preservation workflow had a REANA service failure. Its original workspace identity and logs are retained alongside the passing replacement on the same released inputs. These results establish the analytic targets. The moving-solver transport ladder has a separate physical acceptance gate. [Workflow records and raw reference archive](../../../tests/reference/m2c_one_box_transport/4eda701ef5/index.json)
 
+The faster Fourier sampler used by the evolution driver also ran on all 48 snapshots. Across six separate workflows, its magnetic components lay at most $3.11\times10^{-15}$ outside the rigorous interval bounds. Its largest centroid-potential difference was $8.05\times10^{-16}$. [Per-snapshot sampler comparisons](../../../tests/reference/m2c_one_box_transport/4eda701ef5/fast-sampler-comparison.json)
+
 The calibration has two independently defined local Voronoi cells in each of three motions at times 0, 1/4, 1/2 and 1. One rectangular cell has unequal sides and a separable sinc reference. A second cell has a diagonal neighbour cutting off a tetrahedral corner. Its volume and centroid follow by subtracting that tetrahedron from the cube. During deformation the rectangular cell changes height and the cut face moves relative to its six axial neighbours. Each local cell has its own generating sites.
 
 The [F01 acceptance criteria](../../../docs/galaxy/MESH_3D_SPEC.md) require the evolved 8³, 16³ and 32³ fields, errors on the irregular meshes, rigid comoving drift, mean-field drift and dimensional divergence measurements. The analytic endpoint evaluator supplies reference values for those comparisons.
