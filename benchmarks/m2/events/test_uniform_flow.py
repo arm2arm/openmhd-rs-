@@ -24,6 +24,34 @@ def state(volume, rho=1.):
 
 
 class UniformFlowTests(unittest.TestCase):
+    def test_finished_uniform_initialization_joins_base_name_version_and_uuid(self):
+        selected = flow.select(references(), "p-28-1-012")
+        native = Path(".") if Path("native.gz").is_file() else references().parent / "m2_event_initial_states/uniform-69"
+        report = flow.review(selected, native)
+        self.assertEqual(report["native"], "1aaf8570-a3bc-4d0d-8cd7-20fbfd52884d")
+        self.assertEqual(report["raw"], "3a20134ea449b10c06319d1e8d7905e56c37312a18de7d96b4d057cb8a41afd0")
+        self.assertTrue(report["passed"])
+        self.assertEqual(report["stages"]["initial"]["owners_checked"], 69)
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for name in ("native.gz", "native-case.json", "native-result.json", "native-inputs.json",
+                         "native-terminal.json", "native-service.json", "native-acquisition.json"):
+                (folder/name).write_bytes((native/name).read_bytes())
+            file = folder / "native-acquisition.json"
+            original = json.loads(file.read_bytes())
+            for change in ({"workflow": original["workflow"] + ".1"}, {"workflow": "different-base"},
+                           {"uuid": selected["geometry_workflow"]}, {"case": "0"*64}):
+                file.write_bytes(flow.encoded({**original, **change}))
+                with self.assertRaisesRegex(ValueError, "original finished native workflow"):
+                    flow.review(selected, folder)
+            file.write_bytes(flow.encoded(original))
+            file = folder / "native-terminal.json"
+            terminal = json.loads(file.read_bytes())
+            for change in ({"version": 2}, {"version": True}, {"workflow": terminal["name"] + ".2"}):
+                file.write_bytes(flow.encoded({**terminal, **change}))
+                with self.assertRaisesRegex(ValueError, "original finished native workflow"):
+                    flow.review(selected, folder)
+
     def test_original_nonuniform_stage_cannot_pass_as_a_uniform_flow(self):
         case = "p-28-1-012"
         with tarfile.open(references() / "evidence.tar.gz") as archive:

@@ -1,0 +1,12 @@
+{
+  "inputs": "8b917b7e3a347a02b5ddfdb790e14cfa1b057ea80c60a3be1545a1a061d8fb21",
+  "outputs": {
+    "uniform.json": {
+      "bytes": 33382,
+      "sha256": "1d05fa222744d5ece6618a9b918def8b4e0b2e7a988afe6d857c0a23accba3c9"
+    }
+  },
+  "spec": "0bb513de05b672bef759d11ee896d014f1b08f3e3ccb33bf38b79b9fa8257ade",
+  "uuid": "6a449a60-fcf7-4347-ad15-ff986a4c028b",
+  "workflow": "openmhd-c01-uniform-ba0bda1b0-prepare.1"
+}

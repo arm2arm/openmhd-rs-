@@ -125,6 +125,8 @@ The full branch also replays all shared-face exchanges, per-owner swept volumes,
 
 Prepare the native arguments from a checkout with `python3 -B benchmarks/m2/events/uniform_flow.py prepare tests/reference/m2_transient_face p-28-1-012 uniform.json`. The `initial` and `full` commands compare an acquired native stream with this selection. Both consume the original case, input manifest, service receipt, terminal status, result and acquisition hashes. The `full` command also takes the independently checked initialization report.
 
+REANA initialized all 69 cells in workflow `1aaf8570-a3bc-4d0d-8cd7-20fbfd52884d`. The first independent reader stopped before measuring the fields. It expected a version suffix on the acquisition receipt, which records the base name. The revised reader checks the base name, version, UUID and original input and output digests. Its regression control uses the same 34,536 bytes of native output and checks that a substituted workflow, case or version is rejected. [Original native results and first reader status](../../../tests/reference/m2_event_initial_states/uniform-69)
+
 ## Oblique two-cell exchange control
 
 The six coordinate permutations of the 27-site irregular periodic fixture keep the physical state fixed in the laboratory. Each control advances one Heun step of duration $1/1024$ through the coupled solver with $\rho=p=1$, $\gamma=5/3$, $\mathbf v=(0.3,-0.2,0.4)$ and $\mathbf B=(0.2,0.1,-0.3)$. The mesh translates at $\mathbf w=(1/8,-1/4,1/16)$ and the gauge reference velocity is $\mathbf u=(1/16,1/4,-1/8)$. All velocities are in code units. [Fixture coordinates](../../../crates/mhd-vector-pot/tests/fixtures/m2c_shared_jitter.bits)

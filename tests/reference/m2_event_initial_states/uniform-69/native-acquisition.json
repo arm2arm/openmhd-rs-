@@ -1,0 +1,10 @@
+{
+  "case": "f20c0a99365ed7c382b3fa0915b01a830f20d0f2f69318c86456c1a8bfdc0bc6",
+  "complete": true,
+  "compressed_sha256": "f88aa163172a623985d31ccf8e88040843292e7c163f2674e9dad5c4279c5473",
+  "parent": "240799a3-4030-4443-b32d-b34d74921c4c",
+  "raw_sha256": "3a20134ea449b10c06319d1e8d7905e56c37312a18de7d96b4d057cb8a41afd0",
+  "result": "b39402a703be2df44f840e00d77fe3a1d73596a777e545b2eac1f4d9d008af31",
+  "uuid": "1aaf8570-a3bc-4d0d-8cd7-20fbfd52884d",
+  "workflow": "openmhd-m2c-ebranch-60a562b-f20c0a99-c01init-ba0bda1"
+}

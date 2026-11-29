@@ -168,9 +168,11 @@ def review(selection, folder, level=None, initial=None):
     inputs = body("native-inputs.json")
     uid = service["uuid"]
     require(terminal["id"] == uid == acquired["uuid"] == json.loads(inputs)["uuid"] and terminal["status"] == "finished"
-            and terminal["version"] == 1 and terminal["workflow"] == acquired["workflow"] == service["workflow"]
+            and type(terminal["version"]) is int and terminal["version"] == 1
+            and terminal["name"] == acquired["workflow"] and terminal["workflow"] == service["workflow"] == terminal["name"] + ".1"
             and service["inputs"] == sha(inputs) and json.loads(inputs)["files"]["case.json"] == file_record(case_bytes)
-            and service["outputs"]["result.json"] == file_record(result_bytes) and acquired["result"] == sha(result_bytes),
+            and acquired["case"] == sha(case_bytes) and service["outputs"]["result.json"] == file_record(result_bytes)
+            and acquired["result"] == sha(result_bytes),
             "original finished native workflow, input and output")
     prefix = [] if level is None else ["--branch", str(level), "full", "contact-refined"]
     require(case == result["case"] and case["program"] == "m2c-event-initial" and case["args"] == prefix + selection["arguments"]
