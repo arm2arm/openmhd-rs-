@@ -190,6 +190,120 @@ fn bracket(lower: u64, upper: u64) -> DyadicRoot3 {
 }
 
 #[test]
+fn macro_refinement_includes_every_local_contact_tick_and_preserves_the_path() {
+    let denominator = 1u32 << 20;
+    let center = denominator / 4;
+    let roots = [
+        bracket(u64::from(center - 3), u64::from(center - 3)),
+        bracket(u64::from(center + 3), u64::from(center + 3)),
+    ];
+    let mut old = Vec::new();
+    for count in [1, 2, 4] {
+        let c = MacroPartition3::new(0., 0.1, 1., count).unwrap();
+        let knots = c.knots(roots, 20, 10, count * center).unwrap();
+        let lo = count * (center - 3);
+        let hi = count * (center + 3);
+        assert!(
+            knots
+                .iter()
+                .copied()
+                .filter(|k| (lo..=hi).contains(k))
+                .eq(lo..=hi)
+        );
+        assert!(knots.iter().all(|k| k % 1024 == 0 || (lo..=hi).contains(k)));
+        assert!(old.iter().all(|&k| knots.binary_search(&(2 * k)).is_ok()));
+        for (a, b, local) in c.spans() {
+            assert_eq!(b - a, denominator);
+            assert_eq!(local.ticks(), denominator);
+            assert!(knots.binary_search(&a).is_ok() && knots.binary_search(&b).is_ok());
+            assert_eq!(
+                local.stage(0).unwrap().time_arg,
+                c.stage(a).unwrap().time_arg
+            );
+            assert_eq!(
+                local.stage(local.ticks()).unwrap().elapsed_arg,
+                0.1 / f64::from(count)
+            );
+        }
+        let midpoint = c.stage(count * center).unwrap();
+        assert_eq!(midpoint.elapsed_arg, 0.1 * 0.25);
+        assert_eq!(midpoint.time_arg, midpoint.elapsed_arg);
+        for pair in knots.windows(2) {
+            let step = c.interval(pair[0], pair[1]).unwrap();
+            assert_eq!(
+                step.step_arg,
+                0.1 * (f64::from(pair[1] - pair[0]) / f64::from(count * denominator))
+            );
+            assert_eq!(step.endpoint_weight, 0.5 * step.step_arg);
+        }
+        old = knots;
+    }
+}
+
+#[test]
+fn an_event_crossing_a_macro_boundary_uses_both_physical_weights_once() {
+    let c = MacroPartition3::new(0., 1., 1., 2).unwrap();
+    let seam = 1u32 << 20;
+    let roots = [
+        bracket(u64::from(seam - 2), u64::from(seam - 1)),
+        bracket(u64::from(seam + 1), u64::from(seam + 2)),
+    ];
+    let knots = c.knots(roots, 21, 10, seam).unwrap();
+    let j = knots.binary_search(&seam).unwrap();
+    assert_eq!(
+        &knots[j - 2..=j + 2],
+        &[seam - 2, seam - 1, seam, seam + 1, seam + 2]
+    );
+    assert_eq!(knots.iter().filter(|&&k| k == seam).count(), 1);
+    let left = c.interval(seam - 1, seam).unwrap();
+    let right = c.interval(seam, seam + 1).unwrap();
+    assert_eq!(left.end, right.begin);
+    assert_eq!(
+        left.endpoint_weight + right.endpoint_weight,
+        2.0f64.powi(-21)
+    );
+    assert!(c.interval(seam - 1, seam + 1).is_err());
+}
+
+#[test]
+fn different_local_resolution_limits_reject_unavailable_physical_ticks() {
+    let c = MacroPartition3::new(2.0f64.powi(25) - 0.5, 2., 1., 2).unwrap();
+    let seam = 1u32 << 20;
+    assert_eq!(
+        c.spans()
+            .map(|(_, _, l)| l.fraction_bits())
+            .collect::<Vec<_>>(),
+        [20, 19]
+    );
+    let roots = [
+        bracket(u64::from(seam - 3), u64::from(seam - 3)),
+        bracket(u64::from(seam + 3), u64::from(seam + 3)),
+    ];
+    let knots = c.knots(roots, 21, 10, seam).unwrap();
+    let j = knots.binary_search(&seam).unwrap();
+    assert_eq!(
+        &knots[j - 2..=j + 2],
+        &[seam - 2, seam - 1, seam, seam + 2, seam + 4]
+    );
+    assert!(c.stage(seam + 1).is_err() && c.interval(seam, seam + 1).is_err());
+    assert!(c.knots(roots, 21, 10, seam + 1).is_err());
+    assert!(c.interval(seam, seam + 2).is_ok());
+}
+
+#[test]
+fn partition_rejects_unsupported_splits_durations_and_levels() {
+    for count in [0, 3, 5, u32::MAX] {
+        assert!(MacroPartition3::new(0., 1., 1., count).is_err());
+    }
+    assert!(MacroPartition3::new(0., f64::from_bits(3), 1., 2).is_err());
+    assert!(MacroPartition3::new(2.0f64.powi(35), 1., 1., 2).is_err());
+    let c = MacroPartition3::new(0., 1., 1., 1).unwrap();
+    let roots = [bracket(1, 1), bracket(3, 3)];
+    assert!(c.knots(roots, 20, 21, 2).is_err());
+    assert!(c.knots(roots, 20, 10, 3).is_err());
+}
+
+#[test]
 fn refined_contact_levels_preserve_guards_and_nest_on_the_same_clock() {
     let c = DyadicClock3::new(0., 1., 1.).unwrap();
     let left = 100_001;

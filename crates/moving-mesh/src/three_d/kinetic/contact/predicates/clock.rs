@@ -1,4 +1,6 @@
 //! Physical timestep placement for a certified transient triangle (CL6).
+mod partition;
+pub use partition::MacroPartition3;
 #[cfg(test)]
 mod tests;
 use super::{KineticPredicate3, TransientTriangle3};
@@ -165,6 +167,8 @@ impl DyadicClock3 {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum MissedStage3 {
+    /// This coordinate is between two valid ticks of its own macrostep.
+    OutsideLocalGrid,
     /// The rounded absolute or elapsed clock placed this sample outside.
     TimeOutsideComponent,
     /// The all-halfspace test on the materialized cloud found no positive face.
@@ -302,6 +306,15 @@ impl<'a> Window<'a> {
     fn select<T>(
         &self,
         clock: DyadicClock3,
+        cloud: impl FnMut(StageTime3) -> Result<Option<T>>,
+    ) -> Result<FaceClockSelection3<T>> {
+        self.select_where(clock, |_| true, cloud)
+    }
+
+    fn select_where<T>(
+        &self,
+        clock: DyadicClock3,
+        allowed: impl Fn(u32) -> bool,
         mut cloud: impl FnMut(StageTime3) -> Result<Option<T>>,
     ) -> Result<FaceClockSelection3<T>> {
         let [a, b] = self.roots;
@@ -349,6 +362,10 @@ impl<'a> Window<'a> {
                 k
             };
             let t = clock.stage(tick)?;
+            if !allowed(tick) {
+                report.rejected.push((t, MissedStage3::OutsideLocalGrid));
+                continue;
+            }
             let elapsed = D::from_f64(t.elapsed_arg);
             let absolute = D::from_f64(t.time_arg).sub(&start)?;
             if !self.contains_elapsed(&elapsed, &duration)?
@@ -431,8 +448,30 @@ fn contact_ticks(
     witness: u32,
 ) -> Result<Vec<u32>> {
     let grid = clock.ticks();
-    if !(8..=clock.bits).contains(&level)
-        || !(1..=60).contains(&root_bits)
+    if !(8..=clock.bits).contains(&level) {
+        return Err(GeometryError3::InvalidTopology("invalid contact window"));
+    }
+    let (left, right) = contact_guards(grid, [birth, death], root_bits, witness)?;
+    // Anchor the fine grid at macro time zero. The event guards, witness
+    // and earlier knots then survive level doubling, including saturation.
+    let intervals = 32u32 << (level - 8);
+    let stride_limit = ((right - left) / intervals).clamp(1, grid >> level);
+    let stride = 1 << stride_limit.ilog2();
+    let mut knots = vec![left, witness, right];
+    knots.extend((left.next_multiple_of(stride)..right).step_by(stride as usize));
+    knots.retain(|&k| k != 0 && k != grid);
+    knots.sort_unstable();
+    knots.dedup();
+    Ok(knots)
+}
+
+fn contact_guards(
+    grid: u32,
+    [birth, death]: [DyadicRoot3; 2],
+    root_bits: u8,
+    witness: u32,
+) -> Result<(u32, u32)> {
+    if !(1..=60).contains(&root_bits)
         || birth.multiplicity != 1
         || death.multiplicity != 1
         || birth.lower > birth.upper
@@ -450,15 +489,5 @@ fn contact_ticks(
             "no interior contact witness",
         ));
     }
-    // Anchor the fine grid at macro time zero. The event guards, witness
-    // and earlier knots then survive level doubling, including saturation.
-    let intervals = 32u32 << (level - 8);
-    let stride_limit = ((right - left) / intervals).clamp(1, grid >> level);
-    let stride = 1 << stride_limit.ilog2();
-    let mut knots = vec![left, witness, right];
-    knots.extend((left.next_multiple_of(stride)..right).step_by(stride as usize));
-    knots.retain(|&k| k != 0 && k != grid);
-    knots.sort_unstable();
-    knots.dedup();
-    Ok(knots)
+    Ok((left, right))
 }

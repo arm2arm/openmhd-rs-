@@ -11,7 +11,7 @@ use kinetic_words::{Result, token, vector, word};
 use moving_mesh::three_d::{
     FaceKey3, Generator3, GeometryError3, HalfSpaceOracle3, Image3,
     kinetic::{
-        clock::{DyadicClock3, FaceSampling3, StageTime3},
+        clock::{FaceSampling3, MacroPartition3, StageTime3},
         contact::{KineticCellPath3, OwnerConstraint3, three_sides_exclude_face3},
     },
     prescribed_motion_rates3,
@@ -60,8 +60,14 @@ fn full_cloud_positive(
 
 fn main() -> Result<()> {
     let mut args = std::env::args().skip(1);
-    let level: u8 = token(&mut args)?.parse()?;
-    let sampling: FaceSampling3 = token(&mut args)?.parse()?;
+    let first = token(&mut args)?;
+    let (level, sampling, macro_count): (u8, Option<FaceSampling3>, u32) =
+        if first == "--macro-parts" {
+            let count = token(&mut args)?.parse()?;
+            (token(&mut args)?.parse()?, None, count)
+        } else {
+            (first.parse()?, Some(token(&mut args)?.parse()?), 1)
+        };
     let fields = Fields {
         gamma: word(&mut args)?,
         pressure: word(&mut args)?,
@@ -81,7 +87,7 @@ fn main() -> Result<()> {
     {
         return Err("incompatible S20 owner order or moving sites".into());
     }
-    let clock = DyadicClock3::new(0., f.dt, 1.)?;
+    let clock = MacroPartition3::new(0., f.dt, 1., macro_count)?;
     let key = |i: usize| OwnerConstraint3::Neighbour(f.sites[i].id, Image3::ZERO);
     let sides = [key(0), key(1), key(2)];
     let rows = |i: usize| {
@@ -113,7 +119,7 @@ fn main() -> Result<()> {
             return Err("opposite cloud event roots differ".into());
         }
     }
-    let select = cert.choose_clock_stage(clock, |t| {
+    let select = clock.choose_clock_stage(&cert, |t| {
         let sites = materialize(&f, t)?;
         Ok(full_cloud_positive(&f, &sites)?.then_some(()))
     })?;
@@ -122,14 +128,37 @@ fn main() -> Result<()> {
         .ok_or("no materialized positive-face clock tick")?
         .0
         .tick;
-    let compulsory = cert.compulsory_ticks(clock, level, witness, sampling)?;
-    let knots = clock.branch(level, &compulsory)?;
+    let knots = match sampling {
+        Some(mode) => {
+            let (_, _, single) = clock.spans().next().ok_or("missing physical macrostep")?;
+            let compulsory = cert.compulsory_ticks(single, level, witness, mode)?;
+            single.branch(level, &compulsory)?
+        }
+        None => clock.branch(&cert, level, witness)?,
+    };
     let mut out = io::BufWriter::new(io::stdout().lock());
+    if sampling.is_none() {
+        writeln!(
+            out,
+            "PARTITION {macro_count} {level} {}",
+            clock.fraction_bits()
+        )?;
+        for (j, (first, last, local)) in clock.spans().enumerate() {
+            writeln!(
+                out,
+                "MACRO {j} {first} {last} {} {:016x} {:016x} {:016x}",
+                local.fraction_bits(),
+                clock.stage(first)?.time_arg.to_bits(),
+                clock.stage(last)?.time_arg.to_bits(),
+                local.stage(local.ticks())?.elapsed_arg.to_bits()
+            )?;
+        }
+    }
     writeln!(
         out,
         "CLOCK {} {level} {witness} {} {} {} {} {} {}",
         clock.fraction_bits(),
-        sampling as u8,
+        sampling.map_or(3, |mode| mode as u8),
         cert.fraction_bits,
         cert.roots[0].lower,
         cert.roots[0].upper,
@@ -241,7 +270,7 @@ fn main() -> Result<()> {
         }
         previous = Some((tick, rate));
     }
-    if sampling != FaceSampling3::Uniform && hits == 0 {
+    if sampling != Some(FaceSampling3::Uniform) && hits == 0 {
         return Err("scheduled interior face was not evaluated".into());
     }
     write!(out, "EXCHANGE {hits}")?;
