@@ -30,3 +30,14 @@ For the inequality use $2x^2\le0.4x$ and $(x^2+y^2)^2/4\le x^4/2+y^4/2\le(0.004+
 The independent tests check the cubic derivative in both flow directions, quadratic consistency on unequal cells, boost covariance and rigid gauge motion. Two frozen-rate workflows compare the compact and blended tendencies at eight analytic phases on the identical fixed grids. The phases are samples of one resolution's diagnostic. The executable emits the actual spatial rate before any timestep, with centroid and volume words. The six Fourier projections measure instantaneous decay and frequency error.
 
 The driver selects `"transport": "blended-upwind-point-v1"`. After the build and numerical controls pass, run the 8³ and 16³ seed-2026112701 fixed crossings and the original default replay at 8³. Each crossing uses two CPU threads, 8 GiB and time 1. The 32³ release requires decreases in all three existing divergence measures. The first fixed ladder and the full F01 matrix retain the registered field and harmonic-mean criteria. [F01 gates](EVOLUTION.md#geometries-and-measurements)
+
+## Measured frozen rates
+
+The two REANA probes verified the archived initial geometry, velocities and potential before sampling the compact and blended rates. The reported decay is the mean over eight phases and six modes, in inverse simulation time. The frequency error is the largest absolute difference from the analytic angular frequency, in radians per simulation time.
+
+| Jittered grid | Compact decay | Blended decay | Compact frequency error | Blended frequency error |
+| --- | ---: | ---: | ---: | ---: |
+| 8³ | 0.360821 | 0.045520 | 0.214079 | 0.211746 |
+| 16³ | 0.051074 | 0.006418 | 0.016899 | 0.016836 |
+
+The blend reduced the mean decay by 87.4% at both resolutions. Each probe held the grid fixed and sampled the spatial derivative without taking a timestep. The crossings determine the final field errors and divergence trends. [Verified rates](../../../tests/reference/m2c_one_box_transport/blended-upwind-point-v1/frozen-rates.json) · [Raw rates and workflow receipts](../../../tests/reference/m2c_one_box_transport/blended-upwind-point-v1/frozen-rates.tar.gz)
