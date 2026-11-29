@@ -95,9 +95,14 @@ On the two runs ending just past the face disappearance, the relative-error boun
 
 ### Complete nonlinear trajectory
 
-The level-8 branch reached the registered endpoint $t=0.1$ with all 69 cells in the periodic box. It took 319 accepted intervals and recorded 77,585 shared-face exchanges across 638 predictor and corrector stages. The D–E face had positive area at 61 distinct times. An independent replay found a maximum relative cell-volume residual of $3.57\times10^{-15}$ and a maximum scaled discrepancy of $1.41\times10^{-16}$ when reconstructing the cell updates. [Original run, independent reviews and measurements](../../../tests/reference/m2_event_stage_moments/60a562b249/full-contact/level-8.json)
+Two timestep refinements of the same 69-cell periodic run reached $t=0.1$. At each level an independent replay reconstructed every cell update and measured the positive-area lifetime of the transient D–E face. The residuals below are the largest over the entire trajectory.
 
-A separate calculation integrated the measured D–E area in all 130 time bins. Its relative error against the independent geometric reference was below $5.25\times10^{-6}$ inside the contact and $1.07\times10^{-5}$ over the whole trajectory. The two finer complete branches and their comparisons determine convergence. The evidence archive contains the two reviews and their inputs. Concatenating the ordered gzip parts listed in the index reproduces all 95,747,841 bytes of native output after decompression. [Evidence archive](../../../tests/reference/m2_event_stage_moments/60a562b249/full-contact/level-8-evidence.tar.gz)
+| Refinement | Accepted intervals | Predictor and corrector stages | Shared-face records | Distinct positive-area times | Relative cell-volume residual | Scaled cell-update residual |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Level 8](../../../tests/reference/m2_event_stage_moments/60a562b249/full-contact/level-8.json) | 319 | 638 | 77,585 | 61 | $3.57\times10^{-15}$ | $1.41\times10^{-16}$ |
+| [Level 9](../../../tests/reference/m2_event_stage_moments/60a562b249/full-contact/level-9.json) | 635 | 1,270 | 154,437 | 121 | $3.16\times10^{-15}$ | $1.43\times10^{-16}$ |
+
+A second calculation integrated the D–E face area across 130 time bins and compared it with the independent geometric reference. The relative error bound inside the contact fell from $5.25\times10^{-6}$ to $2.12\times10^{-7}$. Over the whole trajectory it fell from $1.07\times10^{-5}$ to $1.98\times10^{-7}$. The registered convergence test also requires the finest trajectory and adjacent-level comparisons of the transported quantities. Each index lists the ordered gzip parts needed to reconstruct the native stream, 95,747,841 bytes at level 8 and 190,559,095 at level 9. [Level 8 evidence](../../../tests/reference/m2_event_stage_moments/60a562b249/full-contact/level-8-evidence.tar.gz) · [Level 9 evidence](../../../tests/reference/m2_event_stage_moments/60a562b249/full-contact/level-9-evidence.tar.gz)
 
 ### Auxiliary origin and mean field on moving cells
 
