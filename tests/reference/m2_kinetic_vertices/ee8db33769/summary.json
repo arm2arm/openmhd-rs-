@@ -1,0 +1,316 @@
+{
+  "controls": 17,
+  "counts": {
+    "bounded": {
+      "owners": 108,
+      "paths": 54,
+      "plane_rows": 7992,
+      "polynomials_checked": 25380,
+      "strict_vertex_guard_checks": 22680
+    },
+    "periodic": {
+      "owners": 108,
+      "paths": 54,
+      "plane_rows": 112968,
+      "polynomials_checked": 340308,
+      "strict_vertex_guard_checks": 337608
+    }
+  },
+  "groups": [
+    {
+      "axes": 6,
+      "brackets": [
+        81827718322173,
+        81827718322174,
+        105272510337709,
+        105272510337710
+      ],
+      "depth": 9,
+      "periodic": false,
+      "planes_by_owner": [
+        74,
+        74
+      ],
+      "shift": -1
+    },
+    {
+      "axes": 6,
+      "brackets": [
+        82102596229117,
+        82102596229118,
+        105547388244653,
+        105547388244654
+      ],
+      "depth": 9,
+      "periodic": false,
+      "planes_by_owner": [
+        74,
+        74
+      ],
+      "shift": 0
+    },
+    {
+      "axes": 6,
+      "brackets": [
+        82377474136061,
+        82377474136062,
+        105822266151597,
+        105822266151598
+      ],
+      "depth": 9,
+      "periodic": false,
+      "planes_by_owner": [
+        74,
+        74
+      ],
+      "shift": 1
+    },
+    {
+      "axes": 6,
+      "brackets": [
+        92513488780335,
+        92513488780336,
+        94586739879546,
+        94586739879547
+      ],
+      "depth": 16,
+      "periodic": false,
+      "planes_by_owner": [
+        74,
+        74
+      ],
+      "shift": -1
+    },
+    {
+      "axes": 6,
+      "brackets": [
+        92788366687279,
+        92788366687280,
+        94861617786491,
+        94861617786492
+      ],
+      "depth": 16,
+      "periodic": false,
+      "planes_by_owner": [
+        74,
+        74
+      ],
+      "shift": 0
+    },
+    {
+      "axes": 6,
+      "brackets": [
+        93063244594223,
+        93063244594224,
+        95136495693435,
+        95136495693436
+      ],
+      "depth": 16,
+      "periodic": false,
+      "planes_by_owner": [
+        74,
+        74
+      ],
+      "shift": 1
+    },
+    {
+      "axes": 6,
+      "brackets": [
+        93533916990818,
+        93533916990819,
+        93566311669063,
+        93566311669064
+      ],
+      "depth": 28,
+      "periodic": false,
+      "planes_by_owner": [
+        74,
+        74
+      ],
+      "shift": -1
+    },
+    {
+      "axes": 6,
+      "brackets": [
+        93808794897763,
+        93808794897764,
+        93841189576007,
+        93841189576008
+      ],
+      "depth": 28,
+      "periodic": false,
+      "planes_by_owner": [
+        74,
+        74
+      ],
+      "shift": 0
+    },
+    {
+      "axes": 6,
+      "brackets": [
+        94083672804706,
+        94083672804707,
+        94116067482951,
+        94116067482952
+      ],
+      "depth": 28,
+      "periodic": false,
+      "planes_by_owner": [
+        74,
+        74
+      ],
+      "shift": 1
+    },
+    {
+      "axes": 6,
+      "brackets": [
+        81827718322173,
+        81827718322174,
+        105272510337709,
+        105272510337710
+      ],
+      "depth": 9,
+      "periodic": true,
+      "planes_by_owner": [
+        1024,
+        1068
+      ],
+      "shift": -1
+    },
+    {
+      "axes": 6,
+      "brackets": [
+        82102596229117,
+        82102596229118,
+        105547388244653,
+        105547388244654
+      ],
+      "depth": 9,
+      "periodic": true,
+      "planes_by_owner": [
+        1024,
+        1068
+      ],
+      "shift": 0
+    },
+    {
+      "axes": 6,
+      "brackets": [
+        82377474136061,
+        82377474136062,
+        105822266151597,
+        105822266151598
+      ],
+      "depth": 9,
+      "periodic": true,
+      "planes_by_owner": [
+        1024,
+        1068
+      ],
+      "shift": 1
+    },
+    {
+      "axes": 6,
+      "brackets": [
+        92513488780335,
+        92513488780336,
+        94586739879546,
+        94586739879547
+      ],
+      "depth": 16,
+      "periodic": true,
+      "planes_by_owner": [
+        1024,
+        1068
+      ],
+      "shift": -1
+    },
+    {
+      "axes": 6,
+      "brackets": [
+        92788366687279,
+        92788366687280,
+        94861617786491,
+        94861617786492
+      ],
+      "depth": 16,
+      "periodic": true,
+      "planes_by_owner": [
+        1024,
+        1068
+      ],
+      "shift": 0
+    },
+    {
+      "axes": 6,
+      "brackets": [
+        93063244594223,
+        93063244594224,
+        95136495693434,
+        95136495693435
+      ],
+      "depth": 16,
+      "periodic": true,
+      "planes_by_owner": [
+        1024,
+        1068
+      ],
+      "shift": 1
+    },
+    {
+      "axes": 6,
+      "brackets": [
+        93533916990818,
+        93533916990819,
+        93566311669063,
+        93566311669064
+      ],
+      "depth": 28,
+      "periodic": true,
+      "planes_by_owner": [
+        1024,
+        1068
+      ],
+      "shift": -1
+    },
+    {
+      "axes": 6,
+      "brackets": [
+        93808794897763,
+        93808794897764,
+        93841189576007,
+        93841189576008
+      ],
+      "depth": 28,
+      "periodic": true,
+      "planes_by_owner": [
+        1024,
+        1068
+      ],
+      "shift": 0
+    },
+    {
+      "axes": 6,
+      "brackets": [
+        94083672804706,
+        94083672804707,
+        94116067482951,
+        94116067482952
+      ],
+      "depth": 28,
+      "periodic": true,
+      "planes_by_owner": [
+        1024,
+        1068
+      ],
+      "shift": 1
+    }
+  ],
+  "native_and_path_review_workflows": 234,
+  "original_paths": 108,
+  "passed": true,
+  "permutation_groups": 18,
+  "review": "18ad258b3c023fdf12cc8ab1fb7bd73fb5f566dd",
+  "schema": "m2c-triangular-support-family-v1",
+  "source": "ee8db337693267775a9c9da06087f8c60c47ce66"
+}

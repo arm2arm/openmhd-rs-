@@ -1,0 +1,108 @@
+{
+  "archive_validator_sha256": "13cd91bfd8f9f1eab75abd92baba1c6dd87c8f5f345f0b1794fa57d2a519285b",
+  "inputs": {
+    "native/evidence.tar.gz": {
+      "bytes": 24956202,
+      "parts": [
+        "native-evidence.tar.gz.part0000",
+        "native-evidence.tar.gz.part0001",
+        "native-evidence.tar.gz.part0002",
+        "native-evidence.tar.gz.part0003",
+        "native-evidence.tar.gz.part0004",
+        "native-evidence.tar.gz.part0005",
+        "native-evidence.tar.gz.part0006",
+        "native-evidence.tar.gz.part0007",
+        "native-evidence.tar.gz.part0008",
+        "native-evidence.tar.gz.part0009",
+        "native-evidence.tar.gz.part0010",
+        "native-evidence.tar.gz.part0011",
+        "native-evidence.tar.gz.part0012",
+        "native-evidence.tar.gz.part0013",
+        "native-evidence.tar.gz.part0014",
+        "native-evidence.tar.gz.part0015",
+        "native-evidence.tar.gz.part0016",
+        "native-evidence.tar.gz.part0017",
+        "native-evidence.tar.gz.part0018",
+        "native-evidence.tar.gz.part0019",
+        "native-evidence.tar.gz.part0020",
+        "native-evidence.tar.gz.part0021",
+        "native-evidence.tar.gz.part0022",
+        "native-evidence.tar.gz.part0023",
+        "native-evidence.tar.gz.part0024",
+        "native-evidence.tar.gz.part0025",
+        "native-evidence.tar.gz.part0026",
+        "native-evidence.tar.gz.part0027",
+        "native-evidence.tar.gz.part0028",
+        "native-evidence.tar.gz.part0029",
+        "native-evidence.tar.gz.part0030",
+        "native-evidence.tar.gz.part0031",
+        "native-evidence.tar.gz.part0032",
+        "native-evidence.tar.gz.part0033",
+        "native-evidence.tar.gz.part0034",
+        "native-evidence.tar.gz.part0035",
+        "native-evidence.tar.gz.part0036",
+        "native-evidence.tar.gz.part0037",
+        "native-evidence.tar.gz.part0038"
+      ],
+      "sha256": "370d69f2894e4dd435f0d5a5346a5df65a2719949d333b974d2d685ecb3c3c6b"
+    },
+    "native/index.json": {
+      "bytes": 126605,
+      "parts": [
+        "native-index.json.part0000"
+      ],
+      "sha256": "8d72d901b4678f2babe8cff31a96009a96af0b7445d2ca8ad0c874d4d3d317ee"
+    },
+    "native/reference.json": {
+      "bytes": 91363,
+      "parts": [
+        "native-reference.json.part0000"
+      ],
+      "sha256": "209dd11cc21555e0504f8d7acd705c77e94bf4fe568a9b3f181c10be093ac739"
+    },
+    "native/reference.tar.gz": {
+      "bytes": 60647,
+      "parts": [
+        "native-reference.tar.gz.part0000"
+      ],
+      "sha256": "672a455227892aefabee7458abd84ba7663baa9ff195091534127ec581c547c0"
+    },
+    "original/evidence.tar.gz": {
+      "bytes": 1154216,
+      "parts": [
+        "original-evidence.tar.gz.part0000",
+        "original-evidence.tar.gz.part0001"
+      ],
+      "sha256": "8b153e4b4f282ddb63362d667b6f6e90da4a6c49534c1341d760a527c153bc2e"
+    },
+    "original/index.json": {
+      "bytes": 108270,
+      "parts": [
+        "original-index.json.part0000"
+      ],
+      "sha256": "867c5d460d460e85aff98e5aaa0eb5223f2874a64e61ec4b58f21d7a03246ada"
+    }
+  },
+  "receipt": {
+    "inputs": "af78b7935247657614809ff5262fa94e2ce3475256417e5f0c866428dd8ef9d4",
+    "outputs": {
+      "summary.json": {
+        "bytes": 5643,
+        "sha256": "0809eca118058f76a1f1e86377b2ac148cb5b03e9e842c32819e724aae23f7bc"
+      }
+    },
+    "spec": "b4501878c778a029f72fa98c7ac62f2c4e5393ebae7ccfc72da0e53171efb3fa",
+    "uuid": "d4dbe2c6-1070-45af-aef6-7c3494420c1f",
+    "workflow": "openmhd-m2c-vertex-review-ee8db33-128ed81-b4501878.1"
+  },
+  "review_sha256": "008c38b4d8efac30af8fb605e80082bea8b542da1dfa60b9d3733716ea211ae8",
+  "review_source": "128ed8120ab36f4ee77fdec1998dc1d77a2a52bb",
+  "source": "ee8db337693267775a9c9da06087f8c60c47ce66",
+  "terminal": {
+    "id": "d4dbe2c6-1070-45af-aef6-7c3494420c1f",
+    "name": "openmhd-m2c-vertex-review-ee8db33-128ed81-b4501878",
+    "status": "finished",
+    "version": 1,
+    "workflow": "openmhd-m2c-vertex-review-ee8db33-128ed81-b4501878.1"
+  }
+}
