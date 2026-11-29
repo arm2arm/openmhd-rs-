@@ -1,7 +1,7 @@
 import unittest
 
 import numpy as np
-from divergence_attribution import evaluate
+from divergence_attribution import endpoint_geometry, evaluate
 from m2b_periodic_geometry import cartesian, generators
 
 
@@ -42,3 +42,13 @@ class DivergenceAttributionTests(unittest.TestCase):
         self.assertGreater(float(np.max(np.abs(result[0,:,1]-expected))),.1)
         np.testing.assert_allclose(result[0,:,2],expected,rtol=0,atol=3e-12)
         self.assertAlmostEqual(float(np.dot(mesh["vol"],result[0,:,2])),0.,places=13)
+
+    def test_steady_replay_rejects_wrong_geometry_hash_in_both_charts(self):
+        sites = generators(8,False)
+        journal = [dict(time=0.,response=["ready","1"],input_sha256="0"*64),
+                   dict(command="steady",response=["at","1"]),dict(command="finish")]
+        for motion in ("fixed","comoving"):
+            with self.subTest(motion=motion):
+                selection = dict(n=8,mesh="regular",mean="zero",motion=motion)
+                with self.assertRaisesRegex(ValueError,"original accepted native geometry hash"):
+                    endpoint_geometry(sites,selection,journal)

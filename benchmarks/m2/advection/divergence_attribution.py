@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 from m2b_o02 import norms
-from m2c_one_box import MEANS, encode_fields, epoch, positions, shear_velocity
+from m2c_one_box import FLOW, MEANS, analytical, encode_fields, epoch, positions, shear_velocity
 from reduce_evolution import observe
 
 
@@ -80,24 +80,47 @@ def evaluate(mesh, fields):
     return diagnostics, limited_count
 
 
+def endpoint_geometry(sites, selection, journal):
+    """Recover the exact geometry input used for the final native diagnostics."""
+    n, family, motion = (selection[k] for k in ("n","mesh","motion"))
+    mean = MEANS[selection["mean"]]
+    need(np.array_equal(sites,positions(n,family)),"original registered site words")
+    if motion=="deforming":
+        mesh,cov,cvel,_ = epoch(sites,shear_velocity(sites),motion,n,family,1.)
+        frame = b"M2CFEND1"+encode_fields(mesh,cvel,mean,cov)[8:]
+        witness = journal[-2]
+        need(witness["target"]==1. and witness["response"][0]=="at","accepted final timestep")
+        shift = np.zeros(3)
+        operation = "end"
+    else:
+        need(motion in ("fixed","comoving") and len(journal)==3 and
+             journal[1]["command"]=="steady" and float(journal[1]["response"][1])==1.,"whole steady crossing")
+        shift = FLOW if motion=="comoving" else np.zeros(3)
+        velocity = np.broadcast_to(shift,sites.shape).copy()
+        mesh,cov,cvel,_ = epoch(sites,velocity,motion,n,family,0.)
+        initial = analytical(mesh["cell"])[0]
+        frame = (b"M2CFADV1"+encode_fields(mesh,initial,mean,cov)[8:]
+                 + FLOW.astype("<f8").tobytes()*2 + cvel.astype("<f8").tobytes())
+        witness = journal[0]
+        need(witness["time"]==0. and witness["response"][0]=="ready","original steady geometry input")
+        operation = "initial"
+    geometry_sha = hashlib.sha256(frame).hexdigest()
+    need(witness["input_sha256"]==geometry_sha,"original accepted native geometry hash")
+    return mesh,shift,dict(command=operation,sha256=geometry_sha)
+
+
 def diagnose(directory):
     report = json.loads((directory/"result.json").read_bytes())
     selection = report["selection"]
     n, family, motion, mean = (selection[k] for k in ("n","mesh","motion","mean"))
     _, original = observe(directory,n)
-    need(original["complete"] and motion=="deforming" and mean=="zero" and n in (8,16,32) and
-         selection["protocol"]=="bc35d81047441c6a30054ea16df1834afe43524f","original deformation protocol")
+    need(original["complete"] and mean=="zero" and n in (8,16,32) and
+         selection["protocol"]=="bc35d81047441c6a30054ea16df1834afe43524f","original periodic F01 endpoint")
+    journal = [json.loads(v) for v in (directory/"trajectory.jsonl").read_bytes().splitlines()]
     with np.load(directory/"observations.npz",allow_pickle=False) as raw:
-        sites = raw["initial_sites"]
-        need(np.array_equal(sites,positions(n,family)),"original registered site words")
-        mesh,cov,cvel,_ = epoch(sites,shear_velocity(sites),motion,n,family,report["time"])
-        frame = b"M2CFEND1"+encode_fields(mesh,cvel,MEANS[mean],cov)[8:]
-        epoch_hash = hashlib.sha256(frame).hexdigest()
-        journal = (directory/"trajectory.jsonl").read_bytes().splitlines()
-        last = json.loads(journal[-2])
-        need(last["target"]==1 and last["response"][0]=="at" and last["input_sha256"]==epoch_hash and
-             np.array_equal(raw["centroid"],mesh["cell"]) and np.array_equal(raw["volumes"],mesh["vol"]),
-             "regenerated terminal geometry differs from the original accepted native epoch")
+        mesh,shift,origin = endpoint_geometry(raw["initial_sites"],selection,journal)
+        need(np.array_equal(raw["centroid"],mesh["cell"]+shift) and np.array_equal(raw["volumes"],mesh["vol"]),
+             "world centroids or volumes differ from the original native endpoint")
         measured = raw["dimensional_divergence"]
         fields = [raw["magnetic"],raw["volume_reference_b"]]
         outputs, limited = evaluate(mesh,fields)
@@ -109,9 +132,9 @@ def diagnose(directory):
     need(np.all(mismatch<=tolerance),"independent computation disagrees with the native diagnostic")
     def summary(array):
         return {name:norms(array[:,i],mesh["vol"]) for i,name in enumerate(NAMES)}
-    return dict(schema="openmhd-f01-divergence-attribution-v1",native_workflow=original["uuid"],
+    return dict(schema="openmhd-f01-divergence-attribution-v2",native_workflow=original["uuid"],
                 source=selection["source"],protocol=selection["protocol"],n=n,mesh=family,motion=motion,
-                mean=mean,time=report["time"],final_epoch_sha256=epoch_hash,observations=report["artifacts"]["observations.npz"],
+                mean=mean,time=report["time"],geometry_input=origin,observations=report["artifacts"]["observations.npz"],
                 cells=n**3,faces=len(mesh["left"]),replay_max_abs=dict(zip(NAMES,mismatch.tolist())),
                 replay_tolerance=tolerance,native=summary(measured),analytic_cell_average=summary(outputs[1]),
                 diagnostic_difference=summary(outputs[0]-outputs[1]),limited_components=limited.tolist(),
