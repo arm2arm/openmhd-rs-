@@ -87,3 +87,17 @@ For the shortest periodic, unshifted case `p-28-1-012`, compare one, two and fou
 Materialize each generator from its original position and velocity at the elapsed time on the full path. A shared macro boundary contributes once to the stage record and supplies the endpoint rate for the two adjacent intervals. Record each macro's start, end, duration and local resolution, every actual stage, and the two positive Heun weights of each interval. The fixture has a constant prescribed trajectory across macro boundaries.
 
 Require the original area and centroid-mass limits at all three resolutions, positive exposure on every run and the existing fixed-scale flux limits. For each refinement the upper bound of the finer maximum physical surface error must be strictly below the lower bound of the coarser one. Compare the one-macro positive stage times, rates and whole-duration integrals with the recorded finest single-macro branch before interpreting the trend. The fixed-macro level 8/9/10 plateau above retains its own verdict. The coupled moving-MHD calculation has a separate state-evolution gate. [CL6 clock and flux criteria](../../../docs/galaxy/CERTIFIED_LINEAR_PATH_EVENT_SPEC.md#5-candidate-clock-and-compulsory-physical-interior-stages)
+
+### Measured physical macrostep refinement
+
+All three runs passed the fixed-scale flux, area and centroid-mass checks on the prescribed 69-cell path. Halving the physical macrostep twice increased the number of stages that sampled the transient face from 121 to 242 to 483. The largest scaled physical surface error decreased by about a factor of four at each refinement. The independently determined error intervals were disjoint at both refinements. Each comparison used the same 130 physical-time bins. [Three-run decision, original workflow identities and exact bounds](../../../tests/reference/m2_event_bin_comparison/d55c15ed72/macro-refinement.json)
+
+| Physical macrosteps | Accepted intervals | Positive-area stages | Whole-path area relative error bound | Whole-path centroid-mass relative error bound | Largest scaled physical surface error interval |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1,147 | 121 | $1.975\times10^{-7}$ | $6.754\times10^{-7}$ | $[2.0644,2.0670]\times10^{-29}$ |
+| 2 | 2,292 | 242 | $2.924\times10^{-8}$ | $5.074\times10^{-7}$ | $[5.1401,5.1650]\times10^{-30}$ |
+| 4 | 4,581 | 483 | $2.580\times10^{-9}$ | $4.807\times10^{-7}$ | $[1.2772,1.3022]\times10^{-30}$ |
+
+Bounds in the table are rounded outward. The one-macro run reproduced the original finest run's stage, step, face and integrated-exchange records byte for byte. All 28 native controls and 23 comparator controls passed on REANA. One comparator workflow had a database connection failure after its test passed. Its original failed status and the successful rerun with identical inputs are recorded in the index. The archive contains the three native outputs, independent replays, bin reports and the refinement decision. It identifies the build source, vendor archive and three compiler logs by hash. [Original run evidence](../../../tests/reference/m2_event_bin_comparison/d55c15ed72/macro-refinement.tar.gz)
+
+This measures integration of the prescribed surface flux through a face birth and death. Evolving gas and magnetic states have a separate coupled test. [Coupled trajectory and review](COUPLED.md#coupled-evolution-across-the-transient-face)
