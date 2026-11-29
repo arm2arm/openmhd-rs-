@@ -209,7 +209,12 @@ impl Product {
 }
 
 impl HalfSpaceOracle3 {
-    pub const MAX_PRODUCT_GENERATORS: usize = 32 * 32 * 32;
+    /// Capacity for a complete periodic product, also used when restoring a mesh.
+    pub const MAX_PRODUCT_GENERATORS: usize = if cfg!(feature = "large-geometry-budget") {
+        64 * 64 * 64
+    } else {
+        32 * 32 * 32
+    };
 
     /// Return supported periodic geometry when the sites fill a Cartesian product.
     /// For other clouds the caller can use the independent all-pairs oracle.
