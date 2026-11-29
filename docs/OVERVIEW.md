@@ -87,7 +87,7 @@ With the fluid initially at rest, the double-harmonic field reached 0.522% error
 
 ![Native magnetic field, analytic cell averages and vector errors on three cuts through a deforming periodic 3D Voronoi mesh](images/m2c_moving/f01-deforming-n8.png)
 
-The same three sections show the evolved vertical field, its cell-average reference and the magnitude of the full vector error. On the 8³ jittered mesh the field is visibly damped after 121 steps. The full-volume relative error is 0.796. The convergence study also measures all three divergence operators on finer meshes. [F01 measurements and original REANA outputs](../benchmarks/m2/advection/EVOLUTION.md#measured-full-crossing-fields)
+The same three sections show the evolved vertical field, its cell-average reference and the magnitude of the full vector error. On the 8³ jittered mesh the field is visibly damped after 121 steps. The full-volume relative error is 0.796. After refining to 16³ it fell to 0.230. The convergence study also measures all three divergence operators on finer meshes. [16³ field comparison](images/m2c_moving/f01-deforming-n16.png) · [F01 measurements and original REANA outputs](../benchmarks/m2/advection/EVOLUTION.md#measured-full-crossing-fields)
 
 ### Time accuracy on a deforming mesh
 
