@@ -10,6 +10,8 @@ M2c is in progress. It couples gas and magnetic evolution to moving 3D faces.
 The smooth translating and laboratory-stationary helices passed their 8³–32³ spatial ladders. Their finest relative L1 magnetic-field errors were 0.216% and 0.522%, respectively. One-box field transport, coupled evolution across face connectivity changes, and the 3D blast and vortex benchmarks remain open.
 Collisionless gravity has its own validation sequence.
 
+**Owner goal, 2026-11-29.** Follow galaxy formation within cosmological large-scale structure (LSS), from high-redshift initial conditions in an expanding universe. Work starts with a periodic dark-matter-only box. [Cosmology milestones](#cosmological-large-scale-structure-and-galaxy-formation)
+
 ## M0 — Paper-to-code numerical specification (1–2 weeks)
 
 - [x] Read [arXiv:2609.35989v1](https://arxiv.org/abs/2609.35989v1) in full, including appendices and all test setups; [M0 extraction and outstanding review](PAPER_IMPLEMENTATION_SPEC.md).
@@ -159,3 +161,23 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 **Gate:** scientific claims supported by public numerical evidence.
 
 **Priority:** Do not optimize MPI or claim exact magnetic divergence before validating the paper-specific magnetic potential scheme.
+
+## Cosmological large-scale structure and galaxy formation
+
+The existing collisionless merger starts from two assembled galaxies in isolated, non-expanding coordinates. The cosmological target starts from small density fluctuations and follows the growth of haloes and galaxies. All three stages below are planned. [Isolated merger setup](galaxy/NBODY_MERGER_100.md#initial-conditions-and-evolution)
+
+### C1 — Periodic dark-matter cosmology
+
+- [ ] Evolve a small dark-matter-only box in an expanding ΛCDM universe. Specify the expansion history, scale-factor integration and comoving units. Read the same high-redshift particle initial conditions as a pinned GADGET-4 run, with explicit mass, position and velocity conventions.
+- [ ] Compute periodic gravitational forces from the density contrast. Check the uniform-density force, the force and linear growth of a single density mode, and convergence with timestep and force resolution.
+- [ ] Compare the matter power spectrum and halo mass function at matched redshifts using the same estimators and halo definition. Register tolerances and statistically resolved scales and mass bins before running. Archive the inputs, reference version, REANA outputs and measured differences. C1 passes when the analytic checks and matched-box comparisons meet those thresholds. [GitHub milestone](https://github.com/arm2arm/openmhd-rs-/milestone/1) · [Tracking issue #66](https://github.com/arm2arm/openmhd-rs-/issues/66)
+
+### C2 — Gas and magnetic fields in an expanding box
+
+- [ ] Build on C1 and the validated moving 3D MHD operators. Review the scale-factor conventions for gas, magnetic field and vector potential in Appendix A, and couple gas and dark matter to the same periodic gravity solver. [Equation map](PAPER_IMPLEMENTATION_SPEC.md)
+- [ ] Verify homogeneous adiabatic expansion and magnetic flux freezing, then compare a non-radiative gas and dark-matter box with AREPO from matched initial conditions. Measure convergence, baryon mass conservation and independent magnetic-divergence diagnostics. [AREPO cosmological examples](https://arepo-code.org/wp-content/userguide/simtypes.html#cosmological-simulations)
+
+### C3 — Galaxy formation in large-scale structure
+
+- [ ] Combine the validated C2 solver with the cooling, multiphase interstellar medium, star formation and feedback model after its one-zone and isolated-galaxy tests pass. [Galaxy physics stages G3 and G4](GALAXY_MERGER_PLAN.md#dependency-order-and-acceptance)
+- [ ] Demonstrate galaxy formation in a periodic volume with haloes resolved well enough to host the modelled galaxies. Measure cosmic star-formation-rate density, stellar mass versus halo mass, and baryon accounting across resolution. A subsequent zoom-in should reproduce its target halo in the parent dark-matter volume and quantify contamination by coarse particles.
