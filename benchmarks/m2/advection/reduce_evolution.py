@@ -10,11 +10,13 @@ import numpy as np
 COMPACT_DONOR = "compact-curvature-corrected-donor-v1"
 QUADRATIC_FACE = "quadratic-face-v1"
 COMPACT_UPWIND_POINT = "compact-upwind-point-v1"
+BLENDED_UPWIND_POINT = "blended-upwind-point-v1"
 SCHEMAS = {
     None: ("openmhd-f01-evolution-v1", "openmhd-f01-ladder-v1"),
     COMPACT_DONOR: ("openmhd-f01-compact-donor-pilot-v1", "openmhd-f01-compact-donor-ladder-v1"),
     QUADRATIC_FACE: ("openmhd-f01-quadratic-face-v1", "openmhd-f01-quadratic-face-ladder-v1"),
     COMPACT_UPWIND_POINT: ("openmhd-f01-compact-upwind-point-v1", "openmhd-f01-compact-upwind-point-ladder-v1"),
+    BLENDED_UPWIND_POINT: ("openmhd-f01-blended-upwind-point-v1", "openmhd-f01-blended-upwind-point-ladder-v1"),
 }
 
 
@@ -152,7 +154,8 @@ if __name__=="__main__":
     parser.add_argument("directory",type=Path)
     profile=parser.add_mutually_exclusive_group()
     profile.add_argument("--compact-donor",action="store_true",help="evaluate the compact-donor pilot")
-    profile.add_argument("--transport",choices=(QUADRATIC_FACE,COMPACT_UPWIND_POINT),help="evaluate a named point transport pilot")
+    profile.add_argument("--transport",choices=tuple(key for key in SCHEMAS if key != COMPACT_DONOR and key is not None),
+                         help="evaluate a named point transport pilot")
     options=parser.parse_args()
     result=reduce(options.directory,compact_donor=options.compact_donor,transport=options.transport)
     print(json.dumps(result,indent=2,sort_keys=True,allow_nan=False))

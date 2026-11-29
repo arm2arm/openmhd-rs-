@@ -1,0 +1,32 @@
+# Blended upwind point transport
+
+The compact upwind profile reduced field error and passed two divergence trends at the first refinement. Its mean-face RMS increased from 1.921 to 2.089. The same discrete curl applied to the exact translated potential gave a decrease from 2.742 to 2.199. Replaying the fitted Fourier potential reproduced the increase to within 0.001 RMS. The coarse run retained only 61–79% of the analytic mode amplitudes. [Physical pair and mean-face replay](COMPACT_UPWIND_POINT.md)
+
+## Face sample
+
+For each receiver and component retain the compact upwind point formulas for the two extrapolated face samples $p_u,p_d$ and the receiver curvature subtraction. Here the subscripts identify the S6 upwind donor and its downstream peer. Both samples use their own lifted displacement and the limiter scales $\theta_u,\theta_d$ on the full increments. Replace the single donor sample with
+
+$$
+p_f = p_u + \beta(p_d-p_u), \qquad
+\beta = \tfrac{7}{16}\min(\theta_u,\theta_d).
+$$
+
+Unrestricted data use a centered sample with one eighth of the original upwind dissipation. Activating the existing extrema limiter reduces the downstream weight. If either scale is zero the face uses the upwind sample. With exact quadratics and inactive limiting the two extrapolations have identical values at the shared face, after the same chord curvature correction. The receiver correction then leaves the exact affine face stencil.
+
+## Uniform-grid stability
+
+On a uniform mesh with no active limiter, write $R(\xi)=(1-\cos\xi)^2/3$ and $I(\xi)=(4-\cos\xi)\sin\xi/3$. The two reflected point derivatives have the same imaginary symbol and opposite real symbols. The negative time rate for positive flow has imaginary part $-v I/h$ and real part $-v R/(8h)$. [Underlying point stencil](COMPACT_UPWIND_POINT.md#point-derivative-at-a-shared-face)
+
+For multiple axes let $C_j=|v_j|\Delta t/h_j$ and $C=\sum_j C_j$. The existing face-weight limit gives $C\le 0.15$ on the orthogonal uniform lattice. For the mixed Heun argument $z=-x+iy$, $x=\sum_j C_j R_j/8$ and $|y|\le\sum_j C_j|I_j|$. The scalar bound $I_j^4\le13R_j$ and weighted convexity give $y^4\le104 C^3 x$. Also $0\le x\le0.2$. Expanding the squared amplification gives
+
+$$
+|1+z+z^2/2|^2=1-2x+2x^2-x^3-xy^2+(x^2+y^2)^2/4\le1.
+$$
+
+For the inequality use $2x^2\le0.4x$ and $(x^2+y^2)^2/4\le x^4/2+y^4/2\le(0.004+0.176)x$. The one-eighth factor satisfies this bound with the registered Heun step limit. The argument covers the unrestricted uniform operator. Irregular geometry and active limiter states are checked separately.
+
+## Registered measurements
+
+The independent tests check the cubic derivative in both flow directions, quadratic consistency on unequal cells, boost covariance and rigid gauge motion. Two frozen-rate workflows compare the compact and blended tendencies at eight analytic phases on the identical fixed grids. The phases are samples of one resolution's diagnostic. The executable emits the actual spatial rate before any timestep, with centroid and volume words. The six Fourier projections measure instantaneous decay and frequency error.
+
+The driver selects `"transport": "blended-upwind-point-v1"`. After the build and numerical controls pass, run the 8³ and 16³ seed-2026112701 fixed crossings and the original default replay at 8³. Each crossing uses two CPU threads, 8 GiB and time 1. The 32³ release requires decreases in all three existing divergence measures. The first fixed ladder and the full F01 matrix retain the registered field and harmonic-mean criteria. [F01 gates](EVOLUTION.md#geometries-and-measurements)

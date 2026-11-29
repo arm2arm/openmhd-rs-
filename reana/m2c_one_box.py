@@ -22,6 +22,7 @@ MOTIONS = ("fixed", "comoving", "deforming")
 COMPACT_DONOR = "compact-curvature-corrected-donor-v1"
 QUADRATIC_FACE = "quadratic-face-v1"
 COMPACT_UPWIND_POINT = "compact-upwind-point-v1"
+BLENDED_UPWIND_POINT = "blended-upwind-point-v1"
 SINGLE_TESSELLATION = "single-tessellation-v1"
 
 
@@ -36,6 +37,9 @@ def transport_profile(selection):
     if selection["transport"] == COMPACT_UPWIND_POINT:
         profile = "openmhd-f01-compact-upwind-point-v1"
         return [COMPACT_UPWIND_POINT], profile, profile
+    if selection["transport"] == BLENDED_UPWIND_POINT:
+        profile = "openmhd-f01-blended-upwind-point-v1"
+        return [BLENDED_UPWIND_POINT], profile, profile
     raise ValueError("unknown one-box transport profile")
 
 

@@ -129,6 +129,7 @@ impl Evolution {
             KinematicDonor3::CompactCurvatureCorrected => "openmhd-f01-compact-donor-v1",
             KinematicDonor3::QuadraticFace => "openmhd-f01-quadratic-face-v1",
             KinematicDonor3::CompactUpwindPoint => "openmhd-f01-compact-upwind-point-v1",
+            KinematicDonor3::BlendedUpwindPoint => "openmhd-f01-blended-upwind-point-v1",
         });
         out.usize(self.b.len());
         out.usize(self.steps);
@@ -189,6 +190,22 @@ fn run(initial: &Path, output: &Path, donor: KinematicDonor3) -> Result<()> {
         let line = line?;
         let words: Vec<_> = line.split_whitespace().collect();
         match words.as_slice() {
+            ["rate"] if evolution.steps == 0 => {
+                let rate = epoch.potential_rate(&evolution.a)?;
+                let mut out = Encoder::new();
+                out.string("openmhd-f01-point-rate-v1");
+                out.usize(n);
+                for (cell, value) in epoch.mesh().cells().iter().zip(rate) {
+                    out.floats(&cell.centroid);
+                    out.float(cell.volume);
+                    out.floats(&value);
+                }
+                let mut file = fs::File::create_new(output)?;
+                file.write_all(&out.finish())?;
+                file.sync_all()?;
+                println!("rated {n}");
+                return Ok(());
+            }
             ["steady"] if rigid && evolution.time == 0. => {
                 let count = (1. / (0.95 * epoch.timestep_limit())).ceil().max(1.);
                 if count > 1_000_000. {
@@ -251,6 +268,9 @@ fn main() -> Result<()> {
         }
         [i, o, t, profile] if profile == "compact-upwind-point-v1" => {
             (i, o, t, KinematicDonor3::CompactUpwindPoint)
+        }
+        [i, o, t, profile] if profile == "blended-upwind-point-v1" => {
+            (i, o, t, KinematicDonor3::BlendedUpwindPoint)
         }
         _ => return Err("expected initial.bin output.bin threads and optional donor".into()),
     };

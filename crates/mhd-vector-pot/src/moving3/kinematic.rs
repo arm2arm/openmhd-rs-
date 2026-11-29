@@ -29,6 +29,7 @@ pub enum KinematicDonor3 {
     CompactCurvatureCorrected,
     QuadraticFace,
     CompactUpwindPoint,
+    BlendedUpwindPoint,
 }
 
 /// Both stages keep centroid point samples in the persistent order of the mesh.
@@ -149,7 +150,9 @@ impl KinematicStage3 {
         Ok(b)
     }
 
-    fn rate(&self, potential: &[Vec3]) -> Result<Vec<Vec3>> {
+    /// Evaluate the stored-gauge potential tendency on this geometry.
+    /// The harmonic gauge offset is accounted for separately by the timestep.
+    pub fn potential_rate(&self, potential: &[Vec3]) -> Result<Vec<Vec3>> {
         let n = self.mesh().cells().len();
         if potential.len() != n || potential.iter().any(|&v| !finite(v)) {
             return Err("invalid centroid potential".into());
@@ -170,6 +173,9 @@ impl KinematicStage3 {
             }
             KinematicDonor3::CompactUpwindPoint => {
                 self.quadratic_transport(potential, FacePotential::CompactUpwind)?
+            }
+            KinematicDonor3::BlendedUpwindPoint => {
+                self.quadratic_transport(potential, FacePotential::BlendedUpwind)?
             }
         };
         transport
@@ -216,7 +222,9 @@ impl KinematicStage3 {
             let fit = &self.curl.fits[i];
             match sampling {
                 FacePotential::Quadratic => PotentialJet::fit(fit, potential),
-                FacePotential::CompactUpwind => self.faces[i].compact_donor_jet(fit, potential),
+                FacePotential::CompactUpwind | FacePotential::BlendedUpwind => {
+                    self.faces[i].compact_donor_jet(fit, potential)
+                }
             }
         })
         .into_iter()
@@ -257,13 +265,13 @@ impl KinematicStage3 {
         {
             return Err("incompatible kinematic endpoint or owner catalog".into());
         }
-        let old = self.rate(potential)?;
+        let old = self.potential_rate(potential)?;
         let predictor: Vec<_> = potential
             .iter()
             .zip(&old)
             .map(|(&a, &r)| axpy(a, dt, r))
             .collect();
-        let predicted = end.rate(&predictor)?;
+        let predicted = end.potential_rate(&predictor)?;
         let result: Vec<_> = potential
             .iter()
             .zip(old.iter().zip(&predicted))

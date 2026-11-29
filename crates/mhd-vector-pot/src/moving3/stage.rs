@@ -16,6 +16,7 @@ struct FaceDonor {
     owner: usize,
     peer: usize,
     offset: Vec3,
+    peer_offset: Vec3,
     chord: Vec3,
 }
 
@@ -123,9 +124,27 @@ impl CellFits {
         self.fit_face_transport(mesh, i, relative, |donor, receiver_offset| {
             std::array::from_fn(|k| {
                 let jump = a[donor.peer][k] - a[donor.owner][k];
-                (a[donor.owner][k] - a[i][k])
-                    + sampling.increment(&jets[donor.owner], k, donor.offset, donor.chord, jump)
-                    - sampling.receiver_curvature(&jets[i], k, receiver_offset, donor.chord)
+                let up = &jets[donor.owner];
+                let upwind = (a[donor.owner][k] - a[i][k])
+                    + sampling.increment(up, k, donor.offset, donor.chord, jump);
+                let face = if matches!(sampling, FacePotential::BlendedUpwind) {
+                    let down = &jets[donor.peer];
+                    let downstream = (a[donor.peer][k] - a[i][k])
+                        + sampling.increment(
+                            down,
+                            k,
+                            donor.peer_offset,
+                            donor.chord.map(|v| -v),
+                            -jump,
+                        );
+                    // Smooth stencils use one eighth of the upwind dissipation.
+                    // Limiting either side shifts the sample back toward upwind.
+                    let weight = (7. / 16.) * up.jump_scale[k].min(down.jump_scale[k]);
+                    upwind + weight * (downstream - upwind)
+                } else {
+                    upwind
+                };
+                face - sampling.receiver_curvature(&jets[i], k, receiver_offset, donor.chord)
             })
         })
     }
@@ -145,6 +164,7 @@ impl CellFits {
                     owner: i,
                     peer: other,
                     offset: dx,
+                    peer_offset: dx_other,
                     chord: sub(dx, dx_other),
                 }
             } else {
@@ -152,6 +172,7 @@ impl CellFits {
                     owner: other,
                     peer: i,
                     offset: dx_other,
+                    peer_offset: dx,
                     chord: sub(dx_other, dx),
                 }
             };
@@ -186,6 +207,7 @@ pub(super) struct PotentialJet {
 pub(super) enum FacePotential {
     Quadratic,
     CompactUpwind,
+    BlendedUpwind,
 }
 
 impl FacePotential {
@@ -193,7 +215,7 @@ impl FacePotential {
         let point = jet.increment(k, offset);
         match self {
             Self::Quadratic => point,
-            Self::CompactUpwind => {
+            Self::CompactUpwind | Self::BlendedUpwind => {
                 // Replace midpoint Taylor curvature with a compact directional
                 // correction from the two centroid values and the donor slope.
                 let remainder = jet.jump_scale[k] * jump - dot(jet.gradient[k], chord);
@@ -206,7 +228,7 @@ impl FacePotential {
         let point = jet.curvature(k, offset);
         match self {
             Self::Quadratic => point,
-            Self::CompactUpwind => point - jet.curvature(k, chord) / 12.,
+            Self::CompactUpwind | Self::BlendedUpwind => point - jet.curvature(k, chord) / 12.,
         }
     }
 }

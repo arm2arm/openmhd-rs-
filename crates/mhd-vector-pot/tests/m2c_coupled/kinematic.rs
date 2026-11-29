@@ -50,6 +50,11 @@ fn compact_upwind_point_reproduces_the_local_quadratic_rate_on_unequal_cells() {
     check_quadratic_rate_on_unequal_cells(KinematicDonor3::CompactUpwindPoint);
 }
 
+#[test]
+fn blended_upwind_point_reproduces_the_local_quadratic_rate_on_unequal_cells() {
+    check_quadratic_rate_on_unequal_cells(KinematicDonor3::BlendedUpwindPoint);
+}
+
 fn check_quadratic_rate_on_unequal_cells(donor: KinematicDonor3) {
     let axes = [
         [0.054, 0.162, 0.285, 0.414, 0.553, 0.693, 0.813, 0.936],
@@ -117,6 +122,11 @@ fn compact_upwind_point_retains_boost_covariance_and_separates_rigid_gauge_motio
     check_face_transport_under_boost_and_rigid_motion(KinematicDonor3::CompactUpwindPoint);
 }
 
+#[test]
+fn blended_upwind_point_retains_boost_covariance_and_separates_rigid_gauge_motion() {
+    check_face_transport_under_boost_and_rigid_motion(KinematicDonor3::BlendedUpwindPoint);
+}
+
 fn check_face_transport_under_boost_and_rigid_motion(donor: KinematicDonor3) {
     let g = HalfSpaceOracle3::try_supported_product(domain(), &sites())
         .unwrap()
@@ -156,6 +166,15 @@ fn check_face_transport_under_boost_and_rigid_motion(donor: KinematicDonor3) {
 
 #[test]
 fn compact_upwind_point_uses_the_cubic_exact_stencil_for_both_flow_signs() {
+    check_cubic_stencil_for_both_flow_signs(KinematicDonor3::CompactUpwindPoint);
+}
+
+#[test]
+fn blended_upwind_point_uses_the_cubic_exact_stencil_for_both_flow_signs() {
+    check_cubic_stencil_for_both_flow_signs(KinematicDonor3::BlendedUpwindPoint);
+}
+
+fn check_cubic_stencil_for_both_flow_signs(donor: KinematicDonor3) {
     let sites: Vec<_> = (0..512)
         .map(|i| Generator3 {
             id: SampleKey3::from_words(7, i as u64, Image3::ZERO).owner,
@@ -175,8 +194,7 @@ fn compact_upwind_point_uses_the_cubic_exact_stencil_for_both_flow_signs() {
             reference_velocity: velocity,
             ..model()
         };
-        let op = stage(geometry.geometry(), [0.; 3], flow)
-            .with_donor(KinematicDonor3::CompactUpwindPoint);
+        let op = stage(geometry.geometry(), [0.; 3], flow).with_donor(donor);
         let a: Vec<_> = op
             .mesh()
             .cells()
@@ -195,8 +213,10 @@ fn compact_upwind_point_uses_the_cubic_exact_stencil_for_both_flow_signs() {
             .unwrap();
         let x = op.mesh().cells()[i].centroid[0];
         let rate = -sign * (3. + 0.75 * x * x);
+        let evaluated = op.potential_rate(&a).unwrap();
         let step = op.heun_step(&op, &a, dt).unwrap();
         for (k, exact) in [rate, -rate, 2. * rate].into_iter().enumerate() {
+            assert!((evaluated[i][k] - exact).abs() < 5e-12);
             let observed = (step.predictor[i][k] - a[i][k]) / dt;
             assert!(
                 (observed - exact).abs() < 5e-12,

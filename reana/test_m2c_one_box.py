@@ -8,6 +8,15 @@ from m2c_shared_face_spatial import positions, volume_reference
 
 
 class OneBoxEvolutionTests(unittest.TestCase):
+    def test_blended_upwind_point_has_an_explicit_transport_schema(self):
+        self.assertEqual(
+            transport_profile({"transport": "blended-upwind-point-v1"}),
+            (["blended-upwind-point-v1"], "openmhd-f01-blended-upwind-point-v1",
+             "openmhd-f01-blended-upwind-point-v1"),
+        )
+        with self.assertRaises(ValueError):
+            transport_profile({"transport": "blended-upwind-point"})
+
     def test_compact_upwind_point_has_an_explicit_transport_schema(self):
         self.assertEqual(
             transport_profile({"transport": "compact-upwind-point-v1"}),
