@@ -40,3 +40,14 @@ python3 scripts/prepare_m2c_transport.py F02 results/f02-one-box-inputs
 F01 yields 72 REANA workflows and F02 yields 144. To prepare a single case, add `--case f01-deforming-fresh-b-imposed-n32` or `--case f02-deforming-fresh-b-tube-z-n32` to the corresponding command. Each case has its own `reana.yaml`, named selection, input digests, and build and import workflow identities. The preparer reads the measured Linux executable and Python driver bytes from the repository's reference archives. Within a batch, immutable inputs shared by multiple cases are hard-linked. [Preparer](../../../scripts/prepare_m2c_transport.py) · [Driver source and controls](../../../tests/reference/m2c_compact_fields/3b5f79f30a/index.json)
 
 The commands write inputs on disk. Release F01 for physical execution after its moving-target design, static operators and M02 geometric-conservation and event-exchange checks pass. F02 also requires passing F01 transport and the accepted incremental/GCL design. Each ready crossing runs as a separate workflow. [Registered dependencies and numerical gates](../../../docs/galaxy/MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies)
+
+### Measured workflow preparation
+
+Eight independent REANA tests passed for the preparer at `9d76c81669`. Two further REANA jobs ran the public commands above. They prepared 24 Fourier and 48 compact-field resolution ladders, each with 8³, 16³ and 32³ cells. Running the same commands in the local checkout reproduced both plan files and all 3,168 per-case files byte for byte. The two jobs ended after input preparation. [Test results and workflow IDs](../../../tests/reference/m2c_transport_preparation/9d76c81669/index.json)
+
+| Campaign | Prepared cases | REANA plan | Input files from REANA |
+| --- | ---: | --- | --- |
+| Fourier field (F01) | 72 | [Case names and hashes](../../../tests/reference/m2c_transport_preparation/9d76c81669/f01-plan.json) | [Fourier inputs](../../../tests/reference/m2c_transport_preparation/9d76c81669/f01-inputs.tar.gz) |
+| Compact sphere and tubes (F02) | 144 | [Case names and hashes](../../../tests/reference/m2c_transport_preparation/9d76c81669/f02-plan.json) | [Compact-field inputs](../../../tests/reference/m2c_transport_preparation/9d76c81669/f02-inputs.tar.gz) |
+
+Each input archive stores the common executable, driver modules, campaign and REANA specification under `shared/`. Each case directory supplies its own `selection.json` and `payload.json`. The preparation commands expand these into complete case directories. [Workflow receipts](../../../tests/reference/m2c_transport_preparation/9d76c81669/preparation-workflows.tar.gz)
