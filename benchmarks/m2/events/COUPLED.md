@@ -99,6 +99,22 @@ The level-8 branch reached the registered endpoint $t=0.1$ with all 69 cells in 
 
 A separate calculation integrated the measured D–E area in all 130 time bins. Its relative error against the independent geometric reference was below $5.25\times10^{-6}$ inside the contact and $1.07\times10^{-5}$ over the whole trajectory. The two finer complete branches and their comparisons determine convergence. The evidence archive contains the two reviews and their inputs. Concatenating the ordered gzip parts listed in the index reproduces all 95,747,841 bytes of native output after decompression. [Evidence archive](../../../tests/reference/m2_event_stage_moments/60a562b249/full-contact/level-8-evidence.tar.gz)
 
+### Auxiliary origin and mean field on moving cells
+
+The nonuniform S20 trajectory records both stages of every accepted timestep. For the auxiliary origin, form the volume-weighted gas velocity from each cell's volume $V_i$, integrated momentum $\mathbf P_i$ and mass $M_i$.
+
+$$
+\mathbf u_V=\frac{\sum_i V_i\,\mathbf P_i/M_i}{\sum_i V_i},\qquad
+\mathbf o_* = \mathbf o_n+h\,\mathbf u_{V,n},\qquad
+\mathbf o_{n+1}=\mathbf o_n+\tfrac12 h(\mathbf u_{V,n}+\mathbf u_{V,*}).
+$$
+
+Start at the box anchor and accumulate the displacements using the recorded binary64 step lengths. Lift each reported position using its signed integer winding and box width. At both stages compare the constant potential offset with $\mathbf K(t)=t(\mathbf v_{\rm ref}\times\overline{\mathbf B})$ and compute the mean magnetic field directly from $\sum_i V_i\mathbf B_i/\sum_i V_i$. The origin follows the evolving gas. The velocity in the offset law comes from the prescribed reference frame.
+
+The prospective limits are $10^{-10}$ of each axis length for the origin, $10^{-10} L_{\max}B_{\rm scale}$ for the offset, and the existing $10^{-9} B_{\rm scale}$ for the magnetic mean. The stored mean must agree with the independently reconstructed value within $2\times10^{-12} B_{\rm scale}$. The replay uses 60-digit decimal arithmetic on the exported binary64 inputs and records separate worst errors and times for the predictor and corrector. The local potential and cleaning-field evolution have their own moving-MHD field tests.
+
+To replay a complete branch, supply its published report, SHA-256 digest, adjacent evidence archive and trajectory parts. Run `python3 -B benchmarks/m2/events/review_advective_origin.py <level-report.json> <report-sha256> <new-output.json>`.
+
 ## Oblique two-cell exchange control
 
 The six coordinate permutations of the 27-site irregular periodic fixture keep the physical state fixed in the laboratory. Each control advances one Heun step of duration $1/1024$ through the coupled solver with $\rho=p=1$, $\gamma=5/3$, $\mathbf v=(0.3,-0.2,0.4)$ and $\mathbf B=(0.2,0.1,-0.3)$. The mesh translates at $\mathbf w=(1/8,-1/4,1/16)$ and the gauge reference velocity is $\mathbf u=(1/16,1/4,-1/8)$. All velocities are in code units. [Fixture coordinates](../../../crates/mhd-vector-pot/tests/fixtures/m2c_shared_jitter.bits)
