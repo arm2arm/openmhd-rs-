@@ -153,7 +153,8 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 - [ ] Automated small CI tests and scheduled large HPC tests.
 - [ ] Time breakdowns, rank/thread scaling, memory/communication accounting.
 - [ ] Document deviations from the paper and explicit limitations.
-- [ ] Confirm compatibility with the existing MIT license, prepare citation metadata and refine the contribution policy for a scientific release.
+- [x] Document the source contribution policy, software citation and current dependency licenses. [Contribution guide](../CONTRIBUTING.md) · [License review](DEPENDENCIES.md)
+- [ ] At release, record the tag and check notices against the contents of the distributed artifacts.
 
 **Gate:** scientific claims supported by public numerical evidence.
 

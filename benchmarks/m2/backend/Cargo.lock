@@ -222,11 +222,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "mhd-parallel"
+version = "0.1.0"
+dependencies = [
+ "galaxy-types",
+ "rayon",
+]
+
+[[package]]
 name = "moving-mesh"
 version = "0.1.0"
 dependencies = [
  "galaxy-types",
  "mhd-io",
+ "mhd-parallel",
  "rayon",
 ]
 

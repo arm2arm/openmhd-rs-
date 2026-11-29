@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite OpenMHD-RS and record the tag or full commit used for your results."
+type: software
+title: OpenMHD-RS
+authors:
+  - name: OpenMHD-RS contributors
+repository-code: "https://github.com/arm2arm/openmhd-rs-"
+license: MIT

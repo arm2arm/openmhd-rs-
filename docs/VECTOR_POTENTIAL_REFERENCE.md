@@ -69,8 +69,9 @@ fixed/rigid motion. The factor is built once and shared with translated geometry
 `C^T V C + 1e-8 D` is used only for preconditioning, while the unshifted target
 and true-residual tolerances remain unchanged. Default is off. The summary
 records `projection_solver` and `projection_preconditioner_shift` when enabled.
-Pinned faer 0.22.6 is MIT-licensed and compatible with the pinned Rust toolchain;
-its Rayon feature is disabled, avoiding nested worker pools or FFI.
+Pinned faer 0.22.6 builds with the project toolchain. Its Rayon feature is disabled,
+avoiding nested worker pools or FFI. The crate declares MIT and contains files
+with separate MPL-2.0 and BSD-3-Clause notices. [Dependency review](DEPENDENCIES.md)
 
 ```sh
 cargo run --release --locked -p openmhd --bin vector-potential -- --case brio-wu --profile bulk-frame-heun-quadratic-v1 --accelerated-projection --n 512 --jitter 0.15 --time 0.02 --trace-diagnostics --output results/quadratic_short
