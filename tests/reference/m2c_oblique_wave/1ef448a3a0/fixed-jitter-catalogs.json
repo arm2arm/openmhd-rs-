@@ -1,0 +1,49 @@
+{
+  "archive": {
+    "bytes": 9391180,
+    "members": 28,
+    "name": "fixed-jitter-catalogs.tar.gz",
+    "sha256": "bb1c4f9449bd6f59e0ec6e3cd087c1e6d9c6d4d08da42155a08c70ef6d5d25b7"
+  },
+  "domain": "periodic unit cube",
+  "jitter_spacing_fraction": "3/20",
+  "mesh": "jitter",
+  "n8_packet": "fixed-n8-catalogs.json",
+  "resources": {
+    "cpu": 1,
+    "memory": "2Gi",
+    "seconds": 600
+  },
+  "results": [
+    {
+      "bytes": 458823,
+      "catalog": "dde5d9c5bb4bebb967e1b34d436a5457bd952a2a5bf86b5e9345d1c01f609313",
+      "generators": 4096,
+      "n": 16,
+      "receipt": "98af2ad957e3aa370db970fb1900651bb8d4c13bec0ddffcf8361d8c9013542e",
+      "source": "1ef448a3a019f94a682e60c808eaecf8ae56b343",
+      "workflow": "e80cc7ea-60ae-4d66-87dc-56e69fab66ae"
+    },
+    {
+      "bytes": 3668314,
+      "catalog": "f4a404ddf1912e5861dfdd14302ab1b6608c7467534abaa2770ecec7d550b072",
+      "generators": 32768,
+      "n": 32,
+      "receipt": "89fce2e398e9dcead68659635d87c7c0b0d2d795340d1c1457bc751483835713",
+      "source": "1ef448a3a019f94a682e60c808eaecf8ae56b343",
+      "workflow": "0d2b0474-ea90-4162-bf2c-ce530ddf33f7"
+    },
+    {
+      "bytes": 29360944,
+      "catalog": "c55bf3ab5e1a267a7695cdbbf6e58f65e198e101f5d8c2a74a15ec78986a6cfa",
+      "generators": 262144,
+      "n": 64,
+      "receipt": "5f34833215c670b3a86cc74c0991e17d8b09d5e7fca180157617c373d484daec",
+      "source": "1ef448a3a019f94a682e60c808eaecf8ae56b343",
+      "workflow": "20f71190-9e7e-4e67-a47c-bd578fb33150"
+    }
+  ],
+  "schema": "m2c-fixed-jitter-inputs-v1",
+  "seed": 20261122,
+  "source": "1ef448a3a019f94a682e60c808eaecf8ae56b343"
+}

@@ -118,3 +118,17 @@ The $32^3$ comparison covered 32,768 cells and both outward incidences of all 98
 ![Oblique Alfvén wave on three regular grids at time zero](../../../docs/images/m2c_moving/oblique-wave-initial-fields.png)
 
 The curves show the transverse field along one periodic line. Each error beneath a panel includes every cell in the cube. [Plotting script](plot_initial_fields.py) · [REANA figure and input hashes](../../../tests/reference/m2c_oblique_wave/53556f97e7/initial-profiles-render.json)
+
+### Independent geometry for the finer jittered grids
+
+Three REANA workflows produced the fixed jittered catalogs with 4,096, 32,768 and 262,144 generators at $16^3$, $32^3$ and $64^3$. Each uses seed 20261122 and a maximum displacement of $0.15h$ per axis. The archive contains the original decimal coordinates, persistent IDs, winding and mesh velocity. [Catalog checksums and workflow IDs](../../../tests/reference/m2c_oblique_wave/1ef448a3a0/fixed-jitter-catalogs.json) · [Original inputs](../../../tests/reference/m2c_oblique_wave/1ef448a3a0/fixed-jitter-catalogs.tar.gz)
+
+The C02 generator places one site in every cube of side \(h=1/N\). The reference checks this property on the actual binary64 coordinates. For each bin \(b\) with site \(p_b\) and coordinate bounds \([l_{ba},u_{ba}]\), define
+
+\[
+ R^2=\max_b\sum_a\max(p_{ba}-l_{ba},\,u_{ba}-p_{ba})^2 .
+\]
+
+Every point in the periodic cube has a generator within \(R\). A point on a Voronoi face therefore lies within \(R\) of both sites that define it. Their separation can be at most \(2R\). The same argument includes edge and vertex contacts. The reference retains the six axial self-image planes and visits every bin whose minimum distance permits a site within \(2R\), including equality. It constructs the bisectors with dyadic integers and walks their intersections with exact rational arithmetic. Each resulting vertex must lie inside the radius bound. This last check also proves that every omitted bisector lies strictly outside the computed polyhedron.
+
+Each owner exports the supporting-plane triples for its vertices, the oriented polygons, volume, centroid and Fourier enclosures. The two owners must reproduce identical rational vertex cycles after translation to the same periodic chart and reversal. Directed 128-bit bounds on the sum of the cell volumes must enclose one. The first full comparison uses all 512 cells of the existing \(8^3\) G02 reconstruction. It checks every polygon, cell volume, centroid and both harmonic enclosures before releasing a finer resolution. [Reference implementation](jitter_geometry.py) · [Whole-mesh checks](jitter_reference.py) · [Regression tests](test_jitter_reference.py)
