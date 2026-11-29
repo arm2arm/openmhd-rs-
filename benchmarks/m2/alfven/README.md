@@ -112,10 +112,12 @@ Each regular $8^3$ run covered 512 physical cells, 1,536 shared faces and 3,072 
 | Regular $16^3$ | Standing | 0 | 0 | 0.132264 | 0.100246 |
 | Regular $32^3$ | Travelling | $3.78\times10^{-18}$ | 0 | 0.011066 | 0.100206 |
 | Regular $32^3$ | Standing | 0 | 0 | 0.011066 | 0.100206 |
+| Regular $64^3$ | Travelling | $2.06\times10^{-18}$ | 0 | 0.00074348 | 0.100068 |
+| Regular $64^3$ | Standing | 0 | 0 | 0.00074348 | 0.100068 |
 
 The six independent reference controls passed, including replay of a cell from the accepted jittered mesh and rejection of a singular support, reversed face traversal and point-sampled momentum. Each measured row covers time zero. [Regular outputs, both comparisons and resource use](../../../tests/reference/m2c_oblique_wave/53556f97e7/initial-n8-regular.json) · [Native and independent geometry data](../../../tests/reference/m2c_oblique_wave/53556f97e7/initial-n8-regular.tar.gz) · [Independent reference controls](../../../tests/reference/m2c_oblique_wave/53556f97e7/initial-reference-controls.json)
 
-The $32^3$ comparison covered 32,768 cells and both outward incidences of all 98,304 shared faces. The magnetic error fell from 63.9% to 13.2% to 1.11% of the transverse amplitude as the number of cells per axis doubled. All six regular-grid initializations recovered the prescribed volume-mean guide field. The registered C02 convergence decision uses the evolved fields at $T=1/\sqrt{14}$ and includes the $64^3$ mesh. [Measured $16^3$ fields and workflow IDs](../../../tests/reference/m2c_oblique_wave/53556f97e7/initial-n16-regular.json) · [Measured $32^3$ fields and workflow IDs](../../../tests/reference/m2c_oblique_wave/53556f97e7/initial-n32-regular.json)
+The $64^3$ comparison covered 262,144 cells and both outward incidences of all 786,432 shared faces. The independent reference reproduced every face polygon and cell volume. The magnetic error fell from 63.9% to 13.2%, 1.11% and 0.0743% of the transverse amplitude as the resolution doubled. All eight regular-grid initializations recovered the prescribed volume-mean guide field. The registered C02 convergence decision uses the evolved fields at $T=1/\sqrt{14}$. [Measured $16^3$ fields](../../../tests/reference/m2c_oblique_wave/53556f97e7/initial-n16-regular.json) · [Measured $32^3$ fields](../../../tests/reference/m2c_oblique_wave/53556f97e7/initial-n32-regular.json) · [Measured $64^3$ fields, original artifacts and workflow IDs](../../../tests/reference/m2c_oblique_wave/53556f97e7/initial-n64-regular.json)
 
 ![Oblique Alfvén wave on three regular grids at time zero](../../../docs/images/m2c_moving/oblique-wave-initial-fields.png)
 
@@ -141,5 +143,6 @@ All six reference controls passed on REANA. They include an exhaustive all-image
 |---|---:|---:|---:|---:|
 | [$8^3$](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n8.json) | 512 | 4,063 | 45–58 | 12.6 s |
 | [$16^3$](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n16.json) | 4,096 | 32,404 | 42–57 | 99.2 s |
+| [$32^3$](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n32.json) | 32,768 | 258,850 | 42–59 | 335.1 s |
 
-Both meshes closed every exact pair of face polygons and enclosed the unit box volume. The retained files give the cell-average harmonic bounds used to evaluate the travelling and standing waves. [Complete $8^3$ reference](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n8.tar.gz) · [Complete $16^3$ reference](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n16.tar.gz)
+All three meshes closed every exact pair of face polygons and enclosed the unit box volume. The retained files give the cell-average harmonic bounds used to evaluate the travelling and standing waves. The $32^3$ inventory gives the order, sizes and hashes of its two archive parts. [Complete $8^3$ reference](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n8.tar.gz) · [Complete $16^3$ reference](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n16.tar.gz) · [$32^3$ archive inventory](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n32.json)

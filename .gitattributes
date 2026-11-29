@@ -1,4 +1,5 @@
 # Scientific archive identities refer to the exact retained bytes on every platform.
+*.tar.gz.part[0-9][0-9][0-9] binary
 tests/reference/m1_final_acceptance/** -text
 docs/galaxy/results/orszag_tang_mesh_movie/** -text
 docs/galaxy/results/orszag_tang_mesh_movie/**/metrics.csv whitespace=cr-at-eol
