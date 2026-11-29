@@ -1,0 +1,54 @@
+{
+  "archive": {
+    "bytes": 3466107,
+    "members": 84,
+    "name": "initial-reference-controls.tar.gz",
+    "sha256": "7f8b7b0da27ca870e9a43d404ac3c6a9c1777aab2b833aaaf7ffe6238932ad5c"
+  },
+  "import_workflow": "dbdecc59-207a-432b-849a-d0f3c80d1d57",
+  "methods": {
+    "test_archived_jitter_cell_replays_and_rejects_a_singular_support": {
+      "log": "d7576916d7e10171b36b2b5ca36697dce2bfd1384bdd7ec85c22d2365a0b8717",
+      "passed": true,
+      "result": "65ae4072e7179f7206178269b641473647437c96c271e8b840caecf94310c296",
+      "role": "test",
+      "uuid": "7cb1d17b-4e4b-4778-a721-fc2240b93474"
+    },
+    "test_catalog_receipt_rejects_changed_bytes_and_a_different_role": {
+      "log": "cbef8e6a0f234ef1b1b2d022cd8d4dc91d3a31bddc65af223d5343120943e385",
+      "passed": true,
+      "result": "eb1046ba9bed3a33fcdce87625771a687e7a9726d5d7e7c653e317cfeeb78225",
+      "role": "test",
+      "uuid": "c7c5fb96-7c38-48fd-be69-c77a10d06807"
+    },
+    "test_fixed_point_simplex_agrees_with_the_independent_rational_series": {
+      "log": "3dd192306c4f25266c082955d996431ad4ec5f5405b5c4d53caaea815b066346",
+      "passed": true,
+      "result": "eb0f37a54d8fc6a87c01ebf4d34a67da0af77e19bf46eb373e3b502be0fc3968",
+      "role": "test",
+      "uuid": "3f87af66-8c26-4f63-a6f0-7d0c55740682"
+    },
+    "test_point_momentum_fails_volume_average_check": {
+      "log": "a580c55776328c3163c0d4f2b257d763729ab6338c4407777c1f1f7aef276e06",
+      "passed": true,
+      "result": "13b6bc220c3f3d409c50e0fa522e2ffba352fb42ea655f8c7a53ddc20c0888c8",
+      "role": "test",
+      "uuid": "93e54f07-9ecd-40e5-8f9a-526bb601e032"
+    },
+    "test_polygon_rotation_is_allowed_with_opposed_reciprocal_incidences": {
+      "log": "e65b5a52c99345194437d38207ab73acb18ad74c4286b17e8d44853f55032b3a",
+      "passed": true,
+      "result": "a73c11613654c11e4d748b58a872df16861317cf53d7690809c370dcfed67816",
+      "role": "test",
+      "uuid": "9a119748-acca-45dc-a034-08641a941ed1"
+    },
+    "test_regular_cell_averages_match_the_separable_sinc_factors": {
+      "log": "ca2ddff871558c386163557e56eceb1a3c0ff487640100d36b415303e902e326",
+      "passed": true,
+      "result": "6d8b7a6731a744d7b1d4467646d33743d65084f0f3f435896c2c5de95fda571b",
+      "role": "test",
+      "uuid": "29a11644-bd50-47b0-96ac-48c0fcd5daae"
+    }
+  },
+  "source": "53556f97e76a01f87a04eef8d79e1960d54a31b2"
+}
