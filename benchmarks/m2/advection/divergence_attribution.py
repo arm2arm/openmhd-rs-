@@ -106,7 +106,7 @@ def endpoint_geometry(sites, selection, journal):
         operation = "initial"
     geometry_sha = hashlib.sha256(frame).hexdigest()
     need(witness["input_sha256"]==geometry_sha,"original accepted native geometry hash")
-    return mesh,shift,dict(command=operation,sha256=geometry_sha)
+    return mesh,cov,shift,dict(command=operation,sha256=geometry_sha)
 
 
 def diagnose(directory):
@@ -118,7 +118,7 @@ def diagnose(directory):
          selection["protocol"]=="bc35d81047441c6a30054ea16df1834afe43524f","original periodic F01 endpoint")
     journal = [json.loads(v) for v in (directory/"trajectory.jsonl").read_bytes().splitlines()]
     with np.load(directory/"observations.npz",allow_pickle=False) as raw:
-        mesh,shift,origin = endpoint_geometry(raw["initial_sites"],selection,journal)
+        mesh,_,shift,origin = endpoint_geometry(raw["initial_sites"],selection,journal)
         need(np.array_equal(raw["centroid"],mesh["cell"]+shift) and np.array_equal(raw["volumes"],mesh["vol"]),
              "world centroids or volumes differ from the original native endpoint")
         measured = raw["dimensional_divergence"]
