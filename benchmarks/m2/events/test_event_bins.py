@@ -21,14 +21,16 @@ from compare_event_bins import (
     compare,
     decode_band,
     event_boundaries,
+    ladder,
     native_steps,
     outward,
     project,
     reference_rows,
     summarize_channel,
-    ladder,
     trend,
+    verify_single_macro_replay,
 )
+from review_exchange_path import macro_knots, macro_spans
 
 
 def points(*args):
@@ -43,6 +45,48 @@ def bands(name, signed=ZERO, absolute=ZERO, spatial=ZERO, surface_net=ZERO, surf
 
 def coefficient(radius):
     return (1, -1, F(1, 4) - radius**2)
+
+
+def sample_ladder_level(level):
+    inputs = {
+        k: "p"
+        for k in (
+            "literal.json",
+            "certificate.json",
+            "area.json",
+            "mass.json",
+            "initial.gz",
+            "initial-review.json",
+            "spacetime.json.gz",
+            "native.gz",
+            "native-review.json",
+        )
+    }
+    return dict(
+        level=level,
+        branch="contact-refined",
+        schema="m2c-analytic-exchange-spacetime-bins-v1",
+        face="toy",
+        passed=True,
+        positive_stages=2,
+        origins=dict(
+            native_uuid=str(level),
+            native_review_uuid="r" + str(level),
+            inputs=inputs,
+            branch="contact-refined",
+            level=level,
+            initial_uuid="initial",
+            spacetime_uuid="oracle",
+        ),
+        bins=[dict(physical_left=i, physical_right=i + 1) for i in range(130)],
+        channels={
+            k: dict(
+                fixed_scale="1",
+                sum_absolute_errors_over_fixed_scale={"surface_signed": [str(F(1, 2**level))] * 2},
+            )
+            for k in CHANNELS
+        },
+    )
 
 
 class EventBinTests(unittest.TestCase):
@@ -274,50 +318,7 @@ class EventBinTests(unittest.TestCase):
             trend(("0", "1"), ("2", "1"))
 
     def test_ladder_cannot_mix_literals_or_reuse_a_native_identity(self):
-        def sample(level):
-            inputs = {
-                k: "p"
-                for k in (
-                    "literal.json",
-                    "certificate.json",
-                    "area.json",
-                    "mass.json",
-                    "initial.gz",
-                    "initial-review.json",
-                    "spacetime.json.gz",
-                    "native.gz",
-                    "native-review.json",
-                )
-            }
-            return dict(
-                level=level,
-                branch="contact-refined",
-                schema="m2c-analytic-exchange-spacetime-bins-v1",
-                face="toy",
-                passed=True,
-                positive_stages=2,
-                origins=dict(
-                    native_uuid=str(level),
-                    native_review_uuid="r" + str(level),
-                    inputs=inputs,
-                    branch="contact-refined",
-                    level=level,
-                    initial_uuid="initial",
-                    spacetime_uuid="oracle",
-                ),
-                bins=[dict(physical_left=i, physical_right=i + 1) for i in range(130)],
-                channels={
-                    k: dict(
-                        fixed_scale="1",
-                        sum_absolute_errors_over_fixed_scale={
-                            "surface_signed": [str(F(1, 2**level))] * 2
-                        },
-                    )
-                    for k in CHANNELS
-                },
-            )
-
-        inputs = list(map(sample, (8, 9, 10)))
+        inputs = list(map(sample_ladder_level, (8, 9, 10)))
         self.assertEqual(ladder(inputs)["physical_surface_trend"], ["decreased", "decreased"])
         changed = deepcopy(inputs)
         changed[2]["origins"]["inputs"]["literal.json"] = "changed"
@@ -326,3 +327,101 @@ class EventBinTests(unittest.TestCase):
         inputs[2]["origins"]["native_uuid"] = inputs[1]["origins"]["native_uuid"]
         with self.assertRaisesRegex(ValueError, "distinct complete"):
             ladder(inputs)
+
+    def test_macro_spans_verify_independent_local_limits_and_both_physical_endpoints(self):
+        def word(x):
+            return struct.pack(">d", x).hex()
+
+        lines = ["PARTITION 2 10 21"]
+        for j in range(2):
+            lines.append(
+                f"MACRO {j} {j * GRID} {(j + 1) * GRID} 20 {word(j / 2)} {word((j + 1) / 2)} {word(0.5)}"
+            )
+        self.assertEqual(
+            macro_spans(iter(lines), F(1), 10, 2), [(0, GRID, 20), (GRID, 2 * GRID, 20)]
+        )
+        for field, value in [(2, "0"), (4, "19"), (5, word(0)), (6, word(0.75)), (7, word(1))]:
+            changed = lines[-1].split()
+            changed[field] = value
+            with self.assertRaisesRegex(ValueError, "both macro endpoints"):
+                macro_spans(iter([*lines[:-1], " ".join(changed)]), F(1), 10, 2)
+        for args in [(10, True), (9, 2), (10, 3)]:
+            with self.assertRaisesRegex(ValueError, "registered macro partition"):
+                macro_spans(iter(lines), F(1), *args)
+
+    def test_contact_knots_follow_local_grid_changes_and_include_the_shared_boundary(self):
+        roots = [(F(29, 64), F(29, 64)), (F(37, 64), F(37, 64))]
+        spans = [(0, 16, 4), (16, 32, 3)]
+        self.assertEqual(
+            macro_knots(spans, 2, roots), [0, 4, 8, 12, 14, 15, 16, 18, 20, 24, 28, 32]
+        )
+        finer = [(j * 16, (j + 1) * 16, 4) for j in range(4)]
+        finer_knots = macro_knots(finer, 2, roots)
+        self.assertEqual([k for k in finer_knots if 29 <= k <= 37], list(range(29, 38)))
+        self.assertEqual(finer_knots.count(32), 1)
+
+    def test_single_macro_replay_requires_the_original_flux_and_time_weight_bytes(self):
+        h = b"CLOCK 20 10 11 2 48 1 2 3 4\n"
+        body = (
+            b"FACE 11 8 D E\nSTAGE 11 actual_rates\nSTEP 10 11 actual_weight\nEXCHANGE 1 totals\n"
+        )
+        before = h + body
+        after = (
+            b"PARTITION 1 10 20\nMACRO 0 lo hi bits t0 t1 h\n" + h.replace(b"11 2", b"11 3") + body
+        )
+        verify_single_macro_replay(after, before)
+        for token in (b"actual_rates", b"actual_weight", b"EXCHANGE 1", b"11 3"):
+            with self.assertRaisesRegex(ValueError, "single-macro replay"):
+                verify_single_macro_replay(after.replace(token, b"changed"), before)
+
+    def test_macro_convergence_requires_new_physical_samples_and_two_strict_decreases(self):
+        reports = []
+        for count in (1, 2, 4):
+            row = sample_ladder_level(10)
+            row.update(schema="m2c-prescribed-macro-spacetime-bins-v1", branch="macro-resolved")
+            p = row["origins"]
+            p.update(
+                branch=row["branch"],
+                macro_count=count,
+                native_uuid=f"n{count}",
+                native_review_uuid=f"r{count}",
+                baseline_uuid="old",
+                baseline_review_uuid="old-review",
+            )
+            p["inputs"].update({"baseline.gz": "b", "baseline-review.json": "c"})
+            ticks = list(range(count * 7, count * 8 + 1))
+            row.update(
+                positive_stages=len(ticks),
+                macro_partition={
+                    "count": count,
+                    "grid": count * GRID,
+                    "spans": [[j * GRID, (j + 1) * GRID, 20] for j in range(count)],
+                    "positive_ticks": ticks,
+                },
+            )
+            for channel in row["channels"].values():
+                channel["sum_absolute_errors_over_fixed_scale"]["surface_signed"] = [
+                    str(F(1, count))
+                ] * 2
+            reports.append(row)
+        self.assertTrue(ladder(reports, macro=True)["macro_time_refinement_passed"])
+        bad = deepcopy(reports)
+        bad[2]["channels"] = deepcopy(bad[1]["channels"])
+        plateau = ladder(bad, macro=True)
+        self.assertEqual(plateau["physical_surface_trend"], ["decreased", "unchanged"])
+        self.assertFalse(plateau["macro_time_refinement_passed"])
+        bad = deepcopy(reports)
+        bad[-1]["macro_partition"]["positive_ticks"] = [
+            2 * k for k in bad[1]["macro_partition"]["positive_ticks"]
+        ]
+        bad[-1]["positive_stages"] = bad[1]["positive_stages"]
+        self.assertFalse(ladder(bad, macro=True)["macro_time_refinement_passed"])
+        bad = deepcopy(reports)
+        bad[1]["passed"] = False
+        self.assertFalse(ladder(bad, macro=True)["macro_time_refinement_passed"])
+        bad = deepcopy(reports)
+        bad[1]["origins"]["native_uuid"] = bad[0]["origins"]["native_review_uuid"]
+        with self.assertRaisesRegex(ValueError, "distinct native"):
+            ladder(bad, macro=True)
+        with self.assertRaisesRegex(ValueError, "three ordered levels"):
+            ladder(reports)

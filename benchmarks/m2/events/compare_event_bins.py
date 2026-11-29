@@ -11,7 +11,16 @@ from pathlib import Path
 
 from clip_exchange_window import integrate
 from review_event_initial import inspect as inspect_initial
-from review_exchange_path import GRID, NAMES, original_bodies, require, sha, verify, word_number
+from review_exchange_path import (
+    GRID,
+    MACRO_MODE,
+    NAMES,
+    original_bodies,
+    require,
+    sha,
+    verify,
+    word_number,
+)
 
 FLUXES = ("sweep", *NAMES[1:])
 CHANNELS = (*FLUXES, "area")
@@ -117,7 +126,7 @@ class Dose:
         } | {"clock_upper": format(self.clock, "x")}
 
 
-def native_steps(raw, duration):
+def native_steps(raw, duration, grid=GRID):
     """Read the original stage values after their geometry, flux and clock replay."""
     speed = None
     previous = current = None
@@ -149,12 +158,16 @@ def native_steps(raw, duration):
                 and (int(fields[1]), int(fields[2])) == (previous[0], current[0]),
                 "complete native stage pair",
             )
-            yield F(previous[0], GRID) * duration, F(current[0], GRID) * duration, word_number(
-                fields[3]
-            ), previous[1], current[1]
+            yield (
+                F(previous[0], grid) * duration,
+                F(current[0], grid) * duration,
+                word_number(fields[3]),
+                previous[1],
+                current[1],
+            )
             previous, current = current, None
     require(
-        previous is not None and previous[0] == GRID and current is None and speed is None,
+        previous is not None and previous[0] == grid and current is None and speed is None,
         "full native macro interval",
     )
 
@@ -411,6 +424,25 @@ def summarize_channel(channel, doses, reference, common, roots, unit, scale):
     }, rows
 
 
+def verify_single_macro_replay(raw, baseline):
+    """The original finest branch and the single-macro control must perform identical exchanges."""
+    old_header, old_body = baseline.split(b"\n", 1)
+    partition, span, new_header, new_body = raw.split(b"\n", 3)
+    before, after = old_header.split(), new_header.split()
+    require(
+        partition.split()[:2] == [b"PARTITION", b"1"]
+        and span.startswith(b"MACRO 0 ")
+        and len(before) == len(after) == 10
+        and before[0] == after[0] == b"CLOCK"
+        and before[4] == b"2"
+        and after[4] == b"3"
+        and before[:4] == after[:4]
+        and before[5:] == after[5:]
+        and old_body == new_body,
+        "single-macro replay of every finest original stage, step, face and integral",
+    )
+
+
 def compare(folder):
     pins = json.loads((folder / "origins.json").read_bytes())
     tracked = {}
@@ -431,8 +463,9 @@ def compare(folder):
     duration = word_number(literal["dt"])
     raw = gzip.decompress(tracked["native.gz"])
     candidate = json.loads(tracked["native-review.json"])
+    macro = pins.get("macro_count")
     require(
-        candidate == verify(folder, raw, pins["level"], pins["branch"]),
+        candidate == verify(folder, raw, pins["level"], pins["branch"], macro),
         "complete independent native replay",
     )
     initial = json.loads(tracked["initial-review.json"])
@@ -448,7 +481,33 @@ def compare(folder):
     unit, boundaries, reference_bins, common, roots = reference_rows(
         reference, cert, parent_hashes, duration
     )
-    doses = project(native_steps(raw, duration), boundaries, CHANNELS, unit)
+    grid = GRID
+    if macro is not None:
+        base = {}
+        for n in ("baseline.gz", "baseline-review.json"):
+            base[n] = (folder / n).read_bytes()
+            require(sha(base[n]) == pins["inputs"][n], "original finest input " + n)
+        old = gzip.decompress(base["baseline.gz"])
+        require(
+            json.loads(base["baseline-review.json"]) == verify(folder, old, 10, "contact-refined")
+            and len(
+                {
+                    pins[k]
+                    for k in (
+                        "native_uuid",
+                        "native_review_uuid",
+                        "baseline_uuid",
+                        "baseline_review_uuid",
+                    )
+                }
+            )
+            == 4,
+            "verified finest original single-macro workflow",
+        )
+        if macro == 1:
+            verify_single_macro_replay(raw, old)
+        grid = candidate["macro_partition"]["grid"]
+    doses = project(native_steps(raw, duration, grid), boundaries, CHANNELS, unit)
     channels = {}
     records = [
         {
@@ -465,7 +524,10 @@ def compare(folder):
         for row, entry in zip(records, entries):
             row["channels"][name] = entry
     return dict(
-        schema="m2c-analytic-exchange-spacetime-bins-v1",
+        schema="m2c-prescribed-macro-spacetime-bins-v1"
+        if macro is not None
+        else "m2c-analytic-exchange-spacetime-bins-v1",
+        **({"macro_partition": candidate["macro_partition"]} if macro is not None else {}),
         origins=pins,
         level=candidate["level"],
         branch=candidate["branch"],
@@ -496,26 +558,43 @@ def trend(coarse, fine):
     return "overlapping_bounds"
 
 
-def ladder(reports):
-    require([r["level"] for r in reports] == [8, 9, 10], "three ordered levels")
+def ladder(reports, *, macro=False):
+    require(
+        [r["level"] for r in reports] == ([10, 10, 10] if macro else [8, 9, 10]),
+        "three ordered levels",
+    )
+    if macro:
+        require(
+            [r["origins"]["macro_count"] for r in reports] == [1, 2, 4],
+            "three ordered physical macro counts",
+        )
     original = reports[0]
     reference_inputs = set(original["origins"]["inputs"]) - {"native.gz", "native-review.json"}
     require(
         reference_inputs
-        == {
-            "literal.json",
-            "certificate.json",
-            "area.json",
-            "mass.json",
-            "initial.gz",
-            "initial-review.json",
-            "spacetime.json.gz",
-        },
+        == (
+            {
+                "literal.json",
+                "certificate.json",
+                "area.json",
+                "mass.json",
+                "initial.gz",
+                "initial-review.json",
+                "spacetime.json.gz",
+            }
+            | ({"baseline.gz", "baseline-review.json"} if macro else set())
+        ),
         "original reference inventory",
     )
     independent = {"native_uuid", "native_review_uuid", "level", "inputs"}
+    if macro:
+        independent.add("macro_count")
     same = {k: v for k, v in original["origins"].items() if k not in independent}
     grid = [(row["physical_left"], row["physical_right"]) for row in original["bins"]]
+    if macro:
+        ids = [r["origins"][k] for r in reports for k in ("native_uuid", "native_review_uuid")]
+        ids += [original["origins"][k] for k in ("baseline_uuid", "baseline_review_uuid")]
+        require(len(set(ids)) == 8, "distinct native, review and historical baseline identities")
     require(
         len(grid) == 130
         and len({r["origins"]["native_uuid"] for r in reports}) == 3
@@ -523,11 +602,17 @@ def ladder(reports):
         "distinct complete native and review workflows",
     )
     per_level = []
+    inside = []
     for result in reports:
         p = result["origins"]
+        schema = (
+            "m2c-prescribed-macro-spacetime-bins-v1"
+            if macro
+            else "m2c-analytic-exchange-spacetime-bins-v1"
+        )
         require(
-            result["schema"] == original["schema"] == "m2c-analytic-exchange-spacetime-bins-v1"
-            and result["branch"] == p["branch"] == "contact-refined"
+            result["schema"] == original["schema"] == schema
+            and result["branch"] == p["branch"] == (MACRO_MODE if macro else "contact-refined")
             and p["level"] == result["level"]
             and result["face"] == original["face"]
             and {k: v for k, v in p.items() if k not in independent} == same
@@ -536,6 +621,20 @@ def ladder(reports):
             and [(row["physical_left"], row["physical_right"]) for row in result["bins"]] == grid,
             "same physical bins, input bytes and source across levels",
         )
+        if macro:
+            partition = result["macro_partition"]
+            count = p["macro_count"]
+            ticks = partition["positive_ticks"]
+            require(
+                partition["count"] == count
+                and partition["grid"] == GRID * count
+                and partition["spans"] == [[j * GRID, (j + 1) * GRID, 20] for j in range(count)]
+                and ticks == sorted(set(ticks))
+                and len(ticks) == result["positive_stages"]
+                and all(type(k) is int and 0 < k < partition["grid"] for k in ticks),
+                "registered local clocks and positive physical samples",
+            )
+            inside.append({F(k, partition["grid"]) for k in ticks})
         norms = {}
         for name in CHANNELS:
             c = result["channels"][name]
@@ -547,6 +646,7 @@ def ladder(reports):
         per_level.append(
             dict(
                 level=result["level"],
+                **({"macro_count": p["macro_count"]} if macro else {}),
                 positive_stages=result["positive_stages"],
                 largest_physical_surface_error=list(map(str, gas_field)),
                 component_surface_errors={k: list(map(str, v)) for k, v in norms.items()},
@@ -557,6 +657,21 @@ def ladder(reports):
         trend(a["largest_physical_surface_error"], b["largest_physical_surface_error"])
         for a, b in zip(per_level, per_level[1:])
     ]
+    if macro:
+        nested = [inside[0] < inside[1], inside[1] < inside[2]]
+        return {
+            "schema": "m2c-prescribed-macro-time-refinement-v1",
+            "face": original["face"],
+            "levels": per_level,
+            "physical_surface_trend": changes,
+            "additional_positive_samples": nested,
+            "macro_time_refinement_passed": all(r["passed"] is True for r in reports)
+            and all(inside) and all(nested) and changes == ["decreased", "decreased"],
+            "baseline_uuid": original["origins"]["baseline_uuid"],
+            "native_workflows": [r["origins"]["native_uuid"] for r in reports],
+            "initial_uuid": original["origins"]["initial_uuid"],
+            "spacetime_uuid": original["origins"]["spacetime_uuid"],
+        }
     return dict(
         schema="m2c-analytic-exchange-fixed-macro-refinement-v1",
         face=original["face"],
@@ -579,6 +694,7 @@ if __name__ == "__main__":
     case.add_argument("folder", type=Path)
     case.add_argument("output", type=Path)
     refinement = commands.add_parser("ladder")
+    refinement.add_argument("--macro-parts", action="store_true")
     refinement.add_argument("cases", nargs=3, type=Path)
     refinement.add_argument("output", type=Path)
     args = parser.parse_args()
@@ -592,6 +708,6 @@ if __name__ == "__main__":
         args.output.write_bytes(gzip.compress(data, mtime=0))
     else:
         reports = [json.loads(gzip.decompress(p.read_bytes())) for p in args.cases]
-        result = ladder(reports)
+        result = ladder(reports, macro=args.macro_parts)
         result["input_sha256"] = [sha(p.read_bytes()) for p in args.cases]
         args.output.write_text(json.dumps(result, sort_keys=True, indent=2, allow_nan=False) + "\n")

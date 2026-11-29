@@ -52,6 +52,7 @@ FIELD_ORDER = (
     "bz",
 )
 GRID = 1 << 20
+MACRO_MODE = "macro-resolved"
 ZERO = (F(0),) * len(NAMES)
 
 
@@ -142,16 +143,19 @@ class Trajectory:
             rounded(x + rounded(w * elapsed)) for x, w in zip(self.start[4], self.w)
         )
 
-    def clock(self, header, level, branch):
+    def clock(self, header, level, branch, spans=()):
         tokens = header.split()
         require(len(tokens) == 10 and tokens[0] == "CLOCK", "native clock record")
-        bits, l, witness, include, root_bits, *root_words = map(int, tokens[1:])
+        bits, declared_level, witness, include, root_bits, *root_words = map(int, tokens[1:])
+        grid = spans[-1][1] if spans else GRID
         require(
-            bits == 20
-            and l == level
+            bits == grid.bit_length() - 1
+            and declared_level == level
             and 8 <= level <= bits
-            and branch in CLOCK_MODES
-            and include == CLOCK_MODES.index(branch)
+            and (
+                (spans and branch == MACRO_MODE and include == 3)
+                or (not spans and branch in CLOCK_MODES and include == CLOCK_MODES.index(branch))
+            )
             and root_bits == 48,
             "clock levels and branch",
         )
@@ -163,15 +167,63 @@ class Trajectory:
                 "both Rust root bounds enclose the original 384-bit intervals",
             )
         midpoint = -self.B / (2 * self.A)
-        x = midpoint * GRID
-        left = x.numerator // x.denominator
-        nearest = left + int(x - left > F(1, 2))
+        x = midpoint * grid
+        choices = set()
+        for lo, hi, local_bits in spans or [(0, GRID, 20)]:
+            stride = (hi - lo) >> local_bits
+            left = math.floor(x / stride) * stride
+            choices.update(max(lo, min(hi, k)) for k in (left, left + stride))
+        nearest = min(choices, key=lambda k: (abs(k - x), k))
         require(
-            witness == nearest
-            and self.roots[0][1] < F(witness, GRID) < self.roots[1][0],
+            witness == nearest and self.roots[0][1] < F(witness, grid) < self.roots[1][0],
             "first eligible midpoint tick with earlier tie breaking",
         )
         return witness
+
+
+def macro_spans(lines, duration, level, count):
+    """Derive each CL6 quantum from the prescribed physical duration and start."""
+    require(type(count) is int and count in (1, 2, 4) and level == 10, "registered macro partition")
+    h = duration / count
+    require(h > 0 and h == rounded(h), "exact representable macro duration")
+    bits = []
+    for j in range(count):
+        floor = max(h / (1 << 20), max(abs(rounded(j * h)), h, F(1)) / (1 << 45))
+        usable = [n for n in range(level, 21) if h / (1 << n) >= floor]
+        require(usable, "resolvable local clock")
+        bits.append(max(usable))
+    width = 1 << max(bits)
+    expected = ["PARTITION", str(count), str(level), str((count * width).bit_length() - 1)]
+    require(next(lines, "").split() == expected, "declared macro partition and path resolution")
+    spans = []
+    for j, local_bits in enumerate(bits):
+        lo, hi = j * width, (j + 1) * width
+        fields = next(lines, "").split()
+        require(
+            len(fields) == 8
+            and fields[:5] == ["MACRO", str(j), str(lo), str(hi), str(local_bits)]
+            and tuple(map(word_number, fields[5:])) == (rounded(j * h), rounded((j + 1) * h), h),
+            "actual local clock, physical duration and both macro endpoints",
+        )
+        spans.append((lo, hi, local_bits))
+    return spans
+
+
+def macro_knots(spans, level, roots):
+    grid = spans[-1][1]
+    # The candidate exports 48-bit isolators. Round the independent, tighter bounds
+    # out to that precision before placing the two physical guard nodes.
+    den = 1 << 48
+    birth = F(math.floor(den * roots[0][0]), den)
+    death = F(math.ceil(den * roots[1][1]), den)
+    knots = set()
+    for lo, hi, bits in spans:
+        knots.update(range(lo, hi + 1, (hi - lo) >> level))
+        quantum = (hi - lo) >> bits
+        first = max(lo, math.floor(grid * birth / quantum) * quantum)
+        last = min(hi, math.ceil(grid * death / quantum) * quantum)
+        knots.update(range(first, last + 1, quantum))
+    return sorted(knots)
 
 
 def physical_rates(parameters, x, t, n, wn):
@@ -236,9 +288,9 @@ def check_face(fields, tick, stage, rates, path, parameters, coords, vertices):
         area > 0 and (1 - delta) ** 2 * area2 <= area**2 <= (1 + delta) ** 2 * area2,
         "positive rounded-cloud area error",
     )
-    normal_error = max(abs(ni - d / l) for ni, d in zip(n, edge) for l in length)
+    normal_error = max(abs(ni - d / bound) for ni, d in zip(n, edge) for bound in length)
     speed_numerator = dot(minus(coords[4], centroid), path.w)
-    speed_error = max(abs(wn - speed_numerator / l) for l in length)
+    speed_error = max(abs(wn - speed_numerator / bound) for bound in length)
     require(
         max(abs(a - b) for a, b in zip(x, centroid)) <= F(1, 10**14)
         and normal_error <= F(1, 10**10)
@@ -281,24 +333,31 @@ def interval_error(value, bounds, scale=None):
     }, error
 
 
-def verify(folder, raw, level, branch):
+def verify(folder, raw, level, branch, macro_count=None):
     p, c, a, m, hashes = original_bodies(folder)
     path = Trajectory(p, c)
     lines = iter(raw.decode("ascii").splitlines())
-    witness = path.clock(next(lines), level, branch)
-    stride = GRID >> level
+    require((macro_count is not None) == (branch == MACRO_MODE), "distinct macro clock mode")
+    spans = macro_spans(lines, path.dt, level, macro_count) if macro_count is not None else []
+    grid = spans[-1][1] if spans else GRID
+    witness = path.clock(next(lines), level, branch, spans)
     totals = list(ZERO)
     absolute = list(ZERO)
     previous = None
     hits = 0
     occupied_intervals = 0
     stages = 0
-    extra = extra_ticks(
-        20, level, witness, path.roots[0][0], path.roots[1][1],
-        CLOCK_MODES.index(branch),
-    )
-    for tick in heapq.merge(range(0, GRID + 1, stride), extra):
-        s = F(tick, GRID)
+    positive_ticks = []
+    if spans:
+        knots = macro_knots(spans, level, path.roots)
+        require(witness in knots, "compulsory local witness")
+    else:
+        extra = extra_ticks(
+            20, level, witness, path.roots[0][0], path.roots[1][1], CLOCK_MODES.index(branch)
+        )
+        knots = heapq.merge(range(0, grid + 1, grid >> level), extra)
+    for tick in knots:
+        s = F(tick, grid)
         exact_t = s * path.dt
         t = rounded(exact_t)
         moving = path.rounded_site(t)
@@ -323,15 +382,15 @@ def verify(folder, raw, level, branch):
             cloud[4] = moving
             vertices = reference(cloud, True)
             require(len(vertices) == 3, "positive all-site clipped triangle")
-            check_face(
-                face, tick, t, rates, path, p["field_parameters"], cloud, vertices
-            )
+            check_face(face, tick, t, rates, path, p["field_parameters"], cloud, vertices)
             hits += 1
+            if spans:
+                positive_ticks.append(tick)
         else:
             require(rates == ZERO, "absent face has zero rate in all channels")
         if previous:
             old, old_rates = previous
-            h = rounded(F(tick - old, GRID) * path.dt)
+            h = rounded(F(tick - old, grid) * path.dt)
             step = next(lines).split()
             require(
                 len(step) == 5
@@ -350,9 +409,7 @@ def verify(folder, raw, level, branch):
         stages += 1
     row = next(lines).split()
     require(
-        len(row) == 20
-        and row[:2] == ["EXCHANGE", str(hits)]
-        and next(lines, None) is None,
+        len(row) == 20 and row[:2] == ["EXCHANGE", str(hits)] and next(lines, None) is None,
         "complete accepted-branch report",
     )
     reported = list(map(word_number, row[2:]))
@@ -370,7 +427,21 @@ def verify(folder, raw, level, branch):
         for k in ("I_cent", "I_surface")
     }
     return {
-        "schema": "m2c-transient-analytic-exchange-comparison-v1",
+        "schema": "m2c-prescribed-macro-exchange-comparison-v1"
+        if spans
+        else "m2c-transient-analytic-exchange-comparison-v1",
+        **(
+            {
+                "macro_partition": {
+                    "count": macro_count,
+                    "grid": grid,
+                    "spans": list(map(list, spans)),
+                    "positive_ticks": positive_ticks,
+                }
+            }
+            if spans
+            else {}
+        ),
         "verified": True,
         "passed": hits > 0 and max(error_a, error_m) <= F(1, 100),
         "branch": branch,
@@ -385,9 +456,7 @@ def verify(folder, raw, level, branch):
         "Jcent": abs_mass,
         "signed_mass": signed,
         "signed": {k: float(value) for k, value in zip(NAMES, reported[: len(NAMES)])},
-        "time_absolute": {
-            k: float(value) for k, value in zip(NAMES, reported[len(NAMES) :])
-        },
+        "time_absolute": {k: float(value) for k, value in zip(NAMES, reported[len(NAMES) :])},
     }
 
 
@@ -396,15 +465,15 @@ if __name__ == "__main__":
     parser.add_argument("originals", type=Path)
     parser.add_argument("native", type=Path)
     parser.add_argument("level", type=int)
-    parser.add_argument("branch", choices=CLOCK_MODES)
+    parser.add_argument("branch", choices=(*CLOCK_MODES, MACRO_MODE))
     parser.add_argument("output", type=Path)
+    parser.add_argument("--macro-parts", type=int, choices=(1, 2, 4))
     args = parser.parse_args()
     report = verify(
         args.originals,
         gzip.decompress(args.native.read_bytes()),
         args.level,
         args.branch,
+        args.macro_parts,
     )
-    args.output.write_text(
-        json.dumps(report, sort_keys=True, indent=2, allow_nan=False) + "\n"
-    )
+    args.output.write_text(json.dumps(report, sort_keys=True, indent=2, allow_nan=False) + "\n")
