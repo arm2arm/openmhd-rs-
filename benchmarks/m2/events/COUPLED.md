@@ -84,3 +84,20 @@ An independent REANA replay reconstructed the cell updates and face exchanges fr
 The 148- and 293-interval runs passed the registered $10^{-4}$ agreement bound at the same endpoint, tick 349586 of 1048576. Both ran past the disappearance of the D–E face. The coarse clock sampled 61 distinct times inside the contact and the fine clock sampled 121. The largest gap between samples fell from 1.66% to 0.83% of the contact lifetime. The calculation covers the first 33.34% of the prescribed trajectory. [Comparison and exact bounds](../../../tests/reference/m2_event_stage_moments/60a562b249/matched-148-293.json)
 
 The independent comparison matched all 71,321 fine face-time records to the coarse run. Across the nine exchange channels, the largest scaled upper bound, including clock uncertainty, was $1.06\times10^{-7}$ for integrated area. At the endpoint the largest scaled gas-component difference in any cell was $1.97\times10^{-8}$ and the largest scaled magnetic-vector difference was $5.34\times10^{-9}$. The fine run's independent replay found a maximum relative swept-volume residual of $2.58\times10^{-15}$. [Fine stream, two independent reviews and comparison receipts](../../../tests/reference/m2_event_stage_moments/60a562b249/matched-148-293.tar.gz)
+
+## Oblique two-cell exchange control
+
+The six coordinate permutations of the 27-site irregular periodic fixture keep the physical state fixed in the laboratory. Each control advances one Heun step of duration $1/1024$ through the coupled solver with $\rho=p=1$, $\gamma=5/3$, $\mathbf v=(0.3,-0.2,0.4)$ and $\mathbf B=(0.2,0.1,-0.3)$. The mesh translates at $\mathbf w=(1/8,-1/4,1/16)$ and the gauge reference velocity is $\mathbf u=(1/16,1/4,-1/8)$. All velocities are in code units. [Fixture coordinates](../../../crates/mhd-vector-pot/tests/fixtures/m2c_shared_jitter.bits)
+
+For each face at both Heun stages, reconstruct its outward normal from the two generators and the periodic image. Let $v_n=\mathbf v\cdot\mathbf n$, $w_n=\mathbf w\cdot\mathbf n$, $B_n=\mathbf B\cdot\mathbf n$, $p_t=p+|\mathbf B|^2/2$ and $E=p/(\gamma-1)+\rho|\mathbf v|^2/2+|\mathbf B|^2/2$. The analytic rates per unit area, in the order saved by the solver, are
+
+$$
+\begin{aligned}
+F_\rho&=\rho(v_n-w_n),\\
+\mathbf F_m&=\rho\mathbf v(v_n-w_n)+p_t\mathbf n-B_n\mathbf B,\\
+F_E&=E(v_n-w_n)+p_t v_n-B_n(\mathbf v\cdot\mathbf B),\\
+\mathbf F_B&=\mathbf B(v_n-w_n)+B_n(\mathbf u-\mathbf v).
+\end{aligned}
+$$
+
+Compare each measured rate divided by face area to its analytic value with tolerance $10^{-10}\max(1,|F|)$. Check positive density and pressure at both stages and uniform primitive fields at the endpoint. Replay one accepted oblique face exchange through the production scatter with all other entries zero. Its two distinct owners must receive exactly opposite values in all eight channels and every other owner must receive zero. The full C01 campaign also requires prescribed deformation and evolution through a topology change to $t=0.1$. [Control source](../../../crates/mhd-vector-pot/tests/m2c_coupled/oblique.rs) · [C01 protocol](../../../docs/galaxy/MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies)
