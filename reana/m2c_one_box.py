@@ -21,6 +21,7 @@ MESHES = ("regular", "original", "fresh-a", "fresh-b")
 MOTIONS = ("fixed", "comoving", "deforming")
 COMPACT_DONOR = "compact-curvature-corrected-donor-v1"
 QUADRATIC_FACE = "quadratic-face-v1"
+SINGLE_TESSELLATION = "single-tessellation-v1"
 
 
 def transport_profile(selection):
@@ -32,6 +33,14 @@ def transport_profile(selection):
         profile = "openmhd-f01-quadratic-face-v1"
         return [QUADRATIC_FACE], profile, profile
     raise ValueError("unknown one-box transport profile")
+
+
+def reuse_epoch_ridges(selection):
+    if "geometry" not in selection:
+        return False
+    if selection["geometry"] == SINGLE_TESSELLATION:
+        return True
+    raise ValueError("unknown one-box geometry profile")
 
 
 def check(value, message):
@@ -115,6 +124,7 @@ def send(proc, command):
 
 def execute(selection):
     arguments, binary_schema, report_schema = transport_profile(selection)
+    reuse_ridges = reuse_epoch_ridges(selection)
     n, family, motion = selection["n"], selection["mesh"], selection["motion"]
     check(n in (8,16,32) and family in MESHES and motion in MOTIONS and selection["threads"]==2,
           "unregistered physical configuration")
@@ -132,7 +142,7 @@ def execute(selection):
     points = positions(n,family)
     w = (shear_velocity(points) if motion=="deforming" else
          np.broadcast_to(FLOW if motion=="comoving" else np.zeros(3),points.shape).copy())
-    mesh,cov,cv,cubic = epoch(points,w,motion,n,family,0.)
+    mesh,cov,cv,cubic = epoch(points,w,motion,n,family,0.,reuse_ridges=reuse_ridges)
     a0 = analytical(mesh["cell"])[0]
     initial_centroids = mesh["cell"].copy()
     initial_volumes = mesh["vol"].copy()
@@ -164,7 +174,7 @@ def execute(selection):
                 while t < 1.:
                     target = min(1., t + 0.90*bound)
                     check(t<target and diag["epoch_attempts"]<100000,"stalled deformation clock")
-                    mesh,cov,cv,cubic = epoch(points,w,motion,n,family,target)
+                    mesh,cov,cv,cubic = epoch(points,w,motion,n,family,target,reuse_ridges=reuse_ridges)
                     data=b"M2CFEND1"+encode_fields(mesh,cv,mean,cov)[8:]
                     Path("epoch.tmp").write_bytes(data)
                     os.replace("epoch.tmp","epoch.bin")

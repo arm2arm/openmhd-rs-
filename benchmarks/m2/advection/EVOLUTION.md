@@ -82,3 +82,9 @@ On the 32³ fixed jittered mesh the measured total error was 0.03999. The spatia
 A separate kinematic pilot evaluates a curvature-corrected slope on each cell's face neighbours. It compares the same fixed, deforming and rigid crossings against these original measurements. [Numerical definition and prospective pilot criteria](COMPACT_DONOR.md)
 
 A second pilot evaluates the donor's quadratic at each face centroid and removes the receiver's curvature from the face fit. [Operator and registered comparison](QUADRATIC_FACE_TRANSPORT.md)
+
+## Reusing the tessellation at each epoch
+
+The driver accepts `"geometry": "single-tessellation-v1"` to compute face covariances from the same periodic Voronoi diagram used to build the operator mesh. The original driver builds a second diagram for those covariances. The final analytic cell integrals still rebuild the geometry through the reference path. The existing six timed epoch comparisons recovered the same native input bytes and canonical face keys. [Geometry receipts](../../../tests/reference/m2c_compact_donor/8c145121d0/geometry-ridges.json)
+
+The full-crossing check replays the original 8³ deforming cases for the seed-20261122 zero-field mesh and the initially Cartesian imposed-field mesh. Each replay uses the original compiled solver, two CPU threads and 8 GiB. Compare the new initial input and every accepted or retried epoch hash, the complete timestep journal and the native endpoint bytes against its saved original. Each geometry must preserve every observed field and diagnostic. These replays establish geometry equivalence at the tested sizes. The registered transport convergence decision uses the existing physical thresholds.

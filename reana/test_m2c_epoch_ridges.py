@@ -4,10 +4,16 @@ from unittest.mock import patch
 import numpy as np
 import m2b_periodic_geometry as geometry
 import m2c_shared_face_spatial as spatial
-from m2c_one_box import FLOW, epoch, shear_velocity
+from m2c_one_box import FLOW, SINGLE_TESSELLATION, epoch, reuse_epoch_ridges, shear_velocity
 
 
 class EpochRidgeTests(unittest.TestCase):
+    def test_geometry_profile_is_opt_in_and_rejects_unregistered_names(self):
+        self.assertFalse(reuse_epoch_ridges({}))
+        self.assertTrue(reuse_epoch_ridges({"geometry": SINGLE_TESSELLATION}))
+        with self.assertRaises(ValueError):
+            reuse_epoch_ridges({"geometry": "single-tessellation"})
+
     def test_single_tessellation_preserves_every_native_word_and_centroid_velocity(self):
         n = 4
         points = spatial.positions(n, "fresh-a")
