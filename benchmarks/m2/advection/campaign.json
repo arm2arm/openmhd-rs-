@@ -1,0 +1,11 @@
+{
+  "benchmark": "F01",
+  "final_time": 1.0,
+  "resolutions": [8, 16, 32],
+  "motions": ["fixed", "comoving", "deforming"],
+  "meshes": ["regular", "original", "fresh-a", "fresh-b"],
+  "means": ["zero", "imposed"],
+  "resources": {"cpu_threads": 2, "memory": "8Gi", "timeout_seconds": 7200},
+  "command": "python3 -B m2c_one_box.py",
+  "outputs": ["result.json", "observations.npz", "trajectory.jsonl", "native.stderr"]
+}

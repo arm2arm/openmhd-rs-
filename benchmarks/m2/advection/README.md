@@ -19,6 +19,8 @@ python3 -B -m benchmarks.m2.advection.one_box < cells.json > reference.json
 
 The input schema is **openmhd-f01-cells-v1**. Supply time in $[0,1]$, mean named **zero** or **imposed**, and a list named **cells**. Each cell has its string **id**, a list of three-component **vertices**, and **outward_faces** indexing those vertices from zero. An optional three-component **frame** sets $V_{\rm ref}$. Vertex coordinates within each cell must share one periodic chart, including cells that cross a seam. Cell-average interval endpoints in the output are exact rational strings.
 
+The Rust driver evolves this initial condition through one box crossing and saves potential at the centroids, cell-average magnetic fields and the three dimensional divergence measurements. [Evolution and validation protocol](EVOLUTION.md).
+
 The calibration has two independently defined local Voronoi cells in each of three motions at times 0, 1/4, 1/2 and 1. One rectangular cell has unequal sides and a separable sinc reference. A second cell has a diagonal neighbour cutting off a tetrahedral corner. Its volume and centroid follow by subtracting that tetrahedron from the cube. During deformation the rectangular cell changes height and the cut face moves relative to its six axial neighbours. Each local cell has its own generating sites.
 
 The [F01 acceptance criteria](../../../docs/galaxy/MESH_3D_SPEC.md) require the evolved 8³, 16³ and 32³ fields, errors on the irregular meshes, rigid comoving drift, mean-field drift and dimensional divergence measurements. The analytic endpoint evaluator supplies reference values for those comparisons.
