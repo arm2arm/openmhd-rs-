@@ -311,6 +311,20 @@ impl PeriodicMhd3 {
         Self::assemble(domain, sites, velocity, model, initial, None)
     }
 
+    /// Initialize with the total conserved integrals on the solver's actual cells.
+    /// The caller supplies total energy including magnetic energy, centroid A and
+    /// the cleaning scalar. The operator reconstructs B from that A and the mean
+    /// field before the usual positive-pressure check.
+    pub fn from_conserved_integrals(
+        domain: Domain3,
+        sites: &[Generator3],
+        velocity: BTreeMap<CellId, Vec3>,
+        model: Model3,
+        initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<CellState3>,
+    ) -> Result<Self> {
+        Self::assemble_integrals(domain, sites, velocity, model, None, initial)
+    }
+
     /// Sample the material and potential on the same tessellation used by the
     /// solver. Add V |B|² / 2 to each gas-energy integral using its discrete
     /// cell-average B, including the configured mean field.
@@ -354,13 +368,23 @@ impl PeriodicMhd3 {
         initial: impl Fn(&CellGeometry3) -> Result<CellState3>,
         saved: Option<Continuation>,
     ) -> Result<Self> {
+        Self::assemble_integrals(domain, sites, velocity, model, saved, |geometry, owner| {
+            initial(geometry.cell(owner)?)
+        })
+    }
+
+    fn assemble_integrals(
+        domain: Domain3,
+        sites: &[Generator3],
+        velocity: BTreeMap<CellId, Vec3>,
+        model: Model3,
+        saved: Option<Continuation>,
+        initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<CellState3>,
+    ) -> Result<Self> {
         Self::assemble_catalog(domain, sites, velocity, model, saved, |epoch| {
-            let state = epoch
-                .support
-                .geometry()
-                .cells()
-                .iter()
-                .map(initial)
+            let geometry = epoch.support.geometry();
+            let state = (0..geometry.cells().len())
+                .map(|i| initial(geometry, geometry.cell_ref(i)?))
                 .collect::<Result<Vec<_>>>()?;
             let field =
                 epoch.magnetic_field(model.mean_field, state.iter().map(|s| s.potential))?;

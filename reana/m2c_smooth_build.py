@@ -88,10 +88,13 @@ if __name__ == "__main__":
     kind.add_argument("--kinetic-exchange", action="store_true")
     kind.add_argument("--event-initial", action="store_true")
     kind.add_argument("--event-face-moments", action="store_true")
+    kind.add_argument("--oblique-wave", action="store_true")
     kind.add_argument("--kinetic-contact", action="store_true")
     kind.add_argument("--prescribed-motion", action="store_true")
     args = parser.parse_args()
-    if args.prescribed_motion:
+    if args.oblique_wave:
+        main(example="m2c-alfven")
+    elif args.prescribed_motion:
         main(example="m2-motion-gcl", integration="shared_sweeps3", related_packages=("moving-mesh",),
              unit_prefix=("three_d::", "moving3::"))
     elif args.event_face_moments:

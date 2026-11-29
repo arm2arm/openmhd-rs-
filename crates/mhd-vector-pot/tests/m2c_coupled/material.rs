@@ -1,7 +1,8 @@
 use super::*;
 #[path = "../../examples/support/event_material.rs"]
 mod event_material;
-use event_material::{InitialFields, tetra_harmonic};
+use event_material::InitialFields;
+use mhd_vector_pot::benchmarks::harmonic::tetra_harmonic;
 use std::f64::consts::TAU;
 
 fn profile() -> InitialFields {

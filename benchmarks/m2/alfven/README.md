@@ -60,3 +60,24 @@ The first local assembly stopped at the import-only checkpoint after the ten con
 ```sh
 python3 -B benchmarks/m2/alfven/review_reference.py tests/reference/m2c_oblique_wave/a79e223d68
 ```
+
+## Coupled solver
+
+The `m2c-alfven` executable takes the original generator positions, windings and prescribed mesh velocities in the [motion catalog format](../../../crates/moving-mesh/src/three_d/motion_io.rs). For example, these commands initialize the travelling wave and evolve the standing wave on the supplied periodic mesh with four threads.
+
+```sh
+cargo run --release -p mhd-vector-pot --example m2c-alfven -- initial travelling catalog.txt 4
+cargo run --release -p mhd-vector-pot --example m2c-alfven -- evolve standing catalog.txt 4 128
+```
+
+The final argument of `evolve` sets the timestep cap to $T/128$ in this example. The solver also applies its CFL limit and clips the last step to the common represented time $T=1/\sqrt{14}$. The native smooth-step route accepts rigid motion and noncrossing Cartesian products of moving planes. A general deforming path needs coverage of interior topology events. The irregular periodic reference builder supports up to 512 owners.
+
+Initialization integrates $\rho$ and $\rho\mathbf v$ over each oriented Voronoi cell. For both waves the total energy density is uniform,
+
+$$
+E=\frac{p}{\gamma-1}+\frac{v_\parallel^2+1}{2}+0.1^2 .
+$$
+
+The solver stores $V_i E$ and samples the potential at the cell centroid. It then recovers pressure using the magnetic field reconstructed by the shared-face curl. This preserves the analytic total energy, including unresolved velocity and magnetic variation inside the cell. The native sampler integrates the sine and cosine on a fan of oriented tetrahedra in each owner's periodic chart. The proposed control compares a seam-crossing box and a skew tetrahedron against the independently measured references above. [Sampler](../../../crates/mhd-vector-pot/src/benchmarks/oblique3.rs) · [Solver and reference controls](../../../crates/mhd-vector-pot/tests/m2c_coupled/oblique_wave.rs)
+
+The output begins with the wave, thread count, cap count, final time, EOS, field scale, guide field, reference velocity and conservation scales. `SNAPSHOT` records identify the initial and final times. `CELL` retains the owner, winding, generator, centroid offset, volume, actual conserved state, potential, cleaning scalar, reconstructed field, density, pressure, analytic conserved state, analytic mean field, analytic centroid potential and three independent divergences. `POLYGON` retains every outward face fan in that owner's chart, with its peer and periodic image. `STAGE` records each accepted predictor and corrector with its true solve residual, GCL residual, minimum density and pressure, five gas totals, mean magnetic field, auxiliary origin, gauge offset and signed and absolute magnetic-energy transfers. Floating-point values use their binary64 hexadecimal words. The physical convergence campaign follows F01, F02 and C01. [C02 validation criteria](../../../docs/galaxy/MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies)
