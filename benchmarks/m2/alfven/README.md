@@ -183,3 +183,16 @@ python3 -B benchmarks/m2/alfven/evolution_inputs.py prepare 8 regular rigid \
   regular/outputs/catalog.txt regular/outputs/catalog.json \
   tests/reference/m2c_oblique_wave/1ef448a3a0/fixed-n8-catalogs.json prepared-rigid-8
 ```
+
+### Measuring an evolved wave on its final mesh
+
+The full-period comparison reads both endpoint snapshots and every predictor and corrector from the native run. It checks the accepted timesteps, follows each persistent generator through its periodic crossings, and reconstructs the final Voronoi cells from the exported binary64 positions. The original bins still cover the box when the evolved sites leave some bins empty. The farthest corner of each original bin bounds the distance to its assigned evolved site. A common translation keeps this bound tight for rigid motion. The comparison checks cell volumes, centroids, outward polygon vertices and both incidences of each shared face. [Endpoint geometry](jitter_geometry.py) · [Evolution comparison](review_evolution.py)
+
+On each reconstructed cell the comparison integrates the oblique Fourier mode and shifts its phase to the recorded physical time. It measures the volume-weighted vector magnetic error relative to the wave amplitude, the centroid vector-potential error, three divergence diagnostics, gas budgets and mean field. For each mesh, motion, wave and timestep cap it fits the magnetic convergence order at 16, 32 and 64 cells per axis and reports its standard error. The registered gates require order at least 1.8 and finest relative error at most 0.02. [C02 specification](../../../docs/galaxy/MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies)
+
+For an acquired run, `inputs` contains the original uploaded files and the restored logical catalog files. `outputs` contains the original `inputs.json`, `terminal.json` and `service.json` receipts, the native `result.json` and `stderr.txt`, and `stdout.gz` assembled in original part order. The comparator verifies the uploaded binary and mesh, compressed parts and raw stream before reporting a case. Use four reports from the same solver and timestep-cap family for one ladder.
+
+```sh
+PYTHONPATH=scripts python3 -B benchmarks/m2/alfven/review_evolution.py case inputs outputs n16.json --workers 4
+PYTHONPATH=scripts python3 -B benchmarks/m2/alfven/review_evolution.py ladder n8.json n16.json n32.json n64.json ladder.json
+```
