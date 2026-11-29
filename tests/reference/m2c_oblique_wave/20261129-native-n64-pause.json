@@ -1,0 +1,66 @@
+{
+  "cases": {
+    "standing": {
+      "native": {
+        "compressed_bytes": 368907404,
+        "compressed_sha256": "83486be21e69c6388d7835edeeb3c46c9ec9ab1c9210f1893f53d53676bc0564",
+        "counts": {
+          "CELL": 262144,
+          "END_SNAPSHOT": 1,
+          "POLYGON": 4141372,
+          "SNAPSHOT": 1,
+          "m2c-oblique-alfven-v1": 1
+        },
+        "native_manifest_sha256": "247c2ae8447e81fc2088c0756974a70b61d69e6a73be516a2965c185af4053cb",
+        "native_sha256": "05f032cedd931d00d228c2f9a70680a6a3f2c156a7acf77936efcd8699b99af6",
+        "returncode": 0,
+        "seconds": 1855.0396667188033,
+        "source": "69e5e1d2ea25737a608fdffc64d7274bdcb5b6b1",
+        "transport_parts": 528,
+        "uuid": "4482f2f2-6021-44c9-8bbd-4f1518f601df",
+        "workflow": "openmhd-m2c-c02-indexed-69e5e1d2-64-standing"
+      },
+      "reviewer": {
+        "input_count_including_spec": 1222,
+        "plan_sha256": "85dae81df14d5a674166dd7aace0a831bf9c84c6703f65f6185c5c623aec5e0f",
+        "spec_sha256": "e66d7f752c8d2740e615236f28c61e09fc22a1036b92f21107b1b5580111ce78",
+        "state": "created",
+        "upload_attempt_receipt_count": 1157,
+        "uuid": "1f38b9ad-6c8a-4c78-8554-423d59756c93"
+      }
+    },
+    "travelling": {
+      "native": {
+        "compressed_bytes": 369242233,
+        "compressed_sha256": "ef7f4166f7e3523791e904464ae06e2016a6bb140e43c8a187de70c5ee76ad7f",
+        "counts": {
+          "CELL": 262144,
+          "END_SNAPSHOT": 1,
+          "POLYGON": 4141372,
+          "SNAPSHOT": 1,
+          "m2c-oblique-alfven-v1": 1
+        },
+        "native_manifest_sha256": "9b126eda8358b83cf623b420d15f511971b80c7c5c94ca32a837a89ee2f8349f",
+        "native_sha256": "b6296c8f271caec659398192562e67582ad99cb39d16b9b6717ee46117006eb6",
+        "returncode": 0,
+        "seconds": 1853.4301808727905,
+        "source": "69e5e1d2ea25737a608fdffc64d7274bdcb5b6b1",
+        "transport_parts": 528,
+        "uuid": "82c54513-374d-4170-b66d-48ea0bd85a52",
+        "workflow": "openmhd-m2c-c02-indexed-69e5e1d2-64-travelling"
+      },
+      "reviewer": {
+        "input_count_including_spec": 1223,
+        "plan_sha256": "1d965b2968648c3738975db2dcdc11d396bd3ad81c62d5a8d9b9bc49f6217cec",
+        "spec_sha256": "3735f90e9af6313f8bcdf1216ca221f3af38c1faa4ebf88e58f768c91cb0136b",
+        "state": "created",
+        "upload_attempt_receipt_count": 1051,
+        "uuid": "0173d5fa-2c73-471c-b8ff-e00b15f76326"
+      }
+    }
+  },
+  "paired_comparison": "deferred",
+  "resolution": 64,
+  "schema": "openmhd-c02-native-initialization-pause-v1",
+  "snapshot_utc": "2026-11-29T11:59:53.920810+00:00"
+}

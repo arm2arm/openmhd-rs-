@@ -10,7 +10,7 @@ Research is paused at M2c, moving three-dimensional MHD. The immediate open ques
 | M2a and M2b | Static 3D Voronoi geometry and revision 2 of the static spatial operators have scoped acceptance. [M2a decision](../../tests/reference/m2a_static_geometry/acceptance.json) · [M2b decision](../../tests/reference/m2b_static_operators/acceptance.json) |
 | M2c prescribed motion (M02) | Six smooth shear trajectories and 54 transient shared-face paths passed the registered periodic checks. [Measurements and scope](https://github.com/arm2arm/openmhd-rs-/blob/d179112e8b01a6cc1a6c16f4c073ed9133070351/tests/reference/m2_prescribed_motion/20261129-m02.json) |
 | M2c original one-box transport (F01) | At the pause, all 48 crossings at 8³ and 16³, and 16 fixed or rigid crossings at 32³, had completed. Of 15 independently reviewed three-level comparisons, five passed and ten missed the divergence requirement. All 15 passed their magnetic-field and mean-field checks. [8³ outputs](../../tests/reference/m2c_one_box_transport/bc35d81047/physical-n8.json) · [16³ outputs](../../tests/reference/m2c_one_box_transport/bc35d81047/physical-n16.json) · [32³ fixed and rigid outputs](../../tests/reference/m2c_one_box_transport/bc35d81047/20261129-checkpoint/n32-fixed-and-comoving.json) · [Individual refinement decisions](../../tests/reference/m2c_one_box_transport/bc35d81047/ladders) |
-| M2c wave initialization (C02) | The independent comparisons passed at 16³ and 32³. At 64³ both native initializations finished. Their two independent comparisons were created and were still unstarted at pause. The standing and travelling native UUIDs are `4482f2f2-6021-44c9-8bbd-4f1518f601df` and `82c54513-374d-4170-b66d-48ea0bd85a52`. [Wave and motion research branch](https://github.com/arm2arm/openmhd-rs-/pull/64) |
+| M2c wave initialization (C02) | The independent comparisons passed at 16³ and 32³. At 64³ both native initializations finished. Their two independent comparisons were created and were still unstarted at pause. The standing and travelling native UUIDs are `4482f2f2-6021-44c9-8bbd-4f1518f601df` and `82c54513-374d-4170-b66d-48ea0bd85a52`. [Native output hashes and staged review identities](../../tests/reference/m2c_oblique_wave/20261129-native-n64-pause.json) · [Wave and motion research branch](https://github.com/arm2arm/openmhd-rs-/pull/64) |
 | M3 parallel reference | The global-timestep single-node MPI/Rayon comparisons and the separate MPI/OpenMP gravity-kernel measurements are recorded. Distributed tessellation, inter-node scaling and local timesteps remain open. [Parallel results](../M3_SINGLE_NODE_EXTENSION.md) · [Sparse halo results](../M3_SPARSE_HALOS.md) |
 
 ## Transport pilot and geometry timings
@@ -31,10 +31,31 @@ The compact donor improved both field errors at each resolution. Its mean-face a
 
 Reusing the first Voronoi diagram when computing polygon covariances produced byte-identical native geometry inputs at each of six measured epochs. The median epoch speedups ranged from 1.44× to 1.76× across 8³, 16³ and 32³. At 32³ the measured pairs were 6.07 s → 3.50 s and 13.65 s → 9.45 s. These timings cover geometry construction for one epoch. Whole-crossing runtime for this optimization is unmeasured. [Three controls, six timings and raw records](../../tests/reference/m2c_compact_donor/8c145121d0/geometry-ridges.json)
 
-## Running work and restart
+## Work running at the pause
 
-The authenticated REANA inventory at **11:59 UTC** identified eight running workflows. All eight were original 32³ F01 deforming crossings, one for each of four meshes and two mean fields. Ten local launchers were retired. Collection from this point uses only GETs against the recorded original UUIDs. Each of these crossings was launched with two CPU threads, 8 GiB and a 7,200-second command timeout. An unfinished trajectory gives the time reached and provides no final error or convergence verdict. [Frozen workflow inventory](../../tests/reference/m2c_one_box_transport/bc35d81047/20261129-checkpoint/inventory.json)
+The authenticated REANA inventory at **11:59 UTC** identified eight running workflows. All eight were original 32³ F01 deforming crossings, one for each of four meshes and two mean fields. Ten local launchers were retired. Subsequent collection used read-only requests against the recorded original UUIDs. Each of these crossings was launched with two CPU threads, 8 GiB and a 7,200-second command timeout. An unfinished trajectory gives the time reached and provides no final error or convergence verdict. [Frozen workflow inventory](../../tests/reference/m2c_one_box_transport/bc35d81047/20261129-checkpoint/inventory.json)
 
-1. Read the eight terminal records and their available outputs before considering further jobs. Match the original UUID and input hashes. Preserve interrupted trajectories as partial observations.
+## Outcomes of the eight running workflows
+
+REANA recorded the final terminal time at **13:03:02 UTC**. One workflow finished the full crossing and passed its individual checks. REANA marked seven workflows failed. The original campaign now has 65 complete endpoints from 72 cases. [Terminal states, artifact hashes and raw archives](../../tests/reference/m2c_one_box_transport/bc35d81047/20261129-checkpoint/n32-deforming.json)
+
+| 32³ mesh | Mean field | REANA outcome | Steps recorded | Last simulated time (target 1) | Normalized magnetic-field L1 |
+| --- | --- | --- | ---: | ---: | ---: |
+| regular | zero | failed | 328 | 0.72798 | — |
+| regular | imposed | failed | 327 | 0.72576 | — |
+| original | zero | failed | 310 | 0.58464 | — |
+| original | imposed | failed | 311 | 0.58658 | — |
+| fresh-a | zero | failed | 307 | 0.57270 | — |
+| fresh-a | imposed | failed | 311 | 0.58029 | — |
+| fresh-b | zero | failed | 315 | 0.59229 | — |
+| fresh-b | imposed | finished | 527 | 1.00000 | 0.04017 |
+
+The per-case step counts and last simulated times come directly from the complete lines of each original trajectory journal. Missing endpoints have no final magnetic-field error. The F01 refinement and full coupled M2c gates remain open.
+
+All seven failed backend jobs ran for 7,203–7,206 seconds against a 7,200-second command limit. REANA supplied failed statuses and job timestamps without a numeric process exit code. At the final server check, the project had zero running workflows. The 14 pending, one queued and 25 created workflows had the same UUIDs and states as at the pause. [Final server inventory and backend timing receipts](../../tests/reference/m2c_one_box_transport/bc35d81047/20261129-checkpoint/closeout.json)
+
+## Next session
+
+1. Use the three saved resolutions to review the deforming fresh-b crossing with an imposed mean field. Reconcile the geometry cost and the two-hour limit before retrying any of the seven incomplete 32³ cases.
 2. Use the two saved fixed compact-donor crossings for the independent paired comparisons. Investigate the increasing mean-face and cell least-squares divergence before expanding the pilot. The two unstarted compact pilot workspaces have base names of 65 and 67 characters. The host adapter accepts at most 63. Reconcile their existing UUIDs before any later launch.
 3. Two 64³ wave comparison workspaces have partially uploaded inputs. Check them against their existing staged hashes and UUIDs when resuming. Full F02, C01 and coupled C02 crossings depend on the F01 gate. The full moving-MHD merger remains open. [Transport research](https://github.com/arm2arm/openmhd-rs-/pull/63) · [Wave and motion research](https://github.com/arm2arm/openmhd-rs-/pull/64) · [F02 preparation](https://github.com/arm2arm/openmhd-rs-/pull/65)

@@ -1,0 +1,542 @@
+{
+  "active_at": "2026-11-29T11:59:53.920810+00:00",
+  "archives": [
+    {
+      "bytes": 60908,
+      "members": 8,
+      "name": "n32-original-deforming.tar.gz",
+      "sha256": "1d6961bb5a116c45b56ceecac61356bb12656086c85ee5568814408705292efe"
+    },
+    {
+      "bytes": 60555,
+      "members": 8,
+      "name": "n32-fresh-a-deforming.tar.gz",
+      "sha256": "1b3b7601772da94392f4b6c24b00f25570ded4c22c49d242f7b866fe6d394ee9"
+    },
+    {
+      "bytes": 8083337,
+      "members": 13,
+      "name": "n32-fresh-b-deforming.tar.gz",
+      "sha256": "f18adb198bf229241975b3546f096b8995cd57013066abb665e7ab9982286115"
+    },
+    {
+      "bytes": 60743,
+      "members": 8,
+      "name": "n32-regular-deforming.tar.gz",
+      "sha256": "df6bdba2872e2d35c2727218c2b6d731e83c409983521f0e96586609afda6f74"
+    }
+  ],
+  "case_count": 8,
+  "cases": {
+    "n32-fresh-a-deforming-imposed": {
+      "absent_on_server": [
+        "observations.npz",
+        "result.json"
+      ],
+      "accepted_steps": 311,
+      "artifacts": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "trajectory.jsonl": {
+          "bytes": 91483,
+          "sha256": "a795d6bab1a0207a5574f1389a865ef7de7934b6cbf737190f00ec937504f6a1"
+        }
+      },
+      "backend": {
+        "failed": {
+          "job_ids": [
+            "c6463777-c17d-4011-8870-9d70db2806ed"
+          ],
+          "total": 1
+        },
+        "finished": {
+          "job_ids": [],
+          "total": 0
+        },
+        "run_finished_at": "2026-11-29T13:01:28",
+        "run_started_at": "2026-11-29T11:01:19",
+        "running": {
+          "job_ids": [
+            "c6463777-c17d-4011-8870-9d70db2806ed"
+          ],
+          "total": 1
+        },
+        "status": "failed",
+        "total": {
+          "job_ids": [],
+          "total": 1
+        },
+        "uuid": "d37e1da3-8243-44bd-9965-97d845f34cbe",
+        "workflow": "openmhd-f01-c3ff2b0-5a4150551-n32-fresh-a-deforming-imposed.1"
+      },
+      "complete_lines": 312,
+      "endpoint_status": "failed",
+      "inputs": "2c6b519f25b554ab5fba13a4ff5b1701ed9fa7a14b522a9cc8fe783972aeea42",
+      "key": "n32-fresh-a-deforming-imposed",
+      "last_simulated_time": 0.5802879711262044,
+      "native_complete": null,
+      "native_passed": null,
+      "service_logs": {
+        "bytes": 1210,
+        "sha256": "545619e0fb327e5d44f552ac6bd254be07205fc527c67a7917dda4331be49e32"
+      },
+      "timeout_receipt": false,
+      "uuid": "d37e1da3-8243-44bd-9965-97d845f34cbe",
+      "workflow": "openmhd-f01-c3ff2b0-5a4150551-n32-fresh-a-deforming-imposed.1",
+      "workflow_spec_sha256": "f3f4e2cbeca4c0c2b4aca3b3d26f1bc4ee6a7bbc52eefc1b7365bf565034287d"
+    },
+    "n32-fresh-a-deforming-zero": {
+      "absent_on_server": [
+        "observations.npz",
+        "result.json"
+      ],
+      "accepted_steps": 307,
+      "artifacts": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "trajectory.jsonl": {
+          "bytes": 90313,
+          "sha256": "153739a3deea80299d38a24ea5e38ac31a1d33c34a071df4e2eadf26464223c1"
+        }
+      },
+      "backend": {
+        "failed": {
+          "job_ids": [
+            "c3ae7b2d-beba-470f-ba55-14d24f246c8e"
+          ],
+          "total": 1
+        },
+        "finished": {
+          "job_ids": [],
+          "total": 0
+        },
+        "run_finished_at": "2026-11-29T13:01:43",
+        "run_started_at": "2026-11-29T11:01:34",
+        "running": {
+          "job_ids": [
+            "c3ae7b2d-beba-470f-ba55-14d24f246c8e"
+          ],
+          "total": 1
+        },
+        "status": "failed",
+        "total": {
+          "job_ids": [],
+          "total": 1
+        },
+        "uuid": "c397a3cc-5b3b-4a9f-8666-182615051f19",
+        "workflow": "openmhd-f01-c3ff2b0-9ef6bcf84-n32-fresh-a-deforming-zero.1"
+      },
+      "complete_lines": 308,
+      "endpoint_status": "failed",
+      "inputs": "76f0d761e0c33868524eef2d04e5a1ed82ef2b3e2da9a0cb32929c71e4c268cd",
+      "key": "n32-fresh-a-deforming-zero",
+      "last_simulated_time": 0.5726964022489224,
+      "native_complete": null,
+      "native_passed": null,
+      "service_logs": {
+        "bytes": 1210,
+        "sha256": "a6bff6891bc3a22ffbc1cb880145d510ae02663755dc8273ca76abe99a181e5e"
+      },
+      "timeout_receipt": false,
+      "uuid": "c397a3cc-5b3b-4a9f-8666-182615051f19",
+      "workflow": "openmhd-f01-c3ff2b0-9ef6bcf84-n32-fresh-a-deforming-zero.1",
+      "workflow_spec_sha256": "f3f4e2cbeca4c0c2b4aca3b3d26f1bc4ee6a7bbc52eefc1b7365bf565034287d"
+    },
+    "n32-fresh-b-deforming-imposed": {
+      "absent_on_server": [],
+      "accepted_steps": 527,
+      "artifacts": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 7995726,
+          "sha256": "f8e3ae00162a1edc3ed80ba07b48375b7ac8f848787176360e7e13814ea94085"
+        },
+        "result.json": {
+          "bytes": 4142,
+          "sha256": "35fa4e117685ed7a7f524614d43c4d113afec7440aeb51768ef6aa555ac06fd1"
+        },
+        "trajectory.jsonl": {
+          "bytes": 154606,
+          "sha256": "0bda756da7eeeffd3e8f52f5b9a1e51650a566380519f2e526dc0e963600a595"
+        }
+      },
+      "backend": {
+        "failed": {
+          "job_ids": [],
+          "total": 0
+        },
+        "finished": {
+          "job_ids": [
+            "f8597a4d-2ece-4b2d-833f-7552d2866475"
+          ],
+          "total": 1
+        },
+        "run_finished_at": "2026-11-29T12:28:02",
+        "run_started_at": "2026-11-29T11:03:06",
+        "running": {
+          "job_ids": [
+            "f8597a4d-2ece-4b2d-833f-7552d2866475"
+          ],
+          "total": 1
+        },
+        "status": "finished",
+        "total": {
+          "job_ids": [],
+          "total": 1
+        },
+        "uuid": "8e37f188-f6ea-438e-9b53-4e1514f00d24",
+        "workflow": "openmhd-f01-c3ff2b0-54b88c587-n32-fresh-b-deforming-imposed.1"
+      },
+      "complete_lines": 529,
+      "endpoint_status": "finished",
+      "inputs": "b0bde453b4a8ac26da229fc1c06cf163308f1657c937d4d64641dea5c297dc03",
+      "key": "n32-fresh-b-deforming-imposed",
+      "last_simulated_time": 1.0,
+      "metrics": {
+        "checks": {
+          "all_stage_mean": true,
+          "compensated_endpoint_means": true,
+          "differential_motion": true,
+          "finest_l1": true,
+          "reference_enclosure": true,
+          "uniform_gauge": true
+        },
+        "divergence": {
+          "cell_ls": {
+            "l1": 0.38414945995963373,
+            "maximum": 2.6168916150058052,
+            "rms": 0.5021128758165783,
+            "signed_mean": -0.00020777433189677144
+          },
+          "face_limited": {
+            "l1": 0.4378919513706521,
+            "maximum": 5.713264505411804,
+            "rms": 0.5781079676894159,
+            "signed_mean": -7.518942066186973e-17
+          },
+          "face_mean": {
+            "l1": 1.4744523971529913,
+            "maximum": 13.043897531072016,
+            "rms": 1.9992228502873186,
+            "signed_mean": 2.938187887435717e-17
+          }
+        },
+        "max_component_mean_error_over_initial_scale": 1.3782403619675238e-15,
+        "normalized_b_l1": 0.04017351790538909,
+        "reduced_a_l1": 0.030220740630261554,
+        "steps": 527,
+        "time": 1.0
+      },
+      "native_complete": true,
+      "native_passed": true,
+      "report_schema": "openmhd-f01-evolution-v1",
+      "uuid": "8e37f188-f6ea-438e-9b53-4e1514f00d24",
+      "workflow": "openmhd-f01-c3ff2b0-54b88c587-n32-fresh-b-deforming-imposed.1",
+      "workflow_spec_sha256": "f3f4e2cbeca4c0c2b4aca3b3d26f1bc4ee6a7bbc52eefc1b7365bf565034287d"
+    },
+    "n32-fresh-b-deforming-zero": {
+      "absent_on_server": [
+        "observations.npz",
+        "result.json"
+      ],
+      "accepted_steps": 315,
+      "artifacts": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "trajectory.jsonl": {
+          "bytes": 92600,
+          "sha256": "490a881d63f36dad2302a75e422845e9d2493309728c1cbe0d70265a7798db01"
+        }
+      },
+      "backend": {
+        "failed": {
+          "job_ids": [
+            "cb3ce073-6650-400c-a614-69841e343519"
+          ],
+          "total": 1
+        },
+        "finished": {
+          "job_ids": [],
+          "total": 0
+        },
+        "run_finished_at": "2026-11-29T13:03:02",
+        "run_started_at": "2026-11-29T11:02:50",
+        "running": {
+          "job_ids": [
+            "cb3ce073-6650-400c-a614-69841e343519"
+          ],
+          "total": 1
+        },
+        "status": "failed",
+        "total": {
+          "job_ids": [],
+          "total": 1
+        },
+        "uuid": "0b709957-e281-48fc-8039-fc5320fbe835",
+        "workflow": "openmhd-f01-c3ff2b0-9848759a0-n32-fresh-b-deforming-zero.1"
+      },
+      "complete_lines": 316,
+      "endpoint_status": "failed",
+      "inputs": "cfecd09d293d46ad32ef989a01928db1abdbf96af35e896d80dd660e003e8ab7",
+      "key": "n32-fresh-b-deforming-zero",
+      "last_simulated_time": 0.592291060905747,
+      "native_complete": null,
+      "native_passed": null,
+      "service_logs": {
+        "bytes": 1210,
+        "sha256": "293a1bf8aa1478ecfc4123fdf77ae75e76a21a45615dc2ab4181e0a859aeb5da"
+      },
+      "timeout_receipt": false,
+      "uuid": "0b709957-e281-48fc-8039-fc5320fbe835",
+      "workflow": "openmhd-f01-c3ff2b0-9848759a0-n32-fresh-b-deforming-zero.1",
+      "workflow_spec_sha256": "f3f4e2cbeca4c0c2b4aca3b3d26f1bc4ee6a7bbc52eefc1b7365bf565034287d"
+    },
+    "n32-original-deforming-imposed": {
+      "absent_on_server": [
+        "observations.npz",
+        "result.json"
+      ],
+      "accepted_steps": 311,
+      "artifacts": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "trajectory.jsonl": {
+          "bytes": 91415,
+          "sha256": "35c132cc6e223bd560a59734ecf67ec463aea9b6c736e95323b50a37cbfcc1ec"
+        }
+      },
+      "backend": {
+        "failed": {
+          "job_ids": [
+            "62d01bcf-3a0d-4336-90ba-637a26a0c761"
+          ],
+          "total": 1
+        },
+        "finished": {
+          "job_ids": [],
+          "total": 0
+        },
+        "run_finished_at": "2026-11-29T13:00:11",
+        "run_started_at": "2026-11-29T11:00:03",
+        "running": {
+          "job_ids": [
+            "62d01bcf-3a0d-4336-90ba-637a26a0c761"
+          ],
+          "total": 1
+        },
+        "status": "failed",
+        "total": {
+          "job_ids": [],
+          "total": 1
+        },
+        "uuid": "f0553ef0-9333-46a5-a488-f795e7d9e2a3",
+        "workflow": "openmhd-f01-c3ff2b0-dd64872f1-n32-original-deforming-imposed.1"
+      },
+      "complete_lines": 312,
+      "endpoint_status": "failed",
+      "inputs": "62c488e59fd1f31bc188fa769a02acd5047c0dcaf57e2ecc2fb51d862716fd7d",
+      "key": "n32-original-deforming-imposed",
+      "last_simulated_time": 0.5865799145425874,
+      "native_complete": null,
+      "native_passed": null,
+      "service_logs": {
+        "bytes": 1210,
+        "sha256": "07168e6df81074422a629cb7d098a0d8e296fa1faece75030d1f4411f5522a96"
+      },
+      "timeout_receipt": false,
+      "uuid": "f0553ef0-9333-46a5-a488-f795e7d9e2a3",
+      "workflow": "openmhd-f01-c3ff2b0-dd64872f1-n32-original-deforming-imposed.1",
+      "workflow_spec_sha256": "f3f4e2cbeca4c0c2b4aca3b3d26f1bc4ee6a7bbc52eefc1b7365bf565034287d"
+    },
+    "n32-original-deforming-zero": {
+      "absent_on_server": [
+        "observations.npz",
+        "result.json"
+      ],
+      "accepted_steps": 310,
+      "artifacts": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "trajectory.jsonl": {
+          "bytes": 91123,
+          "sha256": "a30de7b2833706ee57afdf5c362591c598f76a2c96e8cafd13f90920ecc5a830"
+        }
+      },
+      "backend": {
+        "failed": {
+          "job_ids": [
+            "ee4ce28d-a0a1-4503-9913-ab461c3b442a"
+          ],
+          "total": 1
+        },
+        "finished": {
+          "job_ids": [],
+          "total": 0
+        },
+        "run_finished_at": "2026-11-29T12:59:56",
+        "run_started_at": "2026-11-29T10:59:48",
+        "running": {
+          "job_ids": [
+            "ee4ce28d-a0a1-4503-9913-ab461c3b442a"
+          ],
+          "total": 1
+        },
+        "status": "failed",
+        "total": {
+          "job_ids": [],
+          "total": 1
+        },
+        "uuid": "acc3a0ee-b77e-486a-99da-670b663aa6db",
+        "workflow": "openmhd-f01-c3ff2b0-acfb66601-n32-original-deforming-zero.1"
+      },
+      "complete_lines": 311,
+      "endpoint_status": "failed",
+      "inputs": "01d217d38dd0374ebb4315b35b9faf38ad1814c811779521ef91d89befa0dc69",
+      "key": "n32-original-deforming-zero",
+      "last_simulated_time": 0.5846432657799426,
+      "native_complete": null,
+      "native_passed": null,
+      "service_logs": {
+        "bytes": 1210,
+        "sha256": "07840bc552aef8518fe94e48096b3f4155a14ba7e366f177a59774793708c6fc"
+      },
+      "timeout_receipt": false,
+      "uuid": "acc3a0ee-b77e-486a-99da-670b663aa6db",
+      "workflow": "openmhd-f01-c3ff2b0-acfb66601-n32-original-deforming-zero.1",
+      "workflow_spec_sha256": "f3f4e2cbeca4c0c2b4aca3b3d26f1bc4ee6a7bbc52eefc1b7365bf565034287d"
+    },
+    "n32-regular-deforming-imposed": {
+      "absent_on_server": [
+        "observations.npz",
+        "result.json"
+      ],
+      "accepted_steps": 327,
+      "artifacts": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "trajectory.jsonl": {
+          "bytes": 96462,
+          "sha256": "e9a0f6f738f08a5a724e868d9c164bee975e6854a4cfecc7fe0e2f4367c5a1d8"
+        }
+      },
+      "backend": {
+        "failed": {
+          "job_ids": [
+            "f0d5c618-682b-415e-b728-6975ad061c36"
+          ],
+          "total": 1
+        },
+        "finished": {
+          "job_ids": [],
+          "total": 0
+        },
+        "run_finished_at": "2026-11-29T12:58:14",
+        "run_started_at": "2026-11-29T10:58:06",
+        "running": {
+          "job_ids": [
+            "f0d5c618-682b-415e-b728-6975ad061c36"
+          ],
+          "total": 1
+        },
+        "status": "failed",
+        "total": {
+          "job_ids": [],
+          "total": 1
+        },
+        "uuid": "59c84c6d-6727-4d56-a862-c449796b79c0",
+        "workflow": "openmhd-f01-c3ff2b0-70934aa63-n32-regular-deforming-imposed.1"
+      },
+      "complete_lines": 328,
+      "endpoint_status": "failed",
+      "inputs": "3c37c4455e92ff09bc3564bc49a6a7443e4fe87c39774c1059b3b9c95d7c351c",
+      "key": "n32-regular-deforming-imposed",
+      "last_simulated_time": 0.7257642405835029,
+      "native_complete": null,
+      "native_passed": null,
+      "service_logs": {
+        "bytes": 1210,
+        "sha256": "4a25308dd12320e83de353b4de8345fb157224fab5832aab9220e9292b92df49"
+      },
+      "timeout_receipt": false,
+      "uuid": "59c84c6d-6727-4d56-a862-c449796b79c0",
+      "workflow": "openmhd-f01-c3ff2b0-70934aa63-n32-regular-deforming-imposed.1",
+      "workflow_spec_sha256": "f3f4e2cbeca4c0c2b4aca3b3d26f1bc4ee6a7bbc52eefc1b7365bf565034287d"
+    },
+    "n32-regular-deforming-zero": {
+      "absent_on_server": [
+        "observations.npz",
+        "result.json"
+      ],
+      "accepted_steps": 328,
+      "artifacts": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "trajectory.jsonl": {
+          "bytes": 96755,
+          "sha256": "98e81818145ced7ad687c4dd35480642fd912039d36060c7b748d02df9729690"
+        }
+      },
+      "backend": {
+        "failed": {
+          "job_ids": [
+            "a4cd0b29-3b9c-4e4b-b2fc-4e54e757a1a0"
+          ],
+          "total": 1
+        },
+        "finished": {
+          "job_ids": [],
+          "total": 0
+        },
+        "run_finished_at": "2026-11-29T12:57:56",
+        "run_started_at": "2026-11-29T10:57:47",
+        "running": {
+          "job_ids": [
+            "a4cd0b29-3b9c-4e4b-b2fc-4e54e757a1a0"
+          ],
+          "total": 1
+        },
+        "status": "failed",
+        "total": {
+          "job_ids": [],
+          "total": 1
+        },
+        "uuid": "dc85dd90-ecdf-4e24-87e6-a8cfd4ab2a08",
+        "workflow": "openmhd-f01-c3ff2b0-5293c84e6-n32-regular-deforming-zero.1"
+      },
+      "complete_lines": 329,
+      "endpoint_status": "failed",
+      "inputs": "da83ffba9b1e8a7b7946e81f14f6afcda43a837d36286758e04b1efb3ebc23a2",
+      "key": "n32-regular-deforming-zero",
+      "last_simulated_time": 0.727983933811771,
+      "native_complete": null,
+      "native_passed": null,
+      "service_logs": {
+        "bytes": 1210,
+        "sha256": "ae9ade46a47395a4375b52a15fa06bf326b26f4872ffdfeff4186711484a18d3"
+      },
+      "timeout_receipt": false,
+      "uuid": "dc85dd90-ecdf-4e24-87e6-a8cfd4ab2a08",
+      "workflow": "openmhd-f01-c3ff2b0-5293c84e6-n32-regular-deforming-zero.1",
+      "workflow_spec_sha256": "f3f4e2cbeca4c0c2b4aca3b3d26f1bc4ee6a7bbc52eefc1b7365bf565034287d"
+    }
+  },
+  "physical_release_sha256": "375cd32dc704904a542dcefa77498bb6dbcc6f7859cb879c7e1388318e0ae726",
+  "schema": "openmhd-f01-pause-drain-v1"
+}
