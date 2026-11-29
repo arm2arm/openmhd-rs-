@@ -104,11 +104,17 @@ impl FrozenEventBranch3<'_> {
             interval.end.elapsed_arg,
         )?;
         let end = Epoch::new(self.base.geometry().domain(), &sites, &self.base.velocity)?;
+        let parent_epoch = self.base.geometry().epoch();
+        let clock = self.clock;
         let (report, (ledger, predictor)) = self.trial.advance_to::<false, _>(
             interval.step_arg,
             interval.end.time_arg,
             end,
-            |s| Ok((HeunFaceLedger3::capture(s)?, PredictorState3::capture(s)?)),
+            |s| {
+                let ledger =
+                    HeunFaceLedger3::capture(s)?.on_clock(clock, interval, parent_epoch)?;
+                Ok((ledger, PredictorState3::capture(s)?))
+            },
         )?;
         self.cursor += 1;
         Ok(Some(EventStep3 {

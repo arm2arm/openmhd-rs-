@@ -147,6 +147,33 @@ impl DyadicClock3 {
         })
     }
 
+    /// Enclose the signed difference between the actual Heun step and the
+    /// exact physical duration H * (end - begin) / 2^bits.
+    pub fn step_roundoff(&self, begin: u32, end: u32) -> Result<[f64; 2]> {
+        let step = self.interval(begin, end)?.step_arg;
+        let ticks = end - begin;
+        let fraction = f64::from(ticks) / f64::from(self.ticks());
+        let residual = (-self.duration).mul_add(fraction, step);
+        let expected = D::from_f64(self.duration).mul(&D::dyadic(u64::from(ticks), self.bits))?;
+        let exact = D::from_f64(step).sub(&expected)?;
+        // The fused residual has one rounding. A residual below the normal
+        // range can need two adjacent words, even when the rounded value is zero.
+        let above = |x: f64| {
+            if x == 0. {
+                f64::from_bits(1)
+            } else if x < 0. {
+                f64::from_bits(x.to_bits() - 1)
+            } else {
+                f64::from_bits(x.to_bits() + 1)
+            }
+        };
+        Ok(match exact.cmp(&D::from_f64(residual))? {
+            Ordering::Less => [-above(-residual), residual],
+            Ordering::Equal => [residual; 2],
+            Ordering::Greater => [residual, above(residual)],
+        })
+    }
+
     /// Uniform nodes and compulsory interior stages on one common grid.
     pub fn branch(&self, level: u8, witnesses: &[u32]) -> Result<Vec<u32>> {
         if !(8..=self.bits).contains(&level)

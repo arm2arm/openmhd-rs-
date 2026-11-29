@@ -17,6 +17,8 @@ mod restart;
 mod spatial;
 #[path = "m2c_coupled/temporal.rs"]
 mod temporal;
+#[path = "m2c_coupled/tick_bins.rs"]
+mod tick_bins;
 
 fn sites() -> Vec<Generator3> {
     (0..27)

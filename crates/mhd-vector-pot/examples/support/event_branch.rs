@@ -12,15 +12,26 @@ use moving_mesh::three_d::{
 };
 use std::{collections::BTreeMap, io::Write};
 
+pub struct BranchOutput {
+    pub level: u8,
+    pub steps: String,
+    pub sampling: FaceSampling3,
+    pub exposure_bins: bool,
+}
+
 pub fn run(
     out: &mut impl Write,
     sim: &PeriodicMhd3,
     velocity: &BTreeMap<CellId, Vec3>,
     duration: f64,
-    level: u8,
-    prefix: &str,
-    sampling: FaceSampling3,
+    config: BranchOutput,
 ) -> Result<()> {
+    let BranchOutput {
+        level,
+        steps,
+        sampling,
+        exposure_bins,
+    } = config;
     let g = sim.geometry();
     let sites = g.cells().iter().map(|c| c.generator).collect::<Vec<_>>();
     if sites.len() != 69
@@ -94,10 +105,10 @@ pub fn run(
     let compulsory = a.compulsory_ticks(clock, level, tick, sampling)?;
     let mut branch = sim.event_branch(clock, level, &compulsory)?;
     let total = branch.knots().len() - 1;
-    let count = if prefix == "full" {
+    let count = if steps == "full" {
         total
     } else {
-        prefix.parse()?
+        steps.parse()?
     };
     if count == 0 || count > total {
         return Err("invalid requested branch interval count".into());
@@ -248,6 +259,27 @@ pub fn run(
                             selected += 1;
                         }
                     }
+                }
+            }
+        }
+        if exposure_bins {
+            // Split at an actual interior tick where available. A one-tick
+            // interval has one bin; its accepted weights are never duplicated.
+            let middle = left + (right - left) / 2;
+            for (begin, end) in [(left, middle), (middle, right)] {
+                if begin < end {
+                    let bin = step.ledger.exposure_ticks(de, begin, end)?;
+                    write!(out, "DE_BIN {left} {right} {begin} {end}")?;
+                    words(
+                        out,
+                        bin.step_roundoff
+                            .into_iter()
+                            .chain([bin.physical.area_time, bin.area_clock_bound])
+                            .chain(bin.physical.signed)
+                            .chain(bin.physical.absolute_net)
+                            .chain(bin.gcl_exchange)
+                            .chain(bin.flux_clock_bound),
+                    )?;
                 }
             }
         }

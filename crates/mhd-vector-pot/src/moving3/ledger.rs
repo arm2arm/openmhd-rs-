@@ -1,7 +1,9 @@
 //! Time-resolved exposure of the numerical face flux on accepted periodic Heun steps.
+mod ticks;
 use super::{AcceptedStages, Result};
 use moving_mesh::three_d::{FaceKey3, GeometryEpoch3};
 use std::collections::BTreeMap;
+pub use ticks::EventFaceBin3;
 
 /// A missing endpoint face has zero sampled rate. Its real owner states still
 /// enter the swept-volume correction through SharedSweeps3::exchanges.
@@ -64,6 +66,7 @@ pub struct HeunFaceLedger3 {
     end: f64,
     dt: f64,
     epochs: [GeometryEpoch3; 2],
+    event: Option<ticks::EventLedgerTime3>,
     faces: BTreeMap<FaceKey3, HeunFaceExchange3>,
 }
 
@@ -126,6 +129,7 @@ impl HeunFaceLedger3 {
             end: s.end_time,
             dt: s.dt,
             epochs: [first.epoch(), s.endpoint.epoch()],
+            event: None,
             faces,
         })
     }
@@ -145,17 +149,27 @@ impl HeunFaceLedger3 {
         if !(self.start <= start && start <= end && end <= self.end) {
             return Err("face exposure bin outside the accepted timestep".into());
         }
-        let mut result = FaceExposure3::default();
-        let Some(face) = self.faces.get(&key) else {
-            return Ok(result);
-        };
         if start == end {
-            return Ok(result);
+            return Ok(FaceExposure3::default());
         }
         let span = self.end - self.start;
         let from = (start - self.start) / span;
         let to = (end - self.start) / span;
         let width = self.dt * ((end - start) / span);
+        self.integrate_fraction(key, from, to, width)
+    }
+
+    fn integrate_fraction(
+        &self,
+        key: FaceKey3,
+        from: f64,
+        to: f64,
+        width: f64,
+    ) -> Result<FaceExposure3> {
+        let mut result = FaceExposure3::default();
+        let Some(face) = self.faces.get(&key) else {
+            return Ok(result);
+        };
         for k in 0..8 {
             let a = interpolate(face.old.rate[k], face.predictor.rate[k], from);
             let b = interpolate(face.old.rate[k], face.predictor.rate[k], to);

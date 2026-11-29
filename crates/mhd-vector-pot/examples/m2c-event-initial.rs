@@ -7,7 +7,7 @@ mod event_material;
 mod event_stage;
 use event_material::InitialFields;
 use mhd_vector_pot::moving3::{PeriodicMhd3, Result};
-use moving_mesh::three_d::{Boundary3, Image3, kinetic::clock::FaceSampling3, motion_io};
+use moving_mesh::three_d::{Boundary3, Image3, motion_io};
 use std::io::{self, Write};
 
 fn words(out: &mut impl Write, values: impl IntoIterator<Item = f64>) -> io::Result<()> {
@@ -19,6 +19,7 @@ fn words(out: &mut impl Write, values: impl IntoIterator<Item = f64>) -> io::Res
 
 fn main() -> Result<()> {
     let mut args = std::env::args().skip(1).peekable();
+    let exposure_bins = args.next_if(|x| x == "--exposure-bins").is_some();
     let inspect = if args.next_if(|x| x == "--inspect-tick").is_some() {
         Some(
             args.next()
@@ -31,11 +32,19 @@ fn main() -> Result<()> {
     let branch = if inspect.is_none() && args.next_if(|x| x == "--branch").is_some() {
         let level = args.next().ok_or("missing branch level")?.parse()?;
         let steps = args.next().ok_or("missing branch interval count or full")?;
-        let sampling: FaceSampling3 = args.next().ok_or("missing face sampling mode")?.parse()?;
-        Some((level, steps, sampling))
+        let sampling = args.next().ok_or("missing face sampling mode")?.parse()?;
+        Some(event_branch::BranchOutput {
+            level,
+            steps,
+            sampling,
+            exposure_bins,
+        })
     } else {
         None
     };
+    if exposure_bins && branch.is_none() {
+        return Err("--exposure-bins requires --branch".into());
+    }
     let mut word = || -> Result<f64> {
         let s = args.next().ok_or("missing S20 parameter word")?;
         if s.len() != 16 || !s.bytes().all(|c| c.is_ascii_hexdigit()) {
@@ -127,8 +136,8 @@ fn main() -> Result<()> {
     {
         return Err("initial periodic volume, mass or pressure failed its registered check".into());
     }
-    if let Some((level, steps, sampling)) = branch {
-        event_branch::run(&mut out, &sim, &velocity, dt, level, &steps, sampling)?;
+    if let Some(config) = branch {
+        event_branch::run(&mut out, &sim, &velocity, dt, config)?;
     }
     Ok(())
 }
