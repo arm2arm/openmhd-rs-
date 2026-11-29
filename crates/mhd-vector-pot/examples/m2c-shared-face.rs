@@ -7,7 +7,7 @@ use moving_mesh::{
     parallel,
     three_d::{
         fit::{FitOrder3, SampleKey3},
-        operator_mesh::MeshFit3,
+        operator_mesh::{MeshFit3, OperatorMesh3},
         *,
     },
 };
