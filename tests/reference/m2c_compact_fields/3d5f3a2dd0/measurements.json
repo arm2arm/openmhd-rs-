@@ -1,0 +1,622 @@
+{
+  "meshes": {
+    "n8-original-sphere": {
+      "cells": 512,
+      "face_fan_sha256": "d935de6d96981283897a649aa1cc62407ce0f0e30c679ecfd081911c2710025b",
+      "faces": 4063,
+      "family": "original",
+      "field": "sphere",
+      "max_evaluations_per_triangle": 229,
+      "maximum": [
+        0.004112998541857178,
+        0.0034274704960057614,
+        0.002477404697138441
+      ],
+      "maximum_component_width": 5.489430559391757e-09,
+      "maximum_relative_oriented_closure": 3.8653115794407034e-16,
+      "maximum_relative_volume_discrepancy": 6.661338147750939e-16,
+      "minimum": [
+        -0.003626349529687494,
+        -0.003418195230713319,
+        -0.002214493918822909
+      ],
+      "n": 8,
+      "periodic_flux_lower": [
+        -1.3901273324017227e-10,
+        -1.0451490274965806e-10,
+        -7.603444785316341e-11
+      ],
+      "periodic_flux_upper": [
+        1.3901273324414273e-10,
+        1.0451490274923454e-10,
+        7.603444785157523e-11
+      ],
+      "time": 1,
+      "triangle_evaluations": 18861,
+      "triangles": 21306
+    },
+    "n8-original-tube-x": {
+      "cells": 512,
+      "face_fan_sha256": "d935de6d96981283897a649aa1cc62407ce0f0e30c679ecfd081911c2710025b",
+      "faces": 4063,
+      "family": "original",
+      "field": "tube_x",
+      "max_evaluations_per_triangle": 4957,
+      "maximum": [
+        1.3599985497973591e-14,
+        0.0009540519850341775,
+        0.0009576127002961703
+      ],
+      "maximum_component_width": 1.0539212354991178e-08,
+      "maximum_relative_oriented_closure": 3.8653115794407034e-16,
+      "maximum_relative_volume_discrepancy": 6.661338147750939e-16,
+      "minimum": [
+        -1.3599985497973591e-14,
+        -0.000959729855957147,
+        -0.0009604247332670184
+      ],
+      "n": 8,
+      "periodic_flux_lower": [
+        -1.616655148556756e-15,
+        -1.1862762101699139e-09,
+        -1.2371527669733922e-09
+      ],
+      "periodic_flux_upper": [
+        1.616655148556756e-15,
+        1.1862762101705492e-09,
+        1.2371527669845624e-09
+      ],
+      "time": 1,
+      "triangle_evaluations": 1127031,
+      "triangles": 21306
+    },
+    "n8-original-tube-y": {
+      "cells": 512,
+      "face_fan_sha256": "d935de6d96981283897a649aa1cc62407ce0f0e30c679ecfd081911c2710025b",
+      "faces": 4063,
+      "family": "original",
+      "field": "tube_y",
+      "max_evaluations_per_triangle": 5101,
+      "maximum": [
+        0.0009514943428748503,
+        1.3638558142492498e-14,
+        0.000961594174550701
+      ],
+      "maximum_component_width": 1.0881109772323955e-08,
+      "maximum_relative_oriented_closure": 3.8653115794407034e-16,
+      "maximum_relative_volume_discrepancy": 6.661338147750939e-16,
+      "minimum": [
+        -0.0009591044329480033,
+        -1.3638558142492498e-14,
+        -0.0009536814247164503
+      ],
+      "n": 8,
+      "periodic_flux_lower": [
+        -1.2278089087833094e-09,
+        -1.600633357549505e-15,
+        -1.196232289698768e-09
+      ],
+      "periodic_flux_upper": [
+        1.2278089087798489e-09,
+        1.600633357549505e-15,
+        1.1962322896489859e-09
+      ],
+      "time": 1,
+      "triangle_evaluations": 1205056,
+      "triangles": 21306
+    },
+    "n8-original-tube-z": {
+      "cells": 512,
+      "face_fan_sha256": "d935de6d96981283897a649aa1cc62407ce0f0e30c679ecfd081911c2710025b",
+      "faces": 4063,
+      "family": "original",
+      "field": "tube_z",
+      "max_evaluations_per_triangle": 5709,
+      "maximum": [
+        0.000961499675778035,
+        0.0009499996012749073,
+        1.370620475664337e-14
+      ],
+      "maximum_component_width": 1.0308022641730176e-08,
+      "maximum_relative_oriented_closure": 3.8653115794407034e-16,
+      "maximum_relative_volume_discrepancy": 6.661338147750939e-16,
+      "minimum": [
+        -0.000957357803353798,
+        -0.0009506693730377137,
+        -1.370620475664337e-14
+      ],
+      "n": 8,
+      "periodic_flux_lower": [
+        -1.211319571869343e-09,
+        -1.1742217668932469e-09,
+        -1.5996842272865776e-15
+      ],
+      "periodic_flux_upper": [
+        1.2113195718738958e-09,
+        1.17422176690447e-09,
+        1.5996842272865776e-15
+      ],
+      "time": 1,
+      "triangle_evaluations": 1213013,
+      "triangles": 21306
+    },
+    "n8-regular-sphere": {
+      "cells": 512,
+      "face_fan_sha256": "d181961407f45492d04c1b5d07f99ca31a97ca7ff8ed5c4294f6e18a9ca3aeee",
+      "faces": 1536,
+      "family": "regular",
+      "field": "sphere",
+      "max_evaluations_per_triangle": 117,
+      "maximum": [
+        0.0037461259334786315,
+        0.002996900746783646,
+        0.0022476755600886605
+      ],
+      "maximum_component_width": 4.753466777233104e-09,
+      "maximum_relative_oriented_closure": 0.0,
+      "maximum_relative_volume_discrepancy": 1.1102230246251565e-16,
+      "minimum": [
+        -0.0037461259334786307,
+        -0.002996900746783646,
+        -0.0022476755600886605
+      ],
+      "n": 8,
+      "periodic_flux_lower": [
+        -8.42219731994244e-11,
+        -6.737759485068435e-11,
+        -5.053321104098831e-11
+      ],
+      "periodic_flux_upper": [
+        8.422197320109199e-11,
+        6.73775948539666e-11,
+        5.053321104331765e-11
+      ],
+      "time": 1,
+      "triangle_evaluations": 14592,
+      "triangles": 6144
+    },
+    "n8-regular-tube-x": {
+      "cells": 512,
+      "face_fan_sha256": "d181961407f45492d04c1b5d07f99ca31a97ca7ff8ed5c4294f6e18a9ca3aeee",
+      "faces": 1536,
+      "family": "regular",
+      "field": "tube_x",
+      "max_evaluations_per_triangle": 7161,
+      "maximum": [
+        3.5374344381832253e-15,
+        0.0009326653505915336,
+        0.0009326653505915335
+      ],
+      "maximum_component_width": 6.7658607411037654e-09,
+      "maximum_relative_oriented_closure": 0.0,
+      "maximum_relative_volume_discrepancy": 1.1102230246251565e-16,
+      "minimum": [
+        -3.5374344381832253e-15,
+        -0.0009326653505915335,
+        -0.0009326653505915335
+      ],
+      "n": 8,
+      "periodic_flux_lower": [
+        -5.037781544017258e-16,
+        -1.0703943227723455e-09,
+        -1.0703943227763954e-09
+      ],
+      "periodic_flux_upper": [
+        5.037781544017258e-16,
+        1.0703943227738278e-09,
+        1.0703943227751778e-09
+      ],
+      "time": 1,
+      "triangle_evaluations": 1033376,
+      "triangles": 6144
+    },
+    "n8-regular-tube-y": {
+      "cells": 512,
+      "face_fan_sha256": "d181961407f45492d04c1b5d07f99ca31a97ca7ff8ed5c4294f6e18a9ca3aeee",
+      "faces": 1536,
+      "family": "regular",
+      "field": "tube_y",
+      "max_evaluations_per_triangle": 7161,
+      "maximum": [
+        0.0009326653505915335,
+        3.5374344381832253e-15,
+        0.0009326653505914198
+      ],
+      "maximum_component_width": 6.7658607411037654e-09,
+      "maximum_relative_oriented_closure": 0.0,
+      "maximum_relative_volume_discrepancy": 1.1102230246251565e-16,
+      "minimum": [
+        -0.0009326653505915335,
+        -3.5374344381832253e-15,
+        -0.0009326653505914198
+      ],
+      "n": 8,
+      "periodic_flux_lower": [
+        -1.0703943024506013e-09,
+        -5.037781544016943e-16,
+        -1.0703942639438295e-09
+      ],
+      "periodic_flux_upper": [
+        1.0703943024501778e-09,
+        5.037781544016943e-16,
+        1.0703942639428368e-09
+      ],
+      "time": 1,
+      "triangle_evaluations": 1033376,
+      "triangles": 6144
+    },
+    "n8-regular-tube-z": {
+      "cells": 512,
+      "face_fan_sha256": "d181961407f45492d04c1b5d07f99ca31a97ca7ff8ed5c4294f6e18a9ca3aeee",
+      "faces": 1536,
+      "family": "regular",
+      "field": "tube_z",
+      "max_evaluations_per_triangle": 7161,
+      "maximum": [
+        0.0009326653505908513,
+        0.0009326653505914198,
+        3.5374344381831827e-15
+      ],
+      "maximum_component_width": 6.7658607411037654e-09,
+      "maximum_relative_oriented_closure": 0.0,
+      "maximum_relative_volume_discrepancy": 1.1102230246251565e-16,
+      "minimum": [
+        -0.0009326653505907377,
+        -0.0009326653505914198,
+        -3.5374344381831827e-15
+      ],
+      "n": 8,
+      "periodic_flux_lower": [
+        -1.0703941583318044e-09,
+        -1.0703942517464094e-09,
+        -5.037781544016264e-16
+      ],
+      "periodic_flux_upper": [
+        1.0703941583442981e-09,
+        1.0703942516667883e-09,
+        5.037781544016264e-16
+      ],
+      "time": 1,
+      "triangle_evaluations": 1033376,
+      "triangles": 6144
+    }
+  },
+  "rational_calibrations": {
+    "ref-sphere-t0": {
+      "cells": [
+        {
+          "cell_average_b": [
+            [
+              "-204269799139293835305156608/1273220031778650086413735440614314777829",
+              "204260944702138454720380928/1273220031778650086413735440614314777829"
+            ],
+            [
+              "3485705658664261195626559215216099328/636610015889325043206867720307157388915",
+              "6971411317992386178161019208811413504/1273220031778650086413735440614314777829"
+            ],
+            [
+              "-4647607545362300500169178112631767040/1273220031778650086413735440614314777829",
+              "-464760754485163559462786185333571584/127322003177865008641373544061431477783"
+            ]
+          ],
+          "id": "inner",
+          "triangle_evaluations": 12
+        },
+        {
+          "cell_average_b": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "id": "outside",
+          "triangle_evaluations": 0
+        }
+      ],
+      "field": "sphere",
+      "time": "0"
+    },
+    "ref-sphere-t1": {
+      "cells": [
+        {
+          "cell_average_b": [
+            [
+              "-204269799139293835305156608/1273220031778650086413735440614314777829",
+              "204260944702138454720380928/1273220031778650086413735440614314777829"
+            ],
+            [
+              "3485705658664261195626559215216099328/636610015889325043206867720307157388915",
+              "6971411317992386178161019208811413504/1273220031778650086413735440614314777829"
+            ],
+            [
+              "-4647607545362300500169178112631767040/1273220031778650086413735440614314777829",
+              "-464760754485163559462786185333571584/127322003177865008641373544061431477783"
+            ]
+          ],
+          "id": "inner",
+          "triangle_evaluations": 12
+        },
+        {
+          "cell_average_b": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "id": "outside",
+          "triangle_evaluations": 0
+        }
+      ],
+      "field": "sphere",
+      "time": "1"
+    },
+    "ref-tube-x-t0": {
+      "cells": [
+        {
+          "cell_average_b": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "-637057071/1152921504606846976",
+              "637057071/1152921504606846976"
+            ],
+            [
+              "-2080165487/2305843009213693952",
+              "1040082747/1152921504606846976"
+            ]
+          ],
+          "id": "inner",
+          "triangle_evaluations": 7308
+        },
+        {
+          "cell_average_b": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "id": "outside",
+          "triangle_evaluations": 0
+        }
+      ],
+      "field": "tube_x",
+      "time": "0"
+    },
+    "ref-tube-x-t1": {
+      "cells": [
+        {
+          "cell_average_b": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "-637057071/1152921504606846976",
+              "637057071/1152921504606846976"
+            ],
+            [
+              "-2080165487/2305843009213693952",
+              "1040082747/1152921504606846976"
+            ]
+          ],
+          "id": "inner",
+          "triangle_evaluations": 7308
+        },
+        {
+          "cell_average_b": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "id": "outside",
+          "triangle_evaluations": 0
+        }
+      ],
+      "field": "tube_x",
+      "time": "1"
+    },
+    "ref-tube-y-t0": {
+      "cells": [
+        {
+          "cell_average_b": [
+            [
+              "-8208245211/9223372036854775808",
+              "8208245217/9223372036854775808"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "-470764791404473/576460752303423488",
+              "-941524176418729/1152921504606846976"
+            ]
+          ],
+          "id": "inner",
+          "triangle_evaluations": 1476
+        },
+        {
+          "cell_average_b": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "id": "outside",
+          "triangle_evaluations": 0
+        }
+      ],
+      "field": "tube_y",
+      "time": "0"
+    },
+    "ref-tube-y-t1": {
+      "cells": [
+        {
+          "cell_average_b": [
+            [
+              "-8208245211/9223372036854775808",
+              "8208245217/9223372036854775808"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "-470764791404473/576460752303423488",
+              "-941524176418729/1152921504606846976"
+            ]
+          ],
+          "id": "inner",
+          "triangle_evaluations": 1476
+        },
+        {
+          "cell_average_b": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "id": "outside",
+          "triangle_evaluations": 0
+        }
+      ],
+      "field": "tube_y",
+      "time": "1"
+    },
+    "ref-tube-z-t0": {
+      "cells": [
+        {
+          "cell_average_b": [
+            [
+              "-2496670207/2305843009213693952",
+              "4876309/4503599627370496"
+            ],
+            [
+              "268821634987155/288230376151711744",
+              "1075290751324923/1152921504606846976"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "id": "inner",
+          "triangle_evaluations": 508
+        },
+        {
+          "cell_average_b": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "id": "outside",
+          "triangle_evaluations": 0
+        }
+      ],
+      "field": "tube_z",
+      "time": "0"
+    },
+    "ref-tube-z-t1": {
+      "cells": [
+        {
+          "cell_average_b": [
+            [
+              "-2496670207/2305843009213693952",
+              "4876309/4503599627370496"
+            ],
+            [
+              "268821634987155/288230376151711744",
+              "1075290751324923/1152921504606846976"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "id": "inner",
+          "triangle_evaluations": 508
+        },
+        {
+          "cell_average_b": [
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0"
+            ]
+          ],
+          "id": "outside",
+          "triangle_evaluations": 0
+        }
+      ],
+      "field": "tube_z",
+      "time": "1"
+    }
+  }
+}
