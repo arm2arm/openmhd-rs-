@@ -1,0 +1,146 @@
+{
+  "archive": {
+    "bytes": 9568293,
+    "members": 87,
+    "name": "initial-n32-regular.tar.gz",
+    "sha256": "3255bcfb9f7114c579544af50b1d1ce6e49d84c8b3d415965166d615df5b761d"
+  },
+  "geometry": {
+    "faces": 98304,
+    "geometry": "04b7e48fa155b88ee7426bba20a554f25db2aef8e2b245b97d153a22fa21a438",
+    "passed": true,
+    "result": "6660e08505239ea0edc890280469a2405d99c1c1f07b04ed0a9e2e539407e335",
+    "role": "geometry",
+    "uuid": "406f93d0-4175-481e-ac64-f920ba8beaf8"
+  },
+  "mesh": {
+    "catalog": "63343a77a3ace05a80a915a5a88d27e21b0431c76f26fe535106cfcf77693162",
+    "receipt": "0c4853735ed5132125ad40fbf51e0faf99a00c18d8d2a8c2af0ce2901b81bf79",
+    "workflow": "72a879b5-cd13-4517-af1b-9c2a7827dbb2"
+  },
+  "n": 32,
+  "native_resources": {
+    "cpu": 4,
+    "memory": "16Gi",
+    "seconds": 14400
+  },
+  "related_controls": "initial-reference-controls.json",
+  "results": [
+    {
+      "build": "9760ef51-04f4-4920-915c-00d272eaef9b",
+      "measurement": {
+        "catalog_sha256": "63343a77a3ace05a80a915a5a88d27e21b0431c76f26fe535106cfcf77693162",
+        "cells": 32768,
+        "divergence_rms": {
+          "cell_ls": 0.024270416817591164,
+          "face_limited": 0.08348348969947329,
+          "face_mean": 0.024270416817590814
+        },
+        "faces": 98304,
+        "gas_totals": [
+          1.0,
+          1.7737399311097083e-19,
+          -4.337946890464891e-18,
+          2.7583350522117074e-18,
+          0.66
+        ],
+        "maximum": {
+          "centroid_offset": 0.0,
+          "centroid_potential": 1.8214596497756474e-17,
+          "conserved_per_volume": 4.466912950640278e-17,
+          "density": 0.0,
+          "oriented_polygon_position": 0.0,
+          "phi": 0.0,
+          "pressure_from_stored_state": 0.0,
+          "reported_analytic_conserved_per_volume": 4.466912950640278e-17,
+          "reported_analytic_mean_B": 1.1102230246251565e-16,
+          "reported_analytic_potential": 1.8214596497756474e-17,
+          "volume_relative": 0.0
+        },
+        "mesh": "regular",
+        "minimum_density": 1.0,
+        "minimum_pressure": 0.10020563125691788,
+        "n": 32,
+        "passed": true,
+        "scaled_gas_budget_error": 3.7756981317625496e-18,
+        "scaled_mean_field_error": 0.0,
+        "schema": "m2c-initial-wave-review-v1",
+        "volume_weighted_B_L1_over_amplitude": 0.011065726959348963,
+        "volume_weighted_field": [
+          0.2672612419124244,
+          0.5345224838248488,
+          0.8017837257372732
+        ],
+        "wave": "travelling"
+      },
+      "peak_rss_kib": 849984,
+      "raw_sha256": "c8ec0937ac0fe30f2631265ee97cc67cb393b4cd61d6aef399439ecdad6e5906",
+      "returncode": 0,
+      "review_sha256": "efd218c36aebdd4a1b5e9c5393706a9de69521c7cf9bb4da45ab4591499d0a4f",
+      "reviewer": "949a90ee-0cb0-4a90-8f55-dad9e0f59e1e",
+      "seconds": 11.674092440865934,
+      "source": "7a0d20b0ca496c66f82e84b91147f87b982c6632",
+      "wave": "travelling",
+      "workflow": "77421900-9e28-409a-8728-58642196ba30"
+    },
+    {
+      "build": "9760ef51-04f4-4920-915c-00d272eaef9b",
+      "measurement": {
+        "catalog_sha256": "63343a77a3ace05a80a915a5a88d27e21b0431c76f26fe535106cfcf77693162",
+        "cells": 32768,
+        "divergence_rms": {
+          "cell_ls": 0.024270416817591164,
+          "face_limited": 0.08348348969947329,
+          "face_mean": 0.024270416817590814
+        },
+        "faces": 98304,
+        "gas_totals": [
+          1.0,
+          0.2672612419124244,
+          0.5345224838248488,
+          0.8017837257372732,
+          1.16
+        ],
+        "maximum": {
+          "centroid_offset": 0.0,
+          "centroid_potential": 1.8214596497756474e-17,
+          "conserved_per_volume": 1.1102230246251565e-16,
+          "density": 0.0,
+          "oriented_polygon_position": 0.0,
+          "phi": 0.0,
+          "pressure_from_stored_state": 0.0,
+          "reported_analytic_conserved_per_volume": 1.1102230246251565e-16,
+          "reported_analytic_mean_B": 1.1102230246251565e-16,
+          "reported_analytic_potential": 1.8214596497756474e-17,
+          "volume_relative": 0.0
+        },
+        "mesh": "regular",
+        "minimum_density": 1.0,
+        "minimum_pressure": 0.10020563125691774,
+        "n": 32,
+        "passed": true,
+        "scaled_gas_budget_error": 0.0,
+        "scaled_mean_field_error": 0.0,
+        "schema": "m2c-initial-wave-review-v1",
+        "volume_weighted_B_L1_over_amplitude": 0.011065726959348963,
+        "volume_weighted_field": [
+          0.2672612419124244,
+          0.5345224838248488,
+          0.8017837257372732
+        ],
+        "wave": "standing"
+      },
+      "peak_rss_kib": 852764,
+      "raw_sha256": "625e2094c432c2b4dc7edd43ad88fe7c10d7b8ab150716fab02833def6f34608",
+      "returncode": 0,
+      "review_sha256": "f0477de05f5aa7d13f014e1346efb81d7c888aece0d1707c8ad88285114f492b",
+      "reviewer": "2b5846e4-f5c9-47a6-9cc0-6b6ebd125e4a",
+      "seconds": 8.962258897256106,
+      "source": "7a0d20b0ca496c66f82e84b91147f87b982c6632",
+      "wave": "standing",
+      "workflow": "0bd6d008-d982-4c33-8267-8ab3bb37552c"
+    }
+  ],
+  "scope": "fixed mesh, initial state only",
+  "source": "53556f97e76a01f87a04eef8d79e1960d54a31b2"
+}

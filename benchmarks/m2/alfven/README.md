@@ -98,11 +98,17 @@ The default native build passed workspace formatting, strict all-target Clippy, 
 
 ### Measured fixed-mesh initial states
 
-Each regular run covered 512 physical cells, 1,536 shared faces and 3,072 outward polygons. The independent reference reproduced every polygon and cell volume exactly. Its largest component difference in the initialized conserved quantities per unit volume was $3.47\times10^{-17}$ for the travelling wave and $1.11\times10^{-16}$ for the standing wave. The field error below compares the actual shared-face curl with the analytic magnetic volume average. The analytic transverse amplitude is 0.1.
+Each regular $8^3$ run covered 512 physical cells, 1,536 shared faces and 3,072 outward polygons. The independent reference reproduced every polygon and cell volume exactly. Its largest component difference in the initialized conserved quantities per unit volume was $3.47\times10^{-17}$ for the travelling wave and $1.11\times10^{-16}$ for the standing wave. The field error below compares the actual shared-face curl with the analytic magnetic volume average. The analytic transverse amplitude is 0.1.
 
 | Mesh | Wave | Scaled gas budget error | Scaled mean-field error | Magnetic $L_1$ error / amplitude | Minimum recovered pressure |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Regular $8^3$ | Travelling | $3.87\times10^{-18}$ | 0 | 0.639285 | 0.103909 |
 | Regular $8^3$ | Standing | 0 | 0 | 0.639285 | 0.103909 |
+| Regular $16^3$ | Travelling | $2.40\times10^{-18}$ | 0 | 0.132264 | 0.100246 |
+| Regular $16^3$ | Standing | 0 | 0 | 0.132264 | 0.100246 |
+| Regular $32^3$ | Travelling | $3.78\times10^{-18}$ | 0 | 0.011066 | 0.100206 |
+| Regular $32^3$ | Standing | 0 | 0 | 0.011066 | 0.100206 |
 
 The six independent reference controls passed, including replay of a cell from the accepted jittered mesh and rejection of a singular support, reversed face traversal and point-sampled momentum. Each measured row covers time zero. [Regular outputs, both comparisons and resource use](../../../tests/reference/m2c_oblique_wave/53556f97e7/initial-n8-regular.json) · [Native and independent geometry data](../../../tests/reference/m2c_oblique_wave/53556f97e7/initial-n8-regular.tar.gz) · [Independent reference controls](../../../tests/reference/m2c_oblique_wave/53556f97e7/initial-reference-controls.json)
+
+The $32^3$ comparison covered 32,768 cells and both outward incidences of all 98,304 shared faces. The magnetic error fell from 63.9% to 13.2% to 1.11% of the transverse amplitude as the number of cells per axis doubled. All six regular-grid initializations recovered the prescribed volume-mean guide field. The registered C02 convergence decision uses the evolved fields at $T=1/\sqrt{14}$ and includes the $64^3$ mesh. [Measured $16^3$ fields and workflow IDs](../../../tests/reference/m2c_oblique_wave/53556f97e7/initial-n16-regular.json) · [Measured $32^3$ fields and workflow IDs](../../../tests/reference/m2c_oblique_wave/53556f97e7/initial-n32-regular.json)
