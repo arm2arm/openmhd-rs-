@@ -87,7 +87,11 @@ fn indexed_periodic_shear_matches_all_pairs_after_owner_reordering() {
         assert_eq!(cell.generator.id, expected.generator.id);
         assert_eq!(cell.incidences.len(), expected.incidences.len());
         close(cell.volume, expected.volume, 2e-13);
-        for (x, y) in cell.centroid_offset.into_iter().zip(expected.centroid_offset) {
+        for (x, y) in cell
+            .centroid_offset
+            .into_iter()
+            .zip(expected.centroid_offset)
+        {
             close(x, y, 2e-13);
         }
     }
