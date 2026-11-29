@@ -86,6 +86,36 @@ impl CellFits {
         a: &[Vec3],
         a_lim: &[[Vec3; 3]],
     ) -> Result<Vec3> {
+        self.fit_face_transport(mesh, i, relative, |donor, d, _| {
+            std::array::from_fn(|k| (a[donor][k] + dot(a_lim[donor][k], d)) - a[i][k])
+        })
+    }
+
+    /// Evaluate a quadratic donor at the face centroid and remove the
+    /// receiver's Taylor curvature before the linear face fit.
+    pub(super) fn quadratic_potential_transport(
+        &self,
+        mesh: &OperatorMesh3,
+        i: usize,
+        relative: Vec3,
+        a: &[Vec3],
+        jets: &[PotentialJet],
+    ) -> Result<Vec3> {
+        self.fit_face_transport(mesh, i, relative, |donor, d, receiver_offset| {
+            std::array::from_fn(|k| {
+                (a[donor][k] - a[i][k]) + jets[donor].increment(k, d)
+                    - jets[i].curvature(k, receiver_offset)
+            })
+        })
+    }
+
+    fn fit_face_transport(
+        &self,
+        mesh: &OperatorMesh3,
+        i: usize,
+        relative: Vec3,
+        sample: impl Fn(usize, Vec3, Vec3) -> Vec3,
+    ) -> Result<Vec3> {
         let mut values = Vec::with_capacity(self.samples.len());
         for &(j, forward) in &self.samples {
             let (other, dx, dx_other) = side(mesh, i, j, forward);
@@ -94,13 +124,11 @@ impl CellFits {
             } else {
                 (other, dx_other)
             };
-            values.push(std::array::from_fn::<_, 3, _>(|k| {
-                a[donor][k] + dot(a_lim[donor][k], d)
-            }));
+            values.push(sample(donor, d, dx));
         }
         let mut transport = [0.; 3];
         for (k, rate) in transport.iter_mut().enumerate() {
-            let samples: Vec<_> = values.iter().map(|row| row[k] - a[i][k]).collect();
+            let samples: Vec<_> = values.iter().map(|row| row[k]).collect();
             *rate = dot(relative, self.faces.apply(&samples)?.gradient);
         }
         Ok(transport)
@@ -113,6 +141,60 @@ impl CellFits {
             .collect();
         let others = &raw_weights[1..];
         1. / (others.iter().sum::<f64>().abs() + others.iter().map(|v| v.abs()).sum::<f64>())
+    }
+}
+
+#[derive(Clone, Copy)]
+pub(super) struct PotentialJet {
+    gradient: [Vec3; 3],
+    hessian: [Tensor3; 3],
+}
+
+impl PotentialJet {
+    pub(super) fn fit(fit: &MeshFit3, values: &[Vec3]) -> Result<Self> {
+        let mut result = Self {
+            gradient: [[0.; 3]; 3],
+            hessian: [[[0.; 3]; 3]; 3],
+        };
+        for (k, (gradient, hessian)) in result
+            .gradient
+            .iter_mut()
+            .zip(result.hessian.iter_mut())
+            .enumerate()
+        {
+            let samples: Vec<_> = fit.owners.iter().map(|&j| values[j][k]).collect();
+            let jet = fit.fit.apply(&samples)?;
+            *gradient = jet.gradient;
+            *hessian = jet
+                .hessian
+                .ok_or("quadratic face transport requires curvature")?;
+        }
+        Ok(result)
+    }
+
+    fn curvature(&self, k: usize, d: Vec3) -> f64 {
+        0.5 * dot(d, self.hessian[k].map(|row| dot(row, d)))
+    }
+
+    fn increment(&self, k: usize, d: Vec3) -> f64 {
+        dot(self.gradient[k], d) + self.curvature(k, d)
+    }
+
+    pub(super) fn limited(mesh: &OperatorMesh3, i: usize, values: &[Vec3], jets: &[Self]) -> Self {
+        let mut result = jets[i];
+        let scale = limiter_scale(
+            mesh,
+            i,
+            values,
+            |owner, k| jets[owner].gradient[k],
+            true,
+            |k, d| jets[i].increment(k, d),
+        );
+        for (k, theta) in scale.into_iter().enumerate() {
+            result.gradient[k] = result.gradient[k].map(|v| v * theta);
+            result.hessian[k] = result.hessian[k].map(|row| row.map(|v| v * theta));
+        }
+        result
     }
 }
 
@@ -146,6 +228,25 @@ pub(super) fn limited<const N: usize>(
     grad: &[[Vec3; N]],
     smooth: bool,
 ) -> [Vec3; N] {
+    let scale = limiter_scale(
+        mesh,
+        i,
+        values,
+        |owner, k| grad[owner][k],
+        smooth,
+        |k, d| dot(grad[i][k], d),
+    );
+    std::array::from_fn(|k| grad[i][k].map(|v| v * scale[k]))
+}
+
+fn limiter_scale<const N: usize>(
+    mesh: &OperatorMesh3,
+    i: usize,
+    values: &[[f64; N]],
+    gradient: impl Fn(usize, usize) -> Vec3,
+    smooth: bool,
+    extrapolate: impl Fn(usize, Vec3) -> f64,
+) -> [f64; N] {
     let mut low = [0.0_f64; N];
     let mut high = low;
     let mut concave = low;
@@ -158,8 +259,8 @@ pub(super) fn limited<const N: usize>(
             low[k] = low[k].min(jump);
             high[k] = high[k].max(jump);
             if smooth {
-                let a = jump - dot(grad[i][k], offset);
-                let b = dot(grad[peer][k], offset) - jump;
+                let a = jump - dot(gradient(i, k), offset);
+                let b = dot(gradient(peer, k), offset) - jump;
                 concave[k] = concave[k].max((-a).min(-b));
                 convex[k] = convex[k].max(a.min(b));
             }
@@ -169,7 +270,7 @@ pub(super) fn limited<const N: usize>(
     for &(face, forward) in mesh.incidences(i) {
         let (_, d, _) = side(mesh, i, face, forward);
         for (k, ratio) in scale.iter_mut().enumerate() {
-            let extrap = dot(grad[i][k], d);
+            let extrap = extrapolate(k, d);
             if extrap > 0. {
                 *ratio = ratio.min((high[k] + concave[k]) / extrap);
             }
@@ -178,7 +279,7 @@ pub(super) fn limited<const N: usize>(
             }
         }
     }
-    std::array::from_fn(|k| grad[i][k].map(|v| v * scale[k]))
+    scale
 }
 
 pub(super) struct Closure {

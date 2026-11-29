@@ -41,6 +41,102 @@ fn different(a: &[Vec3], b: &[Vec3]) -> f64 {
 }
 
 #[test]
+fn quadratic_face_reproduces_the_local_quadratic_rate_on_unequal_cells() {
+    let axes = [
+        [0.054, 0.162, 0.285, 0.414, 0.553, 0.693, 0.813, 0.936],
+        [0.071, 0.219, 0.343, 0.449, 0.566, 0.711, 0.826, 0.958],
+        [0.039, 0.207, 0.324, 0.474, 0.591, 0.714, 0.861, 0.963],
+    ];
+    let sites: Vec<_> = (0..512)
+        .map(|i| Generator3 {
+            id: SampleKey3::from_words(7, i as u64, Image3::ZERO).owner,
+            position: [axes[0][i % 8], axes[1][(i / 8) % 8], axes[2][i / 64]],
+            winding: Image3::ZERO,
+        })
+        .collect();
+    let g = HalfSpaceOracle3::try_supported_product(domain(), &sites)
+        .unwrap()
+        .unwrap();
+    let flow = model();
+    let w = [-0.125, 0.25, 0.125];
+    let op = stage(g.geometry(), w, flow).with_donor(KinematicDonor3::QuadraticFace);
+    let a: Vec<_> = op
+        .mesh()
+        .cells()
+        .iter()
+        .map(|cell| {
+            let [x, y, z] = cell.centroid;
+            let p = 4. * x + y - 2. * z + 0.5 * y * z + 0.25 * x * y + 0.125 * x * x;
+            [p, -2. * p, 0.25 * p + 3.]
+        })
+        .collect();
+    let center = sites[4 + 8 * 4 + 64 * 4].id;
+    let i = op
+        .mesh()
+        .cells()
+        .iter()
+        .position(|c| c.id == center)
+        .unwrap();
+    let [x, y, z] = op.mesh().cells()[i].centroid;
+    let relative = std::array::from_fn(|j| w[j] - flow.velocity[j]);
+    let rate = mhd_core::dot(
+        relative,
+        [
+            4. + 0.25 * y + 0.25 * x,
+            1. + 0.5 * z + 0.25 * x,
+            -2. + 0.5 * y,
+        ],
+    );
+    let dt = 1. / 2048.;
+    let step = op.heun_step(&op, &a, dt).unwrap();
+    for (k, exact) in [rate, -2. * rate, 0.25 * rate].into_iter().enumerate() {
+        let observed = (step.predictor[i][k] - a[i][k]) / dt;
+        assert!(
+            (observed - exact).abs() < 5e-12,
+            "{observed} versus {exact}"
+        );
+    }
+}
+
+#[test]
+fn quadratic_face_retains_boost_covariance_and_separates_rigid_gauge_motion() {
+    let g = HalfSpaceOracle3::try_supported_product(domain(), &sites())
+        .unwrap()
+        .unwrap();
+    let flow = model();
+    let w = [-0.125, 0.25, 0.125];
+    let shift = |v: Vec3| [v[0] + 2., v[1] - 1., v[2] + 0.5];
+    let build = |w, flow| stage(g.geometry(), w, flow).with_donor(KinematicDonor3::QuadraticFace);
+    let op = build(w, flow);
+    let other = build(
+        shift(w),
+        PrescribedFlow3 {
+            velocity: shift(flow.velocity),
+            reference_velocity: shift(flow.reference_velocity),
+            ..flow
+        },
+    );
+    let a = initial(&op);
+    let dt = 1. / 512.;
+    let step = op.heun_step(&op, &a, dt).unwrap();
+    let boosted = other.heun_step(&other, &a, dt).unwrap();
+    assert_eq!(step.predictor, boosted.predictor);
+    assert_eq!(step.potential, boosted.potential);
+    assert!(different(&a, &step.potential) > 1e-8);
+
+    let rigid = build(flow.velocity, flow);
+    let rigid_step = rigid.heun_step(&rigid, &a, 1.).unwrap();
+    assert_eq!(rigid_step.predictor, a);
+    assert_eq!(rigid_step.potential, a);
+    assert_eq!(
+        rigid_step.gauge_increment,
+        cross(flow.velocity, flow.mean_field)
+    );
+    let baseline = stage(g.geometry(), flow.velocity, flow);
+    assert!(baseline.heun_step(&rigid, &a, dt).is_err());
+}
+
+#[test]
 fn compact_donor_advances_a_distinct_field_and_respects_a_joint_velocity_boost() {
     let g = HalfSpaceOracle3::try_supported_product(domain(), &sites())
         .unwrap()

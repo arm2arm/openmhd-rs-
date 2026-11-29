@@ -80,3 +80,5 @@ All three error columns use the same volume-weighted analytic-field amplitude. T
 On the 32³ fixed jittered mesh the measured total error was 0.03999. The spatial curl contributed 0.00547 in the same norm and transport contributed 0.03891. The gain recovered to 0.96747. The matched 32³ comoving control had a transported-potential term of $4.69\times10^{-16}$. [Fixed mesh REANA measurements](../../../tests/reference/m2c_one_box_transport/bc35d81047/transport-error/n32-fresh-a-fixed-zero.json) · [Comoving control](../../../tests/reference/m2c_one_box_transport/bc35d81047/transport-error/n32-original-comoving-zero.json)
 
 A separate kinematic pilot evaluates a curvature-corrected slope on each cell's face neighbours. It compares the same fixed, deforming and rigid crossings against these original measurements. [Numerical definition and prospective pilot criteria](COMPACT_DONOR.md)
+
+A second pilot evaluates the donor's quadratic at each face centroid and removes the receiver's curvature from the face fit. [Operator and registered comparison](QUADRATIC_FACE_TRANSPORT.md)

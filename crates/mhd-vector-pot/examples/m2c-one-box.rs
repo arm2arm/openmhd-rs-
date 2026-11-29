@@ -127,6 +127,7 @@ impl Evolution {
         out.string(match donor {
             KinematicDonor3::WideQuadratic => "openmhd-f01-heun-v1",
             KinematicDonor3::CompactCurvatureCorrected => "openmhd-f01-compact-donor-v1",
+            KinematicDonor3::QuadraticFace => "openmhd-f01-quadratic-face-v1",
         });
         out.usize(self.b.len());
         out.usize(self.steps);
@@ -243,6 +244,9 @@ fn main() -> Result<()> {
         [i, o, t] => (i, o, t, KinematicDonor3::WideQuadratic),
         [i, o, t, profile] if profile == "compact-curvature-corrected-donor-v1" => {
             (i, o, t, KinematicDonor3::CompactCurvatureCorrected)
+        }
+        [i, o, t, profile] if profile == "quadratic-face-v1" => {
+            (i, o, t, KinematicDonor3::QuadraticFace)
         }
         _ => return Err("expected initial.bin output.bin threads and optional donor".into()),
     };

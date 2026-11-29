@@ -8,6 +8,14 @@ from m2c_shared_face_spatial import positions, volume_reference
 
 
 class OneBoxEvolutionTests(unittest.TestCase):
+    def test_quadratic_face_uses_distinct_report_and_native_schemas(self):
+        self.assertEqual(
+            transport_profile({"transport": "quadratic-face-v1"}),
+            (["quadratic-face-v1"], "openmhd-f01-quadratic-face-v1", "openmhd-f01-quadratic-face-v1"),
+        )
+        with self.assertRaises(ValueError):
+            transport_profile({"transport": "quadratic-face"})
+
     def test_compact_donor_requires_explicit_selection_and_distinct_native_output(self):
         original = transport_profile({})
         compact = transport_profile({"transport": COMPACT_DONOR})

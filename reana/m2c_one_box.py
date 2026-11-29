@@ -20,6 +20,7 @@ MEANS = {"zero": np.zeros(3), "imposed": np.array((0.3, -0.2, 0.4))}
 MESHES = ("regular", "original", "fresh-a", "fresh-b")
 MOTIONS = ("fixed", "comoving", "deforming")
 COMPACT_DONOR = "compact-curvature-corrected-donor-v1"
+QUADRATIC_FACE = "quadratic-face-v1"
 
 
 def transport_profile(selection):
@@ -27,6 +28,9 @@ def transport_profile(selection):
         return [], "openmhd-f01-heun-v1", "openmhd-f01-evolution-v1"
     if selection["transport"] == COMPACT_DONOR:
         return [COMPACT_DONOR], "openmhd-f01-compact-donor-v1", "openmhd-f01-compact-donor-pilot-v1"
+    if selection["transport"] == QUADRATIC_FACE:
+        profile = "openmhd-f01-quadratic-face-v1"
+        return [QUADRATIC_FACE], profile, profile
     raise ValueError("unknown one-box transport profile")
 
 

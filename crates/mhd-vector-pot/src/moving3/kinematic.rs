@@ -1,7 +1,7 @@
 //! Prescribed uniform-flow reduction of S6: advance all three centroid
 //! potentials and recover their magnetic field with the shared-face curl.
 //! No gas variables are stepped. The analytic advective gauge has phi=0.
-use super::stage::{CellFits, gradients, limited};
+use super::stage::{CellFits, PotentialJet, gradients, limited};
 use super::{Result, add, axpy, sub};
 use crate::operators3::SharedFaceCurl3;
 use mhd_core::cross;
@@ -22,11 +22,12 @@ pub struct PrescribedFlow3 {
     pub mean_field: Vec3,
 }
 
-/// Choice of slope for the limited, piecewise-linear kinematic donor.
+/// Reconstruction used by the kinematic face derivative.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum KinematicDonor3 {
     WideQuadratic,
     CompactCurvatureCorrected,
+    QuadraticFace,
 }
 
 /// Both stages keep centroid point samples in the persistent order of the mesh.
@@ -148,8 +149,7 @@ impl KinematicStage3 {
     }
 
     fn rate(&self, potential: &[Vec3]) -> Result<Vec<Vec3>> {
-        let mesh = self.mesh();
-        let n = mesh.cells().len();
+        let n = self.mesh().cells().len();
         if potential.len() != n || potential.iter().any(|&v| !finite(v)) {
             return Err("invalid centroid potential".into());
         }
@@ -160,23 +160,54 @@ impl KinematicStage3 {
         if self.relative.iter().all(|v| *v == [0.; 3]) {
             return Ok(vec![source; n]);
         }
-        let grad = parallel::map(n, |i| match self.donor {
-            KinematicDonor3::WideQuadratic => gradients(&self.curl.fits[i], potential),
-            KinematicDonor3::CompactCurvatureCorrected => {
-                self.faces[i].compact_donor_slopes(&self.curl.fits[i], potential)
+        let transport = match self.donor {
+            KinematicDonor3::WideQuadratic | KinematicDonor3::CompactCurvatureCorrected => {
+                self.linear_transport(potential)?
+            }
+            KinematicDonor3::QuadraticFace => self.quadratic_transport(potential)?,
+        };
+        transport
+            .into_iter()
+            .map(|t| {
+                let r = add(t, source);
+                if !finite(r) {
+                    return Err("nonfinite kinematic transport".into());
+                }
+                Ok(r)
+            })
+            .collect()
+    }
+
+    fn linear_transport(&self, potential: &[Vec3]) -> Result<Vec<Vec3>> {
+        let mesh = self.mesh();
+        let n = mesh.cells().len();
+        let grad = parallel::map(n, |i| {
+            let fit = &self.curl.fits[i];
+            if self.donor == KinematicDonor3::CompactCurvatureCorrected {
+                self.faces[i].compact_donor_slopes(fit, potential)
+            } else {
+                gradients(fit, potential)
             }
         })
         .into_iter()
         .collect::<Result<Vec<_>>>()?;
         let slopes = parallel::map(n, |i| limited(mesh, i, potential, &grad, true));
         parallel::map(n, |i| {
-            let t =
-                self.faces[i].potential_transport(mesh, i, self.relative[i], potential, &slopes)?;
-            let r = add(t, source);
-            if !finite(r) {
-                return Err("nonfinite kinematic transport".into());
-            }
-            Ok(r)
+            self.faces[i].potential_transport(mesh, i, self.relative[i], potential, &slopes)
+        })
+        .into_iter()
+        .collect()
+    }
+
+    fn quadratic_transport(&self, potential: &[Vec3]) -> Result<Vec<Vec3>> {
+        let mesh = self.mesh();
+        let n = mesh.cells().len();
+        let fits = parallel::map(n, |i| PotentialJet::fit(&self.curl.fits[i], potential))
+            .into_iter()
+            .collect::<Result<Vec<_>>>()?;
+        let jets = parallel::map(n, |i| PotentialJet::limited(mesh, i, potential, &fits));
+        parallel::map(n, |i| {
+            self.faces[i].quadratic_potential_transport(mesh, i, self.relative[i], potential, &jets)
         })
         .into_iter()
         .collect()
