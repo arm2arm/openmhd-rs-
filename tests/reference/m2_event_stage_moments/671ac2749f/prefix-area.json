@@ -1,0 +1,159 @@
+{
+  "archive": {
+    "bytes": 996156,
+    "members": 213,
+    "name": "prefix-area.tar.gz",
+    "sha256": "74522b68871c449230ae7ccfdbc1e7c3bce123c23da8e80791aedbba234499e3"
+  },
+  "branch_inputs": {
+    "p148": {
+      "archive": "../60a562b249/contact-refined-148.tar.gz",
+      "archive_sha256": "d1071ca58a998a4e42a646e2a401d246e73a4c80c34b025fbd432e21f483fd7b",
+      "member": "native/outputs/stdout.gz",
+      "sha256": "a21d90912c295c2af2d1075acecccc08d521414ec6418ad1c642b19a695c147a"
+    },
+    "p293": {
+      "archive": "../60a562b249/matched-148-293.tar.gz",
+      "archive_sha256": "5afdcd0016e4b455e8e48d002dbea652e858426743f40fb7b759e59d76e55beb",
+      "member": "fine/native/outputs/stdout.gz",
+      "sha256": "bcade389ac93d3da721885b3dff6a24945c5c1afec74d3a674587c472101602b"
+    }
+  },
+  "candidate": "60a562b249c36aee221d9912dbec9ebd8e832320",
+  "case": "p-28-1-012",
+  "last_tick": 349586,
+  "method_workflows": {
+    "methods": {
+      "test_another_periodic_image_cannot_supply_the_transient_face": {
+        "log": "81703327729991afdb4f265d015e735bb75c082d9560293ff13326d18ba743d7",
+        "passed": true,
+        "result": "53578d2622715406b3081ccd4d13f43745567cb4d0a91577881ea05e5395f2bf",
+        "uuid": "32ff431d-6575-4142-9032-3a84266fc4dd"
+      },
+      "test_changed_native_stream_or_replaced_branch_review_is_rejected": {
+        "log": "915d1fd59e03420e4b93db1e37c95e7d3a58fd7272533b314927b208f8dab1f0",
+        "passed": true,
+        "result": "d3af434e3b73d30b4eb170690dd4ac2b53eb13ee14512f05e5c6c6c14d3cd559",
+        "uuid": "1f11557e-7366-4432-867f-38394cfd0cd9"
+      },
+      "test_clock_weight_and_exact_tag_exposures_are_both_retained": {
+        "log": "5b52832d15c4b6636fc2b5fbef720cac4b728407f3a51855d66aa312cd56ae81",
+        "passed": true,
+        "result": "c251acb62eca5f6749169eea5075a0c090050d8c7d61c4cbb99c546dc8761c08",
+        "uuid": "e22e4af8-f418-4078-bc01-a4bfed9e53ff"
+      },
+      "test_consecutive_predictor_and_corrected_rates_remain_distinct_at_same_knot": {
+        "log": "5353375da4b90ce600b6891d467a04b314b7629f3b4bb5912d946859e57ea976",
+        "passed": true,
+        "result": "55f166046cc70c924225e6e80f463fa0306f224c2eca7bd2c42a30bff687a831",
+        "uuid": "836cfc1e-0652-45b6-a46e-eb3e7c072e58"
+      },
+      "test_mismatched_root_enclosures_cannot_be_assigned_to_the_same_event": {
+        "log": "1623f4b4c1976cf3b2701d2381742a14f8c22c39ae5e85d15be246a21dc78006",
+        "passed": true,
+        "result": "4e15a0617facddb230f8add7b0e42fa5a3e6487de6407c967a6804e22d71c259",
+        "uuid": "676118dd-5d5a-4730-8615-aa8cfd6d9cfc"
+      },
+      "test_prefix_ends_at_recorded_time_and_requires_the_contact_to_have_finished": {
+        "log": "4080e4f811a464f2f824e63759474e5bb0b3a94cd032c3078ef1b763b9977d70",
+        "passed": true,
+        "result": "07d004d74955af48f876b00842fe08ffa5a5c7c97b596e52dd95ccc203eba991",
+        "uuid": "b14d7baf-719c-4a05-ad6d-92a6b5a96a91"
+      },
+      "test_signed_mass_reverses_but_absolute_face_exposure_is_positive": {
+        "log": "031ac4bed8bbe229e82808431deeaf58a78050a7ba40376d00111c6a109881f6",
+        "passed": true,
+        "result": "5c320e3469d653d30831a4588ac0e8175636edb27c032c40dde46efafd636fc5",
+        "uuid": "de9f848a-81ec-464c-8415-90f16142c72c"
+      },
+      "test_spacetime_and_coupled_run_must_use_the_same_original_literal": {
+        "log": "0bd2e4e9ff7ca9339b7fab6fe388bd69995a9305b2388e9c01b57215536d9be2",
+        "passed": true,
+        "result": "1082ea6b502e3a9b1e818d88f5a1d16d76ca7a84be1b9f7207ed021ac531c8ab",
+        "uuid": "d0212181-725f-4281-a02c-b30922026173"
+      },
+      "test_uncertain_independent_birth_cannot_certify_a_positive_stage": {
+        "log": "fbae08a59eaaf08455a4468531f302ed48e2752c81e98039c4f4aa1a49dacdbd",
+        "passed": true,
+        "result": "0327dc4276f6c3276753274e54bba85b80a5137f6fced55af57505c6d32392ab",
+        "uuid": "9242c5b8-a347-4d46-bba1-6684e5331e79"
+      }
+    },
+    "parent": {
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "result": "9a600d20dce92a57e20b883e54359fff715963e5318aedef2f8d8d7fb9c8339b",
+      "uuid": "c390f223-683d-4bb7-ad5b-9b3a3879096c"
+    },
+    "passed": true,
+    "source": "671ac2749f3571acd92bae4dcda58209a000878e",
+    "sources": {
+      "clip_exchange_window.py": "67323f2c9682dbcd81c3b41f9285b684c59fe4e9b344ffc3ebe3bb892e15aaf5",
+      "compare_coupled_branches.py": "f01726cc3fa342567a6745550a5f74069ba147be071bc48e919d625b6e32a91d",
+      "compare_event_bins.py": "b22bce728932d0f0c52a1fb66f55c7fb682aed0e37f54d16a67436e88e3f7b3f",
+      "measure_coupled_exposure.py": "465c05818c19bcb8d94da01f2ef2d97133086c2eca3b538f9c24fbe4fab2a32e",
+      "review_contact_path.py": "40e1d21a6ac08c1001a8663857048820a8676367b5c0753b2e28617c37410ac2",
+      "review_event_initial.py": "c60bb013c88ee41149e9da0f9b0bd8013ac9766b68c428c6994be4b249e10537",
+      "review_exchange_path.py": "1c72a0909eaa1f824bf624208027f9e4555498894d24c4d3da2ffb86d1e0a040",
+      "test_coupled_exposure.py": "fc1e92e2071c8b449dbf2f63af78e5cdfd6b7ecf9aa257ade0744d8287026f27"
+    }
+  },
+  "results": {
+    "p148": {
+      "confirmed": true,
+      "index": {
+        "bytes": 1548,
+        "sha256": "8de290b943af66e8aa2c3ff7665edbf1118c44fb10ca783a62deb1a7e43cfd48"
+      },
+      "interior_samples": 61,
+      "intervals": 148,
+      "origins": {
+        "branch_review": "8b195c85-f42c-46aa-9462-746bcebded48",
+        "initial": "becb5911-31e1-4079-a138-12d5770dd465",
+        "native": "3872bdaf-852f-4322-838a-9407f4530476",
+        "presence": "8231d3a2-d618-43cf-aaec-54270bfaf87e",
+        "spacetime": "107c4775-1cd0-4048-9499-b146469a9ad0"
+      },
+      "passed": true,
+      "relative_area": {
+        "inside_relative_error_upper": "3179935190989848996087369934261884589413727363350327090784742845651/606499635553274585525976167034221557805621633488373925343292360214159293",
+        "passed": true,
+        "relative_reference_width": "1831495490375940709029499357969258528685057145319634203378542/606499635553274585525976167034221557805621633488373925343292360214159293",
+        "relative_root_upper": "1/606499635553274585525976167034221557805621633488373925343292360214159293",
+        "whole_relative_error_upper": "6477676285251145192535626321413474594582723737726951157073048527014/606499635553274585525976167034221557805621633488373925343292360214159293"
+      },
+      "scope": "contact-prefix",
+      "sha256": "f6a932bb23de612ac03dccce6a452b7acd70019769d9c59ca8832e5441cc0b43",
+      "workflow": "3ef799d9-c176-42db-8198-a02ce55a7882"
+    },
+    "p293": {
+      "confirmed": true,
+      "index": {
+        "bytes": 1548,
+        "sha256": "26c5d648a33bd6070a9d3165d2acfb71fd5adf48de57b03da571acbff4988728"
+      },
+      "interior_samples": 121,
+      "intervals": 293,
+      "origins": {
+        "branch_review": "a2ead28e-c6c5-4ede-b87d-6efe08be09f9",
+        "initial": "becb5911-31e1-4079-a138-12d5770dd465",
+        "native": "27f029f1-fa25-467e-b31d-4c79441050b3",
+        "presence": "8231d3a2-d618-43cf-aaec-54270bfaf87e",
+        "spacetime": "107c4775-1cd0-4048-9499-b146469a9ad0"
+      },
+      "passed": true,
+      "relative_area": {
+        "inside_relative_error_upper": "128284727815608192732022710384427892211596642503441166737297558922/606499635553274585525976167034221557805621633488373925343292360214159293",
+        "passed": true,
+        "relative_reference_width": "1831495490375940709029499357969258528685057145319634203378542/606499635553274585525976167034221557805621633488373925343292360214159293",
+        "relative_root_upper": "1/606499635553274585525976167034221557805621633488373925343292360214159293",
+        "whole_relative_error_upper": "119743622946362855914473905818886322692567339133011829881021948096/606499635553274585525976167034221557805621633488373925343292360214159293"
+      },
+      "scope": "contact-prefix",
+      "sha256": "1c1f7f84bcc7f7f9b05b9d25d6d24cd2e53fc3840638930f4dd16d58cb5016cf",
+      "workflow": "598c0445-6f37-4819-9525-839d8eb115c1"
+    }
+  },
+  "source": "671ac2749f3571acd92bae4dcda58209a000878e",
+  "ticks": 1048576
+}
