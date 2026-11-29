@@ -1,0 +1,45 @@
+{
+  "figure": "docs/images/m2c_moving/oblique-wave-initial-fields.png",
+  "output": {
+    "initial-profiles.png": {
+      "bytes": 109028,
+      "sha256": "73d1ed1417904b4aa619dba278577e0d42d881b276ca3330fda8f14c2327033c"
+    },
+    "render.json": {
+      "bytes": 321,
+      "sha256": "bd26ff3635f8da21e0775c2365d8f120798b7275bb5f5861aaa300986589c423"
+    }
+  },
+  "render": {
+    "bytes": 109028,
+    "dimensions": [
+      1890,
+      682
+    ],
+    "matplotlib": "3.8.0",
+    "png_sha256": "73d1ed1417904b4aa619dba278577e0d42d881b276ca3330fda8f14c2327033c",
+    "python": "3.11.6 | packaged by conda-forge | (main, Oct  3 2023, 10:40:35) [GCC 12.3.0]",
+    "renderer": "5ba5159db4de485130c4f2e89760456f087452fea04840e27044365e63907ca1"
+  },
+  "rows": [
+    {
+      "archive": "8adfdcc12376a20ca0e1730a1693a268bcebaf80ef2e6934ac2624fadf84698a",
+      "n": 8,
+      "summary": "ecb90ea640cebb867f66e96a1cc75bf37b2cabc20b4235e372f691e74ab5bc3c"
+    },
+    {
+      "archive": "25d4c216adb2cf1146a3d59fd2d6fb157c760d57d7ee3dd5c41d50325233c8f8",
+      "n": 16,
+      "summary": "4589d1360454cdbdc4d9f1049f56dd4a1f73d4b6673a1d3639bd3ce3f0ce5b6c"
+    },
+    {
+      "archive": "3255bcfb9f7114c579544af50b1d1ce6e49d84c8b3d415965166d615df5b761d",
+      "n": 32,
+      "summary": "419aa62982bcd432ee4791ca38169a735480e9c757d48d74fbcba84bf254cc66"
+    }
+  ],
+  "source": "e3d2f85527ff430fa3677dfb0713b2426be2440b",
+  "uuid": "22fc636c-50a9-4651-b16f-8e07438be972",
+  "workflow": "openmhd-m2c-c02-initial-field-figure-e3d2f855.1",
+  "workflow_spec": "2992cac09be05001ee8adc6a3aab2af7702d5aec82ef8e8f892fc4b56197f26d"
+}
