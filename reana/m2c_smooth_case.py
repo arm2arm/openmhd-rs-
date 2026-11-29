@@ -3,12 +3,30 @@ from pathlib import Path
 import gzip
 import hashlib
 import json
+import re
 import subprocess
 import time
 
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def single_test_passed(output, selector):
+    """Read libtest's final verdict, including when --nocapture interleaves diagnostics."""
+    lines = [line for line in output.splitlines() if line]
+    prefix = ("test " + selector + " ... ").encode()
+    selected = [i for i, line in enumerate(lines) if line.startswith(prefix)]
+    if len(lines) < 3 or len(selected) != 1 or lines.count(b"running 1 test") != 1:
+        return False
+    if not lines.index(b"running 1 test") < selected[0] < len(lines) - 1:
+        return False
+    if not re.fullmatch(
+        rb"test result: ok\. 1 passed; 0 failed; 0 ignored; 0 measured; \d+ filtered out; finished in \d+(?:\.\d+)?s",
+        lines[-1],
+    ):
+        return False
+    return lines[-2] in (prefix + b"ok", b"ok")
 
 
 def main():
@@ -25,7 +43,7 @@ def main():
     out = done.stdout
     if case["kind"] == "test":
         selected = case["args"][1]
-        observed = b"running 1 test\n" in out and ("test " + selected + " ... ok").encode() in out and b"test result: ok. 1 passed;" in out
+        observed = single_test_passed(out, selected)
     else:
         count = int(case["args"][4]) ** 3
         observed = (sum(s.startswith(b"INITIAL ") for s in out.splitlines()) == count
