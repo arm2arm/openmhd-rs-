@@ -7,7 +7,7 @@ from remote import OUTPUT, RUNTIME, SOURCE, WORK, environment, extract, sha, ver
 
 
 def main(package="mhd-vector-pot", example="m2c-smooth-step", integration="m2c_coupled",
-         unit_prefix="moving3::", output_dir="smooth", related_packages=(), additional_suites=()):
+         unit_prefix="moving3::", output_dir="smooth", related_packages=(), additional_suites=(), features=()):
     snapshot = json.loads((WORK / "snapshot.json").read_bytes())
     verify_source(snapshot)
     vendor = RUNTIME / "vendor"
@@ -25,15 +25,16 @@ def main(package="mhd-vector-pot", example="m2c-smooth-step", integration="m2c_c
                   commands=[], programs={})
     packages = (package, *related_packages)
     suites = (integration, *additional_suites)
+    feature_args = ["--features", ",".join(features)] if features else []
     commands = [
         ["cargo", "fmt", "--all", "--", "--check"],
         ["cargo", "clippy", "--workspace", "--all-targets", "--all-features", "--locked",
          "--offline", "--", "-D", "warnings"],
         ["cargo", "build", "--release", "--locked", "--offline", "-p", package,
-         "--example", example, "--message-format=json"],
+         *feature_args, "--example", example, "--message-format=json"],
         ["cargo", "test", "--release", "--locked", "--offline",
          *[arg for name in packages for arg in ("-p", name)], "--lib",
-         *[arg for suite in suites for arg in ("--test", suite)],
+         *[arg for suite in suites for arg in ("--test", suite)], *feature_args,
          "--no-run", "--message-format=json"],
     ]
     expected = {example, *suites, *(name.replace("-", "_") for name in packages)}
@@ -89,10 +90,13 @@ if __name__ == "__main__":
     kind.add_argument("--event-initial", action="store_true")
     kind.add_argument("--event-face-moments", action="store_true")
     kind.add_argument("--oblique-wave", action="store_true")
+    kind.add_argument("--oblique-wave-large-geometry", action="store_true")
     kind.add_argument("--kinetic-contact", action="store_true")
     kind.add_argument("--prescribed-motion", action="store_true")
     args = parser.parse_args()
-    if args.oblique_wave:
+    if args.oblique_wave_large_geometry:
+        main(example="m2c-alfven", features=("moving-mesh/large-geometry-budget",))
+    elif args.oblique_wave:
         main(example="m2c-alfven")
     elif args.prescribed_motion:
         main(example="m2-motion-gcl", integration="shared_sweeps3", related_packages=("moving-mesh",),
