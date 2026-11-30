@@ -64,3 +64,15 @@ The fixed seed-2026112701, zero-background ladder passed the registered field, h
 ## Full F01 release
 
 The audited matrix keeps all 72 registered cases across 24 ladders. Six levels use the fixed and deforming pilots above. For the other 22 families, release each 8³ and 16³ case separately from the prepared inputs. A 32³ release requires both earlier endpoints to pass their case checks and all three divergence RMS values to decrease. A separate REANA reduction evaluates the full field, harmonic and divergence criteria on each complete three-level ladder. [Matrix](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/prepared-matrix.json) · [Inputs](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/prepared-matrix.tar.gz) · [Independent grid audit](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/prepared-matrix-audit.json)
+
+## Measured first refinements
+
+All 44 additional 8³ and 16³ workflows finished and passed their individual endpoint checks. Together with the two original pairs, the strict 8³-to-16³ divergence rule released 20 finest cases.
+
+| Motion | Families | All three divergence RMS values decreased | 32³ cases held |
+| --- | ---: | ---: | ---: |
+| Fixed | 8 | 6 | 2 |
+| Rigid comoving | 8 | 6 | 2 |
+| Deforming | 8 | 8 | 0 |
+
+The held families are fixed and rigid Cartesian meshes with zero or imposed background. The cell least-squares and arithmetic-face measurements increased from roughly $1.1$–$1.7\times10^{-14}$ at 8³ to $2.7$–$2.8\times10^{-14}$ at 16³. The limited-face divergence decreased in all four. The registered rules leave these four finest cases held. [Per-family decisions and acknowledged finest workflows](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/first-refinements.json) · [44 original results](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/coarse-matrix.json) · [Raw endpoints and receipts](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/coarse-matrix.tar.gz)
