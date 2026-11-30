@@ -1,0 +1,541 @@
+{
+  "archive": {
+    "bytes": 10642483,
+    "members": 56,
+    "name": "deforming-step-timings.tar.gz",
+    "sha256": "f665f7119e95f16c70d61f598065b9fa66fd1d52c332a12ceef0708252045512"
+  },
+  "native": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+  "numerical_invariance": {
+    "3": {
+      "accepted_step": true,
+      "endpoint": true,
+      "initial": true,
+      "native_rate": true,
+      "starting_bound": true
+    },
+    "7": {
+      "accepted_step": true,
+      "endpoint": true,
+      "initial": true,
+      "native_rate": true,
+      "starting_bound": true
+    }
+  },
+  "parent": "0db260ba-b179-421d-86e8-d91042c4aeed",
+  "passed": true,
+  "rows": {
+    "t3-cpu2": {
+      "result": {
+        "initial_geometry_seconds": 8.572168820071965,
+        "initial_sha256": "622eb0c1a718f7378308f2d6ef4021f45e438e6beb17fe61b312c657a9d64630",
+        "job": {
+          "binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+          "inputs": {
+            "backend.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "time_deforming_step.py": "7a1453bd1c8f2871d17830ed7a7aeea9557ac9d9b0c93968e6984ffc7160ae9f"
+          },
+          "mesh": "fresh-a",
+          "n": 32,
+          "parent": "0db260ba-b179-421d-86e8-d91042c4aeed",
+          "phase": 0.375,
+          "profile": "low-dissipation-point-v1",
+          "source": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+          "threads": 2,
+          "timing_source": "4e19caa2123891b6d590bb4ebf5940bc825a0375"
+        },
+        "measurements": {
+          "rate": {
+            "bytes": 1835049,
+            "response": [
+              "rated",
+              "32768"
+            ],
+            "seconds": 0.6011718232184649,
+            "setup_seconds": 5.870983076281846,
+            "sha256": "89d39899dee2293a83216f3f4f58a56c4460bedd194421c2b010f91b6c0e7dee"
+          },
+          "step": {
+            "dt": 0.0010368329717780898,
+            "encode_seconds": 0.6524486318230629,
+            "geometry_seconds": 8.249998233746737,
+            "input_sha256": "69991ba7033e70109d49513131f36a669b5d481264d928bc9d9c185e49a20ca5",
+            "native_seconds": 7.6110355337150395,
+            "response": [
+              "at",
+              "1.03683297177808976e-3",
+              "2.07387989241203732e-3"
+            ],
+            "seconds": 16.51348239928484,
+            "setup_seconds": 5.765163660980761
+          }
+        },
+        "native_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ready": [
+          "ready",
+          "2.07366594355617951e-3"
+        ],
+        "runtime": {
+          "cpu_max": "max 100000",
+          "numpy": "1.26.4",
+          "python": "3.11.6",
+          "scipy": "1.11.3",
+          "visible_cpus": 24
+        },
+        "schema": "openmhd-f01-deforming-step-timing-v1"
+      },
+      "service": {
+        "inputs": "307dabdac4583e00b4518548584d4a992cb57db41ee2db47e5f0ad8ecb20a150",
+        "outputs": {
+          "native.stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "rate.bin": {
+            "bytes": 1835049,
+            "sha256": "89d39899dee2293a83216f3f4f58a56c4460bedd194421c2b010f91b6c0e7dee"
+          },
+          "timing.json": {
+            "bytes": 2327,
+            "sha256": "00357b0a484dd3c5e5c50c8ba33b71bf127ab8d276bb973a8cd8f751a8aabc7b"
+          }
+        },
+        "spec": "a52fbc94b1938873df96e69750e625b8ce5b7664826872077807fb00803b9a7d",
+        "uuid": "01f1425b-59d5-499b-a095-ced56a7c5bc2",
+        "workflow": "openmhd-f01-compact-4e19caa212-t3-cpu2-5404db3.1"
+      }
+    },
+    "t3-cpu4": {
+      "result": {
+        "initial_geometry_seconds": 3.774593267007731,
+        "initial_sha256": "622eb0c1a718f7378308f2d6ef4021f45e438e6beb17fe61b312c657a9d64630",
+        "job": {
+          "binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+          "inputs": {
+            "backend.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "time_deforming_step.py": "7a1453bd1c8f2871d17830ed7a7aeea9557ac9d9b0c93968e6984ffc7160ae9f"
+          },
+          "mesh": "fresh-a",
+          "n": 32,
+          "parent": "0db260ba-b179-421d-86e8-d91042c4aeed",
+          "phase": 0.375,
+          "profile": "low-dissipation-point-v1",
+          "source": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+          "threads": 4,
+          "timing_source": "4e19caa2123891b6d590bb4ebf5940bc825a0375"
+        },
+        "measurements": {
+          "rate": {
+            "bytes": 1835049,
+            "response": [
+              "rated",
+              "32768"
+            ],
+            "seconds": 0.1948153100674972,
+            "setup_seconds": 1.26333104504738,
+            "sha256": "89d39899dee2293a83216f3f4f58a56c4460bedd194421c2b010f91b6c0e7dee"
+          },
+          "step": {
+            "dt": 0.0010368329717780898,
+            "encode_seconds": 0.2230444580782205,
+            "geometry_seconds": 3.549726592958905,
+            "input_sha256": "69991ba7033e70109d49513131f36a669b5d481264d928bc9d9c185e49a20ca5",
+            "native_seconds": 1.7712313389638439,
+            "response": [
+              "at",
+              "1.03683297177808976e-3",
+              "2.07387989241203732e-3"
+            ],
+            "seconds": 5.544002390000969,
+            "setup_seconds": 1.2564827980240807
+          }
+        },
+        "native_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ready": [
+          "ready",
+          "2.07366594355617951e-3"
+        ],
+        "runtime": {
+          "cpu_max": "max 100000",
+          "numpy": "1.26.4",
+          "python": "3.11.6",
+          "scipy": "1.11.3",
+          "visible_cpus": 8
+        },
+        "schema": "openmhd-f01-deforming-step-timing-v1"
+      },
+      "service": {
+        "inputs": "dcb0aed0ae8ccf1590bc5288de23d5e423cf314aa9a0865deb1f8ec4de8f9d1c",
+        "outputs": {
+          "native.stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "rate.bin": {
+            "bytes": 1835049,
+            "sha256": "89d39899dee2293a83216f3f4f58a56c4460bedd194421c2b010f91b6c0e7dee"
+          },
+          "timing.json": {
+            "bytes": 2326,
+            "sha256": "53f06c11849afa2c4ddb3518b77cfd31d0351bc2e93a01998a48f1f855b43c40"
+          }
+        },
+        "spec": "f31d6dfc9a982db8ccce158fafe242b4e4bfb815ad0f49e21b4b5e3af4316c2c",
+        "uuid": "9db3ec6c-5d12-4969-8d11-669695293bf2",
+        "workflow": "openmhd-f01-compact-4e19caa212-t3-cpu4-8ee848c.1"
+      }
+    },
+    "t3-cpu8": {
+      "result": {
+        "initial_geometry_seconds": 7.914078779984266,
+        "initial_sha256": "622eb0c1a718f7378308f2d6ef4021f45e438e6beb17fe61b312c657a9d64630",
+        "job": {
+          "binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+          "inputs": {
+            "backend.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "time_deforming_step.py": "7a1453bd1c8f2871d17830ed7a7aeea9557ac9d9b0c93968e6984ffc7160ae9f"
+          },
+          "mesh": "fresh-a",
+          "n": 32,
+          "parent": "0db260ba-b179-421d-86e8-d91042c4aeed",
+          "phase": 0.375,
+          "profile": "low-dissipation-point-v1",
+          "source": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+          "threads": 8,
+          "timing_source": "4e19caa2123891b6d590bb4ebf5940bc825a0375"
+        },
+        "measurements": {
+          "rate": {
+            "bytes": 1835049,
+            "response": [
+              "rated",
+              "32768"
+            ],
+            "seconds": 0.3983022281900048,
+            "setup_seconds": 1.6112704682163894,
+            "sha256": "89d39899dee2293a83216f3f4f58a56c4460bedd194421c2b010f91b6c0e7dee"
+          },
+          "step": {
+            "dt": 0.0010368329717780898,
+            "encode_seconds": 0.5990267260931432,
+            "geometry_seconds": 8.397996072657406,
+            "input_sha256": "69991ba7033e70109d49513131f36a669b5d481264d928bc9d9c185e49a20ca5",
+            "native_seconds": 2.2721602031961083,
+            "response": [
+              "at",
+              "1.03683297177808976e-3",
+              "2.07387989241203732e-3"
+            ],
+            "seconds": 11.269183001946658,
+            "setup_seconds": 5.73997254576534
+          }
+        },
+        "native_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ready": [
+          "ready",
+          "2.07366594355617951e-3"
+        ],
+        "runtime": {
+          "cpu_max": "max 100000",
+          "numpy": "1.26.4",
+          "python": "3.11.6",
+          "scipy": "1.11.3",
+          "visible_cpus": 24
+        },
+        "schema": "openmhd-f01-deforming-step-timing-v1"
+      },
+      "service": {
+        "inputs": "f8fa7e02ecd6f286415990cf1882ac52af5e5af6703a6abdec925fa826cd89d8",
+        "outputs": {
+          "native.stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "rate.bin": {
+            "bytes": 1835049,
+            "sha256": "89d39899dee2293a83216f3f4f58a56c4460bedd194421c2b010f91b6c0e7dee"
+          },
+          "timing.json": {
+            "bytes": 2328,
+            "sha256": "48c5f971af4218acc9a4f97681c26af1cb4e9237564459224a3765d70a953f3b"
+          }
+        },
+        "spec": "cdb392856e12cf6ae1c949493577794bad77fa40ddc04c80778f833f865e08ab",
+        "uuid": "52ac760e-7046-4ccc-b6c7-6bf42b6d3f5d",
+        "workflow": "openmhd-f01-compact-4e19caa212-t3-cpu8-3316d71.1"
+      }
+    },
+    "t7-cpu2": {
+      "result": {
+        "initial_geometry_seconds": 7.925330044701695,
+        "initial_sha256": "15dfbaabe64c8b22377cc0cdeab86ebb2ad5bff117f95435f142d494dcb77d77",
+        "job": {
+          "binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+          "inputs": {
+            "backend.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "time_deforming_step.py": "7a1453bd1c8f2871d17830ed7a7aeea9557ac9d9b0c93968e6984ffc7160ae9f"
+          },
+          "mesh": "fresh-a",
+          "n": 32,
+          "parent": "0db260ba-b179-421d-86e8-d91042c4aeed",
+          "phase": 0.875,
+          "profile": "low-dissipation-point-v1",
+          "source": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+          "threads": 2,
+          "timing_source": "4e19caa2123891b6d590bb4ebf5940bc825a0375"
+        },
+        "measurements": {
+          "rate": {
+            "bytes": 1835049,
+            "response": [
+              "rated",
+              "32768"
+            ],
+            "seconds": 0.7506061256863177,
+            "setup_seconds": 5.396101830061525,
+            "sha256": "bfad954f26645c713211e3af9c06b8ee525619938201ba142b2148dcb98ead3a"
+          },
+          "step": {
+            "dt": 0.0010439549885647465,
+            "encode_seconds": 0.7408536192961037,
+            "geometry_seconds": 7.363205472007394,
+            "input_sha256": "6751f6e99273806684c384f13611cf01308dd4168c0b8d0fdd7fe59d45b7971a",
+            "native_seconds": 7.39795218128711,
+            "response": [
+              "at",
+              "1.04395498856474649e-3",
+              "2.08787349077970731e-3"
+            ],
+            "seconds": 15.502011272590607,
+            "setup_seconds": 5.620589041151106
+          }
+        },
+        "native_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ready": [
+          "ready",
+          "2.08790997712949298e-3"
+        ],
+        "runtime": {
+          "cpu_max": "max 100000",
+          "numpy": "1.26.4",
+          "python": "3.11.6",
+          "scipy": "1.11.3",
+          "visible_cpus": 24
+        },
+        "schema": "openmhd-f01-deforming-step-timing-v1"
+      },
+      "service": {
+        "inputs": "480d3bd872f65af00ade41b6be5cca9303dd111463177321c80eb217e2155ba5",
+        "outputs": {
+          "native.stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "rate.bin": {
+            "bytes": 1835049,
+            "sha256": "bfad954f26645c713211e3af9c06b8ee525619938201ba142b2148dcb98ead3a"
+          },
+          "timing.json": {
+            "bytes": 2326,
+            "sha256": "21df27ef41b48ff09735b01247a37964de6af7a79db3d112dd2f390c02b123ee"
+          }
+        },
+        "spec": "a52fbc94b1938873df96e69750e625b8ce5b7664826872077807fb00803b9a7d",
+        "uuid": "9e1b7283-8d18-4895-afd9-2db748343ffc",
+        "workflow": "openmhd-f01-compact-4e19caa212-t7-cpu2-e023c0d.1"
+      }
+    },
+    "t7-cpu4": {
+      "result": {
+        "initial_geometry_seconds": 3.552654625964351,
+        "initial_sha256": "15dfbaabe64c8b22377cc0cdeab86ebb2ad5bff117f95435f142d494dcb77d77",
+        "job": {
+          "binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+          "inputs": {
+            "backend.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "time_deforming_step.py": "7a1453bd1c8f2871d17830ed7a7aeea9557ac9d9b0c93968e6984ffc7160ae9f"
+          },
+          "mesh": "fresh-a",
+          "n": 32,
+          "parent": "0db260ba-b179-421d-86e8-d91042c4aeed",
+          "phase": 0.875,
+          "profile": "low-dissipation-point-v1",
+          "source": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+          "threads": 4,
+          "timing_source": "4e19caa2123891b6d590bb4ebf5940bc825a0375"
+        },
+        "measurements": {
+          "rate": {
+            "bytes": 1835049,
+            "response": [
+              "rated",
+              "32768"
+            ],
+            "seconds": 0.17155696696136147,
+            "setup_seconds": 1.1898514659842476,
+            "sha256": "bfad954f26645c713211e3af9c06b8ee525619938201ba142b2148dcb98ead3a"
+          },
+          "step": {
+            "dt": 0.0010439549885647465,
+            "encode_seconds": 0.2410249219974503,
+            "geometry_seconds": 3.455865951953456,
+            "input_sha256": "6751f6e99273806684c384f13611cf01308dd4168c0b8d0fdd7fe59d45b7971a",
+            "native_seconds": 1.7350450919475406,
+            "response": [
+              "at",
+              "1.04395498856474649e-3",
+              "2.08787349077970731e-3"
+            ],
+            "seconds": 5.431935965898447,
+            "setup_seconds": 1.2133558699861169
+          }
+        },
+        "native_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ready": [
+          "ready",
+          "2.08790997712949298e-3"
+        ],
+        "runtime": {
+          "cpu_max": "max 100000",
+          "numpy": "1.26.4",
+          "python": "3.11.6",
+          "scipy": "1.11.3",
+          "visible_cpus": 8
+        },
+        "schema": "openmhd-f01-deforming-step-timing-v1"
+      },
+      "service": {
+        "inputs": "bc6100e7ba965b12b597479f244579310d9085ba2ccd900d0f2e36e521892d85",
+        "outputs": {
+          "native.stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "rate.bin": {
+            "bytes": 1835049,
+            "sha256": "bfad954f26645c713211e3af9c06b8ee525619938201ba142b2148dcb98ead3a"
+          },
+          "timing.json": {
+            "bytes": 2329,
+            "sha256": "bd78130e6629201b9b44c14800428f1f8e334eb0974e2ca34f2ef07c96567316"
+          }
+        },
+        "spec": "f31d6dfc9a982db8ccce158fafe242b4e4bfb815ad0f49e21b4b5e3af4316c2c",
+        "uuid": "7b62c6a8-e653-4c81-8b5f-b452f28f2048",
+        "workflow": "openmhd-f01-compact-4e19caa212-t7-cpu4-8a68d63.1"
+      }
+    },
+    "t7-cpu8": {
+      "result": {
+        "initial_geometry_seconds": 3.5523034930229187,
+        "initial_sha256": "15dfbaabe64c8b22377cc0cdeab86ebb2ad5bff117f95435f142d494dcb77d77",
+        "job": {
+          "binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+          "inputs": {
+            "backend.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "time_deforming_step.py": "7a1453bd1c8f2871d17830ed7a7aeea9557ac9d9b0c93968e6984ffc7160ae9f"
+          },
+          "mesh": "fresh-a",
+          "n": 32,
+          "parent": "0db260ba-b179-421d-86e8-d91042c4aeed",
+          "phase": 0.875,
+          "profile": "low-dissipation-point-v1",
+          "source": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+          "threads": 8,
+          "timing_source": "4e19caa2123891b6d590bb4ebf5940bc825a0375"
+        },
+        "measurements": {
+          "rate": {
+            "bytes": 1835049,
+            "response": [
+              "rated",
+              "32768"
+            ],
+            "seconds": 0.22710351506248116,
+            "setup_seconds": 0.7618598829722032,
+            "sha256": "bfad954f26645c713211e3af9c06b8ee525619938201ba142b2148dcb98ead3a"
+          },
+          "step": {
+            "dt": 0.0010439549885647465,
+            "encode_seconds": 0.2554652349790558,
+            "geometry_seconds": 3.502692971029319,
+            "input_sha256": "6751f6e99273806684c384f13611cf01308dd4168c0b8d0fdd7fe59d45b7971a",
+            "native_seconds": 1.1052482810337096,
+            "response": [
+              "at",
+              "1.04395498856474649e-3",
+              "2.08787349077970731e-3"
+            ],
+            "seconds": 4.863406487042084,
+            "setup_seconds": 0.9545957299415022
+          }
+        },
+        "native_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "ready": [
+          "ready",
+          "2.08790997712949298e-3"
+        ],
+        "runtime": {
+          "cpu_max": "max 100000",
+          "numpy": "1.26.4",
+          "python": "3.11.6",
+          "scipy": "1.11.3",
+          "visible_cpus": 8
+        },
+        "schema": "openmhd-f01-deforming-step-timing-v1"
+      },
+      "service": {
+        "inputs": "d85b02fc14d5df55b85afe778bdeb7b3b68f23dd98fc99d1951ca2aabdee7dcf",
+        "outputs": {
+          "native.stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "rate.bin": {
+            "bytes": 1835049,
+            "sha256": "bfad954f26645c713211e3af9c06b8ee525619938201ba142b2148dcb98ead3a"
+          },
+          "timing.json": {
+            "bytes": 2330,
+            "sha256": "034683e04e1588bf3a92ff86c1c0652cc432b0910c864684f6fdf4d7c6c343c6"
+          }
+        },
+        "spec": "cdb392856e12cf6ae1c949493577794bad77fa40ddc04c80778f833f865e08ab",
+        "uuid": "9f46e8f6-8928-4911-87ed-a33e9df8a2d3",
+        "workflow": "openmhd-f01-compact-4e19caa212-t7-cpu8-30765d8.1"
+      }
+    }
+  },
+  "schema": "openmhd-f01-deforming-step-timing-comparison-v1",
+  "source": "4e19caa2123891b6d590bb4ebf5940bc825a0375"
+}

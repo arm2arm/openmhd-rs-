@@ -82,3 +82,18 @@ The held families are fixed and rigid Cartesian meshes with zero or imposed back
 A live trajectory sample at the first 32³ deforming workflow showed 78 accepted steps and time 0.145 after about 24 minutes. Use separate measurements at phases 3/8 and 7/8 to separate geometry build, input encoding and native step time. Each phase uses the original seed-2026112701 sites, the single-tessellation path and the original low-dissipation executable. Start from the analytic translated potential on that phase's centroids. The fixture reads a frozen native rate and completes one accepted half-bound step without integrating a full crossing.
 
 Use separate REANA cases for two, four and eight declared native threads at each phase. Keep the Python numerical libraries at one thread and declare 8 GiB per job. Require identical initial and endpoint input hashes, step responses and frozen native rate hashes at a given phase. Report each individual timing and observed CPU quota so that comparisons across REANA jobs can account for differences in runtime. [Timing fixture](time_deforming_step.py)
+
+All six timing workflows reproduced the frozen native rate bytes and both step input hashes at each phase. The accepted steps and their reported bounds also agreed across thread counts.
+
+| Phase | Native threads | Geometry (s) | Native step (s) | Total (s) | Visible CPUs |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 3/8 | 2 | 8.25 | 7.61 | 16.51 | 24 |
+| 3/8 | 4 | 3.55 | 1.77 | 5.54 | 8 |
+| 3/8 | 8 | 8.40 | 2.27 | 11.27 | 24 |
+| 7/8 | 2 | 7.36 | 7.40 | 15.50 | 24 |
+| 7/8 | 4 | 3.46 | 1.74 | 5.43 | 8 |
+| 7/8 | 8 | 3.50 | 1.10 | 4.86 | 8 |
+
+Totals include writing the next epoch. Job placement changed both geometry and native timings. The geometry timing varies by more than a factor of two even though it uses a single numerical-library thread. [Measured timings and source identities](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/deforming-step-timings.json) · [Original timing outputs and native rate bytes](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/deforming-step-timings.tar.gz)
+
+The independent three-resolution decisions for the completed strict ladders are retained with their original endpoints. [Strict ladder results](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders) · [Separate Cartesian roundoff results](CUBIC_DIVERGENCE.md#measured-32-diagnoses)

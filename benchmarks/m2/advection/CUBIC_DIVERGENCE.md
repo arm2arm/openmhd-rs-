@@ -47,3 +47,7 @@ The three-level reader records the original strict result and the following diag
 - Require both reconstructed centered estimators to detect the known compressive perturbation and the analytic unequal-wave curl at every level. Require the unequal-wave RMS to decrease strictly on both refinements.
 
 The diagnostic reports only the four equal-wave Cartesian families. The original F01 matrix records its own strict gate decisions. [Reader](review_cubic_roundoff.py) · [First-refinement decisions](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/first-refinements.json)
+
+## Measured 32³ diagnoses
+
+The four separately named diagnostic workflows reached time 1, and all four independent reviews passed. The new 32³ normalized magnetic-field L1 error was 0.0447% for both fixed cases and 0.0235% for both rigid cases. The fixed ladders had order 3.81. The rigid crossings reproduced the initial discrete potential and magnetic field exactly. The maximum centered RMS was 0.527% of the static budget over the twelve endpoints. The limited-face and analytic unequal-wave diagnostics decreased at both refinements in all four families. Each review retains its original strict divergence verdict and the separate roundoff decision. [Four diagnostic decisions and eight workflow IDs](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/cartesian32-diagnostics.json) · [Original endpoint and review records](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/cartesian32-diagnostics)
