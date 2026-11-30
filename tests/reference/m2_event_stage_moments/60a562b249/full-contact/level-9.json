@@ -1,0 +1,162 @@
+{
+  "case": "p-28-1-012",
+  "counts": {
+    "BRANCH": 1,
+    "CELL": 43815,
+    "COVERAGE": 1,
+    "FACE": 154437,
+    "INTERVAL": 635,
+    "STAGE": 1270,
+    "cell": 69,
+    "integrals": 1,
+    "m2c-s20-initial-v1": 1,
+    "scales": 1
+  },
+  "evidence": {
+    "bytes": 563076,
+    "file": "level-9-evidence.tar.gz",
+    "members": {
+      "buffers/00f66bac0eca3dc53aae258597db605484d97fbed6fc72d186c32c0957f30803": "00f66bac0eca3dc53aae258597db605484d97fbed6fc72d186c32c0957f30803",
+      "buffers/019af2eb5a01fe7a271a51eae0fe0418a93193e13d4c17ab2a16a40793057bbc": "019af2eb5a01fe7a271a51eae0fe0418a93193e13d4c17ab2a16a40793057bbc",
+      "buffers/0282ac05273d40bd35520a760f7dc00acc03ec9943fd5c6de6388623ecf2b36b": "0282ac05273d40bd35520a760f7dc00acc03ec9943fd5c6de6388623ecf2b36b",
+      "buffers/1d46c500eed4c4357ece9d7eba75d3fffa8e2c89210ec7dc9661c80fda90845f": "1d46c500eed4c4357ece9d7eba75d3fffa8e2c89210ec7dc9661c80fda90845f",
+      "buffers/95adf5a6ed33bbf302056dc58e6f8f1273e463d823a5b9d341f5e26c12111c7a": "95adf5a6ed33bbf302056dc58e6f8f1273e463d823a5b9d341f5e26c12111c7a",
+      "buffers/9f40e82c941b46cce846a2647f1fb6c8f17c31cdba767378628c50d7fe8b8907": "9f40e82c941b46cce846a2647f1fb6c8f17c31cdba767378628c50d7fe8b8907",
+      "buffers/a7f40c06cc5e47bd92e0ced9fda5318d854c5e94dc2e87750b7734f61b4b7343": "a7f40c06cc5e47bd92e0ced9fda5318d854c5e94dc2e87750b7734f61b4b7343",
+      "buffers/beee4d94995dcc0c512d70403eedfa66c1c867e8e71eeeeda3af849c8501e037": "beee4d94995dcc0c512d70403eedfa66c1c867e8e71eeeeda3af849c8501e037",
+      "buffers/c4dca5e716fd3cca69ce7e4426f2e2fccaaca0b9192eb4eadca19b59a1ba2d12": "c4dca5e716fd3cca69ce7e4426f2e2fccaaca0b9192eb4eadca19b59a1ba2d12",
+      "buffers/e7f74ad80535583c2e9fd493c2c0fd1b05dbfb4397273ddf653a0a6224836680": "e7f74ad80535583c2e9fd493c2c0fd1b05dbfb4397273ddf653a0a6224836680",
+      "exposure-release.json": "e9d791d74cd678e08ee90a42285e5e9ca177ea819804517249079c780c7c913a",
+      "exposure/inputs/clip_exchange_window.py": "67323f2c9682dbcd81c3b41f9285b684c59fe4e9b344ffc3ebe3bb892e15aaf5",
+      "exposure/inputs/compare_coupled_branches.py": "f01726cc3fa342567a6745550a5f74069ba147be071bc48e919d625b6e32a91d",
+      "exposure/inputs/compare_event_bins.py": "b22bce728932d0f0c52a1fb66f55c7fb682aed0e37f54d16a67436e88e3f7b3f",
+      "exposure/inputs/emit.py": "ac3bbcb87cb8aea130c8cb7fae7cd117c43e6f1197ae344ab6fac03d509e9d3b",
+      "exposure/inputs/measure_coupled_exposure.py": "465c05818c19bcb8d94da01f2ef2d97133086c2eca3b538f9c24fbe4fab2a32e",
+      "exposure/inputs/parts.json": "2be96c2aa2654075ea43ed2725253dcf151cd2a2237a5b05fc7420686a11e904",
+      "exposure/inputs/reana.yaml": "6c2d2d499f6564d33d54331ecbb97a3469da8d9a3cfd05528319d18e28a4c3fd",
+      "exposure/inputs/restore.py": "78fe94688dd46d450b0752f7167710fef6eb366c4621a869d94334e3becfb538",
+      "exposure/inputs/review_contact_path.py": "40e1d21a6ac08c1001a8663857048820a8676367b5c0753b2e28617c37410ac2",
+      "exposure/inputs/review_event_initial.py": "c60bb013c88ee41149e9da0f9b0bd8013ac9766b68c428c6994be4b249e10537",
+      "exposure/inputs/review_exchange_path.py": "1c72a0909eaa1f824bf624208027f9e4555498894d24c4d3da2ffb86d1e0a040",
+      "exposure/logical-inputs.json": "2ca385396e2739352618e27e5a1a175b83f22e19868f78487cdee59b80593dc8",
+      "exposure/outputs/exposure-index.json": "2cf002ee605c02e2127ec26d5706285e66ed1f80b8dba6f414c9e8e69ba64afb",
+      "exposure/outputs/exposure.json.gz": "5f37acfedb9a0e7798316d5268b9865abae217ddd0c5d9bb252b98780ea965f6",
+      "exposure/service/inputs.json": "77e9c0a41299baea1ca64e8799889012ee02fca6c83ec6914a6a4c64594d9fc2",
+      "exposure/service/result.json": "f28c08ce14f5dcda33fa5e73d4507136ce00930614d2cfb6f029894e4148ee24",
+      "exposure/service/terminal.json": "589b8933a8ed0d84ea45d806ba526a1478df18336bfffd69c4e9caa56a7b887e",
+      "macro-release.json": "dea338fc07643cd1338b3e224d9c799f816553bf415acbb2111303b919b34ab4",
+      "native-acquisition.json": "c4dca5e716fd3cca69ce7e4426f2e2fccaaca0b9192eb4eadca19b59a1ba2d12",
+      "native/binary-origin.json": "ee62b38b0ba01f51661d088bc41fcfd64fec7bb0799b34337b09df85fbe58dc0",
+      "native/inputs/case.json": "656605812a3f1f1b389801511a8893f5bc3b0f97f571d5cebd0bbd5164e98cc8",
+      "native/inputs/reana.yaml": "453dfd518d94a28893fabacb64da55212b03d58be280ccd639084ff2538c1dc3",
+      "native/inputs/run.py": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+      "native/outputs/result.json": "d45affd1faf92a30b5ea2f2a4047cc3088753415ce70d72b4c7fd249c6a70d65",
+      "native/outputs/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native/service/inputs.json": "9ff0784391d0f069c3f7d08b952e6eff1796160a31da436d5591bd9a1d333f60",
+      "native/service/result.json": "4914e040db7b0570fba2b6ed324943f6dd850070b47a590470244f366e22b646",
+      "native/service/terminal.json": "d358d3cdd91a148e41fffa32597ce274aa8b586c3ceb403e85573626f304f7b3",
+      "review/inputs/check_coupled_branch_sensitivity.py": "9a34b78052f873ac0d7125070d02c9f5900f8ffbfa96eb46acd68f32250b2958",
+      "review/inputs/literal.json": "019af2eb5a01fe7a271a51eae0fe0418a93193e13d4c17ab2a16a40793057bbc",
+      "review/inputs/origins.json": "4ab744dceab5e7a30bb489692ecef59a2a8fe663f11e88f6a6142d25eeef36b5",
+      "review/inputs/parts.json": "85a5a9840419a2b254bf0be4afeab1a053cb91ef0d7d8686faa56c9119b8208d",
+      "review/inputs/reana.yaml": "0135acbbe7baa44fafccd24041afaa362e7a740d1e7700b9f4594ea947323510",
+      "review/inputs/review_contact_path.py": "40e1d21a6ac08c1001a8663857048820a8676367b5c0753b2e28617c37410ac2",
+      "review/inputs/review_coupled_branch.py": "4026c9ef2a3fea66ed0634f87c21201b42cb6fbb5f6c83a430d55be6f41abd90",
+      "review/inputs/review_event_initial.py": "c60bb013c88ee41149e9da0f9b0bd8013ac9766b68c428c6994be4b249e10537",
+      "review/inputs/unpack.py": "b62b7e7cf4d83e0f5b9ff2e073b3667750ca0272618364dbf3ca988b41c15914",
+      "review/outputs/review.json": "e7f74ad80535583c2e9fd493c2c0fd1b05dbfb4397273ddf653a0a6224836680",
+      "review/service/inputs.json": "779099683f75cd8074b8cb6456879a4cb66b4cb359b442a616ba5fb6c80cba35",
+      "review/service/result.json": "a7f40c06cc5e47bd92e0ced9fda5318d854c5e94dc2e87750b7734f61b4b7343",
+      "review/service/terminal.json": "7560740303aea598c91c23d2d94f2725b339b93b7608abd918325320dcb0029b",
+      "reviewed-branch.json": "6eba09e08ef27bdcfb7843ce6200166f4c2a203a071e5d4978fa152cd3c97537",
+      "reviewed-exposure.json": "5781b8065e1a8e9edd50cf21fba6889e4ce8c8fa537da8cdcabc61f1b5de772c"
+    },
+    "sha256": "a9163cbac502e681b5ecf463de58a64e6b75e395057c774f298d26ead044c937"
+  },
+  "exposure": {
+    "confirmed": true,
+    "index": {
+      "bytes": 1538,
+      "sha256": "2cf002ee605c02e2127ec26d5706285e66ed1f80b8dba6f414c9e8e69ba64afb"
+    },
+    "interior_samples": 121,
+    "intervals": 635,
+    "origins": {
+      "branch_review": "a4dd179a-4af4-41b6-8dda-4dac7913d49e",
+      "initial": "becb5911-31e1-4079-a138-12d5770dd465",
+      "native": "b0fd1029-3aa0-4d07-97f7-c3ff4c5ce775",
+      "presence": "8231d3a2-d618-43cf-aaec-54270bfaf87e",
+      "spacetime": "107c4775-1cd0-4048-9499-b146469a9ad0"
+    },
+    "passed": true,
+    "relative_area": {
+      "inside_relative_error_upper": "128284727815608192732022710384427892211596642503441166737297558922/606499635553274585525976167034221557805621633488373925343292360214159293",
+      "passed": true,
+      "relative_reference_width": "1831495490375940709029499357969258528685057145319634203378542/606499635553274585525976167034221557805621633488373925343292360214159293",
+      "relative_root_upper": "1/606499635553274585525976167034221557805621633488373925343292360214159293",
+      "whole_relative_error_upper": "119743622946362855914473905818886322692567339133011829881021948096/606499635553274585525976167034221557805621633488373925343292360214159293"
+    },
+    "scope": "full",
+    "sha256": "5f37acfedb9a0e7798316d5268b9865abae217ddd0c5d9bb252b98780ea965f6",
+    "workflow": "a2b47d58-e206-4fb0-8dc7-8c31db7f4852"
+  },
+  "exposure_review_source": "671ac2749f3571acd92bae4dcda58209a000878e",
+  "interval_count": 635,
+  "level": 9,
+  "measurements": {
+    "intervals": 635,
+    "last_tick": 1048576,
+    "max_relative_volume_error": 3.158836477414699e-15,
+    "max_scaled_cell_reconstruction_error": 1.4274320309009122e-16,
+    "max_scaled_face_exchange_error": 5.34835766224809e-22,
+    "positive_stage_incidents": 242,
+    "ticks": 1048576,
+    "whole_branch": true,
+    "witness_incidents": 2,
+    "witness_tick": 349525
+  },
+  "native_seconds": 7716.575711579993,
+  "native_source": "60a562b249c36aee221d9912dbec9ebd8e832320",
+  "resources": {
+    "cpu": 4,
+    "memory": "16Gi",
+    "seconds": 15823
+  },
+  "schema": "m2c-full-contact-output-v1",
+  "stage_review_source": "b9bce655ffe2703d21c5da2e3220a041d84c38d9",
+  "stdout": {
+    "gzip_bytes": 82936897,
+    "gzip_sha256": "198e1c6cbddde3c2697cbf94eee42a0d547f762193aebdc1032a8d0c98e92d08",
+    "ordered_parts": [
+      {
+        "bytes": 25165824,
+        "file": "level-9-stdout.gz.part00",
+        "sha256": "addde98f57fdf894fceb48b9fd01b3abc0ebe5625bfcb6a6d0daa4a7d2ac2c39"
+      },
+      {
+        "bytes": 25165824,
+        "file": "level-9-stdout.gz.part01",
+        "sha256": "ceb8e712e071baecbbe53a3825b595a2a83497906868cd9651eb34273bf8ed86"
+      },
+      {
+        "bytes": 25165824,
+        "file": "level-9-stdout.gz.part02",
+        "sha256": "849c08c976dd4274237c9263a8d4a94b512e2a65258000125e1e6ab4a57468d4"
+      },
+      {
+        "bytes": 7439425,
+        "file": "level-9-stdout.gz.part03",
+        "sha256": "1c2a35ea435af222075b168091817138d4dcf5326767b98bef02707067833ebf"
+      }
+    ],
+    "raw_bytes": 190559095,
+    "raw_sha256": "fe7b7dda900a40c6eb27371f092e2dea5923239142347cc8bc5c100796425075"
+  },
+  "workflows": {
+    "build": "240799a3-4030-4443-b32d-b34d74921c4c",
+    "exposure": "a2b47d58-e206-4fb0-8dc7-8c31db7f4852",
+    "native": "b0fd1029-3aa0-4d07-97f7-c3ff4c5ce775",
+    "review": "a4dd179a-4af4-41b6-8dda-4dac7913d49e",
+    "spacetime": "107c4775-1cd0-4048-9499-b146469a9ad0"
+  }
+}

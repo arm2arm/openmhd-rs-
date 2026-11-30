@@ -1,0 +1,139 @@
+{
+  "archive": {
+    "bytes": 65590,
+    "members": 144,
+    "name": "endpoint-reader-controls.tar.gz",
+    "sha256": "51c2826e73ef7c99bffccf509dcaad0c6c779e94a65f1a337f57972f70e79142"
+  },
+  "case_count": 17,
+  "existing_methods": 6,
+  "methods": {
+    "test_jitter_reference.JitterCoverTests.test_exact_cutoff_keeps_diagonal_contacts_across_three_seams": {
+      "log": "c13f694827d85eb0448dfa29dc1926b0cb739e4f32a5fb509c1c389d5641d3b2",
+      "passed": true,
+      "result": "84b9eeea237c9d3cb3e5e5b798b2fc5a499e51ab8b71ae7afcf9563803f69862",
+      "uuid": "1b97cbed-b2bb-4e4e-94c5-d13542352e5b"
+    },
+    "test_jitter_reference.JitterCoverTests.test_integer_bin_search_matches_all_periodic_images_in_arbitrary_order": {
+      "log": "48b7e3884710404bc5087beb63f237930f5c427528f3b9a43465a086218049b9",
+      "passed": true,
+      "result": "0a40b1a0758426c0a0a7508bc27c7ae1bb90a192149665d4e598dd7e2d7fc327",
+      "uuid": "a451d5ab-41ea-47e9-a81b-28e7e09c4c64"
+    },
+    "test_jitter_reference.JitterCoverTests.test_irregular_seam_cells_reproduce_exhaustive_exact_vertices_and_cycles": {
+      "log": "bfa3a844b859b3ad6a88e1a45a8192f2c5796990da01a6d0ebea379dd2aa1fa2",
+      "passed": true,
+      "result": "9632720d8f26d00aac5a638754c07a2c9214b994a745c270629c6d65dad70a5d",
+      "uuid": "5fafd164-a38e-44ec-bb5c-91ba1a5e1539"
+    },
+    "test_jitter_reference.JitterCoverTests.test_occupancy_and_exact_coordinate_preconditions": {
+      "log": "89b95f1a80d6ba05cc1af8f457233acb01894210c7bfb4f79f09e057d5f07d23",
+      "passed": true,
+      "result": "754cf99336e41879255af528d063ea567cfa0e6359e14f1a73be7c850fc8814a",
+      "uuid": "c9e1c276-e770-4f94-bd54-179df4daf190"
+    },
+    "test_jitter_reference.JitterCoverTests.test_original_comparison_accepts_cycle_rotation_and_rejects_physical_changes": {
+      "log": "5ca1aa54a87189a3428993e324bade1ce740bade88f09e5defa8820d1447b7f1",
+      "passed": true,
+      "result": "2e5dc4b2b4e08bd3310a4fad088e11668210fcc8f4f0dd8e79b787531730288e",
+      "uuid": "dc764e66-9368-4ae6-a1fa-8aa2a92702fc"
+    },
+    "test_jitter_reference.JitterCoverTests.test_self_images_and_irregular_neighbours_close_in_the_same_chart": {
+      "log": "82ee7f0be73931434cdf3a4f6b8f2d090715a1941684758468a0d93ef6c7eedf",
+      "passed": true,
+      "result": "8721aad88e21006ff252cfb9a399056c97f73793bd2de81f579e284f3cec52da",
+      "uuid": "b8411b60-0e27-40d7-83b8-82671125297f"
+    },
+    "test_wave_evolution.WaveEvolutionTests.test_complete_rigid_crossing_and_stationary_endpoint_close_all_budgets": {
+      "log": "c9f53d30894463d89b7b3a71b4bb437b138bba4a9358d1fa90c1e1b0a0c55ce1",
+      "passed": true,
+      "result": "834bd23f0a42509f2e1989882f1b9834cec1829d9533c71807d6e4cf5356c6b4",
+      "uuid": "ccab8299-b30a-4996-a1a1-5d7cd64e9586"
+    },
+    "test_wave_evolution.WaveEvolutionTests.test_duplicate_uuid_mixed_cap_and_incomplete_final_time_rejected": {
+      "log": "70b100c7e7ee6d553708d5be71a73f21e4cbf8242455864b0eea08945324ccd8",
+      "passed": true,
+      "result": "246a85474afa21a19a03b32432fe963e67d6d368b834f6d9bcf10a3ea6263613",
+      "uuid": "e8303b3c-1224-46cc-8574-495beee4b88d"
+    },
+    "test_wave_evolution.WaveEvolutionTests.test_finest_three_order_uncertainty_and_scaled_finest_gate": {
+      "log": "d999abab8560c50dc2f71522316551fc06a8dbb26839f5b7547ae6f67df09d4c",
+      "passed": true,
+      "result": "02c62b82c165478b8b9276dd7e022096f095c7b7861d8bfc42df13f6b6c6de5c",
+      "uuid": "754f91e3-2291-4325-b9d4-fa35990b29c1"
+    },
+    "test_wave_evolution.WaveEvolutionTests.test_interior_stage_gas_drift_fails_even_when_final_state_recovers": {
+      "log": "210e4abc7c1054d4ed8a7874f9cb9a675e901ee52921eeb62b4f23c59efef693",
+      "passed": true,
+      "result": "bbbd6ab2235c5444715789b808c8b90909b116b2edd5fa53f4165aa1083cb2ae",
+      "uuid": "e2659e41-c4b8-4891-8045-07c49c182b99"
+    },
+    "test_wave_evolution.WaveEvolutionTests.test_missing_predictor_and_different_corrector_cap_are_rejected": {
+      "log": "18caa8d39856e69d2a6e835509d99a1d42448065da4e4f7e03874879152654be",
+      "passed": true,
+      "result": "1bd6e6f6ef2c8a8bd641eb8105201cfe97b2654c5f1a0e8e83b1d6e3f2e38e47",
+      "uuid": "778b6132-4cb3-4a09-ac18-1666b2a54a59"
+    },
+    "test_wave_evolution.WaveEvolutionTests.test_occupied_and_empty_endpoint_bins_match_exhaustive_periodic_polygons": {
+      "log": "67b3b7c89b372b249c2dfd10bc4dd8eb3ad54587a055cff8165243ccf0795cf8",
+      "passed": true,
+      "result": "ff26a36fd59e8db80fd4f21a9302c64c821312623a50a4c4ca3a75ea0a5b4eb6",
+      "uuid": "ab128803-a287-4c2e-8b13-8bcbbf7ffafd"
+    },
+    "test_wave_evolution.WaveEvolutionTests.test_reversed_native_face_and_changed_analytic_word_are_rejected": {
+      "log": "c5aa5627735fd8409d92cc203f53f4f154711ca7b7510e2dcb1af28cef387c27",
+      "passed": true,
+      "result": "1081a01c1e18e661652abefe59cfa6841827734a64c47d85ab4cbf92e643bdcf",
+      "uuid": "03291f4c-5ae5-427d-adb7-ebf422f3d81b"
+    },
+    "test_wave_evolution.WaveEvolutionTests.test_time_phase_changes_travelling_field_and_preserves_standing_field": {
+      "log": "7c256201968d306910512620e90232c5e1eed532f946930796b355ccc3dff533",
+      "passed": true,
+      "result": "b5b3c297f5c414ff1b70d1bd28d6182ba225b3a7fe3021ebda3902e41eefbfe5",
+      "uuid": "41b60407-a027-4cde-88de-1dfc0fce1ccb"
+    },
+    "test_wave_evolution.WaveEvolutionTests.test_translated_original_partition_retains_the_rigid_cover_across_seams": {
+      "log": "60b04687f53ab67b2292b33dfa821987e0221defb4c2d2fe6d728f740f033d71",
+      "passed": true,
+      "result": "63ab7b4b96ccd305d661565b50fef14bc83ccf76eab6e8dc9eb6af37d4f72e8c",
+      "uuid": "322b8392-233d-4e11-b5c3-3d6d960c7740"
+    },
+    "test_wave_evolution.WaveEvolutionTests.test_uploaded_generation_binds_executable_workflow_and_restored_catalog": {
+      "log": "85c0506f4b098c94160da3dbe629c0262520be8c63c917b1efd86278a03ba666",
+      "passed": true,
+      "result": "49c67a40e5530f1eadf8c3ab6b36794bcd1a460c4d609ad63cda83afc32f1dea",
+      "uuid": "444ad854-5f8f-4d41-ac71-6d9fb9c7ba52"
+    },
+    "test_wave_evolution.WaveEvolutionTests.test_wrong_lift_or_stationary_generator_rejected": {
+      "log": "92a73c8b0609942ac4b9f7e71eaec9f7a092f43f8cea5d10e08d0f6e54f51cb5",
+      "passed": true,
+      "result": "7c36c486365086c1ea6c72ddf3a74903e932c4c8dc4e06e12da0da8532802bc9",
+      "uuid": "98ab0900-4338-427b-8e68-13e9d317b421"
+    }
+  },
+  "new_methods": 11,
+  "parent": {
+    "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "passed": true,
+    "result": "58f2973767a34d360efcb52ecaf8fd6aee5a6cc46add242df6d3dd89a3591ce8",
+    "uuid": "0dec88ba-6a5e-4a92-9045-c8714e0af28b"
+  },
+  "passed": true,
+  "source": "d3214901fd684f4f557a473928c54308e4d379dc",
+  "sources": {
+    "evolution_inputs.py": "5494cc908a8787a6a288c537d2ea07a766fe7628d8cd443500b13a99bcfadb37",
+    "fourier_cell.py": "a792bd1b04bdc8ef1d268793356be439e883bc068179633bd0278bee779a35b7",
+    "galaxy_geometry3_general_bridge.py": "b9dcc0e58efbe21879d28d47368a613395f58388d3a4d55bba328c5e8179b2a9",
+    "galaxy_geometry3_general_fixtures.py": "11ba3248858146ae805d29618d3d2a0533699e33775e832e10d15a9cdc39d56a",
+    "galaxy_geometry3_general_reference.py": "06fe8035a84056bb3bcea4fdfff368c1e133607727e2904a3e0d71b209fc2ce7",
+    "galaxy_geometry3_reference.py": "2b9f55d5ed72a08a90c3445fcd62b7702598174e04603e7ecd0d672c387df2df",
+    "initial_geometry.py": "d67c56f08585b7d4537fa3636b7371a5acddf1e3f36210f9e1151de28c3a6a9e",
+    "jitter_geometry.py": "010acb4e269bf1ce8183220c962c0dba467ed488010d3c3af532954ed735af91",
+    "jitter_reference.py": "54b397f5d4395e20ca01dee7c87ccc965c48314c4440a13085e09c9e3e33062d",
+    "oblique_wave.py": "be3e5454e0251716e999ce2bbcd5e4e0f2a83cfbd1edf00a671c41c175a14752",
+    "review_evolution.py": "62921805e25a3c553a479bdaaea7fe882f3f4b43ea36f2d39de938f734ea813a",
+    "review_initial.py": "ab353f5bf90dc51ba7b59ba2a09458d2ac196bd36c99936f058b6b0dba599828",
+    "test_jitter_reference.py": "1c0cbb9f6d852c75be79c8a3970c4ae90d0911285c77b72f3c9e3b53912cacf6",
+    "test_wave_evolution.py": "2bf6cd33ced0562877ed80bf3e3528c2f212a3796c86288b4dee9a799d20c8d5"
+  }
+}

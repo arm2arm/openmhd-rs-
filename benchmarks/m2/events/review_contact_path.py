@@ -13,6 +13,7 @@ from pathlib import Path
 AXES = range(3)
 DEN = 1 << 48
 GRID = 1 << 20
+CLOCK_MODES = ("uniform", "witness", "contact-refined")
 
 
 def require(ok, label):
@@ -27,6 +28,34 @@ def word_number(word):
 
 def rounded(x):
     return F.from_float(float(x))
+
+
+def sampling_code(pins):
+    witness = pins["witness"]
+    require(type(witness) is bool, "explicit witness selection")
+    mode = pins.get("clock_mode", "witness" if witness else "uniform")
+    require(mode in CLOCK_MODES and witness == (mode != "uniform"), "requested clock mode")
+    return CLOCK_MODES.index(mode)
+
+
+def extra_ticks(bits, level, witness, birth_lower, death_upper, sampling):
+    """Reconstruct compulsory knots beyond the regular grid using the root bounds."""
+    require(8 <= level <= bits <= 20 and sampling in (0, 1, 2), "legal clock")
+    grid = 1 << bits
+    require(0 <= birth_lower < F(witness, grid) < death_upper <= 1, "interior clock")
+    regular = 1 << (bits - level)
+    knots = {witness} if sampling else set()
+    if sampling == 2:
+        left = math.floor(grid * birth_lower)
+        right = math.ceil(grid * death_upper)
+        bins = 32 * 2 ** (level - 8)
+        stride = regular
+        while stride > 1 and bins * stride > right - left:
+            stride //= 2
+        knots.update((left, right))
+        first = left + (-left % stride)
+        knots.update(range(first, right, stride))
+    return sorted(k for k in knots if k % regular)
 
 
 def plus(a, b):

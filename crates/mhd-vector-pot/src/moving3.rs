@@ -2,6 +2,7 @@
 //! The finite-step reference supports a rigid translation or a non-crossing
 //! product of moving planes. General deforming topology needs an event controller.
 mod checkpoint;
+pub mod event;
 pub mod kinematic;
 pub mod ledger;
 mod projection;
@@ -36,6 +37,14 @@ pub struct Model3 {
 #[derive(Clone, Copy, Debug)]
 pub struct CellState3 {
     pub conserved: Conservative,
+    pub potential: Vec3,
+    pub phi: f64,
+}
+/// Material integrals on one physical cell. The fifth component contains
+/// internal plus kinetic energy. Magnetic energy comes from the stored curl.
+#[derive(Clone, Copy, Debug)]
+pub struct CellMaterial3 {
+    pub gas_conserved: Conservative,
     pub potential: Vec3,
     pub phi: f64,
 }
@@ -87,6 +96,7 @@ impl PredictorState3 {
     }
 }
 
+#[derive(Clone, Copy)]
 struct AcceptedStages<'a> {
     predictor: &'a [CellState3],
     field: &'a [Vec3],
@@ -95,8 +105,10 @@ struct AcceptedStages<'a> {
     old: &'a PeriodicMhd3,
     endpoint: &'a ValidatedGeometry3,
     rates: &'a Rates,
+    predictor_sweep: &'a SharedSweeps3,
     sweep: &'a SharedSweeps3,
     dt: f64,
+    end_time: f64,
 }
 
 struct Epoch {
@@ -150,6 +162,9 @@ impl Epoch {
     ) -> Result<Self> {
         let support = match HalfSpaceOracle3::try_supported_product(domain, sites)? {
             Some(product) => product,
+            None if sites.len() > HalfSpaceOracle3::MAX_GENERATORS => {
+                HalfSpaceOracle3::build_supported_indexed_periodic(domain, sites)?
+            }
             None => HalfSpaceOracle3::build_supported_periodic(domain, sites)?,
         };
         let rates = PrescribedPolygonRates3::build(&support, velocity)?;
@@ -300,6 +315,55 @@ impl PeriodicMhd3 {
         Self::assemble(domain, sites, velocity, model, initial, None)
     }
 
+    /// Initialize with the total conserved integrals on the solver's actual cells.
+    /// The caller supplies total energy including magnetic energy, centroid A and
+    /// the cleaning scalar. The operator reconstructs B from that A and the mean
+    /// field before the usual positive-pressure check.
+    pub fn from_conserved_integrals(
+        domain: Domain3,
+        sites: &[Generator3],
+        velocity: BTreeMap<CellId, Vec3>,
+        model: Model3,
+        initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<CellState3>,
+    ) -> Result<Self> {
+        Self::assemble_integrals(domain, sites, velocity, model, None, initial)
+    }
+
+    /// Sample the material and potential on the same tessellation used by the
+    /// solver. Add V |B|² / 2 to each gas-energy integral using its discrete
+    /// cell-average B, including the configured mean field.
+    pub fn from_material_integrals(
+        domain: Domain3,
+        sites: &[Generator3],
+        velocity: BTreeMap<CellId, Vec3>,
+        model: Model3,
+        initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<CellMaterial3>,
+    ) -> Result<Self> {
+        Self::assemble_catalog(domain, sites, velocity, model, None, |epoch| {
+            let geometry = epoch.support.geometry();
+            let material = (0..geometry.cells().len())
+                .map(|i| initial(geometry, geometry.cell_ref(i)?))
+                .collect::<Result<Vec<_>>>()?;
+            let field =
+                epoch.magnetic_field(model.mean_field, material.iter().map(|s| s.potential))?;
+            let state = material
+                .into_iter()
+                .zip(geometry.cells())
+                .zip(&field)
+                .map(|((s, cell), &b)| {
+                    let mut conserved = s.gas_conserved;
+                    conserved[4] += 0.5 * cell.volume * dot(b, b);
+                    CellState3 {
+                        conserved,
+                        potential: s.potential,
+                        phi: s.phi,
+                    }
+                })
+                .collect();
+            Ok((state, field))
+        })
+    }
+
     fn assemble(
         domain: Domain3,
         sites: &[Generator3],
@@ -307,6 +371,38 @@ impl PeriodicMhd3 {
         model: Model3,
         initial: impl Fn(&CellGeometry3) -> Result<CellState3>,
         saved: Option<Continuation>,
+    ) -> Result<Self> {
+        Self::assemble_integrals(domain, sites, velocity, model, saved, |geometry, owner| {
+            initial(geometry.cell(owner)?)
+        })
+    }
+
+    fn assemble_integrals(
+        domain: Domain3,
+        sites: &[Generator3],
+        velocity: BTreeMap<CellId, Vec3>,
+        model: Model3,
+        saved: Option<Continuation>,
+        initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<CellState3>,
+    ) -> Result<Self> {
+        Self::assemble_catalog(domain, sites, velocity, model, saved, |epoch| {
+            let geometry = epoch.support.geometry();
+            let state = (0..geometry.cells().len())
+                .map(|i| initial(geometry, geometry.cell_ref(i)?))
+                .collect::<Result<Vec<_>>>()?;
+            let field =
+                epoch.magnetic_field(model.mean_field, state.iter().map(|s| s.potential))?;
+            Ok((state, field))
+        })
+    }
+
+    fn assemble_catalog(
+        domain: Domain3,
+        sites: &[Generator3],
+        velocity: BTreeMap<CellId, Vec3>,
+        model: Model3,
+        saved: Option<Continuation>,
+        initial: impl FnOnce(&Epoch) -> Result<(Vec<CellState3>, Vec<Vec3>)>,
     ) -> Result<Self> {
         if !model.field_scale.is_finite()
             || model.field_scale <= 0.
@@ -320,13 +416,7 @@ impl PeriodicMhd3 {
             return Err("periodic geometry and finite frame/mean are required".into());
         }
         let epoch = Epoch::new(domain, sites, &velocity)?;
-        let state = epoch
-            .support
-            .geometry()
-            .cells()
-            .iter()
-            .map(initial)
-            .collect::<Result<Vec<_>>>()?;
+        let (state, field) = initial(&epoch)?;
         let current = totals(&state);
         let Continuation {
             time,
@@ -355,7 +445,7 @@ impl PeriodicMhd3 {
         {
             return Err("invalid accepted time, gauge, initial totals or auxiliary origin".into());
         }
-        let closure = epoch.close(&model, &state, origin.position)?;
+        let closure = epoch.close_with_field(&model, &state, origin.position, field)?;
         let staged = epoch.rates(&state, &closure, &model, &velocity)?;
         let momentum_scale =
             initial_totals[0] * (2. * initial_totals[4] / initial_totals[0]).sqrt();
@@ -402,6 +492,10 @@ impl PeriodicMhd3 {
     }
     pub fn primitives(&self) -> &[mhd_core::Primitive] {
         &self.closure.gas
+    }
+    /// Initial scales for the five conservative components, in their stored order.
+    pub fn conservation_scales(&self) -> Conservative {
+        self.budget_scales
     }
     pub fn timestep_limit(&self) -> f64 {
         self.staged.timestep_limit
@@ -451,18 +545,34 @@ impl PeriodicMhd3 {
         capture: impl FnOnce(AcceptedStages<'_>) -> Result<T>,
     ) -> Result<(StepReport3, T)> {
         let end_time = self.time + dt;
-        if !dt.is_finite() || !end_time.is_finite() || end_time <= self.time {
+        self.check_interval(dt, end_time)?;
+        let g = self.geometry();
+        smooth_path(g, &self.velocity, dt)?;
+        let sites = generator_endpoints3(g, &self.velocity, dt)?;
+        let end = Epoch::new(g.domain(), &sites, &self.velocity)?;
+        self.epoch.check_smooth_successor(&end)?;
+        self.advance_to::<FINITE_ENDPOINT, T>(dt, end_time, end, capture)
+    }
+
+    fn check_interval(&self, dt: f64, end_time: f64) -> Result<()> {
+        if !dt.is_finite() || dt <= 0. || !end_time.is_finite() || end_time <= self.time {
             return Err("invalid timestep".into());
         }
-        let g = self.geometry();
         if dt > self.staged.timestep_limit {
             return Err("old-stage CFL exceeded".into());
         }
+        Ok(())
+    }
+
+    fn advance_to<const FINITE_ENDPOINT: bool, T>(
+        &mut self,
+        dt: f64,
+        end_time: f64,
+        end: Epoch,
+        capture: impl FnOnce(AcceptedStages<'_>) -> Result<T>,
+    ) -> Result<(StepReport3, T)> {
+        let g = self.geometry();
         let domain = g.domain();
-        smooth_path(g, &self.velocity, dt)?;
-        let sites = generator_endpoints3(g, &self.velocity, dt)?;
-        let end = Epoch::new(domain, &sites, &self.velocity)?;
-        self.epoch.check_smooth_successor(&end)?;
         let old = &self.staged;
         let old_motion = self.epoch.rates.cells_and_faces();
         let end_g = end.support.geometry();
@@ -484,18 +594,12 @@ impl PeriodicMhd3 {
                        tangent_increment: Option<&(Vec<Vec3>, SolveReport)>,
                        origin: AuxiliaryOrigin3|
          -> Result<_> {
-            let integrated = old
-                .face_flux
-                .iter()
-                .map(|(&k, &v)| {
-                    let f = if let Some(next) = new {
-                        add(v, next.face_flux[&k]).map(|x| 0.5 * x)
-                    } else {
-                        v
-                    };
-                    (k, f.map(|x| dt * x))
-                })
-                .collect();
+            let integrated = ledger::integrated_fluxes(
+                sweep.faces().keys(),
+                &old.face_flux,
+                new.map(|r| &r.face_flux),
+                dt,
+            );
             let exchange = sweep.exchanges(&integrated, &old.averages, new.map(|r| &r.averages))?;
             let mut trial = Vec::with_capacity(self.state.len());
             let mut raw_a = Vec::new();
@@ -648,8 +752,10 @@ impl PeriodicMhd3 {
             old: self,
             endpoint: end_g,
             rates: &predicted,
+            predictor_sweep: &predictor_sweep,
             sweep: &heun_sweep,
             dt,
+            end_time,
         })?;
         self.staged = staged;
         self.time = end_time;

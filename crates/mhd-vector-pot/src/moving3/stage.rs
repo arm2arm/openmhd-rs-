@@ -386,21 +386,38 @@ pub(super) struct Closure {
     pub bulk: Vec3,
 }
 impl Epoch {
+    pub(super) fn magnetic_field(
+        &self,
+        mean: Vec3,
+        potentials: impl Iterator<Item = Vec3>,
+    ) -> Result<Vec<Vec3>> {
+        Ok(self
+            .op
+            .field()
+            .apply(&potentials.collect::<Vec<_>>())?
+            .into_iter()
+            .map(|curl| add(curl, mean))
+            .collect())
+    }
+
     pub(super) fn close(
         &self,
         model: &Model3,
         state: &[CellState3],
         origin: Vec3,
     ) -> Result<Closure> {
+        let b = self.magnetic_field(model.mean_field, state.iter().map(|s| s.potential))?;
+        self.close_with_field(model, state, origin, b)
+    }
+
+    pub(super) fn close_with_field(
+        &self,
+        model: &Model3,
+        state: &[CellState3],
+        origin: Vec3,
+        b: Vec<Vec3>,
+    ) -> Result<Closure> {
         let mesh = self.op.field().mesh();
-        let a: Vec<_> = state.iter().map(|v| v.potential).collect();
-        let b: Vec<_> = self
-            .op
-            .field()
-            .apply(&a)?
-            .into_iter()
-            .map(|v| add(v, model.mean_field))
-            .collect();
         let mut gas = Vec::with_capacity(b.len());
         let mut samples = Vec::with_capacity(b.len());
         let mut bulk = [0.; 3];

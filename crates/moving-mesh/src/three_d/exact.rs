@@ -317,6 +317,18 @@ impl Point {
             self.numerator[2].ratio(&denominator)?,
         ])
     }
+
+    /// Form (self - origin) / length before either homogeneous point is rounded.
+    pub fn scaled_displacement(&self, origin: &Self, length: &D) -> Result<[f64; 3]> {
+        let denominator = self.denominator.mul(&origin.denominator)?.mul(length)?;
+        let coordinate = |i: usize| {
+            self.numerator[i]
+                .mul(&origin.denominator)?
+                .sub(&origin.numerator[i].mul(&self.denominator)?)?
+                .ratio(&denominator)
+        };
+        Ok([coordinate(0)?, coordinate(1)?, coordinate(2)?])
+    }
 }
 
 #[cfg(test)]

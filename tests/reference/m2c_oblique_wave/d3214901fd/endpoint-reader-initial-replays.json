@@ -1,0 +1,175 @@
+{
+  "archive": {
+    "bytes": 6022741,
+    "members": 45,
+    "name": "endpoint-reader-initial-replays.tar.gz",
+    "sha256": "aa8307ea23b6429645ec0982ff8c4e4b442148c91d9d96bea16edb43e0b41871"
+  },
+  "results": {
+    "jitter": {
+      "report": {
+        "differences": {
+          "divergence": 0.0,
+          "field_L1": 0.0,
+          "gas_totals": 0.0,
+          "mean_B": 0.0,
+          "mean_field_drift": 0.0,
+          "min_density": 0.0,
+          "min_pressure": 0.0
+        },
+        "job": {
+          "control_summary": "6c55c4d9153142c296cf28efac1d9d93f4a240f0a2d7682bb8c3c5b9bcd6aab8",
+          "data": {
+            "catalog.txt": "dde5d9c5bb4bebb967e1b34d436a5457bd952a2a5bf86b5e9345d1c01f609313",
+            "original-case.json": "2c17e7c5acc52ffe0b7009e6ca15db738b859b4a10c409c9bad039ca49189f32",
+            "original-result.json": "23128372d3a224b924551071f65257fea394b2a9d5ee266cba502a91fe2cecb9",
+            "previous-comparison.json": "713a57902dd59200f49e9db0dc9ef5cd2e00e3d762f6cb11177482b0f1888486",
+            "stdout.gz": "b9a06014f78a14b73361f3e05462e567226f93258d6d2e4eb30896bc439304ac"
+          },
+          "index": "69e5e1d2ea/initial-n16-jitter.json",
+          "index_sha256": "b07483184e88f982846d318bd6b82b77661560e248b619d1ba97bc578791ac0f",
+          "mesh": "jitter",
+          "n": 16,
+          "native": "048d1339-b710-4d43-97ac-68931fcb25ff",
+          "old_review": "a98f70b0-7af5-48cc-bfde-c85f47b0da1b",
+          "source": "d3214901fd684f4f557a473928c54308e4d379dc",
+          "sources": {
+            "evolution_inputs.py": "5494cc908a8787a6a288c537d2ea07a766fe7628d8cd443500b13a99bcfadb37",
+            "fourier_cell.py": "a792bd1b04bdc8ef1d268793356be439e883bc068179633bd0278bee779a35b7",
+            "galaxy_geometry3_general_bridge.py": "b9dcc0e58efbe21879d28d47368a613395f58388d3a4d55bba328c5e8179b2a9",
+            "galaxy_geometry3_general_fixtures.py": "11ba3248858146ae805d29618d3d2a0533699e33775e832e10d15a9cdc39d56a",
+            "galaxy_geometry3_general_reference.py": "06fe8035a84056bb3bcea4fdfff368c1e133607727e2904a3e0d71b209fc2ce7",
+            "galaxy_geometry3_reference.py": "2b9f55d5ed72a08a90c3445fcd62b7702598174e04603e7ecd0d672c387df2df",
+            "initial_geometry.py": "d67c56f08585b7d4537fa3636b7371a5acddf1e3f36210f9e1151de28c3a6a9e",
+            "jitter_geometry.py": "010acb4e269bf1ce8183220c962c0dba467ed488010d3c3af532954ed735af91",
+            "jitter_reference.py": "54b397f5d4395e20ca01dee7c87ccc965c48314c4440a13085e09c9e3e33062d",
+            "oblique_wave.py": "be3e5454e0251716e999ce2bbcd5e4e0f2a83cfbd1edf00a671c41c175a14752",
+            "review_evolution.py": "62921805e25a3c553a479bdaaea7fe882f3f4b43ea36f2d39de938f734ea813a",
+            "review_initial.py": "ab353f5bf90dc51ba7b59ba2a09458d2ac196bd36c99936f058b6b0dba599828",
+            "test_jitter_reference.py": "1c0cbb9f6d852c75be79c8a3970c4ae90d0911285c77b72f3c9e3b53912cacf6",
+            "test_wave_evolution.py": "2bf6cd33ced0562877ed80bf3e3528c2f212a3796c86288b4dee9a799d20c8d5"
+          },
+          "wave": "standing"
+        },
+        "measurement": {
+          "A_L1": 7.793197901380476e-18,
+          "B_L1_over_amplitude": 0.345536857714631,
+          "cells": 4096,
+          "divergence_rms": {
+            "cell_ls": 0.06192213255574375,
+            "face_limited": 0.12211256326780862,
+            "face_mean": 0.08300087991535794
+          },
+          "faces": 32404,
+          "gas": [
+            1.0,
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732,
+            1.16
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 1.0,
+          "minimum_pressure": 0.0926647469195805,
+          "scaled_mean_drift": 0.0,
+          "step": 0,
+          "time": 0.0,
+          "volume": 1.0,
+          "volume_mean_B": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ]
+        },
+        "passed": true,
+        "physical_time": 0,
+        "schema": "m2c-evolution-reader-initial-replay-v1"
+      },
+      "result": "254716b452b8e21fbf2211deaddfab30e477defee756f929f162183d9baafd21",
+      "uuid": "df12d5b8-170f-400f-af9e-34cdb3f11590"
+    },
+    "regular": {
+      "report": {
+        "differences": {
+          "divergence": 0.0,
+          "field_L1": 0.0,
+          "gas_totals": 0.0,
+          "mean_B": 0.0,
+          "mean_field_drift": 0.0,
+          "min_density": 0.0,
+          "min_pressure": 0.0
+        },
+        "job": {
+          "control_summary": "6c55c4d9153142c296cf28efac1d9d93f4a240f0a2d7682bb8c3c5b9bcd6aab8",
+          "data": {
+            "catalog.txt": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5",
+            "original-case.json": "53d06e03ee56a2d310b0f0a0ac6ba5f2586eb354b56d3a0510b1951afb801b8b",
+            "original-result.json": "b90c9812345e2e4c6ffa5b988f85edd9977df71ec6786b11a9837365f549ee97",
+            "previous-comparison.json": "48d4d601d5d5f2a646898783df2bc2fb89d9b58826d624a51a860971159351dc",
+            "stdout.gz": "75d6a83358882c8e6e94d3cb7f70fa2d95518f10548b690a42f55afb77692a63"
+          },
+          "index": "53556f97e7/initial-n8-regular.json",
+          "index_sha256": "ecb90ea640cebb867f66e96a1cc75bf37b2cabc20b4235e372f691e74ab5bc3c",
+          "mesh": "regular",
+          "n": 8,
+          "native": "b3b85d33-534a-4597-838c-f6ae80993adc",
+          "old_review": "a5c8e5aa-4b3f-40c3-a914-f182b5776eb6",
+          "source": "d3214901fd684f4f557a473928c54308e4d379dc",
+          "sources": {
+            "evolution_inputs.py": "5494cc908a8787a6a288c537d2ea07a766fe7628d8cd443500b13a99bcfadb37",
+            "fourier_cell.py": "a792bd1b04bdc8ef1d268793356be439e883bc068179633bd0278bee779a35b7",
+            "galaxy_geometry3_general_bridge.py": "b9dcc0e58efbe21879d28d47368a613395f58388d3a4d55bba328c5e8179b2a9",
+            "galaxy_geometry3_general_fixtures.py": "11ba3248858146ae805d29618d3d2a0533699e33775e832e10d15a9cdc39d56a",
+            "galaxy_geometry3_general_reference.py": "06fe8035a84056bb3bcea4fdfff368c1e133607727e2904a3e0d71b209fc2ce7",
+            "galaxy_geometry3_reference.py": "2b9f55d5ed72a08a90c3445fcd62b7702598174e04603e7ecd0d672c387df2df",
+            "initial_geometry.py": "d67c56f08585b7d4537fa3636b7371a5acddf1e3f36210f9e1151de28c3a6a9e",
+            "jitter_geometry.py": "010acb4e269bf1ce8183220c962c0dba467ed488010d3c3af532954ed735af91",
+            "jitter_reference.py": "54b397f5d4395e20ca01dee7c87ccc965c48314c4440a13085e09c9e3e33062d",
+            "oblique_wave.py": "be3e5454e0251716e999ce2bbcd5e4e0f2a83cfbd1edf00a671c41c175a14752",
+            "review_evolution.py": "62921805e25a3c553a479bdaaea7fe882f3f4b43ea36f2d39de938f734ea813a",
+            "review_initial.py": "ab353f5bf90dc51ba7b59ba2a09458d2ac196bd36c99936f058b6b0dba599828",
+            "test_jitter_reference.py": "1c0cbb9f6d852c75be79c8a3970c4ae90d0911285c77b72f3c9e3b53912cacf6",
+            "test_wave_evolution.py": "2bf6cd33ced0562877ed80bf3e3528c2f212a3796c86288b4dee9a799d20c8d5"
+          },
+          "wave": "travelling"
+        },
+        "measurement": {
+          "A_L1": 4.037827387914785e-18,
+          "B_L1_over_amplitude": 0.6392850442015781,
+          "cells": 512,
+          "divergence_rms": {
+            "cell_ls": 0.003745941465051088,
+            "face_limited": 0.006701987886505748,
+            "face_mean": 0.0037459414650507874
+          },
+          "faces": 1536,
+          "gas": [
+            1.0,
+            -2.8053731213062427e-18,
+            -4.4520051707686026e-18,
+            3.036394388219439e-18,
+            0.66
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 1.0,
+          "minimum_pressure": 0.10390866223008423,
+          "scaled_mean_drift": 0.0,
+          "step": 0,
+          "time": 0.0,
+          "volume": 1.0,
+          "volume_mean_B": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ]
+        },
+        "passed": true,
+        "physical_time": 0,
+        "schema": "m2c-evolution-reader-initial-replay-v1"
+      },
+      "result": "be2b0ad0044d36373ea57846a9e23ba84e9e444b54d59a06d38ba4236b7f43c9",
+      "uuid": "ba0e51b0-fe04-4e7d-a190-69bfdddbe769"
+    }
+  },
+  "source": "d3214901fd684f4f557a473928c54308e4d379dc"
+}

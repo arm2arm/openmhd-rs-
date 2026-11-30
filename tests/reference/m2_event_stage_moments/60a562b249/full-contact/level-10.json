@@ -1,0 +1,172 @@
+{
+  "case": "p-28-1-012",
+  "counts": {
+    "BRANCH": 1,
+    "CELL": 79143,
+    "COVERAGE": 1,
+    "FACE": 278861,
+    "INTERVAL": 1147,
+    "STAGE": 2294,
+    "cell": 69,
+    "integrals": 1,
+    "m2c-s20-initial-v1": 1,
+    "scales": 1
+  },
+  "evidence": {
+    "bytes": 588077,
+    "file": "level-10-evidence.tar.gz",
+    "members": {
+      "buffers/00f66bac0eca3dc53aae258597db605484d97fbed6fc72d186c32c0957f30803": "00f66bac0eca3dc53aae258597db605484d97fbed6fc72d186c32c0957f30803",
+      "buffers/019af2eb5a01fe7a271a51eae0fe0418a93193e13d4c17ab2a16a40793057bbc": "019af2eb5a01fe7a271a51eae0fe0418a93193e13d4c17ab2a16a40793057bbc",
+      "buffers/0282ac05273d40bd35520a760f7dc00acc03ec9943fd5c6de6388623ecf2b36b": "0282ac05273d40bd35520a760f7dc00acc03ec9943fd5c6de6388623ecf2b36b",
+      "buffers/1d46c500eed4c4357ece9d7eba75d3fffa8e2c89210ec7dc9661c80fda90845f": "1d46c500eed4c4357ece9d7eba75d3fffa8e2c89210ec7dc9661c80fda90845f",
+      "buffers/95adf5a6ed33bbf302056dc58e6f8f1273e463d823a5b9d341f5e26c12111c7a": "95adf5a6ed33bbf302056dc58e6f8f1273e463d823a5b9d341f5e26c12111c7a",
+      "buffers/9f40e82c941b46cce846a2647f1fb6c8f17c31cdba767378628c50d7fe8b8907": "9f40e82c941b46cce846a2647f1fb6c8f17c31cdba767378628c50d7fe8b8907",
+      "buffers/beee4d94995dcc0c512d70403eedfa66c1c867e8e71eeeeda3af849c8501e037": "beee4d94995dcc0c512d70403eedfa66c1c867e8e71eeeeda3af849c8501e037",
+      "buffers/c53087830fc6a04d2fddafa20607381db601bb550b83ba980923bac8c546fcde": "c53087830fc6a04d2fddafa20607381db601bb550b83ba980923bac8c546fcde",
+      "buffers/d3a6cf2b674d42218f5ed71cd8326ceb6b907e890cb604732eb8049068960e94": "d3a6cf2b674d42218f5ed71cd8326ceb6b907e890cb604732eb8049068960e94",
+      "buffers/e86f69f758d0207fda068804916abdc7e67a01950e01d380ebff624954537546": "e86f69f758d0207fda068804916abdc7e67a01950e01d380ebff624954537546",
+      "exposure-release.json": "8888f1d3559ad1d7e7a2164379367ba5d28a485e2ec5d19dae4027d84a9ae0ae",
+      "exposure/inputs/clip_exchange_window.py": "67323f2c9682dbcd81c3b41f9285b684c59fe4e9b344ffc3ebe3bb892e15aaf5",
+      "exposure/inputs/compare_coupled_branches.py": "f01726cc3fa342567a6745550a5f74069ba147be071bc48e919d625b6e32a91d",
+      "exposure/inputs/compare_event_bins.py": "b22bce728932d0f0c52a1fb66f55c7fb682aed0e37f54d16a67436e88e3f7b3f",
+      "exposure/inputs/emit.py": "ac3bbcb87cb8aea130c8cb7fae7cd117c43e6f1197ae344ab6fac03d509e9d3b",
+      "exposure/inputs/measure_coupled_exposure.py": "465c05818c19bcb8d94da01f2ef2d97133086c2eca3b538f9c24fbe4fab2a32e",
+      "exposure/inputs/parts.json": "f0e9cc55b171af61c75f06fabf19c6a379e2ce8273d1f62b51e72baea3440db7",
+      "exposure/inputs/reana.yaml": "eda829689cd5f0dc029914e0f2aba9233b52d7a21632218523fd24261b60bce5",
+      "exposure/inputs/restore.py": "78fe94688dd46d450b0752f7167710fef6eb366c4621a869d94334e3becfb538",
+      "exposure/inputs/review_contact_path.py": "40e1d21a6ac08c1001a8663857048820a8676367b5c0753b2e28617c37410ac2",
+      "exposure/inputs/review_event_initial.py": "c60bb013c88ee41149e9da0f9b0bd8013ac9766b68c428c6994be4b249e10537",
+      "exposure/inputs/review_exchange_path.py": "1c72a0909eaa1f824bf624208027f9e4555498894d24c4d3da2ffb86d1e0a040",
+      "exposure/logical-inputs.json": "2e2a71e061cb89f99ac75f2529aa1b15aa36c5360f30762bfda19004e73b3dce",
+      "exposure/outputs/exposure-index.json": "fef0f113e44568afb27341b4650261d682c76fb224cfaed9e9b3ff92b226de37",
+      "exposure/outputs/exposure.json.gz": "1b9688350258e5b2f0ba18eadd2c44a94f374d24a9246e768042e0ba63697dc3",
+      "exposure/service/inputs.json": "9c1c762a1156b2883ed3db194c8d584f1f6417bd66bf3a879c47052a8f1d761e",
+      "exposure/service/result.json": "c3310ecde0c1b43a63e726a8e38b9d8c2735a5138aa4a835d6e14745bff12124",
+      "exposure/service/terminal.json": "8f9cabb04c89f960cfe5a0690a6876500b24416da84edc81508e3a6bf33751ea",
+      "macro-release.json": "dea338fc07643cd1338b3e224d9c799f816553bf415acbb2111303b919b34ab4",
+      "native-acquisition.json": "d3a6cf2b674d42218f5ed71cd8326ceb6b907e890cb604732eb8049068960e94",
+      "native/binary-origin.json": "ee62b38b0ba01f51661d088bc41fcfd64fec7bb0799b34337b09df85fbe58dc0",
+      "native/inputs/case.json": "73eaf4580b36889e12e37c92c4bcabf7fe7b716e7aafa10e23456d41e2220507",
+      "native/inputs/reana.yaml": "3cd135c6de4f8f8367502b006be40326a930c4f177dda2d2c3d0ae0609adf12c",
+      "native/inputs/run.py": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+      "native/outputs/result.json": "a4dc6c3e912f0c8704e586b1b42342528ad936cf094ddc8c6b842675d0348aaf",
+      "native/outputs/stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "native/service/inputs.json": "9172bd8630a49791a8aa8584ee12a3eeaab0bd1b885385b059fe95e8033140f3",
+      "native/service/result.json": "d7ed32a16bdeabab745cbad6d399ee5cce57f2d89383a941ca0e6d43ead5c08f",
+      "native/service/terminal.json": "33748285795a4508456da2736d777fb7744287d46309855f9ee807f3d7b67a6c",
+      "review/inputs/check_coupled_branch_sensitivity.py": "9a34b78052f873ac0d7125070d02c9f5900f8ffbfa96eb46acd68f32250b2958",
+      "review/inputs/literal.json": "019af2eb5a01fe7a271a51eae0fe0418a93193e13d4c17ab2a16a40793057bbc",
+      "review/inputs/origins.json": "c3321f495b89b592574eeb65b53160bd4832719fadc3773626ce9e4f13962c56",
+      "review/inputs/parts.json": "2f36447db57bd20f91de7ab61634c08b92ac38a610467e7d5032e194deb9218e",
+      "review/inputs/reana.yaml": "6bc04f0c75d6af369411abb6ff6f9841b7eb2e57efe59619d2ba87bb5dc87fc3",
+      "review/inputs/review_contact_path.py": "40e1d21a6ac08c1001a8663857048820a8676367b5c0753b2e28617c37410ac2",
+      "review/inputs/review_coupled_branch.py": "4026c9ef2a3fea66ed0634f87c21201b42cb6fbb5f6c83a430d55be6f41abd90",
+      "review/inputs/review_event_initial.py": "c60bb013c88ee41149e9da0f9b0bd8013ac9766b68c428c6994be4b249e10537",
+      "review/inputs/unpack.py": "b62b7e7cf4d83e0f5b9ff2e073b3667750ca0272618364dbf3ca988b41c15914",
+      "review/outputs/review.json": "e86f69f758d0207fda068804916abdc7e67a01950e01d380ebff624954537546",
+      "review/service/inputs.json": "3cdbc8aea55e236820edf85ec0285e2d18fe44a7ab120493884e9d75f71229f2",
+      "review/service/result.json": "c53087830fc6a04d2fddafa20607381db601bb550b83ba980923bac8c546fcde",
+      "review/service/terminal.json": "b0a6f74dd0d5911719a27297ff961cd9283f5d02864c11700147b0fdcb5ee86e",
+      "reviewed-branch.json": "18b9cd8dca51e1cd471b022d93a62cadfc64b08dcb08022618528af02f761381",
+      "reviewed-exposure.json": "0695f9ecac3c8b6032c52e98a026544ff6624e952688185bbdfdcf77a183ef84"
+    },
+    "sha256": "5fe87e59ceb43f595b45854af61b914e26ce89fb870493fb49a25799f9afb461"
+  },
+  "exposure": {
+    "confirmed": true,
+    "index": {
+      "bytes": 1539,
+      "sha256": "fef0f113e44568afb27341b4650261d682c76fb224cfaed9e9b3ff92b226de37"
+    },
+    "interior_samples": 121,
+    "intervals": 1147,
+    "origins": {
+      "branch_review": "5198aaaf-4f45-4ecf-9333-171507bda2cf",
+      "initial": "becb5911-31e1-4079-a138-12d5770dd465",
+      "native": "1a57c5fe-dc28-4a1e-8a29-f660dee1c076",
+      "presence": "8231d3a2-d618-43cf-aaec-54270bfaf87e",
+      "spacetime": "107c4775-1cd0-4048-9499-b146469a9ad0"
+    },
+    "passed": true,
+    "relative_area": {
+      "inside_relative_error_upper": "128284727815608192732022710384427892211596642503441166737297558922/606499635553274585525976167034221557805621633488373925343292360214159293",
+      "passed": true,
+      "relative_reference_width": "1831495490375940709029499357969258528685057145319634203378542/606499635553274585525976167034221557805621633488373925343292360214159293",
+      "relative_root_upper": "1/606499635553274585525976167034221557805621633488373925343292360214159293",
+      "whole_relative_error_upper": "119743622946362855914473905818886322692567339133011829881021948096/606499635553274585525976167034221557805621633488373925343292360214159293"
+    },
+    "scope": "full",
+    "sha256": "1b9688350258e5b2f0ba18eadd2c44a94f374d24a9246e768042e0ba63697dc3",
+    "workflow": "35942c4a-a48f-4477-8e81-626ddb03fce9"
+  },
+  "exposure_review_source": "671ac2749f3571acd92bae4dcda58209a000878e",
+  "interval_count": 1147,
+  "level": 10,
+  "measurements": {
+    "intervals": 1147,
+    "last_tick": 1048576,
+    "max_relative_volume_error": 2.8506947184994928e-15,
+    "max_scaled_cell_reconstruction_error": 1.5320624366210023e-16,
+    "max_scaled_face_exchange_error": 1.058791184067875e-22,
+    "positive_stage_incidents": 242,
+    "ticks": 1048576,
+    "whole_branch": true,
+    "witness_incidents": 2,
+    "witness_tick": 349525
+  },
+  "native_seconds": 13888.3880047719,
+  "native_source": "60a562b249c36aee221d9912dbec9ebd8e832320",
+  "resources": {
+    "cpu": 4,
+    "memory": "16Gi",
+    "seconds": 28338
+  },
+  "schema": "m2c-full-contact-output-v1",
+  "stage_review_source": "b9bce655ffe2703d21c5da2e3220a041d84c38d9",
+  "stdout": {
+    "gzip_bytes": 149912014,
+    "gzip_sha256": "5e3c8c0cfc1df8611a51cbd00df44ad8b03bb72f2ca95febdea709b137261ba4",
+    "ordered_parts": [
+      {
+        "bytes": 25165824,
+        "file": "level-10-stdout.gz.part00",
+        "sha256": "1e61f05dd7cac3b3542eccd923c5ecc7bf2d24705559a9af2089f0ef4c802fdf"
+      },
+      {
+        "bytes": 25165824,
+        "file": "level-10-stdout.gz.part01",
+        "sha256": "d0892c2f2aba9ab74027236e60e4ef37ead6639213d8af0539c1d908f8537600"
+      },
+      {
+        "bytes": 25165824,
+        "file": "level-10-stdout.gz.part02",
+        "sha256": "770c417da08b26ffd5d1ef1bc013e0e076879031f7bb4bbc2d294c7bdc8bfaa5"
+      },
+      {
+        "bytes": 25165824,
+        "file": "level-10-stdout.gz.part03",
+        "sha256": "cdc73aa28bb14d98f709d9f8df67e7d46787d55adade25903ee36ab2824a62ad"
+      },
+      {
+        "bytes": 25165824,
+        "file": "level-10-stdout.gz.part04",
+        "sha256": "823ac82e22c870b43f46fdf88fe92009adfbae25632239c181cd54e99c16283a"
+      },
+      {
+        "bytes": 24082894,
+        "file": "level-10-stdout.gz.part05",
+        "sha256": "3bd5eb56ca5e92ffd7a046189f34545127d9e4b1a29b5d64be74a11c1eb230cb"
+      }
+    ],
+    "raw_bytes": 344076987,
+    "raw_sha256": "23151f172749487caa5fc5573e3fa9dcbff5fafa19473ab905942f7d7f1a2eb6"
+  },
+  "workflows": {
+    "build": "240799a3-4030-4443-b32d-b34d74921c4c",
+    "exposure": "35942c4a-a48f-4477-8e81-626ddb03fce9",
+    "native": "1a57c5fe-dc28-4a1e-8a29-f660dee1c076",
+    "review": "5198aaaf-4f45-4ecf-9333-171507bda2cf",
+    "spacetime": "107c4775-1cd0-4048-9499-b146469a9ad0"
+  }
+}

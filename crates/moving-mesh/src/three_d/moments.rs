@@ -54,6 +54,7 @@ pub(crate) struct FaceIntegral {
     pub area: f64,
     pub centroid: Vec3,
     pub covariance: Tensor3,
+    pub centered_vertices: Option<Box<[Vec3]>>,
     pub distance: f64,
 }
 
@@ -118,6 +119,66 @@ fn exact_weights(
     Ok((area, volume))
 }
 
+struct SurfaceMoments {
+    centroid: Vec3,
+    covariance: Tensor3,
+    centered: Box<[Vec3]>,
+}
+
+/// Surface-average moments of the fan (0,k,k+1), in the supplied vertex chart.
+fn surface_moments(vertices: &[Vec3], weights: &[f64], area: f64) -> SurfaceMoments {
+    let mut first = [Sum::default(); 3];
+    for (edge, &weight) in vertices[1..].windows(2).zip(weights) {
+        let sum = add(add(vertices[0], edge[0]), edge[1]);
+        for (acc, component) in first.iter_mut().zip(sum) {
+            acc.add(weight * component / 3.0);
+        }
+    }
+    let centroid = first.map(|v| v.get() / area);
+    let centered: Box<[_]> = vertices.iter().map(|p| sub(*p, centroid)).collect();
+    let mut second = [[Sum::default(); 3]; 3];
+    for (edge, &weight) in centered[1..].windows(2).zip(weights) {
+        let triangle = [centered[0], edge[0], edge[1]];
+        let sum = add(add(triangle[0], triangle[1]), triangle[2]);
+        for a in 0..3 {
+            for b in 0..3 {
+                let diagonal: f64 = triangle.iter().map(|p| p[a] * p[b]).sum();
+                second[a][b].add(weight * (diagonal + sum[a] * sum[b]) / 12.0);
+            }
+        }
+    }
+    SurfaceMoments {
+        centroid,
+        covariance: second.map(|row| row.map(|v| v.get() / area)),
+        centered,
+    }
+}
+
+/// Exact displacements preserve a small polygon in a large generator chart.
+/// Normalize the positive weights before multiplying by a small second moment.
+fn local_surface_moments<'a>(
+    mut points: impl Iterator<Item = &'a Point>,
+    origin: Vec3,
+    length: &D,
+    weights: &[f64],
+    area: f64,
+) -> Result<SurfaceMoments, GeometryError3> {
+    let anchor = points
+        .next()
+        .ok_or(GeometryError3::InvalidTopology("empty face"))?;
+    let mut offsets = vec![[0.; 3]];
+    for point in points {
+        offsets.push(point.scaled_displacement(anchor, length)?);
+    }
+    if weights.is_empty() || weights.len() + 2 != offsets.len() {
+        return Err(GeometryError3::InvalidTopology("face fan size"));
+    }
+    let fractions: Vec<_> = weights.iter().map(|w| w / area).collect();
+    let mut moments = surface_moments(&offsets, &fractions, 1.0);
+    moments.centroid = add(origin, moments.centroid);
+    Ok(moments)
+}
+
 pub(crate) fn integrate(
     polygons: &[Polygon],
     planes: &[Plane],
@@ -157,8 +218,8 @@ pub(crate) fn integrate(
             .map(|v| v.point.scaled_f64(&unit))
             .collect::<Result<Vec<_>, _>>()?;
         let mut area = Sum::default();
-        let mut area_first = [Sum::default(); 3];
-        let mut triangles = Vec::new();
+        let mut weights = Vec::with_capacity(vertices.len().saturating_sub(2));
+        let mut local_chart = false;
         for k in 1..vertices.len() - 1 {
             let [a, b, c] = [vertices[0], vertices[k], vertices[k + 1]];
             let weight = dot(cross(sub(b, a), sub(c, a)), normal) * 0.5;
@@ -176,6 +237,7 @@ pub(crate) fn integrate(
             {
                 (weight, v)
             } else {
+                local_chart = true;
                 exact_weights(
                     [0, k, k + 1].map(|i| &polygon.vertices[i].point),
                     dominant,
@@ -188,27 +250,28 @@ pub(crate) fn integrate(
             let sum = add(add(a, b), c);
             area.add(weight);
             volume.add(v);
-            for axis in 0..3 {
-                area_first[axis].add(weight * sum[axis] / 3.0);
-                first[axis].add(v * sum[axis] / 4.0);
+            for (acc, component) in first.iter_mut().zip(sum) {
+                acc.add(v * component / 4.0);
             }
-            triangles.push(([a, b, c], weight));
+            weights.push(weight);
             tetrahedra.push(([a, b, c], v));
         }
         let area = area.get();
-        let centroid = area_first.map(|v| v.get() / area);
-        let mut second = [[Sum::default(); 3]; 3];
-        for (triangle, weight) in triangles {
-            let shifted = triangle.map(|p| sub(p, centroid));
-            let sum = add(add(shifted[0], shifted[1]), shifted[2]);
-            for a in 0..3 {
-                for b in 0..3 {
-                    let diagonal: f64 = shifted.iter().map(|p| p[a] * p[b]).sum();
-                    second[a][b].add(weight * (diagonal + sum[a] * sum[b]) / 12.0);
-                }
-            }
-        }
-        let covariance = second.map(|row| row.map(|v| v.get() / area));
+        let SurfaceMoments {
+            centroid,
+            covariance,
+            centered,
+        } = if local_chart {
+            local_surface_moments(
+                polygon.vertices.iter().map(|v| &v.point),
+                vertices[0],
+                &unit,
+                &weights,
+                area,
+            )?
+        } else {
+            surface_moments(&vertices, &weights, area)
+        };
         let distance = dot(centroid, normal);
         if !distance.is_finite() || distance <= 0.0 {
             return Err(reject("positive face distance", distance));
@@ -227,6 +290,7 @@ pub(crate) fn integrate(
             area,
             centroid,
             covariance,
+            centered_vertices: local_chart.then_some(centered),
             distance,
         });
     }
@@ -331,7 +395,16 @@ pub(crate) fn integrate(
     for face in &mut faces {
         face.area *= length2;
         face.centroid = scale(face.centroid, length);
-        face.polygon.iter_mut().for_each(|p| *p = scale(*p, length));
+        for p in face
+            .polygon
+            .iter_mut()
+            .chain(face.centered_vertices.iter_mut().flat_map(|v| v.iter_mut()))
+        {
+            *p = scale(*p, length);
+            if !p.iter().all(|v| v.is_finite()) {
+                return Err(GeometryError3::Unrepresentable("physical face vertices"));
+            }
+        }
         face.covariance = face.covariance.map(|row| row.map(|v| v * length2));
         face.distance *= length;
         if !face.area.is_finite()
@@ -374,6 +447,124 @@ pub(crate) fn integrate(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn translated_polygon(offsets: &[Vec3], side: f64) -> Vec<Point> {
+        let base = [0.5, 0.25, 0.75];
+        offsets
+            .iter()
+            .enumerate()
+            .map(|(i, offset)| {
+                let denominator = D::from_f64((2 * i + 3) as f64);
+                let numerator = std::array::from_fn(|k| {
+                    D::from_f64(base[k])
+                        .add(&D::from_f64(side * offset[k]))
+                        .unwrap()
+                        .mul(&denominator)
+                        .unwrap()
+                });
+                Point {
+                    numerator,
+                    denominator,
+                }
+            })
+            .collect()
+    }
+
+    fn near(actual: f64, expected: f64, scale: f64) {
+        assert!(
+            (actual - expected).abs() <= 48.0 * f64::EPSILON * scale,
+            "measured {actual:e}, expected {expected:e}, scale {scale:e}"
+        );
+    }
+
+    #[test]
+    fn homogeneous_displacements_keep_different_denominators_and_chart_scale() {
+        let side = 2.0_f64.powi(-74);
+        let p = translated_polygon(&[[3., 0., 1.], [0., 3., 1.]], side);
+        let length = D::from_f64(8.);
+        assert_eq!(
+            p[0].scaled_f64(&length).unwrap(),
+            p[1].scaled_f64(&length).unwrap()
+        );
+        assert_eq!(
+            p[1].scaled_displacement(&p[0], &length).unwrap(),
+            [-3. * side / 8., 3. * side / 8., 0.]
+        );
+        assert_eq!(
+            p[0].scaled_displacement(&p[1], &length).unwrap(),
+            [3. * side / 8., -3. * side / 8., 0.]
+        );
+    }
+
+    #[test]
+    fn tiny_tilted_triangle_has_the_exact_tangent_covariance() {
+        let side = 2.0_f64.powi(-74);
+        let p = translated_polygon(&[[0.; 3], [1., 0., 1.], [0., 1., 0.]], side);
+        let length = D::one();
+        let origin = p[0].scaled_f64(&length).unwrap();
+        assert!(
+            p.iter()
+                .all(|point| point.scaled_f64(&length).unwrap() == origin)
+        );
+        let area = 2.0_f64.sqrt() * side * side / 2.;
+        let m = local_surface_moments(p.iter(), origin, &length, &[area], area).unwrap();
+        let expected = [[2., -1., 2.], [-1., 2., -1.], [2., -1., 2.]];
+        for (row, target) in m.covariance.iter().zip(expected) {
+            for (&value, wanted) in row.iter().zip(target) {
+                near(value, wanted * side * side / 36., side * side);
+            }
+            near(row[0] - row[2], 0., side * side);
+        }
+        near(
+            norm(sub(m.centered[1], m.centered[0])),
+            2.0_f64.sqrt() * side,
+            side,
+        );
+        assert_eq!(m.centroid, origin);
+    }
+
+    #[test]
+    fn unequal_fan_weights_preserve_small_trapezoid_moments() {
+        let side = 2.0_f64.powi(-68);
+        let p = translated_polygon(&[[0.; 3], [3., 0., 0.], [2., 1., 0.], [0., 1., 0.]], side);
+        let length = D::one();
+        let a = 0.5 * side * side;
+        let m = local_surface_moments(
+            p.iter(),
+            p[0].scaled_f64(&length).unwrap(),
+            &length,
+            &[3. * a, 2. * a],
+            5. * a,
+        )
+        .unwrap();
+        near(m.centered[0][0], -19. * side / 15., side);
+        near(m.centered[0][1], -7. * side / 15., side);
+        let expected = [[506., -37., 0.], [-37., 74., 0.], [0.; 3]];
+        for (row, target) in m.covariance.iter().zip(expected) {
+            for (&value, wanted) in row.iter().zip(target) {
+                near(value, wanted * side * side / 900., side * side);
+            }
+        }
+    }
+
+    #[test]
+    fn surface_average_remains_representable_when_area_times_variance_underflows() {
+        let side = 2.0_f64.powi(-300);
+        let p = translated_polygon(&[[0.; 3], [1., 0., 0.], [0., 1., 0.]], side);
+        let length = D::one();
+        let area = side * side / 2.;
+        assert_eq!(area * side * side, 0.);
+        let m = local_surface_moments(
+            p.iter(),
+            p[0].scaled_f64(&length).unwrap(),
+            &length,
+            &[area],
+            area,
+        )
+        .unwrap();
+        near(m.covariance[0][0], side * side / 18., side * side);
+        near(m.covariance[0][1], -side * side / 36., side * side);
+    }
 
     #[test]
     fn thin_triangle_uses_homogeneous_vertices_before_rounding() {

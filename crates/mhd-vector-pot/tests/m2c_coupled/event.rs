@@ -1,0 +1,156 @@
+use super::*;
+use moving_mesh::three_d::kinetic::{clock::DyadicClock3, frozen_periodic_cloud3};
+
+#[test]
+fn frozen_cloud_preserves_seams_and_rejects_an_inexact_backend_chart() {
+    let s = sites();
+    let g = HalfSpaceOracle3::build(domain(), &s).unwrap();
+    let speeds = |wx| s.iter().map(|s| (s.id, [wx, 0., 0.])).collect();
+    let seam = frozen_periodic_cloud3(&g, &speeds(-1.125), 1.).unwrap();
+    assert_eq!(seam[0].position[0], 0.);
+    assert_eq!(seam[0].winding.0, [-1, 0, 0]);
+    let wide = frozen_periodic_cloud3(&g, &speeds(2_f64.powi(54)), 1.).unwrap();
+    assert_eq!(wide[0].winding.0[0], 1_i64 << 54);
+    assert_eq!(wide[0].position[0], 0.);
+    let outside = -f64::from_bits(0.125_f64.to_bits() + 1);
+    assert!(matches!(
+        frozen_periodic_cloud3(&g, &speeds(outside), 1.),
+        Err(GeometryError3::Unrepresentable(_))
+    ));
+    assert!(matches!(
+        frozen_periodic_cloud3(&g, &speeds(2_f64.powi(64)), 1.),
+        Err(GeometryError3::ImageOverflow)
+    ));
+}
+
+#[test]
+fn event_branch_uses_absolute_macro_positions_and_keeps_accepted_state() {
+    let s = sites();
+    let speed = 2_f64.powi(-48);
+    let velocity = s.iter().map(|s| (s.id, [speed, 0., 0.])).collect();
+    let base = PeriodicMhd3::new(domain(), &s, velocity, model(), init).unwrap();
+    let epoch = base.geometry().epoch();
+    let clock = DyadicClock3::new(0., 1., 1.).unwrap();
+    let mut branch = base.event_branch(clock, 8, &[]).unwrap();
+    let first = branch.advance().unwrap().unwrap();
+    assert_eq!(
+        branch.state().geometry().cells()[0].generator.position[0],
+        0.125
+    );
+    let second = branch.advance().unwrap().unwrap();
+    let x = branch.state().geometry().cells()[0].generator.position[0];
+    assert_eq!(x.to_bits(), 0.125_f64.to_bits() + 1);
+    assert_eq!(second.ledger.interval(), [1. / 256., 2. / 256.]);
+    assert_eq!(first.interval.end, second.interval.begin);
+    assert_eq!(second.predictor.cells.len(), 27);
+    assert_eq!(base.time(), 0.);
+    assert_eq!(base.geometry().epoch(), epoch);
+    assert_eq!(base.geometry().cells()[0].generator.position[0], 0.125);
+}
+
+#[test]
+fn event_trial_reproduces_the_smooth_solver_on_a_shared_dyadic_step() {
+    let s = sites();
+    let mut smooth = PeriodicMhd3::new(domain(), &s, flow(&s), model(), init).unwrap();
+    let clock = DyadicClock3::new(0., 1. / 2., 1.).unwrap();
+    let witness = clock.ticks() / 512;
+    let (trial, ledger) = {
+        let mut branch = smooth.event_branch(clock, 8, &[witness]).unwrap();
+        assert_eq!(&branch.knots()[..3], &[0, witness, witness * 2]);
+        let step = branch.advance().unwrap().unwrap();
+        assert_eq!(step.interval.end.tick, witness);
+        let q = branch
+            .state()
+            .cells()
+            .iter()
+            .map(|s| s.conserved)
+            .collect::<Vec<_>>();
+        (q, step.ledger)
+    };
+    let (_, standard) = smooth.step_with_face_ledger(1. / 1024.).unwrap();
+    assert!(smooth.cells().iter().map(|s| s.conserved).eq(trial));
+    assert_eq!(ledger.interval(), standard.interval());
+    for (&k, row) in ledger.faces() {
+        assert_eq!(row.old.rate, standard.faces()[&k].old.rate);
+        assert_eq!(row.predictor.rate, standard.faces()[&k].predictor.rate);
+        assert_eq!(row.gcl_exchange, standard.faces()[&k].gcl_exchange);
+    }
+}
+
+#[test]
+fn failed_event_microstep_preserves_its_knot_and_physical_state() {
+    let s = sites();
+    let base = PeriodicMhd3::new(domain(), &s, flow(&s), model(), init).unwrap();
+    assert!(
+        base.event_branch(DyadicClock3::new(1., 1., 1.).unwrap(), 8, &[])
+            .is_err()
+    );
+    let clock = DyadicClock3::new(0., 512. * base.timestep_limit(), 1.).unwrap();
+    let mut branch = base.event_branch(clock, 8, &[]).unwrap();
+    let epoch = branch.state().geometry().epoch();
+    for _ in 0..2 {
+        assert!(matches!(branch.advance(),Err(e) if e.to_string().contains("old-stage CFL")));
+        assert_eq!(branch.state().time(), 0.);
+        assert_eq!(branch.state().geometry().epoch(), epoch);
+        assert!(
+            branch
+                .state()
+                .cells()
+                .iter()
+                .zip(base.cells())
+                .all(|(a, b)| a.conserved == b.conserved
+                    && a.potential == b.potential
+                    && a.phi == b.phi)
+        );
+    }
+}
+
+#[test]
+fn private_irregular_trial_rebuilds_geometry_and_closes_uniform_material_budgets() {
+    let mut s = sites();
+    for (g, line) in s
+        .iter_mut()
+        .zip(include_str!("../fixtures/m2c_shared_jitter.bits").lines())
+    {
+        let coords = line
+            .split_whitespace()
+            .map(|w| f64::from_bits(u64::from_str_radix(w, 16).unwrap()))
+            .collect::<Vec<_>>();
+        g.position = coords.try_into().unwrap();
+    }
+    let base = PeriodicMhd3::new(domain(), &s, flow(&s), model(), init).unwrap();
+    let clock = DyadicClock3::new(0., 1. / 16., 1.).unwrap();
+    let mut branch = base.event_branch(clock, 8, &[]).unwrap();
+    let first = branch.advance().unwrap().unwrap();
+    let final_state = branch.state();
+    assert!(
+        base.geometry()
+            .cells()
+            .iter()
+            .zip(final_state.geometry().cells())
+            .any(|(a, b)| (a.volume - b.volume).abs() > 1e-9)
+    );
+    let total = |states: &[CellState3]| {
+        states.iter().fold([0.; 5], |mut q, c| {
+            for (a, b) in q.iter_mut().zip(c.conserved) {
+                *a += b;
+            }
+            q
+        })
+    };
+    assert!(
+        total(final_state.cells())
+            .into_iter()
+            .zip(total(base.cells()))
+            .zip(base.conservation_scales())
+            .all(|((a, b), scale)| (a - b).abs() < 1e-10 * scale)
+    );
+    for p in final_state.primitives() {
+        assert!((p.density - 1.).abs() < 1e-10 && (p.pressure - 1.).abs() < 1e-10);
+    }
+    assert!(
+        first.report.predictor.max_gcl_residual < 1e-12
+            && first.report.corrector.max_gcl_residual < 1e-12
+    );
+    assert_eq!(base.time(), 0.);
+}

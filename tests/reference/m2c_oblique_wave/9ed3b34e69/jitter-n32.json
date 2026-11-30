@@ -1,0 +1,62 @@
+{
+  "archive": {
+    "bytes": 45172177,
+    "logical_name": "jitter-n32.tar.gz",
+    "members": 28,
+    "parts": [
+      {
+        "bytes": 33554432,
+        "name": "jitter-n32.tar.gz.part000",
+        "sha256": "a5979686abe9ce16bbd3c47882bdb60a89b9164de87d9a6d4e36b8e190324bed"
+      },
+      {
+        "bytes": 11617745,
+        "name": "jitter-n32.tar.gz.part001",
+        "sha256": "4400f34265db68282b16c8f02c00d74e1388d8a83559520717a7f52510b179b4"
+      }
+    ],
+    "sha256": "2f6b9b57233fe0698e161c097a1bb0e969e8efa4dcfc3122cf1e3963f0fa9c99"
+  },
+  "controls": "jitter-reference-controls.json",
+  "max_child_peak_rss_kib": 58392,
+  "measurement": {
+    "catalog_sha256": "f4a404ddf1912e5861dfdd14302ab1b6608c7467534abaa2770ecec7d550b072",
+    "cells": 32768,
+    "compressed_bytes": 44078617,
+    "compressed_sha256": "c384544bd0b3480850b0ce62a7e2418f123a36a3c44732b7129a76cad282ea3a",
+    "faces": 258850,
+    "maximum_planes": 59,
+    "mesh": "jitter",
+    "method": "periodic-bin-cover-exact-edge-walk-v1",
+    "minimum_planes": 42,
+    "n": 32,
+    "previous_cells_compared": 0,
+    "previous_geometry_sha256": null,
+    "radius_squared": "24884844720426558081565470393/20282409603651670423947251286016",
+    "raw_bytes": 233706206,
+    "raw_sha256": "14677c010bebe4961418265bfef1a63228e359008c8c531a0ab9d18721019be6",
+    "schema": "m2c-initial-wave-geometry-v1",
+    "volume_interval": [
+      "340282366920938463463374607431768195031/340282366920938463463374607431768211456",
+      "340282366920938463463374607431768227799/340282366920938463463374607431768211456"
+    ],
+    "workers": 4
+  },
+  "mesh_uuid": "0d2b0474-ea90-4162-bf2c-ce530ddf33f7",
+  "methods": 0,
+  "n16_calibration": {
+    "result": "dabf928f3980e87c3ae4e1ec63a2ac301bde81fa8393fb6498790a5c08b393c8",
+    "seconds": 99.24871612992138,
+    "uuid": "fa68e04e-5af7-4c6a-8bea-eedd82a6fee4"
+  },
+  "parent_peak_rss_kib": 84876,
+  "resources": {
+    "memory": "16Gi",
+    "seconds": 14400,
+    "threads": 4
+  },
+  "result": "f261eb3f3954582392600e2a2f97be8ea9e92e4a3d74b6c71419991b20613161",
+  "seconds": 335.0715414748993,
+  "source": "9ed3b34e69494eb8d7e1787defe2b5fc5cc41e48",
+  "workflow": "865393fa-37c4-4e9c-b81a-a5d0068e31f5"
+}

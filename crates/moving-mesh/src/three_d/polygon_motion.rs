@@ -5,6 +5,7 @@ use super::{
     VertexPlane3, prescribed_motion_rates3,
 };
 use galaxy_types::CellId;
+use std::borrow::Cow;
 use std::collections::BTreeMap;
 
 #[derive(Clone, Copy, Debug, Default)]
@@ -68,7 +69,8 @@ impl PrescribedPolygonRates3 {
                 };
                 let mut velocities = Vec::with_capacity(f.polygon.len());
                 let mut det_min = 1.0_f64;
-                for (vertex, active) in f.polygon.iter().zip(&s.support[i]) {
+                let support = &s.support[i];
+                for (vertex, active) in f.polygon.iter().zip(&support.planes) {
                     // With one axial speed per plane, all eight Cartesian
                     // images remain a product along the linear trajectory.
                     // The three axial bisectors span the other four exactly.
@@ -122,11 +124,15 @@ impl PrescribedPolygonRates3 {
                     }
                     velocities.push(v);
                 }
-                let x: Vec<_> = f
-                    .polygon
-                    .iter()
-                    .map(|p| sub(*p, f.centroid_offset))
-                    .collect();
+                let x: Cow<'_, [Vec3]> = match &support.centered_vertices {
+                    Some(points) => Cow::Borrowed(points.as_ref()),
+                    None => Cow::Owned(
+                        f.polygon
+                            .iter()
+                            .map(|p| sub(*p, f.centroid_offset))
+                            .collect(),
+                    ),
+                };
                 let mut area_vector = [Sum::default(); 3];
                 let mut area_rate = Sum::default();
                 let mut first = [Sum::default(); 3];

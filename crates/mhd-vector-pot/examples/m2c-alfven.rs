@@ -1,0 +1,217 @@
+//! C02 on a supplied periodic mesh. Every snapshot retains its actual oriented polygons.
+use mhd_vector_pot::benchmarks::oblique3::ObliqueWave3;
+use mhd_vector_pot::moving3::{PeriodicMhd3, Result};
+use mhd_vector_pot::operators3::independent_divergence;
+use moving_mesh::three_d::{fit::FitOrder3, motion_io, operator_mesh::OperatorMesh3};
+use std::io::{self, Write};
+
+fn words(out: &mut impl Write, values: impl IntoIterator<Item = f64>) -> io::Result<()> {
+    for v in values {
+        write!(out, " {:016x}", v.to_bits())?;
+    }
+    writeln!(out)
+}
+
+fn snapshot(
+    out: &mut impl Write,
+    sim: &PeriodicMhd3,
+    wave: ObliqueWave3,
+    step: usize,
+) -> Result<()> {
+    let g = sim.geometry();
+    let mesh = OperatorMesh3::from_validated(g)?;
+    let fits = (0..g.cells().len())
+        .map(|i| mesh.fit(i, FitOrder3::Linear))
+        .collect::<std::result::Result<Vec<_>, _>>()?;
+    let div = independent_divergence(&mesh, sim.field(), &fits)?;
+    write!(
+        out,
+        "SNAPSHOT {step} {} {}",
+        g.cells().len(),
+        g.faces().len()
+    )?;
+    words(out, [sim.time()])?;
+    for (i, cell) in g.cells().iter().enumerate() {
+        let owner = g.cell_ref(i)?;
+        let reference = wave.sample(g, owner, sim.time())?;
+        let id = cell.generator.id.entity();
+        let state = sim.cells()[i];
+        let p = sim.primitives()[i];
+        let [ix, iy, iz] = cell.generator.winding.0;
+        write!(out, "CELL {id} {ix} {iy} {iz}")?;
+        words(
+            out,
+            cell.generator
+                .position
+                .into_iter()
+                .chain(cell.centroid_offset)
+                .chain([cell.volume])
+                .chain(state.conserved)
+                .chain(state.potential)
+                .chain([state.phi])
+                .chain(sim.field()[i])
+                .chain([p.density, p.pressure])
+                .chain(reference.state.conserved)
+                .chain(reference.mean_field)
+                .chain(reference.state.potential)
+                .chain([div.cell_ls[i], div.face_mean[i], div.face_limited[i]]),
+        )?;
+        for face in g.oriented_faces(owner)? {
+            let (peer, image) = face
+                .incidence
+                .neighbour
+                .ok_or("wall face in periodic C02")?;
+            let [jx, jy, jz] = image.0;
+            let vertices = face.vertices();
+            write!(
+                out,
+                "POLYGON {id} {} {} {} {jx} {jy} {jz} {}",
+                face.handle.index(),
+                face.incidence.sign,
+                peer.entity(),
+                vertices.len()
+            )?;
+            words(out, vertices.flatten())?;
+        }
+    }
+    writeln!(out, "END_SNAPSHOT {step}")?;
+    out.flush()?;
+    Ok(())
+}
+
+fn run(wave: ObliqueWave3, catalog_path: &str, caps: Option<u32>) -> Result<()> {
+    let catalog = motion_io::read_catalog(catalog_path).map_err(|e| e.to_string())?;
+    if catalog
+        .flow
+        .values()
+        .any(|p| p.sound_speed != 0. || p.velocity.iter().any(|v| !v.is_finite()))
+    {
+        return Err(
+            "supply prescribed finite mesh velocities and zero sound-speed placeholders".into(),
+        );
+    }
+    let velocity = catalog
+        .flow
+        .iter()
+        .map(|(&id, p)| (id, p.velocity))
+        .collect();
+    let model = wave.model()?;
+    let mut sim = PeriodicMhd3::from_conserved_integrals(
+        catalog.domain,
+        &catalog.generators,
+        velocity,
+        model,
+        |g, owner| Ok(wave.sample(g, owner, 0.)?.state),
+    )?;
+    let mut out = io::BufWriter::new(io::stdout().lock());
+    let end = ObliqueWave3::end_time();
+    write!(
+        out,
+        "m2c-oblique-alfven-v1 {wave:?} {} {}",
+        moving_mesh::parallel::team_size(),
+        caps.unwrap_or(0)
+    )?;
+    words(
+        &mut out,
+        [end, model.eos.gamma(), model.field_scale]
+            .into_iter()
+            .chain(model.mean_field)
+            .chain(model.reference_velocity)
+            .chain(sim.conservation_scales()),
+    )?;
+    snapshot(&mut out, &sim, wave, 0)?;
+    let Some(count) = caps else {
+        return Ok(());
+    };
+    let cap = end / f64::from(count);
+    let mut step = 0_usize;
+    while sim.time() < end {
+        let t0 = sim.time();
+        let limit = sim.timestep_limit();
+        let dt = cap.min(limit).min(end - t0);
+        let (report, predicted) = sim.step_with_predictor(dt)?;
+        step += 1;
+        for (label, stage, cells, origin, offset) in [
+            (
+                "predictor",
+                &report.predictor,
+                predicted.cells.as_slice(),
+                predicted.origin,
+                predicted.gauge_offset,
+            ),
+            (
+                "corrector",
+                &report.corrector,
+                sim.cells(),
+                sim.origin(),
+                sim.gauge_offset(),
+            ),
+        ] {
+            let totals: [f64; 5] =
+                std::array::from_fn(|k| cells.iter().map(|c| c.conserved[k]).sum());
+            let transfers: [f64; 3] =
+                std::array::from_fn(|k| stage.magnetic_transfers.iter().map(|v| v[k]).sum());
+            let absolute: [f64; 3] =
+                std::array::from_fn(|k| stage.magnetic_transfers.iter().map(|v| v[k].abs()).sum());
+            let [ix, iy, iz] = origin.winding.0;
+            write!(
+                out,
+                "STAGE {step} {label} {} {} {} {ix} {iy} {iz}",
+                stage.solve.iterations,
+                stage.auxiliary_intervals,
+                stage.exchanges.len()
+            )?;
+            words(
+                &mut out,
+                [
+                    t0,
+                    sim.time(),
+                    dt,
+                    limit,
+                    stage.solve.rhs_norm,
+                    stage.solve.true_residual,
+                    stage.max_gcl_residual,
+                    stage.min_density,
+                    stage.min_pressure,
+                ]
+                .into_iter()
+                .chain(totals)
+                .chain(stage.mean_field)
+                .chain(origin.position)
+                .chain(offset)
+                .chain(transfers)
+                .chain(absolute),
+            )?;
+        }
+    }
+    if sim.time().to_bits() != end.to_bits() {
+        return Err("C02 did not reach the common represented final time".into());
+    }
+    snapshot(&mut out, &sim, wave, step)
+}
+
+fn main() -> Result<()> {
+    let args: Vec<_> = std::env::args().skip(1).collect();
+    let (wave, catalog, threads, caps) =
+        match args.as_slice() {
+            [mode, wave, catalog, threads] if mode == "initial" => (wave, catalog, threads, None),
+            [mode, wave, catalog, threads, count] if mode == "evolve" => {
+                let n: u32 = count.parse()?;
+                if n == 0 {
+                    return Err("positive timestep cap count required".into());
+                }
+                (wave, catalog, threads, Some(n))
+            }
+            _ => return Err(
+                "expected initial WAVE CATALOG THREADS or evolve WAVE CATALOG THREADS CAP_COUNT"
+                    .into(),
+            ),
+        };
+    let wave = match wave.as_str() {
+        "travelling" => ObliqueWave3::Travelling,
+        "standing" => ObliqueWave3::Standing,
+        _ => return Err("expected travelling or standing".into()),
+    };
+    moving_mesh::parallel::with_threads(threads.parse()?, || run(wave, catalog, caps))??;
+    Ok(())
+}

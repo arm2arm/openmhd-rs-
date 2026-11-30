@@ -2,6 +2,12 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## M2c checkpoint (2026-11-30, prescribed transport validation)
+
+The registered M02 periodic mesh-motion gate passed six shear trajectories and 54 transient-face paths. The opt-in low-dissipation F01 profile passed 57 controls and 15 complete three-resolution comparisons. Four additional Cartesian comparisons passed their separately registered roundoff diagnostic. Five finest deforming crossings reached the original walltime limit and have same-input continuations. F01 qualification remains open. [M02 scope](../tests/reference/m2_prescribed_motion/20261129-m02.json) · [F01 measurements and recovery](../benchmarks/m2/advection/LOW_DISSIPATION_POINT.md).
+
+The F02 compact-field reference passed 28 compatibility and nine preparation controls. All 144 candidate inputs are staged. Physical release depends on F01 and precedes the full C01 topology-changing MHD run and the C02 wave campaign. [F02 scope and inputs](../benchmarks/m2/advection/COMPACT_FIELDS.md#registered-transport-profile-compatibility).
+
 ## M2c checkpoint (2026-11-29, one-box transport)
 
 The blended upwind point profile passed 53 individual REANA controls. Two fixed-geometry probes measured 87.4% less instantaneous decay on the jittered 8³ and 16³ meshes. The paired 16³ crossing reduced normalized magnetic L1 error from 0.23352 to 0.02997. The 8³ default-profile replay reproduced the original outputs byte for byte. The 8³ blended crossing supplies the remaining endpoint for the first divergence comparison. The 32³ crossing follows only if all three original divergence measures decrease. Full F01 and the coupled M2c gates remain open. [Transport and verified measurements](../benchmarks/m2/advection/BLENDED_UPWIND_POINT.md#first-verified-crossings).

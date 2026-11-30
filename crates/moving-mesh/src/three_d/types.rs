@@ -162,11 +162,17 @@ pub struct VertexPlane3 {
 
 pub(crate) type FaceVertexSupports3 = Vec<Vec<VertexPlane3>>;
 
+pub(crate) struct FaceSupport3 {
+    pub planes: FaceVertexSupports3,
+    /// Physical offsets from the face centroid when the fan required exact weights.
+    pub centered_vertices: Option<Box<[Vec3]>>,
+}
+
 /// Opt-in retention of exact supporting planes for derivatives on smooth
 /// periodic branches. Ordinary static geometry does not keep this catalog.
 pub struct SupportedGeometry3 {
     pub(crate) geometry: ValidatedGeometry3,
-    pub(crate) support: Vec<FaceVertexSupports3>,
+    pub(crate) support: Vec<FaceSupport3>,
     pub(crate) cartesian_product: bool,
 }
 impl SupportedGeometry3 {
@@ -175,7 +181,7 @@ impl SupportedGeometry3 {
     }
     pub fn vertex_supports(&self, face: FaceRef3) -> Result<&[Vec<VertexPlane3>], GeometryError3> {
         self.geometry.face(face)?;
-        Ok(&self.support[face.index() as usize])
+        Ok(&self.support[face.index() as usize].planes)
     }
 }
 

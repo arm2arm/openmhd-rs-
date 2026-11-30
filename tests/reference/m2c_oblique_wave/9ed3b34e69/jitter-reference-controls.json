@@ -1,0 +1,78 @@
+{
+  "archive": {
+    "bytes": 39268,
+    "members": 85,
+    "name": "jitter-reference-controls.tar.gz",
+    "sha256": "5fad3f13d70179f2250490e8830175aa0cfd8ba0e903203c92204a37318c90d2"
+  },
+  "methods": {
+    "test_exact_cutoff_keeps_diagonal_contacts_across_three_seams": {
+      "method": "test_exact_cutoff_keeps_diagonal_contacts_across_three_seams",
+      "passed": true,
+      "result": "055c9500d59e234a9eff5040cba13184d139f0f649b019c53645127194dc19e4",
+      "role": "test",
+      "uuid": "71711477-8f57-4d9f-960e-04bc1e647193",
+      "workflow": "openmhd-m2c-c02-jitter-cover-9ed3b34e-t00"
+    },
+    "test_integer_bin_search_matches_all_periodic_images_in_arbitrary_order": {
+      "method": "test_integer_bin_search_matches_all_periodic_images_in_arbitrary_order",
+      "passed": true,
+      "result": "c170285067889b47116f156c3856d52fa3382442ae6e4a1516cbcb7eaa5580c6",
+      "role": "test",
+      "uuid": "4c80092e-1623-44c2-93b7-c4f6c4c007ee",
+      "workflow": "openmhd-m2c-c02-jitter-cover-9ed3b34e-t01"
+    },
+    "test_irregular_seam_cells_reproduce_exhaustive_exact_vertices_and_cycles": {
+      "method": "test_irregular_seam_cells_reproduce_exhaustive_exact_vertices_and_cycles",
+      "passed": true,
+      "result": "c7ee43fbcce74c64a1a9afed0b0438e83a69df297ca9da29de02074711774f52",
+      "role": "test",
+      "uuid": "fbd0849e-32a8-4b94-a43a-8d82a0c8ea81",
+      "workflow": "openmhd-m2c-c02-jitter-cover-9ed3b34e-t02"
+    },
+    "test_occupancy_and_exact_coordinate_preconditions": {
+      "method": "test_occupancy_and_exact_coordinate_preconditions",
+      "passed": true,
+      "result": "c6f03bc11df152ec16ef78c7ee784fc1f38180a063bb32ac511e76c49240adb7",
+      "role": "test",
+      "uuid": "22ee733e-8306-4530-908a-397e199ea151",
+      "workflow": "openmhd-m2c-c02-jitter-cover-9ed3b34e-t03"
+    },
+    "test_original_comparison_accepts_cycle_rotation_and_rejects_physical_changes": {
+      "method": "test_original_comparison_accepts_cycle_rotation_and_rejects_physical_changes",
+      "passed": true,
+      "result": "bfd963f6460609e3294d4fad9b0fe60d83c4ddf36ed0cbf989270b9d077e166a",
+      "role": "test",
+      "uuid": "c5f7ef3c-2f3f-43e8-ab2c-0881fc47d913",
+      "workflow": "openmhd-m2c-c02-jitter-cover-9ed3b34e-t04"
+    },
+    "test_self_images_and_irregular_neighbours_close_in_the_same_chart": {
+      "method": "test_self_images_and_irregular_neighbours_close_in_the_same_chart",
+      "passed": true,
+      "result": "b9aee31fcadadea592eeaad27f522761243c24a86c4f6f3c2f7105354dc80c54",
+      "role": "test",
+      "uuid": "dcf0f4b0-8f79-477a-8e9b-c3e449b28aab",
+      "workflow": "openmhd-m2c-c02-jitter-cover-9ed3b34e-t05"
+    }
+  },
+  "parent": {
+    "passed": true,
+    "result": "7ac8417adb7cf5b32bb073b16882136bc7c3e0c17660f88278a168c13a9cb0b5",
+    "role": "import",
+    "uuid": "2117f5ac-ab28-4b2d-9dd9-97580fb78e83",
+    "workflow": "openmhd-m2c-c02-jitter-cover-9ed3b34e-import"
+  },
+  "source": "9ed3b34e69494eb8d7e1787defe2b5fc5cc41e48",
+  "sources": {
+    "fourier_cell.py": "a792bd1b04bdc8ef1d268793356be439e883bc068179633bd0278bee779a35b7",
+    "galaxy_geometry3_general_bridge.py": "b9dcc0e58efbe21879d28d47368a613395f58388d3a4d55bba328c5e8179b2a9",
+    "galaxy_geometry3_general_reference.py": "06fe8035a84056bb3bcea4fdfff368c1e133607727e2904a3e0d71b209fc2ce7",
+    "galaxy_geometry3_reference.py": "2b9f55d5ed72a08a90c3445fcd62b7702598174e04603e7ecd0d672c387df2df",
+    "initial_geometry.py": "d67c56f08585b7d4537fa3636b7371a5acddf1e3f36210f9e1151de28c3a6a9e",
+    "jitter_geometry.py": "602f9e54b744b62510e6c8147f7300213b9de60278a2cceae67ae14ea4dff280",
+    "jitter_job.py": "e2631a2e9e60de8568acc6580ccf2c4fbff76a436b19f38f82b6386519820bf6",
+    "jitter_reference.py": "54b397f5d4395e20ca01dee7c87ccc965c48314c4440a13085e09c9e3e33062d",
+    "oblique_wave.py": "be3e5454e0251716e999ce2bbcd5e4e0f2a83cfbd1edf00a671c41c175a14752",
+    "test_jitter_reference.py": "1c0cbb9f6d852c75be79c8a3970c4ae90d0911285c77b72f3c9e3b53912cacf6"
+  }
+}

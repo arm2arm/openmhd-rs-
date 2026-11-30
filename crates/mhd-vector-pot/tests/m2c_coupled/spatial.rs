@@ -143,6 +143,43 @@ fn grid(dims: [usize; 3]) -> Vec<Generator3> {
         .collect()
 }
 
+fn capacity_error(count: usize, limit: usize) -> GeometryError3 {
+    GeometryError3::TooManyGenerators { count, limit }
+}
+
+#[test]
+fn product_and_all_pairs_enforce_their_own_generator_limits() {
+    let limit = HalfSpaceOracle3::MAX_PRODUCT_GENERATORS;
+    let s = vec![sites()[0]; limit + 1];
+    assert_eq!(
+        HalfSpaceOracle3::try_supported_product(domain(), &s).err(),
+        Some(capacity_error(s.len(), limit))
+    );
+    assert_eq!(
+        HalfSpaceOracle3::build_supported_periodic(domain(), &s[..513]).err(),
+        Some(capacity_error(513, 512))
+    );
+}
+
+#[test]
+fn product_above_32_cubed_obeys_the_selected_budget() {
+    let s = grid([64, 32, 17]);
+    let result = HalfSpaceOracle3::try_supported_product(domain(), &s);
+    if HalfSpaceOracle3::MAX_PRODUCT_GENERATORS < s.len() {
+        assert_eq!(result.err(), Some(capacity_error(s.len(), 32 * 32 * 32)));
+        return;
+    }
+    let product = result.unwrap().expect("complete periodic product");
+    let geometry = product.geometry();
+    assert_eq!(geometry.cells().len(), s.len());
+    assert_eq!(geometry.faces().len(), 3 * s.len());
+    for (cell, expected) in geometry.cells().iter().zip(&s) {
+        assert_eq!(cell.generator, *expected);
+        assert_eq!(cell.incidences.len(), 6);
+        close(cell.volume * s.len() as f64, 1.);
+    }
+}
+
 #[test]
 fn large_product_retains_all_cells_faces_and_reciprocals() {
     let s = grid([12, 9, 8]);

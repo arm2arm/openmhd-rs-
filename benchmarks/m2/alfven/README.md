@@ -60,3 +60,143 @@ The first local assembly stopped at the import-only checkpoint after the ten con
 ```sh
 python3 -B benchmarks/m2/alfven/review_reference.py tests/reference/m2c_oblique_wave/a79e223d68
 ```
+
+## Coupled solver
+
+The `m2c-alfven` executable takes the original generator positions, windings and prescribed mesh velocities in the [motion catalog format](../../../crates/moving-mesh/src/three_d/motion_io.rs). For example, these commands initialize the travelling wave and evolve the standing wave on the supplied periodic mesh with four threads.
+
+```sh
+cargo run --release -p mhd-vector-pot --example m2c-alfven -- initial travelling catalog.txt 4
+cargo run --release -p mhd-vector-pot --example m2c-alfven -- evolve standing catalog.txt 4 128
+```
+
+The final argument of `evolve` sets the timestep cap to $T/128$ in this example. The solver also applies its CFL limit and clips the last step to the common represented time $T=1/\sqrt{14}$. The native smooth-step route accepts rigid motion and noncrossing Cartesian products of moving planes. A general deforming path needs coverage of interior topology events. The irregular periodic reference builder supports up to 512 owners.
+
+Initialization integrates $\rho$ and $\rho\mathbf v$ over each oriented Voronoi cell. For both waves the total energy density is uniform,
+
+$$
+E=\frac{p}{\gamma-1}+\frac{v_\parallel^2+1}{2}+0.1^2 .
+$$
+
+The solver stores $V_i E$ and samples the potential at the cell centroid. It then recovers pressure using the magnetic field reconstructed by the shared-face curl. This preserves the analytic total energy, including unresolved velocity and magnetic variation inside the cell. The native sampler integrates the sine and cosine on a fan of oriented tetrahedra in each owner's periodic chart. The native controls compare a seam-crossing box and a skew tetrahedron against the independently measured references above. [Sampler](../../../crates/mhd-vector-pot/src/benchmarks/oblique3.rs) · [Solver and reference controls](../../../crates/mhd-vector-pot/tests/m2c_coupled/oblique_wave.rs)
+
+The output begins with the wave, thread count, cap count, final time, EOS, field scale, guide field, reference velocity and conservation scales. `SNAPSHOT` records identify the initial and final times. `CELL` retains the owner, winding, generator, centroid offset, volume, actual conserved state, potential, cleaning scalar, reconstructed field, density, pressure, analytic conserved state, analytic mean field, analytic centroid potential and three independent divergences. `POLYGON` retains every outward face fan in that owner's chart, with its peer and periodic image. `STAGE` records each accepted predictor and corrector with its true solve residual, GCL residual, minimum density and pressure, five gas totals, mean magnetic field, auxiliary origin, gauge offset and signed and absolute magnetic-energy transfers. Floating-point values use their binary64 hexadecimal words. The physical convergence campaign follows F01, F02 and C01. [C02 validation criteria](../../../docs/galaxy/MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies)
+
+### Fixed-mesh initialization campaign
+
+Use the cell-centered cubic lattice of side $N$ and the G02 lattice with independent displacements up to $0.15/N$ per axis. The jitter uses the original SHA-256 counter and seed 20261122. The eight-per-axis calibration binds all 512 owner IDs, position words and windings to the accepted G02 input. Each geometry is shared by the travelling and standing wave. Each wave and mesh combination runs as a separate initialization-only workflow with four threads and 16 GiB. [Catalog generator](fixed_mesh.py) · [G02 geometry archive inventory](../../../tests/reference/m2a_static_geometry/acceptance.json)
+
+Compare each initial state to the circular wave on its physical cell. Require positive density and thermal pressure, full owner and face coverage, finite results for all three divergence operators and the registered normalized mean-field bound of $10^{-9}$. Compare analytic cell volume, mass, momentum and total energy against the stored integrals to $2\times10^{-11}$ per unit volume. Compare centroid potential and the reported analytic mean field to the same absolute tolerance in code units. Reconstruct pressure from the stored energy, momentum and discrete magnetic field at that tolerance. Report the volume-weighted magnetic error separately for the spatial ladder. A single initialization cannot establish its convergence order.
+
+The independent eight-per-axis reference reconstructs every jittered vertex from its three archived G02 supporting planes. It checks each vertex against the exact halfspaces, closes the oriented surface, and compares volume and centroid to the previously measured rational enclosures. The regular reference uses the six exact square faces. Both integrate the oblique Fourier mode over the reconstructed volume before reading native output. Integer arithmetic evaluates the simplex series at 120-bit fixed-point vertex phases. The reference includes the phase-rounding error and a Taylor remainder at most $2^{-98}$, then rounds the harmonic interval outward. A direct control also compares the regular-cell result with the product of three sinc factors.
+
+The comparison checks both outward traversals of every shared polygon, including its periodic image, and compares the solver's conserved state and centroid potential with the independent harmonics. It also reports magnetic error and all three divergence RMS values on the actual cells. [Independent geometry and harmonics](initial_geometry.py) · [Native-output comparison](review_initial.py) · [Sensitivity controls](test_initial_wave.py)
+
+The G02 output for this exact 512-owner jittered mesh recorded 1,907,489,046 predicate operations. Its accepted large-geometry profile allows 2,500,000,000. Use `m2c_smooth_build.py --oblique-wave-large-geometry` to compile and test the wave executable with that existing Cargo feature. The regular cubic case uses the default build. Both profiles retain the same geometry and field comparisons. [M2a geometry acceptance](../../../tests/reference/m2a_static_geometry/acceptance.json)
+
+The regular $32^3$ standing-wave initialization used 852,764 KiB peak resident memory on REANA. The finest registered run uses the large-geometry profile for a complete $64^3$ Cartesian product, with eight threads, 32 GiB and a 12-hour limit. Each axis uses its periodic midpoint planes, and each shared face has two outward incidences. The default product capacity is $32^3$. The all-pairs geometry supports 512 generators. The checkpoint reader uses the product capacity of its executable. [Measured calibration](../../../tests/reference/m2c_oblique_wave/53556f97e7/initial-n32-regular.json) · [Periodic product builder](../../../crates/moving-mesh/src/three_d/oracle/product.rs)
+
+The large-mesh build passed formatting, strict Clippy, release compilation and test discovery. All 33 selected native tests then passed as independent workflows, including the 34,816-cell capacity test and eight spatial controls. Two starts lost their transport acknowledgments. REANA still showed the original workflows as unstarted, and all four uploaded files in each matched their released bytes. Starting those same two UUIDs completed those tests. [Verified build, selectors and results](../../../tests/reference/m2c_oblique_wave/f359b93e52/large-controls.json) · [Original receipts and recovery records](../../../tests/reference/m2c_oblique_wave/f359b93e52/large-controls.tar.gz)
+
+The default native build passed workspace formatting, strict all-target Clippy, release compilation and test discovery. All six wave controls and 19 coupled-solver regressions then passed in separate REANA workflows. Two additional workflows generated the fixed 512-cell catalogs. The jittered catalog reproduced every position word, winding and persistent ID from the accepted M2a input. [Native test results and build commands](../../../tests/reference/m2c_oblique_wave/7a0d20b0ca/native-controls.json) · [Mesh inputs and original workflow IDs](../../../tests/reference/m2c_oblique_wave/1ef448a3a0/fixed-n8-catalogs.json)
+
+### Measured fixed-mesh initial states
+
+Each regular $8^3$ run covered 512 physical cells, 1,536 shared faces and 3,072 outward polygons. The independent reference reproduced every polygon and cell volume exactly. Its largest component difference in the initialized conserved quantities per unit volume was $3.47\times10^{-17}$ for the travelling wave and $1.11\times10^{-16}$ for the standing wave. The field error below compares the actual shared-face curl with the analytic magnetic volume average. The analytic transverse amplitude is 0.1.
+
+| Mesh | Wave | Scaled gas budget error | Scaled mean-field error | Magnetic $L_1$ error / amplitude | Minimum recovered pressure |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Regular $8^3$ | Travelling | $3.87\times10^{-18}$ | 0 | 0.639285 | 0.103909 |
+| Regular $8^3$ | Standing | 0 | 0 | 0.639285 | 0.103909 |
+| Regular $16^3$ | Travelling | $2.40\times10^{-18}$ | 0 | 0.132264 | 0.100246 |
+| Regular $16^3$ | Standing | 0 | 0 | 0.132264 | 0.100246 |
+| Regular $32^3$ | Travelling | $3.78\times10^{-18}$ | 0 | 0.011066 | 0.100206 |
+| Regular $32^3$ | Standing | 0 | 0 | 0.011066 | 0.100206 |
+| Regular $64^3$ | Travelling | $2.06\times10^{-18}$ | 0 | 0.00074348 | 0.100068 |
+| Regular $64^3$ | Standing | 0 | 0 | 0.00074348 | 0.100068 |
+
+The six independent reference controls passed, including replay of a cell from the accepted jittered mesh and rejection of a singular support, reversed face traversal and point-sampled momentum. Each measured row covers time zero. [Regular outputs, both comparisons and resource use](../../../tests/reference/m2c_oblique_wave/53556f97e7/initial-n8-regular.json) · [Native and independent geometry data](../../../tests/reference/m2c_oblique_wave/53556f97e7/initial-n8-regular.tar.gz) · [Independent reference controls](../../../tests/reference/m2c_oblique_wave/53556f97e7/initial-reference-controls.json)
+
+The $64^3$ comparison covered 262,144 cells and both outward incidences of all 786,432 shared faces. The independent reference reproduced every face polygon and cell volume. The magnetic error fell from 63.9% to 13.2%, 1.11% and 0.0743% of the transverse amplitude as the resolution doubled. All eight regular-grid initializations recovered the prescribed volume-mean guide field. The registered C02 convergence decision uses the evolved fields at $T=1/\sqrt{14}$. [Measured $16^3$ fields](../../../tests/reference/m2c_oblique_wave/53556f97e7/initial-n16-regular.json) · [Measured $32^3$ fields](../../../tests/reference/m2c_oblique_wave/53556f97e7/initial-n32-regular.json) · [Measured $64^3$ fields, original artifacts and workflow IDs](../../../tests/reference/m2c_oblique_wave/53556f97e7/initial-n64-regular.json)
+
+![Oblique Alfvén wave on three regular grids at time zero](../../../docs/images/m2c_moving/oblique-wave-initial-fields.png)
+
+The curves show the transverse field along one periodic line. Each error beneath a panel includes every cell in the cube. [Plotting script](plot_initial_fields.py) · [REANA figure and input hashes](../../../tests/reference/m2c_oblique_wave/53556f97e7/initial-profiles-render.json)
+
+### Independent geometry for the finer jittered grids
+
+Three REANA workflows produced the fixed jittered catalogs with 4,096, 32,768 and 262,144 generators at $16^3$, $32^3$ and $64^3$. Each uses seed 20261122 and a maximum displacement of $0.15h$ per axis. The archive contains the original decimal coordinates, persistent IDs, winding and mesh velocity. [Catalog checksums and workflow IDs](../../../tests/reference/m2c_oblique_wave/1ef448a3a0/fixed-jitter-catalogs.json) · [Original inputs](../../../tests/reference/m2c_oblique_wave/1ef448a3a0/fixed-jitter-catalogs.tar.gz)
+
+The C02 generator places one site in every cube of side \(h=1/N\). The reference checks this property on the actual binary64 coordinates. For each bin \(b\) with site \(p_b\) and coordinate bounds \([l_{ba},u_{ba}]\), define
+
+\[
+ R^2=\max_b\sum_a\max(p_{ba}-l_{ba},\,u_{ba}-p_{ba})^2 .
+\]
+
+Every point in the periodic cube has a generator within \(R\). A point on a Voronoi face therefore lies within \(R\) of both sites that define it. Their separation can be at most \(2R\). The same argument includes edge and vertex contacts. The reference retains the six axial self-image planes and visits every bin whose minimum distance permits a site within \(2R\), including equality. It constructs the bisectors with dyadic integers and walks their intersections with exact rational arithmetic. Each resulting vertex must lie inside the radius bound. This last check also proves that every omitted bisector lies strictly outside the computed polyhedron.
+
+Each owner exports the supporting-plane triples for its vertices, the oriented polygons, volume, centroid and Fourier enclosures. The two owners must reproduce identical rational vertex cycles after translation to the same periodic chart and reversal. Directed 128-bit bounds on the sum of the cell volumes must enclose one. The first full comparison uses all 512 cells of the existing \(8^3\) G02 reconstruction. It checks every polygon, cell volume, centroid and both harmonic enclosures before releasing a finer resolution. [Reference implementation](jitter_geometry.py) · [Whole-mesh checks](jitter_reference.py) · [Regression tests](test_jitter_reference.py)
+
+All six reference controls passed on REANA. They include an exhaustive all-image comparison, exact diagonal contact across three periodic seams, replay of vertex support triples, and rejection of mismatched shared polygons. The full $8^3$ run reproduced the G02 volumes, centroids and oriented polygons in all 512 cells. Every old and new sine and cosine enclosure overlapped. [Test results and import workflow](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-reference-controls.json)
+
+| Jittered mesh | Cells | Shared faces | Planes per owner, including six self-image planes | Workers | Wall time |
+|---|---:|---:|---:|---:|---:|
+| [$8^3$](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n8.json) | 512 | 4,063 | 45–58 | 4 | 12.6 s |
+| [$16^3$](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n16.json) | 4,096 | 32,404 | 42–57 | 4 | 99.2 s |
+| [$32^3$](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n32.json) | 32,768 | 258,850 | 42–59 | 4 | 335.1 s |
+| [$64^3$](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n64.json) | 262,144 | 2,070,686 | 42–61 | 8 | 3,252.2 s |
+
+At all four resolutions, both owners reproduced the same oriented face polygon after chart translation and reversal, and the sum of the cell-volume enclosures included the unit box volume. The $64^3$ workflow produced 1,884,493,702 bytes of independent cell geometry and Fourier reference data. Its archive inventory gives the part order, sizes and checksums for reconstructing the complete file. [Complete $8^3$ reference](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n8.tar.gz) · [Complete $16^3$ reference](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n16.tar.gz) · [$32^3$ archive inventory](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n32.json) · [$64^3$ archive inventory and original REANA workflow](../../../tests/reference/m2c_oblique_wave/9ed3b34e69/jitter-n64.json)
+
+### Native geometry for irregular periodic meshes
+
+The coupled solver uses the Cartesian-product geometry when the sites fill a product grid and the all-pairs periodic reference for irregular meshes of up to 512 generators. For larger irregular catalogs, the large-geometry build can clip up to $64^3$ generators. The indexed builder bins the original binary64 positions using exact dyadic comparisons in the physical box. It halves the number of bins per axis until every bin contains a site. Within each bin it selects the site with the smallest maximum squared distance to the bin's corners. The largest of those distances supplies the global squared covering radius $R^2$. This construction also works for rectangular periodic boxes and bins containing several sites.
+
+The native builder retains every image within $2R$, including equality, and clips the owner's polyhedron in persistent-ID and image order. It checks all final vertices against $R^2$. Before releasing an exact polygon, it matches the opposite owner's vertex cycle in the same periodic chart. The final canonical face order supplies both incidence signs and all active supporting planes used by the moving-curl derivative. The implementation applies the existing predicate budget per 512 owners and rejects a mesh if it exceeds 65,536 candidate images per owner, 1,048,576 unmatched vertices or 4,194,304 shared faces. The seven regression controls exercise all-pairs comparisons, contacts across periodic seams, clustered catalogs, thread and input ordering, failure modes and the coupled-solver entry point above 512 sites. [Native bin search](../../../crates/moving-mesh/src/three_d/oracle/indexed.rs) · [Exact face pairing](../../../crates/moving-mesh/src/three_d/oracle/assembly.rs) · [Regression controls](../../../crates/mhd-vector-pot/tests/m2c_coupled/irregular_spatial.rs)
+
+The large-geometry build passed all 141 selected REANA workflows, including the seven irregular-mesh controls and ten explicitly selected release-scale tests. On the default build all 15 native tests reported a pass. REANA marked 14 workflows finished and one failed after its workflow service logged a database hostname lookup error. The original failed workflow and its native output are both retained. [Large-geometry results](../../../tests/reference/m2c_oblique_wave/69e5e1d2ea/large-controls.json) · [Default-build outcomes](../../../tests/reference/m2c_oblique_wave/69e5e1d2ea/default-original-outcomes.json)
+
+The affected default-build selector ran again on the same executable and input files. REANA finished the job and the test passed. The 14 original finished workflows and this rerun cover all 15 selectors. [Per-selector results and original failure](../../../tests/reference/m2c_oblique_wave/69e5e1d2ea/default-reconciled-controls.json).
+
+At $16^3$ the indexed build initialized both the travelling and standing waves on the jittered mesh. An independent comparison checked all 4,096 cells and 32,404 shared faces in each state. The maximum relative volume difference was $2.70\times10^{-16}$. Both comparisons recorded zero scaled mean-field error. The volume-weighted magnetic field error relative to the analytic wave was 0.34554 of its amplitude at the initial time. [Initial measurements, native outputs and independent comparisons](../../../tests/reference/m2c_oblique_wave/69e5e1d2ea/initial-n16-jitter.json).
+
+At $32^3$ both waves again passed the independent initial-state comparison on all 32,768 cells and 258,850 shared faces. The magnetic error fell to 0.045491 of the wave amplitude, and both scaled mean-field errors were zero. The largest relative cell-volume discrepancy was $2.84\times10^{-16}$. The endpoint convergence gate applies after one wave period. [Measurements and original REANA workflows](../../../tests/reference/m2c_oblique_wave/69e5e1d2ea/initial-n32-jitter.json)
+
+## Mesh motion and timestep caps for full-period evolution
+
+Each of the eight measured generator catalogs supplies three trajectories. The fixed trajectory preserves every byte of the original catalog. The rigid trajectory gives every generator the same velocity $(2,-1,0.5)$ in the unit periodic cube. The deforming trajectory follows the M02 prescribed shear. For a generator initially at $(x_0,y_0,z_0)$ its constant velocity is
+
+$$
+\boldsymbol w=0.05\left(\sin(2\pi y_0),\sin(2\pi z_0),\sin(2\pi x_0)\right).
+$$
+
+Only the generator velocity changes. The travelling and standing waves keep their respective laboratory-frame gas and magnetic initial conditions. The input preparer verifies the published parent checksum and original REANA workflow, then preserves each persistent ID, coordinate, winding and sound-speed placeholder. The launcher independently reconstructs the fixed-catalog checksum from the moving input. [Measured parent catalogs](../../../tests/reference/m2c_oblique_wave/1ef448a3a0/fixed-n8-catalogs.json) · [M02 shear definition](../motion/README.md#m02-periodic-shear) · [Input preparer and launch checks](evolution_inputs.py)
+
+At each resolution $N$, both waves have two runs with maximum timesteps $T/(16N)$ and $T/(32N)$, where $T=1/\sqrt{14}$. The solver also applies its CFL limit and clips the last step to reach the same endpoint. These choices give 24 mesh catalogs and 96 physical selections. The convergence analysis compares the two caps separately. Each eventual evolution through $32^3$ requests four threads, 16 GiB and four hours. The $64^3$ runs request eight threads, 32 GiB and twelve hours after calibration. The numerical release requires F01, F02 and C01. On deforming meshes, each accepted step must have a supported geometry path through its entire interval. [C02 gates](../../../docs/galaxy/MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies) · [Native integration and output](../../../crates/mhd-vector-pot/examples/m2c-alfven.rs)
+
+All eight input-preparation controls passed in separate REANA workflows. They cover the parent catalog and coordinate words, the rigid and prescribed shear velocities, and the selection of wave, resource limits and timestep caps. [Control results](../../../tests/reference/m2c_oblique_wave/6b65d5afa4/evolution-input-controls.json) · [Inputs and outputs](../../../tests/reference/m2c_oblique_wave/6b65d5afa4/evolution-input-controls.tar.gz)
+
+REANA prepared all 24 catalogs in separate workflows. Each pairs the original coordinates with a fixed, rigid or shearing generator velocity and records four selections for the standing and travelling waves. The 96 selections are ready for full-period evolution once its prerequisites pass. [8³ inputs](../../../tests/reference/m2c_oblique_wave/6b65d5afa4/motion-n8.json) · [16³ inputs](../../../tests/reference/m2c_oblique_wave/6b65d5afa4/motion-n16.json) · [32³ inputs](../../../tests/reference/m2c_oblique_wave/6b65d5afa4/motion-n32.json) · [64³ inputs](../../../tests/reference/m2c_oblique_wave/6b65d5afa4/motion-n64.json)
+
+For example, the following command prepares the rigid $8^3$ catalog from the published regular mesh. It writes the catalog, its origin, the published index and the four matching selections into a fresh directory. Native execution also requires a qualified binary, build receipt and the released case descriptor.
+
+```sh
+python3 -B benchmarks/m2/alfven/evolution_inputs.py prepare 8 regular rigid \
+  regular/outputs/catalog.txt regular/outputs/catalog.json \
+  tests/reference/m2c_oblique_wave/1ef448a3a0/fixed-n8-catalogs.json prepared-rigid-8
+```
+
+### Measuring an evolved wave on its final mesh
+
+The full-period comparison reads both endpoint snapshots and every predictor and corrector from the native run. It checks the accepted timesteps, follows each persistent generator through its periodic crossings, and reconstructs the final Voronoi cells from the exported binary64 positions. The original bins still cover the box when the evolved sites leave some bins empty. The farthest corner of each original bin bounds the distance to its assigned evolved site. A common translation keeps this bound tight for rigid motion. The comparison checks cell volumes, centroids, outward polygon vertices and both incidences of each shared face. [Endpoint geometry](jitter_geometry.py) · [Evolution comparison](review_evolution.py)
+
+On each reconstructed cell the comparison integrates the oblique Fourier mode and shifts its phase to the recorded physical time. It measures the volume-weighted vector magnetic error relative to the wave amplitude, the centroid vector-potential error, three divergence diagnostics, gas budgets and mean field. For each mesh, motion, wave and timestep cap it fits the magnetic convergence order at 16, 32 and 64 cells per axis and reports its standard error. The registered gates require order at least 1.8 and finest relative error at most 0.02. [C02 specification](../../../docs/galaxy/MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies)
+
+All 11 endpoint-reader controls and six periodic-geometry regression controls passed in separate REANA workflows. Two further workflows replayed published native initial states, one travelling wave on a regular $8^3$ mesh and one standing wave on a jittered $16^3$ mesh. The new reader exactly reproduced the earlier field error, three divergence measurements, gas totals, mean magnetic field and drift, and minimum pressure and density in both cases. These measurements cover the initial time. The full-period convergence gate uses evolved states at $T=1/\sqrt{14}$. [17 control results](../../../tests/reference/m2c_oblique_wave/d3214901fd/endpoint-reader-controls.json) · [Initial-state replays and original measurements](../../../tests/reference/m2c_oblique_wave/d3214901fd/endpoint-reader-initial-replays.json)
+
+For an acquired run, `inputs` contains the original uploaded files and the restored logical catalog files. `outputs` contains the original `inputs.json`, `terminal.json` and `service.json` receipts, the native `result.json` and `stderr.txt`, and `stdout.gz` assembled in original part order. The comparator verifies the uploaded binary and mesh, compressed parts and raw stream before reporting a case. Use four reports from the same solver and timestep-cap family for one ladder.
+
+```sh
+PYTHONPATH=scripts python3 -B benchmarks/m2/alfven/review_evolution.py case inputs outputs n16.json --workers 4
+PYTHONPATH=scripts python3 -B benchmarks/m2/alfven/review_evolution.py ladder n8.json n16.json n32.json n64.json ladder.json
+```

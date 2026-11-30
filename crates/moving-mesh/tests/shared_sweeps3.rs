@@ -59,6 +59,72 @@ fn close(a: f64, b: f64, tol: f64) {
     assert!((a - b).abs() <= tol, "{a:.17e} {b:.17e} tol {tol:.3e}");
 }
 
+fn shear_lattice(sines: &[f64]) -> (Vec<Generator3>, Velocity) {
+    let n = sines.len();
+    let mut generators = Vec::new();
+    let mut speeds = Velocity::new();
+    for i in 0..n.pow(3) {
+        let [x, y, z] = [i % n, (i / n) % n, i / (n * n)];
+        let generator = site(i, [x, y, z].map(|j| (j as f64 + 0.5) / n as f64));
+        speeds.insert(generator.id, [y, z, x].map(|j| 0.05 * sines[j]));
+        generators.push(generator);
+    }
+    (generators, speeds)
+}
+
+#[test]
+fn indexed_periodic_shear_matches_all_pairs_after_owner_reordering() {
+    let periodic = unit(Boundary3::Periodic);
+    let a = std::f64::consts::FRAC_1_SQRT_2;
+    let (sites, speeds) = shear_lattice(&[a, a, -a, -a]);
+    let initial = HalfSpaceOracle3::build_motion_epoch(periodic, &sites).unwrap();
+    let mut endpoints = generator_endpoints3(&initial, &speeds, 0.01).unwrap();
+    let reference = HalfSpaceOracle3::build_motion_epoch(periodic, &endpoints).unwrap();
+    endpoints.reverse();
+    let actual = HalfSpaceOracle3::build_indexed_periodic(periodic, &endpoints).unwrap();
+    assert_eq!(actual.cells().len(), reference.cells().len());
+    for (cell, expected) in actual.cells().iter().zip(reference.cells()) {
+        assert_eq!(cell.generator.id, expected.generator.id);
+        assert_eq!(cell.incidences.len(), expected.incidences.len());
+        close(cell.volume, expected.volume, 2e-13);
+        for (x, y) in cell
+            .centroid_offset
+            .into_iter()
+            .zip(expected.centroid_offset)
+        {
+            close(x, y, 2e-13);
+        }
+    }
+    assert_eq!(actual.faces().len(), reference.faces().len());
+    for (face, expected) in actual.faces().iter().zip(reference.faces()) {
+        assert_eq!(face.key, expected.key);
+        assert_eq!(face.right_wrapped_image, expected.right_wrapped_image);
+        close(face.area, expected.area, 2e-13);
+        for (x, y) in face.normal.into_iter().zip(expected.normal) {
+            close(x, y, 2e-13);
+        }
+    }
+}
+
+#[test]
+fn indexed_shear_512_cells_closes_first_heun_interval() {
+    let periodic = unit(Boundary3::Periodic);
+    let b = 0.382_683_432_365_089_8;
+    let c = 0.923_879_532_511_286_7;
+    let (sites, speeds) = shear_lattice(&[b, c, c, b, -b, -c, -c, -b]);
+    let initial = HalfSpaceOracle3::build_indexed_periodic(periodic, &sites).unwrap();
+    let dt = 1.0 / 400.0;
+    let endpoints = generator_endpoints3(&initial, &speeds, dt).unwrap();
+    let end = HalfSpaceOracle3::build_indexed_periodic(periodic, &endpoints).unwrap();
+    assert_eq!(end.cells().len(), 512);
+    assert!(end.faces().len() > initial.faces().len());
+    assert!(end.quality().relative_volume_closure < 1e-12);
+    let old = prescribed_motion_rates3(&initial, &speeds, [0.; 3]).unwrap();
+    let next = prescribed_motion_rates3(&end, &speeds, [0.; 3]).unwrap();
+    let heun = SharedSweeps3::heun(&initial, &old, &end, &next, dt).unwrap();
+    assert!(heun.max_corrected_relative_defect < 1e-12);
+}
+
 #[test]
 fn two_site_plane_sweeps_analytic_signed_volume() {
     let sites = [site(0, [0.25, 0.5, 0.5]), site(1, [0.75, 0.5, 0.5])];

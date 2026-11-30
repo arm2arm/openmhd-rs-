@@ -1,0 +1,92 @@
+{
+  "archive": {
+    "bytes": 1696069,
+    "members": 10,
+    "name": "prepared-topology.tar.gz",
+    "sha256": "b6f474361f69697c09918081ebc7fca582cd21c734537e9ade33b8c4c7ac976d"
+  },
+  "plan": {
+    "binary": "8e61b2ad34f02bae769d471c6a1321d5504fb912d95fc3a387c5121017380db0",
+    "build": "240799a3-4030-4443-b32d-b34d74921c4c",
+    "initial_review": "b17d9904d72572328253ebfda8f423e52ff3941fae74395e3903927e05dbfcdf",
+    "inputs": {
+      "case.json": "9205b68bddb634c0f8358d01d3a8567e049da849f17bf0da07659564867878a7",
+      "program.gz": "b569a90b83394224a21e5ce2af39357da130828ed228e72e26906bb1b9150a04",
+      "run.py": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+    },
+    "level": 8,
+    "mode": "preparation",
+    "native_initialization": "1aaf8570-a3bc-4d0d-8cd7-20fbfd52884d",
+    "prerequisites": [
+      "F01",
+      "F02",
+      "full stage and coupling review"
+    ],
+    "resources": {
+      "cpu_threads": 2,
+      "memory": "8Gi",
+      "native_timeout_seconds": 1800
+    },
+    "schema": "m2c-c01-full-topology-preparation-v1",
+    "selection": "1d05fa222744d5ece6618a9b918def8b4e0b2e7a988afe6d857c0a23accba3c9",
+    "source": "60a562b249c36aee221d9912dbec9ebd8e832320",
+    "specification": "27efa063a9a1deb08769c461eb2fa7647cd68c474c203477aa2841c71b633190",
+    "workflow": "openmhd-c01-full-p28-9205b68bddb634c0.1"
+  },
+  "service": {
+    "inputs": "afdfe5bf8fb769b0113a8cbe0c41075635afccb8ce6f59c3513eace816981154",
+    "outputs": {
+      "plan.json": {
+        "bytes": 1119,
+        "sha256": "1d1cd4850908c26a146cbf9872af08b1dfdc02ecf2ca5879d33ecaaee3d0ff8b"
+      },
+      "prepared.tar.gz": {
+        "bytes": 833881,
+        "sha256": "090b7ea99f68b1ccb697d7dd22f615618dcbcce57548f6504f32b08e8573c851"
+      },
+      "witness.json": {
+        "bytes": 2387,
+        "sha256": "1b666bc1fc6b3c2dd526b16d5db03c5318085c96d5096c83227acce48f28f3b3"
+      }
+    },
+    "spec": "83e3d8bb4672c7925ff07f0a586442d0398c2260314b3f9f87d1c374ca52abc4",
+    "uuid": "097ef531-e01a-43ef-86e4-d512be5973b2",
+    "workflow": "openmhd-f01-compact-1f1cd37efc-prepare-7a47040.1"
+  },
+  "source": "1f1cd37efcf5afb9279688885ba1dd2131519742",
+  "witness": {
+    "changed_original_rejected": true,
+    "job": {
+      "archive": "fe957b6dbf896e205d0448632ac7c61ee31616d4f0dd93e98fa1eff5911ee833",
+      "binary": "8e61b2ad34f02bae769d471c6a1321d5504fb912d95fc3a387c5121017380db0",
+      "initial_uuid": "1aaf8570-a3bc-4d0d-8cd7-20fbfd52884d",
+      "members": {
+        "initial/initial-review.json": "b17d9904d72572328253ebfda8f423e52ff3941fae74395e3903927e05dbfcdf",
+        "initial/native-acquisition.json": "cf0c6854af3c05db131fc339c537c62e0b8b4efe7b66dc44d79c5b676c955c4c",
+        "initial/native-case.json": "f20c0a99365ed7c382b3fa0915b01a830f20d0f2f69318c86456c1a8bfdc0bc6",
+        "initial/native-inputs.json": "03347b58513d4af39b2a40e913fb38a43a4c50353c8562edf25d18538b716a52",
+        "initial/native-result.json": "b39402a703be2df44f840e00d77fe3a1d73596a777e545b2eac1f4d9d008af31",
+        "initial/native-service.json": "b4d44c93fcc80fd0c410882968d768fc4b5102a51b3b4c18bdfc6d88124361ec",
+        "initial/native-terminal.json": "53ef3484df4653a1d42b66d508c22b72a5908045cbe7eecc290c6f965284a1f8",
+        "initial/native.gz": "f88aa163172a623985d31ccf8e88040843292e7c163f2674e9dad5c4279c5473",
+        "initial/selection.json": "1d05fa222744d5ece6618a9b918def8b4e0b2e7a988afe6d857c0a23accba3c9",
+        "original-stage/case.json": "f20c0a99365ed7c382b3fa0915b01a830f20d0f2f69318c86456c1a8bfdc0bc6",
+        "original-stage/program.gz": "b569a90b83394224a21e5ce2af39357da130828ed228e72e26906bb1b9150a04",
+        "original-stage/reana.yaml": "27efa063a9a1deb08769c461eb2fa7647cd68c474c203477aa2841c71b633190",
+        "original-stage/run.py": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "src/prepare_uniform_full.py": "6bce83716df2f60455e57598dbe5a560c3833e6aa24c386980e6962398dc8b48",
+        "src/review_contact_path.py": "40e1d21a6ac08c1001a8663857048820a8676367b5c0753b2e28617c37410ac2",
+        "src/review_coupled_branch.py": "bc3b3fa9376f6b5c47c4d655d767ec27530a6b2b88b6d0de5afa2efb33fad891",
+        "src/review_event_initial.py": "c60bb013c88ee41149e9da0f9b0bd8013ac9766b68c428c6994be4b249e10537",
+        "src/uniform_flow.py": "2a89d3d0bb23059cff1c27d1934425ba41b00adbb964d87be4c4f670e57247e7"
+      },
+      "source": "1f1cd37efcf5afb9279688885ba1dd2131519742",
+      "worker": "cb51b29c77a95c5780527de53f17cb9eec9d9ad07664de3c7000f4b2daf8f651"
+    },
+    "native_evolutions": 0,
+    "packet": "090b7ea99f68b1ccb697d7dd22f615618dcbcce57548f6504f32b08e8573c851",
+    "passed": true,
+    "plan": "1d1cd4850908c26a146cbf9872af08b1dfdc02ecf2ca5879d33ecaaee3d0ff8b",
+    "schema": "m2c-c01-preparation-witness-v1"
+  }
+}
