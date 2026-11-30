@@ -59,3 +59,15 @@ A REANA metadata workflow verified all 72 selections, the original grid and inpu
 ## First deforming comparison
 
 Release the 8³ and 16³ seed-2026112701 deforming cases with zero background from the staged matrix. This short pair gives a separate measurement of transport on moving cells. Each endpoint is compared on REANA with the original stencil at the same resolution. Check identical initial-input hashes, all accepted and retried geometry and timestep records, and the final reference arrays. Report the recomputed field and potential errors, both stage and endpoint mean errors, and all three divergence trends. Each divergence RMS must decrease for the coarse deforming comparison to pass. The full fixed and deforming convergence decisions use three levels. [Independent comparison script](compare_deforming_transport.py)
+
+Both REANA reviewers verified identical initial-input and trajectory hashes, equal reference arrays and 125 and 252 accepted steps respectively. The largest normalized stage mean error on the blended pair was $2.25\times10^{-16}$. [Independent endpoint results](../../../tests/reference/m2c_one_box_transport/blended-upwind-point-v1/deforming-pair.json) · [Raw outputs and workflow records](../../../tests/reference/m2c_one_box_transport/blended-upwind-point-v1/deforming-pair.tar.gz)
+
+| Measurement | Original 8³ → 16³ | Blended 8³ → 16³ |
+| --- | ---: | ---: |
+| Normalized magnetic L1 | 0.79565 → 0.23027 | 0.22983 → 0.02693 |
+| Centroid potential L1 | 0.58646 → 0.16969 | 0.11429 → 0.01053 |
+| Cell least-squares divergence RMS | 0.39274 → 0.78644 | 1.42387 → 0.97678 |
+| Limited-face divergence RMS | 0.66386 → 1.19435 | 2.35518 → 1.41333 |
+| Mean-face divergence RMS | 0.59980 → 1.75804 | 2.15928 → 2.19638 |
+
+Mean-face RMS rose by 1.72% on the blended pair. This misses the coarse gate, so the 32³ deforming case remains staged. Separate REANA replays curled the exact translated centroid potential on the same final geometries. That mean-face RMS fell from 2.27288 to 2.21387, leaving a small margin at the first refinement. The normalized spatial-curl errors from the exact potential were 0.15784 and 0.01999. [Exact-potential curl and independent divergence](../../../tests/reference/m2c_one_box_transport/blended-upwind-point-v1/deforming-reference.json) · [Reference arrays and receipts](../../../tests/reference/m2c_one_box_transport/blended-upwind-point-v1/deforming-reference.tar.gz)
