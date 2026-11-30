@@ -1,0 +1,340 @@
+{
+ "2005.06651": {
+  "title": "The Athena++ Adaptive Mesh Refinement Framework: Design and Magnetohydrodynamic Solvers",
+  "authors": [
+   "James M. Stone",
+   "Kengo Tomida",
+   "Christopher J. White",
+   "Kyle G. Felker"
+  ],
+  "published": "2020-05-13",
+  "journal_ref": null,
+  "doi": "10.3847/1538-4365/ab929b"
+ },
+ "1310.2330": {
+  "title": "Exact Riemann solver for ideal magnetohydrodynamics that can handle all types of intermediate shocks and switch-on/off waves",
+  "authors": [
+   "Kazuya Takahashi",
+   "Shoichi Yamada"
+  ],
+  "published": "2013-10-09",
+  "journal_ref": "J. Plasma Phys. 80 (2014) 255-287",
+  "doi": "10.1017/S0022377813001268"
+ },
+ "1402.5963": {
+  "title": "A Constrained Transport Scheme for MHD on Unstructured Static and Moving Meshes",
+  "authors": [
+   "Philip Mocz",
+   "Mark Vogelsberger",
+   "Lars Hernquist"
+  ],
+  "published": "2014-02-24",
+  "journal_ref": null,
+  "doi": "10.1093/mnras/stu865"
+ },
+ "1606.02310": {
+  "title": "A moving mesh unstaggered constrained transport scheme for magnetohydrodynamics",
+  "authors": [
+   "Philip Mocz",
+   "Ruediger Pakmor",
+   "Volker Springel",
+   "Mark Vogelsberger",
+   "Federico Marinacci",
+   "Lars Hernquist"
+  ],
+  "published": "2016-06-07",
+  "journal_ref": null,
+  "doi": "10.1093/mnras/stw2004"
+ },
+ "2411.09352": {
+  "title": "A note on Ideal Magneto-Hydrodynamics with perfectly conducting boundary conditions in the quarter space",
+  "authors": [
+   "Paolo Secchi"
+  ],
+  "published": "2024-11-14",
+  "journal_ref": null,
+  "doi": null
+ },
+ "2609.35989": {
+  "title": "Divergence-free magnetohydrodynamics on a moving mesh",
+  "authors": [
+   "Volker Springel",
+   "Alexander C. Mayer",
+   "Rüdiger Pakmor"
+  ],
+  "published": "2026-09-28",
+  "journal_ref": null,
+  "doi": null
+ },
+ "2108.04991": {
+  "title": "A low-dissipation HLLD approximate Riemann solver for a very wide range of Mach numbers",
+  "authors": [
+   "Takashi Minoshima",
+   "Takahiro Miyoshi"
+  ],
+  "published": "2021-08-11",
+  "journal_ref": null,
+  "doi": null
+ },
+ "1212.1452": {
+  "title": "Simulations of magnetic fields in isolated disk galaxies",
+  "authors": [
+   "R. Pakmor",
+   "V. Springel"
+  ],
+  "published": "2012-12-06",
+  "journal_ref": null,
+  "doi": "10.1093/mnras/stt428"
+ },
+ "0802.2674": {
+  "title": "Minimal positive stencils in meshfree finite difference methods for the Poisson equation",
+  "authors": [
+   "Benjamin Seibold"
+  ],
+  "published": "2008-02-19",
+  "journal_ref": "Comput. Methods Appl. Mech. Engrg., Vol. 198 (3-4), 2008, pp. 592-601",
+  "doi": "10.1016/j.cma.2008.09.001"
+ },
+ "1503.07868": {
+  "title": "Reducing noise in moving-grid codes with strongly-centroidal Lloyd mesh regularization",
+  "authors": [
+   "Philip Mocz",
+   "Mark Vogelsberger",
+   "Rudiger Pakmor",
+   "Shy Genel",
+   "Volker Springel",
+   "Lars Hernquist"
+  ],
+  "published": "2015-03-26",
+  "journal_ref": null,
+  "doi": null
+ },
+ "1108.1792": {
+  "title": "Magnetohydrodynamics on an unstructured moving grid",
+  "authors": [
+   "Ruediger Pakmor",
+   "Andreas Bauer",
+   "Volker Springel"
+  ],
+  "published": "2011-08-08",
+  "journal_ref": null,
+  "doi": "10.1111/j.1365-2966.2011.19591.x"
+ },
+ "1803.04954": {
+  "title": "A Cure for numerical shock instability in HLLC Riemann solver using antidiffusion control",
+  "authors": [
+   "Simon Sangeeth",
+   "J. C Mandal"
+  ],
+  "published": "2018-03-13",
+  "journal_ref": null,
+  "doi": null
+ },
+ "1807.11467": {
+  "title": "Provably Positive High-Order Schemes for Ideal Magnetohydrodynamics: Analysis on General Meshes",
+  "authors": [
+   "Kailiang Wu",
+   "Chi-Wang Shu"
+  ],
+  "published": "2018-07-30",
+  "journal_ref": "Numerische Mathematik 142, 995-1047, 2019",
+  "doi": "10.1007/s00211-019-01042-w"
+ },
+ "0901.4107": {
+  "title": "E pur si muove: Galiliean-invariant cosmological hydrodynamical simulations on a moving mesh",
+  "authors": [
+   "Volker Springel"
+  ],
+  "published": "2009-01-27",
+  "journal_ref": null,
+  "doi": "10.1111/j.1365-2966.2009.15715.x"
+ },
+ "2410.05173": {
+  "title": "Provably Positivity-Preserving Constrained Transport (PPCT) Second-Order Scheme for Ideal Magnetohydrodynamics",
+  "authors": [
+   "Dongwen Pang",
+   "Kailiang Wu"
+  ],
+  "published": "2024-10-07",
+  "journal_ref": null,
+  "doi": null
+ },
+ "1903.08657": {
+  "title": "A Cosmic UV/X-ray Background Model Update",
+  "authors": [
+   "C. -A. Faucher-Giguere"
+  ],
+  "published": "2019-03-20",
+  "journal_ref": null,
+  "doi": "10.1093/mnras/staa302"
+ },
+ "astro-ph/0011568": {
+  "title": "Towards optimal softening in 3D N-body codes: I. Minimizing the force error",
+  "authors": [
+   "Walter Dehnen"
+  ],
+  "published": "2000-11-30",
+  "journal_ref": "Mon.Not.Roy.Astron.Soc. 324 (2001) 273",
+  "doi": "10.1046/j.1365-8711.2001.04237.x"
+ },
+ "1308.4088": {
+  "title": "Computing Real Roots of Real Polynomials",
+  "authors": [
+   "Michael Sagraloff",
+   "Kurt Mehlhorn"
+  ],
+  "published": "2013-08-19",
+  "journal_ref": null,
+  "doi": null
+ },
+ "1605.09788": {
+  "title": "Nominal values for selected solar and planetary quantities: IAU 2015 Resolution B3",
+  "authors": [
+   "Andrej Prsa",
+   "Petr Harmanec",
+   "Guillermo Torres",
+   "Eric Mamajek",
+   "Martin Asplund",
+   "Nicole Capitaine",
+   "Joergen Christensen-Dalsgaard",
+   "Eric Depagne",
+   "Margit Haberreiter",
+   "Saskia Hekker",
+   "James Hilton",
+   "Greg Kopp",
+   "Veselin Kostov",
+   "Donald W. Kurtz",
+   "Jacques Laskar",
+   "Brian D. Mason",
+   "Eugene F. Milone",
+   "Michele Montgomery",
+   "Mercedes Richards",
+   "Werner Schmutz",
+   "Jesper Schou",
+   "Susan G. Stewart"
+  ],
+  "published": "2016-05-31",
+  "journal_ref": null,
+  "doi": "10.3847/0004-6256/152/2/41"
+ },
+ "astro-ph/9509107": {
+  "title": "Cosmological Simulations with TreeSPH",
+  "authors": [
+   "Neal Katz",
+   "David H. Weinberg",
+   "Lars Hernquist"
+  ],
+  "published": "1995-09-21",
+  "journal_ref": "Astrophys.J.Suppl.105:19,1996",
+  "doi": "10.1086/192305"
+ },
+ "1205.2729": {
+  "title": "Gravitational softening as a smoothing operation",
+  "authors": [
+   "Joshua E. Barnes"
+  ],
+  "published": "2012-05-11",
+  "journal_ref": null,
+  "doi": "10.1111/j.1365-2966.2012.21462.x"
+ },
+ "0911.1955": {
+  "title": "The Temperature of the Cosmic Microwave Background",
+  "authors": [
+   "D. J. Fixsen"
+  ],
+  "published": "2009-11-10",
+  "journal_ref": "Astrophys.J.707:916-920,2009",
+  "doi": "10.1088/0004-637X/707/2/916"
+ },
+ "1402.1623": {
+  "title": "An iterative method for the construction of N-body galaxy models in collisionless equilibrium",
+  "authors": [
+   "Denis Yurin",
+   "Volker Springel"
+  ],
+  "published": "2014-02-07",
+  "journal_ref": "MNRAS (October 11, 2014) 444 (1): 62-79",
+  "doi": "10.1093/mnras/stu1421"
+ },
+ "astro-ph/9509093": {
+  "title": "Radiative Transfer in a Clumpy Universe: II. The Utraviolet Extragalactic Background",
+  "authors": [
+   "Francesco Haardt",
+   "Piero Madau"
+  ],
+  "published": "1995-09-19",
+  "journal_ref": "Astrophys.J. 461 (1996) 20",
+  "doi": "10.1086/177035"
+ },
+ "astro-ph/0003209": {
+  "title": "A Very Fast and Momentum-Conserving Tree Code",
+  "authors": [
+   "Walter Dehnen"
+  ],
+  "published": "2000-03-15",
+  "journal_ref": null,
+  "doi": "10.1086/312724"
+ },
+ "astro-ph/9807177": {
+  "title": "The Low Redshift Lyman Alpha Forest in Cold Dark Matter Cosmologies",
+  "authors": [
+   "Romeel Dave'",
+   "Lars Hernquist",
+   "Neal Katz",
+   "David Weinberg"
+  ],
+  "published": "1998-07-16",
+  "journal_ref": "Astrophys.J.511:521-545,1999",
+  "doi": "10.1086/306722"
+ },
+ "astro-ph/0610872": {
+  "title": "An energy-conserving formalism for adaptive gravitational force softening in SPH and N-body codes",
+  "authors": [
+   "D. J. Price",
+   "J. J. Monaghan"
+  ],
+  "published": "2006-10-30",
+  "journal_ref": "Mon.Not.Roy.Astron.Soc.374:1347-1358,2007",
+  "doi": "10.1111/j.1365-2966.2006.11241.x"
+ },
+ "astro-ph/0206393": {
+  "title": "Cosmological SPH simulations: A hybrid multi-phase model for star formation",
+  "authors": [
+   "Volker Springel",
+   "Lars Hernquist"
+  ],
+  "published": "2002-06-22",
+  "journal_ref": "Mon.Not.Roy.Astron.Soc.339:289,2003",
+  "doi": "10.1046/j.1365-8711.2003.06206.x"
+ },
+ "1510.07674": {
+  "title": "IAU 2015 Resolution B3 on Recommended Nominal Conversion Constants for Selected Solar and Planetary Properties",
+  "authors": [
+   "E. E. Mamajek",
+   "A. Prsa",
+   "G. Torres",
+   "P. Harmanec",
+   "M. Asplund",
+   "P. D. Bennett",
+   "N. Capitaine",
+   "J. Christensen-Dalsgaard",
+   "E. Depagne",
+   "W. M. Folkner",
+   "M. Haberreiter",
+   "S. Hekker",
+   "J. L. Hilton",
+   "V. Kostov",
+   "D. W. Kurtz",
+   "J. Laskar",
+   "B. D. Mason",
+   "E. F. Milone",
+   "M. M. Montgomery",
+   "M. T. Richards",
+   "J. Schou",
+   "S. G. Stewart"
+  ],
+  "published": "2015-10-26",
+  "journal_ref": null,
+  "doi": null
+ }
+}

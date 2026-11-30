@@ -12,7 +12,7 @@ It is independently written, rather than an AREPO fork.
 
 [Illustrated overview](docs/OVERVIEW.md) · [Results](#results-at-a-glance) · [The formalism](#the-formalism) ·
 [Code and execution](#code-and-execution) · [Roadmap](docs/ROADMAP.md) ·
-[Development history](HISTORY.md)
+[Development history](HISTORY.md) · [Knowledge graph](docs/KNOWLEDGE_GRAPH.md)
 
 ![Animated cutaway of a three-dimensional Voronoi mesh with prescribed generator motion](docs/images/mesh_motion_3d_preview/moving_mesh_3d.gif)
 

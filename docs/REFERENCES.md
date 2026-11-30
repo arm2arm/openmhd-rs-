@@ -1,5 +1,7 @@
 # References and technical resources
 
+Every work cited anywhere in the repository, with where and how often it is used, is collected in the [knowledge graph](KNOWLEDGE_GRAPH.md). This page keeps the starting references.
+
 ## Primary method
 
 Springel, V., Mayer, A. C. & Pakmor, R. (2026), *Divergence-free magnetohydrodynamics on a moving mesh*, [arXiv:2609.35989](https://arxiv.org/abs/2609.35989). The implementation must be traced to the **full text**, its version, equation numbers and appendices. This project is independent and does not claim an official AREPO affiliation.
