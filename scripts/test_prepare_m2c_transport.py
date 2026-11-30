@@ -153,6 +153,38 @@ class TransportPreparationTests(unittest.TestCase):
                 )
                 self.assertFalse(any((folder / name).exists() for name in outputs))
 
+    def test_low_dissipation_cli_stages_the_verified_compact_inputs(self):
+        key = "f02-deforming-fresh-a-sphere-n32"
+        with tempfile.TemporaryDirectory() as temp:
+            destination = Path(temp) / "candidate"
+            subprocess.run(
+                [sys.executable, "-B", str(jobs.ROOT / "scripts/prepare_m2c_transport.py"),
+                 "F02", str(destination), "--case", key,
+                 "--transport", "low-dissipation-point-v1"],
+                check=True,
+                capture_output=True,
+                timeout=60,
+            )
+            plan = read(destination / "plan.json")
+            staged, = plan["cases"]
+            folder = destination / staged["directory"]
+            selection = read(folder / "selection.json")
+            self.assertEqual(staged["directory"], key)
+            self.assertEqual(plan["mode"], "preparation")
+            self.assertEqual(selection["transport"], "low-dissipation-point-v1")
+            self.assertEqual(selection["geometry"], "single-tessellation-v1")
+            self.assertEqual(selection["source"], "1ac1e48f9db0948c9c48716eb4a730c813001585")
+            self.assertEqual(selection["protocol"], "6fc232f21ad6967a658ee540b5f8632305311124")
+            self.assertEqual(selection["python_import"], "ff68ad90-cca7-41e9-aa93-da88c0fb321b")
+            executable = gzip.decompress((folder / jobs.PROGRAM).read_bytes())
+            self.assertEqual(hashlib.sha256(executable).hexdigest(), selection["binary_sha256"])
+            self.assertEqual(selection["binary_sha256"],
+                             "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279")
+            self.assertEqual({n: sha(folder / n) for n in staged["inputs"]}, staged["inputs"])
+            with self.assertRaisesRegex(ValueError, "requires F02"):
+                jobs.prepare("F01", Path(temp) / "wrong", transport=jobs.LOW_DISSIPATION)
+            self.assertFalse((Path(temp) / "wrong").exists())
+
     def test_corrupt_build_or_driver_archive_cannot_publish_a_case(self):
         with tempfile.TemporaryDirectory() as temp:
             for benchmark, corrupt in (("F01", jobs.NATIVE), ("F02", jobs.DRIVERS)):

@@ -88,3 +88,12 @@ Use the shared preparer for the 144 physical crossings. It packages each selecte
 The shared crossing driver now passes the selected F01 transport arguments and geometry option to compact-field crossings. The independent compact-field reader matches the original binary header against that transport profile and uses both options when checking a resolution ladder's lineage. Selections with neither option retain the historical input format.
 
 All 28 compatibility controls passed in individual REANA workflows. The import preflight resolved 14 compact-field, 10 shared transport and four single-tessellation methods. The marked transport fixture accepted its matching native header, rejected cross-profile headers, and the ladder reader rejected mixed transport or geometry choices. Physical release of the compact sphere and tubes follows F01 qualification. [Compatibility controls and workflow IDs](../../../tests/reference/m2c_compact_fields/6fc232f21a/profile-controls.json) · [Source, logs and exact outputs](../../../tests/reference/m2c_compact_fields/6fc232f21a/profile-controls.tar.gz)
+
+To stage the measured low-dissipation candidate's F02 inputs, use the explicit preparation profile.
+
+~~~sh
+python3 scripts/prepare_m2c_transport.py F02 results/f02-low-dissipation-inputs \
+  --transport low-dissipation-point-v1
+~~~
+
+This command packages the measured executable, the compatibility-tested driver and the single-tessellation geometry choice. It writes 144 named case directories and their plan. The physical campaign follows the registered F01 prerequisite.
