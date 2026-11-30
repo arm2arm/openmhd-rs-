@@ -16,15 +16,23 @@ from scipy.spatial import cKDTree
 from reduce_evolution import observe
 
 
-def checked_endpoint(directory):
+PROFILES = {
+    None: (("deforming", "original", "zero"), "bc35d81047441c6a30054ea16df1834afe43524f", 20261122),
+    "low-dissipation-point-v1": (
+        ("deforming", "fresh-a", "imposed"), "1ac1e48f9db0948c9c48716eb4a730c813001585", 2026112701,
+    ),
+}
+
+
+def checked_endpoint(directory, transport=None):
     report = json.loads((directory / "result.json").read_bytes())
     selection = report["selection"]
     n = selection["n"]
-    family, result = observe(directory, n)
-    if (family[0] != ("deforming", "original", "zero") or n not in (8, 16, 32)
-            or selection["protocol"] != "bc35d81047441c6a30054ea16df1834afe43524f"
+    wanted, protocol, _ = PROFILES[transport]
+    family, result = observe(directory, n, transport=transport)
+    if (family[0] != wanted or n not in (8, 16, 32) or selection["protocol"] != protocol
             or not result["complete"]):
-        raise ValueError("Expected the complete original-seed F01 deforming endpoint")
+        raise ValueError("Expected the original complete F01 endpoint for this rendering profile")
     with np.load(directory / "observations.npz", allow_pickle=False) as arrays:
         initial = arrays["initial_sites"]
         # Original F01 holds this M02 generator velocity fixed for the entire trajectory.
@@ -64,12 +72,14 @@ def section_maps(tree):
     return sections
 
 
-def plot(directory, output):
-    tree, fields, measure = checked_endpoint(directory)
+def plot(directory, output, transport=None):
+    tree, fields, measure = checked_endpoint(directory, transport)
     sections = section_maps(tree)
     magnitude = max(1., math.ceil(max(float(abs(field).max()) for field in fields[:2])))
     signed = Normalize(-magnitude, magnitude)
-    residual = Normalize(0., max(1., math.ceil(float(fields[2].max()))))
+    largest_error = float(fields[2].max())
+    residual_limit = max(1., math.ceil(largest_error)) if transport is None else max(0.01, largest_error)
+    residual = Normalize(0., residual_limit)
     fig, axes = plt.subplots(1, 3, figsize=(12, 5.25))
     fig.subplots_adjust(left=.032, right=.972, bottom=.245, top=.765, wspace=.12)
     captions = ("Evolved field", "Analytic cell average", "Vector error magnitude")
@@ -95,7 +105,7 @@ def plot(directory, output):
             axes[0].text(x, y, label, color="#465568", va="center", fontsize=9, style="italic")
         fig.text(.045, .93, "Magnetic transport on a deforming Voronoi mesh",
                  fontsize=20, weight="semibold", color="#132638")
-        fig.text(.046, .865, f"After one box crossing   ·   {measure['n']}³ cells   ·   jitter seed 20261122"
+        fig.text(.046, .865, f"After one box crossing   ·   {measure['n']}³ cells   ·   jitter seed {PROFILES[transport][2]}"
                  f"   ·   {measure['steps']} accepted Heun steps", fontsize=10.5, color="#465568")
         for rect, palette, norm, label in (
                 ((.145, .195, .42, .02), palettes[0], signed, r"Cell-average $B_z$  (code units)"),
@@ -121,5 +131,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, help="Directory with original F01 service, terminal and output files")
     parser.add_argument("output", type=Path)
+    parser.add_argument("--transport", choices=tuple(p for p in PROFILES if p is not None))
     args = parser.parse_args()
-    print(json.dumps(plot(args.directory, args.output), indent=2, allow_nan=False))
+    print(json.dumps(plot(args.directory, args.output, args.transport), indent=2, allow_nan=False))
