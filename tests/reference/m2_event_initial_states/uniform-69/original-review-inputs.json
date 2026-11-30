@@ -1,0 +1,77 @@
+{
+  "files": {
+    "parts.json": {
+      "bytes": 2670,
+      "sha256": "c03772aa9b6acbfc6491aa1d2b27131bdc9c6c1c0b08c6b87adfcbabd00af74b"
+    },
+    "piece-00-0000": {
+      "bytes": 600000,
+      "sha256": "18c2277370f5cdb32592443640480adc2fe1b339a3b58c95ff671297f43565a9"
+    },
+    "piece-00-0001": {
+      "bytes": 554216,
+      "sha256": "ee0b8c1909f106ce27d714208be750bbf04188ef4557b0ed5572ef4f2d7ebedc"
+    },
+    "piece-01-0000": {
+      "bytes": 108270,
+      "sha256": "867c5d460d460e85aff98e5aaa0eb5223f2874a64e61ec4b58f21d7a03246ada"
+    },
+    "piece-02-0000": {
+      "bytes": 528,
+      "sha256": "cf0c6854af3c05db131fc339c537c62e0b8b4efe7b66dc44d79c5b676c955c4c"
+    },
+    "piece-03-0000": {
+      "bytes": 6117,
+      "sha256": "f20c0a99365ed7c382b3fa0915b01a830f20d0f2f69318c86456c1a8bfdc0bc6"
+    },
+    "piece-04-0000": {
+      "bytes": 590,
+      "sha256": "03347b58513d4af39b2a40e913fb38a43a4c50353c8562edf25d18538b716a52"
+    },
+    "piece-05-0000": {
+      "bytes": 6741,
+      "sha256": "b39402a703be2df44f840e00d77fe3a1d73596a777e545b2eac1f4d9d008af31"
+    },
+    "piece-06-0000": {
+      "bytes": 562,
+      "sha256": "b4d44c93fcc80fd0c410882968d768fc4b5102a51b3b4c18bdfc6d88124361ec"
+    },
+    "piece-07-0000": {
+      "bytes": 229,
+      "sha256": "53ef3484df4653a1d42b66d508c22b72a5908045cbe7eecc290c6f965284a1f8"
+    },
+    "piece-08-0000": {
+      "bytes": 2260,
+      "sha256": "f88aa163172a623985d31ccf8e88040843292e7c163f2674e9dad5c4279c5473"
+    },
+    "reana.yaml": {
+      "bytes": 1261,
+      "sha256": "f5935aa0d43145619def636f419243b7ea71197842ec360d0667306058ed68a4"
+    },
+    "restore.py": {
+      "bytes": 577,
+      "sha256": "78fe94688dd46d450b0752f7167710fef6eb366c4621a869d94334e3becfb538"
+    },
+    "review_contact_path.py": {
+      "bytes": 12987,
+      "sha256": "40e1d21a6ac08c1001a8663857048820a8676367b5c0753b2e28617c37410ac2"
+    },
+    "review_coupled_branch.py": {
+      "bytes": 14867,
+      "sha256": "bc3b3fa9376f6b5c47c4d655d767ec27530a6b2b88b6d0de5afa2efb33fad891"
+    },
+    "review_event_initial.py": {
+      "bytes": 5663,
+      "sha256": "c60bb013c88ee41149e9da0f9b0bd8013ac9766b68c428c6994be4b249e10537"
+    },
+    "test_uniform_flow.py": {
+      "bytes": 7811,
+      "sha256": "b386281457c22f86e19978101e286ef177e3edb34d6d4f8bf16117419bdea961"
+    },
+    "uniform_flow.py": {
+      "bytes": 12664,
+      "sha256": "5e42ff652a8b03392cebddcb656adee2086506a8f04da24023c0742964e50b23"
+    }
+  },
+  "uuid": "38eb1187-8b67-4749-8b29-72576546d5e0"
+}

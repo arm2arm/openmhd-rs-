@@ -1,0 +1,71 @@
+{
+  "archive": {
+    "bytes": 65018,
+    "members": 38,
+    "name": "native-148-evidence.tar.gz",
+    "sha256": "b11d34cc7ade07017d4cb70ef45bdcae6c281b6449fd4d42181b8dce09984899"
+  },
+  "baseline": "tests/reference/m2_event_stage_moments/60a562b249/contact-refined-148.json",
+  "build": "f0c6cdcc-11a4-4f5d-8a14-fc70743f132f",
+  "controls": "controls.json",
+  "counts": {
+    "BRANCH": 1,
+    "CELL": 10212,
+    "COVERAGE": 1,
+    "DE_BIN": 294,
+    "FACE": 36026,
+    "INTERVAL": 148,
+    "STAGE": 296,
+    "cell": 69,
+    "integrals": 1,
+    "m2c-s20-initial-v1": 1,
+    "scales": 1
+  },
+  "independent_review": "93a1c434-08dd-4a29-9c93-73bcd6d6d722",
+  "measurement": {
+    "baseline": "3872bdaf-852f-4322-838a-9407f4530476",
+    "baseline_review": "8b195c85-f42c-46aa-9462-746bcebded48",
+    "baseline_stdout": "90fdee4b120592ade002d86f349cfb0c7fad43fe384e640a5a327fbbb317f12f",
+    "bins": 294,
+    "channels": [
+      "mass",
+      "momentum_x",
+      "momentum_y",
+      "momentum_z",
+      "energy",
+      "induction_x",
+      "induction_y",
+      "induction_z",
+      "area"
+    ],
+    "intervals": 148,
+    "largest_scale_relative_error": {
+      "absolute_net_flux": 2.135696272562317e-16,
+      "area": 1.6555061025871308e-16,
+      "gcl": 0.0,
+      "signed_flux": 2.135696272562317e-16
+    },
+    "native": "aaa6c676-8117-41aa-950f-5fc3fdcc5787",
+    "native_build": "f0c6cdcc-11a4-4f5d-8a14-fc70743f132f",
+    "native_source": "63c0d54eb6dc7cf9516f6f7bc2e9a538ed52b05a",
+    "passed": true,
+    "positive_area_bins": 122,
+    "schema": "m2c-native-tick-bin-replay-v1",
+    "stdout": "cb3edd6c08abe188002e879ecd65c7ff1aa9d957303c1769753a1e19d6d03a28",
+    "ticks": 1048576
+  },
+  "raw": {
+    "bytes": 44649929,
+    "gzip_bytes": 19176052,
+    "gzip_sha256": "2f63823e89279bccd5a210bec19a0e277f6ebcd6926975d3999aa81ecec25074",
+    "sha256": "cb3edd6c08abe188002e879ecd65c7ff1aa9d957303c1769753a1e19d6d03a28"
+  },
+  "resources": {
+    "cpu": 2,
+    "memory": "8Gi",
+    "timeout_seconds": 5400
+  },
+  "seconds": 1843.864605146926,
+  "source": "63c0d54eb6dc7cf9516f6f7bc2e9a538ed52b05a",
+  "workflow": "aaa6c676-8117-41aa-950f-5fc3fdcc5787"
+}

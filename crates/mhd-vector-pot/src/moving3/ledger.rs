@@ -1,12 +1,36 @@
 //! Time-resolved exposure of the numerical face flux on accepted periodic Heun steps.
+mod ticks;
 use super::{AcceptedStages, Result};
 use moving_mesh::three_d::{FaceKey3, GeometryEpoch3};
 use std::collections::BTreeMap;
+pub use ticks::EventFaceBin3;
+
+/// A missing endpoint face has zero sampled rate. Its real owner states still
+/// enter the swept-volume correction through SharedSweeps3::exchanges.
+pub fn integrated_fluxes<'a>(
+    keys: impl Iterator<Item = &'a FaceKey3>,
+    old: &BTreeMap<FaceKey3, [f64; 8]>,
+    predicted: Option<&BTreeMap<FaceKey3, [f64; 8]>>,
+    dt: f64,
+) -> BTreeMap<FaceKey3, [f64; 8]> {
+    keys.map(|&key| {
+        let initial = old.get(&key).copied().unwrap_or([0.; 8]);
+        let rate = match predicted {
+            None => initial,
+            Some(stage) => {
+                super::add(initial, stage.get(&key).copied().unwrap_or([0.; 8])).map(|x| 0.5 * x)
+            }
+        };
+        (key, rate.map(|x| dt * x))
+    })
+    .collect()
+}
 
 /// Rates include face area, and are oriented outward from the canonical left owner.
 /// Components are mass, three momenta, energy and three completed induction fluxes.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, Default)]
 pub struct FaceStageSample3 {
+    /// Zero exactly when this face is absent from this geometry epoch.
     pub area: f64,
     pub rate: [f64; 8],
 }
@@ -15,6 +39,12 @@ pub struct FaceStageSample3 {
 pub struct HeunFaceExchange3 {
     pub old: FaceStageSample3,
     pub predictor: FaceStageSample3,
+    /// Old-stage Euler quadrature and its GCL adjustment, in volume units.
+    pub predictor_raw_swept_volume: f64,
+    pub predictor_swept_volume_correction: f64,
+    pub predictor_gcl_exchange: [f64; 8],
+    /// Corrector's unadjusted trapezoidal swept volume.
+    pub raw_swept_volume: f64,
     /// Full accepted step only, in volume units.
     pub swept_volume_correction: f64,
     /// Full accepted step only, in the same integrated units as the physical flux.
@@ -36,6 +66,7 @@ pub struct HeunFaceLedger3 {
     end: f64,
     dt: f64,
     epochs: [GeometryEpoch3; 2],
+    event: Option<ticks::EventLedgerTime3>,
     faces: BTreeMap<FaceKey3, HeunFaceExchange3>,
 }
 
@@ -45,39 +76,60 @@ impl HeunFaceLedger3 {
         let old = &s.old.staged;
         // Applying the actual sweep to zero physical transport gives the
         // independent correction, including the production self-image rule.
-        let zero = old.face_flux.keys().map(|&key| (key, [0.; 8])).collect();
+        let zero = s.sweep.faces().keys().map(|&key| (key, [0.; 8])).collect();
+        let gcl_p = s.predictor_sweep.exchanges(&zero, &old.averages, None)?;
         let gcl = s
             .sweep
             .exchanges(&zero, &old.averages, Some(&s.rates.averages))?;
-        let faces = first
+        let mut faces: BTreeMap<_, _> = s
+            .sweep
             .faces()
             .iter()
-            .zip(s.endpoint.faces())
-            .map(|(a, b)| {
-                // check_smooth_successor has already matched the two ordered key catalogs.
-                let key = a.key;
+            .map(|(&key, sweep)| {
                 (
                     key,
                     HeunFaceExchange3 {
-                        old: FaceStageSample3 {
-                            area: a.area,
-                            rate: old.face_flux[&key],
-                        },
-                        predictor: FaceStageSample3 {
-                            area: b.area,
-                            rate: s.rates.face_flux[&key],
-                        },
-                        swept_volume_correction: s.sweep.faces()[&key].correction,
+                        old: FaceStageSample3::default(),
+                        predictor: FaceStageSample3::default(),
+                        predictor_raw_swept_volume: s.predictor_sweep.faces()[&key].raw,
+                        predictor_swept_volume_correction: s.predictor_sweep.faces()[&key]
+                            .correction,
+                        predictor_gcl_exchange: gcl_p.faces[&key],
+                        raw_swept_volume: sweep.raw,
+                        swept_volume_correction: sweep.correction,
                         gcl_exchange: gcl.faces[&key],
                     },
                 )
             })
             .collect();
+        for (mesh, rates, predicted) in [(first, old, false), (s.endpoint, s.rates, true)] {
+            if mesh.faces().len() != rates.face_flux.len() {
+                return Err("incomplete physical stage flux catalog".into());
+            }
+            for f in mesh.faces() {
+                let row = faces
+                    .get_mut(&f.key)
+                    .ok_or("stage face outside sweep union")?;
+                let sample = FaceStageSample3 {
+                    area: f.area,
+                    rate: *rates
+                        .face_flux
+                        .get(&f.key)
+                        .ok_or("missing physical stage flux")?,
+                };
+                if predicted {
+                    row.predictor = sample;
+                } else {
+                    row.old = sample;
+                }
+            }
+        }
         Ok(Self {
             start: s.old.time,
-            end: s.old.time + s.dt,
+            end: s.end_time,
             dt: s.dt,
             epochs: [first.epoch(), s.endpoint.epoch()],
+            event: None,
             faces,
         })
     }
@@ -97,17 +149,27 @@ impl HeunFaceLedger3 {
         if !(self.start <= start && start <= end && end <= self.end) {
             return Err("face exposure bin outside the accepted timestep".into());
         }
-        let mut result = FaceExposure3::default();
-        let Some(face) = self.faces.get(&key) else {
-            return Ok(result);
-        };
         if start == end {
-            return Ok(result);
+            return Ok(FaceExposure3::default());
         }
         let span = self.end - self.start;
         let from = (start - self.start) / span;
         let to = (end - self.start) / span;
         let width = self.dt * ((end - start) / span);
+        self.integrate_fraction(key, from, to, width)
+    }
+
+    fn integrate_fraction(
+        &self,
+        key: FaceKey3,
+        from: f64,
+        to: f64,
+        width: f64,
+    ) -> Result<FaceExposure3> {
+        let mut result = FaceExposure3::default();
+        let Some(face) = self.faces.get(&key) else {
+            return Ok(result);
+        };
         for k in 0..8 {
             let a = interpolate(face.old.rate[k], face.predictor.rate[k], from);
             let b = interpolate(face.old.rate[k], face.predictor.rate[k], to);
@@ -208,7 +270,33 @@ fn linear_exposure(a: f64, b: f64, width: f64) -> (f64, f64) {
 
 #[cfg(test)]
 mod tests {
-    use super::{interpolate, linear_exposure};
+    use super::{integrated_fluxes, interpolate, linear_exposure};
+    use moving_mesh::three_d::{FaceKey3, Image3, fit::SampleKey3};
+    use std::collections::BTreeMap;
+
+    #[test]
+    fn predictor_and_corrector_integrate_the_actual_face_key_union() {
+        let id = |n| SampleKey3::from_words(17, n, Image3::ZERO).owner;
+        let key = |image| FaceKey3::Interior {
+            lo: id(1),
+            hi: id(2),
+            hi_image: Image3([image, 0, 0]),
+        };
+        let [birth, retained, death] = [-1, 0, 1].map(key);
+        let old = BTreeMap::from([(retained, [2.; 8]), (death, [-4.; 8])]);
+        let end = BTreeMap::from([(birth, [6.; 8]), (retained, [-2.; 8])]);
+        let keys = [birth, retained, death];
+        let p = integrated_fluxes(keys.iter(), &old, None, 0.25);
+        let h = integrated_fluxes(keys.iter(), &old, Some(&end), 0.25);
+        assert_eq!(
+            [p[&birth], p[&retained], p[&death]],
+            [[0.; 8], [0.5; 8], [-1.; 8]]
+        );
+        assert_eq!(
+            [h[&birth], h[&retained], h[&death]],
+            [[0.75; 8], [0.; 8], [-0.5; 8]]
+        );
+    }
 
     #[test]
     fn signed_cancellation_keeps_both_absolute_triangles() {

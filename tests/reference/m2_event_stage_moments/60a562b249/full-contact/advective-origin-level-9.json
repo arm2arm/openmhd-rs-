@@ -1,0 +1,86 @@
+{
+  "control_proof": "advective-origin-controls.json",
+  "evidence": {
+    "bytes": 23239,
+    "members": 13,
+    "name": "advective-origin-level-9.tar.gz",
+    "sha256": "007ab0052988fd21ad56134b72b25b4d65e2edb58830883d8f3fa35aeaab9cdb"
+  },
+  "level": 9,
+  "native_workflow": "b0fd1029-3aa0-4d07-97f7-c3ff4c5ce775",
+  "parent": "level-9.json",
+  "review_workflow": "98c9235b-850b-44eb-9eea-4921385ee634",
+  "source": "fec2e21e5ef64f849e0de4df8096773fd87de3d4",
+  "stage_measurements": {
+    "cells": 69,
+    "end_tick": 1048576,
+    "intervals": 635,
+    "limits": {
+      "gauge_offset": "1E-10",
+      "mean_field": "1E-9",
+      "origin": "1E-10",
+      "reported_mean": "2E-12"
+    },
+    "literal": "019af2eb5a01fe7a271a51eae0fe0418a93193e13d4c17ab2a16a40793057bbc",
+    "maxima": {
+      "H": {
+        "gauge_offset": {
+          "end_tick": 1048576,
+          "relative": "7.76905343524725730276406063936951432089670987956460635787133E-17"
+        },
+        "mean_field": {
+          "end_tick": 425984,
+          "relative": "1.52306840957940314934356637248821805168837509092041081048630E-17"
+        },
+        "origin": {
+          "end_tick": 937984,
+          "relative": "3.15849912899592663714197693772361194726441916124E-15"
+        },
+        "reported_mean": {
+          "end_tick": 495616,
+          "relative": "5.70322944665993487283487872121138235552317287557396152126455E-16"
+        }
+      },
+      "P": {
+        "gauge_offset": {
+          "end_tick": 1048576,
+          "relative": "7.76905343524725730276406063936951432089670987956460635787133E-17"
+        },
+        "mean_field": {
+          "end_tick": 702464,
+          "relative": "1.57713969822031857636428842735704589468377251768599169074777E-17"
+        },
+        "origin": {
+          "end_tick": 925696,
+          "relative": "3.19365707281965068676209071325804178083120765685E-15"
+        },
+        "reported_mean": {
+          "end_tick": 350208,
+          "relative": "5.67242436261855899275728358186101907715534270781749157336369E-16"
+        }
+      }
+    },
+    "native": "b0fd1029-3aa0-4d07-97f7-c3ff4c5ce775",
+    "parent": "756f50e6720176fdc1b354bb73c00f926b54eeddb07fe4abbfb175cbea4c93f6",
+    "passed": true,
+    "raw_sha256": "fe7b7dda900a40c6eb27371f092e2dea5923239142347cc8bc5c100796425075",
+    "schema": "m2c-advective-origin-review-v1",
+    "stages": 1270,
+    "windings": {
+      "H": [
+        [
+          0,
+          -1,
+          0
+        ]
+      ],
+      "P": [
+        [
+          0,
+          -1,
+          0
+        ]
+      ]
+    }
+  }
+}

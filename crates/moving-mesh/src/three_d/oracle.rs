@@ -82,6 +82,17 @@ fn bisector(
 ) -> Result<Plane> {
     let n = separation(left, right, image, width)?;
     let h = exact_dot(&n, &n)?.half();
+    plane_from_bisector(left, right, neighbour, image, n, h)
+}
+
+fn plane_from_bisector(
+    left: Generator3,
+    right: Generator3,
+    neighbour: usize,
+    image: Image3,
+    n: [D; 3],
+    h: D,
+) -> Result<Plane> {
     if h.sign() == 0 {
         return Err(GeometryError3::CoincidentGenerators {
             first: left.id,
@@ -99,7 +110,7 @@ fn bisector(
     })
 }
 
-fn constraints(
+fn box_planes(
     owner: usize,
     generators: &[Generator3],
     domain: Domain3,
@@ -142,6 +153,17 @@ fn constraints(
             }
         }
     }
+    Ok(planes)
+}
+
+fn constraints(
+    owner: usize,
+    generators: &[Generator3],
+    domain: Domain3,
+    width: &[D; 3],
+) -> Result<Vec<Plane>> {
+    let generator = generators[owner];
+    let mut planes = box_planes(owner, generators, domain, width)?;
     for (neighbour, other) in generators.iter().copied().enumerate() {
         if domain.boundary == Boundary3::Bounded {
             if owner != neighbour {
@@ -458,10 +480,14 @@ struct OwnerClipping<'a> {
     width: &'a [D; 3],
     length: f64,
     motion_bounds: bool,
+    bins: Option<&'a indexed::PeriodicBins>,
     supported: bool,
 }
 impl OwnerClipping<'_> {
     fn planes(&self, owner: usize) -> Result<Vec<Plane>> {
+        if let Some(bins) = self.bins {
+            return bins.planes(owner, self.generators, self.domain, self.width);
+        }
         let planes = constraints(owner, self.generators, self.domain, self.width)?;
         if self.motion_bounds {
             exclude_distant_planes(planes)
@@ -479,6 +505,11 @@ impl OwnerClipping<'_> {
     fn append_owner(&self, owner: usize, assembled: &mut OwnerAssembly) -> Result<()> {
         let planes = self.planes(owner)?;
         let polygons = self.clip(&planes, &mut assembled.budget)?;
+        if let Some(bins) = self.bins {
+            for vertex in polygons.iter().flat_map(|p| &p.vertices) {
+                bins.check_radius(&vertex.point)?;
+            }
+        }
         self.finish_owner(owner, &planes, polygons, assembled)
     }
     fn finish_owner(
@@ -593,7 +624,7 @@ impl HalfSpaceOracle3 {
     fn build_inner(
         domain: Domain3,
         input: &[Generator3],
-        catalog: Option<&mut Vec<FaceVertexSupports3>>,
+        catalog: Option<&mut Vec<FaceSupport3>>,
         use_motion_bounds: bool,
     ) -> Result<ValidatedGeometry3> {
         let generators = inputs(domain, input)?;
@@ -605,6 +636,7 @@ impl HalfSpaceOracle3 {
             width: &width,
             length,
             motion_bounds: use_motion_bounds,
+            bins: None,
             supported: catalog.is_some(),
         };
         let mut assembled = OwnerAssembly::default();
@@ -645,7 +677,7 @@ impl HalfSpaceOracle3 {
         domain: Domain3,
         width: [D; 3],
         length: f64,
-        mut catalog: Option<&mut Vec<FaceVertexSupports3>>,
+        mut catalog: Option<&mut Vec<FaceSupport3>>,
     ) -> Result<ValidatedGeometry3> {
         let OwnerAssembly {
             mut cells,
@@ -655,86 +687,12 @@ impl HalfSpaceOracle3 {
             ..
         } = assembled;
         let mut faces = Vec::new();
-        for (key, mut rows) in raw {
-            rows.sort_by_key(|r| -r.plane.sign);
-            let left = &rows[0];
-            let fail = || GeometryError3::FaceMismatch { key };
-            let mut displacement = [D::zero(), D::zero(), D::zero()];
-            let right_owner = match key {
-                FaceKey3::Boundary { .. } => {
-                    if rows.len() != 1 || left.plane.sign != 1 || left.plane.neighbour.is_some() {
-                        return Err(fail());
-                    }
-                    None
-                }
-                FaceKey3::Interior { lo, hi, .. } => {
-                    if rows.len() != 2 || left.plane.sign != 1 || rows[1].plane.sign != -1 {
-                        return Err(fail());
-                    }
-                    let right = &rows[1];
-                    if generators[left.owner].id != lo
-                        || generators[right.owner].id != hi
-                        || left.plane.neighbour != Some(right.owner)
-                        || right.plane.neighbour != Some(left.owner)
-                        || right.plane.wrapped_image != left.plane.wrapped_image.checked_neg()?
-                    {
-                        return Err(fail());
-                    }
-                    displacement = separation(
-                        generators[left.owner],
-                        generators[right.owner],
-                        left.plane.wrapped_image,
-                        &width,
-                    )?;
-                    paired(left, right, &displacement, length)?;
-                    Some(right.owner)
-                }
-            };
-            let face_index = u32::try_from(faces.len())
-                .map_err(|_| GeometryError3::ResourceLimit("face index"))?;
-            let neighbour = match key {
-                FaceKey3::Interior { hi, hi_image, .. } => Some((hi, hi_image)),
-                _ => None,
-            };
-            cells[left.owner].incidences.push(FaceIncidence3 {
-                face: face_index,
-                sign: 1,
-                neighbour,
-                chart_translation: [0.0; 3],
-            });
-            if let Some(owner) = right_owner {
-                let translation = Point {
-                    numerator: displacement.map(|v| v.neg()),
-                    denominator: D::one(),
-                }
-                .scaled_f64(&D::one())?;
-                let neighbour = match key {
-                    FaceKey3::Interior { lo, hi_image, .. } => Some((lo, hi_image.checked_neg()?)),
-                    _ => return Err(fail()),
-                };
-                cells[owner].incidences.push(FaceIncidence3 {
-                    face: face_index,
-                    sign: -1,
-                    neighbour,
-                    chart_translation: translation,
-                });
-            }
-            let integral = &left.integral;
-            if let Some(output) = catalog.as_mut() {
-                output.push(left.support.clone());
-            }
-            faces.push(SharedFace3 {
-                key,
-                left: left.owner as u32,
-                right: right_owner.map(|i| i as u32),
-                right_wrapped_image: left.plane.wrapped_image,
-                area: integral.area,
-                normal: integral.normal,
-                centroid_offset: integral.centroid,
-                plane_distance: integral.distance,
-                polygon: integral.polygon.clone(),
-                covariance: integral.covariance,
-            });
+        for (key, rows) in raw {
+            assembly::ClosedFace::from_owners(key, rows, generators, &width, length)?.publish(
+                &mut cells,
+                &mut faces,
+                catalog.as_deref_mut(),
+            )?;
         }
         quality.certified_contact_planes = budget.contacts;
         quality.clipping_planes = budget.planes;
@@ -800,5 +758,7 @@ fn publish_geometry(
     })
 }
 
+mod assembly;
 mod distributed;
+mod indexed;
 mod product;

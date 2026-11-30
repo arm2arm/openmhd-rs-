@@ -1,0 +1,163 @@
+{
+  "archive_bytes": 2620783,
+  "binary_sha256": "2197b7811f8a8830fe21a8b61615f4996e3c29b87dd22173f05de8188431c931",
+  "build_uuid": "dffd8f00-bc03-45b1-899b-f3905d9a03c8",
+  "family": "m02",
+  "g04": "4a1675e5ec20dc5ade820e2d1ac10e0a88f1da7b60ca6dba935c423d98cd9948",
+  "import_uuid": "dee94269-f8d1-4591-a58a-f15c76ef752b",
+  "m01": {
+    "build_uuid": "88be3b13-517b-4a42-b870-8c095fffb2f6",
+    "measurements": "458222acd36fc79e00252372802b60f7792a0e4d6f44fbc301b3f62f4c9caa81",
+    "reduction": "2218a802f7e1a631514718e571cd3c20366e0e4b5d01ea2e43438d221709ff28",
+    "review_uuid": "eb3e4748-042c-46cb-9196-fd16f7a37b57",
+    "source": "88dbd78a8e32fdab1fa2208bc9ac99248e89d18b",
+    "summary": "ded81dbf20b1148f141fef0f040005c126e7f4adfb676a886f5f8e3576d9598b"
+  },
+  "o03": "c3aad3e0483906a26de4574adf6163c5246613372d091dc3bb1d25e9d6ca1044",
+  "parts": {
+    "evidence.part0000": "8fdc39498284752dee328211e879135c180d7ea54bdae2d9bebd01f78f07e1da",
+    "evidence.part0001": "03549f76cb9a41786c5e8e68ba6691fc2ae975cf53a3e39d982eaa324ada7309",
+    "evidence.part0002": "8c54cab130f1743aa2247df716b5ef6f9770dc218b10fe1e91fca0e741864658",
+    "evidence.part0003": "cf21571cab3ba61867f80c886595d1cc5857eadde2f1bb55eff140a834e9ab41",
+    "evidence.part0004": "8dd93de714b1ed255d63a31aa480e72e5c5adb7a8823311424e50cb7e1550c37"
+  },
+  "passed": false,
+  "protocol": "fb79daba865b273b2a7b3e74dd3def00ec2d5280",
+  "python_controls": {
+    "test_binary_reader_rejects_reversed_keys_truncation_and_trailing_bytes": {
+      "log": "e2aa01785e242f4ae31a56e434233e6e3deb08f66210828fd9a2468b6bbe8e13",
+      "original_pre_job_failure": "1b5ad18a-915d-452e-b29e-1b12914c38ad",
+      "passed": true,
+      "selector": "test_binary_reader_rejects_reversed_keys_truncation_and_trailing_bytes",
+      "uuid": "0d79590c-0ebb-4fb8-95d9-fe500c208c17"
+    },
+    "test_bounded_product_keeps_both_physical_wall_speeds_zero": {
+      "log": "33a2c056a0d0c45b0c83270821ed51232b7414571afa9d7117a073ae94cd023d",
+      "original_pre_job_failure": "0d60396c-9e65-48e8-a219-63f489c23194",
+      "passed": true,
+      "selector": "test_bounded_product_keeps_both_physical_wall_speeds_zero",
+      "uuid": "038e9563-91a0-4846-962c-722b3e0926a0"
+    },
+    "test_centered_volume_difference_has_signed_cubic_remainder": {
+      "log": "dcec1f1a09796266ad0fc0017b0587aacabd4b6013675a7870d79f21d87fd123",
+      "original_pre_job_failure": "aba41d92-beb8-4274-85e0-69b25ef61ce8",
+      "passed": true,
+      "selector": "test_centered_volume_difference_has_signed_cubic_remainder",
+      "uuid": "4bfa084e-2c49-4754-80c8-b162a3d2d8f2"
+    },
+    "test_complete_periodic_face_inventory_and_seam_orientation": {
+      "log": "89ab1401b43306c57a88653cf7506a80e0fc1e4cbf76542baef223f906c94b31",
+      "original_pre_job_failure": "7624a745-3a6b-4080-a493-3ab689871abf",
+      "passed": true,
+      "selector": "test_complete_periodic_face_inventory_and_seam_orientation",
+      "uuid": "5b4c771f-1632-4c78-acd4-bd219fd162d5"
+    },
+    "test_induction_and_total_energy_enter_pressure_recovery": {
+      "log": "1298c32394bbb19d521436aaf457e1ba968b249235790c551cff34b6a9786765",
+      "original_pre_job_failure": "39f43f5b-ebf3-4b05-8c81-9c66ae48283f",
+      "passed": true,
+      "selector": "test_induction_and_total_energy_enter_pressure_recovery",
+      "uuid": "226f33d1-a94e-4814-9081-46934d59651c"
+    },
+    "test_ladder_requires_both_refinements_and_all_original_cases": {
+      "log": "a9f1ea0d1f50577e0070f47a3cd3e7645ee5a2dce14a96d8cd1c8c89329d9e46",
+      "original_pre_job_failure": "002ec967-fd59-4d07-aa0e-c8c89b506737",
+      "passed": true,
+      "selector": "test_ladder_requires_both_refinements_and_all_original_cases",
+      "uuid": "d0c0a1b3-9c8f-44cd-ac90-1f0d7ad51348"
+    }
+  },
+  "review": {
+    "inputs": "e83703f73d659509cd34315a7b4391da2840a60a75dc810eaca6de02e8f094d6",
+    "outputs": {
+      "review.json": {
+        "bytes": 4151,
+        "sha256": "d165a7b45c4754c60a1b116c9e59473a4787b750f4ff31d66320358767faf80c"
+      }
+    },
+    "spec": "41d38b12f50b80e7ff30a5af0db48d1340647cd675fd64eecb949d4977ca4c16",
+    "uuid": "98cb5d13-00ae-458c-ad08-656d9501e43e",
+    "workflow": "openmhd-m2-motion-efb8606-fb79dab-m02-review.1"
+  },
+  "rust_controls": {
+    "changed_epoch_or_trajectory_does_not_reuse_sweep": {
+      "binary": "beb8d892294f2c1d01a20755e06ba57ede2eb05418be60edd8076cbd969f6188",
+      "passed": true,
+      "reused": false,
+      "selector": "changed_epoch_or_trajectory_does_not_reuse_sweep",
+      "uuid": "16fd47e8-136f-4cd0-88fc-ab9b1b03a75f"
+    },
+    "constant_state_uses_rebuilt_volumes_for_predictor_and_corrector": {
+      "binary": "beb8d892294f2c1d01a20755e06ba57ede2eb05418be60edd8076cbd969f6188",
+      "binding_sha256": "f469c90141586ac3e805192a0c729ab7fe0efb1eb48aee923873a2a21e904e9e",
+      "original_uuid": "fa4f091d-bf20-48b0-a8f0-6659551cec32",
+      "original_workflow": "openmhd-m2-motion-efb8606-fb79dab-rust01.1",
+      "passed": true,
+      "replacement_uuid": "6fe65a3d-990c-48c9-b8fd-1fc69caacb64",
+      "replacement_workflow": "openmhd-m2-motion-efb8606-fb79dab-rust01-r1.1",
+      "reused": false,
+      "selector": "constant_state_uses_rebuilt_volumes_for_predictor_and_corrector",
+      "uuid": "6fe65a3d-990c-48c9-b8fd-1fc69caacb64"
+    },
+    "endpoint_union_keeps_new_face_with_zero_predictor_weight": {
+      "binary": "beb8d892294f2c1d01a20755e06ba57ede2eb05418be60edd8076cbd969f6188",
+      "passed": true,
+      "reused": false,
+      "selector": "endpoint_union_keeps_new_face_with_zero_predictor_weight",
+      "uuid": "d86310c5-ef06-4afd-997f-653419fbef39"
+    },
+    "exchange_requires_exact_face_owner_and_stage_catalogs": {
+      "binary": "beb8d892294f2c1d01a20755e06ba57ede2eb05418be60edd8076cbd969f6188",
+      "passed": true,
+      "reused": false,
+      "selector": "exchange_requires_exact_face_owner_and_stage_catalogs",
+      "uuid": "c55e9405-f707-4dca-802b-8c626a279c89"
+    },
+    "fixed_wall_keeps_prescribed_exchange_and_rejects_wall_motion": {
+      "binary": "beb8d892294f2c1d01a20755e06ba57ede2eb05418be60edd8076cbd969f6188",
+      "passed": true,
+      "reused": false,
+      "selector": "fixed_wall_keeps_prescribed_exchange_and_rejects_wall_motion",
+      "uuid": "bb9dcbf5-2739-43ee-ab03-106c9095e1b6"
+    },
+    "nonuniform_correction_uses_four_owner_samples_and_one_face": {
+      "binary": "beb8d892294f2c1d01a20755e06ba57ede2eb05418be60edd8076cbd969f6188",
+      "passed": true,
+      "reused": false,
+      "selector": "nonuniform_correction_uses_four_owner_samples_and_one_face",
+      "uuid": "97e5897b-dab7-4735-ab69-e75d8caef1b1"
+    },
+    "periodic_self_image_keeps_metric_and_commits_zero_net_exchange": {
+      "binary": "beb8d892294f2c1d01a20755e06ba57ede2eb05418be60edd8076cbd969f6188",
+      "passed": true,
+      "reused": false,
+      "selector": "periodic_self_image_keeps_metric_and_commits_zero_net_exchange",
+      "uuid": "f3c20215-396b-418d-b49c-4c84baece4ad"
+    },
+    "smooth_shared_correction_has_euler_and_heun_orders": {
+      "binary": "beb8d892294f2c1d01a20755e06ba57ede2eb05418be60edd8076cbd969f6188",
+      "passed": true,
+      "reused": false,
+      "selector": "smooth_shared_correction_has_euler_and_heun_orders",
+      "uuid": "7f704a76-7c55-43ed-9fb5-64223ed723de"
+    },
+    "two_site_plane_sweeps_analytic_signed_volume": {
+      "binary": "beb8d892294f2c1d01a20755e06ba57ede2eb05418be60edd8076cbd969f6188",
+      "passed": true,
+      "reused": false,
+      "selector": "two_site_plane_sweeps_analytic_signed_volume",
+      "uuid": "720912ef-a83e-412d-a84d-8f9f26b73e08"
+    }
+  },
+  "source": "efb8606826cd773d2ea4faa24428b29f293481d8",
+  "source_files": {
+    "check_rates.py": "d925a690f6c71d9f2f32c614cead40c7b0c2f8fbbb521ff28974f46fe5953384",
+    "check_shear.py": "181bfe1b1a34b8a22211edb8e15cafe23dccefb9d177e0c00c7a7d9d8713352a",
+    "evaluate.py": "5db2bf2334a3799025fa7811a1b22dff984eef8dbe3590977741cf18d0129685",
+    "ladders.py": "77c723841419052bb59445f97ee03b524fa51e39139802c81f085de4d4554a44",
+    "m2_motion_case.py": "4be9f324c3fd0300eb8569becf5a99ae3f76c30931240b1f7eb8942218011fb2",
+    "records.py": "21853be7eac84b27fb10fcbac1037754238f820b17178153a4e5d2fc19ab602e",
+    "review_workflows.py": "5589b7aed0e6890df9e43d0c235f8dc533fc0191e97ae41caddbf2e5b3d18c6f",
+    "test_measurements.py": "ac00d0c8d7a1de6794925588f2a26eb4b1c40f6bb40a1690dc41d81fa1c01b4a"
+  }
+}

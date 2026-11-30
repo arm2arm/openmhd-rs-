@@ -1,0 +1,21 @@
+{
+  "files": {
+    "case.json": {
+      "bytes": 6117,
+      "sha256": "f20c0a99365ed7c382b3fa0915b01a830f20d0f2f69318c86456c1a8bfdc0bc6"
+    },
+    "program.gz": {
+      "bytes": 831293,
+      "sha256": "b569a90b83394224a21e5ce2af39357da130828ed228e72e26906bb1b9150a04"
+    },
+    "reana.yaml": {
+      "bytes": 815,
+      "sha256": "27efa063a9a1deb08769c461eb2fa7647cd68c474c203477aa2841c71b633190"
+    },
+    "run.py": {
+      "bytes": 2434,
+      "sha256": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+    }
+  },
+  "uuid": "1aaf8570-a3bc-4d0d-8cd7-20fbfd52884d"
+}

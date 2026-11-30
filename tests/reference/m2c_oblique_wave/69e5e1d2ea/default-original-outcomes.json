@@ -1,0 +1,168 @@
+{
+  "archive": {
+    "bytes": 19650,
+    "members": 128,
+    "name": "default-original-outcomes.tar.gz",
+    "sha256": "5013a425b5bc8e13838a3d31660760c129b29030b415c6bc213d5e2c8e590dd7"
+  },
+  "build": "7529b398-a4f8-403d-99e6-fe1d7c3598b9",
+  "complete_passing_workflow_catalog": false,
+  "controls": [
+    {
+      "native_returncode": 0,
+      "program": "m2c_coupled",
+      "result_sha256": "74eaa6e2e4c66f5c1e2c0d3a82ea47ca389bf03334a948cef999eb83425e36b2",
+      "selector": "spatial::grounded_sparse_ring_matches_exact_inverse_row_sum",
+      "stdout_sha256": "19eebb07b3600c5992b0e453c7f92717ea4ac8b6f30807596187c1e431ca9ed3",
+      "uuid": "455008f6-6d6a-464c-81bc-51af2f778f65",
+      "workflow": "openmhd-m2c-ebranch-69e5e1d-071d4a6f-ixd00-69e5e1d.1",
+      "workflow_status": "finished"
+    },
+    {
+      "native_returncode": 0,
+      "program": "m2c_coupled",
+      "result_sha256": "d57295f69275f19edc144b3cd2c4a90292d3597fac772ffa97e35f599a36573a",
+      "selector": "spatial::incomplete_product_and_invalid_catalogs_fail_closed",
+      "stdout_sha256": "6b2c6438e1c8b82c4ca17441bec8d86c8c2d93d801cefe3565be6ad1d0a99233",
+      "uuid": "cfa00e43-b0ea-4298-b006-24485a715a79",
+      "workflow": "openmhd-m2c-ebranch-69e5e1d-9b06f571-ixd01-69e5e1d.1",
+      "workflow_status": "finished"
+    },
+    {
+      "native_returncode": 0,
+      "program": "m2c_coupled",
+      "result_sha256": "42516cfebb34cc2e350e39431d9f8e97e4f885ab7144e83cbd9a84ce4ed3e92b",
+      "selector": "spatial::large_product_retains_all_cells_faces_and_reciprocals",
+      "stdout_sha256": "25e9114e6ca7ae404e64a7af27db8bde402f3b66bac5e3f77156fd7836e5a598",
+      "uuid": "f09e1f78-b006-4581-a209-cbc26eaed237",
+      "workflow": "openmhd-m2c-ebranch-69e5e1d-8ec051fc-ixd02-69e5e1d.1",
+      "workflow_status": "finished"
+    },
+    {
+      "native_returncode": 0,
+      "program": "m2c_coupled",
+      "result_sha256": "38796555d60b264a5f8b448844fbe71f068e9c10e4897d769aec486563b1a6f7",
+      "selector": "spatial::product_above_32_cubed_obeys_the_selected_budget",
+      "stdout_sha256": "01e686ee356537d7778825683385be3c7df42c8b68b016b37faec2d0d62bcd7c",
+      "uuid": "403d120f-38db-4bd6-b389-8c29ebefb7c4",
+      "workflow": "openmhd-m2c-ebranch-69e5e1d-935321d4-ixd03-69e5e1d.1",
+      "workflow_status": "finished"
+    },
+    {
+      "native_returncode": 0,
+      "program": "m2c_coupled",
+      "result_sha256": "5e34d623e095d41702f6e0fd5032ba5cd3400f3c098effd2a0185024714dc7d9",
+      "selector": "spatial::product_and_all_pairs_enforce_their_own_generator_limits",
+      "stdout_sha256": "94dabdedbc47936e4b22b3ff62275799c676c1ab5d4161c8aabf266e3778df0f",
+      "uuid": "7299a172-193f-434d-8d37-616a2a358749",
+      "workflow": "openmhd-m2c-ebranch-69e5e1d-6f09faaf-ixd04-69e5e1d.1",
+      "workflow_status": "finished"
+    },
+    {
+      "native_returncode": 0,
+      "program": "m2c_coupled",
+      "result_sha256": "c093bf3a56707d3668b79881771d4152de75ff5af72f176f8c437ea10ab08b92",
+      "selector": "spatial::product_matches_all_pairs_oriented_support_and_motion_across_seams",
+      "stdout_sha256": "63896925e1823f93496487251a7a9612c27de3ce49ee825387e069065dbf4378",
+      "uuid": "c6f96ca7-1ac3-47ee-a3a1-989c2fddeef0",
+      "workflow": "openmhd-m2c-ebranch-69e5e1d-d77767f5-ixd05-69e5e1d.1",
+      "workflow_status": "finished"
+    },
+    {
+      "native_returncode": 0,
+      "program": "m2c_coupled",
+      "result_sha256": "6715d6037077a6305bda7f0b60dbcf6ec6939b05eba091f80e50978894594baa",
+      "selector": "spatial::product_matches_periodic_self_and_two_plane_images",
+      "stdout_sha256": "7fdbe79f44263fa6eb042327fafaf980989e0ec16722b8b4ba4e7b31f66ec589",
+      "uuid": "97563b37-f630-4bab-9e50-abc5b5804f4c",
+      "workflow": "openmhd-m2c-ebranch-69e5e1d-84e01737-ixd06-69e5e1d.1",
+      "workflow_status": "finished"
+    },
+    {
+      "native_returncode": 0,
+      "program": "m2c_coupled",
+      "result_sha256": "294bd8a03602c64a95d49c6546ea55564ff75d75c4a8d096ddd0202ca5f011fb",
+      "selector": "spatial::sparse_grounded_correction_closes_deforming_product_cells",
+      "stdout_sha256": "f2991e1634400cadbc45343a701ea36b91ec8fdc6facd97626c0a4ccf1ad11a5",
+      "uuid": "c439043c-dafc-49d6-995f-7dd358f90338",
+      "workflow": "openmhd-m2c-ebranch-69e5e1d-3e03c518-ixd07-69e5e1d.1",
+      "workflow_status": "finished"
+    },
+    {
+      "native_returncode": 0,
+      "program": "m2c_coupled",
+      "result_sha256": "aba7d525c66eaab594dec8636edd66d6dd50c9f30fc85845a81295ae681b73c9",
+      "selector": "irregular_spatial::empty_fine_bins_coarsen_for_a_clustered_mesh",
+      "stdout_sha256": "8e5fd5a6ade95f7424f93816a7bf87d05728b54631d5fe41408ff5a8c1a14822",
+      "uuid": "176d55cd-d3ba-49f3-b077-36e04d605a6e",
+      "workflow": "openmhd-m2c-ebranch-69e5e1d-60514dc5-ixd08-69e5e1d.1",
+      "workflow_status": "finished"
+    },
+    {
+      "native_returncode": 0,
+      "program": "m2c_coupled",
+      "result_sha256": "38bb655fc80c33aa6407dba157633ca81e615a9277b3c265b3f903bcfa521207",
+      "selector": "irregular_spatial::invalid_domain_and_coincident_generators_are_rejected",
+      "stdout_sha256": "80d91b9698c3c8edcd07311925a827453a3d3fc04b03a8897a48292347067d7a",
+      "uuid": "20e3351c-7c45-44d3-89eb-c5242846d0b3",
+      "workflow": "openmhd-m2c-ebranch-69e5e1d-e684feeb-ixd09-69e5e1d.1",
+      "workflow_status": "finished"
+    },
+    {
+      "native_returncode": 0,
+      "program": "m2c_coupled",
+      "result_sha256": "b9cbc751a8e2caf98db48750c9d6a253f74203e3ff7495143e3c87124821e6b9",
+      "selector": "irregular_spatial::irregular_solver_initialization_above_the_all_pairs_limit_obeys_the_profile",
+      "stdout_sha256": "3366e1119a5f7f677fbb59f850da72c550cbb3d5037f3fc55247a80d886e5ad4",
+      "uuid": "89018a57-9e2b-4b7b-aa65-92bbe0f9d69a",
+      "workflow": "openmhd-m2c-ebranch-69e5e1d-2c7dd7a0-ixd10-69e5e1d.1",
+      "workflow_status": "failed"
+    },
+    {
+      "native_returncode": 0,
+      "program": "m2c_coupled",
+      "result_sha256": "31e117585cb78fddfc3816ebf43c30be12fbc13975e6c661197de9c778aaff03",
+      "selector": "irregular_spatial::jittered_mesh_matches_all_pairs_polygons_supports_and_rates",
+      "stdout_sha256": "d63e525399be88c701fda7c99db65c150fb56579fb7dd58081f0050d9171114d",
+      "uuid": "5f3d4ac1-c9f1-4a1a-ae1e-f7cc718b53e4",
+      "workflow": "openmhd-m2c-ebranch-69e5e1d-8644d68b-ixd11-69e5e1d.1",
+      "workflow_status": "finished"
+    },
+    {
+      "native_returncode": 0,
+      "program": "m2c_coupled",
+      "result_sha256": "e767162bdcb0be10d210d5c1fb3bbd56afc7a54c9d643be30f13edb9b0334f32",
+      "selector": "irregular_spatial::one_and_two_threads_agree_after_input_reversal",
+      "stdout_sha256": "281ea213ff4dda3bd9adedf1a1103d3aabd9fbedd5f9b7960420c35cbcecf61f",
+      "uuid": "f6b24290-ddf5-4866-899f-dd83b287c542",
+      "workflow": "openmhd-m2c-ebranch-69e5e1d-9d70ec63-ixd12-69e5e1d.1",
+      "workflow_status": "finished"
+    },
+    {
+      "native_returncode": 0,
+      "program": "m2c_coupled",
+      "result_sha256": "fa23f5858150028d4721f59d2586fca8254ac8a81c8aa8ba64f742922f63d931",
+      "selector": "irregular_spatial::periodic_self_images_and_equidistant_diagonals_are_retained",
+      "stdout_sha256": "ccfeaa9b507a8447e8ae21515c5db7dd6ad9c22225ba3339474d7b1e262c223a",
+      "uuid": "23710aef-a7ce-4af0-af8b-aad41f971cb8",
+      "workflow": "openmhd-m2c-ebranch-69e5e1d-d75ff7cb-ixd13-69e5e1d.1",
+      "workflow_status": "finished"
+    },
+    {
+      "native_returncode": 0,
+      "program": "m2c_coupled",
+      "result_sha256": "6847f2a85c012568d5f6e757f24e550b499b2dbe81f8f2692e108bd2f14b1b20",
+      "selector": "irregular_spatial::rectangular_domain_crossings_and_input_order_preserve_oriented_faces",
+      "stdout_sha256": "fec935ef8ba7f78097c8b130f9b5a9d20654ca9d9dc5db6902ba27a79c048550",
+      "uuid": "7da74307-c8f9-4d09-afd7-a1c2beb1ff05",
+      "workflow": "openmhd-m2c-ebranch-69e5e1d-0b72b6ff-ixd14-69e5e1d.1",
+      "workflow_status": "finished"
+    }
+  ],
+  "failed_uuid": "89018a57-9e2b-4b7b-aa65-92bbe0f9d69a",
+  "native_passes": 15,
+  "profile": "default",
+  "source": "69e5e1d2ea25737a608fdffc64d7274bdcb5b6b1",
+  "workflow_failures": 1,
+  "workflow_passes": 14
+}

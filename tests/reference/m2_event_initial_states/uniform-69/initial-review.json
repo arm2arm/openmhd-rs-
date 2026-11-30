@@ -1,0 +1,85 @@
+{
+  "binary": "8e61b2ad34f02bae769d471c6a1321d5504fb912d95fc3a387c5121017380db0",
+  "branch": {
+    "analytic_continuous_magnetic_energy": 0.07,
+    "cells": 69,
+    "characteristic_speed": 1.8520259177452134,
+    "field_scale": 0.37416573867739417,
+    "initial_time": 0.0,
+    "macro_interval": 0.1,
+    "max_pressure_error": 2.220446049250313e-16,
+    "max_relative_thermal_error": 1.7916015633101324e-16,
+    "mean_field": [
+      0.2,
+      0.1,
+      -0.3
+    ],
+    "stored_magnetic_energy": 0.07,
+    "timestep_limit": 0.003182363993802407,
+    "total_conserved": [
+      1.0,
+      0.3,
+      -0.2,
+      0.4,
+      1.7149999999999999
+    ],
+    "volume": 1.0
+  },
+  "build": "240799a3-4030-4443-b32d-b34d74921c4c",
+  "initial_native": null,
+  "limit": 1e-10,
+  "mode": "initial",
+  "native": "1aaf8570-a3bc-4d0d-8cd7-20fbfd52884d",
+  "passed": true,
+  "raw": "3a20134ea449b10c06319d1e8d7905e56c37312a18de7d96b4d057cb8a41afd0",
+  "schema": "m2c-uniform-topology-output-v1",
+  "selection": "1d05fa222744d5ece6618a9b918def8b4e0b2e7a988afe6d857c0a23accba3c9",
+  "source": "60a562b249c36aee221d9912dbec9ebd8e832320",
+  "stages": {
+    "initial": {
+      "gas_budget": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maxima": {
+        "density": {
+          "owner": "00000000000000010000000000000005",
+          "scaled": 4.440892098500626e-16,
+          "tick": 0
+        },
+        "field": {
+          "owner": "00000000000000010000000000000001",
+          "scaled": 0.0,
+          "tick": 0
+        },
+        "phi": {
+          "owner": "00000000000000010000000000000001",
+          "scaled": 0.0,
+          "tick": 0
+        },
+        "potential": {
+          "owner": "00000000000000010000000000000001",
+          "scaled": 0.0,
+          "tick": 0
+        },
+        "pressure": {
+          "owner": "00000000000000010000000000000003",
+          "scaled": 2.220446049250313e-16,
+          "tick": 0
+        },
+        "velocity": {
+          "owner": "00000000000000010000000000000003",
+          "scaled": 2.9973204316082684e-17,
+          "tick": 0
+        }
+      },
+      "min_density": 0.9999999999999999,
+      "min_pressure": 0.9999999999999998,
+      "owners_checked": 69,
+      "visits": 1
+    }
+  }
+}

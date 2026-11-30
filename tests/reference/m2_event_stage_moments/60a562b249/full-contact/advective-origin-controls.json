@@ -1,0 +1,61 @@
+{
+  "archive": {
+    "bytes": 12396,
+    "members": 51,
+    "name": "advective-origin-controls.tar.gz",
+    "sha256": "3211b3031de14ac1e25f60711851eb58bcf0e3922694dd98f64cb7a68d9e6ce6"
+  },
+  "proof": {
+    "methods": {
+      "test_heun_origin_accumulates_the_previous_accepted_displacement": {
+        "log": "a91c59d11ecdc52b7b8aa3af05fa21bf451125e90937a3e64020d51b607d6395",
+        "passed": true,
+        "result": "48369cd05448d82d2ce084f899e2fa912daadcd34d680a2cd90a21de44a8fdae",
+        "uuid": "2deda35e-6035-4484-8d64-743d194375ce"
+      },
+      "test_mean_drift_and_an_inaccurate_report_are_measured_separately": {
+        "log": "f20d42eb82885375f49548116d0295507898391f98425d7f2b464cfeb4e1368c",
+        "passed": true,
+        "result": "ddb73d89f510914ec5aca4ddf0d2bead47eed9a7b1655e87fc5af0ac93f56098",
+        "uuid": "25a795aa-5699-40da-a867-ffeaa5403f85"
+      },
+      "test_nonparallel_frame_and_field_fix_the_sign_and_scale_of_the_gauge": {
+        "log": "66ba3386e1dd50c6e732843a8f7d0991394348805f001e370b2dafa209932d5f",
+        "passed": true,
+        "result": "0926a412603ca32ee7e36c99286a02d39dfc02284d79b8788a78bd8a158ba078",
+        "uuid": "60e93527-0390-4a7c-a490-b04646147ea5"
+      },
+      "test_signed_periodic_winding_is_required_for_lifted_origin": {
+        "log": "31ddbcb6107e8993acafd05c750e55ba66c77d046afb746a45a40611e6fdbcf2",
+        "passed": true,
+        "result": "d579ec4f9a048d824db584074eb96fe0f0b140f77cfc819227c9e74002705d34",
+        "uuid": "6bba6769-4127-44bb-925d-e3bacbbf8113"
+      },
+      "test_volume_mean_uses_integrated_momentum_divided_by_mass": {
+        "binding_sha256": "3ce7c2e86791ea8d4cd30b571b5d6bbb5e4e4730b63ae632978f25511923cce7",
+        "log": "1a3c689470b57463b30ee9b1864deed91b09fb82f500736e125ddb4d8cd855ed",
+        "original_uuid": "545a0019-3718-4125-8c05-715cb0be4e77",
+        "original_workflow": "openmhd-advective-origin-fec2e21e5-t04.1",
+        "passed": true,
+        "replacement_uuid": "15636057-c360-446c-80a7-89d5a83489cc",
+        "replacement_workflow": "openmhd-advective-origin-fec2e21e5-t04-r1.1",
+        "result": "95701ec7bf8740b2e24bbcf02db9ef6214ff1e3567a2f8cc3db09b73b7e6cc46",
+        "uuid": "15636057-c360-446c-80a7-89d5a83489cc"
+      }
+    },
+    "parent": {
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": true,
+      "result": "09bd8088c1b2a6e1863015d4ef52b48b2d016af16d196bb3f2d2bb2218805453",
+      "uuid": "58efc224-0a02-4cad-9a3c-d3defd40c335"
+    },
+    "passed": true,
+    "source": "fec2e21e5ef64f849e0de4df8096773fd87de3d4",
+    "sources": {
+      "review_advective_origin.py": "f262983113c469bd0d174b95b7d0a2eb6d6a8b36f9dec656e8434208df55d1b1",
+      "review_event_initial.py": "c60bb013c88ee41149e9da0f9b0bd8013ac9766b68c428c6994be4b249e10537",
+      "test_advective_origin.py": "3202775828572d263bbc10d0a48d16759f9fbab59a57d4a0bde4bad37d0648b6"
+    }
+  },
+  "source": "fec2e21e5ef64f849e0de4df8096773fd87de3d4"
+}

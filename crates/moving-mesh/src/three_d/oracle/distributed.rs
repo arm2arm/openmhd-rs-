@@ -140,7 +140,7 @@ impl HalfSpaceOracle3 {
         partition: &Partition,
         layout: &L,
         motion_bounds: bool,
-        catalog: Option<&mut Vec<FaceVertexSupports3>>,
+        catalog: Option<&mut Vec<FaceSupport3>>,
     ) -> std::result::Result<(ValidatedGeometry3, Vec<u64>), String> {
         if layout.ranks() != partition.ranks() {
             return Err("different layout and partition rank counts".into());
@@ -154,6 +154,7 @@ impl HalfSpaceOracle3 {
             width: &width,
             length,
             motion_bounds,
+            bins: None,
             supported: catalog.is_some(),
         };
         let mut id = Encoder::new();

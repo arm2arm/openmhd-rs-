@@ -209,7 +209,12 @@ impl Product {
 }
 
 impl HalfSpaceOracle3 {
-    pub const MAX_PRODUCT_GENERATORS: usize = 32 * 32 * 32;
+    /// Capacity for a complete periodic product, also used when restoring a mesh.
+    pub const MAX_PRODUCT_GENERATORS: usize = if cfg!(feature = "large-geometry-budget") {
+        64 * 64 * 64
+    } else {
+        32 * 32 * 32
+    };
 
     /// Return supported periodic geometry when the sites fill a Cartesian product.
     /// For other clouds the caller can use the independent all-pairs oracle.
@@ -261,7 +266,10 @@ impl HalfSpaceOracle3 {
                     chart_translation: f.normal.map(|n| -n * (2. * f.plane_distance)),
                 });
             faces.push(f);
-            support.push(active);
+            support.push(FaceSupport3 {
+                planes: active,
+                centered_vertices: None,
+            });
         }
         let length = domain.width.into_iter().fold(0.0, f64::max);
         let geometry = publish_geometry(domain, cells, faces, length, GeometryQuality3::default())?;

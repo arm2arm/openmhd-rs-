@@ -1,0 +1,195 @@
+{
+  "additional_positive_samples": [
+    true,
+    true
+  ],
+  "archive": "macro-refinement.tar.gz",
+  "build_logs_with_worker_paths_retained_by_hash": {
+    "outputs/kinetic/build-1.log": {
+      "bytes": 3538,
+      "sha256": "293a7611d8203cd97638886e91852e3b7294f87675d4f7ecf7ed84795681810b"
+    },
+    "outputs/kinetic/build-2.log": {
+      "bytes": 29344,
+      "sha256": "e74e8d9feea7585f58ed2894de12ee9bb7bbd90e0d9573e93af9aee3d063a75f"
+    },
+    "outputs/kinetic/build-3.log": {
+      "bytes": 29482,
+      "sha256": "fc5f507e50d3e5246d8c50bbc1bedbb1cd60a03e54934052281d2424b78bbe0f"
+    }
+  },
+  "bytes": 8810260,
+  "comparison_tests": 23,
+  "independent_spacetime_workflow": "107c4775-1cd0-4048-9499-b146469a9ad0",
+  "initial_workflow": "becb5911-31e1-4079-a138-12d5770dd465",
+  "measurements": {
+    "1": {
+      "accepted_intervals": 1147,
+      "largest_scaled_physical_surface_error": [
+        "39395305650904735184677578333437026796419331723803364272765146764011/1908247014989526814014885791237131971372714457530946306888769470760191014187680900097566887116800",
+        "19721338927016972275959016873955356468922376662402660685158893660189/954123507494763407007442895618565985686357228765473153444384735380095507093840450048783443558400"
+      ],
+      "positive_stages": 121,
+      "whole_area_relative_error_upper": "119743622946362855914473905818886322692567339133011829881021948096/606499635553274585525976167034221557805621633488373925343292360214159293",
+      "whole_centroid_mass_relative_error_upper": "1063344545199979298783436746713982965492586333309629362700015169/1574399978182957239253562541305982879574006626709594158789732285586317"
+    },
+    "2": {
+      "accepted_intervals": 2292,
+      "largest_scaled_physical_surface_error": [
+        "3923467490929093844109834585250717909612492876839654678214311096709/763298805995810725605954316494852788549085783012378522755507788304076405675072360039026754846720",
+        "9856040930451943977515041877600480915456653793101093793088418298143/1908247014989526814014885791237131971372714457530946306888769470760191014187680900097566887116800"
+      ],
+      "positive_stages": 242,
+      "whole_area_relative_error_upper": "17733154132883842849938540702915073873545088491079662587507942316/606499635553274585525976167034221557805621633488373925343292360214159293",
+      "whole_centroid_mass_relative_error_upper": "14376642152637959324620687840996055478500888256170563087541105813/28339199607293230306564125743507691832332119280772694858215181140553706"
+    },
+    "4": {
+      "accepted_intervals": 4581,
+      "largest_scaled_physical_surface_error": [
+        "4874778347781723022749347340598207258851059527793243474474617824049/3816494029979053628029771582474263942745428915061892613777538941520382028375361800195133774233600",
+        "496952275404014175723025816954557954170190272979715766957989893679/381649402997905362802977158247426394274542891506189261377753894152038202837536180019513377423360"
+      ],
+      "positive_stages": 483,
+      "whole_area_relative_error_upper": "1564286203590508734907369876874975222933076368665893913019572420/606499635553274585525976167034221557805621633488373925343292360214159293",
+      "whole_centroid_mass_relative_error_upper": "504494527432951120729113560107836891563035272459111602597515573/1049599985455304826169041694203988586382671084473062772526488190390878"
+    }
+  },
+  "members": 520,
+  "native_build_workflow": "60462c00-595f-4549-b491-4621c70b6b97",
+  "native_source": "1eac0be256051e3ee24d34a32f1ba683fad27854",
+  "native_tests": 28,
+  "original_finest_workflow": "6013fd1e-3e75-49cc-aa76-716aefd31e62",
+  "original_test_engine_failure": {
+    "method_output": "87003053c2a30fb97c09c7fc4357c534267dc60f017bf6d14c92a76cca2b139c",
+    "original": {
+      "id": "2971898d-d0ac-41c4-bf7b-4a7aee0d188a",
+      "name": "openmhd-event-bins-d55c15ed7-t20",
+      "status": "failed",
+      "version": 1,
+      "workflow": "openmhd-event-bins-d55c15ed7-t20.1"
+    },
+    "replacement": "3f6e8222-e900-44de-9744-3d760f6dc663",
+    "selector": "test_shared_strips_enclose_a_transfer_on_either_side",
+    "service_logs": "0bf32b741cd545b88e1b1f5149149991883eb04c77d03582a26e6c1f0521d0be"
+  },
+  "sha256": "a7c32861a95e4670fa068f227045e3806622d6883b55a49cf934f4b7a1900843",
+  "source": "d55c15ed7211e41ef58426820e8552026928195d",
+  "source_and_vendor_build_inputs_retained_by_hash": {
+    "source.bundle.part000": {
+      "bytes": 605504,
+      "sha256": "b026cd7100f6b5e8570b55a4f02286f243c5ec58a3e9ea9a2379e78b47dca587"
+    },
+    "source.tar.gz.part000": {
+      "bytes": 513144,
+      "sha256": "9783817c53b2fecb93dba135c42e81cf3eab2fb9b4b8dfa037bc9b40f67fd861"
+    },
+    "vendor.tar.gz.part000": {
+      "bytes": 650000,
+      "sha256": "636684c281e309a02094bd5e5630ddbd219ca014faae206f897279e4b9de38e5"
+    },
+    "vendor.tar.gz.part001": {
+      "bytes": 650000,
+      "sha256": "95d9cfc891d8c9be1bcbe689e574426318a77c164fa2b293d3dc400dbfc46f89"
+    },
+    "vendor.tar.gz.part002": {
+      "bytes": 650000,
+      "sha256": "c20d6c26001222f1832d929e416bf46d7030c2ccc61ce1778be516cea60ea95f"
+    },
+    "vendor.tar.gz.part003": {
+      "bytes": 650000,
+      "sha256": "ac75c3c9db8c8fd9518a5fd2970b2666215d0ad6584cc3c8a22151eb27971991"
+    },
+    "vendor.tar.gz.part004": {
+      "bytes": 650000,
+      "sha256": "efec33d309e0a1401a62c6281a5cc31d10fc641c3e0cad12922caffb1376ee51"
+    },
+    "vendor.tar.gz.part005": {
+      "bytes": 650000,
+      "sha256": "bb1e6db774343d9550028e579ed9c6324775facb73d1e43338f7562f68daa0af"
+    },
+    "vendor.tar.gz.part006": {
+      "bytes": 650000,
+      "sha256": "70557761715f95aa58a1617981514022d6aa2f33371bf4a8d92675080a74dbcc"
+    },
+    "vendor.tar.gz.part007": {
+      "bytes": 650000,
+      "sha256": "8866227fc6f07f976110da394e3566d3256fe07e40af70bcace2968687e4db21"
+    },
+    "vendor.tar.gz.part008": {
+      "bytes": 650000,
+      "sha256": "e6752d19e42f25f8484ca84b37a9913248d8eb78306de7909062eb0aabdd1bde"
+    },
+    "vendor.tar.gz.part009": {
+      "bytes": 650000,
+      "sha256": "3748e8d81997fcc2c90885f5696644920d08ddd0c86eedd12313d46c87b93a6f"
+    },
+    "vendor.tar.gz.part010": {
+      "bytes": 650000,
+      "sha256": "b34ab6bf82ec353236ef861169882da36240cf8b822b0093d65598370ba5b648"
+    },
+    "vendor.tar.gz.part011": {
+      "bytes": 650000,
+      "sha256": "7634a8aef0f37e4cfbf58fd8b0484050ec7611df6291b6fee6d412cc736d1368"
+    },
+    "vendor.tar.gz.part012": {
+      "bytes": 650000,
+      "sha256": "a3a594bc2d19ecc1756215d7d46ae1573a84182bd4d7c11df4ff790376b114b4"
+    },
+    "vendor.tar.gz.part013": {
+      "bytes": 650000,
+      "sha256": "87bbe92f0a73ad1d08e951027a843a4ff4c3b209d36771a0c2061b2b88699fc2"
+    },
+    "vendor.tar.gz.part014": {
+      "bytes": 650000,
+      "sha256": "53459c9e5ac0700ea67a57a5574dcfc9eaf1b9f93cbe061036cf50d63be257ee"
+    },
+    "vendor.tar.gz.part015": {
+      "bytes": 650000,
+      "sha256": "3677e8b1bffd5e81f51a367f1a447b6a77ba9e835fc0fd03893f565abe1dc7fa"
+    },
+    "vendor.tar.gz.part016": {
+      "bytes": 190732,
+      "sha256": "ee3889fb6c58e390f8c703df9a4d0bce17457bae8795f7c11870c27416bdfa2f"
+    }
+  },
+  "summary": {
+    "counts": {
+      "1": {
+        "native": "5a631fa5-a2b4-4367-aabc-b971809b702e",
+        "native_review": "a622de84-877d-4a07-ab8c-2d43e104074a",
+        "oracle_review": "2b5c27152bf6cd19da0af76213be5dade423bca40517e48776f7e8434f6be6c2",
+        "passed": true,
+        "positive_stages": 121,
+        "sha256": "67537eb2f812af32edffcb3cfc5012b6b647af69d8f5252e13028243afadf663",
+        "uuid": "14eb04c6-389a-4cff-969d-c632c159ded7"
+      },
+      "2": {
+        "native": "bd420918-c03a-452b-a047-7982c5d4d190",
+        "native_review": "c5f9cec9-01a0-4cad-95c3-542f2569dc4c",
+        "oracle_review": "2b5c27152bf6cd19da0af76213be5dade423bca40517e48776f7e8434f6be6c2",
+        "passed": true,
+        "positive_stages": 242,
+        "sha256": "86c06b1da61363a18964e99be58c4ba73028debabe3d8a6cf9d297b7aa7f8c26",
+        "uuid": "1658c5d1-a423-4800-8564-48963f9ee298"
+      },
+      "4": {
+        "native": "cc362235-f441-420a-8a59-458c7fdfbbcb",
+        "native_review": "d53e670c-0b00-43b6-8e2a-bf07146a898a",
+        "oracle_review": "2b5c27152bf6cd19da0af76213be5dade423bca40517e48776f7e8434f6be6c2",
+        "passed": true,
+        "positive_stages": 483,
+        "sha256": "dcd461f6ff68b4a66b80a8c68b2888ffbc5191b6e217fa5f8b28ac53bc448ecd",
+        "uuid": "cf326768-e936-44ed-b329-8fb5a6b8a444"
+      }
+    },
+    "native": "1eac0be256051e3ee24d34a32f1ba683fad27854",
+    "passed": true,
+    "result": "26656a684ea6419f35103bb3b4a21d7464f05aa07af75435f9ae6b5b3c332d5e",
+    "source": "d55c15ed7211e41ef58426820e8552026928195d",
+    "trend": [
+      "decreased",
+      "decreased"
+    ],
+    "workflow": "486c8904-e87d-4bd7-a6b0-f6e898aeebeb"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "archive": {
+    "bytes": 17296134,
+    "members": 65,
+    "name": "initial-n16-jitter.tar.gz",
+    "sha256": "ae9f8caa9c489d8ee884724946d0d5584664ad023391a60c13a0cb0737ba18b4"
+  },
+  "independent_geometry": {
+    "index": "../9ed3b34e69/jitter-n16.json",
+    "sha256": "b370a003e016718f951eb46e1e3cf802fd245164af19ee8627b1648dceb3117c"
+  },
+  "mesh": "jitter",
+  "n": 16,
+  "origins": {
+    "build": "0c814a9e-9626-471b-a9c6-c544f0d53d08",
+    "catalog": "e80cc7ea-60ae-4d66-87dc-56e69fab66ae",
+    "catalog_sha256": "dde5d9c5bb4bebb967e1b34d436a5457bd952a2a5bf86b5e9345d1c01f609313",
+    "comparator": "53556f97e76a01f87a04eef8d79e1960d54a31b2",
+    "comparison_controls": "25f8e3bd91ec622e06edd9ef6c6c504566bed8e959eaa356489374da1ac50118",
+    "controls": "fc4c1bff9e0987d37eb3ee05569cb1a430632701719a745750c3fb2941c14bb1",
+    "geometry": "fa68e04e-5af7-4c6a-8bea-eedd82a6fee4",
+    "geometry_result": "dabf928f3980e87c3ae4e1ec63a2ac301bde81fa8393fb6498790a5c08b393c8",
+    "memory_gib": 16,
+    "n": 16,
+    "prior_mesh": null,
+    "reference_controls": "95d617873c10d5b5dffd791a5cc598327e8476b7a440689398d432e5ab912385",
+    "reference_source": "9ed3b34e69494eb8d7e1787defe2b5fc5cc41e48",
+    "seconds": 14400,
+    "source": "69e5e1d2ea25737a608fdffc64d7274bdcb5b6b1",
+    "threads": 4
+  },
+  "results": [
+    {
+      "comparison": {
+        "catalog_sha256": "dde5d9c5bb4bebb967e1b34d436a5457bd952a2a5bf86b5e9345d1c01f609313",
+        "cells": 4096,
+        "divergence_rms": {
+          "cell_ls": 0.06192213255574375,
+          "face_limited": 0.12211256326780862,
+          "face_mean": 0.08300087991535794
+        },
+        "faces": 32404,
+        "gas_totals": [
+          1.0,
+          -1.6913122102494116e-18,
+          -2.220582898010854e-18,
+          2.2101033468304195e-18,
+          0.66
+        ],
+        "maximum": {
+          "centroid_offset": 5.421010862427522e-18,
+          "centroid_potential": 4.933119884809045e-17,
+          "conserved_per_volume": 4.547367245033453e-16,
+          "density": 0.0,
+          "oriented_polygon_position": 2.0816681711721685e-17,
+          "phi": 0.0,
+          "pressure_from_stored_state": 8.326672684688674e-17,
+          "reported_analytic_conserved_per_volume": 4.547367245033453e-16,
+          "reported_analytic_mean_B": 4.440892098500626e-16,
+          "reported_analytic_potential": 4.933119884809045e-17,
+          "volume_relative": 2.694316478826043e-16
+        },
+        "mesh": "jitter",
+        "minimum_density": 1.0,
+        "minimum_pressure": 0.09266474691958057,
+        "n": 16,
+        "passed": true,
+        "scaled_gas_budget_error": 1.9327693287051978e-18,
+        "scaled_mean_field_error": 0.0,
+        "schema": "m2c-initial-wave-review-v1",
+        "volume_weighted_B_L1_over_amplitude": 0.345536857714631,
+        "volume_weighted_field": [
+          0.2672612419124244,
+          0.5345224838248488,
+          0.8017837257372732
+        ],
+        "wave": "travelling"
+      },
+      "native": "6bb3a8f1-f683-4800-9d48-554b623c06aa",
+      "native_binary": "972b751f82a1763290b1efbb6d46bf37c0e922483f0ae260fdae66ffc34f8488",
+      "native_peak_rss_kib": 276944,
+      "native_result": "c651a1c4b5278eccbce055061d72448ba8f477809eb275768dca525761bdc8fa",
+      "native_seconds": 43.630570985842496,
+      "raw_sha256": "1890e29a41f4817db92ca39a99382371181b1ab6a33f39461de6e46948ee82f3",
+      "review": "eb86c9ed-0455-4018-b9be-1c50f6e038f5",
+      "review_result": "32b57782780b0d5d22e343e6f2874f62c2dca7b28c775d6742111616352d10b9"
+    },
+    {
+      "comparison": {
+        "catalog_sha256": "dde5d9c5bb4bebb967e1b34d436a5457bd952a2a5bf86b5e9345d1c01f609313",
+        "cells": 4096,
+        "divergence_rms": {
+          "cell_ls": 0.06192213255574375,
+          "face_limited": 0.12211256326780862,
+          "face_mean": 0.08300087991535794
+        },
+        "faces": 32404,
+        "gas_totals": [
+          1.0,
+          0.2672612419124244,
+          0.5345224838248488,
+          0.8017837257372732,
+          1.16
+        ],
+        "maximum": {
+          "centroid_offset": 5.421010862427522e-18,
+          "centroid_potential": 4.933119884809045e-17,
+          "conserved_per_volume": 5.759857875159401e-16,
+          "density": 0.0,
+          "oriented_polygon_position": 2.0816681711721685e-17,
+          "phi": 0.0,
+          "pressure_from_stored_state": 3.0531133177191805e-16,
+          "reported_analytic_conserved_per_volume": 5.759857875159401e-16,
+          "reported_analytic_mean_B": 4.440892098500626e-16,
+          "reported_analytic_potential": 4.933119884809045e-17,
+          "volume_relative": 2.694316478826043e-16
+        },
+        "mesh": "jitter",
+        "minimum_density": 1.0,
+        "minimum_pressure": 0.0926647469195805,
+        "n": 16,
+        "passed": true,
+        "scaled_gas_budget_error": 0.0,
+        "scaled_mean_field_error": 0.0,
+        "schema": "m2c-initial-wave-review-v1",
+        "volume_weighted_B_L1_over_amplitude": 0.345536857714631,
+        "volume_weighted_field": [
+          0.2672612419124244,
+          0.5345224838248488,
+          0.8017837257372732
+        ],
+        "wave": "standing"
+      },
+      "native": "048d1339-b710-4d43-97ac-68931fcb25ff",
+      "native_binary": "972b751f82a1763290b1efbb6d46bf37c0e922483f0ae260fdae66ffc34f8488",
+      "native_peak_rss_kib": 276524,
+      "native_result": "23128372d3a224b924551071f65257fea394b2a9d5ee266cba502a91fe2cecb9",
+      "native_seconds": 44.156653135083616,
+      "raw_sha256": "dc28ff505ce5c5ff0a35f625a315b4433ece19813e3cc52f8cd3708e8070a9e8",
+      "review": "a98f70b0-7af5-48cc-bfde-c85f47b0da1b",
+      "review_result": "713a57902dd59200f49e9db0dc9ef5cd2e00e3d762f6cb11177482b0f1888486"
+    }
+  ],
+  "scope": "fixed mesh, initial state",
+  "source": "69e5e1d2ea25737a608fdffc64d7274bdcb5b6b1"
+}

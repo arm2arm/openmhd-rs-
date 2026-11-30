@@ -1,0 +1,41 @@
+{
+  "archive": {
+    "bytes": 1415552,
+    "members": 24,
+    "name": "20261129-eight-width16-reviews.tar.gz",
+    "sha256": "3ec6bde3f4af00f079bff9374f3737b899aeb62001343107c82a2d032edbaf8a"
+  },
+  "cases": {
+    "wide16-021": {
+      "bin_comparison": "f7ed6153-fa73-4ec1-8b3e-1404f290b142",
+      "bin_comparison_passed": true,
+      "bins": 130,
+      "path": "p-16-1-021",
+      "positive_stages": 243,
+      "raw_sha256": "5ccea98d0f4c183e154f9cc1f2882c526f3e29d065f084430e3ace91bbe71112",
+      "report_sha256": "c63415439093ff6fb45ce1a53346e8c771af4863debeab6a33087997734a2cf1",
+      "stage_replay": "966ab30e-be86-4ea3-8207-37f3c62356ec",
+      "stage_replay_passed": true,
+      "steps": 1261,
+      "trajectory": "30c427d2-3dea-4189-b146-36a2167c39bc"
+    },
+    "wide16-201": {
+      "bin_comparison": "2924a097-cb9a-490b-8dd5-541ea4f9562d",
+      "bin_comparison_passed": true,
+      "bins": 130,
+      "path": "p-16-1-201",
+      "positive_stages": 243,
+      "raw_sha256": "ec36fc603d8bb339a2707c9ff063c2ca439df04e7a041b7f111285a94bd316df",
+      "report_sha256": "976a0171e6e53dedafa47d58eed1ca2af5cb8e8a8a226f4a28f000c59085f94f",
+      "stage_replay": "1ae63985-bbc9-480f-9aeb-82979e29e151",
+      "stage_replay_passed": true,
+      "steps": 1261,
+      "trajectory": "3789486b-c371-49ee-976a-98e3475cc332"
+    }
+  },
+  "original_replacement_record": {
+    "file": "20261129-eight.json",
+    "sha256": "498ccd238b0a2cfddfe0378b3dc8bf78486b090d24195a335a15f7b73dd88c0b"
+  },
+  "schema": "openmhd-m2c-replacement-width16-reviews-v1"
+}

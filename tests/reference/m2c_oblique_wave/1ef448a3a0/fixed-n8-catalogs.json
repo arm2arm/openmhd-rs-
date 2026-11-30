@@ -1,0 +1,41 @@
+{
+  "archive": {
+    "bytes": 58162,
+    "members": 24,
+    "name": "fixed-n8-catalogs.tar.gz",
+    "sha256": "f97463885a123b071b872b3611d57c640cc8bee9f393c974a656b5c904498fc5"
+  },
+  "g02": {
+    "archive": {
+      "body_files": 408,
+      "bytes": 32514350,
+      "path": "docs/galaxy/results/m2a_general_20261125/repaired-general-jitter8.tar.gz",
+      "sha256": "a041f4e557df4031e3f4cf0fbe844e3af8bcdf63f43c73f558d60bc60f9d763d"
+    },
+    "input": "c59a4f6e83f7ab481f8899f66bb44ccbe4501c695d92281333bf966cb83524f7",
+    "reference": "ec5ea7a72fcfc0f113a08723bcef22960d99ba9b7e1279df8420081ba6cec251",
+    "workflow": "072aba6e-19b9-4960-bc34-833657bdefd8"
+  },
+  "meshes": {
+    "jitter": {
+      "catalog": "77290e26248cafbef2f0a670401f44debf5dd32b422b22ca64bb778b272de274",
+      "mesh": "jitter",
+      "receipt": "2f7ff8d79c1a139cd55c1dd80b8ad650077d8056bde3b76a8f000b6c6d462dbc",
+      "source": "1ef448a3a019f94a682e60c808eaecf8ae56b343",
+      "workflow": "e114887f-524c-48ff-a788-b05fbac9bd2a"
+    },
+    "regular": {
+      "catalog": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5",
+      "mesh": "regular",
+      "receipt": "1cce18614f8d53f07a9696220dde834cc9a7b13958a43e7154df363338b03782",
+      "source": "1ef448a3a019f94a682e60c808eaecf8ae56b343",
+      "workflow": "84f698af-46ea-4545-a0ba-e6e728cccc28"
+    }
+  },
+  "resources": {
+    "cpu": 1,
+    "memory": "2Gi",
+    "seconds": 240
+  },
+  "source": "1ef448a3a019f94a682e60c808eaecf8ae56b343"
+}

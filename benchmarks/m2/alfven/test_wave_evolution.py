@@ -1,0 +1,241 @@
+"""Independent literal, replay and rejection controls for the C02 full-period measurements."""
+from collections import Counter
+from fractions import Fraction as F
+import copy
+import gzip
+import hashlib
+import io
+from itertools import product
+import json
+import math
+from pathlib import Path
+import tempfile
+import struct
+import unittest
+from uuid import UUID
+
+import galaxy_geometry3_general_reference as exact
+from jitter_geometry import PeriodicCover, cycle
+from oblique_wave import AMPLITUDE, END, E1, E2, GAMMA, GUIDE, point
+from review_evolution import check_motion, initial_scales, ladder, measure, phase_rotation, rotated_mean, verify_uploads
+
+
+OWNER = f"{73:016x}{0:016x}"
+
+
+def words(values):
+    return " ".join(struct.pack(">d",float(x)).hex() for x in values)
+
+
+def cube_stream(motion="rigid"):
+    """One whole-box cell has exactly zero volume-mean transverse Fourier field."""
+    v = (2.,-1.,.5) if motion=="rigid" else (0.,0.,0.)
+    start = (.5,.5,.5)
+    energy = .1/(GAMMA-1)+.5+AMPLITUDE**2
+    conserved = [1.,0.,0.,0.,energy]
+    scales = initial_scales(conserved)
+    pressure = (GAMMA-1)*(energy-.5)
+    field_scale = math.sqrt(1+AMPLITUDE**2)
+    rows = ["m2c-oblique-alfven-v1 Travelling 1 1 "+words([END,GAMMA,field_scale,*GUIDE,0,0,0,*scales])]
+    for step,time in enumerate((0.,END)):
+        times = [0.,time,time,1.]
+        if step:
+            state = [*times,0.,0.,0.,1.,pressure,*conserved,*GUIDE,0.,0.,0.,0.,0.,0.,*([0.]*6)]
+            for label in ("predictor","corrector"):
+                rows.append(f"STAGE 1 {label} 0 1 3 0 0 0 "+words(state))
+        pos=[x+u*time for x,u in zip(start,v)]
+        winding=[math.floor(x) for x in pos]
+        pos=[x-w for x,w in zip(pos,winding)]
+        a=list(point(pos,time,0)["potential"])
+        fields=[*pos,0.,0.,0.,1.,*conserved,*a,0.,*GUIDE,1.,pressure,*conserved,*GUIDE,*a,0.,0.,0.]
+        rows.append(f"SNAPSHOT {step} 1 3 "+words([time]))
+        rows.append(f"CELL {OWNER} "+" ".join(map(str,winding))+" "+words(fields))
+        for axis in range(3):
+            for sign in (-1,1):
+                image=[sign if k==axis else 0 for k in range(3)]
+                corners=[]
+                for u,vv in ((-1,-1),(1,-1),(1,1),(-1,1)):
+                    corner=[0.,0.,0.]
+                    corner[axis]=sign/2
+                    corner[(axis+1)%3]=u/2
+                    corner[(axis+2)%3]=vv/2
+                    corners.append(corner)
+                if sign<0:
+                    corners.reverse()
+                rows.append(f"POLYGON {OWNER} {axis} {sign} {OWNER} "+" ".join(map(str,image))+
+                            " 4 "+words(x for c in corners for x in c))
+        rows.append(f"END_SNAPSHOT {step}")
+    return rows
+
+
+def review_cube(rows, motion="rigid"):
+    raw=("\n".join(rows)+"\n").encode("ascii")
+    report=dict(counts=dict(Counter(s.split()[0] for s in rows)),stdout_sha256=hashlib.sha256(raw).hexdigest(),
+                native_stdout_bytes=len(raw))
+    case=dict(n=1,threads=1,wave="travelling",cap_count=1,motion=motion)
+    velocity=(2,-1,F(1,2)) if motion=="rigid" else (0,0,0)
+    return measure(io.BytesIO(gzip.compress(raw)),case,report,{OWNER:(F(1,2),)*3},{OWNER:velocity},1)
+
+
+def reports():
+    out=[]
+    for n in (8,16,32,64):
+        c=dict(n=n,wave="travelling",mesh="jitter",motion="deforming",cap_count=16*n,source="c"*40,
+               build=str(UUID(int=1)),binary="a"*64)
+        state=dict(cells=n**3,gas_budget=0.,scaled_mean_drift=0.,minimum_density=1.,minimum_pressure=.1)
+        stages=dict(gas_budget=0.,mean_field=0.,minimum_density=1.,minimum_pressure=.1,gcl=0.,solve_residual=0.)
+        out.append(dict(schema="m2c-full-period-wave-v1",workflow=str(UUID(int=n)),case=c,passed=True,
+                        heun_stages=2*c["cap_count"],initial=dict(state,step=0,time=0.),extrema=stages,
+                        checks=dict.fromkeys(("gas_budgets","mean_field","positive_stages","gcl","projection"),True),
+                        final=dict(state,step=c["cap_count"],time=END,B_L1_over_amplitude=32./n**2)))
+    return out
+
+
+class WaveEvolutionTests(unittest.TestCase):
+    def test_occupied_and_empty_endpoint_bins_match_exhaustive_periodic_polygons(self):
+        original={str(i):tuple(F(2*k+1,4) for k in xyz) for i,xyz in enumerate(product(range(2),repeat=3))}
+        final=dict(original)
+        final["0"]=(F(7,8),F(1,4),F(1,4))
+        winding=dict.fromkeys(original,(0,0,0))
+        winding["0"]=(-1,0,0)
+        cover=PeriodicCover(2,final,original=original,winding=winding)
+        self.assertEqual(len(cover.bins),7)
+        self.assertEqual(len(cover.bins[1,0,0]),2)
+        self.assertEqual(cover.radius_squared,F(33,64))
+        for owner in final:
+            planes=exact.constraints(owner,cover.sites,(cover.width,)*3,winding)
+            vertices, faces, _=exact.certified_surface(planes,cover.width,exact.exact_vertices(planes))
+            expected={(p["other"],p["image"]):cycle([vertices[i] for i in ids]) for p,ids in faces}
+            observed,_=cover.polygons(owner)
+            self.assertEqual({k:cycle(v) for k,v in observed.items()},expected)
+
+    def test_translated_original_partition_retains_the_rigid_cover_across_seams(self):
+        initial={str(i):tuple(F(2*k+1,8) for k in xyz) for i,xyz in enumerate(product(range(4),repeat=3))}
+        shift=(F(11,16),-F(5,16),F(3,16))
+        lifted={i:tuple(v+s for v,s in zip(p,shift)) for i,p in initial.items()}
+        ends={i:tuple(x%1 for x in p) for i,p in lifted.items()}
+        w={i:tuple(math.floor(x) for x in p) for i,p in lifted.items()}
+        fixed=PeriodicCover(4,initial)
+        moving=PeriodicCover(4,ends,original=initial,winding=w,translation=shift)
+        self.assertEqual(fixed.radius_squared,moving.radius_squared)
+        f0=fixed.cell("0")[2]
+        f1=moving.cell("0")[2]
+        self.assertEqual(sorted(f0),sorted(f1))
+        self.assertTrue(any(any(t) for t in w.values()))
+
+    def test_time_phase_changes_travelling_field_and_preserves_standing_field(self):
+        for parallel,basis in ((0,E1),(1,E2)):
+            field=rotated_mean((1,1,0,0),phase_rotation(END/4,parallel),parallel)["magnetic"]
+            for b,n,e in zip(field,GUIDE,basis):
+                self.assertAlmostEqual(b,n+AMPLITUDE*e,places=14)
+
+    def test_complete_rigid_crossing_and_stationary_endpoint_close_all_budgets(self):
+        for motion in ("rigid","fixed"):
+            result=review_cube(cube_stream(motion),motion)
+            self.assertTrue(result["passed"],result["checks"])
+            self.assertEqual(result["heun_stages"],2)
+            self.assertEqual(result["final"]["faces"],3)
+            self.assertLess(result["final"]["B_L1_over_amplitude"],1e-14)
+            self.assertEqual(result["final"]["time"],END)
+
+    def test_missing_predictor_and_different_corrector_cap_are_rejected(self):
+        rows=cube_stream()
+        index=next(i for i,s in enumerate(rows) if s.startswith("STAGE 1 predictor"))
+        with self.assertRaisesRegex(ValueError,"Heun stage"):
+            review_cube(rows[:index]+rows[index+1:])
+        words_list=rows[index+1].split()
+        words_list[12]=words([2.])
+        rows[index+1]=" ".join(words_list)
+        with self.assertRaisesRegex(ValueError,"different steps"):
+            review_cube(rows)
+
+    def test_interior_stage_gas_drift_fails_even_when_final_state_recovers(self):
+        rows=cube_stream()
+        index=next(i for i,s in enumerate(rows) if s.startswith("STAGE 1 predictor"))
+        fields=rows[index].split()
+        fields[18]=words([1.+1e-6])
+        rows[index]=" ".join(fields)
+        result=review_cube(rows)
+        self.assertFalse(result["checks"]["gas_budgets"])
+        self.assertFalse(result["passed"])
+        self.assertEqual(result["final"]["gas_budget"],0.)
+
+    def test_wrong_lift_or_stationary_generator_rejected(self):
+        with self.assertRaisesRegex(ValueError,"lifted endpoint"):
+            check_motion("g",(F(1,4),)*3,(0,0,0),(F(3,4),)*3,(1,1,1),F(1,2),8)
+        with self.assertRaisesRegex(ValueError,"stationary"):
+            check_motion("g",(F(1,4),)*3,(1,0,0),(F(1,4),)*3,(0,0,0),F(2),40)
+
+    def test_reversed_native_face_and_changed_analytic_word_are_rejected(self):
+        rows=cube_stream()
+        i=max(i for i,s in enumerate(rows) if s.startswith("POLYGON"))
+        f=rows[i].split()
+        xyz=[f[k:k+3] for k in range(9,len(f),3)]
+        with self.assertRaisesRegex(ValueError,"outward polygon"):
+            review_cube(rows[:i]+[" ".join(f[:9]+[v for point in reversed(xyz) for v in point])]+rows[i+1:])
+        i=max(i for i,s in enumerate(rows) if s.startswith("CELL"))
+        f=rows[i].split()
+        f[31]=words([0.])
+        with self.assertRaisesRegex(ValueError,"exported analytic"):
+            review_cube(rows[:i]+[" ".join(f)]+rows[i+1:])
+
+    def test_finest_three_order_uncertainty_and_scaled_finest_gate(self):
+        rows=reports()
+        original=ladder(rows[::-1])
+        self.assertTrue(original["passed"])
+        self.assertAlmostEqual(original["finest_three_order"],2.)
+        self.assertEqual(original["slope_standard_error"],0.)
+        rows[2]["final"]["B_L1_over_amplitude"]*=1.2
+        fit=ladder(rows)
+        self.assertAlmostEqual(fit["finest_three_order"],2.)
+        self.assertGreater(fit["slope_standard_error"],0.)
+        for r in rows:
+            r["final"]["B_L1_over_amplitude"]*=4
+        self.assertFalse(ladder(rows)["checks"]["finest_relative_error"])
+        rows[-1]["final"]["B_L1_over_amplitude"]=0.
+        self.assertIsNone(ladder(rows)["finest_three_order"])
+
+    def test_duplicate_uuid_mixed_cap_and_incomplete_final_time_rejected(self):
+        for field,value,diagnostic in (("workflow",str(UUID(int=8)),"distinct"),("cap_count",32*64,"mixed"),
+                                      ("time",0.,"endpoint")):
+            rows=copy.deepcopy(reports())
+            dest=rows[-1] if field=="workflow" else rows[-1]["case" if field=="cap_count" else "final"]
+            dest[field]=value
+            with self.assertRaisesRegex(ValueError,diagnostic):
+                ladder(rows)
+        rows=reports()
+        rows[1]["extrema"]["mean_field"]=1.
+        with self.assertRaisesRegex(ValueError,"contradicts"):
+            ladder(rows)
+
+    def test_uploaded_generation_binds_executable_workflow_and_restored_catalog(self):
+        def digest(body):
+            return hashlib.sha256(body).hexdigest()
+
+        with tempfile.TemporaryDirectory() as directory:
+            base=Path(directory)
+            stage=base/"inputs"
+            stage.mkdir()
+            raw=b"original binary"
+            program=gzip.compress(raw)
+            case=dict(runner=digest(b"runner"),binary=digest(raw))
+            piece=b"catalog"
+            pieces={"catalog.txt":dict(bytes=len(piece),sha256=digest(piece),parts=[["piece-0",len(piece),digest(piece)]])}
+            files={"case.json":json.dumps(case).encode(),"run.py":b"runner","program.gz":program,"reana.yaml":b"spec",
+                   "parts.json":json.dumps(pieces).encode(),"piece-0":piece,"mesh-index.json":b"parent","catalog.json":b"receipt"}
+            for name,value in files.items():
+                (stage/name).write_bytes(value)
+            (stage/"catalog.txt").write_bytes(piece)
+            uid=str(UUID(int=42))
+            inventory=json.dumps(dict(uuid=uid,files={n:dict(bytes=len(b),sha256=digest(b)) for n,b in files.items()})).encode()
+            (base/"inputs.json").write_bytes(inventory)
+            service=dict(uuid=uid,inputs=digest(inventory),spec=digest(b"spec"))
+            verify_uploads(stage,base,service,case)
+            (stage/"catalog.txt").write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError,"restored logical input"):
+                verify_uploads(stage,base,service,case)
+            (stage/"catalog.txt").write_bytes(piece)
+            with self.assertRaisesRegex(ValueError,"native executable"):
+                verify_uploads(stage,base,service,dict(case,binary="0"*64))
+            with self.assertRaisesRegex(ValueError,"input receipt"):
+                verify_uploads(stage,base,dict(service,uuid=str(UUID(int=43))),case)

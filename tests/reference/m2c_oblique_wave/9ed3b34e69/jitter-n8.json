@@ -1,0 +1,45 @@
+{
+  "archive": {
+    "bytes": 1389840,
+    "members": 32,
+    "name": "jitter-n8.tar.gz",
+    "sha256": "2c500757d986db981dd733c700c083ee7968090ff8e9ba5226468e1ce01471f0"
+  },
+  "controls": "jitter-reference-controls.json",
+  "max_child_peak_rss_kib": 36896,
+  "measurement": {
+    "catalog_sha256": "77290e26248cafbef2f0a670401f44debf5dd32b422b22ca64bb778b272de274",
+    "cells": 512,
+    "compressed_bytes": 691288,
+    "compressed_sha256": "35aef8092f9a73196203ac8a9a5014bccd660682c47bc6f90118c22bd978c8b1",
+    "faces": 4063,
+    "maximum_planes": 58,
+    "mesh": "jitter",
+    "method": "periodic-bin-cover-exact-edge-walk-v1",
+    "minimum_planes": 45,
+    "n": 8,
+    "previous_cells_compared": 512,
+    "previous_geometry_sha256": "143ea2c2b786e8d9e336694b9af0fa1249cf541806f38b8867506ec460c656dd",
+    "radius_squared": "25358411759888854693862470033121/1298074214633706907132624082305024",
+    "raw_bytes": 3585488,
+    "raw_sha256": "2239e29d5d03732e25435b778a0584ab3869d09eb51772d49a3f418aab7021cb",
+    "schema": "m2c-initial-wave-geometry-v1",
+    "volume_interval": [
+      "170141183460469231731687303715884105595/170141183460469231731687303715884105728",
+      "170141183460469231731687303715884105851/170141183460469231731687303715884105728"
+    ],
+    "workers": 4
+  },
+  "mesh_uuid": "e114887f-524c-48ff-a788-b05fbac9bd2a",
+  "methods": 0,
+  "parent_peak_rss_kib": 43804,
+  "resources": {
+    "memory": "16Gi",
+    "seconds": 14400,
+    "threads": 4
+  },
+  "result": "1c11f818138b5a4043504040b2de32f3af688776ef03a87f05de8928a50757c1",
+  "seconds": 12.560396909713745,
+  "source": "9ed3b34e69494eb8d7e1787defe2b5fc5cc41e48",
+  "workflow": "b673dcae-f048-400e-acdb-1a9703f53986"
+}

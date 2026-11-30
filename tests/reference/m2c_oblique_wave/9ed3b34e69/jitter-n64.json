@@ -1,0 +1,107 @@
+{
+  "archive": {
+    "bytes": 360471954,
+    "logical_name": "jitter-n64.tar.gz",
+    "members": 28,
+    "parts": [
+      {
+        "bytes": 33554432,
+        "name": "jitter-n64.tar.gz.part000",
+        "sha256": "5ae7012ef2ebb57a82f80b1b9c2cc14ebd7d0b5b305f17a8250b32d2b1751f54"
+      },
+      {
+        "bytes": 33554432,
+        "name": "jitter-n64.tar.gz.part001",
+        "sha256": "21946be8c3c6c3ab96beb1289f1590b86be51a4a44b5935021d3daafb93a975f"
+      },
+      {
+        "bytes": 33554432,
+        "name": "jitter-n64.tar.gz.part002",
+        "sha256": "927d9813c13a77fa82bf167d2fb2857d45c8d5b395ef25eea30bdc2ae03fa872"
+      },
+      {
+        "bytes": 33554432,
+        "name": "jitter-n64.tar.gz.part003",
+        "sha256": "d5ac5568d265c269e2f1fdd2ccf27f64ac7d097461bed0ac2b6e09d98a868f00"
+      },
+      {
+        "bytes": 33554432,
+        "name": "jitter-n64.tar.gz.part004",
+        "sha256": "737503734c23d03eccd7959538adc37f2a38a5ca3a6944f482c7fa15190b1df6"
+      },
+      {
+        "bytes": 33554432,
+        "name": "jitter-n64.tar.gz.part005",
+        "sha256": "9189c3a2d61773bb6be34e2c40f9dc33c8266beddb4912ffa6a3680836a941a9"
+      },
+      {
+        "bytes": 33554432,
+        "name": "jitter-n64.tar.gz.part006",
+        "sha256": "caae1bb2916e903da51601335284f36c0116e734fc056d3df102e365f5c46716"
+      },
+      {
+        "bytes": 33554432,
+        "name": "jitter-n64.tar.gz.part007",
+        "sha256": "0c23371cfd79057419bd61930c27c316807b41cfee780ed26e065cb873bc0ace"
+      },
+      {
+        "bytes": 33554432,
+        "name": "jitter-n64.tar.gz.part008",
+        "sha256": "807d6ff6623874d41ca8689cd9bf0f4ee86bfad7194a6106cbe7436856809bba"
+      },
+      {
+        "bytes": 33554432,
+        "name": "jitter-n64.tar.gz.part009",
+        "sha256": "094a8b13b0a7786cf77a8df05fa65685fe498dcf8ea3aeb3761e9147d9bc2682"
+      },
+      {
+        "bytes": 24927634,
+        "name": "jitter-n64.tar.gz.part010",
+        "sha256": "21fbfcbbe02247df8e706860935051de7ec60be461703be22187a870bcf192cc"
+      }
+    ],
+    "sha256": "031243e61ab457a2b8383ef081c796757f7c8f8bd98bcef6f708f011b297968c"
+  },
+  "controls": "jitter-reference-controls.json",
+  "max_child_peak_rss_kib": 306036,
+  "measurement": {
+    "catalog_sha256": "c55bf3ab5e1a267a7695cdbbf6e58f65e198e101f5d8c2a74a15ec78986a6cfa",
+    "cells": 262144,
+    "compressed_bytes": 352082077,
+    "compressed_sha256": "0da869b18346f6285d75a73437fb2216561bac6d753681226cb0338853f9be6a",
+    "faces": 2070686,
+    "maximum_planes": 61,
+    "mesh": "jitter",
+    "method": "periodic-bin-cover-exact-edge-walk-v1",
+    "minimum_planes": 42,
+    "n": 64,
+    "previous_cells_compared": 0,
+    "previous_geometry_sha256": null,
+    "radius_squared": "12534504280966393320505776097/40564819207303340847894502572032",
+    "raw_bytes": 1884493702,
+    "raw_sha256": "f0c774c31c138e23c4260ef226d59039be542e83894edc2d876cedb1712568d1",
+    "schema": "m2c-initial-wave-geometry-v1",
+    "volume_interval": [
+      "85070591730234615865843651857942020001/85070591730234615865843651857942052864",
+      "85070591730234615865843651857942085537/85070591730234615865843651857942052864"
+    ],
+    "workers": 8
+  },
+  "mesh_uuid": "20f71190-9e7e-4e67-a47c-bd578fb33150",
+  "methods": 0,
+  "n16_calibration": {
+    "result": "dabf928f3980e87c3ae4e1ec63a2ac301bde81fa8393fb6498790a5c08b393c8",
+    "seconds": 99.24871612992138,
+    "uuid": "fa68e04e-5af7-4c6a-8bea-eedd82a6fee4"
+  },
+  "parent_peak_rss_kib": 392352,
+  "resources": {
+    "memory": "32Gi",
+    "seconds": 43200,
+    "threads": 8
+  },
+  "result": "170ed7809c83d2d06973c35554e10cd570607b6820226bc502b49cd022322def",
+  "seconds": 3252.190212280024,
+  "source": "9ed3b34e69494eb8d7e1787defe2b5fc5cc41e48",
+  "workflow": "06def5d4-bfba-4ceb-aebe-b219838a53a5"
+}

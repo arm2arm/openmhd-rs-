@@ -1,0 +1,166 @@
+{
+  "evidence": {
+    "tests/reference/m2_event_bin_comparison/2391b41a3c/underresolved.json": {
+      "bytes": 5606,
+      "sha256": "fc8ced416508220a1bad0df69e078f0ed242156075aa9e26e7716a92b3b5329f"
+    },
+    "tests/reference/m2_event_bin_comparison/d55c15ed72/macro-refinement.json": {
+      "bytes": 8830,
+      "sha256": "91bdff6510ddbefa1af82f7c1d2ff629ff8f2e0b082fd7b5be81913de471e0c3"
+    },
+    "tests/reference/m2_event_bin_comparison/d55c15ed72/short-paths/index.json": {
+      "bytes": 58868,
+      "sha256": "c2710e65b4a24f1d91d55943f3a89623986b276f78fe8039b360a55027f14d74"
+    },
+    "tests/reference/m2_event_bin_comparison/d55c15ed72/wide-paths/index.json": {
+      "bytes": 127678,
+      "sha256": "47bb211e0d2878ef1a0ebd05ad8f79f6deed0a7add018cc67307f43be980927d"
+    },
+    "tests/reference/m2_event_thread_scaling/2274d337f3/one-macro.json": {
+      "bytes": 41706,
+      "sha256": "d7086a3e8b6a2584649994e2b905555800d26edb6e96fa8f658118dcbcd6ee01"
+    },
+    "tests/reference/m2_prescribed_motion/8477d9f19c-fb79daba86/m02/index.json": {
+      "bytes": 13816,
+      "sha256": "8101b1aeb1c706680a66b409c2e2d447554c384925f3e85c4c80e3bbd78b69f1"
+    },
+    "tests/reference/m2_prescribed_motion/8477d9f19c-fb79daba86/m02/review.json": {
+      "bytes": 10717,
+      "sha256": "28766315fa13a8ad4b4c0bfefe2fa848cbb329aa67b6526af381ebe012d42de6"
+    },
+    "tests/reference/m2_prescribed_motion/efb8606826-fb79daba86/m01/review.json": {
+      "bytes": 7632,
+      "sha256": "6073799571b2eb9be9840b4a86b102203b8d478a461026ff1f2aea92edf6aa69"
+    },
+    "tests/reference/m2a_static_geometry/acceptance.json": {
+      "bytes": 17461,
+      "sha256": "4a1675e5ec20dc5ade820e2d1ac10e0a88f1da7b60ca6dba935c423d98cd9948"
+    },
+    "tests/reference/m2b_static_operators/acceptance.json": {
+      "bytes": 6553,
+      "sha256": "c3aad3e0483906a26de4574adf6163c5246613372d091dc3bb1d25e9d6ca1044"
+    }
+  },
+  "evidence_revision": "63221d58d9508e31277fc4a39a9b357f88a30f7e",
+  "full_m2c_accepted": false,
+  "registered_prescribed_gate_passed": true,
+  "schema": "openmhd-m02-prescribed-prerequisite-v1",
+  "scope": "Registered 64- and 512-cell periodic prescribed shear and the designated D\u2013E face on 54 periodic 69-site paths.",
+  "smooth": {
+    "orders": {
+      "4-euler_correction": {
+        "maxima": [
+          8.547310233260517e-08,
+          2.210695027230267e-08,
+          5.6188955646934776e-09
+        ],
+        "orders": [
+          1.9509704731304858,
+          1.97614152318833
+        ]
+      },
+      "4-heun_correction": {
+        "maxima": [
+          1.566833694633301e-09,
+          1.9613668803340332e-10,
+          2.4534875031557953e-11
+        ],
+        "orders": [
+          2.9979207318858068,
+          2.998953593610928
+        ]
+      },
+      "4-heun_raw": {
+        "maxima": [
+          8.465146675104728e-09,
+          1.0594061267181403e-09,
+          1.3250447456745975e-10
+        ],
+        "orders": [
+          2.9982793087182507,
+          2.999142772872719
+        ]
+      },
+      "8-euler_correction": {
+        "maxima": [
+          2.6067872492358403e-07,
+          6.740133948060583e-08,
+          1.7128682710130233e-08
+        ],
+        "orders": [
+          1.951423675548882,
+          1.9763630581578293
+        ]
+      },
+      "8-heun_correction": {
+        "maxima": [
+          4.778163285320538e-09,
+          5.978266364331381e-10,
+          7.476318472156982e-11
+        ],
+        "orders": [
+          2.9986570727170623,
+          2.9993272477257062
+        ]
+      },
+      "8-heun_raw": {
+        "maxima": [
+          1.0226709269029045e-08,
+          1.2788533038143902e-09,
+          1.5988885116696873e-10
+        ],
+        "orders": [
+          2.999419303612524,
+          2.9997095331103263
+        ]
+      }
+    },
+    "review": "2553f177-c6dd-4bed-ba0a-26d2bbe9db74",
+    "workflows": [
+      "10caf124-8666-47b8-914a-98815697b913",
+      "1576a91c-1977-4156-bae0-65f3673f38de",
+      "2144f6e3-7183-455b-a034-3434a13dbe84",
+      "21d7b7aa-2413-4a8a-a161-3f52d97b73ac",
+      "6299bd51-5c9b-43c7-9270-c23bd4d41d75",
+      "7636d87a-7131-487e-867c-92c546adf48f"
+    ]
+  },
+  "topology": {
+    "bins_per_comparison": 130,
+    "clock_controls": {
+      "three_d::kinetic::contact::predicates::clock::tests::an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage": "9198ba17-0133-4106-8ded-029acf92f288",
+      "three_d::kinetic::contact::predicates::clock::tests::component_grid_saturates_at_one_tick_and_rejects_unusable_witnesses": "a953594d-30c8-4be4-8864-06100b0f371d",
+      "three_d::kinetic::contact::predicates::clock::tests::different_local_resolution_limits_reject_unavailable_physical_ticks": "71f50675-b8b1-4c99-ac4c-63358f69d4c7",
+      "three_d::kinetic::contact::predicates::clock::tests::no_grid_tick_and_an_inconclusive_cloud_have_distinct_outcomes": "64ea728b-b7eb-41d5-8d58-f90e0c14c15b"
+    },
+    "finest_maxima": {
+      "Jarea_inside_relative_error_upper": {
+        "decimal": 1.1911541439768044e-06,
+        "value": "143776867362981875493606568967713727129152853830625689036551400548111436747196621/120703830054241629101615694221069348414408670429843958898971093405084596862733814964236"
+      },
+      "Jarea_whole_relative_error_upper": {
+        "decimal": 1.1911528767829023e-06,
+        "value": "143776714407824451984831437373217232222210913366048044479788207890070759384360643/120703830054241629101615694221069348414408670429843958898971093405084596862733814964236"
+      },
+      "Jcent/mass_inside_relative_error_upper": {
+        "decimal": 0.00034958126826040387,
+        "value": "657052918837158202831447233010181752897895545125664726507878356346407372393142779/1879542694340584808495896892146304752987255268129598147723701899864520618449396519096"
+      },
+      "Jcent/mass_whole_relative_error_upper": {
+        "decimal": 0.00034958126742364455,
+        "value": "657052917264433371565925834678912301640753636589988391584768369007488101891948193/1879542694340584808495896892146304752987255268129598147723701899864520618449396519096"
+      },
+      "finest_scaled_surface_error_upper": {
+        "decimal": 4.528724493628307e-15,
+        "value": "1930129642767218389323400591022000052104663874042304023856404462478144246021201317/426197187637008142932535208312054626129864500928491958737137687875087205650194206575043629023232"
+      }
+    },
+    "independent_spacetime_sources": 54,
+    "native_trajectories": 162,
+    "passing_individual_comparisons": 162,
+    "paths": 54,
+    "stage_replays": 162,
+    "surface_comparisons": 162,
+    "three_resolution_decisions": 54
+  }
+}

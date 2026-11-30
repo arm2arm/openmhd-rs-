@@ -1,5 +1,7 @@
 //! Deterministic M0-packet initial states and analytic *physical* references.
 //! A(t)/phi(t) are gauge dependent; only the initial Alfven potential is prescribed.
+pub mod harmonic;
+pub mod oblique3;
 use crate::general::Initial;
 use mhd_core::{Primitive, Vec3};
 use moving_mesh::Vec2;
