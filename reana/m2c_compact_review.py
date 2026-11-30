@@ -13,7 +13,7 @@ from compact_diagnostics import centroid_fields, ladder_trend, measure
 from compact_field import box_energy, profile
 from m2b_periodic_geometry import cartesian, irregular
 from m2c_compact_mesh import cell_fields
-from m2c_one_box import FLOW, MESHES, MOTIONS, check, shear_velocity
+from m2c_one_box import FLOW, MESHES, MOTIONS, check, reuse_epoch_ridges, shear_velocity, transport_profile
 from m2c_shared_face_spatial import positions
 
 OUTPUTS = {"result.json", "observations.npz", "trajectory.jsonl", "native.stderr", "native.bin"}
@@ -51,8 +51,9 @@ def numerical_match(actual, expected):
     return type(actual) is type(expected) and actual == expected
 
 
-def native_endpoint(raw, n):
-    label = b"openmhd-f01-heun-v1"
+def native_endpoint(raw, n, *, transport=None):
+    _, name, _ = transport_profile({} if transport is None else {"transport": transport})
+    label = name.encode("ascii")
     header = 8 + len(label)
     size = n**3
     check(
@@ -180,6 +181,8 @@ def case(directory):
         selection["n"],
     )
     profile(kind)
+    transport_profile(selection)
+    reuse_epoch_ridges(selection)
     check(
         type(n) is int
         and n in (8, 16, 32)
@@ -194,6 +197,7 @@ def case(directory):
         k: selection[k]
         for k in ("source", "protocol", "parent", "binary_sha256", "mesh", "field", "motion")
     }
+    lineage.update({k: selection[k] for k in ("transport", "geometry") if k in selection})
     check(
         all(len(bytes.fromhex(lineage[k])) == 20 for k in ("source", "protocol"))
         and len(bytes.fromhex(lineage["binary_sha256"])) == 32
@@ -216,7 +220,7 @@ def case(directory):
         check(not report["passed"], "incomplete case claims a pass")
         return dict(proof, error=report["error"], detail=report["detail"])
     steps, dt_min, dt_max, mean, gauge, rows = native_endpoint(
-        (directory / "native.bin").read_bytes(), n
+        (directory / "native.bin").read_bytes(), n, transport=selection.get("transport")
     )
     check(
         report["native_output_sha256"] == svc["outputs"]["native.bin"]["sha256"]

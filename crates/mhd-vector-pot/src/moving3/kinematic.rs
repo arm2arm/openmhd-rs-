@@ -1,7 +1,7 @@
 //! Prescribed uniform-flow reduction of S6: advance all three centroid
 //! potentials and recover their magnetic field with the shared-face curl.
 //! No gas variables are stepped. The analytic advective gauge has phi=0.
-use super::stage::{CellFits, gradients, limited};
+use super::stage::{CellFits, FacePotential, PotentialJet, gradients, limited};
 use super::{Result, add, axpy, sub};
 use crate::operators3::SharedFaceCurl3;
 use mhd_core::cross;
@@ -22,6 +22,17 @@ pub struct PrescribedFlow3 {
     pub mean_field: Vec3,
 }
 
+/// Reconstruction used by the kinematic face derivative.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum KinematicDonor3 {
+    WideQuadratic,
+    CompactCurvatureCorrected,
+    QuadraticFace,
+    CompactUpwindPoint,
+    BlendedUpwindPoint,
+    LowDissipationPoint,
+}
+
 /// Both stages keep centroid point samples in the persistent order of the mesh.
 pub struct KinematicStep3 {
     pub predictor: Vec<Vec3>,
@@ -32,6 +43,7 @@ pub struct KinematicStep3 {
 pub struct KinematicStage3 {
     curl: SharedFaceCurl3,
     faces: Vec<CellFits>,
+    donor: KinematicDonor3,
     flow: PrescribedFlow3,
     relative: Vec<Vec3>,
     max_dt: f64,
@@ -105,6 +117,7 @@ impl KinematicStage3 {
         Ok(Self {
             curl,
             faces,
+            donor: KinematicDonor3::WideQuadratic,
             flow,
             relative,
             max_dt,
@@ -113,6 +126,12 @@ impl KinematicStage3 {
 
     pub fn mesh(&self) -> &OperatorMesh3 {
         self.curl.mesh()
+    }
+
+    /// Select the donor for both the predictor and the endpoint evaluation.
+    pub fn with_donor(mut self, donor: KinematicDonor3) -> Self {
+        self.donor = donor;
+        self
     }
 
     /// Infinite for rigid comoving transport. A finite requested step also
@@ -132,9 +151,10 @@ impl KinematicStage3 {
         Ok(b)
     }
 
-    fn rate(&self, potential: &[Vec3]) -> Result<Vec<Vec3>> {
-        let mesh = self.mesh();
-        let n = mesh.cells().len();
+    /// Evaluate the stored-gauge potential tendency on this geometry.
+    /// The harmonic gauge offset is accounted for separately by the timestep.
+    pub fn potential_rate(&self, potential: &[Vec3]) -> Result<Vec<Vec3>> {
+        let n = self.mesh().cells().len();
         if potential.len() != n || potential.iter().any(|&v| !finite(v)) {
             return Err("invalid centroid potential".into());
         }
@@ -145,18 +165,95 @@ impl KinematicStage3 {
         if self.relative.iter().all(|v| *v == [0.; 3]) {
             return Ok(vec![source; n]);
         }
-        let grad = parallel::map(n, |i| gradients(&self.curl.fits[i], potential))
+        let transport = match self.donor {
+            KinematicDonor3::WideQuadratic | KinematicDonor3::CompactCurvatureCorrected => {
+                self.linear_transport(potential)?
+            }
+            KinematicDonor3::QuadraticFace => {
+                self.quadratic_transport(potential, FacePotential::Quadratic)?
+            }
+            KinematicDonor3::CompactUpwindPoint => self.quadratic_transport(
+                potential,
+                FacePotential::CompactPoint {
+                    downstream_weight: 0.,
+                },
+            )?,
+            KinematicDonor3::BlendedUpwindPoint => self.quadratic_transport(
+                potential,
+                FacePotential::CompactPoint {
+                    downstream_weight: 7. / 16.,
+                },
+            )?,
+            KinematicDonor3::LowDissipationPoint => self.quadratic_transport(
+                potential,
+                FacePotential::CompactPoint {
+                    downstream_weight: 31. / 64.,
+                },
+            )?,
+        };
+        transport
             .into_iter()
-            .collect::<Result<Vec<_>>>()?;
+            .map(|t| {
+                let r = add(t, source);
+                if !finite(r) {
+                    return Err("nonfinite kinematic transport".into());
+                }
+                Ok(r)
+            })
+            .collect()
+    }
+
+    fn linear_transport(&self, potential: &[Vec3]) -> Result<Vec<Vec3>> {
+        let mesh = self.mesh();
+        let n = mesh.cells().len();
+        let grad = parallel::map(n, |i| {
+            let fit = &self.curl.fits[i];
+            if self.donor == KinematicDonor3::CompactCurvatureCorrected {
+                self.faces[i].compact_donor_slopes(fit, potential)
+            } else {
+                gradients(fit, potential)
+            }
+        })
+        .into_iter()
+        .collect::<Result<Vec<_>>>()?;
         let slopes = parallel::map(n, |i| limited(mesh, i, potential, &grad, true));
         parallel::map(n, |i| {
-            let t =
-                self.faces[i].potential_transport(mesh, i, self.relative[i], potential, &slopes)?;
-            let r = add(t, source);
-            if !finite(r) {
-                return Err("nonfinite kinematic transport".into());
+            self.faces[i].potential_transport(mesh, i, self.relative[i], potential, &slopes)
+        })
+        .into_iter()
+        .collect()
+    }
+
+    fn quadratic_transport(
+        &self,
+        potential: &[Vec3],
+        sampling: FacePotential,
+    ) -> Result<Vec<Vec3>> {
+        let mesh = self.mesh();
+        let n = mesh.cells().len();
+        let fits = parallel::map(n, |i| {
+            let fit = &self.curl.fits[i];
+            match sampling {
+                FacePotential::Quadratic => PotentialJet::fit(fit, potential),
+                FacePotential::CompactPoint { .. } => {
+                    self.faces[i].compact_donor_jet(fit, potential)
+                }
             }
-            Ok(r)
+        })
+        .into_iter()
+        .collect::<Result<Vec<_>>>()?;
+        let jets = parallel::map(n, |i| {
+            PotentialJet::limited(mesh, i, potential, &fits, sampling)
+        });
+        parallel::map(n, |i| {
+            self.faces[i].quadratic_potential_transport(
+                mesh,
+                i,
+                self.relative[i],
+                potential,
+                &jets,
+                sampling,
+            )
         })
         .into_iter()
         .collect()
@@ -169,7 +266,8 @@ impl KinematicStage3 {
         if !dt.is_finite() || dt <= 0. || dt > self.max_dt.min(end.max_dt) {
             return Err("step exceeds the kinematic transport bound".into());
         }
-        if self.flow != end.flow
+        if self.donor != end.donor
+            || self.flow != end.flow
             || self.mesh().domain() != end.mesh().domain()
             || !self
                 .mesh()
@@ -180,13 +278,13 @@ impl KinematicStage3 {
         {
             return Err("incompatible kinematic endpoint or owner catalog".into());
         }
-        let old = self.rate(potential)?;
+        let old = self.potential_rate(potential)?;
         let predictor: Vec<_> = potential
             .iter()
             .zip(&old)
             .map(|(&a, &r)| axpy(a, dt, r))
             .collect();
-        let predicted = end.rate(&predictor)?;
+        let predicted = end.potential_rate(&predictor)?;
         let result: Vec<_> = potential
             .iter()
             .zip(old.iter().zip(&predicted))

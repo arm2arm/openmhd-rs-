@@ -12,6 +12,14 @@ pub(super) struct CellFits {
     samples: Vec<(usize, bool)>,
 }
 
+struct FaceDonor {
+    owner: usize,
+    peer: usize,
+    offset: Vec3,
+    peer_offset: Vec3,
+    chord: Vec3,
+}
+
 fn side(mesh: &OperatorMesh3, i: usize, j: usize, forward: bool) -> (usize, Vec3, Vec3) {
     let f = &mesh.faces()[j];
     let right = f.right.expect("periodic operator");
@@ -29,6 +37,32 @@ fn side(mesh: &OperatorMesh3, i: usize, j: usize, forward: bool) -> (usize, Vec3
 }
 
 impl CellFits {
+    /// Recover the face-neighbour slope after subtracting the curvature of
+    /// the wider potential fit. Each ring gathers its own owner/image rows.
+    pub(super) fn compact_donor_slopes(&self, wide: &MeshFit3, a: &[Vec3]) -> Result<[Vec3; 3]> {
+        let mut slopes = [[0.; 3]; 3];
+        for (k, slope) in slopes.iter_mut().enumerate() {
+            let sample = |fit: &MeshFit3| fit.owners.iter().map(|&j| a[j][k]).collect::<Vec<_>>();
+            let hessian = wide
+                .fit
+                .apply(&sample(wide))?
+                .hessian
+                .ok_or("compact donor requires a quadratic curvature fit")?;
+            *slope =
+                crate::operators3::compact_slope(&self.linear.fit, &sample(&self.linear), hessian)?;
+        }
+        Ok(slopes)
+    }
+
+    pub(super) fn compact_donor_jet(&self, wide: &MeshFit3, a: &[Vec3]) -> Result<PotentialJet> {
+        let mut jet = PotentialJet::fit(wide, a)?;
+        for (k, (gradient, hessian)) in jet.gradient.iter_mut().zip(jet.hessian).enumerate() {
+            let samples: Vec<_> = self.linear.owners.iter().map(|&j| a[j][k]).collect();
+            *gradient = crate::operators3::compact_slope(&self.linear.fit, &samples, hessian)?;
+        }
+        Ok(jet)
+    }
+
     pub(super) fn build(mesh: &OperatorMesh3, i: usize) -> Result<Self> {
         let mut samples = Vec::new();
         for &(j, forward) in mesh.incidences(i) {
@@ -69,21 +103,88 @@ impl CellFits {
         a: &[Vec3],
         a_lim: &[[Vec3; 3]],
     ) -> Result<Vec3> {
+        self.fit_face_transport(mesh, i, relative, |donor, _| {
+            std::array::from_fn(|k| {
+                (a[donor.owner][k] + dot(a_lim[donor.owner][k], donor.offset)) - a[i][k]
+            })
+        })
+    }
+
+    /// Evaluate a quadratic donor at the face centroid and remove the
+    /// receiver's Taylor curvature before the linear face fit.
+    pub(super) fn quadratic_potential_transport(
+        &self,
+        mesh: &OperatorMesh3,
+        i: usize,
+        relative: Vec3,
+        a: &[Vec3],
+        jets: &[PotentialJet],
+        sampling: FacePotential,
+    ) -> Result<Vec3> {
+        let downstream_weight = match sampling {
+            FacePotential::Quadratic => 0.,
+            FacePotential::CompactPoint { downstream_weight } => downstream_weight,
+        };
+        self.fit_face_transport(mesh, i, relative, |donor, receiver_offset| {
+            std::array::from_fn(|k| {
+                let jump = a[donor.peer][k] - a[donor.owner][k];
+                let up = &jets[donor.owner];
+                let upwind = (a[donor.owner][k] - a[i][k])
+                    + sampling.increment(up, k, donor.offset, donor.chord, jump);
+                let face = if downstream_weight > 0. {
+                    let down = &jets[donor.peer];
+                    let downstream = (a[donor.peer][k] - a[i][k])
+                        + sampling.increment(
+                            down,
+                            k,
+                            donor.peer_offset,
+                            donor.chord.map(|v| -v),
+                            -jump,
+                        );
+                    // The profile supplies the smooth weight. Either limiter can
+                    // shift the sample back toward upwind.
+                    let weight = downstream_weight * up.jump_scale[k].min(down.jump_scale[k]);
+                    upwind + weight * (downstream - upwind)
+                } else {
+                    upwind
+                };
+                face - sampling.receiver_curvature(&jets[i], k, receiver_offset, donor.chord)
+            })
+        })
+    }
+
+    fn fit_face_transport(
+        &self,
+        mesh: &OperatorMesh3,
+        i: usize,
+        relative: Vec3,
+        sample: impl Fn(FaceDonor, Vec3) -> Vec3,
+    ) -> Result<Vec3> {
         let mut values = Vec::with_capacity(self.samples.len());
         for &(j, forward) in &self.samples {
             let (other, dx, dx_other) = side(mesh, i, j, forward);
-            let (donor, d) = if dot(relative, dx) < 0. {
-                (i, dx)
+            let donor = if dot(relative, dx) < 0. {
+                FaceDonor {
+                    owner: i,
+                    peer: other,
+                    offset: dx,
+                    peer_offset: dx_other,
+                    chord: sub(dx, dx_other),
+                }
             } else {
-                (other, dx_other)
+                FaceDonor {
+                    owner: other,
+                    peer: i,
+                    offset: dx_other,
+                    peer_offset: dx,
+                    chord: sub(dx_other, dx),
+                }
             };
-            values.push(std::array::from_fn::<_, 3, _>(|k| {
-                a[donor][k] + dot(a_lim[donor][k], d)
-            }));
+            values.push(sample(donor, dx));
         }
         let mut transport = [0.; 3];
         for (k, rate) in transport.iter_mut().enumerate() {
-            let samples: Vec<_> = values.iter().map(|row| row[k] - a[i][k]).collect();
+            let samples: Vec<_> = values.iter().map(|row| row[k]).collect();
             *rate = dot(relative, self.faces.apply(&samples)?.gradient);
         }
         Ok(transport)
@@ -96,6 +197,100 @@ impl CellFits {
             .collect();
         let others = &raw_weights[1..];
         1. / (others.iter().sum::<f64>().abs() + others.iter().map(|v| v.abs()).sum::<f64>())
+    }
+}
+
+#[derive(Clone, Copy)]
+pub(super) struct PotentialJet {
+    gradient: [Vec3; 3],
+    hessian: [Tensor3; 3],
+    jump_scale: Vec3,
+}
+
+#[derive(Clone, Copy)]
+pub(super) enum FacePotential {
+    Quadratic,
+    CompactPoint { downstream_weight: f64 },
+}
+
+impl FacePotential {
+    fn increment(self, jet: &PotentialJet, k: usize, offset: Vec3, chord: Vec3, jump: f64) -> f64 {
+        let point = jet.increment(k, offset);
+        match self {
+            Self::Quadratic => point,
+            Self::CompactPoint { .. } => {
+                // Replace midpoint Taylor curvature with a compact directional
+                // correction from the two centroid values and the donor slope.
+                let remainder = jet.jump_scale[k] * jump - dot(jet.gradient[k], chord);
+                point - 0.25 * jet.curvature(k, chord) + remainder / 6.
+            }
+        }
+    }
+
+    fn receiver_curvature(self, jet: &PotentialJet, k: usize, offset: Vec3, chord: Vec3) -> f64 {
+        let point = jet.curvature(k, offset);
+        match self {
+            Self::Quadratic => point,
+            Self::CompactPoint { .. } => point - jet.curvature(k, chord) / 12.,
+        }
+    }
+}
+
+impl PotentialJet {
+    pub(super) fn fit(fit: &MeshFit3, values: &[Vec3]) -> Result<Self> {
+        let mut result = Self {
+            gradient: [[0.; 3]; 3],
+            hessian: [[[0.; 3]; 3]; 3],
+            jump_scale: [1.; 3],
+        };
+        for (k, (gradient, hessian)) in result
+            .gradient
+            .iter_mut()
+            .zip(result.hessian.iter_mut())
+            .enumerate()
+        {
+            let samples: Vec<_> = fit.owners.iter().map(|&j| values[j][k]).collect();
+            let jet = fit.fit.apply(&samples)?;
+            *gradient = jet.gradient;
+            *hessian = jet
+                .hessian
+                .ok_or("quadratic face transport requires curvature")?;
+        }
+        Ok(result)
+    }
+
+    fn curvature(&self, k: usize, d: Vec3) -> f64 {
+        0.5 * dot(d, self.hessian[k].map(|row| dot(row, d)))
+    }
+
+    fn increment(&self, k: usize, d: Vec3) -> f64 {
+        dot(self.gradient[k], d) + self.curvature(k, d)
+    }
+
+    pub(super) fn limited(
+        mesh: &OperatorMesh3,
+        i: usize,
+        values: &[Vec3],
+        jets: &[Self],
+        sampling: FacePotential,
+    ) -> Self {
+        let mut result = jets[i];
+        let scale = limiter_scale(
+            mesh,
+            i,
+            values,
+            |owner, k| jets[owner].gradient[k],
+            true,
+            |peer, k, d, chord| {
+                sampling.increment(&jets[i], k, d, chord, values[peer][k] - values[i][k])
+            },
+        );
+        for (k, theta) in scale.into_iter().enumerate() {
+            result.gradient[k] = result.gradient[k].map(|v| v * theta);
+            result.hessian[k] = result.hessian[k].map(|row| row.map(|v| v * theta));
+        }
+        result.jump_scale = scale;
+        result
     }
 }
 
@@ -129,6 +324,25 @@ pub(super) fn limited<const N: usize>(
     grad: &[[Vec3; N]],
     smooth: bool,
 ) -> [Vec3; N] {
+    let scale = limiter_scale(
+        mesh,
+        i,
+        values,
+        |owner, k| grad[owner][k],
+        smooth,
+        |_, k, d, _| dot(grad[i][k], d),
+    );
+    std::array::from_fn(|k| grad[i][k].map(|v| v * scale[k]))
+}
+
+fn limiter_scale<const N: usize>(
+    mesh: &OperatorMesh3,
+    i: usize,
+    values: &[[f64; N]],
+    gradient: impl Fn(usize, usize) -> Vec3,
+    smooth: bool,
+    extrapolate: impl Fn(usize, usize, Vec3, Vec3) -> f64,
+) -> [f64; N] {
     let mut low = [0.0_f64; N];
     let mut high = low;
     let mut concave = low;
@@ -141,8 +355,8 @@ pub(super) fn limited<const N: usize>(
             low[k] = low[k].min(jump);
             high[k] = high[k].max(jump);
             if smooth {
-                let a = jump - dot(grad[i][k], offset);
-                let b = dot(grad[peer][k], offset) - jump;
+                let a = jump - dot(gradient(i, k), offset);
+                let b = dot(gradient(peer, k), offset) - jump;
                 concave[k] = concave[k].max((-a).min(-b));
                 convex[k] = convex[k].max(a.min(b));
             }
@@ -150,9 +364,10 @@ pub(super) fn limited<const N: usize>(
     }
     let mut scale = [1.0_f64; N];
     for &(face, forward) in mesh.incidences(i) {
-        let (_, d, _) = side(mesh, i, face, forward);
+        let (peer, d, other) = side(mesh, i, face, forward);
+        let chord = sub(d, other);
         for (k, ratio) in scale.iter_mut().enumerate() {
-            let extrap = dot(grad[i][k], d);
+            let extrap = extrapolate(peer, k, d, chord);
             if extrap > 0. {
                 *ratio = ratio.min((high[k] + concave[k]) / extrap);
             }
@@ -161,7 +376,7 @@ pub(super) fn limited<const N: usize>(
             }
         }
     }
-    std::array::from_fn(|k| grad[i][k].map(|v| v * scale[k]))
+    scale
 }
 
 pub(super) struct Closure {
@@ -412,5 +627,59 @@ impl Epoch {
             face_flux,
             averages,
         })
+    }
+}
+
+#[cfg(test)]
+mod compact_donor_tests {
+    use super::*;
+
+    #[test]
+    fn one_ring_recovers_all_quadratic_slopes_on_an_asymmetric_product() {
+        let planes = [0.0625, 0.21875, 0.46875, 0.59375, 0.90625];
+        let sites: Vec<_> = (0..125)
+            .map(|i| Generator3 {
+                id: SampleKey3::from_words(0, i as u64, Image3::ZERO).owner,
+                position: [i % 5, i / 5 % 5, i / 25].map(|j| planes[j]),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let oracle = HalfSpaceOracle3::try_supported_product(domain, &sites)
+            .unwrap()
+            .unwrap();
+        let mesh = OperatorMesh3::from_validated(oracle.geometry()).unwrap();
+        let owner = 62;
+        let center = mesh.cells()[owner].centroid;
+        let values: Vec<_> = mesh
+            .cells()
+            .iter()
+            .map(|c| {
+                let [x, y, z] = sub(c.centroid, center);
+                [
+                    2. + x + 2. * y - 3. * z + 4. * x * x + x * y,
+                    -1. - 2. * x + y + z + 3. * y * y - x * z,
+                    0.5 + 3. * x - y + z + 2. * z * z + y * z,
+                ]
+            })
+            .collect();
+        let cell = CellFits::build(&mesh, owner).unwrap();
+        let wide = mesh.fit(owner, FitOrder3::Quadratic).unwrap();
+        let corrected = cell.compact_donor_slopes(&wide, &values).unwrap();
+        let raw = gradients(&cell.linear, &values).unwrap();
+        let exact = [[1., 2., -3.], [-2., 1., 1.], [3., -1., 1.]];
+        let error = |g: [Vec3; 3]| {
+            g.into_iter()
+                .flatten()
+                .zip(exact.into_iter().flatten())
+                .map(|(a, b)| (a - b).abs())
+                .fold(0.0_f64, f64::max)
+        };
+        assert!(error(raw) > 1e-3);
+        assert!(error(corrected) < 1e-12);
     }
 }

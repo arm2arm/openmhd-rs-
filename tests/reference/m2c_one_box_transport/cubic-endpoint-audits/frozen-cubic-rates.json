@@ -1,0 +1,2006 @@
+{
+  "archive": {
+    "bytes": 288734,
+    "members": 21,
+    "name": "frozen-cubic-rates.tar.gz",
+    "sha256": "95f83cb4be943771e933832383b6f41bd8face8c6b091b88a1022e546bc57d88"
+  },
+  "parent": "9e46b386-640a-4fd8-a5e9-917ee03c6f5f",
+  "protocol": "b685f468b9e33f3b7b7a01b56b336a7dc29d375b",
+  "results": {
+    "n16": {
+      "result": {
+        "arrays_sha256": "3d799b96905026f9f5e1297ec7914039dd179e978420b30d1de8c8eb639cbeb0",
+        "config": {
+          "binary": "4be642cdd56df28c146aea374d6449d2969d0d0b1eb89c178b125d145c92508d",
+          "inputs": {
+            "backend.part000": "9f4a55b1b1319feb871527b6917e18d5df69c18ec338a51d1fe5156e2d284f75",
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_one_box.py": "5bb19f3c6867a431b370a8f94b72f44eca10cb92becbab4fac7f16a32e86d3f9",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "probe_point_transport.py": "3609304a887d3136e09dc1e494b0e50ff609a200dd79b831155abc40e2c48b44"
+          },
+          "mesh": "regular",
+          "n": 16,
+          "original_input": "64634aae97390915494fad44a5f5806164db2763a012b44ced2742874de50d78",
+          "original_results": "9d0a0edc27d4fc567b09c639e5fe1ebeea1265c029bbe2b7920c84811636f618",
+          "original_uuid": "d89a81fd-43d5-4f48-9f6f-c6fe330cbdba",
+          "parent": "9e46b386-640a-4fd8-a5e9-917ee03c6f5f",
+          "protocol": "b685f468b9e33f3b7b7a01b56b336a7dc29d375b",
+          "source": "bcf5ff846c90e326bfbcf48c3593044ad18fad55"
+        },
+        "measures": {
+          "blended-upwind-point-v1": {
+            "decay_range": [
+              0.002897162785349543,
+              0.005794325570707137
+            ],
+            "max_abs_frequency_error": 0.007335249832726376,
+            "maximum_residual_rms": 1.2066142123331344e-14,
+            "mean_decay": 0.004506697666100298
+          },
+          "compact-upwind-point-v1": {
+            "decay_range": [
+              0.02317730228280048,
+              0.04635460456560736
+            ],
+            "max_abs_frequency_error": 0.007335249832726376,
+            "maximum_residual_rms": 1.079815101367795e-14,
+            "mean_decay": 0.036053581328801584
+          }
+        },
+        "phases": {
+          "blended-upwind-point-v1": [
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.0028971627853505433,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.708721355468346,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.002897162785350535,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.569573785156113,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.004828604642251211,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.84786892578056,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.004828604642248253,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.708721355468334,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.005794325570707137,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.139147570312228,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.005794325570698532,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.417442710936683,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "64634aae97390915494fad44a5f5806164db2763a012b44ced2742874de50d78",
+                "output": "22ca69be2ede18d8eab34c3b07d8c741ed2047c6c0a234e91d38a55c5610b50c",
+                "stderr": "",
+                "stdout": [
+                  "ready 5.35714285714285633e-3",
+                  "rated 4096"
+                ],
+                "timestep_bound": 0.005357142857142856
+              },
+              "residual_rms": 5.473038167933202e-15,
+              "time": 0.0
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.002897162785350682,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.708721355468344,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.002897162785349543,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.569573785156114,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.00482860464224677,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.847868925780583,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.004828604642245703,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.708721355468346,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.005794325570699144,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.1391475703122307,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.005794325570701038,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.417442710936653,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "da947ed6baf6a3b19cfbd6c5e872ad510367877fb4d3cd9decfbafbfbcc7d3bd",
+                "output": "5b67fd79cffa473c3845358be01fea7e358018efc8f78c9153e076158ef5b171",
+                "stderr": "",
+                "stdout": [
+                  "ready 5.35714285714285633e-3",
+                  "rated 4096"
+                ],
+                "timestep_bound": 0.005357142857142856
+              },
+              "residual_rms": 1.2066142123331344e-14,
+              "time": 0.125
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.002897162785349572,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.7087213554683425,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.002897162785350688,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.5695737851561142,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.004828604642253431,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.847868925780566,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.004828604642246853,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.708721355468347,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.005794325570692926,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.139147570312226,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.005794325570695247,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.417442710936665,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "18be133657aaad2f46161946097796ac19db9b41617a3a94893228a7e0ba182d",
+                "output": "a5c49d5ed11d8738604d030f8ce66ac40e403fcd06404b05106bfd8f805ff2f6",
+                "stderr": "",
+                "stdout": [
+                  "ready 5.35714285714285633e-3",
+                  "rated 4096"
+                ],
+                "timestep_bound": 0.005357142857142856
+              },
+              "residual_rms": 7.0679641458970514e-15,
+              "time": 0.25
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.0028971627853517923,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.7087213554683345,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.002897162785349546,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.5695737851561133,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.004828604642253431,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.847868925780563,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.004828604642252169,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.708721355468343,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.0057943255707035846,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.1391475703122307,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.005794325570701492,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.4174427109367,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "35cd0b6a6923132dfd4082a60dad8707b341e0382a70cfdbe1a8d2e65fd0b546",
+                "output": "e00e8581d6022867c83afc7f7ba435e29bd85d3b1df7b1a5ff0f0d28a0c2f957",
+                "stderr": "",
+                "stdout": [
+                  "ready 5.35714285714285633e-3",
+                  "rated 4096"
+                ],
+                "timestep_bound": 0.005357142857142856
+              },
+              "residual_rms": 8.162741630144777e-15,
+              "time": 0.375
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.002897162785351348,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.708721355468338,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.002897162785350428,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.5695737851561145,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.004828604642245438,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.847868925780549,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.004828604642250298,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.708721355468341,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.005794325570699144,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.1391475703122285,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.005794325570700807,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.417442710936664,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "30598c76c0e88afffb02bcbfa78d88048627d7980494ce533e805d1a570e58e1",
+                "output": "a1d76eb5a2613ea02a7c9c0930e586b1f735b3e5115c57e10b6ecf837a71a7c3",
+                "stderr": "",
+                "stdout": [
+                  "ready 5.35714285714285633e-3",
+                  "rated 4096"
+                ],
+                "timestep_bound": 0.005357142857142856
+              },
+              "residual_rms": 8.91065536918482e-15,
+              "time": 0.5
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.002897162785351348,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.708721355468341,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.0028971627853523474,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.5695737851561125,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.004828604642248102,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.847868925780562,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.004828604642254838,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.7087213554683425,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.005794325570701808,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.1391475703122302,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.005794325570701866,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.41744271093668,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "29f89e2086bd589c9638aa4903295e98b78fac563ad97415fd79f0ac127260ea",
+                "output": "d3f9810be4527d884e5a7076e14f9d19eb39502d5620a4b455145d09f2b208d1",
+                "stderr": "",
+                "stdout": [
+                  "ready 5.35714285714285633e-3",
+                  "rated 4096"
+                ],
+                "timestep_bound": 0.005357142857142856
+              },
+              "residual_rms": 4.051513694560714e-15,
+              "time": 0.625
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.0028971627853522364,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.708721355468344,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.002897162785352102,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.569573785156113,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.004828604642248102,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.8478689257805545,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.004828604642246624,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.708721355468334,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.005794325570697367,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.139147570312228,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.005794325570704871,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.417442710936688,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "6f4e20171fafd9bc71a7ca425f55b6fd7b74c6745b8847cc72c6c29b1e465cd0",
+                "output": "54132c0d0461396dad61383db6d5360f42bae9c48304f86da431364c8003d34f",
+                "stderr": "",
+                "stdout": [
+                  "ready 5.35714285714285633e-3",
+                  "rated 4096"
+                ],
+                "timestep_bound": 0.005357142857142856
+              },
+              "residual_rms": 6.648411642501608e-15,
+              "time": 0.75
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.0028971627853522364,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.708721355468338,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.0028971627853503403,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.5695737851561145,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.004828604642251655,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.847868925780551,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.004828604642250056,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.708721355468348,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.005794325570701586,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.13914757031223,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.005794325570699544,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.41744271093668,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "fbb71968aff99a26bca2dc5510935633caeef188d4cc6ea630153c7c642a3a44",
+                "output": "4bac0f557f1c998275cbffabb03cae5d76e5c4e4184b0022c24fa8604d4abf5e",
+                "stderr": "",
+                "stdout": [
+                  "ready 5.35714285714285633e-3",
+                  "rated 4096"
+                ],
+                "timestep_bound": 0.005357142857142856
+              },
+              "residual_rms": 6.7834276614487465e-15,
+              "time": 0.875
+            }
+          ],
+          "compact-upwind-point-v1": [
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.023177302282800516,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.708721355468342,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.023177302282800915,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.5695737851561131,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.03862883713799903,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.847868925780569,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.0386288371380015,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.7087213554683345,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.04635460456560736,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.1391475703122316,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.04635460456560165,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.417442710936685,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "64634aae97390915494fad44a5f5806164db2763a012b44ced2742874de50d78",
+                "output": "746c725b9c6a152662ee65c664127289bdfdd889bd76935ecdb773e904cf157a",
+                "stderr": "",
+                "stdout": [
+                  "ready 5.35714285714285633e-3",
+                  "rated 4096"
+                ],
+                "timestep_bound": 0.005357142857142856
+              },
+              "residual_rms": 5.780579594635896e-15,
+              "time": 0.0
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.02317730228280146,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.708721355468344,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.02317730228280048,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.5695737851561136,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.038628837137998584,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.847868925780573,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.038628837137997266,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.708721355468342,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.04635460456560203,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.1391475703122285,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.046354604565603356,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.417442710936653,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "da947ed6baf6a3b19cfbd6c5e872ad510367877fb4d3cd9decfbafbfbcc7d3bd",
+                "output": "eabb869ed2b29602b99a99be8fe77222c141f6ffda4c8fc3fbb6bed8f85c5d5d",
+                "stderr": "",
+                "stdout": [
+                  "ready 5.35714285714285633e-3",
+                  "rated 4096"
+                ],
+                "timestep_bound": 0.005357142857142856
+              },
+              "residual_rms": 1.079815101367795e-14,
+              "time": 0.125
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.02317730228280157,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.708721355468343,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.023177302282801137,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.569573785156114,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.03862883713800702,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.847868925780572,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.038628837137999056,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.708721355468345,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.046354604565594926,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.139147570312229,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.04635460456559671,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.417442710936669,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "18be133657aaad2f46161946097796ac19db9b41617a3a94893228a7e0ba182d",
+                "output": "89c91c11e1470bcfcc3872e3b7e90b0ddf9d249fe1d6e1b8a59f9f17c21cc8f9",
+                "stderr": "",
+                "stdout": [
+                  "ready 5.35714285714285633e-3",
+                  "rated 4096"
+                ],
+                "timestep_bound": 0.005357142857142856
+              },
+              "residual_rms": 7.131540726319359e-15,
+              "time": 0.25
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.023177302282801016,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.708721355468339,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.023177302282802018,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.5695737851561138,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.03862883713800258,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.847868925780558,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.038628837138003,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.708721355468342,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.04635460456560114,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.13914757031223,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.04635460456560387,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.417442710936696,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "35cd0b6a6923132dfd4082a60dad8707b341e0382a70cfdbe1a8d2e65fd0b546",
+                "output": "a1308d7475aa3fa911d12642a7e46b55aab6ed67d5ded3705f14e9a01004ed62",
+                "stderr": "",
+                "stdout": [
+                  "ready 5.35714285714285633e-3",
+                  "rated 4096"
+                ],
+                "timestep_bound": 0.005357142857142856
+              },
+              "residual_rms": 7.591601120651603e-15,
+              "time": 0.375
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.023177302282803014,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.70872135546834,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.023177302282801873,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.5695737851561136,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.038628837137995475,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.847868925780559,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.03862883713800256,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.708721355468342,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.04635460456560203,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.139147570312227,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.0463546045656034,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.417442710936657,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "30598c76c0e88afffb02bcbfa78d88048627d7980494ce533e805d1a570e58e1",
+                "output": "58c851ab6845fb1166da2a92065bdc29ab0ed5926af417d37e509f77be5ce5a5",
+                "stderr": "",
+                "stdout": [
+                  "ready 5.35714285714285633e-3",
+                  "rated 4096"
+                ],
+                "timestep_bound": 0.005357142857142856
+              },
+              "residual_rms": 9.84924611877863e-15,
+              "time": 0.5
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.02317730228280057,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.708721355468343,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.023177302282802726,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.569573785156112,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.038628837137999916,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.847868925780556,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.03862883713800475,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.708721355468343,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.046354604565602475,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.1391475703122214,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.046354604565604605,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.41744271093667,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "29f89e2086bd589c9638aa4903295e98b78fac563ad97415fd79f0ac127260ea",
+                "output": "21ae9d66fd8afdad68229a859e35adbfb93195c3ed413c170078c04d82f2599b",
+                "stderr": "",
+                "stdout": [
+                  "ready 5.35714285714285633e-3",
+                  "rated 4096"
+                ],
+                "timestep_bound": 0.005357142857142856
+              },
+              "residual_rms": 6.674811751469676e-15,
+              "time": 0.625
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.023177302282801016,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.708721355468339,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.023177302282802296,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.5695737851561127,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.03862883713800169,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.847868925780564,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.038628837138000034,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.708721355468332,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.04635460456560381,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.1391475703122236,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.04635460456560678,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.417442710936687,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "6f4e20171fafd9bc71a7ca425f55b6fd7b74c6745b8847cc72c6c29b1e465cd0",
+                "output": "a36b511b3ccdc72e9793623e9d1b721dc3744510af2608652c7ad3bf8bd2feff",
+                "stderr": "",
+                "stdout": [
+                  "ready 5.35714285714285633e-3",
+                  "rated 4096"
+                ],
+                "timestep_bound": 0.005357142857142856
+              },
+              "residual_rms": 5.419978950689687e-15,
+              "time": 0.75
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.02317730228280368,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.7087213554683425,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.023177302282801557,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.5695737851561145,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.03862883713800258,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.847868925780565,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.03862883713800012,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.70872135546834,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.04635460456559937,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.1391475703122325,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.046354604565601434,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.417442710936678,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "fbb71968aff99a26bca2dc5510935633caeef188d4cc6ea630153c7c642a3a44",
+                "output": "20eb7c5b8129aafecdba555f38fa6673207c21cce61b3729bcc868c4bf9507e4",
+                "stderr": "",
+                "stdout": [
+                  "ready 5.35714285714285633e-3",
+                  "rated 4096"
+                ],
+                "timestep_bound": 0.005357142857142856
+              },
+              "residual_rms": 4.752243511810908e-15,
+              "time": 0.875
+            }
+          ]
+        },
+        "schema": "openmhd-f01-frozen-modal-rate-v1"
+      },
+      "service": {
+        "inputs": "34658dd0bac09ce94f54b8abdf7ccd6cb69674605faef90cfd47cd967c93e8ae",
+        "outputs": {
+          "rates.json": {
+            "bytes": 30560,
+            "sha256": "4d8c53611c355a5c3ec5e8015adb00262a767a0e465d01e5547175b50f1354df"
+          },
+          "rates.npz": {
+            "bytes": 362812,
+            "sha256": "3d799b96905026f9f5e1297ec7914039dd179e978420b30d1de8c8eb639cbeb0"
+          }
+        },
+        "spec": "0f692b9caaef2b8d375bdfe892892a7e1892e6722b8332dbbfaa9231ad1cc8ca",
+        "uuid": "dd653ad2-71de-4d27-a49f-7599ebce2f0c",
+        "workflow": "openmhd-f01-cubic-rates-ce6f740da7f1b9a6.1"
+      }
+    },
+    "n8": {
+      "result": {
+        "arrays_sha256": "278704032578703ccb440e3d0a060ec9d2b4663e315e8a6c05cb1d60cc786046",
+        "config": {
+          "binary": "4be642cdd56df28c146aea374d6449d2969d0d0b1eb89c178b125d145c92508d",
+          "inputs": {
+            "backend.part000": "9f4a55b1b1319feb871527b6917e18d5df69c18ec338a51d1fe5156e2d284f75",
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_one_box.py": "5bb19f3c6867a431b370a8f94b72f44eca10cb92becbab4fac7f16a32e86d3f9",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "probe_point_transport.py": "3609304a887d3136e09dc1e494b0e50ff609a200dd79b831155abc40e2c48b44"
+          },
+          "mesh": "regular",
+          "n": 8,
+          "original_input": "bffc663994637b7362ac0d78012bb28a6dafcb7ea0d7960069fd2bc16082de59",
+          "original_results": "790fd711514369b71f3f3808abf0393d3e5e1a3ed6861843047620a04419d53d",
+          "original_uuid": "19782033-c39c-4b67-aa40-2bf451369bc7",
+          "parent": "9e46b386-640a-4fd8-a5e9-917ee03c6f5f",
+          "protocol": "b685f468b9e33f3b7b7a01b56b336a7dc29d375b",
+          "source": "bcf5ff846c90e326bfbcf48c3593044ad18fad55"
+        },
+        "measures": {
+          "blended-upwind-point-v1": {
+            "decay_range": [
+              0.021446609406724382,
+              0.04289321881345436
+            ],
+            "max_abs_frequency_error": 0.11106946178463595,
+            "maximum_residual_rms": 5.023043322388532e-15,
+            "mean_decay": 0.03336139241046289
+          },
+          "compact-upwind-point-v1": {
+            "decay_range": [
+              0.17157287525380888,
+              0.3431457505076213
+            ],
+            "max_abs_frequency_error": 0.1110694617846324,
+            "maximum_residual_rms": 4.478170341666679e-15,
+            "mean_decay": 0.26689113928370445
+          }
+        },
+        "phases": {
+          "blended-upwind-point-v1": [
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.02144660940672683,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492381,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.021446609406727414,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.5522847498307923,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.035744349011210444,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.761423749153961,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.03574434901121199,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.6568542494923735,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.042893218813450984,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.104569499661584,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.04289321881345316,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.313708498984752,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "bffc663994637b7362ac0d78012bb28a6dafcb7ea0d7960069fd2bc16082de59",
+                "output": "45993533d3115945b4728ed307b854bbbc24cc2d8b6d8c2c009ebc7e495ce945",
+                "stderr": "",
+                "stdout": [
+                  "ready 1.07142857142857127e-2",
+                  "rated 512"
+                ],
+                "timestep_bound": 0.010714285714285713
+              },
+              "residual_rms": 3.707691327419278e-15,
+              "time": 0.0
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.021446609406726047,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492379,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.021446609406726106,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.5522847498307937,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.035744349011210486,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.761423749153951,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.035744349011210756,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492377,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.04289321881345032,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.1045694996615842,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.04289321881345253,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.313708498984754,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "416d9572d31d8d02c88dff5454bfa8723f7e433a05c4a4684b7cc071b62b6c47",
+                "output": "0f224d88089b35ded3cf0cb707324c4573506d5c918a87165bc08dbbda3763e8",
+                "stderr": "",
+                "stdout": [
+                  "ready 1.07142857142857127e-2",
+                  "rated 512"
+                ],
+                "timestep_bound": 0.010714285714285713
+              },
+              "residual_rms": 5.023043322388532e-15,
+              "time": 0.125
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.021446609406725714,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492377,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.0214466094067272,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.5522847498307937,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.03574434901120899,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.761423749153963,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.03574434901121087,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492376,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.042893218813454315,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.1045694996615842,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.042893218813452365,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.313708498984743,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "1c4a840c2eae1f72680c9b2ba00b94853a39a3869e07aac0fd86a403debae595",
+                "output": "24e3af92df50fa11e25755f1c625d7f9af04d74c6c04041f6ca3239539a1e0a8",
+                "stderr": "",
+                "stdout": [
+                  "ready 1.07142857142857127e-2",
+                  "rated 512"
+                ],
+                "timestep_bound": 0.010714285714285713
+              },
+              "residual_rms": 4.63183382457094e-15,
+              "time": 0.25
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.021446609406725103,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492381,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.02144660940672464,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.55228474983079,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.0357443490112086,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.76142374915396,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.0357443490112094,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.65685424949238,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.042893218813452094,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.1045694996615847,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.04289321881345403,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.313708498984752,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "731e9c68f255a3ee7dc6f19830b32cca5cc771107a9a1facf509f2c9e8bb1bd5",
+                "output": "3c93025d0c81efdc4cf9f5606506499df50248bf38a35469fe3ca3145872128c",
+                "stderr": "",
+                "stdout": [
+                  "ready 1.07142857142857127e-2",
+                  "rated 512"
+                ],
+                "timestep_bound": 0.010714285714285713
+              },
+              "residual_rms": 3.463368360111959e-15,
+              "time": 0.375
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.021446609406726297,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492378,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.021446609406726783,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.5522847498307928,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.035744349011209486,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.761423749153964,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.03574434901121079,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492379,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.042893218813452094,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.1045694996615825,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.04289321881345316,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.313708498984765,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "761bd9f8622b58c18b4e9dbb8bd96efc08f62af77e37b0df3d6f1a91bc9b713e",
+                "output": "daca8ec96a16727216aaaff01f5698e6d6b8ebcbc33f89a41f172883d09e6e55",
+                "stderr": "",
+                "stdout": [
+                  "ready 1.07142857142857127e-2",
+                  "rated 512"
+                ],
+                "timestep_bound": 0.010714285714285713
+              },
+              "residual_rms": 3.656043211403861e-15,
+              "time": 0.5
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.021446609406724382,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492379,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.02144660940672548,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.5522847498307928,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.035744349011207266,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.761423749153964,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.03574434901120987,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492377,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.04289321881345032,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.1045694996615816,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.04289321881345312,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.313708498984754,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "a67eae80ba11fb695caf8a0e3a08c98507498e54f5526dccbf597c7c4c63a2f4",
+                "output": "a0d696bdca6805a1d8223679c6f5f12085c7b4749883c14a1be8962c3c6f7761",
+                "stderr": "",
+                "stdout": [
+                  "ready 1.07142857142857127e-2",
+                  "rated 512"
+                ],
+                "timestep_bound": 0.010714285714285713
+              },
+              "residual_rms": 2.5611569256077394e-15,
+              "time": 0.625
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.02144660940672649,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492379,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.021446609406726005,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.552284749830794,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.03574434901121215,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.7614237491539635,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.035744349011209035,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.6568542494923735,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.042893218813452094,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.104569499661585,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.04289321881345328,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.313708498984747,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "3b7b9a98e9e93e293fb8e5e404de6fa6fa36d421a1572acf6cf5aeb2de1c575e",
+                "output": "7e270a915d747b44a03f6d61a4e7c728fb84edddb836b8ff9de40ff707a1cd39",
+                "stderr": "",
+                "stdout": [
+                  "ready 1.07142857142857127e-2",
+                  "rated 512"
+                ],
+                "timestep_bound": 0.010714285714285713
+              },
+              "residual_rms": 4.142160786881179e-15,
+              "time": 0.75
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.02144660940672838,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492378,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.021446609406727418,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.5522847498307923,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.03574434901121215,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.761423749153952,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.03574434901120839,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492377,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.042893218813449596,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.104569499661586,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.04289321881345436,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.313708498984752,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "aafe3f1b5b03b34d72c1371f76d7ea8ce00675bdad98f258c8e42b040c6c9104",
+                "output": "b8025b39d2d2e74882078dc649053cecfe2b2813e1f230825667e8d89c9d0669",
+                "stderr": "",
+                "stdout": [
+                  "ready 1.07142857142857127e-2",
+                  "rated 512"
+                ],
+                "timestep_bound": 0.010714285714285713
+              },
+              "residual_rms": 4.84179004689618e-15,
+              "time": 0.875
+            }
+          ],
+          "compact-upwind-point-v1": [
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.1715728752538106,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492378,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.1715728752538106,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.5522847498307917,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.28595479208968433,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.761423749153966,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.2859547920896863,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.6568542494923735,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.3431457505076203,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.104569499661584,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.34314575050761964,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.313708498984754,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "bffc663994637b7362ac0d78012bb28a6dafcb7ea0d7960069fd2bc16082de59",
+                "output": "ae7dd04796b1664c81fdb293ffbb75de87429a8d1bc7e2197dd119ddf3bd8c5d",
+                "stderr": "",
+                "stdout": [
+                  "ready 1.07142857142857127e-2",
+                  "rated 512"
+                ],
+                "timestep_bound": 0.010714285714285713
+              },
+              "residual_rms": 3.960136237337691e-15,
+              "time": 0.0
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.17157287525381015,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492379,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.17157287525381001,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.5522847498307932,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.2859547920896847,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.761423749153963,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.2859547920896855,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492377,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.34314575050761853,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.1045694996615874,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.34314575050761964,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.313708498984756,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "416d9572d31d8d02c88dff5454bfa8723f7e433a05c4a4684b7cc071b62b6c47",
+                "output": "c406372666490abfcf6bd5fbe4696f8f598f06dacf9e64853ebebfb0f421c158",
+                "stderr": "",
+                "stdout": [
+                  "ready 1.07142857142857127e-2",
+                  "rated 512"
+                ],
+                "timestep_bound": 0.010714285714285713
+              },
+              "residual_rms": 2.545736991983772e-15,
+              "time": 0.125
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.1715728752538106,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492378,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.1715728752538115,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.5522847498307932,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.2859547920896844,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.761423749153961,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.28595479208968483,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492374,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.3431457505076212,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.1045694996615842,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.34314575050761753,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.313708498984747,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "1c4a840c2eae1f72680c9b2ba00b94853a39a3869e07aac0fd86a403debae595",
+                "output": "c4fbe8db71ffdaf7db0f69ca064e6f7cfff42228d80107e9a4d49b930788792c",
+                "stderr": "",
+                "stdout": [
+                  "ready 1.07142857142857127e-2",
+                  "rated 512"
+                ],
+                "timestep_bound": 0.010714285714285713
+              },
+              "residual_rms": 3.857584869583891e-15,
+              "time": 0.25
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.1715728752538091,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492381,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.17157287525380888,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.5522847498307908,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.28595479208968344,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.76142374915396,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.2859547920896821,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.65685424949238,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.3431457505076194,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.1045694996615856,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.34314575050762036,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.313708498984754,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "731e9c68f255a3ee7dc6f19830b32cca5cc771107a9a1facf509f2c9e8bb1bd5",
+                "output": "cb14c9cb4f6770af9c226e24f0b094f97702e6d6b859686a32a88a00f50dc22f",
+                "stderr": "",
+                "stdout": [
+                  "ready 1.07142857142857127e-2",
+                  "rated 512"
+                ],
+                "timestep_bound": 0.010714285714285713
+              },
+              "residual_rms": 2.7718742172880274e-15,
+              "time": 0.375
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.17157287525381038,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492378,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.17157287525381074,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.5522847498307935,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.2859547920896821,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.761423749153964,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.2859547920896845,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.6568542494923815,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.34314575050761675,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.1045694996615816,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.3431457505076213,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.313708498984761,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "761bd9f8622b58c18b4e9dbb8bd96efc08f62af77e37b0df3d6f1a91bc9b713e",
+                "output": "2379ada31aea9a7def7cb30dc99923b95687c9cdcf60a061076659cc9d03a69e",
+                "stderr": "",
+                "stdout": [
+                  "ready 1.07142857142857127e-2",
+                  "rated 512"
+                ],
+                "timestep_bound": 0.010714285714285713
+              },
+              "residual_rms": 3.4004615776913486e-15,
+              "time": 0.5
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.17157287525380938,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492381,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.17157287525380904,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.5522847498307928,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.28595479208967944,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.761423749153967,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.28595479208968383,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492376,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.34314575050761764,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.104569499661585,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.34314575050761953,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.313708498984754,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "a67eae80ba11fb695caf8a0e3a08c98507498e54f5526dccbf597c7c4c63a2f4",
+                "output": "f3dfc2d40f21f83c2e0f75ca23c52f4a45d09d1f00f1d98d45a866c75204badd",
+                "stderr": "",
+                "stdout": [
+                  "ready 1.07142857142857127e-2",
+                  "rated 512"
+                ],
+                "timestep_bound": 0.010714285714285713
+              },
+              "residual_rms": 2.544187699838984e-15,
+              "time": 0.625
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.17157287525381149,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492377,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.1715728752538092,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.5522847498307946,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.28595479208968655,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.7614237491539635,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.2859547920896828,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492376,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.34314575050761853,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.104569499661583,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.3431457505076203,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.313708498984749,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "3b7b9a98e9e93e293fb8e5e404de6fa6fa36d421a1572acf6cf5aeb2de1c575e",
+                "output": "aa6d57ec0dc51d0119d382192e3a8d740a3277ed756c40b1213b90326381afe0",
+                "stderr": "",
+                "stdout": [
+                  "ready 1.07142857142857127e-2",
+                  "rated 512"
+                ],
+                "timestep_bound": 0.010714285714285713
+              },
+              "residual_rms": 3.656678378666945e-15,
+              "time": 0.75
+            },
+            {
+              "modes": [
+                {
+                  "component": 0,
+                  "decay": 0.1715728752538105,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492377,
+                  "sign": -1
+                },
+                {
+                  "component": 0,
+                  "decay": 0.17157287525381051,
+                  "exact_frequency": -1.5707963267948966,
+                  "frequency": -1.5522847498307915,
+                  "sign": 1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.285954792089683,
+                  "exact_frequency": 7.853981633974483,
+                  "frequency": 7.761423749153973,
+                  "sign": -1
+                },
+                {
+                  "component": 1,
+                  "decay": 0.2859547920896824,
+                  "exact_frequency": -4.71238898038469,
+                  "frequency": -4.656854249492375,
+                  "sign": 1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.34314575050761875,
+                  "exact_frequency": -3.141592653589793,
+                  "frequency": -3.1045694996615842,
+                  "sign": -1
+                },
+                {
+                  "component": 2,
+                  "decay": 0.343145750507621,
+                  "exact_frequency": -9.42477796076938,
+                  "frequency": -9.313708498984754,
+                  "sign": 1
+                }
+              ],
+              "receipt": {
+                "input": "aafe3f1b5b03b34d72c1371f76d7ea8ce00675bdad98f258c8e42b040c6c9104",
+                "output": "7b72928b69512b7b5f36f2f26e809094e886a1cb2ac5531c2322fcaf5ccd8ff9",
+                "stderr": "",
+                "stdout": [
+                  "ready 1.07142857142857127e-2",
+                  "rated 512"
+                ],
+                "timestep_bound": 0.010714285714285713
+              },
+              "residual_rms": 4.478170341666679e-15,
+              "time": 0.875
+            }
+          ]
+        },
+        "schema": "openmhd-f01-frozen-modal-rate-v1"
+      },
+      "service": {
+        "inputs": "b2529bea52d2240a604cb655b9b3310d934374e3518311bb5fc61c77fa6f4d98",
+        "outputs": {
+          "rates.json": {
+            "bytes": 30467,
+            "sha256": "5148c80a24792ef9b4d83a398b315a396bc922482b91953ee37ac44e3825cb18"
+          },
+          "rates.npz": {
+            "bytes": 54764,
+            "sha256": "278704032578703ccb440e3d0a060ec9d2b4663e315e8a6c05cb1d60cc786046"
+          }
+        },
+        "spec": "0f692b9caaef2b8d375bdfe892892a7e1892e6722b8332dbbfaa9231ad1cc8ca",
+        "uuid": "d7cef517-fec0-4dbc-89a0-046b26106985",
+        "workflow": "openmhd-f01-cubic-rates-1f48cbdec1bb3dc2.1"
+      }
+    }
+  },
+  "schema": "openmhd-f01-cubic-rate-audits-v1",
+  "source": "bcf5ff846c90e326bfbcf48c3593044ad18fad55"
+}

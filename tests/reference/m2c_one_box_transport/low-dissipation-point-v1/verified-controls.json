@@ -1,0 +1,1341 @@
+{
+  "archive": {
+    "bytes": 3736401,
+    "members": 472,
+    "name": "verified-controls.tar.gz",
+    "sha256": "737194b981dcee43ed7167599405edabd7d4894569f9331f1806ec627d34f50f"
+  },
+  "build": "0db260ba-b179-421d-86e8-d91042c4aeed",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "returncode": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "returncode": 0,
+      "sha256": "dcda4a8e80a625c3074aabe41684ed68af9c3f8266ca3807980c2390f8ef07f4"
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "mhd-vector-pot",
+        "--example",
+        "m2c-one-box",
+        "--message-format=json"
+      ],
+      "returncode": 0,
+      "sha256": "7e3e51398eb18e22d422953908565f3ca9e2bb5f733ffdf7e2fc36660580bda0"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "mhd-vector-pot",
+        "--lib",
+        "--test",
+        "m2c_coupled",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "returncode": 0,
+      "sha256": "c7f15794a2635e915dea374a07acbb6063a52dc9bd119a9128ae83e25300c4be"
+    }
+  ],
+  "controls": {
+    "python": {
+      "mode": "python",
+      "parent": "00f9821d-3969-45ba-8a42-dbc4bfa79b92",
+      "passed": true,
+      "results": {
+        "py0": {
+          "inputs": "429a63ebe3bd0c10d259d26210cca699e39fe9bac9bb38ce314b70f0ae6a9ad0",
+          "outputs": {
+            "unittest.log": {
+              "bytes": 262,
+              "sha256": "dc09bd7ee13f595c3321447ed9c383899e94e1847e291dbc4397a08591675eb4"
+            },
+            "witness.json": {
+              "bytes": 1688,
+              "sha256": "e50cf7a296033358d0bc22c4739f278ee4e9eae8da73d32e89e9d30e987baee0"
+            }
+          },
+          "passed": true,
+          "selector": "test_m2c_one_box.OneBoxEvolutionTests.test_blended_upwind_point_has_an_explicit_transport_schema",
+          "uuid": "66900321-67d3-4963-960d-930a1da0a9bd",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-py0-ff2a6b5.1"
+        },
+        "py1": {
+          "inputs": "e20366c5a7f2f3ded2b187f0b7492dffb517af957f5757e47ece1a368d35acbd",
+          "outputs": {
+            "unittest.log": {
+              "bytes": 292,
+              "sha256": "af51cf3a9e5bf79bf5b10ed0273a5705e0d92dfffb48c0f7e650d06b8f5a49b3"
+            },
+            "witness.json": {
+              "bytes": 1718,
+              "sha256": "5d26162336a5e71a527c4f0636b2bb846da5f43036bbbf25ec4a6dd619c28949"
+            }
+          },
+          "passed": true,
+          "selector": "test_m2c_one_box.OneBoxEvolutionTests.test_compact_donor_requires_explicit_selection_and_distinct_native_output",
+          "uuid": "3ba76bab-04e9-4a57-b69c-9384e54f0cd2",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-py1-09c3b26.1"
+        },
+        "py2": {
+          "inputs": "fbffabb32e584fcc490a9dd0385273a3f74ce87ad1b4098f53e2ad1758abf5f4",
+          "outputs": {
+            "unittest.log": {
+              "bytes": 262,
+              "sha256": "5572589684ec5b1322dc2cc33dfeab3bd9b967df13f9dfdb2f23419df80f359a"
+            },
+            "witness.json": {
+              "bytes": 1688,
+              "sha256": "34911c621fab5c1e33b05af4f1fe13c90a5cc721c4418585d5027f38074c9c78"
+            }
+          },
+          "passed": true,
+          "selector": "test_m2c_one_box.OneBoxEvolutionTests.test_compact_upwind_point_has_an_explicit_transport_schema",
+          "uuid": "e2cdbc51-3fb0-4c15-91f8-0adfd83da3f5",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-py2-f236f38.1"
+        },
+        "py3": {
+          "inputs": "215173e6117dafa91e0d71e4fbcacb9c08208561b2fa9118d001591f71e2a382",
+          "outputs": {
+            "unittest.log": {
+              "bytes": 290,
+              "sha256": "f1189125f1887d3b031571d30667f019404de9b4e18d427a8f843d170347c7ad"
+            },
+            "witness.json": {
+              "bytes": 1716,
+              "sha256": "f126362ae969c7c0654cc5475afdaab3c9caf34e59cb7f15b17019806e363784"
+            }
+          },
+          "passed": true,
+          "selector": "test_m2c_one_box.OneBoxEvolutionTests.test_cubic_reference_measures_independent_box_average_after_one_crossing",
+          "uuid": "3b08bc13-3d6f-4da2-8452-9231732d39fa",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-py3-732ef39.1"
+        },
+        "py4": {
+          "inputs": "c822c31d6da72fae840d4dee2999d09b42c1309501d432fda043d1fe41cd0d1c",
+          "outputs": {
+            "unittest.log": {
+              "bytes": 298,
+              "sha256": "3dbb76f436dc16cb60257b0da84960ef2e6d5cb6fd6436ca5a74c01f2e80ffce"
+            },
+            "witness.json": {
+              "bytes": 1724,
+              "sha256": "9c766cf68ce331cc80ddcca4daa7347cdbb374c4cb4ecec0a9004791f6d77d77"
+            }
+          },
+          "passed": true,
+          "selector": "test_m2c_one_box.OneBoxEvolutionTests.test_irregular_centroid_velocity_from_faces_matches_rebuilt_volume_centroids",
+          "uuid": "35acf707-ce7d-4a8c-bfdb-aca0675c71ef",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-py4-64c3992.1"
+        },
+        "py5": {
+          "inputs": "0c1b462ec56022369429ca63924412c08aa876d6072220bd6721188a7d286950",
+          "outputs": {
+            "unittest.log": {
+              "bytes": 264,
+              "sha256": "dcc20c3d0af0f2acb707a869db8e9f0657136722eec535da97fe4a1aece3477f"
+            },
+            "witness.json": {
+              "bytes": 1690,
+              "sha256": "5d44019390a563233ac1f389643b058910b8f5fe818b1e2aa8e4490275b8abb2"
+            }
+          },
+          "passed": true,
+          "selector": "test_m2c_one_box.OneBoxEvolutionTests.test_low_dissipation_point_has_an_explicit_transport_schema",
+          "uuid": "94c13fcd-8ea2-405e-bbe3-d9cc8a230c7f",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-py5-2701e47.1"
+        },
+        "py6": {
+          "inputs": "71896b8f696a898826e9e0e0c616d4025818f48c4e96b4d39ffb3b726389be47",
+          "outputs": {
+            "unittest.log": {
+              "bytes": 296,
+              "sha256": "e04e3f244875917a605a3342e7b9a406f0dc9a8a472756c99dffe7b68c1fe8fb"
+            },
+            "witness.json": {
+              "bytes": 1722,
+              "sha256": "4140be5c08df0ad37d12ee3386a5adb1f3250c1910c5a3493c0d967cf38de434"
+            }
+          },
+          "passed": true,
+          "selector": "test_m2c_one_box.OneBoxEvolutionTests.test_periodic_shear_is_transverse_in_three_directions_and_preserves_periods",
+          "uuid": "9b7a2187-882e-4117-bd92-325a6cad9d5e",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-py6-192115a.1"
+        },
+        "py7": {
+          "inputs": "10923a5429681513408af7a37da9abf94e342a5dae61a1aae71a44f37d272351",
+          "outputs": {
+            "unittest.log": {
+              "bytes": 264,
+              "sha256": "ab4cc25c9af728528bc3377c0d1a303b3c72d50acd93b8daa46a9db50ed27334"
+            },
+            "witness.json": {
+              "bytes": 1690,
+              "sha256": "ce891e4626de3b337c54fb5c594c8c8a24810e4f79692231fe450d1ead2179f5"
+            }
+          },
+          "passed": true,
+          "selector": "test_m2c_one_box.OneBoxEvolutionTests.test_quadratic_face_uses_distinct_report_and_native_schemas",
+          "uuid": "04450c36-6eed-4c90-9613-f5f8adf6fe3b",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-py7-40f9059.1"
+        },
+        "py8": {
+          "inputs": "63b39da57d326749d54cc1de4b64c6bf4994f128b6fd35371d0512049556e0eb",
+          "outputs": {
+            "unittest.log": {
+              "bytes": 302,
+              "sha256": "31122cff77700a4ef701e7cd5a0d77f0647318754c69bd134b80a4c6a5e97e76"
+            },
+            "witness.json": {
+              "bytes": 1728,
+              "sha256": "aaa92cbd812662a4f200f6d54fc5d488d3e9d4d7ece2256fcbedfb3fffc081d3"
+            }
+          },
+          "passed": true,
+          "selector": "test_m2c_one_box.OneBoxEvolutionTests.test_translated_irregular_integral_is_periodic_and_preserves_the_harmonic_mean",
+          "uuid": "025112e4-0068-4290-9336-35c75437b250",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-py8-826eda2.1"
+        },
+        "py9": {
+          "inputs": "b1a09bbd34ccd249f6bc0ef5289ff9beda10bcb1fdb552f0f675ce56d45a52b0",
+          "outputs": {
+            "unittest.log": {
+              "bytes": 274,
+              "sha256": "2aaf73638fa998e0bcb0ac160344c0541cdb1f1fb45aa25b9d2beaecfe238de2"
+            },
+            "witness.json": {
+              "bytes": 1700,
+              "sha256": "b270bec7af4e31783304af75e8983f37dd3e1fc4c4bc23a6321bd563d76d1a29"
+            }
+          },
+          "passed": true,
+          "selector": "test_m2c_one_box.OneBoxEvolutionTests.test_uniform_velocity_boost_is_recovered_on_every_irregular_cell",
+          "uuid": "a08e3b73-df86-47d9-9014-6d14f02e8b10",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-py9-4a39a28.1"
+        }
+      },
+      "source": "1ac1e48f9db0948c9c48716eb4a730c813001585"
+    },
+    "rust": {
+      "mode": "rust",
+      "parent": "0db260ba-b179-421d-86e8-d91042c4aeed",
+      "passed": true,
+      "results": {
+        "integration00": {
+          "inputs": "19f3a39e859290ca9f78c0880e3d6407d5f2b3c3c949903890e28d05f0313031",
+          "outputs": {
+            "result.json": {
+              "bytes": 829,
+              "sha256": "77efc506ece0cd293555f3131e8a4335b4abecf0cf0a028b1aaf68e3c96ad36c"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 151,
+              "sha256": "1c4dfb00e8aee86507337b04d09eb7655da3645e74a1c72dd0fef777ea244876"
+            }
+          },
+          "passed": true,
+          "selector": "finite_step_preserves_uniform_gas_and_advances_constant_gauge",
+          "uuid": "fcba4da2-b9b3-4717-a6ff-2533e1335f18",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration00-c33a2bf.1"
+        },
+        "integration01": {
+          "inputs": "0fc6d0be23c1dd7bdde145183aac2e02595227c23086e13c39f616066c661626",
+          "outputs": {
+            "result.json": {
+              "bytes": 863,
+              "sha256": "32480b80531740b531e47cdbb529100a3cf4ce71604346c49ca43582536b8441"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 171,
+              "sha256": "b110ecd1ce0eb731cb7798dc8287322fb02947a9ba4b5bc2d9edaac370b474b0"
+            }
+          },
+          "passed": true,
+          "selector": "kinematic_transport::an_independent_joint_velocity_boost_preserves_the_reduced_transport_update",
+          "uuid": "5337af13-38c1-410e-81ee-f445ae475ce0",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration01-4b372ee.1"
+        },
+        "integration02": {
+          "inputs": "25a345a1f627acdb816a4025b5308157faab2dbc2570c15c61d8fb66556ac885",
+          "outputs": {
+            "result.json": {
+              "bytes": 860,
+              "sha256": "26574f4de80f585fc4301d651791bedda327081502c4817ca9058040a7f2d044"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 172,
+              "sha256": "f506e02cb1b599aa03af107ee397a1b652131bea807f3715d1f6545fa5da6004"
+            }
+          },
+          "passed": true,
+          "selector": "kinematic_transport::blended_upwind_point_reproduces_the_local_quadratic_rate_on_unequal_cells",
+          "uuid": "36493de8-6841-4ef0-850f-f0a2d4c6be6b",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration02-515fd92.1"
+        },
+        "integration03": {
+          "inputs": "1f5648dea6dd4b30ae8a8e26233a29e676086c5b4a276571975e6600809a2d08",
+          "outputs": {
+            "result.json": {
+              "bytes": 866,
+              "sha256": "385ff9535cbc46e273c498346ea144a13bfbdc9e68cd4cdb601d22e20f73cba3"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 175,
+              "sha256": "1a419b5e2ccfeb8642d5064cc1979e0551f45f083558a87a6dad4c7734cf1456"
+            }
+          },
+          "passed": true,
+          "selector": "kinematic_transport::blended_upwind_point_retains_boost_covariance_and_separates_rigid_gauge_motion",
+          "uuid": "6b170649-0b56-4728-8ece-34f77c23542e",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration03-5b92fc1.1"
+        },
+        "integration04": {
+          "inputs": "6836059c55c75a0fe244cf4697560587cf1142a3844298a0559996b7eadb29fc",
+          "outputs": {
+            "result.json": {
+              "bytes": 856,
+              "sha256": "a3fb5eccd9a23ffe65e496c87e7b17ca4cc5d5d6d5aac43833f306a0ee76ad37"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 171,
+              "sha256": "69f688212ab8f294282d507440d63cdda6a2fa4c9377c91d756375dd20f8192c"
+            }
+          },
+          "passed": true,
+          "selector": "kinematic_transport::blended_upwind_point_uses_the_cubic_exact_stencil_for_both_flow_signs",
+          "uuid": "63f8b843-6513-448c-84b6-b5f5b13d11c4",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration04-ece0249.1"
+        },
+        "integration05": {
+          "inputs": "96495713d7db83764a8ff677547dbe26ce745aec91946d0b0a52e2888a6c0ce9",
+          "outputs": {
+            "result.json": {
+              "bytes": 863,
+              "sha256": "98af382164a26aefd1b7826675307e0971dae337f8cb4a148e744db30ff361f0"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 175,
+              "sha256": "a210d55294905fbdc8a6b57039df42bb4027e6dcf3b20c3696e6cced077d94bb"
+            }
+          },
+          "passed": true,
+          "selector": "kinematic_transport::compact_donor_advances_a_distinct_field_and_respects_a_joint_velocity_boost",
+          "uuid": "62c00680-fc65-46cf-85da-99ce65b1ca85",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration05-328bad3.1"
+        },
+        "integration06": {
+          "inputs": "b06ffb21b5c60a9c91cdd2502e8feff1ce31e001c3b1c46163df7f4c01f44c83",
+          "outputs": {
+            "result.json": {
+              "bytes": 867,
+              "sha256": "7d617cb4132861f4aaba99099fedce77c9042c4e3b0d29ba9eb22935784d325c"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 174,
+              "sha256": "791fd58915fe969c400179a9cb9592960ba2a3ef757574c62f27ce256a2fbe06"
+            }
+          },
+          "passed": true,
+          "selector": "kinematic_transport::compact_rigid_transport_preserves_the_field_and_rejects_mixed_endpoint_profiles",
+          "uuid": "85ea7a42-38a4-4652-b3c2-139c86229b2e",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration06-bc5d1b7.1"
+        },
+        "integration07": {
+          "inputs": "35387d3c15a14106b64ac6bc06d3a727c300dd27fd457f3ef4b4fbb5293cbacf",
+          "outputs": {
+            "result.json": {
+              "bytes": 861,
+              "sha256": "b74e70d4b8060582429350070264f4f2f7592e5bea8bfdbdd53b01fbcaf21d77"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 171,
+              "sha256": "3068a9339f0e3c3031e882cde761b3d703bdc7dbf0b98b36aa6b1a7d11aac75c"
+            }
+          },
+          "passed": true,
+          "selector": "kinematic_transport::compact_upwind_point_reproduces_the_local_quadratic_rate_on_unequal_cells",
+          "uuid": "d9ff1de5-9cd6-4e88-8a3f-f7f3bc6c34ba",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration07-f95368d.1"
+        },
+        "integration08": {
+          "inputs": "6d7ad18d59a06832165bd45a45867b10273a6d0f1bbbf5286767db0b6e17d987",
+          "outputs": {
+            "result.json": {
+              "bytes": 866,
+              "sha256": "1c310a3db1cd71dae20121e2dd806a8a1200e4df8b993b804b3009b608e49540"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 175,
+              "sha256": "2300c12f5e4e76163a29255d6fc8f9bcb82a653e84a94fc2e2c3e040aa7ec2b0"
+            }
+          },
+          "passed": true,
+          "selector": "kinematic_transport::compact_upwind_point_retains_boost_covariance_and_separates_rigid_gauge_motion",
+          "uuid": "04bb3743-95a4-4741-969a-db9bb2db7b60",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration08-b03c7e9.1"
+        },
+        "integration09": {
+          "inputs": "b423ce21a244721e4c1ce8eb44b7fccd3d2d0c6cfdee8005eaa3461bc642b8b3",
+          "outputs": {
+            "result.json": {
+              "bytes": 856,
+              "sha256": "64810155820a282ddca655b8546c9a1b512d1776e73cfc369ce7fb6c61fc497a"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 170,
+              "sha256": "cf80190f73b0a57b32b08287b731369960e63f7efe0f2ddd93c3e2b15203ff47"
+            }
+          },
+          "passed": true,
+          "selector": "kinematic_transport::compact_upwind_point_uses_the_cubic_exact_stencil_for_both_flow_signs",
+          "uuid": "a30fa62a-72ff-48ec-8a3b-49160119b285",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration09-e75ffff.1"
+        },
+        "integration10": {
+          "inputs": "acdeb03676e9baeb215d023e64cc664105169c0b9c1435f7a1d00c19046130a9",
+          "outputs": {
+            "result.json": {
+              "bytes": 863,
+              "sha256": "19277124d48650a5a808e63201ee97c5b1fb243d4c9ea5d22a3ab58406aa46b3"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 171,
+              "sha256": "8272cc663123b6ecfa398e9252df0be0a90293f3aa6656fbb45c2f8b062bb3e9"
+            }
+          },
+          "passed": true,
+          "selector": "kinematic_transport::frame_offset_and_harmonic_source_give_the_complete_uniform_electric_source",
+          "uuid": "0110aaaf-72b6-430b-8e1e-99f0427e183b",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration10-8f556c0.1"
+        },
+        "integration11": {
+          "inputs": "40760c52fdd4038765cab7a99004723dd5cb175939ee5a38cbbefb148c7c8e51",
+          "outputs": {
+            "result.json": {
+              "bytes": 857,
+              "sha256": "06c66473a11567bf6cd7496ed8aa97b8ff6ae347cfab13a3814f0810b4a98e2c"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 167,
+              "sha256": "5bf1ea597b992d183082920ef31469d45f54e26c7fde0508bcaabcd1b58277c2"
+            }
+          },
+          "passed": true,
+          "selector": "kinematic_transport::incompatible_endpoint_and_invalid_input_are_rejected_before_an_update",
+          "uuid": "0abed09d-863a-4878-b4e0-a3574bdf56e0",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration11-e06449b.1"
+        },
+        "integration12": {
+          "inputs": "f067cb02b35f967f11e4933dfcaa71bfa2bcaf9ac3fb417fc7ae9caf0a01239f",
+          "outputs": {
+            "result.json": {
+              "bytes": 864,
+              "sha256": "a0e1793bfb86681482507c93a8486d84329f7ddd79be02854d060a47cb85593e"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 176,
+              "sha256": "8cd01a7f642a3263f8c3e83e37bbe9e2e0326f42a9595b19fd14f68ff4f3c25a"
+            }
+          },
+          "passed": true,
+          "selector": "kinematic_transport::low_dissipation_point_has_one_thirty_second_upwind_damping_for_both_flow_signs",
+          "uuid": "de8616ca-2469-4ab9-82ee-0535bda4060a",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration12-f148325.1"
+        },
+        "integration13": {
+          "inputs": "c7f40f83b5e475d98ca2abdce6851f154fcf9eb614b1e2e28bfd78b20eb7927c",
+          "outputs": {
+            "result.json": {
+              "bytes": 862,
+              "sha256": "2066269d0d9b8127dafa2077ee50a90f87b0c02a5b908ee15b1b92fb8a0ee748"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 170,
+              "sha256": "d2800f4ad0babf8bf2660b777e9744af6eac13987251201463778339bdc077ad"
+            }
+          },
+          "passed": true,
+          "selector": "kinematic_transport::low_dissipation_point_reproduces_the_local_quadratic_rate_on_unequal_cells",
+          "uuid": "4b98ce27-2a93-4d0c-906a-68a9fb3dfbd1",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration13-f4dc9b5.1"
+        },
+        "integration14": {
+          "inputs": "730733d5e29588e8ddc4229ddc9b09deb702705eda4cd9ae1e57e39ce981fe35",
+          "outputs": {
+            "result.json": {
+              "bytes": 867,
+              "sha256": "ea808b67305ab62755ed943c229f31da26d43fb9a61c2b0f7149794c468609b2"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 175,
+              "sha256": "a06ca7f17ff66032c51a75915699be4dc1c801b4a3163aed0c31db2aec57a152"
+            }
+          },
+          "passed": true,
+          "selector": "kinematic_transport::low_dissipation_point_retains_boost_covariance_and_separates_rigid_gauge_motion",
+          "uuid": "243d6a30-40d1-4f59-b13e-0b818215e19d",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration14-6020524.1"
+        },
+        "integration15": {
+          "inputs": "aded7ac906c355540c390d5b5384787f3b4c0e5219c79db37b0c2b6717a7b75e",
+          "outputs": {
+            "result.json": {
+              "bytes": 858,
+              "sha256": "5988f65d8610de67e84c3bb4f45a6f11371d7e07f06e760c87406a0bc24a5bbe"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 168,
+              "sha256": "60d6be65e316672cfd4f97ff66f4ba861d6f12e4b684f3c0264a7f68561be1bd"
+            }
+          },
+          "passed": true,
+          "selector": "kinematic_transport::nonrigid_step_uses_actual_centroid_motion_and_reevaluates_the_endpoint",
+          "uuid": "d60a0297-066c-4fec-b0df-7785fea342f5",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration15-b27a1f1.1"
+        },
+        "integration16": {
+          "inputs": "4decd4c01fd2a49b0998b38f4bd5eae0b4d948a9f397a77b61371d41dfc1f76b",
+          "outputs": {
+            "result.json": {
+              "bytes": 855,
+              "sha256": "1b1ac43847a79c7f48dff447af04ffa7d4fc6aebb814d043c163459e750a8cf5"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 164,
+              "sha256": "bf1f3a34af0657a0ab9a1e76a4f19a46731147dbac880c426257a98ae674c557"
+            }
+          },
+          "passed": true,
+          "selector": "kinematic_transport::quadratic_face_reproduces_the_local_quadratic_rate_on_unequal_cells",
+          "uuid": "29d5c2d5-10dd-4b12-bfec-f4c1b348136e",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration16-cb57520.1"
+        },
+        "integration17": {
+          "inputs": "302a363e96b9c767d9d9fc3a3eeca66a9e5402d2cd694d3dab44b7d315b73fbf",
+          "outputs": {
+            "result.json": {
+              "bytes": 860,
+              "sha256": "e90968fa660e51b5ffffa59153b499c71d3bb124b784e735f294613bcdb1e9ad"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 169,
+              "sha256": "b5781dc045404c9e32f04bfba9c06f09a304307c61e229ee18915c3bb48a33ab"
+            }
+          },
+          "passed": true,
+          "selector": "kinematic_transport::quadratic_face_retains_boost_covariance_and_separates_rigid_gauge_motion",
+          "uuid": "fc9c6ba6-16f4-45b0-a5b1-cab41ffc050f",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration17-94f6522.1"
+        },
+        "integration18": {
+          "inputs": "629242911dc22a2196946ad48bab4893f1bb375d0ef744f671e7e5b91d253067",
+          "outputs": {
+            "result.json": {
+              "bytes": 872,
+              "sha256": "11199cbb4cecad190f249e4785d2251624d5fb43af9c7c64a6f6454135c0faaa"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 178,
+              "sha256": "73392fe7fec739e55dedb0a8eba9720fef5427959b6c2fc5e4c854786cf2618f"
+            }
+          },
+          "passed": true,
+          "selector": "kinematic_transport::rigid_nonuniform_cells_preserve_all_potentials_and_magnetic_components_over_one_box",
+          "uuid": "008ead44-a6b6-4aeb-8c1b-4b821b950460",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration18-a38bec7.1"
+        },
+        "integration19": {
+          "inputs": "8a65f16420e873e9e48b22ea4f802511553b5aed655e7830b037bf3fbc6356a0",
+          "outputs": {
+            "result.json": {
+              "bytes": 843,
+              "sha256": "4a0a5f4618008a1e44b9e43df94ca8f9b9bc43bc10298c9f5618747db57d8cfe"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 160,
+              "sha256": "40aef9c348d0d0127b655e9dd9b49152ce589370bf3c543ed1b0c35f1807f76d"
+            }
+          },
+          "passed": true,
+          "selector": "ledger::finer_bins_split_at_step_boundaries_and_keep_periodic_images_separate",
+          "uuid": "f5f0b2ce-bd17-4a17-aa1a-10dc4dab875b",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration19-367584c.1"
+        },
+        "integration20": {
+          "inputs": "2f2743d8901073dba5181346c63cc46366c64ff7dd0aa9f0ef8590f5faed3829",
+          "outputs": {
+            "result.json": {
+              "bytes": 823,
+              "sha256": "22cff2c81d738e0e8e7f3a989f03fc6c293ae9a7dd293e4800acdb613be36b31"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 147,
+              "sha256": "290a057b4233b000223f245aa1d45026c4b717c0a9b6b5244e341f09d7989242"
+            }
+          },
+          "passed": true,
+          "selector": "ledger::invalid_bins_and_mixed_trajectories_are_rejected",
+          "uuid": "d6448878-41be-45e7-934c-3044a53d9241",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration20-40fd698.1"
+        },
+        "integration21": {
+          "inputs": "cd03b9562720855e9ef036b19b3c3c118273a1893eed7308aee4e3baf365bb7b",
+          "outputs": {
+            "result.json": {
+              "bytes": 850,
+              "sha256": "55f16a650bbf7b1986d07ebb68d9f81a89de6556950df885c1a6d5775c276e1d"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 215,
+              "sha256": "23c3608d259d4c91e47ebdf1ed06a66b301d3aba763bd787cbd192a3e94e3daf"
+            }
+          },
+          "passed": true,
+          "selector": "ledger::physical_flux_and_independent_gcl_reconstruct_all_eight_corrected_exchanges",
+          "uuid": "3b1b2f37-fb06-49ff-8cce-0c45f138e7e1",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration21-0f14583.1"
+        },
+        "integration22": {
+          "inputs": "ab3942feb6054395feeaac7454f4bb6a66e8d8bcc0b98a05a25cf12a708a6291",
+          "outputs": {
+            "result.json": {
+              "bytes": 837,
+              "sha256": "e5bdaecec20809ad6491dd041b1863dbfabc2d4386b6ad67ee0c2dca7f7eb296"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 224,
+              "sha256": "ba0b9d2f3a71ac28aeca4776c3d4da94733b30d53c3854809139ac6bf27e1609"
+            }
+          },
+          "passed": true,
+          "selector": "ledger::recorded_mass_rates_use_stage_areas_and_the_moving_face_frame",
+          "uuid": "2e2caaf4-d330-43bd-bc91-ad1b3916c78f",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration22-d304e29.1"
+        },
+        "integration23": {
+          "inputs": "47e7f9b416e4aa0fc8109922f03fb4290041536d3bd26a99f71e034336d20550",
+          "outputs": {
+            "result.json": {
+              "bytes": 832,
+              "sha256": "eeff4f898ceb049c4adf67236cda072e2b64af664ec88e64bbcaa431060abd68"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 254,
+              "sha256": "3bc46d8520a32636b0922cb885ea47e1b13bee1d74cefbf44e6ebc6b7413b2b1"
+            }
+          },
+          "passed": true,
+          "selector": "ledger::two_active_steps_reproduce_cell_gas_and_induction_budgets",
+          "uuid": "d9a85b73-65ae-412a-a379-91ee7e523ac6",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration23-ba9d953.1"
+        },
+        "integration24": {
+          "inputs": "e087ac72113ff06500e295eca17b558b798487a0fd59830807e4e3fb81bfae0e",
+          "outputs": {
+            "result.json": {
+              "bytes": 822,
+              "sha256": "6d16947e9973c4e98c47754e6dce55ec4d0ece0bb96359ddb4868b98aae4cce1"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 150,
+              "sha256": "495a413780ca080f9b32c14b11e2d38ea65675ed9b1560143cd6a9b77792e0e2"
+            }
+          },
+          "passed": true,
+          "selector": "nonpositive_thermal_energy_is_rejected_at_initialization",
+          "uuid": "f11cdea1-b355-4bfb-857f-c3ef3f5210f4",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration24-790d4d9.1"
+        },
+        "integration25": {
+          "inputs": "d3b150b81a2244cb72776cf2f10f82199a2e4bf3cfc78815bcad46ee48673471",
+          "outputs": {
+            "result.json": {
+              "bytes": 826,
+              "sha256": "1a2081c3bb2813b071fb782c0f38eccf5cff69c182f96654b84d9fdc79ccf34c"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 150,
+              "sha256": "20eb3bc773ffb370ed69a948b1bc78d8caf9e5a904972a28180bf29822b72ab6"
+            }
+          },
+          "passed": true,
+          "selector": "rejected_timestep_preserves_state_origin_gauge_and_geometry",
+          "uuid": "30d171fa-e6f4-48cb-90e6-5e3ec831f90a",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration25-6bdd480.1"
+        },
+        "integration26": {
+          "inputs": "7f6ab2ec1fb60119edf24b95d1f32aed67f1a368ab02f29fee4a3696a91ff68b",
+          "outputs": {
+            "result.json": {
+              "bytes": 837,
+              "sha256": "63145a809a6f81343a287af6cfef24639fbd26ee53cdc6aacc0b2dcc6ce57dcf"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 156,
+              "sha256": "1852e621b0318cfb29d73fb1d0ed8de3b14af07c2edab4a91e254a072a64b722"
+            }
+          },
+          "passed": true,
+          "selector": "restart::corrupt_truncated_and_foreign_format_checkpoints_are_rejected",
+          "uuid": "1ce1bbee-0ae9-47ce-8d7a-a854c034a83f",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration26-e569234.1"
+        },
+        "integration27": {
+          "inputs": "f1171f9ebdfbee7be0a9c2be199cb89d64046963a93bd75dfa3edb4a8117907f",
+          "outputs": {
+            "result.json": {
+              "bytes": 848,
+              "sha256": "b95b731790bfa8b523e11e3f57460716a7a7c1e6ee2076ef771284587228bd2a"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 163,
+              "sha256": "a55bd9894233cd9cbaeee741f976cd4f7bee141c552066a2cacb4a26095f4c4b"
+            }
+          },
+          "passed": true,
+          "selector": "restart::exact_restart_rebuilds_new_epoch_and_matches_every_subsequent_checkpoint",
+          "uuid": "38d789b4-c90f-4d60-ba8c-10dcedbf9d52",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration27-f44d356.1"
+        },
+        "integration28": {
+          "inputs": "f7f58a743319db4bec1440eee3b029240a5e1e1df7f3676e054183f67594d1c3",
+          "outputs": {
+            "result.json": {
+              "bytes": 839,
+              "sha256": "48bb608748120b0c9bdd2a10e387bd6b8517cd52c116942c00c06803d2edcaa5"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 157,
+              "sha256": "e0c02ec9fc0ec760b6958085e425a70e88816f2fd76409b219cb6c36f4d9e4b3"
+            }
+          },
+          "passed": true,
+          "selector": "restart::rejected_trial_keeps_persisted_origin_gauge_and_accepted_budget",
+          "uuid": "74ed6e06-6888-44a4-8f40-5b96826b9c2a",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration28-1736ef0.1"
+        },
+        "integration29": {
+          "inputs": "f219a66b938ad360deeab2b6e1ad1b177bcbc787ccd09abd9ef0d325eca30b36",
+          "outputs": {
+            "result.json": {
+              "bytes": 840,
+              "sha256": "7afea458e258a15e187a5748078a7dbcb7489916237600bd5ae9326335ed0e17"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 161,
+              "sha256": "d2aad15ffdbd9da21b62f49ed00db5e9e48d00b070f5f35cc455b188b557266c"
+            }
+          },
+          "passed": true,
+          "selector": "restart::valid_outer_checksum_cannot_hide_an_inconsistent_rebuild_witness",
+          "uuid": "81037d9b-ff25-445d-9fd9-9ae9428302de",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration29-af509be.1"
+        },
+        "integration30": {
+          "inputs": "9aa61ecc3b87d3d967521c6563531cf854b5f1e868d5fbef1d9e2e8f8e0246f7",
+          "outputs": {
+            "result.json": {
+              "bytes": 827,
+              "sha256": "bd28c21f1c87de0a2cde54ac6bff31a37d8adba63168be9dcff220859fb4fb54"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 150,
+              "sha256": "f1e04fc53ccbe595bf2fb9ca1db363b9219bf60193a1c1dd6573ab21e5a5acc3"
+            }
+          },
+          "passed": true,
+          "selector": "spatial::grounded_sparse_ring_matches_exact_inverse_row_sum",
+          "uuid": "61807d13-72e2-4dbf-a210-ef42c1e85a48",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration30-8caf0b7.1"
+        },
+        "integration31": {
+          "inputs": "cc655590cebc1d7aa434f93f634aa208ce4a35243ccc188af7d1bc25d05673c4",
+          "outputs": {
+            "result.json": {
+              "bytes": 828,
+              "sha256": "add518cfb9b440fec333bfa3541564fefeddaa7d4be0e859fd02114a0ee63dce"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 151,
+              "sha256": "5834d609a16b1878a279ee2c1aed93377d687a5f01beba600e7d051378d86961"
+            }
+          },
+          "passed": true,
+          "selector": "spatial::incomplete_product_and_invalid_catalogs_fail_closed",
+          "uuid": "58403c4b-281f-4ec6-a22a-93e48abf9f6b",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration31-f1ee2ec.1"
+        },
+        "integration32": {
+          "inputs": "cbe43b242b2e0778f5f8fc639996dd1cf507737fca04cc5718345fbdf7f2ef7b",
+          "outputs": {
+            "result.json": {
+              "bytes": 829,
+              "sha256": "008dcd793955fb05c54d94a19351fc5365cefcf2053f4bbfba7ec7131b2ae52c"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 150,
+              "sha256": "e075eb69ddcc182e66d435e23ae9b69abc10fb4cadef9322515b328c28652f66"
+            }
+          },
+          "passed": true,
+          "selector": "spatial::large_product_retains_all_cells_faces_and_reciprocals",
+          "uuid": "6d736f23-cde1-4fc4-9895-9780d87601bc",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration32-3b9d2fe.1"
+        },
+        "integration33": {
+          "inputs": "0a5f5f2c7b16ff38005dc3245f1ace7918f4b8611861af322ceed8154dafc900",
+          "outputs": {
+            "result.json": {
+              "bytes": 841,
+              "sha256": "0a6b8da6331e35c52acc1b343cf1ca7166a0a602b3c06cfda7ca4caa733d6d70"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 159,
+              "sha256": "4936bd312342bbf005df22b633f898dece1560a312b6a77b1df4a948f9923abd"
+            }
+          },
+          "passed": true,
+          "selector": "spatial::product_matches_all_pairs_oriented_support_and_motion_across_seams",
+          "uuid": "a2afe077-57fd-414b-a2ee-6587f43273f8",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration33-96be63a.1"
+        },
+        "integration34": {
+          "inputs": "fe1334bf0555002926f43e5526c5197ea1acbd6e6ab8a1a141cc88afcc24a673",
+          "outputs": {
+            "result.json": {
+              "bytes": 825,
+              "sha256": "cb6309d220ef508a6586edcdcbb3cbd6de90890e7b41921f33abcb0f5c23e43e"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 152,
+              "sha256": "3159c5ca89f6dc41ae61fcd4aa7879a49dfed7051cb6e2f6e42203a50c4ac9ec"
+            }
+          },
+          "passed": true,
+          "selector": "spatial::product_matches_periodic_self_and_two_plane_images",
+          "uuid": "c5f78fc7-0941-4366-9b14-1a11f2902c56",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration34-4018c25.1"
+        },
+        "integration35": {
+          "inputs": "5ba1f2a24340a197e028dc79a4b724c846194846ee4564337f143adaf2a3529b",
+          "outputs": {
+            "result.json": {
+              "bytes": 833,
+              "sha256": "f35ec54bfee8f24d9ee4ed1ae82c88ca266473d11efc9e5b969b67eff8d32376"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 153,
+              "sha256": "b65b8fe85329e0faf5f6cc3ebcafa501c9b2ff7c637d9041a3d0c5735d0e87c6"
+            }
+          },
+          "passed": true,
+          "selector": "spatial::sparse_grounded_correction_closes_deforming_product_cells",
+          "uuid": "e73083cf-41da-46bc-a11d-467372550ef5",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration35-ed19452.1"
+        },
+        "integration36": {
+          "inputs": "9e06bddf85a5dd48db78f635dc7d107626a369cf0de8a8b65f4104fb900f44d5",
+          "outputs": {
+            "result.json": {
+              "bytes": 858,
+              "sha256": "40976193e809222efaf048ff6305404f6cda48e32b9eb363741de7062254604e"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 169,
+              "sha256": "5835f57ffb59da1d2d600eb397fbf0e940e752707831e6f1e2c0f8c034d61052"
+            }
+          },
+          "passed": true,
+          "selector": "temporal::historical_endpoint_changes_on_a_deforming_metric_with_the_same_first_gas_exchange",
+          "uuid": "a6c3d2e9-20a4-4500-ad69-02aec2e3277d",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration36-e3c2469.1"
+        },
+        "integration37": {
+          "inputs": "4ee84a9ed63d7817cbb0fcc56fd7e3ac915ca196d808f13e82e01b2c0cb9afac",
+          "outputs": {
+            "result.json": {
+              "bytes": 838,
+              "sha256": "0b68806c8abc44c230e6d33f35c4c9b01fe783f11fc89dba8b10024b284b08da"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 158,
+              "sha256": "3a7a4664b06a51222c5d3974ec36bc8193c4e4cd9dcef8bd3c3918bb52a57ff5"
+            }
+          },
+          "passed": true,
+          "selector": "temporal::historical_endpoint_reduces_to_current_heun_on_a_fixed_metric",
+          "uuid": "ebd4b5e9-27d4-4d7c-b387-d340fa31d76d",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration37-4e87560.1"
+        },
+        "integration38": {
+          "inputs": "ab60f419fc36ede2c7d3c0ac39b6ecbce06c1773c6b23ab96ff705e8b7051855",
+          "outputs": {
+            "result.json": {
+              "bytes": 845,
+              "sha256": "f86d82b2688376cf9a3656f5a7eef8c4e92ae4e064d7a9d7747ccca7201a0d04"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 163,
+              "sha256": "d6698f5816061183df532e57f3f590054d28957714bbd2556f047df4b490e517"
+            }
+          },
+          "passed": true,
+          "selector": "temporal::observed_predictor_uses_ordinary_step_and_differs_from_the_corrector",
+          "uuid": "9ef6b3a2-4b31-4ad4-90ac-87ca9b26addf",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration38-fcfc617.1"
+        },
+        "integration39": {
+          "inputs": "22fdb4e3e7864756bc936e4832f139a2aed70ff4d290f1aa057c6be7e0f203a6",
+          "outputs": {
+            "result.json": {
+              "bytes": 838,
+              "sha256": "c50321d4ca6a09698b733cd4db2c8554423b918e558c4fd9c613dde5b279494d"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 159,
+              "sha256": "126807421b8fd0eec447b6eb61f8ab2a4e4c0bc512403826581d5f799e585eb1"
+            }
+          },
+          "passed": true,
+          "selector": "temporal::rk4_moves_nonuniform_fields_conservatively_on_deforming_cells",
+          "uuid": "df5ad78d-e858-4f25-b471-cdb370fd553a",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration39-eb99603.1"
+        },
+        "integration40": {
+          "inputs": "21fcf781d884f8323e11acc4648d802e6964ac83325949cea2899aa60a973dac",
+          "outputs": {
+            "result.json": {
+              "bytes": 838,
+              "sha256": "4f42f7db6b0388b452cf1180a556f601c2dfabcc88cf4024cb35d175e520e329"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 162,
+              "sha256": "65a7ad9862711756b6bc889d438e8acec52f76c23f091e27851f71ff3029961b"
+            }
+          },
+          "passed": true,
+          "selector": "temporal::rk4_rejects_invalid_steps_and_nonseparable_trajectory_atomically",
+          "uuid": "64ae60ae-d127-44a3-9266-4134d9b1585b",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration40-6c1ed7b.1"
+        },
+        "integration41": {
+          "inputs": "5b8da68c60ae879cd4bdf8560afce0fc0bc6275103b0b56b6b95cc474e7291dd",
+          "outputs": {
+            "result.json": {
+              "bytes": 836,
+              "sha256": "e1514186c21a6f26285af6f05a6f2fb471a35d94ea944e4a20c28748eb2245d7"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 157,
+              "sha256": "8593cc6d87c46c388718a9f72e7124080d5e17dd17bc477be66890068dce53d5"
+            }
+          },
+          "passed": true,
+          "selector": "temporal::rk4_rigid_uniform_solution_advances_gauge_and_lifted_origin",
+          "uuid": "c9a791fb-59bf-440d-97ee-32c848204c16",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration41-cf5732a.1"
+        },
+        "integration42": {
+          "inputs": "fba8fdad0db9aa2ba548c8fa10d816e3a70d024a2c66ceec9c42cce28501745f",
+          "outputs": {
+            "result.json": {
+              "bytes": 820,
+              "sha256": "706bd0238daf8804741402a016fbde72aff1a27c43f45e98537eee16f57dd1a0"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 149,
+              "sha256": "37fcd43bc7153341f61db2872761afef1fc0444911532333d9db5d1fc9969fe4"
+            }
+          },
+          "passed": true,
+          "selector": "unproved_irregular_deformation_keeps_the_accepted_epoch",
+          "uuid": "bfeb72b8-1977-4e6d-baff-a6211863a3af",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-integration42-c872353.1"
+        },
+        "unit00": {
+          "inputs": "6980afd6ada3c21a79994bd48f05c8495b4cc290c804c909d237d59bc6747cd8",
+          "outputs": {
+            "result.json": {
+              "bytes": 848,
+              "sha256": "dd250ad15025bd25ef04e9be905a7c978d43ee99b9427ec6e8fadbf76c46107f"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 166,
+              "sha256": "31987aabbd99269f862efafc72c1692bef44b0ea80decf1dcd5b39d11eaa06fe"
+            }
+          },
+          "passed": true,
+          "selector": "moving3::ledger::tests::large_finite_rates_do_not_overflow_the_zero_crossing_formula",
+          "uuid": "9d8b7bd1-4401-4390-ad4a-11a0f12af431",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-unit00-d605d8b.1"
+        },
+        "unit01": {
+          "inputs": "86a8677491bec44eed2938d7a0b4506ec47f43e6cac36a51920ff22d61184178",
+          "outputs": {
+            "result.json": {
+              "bytes": 837,
+              "sha256": "902ac36a18da938ae4e54b98d2af597e995256f5a545d47b170ec5902546069a"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 159,
+              "sha256": "043ec1ba561ccbe4294a8ed2854a82767ada009b18c962d9963facd308fe3d93"
+            }
+          },
+          "passed": true,
+          "selector": "moving3::ledger::tests::signed_cancellation_keeps_both_absolute_triangles",
+          "uuid": "8feb8e34-7a17-4460-a1dd-d9fdc847c720",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-unit01-cd0af8d.1"
+        },
+        "unit02": {
+          "inputs": "2a6a45ade29dfd50119598b8531aef67ae858a145f2a31f55c52ac43d5dfba96",
+          "outputs": {
+            "result.json": {
+              "bytes": 855,
+              "sha256": "bf407f34181d65edb6c074fb0670426779d4b3216ee18a1489820b4b465ef933"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 169,
+              "sha256": "efe4beb1d1129a8b2dece96068ad1faccae16e335dc6969547e8eb77b73d863a"
+            }
+          },
+          "passed": true,
+          "selector": "moving3::projection::tests::moving_screen_matches_independent_face_actions_and_normal_residual",
+          "uuid": "6a1808d0-f011-4799-9a4f-12ad2ad186be",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-unit02-dff3858.1"
+        },
+        "unit03": {
+          "inputs": "aed3880bbdfaeec7acac2d8c16a474f6d1a91ef2f17efea1fe8f556e6c288d50",
+          "outputs": {
+            "result.json": {
+              "bytes": 863,
+              "sha256": "e96213401a30d060e72c624f497238906cc0e91178d3fb4dee27fd502aca3a04"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 178,
+              "sha256": "ce4bac511926797bdf802bfd14ad1baf05e8a8c465210ecb5426fa49c8160cbe"
+            }
+          },
+          "passed": true,
+          "selector": "moving3::stage::compact_donor_tests::one_ring_recovers_all_quadratic_slopes_on_an_asymmetric_product",
+          "uuid": "22318b54-a8d4-41eb-a156-d57fc47578aa",
+          "workflow": "openmhd-f01-compact-1ac1e48f9d-unit03-a6cf3d6.1"
+        }
+      },
+      "source": "1ac1e48f9db0948c9c48716eb4a730c813001585"
+    }
+  },
+  "programs": {
+    "m2c-one-box": {
+      "bytes": 915960,
+      "compressed_sha256": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+      "selectors": [],
+      "sha256": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279"
+    },
+    "m2c_coupled": {
+      "bytes": 3717632,
+      "compressed_sha256": "66f98531f56e5ff42b14bed2c86087bd72adfb3e7261839be920df97c06c0bce",
+      "selectors": [
+        "finite_step_preserves_uniform_gas_and_advances_constant_gauge",
+        "kinematic_transport::an_independent_joint_velocity_boost_preserves_the_reduced_transport_update",
+        "kinematic_transport::blended_upwind_point_reproduces_the_local_quadratic_rate_on_unequal_cells",
+        "kinematic_transport::blended_upwind_point_retains_boost_covariance_and_separates_rigid_gauge_motion",
+        "kinematic_transport::blended_upwind_point_uses_the_cubic_exact_stencil_for_both_flow_signs",
+        "kinematic_transport::compact_donor_advances_a_distinct_field_and_respects_a_joint_velocity_boost",
+        "kinematic_transport::compact_rigid_transport_preserves_the_field_and_rejects_mixed_endpoint_profiles",
+        "kinematic_transport::compact_upwind_point_reproduces_the_local_quadratic_rate_on_unequal_cells",
+        "kinematic_transport::compact_upwind_point_retains_boost_covariance_and_separates_rigid_gauge_motion",
+        "kinematic_transport::compact_upwind_point_uses_the_cubic_exact_stencil_for_both_flow_signs",
+        "kinematic_transport::frame_offset_and_harmonic_source_give_the_complete_uniform_electric_source",
+        "kinematic_transport::incompatible_endpoint_and_invalid_input_are_rejected_before_an_update",
+        "kinematic_transport::low_dissipation_point_has_one_thirty_second_upwind_damping_for_both_flow_signs",
+        "kinematic_transport::low_dissipation_point_reproduces_the_local_quadratic_rate_on_unequal_cells",
+        "kinematic_transport::low_dissipation_point_retains_boost_covariance_and_separates_rigid_gauge_motion",
+        "kinematic_transport::nonrigid_step_uses_actual_centroid_motion_and_reevaluates_the_endpoint",
+        "kinematic_transport::quadratic_face_reproduces_the_local_quadratic_rate_on_unequal_cells",
+        "kinematic_transport::quadratic_face_retains_boost_covariance_and_separates_rigid_gauge_motion",
+        "kinematic_transport::rigid_nonuniform_cells_preserve_all_potentials_and_magnetic_components_over_one_box",
+        "ledger::finer_bins_split_at_step_boundaries_and_keep_periodic_images_separate",
+        "ledger::invalid_bins_and_mixed_trajectories_are_rejected",
+        "ledger::physical_flux_and_independent_gcl_reconstruct_all_eight_corrected_exchanges",
+        "ledger::recorded_mass_rates_use_stage_areas_and_the_moving_face_frame",
+        "ledger::two_active_steps_reproduce_cell_gas_and_induction_budgets",
+        "nonpositive_thermal_energy_is_rejected_at_initialization",
+        "rejected_timestep_preserves_state_origin_gauge_and_geometry",
+        "restart::corrupt_truncated_and_foreign_format_checkpoints_are_rejected",
+        "restart::exact_restart_rebuilds_new_epoch_and_matches_every_subsequent_checkpoint",
+        "restart::rejected_trial_keeps_persisted_origin_gauge_and_accepted_budget",
+        "restart::valid_outer_checksum_cannot_hide_an_inconsistent_rebuild_witness",
+        "spatial::grounded_sparse_ring_matches_exact_inverse_row_sum",
+        "spatial::incomplete_product_and_invalid_catalogs_fail_closed",
+        "spatial::large_product_retains_all_cells_faces_and_reciprocals",
+        "spatial::product_matches_all_pairs_oriented_support_and_motion_across_seams",
+        "spatial::product_matches_periodic_self_and_two_plane_images",
+        "spatial::sparse_grounded_correction_closes_deforming_product_cells",
+        "temporal::historical_endpoint_changes_on_a_deforming_metric_with_the_same_first_gas_exchange",
+        "temporal::historical_endpoint_reduces_to_current_heun_on_a_fixed_metric",
+        "temporal::observed_predictor_uses_ordinary_step_and_differs_from_the_corrector",
+        "temporal::rk4_moves_nonuniform_fields_conservatively_on_deforming_cells",
+        "temporal::rk4_rejects_invalid_steps_and_nonseparable_trajectory_atomically",
+        "temporal::rk4_rigid_uniform_solution_advances_gauge_and_lifted_origin",
+        "unproved_irregular_deformation_keeps_the_accepted_epoch"
+      ],
+      "sha256": "f31b9f0718f243b1ab0dc13b4ac87e45403fe7701ab479f90d21b247f055e874"
+    },
+    "mhd_vector_pot": {
+      "bytes": 6732360,
+      "compressed_sha256": "0433cc1d1ee61b8fb8ef390920520b211212956181466e12bc4b1ee5a34a37eb",
+      "selectors": [
+        "moving3::ledger::tests::large_finite_rates_do_not_overflow_the_zero_crossing_formula",
+        "moving3::ledger::tests::signed_cancellation_keeps_both_absolute_triangles",
+        "moving3::projection::tests::moving_screen_matches_independent_face_actions_and_normal_residual",
+        "moving3::stage::compact_donor_tests::one_ring_recovers_all_quadratic_slopes_on_an_asymmetric_product"
+      ],
+      "sha256": "bf169c9a595a23019135e838284f6fb20ea03edcef42c63532bf85558d7fbf61"
+    }
+  },
+  "public_logs": {
+    "state/outputs/outputs/smooth/build-1.log": {
+      "original_bytes": 3538,
+      "original_sha256": "dcda4a8e80a625c3074aabe41684ed68af9c3f8266ca3807980c2390f8ef07f4",
+      "path": "state/outputs/outputs/smooth/build-1.public.log",
+      "public_sha256": "88c7f66491c446725f4a790137e18714f80db16ba0ea70823652683092e3f529",
+      "redacted_paths": 10
+    },
+    "state/outputs/outputs/smooth/build-2.log": {
+      "original_bytes": 99342,
+      "original_sha256": "7e3e51398eb18e22d422953908565f3ca9e2bb5f733ffdf7e2fc36660580bda0",
+      "path": "state/outputs/outputs/smooth/build-2.public.log",
+      "public_sha256": "0890dd41ff4f0e33009247893ae4d87dacd8409bd50f03b69cd01ad5ebb130e4",
+      "redacted_paths": 356
+    },
+    "state/outputs/outputs/smooth/build-3.log": {
+      "original_bytes": 97712,
+      "original_sha256": "c7f15794a2635e915dea374a07acbb6063a52dc9bd119a9128ae83e25300c4be",
+      "path": "state/outputs/outputs/smooth/build-3.public.log",
+      "public_sha256": "751deb5786380a98af77ed9ee684cd6961003883b3a686d9f6e50f1e8976c482",
+      "redacted_paths": 356
+    }
+  },
+  "schema": "openmhd-f01-low-dissipation-point-controls-v1",
+  "source": "1ac1e48f9db0948c9c48716eb4a730c813001585"
+}

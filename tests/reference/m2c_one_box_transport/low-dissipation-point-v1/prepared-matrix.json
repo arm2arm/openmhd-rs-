@@ -1,0 +1,1418 @@
+{
+  "archive": {
+    "bytes": 431353,
+    "members": 77,
+    "name": "prepared-matrix.tar.gz",
+    "sha256": "cc85fee0f53c79d65a2f65f40da6e003ccfdc950bb31d39a1899c0c6a4df6594"
+  },
+  "binary_sha256": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+  "campaign": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+  "cases": [
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "896c6c257e7b608313f81b5ad8d5d88c92ac4e1a36dea5cae6074f437a5cfb7e"
+      },
+      "key": "n16-fresh-a-comoving-imposed",
+      "mean": "imposed",
+      "mesh": "fresh-a",
+      "motion": "comoving",
+      "n": 16,
+      "original_selection": "51968d40af9f4ebde15c8ab448734b117c95356e8fec3cb0a420023c66d8a585",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-0c41ffbc7a32ab49.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "ee2ab9dd6ee5b496b166abeab1df9c3c46747cffe2389b6399e3a747d7c5fbf4"
+      },
+      "key": "n16-fresh-a-comoving-zero",
+      "mean": "zero",
+      "mesh": "fresh-a",
+      "motion": "comoving",
+      "n": 16,
+      "original_selection": "195e475bd1269b254ce421509d6c31b4f09d4f0d95908c9617f7defcb0f75192",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-eac0cb8dbe1e4222.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "f113cdc2e665b06d87715ceba061a8420bcbfe70e3bc2c4ce53ca3c12e846259"
+      },
+      "key": "n16-fresh-a-deforming-imposed",
+      "mean": "imposed",
+      "mesh": "fresh-a",
+      "motion": "deforming",
+      "n": 16,
+      "original_selection": "238ebc5c3de5af7378d0bf21cce567fb412011a3c207f29a5d2872e2f74a1702",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-ce2599bb8d877585.1"
+    },
+    {
+      "key": "n16-fresh-a-deforming-zero",
+      "mean": "zero",
+      "mesh": "fresh-a",
+      "motion": "deforming",
+      "n": 16,
+      "original_selection": "e7a038efca57449a82791f0f4f6f2c3e3f61d4fe9249222a44e4e72138dc918f",
+      "route": "existing-pilot"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "97ed59905e3fc2513bbb1dda50761d38335edc905078445f2da5dcb3deaa27d7"
+      },
+      "key": "n16-fresh-a-fixed-imposed",
+      "mean": "imposed",
+      "mesh": "fresh-a",
+      "motion": "fixed",
+      "n": 16,
+      "original_selection": "9c8911f0bfe23fdbeead9268c2ba181300531c6dea0373b2543ee1fd3b6ba45b",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-c6baf6aad5ded92e.1"
+    },
+    {
+      "key": "n16-fresh-a-fixed-zero",
+      "mean": "zero",
+      "mesh": "fresh-a",
+      "motion": "fixed",
+      "n": 16,
+      "original_selection": "275f97ea1864fb14e99a4581c15d9e6d457d01eb6c8d8eb545a8ac22d322ea86",
+      "route": "existing-pilot"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "f94aff678be12596ec9ae0c0704634f8b0b2410837679d14b329c58979fc0d10"
+      },
+      "key": "n16-fresh-b-comoving-imposed",
+      "mean": "imposed",
+      "mesh": "fresh-b",
+      "motion": "comoving",
+      "n": 16,
+      "original_selection": "7c0e5c61b434fdac985aa9ac467d2b5a6b22a785893b120a2b51631a962ca380",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-f1720c6da13f4b2d.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "7fa5655faf47ef5486296046be779c0811989e038fe4d732238f3e27b73b253b"
+      },
+      "key": "n16-fresh-b-comoving-zero",
+      "mean": "zero",
+      "mesh": "fresh-b",
+      "motion": "comoving",
+      "n": 16,
+      "original_selection": "a5180e79c049009c469e6d82d1edabce7145e59c27435fad57694293ec3c1b4c",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-31103d3af5b69052.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "a82972dfc9ac1517d1ee5d29e417b46bb5ce98f1c557c3f3aa955ea1931c2af0"
+      },
+      "key": "n16-fresh-b-deforming-imposed",
+      "mean": "imposed",
+      "mesh": "fresh-b",
+      "motion": "deforming",
+      "n": 16,
+      "original_selection": "dc8595b7707cac92578a4899317927f954c3cbce7fb3ca4b14c5f4ea0c511520",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-3da4e86a2ca19ae2.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "afcb19885bc678a97f35c029a4f485f66da1138ac6f2796b1ff4c6fa00542446"
+      },
+      "key": "n16-fresh-b-deforming-zero",
+      "mean": "zero",
+      "mesh": "fresh-b",
+      "motion": "deforming",
+      "n": 16,
+      "original_selection": "6ca125e20e080accc226bf076da872a878c48e6481b86a9189f44150f9cf1aed",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-41c8e009998d63c4.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "960590a7b591080f8dbeee4be43d4ca24a949326c7b1c2e354a8d6616699ae74"
+      },
+      "key": "n16-fresh-b-fixed-imposed",
+      "mean": "imposed",
+      "mesh": "fresh-b",
+      "motion": "fixed",
+      "n": 16,
+      "original_selection": "20b398d43a03da65966675bcdebe44e50d667211ca1b159c03ffdae007f2c993",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-17e698600bcbd362.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "f9173afa494ec8b6862f043bc9cb3c945d961bb345d39ed06a88f89977b6d69f"
+      },
+      "key": "n16-fresh-b-fixed-zero",
+      "mean": "zero",
+      "mesh": "fresh-b",
+      "motion": "fixed",
+      "n": 16,
+      "original_selection": "866d75c372a1f573e77506c148ccbf9efb256dc0a903104653da6ea467786126",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-7702a55830894106.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "eda41b52367080df7cb87d727d6e51612171bf54dfc6000eb246fe980ca1191a"
+      },
+      "key": "n16-original-comoving-imposed",
+      "mean": "imposed",
+      "mesh": "original",
+      "motion": "comoving",
+      "n": 16,
+      "original_selection": "5157d4fe0ffeb8aa352becab49c69f8c21c2e60a8afc91ce1bc797ec2751ed94",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-8d101c2e7ab24001.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "64342a89543b244e984a9a50be8ad675edcd7b757d340d464bbac4b740417115"
+      },
+      "key": "n16-original-comoving-zero",
+      "mean": "zero",
+      "mesh": "original",
+      "motion": "comoving",
+      "n": 16,
+      "original_selection": "7d6f92f23d97a9e20539e45f2b729d6d62b23da9d2ec826817fbf33c286e3aee",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-01f3eb40b7f14b91.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "43d8e4dd3f753773d8971b6c19e9e191059e2fa6c9de50b69345bec7c39a1f72"
+      },
+      "key": "n16-original-deforming-imposed",
+      "mean": "imposed",
+      "mesh": "original",
+      "motion": "deforming",
+      "n": 16,
+      "original_selection": "643e25ebc4c78e8734f99a39c3914d11ae4e7ffaf6c0cb45ced0d7123591d3a1",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-9cfbc805607e3265.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "3c03671012824345584fd459500c84a57abfc059d8ce751802c0d27b12a32cfa"
+      },
+      "key": "n16-original-deforming-zero",
+      "mean": "zero",
+      "mesh": "original",
+      "motion": "deforming",
+      "n": 16,
+      "original_selection": "9091ca89ba40eb6b35418922845c53cd49a2b88c5b9e6c0e42aa774e1ed83ff4",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-6476f4cfff1eb6cf.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "742c2aaa7aaeb5b0ca728bc74491b177a47d0f058d384850470a1a45c0174b7c"
+      },
+      "key": "n16-original-fixed-imposed",
+      "mean": "imposed",
+      "mesh": "original",
+      "motion": "fixed",
+      "n": 16,
+      "original_selection": "2ae915a0b51b8fc70ab992b5ac4d08ceaad2abe5422d5c54f527f908fd4a88c2",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-238b0350b18070d0.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "5c499b765d38f72da2bd4020ea8ee88999145f47ae2a785dc1154dd8694fd5f2"
+      },
+      "key": "n16-original-fixed-zero",
+      "mean": "zero",
+      "mesh": "original",
+      "motion": "fixed",
+      "n": 16,
+      "original_selection": "641455ec62cd77a914535877df4fb46cf9e0898539d7ff0055c4c7df6c5eae3a",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-ad7698f5d8741e25.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "a3232b10640678031d6450d6d957c26786fd3bfd1eb276865bf255b5ff5c2560"
+      },
+      "key": "n16-regular-comoving-imposed",
+      "mean": "imposed",
+      "mesh": "regular",
+      "motion": "comoving",
+      "n": 16,
+      "original_selection": "2ff1f1fd428bbcdcf2b40cc352eef7fe9abc7b5a53f32bec3c63535908464d3e",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-f1620bc9d366511e.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "606d645d51126c5495b65686367ff29f598bdac36b1b6f9098818c7f2a856f74"
+      },
+      "key": "n16-regular-comoving-zero",
+      "mean": "zero",
+      "mesh": "regular",
+      "motion": "comoving",
+      "n": 16,
+      "original_selection": "3b3293973708535ad1ac5232a40764ea971703bd25d543a60d4ae302eeac52ca",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-f396429e9f42b0a6.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "9a5b32162c6875c5a3861a0f278e7d2758d02d9992ceca0df8a45584ad5a4b29"
+      },
+      "key": "n16-regular-deforming-imposed",
+      "mean": "imposed",
+      "mesh": "regular",
+      "motion": "deforming",
+      "n": 16,
+      "original_selection": "7ddc9b39028981480a661a3c84a7a31ec39a3ab1915611b9cb41c46c69657f87",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-08406f96a5a85423.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "447a73dd47b24554ec03acd8644c4e3f4eac3addd2fc6ff3fe5f8961d934f99b"
+      },
+      "key": "n16-regular-deforming-zero",
+      "mean": "zero",
+      "mesh": "regular",
+      "motion": "deforming",
+      "n": 16,
+      "original_selection": "f242161ea53dbfa47f6384f46386e39f787ed5987ead201e353a6ae803b2b1dd",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-29e4e92c0c5bc75c.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "7b77a58fb51b880f1cb867d39f2bf3b2f598d50b1112f0d07e00cc24cddfa554"
+      },
+      "key": "n16-regular-fixed-imposed",
+      "mean": "imposed",
+      "mesh": "regular",
+      "motion": "fixed",
+      "n": 16,
+      "original_selection": "d49ffa602e68c3d918b4a25fa7a08f64ec0bb63a99e888e4a79dffb016add05f",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-cb85919add9db124.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "28f9e78183929fcf42e53b77d6548df30985d87e855b2e8c086232238f27c537"
+      },
+      "key": "n16-regular-fixed-zero",
+      "mean": "zero",
+      "mesh": "regular",
+      "motion": "fixed",
+      "n": 16,
+      "original_selection": "9ea9df07204cd533bf6389d7997291c3664e34e15850db06e52f10ca5c24dfa4",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-9e339e70434beb63.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "ce3c4dca420e557c180e9d0d2c7e8bea81f013c7c52112dfc701f61c35aa11e7"
+      },
+      "key": "n32-fresh-a-comoving-imposed",
+      "mean": "imposed",
+      "mesh": "fresh-a",
+      "motion": "comoving",
+      "n": 32,
+      "original_selection": "8679faa4ec8e69865b899ae6b4e848934b186965c4d6a0d2405c3041381acda7",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-d89018d36794ea7c.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "2460ccbbc209c840fb3cee47cade083f37d5be119acc4df88f3ca62d7f76660f"
+      },
+      "key": "n32-fresh-a-comoving-zero",
+      "mean": "zero",
+      "mesh": "fresh-a",
+      "motion": "comoving",
+      "n": 32,
+      "original_selection": "caea52807ff9c8d5bf8d43e9c134cadbb4693ac49ef533d96bd4f435efcfe31a",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-7fd4b5336322ef94.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "e69743935797fa242adefa668e12dbc557d9cdb176dd719a7d4f4693fd59229a"
+      },
+      "key": "n32-fresh-a-deforming-imposed",
+      "mean": "imposed",
+      "mesh": "fresh-a",
+      "motion": "deforming",
+      "n": 32,
+      "original_selection": "5a41505514ee669c6bc6ad076a4e28950ea206c678f9d151f6165148a4dbea7f",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-0a2bb595cde29788.1"
+    },
+    {
+      "key": "n32-fresh-a-deforming-zero",
+      "mean": "zero",
+      "mesh": "fresh-a",
+      "motion": "deforming",
+      "n": 32,
+      "original_selection": "9ef6bcf8406caea6bbcf783646bb7fabd87ce23e56d6940c44a7d098ab3e0c63",
+      "route": "existing-pilot"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "49b21b7d1e408beedeaeeefd5675fda25020166709013e505f663d2dce8aa692"
+      },
+      "key": "n32-fresh-a-fixed-imposed",
+      "mean": "imposed",
+      "mesh": "fresh-a",
+      "motion": "fixed",
+      "n": 32,
+      "original_selection": "b2f75b1c0343911bc7af381d717748145a41d5f79b79b469f891a004d720fc13",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-2b14e3139a93e25c.1"
+    },
+    {
+      "key": "n32-fresh-a-fixed-zero",
+      "mean": "zero",
+      "mesh": "fresh-a",
+      "motion": "fixed",
+      "n": 32,
+      "original_selection": "5bd8a40995f36e314f0020339322cc87a5943f619de234d6d20ae936e3c060a4",
+      "route": "existing-pilot"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "15c1fc8512960fbe9a078e79da6b9bc6745f2793b28fe5f3e3a7bc27314706f8"
+      },
+      "key": "n32-fresh-b-comoving-imposed",
+      "mean": "imposed",
+      "mesh": "fresh-b",
+      "motion": "comoving",
+      "n": 32,
+      "original_selection": "f41300ba0091ae14c74f8d0282274472ab0a065714424bab8aff9e80125fdb61",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-653da01aac52622b.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "ff331039e0cebcb6679042b9517a7beabf4d1e32507c091ce3a13c726b23b0b1"
+      },
+      "key": "n32-fresh-b-comoving-zero",
+      "mean": "zero",
+      "mesh": "fresh-b",
+      "motion": "comoving",
+      "n": 32,
+      "original_selection": "fd0d0191fd02f53b1a685037f23cf3ee1e7d45e5dacf33d984fd7fc924f36514",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-33a1f95e4b2ba753.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "c6335f81fb6b6bfb18fe359a74106bdd85f838cacd67b3bf7463360001799a06"
+      },
+      "key": "n32-fresh-b-deforming-imposed",
+      "mean": "imposed",
+      "mesh": "fresh-b",
+      "motion": "deforming",
+      "n": 32,
+      "original_selection": "54b88c58748113904b5b78146cba4acb4d83492fd196d0f0068a5cdba1c7a0d7",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-0b1b6b9949db729a.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "87352562b9aa091cfc70a90d11ad8632a3c0b5117c094726712f4b0db9411049"
+      },
+      "key": "n32-fresh-b-deforming-zero",
+      "mean": "zero",
+      "mesh": "fresh-b",
+      "motion": "deforming",
+      "n": 32,
+      "original_selection": "9848759a07c315c383724707b0f37683d54049eee79194d05c7ab5aa79ddb4a6",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-e0b08bbfe0e131fb.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "e7117b2bbae40ec132d45502c0757777a949ddde6644a8d2d3e20328ae334d1b"
+      },
+      "key": "n32-fresh-b-fixed-imposed",
+      "mean": "imposed",
+      "mesh": "fresh-b",
+      "motion": "fixed",
+      "n": 32,
+      "original_selection": "95d6a073580cc060c6df33d07b6779aa5a58f24655287b331641f30bb5794f2d",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-ed452ea7621ea485.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "e37bd82162c4d1833f76a2542b8701dda83f168420a4f86f6b5f9adb71d6a852"
+      },
+      "key": "n32-fresh-b-fixed-zero",
+      "mean": "zero",
+      "mesh": "fresh-b",
+      "motion": "fixed",
+      "n": 32,
+      "original_selection": "ff3684152aff0419d64457f211999de318d46a77921a4f93fc5e7ed8d6e8def9",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-76dbd79809866931.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "8d812d99971e84f68e2d36f653ef1c9e8b39e95ee651f9b27b65d533e4d9d7fd"
+      },
+      "key": "n32-original-comoving-imposed",
+      "mean": "imposed",
+      "mesh": "original",
+      "motion": "comoving",
+      "n": 32,
+      "original_selection": "aa4924f0139e21923bd12cd78e19b14b2b6c95efb8c786b48c88f8b53f0f9b04",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-fe8990cdc941ead5.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "235641ef2cbb2d4485d563bcae792a4d58cb3742953eaa5ec2aca90cb21f98ad"
+      },
+      "key": "n32-original-comoving-zero",
+      "mean": "zero",
+      "mesh": "original",
+      "motion": "comoving",
+      "n": 32,
+      "original_selection": "240fbf43d6b85b2b0583eb1e1c5ee8ab194c8b5c436a8e3adbc505909e50fe9d",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-3b523998a6a9b3ae.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "12a2495bc4d4d8a39cff747389aa5464242e5ceaadd6e15cb8dc9ba6a8bfcf0b"
+      },
+      "key": "n32-original-deforming-imposed",
+      "mean": "imposed",
+      "mesh": "original",
+      "motion": "deforming",
+      "n": 32,
+      "original_selection": "dd64872f1dbf9c314bedf52b7e6635ac486c8645bf550319a5b7431d3ec5a934",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-535cd07aaff767cc.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "46b841fb10bf632154781d33e61e134962cf6632dfa01947a5d5056f9395ea03"
+      },
+      "key": "n32-original-deforming-zero",
+      "mean": "zero",
+      "mesh": "original",
+      "motion": "deforming",
+      "n": 32,
+      "original_selection": "acfb66601f52c7882abbe1bcfe56170bb99647f6297bf2a8323968fc2dcce4bf",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-15071cbb630a2d1b.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "ac31c4f209e9f346b53ade3e9c142ded6ac1f45cd5ce2b34e0150fb9e7743273"
+      },
+      "key": "n32-original-fixed-imposed",
+      "mean": "imposed",
+      "mesh": "original",
+      "motion": "fixed",
+      "n": 32,
+      "original_selection": "2a9cc735a041a33381ff1771b203bba1d8a1e869b027ea40ae6cad26d91029b3",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-137937709866b3e6.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "d2f9d643b6eb14c19acfa6522e0248f97a9eef0f4b7b42f6ac9ffc34746dce0a"
+      },
+      "key": "n32-original-fixed-zero",
+      "mean": "zero",
+      "mesh": "original",
+      "motion": "fixed",
+      "n": 32,
+      "original_selection": "47b32056e00145edd429e4271044d3ab0a45b5986fdad0a3e48c4d06e41016b5",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-1d72020d4634ce0d.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "4244ed3d8fee7b044d0dae5b9a0da777416646f87c743121badbb04f3ffb9fe2"
+      },
+      "key": "n32-regular-comoving-imposed",
+      "mean": "imposed",
+      "mesh": "regular",
+      "motion": "comoving",
+      "n": 32,
+      "original_selection": "f80540fe57227ff6537bd662a75b5467ba4d1627a8f73dc62ca5661ceaab5064",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-10966209bf76306d.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "12ab13ccfd7c92658892fa9dea9d5c72472de2d35678df41cc1566483c31cc6e"
+      },
+      "key": "n32-regular-comoving-zero",
+      "mean": "zero",
+      "mesh": "regular",
+      "motion": "comoving",
+      "n": 32,
+      "original_selection": "1298bc415eedff4f083b1b97d723e273cca4875a60091d916a343d7667cc7574",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-d179ad8d5d52d6d8.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "b87547eadcfe47a5b9cf25f35940b69c5b72c36ebb7a40a0569fa1b11d0e80d3"
+      },
+      "key": "n32-regular-deforming-imposed",
+      "mean": "imposed",
+      "mesh": "regular",
+      "motion": "deforming",
+      "n": 32,
+      "original_selection": "70934aa63054d0f4aad096ce85c34096c4066a81f194eeac35b724ee3742c247",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-b639968b144d7d8d.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "b0312481ea9984e459a8de1de88706117459707a15a6d99ad69ace564a3afcfa"
+      },
+      "key": "n32-regular-deforming-zero",
+      "mean": "zero",
+      "mesh": "regular",
+      "motion": "deforming",
+      "n": 32,
+      "original_selection": "5293c84e6a8cd53bdb8d8760591083498207d9afed9ad649e00dac717b7fa170",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-ecd0df2454135dc2.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "189a25ce0b80712d932d0a02f04f0e6fb2f8bf6066fee9f1df4f74191d555614"
+      },
+      "key": "n32-regular-fixed-imposed",
+      "mean": "imposed",
+      "mesh": "regular",
+      "motion": "fixed",
+      "n": 32,
+      "original_selection": "0b9fc7f5ef3f09cbf2f7d0380b41a490f712e49fe20c9bf83693071bc72fcdf4",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-5ccb689a503bcde5.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "0649aeb3d38eed8437549d366490c8d179a47c91a2876215d6bb5beefe245e0f"
+      },
+      "key": "n32-regular-fixed-zero",
+      "mean": "zero",
+      "mesh": "regular",
+      "motion": "fixed",
+      "n": 32,
+      "original_selection": "5c197eb3eed285790fd47311bfc6d74162af9b43c412423bd099502f197d69b3",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-fc19ae861a85b6b8.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "7122a8f2fe3e9cc645b96274b9369de4c96b8a54f3dd0a8fcadcfb0a0f41337a"
+      },
+      "key": "n8-fresh-a-comoving-imposed",
+      "mean": "imposed",
+      "mesh": "fresh-a",
+      "motion": "comoving",
+      "n": 8,
+      "original_selection": "560719f02d600e7a2fec08caf557216d50e0f9edde8219f1d0445e485564f4ee",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-ecdaebc1774e01c3.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "4bdd3755e9d3227b626e28db7aef3c51be998f56be2a86ad4c4c4c2df9c1cd66"
+      },
+      "key": "n8-fresh-a-comoving-zero",
+      "mean": "zero",
+      "mesh": "fresh-a",
+      "motion": "comoving",
+      "n": 8,
+      "original_selection": "8ac4e41523bdd1a7a40d4540773a2773be0d55837f05b04009900929ebcd13ad",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-85c0119e67cf5e4d.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "9c3011dd792d979d434291fd18eef99469b65304683e3f3b1a956c1b4b8a1338"
+      },
+      "key": "n8-fresh-a-deforming-imposed",
+      "mean": "imposed",
+      "mesh": "fresh-a",
+      "motion": "deforming",
+      "n": 8,
+      "original_selection": "64fc383ecd20293872af09caa89dcf71fd364abb408bf969c9af8c6722afab3c",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-a329ed543a22b4f0.1"
+    },
+    {
+      "key": "n8-fresh-a-deforming-zero",
+      "mean": "zero",
+      "mesh": "fresh-a",
+      "motion": "deforming",
+      "n": 8,
+      "original_selection": "f40b2209c3eb6036e81f24c3fb3782657949eac6be4c2c9a7567aef72d8a7acf",
+      "route": "existing-pilot"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "9666451f1ffb981cf7d136459b372778a19e008a2be88051b08711af945747e8"
+      },
+      "key": "n8-fresh-a-fixed-imposed",
+      "mean": "imposed",
+      "mesh": "fresh-a",
+      "motion": "fixed",
+      "n": 8,
+      "original_selection": "a5b2baf2bde3526134273ad41245174fcd1e8e6171da2b398a7760a082194900",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-7be24eeb4c91d3a4.1"
+    },
+    {
+      "key": "n8-fresh-a-fixed-zero",
+      "mean": "zero",
+      "mesh": "fresh-a",
+      "motion": "fixed",
+      "n": 8,
+      "original_selection": "a07dd92221099f29d92d7c0f03b2bed7115d26fcf0412ddf4efd5d0803b35c23",
+      "route": "existing-pilot"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "3cf99cd03817b9426f08a44b5894a16dbdca6784e5f03c2f41518dd9ddf6bc32"
+      },
+      "key": "n8-fresh-b-comoving-imposed",
+      "mean": "imposed",
+      "mesh": "fresh-b",
+      "motion": "comoving",
+      "n": 8,
+      "original_selection": "182095bdefd2e31377f7d6edec4c6dc1bd96f6105c6db3241c685d5052b84517",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-4a078ca7e8619e4f.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "1c8f0d84b058d5d3a5ea20667523b662c997172fffaf6a152dfc2c48809224d6"
+      },
+      "key": "n8-fresh-b-comoving-zero",
+      "mean": "zero",
+      "mesh": "fresh-b",
+      "motion": "comoving",
+      "n": 8,
+      "original_selection": "0b458822d6aa599264ccdaa78188201a1f321dcde4c580533779db3e34755073",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-8cf6fa886cad8459.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "962b47d6d0a39515acd3bbc72ae9f6e34cfcb4a2299abe6f59c62df3d5ae0d85"
+      },
+      "key": "n8-fresh-b-deforming-imposed",
+      "mean": "imposed",
+      "mesh": "fresh-b",
+      "motion": "deforming",
+      "n": 8,
+      "original_selection": "3f6962215674de8628170fb0558ebd476dc00614eec983c693b29b99817871ad",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-69c81bb467665ad3.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "30a5232ba5defbe9c0497981a83ff1975d0880341e6a94df87486324f477101d"
+      },
+      "key": "n8-fresh-b-deforming-zero",
+      "mean": "zero",
+      "mesh": "fresh-b",
+      "motion": "deforming",
+      "n": 8,
+      "original_selection": "2bd753eeabe828efdfc6025824bc2dde4f5965b21511cefc253b437f47dfdbca",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-673c938905e93bf5.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "112d57d2621c7a9576110a8f97beb8e08e836c4498ae7fdc6b9b89c835f5524d"
+      },
+      "key": "n8-fresh-b-fixed-imposed",
+      "mean": "imposed",
+      "mesh": "fresh-b",
+      "motion": "fixed",
+      "n": 8,
+      "original_selection": "d01bbd0bcb9399a153ad24d3f188038a1b5a90d8ae8aaf4f6a1f8451944906c1",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-1a871a3163e5a60e.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "67e6f02edd0558233217654736deadddba8b3f2933cbce18ccf5eb499c1b4305"
+      },
+      "key": "n8-fresh-b-fixed-zero",
+      "mean": "zero",
+      "mesh": "fresh-b",
+      "motion": "fixed",
+      "n": 8,
+      "original_selection": "302415b352992d22174e828a9d555bcbf2c4220d923cc5706217898684fc3324",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-5d1a6c4b4a7f30f9.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "fbef7a92c3fb1156bd57800a420adc54682bf3724bd8a8c892e3e29f26972c4a"
+      },
+      "key": "n8-original-comoving-imposed",
+      "mean": "imposed",
+      "mesh": "original",
+      "motion": "comoving",
+      "n": 8,
+      "original_selection": "54e0d93cc461676804aa708b9f4796efd4175cf94bebe8129b6b1cdbfd017a4c",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-ebcc4284d9396862.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "b7e0ddfff76f2543e3a3f43fdefc50c4de9e852dece91a391864f75c8fca78da"
+      },
+      "key": "n8-original-comoving-zero",
+      "mean": "zero",
+      "mesh": "original",
+      "motion": "comoving",
+      "n": 8,
+      "original_selection": "b14f8bfa85a9d3b2b91baabf7c896b8a0a7624df9819ad26b2a909bee713a693",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-9297d99dafccd352.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "8ba942e59e3aa4019b3a2b05ccf5b0e496f1b5411996570e8b9f16386df79ae3"
+      },
+      "key": "n8-original-deforming-imposed",
+      "mean": "imposed",
+      "mesh": "original",
+      "motion": "deforming",
+      "n": 8,
+      "original_selection": "5cfa368f69ff9cc6ea4c52fa6ea87439fb39e9a6bffba9bd6d1dafd4a8bb4d39",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-bf466a95ef357063.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "6642f56d8e1d02bffc17b1eb636b147124adda3e2137584b3f594d5a98ee3e13"
+      },
+      "key": "n8-original-deforming-zero",
+      "mean": "zero",
+      "mesh": "original",
+      "motion": "deforming",
+      "n": 8,
+      "original_selection": "6ff2bafd0407611109115646fc75f6f145682db86edc7a2d3cbf7029ae932e56",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-c45193303e3ab1b2.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "a1d201e199a50dd29e2372df3897a484d05d098af752c7cc06c399a308043d6f"
+      },
+      "key": "n8-original-fixed-imposed",
+      "mean": "imposed",
+      "mesh": "original",
+      "motion": "fixed",
+      "n": 8,
+      "original_selection": "3201f9eb9e5a97e35013dc01978531ecbfe799e4a2e773a6269b9d1b548a40dc",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-002bb0d904567b42.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "f319c05f8a7e9400d56ad784871cfbf3e9fdf365a0f66f463a4e5bd61b7a5db3"
+      },
+      "key": "n8-original-fixed-zero",
+      "mean": "zero",
+      "mesh": "original",
+      "motion": "fixed",
+      "n": 8,
+      "original_selection": "2484a7d8fe798c331547cfca4df73b6507e545bb4fc53f319f65ff84b6edbcf4",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-02ead19b6a0f53ec.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "cb2a54ab47ae880cc9c2916feda853ca2596c11209c18cfe2d7fa41a2216d844"
+      },
+      "key": "n8-regular-comoving-imposed",
+      "mean": "imposed",
+      "mesh": "regular",
+      "motion": "comoving",
+      "n": 8,
+      "original_selection": "60bfe4712d9012b7d7e00a00ae8d3226e43f829dfe542d43263613e7061e6ddd",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-0b444566a0f24095.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "21d5ea80ea132d71e22e6257aadf66b3a2978ef51bbaaf614c92d818e990a835"
+      },
+      "key": "n8-regular-comoving-zero",
+      "mean": "zero",
+      "mesh": "regular",
+      "motion": "comoving",
+      "n": 8,
+      "original_selection": "a03f6a9a8ecdaa4a98181079661b0d916ed66112ce37ebcd784fc8190d0f0095",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-1b5806dcd0a598f7.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "1ec42c3e061f8ffd5873f208902b48f9bceaf68e659046d9f353cbdd270b18d3"
+      },
+      "key": "n8-regular-deforming-imposed",
+      "mean": "imposed",
+      "mesh": "regular",
+      "motion": "deforming",
+      "n": 8,
+      "original_selection": "e8878aad3ca228f0e0af69740862753adea0b7f8db06f85a01e44afdc2b3aa9e",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-dbe8fa1b926cad48.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "3ee11d6d39390ee0f9f0539be4767e8b7f879e3bfe91187cf02170a6a5949b70"
+      },
+      "key": "n8-regular-deforming-zero",
+      "mean": "zero",
+      "mesh": "regular",
+      "motion": "deforming",
+      "n": 8,
+      "original_selection": "90e10a68fc0323b1bbf8e1bdf9d63463fae036c9ae1cb507db383bec70c32cfa",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-f47e27536d5a876a.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "849e079695594cfc877a747007ef00e1f23f442871026617c69688ce52069af4"
+      },
+      "key": "n8-regular-fixed-imposed",
+      "mean": "imposed",
+      "mesh": "regular",
+      "motion": "fixed",
+      "n": 8,
+      "original_selection": "4cd726a0d99eabfce0510082e16ba565965fd1479e7723c95bf13d8482e35e58",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-0280c134633d0414.1"
+    },
+    {
+      "inputs": {
+        "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+        "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+        "selection.json": "4e6a2949dba925cae985de49106bf9ac313473049216a76060cd2c63838e9584"
+      },
+      "key": "n8-regular-fixed-zero",
+      "mean": "zero",
+      "mesh": "regular",
+      "motion": "fixed",
+      "n": 8,
+      "original_selection": "3425a023a849611f3e799db6de63cb3cde29c4ea9d4f4166a9599ae74d66933e",
+      "route": "staged",
+      "spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+      "workflow": "openmhd-f01-low-diss-matrix-e4b88b2d8fefe84a.1"
+    }
+  ],
+  "controls": {
+    "native": {
+      "count": 47,
+      "parent": "0db260ba-b179-421d-86e8-d91042c4aeed",
+      "sha256": "00d2264ecd2570506f314d46b2868de45afb96b0ca52caedc459081bd7596801",
+      "source": "1ac1e48f9db0948c9c48716eb4a730c813001585"
+    },
+    "python": {
+      "count": 10,
+      "parent": "00f9821d-3969-45ba-8a42-dbc4bfa79b92",
+      "sha256": "5c34c5819629c4de6b53b71d6b958a417cc42d774d6148b9297b3463cbbdf50c",
+      "source": "1ac1e48f9db0948c9c48716eb4a730c813001585"
+    }
+  },
+  "deformation_geometry": {
+    "crossing_replays": "c874a545552d40c832959a73408a1bf3340c8f8fedf88d58363c23c681d271f6",
+    "epoch_comparisons": "0e37417354e0e7bdfb9c634ff57088bcac6d34414a9fb86d082537d651850bd6",
+    "profile": "single-tessellation-v1"
+  },
+  "original_plan": "a545962d4f8a1c9d1090cdf02fb18cf517349c75ec97120e4bd4f4065e58a4b0",
+  "parent": "0db260ba-b179-421d-86e8-d91042c4aeed",
+  "predecessor_audit": "4cba6105-f38d-4b72-be5a-846eccffa13b",
+  "preparation_only": true,
+  "protocol": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+  "resources": {
+    "cpu_threads": 2,
+    "memory": "8Gi",
+    "timeout_seconds": 7200
+  },
+  "schema": "openmhd-f01-low-dissipation-matrix-preparation-v1",
+  "source": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+  "transport": "low-dissipation-point-v1"
+}

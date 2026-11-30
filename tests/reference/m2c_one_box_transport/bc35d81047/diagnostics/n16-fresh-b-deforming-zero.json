@@ -1,0 +1,215 @@
+{
+  "controls": {
+    "name": "controls-c49cbc55dc.json",
+    "sha256": "654747e83ec40f464ec680ad8215b2801f75884690bde53b4d4ec59e79e0ffad"
+  },
+  "measurement": {
+    "analytic_cell_average": {
+      "cell_ls": {
+        "l1": 0.5074710827517431,
+        "maximum": 3.150403671454587,
+        "rms": 0.6659387793342858,
+        "signed_mean": 0.0005797859337892475
+      },
+      "face_limited": {
+        "l1": 0.4764816614853705,
+        "maximum": 11.4252648652997,
+        "rms": 0.9939060602171836,
+        "signed_mean": 1.5330618718945033e-16
+      },
+      "face_mean": {
+        "l1": 1.5217365355796568,
+        "maximum": 12.107824355396254,
+        "rms": 2.0607246665870633,
+        "signed_mean": -3.89011739487799e-16
+      }
+    },
+    "cells": 4096,
+    "diagnostic_difference": {
+      "cell_ls": {
+        "l1": 0.3406954910983168,
+        "maximum": 2.313601625850527,
+        "rms": 0.43813042313889694,
+        "signed_mean": -0.00036125680006723757
+      },
+      "face_limited": {
+        "l1": 0.6088209075962466,
+        "maximum": 5.910095163600488,
+        "rms": 0.8174175887041557,
+        "signed_mean": -1.0364972768961422e-16
+      },
+      "face_mean": {
+        "l1": 0.49332133152919927,
+        "maximum": 3.038532718569629,
+        "rms": 0.6346341224211911,
+        "signed_mean": 2.7354420811809277e-16
+      }
+    },
+    "faces": 30218,
+    "final_epoch_sha256": "4e102962dd21043f51618a439465aacce65c05dd21553b2bd15b785a92ddd3ce",
+    "limited_components": [
+      170,
+      167
+    ],
+    "mean": "zero",
+    "mesh": "fresh-b",
+    "motion": "deforming",
+    "n": 16,
+    "native": {
+      "cell_ls": {
+        "l1": 0.6156178547161939,
+        "maximum": 3.6338229919186347,
+        "rms": 0.7998920490184294,
+        "signed_mean": 0.0002185291337221374
+      },
+      "face_limited": {
+        "l1": 0.7976885730648504,
+        "maximum": 9.315103662816227,
+        "rms": 1.1627504884258444,
+        "signed_mean": 6.743737512859838e-17
+      },
+      "face_mean": {
+        "l1": 1.338869192431299,
+        "maximum": 9.847565407695116,
+        "rms": 1.7730594990556303,
+        "signed_mean": -4.119968255444917e-17
+      }
+    },
+    "native_workflow": "97c13a64-8473-4ac8-ae57-d04ac30f36ee",
+    "observations": "b02537e94244dc689fdcda0300b5de1e84a6b4bcbe61b768d989e4e066d4f88c",
+    "protocol": "bc35d81047441c6a30054ea16df1834afe43524f",
+    "replay_max_abs": {
+      "cell_ls": 3.872457909892546e-13,
+      "face_limited": 2.0076041523653387e-13,
+      "face_mean": 8.065770273901762e-14
+    },
+    "replay_tolerance": 3.132067030191508e-08,
+    "schema": "openmhd-f01-divergence-attribution-v1",
+    "source": "c3ff2b0b26de46ed725c56af252387ab89dea46e",
+    "time": 1.0,
+    "total_components_per_field": 12288
+  },
+  "native_outputs": {
+    "native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations.npz": {
+      "bytes": 1002646,
+      "sha256": "b02537e94244dc689fdcda0300b5de1e84a6b4bcbe61b768d989e4e066d4f88c"
+    },
+    "result.json": {
+      "bytes": 4149,
+      "sha256": "482f373d14f277d5885827253fe88871ea70f9888f239aa6c6b058dc6d2e5098"
+    },
+    "trajectory.jsonl": {
+      "bytes": 73088,
+      "sha256": "f393d7443f209e1d2de7afbbcfecc09a81faa9340510312af026ff2039e759e7"
+    }
+  },
+  "native_workflow": "97c13a64-8473-4ac8-ae57-d04ac30f36ee",
+  "source": "c49cbc55dc9e54802aa176a226bd3937988ef3c7",
+  "trajectory_epoch": "4e102962dd21043f51618a439465aacce65c05dd21553b2bd15b785a92ddd3ce",
+  "workflow": {
+    "inputs": {
+      "files": {
+        "dependency.json": {
+          "bytes": 1842,
+          "sha256": "1c66c60a07a192339bf9eb07d527d5bfda86ee88e8b54fcd1dfbc2032f9b3f59"
+        },
+        "divergence_attribution.py": {
+          "bytes": 6650,
+          "sha256": "cf1e0f8ec285690c5393c5285e7375a51bba399458797c59514205232268a223"
+        },
+        "m2b_o02.py": {
+          "bytes": 5639,
+          "sha256": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2"
+        },
+        "m2b_periodic_geometry.py": {
+          "bytes": 5226,
+          "sha256": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a"
+        },
+        "m2c_one_box.py": {
+          "bytes": 12419,
+          "sha256": "cddc9eebebd9c3c6311f880e29e78d9c6366c5caae4494d310362b4efd118f89"
+        },
+        "m2c_shared_face_map.py": {
+          "bytes": 6623,
+          "sha256": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9"
+        },
+        "m2c_shared_face_spatial.py": {
+          "bytes": 10364,
+          "sha256": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e"
+        },
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz.part0000": {
+          "bytes": 600000,
+          "sha256": "7a17a2ec4d8bbfca7a0a5bf02c69c62dba7ed85bcc5b10fe9b3ee8f6a3d3decf"
+        },
+        "observations.npz.part0001": {
+          "bytes": 402646,
+          "sha256": "94e40d5bf26020c2ec106ea33077e81f9c134c81c332f8d9abecd636aaac86a8"
+        },
+        "parts.json": {
+          "bytes": 446,
+          "sha256": "d56b9997cd4c8ebd645c47c917a184f8b0acddd79b6994da8458c98fb3904d8f"
+        },
+        "reana.yaml": {
+          "bytes": 1317,
+          "sha256": "48d6e41fd3208712990afbcd462029b886f72281c33f51970c00648f3ac26e12"
+        },
+        "reduce_evolution.py": {
+          "bytes": 7799,
+          "sha256": "40acd5747d89d0298c31a65fe788939974ec991897d019d596cdc5b8fdaf4c79"
+        },
+        "restore.py": {
+          "bytes": 577,
+          "sha256": "78fe94688dd46d450b0752f7167710fef6eb366c4621a869d94334e3becfb538"
+        },
+        "result.json": {
+          "bytes": 4149,
+          "sha256": "482f373d14f277d5885827253fe88871ea70f9888f239aa6c6b058dc6d2e5098"
+        },
+        "service.json": {
+          "bytes": 847,
+          "sha256": "14e0fda77e6d8eeb036636048e237311855153c193fc58eff881fa0757a1e457"
+        },
+        "terminal.json": {
+          "bytes": 237,
+          "sha256": "f4f736c8bb8eb3bf37641fce1c3714b110014d884c6578f3a4da9b80510af310"
+        },
+        "test_divergence_attribution.py": {
+          "bytes": 2055,
+          "sha256": "aab5632a699369a4a92f5883193eafe90c5048d095e7762835de982933d622a8"
+        },
+        "trajectory.jsonl": {
+          "bytes": 73088,
+          "sha256": "f393d7443f209e1d2de7afbbcfecc09a81faa9340510312af026ff2039e759e7"
+        }
+      },
+      "uuid": "1b4e823a-b812-4157-a48c-e95add6399b6"
+    },
+    "service": {
+      "inputs": "5e5c76efd29fadcb0c4cf55a45a8378698c094a4b23ba0c0c25d266c3408493a",
+      "outputs": {
+        "diagnosis.json": {
+          "bytes": 2440,
+          "sha256": "b072f982a97502eb7291871c82f9026d96faf82255776ccbe08494f5fef80cb9"
+        }
+      },
+      "spec": "48d6e41fd3208712990afbcd462029b886f72281c33f51970c00648f3ac26e12",
+      "uuid": "1b4e823a-b812-4157-a48c-e95add6399b6",
+      "workflow": "openmhd-f01-div-c49cbc5-n16-fresh-b-deforming-zero-caa44f2.1"
+    },
+    "terminal": {
+      "id": "1b4e823a-b812-4157-a48c-e95add6399b6",
+      "name": "openmhd-f01-div-c49cbc5-n16-fresh-b-deforming-zero-caa44f2",
+      "status": "finished",
+      "version": 1,
+      "workflow": "openmhd-f01-div-c49cbc5-n16-fresh-b-deforming-zero-caa44f2.1"
+    }
+  }
+}

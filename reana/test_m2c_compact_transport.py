@@ -26,8 +26,7 @@ from m2c_compact_transport import SCHEMA, execute
 from m2c_one_box import run_workflow
 
 
-def native_bytes(rows, steps=2):
-    label = b"openmhd-f01-heun-v1"
+def native_bytes(rows, steps=2, *, label=b"openmhd-f01-heun-v1"):
     return (
         struct.pack("<Q", len(label))
         + label
@@ -169,6 +168,19 @@ class CompactTransportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "finite original"):
             native_endpoint(native_bytes(rows), 2)
 
+    def test_native_endpoint_label_must_match_the_registered_transport(self):
+        rows = np.arange(128, dtype=float).reshape(8, 16)
+        profile = "low-dissipation-point-v1"
+        blob = native_bytes(rows, label=b"openmhd-f01-low-dissipation-point-v1")
+        *_, actual = native_endpoint(blob, 2, transport=profile)
+        np.testing.assert_array_equal(actual, rows)
+        with self.assertRaisesRegex(ValueError, "native stream"):
+            native_endpoint(blob, 2)
+        with self.assertRaisesRegex(ValueError, "native stream"):
+            native_endpoint(native_bytes(rows), 2, transport=profile)
+        with self.assertRaisesRegex(ValueError, "unknown one-box transport profile"):
+            native_endpoint(blob, 2, transport="unregistered")
+
     def test_rejected_deforming_endpoint_cannot_commit_time_or_replace_an_accepted_step(self):
         pin = "12" * 32
         report = dict(
@@ -229,6 +241,8 @@ class CompactTransportTests(unittest.TestCase):
         )
         for other in (
             dict(rows[1], lineage=dict(family, field="tube_x")),
+            dict(rows[1], lineage=dict(family, transport="low-dissipation-point-v1")),
+            dict(rows[1], lineage=dict(family, geometry="single-tessellation-v1")),
             dict(rows[1], origin=rows[0]["origin"]),
         ):
             with self.assertRaisesRegex(ValueError, "three original"):

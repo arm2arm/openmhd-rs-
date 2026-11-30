@@ -7,13 +7,27 @@ from pathlib import Path
 
 import numpy as np
 
+COMPACT_DONOR = "compact-curvature-corrected-donor-v1"
+QUADRATIC_FACE = "quadratic-face-v1"
+COMPACT_UPWIND_POINT = "compact-upwind-point-v1"
+BLENDED_UPWIND_POINT = "blended-upwind-point-v1"
+LOW_DISSIPATION_POINT = "low-dissipation-point-v1"
+SCHEMAS = {
+    None: ("openmhd-f01-evolution-v1", "openmhd-f01-ladder-v1"),
+    COMPACT_DONOR: ("openmhd-f01-compact-donor-pilot-v1", "openmhd-f01-compact-donor-ladder-v1"),
+    QUADRATIC_FACE: ("openmhd-f01-quadratic-face-v1", "openmhd-f01-quadratic-face-ladder-v1"),
+    COMPACT_UPWIND_POINT: ("openmhd-f01-compact-upwind-point-v1", "openmhd-f01-compact-upwind-point-ladder-v1"),
+    BLENDED_UPWIND_POINT: ("openmhd-f01-blended-upwind-point-v1", "openmhd-f01-blended-upwind-point-ladder-v1"),
+    LOW_DISSIPATION_POINT: ("openmhd-f01-low-dissipation-point-v1", "openmhd-f01-low-dissipation-point-ladder-v1"),
+}
+
 
 def need(condition, reason):
     if not condition:
         raise ValueError(reason)
 
 
-def observe(directory, n):
+def observe(directory, n, *, compact_donor=False, transport=None):
     def read(name):
         return json.loads((directory/name).read_bytes())
 
@@ -21,7 +35,12 @@ def observe(directory, n):
     selection = report["selection"]
     need(terminal["status"]=="finished" and terminal["version"]==1 and terminal["id"]==origin["uuid"]
          and terminal["workflow"]==origin["workflow"], "original finished workflow")
-    need(selection["n"]==n and report["schema"]=="openmhd-f01-evolution-v1" and
+    need(not compact_donor or transport is None, "specify one transport")
+    profile = COMPACT_DONOR if compact_donor else transport
+    need(profile in SCHEMAS and report["schema"] == SCHEMAS[profile][0]
+         and ("transport" not in selection if profile is None else selection.get("transport") == profile),
+         "registered F01 transport identity")
+    need(selection["n"]==n and
          set(origin["outputs"])=={"observations.npz","result.json","native.stderr","trajectory.jsonl"},
          "level and artifact inventory")
     for path,receipt in origin["outputs"].items():
@@ -106,13 +125,14 @@ def observe(directory, n):
                        reference_bound=report["reference_bound"])
 
 
-def reduce(directory):
-    data=[observe(directory/("n"+str(n)),n) for n in (8,16,32)]
+def reduce(directory, *, compact_donor=False, transport=None):
+    data=[observe(directory/("n"+str(n)),n,compact_donor=compact_donor,transport=transport) for n in (8,16,32)]
     family=data[0][0]
     need(all(key==family for key,_ in data),"mixed physical selection or native source")
     rows=[r for _,r in data]
     need(len({r["uuid"] for r in rows})==3,"three independent physical workflows")
-    result=dict(schema="openmhd-f01-ladder-v1",family=family[0],source=family[1],protocol=family[2],
+    schema=SCHEMAS[COMPACT_DONOR if compact_donor else transport][1]
+    result=dict(schema=schema,family=family[0],source=family[1],protocol=family[2],
                 parent=family[3],binary_sha256=family[4],levels=rows,passed=False)
     if not all(r["complete"] for r in rows):
         return result
@@ -134,5 +154,10 @@ def reduce(directory):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory",type=Path)
-    result=reduce(parser.parse_args().directory)
+    profile=parser.add_mutually_exclusive_group()
+    profile.add_argument("--compact-donor",action="store_true",help="evaluate the compact-donor pilot")
+    profile.add_argument("--transport",choices=tuple(key for key in SCHEMAS if key != COMPACT_DONOR and key is not None),
+                         help="evaluate a named point transport pilot")
+    options=parser.parse_args()
+    result=reduce(options.directory,compact_donor=options.compact_donor,transport=options.transport)
     print(json.dumps(result,indent=2,sort_keys=True,allow_nan=False))

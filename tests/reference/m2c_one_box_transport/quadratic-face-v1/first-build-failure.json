@@ -1,0 +1,53 @@
+{
+  "archive": {
+    "bytes": 15806,
+    "name": "first-build-failure.tar.gz",
+    "sha256": "96eb8bdab1596bf71c8d66c2587734410da44c288d18af8b7628ce934eacbbb2"
+  },
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "returncode": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "returncode": 101,
+      "sha256": "33710e2402fef57f02ad0737fa2fe4aa25135204851fa387acb28c476b71f4cd"
+    }
+  ],
+  "correction": "e7ec5905962ea1e3d3b7bcc2aa53e9ae31be4251",
+  "diagnostic": "E0433",
+  "files": {
+    "build-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build-1.log": "33710e2402fef57f02ad0737fa2fe4aa25135204851fa387acb28c476b71f4cd",
+    "build.json": "ec216ee8d42f8877c9b6f9eaaa1b54226bfc89870161a4474df9b10ca84431e0",
+    "runtime.json": "a6281589b6674691e22352372c9a476804fde5343ef4079e3aa9177d8e0dd4cd",
+    "stage/reana.yaml": "b1335e92da03f56bab6730367cf5e1de5c57945b5bed92b826c191b73b23b20c",
+    "stage/snapshot.json": "490bc949be35e6aa6051a5740f857507b5cef5550b033b101e7e65b955535428",
+    "state/id.json": "9effaf695017851d1b31ca2d42ad020c908eeb35e69dfed52fbf9aca57c5cb20",
+    "state/inputs.json": "fc378c71e954fb1d2548c736ef5c59ee9aea63c44763082216f2b64817a401dd",
+    "state/terminal.json": "dc3020ba386bac3e30c7a9a98f6ade51d097abc2e41a70d9679c52c0b361b4d3"
+  },
+  "schema": "openmhd-f01-quadratic-first-build-v1",
+  "source": "cbff964be6be92e48abb125b62793ebf9a346bdd",
+  "status": "failed",
+  "workflow": "79705be4-5ee7-4944-9b6d-a6923f3fa123"
+}

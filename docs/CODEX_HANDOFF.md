@@ -2,6 +2,10 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## M2c checkpoint (2026-11-29, one-box transport)
+
+The blended upwind point profile passed 53 individual REANA controls. Two fixed-geometry probes measured 87.4% less instantaneous decay on the jittered 8³ and 16³ meshes. The paired 16³ crossing reduced normalized magnetic L1 error from 0.23352 to 0.02997. The 8³ default-profile replay reproduced the original outputs byte for byte. The 8³ blended crossing supplies the remaining endpoint for the first divergence comparison. The 32³ crossing follows only if all three original divergence measures decrease. Full F01 and the coupled M2c gates remain open. [Transport and verified measurements](../benchmarks/m2/advection/BLENDED_UPWIND_POINT.md#first-verified-crossings).
+
 ## M2c checkpoint (2026-11-28, spatial refinement of a stationary field)
 
 The periodic double-harmonic helix with zero initial fluid velocity passed both 32³ phase comparisons. The final relative L1 error at the primary timestep was 0.522% against the stationary solution and 19.6% against a deliberately translated reference. The 8³–32³ order was 3.04. Smooth restart and both short-time helix ladders are now measured. The temporal reference, magnetic-energy accuracy, coupled topology changes, one-box transport and 3D blast and vortex have separate gates. [Measurements and replay](galaxy/M2C_STATIONARY_HELIX.md#measured-laboratory-frame-field).

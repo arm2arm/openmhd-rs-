@@ -1,0 +1,166 @@
+{
+  "inputs": "df330e1060dd5de4e5e0083ff1da0db42fdf016018949174ca481b864bd85430",
+  "measurements": {
+    "displayed_components": [
+      "Bz",
+      "reference_Bz",
+      "norm(B-reference)"
+    ],
+    "image_sha256": "35c27646fb9cff0a300f8c98f8de6472c2fe4068cac229f6a25a83bb955c940e",
+    "native": {
+      "complete": true,
+      "dimensional_l1": 5.223440369816522,
+      "dimensional_rms": {
+        "cell_ls": 0.4147218035190991,
+        "face_limited": 0.8019916449044316,
+        "face_mean": 0.5949879375910891
+      },
+      "max_b_drift": 10.833160160832701,
+      "max_endpoint_mean": 7.853461097011085e-18,
+      "max_reduced_a_drift": 1.104156806933033,
+      "max_stage_mean": 3.533949646070577e-17,
+      "n": 8,
+      "passed": true,
+      "reference_bound": 2.000022804932519e-12,
+      "relative_l1": 0.7960572332993866,
+      "steps": 121,
+      "uuid": "4f12ebd5-8e46-46eb-afd1-fcb428cd173c"
+    },
+    "native_centroid_owners_checked": 512,
+    "section_cube": [
+      0.125,
+      0.875
+    ],
+    "source_artifact_sha256": "4e2a25865e9a6f944143bc29c2ef27b9d6b5404bd83723953727e7d040de2d13"
+  },
+  "native_result_sha256": "673c97eb30c47d0c8ff727d6c95a684f615657a9a8df32fdb7cf27fbbe4b6df4",
+  "original": "4f12ebd5-8e46-46eb-afd1-fcb428cd173c",
+  "original_resolution": "physical-n8.json",
+  "outputs": {
+    "field.png": {
+      "bytes": 193261,
+      "sha256": "35c27646fb9cff0a300f8c98f8de6472c2fe4068cac229f6a25a83bb955c940e"
+    },
+    "measured.json": {
+      "bytes": 954,
+      "sha256": "5602b26ac0ca2d1ba43507a8f8f95c078c122f3371a9f18c251f1f24e2ab507b"
+    }
+  },
+  "repository_image": "docs/images/m2c_moving/f01-deforming-n8.png",
+  "source": "e65d70528c662addbb9aea251810ffcbe8d8b804",
+  "spec": "b1ffcf8817a0a574f61d72b91303345226850f1454eaba0a9b94612cb292a5b6",
+  "workflow": "3178d325-6eab-4f54-8f36-bdc3a0273e2a",
+  "workflow_inputs": {
+    "files": {
+      "native.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observations.npz": {
+        "bytes": 127486,
+        "sha256": "4e2a25865e9a6f944143bc29c2ef27b9d6b5404bd83723953727e7d040de2d13"
+      },
+      "parts.json": {
+        "bytes": 3,
+        "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+      },
+      "plot_crossing.py": {
+        "bytes": 6519,
+        "sha256": "6985dab1f467d17b6ebc7b4833845491a08f04f197435cb354c7aca718a6a2c9"
+      },
+      "reana.yaml": {
+        "bytes": 1070,
+        "sha256": "b1ffcf8817a0a574f61d72b91303345226850f1454eaba0a9b94612cb292a5b6"
+      },
+      "reduce_evolution.py": {
+        "bytes": 7799,
+        "sha256": "40acd5747d89d0298c31a65fe788939974ec991897d019d596cdc5b8fdaf4c79"
+      },
+      "restore.py": {
+        "bytes": 577,
+        "sha256": "78fe94688dd46d450b0752f7167710fef6eb366c4621a869d94334e3becfb538"
+      },
+      "result.json": {
+        "bytes": 4167,
+        "sha256": "673c97eb30c47d0c8ff727d6c95a684f615657a9a8df32fdb7cf27fbbe4b6df4"
+      },
+      "service.json": {
+        "bytes": 846,
+        "sha256": "0690b195d9d7a09001ae2959ffd031127595234689cc2f93ccd502bfede7fde3"
+      },
+      "terminal.json": {
+        "bytes": 237,
+        "sha256": "f0177f27fae00b3feb365f06b91eca1c826e1125485536ebd03a73729a3d1e14"
+      },
+      "trajectory.jsonl": {
+        "bytes": 35376,
+        "sha256": "6fa20c02c8281729040b938b2a78135483c49feca16b21fcc35679b39d588e16"
+      }
+    },
+    "uuid": "3178d325-6eab-4f54-8f36-bdc3a0273e2a"
+  },
+  "workflow_service": {
+    "inputs": "df330e1060dd5de4e5e0083ff1da0db42fdf016018949174ca481b864bd85430",
+    "outputs": {
+      "field.png": {
+        "bytes": 193261,
+        "sha256": "35c27646fb9cff0a300f8c98f8de6472c2fe4068cac229f6a25a83bb955c940e"
+      },
+      "measured.json": {
+        "bytes": 954,
+        "sha256": "5602b26ac0ca2d1ba43507a8f8f95c078c122f3371a9f18c251f1f24e2ab507b"
+      }
+    },
+    "spec": "b1ffcf8817a0a574f61d72b91303345226850f1454eaba0a9b94612cb292a5b6",
+    "uuid": "3178d325-6eab-4f54-8f36-bdc3a0273e2a",
+    "workflow": "openmhd-f01-sections-e65d705-4f12ebd5-n8.1"
+  },
+  "workflow_spec": {
+    "inputs": {
+      "files": [
+        "native.stderr",
+        "observations.npz",
+        "parts.json",
+        "plot_crossing.py",
+        "reduce_evolution.py",
+        "restore.py",
+        "result.json",
+        "service.json",
+        "terminal.json",
+        "trajectory.jsonl"
+      ]
+    },
+    "outputs": {
+      "files": [
+        "field.png",
+        "measured.json"
+      ]
+    },
+    "version": "0.9.0",
+    "workflow": {
+      "specification": {
+        "steps": [
+          {
+            "commands": [
+              "env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=1 timeout 360 sh -ec \"python3 -B restore.py && python3 -B plot_crossing.py . field.png > measured.json\""
+            ],
+            "compute_backend": "kubernetes",
+            "environment": "gitlab-p4n.aip.de:5005/p4nreana/reana-env@sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+            "kubernetes_cpu_limit": "1",
+            "kubernetes_cpu_request": "1",
+            "kubernetes_memory_limit": "3Gi",
+            "name": "m2b"
+          }
+        ]
+      },
+      "type": "serial"
+    }
+  },
+  "workflow_terminal": {
+    "id": "3178d325-6eab-4f54-8f36-bdc3a0273e2a",
+    "name": "openmhd-f01-sections-e65d705-4f12ebd5-n8",
+    "status": "finished",
+    "version": 1,
+    "workflow": "openmhd-f01-sections-e65d705-4f12ebd5-n8.1"
+  }
+}

@@ -11,14 +11,49 @@ from pathlib import Path
 
 import numpy as np
 from m2b_o02 import SCALE, analytical, norms
-from m2b_periodic_geometry import cartesian, irregular
+from m2b_periodic_geometry import cartesian, irregular, irregular_with_ridges
 from m2c_shared_face_map import Stream, sha
-from m2c_shared_face_spatial import encode_fields, positions, surface_quadrature, volume_reference
+from m2c_shared_face_spatial import (encode_fields, ordered_polygons, polygon_moments, positions,
+                                     surface_quadrature, volume_reference)
 
 FLOW = np.array((1., 0.5, -0.25))
 MEANS = {"zero": np.zeros(3), "imposed": np.array((0.3, -0.2, 0.4))}
 MESHES = ("regular", "original", "fresh-a", "fresh-b")
 MOTIONS = ("fixed", "comoving", "deforming")
+COMPACT_DONOR = "compact-curvature-corrected-donor-v1"
+QUADRATIC_FACE = "quadratic-face-v1"
+COMPACT_UPWIND_POINT = "compact-upwind-point-v1"
+BLENDED_UPWIND_POINT = "blended-upwind-point-v1"
+LOW_DISSIPATION_POINT = "low-dissipation-point-v1"
+SINGLE_TESSELLATION = "single-tessellation-v1"
+
+
+def transport_profile(selection):
+    if "transport" not in selection:
+        return [], "openmhd-f01-heun-v1", "openmhd-f01-evolution-v1"
+    if selection["transport"] == COMPACT_DONOR:
+        return [COMPACT_DONOR], "openmhd-f01-compact-donor-v1", "openmhd-f01-compact-donor-pilot-v1"
+    if selection["transport"] == QUADRATIC_FACE:
+        profile = "openmhd-f01-quadratic-face-v1"
+        return [QUADRATIC_FACE], profile, profile
+    if selection["transport"] == COMPACT_UPWIND_POINT:
+        profile = "openmhd-f01-compact-upwind-point-v1"
+        return [COMPACT_UPWIND_POINT], profile, profile
+    if selection["transport"] == BLENDED_UPWIND_POINT:
+        profile = "openmhd-f01-blended-upwind-point-v1"
+        return [BLENDED_UPWIND_POINT], profile, profile
+    if selection["transport"] == LOW_DISSIPATION_POINT:
+        profile = "openmhd-f01-low-dissipation-point-v1"
+        return [LOW_DISSIPATION_POINT], profile, profile
+    raise ValueError("unknown one-box transport profile")
+
+
+def reuse_epoch_ridges(selection):
+    if "geometry" not in selection:
+        return False
+    if selection["geometry"] == SINGLE_TESSELLATION:
+        return True
+    raise ValueError("unknown one-box geometry profile")
 
 
 def check(value, message):
@@ -56,7 +91,7 @@ def centroid_rates(mesh, covariance, velocity):
     return cvel
 
 
-def epoch(initial, site_velocity, motion, n, family, t):
+def epoch(initial, site_velocity, motion, n, family, t, *, reuse_ridges=False):
     # Rigid runs use a translated chart; the world-coordinate shift is kept at output.
     pts = initial + (t*site_velocity if motion=="deforming" else 0)
     cubic = family=="regular" and (motion!="deforming" or t==0)
@@ -65,13 +100,20 @@ def epoch(initial, site_velocity, motion, n, family, t):
     # 1/(1-.1*pi*t). At t=1 every possible neighbour has initial distance
     # < 4.32/N. An offset of five is at least (5-.30)/N.
     padding = 4 if motion=="deforming" and t>0 else 2
-    mesh = cartesian(n,pts) if cubic else irregular(n,pts,padding)
+    if cubic:
+        mesh = cartesian(n,pts)
+    elif reuse_ridges:
+        mesh, vertices, groups = irregular_with_ridges(n,pts,padding)
+    else:
+        mesh = irregular(n,pts,padding)
     mesh["periodic_padding"] = padding
     if cubic:
         cov = (np.eye(3)[None,:,:]-mesh["normal"][:,:,None]*mesh["normal"][:,None,:])/(12*n*n)
     else:
+        quadrature = (polygon_moments(mesh, ordered_polygons(mesh, vertices, groups))
+                      if reuse_ridges else surface_quadrature(n,mesh))
         cov = np.empty((len(mesh["area"]),3,3))
-        for indices, _, _, _, values in surface_quadrature(n,mesh):
+        for indices, _, _, _, values in quadrature:
             cov[indices] = values
     if motion=="deforming":
         rates = centroid_rates(mesh,cov,site_velocity)
@@ -115,6 +157,8 @@ class Crossing:
 
 def advance(selection, initial_potential):
     """Advance the supplied centroid potential through the registered one-box flow."""
+    arguments, binary_schema, _ = transport_profile(selection)
+    reuse_ridges = reuse_epoch_ridges(selection)
     n, family, motion = selection["n"], selection["mesh"], selection["motion"]
     check(n in (8,16,32) and family in MESHES and motion in MOTIONS and selection["threads"]==2,
           "unregistered physical configuration")
@@ -132,7 +176,7 @@ def advance(selection, initial_potential):
     points = positions(n,family)
     w = (shear_velocity(points) if motion=="deforming" else
          np.broadcast_to(FLOW if motion=="comoving" else np.zeros(3),points.shape).copy())
-    mesh,cov,cv,cubic = epoch(points,w,motion,n,family,0.)
+    mesh,cov,cv,cubic = epoch(points,w,motion,n,family,0.,reuse_ridges=reuse_ridges)
     a0 = np.asarray(initial_potential(mesh["cell"]), dtype=np.float64)
     check(a0.shape == (n**3, 3) and np.isfinite(a0).all(), "invalid initial potential")
     initial_centroids = mesh["cell"].copy()
@@ -146,7 +190,7 @@ def advance(selection, initial_potential):
     del data
     diag = {"epoch_attempts":0, "native_steps":0}
     with Path("native.stderr").open("w") as err, Path("trajectory.jsonl").open("w") as journal:
-        proc = subprocess.Popen([str(exe.resolve()),"initial.bin","native.bin","2"],stdin=subprocess.PIPE,
+        proc = subprocess.Popen([str(exe.resolve()),"initial.bin","native.bin","2",*arguments],stdin=subprocess.PIPE,
                                 stdout=subprocess.PIPE,stderr=err,text=True,bufsize=1)
         try:
             def log(data):
@@ -166,7 +210,7 @@ def advance(selection, initial_potential):
                 while t < 1.:
                     target = min(1., t + 0.90*bound)
                     check(t<target and diag["epoch_attempts"]<100000,"stalled deformation clock")
-                    mesh,cov,cv,cubic = epoch(points,w,motion,n,family,target)
+                    mesh,cov,cv,cubic = epoch(points,w,motion,n,family,target,reuse_ridges=reuse_ridges)
                     data=b"M2CFEND1"+encode_fields(mesh,cv,mean,cov)[8:]
                     Path("epoch.tmp").write_bytes(data)
                     os.replace("epoch.tmp","epoch.bin")
@@ -200,7 +244,7 @@ def advance(selection, initial_potential):
                 proc.stdin.close()
 
     actual = Stream("native.bin")
-    check(actual.label()=="openmhd-f01-heun-v1" and actual.count()==n**3,"native output schema")
+    check(actual.label()==binary_schema and actual.count()==n**3,"native output schema")
     steps = actual.count()
     clock,dt_min,dt_max,mean_error = actual.array(4)
     gauge = actual.array(3)
@@ -216,6 +260,7 @@ def advance(selection, initial_potential):
 
 
 def execute(selection):
+    _, _, report_schema = transport_profile(selection)
     n, family, motion = selection["n"], selection["mesh"], selection["motion"]
     mean = MEANS[selection["mean"]]
     crossing = advance(selection, lambda centers: analytical(centers)[0])
@@ -261,7 +306,7 @@ def execute(selection):
     np.savez_compressed("observations.npz",initial_sites=points,initial_centroids=initial_centroids,initial_volumes=initial_volumes,
                         centroid=center,volumes=volumes,initial_a=a0,potential=a,point_reference_a=a_ref,
                         initial_discrete_b=b0,magnetic=b,volume_reference_b=b_ref,dimensional_divergence=div)
-    return dict(schema="openmhd-f01-evolution-v1",selection=selection,complete=True,passed=all(checks.values()),
+    return dict(schema=report_schema,selection=selection,complete=True,passed=all(checks.values()),
                 checks=checks,steps=steps,time=float(clock),min_dt=float(dt_min),max_dt=float(dt_max),
                 normalized_b_l1=normalized_l1,dimensional_b_l1=float(np.average(error,weights=volumes)),
                 reduced_a_l1=float(np.average(np.linalg.norm(a-a_ref,axis=1),weights=volumes)),
@@ -275,6 +320,9 @@ def execute(selection):
 def run_workflow(run, schema, extra_artifacts=()):
     selection = json.loads(Path("selection.json").read_bytes())
     try:
+        if schema == "openmhd-f01-evolution-v1":
+            schema = "openmhd-f01-unknown-transport"
+            _, _, schema = transport_profile(selection)
         result = run(selection)
     except Exception as exc:
         result = dict(schema=schema,selection=selection,complete=False,passed=False,

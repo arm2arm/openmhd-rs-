@@ -1,0 +1,1490 @@
+{
+  "archive": {
+    "bytes": 2388632,
+    "members": 144,
+    "parts": [
+      {
+        "bytes": 2388632,
+        "name": "physical-n8.tar.gz",
+        "sha256": "31659a00b458c9d241576f3ac6261eee24fb9edb63815feba9a5baa045ddab2a"
+      }
+    ],
+    "sha256": "31659a00b458c9d241576f3ac6261eee24fb9edb63815feba9a5baa045ddab2a"
+  },
+  "cases": {
+    "n8-fresh-a-comoving-imposed": {
+      "checks": {
+        "all_stage_mean": true,
+        "compensated_endpoint_means": true,
+        "discrete_a_drift": true,
+        "discrete_b_drift": true,
+        "reference_enclosure": true,
+        "uniform_gauge": true
+      },
+      "dimensional_b_l1": 1.133007155041925,
+      "divergence": {
+        "cell_ls": {
+          "l1": 1.66735605441807,
+          "maximum": 7.356641909453263,
+          "rms": 2.123241625030851,
+          "signed_mean": 0.0005785456502323192
+        },
+        "face_limited": {
+          "l1": 3.453417749960939,
+          "maximum": 19.05212961335264,
+          "rms": 5.039411409372699,
+          "signed_mean": -7.632783294297952e-17
+        },
+        "face_mean": {
+          "l1": 2.042394236772748,
+          "maximum": 8.810242137404268,
+          "rms": 2.630446570603406,
+          "signed_mean": -1.1102230246251568e-16
+        }
+      },
+      "max_component_mean_error_over_initial_scale": 2.6504622345529306e-17,
+      "max_discrete_a_change": 0.0,
+      "max_discrete_b_change": 0.0,
+      "max_dt": 1.0,
+      "min_dt": 1.0,
+      "native_complete": true,
+      "native_passed": true,
+      "normalized_b_l1": 0.17304347357982316,
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127611,
+          "sha256": "32d3ed9bd6ecf57dd21ef8291128060238c0a500d9c2f6dec3dd3df05c5d3a4d"
+        },
+        "result.json": {
+          "bytes": 4109,
+          "sha256": "580382a0464ec0b0f3ab7724b896b9a34d8a10c0c0d168b02f34571563c7e6cb"
+        },
+        "trajectory.jsonl": {
+          "bytes": 293,
+          "sha256": "80f6e79e5975ae9f7575b87d8914aa9611085ccb0cade443eddb1315cf149155"
+        }
+      },
+      "reference_bound": 2.0000219856652643e-12,
+      "steps": 1,
+      "time": 1.0,
+      "uuid": "eef387ca-9280-4dba-bc65-7c2779e74608",
+      "workflow": "openmhd-f01-c3ff2b0-560719f02-n8-fresh-a-comoving-imposed.1"
+    },
+    "n8-fresh-a-comoving-zero": {
+      "checks": {
+        "all_stage_mean": true,
+        "compensated_endpoint_means": true,
+        "discrete_a_drift": true,
+        "discrete_b_drift": true,
+        "reference_enclosure": true,
+        "uniform_gauge": true
+      },
+      "dimensional_b_l1": 1.133007155041925,
+      "divergence": {
+        "cell_ls": {
+          "l1": 1.6673560544180706,
+          "maximum": 7.356641909453263,
+          "rms": 2.123241625030851,
+          "signed_mean": 0.0005785456502321735
+        },
+        "face_limited": {
+          "l1": 3.45341774996094,
+          "maximum": 19.052129613352623,
+          "rms": 5.039411409372701,
+          "signed_mean": -4.4061976289810905e-16
+        },
+        "face_mean": {
+          "l1": 2.0423942367727475,
+          "maximum": 8.81024213740429,
+          "rms": 2.6304465706034055,
+          "signed_mean": -3.469446951953615e-17
+        }
+      },
+      "max_component_mean_error_over_initial_scale": 1.8774107494749938e-17,
+      "max_discrete_a_change": 0.0,
+      "max_discrete_b_change": 0.0,
+      "max_dt": 1.0,
+      "min_dt": 1.0,
+      "native_complete": true,
+      "native_passed": true,
+      "normalized_b_l1": 0.17304347357982316,
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127560,
+          "sha256": "a09472a166507c885216c70d0f3db67153137483b6fb8cb08f7355e69bdabe52"
+        },
+        "result.json": {
+          "bytes": 4107,
+          "sha256": "cdb631fdded4b92f363889e4bc5c36133083c5d66040947601b4dad07c921b97"
+        },
+        "trajectory.jsonl": {
+          "bytes": 293,
+          "sha256": "083a40f93ea7c1f1db6e489d3c1b3fb52b19aa9ee7f947852f832d75048b630c"
+        }
+      },
+      "reference_bound": 2.0000219856652643e-12,
+      "steps": 1,
+      "time": 1.0,
+      "uuid": "6e9ebebd-a53a-466c-8472-6ef8397398ba",
+      "workflow": "openmhd-f01-c3ff2b0-8ac4e4152-n8-fresh-a-comoving-zero.1"
+    },
+    "n8-fresh-a-deforming-imposed": {
+      "checks": {
+        "all_stage_mean": true,
+        "compensated_endpoint_means": true,
+        "differential_motion": true,
+        "reference_enclosure": true,
+        "uniform_gauge": true
+      },
+      "dimensional_b_l1": 5.219387205513286,
+      "divergence": {
+        "cell_ls": {
+          "l1": 0.30983285923423565,
+          "maximum": 1.412692615685387,
+          "rms": 0.39274371003114306,
+          "signed_mean": -0.0017752458785220667
+        },
+        "face_limited": {
+          "l1": 0.46508181102232976,
+          "maximum": 4.6728776444543,
+          "rms": 0.6638572518403528,
+          "signed_mean": -4.85722573273506e-17
+        },
+        "face_mean": {
+          "l1": 0.4662767165324913,
+          "maximum": 2.058207468163308,
+          "rms": 0.599795234645105,
+          "signed_mean": -6.331740687315346e-17
+        }
+      },
+      "max_component_mean_error_over_initial_scale": 1.8553235641870515e-16,
+      "max_discrete_a_change": 1.1121784175811398,
+      "max_discrete_b_change": 11.273412446392408,
+      "max_dt": 0.008351272622684425,
+      "min_dt": 0.0026900776805240945,
+      "native_complete": true,
+      "native_passed": true,
+      "normalized_b_l1": 0.7956534320938737,
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127517,
+          "sha256": "e002746d3a82025da90fa9c78db48f753348ef7692ce516df1e92d3505782c67"
+        },
+        "result.json": {
+          "bytes": 4153,
+          "sha256": "f74e8a75c7353b22d36e2e9cf7bea9d21e77cc7544b91aa2b3101b561a654f0e"
+        },
+        "trajectory.jsonl": {
+          "bytes": 36520,
+          "sha256": "9ba69db9237a49f7ecddd03faf0f9fde31ce83970d420dc0d65ebb8b01e5667c"
+        }
+      },
+      "reference_bound": 2.0000232204552993e-12,
+      "steps": 125,
+      "time": 1.0,
+      "uuid": "252446d4-37dd-46c4-9400-6e58f9553d73",
+      "workflow": "openmhd-f01-c3ff2b0-64fc383ec-n8-fresh-a-deforming-imposed.1"
+    },
+    "n8-fresh-a-deforming-zero": {
+      "checks": {
+        "all_stage_mean": true,
+        "compensated_endpoint_means": true,
+        "differential_motion": true,
+        "reference_enclosure": true,
+        "uniform_gauge": true
+      },
+      "dimensional_b_l1": 5.219387205513286,
+      "divergence": {
+        "cell_ls": {
+          "l1": 0.30983285923423576,
+          "maximum": 1.4126926156853878,
+          "rms": 0.3927437100311431,
+          "signed_mean": -0.0017752458785220172
+        },
+        "face_limited": {
+          "l1": 0.46508181102233015,
+          "maximum": 4.672877644454299,
+          "rms": 0.6638572518403529,
+          "signed_mean": 3.5561831257524545e-17
+        },
+        "face_mean": {
+          "l1": 0.46627671653249114,
+          "maximum": 2.058207468163314,
+          "rms": 0.5997952346451048,
+          "signed_mean": -3.0357660829594124e-17
+        }
+      },
+      "max_component_mean_error_over_initial_scale": 3.0922059403117533e-17,
+      "max_discrete_a_change": 1.1121784175811398,
+      "max_discrete_b_change": 11.27341244639241,
+      "max_dt": 0.008351272622684425,
+      "min_dt": 0.0026900776805240945,
+      "native_complete": true,
+      "native_passed": true,
+      "normalized_b_l1": 0.7956534320938737,
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127495,
+          "sha256": "d0b4efcd1c07cadd10b7995d74ab2b514a023355426128b2420d39e19e030937"
+        },
+        "result.json": {
+          "bytes": 4170,
+          "sha256": "2027496c58b80e0ae91754f7c2c877b70c6d651a390cedebfc82c5e8a4771ed1"
+        },
+        "trajectory.jsonl": {
+          "bytes": 36520,
+          "sha256": "421f91aa1781c02ce6be3eb6b233250cf1017652a6cc5138f95431901dd7657f"
+        }
+      },
+      "reference_bound": 2.0000232204552993e-12,
+      "steps": 125,
+      "time": 1.0,
+      "uuid": "b11abf69-f48a-442c-9adb-3226cf0a2044",
+      "workflow": "openmhd-f01-c3ff2b0-f40b2209c-n8-fresh-a-deforming-zero.1"
+    },
+    "n8-fresh-a-fixed-imposed": {
+      "checks": {
+        "all_stage_mean": true,
+        "compensated_endpoint_means": true,
+        "reference_enclosure": true,
+        "uniform_gauge": true
+      },
+      "dimensional_b_l1": 5.270075480363093,
+      "divergence": {
+        "cell_ls": {
+          "l1": 0.4356188750752808,
+          "maximum": 1.855158657352053,
+          "rms": 0.5588292938537317,
+          "signed_mean": -0.004579524634821012
+        },
+        "face_limited": {
+          "l1": 0.8154291003622799,
+          "maximum": 4.705615361903098,
+          "rms": 1.145652246969888,
+          "signed_mean": 6.418476861114187e-17
+        },
+        "face_mean": {
+          "l1": 0.5553656650268761,
+          "maximum": 2.250558973770655,
+          "rms": 0.7024827458521076,
+          "signed_mean": 5.551115123125784e-17
+        }
+      },
+      "max_component_mean_error_over_initial_scale": 1.6786260818835226e-16,
+      "max_discrete_a_change": 1.0832228397094976,
+      "max_discrete_b_change": 11.217548888750724,
+      "max_dt": 0.008403361344537896,
+      "min_dt": 0.008403361344537785,
+      "native_complete": true,
+      "native_passed": true,
+      "normalized_b_l1": 0.805080918227168,
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127368,
+          "sha256": "031ba6761f2e61e2df87adc2662fe127db5d034dbffdfeda13e1fb5c16f763cb"
+        },
+        "result.json": {
+          "bytes": 4073,
+          "sha256": "c77de3226aa83e3964a2a0ab79b17b8619e9431e07824e2550568c202e3e18a8"
+        },
+        "trajectory.jsonl": {
+          "bytes": 333,
+          "sha256": "af18c66cdce7097110cee900b482adecd8c6dfe331f5a8b55b6c02019c0724b6"
+        }
+      },
+      "reference_bound": 2.0000219856652643e-12,
+      "steps": 119,
+      "time": 1.0,
+      "uuid": "5a35b6cb-246c-47e4-8eba-e9ecf216c775",
+      "workflow": "openmhd-f01-c3ff2b0-a5b2baf2b-n8-fresh-a-fixed-imposed.1"
+    },
+    "n8-fresh-a-fixed-zero": {
+      "checks": {
+        "all_stage_mean": true,
+        "compensated_endpoint_means": true,
+        "reference_enclosure": true,
+        "uniform_gauge": true
+      },
+      "dimensional_b_l1": 5.270075480363093,
+      "divergence": {
+        "cell_ls": {
+          "l1": 0.43561887507528085,
+          "maximum": 1.855158657352053,
+          "rms": 0.5588292938537317,
+          "signed_mean": -0.004579524634820979
+        },
+        "face_limited": {
+          "l1": 0.8154291003622798,
+          "maximum": 4.7056153619030985,
+          "rms": 1.1456522469698878,
+          "signed_mean": -1.3010426069826056e-16
+        },
+        "face_mean": {
+          "l1": 0.5553656650268759,
+          "maximum": 2.2505589737706595,
+          "rms": 0.7024827458521075,
+          "signed_mean": 1.0408340855860844e-17
+        }
+      },
+      "max_component_mean_error_over_initial_scale": 2.89894306904227e-17,
+      "max_discrete_a_change": 1.0832228397094976,
+      "max_discrete_b_change": 11.217548888750725,
+      "max_dt": 0.008403361344537896,
+      "min_dt": 0.008403361344537785,
+      "native_complete": true,
+      "native_passed": true,
+      "normalized_b_l1": 0.805080918227168,
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127321,
+          "sha256": "803a4424dae267e29522b9e9e60554c7a1ff8b90932dded5e3f965dc636f1e17"
+        },
+        "result.json": {
+          "bytes": 4109,
+          "sha256": "a5f85b7606df3e89fb7ddfe45136d81393d37abaed5399017cc5cde11bad8df5"
+        },
+        "trajectory.jsonl": {
+          "bytes": 333,
+          "sha256": "defff4c999f8b889d566f365feca2628a831c8080e92bec10bd2b582df96fb8c"
+        }
+      },
+      "reference_bound": 2.0000219856652643e-12,
+      "steps": 119,
+      "time": 1.0,
+      "uuid": "a67ff4d7-cf6d-41ed-bdeb-2efb482125b8",
+      "workflow": "openmhd-f01-c3ff2b0-a07dd9222-n8-fresh-a-fixed-zero.1"
+    },
+    "n8-fresh-b-comoving-imposed": {
+      "checks": {
+        "all_stage_mean": true,
+        "compensated_endpoint_means": true,
+        "discrete_a_drift": true,
+        "discrete_b_drift": true,
+        "reference_enclosure": true,
+        "uniform_gauge": true
+      },
+      "dimensional_b_l1": 1.1119189823904447,
+      "divergence": {
+        "cell_ls": {
+          "l1": 1.6712218734998832,
+          "maximum": 8.204596136189283,
+          "rms": 2.150106830720006,
+          "signed_mean": 0.0029461857067022233
+        },
+        "face_limited": {
+          "l1": 3.4822894664969835,
+          "maximum": 19.53502870827455,
+          "rms": 5.153609978014507,
+          "signed_mean": 3.95516952522712e-16
+        },
+        "face_mean": {
+          "l1": 2.046690809357858,
+          "maximum": 9.077963646365658,
+          "rms": 2.6442415861468356,
+          "signed_mean": 8.326672684688674e-17
+        }
+      },
+      "max_component_mean_error_over_initial_scale": 5.300924469105861e-17,
+      "max_discrete_a_change": 0.0,
+      "max_discrete_b_change": 0.0,
+      "max_dt": 1.0,
+      "min_dt": 1.0,
+      "native_complete": true,
+      "native_passed": true,
+      "normalized_b_l1": 0.16982090194305524,
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127715,
+          "sha256": "550409386a8b372bfdbb49f2d96a767bb28e31bdffb22eaafc2511ed013ee1ab"
+        },
+        "result.json": {
+          "bytes": 4032,
+          "sha256": "60457635039f6469200b973465b339042003d62cba2e9b538406c495e57da720"
+        },
+        "trajectory.jsonl": {
+          "bytes": 293,
+          "sha256": "e2128a8a96cabbaf68f409720835ef73b39f417982e2f96ea0edf92c4c0ec70b"
+        }
+      },
+      "reference_bound": 2.0000274254459356e-12,
+      "steps": 1,
+      "time": 1.0,
+      "uuid": "f1fde0b3-baf2-4c26-a721-da5c817834bd",
+      "workflow": "openmhd-f01-c3ff2b0-182095bde-n8-fresh-b-comoving-imposed.1"
+    },
+    "n8-fresh-b-comoving-zero": {
+      "checks": {
+        "all_stage_mean": true,
+        "compensated_endpoint_means": true,
+        "discrete_a_drift": true,
+        "discrete_b_drift": true,
+        "reference_enclosure": true,
+        "uniform_gauge": true
+      },
+      "dimensional_b_l1": 1.1119189823904447,
+      "divergence": {
+        "cell_ls": {
+          "l1": 1.6712218734998834,
+          "maximum": 8.204596136189275,
+          "rms": 2.150106830720006,
+          "signed_mean": 0.0029461857067023317
+        },
+        "face_limited": {
+          "l1": 3.482289466496983,
+          "maximum": 19.53502870827455,
+          "rms": 5.153609978014507,
+          "signed_mean": 5.204170427930421e-17
+        },
+        "face_mean": {
+          "l1": 2.046690809357858,
+          "maximum": 9.077963646365651,
+          "rms": 2.644241586146836,
+          "signed_mean": 2.2898349882893854e-16
+        }
+      },
+      "max_component_mean_error_over_initial_scale": 2.0704579255756513e-17,
+      "max_discrete_a_change": 0.0,
+      "max_discrete_b_change": 0.0,
+      "max_dt": 1.0,
+      "min_dt": 1.0,
+      "native_complete": true,
+      "native_passed": true,
+      "normalized_b_l1": 0.16982090194305524,
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127638,
+          "sha256": "48216efb3fd4a1eb237c725a4e4e173546ad66fd07c355e798d2948418edd26e"
+        },
+        "result.json": {
+          "bytes": 4104,
+          "sha256": "f803ce7299650911bb517f43db749ad323329f9966577ee2b29f1c6f7f014ecb"
+        },
+        "trajectory.jsonl": {
+          "bytes": 293,
+          "sha256": "b80c32a273fa2122455c1690836e1f90f1739854427604cb950ece78c34fb5bb"
+        }
+      },
+      "reference_bound": 2.0000274254459356e-12,
+      "steps": 1,
+      "time": 1.0,
+      "uuid": "d6354093-c05a-49e1-8639-dcae793f9063",
+      "workflow": "openmhd-f01-c3ff2b0-0b458822d-n8-fresh-b-comoving-zero.1"
+    },
+    "n8-fresh-b-deforming-imposed": {
+      "checks": {
+        "all_stage_mean": true,
+        "compensated_endpoint_means": true,
+        "differential_motion": true,
+        "reference_enclosure": true,
+        "uniform_gauge": true
+      },
+      "dimensional_b_l1": 5.229903286856709,
+      "divergence": {
+        "cell_ls": {
+          "l1": 0.3236359510352388,
+          "maximum": 1.3649038808953282,
+          "rms": 0.4128801405435579,
+          "signed_mean": 0.0035710287845320907
+        },
+        "face_limited": {
+          "l1": 0.5357620384922519,
+          "maximum": 4.4640064969253395,
+          "rms": 0.7963494885649913,
+          "signed_mean": -7.068998164605489e-17
+        },
+        "face_mean": {
+          "l1": 0.5037576960763003,
+          "maximum": 2.570545378586768,
+          "rms": 0.6589211486321562,
+          "signed_mean": -4.5102810375396984e-17
+        }
+      },
+      "max_component_mean_error_over_initial_scale": 1.501928599579994e-16,
+      "max_discrete_a_change": 1.1165905330107067,
+      "max_discrete_b_change": 11.197855337180087,
+      "max_dt": 0.008455920487371649,
+      "min_dt": 0.003324449541461938,
+      "native_complete": true,
+      "native_passed": true,
+      "normalized_b_l1": 0.7974881313187252,
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127573,
+          "sha256": "d3dc074d5c6f56753fd901d7c17776ad0b7ee5b7452137a9de66a991a459df85"
+        },
+        "result.json": {
+          "bytes": 4096,
+          "sha256": "f12669224e088c5e8c8ef7ef141461afe6af6eb9cc6ee78647049214c98a58cc"
+        },
+        "trajectory.jsonl": {
+          "bytes": 35631,
+          "sha256": "41aae581827e88860ed2afea532d1fadd30d1f6732ece9ff80bf9516da980496"
+        }
+      },
+      "reference_bound": 2.0000240340053636e-12,
+      "steps": 122,
+      "time": 1.0,
+      "uuid": "74a1c381-68f5-4d99-8d0f-ca61fc02be41",
+      "workflow": "openmhd-f01-c3ff2b0-3f6962215-n8-fresh-b-deforming-imposed.1"
+    },
+    "n8-fresh-b-deforming-zero": {
+      "checks": {
+        "all_stage_mean": true,
+        "compensated_endpoint_means": true,
+        "differential_motion": true,
+        "reference_enclosure": true,
+        "uniform_gauge": true
+      },
+      "dimensional_b_l1": 5.229903286856709,
+      "divergence": {
+        "cell_ls": {
+          "l1": 0.32363595103523873,
+          "maximum": 1.3649038808953273,
+          "rms": 0.41288014054355804,
+          "signed_mean": 0.00357102878453212
+        },
+        "face_limited": {
+          "l1": 0.5357620384922521,
+          "maximum": 4.464006496925343,
+          "rms": 0.7963494885649914,
+          "signed_mean": -2.949029909160572e-17
+        },
+        "face_mean": {
+          "l1": 0.5037576960763002,
+          "maximum": 2.5705453785867736,
+          "rms": 0.6589211486321563,
+          "signed_mean": 4.423544863740858e-17
+        }
+      },
+      "max_component_mean_error_over_initial_scale": 3.651287817912762e-17,
+      "max_discrete_a_change": 1.1165905330107067,
+      "max_discrete_b_change": 11.197855337180089,
+      "max_dt": 0.008455920487371649,
+      "min_dt": 0.003324449541461938,
+      "native_complete": true,
+      "native_passed": true,
+      "normalized_b_l1": 0.7974881313187252,
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127549,
+          "sha256": "498c5f14123cafc397d22455a00298d4107d2498f39d9006f2dd32f60241a819"
+        },
+        "result.json": {
+          "bytes": 4166,
+          "sha256": "c43723c8c5a4a0ffcc949f52d5aeb6ffa5eb01839e3e7b85f1226c2a95deee0f"
+        },
+        "trajectory.jsonl": {
+          "bytes": 35631,
+          "sha256": "dcd6a17429689b0c6c4d1464e2ef78a261aadeedf47966e31b3a7d0bc2510b66"
+        }
+      },
+      "reference_bound": 2.0000240340053636e-12,
+      "steps": 122,
+      "time": 1.0,
+      "uuid": "f08df744-e574-4929-ac3d-e690e355a33a",
+      "workflow": "openmhd-f01-c3ff2b0-2bd753eea-n8-fresh-b-deforming-zero.1"
+    },
+    "n8-fresh-b-fixed-imposed": {
+      "checks": {
+        "all_stage_mean": true,
+        "compensated_endpoint_means": true,
+        "reference_enclosure": true,
+        "uniform_gauge": true
+      },
+      "dimensional_b_l1": 5.2650570815617375,
+      "divergence": {
+        "cell_ls": {
+          "l1": 0.42458264885095404,
+          "maximum": 2.0993505077271815,
+          "rms": 0.5372648529523445,
+          "signed_mean": 0.0006620424925488184
+        },
+        "face_limited": {
+          "l1": 0.8062148082197891,
+          "maximum": 4.51151287256394,
+          "rms": 1.1399492347728117,
+          "signed_mean": 1.9081958235744878e-17
+        },
+        "face_mean": {
+          "l1": 0.5262031110670562,
+          "maximum": 2.562352249702572,
+          "rms": 0.6699074771855945,
+          "signed_mean": 4.85722573273506e-17
+        }
+      },
+      "max_component_mean_error_over_initial_scale": 1.501928599579994e-16,
+      "max_discrete_a_change": 1.0663303099164296,
+      "max_discrete_b_change": 10.821483820492439,
+      "max_dt": 0.008547008547008628,
+      "min_dt": 0.008547008547008517,
+      "native_complete": true,
+      "native_passed": true,
+      "normalized_b_l1": 0.8039591092890992,
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127407,
+          "sha256": "9c649c89121e6ae2338447bfa60ad96fb3614d0f16f7f45ef3c414b2000492db"
+        },
+        "result.json": {
+          "bytes": 4037,
+          "sha256": "70e78537b08810187e8962d0853c9cff9421a6b17195b2d49c4f451e1e107496"
+        },
+        "trajectory.jsonl": {
+          "bytes": 333,
+          "sha256": "94f79a7a1db5140c7046a5948c108a2593260e33e955e37e99e1e2bc6ee0e784"
+        }
+      },
+      "reference_bound": 2.0000274254459356e-12,
+      "steps": 117,
+      "time": 1.0,
+      "uuid": "b7121b26-77cd-483e-9f65-ee3d4b903f04",
+      "workflow": "openmhd-f01-c3ff2b0-d01bbd0bc-n8-fresh-b-fixed-imposed.1"
+    },
+    "n8-fresh-b-fixed-zero": {
+      "checks": {
+        "all_stage_mean": true,
+        "compensated_endpoint_means": true,
+        "reference_enclosure": true,
+        "uniform_gauge": true
+      },
+      "dimensional_b_l1": 5.2650570815617375,
+      "divergence": {
+        "cell_ls": {
+          "l1": 0.4245826488509541,
+          "maximum": 2.0993505077271832,
+          "rms": 0.5372648529523445,
+          "signed_mean": 0.0006620424925488188
+        },
+        "face_limited": {
+          "l1": 0.806214808219789,
+          "maximum": 4.5115128725639355,
+          "rms": 1.1399492347728115,
+          "signed_mean": -6.938893903907228e-18
+        },
+        "face_mean": {
+          "l1": 0.5262031110670561,
+          "maximum": 2.5623522497025664,
+          "rms": 0.6699074771855943,
+          "signed_mean": 2.688821387764051e-17
+        }
+      },
+      "max_component_mean_error_over_initial_scale": 3.4097092288259085e-17,
+      "max_discrete_a_change": 1.0663303099164296,
+      "max_discrete_b_change": 10.821483820492439,
+      "max_dt": 0.008547008547008628,
+      "min_dt": 0.008547008547008517,
+      "native_complete": true,
+      "native_passed": true,
+      "normalized_b_l1": 0.8039591092890992,
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127398,
+          "sha256": "85a9f6c0d5118fdf738e79dc3a5f061b236b4693ebff09f6fbb2c4f78fa68e83"
+        },
+        "result.json": {
+          "bytes": 4111,
+          "sha256": "c79a2f201a73ad79a149f7fea849c0ec28f96782749a916ecfe3bb7271022b10"
+        },
+        "trajectory.jsonl": {
+          "bytes": 333,
+          "sha256": "7ddeb6318178daecf3243d23e4929510f83660109f510f1786d192bd8b571eb0"
+        }
+      },
+      "reference_bound": 2.0000274254459356e-12,
+      "steps": 117,
+      "time": 1.0,
+      "uuid": "66d049c8-45c4-481c-9359-09cd8327af3b",
+      "workflow": "openmhd-f01-c3ff2b0-302415b35-n8-fresh-b-fixed-zero.1"
+    },
+    "n8-original-comoving-imposed": {
+      "checks": {
+        "all_stage_mean": true,
+        "compensated_endpoint_means": true,
+        "discrete_a_drift": true,
+        "discrete_b_drift": true,
+        "reference_enclosure": true,
+        "uniform_gauge": true
+      },
+      "dimensional_b_l1": 1.1091097330045172,
+      "divergence": {
+        "cell_ls": {
+          "l1": 1.720388946080185,
+          "maximum": 7.3575169350721765,
+          "rms": 2.1646586068246236,
+          "signed_mean": 0.003889766860867769
+        },
+        "face_limited": {
+          "l1": 3.788223949979461,
+          "maximum": 17.299043813091505,
+          "rms": 5.382815268054248,
+          "signed_mean": 1.942890293094024e-16
+        },
+        "face_mean": {
+          "l1": 2.040995561777888,
+          "maximum": 9.491275125422305,
+          "rms": 2.5992158243878976,
+          "signed_mean": -4.85722573273506e-17
+        }
+      },
+      "max_component_mean_error_over_initial_scale": 1.0601848938211722e-16,
+      "max_discrete_a_change": 0.0,
+      "max_discrete_b_change": 0.0,
+      "max_dt": 1.0,
+      "min_dt": 1.0,
+      "native_complete": true,
+      "native_passed": true,
+      "normalized_b_l1": 0.16941498699551963,
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127628,
+          "sha256": "c2bf184698ff3f5085bce51de57462eff212a315b93a013cef7dff9200e75d62"
+        },
+        "result.json": {
+          "bytes": 4033,
+          "sha256": "75d6459a49017c692c49f91f4db6b9284dc7b31d86dad9a4a655bc4433ac67dd"
+        },
+        "trajectory.jsonl": {
+          "bytes": 293,
+          "sha256": "b7969eb008874807d0cbe058a9f9eae6fe37bd96b1d1c6b32456d5e24e3bb5b5"
+        }
+      },
+      "reference_bound": 2.000024124100882e-12,
+      "steps": 1,
+      "time": 1.0,
+      "uuid": "3c44210a-7166-401e-99eb-1f602402cf38",
+      "workflow": "openmhd-f01-c3ff2b0-54e0d93cc-n8-original-comoving-imposed.1"
+    },
+    "n8-original-comoving-zero": {
+      "checks": {
+        "all_stage_mean": true,
+        "compensated_endpoint_means": true,
+        "discrete_a_drift": true,
+        "discrete_b_drift": true,
+        "reference_enclosure": true,
+        "uniform_gauge": true
+      },
+      "dimensional_b_l1": 1.1091097330045172,
+      "divergence": {
+        "cell_ls": {
+          "l1": 1.7203889460801853,
+          "maximum": 7.3575169350721765,
+          "rms": 2.1646586068246236,
+          "signed_mean": 0.0038897668608675294
+        },
+        "face_limited": {
+          "l1": 3.7882239499794617,
+          "maximum": 17.29904381309147,
+          "rms": 5.382815268054248,
+          "signed_mean": 1.5265566588595902e-16
+        },
+        "face_mean": {
+          "l1": 2.040995561777888,
+          "maximum": 9.491275125422286,
+          "rms": 2.5992158243878976,
+          "signed_mean": -5.273559366969494e-16
+        }
+      },
+      "max_component_mean_error_over_initial_scale": 1.3148777491727444e-17,
+      "max_discrete_a_change": 0.0,
+      "max_discrete_b_change": 0.0,
+      "max_dt": 1.0,
+      "min_dt": 1.0,
+      "native_complete": true,
+      "native_passed": true,
+      "normalized_b_l1": 0.16941498699551963,
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127548,
+          "sha256": "49d508a93462a56c3ee2f9de99bb08fc39ac25efa224d413fe43b6d7fe60bede"
+        },
+        "result.json": {
+          "bytes": 4110,
+          "sha256": "4869a22c6e4879f2649d29f4581af21dc2c183f7aef84d75feae07d8ac21ccd8"
+        },
+        "trajectory.jsonl": {
+          "bytes": 293,
+          "sha256": "206d2d5b706895bf07cba46f351d735c6ea44f7a6412f19d0eadb3be13b07444"
+        }
+      },
+      "reference_bound": 2.000024124100882e-12,
+      "steps": 1,
+      "time": 1.0,
+      "uuid": "59062f77-e16a-41f4-ad4d-64878cf79111",
+      "workflow": "openmhd-f01-c3ff2b0-b14f8bfa8-n8-original-comoving-zero.1"
+    },
+    "n8-original-deforming-imposed": {
+      "checks": {
+        "all_stage_mean": true,
+        "compensated_endpoint_means": true,
+        "differential_motion": true,
+        "reference_enclosure": true,
+        "uniform_gauge": true
+      },
+      "dimensional_b_l1": 5.223440369816522,
+      "divergence": {
+        "cell_ls": {
+          "l1": 0.33366246711262026,
+          "maximum": 1.2229758407403928,
+          "rms": 0.4147218035190991,
+          "signed_mean": 0.0021709869617195145
+        },
+        "face_limited": {
+          "l1": 0.5655143330892671,
+          "maximum": 4.269906121449168,
+          "rms": 0.8019916449044314,
+          "signed_mean": -1.5612511283791264e-17
+        },
+        "face_mean": {
+          "l1": 0.4724854340143857,
+          "maximum": 2.050403852853308,
+          "rms": 0.594987937591089,
+          "signed_mean": 5.0306980803327406e-17
+        }
+      },
+      "max_component_mean_error_over_initial_scale": 1.6786260818835226e-16,
+      "max_discrete_a_change": 1.104156806933033,
+      "max_discrete_b_change": 10.833160160832701,
+      "max_dt": 0.008382506619719954,
+      "min_dt": 0.006336188006566323,
+      "native_complete": true,
+      "native_passed": true,
+      "normalized_b_l1": 0.7960572332993866,
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127502,
+          "sha256": "ef5ea4b005b307b5723a18a566460bb83c0c91ca7abbeb39297d057724bc1dc7"
+        },
+        "result.json": {
+          "bytes": 4093,
+          "sha256": "00f265313537549371f8cffa00dc98d7bedf56796db714cc4a7a1936ae8b4c24"
+        },
+        "trajectory.jsonl": {
+          "bytes": 35376,
+          "sha256": "033300637191058d7f667fb4bc9e0c6137524e515da2522ad94496e188ba4c62"
+        }
+      },
+      "reference_bound": 2.000022804932519e-12,
+      "steps": 121,
+      "time": 1.0,
+      "uuid": "c5126a63-47f6-47a9-9b34-e201d2981671",
+      "workflow": "openmhd-f01-c3ff2b0-5cfa368f6-n8-original-deforming-imposed.1"
+    },
+    "n8-original-deforming-zero": {
+      "checks": {
+        "all_stage_mean": true,
+        "compensated_endpoint_means": true,
+        "differential_motion": true,
+        "reference_enclosure": true,
+        "uniform_gauge": true
+      },
+      "dimensional_b_l1": 5.223440369816522,
+      "divergence": {
+        "cell_ls": {
+          "l1": 0.33366246711262015,
+          "maximum": 1.222975840740391,
+          "rms": 0.4147218035190991,
+          "signed_mean": 0.002170986961719556
+        },
+        "face_limited": {
+          "l1": 0.5655143330892675,
+          "maximum": 4.269906121449165,
+          "rms": 0.8019916449044316,
+          "signed_mean": 8.673617379884035e-19
+        },
+        "face_mean": {
+          "l1": 0.47248543401438586,
+          "maximum": 2.0504038528533095,
+          "rms": 0.5949879375910891,
+          "signed_mean": -1.8214596497756474e-17
+        }
+      },
+      "max_component_mean_error_over_initial_scale": 3.533949646070577e-17,
+      "max_discrete_a_change": 1.104156806933033,
+      "max_discrete_b_change": 10.833160160832701,
+      "max_dt": 0.008382506619719954,
+      "min_dt": 0.006336188006566323,
+      "native_complete": true,
+      "native_passed": true,
+      "normalized_b_l1": 0.7960572332993866,
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127486,
+          "sha256": "4e2a25865e9a6f944143bc29c2ef27b9d6b5404bd83723953727e7d040de2d13"
+        },
+        "result.json": {
+          "bytes": 4167,
+          "sha256": "673c97eb30c47d0c8ff727d6c95a684f615657a9a8df32fdb7cf27fbbe4b6df4"
+        },
+        "trajectory.jsonl": {
+          "bytes": 35376,
+          "sha256": "6fa20c02c8281729040b938b2a78135483c49feca16b21fcc35679b39d588e16"
+        }
+      },
+      "reference_bound": 2.000022804932519e-12,
+      "steps": 121,
+      "time": 1.0,
+      "uuid": "4f12ebd5-8e46-46eb-afd1-fcb428cd173c",
+      "workflow": "openmhd-f01-c3ff2b0-6ff2bafd0-n8-original-deforming-zero.1"
+    },
+    "n8-original-fixed-imposed": {
+      "checks": {
+        "all_stage_mean": true,
+        "compensated_endpoint_means": true,
+        "reference_enclosure": true,
+        "uniform_gauge": true
+      },
+      "dimensional_b_l1": 5.272702894441351,
+      "divergence": {
+        "cell_ls": {
+          "l1": 0.42401069360532284,
+          "maximum": 1.7166445397919343,
+          "rms": 0.53249059266642,
+          "signed_mean": 0.004442492894368302
+        },
+        "face_limited": {
+          "l1": 0.811209231481759,
+          "maximum": 4.353885901427736,
+          "rms": 1.1423544659139033,
+          "signed_mean": 7.892991815694472e-17
+        },
+        "face_mean": {
+          "l1": 0.5081001979202227,
+          "maximum": 2.195231859171987,
+          "rms": 0.6545496573328208,
+          "signed_mean": 7.979727989493313e-17
+        }
+      },
+      "max_component_mean_error_over_initial_scale": 1.9436723053388158e-16,
+      "max_discrete_a_change": 1.0834246686527025,
+      "max_discrete_b_change": 10.557405680859247,
+      "max_dt": 0.00877192982456143,
+      "min_dt": 0.00877192982456132,
+      "native_complete": true,
+      "native_passed": true,
+      "normalized_b_l1": 0.805041041498753,
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127355,
+          "sha256": "2d6f15dcfa44d5e2ed785b307b82fc90ab340aa6a0fde9e49c617e1f6c81db4f"
+        },
+        "result.json": {
+          "bytes": 4048,
+          "sha256": "cc376cee922090fd2dafadf4292db6f17051e27a67e6df047654b57f61cbd92d"
+        },
+        "trajectory.jsonl": {
+          "bytes": 333,
+          "sha256": "16cba75c9232604ffddb005d8c23426428258140163eeb8b7e0b9f0896b1f1d6"
+        }
+      },
+      "reference_bound": 2.000024124100882e-12,
+      "steps": 114,
+      "time": 1.0,
+      "uuid": "49c91d5a-f4fe-4ee6-a062-eccabff8ff1d",
+      "workflow": "openmhd-f01-c3ff2b0-3201f9eb9-n8-original-fixed-imposed.1"
+    },
+    "n8-original-fixed-zero": {
+      "checks": {
+        "all_stage_mean": true,
+        "compensated_endpoint_means": true,
+        "reference_enclosure": true,
+        "uniform_gauge": true
+      },
+      "dimensional_b_l1": 5.272702894441351,
+      "divergence": {
+        "cell_ls": {
+          "l1": 0.42401069360532284,
+          "maximum": 1.7166445397919308,
+          "rms": 0.5324905926664201,
+          "signed_mean": 0.004442492894368259
+        },
+        "face_limited": {
+          "l1": 0.8112092314817587,
+          "maximum": 4.353885901427734,
+          "rms": 1.142354465913903,
+          "signed_mean": 1.3010426069826053e-17
+        },
+        "face_mean": {
+          "l1": 0.5081001979202229,
+          "maximum": 2.195231859171986,
+          "rms": 0.6545496573328208,
+          "signed_mean": -1.3444106938820255e-17
+        }
+      },
+      "max_component_mean_error_over_initial_scale": 3.126717167324164e-17,
+      "max_discrete_a_change": 1.0834246686527025,
+      "max_discrete_b_change": 10.557405680859247,
+      "max_dt": 0.00877192982456143,
+      "min_dt": 0.00877192982456132,
+      "native_complete": true,
+      "native_passed": true,
+      "normalized_b_l1": 0.805041041498753,
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127316,
+          "sha256": "0de29a324478627211a26dacfafb2ee17f7b65635f91453f3e51f6bb424960c7"
+        },
+        "result.json": {
+          "bytes": 4107,
+          "sha256": "beaf7eaa0cc9f897bbf97e7d97b5a78faed18adc2870b0f5cda03fc2f929a71f"
+        },
+        "trajectory.jsonl": {
+          "bytes": 333,
+          "sha256": "08d875890a74dc85fe99929928944de3d1ff226fbf08f2a31aec4304dd7fa407"
+        }
+      },
+      "reference_bound": 2.000024124100882e-12,
+      "steps": 114,
+      "time": 1.0,
+      "uuid": "fc6cbcea-b307-405d-ad70-b393e05c0f74",
+      "workflow": "openmhd-f01-c3ff2b0-2484a7d8f-n8-original-fixed-zero.1"
+    },
+    "n8-regular-comoving-imposed": {
+      "checks": {
+        "all_stage_mean": true,
+        "compensated_endpoint_means": true,
+        "discrete_a_drift": true,
+        "discrete_b_drift": true,
+        "reference_enclosure": true,
+        "uniform_gauge": true
+      },
+      "dimensional_b_l1": 0.3435123721345481,
+      "divergence": {
+        "cell_ls": {
+          "l1": 1.2821708937411871e-14,
+          "maximum": 6.394884621840902e-14,
+          "rms": 1.7284968996204145e-14,
+          "signed_mean": 5.069549972254196e-16
+        },
+        "face_limited": {
+          "l1": 3.1797545943950936,
+          "maximum": 16.958691170107187,
+          "rms": 7.343328684123801,
+          "signed_mean": 1.3877787807814457e-16
+        },
+        "face_mean": {
+          "l1": 9.235667786100521e-15,
+          "maximum": 4.618527782440651e-14,
+          "rms": 1.2392981066599039e-14,
+          "signed_mean": 9.71445146547012e-17
+        }
+      },
+      "max_component_mean_error_over_initial_scale": 1.3252311172764654e-16,
+      "max_discrete_a_change": 0.0,
+      "max_discrete_b_change": 0.0,
+      "max_dt": 1.0,
+      "min_dt": 1.0,
+      "native_complete": true,
+      "native_passed": true,
+      "normalized_b_l1": 0.052603756030315904,
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 21388,
+          "sha256": "540edfc20192b03b613aeab4005f52399bf931c3b10d1fcb97a812f55907e766"
+        },
+        "result.json": {
+          "bytes": 4042,
+          "sha256": "6ce02370086e3ae07bca0408a46f746ef1aa319c0a8fa40cd47a68443a577a8b"
+        },
+        "trajectory.jsonl": {
+          "bytes": 293,
+          "sha256": "c0085bde786fd3a2565a89361df2617167d42580fd6526c0be32a61819eaccc5"
+        }
+      },
+      "reference_bound": 0.0,
+      "steps": 1,
+      "time": 1.0,
+      "uuid": "2da26404-c83a-4940-b12e-088849d4d4be",
+      "workflow": "openmhd-f01-c3ff2b0-60bfe4712-n8-regular-comoving-imposed.1"
+    },
+    "n8-regular-comoving-zero": {
+      "checks": {
+        "all_stage_mean": true,
+        "compensated_endpoint_means": true,
+        "discrete_a_drift": true,
+        "discrete_b_drift": true,
+        "reference_enclosure": true,
+        "uniform_gauge": true
+      },
+      "dimensional_b_l1": 0.3435123721345481,
+      "divergence": {
+        "cell_ls": {
+          "l1": 1.282350229992931e-14,
+          "maximum": 6.394884621840902e-14,
+          "rms": 1.710043269141994e-14,
+          "signed_mean": 5.604061643289551e-16
+        },
+        "face_limited": {
+          "l1": 3.179754594395093,
+          "maximum": 16.958691170107173,
+          "rms": 7.343328684123801,
+          "signed_mean": 5.551115123125783e-17
+        },
+        "face_mean": {
+          "l1": 8.855546504427103e-15,
+          "maximum": 4.3520742565306136e-14,
+          "rms": 1.1587290593287748e-14,
+          "signed_mean": -2.8189256484623115e-18
+        }
+      },
+      "max_component_mean_error_over_initial_scale": 1.1863234285515234e-17,
+      "max_discrete_a_change": 0.0,
+      "max_discrete_b_change": 0.0,
+      "max_dt": 1.0,
+      "min_dt": 1.0,
+      "native_complete": true,
+      "native_passed": true,
+      "normalized_b_l1": 0.052603756030315904,
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 20735,
+          "sha256": "91bb808b2ade9e1f1a60043c1351b9eddaeb4b8b4cf9a1e75d051519db7559f9"
+        },
+        "result.json": {
+          "bytes": 4071,
+          "sha256": "7179caa64a50222c6e14659b59200c17df67349f10de788328890a3189dc8529"
+        },
+        "trajectory.jsonl": {
+          "bytes": 293,
+          "sha256": "1c72d4b264531ce2855c4cd6663d0880ab10d214c86637b57f5f8eeb09b09945"
+        }
+      },
+      "reference_bound": 0.0,
+      "steps": 1,
+      "time": 1.0,
+      "uuid": "7375f701-b5f7-4cb5-90a8-aaeff7f50f58",
+      "workflow": "openmhd-f01-c3ff2b0-a03f6a9a8-n8-regular-comoving-zero.1"
+    },
+    "n8-regular-deforming-imposed": {
+      "checks": {
+        "all_stage_mean": true,
+        "compensated_endpoint_means": true,
+        "differential_motion": true,
+        "reference_enclosure": true,
+        "uniform_gauge": true
+      },
+      "dimensional_b_l1": 4.754756561098066,
+      "divergence": {
+        "cell_ls": {
+          "l1": 0.2626219680264334,
+          "maximum": 0.7297541195806305,
+          "rms": 0.31676646717330675,
+          "signed_mean": 5.041998215833329e-05
+        },
+        "face_limited": {
+          "l1": 0.5267582200203371,
+          "maximum": 4.6739984714779546,
+          "rms": 0.7982527361253887,
+          "signed_mean": 4.336808689942018e-17
+        },
+        "face_mean": {
+          "l1": 0.2685874645507669,
+          "maximum": 0.8452778397905709,
+          "rms": 0.3247161441772935,
+          "signed_mean": -2.7755575615628914e-17
+        }
+      },
+      "max_component_mean_error_over_initial_scale": 2.8271597168564594e-16,
+      "max_discrete_a_change": 1.1476476064471153,
+      "max_discrete_b_change": 11.937534168442438,
+      "max_dt": 0.009141955166860671,
+      "min_dt": 0.0030410650880614565,
+      "native_complete": true,
+      "native_passed": true,
+      "normalized_b_l1": 0.7243687923051576,
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 62684,
+          "sha256": "2eb2527647429892f52a64d82b9dc6089beb620e75169eb16a6c7892a26c7b8c"
+        },
+        "result.json": {
+          "bytes": 4117,
+          "sha256": "0b7c12b26309b4d0c0dac72ac967b8083553b3fdc47477a07f8e781f7289c40d"
+        },
+        "trajectory.jsonl": {
+          "bytes": 32836,
+          "sha256": "1034bf13c5180c8a79e15f56b0d52d626f825aa920a77aa7be9bd2a1fd8fde26"
+        }
+      },
+      "reference_bound": 2.000000723077373e-12,
+      "steps": 112,
+      "time": 1.0,
+      "uuid": "cf0ad319-e20b-4398-b59b-dcd7bbb5eaa5",
+      "workflow": "openmhd-f01-c3ff2b0-e8878aad3-n8-regular-deforming-imposed.1"
+    },
+    "n8-regular-deforming-zero": {
+      "checks": {
+        "all_stage_mean": true,
+        "compensated_endpoint_means": true,
+        "differential_motion": true,
+        "reference_enclosure": true,
+        "uniform_gauge": true
+      },
+      "dimensional_b_l1": 4.754756561098066,
+      "divergence": {
+        "cell_ls": {
+          "l1": 0.2626219680264334,
+          "maximum": 0.7297541195806314,
+          "rms": 0.31676646717330675,
+          "signed_mean": 5.0419982158348906e-05
+        },
+        "face_limited": {
+          "l1": 0.5267582200203369,
+          "maximum": 4.6739984714779474,
+          "rms": 0.7982527361253887,
+          "signed_mean": 1.214306433183765e-17
+        },
+        "face_mean": {
+          "l1": 0.26858746455076693,
+          "maximum": 0.8452778397905747,
+          "rms": 0.3247161441772935,
+          "signed_mean": 1.734723475976807e-17
+        }
+      },
+      "max_component_mean_error_over_initial_scale": 3.5201451552656114e-17,
+      "max_discrete_a_change": 1.1476476064471153,
+      "max_discrete_b_change": 11.937534168442438,
+      "max_dt": 0.009141955166860671,
+      "min_dt": 0.0030410650880614565,
+      "native_complete": true,
+      "native_passed": true,
+      "normalized_b_l1": 0.7243687923051576,
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 60719,
+          "sha256": "741e78823ead62a09d1b0811a24e481d524094c2a611718fb19ef2b6660cbb0a"
+        },
+        "result.json": {
+          "bytes": 4167,
+          "sha256": "fe75991d465be4510e007f76f28bfc3c9876b9932f2d50074eb2ac2bde52bbe9"
+        },
+        "trajectory.jsonl": {
+          "bytes": 32836,
+          "sha256": "fa5c55d1a57bc2a4e75ee41bb4682d7fcef9a4509431299ddff1e7ebcca06022"
+        }
+      },
+      "reference_bound": 2.000000723077373e-12,
+      "steps": 112,
+      "time": 1.0,
+      "uuid": "ca74ae0c-d57d-46bf-b7c8-f2dab52bdc67",
+      "workflow": "openmhd-f01-c3ff2b0-90e10a68f-n8-regular-deforming-zero.1"
+    },
+    "n8-regular-fixed-imposed": {
+      "checks": {
+        "all_stage_mean": true,
+        "compensated_endpoint_means": true,
+        "reference_enclosure": true,
+        "uniform_gauge": true
+      },
+      "dimensional_b_l1": 3.805048372865546,
+      "divergence": {
+        "cell_ls": {
+          "l1": 4.884981308350689e-15,
+          "maximum": 2.1316282072803006e-14,
+          "rms": 6.3013562235780705e-15,
+          "signed_mean": -1.1275702593849246e-17
+        },
+        "face_limited": {
+          "l1": 1.2885757219149085,
+          "maximum": 8.40278556104613,
+          "rms": 2.9011612964716536,
+          "signed_mean": -4.85722573273506e-17
+        },
+        "face_mean": {
+          "l1": 3.722282898577234e-15,
+          "maximum": 1.7763568394002505e-14,
+          "rms": 4.985961033306741e-15,
+          "signed_mean": -2.5587171270657905e-17
+        }
+      },
+      "max_component_mean_error_over_initial_scale": 1.4135798584282297e-16,
+      "max_discrete_a_change": 1.1702434102279995,
+      "max_discrete_b_change": 12.602468293099516,
+      "max_dt": 0.010101010101010166,
+      "min_dt": 0.010101010101010055,
+      "native_complete": true,
+      "native_passed": true,
+      "normalized_b_l1": 0.5826859598855159,
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 27965,
+          "sha256": "a0ab2ef951c41076f70328a12df2055ce87fa9a7a6b7c1b6f62af5723c4c1fb3"
+        },
+        "result.json": {
+          "bytes": 4042,
+          "sha256": "ff47eb1ce0d79b397cd167cae0e684668099f314155dbc807ee48f0ef22b8ab9"
+        },
+        "trajectory.jsonl": {
+          "bytes": 332,
+          "sha256": "ab4498afb8cadeba7be800ac3f2a316522eae1d037d57b2be852fb55fc0a1da3"
+        }
+      },
+      "reference_bound": 0.0,
+      "steps": 99,
+      "time": 1.0,
+      "uuid": "af91e655-9ca5-43e3-8f4b-255df625d48b",
+      "workflow": "openmhd-f01-c3ff2b0-4cd726a0d-n8-regular-fixed-imposed.1"
+    },
+    "n8-regular-fixed-zero": {
+      "checks": {
+        "all_stage_mean": true,
+        "compensated_endpoint_means": true,
+        "reference_enclosure": true,
+        "uniform_gauge": true
+      },
+      "dimensional_b_l1": 3.805048372865546,
+      "divergence": {
+        "cell_ls": {
+          "l1": 4.801714581503802e-15,
+          "maximum": 2.1316282072803006e-14,
+          "rms": 6.2615434399091025e-15,
+          "signed_mean": 7.979727989493313e-17
+        },
+        "face_limited": {
+          "l1": 1.2885757219149085,
+          "maximum": 8.402785561046137,
+          "rms": 2.9011612964716536,
+          "signed_mean": 6.591949208711867e-17
+        },
+        "face_mean": {
+          "l1": 3.730522835088124e-15,
+          "maximum": 2.042810365310288e-14,
+          "rms": 4.9217648320007465e-15,
+          "signed_mean": -1.474514954580286e-17
+        }
+      },
+      "max_component_mean_error_over_initial_scale": 3.34068677480109e-17,
+      "max_discrete_a_change": 1.1702434102279995,
+      "max_discrete_b_change": 12.602468293099516,
+      "max_dt": 0.010101010101010166,
+      "min_dt": 0.010101010101010055,
+      "native_complete": true,
+      "native_passed": true,
+      "normalized_b_l1": 0.5826859598855159,
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 25439,
+          "sha256": "c2bc8cf3c0f6727afc4efb88ae20d31cf50a8b677986e375b3afe17f22a8c3b5"
+        },
+        "result.json": {
+          "bytes": 4088,
+          "sha256": "790fd711514369b71f3f3808abf0393d3e5e1a3ed6861843047620a04419d53d"
+        },
+        "trajectory.jsonl": {
+          "bytes": 332,
+          "sha256": "eac3d66fd9848439d3e9d1e23c7f29e2a975e9605f959fb84bc6f77258e8cf49"
+        }
+      },
+      "reference_bound": 0.0,
+      "steps": 99,
+      "time": 1.0,
+      "uuid": "19782033-c39c-4b67-aa40-2bf451369bc7",
+      "workflow": "openmhd-f01-c3ff2b0-3425a023a-n8-regular-fixed-zero.1"
+    }
+  },
+  "completed": 24,
+  "n": 8,
+  "original_workflows": 24,
+  "passed": 24,
+  "protocol": "bc35d81047441c6a30054ea16df1834afe43524f",
+  "reader_sha256": "40acd5747d89d0298c31a65fe788939974ec991897d019d596cdc5b8fdaf4c79",
+  "reader_source": "513c856e598f63caaba2e393d814df4b8c11099c",
+  "release_sha256": "375cd32dc704904a542dcefa77498bb6dbcc6f7859cb879c7e1388318e0ae726",
+  "schema": "openmhd-f01-resolution-v1",
+  "source": "c3ff2b0b26de46ed725c56af252387ab89dea46e"
+}
