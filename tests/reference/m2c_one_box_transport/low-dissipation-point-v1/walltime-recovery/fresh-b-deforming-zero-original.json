@@ -1,0 +1,23 @@
+{
+  "accepted_steps": 419,
+  "archive": {
+    "bytes": 44576,
+    "members": 11,
+    "name": "fresh-b-deforming-zero-original.tar.gz",
+    "sha256": "64257767a295c69f0f694aba79f642d4281796add514d310d82fade5a508af43"
+  },
+  "blocked_absent": [
+    "observations.npz",
+    "result.json"
+  ],
+  "command_timing_consistent_with_timeout": true,
+  "eligible": true,
+  "jobs": {
+    "917d2870-bee4-4617-9f5f-a23ab6889450": 7203.0
+  },
+  "model_time": 0.7912363344937563,
+  "numeric_exit_codes": [],
+  "original": "c80084f0-700f-46af-bf50-2f08ebe5aac4",
+  "outcome": "failed",
+  "workflow": "openmhd-f01-low-diss-matrix-e0b08bbfe0e131fb.1"
+}

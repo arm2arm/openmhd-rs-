@@ -122,7 +122,7 @@ The sections use the original 32³ endpoint. REANA rechecked the archived field 
 
 ## Regular deforming ladders
 
-Both Cartesian-start deforming runs completed and passed independent strict validation. Each also passed the two centered divergence trends because the shear changes the endpoint operators.
+Both Cartesian-start deforming runs completed and passed independent strict validation. At time 1 the cells are sheared and all three measured divergence sequences decrease under refinement.
 
 | Background field | Magnetic L1 order | 32³ field error |
 | --- | ---: | ---: |
@@ -130,3 +130,9 @@ Both Cartesian-start deforming runs completed and passed independent strict vali
 | imposed | 2.97 | 0.286% |
 
 [Zero-background result](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/regular-deforming-zero.json) · [Imposed-background result](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/regular-deforming-imposed.json)
+
+### Original walltime outcomes and resumed work
+
+Three original 32³ deforming workflows finished and passed independent review. The five remaining originals each had a failed backend job after 7,203 seconds and reached simulated times 0.791–0.798. The archived receipts retain their partial trajectories and original log hashes. Their public service logs mask the internal workspace path.
+
+At 11:11 UTC on November 30, REANA reported all five separately named 32³ continuations running. Each upload reproduced the exact scientific inputs and changed only the command's two-hour timeout to four hours. The continuation index records the original and replacement UUIDs, verified input hashes, start acknowledgements and the three completed ladder decisions. [Verified continuation inventory](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/walltime-recovery/continuation-111128Z.json) · [Original failure receipts](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/walltime-recovery)
