@@ -1253,3 +1253,13 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **22:40:18 · Orca**
 
 > hiw dar are u with goal?
+
+## 2026-11-30
+
+**00:39:42 · Orca (logged)**
+
+> what is the bottleneck of our development? why our goals we are achieving soo slow?
+
+**00:39:42 · Orca (logged)**
+
+> we are going  to stop laptop
