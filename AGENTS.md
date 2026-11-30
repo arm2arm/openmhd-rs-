@@ -47,6 +47,7 @@ Append each new human project request, decision, or goal to [prompt.md](prompt.m
 - HPC: `docs/PARALLEL_HPC.md`
 - Mac setup: `docs/MAC_CODEX_SETUP.md`
 - Backlog: `docs/ISSUE_BACKLOG.md` and GitHub issues #1–#17
+- Literature knowledge graph and development record: `docs/KNOWLEDGE_GRAPH.md`. Refresh it only when the owner asks (`scripts/knowledge_graph/refresh.sh`).
 - License: MIT; verify license compatibility before importing outside code.
 
 When a user starts the first session with no narrower request, **summarize your understanding and the M0 plan**, then tackle GitHub issue #1 and present which equations/stencils have and have not been verified. Do not start a full 3D solver based on an unverified method.

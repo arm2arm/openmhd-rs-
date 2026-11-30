@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>OpenMHD-RS Knowledge Graph</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: one reading column; the explorer is a two-pane panel (radial graph | selected work),
+   followed by linked timeline charts, a table of every work, the static figures and the method. */
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --ink: #191919;
+  --ink-2: #5d6066;
+  --ink-3: #8b8e94;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11, 11, 11, 0.10);
+  --hover: rgba(11, 11, 11, 0.05);
+  --focus: #257de0;
+  --a-primary: #191919;
+  --a-movmesh: #257de0;
+  --a-fv: #f47230;
+  --a-bench: #00b894;
+  --a-geom: #f2a600;
+  --a-grav: #ee7fac;
+  --a-ism: #6a4ce2;
+  --a-std: #008a17;
+  --event: #d3d4d7;
+  --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #a4a7ad; --ink-3: #7c7f85;
+    --grid: #303030; --axis: #474747; --border: rgba(255, 255, 255, 0.10); --hover: rgba(255, 255, 255, 0.06);
+    --focus: #338ced; --a-primary: #efefef; --a-movmesh: #338ced; --a-fv: #e76624; --a-bench: #00a888;
+    --a-geom: #d28e05; --a-grav: #e24d8b; --a-ism: #9887ef; --a-std: #0aac23; --event: #55575c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #a4a7ad; --ink-3: #7c7f85;
+  --grid: #303030; --axis: #474747; --border: rgba(255, 255, 255, 0.10); --hover: rgba(255, 255, 255, 0.06);
+  --focus: #338ced; --a-primary: #efefef; --a-movmesh: #338ced; --a-fv: #e76624; --a-bench: #00a888;
+  --a-geom: #d28e05; --a-grav: #e24d8b; --a-ism: #9887ef; --a-std: #0aac23; --event: #55575c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--font); }
+.wrap { max-width: 1480px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 64px;
+  display: flex; flex-direction: column; gap: 28px; }
+h1, h2, h3, h4 { font-weight: 600; line-height: 1.2; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.01em; }
+h2 { font-size: 22px; }
+h3 { font-size: 17px; }
+h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); font-weight: 600; }
+p { margin: 0; }
+a { color: inherit; text-decoration-color: var(--ink-3); text-underline-offset: 2px; }
+a:hover { text-decoration-color: var(--ink); }
+.mono { font-family: var(--mono); font-size: 0.92em; }
+.eyebrow { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); font-weight: 500; }
+.lede { max-width: 68ch; color: var(--ink-2); font-size: 16px; }
+header.top { display: flex; flex-direction: column; gap: 10px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--ink-2); font-size: 14px; }
+.facts b { color: var(--ink); font-weight: 600; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.panel-head { display: flex; flex-direction: column; gap: 4px; }
+.sub { color: var(--ink-2); font-size: 14px; max-width: 80ch; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.btn { font: 500 14px var(--font); color: var(--ink); background: var(--surface); border: 1px solid var(--axis);
+  border-radius: 7px; padding: 6px 14px; cursor: pointer; min-width: 74px; }
+.btn:hover { background: var(--hover); }
+.slider { display: flex; align-items: center; gap: 10px; flex: 1 1 260px; min-width: 200px; }
+.slider input { flex: 1; accent-color: var(--ink); }
+#time-out { color: var(--ink-2); white-space: nowrap; font-size: 13px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font: 13px var(--font); color: var(--ink);
+  background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px 3px 8px; cursor: pointer; }
+.chip .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.chip[aria-pressed="false"] { color: var(--ink-3); }
+.chip[aria-pressed="false"] .dot { opacity: 0.25; }
+.chip:hover { background: var(--hover); }
+.check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); }
+#find { font: 14px var(--font); color: var(--ink); background: var(--surface); border: 1px solid var(--axis);
+  border-radius: 7px; padding: 6px 10px; min-width: 0; width: 190px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.explorer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (min-width: 1360px) { .explorer { grid-template-columns: minmax(0, 1fr) 340px; } }
+.graph-wrap { position: relative; min-width: 0; }
+#graph { width: 100%; max-width: 920px; margin: 0 auto; height: auto; display: block; overflow: visible; }
+.details { border-top: 1px solid var(--grid); padding-top: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; max-width: 760px; }
+@media (min-width: 1360px) { .details { border-top: 0; padding-top: 0; border-left: 1px solid var(--grid); padding-left: 18px; } }
+.details .cite { color: var(--ink-2); font-size: 14px; }
+.details .cite i { color: var(--ink); }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2);
+  border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px; width: fit-content; }
+.pill .dot { width: 9px; height: 9px; border-radius: 50%; }
+.counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.counts div { background: var(--bg); border-radius: 7px; padding: 6px 8px; }
+.counts dt { font-size: 11px; color: var(--ink-2); }
+.counts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.files { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; }
+.files a { font-family: var(--mono); word-break: break-all; }
+.files span { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: var(--ink-2); align-items: center; }
+.legend svg { vertical-align: middle; }
+.tip[hidden] { display: none; }
+.tip { position: absolute; z-index: 5; pointer-events: none; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 9px 11px; font-size: 13px; max-width: 320px; display: flex; flex-direction: column; gap: 3px; }
+.tip .v { font-weight: 600; }
+.tip .s { color: var(--ink-2); }
+.tip .row { display: flex; align-items: center; gap: 7px; font-variant-numeric: tabular-nums; }
+.tip .key { width: 12px; height: 2px; border-radius: 1px; flex: none; }
+.chart-scroll { overflow-x: auto; min-width: 0; }
+.chart-scroll svg { display: block; min-width: 760px; width: 100%; height: auto; }
+svg text { font-family: var(--font); fill: var(--ink); }
+svg .t2 { fill: var(--ink-2); }
+svg .t3 { fill: var(--ink-3); }
+svg .gridline { stroke: var(--grid); stroke-width: 1; }
+svg .axisline { stroke: var(--axis); stroke-width: 1; }
+svg .now { stroke: var(--ink); stroke-width: 1.2; }
+svg .halo { stroke: var(--surface); stroke-width: 3.2px; paint-order: stroke; stroke-linejoin: round; }
+.node { cursor: pointer; }
+.node:focus { outline: none; }
+.node:focus-visible .ring-focus { stroke: var(--focus); stroke-width: 2.5; }
+.dimmed { opacity: 0.18; }
+.tbl-wrap { overflow-x: auto; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { font-weight: 600; color: var(--ink-2); font-size: 12px; white-space: nowrap; }
+th button { all: unset; cursor: pointer; }
+th button:focus-visible { outline: 2px solid var(--focus); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: var(--hover); }
+td .wl { all: unset; cursor: pointer; font-weight: 500; }
+td .wl:hover { text-decoration: underline; }
+td .wt { color: var(--ink-2); font-size: 12.5px; }
+td .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+.media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 860px) { .media { grid-template-columns: minmax(0, 1fr); } }
+figure { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+figure img, figure video { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); background: #fff; }
+figcaption { font-size: 13px; color: var(--ink-2); }
+.method { columns: 2 320px; column-gap: 32px; font-size: 14px; color: var(--ink-2); }
+.method p { margin-bottom: 10px; break-inside: avoid; }
+.method b { color: var(--ink); font-weight: 600; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <p class="eyebrow">OpenMHD-RS · literature and development record</p>
+    <h1>What OpenMHD-RS is built on</h1>
+    <p class="lede">Every paper, note and standard the repository cites, linked to the Rust code by how often it is referenced, and replayed over the four weeks in which the code was written. Drag the time slider or press Play to watch the literature arrive with the code.</p>
+    <div class="facts" id="facts"></div>
+  </header>
+
+  <section class="panel" id="explorer" aria-labelledby="explorer-h">
+    <div class="panel-head">
+      <h2 id="explorer-h">Knowledge graph</h2>
+      <p class="sub">Each work sits in its research area. Closer to the centre and larger means more repository files cite it (Rust source ×3, primary-source records ×2, docs and scripts ×1). Hollow circles are classic methods the code names without citing; a dark ring marks works also cited inside Rust source.</p>
+    </div>
+    <div class="controls">
+      <button class="btn" id="play" type="button" aria-pressed="false">Play</button>
+      <div class="slider">
+        <label for="time" class="sr-only">Time</label>
+        <input type="range" id="time" min="0" max="1" step="1" value="1">
+        <output id="time-out" for="time" class="mono"></output>
+      </div>
+      <label class="check" for="named"><input type="checkbox" id="named" checked> Named methods</label>
+      <label for="find" class="sr-only">Find a work</label>
+      <input type="search" id="find" placeholder="Find a work or author" autocomplete="off">
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Research areas: hover to highlight, select to show or hide"></div>
+    <div class="explorer">
+      <div class="graph-wrap" id="graph-wrap">
+        <svg id="graph" role="img" aria-labelledby="graph-desc"><desc id="graph-desc">Radial knowledge graph with OpenMHD-RS at the centre and the cited works around it, grouped by research area.</desc></svg>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <aside class="details" id="details" aria-live="polite"></aside>
+    </div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="growth-h">
+    <div class="panel-head">
+      <h2 id="growth-h">How the code grew</h2>
+      <p class="sub">Lines of Rust by subsystem, rebuilt from every commit merged into main. Numbered markers are milestones from the repository; hover for values and click a date to move the graph there.</p>
+    </div>
+    <div class="chart-scroll"><svg id="loc" role="img" aria-label="Stacked area chart of lines of Rust by subsystem over November 2026"></svg></div>
+    <div class="legend" id="loc-legend"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="map-h">
+    <div class="panel-head">
+      <h2 id="map-h">Implementation map</h2>
+      <p class="sub">One tick per commit touching each component, a band from its first to its last commit, and a star where an accepted milestone covers it. Hollow bands are specifications without code yet. Hover a row for the works its files cite most.</p>
+    </div>
+    <div class="chart-scroll"><svg id="gantt" role="img" aria-label="Timeline of the implementation of each algorithm and physics component"></svg></div>
+  </section>
+
+  <section class="panel" aria-labelledby="table-h">
+    <div class="panel-head">
+      <h2 id="table-h">All works</h2>
+      <p class="sub">The same data as the graph. Select a column heading to sort, or a work to show it in the graph.</p>
+    </div>
+    <div class="tbl-wrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="panel" aria-labelledby="media-h">
+    <div class="panel-head">
+      <h2 id="media-h">Figures and animation</h2>
+      <p class="sub">The static versions, rendered from the same dataset.</p>
+    </div>
+    <div class="media">
+      <figure>
+        <video src="knowledge_graph_evolution.mp4" controls muted loop playsinline preload="metadata"></video>
+        <figcaption>The graph and the code growing together, one frame per six hours from 3 to 30 November 2026.</figcaption>
+      </figure>
+      <figure>
+        <img src="knowledge_graph.png" alt="Static radial knowledge graph of the works cited by OpenMHD-RS" loading="lazy">
+        <figcaption>Static knowledge graph.</figcaption>
+      </figure>
+      <figure style="grid-column: 1 / -1">
+        <img src="development_timeline.png" alt="Development timeline: milestones, lines of Rust, commits per day, implementation map and literature intake" loading="lazy">
+        <figcaption>Development timeline: milestones, code growth, commits per day, implementation map and when each work entered the project.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="method-h">
+    <div class="panel-head"><h2 id="method-h">How this was measured</h2></div>
+    <div class="method" id="method"></div>
+  </section>
+</div>
+
+<script type="application/json" id="kg-data">{"snapshot":"33fcc76b310b0bd3148984c52f618a7e34b60910","snapshotTime":"2026-11-30T13:15:55+01:00","nCommits":731,"nAuthored":678,"nMerges":53,"t0":"2026-11-03T00:00:00+01:00","smax":212,"areas":[{"id":"primary","name":"Primary method","n":1,"a0":null,"a1":null,"mid":null},{"id":"movmesh","name":"Moving-mesh methods","n":7,"a0":1.309,"a1":0.64926,"mid":0.97913},{"id":"fv","name":"Finite-volume numerics","n":12,"a0":0.55327,"a1":-0.5777,"mid":-0.01222},{"id":"bench","name":"Benchmarks & reference codes","n":4,"a0":-0.6737,"a1":-1.05069,"mid":-0.86219},{"id":"geom","name":"3D geometry, kinetics & boundaries","n":9,"a0":-1.14668,"a1":-1.99491,"mid":-1.5708},{"id":"grav","name":"Gravity & galaxy models","n":9,"a0":-2.0909,"a1":-2.93913,"mid":-2.51502},{"id":"ism","name":"ISM cooling & star formation","n":8,"a0":-3.03513,"a1":-3.78911,"mid":-3.41212},{"id":"std","name":"Units, standards & reproducibility","n":6,"a0":-3.8851,"a1":-4.45059,"mid":-4.16785}],"codeOrder":["2.5D MHD solver","2D Voronoi mesh","3D mesh & MHD","Gravity & galaxies","MPI, parallel & I/O"],"steps":["2026-11-03T06:00:00+01:00","2026-11-03T12:00:00+01:00","2026-11-03T18:00:00+01:00","2026-11-04T00:00:00+01:00","2026-11-04T06:00:00+01:00","2026-11-04T12:00:00+01:00","2026-11-04T18:00:00+01:00","2026-11-05T00:00:00+01:00","2026-11-05T06:00:00+01:00","2026-11-05T12:00:00+01:00","2026-11-05T18:00:00+01:00","2026-11-06T00:00:00+01:00","2026-11-06T06:00:00+01:00","2026-11-06T12:00:00+01:00","2026-11-06T18:00:00+01:00","2026-11-07T00:00:00+01:00","2026-11-07T06:00:00+01:00","2026-11-07T12:00:00+01:00","2026-11-07T18:00:00+01:00","2026-11-08T00:00:00+01:00","2026-11-08T06:00:00+01:00","2026-11-08T12:00:00+01:00","2026-11-08T18:00:00+01:00","2026-11-09T00:00:00+01:00","2026-11-09T06:00:00+01:00","2026-11-09T12:00:00+01:00","2026-11-09T18:00:00+01:00","2026-11-10T00:00:00+01:00","2026-11-10T06:00:00+01:00","2026-11-10T12:00:00+01:00","2026-11-10T18:00:00+01:00","2026-11-11T00:00:00+01:00","2026-11-11T06:00:00+01:00","2026-11-11T12:00:00+01:00","2026-11-11T18:00:00+01:00","2026-11-12T00:00:00+01:00","2026-11-12T06:00:00+01:00","2026-11-12T12:00:00+01:00","2026-11-12T18:00:00+01:00","2026-11-13T00:00:00+01:00","2026-11-13T06:00:00+01:00","2026-11-13T12:00:00+01:00","2026-11-13T18:00:00+01:00","2026-11-14T00:00:00+01:00","2026-11-14T06:00:00+01:00","2026-11-14T12:00:00+01:00","2026-11-14T18:00:00+01:00","2026-11-15T00:00:00+01:00","2026-11-15T06:00:00+01:00","2026-11-15T12:00:00+01:00","2026-11-15T18:00:00+01:00","2026-11-16T00:00:00+01:00","2026-11-16T06:00:00+01:00","2026-11-16T12:00:00+01:00","2026-11-16T18:00:00+01:00","2026-11-17T00:00:00+01:00","2026-11-17T06:00:00+01:00","2026-11-17T12:00:00+01:00","2026-11-17T18:00:00+01:00","2026-11-18T00:00:00+01:00","2026-11-18T06:00:00+01:00","2026-11-18T12:00:00+01:00","2026-11-18T18:00:00+01:00","2026-11-19T00:00:00+01:00","2026-11-19T06:00:00+01:00","2026-11-19T12:00:00+01:00","2026-11-19T18:00:00+01:00","2026-11-20T00:00:00+01:00","2026-11-20T06:00:00+01:00","2026-11-20T12:00:00+01:00","2026-11-20T18:00:00+01:00","2026-11-21T00:00:00+01:00","2026-11-21T06:00:00+01:00","2026-11-21T12:00:00+01:00","2026-11-21T18:00:00+01:00","2026-11-22T00:00:00+01:00","2026-11-22T06:00:00+01:00","2026-11-22T12:00:00+01:00","2026-11-22T18:00:00+01:00","2026-11-23T00:00:00+01:00","2026-11-23T06:00:00+01:00","2026-11-23T12:00:00+01:00","2026-11-23T18:00:00+01:00","2026-11-24T00:00:00+01:00","2026-11-24T06:00:00+01:00","2026-11-24T12:00:00+01:00","2026-11-24T18:00:00+01:00","2026-11-25T00:00:00+01:00","2026-11-25T06:00:00+01:00","2026-11-25T12:00:00+01:00","2026-11-25T18:00:00+01:00","2026-11-26T00:00:00+01:00","2026-11-26T06:00:00+01:00","2026-11-26T12:00:00+01:00","2026-11-26T18:00:00+01:00","2026-11-27T00:00:00+01:00","2026-11-27T06:00:00+01:00","2026-11-27T12:00:00+01:00","2026-11-27T18:00:00+01:00","2026-11-28T00:00:00+01:00","2026-11-28T06:00:00+01:00","2026-11-28T12:00:00+01:00","2026-11-28T18:00:00+01:00","2026-11-29T00:00:00+01:00","2026-11-29T06:00:00+01:00","2026-11-29T12:00:00+01:00","2026-11-29T18:00:00+01:00","2026-11-30T00:00:00+01:00","2026-11-30T06:00:00+01:00","2026-11-30T12:00:00+01:00","2026-11-30T13:15:55+01:00"],"loc":[[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[0,0,0,0,0],[3991,1106,0,0,0],[6992,1286,0,0,0],[6992,1286,0,0,0],[6992,1286,0,0,0],[8594,2170,0,0,0],[9917,3065,0,0,257],[9917,3065,0,0,257],[9917,3065,0,0,257],[9917,3065,0,0,257],[9917,3065,0,0,257],[9917,3065,0,0,257],[9917,3065,0,0,257],[9917,3065,0,0,257],[9917,3065,0,0,257],[9917,3065,0,0,257],[9917,3065,0,0,257],[9917,3065,0,0,257],[9917,3065,0,0,257],[9917,3065,0,0,257],[9917,3065,0,0,257],[13111,3501,0,0,257],[14614,3501,0,0,257],[14835,3501,0,0,257],[16132,3501,0,0,257],[16132,3501,0,0,257],[16132,3501,0,0,257],[16132,3501,0,0,257],[16132,3501,0,0,257],[16132,3501,0,0,257],[16132,3501,0,0,257],[16132,3501,0,0,257],[16132,3501,0,0,257],[16290,3506,0,0,257],[16290,3506,0,0,257],[16290,3506,0,0,257],[16290,3506,0,0,257],[16290,3506,0,0,257],[16290,3506,0,0,257],[16290,3506,0,0,257],[16290,3506,0,0,257],[16290,3506,0,0,257],[16290,3506,0,0,257],[16290,3506,0,0,257],[16290,3506,0,0,257],[16290,3506,0,0,257],[16290,3506,0,0,257],[16290,3506,0,0,257],[16290,3506,0,0,257],[16290,3506,0,0,257],[16297,3583,0,0,257],[16297,3583,0,0,257],[16836,3583,0,0,257],[16836,3583,0,0,257],[16962,3583,0,0,257],[16962,3583,0,0,257],[16962,3583,0,0,257],[16962,3583,0,0,257],[16962,3583,0,0,257],[19407,5118,0,0,257],[19407,5118,0,0,257],[19407,5118,0,0,257],[19407,5118,0,0,257],[19407,5118,0,0,257],[19407,5118,0,0,257],[19407,5118,0,0,257],[19407,5118,0,0,257],[19407,5118,0,0,257],[19407,5118,0,0,257],[19407,5118,0,0,257],[19407,5118,0,0,257],[19407,5118,0,0,257],[19407,5118,0,0,257],[19407,5118,0,0,257],[19407,5119,3014,4186,257],[19407,5119,3071,4302,257],[19407,5119,3071,4302,257],[19407,5119,3071,4302,257],[19407,5119,3071,4302,257],[19407,5119,3071,4302,257],[19407,5119,3071,4302,257],[19407,5119,3071,4302,257],[19407,5119,3071,4302,257],[19407,5119,3071,4302,257],[19407,5119,3071,4302,257],[19407,5119,3071,4302,257],[19407,5119,3074,4302,257],[19407,5119,3158,4302,257],[19407,5119,3158,4302,257],[19407,5119,3158,4302,257],[19407,5119,3158,4302,257],[19407,5119,3158,4302,257],[19407,5119,3158,4302,257],[19409,5119,5038,4302,257],[19409,5119,5726,4302,257],[19491,5119,8315,4432,257],[19989,5344,11213,4899,2005],[19989,5344,11413,4899,2492],[19990,5344,14765,4899,2492],[19990,5344,18574,4899,2492],[20051,5344,19238,4899,2492],[20051,5344,19238,4899,2492],[20051,5344,19413,4899,2492],[20051,5344,19886,4899,2492],[20051,5344,19939,4899,2492],[20051,5344,19939,4899,2492],[20080,5287,25631,4899,2492]],"works":[{"id":"P26","kind":"paper","area":"primary","label":"Springel, Mayer & Pakmor 2026","authors":"V. Springel, A. C. Mayer, R. Pakmor","year":2026,"title":"Divergence-free magnetohydrodynamics on a moving mesh","venue":"arXiv:2609.35989","url":"https://arxiv.org/abs/2609.35989","role":"The method being implemented: cell-centred vector potential, gauge, cleaning, mean field and the two-stage update; every operator is traced to its equations in the M0 specification.","first":"2026-11-03T18:00:00+01:00","S":188,"n":150,"bt":{"doc":83,"rust":9,"source":20,"python":38},"ba":{"Project docs":16,"Other":1,"M1 2.5D MHD":60,"M0 specification":7,"M2 3D mesh & MHD":37,"Gravity & galaxies":1,"Tooling & workflows":28},"files":[["docs/M1_SHOCK_INVESTIGATION.md",34],["docs/galaxy/MESH_3D_SPEC.md",27],["docs/galaxy/moving_mhd_stage_sources.json",18],["docs/galaxy/boundary_mhd_sources.json",17],["docs/galaxy/curl_3d_mean_sources.json",17],["HISTORY.md",15],["docs/CODEX_HANDOFF.md",15],["docs/galaxy/BOUNDARY_MHD_SPEC.md",15],["docs/galaxy/MESH_3D_DESIGN_REVIEW.md",11],["docs/galaxy/mesh_3d_sources.json",11],["docs/m1_final_archive_review_sources.json",10],["docs/galaxy/wall_riemann_sources.json",9]],"a":1.5708,"r":0.215,"str":[0,0,11,11,11,26,48,48,48,53,53,53,53,53,53,53,53,53,53,53,53,53,53,53,53,86,90,93,104,109,109,109,109,109,109,109,109,109,109,109,109,110,110,110,110,110,110,110,110,110,110,110,110,110,110,110,110,110,113,114,114,114,114,118,119,119,119,119,119,119,119,119,121,121,121,121,157,163,183,183,183,183,183,183,183,183,184,184,184,185,185,185,185,185,185,185,185,185,185,186,186,186,186,186,187,187,187,187,187,187,188]},{"id":"S10","kind":"paper","area":"movmesh","label":"Springel 2010","authors":"V. Springel","year":2010,"title":"E pur si muove: Galilean-invariant cosmological hydrodynamical simulations on a moving mesh","venue":"MNRAS 401, 791 (arXiv:0901.4107)","url":"https://arxiv.org/abs/0901.4107","role":"Moving Voronoi mesh hydrodynamics: face velocities and volume rates (Sec. 3.3, Eqs. 31–34) for 3D mesh motion, and the hydrodynamic/geometry reference for the galaxy plan.","first":"2026-11-22T06:00:00+01:00","S":45,"n":30,"bt":{"doc":15,"source":15},"ba":{"Gravity & galaxies":5,"M2 3D mesh & MHD":25},"files":[["docs/galaxy/curl_3d_mean_sources.json",17],["docs/galaxy/moving_mhd_stage_sources.json",16],["docs/galaxy/mesh_3d_sources.json",11],["docs/galaxy/GRAVITY_PARTICLES_SPEC.md",9],["docs/galaxy/MESH_3D_DESIGN_REVIEW.md",9],["docs/galaxy/mesh_3d_review_sources.json",8],["docs/galaxy/curl_event_review_sources.json",7],["docs/galaxy/moving_mhd_stage_review_sources.json",7],["docs/galaxy/state_dependent_mesh_motion_sources.json",7],["docs/galaxy/MESH_3D_SPEC.md",6],["docs/galaxy/certified_linear_path_event_sources.json",6],["docs/galaxy/gravity_particles_sources.json",6]],"a":1.07338,"r":0.4429,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,35,35,44,44,44,44,44,44,44,44,44,44,44,44,45,45,45,45,45,45,45,45,45,45,45,45,45,45,45,45,45,45,45,45,45]},{"id":"PBS11","kind":"paper","area":"movmesh","label":"Pakmor, Bauer & Springel 2011","authors":"R. Pakmor, A. Bauer, V. Springel","year":2011,"title":"Magnetohydrodynamics on an unstructured moving grid","venue":"MNRAS 418, 1392 (arXiv:1108.1792)","url":"https://arxiv.org/abs/1108.1792","role":"Earlier moving-mesh MHD literature listed in docs/REFERENCES.md.","first":"2026-11-03T18:00:00+01:00","S":1,"n":1,"bt":{"doc":1},"ba":{"Project docs":1},"files":[["docs/REFERENCES.md",2]],"a":0.79063,"r":0.7354,"str":[0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]},{"id":"PS13","kind":"paper","area":"movmesh","label":"Pakmor & Springel 2013","authors":"R. Pakmor, V. Springel","year":2013,"title":"Simulations of magnetic fields in isolated disk galaxies","venue":"MNRAS 432, 176 (arXiv:1212.1452)","url":"https://arxiv.org/abs/1212.1452","role":"Read in the 9 November 2026 M1 literature review of AREPO's MHD treatment.","first":"2026-11-09T12:00:00+01:00","S":2,"n":1,"bt":{"source":1},"ba":{"Project docs":1},"files":[["docs/provenance/m1_literature_review_20261109.json",1]],"a":0.88488,"r":0.6975,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2]},{"id":"MVH14","kind":"paper","area":"movmesh","label":"Mocz, Vogelsberger & Hernquist 2014","authors":"P. Mocz, M. Vogelsberger, L. Hernquist","year":2014,"title":"A constrained transport scheme for MHD on unstructured static and moving meshes","venue":"MNRAS 442, 43 (arXiv:1402.5963)","url":"https://arxiv.org/abs/1402.5963","role":"Equations 25–32 underlie the separately named fixed/rigid Voronoi constrained-transport comparator (ct.rs).","first":"2026-11-09T12:00:00+01:00","S":8,"n":5,"bt":{"rust":1,"doc":3,"source":1},"ba":{"M1 2.5D MHD":3,"Project docs":2},"files":[["docs/M1_CT_COMPARATOR.md",2],["docs/M1_SHOCK_INVESTIGATION.md",2],["crates/mhd-vector-pot/src/ct.rs",1],["docs/CODEX_HANDOFF.md",1],["docs/provenance/m1_literature_review_20261109.json",1]],"a":0.97913,"r":0.5951,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8]},{"id":"M15","kind":"paper","area":"movmesh","label":"Mocz et al. 2015","authors":"P. Mocz, M. Vogelsberger, R. Pakmor, S. Genel, V. Springel, L. Hernquist","year":2015,"title":"Reducing noise in moving-grid codes with strongly-centroidal Lloyd mesh regularization","venue":"MNRAS 452, 3853 (arXiv:1503.07868)","url":"https://arxiv.org/abs/1503.07868","role":"Predictive Lloyd mesh motion with prescribed cell fluid velocities (three_d/lloyd.rs).","first":"2026-11-25T18:00:00+01:00","S":5,"n":3,"bt":{"rust":1,"doc":2},"ba":{"M2 3D mesh & MHD":3},"files":[["docs/galaxy/M2A_FINALIZATION_STATUS.md",2],["crates/moving-mesh/src/three_d/lloyd.rs",1],["docs/galaxy/LLOYD_REGULARISATION.md",1]],"a":1.16763,"r":0.6329,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,5,5,5,5,5,5,5,5,5,5,5,5,5]},{"id":"M16","kind":"paper","area":"movmesh","label":"Mocz et al. 2016","authors":"P. Mocz, R. Pakmor, V. Springel, M. Vogelsberger, F. Marinacci, L. Hernquist","year":2016,"title":"A moving mesh unstaggered constrained transport scheme for magnetohydrodynamics","venue":"MNRAS 463, 477 (arXiv:1606.02310)","url":"https://arxiv.org/abs/1606.02310","role":"Moving-mesh CT literature; the docs state it is not assumed equivalent to the 2026 gauge.","first":"2026-11-03T18:00:00+01:00","S":1,"n":1,"bt":{"doc":1},"ba":{"Project docs":1},"files":[["docs/REFERENCES.md",4]],"a":1.26187,"r":0.7354,"str":[0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]},{"id":"VOR08","kind":"named","area":"movmesh","label":"Voronoi 1908","authors":"G. Voronoi","year":1908,"title":"Nouvelles applications des paramètres continus à la théorie des formes quadratiques (deuxième mémoire)","venue":"J. reine angew. Math. 134, 198","url":"","role":"The mesh itself: periodic 2D and 3D Voronoi tessellations (named, not cited).","first":"2026-11-03T18:00:00+01:00","S":247,"n":187,"bt":{"doc":100,"rust":26,"python":51,"config":2,"source":8},"ba":{"Project docs":19,"Other":1,"M1 2.5D MHD":49,"M2 3D mesh & MHD":67,"Gravity & galaxies":6,"M0 specification":6,"M3 parallel":6,"Tooling & workflows":33},"files":[["docs/galaxy/mesh_3d_sources.json",50],["docs/galaxy/MESH_3D_SPEC.md",29],["docs/OVERVIEW.md",17],["docs/galaxy/mesh_dependency_review_sources.json",16],["README.md",15],["docs/galaxy/NBODY_MERGER_100.md",13],["docs/CODEX_HANDOFF.md",11],["HISTORY.md",10],["benchmarks/m2/advection/time_geometry_epoch.py",10],["docs/MESH_MOTION_VISUALIZATION.md",10],["docs/galaxy/mesh_notice_revision_review_sources.json",8],["reana/test_m2c_epoch_ridges.py",8]],"a":0.69639,"r":0.95,"str":[0,0,11,11,11,36,40,40,40,55,55,55,55,55,55,55,55,55,55,55,55,55,55,55,55,69,80,80,91,91,91,91,91,91,91,91,91,91,91,91,91,91,91,91,91,91,91,91,91,91,91,91,91,91,91,91,91,91,92,92,92,92,92,99,101,101,101,101,101,101,101,101,103,103,103,103,125,130,142,145,145,148,148,148,148,148,149,149,149,149,149,149,149,149,149,149,149,153,157,176,197,197,213,226,232,232,237,237,237,237,247]},{"id":"MK05","kind":"paper","area":"fv","label":"Miyoshi & Kusano 2005","authors":"T. Miyoshi, K. Kusano","year":2005,"title":"A multi-state HLL approximate Riemann solver for ideal magnetohydrodynamics","venue":"J. Comput. Phys. 208, 315","url":"https://doi.org/10.1016/j.jcp.2005.02.017","role":"The HLLD Riemann solver with moving faces: four intermediate states and jump-condition fluxes.","first":"2026-11-03T18:00:00+01:00","S":212,"n":172,"bt":{"doc":74,"rust":18,"config":1,"source":4,"python":75},"ba":{"Project docs":12,"M3 parallel":3,"M1 2.5D MHD":107,"M2 3D mesh & MHD":9,"Gravity & galaxies":1,"M0 specification":5,"Tooling & workflows":35},"files":[["crates/mhd-core/src/lib.rs",33],["docs/CODEX_HANDOFF.md",30],["apps/openmhd/src/bin/vector-potential.rs",24],["scripts/run_m1_wave_loop.py",20],["scripts/test_riemann_configuration.py",20],["docs/M1_SHOCK_INVESTIGATION.md",16],["scripts/test_potential_limiter.py",16],["docs/M1_CANDIDATE_AUDIT.md",15],["docs/M1_FULL_VALIDATION_PLAN.md",13],["scripts/run_shock_sensor_probe.py",13],["docs/M1_PRESSURE_BLEND_PLAN.md",11],["scripts/test_solver_options.py",10]],"a":0.03491,"r":0.3,"str":[0,0,5,5,5,25,32,32,32,35,39,39,39,39,39,39,39,39,39,39,39,39,39,39,39,47,52,52,99,114,114,114,114,114,117,117,117,124,125,125,125,128,128,128,128,128,128,128,128,128,128,128,128,128,132,132,132,132,133,134,134,134,134,141,144,144,144,144,144,144,144,144,152,152,152,152,164,171,194,194,194,194,194,194,194,194,195,195,195,195,195,195,195,195,195,195,195,195,195,195,207,208,209,209,209,209,209,209,209,209,212]},{"id":"CANS","kind":"notes","area":"fv","label":"CANS+ documentation","authors":"T. Miyoshi, T. Minoshima, Y. Matsumoto","year":null,"title":"CANS+ numerical-method documentation: Riemann solvers","venue":"online documentation","url":"https://www.astro.phys.s.chiba-u.ac.jp/cans/doc/riemann.html","role":"Primary equation reference for the HLLD implementation (Eqs. 18 and 45–74).","first":"2026-11-04T12:00:00+01:00","S":2,"n":2,"bt":{"doc":2},"ba":{"M1 2.5D MHD":2},"files":[["docs/CORE_FLUX_VALIDATION.md",2],["docs/COUPLED_2D.md",2]],"a":0.31765,"r":0.6975,"str":[0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2]},{"id":"MM21","kind":"paper","area":"fv","label":"Minoshima & Miyoshi 2021","authors":"T. Minoshima, T. Miyoshi","year":2021,"title":"A low-dissipation HLLD approximate Riemann solver for a very wide range of Mach numbers","venue":"J. Comput. Phys. (arXiv:2108.04991)","url":"https://arxiv.org/abs/2108.04991","role":"Shock-only HLLD contact-speed correction, Eqs. (9)–(13) (mhd-core shock.rs, shock sensor).","first":"2026-11-04T12:00:00+01:00","S":11,"n":7,"bt":{"rust":2,"doc":5},"ba":{"M1 2.5D MHD":6,"Project docs":1},"files":[["docs/M1_SHOCK_INVESTIGATION.md",3],["docs/M1_SHOCK_SENSOR_PLAN.md",2],["crates/mhd-core/src/lib.rs",1],["crates/mhd-core/src/shock.rs",1],["docs/CODEX_HANDOFF.md",1],["docs/COUPLED_2D.md",1],["tests/reference/m1_column_boost/shock_sensor/README.md",1]],"a":0.12915,"r":0.5683,"str":[0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11]},{"id":"SM18","kind":"paper","area":"fv","label":"Simon & Mandal 2018","authors":"S. Simon, J. C. Mandal","year":2018,"title":"A cure for numerical shock instability in HLLC Riemann solver using antidiffusion control","venue":"arXiv:1803.04954","url":"https://arxiv.org/abs/1803.04954","role":"Pressure-ratio sensor exponent behind the hlld-pressure flux blend (pressure_blend.rs); used as an MHD extension, not HLLC-ADC.","first":"2026-11-10T06:00:00+01:00","S":5,"n":3,"bt":{"rust":1,"doc":2},"ba":{"M1 2.5D MHD":3},"files":[["crates/mhd-vector-pot/src/general/pressure_blend.rs",2],["docs/M1_PRESSURE_BLEND_PLAN.md",2],["docs/M1_CANDIDATE_AUDIT.md",1]],"a":-0.05934,"r":0.6329,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5]},{"id":"SH97","kind":"paper","area":"fv","label":"Suresh & Huynh 1997","authors":"A. Suresh, H. T. Huynh","year":1997,"title":"Accurate monotonicity-preserving schemes with Runge–Kutta time stepping","venue":"J. Comput. Phys. 136, 83","url":"","role":"Curvature measure of accuracy-preserving monotonicity constraints behind the smooth-extrema limiter (issue #26).","first":"2026-11-12T12:00:00+01:00","S":1,"n":1,"bt":{"doc":1},"ba":{"M1 2.5D MHD":1},"files":[["docs/M1_STANDING_WAVE_PLAN.md",1]],"a":-0.34208,"r":0.7354,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]},{"id":"CS08","kind":"paper","area":"fv","label":"Colella & Sekora 2008","authors":"P. Colella, M. D. Sekora","year":2008,"title":"A limiter for PPM that preserves accuracy at smooth extrema","venue":"J. Comput. Phys. 227, 7069","url":"","role":"Compared with the smooth-extrema limiter design in the standing-wave plan.","first":"2026-11-12T12:00:00+01:00","S":1,"n":1,"bt":{"doc":1},"ba":{"M1 2.5D MHD":1},"files":[["docs/M1_STANDING_WAVE_PLAN.md",1]],"a":-0.24784,"r":0.7354,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]},{"id":"WS19","kind":"paper","area":"fv","label":"Wu & Shu 2019","authors":"K. Wu, C.-W. Shu","year":2019,"title":"Provably positive high-order schemes for ideal magnetohydrodynamics: analysis on general meshes","venue":"Numer. Math. 142, 995 (arXiv:1807.11467)","url":"https://arxiv.org/abs/1807.11467","role":"Why positivity needs the coupled magnetic/fluid update (CT positivity and shock investigations).","first":"2026-11-09T12:00:00+01:00","S":4,"n":3,"bt":{"doc":2,"source":1},"ba":{"M1 2.5D MHD":2,"Project docs":1},"files":[["docs/M1_CT_POSITIVITY.md",2],["docs/M1_SHOCK_INVESTIGATION.md",2],["docs/provenance/m1_literature_review_20261109.json",1]],"a":-0.15359,"r":0.6499,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4]},{"id":"PW24","kind":"paper","area":"fv","label":"Pang & Wu 2024","authors":"D. Pang, K. Wu","year":2024,"title":"Provably positivity-preserving constrained transport (PPCT) second-order scheme for ideal magnetohydrodynamics","venue":"arXiv:2410.05173","url":"https://arxiv.org/abs/2410.05173","role":"Positivity-preserving CT reference; its theorem is explicitly not inherited by the comparator.","first":"2026-11-09T18:00:00+01:00","S":1,"n":1,"bt":{"doc":1},"ba":{"M1 2.5D MHD":1},"files":[["docs/M1_CT_POSITIVITY.md",2]],"a":0.4119,"r":0.7354,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]},{"id":"SEI08","kind":"paper","area":"fv","label":"Seibold 2008","authors":"B. Seibold","year":2008,"title":"Minimal positive stencils in meshfree finite difference methods for the Poisson equation","venue":"Comput. Methods Appl. Mech. Engrg. 198, 592 (arXiv:0802.2674)","url":"https://arxiv.org/abs/0802.2674","role":"Positive quadratic-consistent Laplace stencils on cell centroids (moving-mesh positive_laplacian.rs).","first":"2026-11-09T12:00:00+01:00","S":4,"n":2,"bt":{"rust":1,"doc":1},"ba":{"M1 2.5D MHD":2},"files":[["docs/M1_SHOCK_INVESTIGATION.md",3],["crates/moving-mesh/src/positive_laplacian.rs",2]],"a":0.2234,"r":0.6499,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4]},{"id":"HEUN","kind":"named","area":"fv","label":"Heun 1900","authors":"K. Heun","year":1900,"title":"Neue Methoden zur approximativen Integration der Differentialgleichungen einer unabhängigen Veränderlichen","venue":"Z. Math. Phys. 45, 23","url":"","role":"Two-stage Heun time integration of the accepted bulk-frame-heun-quadratic-v1 profile (named, not cited).","first":"2026-11-04T12:00:00+01:00","S":378,"n":270,"bt":{"doc":104,"rust":45,"python":103,"source":18},"ba":{"Project docs":12,"M3 parallel":6,"M1 2.5D MHD":120,"M2 3D mesh & MHD":79,"Gravity & galaxies":1,"M0 specification":5,"ISM physics":2,"Tooling & workflows":45},"files":[["crates/mhd-vector-pot/src/general.rs",52],["crates/mhd-vector-pot/tests/m2c_coupled/kinematic.rs",25],["docs/M1_SHOCK_INVESTIGATION.md",22],["crates/mhd-vector-pot/tests/heun.rs",16],["scripts/review_m2c_temporal.py",15],["apps/openmhd/src/bin/vector-potential.rs",13],["docs/REANA.md",13],["docs/galaxy/moving_mhd_stage_sources.json",13],["docs/CODEX_HANDOFF.md",12],["crates/mhd-vector-pot/examples/m2c_smooth/temporal.rs",9],["docs/M1_HEUN_RESULTS.md",9],["docs/galaxy/M2C_TEMPORAL_REFERENCE.md",9]],"a":0.50615,"r":0.95,"str":[0,0,0,0,0,18,18,18,18,26,26,26,26,26,26,26,26,26,26,26,26,26,26,26,26,70,80,84,114,127,127,127,127,127,130,130,130,137,138,138,138,139,140,140,140,140,140,140,140,140,140,140,140,140,143,143,143,143,145,146,146,146,146,158,162,162,162,162,162,162,162,162,171,171,171,171,219,225,257,257,257,257,257,257,257,257,258,258,258,258,258,258,258,258,258,258,258,258,258,259,280,285,309,318,330,330,334,337,338,338,378]},{"id":"HLL83","kind":"named","area":"fv","label":"Harten, Lax & van Leer 1983","authors":"A. Harten, P. D. Lax, B. van Leer","year":1983,"title":"On upstream differencing and Godunov-type schemes for hyperbolic conservation laws","venue":"SIAM Rev. 25, 35","url":"","role":"HLL fallback for degenerate HLLD states and the bulk-frame-hll profiles (named, not cited).","first":"2026-11-04T12:00:00+01:00","S":160,"n":126,"bt":{"doc":61,"rust":15,"source":4,"python":44,"config":2},"ba":{"Project docs":7,"M1 2.5D MHD":82,"M0 specification":2,"M3 parallel":1,"M2 3D mesh & MHD":8,"Tooling & workflows":26},"files":[["scripts/test_riemann_configuration.py",49],["docs/CODEX_HANDOFF.md",47],["docs/M1_HLL_RESULTS.md",24],["apps/openmhd/src/bin/vector-potential.rs",22],["docs/M1_SHOCK_INVESTIGATION.md",22],["docs/M1_CANDIDATE_AUDIT.md",21],["docs/M1_IMPLEMENTATION.md",18],["scripts/run_m1_completion.py",17],["crates/mhd-vector-pot/src/general.rs",15],["tests/reference/m1_completion/README.md",14],["tests/reference/m1_hll_campaign/bounded_failure/README.md",14],["crates/mhd-core/src/lib.rs",12]],"a":-0.43633,"r":0.95,"str":[0,0,0,0,0,18,27,27,27,48,61,61,61,61,61,61,61,61,61,61,61,61,61,61,61,70,77,77,111,115,115,115,115,115,116,116,116,116,116,116,116,116,116,116,116,116,116,116,116,116,116,116,116,116,116,116,117,117,117,119,119,119,119,130,132,132,132,132,132,132,132,132,134,134,134,134,150,151,158,158,158,158,158,158,158,158,158,158,158,158,158,158,158,158,158,158,158,158,158,158,161,161,161,161,161,161,161,161,161,161,160]},{"id":"RUS61","kind":"named","area":"fv","label":"Rusanov 1961","authors":"V. V. Rusanov","year":1961,"title":"The calculation of the interaction of non-stationary shock waves with obstacles","venue":"USSR Comput. Math. Math. Phys. 1, 267","url":"","role":"Local Lax–Friedrichs (Rusanov) comparator flux used by the CT audit (named, not cited).","first":"2026-11-09T18:00:00+01:00","S":20,"n":10,"bt":{"rust":5,"doc":4,"python":1},"ba":{"M1 2.5D MHD":7,"Project docs":2,"Tooling & workflows":1},"files":[["crates/mhd-core/tests/flux.rs",8],["crates/mhd-core/src/lib.rs",6],["docs/M1_CT_POSITIVITY.md",6],["crates/mhd-vector-pot/src/ct.rs",5],["crates/mhd-vector-pot/src/general/parallel.rs",2],["docs/CODEX_HANDOFF.md",2],["scripts/plot_ct_positivity.py",2],["crates/mhd-vector-pot/examples/ct-shock-audit.rs",1],["docs/M1_SHOCK_INVESTIGATION.md",1],["docs/OVERVIEW.md",1]],"a":-0.53058,"r":0.95,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,16,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,20,20,20,20,20,20,20,20,20,20,20]},{"id":"ATH20","kind":"paper","area":"bench","label":"Stone et al. 2020 (Athena++)","authors":"J. M. Stone, K. Tomida, C. J. White, K. G. Felker","year":2020,"title":"The Athena++ adaptive mesh refinement framework: design and magnetohydrodynamic solvers","venue":"ApJS 249, 4 (arXiv:2005.06651)","url":"https://doi.org/10.3847/1538-4365/ab929b","role":"Pinned Athena++ runs provide the Brio–Wu and Orszag–Tang reference solutions; its source was read for comparison, not imported.","first":"2026-11-04T12:00:00+01:00","S":44,"n":43,"bt":{"doc":31,"source":1,"python":11},"ba":{"Project docs":8,"Other":1,"M1 2.5D MHD":25,"M0 specification":4,"Tooling & workflows":5},"files":[["docs/M0_BENCHMARK_PACKET.md",14],["docs/M1_SHOCK_INVESTIGATION.md",14],["docs/provenance/m1_literature_review_20261109.json",10],["README.md",8],["scripts/plot_overview.py",8],["scripts/run_external_references.py",8],["docs/M0_AI_REVIEW.md",6],["docs/OVERVIEW.md",6],["THIRD_PARTY.md",4],["docs/CORE_FLUX_VALIDATION.md",4],["docs/VALIDATION.md",4],["tests/reference/m1_pressure_campaign/reuse_vortex_reference/README.md",4]],"a":-0.81507,"r":0.445,"str":[0,0,0,0,0,12,12,12,12,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,19,21,21,24,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,31,33,33,33,33,33,33,33,33,36,36,36,36,36,37,42,42,42,42,42,42,42,42,43,43,43,43,43,43,43,43,43,43,43,43,43,43,43,43,43,43,44,44,44,44,44,44,44]},{"id":"AREPO","kind":"software","area":"bench","label":"AREPO public code & user guide","authors":"AREPO developers","year":null,"title":"AREPO public source code and user guide","venue":"software (read, not imported)","url":"https://arepo-code.org/","role":"Public source and parameter documentation read to compare HLLD/Powell handling and ISM parameters; no code imported.","first":"2026-11-09T12:00:00+01:00","S":11,"n":7,"bt":{"doc":3,"source":4},"ba":{"M1 2.5D MHD":1,"Project docs":2,"ISM physics":4},"files":[["docs/galaxy/ism_star_formation_sources.json",6],["docs/galaxy/ism_cooling_policy_review_sources.json",4],["docs/galaxy/ism_cooling_review_sources.json",4],["docs/galaxy/ISM_STAR_FORMATION_SPEC.md",3],["docs/M1_SHOCK_INVESTIGATION.md",2],["docs/ROADMAP.md",1],["docs/provenance/m1_literature_review_20261109.json",1]],"a":-0.90932,"r":0.5683,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,11,11,11,11,11,11]},{"id":"BW88","kind":"named","area":"bench","label":"Brio & Wu 1988","authors":"M. Brio, C. C. Wu","year":1988,"title":"An upwind differencing scheme for the equations of ideal magnetohydrodynamics","venue":"J. Comput. Phys. 75, 400","url":"","role":"Brio–Wu MHD shock tube, a registered M0/M1 benchmark (named, not cited).","first":"2026-11-03T18:00:00+01:00","S":112,"n":92,"bt":{"doc":54,"rust":10,"python":28},"ba":{"Project docs":6,"M1 2.5D MHD":59,"M0 specification":3,"M3 parallel":3,"M2 3D mesh & MHD":1,"Tooling & workflows":20},"files":[["docs/M1_SHOCK_INVESTIGATION.md",24],["docs/CODEX_HANDOFF.md",11],["docs/M1_FULL_VALIDATION_PLAN.md",11],["crates/mhd-planar/src/lib.rs",6],["docs/M0_AI_REVIEW.md",6],["docs/VALIDATION.md",6],["tests/reference/m1_final_acceptance/evidence/historical_campaigns/README.md",6],["tests/reference/m1_iterative_step_campaigns/README.md",6],["docs/M0_BENCHMARK_PACKET.md",5],["docs/M1_HLL_RESULTS.md",5],["docs/M1_PHYSICS_RESULTS.md",5],["docs/OVERVIEW.md",5]],"a":-0.72082,"r":0.95,"str":[0,0,3,3,3,21,21,21,21,37,37,37,37,37,37,37,37,37,37,37,37,37,37,37,37,53,57,69,82,85,85,85,85,85,86,86,86,87,87,87,87,89,89,89,89,89,89,89,89,89,89,89,89,89,89,89,89,89,90,90,90,90,90,95,98,98,98,98,98,98,98,98,103,103,103,103,104,105,110,110,110,110,110,110,110,110,111,112,112,112,112,112,112,112,112,112,112,112,112,112,114,115,115,115,115,115,115,115,115,115,112]},{"id":"OT79","kind":"named","area":"bench","label":"Orszag & Tang 1979","authors":"S. A. Orszag, C.-M. Tang","year":1979,"title":"Small-scale structure of two-dimensional magnetohydrodynamic turbulence","venue":"J. Fluid Mech. 90, 129","url":"","role":"Orszag–Tang vortex, a registered 2D benchmark and the mesh-refinement movie (named, not cited).","first":"2026-11-03T18:00:00+01:00","S":55,"n":45,"bt":{"doc":29,"rust":5,"python":11},"ba":{"Project docs":7,"M3 parallel":3,"M1 2.5D MHD":22,"M0 specification":3,"M2 3D mesh & MHD":2,"Tooling & workflows":8},"files":[["docs/M1_FULL_VALIDATION_PLAN.md",7],["crates/mhd-planar/src/lib.rs",5],["docs/OVERVIEW.md",5],["tests/reference/m1_final_acceptance/evidence/historical_campaigns/README.md",4],["tests/reference/m1_iterative_step_campaigns/README.md",4],["README.md",3],["docs/ROADMAP.md",3],["scripts/plot_orszag_tang_mesh_movie.py",3],["tests/reference/m1_standing_limiter/README.md",3],["docs/CODEX_HANDOFF.md",2],["docs/COUPLED_2D_RESULTS.md",2],["docs/M0_AI_REVIEW.md",2]],"a":-1.00356,"r":0.95,"str":[0,0,4,4,4,16,16,16,16,27,27,27,27,27,27,27,27,27,27,27,27,27,27,27,27,29,29,31,34,37,37,37,37,37,37,37,37,38,38,38,38,39,39,39,39,39,39,39,39,39,39,39,39,39,39,39,39,39,39,39,39,39,39,45,48,48,48,48,48,48,48,48,48,48,48,48,48,48,49,49,49,49,49,49,49,49,50,50,50,50,50,50,50,50,50,50,50,50,50,53,57,58,58,58,58,58,58,58,58,58,55]},{"id":"KDS","kind":"paper","area":"geom","label":"Basch, Guibas & Hershberger","authors":"J. Basch, L. J. Guibas, J. Hershberger","year":null,"title":"Kinetic data structures (author-hosted manuscript)","venue":"author manuscript","url":"https://graphics.stanford.edu/courses/cs268-11-spring/notes/kinetic.pdf","role":"Kinetic-data-structure distinction between certificate failures and fixed-rate sampling, for moving face events.","first":"2026-11-22T18:00:00+01:00","S":6,"n":4,"bt":{"doc":2,"source":2},"ba":{"M2 3D mesh & MHD":4},"files":[["docs/galaxy/certified_linear_path_event_sources.json",5],["docs/galaxy/CERTIFIED_LINEAR_PATH_EVENT_SPEC.md",4],["docs/galaxy/certified_linear_path_event_review_sources.json",2],["docs/galaxy/CERTIFIED_LINEAR_PATH_EVENT_DESIGN_REVIEW.md",1]],"a":-1.75929,"r":0.6185,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6]},{"id":"SMH16","kind":"paper","area":"geom","label":"Sagraloff & Mehlhorn 2016","authors":"M. Sagraloff, K. Mehlhorn","year":2016,"title":"Computing real roots of real polynomials","venue":"J. Symbolic Comput. (arXiv:1308.4088)","url":"https://arxiv.org/abs/1308.4088","role":"Square-free real-root isolation for certified face birth/death times on linear generator paths.","first":"2026-11-22T18:00:00+01:00","S":6,"n":4,"bt":{"doc":2,"source":2},"ba":{"M2 3D mesh & MHD":4},"files":[["docs/galaxy/certified_linear_path_event_sources.json",10],["docs/galaxy/certified_linear_path_event_review_sources.json",4],["docs/galaxy/CERTIFIED_LINEAR_PATH_EVENT_DESIGN_REVIEW.md",2],["docs/galaxy/CERTIFIED_LINEAR_PATH_EVENT_SPEC.md",2]],"a":-1.19381,"r":0.6185,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6]},{"id":"CGAL","kind":"software","area":"geom","label":"CGAL algebraic kernel docs","authors":"CGAL project","year":null,"title":"CGAL 6.1.1 Algebraic_kernel_d documentation","venue":"software documentation","url":"https://doc.cgal.org/6.1.1/Algebraic_kernel_d/index.html","role":"Algebraic-kernel concepts consulted for certified root isolation; not adopted as a dependency.","first":"2026-11-22T18:00:00+01:00","S":5,"n":3,"bt":{"doc":1,"source":2},"ba":{"M2 3D mesh & MHD":3},"files":[["docs/galaxy/CERTIFIED_LINEAR_PATH_EVENT_DESIGN_REVIEW.md",1],["docs/galaxy/certified_linear_path_event_review_sources.json",1],["docs/galaxy/certified_linear_path_event_sources.json",1]],"a":-1.85354,"r":0.6329,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5]},{"id":"MLV","kind":"software","area":"geom","label":"meshless_voronoi crate","authors":"meshless_voronoi developers (algorithm: Ray, Sokolov, Lefebvre & Lévy 2018)","year":null,"title":"meshless_voronoi 0.7.2 Rust crate (Meshless Voronoi on the GPU, ACM TOG 37(6), 2018)","venue":"software","url":"https://crates.io/crates/meshless_voronoi","role":"Benchmarked as a 3D geometry backend; the project kept its own builder after tolerance failures.","first":"2026-11-03T18:00:00+01:00","S":20,"n":15,"bt":{"doc":10,"config":1,"rust":1,"source":3},"ba":{"Project docs":4,"Other":1,"M2 3D mesh & MHD":10},"files":[["docs/galaxy/mesh_3d_sources.json",22],["docs/galaxy/mesh_dependency_review_sources.json",20],["docs/galaxy/MESH_3D_SPEC.md",15],["docs/galaxy/mesh_notice_revision_review_sources.json",10],["docs/DEPENDENCIES.md",3],["docs/galaxy/M2_BACKEND_COMPARISON.md",3],["HISTORY.md",1],["THIRD_PARTY.md",1],["benchmarks/m2/backend/Cargo.toml",1],["benchmarks/m2/backend/README.md",1],["benchmarks/m2/backend/src/main.rs",1],["docs/REFERENCES.md",1]],"a":-1.47655,"r":0.5161,"str":[0,0,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,11,11,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,18,18,18,18,20,20,20,20,20,20,20]},{"id":"ABDG98","kind":"paper","area":"geom","label":"Amrouche et al. 1998","authors":"C. Amrouche, C. Bernardi, M. Dauge, V. Girault","year":1998,"title":"Vector potentials in three-dimensional non-smooth domains","venue":"Math. Methods Appl. Sci. 21, 823","url":"https://dauge.pages.math.cnrs.fr/publis/ABDG_VPot.pdf","role":"Existence and gauge of vector potentials in bounded 3D domains (Theorem 3.17) for the conducting-box boundary specification.","first":"2026-11-22T06:00:00+01:00","S":12,"n":8,"bt":{"doc":4,"source":4},"ba":{"M2 3D mesh & MHD":8},"files":[["docs/galaxy/boundary_mhd_sources.json",9],["docs/galaxy/BOUNDARY_MHD_SPEC.md",6],["docs/galaxy/boundary_mhd_revision_review_sources.json",6],["docs/galaxy/BOUNDARY_MHD_DESIGN_REVIEW.md",5],["docs/galaxy/boundary_mhd_review_sources.json",4],["docs/galaxy/BOUNDARY_MHD_KERNEL_REVIEW.md",3],["docs/galaxy/boundary_mhd_kernel_review_sources.json",3],["docs/galaxy/BOUNDARY_MHD_REVISION_REVIEW.md",2]],"a":-1.5708,"r":0.5608,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12]},{"id":"SEC24","kind":"paper","area":"geom","label":"Secchi 2024","authors":"P. Secchi","year":2024,"title":"A note on ideal magneto-hydrodynamics with perfectly conducting boundary conditions in the quarter space","venue":"arXiv:2411.09352","url":"https://arxiv.org/abs/2411.09352","role":"Slip versus threaded perfectly conducting walls and their compatibility limits (boundary MHD specification).","first":"2026-11-22T06:00:00+01:00","S":11,"n":7,"bt":{"doc":3,"source":4},"ba":{"M2 3D mesh & MHD":7},"files":[["docs/galaxy/boundary_mhd_sources.json",9],["docs/galaxy/boundary_mhd_revision_review_sources.json",6],["docs/galaxy/boundary_mhd_review_sources.json",5],["docs/galaxy/BOUNDARY_MHD_DESIGN_REVIEW.md",3],["docs/galaxy/BOUNDARY_MHD_KERNEL_REVIEW.md",3],["docs/galaxy/BOUNDARY_MHD_SPEC.md",3],["docs/galaxy/boundary_mhd_kernel_review_sources.json",2]],"a":-1.28805,"r":0.5683,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11]},{"id":"DC23","kind":"notes","area":"geom","label":"Datta & Crews 2023","authors":"I. Datta, D. Crews","year":2023,"title":"MHD BC (technical note)","venue":"technical note","url":"https://faculty.washington.edu/shumlak/WARPX/html/mhd_bc.pdf","role":"Ideal-conductor MHD boundary conditions for the bounded-domain specification.","first":"2026-11-22T06:00:00+01:00","S":12,"n":8,"bt":{"doc":4,"source":4},"ba":{"M2 3D mesh & MHD":8},"files":[["docs/galaxy/boundary_mhd_sources.json",5],["docs/galaxy/BOUNDARY_MHD_DESIGN_REVIEW.md",4],["docs/galaxy/BOUNDARY_MHD_SPEC.md",4],["docs/galaxy/BOUNDARY_MHD_KERNEL_REVIEW.md",3],["docs/galaxy/boundary_mhd_kernel_review_sources.json",3],["docs/galaxy/boundary_mhd_review_sources.json",3],["docs/galaxy/boundary_mhd_revision_review_sources.json",3],["docs/galaxy/BOUNDARY_MHD_REVISION_REVIEW.md",1]],"a":-1.3823,"r":0.5608,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12]},{"id":"TY13","kind":"paper","area":"geom","label":"Takahashi & Yamada 2013","authors":"K. Takahashi, S. Yamada","year":2013,"title":"Exact Riemann solver for ideal magnetohydrodynamics that can handle all types of intermediate shocks and switch-on/off waves","venue":"J. Plasma Phys. 80, 255 (arXiv:1310.2330)","url":"https://arxiv.org/abs/1310.2330","role":"Exact MHD Riemann relations for the reflecting-wall Riemann specification.","first":"2026-11-22T06:00:00+01:00","S":12,"n":8,"bt":{"doc":4,"source":4},"ba":{"M2 3D mesh & MHD":8},"files":[["docs/galaxy/boundary_mhd_sources.json",15],["docs/galaxy/wall_riemann_sources.json",12],["docs/galaxy/boundary_mhd_revision_review_sources.json",8],["docs/galaxy/BOUNDARY_MHD_KERNEL_REVIEW.md",5],["docs/galaxy/BOUNDARY_MHD_SPEC.md",5],["docs/galaxy/boundary_mhd_kernel_review_sources.json",4],["docs/galaxy/WALL_RIEMANN_SPEC.md",3],["docs/galaxy/BOUNDARY_MHD_REVISION_REVIEW.md",2]],"a":-1.66504,"r":0.5608,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12]},{"id":"LLOYD","kind":"named","area":"geom","label":"Lloyd 1982","authors":"S. P. Lloyd","year":1982,"title":"Least squares quantization in PCM","venue":"IEEE Trans. Inf. Theory 28, 129","url":"","role":"Centroidal (Lloyd) relaxation inside the predictive mesh motion (named, not cited).","first":"2026-11-22T06:00:00+01:00","S":31,"n":19,"bt":{"doc":9,"rust":6,"python":4},"ba":{"Project docs":2,"M3 parallel":7,"M2 3D mesh & MHD":9,"Tooling & workflows":1},"files":[["crates/moving-mesh/src/three_d/lloyd.rs",29],["crates/moving-mesh/tests/lloyd3.rs",28],["apps/openmhd-mpi/src/mesh_run.rs",15],["docs/galaxy/LLOYD_REGULARISATION.md",15],["crates/moving-mesh/src/three_d/mod.rs",8],["apps/openmhd-mpi/src/main.rs",3],["crates/moving-mesh/examples/lloyd3-step.rs",3],["docs/galaxy/DYNAMIC_TESSELLATION_3D.md",3],["reana/m3/mpi_case.py",3],["reana/m3/mpi_matrix.py",3],["README.md",2],["docs/M3_PARALLEL_RESULTS.md",2]],"a":-1.94779,"r":0.95,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,17,17,30,31,31,31,31,31,31,31,31,31,31]},{"id":"D00","kind":"paper","area":"grav","label":"Dehnen 2000","authors":"W. Dehnen","year":2000,"title":"A very fast and momentum-conserving tree code","venue":"ApJ 536, L39 (astro-ph/0003209)","url":"https://arxiv.org/abs/astro-ph/0003209","role":"Symmetric mutual-pair interactions for the planned tree gravity.","first":"2026-11-22T06:00:00+01:00","S":3,"n":2,"bt":{"doc":1,"source":1},"ba":{"Gravity & galaxies":2},"files":[["docs/galaxy/GRAVITY_PARTICLES_SPEC.md",4],["docs/galaxy/gravity_particles_sources.json",4]],"a":-2.13803,"r":0.6707,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3]},{"id":"D01","kind":"paper","area":"grav","label":"Dehnen 2001","authors":"W. Dehnen","year":2001,"title":"Towards optimal softening in 3D N-body codes: I. Minimizing the force error","venue":"MNRAS 324, 273 (astro-ph/0011568)","url":"https://arxiv.org/abs/astro-ph/0011568","role":"Force-error analysis for the fixed Plummer softening of the direct-gravity reference (G1).","first":"2026-11-22T06:00:00+01:00","S":15,"n":10,"bt":{"doc":5,"source":5},"ba":{"Gravity & galaxies":10},"files":[["docs/galaxy/gravity_particles_sources.json",6],["docs/galaxy/GRAVITY_PARTICLES_SPEC.md",5],["docs/galaxy/spherical_equilibrium_sources.json",4],["docs/galaxy/G1_IMPLEMENTATION.md",2],["docs/galaxy/g1_source_review_sources.json",2],["docs/galaxy/G1_LITERAL_PROPOSAL_REVIEW.md",1],["docs/galaxy/G1_SOURCE_REVIEW.md",1],["docs/galaxy/SPHERICAL_EQUILIBRIUM_SOURCE_NOTE.md",1],["docs/galaxy/g1_direct_gravity_review_sources.json",1],["docs/galaxy/g1_literal_proposal_review_sources.json",1]],"a":-2.51502,"r":0.5414,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,8,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15]},{"id":"B12","kind":"paper","area":"grav","label":"Barnes 2012","authors":"J. E. Barnes","year":2012,"title":"Gravitational softening as a smoothing operation","venue":"MNRAS 425, 1104 (arXiv:1205.2729)","url":"https://arxiv.org/abs/1205.2729","role":"Softening as smoothing: isolated potential of softened equilibrium models.","first":"2026-11-22T06:00:00+01:00","S":8,"n":5,"bt":{"doc":2,"source":3},"ba":{"Gravity & galaxies":4,"M2 3D mesh & MHD":1},"files":[["docs/galaxy/equilibrium_sampling_review_sources.json",6],["docs/galaxy/spherical_equilibrium_sources.json",6],["docs/galaxy/EQUILIBRIUM_SAMPLING_DESIGN_REVIEW.md",2],["docs/galaxy/SPHERICAL_EQUILIBRIUM_SOURCE_NOTE.md",2],["docs/galaxy/boundary_mhd_sources.json",1]],"a":-2.60927,"r":0.5951,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8]},{"id":"PM07","kind":"paper","area":"grav","label":"Price & Monaghan 2007","authors":"D. J. Price, J. J. Monaghan","year":2007,"title":"An energy-conserving formalism for adaptive gravitational force softening in SPH and N-body codes","venue":"MNRAS 374, 1347 (astro-ph/0610872)","url":"https://arxiv.org/abs/astro-ph/0610872","role":"Plummer-sphere sampling background for the 100 + 100 collisionless merger.","first":"2026-11-28T00:00:00+01:00","S":1,"n":1,"bt":{"doc":1},"ba":{"Gravity & galaxies":1},"files":[["docs/galaxy/NBODY_MERGER_100.md",1]],"a":-2.79776,"r":0.7354,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1]},{"id":"HAI10","kind":"notes","area":"grav","label":"Hairer 2010 (lecture notes)","authors":"E. Hairer","year":2010,"title":"Geometric numerical integration, lecture 2","venue":"lecture notes","url":"https://www.unige.ch/~hairer/poly_geoint/week2.pdf","role":"Separable-Hamiltonian Verlet construction behind the kick-drift-kick integrator.","first":"2026-11-22T06:00:00+01:00","S":6,"n":5,"bt":{"doc":4,"source":1},"ba":{"Gravity & galaxies":5},"files":[["docs/galaxy/G1_LITERAL_PROPOSAL_REVIEW.md",2],["docs/galaxy/G1_DIRECT_GRAVITY_REVIEW.md",1],["docs/galaxy/G1_IMPLEMENTATION.md",1],["docs/galaxy/G1_SOURCE_REVIEW.md",1],["docs/galaxy/g1_literal_proposal_review_sources.json",1]],"a":-2.23228,"r":0.6185,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6]},{"id":"Y14","kind":"paper","area":"grav","label":"Yurin & Springel 2014","authors":"D. Yurin, V. Springel","year":2014,"title":"An iterative method for the construction of N-body galaxy models in collisionless equilibrium","venue":"MNRAS 444, 62 (arXiv:1402.1623)","url":"https://arxiv.org/abs/1402.1623","role":"GalIC-style equilibrium galaxy models for the disk/halo initial conditions (G4 specification).","first":"2026-11-22T06:00:00+01:00","S":16,"n":11,"bt":{"doc":6,"source":5},"ba":{"Project docs":1,"Gravity & galaxies":10},"files":[["docs/galaxy/COMPOUND_DISK_EQUILIBRIUM_SOURCE_NOTE.md",15],["docs/galaxy/COMPOUND_DISK_EQUILIBRIUM_DESIGN_REVIEW.md",11],["docs/galaxy/AXISYMMETRIC_JEANS_SOURCE_NOTE.md",10],["docs/galaxy/compound_disk_equilibrium_sources.json",10],["docs/galaxy/AXISYMMETRIC_JEANS_DESIGN_REVIEW.md",9],["docs/galaxy/GRAVITY_PARTICLES_SPEC.md",9],["docs/galaxy/compound_disk_equilibrium_review_sources.json",8],["docs/galaxy/axisymmetric_jeans_review_sources.json",7],["docs/galaxy/axisymmetric_jeans_sources.json",6],["docs/galaxy/gravity_particles_sources.json",6],["docs/CODEX_HANDOFF.md",2]],"a":-2.42077,"r":0.5358,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16]},{"id":"E16","kind":"paper","area":"grav","label":"Eddington 1916","authors":"A. S. Eddington","year":1916,"title":"The distribution of stars in globular clusters","venue":"MNRAS 76, 572","url":"https://articles.adsabs.harvard.edu/pdf/1916MNRAS..76..572E","role":"Abel (Eddington) inversion for spherical equilibrium distribution functions.","first":"2026-11-22T06:00:00+01:00","S":12,"n":8,"bt":{"doc":4,"source":4},"ba":{"Gravity & galaxies":8},"files":[["docs/galaxy/EQUILIBRIUM_SAMPLING_DESIGN_REVIEW.md",4],["docs/galaxy/SPHERICAL_EQUILIBRIUM_SOURCE_NOTE.md",4],["docs/galaxy/equilibrium_sampling_review_sources.json",4],["docs/galaxy/spherical_equilibrium_sources.json",3],["docs/galaxy/GRAVITY_PARTICLES_SPEC.md",2],["docs/galaxy/COMPOUND_DISK_EQUILIBRIUM_SOURCE_NOTE.md",1],["docs/galaxy/axisymmetric_jeans_review_sources.json",1],["docs/galaxy/gravity_particles_sources.json",1]],"a":-2.32652,"r":0.5608,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12]},{"id":"S79","kind":"paper","area":"grav","label":"Schwarzschild 1979","authors":"M. Schwarzschild","year":1979,"title":"A numerical model for a triaxial stellar system in dynamical equilibrium","venue":"ApJ 232, 236","url":"https://articles.adsabs.harvard.edu/pdf/1979ApJ...232..236S","role":"Nonnegative orbit-superposition feasibility for compound-disk equilibria.","first":"2026-11-22T12:00:00+01:00","S":6,"n":4,"bt":{"doc":2,"source":2},"ba":{"Gravity & galaxies":4},"files":[["docs/galaxy/compound_disk_equilibrium_sources.json",9],["docs/galaxy/compound_disk_equilibrium_review_sources.json",6],["docs/galaxy/COMPOUND_DISK_EQUILIBRIUM_DESIGN_REVIEW.md",4],["docs/galaxy/COMPOUND_DISK_EQUILIBRIUM_SOURCE_NOTE.md",3]],"a":-2.70352,"r":0.6185,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6]},{"id":"PLUM","kind":"named","area":"grav","label":"Plummer 1911","authors":"H. C. Plummer","year":1911,"title":"On the problem of distribution in globular star clusters","venue":"MNRAS 71, 460","url":"","role":"Plummer softening kernel and Plummer-sphere initial conditions (named, not cited).","first":"2026-11-22T06:00:00+01:00","S":64,"n":42,"bt":{"rust":8,"doc":22,"config":1,"source":6,"python":5},"ba":{"M3 parallel":2,"Gravity & galaxies":30,"Project docs":1,"M2 3D mesh & MHD":1,"ISM physics":3,"Tooling & workflows":5},"files":[["crates/gravity/tests/reference.rs",10],["docs/galaxy/gravity_particles_sources.json",10],["docs/galaxy/GRAVITY_PARTICLES_SPEC.md",7],["crates/gravity/src/softening.rs",6],["docs/galaxy/spherical_equilibrium_sources.json",6],["docs/galaxy/SPHERICAL_EQUILIBRIUM_SOURCE_NOTE.md",5],["crates/gravity/tests/parallel_gravity.rs",3],["docs/CODEX_HANDOFF.md",3],["docs/galaxy/G1_IMPLEMENTATION.md",3],["docs/galaxy/NBODY_MERGER_100.md",3],["docs/galaxy/equilibrium_sampling_review_sources.json",3],["apps/openmhd-mpi/src/gravity_run.rs",2]],"a":-2.89201,"r":0.95,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18,22,46,49,49,50,50,50,50,50,50,50,50,50,50,50,51,51,51,51,51,51,51,57,63,64,64,64,64,64,64,64,64,64,64]},{"id":"SH03","kind":"paper","area":"ism","label":"Springel & Hernquist 2003","authors":"V. Springel, L. Hernquist","year":2003,"title":"Cosmological smoothed particle hydrodynamics simulations: a hybrid multiphase model for star formation","venue":"MNRAS 339, 289 (astro-ph/0206393)","url":"https://arxiv.org/abs/astro-ph/0206393","role":"The two-phase star-formation and feedback model targeted by the G3 ISM stage (specification).","first":"2026-11-22T06:00:00+01:00","S":15,"n":11,"bt":{"doc":7,"source":4},"ba":{"Project docs":1,"Gravity & galaxies":2,"ISM physics":8},"files":[["docs/galaxy/ISM_STAR_FORMATION_SPEC.md",38],["docs/galaxy/ISM_COOLING_DESIGN_REVIEW.md",15],["docs/galaxy/ism_cooling_review_sources.json",12],["docs/galaxy/ism_star_formation_sources.json",12],["docs/galaxy/cooling_rates_sources.json",8],["docs/galaxy/ism_cooling_policy_review_sources.json",8],["docs/galaxy/COOLING_RATES_SPEC.md",7],["docs/GALAXY_MERGER_PLAN.md",3],["docs/galaxy/ISM_COOLING_POLICY_REVIEW.md",3],["docs/CODEX_HANDOFF.md",2],["docs/galaxy/COMPOUND_DISK_EQUILIBRIUM_SOURCE_NOTE.md",1]],"a":-3.36499,"r":0.5414,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15]},{"id":"KWH96","kind":"paper","area":"ism","label":"Katz, Weinberg & Hernquist 1996","authors":"N. Katz, D. H. Weinberg, L. Hernquist","year":1996,"title":"Cosmological simulations with TreeSPH","venue":"ApJS 105, 19 (astro-ph/9509107)","url":"https://arxiv.org/abs/astro-ph/9509107","role":"Primordial cooling network: ten cooling channels and seven rate coefficients (cooling specification).","first":"2026-11-22T06:00:00+01:00","S":12,"n":8,"bt":{"doc":4,"source":4},"ba":{"ISM physics":8},"files":[["docs/galaxy/COOLING_RATES_SPEC.md",27],["docs/galaxy/ISM_STAR_FORMATION_SPEC.md",22],["docs/galaxy/ISM_COOLING_DESIGN_REVIEW.md",17],["docs/galaxy/cooling_rates_sources.json",8],["docs/galaxy/ism_cooling_review_sources.json",8],["docs/galaxy/ism_star_formation_sources.json",6],["docs/galaxy/ISM_COOLING_POLICY_REVIEW.md",5],["docs/galaxy/ism_cooling_policy_review_sources.json",4]],"a":-3.55349,"r":0.5608,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12]},{"id":"CEN92","kind":"paper","area":"ism","label":"Cen 1992","authors":"R. Cen","year":1992,"title":"A hydrodynamic approach to cosmology: methodology","venue":"ApJS 78, 341","url":"https://articles.adsabs.harvard.edu/pdf/1992ApJS...78..341C","role":"Signed Compton exchange with the CMB, Eq. (17).","first":"2026-11-22T06:00:00+01:00","S":10,"n":7,"bt":{"doc":4,"source":3},"ba":{"ISM physics":7},"files":[["docs/galaxy/cooling_rates_sources.json",6],["docs/galaxy/COOLING_RATES_SPEC.md",4],["docs/galaxy/ism_cooling_policy_review_sources.json",3],["docs/galaxy/ism_cooling_review_sources.json",3],["docs/galaxy/ISM_COOLING_DESIGN_REVIEW.md",1],["docs/galaxy/ISM_COOLING_POLICY_REVIEW.md",1],["docs/galaxy/ISM_STAR_FORMATION_SPEC.md",1]],"a":-3.08225,"r":0.5764,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10]},{"id":"BLA81","kind":"paper","area":"ism","label":"Black 1981","authors":"J. H. Black","year":1981,"title":"The physical state of primordial intergalactic clouds","venue":"MNRAS 197, 553","url":"https://articles.adsabs.harvard.edu/pdf/1981MNRAS.197..553B","role":"Primary source behind KWH rates; Table 3 settles the dielectronic-cooling exponent.","first":"2026-11-22T06:00:00+01:00","S":12,"n":8,"bt":{"doc":4,"source":4},"ba":{"ISM physics":8},"files":[["docs/galaxy/cooling_rates_sources.json",5],["docs/galaxy/ism_cooling_policy_review_sources.json",3],["docs/galaxy/COOLING_RATES_SPEC.md",2],["docs/galaxy/ISM_STAR_FORMATION_SPEC.md",2],["docs/galaxy/ism_cooling_review_sources.json",2],["docs/galaxy/ism_star_formation_sources.json",2],["docs/galaxy/ISM_COOLING_DESIGN_REVIEW.md",1],["docs/galaxy/ISM_COOLING_POLICY_REVIEW.md",1]],"a":-3.27075,"r":0.5608,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12]},{"id":"HM96","kind":"paper","area":"ism","label":"Haardt & Madau 1996","authors":"F. Haardt, P. Madau","year":1996,"title":"Radiative transfer in a clumpy universe. II. The ultraviolet extragalactic background","venue":"ApJ 461, 20 (astro-ph/9509093)","url":"https://arxiv.org/abs/astro-ph/9509093","role":"UV background history: the modified HM96 background assumed by SH03.","first":"2026-11-22T06:00:00+01:00","S":11,"n":7,"bt":{"doc":3,"source":4},"ba":{"ISM physics":7},"files":[["docs/galaxy/cooling_rates_sources.json",7],["docs/galaxy/ism_star_formation_sources.json",6],["docs/galaxy/ISM_STAR_FORMATION_SPEC.md",3],["docs/galaxy/ism_cooling_policy_review_sources.json",3],["docs/galaxy/ism_cooling_review_sources.json",3],["docs/galaxy/COOLING_RATES_SPEC.md",1],["docs/galaxy/ISM_COOLING_DESIGN_REVIEW.md",1]],"a":-3.64774,"r":0.5683,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11]},{"id":"DAV99","kind":"paper","area":"ism","label":"Davé et al. 1999","authors":"R. Davé, L. Hernquist, N. Katz, D. H. Weinberg","year":1999,"title":"The low-redshift Lyman alpha forest in cold dark matter cosmologies","venue":"ApJ 511, 521 (astro-ph/9807177)","url":"https://arxiv.org/abs/astro-ph/9807177","role":"UV-background normalization details referred to by SH03.","first":"2026-11-22T06:00:00+01:00","S":9,"n":5,"bt":{"doc":1,"source":4},"ba":{"ISM physics":5},"files":[["docs/galaxy/cooling_rates_sources.json",6],["docs/galaxy/ism_star_formation_sources.json",6],["docs/galaxy/ISM_STAR_FORMATION_SPEC.md",4],["docs/galaxy/ism_cooling_policy_review_sources.json",4],["docs/galaxy/ism_cooling_review_sources.json",4]],"a":-3.74199,"r":0.5853,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9]},{"id":"FG20","kind":"paper","area":"ism","label":"Faucher-Giguère 2020","authors":"C.-A. Faucher-Giguère","year":2020,"title":"A cosmic UV/X-ray background model update","venue":"MNRAS 493, 1614 (arXiv:1903.08657)","url":"https://arxiv.org/abs/1903.08657","role":"Modern UV/X-ray background rate tables for photoionization and photoheating.","first":"2026-11-22T06:00:00+01:00","S":14,"n":10,"bt":{"doc":6,"source":4},"ba":{"Other":1,"Project docs":1,"ISM physics":8},"files":[["docs/galaxy/cooling_rates_sources.json",57],["docs/galaxy/ism_cooling_policy_review_sources.json",40],["docs/galaxy/ism_cooling_review_sources.json",40],["docs/galaxy/COOLING_RATES_SPEC.md",29],["docs/galaxy/ISM_COOLING_DESIGN_REVIEW.md",10],["docs/galaxy/ISM_STAR_FORMATION_SPEC.md",7],["docs/galaxy/ism_star_formation_sources.json",6],["docs/CODEX_HANDOFF.md",3],["docs/galaxy/ISM_COOLING_POLICY_REVIEW.md",3],["THIRD_PARTY.md",2]],"a":-3.45924,"r":0.5474,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,14,14,14,14,14,14,14]},{"id":"FIX09","kind":"paper","area":"ism","label":"Fixsen 2009","authors":"D. J. Fixsen","year":2009,"title":"The temperature of the cosmic microwave background","venue":"ApJ 707, 916 (arXiv:0911.1955)","url":"https://arxiv.org/abs/0911.1955","role":"CMB temperature T0 = 2.72548 K for the Compton term.","first":"2026-11-22T06:00:00+01:00","S":11,"n":7,"bt":{"doc":3,"source":4},"ba":{"ISM physics":7},"files":[["docs/galaxy/cooling_rates_sources.json",8],["docs/galaxy/ism_cooling_review_sources.json",6],["docs/galaxy/ism_cooling_policy_review_sources.json",5],["docs/galaxy/COOLING_RATES_SPEC.md",3],["docs/galaxy/ISM_COOLING_DESIGN_REVIEW.md",1],["docs/galaxy/ISM_STAR_FORMATION_SPEC.md",1],["docs/galaxy/ism_star_formation_sources.json",1]],"a":-3.1765,"r":0.5683,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11]},{"id":"CODATA","kind":"standard","area":"std","label":"CODATA 2022","authors":"NIST / CODATA","year":2022,"title":"Fundamental physical constants, 2022 CODATA adjustment","venue":"NIST reference data","url":"https://physics.nist.gov/cuu/Constants/Table/allascii.txt","role":"Measured constants (for example mu0) for the SI/cgs unit system.","first":"2026-11-22T06:00:00+01:00","S":14,"n":9,"bt":{"doc":4,"source":5},"ba":{"ISM physics":6,"Gravity & galaxies":3},"files":[["docs/galaxy/COOLING_RATES_SPEC.md",7],["docs/galaxy/cooling_rates_sources.json",4],["docs/galaxy/GRAVITY_PARTICLES_SPEC.md",3],["docs/galaxy/ISM_STAR_FORMATION_SPEC.md",2],["docs/galaxy/gravity_particles_sources.json",2],["docs/galaxy/ism_cooling_policy_review_sources.json",2],["docs/galaxy/ism_cooling_review_sources.json",2],["docs/galaxy/G1_IMPLEMENTATION.md",1],["docs/galaxy/ism_star_formation_sources.json",1]],"a":-4.12072,"r":0.5474,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,13,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14]},{"id":"IAU15","kind":"paper","area":"std","label":"Mamajek et al. 2015 (IAU B3)","authors":"E. E. Mamajek, A. Prša, G. Torres et al.","year":2015,"title":"IAU 2015 Resolution B3 on recommended nominal conversion constants for selected solar and planetary properties","venue":"arXiv:1510.07674","url":"https://arxiv.org/abs/1510.07674","role":"Nominal solar GM for the gravity unit system.","first":"2026-11-22T06:00:00+01:00","S":6,"n":4,"bt":{"doc":2,"source":2},"ba":{"Gravity & galaxies":4},"files":[["docs/galaxy/gravity_particles_sources.json",8],["docs/galaxy/GRAVITY_PARTICLES_SPEC.md",4],["docs/galaxy/G1_DIRECT_GRAVITY_REVIEW.md",1],["docs/galaxy/g1_direct_gravity_review_sources.json",1]],"a":-4.02647,"r":0.6185,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6]},{"id":"PRSA16","kind":"paper","area":"std","label":"Prša et al. 2016","authors":"A. Prša, P. Harmanec, G. Torres et al.","year":2016,"title":"Nominal values for selected solar and planetary quantities: IAU 2015 Resolution B3","venue":"AJ 152, 41 (arXiv:1605.09788)","url":"https://arxiv.org/abs/1605.09788","role":"Nominal GM table and exact au/parsec conversions.","first":"2026-11-22T06:00:00+01:00","S":6,"n":4,"bt":{"doc":2,"source":2},"ba":{"Gravity & galaxies":4},"files":[["docs/galaxy/GRAVITY_PARTICLES_SPEC.md",3],["docs/galaxy/gravity_particles_sources.json",3],["docs/galaxy/G1_DIRECT_GRAVITY_REVIEW.md",2],["docs/galaxy/g1_direct_gravity_review_sources.json",1]],"a":-4.30922,"r":0.6185,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6]},{"id":"FIPS","kind":"standard","area":"std","label":"NIST FIPS 180-4","authors":"NIST","year":2015,"title":"Secure Hash Standard (SHS)","venue":"FIPS PUB 180-4","url":"https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf","role":"SHA-256 for seeded deterministic sampling and evidence hashes.","first":"2026-11-22T06:00:00+01:00","S":6,"n":4,"bt":{"doc":2,"source":2},"ba":{"Gravity & galaxies":4},"files":[["docs/galaxy/random_sampling_sources.json",4],["docs/galaxy/EQUILIBRIUM_SAMPLING_DESIGN_REVIEW.md",2],["docs/galaxy/RANDOM_SAMPLING_SPEC.md",2],["docs/galaxy/equilibrium_sampling_review_sources.json",2]],"a":-4.21497,"r":0.6185,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6]},{"id":"MORT66","kind":"named","area":"std","label":"Morton 1966","authors":"G. M. Morton","year":1966,"title":"A computer oriented geodetic data base and a new technique in file sequencing","venue":"IBM technical report","url":"","role":"Weighted Morton (Z-order) ownership of cells across MPI ranks (named, not cited).","first":"2026-11-03T18:00:00+01:00","S":11,"n":5,"bt":{"rust":3,"doc":2},"ba":{"M3 parallel":3,"M2 3D mesh & MHD":1,"Project docs":1},"files":[["apps/openmhd-mpi/src/mesh_run.rs",1],["crates/mhd-parallel/src/partition.rs",1],["crates/moving-mesh/src/three_d/oracle/distributed.rs",1],["docs/PARALLEL_HPC.md",1],["docs/ROADMAP.md",1]],"a":-4.40347,"r":0.95,"str":[0,0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,11,11,11,11,11,11,11,11,11,11,11]},{"id":"NEU74","kind":"named","area":"std","label":"Neumaier 1974","authors":"A. Neumaier","year":1974,"title":"Rundungsfehleranalyse einiger Verfahren zur Summation endlicher Summen","venue":"Z. Angew. Math. Mech. 54, 39","url":"","role":"Compensated summation for deterministic, layout-independent reductions (named, not cited).","first":"2026-11-22T18:00:00+01:00","S":19,"n":11,"bt":{"rust":4,"doc":4,"python":3},"ba":{"Gravity & galaxies":5,"M2 3D mesh & MHD":3,"Tooling & workflows":3},"files":[["docs/galaxy/G1_IMPLEMENTATION.md",3],["docs/galaxy/G1_REFERENCE_SOURCE_REVIEW.md",2],["crates/gravity/src/checked.rs",1],["crates/gravity/src/direct.rs",1],["crates/mhd-vector-pot/src/moving3/ledger.rs",1],["crates/moving-mesh/src/three_d/moments.rs",1],["docs/galaxy/G1_SOURCE_REVIEW.md",1],["docs/galaxy/M2A_IMPLEMENTATION.md",1],["scripts/galaxy_gravity_bridge.py",1],["scripts/galaxy_gravity_reference.py",1],["scripts/test_galaxy_gravity_bridge.py",1]],"a":-3.93223,"r":0.95,"str":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,19,19,19,19,19,19,19,19]}],"commits":[776,780,782,783,787,792,1950,1950,1951,1960,1976,1976,2000,2007,2021,2026,2075,2086,2100,2102,2104,2107,2112,2123,2125,2140,2143,2165,2165,2170,2348,2350,2368,2394,2399,2399,2399,2407,2408,2414,2423,3271,3275,3279,3285,3285,3286,3295,3297,3301,3301,3316,3318,3321,3330,3337,3351,3353,3358,3361,3362,3367,3375,3379,3402,3437,3464,3470,3470,3472,3477,3480,3482,3492,3535,3535,3561,3718,3728,3733,3741,3757,3762,3873,3873,9086,9086,9086,9086,9087,9103,9103,9132,9132,9152,9152,9212,9212,9273,9273,9273,9300,9349,9394,9456,9937,9940,9992,10021,10086,10094,10114,10138,10146,10146,10149,10156,10178,10193,10206,10234,10257,10265,10291,10310,10342,10355,10387,10407,10416,10420,10436,10445,10467,10473,10477,10489,10491,10531,10537,10544,10558,10565,10581,10598,10602,10616,10624,10687,12302,12361,12361,13420,13710,14818,14834,15125,15427,19784,19786,20403,20403,20403,20403,20403,21204,21204,21204,21204,21216,21216,21226,21232,21238,21249,21249,21270,21270,21275,21276,21349,22723,22763,22870,23236,23236,23242,23566,26094,26115,26135,26135,27397,27408,27413,27424,27425,27453,27453,27453,27453,27469,27489,27489,27489,27510,27510,27522,27522,27530,27532,27534,27548,27550,27556,27567,27567,27571,27586,27586,27591,27593,27602,27610,27610,27616,27616,27617,27627,27627,27634,27635,27636,27641,27645,27648,27648,27654,27660,27661,27666,27666,27683,27684,27686,27692,27694,27698,27708,27708,27711,27716,27722,27729,27730,27735,27739,27743,27747,27748,27763,27764,27766,27774,27777,27778,27781,27784,27789,27798,27800,27803,27981,27984,27989,27993,28005,28022,28028,28041,28057,28076,28088,28089,28096,28105,28116,28123,28126,28147,28161,28173,28180,28199,28210,28235,28239,28245,28254,28255,28264,28270,28271,28275,28281,28283,28283,28302,28302,28303,28309,28316,28318,28318,28329,28335,28340,28356,28356,28389,28391,28402,28402,28419,28419,28541,28573,28579,28579,28607,28703,28704,28712,28724,28806,28852,28946,28969,29015,29147,29241,29241,29256,29298,29298,29318,29340,29370,29413,29422,29558,29802,29808,31062,31098,31098,31098,31127,31139,31155,31203,31207,31249,31265,31285,31298,31303,31660,31660,31671,31672,31674,31676,31677,31680,31686,31688,31692,31696,31700,31706,31707,31711,31726,32215,32275,32283,32328,32364,32381,32391,32399,32401,32421,32474,32502,32554,32753,32814,32820,32845,32848,33135,33141,33153,33193,33199,33214,33238,33271,33357,33358,33364,33631,33649,33662,33693,33714,33725,33740,33788,33843,33872,33951,35099,35100,35102,35105,35106,35108,35114,35116,35117,35119,35120,35123,35125,35126,35127,35128,35130,35130,35131,35140,35142,35151,35161,35170,35452,35462,35643,35645,35654,35730,35736,35779,35782,35784,35788,35790,35803,35854,35856,35862,35865,35880,35899,35900,35906,35907,35909,35910,35912,35913,35915,35917,35920,35924,35927,35934,35936,35940,35941,35948,35952,35953,35972,35973,35975,35986,36018,36032,36053,36067,36100,36100,36106,36108,36112,36115,36118,36126,36135,36141,36144,36151,36152,36155,36159,36162,36164,36174,36182,36186,36191,36202,36203,36218,36223,36231,36234,36237,36237,36242,36260,36271,36282,36290,36363,36431,36438,36539,36544,36547,36563,36564,36567,36580,36626,36641,36665,36808,36809,36811,36814,36822,36828,36835,36928,36938,36940,36946,36951,36954,36959,36961,36967,36971,36975,36982,36986,36987,36989,37002,37007,37016,37020,37021,37026,37033,37058,37069,37074,37074,37074,37081,37083,37102,37104,37105,37105,37115,37118,37119,37123,37131,37133,37136,37158,37162,37165,37167,37190,37193,37195,37244,37264,37270,37359,37392,37406,37417,37480,37496,37519,37521,37523,37531,37532,37539,37544,37547,37593,37609,37611,37686,38088,38098,38150,38160,38165,38168,38169,38175,38177,38178,38183,38185,38195,38198,38204,38208,38212,38228,38285,38371,38408,38441,38797,38805,38810,38812,38814,38820,38835,38844,38854,38861,38868,38871,38878,38893,38908,38918,38922,38923,38926,38929,38943,38944,38950,38973,38980,39472,39489,39491,39498,39505,39509,39512,39518,39587,39599,39604,39612,39626,39636,39636],"components":[{"g":"M0","name":"Paper-to-code specification","status":"accepted","milestone":"M0","times":[782,1950,1950,1976,2000,2007,2021,2026,2165,2423,9087],"cited":[["P26",7],["VOR08",6],["MK05",5],["HEUN",5],["ATH20",4],["BW88",3],["OT79",3],["HLL83",2]]},{"g":"M1","name":"Periodic 2D Voronoi mesh & LS gradients","status":"accepted","milestone":"M1","times":[1950,2112,2123,2125,2399,3286,3295,3316,3330,3351,3470,3472,3728,3873,9086,9212,9273,9937,10310,13420,19784,20403,20403,21226,28264,28356,36151,36182,36223],"cited":[["VOR08",2],["P26",1]]},{"g":"M1","name":"Finite volumes, HLLD/HLL Riemann solvers","status":"accepted","milestone":"M1","times":[1950,1960,2026,2086,2100,2102,2104,2107,2123,3275,3295,9086,9456,10310,10387,10407],"cited":[["MK05",8],["HLL83",7],["MM21",3],["BW88",3],["RUS61",2],["P26",2],["VOR08",2],["CANS",2]]},{"g":"M1","name":"Planar coupled MHD pilot","status":"implemented","milestone":null,"times":[1950,1960,2123,35972,36135,36182],"cited":[["HEUN",3],["BW88",3],["MK05",2],["HLL83",2],["OT79",2],["VOR08",2]]},{"g":"M1","name":"Vector potential, gauge, cleaning, mean field","status":"accepted","milestone":"M1","times":[1950,1976,2140,2143,2165,2165,2170,2348,2350,2399,2407,2423,3275,3286,3295,3316,3330,3351,3362,3470,3728,3873,9086,9212,9273,9273,9394,9937,9992,10146,10265,10310,10387,10407,13420,19784,20403,20403,20403,21204,21226,35099,35106,36151,36174,36182,36808,36959,37496],"cited":[["P26",7],["VOR08",5],["HLL83",4],["MK05",2],["HEUN",2],["BW88",2]]},{"g":"M1","name":"Heun stages & quadratic jet fit","status":"accepted","milestone":"M1","times":[9086,9087,10146,28235],"cited":[["HEUN",3]]},{"g":"M1","name":"Smooth-extrema potential limiter","status":"accepted","milestone":"M1","times":[13420,13710,14818,14834,15125,15427,19786,21270,28235],"cited":[["HEUN",8],["MK05",7],["BW88",3],["OT79",2],["SH97",1],["CS08",1],["P26",1]]},{"g":"M1","name":"Pressure blend & shock sensor","status":"accepted","milestone":"M1","times":[9087,9103,9132,9152,9212,9273,9349,9394,9456,9937,9940,9992,10086,10138,10149,10178,10234,10257,10265,10291,10310,10342,10355,10387,10407,10416,20403,21204,28235,36159],"cited":[["MK05",16],["HLL83",14],["VOR08",7],["HEUN",7],["BW88",5],["MM21",4],["P26",4],["SM18",2]]},{"g":"M1","name":"Projection solve & positive Laplacian","status":"accepted","milestone":"M1","times":[3728,3733,3741,3762,3873,9086,9087,9273,9273,9992,10114,10146,19784,20403,21204,28235,36151],"cited":[["HLL83",3],["HEUN",2],["SEI08",1],["MK05",1]]},{"g":"M1","name":"Constrained-transport comparator","status":"implemented","milestone":null,"times":[9394,9456,28235,36151,36174,36182],"cited":[["VOR08",4],["HEUN",4],["HLL83",3],["MK05",3],["P26",2],["MVH14",2],["RUS61",2],["BW88",2]]},{"g":"M1","name":"Checkpoint & restart","status":"implemented","milestone":null,"times":[3873,22763,28235,31139,36141,36151,36959,36967,36975],"cited":[["HLL83",4],["HEUN",3],["MK05",1],["P26",1],["BW88",1]]},{"g":"M1","name":"M1 validation campaigns","status":"accepted","milestone":"M1","times":[2368,2394,2407,2408,2423,3271,3286,3295,3316,3321,3330,3337,3351,3358,3361,3367,3375,3402,3437,3464,3470,3477,3482,3492,3535,3561,3718,3741,3762,3873,9087,9103,9132,9152,9212,9273,9394,9456,9937,9940,9992,10021,10086,10094,10138,10146,10149,10178,10193,10206,10234,10257,10265,10291,10310,10342,10355,10387,10407,10416,10436,10445,10467,10473,10489,10491,10531,10537,10544,10558,10565,10581,10598,10602,10616,10624,10687,12302,12361,12361,13420,13710,14818,14834,15125,15427,19786,21270,23236,23566,26094,26115,26135,26135,27397,27408,27413,27593,27610,27617,28076,28235],"cited":[["HEUN",78],["MK05",73],["HLL83",45],["P26",37],["BW88",31],["ATH20",19],["VOR08",11],["OT79",9]]},{"g":"Infra","name":"REANA workflows & provenance","status":"implemented","milestone":null,"times":[9086,9087,10086,10146,10265,10291,10310,10342,10355,10387,10407,12302,12361,13420,14834,15125,19784,21216,21216,21270,27593,27617,27627,27634,27645,27666,27683,27694,27708,27716,27730,27763,28089,28245,28254,28309,28316,28391,28402,28573,28703,28724,28806,28852,28946,29015,29147,29256,29340,29370,29422,29802,31098,31285,31672,31674,31686,31688,31692,31700,32283,32391,32421,33193,35100,35102,35114,35116,35117,35120,35127,35142,35151,35643,35645,35730,35784,35910,35912,35927,35936,35953,35975,36135,36141,36159,36162,36174,36182,36186,36191,36202,36203,36218,36223,36231,36237,36242,36260,36271,36282,36290,36363,36431,36438,36547,36626,36641,36665,36808,36809,36835,36928,36959,37115,37131,37162,37190,37531,37539,37544,37593,38195,38204,38805,38812,38844,38878,38950,39636,39636],"cited":[["HEUN",11],["MK05",10],["VOR08",8],["HLL83",5],["LLOYD",3],["BW88",2],["PLUM",2],["ATH20",1]]},{"g":"M2","name":"Static 3D Voronoi geometry","status":"accepted","milestone":"M2a","times":[27424,27453,27453,27453,27489,27567,27616,28264,28283,28302,28302,28356,28402,28402,28541,28573,28579,28607,28703,28704,28712,29147,29241,29241,29298,29298,31249,31265,31285,31298,31303,31660,31671,31672,31674,31676,31677,31680,31686,31688,31692,31700,31706,31707,31711,31726,32215,32275,32328,32381,32391,32399,32401,32421,32474,32502,32554,32753,32814,32820,32845,32848,33135,33141,33153,33631,33649,33662,33693,33714,33725,33740,33788,33843,33872,33951,35099,35105,35452,35856,35934,36032,36053,36106,36112,36126,36141,36152,36159,36174,36938,36959,37115,37162,39636],"cited":[["VOR08",7],["P26",5],["S10",3],["LLOYD",2],["NEU74",2],["MLV",2],["HEUN",2],["MORT66",1]]},{"g":"M2","name":"3D least-squares fits & curl","status":"accepted","milestone":"M2b","times":[31706,35099,35100,35102,35105,35106,35108,35114,35116,35117,35119,35120,35123,35125,35126,35127,35128,35130,35130,35131,35140,35142,35151,35161,35170,35779,35782,35784,35788,35790,35803,35906,35909,35934,36135,36151,36174,36626,36808,37539,38195,38204],"cited":[["VOR08",4],["MK05",1]]},{"g":"M2","name":"Prescribed 3D motion & re-tessellation","status":"in progress","milestone":null,"times":[28712,35854,35856,35865,35880,35906,35934,36032,36053,36067,36106,36112,36126,36135,36141,36202,36626,36938,39636],"cited":[["VOR08",9],["HEUN",3],["LLOYD",2]]},{"g":"M2","name":"Certified kinetic face events","status":"in progress","milestone":null,"times":[28123,28147,28161,36115,37020,37021,37026,37069,37074,37083,37102,37115,37118,37131,37133,37136,37158,37162,37165,37167,37190,37193,37195,37244,37264,37270,37417,37480,39636],"cited":[["VOR08",12],["HEUN",12],["P26",2],["S10",2],["KDS",2],["SMH16",2],["CGAL",1]]},{"g":"M2","name":"Lloyd mesh regularisation","status":"implemented","milestone":null,"times":[35452,35462,36032,36053,36135,36141,36151,36159],"cited":[["LLOYD",4],["M15",2],["VOR08",2]]},{"g":"M2","name":"Moving 3D MHD","status":"in progress","milestone":null,"times":[35862,35880,35899,35900,35906,35907,35909,35910,35912,35913,35915,35917,35920,35924,35927,35934,35936,35940,35941,35948,35952,35953,35973,36032,36067,36808,36809,36811,36814,36822,36828,36835,36928,36938,36940,36946,36951,36954,36959,36961,36967,36971,36975,36982,36986,36989,37002,37007,37016,37033,37058,37074,37081,37104,37105,37115,37119,37123,37131,37162,37190,37519,37521,37531,37532,37539,37544,37593,37609,37611,37686,38098,38150,38168,38175,38178,38183,38185,38195,38204,38208,38228,38285,38797,38805,38810,38812,38814,38820,38835,38844,38871,38878,38893,38908,38918,38926,38943,38950,38973,39472,39489,39491,39505,39512,39587,39604,39612,39636,39636],"cited":[["HEUN",29],["VOR08",17],["NEU74",1],["MK05",1]]},{"g":"M2","name":"Bounded-domain MHD","status":"specification","milestone":null,"times":[27453,27489,27522,27556,27567,27586,27789],"cited":[["P26",10],["ABDG98",8],["DC23",8],["TY13",8],["HLL83",7],["SEC24",7],["HEUN",6],["MK05",4]]},{"g":"M3","name":"MPI ownership, halos & scaling","status":"accepted","milestone":"M3","times":[36126,36135,36141,36151,36159,36162,36174,36182,36186,36191,36202,36203,36218,36223,36231,36234,36237,36242,36260,36271,36282,36290,36363,36431,36438,36539,36544,36547,36563,36564,36567,36580,36626,36641,36665,37496],"cited":[["LLOYD",6],["HEUN",5],["VOR08",4],["OT79",3],["MK05",3],["PLUM",2],["MORT66",2],["BW88",2]]},{"g":"G","name":"Direct gravity & KDK integration","status":"implemented","milestone":null,"times":[27424,27453,27489,27610,28173,28281,28303,28318,28356,28389,28391,28402,28419,28541,28573,29256,29318,33193,33214,33238,33271,33357,33364,35643,36126,36141,36155,36174],"cited":[["PLUM",20],["NEU74",5],["HAI10",4],["D01",4],["VOR08",3],["IAU15",2],["PRSA16",2],["CODATA",2]]},{"g":"G","name":"Persistent particle identities","status":"implemented","milestone":null,"times":[28255,28275,28356],"cited":[]},{"g":"G","name":"Equilibrium galaxy models","status":"specification","milestone":null,"times":[27510,27548,27586,27610,27616,27635,27774,27800,27984],"cited":[["Y14",8],["PLUM",7],["E16",6],["S79",4],["B12",4],["FIPS",4],["D01",2],["VOR08",1]]},{"g":"G","name":"Collisionless 100 + 100 merger","status":"implemented","milestone":null,"times":[35643,35645,35654,35730,35736],"cited":[["PLUM",4],["VOR08",3],["PM07",1]]},{"g":"G","name":"ISM cooling & star formation","status":"specification","milestone":null,"times":[27453,27489,27522,27550,27567],"cited":[["SH03",8],["KWH96",8],["BLA81",8],["FG20",8],["CEN92",7],["HM96",7],["FIX09",7],["CODATA",6]]},{"g":"C","name":"Cosmological box (C1–C3)","status":"planned","milestone":null,"times":[38371],"cited":[]}],"events":[["2026-11-04T09:46:00+01:00","accept","M0 specification accepted (AI review)","M0"],["2026-11-11T13:01:00+01:00","event","Standing-wave order 1.66 < 1.8: campaign stopped",null],["2026-11-13T12:05:00+01:00","event","Smooth-extrema limiter restores orders 1.96 / 1.88",null],["2026-11-19T08:54:00+01:00","event","Iterative projection becomes the standard solve",null],["2026-11-22T00:37:00+01:00","goal","Owner goal: 3D galaxy merger",null],["2026-11-22T14:35:00+01:00","accept","M1 accepted: 214 fresh cases, 58 checks","M1"],["2026-11-26T13:50:00+01:00","accept","M2a accepted: static 3D Voronoi geometry","M2a"],["2026-11-27T18:14:00+01:00","event","100 + 100 collisionless merger published",null],["2026-11-27T20:42:00+01:00","accept","M2b accepted: static 3D curl operators","M2b"],["2026-11-28T07:46:00+01:00","accept","M3: 1, 2 and 4 MPI ranks byte-identical","M3"],["2026-11-28T16:25:00+01:00","event","Moving 3D helix: spatial order 2.57",null],["2026-11-29T10:48:00+01:00","goal","Owner goal: cosmological structure formation",null]],"weights":{"rust":3,"source":2,"doc":1,"python":1,"config":1},"x0":"2026-11-03T00:00:00+01:00","x1":"2026-11-30T19:15:55+01:00"}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+(() => {
+  "use strict";
+  const D = JSON.parse(document.getElementById("kg-data").textContent);
+  const REPO = "https://github.com/arm2arm/openmhd-rs-/blob/" + D.snapshot + "/";
+  const N = D.steps.length;
+  const W = Object.fromEntries(D.works.map(w => [w.id, w]));
+  const AREA = Object.fromEntries(D.areas.map(a => [a.id, a]));
+  const AREA_IDS = D.areas.filter(a => a.id !== "primary").map(a => a.id);
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const col = a => `var(--a-${a})`;
+  const fmt = d3.format(",");
+  const T0 = Date.parse(D.t0);
+  const stepTime = i => Date.parse(D.steps[i]);
+  const minsToDate = m => new Date(T0 + m * 60000);
+  const dateFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" });
+  const dayFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "Europe/Berlin" });
+  const fmtDate = t => dateFmt.format(new Date(t));
+  const KIND_TEXT = { paper: "Cited paper", notes: "Cited notes or documentation", standard: "Cited standard or reference data", software: "Cited software", named: "Named in code, not cited" };
+  const CODE_AREA = { "2.5D MHD solver": "fv", "2D Voronoi mesh": "movmesh", "3D mesh & MHD": "geom", "Gravity & galaxies": "grav", "MPI, parallel & I/O": "std" };
+  const TYPE_LABEL = { rust: "Rust source", source: "Primary-source records", doc: "Docs", python: "Scripts", config: "Configs" };
+  const firstT = Object.fromEntries(D.works.map(w => [w.id, w.first ? Date.parse(w.first) : Infinity]));
+  const smax = D.smax;
+
+  const state = { step: N - 1, areas: new Set(AREA_IDS), named: true, selected: "P26", query: "", hoverArea: null };
+
+  // ------------------------------------------------------------------ facts line
+  const locNow = D.loc[N - 1].reduce((a, b) => a + b, 0);
+  const nCited = D.works.filter(w => w.kind !== "named").length;
+  const nNamed = D.works.length - nCited;
+  const nAccepted = D.events.filter(e => e[1] === "accept").length;
+  const facts = document.getElementById("facts");
+  [[nCited, "cited works"], [nNamed, "named classic methods"], [fmt(locNow), "lines of Rust"], [fmt(D.nCommits), "commits on main"], [nAccepted, "accepted milestones"]]
+    .forEach(([v, l]) => { const s = document.createElement("span"); const b = document.createElement("b"); b.textContent = v; s.append(b, " " + l); facts.append(s); });
+  const snap = document.createElement("span");
+  snap.className = "mono";
+  snap.textContent = "main @ " + D.snapshot.slice(0, 7) + " · " + fmtDate(Date.parse(D.snapshotTime));
+  facts.append(snap);
+
+  // ------------------------------------------------------------------ geometry helpers
+  const RU = 330, CODE_R = 0.15 * RU;
+  const px = w => w.r * Math.cos(w.a) * RU, py = w => -w.r * Math.sin(w.a) * RU;
+  function diam(S, kind) {
+    if (kind === "named") return 6.5 + 10 * Math.sqrt(Math.min(S, 400) / 400);
+    return 6.5 + 17 * Math.sqrt(Math.max(S, 1) / smax);
+  }
+  const nodeR = (S, kind) => 1.155 * diam(S, kind); // marker diameter in px
+  const norm = S => Math.log1p(Math.max(S, 0)) / Math.log1p(smax);
+
+  // ------------------------------------------------------------------ graph
+  const svg = d3.select("#graph").attr("viewBox", [-458, -438, 916, 884].join(" "));
+  const gW = svg.append("g"), gE = svg.append("g"), gN = svg.append("g"), gL = svg.append("g"), gC = svg.append("g");
+  const arc = d3.arc();
+  D.areas.filter(a => a.id !== "primary").forEach(a => {
+    gW.append("path").attr("d", arc({ innerRadius: 0.235 * RU, outerRadius: 1.075 * RU, startAngle: Math.PI / 2 - a.a0 + 0.01, endAngle: Math.PI / 2 - a.a1 - 0.01 }))
+      .attr("fill", col(a.id)).attr("fill-opacity", 0.07).attr("class", "wedge").attr("data-area", a.id);
+  });
+  const nodesData = D.works.filter(w => w.id !== "P26");
+  const edgeSel = gE.selectAll("line").data(nodesData, d => d.id).join("line")
+    .attr("x1", d => CODE_R * Math.cos(d.a)).attr("y1", d => -CODE_R * Math.sin(d.a))
+    .attr("x2", px).attr("y2", py).attr("stroke", d => col(d.area)).attr("stroke-linecap", "round");
+  const nodeSel = gN.selectAll("g.node").data(nodesData, d => d.id).join("g")
+    .attr("class", "node").attr("tabindex", 0).attr("role", "button")
+    .attr("aria-label", d => d.label + ", " + AREA[d.area].name)
+    .attr("transform", d => `translate(${px(d)},${py(d)})`);
+  nodeSel.append("circle").attr("class", "ring-rust").attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", 1.4)
+    .attr("display", d => (d.kind !== "named" && (d.bt.rust || 0) > 0) ? null : "none");
+  nodeSel.append("circle").attr("class", "dot")
+    .attr("fill", d => d.kind === "named" ? "var(--surface)" : col(d.area))
+    .attr("stroke", d => d.kind === "named" ? col(d.area) : "var(--surface)")
+    .attr("stroke-width", d => d.kind === "named" ? 2.2 : 2);
+  nodeSel.append("circle").attr("class", "ring-focus").attr("fill", "none").attr("stroke", "none");
+  nodeSel.append("circle").attr("class", "hit").attr("r", 13).attr("fill", "transparent");
+  const labelSel = gL.selectAll("text").data(nodesData, d => d.id).join("text")
+    .attr("class", d => "halo" + (d.kind === "named" ? " t2" : ""))
+    .attr("font-size", d => d.kind === "named" ? 11.5 : 12.5).attr("font-style", d => d.kind === "named" ? "italic" : null)
+    .attr("dominant-baseline", "central").attr("pointer-events", "none")
+    .text(d => d.label);
+
+  // primary method and the code node
+  const P = W.P26;
+  const gP = gC.append("g").attr("class", "node").attr("tabindex", 0).attr("role", "button").attr("aria-label", P.label + ", the method being implemented")
+    .attr("transform", `translate(0,${-P.r * RU})`).datum(P);
+  gC.insert("line", ":first-child").attr("x1", 0).attr("y1", -CODE_R).attr("x2", 0).attr("y2", -P.r * RU + 12).attr("stroke", "var(--ink)").attr("stroke-width", 4.5).attr("stroke-linecap", "round");
+  gP.append("circle").attr("r", 12).attr("fill", "var(--surface)").attr("stroke", "var(--ink)").attr("stroke-width", 2.6);
+  gP.append("circle").attr("r", 6).attr("fill", "var(--ink)");
+  gP.append("circle").attr("class", "ring-focus").attr("r", 17).attr("fill", "none").attr("stroke", "none");
+  gP.append("text").attr("y", -42).attr("text-anchor", "middle").attr("font-size", 15).attr("font-weight", 600).attr("class", "halo").text(P.label);
+  gP.append("text").attr("y", -24).attr("text-anchor", "middle").attr("font-size", 12).attr("class", "halo t2").text("the method being implemented");
+  gC.append("circle").attr("r", CODE_R).attr("fill", "var(--ink)").attr("stroke", "var(--surface)").attr("stroke-width", 2.5);
+  gC.append("text").attr("y", -4).attr("text-anchor", "middle").attr("font-size", 13.5).attr("font-weight", 600).style("fill", "var(--surface)").text("OpenMHD-RS");
+  const codeLoc = gC.append("text").attr("y", 14).attr("text-anchor", "middle").attr("font-size", 11).style("fill", "var(--surface)");
+
+  // labels: radial, outward
+  labelSel.each(function (d) {
+    const deg = -d.a * 180 / Math.PI;
+    const right = Math.cos(d.a) >= -1e-9;
+    d3.select(this).attr("text-anchor", right ? "start" : "end")
+      .attr("transform", `translate(${px(d)},${py(d)}) rotate(${right ? deg : deg + 180})`);
+  });
+
+  // ------------------------------------------------------------------ tooltip + details
+  const wrap = document.getElementById("graph-wrap");
+  const tip = document.getElementById("tip");
+  function tipLines(lines) {
+    tip.replaceChildren();
+    lines.forEach(([cls, text, color]) => {
+      const div = document.createElement("div");
+      div.className = cls;
+      if (color) { const k = document.createElement("span"); k.className = "key"; k.style.background = color; div.append(k); }
+      div.append(document.createTextNode(text));
+      tip.append(div);
+    });
+  }
+  function placeTip(container, x, y) {
+    tip.hidden = false;
+    const cw = container.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
+    let left = x + 14, top = y + 14;
+    if (left + tw > cw) left = Math.max(0, x - tw - 14);
+    if (top + th > container.clientHeight + 40) top = Math.max(0, y - th - 14);
+    tip.style.left = left + "px";
+    tip.style.top = top + "px";
+  }
+  function workTip(d) {
+    const s = d.str[state.step] || 0;
+    const lines = [["v", d.label], ["s", d.title]];
+    lines.push(["s", d.kind === "named" ? "Named in code, not cited" : `${d.n} files cite it · strength ${d.S}`]);
+    if (state.step < N - 1) lines.push(["s", `By ${fmtDate(stepTime(state.step))}: strength ${s}`]);
+    return lines;
+  }
+  function showWorkTip(d, ev) {
+    if (tip.parentElement !== wrap) wrap.append(tip);
+    tipLines(workTip(d));
+    let x, y;
+    if (ev && ev.clientX !== undefined && ev.type !== "focus") { [x, y] = d3.pointer(ev, wrap); }
+    else {
+      const r = wrap.getBoundingClientRect(), bb = ev.target.getBoundingClientRect();
+      x = bb.left - r.left + bb.width; y = bb.top - r.top;
+    }
+    placeTip(wrap, x, y);
+  }
+  const hideTip = () => { tip.hidden = true; };
+
+  const details = document.getElementById("details");
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function renderDetails() {
+    const d = W[state.selected];
+    details.replaceChildren();
+    if (!d) return;
+    const pill = el("span", "pill");
+    const dot = el("span", "dot");
+    dot.style.background = d.id === "P26" ? "var(--ink)" : col(d.area);
+    if (d.kind === "named") { dot.style.background = "transparent"; dot.style.border = "2px solid " + col(d.area); }
+    pill.append(dot, document.createTextNode((d.id === "P26" ? "Primary method" : AREA[d.area].name) + " · " + KIND_TEXT[d.kind]));
+    details.append(pill, el("h3", null, d.label));
+    const cite = el("p", "cite");
+    cite.append(document.createTextNode(d.authors + (d.year ? ` (${d.year}). ` : ". ")));
+    cite.append(el("i", null, d.title));
+    cite.append(document.createTextNode(d.venue ? ". " + d.venue + "." : "."));
+    details.append(cite, el("p", null, d.role));
+    if (d.url) {
+      const a = el("a", null, "Open the source");
+      a.href = d.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      const p = el("p"); p.append(a, document.createTextNode(" ↗")); details.append(p);
+    }
+    const dl = el("dl", "counts");
+    [["Files citing", d.n], ["Strength", d.S], ["Rust source", d.bt.rust || 0], ["Source records", d.bt.source || 0], ["Docs", d.bt.doc || 0], ["Scripts", d.bt.python || 0]]
+      .forEach(([k, v]) => { const box = el("div"); box.append(el("dt", null, k), el("dd", null, String(v))); dl.append(box); });
+    details.append(dl);
+    if (d.first) details.append(el("p", "cite", "First appears in the repository: " + fmtDate(Date.parse(d.first))));
+    const areas = Object.entries(d.ba).sort((a, b) => b[1] - a[1]);
+    if (areas.length) {
+      details.append(el("h4", null, "Cited in"));
+      details.append(el("p", "cite", areas.map(([k, v]) => `${k} (${v})`).join(" · ")));
+    }
+    if (d.files.length) {
+      details.append(el("h4", null, d.files.length < d.n ? `Top ${d.files.length} of ${d.n} files` : "Files"));
+      const ol = el("ol", "files");
+      d.files.forEach(([path, n]) => {
+        const li = el("li"); const a = el("a", null, path);
+        a.href = REPO + path; a.target = "_blank"; a.rel = "noopener noreferrer";
+        li.append(a, document.createTextNode(" "), el("span", null, `×${n}`)); ol.append(li);
+      });
+      details.append(ol);
+    }
+  }
+
+  // ------------------------------------------------------------------ update graph for state
+  const matches = d => (!state.hoverArea || d.area === state.hoverArea || d.id === "P26") && (!state.query || (d.label + " " + d.title + " " + d.authors).toLowerCase().includes(state.query));
+  function visible(d) {
+    if (d.id === "P26") return true;
+    if (!state.areas.has(d.area)) return false;
+    if (d.kind === "named" && !state.named) return false;
+    return state.step === N - 1 || firstT[d.id] <= stepTime(state.step);
+  }
+  function updateGraph(animate) {
+    const i = state.step;
+    const tr = (sel) => (animate && !reduce) ? sel.transition().duration(220) : sel;
+    tr(edgeSel).attr("stroke-width", d => visible(d) ? (d.kind === "named" ? 0.9 : (0.6 + 3.3 * norm(d.str[i]))) : 0)
+      .attr("stroke-opacity", d => !visible(d) ? 0 : (matches(d) ? (d.kind === "named" ? 0.28 : 0.32 + 0.4 * norm(d.str[i])) : 0.06));
+    nodeSel.attr("display", d => visible(d) ? null : "none").classed("dimmed", d => !matches(d));
+    gW.selectAll("path.wedge").attr("fill-opacity", function () { const ar = this.getAttribute("data-area"); return !state.areas.has(ar) ? 0.02 : (state.hoverArea === ar ? 0.16 : 0.07); });
+    tr(nodeSel.select("circle.dot")).attr("r", d => nodeR(d.str[i], d.kind) / 2);
+    tr(nodeSel.select("circle.ring-rust")).attr("r", d => nodeR(d.str[i], d.kind) / 2 + 4.2);
+    nodeSel.select("circle.ring-focus").attr("r", d => nodeR(d.str[i], d.kind) / 2 + 7)
+      .attr("stroke", d => d.id === state.selected ? "var(--ink)" : "none").attr("stroke-width", 1.6);
+    gP.select("circle.ring-focus").attr("stroke", state.selected === "P26" ? "var(--ink)" : "none").attr("stroke-width", 1.6);
+    labelSel.attr("display", d => visible(d) ? null : "none").classed("dimmed", d => !matches(d))
+      .attr("dx", d => { const off = nodeR(d.str[i], d.kind) / 2 + ((d.kind !== "named" && (d.bt.rust || 0) > 0) ? 8 : 5); return Math.cos(d.a) >= -1e-9 ? off : -off; })
+      .attr("font-weight", d => d.id === state.selected ? 600 : null);
+    const loc = D.loc[i].reduce((a, b) => a + b, 0);
+    codeLoc.text(fmt(loc) + " lines");
+    const t = stepTime(i);
+    const nC = d3.bisectRight(D.commits, (t - T0) / 60000);
+    const nW = D.works.filter(w => firstT[w.id] <= t || i === N - 1).length;
+    document.getElementById("time-out").textContent = `${fmtDate(t)} · ${fmt(loc)} lines · ${fmt(nC)} commits · ${nW} works`;
+    nowLines();
+  }
+
+  // ------------------------------------------------------------------ controls
+  const timeIn = document.getElementById("time");
+  timeIn.max = N - 1; timeIn.value = N - 1;
+  timeIn.addEventListener("input", () => { stop(); setStep(+timeIn.value, false); });
+  function setStep(i, animate) { state.step = Math.max(0, Math.min(N - 1, i)); timeIn.value = state.step; updateGraph(animate); }
+  let timer = null;
+  const playBtn = document.getElementById("play");
+  function stop() { if (timer) { clearInterval(timer); timer = null; } playBtn.textContent = "Play"; playBtn.setAttribute("aria-pressed", "false"); }
+  playBtn.addEventListener("click", () => {
+    if (timer) { stop(); return; }
+    if (state.step >= N - 1) setStep(0, false);
+    playBtn.textContent = "Pause"; playBtn.setAttribute("aria-pressed", "true");
+    timer = setInterval(() => { if (state.step >= N - 1) { stop(); return; } setStep(state.step + 1, true); }, reduce ? 400 : 140);
+  });
+  const chips = document.getElementById("chips");
+  AREA_IDS.forEach(a => {
+    const b = el("button", "chip");
+    b.type = "button"; b.setAttribute("aria-pressed", "true");
+    const dot = el("span", "dot"); dot.style.background = col(a);
+    b.append(dot, document.createTextNode(`${AREA[a].name} (${AREA[a].n})`));
+    b.addEventListener("mouseenter", () => { state.hoverArea = a; updateGraph(false); });
+    b.addEventListener("mouseleave", () => { state.hoverArea = null; updateGraph(false); });
+    b.addEventListener("focus", () => { state.hoverArea = a; updateGraph(false); });
+    b.addEventListener("blur", () => { state.hoverArea = null; updateGraph(false); });
+    b.addEventListener("click", () => {
+      if (state.areas.has(a)) state.areas.delete(a); else state.areas.add(a);
+      b.setAttribute("aria-pressed", state.areas.has(a) ? "true" : "false");
+      updateGraph(false);
+    });
+    chips.append(b);
+  });
+  document.getElementById("named").addEventListener("change", e => { state.named = e.target.checked; updateGraph(false); });
+  const find = document.getElementById("find");
+  find.addEventListener("input", () => { state.query = find.value.trim().toLowerCase(); updateGraph(false); });
+  find.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      const hit = D.works.find(w => state.query && matches(w) && visible(w));
+      if (hit) select(hit.id);
+    }
+  });
+  function select(id) { state.selected = id; renderDetails(); updateGraph(false); }
+  function bindNode(sel) {
+    sel.on("mouseenter mousemove", (ev, d) => showWorkTip(d, ev)).on("mouseleave", hideTip)
+      .on("focus", (ev, d) => showWorkTip(d, ev)).on("blur", hideTip)
+      .on("click", (ev, d) => select(d.id))
+      .on("keydown", (ev, d) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); select(d.id); } });
+  }
+  bindNode(nodeSel); bindNode(gP);
+
+  // legend for node encodings
+  const legend = document.getElementById("legend");
+  function legendItem(svgMarkup, text) {
+    const s = el("span");
+    const ns = "http://www.w3.org/2000/svg";
+    const g = document.createElementNS(ns, "svg"); g.setAttribute("width", "22"); g.setAttribute("height", "18"); g.setAttribute("viewBox", "-11 -9 22 18");
+    svgMarkup.forEach(([tag, attrs]) => { const c = document.createElementNS(ns, tag); Object.entries(attrs).forEach(([k, v]) => c.setAttribute(k, v)); g.append(c); });
+    s.append(g, document.createTextNode(" " + text)); legend.append(s);
+  }
+  legendItem([["circle", { r: 5, fill: "var(--ink-3)", stroke: "var(--surface)", "stroke-width": 1.5 }]], "Cited work, coloured by research area");
+  legendItem([["circle", { r: 8, fill: "none", stroke: "var(--ink)", "stroke-width": 1.3 }], ["circle", { r: 5, fill: "var(--ink-3)" }]], "Also cited inside Rust source");
+  legendItem([["circle", { r: 5, fill: "var(--surface)", stroke: "var(--ink-3)", "stroke-width": 2 }]], "Named in code, not cited (origin shown for context)");
+
+  // ------------------------------------------------------------------ code-growth chart
+  const X0 = Date.parse(D.x0), X1 = Date.parse(D.x1);
+  const LW = 1160, LH = 360, lm = { l: 58, r: 200, t: 52, b: 30 };
+  const lsvg = d3.select("#loc").attr("viewBox", `0 0 ${LW} ${LH}`);
+  const lx = d3.scaleTime().domain([X0, X1]).range([lm.l, LW - lm.r]);
+  const ly = d3.scaleLinear().domain([0, 62000]).range([LH - lm.b, lm.t]);
+  const stepDates = D.steps.map(s => Date.parse(s));
+  const rowsLoc = D.loc.map((r, i) => Object.assign({ t: stepDates[i] }, Object.fromEntries(D.codeOrder.map((k, j) => [k, r[j]]))));
+  const stacked = d3.stack().keys(D.codeOrder)(rowsLoc);
+  [0, 20000, 40000, 60000].forEach(v => {
+    lsvg.append("line").attr("class", "gridline").attr("x1", lm.l).attr("x2", LW - lm.r).attr("y1", ly(v)).attr("y2", ly(v));
+    lsvg.append("text").attr("class", "t2").attr("x", lm.l - 8).attr("y", ly(v)).attr("dy", "0.32em").attr("text-anchor", "end").attr("font-size", 12).text(v ? (v / 1000) + "k" : "0");
+  });
+  const dayTicks = d3.range(X0, X1, 2 * 86400000);
+  function xAxis(g, x, y) {
+    g.append("line").attr("class", "axisline").attr("x1", x.range()[0]).attr("x2", x.range()[1]).attr("y1", y).attr("y2", y);
+    dayTicks.forEach(t => g.append("text").attr("class", "t2").attr("x", x(t)).attr("y", y + 18).attr("text-anchor", "middle").attr("font-size", 12).text(dayFmt.format(new Date(t))));
+  }
+  const evG = lsvg.append("g");
+  D.events.forEach(([iso, kind]) => {
+    const t = Date.parse(iso);
+    evG.append("line").attr("x1", lx(t)).attr("x2", lx(t)).attr("y1", lm.t - 8).attr("y2", LH - lm.b).attr("stroke", kind === "accept" ? "var(--axis)" : "var(--grid)");
+  });
+  const areaGen = d3.area().x(d => lx(d.data.t)).y0(d => ly(d[0])).y1(d => ly(d[1])).curve(d3.curveStepAfter);
+  const lineGen = d3.line().x(d => lx(d.data.t)).y(d => ly(d[1])).curve(d3.curveStepAfter);
+  stacked.forEach(layer => {
+    const c = col(CODE_AREA[layer.key]);
+    lsvg.append("path").attr("d", areaGen(layer)).attr("fill", c).attr("fill-opacity", 0.26);
+    lsvg.append("path").attr("d", lineGen(layer)).attr("fill", "none").attr("stroke", c).attr("stroke-width", 2).attr("stroke-linejoin", "round");
+  });
+  xAxis(lsvg.append("g"), lx, LH - lm.b);
+  // direct end labels (nudged apart)
+  const lastRow = rowsLoc[N - 1];
+  let prevY = Infinity;
+  const ends = stacked.map(layer => { const v = layer[N - 1]; return { key: layer.key, y: ly((v[0] + v[1]) / 2), val: lastRow[layer.key] }; });
+  ends.forEach(e => { e.ly = Math.min(e.y, prevY - 17); prevY = e.ly; });
+  ends.forEach(e => {
+    lsvg.append("circle").attr("cx", LW - lm.r + 12).attr("cy", e.ly).attr("r", 4.5).attr("fill", col(CODE_AREA[e.key]));
+    lsvg.append("text").attr("x", LW - lm.r + 22).attr("y", e.ly).attr("dy", "0.32em").attr("font-size", 12.5).text(`${e.key}  ${(e.val / 1000).toFixed(1)}k`);
+  });
+  // milestone badges
+  const badgeG = lsvg.append("g");
+  D.events.forEach(([iso, kind, label], k) => {
+    const t = Date.parse(iso), x = lx(t);
+    const g = badgeG.append("g").attr("transform", `translate(${x},${lm.t - 16})`).attr("tabindex", 0).attr("role", "img").attr("aria-label", `${dayFmt.format(new Date(t))}: ${label}`);
+    g.append("circle").attr("r", 9.5).attr("fill", kind === "accept" ? "var(--ink)" : (kind === "goal" ? "var(--surface)" : "var(--event)"))
+      .attr("stroke", kind === "event" ? "var(--axis)" : "var(--ink)").attr("stroke-width", 1.3);
+    g.append("text").attr("text-anchor", "middle").attr("dy", "0.34em").attr("font-size", 10).attr("font-weight", 600)
+      .style("fill", kind === "accept" ? "var(--surface)" : "var(--ink)").text(k + 1);
+    g.on("mouseenter focus", ev => {
+      const box = document.querySelector("#loc").parentElement.parentElement;
+      box.style.position = "relative";
+      if (tip.parentElement !== box) box.append(tip);
+      tipLines([["v", label], ["s", fmtDate(t)]]);
+      const r = box.getBoundingClientRect(), b = g.node().getBoundingClientRect();
+      placeTip(box, b.left - r.left + b.width, b.top - r.top + 20);
+    }).on("mouseleave blur", hideTip);
+  });
+  // spread overlapping badges vertically
+  (function spread() {
+    const placed = [];
+    badgeG.selectAll("g").each(function (_, k) {
+      const t = Date.parse(D.events[k][0]), x = lx(t);
+      let lvl = 0;
+      while (placed.some(p => p.lvl === lvl && Math.abs(p.x - x) < 21)) lvl++;
+      placed.push({ x, lvl });
+      d3.select(this).attr("transform", `translate(${x},${lm.t - 16 - lvl * 22})`);
+    });
+    const maxL = d3.max(placed, p => p.lvl);
+    if (maxL > 1) lsvg.attr("viewBox", `0 ${-22 * (maxL - 1)} ${LW} ${LH + 22 * (maxL - 1)}`);
+  })();
+  const lNow = lsvg.append("line").attr("class", "now").attr("y1", lm.t - 6).attr("y2", LH - lm.b);
+  const lCross = lsvg.append("line").attr("stroke", "var(--ink-3)").attr("stroke-width", 1).attr("y1", lm.t).attr("y2", LH - lm.b).attr("display", "none");
+  const lBox = document.querySelector("#loc").parentElement.parentElement;
+  lBox.style.position = "relative";
+  lsvg.append("rect").attr("x", lm.l).attr("y", lm.t).attr("width", LW - lm.l - lm.r).attr("height", LH - lm.t - lm.b)
+    .attr("fill", "transparent").style("cursor", "crosshair")
+    .on("pointermove", ev => {
+      const [mx] = d3.pointer(ev);
+      const t = lx.invert(mx).getTime();
+      const i = Math.max(0, d3.bisectRight(stepDates, t) - 1);
+      lCross.attr("x1", lx(stepDates[i])).attr("x2", lx(stepDates[i])).attr("display", null);
+      if (tip.parentElement !== lBox) lBox.append(tip);
+      const row = D.loc[i];
+      const lines = [["v", `${fmt(row.reduce((a, b) => a + b, 0))} lines of Rust`], ["s", fmtDate(stepDates[i])]];
+      D.codeOrder.slice().reverse().forEach(k => lines.push(["row", `${(row[D.codeOrder.indexOf(k)] / 1000).toFixed(1)}k  ${k}`, col(CODE_AREA[k])]));
+      lines.push(["s", `${fmt(d3.bisectRight(D.commits, (stepDates[i] - T0) / 60000))} commits so far · click to show this date in the graph`]);
+      tipLines(lines);
+      const [bx, by] = d3.pointer(ev, lBox);
+      placeTip(lBox, bx, by);
+    })
+    .on("pointerleave", () => { lCross.attr("display", "none"); hideTip(); })
+    .on("click", ev => {
+      const [mx] = d3.pointer(ev);
+      const i = Math.max(0, d3.bisectRight(stepDates, lx.invert(mx).getTime()) - 1);
+      stop(); setStep(i, false);
+      document.getElementById("explorer").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    });
+  const locLegend = document.getElementById("loc-legend");
+  D.codeOrder.forEach(k => { const s = el("span"); const d = el("span", "dot"); d.style.cssText = `display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${col(CODE_AREA[k])}`; s.append(d, document.createTextNode(k)); locLegend.append(s); });
+  const acc = D.events.map((e, k) => [k + 1, e]).filter(([, e]) => e[1] === "accept").map(([k, e]) => `${k} ${e[2].split(":")[0]}`);
+  locLegend.append(el("span", null, "Accepted milestones: " + acc.join(" · ")));
+
+  // ------------------------------------------------------------------ implementation map
+  const GROUP_TITLE = { M0: "M0 · specification", M1: "M1 · 2.5D reference", Infra: "Reproducibility", M2: "M2 · 3D moving mesh", M3: "M3 · parallel", G: "G · gravity & galaxies", C: "C · cosmology" };
+  const GROUP_COL = { M0: "var(--ink)", M1: "var(--a-fv)", Infra: "var(--a-std)", M2: "var(--a-geom)", M3: "var(--a-std)", G: "var(--a-grav)", C: "var(--ink-3)" };
+  const GW = 1160, gm = { l: 300, r: 130, t: 30, b: 34 }, ROW = 23, GAP = 30;
+  let yy = gm.t;
+  const rows = [];
+  let lastG = null;
+  D.components.forEach(c => {
+    if (c.g !== lastG) { yy += lastG ? 12 : 0; rows.push({ header: GROUP_TITLE[c.g], y: yy + 10 }); yy += GAP; lastG = c.g; }
+    rows.push({ c, y: yy + ROW / 2 }); yy += ROW;
+  });
+  const GH = yy + gm.b;
+  const gsvg = d3.select("#gantt").attr("viewBox", `0 0 ${GW} ${GH}`);
+  const gx = d3.scaleTime().domain([X0, X1]).range([gm.l, GW - gm.r]);
+  D.events.forEach(([iso, kind]) => { const t = Date.parse(iso); gsvg.append("line").attr("x1", gx(t)).attr("x2", gx(t)).attr("y1", gm.t - 6).attr("y2", GH - gm.b).attr("stroke", kind === "accept" ? "var(--axis)" : "var(--grid)"); });
+  gsvg.append("text").attr("class", "t2").attr("x", GW - gm.r + 12).attr("y", gm.t - 12).attr("font-size", 11.5).attr("font-weight", 600).text("status");
+  const star = d3.symbol().type(d3.symbolStar).size(150);
+  rows.forEach(r => {
+    if (r.header) {
+      gsvg.append("text").attr("x", 14).attr("y", r.y).attr("font-size", 13).attr("font-weight", 600).text(r.header);
+      gsvg.append("line").attr("class", "gridline").attr("x1", 14).attr("x2", GW - 10).attr("y1", r.y - 16).attr("y2", r.y - 16);
+      return;
+    }
+    const c = r.c, y = r.y, color = GROUP_COL[c.g];
+    const hollow = c.status === "specification" || c.status === "planned";
+    const g = gsvg.append("g").attr("tabindex", 0).attr("role", "img").attr("aria-label", `${c.name}: ${c.status}, ${c.times.length} commits`);
+    g.append("rect").attr("x", 0).attr("y", y - ROW / 2).attr("width", GW).attr("height", ROW).attr("fill", "transparent");
+    g.append("text").attr("x", gm.l - 12).attr("y", y).attr("dy", "0.32em").attr("text-anchor", "end").attr("font-size", 12.5).text(c.name);
+    if (c.times.length) {
+      const t0 = minsToDate(c.times[0]).getTime(), t1 = minsToDate(c.times[c.times.length - 1]).getTime();
+      const x0 = gx(t0), w = Math.max(gx(t1) - x0, 3);
+      g.append("rect").attr("x", x0).attr("y", y - 6).attr("width", w).attr("height", 12).attr("rx", 3)
+        .attr("fill", hollow ? "none" : color).attr("fill-opacity", hollow ? null : 0.16).attr("stroke", hollow ? color : "none").attr("stroke-width", 1.3);
+      const h = hollow ? 4 : 8;
+      g.append("path").attr("d", c.times.map(m => { const x = gx(minsToDate(m).getTime()).toFixed(1); return `M${x},${y - h}V${y + h}`; }).join(""))
+        .attr("stroke", color).attr("stroke-width", 1.1);
+    }
+    const ev = D.events.find(e => e[3] && e[3] === c.milestone);
+    if (c.status === "accepted" && ev) {
+      const t = Date.parse(ev[0]);
+      g.append("path").attr("d", star).attr("transform", `translate(${gx(t)},${y})`).attr("fill", "var(--ink)").attr("stroke", "var(--surface)").attr("stroke-width", 1);
+    }
+    g.append("text").attr("class", "t2").attr("x", GW - gm.r + 12).attr("y", y).attr("dy", "0.32em").attr("font-size", 12).attr("font-style", "italic").text(c.status);
+    const show = ev => {
+      const box = document.querySelector("#gantt").parentElement.parentElement;
+      box.style.position = "relative";
+      if (tip.parentElement !== box) box.append(tip);
+      const lines = [["v", c.name], ["s", `${c.status} · ${c.times.length} commits`]];
+      if (c.times.length) lines.push(["s", `${fmtDate(minsToDate(c.times[0]))} to ${fmtDate(minsToDate(c.times[c.times.length - 1]))}`]);
+      const lit = c.cited.filter(([w]) => W[w].kind !== "named").slice(0, 3).map(([w, n]) => `${W[w].label} (${n} files)`);
+      const nm = c.cited.filter(([w]) => W[w].kind === "named").slice(0, 2).map(([w]) => W[w].label);
+      if (lit.length) lines.push(["s", "Cites: " + lit.join(", ")]);
+      if (nm.length) lines.push(["s", "Names: " + nm.join(", ")]);
+      tipLines(lines);
+      let bx, by;
+      if (ev.type === "focus") { const rr = box.getBoundingClientRect(), b = g.node().getBoundingClientRect(); bx = gm.l * b.width / GW + b.left - rr.left; by = b.top - rr.top + 10; }
+      else { [bx, by] = d3.pointer(ev, box); }
+      placeTip(box, bx, by);
+    };
+    g.on("mouseenter mousemove focus", show).on("mouseleave blur", hideTip);
+  });
+  xAxis(gsvg.append("g"), gx, GH - gm.b + 6);
+  const gNow = gsvg.append("line").attr("class", "now").attr("y1", gm.t - 6).attr("y2", GH - gm.b);
+  function nowLines() {
+    const t = stepTime(state.step);
+    lNow.attr("x1", lx(t)).attr("x2", lx(t)).attr("display", state.step === N - 1 ? "none" : null);
+    gNow.attr("x1", gx(t)).attr("x2", gx(t)).attr("display", state.step === N - 1 ? "none" : null);
+  }
+
+  // ------------------------------------------------------------------ table
+  const cols = [
+    { k: "label", t: "Work" }, { k: "area", t: "Area" }, { k: "year", t: "Year", num: true }, { k: "first", t: "First cited" },
+    { k: "n", t: "Files", num: true }, { k: "rust", t: "Rust", num: true }, { k: "source", t: "Source records", num: true },
+    { k: "doc", t: "Docs", num: true }, { k: "python", t: "Scripts", num: true }, { k: "S", t: "Strength", num: true },
+  ];
+  const val = (w, k) => k === "rust" || k === "source" || k === "doc" || k === "python" ? (w.bt[k] || 0)
+    : k === "area" ? (w.id === "P26" ? "" : AREA[w.area].name) : k === "first" ? (w.first ? Date.parse(w.first) : Infinity) : w[k];
+  let sortK = "S", sortDir = -1;
+  const thead = document.querySelector("#tbl thead"), tbody = document.querySelector("#tbl tbody");
+  const htr = el("tr");
+  cols.forEach(c => {
+    const th = el("th", c.num ? "num" : null); const b = el("button", null, c.t); b.type = "button";
+    b.addEventListener("click", () => { if (sortK === c.k) sortDir = -sortDir; else { sortK = c.k; sortDir = c.num || c.k === "S" ? -1 : 1; } renderTable(); });
+    th.append(b); th.setAttribute("aria-sort", "none"); htr.append(th);
+  });
+  thead.append(htr);
+  function renderTable() {
+    [...htr.children].forEach((th, i) => th.setAttribute("aria-sort", cols[i].k === sortK ? (sortDir > 0 ? "ascending" : "descending") : "none"));
+    const ws = D.works.slice().sort((a, b) => { const x = val(a, sortK), y = val(b, sortK); return (x > y ? 1 : x < y ? -1 : 0) * sortDir || (b.S - a.S); });
+    tbody.replaceChildren();
+    ws.forEach(w => {
+      const tr = el("tr");
+      const td0 = el("td");
+      const btn = el("button", "wl", w.label); btn.type = "button";
+      btn.addEventListener("click", () => { select(w.id); document.getElementById("explorer").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); });
+      td0.append(btn, el("div", "wt", w.title + (w.kind === "named" ? " · named, not cited" : "")));
+      tr.append(td0);
+      const td1 = el("td");
+      const dot = el("span", "dot"); dot.style.background = w.id === "P26" ? "var(--ink)" : col(w.area);
+      if (w.kind === "named") { dot.style.background = "transparent"; dot.style.boxShadow = "inset 0 0 0 2px " + col(w.area); }
+      td1.append(dot, document.createTextNode(w.id === "P26" ? "Primary method" : AREA[w.area].name));
+      tr.append(td1);
+      tr.append(el("td", "num", w.year ? String(w.year) : "–"));
+      tr.append(el("td", null, w.first ? dayFmt.format(new Date(Date.parse(w.first))) : "–"));
+      ["n", "rust", "source", "doc", "python", "S"].forEach(k => tr.append(el("td", "num", String(val(w, k)))));
+      tbody.append(tr);
+    });
+  }
+  renderTable();
+
+  // ------------------------------------------------------------------ method notes
+  const method = document.getElementById("method");
+  [
+    ["Snapshot. ", `All counts come from main at ${D.snapshot.slice(0, 7)} (${fmtDate(Date.parse(D.snapshotTime))}), ${D.nCommits} commits since 3 November 2026. Frozen evidence copies of source files, third-party licence texts and the prompt log are left out, so each file is counted once.`],
+    ["Which works. ", "A work is included when the repository cites it: by arXiv identifier, DOI, ADS bibcode, a link to its text, an author–year citation, or a short source ID the specifications define (P26, TY13, SH03 and so on). Mentions that only say a method is not used (for example Dedner cleaning, Powell source terms) are not counted. Metadata for the arXiv papers was checked against the arXiv API."],
+    ["Named methods. ", "Ten classic methods and benchmarks are named in the code and documents without a citation: Voronoi, Heun, HLL, Rusanov, Brio–Wu, Orszag–Tang, Lloyd, Plummer, Morton order and Neumaier summation. Their original papers are added for context and drawn hollow."],
+    ["Strength. ", `The number of files that reference a work, weighted Rust source ×${D.weights.rust}, primary-source records ×${D.weights.source} (inventories of PDFs that were downloaded, hashed and read page by page) and docs, scripts and configs ×1. A method name that exists only because of one paper counts toward it (HLLD for Miyoshi & Kusano, Athena++ for Stone et al., GalIC for Yurin & Springel). The paper-* profile names count toward Springel, Mayer & Pakmor.`],
+    ["History. ", "Development ran on parallel branches merged later, so main's first-parent chain skips most of November. The history is rebuilt by replaying every commit merged into main, with merges as first-parent diffs, in topological order and cut at six-hour steps of author time. The rebuilt final state matches the snapshot in 1,489 of 1,497 text files; the last point is the snapshot itself."],
+    ["Implementation map. ", "Each component is a set of path patterns over the repository. A tick is a commit touching one of its files; status and acceptance dates come from the roadmap and the acceptance records. Cited works per row are those cited in the component's files at the snapshot."],
+  ].forEach(([b, t]) => { const p = el("p"); p.append(el("b", null, b), document.createTextNode(t)); method.append(p); });
+
+  renderDetails();
+  updateGraph(false);
+})();
+</script>
+
+</body>
+</html>

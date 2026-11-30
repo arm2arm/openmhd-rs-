@@ -1,0 +1,309 @@
+"""Curated catalogue of works used by OpenMHD-RS.
+
+Every entry with kind != "named" is cited somewhere in the repository
+(identifier, author-year citation or link).  "named" entries are eponymous
+methods/benchmarks that the code and docs name without citing a reference;
+their canonical origin is listed for context and drawn differently.
+
+Patterns are Python regular expressions matched against repository text.
+They use a work's identifiers, author-name citations, short source IDs used in
+the specifications, and a method/code name that exists only because of that
+work (HLLD -> Miyoshi & Kusano, Athena++ -> Stone et al., GalIC -> Yurin &
+Springel).
+"""
+
+AREAS = [
+    ("primary", "Primary method"),
+    ("movmesh", "Moving-mesh methods"),
+    ("fv", "Finite-volume numerics"),
+    ("bench", "Benchmarks & reference codes"),
+    ("geom", "3D geometry, kinetics & boundaries"),
+    ("grav", "Gravity & galaxy models"),
+    ("ism", "ISM cooling & star formation"),
+    ("std", "Units, standards & reproducibility"),
+]
+
+W = []
+
+
+def work(id, kind, area, label, authors, year, title, venue, url, patterns, role):
+    W.append(dict(id=id, kind=kind, area=area, label=label, authors=authors, year=year,
+                  title=title, venue=venue, url=url, patterns=patterns, role=role))
+
+
+A = "https://arxiv.org/abs/"
+
+# --- primary -----------------------------------------------------------------
+work("P26", "paper", "primary", "Springel, Mayer & Pakmor 2026", "V. Springel, A. C. Mayer, R. Pakmor", 2026,
+     "Divergence-free magnetohydrodynamics on a moving mesh", "arXiv:2609.35989", A + "2609.35989",
+     [r"2609\.35989", r"Springel,? (?:A\. ?C\. )?(?:&|and )?Mayer", r"Springel[–\-]Mayer", r"Springel et al\.? \(?2026",
+      r"Springel \(2026\)", r"\bP26\b",
+      r"paper[-_](?:global|state|hessian|shock|source|dissipation|pattern|coupling|audit|geometry|algorithm|formalism|profile|to-code|equivalence|specific|level|based)"],
+     "The method being implemented: cell-centred vector potential, gauge, cleaning, mean field and the two-stage update; every operator is traced to its equations in the M0 specification.")
+
+# --- moving-mesh methods -------------------------------------------------------
+work("S10", "paper", "movmesh", "Springel 2010", "V. Springel", 2010,
+     "E pur si muove: Galilean-invariant cosmological hydrodynamical simulations on a moving mesh",
+     "MNRAS 401, 791 (arXiv:0901.4107)", A + "0901.4107",
+     [r"0901\.4107", r"E pur si muove", r"Springel \(?20(?:09|10)\b", r"\bP09\b", r"\bS09\b", r"2009\.15715"],
+     "Moving Voronoi mesh hydrodynamics: face velocities and volume rates (Sec. 3.3, Eqs. 31–34) for 3D mesh motion, and the hydrodynamic/geometry reference for the galaxy plan.")
+work("PBS11", "paper", "movmesh", "Pakmor, Bauer & Springel 2011", "R. Pakmor, A. Bauer, V. Springel", 2011,
+     "Magnetohydrodynamics on an unstructured moving grid", "MNRAS 418, 1392 (arXiv:1108.1792)", A + "1108.1792",
+     [r"1108\.1792", r"Pakmor,? Bauer"],
+     "Earlier moving-mesh MHD literature listed in docs/REFERENCES.md.")
+work("PS13", "paper", "movmesh", "Pakmor & Springel 2013", "R. Pakmor, V. Springel", 2013,
+     "Simulations of magnetic fields in isolated disk galaxies", "MNRAS 432, 176 (arXiv:1212.1452)", A + "1212.1452",
+     [r"1212\.1452", r"Pakmor (?:&|and) Springel"],
+     "Read in the 9 November 2026 M1 literature review of AREPO's MHD treatment.")
+work("MVH14", "paper", "movmesh", "Mocz, Vogelsberger & Hernquist 2014", "P. Mocz, M. Vogelsberger, L. Hernquist", 2014,
+     "A constrained transport scheme for MHD on unstructured static and moving meshes", "MNRAS 442, 43 (arXiv:1402.5963)",
+     A + "1402.5963",
+     [r"1402\.5963", r"Mocz,? Vogelsberger (?:&|and) Hernquist", r"Mocz et al\.? \(?2014"],
+     "Equations 25–32 underlie the separately named fixed/rigid Voronoi constrained-transport comparator (ct.rs).")
+work("M15", "paper", "movmesh", "Mocz et al. 2015", "P. Mocz, M. Vogelsberger, R. Pakmor, S. Genel, V. Springel, L. Hernquist", 2015,
+     "Reducing noise in moving-grid codes with strongly-centroidal Lloyd mesh regularization", "MNRAS 452, 3853 (arXiv:1503.07868)",
+     A + "1503.07868",
+     [r"1503\.07868", r"Mocz et al\.? \(?2015", r"strongly-centroidal"],
+     "Predictive Lloyd mesh motion with prescribed cell fluid velocities (three_d/lloyd.rs).")
+work("M16", "paper", "movmesh", "Mocz et al. 2016", "P. Mocz, R. Pakmor, V. Springel, M. Vogelsberger, F. Marinacci, L. Hernquist", 2016,
+     "A moving mesh unstaggered constrained transport scheme for magnetohydrodynamics", "MNRAS 463, 477 (arXiv:1606.02310)",
+     A + "1606.02310",
+     [r"1606\.02310", r"Mocz,? P\. et al\.", r"Mocz et al\.? \(?2016", r"unstaggered constrained transport"],
+     "Moving-mesh CT literature; the docs state it is not assumed equivalent to the 2026 gauge.")
+work("VOR08", "named", "movmesh", "Voronoi 1908", "G. Voronoi", 1908,
+     "Nouvelles applications des paramètres continus à la théorie des formes quadratiques (deuxième mémoire)",
+     "J. reine angew. Math. 134, 198", "",
+     [r"(?i)voronoi"],
+     "The mesh itself: periodic 2D and 3D Voronoi tessellations (named, not cited).")
+
+# --- finite-volume numerics -------------------------------------------------
+work("MK05", "paper", "fv", "Miyoshi & Kusano 2005", "T. Miyoshi, K. Kusano", 2005,
+     "A multi-state HLL approximate Riemann solver for ideal magnetohydrodynamics", "J. Comput. Phys. 208, 315",
+     "https://doi.org/10.1016/j.jcp.2005.02.017",
+     [r"Miyoshi (?:&|and) Kusano", r"Miyoshi[–\-]Kusano", r"j\.jcp\.2005\.02\.017", r"(?<![A-Za-z])(?:HLLD|hlld|Hlld)"],
+     "The HLLD Riemann solver with moving faces: four intermediate states and jump-condition fluxes.")
+work("CANS", "notes", "fv", "CANS+ documentation", "T. Miyoshi, T. Minoshima, Y. Matsumoto", None,
+     "CANS+ numerical-method documentation: Riemann solvers", "online documentation",
+     "https://www.astro.phys.s.chiba-u.ac.jp/cans/doc/riemann.html",
+     [r"CANS\+?", r"chiba-u\.ac\.jp/cans"],
+     "Primary equation reference for the HLLD implementation (Eqs. 18 and 45–74).")
+work("MM21", "paper", "fv", "Minoshima & Miyoshi 2021", "T. Minoshima, T. Miyoshi", 2021,
+     "A low-dissipation HLLD approximate Riemann solver for a very wide range of Mach numbers", "J. Comput. Phys. (arXiv:2108.04991)",
+     A + "2108.04991",
+     [r"2108\.04991", r"Minoshima"],
+     "Shock-only HLLD contact-speed correction, Eqs. (9)–(13) (mhd-core shock.rs, shock sensor).")
+work("SM18", "paper", "fv", "Simon & Mandal 2018", "S. Simon, J. C. Mandal", 2018,
+     "A cure for numerical shock instability in HLLC Riemann solver using antidiffusion control", "arXiv:1803.04954",
+     A + "1803.04954",
+     [r"1803\.04954", r"Simon (?:&|and) Mandal", r"Simon[–\-]Mandal"],
+     "Pressure-ratio sensor exponent behind the hlld-pressure flux blend (pressure_blend.rs); used as an MHD extension, not HLLC-ADC.")
+work("SH97", "paper", "fv", "Suresh & Huynh 1997", "A. Suresh, H. T. Huynh", 1997,
+     "Accurate monotonicity-preserving schemes with Runge–Kutta time stepping", "J. Comput. Phys. 136, 83", "",
+     [r"Suresh (?:&|and) Huynh"],
+     "Curvature measure of accuracy-preserving monotonicity constraints behind the smooth-extrema limiter (issue #26).")
+work("CS08", "paper", "fv", "Colella & Sekora 2008", "P. Colella, M. D. Sekora", 2008,
+     "A limiter for PPM that preserves accuracy at smooth extrema", "J. Comput. Phys. 227, 7069", "",
+     [r"Colella (?:&|and) Sekora"],
+     "Compared with the smooth-extrema limiter design in the standing-wave plan.")
+work("WS19", "paper", "fv", "Wu & Shu 2019", "K. Wu, C.-W. Shu", 2019,
+     "Provably positive high-order schemes for ideal magnetohydrodynamics: analysis on general meshes",
+     "Numer. Math. 142, 995 (arXiv:1807.11467)", A + "1807.11467",
+     [r"1807\.11467", r"Wu (?:&|and) Shu", r"Wu[–\-]Shu"],
+     "Why positivity needs the coupled magnetic/fluid update (CT positivity and shock investigations).")
+work("PW24", "paper", "fv", "Pang & Wu 2024", "D. Pang, K. Wu", 2024,
+     "Provably positivity-preserving constrained transport (PPCT) second-order scheme for ideal magnetohydrodynamics",
+     "arXiv:2410.05173", A + "2410.05173",
+     [r"2410\.05173", r"Pang (?:&|and) Wu"],
+     "Positivity-preserving CT reference; its theorem is explicitly not inherited by the comparator.")
+work("SEI08", "paper", "fv", "Seibold 2008", "B. Seibold", 2008,
+     "Minimal positive stencils in meshfree finite difference methods for the Poisson equation",
+     "Comput. Methods Appl. Mech. Engrg. 198, 592 (arXiv:0802.2674)", A + "0802.2674",
+     [r"0802\.2674", r"Seibold"],
+     "Positive quadratic-consistent Laplace stencils on cell centroids (moving-mesh positive_laplacian.rs).")
+work("HEUN", "named", "fv", "Heun 1900", "K. Heun", 1900,
+     "Neue Methoden zur approximativen Integration der Differentialgleichungen einer unabhängigen Veränderlichen",
+     "Z. Math. Phys. 45, 23", "",
+     [r"(?i)heun"],
+     "Two-stage Heun time integration of the accepted bulk-frame-heun-quadratic-v1 profile (named, not cited).")
+work("HLL83", "named", "fv", "Harten, Lax & van Leer 1983", "A. Harten, P. D. Lax, B. van Leer", 1983,
+     "On upstream differencing and Godunov-type schemes for hyperbolic conservation laws", "SIAM Rev. 25, 35", "",
+     [r"(?<![A-Za-z])(?:HLL|hll|Hll)(?![A-Za-z])"],
+     "HLL fallback for degenerate HLLD states and the bulk-frame-hll profiles (named, not cited).")
+work("RUS61", "named", "fv", "Rusanov 1961", "V. V. Rusanov", 1961,
+     "The calculation of the interaction of non-stationary shock waves with obstacles", "USSR Comput. Math. Math. Phys. 1, 267", "",
+     [r"(?i)rusanov"],
+     "Local Lax–Friedrichs (Rusanov) comparator flux used by the CT audit (named, not cited).")
+
+# --- benchmarks & reference codes --------------------------------------------
+work("ATH20", "paper", "bench", "Stone et al. 2020 (Athena++)", "J. M. Stone, K. Tomida, C. J. White, K. G. Felker", 2020,
+     "The Athena++ adaptive mesh refinement framework: design and magnetohydrodynamic solvers", "ApJS 249, 4 (arXiv:2005.06651)",
+     "https://doi.org/10.3847/1538-4365/ab929b",
+     [r"Athena\+\+", r"\b[Aa]thena\b", r"\bATHENA\b", r"2005\.06651", r"ab929b", r"Stone et al\.? \(?2020"],
+     "Pinned Athena++ runs provide the Brio–Wu and Orszag–Tang reference solutions; its source was read for comparison, not imported.")
+work("AREPO", "software", "bench", "AREPO public code & user guide", "AREPO developers", None,
+     "AREPO public source code and user guide", "software (read, not imported)", "https://arepo-code.org/",
+     [r"arepo-code\.org", r"vrs/arepo", r"arepo_public"],
+     "Public source and parameter documentation read to compare HLLD/Powell handling and ISM parameters; no code imported.")
+work("BW88", "named", "bench", "Brio & Wu 1988", "M. Brio, C. C. Wu", 1988,
+     "An upwind differencing scheme for the equations of ideal magnetohydrodynamics", "J. Comput. Phys. 75, 400", "",
+     [r"Brio"],
+     "Brio–Wu MHD shock tube, a registered M0/M1 benchmark (named, not cited).")
+work("OT79", "named", "bench", "Orszag & Tang 1979", "S. A. Orszag, C.-M. Tang", 1979,
+     "Small-scale structure of two-dimensional magnetohydrodynamic turbulence", "J. Fluid Mech. 90, 129", "",
+     [r"Orszag"],
+     "Orszag–Tang vortex, a registered 2D benchmark and the mesh-refinement movie (named, not cited).")
+
+# --- 3D geometry, kinetics & boundaries --------------------------------------
+work("KDS", "paper", "geom", "Basch, Guibas & Hershberger", "J. Basch, L. J. Guibas, J. Hershberger", None,
+     "Kinetic data structures (author-hosted manuscript)", "author manuscript",
+     "https://graphics.stanford.edu/courses/cs268-11-spring/notes/kinetic.pdf",
+     [r"Basch", r"kinetic\.pdf", r"\bKDS\b"],
+     "Kinetic-data-structure distinction between certificate failures and fixed-rate sampling, for moving face events.")
+work("SMH16", "paper", "geom", "Sagraloff & Mehlhorn 2016", "M. Sagraloff, K. Mehlhorn", 2016,
+     "Computing real roots of real polynomials", "J. Symbolic Comput. (arXiv:1308.4088)", A + "1308.4088",
+     [r"1308\.4088", r"Sagraloff"],
+     "Square-free real-root isolation for certified face birth/death times on linear generator paths.")
+work("CGAL", "software", "geom", "CGAL algebraic kernel docs", "CGAL project", None,
+     "CGAL 6.1.1 Algebraic_kernel_d documentation", "software documentation",
+     "https://doc.cgal.org/6.1.1/Algebraic_kernel_d/index.html",
+     [r"\bCGAL\b"],
+     "Algebraic-kernel concepts consulted for certified root isolation; not adopted as a dependency.")
+work("MLV", "software", "geom", "meshless_voronoi crate", "meshless_voronoi developers (algorithm: Ray, Sokolov, Lefebvre & Lévy 2018)", None,
+     "meshless_voronoi 0.7.2 Rust crate (Meshless Voronoi on the GPU, ACM TOG 37(6), 2018)", "software",
+     "https://crates.io/crates/meshless_voronoi",
+     [r"meshless_voronoi", r"meshless_voro\b", r"meshless-voronoi"],
+     "Benchmarked as a 3D geometry backend; the project kept its own builder after tolerance failures.")
+work("ABDG98", "paper", "geom", "Amrouche et al. 1998", "C. Amrouche, C. Bernardi, M. Dauge, V. Girault", 1998,
+     "Vector potentials in three-dimensional non-smooth domains", "Math. Methods Appl. Sci. 21, 823",
+     "https://dauge.pages.math.cnrs.fr/publis/ABDG_VPot.pdf",
+     [r"Amrouche", r"\bABDG\b", r"ABDG_VPot"],
+     "Existence and gauge of vector potentials in bounded 3D domains (Theorem 3.17) for the conducting-box boundary specification.")
+work("SEC24", "paper", "geom", "Secchi 2024", "P. Secchi", 2024,
+     "A note on ideal magneto-hydrodynamics with perfectly conducting boundary conditions in the quarter space", "arXiv:2411.09352",
+     A + "2411.09352",
+     [r"2411\.09352", r"Secchi"],
+     "Slip versus threaded perfectly conducting walls and their compatibility limits (boundary MHD specification).")
+work("DC23", "notes", "geom", "Datta & Crews 2023", "I. Datta, D. Crews", 2023,
+     "MHD BC (technical note)", "technical note", "https://faculty.washington.edu/shumlak/WARPX/html/mhd_bc.pdf",
+     [r"Datta", r"mhd_bc\.pdf", r"\bDC23\b"],
+     "Ideal-conductor MHD boundary conditions for the bounded-domain specification.")
+work("TY13", "paper", "geom", "Takahashi & Yamada 2013", "K. Takahashi, S. Yamada", 2013,
+     "Exact Riemann solver for ideal magnetohydrodynamics that can handle all types of intermediate shocks and switch-on/off waves",
+     "J. Plasma Phys. 80, 255 (arXiv:1310.2330)", A + "1310.2330",
+     [r"1310\.2330", r"Takahashi[–\-]Yamada", r"Takahashi (?:&|and) Yamada", r"\bTY13\b"],
+     "Exact MHD Riemann relations for the reflecting-wall Riemann specification.")
+work("LLOYD", "named", "geom", "Lloyd 1982", "S. P. Lloyd", 1982,
+     "Least squares quantization in PCM", "IEEE Trans. Inf. Theory 28, 129", "",
+     [r"(?i)lloyd"],
+     "Centroidal (Lloyd) relaxation inside the predictive mesh motion (named, not cited).")
+
+# --- gravity & galaxy models -------------------------------------------------
+work("D00", "paper", "grav", "Dehnen 2000", "W. Dehnen", 2000,
+     "A very fast and momentum-conserving tree code", "ApJ 536, L39 (astro-ph/0003209)", A + "astro-ph/0003209",
+     [r"astro-ph/0003209", r"\bD00\b", r"(?i)very fast and momentum-conserving"],
+     "Symmetric mutual-pair interactions for the planned tree gravity.")
+work("D01", "paper", "grav", "Dehnen 2001", "W. Dehnen", 2001,
+     "Towards optimal softening in 3D N-body codes: I. Minimizing the force error", "MNRAS 324, 273 (astro-ph/0011568)",
+     A + "astro-ph/0011568",
+     [r"astro-ph/0011568", r"\bD01\b", r"2001\.04237", r"(?i)optimal softening"],
+     "Force-error analysis for the fixed Plummer softening of the direct-gravity reference (G1).")
+work("B12", "paper", "grav", "Barnes 2012", "J. E. Barnes", 2012,
+     "Gravitational softening as a smoothing operation", "MNRAS 425, 1104 (arXiv:1205.2729)", A + "1205.2729",
+     [r"1205\.2729", r"Barnes \(?2012", r'"B12"', r"barnes/research/smoothing"],
+     "Softening as smoothing: isolated potential of softened equilibrium models.")
+work("PM07", "paper", "grav", "Price & Monaghan 2007", "D. J. Price, J. J. Monaghan", 2007,
+     "An energy-conserving formalism for adaptive gravitational force softening in SPH and N-body codes",
+     "MNRAS 374, 1347 (astro-ph/0610872)", A + "astro-ph/0610872",
+     [r"astro-ph/0610872", r"Price (?:&|and) Monaghan"],
+     "Plummer-sphere sampling background for the 100 + 100 collisionless merger.")
+work("HAI10", "notes", "grav", "Hairer 2010 (lecture notes)", "E. Hairer", 2010,
+     "Geometric numerical integration, lecture 2", "lecture notes", "https://www.unige.ch/~hairer/poly_geoint/week2.pdf",
+     [r"Hairer"],
+     "Separable-Hamiltonian Verlet construction behind the kick-drift-kick integrator.")
+work("Y14", "paper", "grav", "Yurin & Springel 2014", "D. Yurin, V. Springel", 2014,
+     "An iterative method for the construction of N-body galaxy models in collisionless equilibrium", "MNRAS 444, 62 (arXiv:1402.1623)",
+     A + "1402.1623",
+     [r"1402\.1623", r"Yurin", r"\bGal[Ii][Cc]\b", r"\bGALIC\b", r"\bY14\b"],
+     "GalIC-style equilibrium galaxy models for the disk/halo initial conditions (G4 specification).")
+work("E16", "paper", "grav", "Eddington 1916", "A. S. Eddington", 1916,
+     "The distribution of stars in globular clusters", "MNRAS 76, 572",
+     "https://articles.adsabs.harvard.edu/pdf/1916MNRAS..76..572E",
+     [r"Eddington", r"1916MNRAS"],
+     "Abel (Eddington) inversion for spherical equilibrium distribution functions.")
+work("S79", "paper", "grav", "Schwarzschild 1979", "M. Schwarzschild", 1979,
+     "A numerical model for a triaxial stellar system in dynamical equilibrium", "ApJ 232, 236",
+     "https://articles.adsabs.harvard.edu/pdf/1979ApJ...232..236S",
+     [r"Schwarzschild", r"1979ApJ\.\.\.232", r"\bS79\b"],
+     "Nonnegative orbit-superposition feasibility for compound-disk equilibria.")
+work("PLUM", "named", "grav", "Plummer 1911", "H. C. Plummer", 1911,
+     "On the problem of distribution in globular star clusters", "MNRAS 71, 460", "",
+     [r"Plummer"],
+     "Plummer softening kernel and Plummer-sphere initial conditions (named, not cited).")
+
+# --- ISM cooling & star formation --------------------------------------------
+work("SH03", "paper", "ism", "Springel & Hernquist 2003", "V. Springel, L. Hernquist", 2003,
+     "Cosmological smoothed particle hydrodynamics simulations: a hybrid multiphase model for star formation",
+     "MNRAS 339, 289 (astro-ph/0206393)", A + "astro-ph/0206393",
+     [r"astro-ph/0206393", r"Springel (?:&|and) Hernquist", r"Springel[–\-]Hernquist", r"2003MNRAS\.339", r"2003\.06206", r"\bSH03\b"],
+     "The two-phase star-formation and feedback model targeted by the G3 ISM stage (specification).")
+work("KWH96", "paper", "ism", "Katz, Weinberg & Hernquist 1996", "N. Katz, D. H. Weinberg, L. Hernquist", 1996,
+     "Cosmological simulations with TreeSPH", "ApJS 105, 19 (astro-ph/9509107)", A + "astro-ph/9509107",
+     [r"astro-ph/9509107", r"Katz,? Weinberg", r"\bKWH(?:96)?\b", r"1996ApJS\.\.105"],
+     "Primordial cooling network: ten cooling channels and seven rate coefficients (cooling specification).")
+work("CEN92", "paper", "ism", "Cen 1992", "R. Cen", 1992,
+     "A hydrodynamic approach to cosmology: methodology", "ApJS 78, 341",
+     "https://articles.adsabs.harvard.edu/pdf/1992ApJS...78..341C",
+     [r"\bCen \(?1992", r"1992ApJS\.\.\.78", r"\bCen92", r"10\.1086/191630", r"19920039690"],
+     "Signed Compton exchange with the CMB, Eq. (17).")
+work("BLA81", "paper", "ism", "Black 1981", "J. H. Black", 1981,
+     "The physical state of primordial intergalactic clouds", "MNRAS 197, 553",
+     "https://articles.adsabs.harvard.edu/pdf/1981MNRAS.197..553B",
+     [r"Black \(?1981", r"1981MNRAS\.197", r"\bBlack81"],
+     "Primary source behind KWH rates; Table 3 settles the dielectronic-cooling exponent.")
+work("HM96", "paper", "ism", "Haardt & Madau 1996", "F. Haardt, P. Madau", 1996,
+     "Radiative transfer in a clumpy universe. II. The ultraviolet extragalactic background", "ApJ 461, 20 (astro-ph/9509093)",
+     A + "astro-ph/9509093",
+     [r"astro-ph/9509093", r"Haardt", r"\bHM96"],
+     "UV background history: the modified HM96 background assumed by SH03.")
+work("DAV99", "paper", "ism", "Davé et al. 1999", "R. Davé, L. Hernquist, N. Katz, D. H. Weinberg", 1999,
+     "The low-redshift Lyman alpha forest in cold dark matter cosmologies", "ApJ 511, 521 (astro-ph/9807177)",
+     A + "astro-ph/9807177",
+     [r"astro-ph/9807177", r"Dav[eé]'? et al", r"\bDave99", r"10\.1086/306722"],
+     "UV-background normalization details referred to by SH03.")
+work("FG20", "paper", "ism", "Faucher-Giguère 2020", "C.-A. Faucher-Giguère", 2020,
+     "A cosmic UV/X-ray background model update", "MNRAS 493, 1614 (arXiv:1903.08657)", A + "1903.08657",
+     [r"1903\.08657", r"Faucher", r"\bFG20", r"uvb-fg20", r"fg20_"],
+     "Modern UV/X-ray background rate tables for photoionization and photoheating.")
+work("FIX09", "paper", "ism", "Fixsen 2009", "D. J. Fixsen", 2009,
+     "The temperature of the cosmic microwave background", "ApJ 707, 916 (arXiv:0911.1955)", A + "0911.1955",
+     [r"0911\.1955", r"Fixsen"],
+     "CMB temperature T0 = 2.72548 K for the Compton term.")
+
+# --- units, standards & reproducibility --------------------------------------
+work("CODATA", "standard", "std", "CODATA 2022", "NIST / CODATA", 2022,
+     "Fundamental physical constants, 2022 CODATA adjustment", "NIST reference data",
+     "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+     [r"CODATA"],
+     "Measured constants (for example mu0) for the SI/cgs unit system.")
+work("IAU15", "paper", "std", "Mamajek et al. 2015 (IAU B3)", "E. E. Mamajek, A. Prša, G. Torres et al.", 2015,
+     "IAU 2015 Resolution B3 on recommended nominal conversion constants for selected solar and planetary properties",
+     "arXiv:1510.07674", A + "1510.07674",
+     [r"1510\.07674", r"IAU 2015", r"Resolution B3", r"IAU B3", r"\bI15\b"],
+     "Nominal solar GM for the gravity unit system.")
+work("PRSA16", "paper", "std", "Prša et al. 2016", "A. Prša, P. Harmanec, G. Torres et al.", 2016,
+     "Nominal values for selected solar and planetary quantities: IAU 2015 Resolution B3", "AJ 152, 41 (arXiv:1605.09788)",
+     A + "1605.09788",
+     [r"1605\.09788", r"Pr[šs]a\b"],
+     "Nominal GM table and exact au/parsec conversions.")
+work("FIPS", "standard", "std", "NIST FIPS 180-4", "NIST", 2015,
+     "Secure Hash Standard (SHS)", "FIPS PUB 180-4", "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf",
+     [r"FIPS[ .\-]?180"],
+     "SHA-256 for seeded deterministic sampling and evidence hashes.")
+work("MORT66", "named", "std", "Morton 1966", "G. M. Morton", 1966,
+     "A computer oriented geodetic data base and a new technique in file sequencing", "IBM technical report", "",
+     [r"\bMorton\b"],
+     "Weighted Morton (Z-order) ownership of cells across MPI ranks (named, not cited).")
+work("NEU74", "named", "std", "Neumaier 1974", "A. Neumaier", 1974,
+     "Rundungsfehleranalyse einiger Verfahren zur Summation endlicher Summen", "Z. Angew. Math. Mech. 54, 39", "",
+     [r"Neumaier"],
+     "Compensated summation for deterministic, layout-independent reductions (named, not cited).")

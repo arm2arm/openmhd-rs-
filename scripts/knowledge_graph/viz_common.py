@@ -1,0 +1,151 @@
+"""Shared palette, layout and helpers for the OpenMHD-RS knowledge-graph figures."""
+import datetime as dt
+import json
+import math
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib import font_manager  # noqa: E402
+
+TZ = dt.timezone(dt.timedelta(hours=1))
+
+# Area order around the circle = validated cyclic palette order (dataviz validator,
+# adjacent pairs incl. the wrap pair, light and dark: CVD dE >= 11.1, normal >= 20.1).
+AREA_ORDER = ["movmesh", "fv", "bench", "geom", "grav", "ism", "std"]
+AREA_LIGHT = {"movmesh": "#257de0", "fv": "#f47230", "bench": "#00b894", "geom": "#f2a600",
+              "grav": "#ee7fac", "ism": "#6a4ce2", "std": "#008a17"}
+AREA_SHORT = {"movmesh": "Moving-mesh\nmethods", "fv": "Finite-volume\nnumerics", "bench": "Benchmarks &\nreference codes",
+              "geom": "3D geometry, kinetics\n& boundaries", "grav": "Gravity &\ngalaxy models",
+              "ism": "ISM cooling &\nstar formation", "std": "Units, standards\n& reproducibility"}
+AREA_DARK = {"movmesh": "#338ced", "fv": "#e76624", "bench": "#00a888", "geom": "#d28e05",
+             "grav": "#e24d8b", "ism": "#9887ef", "std": "#0aac23"}
+# Code-growth stack, bottom -> top (validated adjacent order, both modes).
+CODE_ORDER = ["2.5D MHD solver", "2D Voronoi mesh", "3D mesh & MHD", "Gravity & galaxies", "MPI, parallel & I/O"]
+CODE_AREA = {"2.5D MHD solver": "fv", "2D Voronoi mesh": "movmesh", "3D mesh & MHD": "geom",
+             "Gravity & galaxies": "grav", "MPI, parallel & I/O": "std"}
+
+# Milestones shown in the timeline, animation and page. Curated by hand from the
+# repository's commits and acceptance records; add new ones here when refreshing.
+# kind: accept (scoped acceptance), goal (owner goal) or event (notable result);
+# key: milestone name that implementation-map rows refer to; level: row in the
+# static figure's milestone strip (0-3, chosen to avoid overlapping markers).
+EVENTS = [
+    dict(t="2026-11-04T09:46:00+01:00", kind="accept", key="M0", level=0, label="M0 specification accepted (AI review)"),
+    dict(t="2026-11-11T13:01:00+01:00", kind="event", level=0, label="Standing-wave order 1.66 < 1.8: campaign stopped"),
+    dict(t="2026-11-13T12:05:00+01:00", kind="event", level=1, label="Smooth-extrema limiter restores orders 1.96 / 1.88"),
+    dict(t="2026-11-19T08:54:00+01:00", kind="event", level=0, label="Iterative projection becomes the standard solve"),
+    dict(t="2026-11-22T00:37:00+01:00", kind="goal", level=1, label="Owner goal: 3D galaxy merger"),
+    dict(t="2026-11-22T14:35:00+01:00", kind="accept", key="M1", level=0, label="M1 accepted: 214 fresh cases, 58 checks"),
+    dict(t="2026-11-26T13:50:00+01:00", kind="accept", key="M2a", level=1, label="M2a accepted: static 3D Voronoi geometry"),
+    dict(t="2026-11-27T18:14:00+01:00", kind="event", level=2, label="100 + 100 collisionless merger published"),
+    dict(t="2026-11-27T20:42:00+01:00", kind="accept", key="M2b", level=0, label="M2b accepted: static 3D curl operators"),
+    dict(t="2026-11-28T07:46:00+01:00", kind="accept", key="M3", level=1, label="M3: 1, 2 and 4 MPI ranks byte-identical"),
+    dict(t="2026-11-28T16:25:00+01:00", kind="event", level=2, label="Moving 3D helix: spatial order 2.57"),
+    dict(t="2026-11-29T10:48:00+01:00", kind="goal", level=0, label="Owner goal: cosmological structure formation"),
+]
+
+
+def events():
+    return [dict(e, time=dt.datetime.fromisoformat(e["t"])) for e in EVENTS]
+
+
+def time_range(data):
+    """Plot range: midnight of the first commit's day to 6 h after the snapshot."""
+    first = min(dt.datetime.fromisoformat(s["t"]) for s in data["series"])
+    start = first.replace(hour=0, minute=0, second=0, microsecond=0)
+    end = dt.datetime.fromisoformat(data["snapshot_time"]) + dt.timedelta(hours=6)
+    return start, end
+
+
+LIGHT = dict(surface="#ffffff", plane="#f9f9f9", ink="#191919", ink2="#666666", grid="#e7e7e7", axis="#c2c2c2")
+DARK = dict(surface="#191919", plane="#0b0b0b", ink="#efefef", ink2="#9c9c9c", grid="#303030", axis="#474747")
+
+
+def setup_fonts():
+    names = {f.name for f in font_manager.fontManager.ttflist}
+    for fam in ["Helvetica Neue", "Helvetica", "Arial", "DejaVu Sans"]:
+        if fam in names:
+            plt.rcParams["font.family"] = fam
+            break
+    plt.rcParams["svg.fonttype"] = "none"
+    plt.rcParams["pdf.fonttype"] = 42
+
+
+def load(path):
+    with open(path) as fh:
+        return json.load(fh)
+
+
+def parse_t(s):
+    return dt.datetime.fromisoformat(s)
+
+
+def code_series(s):
+    loc = dict(s["loc"])
+    merged = {k: loc.get(k, 0) for k in ["2.5D MHD solver", "2D Voronoi mesh", "3D mesh & MHD", "Gravity & galaxies"]}
+    merged["MPI, parallel & I/O"] = loc.get("MPI & parallel", 0) + loc.get("I/O", 0)
+    return merged
+
+
+R_PRIMARY = 0.215
+R_IN, R_OUT, R_NAMED = 0.30, 0.80, 0.95
+GAP_DEG = 5.5
+TOP_GAP_DEG = 30.0
+
+
+def layout(data):
+    """Radial layout: one angular slot per work, grouped in area sectors.
+
+    Cited works: radius shrinks with log strength (strongest nearest the code).
+    Named-only works: outer ring.  Returns pos[id] = dict(x, y, a, r) and sectors.
+    """
+    works = {w["id"]: w for w in data["works"]}
+    S = {wid: data["final"][wid]["strength"] for wid in works}
+    cited_ids = [w for w in works if works[w]["kind"] != "named" and works[w]["area"] != "primary"]
+    smax = max(S[w] for w in cited_ids)
+    per_area = {a: [w for w in works.values() if w["area"] == a] for a in AREA_ORDER}
+    n_total = sum(len(v) for v in per_area.values())
+    gap = math.radians(GAP_DEG)
+    top_gap = math.radians(TOP_GAP_DEG)
+    step = (2 * math.pi - gap * (len(AREA_ORDER) - 1) - top_gap) / n_total
+    theta = math.pi / 2 - top_gap / 2
+    pos, sectors = {}, {}
+    for area in AREA_ORDER:
+        ws = per_area[area]
+        n = len(ws)
+        slots = [theta - (i + 0.5) * step for i in range(n)]
+        cited = sorted([w for w in ws if w["kind"] != "named"], key=lambda w: (-S[w["id"]], w["id"]))
+        named = sorted([w for w in ws if w["kind"] == "named"], key=lambda w: (-S[w["id"]], w["id"]))
+        # cited works fill the central slots, strongest in the middle; named works take the edges
+        nc = len(cited)
+        lo = (n - nc) // 2
+        central = list(range(lo, lo + nc))
+        mid = (lo + lo + nc - 1) / 2
+        order = sorted(central, key=lambda i: (abs(i - mid), i))
+        for w, i in zip(cited, order):
+            norm = math.log1p(S[w["id"]]) / math.log1p(smax)
+            r = R_IN + (R_OUT - R_IN) * (1 - norm)
+            pos[w["id"]] = dict(a=slots[i], r=r)
+        edge = [i for i in range(n) if i not in central]
+        for w, i in zip(named, edge):
+            pos[w["id"]] = dict(a=slots[i], r=R_NAMED)
+        sectors[area] = dict(a0=theta, a1=theta - n * step, mid=theta - n * step / 2, n=n)
+        theta -= n * step + gap
+    pos["P26"] = dict(a=math.pi / 2, r=R_PRIMARY)
+    for p in pos.values():
+        p["x"] = p["r"] * math.cos(p["a"])
+        p["y"] = p["r"] * math.sin(p["a"])
+    return pos, sectors, S, smax
+
+
+def node_diam(S, smax, kind):
+    """Marker diameter in points (>= 8 px at 160 dpi ~ 6 pt)."""
+    if kind == "named":
+        return 6.5 + 10.0 * math.sqrt(min(S, 400) / 400.0)
+    return 6.5 + 17.0 * math.sqrt(S / smax)
+
+
+def fmt_int(n):
+    return f"{n:,}"

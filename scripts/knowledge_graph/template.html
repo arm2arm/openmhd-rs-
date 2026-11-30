@@ -1,0 +1,751 @@
+<title>OpenMHD-RS Knowledge Graph</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: one reading column; the explorer is a two-pane panel (radial graph | selected work),
+   followed by linked timeline charts, a table of every work, the static figures and the method. */
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --ink: #191919;
+  --ink-2: #5d6066;
+  --ink-3: #8b8e94;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11, 11, 11, 0.10);
+  --hover: rgba(11, 11, 11, 0.05);
+  --focus: #257de0;
+  --a-primary: #191919;
+  --a-movmesh: #257de0;
+  --a-fv: #f47230;
+  --a-bench: #00b894;
+  --a-geom: #f2a600;
+  --a-grav: #ee7fac;
+  --a-ism: #6a4ce2;
+  --a-std: #008a17;
+  --event: #d3d4d7;
+  --font: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #a4a7ad; --ink-3: #7c7f85;
+    --grid: #303030; --axis: #474747; --border: rgba(255, 255, 255, 0.10); --hover: rgba(255, 255, 255, 0.06);
+    --focus: #338ced; --a-primary: #efefef; --a-movmesh: #338ced; --a-fv: #e76624; --a-bench: #00a888;
+    --a-geom: #d28e05; --a-grav: #e24d8b; --a-ism: #9887ef; --a-std: #0aac23; --event: #55575c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #a4a7ad; --ink-3: #7c7f85;
+  --grid: #303030; --axis: #474747; --border: rgba(255, 255, 255, 0.10); --hover: rgba(255, 255, 255, 0.06);
+  --focus: #338ced; --a-primary: #efefef; --a-movmesh: #338ced; --a-fv: #e76624; --a-bench: #00a888;
+  --a-geom: #d28e05; --a-grav: #e24d8b; --a-ism: #9887ef; --a-std: #0aac23; --event: #55575c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--font); }
+.wrap { max-width: 1480px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 32px 64px;
+  display: flex; flex-direction: column; gap: 28px; }
+h1, h2, h3, h4 { font-weight: 600; line-height: 1.2; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.01em; }
+h2 { font-size: 22px; }
+h3 { font-size: 17px; }
+h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); font-weight: 600; }
+p { margin: 0; }
+a { color: inherit; text-decoration-color: var(--ink-3); text-underline-offset: 2px; }
+a:hover { text-decoration-color: var(--ink); }
+.mono { font-family: var(--mono); font-size: 0.92em; }
+.eyebrow { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); font-weight: 500; }
+.lede { max-width: 68ch; color: var(--ink-2); font-size: 16px; }
+header.top { display: flex; flex-direction: column; gap: 10px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 22px; color: var(--ink-2); font-size: 14px; }
+.facts b { color: var(--ink); font-weight: 600; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.panel-head { display: flex; flex-direction: column; gap: 4px; }
+.sub { color: var(--ink-2); font-size: 14px; max-width: 80ch; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.btn { font: 500 14px var(--font); color: var(--ink); background: var(--surface); border: 1px solid var(--axis);
+  border-radius: 7px; padding: 6px 14px; cursor: pointer; min-width: 74px; }
+.btn:hover { background: var(--hover); }
+.slider { display: flex; align-items: center; gap: 10px; flex: 1 1 260px; min-width: 200px; }
+.slider input { flex: 1; accent-color: var(--ink); }
+#time-out { color: var(--ink-2); white-space: nowrap; font-size: 13px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font: 13px var(--font); color: var(--ink);
+  background: transparent; border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px 3px 8px; cursor: pointer; }
+.chip .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.chip[aria-pressed="false"] { color: var(--ink-3); }
+.chip[aria-pressed="false"] .dot { opacity: 0.25; }
+.chip:hover { background: var(--hover); }
+.check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); }
+#find { font: 14px var(--font); color: var(--ink); background: var(--surface); border: 1px solid var(--axis);
+  border-radius: 7px; padding: 6px 10px; min-width: 0; width: 190px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.explorer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (min-width: 1360px) { .explorer { grid-template-columns: minmax(0, 1fr) 340px; } }
+.graph-wrap { position: relative; min-width: 0; }
+#graph { width: 100%; max-width: 920px; margin: 0 auto; height: auto; display: block; overflow: visible; }
+.details { border-top: 1px solid var(--grid); padding-top: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; max-width: 760px; }
+@media (min-width: 1360px) { .details { border-top: 0; padding-top: 0; border-left: 1px solid var(--grid); padding-left: 18px; } }
+.details .cite { color: var(--ink-2); font-size: 14px; }
+.details .cite i { color: var(--ink); }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2);
+  border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px; width: fit-content; }
+.pill .dot { width: 9px; height: 9px; border-radius: 50%; }
+.counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.counts div { background: var(--bg); border-radius: 7px; padding: 6px 8px; }
+.counts dt { font-size: 11px; color: var(--ink-2); }
+.counts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.files { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; }
+.files a { font-family: var(--mono); word-break: break-all; }
+.files span { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: var(--ink-2); align-items: center; }
+.legend svg { vertical-align: middle; }
+.tip[hidden] { display: none; }
+.tip { position: absolute; z-index: 5; pointer-events: none; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.14);
+  padding: 9px 11px; font-size: 13px; max-width: 320px; display: flex; flex-direction: column; gap: 3px; }
+.tip .v { font-weight: 600; }
+.tip .s { color: var(--ink-2); }
+.tip .row { display: flex; align-items: center; gap: 7px; font-variant-numeric: tabular-nums; }
+.tip .key { width: 12px; height: 2px; border-radius: 1px; flex: none; }
+.chart-scroll { overflow-x: auto; min-width: 0; }
+.chart-scroll svg { display: block; min-width: 760px; width: 100%; height: auto; }
+svg text { font-family: var(--font); fill: var(--ink); }
+svg .t2 { fill: var(--ink-2); }
+svg .t3 { fill: var(--ink-3); }
+svg .gridline { stroke: var(--grid); stroke-width: 1; }
+svg .axisline { stroke: var(--axis); stroke-width: 1; }
+svg .now { stroke: var(--ink); stroke-width: 1.2; }
+svg .halo { stroke: var(--surface); stroke-width: 3.2px; paint-order: stroke; stroke-linejoin: round; }
+.node { cursor: pointer; }
+.node:focus { outline: none; }
+.node:focus-visible .ring-focus { stroke: var(--focus); stroke-width: 2.5; }
+.dimmed { opacity: 0.18; }
+.tbl-wrap { overflow-x: auto; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { font-weight: 600; color: var(--ink-2); font-size: 12px; white-space: nowrap; }
+th button { all: unset; cursor: pointer; }
+th button:focus-visible { outline: 2px solid var(--focus); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: var(--hover); }
+td .wl { all: unset; cursor: pointer; font-weight: 500; }
+td .wl:hover { text-decoration: underline; }
+td .wt { color: var(--ink-2); font-size: 12.5px; }
+td .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+.media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 860px) { .media { grid-template-columns: minmax(0, 1fr); } }
+figure { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+figure img, figure video { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); background: #fff; }
+figcaption { font-size: 13px; color: var(--ink-2); }
+.method { columns: 2 320px; column-gap: 32px; font-size: 14px; color: var(--ink-2); }
+.method p { margin-bottom: 10px; break-inside: avoid; }
+.method b { color: var(--ink); font-weight: 600; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <p class="eyebrow">OpenMHD-RS · literature and development record</p>
+    <h1>What OpenMHD-RS is built on</h1>
+    <p class="lede">Every paper, note and standard the repository cites, linked to the Rust code by how often it is referenced, and replayed over the four weeks in which the code was written. Drag the time slider or press Play to watch the literature arrive with the code.</p>
+    <div class="facts" id="facts"></div>
+  </header>
+
+  <section class="panel" id="explorer" aria-labelledby="explorer-h">
+    <div class="panel-head">
+      <h2 id="explorer-h">Knowledge graph</h2>
+      <p class="sub">Each work sits in its research area. Closer to the centre and larger means more repository files cite it (Rust source ×3, primary-source records ×2, docs and scripts ×1). Hollow circles are classic methods the code names without citing; a dark ring marks works also cited inside Rust source.</p>
+    </div>
+    <div class="controls">
+      <button class="btn" id="play" type="button" aria-pressed="false">Play</button>
+      <div class="slider">
+        <label for="time" class="sr-only">Time</label>
+        <input type="range" id="time" min="0" max="1" step="1" value="1">
+        <output id="time-out" for="time" class="mono"></output>
+      </div>
+      <label class="check" for="named"><input type="checkbox" id="named" checked> Named methods</label>
+      <label for="find" class="sr-only">Find a work</label>
+      <input type="search" id="find" placeholder="Find a work or author" autocomplete="off">
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Research areas: hover to highlight, select to show or hide"></div>
+    <div class="explorer">
+      <div class="graph-wrap" id="graph-wrap">
+        <svg id="graph" role="img" aria-labelledby="graph-desc"><desc id="graph-desc">Radial knowledge graph with OpenMHD-RS at the centre and the cited works around it, grouped by research area.</desc></svg>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <aside class="details" id="details" aria-live="polite"></aside>
+    </div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="growth-h">
+    <div class="panel-head">
+      <h2 id="growth-h">How the code grew</h2>
+      <p class="sub">Lines of Rust by subsystem, rebuilt from every commit merged into main. Numbered markers are milestones from the repository; hover for values and click a date to move the graph there.</p>
+    </div>
+    <div class="chart-scroll"><svg id="loc" role="img" aria-label="Stacked area chart of lines of Rust by subsystem over November 2026"></svg></div>
+    <div class="legend" id="loc-legend"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="map-h">
+    <div class="panel-head">
+      <h2 id="map-h">Implementation map</h2>
+      <p class="sub">One tick per commit touching each component, a band from its first to its last commit, and a star where an accepted milestone covers it. Hollow bands are specifications without code yet. Hover a row for the works its files cite most.</p>
+    </div>
+    <div class="chart-scroll"><svg id="gantt" role="img" aria-label="Timeline of the implementation of each algorithm and physics component"></svg></div>
+  </section>
+
+  <section class="panel" aria-labelledby="table-h">
+    <div class="panel-head">
+      <h2 id="table-h">All works</h2>
+      <p class="sub">The same data as the graph. Select a column heading to sort, or a work to show it in the graph.</p>
+    </div>
+    <div class="tbl-wrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="panel" aria-labelledby="media-h">
+    <div class="panel-head">
+      <h2 id="media-h">Figures and animation</h2>
+      <p class="sub">The static versions, rendered from the same dataset.</p>
+    </div>
+    <div class="media">
+      <figure>
+        <video src="knowledge_graph_evolution.mp4" controls muted loop playsinline preload="metadata"></video>
+        <figcaption>The graph and the code growing together, one frame per six hours from 3 to 30 November 2026.</figcaption>
+      </figure>
+      <figure>
+        <img src="knowledge_graph.png" alt="Static radial knowledge graph of the works cited by OpenMHD-RS" loading="lazy">
+        <figcaption>Static knowledge graph.</figcaption>
+      </figure>
+      <figure style="grid-column: 1 / -1">
+        <img src="development_timeline.png" alt="Development timeline: milestones, lines of Rust, commits per day, implementation map and literature intake" loading="lazy">
+        <figcaption>Development timeline: milestones, code growth, commits per day, implementation map and when each work entered the project.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="method-h">
+    <div class="panel-head"><h2 id="method-h">How this was measured</h2></div>
+    <div class="method" id="method"></div>
+  </section>
+</div>
+
+<script type="application/json" id="kg-data">__KG_DATA__</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+(() => {
+  "use strict";
+  const D = JSON.parse(document.getElementById("kg-data").textContent);
+  const REPO = "https://github.com/arm2arm/openmhd-rs-/blob/" + D.snapshot + "/";
+  const N = D.steps.length;
+  const W = Object.fromEntries(D.works.map(w => [w.id, w]));
+  const AREA = Object.fromEntries(D.areas.map(a => [a.id, a]));
+  const AREA_IDS = D.areas.filter(a => a.id !== "primary").map(a => a.id);
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const col = a => `var(--a-${a})`;
+  const fmt = d3.format(",");
+  const T0 = Date.parse(D.t0);
+  const stepTime = i => Date.parse(D.steps[i]);
+  const minsToDate = m => new Date(T0 + m * 60000);
+  const dateFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" });
+  const dayFmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "Europe/Berlin" });
+  const fmtDate = t => dateFmt.format(new Date(t));
+  const KIND_TEXT = { paper: "Cited paper", notes: "Cited notes or documentation", standard: "Cited standard or reference data", software: "Cited software", named: "Named in code, not cited" };
+  const CODE_AREA = { "2.5D MHD solver": "fv", "2D Voronoi mesh": "movmesh", "3D mesh & MHD": "geom", "Gravity & galaxies": "grav", "MPI, parallel & I/O": "std" };
+  const TYPE_LABEL = { rust: "Rust source", source: "Primary-source records", doc: "Docs", python: "Scripts", config: "Configs" };
+  const firstT = Object.fromEntries(D.works.map(w => [w.id, w.first ? Date.parse(w.first) : Infinity]));
+  const smax = D.smax;
+
+  const state = { step: N - 1, areas: new Set(AREA_IDS), named: true, selected: "P26", query: "", hoverArea: null };
+
+  // ------------------------------------------------------------------ facts line
+  const locNow = D.loc[N - 1].reduce((a, b) => a + b, 0);
+  const nCited = D.works.filter(w => w.kind !== "named").length;
+  const nNamed = D.works.length - nCited;
+  const nAccepted = D.events.filter(e => e[1] === "accept").length;
+  const facts = document.getElementById("facts");
+  [[nCited, "cited works"], [nNamed, "named classic methods"], [fmt(locNow), "lines of Rust"], [fmt(D.nCommits), "commits on main"], [nAccepted, "accepted milestones"]]
+    .forEach(([v, l]) => { const s = document.createElement("span"); const b = document.createElement("b"); b.textContent = v; s.append(b, " " + l); facts.append(s); });
+  const snap = document.createElement("span");
+  snap.className = "mono";
+  snap.textContent = "main @ " + D.snapshot.slice(0, 7) + " · " + fmtDate(Date.parse(D.snapshotTime));
+  facts.append(snap);
+
+  // ------------------------------------------------------------------ geometry helpers
+  const RU = 330, CODE_R = 0.15 * RU;
+  const px = w => w.r * Math.cos(w.a) * RU, py = w => -w.r * Math.sin(w.a) * RU;
+  function diam(S, kind) {
+    if (kind === "named") return 6.5 + 10 * Math.sqrt(Math.min(S, 400) / 400);
+    return 6.5 + 17 * Math.sqrt(Math.max(S, 1) / smax);
+  }
+  const nodeR = (S, kind) => 1.155 * diam(S, kind); // marker diameter in px
+  const norm = S => Math.log1p(Math.max(S, 0)) / Math.log1p(smax);
+
+  // ------------------------------------------------------------------ graph
+  const svg = d3.select("#graph").attr("viewBox", [-458, -438, 916, 884].join(" "));
+  const gW = svg.append("g"), gE = svg.append("g"), gN = svg.append("g"), gL = svg.append("g"), gC = svg.append("g");
+  const arc = d3.arc();
+  D.areas.filter(a => a.id !== "primary").forEach(a => {
+    gW.append("path").attr("d", arc({ innerRadius: 0.235 * RU, outerRadius: 1.075 * RU, startAngle: Math.PI / 2 - a.a0 + 0.01, endAngle: Math.PI / 2 - a.a1 - 0.01 }))
+      .attr("fill", col(a.id)).attr("fill-opacity", 0.07).attr("class", "wedge").attr("data-area", a.id);
+  });
+  const nodesData = D.works.filter(w => w.id !== "P26");
+  const edgeSel = gE.selectAll("line").data(nodesData, d => d.id).join("line")
+    .attr("x1", d => CODE_R * Math.cos(d.a)).attr("y1", d => -CODE_R * Math.sin(d.a))
+    .attr("x2", px).attr("y2", py).attr("stroke", d => col(d.area)).attr("stroke-linecap", "round");
+  const nodeSel = gN.selectAll("g.node").data(nodesData, d => d.id).join("g")
+    .attr("class", "node").attr("tabindex", 0).attr("role", "button")
+    .attr("aria-label", d => d.label + ", " + AREA[d.area].name)
+    .attr("transform", d => `translate(${px(d)},${py(d)})`);
+  nodeSel.append("circle").attr("class", "ring-rust").attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", 1.4)
+    .attr("display", d => (d.kind !== "named" && (d.bt.rust || 0) > 0) ? null : "none");
+  nodeSel.append("circle").attr("class", "dot")
+    .attr("fill", d => d.kind === "named" ? "var(--surface)" : col(d.area))
+    .attr("stroke", d => d.kind === "named" ? col(d.area) : "var(--surface)")
+    .attr("stroke-width", d => d.kind === "named" ? 2.2 : 2);
+  nodeSel.append("circle").attr("class", "ring-focus").attr("fill", "none").attr("stroke", "none");
+  nodeSel.append("circle").attr("class", "hit").attr("r", 13).attr("fill", "transparent");
+  const labelSel = gL.selectAll("text").data(nodesData, d => d.id).join("text")
+    .attr("class", d => "halo" + (d.kind === "named" ? " t2" : ""))
+    .attr("font-size", d => d.kind === "named" ? 11.5 : 12.5).attr("font-style", d => d.kind === "named" ? "italic" : null)
+    .attr("dominant-baseline", "central").attr("pointer-events", "none")
+    .text(d => d.label);
+
+  // primary method and the code node
+  const P = W.P26;
+  const gP = gC.append("g").attr("class", "node").attr("tabindex", 0).attr("role", "button").attr("aria-label", P.label + ", the method being implemented")
+    .attr("transform", `translate(0,${-P.r * RU})`).datum(P);
+  gC.insert("line", ":first-child").attr("x1", 0).attr("y1", -CODE_R).attr("x2", 0).attr("y2", -P.r * RU + 12).attr("stroke", "var(--ink)").attr("stroke-width", 4.5).attr("stroke-linecap", "round");
+  gP.append("circle").attr("r", 12).attr("fill", "var(--surface)").attr("stroke", "var(--ink)").attr("stroke-width", 2.6);
+  gP.append("circle").attr("r", 6).attr("fill", "var(--ink)");
+  gP.append("circle").attr("class", "ring-focus").attr("r", 17).attr("fill", "none").attr("stroke", "none");
+  gP.append("text").attr("y", -42).attr("text-anchor", "middle").attr("font-size", 15).attr("font-weight", 600).attr("class", "halo").text(P.label);
+  gP.append("text").attr("y", -24).attr("text-anchor", "middle").attr("font-size", 12).attr("class", "halo t2").text("the method being implemented");
+  gC.append("circle").attr("r", CODE_R).attr("fill", "var(--ink)").attr("stroke", "var(--surface)").attr("stroke-width", 2.5);
+  gC.append("text").attr("y", -4).attr("text-anchor", "middle").attr("font-size", 13.5).attr("font-weight", 600).style("fill", "var(--surface)").text("OpenMHD-RS");
+  const codeLoc = gC.append("text").attr("y", 14).attr("text-anchor", "middle").attr("font-size", 11).style("fill", "var(--surface)");
+
+  // labels: radial, outward
+  labelSel.each(function (d) {
+    const deg = -d.a * 180 / Math.PI;
+    const right = Math.cos(d.a) >= -1e-9;
+    d3.select(this).attr("text-anchor", right ? "start" : "end")
+      .attr("transform", `translate(${px(d)},${py(d)}) rotate(${right ? deg : deg + 180})`);
+  });
+
+  // ------------------------------------------------------------------ tooltip + details
+  const wrap = document.getElementById("graph-wrap");
+  const tip = document.getElementById("tip");
+  function tipLines(lines) {
+    tip.replaceChildren();
+    lines.forEach(([cls, text, color]) => {
+      const div = document.createElement("div");
+      div.className = cls;
+      if (color) { const k = document.createElement("span"); k.className = "key"; k.style.background = color; div.append(k); }
+      div.append(document.createTextNode(text));
+      tip.append(div);
+    });
+  }
+  function placeTip(container, x, y) {
+    tip.hidden = false;
+    const cw = container.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
+    let left = x + 14, top = y + 14;
+    if (left + tw > cw) left = Math.max(0, x - tw - 14);
+    if (top + th > container.clientHeight + 40) top = Math.max(0, y - th - 14);
+    tip.style.left = left + "px";
+    tip.style.top = top + "px";
+  }
+  function workTip(d) {
+    const s = d.str[state.step] || 0;
+    const lines = [["v", d.label], ["s", d.title]];
+    lines.push(["s", d.kind === "named" ? "Named in code, not cited" : `${d.n} files cite it · strength ${d.S}`]);
+    if (state.step < N - 1) lines.push(["s", `By ${fmtDate(stepTime(state.step))}: strength ${s}`]);
+    return lines;
+  }
+  function showWorkTip(d, ev) {
+    if (tip.parentElement !== wrap) wrap.append(tip);
+    tipLines(workTip(d));
+    let x, y;
+    if (ev && ev.clientX !== undefined && ev.type !== "focus") { [x, y] = d3.pointer(ev, wrap); }
+    else {
+      const r = wrap.getBoundingClientRect(), bb = ev.target.getBoundingClientRect();
+      x = bb.left - r.left + bb.width; y = bb.top - r.top;
+    }
+    placeTip(wrap, x, y);
+  }
+  const hideTip = () => { tip.hidden = true; };
+
+  const details = document.getElementById("details");
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function renderDetails() {
+    const d = W[state.selected];
+    details.replaceChildren();
+    if (!d) return;
+    const pill = el("span", "pill");
+    const dot = el("span", "dot");
+    dot.style.background = d.id === "P26" ? "var(--ink)" : col(d.area);
+    if (d.kind === "named") { dot.style.background = "transparent"; dot.style.border = "2px solid " + col(d.area); }
+    pill.append(dot, document.createTextNode((d.id === "P26" ? "Primary method" : AREA[d.area].name) + " · " + KIND_TEXT[d.kind]));
+    details.append(pill, el("h3", null, d.label));
+    const cite = el("p", "cite");
+    cite.append(document.createTextNode(d.authors + (d.year ? ` (${d.year}). ` : ". ")));
+    cite.append(el("i", null, d.title));
+    cite.append(document.createTextNode(d.venue ? ". " + d.venue + "." : "."));
+    details.append(cite, el("p", null, d.role));
+    if (d.url) {
+      const a = el("a", null, "Open the source");
+      a.href = d.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      const p = el("p"); p.append(a, document.createTextNode(" ↗")); details.append(p);
+    }
+    const dl = el("dl", "counts");
+    [["Files citing", d.n], ["Strength", d.S], ["Rust source", d.bt.rust || 0], ["Source records", d.bt.source || 0], ["Docs", d.bt.doc || 0], ["Scripts", d.bt.python || 0]]
+      .forEach(([k, v]) => { const box = el("div"); box.append(el("dt", null, k), el("dd", null, String(v))); dl.append(box); });
+    details.append(dl);
+    if (d.first) details.append(el("p", "cite", "First appears in the repository: " + fmtDate(Date.parse(d.first))));
+    const areas = Object.entries(d.ba).sort((a, b) => b[1] - a[1]);
+    if (areas.length) {
+      details.append(el("h4", null, "Cited in"));
+      details.append(el("p", "cite", areas.map(([k, v]) => `${k} (${v})`).join(" · ")));
+    }
+    if (d.files.length) {
+      details.append(el("h4", null, d.files.length < d.n ? `Top ${d.files.length} of ${d.n} files` : "Files"));
+      const ol = el("ol", "files");
+      d.files.forEach(([path, n]) => {
+        const li = el("li"); const a = el("a", null, path);
+        a.href = REPO + path; a.target = "_blank"; a.rel = "noopener noreferrer";
+        li.append(a, document.createTextNode(" "), el("span", null, `×${n}`)); ol.append(li);
+      });
+      details.append(ol);
+    }
+  }
+
+  // ------------------------------------------------------------------ update graph for state
+  const matches = d => (!state.hoverArea || d.area === state.hoverArea || d.id === "P26") && (!state.query || (d.label + " " + d.title + " " + d.authors).toLowerCase().includes(state.query));
+  function visible(d) {
+    if (d.id === "P26") return true;
+    if (!state.areas.has(d.area)) return false;
+    if (d.kind === "named" && !state.named) return false;
+    return state.step === N - 1 || firstT[d.id] <= stepTime(state.step);
+  }
+  function updateGraph(animate) {
+    const i = state.step;
+    const tr = (sel) => (animate && !reduce) ? sel.transition().duration(220) : sel;
+    tr(edgeSel).attr("stroke-width", d => visible(d) ? (d.kind === "named" ? 0.9 : (0.6 + 3.3 * norm(d.str[i]))) : 0)
+      .attr("stroke-opacity", d => !visible(d) ? 0 : (matches(d) ? (d.kind === "named" ? 0.28 : 0.32 + 0.4 * norm(d.str[i])) : 0.06));
+    nodeSel.attr("display", d => visible(d) ? null : "none").classed("dimmed", d => !matches(d));
+    gW.selectAll("path.wedge").attr("fill-opacity", function () { const ar = this.getAttribute("data-area"); return !state.areas.has(ar) ? 0.02 : (state.hoverArea === ar ? 0.16 : 0.07); });
+    tr(nodeSel.select("circle.dot")).attr("r", d => nodeR(d.str[i], d.kind) / 2);
+    tr(nodeSel.select("circle.ring-rust")).attr("r", d => nodeR(d.str[i], d.kind) / 2 + 4.2);
+    nodeSel.select("circle.ring-focus").attr("r", d => nodeR(d.str[i], d.kind) / 2 + 7)
+      .attr("stroke", d => d.id === state.selected ? "var(--ink)" : "none").attr("stroke-width", 1.6);
+    gP.select("circle.ring-focus").attr("stroke", state.selected === "P26" ? "var(--ink)" : "none").attr("stroke-width", 1.6);
+    labelSel.attr("display", d => visible(d) ? null : "none").classed("dimmed", d => !matches(d))
+      .attr("dx", d => { const off = nodeR(d.str[i], d.kind) / 2 + ((d.kind !== "named" && (d.bt.rust || 0) > 0) ? 8 : 5); return Math.cos(d.a) >= -1e-9 ? off : -off; })
+      .attr("font-weight", d => d.id === state.selected ? 600 : null);
+    const loc = D.loc[i].reduce((a, b) => a + b, 0);
+    codeLoc.text(fmt(loc) + " lines");
+    const t = stepTime(i);
+    const nC = d3.bisectRight(D.commits, (t - T0) / 60000);
+    const nW = D.works.filter(w => firstT[w.id] <= t || i === N - 1).length;
+    document.getElementById("time-out").textContent = `${fmtDate(t)} · ${fmt(loc)} lines · ${fmt(nC)} commits · ${nW} works`;
+    nowLines();
+  }
+
+  // ------------------------------------------------------------------ controls
+  const timeIn = document.getElementById("time");
+  timeIn.max = N - 1; timeIn.value = N - 1;
+  timeIn.addEventListener("input", () => { stop(); setStep(+timeIn.value, false); });
+  function setStep(i, animate) { state.step = Math.max(0, Math.min(N - 1, i)); timeIn.value = state.step; updateGraph(animate); }
+  let timer = null;
+  const playBtn = document.getElementById("play");
+  function stop() { if (timer) { clearInterval(timer); timer = null; } playBtn.textContent = "Play"; playBtn.setAttribute("aria-pressed", "false"); }
+  playBtn.addEventListener("click", () => {
+    if (timer) { stop(); return; }
+    if (state.step >= N - 1) setStep(0, false);
+    playBtn.textContent = "Pause"; playBtn.setAttribute("aria-pressed", "true");
+    timer = setInterval(() => { if (state.step >= N - 1) { stop(); return; } setStep(state.step + 1, true); }, reduce ? 400 : 140);
+  });
+  const chips = document.getElementById("chips");
+  AREA_IDS.forEach(a => {
+    const b = el("button", "chip");
+    b.type = "button"; b.setAttribute("aria-pressed", "true");
+    const dot = el("span", "dot"); dot.style.background = col(a);
+    b.append(dot, document.createTextNode(`${AREA[a].name} (${AREA[a].n})`));
+    b.addEventListener("mouseenter", () => { state.hoverArea = a; updateGraph(false); });
+    b.addEventListener("mouseleave", () => { state.hoverArea = null; updateGraph(false); });
+    b.addEventListener("focus", () => { state.hoverArea = a; updateGraph(false); });
+    b.addEventListener("blur", () => { state.hoverArea = null; updateGraph(false); });
+    b.addEventListener("click", () => {
+      if (state.areas.has(a)) state.areas.delete(a); else state.areas.add(a);
+      b.setAttribute("aria-pressed", state.areas.has(a) ? "true" : "false");
+      updateGraph(false);
+    });
+    chips.append(b);
+  });
+  document.getElementById("named").addEventListener("change", e => { state.named = e.target.checked; updateGraph(false); });
+  const find = document.getElementById("find");
+  find.addEventListener("input", () => { state.query = find.value.trim().toLowerCase(); updateGraph(false); });
+  find.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      const hit = D.works.find(w => state.query && matches(w) && visible(w));
+      if (hit) select(hit.id);
+    }
+  });
+  function select(id) { state.selected = id; renderDetails(); updateGraph(false); }
+  function bindNode(sel) {
+    sel.on("mouseenter mousemove", (ev, d) => showWorkTip(d, ev)).on("mouseleave", hideTip)
+      .on("focus", (ev, d) => showWorkTip(d, ev)).on("blur", hideTip)
+      .on("click", (ev, d) => select(d.id))
+      .on("keydown", (ev, d) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); select(d.id); } });
+  }
+  bindNode(nodeSel); bindNode(gP);
+
+  // legend for node encodings
+  const legend = document.getElementById("legend");
+  function legendItem(svgMarkup, text) {
+    const s = el("span");
+    const ns = "http://www.w3.org/2000/svg";
+    const g = document.createElementNS(ns, "svg"); g.setAttribute("width", "22"); g.setAttribute("height", "18"); g.setAttribute("viewBox", "-11 -9 22 18");
+    svgMarkup.forEach(([tag, attrs]) => { const c = document.createElementNS(ns, tag); Object.entries(attrs).forEach(([k, v]) => c.setAttribute(k, v)); g.append(c); });
+    s.append(g, document.createTextNode(" " + text)); legend.append(s);
+  }
+  legendItem([["circle", { r: 5, fill: "var(--ink-3)", stroke: "var(--surface)", "stroke-width": 1.5 }]], "Cited work, coloured by research area");
+  legendItem([["circle", { r: 8, fill: "none", stroke: "var(--ink)", "stroke-width": 1.3 }], ["circle", { r: 5, fill: "var(--ink-3)" }]], "Also cited inside Rust source");
+  legendItem([["circle", { r: 5, fill: "var(--surface)", stroke: "var(--ink-3)", "stroke-width": 2 }]], "Named in code, not cited (origin shown for context)");
+
+  // ------------------------------------------------------------------ code-growth chart
+  const X0 = Date.parse(D.x0), X1 = Date.parse(D.x1);
+  const LW = 1160, LH = 360, lm = { l: 58, r: 200, t: 52, b: 30 };
+  const lsvg = d3.select("#loc").attr("viewBox", `0 0 ${LW} ${LH}`);
+  const lx = d3.scaleTime().domain([X0, X1]).range([lm.l, LW - lm.r]);
+  const ly = d3.scaleLinear().domain([0, 62000]).range([LH - lm.b, lm.t]);
+  const stepDates = D.steps.map(s => Date.parse(s));
+  const rowsLoc = D.loc.map((r, i) => Object.assign({ t: stepDates[i] }, Object.fromEntries(D.codeOrder.map((k, j) => [k, r[j]]))));
+  const stacked = d3.stack().keys(D.codeOrder)(rowsLoc);
+  [0, 20000, 40000, 60000].forEach(v => {
+    lsvg.append("line").attr("class", "gridline").attr("x1", lm.l).attr("x2", LW - lm.r).attr("y1", ly(v)).attr("y2", ly(v));
+    lsvg.append("text").attr("class", "t2").attr("x", lm.l - 8).attr("y", ly(v)).attr("dy", "0.32em").attr("text-anchor", "end").attr("font-size", 12).text(v ? (v / 1000) + "k" : "0");
+  });
+  const dayTicks = d3.range(X0, X1, 2 * 86400000);
+  function xAxis(g, x, y) {
+    g.append("line").attr("class", "axisline").attr("x1", x.range()[0]).attr("x2", x.range()[1]).attr("y1", y).attr("y2", y);
+    dayTicks.forEach(t => g.append("text").attr("class", "t2").attr("x", x(t)).attr("y", y + 18).attr("text-anchor", "middle").attr("font-size", 12).text(dayFmt.format(new Date(t))));
+  }
+  const evG = lsvg.append("g");
+  D.events.forEach(([iso, kind]) => {
+    const t = Date.parse(iso);
+    evG.append("line").attr("x1", lx(t)).attr("x2", lx(t)).attr("y1", lm.t - 8).attr("y2", LH - lm.b).attr("stroke", kind === "accept" ? "var(--axis)" : "var(--grid)");
+  });
+  const areaGen = d3.area().x(d => lx(d.data.t)).y0(d => ly(d[0])).y1(d => ly(d[1])).curve(d3.curveStepAfter);
+  const lineGen = d3.line().x(d => lx(d.data.t)).y(d => ly(d[1])).curve(d3.curveStepAfter);
+  stacked.forEach(layer => {
+    const c = col(CODE_AREA[layer.key]);
+    lsvg.append("path").attr("d", areaGen(layer)).attr("fill", c).attr("fill-opacity", 0.26);
+    lsvg.append("path").attr("d", lineGen(layer)).attr("fill", "none").attr("stroke", c).attr("stroke-width", 2).attr("stroke-linejoin", "round");
+  });
+  xAxis(lsvg.append("g"), lx, LH - lm.b);
+  // direct end labels (nudged apart)
+  const lastRow = rowsLoc[N - 1];
+  let prevY = Infinity;
+  const ends = stacked.map(layer => { const v = layer[N - 1]; return { key: layer.key, y: ly((v[0] + v[1]) / 2), val: lastRow[layer.key] }; });
+  ends.forEach(e => { e.ly = Math.min(e.y, prevY - 17); prevY = e.ly; });
+  ends.forEach(e => {
+    lsvg.append("circle").attr("cx", LW - lm.r + 12).attr("cy", e.ly).attr("r", 4.5).attr("fill", col(CODE_AREA[e.key]));
+    lsvg.append("text").attr("x", LW - lm.r + 22).attr("y", e.ly).attr("dy", "0.32em").attr("font-size", 12.5).text(`${e.key}  ${(e.val / 1000).toFixed(1)}k`);
+  });
+  // milestone badges
+  const badgeG = lsvg.append("g");
+  D.events.forEach(([iso, kind, label], k) => {
+    const t = Date.parse(iso), x = lx(t);
+    const g = badgeG.append("g").attr("transform", `translate(${x},${lm.t - 16})`).attr("tabindex", 0).attr("role", "img").attr("aria-label", `${dayFmt.format(new Date(t))}: ${label}`);
+    g.append("circle").attr("r", 9.5).attr("fill", kind === "accept" ? "var(--ink)" : (kind === "goal" ? "var(--surface)" : "var(--event)"))
+      .attr("stroke", kind === "event" ? "var(--axis)" : "var(--ink)").attr("stroke-width", 1.3);
+    g.append("text").attr("text-anchor", "middle").attr("dy", "0.34em").attr("font-size", 10).attr("font-weight", 600)
+      .style("fill", kind === "accept" ? "var(--surface)" : "var(--ink)").text(k + 1);
+    g.on("mouseenter focus", ev => {
+      const box = document.querySelector("#loc").parentElement.parentElement;
+      box.style.position = "relative";
+      if (tip.parentElement !== box) box.append(tip);
+      tipLines([["v", label], ["s", fmtDate(t)]]);
+      const r = box.getBoundingClientRect(), b = g.node().getBoundingClientRect();
+      placeTip(box, b.left - r.left + b.width, b.top - r.top + 20);
+    }).on("mouseleave blur", hideTip);
+  });
+  // spread overlapping badges vertically
+  (function spread() {
+    const placed = [];
+    badgeG.selectAll("g").each(function (_, k) {
+      const t = Date.parse(D.events[k][0]), x = lx(t);
+      let lvl = 0;
+      while (placed.some(p => p.lvl === lvl && Math.abs(p.x - x) < 21)) lvl++;
+      placed.push({ x, lvl });
+      d3.select(this).attr("transform", `translate(${x},${lm.t - 16 - lvl * 22})`);
+    });
+    const maxL = d3.max(placed, p => p.lvl);
+    if (maxL > 1) lsvg.attr("viewBox", `0 ${-22 * (maxL - 1)} ${LW} ${LH + 22 * (maxL - 1)}`);
+  })();
+  const lNow = lsvg.append("line").attr("class", "now").attr("y1", lm.t - 6).attr("y2", LH - lm.b);
+  const lCross = lsvg.append("line").attr("stroke", "var(--ink-3)").attr("stroke-width", 1).attr("y1", lm.t).attr("y2", LH - lm.b).attr("display", "none");
+  const lBox = document.querySelector("#loc").parentElement.parentElement;
+  lBox.style.position = "relative";
+  lsvg.append("rect").attr("x", lm.l).attr("y", lm.t).attr("width", LW - lm.l - lm.r).attr("height", LH - lm.t - lm.b)
+    .attr("fill", "transparent").style("cursor", "crosshair")
+    .on("pointermove", ev => {
+      const [mx] = d3.pointer(ev);
+      const t = lx.invert(mx).getTime();
+      const i = Math.max(0, d3.bisectRight(stepDates, t) - 1);
+      lCross.attr("x1", lx(stepDates[i])).attr("x2", lx(stepDates[i])).attr("display", null);
+      if (tip.parentElement !== lBox) lBox.append(tip);
+      const row = D.loc[i];
+      const lines = [["v", `${fmt(row.reduce((a, b) => a + b, 0))} lines of Rust`], ["s", fmtDate(stepDates[i])]];
+      D.codeOrder.slice().reverse().forEach(k => lines.push(["row", `${(row[D.codeOrder.indexOf(k)] / 1000).toFixed(1)}k  ${k}`, col(CODE_AREA[k])]));
+      lines.push(["s", `${fmt(d3.bisectRight(D.commits, (stepDates[i] - T0) / 60000))} commits so far · click to show this date in the graph`]);
+      tipLines(lines);
+      const [bx, by] = d3.pointer(ev, lBox);
+      placeTip(lBox, bx, by);
+    })
+    .on("pointerleave", () => { lCross.attr("display", "none"); hideTip(); })
+    .on("click", ev => {
+      const [mx] = d3.pointer(ev);
+      const i = Math.max(0, d3.bisectRight(stepDates, lx.invert(mx).getTime()) - 1);
+      stop(); setStep(i, false);
+      document.getElementById("explorer").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    });
+  const locLegend = document.getElementById("loc-legend");
+  D.codeOrder.forEach(k => { const s = el("span"); const d = el("span", "dot"); d.style.cssText = `display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${col(CODE_AREA[k])}`; s.append(d, document.createTextNode(k)); locLegend.append(s); });
+  const acc = D.events.map((e, k) => [k + 1, e]).filter(([, e]) => e[1] === "accept").map(([k, e]) => `${k} ${e[2].split(":")[0]}`);
+  locLegend.append(el("span", null, "Accepted milestones: " + acc.join(" · ")));
+
+  // ------------------------------------------------------------------ implementation map
+  const GROUP_TITLE = { M0: "M0 · specification", M1: "M1 · 2.5D reference", Infra: "Reproducibility", M2: "M2 · 3D moving mesh", M3: "M3 · parallel", G: "G · gravity & galaxies", C: "C · cosmology" };
+  const GROUP_COL = { M0: "var(--ink)", M1: "var(--a-fv)", Infra: "var(--a-std)", M2: "var(--a-geom)", M3: "var(--a-std)", G: "var(--a-grav)", C: "var(--ink-3)" };
+  const GW = 1160, gm = { l: 300, r: 130, t: 30, b: 34 }, ROW = 23, GAP = 30;
+  let yy = gm.t;
+  const rows = [];
+  let lastG = null;
+  D.components.forEach(c => {
+    if (c.g !== lastG) { yy += lastG ? 12 : 0; rows.push({ header: GROUP_TITLE[c.g], y: yy + 10 }); yy += GAP; lastG = c.g; }
+    rows.push({ c, y: yy + ROW / 2 }); yy += ROW;
+  });
+  const GH = yy + gm.b;
+  const gsvg = d3.select("#gantt").attr("viewBox", `0 0 ${GW} ${GH}`);
+  const gx = d3.scaleTime().domain([X0, X1]).range([gm.l, GW - gm.r]);
+  D.events.forEach(([iso, kind]) => { const t = Date.parse(iso); gsvg.append("line").attr("x1", gx(t)).attr("x2", gx(t)).attr("y1", gm.t - 6).attr("y2", GH - gm.b).attr("stroke", kind === "accept" ? "var(--axis)" : "var(--grid)"); });
+  gsvg.append("text").attr("class", "t2").attr("x", GW - gm.r + 12).attr("y", gm.t - 12).attr("font-size", 11.5).attr("font-weight", 600).text("status");
+  const star = d3.symbol().type(d3.symbolStar).size(150);
+  rows.forEach(r => {
+    if (r.header) {
+      gsvg.append("text").attr("x", 14).attr("y", r.y).attr("font-size", 13).attr("font-weight", 600).text(r.header);
+      gsvg.append("line").attr("class", "gridline").attr("x1", 14).attr("x2", GW - 10).attr("y1", r.y - 16).attr("y2", r.y - 16);
+      return;
+    }
+    const c = r.c, y = r.y, color = GROUP_COL[c.g];
+    const hollow = c.status === "specification" || c.status === "planned";
+    const g = gsvg.append("g").attr("tabindex", 0).attr("role", "img").attr("aria-label", `${c.name}: ${c.status}, ${c.times.length} commits`);
+    g.append("rect").attr("x", 0).attr("y", y - ROW / 2).attr("width", GW).attr("height", ROW).attr("fill", "transparent");
+    g.append("text").attr("x", gm.l - 12).attr("y", y).attr("dy", "0.32em").attr("text-anchor", "end").attr("font-size", 12.5).text(c.name);
+    if (c.times.length) {
+      const t0 = minsToDate(c.times[0]).getTime(), t1 = minsToDate(c.times[c.times.length - 1]).getTime();
+      const x0 = gx(t0), w = Math.max(gx(t1) - x0, 3);
+      g.append("rect").attr("x", x0).attr("y", y - 6).attr("width", w).attr("height", 12).attr("rx", 3)
+        .attr("fill", hollow ? "none" : color).attr("fill-opacity", hollow ? null : 0.16).attr("stroke", hollow ? color : "none").attr("stroke-width", 1.3);
+      const h = hollow ? 4 : 8;
+      g.append("path").attr("d", c.times.map(m => { const x = gx(minsToDate(m).getTime()).toFixed(1); return `M${x},${y - h}V${y + h}`; }).join(""))
+        .attr("stroke", color).attr("stroke-width", 1.1);
+    }
+    const ev = D.events.find(e => e[3] && e[3] === c.milestone);
+    if (c.status === "accepted" && ev) {
+      const t = Date.parse(ev[0]);
+      g.append("path").attr("d", star).attr("transform", `translate(${gx(t)},${y})`).attr("fill", "var(--ink)").attr("stroke", "var(--surface)").attr("stroke-width", 1);
+    }
+    g.append("text").attr("class", "t2").attr("x", GW - gm.r + 12).attr("y", y).attr("dy", "0.32em").attr("font-size", 12).attr("font-style", "italic").text(c.status);
+    const show = ev => {
+      const box = document.querySelector("#gantt").parentElement.parentElement;
+      box.style.position = "relative";
+      if (tip.parentElement !== box) box.append(tip);
+      const lines = [["v", c.name], ["s", `${c.status} · ${c.times.length} commits`]];
+      if (c.times.length) lines.push(["s", `${fmtDate(minsToDate(c.times[0]))} to ${fmtDate(minsToDate(c.times[c.times.length - 1]))}`]);
+      const lit = c.cited.filter(([w]) => W[w].kind !== "named").slice(0, 3).map(([w, n]) => `${W[w].label} (${n} files)`);
+      const nm = c.cited.filter(([w]) => W[w].kind === "named").slice(0, 2).map(([w]) => W[w].label);
+      if (lit.length) lines.push(["s", "Cites: " + lit.join(", ")]);
+      if (nm.length) lines.push(["s", "Names: " + nm.join(", ")]);
+      tipLines(lines);
+      let bx, by;
+      if (ev.type === "focus") { const rr = box.getBoundingClientRect(), b = g.node().getBoundingClientRect(); bx = gm.l * b.width / GW + b.left - rr.left; by = b.top - rr.top + 10; }
+      else { [bx, by] = d3.pointer(ev, box); }
+      placeTip(box, bx, by);
+    };
+    g.on("mouseenter mousemove focus", show).on("mouseleave blur", hideTip);
+  });
+  xAxis(gsvg.append("g"), gx, GH - gm.b + 6);
+  const gNow = gsvg.append("line").attr("class", "now").attr("y1", gm.t - 6).attr("y2", GH - gm.b);
+  function nowLines() {
+    const t = stepTime(state.step);
+    lNow.attr("x1", lx(t)).attr("x2", lx(t)).attr("display", state.step === N - 1 ? "none" : null);
+    gNow.attr("x1", gx(t)).attr("x2", gx(t)).attr("display", state.step === N - 1 ? "none" : null);
+  }
+
+  // ------------------------------------------------------------------ table
+  const cols = [
+    { k: "label", t: "Work" }, { k: "area", t: "Area" }, { k: "year", t: "Year", num: true }, { k: "first", t: "First cited" },
+    { k: "n", t: "Files", num: true }, { k: "rust", t: "Rust", num: true }, { k: "source", t: "Source records", num: true },
+    { k: "doc", t: "Docs", num: true }, { k: "python", t: "Scripts", num: true }, { k: "S", t: "Strength", num: true },
+  ];
+  const val = (w, k) => k === "rust" || k === "source" || k === "doc" || k === "python" ? (w.bt[k] || 0)
+    : k === "area" ? (w.id === "P26" ? "" : AREA[w.area].name) : k === "first" ? (w.first ? Date.parse(w.first) : Infinity) : w[k];
+  let sortK = "S", sortDir = -1;
+  const thead = document.querySelector("#tbl thead"), tbody = document.querySelector("#tbl tbody");
+  const htr = el("tr");
+  cols.forEach(c => {
+    const th = el("th", c.num ? "num" : null); const b = el("button", null, c.t); b.type = "button";
+    b.addEventListener("click", () => { if (sortK === c.k) sortDir = -sortDir; else { sortK = c.k; sortDir = c.num || c.k === "S" ? -1 : 1; } renderTable(); });
+    th.append(b); th.setAttribute("aria-sort", "none"); htr.append(th);
+  });
+  thead.append(htr);
+  function renderTable() {
+    [...htr.children].forEach((th, i) => th.setAttribute("aria-sort", cols[i].k === sortK ? (sortDir > 0 ? "ascending" : "descending") : "none"));
+    const ws = D.works.slice().sort((a, b) => { const x = val(a, sortK), y = val(b, sortK); return (x > y ? 1 : x < y ? -1 : 0) * sortDir || (b.S - a.S); });
+    tbody.replaceChildren();
+    ws.forEach(w => {
+      const tr = el("tr");
+      const td0 = el("td");
+      const btn = el("button", "wl", w.label); btn.type = "button";
+      btn.addEventListener("click", () => { select(w.id); document.getElementById("explorer").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); });
+      td0.append(btn, el("div", "wt", w.title + (w.kind === "named" ? " · named, not cited" : "")));
+      tr.append(td0);
+      const td1 = el("td");
+      const dot = el("span", "dot"); dot.style.background = w.id === "P26" ? "var(--ink)" : col(w.area);
+      if (w.kind === "named") { dot.style.background = "transparent"; dot.style.boxShadow = "inset 0 0 0 2px " + col(w.area); }
+      td1.append(dot, document.createTextNode(w.id === "P26" ? "Primary method" : AREA[w.area].name));
+      tr.append(td1);
+      tr.append(el("td", "num", w.year ? String(w.year) : "–"));
+      tr.append(el("td", null, w.first ? dayFmt.format(new Date(Date.parse(w.first))) : "–"));
+      ["n", "rust", "source", "doc", "python", "S"].forEach(k => tr.append(el("td", "num", String(val(w, k)))));
+      tbody.append(tr);
+    });
+  }
+  renderTable();
+
+  // ------------------------------------------------------------------ method notes
+  const method = document.getElementById("method");
+  [
+    ["Snapshot. ", `All counts come from main at ${D.snapshot.slice(0, 7)} (${fmtDate(Date.parse(D.snapshotTime))}), ${D.nCommits} commits since 3 November 2026. Frozen evidence copies of source files, third-party licence texts and the prompt log are left out, so each file is counted once.`],
+    ["Which works. ", "A work is included when the repository cites it: by arXiv identifier, DOI, ADS bibcode, a link to its text, an author–year citation, or a short source ID the specifications define (P26, TY13, SH03 and so on). Mentions that only say a method is not used (for example Dedner cleaning, Powell source terms) are not counted. Metadata for the arXiv papers was checked against the arXiv API."],
+    ["Named methods. ", "Ten classic methods and benchmarks are named in the code and documents without a citation: Voronoi, Heun, HLL, Rusanov, Brio–Wu, Orszag–Tang, Lloyd, Plummer, Morton order and Neumaier summation. Their original papers are added for context and drawn hollow."],
+    ["Strength. ", `The number of files that reference a work, weighted Rust source ×${D.weights.rust}, primary-source records ×${D.weights.source} (inventories of PDFs that were downloaded, hashed and read page by page) and docs, scripts and configs ×1. A method name that exists only because of one paper counts toward it (HLLD for Miyoshi & Kusano, Athena++ for Stone et al., GalIC for Yurin & Springel). The paper-* profile names count toward Springel, Mayer & Pakmor.`],
+    ["History. ", "Development ran on parallel branches merged later, so main's first-parent chain skips most of November. The history is rebuilt by replaying every commit merged into main, with merges as first-parent diffs, in topological order and cut at six-hour steps of author time. The rebuilt final state matches the snapshot in 1,489 of 1,497 text files; the last point is the snapshot itself."],
+    ["Implementation map. ", "Each component is a set of path patterns over the repository. A tick is a commit touching one of its files; status and acceptance dates come from the roadmap and the acceptance records. Cited works per row are those cited in the component's files at the snapshot."],
+  ].forEach(([b, t]) => { const p = el("p"); p.append(el("b", null, b), document.createTextNode(t)); method.append(p); });
+
+  renderDetails();
+  updateGraph(false);
+})();
+</script>

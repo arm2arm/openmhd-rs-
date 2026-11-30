@@ -1202,6 +1202,10 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 >
 > Publish the redacted tracker
 
+**22:37:55 · Claude Code**
+
+> Create a knowledge graph of all papers used to develop this code, with the code in the center and the strongest connections to the papers used in the development; create a scientifically relevant plot demonstrating how the development process progressed and how all algorithms and physics were implemented in the code, as well as an interactive HTML version and a small animation of how the code evolved.
+
 **23:34:29 · Orca**
 
 > check if old issues are resolved  already: https://github.com/arm2arm/openmhd-rs-/issues
@@ -1279,3 +1283,19 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **11:33:41 · Orca (logged)**
 
 > so whats the next? can you review and merge?
+
+**12:03:23 · Claude Code**
+
+> is this bug still open : https://github.com/arm2arm/openmhd-rs-/issues/20
+
+**12:05:42 · Claude Code**
+
+> do not do anything on issue 20, we will comeback later, continue work on  knowledge-graph work,
+
+**12:48:54 · Claude Code**
+
+> put this into the repo
+
+**12:49:16 · Claude Code**
+
+> on demand when we will ask , refresh it
