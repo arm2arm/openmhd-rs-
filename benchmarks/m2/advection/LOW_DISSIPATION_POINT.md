@@ -47,3 +47,20 @@ The two frozen probes used the archived native initial-input hashes. At all eigh
 | 16³ | 0.0064176 | 0.0016330 | 74.55% |
 
 The reduced decay confirms the intended effect of the new spatial stencil. The two fixed and two deforming crossings measure whether the actual evolved fields meet the first-refinement tests. [Frozen-rate results](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/frozen-rates.json) · [Arrays and workflow receipts](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/frozen-rates.tar.gz)
+
+## Fixed and deforming physical comparisons
+
+The independent endpoint reviewers verified the same initial data, geometry and timestep histories for the original and low-dissipation runs. Both first refinements passed all three divergence tests. The 16³ deforming case reached 2.38% field error, with mean-face divergence RMS decreasing from 2.23870 to 2.20729. [Four paired comparisons](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/paired-crossings.json) · [Raw observations and workflow records](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/paired-crossings.tar.gz)
+
+The fixed seed-2026112701, zero-background ladder passed the registered field, harmonic and divergence gates. Its 32³ field error was 0.563%, with order 2.64 over the three levels. The largest normalized stage mean error was $1.09\times10^{-16}$. [Independent full-ladder decision](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/fixed-ladder.json) · [32³ output and separate review](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/fixed-ladder.tar.gz)
+
+| Low-dissipation measurement | Fixed 8³ → 16³ → 32³ | Deforming 8³ → 16³ |
+| --- | ---: | ---: |
+| Normalized magnetic L1 | 0.21740 → 0.02714 → 0.00563 | 0.20876 → 0.02379 |
+| Cell least-squares divergence RMS | 2.18657 → 1.49103 → 0.80060 | 1.47618 → 0.98167 |
+| Limited-face divergence RMS | 4.85729 → 2.22810 → 1.01731 | 2.44118 → 1.41612 |
+| Mean-face divergence RMS | 2.70167 → 2.19492 → 1.75404 | 2.23870 → 2.20729 |
+
+## Full F01 release
+
+The audited matrix keeps all 72 registered cases across 24 ladders. Six levels use the fixed and deforming pilots above. For the other 22 families, release each 8³ and 16³ case separately from the prepared inputs. A 32³ release requires both earlier endpoints to pass their case checks and all three divergence RMS values to decrease. A separate REANA reduction evaluates the full field, harmonic and divergence criteria on each complete three-level ladder. [Matrix](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/prepared-matrix.json) · [Inputs](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/prepared-matrix.tar.gz) · [Independent grid audit](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/prepared-matrix-audit.json)

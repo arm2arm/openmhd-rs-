@@ -1,0 +1,42 @@
+{
+  "archive": {
+    "bytes": 3856,
+    "members": 7,
+    "name": "prepared-matrix-audit.tar.gz",
+    "sha256": "3ad2265a1a8239f8f7b6353f3dab0cb6e4b77d034009fdc4c6a79067211b9dfb"
+  },
+  "result": {
+    "actual_workflows": 0,
+    "cases": 72,
+    "deformation_cases": 21,
+    "ladders": 24,
+    "passed": true,
+    "physics_steps": 0,
+    "ready_inputs": 66,
+    "reserved_pilot": 6,
+    "schema": "openmhd-f01-low-dissipation-matrix-audit-v1",
+    "witness": {
+      "archive": "cc85fee0f53c79d65a2f65f40da6e003ccfdc950bb31d39a1899c0c6a4df6594",
+      "binary_sha256": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+      "members": 77,
+      "parent": "0db260ba-b179-421d-86e8-d91042c4aeed",
+      "plan": "0ee30353e2efc0365cea1f093e64ddcc05d91eeceab0d379e63aa2c3b73fc7f8",
+      "predecessor_audit": "4cba6105-f38d-4b72-be5a-846eccffa13b",
+      "source": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+      "transport": "low-dissipation-point-v1"
+    }
+  },
+  "service": {
+    "inputs": "4cf7db69939d43d6170f7726a3f9d8441ae391d3afbd84dddce721b49301f7c3",
+    "outputs": {
+      "matrix-audit.json": {
+        "bytes": 743,
+        "sha256": "a5f8694f455019bf265d33a868f262c6f13f248528ba14e0247b2f87556628ba"
+      }
+    },
+    "spec": "2a33687483e121da72c80a1de0b91c66ccbc180bec17012d25249a570eed2f32",
+    "uuid": "0db33a7a-0cc7-4312-a77d-2b09e319aa27",
+    "workflow": "openmhd-f01-low-diss-matrix-audit-3c71495db71bce1f.1"
+  },
+  "source": "1ac1e48f9db0948c9c48716eb4a730c813001585"
+}
