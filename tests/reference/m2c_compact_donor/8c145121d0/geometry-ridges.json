@@ -1,0 +1,175 @@
+{
+  "archive": {
+    "bytes": 9640,
+    "members": 66,
+    "path": "geometry-ridges.tar.gz",
+    "sha256": "f6fb02cc2e4f91ab44e2cf917a47f6c90d9f87d86ae2686b4359af40bc797fa6"
+  },
+  "controls": {
+    "ridge-ctrl0": {
+      "inputs": "c392b3588a6ed80906faa7bf5d1ad49fda765f1f41d8cae15eba53343bf5f984",
+      "outputs": {
+        "unittest.log": {
+          "bytes": 302,
+          "sha256": "a7f2bfbb3f8d576dd60bf0ae1be51c582825dbeaa47c5cab730b0e67cf920406"
+        },
+        "witness.json": {
+          "bytes": 1247,
+          "sha256": "538c3750b83cb97912fb61921dfa8c09d8f9c54b70fb0618411f994af63cc83d"
+        }
+      },
+      "passed": true,
+      "selector": "test_m2c_epoch_ridges.EpochRidgeTests.test_cubic_shortcut_and_independent_final_reference_keep_their_geometry_routes",
+      "uuid": "0b99dc74-0b09-46e4-a8f2-93f62627cc81",
+      "workflow": "openmhd-f01-compact-7d1ed479ca-ridge-ctrl0-56a0f12.1"
+    },
+    "ridge-ctrl1": {
+      "inputs": "edde964c8d57528dbe2b2fa2296992b514559dad36debab88d5f3790b6e268a9",
+      "outputs": {
+        "unittest.log": {
+          "bytes": 294,
+          "sha256": "0dff5b4d180fbc82b1783de438d066b3293888369d825b461703037c5161a830"
+        },
+        "witness.json": {
+          "bytes": 1239,
+          "sha256": "173f666a4f5db8dfeaae54a735a393564f892cfb8bc9999e2fdb2dda95764669"
+        }
+      },
+      "passed": true,
+      "selector": "test_m2c_epoch_ridges.EpochRidgeTests.test_single_tessellation_preserves_every_native_word_and_centroid_velocity",
+      "uuid": "ecbd1aed-efa7-45f4-a486-3a5e5b31f379",
+      "workflow": "openmhd-f01-compact-7d1ed479ca-ridge-ctrl1-a14863b.1"
+    },
+    "ridge-ctrl2": {
+      "inputs": "0af358885d266f43b41f22e9d5368ddde9a7f2f9386b64e85a4bc2940646241c",
+      "outputs": {
+        "unittest.log": {
+          "bytes": 270,
+          "sha256": "e8ff1d76780e75d9549f9d73ad2253e344febf99281f36a8a0e0d362e1c72f8f"
+        },
+        "witness.json": {
+          "bytes": 1215,
+          "sha256": "2c9af4798d1587179d4119181584438350fa42276127ae02c3b8ed08c91bf528"
+        }
+      },
+      "passed": true,
+      "selector": "test_m2c_epoch_ridges.EpochRidgeTests.test_two_distinct_epochs_retain_their_own_periodic_face_images",
+      "uuid": "47420cd6-ee8a-4a12-8a4e-e59704e4ff78",
+      "workflow": "openmhd-f01-compact-7d1ed479ca-ridge-ctrl2-90fc757.1"
+    }
+  },
+  "import_workflow": "38792437-5603-465c-bfc2-6e106656c67d",
+  "original": "bc35d81047441c6a30054ea16df1834afe43524f",
+  "results": {
+    "ridge-n16-t375": {
+      "inputs": "d66f904d6c360bf16a6a195c5f8c4f1a003946718b491ea5cf1139e2670bde8c",
+      "median_seconds": {
+        "original": 2.278351944871247,
+        "reuse": 1.349915261613205
+      },
+      "native_sha256": "0e064938435cefb62399deed98be945406b92b6dfffed2522ba3b54a6f15f8f7",
+      "outputs": {
+        "timing.json": {
+          "bytes": 5244,
+          "sha256": "c303987025a2bcc45da62b6637785a37f1a784b48289a9c2561dbb03504828f7"
+        }
+      },
+      "passed": true,
+      "ratio": 1.6877740474972638,
+      "uuid": "39a4b578-7793-420c-a531-357310c53130",
+      "workflow": "openmhd-f01-compact-7d1ed479ca-ridge-n16-t375-bcd47a4.1"
+    },
+    "ridge-n16-t875": {
+      "inputs": "472004333dc4dfea514765a66588f971838a00a685e01f29a95920865f1cff98",
+      "median_seconds": {
+        "original": 2.057351101655513,
+        "reuse": 1.2055314891040325
+      },
+      "native_sha256": "9b40f48b59081be54ef59d0902cf6848deb00ebe3c731466038d0dbe7143375c",
+      "outputs": {
+        "timing.json": {
+          "bytes": 5243,
+          "sha256": "ab21747ea3af8cda6659fa2f08fdd28113d02e5c20c6cda20ec3daf011e7af2d"
+        }
+      },
+      "passed": true,
+      "ratio": 1.7065925861335771,
+      "uuid": "7718ba20-936d-4d52-ab49-2229757c5dc4",
+      "workflow": "openmhd-f01-compact-7d1ed479ca-ridge-n16-t875-795e162.1"
+    },
+    "ridge-n32-t375": {
+      "inputs": "58196d3a56f1585d231bce1ec19f912068add39f822516c56c803b3b89e386d2",
+      "median_seconds": {
+        "original": 6.06869343703147,
+        "reuse": 3.5033376829815097
+      },
+      "native_sha256": "fc3e9908bf097e6cc687ace3f00cd68ad837cb1a6b2035272dcf956d904364ec",
+      "outputs": {
+        "timing.json": {
+          "bytes": 5251,
+          "sha256": "290097fdea7660e5ee48692b39ce11baf9810cb6aee980d6feea8223a9c5e906"
+        }
+      },
+      "passed": true,
+      "ratio": 1.7322604859108868,
+      "uuid": "cc00356e-29ae-44fc-a6bc-f81cd3be2d30",
+      "workflow": "openmhd-f01-compact-7d1ed479ca-ridge-n32-t375-90cb6ec.1"
+    },
+    "ridge-n32-t875": {
+      "inputs": "8b5942f1204281ad6463b6464b0adc62a5bcefc30e4b6e17092b8eadd67c2bf5",
+      "median_seconds": {
+        "original": 13.651778661180288,
+        "reuse": 9.451320289401338
+      },
+      "native_sha256": "837da6f3d7ff02a4f8d60ec9a31ac40e8a144d06fd06b86aa0b0b0dab17ba2a3",
+      "outputs": {
+        "timing.json": {
+          "bytes": 5250,
+          "sha256": "30678873de6f61d8e69bec17fc086d3c02d30828b4d2918acc2a02748d4337b0"
+        }
+      },
+      "passed": true,
+      "ratio": 1.4444308565533772,
+      "uuid": "dfeb95c1-6af5-4160-b257-e6b6fbad3570",
+      "workflow": "openmhd-f01-compact-7d1ed479ca-ridge-n32-t875-2a6dc20.1"
+    },
+    "ridge-n8-t375": {
+      "inputs": "12d7a16581c5d08a11676637e666ab0e982061a6ea5d11e2527088f9170b6fc7",
+      "median_seconds": {
+        "original": 0.4218754475004971,
+        "reuse": 0.23936395696364343
+      },
+      "native_sha256": "f0c5fd221473128fb0278bcbbf61aedbb935a148b6b8f60c90282ef328bcb5e2",
+      "outputs": {
+        "timing.json": {
+          "bytes": 5230,
+          "sha256": "8862a7ab267477b1e320c0b188ff146cd79571e01e20115b33b08fef1402938a"
+        }
+      },
+      "passed": true,
+      "ratio": 1.7624852665874629,
+      "uuid": "604915eb-5c92-47d6-8335-9834b81dba10",
+      "workflow": "openmhd-f01-compact-7d1ed479ca-ridge-n8-t375-843bad2.1"
+    },
+    "ridge-n8-t875": {
+      "inputs": "eb48102d96fa1d9e9b9d46d54ea7e2d1c85f22d8cb462eff52596402c6e9b175",
+      "median_seconds": {
+        "original": 0.39320431649684906,
+        "reuse": 0.2236246638931334
+      },
+      "native_sha256": "8af628ab119bcc59a9018b380723203714996c24042c65125487cac491936fd4",
+      "outputs": {
+        "timing.json": {
+          "bytes": 5235,
+          "sha256": "f61889364ed295938dcb8587c9a5a8a40db7635d373ead8994d343b542a4704f"
+        }
+      },
+      "passed": true,
+      "ratio": 1.7583226717995428,
+      "uuid": "d4fb0368-922c-491c-b8f3-de9587b45642",
+      "workflow": "openmhd-f01-compact-7d1ed479ca-ridge-n8-t875-d74f831.1"
+    }
+  },
+  "schema": "openmhd-f01-geometry-epoch-comparison-v1",
+  "source": "7d1ed479ca658c7a8753adef797b1a057ed84738"
+}

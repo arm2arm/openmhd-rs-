@@ -1,0 +1,301 @@
+{
+  "archive": "transport-controls.tar.gz",
+  "archive_bytes": 60686,
+  "archive_sha256": "bc273372e0eabc15dff3fe20998dbd172199ed67b240dee1fb4f0731886822e4",
+  "import_workflow": "c367fac8-6da7-4b9c-ac24-8bcb0fca4dec",
+  "members": 154,
+  "methods": {
+    "test_m2c_compact_transport.CompactTransportTests.test_binary_native_endpoint_rejects_trailing_truncated_and_nonfinite_rows": {
+      "inputs": "9000dea0cf92a94eb68f7e6a81fb8f6951176827ecbe34c14a318077ae54704c",
+      "outputs": {
+        "result.json": {
+          "bytes": 4659,
+          "sha256": "b592f2bbaa4a7943b50bb7af851c1254c1d5f70474c08d8071f72fff386d3577"
+        },
+        "test.log": {
+          "bytes": 303,
+          "sha256": "1038e1cde1ed946f716dad982b2cef1117a793e56828f3c885ce90a7acc54c94"
+        }
+      },
+      "passed": true,
+      "spec": "9e9b5bd2a20485cd60a0b96da893eb08ba340a6797c363a7cc77dfcf8510082a",
+      "uuid": "e86c1c2e-6b32-4957-9b64-692b041bf6c3"
+    },
+    "test_m2c_compact_transport.CompactTransportTests.test_centroid_mask_distinguishes_the_axis_edge_and_adjacent_binary64_points": {
+      "inputs": "c856ac46803988755b1dd58f1bec2f2192d8b1830e3771cb3ae82ba983aa2436",
+      "outputs": {
+        "result.json": {
+          "bytes": 4661,
+          "sha256": "101027c16b017925c13e3297f684cf5af2a77e453169b137f685dba2b1c2ba2f"
+        },
+        "test.log": {
+          "bytes": 307,
+          "sha256": "91786b9cea39ce3e40a4718e8d414f2210c7136fec532bdba39069b9e059cc37"
+        }
+      },
+      "passed": true,
+      "spec": "9e9b5bd2a20485cd60a0b96da893eb08ba340a6797c363a7cc77dfcf8510082a",
+      "uuid": "7037dfb5-1345-487e-b214-d16e259ffbd6"
+    },
+    "test_m2c_compact_transport.CompactTransportTests.test_compact_driver_rejects_imposed_mean_before_native_launch": {
+      "inputs": "9d48291e8b8e6d0ea6cbb3e1e394a5dc6c04ccd87793d2452173a5355c848342",
+      "outputs": {
+        "result.json": {
+          "bytes": 4647,
+          "sha256": "884b1a9e80cdfd92fc3f3d0fc941f5ac9b18a387f173b9989efe8cdecdbc7417"
+        },
+        "test.log": {
+          "bytes": 279,
+          "sha256": "1776edc19710891e4d362d29e42e84d1d9616b81284684d2dac302f6daa6f782"
+        }
+      },
+      "passed": true,
+      "spec": "9e9b5bd2a20485cd60a0b96da893eb08ba340a6797c363a7cc77dfcf8510082a",
+      "uuid": "cab6a2c3-b022-4e1a-8e7e-32e327b310bd"
+    },
+    "test_m2c_compact_transport.CompactTransportTests.test_energy_extrema_and_half_peak_use_independent_physical_units": {
+      "inputs": "5350c68ceeb8ca875b4ab62b801a4f76038a2fd4327d1c01489047bcaf84bd1a",
+      "outputs": {
+        "result.json": {
+          "bytes": 4650,
+          "sha256": "53ca85c142e84b5d5e505ec85fd9c2ee8f2017e201225958146d7aeb6b2dd905"
+        },
+        "test.log": {
+          "bytes": 285,
+          "sha256": "7a26a13bcadf4075e2e6a3a7b47339fc586327b2835cffbd35113bedcedfd2b6"
+        }
+      },
+      "passed": true,
+      "spec": "9e9b5bd2a20485cd60a0b96da893eb08ba340a6797c363a7cc77dfcf8510082a",
+      "uuid": "2a6dcca8-9c2f-4969-b12a-05fdb2ebfc0d"
+    },
+    "test_m2c_compact_transport.CompactTransportTests.test_failed_real_entry_retains_the_native_artifact_and_cannot_pass_offline": {
+      "inputs": "9fe2fefd7cf66c248f3f01c0669c5551c85e2005583c6548678714245c1b37ab",
+      "outputs": {
+        "result.json": {
+          "bytes": 4660,
+          "sha256": "0e98cdab360f05e924b8b448e3903b99f0164f18216498826d25d0715c15cfa9"
+        },
+        "test.log": {
+          "bytes": 305,
+          "sha256": "1b26245ba60a7f0fd374f6b1215bafd1112616ed64acaca4844d4a157a6d570a"
+        }
+      },
+      "passed": true,
+      "spec": "9e9b5bd2a20485cd60a0b96da893eb08ba340a6797c363a7cc77dfcf8510082a",
+      "uuid": "19cb3417-fd13-424d-8e2f-583f4c9ed8b3"
+    },
+    "test_m2c_compact_transport.CompactTransportTests.test_graph_validation_rejects_reverse_duplicates_and_unshifted_self_edges": {
+      "inputs": "b91e1457d951fa998e3ac7f90f7c78939d157c7f3edfb54892436f48b06cf44e",
+      "outputs": {
+        "result.json": {
+          "bytes": 4659,
+          "sha256": "4d595672985973dbe1084ba706b0f5275e33bec1f7c4ed58890cf2602aa9e5cb"
+        },
+        "test.log": {
+          "bytes": 303,
+          "sha256": "3e8251f97fce7ac9326b607733af772b4d52bb1462d82cf304a92c4a9a3ece02"
+        }
+      },
+      "passed": true,
+      "spec": "9e9b5bd2a20485cd60a0b96da893eb08ba340a6797c363a7cc77dfcf8510082a",
+      "uuid": "e3164dab-6b5a-49cd-be38-db146905d2c8"
+    },
+    "test_m2c_compact_transport.CompactTransportTests.test_l1_interval_weights_vector_distances_and_covers_the_endpoints": {
+      "inputs": "503b17907649f2b4652dfc5883299803dd71f12c287d7b0c1ee008ab45deef44",
+      "outputs": {
+        "result.json": {
+          "bytes": 4652,
+          "sha256": "d5e7e792e4f8b43296e65e5829f84d17bc96c85c6c7f7ba42dff83aea5ba1428"
+        },
+        "test.log": {
+          "bytes": 289,
+          "sha256": "de72481376f63e5a2951238d33046cbd950c8b6ff848d6781f5ae872f966ebd0"
+        }
+      },
+      "passed": true,
+      "spec": "9e9b5bd2a20485cd60a0b96da893eb08ba340a6797c363a7cc77dfcf8510082a",
+      "uuid": "b69cde05-17c9-4cda-8193-863c614b0ca5"
+    },
+    "test_m2c_compact_transport.CompactTransportTests.test_ladder_needs_distinct_executions_one_family_and_passing_comoving_drift": {
+      "inputs": "fb83de87919a9650a601b7b7e9f7167a7068e4f228069f38a0c7cea392a1582c",
+      "outputs": {
+        "result.json": {
+          "bytes": 4661,
+          "sha256": "37ee73f0b3bf63c6f3e70645d233bd6f768042b738556e9f41ac34238a33c405"
+        },
+        "test.log": {
+          "bytes": 307,
+          "sha256": "f6365f3a77fb5b3d25881cc15fa927938bd6decd9c99699be9e0e8bfaff6f8f2"
+        }
+      },
+      "passed": true,
+      "spec": "9e9b5bd2a20485cd60a0b96da893eb08ba340a6797c363a7cc77dfcf8510082a",
+      "uuid": "04594590-700f-4846-8251-aa9a3b27ea05"
+    },
+    "test_m2c_compact_transport.CompactTransportTests.test_rejected_deforming_endpoint_cannot_commit_time_or_replace_an_accepted_step": {
+      "inputs": "d37fb94c13fa67398ba00f89532eda0597eded49ba583b30b963a8e9478f4278",
+      "outputs": {
+        "result.json": {
+          "bytes": 4665,
+          "sha256": "4bbd08c998fd108ecdee2ddfd0d0c8aea7eb83b544d3e845cdbd3e65045f2bae"
+        },
+        "test.log": {
+          "bytes": 315,
+          "sha256": "09a35125aaf199ebeb39693c757ebdda02fab32912619e5410b8dcb0518c88d6"
+        }
+      },
+      "passed": true,
+      "spec": "9e9b5bd2a20485cd60a0b96da893eb08ba340a6797c363a7cc77dfcf8510082a",
+      "uuid": "878f5a31-59e3-454c-86e1-06c8235c7ac5"
+    },
+    "test_m2c_compact_transport.CompactTransportTests.test_seam_crossing_pair_and_periodic_loop_have_different_winding": {
+      "inputs": "76dae7c6e71cf476f66caf969e1a9e58157e60e609d59069ed7244f58b574274",
+      "outputs": {
+        "result.json": {
+          "bytes": 4650,
+          "sha256": "2013afa0ed29b02a2b90b0037d7e49fcb3cc7187c34fef7695eefc96a98ae27b"
+        },
+        "test.log": {
+          "bytes": 285,
+          "sha256": "f353b7e2893527e09312bc00d5348df05012222c962d26d020168f707df47848"
+        }
+      },
+      "passed": true,
+      "spec": "9e9b5bd2a20485cd60a0b96da893eb08ba340a6797c363a7cc77dfcf8510082a",
+      "uuid": "f9e8ad61-15e6-4a7c-8fa1-c1cde0f843e5"
+    },
+    "test_m2c_compact_transport.CompactTransportTests.test_sphere_order_uses_the_conservative_ends_of_the_error_intervals": {
+      "inputs": "16bd87b92873db3dc8527b1977ab4180395776c39f0ef87c9426b914ce3e6d65",
+      "outputs": {
+        "result.json": {
+          "bytes": 4653,
+          "sha256": "0ee506396a20d6d5ae34ca74aeee46fbc5a6940d706861fadb23e337d98d0197"
+        },
+        "test.log": {
+          "bytes": 291,
+          "sha256": "afd312bc536f8f2fd9667a0490978cc5ba76fbd24f199fb3fe582f0fba1cfe8f"
+        }
+      },
+      "passed": true,
+      "spec": "9e9b5bd2a20485cd60a0b96da893eb08ba340a6797c363a7cc77dfcf8510082a",
+      "uuid": "3ecc3dd9-ea58-4706-95e3-71b219a4c980"
+    },
+    "test_m2c_compact_transport.CompactTransportTests.test_tube_requires_both_adjacent_errors_to_be_strictly_separated": {
+      "inputs": "f40a5eda5535df6c8d2c6d9bbed0d5e1df594300b8f59dc9356b0bc82a6e8e40",
+      "outputs": {
+        "result.json": {
+          "bytes": 4650,
+          "sha256": "970fe0d20b0042f89fab143cce44e3efa19cbddd004bd14c790e318812ae82b8"
+        },
+        "test.log": {
+          "bytes": 285,
+          "sha256": "93e769704d6c73c9c1d6a0585663316422450b7999783efd0b279d79c91ec3e5"
+        }
+      },
+      "passed": true,
+      "spec": "9e9b5bd2a20485cd60a0b96da893eb08ba340a6797c363a7cc77dfcf8510082a",
+      "uuid": "91fb51a1-fc80-4b31-83bd-30dba36e8f5a"
+    },
+    "test_m2c_compact_transport.CompactTransportTests.test_winding_rank_handles_oblique_and_independent_periodic_cycles": {
+      "inputs": "6f3ac4558e4684df71af73a8c53845a8c77823d51fb11d0f608d8464bf004a28",
+      "outputs": {
+        "result.json": {
+          "bytes": 4651,
+          "sha256": "4f6dfa9c2633b3786035fe7e908e99ec988945f5e09b1eca12066dcbf806ae40"
+        },
+        "test.log": {
+          "bytes": 287,
+          "sha256": "25e94d75104d9715cab5917dac71e041022446e2469652b865bd29ac17899be5"
+        }
+      },
+      "passed": true,
+      "spec": "9e9b5bd2a20485cd60a0b96da893eb08ba340a6797c363a7cc77dfcf8510082a",
+      "uuid": "f3e536a2-183f-4fe8-8675-7a0c3c263bbb"
+    },
+    "test_m2c_one_box.OneBoxEvolutionTests.test_cubic_reference_measures_independent_box_average_after_one_crossing": {
+      "inputs": "829f2d6b1e50859feb9a9561d5d0740bbc12196d4439e1eac5db3c7d5141dc94",
+      "outputs": {
+        "result.json": {
+          "bytes": 4647,
+          "sha256": "9117e6c95b69f23714471683168b0a67eb2c4f6c508e0df692aeed0f47fd7dfa"
+        },
+        "test.log": {
+          "bytes": 290,
+          "sha256": "045b534fb41bdd9ccf11f0a43a4d71372d57da211cd2fe890868262f72c54b10"
+        }
+      },
+      "passed": true,
+      "spec": "9e9b5bd2a20485cd60a0b96da893eb08ba340a6797c363a7cc77dfcf8510082a",
+      "uuid": "84ba6fd9-d1dc-4578-a146-de864d60a7ed"
+    },
+    "test_m2c_one_box.OneBoxEvolutionTests.test_irregular_centroid_velocity_from_faces_matches_rebuilt_volume_centroids": {
+      "inputs": "6ad4d6b4f3a3a1c027a7cd00bebb2bb0f5d96c1dee1634d2983e4c94d1bbbca1",
+      "outputs": {
+        "result.json": {
+          "bytes": 4651,
+          "sha256": "1edc9e39834d1f07c72fea672691c7081c67f1e874eebd2a47a84184ce32787d"
+        },
+        "test.log": {
+          "bytes": 298,
+          "sha256": "abc66db073e88d62a455b8d1e716166a0d3d8d8c599a9590bd2fb8e135e20d21"
+        }
+      },
+      "passed": true,
+      "spec": "9e9b5bd2a20485cd60a0b96da893eb08ba340a6797c363a7cc77dfcf8510082a",
+      "uuid": "07b135ec-0236-4d8e-b1c4-335e41f5069b"
+    },
+    "test_m2c_one_box.OneBoxEvolutionTests.test_periodic_shear_is_transverse_in_three_directions_and_preserves_periods": {
+      "inputs": "e09bf922dc0385b33caf19759ad48a56f4c03e2b1eb6d1920ac2a6f9c7cef17d",
+      "outputs": {
+        "result.json": {
+          "bytes": 4650,
+          "sha256": "45dd7173d2ec56c23a0423b3dd3df613e39866248f906ccabb42c42408fa8777"
+        },
+        "test.log": {
+          "bytes": 296,
+          "sha256": "92b8f6ac570e74a97e5b7943338c9e9411abfee1c6fca16617c8ddf9e7aefaad"
+        }
+      },
+      "passed": true,
+      "spec": "9e9b5bd2a20485cd60a0b96da893eb08ba340a6797c363a7cc77dfcf8510082a",
+      "uuid": "98cf37f9-38fe-4057-b33e-3c72fc9e849b"
+    },
+    "test_m2c_one_box.OneBoxEvolutionTests.test_translated_irregular_integral_is_periodic_and_preserves_the_harmonic_mean": {
+      "inputs": "5c960ca40e6bc04ac407e357d3d154bb4f768332a814bbe5b33bc0ea807f7d85",
+      "outputs": {
+        "result.json": {
+          "bytes": 4653,
+          "sha256": "e0795f193ace8156eb668f2619f05642a5fec25a84dc6ca1644c9e7272a1a090"
+        },
+        "test.log": {
+          "bytes": 302,
+          "sha256": "31122cff77700a4ef701e7cd5a0d77f0647318754c69bd134b80a4c6a5e97e76"
+        }
+      },
+      "passed": true,
+      "spec": "9e9b5bd2a20485cd60a0b96da893eb08ba340a6797c363a7cc77dfcf8510082a",
+      "uuid": "673d97ad-c64c-4058-a55d-f3b337be494d"
+    },
+    "test_m2c_one_box.OneBoxEvolutionTests.test_uniform_velocity_boost_is_recovered_on_every_irregular_cell": {
+      "inputs": "dc5fb905208a9b8585b95f6cba7d8a0b83fe369e96fee0a737223b3c0d89f181",
+      "outputs": {
+        "result.json": {
+          "bytes": 4639,
+          "sha256": "9836e17c6ec865b240e328d0a4c6f00a4ec152557c6ccf006e84120c9d14e89c"
+        },
+        "test.log": {
+          "bytes": 274,
+          "sha256": "0246ddc01989b18944144f2193a29aa77727b2c27cfc107451c0b6d86dc32e99"
+        }
+      },
+      "passed": true,
+      "spec": "9e9b5bd2a20485cd60a0b96da893eb08ba340a6797c363a7cc77dfcf8510082a",
+      "uuid": "16f42fb0-c6f6-423b-8f42-38fe48d708e8"
+    }
+  },
+  "passed": true,
+  "physical_crossings_executed": 0,
+  "registered_physical_cases": 144,
+  "source": "3b5f79f30a93b25bd454dbcafee6a54a9d08b51b"
+}

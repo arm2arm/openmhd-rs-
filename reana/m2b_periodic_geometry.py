@@ -38,11 +38,17 @@ def cartesian(n, points):
                 image=images,normal=normals,area=area,face=points[left]+0.5*normals/n)
 
 
-def irregular(n,points):
+def irregular(n,points,padding=2):
+    mesh, _, _ = irregular_with_ridges(n,points,padding)
+    return mesh
+
+
+def irregular_with_ridges(n,points,padding=2):
+    """Return metrics and the vertex table and ridge groups from this tessellation."""
     # Every point of the cube lies within sqrt(3)*(.5+.15)/n of a generator.
     # A bisector farther than twice that distance cannot cut a cell. An index
     # offset of three already separates generators by at least 2.7/n.
-    grid=np.indices((n+4,)*3).reshape(3,-1).T-2
+    grid=np.indices((n+2*padding,)*3).reshape(3,-1).T-padding
     owner=np.ravel_multi_index(tuple((grid%n).T),(n,)*3)
     images=grid//n
     vor=Voronoi(points[owner]+images,qhull_options="Qbb Qc Qz")
@@ -79,8 +85,9 @@ def irregular(n,points):
         if not (pyramid>0).all():raise ValueError("Nonpositive pyramid")
         np.add.at(vol,owners,pyramid);np.add.at(moment,owners,.75*pyramid[:,None]*dx)
     if not np.isfinite(moment).all() or abs(vol.sum()-1)>1e-11:raise ValueError("Metric partition")
-    return dict(generators=points,cell=points+moment/vol[:,None],vol=vol,left=left,right=right,image=shift,
+    mesh = dict(generators=points,cell=points+moment/vol[:,None],vol=vol,left=left,right=right,image=shift,
                 area=area,normal=normal,face=face)
+    return mesh, vor.vertices, groups
 
 
 def geometry(n,jitter,seed=20261122):

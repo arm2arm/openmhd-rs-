@@ -1,0 +1,351 @@
+{
+  "archive": {
+    "bytes": 44929,
+    "members": 44,
+    "name": "native-regressions.tar.gz",
+    "sha256": "b6871ba123d591ed5f1f54096026d65323d86d3a419bed4d9d1193caf2553d4a"
+  },
+  "build_workflow": "aa6d52dd-eb7b-417e-a45f-8095cc601e4e",
+  "native_source": "c3ff2b0b26de46ed725c56af252387ab89dea46e",
+  "original_false_completion_markers": [
+    "integration008",
+    "integration009",
+    "integration010"
+  ],
+  "passed": 33,
+  "reader_tests": {
+    "test_captured_and_uncaptured_single_test_passes": {
+      "log": "f078ebafc6fb0d0bf8313a64e1d6c1ea583873bb36da7eada8bee29853745664",
+      "uuid": "44c10539-c967-4574-930d-14ec00035755",
+      "witness": "19bf36a35e075580aeddb67b6c9bafa2259f3fe1f10a15c82d2deab2d81c7805"
+    },
+    "test_rejects_skips_failures_and_an_earlier_printed_success": {
+      "log": "39d6551645b024a4ae07bbb19ec00890e689f1ed0360b24e6564905aa2c5111f",
+      "uuid": "892b1ce0-26dc-43e4-ae07-f169f16b150b",
+      "witness": "7aabd53f0405772afe17a3a7e4424412e9ef717478e3668e4ccfe59eb53a1bce"
+    },
+    "test_requires_one_match_for_the_requested_selector": {
+      "log": "1314e9b13bc58394159d56a19b9a2b8a5ca149457b03714752122ebc67bc4d9c",
+      "uuid": "e7b6f019-51c0-4d2b-a8db-b849e27850ba",
+      "witness": "f741e6aed0aaca26782ec5d7532bc5f078354923e869f7e8b451c3961762a026"
+    }
+  },
+  "replacements": [
+    "integration024",
+    "integration029"
+  ],
+  "results": {
+    "integration000": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "finite_step_preserves_uniform_gas_and_advances_constant_gauge",
+      "stdout": "d49330218e5ae2d3a45b5f8372019598d3194ee0e1b519cd32ae644d3812b086",
+      "uuid": "72e2d2e6-05f3-4b99-bc39-8ee92de10a27"
+    },
+    "integration001": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "kinematic_transport::an_independent_joint_velocity_boost_preserves_the_reduced_transport_update",
+      "stdout": "e0b4147751dd318f71aaabd43aec30c09c409daf2dfca74af34310f48784fe10",
+      "uuid": "5536c2f9-2c0c-44cc-b502-15e6659539ff"
+    },
+    "integration002": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "kinematic_transport::frame_offset_and_harmonic_source_give_the_complete_uniform_electric_source",
+      "stdout": "5f387e789b925388c619bb98dd61822cd7af8b0f8d764e7a943f785829b4705a",
+      "uuid": "5a7d9185-3c70-4edd-a2cd-990d0acc8192"
+    },
+    "integration003": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "kinematic_transport::incompatible_endpoint_and_invalid_input_are_rejected_before_an_update",
+      "stdout": "0c489650cd55722bbc189348fa8e79efe88056902f8b8e64fe96d49d7271e98e",
+      "uuid": "9be91eaf-8f8a-4919-8f9d-e7f3f96149eb"
+    },
+    "integration004": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "kinematic_transport::nonrigid_step_uses_actual_centroid_motion_and_reevaluates_the_endpoint",
+      "stdout": "342ab50fb2a39a11530c29b3a6874eaf6c61418c2deab892ab1dc487bc32fca7",
+      "uuid": "4883bf33-7a39-49de-b07c-b23a13fb98f4"
+    },
+    "integration005": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "kinematic_transport::rigid_nonuniform_cells_preserve_all_potentials_and_magnetic_components_over_one_box",
+      "stdout": "615da808a9a4fd4fa4d857fe2e85cf1f843e0ed91edf76bf3fe8911ce818dd3d",
+      "uuid": "e91ca924-f23a-40b1-91e5-4dc3fed5a395"
+    },
+    "integration006": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "ledger::finer_bins_split_at_step_boundaries_and_keep_periodic_images_separate",
+      "stdout": "d6df8c22e49509d2e1c9db0bfcee316d714b27993ddabf2dfd64c70841492c8e",
+      "uuid": "a5c90c1a-f4af-4f75-8116-3e15c0d03a35"
+    },
+    "integration007": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "ledger::invalid_bins_and_mixed_trajectories_are_rejected",
+      "stdout": "3d55d1d0c4ccef54e2bb097f7fe0a3f983c87a43789963cb281256e1bb632fbe",
+      "uuid": "8262bec6-76da-4225-9dca-9a7cfd05ff25"
+    },
+    "integration008": {
+      "disposition": null,
+      "original_complete": false,
+      "passed": true,
+      "returncode": 0,
+      "selector": "ledger::physical_flux_and_independent_gcl_reconstruct_all_eight_corrected_exchanges",
+      "stdout": "276a9984a93f634014576540393fb1148034f0c90abedb39d9dea6f61ece024a",
+      "uuid": "35742015-e9fe-4c95-a700-f33cbdb2a28a"
+    },
+    "integration009": {
+      "disposition": null,
+      "original_complete": false,
+      "passed": true,
+      "returncode": 0,
+      "selector": "ledger::recorded_mass_rates_use_stage_areas_and_the_moving_face_frame",
+      "stdout": "579a9a2fc2add0bd184d4566abaa7f3456f68d8f2cf54c2a7c51915c790dd145",
+      "uuid": "7768fccb-e2d5-497b-997f-c079a72cff48"
+    },
+    "integration010": {
+      "disposition": null,
+      "original_complete": false,
+      "passed": true,
+      "returncode": 0,
+      "selector": "ledger::two_active_steps_reproduce_cell_gas_and_induction_budgets",
+      "stdout": "e9ad9229644072c7eb24770f69b674e484a4592028c8d080c6ee72a3f4bf427d",
+      "uuid": "e01d5545-0451-44fb-b9ff-6061404202eb"
+    },
+    "integration011": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "nonpositive_thermal_energy_is_rejected_at_initialization",
+      "stdout": "d669a390ac87949661f4e8535bf6cbf62acc74960f12154a74710f495c3067f0",
+      "uuid": "9ccde1c6-ff7e-4970-b560-2d06d0aa89ac"
+    },
+    "integration012": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "rejected_timestep_preserves_state_origin_gauge_and_geometry",
+      "stdout": "4650257e628c7c61d79a57ade76f972a9390a69497fb359a106b7404e02e1b3b",
+      "uuid": "00d54cb4-6ff2-4683-9ba0-19b73a3c2196"
+    },
+    "integration013": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "restart::corrupt_truncated_and_foreign_format_checkpoints_are_rejected",
+      "stdout": "2ad2cf5ad1ea38c792544448a13dc62fd9b70e7b30a352e90c2f5243a9476c4e",
+      "uuid": "044ec960-542d-4839-989a-c1c1fa5ac705"
+    },
+    "integration014": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "restart::exact_restart_rebuilds_new_epoch_and_matches_every_subsequent_checkpoint",
+      "stdout": "7f66f0a17a68de63f457335f7d4facc5ff177f5d7f405a6a7c1e56950ea28335",
+      "uuid": "53e41f3d-fcb3-469e-be3d-0270f55d21f8"
+    },
+    "integration015": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "restart::rejected_trial_keeps_persisted_origin_gauge_and_accepted_budget",
+      "stdout": "0aa0c6d1f806f75529d8d544fd2ac60190feb6d7713707c8b8f3240c01c0887d",
+      "uuid": "451d6b83-e7a9-4671-af29-281a783401e1"
+    },
+    "integration016": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "restart::valid_outer_checksum_cannot_hide_an_inconsistent_rebuild_witness",
+      "stdout": "f75867e004d1a8238c760470c352bc880cdc5ff6ce1435279e25e9f36e35342f",
+      "uuid": "784461c3-f18a-45ad-9b19-85a093acab87"
+    },
+    "integration017": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "spatial::grounded_sparse_ring_matches_exact_inverse_row_sum",
+      "stdout": "a7848541063296be49a636ab56ae15a5ab32b17892e88ea4231db762bc23002c",
+      "uuid": "f950d9c4-74bd-4663-9d55-fed4f559031c"
+    },
+    "integration018": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "spatial::incomplete_product_and_invalid_catalogs_fail_closed",
+      "stdout": "b93d7a37bfea0d504aee829c06d474f546f7e09f4e7f3879afd8959e92d47c12",
+      "uuid": "6ad67140-090c-4bc3-8683-78b8e58a5871"
+    },
+    "integration019": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "spatial::large_product_retains_all_cells_faces_and_reciprocals",
+      "stdout": "12859958da6fab6b527f52f8242216ead86413a4e654b4e2d441e46fac22feb1",
+      "uuid": "e96e6913-ca2d-428a-8a0c-f7c07ff4acbf"
+    },
+    "integration020": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "spatial::product_matches_all_pairs_oriented_support_and_motion_across_seams",
+      "stdout": "d50cced07a35d72dadb864ad38ae081a37f58fefc6a6664e9c92f3411e83bf66",
+      "uuid": "e67180d6-16f1-493e-ac0f-3ced1dd6aac6"
+    },
+    "integration021": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "spatial::product_matches_periodic_self_and_two_plane_images",
+      "stdout": "b5697840056b270169dd2404ca5b92357c9294f48c02af3d5ac91deb63ea03c9",
+      "uuid": "55128f75-6272-44da-b0d1-a2570ce65f5c"
+    },
+    "integration022": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "spatial::sparse_grounded_correction_closes_deforming_product_cells",
+      "stdout": "91329a58f775ea647e29890664f2417b5c310d919807be8b8e046247901bcab9",
+      "uuid": "a22a8dde-60b2-4ff2-818f-3d336254e1f3"
+    },
+    "integration023": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "temporal::historical_endpoint_changes_on_a_deforming_metric_with_the_same_first_gas_exchange",
+      "stdout": "a9283a38c7dfe021baec12a86e5e725e21cc1a2bab3b29038c2dd9cbf50301a6",
+      "uuid": "4d82d826-c107-4df4-831a-9e40ea9ff7f3"
+    },
+    "integration024": {
+      "disposition": {
+        "binding_sha256": "7733b27801fe7e844f066c9639086c44ca55eefc2f6ecca70670af046a1ffb13",
+        "original_uuid": "04715855-e400-44e5-9e53-703bda7439ce",
+        "original_workflow": "openmhd-m2c-f01-rust-c3ff2b0b26-integration024.1",
+        "replacement_uuid": "021323df-feb1-4c25-bf04-e5dc71d41677",
+        "replacement_workflow": "openmhd-m2c-f01-rust-c3ff2b0b26-integration024-r1.1"
+      },
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "temporal::historical_endpoint_reduces_to_current_heun_on_a_fixed_metric",
+      "stdout": "f9da92929a10e56195cbcd9f768e67e0534de7946f297e7fb33aa72b132c6c03",
+      "uuid": "021323df-feb1-4c25-bf04-e5dc71d41677"
+    },
+    "integration025": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "temporal::observed_predictor_uses_ordinary_step_and_differs_from_the_corrector",
+      "stdout": "b9b32c529cf159930e6ee40278ab59741ac5ef4d497b9db16007abf6a7584ad3",
+      "uuid": "70b3a7b9-c17f-4c57-9167-aa27c3fbcd93"
+    },
+    "integration026": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "temporal::rk4_moves_nonuniform_fields_conservatively_on_deforming_cells",
+      "stdout": "f49343ddc47ca5b2f3e51253bdd6f902bd532096823402767b6255f1641ea3b9",
+      "uuid": "835ccaa8-dbea-4d29-bf1a-3f98d9df26dd"
+    },
+    "integration027": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "temporal::rk4_rejects_invalid_steps_and_nonseparable_trajectory_atomically",
+      "stdout": "1a5567fda50181e08cc33e6f10ef7ff9dd806a08aa2afcb6136e2228e1915f1e",
+      "uuid": "4608f6e1-f636-4cfe-bd59-bd564fd70c6a"
+    },
+    "integration028": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "temporal::rk4_rigid_uniform_solution_advances_gauge_and_lifted_origin",
+      "stdout": "1b9bd4c0158c4283d4a1937258442927402c30e7eeffb8c38803d24673d5031d",
+      "uuid": "ed4a5089-54f8-42fa-bf88-17aed6e5e8d9"
+    },
+    "integration029": {
+      "disposition": {
+        "binding_sha256": "2548fdd9add49731a4722268c6747e90b68824508351a536c379d16cdcedf3a4",
+        "original_uuid": "d11f2738-9479-4feb-aace-bd89435a823b",
+        "original_workflow": "openmhd-m2c-f01-rust-c3ff2b0b26-integration029.1",
+        "replacement_uuid": "fb78de62-b0b5-47e4-be9f-0509ee9fe12a",
+        "replacement_workflow": "openmhd-m2c-f01-rust-c3ff2b0b26-integration029-r1.1"
+      },
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "unproved_irregular_deformation_keeps_the_accepted_epoch",
+      "stdout": "433f82278969d0ee61ee2e7c71f5d822db31164687d1b51c5a2ee164398f1e55",
+      "uuid": "fb78de62-b0b5-47e4-be9f-0509ee9fe12a"
+    },
+    "unit000": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "moving3::ledger::tests::large_finite_rates_do_not_overflow_the_zero_crossing_formula",
+      "stdout": "65d5d4c05fdf2e585bdd31b6579491bf31e20df9ed433cde682697dca30e4c6e",
+      "uuid": "3717d14c-64b4-4632-b010-dceb1c3a0fed"
+    },
+    "unit001": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "moving3::ledger::tests::signed_cancellation_keeps_both_absolute_triangles",
+      "stdout": "6cc1a9b4a0556c3381f316a7aeb66cd89f825b41d857eb9c5da6a0d2c92f0b4c",
+      "uuid": "34426c38-aeff-47b3-891b-3cec4a382d79"
+    },
+    "unit002": {
+      "disposition": null,
+      "original_complete": true,
+      "passed": true,
+      "returncode": 0,
+      "selector": "moving3::projection::tests::moving_screen_matches_independent_face_actions_and_normal_residual",
+      "stdout": "d04e7773b505d2543ef295b698f76c7a14aace1014bc9f3b30b8c68b9d0ff5f6",
+      "uuid": "6ef03888-b63b-4863-97a8-dcac93c096eb"
+    }
+  },
+  "review_source": "e1decbbad421dc9d75dc4cfeadd99668fcd6651c",
+  "review_workflow": "f1099790-c289-4c4a-81bc-865bef9c4521",
+  "schema": "openmhd-f01-native-regressions-v1"
+}

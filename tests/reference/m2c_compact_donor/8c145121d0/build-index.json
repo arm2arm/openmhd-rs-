@@ -1,0 +1,124 @@
+{
+  "archive": "one-box-build.tar.gz",
+  "bytes": 409643,
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "returncode": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "returncode": 0,
+      "sha256": "d6d566a2eedc305b056f675d3497860d80bd6a079ef1619342bd3014023f6ed2"
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "mhd-vector-pot",
+        "--example",
+        "m2c-one-box",
+        "--message-format=json"
+      ],
+      "returncode": 0,
+      "sha256": "dea93735155f86bb1c0596dc9f6a407928db3b15f846a7e9f502203b5f5d8208"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "mhd-vector-pot",
+        "--lib",
+        "--test",
+        "m2c_coupled",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "returncode": 0,
+      "sha256": "24083a68ec19263af9b82591be7438ce2ea3ea7fa4e1037082527c779edfe726"
+    }
+  ],
+  "members": {
+    "build.json": {
+      "bytes": 5589,
+      "sha256": "ea536e9b5fd14122ea5abdf5e049fdb483422479988deeeb9f8061ee2cd8d258"
+    },
+    "inputs.json": {
+      "bytes": 3343,
+      "sha256": "5b2b654e3512de949a94b600c7a3c5bfe7f7f9a13a3599ee9b30522fa0c4b770"
+    },
+    "m2c-one-box.gz": {
+      "bytes": 381854,
+      "sha256": "4cb4d4652618e6a3f97a6fde758f35020c576b693d5388a56deedc9e1a98751d"
+    },
+    "m2c_smooth_build.py": {
+      "bytes": 4820,
+      "sha256": "084e14a72621fa41d9439c2c73757c82b5349edfefbf254b678b8922ced49bb4"
+    },
+    "reana.yaml": {
+      "bytes": 1784,
+      "sha256": "b1335e92da03f56bab6730367cf5e1de5c57945b5bed92b826c191b73b23b20c"
+    },
+    "remote.py": {
+      "bytes": 24991,
+      "sha256": "d5f6a544f5d8b36b9ab2a5a62b0f6ef30999a07498e427cf6885d16afbb91110"
+    },
+    "runtime.json": {
+      "bytes": 2257,
+      "sha256": "57da26d8ee0cabc03cb6d834efa3b2e4b776f41e6431edad93fea809d8103b0f"
+    },
+    "service.json": {
+      "bytes": 1617,
+      "sha256": "52773fd1dfd4d86272d08ed703c67242b0440255c63a746bc40cb364a31d6d5e"
+    },
+    "snapshot.json": {
+      "bytes": 29161,
+      "sha256": "3cf28711233bda2c7d95ca83ad1513168ff817fdeb7cd5dbce4559e3df8becf5"
+    },
+    "terminal.json": {
+      "bytes": 189,
+      "sha256": "2f8278c042e3576840d64c935c26181c00882f736decf9623cd862830fa7755b"
+    }
+  },
+  "native": {
+    "bytes": 866808,
+    "compressed_sha256": "4cb4d4652618e6a3f97a6fde758f35020c576b693d5388a56deedc9e1a98751d",
+    "program": "m2c-one-box",
+    "selectors": [],
+    "sha256": "87c7e2dfb33659e1fc5c16f65f64e7158c9abf42ad076a3367da628d68261c3c",
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "opt_in": "compact-curvature-corrected-donor-v1",
+  "schema": "openmhd-f01-compact-donor-build-v1",
+  "sha256": "9cbc8e8b7088485edb328eb08f1a6b4492019960473690b3a4789c7a934a6ebc",
+  "source": "8c145121d00150e652d6f4bff16d6e5758f29e4a",
+  "source_members": 224,
+  "test_methods_executed": 0,
+  "workflow": "fab42913-0d9b-448b-812c-5d3c744c48ba"
+}

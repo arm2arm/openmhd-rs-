@@ -1,0 +1,103 @@
+{
+  "archive": {
+    "bytes": 238498,
+    "members": 73,
+    "name": "crossing-replays.tar.gz",
+    "sha256": "a8b03f6fdaa3c2dbfce67d22fa0079ff62c4777642df0e37d314b4cae7670006"
+  },
+  "build": "aa6d52dd-eb7b-417e-a45f-8095cc601e4e",
+  "control_workflows": {
+    "ridge-py0": "ac7c0451-7976-4aae-bfdc-f1edc1172356",
+    "ridge-py1": "8158ea49-7133-4d6e-8515-598eae8453d2",
+    "ridge-py2": "ad8d775d-802c-4b01-9a14-c7028a0dad61",
+    "ridge-py3": "3430cb63-1093-4ac0-ae3c-ae69ae02d3d5"
+  },
+  "controls": "8c2097c4f847099c7a51b1b757b01846323262c742e4a39d8c70e22cc82599c3",
+  "import_workflow": "745613d2-e2e8-44a2-8c70-dd652c5293bb",
+  "passed": true,
+  "plan": "ce35e19fda189554678338f29686ee3d776136e88de50e80389eb797c02f8342",
+  "results": {
+    "n8-original-deforming-zero": {
+      "complete": true,
+      "initial_input_sha256": "846a20b093b20478d284fb65ab02ddc4f9a2092fd6e3cc57334a9ee5e020c5ff",
+      "inputs": "bb9c0e771fe9818d5f2cfa17302a9bb224ccf528b89d6d98a3962fee6a1dda7b",
+      "matched_artifacts": {
+        "native.stderr": true,
+        "observations.npz": true,
+        "trajectory.jsonl": true
+      },
+      "matched_report": true,
+      "native_output_sha256": "5a90cbfba20fda7641a96dcdb99346db743d408ad7b813d0efac5bb426eb1df1",
+      "original": {
+        "controls": "8c2097c4f847099c7a51b1b757b01846323262c742e4a39d8c70e22cc82599c3",
+        "native_sha256": "5a90cbfba20fda7641a96dcdb99346db743d408ad7b813d0efac5bb426eb1df1",
+        "result": "673c97eb30c47d0c8ff727d6c95a684f615657a9a8df32fdb7cf27fbbe4b6df4",
+        "uuid": "4f12ebd5-8e46-46eb-afd1-fcb428cd173c"
+      },
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127486,
+          "sha256": "4e2a25865e9a6f944143bc29c2ef27b9d6b5404bd83723953727e7d040de2d13"
+        },
+        "result.json": {
+          "bytes": 4557,
+          "sha256": "78f1513c395770d5b58749707d12e0a3d8af1495c3f4e26f5f4b55bf585d131c"
+        },
+        "trajectory.jsonl": {
+          "bytes": 35376,
+          "sha256": "6fa20c02c8281729040b938b2a78135483c49feca16b21fcc35679b39d588e16"
+        }
+      },
+      "passed": true,
+      "steps": 121,
+      "uuid": "9e83f197-c580-4d9e-834d-8b9f295e9603",
+      "workflow": "openmhd-f01-compact-e065fd644a-n8-original-deforming-zero-f3c6286.1"
+    },
+    "n8-regular-deforming-imposed": {
+      "complete": true,
+      "initial_input_sha256": "d5c3bd93ff21f4b180ab15e855020e1ebea0f3de0019d4b370679217d037f671",
+      "inputs": "4d9061d905c8e455896d41304f195f8f71095884c2956c88bf1524e793a8765c",
+      "matched_artifacts": {
+        "native.stderr": true,
+        "observations.npz": true,
+        "trajectory.jsonl": true
+      },
+      "matched_report": true,
+      "native_output_sha256": "c9ded1c49c4eb7778b6dde00345062dfa5024f659526f132999931b76cb8a264",
+      "original": {
+        "controls": "8c2097c4f847099c7a51b1b757b01846323262c742e4a39d8c70e22cc82599c3",
+        "native_sha256": "c9ded1c49c4eb7778b6dde00345062dfa5024f659526f132999931b76cb8a264",
+        "result": "0b7c12b26309b4d0c0dac72ac967b8083553b3fdc47477a07f8e781f7289c40d",
+        "uuid": "cf0ad319-e20b-4398-b59b-dcd7bbb5eaa5"
+      },
+      "outputs": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 62684,
+          "sha256": "2eb2527647429892f52a64d82b9dc6089beb620e75169eb16a6c7892a26c7b8c"
+        },
+        "result.json": {
+          "bytes": 4507,
+          "sha256": "c1b23767ae011edffc40352e2fe1fdcf19e17226978991b0236cb1a76f48ef17"
+        },
+        "trajectory.jsonl": {
+          "bytes": 32836,
+          "sha256": "1034bf13c5180c8a79e15f56b0d52d626f825aa920a77aa7be9bd2a1fd8fde26"
+        }
+      },
+      "passed": true,
+      "steps": 112,
+      "uuid": "b11cafe9-e34b-4803-8c19-5b4dd9e0c687",
+      "workflow": "openmhd-f01-compact-e065fd644a-n8-regular-deforming-imposed-839b377.1"
+    }
+  },
+  "schema": "openmhd-f01-single-tessellation-v1",
+  "source": "e065fd644a1ef549ef1a75537f65d080d1318ad2"
+}

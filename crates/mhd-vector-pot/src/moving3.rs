@@ -3,6 +3,7 @@
 //! product of moving planes. General deforming topology needs an event controller.
 mod checkpoint;
 pub mod event;
+pub mod kinematic;
 pub mod ledger;
 mod projection;
 mod stage;

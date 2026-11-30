@@ -1,0 +1,41 @@
+{
+  "release": {
+    "fixtures": {
+      "comoving-imposed": "cbce7b96-fa3c-4b43-a1ac-bcfcbd486408",
+      "comoving-zero": "b4abce13-4941-46aa-a7a4-b9294bd85a72",
+      "deforming-imposed": "b2bf5bd1-9dce-4036-88a1-0862a22a60a1",
+      "deforming-zero": "f33a8d04-4adf-463b-9efc-810449d3706e",
+      "fixed-imposed": "c6c8ba80-220a-490e-847d-1eba29837689",
+      "fixed-zero": "471fb376-d286-4dff-b813-39aca5d5a2ff"
+    },
+    "inputs_sha256": {
+      "comoving-imposed.json": "ba0f99af9d7e968731e96b67088fb463514fc025df9797aeccaa6e1c00c5c813",
+      "comoving-zero.json": "94eb0ee052f2e4519173dd484b9a310aa1a1fc3a9e207e195ceec8a03ec71f22",
+      "deforming-imposed.json": "b8be9bf13a8ad7b1a861d1482d5d402c0721f7b2795ad88b7b457bb025c63103",
+      "deforming-zero.json": "5c8fa0c249c7b8b119a024f3cae4a86d11c6d8e37b85232ec8ab86f9d8de6869",
+      "fixed-imposed.json": "8adce0038b0ec6b6db9b3762475a10fbe6ff010171dadca96979ed593b5157cf",
+      "fixed-zero.json": "77c528cb1d0444ae5d36f8d0fb943aa436bf257c609fa6241b8850f1e55ad088",
+      "review_reference.py": "8f8377c7816d9c20a735604804d9bd062415716412153b2352f6e5dcfabd4df5"
+    },
+    "original_source": "4eda701ef5415abb1048ae57e16721b25411278f",
+    "parent": "a3ae61dc-2339-49f9-9194-fef61cde4052",
+    "review_source": "6c48b1d8a9bb1cdff63d21ff69fd836e08ffb80d"
+  },
+  "result": {
+    "cases": {
+      "comoving-imposed": 8,
+      "comoving-zero": 8,
+      "deforming-imposed": 8,
+      "deforming-zero": 8,
+      "fixed-imposed": 8,
+      "fixed-zero": 8
+    },
+    "max_abs_independent_integral_difference": 5.329070518200751e-15,
+    "max_comoving_drift": 0.0,
+    "max_component_centroid_to_average_b": 0.447784576179739,
+    "max_interval_width": 1.6767791140425702e-28,
+    "schema": "openmhd-f01-reference-check-v1"
+  },
+  "sha256": "82209115266f4bb41c8f406b895303b0a673bc658abc3193741f483a8a7d4acd",
+  "workflow": "40875e96-c398-49df-b0d3-ade5ff25636d"
+}

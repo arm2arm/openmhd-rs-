@@ -1,0 +1,205 @@
+{
+  "arrays": {
+    "name": "n16-regular-deforming-zero.npz",
+    "sha256": "eddb3335dcaed173dea6c5eefa353cd1f7ca84c95df87154fb9efb5d334a2442"
+  },
+  "controls_sha256": "77dfd3c094dbc0a7ae62e2be48e7c79fbf62b048db999a8b2679918cffd73600",
+  "measurement": {
+    "applications": {
+      "actual": {
+        "input_sha256": "8127b9b0e7667f93431c47ae38ef23b6b41809c44438807612519d4309f128d6",
+        "output_sha256": "fe10894c7b8e3b23c6d0b03f7e5127df8dedff12e457bbae64e1084755b7ef66",
+        "returncode": 0,
+        "stderr": "",
+        "stdout": [
+          "ready inf",
+          "at 1.00000000000000000e0 inf",
+          "finished 1 1.00000000000000000e0"
+        ]
+      },
+      "difference": {
+        "input_sha256": "5e2c0368632842b3e902cb378efb2aaf1d81bc2b13522cee7e96b0d1715b155c",
+        "output_sha256": "b1bdd74c7b3fe0a6724b97a781999462ea97c5778b9d4bcb79f1cc6ed4685ff5",
+        "returncode": 0,
+        "stderr": "",
+        "stdout": [
+          "ready inf",
+          "at 1.00000000000000000e0 inf",
+          "finished 1 1.00000000000000000e0"
+        ]
+      },
+      "exact": {
+        "input_sha256": "389ab87d6cd196f81a432eddcfe33b28f5ef24422eee6f2e73c6fdde31856b93",
+        "output_sha256": "aba2834d518013a93b7b7083eba2fa28f8e02ae766c291a76d965a4047dcf7f5",
+        "returncode": 0,
+        "stderr": "",
+        "stdout": [
+          "ready inf",
+          "at 1.00000000000000000e0 inf",
+          "finished 1 1.00000000000000000e0"
+        ]
+      }
+    },
+    "arrays_sha256": "eddb3335dcaed173dea6c5eefa353cd1f7ca84c95df87154fb9efb5d334a2442",
+    "before_first_step": true,
+    "binary_sha256": "130cf263fac1e3783629f93afbf63b34e11f5e38831fe7c56d706a9662cb0004",
+    "geometry_input": {
+      "command": "end",
+      "sha256": "a49df78c5f5fd75182e9c60507a41d316cdbc7d397b8d5e82bb43d22193fa95e"
+    },
+    "measurements": {
+      "field_projection_gain": 0.8079867545652735,
+      "magnetic_energy_over_reference": 0.6580061477916546,
+      "maximum_superposition_residual": 1.4988010832439613e-14,
+      "relative_l1": {
+        "spatial_curl": 0.018640395628732237,
+        "total": 0.20886297603927348,
+        "transported_potential": 0.19877856742089048
+      },
+      "relative_l2_orthogonal_shape_error": 0.0718578613565072,
+      "relative_squared_l2_terms": {
+        "cross": 0.0036524588757373662,
+        "spatial": 0.00033230519678401576,
+        "transport": 0.03804787458858618
+      },
+      "relative_squared_l2_total": 0.04203263866110756
+    },
+    "mesh": "regular",
+    "motion": "deforming",
+    "n": 16,
+    "native": "c5b568cf-2006-46a9-839a-4802d61f1f48",
+    "observations_sha256": "8bb3f00deac7a3ab80c335b1dc64f8a694b394d9ba2dc98b99f4c248a1e6491e",
+    "schema": "openmhd-f01-curl-error-split-v1",
+    "superposition_roundoff_check": 1.112369850154471e-11,
+    "time": 1.0
+  },
+  "native_outputs": {
+    "native.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "observations.npz": {
+      "bytes": 504512,
+      "sha256": "8bb3f00deac7a3ab80c335b1dc64f8a694b394d9ba2dc98b99f4c248a1e6491e"
+    },
+    "result.json": {
+      "bytes": 4158,
+      "sha256": "8bab25e3e8384a34bc965f160561bfd30adf11c7a3dc6368cc4fd4144cd0728b"
+    },
+    "trajectory.jsonl": {
+      "bytes": 65989,
+      "sha256": "231c3615f8886f18020f1d0e6b1b4fb80c946bbe579e647f5a1713880904a9ec"
+    }
+  },
+  "source": "aba542f65a758da9bde1a71f36410500278bc78e",
+  "workflow": {
+    "inputs": {
+      "files": {
+        "backend.part000": {
+          "bytes": 379485,
+          "sha256": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9"
+        },
+        "curl_error_split.py": {
+          "bytes": 6993,
+          "sha256": "b99754da04a2c7f00c812de99f796e5f5bc6fa6976f8c120a7f55a370b402d75"
+        },
+        "divergence_attribution.py": {
+          "bytes": 7882,
+          "sha256": "9b5ff7a22fa91606db132d4946c6efd0adf84e2808603618274857b4bc823d85"
+        },
+        "m2b_o02.py": {
+          "bytes": 5639,
+          "sha256": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2"
+        },
+        "m2b_periodic_geometry.py": {
+          "bytes": 5226,
+          "sha256": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a"
+        },
+        "m2c_one_box.py": {
+          "bytes": 12419,
+          "sha256": "cddc9eebebd9c3c6311f880e29e78d9c6366c5caae4494d310362b4efd118f89"
+        },
+        "m2c_shared_face_map.py": {
+          "bytes": 6623,
+          "sha256": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9"
+        },
+        "m2c_shared_face_spatial.py": {
+          "bytes": 10364,
+          "sha256": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e"
+        },
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 504512,
+          "sha256": "8bb3f00deac7a3ab80c335b1dc64f8a694b394d9ba2dc98b99f4c248a1e6491e"
+        },
+        "parents.json": {
+          "bytes": 1854,
+          "sha256": "dafb0c3e7ed9d347a4983c3ee0c5a6da16e5ff9321a50f94f34a7be6b27d426c"
+        },
+        "parts.json": {
+          "bytes": 3,
+          "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+        },
+        "reana.yaml": {
+          "bytes": 1335,
+          "sha256": "4e3b63a23ac199d5554dee6f055ae998400c1d293957511c2b01dd57a70963d1"
+        },
+        "reduce_evolution.py": {
+          "bytes": 7799,
+          "sha256": "40acd5747d89d0298c31a65fe788939974ec991897d019d596cdc5b8fdaf4c79"
+        },
+        "restore.py": {
+          "bytes": 577,
+          "sha256": "78fe94688dd46d450b0752f7167710fef6eb366c4621a869d94334e3becfb538"
+        },
+        "result.json": {
+          "bytes": 4158,
+          "sha256": "8bab25e3e8384a34bc965f160561bfd30adf11c7a3dc6368cc4fd4144cd0728b"
+        },
+        "service.json": {
+          "bytes": 846,
+          "sha256": "07e28e78a12c43446d4dec3ab415ffb18ab02e63396212b41abd419de21d6dc4"
+        },
+        "terminal.json": {
+          "bytes": 237,
+          "sha256": "ee20777683bda6d5d3eb865383a522ba57ce704df8f3f6d22f554189fd959ae1"
+        },
+        "test_curl_error_split.py": {
+          "bytes": 1713,
+          "sha256": "8b7a7e9b942aacb7281d143738de5e9b9b1e0f0d35a98ab061b20789f4db052a"
+        },
+        "trajectory.jsonl": {
+          "bytes": 65989,
+          "sha256": "231c3615f8886f18020f1d0e6b1b4fb80c946bbe579e647f5a1713880904a9ec"
+        }
+      },
+      "uuid": "da68e4be-463e-44c9-84b0-083463435ba4"
+    },
+    "service": {
+      "inputs": "4d78d96501298bb88df66685b1ce2a1d17e738435ceb553bb686b31dee7fd339",
+      "outputs": {
+        "fields.npz": {
+          "bytes": 264325,
+          "sha256": "eddb3335dcaed173dea6c5eefa353cd1f7ca84c95df87154fb9efb5d334a2442"
+        },
+        "split.json": {
+          "bytes": 2443,
+          "sha256": "ae2a0416293211aee1e462971f45e782c3c33ac1f0bb77eddb1de350d431c685"
+        }
+      },
+      "spec": "4e3b63a23ac199d5554dee6f055ae998400c1d293957511c2b01dd57a70963d1",
+      "uuid": "da68e4be-463e-44c9-84b0-083463435ba4",
+      "workflow": "openmhd-f01-split-aba542f-n16-regular-deforming-zero-ceb041.1"
+    },
+    "terminal": {
+      "id": "da68e4be-463e-44c9-84b0-083463435ba4",
+      "name": "openmhd-f01-split-aba542f-n16-regular-deforming-zero-ceb041",
+      "status": "finished",
+      "version": 1,
+      "workflow": "openmhd-f01-split-aba542f-n16-regular-deforming-zero-ceb041.1"
+    }
+  }
+}

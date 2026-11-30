@@ -1,0 +1,1432 @@
+{
+  "analyzer": "c6b1bde43bbe721857b129817519a593d37a93e254acf24bd46883ae58d7a70d",
+  "cases": {
+    "compact/n16-fresh-a-fixed-zero": {
+      "dimensional_divergence_rms": {
+        "cell_ls": 1.3827171700948881,
+        "face_limited": 1.941876740612818,
+        "face_mean": 2.0391308058302804
+      },
+      "input_artifacts": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 1002088,
+          "sha256": "757fe2cff089cba674c9fcdbe5d4452fafb168d8deff4cba0eea506c1915ff00"
+        },
+        "result.json": {
+          "bytes": 4628,
+          "sha256": "7b336323d79a29bfede8a9026ff4229bf6dd7230d38368b74fe2857e5408235e"
+        },
+        "trajectory.jsonl": {
+          "bytes": 334,
+          "sha256": "817c77e411108b672345b4f99cb0af7711ecc538dde0bd80daca2e971e5d6176"
+        }
+      },
+      "normalized_b_l1": 0.12227356661622361,
+      "protocol": "8c145121d00150e652d6f4bff16d6e5758f29e4a",
+      "schema": "openmhd-f01-fourier-audit-v1",
+      "selection": {
+        "mean": "zero",
+        "mesh": "fresh-a",
+        "motion": "fixed",
+        "n": 16,
+        "transport": "compact-curvature-corrected-donor-v1"
+      },
+      "source": "8c145121d00150e652d6f4bff16d6e5758f29e4a",
+      "spectral": {
+        "energy_fraction_off_mode": 0.0012258643831005106,
+        "max_abs_phase_radians": 0.13466222757859397,
+        "max_gain": 0.9540198596457244,
+        "max_reference_difference": 1.1102230246251565e-15,
+        "min_gain": 0.8930138654239343,
+        "modes": [
+          {
+            "amplitude_ratio": 0.9424393149488648,
+            "component": "x",
+            "phase_radians": -0.06634628944055287,
+            "wavevector": [
+              0,
+              1,
+              -1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.9540198596457244,
+            "component": "x",
+            "phase_radians": -0.022010305839521332,
+            "wavevector": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.9120285615121397,
+            "component": "y",
+            "phase_radians": 0.11147277730926596,
+            "wavevector": [
+              -1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.9298891286042451,
+            "component": "y",
+            "phase_radians": -0.06600552133648015,
+            "wavevector": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.928424000189691,
+            "component": "z",
+            "phase_radians": -0.04358961836920951,
+            "wavevector": [
+              1,
+              -1,
+              0
+            ]
+          },
+          {
+            "amplitude_ratio": 0.8930138654239343,
+            "component": "z",
+            "phase_radians": -0.13466222757859397,
+            "wavevector": [
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "normalized_energy_closure": 1.2605814460280551e-17,
+        "relative_off_mode_l2": 0.0038528461886470932,
+        "relative_potential_l2": 0.11004250248951353
+      },
+      "uuid": "377ef9ee-a705-4196-9794-c322641587c9"
+    },
+    "compact/n8-fresh-a-fixed-zero": {
+      "dimensional_divergence_rms": {
+        "cell_ls": 1.2944169077152328,
+        "face_limited": 2.948095556349744,
+        "face_mean": 1.6255191947713226
+      },
+      "input_artifacts": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127516,
+          "sha256": "fb31e49a2c739d90e2c06f21ac3be57a51f1440939abd61152c7d2ff0fa6222c"
+        },
+        "result.json": {
+          "bytes": 4645,
+          "sha256": "be7b251965fcf6e5a455866d1b4d04677dc5f8bbd1375dee1ec99343e5671096"
+        },
+        "trajectory.jsonl": {
+          "bytes": 333,
+          "sha256": "defff4c999f8b889d566f365feca2628a831c8080e92bec10bd2b582df96fb8c"
+        }
+      },
+      "normalized_b_l1": 0.5314455444566524,
+      "protocol": "8c145121d00150e652d6f4bff16d6e5758f29e4a",
+      "schema": "openmhd-f01-fourier-audit-v1",
+      "selection": {
+        "mean": "zero",
+        "mesh": "fresh-a",
+        "motion": "fixed",
+        "n": 8,
+        "transport": "compact-curvature-corrected-donor-v1"
+      },
+      "source": "8c145121d00150e652d6f4bff16d6e5758f29e4a",
+      "spectral": {
+        "energy_fraction_off_mode": 0.0006989799322858095,
+        "max_abs_phase_radians": 0.30443967995358706,
+        "max_gain": 0.7066700784343111,
+        "max_reference_difference": 1.0547118733938987e-15,
+        "min_gain": 0.4703053615436295,
+        "modes": [
+          {
+            "amplitude_ratio": 0.6587206825817145,
+            "component": "x",
+            "phase_radians": -0.14874600228795734,
+            "wavevector": [
+              0,
+              1,
+              -1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.7066700784343111,
+            "component": "x",
+            "phase_radians": -0.0509084041871131,
+            "wavevector": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.5357315380570019,
+            "component": "y",
+            "phase_radians": 0.25313290578418624,
+            "wavevector": [
+              -1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.5893964959804314,
+            "component": "y",
+            "phase_radians": -0.1483435971232786,
+            "wavevector": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.5696862584260055,
+            "component": "z",
+            "phase_radians": -0.09671346577552334,
+            "wavevector": [
+              1,
+              -1,
+              0
+            ]
+          },
+          {
+            "amplitude_ratio": 0.4703053615436295,
+            "component": "z",
+            "phase_radians": -0.30443967995358706,
+            "wavevector": [
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "normalized_energy_closure": 2.3334625259624435e-16,
+        "relative_off_mode_l2": 0.011650300950923263,
+        "relative_potential_l2": 0.4406611774445173
+      },
+      "uuid": "c2f6ddaf-7141-44b2-8e3d-6e09c5439c48"
+    },
+    "original/n16-fresh-a-fixed-zero": {
+      "dimensional_divergence_rms": {
+        "cell_ls": 1.1779613213342177,
+        "face_limited": 1.7194192667461021,
+        "face_mean": 1.7354691786344587
+      },
+      "input_artifacts": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 1001837,
+          "sha256": "c6c68b8ac0244b33c92847869f861274f861a6edfd6c9c08c6a0cb86a95fd99c"
+        },
+        "result.json": {
+          "bytes": 4096,
+          "sha256": "699f8806b764e99033d0be434de464f8fb97abbd675af99fd04708c5204b8185"
+        },
+        "trajectory.jsonl": {
+          "bytes": 334,
+          "sha256": "817c77e411108b672345b4f99cb0af7711ecc538dde0bd80daca2e971e5d6176"
+        }
+      },
+      "normalized_b_l1": 0.23351696694244223,
+      "protocol": "bc35d81047441c6a30054ea16df1834afe43524f",
+      "schema": "openmhd-f01-fourier-audit-v1",
+      "selection": {
+        "mean": "zero",
+        "mesh": "fresh-a",
+        "motion": "fixed",
+        "n": 16,
+        "transport": null
+      },
+      "source": "c3ff2b0b26de46ed725c56af252387ab89dea46e",
+      "spectral": {
+        "energy_fraction_off_mode": 0.0004895592341917539,
+        "max_abs_phase_radians": 0.07699774732061122,
+        "max_gain": 0.8544654539540625,
+        "max_reference_difference": 1.1102230246251565e-15,
+        "min_gain": 0.7198453934063047,
+        "modes": [
+          {
+            "amplitude_ratio": 0.8322032268359972,
+            "component": "x",
+            "phase_radians": -0.03756185765329755,
+            "wavevector": [
+              0,
+              1,
+              -1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.8544654539540625,
+            "component": "x",
+            "phase_radians": -0.012628833733833365,
+            "wavevector": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.7592481497933987,
+            "component": "y",
+            "phase_radians": 0.06353345815392757,
+            "wavevector": [
+              -1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.7891067107853569,
+            "component": "y",
+            "phase_radians": -0.03706480251904034,
+            "wavevector": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.7738020504425333,
+            "component": "z",
+            "phase_radians": -0.02397241100336862,
+            "wavevector": [
+              1,
+              -1,
+              0
+            ]
+          },
+          {
+            "amplitude_ratio": 0.7198453934063047,
+            "component": "z",
+            "phase_radians": -0.07699774732061122,
+            "wavevector": [
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "normalized_energy_closure": 3.364562125073268e-17,
+        "relative_off_mode_l2": 0.004878915065176453,
+        "relative_potential_l2": 0.22050611331848263
+      },
+      "uuid": "0b181a0a-10fe-4dd3-b208-10f3d6948f03"
+    },
+    "original/n16-fresh-b-comoving-imposed": {
+      "dimensional_divergence_rms": {
+        "cell_ls": 1.447769851659613,
+        "face_limited": 2.1876566576036236,
+        "face_mean": 2.164741534546151
+      },
+      "input_artifacts": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 1002118,
+          "sha256": "0a177f3670283b83cfdabe96a1c2364a705cac3aec4b45c590e7b15c24df48f0"
+        },
+        "result.json": {
+          "bytes": 4056,
+          "sha256": "e7fa72bed54aa1469d09618580d0fc14b93454208f588d42c9dfeb0ac79ed809"
+        },
+        "trajectory.jsonl": {
+          "bytes": 294,
+          "sha256": "78c60827cccd434a28af62ec4866431c3f97277278b2c9ce1d1aa0260c944794"
+        }
+      },
+      "normalized_b_l1": 0.02384135953285836,
+      "protocol": "bc35d81047441c6a30054ea16df1834afe43524f",
+      "schema": "openmhd-f01-fourier-audit-v1",
+      "selection": {
+        "mean": "imposed",
+        "mesh": "fresh-b",
+        "motion": "comoving",
+        "n": 16,
+        "transport": null
+      },
+      "source": "c3ff2b0b26de46ed725c56af252387ab89dea46e",
+      "spectral": {
+        "energy_fraction_off_mode": null,
+        "max_abs_phase_radians": 3.1015274294425915e-15,
+        "max_gain": 1.0000000000000007,
+        "max_reference_difference": 1.1102230246251565e-15,
+        "min_gain": 0.999999999999998,
+        "modes": [
+          {
+            "amplitude_ratio": 0.9999999999999998,
+            "component": "x",
+            "phase_radians": 4.3882155913731006e-16,
+            "wavevector": [
+              0,
+              1,
+              -1
+            ]
+          },
+          {
+            "amplitude_ratio": 1.0000000000000007,
+            "component": "x",
+            "phase_radians": -4.886448745241879e-17,
+            "wavevector": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 1.0000000000000004,
+            "component": "y",
+            "phase_radians": 3.1015274294425915e-15,
+            "wavevector": [
+              -1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.999999999999998,
+            "component": "y",
+            "phase_radians": 6.610525497644284e-16,
+            "wavevector": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.9999999999999987,
+            "component": "z",
+            "phase_radians": 9.853849819253224e-17,
+            "wavevector": [
+              1,
+              -1,
+              0
+            ]
+          },
+          {
+            "amplitude_ratio": 0.9999999999999993,
+            "component": "z",
+            "phase_radians": -1.2407673519309802e-16,
+            "wavevector": [
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "normalized_energy_closure": 6.0699068440197396e-30,
+        "relative_off_mode_l2": 1.8156650108115043e-15,
+        "relative_potential_l2": 5.370043446437637e-16
+      },
+      "uuid": "185bc603-bccd-49dd-96ab-81230f0bf1f4"
+    },
+    "original/n16-fresh-b-deforming-imposed": {
+      "dimensional_divergence_rms": {
+        "cell_ls": 0.7998920490184294,
+        "face_limited": 1.1627504884258444,
+        "face_mean": 1.7730594990556303
+      },
+      "input_artifacts": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 1002757,
+          "sha256": "f6e07a40ff9cec8ca61c2f6a10f190be38d585d905f57711edc3e61e63fc2580"
+        },
+        "result.json": {
+          "bytes": 4134,
+          "sha256": "29b1086628ceb3291732d77b96804365becfe7cea13f2d7f88c4f960cd4801d8"
+        },
+        "trajectory.jsonl": {
+          "bytes": 73088,
+          "sha256": "73d4734d99ee864c959634068540dc23c4c1ca570788c46e95d584b5647091bb"
+        }
+      },
+      "normalized_b_l1": 0.23045004959829266,
+      "protocol": "bc35d81047441c6a30054ea16df1834afe43524f",
+      "schema": "openmhd-f01-fourier-audit-v1",
+      "selection": {
+        "mean": "imposed",
+        "mesh": "fresh-b",
+        "motion": "deforming",
+        "n": 16,
+        "transport": null
+      },
+      "source": "c3ff2b0b26de46ed725c56af252387ab89dea46e",
+      "spectral": {
+        "energy_fraction_off_mode": 0.004497553004915279,
+        "max_abs_phase_radians": 0.08152696341247227,
+        "max_gain": 0.8553874616807738,
+        "max_reference_difference": 1.0824674490095276e-15,
+        "min_gain": 0.7220100890213217,
+        "modes": [
+          {
+            "amplitude_ratio": 0.8315683413376774,
+            "component": "x",
+            "phase_radians": -0.041893354225797444,
+            "wavevector": [
+              0,
+              1,
+              -1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.8553874616807738,
+            "component": "x",
+            "phase_radians": -0.01115025818190573,
+            "wavevector": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.7615283627350816,
+            "component": "y",
+            "phase_radians": 0.06970562371232202,
+            "wavevector": [
+              -1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.7934072712813847,
+            "component": "y",
+            "phase_radians": -0.04005205431987291,
+            "wavevector": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.785075010369847,
+            "component": "z",
+            "phase_radians": -0.02678922994528599,
+            "wavevector": [
+              1,
+              -1,
+              0
+            ]
+          },
+          {
+            "amplitude_ratio": 0.7220100890213217,
+            "component": "z",
+            "phase_radians": -0.08152696341247227,
+            "wavevector": [
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "normalized_energy_closure": 4.5975552705086465e-17,
+        "relative_off_mode_l2": 0.014628532404284699,
+        "relative_potential_l2": 0.21812860046852983
+      },
+      "uuid": "e83c53fb-d5b2-458f-9932-515849890752"
+    },
+    "original/n32-fresh-a-fixed-zero": {
+      "dimensional_divergence_rms": {
+        "cell_ls": 0.7746764928265589,
+        "face_limited": 0.98189835237697,
+        "face_mean": 1.6975310891533768
+      },
+      "input_artifacts": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 7986041,
+          "sha256": "e2888e574335f8afce063fb936c39072ba9e771a5847e1bc6f45e1485405364d"
+        },
+        "result.json": {
+          "bytes": 4118,
+          "sha256": "a57deef8e22a236814e6ee27b6241b2c5f417e3ec94101bf91e0dfeea28baefd"
+        },
+        "trajectory.jsonl": {
+          "bytes": 335,
+          "sha256": "f7c51345dcf2d25e85637fac6e45eb897dbbc04948bcd129f0beb3ab739a8fec"
+        }
+      },
+      "normalized_b_l1": 0.03999488579723358,
+      "protocol": "bc35d81047441c6a30054ea16df1834afe43524f",
+      "schema": "openmhd-f01-fourier-audit-v1",
+      "selection": {
+        "mean": "zero",
+        "mesh": "fresh-a",
+        "motion": "fixed",
+        "n": 32,
+        "transport": null
+      },
+      "source": "c3ff2b0b26de46ed725c56af252387ab89dea46e",
+      "spectral": {
+        "energy_fraction_off_mode": 0.0007394655793983307,
+        "max_abs_phase_radians": 0.032412741148632004,
+        "max_gain": 0.9796439373660134,
+        "max_reference_difference": 1.2906342661267445e-15,
+        "min_gain": 0.9540879186316776,
+        "modes": [
+          {
+            "amplitude_ratio": 0.9759471388242654,
+            "component": "x",
+            "phase_radians": -0.01611844544051958,
+            "wavevector": [
+              0,
+              1,
+              -1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.9796439373660134,
+            "component": "x",
+            "phase_radians": -0.005308647591108204,
+            "wavevector": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.9625752221824383,
+            "component": "y",
+            "phase_radians": 0.02685171115852938,
+            "wavevector": [
+              -1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.969855666053084,
+            "component": "y",
+            "phase_radians": -0.015563299325513383,
+            "wavevector": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.9688063711350159,
+            "component": "z",
+            "phase_radians": -0.010266941049525533,
+            "wavevector": [
+              1,
+              -1,
+              0
+            ]
+          },
+          {
+            "amplitude_ratio": 0.9540879186316776,
+            "component": "z",
+            "phase_radians": -0.032412741148632004,
+            "wavevector": [
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "normalized_energy_closure": 8.009423178262104e-17,
+        "relative_off_mode_l2": 0.0010357239055046187,
+        "relative_potential_l2": 0.038087723759627566
+      },
+      "uuid": "8baee3b9-20c0-4b04-97f6-7d62e8faa22f"
+    },
+    "original/n32-fresh-b-comoving-imposed": {
+      "dimensional_divergence_rms": {
+        "cell_ls": 0.801435739072276,
+        "face_limited": 1.0206316608500954,
+        "face_mean": 1.762965779834696
+      },
+      "input_artifacts": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 7981108,
+          "sha256": "11caf6a9118dc0620e176c64c3736f00ff3dbc7d4881c0a6698a187cfe3cae9a"
+        },
+        "result.json": {
+          "bytes": 4022,
+          "sha256": "070e01cfeb19b726e67b20ff7150ef5a8a2db064d23ada9f058918980ff77d60"
+        },
+        "trajectory.jsonl": {
+          "bytes": 295,
+          "sha256": "92df583b0045635f7a92d3dd749e98040ca56c848965bfcb839c6d9d8357f00c"
+        }
+      },
+      "normalized_b_l1": 0.005447809948733926,
+      "protocol": "bc35d81047441c6a30054ea16df1834afe43524f",
+      "schema": "openmhd-f01-fourier-audit-v1",
+      "selection": {
+        "mean": "imposed",
+        "mesh": "fresh-b",
+        "motion": "comoving",
+        "n": 32,
+        "transport": null
+      },
+      "source": "c3ff2b0b26de46ed725c56af252387ab89dea46e",
+      "spectral": {
+        "energy_fraction_off_mode": null,
+        "max_abs_phase_radians": 3.637965579463152e-15,
+        "max_gain": 1.000000000000008,
+        "max_reference_difference": 1.1657341758564144e-15,
+        "min_gain": 0.999999999999997,
+        "modes": [
+          {
+            "amplitude_ratio": 1.000000000000008,
+            "component": "x",
+            "phase_radians": -3.637965579463152e-15,
+            "wavevector": [
+              0,
+              1,
+              -1
+            ]
+          },
+          {
+            "amplitude_ratio": 1.0000000000000018,
+            "component": "x",
+            "phase_radians": 1.2890240985765343e-15,
+            "wavevector": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.999999999999997,
+            "component": "y",
+            "phase_radians": 1.618278531098508e-17,
+            "wavevector": [
+              -1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 1.000000000000002,
+            "component": "y",
+            "phase_radians": -2.6023240707695253e-16,
+            "wavevector": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 1.0000000000000002,
+            "component": "z",
+            "phase_radians": 2.778709594437161e-16,
+            "wavevector": [
+              1,
+              -1,
+              0
+            ]
+          },
+          {
+            "amplitude_ratio": 0.9999999999999989,
+            "component": "z",
+            "phase_radians": 4.969922319241612e-16,
+            "wavevector": [
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "normalized_energy_closure": 3.252969952241352e-29,
+        "relative_off_mode_l2": 4.065179207451814e-15,
+        "relative_potential_l2": 5.347859317293795e-16
+      },
+      "uuid": "1d579f33-b90d-4588-906a-52fae0d459ff"
+    },
+    "original/n32-fresh-b-deforming-imposed": {
+      "dimensional_divergence_rms": {
+        "cell_ls": 0.5021128758165783,
+        "face_limited": 0.5781079676894159,
+        "face_mean": 1.9992228502873188
+      },
+      "input_artifacts": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 7995726,
+          "sha256": "f8e3ae00162a1edc3ed80ba07b48375b7ac8f848787176360e7e13814ea94085"
+        },
+        "result.json": {
+          "bytes": 4142,
+          "sha256": "35fa4e117685ed7a7f524614d43c4d113afec7440aeb51768ef6aa555ac06fd1"
+        },
+        "trajectory.jsonl": {
+          "bytes": 154606,
+          "sha256": "0bda756da7eeeffd3e8f52f5b9a1e51650a566380519f2e526dc0e963600a595"
+        }
+      },
+      "normalized_b_l1": 0.04017351790538909,
+      "protocol": "bc35d81047441c6a30054ea16df1834afe43524f",
+      "schema": "openmhd-f01-fourier-audit-v1",
+      "selection": {
+        "mean": "imposed",
+        "mesh": "fresh-b",
+        "motion": "deforming",
+        "n": 32,
+        "transport": null
+      },
+      "source": "c3ff2b0b26de46ed725c56af252387ab89dea46e",
+      "spectral": {
+        "energy_fraction_off_mode": 0.008726408576056726,
+        "max_abs_phase_radians": 0.03405267469582102,
+        "max_gain": 0.9802829016418104,
+        "max_reference_difference": 1.4016565685892601e-15,
+        "min_gain": 0.95478842972565,
+        "modes": [
+          {
+            "amplitude_ratio": 0.9762459015130098,
+            "component": "x",
+            "phase_radians": -0.01700867518154712,
+            "wavevector": [
+              0,
+              1,
+              -1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.9802829016418104,
+            "component": "x",
+            "phase_radians": -0.0051965637003505896,
+            "wavevector": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.9630366902046856,
+            "component": "y",
+            "phase_radians": 0.028444162702409008,
+            "wavevector": [
+              -1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.9705332692791727,
+            "component": "y",
+            "phase_radians": -0.016612462286119466,
+            "wavevector": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.9701482269079358,
+            "component": "z",
+            "phase_radians": -0.011282934065557982,
+            "wavevector": [
+              1,
+              -1,
+              0
+            ]
+          },
+          {
+            "amplitude_ratio": 0.95478842972565,
+            "component": "z",
+            "phase_radians": -0.03405267469582102,
+            "wavevector": [
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "normalized_energy_closure": 2.5642483371531573e-17,
+        "relative_off_mode_l2": 0.003574689267598065,
+        "relative_potential_l2": 0.03826665711024317
+      },
+      "uuid": "8e37f188-f6ea-438e-9b53-4e1514f00d24"
+    },
+    "original/n8-fresh-a-fixed-zero": {
+      "dimensional_divergence_rms": {
+        "cell_ls": 0.5588292938537317,
+        "face_limited": 1.1456522469698878,
+        "face_mean": 0.7024827458521073
+      },
+      "input_artifacts": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127321,
+          "sha256": "803a4424dae267e29522b9e9e60554c7a1ff8b90932dded5e3f965dc636f1e17"
+        },
+        "result.json": {
+          "bytes": 4109,
+          "sha256": "a5f85b7606df3e89fb7ddfe45136d81393d37abaed5399017cc5cde11bad8df5"
+        },
+        "trajectory.jsonl": {
+          "bytes": 333,
+          "sha256": "defff4c999f8b889d566f365feca2628a831c8080e92bec10bd2b582df96fb8c"
+        }
+      },
+      "normalized_b_l1": 0.805080918227168,
+      "protocol": "bc35d81047441c6a30054ea16df1834afe43524f",
+      "schema": "openmhd-f01-fourier-audit-v1",
+      "selection": {
+        "mean": "zero",
+        "mesh": "fresh-a",
+        "motion": "fixed",
+        "n": 8,
+        "transport": null
+      },
+      "source": "c3ff2b0b26de46ed725c56af252387ab89dea46e",
+      "spectral": {
+        "energy_fraction_off_mode": 0.00018661957165575928,
+        "max_abs_phase_radians": 0.3057229389065997,
+        "max_gain": 0.3719424520220429,
+        "max_reference_difference": 1.0547118733938987e-15,
+        "min_gain": 0.14264481554832217,
+        "modes": [
+          {
+            "amplitude_ratio": 0.3263607464087047,
+            "component": "x",
+            "phase_radians": 0.15637981959590208,
+            "wavevector": [
+              0,
+              1,
+              -1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.3719424520220429,
+            "component": "x",
+            "phase_radians": 0.05359049899002048,
+            "wavevector": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.1908338067149632,
+            "component": "y",
+            "phase_radians": -0.2610704647436155,
+            "wavevector": [
+              -1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.23369492387002866,
+            "component": "y",
+            "phase_radians": 0.16306030784422038,
+            "wavevector": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.20201955451723574,
+            "component": "z",
+            "phase_radians": 0.1080403230646543,
+            "wavevector": [
+              1,
+              -1,
+              0
+            ]
+          },
+          {
+            "amplitude_ratio": 0.14264481554832217,
+            "component": "z",
+            "phase_radians": 0.3057229389065997,
+            "wavevector": [
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "normalized_energy_closure": 2.499519574530315e-16,
+        "relative_off_mode_l2": 0.010443419182107085,
+        "relative_potential_l2": 0.7644764583870203
+      },
+      "uuid": "a67ff4d7-cf6d-41ed-bdeb-2efb482125b8"
+    },
+    "original/n8-fresh-b-comoving-imposed": {
+      "dimensional_divergence_rms": {
+        "cell_ls": 2.150106830720006,
+        "face_limited": 5.153609978014507,
+        "face_mean": 2.644241586146835
+      },
+      "input_artifacts": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127715,
+          "sha256": "550409386a8b372bfdbb49f2d96a767bb28e31bdffb22eaafc2511ed013ee1ab"
+        },
+        "result.json": {
+          "bytes": 4032,
+          "sha256": "60457635039f6469200b973465b339042003d62cba2e9b538406c495e57da720"
+        },
+        "trajectory.jsonl": {
+          "bytes": 293,
+          "sha256": "e2128a8a96cabbaf68f409720835ef73b39f417982e2f96ea0edf92c4c0ec70b"
+        }
+      },
+      "normalized_b_l1": 0.16982090194305524,
+      "protocol": "bc35d81047441c6a30054ea16df1834afe43524f",
+      "schema": "openmhd-f01-fourier-audit-v1",
+      "selection": {
+        "mean": "imposed",
+        "mesh": "fresh-b",
+        "motion": "comoving",
+        "n": 8,
+        "transport": null
+      },
+      "source": "c3ff2b0b26de46ed725c56af252387ab89dea46e",
+      "spectral": {
+        "energy_fraction_off_mode": null,
+        "max_abs_phase_radians": 5.668997022176229e-16,
+        "max_gain": 1.0000000000000007,
+        "max_reference_difference": 9.43689570931383e-16,
+        "min_gain": 0.9999999999999992,
+        "modes": [
+          {
+            "amplitude_ratio": 0.9999999999999996,
+            "component": "x",
+            "phase_radians": 5.170828599198937e-16,
+            "wavevector": [
+              0,
+              1,
+              -1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.9999999999999992,
+            "component": "x",
+            "phase_radians": -9.73592696294491e-18,
+            "wavevector": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.9999999999999996,
+            "component": "y",
+            "phase_radians": -1.8354915384832318e-16,
+            "wavevector": [
+              -1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.9999999999999997,
+            "component": "y",
+            "phase_radians": 2.8188776749345057e-16,
+            "wavevector": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.9999999999999997,
+            "component": "z",
+            "phase_radians": 5.668997022176229e-16,
+            "wavevector": [
+              1,
+              -1,
+              0
+            ]
+          },
+          {
+            "amplitude_ratio": 1.0000000000000007,
+            "component": "z",
+            "phase_radians": 5.651810895133138e-17,
+            "wavevector": [
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "normalized_energy_closure": 2.4225088398080944e-30,
+        "relative_off_mode_l2": 1.2144087918471834e-15,
+        "relative_potential_l2": 5.344676195831702e-16
+      },
+      "uuid": "f1fde0b3-baf2-4c26-a721-da5c817834bd"
+    },
+    "original/n8-fresh-b-deforming-imposed": {
+      "dimensional_divergence_rms": {
+        "cell_ls": 0.412880140543558,
+        "face_limited": 0.7963494885649913,
+        "face_mean": 0.6589211486321562
+      },
+      "input_artifacts": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127573,
+          "sha256": "d3dc074d5c6f56753fd901d7c17776ad0b7ee5b7452137a9de66a991a459df85"
+        },
+        "result.json": {
+          "bytes": 4096,
+          "sha256": "f12669224e088c5e8c8ef7ef141461afe6af6eb9cc6ee78647049214c98a58cc"
+        },
+        "trajectory.jsonl": {
+          "bytes": 35631,
+          "sha256": "41aae581827e88860ed2afea532d1fadd30d1f6732ece9ff80bf9516da980496"
+        }
+      },
+      "normalized_b_l1": 0.7974881313187251,
+      "protocol": "bc35d81047441c6a30054ea16df1834afe43524f",
+      "schema": "openmhd-f01-fourier-audit-v1",
+      "selection": {
+        "mean": "imposed",
+        "mesh": "fresh-b",
+        "motion": "deforming",
+        "n": 8,
+        "transport": null
+      },
+      "source": "c3ff2b0b26de46ed725c56af252387ab89dea46e",
+      "spectral": {
+        "energy_fraction_off_mode": 0.0006463340952083136,
+        "max_abs_phase_radians": 0.30867101869429436,
+        "max_gain": 0.3731734708444879,
+        "max_reference_difference": 8.881784197001252e-16,
+        "min_gain": 0.14457013023678034,
+        "modes": [
+          {
+            "amplitude_ratio": 0.31716035301535744,
+            "component": "x",
+            "phase_radians": 0.14665563559860842,
+            "wavevector": [
+              0,
+              1,
+              -1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.3731734708444879,
+            "component": "x",
+            "phase_radians": 0.0565025548133563,
+            "wavevector": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.1940163705408506,
+            "component": "y",
+            "phase_radians": -0.2444271925651589,
+            "wavevector": [
+              -1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.24067051754012495,
+            "component": "y",
+            "phase_radians": 0.15111686245355016,
+            "wavevector": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.2238789451321517,
+            "component": "z",
+            "phase_radians": 0.10360522357048983,
+            "wavevector": [
+              1,
+              -1,
+              0
+            ]
+          },
+          {
+            "amplitude_ratio": 0.14457013023678034,
+            "component": "z",
+            "phase_radians": 0.30867101869429436,
+            "wavevector": [
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "normalized_energy_closure": 3.064696846518208e-17,
+        "relative_off_mode_l2": 0.01931211992153181,
+        "relative_potential_l2": 0.7596287904494182
+      },
+      "uuid": "74a1c381-68f5-4d99-8d0f-ca61fc02be41"
+    },
+    "quadratic/n16-fresh-a-fixed-zero": {
+      "dimensional_divergence_rms": {
+        "cell_ls": 1.2180974870896923,
+        "face_limited": 1.7346108180849344,
+        "face_mean": 1.7927420405365477
+      },
+      "input_artifacts": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 1001898,
+          "sha256": "2bd933e3e70f99f121ebaa6b7f9d1101d01a93a3fdf31751f4e3fb4eeaacad76"
+        },
+        "result.json": {
+          "bytes": 4582,
+          "sha256": "39f174996f52bf233175905705471d45b13778a77452aec78c04ad4ca7758276"
+        },
+        "trajectory.jsonl": {
+          "bytes": 334,
+          "sha256": "817c77e411108b672345b4f99cb0af7711ecc538dde0bd80daca2e971e5d6176"
+        }
+      },
+      "normalized_b_l1": 0.21270842385474656,
+      "protocol": "e7ec5905962ea1e3d3b7bcc2aa53e9ae31be4251",
+      "schema": "openmhd-f01-fourier-audit-v1",
+      "selection": {
+        "mean": "zero",
+        "mesh": "fresh-a",
+        "motion": "fixed",
+        "n": 16,
+        "transport": "quadratic-face-v1"
+      },
+      "source": "e7ec5905962ea1e3d3b7bcc2aa53e9ae31be4251",
+      "spectral": {
+        "energy_fraction_off_mode": 0.0005093033840923664,
+        "max_abs_phase_radians": 0.12090164346589442,
+        "max_gain": 0.8705401220839788,
+        "max_reference_difference": 1.1102230246251565e-15,
+        "min_gain": 0.7630478268983993,
+        "modes": [
+          {
+            "amplitude_ratio": 0.8556049670796267,
+            "component": "x",
+            "phase_radians": 0.06121728741481612,
+            "wavevector": [
+              0,
+              1,
+              -1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.8705401220839788,
+            "component": "x",
+            "phase_radians": 0.02040585725834058,
+            "wavevector": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.7949031572140759,
+            "component": "y",
+            "phase_radians": -0.10123532633245927,
+            "wavevector": [
+              -1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.8139309442458074,
+            "component": "y",
+            "phase_radians": 0.06147597470686926,
+            "wavevector": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.7962626029863117,
+            "component": "z",
+            "phase_radians": 0.041711888014219524,
+            "wavevector": [
+              1,
+              -1,
+              0
+            ]
+          },
+          {
+            "amplitude_ratio": 0.7630478268983993,
+            "component": "z",
+            "phase_radians": 0.12090164346589442,
+            "wavevector": [
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "normalized_energy_closure": 4.091638218025124e-17,
+        "relative_off_mode_l2": 0.004507642950689138,
+        "relative_potential_l2": 0.19973824399169884
+      },
+      "uuid": "360b5be8-dba8-4cf8-801b-d8b440caea72"
+    },
+    "quadratic/n8-fresh-a-fixed-zero": {
+      "dimensional_divergence_rms": {
+        "cell_ls": 0.6472147088460873,
+        "face_limited": 0.9854551712431351,
+        "face_mean": 0.8087050654472736
+      },
+      "input_artifacts": {
+        "native.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "observations.npz": {
+          "bytes": 127344,
+          "sha256": "8d33f299bb86b604cea6b50bd4d547899e613f0d379e399194ab987669c1b410"
+        },
+        "result.json": {
+          "bytes": 4598,
+          "sha256": "3a5d7626a06ae1353cc35e5751e036661ed5149d355656cc3e414ab1bb8f61c4"
+        },
+        "trajectory.jsonl": {
+          "bytes": 333,
+          "sha256": "defff4c999f8b889d566f365feca2628a831c8080e92bec10bd2b582df96fb8c"
+        }
+      },
+      "normalized_b_l1": 0.7969479711628957,
+      "protocol": "e7ec5905962ea1e3d3b7bcc2aa53e9ae31be4251",
+      "schema": "openmhd-f01-fourier-audit-v1",
+      "selection": {
+        "mean": "zero",
+        "mesh": "fresh-a",
+        "motion": "fixed",
+        "n": 8,
+        "transport": "quadratic-face-v1"
+      },
+      "source": "e7ec5905962ea1e3d3b7bcc2aa53e9ae31be4251",
+      "spectral": {
+        "energy_fraction_off_mode": 0.00023330343045854438,
+        "max_abs_phase_radians": 0.760707530398372,
+        "max_gain": 0.4095765254698825,
+        "max_reference_difference": 1.0547118733938987e-15,
+        "min_gain": 0.18459815009854813,
+        "modes": [
+          {
+            "amplitude_ratio": 0.3721299309726678,
+            "component": "x",
+            "phase_radians": 0.3824932092051784,
+            "wavevector": [
+              0,
+              1,
+              -1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.4095765254698825,
+            "component": "x",
+            "phase_radians": 0.129582554409841,
+            "wavevector": [
+              0,
+              1,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.23403845375320806,
+            "component": "y",
+            "phase_radians": -0.6335616050929581,
+            "wavevector": [
+              -1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.2744146904723532,
+            "component": "y",
+            "phase_radians": 0.38860029845887983,
+            "wavevector": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "amplitude_ratio": 0.23735656871159352,
+            "component": "z",
+            "phase_radians": 0.2577855681319651,
+            "wavevector": [
+              1,
+              -1,
+              0
+            ]
+          },
+          {
+            "amplitude_ratio": 0.18459815009854813,
+            "component": "z",
+            "phase_radians": 0.760707530398372,
+            "wavevector": [
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "normalized_energy_closure": 5.189282767745997e-17,
+        "relative_off_mode_l2": 0.011520385354858366,
+        "relative_potential_l2": 0.7542345871351228
+      },
+      "uuid": "7caefcb8-65d8-4448-b685-aeb7bb36e9f8"
+    }
+  },
+  "inputs": {
+    "compact": "5ec4bf3168094aae42f4e60e80dc40fed59b38bebbe880ded21805b36c29866b",
+    "quadratic": "ac30f9f7f1ebacb66540ebe5b2185a962fc12b6855d9424c82979886bd310e60"
+  },
+  "runtime": {
+    "numpy": "2.5.2",
+    "python": "3.13.14"
+  },
+  "schema": "openmhd-f01-fourier-campaign-v1",
+  "verifier": "27953eb48a9fb9e411886280bf17c8518aa3ec375d70a6b2f459c93f32f2b66a"
+}

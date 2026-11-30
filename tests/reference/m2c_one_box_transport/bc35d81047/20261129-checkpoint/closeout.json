@@ -1,0 +1,97 @@
+{
+  "checkpoint_index_sha256": "de3b443a3ff93756ed2d0318562bd36021fa0687a43b0deba91c9b2eb8ab17c6",
+  "complete_endpoint_count": 65,
+  "failed_backend_jobs": {
+    "n32-fresh-a-deforming-imposed": {
+      "backend_numeric_exit_code": null,
+      "command_fragment": "timeout 7200 python3 -B m2c_one_box.py",
+      "elapsed_seconds": 7204.0,
+      "finished_utc": "2026-11-29T13:01:24Z",
+      "job_uuid": "c6463777-c17d-4011-8870-9d70db2806ed",
+      "source_logs_sha256": "545619e0fb327e5d44f552ac6bd254be07205fc527c67a7917dda4331be49e32",
+      "started_utc": "2026-11-29T11:01:20Z",
+      "status": "failed",
+      "workflow_uuid": "d37e1da3-8243-44bd-9965-97d845f34cbe"
+    },
+    "n32-fresh-a-deforming-zero": {
+      "backend_numeric_exit_code": null,
+      "command_fragment": "timeout 7200 python3 -B m2c_one_box.py",
+      "elapsed_seconds": 7203.0,
+      "finished_utc": "2026-11-29T13:01:38Z",
+      "job_uuid": "c3ae7b2d-beba-470f-ba55-14d24f246c8e",
+      "source_logs_sha256": "a6bff6891bc3a22ffbc1cb880145d510ae02663755dc8273ca76abe99a181e5e",
+      "started_utc": "2026-11-29T11:01:35Z",
+      "status": "failed",
+      "workflow_uuid": "c397a3cc-5b3b-4a9f-8666-182615051f19"
+    },
+    "n32-fresh-b-deforming-zero": {
+      "backend_numeric_exit_code": null,
+      "command_fragment": "timeout 7200 python3 -B m2c_one_box.py",
+      "elapsed_seconds": 7206.0,
+      "finished_utc": "2026-11-29T13:02:57Z",
+      "job_uuid": "cb3ce073-6650-400c-a614-69841e343519",
+      "source_logs_sha256": "293a1bf8aa1478ecfc4123fdf77ae75e76a21a45615dc2ab4181e0a859aeb5da",
+      "started_utc": "2026-11-29T11:02:51Z",
+      "status": "failed",
+      "workflow_uuid": "0b709957-e281-48fc-8039-fc5320fbe835"
+    },
+    "n32-original-deforming-imposed": {
+      "backend_numeric_exit_code": null,
+      "command_fragment": "timeout 7200 python3 -B m2c_one_box.py",
+      "elapsed_seconds": 7204.0,
+      "finished_utc": "2026-11-29T13:00:07Z",
+      "job_uuid": "62d01bcf-3a0d-4336-90ba-637a26a0c761",
+      "source_logs_sha256": "07168e6df81074422a629cb7d098a0d8e296fa1faece75030d1f4411f5522a96",
+      "started_utc": "2026-11-29T11:00:03Z",
+      "status": "failed",
+      "workflow_uuid": "f0553ef0-9333-46a5-a488-f795e7d9e2a3"
+    },
+    "n32-original-deforming-zero": {
+      "backend_numeric_exit_code": null,
+      "command_fragment": "timeout 7200 python3 -B m2c_one_box.py",
+      "elapsed_seconds": 7204.0,
+      "finished_utc": "2026-11-29T12:59:52Z",
+      "job_uuid": "ee4ce28d-a0a1-4503-9913-ab461c3b442a",
+      "source_logs_sha256": "07840bc552aef8518fe94e48096b3f4155a14ba7e366f177a59774793708c6fc",
+      "started_utc": "2026-11-29T10:59:48Z",
+      "status": "failed",
+      "workflow_uuid": "acc3a0ee-b77e-486a-99da-670b663aa6db"
+    },
+    "n32-regular-deforming-imposed": {
+      "backend_numeric_exit_code": null,
+      "command_fragment": "timeout 7200 python3 -B m2c_one_box.py",
+      "elapsed_seconds": 7203.0,
+      "finished_utc": "2026-11-29T12:58:10Z",
+      "job_uuid": "f0d5c618-682b-415e-b728-6975ad061c36",
+      "source_logs_sha256": "4a25308dd12320e83de353b4de8345fb157224fab5832aab9220e9292b92df49",
+      "started_utc": "2026-11-29T10:58:07Z",
+      "status": "failed",
+      "workflow_uuid": "59c84c6d-6727-4d56-a862-c449796b79c0"
+    },
+    "n32-regular-deforming-zero": {
+      "backend_numeric_exit_code": null,
+      "command_fragment": "timeout 7200 python3 -B m2c_one_box.py",
+      "elapsed_seconds": 7204.0,
+      "finished_utc": "2026-11-29T12:57:51Z",
+      "job_uuid": "a4cd0b29-3b9c-4e4b-b2fc-4e54e757a1a0",
+      "source_logs_sha256": "ae9ade46a47395a4375b52a15fa06bf326b26f4872ffdfeff4186711484a18d3",
+      "started_utc": "2026-11-29T10:57:47Z",
+      "status": "failed",
+      "workflow_uuid": "dc85dd90-ecdf-4e24-87e6-a8cfd4ab2a08"
+    }
+  },
+  "observed_utc": "2026-11-29T13:03:39.928091+00:00",
+  "original_campaign_case_count": 72,
+  "preexisting_queue": {
+    "created": 25,
+    "pending": 14,
+    "queued": 1
+  },
+  "running_project_workflows": 0,
+  "schema": "openmhd-f01-pause-closeout-v1",
+  "terminal_counts": {
+    "failed": 7,
+    "finished": 1
+  },
+  "workflow_mutations_during_drain": 0
+}

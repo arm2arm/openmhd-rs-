@@ -83,6 +83,7 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
     kind = parser.add_mutually_exclusive_group()
+    kind.add_argument("--one-box-transport", action="store_true")
     kind.add_argument("--kinetic-circuit", action="store_true")
     kind.add_argument("--kinetic-planes", action="store_true")
     kind.add_argument("--kinetic-vertex", action="store_true")
@@ -95,7 +96,9 @@ if __name__ == "__main__":
     kind.add_argument("--kinetic-contact", action="store_true")
     kind.add_argument("--prescribed-motion", action="store_true")
     args = parser.parse_args()
-    if args.oblique_wave_indexed_geometry:
+    if args.one_box_transport:
+        main(example="m2c-one-box")
+    elif args.oblique_wave_indexed_geometry:
         main(example="m2c-alfven", features=("moving-mesh/large-geometry-budget",),
              related_packages=("moving-mesh",), unit_prefix=("moving3::", "three_d::"),
              additional_suites=("geometry3_analytic", "geometry3_controls", "parallel_geometry3",

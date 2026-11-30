@@ -1230,6 +1230,10 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > put in our roadmap and milestone
 
+**11:57:05 · Orca**
+
+> sace current state of Research,  we will continue next week.  complete only current running  jobs .
+
 **13:55:29 · Orca**
 
 > explain formalism in slides with formulas,  only formalism,
@@ -1245,3 +1249,33 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **15:09:44 · Orca**
 
 > add movie os voronoi 2d and 3d  images as well
+
+**22:40:18 · Orca**
+
+> hiw dar are u with goal?
+
+## 2026-11-30
+
+**00:39:42 · Orca (logged)**
+
+> what is the bottleneck of our development? why our goals we are achieving soo slow?
+
+**00:39:42 · Orca (logged)**
+
+> we are going  to stop laptop
+
+**08:48:17 · Orca (logged)**
+
+> ok continue
+
+**10:45:28 · Orca (logged)**
+
+> continue
+
+**11:25:52 · Orca (logged)**
+
+> so what is the current status`?
+
+**11:33:41 · Orca (logged)**
+
+> so whats the next? can you review and merge?

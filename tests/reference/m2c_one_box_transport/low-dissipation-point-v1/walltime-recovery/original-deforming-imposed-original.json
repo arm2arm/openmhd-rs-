@@ -1,0 +1,23 @@
+{
+  "accepted_steps": 417,
+  "archive": {
+    "bytes": 44513,
+    "members": 11,
+    "name": "original-deforming-imposed-original.tar.gz",
+    "sha256": "b8a0c2570095e3f6a1d88157ec8f47858a701baa3589903b28625d05ee7adda6"
+  },
+  "blocked_absent": [
+    "observations.npz",
+    "result.json"
+  ],
+  "command_timing_consistent_with_timeout": true,
+  "eligible": true,
+  "jobs": {
+    "249c981d-f1de-445a-b543-dc8e7b15208d": 7203.0
+  },
+  "model_time": 0.7933444549456923,
+  "numeric_exit_codes": [],
+  "original": "d1843abd-e87f-4bf3-a42a-dd6edfd77f3c",
+  "outcome": "failed",
+  "workflow": "openmhd-f01-low-diss-matrix-535cd07aaff767cc.1"
+}

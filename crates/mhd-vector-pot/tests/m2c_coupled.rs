@@ -7,6 +7,8 @@ use std::collections::BTreeMap;
 mod event;
 #[path = "m2c_coupled/irregular_spatial.rs"]
 mod irregular_spatial;
+#[path = "m2c_coupled/kinematic.rs"]
+mod kinematic_transport;
 #[path = "m2c_coupled/ledger.rs"]
 mod ledger;
 #[path = "m2c_coupled/material.rs"]

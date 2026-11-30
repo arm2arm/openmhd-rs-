@@ -83,6 +83,12 @@ The gas and magnetic potential evolved together to time 1/32. The relative L1 er
 
 With the fluid initially at rest, the double-harmonic field reached 0.522% error at 32³ against the stationary solution. Shifting the reference by the other run’s fluid velocity gave 19.6% error. The half-timestep run recovered the same phase distinction. [Stationary field, 3D plot and raw measurements](galaxy/M2C_STATIONARY_HELIX.md#measured-laboratory-frame-field) · [Illustrated comparison, page 29](OVERVIEW.pdf#page=29).
 
+### Magnetic transport after one box crossing
+
+![Native magnetic field, analytic cell averages and vector errors on three cuts through a deforming periodic 3D Voronoi mesh](images/m2c_moving/f01-deforming-n8.png)
+
+The same three sections show the evolved vertical field, its cell-average reference and the magnitude of the full vector error. On the 8³ jittered mesh the field is visibly damped after 121 steps. The full-volume relative error is 0.796. After refining to 16³ it fell to 0.230. The convergence study also measures all three divergence operators on finer meshes. [16³ field comparison](images/m2c_moving/f01-deforming-n16.png) · [F01 measurements and original REANA outputs](../benchmarks/m2/advection/EVOLUTION.md#measured-full-crossing-fields)
+
 ### Time accuracy on a deforming mesh
 
 ![Magnetic-field timestep error for the translating and stationary helices on 216 deforming cells](galaxy/results/m2c_temporal/9d1c92a4f8/temporal-6.png)

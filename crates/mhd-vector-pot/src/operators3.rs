@@ -78,33 +78,43 @@ fn sub(a: Vec3, b: Vec3) -> Vec3 {
     std::array::from_fn(|i| a[i] - b[i])
 }
 
-/// Recover a compact linear slope after removing the curvature estimated on
-/// the quadratic stencil about the same centroid. Both fits use point samples.
+/// Remove the quadratic Taylor term from each point sample before fitting
+/// the compact slope. Displacements and Hessian use the same centroid chart.
+pub(crate) fn compact_slope(
+    linear: &PointFit3,
+    values: &[f64],
+    hessian: Tensor3,
+) -> Result<Vec3, FitError3> {
+    use moving_mesh::three_d::fit::FitOrder3;
+    if linear.order != FitOrder3::Linear || values.len() != linear.samples().len() {
+        return Err(FitError3::InvalidSample);
+    }
+    let adjusted: Vec<_> = linear
+        .samples()
+        .iter()
+        .zip(values)
+        .map(|(sample, value)| {
+            let d = sample.displacement;
+            value - 0.5 * dot(d, hessian.map(|h| dot(h, d)))
+        })
+        .collect();
+    Ok(linear.apply(&adjusted)?.gradient)
+}
+
+/// Recover the curl of the three curvature-corrected compact slopes.
 pub fn curvature_corrected_field(
     linear: &PointFit3,
     values: &[Vec3],
     quadratic: &MagneticJet3,
     mean: Vec3,
 ) -> Result<Vec3, FitError3> {
-    use moving_mesh::three_d::fit::FitOrder3;
-    if linear.order != FitOrder3::Linear || values.len() != linear.samples().len() {
-        return Err(FitError3::InvalidSample);
-    }
     let mut jacobian = [[0.; 3]; 3];
     for (k, row) in jacobian.iter_mut().enumerate() {
         let hessian = quadratic.potential[k]
             .hessian
             .ok_or(FitError3::InvalidSample)?;
-        let adjusted: Vec<_> = linear
-            .samples()
-            .iter()
-            .zip(values)
-            .map(|(sample, value)| {
-                let d = sample.displacement;
-                value[k] - 0.5 * dot(d, hessian.map(|h| dot(h, d)))
-            })
-            .collect();
-        *row = linear.apply(&adjusted)?.gradient;
+        let component: Vec<_> = values.iter().map(|value| value[k]).collect();
+        *row = compact_slope(linear, &component, hessian)?;
     }
     let fluctuation = curl(jacobian);
     let field: Vec3 = std::array::from_fn(|k| mean[k] + fluctuation[k]);

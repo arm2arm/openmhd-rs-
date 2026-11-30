@@ -1,0 +1,173 @@
+{
+  "all_preparation_checks_passed": true,
+  "cli_log_redactions": "The two CLI stdout views omit the service account's workspace path. Service records retain the original byte counts and SHA-256 values.",
+  "import_workflow": "d7028afd-4a83-42bb-a9fa-8027aae50e13",
+  "methods": {
+    "test_changed_campaign_rejected_before_writing_any_workflow": {
+      "inputs": "de30e777826be9c9808c1581041f70be2c404bb99e66d197fcbfea048d147ea3",
+      "outputs": {
+        "result.json": {
+          "bytes": 2519,
+          "sha256": "bf3cb770705785e5fc2c468401545b808bff558325dd8ebe011652925d9e6357"
+        },
+        "test.log": {
+          "bytes": 277,
+          "sha256": "3bb5b33778fb7cc5407764e4678dbb80133937ed1aa8b6e148e692c35a90f0a2"
+        }
+      },
+      "passed": true,
+      "spec": "eebeaf41bb62458f2d591a96f4eb8a4e49554aa623019fc69022c8ec4cce1916",
+      "uuid": "0544695d-b962-4acd-9c44-74de99dcdffc"
+    },
+    "test_compact_stages_all_144_crossings_in_48_three_resolution_ladders": {
+      "inputs": "79e2cd7f54ec2cf923ac3d7e5eda1cb020d36dbd6cd2781eae9de05187b5c1a4",
+      "outputs": {
+        "result.json": {
+          "bytes": 2529,
+          "sha256": "e3b80fcb6bf1b683eaa0a5162c8dbd96393c58e0db5c737bf76f8885f9dc6fe3"
+        },
+        "test.log": {
+          "bytes": 297,
+          "sha256": "2216292a5abdec985b64e2be40fc57b8fb904dce0ca904f191db698035bf27b0"
+        }
+      },
+      "passed": true,
+      "spec": "eebeaf41bb62458f2d591a96f4eb8a4e49554aa623019fc69022c8ec4cce1916",
+      "uuid": "c5cec131-fdcd-42d0-b3db-a6a332e7d733"
+    },
+    "test_corrupt_build_or_driver_archive_cannot_publish_a_case": {
+      "inputs": "726df1ce2a7dcf0639e7f7a4ab5408260c56814266683000fb1bfc3979db7a4d",
+      "outputs": {
+        "result.json": {
+          "bytes": 2519,
+          "sha256": "72e86c3c9e89fca499b06033b4dc60dbbbf6be5b1fdcb4ef20968da4da03ee3b"
+        },
+        "test.log": {
+          "bytes": 277,
+          "sha256": "71a2d000fe83d93e377089ebb3bce8ee0d10913cd4d0e498f5f63a369ce30d69"
+        }
+      },
+      "passed": true,
+      "spec": "eebeaf41bb62458f2d591a96f4eb8a4e49554aa623019fc69022c8ec4cce1916",
+      "uuid": "4cdfb6d2-52e4-4ac7-b22f-21bae7db88e0"
+    },
+    "test_each_case_has_the_measured_executable_and_imported_driver": {
+      "inputs": "4e5c850d5731503ed0f06d53d4713def01404ce0f4d61341c9c1394a721c3cad",
+      "outputs": {
+        "result.json": {
+          "bytes": 2523,
+          "sha256": "6d434aa3872a39c7e0871e280d33e0be10b2f7c927f61172f798807f5c0caa29"
+        },
+        "test.log": {
+          "bytes": 285,
+          "sha256": "d3e6055504469b4cd467c8d27a58926e2ae551ac290bfbe14e386d6638fb6e46"
+        }
+      },
+      "passed": true,
+      "spec": "eebeaf41bb62458f2d591a96f4eb8a4e49554aa623019fc69022c8ec4cce1916",
+      "uuid": "e9c47c43-02e4-47c7-8699-9da0c65ca79d"
+    },
+    "test_fourier_stages_all_72_distinct_cases_and_both_harmonic_means": {
+      "inputs": "aa5a33dd301039a1d0184de1e1fcf254ae811e3bf896b378094625e0376837fb",
+      "outputs": {
+        "result.json": {
+          "bytes": 2526,
+          "sha256": "6fe023eb7d4bb735aefcb59c82a493f7afff3837ecbd7d4f07c000f05b8fe7e4"
+        },
+        "test.log": {
+          "bytes": 291,
+          "sha256": "1bb301a21a256fb5895da632d70278f5dff566659a6d085f1d922659726a8939"
+        }
+      },
+      "passed": true,
+      "spec": "eebeaf41bb62458f2d591a96f4eb8a4e49554aa623019fc69022c8ec4cce1916",
+      "uuid": "0a99c0d7-843d-4e6f-81ef-8228582e8153"
+    },
+    "test_midway_staging_failure_does_not_leave_a_publishable_plan": {
+      "inputs": "78989533a5ccb892854d014638de808ef7c71b71aa5cbf16286742ee0664a767",
+      "outputs": {
+        "result.json": {
+          "bytes": 2522,
+          "sha256": "ef30cf75b17a2758c240654f35e149fc2b300bf49d79ae40d608cfbcd0dc5e41"
+        },
+        "test.log": {
+          "bytes": 283,
+          "sha256": "a8eecf1131ba758a9a4b939bb67303f2d0816f87c3e2a61b745ce436438bc52b"
+        }
+      },
+      "passed": true,
+      "spec": "eebeaf41bb62458f2d591a96f4eb8a4e49554aa623019fc69022c8ec4cce1916",
+      "uuid": "65fd2b18-86f8-415d-a6a4-7d6dba374cbc"
+    },
+    "test_repeated_or_unknown_case_preserves_the_existing_destination": {
+      "inputs": "4365573570815d4444ccc430f014d17a5684ff52562d186766cd6d0084c7f5b4",
+      "outputs": {
+        "result.json": {
+          "bytes": 2525,
+          "sha256": "fcbc5d89c6ba65b65916ff3dd58470f742bfff5192af9b1707ff674f1edb7628"
+        },
+        "test.log": {
+          "bytes": 289,
+          "sha256": "688b150510c85c861ce5eb711e618a177f5cda6682af3ece194a6ec659ed0212"
+        }
+      },
+      "passed": true,
+      "spec": "eebeaf41bb62458f2d591a96f4eb8a4e49554aa623019fc69022c8ec4cce1916",
+      "uuid": "57090825-b7fc-4e7e-9870-aa340accc969"
+    },
+    "test_staged_drivers_import_in_isolation_with_the_requested_resources_and_outputs": {
+      "inputs": "d01a3e9f43a86838dbdc55e2512cf716b5f2b070c30fab8a2b9950dc67b9e7ea",
+      "outputs": {
+        "result.json": {
+          "bytes": 2541,
+          "sha256": "158453d921b6c11f0b54a38ff02adfafa8713e0038c080bc596f8c76ef64dcd5"
+        },
+        "test.log": {
+          "bytes": 321,
+          "sha256": "78c5e61b982f46e1fd70ca0056d6aad11d14fe8f0bf6e6b3020fef8fd4c055e2"
+        }
+      },
+      "passed": true,
+      "spec": "eebeaf41bb62458f2d591a96f4eb8a4e49554aa623019fc69022c8ec4cce1916",
+      "uuid": "ddc21dd4-a693-41ff-97f9-731f7c46401e"
+    }
+  },
+  "operational_archive": {
+    "bytes": 492674,
+    "file": "preparation-workflows.tar.gz",
+    "members": 82,
+    "sha256": "4eb34fe63c6b03f43ffc70fd2641b85c3ecb86287268ea881f848dc743214b23"
+  },
+  "physical_crossings_executed": 0,
+  "prepared_workflows": {
+    "F01": 72,
+    "F02": 144
+  },
+  "remote_catalogs": {
+    "F01": {
+      "f01-inputs.tar.gz": {
+        "bytes": 405215,
+        "sha256": "5a85fc1ffaaf7820430682171830622a08fc7c1e137d320f5e042a82ec1a19bd"
+      },
+      "f01-plan.json": {
+        "bytes": 88614,
+        "sha256": "5f94c20bc41d3ee08e1f3c5e9240c3a1f022619552daf320e9378d9df04996b1"
+      }
+    },
+    "F02": {
+      "f02-inputs.tar.gz": {
+        "bytes": 425708,
+        "sha256": "5a7e8eaca1a89d57ddc25870599922cee6bcf2d7a59a2f8039d7a678cb6293e3"
+      },
+      "f02-plan.json": {
+        "bytes": 276046,
+        "sha256": "c41c301fd9e3434f1041a45b0e70a647860941222125909314b4dc9e1c85fe64"
+      }
+    }
+  },
+  "source": "9d76c81669a457a7c7bc24a8885a7fae93e744b9",
+  "stage_workflows": {
+    "F01": "f1772a19-ce80-4fac-8794-13f98229b486",
+    "F02": "04f3ef5d-206e-4b12-af2b-897f96d973e1"
+  }
+}
