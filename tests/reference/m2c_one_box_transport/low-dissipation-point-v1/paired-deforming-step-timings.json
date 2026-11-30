@@ -1,0 +1,369 @@
+{
+  "archive": {
+    "bytes": 20947,
+    "members": 22,
+    "name": "paired-deforming-step-timings.tar.gz",
+    "sha256": "6db0450c0aeeb479addb81a932d5b73339ff96ab25e2f482494e3d8fc6c844f4"
+  },
+  "native": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+  "results": {
+    "phase3": {
+      "original": {
+        "inputs": "a5e4bbe44f35900707bb741a5dc8a4181640b8de31a9c69d29fea01808d5fa1a",
+        "outputs": {
+          "comparison.json": {
+            "bytes": 6543,
+            "sha256": "2ba827650a31c694963626b52b3dbb0f548534cc7c91b5c79cc652871711a7e6"
+          }
+        },
+        "spec": "88ea40753e6cd8db79185f22c17c4c704d55af3546c0be0a1d62e9e1b1a968d6",
+        "uuid": "bfc7e1db-86a0-40a2-bd4a-fe13ce01cb9b",
+        "workflow": "openmhd-f01-compact-4e19caa212-phase3-a078e0b.1"
+      },
+      "report": {
+        "checks": {
+          "accepted": true,
+          "initial": true,
+          "native_rate": true,
+          "next_geometry": true,
+          "same_runtime": true,
+          "starting_bound": true
+        },
+        "passed": true,
+        "setup": {
+          "config": {
+            "binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+            "inputs": {
+              "backend.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+              "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+              "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+              "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+              "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+              "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+              "time_deforming_step.py": "7a1453bd1c8f2871d17830ed7a7aeea9557ac9d9b0c93968e6984ffc7160ae9f"
+            },
+            "mesh": "fresh-a",
+            "n": 32,
+            "parent": "0db260ba-b179-421d-86e8-d91042c4aeed",
+            "phase": 0.375,
+            "profile": "low-dissipation-point-v1",
+            "source": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+            "timing_source": "4e19caa2123891b6d590bb4ebf5940bc825a0375"
+          },
+          "order": [
+            2,
+            4
+          ]
+        },
+        "timings": {
+          "2": {
+            "initial_geometry_seconds": 8.85512453597039,
+            "initial_sha256": "622eb0c1a718f7378308f2d6ef4021f45e438e6beb17fe61b312c657a9d64630",
+            "job": {
+              "binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+              "inputs": {
+                "backend.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+                "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+                "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+                "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+                "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+                "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+                "time_deforming_step.py": "7a1453bd1c8f2871d17830ed7a7aeea9557ac9d9b0c93968e6984ffc7160ae9f"
+              },
+              "mesh": "fresh-a",
+              "n": 32,
+              "parent": "0db260ba-b179-421d-86e8-d91042c4aeed",
+              "phase": 0.375,
+              "profile": "low-dissipation-point-v1",
+              "source": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+              "threads": 2,
+              "timing_source": "4e19caa2123891b6d590bb4ebf5940bc825a0375"
+            },
+            "measurements": {
+              "rate": {
+                "bytes": 1835049,
+                "response": [
+                  "rated",
+                  "32768"
+                ],
+                "seconds": 0.6124744890257716,
+                "setup_seconds": 6.487258437089622,
+                "sha256": "89d39899dee2293a83216f3f4f58a56c4460bedd194421c2b010f91b6c0e7dee"
+              },
+              "step": {
+                "dt": 0.0010368329717780898,
+                "encode_seconds": 0.7291720360517502,
+                "geometry_seconds": 7.762759538833052,
+                "input_sha256": "69991ba7033e70109d49513131f36a669b5d481264d928bc9d9c185e49a20ca5",
+                "native_seconds": 7.634217123966664,
+                "response": [
+                  "at",
+                  "1.03683297177808976e-3",
+                  "2.07387989241203732e-3"
+                ],
+                "seconds": 16.126148698851466,
+                "setup_seconds": 5.856765775941312
+              }
+            },
+            "native_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "ready": [
+              "ready",
+              "2.07366594355617951e-3"
+            ],
+            "runtime": {
+              "cpu_max": "max 100000",
+              "numpy": "1.26.4",
+              "python": "3.11.6",
+              "scipy": "1.11.3",
+              "visible_cpus": 24
+            },
+            "schema": "openmhd-f01-deforming-step-timing-v1"
+          },
+          "4": {
+            "initial_geometry_seconds": 7.917100471910089,
+            "initial_sha256": "622eb0c1a718f7378308f2d6ef4021f45e438e6beb17fe61b312c657a9d64630",
+            "job": {
+              "binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+              "inputs": {
+                "backend.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+                "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+                "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+                "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+                "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+                "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+                "time_deforming_step.py": "7a1453bd1c8f2871d17830ed7a7aeea9557ac9d9b0c93968e6984ffc7160ae9f"
+              },
+              "mesh": "fresh-a",
+              "n": 32,
+              "parent": "0db260ba-b179-421d-86e8-d91042c4aeed",
+              "phase": 0.375,
+              "profile": "low-dissipation-point-v1",
+              "source": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+              "threads": 4,
+              "timing_source": "4e19caa2123891b6d590bb4ebf5940bc825a0375"
+            },
+            "measurements": {
+              "rate": {
+                "bytes": 1835049,
+                "response": [
+                  "rated",
+                  "32768"
+                ],
+                "seconds": 0.39527346612885594,
+                "setup_seconds": 3.000355773139745,
+                "sha256": "89d39899dee2293a83216f3f4f58a56c4460bedd194421c2b010f91b6c0e7dee"
+              },
+              "step": {
+                "dt": 0.0010368329717780898,
+                "encode_seconds": 0.6121244779787958,
+                "geometry_seconds": 8.083058398216963,
+                "input_sha256": "69991ba7033e70109d49513131f36a669b5d481264d928bc9d9c185e49a20ca5",
+                "native_seconds": 4.161348144989461,
+                "response": [
+                  "at",
+                  "1.03683297177808976e-3",
+                  "2.07387989241203732e-3"
+                ],
+                "seconds": 12.85653102118522,
+                "setup_seconds": 2.9915969101712108
+              }
+            },
+            "native_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "ready": [
+              "ready",
+              "2.07366594355617951e-3"
+            ],
+            "runtime": {
+              "cpu_max": "max 100000",
+              "numpy": "1.26.4",
+              "python": "3.11.6",
+              "scipy": "1.11.3",
+              "visible_cpus": 24
+            },
+            "schema": "openmhd-f01-deforming-step-timing-v1"
+          }
+        }
+      }
+    },
+    "phase7": {
+      "original": {
+        "inputs": "899144c3608a3bec0ba27104150664fce2ba95a61c57e72e2397aa3f84f33bcf",
+        "outputs": {
+          "comparison.json": {
+            "bytes": 6546,
+            "sha256": "c2c77684a2fc7e1cbb0909dec7cb158ec553035b5d9b3ae4ad6d10e636955653"
+          }
+        },
+        "spec": "88ea40753e6cd8db79185f22c17c4c704d55af3546c0be0a1d62e9e1b1a968d6",
+        "uuid": "6c941810-7c6a-449f-9e3c-19ce72a42c8c",
+        "workflow": "openmhd-f01-compact-4e19caa212-phase7-7bb6d0c.1"
+      },
+      "report": {
+        "checks": {
+          "accepted": true,
+          "initial": true,
+          "native_rate": true,
+          "next_geometry": true,
+          "same_runtime": true,
+          "starting_bound": true
+        },
+        "passed": true,
+        "setup": {
+          "config": {
+            "binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+            "inputs": {
+              "backend.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+              "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+              "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+              "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+              "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+              "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+              "time_deforming_step.py": "7a1453bd1c8f2871d17830ed7a7aeea9557ac9d9b0c93968e6984ffc7160ae9f"
+            },
+            "mesh": "fresh-a",
+            "n": 32,
+            "parent": "0db260ba-b179-421d-86e8-d91042c4aeed",
+            "phase": 0.875,
+            "profile": "low-dissipation-point-v1",
+            "source": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+            "timing_source": "4e19caa2123891b6d590bb4ebf5940bc825a0375"
+          },
+          "order": [
+            4,
+            2
+          ]
+        },
+        "timings": {
+          "2": {
+            "initial_geometry_seconds": 3.541773527977057,
+            "initial_sha256": "15dfbaabe64c8b22377cc0cdeab86ebb2ad5bff117f95435f142d494dcb77d77",
+            "job": {
+              "binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+              "inputs": {
+                "backend.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+                "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+                "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+                "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+                "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+                "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+                "time_deforming_step.py": "7a1453bd1c8f2871d17830ed7a7aeea9557ac9d9b0c93968e6984ffc7160ae9f"
+              },
+              "mesh": "fresh-a",
+              "n": 32,
+              "parent": "0db260ba-b179-421d-86e8-d91042c4aeed",
+              "phase": 0.875,
+              "profile": "low-dissipation-point-v1",
+              "source": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+              "threads": 2,
+              "timing_source": "4e19caa2123891b6d590bb4ebf5940bc825a0375"
+            },
+            "measurements": {
+              "rate": {
+                "bytes": 1835049,
+                "response": [
+                  "rated",
+                  "32768"
+                ],
+                "seconds": 0.32732475793454796,
+                "setup_seconds": 2.3038376080803573,
+                "sha256": "bfad954f26645c713211e3af9c06b8ee525619938201ba142b2148dcb98ead3a"
+              },
+              "step": {
+                "dt": 0.0010439549885647465,
+                "encode_seconds": 0.2766939679859206,
+                "geometry_seconds": 3.664102568058297,
+                "input_sha256": "6751f6e99273806684c384f13611cf01308dd4168c0b8d0fdd7fe59d45b7971a",
+                "native_seconds": 3.0683575950097293,
+                "response": [
+                  "at",
+                  "1.04395498856474649e-3",
+                  "2.08787349077970731e-3"
+                ],
+                "seconds": 7.009154131053947,
+                "setup_seconds": 2.2846445339964703
+              }
+            },
+            "native_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "ready": [
+              "ready",
+              "2.08790997712949298e-3"
+            ],
+            "runtime": {
+              "cpu_max": "max 100000",
+              "numpy": "1.26.4",
+              "python": "3.11.6",
+              "scipy": "1.11.3",
+              "visible_cpus": 8
+            },
+            "schema": "openmhd-f01-deforming-step-timing-v1"
+          },
+          "4": {
+            "initial_geometry_seconds": 4.192361263092607,
+            "initial_sha256": "15dfbaabe64c8b22377cc0cdeab86ebb2ad5bff117f95435f142d494dcb77d77",
+            "job": {
+              "binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+              "inputs": {
+                "backend.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+                "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+                "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+                "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+                "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+                "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+                "time_deforming_step.py": "7a1453bd1c8f2871d17830ed7a7aeea9557ac9d9b0c93968e6984ffc7160ae9f"
+              },
+              "mesh": "fresh-a",
+              "n": 32,
+              "parent": "0db260ba-b179-421d-86e8-d91042c4aeed",
+              "phase": 0.875,
+              "profile": "low-dissipation-point-v1",
+              "source": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+              "threads": 4,
+              "timing_source": "4e19caa2123891b6d590bb4ebf5940bc825a0375"
+            },
+            "measurements": {
+              "rate": {
+                "bytes": 1835049,
+                "response": [
+                  "rated",
+                  "32768"
+                ],
+                "seconds": 0.191539435996674,
+                "setup_seconds": 1.2277282919967547,
+                "sha256": "bfad954f26645c713211e3af9c06b8ee525619938201ba142b2148dcb98ead3a"
+              },
+              "step": {
+                "dt": 0.0010439549885647465,
+                "encode_seconds": 0.26209775207098573,
+                "geometry_seconds": 4.009610689012334,
+                "input_sha256": "6751f6e99273806684c384f13611cf01308dd4168c0b8d0fdd7fe59d45b7971a",
+                "native_seconds": 1.7331124260090292,
+                "response": [
+                  "at",
+                  "1.04395498856474649e-3",
+                  "2.08787349077970731e-3"
+                ],
+                "seconds": 6.004820867092349,
+                "setup_seconds": 1.1888743520248681
+              }
+            },
+            "native_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "ready": [
+              "ready",
+              "2.08790997712949298e-3"
+            ],
+            "runtime": {
+              "cpu_max": "max 100000",
+              "numpy": "1.26.4",
+              "python": "3.11.6",
+              "scipy": "1.11.3",
+              "visible_cpus": 8
+            },
+            "schema": "openmhd-f01-deforming-step-timing-v1"
+          }
+        }
+      }
+    }
+  },
+  "schema": "openmhd-f01-paired-deforming-step-timings-v1",
+  "source": "4e19caa2123891b6d590bb4ebf5940bc825a0375"
+}
