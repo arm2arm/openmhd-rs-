@@ -97,3 +97,5 @@ python3 scripts/prepare_m2c_transport.py F02 results/f02-low-dissipation-inputs 
 ~~~
 
 This command packages the measured executable, the compatibility-tested driver and the single-tessellation geometry choice. It writes 144 named case directories and their plan. The physical campaign follows the registered F01 prerequisite.
+
+REANA passed all nine preparation controls, then staged and independently checked the complete 144-case low-dissipation plan. The receipt links each selection to its uploaded input hashes and its build and import records. The public staging log masks the server's workspace path and preserves the original log hash in the receipt. [Candidate plan](../../../tests/reference/m2c_compact_fields/7e877d8069/candidate-plan.json) · [Portable staged inputs](../../../tests/reference/m2c_compact_fields/7e877d8069/candidate-inputs.tar.gz) · [Preparation results and workflow receipts](../../../tests/reference/m2c_compact_fields/7e877d8069/profile-preparation.json)
