@@ -1,0 +1,278 @@
+{
+  "archive": {
+    "bytes": 9111227,
+    "members": 41,
+    "name": "fresh-a-comoving-imposed.tar.gz",
+    "sha256": "d5f56eb6c8bf9cff0a97d5b9a405bfa64f24c6ca5cdbf6f162e79047dfa7fd46"
+  },
+  "decision": {
+    "adjacent_orders": [
+      2.8390930262286957,
+      2.150754481299621
+    ],
+    "binary_sha256": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+    "family": [
+      "comoving",
+      "fresh-a",
+      "imposed"
+    ],
+    "field_passed": true,
+    "finest_three_order": 2.4949237537641586,
+    "levels": [
+      {
+        "complete": true,
+        "dimensional_l1": 1.1330071550419245,
+        "dimensional_rms": {
+          "cell_ls": 2.1232416250308503,
+          "face_limited": 5.039411409372699,
+          "face_mean": 2.630446570603406
+        },
+        "max_b_drift": 0.0,
+        "max_endpoint_mean": 8.834874115176436e-18,
+        "max_reduced_a_drift": 0.0,
+        "max_stage_mean": 2.6504622345529306e-17,
+        "n": 8,
+        "passed": true,
+        "reference_bound": 2.0000219856652643e-12,
+        "relative_l1": 0.1730434735798231,
+        "steps": 1,
+        "uuid": "3e6467e4-7827-43cd-9777-3ec711b5107f"
+      },
+      {
+        "complete": true,
+        "dimensional_l1": 0.16466974755885916,
+        "dimensional_rms": {
+          "cell_ls": 1.481908207186146,
+          "face_limited": 2.174085114236449,
+          "face_mean": 2.134826343216305
+        },
+        "max_b_drift": 0.0,
+        "max_endpoint_mean": 1.766974823035287e-17,
+        "max_reduced_a_drift": 0.0,
+        "max_stage_mean": 1.6786260818835226e-16,
+        "n": 16,
+        "passed": true,
+        "reference_bound": 2.000000000225455e-12,
+        "relative_l1": 0.024182603930458034,
+        "steps": 1,
+        "uuid": "71933834-5ef1-4851-bea0-ab51603885d1"
+      },
+      {
+        "complete": true,
+        "dimensional_l1": 0.03744366424231281,
+        "dimensional_rms": {
+          "cell_ls": 0.7993674111485872,
+          "face_limited": 1.0225331127564297,
+          "face_mean": 1.763172839018113
+        },
+        "max_b_drift": 0.0,
+        "max_endpoint_mean": 1.766974823035287e-17,
+        "max_reduced_a_drift": 0.0,
+        "max_stage_mean": 8.039735444810556e-16,
+        "n": 32,
+        "passed": true,
+        "reference_bound": 2.0000000000000028e-12,
+        "relative_l1": 0.0054457970301597415,
+        "steps": 1,
+        "uuid": "7e791503-7433-4d02-bf48-fdce594bf3b2"
+      }
+    ],
+    "mean_passed": true,
+    "parent": "0db260ba-b179-421d-86e8-d91042c4aeed",
+    "passed": true,
+    "protocol": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+    "schema": "openmhd-f01-low-dissipation-point-ladder-v1",
+    "source": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+    "strict_divergence_decrease": {
+      "cell_ls": true,
+      "face_limited": true,
+      "face_mean": true
+    }
+  },
+  "gate": {
+    "family": "fresh-a-comoving-imposed",
+    "observations": {
+      "16": {
+        "dimensional_rms": {
+          "cell_ls": 1.481908207186146,
+          "face_limited": 2.174085114236449,
+          "face_mean": 2.134826343216305
+        },
+        "magnetic_error": 0.024182603930458034,
+        "passed": true,
+        "report": "074279bc5d8fb35dfc2836083a14acfea81aa215050b902cc0e568ea974201b0",
+        "uuid": "71933834-5ef1-4851-bea0-ab51603885d1"
+      },
+      "8": {
+        "dimensional_rms": {
+          "cell_ls": 2.123241625030851,
+          "face_limited": 5.039411409372699,
+          "face_mean": 2.630446570603406
+        },
+        "magnetic_error": 0.17304347357982316,
+        "passed": true,
+        "report": "dbfc3b4b23b0d0a1cb1ba387db913c74b8af4c021ea1d61a47cf62bf8302b071",
+        "uuid": "3e6467e4-7827-43cd-9777-3ec711b5107f"
+      }
+    },
+    "passed": true,
+    "source": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+    "strict_divergence_decrease": {
+      "cell_ls": true,
+      "face_limited": true,
+      "face_mean": true
+    }
+  },
+  "report": {
+    "completed": true,
+    "decision": {
+      "adjacent_orders": [
+        2.8390930262286957,
+        2.150754481299621
+      ],
+      "binary_sha256": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+      "family": [
+        "comoving",
+        "fresh-a",
+        "imposed"
+      ],
+      "field_passed": true,
+      "finest_three_order": 2.4949237537641586,
+      "levels": [
+        {
+          "complete": true,
+          "dimensional_l1": 1.1330071550419245,
+          "dimensional_rms": {
+            "cell_ls": 2.1232416250308503,
+            "face_limited": 5.039411409372699,
+            "face_mean": 2.630446570603406
+          },
+          "max_b_drift": 0.0,
+          "max_endpoint_mean": 8.834874115176436e-18,
+          "max_reduced_a_drift": 0.0,
+          "max_stage_mean": 2.6504622345529306e-17,
+          "n": 8,
+          "passed": true,
+          "reference_bound": 2.0000219856652643e-12,
+          "relative_l1": 0.1730434735798231,
+          "steps": 1,
+          "uuid": "3e6467e4-7827-43cd-9777-3ec711b5107f"
+        },
+        {
+          "complete": true,
+          "dimensional_l1": 0.16466974755885916,
+          "dimensional_rms": {
+            "cell_ls": 1.481908207186146,
+            "face_limited": 2.174085114236449,
+            "face_mean": 2.134826343216305
+          },
+          "max_b_drift": 0.0,
+          "max_endpoint_mean": 1.766974823035287e-17,
+          "max_reduced_a_drift": 0.0,
+          "max_stage_mean": 1.6786260818835226e-16,
+          "n": 16,
+          "passed": true,
+          "reference_bound": 2.000000000225455e-12,
+          "relative_l1": 0.024182603930458034,
+          "steps": 1,
+          "uuid": "71933834-5ef1-4851-bea0-ab51603885d1"
+        },
+        {
+          "complete": true,
+          "dimensional_l1": 0.03744366424231281,
+          "dimensional_rms": {
+            "cell_ls": 0.7993674111485872,
+            "face_limited": 1.0225331127564297,
+            "face_mean": 1.763172839018113
+          },
+          "max_b_drift": 0.0,
+          "max_endpoint_mean": 1.766974823035287e-17,
+          "max_reduced_a_drift": 0.0,
+          "max_stage_mean": 8.039735444810556e-16,
+          "n": 32,
+          "passed": true,
+          "reference_bound": 2.0000000000000028e-12,
+          "relative_l1": 0.0054457970301597415,
+          "steps": 1,
+          "uuid": "7e791503-7433-4d02-bf48-fdce594bf3b2"
+        }
+      ],
+      "mean_passed": true,
+      "parent": "0db260ba-b179-421d-86e8-d91042c4aeed",
+      "passed": true,
+      "protocol": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+      "schema": "openmhd-f01-low-dissipation-point-ladder-v1",
+      "source": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+      "strict_divergence_decrease": {
+        "cell_ls": true,
+        "face_limited": true,
+        "face_mean": true
+      }
+    },
+    "job": {
+      "archive": "bf0e76c03346a8effb1db5730b1d3ddede6a8fbd16df1fee8b24f2fab86ac4cf",
+      "coarse_gate": "81da19c0dca2d28448524420b4d268d0ebeeaaed72d1a22032bc4a907bc5426a",
+      "family": [
+        "comoving",
+        "fresh-a",
+        "imposed"
+      ],
+      "files": {
+        "n16/native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "n16/observations.npz": "603ba9093642382a1129ed8aec20051cecd1c60a23806a3e275ae57adb05e7d7",
+        "n16/result.json": "074279bc5d8fb35dfc2836083a14acfea81aa215050b902cc0e568ea974201b0",
+        "n16/service.json": "34b517f8583792484a464b4a7d784bb54ac8f5939d8b279d1f574fb273a9a539",
+        "n16/terminal.json": "e58a622f46d55c0662479c5be571feb50c9467bcf015a4a8cdb23cc6a291f45b",
+        "n16/trajectory.jsonl": "376c0f8b4c2594c76bbc7bdb36f67cd1961fad2ca59bb6b19246223d0e7991b7",
+        "n32/native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "n32/observations.npz": "b8ae3e4ea3d75e44696272363c1f90e4ef33557b23d4ff7b1e90ec59ecebbf34",
+        "n32/result.json": "9243c763c792210aaedc1f89252a221def4b5ab3c28cc8ae060bc41edbbeadf2",
+        "n32/service.json": "7ba2aecb92abf093babfba73ca3861400ebbc2c885a5a49cba34d44fee1a00cf",
+        "n32/terminal.json": "16f777c180864b8d6fcf2cbc780704216cf8af3712ef2eda4b5fc8b1c79578bb",
+        "n32/trajectory.jsonl": "7dd68ebde7a528889cc2a48d818aaf7b0690bbbcf0baa0853977a1e7ead4c859",
+        "n8/native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "n8/observations.npz": "32d3ed9bd6ecf57dd21ef8291128060238c0a500d9c2f6dec3dd3df05c5d3a4d",
+        "n8/result.json": "dbfc3b4b23b0d0a1cb1ba387db913c74b8af4c021ea1d61a47cf62bf8302b071",
+        "n8/service.json": "b2851a9cf5a3c2fdde3ae399d771f8ec8bbfc1644c15e42f6ca9e4863d84205a",
+        "n8/terminal.json": "5aee23eee43a16f4dff5717dd80cbf6239606bcad7d44bc65e219c98ae945cbd",
+        "n8/trajectory.jsonl": "80f6e79e5975ae9f7575b87d8914aa9611085ccb0cade443eddb1315cf149155"
+      },
+      "native_workflows": [
+        "3e6467e4-7827-43cd-9777-3ec711b5107f",
+        "71933834-5ef1-4851-bea0-ab51603885d1",
+        "7e791503-7433-4d02-bf48-fdce594bf3b2"
+      ],
+      "plan": "0ee30353e2efc0365cea1f093e64ddcc05d91eeceab0d379e63aa2c3b73fc7f8",
+      "reducer": "9a9e9911ac5d730b50d49afbd33f01adc0a8e2b81d944970f0cb288c172ab893",
+      "role": "ladder",
+      "source": "1ac1e48f9db0948c9c48716eb4a730c813001585"
+    },
+    "outputs": {
+      "reader.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reader.stdout": "581274c6454799b16b6a086c7be323415aa49fa7cd363864923703df4a4635f3"
+    },
+    "returncode": 0
+  },
+  "schema": "openmhd-f01-low-dissipation-matrix-ladder-v1",
+  "service": {
+    "inputs": "bf46616faa34fbca85f509c66684e199b82ef6a5eea4249d501e36201e35515d",
+    "outputs": {
+      "reader.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "reader.stdout": {
+        "bytes": 2474,
+        "sha256": "581274c6454799b16b6a086c7be323415aa49fa7cd363864923703df4a4635f3"
+      },
+      "review.json": {
+        "bytes": 5301,
+        "sha256": "3ddfca35e6551bc5758115b117c4b12082ccfc86f251e7ea69ba358c971947d2"
+      }
+    },
+    "spec": "f23178d21d10ce0395cd1599c76f86763f65715f3ca6d4c3b5984a0ad54a564d",
+    "uuid": "6e7c473b-efd3-4efc-b73f-40ce2418bd17",
+    "workflow": "openmhd-f01-low-diss-review-70eb44cdfa68981b.1"
+  },
+  "source": "1ac1e48f9db0948c9c48716eb4a730c813001585"
+}

@@ -64,3 +64,36 @@ The fixed seed-2026112701, zero-background ladder passed the registered field, h
 ## Full F01 release
 
 The audited matrix keeps all 72 registered cases across 24 ladders. Six levels use the fixed and deforming pilots above. For the other 22 families, release each 8³ and 16³ case separately from the prepared inputs. A 32³ release requires both earlier endpoints to pass their case checks and all three divergence RMS values to decrease. A separate REANA reduction evaluates the full field, harmonic and divergence criteria on each complete three-level ladder. [Matrix](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/prepared-matrix.json) · [Inputs](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/prepared-matrix.tar.gz) · [Independent grid audit](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/prepared-matrix-audit.json)
+
+## Measured first refinements
+
+All 44 additional 8³ and 16³ workflows finished and passed their individual endpoint checks. Together with the two original pairs, the strict 8³-to-16³ divergence rule released 20 finest cases.
+
+| Motion | Families | All three divergence RMS values decreased | 32³ cases held |
+| --- | ---: | ---: | ---: |
+| Fixed | 8 | 6 | 2 |
+| Rigid comoving | 8 | 6 | 2 |
+| Deforming | 8 | 8 | 0 |
+
+The held families are fixed and rigid Cartesian meshes with zero or imposed background. The cell least-squares and arithmetic-face measurements increased from roughly $1.1$–$1.7\times10^{-14}$ at 8³ to $2.7$–$2.8\times10^{-14}$ at 16³. The limited-face divergence decreased in all four. The registered rules leave these four finest cases held. [Per-family decisions and acknowledged finest workflows](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/first-refinements.json) · [44 original results](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/coarse-matrix.json) · [Raw endpoints and receipts](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/coarse-matrix.tar.gz)
+
+## Timing the 32³ deforming steps
+
+A live trajectory sample at the first 32³ deforming workflow showed 78 accepted steps and time 0.145 after about 24 minutes. Use separate measurements at phases 3/8 and 7/8 to separate geometry build, input encoding and native step time. Each phase uses the original seed-2026112701 sites, the single-tessellation path and the original low-dissipation executable. Start from the analytic translated potential on that phase's centroids. The fixture reads a frozen native rate and completes one accepted half-bound step without integrating a full crossing.
+
+Use separate REANA cases for two, four and eight declared native threads at each phase. Keep the Python numerical libraries at one thread and declare 8 GiB per job. Require identical initial and endpoint input hashes, step responses and frozen native rate hashes at a given phase. Report each individual timing and observed CPU quota so that comparisons across REANA jobs can account for differences in runtime. [Timing fixture](time_deforming_step.py)
+
+All six timing workflows reproduced the frozen native rate bytes and both step input hashes at each phase. The accepted steps and their reported bounds also agreed across thread counts.
+
+| Phase | Native threads | Geometry (s) | Native step (s) | Total (s) | Visible CPUs |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 3/8 | 2 | 8.25 | 7.61 | 16.51 | 24 |
+| 3/8 | 4 | 3.55 | 1.77 | 5.54 | 8 |
+| 3/8 | 8 | 8.40 | 2.27 | 11.27 | 24 |
+| 7/8 | 2 | 7.36 | 7.40 | 15.50 | 24 |
+| 7/8 | 4 | 3.46 | 1.74 | 5.43 | 8 |
+| 7/8 | 8 | 3.50 | 1.10 | 4.86 | 8 |
+
+Totals include writing the next epoch. Job placement changed both geometry and native timings. The geometry timing varies by more than a factor of two even though it uses a single numerical-library thread. [Measured timings and source identities](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/deforming-step-timings.json) · [Original timing outputs and native rate bytes](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/deforming-step-timings.tar.gz)
+
+The independent three-resolution decisions for the completed strict ladders are retained with their original endpoints. [Strict ladder results](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders) · [Separate Cartesian roundoff results](CUBIC_DIVERGENCE.md#measured-32-diagnoses)
