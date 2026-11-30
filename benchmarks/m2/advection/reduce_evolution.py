@@ -11,12 +11,14 @@ COMPACT_DONOR = "compact-curvature-corrected-donor-v1"
 QUADRATIC_FACE = "quadratic-face-v1"
 COMPACT_UPWIND_POINT = "compact-upwind-point-v1"
 BLENDED_UPWIND_POINT = "blended-upwind-point-v1"
+LOW_DISSIPATION_POINT = "low-dissipation-point-v1"
 SCHEMAS = {
     None: ("openmhd-f01-evolution-v1", "openmhd-f01-ladder-v1"),
     COMPACT_DONOR: ("openmhd-f01-compact-donor-pilot-v1", "openmhd-f01-compact-donor-ladder-v1"),
     QUADRATIC_FACE: ("openmhd-f01-quadratic-face-v1", "openmhd-f01-quadratic-face-ladder-v1"),
     COMPACT_UPWIND_POINT: ("openmhd-f01-compact-upwind-point-v1", "openmhd-f01-compact-upwind-point-ladder-v1"),
     BLENDED_UPWIND_POINT: ("openmhd-f01-blended-upwind-point-v1", "openmhd-f01-blended-upwind-point-ladder-v1"),
+    LOW_DISSIPATION_POINT: ("openmhd-f01-low-dissipation-point-v1", "openmhd-f01-low-dissipation-point-ladder-v1"),
 }
 
 

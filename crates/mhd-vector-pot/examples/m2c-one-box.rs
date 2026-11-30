@@ -130,6 +130,7 @@ impl Evolution {
             KinematicDonor3::QuadraticFace => "openmhd-f01-quadratic-face-v1",
             KinematicDonor3::CompactUpwindPoint => "openmhd-f01-compact-upwind-point-v1",
             KinematicDonor3::BlendedUpwindPoint => "openmhd-f01-blended-upwind-point-v1",
+            KinematicDonor3::LowDissipationPoint => "openmhd-f01-low-dissipation-point-v1",
         });
         out.usize(self.b.len());
         out.usize(self.steps);
@@ -271,6 +272,9 @@ fn main() -> Result<()> {
         }
         [i, o, t, profile] if profile == "blended-upwind-point-v1" => {
             (i, o, t, KinematicDonor3::BlendedUpwindPoint)
+        }
+        [i, o, t, profile] if profile == "low-dissipation-point-v1" => {
+            (i, o, t, KinematicDonor3::LowDissipationPoint)
         }
         _ => return Err("expected initial.bin output.bin threads and optional donor".into()),
     };

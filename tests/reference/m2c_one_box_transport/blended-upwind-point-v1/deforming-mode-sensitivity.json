@@ -1,0 +1,293 @@
+{
+  "archive": {
+    "bytes": 292660,
+    "members": 30,
+    "name": "deforming-mode-sensitivity.tar.gz",
+    "sha256": "dbb95dad0c2bbab3fe57ab9fc9959e9c4ad460d7dac8392702e15cb817b7bae1"
+  },
+  "native": "bcf5ff846c90e326bfbcf48c3593044ad18fad55",
+  "results": {
+    "n16-fresh-a-deforming-zero": {
+      "result": {
+        "applications": {
+          "actual": {
+            "input_sha256": "5d9629a4213805b43348a43093ea07775e815e15ebb9a8fc3cc7772fe33097a0",
+            "output_sha256": "b5bd75e7abd9daee3e906ad5cb4a8be79c1cdd9cd0d51cb591c42b5c6386a77e",
+            "returncode": 0,
+            "stderr": "",
+            "stdout": [
+              "ready inf",
+              "at 1.00000000000000000e0 inf",
+              "finished 1 1.00000000000000000e0"
+            ]
+          },
+          "amplitudes_restored": {
+            "input_sha256": "838455b4fcfbc9eb27ecb9127650e9cd32e4af052cfd2fc06032fb52ab82255c",
+            "output_sha256": "e6235b689be2e2bd519590432e721165a6a1d0ebe8d9e53103dcdcf47477f214",
+            "returncode": 0,
+            "stderr": "",
+            "stdout": [
+              "ready inf",
+              "at 1.00000000000000000e0 inf",
+              "finished 1 1.00000000000000000e0"
+            ]
+          },
+          "exact": {
+            "input_sha256": "5c7d46b5de2f6859425d74f87e7aaf1a9ceaa320de283be10c2eca96e12910b2",
+            "output_sha256": "a035d5fd8d7ff77c8ebf1a569d0336d7bfa441b8a912aace51d31bfd257e8eb0",
+            "returncode": 0,
+            "stderr": "",
+            "stdout": [
+              "ready inf",
+              "at 1.00000000000000000e0 inf",
+              "finished 1 1.00000000000000000e0"
+            ]
+          },
+          "fitted_modes": {
+            "input_sha256": "f6be0cd7283242fdcf8446207cb5202a47adf184cc7834653ed218ea4e1e089c",
+            "output_sha256": "64080058be0e29a52fe8770239eb60506480c7f704b91ca4e748ecf5da46e218",
+            "returncode": 0,
+            "stderr": "",
+            "stdout": [
+              "ready inf",
+              "at 1.00000000000000000e0 inf",
+              "finished 1 1.00000000000000000e0"
+            ]
+          },
+          "other_modes": {
+            "input_sha256": "5f3d944e23855ea71d313caa4e35216e2e73279488afeb3700a2bd70457a1c1d",
+            "output_sha256": "535e05d59aacb0cb50b3bc65be52fb450d168cf7d06877996a7d45cde1290b70",
+            "returncode": 0,
+            "stderr": "",
+            "stdout": [
+              "ready inf",
+              "at 1.00000000000000000e0 inf",
+              "finished 1 1.00000000000000000e0"
+            ]
+          },
+          "phases_restored": {
+            "input_sha256": "072959d0bc3eb7e4ceac36b18f7eb092d6dfa4b277fec6b7c96c0b499068c54f",
+            "output_sha256": "e45160018c99ea95a25a0657a8a7aacc275732599232b232c70a2a4e39441885",
+            "returncode": 0,
+            "stderr": "",
+            "stdout": [
+              "ready inf",
+              "at 1.00000000000000000e0 inf",
+              "finished 1 1.00000000000000000e0"
+            ]
+          }
+        },
+        "arrays_sha256": "2d4c4149450d183e1197943a6c3826816fbdb8dfdaa389d2d5ece0e1ff075f2f",
+        "binary_sha256": "4be642cdd56df28c146aea374d6449d2969d0d0b1eb89c178b125d145c92508d",
+        "geometry": {
+          "command": "end",
+          "sha256": "b5d1b1e889c9e1e1fbdf1681af319d913ab86c52e61e7a710604cfae858c70dd"
+        },
+        "mean_face": {
+          "actual": {
+            "l1": 1.6628185570185776,
+            "maximum": 10.573340386746121,
+            "rms": 2.1963796024218634,
+            "signed_mean": -5.984795992119984e-17
+          },
+          "amplitudes_restored": {
+            "l1": 1.6750948681079407,
+            "maximum": 10.647014053511857,
+            "rms": 2.212559894198372,
+            "signed_mean": -1.734723475976807e-18
+          },
+          "exact": {
+            "l1": 1.6754281267530031,
+            "maximum": 10.686059923394895,
+            "rms": 2.2138742564227565,
+            "signed_mean": 1.1709383462843448e-16
+          },
+          "fitted_modes": {
+            "l1": 1.6627526974443019,
+            "maximum": 10.607741013609784,
+            "rms": 2.196647804943065,
+            "signed_mean": -1.4181364416110398e-16
+          },
+          "other_modes": {
+            "l1": 0.029965000512810407,
+            "maximum": 0.21111058999951324,
+            "rms": 0.038347255061107456,
+            "signed_mean": 1.3552527156068805e-20
+          },
+          "phases_restored": {
+            "l1": 1.6632768180972008,
+            "maximum": 10.578026006989534,
+            "rms": 2.1974141845995816,
+            "signed_mean": -1.942890293094024e-16
+          }
+        },
+        "mode_superposition_error": 2.4819035715495374e-13,
+        "n": 16,
+        "native": "4bff7d9e-0895-4f9b-8cf2-85ed8220b7bc",
+        "native_divergence_error": 9.414691248821327e-14,
+        "observations_sha256": "f34f90443ca1dd886392e67130bbd8c0b248cb702177ef2bf2f72b700d07787a",
+        "protocol": "bcf5ff846c90e326bfbcf48c3593044ad18fad55",
+        "schema": "openmhd-f01-deforming-mode-sensitivity-v1",
+        "source": "bcf5ff846c90e326bfbcf48c3593044ad18fad55"
+      },
+      "service": {
+        "inputs": "06273a18760ac5050df66137272192a01b8349c50c2e08b4ebc9bf1d06e6e38b",
+        "outputs": {
+          "mode-samples.npz": {
+            "bytes": 222115,
+            "sha256": "2d4c4149450d183e1197943a6c3826816fbdb8dfdaa389d2d5ece0e1ff075f2f"
+          },
+          "modes.json": {
+            "bytes": 4123,
+            "sha256": "4d24a817e384dcf496acba9c21ce37f70b59cbeb1fbdfb1e8772ac66bb8e41ce"
+          }
+        },
+        "spec": "9257ae43f48239fd516183851c30aa95c359e2e9b2afe0782618939aa6c681bf",
+        "uuid": "282001dd-0303-4e8e-a400-3e79ba46610b",
+        "workflow": "openmhd-f01-deform-modes-1b9521e31d742677.1"
+      }
+    },
+    "n8-fresh-a-deforming-zero": {
+      "result": {
+        "applications": {
+          "actual": {
+            "input_sha256": "768aefa9e89d493ca4a4e78c6f4045474377b5e9701d7132b43ae2a1324c9d7e",
+            "output_sha256": "c3b3436f98c378c9ae6c7ff4b39a86cdc1340030a27abe12efee5186f59d678e",
+            "returncode": 0,
+            "stderr": "",
+            "stdout": [
+              "ready inf",
+              "at 1.00000000000000000e0 inf",
+              "finished 1 1.00000000000000000e0"
+            ]
+          },
+          "amplitudes_restored": {
+            "input_sha256": "ff7d82672aa98c1cf15f047061ba6ee47ea5a78b68cb0d6e96a9a2befae90a09",
+            "output_sha256": "92de8f296641d9d131ecd94011695794d293eb03a96eb3a7f4d0f9d56097b292",
+            "returncode": 0,
+            "stderr": "",
+            "stdout": [
+              "ready inf",
+              "at 1.00000000000000000e0 inf",
+              "finished 1 1.00000000000000000e0"
+            ]
+          },
+          "exact": {
+            "input_sha256": "efd98be9a45a46fc75a86c257a661b122bc789b91d9a6b2492c6f0e967413e77",
+            "output_sha256": "9a9fe0f8d57da0afaa8d606e0440d648cee2f13e0497c5d5a93ab2c1523abe80",
+            "returncode": 0,
+            "stderr": "",
+            "stdout": [
+              "ready inf",
+              "at 1.00000000000000000e0 inf",
+              "finished 1 1.00000000000000000e0"
+            ]
+          },
+          "fitted_modes": {
+            "input_sha256": "ef4f4cc5a62adde99cc742bcffaa961f73782caa57140ac59dcd93c2e8e17b8f",
+            "output_sha256": "d9532a4791e1f803e7c03aa794da9771dcc48f1a33f59aee5f367d6fd519ed64",
+            "returncode": 0,
+            "stderr": "",
+            "stdout": [
+              "ready inf",
+              "at 1.00000000000000000e0 inf",
+              "finished 1 1.00000000000000000e0"
+            ]
+          },
+          "other_modes": {
+            "input_sha256": "003ffba9334d9128bc57c4e70f75894faaf584b7c9d5f1ca07c0908c75ad8ded",
+            "output_sha256": "3a7bde5cd0090e2a4eb941cdf9020edb78eaeb02eab52826ac2e2768ef579646",
+            "returncode": 0,
+            "stderr": "",
+            "stdout": [
+              "ready inf",
+              "at 1.00000000000000000e0 inf",
+              "finished 1 1.00000000000000000e0"
+            ]
+          },
+          "phases_restored": {
+            "input_sha256": "6bb63543534d5058ae1b4954a55653785b1f5f787862b7b06a3c285697693f95",
+            "output_sha256": "e577a53a20b526fae9a6c2644df12227df2c75dfde9d870452b9b33c25403c82",
+            "returncode": 0,
+            "stderr": "",
+            "stdout": [
+              "ready inf",
+              "at 1.00000000000000000e0 inf",
+              "finished 1 1.00000000000000000e0"
+            ]
+          }
+        },
+        "arrays_sha256": "e6a6f2321130a8b3397f877539829ff638c4224ba7f83bcd006b20ff301fca92",
+        "binary_sha256": "4be642cdd56df28c146aea374d6449d2969d0d0b1eb89c178b125d145c92508d",
+        "geometry": {
+          "command": "end",
+          "sha256": "ab04c58a9f94232ccef379168a83678dc55e918f30187799c3a65903955afb0d"
+        },
+        "mean_face": {
+          "actual": {
+            "l1": 1.701529540138154,
+            "maximum": 7.598089087999223,
+            "rms": 2.159275898894925,
+            "signed_mean": -3.0878077872387166e-16
+          },
+          "amplitudes_restored": {
+            "l1": 1.794033062311672,
+            "maximum": 8.011074022129414,
+            "rms": 2.275282580187052,
+            "signed_mean": 6.245004513516506e-17
+          },
+          "exact": {
+            "l1": 1.7802258591502003,
+            "maximum": 7.853218063305015,
+            "rms": 2.2728790082093187,
+            "signed_mean": -1.0755285551056204e-16
+          },
+          "fitted_modes": {
+            "l1": 1.6991826528245322,
+            "maximum": 7.669505704921456,
+            "rms": 2.1556002335472906,
+            "signed_mean": 1.457167719820518e-16
+          },
+          "other_modes": {
+            "l1": 0.07855540346064846,
+            "maximum": 0.3406734922706163,
+            "rms": 0.09963806224818296,
+            "signed_mean": 1.0842021724855044e-19
+          },
+          "phases_restored": {
+            "l1": 1.690732911179707,
+            "maximum": 7.380416764367075,
+            "rms": 2.1612570806556457,
+            "signed_mean": -4.0766001685454967e-16
+          }
+        },
+        "mode_superposition_error": 5.051514762044462e-14,
+        "n": 8,
+        "native": "828ecc00-1522-41d6-b9b2-3f89d6727841",
+        "native_divergence_error": 2.4868995751603507e-14,
+        "observations_sha256": "fa7e6a32424a3ef77eef3c0e6e8d0e7f4109d2108e17389c1cda5701e9519bcb",
+        "protocol": "bcf5ff846c90e326bfbcf48c3593044ad18fad55",
+        "schema": "openmhd-f01-deforming-mode-sensitivity-v1",
+        "source": "bcf5ff846c90e326bfbcf48c3593044ad18fad55"
+      },
+      "service": {
+        "inputs": "582f0abf737a2a1bbafebcb9bffb9fa3b5007d1d17dd3066ed96e44e752cde9e",
+        "outputs": {
+          "mode-samples.npz": {
+            "bytes": 29263,
+            "sha256": "e6a6f2321130a8b3397f877539829ff638c4224ba7f83bcd006b20ff301fca92"
+          },
+          "modes.json": {
+            "bytes": 4111,
+            "sha256": "2fa9558dfcad19dfe077f4818dc8ddc1fa06de82fa5f59d938df1aa27aba0999"
+          }
+        },
+        "spec": "b7c773ae6dc165ac655b72e1a6b08e01f22c66cd8639d62ec3ad4d2f49169a8f",
+        "uuid": "4f96c03d-a55d-4f6d-8954-70235b381aab",
+        "workflow": "openmhd-f01-deform-modes-fce586bd0627c6e4.1"
+      }
+    }
+  },
+  "schema": "openmhd-f01-deforming-mode-sensitivity-pair-v1",
+  "source": "c731f95c1146a9b09ae6df6e9829f1e6a2b04bad"
+}

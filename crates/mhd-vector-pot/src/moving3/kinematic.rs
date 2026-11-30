@@ -30,6 +30,7 @@ pub enum KinematicDonor3 {
     QuadraticFace,
     CompactUpwindPoint,
     BlendedUpwindPoint,
+    LowDissipationPoint,
 }
 
 /// Both stages keep centroid point samples in the persistent order of the mesh.
@@ -171,12 +172,24 @@ impl KinematicStage3 {
             KinematicDonor3::QuadraticFace => {
                 self.quadratic_transport(potential, FacePotential::Quadratic)?
             }
-            KinematicDonor3::CompactUpwindPoint => {
-                self.quadratic_transport(potential, FacePotential::CompactUpwind)?
-            }
-            KinematicDonor3::BlendedUpwindPoint => {
-                self.quadratic_transport(potential, FacePotential::BlendedUpwind)?
-            }
+            KinematicDonor3::CompactUpwindPoint => self.quadratic_transport(
+                potential,
+                FacePotential::CompactPoint {
+                    downstream_weight: 0.,
+                },
+            )?,
+            KinematicDonor3::BlendedUpwindPoint => self.quadratic_transport(
+                potential,
+                FacePotential::CompactPoint {
+                    downstream_weight: 7. / 16.,
+                },
+            )?,
+            KinematicDonor3::LowDissipationPoint => self.quadratic_transport(
+                potential,
+                FacePotential::CompactPoint {
+                    downstream_weight: 31. / 64.,
+                },
+            )?,
         };
         transport
             .into_iter()
@@ -222,7 +235,7 @@ impl KinematicStage3 {
             let fit = &self.curl.fits[i];
             match sampling {
                 FacePotential::Quadratic => PotentialJet::fit(fit, potential),
-                FacePotential::CompactUpwind | FacePotential::BlendedUpwind => {
+                FacePotential::CompactPoint { .. } => {
                     self.faces[i].compact_donor_jet(fit, potential)
                 }
             }

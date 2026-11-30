@@ -89,6 +89,8 @@ The fitted Fourier modes isolate strong attenuation at the coarse resolution. A 
 
 A blended point derivative reduces the upwind dissipation on smooth data. Its uniform-grid bound explains the dissipative fraction and its frozen-rate probes measure the response on the registered jittered geometries. [Blended transport and pilot](BLENDED_UPWIND_POINT.md)
 
+Restoring the coarse Fourier amplitudes recovers the decreasing mean-face divergence on the deforming pair. The low-dissipation profile tests that explanation with a separate uniform-grid bound and physical crossings. [Amplitude replay and prospective tests](LOW_DISSIPATION_POINT.md)
+
 ## Reusing the tessellation at each epoch
 
 The driver accepts `"geometry": "single-tessellation-v1"` to compute face covariances from the same periodic Voronoi diagram used to build the operator mesh. The original driver builds a second diagram for those covariances. The final analytic cell integrals still rebuild the geometry through the reference path. The existing six timed epoch comparisons recovered the same native input bytes and canonical face keys. [Geometry receipts](../../../tests/reference/m2c_compact_donor/8c145121d0/geometry-ridges.json)

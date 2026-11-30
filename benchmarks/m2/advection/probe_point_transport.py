@@ -9,7 +9,7 @@ import tempfile
 
 import numpy as np
 
-from m2c_one_box import BLENDED_UPWIND_POINT, COMPACT_UPWIND_POINT, FLOW, Stream, analytical
+from m2c_one_box import BLENDED_UPWIND_POINT, COMPACT_UPWIND_POINT, LOW_DISSIPATION_POINT, FLOW, Stream, analytical
 from m2c_one_box import encode_fields, epoch, positions
 
 
@@ -74,6 +74,8 @@ def measure(config):
     n = config["n"]
     family = config.get("mesh", "fresh-a")
     need(n in (8, 16) and family in ("fresh-a", "regular"), "registered frozen probe")
+    profiles = tuple(config.get("profiles", PROFILES))
+    need(profiles in (PROFILES, (BLENDED_UPWIND_POINT, LOW_DISSIPATION_POINT)), "registered rate comparison")
     for name, stamp in config["inputs"].items():
         need(sha(Path(name).read_bytes()) == stamp, "same frozen " + name)
     binary = gzip.decompress(Path("backend.part000").read_bytes())
@@ -81,7 +83,7 @@ def measure(config):
     points = positions(n, family)
     mesh, moments, velocity, cubic = epoch(points, np.zeros_like(points), "fixed", n, family, 0.)
     need(cubic == (family == "regular"), "registered geometry path")
-    results = {profile: [] for profile in PROFILES}
+    results = {profile: [] for profile in profiles}
     snapshots = {}
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
@@ -96,7 +98,7 @@ def measure(config):
                     + FLOW.astype("<f8").tobytes() * 2 + velocity.astype("<f8").tobytes())
             if phase == 0:
                 need(sha(data) == config["original_input"], "recorded initial geometry, field and velocities")
-            for profile in PROFILES:
+            for profile in profiles:
                 tendency, receipt = capture(executable, work, profile, phase, data, mesh)
                 rows, remaining = coefficients(chart, mesh["vol"], tendency)
                 results[profile].append(dict(time=t, modes=rows, residual_rms=remaining, receipt=receipt))

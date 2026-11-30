@@ -55,6 +55,11 @@ fn blended_upwind_point_reproduces_the_local_quadratic_rate_on_unequal_cells() {
     check_quadratic_rate_on_unequal_cells(KinematicDonor3::BlendedUpwindPoint);
 }
 
+#[test]
+fn low_dissipation_point_reproduces_the_local_quadratic_rate_on_unequal_cells() {
+    check_quadratic_rate_on_unequal_cells(KinematicDonor3::LowDissipationPoint);
+}
+
 fn check_quadratic_rate_on_unequal_cells(donor: KinematicDonor3) {
     let axes = [
         [0.054, 0.162, 0.285, 0.414, 0.553, 0.693, 0.813, 0.936],
@@ -127,6 +132,11 @@ fn blended_upwind_point_retains_boost_covariance_and_separates_rigid_gauge_motio
     check_face_transport_under_boost_and_rigid_motion(KinematicDonor3::BlendedUpwindPoint);
 }
 
+#[test]
+fn low_dissipation_point_retains_boost_covariance_and_separates_rigid_gauge_motion() {
+    check_face_transport_under_boost_and_rigid_motion(KinematicDonor3::LowDissipationPoint);
+}
+
 fn check_face_transport_under_boost_and_rigid_motion(donor: KinematicDonor3) {
     let g = HalfSpaceOracle3::try_supported_product(domain(), &sites())
         .unwrap()
@@ -174,7 +184,31 @@ fn blended_upwind_point_uses_the_cubic_exact_stencil_for_both_flow_signs() {
     check_cubic_stencil_for_both_flow_signs(KinematicDonor3::BlendedUpwindPoint);
 }
 
+#[test]
+fn low_dissipation_point_has_one_thirty_second_upwind_damping_for_both_flow_signs() {
+    let h: f64 = 1. / 8.;
+    // For a quartic the centered stencil is exact and the extra rate is
+    // -|v| sigma h^3 p'''' / 12. Here p'''' = 6 and |v| = 1.
+    check_uniform_point_stencil(
+        KinematicDonor3::LowDissipationPoint,
+        |x| 3. * x + 0.25 * x.powi(4),
+        |sign, x| -sign * (3. + x.powi(3)) - h.powi(3) / 64.,
+    );
+}
+
 fn check_cubic_stencil_for_both_flow_signs(donor: KinematicDonor3) {
+    check_uniform_point_stencil(
+        donor,
+        |x| 3. * x + 0.25 * x.powi(3),
+        |sign, x| -sign * (3. + 0.75 * x * x),
+    );
+}
+
+fn check_uniform_point_stencil(
+    donor: KinematicDonor3,
+    sample: impl Fn(f64) -> f64,
+    expected_rate: impl Fn(f64, f64) -> f64,
+) {
     let sites: Vec<_> = (0..512)
         .map(|i| Generator3 {
             id: SampleKey3::from_words(7, i as u64, Image3::ZERO).owner,
@@ -200,8 +234,7 @@ fn check_cubic_stencil_for_both_flow_signs(donor: KinematicDonor3) {
             .cells()
             .iter()
             .map(|c| {
-                let x = c.centroid[0];
-                let p = 3. * x + 0.25 * x.powi(3);
+                let p = sample(c.centroid[0]);
                 [p, -p, 2. * p]
             })
             .collect();
@@ -212,7 +245,7 @@ fn check_cubic_stencil_for_both_flow_signs(donor: KinematicDonor3) {
             .position(|c| c.id == center)
             .unwrap();
         let x = op.mesh().cells()[i].centroid[0];
-        let rate = -sign * (3. + 0.75 * x * x);
+        let rate = expected_rate(sign, x);
         let evaluated = op.potential_rate(&a).unwrap();
         let step = op.heun_step(&op, &a, dt).unwrap();
         for (k, exact) in [rate, -rate, 2. * rate].into_iter().enumerate() {
