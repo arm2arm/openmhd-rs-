@@ -34,3 +34,5 @@ The calibration has two independently defined local Voronoi cells in each of thr
 The [F01 acceptance criteria](../../../docs/galaxy/MESH_3D_SPEC.md) require the evolved 8³, 16³ and 32³ fields, errors on the irregular meshes, rigid comoving drift, mean-field drift and dimensional divergence measurements. The analytic endpoint evaluator supplies reference values for those comparisons.
 
 For the six calibration cases, the independent comparison integrates the rectangular field with its separable sinc factors. On the clipped cell it subtracts the field in the missing tetrahedron, using a six-node Gauss–Legendre rule along each collapsed coordinate. The comparison requires all 48 snapshots, exact volumes and centroids, an absolute difference below $3\times10^{-13}$ in each magnetic and potential component, and interval widths at most $10^{-25}$. It also checks zero rigid comoving drift and measures the effect of replacing a cell average with a centroid sample. [Independent comparison](review_reference.py).
+
+F02 uses compact fields with a finite support boundary and a singular tube axis. [Compact sphere and tube references](COMPACT_FIELDS.md).

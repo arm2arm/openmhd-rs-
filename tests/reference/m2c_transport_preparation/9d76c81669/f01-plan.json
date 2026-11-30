@@ -1,0 +1,1251 @@
+{
+  "benchmark": "F01",
+  "lineage": {
+    "source": "c3ff2b0b26de46ed725c56af252387ab89dea46e",
+    "parent": "aa6d52dd-eb7b-417e-a45f-8095cc601e4e",
+    "binary_sha256": "130cf263fac1e3783629f93afbf63b34e11f5e38831fe7c56d706a9662cb0004",
+    "protocol": "3b5f79f30a93b25bd454dbcafee6a54a9d08b51b",
+    "python_import": "c367fac8-6da7-4b9c-ac24-8bcb0fca4dec",
+    "native_archive_sha256": "2e6be2560214d4a8a37667b89a45aef939efb67c2658f03e39ef5c222a5da912",
+    "control_archive_sha256": "bc273372e0eabc15dff3fe20998dbd172199ed67b240dee1fb4f0731886822e4"
+  },
+  "resources": {
+    "cpu_threads": 2,
+    "memory": "8Gi",
+    "timeout_seconds": 7200
+  },
+  "final_time": 1.0,
+  "prerequisites": [
+    "M02",
+    "O02",
+    "O03",
+    "moving-target design review"
+  ],
+  "mode": "preparation",
+  "cases": [
+    {
+      "directory": "f01-fixed-regular-zero-n8",
+      "workflow": "openmhd-f01-fixed-regular-zero-n8-3bc3629c05b6.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "eb1991b4d5cf62921d719a3065a34cfb237d71fa647039af016ec4d718b07d2f",
+        "payload.json": "3bc3629c05b63334dd70808b24976a6e47d277d6390358700447c23cf7d838cc"
+      },
+      "payload_sha256": "3bc3629c05b63334dd70808b24976a6e47d277d6390358700447c23cf7d838cc",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-fixed-regular-zero-n16",
+      "workflow": "openmhd-f01-fixed-regular-zero-n16-a39f07dd42f5.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "462763435b41dcb67c667821f9bf4ea1f3867c0e62be22581887a7a86a6bbdd7",
+        "payload.json": "a39f07dd42f522908a1b3e367417b67f5865fa4d57faa787bb51f0be0bae52be"
+      },
+      "payload_sha256": "a39f07dd42f522908a1b3e367417b67f5865fa4d57faa787bb51f0be0bae52be",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-fixed-regular-zero-n32",
+      "workflow": "openmhd-f01-fixed-regular-zero-n32-682151c71bd1.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "857c7bb53466d019077bdede8f21db70d9e31692da51496b34514b53b4f5dc76",
+        "payload.json": "682151c71bd1789ba1f63f98ec42fd4fb6ac2dcaea25f616a271b2055533edfc"
+      },
+      "payload_sha256": "682151c71bd1789ba1f63f98ec42fd4fb6ac2dcaea25f616a271b2055533edfc",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-fixed-regular-imposed-n8",
+      "workflow": "openmhd-f01-fixed-regular-imposed-n8-60289c2a0b7d.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "f51ebb979e6927562bc785084afaae54e2fa87a2a41437ff871e46a598c3716c",
+        "payload.json": "60289c2a0b7d33a2be1570a680ddcb6612c92fc61fe9f7da91cefdb5f61b128b"
+      },
+      "payload_sha256": "60289c2a0b7d33a2be1570a680ddcb6612c92fc61fe9f7da91cefdb5f61b128b",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-fixed-regular-imposed-n16",
+      "workflow": "openmhd-f01-fixed-regular-imposed-n16-6dcffba7c814.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "fb1dfefaf11478753c569f754e3f0640de2ebe7e73e9c7f1e5e39a689611ae92",
+        "payload.json": "6dcffba7c81431875e9cf327cd45468d1ebd5db9d4997edbd27dc99f072809c7"
+      },
+      "payload_sha256": "6dcffba7c81431875e9cf327cd45468d1ebd5db9d4997edbd27dc99f072809c7",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-fixed-regular-imposed-n32",
+      "workflow": "openmhd-f01-fixed-regular-imposed-n32-6ea005a7978d.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "4120296ad717ed5cf6bc3c69c7c6e984ae3eef338db362f06233cc17de73d135",
+        "payload.json": "6ea005a7978d9b56af1bd503a95a0b0dbd0c14b305da27a0e655c2c33e7b9996"
+      },
+      "payload_sha256": "6ea005a7978d9b56af1bd503a95a0b0dbd0c14b305da27a0e655c2c33e7b9996",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-fixed-original-zero-n8",
+      "workflow": "openmhd-f01-fixed-original-zero-n8-a223b759b55a.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "f780514e0ee6df8b89a34566721426088856f57cd07b3abcb2f311c1f992c429",
+        "payload.json": "a223b759b55a5f98db1a4474cb853dfc324850e81dfcc3ff6ba3b378059613d8"
+      },
+      "payload_sha256": "a223b759b55a5f98db1a4474cb853dfc324850e81dfcc3ff6ba3b378059613d8",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-fixed-original-zero-n16",
+      "workflow": "openmhd-f01-fixed-original-zero-n16-4f5b786910cf.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "96e0b248f049ed898fe98228d20b96c9448300cd0e9e782f401146b0406fec67",
+        "payload.json": "4f5b786910cf995795de890c480c9fd4a968d336ee429dddaa59bd49c1dc44ac"
+      },
+      "payload_sha256": "4f5b786910cf995795de890c480c9fd4a968d336ee429dddaa59bd49c1dc44ac",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-fixed-original-zero-n32",
+      "workflow": "openmhd-f01-fixed-original-zero-n32-6425b0e658fb.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "c1089a011a3be29dfcfcb627daf5952f7973c816d0ed5b479bb4ffa51ffa35d9",
+        "payload.json": "6425b0e658fb283e77ab0011a0fa24aeacc60dbc25b88773dae72a3766bc5479"
+      },
+      "payload_sha256": "6425b0e658fb283e77ab0011a0fa24aeacc60dbc25b88773dae72a3766bc5479",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-fixed-original-imposed-n8",
+      "workflow": "openmhd-f01-fixed-original-imposed-n8-834156d98d5f.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "8d07e93dead58116e52323fd558f9e584a860c45461d5604e00ebf3ba99b4154",
+        "payload.json": "834156d98d5f2f2ac7fdf08be5a3f7ca97b19e6865eed7ed87327877cb9d8939"
+      },
+      "payload_sha256": "834156d98d5f2f2ac7fdf08be5a3f7ca97b19e6865eed7ed87327877cb9d8939",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-fixed-original-imposed-n16",
+      "workflow": "openmhd-f01-fixed-original-imposed-n16-e7b5a8ca8957.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "97b498f617933ef4249d6d4b0095ee0630826d9eabf01acd37ec54b3c86a8396",
+        "payload.json": "e7b5a8ca8957cb3a26a0a8ea5de5cf5e0251abc49576854523bbd35c95a44ac0"
+      },
+      "payload_sha256": "e7b5a8ca8957cb3a26a0a8ea5de5cf5e0251abc49576854523bbd35c95a44ac0",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-fixed-original-imposed-n32",
+      "workflow": "openmhd-f01-fixed-original-imposed-n32-d5f190cd069a.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "a8f5a6ff197a0af02b8801ff5b1000f904807b1a4219a334184f941d8238ddb5",
+        "payload.json": "d5f190cd069a26f53e5f29f47bf168974f7b95c7e0940f2483ca2c49b60b12e9"
+      },
+      "payload_sha256": "d5f190cd069a26f53e5f29f47bf168974f7b95c7e0940f2483ca2c49b60b12e9",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-fixed-fresh-a-zero-n8",
+      "workflow": "openmhd-f01-fixed-fresh-a-zero-n8-fda22489b646.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "0af817194bf87c043f5a5cd6528f9e775a3ead4509ccc0dea278490fb9ee8f26",
+        "payload.json": "fda22489b646ef7b4d724fd26980448083d35ef8e1b9a405dc59463678759033"
+      },
+      "payload_sha256": "fda22489b646ef7b4d724fd26980448083d35ef8e1b9a405dc59463678759033",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-fixed-fresh-a-zero-n16",
+      "workflow": "openmhd-f01-fixed-fresh-a-zero-n16-b937126897cb.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "1bd6854b2c9f7b09e31ec8871138f66049827babcbb6aa9aaee6b70b151e40ed",
+        "payload.json": "b937126897cb49892351c62ae2bc5e45588cc6b6d7e1c86c8c78d9a19d42b51e"
+      },
+      "payload_sha256": "b937126897cb49892351c62ae2bc5e45588cc6b6d7e1c86c8c78d9a19d42b51e",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-fixed-fresh-a-zero-n32",
+      "workflow": "openmhd-f01-fixed-fresh-a-zero-n32-c6271e17b076.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "e6e915090998c62c614f0c73699cfc60a607df0fb21c50605563f6ac8b5048f6",
+        "payload.json": "c6271e17b076f5225478ca32574c69936b2eb15e2b85b8bf14d814e6256c7070"
+      },
+      "payload_sha256": "c6271e17b076f5225478ca32574c69936b2eb15e2b85b8bf14d814e6256c7070",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-fixed-fresh-a-imposed-n8",
+      "workflow": "openmhd-f01-fixed-fresh-a-imposed-n8-2e78aeaffb98.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "2f9656fcda33094b18625b5bb8836084c7f7551a12cb67726c24f3b201ba020e",
+        "payload.json": "2e78aeaffb984b652f14300a3f69a765ec8802a35dfc71a7c31f227d86128058"
+      },
+      "payload_sha256": "2e78aeaffb984b652f14300a3f69a765ec8802a35dfc71a7c31f227d86128058",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-fixed-fresh-a-imposed-n16",
+      "workflow": "openmhd-f01-fixed-fresh-a-imposed-n16-39c44bc899b5.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "a1c9ad0c7161ba44ad60bdf8ceea8237a11c3199e9b491c80ba20632c3b57823",
+        "payload.json": "39c44bc899b5409b8971037589baa4df676beb16b5d3a51dc17224fb5a43563f"
+      },
+      "payload_sha256": "39c44bc899b5409b8971037589baa4df676beb16b5d3a51dc17224fb5a43563f",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-fixed-fresh-a-imposed-n32",
+      "workflow": "openmhd-f01-fixed-fresh-a-imposed-n32-e69b7b2de15c.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "1a56c6732b694a91043d763a555493deeb37bbb3cc6149f0295b35d7a398644c",
+        "payload.json": "e69b7b2de15ce72787efc9c92a0cc46b41679174a9c88a53187fd659577fc98e"
+      },
+      "payload_sha256": "e69b7b2de15ce72787efc9c92a0cc46b41679174a9c88a53187fd659577fc98e",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-fixed-fresh-b-zero-n8",
+      "workflow": "openmhd-f01-fixed-fresh-b-zero-n8-c1a4474f8ae1.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "25f4a7886e2032ad0db97fe6c1f454f72c99f5b4592cbb7d6393b3147d44991e",
+        "payload.json": "c1a4474f8ae15a37144d3833065232029b14dd2c16462d02b47df43edb565d62"
+      },
+      "payload_sha256": "c1a4474f8ae15a37144d3833065232029b14dd2c16462d02b47df43edb565d62",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-fixed-fresh-b-zero-n16",
+      "workflow": "openmhd-f01-fixed-fresh-b-zero-n16-4ed29f978c42.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "c76feb57d91628f978e5ee5a7e337c2d4915aac5d5308af135ab9aafb77ecb78",
+        "payload.json": "4ed29f978c421db62c0798334db9cb3119e5c7e2e9e76ca339065060159d69e7"
+      },
+      "payload_sha256": "4ed29f978c421db62c0798334db9cb3119e5c7e2e9e76ca339065060159d69e7",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-fixed-fresh-b-zero-n32",
+      "workflow": "openmhd-f01-fixed-fresh-b-zero-n32-5affb70284e9.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "198d43bb3f0024b79eeb460e37925d4a1c2484d100850a80c31b08554191355b",
+        "payload.json": "5affb70284e9cd1bc7d601f12565b5bbf077027f5df3abb7df797d43ab76ed0a"
+      },
+      "payload_sha256": "5affb70284e9cd1bc7d601f12565b5bbf077027f5df3abb7df797d43ab76ed0a",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-fixed-fresh-b-imposed-n8",
+      "workflow": "openmhd-f01-fixed-fresh-b-imposed-n8-77887f4f7df2.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "63be17efdbc18ae58924d7cce8612cb28b51ddd852b5f1c775a90ac182ac0283",
+        "payload.json": "77887f4f7df28b181ddeb73d65f25cab73c9caca4eb4aef89591ae7f566f8b81"
+      },
+      "payload_sha256": "77887f4f7df28b181ddeb73d65f25cab73c9caca4eb4aef89591ae7f566f8b81",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-fixed-fresh-b-imposed-n16",
+      "workflow": "openmhd-f01-fixed-fresh-b-imposed-n16-39d501832dcf.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "4be4fef1e9aceccf5483961120d74744a3b544201a1516a74fafd805cb13d572",
+        "payload.json": "39d501832dcf3442289e5ad52e5bd9a474da1f2dcf89944a05aabdd43abadc9c"
+      },
+      "payload_sha256": "39d501832dcf3442289e5ad52e5bd9a474da1f2dcf89944a05aabdd43abadc9c",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-fixed-fresh-b-imposed-n32",
+      "workflow": "openmhd-f01-fixed-fresh-b-imposed-n32-dbf512e06a0f.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "5061dfa2961ecc4c15dfd4b79007e5883953f9f30738b13de80da851e2e28613",
+        "payload.json": "dbf512e06a0f93096be00ba5dbc30426e86d2ebc5151c47ea9ad18a85267850e"
+      },
+      "payload_sha256": "dbf512e06a0f93096be00ba5dbc30426e86d2ebc5151c47ea9ad18a85267850e",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-comoving-regular-zero-n8",
+      "workflow": "openmhd-f01-comoving-regular-zero-n8-8ba5581b7010.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "939d20db0396b62e7758be5c996f884e22f21b19f7f740c3904e3ba26ac17501",
+        "payload.json": "8ba5581b701098ab4e4a49248fb866c914e5f8b3f30bfc6cf50242ebaf4eae44"
+      },
+      "payload_sha256": "8ba5581b701098ab4e4a49248fb866c914e5f8b3f30bfc6cf50242ebaf4eae44",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-comoving-regular-zero-n16",
+      "workflow": "openmhd-f01-comoving-regular-zero-n16-a7de2be7af00.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "239f4044e8f15aa92a9dcfb442665dea7018e453696a0e33c6c1c0f56a126992",
+        "payload.json": "a7de2be7af007034f43376d48b331783ea82dfbdc26c93e1212a38ec538496c6"
+      },
+      "payload_sha256": "a7de2be7af007034f43376d48b331783ea82dfbdc26c93e1212a38ec538496c6",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-comoving-regular-zero-n32",
+      "workflow": "openmhd-f01-comoving-regular-zero-n32-5d9bff43be2b.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "466e873fd8c001ea8db88c3e094364c158c6c77d922ce6dc0625a89de823bba9",
+        "payload.json": "5d9bff43be2b66f218ca10a59993a16f2faaeb611756f17f66186c4ec57dde0b"
+      },
+      "payload_sha256": "5d9bff43be2b66f218ca10a59993a16f2faaeb611756f17f66186c4ec57dde0b",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-comoving-regular-imposed-n8",
+      "workflow": "openmhd-f01-comoving-regular-imposed-n8-46fbafb4110d.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "485fa4d42bfbe94a60bdd9296d11cb68988dca4fb94f429e8bf2e0f04f353529",
+        "payload.json": "46fbafb4110d4d2c830260666492d3442c554932f7364e762ab62486e8117086"
+      },
+      "payload_sha256": "46fbafb4110d4d2c830260666492d3442c554932f7364e762ab62486e8117086",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-comoving-regular-imposed-n16",
+      "workflow": "openmhd-f01-comoving-regular-imposed-n16-24b0c7b7c3b2.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "ad43f7776ea3c23c9067869cd12cde805d5dcbd664831c5a4e21a68f3ad0dfba",
+        "payload.json": "24b0c7b7c3b290bf708a1b6f72ec56689e83c890bf342f26d2eb14e77122330e"
+      },
+      "payload_sha256": "24b0c7b7c3b290bf708a1b6f72ec56689e83c890bf342f26d2eb14e77122330e",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-comoving-regular-imposed-n32",
+      "workflow": "openmhd-f01-comoving-regular-imposed-n32-d90276c2169d.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "5feebc9832448229ee94b226280b203e0c5ef4b1602b3a5cedf358f13d4bb172",
+        "payload.json": "d90276c2169dbe161bf905d534a749a1f5d72257e331d35a2e2f1e37c7c8709a"
+      },
+      "payload_sha256": "d90276c2169dbe161bf905d534a749a1f5d72257e331d35a2e2f1e37c7c8709a",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-comoving-original-zero-n8",
+      "workflow": "openmhd-f01-comoving-original-zero-n8-96c8d59a3744.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "6df60fa8a46b7babb913aab89aaf518a879b8225443d07db8b4a47473b2743f1",
+        "payload.json": "96c8d59a37443758c85902a5b022505f155e7c688fa7fc814488113e14acd7dd"
+      },
+      "payload_sha256": "96c8d59a37443758c85902a5b022505f155e7c688fa7fc814488113e14acd7dd",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-comoving-original-zero-n16",
+      "workflow": "openmhd-f01-comoving-original-zero-n16-96ce4b156f5d.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "0d0fda4346882baa1b332dcfa036c38ca36150eaef9cb75784cc8c1a17b0d02d",
+        "payload.json": "96ce4b156f5d1d59263b4b11dd825c4b963e0fc8c031733fc346fb75a76f3306"
+      },
+      "payload_sha256": "96ce4b156f5d1d59263b4b11dd825c4b963e0fc8c031733fc346fb75a76f3306",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-comoving-original-zero-n32",
+      "workflow": "openmhd-f01-comoving-original-zero-n32-9e6399fc054a.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "37e8cb85002cf38f3da548e69dd38569bb0a6131e4fab8cc84fbbdabb4a21bac",
+        "payload.json": "9e6399fc054a511c06fccb8aa02a1b9a292eb3c2397313a03aaacdb17537228a"
+      },
+      "payload_sha256": "9e6399fc054a511c06fccb8aa02a1b9a292eb3c2397313a03aaacdb17537228a",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-comoving-original-imposed-n8",
+      "workflow": "openmhd-f01-comoving-original-imposed-n8-32d90e5ca49a.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "919e83f154fd5ee1af21e5fb38bc1880d0e9bcf8b6a272360023498ec90a2c19",
+        "payload.json": "32d90e5ca49a8a9e16893bdf3a1981c0d6977a056e26d0f3a122ec5eae53ea82"
+      },
+      "payload_sha256": "32d90e5ca49a8a9e16893bdf3a1981c0d6977a056e26d0f3a122ec5eae53ea82",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-comoving-original-imposed-n16",
+      "workflow": "openmhd-f01-comoving-original-imposed-n16-5e427546f399.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "40ad0f1ad9bc194e10cc51874edd2ebd44a15110b412252400979d0862d47193",
+        "payload.json": "5e427546f3995b91d4ea9e589846fb386790a64561304853509eb2b42b9d9bfb"
+      },
+      "payload_sha256": "5e427546f3995b91d4ea9e589846fb386790a64561304853509eb2b42b9d9bfb",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-comoving-original-imposed-n32",
+      "workflow": "openmhd-f01-comoving-original-imposed-n32-7b0daf9c862f.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "c932984883392937ca612f268eea7fc33e3583a27ee9adc57b6ae34b463acde7",
+        "payload.json": "7b0daf9c862fd71030d193224969cb73ca8dda9b959aba29114750f85125f6d8"
+      },
+      "payload_sha256": "7b0daf9c862fd71030d193224969cb73ca8dda9b959aba29114750f85125f6d8",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-comoving-fresh-a-zero-n8",
+      "workflow": "openmhd-f01-comoving-fresh-a-zero-n8-351d1847c2fb.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "24faf35f8cea80b12e87083d9ef44bddc769cb293b187c9c99715b7365e01665",
+        "payload.json": "351d1847c2fbdc50074f18128f43128111f1f71cf69cc0df96dd80559867d321"
+      },
+      "payload_sha256": "351d1847c2fbdc50074f18128f43128111f1f71cf69cc0df96dd80559867d321",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-comoving-fresh-a-zero-n16",
+      "workflow": "openmhd-f01-comoving-fresh-a-zero-n16-f0365c3a34eb.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "2f06c5220350fd2a31a95aee4c479c05335a6a55426c42da4b56fea69764437c",
+        "payload.json": "f0365c3a34eb14a427d5ef5170d66bb968710c60065a79b66f252d68aa821285"
+      },
+      "payload_sha256": "f0365c3a34eb14a427d5ef5170d66bb968710c60065a79b66f252d68aa821285",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-comoving-fresh-a-zero-n32",
+      "workflow": "openmhd-f01-comoving-fresh-a-zero-n32-3e145933f5d9.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "f6937cb2def06c165d50196752c99f81dc55d1d4c4029c9e8aa4f196f4f497a2",
+        "payload.json": "3e145933f5d9c0c8453f8a4e1c12f6adb98570254cc8898ab87f4ba45171f881"
+      },
+      "payload_sha256": "3e145933f5d9c0c8453f8a4e1c12f6adb98570254cc8898ab87f4ba45171f881",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-comoving-fresh-a-imposed-n8",
+      "workflow": "openmhd-f01-comoving-fresh-a-imposed-n8-f07b4053a635.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "13e9500ca202316d096e26f7eca43d413a2f9d0edf984c8c6e9c477638b85daf",
+        "payload.json": "f07b4053a635630b63ed046327213018e55c516d93989a547018e4351138788a"
+      },
+      "payload_sha256": "f07b4053a635630b63ed046327213018e55c516d93989a547018e4351138788a",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-comoving-fresh-a-imposed-n16",
+      "workflow": "openmhd-f01-comoving-fresh-a-imposed-n16-f1340beaabc7.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "e16d5d264b0145c6dec99de00c4fa31bf6e9bb7600cff1bb1cad330481c83229",
+        "payload.json": "f1340beaabc73df3a275437854122470ad86e36f7461a8d677400f405ce6f136"
+      },
+      "payload_sha256": "f1340beaabc73df3a275437854122470ad86e36f7461a8d677400f405ce6f136",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-comoving-fresh-a-imposed-n32",
+      "workflow": "openmhd-f01-comoving-fresh-a-imposed-n32-80ef70a91177.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "8640042990609002811f7012baa41e4e2aa953c4205697b73895af6908237f8f",
+        "payload.json": "80ef70a91177e2f398432cda27d57dcd3d1f20ef71ad008d00e693ac6d914048"
+      },
+      "payload_sha256": "80ef70a91177e2f398432cda27d57dcd3d1f20ef71ad008d00e693ac6d914048",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-comoving-fresh-b-zero-n8",
+      "workflow": "openmhd-f01-comoving-fresh-b-zero-n8-6582efbea9dc.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "871f9a8415ecdaa8670541d395a051ef662059936b67ab58a9f7a462d8145d67",
+        "payload.json": "6582efbea9dc4147e7ec08d6efbc9fc66691bd05598363f271b068e3aa4cbd5c"
+      },
+      "payload_sha256": "6582efbea9dc4147e7ec08d6efbc9fc66691bd05598363f271b068e3aa4cbd5c",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-comoving-fresh-b-zero-n16",
+      "workflow": "openmhd-f01-comoving-fresh-b-zero-n16-dd841e10fee4.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "7f8cbfd7ea2991a3dfadd200c37796cdb7200a7e1650975855e239440a925305",
+        "payload.json": "dd841e10fee41b9722c823463b1d708a9544730d2ce9d6bd17f8bcba0251ccc5"
+      },
+      "payload_sha256": "dd841e10fee41b9722c823463b1d708a9544730d2ce9d6bd17f8bcba0251ccc5",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-comoving-fresh-b-zero-n32",
+      "workflow": "openmhd-f01-comoving-fresh-b-zero-n32-32ab40012f1e.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "f15a3118bf0ec9c983cd66ce007eb8265b53ea254bf08888ab431ff1b330c54d",
+        "payload.json": "32ab40012f1e0f7f2bf03e33f0c9cc5acfd204055c25121d1b3ab9c083389691"
+      },
+      "payload_sha256": "32ab40012f1e0f7f2bf03e33f0c9cc5acfd204055c25121d1b3ab9c083389691",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-comoving-fresh-b-imposed-n8",
+      "workflow": "openmhd-f01-comoving-fresh-b-imposed-n8-e49b9de31353.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "85b527038287e5a7c7d0afcc19fc679d6269584e2659ce19879b187e9f57508e",
+        "payload.json": "e49b9de31353b916c70e8bb6147a6327d874f7d0a4bbca11e701a7fd15dce58b"
+      },
+      "payload_sha256": "e49b9de31353b916c70e8bb6147a6327d874f7d0a4bbca11e701a7fd15dce58b",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-comoving-fresh-b-imposed-n16",
+      "workflow": "openmhd-f01-comoving-fresh-b-imposed-n16-06bb4315f0e1.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "9f9ced4a46d62284758c44a5472eeffc79422e0fb00300f63db616f2e4a87925",
+        "payload.json": "06bb4315f0e16003e90d39b9d5af449e36cb65cc800a65a6c8c506979f544a4a"
+      },
+      "payload_sha256": "06bb4315f0e16003e90d39b9d5af449e36cb65cc800a65a6c8c506979f544a4a",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-comoving-fresh-b-imposed-n32",
+      "workflow": "openmhd-f01-comoving-fresh-b-imposed-n32-219efb889aaa.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "392d2ba39afe5e87f823b3afe21c68d7a9379f382fab17f810ebefc36ae5d60b",
+        "payload.json": "219efb889aaa13c0ac1b307bd0288b04541c9f0cd35d12cbc054b50199d6074d"
+      },
+      "payload_sha256": "219efb889aaa13c0ac1b307bd0288b04541c9f0cd35d12cbc054b50199d6074d",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-deforming-regular-zero-n8",
+      "workflow": "openmhd-f01-deforming-regular-zero-n8-34596175416a.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "caa16b08ba7181a736579e6a181da3c6267e3fd189e82222497ead55244ce8cc",
+        "payload.json": "34596175416a0671fb1212356800157210adbe95cc4c730b176c46d38ba09148"
+      },
+      "payload_sha256": "34596175416a0671fb1212356800157210adbe95cc4c730b176c46d38ba09148",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-deforming-regular-zero-n16",
+      "workflow": "openmhd-f01-deforming-regular-zero-n16-8e75edd5417d.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "6db87449f5624842acf189a3e46a924a7b5c7ea164d5d28df00aba60f8d7619f",
+        "payload.json": "8e75edd5417de2b36e1a296468ccb05f56e3c16fab08fb512acb5623ca02b1b4"
+      },
+      "payload_sha256": "8e75edd5417de2b36e1a296468ccb05f56e3c16fab08fb512acb5623ca02b1b4",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-deforming-regular-zero-n32",
+      "workflow": "openmhd-f01-deforming-regular-zero-n32-c252979d0dcc.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "cdbc43c6113904b5ba589eb69dbef3c6cd9ccd5ff1d44090a35967629b9157c8",
+        "payload.json": "c252979d0dccfaab52b8ce85ef5757f326b1a4b258e94f2e317ca9d01c624551"
+      },
+      "payload_sha256": "c252979d0dccfaab52b8ce85ef5757f326b1a4b258e94f2e317ca9d01c624551",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-deforming-regular-imposed-n8",
+      "workflow": "openmhd-f01-deforming-regular-imposed-n8-e2fb55b1812f.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "d413be7d937b223757ef115ff4fdcf4a4751ae6a9a65235b0aa8b776bb3223c1",
+        "payload.json": "e2fb55b1812f46cccd37fa8682a5e207c40716ff8d4ede6ea50e4133dd4cf41b"
+      },
+      "payload_sha256": "e2fb55b1812f46cccd37fa8682a5e207c40716ff8d4ede6ea50e4133dd4cf41b",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-deforming-regular-imposed-n16",
+      "workflow": "openmhd-f01-deforming-regular-imposed-n16-076b7cc069d9.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "6a72c94cd63f15abca8e27ba4aa6e365c410777e3037bead850c2d104c7968de",
+        "payload.json": "076b7cc069d9dd3e1fb20a8ab3b7349d0aba56d557606701bf0690ba72b402ef"
+      },
+      "payload_sha256": "076b7cc069d9dd3e1fb20a8ab3b7349d0aba56d557606701bf0690ba72b402ef",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-deforming-regular-imposed-n32",
+      "workflow": "openmhd-f01-deforming-regular-imposed-n32-af100d593578.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "2b7b424b1bb1af9ff1c54dbeac2401f23fa4ab4a402f1aa1560b183e25d8ea1e",
+        "payload.json": "af100d593578d2be874e8ffbc15417815daf4cee65f01fc9f66c1db1047d4a16"
+      },
+      "payload_sha256": "af100d593578d2be874e8ffbc15417815daf4cee65f01fc9f66c1db1047d4a16",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-deforming-original-zero-n8",
+      "workflow": "openmhd-f01-deforming-original-zero-n8-c4409a191ef6.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "def3001ab0d364dc650972b38aacc05ddd7e06625f45cbf374be5cc8d8fa487e",
+        "payload.json": "c4409a191ef6ba51a6e65583570533e25a08097737de5de1b1dd0fcefdf0ea96"
+      },
+      "payload_sha256": "c4409a191ef6ba51a6e65583570533e25a08097737de5de1b1dd0fcefdf0ea96",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-deforming-original-zero-n16",
+      "workflow": "openmhd-f01-deforming-original-zero-n16-0fe85894e164.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "a86c4be170021e09f6a826a90352a9acf44e1d0758aaec086e9e259f83272ee1",
+        "payload.json": "0fe85894e1648ee8debbd825d81cebaa025f31cb30b630d3795012eb88f7e693"
+      },
+      "payload_sha256": "0fe85894e1648ee8debbd825d81cebaa025f31cb30b630d3795012eb88f7e693",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-deforming-original-zero-n32",
+      "workflow": "openmhd-f01-deforming-original-zero-n32-37308da10cf0.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "ed0ca097336a2fba64f290ccfc1a1e980fe5a8aa86bebda3d3be582a5b46d240",
+        "payload.json": "37308da10cf0593c147bb6b9baeb1c36e8b0d2de428a66feff7bb5f86a2bbd69"
+      },
+      "payload_sha256": "37308da10cf0593c147bb6b9baeb1c36e8b0d2de428a66feff7bb5f86a2bbd69",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-deforming-original-imposed-n8",
+      "workflow": "openmhd-f01-deforming-original-imposed-n8-e8534f97ba0f.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "19da0847588909c87df216e933b81bcdbd580375687c71a20eb33c27a22b133c",
+        "payload.json": "e8534f97ba0f6d068743e996238c2898ea55f773678df5281da8ed5474c668cb"
+      },
+      "payload_sha256": "e8534f97ba0f6d068743e996238c2898ea55f773678df5281da8ed5474c668cb",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-deforming-original-imposed-n16",
+      "workflow": "openmhd-f01-deforming-original-imposed-n16-390db2bd0138.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "7a799f6fb963d0a13127f74d590102be82a85d42536f1d798dcc82ae89ee6cef",
+        "payload.json": "390db2bd0138a95698acb0fdf5621f496027cc42ac1995b40b6ef3793d7f5219"
+      },
+      "payload_sha256": "390db2bd0138a95698acb0fdf5621f496027cc42ac1995b40b6ef3793d7f5219",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-deforming-original-imposed-n32",
+      "workflow": "openmhd-f01-deforming-original-imposed-n32-f5374c5bb416.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "085c144ac6c739e4e58bfe8e061381d84dbcc04ea73c6946598e29e32eeae8dc",
+        "payload.json": "f5374c5bb416c9ccfd85056a4ac01f2ce99e5c9912ed91e50c827f6338e1a13a"
+      },
+      "payload_sha256": "f5374c5bb416c9ccfd85056a4ac01f2ce99e5c9912ed91e50c827f6338e1a13a",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-deforming-fresh-a-zero-n8",
+      "workflow": "openmhd-f01-deforming-fresh-a-zero-n8-72825740aec3.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "1c1aa243980c828b3fdb41b54a706ca6b9f3d42fd84e02f33588f3d21ec164f7",
+        "payload.json": "72825740aec3c564bb673afcabb17fe8a8d89db5a29d53e789502644b19041fd"
+      },
+      "payload_sha256": "72825740aec3c564bb673afcabb17fe8a8d89db5a29d53e789502644b19041fd",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-deforming-fresh-a-zero-n16",
+      "workflow": "openmhd-f01-deforming-fresh-a-zero-n16-af279c3b6e3b.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "0393a6969e912644e2eba9d142643733c3c7aa6f0ae0632cea463455cad91e99",
+        "payload.json": "af279c3b6e3b9a68deb69c2820b8f151c69ed1a73b2c5599294e18396f5573c9"
+      },
+      "payload_sha256": "af279c3b6e3b9a68deb69c2820b8f151c69ed1a73b2c5599294e18396f5573c9",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-deforming-fresh-a-zero-n32",
+      "workflow": "openmhd-f01-deforming-fresh-a-zero-n32-e35d66d0acc8.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "5c4095bf79ff555df44c85ba2bfe10f4fadc5e3af639aff4f2a1d70f18dc5e94",
+        "payload.json": "e35d66d0acc8ea48ad465e0f34916cfbaf247cb9954e72f0057ac6414864eb0a"
+      },
+      "payload_sha256": "e35d66d0acc8ea48ad465e0f34916cfbaf247cb9954e72f0057ac6414864eb0a",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-deforming-fresh-a-imposed-n8",
+      "workflow": "openmhd-f01-deforming-fresh-a-imposed-n8-7d7ce5053bf6.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "38ebed45d2136484327f44d060482fe6d43286cd7ed325f324d64d6d78f797f2",
+        "payload.json": "7d7ce5053bf6e79c6be1f2b5effc53d07c7690809e0b59fb827e2376f443578e"
+      },
+      "payload_sha256": "7d7ce5053bf6e79c6be1f2b5effc53d07c7690809e0b59fb827e2376f443578e",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-deforming-fresh-a-imposed-n16",
+      "workflow": "openmhd-f01-deforming-fresh-a-imposed-n16-6e2efe6f46ac.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "cd5c27b11e30aa38efd3cc55e403d11aa0cd9883009b79faa9fc77996bfd4877",
+        "payload.json": "6e2efe6f46ac2c9c0f782f4a3879adf9472499514bfb33c4e138b2c01a476025"
+      },
+      "payload_sha256": "6e2efe6f46ac2c9c0f782f4a3879adf9472499514bfb33c4e138b2c01a476025",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-deforming-fresh-a-imposed-n32",
+      "workflow": "openmhd-f01-deforming-fresh-a-imposed-n32-58bb313c75d5.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "98f2880e11bde9982bbfe253b1838bddbbbcdb2b896d3abe4d5bc1103ebca5cb",
+        "payload.json": "58bb313c75d5345d9e656d46e46e47493010aeca9f9bdaedbf176f268d8b31a0"
+      },
+      "payload_sha256": "58bb313c75d5345d9e656d46e46e47493010aeca9f9bdaedbf176f268d8b31a0",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-deforming-fresh-b-zero-n8",
+      "workflow": "openmhd-f01-deforming-fresh-b-zero-n8-f12c01226151.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "5c56e067376796bed973589ed915989840f8070c664effc29775323c8f991ce8",
+        "payload.json": "f12c01226151e8e32c180ff49cb41e40d20a4a853b4aeac451d9f278f8754287"
+      },
+      "payload_sha256": "f12c01226151e8e32c180ff49cb41e40d20a4a853b4aeac451d9f278f8754287",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-deforming-fresh-b-zero-n16",
+      "workflow": "openmhd-f01-deforming-fresh-b-zero-n16-c0914f97d1d6.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "3438f2104b6c201c96cc04d028071d34d92cc73a21ded7fd106ef5f4e96fb69c",
+        "payload.json": "c0914f97d1d6f79db4f45e6da06d436ff55aceb689ce3297feffa6e9a5c52e52"
+      },
+      "payload_sha256": "c0914f97d1d6f79db4f45e6da06d436ff55aceb689ce3297feffa6e9a5c52e52",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-deforming-fresh-b-zero-n32",
+      "workflow": "openmhd-f01-deforming-fresh-b-zero-n32-40f0144be108.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "3e5e7f702841477fbcdb6879621792f7f2828664222aeda966d1144855c6acd7",
+        "payload.json": "40f0144be10818db37f8fee0d071b43466233f27e5e9d41584fdd48d6fdc8361"
+      },
+      "payload_sha256": "40f0144be10818db37f8fee0d071b43466233f27e5e9d41584fdd48d6fdc8361",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-deforming-fresh-b-imposed-n8",
+      "workflow": "openmhd-f01-deforming-fresh-b-imposed-n8-2343ac6840f8.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "e2c025529eea35b021264e95430599d74f663aa2d165742bbd386d6e0b7cadb1",
+        "payload.json": "2343ac6840f846ebe06f4a28e77cf989069edcb5fa292d05a375503b66bf8111"
+      },
+      "payload_sha256": "2343ac6840f846ebe06f4a28e77cf989069edcb5fa292d05a375503b66bf8111",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-deforming-fresh-b-imposed-n16",
+      "workflow": "openmhd-f01-deforming-fresh-b-imposed-n16-0bb5205a6f9b.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "d50e2299402da434b8b139d489687901cbd2e2639ae6c3d82208c2136dc7d1ee",
+        "payload.json": "0bb5205a6f9b3881a95888d23d1465d728a809639da069980a459d725f999388"
+      },
+      "payload_sha256": "0bb5205a6f9b3881a95888d23d1465d728a809639da069980a459d725f999388",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    },
+    {
+      "directory": "f01-deforming-fresh-b-imposed-n32",
+      "workflow": "openmhd-f01-deforming-fresh-b-imposed-n32-5ac96e5911ec.1",
+      "inputs": {
+        "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+        "m2b_periodic_geometry.py": "f085e06b6bf22f78d57e0cad92842b49fb873bfa5a990f7245f5e86e128bbe3a",
+        "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+        "m2c_shared_face_spatial.py": "e85decc12ddff40c4e93ce6b33dee9fcafd343a0c705d702131fe3a2226d2f8e",
+        "m2c_one_box.py": "b38558f92a3dfccce15792874ec3a8b16aeb57b785b61ff0aca1be465d26d2a9",
+        "m2c-one-box.gz": "b1cbd76b46cd9b9fa063d6926f0c312bacb0b2c3dde2132f1d61acbf58b977e9",
+        "campaign.json": "b4a1675ddd237e1982608bd4745dad2f879c41aa0c89415ab7915d314f0250b1",
+        "selection.json": "ad80108c85429b371564cabeb56ba11d488e0495a0e204094c5d11e06a8932db",
+        "payload.json": "5ac96e5911ec753afc927ee4f353accd82aca16d58305073a0f38f8bc7c442af"
+      },
+      "payload_sha256": "5ac96e5911ec753afc927ee4f353accd82aca16d58305073a0f38f8bc7c442af",
+      "workflow_sha256": "c8efc0008521211e30b4212e65b3e9da4166fbd5a6ac91e787d813600559f793"
+    }
+  ]
+}

@@ -30,6 +30,30 @@ All 33 native regression tests passed, each in its own REANA workflow. An indepe
 
 The [three-resolution reducer](reduce_evolution.py) reads `n8`, `n16` and `n32` from a single motion, mesh and background. Each directory holds its original terminal and service records and the four case outputs. It recomputes the errors from the per-cell arrays, checks the complete step history and reports strict decrease for each divergence operator separately. The [Fourier calibration](../../../reana/m2c_one_box_reference_check.py) compares the production integration against independently bounded component values for both Voronoi shapes at four times.
 
+## Prepare the one-box workflows
+
+From the repository root, stage the Fourier and compact-field inputs in separate new directories.
+
+~~~sh
+python3 scripts/prepare_m2c_transport.py F01 results/f01-one-box-inputs
+python3 scripts/prepare_m2c_transport.py F02 results/f02-one-box-inputs
+~~~
+
+F01 yields 72 REANA workflows and F02 yields 144. To prepare a single case, add `--case f01-deforming-fresh-b-imposed-n32` or `--case f02-deforming-fresh-b-tube-z-n32` to the corresponding command. Each case has its own `reana.yaml`, named selection, input digests, and build and import workflow identities. The preparer reads the measured Linux executable and Python driver bytes from the repository's reference archives. Within a batch, immutable inputs shared by multiple cases are hard-linked. [Preparer](../../../scripts/prepare_m2c_transport.py) · [Driver source and controls](../../../tests/reference/m2c_compact_fields/3b5f79f30a/index.json)
+
+The commands write inputs on disk. Release F01 for physical execution after its moving-target design, static operators and M02 geometric-conservation and event-exchange checks pass. F02 also requires passing F01 transport and the accepted incremental/GCL design. Each ready crossing runs as a separate workflow. [Registered dependencies and numerical gates](../../../docs/galaxy/MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies)
+
+### Measured workflow preparation
+
+Eight independent REANA tests passed for the preparer at `9d76c81669`. Two further REANA jobs ran the public commands above. They prepared 24 Fourier and 48 compact-field resolution ladders, each with 8³, 16³ and 32³ cells. Running the same commands in the local checkout reproduced both plan files and all 3,168 per-case files byte for byte. The two jobs ended after input preparation. [Test results and workflow IDs](../../../tests/reference/m2c_transport_preparation/9d76c81669/index.json)
+
+| Campaign | Prepared cases | REANA plan | Input files from REANA |
+| --- | ---: | --- | --- |
+| Fourier field (F01) | 72 | [Case names and hashes](../../../tests/reference/m2c_transport_preparation/9d76c81669/f01-plan.json) | [Fourier inputs](../../../tests/reference/m2c_transport_preparation/9d76c81669/f01-inputs.tar.gz) |
+| Compact sphere and tubes (F02) | 144 | [Case names and hashes](../../../tests/reference/m2c_transport_preparation/9d76c81669/f02-plan.json) | [Compact-field inputs](../../../tests/reference/m2c_transport_preparation/9d76c81669/f02-inputs.tar.gz) |
+
+Each input archive stores the common executable, driver modules, campaign and REANA specification under `shared/`. Each case directory supplies its own `selection.json` and `payload.json`. The preparation commands expand these into complete case directories. [Workflow receipts](../../../tests/reference/m2c_transport_preparation/9d76c81669/preparation-workflows.tar.gz)
+
 ## Release of the 72 physical crossings
 
 REANA acknowledged all 72 workflows on 2026-11-29 after M02 passed its six shear trajectories and 54 periodic transient-face comparisons. Each workflow received eight verified input files, including the original native executable from `c3ff2b0` and the Fourier driver from `bc35d81`. Its five Python controls passed on REANA. The release archive contains each workflow ID, its exact input bytes and its start receipt. The 24 independent three-resolution comparisons determine the physical verdicts. [Workflow list and verified inputs](../../../tests/reference/m2c_one_box_transport/bc35d81047/physical-release.json) · [M02 prerequisite](https://github.com/arm2arm/openmhd-rs-/blob/d179112e8b01a6cc1a6c16f4c073ed9133070351/tests/reference/m2_prescribed_motion/20261129-m02.json)

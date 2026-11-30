@@ -6,6 +6,7 @@ import math
 import os
 import subprocess
 import traceback
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -134,8 +135,29 @@ def send(proc, command):
     return native_step_report(proc)
 
 
-def execute(selection):
-    arguments, binary_schema, report_schema = transport_profile(selection)
+@dataclass
+class Crossing:
+    mesh: dict
+    cubic: bool
+    points: np.ndarray
+    initial_centroids: np.ndarray
+    initial_volumes: np.ndarray
+    initial_faces: tuple
+    initial_a: np.ndarray
+    rows: np.ndarray
+    gauge: np.ndarray
+    clock: float
+    dt_min: float
+    dt_max: float
+    max_mean_error: float
+    max_centroid_site_speed_difference: float
+    diagnostics: dict
+    initial_input_sha256: str
+
+
+def advance(selection, initial_potential):
+    """Advance the supplied centroid potential through the registered one-box flow."""
+    arguments, binary_schema, _ = transport_profile(selection)
     reuse_ridges = reuse_epoch_ridges(selection)
     n, family, motion = selection["n"], selection["mesh"], selection["motion"]
     check(n in (8,16,32) and family in MESHES and motion in MOTIONS and selection["threads"]==2,
@@ -155,9 +177,11 @@ def execute(selection):
     w = (shear_velocity(points) if motion=="deforming" else
          np.broadcast_to(FLOW if motion=="comoving" else np.zeros(3),points.shape).copy())
     mesh,cov,cv,cubic = epoch(points,w,motion,n,family,0.,reuse_ridges=reuse_ridges)
-    a0 = analytical(mesh["cell"])[0]
+    a0 = np.asarray(initial_potential(mesh["cell"]), dtype=np.float64)
+    check(a0.shape == (n**3, 3) and np.isfinite(a0).all(), "invalid initial potential")
     initial_centroids = mesh["cell"].copy()
     initial_volumes = mesh["vol"].copy()
+    initial_faces = (mesh["left"], mesh["right"], mesh["image"])
     max_cdist = float(np.max(np.abs(cv-w)))
     data = (b"M2CFADV1"+encode_fields(mesh,a0,mean,cov)[8:]+FLOW.astype("<f8").tobytes()*2
             +cv.astype("<f8").tobytes())
@@ -219,20 +243,38 @@ def execute(selection):
             if not proc.stdin.closed:
                 proc.stdin.close()
 
-    # The reference is evaluated only after the native endpoint has been written.
-    shift = FLOW if motion!="comoving" else np.zeros(3)
-    _, harmonic,bound16,gap12 = volume_reference(mesh,n,"regular" if cubic else family if family!="regular" else "sheared",shift)
     actual = Stream("native.bin")
     check(actual.label()==binary_schema and actual.count()==n**3,"native output schema")
     steps = actual.count()
     clock,dt_min,dt_max,mean_error = actual.array(4)
     gauge = actual.array(3)
     rows = actual.array(16*n**3).reshape(-1,16)
-    check(not actual.reader.read(1) and np.isfinite(rows).all() and clock==1. and
+    check(not actual.reader.read(1) and np.isfinite(rows).all() and np.isfinite(gauge).all() and
+          math.isfinite(mean_error) and clock==1. and
           steps==diag["native_steps"] and 0<dt_min<=dt_max<=1.,"native endpoint counts")
     center = mesh["cell"]+(FLOW if motion=="comoving" else 0)
     volumes=mesh["vol"]
     check(np.array_equal(center,rows[:,:3]) and np.array_equal(volumes,rows[:,3]),"endpoint geometry words")
+    return Crossing(mesh, cubic, points, initial_centroids, initial_volumes, initial_faces,
+                    a0, rows, gauge, clock, dt_min, dt_max, mean_error, max_cdist, diag, initial_sha)
+
+
+def execute(selection):
+    _, _, report_schema = transport_profile(selection)
+    n, family, motion = selection["n"], selection["mesh"], selection["motion"]
+    mean = MEANS[selection["mean"]]
+    crossing = advance(selection, lambda centers: analytical(centers)[0])
+    mesh, cubic, rows = crossing.mesh, crossing.cubic, crossing.rows
+    center, volumes = rows[:,:3], rows[:,3]
+    a0, points = crossing.initial_a, crossing.points
+    initial_centroids, initial_volumes = crossing.initial_centroids, crossing.initial_volumes
+    diag, gauge, mean_error = crossing.diagnostics, crossing.gauge, crossing.max_mean_error
+    max_cdist, initial_sha = crossing.max_centroid_site_speed_difference, crossing.initial_input_sha256
+    clock, dt_min, dt_max = crossing.clock, crossing.dt_min, crossing.dt_max
+    steps = diag["native_steps"]
+    # The reference is evaluated only after the native endpoint has been written.
+    shift = FLOW if motion!="comoving" else np.zeros(3)
+    _, harmonic,bound16,gap12 = volume_reference(mesh,n,"regular" if cubic else family if family!="regular" else "sheared",shift)
     a, b0, b, div = (rows[:,4:7],rows[:,7:10],rows[:,10:13],rows[:,13:16])
     a_ref=analytical(center-FLOW)[0]
     b_ref = harmonic+mean
@@ -275,21 +317,26 @@ def execute(selection):
                 native_output_sha256=sha("native.bin"))
 
 
-def main():
+def run_workflow(run, schema, extra_artifacts=()):
     selection = json.loads(Path("selection.json").read_bytes())
-    schema = "openmhd-f01-unknown-transport"
     try:
-        _, _, schema = transport_profile(selection)
-        result = execute(selection)
+        if schema == "openmhd-f01-evolution-v1":
+            schema = "openmhd-f01-unknown-transport"
+            _, _, schema = transport_profile(selection)
+        result = run(selection)
     except Exception as exc:
         result = dict(schema=schema,selection=selection,complete=False,passed=False,
                       error=type(exc).__name__,detail=str(exc),traceback=traceback.format_exc())
-    for path in ("trajectory.jsonl","native.stderr"):
+    for path in ("trajectory.jsonl","native.stderr",*extra_artifacts):
         Path(path).touch(exist_ok=True)
     if not Path("observations.npz").exists():
         np.savez_compressed("observations.npz")
-    result["artifacts"]={path:sha(path) for path in ("trajectory.jsonl","native.stderr","observations.npz")}
+    result["artifacts"]={path:sha(path) for path in ("trajectory.jsonl","native.stderr","observations.npz",*extra_artifacts)}
     write_json("result.json",result)
+
+
+def main():
+    run_workflow(execute, "openmhd-f01-evolution-v1")
 
 
 if __name__=="__main__":
