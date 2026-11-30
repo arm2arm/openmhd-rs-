@@ -34,3 +34,16 @@ The real nonpositive part of the Heun argument is $-x$. In the squared amplifica
 Select `"transport": "low-dissipation-point-v1"` in the F01 driver. Use separate native controls for quadratic consistency on unequal cells, the analytic quartic decay term for both velocity directions, and boost covariance with rigid gauge transport. The Python schema control and the existing F01 numerical regressions apply to this source generation.
 
 After the build and controls, compare the 8³ and 16³ frozen modal rates with the earlier blend on the exact seed-2026112701 fixed meshes. Expect mean decay to decrease at both resolutions. Run the four 8³–16³ fixed and deforming zero-background crossings for that seed after those rate checks. The deforming paths use the verified single-tessellation geometry. Compare the endpoints on REANA with the original stencil, including initial, geometry and timestep hashes. Each divergence RMS must decrease on the first refinement before releasing a 32³ crossing for that family. The full F01 criteria use the registered field, harmonic and divergence checks.
+
+## Measured native controls and frozen rates
+
+REANA verified formatting, strict Clippy, release compilation and test discovery at source `1ac1e48`. The 47 independent Rust controls and 10 Python controls passed. The quartic fixture recovered the registered one-thirty-second damping term in both flow directions. [Verified control catalogue](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/verified-controls.json) · [Build and individual test receipts](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/verified-controls.tar.gz)
+
+The two frozen probes used the archived native initial-input hashes. At all eight sampled phases the earlier blend reproduced its prior raw tendency bytes. Mean decay averaged over phases and modes is in inverse simulation time.
+
+| Jittered mesh | Earlier blend | Low-dissipation profile | Decay reduction |
+| --- | ---: | ---: | ---: |
+| 8³ | 0.0455202 | 0.0117380 | 74.21% |
+| 16³ | 0.0064176 | 0.0016330 | 74.55% |
+
+The reduced decay confirms the intended effect of the new spatial stencil. The two fixed and two deforming crossings measure whether the actual evolved fields meet the first-refinement tests. [Frozen-rate results](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/frozen-rates.json) · [Arrays and workflow receipts](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/frozen-rates.tar.gz)
