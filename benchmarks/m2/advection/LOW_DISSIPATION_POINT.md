@@ -103,3 +103,15 @@ Two additional workflows repeated the two- and four-thread steps serially within
 ### Walltime continuation for the finest deforming cases
 
 The eight original 32³ deforming IDs appear in the first-refinement index. A timed-out crossing is eligible for one separately named four-hour workflow after REANA records a failed backend job at the original two-hour boundary and the retained trajectory ends before time 1. The continuation stages the original executable, input and resource declarations with a 14,400-second timeout. It retains the original service status, backend logs and partial trajectory together with the new specification and workflow identity. The independent reader uses the 8³ and 16³ observations from the original family and applies the registered field, mean and divergence gates to the eventual 32³ endpoint.
+
+## First complete deforming ladder
+
+The seed-2026112701 mesh with imposed mean field reached time 1 at all three resolutions. The independent reviewer recovered order 2.85 and normalized magnetic L1 errors of 20.876%, 2.379% and 0.400%. All three diagnostic sequences decreased at both refinements.
+
+| Dimensional divergence RMS | 8³ | 16³ | 32³ |
+| --- | ---: | ---: | ---: |
+| Cell least-squares | 1.47618 | 0.98167 | 0.51504 |
+| Mean face | 2.23870 | 2.20729 | 2.04871 |
+| Limited face | 2.44118 | 1.41612 | 0.59394 |
+
+The 32³ crossing took 534 accepted steps. All fixed and rigid irregular families and this deforming family have passing strict reviews. [Independent decision and workflow identities](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-a-deforming-imposed.json) · [Exact raw outputs and review receipt](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-a-deforming-imposed.tar.gz)
