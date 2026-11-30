@@ -1,0 +1,23 @@
+{
+  "accepted_steps": 426,
+  "archive": {
+    "bytes": 45201,
+    "members": 11,
+    "name": "fresh-a-deforming-zero-original.tar.gz",
+    "sha256": "eb5c49f77411ebfae67c21fb8b7c040faba837fff1ce6b964c9dfcd42f4c5837"
+  },
+  "blocked_absent": [
+    "observations.npz",
+    "result.json"
+  ],
+  "command_timing_consistent_with_timeout": true,
+  "eligible": true,
+  "jobs": {
+    "1e49f007-0ae4-406b-80b9-a8590d9e3a20": 7203.0
+  },
+  "model_time": 0.7978878361383441,
+  "numeric_exit_codes": [],
+  "original": "4d894857-d8ed-4430-9e7a-5fc0c386334d",
+  "outcome": "failed",
+  "workflow": "openmhd-f01-low-diss-fine-88a640c8bd2075d3.1"
+}

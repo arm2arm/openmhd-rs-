@@ -115,3 +115,18 @@ The seed-2026112701 mesh with imposed mean field reached time 1 at all three res
 | Limited face | 2.44118 | 1.41612 | 0.59394 |
 
 The 32³ crossing took 534 accepted steps. All fixed and rigid irregular families and this deforming family have passing strict reviews. [Independent decision and workflow identities](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-a-deforming-imposed.json) · [Exact raw outputs and review receipt](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-a-deforming-imposed.tar.gz)
+
+![Native and analytic magnetic field and the vector error on three sections of the measured 32³ moving mesh](../../../docs/images/m2c_moving/f01-low-diss-n32.png)
+
+The sections use the original 32³ endpoint. REANA rechecked the archived field arrays and reconstructed the expected Voronoi owner of every centroid before rendering. [Measured render and source hashes](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/first-deforming-figure.json)
+
+## Regular deforming ladders
+
+Both Cartesian-start deforming runs completed and passed independent strict validation. Each also passed the two centered divergence trends because the shear changes the endpoint operators.
+
+| Background field | Magnetic L1 order | 32³ field error |
+| --- | ---: | ---: |
+| zero | 2.97 | 0.286% |
+| imposed | 2.97 | 0.286% |
+
+[Zero-background result](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/regular-deforming-zero.json) · [Imposed-background result](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/regular-deforming-imposed.json)

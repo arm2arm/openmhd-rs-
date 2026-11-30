@@ -1,0 +1,59 @@
+{
+  "archive": {
+    "bytes": 318203,
+    "members": 9,
+    "name": "first-deforming-figure.tar.gz",
+    "sha256": "7809581d649bd54d151e2e5ef015fb1a517e511d4ccfdbae42a28fff5ce42218"
+  },
+  "native": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+  "rendering": {
+    "displayed_components": [
+      "Bz",
+      "reference_Bz",
+      "norm(B-reference)"
+    ],
+    "image_sha256": "864d770499ad19497b504a2ba1fdb83a4ae6881cd7e9b29fe50db895decbedaa",
+    "native": {
+      "complete": true,
+      "dimensional_l1": 0.027493183783931934,
+      "dimensional_rms": {
+        "cell_ls": 0.5150362545447317,
+        "face_limited": 0.5939415730840195,
+        "face_mean": 2.0487073544944536
+      },
+      "max_b_drift": 22.52735303877099,
+      "max_endpoint_mean": 1.766974823035287e-17,
+      "max_reduced_a_drift": 1.9711450184066086,
+      "max_stage_mean": 1.5461029701558762e-15,
+      "n": 32,
+      "passed": true,
+      "reference_bound": 2.0000000000000024e-12,
+      "relative_l1": 0.003998592929419468,
+      "steps": 534,
+      "uuid": "ee045b41-0991-4edf-a6ff-c605c8cb2dcd"
+    },
+    "native_centroid_owners_checked": 32768,
+    "section_cube": [
+      0.125,
+      0.875
+    ],
+    "source_artifact_sha256": "9c333156d1499816f1ab4e76e8f665c09ed9d7a1a29c1b0b03564dd355b3b9bf"
+  },
+  "service": {
+    "inputs": "1b525abec4ba06c518eb63467a74b2922a6159f40ed557d6db016fb19acef0dc",
+    "outputs": {
+      "field.png": {
+        "bytes": 317501,
+        "sha256": "864d770499ad19497b504a2ba1fdb83a4ae6881cd7e9b29fe50db895decbedaa"
+      },
+      "measured.json": {
+        "bytes": 964,
+        "sha256": "e9ca4f423e0ffc4ef9234a06445da3b3170d4eec04aa2e9e03a964a430a4c145"
+      }
+    },
+    "spec": "42b10a0b0441cfb012552cdc6b9a5325f4c9be952a824a697454e8b92b301b63",
+    "uuid": "c789b2c4-608a-4343-961a-1fbd964eff61",
+    "workflow": "openmhd-f01-compact-afd2722fc2-n32-imposed-c35463b.1"
+  },
+  "source": "afd2722fc2086cce3b28e88f8734f9ac0de2c042"
+}
