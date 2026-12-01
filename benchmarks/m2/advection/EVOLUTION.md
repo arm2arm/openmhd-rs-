@@ -43,6 +43,8 @@ F01 yields 72 REANA workflows and F02 yields 144. To prepare a single case, add 
 
 The commands write inputs on disk. Release F01 for physical execution after its moving-target design, static operators and M02 geometric-conservation and event-exchange checks pass. F02 also requires passing F01 transport and the accepted incremental/GCL design. Each ready crossing runs as a separate workflow. [Registered dependencies and numerical gates](../../../docs/galaxy/MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies)
 
+On 1 December 2026 the owner recorded a scoped F01 qualification of `low-dissipation-point-v1` and delimited the F02 incremental/GCL prerequisite to this kinematic path. Neither prerequisite now blocks the physical release of F02. [F01 qualification](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/f01-qualification.json) · [F02 release prerequisites](../../../tests/reference/m2c_compact_fields/7e877d8069/release-prerequisites.json)
+
 ### Measured workflow preparation
 
 Eight independent REANA tests passed for the preparer at `9d76c81669`. Two further REANA jobs ran the public commands above. They prepared 24 Fourier and 48 compact-field resolution ladders, each with 8³, 16³ and 32³ cells. Running the same commands in the local checkout reproduced both plan files and all 3,168 per-case files byte for byte. The two jobs ended after input preparation. [Test results and workflow IDs](../../../tests/reference/m2c_transport_preparation/9d76c81669/index.json)

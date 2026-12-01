@@ -1299,3 +1299,32 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **12:49:16 · Claude Code**
 
 > on demand when we will ask , refresh it
+
+**15:38:21 · Claude Code**
+
+> how is the commit?
+
+**15:40:08 · Claude Code**
+
+> yes merge
+
+**21:15:26 · Claude Code**
+
+> yes remove Branch
+
+**23:21:49 · Claude Code**
+
+> The second AI finished its review of issue #9. It verified all five REANA continuations and 20 strict F01 passes, including all eight deforming-mesh comparisons. The four fixed or rigid Cartesian cases passed the separate roundoff diagnostic. Their largest centered divergence was 0.527% of the allowed bound. REANA evidence · Roundoff results
+> The reviewer recommends qualifying prescribed periodic F01 transport under the separate roundoff rule for those four cases. Their original strict-decrease failures remain on record. Before launching the 144 staged F02 cases, we need to record that qualification decision and confirm geometric conservation for the moving stages. Issue #9
+
+## 2026-12-01
+
+**06:44:11 · Claude Code**
+
+> continue
+
+**07:01:54 · Claude Code**
+
+> > F02 requires an "accepted incremental/GCL design". Its driver is the same kinematic one-box path as F01: it moves point values of A and rebuilds the tessellation at every stage, so it never applies a GCL volume correction. M02 verified GCL for this shear only at 64 and 512 cells up to t=0.1. The 8 deforming F01 ladders reached t=1 at 8³–32³ with order 2.85–2.97 and stage mean errors ≤2.5e-15. How should this prerequisite be closed before the 144 F02 cases?
+>
+> Record scoped delimitation (Recommended)

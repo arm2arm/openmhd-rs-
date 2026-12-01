@@ -1,0 +1,283 @@
+{
+  "archive": {
+    "bytes": 9240542,
+    "members": 41,
+    "name": "fresh-b-deforming-zero.tar.gz",
+    "sha256": "c59491d3635c582a0767cd6604887ad0bd3d1e542210e9241f6ae0c329db4160"
+  },
+  "decision": {
+    "adjacent_orders": [
+      3.136162372052561,
+      2.5882049662859727
+    ],
+    "binary_sha256": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+    "family": [
+      "deforming",
+      "fresh-b",
+      "zero"
+    ],
+    "field_passed": true,
+    "finest_three_order": 2.862183669169267,
+    "levels": [
+      {
+        "complete": true,
+        "dimensional_l1": 1.3825641331747347,
+        "dimensional_rms": {
+          "cell_ls": 1.553601522608864,
+          "face_limited": 2.714352456906231,
+          "face_mean": 2.517268553169125
+        },
+        "max_b_drift": 16.819659571723257,
+        "max_endpoint_mean": 1.1364439207601525e-17,
+        "max_reduced_a_drift": 1.8785537472585812,
+        "max_stage_mean": 6.394930365399188e-17,
+        "n": 8,
+        "passed": true,
+        "reference_bound": 2.0000240340053636e-12,
+        "relative_l1": 0.21082196486590998,
+        "steps": 122,
+        "uuid": "90327423-857d-418d-8d46-f2ae5c34f53c"
+      },
+      {
+        "complete": true,
+        "dimensional_l1": 0.1633239272650687,
+        "dimensional_rms": {
+          "cell_ls": 1.0018283320832344,
+          "face_limited": 1.3848402205928794,
+          "face_mean": 2.2294786792941794
+        },
+        "max_b_drift": 21.752670202388217,
+        "max_endpoint_mean": 2.3358101665517165e-18,
+        "max_reduced_a_drift": 1.960660105331315,
+        "max_stage_mean": 3.0953982288103957e-16,
+        "n": 16,
+        "passed": true,
+        "reference_bound": 2.0000000002471553e-12,
+        "relative_l1": 0.023979322654403924,
+        "steps": 250,
+        "uuid": "e5cf1e07-d7fb-44ba-92c1-108fa92cf14e"
+      },
+      {
+        "complete": true,
+        "dimensional_l1": 0.027417203297673116,
+        "dimensional_rms": {
+          "cell_ls": 0.5185343850073757,
+          "face_limited": 0.5959890627512167,
+          "face_mean": 2.06309487262639
+        },
+        "max_b_drift": 22.51098791591712,
+        "max_endpoint_mean": 2.6262279660519677e-18,
+        "max_reduced_a_drift": 1.9712070620674431,
+        "max_stage_mean": 7.755368326607549e-16,
+        "n": 32,
+        "passed": true,
+        "reference_bound": 2.000000000000002e-12,
+        "relative_l1": 0.00398758158398951,
+        "steps": 527,
+        "uuid": "289967ea-e4c5-4e26-90d8-9c5f87426209"
+      }
+    ],
+    "mean_passed": true,
+    "parent": "0db260ba-b179-421d-86e8-d91042c4aeed",
+    "passed": true,
+    "protocol": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+    "schema": "openmhd-f01-low-dissipation-point-ladder-v1",
+    "source": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+    "strict_divergence_decrease": {
+      "cell_ls": true,
+      "face_limited": true,
+      "face_mean": true
+    }
+  },
+  "gate": {
+    "family": "fresh-b-deforming-zero",
+    "finest_release": {
+      "start": "59aa5cd930944be4cd3011528f5fc1362f8ce6c344c0d9353b365681f2b45b21",
+      "uuid": "c80084f0-700f-46af-bf50-2f08ebe5aac4",
+      "workflow": "openmhd-f01-low-diss-matrix-e0b08bbfe0e131fb.1"
+    },
+    "observations": {
+      "16": {
+        "dimensional_rms": {
+          "cell_ls": 1.0018283320832344,
+          "face_limited": 1.3848402205928794,
+          "face_mean": 2.2294786792941794
+        },
+        "magnetic_error": 0.023979322654403924,
+        "passed": true,
+        "report": "5a1cff500efebb6171442cd5f314477b75080b0d60eefd19d0c7dce42d15222c",
+        "uuid": "e5cf1e07-d7fb-44ba-92c1-108fa92cf14e"
+      },
+      "8": {
+        "dimensional_rms": {
+          "cell_ls": 1.553601522608864,
+          "face_limited": 2.714352456906231,
+          "face_mean": 2.517268553169125
+        },
+        "magnetic_error": 0.21082196486590998,
+        "passed": true,
+        "report": "1a02fab5eef429e6524633fae355cea54fb5f708ff1d4e50cad9c4aa942c4f07",
+        "uuid": "90327423-857d-418d-8d46-f2ae5c34f53c"
+      }
+    },
+    "passed": true,
+    "source": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+    "strict_divergence_decrease": {
+      "cell_ls": true,
+      "face_limited": true,
+      "face_mean": true
+    }
+  },
+  "report": {
+    "completed": true,
+    "decision": {
+      "adjacent_orders": [
+        3.136162372052561,
+        2.5882049662859727
+      ],
+      "binary_sha256": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+      "family": [
+        "deforming",
+        "fresh-b",
+        "zero"
+      ],
+      "field_passed": true,
+      "finest_three_order": 2.862183669169267,
+      "levels": [
+        {
+          "complete": true,
+          "dimensional_l1": 1.3825641331747347,
+          "dimensional_rms": {
+            "cell_ls": 1.553601522608864,
+            "face_limited": 2.714352456906231,
+            "face_mean": 2.517268553169125
+          },
+          "max_b_drift": 16.819659571723257,
+          "max_endpoint_mean": 1.1364439207601525e-17,
+          "max_reduced_a_drift": 1.8785537472585812,
+          "max_stage_mean": 6.394930365399188e-17,
+          "n": 8,
+          "passed": true,
+          "reference_bound": 2.0000240340053636e-12,
+          "relative_l1": 0.21082196486590998,
+          "steps": 122,
+          "uuid": "90327423-857d-418d-8d46-f2ae5c34f53c"
+        },
+        {
+          "complete": true,
+          "dimensional_l1": 0.1633239272650687,
+          "dimensional_rms": {
+            "cell_ls": 1.0018283320832344,
+            "face_limited": 1.3848402205928794,
+            "face_mean": 2.2294786792941794
+          },
+          "max_b_drift": 21.752670202388217,
+          "max_endpoint_mean": 2.3358101665517165e-18,
+          "max_reduced_a_drift": 1.960660105331315,
+          "max_stage_mean": 3.0953982288103957e-16,
+          "n": 16,
+          "passed": true,
+          "reference_bound": 2.0000000002471553e-12,
+          "relative_l1": 0.023979322654403924,
+          "steps": 250,
+          "uuid": "e5cf1e07-d7fb-44ba-92c1-108fa92cf14e"
+        },
+        {
+          "complete": true,
+          "dimensional_l1": 0.027417203297673116,
+          "dimensional_rms": {
+            "cell_ls": 0.5185343850073757,
+            "face_limited": 0.5959890627512167,
+            "face_mean": 2.06309487262639
+          },
+          "max_b_drift": 22.51098791591712,
+          "max_endpoint_mean": 2.6262279660519677e-18,
+          "max_reduced_a_drift": 1.9712070620674431,
+          "max_stage_mean": 7.755368326607549e-16,
+          "n": 32,
+          "passed": true,
+          "reference_bound": 2.000000000000002e-12,
+          "relative_l1": 0.00398758158398951,
+          "steps": 527,
+          "uuid": "289967ea-e4c5-4e26-90d8-9c5f87426209"
+        }
+      ],
+      "mean_passed": true,
+      "parent": "0db260ba-b179-421d-86e8-d91042c4aeed",
+      "passed": true,
+      "protocol": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+      "schema": "openmhd-f01-low-dissipation-point-ladder-v1",
+      "source": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+      "strict_divergence_decrease": {
+        "cell_ls": true,
+        "face_limited": true,
+        "face_mean": true
+      }
+    },
+    "job": {
+      "archive": "f5c2a2f4a62c1b0992e255b6761b2cada94c1aa7ddbbdc750d5c5faa623c7d42",
+      "coarse_gate": "8ac91de4f7de441f2f6a28484befcf317174d294ad6d3bec6bb6e667cbe47a9c",
+      "family": [
+        "deforming",
+        "fresh-b",
+        "zero"
+      ],
+      "files": {
+        "n16/native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "n16/observations.npz": "89c52780b8c4dd285f1443d0f06b382d7d358dc48cea317cf4c5e9ae9e86e215",
+        "n16/result.json": "5a1cff500efebb6171442cd5f314477b75080b0d60eefd19d0c7dce42d15222c",
+        "n16/service.json": "a768a4c54d67cb95cc94cf2cdb4e6be990c6bec667c6a26ff383d7003090a063",
+        "n16/terminal.json": "d9d9177e4e03f7379cf5b1345cb01057f9a05285c10da4bbf3babd764e2368c6",
+        "n16/trajectory.jsonl": "f393d7443f209e1d2de7afbbcfecc09a81faa9340510312af026ff2039e759e7",
+        "n32/native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "n32/observations.npz": "6ba78f4ce2da624dde000208f7d52738a85e14e19e31d6b38d0e7c31ff32141a",
+        "n32/result.json": "2c09736b4999b2ee0c16e0f69c9013cf5649047e46654dc6557a2853ded930da",
+        "n32/service.json": "e06cd7d07bb8e8e1d5990091c0d17cdd864ac8388f6727a04dfa15f8332bc10d",
+        "n32/terminal.json": "10128aaaa3b0cecfbc5f00afd6bf248e9635f3cb6206619400ef854d35fd46d3",
+        "n32/trajectory.jsonl": "df861d7e928bc47e0d68a9e3e76c3ba8ed91b2482c4734a035d2a30a7d6f5063",
+        "n8/native.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "n8/observations.npz": "f7c3c224286e653c25e5c79e88ea99e9b40475e7a53984c09cdfeae303d9b807",
+        "n8/result.json": "1a02fab5eef429e6524633fae355cea54fb5f708ff1d4e50cad9c4aa942c4f07",
+        "n8/service.json": "dba8ae90823eacc9bd1994629a4e522b442dd87390bf97a50fd71a121246a85c",
+        "n8/terminal.json": "d4c9125befbee44c1783dd6712bda06396d4c5c8519ceed0ec308b74f867fa48",
+        "n8/trajectory.jsonl": "dcd6a17429689b0c6c4d1464e2ef78a261aadeedf47966e31b3a7d0bc2510b66"
+      },
+      "native_workflows": [
+        "90327423-857d-418d-8d46-f2ae5c34f53c",
+        "e5cf1e07-d7fb-44ba-92c1-108fa92cf14e",
+        "289967ea-e4c5-4e26-90d8-9c5f87426209"
+      ],
+      "plan": "0ee30353e2efc0365cea1f093e64ddcc05d91eeceab0d379e63aa2c3b73fc7f8",
+      "reducer": "9a9e9911ac5d730b50d49afbd33f01adc0a8e2b81d944970f0cb288c172ab893",
+      "role": "ladder",
+      "source": "1ac1e48f9db0948c9c48716eb4a730c813001585"
+    },
+    "outputs": {
+      "reader.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reader.stdout": "42fd8b749d08aed192d29879be71f0b9ffa2912a3a054c462dd11a355d170bd2"
+    },
+    "returncode": 0
+  },
+  "schema": "openmhd-f01-low-dissipation-matrix-ladder-v1",
+  "service": {
+    "inputs": "792794586a807725e4c15dd3ed5c7345246e126051681a6e5651643148eb67e2",
+    "outputs": {
+      "reader.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "reader.stdout": {
+        "bytes": 2567,
+        "sha256": "42fd8b749d08aed192d29879be71f0b9ffa2912a3a054c462dd11a355d170bd2"
+      },
+      "review.json": {
+        "bytes": 5392,
+        "sha256": "c0430f0d4444fc23a942592feecaf32815b10fdf18887e4032dcf5fdedfe6389"
+      }
+    },
+    "spec": "f23178d21d10ce0395cd1599c76f86763f65715f3ca6d4c3b5984a0ad54a564d",
+    "uuid": "6d65d2bf-a8f0-4e25-a983-2cf9efa4acff",
+    "workflow": "openmhd-f01-low-diss-review-4b2d6e579626d6b0.1"
+  },
+  "source": "1ac1e48f9db0948c9c48716eb4a730c813001585"
+}
