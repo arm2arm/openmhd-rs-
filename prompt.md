@@ -1328,3 +1328,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > > F02 requires an "accepted incremental/GCL design". Its driver is the same kinematic one-box path as F01: it moves point values of A and rebuilds the tessellation at every stage, so it never applies a GCL volume correction. M02 verified GCL for this shear only at 64 and 512 cells up to t=0.1. The 8 deforming F01 ladders reached t=1 at 8³–32³ with order 2.85–2.97 and stage mean errors ≤2.5e-15. How should this prerequisite be closed before the 144 F02 cases?
 >
 > Record scoped delimitation (Recommended)
+
+**22:02:16 · Claude Code**
+
+> can you host this interactive html view to my webpage as a one of the projects? https://arm2arm.github.io/
