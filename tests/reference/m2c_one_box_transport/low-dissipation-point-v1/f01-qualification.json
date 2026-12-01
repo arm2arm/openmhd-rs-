@@ -1,0 +1,1432 @@
+{
+ "schema": "openmhd.m2c.f01-scoped-qualification.v1",
+ "milestone": "M2c",
+ "issue": 9,
+ "benchmark": "F01",
+ "qualification": "openmhd-f01-periodic-kinematic-low-dissipation-v1",
+ "decision": "qualified within the stated scope",
+ "registered_f01_strict_gate": "open",
+ "date_utc": "2026-12-01",
+ "authorization": "On 2026-11-30 23:21 UTC the project owner asked to record the scoped qualification recommended by the independent review before the F02 release; on 2026-12-01 the owner asked to continue and chose the scoped delimitation of the F02 geometric-conservation prerequisite (prompt.md). The registered F01 strict gate is not reported as passed: the four fixed and rigid Cartesian families keep their failed strict divergence verdicts and their 32-cubed strict jobs stay held.",
+ "scope": {
+  "transport": "low-dissipation-point-v1",
+  "geometry": "single-tessellation-v1",
+  "native_source": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+  "binary_sha256": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+  "problem": "Prescribed kinematic transport of the registered O02 periodic vector potential in the unit periodic cube under the constant physical flow (1, 1/2, -1/4) to t = 1, advective gauge phi = 0. No gas degrees of freedom and no fluid backreaction.",
+  "resolutions": [
+   8,
+   16,
+   32
+  ],
+  "meshes": {
+   "regular": "Cartesian",
+   "original": "jitter seed 20261122",
+   "fresh-a": "jitter seed 2026112701",
+   "fresh-b": "jitter seed 2026112702"
+  },
+  "motions": {
+   "fixed": "laboratory-fixed generators",
+   "comoving": "rigid translation with the flow",
+   "deforming": "registered M02 shear 0.05*(sin 2 pi y0, sin 2 pi z0, sin 2 pi x0)"
+  },
+  "mean_fields": {
+   "zero": [
+    0,
+    0,
+    0
+   ],
+   "imposed": [
+    0.3,
+    -0.2,
+    0.4
+   ]
+  },
+  "families": 24,
+  "completed_endpoints": 72
+ },
+ "basis": {
+  "strict_ladders": {
+   "ladders": 20,
+   "by_motion": {
+    "comoving": 6,
+    "deforming": 8,
+    "fixed": 6
+   },
+   "all_passed": true,
+   "fixed_and_deforming_order_range": [
+    2.626472934194398,
+    2.965403851035222
+   ],
+   "deforming_order_range": [
+    2.8531022689769197,
+    2.965403851035222
+   ],
+   "finest_relative_l1_range": [
+    0.0028646010254468933,
+    0.005630409043440786
+   ],
+   "deforming_finest_relative_l1_range": [
+    0.0028646010254468933,
+    0.003998592929419468
+   ],
+   "max_normalized_stage_mean_error": 2.5444437451708133e-15,
+   "max_normalized_endpoint_mean_error": 1.766974823035287e-17,
+   "max_rigid_discrete_drift": 0.0
+  },
+  "cartesian_roundoff_diagnostic": {
+   "identifier": "openmhd-f01-cartesian-roundoff-v1",
+   "families": [
+    "regular-comoving-imposed",
+    "regular-comoving-zero",
+    "regular-fixed-imposed",
+    "regular-fixed-zero"
+   ],
+   "all_passed": true,
+   "record": {
+    "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/cartesian32-diagnostics.json",
+    "bytes": 74802,
+    "sha256": "883971d5127481089396b5d47d61778d0ade2acacf30daa62258c4439a8ef699"
+   },
+   "archive": {
+    "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/cartesian32-diagnostics.tar.gz",
+    "bytes": 22843,
+    "sha256": "6dc15dfe3fcdb511a036ec8a6e1dc72ae8d68989fb45a29b084bd27ce9d4d05a"
+   },
+   "max_centered_rms_fraction_of_static_budget": 0.005265527031919409,
+   "max_relative_off_mode_potential_l2": 1.4999193695027199e-15,
+   "max_independent_cellwise_difference": 7.105427357601002e-14,
+   "min_injected_compressive_mode_over_budget": 116.43835780291448,
+   "finest_relative_l1": {
+    "fixed": 0.00044697020757973583,
+    "comoving": 0.00023508680097045445
+   },
+   "fixed_finest_three_order": 3.808473065004657,
+   "static_budget": "128 * binary64 epsilon * ((2*pi + |B0|_2)/h + 1/h^2)"
+  },
+  "walltime_continuations": {
+   "count": 5,
+   "rule": "One separately named four-hour workflow per 32-cubed deforming crossing that REANA recorded as failed at the original two-hour command limit before t = 1. Same executable, inputs and resources; only the timeout changed from 7200 s to 14400 s.",
+   "all_endpoints_passed": true
+  },
+  "exact_zero_operators": "On the fixed or rigidly translated Cartesian mesh, the cell least-squares divergence (six equal-area face neighbours) and the arithmetic-mean face divergence both reduce to the centred difference (b(x+h e_j) - b(x-h e_j)) / (2h). Its symbol is parallel to the shared-face curl symbol on every registered equal-wave Fourier mode, and it annihilates the constant harmonic field, so both estimators vanish in exact arithmetic and measure roundoff. The nonlinear limited-face divergence is a separate operator and decreased strictly at both refinements in all four families."
+ },
+ "retained_original_verdicts": [
+  {
+   "what": "Four fixed and rigid Cartesian families under the registered strict F01 rule",
+   "verdict": "failed: cell least-squares and mean-face divergence did not decrease strictly; limited face decreased",
+   "record": {
+    "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/first-refinements.json",
+    "bytes": 33667,
+    "sha256": "736a492e146f0f77b64bbcc186b9d27504b83d5f38df1fa70e114f87c4a30827"
+   }
+  },
+  {
+   "what": "Original one-box transport profile (source c3ff2b0, protocol bc35d81047)",
+   "verdict": "16 reviewed three-resolution comparisons: 5 passed all checks, 11 missed the divergence requirement",
+   "record": {
+    "path": "docs/galaxy/RESEARCH_HANDOFF_20261129.md",
+    "bytes": 11971,
+    "sha256": "b2f3a25986ce16a9058148a206238b0e13f7183d08914c081e84363c1a06cf06"
+   }
+  },
+  {
+   "what": "Opt-in compact-donor, quadratic-face, compact-upwind-point and blended-upwind-point pilots",
+   "verdict": "each missed the strict three-estimator divergence decrease on at least one measured 8-to-16-cubed pair",
+   "records": [
+    {
+     "path": "benchmarks/m2/advection/COMPACT_DONOR.md",
+     "bytes": 4753,
+     "sha256": "96099610b71057081e4e5b56a664b0193bf8c195286836d7ecbc2cababc8d626"
+    },
+    {
+     "path": "benchmarks/m2/advection/QUADRATIC_FACE_TRANSPORT.md",
+     "bytes": 6363,
+     "sha256": "2db456e862d4beff679c649f8da247d326792e43a46ef7b8c4351931ba7dbc67"
+    },
+    {
+     "path": "benchmarks/m2/advection/COMPACT_UPWIND_POINT.md",
+     "bytes": 9070,
+     "sha256": "1bdd8ef36dd1779f94829adec5066e49da6c1a635ca82ac2ef921cb349e9aed1"
+    },
+    {
+     "path": "benchmarks/m2/advection/BLENDED_UPWIND_POINT.md",
+     "bytes": 9663,
+     "sha256": "1ed28e38567091624c6632a2d7da35895e9ed6e2feac5cb0f1d1e43c90b9fb50"
+    }
+   ]
+  },
+  {
+   "what": "Original static O02 strict criterion",
+   "verdict": "failed and retained with its results in the M2b scoped acceptance",
+   "record": {
+    "path": "tests/reference/m2b_static_operators/acceptance.json",
+    "bytes": 6553,
+    "sha256": "c3aad3e0483906a26de4574adf6163c5246613372d091dc3bb1d25e9d6ca1044"
+   }
+  }
+ ],
+ "not_covered": [
+  "Historical defaults and every other transport or geometry profile.",
+  "Any exception from strict divergence decrease outside the four fixed or rigid Cartesian equal-wave families, including the limited face, initially Cartesian deforming meshes, irregular meshes and other Fourier support.",
+  "Gas dynamics, fluid backreaction, coupled moving MHD and the coupled increment/GCL stage design.",
+  "State-dependent mesh motion, topology-event certification beyond the M02 scope, bounded domains, boosts, restarts and distributed execution.",
+  "F02, C01, C02, C03, M2c acceptance and issue #9 acceptance."
+ ],
+ "independent_review": {
+  "kind": "Read-only AI review of archived workflow identities, decisions and bytes; no new physics, build or workflow",
+  "date_utc": "2026-11-30",
+  "repository_revision": "33fcc76b310b0bd3148984c52f618a7e34b60910",
+  "recommendation": "Keep the original F01 strict gate open and the four Cartesian 32-cubed strict jobs held, while accepting the evidence for a separately named periodic kinematic qualification of opt-in low-dissipation-point-v1 at native 1ac1e48 if the coordinator explicitly approves that scope. Keep the roundoff diagnostic scoped to those four families and both centred means.",
+  "reported": {
+   "unique_completed_endpoints": 72,
+   "families": 24,
+   "strict_ladders_passed": 20,
+   "cartesian_diagnostics_passed": 4,
+   "continuations_byte_matched": 5,
+   "verified_controls": {
+    "rust": 47,
+    "python": 10
+   }
+  }
+ },
+ "recheck_2026-12-01": "Before recording, the 20 strict decisions, the Cartesian suite and the five continuation records were re-read; every archive hash in them was recomputed from the archive bytes, and every number in this record was generated from those files.",
+ "generator": "benchmarks/m2/advection/record_f01_qualification.py",
+ "evidence": {
+  "strict_ladders": [
+   {
+    "family": "fresh-a-comoving-imposed",
+    "decision": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-a-comoving-imposed.json",
+     "bytes": 10362,
+     "sha256": "db0fb579b3ebdcb38029790651dafd32aabdef2e78c6efcb721ae4b03ea04960"
+    },
+    "archive": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-a-comoving-imposed.tar.gz",
+     "bytes": 9111227,
+     "sha256": "d5f56eb6c8bf9cff0a97d5b9a405bfa64f24c6ca5cdbf6f162e79047dfa7fd46"
+    },
+    "passed": true,
+    "field_passed": true,
+    "mean_passed": true,
+    "strict_divergence_decrease": {
+     "cell_ls": true,
+     "face_limited": true,
+     "face_mean": true
+    },
+    "finest_three_order": 2.4949237537641586,
+    "relative_l1": [
+     0.1730434735798231,
+     0.024182603930458034,
+     0.0054457970301597415
+    ],
+    "accepted_steps": [
+     1,
+     1,
+     1
+    ],
+    "max_stage_mean": 8.039735444810556e-16,
+    "max_endpoint_mean": 1.766974823035287e-17,
+    "native_workflow_uuids": [
+     "3e6467e4-7827-43cd-9777-3ec711b5107f",
+     "71933834-5ef1-4851-bea0-ab51603885d1",
+     "7e791503-7433-4d02-bf48-fdce594bf3b2"
+    ],
+    "n32_result_sha256": "9243c763c792210aaedc1f89252a221def4b5ab3c28cc8ae060bc41edbbeadf2",
+    "max_discrete_b_drift": 0.0,
+    "max_reduced_a_drift": 0.0
+   },
+   {
+    "family": "fresh-a-comoving-zero",
+    "decision": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-a-comoving-zero.json",
+     "bytes": 10355,
+     "sha256": "9bcdc6353398587e0294dfbfc6687d76b338e9bc45066116e6568d52b16e3029"
+    },
+    "archive": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-a-comoving-zero.tar.gz",
+     "bytes": 9110845,
+     "sha256": "ff0ce69628bf3896da1bcd3895cd99d4ba0b3b2346b72cbe13e5af84734eef51"
+    },
+    "passed": true,
+    "field_passed": true,
+    "mean_passed": true,
+    "strict_divergence_decrease": {
+     "cell_ls": true,
+     "face_limited": true,
+     "face_mean": true
+    },
+    "finest_three_order": 2.4949237537641586,
+    "relative_l1": [
+     0.1730434735798231,
+     0.024182603930458034,
+     0.0054457970301597415
+    ],
+    "accepted_steps": [
+     1,
+     1,
+     1
+    ],
+    "max_stage_mean": 4.316060328239274e-17,
+    "max_endpoint_mean": 1.1545623149416666e-17,
+    "native_workflow_uuids": [
+     "1b7f6f32-61b4-44a7-a690-d722a2ed71b1",
+     "708808ae-95f7-43f8-a035-0d8983c8e48b",
+     "ecde1ed5-5d18-4dbb-907f-e8aca10576db"
+    ],
+    "n32_result_sha256": "aa738a809ab2947703ff16b789317fe4ec8a37b23da3894cb0f1f16dd2cf35e1",
+    "max_discrete_b_drift": 0.0,
+    "max_reduced_a_drift": 0.0
+   },
+   {
+    "family": "fresh-a-deforming-imposed",
+    "decision": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-a-deforming-imposed.json",
+     "bytes": 10568,
+     "sha256": "c638f27afe30e51a4c0b296e0a2032dbd0f360e5f59c13dbe7a425db663e621f"
+    },
+    "archive": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-a-deforming-imposed.tar.gz",
+     "bytes": 9242236,
+     "sha256": "c256a101241bd8cc214e73bb10cb7e8d323a3f57127d124f75cbbf5e133bc2b8"
+    },
+    "passed": true,
+    "field_passed": true,
+    "mean_passed": true,
+    "strict_divergence_decrease": {
+     "cell_ls": true,
+     "face_limited": true,
+     "face_mean": true
+    },
+    "finest_three_order": 2.8531022689769197,
+    "relative_l1": [
+     0.2087593428236907,
+     0.023785689794427484,
+     0.003998592929419468
+    ],
+    "accepted_steps": [
+     125,
+     252,
+     534
+    ],
+    "max_stage_mean": 1.5461029701558762e-15,
+    "max_endpoint_mean": 1.766974823035287e-17,
+    "native_workflow_uuids": [
+     "17568154-f821-4ae3-bcae-1f1c99ceb898",
+     "524c3eac-12e1-4d60-90d9-869dd7a0d80e",
+     "ee045b41-0991-4edf-a6ff-c605c8cb2dcd"
+    ],
+    "n32_result_sha256": "374ec77cb14a059cd48de6e21b8f22d341ce880baad319f8bb663ca34a63a9f7"
+   },
+   {
+    "family": "fresh-a-deforming-zero",
+    "decision": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-a-deforming-zero.json",
+     "bytes": 10776,
+     "sha256": "844d6880bca02dbf3ca19ee2e0057bf6aaa7f955f7dab9cfede471e2b36185c3"
+    },
+    "archive": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-a-deforming-zero.tar.gz",
+     "bytes": 9242411,
+     "sha256": "f784a3442497dd2dcd478a6c801457dd7d6b37b5dfd1c58c2857a0991e4818ae"
+    },
+    "passed": true,
+    "field_passed": true,
+    "mean_passed": true,
+    "strict_divergence_decrease": {
+     "cell_ls": true,
+     "face_limited": true,
+     "face_mean": true
+    },
+    "finest_three_order": 2.8531022689769197,
+    "relative_l1": [
+     0.2087593428236907,
+     0.023785689794427484,
+     0.003998592929419468
+    ],
+    "accepted_steps": [
+     125,
+     252,
+     534
+    ],
+    "max_stage_mean": 6.522492488243789e-16,
+    "max_endpoint_mean": 1.1545623149416666e-17,
+    "native_workflow_uuids": [
+     "5769f958-df8b-4dbe-847f-c1a4e12c7fb2",
+     "ce4fbdda-47b7-47bf-98a0-792e1fe184c1",
+     "f8073909-05ea-49ec-b3ef-8c9f48cf7a63"
+    ],
+    "n32_result_sha256": "5cbf83be06021d5e32589e89ca9e8b2c5670d777d28f2751a48efde592741dbb"
+   },
+   {
+    "family": "fresh-a-fixed-imposed",
+    "decision": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-a-fixed-imposed.json",
+     "bytes": 10543,
+     "sha256": "fd78af4ea338c38d82e385fc067f737e41423330d2c6e4a729540523287ec5cb"
+    },
+    "archive": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-a-fixed-imposed.tar.gz",
+     "bytes": 9129489,
+     "sha256": "adcd70d2a9ddd1b9ed97d366fe1d9ffbf9b3005f1b2f36670bb856745a4ef613"
+    },
+    "passed": true,
+    "field_passed": true,
+    "mean_passed": true,
+    "strict_divergence_decrease": {
+     "cell_ls": true,
+     "face_limited": true,
+     "face_mean": true
+    },
+    "finest_three_order": 2.6354760011992058,
+    "relative_l1": [
+     0.21739753000369477,
+     0.027141250526849584,
+     0.005630409043440786
+    ],
+    "accepted_steps": [
+     119,
+     239,
+     490
+    ],
+    "max_stage_mean": 1.3694054878523474e-15,
+    "max_endpoint_mean": 1.766974823035287e-17,
+    "native_workflow_uuids": [
+     "d03e56c9-e5de-4711-9940-e87189ea67dc",
+     "ee757b9f-2b87-4efa-aaa0-81356fa734d6",
+     "dfd1327a-049a-4380-8566-8caad81dc042"
+    ],
+    "n32_result_sha256": "afb7c4d17bee6f4926fe0ae31a6ae3091392d005c0326ce1eac97ab4f70b4d87"
+   },
+   {
+    "family": "fresh-a-fixed-zero",
+    "decision": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/fixed-ladder.json",
+     "bytes": 17661,
+     "sha256": "bb202c7501e48fd45c95b98a89d457f9eb86198b77e5e8b609093aca92f742de"
+    },
+    "archive": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/fixed-ladder.tar.gz",
+     "bytes": 8008362,
+     "sha256": "8affaf01031487c4c40a03d339e33bdd670a9fda94e005564195c6bd6996f18c"
+    },
+    "passed": true,
+    "field_passed": true,
+    "mean_passed": true,
+    "strict_divergence_decrease": {
+     "cell_ls": true,
+     "face_limited": true,
+     "face_mean": true
+    },
+    "finest_three_order": 2.6354760011992058,
+    "relative_l1": [
+     0.21739753000369477,
+     0.027141250526849584,
+     0.005630409043440786
+    ],
+    "accepted_steps": [
+     119,
+     239,
+     490
+    ],
+    "max_stage_mean": 1.0891851513979918e-16,
+    "max_endpoint_mean": 1.1545623149416666e-17,
+    "native_workflow_uuids": [
+     "7d5b3937-7b79-44d9-9241-a1cf618c4713",
+     "7b626b59-f21c-4610-a878-b915cdd22ef7",
+     "95736361-fdc1-4751-b92a-f476ea68727f"
+    ]
+   },
+   {
+    "family": "fresh-b-comoving-imposed",
+    "decision": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-b-comoving-imposed.json",
+     "bytes": 10357,
+     "sha256": "d33a9bc9315128d3326b01aa85f9c3d3150b21ab79fff19613fd046a5c1e4541"
+    },
+    "archive": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-b-comoving-imposed.tar.gz",
+     "bytes": 9111821,
+     "sha256": "23f2636d0f79ead3bca034c033c0edc5da9f4bd62e7e61624c9a15f30976fc6a"
+    },
+    "passed": true,
+    "field_passed": true,
+    "mean_passed": true,
+    "strict_divergence_decrease": {
+     "cell_ls": true,
+     "face_limited": true,
+     "face_mean": true
+    },
+    "finest_three_order": 2.481096927570584,
+    "relative_l1": [
+     0.16982090194305524,
+     0.02384135953285836,
+     0.005447809948733926
+    ],
+    "accepted_steps": [
+     1,
+     1,
+     1
+    ],
+    "max_stage_mean": 9.276617820935257e-16,
+    "max_endpoint_mean": 1.766974823035287e-17,
+    "native_workflow_uuids": [
+     "cce46761-c4c7-4fd1-a732-0d238a3061de",
+     "6c2d21c3-86f5-445a-9e7c-184bad067fa4",
+     "4e67183e-8c96-4e6f-90aa-305f1757a8ae"
+    ],
+    "n32_result_sha256": "38d7dacb36ee0ca12e57aa4e058f31e4e71110122371d43c10a0efc49c76f762",
+    "max_discrete_b_drift": 0.0,
+    "max_reduced_a_drift": 0.0
+   },
+   {
+    "family": "fresh-b-comoving-zero",
+    "decision": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-b-comoving-zero.json",
+     "bytes": 10352,
+     "sha256": "a633506ab14810cace4ce729f1e2ea7c675297b55a3da257d047b2b1bf3d2ab8"
+    },
+    "archive": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-b-comoving-zero.tar.gz",
+     "bytes": 9110911,
+     "sha256": "78de6b126df22bef3454ec5028531bcf426608972fdaaebe7d4ddb80a187593f"
+    },
+    "passed": true,
+    "field_passed": true,
+    "mean_passed": true,
+    "strict_divergence_decrease": {
+     "cell_ls": true,
+     "face_limited": true,
+     "face_mean": true
+    },
+    "finest_three_order": 2.481096927570584,
+    "relative_l1": [
+     0.16982090194305524,
+     0.02384135953285836,
+     0.005447809948733926
+    ],
+    "accepted_steps": [
+     1,
+     1,
+     1
+    ],
+    "max_stage_mean": 3.536537988096504e-17,
+    "max_endpoint_mean": 1.1364439207601525e-17,
+    "native_workflow_uuids": [
+     "7cbcf325-8e38-4fd4-a6e1-13dc2e8e3a12",
+     "40f04fa3-ddcd-46a3-bc7a-34b23fa63cf1",
+     "871748b6-d51c-41c7-b4f5-357ec3879f0c"
+    ],
+    "n32_result_sha256": "269c31ae547c87650d39da7611313f8d6b8a8dfe059e51945be40705b26388e0",
+    "max_discrete_b_drift": 0.0,
+    "max_reduced_a_drift": 0.0
+   },
+   {
+    "family": "fresh-b-deforming-imposed",
+    "decision": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-b-deforming-imposed.json",
+     "bytes": 10796,
+     "sha256": "2a0cd078beb830d1a04b9b79172e7bb23fb76c643822303ed1298fc387275f3f"
+    },
+    "archive": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-b-deforming-imposed.tar.gz",
+     "bytes": 9241153,
+     "sha256": "26e0914e5b6a5fa0ff569ed31a32797051037cd2190f836f5f1bb579296e1166"
+    },
+    "passed": true,
+    "field_passed": true,
+    "mean_passed": true,
+    "strict_divergence_decrease": {
+     "cell_ls": true,
+     "face_limited": true,
+     "face_mean": true
+    },
+    "finest_three_order": 2.862183669169267,
+    "relative_l1": [
+     0.21082196486590998,
+     0.023979322654403924,
+     0.00398758158398951
+    ],
+    "accepted_steps": [
+     122,
+     250,
+     527
+    ],
+    "max_stage_mean": 1.4754239772344648e-15,
+    "max_endpoint_mean": 1.766974823035287e-17,
+    "native_workflow_uuids": [
+     "32bd4f37-f71d-4393-8bac-da9ca67a0669",
+     "839a7d62-c346-40aa-a68f-76356a45f5bb",
+     "f3385255-2b81-4357-ac1f-0f3211f4a7b1"
+    ],
+    "n32_result_sha256": "3728c8d4c9f16dfe0113c28135c395e9edd75d9c0e0c9f595ac8a1e35b7995a8"
+   },
+   {
+    "family": "fresh-b-deforming-zero",
+    "decision": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-b-deforming-zero.json",
+     "bytes": 10780,
+     "sha256": "e2e0d2a1990cc2bf786c3a8d0349d69067ea4cfed1777b3d85b29229d638d26f"
+    },
+    "archive": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-b-deforming-zero.tar.gz",
+     "bytes": 9240542,
+     "sha256": "c59491d3635c582a0767cd6604887ad0bd3d1e542210e9241f6ae0c329db4160"
+    },
+    "passed": true,
+    "field_passed": true,
+    "mean_passed": true,
+    "strict_divergence_decrease": {
+     "cell_ls": true,
+     "face_limited": true,
+     "face_mean": true
+    },
+    "finest_three_order": 2.862183669169267,
+    "relative_l1": [
+     0.21082196486590998,
+     0.023979322654403924,
+     0.00398758158398951
+    ],
+    "accepted_steps": [
+     122,
+     250,
+     527
+    ],
+    "max_stage_mean": 7.755368326607549e-16,
+    "max_endpoint_mean": 1.1364439207601525e-17,
+    "native_workflow_uuids": [
+     "90327423-857d-418d-8d46-f2ae5c34f53c",
+     "e5cf1e07-d7fb-44ba-92c1-108fa92cf14e",
+     "289967ea-e4c5-4e26-90d8-9c5f87426209"
+    ],
+    "n32_result_sha256": "2c09736b4999b2ee0c16e0f69c9013cf5649047e46654dc6557a2853ded930da"
+   },
+   {
+    "family": "fresh-b-fixed-imposed",
+    "decision": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-b-fixed-imposed.json",
+     "bytes": 10531,
+     "sha256": "0438e0269594c0d87fb5df106d21f6be2956f72a9cbcbc658bc19f1bb39c0cad"
+    },
+    "archive": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-b-fixed-imposed.tar.gz",
+     "bytes": 9129682,
+     "sha256": "17b3835ca066c1642aec21b7399379dea6099ccb60d5dfd1662208ed317963d9"
+    },
+    "passed": true,
+    "field_passed": true,
+    "mean_passed": true,
+    "strict_divergence_decrease": {
+     "cell_ls": true,
+     "face_limited": true,
+     "face_mean": true
+    },
+    "finest_three_order": 2.626472934194398,
+    "relative_l1": [
+     0.2132419180613241,
+     0.02712838636419184,
+     0.0055921435122598465
+    ],
+    "accepted_steps": [
+     117,
+     239,
+     492
+    ],
+    "max_stage_mean": 1.2898916208157595e-15,
+    "max_endpoint_mean": 1.766974823035287e-17,
+    "native_workflow_uuids": [
+     "d3eb55b8-1d1f-4224-99c2-f1044d5d871e",
+     "af3be646-42d0-4cd8-adbf-5bfbd4a7d365",
+     "b666334d-0ffd-43dd-b501-1b555202e518"
+    ],
+    "n32_result_sha256": "2de734c668cd0cfc7b027e8511d5b751afa245af9bc8019649da726a9f76cb80"
+   },
+   {
+    "family": "fresh-b-fixed-zero",
+    "decision": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-b-fixed-zero.json",
+     "bytes": 10517,
+     "sha256": "352529ca914d030825d031b8ad02e02e4c5b279389a99573ace8bba78fad3683"
+    },
+    "archive": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/fresh-b-fixed-zero.tar.gz",
+     "bytes": 9128699,
+     "sha256": "71e7b3d8814d5377e06ca7fa59faeda9511f9519eb1da1c79b70302fb44e3501"
+    },
+    "passed": true,
+    "field_passed": true,
+    "mean_passed": true,
+    "strict_divergence_decrease": {
+     "cell_ls": true,
+     "face_limited": true,
+     "face_mean": true
+    },
+    "finest_three_order": 2.626472934194398,
+    "relative_l1": [
+     0.2132419180613241,
+     0.02712838636419184,
+     0.0055921435122598465
+    ],
+    "accepted_steps": [
+     117,
+     239,
+     492
+    ],
+    "max_stage_mean": 1.2645992053190345e-16,
+    "max_endpoint_mean": 1.1364439207601525e-17,
+    "native_workflow_uuids": [
+     "a79dcba4-f663-4d83-a692-39239894185d",
+     "6dc7d28d-61da-49d9-a606-18cb8e38ed7f",
+     "d1841d12-75b9-4548-a17a-79fc7978b03a"
+    ],
+    "n32_result_sha256": "4bb5a0191bd6549c1e7bee1d2c856486eb503a266830a17ca87d835caccc70c6"
+   },
+   {
+    "family": "original-comoving-imposed",
+    "decision": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/original-comoving-imposed.json",
+     "bytes": 10377,
+     "sha256": "1d4100e49f7ba77f9324ab0430f89432f856d91cc22c5c35df977a0e372f9d2f"
+    },
+    "archive": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/original-comoving-imposed.tar.gz",
+     "bytes": 9111146,
+     "sha256": "b4894afed9a05b7b7ded2fc93c0104e237e6ecbc2d0def7733670a224fa75c91"
+    },
+    "passed": true,
+    "field_passed": true,
+    "mean_passed": true,
+    "strict_divergence_decrease": {
+     "cell_ls": true,
+     "face_limited": true,
+     "face_mean": true
+    },
+    "finest_three_order": 2.4799960647116257,
+    "relative_l1": [
+     0.16941498699551963,
+     0.02416978578769226,
+     0.0054430887749176895
+    ],
+    "accepted_steps": [
+     1,
+     1,
+     1
+    ],
+    "max_stage_mean": 6.09606313947174e-16,
+    "max_endpoint_mean": 1.766974823035287e-17,
+    "native_workflow_uuids": [
+     "f073e8dd-46ce-4852-ae85-c14c3e703981",
+     "495b9f47-f275-4ae1-9ab0-db624daf0538",
+     "510d6324-889e-4b8a-a48c-95fe8c59d03c"
+    ],
+    "n32_result_sha256": "d3816c7e86a42b001e350b51b33e71ab2d6a43fcc86f647c75cf5a106e675a69",
+    "max_discrete_b_drift": 0.0,
+    "max_reduced_a_drift": 0.0
+   },
+   {
+    "family": "original-comoving-zero",
+    "decision": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/original-comoving-zero.json",
+     "bytes": 10362,
+     "sha256": "66f9f70dd1f4de4167b4096503871303035c3db564b37f58d9d96641a363ec58"
+    },
+    "archive": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/original-comoving-zero.tar.gz",
+     "bytes": 9110360,
+     "sha256": "a40020bc52f931c139f77d2e2e010a6f7efdcb2498f6df21df9e83f7be7c3e71"
+    },
+    "passed": true,
+    "field_passed": true,
+    "mean_passed": true,
+    "strict_divergence_decrease": {
+     "cell_ls": true,
+     "face_limited": true,
+     "face_mean": true
+    },
+    "finest_three_order": 2.4799960647116257,
+    "relative_l1": [
+     0.16941498699551963,
+     0.02416978578769226,
+     0.0054430887749176895
+    ],
+    "accepted_steps": [
+     1,
+     1,
+     1
+    ],
+    "max_stage_mean": 4.5764043970141277e-17,
+    "max_endpoint_mean": 7.853461097011085e-18,
+    "native_workflow_uuids": [
+     "b027a875-0357-40f0-aab1-d7715452a66f",
+     "1fe2125c-ec65-46a8-adf9-1c7f182f6ecb",
+     "87e47c02-09be-4629-9caa-362b7166a7c8"
+    ],
+    "n32_result_sha256": "1ff95e3eb66a3e7e68cf40f0a60128a96f8f8ab19d028537294beddb8c468464",
+    "max_discrete_b_drift": 0.0,
+    "max_reduced_a_drift": 0.0
+   },
+   {
+    "family": "original-deforming-imposed",
+    "decision": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/original-deforming-imposed.json",
+     "bytes": 10796,
+     "sha256": "7caff66a503ba687573a79cc9f80fb3144f35c062d0620a1ecf58e0d7f67ee2a"
+    },
+    "archive": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/original-deforming-imposed.tar.gz",
+     "bytes": 9239980,
+     "sha256": "93e2b9a6ca26438fd8289c86efd7c93b6c379d7904681f398abc69ce24e43e0d"
+    },
+    "passed": true,
+    "field_passed": true,
+    "mean_passed": true,
+    "strict_divergence_decrease": {
+     "cell_ls": true,
+     "face_limited": true,
+     "face_mean": true
+    },
+    "finest_three_order": 2.8600404118282494,
+    "relative_l1": [
+     0.20959628824433985,
+     0.023723790524024808,
+     0.003976195064344227
+    ],
+    "accepted_steps": [
+     121,
+     246,
+     523
+    ],
+    "max_stage_mean": 1.3429008655068181e-15,
+    "max_endpoint_mean": 1.766974823035287e-17,
+    "native_workflow_uuids": [
+     "20950e3b-56b2-4a88-b524-417a593bfc69",
+     "c95eda24-09fa-4d8f-b737-58907e3f872c",
+     "b71276cf-f3b1-44f2-8575-c05be0e6cc20"
+    ],
+    "n32_result_sha256": "ac11b59045d0a2c587566a54b912c87291a49f652fcca3c27cfcd9eb1e761858"
+   },
+   {
+    "family": "original-deforming-zero",
+    "decision": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/original-deforming-zero.json",
+     "bytes": 10782,
+     "sha256": "aa592d18dea7c6988d0029943022fe617a9d20c565b99d55f252e41ede5a36d4"
+    },
+    "archive": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/original-deforming-zero.tar.gz",
+     "bytes": 9239115,
+     "sha256": "3405dbb72226d56392a804d157ae37999d1fa8d3f61ee6c6c60c861b5634c45c"
+    },
+    "passed": true,
+    "field_passed": true,
+    "mean_passed": true,
+    "strict_divergence_decrease": {
+     "cell_ls": true,
+     "face_limited": true,
+     "face_mean": true
+    },
+    "finest_three_order": 2.8600404118282494,
+    "relative_l1": [
+     0.20959628824433985,
+     0.023723790524024808,
+     0.003976195064344227
+    ],
+    "accepted_steps": [
+     121,
+     246,
+     523
+    ],
+    "max_stage_mean": 7.473767498944716e-16,
+    "max_endpoint_mean": 1.2596058621606833e-17,
+    "native_workflow_uuids": [
+     "a5d8c94d-8c7b-43c0-b048-af5bf854e434",
+     "bf6daa66-d3c9-45ba-9724-50cd0e4e5310",
+     "9268be1f-f057-4829-a6a9-68e955718b2b"
+    ],
+    "n32_result_sha256": "9717af7890e3779e825d879103d332769c5dcee7ed6d2fc3ef0f33e01ff591da"
+   },
+   {
+    "family": "original-fixed-imposed",
+    "decision": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/original-fixed-imposed.json",
+     "bytes": 10549,
+     "sha256": "d6f0a022e3241bdbeee0dabcb6b4df9b78838679762bfa9e627f3f540ad42e98"
+    },
+    "archive": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/original-fixed-imposed.tar.gz",
+     "bytes": 9128855,
+     "sha256": "709d1e3dbd610e7e4bc2dda78c731ab03d6d72c073b92326650582b1e279d004"
+    },
+    "passed": true,
+    "field_passed": true,
+    "mean_passed": true,
+    "strict_divergence_decrease": {
+     "cell_ls": true,
+     "face_limited": true,
+     "face_mean": true
+    },
+    "finest_three_order": 2.6293235454739645,
+    "relative_l1": [
+     0.2152041559268239,
+     0.026953888611289837,
+     0.0056213437422963095
+    ],
+    "accepted_steps": [
+     114,
+     235,
+     497
+    ],
+    "max_stage_mean": 1.2722218725854067e-15,
+    "max_endpoint_mean": 1.766974823035287e-17,
+    "native_workflow_uuids": [
+     "cccdd6b1-c508-4e02-97b6-e943605d41b5",
+     "8a469d95-e5da-4c0b-b40f-f3fb73ec2c40",
+     "f10650d2-ef1f-406a-bff7-7a1d3fadd3c7"
+    ],
+    "n32_result_sha256": "19e7671fbf46c8a2809230294b820233da9a85e347fb8ad14105130898b4814a"
+   },
+   {
+    "family": "original-fixed-zero",
+    "decision": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/original-fixed-zero.json",
+     "bytes": 10530,
+     "sha256": "6b2b5764a02645db0e63151cafd2ce95ec5bc2771a4bcdb124d122f14e8ae052"
+    },
+    "archive": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/original-fixed-zero.tar.gz",
+     "bytes": 9128135,
+     "sha256": "4dce5b02e00fd2d31ee99eb344baf3f44554591227ddfc98d2d6a0a2333812e6"
+    },
+    "passed": true,
+    "field_passed": true,
+    "mean_passed": true,
+    "strict_divergence_decrease": {
+     "cell_ls": true,
+     "face_limited": true,
+     "face_mean": true
+    },
+    "finest_three_order": 2.6293235454739645,
+    "relative_l1": [
+     0.2152041559268239,
+     0.026953888611289837,
+     0.0056213437422963095
+    ],
+    "accepted_steps": [
+     114,
+     235,
+     497
+    ],
+    "max_stage_mean": 1.1615993698246668e-16,
+    "max_endpoint_mean": 8.312352568691696e-18,
+    "native_workflow_uuids": [
+     "d35c8af5-ddc9-4ab0-b430-d3805768d879",
+     "2f9369f6-7b9a-4ea4-ab54-43220d68927c",
+     "b605ca34-4140-4275-b59d-975b3a478d87"
+    ],
+    "n32_result_sha256": "a7a898441503fa87876a3a0d6aa80f89d48c51198d65f65029721daef76b4630"
+   },
+   {
+    "family": "regular-deforming-imposed",
+    "decision": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/regular-deforming-imposed.json",
+     "bytes": 10543,
+     "sha256": "c719ac7972d0f6f8e81c1c4378f7e852e2c94aa2a13124fec108fa2a81fb7fd4"
+    },
+    "archive": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/regular-deforming-imposed.tar.gz",
+     "bytes": 5276003,
+     "sha256": "adaccb2061cd8c128be5e0bbcb145f9d04c1c661d08b461f3005aec2849fe2de"
+    },
+    "passed": true,
+    "field_passed": true,
+    "mean_passed": true,
+    "strict_divergence_decrease": {
+     "cell_ls": true,
+     "face_limited": true,
+     "face_mean": true
+    },
+    "finest_three_order": 2.965403851035222,
+    "relative_l1": [
+     0.17474918537945003,
+     0.020253587524209245,
+     0.0028646010254468933
+    ],
+    "accepted_steps": [
+     112,
+     225,
+     451
+    ],
+    "max_stage_mean": 2.5444437451708133e-15,
+    "max_endpoint_mean": 1.766974823035287e-17,
+    "native_workflow_uuids": [
+     "d107d278-ead8-4178-bd74-f8f00cfc8e4d",
+     "abd6438e-16a0-40b4-bd2c-4ede5c3bed3a",
+     "651f6e04-1a3f-439a-a5f3-7b8895167689"
+    ],
+    "n32_result_sha256": "efbc960250cd712dcbff5ca6efb64c3f5e47a13eadb6f5d4e79f44fa32c5de2d"
+   },
+   {
+    "family": "regular-deforming-zero",
+    "decision": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/regular-deforming-zero.json",
+     "bytes": 10530,
+     "sha256": "d1423ebd16caf0aefcadf5a93457052d02d7ff91486275efa13a69e7e340e6ff"
+    },
+    "archive": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders/regular-deforming-zero.tar.gz",
+     "bytes": 5116049,
+     "sha256": "e6808002665209ac9ed3c6da5c02a855612401027c94f2f2ea8fb8651e156cd4"
+    },
+    "passed": true,
+    "field_passed": true,
+    "mean_passed": true,
+    "strict_divergence_decrease": {
+     "cell_ls": true,
+     "face_limited": true,
+     "face_mean": true
+    },
+    "finest_three_order": 2.965403851035222,
+    "relative_l1": [
+     0.17474918537945003,
+     0.020253587524209245,
+     0.0028646010254468933
+    ],
+    "accepted_steps": [
+     112,
+     225,
+     451
+    ],
+    "max_stage_mean": 7.348863819055764e-16,
+    "max_endpoint_mean": 4.4176287398183284e-18,
+    "native_workflow_uuids": [
+     "7b929727-98ce-4c5f-8701-fb3da4d7d7d7",
+     "0640b7c9-fd3e-44f1-b076-1e1421c19b29",
+     "9f55df69-55cb-440e-8f13-2f463ee7b864"
+    ],
+    "n32_result_sha256": "5476e66ed47905dd2905ffa55ffa99f21afaf7f901f72e20303caebeaa3937d8"
+   }
+  ],
+  "cartesian_families": [
+   {
+    "family": "regular-comoving-imposed",
+    "diagnostic_passed": true,
+    "checks": {
+     "centered_fourier_null": true,
+     "evolved_fourier_support": true,
+     "limited_face_strict_refinement": true,
+     "nonzero_controls_detected": true,
+     "original_field_and_mean": true,
+     "original_individual_cases": true,
+     "unequal_wave_strict_refinement": true
+    },
+    "original_strict_verdict": {
+     "passed": false,
+     "field_passed": true,
+     "mean_passed": true,
+     "strict_divergence_decrease": {
+      "cell_ls": false,
+      "face_limited": true,
+      "face_mean": false
+     }
+    },
+    "finest_three_order": 3.902914232045868,
+    "relative_l1": [
+     0.052603756030315904,
+     0.0036622496371907774,
+     0.00023508680097045402
+    ],
+    "max_rms_fraction_of_static_budget": 0.005128972278365008,
+    "limited_face_rms": [
+     7.343328684123801,
+     1.7526414563647483,
+     0.32632783024907774
+    ],
+    "unequal_wave_rms": [
+     [
+      9.133538631738967,
+      9.133538631738965
+     ],
+     [
+      2.8354798725705037,
+      2.8354798725705033
+     ],
+     [
+      0.7476659322550533,
+      0.7476659322550531
+     ]
+    ],
+    "workflow_uuids": [
+     "106e08a0-c6d0-4c24-a65a-f9d67d374c71",
+     "82a8a1c5-1d34-4ed3-b89e-65888efee699",
+     "57d1bca3-a15f-449a-a39a-fc05461ef2a4"
+    ]
+   },
+   {
+    "family": "regular-comoving-zero",
+    "diagnostic_passed": true,
+    "checks": {
+     "centered_fourier_null": true,
+     "evolved_fourier_support": true,
+     "limited_face_strict_refinement": true,
+     "nonzero_controls_detected": true,
+     "original_field_and_mean": true,
+     "original_individual_cases": true,
+     "unequal_wave_strict_refinement": true
+    },
+    "original_strict_verdict": {
+     "passed": false,
+     "field_passed": true,
+     "mean_passed": true,
+     "strict_divergence_decrease": {
+      "cell_ls": false,
+      "face_limited": true,
+      "face_mean": false
+     }
+    },
+    "finest_three_order": 3.9029142320458665,
+    "relative_l1": [
+     0.052603756030315904,
+     0.003662249637190778,
+     0.00023508680097045445
+    ],
+    "max_rms_fraction_of_static_budget": 0.005265527031919409,
+    "limited_face_rms": [
+     7.343328684123801,
+     1.752641456364747,
+     0.3263278302490778
+    ],
+    "unequal_wave_rms": [
+     [
+      9.133538631738967,
+      9.133538631738965
+     ],
+     [
+      2.8354798725705037,
+      2.8354798725705033
+     ],
+     [
+      0.7476659322550533,
+      0.7476659322550531
+     ]
+    ],
+    "workflow_uuids": [
+     "cce08704-b108-4838-a2f1-0b6a16cc5f96",
+     "3bbae45b-7ad2-41bc-aa65-b47738a6919c",
+     "e893054d-26b4-478c-b0cf-3575c885ac97"
+    ]
+   },
+   {
+    "family": "regular-fixed-imposed",
+    "diagnostic_passed": true,
+    "checks": {
+     "centered_fourier_null": true,
+     "evolved_fourier_support": true,
+     "limited_face_strict_refinement": true,
+     "nonzero_controls_detected": true,
+     "original_field_and_mean": true,
+     "original_individual_cases": true,
+     "unequal_wave_strict_refinement": true
+    },
+    "original_strict_verdict": {
+     "passed": false,
+     "field_passed": true,
+     "mean_passed": true,
+     "strict_divergence_decrease": {
+      "cell_ls": false,
+      "face_limited": true,
+      "face_mean": false
+     }
+    },
+    "finest_three_order": 3.808473065004658,
+    "relative_l1": [
+     0.08774206212966511,
+     0.005765786029640252,
+     0.00044697020757973534
+    ],
+    "max_rms_fraction_of_static_budget": 0.004239910136372054,
+    "limited_face_rms": [
+     6.0720374457890225,
+     1.7249077282634482,
+     0.32582709041275015
+    ],
+    "unequal_wave_rms": [
+     [
+      9.133538631738967,
+      9.133538631738965
+     ],
+     [
+      2.8354798725705037,
+      2.8354798725705033
+     ],
+     [
+      0.7476659322550533,
+      0.7476659322550531
+     ]
+    ],
+    "workflow_uuids": [
+     "110ceeff-05cf-4c3d-b6e8-ca9ecaba650f",
+     "53f22357-8f48-45d7-a1d7-625a8594bd40",
+     "beb9c5c4-56a4-4b6e-9392-ef726258675a"
+    ]
+   },
+   {
+    "family": "regular-fixed-zero",
+    "diagnostic_passed": true,
+    "checks": {
+     "centered_fourier_null": true,
+     "evolved_fourier_support": true,
+     "limited_face_strict_refinement": true,
+     "nonzero_controls_detected": true,
+     "original_field_and_mean": true,
+     "original_individual_cases": true,
+     "unequal_wave_strict_refinement": true
+    },
+    "original_strict_verdict": {
+     "passed": false,
+     "field_passed": true,
+     "mean_passed": true,
+     "strict_divergence_decrease": {
+      "cell_ls": false,
+      "face_limited": true,
+      "face_mean": false
+     }
+    },
+    "finest_three_order": 3.808473065004657,
+    "relative_l1": [
+     0.08774206212966511,
+     0.005765786029640252,
+     0.00044697020757973583
+    ],
+    "max_rms_fraction_of_static_budget": 0.004401739638933066,
+    "limited_face_rms": [
+     6.0720374457890225,
+     1.7249077282634484,
+     0.32582709041275004
+    ],
+    "unequal_wave_rms": [
+     [
+      9.133538631738967,
+      9.133538631738965
+     ],
+     [
+      2.8354798725705037,
+      2.8354798725705033
+     ],
+     [
+      0.7476659322550533,
+      0.7476659322550531
+     ]
+    ],
+    "workflow_uuids": [
+     "f29491af-05c7-449c-b455-146e8de2982a",
+     "14a24a98-89b4-46b3-8a84-e4ab320880ac",
+     "9a8db33d-2167-4919-9fb9-507fc1ffa3b3"
+    ]
+   }
+  ],
+  "continuations": [
+   {
+    "family": "fresh-a-deforming-zero",
+    "record": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/walltime-recovery/fresh-a-deforming-zero-extension.json",
+     "bytes": 2545,
+     "sha256": "718dcb2606218d5904467d06f8516a3288b4a4c10f6244af7289c858e5928e84"
+    },
+    "archive": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/walltime-recovery/fresh-a-deforming-zero-extension.tar.gz",
+     "bytes": 8050314,
+     "sha256": "08c1d97a23e47befa6f1f8f3d3bbcf693a08d932ad566dda5dc435ca478c8052"
+    },
+    "original_record": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/walltime-recovery/fresh-a-deforming-zero-original.json",
+     "bytes": 632,
+     "sha256": "416be749daa5468ad06a299da086d2292d25a8d3b4cdb7d61441e119bddf009d"
+    },
+    "original_workflow_uuid": "4d894857-d8ed-4430-9e7a-5fc0c386334d",
+    "original_accepted_steps_at_two_hours": 426,
+    "replacement_workflow_uuid": "f8073909-05ea-49ec-b3ef-8c9f48cf7a63",
+    "replacement_workflow": "openmhd-f01-deform-4h-3d6a92021c20d02f4.1",
+    "timeout_seconds": {
+     "original": 7200,
+     "replacement": 14400
+    },
+    "replacement_endpoint_passed": true,
+    "replacement_result_sha256": "5cbf83be06021d5e32589e89ca9e8b2c5670d777d28f2751a48efde592741dbb",
+    "ladder_uses_replacement_endpoint": true
+   },
+   {
+    "family": "fresh-b-deforming-imposed",
+    "record": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/walltime-recovery/fresh-b-deforming-imposed-extension.json",
+     "bytes": 2553,
+     "sha256": "98557ec44ef02ed1f3fab88ca1a74f9258c90484b93cf798272e8c7b1d4c26c2"
+    },
+    "archive": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/walltime-recovery/fresh-b-deforming-imposed-extension.tar.gz",
+     "bytes": 8050234,
+     "sha256": "cca64da1ff448dea42844f3857a746b1511d085142d27a7736fd6574136bd9f2"
+    },
+    "original_record": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/walltime-recovery/fresh-b-deforming-imposed-original.json",
+     "bytes": 637,
+     "sha256": "0daa2888d0cd7906815270f78af0fa770a992cf46e0a996b8e5ee3c87aae4172"
+    },
+    "original_workflow_uuid": "7735e2f7-6b3a-4ec5-90db-de8da3bac1f7",
+    "original_accepted_steps_at_two_hours": 422,
+    "replacement_workflow_uuid": "f3385255-2b81-4357-ac1f-0f3211f4a7b1",
+    "replacement_workflow": "openmhd-f01-deform-4h-fcfa015fff2bb0ade.1",
+    "timeout_seconds": {
+     "original": 7200,
+     "replacement": 14400
+    },
+    "replacement_endpoint_passed": true,
+    "replacement_result_sha256": "3728c8d4c9f16dfe0113c28135c395e9edd75d9c0e0c9f595ac8a1e35b7995a8",
+    "ladder_uses_replacement_endpoint": true
+   },
+   {
+    "family": "fresh-b-deforming-zero",
+    "record": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/walltime-recovery/fresh-b-deforming-zero-extension.json",
+     "bytes": 2550,
+     "sha256": "39befcd9fbecc78e83e2249cc7d24174bd2219b0743b91207f991f291d3254ff"
+    },
+    "archive": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/walltime-recovery/fresh-b-deforming-zero-extension.tar.gz",
+     "bytes": 8049841,
+     "sha256": "b00cf47af5ca95350da7a71174d2f38583f2fcca27197da51f495a86490489a0"
+    },
+    "original_record": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/walltime-recovery/fresh-b-deforming-zero-original.json",
+     "bytes": 634,
+     "sha256": "706061439504b00b365151fdc0414981384ab6249f346c50847c203b6e3e2554"
+    },
+    "original_workflow_uuid": "c80084f0-700f-46af-bf50-2f08ebe5aac4",
+    "original_accepted_steps_at_two_hours": 419,
+    "replacement_workflow_uuid": "289967ea-e4c5-4e26-90d8-9c5f87426209",
+    "replacement_workflow": "openmhd-f01-deform-4h-2ac690501af4c0fad.1",
+    "timeout_seconds": {
+     "original": 7200,
+     "replacement": 14400
+    },
+    "replacement_endpoint_passed": true,
+    "replacement_result_sha256": "2c09736b4999b2ee0c16e0f69c9013cf5649047e46654dc6557a2853ded930da",
+    "ladder_uses_replacement_endpoint": true
+   },
+   {
+    "family": "original-deforming-imposed",
+    "record": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/walltime-recovery/original-deforming-imposed-extension.json",
+     "bytes": 2554,
+     "sha256": "6404ab20ae2abde6237b6bd5ab5b52d843d1a1a92fe5d1436009a6aa4e1bcea8"
+    },
+    "archive": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/walltime-recovery/original-deforming-imposed-extension.tar.gz",
+     "bytes": 8049677,
+     "sha256": "6802617de2562166430ff2a65c836cb4cceb0cccf5b104cf9c3cf7cd3cc68933"
+    },
+    "original_record": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/walltime-recovery/original-deforming-imposed-original.json",
+     "bytes": 638,
+     "sha256": "46bdbe947349ac2436f1973e39ae0119244bdc477c3dc9be2718a3c341af0027"
+    },
+    "original_workflow_uuid": "d1843abd-e87f-4bf3-a42a-dd6edfd77f3c",
+    "original_accepted_steps_at_two_hours": 417,
+    "replacement_workflow_uuid": "b71276cf-f3b1-44f2-8575-c05be0e6cc20",
+    "replacement_workflow": "openmhd-f01-deform-4h-28e7ed2b9d49098e0.1",
+    "timeout_seconds": {
+     "original": 7200,
+     "replacement": 14400
+    },
+    "replacement_endpoint_passed": true,
+    "replacement_result_sha256": "ac11b59045d0a2c587566a54b912c87291a49f652fcca3c27cfcd9eb1e761858",
+    "ladder_uses_replacement_endpoint": true
+   },
+   {
+    "family": "original-deforming-zero",
+    "record": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/walltime-recovery/original-deforming-zero-extension.json",
+     "bytes": 2551,
+     "sha256": "36c58a905bfbefb3f078e75b67a9fbfb9432868c43d51676be6853eaf81fc7de"
+    },
+    "archive": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/walltime-recovery/original-deforming-zero-extension.tar.gz",
+     "bytes": 8049331,
+     "sha256": "5193e196ccaad80d3686fb3d167aa6025d8d0f168e1516171a143887ff4794ef"
+    },
+    "original_record": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/walltime-recovery/original-deforming-zero-original.json",
+     "bytes": 635,
+     "sha256": "abdf5624676ca5cb06ab1688a14f63511dffe175297e55947a30f8abb956316d"
+    },
+    "original_workflow_uuid": "6597beb6-92ed-4bc2-8950-e7471b54409e",
+    "original_accepted_steps_at_two_hours": 416,
+    "replacement_workflow_uuid": "9268be1f-f057-4829-a6a9-68e955718b2b",
+    "replacement_workflow": "openmhd-f01-deform-4h-0e9eb80ec31304269.1",
+    "timeout_seconds": {
+     "original": 7200,
+     "replacement": 14400
+    },
+    "replacement_endpoint_passed": true,
+    "replacement_result_sha256": "9717af7890e3779e825d879103d332769c5dcee7ed6d2fc3ef0f33e01ff591da",
+    "ladder_uses_replacement_endpoint": true
+   }
+  ],
+  "supporting": [
+   {
+    "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/verified-controls.json",
+    "bytes": 58932,
+    "sha256": "3ccab96c004fb98af871f317a9333d74689d7fa40f00e910e922b568adad991c"
+   },
+   {
+    "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/frozen-rates.json",
+    "bytes": 74781,
+    "sha256": "1ca4e41d8d6f198151f02163a325ea1c508b71592d0cac3c99fea4808141fd8f"
+   },
+   {
+    "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/paired-crossings.json",
+    "bytes": 60484,
+    "sha256": "64b3d28e03256730dbe0199ffcd6ceb03ef4d65a4644f11cc49364d5752a791b"
+   },
+   {
+    "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/prepared-matrix.json",
+    "bytes": 77933,
+    "sha256": "3b750e84b5d9c65ab03e6fdc31b20893e31d0e8312ece21d18835417ce66fc3f"
+   },
+   {
+    "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/prepared-matrix-audit.json",
+    "bytes": 1510,
+    "sha256": "6b46db92fad3dbf70c553a7805306c18626fc7bc19f681f09172d94d65680aaa"
+   },
+   {
+    "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/coarse-matrix.json",
+    "bytes": 10378,
+    "sha256": "7cfdce05e89d0ff8e2114652087a716ade56722aa40cba54708e7a5b50bb254e"
+   },
+   {
+    "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/first-refinements.json",
+    "bytes": 33667,
+    "sha256": "736a492e146f0f77b64bbcc186b9d27504b83d5f38df1fa70e114f87c4a30827"
+   },
+   {
+    "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/cubic-first-refinements.json",
+    "bytes": 35162,
+    "sha256": "1ae1bf8cfd5a6accfcae4e36a03a311e0012d97bd2863cd298c2d3d2f5831b79"
+   },
+   {
+    "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/deforming-step-timings.json",
+    "bytes": 22160,
+    "sha256": "9817c09e2c58ebd6486cfe62cda1feff768b3ffefbd58116d897d5746bee44d8"
+   },
+   {
+    "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/paired-deforming-step-timings.json",
+    "bytes": 16541,
+    "sha256": "034d4a81dc4124edf58ff6ecc2432145a70d0f8d98e970628591129a77bdbb77"
+   },
+   {
+    "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/walltime-recovery/continuation-111128Z.json",
+    "bytes": 11552,
+    "sha256": "b2866295c4caec5a899ec5d4f10c2ddf9a7bd6cff2982bbc160906283e48d274"
+   }
+  ]
+ }
+}

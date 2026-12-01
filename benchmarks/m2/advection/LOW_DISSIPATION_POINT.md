@@ -136,3 +136,23 @@ Both Cartesian-start deforming runs completed and passed independent strict vali
 Three original 32³ deforming workflows finished and passed independent review. The five remaining originals each had a failed backend job after 7,203 seconds and reached simulated times 0.791–0.798. The archived receipts retain their partial trajectories and original log hashes. Their public service logs mask the internal workspace path.
 
 At 11:11 UTC on November 30, REANA reported all five separately named 32³ continuations running. Each upload reproduced the exact scientific inputs and changed only the command's two-hour timeout to four hours. The continuation index records the original and replacement UUIDs, verified input hashes, start acknowledgements and the three completed ladder decisions. [Verified continuation inventory](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/walltime-recovery/continuation-111128Z.json) · [Original failure receipts](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/walltime-recovery)
+
+All five continuations reached time 1 in 523–534 accepted steps and passed their endpoint checks. Each independent ladder review combined the continuation's 32³ endpoint with the original 8³ and 16³ endpoints of its family, and all five ladders passed the strict field, mean and divergence gates. All eight deforming families now have passing strict reviews. [Continuation decisions](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/walltime-recovery) · [Ladder decisions](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/ladders)
+
+## Scoped F01 qualification
+
+On 1 December 2026 the owner recorded the separately named qualification `openmhd-f01-periodic-kinematic-low-dissipation-v1` for this profile. It covers the opt-in `low-dissipation-point-v1` transport with `single-tessellation-v1` geometry, native source `1ac1e48` and its measured executable, and the registered periodic O02 field at 8³, 16³ and 32³ on the four meshes, three motions and two mean fields: 24 families and 72 endpoints. An independent read-only review of the archived workflow identities and bytes recommended it. Before recording, every archive hash cited in the decisions was recomputed, and every number in the record was generated from those files. [Qualification record](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/f01-qualification.json)
+
+| Motion | Strict ladders passed | Finest-three field order | 32³ normalized field L1 |
+| --- | ---: | ---: | ---: |
+| Fixed | 6 of 6 irregular | 2.63–2.64 | 0.559–0.563% |
+| Rigid comoving | 6 of 6 irregular | 2.48–2.49 | 0.544–0.545% |
+| Deforming | 8 of 8 | 2.85–2.97 | 0.286–0.400% |
+
+The rigid comoving runs reproduced their initial discrete potential and field exactly. The largest normalized stage mean error over the 20 strict ladders was $2.54\times10^{-15}$.
+
+The four fixed or rigid Cartesian families enter through the separate `openmhd-f01-cartesian-roundoff-v1` diagnostic. On those meshes the cell least-squares and arithmetic-mean face divergences reduce to the same centred difference, which vanishes in exact arithmetic on the registered equal-wave modes, so both estimators measure roundoff. Over the twelve endpoints their largest RMS was 0.527% of the static budget. The evolved potential outside the registered Fourier support stayed below $1.5\times10^{-15}$ of its L2 norm, and an injected compressive mode exceeded the budget at least 116 times. The limited-face divergence and the analytic unequal-wave control decreased at both refinements in all four families. [Diagnostic definition and results](CUBIC_DIVERGENCE.md#measured-32-diagnoses)
+
+The registered strict F01 gate remains open. The four Cartesian families keep their failed strict verdicts for the two centred estimators, and their 32³ strict jobs stay held. The record also retains the failed divergence comparisons of the original transport profile, of the four earlier opt-in pilots and of the original static O02 criterion. The qualification grants no exception to strict divergence decrease outside those four families and those two estimators. It makes no claim for gas, fluid backreaction, coupled or state-dependent moving MHD, bounded domains, M2c or issue #9 as a whole.
+
+F02 runs the same kinematic stage sequence. The owner also delimited its incremental/GCL prerequisite to this path, which moves centroid point potentials on a fresh tessellation and carries no conservative volume integral. The coupled increment and GCL design becomes a C01 prerequisite. [F02 release prerequisites](../../../tests/reference/m2c_compact_fields/7e877d8069/release-prerequisites.json)

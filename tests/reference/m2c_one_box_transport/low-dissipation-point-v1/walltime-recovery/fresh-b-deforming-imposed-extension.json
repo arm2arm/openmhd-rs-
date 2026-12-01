@@ -1,0 +1,64 @@
+{
+  "accepted_steps": 422,
+  "archive": {
+    "bytes": 8050234,
+    "members": 12,
+    "name": "fresh-b-deforming-imposed-extension.tar.gz",
+    "sha256": "cca64da1ff448dea42844f3857a746b1511d085142d27a7736fd6574136bd9f2"
+  },
+  "blocked_absent": [
+    "observations.npz",
+    "result.json"
+  ],
+  "command_timing_consistent_with_timeout": true,
+  "complete": true,
+  "eligible": true,
+  "jobs": {
+    "aa6abc6e-fbcb-4cec-9e01-73a6d12528ad": 7203.0
+  },
+  "model_time": 0.7970309287383386,
+  "numeric_exit_codes": [],
+  "original": "7735e2f7-6b3a-4ec5-90db-de8da3bac1f7",
+  "outcome": "failed",
+  "passed_endpoint": true,
+  "replacement": {
+    "inputs": "6505435ce412a138b14e45fe698735340d10b369dcbeffd132ca714736057500",
+    "outputs": {
+      "native.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "observations.npz": {
+        "bytes": 7995884,
+        "sha256": "fa1b2f576196060f888bd9d9473146287a6093f1b5027ac94502ccc478221f7d"
+      },
+      "result.json": {
+        "bytes": 4759,
+        "sha256": "3728c8d4c9f16dfe0113c28135c395e9edd75d9c0e0c9f595ac8a1e35b7995a8"
+      },
+      "trajectory.jsonl": {
+        "bytes": 154606,
+        "sha256": "0bda756da7eeeffd3e8f52f5b9a1e51650a566380519f2e526dc0e963600a595"
+      }
+    },
+    "spec": "6ed0d1e7311a36cc6cf371de17046c69025ba823167b6b4fa56a802fa5995583",
+    "uuid": "f3385255-2b81-4357-ac1f-0f3211f4a7b1",
+    "workflow": "openmhd-f01-deform-4h-fcfa015fff2bb0ade.1"
+  },
+  "spec": {
+    "inputs": {
+      "backend.part000.gz": "8c8f36bd8f8921e6abe2d256720f3953aa069b739842519cd8af647a8934c792",
+      "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+      "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+      "m2c_one_box.py": "97eaf0372815c898b1e7f3dc3be309feaf305758621a375c81960bb59a9a9acb",
+      "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+      "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+      "selection.json": "c6335f81fb6b6bfb18fe359a74106bdd85f838cacd67b3bf7463360001799a06"
+    },
+    "original": "7735e2f7-6b3a-4ec5-90db-de8da3bac1f7",
+    "original_spec": "fc58358cf06039afadcf8905496baf0e6d2365f058a7b4b2e74a9b37c0fc525f",
+    "replacement_spec": "6ed0d1e7311a36cc6cf371de17046c69025ba823167b6b4fa56a802fa5995583",
+    "timeout": 14400
+  },
+  "workflow": "openmhd-f01-low-diss-matrix-0b1b6b9949db729a.1"
+}

@@ -1,0 +1,161 @@
+{
+ "schema": "openmhd.m2c.f02-release-prerequisites.v1",
+ "milestone": "M2c",
+ "issue": 9,
+ "benchmark": "F02",
+ "date_utc": "2026-12-01",
+ "candidate_plan": {
+  "path": "tests/reference/m2c_compact_fields/7e877d8069/candidate-plan.json",
+  "bytes": 276133,
+  "sha256": "693c3aeb9a839526b702050a049bf761b6ba13822bdde320e556554438ac14e5",
+  "cases": 144,
+  "transport": "low-dissipation-point-v1",
+  "geometry": "single-tessellation-v1",
+  "native_source": "1ac1e48f9db0948c9c48716eb4a730c813001585",
+  "binary_sha256": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279"
+ },
+ "registered_prerequisites": [
+  "F01",
+  "accepted incremental/GCL design"
+ ],
+ "F01": {
+  "status": "satisfied within scope by openmhd-f01-periodic-kinematic-low-dissipation-v1",
+  "record": {
+   "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/f01-qualification.json",
+   "bytes": 49655,
+   "sha256": "6b068bb801c9af1ca881673bd50a7d8b20eb2707a23e1902963d02f924ba4b07"
+  }
+ },
+ "accepted incremental/GCL design": {
+  "status": "delimited to the prescribed kinematic one-box path (owner decision, 2026-12-01)",
+  "decision": "The owner chose to record a scoped delimitation instead of measuring GCL defects on the F02 stage sequences or waiting for the coupled stage-design review.",
+  "design": "F02 runs the F01-qualified kinematic stage sequence: two-stage Heun transport of centroid point potentials with low-dissipation-point-v1, rates at the old geometry and at the predicted endpoint on a fresh periodic tessellation (single-tessellation-v1). The endpoint geometry is authoritative. The update carries no conservative volume integral, so no swept-volume (GCL) correction enters it; the measured source module has no gas variables and no volume or sweep terms.",
+  "source_checked": {
+   "path": "crates/mhd-vector-pot/src/moving3/kinematic.rs",
+   "revision": "1ac1e48f9db0948c9c48716eb4a730c813001585"
+  },
+  "evidence": [
+   {
+    "what": "M02 prescribed periodic shear and 54 transient-face paths",
+    "record": {
+     "path": "tests/reference/m2_prescribed_motion/20261129-m02.json",
+     "bytes": 6619,
+     "sha256": "85d05b90df76ac21d033932d3de380a14c61134ac4d98cb4b0334b33194b1097"
+    },
+    "review": {
+     "path": "tests/reference/m2_prescribed_motion/8477d9f19c-fb79daba86/m02/review.json",
+     "bytes": 10717,
+     "sha256": "28766315fa13a8ad4b4c0bfefe2fa848cbb329aa67b6526af381ebe012d42de6"
+    },
+    "measured": {
+     "heun_gcl_order_range": [
+      2.9979207318858068,
+      2.9997095331103263
+     ],
+     "euler_gcl_order_range": [
+      1.9509704731304858,
+      1.9763630581578293
+     ],
+     "scope": "Registered 64- and 512-cell periodic prescribed shear and the designated D–E face on 54 periodic 69-site paths."
+    }
+   },
+   {
+    "what": "Swept volumes against rebuilt cell volumes, including a face birth",
+    "record": {
+     "path": "docs/galaxy/M2_BACKEND_COMPARISON.md",
+     "bytes": 6335,
+     "sha256": "e90dfad9fed431e2b5b2e6cf10b637d9f0657be80c39962cad66944d629eb759"
+    }
+   },
+   {
+    "what": "S-CENTROID prescribed face speeds, volume rates and actual centroid velocities (50 REANA cases)",
+    "record": {
+     "path": "docs/galaxy/M2C_CENTROID_RATES.md",
+     "bytes": 5639,
+     "sha256": "e1ce1f357fe25bab6265518e46c7ba464f188c9473675e154f3556d00ffa45f2"
+    }
+   },
+   {
+    "what": "S-CDOT moving periodic point curl (10 REANA selections)",
+    "record": {
+     "path": "docs/galaxy/M2C_MOVING_CURL_RESULTS.md",
+     "bytes": 14002,
+     "sha256": "e5c61b1ad483ec49e47b5c0b7920f9d59952737fd1320e4308ad21ae887e3a33"
+    }
+   },
+   {
+    "what": "O02-O03 static operators within the M2b scoped acceptance",
+    "record": {
+     "path": "tests/reference/m2b_static_operators/acceptance.json",
+     "bytes": 6553,
+     "sha256": "c3aad3e0483906a26de4574adf6163c5246613372d091dc3bb1d25e9d6ca1044"
+    }
+   },
+   {
+    "what": "Eight deforming F01 ladders on the same shear, 8-cubed to 32-cubed, to t = 1",
+    "record": {
+     "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/f01-qualification.json",
+     "bytes": 49655,
+     "sha256": "6b068bb801c9af1ca881673bd50a7d8b20eb2707a23e1902963d02f924ba4b07"
+    },
+    "measured": {
+     "order_range": [
+      2.8531022689769197,
+      2.965403851035222
+     ],
+     "finest_relative_l1_range": [
+      0.0028646010254468933,
+      0.003998592929419468
+     ],
+     "max_normalized_stage_mean_error": 2.5444437451708133e-15
+    }
+   }
+  ],
+  "limits": [
+   "M02 measured the GCL defect and correction only for 64 and 512 cells to t = 0.1. No GCL defect was measured on the 8-cubed to 32-cubed F02 stage sequences, because the kinematic update does not use one.",
+   "The delimitation covers prescribed kinematic transport without gas only."
+  ],
+  "moved_to_C01": "The coupled moving-covariant-heun-increment-v2 stage scheme with gcl-shared-sweep-v1 (MOVING_MHD_STAGE_SPEC.md; MESH_3D_SPEC.md section 6.2) remains unreviewed and unaccepted. It is a C01 prerequisite together with C01's registered full stage/coupling review.",
+  "design_documents": [
+   {
+    "path": "docs/galaxy/MOVING_MHD_STAGE_SPEC.md",
+    "bytes": 74430,
+    "sha256": "081a64b41617cbb683e14fb39d7607e7ca0f57dce8e75d849f30b1a2d64ac2b4"
+   },
+   {
+    "path": "docs/galaxy/MESH_3D_SPEC.md",
+    "bytes": 79538,
+    "sha256": "32e5ed2af3097c8106896fcb262a751ee37fe06dbf927f510e03952b5826b4ac"
+   }
+  ]
+ },
+ "readiness_evidence": {
+  "preparation": {
+   "path": "tests/reference/m2c_compact_fields/7e877d8069/profile-preparation.json",
+   "bytes": 8852,
+   "sha256": "d96d05acaa4e626a27c099e3e53fd29effd965fbd950212b96be5800704d031e",
+   "controls_passed": 9,
+   "physical_crossings_executed": 0
+  },
+  "profile_compatibility": {
+   "path": "tests/reference/m2c_compact_fields/6fc232f21a/profile-controls.json",
+   "bytes": 20236,
+   "sha256": "9a7a690bb813fe5e05244b3604b7b36b2f89099c50dfa336a3ac6167bfc9d279",
+   "controls_passed": 28
+  },
+  "transport_controls": {
+   "path": "tests/reference/m2c_compact_fields/3b5f79f30a/index.json",
+   "bytes": 12881,
+   "sha256": "6d195976b39a63e82cea372f09d230c97a38ede91abf0128e7ba3b2a590c3414",
+   "controls_passed": 18
+  }
+ },
+ "release": "Neither registered prerequisite blocks physical release any longer. The 144 staged crossings run as separately named REANA workflows with their registered resources; per-case reviews and the 48 three-resolution reductions decide F02 under its registered gates. Nothing in this record starts a workflow or reports an F02 result.",
+ "not_covered": [
+  "F02 acceptance",
+  "C01 and coupled moving MHD",
+  "M2c acceptance",
+  "issue #9 acceptance"
+ ],
+ "generator": "benchmarks/m2/advection/record_f01_qualification.py"
+}
