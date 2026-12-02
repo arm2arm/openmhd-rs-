@@ -2,10 +2,20 @@
 use super::*;
 use crate::auxiliary3::{SmoothVelocity3, VelocitySample3};
 use mhd_core::{FaceCompletion, Primitive, cross, riemann_with_pressure_blend};
+use moving_mesh::parallel;
 use moving_mesh::three_d::fit::{
     CellAverageFit3, CellAveragePolynomial3, FitOrder3, PointFit3, SampleKey3, StencilSample3,
 };
 use moving_mesh::three_d::operator_mesh::{MeshFit3, OperatorMesh3};
+
+const STAGE_BATCH: NonZeroUsize = NonZeroUsize::new(4096).unwrap();
+const STAGE_GRAIN: NonZeroUsize = NonZeroUsize::new(32).unwrap();
+
+struct FaceRateSample {
+    electromotive: Vec3,
+    magnetic: Vec3,
+    max_speed: f64,
+}
 
 struct CellAverageFaceFit {
     fit: CellAverageFit3,
@@ -31,7 +41,7 @@ impl CellAverageFaceFits {
                     .map(|row| row.map(|v| v / cell.volume))
             })
             .collect();
-        let fits = moving_mesh::parallel::map(stencils.len(), |i| -> Result<_> {
+        let fits = parallel::map(stencils.len(), |i| -> Result<_> {
             let stencil = &stencils[i];
             let (owners, rows): (Vec<_>, Vec<_>) = stencil
                 .owners
@@ -68,7 +78,7 @@ impl CellAverageFaceFits {
         owner_fits: &[CellFits],
         averages: &[[f64; 8]],
     ) -> Result<Vec<CellAveragePolynomial3<8>>> {
-        moving_mesh::parallel::map(averages.len(), |i| -> Result<_> {
+        parallel::map(averages.len(), |i| -> Result<_> {
             let wide = &self.fits[i];
             let values = wide.owners.iter().map(|&j| averages[j]).collect::<Vec<_>>();
             let mut poly = wide.fit.reconstruct(averages[i], &values)?;
@@ -387,7 +397,6 @@ impl PotentialJet {
         potential: &[Vec3],
         sampling: FacePotential,
     ) -> Result<Vec<Self>> {
-        use moving_mesh::parallel;
         let fits = parallel::map(potential.len(), |i| match sampling {
             FacePotential::Quadratic => Self::fit(&wide[i], potential),
             FacePotential::CompactPoint { .. } => faces[i].compact_donor_jet(&wide[i], potential),
@@ -641,35 +650,24 @@ impl StageGeometry<'_> {
             .transpose()?;
         let a: Vec<_> = state.iter().map(|s| s.potential).collect();
         let phi: Vec<_> = state.iter().map(|s| [s.phi]).collect();
-        let q_grad: Vec<_> = self
-            .epoch
-            .fits
-            .iter()
-            .map(|f| gradients(&f.linear, &q))
+        let q_grad: Vec<_> = parallel::map(n, |i| gradients(&self.epoch.fits[i].linear, &q))
+            .into_iter()
             .collect::<Result<_>>()?;
-        let a_grad: Vec<_> = op
-            .fits
-            .iter()
-            .map(|f| gradients(f, &a))
+        let a_grad: Vec<_> = parallel::map(n, |i| gradients(&op.fits[i], &a))
+            .into_iter()
             .collect::<Result<_>>()?;
-        let phi_grad: Vec<_> = op
-            .fits
-            .iter()
-            .map(|f| gradients(f, &phi).map(|v| v[0]))
+        let phi_grad: Vec<_> = parallel::map(n, |i| gradients(&op.fits[i], &phi).map(|v| v[0]))
+            .into_iter()
             .collect::<Result<_>>()?;
-        let q_lim: Vec<_> = (0..n)
-            .map(|i| limited(mesh, i, &q, &q_grad, false))
-            .collect();
+        let q_lim = parallel::map(n, |i| limited(mesh, i, &q, &q_grad, false));
         enum Donor {
             Linear(Vec<[Vec3; 3]>),
             CompactPoint(Vec<PotentialJet>),
         }
         let donor = match induction_transport {
-            InductionTransport3::LinearUpwind => Donor::Linear(
-                (0..n)
-                    .map(|i| limited(mesh, i, &a, &a_grad, true))
-                    .collect(),
-            ),
+            InductionTransport3::LinearUpwind => {
+                Donor::Linear(parallel::map(n, |i| limited(mesh, i, &a, &a_grad, true)))
+            }
             InductionTransport3::LowDissipationPoint => {
                 Donor::CompactPoint(PotentialJet::limited_face_jets(
                     mesh,
@@ -688,31 +686,25 @@ impl StageGeometry<'_> {
             ratios[l] = ratios[l].min(ratio);
             ratios[r] = ratios[r].min(ratio);
         }
-        let mut face_flux = BTreeMap::new();
-        let mut solutions = Vec::new();
-        let mut db = vec![[0.; 3]; n];
-        let mut face_reconstruction_fallbacks = 0;
-        for (j, f) in mesh.faces().iter().enumerate() {
+        let solve_face = |j: usize| -> Result<_> {
+            let f = &mesh.faces()[j];
             let l = f.left;
             let (r, dl, dr) = side(mesh, l, j, true);
             let linear = |i: usize, d: Vec3| {
                 primitive(std::array::from_fn(|k| q[i][k] + dot(q_lim[i][k], d)))
             };
-            let (left, right) = if let Some(traces) = &face_traces {
+            let (left, right, fallback) = if let Some(traces) = &face_traces {
                 let recover = |i: usize, offset: Vec3| -> Result<_> {
                     let [rho, x, y, z, energy, bx, by, bz] =
                         traces[i].average(offset, g.faces()[j].covariance)?;
                     Ok(model.eos.recover([rho, x, y, z, energy], [bx, by, bz]))
                 };
                 match (recover(l, dl)?, recover(r, dr)?) {
-                    (Ok(left), Ok(right)) => (left, right),
-                    _ => {
-                        face_reconstruction_fallbacks += 1;
-                        (linear(l, dl), linear(r, dr))
-                    }
+                    (Ok(left), Ok(right)) => (left, right, 0),
+                    _ => (linear(l, dl), linear(r, dr), 1),
                 }
             } else {
-                (linear(l, dl), linear(r, dr))
+                (linear(l, dl), linear(r, dr), 0)
             };
             let w = axpy(
                 [0.; 3],
@@ -736,10 +728,6 @@ impl StageGeometry<'_> {
                 model.reference_velocity,
             )
             .map(|x| f.area * x);
-            if l != r {
-                db[l] = sub(db[l], target);
-                db[r] = add(db[r], target);
-            }
             let entry = std::array::from_fn(|k| {
                 if k < 5 {
                     f.area * flux.fluid[k]
@@ -747,15 +735,42 @@ impl StageGeometry<'_> {
                     target[k - 5]
                 }
             });
-            face_flux.insert(g.faces()[j].key, entry);
-            solutions.push(flux);
-        }
+            let sample = FaceRateSample {
+                electromotive: flux.electromotive,
+                magnetic: flux.magnetic,
+                max_speed: flux.max_speed,
+            };
+            Ok((entry, target, sample, fallback))
+        };
+        let mut face_flux = BTreeMap::new();
+        let mut solutions = Vec::with_capacity(mesh.faces().len());
+        let mut db = vec![[0.; 3]; n];
+        let mut face_reconstruction_fallbacks = 0;
+        // One solve per canonical face. Scatter the two incidences in
+        // their original order to preserve each cell's floating-point sum.
+        parallel::visit_ordered(
+            mesh.faces().len(),
+            STAGE_BATCH,
+            STAGE_GRAIN,
+            solve_face,
+            |j, result| -> Result<()> {
+                let (entry, target, sample, fallback) = result?;
+                let f = &mesh.faces()[j];
+                let l = f.left;
+                let r = f.right.expect("periodic operator");
+                if l != r {
+                    db[l] = sub(db[l], target);
+                    db[r] = add(db[r], target);
+                }
+                face_flux.insert(g.faces()[j].key, entry);
+                solutions.push(sample);
+                face_reconstruction_fallbacks += fallback;
+                Ok(())
+            },
+        )?;
         let geom_rate = self.op.apply(&self.epoch.support, self.rates, &a)?;
-        let mut raw = Vec::with_capacity(n);
-        let mut chi = Vec::with_capacity(n);
-        let mut target = Vec::with_capacity(n);
-        let mut timestep_limit = f64::INFINITY;
-        for (i, c) in mesh.cells().iter().enumerate() {
+        let cell_rate = |i: usize| -> Result<_> {
+            let c = &mesh.cells()[i];
             let kinematics = motion.cell(g.cell_ref(i)?)?;
             let u = closed.auxiliary.sample(c.centroid)?;
             let relative = sub(kinematics.centroid_velocity, u.value);
@@ -816,21 +831,33 @@ impl StageGeometry<'_> {
                 let dw = sub(velocity[&c.id], velocity[&mesh.cells()[peer].id]);
                 bound = bound.min(radius / dot(dw, dw).sqrt());
             }
-            timestep_limit = timestep_limit.min(0.3 * bound);
             let div_a: f64 = (0..3).map(|k| a_grad[i][k][k]).sum();
-            chi.push(crate::gauge::Cleaning::default().rate(
-                state[i].phi,
-                div_a,
-                cs2.sqrt(),
-                radius,
-            )?);
-            raw.push(rate.combine(transport));
+            let cleaning_rate =
+                crate::gauge::Cleaning::default().rate(state[i].phi, div_a, cs2.sqrt(), radius)?;
             let physical = std::array::from_fn(|k| {
                 (db[i][k] - kinematics.volume_rate * closed.b[i][k]) / c.volume
             });
-            target.push(physical);
-            observe(rate, physical);
-        }
+            Ok((rate, cleaning_rate, physical, 0.3 * bound))
+        };
+        let mut raw = Vec::with_capacity(n);
+        let mut chi = Vec::with_capacity(n);
+        let mut target = Vec::with_capacity(n);
+        let mut timestep_limit = f64::INFINITY;
+        parallel::visit_ordered(
+            n,
+            STAGE_BATCH,
+            STAGE_GRAIN,
+            cell_rate,
+            |_, result| -> Result<()> {
+                let (rate, cleaning_rate, physical, bound) = result?;
+                timestep_limit = timestep_limit.min(bound);
+                chi.push(cleaning_rate);
+                raw.push(rate.combine(rate.transport));
+                target.push(physical);
+                observe(rate, physical);
+                Ok(())
+            },
+        )?;
         let raw_curl = op.apply(&raw)?;
         let defect = (0..n)
             .map(|i| sub(sub(target[i], geom_rate[i]), raw_curl[i]))

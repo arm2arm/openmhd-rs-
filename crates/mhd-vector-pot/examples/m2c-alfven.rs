@@ -16,6 +16,9 @@ use moving_mesh::three_d::{
 };
 use std::collections::BTreeMap;
 use std::io::{self, Write};
+use std::time::{Duration, Instant};
+
+const PATH_IMAGE_BUDGET: usize = 100_000;
 
 fn words(out: &mut impl Write, values: impl IntoIterator<Item = f64>) -> io::Result<()> {
     for v in values {
@@ -94,6 +97,7 @@ fn snapshot(
 enum Selection {
     Initial,
     Evolve(u32, CoupledMethods3),
+    CalibrateCompact(u32, usize),
     Rates(FaceReconstruction3),
     DonorComparison,
     EventClock(u32),
@@ -440,6 +444,72 @@ fn first_metric_event_step(
     snapshot(out, branch.state(), wave, 1)
 }
 
+fn calibrate_compact(
+    out: &mut impl Write,
+    mut sim: PeriodicMhd3,
+    wave: ObliqueWave3,
+    cap_count: u32,
+    steps: usize,
+    initialization: Duration,
+) -> Result<()> {
+    let end = ObliqueWave3::end_time();
+    let cap = end / f64::from(cap_count);
+    writeln!(
+        out,
+        "m2c-oblique-compact-calibration-v1 {wave:?} {} {} {} {cap_count} {steps}",
+        sim.cells().len(),
+        sim.geometry().faces().len(),
+        moving_mesh::parallel::team_size(),
+    )?;
+    write!(out, "TIMING 0")?;
+    words(out, [initialization.as_secs_f64()])?;
+    for step in 1..=steps {
+        let t0 = sim.time();
+        let cfl = sim.timestep_limit();
+        let dt = cap.min(cfl).min(end - t0);
+        let start = Instant::now();
+        let (report, _) = sim.step_with_certified_predictor(dt, PATH_IMAGE_BUDGET)?;
+        let elapsed = start.elapsed();
+        write!(out, "TIMING {step}")?;
+        words(out, [elapsed.as_secs_f64()])?;
+        for (stage, report) in [
+            ("predictor", &report.predictor),
+            ("corrector", &report.corrector),
+        ] {
+            write!(
+                out,
+                "STEP {step} {stage} {} {}",
+                report.exchanges.len(),
+                report.solve.iterations
+            )?;
+            words(
+                out,
+                [
+                    t0,
+                    sim.time(),
+                    dt,
+                    cfl,
+                    report.solve.true_residual,
+                    report.max_gcl_residual,
+                    report.min_density,
+                    report.min_pressure,
+                ]
+                .into_iter()
+                .chain(report.mean_field),
+            )?;
+        }
+        let [old, predictor] = report.face_reconstruction_fallbacks;
+        writeln!(out, "FACE_RECONSTRUCTION {step} {old} {predictor}")?;
+    }
+    let state = sim.checkpoint_bytes(b"C02 compact calibration v1")?;
+    write!(out, "CHECKPOINT_SHA256 ")?;
+    for byte in mhd_io::digest(&[&state]) {
+        write!(out, "{byte:02x}")?;
+    }
+    writeln!(out)?;
+    Ok(())
+}
+
 fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<()> {
     let catalog = motion_io::read_catalog(catalog_path).map_err(|e| e.to_string())?;
     if catalog
@@ -483,12 +553,17 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
             face,
             ..CoupledMethods3::default()
         },
+        Selection::CalibrateCompact(_, _) => CoupledMethods3 {
+            face: FaceReconstruction3::CompactCellAverages,
+            ..CoupledMethods3::default()
+        },
         Selection::MetricEventStep(_, _) => CoupledMethods3 {
             magnetic: MagneticReconstruction3::PeriodicMetric,
             ..CoupledMethods3::default()
         },
         _ => CoupledMethods3::default(),
     };
+    let start = Instant::now();
     let mut sim = PeriodicMhd3::from_conserved_integrals_with_methods(
         catalog.domain,
         &catalog.generators,
@@ -500,6 +575,9 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
     let caps = match selection {
         Selection::Initial => None,
         Selection::Evolve(count, _) => Some(count),
+        Selection::CalibrateCompact(cap, steps) => {
+            return calibrate_compact(&mut out, sim, wave, cap, steps, start.elapsed());
+        }
         Selection::Rates(_) => return induction_rates(&mut out, &sim, wave, false),
         Selection::DonorComparison => return induction_rates(&mut out, &sim, wave, true),
         Selection::EventClock(count) => {
@@ -550,8 +628,6 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
     let Some(count) = caps else {
         return Ok(());
     };
-    // Use the same per-owner image envelope as the small coupled event reference.
-    const PATH_IMAGE_BUDGET: usize = 100_000;
     let cap = end / f64::from(count);
     let mut step = 0_usize;
     while sim.time() < end {
@@ -653,6 +729,14 @@ fn main() -> Result<()> {
                 }
                 (wave, catalog, threads, Selection::MetricEventStep(cap, level))
             }
+            [mode, wave, catalog, threads, count, steps] if mode == "calibrate-compact-cell-averages-v1" => {
+                let cap: u32 = count.parse()?;
+                let steps: usize = steps.parse()?;
+                if steps == 0 || steps >= cap as usize {
+                    return Err("calibration steps must be positive and below the cap count".into());
+                }
+                (wave, catalog, threads, Selection::CalibrateCompact(cap, steps))
+            }
             [mode, wave, catalog, threads, count]
                 if matches!(
                     mode.as_str(),
@@ -689,7 +773,7 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, selection)
             }
             _ => return Err(
-                "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Metric-event-step takes CAP_COUNT LEVEL"
+                "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Metric-event-step takes CAP_COUNT LEVEL. Calibrate-compact-cell-averages-v1 takes CAP_COUNT STEPS"
                     .into(),
             ),
         };

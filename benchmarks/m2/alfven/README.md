@@ -568,6 +568,23 @@ moving-face ledger and captured rigid GCL regression also passed.
 [Screened curl](../../../crates/mhd-vector-pot/src/moving3/projection.rs) ·
 [Four original controls](../../../tests/reference/m2c_oblique_wave/c02-screen-parallel-068c4741cd/verification.json)
 
+### Short runs for thread and resource calibration
+
+The coupled stages compute cell fits, gradients, limited traces and face
+Riemann fluxes on the same Rayon team. Face results are collected in
+bounded batches. The incidence updates and diagnostic callbacks keep
+their original face and owner order. Each shared face still produces one
+flux, and both cells receive the original ordered contributions.
+
+`m2c-alfven calibrate-compact-cell-averages-v1 WAVE CATALOG THREADS CAP_COUNT STEPS`
+advances the requested number of ordinary Heun steps with the same CFL
+and timestep cap as the full-period run. Its compact trace records the
+two stage diagnostics, checkpoint digest, separate initialization time
+and time spent inside each accepted step. The short run measures runtime
+and permits comparisons across thread counts before a full-period
+allocation. The final magnetic error and spatial order use the separate
+full-period outputs.
+
 ### Geometry over the timestep
 
 The fixed-support certificate follows each exact vertex of the initial cell

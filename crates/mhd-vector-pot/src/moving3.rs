@@ -10,6 +10,7 @@ mod stage;
 mod time_reference;
 use crate::operators3::{MovingSharedFaceCurl3, SharedFaceCurl3};
 use mhd_core::{Conservative, IdealGas, cross, dot};
+use moving_mesh::parallel;
 use moving_mesh::three_d::kinetic::contact::KineticPeriodicIndex3;
 use moving_mesh::three_d::{operator_mesh::CellId, sweeps::SharedSweeps3, *};
 use projection::ScreenedCurl;
@@ -309,8 +310,8 @@ impl Epoch {
         };
         let screen = ScreenedCurl::new(op.field())?;
         let mesh = op.field().mesh();
-        let fits = (0..mesh.cells().len())
-            .map(|i| CellFits::build(mesh, i))
+        let fits = parallel::map(mesh.cells().len(), |i| CellFits::build(mesh, i))
+            .into_iter()
             .collect::<Result<_>>()?;
         let face_fits = (methods.face != FaceReconstruction3::LimitedLinear)
             .then(|| CellAverageFaceFits::build(support.geometry(), &op.field().fits, methods.face))
@@ -1206,6 +1207,66 @@ mod tests {
     use super::*;
     use crate::benchmarks::oblique3::ObliqueWave3;
     use moving_mesh::parallel::partition::EntityId;
+
+    #[test]
+    fn parallel_coupled_stages_preserve_checkpoint_and_exchange_words() {
+        const N: usize = 8;
+        let wave = ObliqueWave3::Travelling;
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites: Vec<_> = (0..N.pow(3))
+            .map(|i| Generator3 {
+                id: CellId::new(EntityId::new(1, i as u64 + 1)),
+                position: [i % N, (i / N) % N, i / (N * N)].map(|x| (x as f64 + 0.5) / N as f64),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        let run = |threads| {
+            parallel::with_threads(threads, || {
+                assert_eq!(parallel::team_size(), threads);
+                let velocity =
+                    BTreeMap::from_iter(sites.iter().map(|g| (g.id, [0.125, -0.25, 0.125])));
+                let mut sim = PeriodicMhd3::from_conserved_integrals_with_methods(
+                    domain,
+                    &sites,
+                    velocity,
+                    wave.model().unwrap(),
+                    CoupledMethods3 {
+                        face: FaceReconstruction3::CompactCellAverages,
+                        ..CoupledMethods3::default()
+                    },
+                    |g, owner| Ok(wave.sample(g, owner, 0.)?.state),
+                )
+                .unwrap();
+                let mut checkpoints = vec![sim.checkpoint_bytes(b"stage-parallelism").unwrap()];
+                let mut exchanges = Vec::new();
+                for _ in 0..2 {
+                    let report = sim.step(1. / 4096.).unwrap();
+                    assert_eq!(report.face_reconstruction_fallbacks, [0; 2]);
+                    for stage in [report.predictor, report.corrector] {
+                        assert_eq!(stage.exchanges.len(), 3 * sites.len());
+                        exchanges.push(
+                            stage
+                                .exchanges
+                                .into_iter()
+                                .map(|(face, values)| (face, values.map(f64::to_bits)))
+                                .collect::<Vec<_>>(),
+                        );
+                    }
+                    checkpoints.push(sim.checkpoint_bytes(b"stage-parallelism").unwrap());
+                }
+                (checkpoints, exchanges)
+            })
+            .unwrap()
+        };
+        assert!(
+            run(2) == run(1),
+            "checkpoint or exchange differs across threads"
+        );
+    }
 
     #[test]
     fn quadratic_cell_average_faces_change_the_shared_flux_and_restart_exactly() {
