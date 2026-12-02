@@ -98,7 +98,7 @@ impl KineticCellPath3 {
             .and_then(|n| n.checked_sub(1))
             .and_then(|n| n.checked_mul(inventory.normal_triples.len()))
             .and_then(|n| n.checked_mul(keys.len()));
-        if !checks.is_some_and(|n| n <= limits.max_basis_checks) {
+        if checks.is_none_or(|n| n > limits.max_basis_checks) {
             return Err(GeometryError3::ResourceLimit("owner topology basis checks"));
         }
         let components = inventory.classify(&mut events)?;
