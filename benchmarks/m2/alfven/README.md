@@ -261,3 +261,14 @@ For an acquired run, `inputs` contains the original uploaded files and the resto
 PYTHONPATH=scripts python3 -B benchmarks/m2/alfven/review_evolution.py case inputs outputs n16.json --workers 4
 PYTHONPATH=scripts python3 -B benchmarks/m2/alfven/review_evolution.py ladder n8.json n16.json n32.json n64.json ladder.json
 ```
+
+### Stationary geometry reuse
+
+A fixed-mesh step can retain its validated geometry, polygon rates, curl,
+screening map and reconstruction fits. The solver checks zero generator
+velocities and bitwise equality of the newly represented endpoints,
+including IDs and windings. The geometry epoch then remains stable while
+gas, magnetic potential, cleaning and gauge state advance through both
+Heun stages. The stationary irregular-wave control compares the checkpoint
+bytes and both stages' corrected exchanges against a fresh geometry build
+on each step.

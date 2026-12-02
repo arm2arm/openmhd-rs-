@@ -593,6 +593,18 @@ impl PeriodicMhd3 {
             }
         };
         let sites = generator_endpoints3(g, &self.velocity, dt)?;
+        // A stationary layout keeps the original metric and all of its
+        // epoch-bound operators when every represented endpoint is identical.
+        if self.velocity.values().all(|w| *w == [0.; 3])
+            && g.cells().iter().zip(&sites).all(|(cell, next)| {
+                let current = cell.generator;
+                current.id == next.id
+                    && current.winding == next.winding
+                    && current.position.map(f64::to_bits) == next.position.map(f64::to_bits)
+            })
+        {
+            return self.advance_to::<FINITE_ENDPOINT, T>(dt, end_time, None, capture);
+        }
         let end = Epoch::new(g.domain(), &sites, &self.velocity)?;
         self.epoch.check_smooth_successor(&end)?;
         if indexed
@@ -603,7 +615,7 @@ impl PeriodicMhd3 {
         {
             return Err("rounded endpoint changed the certified vertex supports".into());
         }
-        self.advance_to::<FINITE_ENDPOINT, T>(dt, end_time, end, capture)
+        self.advance_to::<FINITE_ENDPOINT, T>(dt, end_time, Some(end), capture)
     }
 
     fn check_interval(&self, dt: f64, end_time: f64) -> Result<()> {
@@ -620,9 +632,10 @@ impl PeriodicMhd3 {
         &mut self,
         dt: f64,
         end_time: f64,
-        end: Epoch,
+        rebuilt: Option<Epoch>,
         capture: impl FnOnce(AcceptedStages<'_>) -> Result<T>,
     ) -> Result<(StepReport3, T)> {
+        let end = rebuilt.as_ref().unwrap_or(&self.epoch);
         let g = self.geometry();
         let domain = g.domain();
         let old = &self.staged;
@@ -811,7 +824,9 @@ impl PeriodicMhd3 {
         })?;
         self.staged = staged;
         self.time = end_time;
-        self.epoch = end;
+        if let Some(end) = rebuilt {
+            self.epoch = end;
+        }
         self.state = state;
         self.closure = closure;
         self.origin = origin;
@@ -823,5 +838,64 @@ impl PeriodicMhd3 {
             },
             observed,
         ))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::benchmarks::oblique3::ObliqueWave3;
+    use galaxy_types::EntityId;
+
+    #[test]
+    fn stationary_irregular_steps_reuse_geometry_and_match_rebuilt_wave_bytes() {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let mut sites: Vec<_> = (0..27)
+            .map(|i| Generator3 {
+                id: CellId::new(EntityId::new(1, i + 1)),
+                position: [i % 3, (i / 3) % 3, i / 9].map(|x| (x as f64 + 0.5) / 3.),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        sites[13].position = [0.5 + 1. / 128., 0.5 - 1. / 256., 0.5 + 1. / 512.];
+        let velocity = BTreeMap::from_iter(sites.iter().map(|g| (g.id, [0.; 3])));
+        let wave = ObliqueWave3::Travelling;
+        let model = wave.model().unwrap();
+        let init =
+            |geometry: &ValidatedGeometry3, owner| Ok(wave.sample(geometry, owner, 0.)?.state);
+        let mut reused =
+            PeriodicMhd3::from_conserved_integrals(domain, &sites, velocity.clone(), model, init)
+                .unwrap();
+        let mut rebuilt =
+            PeriodicMhd3::from_conserved_integrals(domain, &sites, velocity.clone(), model, init)
+                .unwrap();
+        let original = reused.geometry().epoch();
+        let dt = 1. / 1024.;
+        for _ in 0..3 {
+            let (cached, ledger) = reused.step_with_face_ledger(dt).unwrap();
+            let start = rebuilt.geometry().epoch();
+            let next = Epoch::new(domain, &sites, &velocity).unwrap();
+            let time = rebuilt.time() + dt;
+            rebuilt.check_interval(dt, time).unwrap();
+            let (baseline, separate) = rebuilt
+                .advance_to::<false, _>(dt, time, Some(next), ledger::HeunFaceLedger3::capture)
+                .unwrap();
+            assert_eq!(ledger.geometry_epochs(), [original; 2]);
+            assert_ne!(separate.geometry_epochs()[1], start);
+            assert_eq!(cached.predictor.exchanges, baseline.predictor.exchanges);
+            assert_eq!(cached.corrector.exchanges, baseline.corrector.exchanges);
+            assert_eq!(
+                reused
+                    .checkpoint_bytes(b"identical-stationary-wave")
+                    .unwrap(),
+                rebuilt
+                    .checkpoint_bytes(b"identical-stationary-wave")
+                    .unwrap()
+            );
+        }
     }
 }

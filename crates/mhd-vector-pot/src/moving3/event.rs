@@ -216,7 +216,7 @@ impl FrozenEventBranch3<'_> {
         let (report, (ledger, predictor)) = self.trial.advance_to::<false, _>(
             interval.step_arg,
             interval.end.time_arg,
-            end,
+            Some(end),
             |s| {
                 let ledger =
                     HeunFaceLedger3::capture(s)?.on_clock(clock, interval, parent_epoch)?;
