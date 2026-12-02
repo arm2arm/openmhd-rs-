@@ -186,6 +186,27 @@ python3 -B benchmarks/m2/alfven/evolution_inputs.py prepare 8 regular rigid \
   tests/reference/m2c_oblique_wave/1ef448a3a0/fixed-n8-catalogs.json prepared-rigid-8
 ```
 
+### Geometry over the timestep
+
+The fixed-support certificate follows each exact vertex of the initial cell
+through the affine generator path. The determinant of its three defining
+planes must keep a strict sign on the closed interval. Each remaining plane
+must keep a strictly positive slack or stay incident to that vertex for the
+whole interval. The test catches a transient or tangent contact even when
+both endpoints agree. [Exact vertex-support certificate](../../../crates/moving-mesh/src/three_d/kinetic/contact/predicates.rs).
+
+The periodic index uses the occupied spatial bins to bound the initial
+covering radius by $R$. In the frame of a common generator drift, let $M$
+bound the displacement of any generator during a step. An image that can
+touch an owner cell must have initial separation at most $2R+4M$ from
+that owner. The index compares the squared initial separation against the
+exact dyadic bound $8R^2+32M^2$. The remaining sites retain the full path
+image inventory, including winding and self-images. [Moving index](../../../crates/moving-mesh/src/three_d/oracle/indexed/motion.rs).
+
+The deforming C02 campaign still requires a controller that advances through
+support changes and includes each transient face in the accepted time
+integration. [Certified event intervals](../../../docs/galaxy/CERTIFIED_LINEAR_PATH_EVENT_SPEC.md).
+
 ### Measuring an evolved wave on its final mesh
 
 The full-period comparison reads both endpoint snapshots and every predictor and corrector from the native run. It checks the accepted timesteps, follows each persistent generator through its periodic crossings, and reconstructs the final Voronoi cells from the exported binary64 positions. The original bins still cover the box when the evolved sites leave some bins empty. The farthest corner of each original bin bounds the distance to its assigned evolved site. A common translation keeps this bound tight for rigid motion. The comparison checks cell volumes, centroids, outward polygon vertices and both incidences of each shared face. [Endpoint geometry](jitter_geometry.py) · [Evolution comparison](review_evolution.py)
