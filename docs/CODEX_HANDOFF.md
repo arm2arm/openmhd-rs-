@@ -12,7 +12,9 @@ Stationary replays of nine original endpoints locate the rigid sphere error
 in the curl and the largest finest fixed and deforming errors in transport.
 The independent spline pullback and cubic curl give orders 2.457 and 2.519
 at a fractional displacement on one fixed and one prescribed-shear mesh
-family. The trajectory and full F02 sphere and tube campaign remain open.
+family. Fitting one cubic per cell raises these orders to 2.903 and 3.044 and
+cuts the 32³ reconstruction time from about 35 s to 7 s. The trajectory and
+full F02 sphere and tube campaign remain open.
 C01 follows F02. [Campaign evidence and diagnostics](../benchmarks/m2/advection/COMPACT_FIELDS.md#measured-f02-campaign) ·
 [Coupled-stage review](galaxy/M2C_C01_STAGE_REVIEW.md).
 

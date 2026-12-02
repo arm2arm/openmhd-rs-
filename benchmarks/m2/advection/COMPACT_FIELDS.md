@@ -402,6 +402,32 @@ level-set comparison alongside the raw arrays.
 [Fractional phase measurements and workflow identities](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/sphere-fractional-spline-cubic-results.json) ·
 [Exact source, field arrays and analytic enclosures](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/sphere-fractional-spline-cubic-evidence.tar.gz).
 
+### Cubic reconstruction with one fit per cell
+
+The cellwise variant fits one cubic per centroid. For each shared
+polygon it integrates the two incident polynomials using the right
+owner's periodic image. Their arithmetic mean supplies one shared
+face value and one equal-and-opposite curl exchange. REANA controls
+checked translated cubic triangle moments, a constant field, equal
+distance stencil selection on a Cartesian lattice, and the literal
+interior cell average of the curl of $A_z=x^3$.
+
+| Original jitter seed at $t=3/5$ | 8³ magnetic error | 16³ magnetic error | 32³ magnetic error | Conservative order | 32³ reconstruction time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fixed | 67.40 | 12.04 | 1.204 | 2.903 | 35.69 s to 7.19 s |
+| Prescribed shear | 73.62 | 11.55 | 1.082 | 3.044 | 35.01 s to 6.97 s |
+
+Entries are in $10^{-6}$ code units. Each case replayed the facewise
+field byte for byte and timed three paired evaluations on the same
+geometry and spline samples. The reconstruction timings include
+stencil fitting, integration and scatter. The median speed ratios
+range from 4.24 to 5.13. The 32³ errors fell by 46.7% and 51.3%
+relative to the facewise fits. The 8³ shearing error rose by 0.70%.
+These endpoint results support a trial of the cellwise operator in a
+staged kinematic evolution.
+[Timing samples, controls and observed field errors](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/sphere-fractional-cellwise-curl-results.json) ·
+[Exact source and output arrays](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/sphere-fractional-cellwise-curl-evidence.tar.gz).
+
 F02 remains open against the registered sphere and tube rules. C01
 physical evolution is gated on F02 and the coupled-stage review.
 [Coupled-stage review](../../../docs/galaxy/M2C_C01_STAGE_REVIEW.md).
