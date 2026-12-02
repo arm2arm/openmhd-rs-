@@ -93,9 +93,12 @@ contact, macro endpoints, periodic self images, resource exhaustion, exact
 midpoint ties and a positive interval with no admissible stage. The first
 preflight's Clippy failure is retained. [Source, runtime and per-case evidence](../../../tests/reference/m2c_oblique_wave/c02-face-topology-e557e10af0/verification.json)
 
-The next coupled profile pairs both periodic owners and checks the actual
-weighted rate at each chosen node of a private Heun branch.
-[Geometry and phase certificate](../../../docs/galaxy/CERTIFIED_LINEAR_PATH_EVENT_SPEC.md#owner-local-face-presence-implementation)
+The paired implementation passed three independent REANA controls at
+`5180727`. It paired the self images of a wrapping periodic owner, put all
+compulsory stages on the actual coupled branch of a 27-cell moving product
+mesh, and preserved the shared dyadic step comparison with the smooth
+solver. The irregular transient branch still requires calibration and all
+coupled refinements before the wave campaign. [Native outcomes](../../../tests/reference/m2c_oblique_wave/c02-paired-events-518072705f/verification.json) · [Geometry and phase certificate](../../../docs/galaxy/CERTIFIED_LINEAR_PATH_EVENT_SPEC.md#owner-local-face-presence-implementation)
 
 ### Fixed-mesh initialization campaign
 
