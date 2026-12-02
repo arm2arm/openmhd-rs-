@@ -1,0 +1,159 @@
+{
+  "binary_sha256": "8e61b2ad34f02bae769d471c6a1321d5504fb912d95fc3a387c5121017380db0",
+  "build": "240799a3-4030-4443-b32d-b34d74921c4c",
+  "build_report_sha256": "14f8a85224f31dd676677c29d9657e9a86da4a880145212371bba68db1454289",
+  "build_result_sha256": "6ea37386b88e72fc18e88cc4fb88b79a605d9aff9b88f676133c228b444ccdad",
+  "compared_main": "d1f5b143b88d2319ae89fb449f123b464f847c26",
+  "differences": {
+    "crates/mhd-vector-pot/examples/m2c-event-initial.rs": {
+      "changed_line_count": 36,
+      "main": "7185af9cd3bf8a3c40411dc4ae41e2eba51af7bd34a3be5983651d41dae27390",
+      "measured": "09492334c70a25c4ae933fca2dd52226d3394ca18bb5253d4b9e08dcedbeb0d0"
+    },
+    "crates/mhd-vector-pot/examples/support/event_branch.rs": {
+      "changed_line_count": 59,
+      "main": "a6a52ac2b4c2d37b8875f7d6882565bf2f32e28c646156bfadab10babb887176",
+      "measured": "1a9abd625b4886921145bd3d406653d54ba058b90da9ccc8a36fd3dc6e11b512"
+    },
+    "crates/mhd-vector-pot/examples/support/event_material.rs": {
+      "changed_line_count": 50,
+      "main": "9ca2059fda2d233d993dbff265d5b007eca5fb99d0e0a340fcf4ac42ef20f94f",
+      "measured": "0b365ad0856a54ec49937c74b96c9eee614aa838f52989336e670dccd27b1b4b"
+    },
+    "crates/mhd-vector-pot/src/benchmarks.rs": {
+      "changed_line_count": 7,
+      "main": "1e4c8c97e6f171829a906deae3c641384c6e8777094b3b420ef9670d7f6e9668",
+      "measured": "1949c1b9a7fd4be51da04d0cd23c47b9be3e5fc4d8d82cf767c6b3bcb8c7305b"
+    },
+    "crates/mhd-vector-pot/src/moving3.rs": {
+      "changed_line_count": 55,
+      "main": "4c7a1ffbdc97730fb7b5aee2924fea056d48d73285d69c0be8541eff870e10fa",
+      "measured": "291e521a721db7437ba179e652bd5f043a6257e7fff3650b0a6683fc156b9b02"
+    },
+    "crates/mhd-vector-pot/src/moving3/event.rs": {
+      "changed_line_count": 16,
+      "main": "f17d3648fa8fca04506d7bbfb136cee223e14ae63cbd68a8074de9f4370f1999",
+      "measured": "7f109b25ed1e75c8387821a38245c0beed7178cb97280433047a3fa7b329f2b7"
+    },
+    "crates/mhd-vector-pot/src/moving3/ledger.rs": {
+      "changed_line_count": 53,
+      "main": "4856e95cce593a72caaa7de6e394724da1120feaf540f7c63d4397c65e9a82fa",
+      "measured": "0909682d6db318e5180af33f01c96e7fab5f15ef74c2337e23bbefbd50fa46b7"
+    },
+    "crates/mhd-vector-pot/src/moving3/stage.rs": {
+      "changed_line_count": 392,
+      "main": "697df63f404c7aaeac53f851891694e9cc2de5b94b7b1932619e1d1c4674429f",
+      "measured": "ff58bd1fb566b4484cf8d355e99e5ee8231b841602133aeac427035f7a807273"
+    },
+    "crates/mhd-vector-pot/src/operators3.rs": {
+      "changed_line_count": 53,
+      "main": "7f3c103e03a8c873ee96705e2a6ed9ce201c35a53d891cf0fc01ddb351dee8f1",
+      "measured": "0a194efe148387edd7d4dbe5f03a483c48b5278f620013599de30adc3e8c7a33"
+    },
+    "crates/moving-mesh/src/three_d/kinetic/contact/predicates/clock.rs": {
+      "changed_line_count": 114,
+      "main": "3e32fdc9a65cb7bc6f386a02be5e780d7184e5f775f6c97351430803989f0efa",
+      "measured": "0bc4795c03d9254426878c7a6664e6b4b8aad3ab3b48cd85483375734cbd7535"
+    },
+    "crates/moving-mesh/src/three_d/kinetic/contact/predicates/clock/tests.rs": {
+      "changed_line_count": 119,
+      "main": "e057ba96d2ef46560a5c9363aea77d6b52ea9acd1965524cdcd283b6df6dd6f5",
+      "measured": "960bc6dd6966a061dab15973cbf9eb57761cc5d22dd00189a9207970d732fe54"
+    },
+    "crates/moving-mesh/src/three_d/oracle.rs": {
+      "changed_line_count": 155,
+      "main": "a20ca6e53d90696fb4e3640f021f616c21f12931be7f29327cdab81ce271e0c9",
+      "measured": "e865da888966dc463b7f0c7eee728dee2c35d18fd1a6f8f36ec4c0ccaf6d2dea"
+    },
+    "crates/moving-mesh/src/three_d/oracle/distributed.rs": {
+      "changed_line_count": 6,
+      "main": "ec4f8f329d9b4dba8a5e1c2aa214b020153964f693abd1d31cc7a9da2867a036",
+      "measured": "dd09ff7de0f86e4dd042cc7b040408e0ff35ecc4b76fda20b7e024c83a7ee659"
+    },
+    "crates/moving-mesh/src/three_d/oracle/product.rs": {
+      "changed_line_count": 12,
+      "main": "b9e7bc5ce8352736883d5804444ed22660e95ed1124dc369415abebf8b6470e4",
+      "measured": "02d9fdbc1c50c60b4add7d8e0cd6f851f6b494b07d498f809fbb97caaf1a0294"
+    }
+  },
+  "matched": {
+    "Cargo.lock": "e7d0dedfd8348f15bf8e6d182a3fa2b7c857e8377d80900a986047d4de498c26",
+    "Cargo.toml": "263459bba356dbc6d81042483fbb65c10f2ffea744b1f26ad481b8ce5cb19311",
+    "crates/galaxy-types/Cargo.toml": "7319fbe5e00208516975bce71e43ff7924f168b33611e0d78d7e618f906ea43d",
+    "crates/galaxy-types/src/identity.rs": "a8446bae784c5792f120734d06331cf8703a754a19d398da55549f60bbba7a00",
+    "crates/galaxy-types/src/lib.rs": "f23af010464baf55e5547da6d87ea9a4b7abd3b2d9a49112ec9d2b678e1ca6a8",
+    "crates/mhd-core/Cargo.toml": "d99bb58af0cb17da1c632213e2928550a889d4c58f259f0158008114d4b78d60",
+    "crates/mhd-core/src/lib.rs": "b1f35482e06f0a998b2d11d31fd09c93348266cd3455772138961d295564ef9c",
+    "crates/mhd-core/src/shock.rs": "423d63087cb6e9d0805db23f2fbdb74ced46fdcc57ef03a2027a46819bea4f7e",
+    "crates/mhd-vector-pot/Cargo.toml": "da0e5d47f46a518412ddd0ebb3f86a8e1ca9bd38bd700cc9434ba66df347447a",
+    "crates/mhd-vector-pot/examples/support/event_stage.rs": "66fd9be033ba0b89a93719e3519a8e347211290938d17ea86e14eeecb16b75d4",
+    "crates/mhd-vector-pot/src/auxiliary.rs": "1a6971752367e2d0fe2369bc9c151ed0b5cc7f19c3358165aeb225cac057a070",
+    "crates/mhd-vector-pot/src/auxiliary3.rs": "f56993b1eb4e84eefb73b54c77a2a72781a26a49388a3c98e91411cec63bb822",
+    "crates/mhd-vector-pot/src/checkpoint.rs": "a2e14ab83e1cb3b616661951f35f0957c865e64ac7b24bac9f502197f269f723",
+    "crates/mhd-vector-pot/src/ct.rs": "5cd0e6e5f212c26ccb8388a5bfce4c57ece66317b52d912adc0116cc2d28a775",
+    "crates/mhd-vector-pot/src/diagnostics.rs": "e9257a44becb7e456e77be8f1942d56ae850aa0e52b973f90450a392f4ce9bdc",
+    "crates/mhd-vector-pot/src/gauge.rs": "033ab90bab0b027f2f0dbf5648f7badbf86e07ca7e08076a7a115e01b594c263",
+    "crates/mhd-vector-pot/src/general.rs": "8f2fdf4c7d798b14331367372ac19e4badd191e6eb14e00fa173564feccb6076",
+    "crates/mhd-vector-pot/src/general/parallel.rs": "2042da6d361df90a01154127ae6d6aa8ceb02282a772e3a9a23aa72cb151a191",
+    "crates/mhd-vector-pot/src/general/pressure_blend.rs": "596b4c61133c6669bee80334476e1391fbfd050115aae36b0ebb56a22c40881f",
+    "crates/mhd-vector-pot/src/general/rate_audit.rs": "3e51457403f3e69121b3502c975e12ccacee18b01af23838a3e637709db4d1b8",
+    "crates/mhd-vector-pot/src/general/shock_sensor.rs": "8a64f7020fbd88966fcfecc77aa3178305fb4bc005c6b787638f0d66d14a5136",
+    "crates/mhd-vector-pot/src/lib.rs": "518ebd22e65face6377b5a817371bb530f388884fbef438b2d93dee4fdce6b5a",
+    "crates/mhd-vector-pot/src/moving3/checkpoint.rs": "05a21eafef380e22bec158e46cc9e6da458f7eaabb6b66b70d16798387c9ba7d",
+    "crates/mhd-vector-pot/src/moving3/projection.rs": "7f34fbac527b7b50f2ea7a42cd34ad18de55974856523405013f721e3ed9c606",
+    "crates/mhd-vector-pot/src/moving3/time_reference.rs": "5e95136067a86afef058c810933cf421c7abff57bc85b623800916ed89c16faf",
+    "crates/mhd-vector-pot/src/operators.rs": "d60b1decaef5efadd49745d5307552cc1d9c1620ab031dc630f9d805be698921",
+    "crates/mhd-vector-pot/src/operators3/flux.rs": "25613fa84abdcc7bbf71a2da3f0d0a57c7f6b13266fa9f78d5f311c6dce96de2",
+    "crates/mhd-vector-pot/src/operators3/motion.rs": "203b92e86656940dbc52907ae228942856af474fc8905b3fa60d631330cddde8",
+    "crates/mhd-vector-pot/src/operators3/scatter.rs": "afe0bce994daec1ebb92b5395e675995c25102b18add87e926465038211ada0d",
+    "crates/mhd-vector-pot/src/operators3/shared_face.rs": "57c16b2279520f77f9da2f11a050ea7a9f7eb4433dac4db0cd893c51a03951f7",
+    "crates/mhd-vector-pot/src/operators3/shared_face_motion.rs": "07987182bf0d31c3129327d8f8e52e924037543bb73100cb986babd758ebdff0",
+    "crates/mhd-vector-pot/src/passive.rs": "b244cc7e54729568a3ebfd93c082bc47b00d64e37cd1aa1f583794847538a481",
+    "crates/mhd-vector-pot/src/projected_rate.rs": "a2fb31abda2c36ead499a88913edfc6adbc1c0c1ba217899f32133d5f4ce0de6",
+    "crates/mhd-vector-pot/src/transport.rs": "18fa16fd622e31072a7c8942a71629816caa12d76a51ad22bcdac7da0f936419",
+    "crates/moving-mesh/Cargo.toml": "a502cc7b317344a301dedd3a799beaf3bbdbbdefaba0fc97d4b8506514fa9409",
+    "crates/moving-mesh/src/cache.rs": "9097ba1386ac42a2ca24b24642f85343b796954ed68cb16162dd224df88e1e4b",
+    "crates/moving-mesh/src/checkpoint.rs": "ed4a55d5a9d5efd752651e804ff399dcd60cf6dd9da0384685f462f4ef44991d",
+    "crates/moving-mesh/src/lib.rs": "7c9e3c818680e32ca2c3ddc9495d4ccb0c1fb3d1b00984b4c552b39146f7badc",
+    "crates/moving-mesh/src/parallel.rs": "50112da00a330f7dc4a7a494bca64039d77f8990fbe87ba46a155eb5ff0cfecb",
+    "crates/moving-mesh/src/positive_laplacian.rs": "b91d6b87c1c4ccdedde00b03a7f5ed326eb87f1f592861247d7385075d9b694d",
+    "crates/moving-mesh/src/projection.rs": "a21a91cbfe0733a6d7a527d06a1d2a4495060e573656875bc608710e0f20be6f",
+    "crates/moving-mesh/src/quadratic.rs": "9ae8b90e0993e194e2a09691e6800cd97133899712778f48a873d92f64426639",
+    "crates/moving-mesh/src/quadratic_jet.rs": "89f51392627b00fd8af0d0ad9f43fbe1b2e21740324dcb17e5bd38f08a6b13c5",
+    "crates/moving-mesh/src/rank.rs": "a0418a817bd88b9c0ee61e68079242751190422373345648d77c6dcf7e5102b6",
+    "crates/moving-mesh/src/three_d/advance.rs": "5aa3410ba3126364bbab871a9950f3f4018edb8fe940ca041b6c36bbee820de3",
+    "crates/moving-mesh/src/three_d/clip.rs": "bbd043acf0ce525440d2b0f08c30cb64be589fd32f08eb5f0c17790576dab94b",
+    "crates/moving-mesh/src/three_d/exact.rs": "1cbc46d108a2f56604bbd9e7627bdab7da3e743452e11580fb55c7c2487466d0",
+    "crates/moving-mesh/src/three_d/fit/bounds.rs": "9b6ef2ad3a50ad300985f3236eacd207c045b8ef82dd7f838a95b52550ef54b8",
+    "crates/moving-mesh/src/three_d/fit/mod.rs": "d2988d3e6d815f480cec364d551668eb3536584401f1518c096a2a66ffa0e7ab",
+    "crates/moving-mesh/src/three_d/fit/qr.rs": "18f8cfe1d3e41a049549e122e2f9b336f4725b29ef5aa348fd6818c02485eae2",
+    "crates/moving-mesh/src/three_d/fit/rate.rs": "15a78e1b4a51fde3bfeea107cc6324ecb037615bb0bac6b9cfc8e28f8e36631a",
+    "crates/moving-mesh/src/three_d/kinetic.rs": "f80a2bd9312502ee3df3892dc36eaccb9fff9a9688965479761f0c167dd2af14",
+    "crates/moving-mesh/src/three_d/kinetic/cloud.rs": "b531e3218d50aa40d30aa772308a26af95f9ede42328b9a1e48d4a0b300a9f6f",
+    "crates/moving-mesh/src/three_d/kinetic/contact.rs": "d2ef63a6ece14cd7dafd8df5acc70bee0de55e1824a2f143bba3fcc6460c71bd",
+    "crates/moving-mesh/src/three_d/kinetic/contact/predicates.rs": "92df43ee0c3c9a7bb408857f119e971500c287e45595a6b4695eb3a1c01beb75",
+    "crates/moving-mesh/src/three_d/kinetic/contact/predicates/triangle.rs": "f893400d7524485c23262ffcdffebad5b9ef4ea5f89351a2f866a4b33fabda02",
+    "crates/moving-mesh/src/three_d/kinetic/inventory.rs": "8baf716dd625e20db655d9685bd3f032d8d1806cd492cf0868662936b7796eac",
+    "crates/moving-mesh/src/three_d/kinetic/polynomial.rs": "2bb0600cde66141e6eb8b013ff2e85e1009f4cbba83b4fabda2f22345ce01ee6",
+    "crates/moving-mesh/src/three_d/lloyd.rs": "02febc902bc76123f14ab8b2605f4e54fa2227a44082b365ec1d1d4347a7bf3b",
+    "crates/moving-mesh/src/three_d/mod.rs": "a20a6df7ee3e2e539600a3c26800cc65f58ceb928049dc23cf67d67b1156907c",
+    "crates/moving-mesh/src/three_d/moments.rs": "ea151f2157252eeb1a6753062760d8b9c06985fd751b7dd137d95f72a185487b",
+    "crates/moving-mesh/src/three_d/motion.rs": "5cf7b8ee255360fe4b943eeb61d8989b77f1ffc0f8e36056f203393b74a31735",
+    "crates/moving-mesh/src/three_d/motion_io.rs": "053949801887a79a97b780af2074032295f4f0263ebe42358bbc0a44c3f5e262",
+    "crates/moving-mesh/src/three_d/operator_mesh.rs": "9b5e2fcf970e14caad4fb8b022a07df0d666a35a00ee5da85c69a2b9fa12f2b9",
+    "crates/moving-mesh/src/three_d/oriented.rs": "57c6a1ba004869c72b098b99eaa7f498d6fa8afc7dec66fbd6ee6c3ba322496e",
+    "crates/moving-mesh/src/three_d/persistent_vertex.rs": "a025548e7800a7990bba2cd52352e47200ec663000311a48a66809bdf8eeb9b3",
+    "crates/moving-mesh/src/three_d/polygon_motion.rs": "752fdda2e4c4c289d49e39f878a7d619cd9f9144dfde17b968628c0ba2d6d483",
+    "crates/moving-mesh/src/three_d/sweeps.rs": "1b2c6032885272c44e1ba434747a18e89942031401f693637bb6fc05cef0be82",
+    "crates/moving-mesh/src/three_d/sweeps/distributed.rs": "c46f6049163ecf919e4a40ee8e4dcb256424c0c5e02786c4592c6c0e05b84f70",
+    "crates/moving-mesh/src/three_d/sweeps/sparse.rs": "16d29ad02b5d649ba47031121a2708970d19eec9a076ee96f8d554011f5d240f",
+    "crates/moving-mesh/src/three_d/types.rs": "6e162cfda20e92ac936371774962fcc2702b54248b577da77679e6918f6d32fc",
+    "crates/moving-mesh/src/timing.rs": "8af9da41b93f9030fea6edafefc1f89d0c9c9eafee4a572c4989024c17b99ecf",
+    "rust-toolchain.toml": "b323b19900e4b811af0a8facce5ec11249ed135ae5a46ff5c0be90067521e11f"
+  },
+  "prepared_pins_sha256": "900fc810180dd10d6516b40a99f41dfcffdf5528d8175abac275ee5617878383",
+  "schema": "openmhd-c01-prepared-binary-source-audit-v1",
+  "source_archive_sha256": "4f8ff501b2aabcc5f58651ccf69a6524c264b7ae6df5502ddc7062b446726489",
+  "source_revision": "60a562b249c36aee221d9912dbec9ebd8e832320",
+  "uploaded_manifest_sha256": "f51141556e55c9bc788190ebd972b60123c4a185c5e542e805da0e58d6010b17"
+}

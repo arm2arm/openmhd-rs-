@@ -105,3 +105,70 @@ REANA passed all nine preparation controls, then staged and independently checke
 On 1 December 2026 the owner recorded both registered F02 prerequisites for this candidate. F01 is satisfied within the scope of the separately named qualification `openmhd-f01-periodic-kinematic-low-dissipation-v1`. The incremental/GCL design prerequisite is delimited to the kinematic one-box path. That path moves centroid point potentials with two Heun stages on a fresh periodic tessellation and carries no conservative volume integral, so no swept-volume correction enters it. Its moving-mesh evidence is the M02 shear, with a minimum Heun GCL order of 2.9979, the S-CENTROID and S-CDOT moving-geometry measurements, and the eight deforming F01 ladders on the same shear. M02 measured GCL defects only for 64 and 512 cells up to time 0.1. The coupled increment and GCL scheme remains unreviewed and is now a C01 prerequisite.
 
 The 144 staged crossings can now be released, each as its own REANA workflow. No F02 physical result exists yet. [Release prerequisites](../../../tests/reference/m2c_compact_fields/7e877d8069/release-prerequisites.json) · [F01 qualification](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/f01-qualification.json)
+
+## Measured F02 campaign
+
+The prescribed periodic release ran all 144 original inputs at
+`low-dissipation-point-v1` with `single-tessellation-v1`. REANA recorded
+133 finished workflows and eleven failed. At the 2 December 2026
+09:37 UTC snapshot, 129 case outputs had passed independent endpoint
+review. Of 48 three-resolution ladders, 23 tube ladders passed, nine
+sphere ladders failed the order check and 16 remained incomplete.
+Each of the eleven failed evolutions was a deforming 32³ case. Their
+backend durations were 7,203–7,206 seconds against a 7,200-second limit.
+The last recorded accepted model times ranged from 0.696 to 0.957.
+[Workflow identities, decisions and exact output hashes](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/index.json) ·
+[Original independent reports and partial-run timing audit](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/review-results.tar.gz).
+
+| Failing sphere families | Reviewed ladders | Lower bound on observed order | Required order |
+| --- | ---: | ---: | ---: |
+| Fixed | 4 | 0.727–0.789 | 1.8 |
+| Rigid comoving | 3 | 1.606–1.622 | 1.8 |
+| Deforming | 2 | 0.742–0.747 | 1.8 |
+
+The four fixed and two deforming sphere ladders increased their field
+error from 8³ to 16³. All three rigid comoving ladders decreased at both
+refinements and kept the discrete potential and field fixed. Their
+convergence shortfall is therefore present with exact comoving
+transport. [Original ladder records](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/index.json).
+
+### Separating spatial reconstruction and transport
+
+Nine REANA replays used the original binary on the archived endpoint
+geometries. The first diagnostic revision stopped at the byte-digest
+check. The corrected revision verified its import and a single replay
+before processing the other eight. It reproduced every archived
+magnetic field word and applied the same linear curl $C$ to the exact
+centroid potential and to the error in the transported potential.
+The sum of these two fields reproduced the original to roundoff.
+[Replay source, original failure receipts and measured fields](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/review-results.tar.gz).
+
+| 32³ sphere mesh | Total field error | Curl error with exact potential | Field error due to potential transport |
+| --- | ---: | ---: | ---: |
+| Fixed, regular | 36.50 | 4.74 | 34.12 |
+| Rigid, original seed | 10.15 | 10.15 | <0.001 |
+| Deforming, original seed | 40.88 | 8.92 | 36.09 |
+
+Entries are volume-weighted vector $L_1$ norms in $10^{-6}$ code units.
+The total and exact-potential comparisons use the same interval for
+the analytic magnetic cell average. The transport column is the norm
+of $C(A_{\mathrm{evolved}}-A_{\mathrm{exact}})$. The independently
+measured squared $L_2$ cross term records the interaction between the
+two error fields. [Numerical intervals and cross terms](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/index.json).
+
+![Measured total error, curl error and transport contribution across 8³–32³ for fixed, rigid and deforming 3D meshes](../../../docs/images/m2c_moving/f02-sphere-error-split.png)
+
+[Figure source](plot_f02_error_split.py).
+
+On the fixed regular grid, Fourier analysis of the retained fields
+assigns 94% of the squared transport-induced magnetic error at 16³
+and 99% at 32³ to phase and polarization differences. The comparison
+uses the discrete curl of the exact centroid potential as its reference.
+This motivates a timestep-sensitivity check before choosing a new
+transport stencil. Improving the rigid ladders also requires a more
+accurate spatial curl at the registered resolutions.
+[Fixed-grid spectral measurements](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/index.json).
+
+F02 remains open against the registered sphere and tube rules. C01
+physical evolution is gated on F02 and the coupled-stage review.
+[Coupled-stage review](../../../docs/galaxy/M2C_C01_STAGE_REVIEW.md).

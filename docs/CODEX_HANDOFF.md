@@ -2,6 +2,18 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## M2c checkpoint (2026-12-02, compact-field transport)
+
+F02 ran the 144 independent low-dissipation crossings released after PR #72.
+Independent reviewers verified 23 passing tube ladders and nine failing sphere
+ladders. Sixteen ladders are incomplete. Eleven finest deforming evolutions
+reached the two-hour walltime boundary without the registered endpoint.
+Stationary replays of nine original endpoints locate the rigid sphere error
+in the curl and the largest finest fixed and deforming errors in transport.
+The fixed-grid transport comparison points to phase error. C01 remains gated
+on F02. [Campaign evidence and diagnostics](../benchmarks/m2/advection/COMPACT_FIELDS.md#measured-f02-campaign) ·
+[Coupled-stage review](galaxy/M2C_C01_STAGE_REVIEW.md).
+
 ## M2c checkpoint (2026-11-30, prescribed transport validation)
 
 The registered M02 periodic mesh-motion gate passed six shear trajectories and 54 transient-face paths. The opt-in low-dissipation F01 profile passed 57 controls and 15 complete three-resolution comparisons. Four additional Cartesian comparisons passed their separately registered roundoff diagnostic. Five finest deforming crossings reached the original walltime limit and have same-input continuations. F01 qualification remains open. [M02 scope](../tests/reference/m2_prescribed_motion/20261129-m02.json) · [F01 measurements and recovery](../benchmarks/m2/advection/LOW_DISSIPATION_POINT.md).

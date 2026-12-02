@@ -1332,3 +1332,11 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **22:02:16 · Claude Code**
 
 > can you host this interactive html view to my webpage as a one of the projects? https://arm2arm.github.io/
+
+**23:23:00 · Orca (logged)**
+
+> whats next?  to do ?
+
+**23:30:21 · Orca (logged)**
+
+> #72 is merged
