@@ -836,6 +836,34 @@ PYTHONPATH=scripts python3 -B benchmarks/m2/alfven/review_evolution.py case inpu
 PYTHONPATH=scripts python3 -B benchmarks/m2/alfven/review_evolution.py ladder n8.json n16.json n32.json n64.json ladder.json
 ```
 
+### Joint fluid and mesh boosts
+
+The [B01 specification](../../../docs/galaxy/MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies)
+prescribes \(b=(2,-1,.5)\) and \(b=(10,7,-3)\). Start with both regular
+\(8^3\) compact waves on the registered fixed and rigid catalogs at cap
+\(T/128\). Reuse each catalog unchanged. The command
+`m2c-alfven evolve-compact-cell-averages-boost-v1 WAVE CATALOG THREADS CAP_COUNT BOOST`
+adds the selected vector to the gas, generator and reference-frame
+velocities. Each base and each boost runs through one period in a
+separate four-CPU, 16 GiB REANA workflow with a four-hour child limit.
+The base and both boosts use the same frozen executable.
+
+At time \(t\) the analytic wave is sampled at \(x-bt\), with
+\(p_b=p+Mb\) and \(E_b=E+b\cdot p+M|b|^2/2\). The independent
+[pair review](review_boost.py) reconstructs the original meshes and
+analytic cell averages, checks both native stage histories, and removes
+the boost from the actual lifted position, momentum and energy. It
+matches persistent cell IDs at zero and the represented final time.
+Relative volume, lifted position and centroid-offset discrepancies must
+be at most \(2\times10^{-11}\). The base cell volumes weight component
+and vector L1 differences. Use the wave amplitude 0.1 for momentum
+density and magnetic field, and their fixed scales \(\sqrt{2E_0}\) and
+\(\sqrt{1+0.1^2}\). Normalize mass density by one, pressure by 0.1 and
+energy density by the unboosted analytic \(E_0\). Both normalizations must
+meet \(10^{-8}\), alongside the existing positivity, GCL, projection,
+mean-field and budget checks. The analytic potential uses the base
+spatial representative at \(x-bt\); the pair gate measures gas and B.
+
 ### Stationary geometry reuse
 
 A fixed-mesh step can retain its validated geometry, polygon rates, curl,

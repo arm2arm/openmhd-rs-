@@ -86,6 +86,55 @@ fn travelling_and_standing_clocks_match_the_quarter_period_reference() {
 }
 
 #[test]
+fn boosted_wave_transforms_cell_integrals_across_the_periodic_seam() {
+    let (mesh, owner) = seam_cell();
+    let base = mesh.geometry();
+    let t = 1. / 16.;
+    for boost in [[2., -1., 0.5], [10., 7., -3.]] {
+        let sites: Vec<_> = base
+            .cells()
+            .iter()
+            .map(|c| {
+                let mut generator = c.generator;
+                for (p, b) in generator.position.iter_mut().zip(boost) {
+                    *p = (*p + b * t).rem_euclid(1.);
+                }
+                generator
+            })
+            .collect();
+        let moved = HalfSpaceOracle3::try_supported_product(domain(), &sites)
+            .unwrap()
+            .unwrap();
+        let geometry = moved.geometry();
+        let target = geometry.cell_ref(owner.index() as usize).unwrap();
+        assert_eq!(
+            base.cell(owner).unwrap().generator.id,
+            geometry.cell(target).unwrap().generator.id
+        );
+        for wave in [ObliqueWave3::Travelling, ObliqueWave3::Standing] {
+            let q = wave.sample(base, owner, t).unwrap();
+            let shifted = wave.sample_boosted(geometry, target, t, boost).unwrap();
+            let mass = q.state.conserved[0];
+            near(shifted.state.conserved[0], mass);
+            let mut undo_work = 0.;
+            for (k, b) in boost.into_iter().enumerate() {
+                near(shifted.mean_field[k], q.mean_field[k]);
+                near(shifted.state.potential[k], q.state.potential[k]);
+                near(
+                    shifted.state.conserved[k + 1] / mass - b,
+                    q.state.conserved[k + 1] / mass,
+                );
+                undo_work += b * (shifted.state.conserved[k + 1] / mass - 0.5 * b);
+            }
+            near(
+                shifted.state.conserved[4] / mass - undo_work,
+                q.state.conserved[4] / mass,
+            );
+        }
+    }
+}
+
+#[test]
 fn skew_tetrahedron_oblique_projection_matches_independent_harmonic_bounds() {
     // Same four dyadic vertices as the certified skew-tetrahedron export.
     let vertices = [

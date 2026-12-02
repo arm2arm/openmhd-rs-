@@ -32,6 +32,7 @@ fn snapshot(
     sim: &PeriodicMhd3,
     wave: ObliqueWave3,
     step: usize,
+    boost: Vec3,
 ) -> Result<()> {
     let g = sim.geometry();
     let mesh = OperatorMesh3::from_validated(g)?;
@@ -48,7 +49,7 @@ fn snapshot(
     words(out, [sim.time()])?;
     for (i, cell) in g.cells().iter().enumerate() {
         let owner = g.cell_ref(i)?;
-        let reference = wave.sample(g, owner, sim.time())?;
+        let reference = wave.sample_boosted(g, owner, sim.time(), boost)?;
         let id = cell.generator.id.entity();
         let state = sim.cells()[i];
         let p = sim.primitives()[i];
@@ -97,6 +98,7 @@ fn snapshot(
 enum Selection {
     Initial,
     Evolve(u32, CoupledMethods3),
+    Boost(u32, Vec3),
     CalibrateCompact(u32, usize),
     Rates(FaceReconstruction3),
     DonorComparison,
@@ -359,7 +361,7 @@ fn metric_event(
         sim.cells().len(),
         moving_mesh::parallel::team_size()
     )?;
-    snapshot(out, sim, wave, 0)?;
+    snapshot(out, sim, wave, 0, [0.; 3])?;
     let plan = sim.plan_certified_event_indexed_witnesses(clock, EVENT_LIMITS)?;
     let mut branch = sim.certified_event_branch(level, &plan)?;
     let intervals = plan.refinement_intervals(level)?;
@@ -371,7 +373,7 @@ fn metric_event(
             .ok_or("certified branch ended before its declared interval count")?;
         record_metric_event_step(out, &plan, clock, intervals, [cap, cfl], &step)?;
         last_tick = step.interval.end.tick;
-        snapshot(out, branch.state(), wave, index)?;
+        snapshot(out, branch.state(), wave, index, [0.; 3])?;
     }
     if full_window {
         if last_tick != clock.ticks() || branch.advance()?.is_some() {
@@ -554,10 +556,21 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
             "supply prescribed finite mesh velocities and zero sound-speed placeholders".into(),
         );
     }
+    let boost = match selection {
+        Selection::Boost(_, boost) => boost,
+        _ => [0.; 3],
+    };
     let velocity = catalog
         .flow
         .iter()
-        .map(|(&id, p)| (id, p.velocity))
+        .map(|(&id, p)| {
+            let velocity = if boost == [0.; 3] {
+                p.velocity
+            } else {
+                std::array::from_fn(|k| p.velocity[k] + boost[k])
+            };
+            (id, velocity)
+        })
         .collect();
     let mut out = io::BufWriter::new(io::stdout().lock());
     if let Selection::GeometryClock(count) = selection {
@@ -579,14 +592,19 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
             .ok_or("geometry departure requires a periodic Cartesian product")?;
         return geometry_departure(&mut out, wave, &support, &velocity);
     }
-    let model = wave.model()?;
+    let mut model = wave.model()?;
+    if boost != [0.; 3] {
+        for (reference, b) in model.reference_velocity.iter_mut().zip(boost) {
+            *reference += b;
+        }
+    }
     let methods = match selection {
         Selection::Evolve(_, methods) => methods,
         Selection::Rates(face) => CoupledMethods3 {
             face,
             ..CoupledMethods3::default()
         },
-        Selection::CalibrateCompact(_, _) => CoupledMethods3 {
+        Selection::CalibrateCompact(_, _) | Selection::Boost(_, _) => CoupledMethods3 {
             face: FaceReconstruction3::CompactCellAverages,
             ..CoupledMethods3::default()
         },
@@ -603,11 +621,11 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
         velocity,
         model,
         methods,
-        |g, owner| Ok(wave.sample(g, owner, 0.)?.state),
+        |g, owner| Ok(wave.sample_boosted(g, owner, 0., boost)?.state),
     )?;
     let caps = match selection {
         Selection::Initial => None,
-        Selection::Evolve(count, _) => Some(count),
+        Selection::Evolve(count, _) | Selection::Boost(count, _) => Some(count),
         Selection::CalibrateCompact(cap, steps) => {
             return calibrate_compact(&mut out, sim, wave, cap, steps, start.elapsed());
         }
@@ -657,7 +675,7 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
             .chain(model.reference_velocity)
             .chain(sim.conservation_scales()),
     )?;
-    snapshot(&mut out, &sim, wave, 0)?;
+    snapshot(&mut out, &sim, wave, 0, boost)?;
     let Some(count) = caps else {
         return Ok(());
     };
@@ -729,7 +747,7 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
     if sim.time().to_bits() != end.to_bits() {
         return Err("C02 did not reach the common represented final time".into());
     }
-    snapshot(&mut out, &sim, wave, step)
+    snapshot(&mut out, &sim, wave, step, boost)
 }
 
 fn main() -> Result<()> {
@@ -772,6 +790,20 @@ fn main() -> Result<()> {
                 }
                 (wave, catalog, threads, Selection::CalibrateCompact(cap, steps))
             }
+            [mode, wave, catalog, threads, count, boost]
+                if mode == "evolve-compact-cell-averages-boost-v1" =>
+            {
+                let cap: u32 = count.parse()?;
+                let speed = match boost.as_str() {
+                    "1" => [2., -1., 0.5],
+                    "2" => [10., 7., -3.],
+                    _ => return Err("select B01 boost 1 or 2".into()),
+                };
+                if cap == 0 {
+                    return Err("positive timestep cap count required".into());
+                }
+                (wave, catalog, threads, Selection::Boost(cap, speed))
+            }
             [mode, wave, catalog, threads, count]
                 if matches!(
                     mode.as_str(),
@@ -808,7 +840,7 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, selection)
             }
             _ => return Err(
-                "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Metric-event-step and metric-event-window take CAP_COUNT LEVEL. Calibrate-compact-cell-averages-v1 takes CAP_COUNT STEPS"
+                "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Metric-event-step and metric-event-window take CAP_COUNT LEVEL. Calibrate-compact-cell-averages-v1 takes CAP_COUNT STEPS. Evolve-compact-cell-averages-boost-v1 takes CAP_COUNT BOOST"
                     .into(),
             ),
         };

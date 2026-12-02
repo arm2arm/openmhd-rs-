@@ -10,17 +10,19 @@ import math
 from pathlib import Path
 from uuid import UUID
 
-from evolution_inputs import FACE_RECONSTRUCTIONS, catalog_rows, evolution_profile, sha, verify_selection
+from evolution_inputs import FACE_RECONSTRUCTIONS, boost_velocity, catalog_rows, evolution_profile, sha, verify_selection
 from fourier_cell import tau_interval
 from initial_geometry import harmonic, require
 from jitter_geometry import PeriodicCover
 from jitter_reference import FacePairs, cells
-from oblique_wave import AMPLITUDE, END, GAMMA, GUIDE, phase_at_time, point, primitive
+from oblique_wave import AMPLITUDE, END, GAMMA, GUIDE, K, phase_at_time, point, primitive
 from review_initial import BUDGET_LIMIT, LOCAL_LIMIT, MEAN_LIMIT, cycle_error, field_values, maximum, number
 
 
-def phase_rotation(time, parallel):
+def phase_rotation(time, parallel, boost=(0., 0., 0.)):
     low, high = phase_at_time(time, parallel)
+    shift = F(time) * sum(F(b)*k for k,b in zip(K,boost))
+    low, high = low-shift, high-shift
     middle = (low + high) / 2
     c0, c1, s0, s1 = harmonic((middle,)*4)
     error = tau_interval()[1] * (high - low) / 2
@@ -108,7 +110,8 @@ def header(line, case, parallel):
     require(len(fields) == 18 and fields[:4] == [tag, case["wave"].capitalize().encode(),
             str(case["threads"]).encode(), str(case["cap_count"]).encode()], "wave evolution header or selection")
     z=list(map(number,fields[4:]))
-    expected = [END,GAMMA,math.sqrt(1+AMPLITUDE**2),*GUIDE,*(parallel*x for x in GUIDE)]
+    expected = [END,GAMMA,math.sqrt(1+AMPLITUDE**2),*GUIDE,
+                *(parallel*x+b for x,b in zip(GUIDE,boost_velocity(case)))]
     require(z[0] == END and maximum(z[:9],expected) <= LOCAL_LIMIT and all(s>0 for s in z[9:]), "wave scales")
     return z[9:]
 
@@ -187,7 +190,7 @@ def scan(stream, original, velocity, case, native, parallel):
     return steps,elapsed,final,winding,baseline,scales,extrema,last
 
 
-def compare_cell(z, cell, rotation, time, parallel):
+def compare_cell(z, cell, rotation, time, parallel, boost=(0., 0., 0.)):
     v = cell["volume"]
     volume = z[6]
     q = z[7:12]
@@ -198,25 +201,35 @@ def compare_cell(z, cell, rotation, time, parallel):
             "independent endpoint volume or centroid")
     ref = rotated_mean(cell["harmonic_bounds"],rotation,parallel)
     centroid = [x+d for x,d in zip(cell["position"],cell["centroid_offset"])]
+    if any(boost):
+        centroid = [x-b*time for x,b in zip(centroid,boost)]
     a = point(centroid,time,parallel)["potential"]
     reference_q = [v*k for k in (1.,*ref["velocity"],ref["energy_density"])]
+    if any(boost):
+        reference_q[4] += math.fsum(b*p for b,p in zip(boost,reference_q[1:4])) + .5*v*math.fsum(b*b for b in boost)
+        reference_q[1:4] = [p+v*b for p,b in zip(reference_q[1:4],boost)]
     require(maximum(z[21:26],reference_q)/v<=LOCAL_LIMIT and maximum(z[26:29],ref["magnetic"])<=LOCAL_LIMIT
             and maximum(z[29:32],a)<=LOCAL_LIMIT, "exported analytic references disagree with the independent cell")
     recovered = (GAMMA-1)*(q[4]/volume-.5*(sum(p*p for p in q[1:4])/(q[0]*volume)+sum(b*b for b in z[16:19])))
     require(abs(rho-q[0]/volume)<=LOCAL_LIMIT and abs(recovered-pressure)<=LOCAL_LIMIT, "reported primitive closure")
     if time == 0:
-        field_values(z,cell,parallel)
+        if any(boost):
+            require(maximum(q,reference_q)/v <= LOCAL_LIMIT and abs(rho-1.) <= LOCAL_LIMIT
+                    and maximum(z[12:16], [*a,0.]) <= LOCAL_LIMIT, "boosted analytic initialization")
+        else:
+            field_values(z,cell,parallel)
     return math.dist(z[16:19],ref["magnetic"]), math.dist(z[12:15],a)
 
 
-def snapshot(stream, cover, workers, step, time, parallel, baseline, scales, *, observe_face=None):
+def snapshot(stream, cover, workers, step, time, parallel, baseline, scales, *,
+             observe_face=None, boost=(0., 0., 0.), observe_cell=None):
     nfaces = snapshot_header(stream.line(),step,len(cover.points),time)
     seen = bytearray(nfaces)
     pending = {}
     pairs = FacePairs()
     sums = [array("d") for _ in range(14)]
     minima = [math.inf, math.inf]
-    rotation = phase_rotation(time,parallel)
+    rotation = phase_rotation(time,parallel,boost)
     quant = 1 << 128
     volume_lo = volume_hi = count = 0
     for cell, exact_volume, exact_faces in cells(cover,workers):
@@ -233,7 +246,9 @@ def snapshot(stream, cover, workers, step, time, parallel, baseline, scales, *, 
         require(len(fields)==40 and fields[:2]==[b"CELL",owner.encode()] and tuple(map(int,fields[2:5]))==cover.winding[owner],
                 "different cell identity or winding on measured pass")
         z = list(map(number,fields[5:]))
-        error_b, error_a = compare_cell(z,cell,rotation,time,parallel)
+        error_b, error_a = compare_cell(z,cell,rotation,time,parallel,boost)
+        if observe_cell is not None:
+            observe_cell(step, time, owner, cover.winding[owner], z)
         v = z[6]
         vals = [v,v*error_b,v*error_a,*z[7:12],*(v*b for b in z[16:19]),*(v*d*d for d in z[32:35])]
         for column,val in zip(sums,vals):
@@ -275,8 +290,9 @@ def snapshot(stream, cover, workers, step, time, parallel, baseline, scales, *, 
                 divergence_rms=dict(zip(("cell_ls","face_mean","face_limited"),(math.sqrt(v/volume) for v in result[11:14]))))
 
 
-def measure(file, case, native, original, velocity, workers):
+def measure(file, case, native, original, velocity, workers, *, observe_cell=None):
     parallel = {"travelling":0,"standing":1}[case["wave"]]
+    boost = boost_velocity(case)
     require(type(workers) is int and 1<=workers<=case["threads"],"declared review workers")
     with gzip.GzipFile(fileobj=file) as gz:
         steps,elapsed,final,winding,baseline,scales,extrema,last = scan(RawLines(gz),original,velocity,case,native,parallel)
@@ -284,16 +300,19 @@ def measure(file, case, native, original, velocity, workers):
     with gzip.GzipFile(fileobj=file) as gz:
         stream=RawLines(gz)
         header(stream.line(),case,parallel)
-        a=snapshot(stream,PeriodicCover(case["n"],original),workers,0,0.,parallel,baseline,scales)
+        a=snapshot(stream,PeriodicCover(case["n"],original),workers,0,0.,parallel,baseline,scales,
+                   boost=boost,observe_cell=observe_cell)
         quadratic = evolution_profile(case) in FACE_RECONSTRUCTIONS
         for _ in range(steps):
             for _stage in range(2):
                 require(stream.line().startswith(b"STAGE "), "missing measured stage")
             if quadratic:
                 require(stream.line().startswith(b"FACE_RECONSTRUCTION "), "missing measured face reconstruction")
-        shift=tuple(x*elapsed for x in (2,-1,F(1,2))) if case["motion"]=="rigid" else (0,0,0)
+        rigid = (2,-1,F(1,2)) if case["motion"]=="rigid" else (0,0,0)
+        shift=tuple((x+F(b))*elapsed for x,b in zip(rigid,boost))
         end=PeriodicCover(case["n"],final,original=original,winding=winding,translation=shift)
-        b=snapshot(stream,end,workers,steps,END,parallel,baseline,scales)
+        b=snapshot(stream,end,workers,steps,END,parallel,baseline,scales,
+                   boost=boost,observe_cell=observe_cell)
         stream.finish(native)
     require(maximum(b["volume_mean_B"],last[14:17])<=LOCAL_LIMIT and
             maximum([b["minimum_density"],b["minimum_pressure"]],last[7:9])<=LOCAL_LIMIT,
@@ -360,15 +379,16 @@ def verify_uploads(inputs, outputs, service, case):
     require({"catalog.txt", "catalog.json", "mesh-index.json"} <= linked, "native catalog inputs")
 
 
-def review(inputs, outputs, workers):
+def review(inputs, outputs, workers, *, observe_cell=None):
     case = read(inputs/"case.json")
     catalog = (inputs/"catalog.txt").read_bytes()
     verify_selection(case,catalog,(inputs/"catalog.json").read_bytes(),(inputs/"mesh-index.json").read_bytes())
     original, velocity = {}, {}
+    boost = boost_velocity(case)
     for prefix, xyz, speeds in catalog_rows(catalog,case["n"]):
         owner=prefix.split()[1].decode("ascii")
         original[owner]=tuple(map(F,xyz))
-        velocity[owner]=tuple(F(float(v)) for v in speeds.split())
+        velocity[owner]=tuple(F(float(v)+b) for v,b in zip(speeds.split(),boost))
     terminal,service,native=(read(outputs/n) for n in ("terminal.json","service.json","result.json"))
     uid=str(UUID(service["uuid"]))
     require(terminal["id"]==uid and terminal["workflow"]==service["workflow"] and terminal["status"]=="finished"
@@ -389,13 +409,14 @@ def review(inputs, outputs, workers):
             require(len(body)==meta["bytes"] and sha(body)==meta["sha256"], "original compressed part")
         require(not file.read(1), "extra compressed wave data")
         file.seek(0)
-        science=measure(file,case,native,original,velocity,workers)
+        science=measure(file,case,native,original,velocity,workers,observe_cell=observe_cell)
     return dict(schema="m2c-full-period-wave-v1",workflow=uid,case=case,raw_sha256=native["stdout_sha256"],
                 native_result_sha256=service["outputs"]["result.json"]["sha256"],**science)
 
 
 def ladder(rows):
     require(len(rows)==4 and all(r["schema"]=="m2c-full-period-wave-v1" for r in rows),"four full-period measurements")
+    require(all("boost" not in r["case"] for r in rows), "B01 boost comparisons use their own reduction")
     rows=sorted(rows,key=lambda r:r["case"]["n"])
     require([r["case"]["n"] for r in rows]==[8,16,32,64] and len({str(UUID(r["workflow"])) for r in rows})==4,
             "four distinct original resolutions")

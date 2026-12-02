@@ -18,6 +18,8 @@ LOW_DISSIPATION_POINT = "low-dissipation-point-v1"
 QUADRATIC_CELL_AVERAGES = "quadratic-cell-averages-v1"
 COMPACT_CELL_AVERAGES = "compact-cell-averages-v1"
 FACE_RECONSTRUCTIONS = frozenset((QUADRATIC_CELL_AVERAGES, COMPACT_CELL_AVERAGES))
+BOOSTS = {1: (2., -1., 0.5), 2: (10., 7., -3.)}
+BOOST_MODE = "evolve-compact-cell-averages-boost-v1"
 DOMAIN = b"domain periodic 0 0 0 1 1 1\n"
 ZERO_TAIL = b" 0 0 0 0\n"
 
@@ -154,13 +156,29 @@ def evolution_profile(case):
     return None
 
 
+def boost_velocity(case):
+    if "boost" not in case:
+        return (0., 0., 0.)
+    index = case["boost"]
+    require(type(index) is int and index in BOOSTS, "registered B01 boost")
+    return BOOSTS[index]
+
+
 def verify_selection(case, catalog, witness, index):
     n, mesh, motion = case["n"], case["mesh"], case["motion"]
     origin = parent(index, n, mesh)
     require(sha(witness) == case["catalog_receipt_sha256"] and sha(catalog) == case["catalog_sha256"]
             and witness == encode(receipt(catalog, n, mesh, motion, origin)), "motion catalog receipt")
     allowed = selections(n, mesh, motion)
-    if (profile := evolution_profile(case)) is not None:
+    profile = evolution_profile(case)
+    if "boost" in case:
+        boost_velocity(case)
+        require(profile == COMPACT_CELL_AVERAGES and mesh == "regular" and motion in ("fixed", "rigid"),
+                "B01 requires regular fixed or rigid compact wave input")
+        for selection in allowed:
+            selection["args"][0] = BOOST_MODE
+            selection["args"].append(str(case["boost"]))
+    elif profile is not None:
         for selection in allowed:
             selection["args"][0] = "evolve-" + profile
     require(case["program"] == "m2c-alfven" and any(all(type(case.get(k)) is type(v) and case[k] == v

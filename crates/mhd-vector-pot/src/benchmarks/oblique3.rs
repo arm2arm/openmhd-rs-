@@ -54,6 +54,17 @@ impl ObliqueWave3 {
         owner: CellRef3,
         time: f64,
     ) -> Result<WaveCell3> {
+        self.sample_boosted(geometry, owner, time, [0.; 3])
+    }
+
+    /// Sample the same wave in a jointly boosted fluid and mesh frame.
+    pub fn sample_boosted(
+        self,
+        geometry: &ValidatedGeometry3,
+        owner: CellRef3,
+        time: f64,
+        boost: Vec3,
+    ) -> Result<WaveCell3> {
         let domain = geometry.domain();
         if domain.boundary != Boundary3::Periodic
             || domain.anchor != [0.; 3]
@@ -64,7 +75,11 @@ impl ObliqueWave3 {
         let cell = geometry.cell(owner)?;
         let parallel = self.parallel_speed();
         let wavenumber = 14_f64.sqrt();
-        let turns = dot(WAVE, cell.generator.position) + wavenumber * (1. - parallel) * time;
+        let mut turns = dot(WAVE, cell.generator.position) + wavenumber * (1. - parallel) * time;
+        let boosted = boost != [0.; 3];
+        if boosted {
+            turns -= dot(WAVE, boost) * time;
+        }
         if !turns.is_finite() {
             return Err("nonfinite C02 phase".into());
         }
@@ -112,10 +127,21 @@ impl ObliqueWave3 {
         let velocity: Vec3 = std::array::from_fn(|k| parallel * guide[k] + mean[k]);
         let energy =
             PRESSURE / (GAMMA - 1.) + (parallel * parallel + 1.) / 2. + AMPLITUDE * AMPLITUDE;
+        let mut conserved =
+            [1., velocity[0], velocity[1], velocity[2], energy].map(|q| cell.volume * q);
+        if boosted {
+            let momentum = [conserved[1], conserved[2], conserved[3]];
+            conserved[4] += dot(boost, momentum) + 0.5 * conserved[0] * dot(boost, boost);
+            for (p, b) in conserved[1..4].iter_mut().zip(boost) {
+                *p += cell.volume * b;
+            }
+            if !conserved.iter().all(|q| q.is_finite()) {
+                return Err("unrepresentable boosted C02 conserved integrals".into());
+            }
+        }
         Ok(WaveCell3 {
             state: CellState3 {
-                conserved: [1., velocity[0], velocity[1], velocity[2], energy]
-                    .map(|q| cell.volume * q),
+                conserved,
                 potential,
                 phi: 0.,
             },
