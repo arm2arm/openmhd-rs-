@@ -364,13 +364,12 @@ pub(super) fn compare_to_isolated_root(
     other: &Polynomial,
     other_lower: &D,
 ) -> Result<Ordering> {
-    let sign_at_argument = |p| sign_in_isolator(p, defining, lower, upper);
-    if sign_at_argument(other)? == 0 {
+    if sign_in_isolator(other, defining, lower, upper)? == 0 {
         return Ok(Ordering::Equal);
     }
     let chain = Sturm::new(other.clone())?;
     let before = chain.variations(other_lower, true)?;
-    let at = chain.variations_by(sign_at_argument)?;
+    let at = chain.variations_by(|p| sign_in_isolator(p, defining, lower, upper))?;
     match before.checked_sub(at) {
         Some(0) => Ok(Ordering::Less),
         Some(1) => Ok(Ordering::Greater),
