@@ -1,0 +1,51 @@
+# C03 initial conditions for the 3D blast and vortex
+
+The two named fixtures initialize ideal MHD at time zero on Cartesian
+Voronoi cells in the periodic unit cube. They use `gamma = 5/3`, magnetic
+units with `mu0 = 1`, and the default shared-face curl for initial field
+reconstruction. The initial mesh velocity is zero. Evolving mesh
+motion, its physical fluxes and late-time diagnostics require their own
+released configuration.
+
+| Fixture | Initial material and field | Target comparison time |
+|---|---|---|
+| `periodic-blast-v1` | Density one, gas at rest, pressure 100 inside the radius-1/8 sphere centred at (1/2,1/2,1/2) and 1 outside. The harmonic field is `10*(1,0,1)/sqrt(2)` and the zero-mean potential is zero. | 0.02 |
+| `periodic-orszag-tang-v1` | Density `gamma^2/(4*pi)`, pressure `gamma/(4*pi)`, the velocity in Eq. 111 with perturbation amplitude 0.2, and the zero-mean field specified below. | 1.0 |
+
+The blast profile comes from [Springel, Mayer & Pakmor §6.7](https://arxiv.org/html/2609.35989v1#S6.SS7)
+and [Gardiner & Stone §6.5](https://arxiv.org/pdf/0712.2634#page=30).
+This fixture specifies periodic boundaries. It assigns pressure by the
+Cartesian cell centre, including the cold value on an exact sphere tie.
+The matched Cartesian constrained-transport comparison must record the
+same classification and harmonic field.
+
+The vortex uses [Springel, Mayer & Pakmor §6.10 and Eq. 111](https://arxiv.org/html/2609.35989v1#S6.SS10).
+Differentiating its centroid seed
+`A_z = (2*cos(2*pi*y) + cos(4*pi*x))/(4*pi)^(3/2)` gives
+`B = (-sin(2*pi*y), sin(4*pi*x), 0)/sqrt(4*pi)`.
+The code integrates the separable velocity and squared speed over each
+Cartesian cell. The fifth material integral contains internal energy
+plus that integrated kinetic energy. The solver adds
+`V * dot(B,B)/2` with its actual reconstructed field once. The pressure
+recovered from conservative cell means includes the unresolved kinetic
+variance. The analytic magnetic cell averages remain a separate reference.
+
+## Initial state check
+
+`m2c-c03-initial FIXTURE N THREADS` exports the physical material, sampled
+potential, stored-cell field and recovered primitives for `N = 8, 16, 32, 64`.
+The independent reader verifies every exported owner and Cartesian volume,
+checks the material and pressure against analytic box integrals from
+endpoint antiderivatives, checks the field orientation and mean, and
+reports the magnetic L1 error against analytic cell averages.
+Both steps run on REANA.
+[Native initializer](../../../crates/mhd-vector-pot/examples/m2c-c03-initial.rs) ·
+[Independent reader](review_c03_initial.py)
+
+C03 physical release follows C02 and B01. It requires a pinned
+independent constrained-transport reference with matched initial data,
+a refinement uncertainty study and frozen tolerances before the
+evolutions. Relevant outputs include the blast's midplane density,
+pressure and energy maps and the vortex's midplane magnetic energy,
+volume spectra and cleaning diagnostics.
+[C03 roadmap gates](../../../docs/galaxy/MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies)
