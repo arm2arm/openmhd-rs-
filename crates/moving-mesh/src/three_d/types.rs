@@ -151,6 +151,9 @@ pub struct SharedFace3 {
     pub polygon: Vec<Vec3>,
     /// Surface-average central second moment, units length squared.
     pub covariance: Tensor3,
+    /// Physical offsets and checked triangle areas when rounded vertices
+    /// cannot certify the fan weights.
+    pub(crate) local_fan: Option<LocalFaceFan>,
 }
 
 /// All bisectors incident to one periodic vertex in the canonical left
@@ -165,8 +168,6 @@ pub(crate) type FaceVertexSupports3 = Vec<Vec<VertexPlane3>>;
 
 pub(crate) struct FaceSupport3 {
     pub planes: FaceVertexSupports3,
-    /// Physical fan offsets and checked triangle areas for small or thin faces.
-    pub local_fan: Option<LocalFaceFan>,
 }
 
 /// Opt-in retention of exact supporting planes for derivatives on smooth

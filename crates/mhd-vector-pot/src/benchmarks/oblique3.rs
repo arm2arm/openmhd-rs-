@@ -77,8 +77,10 @@ impl ObliqueWave3 {
             let mut b = vertices.next().ok_or("missing wave-cell face edge")?;
             let ka = dot(WAVE, a);
             let mut kb = dot(WAVE, b);
-            for c in vertices {
-                let dv = dot(a, cross(b, c)) / 6.;
+            for (i, c) in vertices.enumerate() {
+                let dv = face
+                    .retained_tetrahedron_volume(i)
+                    .unwrap_or_else(|| dot(a, cross(b, c)) / 6.);
                 let kc = dot(WAVE, c);
                 if !dv.is_finite() || dv < 0. {
                     return Err("invalid oriented volume in C02 cell".into());

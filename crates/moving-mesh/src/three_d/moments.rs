@@ -48,7 +48,7 @@ impl Sum {
 
 /// The original fan in a chart anchored at its first exact vertex.
 /// Offsets and positive triangle weights were rounded independently.
-#[derive(Clone)]
+#[derive(Clone, Debug)]
 pub(crate) struct LocalFaceFan {
     pub offsets: Box<[Vec3]>,
     pub centroid: Vec3,

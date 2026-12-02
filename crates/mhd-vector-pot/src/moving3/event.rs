@@ -97,7 +97,7 @@ impl PeriodicMhd3 {
             clock,
             limits,
             |domain, sites| {
-                let support = Epoch::support_at(domain, sites)?;
+                let support = Epoch::support_at(domain, sites, self.methods.magnetic)?;
                 Ok(support
                     .geometry()
                     .faces()

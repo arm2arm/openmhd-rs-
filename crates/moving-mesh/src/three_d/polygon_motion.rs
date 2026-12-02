@@ -127,7 +127,7 @@ impl PrescribedPolygonRates3 {
                     }
                     velocities.push(v);
                 }
-                let x: Vec<_> = match &support.local_fan {
+                let x: Vec<_> = match &f.local_fan {
                     Some(fan) => fan.offsets.iter().map(|p| sub(*p, fan.centroid)).collect(),
                     None => f
                         .polygon
@@ -144,7 +144,7 @@ impl PrescribedPolygonRates3 {
                     let v = [velocities[0], velocities[k], velocities[k + 1]];
                     // A fan retained by exact clipping can contain a triangle
                     // whose rounded centered vertices have zero signed area.
-                    let (u, l, q) = match &support.local_fan {
+                    let (u, l, q) = match &f.local_fan {
                         Some(fan) => (
                             fan.offsets[k],
                             fan.offsets[k + 1],
@@ -341,8 +341,8 @@ mod tests {
             let geometry = support.geometry();
             let mut collapsed = 0;
             let mut area_residual = 0.0_f64;
-            for (face, s) in geometry.faces().iter().zip(&support.support) {
-                if let Some(fan) = &s.local_fan {
+            for face in geometry.faces() {
+                if let Some(fan) = &face.local_fan {
                     let x: Vec<_> = fan.offsets.iter().map(|p| sub(*p, fan.centroid)).collect();
                     let mut area = Sum::default();
                     for (edge, &weight) in x[1..].windows(2).zip(fan.triangle_areas.iter()) {
@@ -385,6 +385,55 @@ mod tests {
             assert!(
                 max_closure <= 1e-10,
                 "differentiated cell surface closure {max_closure}"
+            );
+        })
+        .unwrap();
+    }
+
+    #[test]
+    fn registered_shear_retained_tetrahedra_reproduce_owner_volumes() {
+        crate::parallel::with_threads(2, || {
+            let (domain, moved, _) = registered_shear_endpoint();
+            let supported =
+                HalfSpaceOracle3::build_supported_indexed_periodic(domain, &moved).unwrap();
+            let geometry = supported.geometry();
+            let mut negative_rounded = 0;
+            let mut max_residual = 0.0_f64;
+            for (i, cell) in geometry.cells().iter().enumerate() {
+                let mut volume = Sum::default();
+                for face in geometry
+                    .oriented_faces(geometry.cell_ref(i).unwrap())
+                    .unwrap()
+                {
+                    let mut vertices = face.vertices();
+                    let a = vertices.next().unwrap();
+                    let mut b = vertices.next().unwrap();
+                    for (k, c) in vertices.enumerate() {
+                        let rounded = dot(a, cross(b, c)) / 6.;
+                        let checked = face.retained_tetrahedron_volume(k);
+                        if let Some(value) = checked {
+                            assert!(value.is_finite() && value > 0.);
+                            negative_rounded += usize::from(rounded < 0.);
+                        }
+                        let actual = checked.unwrap_or(rounded);
+                        assert!(actual.is_finite() && actual >= 0.);
+                        volume.add(actual);
+                        b = c;
+                    }
+                }
+                max_residual = max_residual.max((volume.get() - cell.volume).abs() / cell.volume);
+            }
+            assert!(
+                negative_rounded > 0,
+                "registered endpoint must exercise the rejected determinant"
+            );
+            println!(
+                "REGISTERED_SHEAR_TETRAHEDRA {} {negative_rounded} {max_residual:.17e}",
+                geometry.cells().len()
+            );
+            assert!(
+                max_residual <= 2e-12,
+                "registered C02 reference volume tolerance"
             );
         })
         .unwrap();

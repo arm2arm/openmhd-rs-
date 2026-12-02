@@ -529,6 +529,23 @@ This initial comparison released the four matching $16^3$ full periods
 and their independent endpoint checks.
 [Build, wide-fit replay, four raw probes and full-period selection](../../../tests/reference/m2c_oblique_wave/c02-compact-face-rates-f2e74fad28/verification.json)
 
+All four $16^3$ runs at the $T/256$ cap reached the full period.
+Independent reviews reproduced their initial states and passed all
+conservation, positivity, mean-field, GCL and projection checks. Every
+stage used the compact reconstruction without falling back.
+
+| Wave and motion | Limited linear magnetic error | Compact magnetic error |
+| --- | ---: | ---: |
+| Standing, fixed | 30.38% | 26.14% |
+| Travelling, fixed | 63.16% | 50.51% |
+| Standing, rigid | 57.65% | 45.60% |
+| Travelling, rigid | 74.50% | 63.42% |
+
+The regular refinement campaign carries these four results and uses
+both registered caps at $8^3$, $16^3$ and $32^3$. The $64^3$
+accuracy and convergence checks remain open.
+[Raw periods, independent outcomes and baseline links](../../../tests/reference/m2c_oblique_wave/c02-compact-face-periods-f2e74fad28/verification.json)
+
 ### Cost of the screened solve
 
 Each Krylov iteration in the screened induction solve applies the shared-face
@@ -702,6 +719,23 @@ volume and area differences, absolute metric differences in the unit
 box and absolute motion-rate differences must stay within $10^{-10}$.
 The motion comparison covers the face flux, cell volume and centroid
 rates and the area-vector and covariance derivatives.
+
+On the four-thread REANA allocation the all-pairs geometry took
+264.36 seconds and the indexed geometry took 1.25 seconds. The
+3,087 faces matched in vertex support and orientation. The measured
+differences in the exported volumes, areas, metrics and derivatives
+were zero. The periodic metric trial uses the indexed rebuild for
+the irregular 512-owner endpoint.
+[Timed geometry and motion-rate comparison](../../../tests/reference/m2c_oblique_wave/c02-indexed-shear-b9e4b70ec8/verification.json)
+
+The first reruns each emitted a complete two-stage ledger and 3,087
+shared-face exchanges. Their analytic endpoint writer then rejected a
+negative tetrahedron volume from rounded vertices after seven cells.
+The benchmark now uses the checked fan area $A_{\triangle}$ and bisector
+distance $d$ to evaluate $A_{\triangle} d / 3$ on those faces. The owner
+chart determines the triangle order. The exact reviewer still checks
+the full endpoint against independently reconstructed polygons.
+[Both complete ledgers and partial endpoint records](../../../tests/reference/m2c_oblique_wave/c02-first-step-reference-export-nonpass-e73d5e4481/verification.json)
 
 ### Measuring an evolved wave on its final mesh
 

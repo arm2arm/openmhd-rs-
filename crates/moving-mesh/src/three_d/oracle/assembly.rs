@@ -67,11 +67,11 @@ impl ClosedFace {
                 plane_distance: integral.distance,
                 polygon: integral.polygon,
                 covariance: integral.covariance,
+                local_fan: integral.local_fan,
             },
             right_translation,
             support: FaceSupport3 {
                 planes: left.support,
-                local_fan: integral.local_fan,
             },
         })
     }

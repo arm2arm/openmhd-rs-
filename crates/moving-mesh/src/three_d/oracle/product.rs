@@ -205,6 +205,7 @@ impl Product {
                 plane_distance: center[axis].abs(),
                 polygon,
                 covariance,
+                local_fan: None,
             },
             support,
         ))
@@ -269,10 +270,7 @@ impl HalfSpaceOracle3 {
                     chart_translation: f.normal.map(|n| -n * (2. * f.plane_distance)),
                 });
             faces.push(f);
-            support.push(FaceSupport3 {
-                planes: active,
-                local_fan: None,
-            });
+            support.push(FaceSupport3 { planes: active });
         }
         let length = domain.width.into_iter().fold(0.0, f64::max);
         let geometry = publish_geometry(domain, cells, faces, length, GeometryQuality3::default())?;
