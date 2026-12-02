@@ -241,6 +241,16 @@ words agree for the accepted clock in both runs. The volume replay
 uses that exact history to examine the next step at the registered cap.
 [Original failures and accepted stage records](../../../tests/reference/m2c_oblique_wave/c02-rigid-gcl-stop-06821edea9/verification.json)
 
+The independent replay kept the exact periodic product volume equal to
+one at both endpoints. With the original leading-bit half-gap conversion,
+the rounded volume sum changed by $5/2^{57}$. Dividing by the anchor cell
+volume gives $1.1368683772162397\times10^{-12}$, close to the native
+rejection. The nearest-even replay gave equal volume sums at the two
+endpoints. The product builder now rounds each exact dyadic half-gap to
+nearest-even. The native regression uses the original cap word and checks
+both Euler and Heun sweeps against the registered $10^{-12}$ limit.
+[Both independent replay results](../../../tests/reference/m2c_oblique_wave/c02-rigid-gcl-stop-06821edea9/volume-replay.json)
+
 Independent REANA diagnostics fitted the magnetic field, centroid potential
 and velocity to the analytic circular mode at both saved endpoints of all
 16 runs. Each fit used volume-weighted complex least squares against the

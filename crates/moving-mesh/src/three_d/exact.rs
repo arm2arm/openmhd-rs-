@@ -222,16 +222,60 @@ impl D {
         Ok(self.sub(other)?.sign.cmp(&0))
     }
 
+    fn significant_bits(&self) -> usize {
+        32 * (self.words.len() - 1) + (32 - self.words.last().unwrap().leading_zeros()) as usize
+    }
+
+    fn bit(&self, index: usize) -> bool {
+        self.words
+            .get(index / 32)
+            .is_some_and(|word| *word & (1_u32 << (index % 32)) != 0)
+    }
+
     fn leading(&self) -> (f64, i32) {
-        let bits = 32 * (self.words.len() - 1)
-            + (32 - self.words.last().unwrap().leading_zeros()) as usize;
+        let bits = self.significant_bits();
         let keep = bits.min(53);
         let shift = bits - keep;
         let mut value = 0_u64;
         for k in (shift..bits).rev() {
-            value = (value << 1) | u64::from((self.words[k / 32] >> (k % 32)) & 1);
+            value = (value << 1) | u64::from(self.bit(k));
         }
         (value as f64, self.exponent + shift as i32)
+    }
+
+    /// Round an exact dyadic once to binary64, choosing even at a tie.
+    /// A nonzero value outside the finite representable range rejects.
+    pub fn rounded_binary64(&self) -> Result<f64> {
+        if self.sign == 0 {
+            return Ok(0.);
+        }
+        let length = self.significant_bits();
+        let exponent = i64::from(self.exponent);
+        let mut quantum = (exponent + length as i64 - 53).max(-1074);
+        let dropped = (quantum - exponent).max(0) as usize;
+        let retained = (dropped..length)
+            .rev()
+            .fold(0_u64, |acc, k| (acc << 1) | u64::from(self.bit(k)));
+        let mut significand = retained << (exponent - quantum).max(0);
+        // The normalized nonzero integer has bit zero set. If at least
+        // two bits are discarded, a set guard bit has a sticky bit too.
+        if dropped > 0 && self.bit(dropped - 1) && (dropped > 1 || significand & 1 != 0) {
+            significand += 1;
+        }
+        if significand == 1_u64 << 53 {
+            significand >>= 1;
+            quantum += 1;
+        }
+        let biased = quantum + 1075;
+        if significand == 0 || biased >= 2047 {
+            return Err(GeometryError3::Unrepresentable("rounded dyadic output"));
+        }
+        let magnitude = if significand < 1_u64 << 52 {
+            significand
+        } else {
+            ((biased as u64) << 52) | (significand - (1_u64 << 52))
+        };
+        Ok(f64::from_bits(magnitude | (u64::from(self.sign < 0) << 63)))
     }
 
     /// Floating output only: top-53-bit truncation on each operand, ordinary
@@ -334,6 +378,39 @@ impl Point {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn dyadic_binary64_rounding_keeps_ties_sticky_bits_and_subnormals() {
+        let even = D::one();
+        let odd = D::from_f64(f64::from_bits(1_f64.to_bits() + 1));
+        let half_ulp = D::dyadic(1, 53);
+        let rounded = |x: D| x.rounded_binary64().unwrap().to_bits();
+        assert_eq!(rounded(even.add(&half_ulp).unwrap()), 1_f64.to_bits());
+        assert_eq!(rounded(odd.add(&half_ulp).unwrap()), 1_f64.to_bits() + 2);
+        assert_eq!(
+            rounded(even.add(&D::dyadic(3, 54)).unwrap()),
+            1_f64.to_bits() + 1
+        );
+        assert_eq!(
+            rounded(even.sub(&D::dyadic(1, 54)).unwrap()),
+            1_f64.to_bits()
+        );
+        let tiny = D::from_f64(f64::from_bits(1));
+        assert!(tiny.half().rounded_binary64().is_err());
+        assert_eq!(rounded(tiny.add(&tiny.half()).unwrap()), 2);
+        assert_eq!(
+            rounded(tiny.add(&tiny.half()).unwrap().neg()),
+            (1_u64 << 63) | 2
+        );
+        let normal = D::from_f64(f64::MIN_POSITIVE);
+        assert_eq!(
+            rounded(normal.sub(&tiny.half()).unwrap()),
+            f64::MIN_POSITIVE.to_bits()
+        );
+        let largest = D::from_f64(f64::MAX);
+        let carry = D::from_f64(f64::from_bits(1993_u64 << 52));
+        assert!(largest.add(&carry).unwrap().rounded_binary64().is_err());
+    }
 
     #[test]
     fn exact_cancellation_retains_below_binary64_ulp_terms() {
