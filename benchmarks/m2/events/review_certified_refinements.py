@@ -90,23 +90,31 @@ def refinement_knots(ticks, level, witnesses, windows):
     return sorted(knots)
 
 
-def split_trace(stream, paths, literal, pins):
-    """Check the acquired bytes and retain one sequential file per level for concurrent replay."""
-    digest = hashlib.sha256()
-
+def digesting_reader(stream, digest):
     def line():
         raw = stream.readline()
         digest.update(raw)
         return raw
+    return line
 
+
+def read_initial_clock(line, literal, initial_stdout):
     initial = b"".join(line() for _ in range(72))
-    require(hashlib.sha256(initial).hexdigest() == pins["initial_stdout"], "initial state from original run")
+    require(hashlib.sha256(initial).hexdigest() == initial_stdout, "initial state from original run")
     inspect_initial(literal, initial)
     owners = {r.split()[1] for r in initial.splitlines()[2:-1]}
     duration = contact.word_number(literal["dt"])
     ticks, by_tick, by_face = read_clock(line, duration, owners)
+    return initial, ticks, by_tick, by_face
+
+
+def split_trace(stream, paths, literal, pins):
+    """Check the acquired bytes and retain one sequential file per level for concurrent replay."""
+    digest = hashlib.sha256()
+    line = digesting_reader(stream, digest)
+    initial, ticks, by_tick, by_face = read_initial_clock(line, literal, pins["initial_stdout"])
     require(digest.hexdigest() == pins["calibration_stdout"], "same previously measured clock and witnesses")
-    windows = read_windows(line, by_face, ticks, duration)
+    windows = read_windows(line, by_face, ticks, contact.word_number(literal["dt"]))
     row = line()
     for level, path in zip(LEVELS, paths):
         marker = f"REFINEMENT_STEP {level}\n".encode()
@@ -283,26 +291,63 @@ def check_footer(rows, metrics, pairs):
     return decisions
 
 
+def independent_de(literal, roots, by_face, duration, ticks):
+    sites = literal["sites"]
+    de = sites[3]["id"].encode(), sites[4]["id"].encode(), (0, 0, 0)
+    _, b, c, _ = roots
+    velocity = [tuple(map(contact.word_number, s["velocity"])) for s in sites]
+    contact.roots_and_knots(["CLOCK", "48", "20", *map(str, roots)], lift(literal, F(0)), velocity, duration)
+    de_ticks = by_face.get(de, ())
+    require(len(de_ticks) == 1, "one independently bracketed D–E component")
+    exact_tag = F(de_ticks[0], ticks)
+    elapsed_tag = contact.rounded(duration * exact_tag) / duration
+    require(
+        all(F(b, 1 << 48) < t < F(c, 1 << 48) for t in (exact_tag, elapsed_tag))
+        and contact_area(lift(literal, duration * exact_tag)) > 0,
+        "independent interior D–E witness",
+    )
+    return de
+
+
+def read_schedules(line, ticks, witnesses, windows):
+    summary = {}
+    previous = set()
+    for level in LEVELS:
+        knots = refinement_knots(ticks, level, witnesses, windows)
+        require(previous <= set(knots), "three nested physical schedules")
+        row = line().split()
+        require(row == [b"REFINEMENT_SCHEDULE", *map(lambda x: str(x).encode(), (level, len(knots) - 1, ticks))],
+                "native schedule equals independently reconstructed clock")
+        gaps = [b - a for a, b in zip(knots, knots[1:])]
+        summary[level] = dict(intervals=len(gaps), smallest_gap=min(gaps), largest_gap=max(gaps))
+        previous = set(knots)
+    return summary
+
+
+def inspect_clock(stream, literal, pins):
+    digest = hashlib.sha256()
+    line = digesting_reader(stream, digest)
+    _, ticks, witnesses, by_face = read_initial_clock(line, literal, pins["initial_stdout"])
+    clock_sha256 = digest.hexdigest()
+    duration = contact.word_number(literal["dt"])
+    windows = read_windows(line, by_face, ticks, duration)
+    schedules = read_schedules(line, ticks, witnesses, windows)
+    require(not line() and digest.hexdigest() == pins["stdout"], "whole original guarded clock output")
+    de = independent_de(literal, pins["de_roots_48"], by_face, duration, ticks)
+    return dict(
+        schema="m2c-certified-clock-replay-v1", origins=pins, ticks=ticks,
+        inherited_clock_stdout=clock_sha256, schedules=schedules, de_tick=by_face[de][0],
+        declared_components=sum(map(len, by_face.values())), guarded_components=sum(w != (0, ticks) for w in windows),
+        planning_replay_passed=True,
+    )
+
+
 def inspect(stream, literal, pins):
     with TemporaryDirectory() as work:
         paths = [Path(work) / f"{level}.log" for level in LEVELS]
         initial, ticks, witnesses, by_face, windows, footer = split_trace(stream, paths, literal, pins)
         duration = contact.word_number(literal["dt"])
-        sites = literal["sites"]
-        de = sites[3]["id"].encode(), sites[4]["id"].encode(), (0, 0, 0)
-        a, b, c, d = pins["de_roots_48"]
-        contact.roots_and_knots(
-            ["CLOCK", "48", "20", *map(str, (a, b, c, d))],
-            lift(literal, F(0)), [tuple(map(contact.word_number, s["velocity"])) for s in sites], duration,
-        )
-        de_ticks = by_face.get(de, ())
-        require(len(de_ticks) == 1, "one independently bracketed D–E component")
-        exact_tag = F(de_ticks[0], ticks)
-        elapsed_tag = contact.rounded(duration * exact_tag) / duration
-        require(
-            all(F(b, 1 << 48) < t < F(c, 1 << 48) for t in (exact_tag, elapsed_tag)),
-            "independent interior D–E witness",
-        )
+        de = independent_de(literal, pins["de_roots_48"], by_face, duration, ticks)
         words = initial.splitlines()[1].split()
         scales = tuple(map(exact, words[5:])) + (exact(words[4]),) * 3 + (duration,)
         metrics = {level: {} for level in LEVELS}
@@ -332,12 +377,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("packet", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--clock", action="store_true")
     args = parser.parse_args()
     pins = json.loads((args.packet / "origins.json").read_bytes())
     selection = (args.packet / "selection.json").read_bytes()
     require(hashlib.sha256(selection).hexdigest() == pins["selection_sha256"], "original literal selection")
     with gzip.open(args.packet / "native.gz", "rb") as stream:
-        result = inspect(stream, json.loads(selection)["literal"], pins)
+        replay = inspect_clock if args.clock else inspect
+        result = replay(stream, json.loads(selection)["literal"], pins)
     with args.output.open("x", encoding="utf-8") as output:
         json.dump(result, output, sort_keys=True, indent=2, default=str, allow_nan=False)
         output.write("\n")

@@ -6,7 +6,7 @@ from io import BytesIO
 
 from compare_coupled_branches import Face, Step
 from review_certified_refinements import (
-    check_witnesses, compare_three, interval_header, read_clock, read_windows, refinement_knots,
+    check_witnesses, compare_three, interval_header, read_clock, read_schedules, read_windows, refinement_knots,
 )
 
 DIRECT = (b"A", b"B", (0, 0, 0))
@@ -100,6 +100,16 @@ class CertifiedRefinementReplayTests(unittest.TestCase):
             previous = candidate
         with self.assertRaisesRegex(ValueError, "same face and component"):
             read_windows(BytesIO(row).readline, {IMAGE: [witness]}, ticks, F(1))
+
+    def test_clock_summary_rejects_an_omitted_guard_interval(self):
+        ticks = 1 << 10
+        expected = b"REFINEMENT_SCHEDULE 8 256 1024\nREFINEMENT_SCHEDULE 9 512 1024\nREFINEMENT_SCHEDULE 10 1024 1024\n"
+        rows = read_schedules(BytesIO(expected).readline, ticks, {512: {DIRECT}}, [(0, ticks)])
+        self.assertEqual(rows[8], dict(intervals=256, smallest_gap=4, largest_gap=4))
+        self.assertEqual(rows[10], dict(intervals=1024, smallest_gap=1, largest_gap=1))
+        with self.assertRaisesRegex(ValueError, "independently reconstructed clock"):
+            read_schedules(BytesIO(expected.replace(b" 512 1024", b" 511 1024")).readline,
+                           ticks, {512: {DIRECT}}, [(0, ticks)])
 
     def test_finest_interval_cannot_straddle_a_middle_clock_knot(self):
         levels = [pieces(knots, F(0)) for knots in ([0, 4], [0, 2, 4], [0, 3, 4])]
