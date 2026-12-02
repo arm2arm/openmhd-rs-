@@ -471,6 +471,18 @@ entry point. They exercise imposed-mean rejection and retention of
 partial output after an interrupted evolution.
 [Compatibility executions and log hashes](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-compatibility.json).
 
+All six native controls passed on separate REANA workflows. The
+three Rust checks cover the periodic spline and literal triangle
+moments. The epoch driver preserved the imposed harmonic field
+within $1.22\times10^{-14}$, reproduced the prescribed gauge
+offset exactly, and rejected an incoming frame with a stale source
+time after one accepted epoch. At $t=3/5$ on the deforming $8^3$
+mesh, the native field and the independently measured spline and
+cellwise curl differed by at most $3.91\times10^{-18}$ in the
+magnetic field and $1.06\times10^{-17}$ in mean-face divergence.
+[Control results](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-control-results.json) ·
+[Control inputs and artifacts](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-control-evidence.tar.gz).
+
 F02 remains open against the registered sphere and tube rules. C01
 physical evolution is gated on F02 and the coupled-stage review.
 [Coupled-stage review](../../../docs/galaxy/M2C_C01_STAGE_REVIEW.md).
