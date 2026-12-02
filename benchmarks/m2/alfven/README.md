@@ -233,6 +233,15 @@ four-resolution ladders will determine the spatial verdict.
 [Coarse measurements](../../../tests/reference/m2c_oblique_wave/c02-regular-coarse-06821edea9/coarse-wave-results.json) ·
 [Verified $32^3$ release](../../../tests/reference/m2c_oblique_wave/c02-regular-coarse-06821edea9/n32-release.json)
 
+The original rigid standing wave at the $T/1024$ cap reached its full
+period on $32^3$ cells. The independent physical review passed. Its final
+relative magnetic error was 14.40%, down from 57.65% on the matching
+$16^3$ run. A separate fit found that the magnetic mode amplitude fell
+from 98.88% of the analytic value to 85.47%, with a final phase lag of
+0.0204 radians. The $64^3$ endpoint is still required for the registered
+order and finest-error comparisons.
+[Full original trace and both independent reviews](../../../tests/reference/m2c_oblique_wave/c02-rigid-standing-1024-06821edea9/verification.json)
+
 The original travelling and standing rigid $32^3$ runs with the
 $T/512$ cap both stopped after 154 accepted steps at time 0.0803872.
 The same lowest-ID cell exceeded the normalized GCL limit of $10^{-12}$
