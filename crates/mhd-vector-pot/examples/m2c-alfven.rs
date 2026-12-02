@@ -15,10 +15,12 @@ use moving_mesh::three_d::{
     operator_mesh::{CellId, OperatorMesh3},
 };
 use std::collections::BTreeMap;
+use std::fs;
 use std::io::{self, Write};
 use std::time::{Duration, Instant};
 
 const PATH_IMAGE_BUDGET: usize = 100_000;
+const METRIC_WINDOW_CHECKPOINT: &str = "m2c-oblique-metric-window-v1";
 
 fn words(out: &mut impl Write, values: impl IntoIterator<Item = f64>) -> io::Result<()> {
     for v in values {
@@ -95,7 +97,7 @@ fn snapshot(
     Ok(())
 }
 
-enum Selection {
+enum Selection<'a> {
     Initial,
     Evolve(u32, CoupledMethods3),
     Boost(u32, Vec3),
@@ -106,6 +108,61 @@ enum Selection {
     GeometryClock(u32),
     GeometryDeparture,
     MetricEvent(u32, u8, bool),
+    MetricCheckpoint {
+        cap: u32,
+        level: u8,
+        from: Option<&'a str>,
+        output: &'a str,
+    },
+}
+
+struct WindowCheckpoint<'a> {
+    case: [u8; 32],
+    from: Option<[u8; 32]>,
+    output: &'a str,
+    window: u64,
+}
+
+fn window_identity(wave: ObliqueWave3, cap: u32, catalog: &str) -> [u8; 32] {
+    mhd_io::digest(&[
+        METRIC_WINDOW_CHECKPOINT.as_bytes(),
+        &[u8::from(wave == ObliqueWave3::Standing)],
+        &cap.to_le_bytes(),
+        &mhd_io::digest(&[catalog.as_bytes()]),
+    ])
+}
+
+fn restore_window(state: &[u8], case: &[u8; 32]) -> Result<(PeriodicMhd3, u64)> {
+    let (sim, metadata) = PeriodicMhd3::from_checkpoint(state)?;
+    let mut r = mhd_io::Decoder::new(&metadata);
+    if r.string()? != METRIC_WINDOW_CHECKPOINT || r.bytes()? != case {
+        return Err("checkpoint belongs to a different metric wave case".into());
+    }
+    let window = r.u64()?;
+    let level = r.u64()?;
+    let time = r.float()?;
+    r.finish()?;
+    if window == 0
+        || level != 10
+        || !(0. < time && time < ObliqueWave3::end_time())
+        || sim.time().to_bits() != time.to_bits()
+        || sim.magnetic_reconstruction() != MagneticReconstruction3::PeriodicMetric
+        || sim.face_reconstruction() != FaceReconstruction3::LimitedLinear
+        || sim.induction_transport() != InductionTransport3::LinearUpwind
+    {
+        return Err("checkpoint is not a complete finest metric window before the end time".into());
+    }
+    let next = window
+        .checked_add(1)
+        .ok_or("metric window ordinal overflow")?;
+    Ok((sim, next))
+}
+
+fn hexadecimal(out: &mut impl Write, bytes: &[u8]) -> io::Result<()> {
+    for byte in bytes {
+        write!(out, "{byte:02x}")?;
+    }
+    Ok(())
 }
 
 fn geometry_departure(
@@ -304,6 +361,10 @@ fn event_clock(
     )?;
     out.flush()?;
     let plan = plan(clock, EVENT_LIMITS)?;
+    record_event_plan(out, &plan)
+}
+
+fn record_event_plan(out: &mut impl Write, plan: &CertifiedEventPlan3) -> Result<()> {
     writeln!(
         out,
         "EVENT_PLAN {} {}",
@@ -346,11 +407,15 @@ fn metric_event(
     cap_count: u32,
     level: u8,
     full_window: bool,
+    checkpoint: Option<WindowCheckpoint<'_>>,
 ) -> Result<()> {
     let cfl = sim.timestep_limit();
     let cap = ObliqueWave3::end_time() / f64::from(cap_count);
-    let clock = DyadicClock3::new(sim.time(), cap.min(cfl), 1.)?;
-    let profile = if full_window {
+    let duration = cap.min(cfl).min(ObliqueWave3::end_time() - sim.time());
+    let clock = DyadicClock3::new(sim.time(), duration, 1.)?;
+    let profile = if checkpoint.is_some() {
+        "m2c-oblique-metric-event-checkpoint-v1"
+    } else if full_window {
         "m2c-oblique-metric-event-window-v1"
     } else {
         "m2c-oblique-metric-event-step-v1"
@@ -363,6 +428,18 @@ fn metric_event(
     )?;
     snapshot(out, sim, wave, 0, [0.; 3])?;
     let plan = sim.plan_certified_event_indexed_witnesses(clock, EVENT_LIMITS)?;
+    if let Some(record) = &checkpoint {
+        write!(out, "EVENT_WINDOW_BEGIN {} ", record.window)?;
+        if let Some(parent) = record.from {
+            hexadecimal(out, &parent)?;
+        } else {
+            write!(out, "-")?;
+        }
+        writeln!(out)?;
+        write!(out, "CLOCK {} {}", clock.fraction_bits(), clock.ticks())?;
+        words(out, [sim.time(), cfl, cap, duration])?;
+        record_event_plan(out, &plan)?;
+    }
     let mut branch = sim.certified_event_branch(level, &plan)?;
     let intervals = plan.refinement_intervals(level)?;
     let steps = if full_window { intervals } else { 1 };
@@ -381,6 +458,22 @@ fn metric_event(
         }
         write!(out, "EVENT_WINDOW_END {steps} {last_tick}")?;
         words(out, [branch.state().time()])?;
+    }
+    if let Some(record) = checkpoint {
+        out.flush()?;
+        let mut metadata = mhd_io::Encoder::new();
+        metadata.string(METRIC_WINDOW_CHECKPOINT);
+        metadata.bytes(&record.case);
+        metadata.u64(record.window);
+        metadata.u64(u64::from(level));
+        metadata.float(branch.state().time());
+        let state = branch.state().checkpoint_bytes(&metadata.finish())?;
+        let mut file = fs::File::create_new(record.output)?;
+        file.write_all(&state)?;
+        file.sync_all()?;
+        write!(out, "EVENT_CHECKPOINT {} {} ", record.window, state.len())?;
+        hexadecimal(out, &mhd_io::digest(&[&state]))?;
+        writeln!(out)?;
     }
     out.flush()?;
     Ok(())
@@ -545,8 +638,9 @@ fn calibrate_compact(
     Ok(())
 }
 
-fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<()> {
-    let catalog = motion_io::read_catalog(catalog_path).map_err(|e| e.to_string())?;
+fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection<'_>) -> Result<()> {
+    let catalog_text = fs::read_to_string(catalog_path)?;
+    let catalog = motion_io::parse_catalog(&catalog_text).map_err(|e| e.to_string())?;
     if catalog
         .flow
         .values()
@@ -608,21 +702,47 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
             face: FaceReconstruction3::CompactCellAverages,
             ..CoupledMethods3::default()
         },
-        Selection::MetricEvent(_, _, _) => CoupledMethods3 {
+        Selection::MetricEvent(_, _, _) | Selection::MetricCheckpoint { .. } => CoupledMethods3 {
             magnetic: MagneticReconstruction3::PeriodicMetric,
             ..CoupledMethods3::default()
         },
         _ => CoupledMethods3::default(),
     };
     let start = Instant::now();
-    let mut sim = PeriodicMhd3::from_conserved_integrals_with_methods(
-        catalog.domain,
-        &catalog.generators,
-        velocity,
-        model,
-        methods,
-        |g, owner| Ok(wave.sample_boosted(g, owner, 0., boost)?.state),
-    )?;
+    let initialize = || {
+        PeriodicMhd3::from_conserved_integrals_with_methods(
+            catalog.domain,
+            &catalog.generators,
+            velocity,
+            model,
+            methods,
+            |g, owner| Ok(wave.sample_boosted(g, owner, 0., boost)?.state),
+        )
+    };
+    if let Selection::MetricCheckpoint {
+        cap,
+        level,
+        from,
+        output,
+    } = selection
+    {
+        let case = window_identity(wave, cap, &catalog_text);
+        let (sim, window, parent) = if let Some(parent) = from {
+            let data = fs::read(parent)?;
+            let (sim, window) = restore_window(&data, &case)?;
+            (sim, window, Some(mhd_io::digest(&[&data])))
+        } else {
+            (initialize()?, 1, None)
+        };
+        let checkpoint = WindowCheckpoint {
+            case,
+            from: parent,
+            output,
+            window,
+        };
+        return metric_event(&mut out, &sim, wave, cap, level, true, Some(checkpoint));
+    }
+    let mut sim = initialize()?;
     let caps = match selection {
         Selection::Initial => None,
         Selection::Evolve(count, _) | Selection::Boost(count, _) => Some(count),
@@ -642,10 +762,12 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
             );
         }
         Selection::MetricEvent(cap, level, full_window) => {
-            return metric_event(&mut out, &sim, wave, cap, level, full_window);
+            return metric_event(&mut out, &sim, wave, cap, level, full_window, None);
         }
-        Selection::GeometryClock(_) | Selection::GeometryDeparture => {
-            return Err("geometry clock must precede fluid construction".into());
+        Selection::GeometryClock(_)
+        | Selection::GeometryDeparture
+        | Selection::MetricCheckpoint { .. } => {
+            return Err("selected command must precede direct fluid construction".into());
         }
     };
     let end = ObliqueWave3::end_time();
@@ -750,6 +872,15 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
     snapshot(&mut out, &sim, wave, step, boost)
 }
 
+fn metric_window_args(count: &str, level: &str) -> Result<(u32, u8)> {
+    let count = count.parse()?;
+    let level = level.parse()?;
+    if count == 0 || !(8..=10).contains(&level) {
+        return Err("positive cap count and event refinement level 8 through 10 required".into());
+    }
+    Ok((count, level))
+}
+
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let (wave, catalog, threads, selection) =
@@ -775,12 +906,21 @@ fn main() -> Result<()> {
             [mode, wave, catalog, threads, count, level]
                 if matches!(mode.as_str(), "metric-event-step" | "metric-event-window") =>
             {
-                let cap: u32 = count.parse()?;
-                let level: u8 = level.parse()?;
-                if cap == 0 || !(8..=10).contains(&level) {
-                    return Err("positive cap count and event refinement level 8 through 10 required".into());
-                }
+                let (cap, level) = metric_window_args(count, level)?;
                 (wave, catalog, threads, Selection::MetricEvent(cap, level, mode == "metric-event-window"))
+            }
+            [mode, wave, catalog, threads, count, level, output]
+                if mode == "metric-event-checkpoint" =>
+            {
+                let (cap, level) = metric_window_args(count, level)?;
+                (wave, catalog, threads, Selection::MetricCheckpoint { cap, level, from: None, output })
+            }
+            [mode, wave, catalog, threads, count, level, input, output]
+                if mode == "metric-event-resume" =>
+            {
+                let (cap, level) = metric_window_args(count, level)?;
+                let checkpoint = Selection::MetricCheckpoint { cap, level, from: Some(input), output };
+                (wave, catalog, threads, checkpoint)
             }
             [mode, wave, catalog, threads, count, steps] if mode == "calibrate-compact-cell-averages-v1" => {
                 let cap: u32 = count.parse()?;
@@ -840,7 +980,7 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, selection)
             }
             _ => return Err(
-                "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Metric-event-step and metric-event-window take CAP_COUNT LEVEL. Calibrate-compact-cell-averages-v1 takes CAP_COUNT STEPS. Evolve-compact-cell-averages-boost-v1 takes CAP_COUNT BOOST"
+                "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Metric-event-step and metric-event-window take CAP_COUNT LEVEL. Metric-event-checkpoint takes CAP_COUNT LEVEL OUTPUT, and metric-event-resume takes CAP_COUNT LEVEL INPUT OUTPUT. Calibrate-compact-cell-averages-v1 takes CAP_COUNT STEPS. Evolve-compact-cell-averages-boost-v1 takes CAP_COUNT BOOST"
                     .into(),
             ),
         };

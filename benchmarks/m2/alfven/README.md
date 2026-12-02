@@ -832,6 +832,19 @@ the terminal tick. One such window covers one capped timestep of the
 wave. The separate `metric-event-step` command still captures the first
 interval with the original trace format.
 
+To prepare another capped interval, use
+`m2c-alfven metric-event-checkpoint WAVE CATALOG THREADS CAP_COUNT LEVEL OUTPUT`.
+The driver records the clock and its exact face witnesses in the native
+stream and writes the branch endpoint to a fresh checkpoint file
+only after every interval completes. The final record gives the file
+length and SHA-256. A level-ten checkpoint can be read with
+`m2c-alfven metric-event-resume WAVE CATALOG THREADS CAP_COUNT LEVEL INPUT OUTPUT`.
+The restart requires the same executable, wave, cap count and catalog
+bytes. The solver rebuilds the mesh and checks the derived state before
+advancing the next window from the saved physical time. The checkpoint
+is eligible for scientific use after the independent coverage and
+physical exchange comparisons of the three refinements pass.
+
 Both regular shear waves completed 103 of the 256 level-eight intervals.
 The next interval returned `SingularIntersection`. Two independent
 initialization probes used the same executable and the exact positions
