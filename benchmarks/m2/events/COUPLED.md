@@ -287,3 +287,12 @@ checks the sign on each intervening interval and at each root, and
 derives the positive time components for every static and moving face.
 It then checks the complete clock inventory and the positive-area
 witnesses on the rounded generator clouds. [Independent census](review_single_moving_site.py)
+
+The event commit interface passed three independent REANA controls on
+`9e600aa8c8`. They reproduced the private refinement and stage
+ledger results. The commit control checked the correction directly
+against the face and both endpoint volumes. It also checked that a
+failed recorder, a declined review and a stale plan preserve the
+accepted state, and that successful review commits the finest
+checkpoint byte for byte.
+[Build and control results](../../../tests/reference/m2c_oblique_wave/c02-atomic-event-9e600aa8c8/verification.json)

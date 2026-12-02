@@ -233,6 +233,14 @@ four-resolution ladders will determine the spatial verdict.
 [Coarse measurements](../../../tests/reference/m2c_oblique_wave/c02-regular-coarse-06821edea9/coarse-wave-results.json) ·
 [Verified $32^3$ release](../../../tests/reference/m2c_oblique_wave/c02-regular-coarse-06821edea9/n32-release.json)
 
+The original travelling and standing rigid $32^3$ runs with the
+$T/512$ cap both stopped after 154 accepted steps at time 0.0803872.
+The same lowest-ID cell exceeded the normalized GCL limit of $10^{-12}$
+with residual $1.1368649077692875\times10^{-12}$. The retained stage
+words agree for the accepted clock in both runs. The volume replay
+uses that exact history to examine the next step at the registered cap.
+[Original failures and accepted stage records](../../../tests/reference/m2c_oblique_wave/c02-rigid-gcl-stop-06821edea9/verification.json)
+
 Independent REANA diagnostics fitted the magnetic field, centroid potential
 and velocity to the analytic circular mode at both saved endpoints of all
 16 runs. Each fit used volume-weighted complex least squares against the
