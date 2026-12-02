@@ -2,6 +2,17 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## M2c checkpoint (2026-12-02, scoped F02 qualification)
+
+The named characteristic transport profile passed the 144 periodic sphere and
+tube crossings and all 48 three-resolution comparisons. The 130 new native
+runs have separate independent reviews, and the 14 carried results retain
+their original identities. Conservative sphere orders are 3.008–3.183. All 36
+tube families show strict decrease on both refinements. The scope is
+periodic prescribed kinematic transport. C01 follows with six smooth
+uniform trajectories and the 69-cell topology-changing trajectory.
+[Scoped decision](../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-qualification.json) · [Original and revised campaigns](../benchmarks/m2/advection/COMPACT_FIELDS.md).
+
 ## M2c checkpoint (2026-12-02, compact-field transport)
 
 F02 ran the 144 independent low-dissipation crossings released after PR #72.
