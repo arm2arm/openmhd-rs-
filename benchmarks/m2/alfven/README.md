@@ -889,6 +889,12 @@ meet \(10^{-8}\), alongside the existing positivity, GCL, projection,
 mean-field and budget checks. The analytic potential uses the base
 spatial representative at \(x-bt\); the pair gate measures gas and B.
 
+All twelve regular-mesh runs completed. Eight independent pair reviews
+passed, with the largest normalized difference at either endpoint
+\(3.43\times10^{-13}\). The qualification covers both registered boosts
+of the regular fixed and rigid \(8^3\) compact waves at \(T/128\).
+[Native traces, controls and independent pair reviews](../../../tests/reference/m2c_oblique_wave/c02-b01-regular-1ffe723419/verification.json)
+
 ### Stationary geometry reuse
 
 A fixed-mesh step can retain its validated geometry, polygon rates, curl,
