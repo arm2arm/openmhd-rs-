@@ -204,6 +204,18 @@ python3 -B benchmarks/m2/alfven/evolution_inputs.py prepare 8 regular rigid \
   tests/reference/m2c_oblique_wave/1ef448a3a0/fixed-n8-catalogs.json prepared-rigid-8
 ```
 
+### First evolving fixed and rigid wave cases
+
+The scoped C01 qualification released all 16 registered $8^3$ fixed and
+rigid cases. These cover both mesh families, standing and travelling waves,
+and both timestep caps. Each case has a distinct REANA workflow and the
+exact prepared catalog and resource declaration. The frozen independent
+wave reviewer resolved the original geometry-reference modules before
+the physical jobs were released. The launch archive also retains the
+earlier import failure that identified the missing dependency.
+Convergence and coupled deforming geometry remain separate gates.
+[Verified wave launch and prerequisites](../../../tests/reference/m2c_oblique_wave/c02-n8-fixed-rigid-release-06821edea9/release.json)
+
 ### Geometry over the timestep
 
 The fixed-support certificate follows each exact vertex of the initial cell

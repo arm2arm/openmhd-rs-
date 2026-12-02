@@ -1,0 +1,456 @@
+{
+  "archive": {
+    "bytes": 10245,
+    "members": {
+      "registered-cases.json": {
+        "bytes": 45994,
+        "sha256": "aabc31e0ce7821b8e6e4abcc40edc3fdb66ff02fec1f94e226d05e4eef48d7a7"
+      },
+      "release-prerequisites.json": {
+        "bytes": 343,
+        "sha256": "c340d38eed1c3b9e0393a259db09dab4212d7a0a7b87c825e2ac1cd7c00c9ecb"
+      },
+      "reviewer/failed-import-backend.json": {
+        "bytes": 1936,
+        "sha256": "2e0771959fa9663fb52e8ca7d56b05234ac3389e2a61ff980d80280c372875c5"
+      },
+      "reviewer/failed-import-terminal.json": {
+        "bytes": 195,
+        "sha256": "97c64a1499b80e65b67ecc8906128cd26615b5f08aefc224494e5df03d39c73a"
+      },
+      "reviewer/import.json": {
+        "bytes": 1121,
+        "sha256": "b7f28201e2377d89bffe9acb57291b02af4c22bc0eb789d51280da759b61388f"
+      },
+      "reviewer/terminal.json": {
+        "bytes": 197,
+        "sha256": "63dfc0613dcdf070c1625efba9e637b32b860342c707a84d38ffbd34b0dbfe6b"
+      },
+      "reviewer/verified.json": {
+        "bytes": 1667,
+        "sha256": "b05cbdbe988fc5a2eb5dabca17ae603c7d83c99a2dee2bc0e023323964b8a39c"
+      },
+      "waves/n8-jitter-fixed-standing-128/id.json": {
+        "bytes": 120,
+        "sha256": "10107d2d8eeaadd597aa197567fe62e7a8f83c48ba8c61aa3f115e0c33d6772d"
+      },
+      "waves/n8-jitter-fixed-standing-128/inputs.json": {
+        "bytes": 1130,
+        "sha256": "38130d72d30fe168f5f2c6a0b620e3739492ac46e516230a7d976862dbd52886"
+      },
+      "waves/n8-jitter-fixed-standing-128/stage/case.json": {
+        "bytes": 715,
+        "sha256": "39c1a3ad179c99802e97a63e446c5bbc38d5f32e1279839525b16f02a77fde61"
+      },
+      "waves/n8-jitter-fixed-standing-128/stage/catalog.json": {
+        "bytes": 617,
+        "sha256": "887da196ce3bafaf0de3333f843deb38d39693b0cb43e4316fc7d2fbbe7af09b"
+      },
+      "waves/n8-jitter-fixed-standing-128/stage/reana.yaml": {
+        "bytes": 931,
+        "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+      },
+      "waves/n8-jitter-fixed-standing-128/verified-start.json": {
+        "bytes": 345,
+        "sha256": "c21b8187feb26ed6e47fc4cf372acbc08d579cef5c5110cdd1fbc7b0302ffe29"
+      },
+      "waves/n8-jitter-fixed-standing-256/id.json": {
+        "bytes": 120,
+        "sha256": "310e489709ddd122cf5f3def1fa36bf7fc37506793368d55cbdd41fce06b7d5f"
+      },
+      "waves/n8-jitter-fixed-standing-256/inputs.json": {
+        "bytes": 1130,
+        "sha256": "d0c262af6da19eb28c62723ed86e87169376be8eb4ee5de1e21f1f062ca6d7ae"
+      },
+      "waves/n8-jitter-fixed-standing-256/stage/case.json": {
+        "bytes": 715,
+        "sha256": "c232c78a188ad9b38cfa5789e9b032d594bf9733011363d01ff7a5043f56484d"
+      },
+      "waves/n8-jitter-fixed-standing-256/stage/catalog.json": {
+        "bytes": 617,
+        "sha256": "887da196ce3bafaf0de3333f843deb38d39693b0cb43e4316fc7d2fbbe7af09b"
+      },
+      "waves/n8-jitter-fixed-standing-256/stage/reana.yaml": {
+        "bytes": 931,
+        "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+      },
+      "waves/n8-jitter-fixed-standing-256/verified-start.json": {
+        "bytes": 345,
+        "sha256": "ad70c377f770cc65c6fd92a0e13b096b7f2f3d216bf87400ee85e485c8b6cf84"
+      },
+      "waves/n8-jitter-fixed-travelling-128/id.json": {
+        "bytes": 122,
+        "sha256": "218f4f1a2d05ba643696d90b55cacb6bed94814670f0f254736c0d37744e0e0e"
+      },
+      "waves/n8-jitter-fixed-travelling-128/inputs.json": {
+        "bytes": 1130,
+        "sha256": "66969aa7e841d61ea6a1146d3d6428f70899e9a5b2c94b9e93ee6caa18cdc2d9"
+      },
+      "waves/n8-jitter-fixed-travelling-128/stage/case.json": {
+        "bytes": 719,
+        "sha256": "edf09eedecc3fd56299984c80d247728cb37fa8e2e827abbb870e61fa2f93a4b"
+      },
+      "waves/n8-jitter-fixed-travelling-128/stage/catalog.json": {
+        "bytes": 617,
+        "sha256": "887da196ce3bafaf0de3333f843deb38d39693b0cb43e4316fc7d2fbbe7af09b"
+      },
+      "waves/n8-jitter-fixed-travelling-128/stage/reana.yaml": {
+        "bytes": 931,
+        "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+      },
+      "waves/n8-jitter-fixed-travelling-128/verified-start.json": {
+        "bytes": 347,
+        "sha256": "09d0a8378913942c8b0615e9be6f6eb54c14b87d4ef5b20a9a419a71c4e739fc"
+      },
+      "waves/n8-jitter-fixed-travelling-256/id.json": {
+        "bytes": 122,
+        "sha256": "3ba1f5751818a10301d4508dd9370ce72200bdc014d6f4e5f3aa5bdbdda99903"
+      },
+      "waves/n8-jitter-fixed-travelling-256/inputs.json": {
+        "bytes": 1130,
+        "sha256": "653b3d13f082511fec6d4eb5929c2bbe30002a4cdfcaf92628aefcf394c726d2"
+      },
+      "waves/n8-jitter-fixed-travelling-256/stage/case.json": {
+        "bytes": 719,
+        "sha256": "81c350d80a73bb96b55d2255aca8d39f838905e24ccf8c015a83bd02855666d8"
+      },
+      "waves/n8-jitter-fixed-travelling-256/stage/catalog.json": {
+        "bytes": 617,
+        "sha256": "887da196ce3bafaf0de3333f843deb38d39693b0cb43e4316fc7d2fbbe7af09b"
+      },
+      "waves/n8-jitter-fixed-travelling-256/stage/reana.yaml": {
+        "bytes": 931,
+        "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+      },
+      "waves/n8-jitter-fixed-travelling-256/verified-start.json": {
+        "bytes": 347,
+        "sha256": "47ccbe306494c6b798f6879220701305db29f54aeb3f89d1bb33074a4d91a934"
+      },
+      "waves/n8-jitter-rigid-standing-128/id.json": {
+        "bytes": 120,
+        "sha256": "4493c65cdb7cf9dfa5e9cc308d59e730ba47fe19374ca40f44a913d809a815c9"
+      },
+      "waves/n8-jitter-rigid-standing-128/inputs.json": {
+        "bytes": 1130,
+        "sha256": "35da4978a42327d8feacf49762bdc44b034c38a821d2647ba3b32a78b2e66722"
+      },
+      "waves/n8-jitter-rigid-standing-128/stage/case.json": {
+        "bytes": 715,
+        "sha256": "010a9867cb505e8a4e1205e4c407ce36bbd3f1aa451c9ded67aba5a558084424"
+      },
+      "waves/n8-jitter-rigid-standing-128/stage/catalog.json": {
+        "bytes": 617,
+        "sha256": "3430f77c3467b9b1110758646c3f663bdd607b72c2adfd11e8231dc5920829d5"
+      },
+      "waves/n8-jitter-rigid-standing-128/stage/reana.yaml": {
+        "bytes": 931,
+        "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+      },
+      "waves/n8-jitter-rigid-standing-128/verified-start.json": {
+        "bytes": 345,
+        "sha256": "0a58f1f6707a8bb8951f186510fdba60219801331271df1fd44532620c38403f"
+      },
+      "waves/n8-jitter-rigid-standing-256/id.json": {
+        "bytes": 120,
+        "sha256": "07c2e1f13575ac2bdbf7ab43dc83079525f32bcba495864dff21dc35e641442a"
+      },
+      "waves/n8-jitter-rigid-standing-256/inputs.json": {
+        "bytes": 1130,
+        "sha256": "1af7debcf8d1b3532025ec02e30e64549e7a96437d4a64731de68917a21f797a"
+      },
+      "waves/n8-jitter-rigid-standing-256/stage/case.json": {
+        "bytes": 715,
+        "sha256": "55b8e6aa3c53f7e5090ab114ddfa83d1502d561f581aad69e06bee75edeb38cf"
+      },
+      "waves/n8-jitter-rigid-standing-256/stage/catalog.json": {
+        "bytes": 617,
+        "sha256": "3430f77c3467b9b1110758646c3f663bdd607b72c2adfd11e8231dc5920829d5"
+      },
+      "waves/n8-jitter-rigid-standing-256/stage/reana.yaml": {
+        "bytes": 931,
+        "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+      },
+      "waves/n8-jitter-rigid-standing-256/verified-start.json": {
+        "bytes": 345,
+        "sha256": "0275cff081b5a4148e0dcf6603a958eb67a934c924a1f32794b503ff83743630"
+      },
+      "waves/n8-jitter-rigid-travelling-128/id.json": {
+        "bytes": 122,
+        "sha256": "0130694808828c7e08c7e2e014f1467406649dc8b8c6c45913997564062dc172"
+      },
+      "waves/n8-jitter-rigid-travelling-128/inputs.json": {
+        "bytes": 1130,
+        "sha256": "efcbebf96f4387459742ee1b96e2151b15f718146e276f30fd98f0e13a1a26cc"
+      },
+      "waves/n8-jitter-rigid-travelling-128/stage/case.json": {
+        "bytes": 719,
+        "sha256": "8e25349f5d07c56513e578e1e4c62e54e18c513d1d2f05839ba54bdfc249a673"
+      },
+      "waves/n8-jitter-rigid-travelling-128/stage/catalog.json": {
+        "bytes": 617,
+        "sha256": "3430f77c3467b9b1110758646c3f663bdd607b72c2adfd11e8231dc5920829d5"
+      },
+      "waves/n8-jitter-rigid-travelling-128/stage/reana.yaml": {
+        "bytes": 931,
+        "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+      },
+      "waves/n8-jitter-rigid-travelling-128/verified-start.json": {
+        "bytes": 347,
+        "sha256": "6b995355bd08d52b09c80093fe507612079922d91a78ffd0f7a92d3a4cbb9690"
+      },
+      "waves/n8-jitter-rigid-travelling-256/id.json": {
+        "bytes": 122,
+        "sha256": "278143d62de7dcd61a1498116f36ae387720222f0544539ed7b459c5f3d3fd6c"
+      },
+      "waves/n8-jitter-rigid-travelling-256/inputs.json": {
+        "bytes": 1130,
+        "sha256": "e30dfe60ea8c943f3d68e2c15c10228f95d9dd150b2a31adf21c6fcf9e0749a1"
+      },
+      "waves/n8-jitter-rigid-travelling-256/stage/case.json": {
+        "bytes": 719,
+        "sha256": "66db9028c9c3c6a437f1c85aee1e49ea5b5bc1cfc2e81f5eaa98df07849a24e4"
+      },
+      "waves/n8-jitter-rigid-travelling-256/stage/catalog.json": {
+        "bytes": 617,
+        "sha256": "3430f77c3467b9b1110758646c3f663bdd607b72c2adfd11e8231dc5920829d5"
+      },
+      "waves/n8-jitter-rigid-travelling-256/stage/reana.yaml": {
+        "bytes": 931,
+        "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+      },
+      "waves/n8-jitter-rigid-travelling-256/verified-start.json": {
+        "bytes": 347,
+        "sha256": "3281ff51aae2440e74eb24be0b7287754ee1ade97f25a1ebdf7c172a8af571d0"
+      },
+      "waves/n8-regular-fixed-standing-128/id.json": {
+        "bytes": 121,
+        "sha256": "bb9474189c09811b7833f65cd80c85c2cda8790f14e188bf9dea34911cb99c8c"
+      },
+      "waves/n8-regular-fixed-standing-128/inputs.json": {
+        "bytes": 1130,
+        "sha256": "fcd285ca0ad31db07724fed9084dbabf777e833eb621634fc54ac1e458aad4d5"
+      },
+      "waves/n8-regular-fixed-standing-128/stage/case.json": {
+        "bytes": 716,
+        "sha256": "82df788ee80d2c1954ae0143c84e37b99ccf3519e346b603b7daf04c85918dcd"
+      },
+      "waves/n8-regular-fixed-standing-128/stage/catalog.json": {
+        "bytes": 618,
+        "sha256": "7fc519eb2ceb50454fc70e4006e368d321ba54eaa05aa1f87881196993edfc28"
+      },
+      "waves/n8-regular-fixed-standing-128/stage/reana.yaml": {
+        "bytes": 931,
+        "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+      },
+      "waves/n8-regular-fixed-standing-128/verified-start.json": {
+        "bytes": 346,
+        "sha256": "c4b9c005c732e0313b03394e2cea25b75327caacf02b80e3f8d29f1be28fc1e3"
+      },
+      "waves/n8-regular-fixed-standing-256/id.json": {
+        "bytes": 121,
+        "sha256": "c68e2d5de597c35580926a7ab1930c17adf5124ccb1f32ec128a2ad434ebc830"
+      },
+      "waves/n8-regular-fixed-standing-256/inputs.json": {
+        "bytes": 1130,
+        "sha256": "eaf41b60d52c42ca80b5119eaa540699b651204917cb60d9f752bc1a3e1fdd4e"
+      },
+      "waves/n8-regular-fixed-standing-256/stage/case.json": {
+        "bytes": 716,
+        "sha256": "cbdec2c5ef76e19021d5e658e0197c8c87ef768f8b7c761fe275252d9236a2ca"
+      },
+      "waves/n8-regular-fixed-standing-256/stage/catalog.json": {
+        "bytes": 618,
+        "sha256": "7fc519eb2ceb50454fc70e4006e368d321ba54eaa05aa1f87881196993edfc28"
+      },
+      "waves/n8-regular-fixed-standing-256/stage/reana.yaml": {
+        "bytes": 931,
+        "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+      },
+      "waves/n8-regular-fixed-standing-256/verified-start.json": {
+        "bytes": 346,
+        "sha256": "acc2cb76bc92d8d79113c909f48babbd4c33e825ac3fe18ec12db1c64a2a019d"
+      },
+      "waves/n8-regular-fixed-travelling-128/id.json": {
+        "bytes": 123,
+        "sha256": "5f7fa7d61de3f894334aac853a57cad5420c24422a0a02dfe900f8be5e4f00dd"
+      },
+      "waves/n8-regular-fixed-travelling-128/inputs.json": {
+        "bytes": 1130,
+        "sha256": "d5f01fdfd05eaacf6da18a953a85aaea88f14ca060062d4f7db07c808793f577"
+      },
+      "waves/n8-regular-fixed-travelling-128/stage/case.json": {
+        "bytes": 720,
+        "sha256": "02d5d9d93cc93bf01cfc7a1059535648c7e3d2103626315de099883ae0f9e3f6"
+      },
+      "waves/n8-regular-fixed-travelling-128/stage/catalog.json": {
+        "bytes": 618,
+        "sha256": "7fc519eb2ceb50454fc70e4006e368d321ba54eaa05aa1f87881196993edfc28"
+      },
+      "waves/n8-regular-fixed-travelling-128/stage/reana.yaml": {
+        "bytes": 931,
+        "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+      },
+      "waves/n8-regular-fixed-travelling-128/verified-start.json": {
+        "bytes": 348,
+        "sha256": "7900bd60db963ff464c4332f78c724a89bfd7812227b35a9ff88a39a2d72da83"
+      },
+      "waves/n8-regular-fixed-travelling-256/id.json": {
+        "bytes": 123,
+        "sha256": "d371cca7dc5cc5d0ab36ccc45a18bc172c2cd41fa319a91a0dfd55c6161abd8e"
+      },
+      "waves/n8-regular-fixed-travelling-256/inputs.json": {
+        "bytes": 1130,
+        "sha256": "78e0c5fc1d38fc2cd63f8c8a10742c5bebf8747c1c3da041cef1462e6af1c151"
+      },
+      "waves/n8-regular-fixed-travelling-256/stage/case.json": {
+        "bytes": 720,
+        "sha256": "9adaee77368467a0876249df285ed072b63e54662a6bd1686ba34d29620adc7c"
+      },
+      "waves/n8-regular-fixed-travelling-256/stage/catalog.json": {
+        "bytes": 618,
+        "sha256": "7fc519eb2ceb50454fc70e4006e368d321ba54eaa05aa1f87881196993edfc28"
+      },
+      "waves/n8-regular-fixed-travelling-256/stage/reana.yaml": {
+        "bytes": 931,
+        "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+      },
+      "waves/n8-regular-fixed-travelling-256/verified-start.json": {
+        "bytes": 349,
+        "sha256": "cccbd9e37abfd619bf2f33e604f96c93e63e5b6b34005ce1b42426a5ddcce329"
+      },
+      "waves/n8-regular-rigid-standing-128/id.json": {
+        "bytes": 121,
+        "sha256": "6b4fd53dcb098d6cfbced51788bf724e2bb9376ec103a9a6f83d051d8071c14b"
+      },
+      "waves/n8-regular-rigid-standing-128/inputs.json": {
+        "bytes": 1130,
+        "sha256": "de9dd28425bf4c0ee4081683a013b7c6ab7500f313d35a0af73688551bbe6026"
+      },
+      "waves/n8-regular-rigid-standing-128/stage/case.json": {
+        "bytes": 716,
+        "sha256": "0393c5542421b81186712a3f9a446d5c71e2aced334ad30fc5fa40c17a474166"
+      },
+      "waves/n8-regular-rigid-standing-128/stage/catalog.json": {
+        "bytes": 618,
+        "sha256": "3c8e561e9b4061aa2d956a5708c0dad871a1c02694a6f26e0736173b92e796e2"
+      },
+      "waves/n8-regular-rigid-standing-128/stage/reana.yaml": {
+        "bytes": 931,
+        "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+      },
+      "waves/n8-regular-rigid-standing-128/verified-start.json": {
+        "bytes": 346,
+        "sha256": "d1f167d8c8219a7ba315138e6eedfc860ce6cfdc086c001570eb765216fc0892"
+      },
+      "waves/n8-regular-rigid-standing-256/id.json": {
+        "bytes": 121,
+        "sha256": "c6b7cdb37a7b1baee54a64e549e1624a68e1ec56cf950d365e3f5e4d5428373e"
+      },
+      "waves/n8-regular-rigid-standing-256/inputs.json": {
+        "bytes": 1130,
+        "sha256": "8af7d487ef9fdc5385d622accb122eb5c031de7101ca316aad97d757d627d2d9"
+      },
+      "waves/n8-regular-rigid-standing-256/stage/case.json": {
+        "bytes": 716,
+        "sha256": "c2fdf0d0c55c3bc48a95b1457f123928bbc6d71f1d2c2478a89270bc67807752"
+      },
+      "waves/n8-regular-rigid-standing-256/stage/catalog.json": {
+        "bytes": 618,
+        "sha256": "3c8e561e9b4061aa2d956a5708c0dad871a1c02694a6f26e0736173b92e796e2"
+      },
+      "waves/n8-regular-rigid-standing-256/stage/reana.yaml": {
+        "bytes": 931,
+        "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+      },
+      "waves/n8-regular-rigid-standing-256/verified-start.json": {
+        "bytes": 346,
+        "sha256": "fcae5946f007ec5f5cad752413c8ed9cc924d62d92efd009c03b168e5bb69548"
+      },
+      "waves/n8-regular-rigid-travelling-128/id.json": {
+        "bytes": 123,
+        "sha256": "4e17814716982a4d51e15060c319ceb0eb44ab143a84c0da096dadaa7f47da6d"
+      },
+      "waves/n8-regular-rigid-travelling-128/inputs.json": {
+        "bytes": 1130,
+        "sha256": "9a0a3a98fda82f714ac1b9d6ba210befa3a26fcecf45d125807ec4c494889e0b"
+      },
+      "waves/n8-regular-rigid-travelling-128/stage/case.json": {
+        "bytes": 720,
+        "sha256": "6b5b41c2b4a10de71e345bec050127f1787904d6b6be8c6c553143c9ee71963d"
+      },
+      "waves/n8-regular-rigid-travelling-128/stage/catalog.json": {
+        "bytes": 618,
+        "sha256": "3c8e561e9b4061aa2d956a5708c0dad871a1c02694a6f26e0736173b92e796e2"
+      },
+      "waves/n8-regular-rigid-travelling-128/stage/reana.yaml": {
+        "bytes": 931,
+        "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+      },
+      "waves/n8-regular-rigid-travelling-128/verified-start.json": {
+        "bytes": 348,
+        "sha256": "770f192aa1466af64801edcb3498a2d904b3aa0d9aa4cea3a598d0b57eeb1764"
+      },
+      "waves/n8-regular-rigid-travelling-256/id.json": {
+        "bytes": 123,
+        "sha256": "24f617833224bf3e40942cf203aeabda63a5b0e6c54c70831905a8b7160b9374"
+      },
+      "waves/n8-regular-rigid-travelling-256/inputs.json": {
+        "bytes": 1130,
+        "sha256": "b0b52a15be26e3c7c623f2c7340a00e3e4902dc987c2011a52d25f92c352a4ce"
+      },
+      "waves/n8-regular-rigid-travelling-256/stage/case.json": {
+        "bytes": 720,
+        "sha256": "8057fb9987c084e39ad7abdfc0b060b16a3d5b350ccfd15f49c46be4f377e4f2"
+      },
+      "waves/n8-regular-rigid-travelling-256/stage/catalog.json": {
+        "bytes": 618,
+        "sha256": "3c8e561e9b4061aa2d956a5708c0dad871a1c02694a6f26e0736173b92e796e2"
+      },
+      "waves/n8-regular-rigid-travelling-256/stage/reana.yaml": {
+        "bytes": 931,
+        "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+      },
+      "waves/n8-regular-rigid-travelling-256/verified-start.json": {
+        "bytes": 348,
+        "sha256": "b7655e3d4e4044152782cf42eb5dee29e85eb4c4b41b35f551b7a3da17e3db7d"
+      }
+    },
+    "name": "release-evidence.tar.gz",
+    "sha256": "83233e4a846e5d7b7af256a53880c61fc21308580af1083f2d7e42cb720861bf"
+  },
+  "full_c02_qualified": false,
+  "prerequisites": {
+    "c01": {
+      "bytes": 28552,
+      "sha256": "f7801665c73304824ae7e10db463be6584534511a9303b22b4f4ffedbb2ec28b"
+    },
+    "f02": {
+      "bytes": 2103,
+      "sha256": "441517379106698ef2bfb3039f277cca71be4f43d2536b71757e06447844525b"
+    },
+    "released": "all sixteen fixed and rigid N8 cases, both wave types and both caps",
+    "whole_C02": false
+  },
+  "reviewer_import": "de7d307d-b2b9-40a0-913b-314f3d9ee8da",
+  "schema": "m2c-c02-n8-fixed-rigid-release-v1",
+  "source": "06821edea976bdc3493ccb1409607a69058906be",
+  "starts": {
+    "n8-jitter-fixed-standing-128": "9a770663-ff0e-4a23-a059-3b7e4d1e80a7",
+    "n8-jitter-fixed-standing-256": "fdd8a799-bc50-46fa-aa9d-b42a5aa515af",
+    "n8-jitter-fixed-travelling-128": "8f3188b9-e390-4841-a2a2-d90448659e3a",
+    "n8-jitter-fixed-travelling-256": "dfa8dd13-679d-4b90-87d4-0c309345e906",
+    "n8-jitter-rigid-standing-128": "402d1bca-b107-4f35-a8ce-6817e499b0dd",
+    "n8-jitter-rigid-standing-256": "fc7d67ed-9eb1-4577-8986-28bd6a7c4e68",
+    "n8-jitter-rigid-travelling-128": "437a952c-9f7d-47e5-8bf5-d6616da00619",
+    "n8-jitter-rigid-travelling-256": "62794ab3-75b0-4ebb-9f03-969c1a0c99bd",
+    "n8-regular-fixed-standing-128": "70c41ded-8a9f-4bdc-91d1-6b1e1af84c4b",
+    "n8-regular-fixed-standing-256": "30ad78f6-dbe3-48fb-bce6-5343de894d7b",
+    "n8-regular-fixed-travelling-128": "34c052db-c9f2-4598-a7a6-0f6d488b6095",
+    "n8-regular-fixed-travelling-256": "653c10ad-9d26-4440-9847-efc83a6f3d1b",
+    "n8-regular-rigid-standing-128": "1bb77070-2de7-4480-a9fb-bdda07bffe2a",
+    "n8-regular-rigid-standing-256": "6f7dbc00-5ab5-4e16-9804-3f2f7cedbc6f",
+    "n8-regular-rigid-travelling-128": "085c727e-db54-454c-b4c2-0d1ae125d18c",
+    "n8-regular-rigid-travelling-256": "a3bbc680-2705-4423-85bf-d01ffe984170"
+  },
+  "wave_results_pending": true
+}
