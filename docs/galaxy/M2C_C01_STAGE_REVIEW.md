@@ -137,3 +137,27 @@ trajectory and recorded an incomplete native outcome. The separate two-hour
 continuation uses the exact same executable, runner and scientific inputs.
 Its closure requires the full trajectory to reproduce the original raw prefix
 byte for byte and pass a separate review. [Original timeout and verified continuation release](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-topology-walltime-continuation.json).
+
+## Scoped C01 qualification
+
+The six CFL-calibrated smooth trajectories and their independent reviews
+passed. They cover 80/160/320 accepted steps at 4³ and 160/320/640 at 8³.
+The largest normalized field or material drift was `4.42e-14` and the
+largest scaled gas-budget error was `2.59e-16`.
+
+The two-hour continuation reached time 0.1 in all 319 intervals and
+reproduced the original 43,858,180-byte partial stream exactly. Its
+independent review observed 122 positive stage incidences of the
+transient face, including both Heun incidences of the compulsory
+witness. Maximum normalized uniform-state drift was `2.97e-15`,
+the maximum relative swept-volume residual was `3.57e-15`, and the five
+scaled gas budgets were zero at the recorded precision.
+
+The closed decision qualifies the registered periodic uniform-state C01
+suite, including the six oblique exchanges. The publication joins the
+separately reviewed initial state with the two recorded topology stage
+sets. The retained original incomplete run and the passing continuation
+have distinct workflow identities. C02 wave convergence and full M2c
+validation remain open. [C01 decision](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-uniform-qualification.json) ·
+[Independent review and workflow evidence](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-uniform-campaign-evidence.tar.gz) ·
+[Complete topology trajectory](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-complete-topology-trace.gz)
