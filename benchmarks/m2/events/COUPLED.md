@@ -128,6 +128,16 @@ reference width and root contribution checked separately. The signed
 physical exchange and energy budgets retain their own gates.
 [Guarded area comparison](review_guarded_area.py) · [Integrated area reference](AREA.md)
 
+The first guarded run completed 353 intervals at level 8 with the
+original certified clock. A separate workflow replayed every cell and
+face record. Its maximum relative volume discrepancy was
+$3.83\times10^{-15}$ and its largest scaled face-exchange discrepancy
+was $1.83\times10^{-21}$. The first replay attempt stopped at its
+package label. The corrected replay used the same trace and source
+bytes. The two adjacent-level comparisons and the independent area
+gate still require the complete refinement set.
+[Complete level-8 trace and replay](../../../tests/reference/m2c_oblique_wave/c02-guarded-level8-6373b4b620/verification.json)
+
 ### Auxiliary origin and mean field on moving cells
 
 The nonuniform S20 trajectory records both stages of every accepted timestep. For the auxiliary origin, form the volume-weighted gas velocity from each cell's volume $V_i$, integrated momentum $\mathbf P_i$ and mass $M_i$.

@@ -353,6 +353,24 @@ decomposition and changed-transport control.
 [Independent donor comparison](review_induction_donor.py) ·
 [Five original controls](../../../tests/reference/m2c_oblique_wave/c02-donor-controls-56adcfcd56/verification.json)
 
+All four $16^3$ REANA comparisons reproduced the baseline cell, rate and
+solver words. The largest cellwise raw-rate recomposition error was
+$1.41\times10^{-15}$. The fractional amplitude rates were
+
+| Wave and mesh motion | Standard transport | Low-dissipation transport | Standard update | Low-dissipation update |
+| --- | ---: | ---: | ---: | ---: |
+| Standing, fixed | −5.126 | −0.0588 | −0.296 | +0.488 |
+| Standing, rigid | −4.826 | −0.0428 | −2.381 | −1.641 |
+| Travelling, fixed | −0.000138 | −0.00000145 | −2.662 | −2.662 |
+| Travelling, rigid | −4.986 | −0.0480 | −4.781 | −4.017 |
+
+The donor reduces the initial transport damping by about two orders of
+magnitude in the rigid cases. The screened correction still drives the
+total rate toward the finite-volume target. The fixed standing case
+develops initial growth, and the fixed travelling case changes little.
+Full-period comparisons must check both wave families.
+[Measured terms and original workflow receipts](../../../tests/reference/m2c_oblique_wave/c02-donor-comparison-4aa505c3bb/verification.json)
+
 Each Krylov iteration in the screened induction solve applies the shared-face
 curl and its volume-weighted transpose. The curl evaluates one output cell
 per sparse row. The transpose stores the incoming row and term indices in
