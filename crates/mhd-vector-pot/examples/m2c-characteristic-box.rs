@@ -38,6 +38,15 @@ fn read_frame(r: &mut Decoder<'_>, tag: &[u8; 8], times: [f64; 2]) -> Result<Fra
         boundary: Boundary3::Periodic,
     };
     let field = field_metrics::read(r, n.pow(3), domain)?;
+    if field
+        .covariance
+        .iter()
+        .flatten()
+        .flatten()
+        .any(|v| !v.is_finite())
+    {
+        return Err("nonfinite shared-face covariance in characteristic frame".into());
+    }
     let mut donors = vec![[0; CUBIC_SAMPLES]; field.mesh.cells().len()];
     for owner in donors.iter_mut().flatten() {
         *owner = r.usize()?;
