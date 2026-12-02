@@ -563,8 +563,11 @@ geometry regressions passed on the same build. The independent first
 step reader passed its exact exchange and changed-ledger controls.
 [Build, controls and both physical start receipts](../../../tests/reference/m2c_oblique_wave/c02-metric-event-step-controls-180081c92c/verification.json).
 
-The first standing-wave attempt stopped at the rebuilt endpoint when
-rounded face vertices gave a nonpositive fan weight. The static clipper
+Both original first-step attempts stopped at the rebuilt endpoint when
+rounded face vertices gave a nonpositive fan weight. Neither completed
+a physical step. [Original attempts and captured output](../../../tests/reference/m2c_oblique_wave/c02-metric-event-step-original-nonpass-180081c92c/verification.json).
+
+On these meshes the static clipper
 had already validated the exact orientation and positive area. The
 moving derivative now uses the checked triangle areas and displacements
 from the exact fan anchor on such faces. Each of these displacements is
