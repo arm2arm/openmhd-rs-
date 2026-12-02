@@ -128,3 +128,12 @@ All six oblique face permutations passed individually on this build. The
 receipt links the exact Rust selector and captured raw output to each
 workflow. [Control manifest](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-oblique-controls.json) ·
 [Workflow outputs](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-oblique-controls.tar.gz).
+
+## Topology run wall-time continuation
+
+The original 69-cell run reached 146 of its 319 planned intervals at the
+30-minute native limit. The wrapper retained 43,858,180 bytes of raw
+trajectory and recorded an incomplete native outcome. The separate two-hour
+continuation uses the exact same executable, runner and scientific inputs.
+Its closure requires the full trajectory to reproduce the original raw prefix
+byte for byte and pass a separate review. [Original timeout and verified continuation release](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-topology-walltime-continuation.json).
