@@ -553,6 +553,19 @@ by the matching original cases. Their final magnetic errors ranged from
 66.87% to 69.18%, with zero face fallbacks.
 [Original launcher failures, index repair and eight complete periods](../../../tests/reference/m2c_oblique_wave/c02-compact-n8-index-recovery-f2e74fad28/verification.json)
 
+All four $16^3$ cases at the smaller $T/512$ cap also passed their
+independent physical checks with zero fallbacks. Halving the cap changed
+the compact magnetic error by at most 0.0116 percentage points across
+the four matched $16^3$ pairs.
+
+The first $32^3$ result is the fixed travelling wave at $T/512$.
+Its magnetic error fell from 15.03% on the limited-linear profile to
+9.52% on the compact profile, again with zero fallbacks. At the $T/(16N)$
+cap the compact errors at $8^3$, $16^3$ and $32^3$ were 66.87%,
+50.51% and 9.52%. The last two give a pair order of 2.407.
+The registered fit also needs the $64^3$ endpoint.
+[First five refinement results and original workflow artifacts](../../../tests/reference/m2c_oblique_wave/c02-compact-refinement-first-f2e74fad28/verification.json)
+
 ### Cost of the screened solve
 
 Each Krylov iteration in the screened induction solve applies the shared-face
