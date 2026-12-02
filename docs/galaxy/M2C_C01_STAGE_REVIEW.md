@@ -113,3 +113,13 @@ F02, matching binary and input checks at release, and actual verdicts
 for the smooth and topology-changing uniform trajectories. The
 registered C02 wave campaign follows C01.
 [Smooth fixture and gates](../../benchmarks/m2/events/COUPLED.md#smooth-prescribed-deformation).
+
+## REANA preflight
+
+The frozen `6cc1ee1285` source passed workspace format and strict Clippy,
+release build and test discovery. The independent Python preflight imported
+the reviewer and resolved its five source files. The archive retains the
+three compiled programs, the six staged smooth selections and the prepared
+69-cell topology selection. The physical verdict follows the complete F02
+campaign. [Preflight and case manifest](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-smooth-preflight.json) ·
+[Build outputs and staged selections](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-smooth-preflight.tar.gz).

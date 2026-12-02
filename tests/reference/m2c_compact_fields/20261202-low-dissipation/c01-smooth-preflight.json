@@ -1,0 +1,281 @@
+{
+  "archive": {
+    "bytes": 4313286,
+    "members": {
+      "build/outputs/outputs/runtime.json": {
+        "bytes": 2257,
+        "sha256": "3422cf06443c579c314c007ccaa2892a76314626c608df0f8eedb836f8421ba2"
+      },
+      "build/outputs/outputs/smooth/build-0.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "build/outputs/outputs/smooth/build-1.log": {
+        "bytes": 3538,
+        "sha256": "be8c2d59711849f1530323cf2a43850083888c5461f4b5cde83cc642c8ef9819"
+      },
+      "build/outputs/outputs/smooth/build-2.log": {
+        "bytes": 99354,
+        "sha256": "667ef6829f2b2b0c13aaa07c23bbe168ce504c36391cfe478b0de6d9bc209dff"
+      },
+      "build/outputs/outputs/smooth/build-3.log": {
+        "bytes": 97712,
+        "sha256": "b3336336037a66128d75fac05e9a29ecd5653d51a483e9463a98d3ab46e5c904"
+      },
+      "build/outputs/outputs/smooth/build.json": {
+        "bytes": 9741,
+        "sha256": "aeb8cb32cbe4cf794d8a9810a16a530cbe384c3f508d83bd0f213c0004b5d046"
+      },
+      "build/outputs/outputs/smooth/m2c-c01-smooth.gz": {
+        "bytes": 752987,
+        "sha256": "e09aed04896e2b8d6a1642cca8eb8c3cd060e6ae7b81c831bc458b3d21d9e905"
+      },
+      "build/outputs/outputs/smooth/m2c_coupled.gz": {
+        "bytes": 1515495,
+        "sha256": "de08e24fb4762c4bcc41abe42684582294ad679b7fa541c1e2465bd3612ff275"
+      },
+      "build/outputs/outputs/smooth/mhd_vector_pot.gz": {
+        "bytes": 2032203,
+        "sha256": "8a4ce95c529aa7c19b4701ff8414fb8954d88f2bf6fd8da43869f0b0092c1234"
+      },
+      "build/outputs/reviewer-import.json": {
+        "bytes": 594,
+        "sha256": "125c267048b343cc4a933df247228144e6cef6fa21b77f2d39aadfa0e00254a0"
+      },
+      "build/plan.json": {
+        "bytes": 3000,
+        "sha256": "78e8e5d3a681e930fa6e8a6fc4c40522d9a8365d0d2433a60209d455c035adc1"
+      },
+      "build/stage/reana.yaml": {
+        "bytes": 2096,
+        "sha256": "106674279af1d80d92b9635cac2ccf2b7272056840e6dfcff8434af4bf02f4a1"
+      },
+      "build/state/inputs.json": {
+        "bytes": 4484,
+        "sha256": "360b08fa4dd66bee5ca3056f94bca9a00807ce5967f3c88dd8a502005102847f"
+      },
+      "build/state/result.json": {
+        "bytes": 1763,
+        "sha256": "3d9aaa35005bb2e3d3fded84f1987660c8089cc629cd026b057d3d5b589f2b80"
+      },
+      "build/state/terminal.json": {
+        "bytes": 195,
+        "sha256": "9a0e5986c579d537669cc6dbd29f025a140e62d70e349f091c2026c0dafaefe9"
+      },
+      "build/state/verified-start.json": {
+        "bytes": 327,
+        "sha256": "4b034de421ad7eecdc8faec2f0546aa77304ef88a63fec2cd32edfcbdf34e1ed"
+      },
+      "build/verified.json": {
+        "bytes": 12642,
+        "sha256": "f231688a98f80b88a018ee3de9f57a0e1f62cd019d019b89f438e0f8e43077a4"
+      },
+      "smooth/smooth-n4-s10/planned.json": {
+        "bytes": 876,
+        "sha256": "f33a3afa18ddb528ce393f882a09340c80e880efe4a7aa987cf514151f5a1a1a"
+      },
+      "smooth/smooth-n4-s10/stage/case.json": {
+        "bytes": 390,
+        "sha256": "959bb8f02b4ec76014db2446ade1b4843c781f96ac24cb5856caf54184f22366"
+      },
+      "smooth/smooth-n4-s10/stage/reana.yaml": {
+        "bytes": 815,
+        "sha256": "27efa063a9a1deb08769c461eb2fa7647cd68c474c203477aa2841c71b633190"
+      },
+      "smooth/smooth-n4-s20/planned.json": {
+        "bytes": 876,
+        "sha256": "5bfc7f9a497d7874cea10b25cc9c87adb61d6d274a54596d06d949b4dfe498c3"
+      },
+      "smooth/smooth-n4-s20/stage/case.json": {
+        "bytes": 390,
+        "sha256": "8d3c0a4368791b2fe546a64a3e77524b053a0198876411d150e59ca6bb691902"
+      },
+      "smooth/smooth-n4-s20/stage/reana.yaml": {
+        "bytes": 815,
+        "sha256": "27efa063a9a1deb08769c461eb2fa7647cd68c474c203477aa2841c71b633190"
+      },
+      "smooth/smooth-n4-s40/planned.json": {
+        "bytes": 876,
+        "sha256": "caba19ff648ad732603ee3782184630044b8106abcd7c5eb8ec3ba3544c71ded"
+      },
+      "smooth/smooth-n4-s40/stage/case.json": {
+        "bytes": 390,
+        "sha256": "4299da899e8c4905285914f3282287847518bdca8eb074b79b50f8d398db4d85"
+      },
+      "smooth/smooth-n4-s40/stage/reana.yaml": {
+        "bytes": 815,
+        "sha256": "27efa063a9a1deb08769c461eb2fa7647cd68c474c203477aa2841c71b633190"
+      },
+      "smooth/smooth-n8-s10/planned.json": {
+        "bytes": 876,
+        "sha256": "b88d35b22ecabfc3f8c9506d42f69dc96b9fd0e3e7b906675df8f43e788f997b"
+      },
+      "smooth/smooth-n8-s10/stage/case.json": {
+        "bytes": 390,
+        "sha256": "4b688d377e616e5e32f2cbbb066b46272ff99b8f631603d886b16f20062dfe0b"
+      },
+      "smooth/smooth-n8-s10/stage/reana.yaml": {
+        "bytes": 815,
+        "sha256": "27efa063a9a1deb08769c461eb2fa7647cd68c474c203477aa2841c71b633190"
+      },
+      "smooth/smooth-n8-s20/planned.json": {
+        "bytes": 876,
+        "sha256": "1df6af3be3577d5a152e45420e84dfc597ed834257201b84342804b3d47c3f1d"
+      },
+      "smooth/smooth-n8-s20/stage/case.json": {
+        "bytes": 390,
+        "sha256": "8f49faf5e19a20104a1878fd922e329b36822bc15ade731e5f6f4308497778e9"
+      },
+      "smooth/smooth-n8-s20/stage/reana.yaml": {
+        "bytes": 815,
+        "sha256": "27efa063a9a1deb08769c461eb2fa7647cd68c474c203477aa2841c71b633190"
+      },
+      "smooth/smooth-n8-s40/planned.json": {
+        "bytes": 876,
+        "sha256": "f1ed7d4a9f7f46c62c4a8ce244d5c760b6f29d7705d01ac12c36b6b50bede032"
+      },
+      "smooth/smooth-n8-s40/stage/case.json": {
+        "bytes": 390,
+        "sha256": "10df5b731285ef77db39295978e352b55912ba399a0f6ba566e9528f2fd2bc1b"
+      },
+      "smooth/smooth-n8-s40/stage/reana.yaml": {
+        "bytes": 815,
+        "sha256": "27efa063a9a1deb08769c461eb2fa7647cd68c474c203477aa2841c71b633190"
+      },
+      "topology/planned.json": {
+        "bytes": 7754,
+        "sha256": "df36b5ad59ed3da4b716e2552f6ef26475b24d38c5306d3ee25bcaaae3fc803f"
+      },
+      "topology/stage/case.json": {
+        "bytes": 6180,
+        "sha256": "9205b68bddb634c0f8358d01d3a8567e049da849f17bf0da07659564867878a7"
+      },
+      "topology/stage/reana.yaml": {
+        "bytes": 815,
+        "sha256": "27efa063a9a1deb08769c461eb2fa7647cd68c474c203477aa2841c71b633190"
+      }
+    },
+    "name": "c01-smooth-preflight.tar.gz",
+    "sha256": "1c10993b3cc175a575ab7f79cd34a077a1ec26777c77679fb8c31ab9c4f7eba3"
+  },
+  "build": "bcf11b14-ebbe-44fd-91f9-e0e11168337c",
+  "c01_qualified": false,
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "returncode": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "returncode": 0,
+      "sha256": "be8c2d59711849f1530323cf2a43850083888c5461f4b5cde83cc642c8ef9819"
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "mhd-vector-pot",
+        "--example",
+        "m2c-c01-smooth",
+        "--message-format=json"
+      ],
+      "returncode": 0,
+      "sha256": "667ef6829f2b2b0c13aaa07c23bbe168ce504c36391cfe478b0de6d9bc209dff"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "mhd-vector-pot",
+        "--lib",
+        "--test",
+        "m2c_coupled",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "returncode": 0,
+      "sha256": "b3336336037a66128d75fac05e9a29ecd5653d51a483e9463a98d3ab46e5c904"
+    }
+  ],
+  "coupling_source": {
+    "audit": {
+      "bytes": 13018,
+      "sha256": "c8370dab4737611a3ff7b24dd6523dae54001c95338ac0bed318fb2a428c7b32"
+    },
+    "compared_main": "d1f5b143b88d2319ae89fb449f123b464f847c26",
+    "f01": {
+      "bytes": 49655,
+      "sha256": "6b068bb801c9af1ca881673bd50a7d8b20eb2707a23e1902963d02f924ba4b07"
+    },
+    "review": {
+      "bytes": 7009,
+      "sha256": "5189ae916c3917084ed2a8d86fa89746bb2856b3486be2f9ff915721186e3238"
+    },
+    "source": "6cc1ee1285104e26a2aa37a117058488e199de96",
+    "stages": {
+      "crates/mhd-vector-pot/src/moving3.rs": {
+        "bytes": 28173,
+        "sha256": "694d4703b85c24905732e985d3ac1b9b778f3891f2baf969975e17f7b572a5db"
+      },
+      "crates/mhd-vector-pot/src/moving3/event.rs": {
+        "bytes": 4369,
+        "sha256": "f17d3648fa8fca04506d7bbfb136cee223e14ae63cbd68a8074de9f4370f1999"
+      },
+      "crates/mhd-vector-pot/src/moving3/projection.rs": {
+        "bytes": 8747,
+        "sha256": "7f34fbac527b7b50f2ea7a42cd34ad18de55974856523405013f721e3ed9c606"
+      },
+      "crates/mhd-vector-pot/src/moving3/stage.rs": {
+        "bytes": 24823,
+        "sha256": "697df63f404c7aaeac53f851891694e9cc2de5b94b7b1932619e1d1c4674429f"
+      },
+      "crates/moving-mesh/src/three_d/sweeps.rs": {
+        "bytes": 20830,
+        "sha256": "1b2c6032885272c44e1ba434747a18e89942031401f693637bb6fc05cef0be82"
+      }
+    }
+  },
+  "physical_evolutions": 0,
+  "reviewer": {
+    "compiled": {
+      "review_contact_path.py": "40e1d21a6ac08c1001a8663857048820a8676367b5c0753b2e28617c37410ac2",
+      "review_coupled_branch.py": "6ea71d430ed28cb1010112fa5593695316766f9cc5eba13a5a4a255855cd0797",
+      "review_event_initial.py": "c60bb013c88ee41149e9da0f9b0bd8013ac9766b68c428c6994be4b249e10537",
+      "review_uniform_smooth.py": "91f3f63f99a8ce1d891e6a3f0be0f34c5ffb5ebb48e06b038f0888ca751fd75d",
+      "uniform_flow.py": "2a89d3d0bb23059cff1c27d1934425ba41b00adbb964d87be4c4f670e57247e7"
+    },
+    "executed_cases": 0,
+    "imported": "review_uniform_smooth",
+    "source": "6cc1ee1285104e26a2aa37a117058488e199de96"
+  },
+  "schema": "openmhd-c01-smooth-preflight-v1",
+  "source": "6cc1ee1285104e26a2aa37a117058488e199de96",
+  "staged_smooth": 6,
+  "staged_topology": "openmhd-c01-full-p28-9205b68bddb634c0.1"
+}
