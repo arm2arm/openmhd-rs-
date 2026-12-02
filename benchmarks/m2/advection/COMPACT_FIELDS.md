@@ -121,6 +121,16 @@ The last recorded accepted model times ranged from 0.696 to 0.957.
 [Workflow identities, decisions and exact output hashes](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/index.json) ·
 [Original independent reports and partial-run timing audit](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/review-results.tar.gz).
 
+On the same day three more independent endpoint reviews passed after
+submission recovery. The recovery started one previously created
+review and submitted two reviews whose original requests left no
+workflow. All three used the original finished simulation UUIDs and
+byte-matched inputs. This brings the measured snapshot to 132 passing
+endpoint reviews, 25 passing tube ladders, one passing rigid regular
+sphere ladder, nine failing sphere ladders and 13 incomplete ladders.
+[Recovered review identities and verdicts](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/tube-review-recovery-results.json) ·
+[Original and recovered submissions with raw review outputs](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/tube-review-recovery-evidence.tar.gz).
+
 | Failing sphere families | Reviewed ladders | Lower bound on observed order | Required order |
 | --- | ---: | ---: | ---: |
 | Fixed | 4 | 0.727–0.789 | 1.8 |
@@ -313,6 +323,52 @@ triggered the range clamp in 31.0% and 34.9% of 8³ and 16³ cell
 updates, respectively.
 [Quadratic control and four measured replays](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-quadratic-tetrahedra-results.json) ·
 [Exact source, receipts and arrays](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-quadratic-tetrahedra-evidence.tar.gz).
+
+The same compensated source at 32³ gave a magnetic error of
+$40.5804\times10^{-6}$, 2.92% above the original at that resolution.
+The conservative 8³–32³ order was 0.755 against the registered 1.8
+requirement. The finest potential error also rose by 30.6%. This
+comparison covers the fixed original jitter seed.
+[Finest result and measured order](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-quadratic-fine-results.json) ·
+[Exact source, geometry lineage and finest output](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-quadratic-fine-evidence.tar.gz).
+
+### Characteristic pullback from the initial samples
+
+A separate endpoint reference reconstructs a periodic cubic spline
+$S$ from the original stored centroid potential. It solves
+$S(x_i)=A_i(0)$ and evaluates $S(x_i-U)$ at time one, using the
+prescribed uniform velocity $U=(1,1/2,-1/4)$. A REANA control checked
+the four literal spline weights on a half knot, exact periodic
+chart translation and coefficient recovery from a jittered cloud. The
+three fixed-mesh solves met their residual limit in 15–18 iterations.
+The archived native curl then gives the cell field on the original
+geometry.
+
+| Fixed jittered sphere | 8³ magnetic error | 16³ magnetic error | 32³ magnetic error | Conservative order |
+| --- | ---: | ---: | ---: | ---: |
+| Original low-dissipation transport | 109.13 | 133.82 | 39.43 | 0.734 |
+| Spline pullback and original curl | 98.28 | 52.15 | 10.10 | 1.641 |
+| Same spline pullback and cubic shared-face curl | 77.27 | 16.36 | 2.123 | 2.593 |
+
+Entries are in $10^{-6}$ code units. The finest potential error fell
+by 99.82% and the magnetic error from the original curl by 74.38%.
+The endpoint shift is an integer number of
+auxiliary lattice cells at all three resolutions. The reference
+samples the stored initial field once and measures the time-one
+error for this prescribed translation. The report includes the
+maximum excursion from the initial component range.
+[Control, measured errors and solve residuals](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-spline-pullback-results.json) ·
+[Exact source, original geometry lineage and output arrays](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-spline-pullback-evidence.tar.gz).
+
+Three additional REANA replays used the same saved spline potentials
+and original polygons with the independently controlled cubic
+shared-face reconstruction. The 32³ magnetic error fell by 94.6%
+relative to the original crossing. The combined endpoint diagnostic
+exceeds the 1.8 order requirement on this fixed original jitter seed.
+Fractional-cell displacements and deforming-mesh trajectories remain
+separate validation cases.
+[Combined control, intervals and provenance](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-cubic-pullback-results.json) ·
+[Exact shared-face source and three output arrays](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-cubic-pullback-evidence.tar.gz).
 
 F02 remains open against the registered sphere and tube rules. C01
 physical evolution is gated on F02 and the coupled-stage review.
