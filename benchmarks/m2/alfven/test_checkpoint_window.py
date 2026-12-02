@@ -11,6 +11,7 @@ from compare_metric_event_windows import compare
 from oblique_wave import END
 from review_checkpoint_window import checkpoint_snapshot, read_checkpoint, read_interval, read_schedule
 from review_evolution import RawLines, positions
+from reuse_first_window_review import OriginalTrace
 
 
 def word(value):
@@ -124,3 +125,25 @@ class WindowReviewTests(unittest.TestCase):
         self.assertEqual(result["intervals"], [2, 3])
         with self.assertRaisesRegex(ValueError, "adjacent levels of one immutable physical path"):
             compare(branch(0, a, "same"), branch(1, b, "different"))
+
+    def test_exact_native_digest_rejects_changed_physical_word_in_projected_trace(self):
+        older_header = b"old-profile travelling 512 4 128 8\n"
+        cell = b"CELL 0123 0000000000000000\n"
+        original = older_header + cell
+        receipt = dict(native_stdout_bytes=len(original),
+                       stdout_sha256=hashlib.sha256(original).hexdigest(),
+                       counts={"old-profile": 1, "CELL": 1})
+
+        def compare_cell(body):
+            raw = RawLines(io.BytesIO(b"new-profile\nEVENT_WINDOW_BEGIN 1 -\n" + body + b"EVENT_CHECKPOINT 1 32 x\n"))
+            self.assertEqual(raw.line(), b"new-profile\n")
+            projected = RawLines(OriginalTrace(raw, older_header))
+            self.assertEqual(projected.line(), older_header)
+            self.assertEqual(raw.line(), b"EVENT_WINDOW_BEGIN 1 -\n")
+            projected.line()
+            self.assertEqual(raw.line(), b"EVENT_CHECKPOINT 1 32 x\n")
+            projected.finish(receipt)
+
+        compare_cell(cell)
+        with self.assertRaisesRegex(ValueError, "native stdout hash"):
+            compare_cell(cell.replace(b"0000000000000000", b"0000000000000001"))
