@@ -2,11 +2,12 @@
 
 import argparse
 import gzip
+import io
 import json
 import math
 from pathlib import Path
 
-from evolution_inputs import require, sha
+from evolution_inputs import COMPACT_CELL_AVERAGES, FACE_RECONSTRUCTIONS, evolution_profile, require, sha
 from oblique_wave import AMPLITUDE, E1, E2, GUIDE
 from review_evolution import RawLines, header, snapshot_header
 from review_initial import LOCAL_LIMIT, number
@@ -71,6 +72,21 @@ def measure_snapshot(stream, measured, parallel):
     return {name: fit(values) for name, values in rows.items()}
 
 
+def consume_stages(stream, case, steps):
+    fallbacks = 0
+    uses_face_traces = evolution_profile(case) in FACE_RECONSTRUCTIONS
+    for step in range(1, steps + 1):
+        index = str(step).encode()
+        for label in (b"predictor", b"corrector"):
+            require(stream.line().split()[:3] == [b"STAGE", index, label], "ordered original stage rows")
+        if uses_face_traces:
+            row = stream.line().split()
+            require(len(row) == 4 and row[:2] == [b"FACE_RECONSTRUCTION", index]
+                    and all(word.isdigit() for word in row[2:]), "matching face reconstruction counts")
+            fallbacks += sum(map(int, row[2:]))
+    return fallbacks
+
+
 def measure(packet):
     origins = json.loads((packet / "origins.json").read_bytes())
     reviewed = (packet / "review.json").read_bytes()
@@ -90,8 +106,10 @@ def measure(packet):
         stream = RawLines(native)
         header(stream.line(), case, parallel)
         initial = measure_snapshot(stream, prior["initial"], parallel)
-        for _ in range(prior["heun_stages"]):
-            require(stream.line().startswith(b"STAGE "), "all original stage rows")
+        steps = prior["final"]["step"]
+        require(type(steps) is int and steps > 0 and prior["heun_stages"] == 2 * steps, "complete original stage inventory")
+        fallbacks = consume_stages(stream, case, steps)
+        require(fallbacks == prior["extrema"].get("quadratic_face_fallbacks", 0), "independently reviewed fallback count")
         final = measure_snapshot(stream, prior["final"], parallel)
         stream.finish(observed)
     return dict(schema="m2c-alfven-harmonic-diagnostic-v1", origins=origins, case=case,
@@ -104,6 +122,17 @@ def control():
     require(result == dict(in_phase=0., quadrature=.5, amplitude_ratio=.5,
                            phase_radians=math.pi / 2, relative_residual_rms=.25),
             "known phase rotation, attenuation, longitudinal residual and unequal weights")
+    rows = b"STAGE 1 predictor\nSTAGE 1 corrector\n"
+    case = {"face_reconstruction": COMPACT_CELL_AVERAGES}
+    require(consume_stages(RawLines(io.BytesIO(rows)), {}, 1) == 0, "limited-linear stage rows")
+    require(consume_stages(RawLines(io.BytesIO(rows + b"FACE_RECONSTRUCTION 1 1 2\n")), case, 1) == 3,
+            "compact face reconstruction follows both stage rows")
+    try:
+        consume_stages(RawLines(io.BytesIO(rows + b"FACE_RECONSTRUCTION 2 0 0\n")), case, 1)
+    except ValueError as error:
+        require(str(error) == "matching face reconstruction counts", "wrong reason for rejecting face counts")
+    else:
+        raise ValueError("unmatched face counts escaped the harmonic control")
     return dict(passed=True, control=result)
 
 
