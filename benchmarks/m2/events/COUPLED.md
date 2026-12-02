@@ -196,6 +196,7 @@ initialization byte for byte and stopped before choosing a witness. REANA
 workflow `fbb71d9c-467d-4b69-8340-8f66c922c415` recorded the minor-inventory
 resource limit after 26.93 seconds, with a peak RSS of 24,836 KiB. The
 subsequent swept outer-cell proof keeps the same budget and input path.
+[Original planning outcome](../../../tests/reference/m2c_oblique_wave/c02-refinement-clock-20261202/verification.json)
 
 The corresponding `--refine-events` selection uses the same four limits
 and clock. It records every private Heun step of levels 8, 9 and 10. Each
@@ -204,3 +205,8 @@ and face records. The terminal level rows give interval counts and end ticks.
 The pair rows give the native binned exchange and endpoint differences for
 both adjacent pairs. Independent reductions of the complete streams are
 required to decide the full event gates.
+
+Three independent REANA controls passed on `06821edea9`. They checked
+that signed cancellation cannot hide an exposure discrepancy, reproduced
+the clock-bin regression, and compared the complete three-level coupled
+branches on the moving 27-cell fixture. [Measured controls and build receipts](../../../tests/reference/m2c_oblique_wave/c02-refinement-clock-20261202/verification.json)
