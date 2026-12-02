@@ -847,10 +847,20 @@ binary64. An exactly rank-deficient vertex or inconsistent active plane
 still returns an error. Regular rounded bases use the original solve.
 
 The repaired knot 104 used the exact solve on 18 face-vertex occurrences.
-The maximum normalized area-rate closure residual was (1.31	imes10^{-16}).
+The maximum normalized area-rate closure residual was 1.31 × 10⁻¹⁶.
 The repaired knot 103 reproduced the earlier native snapshot byte for
 byte. Both original wave selections then started full-window reruns.
 [Exact checks and repaired adjacent-knot outputs](../../../tests/reference/m2c_oblique_wave/c02-exact-tangent-abff929f82/verification.json)
+
+Compare the independently checked level 8/9 and 9/10 wave windows with
+`compare_metric_event_windows.py`. The inputs pin both original native
+streams and reviews, the shared witness clock and the same executable.
+The comparator integrates the coarse two-stage face rate over every finer
+time bin. It joins full periodic face keys and includes any face present
+in only one branch. It checks signed and absolute-net physical exchanges
+with clock bounds, and checks the final cell integrals and field against
+the same 1e-4 pair tolerance. GCL differences and area exposure remain
+separate measured quantities.
 
 ### Measuring an evolved wave on its final mesh
 
