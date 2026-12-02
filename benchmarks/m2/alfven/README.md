@@ -400,9 +400,10 @@ $64^3$ refinements follow the calibrated cases. The registered finest-grid
 2% error and finest-three order of 1.8 apply to this candidate.
 
 The candidate passed its frozen build and five separate Rust and Python
-controls. REANA released all sixteen matched coarse cases. Four reviewed
-pairs had byte-identical initial snapshot records and passed the
-independent physical checks through a full period.
+controls. All sixteen matched coarse pairs completed on REANA and
+passed independent checks through a full period. Each pair had
+byte-identical initial snapshot records. A separate harmonic fit also
+completed for each candidate endpoint.
 
 | Wave and cap | Grid | Linear upwind error | Compact donor error |
 | --- | ---: | ---: | ---: |
@@ -412,8 +413,13 @@ independent physical checks through a full period.
 | Fixed travelling, $T/256$ | $16^3$ | 63.157% | 63.157% |
 
 These are relative magnetic errors on the registered endpoint cells.
+At both timestep caps, the donor reduced the $16^3$ fixed standing error
+to 23.79%, increased both $8^3$ standing-wave errors, and left the
+$16^3$ fixed travelling error near 63.15%. That travelling wave retained
+31.30–31.31% of the analytic magnetic amplitude.
 The finest-grid convergence gates remain open.
-[Matched endpoints, original controls and launch receipts](../../../tests/reference/m2c_oblique_wave/c02-first-evolved-donor-pairs-56ad9683a4/verification.json)
+[Complete matched cohort and harmonic fits](../../../tests/reference/m2c_oblique_wave/c02-complete-evolved-donor-pairs-56ad9683a4/verification.json) ·
+[First four comparisons and original controls](../../../tests/reference/m2c_oblique_wave/c02-first-evolved-donor-pairs-56ad9683a4/verification.json)
 
 Independent harmonic fits measured 77.77% of the analytic amplitude on
 the compact donor's $16^3$ fixed standing wave, compared with 69.03% on
