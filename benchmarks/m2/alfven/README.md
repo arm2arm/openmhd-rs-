@@ -812,6 +812,15 @@ intervals. Continued topology evolution and full-period convergence have
 their own gates.
 [Verified first steps, native controls and independent results](../../../tests/reference/m2c_oblique_wave/c02-metric-first-verified-9ddeaf111d/verification.json)
 
+`m2c-alfven metric-event-window WAVE CATALOG THREADS CAP_COUNT LEVEL`
+advances the same private branch through every interval on the certified
+plan, including compulsory face samples. It records both stage ledgers
+and the recomputed mesh at each accepted knot. The closing
+`EVENT_WINDOW_END` record identifies the verified interval count and
+the terminal tick. One such window covers one capped timestep of the
+wave. The separate `metric-event-step` command still captures the first
+interval with the original trace format.
+
 ### Measuring an evolved wave on its final mesh
 
 The full-period comparison reads both endpoint snapshots and every predictor and corrector from the native run. It checks the accepted timesteps, follows each persistent generator through its periodic crossings, and reconstructs the final Voronoi cells from the exported binary64 positions. The original bins still cover the box when the evolved sites leave some bins empty. The farthest corner of each original bin bounds the distance to its assigned evolved site. A common translation keeps this bound tight for rigid motion. The comparison checks cell volumes, centroids, outward polygon vertices and both incidences of each shared face. [Endpoint geometry](jitter_geometry.py) · [Evolution comparison](review_evolution.py)

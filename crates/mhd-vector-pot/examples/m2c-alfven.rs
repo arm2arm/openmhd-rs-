@@ -3,7 +3,7 @@ use mhd_vector_pot::benchmarks::oblique3::ObliqueWave3;
 use mhd_vector_pot::moving3::{
     CoupledMethods3, FaceReconstruction3, InductionTransport3, MagneticReconstruction3,
     PeriodicMhd3, Result,
-    event::{CertifiedEventLimits3, CertifiedEventPlan3},
+    event::{CertifiedEventLimits3, CertifiedEventPlan3, EventStep3},
 };
 use mhd_vector_pot::operators3::{MovingSharedFaceCurl3, independent_divergence};
 use moving_mesh::three_d::{
@@ -103,7 +103,7 @@ enum Selection {
     EventClock(u32),
     GeometryClock(u32),
     GeometryDeparture,
-    MetricEventStep(u32, u8),
+    MetricEvent(u32, u8, bool),
 }
 
 fn geometry_departure(
@@ -337,28 +337,61 @@ fn event_clock(
     Ok(())
 }
 
-fn first_metric_event_step(
+fn metric_event(
     out: &mut impl Write,
     sim: &PeriodicMhd3,
     wave: ObliqueWave3,
     cap_count: u32,
     level: u8,
+    full_window: bool,
 ) -> Result<()> {
     let cfl = sim.timestep_limit();
     let cap = ObliqueWave3::end_time() / f64::from(cap_count);
     let clock = DyadicClock3::new(sim.time(), cap.min(cfl), 1.)?;
+    let profile = if full_window {
+        "m2c-oblique-metric-event-window-v1"
+    } else {
+        "m2c-oblique-metric-event-step-v1"
+    };
     writeln!(
         out,
-        "m2c-oblique-metric-event-step-v1 {wave:?} {} {} {cap_count} {level}",
+        "{profile} {wave:?} {} {} {cap_count} {level}",
         sim.cells().len(),
         moving_mesh::parallel::team_size()
     )?;
     snapshot(out, sim, wave, 0)?;
     let plan = sim.plan_certified_event_indexed_witnesses(clock, EVENT_LIMITS)?;
     let mut branch = sim.certified_event_branch(level, &plan)?;
-    let step = branch
-        .advance()?
-        .ok_or("certified clock contains no physical interval")?;
+    let intervals = plan.refinement_intervals(level)?;
+    let steps = if full_window { intervals } else { 1 };
+    let mut last_tick = 0;
+    for index in 1..=steps {
+        let step = branch
+            .advance()?
+            .ok_or("certified branch ended before its declared interval count")?;
+        record_metric_event_step(out, &plan, clock, intervals, [cap, cfl], &step)?;
+        last_tick = step.interval.end.tick;
+        snapshot(out, branch.state(), wave, index)?;
+    }
+    if full_window {
+        if last_tick != clock.ticks() || branch.advance()?.is_some() {
+            return Err("certified window did not end at its declared final tick".into());
+        }
+        write!(out, "EVENT_WINDOW_END {steps} {last_tick}")?;
+        words(out, [branch.state().time()])?;
+    }
+    out.flush()?;
+    Ok(())
+}
+
+fn record_metric_event_step(
+    out: &mut impl Write,
+    plan: &CertifiedEventPlan3,
+    clock: DyadicClock3,
+    intervals: usize,
+    [cap, cfl]: [f64; 2],
+    step: &EventStep3,
+) -> Result<()> {
     let side = |value| match value {
         None => "smooth",
         Some(DepartureSide3::Future) => "outgoing",
@@ -369,7 +402,7 @@ fn first_metric_event_step(
         "EVENT_STEP {} {} {} {} {} {} {} {} {}",
         plan.witnesses().len(),
         plan.candidate_clouds(),
-        plan.refinement_intervals(level)?,
+        intervals,
         clock.fraction_bits(),
         clock.ticks(),
         step.interval.begin.tick,
@@ -441,7 +474,7 @@ fn first_metric_event_step(
             .chain(step.report.corrector.exchanges[key]),
         )?;
     }
-    snapshot(out, branch.state(), wave, 1)
+    Ok(())
 }
 
 fn calibrate_compact(
@@ -557,7 +590,7 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
             face: FaceReconstruction3::CompactCellAverages,
             ..CoupledMethods3::default()
         },
-        Selection::MetricEventStep(_, _) => CoupledMethods3 {
+        Selection::MetricEvent(_, _, _) => CoupledMethods3 {
             magnetic: MagneticReconstruction3::PeriodicMetric,
             ..CoupledMethods3::default()
         },
@@ -590,8 +623,8 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
                 |clock, limits| sim.plan_certified_event_indexed_witnesses(clock, limits),
             );
         }
-        Selection::MetricEventStep(cap, level) => {
-            return first_metric_event_step(&mut out, &sim, wave, cap, level);
+        Selection::MetricEvent(cap, level, full_window) => {
+            return metric_event(&mut out, &sim, wave, cap, level, full_window);
         }
         Selection::GeometryClock(_) | Selection::GeometryDeparture => {
             return Err("geometry clock must precede fluid construction".into());
@@ -721,13 +754,15 @@ fn main() -> Result<()> {
             [mode, wave, catalog, threads] if mode == "geometry-departure" => {
                 (wave, catalog, threads, Selection::GeometryDeparture)
             }
-            [mode, wave, catalog, threads, count, level] if mode == "metric-event-step" => {
+            [mode, wave, catalog, threads, count, level]
+                if matches!(mode.as_str(), "metric-event-step" | "metric-event-window") =>
+            {
                 let cap: u32 = count.parse()?;
                 let level: u8 = level.parse()?;
                 if cap == 0 || !(8..=10).contains(&level) {
                     return Err("positive cap count and event refinement level 8 through 10 required".into());
                 }
-                (wave, catalog, threads, Selection::MetricEventStep(cap, level))
+                (wave, catalog, threads, Selection::MetricEvent(cap, level, mode == "metric-event-window"))
             }
             [mode, wave, catalog, threads, count, steps] if mode == "calibrate-compact-cell-averages-v1" => {
                 let cap: u32 = count.parse()?;
@@ -773,7 +808,7 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, selection)
             }
             _ => return Err(
-                "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Metric-event-step takes CAP_COUNT LEVEL. Calibrate-compact-cell-averages-v1 takes CAP_COUNT STEPS"
+                "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Metric-event-step and metric-event-window take CAP_COUNT LEVEL. Calibrate-compact-cell-averages-v1 takes CAP_COUNT STEPS"
                     .into(),
             ),
         };
