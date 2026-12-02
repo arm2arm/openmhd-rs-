@@ -178,3 +178,15 @@ The prospective check uses the original 69-cell, 148-step contact-refined trajec
 REANA passed all 37 native controls covering the integer clock, event stages, flux accounting and oblique faces. The independent rational replay passed its four controls, which exercise sign reversal, an absent face, swept-volume correction and the step-duration bound. Each method ran in its own workflow after the native build or Python import completed. The archive includes the 41 original test outputs and the identities and digests of their inputs. [Control results](../../../tests/reference/m2_event_bin_comparison/63c0d54eb6/controls.json) · [Original outputs](../../../tests/reference/m2_event_bin_comparison/63c0d54eb6/control-evidence.tar.gz)
 
 The independent replay recovered all 148 accepted intervals and all 296 stage records byte for byte. The solver added 294 time bins for the transient face, 122 with positive area. Against exact rational integration, the largest errors relative to the registered scales were $2.14\times10^{-16}$ for both signed and absolute flux, $1.66\times10^{-16}$ for area, and zero for the swept-volume correction. The evidence archive stores the inserted records and a script that reproduces the complete original compressed output from the earlier trajectory. [Measured result](../../../tests/reference/m2_event_bin_comparison/63c0d54eb6/native-148.json) · [Native and independent replay evidence](../../../tests/reference/m2_event_bin_comparison/63c0d54eb6/native-148-evidence.tar.gz)
+
+### Automatic clock calibration on the 69-generator path
+
+Use the original uniform P28 initial arguments with
+`m2c-event-initial --certify-events 120000 100000 50000000 64`. The four limits
+bound the exact minors per owner, root occurrences per owner, basis checks per
+owner and materialized clouds. The clock uses up to 60 fractional bits for
+root isolation. This selection initializes the same state and plans all
+paired face witnesses before evolving any state. Retain the completed
+`CERTIFIED_CLOCK` and every `CLOCK_WITNESS`, or the exact typed rejection and
+available output. A completed plan requires later independent coverage and
+coupled-reduction checks. [Certificate and stage requirements](../../../docs/galaxy/CERTIFIED_LINEAR_PATH_EVENT_SPEC.md)

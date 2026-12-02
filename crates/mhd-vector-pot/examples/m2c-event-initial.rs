@@ -6,8 +6,12 @@ mod event_material;
 #[path = "support/event_stage.rs"]
 mod event_stage;
 use event_material::InitialFields;
-use mhd_vector_pot::moving3::{PeriodicMhd3, Result};
-use moving_mesh::three_d::{Boundary3, Image3, motion_io};
+use mhd_vector_pot::moving3::{PeriodicMhd3, Result, event::CertifiedEventLimits3};
+use moving_mesh::three_d::{
+    Boundary3, FaceKey3, Image3,
+    kinetic::{clock::DyadicClock3, contact::topology::FaceTopologyLimits3},
+    motion_io,
+};
 use std::io::{self, Write};
 
 fn words(out: &mut impl Write, values: impl IntoIterator<Item = f64>) -> io::Result<()> {
@@ -19,6 +23,26 @@ fn words(out: &mut impl Write, values: impl IntoIterator<Item = f64>) -> io::Res
 
 fn main() -> Result<()> {
     let mut args = std::env::args().skip(1).peekable();
+    let certify = if args.next_if(|x| x == "--certify-events").is_some() {
+        let mut read_limit =
+            || -> Result<usize> { Ok(args.next().ok_or("missing event resource limit")?.parse()?) };
+        let max_minors = read_limit()?;
+        let max_root_occurrences = read_limit()?;
+        let max_basis_checks = read_limit()?;
+        let max_candidate_clouds = read_limit()?;
+        Some(CertifiedEventLimits3 {
+            max_owner_images: 100_000,
+            topology: FaceTopologyLimits3 {
+                fraction_bits: 60,
+                max_minors,
+                max_root_occurrences,
+                max_basis_checks,
+            },
+            max_candidate_clouds,
+        })
+    } else {
+        None
+    };
     let exposure_bins = args.next_if(|x| x == "--exposure-bins").is_some();
     let inspect = if args.next_if(|x| x == "--inspect-tick").is_some() {
         Some(
@@ -44,6 +68,9 @@ fn main() -> Result<()> {
     };
     if exposure_bins && branch.is_none() {
         return Err("--exposure-bins requires --branch".into());
+    }
+    if certify.is_some() && (inspect.is_some() || branch.is_some()) {
+        return Err("--certify-events selects a geometry-only clock census".into());
     }
     let mut word = || -> Result<f64> {
         let s = args.next().ok_or("missing S20 parameter word")?;
@@ -138,6 +165,36 @@ fn main() -> Result<()> {
     }
     if let Some(config) = branch {
         event_branch::run(&mut out, &sim, &velocity, dt, config)?;
+    }
+    if let Some(limits) = certify {
+        let clock = DyadicClock3::new(sim.time(), dt, 1.)?;
+        let plan = sim.plan_certified_event(clock, limits)?;
+        writeln!(
+            out,
+            "CERTIFIED_CLOCK {} {} {}",
+            clock.fraction_bits(),
+            clock.ticks(),
+            plan.witnesses().len()
+        )?;
+        for witness in plan.witnesses() {
+            let FaceKey3::Interior { lo, hi, hi_image } = witness.face else {
+                return Err("boundary face in periodic event plan".into());
+            };
+            let [x, y, z] = hi_image.0;
+            write!(
+                out,
+                "CLOCK_WITNESS {} {} {x} {y} {z} {} {} {}",
+                lo.entity(),
+                hi.entity(),
+                witness.component,
+                witness.stage.tick,
+                witness.rejected.len()
+            )?;
+            words(
+                &mut out,
+                [witness.stage.elapsed_arg, witness.stage.time_arg],
+            )?;
+        }
     }
     Ok(())
 }
