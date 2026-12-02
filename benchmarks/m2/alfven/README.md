@@ -392,6 +392,24 @@ The deforming C02 campaign still requires a controller that advances through
 support changes and includes each transient face in the accepted time
 integration. [Certified event intervals](../../../docs/galaxy/CERTIFIED_LINEAR_PATH_EVENT_SPEC.md).
 
+The indexed witness query certifies the owner and peer on a single
+represented periodic cloud. It reuses the occupied-bin cover and exact
+half-space clipping, then matches both polygons in their shared lifted
+chart. The event planner can cache that index per rounded stage time and
+query the face associated with each continuous lifetime. Each eventual
+fluid stage still builds and checks its complete geometry.
+[Indexed face queries](../../../crates/moving-mesh/src/three_d/oracle/indexed.rs) ·
+[Certified event planner](../../../crates/mhd-vector-pot/src/moving3/event.rs)
+
+The calibration command
+`m2c-alfven event-clock WAVE CATALOG THREADS CAP_COUNT` uses the actual
+initial wave CFL bound and the selected timestep cap. It records the
+continuous lifetime bounds, rounded witness times and the number of
+intervals in each of the three refinement schedules. Its resource limits
+use the registered small event reference. The command stops before the
+first fluid update. Full deforming-wave validation still needs independent
+event and flux evidence along the evolution.
+
 ### Measuring an evolved wave on its final mesh
 
 The full-period comparison reads both endpoint snapshots and every predictor and corrector from the native run. It checks the accepted timesteps, follows each persistent generator through its periodic crossings, and reconstructs the final Voronoi cells from the exported binary64 positions. The original bins still cover the box when the evolved sites leave some bins empty. The farthest corner of each original bin bounds the distance to its assigned evolved site. A common translation keeps this bound tight for rigid motion. The comparison checks cell volumes, centroids, outward polygon vertices and both incidences of each shared face. [Endpoint geometry](jitter_geometry.py) · [Evolution comparison](review_evolution.py)

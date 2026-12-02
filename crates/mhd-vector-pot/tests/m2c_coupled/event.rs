@@ -163,21 +163,36 @@ fn candidate_event_plan_reaches_a_weighted_stage_on_the_actual_branch() {
     let base = PeriodicMhd3::new(domain(), &sites, flow(&sites), model(), init).unwrap();
     let epoch = base.geometry().epoch();
     let clock = DyadicClock3::new(0., 1. / 16., 1.).unwrap();
+    let limits = CertifiedEventLimits3 {
+        max_owner_images: 100_000,
+        topology: FaceTopologyLimits3 {
+            fraction_bits: 52,
+            max_minors: 80_000,
+            max_root_occurrences: 16_000,
+            max_basis_checks: 20_000_000,
+        },
+        max_candidate_clouds: 1,
+    };
+    let full = base.plan_certified_event(clock, limits).unwrap();
     let plan = base
-        .plan_certified_event(
-            clock,
-            CertifiedEventLimits3 {
-                max_owner_images: 100_000,
-                topology: FaceTopologyLimits3 {
-                    fraction_bits: 52,
-                    max_minors: 80_000,
-                    max_root_occurrences: 16_000,
-                    max_basis_checks: 20_000_000,
-                },
-                max_candidate_clouds: 1,
-            },
-        )
+        .plan_certified_event_indexed_witnesses(clock, limits)
         .unwrap();
+    assert_eq!(plan.candidate_clouds(), full.candidate_clouds());
+    assert_eq!(plan.witnesses().len(), full.witnesses().len());
+    for (local, complete) in plan.witnesses().iter().zip(full.witnesses()) {
+        assert_eq!(local.face, complete.face);
+        assert_eq!(local.component, complete.component);
+        assert_eq!(local.stage, complete.stage);
+        assert_eq!(local.root_bounds, complete.root_bounds);
+        assert_eq!(local.root_fraction_bits, complete.root_fraction_bits);
+        assert_eq!(local.rejected, complete.rejected);
+    }
+    for level in [8, 9, 10] {
+        assert_eq!(
+            plan.refinement_intervals(level).unwrap(),
+            full.refinement_intervals(level).unwrap()
+        );
+    }
     let middle = clock.ticks() / 2;
     assert_eq!(plan.witnesses().len(), base.geometry().faces().len());
     assert!(

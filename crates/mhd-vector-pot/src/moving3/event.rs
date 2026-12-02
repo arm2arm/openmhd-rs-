@@ -5,7 +5,7 @@ use super::{
     ledger::HeunFaceLedger3,
 };
 use moving_mesh::three_d::{
-    FaceKey3, GeometryEpoch3, GeometryError3,
+    Domain3, FaceKey3, Generator3, GeometryEpoch3, GeometryError3, IndexedPeriodicFaces3,
     kinetic::{
         clock::{DyadicClock3, HeunInterval3},
         contact::{KineticPeriodicIndex3, PeriodicFaceWitness3, topology::FaceTopologyLimits3},
@@ -43,11 +43,32 @@ pub struct CertifiedEventPlan3 {
     clock: DyadicClock3,
     witnesses: Vec<PeriodicFaceWitness3>,
     required: BTreeMap<u32, BTreeSet<FaceKey3>>,
+    candidate_clouds: usize,
 }
 
 impl CertifiedEventPlan3 {
     pub fn witnesses(&self) -> &[PeriodicFaceWitness3] {
         &self.witnesses
+    }
+
+    pub fn candidate_clouds(&self) -> usize {
+        self.candidate_clouds
+    }
+
+    fn refinement_ticks(&self, level: u8) -> Result<Vec<u32>> {
+        let mut ticks = Vec::new();
+        for witness in &self.witnesses {
+            ticks.extend(witness.refinement_knots(self.clock, level)?);
+        }
+        Ok(ticks)
+    }
+
+    pub fn refinement_intervals(&self, level: u8) -> Result<usize> {
+        Ok(self
+            .clock
+            .branch(level, &self.refinement_ticks(level)?)?
+            .len()
+            - 1)
     }
 }
 
@@ -66,6 +87,44 @@ impl PeriodicMhd3 {
         clock: DyadicClock3,
         limits: CertifiedEventLimits3,
     ) -> Result<CertifiedEventPlan3> {
+        self.plan_certified_event_using(
+            clock,
+            limits,
+            |domain, sites| {
+                let support = Epoch::support_at(domain, sites)?;
+                Ok(support
+                    .geometry()
+                    .faces()
+                    .iter()
+                    .map(|face| face.key)
+                    .collect::<BTreeSet<_>>())
+            },
+            |faces, key| Ok(faces.contains(&key)),
+        )
+    }
+
+    /// Certify the same continuous components, then check each rounded
+    /// witness on its exact two owner polygons.
+    pub fn plan_certified_event_indexed_witnesses(
+        &self,
+        clock: DyadicClock3,
+        limits: CertifiedEventLimits3,
+    ) -> Result<CertifiedEventPlan3> {
+        self.plan_certified_event_using(
+            clock,
+            limits,
+            IndexedPeriodicFaces3::new,
+            IndexedPeriodicFaces3::positive_face,
+        )
+    }
+
+    fn plan_certified_event_using<T>(
+        &self,
+        clock: DyadicClock3,
+        limits: CertifiedEventLimits3,
+        build: impl Fn(Domain3, &[Generator3]) -> std::result::Result<T, GeometryError3>,
+        positive: impl Fn(&T, FaceKey3) -> std::result::Result<bool, GeometryError3>,
+    ) -> Result<CertifiedEventPlan3> {
         if clock.stage(0)?.time_arg.to_bits() != self.time.to_bits() {
             return Err("initial event clock differs from accepted state".into());
         }
@@ -74,7 +133,7 @@ impl PeriodicMhd3 {
         let duration = clock.stage(clock.ticks())?.elapsed_arg;
         let index = KineticPeriodicIndex3::new(base.domain(), &cloud, &self.velocity, duration)?;
         let topology = index.paired_face_topology(limits.max_owner_images, limits.topology)?;
-        let mut candidate_clouds = BTreeMap::<u32, BTreeSet<FaceKey3>>::new();
+        let mut candidate_clouds = BTreeMap::<u32, T>::new();
         let witnesses = topology.witnesses(clock, |t, key| {
             let below_limit = candidate_clouds.len() < limits.max_candidate_clouds;
             let faces = match candidate_clouds.entry(t.tick) {
@@ -84,18 +143,10 @@ impl PeriodicMhd3 {
                         return Err(GeometryError3::ResourceLimit("materialized event clouds"));
                     }
                     let catalog = frozen_periodic_cloud3(base, &self.velocity, t.elapsed_arg)?;
-                    let support = Epoch::support_at(base.domain(), &catalog)?;
-                    entry.insert(
-                        support
-                            .geometry()
-                            .faces()
-                            .iter()
-                            .map(|face| face.key)
-                            .collect(),
-                    )
+                    entry.insert(build(base.domain(), &catalog)?)
                 }
             };
-            Ok(faces.contains(&key))
+            positive(faces, key)
         })?;
         let mut required = BTreeMap::<_, BTreeSet<_>>::new();
         for witness in &witnesses {
@@ -109,6 +160,7 @@ impl PeriodicMhd3 {
             clock,
             witnesses,
             required,
+            candidate_clouds: candidate_clouds.len(),
         })
     }
 
@@ -122,10 +174,7 @@ impl PeriodicMhd3 {
         if self.geometry().epoch() != plan.epoch {
             return Err("event plan belongs to a different geometry epoch".into());
         }
-        let mut ticks = Vec::new();
-        for witness in &plan.witnesses {
-            ticks.extend(witness.refinement_knots(plan.clock, level)?);
-        }
+        let ticks = plan.refinement_ticks(level)?;
         let mut branch = self.event_branch(plan.clock, level, &ticks)?;
         branch.required = Some(&plan.required);
         Ok(branch)

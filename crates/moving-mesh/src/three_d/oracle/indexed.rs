@@ -244,6 +244,70 @@ impl PeriodicBins {
     }
 }
 
+/// Exact indexed face queries on one represented periodic cloud. A positive
+/// query validates both clips, including their common lifted polygon.
+pub struct IndexedPeriodicFaces3 {
+    sites: Vec<Generator3>,
+    domain: Domain3,
+    width: [D; 3],
+    length: f64,
+    bins: PeriodicBins,
+}
+
+impl IndexedPeriodicFaces3 {
+    pub fn new(domain: Domain3, sites: &[Generator3]) -> Result<Self> {
+        if domain.boundary != Boundary3::Periodic {
+            return Err(GeometryError3::InvalidDomain);
+        }
+        let sites = checked_inputs(domain, sites, HalfSpaceOracle3::MAX_INDEXED_GENERATORS)?;
+        let width = domain.width.map(D::from_f64);
+        let length = domain.width.into_iter().fold(0.0_f64, f64::max);
+        let bins = PeriodicBins::new(&sites, domain, &width)?;
+        Ok(Self {
+            sites,
+            domain,
+            width,
+            length,
+            bins,
+        })
+    }
+
+    fn clipping(&self, supported: bool) -> OwnerClipping<'_> {
+        OwnerClipping {
+            generators: &self.sites,
+            domain: self.domain,
+            width: &self.width,
+            length: self.length,
+            motion_bounds: false,
+            bins: Some(&self.bins),
+            supported,
+        }
+    }
+
+    pub fn positive_face(&self, key: FaceKey3) -> Result<bool> {
+        let FaceKey3::Interior { lo, hi, .. } = key else {
+            return Err(GeometryError3::InvalidDomain);
+        };
+        let owner = |id| {
+            self.sites
+                .binary_search_by_key(&id, |site| site.id)
+                .map_err(|_| GeometryError3::InvalidTopology("indexed face owner is absent"))
+        };
+        let (left, right) = (owner(lo)?, owner(hi)?);
+        let work = self.clipping(false);
+        let mut piece = OwnerAssembly::default();
+        work.append_owner(left, &mut piece)?;
+        if left != right {
+            work.append_owner(right, &mut piece)?;
+        }
+        let Some(sides) = piece.raw.remove(&key) else {
+            return Ok(false);
+        };
+        assembly::ClosedFace::from_owners(key, sides, &self.sites, &self.width, self.length)?;
+        Ok(true)
+    }
+}
+
 impl HalfSpaceOracle3 {
     pub const MAX_INDEXED_GENERATORS: usize = if cfg!(feature = "large-geometry-budget") {
         64 * 64 * 64
@@ -280,33 +344,59 @@ impl HalfSpaceOracle3 {
         sites: &[Generator3],
         support: Option<&mut Vec<FaceSupport3>>,
     ) -> Result<ValidatedGeometry3> {
-        if domain.boundary != Boundary3::Periodic {
-            return Err(GeometryError3::InvalidDomain);
-        }
-        let sites = checked_inputs(domain, sites, Self::MAX_INDEXED_GENERATORS)?;
-        let width = domain.width.map(D::from_f64);
-        let length = domain.width.into_iter().fold(0.0_f64, f64::max);
-        let bins = PeriodicBins::new(&sites, domain, &width)?;
-        let work = OwnerClipping {
-            generators: &sites,
-            domain,
-            width: &width,
-            length,
-            motion_bounds: false,
-            bins: Some(&bins),
-            supported: support.is_some(),
-        };
+        let cloud = IndexedPeriodicFaces3::new(domain, sites)?;
+        let work = cloud.clipping(support.is_some());
         let mut assembly = assembly::PeriodicAssembly::default();
         crate::parallel::visit_ordered(
-            sites.len(),
+            cloud.sites.len(),
             NonZeroUsize::new(crate::parallel::team_size()).unwrap(),
             NonZeroUsize::MIN,
             |owner| {
                 let mut piece = OwnerAssembly::default();
                 work.append_owner(owner, &mut piece).map(|()| piece)
             },
-            |owner, piece| assembly.append(owner, piece?, &sites, &width, length),
+            |owner, piece| assembly.append(owner, piece?, &cloud.sites, &cloud.width, cloud.length),
         )?;
-        assembly.finish(domain, length, support)
+        assembly.finish(domain, cloud.length, support)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use galaxy_types::EntityId;
+
+    #[test]
+    fn local_face_queries_match_the_all_pairs_polygons_and_self_images() {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let mut sites: Vec<_> = (0..8)
+            .map(|i| Generator3 {
+                id: CellId::new(EntityId::new(4, i)),
+                position: [i / 4, (i / 2) % 2, i % 2].map(|j| 0.25 + 0.5 * j as f64),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        sites[0].position[0] += 1. / 64.;
+        sites[7].winding = Image3([-2, 1, 0]);
+        for cloud in [&sites[..1], &sites[..]] {
+            let reference = HalfSpaceOracle3::build(domain, cloud).unwrap();
+            let candidate = IndexedPeriodicFaces3::new(domain, cloud).unwrap();
+            for face in reference.faces() {
+                assert!(candidate.positive_face(face.key).unwrap());
+            }
+            assert!(
+                !candidate
+                    .positive_face(FaceKey3::Interior {
+                        lo: cloud[0].id,
+                        hi: cloud[0].id,
+                        hi_image: Image3([7, 0, 0]),
+                    })
+                    .unwrap()
+            );
+        }
     }
 }

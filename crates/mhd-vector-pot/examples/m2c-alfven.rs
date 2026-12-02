@@ -1,8 +1,14 @@
 //! C02 on a supplied periodic mesh. Every snapshot retains its actual oriented polygons.
 use mhd_vector_pot::benchmarks::oblique3::ObliqueWave3;
-use mhd_vector_pot::moving3::{PeriodicMhd3, Result};
+use mhd_vector_pot::moving3::{PeriodicMhd3, Result, event::CertifiedEventLimits3};
 use mhd_vector_pot::operators3::independent_divergence;
-use moving_mesh::three_d::{fit::FitOrder3, motion_io, operator_mesh::OperatorMesh3};
+use moving_mesh::three_d::{
+    FaceKey3,
+    fit::FitOrder3,
+    kinetic::{clock::DyadicClock3, contact::topology::FaceTopologyLimits3},
+    motion_io,
+    operator_mesh::OperatorMesh3,
+};
 use std::io::{self, Write};
 
 fn words(out: &mut impl Write, values: impl IntoIterator<Item = f64>) -> io::Result<()> {
@@ -84,6 +90,7 @@ enum Selection {
     Evolve(u32),
     Rates,
     DonorComparison,
+    EventClock(u32),
 }
 
 fn induction_rates(
@@ -157,6 +164,71 @@ fn induction_rates(
     Ok(())
 }
 
+fn event_clock(
+    out: &mut impl Write,
+    sim: &PeriodicMhd3,
+    wave: ObliqueWave3,
+    cap_count: u32,
+) -> Result<()> {
+    let cfl = sim.timestep_limit();
+    let cap = ObliqueWave3::end_time() / f64::from(cap_count);
+    let duration = cfl.min(cap);
+    let clock = DyadicClock3::new(sim.time(), duration, 1.)?;
+    writeln!(
+        out,
+        "m2c-oblique-indexed-event-clock-v1 {wave:?} {} {} {cap_count}",
+        sim.cells().len(),
+        moving_mesh::parallel::team_size()
+    )?;
+    write!(out, "CLOCK {} {}", clock.fraction_bits(), clock.ticks())?;
+    words(out, [sim.time(), cfl, cap, duration])?;
+    out.flush()?;
+    let limits = CertifiedEventLimits3 {
+        max_owner_images: 100_000,
+        topology: FaceTopologyLimits3 {
+            fraction_bits: 60,
+            max_minors: 120_000,
+            max_root_occurrences: 100_000,
+            max_basis_checks: 50_000_000,
+        },
+        max_candidate_clouds: 64,
+    };
+    let plan = sim.plan_certified_event_indexed_witnesses(clock, limits)?;
+    writeln!(
+        out,
+        "EVENT_PLAN {} {}",
+        plan.witnesses().len(),
+        plan.candidate_clouds()
+    )?;
+    for witness in plan.witnesses() {
+        let FaceKey3::Interior { lo, hi, hi_image } = witness.face else {
+            return Err("wall face in periodic wave clock".into());
+        };
+        let [x, y, z] = hi_image.0;
+        let [[a, b], [c, d]] = witness.root_bounds;
+        write!(
+            out,
+            "EVENT_FACE {} {} {x} {y} {z} {} {} {a} {b} {c} {d} {} {}",
+            lo.entity(),
+            hi.entity(),
+            witness.component,
+            witness.root_fraction_bits,
+            witness.stage.tick,
+            witness.rejected.len()
+        )?;
+        words(out, [witness.stage.elapsed_arg, witness.stage.time_arg])?;
+    }
+    for level in [8, 9, 10] {
+        writeln!(
+            out,
+            "EVENT_LEVEL {level} {}",
+            plan.refinement_intervals(level)?
+        )?;
+    }
+    out.flush()?;
+    Ok(())
+}
+
 fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<()> {
     let catalog = motion_io::read_catalog(catalog_path).map_err(|e| e.to_string())?;
     if catalog
@@ -187,6 +259,7 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
         Selection::Evolve(count) => Some(count),
         Selection::Rates => return induction_rates(&mut out, &sim, wave, false),
         Selection::DonorComparison => return induction_rates(&mut out, &sim, wave, true),
+        Selection::EventClock(count) => return event_clock(&mut out, &sim, wave, count),
     };
     let end = ObliqueWave3::end_time();
     write!(
@@ -289,15 +362,20 @@ fn main() -> Result<()> {
             [mode, wave, catalog, threads] if mode == "induction-donor" => {
                 (wave, catalog, threads, Selection::DonorComparison)
             }
-            [mode, wave, catalog, threads, count] if mode == "evolve" => {
+            [mode, wave, catalog, threads, count] if matches!(mode.as_str(), "evolve" | "event-clock") => {
                 let n: u32 = count.parse()?;
                 if n == 0 {
                     return Err("positive timestep cap count required".into());
                 }
-                (wave, catalog, threads, Selection::Evolve(n))
+                let selection = if mode == "evolve" {
+                    Selection::Evolve(n)
+                } else {
+                    Selection::EventClock(n)
+                };
+                (wave, catalog, threads, selection)
             }
             _ => return Err(
-                "expected initial, induction-rates or induction-donor WAVE CATALOG THREADS, or evolve WAVE CATALOG THREADS CAP_COUNT"
+                "expected initial, induction-rates or induction-donor WAVE CATALOG THREADS, or evolve/event-clock WAVE CATALOG THREADS CAP_COUNT"
                     .into(),
             ),
         };
