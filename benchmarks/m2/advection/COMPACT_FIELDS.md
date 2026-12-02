@@ -164,10 +164,27 @@ On the fixed regular grid, Fourier analysis of the retained fields
 assigns 94% of the squared transport-induced magnetic error at 16³
 and 99% at 32³ to phase and polarization differences. The comparison
 uses the discrete curl of the exact centroid potential as its reference.
-This motivates a timestep-sensitivity check before choosing a new
-transport stencil. Improving the rigid ladders also requires a more
-accurate spatial curl at the registered resolutions.
 [Fixed-grid spectral measurements](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/index.json).
+
+### Fixed-grid timestep sensitivity
+
+Three additional REANA workflows used the same binary and fixed geometry.
+The 8³ replay used the original 99 accepted timesteps and reproduced the
+complete native output byte for byte. Doubling the number of steps gave
+the following field errors at the same endpoint.
+
+| Fixed regular sphere | Original magnetic error | Half-timestep error | Endpoint field change |
+| --- | ---: | ---: | ---: |
+| 8³ | 108.92 | 109.01 | 1.00 |
+| 16³ | 133.73 | 134.18 | 3.34 |
+
+All entries use the $10^{-6}$ scale above. The magnetic errors increased
+by 0.09% and 0.34%. On these two meshes, the field change from halving the
+timestep was at most 2.50% of the original error. The fixed-grid results
+support investigating spatial transport dispersion. The independent
+rigid-mesh comparison calls for a more accurate spatial curl.
+[Fixed-grid timestep results](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-time-results.json) ·
+[Original native replays and step journals](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-time-evidence.tar.gz).
 
 F02 remains open against the registered sphere and tube rules. C01
 physical evolution is gated on F02 and the coupled-stage review.
