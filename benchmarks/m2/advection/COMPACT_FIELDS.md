@@ -365,10 +365,42 @@ and original polygons with the independently controlled cubic
 shared-face reconstruction. The 32³ magnetic error fell by 94.6%
 relative to the original crossing. The combined endpoint diagnostic
 exceeds the 1.8 order requirement on this fixed original jitter seed.
-Fractional-cell displacements and deforming-mesh trajectories remain
-separate validation cases.
 [Combined control, intervals and provenance](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-cubic-pullback-results.json) ·
 [Exact shared-face source and three output arrays](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-cubic-pullback-evidence.tar.gz).
+
+### Fractional displacement on fixed and deforming meshes
+
+Six further REANA cases use $t=3/5$, where all three components of
+$NUt$ are fractional at all three resolutions. The fixed and shearing
+cases use byte-identical initial centroid samples at each resolution.
+The deforming cases rebuild the Voronoi polygons from the original
+generator velocities and evaluate the characteristic at the actual
+volume centroids. The largest displacement at 32³ was 0.05190 box
+lengths. The analytic cell means are integrated independently on
+each rebuilt geometry with a maximum component interval width of
+$7.65\times10^{-9}$ across the six cases.
+
+| Original jitter seed at $t=3/5$ | 8³ magnetic error | 16³ magnetic error | 32³ magnetic error | Conservative order |
+| --- | ---: | ---: | ---: | ---: |
+| Fixed | 68.14 | 16.66 | 2.259 | 2.457 |
+| Prescribed shear | 73.11 | 16.39 | 2.225 | 2.519 |
+
+Entries are in $10^{-6}$ code units. Applying the same cubic curl to
+the exact centroid potential gives a 32³ error of $2.120\times10^{-6}$
+on both geometries. The volume-weighted norm of the curl of the
+potential error is $2.09\times10^{-7}$ on the fixed mesh and
+$1.75\times10^{-7}$ on the deforming mesh.
+
+The independent divergence uses the arithmetic mean of the two
+adjacent magnetic cell fields on each oriented polygon. Its
+volume-weighted RMS rises on the first refinement and falls on the
+second, reaching $6.91\times10^{-4}$ and $6.87\times10^{-4}$ at 32³.
+The volume-weighted magnetic mean is within $10^{-21}$ per component
+there. The 32³ half-peak potential sets each have one component with
+zero winding. Each case retains the energy, extrema and analytic
+level-set comparison alongside the raw arrays.
+[Fractional phase measurements and workflow identities](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/sphere-fractional-spline-cubic-results.json) ·
+[Exact source, field arrays and analytic enclosures](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/sphere-fractional-spline-cubic-evidence.tar.gz).
 
 F02 remains open against the registered sphere and tube rules. C01
 physical evolution is gated on F02 and the coupled-stage review.

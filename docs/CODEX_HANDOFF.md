@@ -5,13 +5,15 @@
 ## M2c checkpoint (2026-12-02, compact-field transport)
 
 F02 ran the 144 independent low-dissipation crossings released after PR #72.
-Independent reviewers verified 22 passing tube ladders, one passing rigid regular sphere ladder and
-nine failing sphere ladders. Sixteen ladders are incomplete. Eleven finest deforming evolutions
+Independent reviewers verified 25 passing tube ladders, one passing rigid regular sphere ladder and
+nine failing sphere ladders. Thirteen ladders are incomplete. Eleven finest deforming evolutions
 reached the two-hour walltime boundary without the registered endpoint.
 Stationary replays of nine original endpoints locate the rigid sphere error
 in the curl and the largest finest fixed and deforming errors in transport.
-The fixed-grid transport comparison points to phase error. C01 remains gated
-on F02. [Campaign evidence and diagnostics](../benchmarks/m2/advection/COMPACT_FIELDS.md#measured-f02-campaign) ·
+The independent spline pullback and cubic curl give orders 2.457 and 2.519
+at a fractional displacement on one fixed and one prescribed-shear mesh
+family. The trajectory and full F02 sphere and tube campaign remain open.
+C01 follows F02. [Campaign evidence and diagnostics](../benchmarks/m2/advection/COMPACT_FIELDS.md#measured-f02-campaign) ·
 [Coupled-stage review](galaxy/M2C_C01_STAGE_REVIEW.md).
 
 ## M2c checkpoint (2026-11-30, prescribed transport validation)
