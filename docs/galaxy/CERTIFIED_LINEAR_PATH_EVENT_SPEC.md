@@ -371,6 +371,16 @@ distinct extreme vertices has a positive-area face, since three extreme
 vertices on a line would include a nonextreme middle vertex. The returned
 components retain whether each endpoint has positive area.
 
+The sweep initializes every normal triple at the first event. A subsequent
+event changes a basis only through its normal determinant or an augmented
+minor involving that triple. A root of a normal determinant rechecks one
+basis. A root of an augmented minor rechecks the four triples of its row
+set. The point and following open cell are both evaluated. A counted map
+of complete active sets preserves shared vertices when several feasible
+bases describe the same vertex. The sweep charges the full owner row count
+before each basis evaluation, against the same per-owner limit. It retains
+every predicate and algebraic event.
+
 This owner-local reference has explicit minor, root-occurrence and basis-check
 limits. `choose_component_stage` checks the CL5 bracket widths and compares
 clock candidates to the two algebraic endpoints. Reflection of one defining

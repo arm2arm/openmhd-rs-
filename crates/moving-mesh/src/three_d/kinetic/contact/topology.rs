@@ -57,6 +57,7 @@ pub struct OwnerFaceTopology3 {
     pub(super) duration: f64,
     pub minor_count: usize,
     pub persistent_minors: usize,
+    pub basis_checks: usize,
     pub(super) events: Vec<FaceTopologyEvent3>,
     pub(super) components: BTreeMap<OwnerConstraint3, Vec<FacePresenceComponent3>>,
 }
@@ -90,21 +91,14 @@ impl KineticCellPath3 {
         let mut roots = Vec::new();
         enumerate_minors(&halfspaces, &mut inventory, &mut roots, limits)?;
         let mut events = event_batches(roots, limits.fraction_bits)?;
-        let checks = events
-            .len()
-            .checked_mul(2)
-            .and_then(|n| n.checked_sub(1))
-            .and_then(|n| n.checked_mul(inventory.normal_triples.len()))
-            .and_then(|n| n.checked_mul(keys.len()));
-        if checks.is_none_or(|n| n > limits.max_basis_checks) {
-            return Err(GeometryError3::ResourceLimit("owner topology basis checks"));
-        }
-        let components = inventory.classify(&mut events)?;
+        let mut remaining = limits.max_basis_checks;
+        let components = inventory.classify(&mut events, &mut remaining)?;
         Ok(OwnerFaceTopology3 {
             fraction_bits: limits.fraction_bits,
             duration: self.duration,
             minor_count: count,
             persistent_minors: inventory.persistent_minors,
+            basis_checks: limits.max_basis_checks - remaining,
             events,
             components,
         })
@@ -176,6 +170,7 @@ impl KineticCellPath3 {
             duration: self.duration,
             minor_count: 0,
             persistent_minors: 0,
+            basis_checks: 0,
             events,
             components,
         })
@@ -267,6 +262,66 @@ fn minor_count(planes: usize, limit: usize) -> Result<usize> {
     Ok(total)
 }
 
+#[derive(Default)]
+struct PhaseVertices {
+    by_basis: BTreeMap<[usize; 3], Vec<usize>>,
+    by_active_set: BTreeMap<Vec<usize>, usize>,
+}
+
+impl PhaseVertices {
+    fn replace(&mut self, basis: [usize; 3], active: Option<Vec<usize>>) -> Result<()> {
+        if self.by_basis.get(&basis) == active.as_ref() {
+            return Ok(());
+        }
+        if let Some(previous) = self.by_basis.remove(&basis) {
+            let count =
+                self.by_active_set
+                    .get_mut(&previous)
+                    .ok_or(GeometryError3::InvalidTopology(
+                        "missing cached kinetic vertex",
+                    ))?;
+            *count -= 1;
+            if *count == 0 {
+                self.by_active_set.remove(&previous);
+            }
+        }
+        if let Some(next) = active {
+            *self.by_active_set.entry(next.clone()).or_default() += 1;
+            self.by_basis.insert(basis, next);
+        }
+        Ok(())
+    }
+
+    fn positive_faces(&self, keys: &[OwnerConstraint3]) -> Result<BTreeSet<OwnerConstraint3>> {
+        if self.by_active_set.len() < 4 {
+            return Err(GeometryError3::InvalidTopology(
+                "owner path cell lost dimension",
+            ));
+        }
+        let mut incidences = vec![Vec::new(); keys.len()];
+        for (vertex, active) in self.by_active_set.keys().enumerate() {
+            for &plane in active {
+                incidences[plane].push(vertex);
+            }
+        }
+        let mut face_vertices = BTreeSet::new();
+        let mut positive = BTreeSet::new();
+        for (key, vertices) in keys.iter().zip(incidences) {
+            // Three different extreme vertices cannot be collinear. Each
+            // supporting plane with at least three has a positive-area face.
+            if vertices.len() >= 3 {
+                if !face_vertices.insert(vertices) {
+                    return Err(GeometryError3::InvalidTopology(
+                        "ambiguous positive kinetic face",
+                    ));
+                }
+                positive.insert(*key);
+            }
+        }
+        Ok(positive)
+    }
+}
+
 struct MinorInventory<'a> {
     keys: &'a [OwnerConstraint3],
     normal_triples: BTreeMap<[usize; 3], usize>,
@@ -286,90 +341,111 @@ impl<'a> MinorInventory<'a> {
         }
     }
 
-    fn positive_faces(&self, signs: &[i8]) -> Result<BTreeSet<OwnerConstraint3>> {
-        let n = self.keys.len();
-        let mut vertices = BTreeSet::new();
-        'basis: for (basis, &slot) in &self.normal_triples {
-            let orientation = signs[slot];
-            if orientation == 0 {
+    fn basis_vertex(
+        &self,
+        basis: [usize; 3],
+        signs: &[i8],
+        remaining: &mut usize,
+    ) -> Result<Option<Vec<usize>>> {
+        // Charge an upper bound for each basis evaluation before touching it.
+        *remaining = remaining
+            .checked_sub(self.keys.len())
+            .ok_or(GeometryError3::ResourceLimit("owner topology basis checks"))?;
+        let orientation = signs[self.normal_triples[&basis]];
+        if orientation == 0 {
+            return Ok(None);
+        }
+        let mut active = Vec::new();
+        for peer in 0..self.keys.len() {
+            if basis.contains(&peer) {
+                active.push(peer);
                 continue;
             }
-            let mut active = Vec::new();
-            for peer in 0..n {
-                if basis.contains(&peer) {
-                    active.push(peer);
-                    continue;
-                }
-                let [a, b, c] = *basis;
-                let mut quad = [a, b, c, peer];
-                quad.sort_unstable();
-                // Move j from the last row of [T,j] to its canonical position.
-                // Its signed augmented determinant is P_Tj = b_j Delta - a_j·N.
-                let odd = basis.iter().filter(|&&row| row > peer).count() % 2 == 1;
-                let det = if odd { -orientation } else { orientation };
-                let slack = signs[self.augmented_quads[&quad]] * det;
-                if slack < 0 {
-                    continue 'basis;
-                }
-                if slack == 0 {
-                    active.push(peer);
-                }
+            let [a, b, c] = basis;
+            let mut quad = [a, b, c, peer];
+            quad.sort_unstable();
+            // Move j from [T,j] into canonical row order. The oriented
+            // augmented determinant is the Cramer slack numerator.
+            let odd = basis.iter().filter(|&&row| row > peer).count() % 2 == 1;
+            let det = if odd { -orientation } else { orientation };
+            let slack = signs[self.augmented_quads[&quad]] * det;
+            if slack < 0 {
+                return Ok(None);
             }
-            // Independent bases at the same vertex have the same complete
-            // active set. Each such set contains a full rank triple.
-            vertices.insert(active);
-        }
-        if vertices.len() < 4 {
-            return Err(GeometryError3::InvalidTopology(
-                "owner path cell lost dimension",
-            ));
-        }
-        let mut incidences = vec![Vec::new(); n];
-        for (vertex, active) in vertices.iter().enumerate() {
-            for &plane in active {
-                incidences[plane].push(vertex);
+            if slack == 0 {
+                active.push(peer);
             }
         }
-        let mut face_vertices = BTreeSet::new();
-        let mut positive = BTreeSet::new();
-        for (key, vertices) in self.keys.iter().zip(incidences) {
-            // Three different extreme vertices cannot be collinear. Each
-            // supporting plane with at least three has a positive-area face.
-            if vertices.len() >= 3 {
-                if !face_vertices.insert(vertices) {
-                    return Err(GeometryError3::InvalidTopology(
-                        "ambiguous positive kinetic face",
-                    ));
+        Ok(Some(active))
+    }
+
+    fn changed_bases(&self, event: &FaceTopologyEvent3) -> Result<BTreeSet<[usize; 3]>> {
+        use PlaneColumn3::{X, Y, Z};
+        let index = |key| {
+            self.keys.binary_search(key).map_err(|_| {
+                GeometryError3::InvalidTopology("root uses an unknown owner constraint")
+            })
+        };
+        let mut bases = BTreeSet::new();
+        for member in &event.members {
+            match member.rows.as_slice() {
+                [a, b, c] if member.columns == [X, Y, Z] => {
+                    bases.insert([index(a)?, index(b)?, index(c)?]);
                 }
-                positive.insert(*key);
+                [a, b, c, d] => {
+                    let [a, b, c, d] = [index(a)?, index(b)?, index(c)?, index(d)?];
+                    bases.extend([[a, b, c], [a, b, d], [a, c, d], [b, c, d]]);
+                }
+                _ => {}
             }
         }
-        Ok(positive)
+        Ok(bases)
     }
 
     fn classify(
         &self,
         events: &mut [FaceTopologyEvent3],
+        remaining: &mut usize,
     ) -> Result<BTreeMap<OwnerConstraint3, Vec<FacePresenceComponent3>>> {
         let last = events.len() - 1;
         let mut signs = self.first_open_signs.clone();
+        let mut vertices = PhaseVertices::default();
         let mut left = BTreeSet::new();
         let mut active = BTreeMap::new();
         let mut components: BTreeMap<_, Vec<_>> = BTreeMap::new();
         for (index, event) in events.iter_mut().enumerate() {
-            let mut point_signs = signs.clone();
-            for member in &event.members {
-                point_signs[member.sign_slot] = 0;
-                // The initial signs refer to the open cell right of zero.
-                if index > 0 && member.root.multiplicity % 2 == 1 {
-                    signs[member.sign_slot] = -signs[member.sign_slot];
+            let touched = self.changed_bases(event)?;
+            let previous: Vec<_> = event
+                .members
+                .iter()
+                .map(|root| std::mem::replace(&mut signs[root.sign_slot], 0))
+                .collect();
+            // At zero, build every basis with all endpoint roots set to zero.
+            // Thereafter only the listed Cramer polynomials can change a basis.
+            if index == 0 {
+                for &basis in self.normal_triples.keys() {
+                    vertices.replace(basis, self.basis_vertex(basis, &signs, remaining)?)?;
+                }
+            } else {
+                for &basis in &touched {
+                    vertices.replace(basis, self.basis_vertex(basis, &signs, remaining)?)?;
                 }
             }
-            let at = self.positive_faces(&point_signs)?;
+            let at = vertices.positive_faces(self.keys)?;
+            for (root, sign) in event.members.iter().zip(previous) {
+                signs[root.sign_slot] = if index > 0 && root.root.multiplicity % 2 == 1 {
+                    -sign
+                } else {
+                    sign
+                };
+            }
             let right = if index == last {
                 BTreeSet::new()
             } else {
-                self.positive_faces(&signs)?
+                for basis in touched {
+                    vertices.replace(basis, self.basis_vertex(basis, &signs, remaining)?)?;
+                }
+                vertices.positive_faces(self.keys)?
             };
             if at
                 .iter()

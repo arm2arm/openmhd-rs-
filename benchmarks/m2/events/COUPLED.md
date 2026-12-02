@@ -205,6 +205,12 @@ brackets. It retained the same initialized bytes and no witness. The
 subsequent signed-remainder comparison preserves the original rational
 brackets and orders the events exactly within each shared bracket.
 
+The exact-root revision passed 15 independently run REANA controls. Its
+69-cell census reached the later basis-check budget in workflow
+`2f6a4b43-8af0-4973-ab05-06a79044717a`. The revised sweep reuses the active
+sets of bases whose defining signs stay fixed and charges each evaluated
+basis against the existing limit.
+
 The corresponding `--refine-events` selection uses the same four limits
 and clock. It records every private Heun step of levels 8, 9 and 10. Each
 `REFINEMENT_STEP` tag gives the level for the following interval, stage, cell

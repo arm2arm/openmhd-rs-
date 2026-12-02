@@ -839,6 +839,65 @@ mod tests {
     }
 
     #[test]
+    fn topology_replays_only_changed_bases_with_the_same_exact_faces() {
+        let path = clipped_box_path(
+            [0.125; 3],
+            generator(8, [0.625, 0.625, 0.125]),
+            [0., 0., 0.75],
+        );
+        let report = path.face_topology(TOPOLOGY_LIMITS).unwrap();
+        let n = path.indices.len();
+        let full_sweep = (2 * report.events().len() - 1) * n * (n - 1) * (n - 2) / 6 * n;
+        assert!(report.basis_checks < full_sweep);
+        let budget = topology::FaceTopologyLimits3 {
+            max_basis_checks: report.basis_checks,
+            ..TOPOLOGY_LIMITS
+        };
+        let tight = path.face_topology(budget).unwrap();
+        assert_eq!(report.components(), tight.components());
+        assert_eq!(
+            path.face_topology(topology::FaceTopologyLimits3 {
+                max_basis_checks: report.basis_checks - 1,
+                ..budget
+            })
+            .unwrap_err(),
+            GeometryError3::ResourceLimit("owner topology basis checks")
+        );
+
+        let bits = tight.fraction_bits();
+        let exact_faces = |tick| {
+            let frame = path.at(tick, bits).unwrap();
+            path.indices
+                .iter()
+                .filter(|(_, row)| frame.facets.contains(row))
+                .map(|(&key, _)| key)
+                .collect::<BTreeSet<_>>()
+        };
+        for event in tight.events() {
+            if event.bounds[0] == event.bounds[1] {
+                assert_eq!(event.positive_faces, exact_faces(event.bounds[0]));
+            }
+        }
+        let mut measured_cells = 0;
+        for (i, pair) in tight.events().windows(2).enumerate() {
+            let a = pair[0].bounds[1];
+            let b = pair[1].bounds[0];
+            if b > a + 1 {
+                let representative = a + (b - a) / 2;
+                let advertised = tight
+                    .components()
+                    .iter()
+                    .filter(|(_, spans)| spans.iter().any(|span| span.start <= i && i < span.end))
+                    .map(|(&key, _)| key)
+                    .collect::<BTreeSet<_>>();
+                assert_eq!(advertised, exact_faces(representative));
+                measured_cells += 1;
+            }
+        }
+        assert!(measured_cells >= 3);
+    }
+
+    #[test]
     fn topology_rejects_exhausted_minor_root_and_basis_budgets() {
         let path = clipped_box_path(
             [0.125; 3],
