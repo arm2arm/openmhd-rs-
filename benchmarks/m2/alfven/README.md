@@ -832,6 +832,18 @@ the terminal tick. One such window covers one capped timestep of the
 wave. The separate `metric-event-step` command still captures the first
 interval with the original trace format.
 
+The indexed event planner can use the configured indexed geometry limit.
+Each owner's exact proof retains the same image, root and basis limits.
+The next resolution check uses the registered regular and jittered
+deforming standing-wave catalogs with 4,096 owners and a cap of 256.
+Each first-step check requires a complete geometry clock from the same
+executable and catalog. The independent reader links the actual two
+weighted stages and face ledger to that clock, rebuilds both periodic
+meshes from the recorded coordinates and verifies the gas budgets and
+mean field. This check covers one coupled interval. The whole-window,
+full-period and convergence gates are evaluated separately.
+[Scaled first-step reader](review_scaled_metric_event_step.py)
+
 To prepare another capped interval, use
 `m2c-alfven metric-event-checkpoint WAVE CATALOG THREADS CAP_COUNT LEVEL OUTPUT`.
 The driver records the clock and its exact face witnesses in the native
