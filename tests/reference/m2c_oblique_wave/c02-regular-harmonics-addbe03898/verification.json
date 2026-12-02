@@ -1,0 +1,1289 @@
+{
+  "archive": {
+    "bytes": 35779,
+    "sha256": "b794740009d38483ecdaea982e2b3b2bafe4827a42ac71cf6abf9d1f0fdb8d51"
+  },
+  "c02_qualified": false,
+  "control": "38e2e6e8-8ab2-47d3-8e20-c80df53a4bcc",
+  "members": {
+    "c02-geometry/tests/reference/m2c_oblique_wave/c02-regular-coarse-06821edea9/coarse-wave-results.json": {
+      "bytes": 59356,
+      "sha256": "106496db1f7a99195624e5565b7e46f471278d9989fe33ff869528906b275c0c"
+    },
+    "c02-harmonic-diagnostic-addbe03898/control/state/outputs/harmonic.json": {
+      "bytes": 188,
+      "sha256": "fb3b4c04379ff8f2f30ecbdc1a225f7a0ffd950ed39ed13df5ea71673c3ae3bb"
+    },
+    "c02-harmonic-diagnostic-addbe03898/control/state/result.json": {
+      "bytes": 422,
+      "sha256": "57aec2755fe128e176110dd5a66ed36b2ef7e23dc079974235ad9f23fc5c1f82"
+    },
+    "c02-harmonic-diagnostic-addbe03898/control/state/terminal.json": {
+      "bytes": 203,
+      "sha256": "ad145d334d358a791d8c5dce13a5fe5c1c77efd8c781b1af294a4118fd7f326c"
+    },
+    "c02-harmonic-diagnostic-addbe03898/control/state/verified-start.json": {
+      "bytes": 331,
+      "sha256": "b711a55c58dddd7fcc4cf77905e52444873a65eaac6404cd85034ff058f57b0b"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-fixed-standing-256/state/outputs/harmonic.json": {
+      "bytes": 2717,
+      "sha256": "33004e2fe790539eb55f07ceb74c23dd85dfe2c839e21f2594c507b4ba34c545"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-fixed-standing-256/state/result.json": {
+      "bytes": 417,
+      "sha256": "c702a9957cb41b57df22c12b44b6283bf75dd1ec9bcbf8be2e1c4c312d3ed176"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-fixed-standing-256/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "ef64856ffaf6f61fb8bcef51bfabb08a81ba1468aeb39b376b3b762787f167ed"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-fixed-standing-256/state/verified-start.json": {
+      "bytes": 325,
+      "sha256": "ed02b904065d9dbad382056e3aa1c00fe0cf6567ba28a4e2b3a1a767708c8b6d"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-fixed-standing-256/verified.json": {
+      "bytes": 3349,
+      "sha256": "a9b4a5f0388484292e8c8deab5b6dab96361e5088699ccafad237402c7f5b662"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-fixed-standing-512/state/outputs/harmonic.json": {
+      "bytes": 2720,
+      "sha256": "f15c1f6ad9813c105bcac4dd2e793c881e8c2bcb37eeeb804b0362549db220ac"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-fixed-standing-512/state/result.json": {
+      "bytes": 417,
+      "sha256": "155351c9588365035948f976c18d4c0cef87fa8a2013a7a3837af962d9c4bc0c"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-fixed-standing-512/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "f5681de38e69fa3c3709f8e3040a0e5a39d8b71e641c9120ff5f83eae249728d"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-fixed-standing-512/state/verified-start.json": {
+      "bytes": 325,
+      "sha256": "d56cbfca71ad9c16e6026126c0e76c7b195c72f152fdccc062268a587ed82ba3"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-fixed-standing-512/verified.json": {
+      "bytes": 3352,
+      "sha256": "0d701cc0fd39d7a9a16057ba3696017be32a8ddfdba0dd884c3158ebbddbf98a"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-fixed-travelling-256/state/outputs/harmonic.json": {
+      "bytes": 2729,
+      "sha256": "ce2ae1bdd65a3840103fc3f5943031b639f277283b0270b77e640525d085407a"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-fixed-travelling-256/state/result.json": {
+      "bytes": 417,
+      "sha256": "499528546e10c87cf7eb4b94976caf0fdc27dfcff27ba60c49a927a131c7a4dd"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-fixed-travelling-256/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "a2b4877f9cf75c604a1230d2adf7582d7be64d5cf0cce58f69185d4629e905aa"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-fixed-travelling-256/state/verified-start.json": {
+      "bytes": 325,
+      "sha256": "b9b91ad6bfd668cc222afe1b9106d537c2efeb389436992d589aedcd045be61d"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-fixed-travelling-256/verified.json": {
+      "bytes": 3361,
+      "sha256": "b52bcb22ff15a3c780262048cce8cc05f0e2e86d73e3c0a516a66dc275136715"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-fixed-travelling-512/state/outputs/harmonic.json": {
+      "bytes": 2722,
+      "sha256": "71883ae96f58a2c06614034a8d643a9af72a2b65c47410b156789eaa08254bc0"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-fixed-travelling-512/state/result.json": {
+      "bytes": 417,
+      "sha256": "28a8ed0ed657caf5e1746210a4cf2be6c4ab7336142f90f86ea0401e7660b316"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-fixed-travelling-512/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "a9b10f21afa2281db22b2105be32a14996cc0e7968033c2880d82b11c868c26a"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-fixed-travelling-512/state/verified-start.json": {
+      "bytes": 325,
+      "sha256": "730e132e1444d95af8c1da2ac8aa2365ac45e35246f7cceaa14a8ba6c63ce156"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-fixed-travelling-512/verified.json": {
+      "bytes": 3354,
+      "sha256": "570ab3419b1452cd629957e7438285f4789f4e21f9a3b6d41dba0b1feeec2278"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-rigid-standing-256/state/outputs/harmonic.json": {
+      "bytes": 2721,
+      "sha256": "87aa26402ec0fa98cb37ad99a99dd250df1ed8ff4b300db8cf1bc54a6073b627"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-rigid-standing-256/state/result.json": {
+      "bytes": 417,
+      "sha256": "dd607ea4bc7e03e59f1d00f2c49088bfe1994ea68dfacf5dd6d480036b010f46"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-rigid-standing-256/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "c93de402a8fd28de0752f39a09865ea277e5caf3370bd091f2280212b1852eed"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-rigid-standing-256/state/verified-start.json": {
+      "bytes": 325,
+      "sha256": "8ae6edb8437e0e117089d5b9a09194bd84600c54c92a48f8e27a37034eaa8605"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-rigid-standing-256/verified.json": {
+      "bytes": 3353,
+      "sha256": "51b2406f8ba6f0abff0ce18df764854edbf436e76896cd5fddf9febaaee08088"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-rigid-standing-512/state/outputs/harmonic.json": {
+      "bytes": 2721,
+      "sha256": "6d1602a35385ec24539b590da05a3713a180649a035bb4e7b88c36cecde94c2a"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-rigid-standing-512/state/result.json": {
+      "bytes": 417,
+      "sha256": "a3f705506f67ddf4140da065c13cbe3ad8e2b0c415982000d36b4e2f5c39647c"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-rigid-standing-512/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "14bf763c63544f360a6a67b6d528492a77de6076884ccb383b2be079bb29722f"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-rigid-standing-512/state/verified-start.json": {
+      "bytes": 325,
+      "sha256": "6d7313658a9efd685c007cc107de87204f8d3537a509789fc7db666ae966e9df"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-rigid-standing-512/verified.json": {
+      "bytes": 3353,
+      "sha256": "16490497a23dee35f4041a73d0f8fefcb068958a9d015f824c2a0781e9e78912"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-rigid-travelling-256/state/outputs/harmonic.json": {
+      "bytes": 2728,
+      "sha256": "c082b507d787680589008ea51f097a415de17dc229dec1e47259e21f370ec368"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-rigid-travelling-256/state/result.json": {
+      "bytes": 417,
+      "sha256": "2e2c30ca186f31e6dc8519e10fb9761192d489c84f091b13c5ddd49f99a6f91d"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-rigid-travelling-256/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "7ef78b1b3ff1d3326f9f3b131499a4649077a3f0155557a1f1dd74f57fe1b12a"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-rigid-travelling-256/state/verified-start.json": {
+      "bytes": 325,
+      "sha256": "a67998cb9f9c112c5ec0791e0e5eb5e50ec6d533484cbfddb1d5ca798b7e936d"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-rigid-travelling-256/verified.json": {
+      "bytes": 3360,
+      "sha256": "421ff5d492b0b315f0a73d4cb5d4396f4aaedd49b2ab3893ddee798540c88b55"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-rigid-travelling-512/state/outputs/harmonic.json": {
+      "bytes": 2728,
+      "sha256": "143b24f9b6cf43f72d125a314d7ea44e7df39a68337df44758f4f00936e85d28"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-rigid-travelling-512/state/result.json": {
+      "bytes": 417,
+      "sha256": "ae8676006112353b9dc85bcdc20246eb4f1c888be348ede922bfb851f4bd2697"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-rigid-travelling-512/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "393ae1e1b6cd4cd285b39c843e0c989ee241037d8f3102898b3aa92705608f42"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-rigid-travelling-512/state/verified-start.json": {
+      "bytes": 325,
+      "sha256": "a4322d8f2f0a988d690093e1d74b3f47da878992f8e448f5f3afda95b3ae52d5"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n16-regular-rigid-travelling-512/verified.json": {
+      "bytes": 3360,
+      "sha256": "c97d117ed6c5e649c938c74fc468f293f14e6d50c0cf65db505f09aada54abf9"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-fixed-standing-128/state/outputs/harmonic.json": {
+      "bytes": 2737,
+      "sha256": "25590ea3ebdfcf352365fb66c9dd57711908e301973679e4f72eed584c75a682"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-fixed-standing-128/state/result.json": {
+      "bytes": 417,
+      "sha256": "f463a3b163930eb43b6f4e08fe9ed4e1a92ae11dcbf1cee84675b4ae6b12e02d"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-fixed-standing-128/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "1f62bd1b1c5e8ee3f2e5b24d64637f1e4562866af89d2227f1201fdcacf23316"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-fixed-standing-128/state/verified-start.json": {
+      "bytes": 325,
+      "sha256": "869f4ab6b046e465ac43f38a7d3e176bb335468686b968425b88f75612e5cf60"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-fixed-standing-128/verified.json": {
+      "bytes": 3369,
+      "sha256": "dab9126059e2f852690074914a6f596aa3798cb75323c797e8a997fbdd368735"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-fixed-standing-256/state/outputs/harmonic.json": {
+      "bytes": 2735,
+      "sha256": "b98ac8b5d681aae6c2c1b8984cdfcaa9ac0114eb90cabc525c8889c0ae89db39"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-fixed-standing-256/state/result.json": {
+      "bytes": 417,
+      "sha256": "5016b73c70561334b29673e6d9afe5b8d3ffa8f65f79f43f6788896e2d7f44bb"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-fixed-standing-256/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "ce3dc2707b9f8830e4eb402436a18b2cec66132ae70c4739e54a244385e9bb5c"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-fixed-standing-256/state/verified-start.json": {
+      "bytes": 325,
+      "sha256": "17cd021e00914590447e83d893f228faa661ab24ef14b4755dd22da5d60f23db"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-fixed-standing-256/verified.json": {
+      "bytes": 3367,
+      "sha256": "e723cc8ed0bb635d7e56ae909ff911439f6a9dc4c686783ec066398951f6cfed"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-fixed-travelling-128/state/outputs/harmonic.json": {
+      "bytes": 2718,
+      "sha256": "bed5a5d3c6340a34e8f7f533eea88a70c186a5d6e21f952f81b51dcfee7b89dd"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-fixed-travelling-128/state/result.json": {
+      "bytes": 417,
+      "sha256": "074596304ad62b8094e8d046b6ea1a57301c20d58a274d6443cafbaaf902c83f"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-fixed-travelling-128/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "2a5a85c8fa2fc6ac6a33d58d9d8a3ef6be8de94132252cb38397266220843cd3"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-fixed-travelling-128/state/verified-start.json": {
+      "bytes": 325,
+      "sha256": "e72db0ab3d7995a17a71b6ea777432250d1c91cfe46c8bbf6f336d602450148b"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-fixed-travelling-128/verified.json": {
+      "bytes": 3350,
+      "sha256": "33a9453002c1735695988eda5690b140344faf97cab1ab69a90fd62467363a22"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-fixed-travelling-256/state/outputs/harmonic.json": {
+      "bytes": 2717,
+      "sha256": "ff0ff8caf8ab7abc0f7cd3a6c423e29b1af4fd8b841c5aefb7db9e227a5560ed"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-fixed-travelling-256/state/result.json": {
+      "bytes": 417,
+      "sha256": "5c8425b46ae767903635a976ac1d356b8f78c90f5bc0624cddddc3e3eee3aeba"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-fixed-travelling-256/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "25cff1a1b28933adb3b15d9a21171b23720efe776dbe45dbb3e721577d66b006"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-fixed-travelling-256/state/verified-start.json": {
+      "bytes": 325,
+      "sha256": "7b42cab2c9579c5518905b6f6a77f9a83b341cc03809fffb46538329d2180e78"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-fixed-travelling-256/verified.json": {
+      "bytes": 3349,
+      "sha256": "a0dd3d65f967d8c7ba07ddf1b4f11d782588edfc349d39326ac2e008e9860944"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-rigid-standing-128/state/outputs/harmonic.json": {
+      "bytes": 2737,
+      "sha256": "c9f1dbaece99f2f13843e1e1c4af55274d812ebc9d547968b870d9354c14e1fe"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-rigid-standing-128/state/result.json": {
+      "bytes": 417,
+      "sha256": "8781141a58d3a7d483a158796216d9ad58798907ffe2e608ba13b07a7bf137d9"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-rigid-standing-128/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "ee73bb152cd9a67fead018aaf735291f0f79849af6760a875a7e4e6d63aa881d"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-rigid-standing-128/state/verified-start.json": {
+      "bytes": 326,
+      "sha256": "11f5b7289aab9befcf778f987ecf22bc615e5e9f554ffeb4a053ef9f71b50123"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-rigid-standing-128/verified.json": {
+      "bytes": 3369,
+      "sha256": "283cc4219e90a15312068b456c692ca9db45a445446c52b10f4b6135816ad40f"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-rigid-standing-256/state/outputs/harmonic.json": {
+      "bytes": 2740,
+      "sha256": "ac172504157747bed07af987900e1f1dae13710bbe797cbc87cd12d6db104f68"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-rigid-standing-256/state/result.json": {
+      "bytes": 417,
+      "sha256": "c4242ca67c1db0f5d53bb2d4ca1a580b9994252f887feb8332adf6740ddff8c5"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-rigid-standing-256/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "7defe397443ff0b7df3d4ecb164a58d8420fbccdbf3138d2b0e720f144b40dc1"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-rigid-standing-256/state/verified-start.json": {
+      "bytes": 326,
+      "sha256": "2926958decb496e951c4ebc7e81c9fafb9b2bcfa092115f5785a77400318865a"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-rigid-standing-256/verified.json": {
+      "bytes": 3372,
+      "sha256": "d3ecf8ec7f95408fbc74b50f5f5d321ec26d0e129591db7e1bdf039ffc36d322"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-rigid-travelling-128/state/outputs/harmonic.json": {
+      "bytes": 2731,
+      "sha256": "41b1d13f2dac573f0ca13f0bde237dbbdc53fa9de1c45dfe886ce1697a50df70"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-rigid-travelling-128/state/result.json": {
+      "bytes": 417,
+      "sha256": "d57ed6df218e33565b9e327e4d9912c6ece862b9345a3c5fea36368ace31b1eb"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-rigid-travelling-128/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "b5723c98d56847731a75a684e0849b4d4847a5641480bf1ace6caaf049dee825"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-rigid-travelling-128/state/verified-start.json": {
+      "bytes": 325,
+      "sha256": "e4b080a402b5ca3510c65ee9191bdb2556ad4f76b644a222e1ac36c512d26cc5"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-rigid-travelling-128/verified.json": {
+      "bytes": 3363,
+      "sha256": "c1f517af59b0e3112f04aedd721771ed9403d8a34bc9c2dd93f3b1736fde676f"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-rigid-travelling-256/state/outputs/harmonic.json": {
+      "bytes": 2731,
+      "sha256": "3e32c0c58de452df1983ed1dee3e6823e32bd3b3a894783bb30efc3127a146aa"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-rigid-travelling-256/state/result.json": {
+      "bytes": 417,
+      "sha256": "314a6ee98ed2a3f71a2e78a74329cb312dc66dce499fe28c63632e44c031999c"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-rigid-travelling-256/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "c2a977c1d3cfa363c0c6b2d0417e1ac3037f7eb09180b10d866547efe1e37248"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-rigid-travelling-256/state/verified-start.json": {
+      "bytes": 325,
+      "sha256": "d45812fddfa9f66fef8b738dbbae96b17cd93f54643014bb9ebbfd050f1c7817"
+    },
+    "c02-harmonic-diagnostic-addbe03898/n8-regular-rigid-travelling-256/verified.json": {
+      "bytes": 3363,
+      "sha256": "e3f3a081f43dc47c75d9fb0fe25692d8eda53d8836e2d63565f085ad28d09757"
+    },
+    "c02-harmonic-diagnostic-addbe03898/summary.json": {
+      "bytes": 61034,
+      "sha256": "bdd6de62854df7f33e144e972b8a69eb3042f6a2cca814dba5d1bfa2b3b944b3"
+    }
+  },
+  "reference": "06821edea976bdc3493ccb1409607a69058906be",
+  "results": {
+    "n16-regular-fixed-standing-256": {
+      "final": {
+        "magnetic": {
+          "amplitude_ratio": 0.6903013659043324,
+          "in_phase": 0.6847944501675285,
+          "phase_radians": -0.12639764650369634,
+          "quadrature": -0.0870203240004278,
+          "relative_residual_rms": 0.0821236121619278
+        },
+        "potential": {
+          "amplitude_ratio": 0.8058207369289135,
+          "in_phase": 0.7994409933286023,
+          "phase_radians": -0.12591699071669063,
+          "quadrature": -0.1011986079471202,
+          "relative_residual_rms": 0.10199619429279566
+        },
+        "velocity": {
+          "amplitude_ratio": 0.7120506424485511,
+          "in_phase": 0.7087286598562816,
+          "phase_radians": -0.09663339167051788,
+          "quadrature": -0.06870083048779994,
+          "relative_residual_rms": 0.08206422864943562
+        }
+      },
+      "initial": {
+        "magnetic": {
+          "amplitude_ratio": 0.8563987451744464,
+          "in_phase": 0.8563987451744464,
+          "phase_radians": -1.1252865386213702e-16,
+          "quadrature": -9.636939796370377e-17,
+          "relative_residual_rms": 0.01887002967939808
+        },
+        "potential": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        },
+        "velocity": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        }
+      },
+      "origins": {
+        "diagnostic_source": "addbe0389890ae92f2b5102b613b1948b4dd0cb0",
+        "fit_control": "38e2e6e8-8ab2-47d3-8e20-c80df53a4bcc",
+        "native": "9df4c14d-ebd7-4355-8d46-95cbe822c9c7",
+        "native_result_sha256": "2c1af330e94fb4ba5db0fae780a0e2ae3df17de2c3901b946085200c26e8cba8",
+        "raw_stdout_sha256": "5fdce8736a37f043a760d4c81614bc735d56e05c93b39bb28111f50cb7051c4b",
+        "review_sha256": "73b227af3ed79112512eaf0657198333506677ac79365dec1965fe365f019a45",
+        "reviewer": "c76b3451-ab17-4503-96ec-fd0cf359980f"
+      },
+      "workflow": "81cef18a-bddc-47a3-8be0-0176e40e9212"
+    },
+    "n16-regular-fixed-standing-512": {
+      "final": {
+        "magnetic": {
+          "amplitude_ratio": 0.6903136978938464,
+          "in_phase": 0.6848029668224164,
+          "phase_radians": -0.12644035221311054,
+          "quadrature": -0.08705112366358736,
+          "relative_residual_rms": 0.08212690505369255
+        },
+        "potential": {
+          "amplitude_ratio": 0.8058351400819813,
+          "in_phase": 0.7994509609826644,
+          "phase_radians": -0.12595968559533496,
+          "quadrature": -0.10123454931415862,
+          "relative_residual_rms": 0.10200017678130698
+        },
+        "velocity": {
+          "amplitude_ratio": 0.7120416689801706,
+          "in_phase": 0.7087226038766044,
+          "phase_radians": -0.09659152490593868,
+          "quadrature": -0.06867029283782458,
+          "relative_residual_rms": 0.08206736037383021
+        }
+      },
+      "initial": {
+        "magnetic": {
+          "amplitude_ratio": 0.8563987451744464,
+          "in_phase": 0.8563987451744464,
+          "phase_radians": -1.1252865386213702e-16,
+          "quadrature": -9.636939796370377e-17,
+          "relative_residual_rms": 0.01887002967939808
+        },
+        "potential": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        },
+        "velocity": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        }
+      },
+      "origins": {
+        "diagnostic_source": "addbe0389890ae92f2b5102b613b1948b4dd0cb0",
+        "fit_control": "38e2e6e8-8ab2-47d3-8e20-c80df53a4bcc",
+        "native": "15e3019b-9f2d-4261-a4fb-d1352df6bb48",
+        "native_result_sha256": "736423d54af09cbfeea7d9ec39713666cef317bfbf5b39eb22b0c1e8f151299c",
+        "raw_stdout_sha256": "edeef3fc61c851d385aaadb3a3142f74f169e2149166f10ffb4354eb7c54caf5",
+        "review_sha256": "bef7f58662dd12e37fd6629a3c8cd55d461de17bfd7207a6a6db5412f8db267d",
+        "reviewer": "b000b3f9-882b-42ef-bf52-18f44e6b5960"
+      },
+      "workflow": "be014351-3328-4191-ba56-bdc1a22e6b12"
+    },
+    "n16-regular-fixed-travelling-256": {
+      "final": {
+        "magnetic": {
+          "amplitude_ratio": 0.31300224302363816,
+          "in_phase": 0.3098868265369742,
+          "phase_radians": -0.14120829597905932,
+          "quadrature": -0.044051774954840646,
+          "relative_residual_rms": 0.013444475003176538
+        },
+        "potential": {
+          "amplitude_ratio": 0.3654908773315565,
+          "in_phase": 0.36180440540102393,
+          "phase_radians": -0.1421503414522711,
+          "quadrature": -0.051779857522036676,
+          "relative_residual_rms": 0.02794821131384655
+        },
+        "velocity": {
+          "amplitude_ratio": 0.39233813539426143,
+          "in_phase": 0.3905770478149543,
+          "phase_radians": -0.09478460362319484,
+          "quadrature": -0.03713195665192885,
+          "relative_residual_rms": 0.06333283643497307
+        }
+      },
+      "initial": {
+        "magnetic": {
+          "amplitude_ratio": 0.8563987451744464,
+          "in_phase": 0.8563987451744464,
+          "phase_radians": -1.1252865386213702e-16,
+          "quadrature": -9.636939796370377e-17,
+          "relative_residual_rms": 0.01887002967939808
+        },
+        "potential": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        },
+        "velocity": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        }
+      },
+      "origins": {
+        "diagnostic_source": "addbe0389890ae92f2b5102b613b1948b4dd0cb0",
+        "fit_control": "38e2e6e8-8ab2-47d3-8e20-c80df53a4bcc",
+        "native": "6199e5c2-1bf4-4403-9732-07e0b120c71d",
+        "native_result_sha256": "591a497f23c41e2626a73eef05c54ea9455d14bd23e9b860e674d683396728b8",
+        "raw_stdout_sha256": "41daa76fcada7a71505e8fad6229785655e86c0cfd8da2621683382d20241660",
+        "review_sha256": "8d2fbfb5ef096d7773c69bbff1a93087115d232fa57886bdcbb1d414215ca97f",
+        "reviewer": "1f85dfd9-ca7d-4cd8-9a04-ee14757e66f1"
+      },
+      "workflow": "1c65eb42-7aa7-47c0-bf9c-eb8c3e0db585"
+    },
+    "n16-regular-fixed-travelling-512": {
+      "final": {
+        "magnetic": {
+          "amplitude_ratio": 0.3130756323601963,
+          "in_phase": 0.30993940600831,
+          "phase_radians": -0.14166327460752226,
+          "quadrature": -0.04420312410851512,
+          "relative_residual_rms": 0.013447866018938999
+        },
+        "potential": {
+          "amplitude_ratio": 0.3655767506438887,
+          "in_phase": 0.361865823540425,
+          "phase_radians": -0.14260507573138878,
+          "quadrature": -0.051956581534527306,
+          "relative_residual_rms": 0.0279512218303985
+        },
+        "velocity": {
+          "amplitude_ratio": 0.39241755102336673,
+          "in_phase": 0.390644431374584,
+          "phase_radians": -0.09509845719678864,
+          "quadrature": -0.03726207974878152,
+          "relative_residual_rms": 0.06333102570372615
+        }
+      },
+      "initial": {
+        "magnetic": {
+          "amplitude_ratio": 0.8563987451744464,
+          "in_phase": 0.8563987451744464,
+          "phase_radians": -1.1252865386213702e-16,
+          "quadrature": -9.636939796370377e-17,
+          "relative_residual_rms": 0.01887002967939808
+        },
+        "potential": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        },
+        "velocity": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        }
+      },
+      "origins": {
+        "diagnostic_source": "addbe0389890ae92f2b5102b613b1948b4dd0cb0",
+        "fit_control": "38e2e6e8-8ab2-47d3-8e20-c80df53a4bcc",
+        "native": "79bafd7c-a97f-4933-8f68-bc0df4c87bfa",
+        "native_result_sha256": "6ca0e6205b807254c5a3372489007198f385737ab6951ef14bef80b99dd74741",
+        "raw_stdout_sha256": "b6b10d6a0a05c94dc1cd0138c90562a1954a0be920c4defd0d30f1d25f889357",
+        "review_sha256": "2ae5ecda1848952e8f1c7d376f1e7360d14d21d040d1b9d6e9325fa4b2f84f35",
+        "reviewer": "c7c19f6d-1103-4183-8966-8e5f43ac469f"
+      },
+      "workflow": "923721de-2243-4f97-989f-e5d8df1e90fe"
+    },
+    "n16-regular-rigid-standing-256": {
+      "final": {
+        "magnetic": {
+          "amplitude_ratio": 0.37905105967891795,
+          "in_phase": 0.37267111484301585,
+          "phase_radians": -0.1837323533502856,
+          "quadrature": -0.0692527689365147,
+          "relative_residual_rms": 0.02045616904660827
+        },
+        "potential": {
+          "amplitude_ratio": 0.4427451818570741,
+          "in_phase": 0.4353426270612097,
+          "phase_radians": -0.18312003385682246,
+          "quadrature": -0.08062315499345184,
+          "relative_residual_rms": 0.02915715499260958
+        },
+        "velocity": {
+          "amplitude_ratio": 0.41280577006886804,
+          "in_phase": 0.4102942885463192,
+          "phase_radians": -0.11036402800320715,
+          "quadrature": -0.04546647763375652,
+          "relative_residual_rms": 0.05167598731119454
+        }
+      },
+      "initial": {
+        "magnetic": {
+          "amplitude_ratio": 0.8563987451744464,
+          "in_phase": 0.8563987451744464,
+          "phase_radians": -1.1252865386213702e-16,
+          "quadrature": -9.636939796370377e-17,
+          "relative_residual_rms": 0.01887002967939808
+        },
+        "potential": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        },
+        "velocity": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        }
+      },
+      "origins": {
+        "diagnostic_source": "addbe0389890ae92f2b5102b613b1948b4dd0cb0",
+        "fit_control": "38e2e6e8-8ab2-47d3-8e20-c80df53a4bcc",
+        "native": "0bc56fa4-6fb9-4074-a18d-77554ce90b43",
+        "native_result_sha256": "ae291317c7040f9ff27a2ae295435f14fdf9e0b28e4fcbaa3d98794e483b49ad",
+        "raw_stdout_sha256": "8f150866ea0c56a36bc40d6e2aa84c8c361fdcc554ab649e9e750e51617e5b7e",
+        "review_sha256": "714fe6b5bf06ea3757edd0dbee4a38a4c91ffea8e80452764ee8a2a603161606",
+        "reviewer": "90d56f16-68a9-4b5a-a1c8-67b76076f072"
+      },
+      "workflow": "e5dbab11-d35d-4786-aa3a-2c65548197ef"
+    },
+    "n16-regular-rigid-standing-512": {
+      "final": {
+        "magnetic": {
+          "amplitude_ratio": 0.3790639386687719,
+          "in_phase": 0.3726783750617373,
+          "phase_radians": -0.18381033844080577,
+          "quadrature": -0.06928418550019569,
+          "relative_residual_rms": 0.02045331896022771
+        },
+        "potential": {
+          "amplitude_ratio": 0.44276020918406334,
+          "in_phase": 0.4353511134540276,
+          "phase_radians": -0.1831980281326601,
+          "quadrature": -0.08065984658461679,
+          "relative_residual_rms": 0.02915495918259201
+        },
+        "velocity": {
+          "amplitude_ratio": 0.41281557027870774,
+          "in_phase": 0.4103060381701528,
+          "phase_radians": -0.11031983300744339,
+          "quadrature": -0.04544942360083108,
+          "relative_residual_rms": 0.05168284570228186
+        }
+      },
+      "initial": {
+        "magnetic": {
+          "amplitude_ratio": 0.8563987451744464,
+          "in_phase": 0.8563987451744464,
+          "phase_radians": -1.1252865386213702e-16,
+          "quadrature": -9.636939796370377e-17,
+          "relative_residual_rms": 0.01887002967939808
+        },
+        "potential": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        },
+        "velocity": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        }
+      },
+      "origins": {
+        "diagnostic_source": "addbe0389890ae92f2b5102b613b1948b4dd0cb0",
+        "fit_control": "38e2e6e8-8ab2-47d3-8e20-c80df53a4bcc",
+        "native": "bc65c022-1006-454a-8579-f68a2f5c2900",
+        "native_result_sha256": "1886e42fda20a17c4978db565f4b06f4d81b6e9af899dea8e3302bbcfb9d76a8",
+        "raw_stdout_sha256": "d0a9a440123dc4c8e07648197087649d1e7ff261ae0fbf64c00c4adbbb578d2e",
+        "review_sha256": "d093d77301f7df0acaebc7d168b434412ade5cf99f75a1adafeb05df8497a825",
+        "reviewer": "3b46eba0-6fdd-4388-9b78-3db4bf0519ba"
+      },
+      "workflow": "cbbca511-d779-4b4b-9469-5cd44d58e002"
+    },
+    "n16-regular-rigid-travelling-256": {
+      "final": {
+        "magnetic": {
+          "amplitude_ratio": 0.18922545603820995,
+          "in_phase": 0.18515602241086576,
+          "phase_radians": -0.20776558350205715,
+          "quadrature": -0.03903230172377106,
+          "relative_residual_rms": 0.012211428488589502
+        },
+        "potential": {
+          "amplitude_ratio": 0.2209151613552899,
+          "in_phase": 0.21617772778968775,
+          "phase_radians": -0.2074688873225722,
+          "quadrature": -0.04550492857176502,
+          "relative_residual_rms": 0.01718807187863095
+        },
+        "velocity": {
+          "amplitude_ratio": 0.2529713250458581,
+          "in_phase": 0.2503822092104839,
+          "phase_radians": -0.14319445404822093,
+          "quadrature": -0.036100423907963954,
+          "relative_residual_rms": 0.06531545218093086
+        }
+      },
+      "initial": {
+        "magnetic": {
+          "amplitude_ratio": 0.8563987451744464,
+          "in_phase": 0.8563987451744464,
+          "phase_radians": -1.1252865386213702e-16,
+          "quadrature": -9.636939796370377e-17,
+          "relative_residual_rms": 0.01887002967939808
+        },
+        "potential": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        },
+        "velocity": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        }
+      },
+      "origins": {
+        "diagnostic_source": "addbe0389890ae92f2b5102b613b1948b4dd0cb0",
+        "fit_control": "38e2e6e8-8ab2-47d3-8e20-c80df53a4bcc",
+        "native": "3b97db89-8fc6-4cf4-a36a-c4714afd92fc",
+        "native_result_sha256": "4596257a48523e7f7aaa25d1b61b2e4cd3171e6d090fc49a18c2af9c4f7896ec",
+        "raw_stdout_sha256": "8d637768bae901acce15bbc19ffb79198ec5d6fcdce598b2c5b373cd7d44c842",
+        "review_sha256": "36ed79f7822b6a6f87514efe3479393cedddd3390f379f2dd508727c43ac486f",
+        "reviewer": "5d017aa3-eb41-40c2-bb70-d664d4ca1735"
+      },
+      "workflow": "909ec4d8-1ada-439e-9584-3b355879fa91"
+    },
+    "n16-regular-rigid-travelling-512": {
+      "final": {
+        "magnetic": {
+          "amplitude_ratio": 0.1893672063480861,
+          "in_phase": 0.18524950493103884,
+          "phase_radians": -0.20892006614125083,
+          "quadrature": -0.03927543459827828,
+          "relative_residual_rms": 0.012211456303869422
+        },
+        "potential": {
+          "amplitude_ratio": 0.2210806455696477,
+          "in_phase": 0.21628691731168212,
+          "phase_radians": -0.20862397685865755,
+          "quadrature": -0.04578887687312037,
+          "relative_residual_rms": 0.017191054900277142
+        },
+        "velocity": {
+          "amplitude_ratio": 0.25310696480606787,
+          "in_phase": 0.25048297158328975,
+          "phase_radians": -0.14411866103107263,
+          "quadrature": -0.03635129406424114,
+          "relative_residual_rms": 0.065343149906542
+        }
+      },
+      "initial": {
+        "magnetic": {
+          "amplitude_ratio": 0.8563987451744464,
+          "in_phase": 0.8563987451744464,
+          "phase_radians": -1.1252865386213702e-16,
+          "quadrature": -9.636939796370377e-17,
+          "relative_residual_rms": 0.01887002967939808
+        },
+        "potential": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        },
+        "velocity": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        }
+      },
+      "origins": {
+        "diagnostic_source": "addbe0389890ae92f2b5102b613b1948b4dd0cb0",
+        "fit_control": "38e2e6e8-8ab2-47d3-8e20-c80df53a4bcc",
+        "native": "374e0034-129a-413f-9ec4-14abccf979d2",
+        "native_result_sha256": "6961f88f18aa306fe4ff7d1755ff14049aac58a42d0ee113ba643ede7ae1d8de",
+        "raw_stdout_sha256": "89d39b62c6e46df43573bf34e88502e669c609bc60a0525d059b0e4f8d14e4e0",
+        "review_sha256": "eb1d7f2017ac258ddfaab0784dc062e0fb68996fe726fd8e3ea41123bc84874c",
+        "reviewer": "b2759786-27c2-40d7-8847-0f9fb3d0e367"
+      },
+      "workflow": "772d7ba0-6742-463a-8d10-1f9f8683c1a2"
+    },
+    "n8-regular-fixed-standing-128": {
+      "final": {
+        "magnetic": {
+          "amplitude_ratio": 0.008471958715450721,
+          "in_phase": -0.003604964214248107,
+          "phase_radians": -2.0103296669724617,
+          "quadrature": -0.0076667018652280955,
+          "relative_residual_rms": 0.0034354124358241906
+        },
+        "potential": {
+          "amplitude_ratio": 0.11247899664518458,
+          "in_phase": -0.04835637346307367,
+          "phase_radians": -2.0151946187892236,
+          "quadrature": -0.10155385680419621,
+          "relative_residual_rms": 0.045835953773368146
+        },
+        "velocity": {
+          "amplitude_ratio": 0.01323256096533128,
+          "in_phase": -0.004543861267181944,
+          "phase_radians": -1.9213148767904904,
+          "quadrature": -0.012427952143688548,
+          "relative_residual_rms": 0.023373653635523874
+        }
+      },
+      "initial": {
+        "magnetic": {
+          "amplitude_ratio": 0.07103132230863807,
+          "in_phase": 0.07103132230863807,
+          "phase_radians": -4.752364679982231e-15,
+          "quadrature": -3.3756674731200545e-16,
+          "relative_residual_rms": 0.01831371346759311
+        },
+        "potential": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        },
+        "velocity": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        }
+      },
+      "origins": {
+        "diagnostic_source": "addbe0389890ae92f2b5102b613b1948b4dd0cb0",
+        "fit_control": "38e2e6e8-8ab2-47d3-8e20-c80df53a4bcc",
+        "native": "70c41ded-8a9f-4bdc-91d1-6b1e1af84c4b",
+        "native_result_sha256": "c3adc9030941e4ed6bc1a7db2812d05db33c429ef0898a24763e482876583d78",
+        "raw_stdout_sha256": "f94f11a0a60475da238ebee125f73a1f25dc4ca281b829b5ea18fdb7a4bfbb3b",
+        "review_sha256": "5ee950059f0fe727c980a8963af863ccf140bd7e0da019d187e4423067f73eda",
+        "reviewer": "04fa8e85-affc-4752-adcb-06ae6d6d939e"
+      },
+      "workflow": "508e1957-b34c-486f-b683-f208d1847191"
+    },
+    "n8-regular-fixed-standing-256": {
+      "final": {
+        "magnetic": {
+          "amplitude_ratio": 0.008475060687090802,
+          "in_phase": -0.0036126603870412235,
+          "phase_radians": -2.0111612036471427,
+          "quadrature": -0.007666507586755209,
+          "relative_residual_rms": 0.003437940293713036
+        },
+        "potential": {
+          "amplitude_ratio": 0.11252002754923132,
+          "in_phase": -0.04846000045124453,
+          "phase_radians": -2.016041196017444,
+          "quadrature": -0.10154991361860016,
+          "relative_residual_rms": 0.045869923222127254
+        },
+        "velocity": {
+          "amplitude_ratio": 0.013215620547010259,
+          "in_phase": -0.004532650359955045,
+          "phase_radians": -1.920880347511118,
+          "quadrature": -0.012414012532495654,
+          "relative_residual_rms": 0.023412488376263318
+        }
+      },
+      "initial": {
+        "magnetic": {
+          "amplitude_ratio": 0.07103132230863807,
+          "in_phase": 0.07103132230863807,
+          "phase_radians": -4.752364679982231e-15,
+          "quadrature": -3.3756674731200545e-16,
+          "relative_residual_rms": 0.01831371346759311
+        },
+        "potential": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        },
+        "velocity": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        }
+      },
+      "origins": {
+        "diagnostic_source": "addbe0389890ae92f2b5102b613b1948b4dd0cb0",
+        "fit_control": "38e2e6e8-8ab2-47d3-8e20-c80df53a4bcc",
+        "native": "30ad78f6-dbe3-48fb-bce6-5343de894d7b",
+        "native_result_sha256": "1d941e0350e86b9466cc16f7c93df3557bd6261b01501966d2631d2c5cf9f958",
+        "raw_stdout_sha256": "18bc64939f2ab253acf7668ca0cf7e58b159c6b5e66b18ff27c3496be0ac1353",
+        "review_sha256": "b1fa3f5e3e2d58b919d8e2614bd667f16b104edcfd8c0dc28fc10874b02be265",
+        "reviewer": "59a05f22-5e9c-4256-b560-e4c294fd0206"
+      },
+      "workflow": "b7f2e239-7285-4cf7-8e40-ab5dae722ad2"
+    },
+    "n8-regular-fixed-travelling-128": {
+      "final": {
+        "magnetic": {
+          "amplitude_ratio": 0.08022595689765806,
+          "in_phase": 0.03331654019365385,
+          "phase_radians": 1.1425415728964505,
+          "quadrature": 0.07298090373289122,
+          "relative_residual_rms": 0.02229659768903914
+        },
+        "potential": {
+          "amplitude_ratio": 1.1069845990461042,
+          "in_phase": 0.491503506487478,
+          "phase_radians": 1.1107360493370866,
+          "quadrature": 0.9918866899176426,
+          "relative_residual_rms": 0.18351860755289695
+        },
+        "velocity": {
+          "amplitude_ratio": 0.09159693971739476,
+          "in_phase": -0.08046728049984958,
+          "phase_radians": 2.643495217317614,
+          "quadrature": 0.04376089732341622,
+          "relative_residual_rms": 0.02459719943775688
+        }
+      },
+      "initial": {
+        "magnetic": {
+          "amplitude_ratio": 0.07103132230863807,
+          "in_phase": 0.07103132230863807,
+          "phase_radians": -4.752364679982231e-15,
+          "quadrature": -3.3756674731200545e-16,
+          "relative_residual_rms": 0.01831371346759311
+        },
+        "potential": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        },
+        "velocity": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        }
+      },
+      "origins": {
+        "diagnostic_source": "addbe0389890ae92f2b5102b613b1948b4dd0cb0",
+        "fit_control": "38e2e6e8-8ab2-47d3-8e20-c80df53a4bcc",
+        "native": "34c052db-c9f2-4598-a7a6-0f6d488b6095",
+        "native_result_sha256": "39563003dfed1677a625d44cc2b55ee1abe18fea890bd8f767b216b1479ac9d1",
+        "raw_stdout_sha256": "b9e8e671aca057fe3a46b6d62d8e18a63f39e970d44550e4a64c25b9a6c0f769",
+        "review_sha256": "947907d2f50d18e3530376198cd3247b76a23c9f42e0d891257818d4642b7594",
+        "reviewer": "d68d6a49-8b99-4805-a994-37c997a177a6"
+      },
+      "workflow": "9d202846-bc64-47a1-932f-a9161540a43a"
+    },
+    "n8-regular-fixed-travelling-256": {
+      "final": {
+        "magnetic": {
+          "amplitude_ratio": 0.08022874365325029,
+          "in_phase": 0.03331705509473543,
+          "phase_radians": 1.1425503747847778,
+          "quadrature": 0.07298373207772615,
+          "relative_residual_rms": 0.02229690028232807
+        },
+        "potential": {
+          "amplitude_ratio": 1.1070212786681615,
+          "in_phase": 0.491510147847578,
+          "phase_radians": 1.110745772349894,
+          "quadrature": 0.9919243348093357,
+          "relative_residual_rms": 0.1835220181280549
+        },
+        "velocity": {
+          "amplitude_ratio": 0.09161047679719497,
+          "in_phase": -0.08048188436815151,
+          "phase_radians": 2.6435571765297987,
+          "quadrature": 0.04376237822103466,
+          "relative_residual_rms": 0.02459939858863974
+        }
+      },
+      "initial": {
+        "magnetic": {
+          "amplitude_ratio": 0.07103132230863807,
+          "in_phase": 0.07103132230863807,
+          "phase_radians": -4.752364679982231e-15,
+          "quadrature": -3.3756674731200545e-16,
+          "relative_residual_rms": 0.01831371346759311
+        },
+        "potential": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        },
+        "velocity": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        }
+      },
+      "origins": {
+        "diagnostic_source": "addbe0389890ae92f2b5102b613b1948b4dd0cb0",
+        "fit_control": "38e2e6e8-8ab2-47d3-8e20-c80df53a4bcc",
+        "native": "653c10ad-9d26-4440-9847-efc83a6f3d1b",
+        "native_result_sha256": "201a2ed152a189aa9c0d9ca0bb0389eb359249fac7aeb65b70a9697b2a646cfc",
+        "raw_stdout_sha256": "204efbc6021cb2ce3bff8efd32b2dac1ac8323fd1690cf5a9ea1978795e0f758",
+        "review_sha256": "b1946475447e6b8d7cc2a98a203bb74e0a828d2ebbf68b8d84e3119032efc7dc",
+        "reviewer": "cd569ac3-79b1-4ac1-b6ed-44b3c2f95d5f"
+      },
+      "workflow": "56447717-dedc-4313-8898-b455ad802603"
+    },
+    "n8-regular-rigid-standing-128": {
+      "final": {
+        "magnetic": {
+          "amplitude_ratio": 0.003052841613404079,
+          "in_phase": -0.002827609839809249,
+          "phase_radians": -2.7550613569633073,
+          "quadrature": -0.0011508538179740874,
+          "relative_residual_rms": 0.0015133551622059929
+        },
+        "potential": {
+          "amplitude_ratio": 0.04043506736223669,
+          "in_phase": -0.037259697478225114,
+          "phase_radians": -2.742644003914312,
+          "quadrature": -0.015706992596285392,
+          "relative_residual_rms": 0.020334971441344104
+        },
+        "velocity": {
+          "amplitude_ratio": 0.005211662293143997,
+          "in_phase": -0.003927546196156805,
+          "phase_radians": -2.424328964569087,
+          "quadrature": -0.003425756082215013,
+          "relative_residual_rms": 0.01610889245471494
+        }
+      },
+      "initial": {
+        "magnetic": {
+          "amplitude_ratio": 0.07103132230863807,
+          "in_phase": 0.07103132230863807,
+          "phase_radians": -4.752364679982231e-15,
+          "quadrature": -3.3756674731200545e-16,
+          "relative_residual_rms": 0.01831371346759311
+        },
+        "potential": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        },
+        "velocity": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        }
+      },
+      "origins": {
+        "diagnostic_source": "addbe0389890ae92f2b5102b613b1948b4dd0cb0",
+        "fit_control": "38e2e6e8-8ab2-47d3-8e20-c80df53a4bcc",
+        "native": "1bb77070-2de7-4480-a9fb-bdda07bffe2a",
+        "native_result_sha256": "d937a146299c5aa1285535161605bbf3879028dfe08728ec334ebbd853323243",
+        "raw_stdout_sha256": "7ae69c8d6e9f84df905129bcffcde7bbaf39f293f4dd6e36eb6339b59f090a20",
+        "review_sha256": "d25a04accbbefa2e5f01b2c3c3bd591b687701e3a7edb6a52edb98c50be401f6",
+        "reviewer": "60237335-12e2-4324-ad04-478815554a45"
+      },
+      "workflow": "a3997827-f02d-4dca-abe4-ef7aa21be957"
+    },
+    "n8-regular-rigid-standing-256": {
+      "final": {
+        "magnetic": {
+          "amplitude_ratio": 0.0030510867793168265,
+          "in_phase": -0.002826577060779226,
+          "phase_radians": -2.7555768906925793,
+          "quadrature": -0.0011487352412103476,
+          "relative_residual_rms": 0.0015136383837508172
+        },
+        "potential": {
+          "amplitude_ratio": 0.04041068362925822,
+          "in_phase": -0.03724526959491938,
+          "phase_radians": -2.7431565615700113,
+          "quadrature": -0.015678432453079354,
+          "relative_residual_rms": 0.020340767620521154
+        },
+        "velocity": {
+          "amplitude_ratio": 0.005212173233485275,
+          "in_phase": -0.003924351411835721,
+          "phase_radians": -2.4232847159795274,
+          "quadrature": -0.003430191804007952,
+          "relative_residual_rms": 0.016113978603354707
+        }
+      },
+      "initial": {
+        "magnetic": {
+          "amplitude_ratio": 0.07103132230863807,
+          "in_phase": 0.07103132230863807,
+          "phase_radians": -4.752364679982231e-15,
+          "quadrature": -3.3756674731200545e-16,
+          "relative_residual_rms": 0.01831371346759311
+        },
+        "potential": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        },
+        "velocity": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        }
+      },
+      "origins": {
+        "diagnostic_source": "addbe0389890ae92f2b5102b613b1948b4dd0cb0",
+        "fit_control": "38e2e6e8-8ab2-47d3-8e20-c80df53a4bcc",
+        "native": "6f7dbc00-5ab5-4e16-9804-3f2f7cedbc6f",
+        "native_result_sha256": "c6a13b788084b81a53dccc09e63ce38653504696d3085d9bc70d0f7250c77f89",
+        "raw_stdout_sha256": "0a198072e5b41747a229656353444cc9a64798132124b97fcd9747ce1edbbad9",
+        "review_sha256": "9887859bb9dfa073799ab7df7e2caf35d73a57accd91a61bb0ab3df680bbf094",
+        "reviewer": "cf5a1d36-1a4c-4715-9136-4c051f69e4dc"
+      },
+      "workflow": "709eac26-2c45-422d-8302-45f0cd3f2365"
+    },
+    "n8-regular-rigid-travelling-128": {
+      "final": {
+        "magnetic": {
+          "amplitude_ratio": 0.003237352319288418,
+          "in_phase": 0.0018912908737520261,
+          "phase_radians": 0.9468910303118101,
+          "quadrature": 0.002627445312478339,
+          "relative_residual_rms": 0.002134589467691862
+        },
+        "potential": {
+          "amplitude_ratio": 0.04292084809560491,
+          "in_phase": 0.02472913908899659,
+          "phase_radians": 0.9567775422908252,
+          "quadrature": 0.03508089054119141,
+          "relative_residual_rms": 0.028801775830235157
+        },
+        "velocity": {
+          "amplitude_ratio": 0.007724778713689289,
+          "in_phase": 0.001573476200246902,
+          "phase_radians": 1.3656687391111375,
+          "quadrature": 0.007562828757992853,
+          "relative_residual_rms": 0.03167950735224177
+        }
+      },
+      "initial": {
+        "magnetic": {
+          "amplitude_ratio": 0.07103132230863807,
+          "in_phase": 0.07103132230863807,
+          "phase_radians": -4.752364679982231e-15,
+          "quadrature": -3.3756674731200545e-16,
+          "relative_residual_rms": 0.01831371346759311
+        },
+        "potential": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        },
+        "velocity": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        }
+      },
+      "origins": {
+        "diagnostic_source": "addbe0389890ae92f2b5102b613b1948b4dd0cb0",
+        "fit_control": "38e2e6e8-8ab2-47d3-8e20-c80df53a4bcc",
+        "native": "085c727e-db54-454c-b4c2-0d1ae125d18c",
+        "native_result_sha256": "1adf2e3c228b40e53a85805d211dfb363f6ba642b89e9d50adbc0aebfe7f4011",
+        "raw_stdout_sha256": "5b7b64e7ff291270ceca33ed28bee6743ada946efbc5b4e67b753e7493da7e00",
+        "review_sha256": "e224ae757468e2273f9091ea43319b02c8345b015e21a85b1c1d1c212af9a99f",
+        "reviewer": "a44c53ed-4193-4a4f-9088-7814ebfbffcb"
+      },
+      "workflow": "98036cd6-ee3f-40a0-803a-5da0c79962c7"
+    },
+    "n8-regular-rigid-travelling-256": {
+      "final": {
+        "magnetic": {
+          "amplitude_ratio": 0.003237467174513537,
+          "in_phase": 0.0018881809892769303,
+          "phase_radians": 0.9480996152118265,
+          "quadrature": 0.002629822476477425,
+          "relative_residual_rms": 0.0021352926956624903
+        },
+        "potential": {
+          "amplitude_ratio": 0.04292342395063495,
+          "in_phase": 0.02468688857599779,
+          "phase_radians": 0.9580235995480664,
+          "quadrature": 0.03511378441698092,
+          "relative_residual_rms": 0.028809304854036804
+        },
+        "velocity": {
+          "amplitude_ratio": 0.007739831064556963,
+          "in_phase": 0.001572822795927337,
+          "phase_radians": 1.3661595641817534,
+          "quadrature": 0.00757833843005789,
+          "relative_residual_rms": 0.03169238138925272
+        }
+      },
+      "initial": {
+        "magnetic": {
+          "amplitude_ratio": 0.07103132230863807,
+          "in_phase": 0.07103132230863807,
+          "phase_radians": -4.752364679982231e-15,
+          "quadrature": -3.3756674731200545e-16,
+          "relative_residual_rms": 0.01831371346759311
+        },
+        "potential": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        },
+        "velocity": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 0.0,
+          "quadrature": 0.0,
+          "relative_residual_rms": 0.0
+        }
+      },
+      "origins": {
+        "diagnostic_source": "addbe0389890ae92f2b5102b613b1948b4dd0cb0",
+        "fit_control": "38e2e6e8-8ab2-47d3-8e20-c80df53a4bcc",
+        "native": "a3bbc680-2705-4423-85bf-d01ffe984170",
+        "native_result_sha256": "f34b8c6cd93eb3879c137f1c7250bb6e46ef69c69ee15353b3b7349c271d50fd",
+        "raw_stdout_sha256": "709ae133ebb861aa1a450c0fb68ced33c8d1c2f4cb269e18161fd8ddabdacd86",
+        "review_sha256": "d25edd0ffbe90afbb39869fba15f140f85453aae89ec6fabd715cd667f8aeaf6",
+        "reviewer": "fcffbd62-0b98-4a62-a258-154f65601d29"
+      },
+      "workflow": "142ee665-7928-48ea-b942-cddb9181330c"
+    }
+  },
+  "schema": "m2c-c02-coarse-harmonic-verification-v1",
+  "scope": "sixteen already reviewed regular fixed and rigid wave endpoints",
+  "source": "addbe0389890ae92f2b5102b613b1948b4dd0cb0",
+  "verified_utc": "2026-12-02T16:17:53.786466+00:00"
+}

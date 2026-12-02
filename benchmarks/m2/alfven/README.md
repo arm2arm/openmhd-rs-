@@ -233,6 +233,21 @@ four-resolution ladders will determine the spatial verdict.
 [Coarse measurements](../../../tests/reference/m2c_oblique_wave/c02-regular-coarse-06821edea9/coarse-wave-results.json) ·
 [Verified $32^3$ release](../../../tests/reference/m2c_oblique_wave/c02-regular-coarse-06821edea9/n32-release.json)
 
+Independent REANA diagnostics fitted the magnetic field, centroid potential
+and velocity to the analytic circular mode at both saved endpoints of all
+16 runs. Each fit used volume-weighted complex least squares against the
+analytic cell or centroid values already checked in the original review.
+The diagnostic retains the amplitude ratio, phase and residual vector RMS.
+
+At $8^3$ the initial magnetic mode had 7.10% of the analytic amplitude.
+After one period it ranged from 0.31% to 8.02%. At $16^3$ the initial
+ratio was 85.64%, and the final amplitudes ranged from 18.92% to 69.03%.
+The $16^3$ phase lag was 0.126–0.209 radians. Amplitude loss accounted for
+most of the endpoint error at this resolution. Both timestep caps gave
+similar measurements within each family. The final potential amplitude
+ranged from 22.09% to 80.58% and the velocity amplitude from 25.30% to 71.21%.
+[Fit control and all measured outcomes](../../../tests/reference/m2c_oblique_wave/c02-regular-harmonics-addbe03898/verification.json)
+
 ### Geometry over the timestep
 
 The fixed-support certificate follows each exact vertex of the initial cell

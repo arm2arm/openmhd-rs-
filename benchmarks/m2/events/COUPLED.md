@@ -263,3 +263,12 @@ records every accepted interval and ends with its level summary. The
 independent `--separate-levels` review checks all three original traces
 against the reviewed clock prefix and one pinned executable, then
 reconstructs the paired exchange and endpoint comparisons.
+
+The frozen `6373b4b620` build and its native equivalence control passed
+on REANA. The control reproduced the level-8 checkpoint byte for byte
+in the standalone and interleaved runs. The independent replay passed
+all eight controls, including mixed-level record order. The three
+full 69-cell trajectories started as distinct REANA workflows with the
+original literal input and the registered 4-CPU, 16-GiB, 12-hour envelope.
+The paired physical comparison follows acquisition of all three histories.
+[Build, test and verified start records](../../../tests/reference/m2c_oblique_wave/c02-p28-physical-release-6373b4b620/verification.json)
