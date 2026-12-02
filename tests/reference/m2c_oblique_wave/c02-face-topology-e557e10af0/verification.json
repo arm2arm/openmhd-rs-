@@ -1,0 +1,1584 @@
+{
+  "archive": {
+    "bytes": 2094314,
+    "members": {
+      "controls/an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage/planned.json": {
+        "bytes": 1088,
+        "sha256": "a0f3cdfd81e7593364bf8fd29b778f0f53f7c5e6f807ac2e960ceda806972e4d"
+      },
+      "controls/an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage/stage/case.json": {
+        "bytes": 302,
+        "sha256": "081c6029ae095e3bbccd039e82704e4029981744350e03adb20fcc79007853a6"
+      },
+      "controls/an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage/stage/m2c_smooth_case.py": {
+        "bytes": 2616,
+        "sha256": "80c46ac823ad71a16e40e124be4c59de112002ad265e202d6b37760c37dfd45e"
+      },
+      "controls/an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage/stage/reana.yaml": {
+        "bytes": 885,
+        "sha256": "069de0aabd577f4566fb0660766228d48f34a034e3d01c63697f83d58b4d9e11"
+      },
+      "controls/an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage/stage/run.py": {
+        "bytes": 468,
+        "sha256": "d2e8b64ed069f6b5a9227bbbb76ddcd563c1524a75628e2384df358ec3ad2ad1"
+      },
+      "controls/an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage/stage/selection.json": {
+        "bytes": 406,
+        "sha256": "85f823ce27cadd8ace5b6296e9afc67ac21a361ea5934c3bfd57f2777ce559a9"
+      },
+      "controls/an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage/state/create.json": {
+        "bytes": 218,
+        "sha256": "6076f95f6e806f93c9e0a8880d42e867c6fc66d37824b2876274ca5a68cdb1a4"
+      },
+      "controls/an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage/state/id.json": {
+        "bytes": 120,
+        "sha256": "9e6ef8f2bfca7a1644ca12608173f6c9ba6812a126c94ad59fab0265dde7d406"
+      },
+      "controls/an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage/state/inputs.json": {
+        "bytes": 862,
+        "sha256": "ca7c1118314f89c6d0e33ba2253512b80757062908804ce13a06ff9ef6cd2dde"
+      },
+      "controls/an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage/state/intent.json": {
+        "bytes": 611,
+        "sha256": "5fce4ef666374288c36ef963f7a4ba1868957a7fe16fabf190d0d234752e2249"
+      },
+      "controls/an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage/state/outputs/result.json": {
+        "bytes": 1002,
+        "sha256": "bbf2b0a60fe10eeb6241c65f7b8f3981cb22acea354a830c5a63a0419ed7a317"
+      },
+      "controls/an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage/state/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage/state/outputs/stdout.gz": {
+        "bytes": 186,
+        "sha256": "1be46bafcf465da119613ff6aa1c8299bf85c8f2a50c9cafd603c727fdf60b65"
+      },
+      "controls/an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage/state/result.json": {
+        "bytes": 692,
+        "sha256": "2581a8a40143c5063fbd81990cc6d3a3897057b3a32afeda03deabfb08584a83"
+      },
+      "controls/an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage/state/start-intent.json": {
+        "bytes": 98,
+        "sha256": "285e8a1fdb2425ced4314211a5731c903389f6be8e8c2788dd606f77141aa472"
+      },
+      "controls/an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage/state/start.json": {
+        "bytes": 263,
+        "sha256": "ca46cdbd7f34793b1211a3b84a037d4ac3728589ccc3a7f650622d38041e41f5"
+      },
+      "controls/an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage/state/terminal.json": {
+        "bytes": 231,
+        "sha256": "0ef027b427401e49d65152f7adc59a28a16dae724f54db8825afc518b8140075"
+      },
+      "controls/an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage/state/upload-6d79b3aea11f-20261202T142630655441Z.json": {
+        "bytes": 227,
+        "sha256": "00b9447c89c9ad70a8117597fe3642d9f07d0396ec7fa980413b327a5061cc7a"
+      },
+      "controls/an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage/state/upload-70dda36cd740-20261202T142633170778Z.json": {
+        "bytes": 218,
+        "sha256": "d0a2ff009d6201e7d8bc8ef2f089530a17070c897259528a298061bfa010cca7"
+      },
+      "controls/an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage/state/upload-94b21f99eb85-20261202T142619508562Z.json": {
+        "bytes": 222,
+        "sha256": "47f863198e4a4caf74ee0ba20e7a2551df73793d8ca02591894bfbb2fc214c42"
+      },
+      "controls/an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage/state/upload-9a1125655779-20261202T142629612337Z.json": {
+        "bytes": 217,
+        "sha256": "8e8b26ed15f2b2c5e0ff1e46f5e692169a095223046f57815a5d5770eff88261"
+      },
+      "controls/an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage/state/upload-af3f9eba95d4-20261202T142632176090Z.json": {
+        "bytes": 222,
+        "sha256": "c98414d5f755f6d685570a101decfdd8f219a679dbe2eed0f6ace4f391a5cda6"
+      },
+      "controls/an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage/state/upload-d6af0459a37d-20261202T142631380131Z.json": {
+        "bytes": 214,
+        "sha256": "8cf3b37ebbbd7da29e84df399c8a4f5d2349f42e44ba672e0e8916b995b1b1aa"
+      },
+      "controls/an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage/state/verified-start.json": {
+        "bytes": 345,
+        "sha256": "c7d0b9a9e0ca9b59d253ec6434ea992577b6b5b83a00af22f08137367eadc4f4"
+      },
+      "controls/both_algebraic_midpoint_ties_and_near_ties_use_exact_order/planned.json": {
+        "bytes": 1074,
+        "sha256": "991aaada128c4e897ad7850ccac7e7a8453795161fc52b63d5ec7a8ec90e8d1d"
+      },
+      "controls/both_algebraic_midpoint_ties_and_near_ties_use_exact_order/stage/case.json": {
+        "bytes": 296,
+        "sha256": "d61b9bcab3aee85b2c35c0d4aa07e33ca16a98c4dfad3d26817234f4ac459acd"
+      },
+      "controls/both_algebraic_midpoint_ties_and_near_ties_use_exact_order/stage/m2c_smooth_case.py": {
+        "bytes": 2616,
+        "sha256": "80c46ac823ad71a16e40e124be4c59de112002ad265e202d6b37760c37dfd45e"
+      },
+      "controls/both_algebraic_midpoint_ties_and_near_ties_use_exact_order/stage/reana.yaml": {
+        "bytes": 885,
+        "sha256": "069de0aabd577f4566fb0660766228d48f34a034e3d01c63697f83d58b4d9e11"
+      },
+      "controls/both_algebraic_midpoint_ties_and_near_ties_use_exact_order/stage/run.py": {
+        "bytes": 468,
+        "sha256": "d2e8b64ed069f6b5a9227bbbb76ddcd563c1524a75628e2384df358ec3ad2ad1"
+      },
+      "controls/both_algebraic_midpoint_ties_and_near_ties_use_exact_order/stage/selection.json": {
+        "bytes": 400,
+        "sha256": "7ed8b5be4734707e54d1a82dd9dadda86550382a11ba981c710b4d919cc39030"
+      },
+      "controls/both_algebraic_midpoint_ties_and_near_ties_use_exact_order/state/create.json": {
+        "bytes": 210,
+        "sha256": "c6ca121450d8aedfea3246c16debc7262903e220cecb526f6499a52ae2497de7"
+      },
+      "controls/both_algebraic_midpoint_ties_and_near_ties_use_exact_order/state/id.json": {
+        "bytes": 112,
+        "sha256": "ee184b3b27afa05417f37b22e124afb0fdcb81a9330292d31df65a23eea41637"
+      },
+      "controls/both_algebraic_midpoint_ties_and_near_ties_use_exact_order/state/inputs.json": {
+        "bytes": 862,
+        "sha256": "322e4cba304da05c5149475cb70e7c3235b954005d3daea3a604b381fd2d8c67"
+      },
+      "controls/both_algebraic_midpoint_ties_and_near_ties_use_exact_order/state/intent.json": {
+        "bytes": 603,
+        "sha256": "ff8ce12940d8d906eaf693e702888ffa886fcb6e7ace47c8ae446e373059b6aa"
+      },
+      "controls/both_algebraic_midpoint_ties_and_near_ties_use_exact_order/state/outputs/result.json": {
+        "bytes": 991,
+        "sha256": "7cc5c8b871a10c98a5b423ee45c388282a68ce9e211d925455b58cb510d0ac72"
+      },
+      "controls/both_algebraic_midpoint_ties_and_near_ties_use_exact_order/state/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/both_algebraic_midpoint_ties_and_near_ties_use_exact_order/state/outputs/stdout.gz": {
+        "bytes": 179,
+        "sha256": "daf20e42fd280912d935e8911f4c564cb21af7d444aa9dfe818cab5a98301aec"
+      },
+      "controls/both_algebraic_midpoint_ties_and_near_ties_use_exact_order/state/result.json": {
+        "bytes": 683,
+        "sha256": "b5db9daa9b89870e0e9b896a0b3176c5047ef822d94a68dd067c1ebcfbc186ec"
+      },
+      "controls/both_algebraic_midpoint_ties_and_near_ties_use_exact_order/state/start-intent.json": {
+        "bytes": 98,
+        "sha256": "2160742d25a512aaba28360db924432e3cd70a597c0bb31f60b0966ad035d77a"
+      },
+      "controls/both_algebraic_midpoint_ties_and_near_ties_use_exact_order/state/start.json": {
+        "bytes": 255,
+        "sha256": "496fcdc0d55d8e44c5174555789bcb5e1138008be9f58e5c4cbb9c301d1c4db4"
+      },
+      "controls/both_algebraic_midpoint_ties_and_near_ties_use_exact_order/state/terminal.json": {
+        "bytes": 215,
+        "sha256": "c69f187f4ff5647f70b196eb9814098a72fc737415d7a44a97919ff850781909"
+      },
+      "controls/both_algebraic_midpoint_ties_and_near_ties_use_exact_order/state/upload-6d79b3aea11f-20261202T142630697488Z.json": {
+        "bytes": 227,
+        "sha256": "7c6d11bb09082ce95b29b17723e0e77932785e97cde4b507a97452ec863aed40"
+      },
+      "controls/both_algebraic_midpoint_ties_and_near_ties_use_exact_order/state/upload-70dda36cd740-20261202T142633141932Z.json": {
+        "bytes": 218,
+        "sha256": "733af9b0cc8a3306ad627aceb197ad4a3e467a8e4d7c95292cffc3bc10c24387"
+      },
+      "controls/both_algebraic_midpoint_ties_and_near_ties_use_exact_order/state/upload-94b21f99eb85-20261202T142619636861Z.json": {
+        "bytes": 222,
+        "sha256": "5a6af43672d53f00f40278ca0305d842e9dde2f33f6465d9c9d0be4fee6c45d5"
+      },
+      "controls/both_algebraic_midpoint_ties_and_near_ties_use_exact_order/state/upload-9a1125655779-20261202T142629612490Z.json": {
+        "bytes": 217,
+        "sha256": "f9b06f8c5de876ab351bf8ee00fbc11d97861c8f2b82cb7dede5b147179795f8"
+      },
+      "controls/both_algebraic_midpoint_ties_and_near_ties_use_exact_order/state/upload-af3f9eba95d4-20261202T142632352511Z.json": {
+        "bytes": 222,
+        "sha256": "978bbe10098bc9c626faf30478a8344beea7bcb53c9330e4c532bd830c52761f"
+      },
+      "controls/both_algebraic_midpoint_ties_and_near_ties_use_exact_order/state/upload-d6af0459a37d-20261202T142631490611Z.json": {
+        "bytes": 214,
+        "sha256": "7667a93b9f1ad4429db1e1dd234bbcb20463bfcb5b3601f1df5388ce1bded1d0"
+      },
+      "controls/both_algebraic_midpoint_ties_and_near_ties_use_exact_order/state/verified-start.json": {
+        "bytes": 337,
+        "sha256": "21de81a2f8658e3db94709aeac0d4b73c2b725cb6932ed49741c3f43ae8112e4"
+      },
+      "controls/summary.json": {
+        "bytes": 19308,
+        "sha256": "fa41283edccea3b5aa4797e00b1a3c84cd8a161fa42dd78a1f303fcdb6571400"
+      },
+      "controls/topology_captures_birth_and_death_between_matching_absent_endpoints/planned.json": {
+        "bytes": 1060,
+        "sha256": "da25235ecb6f449ea9614560bf1de5afe4073ae05af47d410fdec025a3a85288"
+      },
+      "controls/topology_captures_birth_and_death_between_matching_absent_endpoints/stage/case.json": {
+        "bytes": 286,
+        "sha256": "f3f39c6ca5d0a3a72034ea4cf8be05803fa15bd424636a1f08d5f978ec792067"
+      },
+      "controls/topology_captures_birth_and_death_between_matching_absent_endpoints/stage/m2c_smooth_case.py": {
+        "bytes": 2616,
+        "sha256": "80c46ac823ad71a16e40e124be4c59de112002ad265e202d6b37760c37dfd45e"
+      },
+      "controls/topology_captures_birth_and_death_between_matching_absent_endpoints/stage/reana.yaml": {
+        "bytes": 885,
+        "sha256": "069de0aabd577f4566fb0660766228d48f34a034e3d01c63697f83d58b4d9e11"
+      },
+      "controls/topology_captures_birth_and_death_between_matching_absent_endpoints/stage/run.py": {
+        "bytes": 468,
+        "sha256": "d2e8b64ed069f6b5a9227bbbb76ddcd563c1524a75628e2384df358ec3ad2ad1"
+      },
+      "controls/topology_captures_birth_and_death_between_matching_absent_endpoints/stage/selection.json": {
+        "bytes": 390,
+        "sha256": "81a25c53de5ceba9941bfbe47643666b05883196117633cf140f26425ec3e320"
+      },
+      "controls/topology_captures_birth_and_death_between_matching_absent_endpoints/state/create.json": {
+        "bytes": 206,
+        "sha256": "cf29fb7cacd1fca349419d318265a05cfd7daa3233625fd75e25d7d0d7de020b"
+      },
+      "controls/topology_captures_birth_and_death_between_matching_absent_endpoints/state/id.json": {
+        "bytes": 108,
+        "sha256": "628976294b393a02063af848c52bd4d4c3213541a973be1c32a133fb1636cb87"
+      },
+      "controls/topology_captures_birth_and_death_between_matching_absent_endpoints/state/inputs.json": {
+        "bytes": 862,
+        "sha256": "f5ad6443f1221f9ed75a9d30777f3041c520d06cf8213b217a0cbf4b3b5f80d3"
+      },
+      "controls/topology_captures_birth_and_death_between_matching_absent_endpoints/state/intent.json": {
+        "bytes": 599,
+        "sha256": "673397276c873c34e857888dc3ac0b96888f987c307745156e7032d8de2b5181"
+      },
+      "controls/topology_captures_birth_and_death_between_matching_absent_endpoints/state/outputs/result.json": {
+        "bytes": 969,
+        "sha256": "f7adb0c01e4c4c202b24f5d9e9d6d1be403e2ee714ade550c8415124280c60eb"
+      },
+      "controls/topology_captures_birth_and_death_between_matching_absent_endpoints/state/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/topology_captures_birth_and_death_between_matching_absent_endpoints/state/outputs/stdout.gz": {
+        "bytes": 176,
+        "sha256": "1ff8c2346be061e1f27cd0520fc2c8ca04af091a7e19dea536fb990439ce391f"
+      },
+      "controls/topology_captures_birth_and_death_between_matching_absent_endpoints/state/result.json": {
+        "bytes": 679,
+        "sha256": "3e21fbd4770627dcb3149a9b11de23de1e2c3f1925720ecf823b9d955f2e7678"
+      },
+      "controls/topology_captures_birth_and_death_between_matching_absent_endpoints/state/start-intent.json": {
+        "bytes": 98,
+        "sha256": "7a6bf809677e8a411e82ecdf73d18efffca70d01940df8a909db27e94639498a"
+      },
+      "controls/topology_captures_birth_and_death_between_matching_absent_endpoints/state/start.json": {
+        "bytes": 251,
+        "sha256": "93bfc4d7bf58f744317e38d37a6c12b1ea6d18ccdad69fdc8bd5b5845b95d4d4"
+      },
+      "controls/topology_captures_birth_and_death_between_matching_absent_endpoints/state/terminal.json": {
+        "bytes": 207,
+        "sha256": "dea5ee7775421607bb9175435fa88f45cf1b4998178ed3d4bc1fbde003ce7973"
+      },
+      "controls/topology_captures_birth_and_death_between_matching_absent_endpoints/state/upload-6d79b3aea11f-20261202T142630820221Z.json": {
+        "bytes": 227,
+        "sha256": "d2feb61d456ca3d6ceedc22735e8ba47fa2ee254c49d48be090ef6008ae6d282"
+      },
+      "controls/topology_captures_birth_and_death_between_matching_absent_endpoints/state/upload-70dda36cd740-20261202T142633064974Z.json": {
+        "bytes": 218,
+        "sha256": "53f9088ae17b5dbafd6d8f284893836a709fb2577a4c85840fb29fa6d630e1fb"
+      },
+      "controls/topology_captures_birth_and_death_between_matching_absent_endpoints/state/upload-94b21f99eb85-20261202T142619714289Z.json": {
+        "bytes": 222,
+        "sha256": "1bf5fc4e63c78a36e9269a35748e8565a7c94fad3a1730e219de53eefc7801eb"
+      },
+      "controls/topology_captures_birth_and_death_between_matching_absent_endpoints/state/upload-9a1125655779-20261202T142629748706Z.json": {
+        "bytes": 217,
+        "sha256": "468c2dbf6ea390dd3d6391b82527f1f0c3036ced55f97c95fa526296af776ab8"
+      },
+      "controls/topology_captures_birth_and_death_between_matching_absent_endpoints/state/upload-af3f9eba95d4-20261202T142632200365Z.json": {
+        "bytes": 222,
+        "sha256": "df01b74937cea5cb7a727d3636044231dd8f78b505b3bb290ad48ad2c1434187"
+      },
+      "controls/topology_captures_birth_and_death_between_matching_absent_endpoints/state/upload-d6af0459a37d-20261202T142631554586Z.json": {
+        "bytes": 214,
+        "sha256": "225a38feecd5f061de04c8920d1b5fd59e6c2570cd97e4cdc677f1a1faf812bf"
+      },
+      "controls/topology_captures_birth_and_death_between_matching_absent_endpoints/state/verified-start.json": {
+        "bytes": 333,
+        "sha256": "7df1cf67ef6c4807e9aec1d7992c6a3730497365e27460207915610d2c880183"
+      },
+      "controls/topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie/planned.json": {
+        "bytes": 1057,
+        "sha256": "0a3a96431a99a7bb86f1a37189aa617daecd819eb14fb8efc16bb44ec6354170"
+      },
+      "controls/topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie/stage/case.json": {
+        "bytes": 283,
+        "sha256": "94cadb0ec61d6d80e823c2b3b931033af33713bc6a41253be351be3f879eb5c6"
+      },
+      "controls/topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie/stage/m2c_smooth_case.py": {
+        "bytes": 2616,
+        "sha256": "80c46ac823ad71a16e40e124be4c59de112002ad265e202d6b37760c37dfd45e"
+      },
+      "controls/topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie/stage/reana.yaml": {
+        "bytes": 885,
+        "sha256": "069de0aabd577f4566fb0660766228d48f34a034e3d01c63697f83d58b4d9e11"
+      },
+      "controls/topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie/stage/run.py": {
+        "bytes": 468,
+        "sha256": "d2e8b64ed069f6b5a9227bbbb76ddcd563c1524a75628e2384df358ec3ad2ad1"
+      },
+      "controls/topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie/stage/selection.json": {
+        "bytes": 387,
+        "sha256": "db22d3a0d605b30da90dd4951fe590219def5be5b11c05d622299ca9f873e87f"
+      },
+      "controls/topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie/state/create.json": {
+        "bytes": 206,
+        "sha256": "9d5f7e48a6f72e4b153e49acfa60cf38a875f57d3d6a29429282361c994067c0"
+      },
+      "controls/topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie/state/id.json": {
+        "bytes": 108,
+        "sha256": "7b5ac64bd6233b6d353aa21c9f07f49f2aaf78b963d2c345d168959fa65eb0f8"
+      },
+      "controls/topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie/state/inputs.json": {
+        "bytes": 862,
+        "sha256": "4ddc4bc30b17772c83fb4cd4f32592d6f8fb4b4d06ffd0dc37b1b32d548f7e8f"
+      },
+      "controls/topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie/state/intent.json": {
+        "bytes": 599,
+        "sha256": "d6df81a13712e961629933ce8a7ff54fdf7599eddec496f6d7025b818a0a77de"
+      },
+      "controls/topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie/state/outputs/result.json": {
+        "bytes": 964,
+        "sha256": "8736cbbbf34f4f7833797844b75490cc233aed52f466d3f6e4dd1909dd1f0f53"
+      },
+      "controls/topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie/state/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie/state/outputs/stdout.gz": {
+        "bytes": 177,
+        "sha256": "6d63e372b70d810a374017578799e093c12ca74b0ef5864cb676f6366901a7c7"
+      },
+      "controls/topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie/state/result.json": {
+        "bytes": 679,
+        "sha256": "f433006b822d01ad07369b5f7da9b18ee5a8dc3265b07ed05d5e95a9d6944e57"
+      },
+      "controls/topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie/state/start-intent.json": {
+        "bytes": 98,
+        "sha256": "a1a1aaa6c930a0e356623687d23851215541607ff917fb5a9f5fb6fc274135d7"
+      },
+      "controls/topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie/state/start.json": {
+        "bytes": 251,
+        "sha256": "b51c24f31e6f4771e710afd6782f4791440dc31fe3769e48285371742114392b"
+      },
+      "controls/topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie/state/terminal.json": {
+        "bytes": 207,
+        "sha256": "3f8a5095f80dc9d15564fc6bde64336839f6a1e4511374bfedd9bb86986c859b"
+      },
+      "controls/topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie/state/upload-6d79b3aea11f-20261202T142630849348Z.json": {
+        "bytes": 227,
+        "sha256": "4180b7557da05e85a74702d170f449b8057981fb9271a3d5f1a79c40452f0ef7"
+      },
+      "controls/topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie/state/upload-70dda36cd740-20261202T142632859252Z.json": {
+        "bytes": 218,
+        "sha256": "96e6d9e7c3c843ddc16c46be713441a9a11545daa9b1adc2eafea99a3730d3bc"
+      },
+      "controls/topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie/state/upload-94b21f99eb85-20261202T142619720179Z.json": {
+        "bytes": 222,
+        "sha256": "b7005653aba9ae2572b03f08b6d275f433a26e8b4d17f367974ef7a5a5a0ed37"
+      },
+      "controls/topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie/state/upload-9a1125655779-20261202T142629884539Z.json": {
+        "bytes": 217,
+        "sha256": "aaa4ffb09d92aec37582703512233c110c6d0144ec907d86b17e43225d076d49"
+      },
+      "controls/topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie/state/upload-af3f9eba95d4-20261202T142632274753Z.json": {
+        "bytes": 222,
+        "sha256": "31a2cb01fec454fd0b48ccc78e0706f28a09c06b76b21368ca6815b3426ae3e3"
+      },
+      "controls/topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie/state/upload-d6af0459a37d-20261202T142631638238Z.json": {
+        "bytes": 214,
+        "sha256": "b930d953add2e985f619dda3698d8bda823717bf17d22116def332e28068aea1"
+      },
+      "controls/topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie/state/verified-start.json": {
+        "bytes": 333,
+        "sha256": "8e59de41226d49000ad7c4c136cc1ccfc12d742edc479ced19f3e40dd7650ce9"
+      },
+      "controls/topology_clock_reports_a_positive_component_between_all_physical_ticks/planned.json": {
+        "bytes": 1067,
+        "sha256": "60291cb0e071415fa48c95ef06014b3ba2c7f928fd0dc275589a3337d40e8ddf"
+      },
+      "controls/topology_clock_reports_a_positive_component_between_all_physical_ticks/stage/case.json": {
+        "bytes": 289,
+        "sha256": "9a9cdfd11f2bb85418f236c847a7ff1f6879f74c046a433fe2db84ab2e2b1cff"
+      },
+      "controls/topology_clock_reports_a_positive_component_between_all_physical_ticks/stage/m2c_smooth_case.py": {
+        "bytes": 2616,
+        "sha256": "80c46ac823ad71a16e40e124be4c59de112002ad265e202d6b37760c37dfd45e"
+      },
+      "controls/topology_clock_reports_a_positive_component_between_all_physical_ticks/stage/reana.yaml": {
+        "bytes": 885,
+        "sha256": "069de0aabd577f4566fb0660766228d48f34a034e3d01c63697f83d58b4d9e11"
+      },
+      "controls/topology_clock_reports_a_positive_component_between_all_physical_ticks/stage/run.py": {
+        "bytes": 468,
+        "sha256": "d2e8b64ed069f6b5a9227bbbb76ddcd563c1524a75628e2384df358ec3ad2ad1"
+      },
+      "controls/topology_clock_reports_a_positive_component_between_all_physical_ticks/stage/selection.json": {
+        "bytes": 393,
+        "sha256": "a1f3226eb1d2fa3b8fa2fac3b605549278f64e73ae1a44bd47de2d68f97d2c98"
+      },
+      "controls/topology_clock_reports_a_positive_component_between_all_physical_ticks/state/create.json": {
+        "bytes": 210,
+        "sha256": "1022983160f423fe8d6c5ecb21f08fbdd590118c41cf08cfac036f4c5c602158"
+      },
+      "controls/topology_clock_reports_a_positive_component_between_all_physical_ticks/state/id.json": {
+        "bytes": 112,
+        "sha256": "a07d997e482173d6e1da23a0c37d5d1435d48e7252c3577eea84817f4f5841ef"
+      },
+      "controls/topology_clock_reports_a_positive_component_between_all_physical_ticks/state/inputs.json": {
+        "bytes": 862,
+        "sha256": "c589528a1e43e267dbaf36a55d32e3666331e731f7c906658748861e2fc21068"
+      },
+      "controls/topology_clock_reports_a_positive_component_between_all_physical_ticks/state/intent.json": {
+        "bytes": 603,
+        "sha256": "389a0459725609071a0a644dbc954681152a866caaf0a0389d58f13b86e0ac2f"
+      },
+      "controls/topology_clock_reports_a_positive_component_between_all_physical_ticks/state/outputs/result.json": {
+        "bytes": 976,
+        "sha256": "fbebb6814b315ab55f5eb614bb20869eb2b2344631a2c17804bb89b4fa324f23"
+      },
+      "controls/topology_clock_reports_a_positive_component_between_all_physical_ticks/state/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/topology_clock_reports_a_positive_component_between_all_physical_ticks/state/outputs/stdout.gz": {
+        "bytes": 179,
+        "sha256": "d4346fb6c9cd87f504ff7820bb2042341ed4a5e88857823c070e7599b13cf548"
+      },
+      "controls/topology_clock_reports_a_positive_component_between_all_physical_ticks/state/result.json": {
+        "bytes": 683,
+        "sha256": "0b7cbcd50667fed8e43899ecb6ca152141a2438a9eb10505eb63d54671b146b8"
+      },
+      "controls/topology_clock_reports_a_positive_component_between_all_physical_ticks/state/start-intent.json": {
+        "bytes": 98,
+        "sha256": "280568a19892ede8b15cda0246130072de59f6c68b2572349760e37266d12c6e"
+      },
+      "controls/topology_clock_reports_a_positive_component_between_all_physical_ticks/state/start.json": {
+        "bytes": 255,
+        "sha256": "70bf62581ed4d62c67e09b3e9a406065b90f1657dd97e3849f181826bcbc48a8"
+      },
+      "controls/topology_clock_reports_a_positive_component_between_all_physical_ticks/state/terminal.json": {
+        "bytes": 215,
+        "sha256": "a8e22a6a7a2347f201ac1531602822c57caef2111f9e771a7f059acc6d3937f9"
+      },
+      "controls/topology_clock_reports_a_positive_component_between_all_physical_ticks/state/upload-6d79b3aea11f-20261202T142630903492Z.json": {
+        "bytes": 227,
+        "sha256": "a092606f908c851610cd60b99ff59368c3a0c7dc1dfec47620bd09ed73585c85"
+      },
+      "controls/topology_clock_reports_a_positive_component_between_all_physical_ticks/state/upload-70dda36cd740-20261202T142633225106Z.json": {
+        "bytes": 218,
+        "sha256": "c171ab60ade4600b7034ab2eb1c2963f09343150cc550a7851a87e02e0ad20d1"
+      },
+      "controls/topology_clock_reports_a_positive_component_between_all_physical_ticks/state/upload-94b21f99eb85-20261202T142619666445Z.json": {
+        "bytes": 222,
+        "sha256": "37478ca583b81ff7fa65528109d1869968c5bdacaac2df7b781a24a948d3c272"
+      },
+      "controls/topology_clock_reports_a_positive_component_between_all_physical_ticks/state/upload-9a1125655779-20261202T142630176425Z.json": {
+        "bytes": 217,
+        "sha256": "290d8b83e6d716dd17dd5a183a4ff0f6dec7520103eedbd0c9da0137d7440391"
+      },
+      "controls/topology_clock_reports_a_positive_component_between_all_physical_ticks/state/upload-af3f9eba95d4-20261202T142632372710Z.json": {
+        "bytes": 222,
+        "sha256": "37e48fa099cc9dcee6dc432306f961d08db394de28a59402c434fb94cafaedb8"
+      },
+      "controls/topology_clock_reports_a_positive_component_between_all_physical_ticks/state/upload-d6af0459a37d-20261202T142631724629Z.json": {
+        "bytes": 214,
+        "sha256": "ba071be71169960c4f181639501c970de318d9f4958e0ebabb7bb649881c83e0"
+      },
+      "controls/topology_clock_reports_a_positive_component_between_all_physical_ticks/state/verified-start.json": {
+        "bytes": 337,
+        "sha256": "6a6c3f260dbe222e2182a11ee2019b4f8512628e418d3d55a6b0cfbefe5ca9f4"
+      },
+      "controls/topology_distinguishes_open_and_closed_macro_endpoints/planned.json": {
+        "bytes": 1047,
+        "sha256": "663b5823d9df9e858ff3c180c3169dc6942a5465d470efd47a752ee5663c1c6b"
+      },
+      "controls/topology_distinguishes_open_and_closed_macro_endpoints/stage/case.json": {
+        "bytes": 273,
+        "sha256": "12538ca343b4225007f18dd3e776f031fb7fc1078413f3a45e2fb6a2de8fc3ea"
+      },
+      "controls/topology_distinguishes_open_and_closed_macro_endpoints/stage/m2c_smooth_case.py": {
+        "bytes": 2616,
+        "sha256": "80c46ac823ad71a16e40e124be4c59de112002ad265e202d6b37760c37dfd45e"
+      },
+      "controls/topology_distinguishes_open_and_closed_macro_endpoints/stage/reana.yaml": {
+        "bytes": 885,
+        "sha256": "069de0aabd577f4566fb0660766228d48f34a034e3d01c63697f83d58b4d9e11"
+      },
+      "controls/topology_distinguishes_open_and_closed_macro_endpoints/stage/run.py": {
+        "bytes": 468,
+        "sha256": "d2e8b64ed069f6b5a9227bbbb76ddcd563c1524a75628e2384df358ec3ad2ad1"
+      },
+      "controls/topology_distinguishes_open_and_closed_macro_endpoints/stage/selection.json": {
+        "bytes": 377,
+        "sha256": "bd8c964fd65bc22bda79cc27d5d95dc1ca63938de7cc292e52705db706ab06da"
+      },
+      "controls/topology_distinguishes_open_and_closed_macro_endpoints/state/create.json": {
+        "bytes": 206,
+        "sha256": "612a4f05c2f811d29bc5db84e33e2480d4d0f006bc793d33fe39b6a5497d2958"
+      },
+      "controls/topology_distinguishes_open_and_closed_macro_endpoints/state/id.json": {
+        "bytes": 108,
+        "sha256": "54db1a1724cfad9a088aa331a8500716e20b8a9dc1096aad152199359e2f526b"
+      },
+      "controls/topology_distinguishes_open_and_closed_macro_endpoints/state/inputs.json": {
+        "bytes": 862,
+        "sha256": "fdcc4fb6d9268264c885d6a3587186c17dbd3c07f71a5de69bfb01af9a1b1cea"
+      },
+      "controls/topology_distinguishes_open_and_closed_macro_endpoints/state/intent.json": {
+        "bytes": 599,
+        "sha256": "d0de8ceac2d183da9ae2035ca73fac6b279eaa85e4dd78291e584f61774aa425"
+      },
+      "controls/topology_distinguishes_open_and_closed_macro_endpoints/state/outputs/result.json": {
+        "bytes": 944,
+        "sha256": "27c359f3145eb869591067f82b415ad35467b40f0a683ac8e3fc0a70f30b3c1a"
+      },
+      "controls/topology_distinguishes_open_and_closed_macro_endpoints/state/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/topology_distinguishes_open_and_closed_macro_endpoints/state/outputs/stdout.gz": {
+        "bytes": 167,
+        "sha256": "0114e33f8f81ad6db1793ee9aa41caf277dd3917afcb17f53e890700b9102383"
+      },
+      "controls/topology_distinguishes_open_and_closed_macro_endpoints/state/result.json": {
+        "bytes": 679,
+        "sha256": "be72a0c95f951f3b260b2cbc96e18b97cbaf7d19371a40b4b10dacd0710bd430"
+      },
+      "controls/topology_distinguishes_open_and_closed_macro_endpoints/state/start-intent.json": {
+        "bytes": 98,
+        "sha256": "215265846c878e61048d374db456f06d3b87448540b9fab9d36223186e4010fc"
+      },
+      "controls/topology_distinguishes_open_and_closed_macro_endpoints/state/start.json": {
+        "bytes": 251,
+        "sha256": "8a8f6206da9e474db7e3a9da99ffa5e0d9ab12da2106fc33b1e54abc77761dfd"
+      },
+      "controls/topology_distinguishes_open_and_closed_macro_endpoints/state/terminal.json": {
+        "bytes": 207,
+        "sha256": "be0b5e9cc54c33b7354e492435c50acd81e05e35da070287c1ddc746b7416a4c"
+      },
+      "controls/topology_distinguishes_open_and_closed_macro_endpoints/state/upload-6d79b3aea11f-20261202T142630849178Z.json": {
+        "bytes": 227,
+        "sha256": "7ea7044a89dd97c4d7c815ea136338897615f0d0208d5102209386a456a70be5"
+      },
+      "controls/topology_distinguishes_open_and_closed_macro_endpoints/state/upload-70dda36cd740-20261202T142649779117Z.json": {
+        "bytes": 218,
+        "sha256": "8e8f64897e968d2b57b508aa64d3d63e4f17a68e64af5b9aabd8609cad798e68"
+      },
+      "controls/topology_distinguishes_open_and_closed_macro_endpoints/state/upload-94b21f99eb85-20261202T142619688900Z.json": {
+        "bytes": 222,
+        "sha256": "39a1a36639d1a545b8388373f7292afc29402df6845eaeab1ac559e258bf331d"
+      },
+      "controls/topology_distinguishes_open_and_closed_macro_endpoints/state/upload-9a1125655779-20261202T142629884374Z.json": {
+        "bytes": 217,
+        "sha256": "4d0dbdb3f1ff3b7044efc34cee09468ce05fb199c29894e2ba83005b9e1f2b85"
+      },
+      "controls/topology_distinguishes_open_and_closed_macro_endpoints/state/upload-af3f9eba95d4-20261202T142649158321Z.json": {
+        "bytes": 222,
+        "sha256": "cca46b1ec4963c2ed2d4cad61f7c50de863fac9224e52995bb1aef1fed97b31b"
+      },
+      "controls/topology_distinguishes_open_and_closed_macro_endpoints/state/upload-d6af0459a37d-20261202T142648406133Z.json": {
+        "bytes": 214,
+        "sha256": "37f4c05a47823a5d16dc4398dd8b8362080b0ec5906c59f1cefd44cad9a26428"
+      },
+      "controls/topology_distinguishes_open_and_closed_macro_endpoints/state/verified-start.json": {
+        "bytes": 333,
+        "sha256": "be9dbea6a71f4af60fc93b85c52226cde92c3cdccd1438661420eb3484613b81"
+      },
+      "controls/topology_keeps_periodic_self_faces_and_persistent_corner_identities/planned.json": {
+        "bytes": 1064,
+        "sha256": "e44891d6f7c220f6013932a539c4b90eb0356b54e26ca9feb77c9001f3e28011"
+      },
+      "controls/topology_keeps_periodic_self_faces_and_persistent_corner_identities/stage/case.json": {
+        "bytes": 286,
+        "sha256": "832de6d9761da51cf8db61a1557b896678284751ceb548431f61a422d253a3d5"
+      },
+      "controls/topology_keeps_periodic_self_faces_and_persistent_corner_identities/stage/m2c_smooth_case.py": {
+        "bytes": 2616,
+        "sha256": "80c46ac823ad71a16e40e124be4c59de112002ad265e202d6b37760c37dfd45e"
+      },
+      "controls/topology_keeps_periodic_self_faces_and_persistent_corner_identities/stage/reana.yaml": {
+        "bytes": 885,
+        "sha256": "069de0aabd577f4566fb0660766228d48f34a034e3d01c63697f83d58b4d9e11"
+      },
+      "controls/topology_keeps_periodic_self_faces_and_persistent_corner_identities/stage/run.py": {
+        "bytes": 468,
+        "sha256": "d2e8b64ed069f6b5a9227bbbb76ddcd563c1524a75628e2384df358ec3ad2ad1"
+      },
+      "controls/topology_keeps_periodic_self_faces_and_persistent_corner_identities/stage/selection.json": {
+        "bytes": 390,
+        "sha256": "92aafbb81544b4b94b03d52b71f2db5444d97dc0002922a91a63b3bc6885ee04"
+      },
+      "controls/topology_keeps_periodic_self_faces_and_persistent_corner_identities/state/create.json": {
+        "bytes": 210,
+        "sha256": "a1005ca6ba27be49bc5bae7ea89ddf14ce6fc7a33675fd2a8eca75d5e086491e"
+      },
+      "controls/topology_keeps_periodic_self_faces_and_persistent_corner_identities/state/id.json": {
+        "bytes": 112,
+        "sha256": "9e519e5afb9acd83b600415fe45b6d0d91863ff9cc53804254770b62b56ef25e"
+      },
+      "controls/topology_keeps_periodic_self_faces_and_persistent_corner_identities/state/inputs.json": {
+        "bytes": 862,
+        "sha256": "189a629dee313daf0fa88b687df94dd18c4a5c62a3f67168238a794d569faeee"
+      },
+      "controls/topology_keeps_periodic_self_faces_and_persistent_corner_identities/state/intent.json": {
+        "bytes": 603,
+        "sha256": "69a67d3a213917038bcc83fc7d8b909aee9a65022e875b99c23a2c8cd1f24b84"
+      },
+      "controls/topology_keeps_periodic_self_faces_and_persistent_corner_identities/state/outputs/result.json": {
+        "bytes": 969,
+        "sha256": "3d28426777783efa453c9821829ed25d989728fc15d1b69c83bd577fd3c2b7f9"
+      },
+      "controls/topology_keeps_periodic_self_faces_and_persistent_corner_identities/state/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/topology_keeps_periodic_self_faces_and_persistent_corner_identities/state/outputs/stdout.gz": {
+        "bytes": 174,
+        "sha256": "8c39f72b91e0ef0048d3925bf7b1a45fc278096b7c0a54cfcc7c3f07fdd1bd29"
+      },
+      "controls/topology_keeps_periodic_self_faces_and_persistent_corner_identities/state/result.json": {
+        "bytes": 683,
+        "sha256": "5d2516d6d01e1598968fcb7f53e8f5c02de60447a26732215e517b4f7f61fd4a"
+      },
+      "controls/topology_keeps_periodic_self_faces_and_persistent_corner_identities/state/start-intent.json": {
+        "bytes": 98,
+        "sha256": "fc146edc5b60972e430ee9dfe58b8fddbb63b9eb07d1d1828b8f6569c7fed0af"
+      },
+      "controls/topology_keeps_periodic_self_faces_and_persistent_corner_identities/state/start.json": {
+        "bytes": 255,
+        "sha256": "345a93df8d1eaac9302da4d5a4e71a918634aaf97ca5d1926969cb099c00e819"
+      },
+      "controls/topology_keeps_periodic_self_faces_and_persistent_corner_identities/state/terminal.json": {
+        "bytes": 215,
+        "sha256": "d2536afde1369d2714a0cf8b1194072a0ae312380b7147bf8a5e449df77a3bea"
+      },
+      "controls/topology_keeps_periodic_self_faces_and_persistent_corner_identities/state/upload-6d79b3aea11f-20261202T142630761784Z.json": {
+        "bytes": 227,
+        "sha256": "7c933f77f003b1a4947844564fffedc99ce9c323f665a94ba7761670de563ee3"
+      },
+      "controls/topology_keeps_periodic_self_faces_and_persistent_corner_identities/state/upload-70dda36cd740-20261202T142633072809Z.json": {
+        "bytes": 218,
+        "sha256": "8e9cf1631cfad21a56f18e643f362a5dde7fa554d5f1cf4b522b0a0572f9cd26"
+      },
+      "controls/topology_keeps_periodic_self_faces_and_persistent_corner_identities/state/upload-94b21f99eb85-20261202T142619600439Z.json": {
+        "bytes": 222,
+        "sha256": "67c8f4fa704623b32ca7168f0b0c56f478a096a20a0e9eaa597a70eddf262a3b"
+      },
+      "controls/topology_keeps_periodic_self_faces_and_persistent_corner_identities/state/upload-9a1125655779-20261202T142630062375Z.json": {
+        "bytes": 217,
+        "sha256": "7ca6ff2254b7ca885b36fc6a4165c6f87b3fae3fb78d8abda4b813a7dc251bf1"
+      },
+      "controls/topology_keeps_periodic_self_faces_and_persistent_corner_identities/state/upload-af3f9eba95d4-20261202T142632173631Z.json": {
+        "bytes": 222,
+        "sha256": "3ca1e2b0c4e6e9bf86812b8b467602b0118de835b9e4005b4f603d8864d5cc98"
+      },
+      "controls/topology_keeps_periodic_self_faces_and_persistent_corner_identities/state/upload-d6af0459a37d-20261202T142631490559Z.json": {
+        "bytes": 214,
+        "sha256": "e19277aaf1e4a8735736efff1c9b57138290a759a7db3b00643e065df6179cec"
+      },
+      "controls/topology_keeps_periodic_self_faces_and_persistent_corner_identities/state/verified-start.json": {
+        "bytes": 337,
+        "sha256": "979efdeeccbe250b9f14871ce648fc057a5788776ea8a23bab32c0e0dc0339c6"
+      },
+      "controls/topology_rejects_exhausted_minor_root_and_basis_budgets/planned.json": {
+        "bytes": 1054,
+        "sha256": "718dc9df2f0e97e1d67930da251e880fec60b6381ec015af9f320d8fedb872c8"
+      },
+      "controls/topology_rejects_exhausted_minor_root_and_basis_budgets/stage/case.json": {
+        "bytes": 274,
+        "sha256": "24a735dbb693bdc3f99ea029d20ce91a66b5d91cbe144721e691620f4be7f025"
+      },
+      "controls/topology_rejects_exhausted_minor_root_and_basis_budgets/stage/m2c_smooth_case.py": {
+        "bytes": 2616,
+        "sha256": "80c46ac823ad71a16e40e124be4c59de112002ad265e202d6b37760c37dfd45e"
+      },
+      "controls/topology_rejects_exhausted_minor_root_and_basis_budgets/stage/reana.yaml": {
+        "bytes": 885,
+        "sha256": "069de0aabd577f4566fb0660766228d48f34a034e3d01c63697f83d58b4d9e11"
+      },
+      "controls/topology_rejects_exhausted_minor_root_and_basis_budgets/stage/run.py": {
+        "bytes": 468,
+        "sha256": "d2e8b64ed069f6b5a9227bbbb76ddcd563c1524a75628e2384df358ec3ad2ad1"
+      },
+      "controls/topology_rejects_exhausted_minor_root_and_basis_budgets/stage/selection.json": {
+        "bytes": 378,
+        "sha256": "18b15c466281aaef3bd9fe5ffa17c6f372f35d45e2a0a3b0da802a1c5ef2a98d"
+      },
+      "controls/topology_rejects_exhausted_minor_root_and_basis_budgets/state/create.json": {
+        "bytes": 212,
+        "sha256": "db50d84d7045106ff154bc064958c2f57a5bb233ddff2e95e755b9a15df25284"
+      },
+      "controls/topology_rejects_exhausted_minor_root_and_basis_budgets/state/id.json": {
+        "bytes": 114,
+        "sha256": "52a7a3676cdfb9d737ec605d1993d74d72ed6328f8a5c674a881c2bd2620235a"
+      },
+      "controls/topology_rejects_exhausted_minor_root_and_basis_budgets/state/inputs.json": {
+        "bytes": 862,
+        "sha256": "3eeec7b895ebd87257f7b11e7ee075f59c5f0134b7926aff7e4f0e91f45d26fa"
+      },
+      "controls/topology_rejects_exhausted_minor_root_and_basis_budgets/state/intent.json": {
+        "bytes": 605,
+        "sha256": "b97b28c21c0a4a323d98da3f7962c576c937ee6f839c49af9d2cda4998405ffa"
+      },
+      "controls/topology_rejects_exhausted_minor_root_and_basis_budgets/state/outputs/result.json": {
+        "bytes": 945,
+        "sha256": "996b04d297970d7008236cfd2beee5c9aec7a416cc507f47ca0484a3187555f7"
+      },
+      "controls/topology_rejects_exhausted_minor_root_and_basis_budgets/state/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/topology_rejects_exhausted_minor_root_and_basis_budgets/state/outputs/stdout.gz": {
+        "bytes": 171,
+        "sha256": "d871011fec0f69c06d2212a72eaa56feb7bc13c3403619623497322202bbab52"
+      },
+      "controls/topology_rejects_exhausted_minor_root_and_basis_budgets/state/result.json": {
+        "bytes": 685,
+        "sha256": "e8119363e354550d03848f15db6545ca7f3210197ecc1c1084d7d5e612a038eb"
+      },
+      "controls/topology_rejects_exhausted_minor_root_and_basis_budgets/state/start-intent.json": {
+        "bytes": 98,
+        "sha256": "5adfa761082bb9e303b05f641d530b2c117b31a418f123ff75e5a55e9d1f92c2"
+      },
+      "controls/topology_rejects_exhausted_minor_root_and_basis_budgets/state/start.json": {
+        "bytes": 257,
+        "sha256": "e15ca517789cd1365190961a21b4fb02bab388ee9f468f5ea40fd668ed4c096e"
+      },
+      "controls/topology_rejects_exhausted_minor_root_and_basis_budgets/state/terminal.json": {
+        "bytes": 219,
+        "sha256": "2692e6d9f514dae99e94cdefb201489f2b2b670ca8c882f93b3645041dc1772e"
+      },
+      "controls/topology_rejects_exhausted_minor_root_and_basis_budgets/state/upload-6d79b3aea11f-20261202T142630736446Z.json": {
+        "bytes": 227,
+        "sha256": "9d48d5301d606a224b92bcb17747d571db45c021bb5989af79108ae88f56828d"
+      },
+      "controls/topology_rejects_exhausted_minor_root_and_basis_budgets/state/upload-70dda36cd740-20261202T142633056082Z.json": {
+        "bytes": 218,
+        "sha256": "3da23f95676953349454b189cfe2845242f1bd049623e1962c0f49bf1a0c8b0c"
+      },
+      "controls/topology_rejects_exhausted_minor_root_and_basis_budgets/state/upload-94b21f99eb85-20261202T142619753323Z.json": {
+        "bytes": 222,
+        "sha256": "ce5dae136904b02e9b4b2b432406298a1f5363b1ec71b924e829c74599d5f691"
+      },
+      "controls/topology_rejects_exhausted_minor_root_and_basis_budgets/state/upload-9a1125655779-20261202T142630083966Z.json": {
+        "bytes": 217,
+        "sha256": "15cbd9d2ce2336bb489061f51a144153713ad39eea5efd7fbe8776ce960596e1"
+      },
+      "controls/topology_rejects_exhausted_minor_root_and_basis_budgets/state/upload-af3f9eba95d4-20261202T142632361425Z.json": {
+        "bytes": 222,
+        "sha256": "4866d2e2bacf89e3bb24af09783a09ee16a0c38d972aba7a2948035f3bf79652"
+      },
+      "controls/topology_rejects_exhausted_minor_root_and_basis_budgets/state/upload-d6af0459a37d-20261202T142631474433Z.json": {
+        "bytes": 214,
+        "sha256": "488f8fd442d0ffcf508821a392cbdba5f18f4543e3f9c3e3a47cbf40def5ce7c"
+      },
+      "controls/topology_rejects_exhausted_minor_root_and_basis_budgets/state/verified-start.json": {
+        "bytes": 339,
+        "sha256": "650630e2b97b0a10e8860a0a4325aad449f303bf05f83a27151b41904d311f57"
+      },
+      "controls/topology_retains_a_repeat_root_and_excludes_its_zero_area_contact/planned.json": {
+        "bytes": 1056,
+        "sha256": "fc48afac8d15519a813b31172e99e2dd1df90b5329b87f67d17dcce7191fe4ab"
+      },
+      "controls/topology_retains_a_repeat_root_and_excludes_its_zero_area_contact/stage/case.json": {
+        "bytes": 284,
+        "sha256": "bc9515796697297e40ab936ff5dde70964566d37414fb55161bb8e6377676320"
+      },
+      "controls/topology_retains_a_repeat_root_and_excludes_its_zero_area_contact/stage/m2c_smooth_case.py": {
+        "bytes": 2616,
+        "sha256": "80c46ac823ad71a16e40e124be4c59de112002ad265e202d6b37760c37dfd45e"
+      },
+      "controls/topology_retains_a_repeat_root_and_excludes_its_zero_area_contact/stage/reana.yaml": {
+        "bytes": 885,
+        "sha256": "069de0aabd577f4566fb0660766228d48f34a034e3d01c63697f83d58b4d9e11"
+      },
+      "controls/topology_retains_a_repeat_root_and_excludes_its_zero_area_contact/stage/run.py": {
+        "bytes": 468,
+        "sha256": "d2e8b64ed069f6b5a9227bbbb76ddcd563c1524a75628e2384df358ec3ad2ad1"
+      },
+      "controls/topology_retains_a_repeat_root_and_excludes_its_zero_area_contact/stage/selection.json": {
+        "bytes": 388,
+        "sha256": "7d8af56a7753501ebe7109c837dfa3e5d1c4c30f45ce70656285245e218aa5af"
+      },
+      "controls/topology_retains_a_repeat_root_and_excludes_its_zero_area_contact/state/create.json": {
+        "bytes": 204,
+        "sha256": "9834b313de902222d1c9f85080656bb0f84662c40b846f49e57656cc08e0e8e7"
+      },
+      "controls/topology_retains_a_repeat_root_and_excludes_its_zero_area_contact/state/id.json": {
+        "bytes": 106,
+        "sha256": "f219c2656bf848e3f8fc7ece60020ad663661b4e45be2a18914cc5e3c88322e2"
+      },
+      "controls/topology_retains_a_repeat_root_and_excludes_its_zero_area_contact/state/inputs.json": {
+        "bytes": 862,
+        "sha256": "63e2bc394c31b069d6113a5c0352232ba676c14284756e5129bed365e52a7606"
+      },
+      "controls/topology_retains_a_repeat_root_and_excludes_its_zero_area_contact/state/intent.json": {
+        "bytes": 597,
+        "sha256": "e4a8d10901768921f457f4f7c473b7b34d4ca610accecb35ef494d719a49df8b"
+      },
+      "controls/topology_retains_a_repeat_root_and_excludes_its_zero_area_contact/state/outputs/result.json": {
+        "bytes": 966,
+        "sha256": "176a7f602a3bac7f479a141c6cf31e850b96012bb37c3d5f6e293ae957ace6f8"
+      },
+      "controls/topology_retains_a_repeat_root_and_excludes_its_zero_area_contact/state/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/topology_retains_a_repeat_root_and_excludes_its_zero_area_contact/state/outputs/stdout.gz": {
+        "bytes": 172,
+        "sha256": "dfaa08bcd5cae2a19185dfc98b328a7fc06f22eeb49a31af42d2e681611130b0"
+      },
+      "controls/topology_retains_a_repeat_root_and_excludes_its_zero_area_contact/state/result.json": {
+        "bytes": 677,
+        "sha256": "655dc046c73cc2a58ecafc17f75ed5112f268e2540105584ceab26b2be04090c"
+      },
+      "controls/topology_retains_a_repeat_root_and_excludes_its_zero_area_contact/state/start-intent.json": {
+        "bytes": 98,
+        "sha256": "75932a087abd2971f256d6cad6e00c30f302a30d7c885c1e84842d37c616c58b"
+      },
+      "controls/topology_retains_a_repeat_root_and_excludes_its_zero_area_contact/state/start.json": {
+        "bytes": 249,
+        "sha256": "6b1989ff23a5bb3d1b92b31afe8c0597edfe96b43d4cc0d912ae4c9276ee0b0a"
+      },
+      "controls/topology_retains_a_repeat_root_and_excludes_its_zero_area_contact/state/terminal.json": {
+        "bytes": 203,
+        "sha256": "5228732c0142ca790255cb68dcdff38dee786329a96a400a0dee0c1fd30669c0"
+      },
+      "controls/topology_retains_a_repeat_root_and_excludes_its_zero_area_contact/state/upload-6d79b3aea11f-20261202T142630214424Z.json": {
+        "bytes": 227,
+        "sha256": "2178cc4ce3bb0048d730e40e51d090d94c5c73587acc63b524d147fe7e561200"
+      },
+      "controls/topology_retains_a_repeat_root_and_excludes_its_zero_area_contact/state/upload-70dda36cd740-20261202T142632318177Z.json": {
+        "bytes": 218,
+        "sha256": "0d09e3f473edbd7a0fc2362cf65b85e8efd7e090df1a2be922aa7eb2d5662741"
+      },
+      "controls/topology_retains_a_repeat_root_and_excludes_its_zero_area_contact/state/upload-94b21f99eb85-20261202T142619825598Z.json": {
+        "bytes": 222,
+        "sha256": "4a38c9229609eb97b05355b8fc7085c47876f646db678766eb348a3372bbd293"
+      },
+      "controls/topology_retains_a_repeat_root_and_excludes_its_zero_area_contact/state/upload-9a1125655779-20261202T142629515103Z.json": {
+        "bytes": 217,
+        "sha256": "927abecdab3712edaa8a17238174af3ccf37f2c792e4e40e60d0693bb7444dac"
+      },
+      "controls/topology_retains_a_repeat_root_and_excludes_its_zero_area_contact/state/upload-af3f9eba95d4-20261202T142631638171Z.json": {
+        "bytes": 222,
+        "sha256": "29010e47f664fe9a173d59585cc971e7d545aa199296a31e86f2414c64e73c75"
+      },
+      "controls/topology_retains_a_repeat_root_and_excludes_its_zero_area_contact/state/upload-d6af0459a37d-20261202T142630864150Z.json": {
+        "bytes": 214,
+        "sha256": "bf95c1e18c5650cb4d3e9393030d949cd513cbe53c3b4a4884a4c591b2e624a3"
+      },
+      "controls/topology_retains_a_repeat_root_and_excludes_its_zero_area_contact/state/verified-start.json": {
+        "bytes": 332,
+        "sha256": "5d6b6239a5e3bfabbe8d8811d55056559452f1f1c051fb72709aa2fdeae8bae7"
+      },
+      "initial-clippy-failure/failed-outputs/build-0.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "initial-clippy-failure/failed-outputs/build-1.log": {
+        "bytes": 2511,
+        "sha256": "6319d083f5621b1bbdcd9116baa68d2a3e470c12245369faf26f35d7e9d8ba15"
+      },
+      "initial-clippy-failure/failed-outputs/build.json": {
+        "bytes": 904,
+        "sha256": "f888fdeabcd21111ad4a56c9206de380ee87ba40069a2dc75b2caa740501717c"
+      },
+      "initial-clippy-failure/failed-outputs/runtime.json": {
+        "bytes": 2257,
+        "sha256": "b3f12b452c2713955fc7cd3a6d7a224b25e45536a7e523731794cb645a01c4fe"
+      },
+      "initial-clippy-failure/plan.json": {
+        "bytes": 2319,
+        "sha256": "6c7122040640ea61d15a30b49ea1cf011c3ce9cfcff25dfb7741ba96a452e651"
+      },
+      "initial-clippy-failure/state/inputs.json": {
+        "bytes": 3486,
+        "sha256": "3efc02f59871f348ea804eca134e315edaff9aa0fbef21dd2ca728b23802fbd3"
+      },
+      "initial-clippy-failure/state/terminal.json": {
+        "bytes": 195,
+        "sha256": "864aa938bbd53a86e0b388c5cbd6bb203cbd5da047ee072fc69205a141b93bf0"
+      },
+      "initial-clippy-failure/state/verified-start.json": {
+        "bytes": 329,
+        "sha256": "d833048f82eaa1f9aece0561e452175fa3e73dad4407e8db5444b18d9274471f"
+      },
+      "plan.json": {
+        "bytes": 2319,
+        "sha256": "c4f6f2afb717a98144c5f9d24fd5c03ba729a469f00fe9baab7cee9d16a0a44a"
+      },
+      "stage/reana.yaml": {
+        "bytes": 1828,
+        "sha256": "9ebe31d134b39c2ca82b19ad769e80cb479e2d299bcc300a8d069461993349e8"
+      },
+      "state/create.json": {
+        "bytes": 201,
+        "sha256": "d324b83fde6a182aeede80af00793bdeb816e2da83d69a763915d771836a997d"
+      },
+      "state/id.json": {
+        "bytes": 103,
+        "sha256": "f8a0a5ab342425c40339304497445ea45e48bb3944f42f25c7954c9bb6e5bed0"
+      },
+      "state/inputs.json": {
+        "bytes": 3486,
+        "sha256": "2d6712b5dd748102488cb8eeb4f2a045aced8e5848506b5c55ffc8634d3db21a"
+      },
+      "state/intent.json": {
+        "bytes": 2366,
+        "sha256": "6ef0f13f1f49a73e4ff548e37e3373ca6c623de824a718b6355fe4e173f7d6bf"
+      },
+      "state/outputs/outputs/kinetic/build-0.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "state/outputs/outputs/kinetic/build-1.log": {
+        "bytes": 3538,
+        "sha256": "2c362cfe96d829608a42eca4a7f4a8e59e1586523157b9d7ec1f82602183f2da"
+      },
+      "state/outputs/outputs/kinetic/build-2.log": {
+        "bytes": 29340,
+        "sha256": "0ffcd43eefe821f2b92db1d2d8ac03b27cdd7ed556c47d33bd82834217af0fa2"
+      },
+      "state/outputs/outputs/kinetic/build-3.log": {
+        "bytes": 29478,
+        "sha256": "be800690f7b92cbec7ea7e9cbefec8bc3c71a6f2cea8b5a593f2b20a3c15c00c"
+      },
+      "state/outputs/outputs/kinetic/build.json": {
+        "bytes": 6849,
+        "sha256": "2a2185b62d2efc8c91b7ee436d3726a18b837fac90ad5eba2d42e1d1f8ec8111"
+      },
+      "state/outputs/outputs/kinetic/kinetic-contact3.gz": {
+        "bytes": 428228,
+        "sha256": "71989fcbb56c5413252f9edf813b74d136c5bb51e5845439459ffdc70dd11c02"
+      },
+      "state/outputs/outputs/kinetic/kinetic_contact3.gz": {
+        "bytes": 601937,
+        "sha256": "0f76137db6c58458628fe2b25f46e36def51922758c8a702086a533c303da798"
+      },
+      "state/outputs/outputs/kinetic/moving_mesh.gz": {
+        "bytes": 1014231,
+        "sha256": "a9850ba1a06061afbabf6af79697a77fd7e8fec57d9240f7735315b1c8b3af50"
+      },
+      "state/outputs/outputs/runtime.json": {
+        "bytes": 2257,
+        "sha256": "e5b0384520b785ee9e9c18df82a32c63b6065667538f06ed06f34d8da78a4cad"
+      },
+      "state/result.json": {
+        "bytes": 1635,
+        "sha256": "3c1fa5d775aa49630a1824acd127022520c59f8ca725ea7dbe44b44706024664"
+      },
+      "state/start-intent.json": {
+        "bytes": 98,
+        "sha256": "af055aa07549c88d15d7c3d9d40c6ff78f8cb2aae665e90aace9ac309fe5393f"
+      },
+      "state/start.json": {
+        "bytes": 246,
+        "sha256": "b5b9c08c71a79267709785dfda689973ccab08cb806cb490564ece155f2c08b1"
+      },
+      "state/terminal.json": {
+        "bytes": 197,
+        "sha256": "e847e9774d1c3b5717e2f4ce26ddbbc00bfad93843b55021468f9082a11b80aa"
+      },
+      "state/upload-00fe5f87950a-20261202T142012183560Z.json": {
+        "bytes": 232,
+        "sha256": "19d89e8d2d9ddb095205fe907a4199a21a2e9ae39c7bf945664d2390afc82407"
+      },
+      "state/upload-1e341258658c-20261202T141936095432Z.json": {
+        "bytes": 232,
+        "sha256": "633aa5f421a28e0fca2cd282ae6f1e155ba68488cdfcbdeb72ce59c327d2e563"
+      },
+      "state/upload-256111f89d0c-20261202T141954434434Z.json": {
+        "bytes": 232,
+        "sha256": "e55a0382ae73ee065744354cd47e264e0fabe7a62d7896ce2b93c377c38ec8dd"
+      },
+      "state/upload-37638bae3344-20261202T142013788872Z.json": {
+        "bytes": 232,
+        "sha256": "17b1dc3acce22aab2182213fe74d9ed1af737fe6737a36456dd95bff543bf10b"
+      },
+      "state/upload-4907b30db969-20261202T141937752291Z.json": {
+        "bytes": 232,
+        "sha256": "4635b5071ee6aa7f56a3f411f7f200337c38bc6ecb8ce8866a95602fbf161347"
+      },
+      "state/upload-4fb7f93ec7e6-20261202T141939661393Z.json": {
+        "bytes": 232,
+        "sha256": "09f5749865f8e0e064d854f875884ec2207d76359ca3ba49c2903f1731973821"
+      },
+      "state/upload-5027b0463c8a-20261202T142021843828Z.json": {
+        "bytes": 223,
+        "sha256": "422a4aa034d1e7b87fd16fbe920e4a778db3a86f239e4283f4c76c1fcae84cab"
+      },
+      "state/upload-570f967a4bb7-20261202T142021207666Z.json": {
+        "bytes": 228,
+        "sha256": "344d9b0e9eecef0762d4a344032516dd4d8af4d7cc3c8a69608a2fecddb61edb"
+      },
+      "state/upload-6116949aab0d-20261202T141958837740Z.json": {
+        "bytes": 232,
+        "sha256": "f464e2ce3a4a376189df896da2d22c58e071ef5b4a8ebc7de2454648db0a2fbd"
+      },
+      "state/upload-683207c1325b-20261202T142005492317Z.json": {
+        "bytes": 232,
+        "sha256": "99256bd6753b31ab79a41af08592c99c877b1f33f7139ee06e1d9bd458de8a12"
+      },
+      "state/upload-6e2ebb542836-20261202T142019150807Z.json": {
+        "bytes": 232,
+        "sha256": "99075687b75a3b3358c27d6eb687d9e7914fbc994c2d1b2ee942264d6e8079a0"
+      },
+      "state/upload-70dda36cd740-20261202T142022591591Z.json": {
+        "bytes": 219,
+        "sha256": "812d1fe3d775f4bf4a40bba974d986c8bce2206a1837f226e7349207e3d3c061"
+      },
+      "state/upload-7d94f439e92d-20261202T141931419913Z.json": {
+        "bytes": 232,
+        "sha256": "01f06441f79a4b8e4f690893678df46ab5f4de863edfbd75267845c3e1c929a4"
+      },
+      "state/upload-7f75712eb609-20261202T141957065562Z.json": {
+        "bytes": 232,
+        "sha256": "e4f472bd3cb37447d017fe4a921e4180ecb64a5468ff12f7d82e115fdc738b6f"
+      },
+      "state/upload-8cf4e17e94bd-20261202T142015526902Z.json": {
+        "bytes": 232,
+        "sha256": "9641ca836dd92c9c86659d0d1610abde48a8677ac6f626040114be8a7758d254"
+      },
+      "state/upload-a56ac1b779e1-20261202T142008232350Z.json": {
+        "bytes": 232,
+        "sha256": "5d57260bf2f90e69716d04c72c724c771f108fb84a221d494e71df162596ac7a"
+      },
+      "state/upload-a608a16c2163-20261202T142003166695Z.json": {
+        "bytes": 232,
+        "sha256": "7da90a04320db5c121201e0fdc9b4ba01a843c8696cad829cc394f5e7ebfac15"
+      },
+      "state/upload-acb43c3a365a-20261202T141933269391Z.json": {
+        "bytes": 232,
+        "sha256": "502f975c496b5fff3f8c85482ea1887ab1f15d25c62aedf8575988e90b07a0a7"
+      },
+      "state/upload-c3b42907b44a-20261202T141924838745Z.json": {
+        "bytes": 232,
+        "sha256": "545f297f0b41b9bf7383ca589f49846c1006896e19f2232514a970b9af251eb6"
+      },
+      "state/upload-c40a99fdb12a-20261202T141928546161Z.json": {
+        "bytes": 232,
+        "sha256": "c8a2dfee7a1d03d10ef74a267c64e579c3aa52509f61fb3631cbb36b82455693"
+      },
+      "state/upload-ccf98c9bc64b-20261202T142018548423Z.json": {
+        "bytes": 231,
+        "sha256": "f7b1d9ab4b533243c3464e220293a0c3d951bc16f90d5326c3e086ca9fd381fe"
+      },
+      "state/upload-d685e5dda517-20261202T142016596604Z.json": {
+        "bytes": 232,
+        "sha256": "76ac6a8ad5975fe54028f29998d8907e7abefde9e8444c6c5696dd8a2dd6e57d"
+      },
+      "state/upload-e5fed0623d8c-20261202T142020620136Z.json": {
+        "bytes": 219,
+        "sha256": "b2f5b820d8324c63d0405363196e165eec9a6168d35b59628d3fb87ac10d67ed"
+      },
+      "state/upload-fabea231ee95-20261202T142000570838Z.json": {
+        "bytes": 232,
+        "sha256": "504fe55c70869a16f29993c5b49a71a8c79cbb6aadfe60ed0ab33605c54e6209"
+      },
+      "state/verified-start.json": {
+        "bytes": 329,
+        "sha256": "f01398773ccb8edd479069d42a62d40d5f96daf0fe7c58cb00f693a722c4103c"
+      },
+      "verified.json": {
+        "bytes": 8862,
+        "sha256": "064afe1394c378f583e6d4738b3335da395f735050bab47f39058edf77622276"
+      }
+    },
+    "name": "face-topology-evidence.tar.gz",
+    "sha256": "80b83683d15392bb8b388f794c6040bc898668f99c52b0dd461fc52b2e0ef71f"
+  },
+  "build": {
+    "inputs": "2d6712b5dd748102488cb8eeb4f2a045aced8e5848506b5c55ffc8634d3db21a",
+    "outputs": {
+      "outputs/kinetic/build-0.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "outputs/kinetic/build-1.log": {
+        "bytes": 3538,
+        "sha256": "2c362cfe96d829608a42eca4a7f4a8e59e1586523157b9d7ec1f82602183f2da"
+      },
+      "outputs/kinetic/build-2.log": {
+        "bytes": 29340,
+        "sha256": "0ffcd43eefe821f2b92db1d2d8ac03b27cdd7ed556c47d33bd82834217af0fa2"
+      },
+      "outputs/kinetic/build-3.log": {
+        "bytes": 29478,
+        "sha256": "be800690f7b92cbec7ea7e9cbefec8bc3c71a6f2cea8b5a593f2b20a3c15c00c"
+      },
+      "outputs/kinetic/build.json": {
+        "bytes": 6849,
+        "sha256": "2a2185b62d2efc8c91b7ee436d3726a18b837fac90ad5eba2d42e1d1f8ec8111"
+      },
+      "outputs/kinetic/kinetic-contact3.gz": {
+        "bytes": 428228,
+        "sha256": "71989fcbb56c5413252f9edf813b74d136c5bb51e5845439459ffdc70dd11c02"
+      },
+      "outputs/kinetic/kinetic_contact3.gz": {
+        "bytes": 601937,
+        "sha256": "0f76137db6c58458628fe2b25f46e36def51922758c8a702086a533c303da798"
+      },
+      "outputs/kinetic/moving_mesh.gz": {
+        "bytes": 1014231,
+        "sha256": "a9850ba1a06061afbabf6af79697a77fd7e8fec57d9240f7735315b1c8b3af50"
+      },
+      "outputs/runtime.json": {
+        "bytes": 2257,
+        "sha256": "e5b0384520b785ee9e9c18df82a32c63b6065667538f06ed06f34d8da78a4cad"
+      }
+    },
+    "spec": "9ebe31d134b39c2ca82b19ad769e80cb479e2d299bcc300a8d069461993349e8",
+    "uuid": "430164c8-ee58-4a30-be5e-b927fcfabc9f",
+    "workflow": "openmhd-c02-support-build-e557e10af0.1"
+  },
+  "c02_qualified": false,
+  "original_failed_preflight": {
+    "error": "nonminimal_bool",
+    "source": "6b10a886d991e01953e2e8e1d4293feb95c60140",
+    "stage": "strict Clippy",
+    "workflow": {
+      "id": "6e93e618-af2a-475e-96e4-627ec5f70d94",
+      "name": "openmhd-c02-support-build-6b10a886d9",
+      "status": "failed",
+      "version": 1,
+      "workflow": "openmhd-c02-support-build-6b10a886d9.1"
+    }
+  },
+  "passed": true,
+  "schema": "openmhd-c02-owner-face-topology-evidence-v1",
+  "scope": "owner-local face presence and exact physical clock selection with two legacy triangle-clock regressions",
+  "source": "e557e10af0e14354879d0ea8dadcd847f9a06ae2",
+  "workflows": {
+    "three_d::kinetic::contact::predicates::clock::tests::an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage": {
+      "result": {
+        "case": {
+          "args": [
+            "--exact",
+            "three_d::kinetic::contact::predicates::clock::tests::an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage",
+            "--nocapture"
+          ],
+          "kind": "test",
+          "program_sha256": "1041a85e7545ec7088a611ea10ea74266dc36b433ea7f92b46af6198d3c18031",
+          "timeout": 180
+        },
+        "complete": true,
+        "passed": true,
+        "returncode": 0,
+        "schema": "openmhd-c02-owner-face-topology-control-v1",
+        "seconds": 0.03026154823601246,
+        "selection": {
+          "build": "430164c8-ee58-4a30-be5e-b927fcfabc9f",
+          "program": "1041a85e7545ec7088a611ea10ea74266dc36b433ea7f92b46af6198d3c18031",
+          "runner": "80c46ac823ad71a16e40e124be4c59de112002ad265e202d6b37760c37dfd45e",
+          "selector": "three_d::kinetic::contact::predicates::clock::tests::an_actual_absolute_time_outside_the_face_cannot_satisfy_coverage",
+          "source": "e557e10af0e14354879d0ea8dadcd847f9a06ae2"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "cb99bcda13ca52c5bc161ef92ae8f42f79e081215ea394c472b6c31c1b3e5ae5"
+      },
+      "workflow": {
+        "inputs": "ca7c1118314f89c6d0e33ba2253512b80757062908804ce13a06ff9ef6cd2dde",
+        "outputs": {
+          "result.json": {
+            "bytes": 1002,
+            "sha256": "bbf2b0a60fe10eeb6241c65f7b8f3981cb22acea354a830c5a63a0419ed7a317"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.gz": {
+            "bytes": 186,
+            "sha256": "1be46bafcf465da119613ff6aa1c8299bf85c8f2a50c9cafd603c727fdf60b65"
+          }
+        },
+        "spec": "069de0aabd577f4566fb0660766228d48f34a034e3d01c63697f83d58b4d9e11",
+        "uuid": "c0790f94-8a17-4be1-b987-5034de483a26",
+        "workflow": "openmhd-c02-topology-triangle-rounded-time-e557e10af0.1"
+      }
+    },
+    "three_d::kinetic::contact::predicates::clock::tests::both_algebraic_midpoint_ties_and_near_ties_use_exact_order": {
+      "result": {
+        "case": {
+          "args": [
+            "--exact",
+            "three_d::kinetic::contact::predicates::clock::tests::both_algebraic_midpoint_ties_and_near_ties_use_exact_order",
+            "--nocapture"
+          ],
+          "kind": "test",
+          "program_sha256": "1041a85e7545ec7088a611ea10ea74266dc36b433ea7f92b46af6198d3c18031",
+          "timeout": 180
+        },
+        "complete": true,
+        "passed": true,
+        "returncode": 0,
+        "schema": "openmhd-c02-owner-face-topology-control-v1",
+        "seconds": 0.043737564235925674,
+        "selection": {
+          "build": "430164c8-ee58-4a30-be5e-b927fcfabc9f",
+          "program": "1041a85e7545ec7088a611ea10ea74266dc36b433ea7f92b46af6198d3c18031",
+          "runner": "80c46ac823ad71a16e40e124be4c59de112002ad265e202d6b37760c37dfd45e",
+          "selector": "three_d::kinetic::contact::predicates::clock::tests::both_algebraic_midpoint_ties_and_near_ties_use_exact_order",
+          "source": "e557e10af0e14354879d0ea8dadcd847f9a06ae2"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "b375e3e1f4ef983f8dcdc01112517177734d98c6dc622ca9fb97bd8fdf42f7e3"
+      },
+      "workflow": {
+        "inputs": "322e4cba304da05c5149475cb70e7c3235b954005d3daea3a604b381fd2d8c67",
+        "outputs": {
+          "result.json": {
+            "bytes": 991,
+            "sha256": "7cc5c8b871a10c98a5b423ee45c388282a68ce9e211d925455b58cb510d0ac72"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.gz": {
+            "bytes": 179,
+            "sha256": "daf20e42fd280912d935e8911f4c564cb21af7d444aa9dfe818cab5a98301aec"
+          }
+        },
+        "spec": "069de0aabd577f4566fb0660766228d48f34a034e3d01c63697f83d58b4d9e11",
+        "uuid": "d1bf39dc-6bc3-4364-8b45-46d4ab73bbab",
+        "workflow": "openmhd-c02-topology-triangle-ties-e557e10af0.1"
+      }
+    },
+    "topology_captures_birth_and_death_between_matching_absent_endpoints": {
+      "result": {
+        "case": {
+          "args": [
+            "--exact",
+            "three_d::kinetic::contact::tests::topology_captures_birth_and_death_between_matching_absent_endpoints",
+            "--nocapture"
+          ],
+          "kind": "test",
+          "program_sha256": "1041a85e7545ec7088a611ea10ea74266dc36b433ea7f92b46af6198d3c18031",
+          "timeout": 180
+        },
+        "complete": true,
+        "passed": true,
+        "returncode": 0,
+        "schema": "openmhd-c02-owner-face-topology-control-v1",
+        "seconds": 0.0885673901066184,
+        "selection": {
+          "build": "430164c8-ee58-4a30-be5e-b927fcfabc9f",
+          "program": "1041a85e7545ec7088a611ea10ea74266dc36b433ea7f92b46af6198d3c18031",
+          "runner": "80c46ac823ad71a16e40e124be4c59de112002ad265e202d6b37760c37dfd45e",
+          "selector": "three_d::kinetic::contact::tests::topology_captures_birth_and_death_between_matching_absent_endpoints",
+          "source": "e557e10af0e14354879d0ea8dadcd847f9a06ae2"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e8109298f2559199a07967e10ada84edc4b99084066d4404b77d05114122679a"
+      },
+      "workflow": {
+        "inputs": "f5ad6443f1221f9ed75a9d30777f3041c520d06cf8213b217a0cbf4b3b5f80d3",
+        "outputs": {
+          "result.json": {
+            "bytes": 969,
+            "sha256": "f7adb0c01e4c4c202b24f5d9e9d6d1be403e2ee714ade550c8415124280c60eb"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.gz": {
+            "bytes": 176,
+            "sha256": "1ff8c2346be061e1f27cd0520fc2c8ca04af091a7e19dea536fb990439ce391f"
+          }
+        },
+        "spec": "069de0aabd577f4566fb0660766228d48f34a034e3d01c63697f83d58b4d9e11",
+        "uuid": "9c509b32-fe19-45b3-822d-3a812128aa7d",
+        "workflow": "openmhd-c02-topology-transient-e557e10af0.1"
+      }
+    },
+    "topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie": {
+      "result": {
+        "case": {
+          "args": [
+            "--exact",
+            "three_d::kinetic::contact::tests::topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie",
+            "--nocapture"
+          ],
+          "kind": "test",
+          "program_sha256": "1041a85e7545ec7088a611ea10ea74266dc36b433ea7f92b46af6198d3c18031",
+          "timeout": 180
+        },
+        "complete": true,
+        "passed": true,
+        "returncode": 0,
+        "schema": "openmhd-c02-owner-face-topology-control-v1",
+        "seconds": 0.08221110282465816,
+        "selection": {
+          "build": "430164c8-ee58-4a30-be5e-b927fcfabc9f",
+          "program": "1041a85e7545ec7088a611ea10ea74266dc36b433ea7f92b46af6198d3c18031",
+          "runner": "80c46ac823ad71a16e40e124be4c59de112002ad265e202d6b37760c37dfd45e",
+          "selector": "three_d::kinetic::contact::tests::topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie",
+          "source": "e557e10af0e14354879d0ea8dadcd847f9a06ae2"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "78fff37cc8159c94f132b860fd33f069c8be6aecdbc025fe62ccdeb3c9bfe41c"
+      },
+      "workflow": {
+        "inputs": "4ddc4bc30b17772c83fb4cd4f32592d6f8fb4b4d06ffd0dc37b1b32d548f7e8f",
+        "outputs": {
+          "result.json": {
+            "bytes": 964,
+            "sha256": "8736cbbbf34f4f7833797844b75490cc233aed52f466d3f6e4dd1909dd1f0f53"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.gz": {
+            "bytes": 177,
+            "sha256": "6d63e372b70d810a374017578799e093c12ca74b0ef5864cb676f6366901a7c7"
+          }
+        },
+        "spec": "069de0aabd577f4566fb0660766228d48f34a034e3d01c63697f83d58b4d9e11",
+        "uuid": "243e20b2-d48e-4ce4-9ed9-0af8e0adb02d",
+        "workflow": "openmhd-c02-topology-clock-tie-e557e10af0.1"
+      }
+    },
+    "topology_clock_reports_a_positive_component_between_all_physical_ticks": {
+      "result": {
+        "case": {
+          "args": [
+            "--exact",
+            "three_d::kinetic::contact::tests::topology_clock_reports_a_positive_component_between_all_physical_ticks",
+            "--nocapture"
+          ],
+          "kind": "test",
+          "program_sha256": "1041a85e7545ec7088a611ea10ea74266dc36b433ea7f92b46af6198d3c18031",
+          "timeout": 180
+        },
+        "complete": true,
+        "passed": true,
+        "returncode": 0,
+        "schema": "openmhd-c02-owner-face-topology-control-v1",
+        "seconds": 0.05241630878299475,
+        "selection": {
+          "build": "430164c8-ee58-4a30-be5e-b927fcfabc9f",
+          "program": "1041a85e7545ec7088a611ea10ea74266dc36b433ea7f92b46af6198d3c18031",
+          "runner": "80c46ac823ad71a16e40e124be4c59de112002ad265e202d6b37760c37dfd45e",
+          "selector": "three_d::kinetic::contact::tests::topology_clock_reports_a_positive_component_between_all_physical_ticks",
+          "source": "e557e10af0e14354879d0ea8dadcd847f9a06ae2"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "9f3dee714f9215fba26143ec242f8daa7f1a9838a26fba188dd011357abb37c3"
+      },
+      "workflow": {
+        "inputs": "c589528a1e43e267dbaf36a55d32e3666331e731f7c906658748861e2fc21068",
+        "outputs": {
+          "result.json": {
+            "bytes": 976,
+            "sha256": "fbebb6814b315ab55f5eb614bb20869eb2b2344631a2c17804bb89b4fa324f23"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.gz": {
+            "bytes": 179,
+            "sha256": "d4346fb6c9cd87f504ff7820bb2042341ed4a5e88857823c070e7599b13cf548"
+          }
+        },
+        "spec": "069de0aabd577f4566fb0660766228d48f34a034e3d01c63697f83d58b4d9e11",
+        "uuid": "de48f4cb-ad8c-4cd0-80c9-3a5b1317b7a8",
+        "workflow": "openmhd-c02-topology-clock-no-tick-e557e10af0.1"
+      }
+    },
+    "topology_distinguishes_open_and_closed_macro_endpoints": {
+      "result": {
+        "case": {
+          "args": [
+            "--exact",
+            "three_d::kinetic::contact::tests::topology_distinguishes_open_and_closed_macro_endpoints",
+            "--nocapture"
+          ],
+          "kind": "test",
+          "program_sha256": "1041a85e7545ec7088a611ea10ea74266dc36b433ea7f92b46af6198d3c18031",
+          "timeout": 180
+        },
+        "complete": true,
+        "passed": true,
+        "returncode": 0,
+        "schema": "openmhd-c02-owner-face-topology-control-v1",
+        "seconds": 0.04931259015575051,
+        "selection": {
+          "build": "430164c8-ee58-4a30-be5e-b927fcfabc9f",
+          "program": "1041a85e7545ec7088a611ea10ea74266dc36b433ea7f92b46af6198d3c18031",
+          "runner": "80c46ac823ad71a16e40e124be4c59de112002ad265e202d6b37760c37dfd45e",
+          "selector": "three_d::kinetic::contact::tests::topology_distinguishes_open_and_closed_macro_endpoints",
+          "source": "e557e10af0e14354879d0ea8dadcd847f9a06ae2"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "2be34c5cfca25155921ca35d914ae720d9c39d363050246159059e7f05bec725"
+      },
+      "workflow": {
+        "inputs": "fdcc4fb6d9268264c885d6a3587186c17dbd3c07f71a5de69bfb01af9a1b1cea",
+        "outputs": {
+          "result.json": {
+            "bytes": 944,
+            "sha256": "27c359f3145eb869591067f82b415ad35467b40f0a683ac8e3fc0a70f30b3c1a"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.gz": {
+            "bytes": 167,
+            "sha256": "0114e33f8f81ad6db1793ee9aa41caf277dd3917afcb17f53e890700b9102383"
+          }
+        },
+        "spec": "069de0aabd577f4566fb0660766228d48f34a034e3d01c63697f83d58b4d9e11",
+        "uuid": "0b21e05f-de81-424d-a061-853c8179f445",
+        "workflow": "openmhd-c02-topology-endpoints-e557e10af0.1"
+      }
+    },
+    "topology_keeps_periodic_self_faces_and_persistent_corner_identities": {
+      "result": {
+        "case": {
+          "args": [
+            "--exact",
+            "three_d::kinetic::contact::tests::topology_keeps_periodic_self_faces_and_persistent_corner_identities",
+            "--nocapture"
+          ],
+          "kind": "test",
+          "program_sha256": "1041a85e7545ec7088a611ea10ea74266dc36b433ea7f92b46af6198d3c18031",
+          "timeout": 180
+        },
+        "complete": true,
+        "passed": true,
+        "returncode": 0,
+        "schema": "openmhd-c02-owner-face-topology-control-v1",
+        "seconds": 0.3252562410198152,
+        "selection": {
+          "build": "430164c8-ee58-4a30-be5e-b927fcfabc9f",
+          "program": "1041a85e7545ec7088a611ea10ea74266dc36b433ea7f92b46af6198d3c18031",
+          "runner": "80c46ac823ad71a16e40e124be4c59de112002ad265e202d6b37760c37dfd45e",
+          "selector": "three_d::kinetic::contact::tests::topology_keeps_periodic_self_faces_and_persistent_corner_identities",
+          "source": "e557e10af0e14354879d0ea8dadcd847f9a06ae2"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "c4fa18627d3a150379ef813dd7ecd56a283c5f9657dbc9d1e9461a68a8d7a6c0"
+      },
+      "workflow": {
+        "inputs": "189a629dee313daf0fa88b687df94dd18c4a5c62a3f67168238a794d569faeee",
+        "outputs": {
+          "result.json": {
+            "bytes": 969,
+            "sha256": "3d28426777783efa453c9821829ed25d989728fc15d1b69c83bd577fd3c2b7f9"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.gz": {
+            "bytes": 174,
+            "sha256": "8c39f72b91e0ef0048d3925bf7b1a45fc278096b7c0a54cfcc7c3f07fdd1bd29"
+          }
+        },
+        "spec": "069de0aabd577f4566fb0660766228d48f34a034e3d01c63697f83d58b4d9e11",
+        "uuid": "53df6772-0718-409d-aa61-511b5ccdff5c",
+        "workflow": "openmhd-c02-topology-periodic-self-e557e10af0.1"
+      }
+    },
+    "topology_rejects_exhausted_minor_root_and_basis_budgets": {
+      "result": {
+        "case": {
+          "args": [
+            "--exact",
+            "three_d::kinetic::contact::tests::topology_rejects_exhausted_minor_root_and_basis_budgets",
+            "--nocapture"
+          ],
+          "kind": "test",
+          "program_sha256": "1041a85e7545ec7088a611ea10ea74266dc36b433ea7f92b46af6198d3c18031",
+          "timeout": 180
+        },
+        "complete": true,
+        "passed": true,
+        "returncode": 0,
+        "schema": "openmhd-c02-owner-face-topology-control-v1",
+        "seconds": 0.0762860830873251,
+        "selection": {
+          "build": "430164c8-ee58-4a30-be5e-b927fcfabc9f",
+          "program": "1041a85e7545ec7088a611ea10ea74266dc36b433ea7f92b46af6198d3c18031",
+          "runner": "80c46ac823ad71a16e40e124be4c59de112002ad265e202d6b37760c37dfd45e",
+          "selector": "three_d::kinetic::contact::tests::topology_rejects_exhausted_minor_root_and_basis_budgets",
+          "source": "e557e10af0e14354879d0ea8dadcd847f9a06ae2"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "368a1aa8f565960ca14ec288532f75df144248eb1bce3bb691d6c506dedcab68"
+      },
+      "workflow": {
+        "inputs": "3eeec7b895ebd87257f7b11e7ee075f59c5f0134b7926aff7e4f0e91f45d26fa",
+        "outputs": {
+          "result.json": {
+            "bytes": 945,
+            "sha256": "996b04d297970d7008236cfd2beee5c9aec7a416cc507f47ca0484a3187555f7"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.gz": {
+            "bytes": 171,
+            "sha256": "d871011fec0f69c06d2212a72eaa56feb7bc13c3403619623497322202bbab52"
+          }
+        },
+        "spec": "069de0aabd577f4566fb0660766228d48f34a034e3d01c63697f83d58b4d9e11",
+        "uuid": "4a765002-29c9-4718-9b70-e8a96651a11a",
+        "workflow": "openmhd-c02-topology-resource-limits-e557e10af0.1"
+      }
+    },
+    "topology_retains_a_repeat_root_and_excludes_its_zero_area_contact": {
+      "result": {
+        "case": {
+          "args": [
+            "--exact",
+            "three_d::kinetic::contact::tests::topology_retains_a_repeat_root_and_excludes_its_zero_area_contact",
+            "--nocapture"
+          ],
+          "kind": "test",
+          "program_sha256": "1041a85e7545ec7088a611ea10ea74266dc36b433ea7f92b46af6198d3c18031",
+          "timeout": 180
+        },
+        "complete": true,
+        "passed": true,
+        "returncode": 0,
+        "schema": "openmhd-c02-owner-face-topology-control-v1",
+        "seconds": 0.05063737370073795,
+        "selection": {
+          "build": "430164c8-ee58-4a30-be5e-b927fcfabc9f",
+          "program": "1041a85e7545ec7088a611ea10ea74266dc36b433ea7f92b46af6198d3c18031",
+          "runner": "80c46ac823ad71a16e40e124be4c59de112002ad265e202d6b37760c37dfd45e",
+          "selector": "three_d::kinetic::contact::tests::topology_retains_a_repeat_root_and_excludes_its_zero_area_contact",
+          "source": "e557e10af0e14354879d0ea8dadcd847f9a06ae2"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "1752bd3afdb8b828494be20473794b2d66928721828e27cf26198d3d35871826"
+      },
+      "workflow": {
+        "inputs": "63e2bc394c31b069d6113a5c0352232ba676c14284756e5129bed365e52a7606",
+        "outputs": {
+          "result.json": {
+            "bytes": 966,
+            "sha256": "176a7f602a3bac7f479a141c6cf31e850b96012bb37c3d5f6e293ae957ace6f8"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.gz": {
+            "bytes": 172,
+            "sha256": "dfaa08bcd5cae2a19185dfc98b328a7fc06f22eeb49a31af42d2e681611130b0"
+          }
+        },
+        "spec": "069de0aabd577f4566fb0660766228d48f34a034e3d01c63697f83d58b4d9e11",
+        "uuid": "d26b14d0-35fb-485b-b2d5-aa43bbae85ac",
+        "workflow": "openmhd-c02-topology-tangent-e557e10af0.1"
+      }
+    }
+  }
+}

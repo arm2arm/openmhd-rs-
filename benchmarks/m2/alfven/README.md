@@ -84,6 +84,19 @@ The solver stores $V_i E$ and samples the potential at the cell centroid. It the
 
 The output begins with the wave, thread count, cap count, final time, EOS, field scale, guide field, reference velocity and conservation scales. `SNAPSHOT` records identify the initial and final times. `CELL` retains the owner, winding, generator, centroid offset, volume, actual conserved state, potential, cleaning scalar, reconstructed field, density, pressure, analytic conserved state, analytic mean field, analytic centroid potential and three independent divergences. `POLYGON` retains every outward face fan in that owner's chart, with its peer and periodic image. `STAGE` records each accepted predictor and corrector with its true solve residual, GCL residual, minimum density and pressure, five gas totals, mean magnetic field, auxiliary origin, gauge offset and signed and absolute magnetic-energy transfers. Floating-point values use their binary64 hexadecimal words. The physical convergence campaign follows F01, F02 and C01. [C02 validation criteria](../../../docs/galaxy/MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies)
 
+### Topology changes inside a timestep
+
+At revision `e557e10`, nine separate REANA selections passed for exact
+owner-local face presence and physical clock selection. A face was detected
+between two absent endpoints. The controls covered an even-multiplicity
+contact, macro endpoints, periodic self images, resource exhaustion, exact
+midpoint ties and a positive interval with no admissible stage. The first
+preflight's Clippy failure is retained. [Source, runtime and per-case evidence](../../../tests/reference/m2c_oblique_wave/c02-face-topology-e557e10af0/verification.json)
+
+The next coupled profile pairs both periodic owners and checks the actual
+weighted rate at each chosen node of a private Heun branch.
+[Geometry and phase certificate](../../../docs/galaxy/CERTIFIED_LINEAR_PATH_EVENT_SPEC.md#owner-local-face-presence-implementation)
+
 ### Fixed-mesh initialization campaign
 
 Use the cell-centered cubic lattice of side $N$ and the G02 lattice with independent displacements up to $0.15/N$ per axis. The jitter uses the original SHA-256 counter and seed 20261122. The eight-per-axis calibration binds all 512 owner IDs, position words and windings to the accepted G02 input. Each geometry is shared by the travelling and standing wave. Each wave and mesh combination runs as a separate initialization-only workflow with four threads and 16 GiB. [Catalog generator](fixed_mesh.py) · [G02 geometry archive inventory](../../../tests/reference/m2a_static_geometry/acceptance.json)
