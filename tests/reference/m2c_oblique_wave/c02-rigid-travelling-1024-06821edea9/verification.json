@@ -1,0 +1,256 @@
+{
+  "archive": {
+    "bytes": 14519901,
+    "sha256": "066fc189b69ddba4f1ad859665b906e4ee201636339e8dd3b30c94f564816d12"
+  },
+  "cap_comparison": {
+    "absolute_difference": 8.032422530196426e-05,
+    "magnetic_error": {
+      "1024": 0.22284225053353773,
+      "512": 0.2229225747588397
+    },
+    "notes": "Same literal catalog. The two builds differ in their geometry volume rounding and screened solve.",
+    "other_receipt": {
+      "bytes": 8339,
+      "sha256": "a40f89aac0b316167b8bd968f53c9eeea31b4448d06d834abe408dc4f9b69b5e"
+    }
+  },
+  "case": {
+    "args": [
+      "evolve",
+      "travelling",
+      "catalog.txt",
+      "4",
+      "1024"
+    ],
+    "binary": "2286a44417f7a66dd2366b02ee41719aba59f88c520b84b6b9fdbb3322b34669",
+    "build": "0244ffa5-2001-403f-a7e4-cc4a4dd623c6",
+    "cap_count": 1024,
+    "catalog_receipt_sha256": "4b33d822e67477861e72f2f1789739da3884cc53cdf2ed3384c07335e2482885",
+    "catalog_sha256": "502761fa7c7a9f66e46051aa712cf1fe340b97c4760aaf60f6f7820e397ebb20",
+    "memory": "16Gi",
+    "mesh": "regular",
+    "motion": "rigid",
+    "n": 32,
+    "program": "m2c-alfven",
+    "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+    "seconds": 14400,
+    "source": "06821edea976bdc3493ccb1409607a69058906be",
+    "threads": 4,
+    "wave": "travelling"
+  },
+  "full_C02_qualified": false,
+  "independent": {
+    "result": {
+      "case": {
+        "args": [
+          "evolve",
+          "travelling",
+          "catalog.txt",
+          "4",
+          "1024"
+        ],
+        "binary": "2286a44417f7a66dd2366b02ee41719aba59f88c520b84b6b9fdbb3322b34669",
+        "build": "0244ffa5-2001-403f-a7e4-cc4a4dd623c6",
+        "cap_count": 1024,
+        "catalog_receipt_sha256": "4b33d822e67477861e72f2f1789739da3884cc53cdf2ed3384c07335e2482885",
+        "catalog_sha256": "502761fa7c7a9f66e46051aa712cf1fe340b97c4760aaf60f6f7820e397ebb20",
+        "memory": "16Gi",
+        "mesh": "regular",
+        "motion": "rigid",
+        "n": 32,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "06821edea976bdc3493ccb1409607a69058906be",
+        "threads": 4,
+        "wave": "travelling"
+      },
+      "checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true
+      },
+      "extrema": {
+        "gas_budget": 8.681944052568724e-14,
+        "gcl": 9.094929670492711e-13,
+        "mean_field": 2.9397671948698314e-14,
+        "minimum_density": 0.986329292132223,
+        "minimum_pressure": 0.09882145997154425,
+        "solve_residual": 9.999946895581146e-12
+      },
+      "final": {
+        "A_L1": 0.0009324105570128533,
+        "B_L1_over_amplitude": 0.22284225053353773,
+        "cells": 32768,
+        "divergence_rms": {
+          "cell_ls": 0.020238832297124552,
+          "face_limited": 0.05883050108002781,
+          "face_mean": 0.02023883229712447
+        },
+        "faces": 98304,
+        "gas": [
+          1.0,
+          3.5125397531451767e-19,
+          -4.12625482810032e-18,
+          3.109696177386952e-18,
+          0.66
+        ],
+        "gas_budget": 3.058206053223452e-19,
+        "minimum_density": 0.9863300960278557,
+        "minimum_pressure": 0.100241977625919,
+        "scaled_mean_drift": 0.0,
+        "step": 1025,
+        "time": 0.2672612419124244,
+        "volume": 1.0,
+        "volume_mean_B": [
+          0.2672612419124244,
+          0.5345224838248488,
+          0.8017837257372732
+        ]
+      },
+      "heun_stages": 2050,
+      "initial": {
+        "A_L1": 3.896818733969602e-18,
+        "B_L1_over_amplitude": 0.011065726959348963,
+        "cells": 32768,
+        "divergence_rms": {
+          "cell_ls": 0.024270416817591164,
+          "face_limited": 0.08348348969947329,
+          "face_mean": 0.024270416817590814
+        },
+        "faces": 98304,
+        "gas": [
+          1.0,
+          1.7737399311097083e-19,
+          -4.337946890464891e-18,
+          2.7583350522117074e-18,
+          0.66
+        ],
+        "gas_budget": 0.0,
+        "minimum_density": 1.0,
+        "minimum_pressure": 0.10020563125691788,
+        "scaled_mean_drift": 0.0,
+        "step": 0,
+        "time": 0.0,
+        "volume": 1.0,
+        "volume_mean_B": [
+          0.2672612419124244,
+          0.5345224838248488,
+          0.8017837257372732
+        ]
+      },
+      "native_result_sha256": "1e457d0c7ebec3f537c20747ebe35343b99c4785d247ba0fcd94b80796aa764a",
+      "passed": true,
+      "raw_sha256": "f96bf7ca03164aa4e5677a8260323ca45c8932e0c188c6fd500c7b665f3c304b",
+      "schema": "m2c-full-period-wave-v1",
+      "workflow": "4e58cfb7-1e2d-4012-b5ae-ebd6093f5eb6"
+    },
+    "workflow": {
+      "inputs": "4acf231c999f66822c1b8c314ab0a7f597cb7641d6de917e942a6c3160e678f1",
+      "outputs": {
+        "review.json": {
+          "bytes": 2967,
+          "sha256": "1f13f1ccdcb691e7c73dce867796273d3fb6f5b7621b4311b5cb64fe1124c852"
+        }
+      },
+      "spec": "9f1cd7afa7fa287f59052140b4a8d9c0a51782f659aa77797c8cd19ac0e09408",
+      "uuid": "4f199f1e-8b19-49e8-9fd6-79402e3aecd3",
+      "workflow": "openmhd-c02-wave-review-4fdd57c30799.1"
+    }
+  },
+  "members": {
+    "case/native.json": {
+      "bytes": 5633,
+      "sha256": "8f25d9175007ad9bf6689ca96069855dd3dc3ba28cd01e7913499bf553b7bbfb"
+    },
+    "case/plan.json": {
+      "bytes": 724,
+      "sha256": "d2e66fc37262597945e23d64381f875a40a3697c6ee826749ff8db788fdcc658"
+    },
+    "case/reconciled-acquisition.json": {
+      "bytes": 147,
+      "sha256": "76653ec4e8858fb4a80568624fdb29e328097893664d60142c467ef247f7f15e"
+    },
+    "case/reconciliation-terminal-observation.json": {
+      "bytes": 760,
+      "sha256": "93f9b64107bc0da3d64b7f651f6bae3cf78bf269d6809c43687f881f341c3ce9"
+    },
+    "case/stage/case.json": {
+      "bytes": 723,
+      "sha256": "2250688da759634448fd452ecce802311992930bda3642067e6c8622959b92b2"
+    },
+    "case/stage/reana.yaml": {
+      "bytes": 931,
+      "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+    },
+    "case/state/inputs.json": {
+      "bytes": 1132,
+      "sha256": "0fd5238156003ffee6d15cac88f71a7949efed0a485919b4317f35d3f71449f7"
+    },
+    "case/state/native.gz": {
+      "bytes": 16670845,
+      "sha256": "56b819897219351672a209f8c2c40fc756e63b3abfd39513a21d7dd006785f5d"
+    },
+    "case/state/outputs/result.json": {
+      "bytes": 4576,
+      "sha256": "1e457d0c7ebec3f537c20747ebe35343b99c4785d247ba0fcd94b80796aa764a"
+    },
+    "case/state/outputs/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "case/state/result.json": {
+      "bytes": 571,
+      "sha256": "192f64633a0807d6b059c0b998a516fd96781d58bec1d06ac0babb0a270d06e8"
+    },
+    "case/state/terminal.json": {
+      "bytes": 247,
+      "sha256": "7c53c4ea3c020ab427c2311683b7235281891b28fbb6ef1541e26f808db3d730"
+    },
+    "case/state/verified-start.json": {
+      "bytes": 353,
+      "sha256": "77b3a65cc6f9bd3a7cb529eff952ae85ecac2c1b30ce48976a0479e6d236cfd9"
+    },
+    "independent/plan.json": {
+      "bytes": 4047,
+      "sha256": "e38ac31573522258b733d57c7508f06804fc5c0140347513dafd3dec037d3ac8"
+    },
+    "independent/stage/job.json": {
+      "bytes": 2995,
+      "sha256": "4fdd57c3079998bcacc970fbf91b5d3dbd35f374daf5733237c1b1d6fbb807fe"
+    },
+    "independent/state/outputs/review.json": {
+      "bytes": 2967,
+      "sha256": "1f13f1ccdcb691e7c73dce867796273d3fb6f5b7621b4311b5cb64fe1124c852"
+    },
+    "independent/state/result.json": {
+      "bytes": 418,
+      "sha256": "6d6cfbd0a2fac47364df868a3e67f6e2266038212c6446b3fb4ac9410d818a89"
+    },
+    "independent/state/terminal.json": {
+      "bytes": 197,
+      "sha256": "def697528596bf4c0d67d441a324d57d6389a95e6e87ac8600fed4c8ecabbd1a"
+    }
+  },
+  "schema": "openmhd-c02-rigid-travelling-original-endpoint-v1",
+  "seconds": 14048.416222013999,
+  "workflow": {
+    "inputs": "0fd5238156003ffee6d15cac88f71a7949efed0a485919b4317f35d3f71449f7",
+    "outputs": {
+      "result.json": {
+        "bytes": 4576,
+        "sha256": "1e457d0c7ebec3f537c20747ebe35343b99c4785d247ba0fcd94b80796aa764a"
+      },
+      "stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "spec": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0",
+    "uuid": "4e58cfb7-1e2d-4012-b5ae-ebd6093f5eb6",
+    "workflow": "openmhd-c02-wave-n32-regular-rigid-travelling-1024-2250688da7.1"
+  }
+}

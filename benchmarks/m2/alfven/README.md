@@ -257,6 +257,14 @@ was 22.29%, down from 74.50% on the matching $16^3$ run. The two-resolution
 comparison leaves the registered finest-error and convergence gates open.
 [Repaired run, original failure and independent review](../../../tests/reference/m2c_oblique_wave/c02-rigid-travelling-512-068c4741cd/verification.json)
 
+The original rigid travelling wave reached the same endpoint at the
+$T/1024$ cap in 1,025 steps and passed the independent physical checks.
+Its magnetic error was 22.284%, within 0.008 percentage points of the
+$T/512$ run on the identical catalog. The two builds differ in their
+volume rounding and screened solve. This comparison leads to the
+separate spatial face-reconstruction measurement below.
+[Original $T/1024$ trace and measured cap pair](../../../tests/reference/m2c_oblique_wave/c02-rigid-travelling-1024-06821edea9/verification.json)
+
 The original travelling and standing rigid $32^3$ runs with the
 $T/512$ cap both stopped after 154 accepted steps at time 0.0803872.
 The same lowest-ID cell exceeded the normalized GCL limit of $10^{-12}$
