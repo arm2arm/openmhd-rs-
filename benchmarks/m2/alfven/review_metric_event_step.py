@@ -135,8 +135,14 @@ def clock_and_stages(rows, case):
             and endpoint_weight == 0.5 * dt, "actual certified time, cap or Cartesian side")
     if cfl >= cap:
         require((components, clouds, intervals) == (3036, 1, 1 << level), "same registered regular shear clock")
+    return dt, event_stage_pair(rows[1:3]), dict(components=components, clouds=clouds, intervals=intervals,
+                                               bits=bits, first=first, last=last)
+
+
+def event_stage_pair(rows):
+    require(len(rows) == 2, "both physical stages")
     stages = {}
-    for row, name in zip(rows[1:3], (b"predictor", b"corrector")):
+    for row, name in zip(rows, (b"predictor", b"corrector")):
         require(len(row) == 12 and row[:2] == [b"EVENT_STAGE", name], "ordered physical stages")
         faces, iterations, auxiliary = map(int, row[2:5])
         solve, gcl, rho, pressure, *mean = map(number, row[5:])
@@ -145,7 +151,7 @@ def clock_and_stages(rows, case):
                 and math.dist(GUIDE, mean) / math.hypot(1, AMPLITUDE) <= MEAN_LIMIT,
                 "stage solve, geometry, positivity or magnetic mean gate")
         stages[name.decode("ascii")] = dict(faces=faces, solve=solve, gcl=gcl, min_density=rho, min_pressure=pressure, mean=mean)
-    return dt, stages, dict(components=components, clouds=clouds, intervals=intervals, bits=bits, first=first, last=last)
+    return stages
 
 
 def measure(raw, catalog, case, native, workers):
