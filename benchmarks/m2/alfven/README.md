@@ -850,6 +850,14 @@ The rigidly translating 16³ product fixture checked 12,288 canonical
 faces at their certified rounded stages in 115 seconds with four threads.
 [Scaled build and control receipts](../../../tests/reference/m2c_oblique_wave/c02-scaled-event-d6df38a703/verification.json)
 
+The regular deforming 8³ replay reproduced all 532,090 native clock
+bytes, including 3,036 face witnesses and all three refinement counts.
+Peak child RSS was 49.3 MiB in the scaled run and 2,164 MiB in the
+original. The two measured native times were 476 s and 285 s,
+respectively. Both runs declared four threads. This was an exact
+clock replay across two builds and allocations.
+[Clock replay and measured resources](../../../tests/reference/m2c_oblique_wave/c02-scaled-event-d6df38a703/replay.json)
+
 To prepare another capped interval, use
 `m2c-alfven metric-event-checkpoint WAVE CATALOG THREADS CAP_COUNT LEVEL OUTPUT`.
 The driver records the clock and its exact face witnesses in the native
