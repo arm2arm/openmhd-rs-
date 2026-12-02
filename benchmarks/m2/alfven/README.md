@@ -844,6 +844,12 @@ mean field. This check covers one coupled interval. The whole-window,
 full-period and convergence gates are evaluated separately.
 [Scaled first-step reader](review_scaled_metric_event_step.py)
 
+The scaled build passed formatting, strict Clippy, release build and
+compile-only test discovery on REANA. Four focused controls passed.
+The rigidly translating 16³ product fixture checked 12,288 canonical
+faces at their certified rounded stages in 115 seconds with four threads.
+[Scaled build and control receipts](../../../tests/reference/m2c_oblique_wave/c02-scaled-event-d6df38a703/verification.json)
+
 To prepare another capped interval, use
 `m2c-alfven metric-event-checkpoint WAVE CATALOG THREADS CAP_COUNT LEVEL OUTPUT`.
 The driver records the clock and its exact face witnesses in the native
