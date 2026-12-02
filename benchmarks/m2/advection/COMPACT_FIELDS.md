@@ -459,6 +459,13 @@ The first two frozen builds passed formatting and stopped at strict
 Clippy. The fixes give each weighted-fit column its own allocation
 and check the complete shared metric record before assembling the
 cubic map. [Original terminal build records](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-build-attempts.json).
+On the corrected snapshot `c3887037aa`, REANA passed formatting, strict
+Clippy, the release build and compile-only test discovery. The observed
+Linux binary and test catalog are retained with their frozen source and
+workflow records.
+[Build results](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-build-results.json) ·
+[Binary and build evidence](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-build-evidence.tar.gz).
+
 Two original compact-driver controls passed on the updated Python
 entry point. They exercise imposed-mean rejection and retention of
 partial output after an interrupted evolution.
