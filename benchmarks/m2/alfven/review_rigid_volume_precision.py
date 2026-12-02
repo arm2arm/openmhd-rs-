@@ -22,29 +22,35 @@ def wrapped(coordinate, delta):
     return 0. if result == 1. else result
 
 
-def lengths(positions):
+def leading_gap(gap):
+    """Reproduce the product half-gap's native leading-bit conversion."""
+    shift = max(0, gap.numerator.bit_length() - 53)
+    return float(F((gap.numerator >> shift) << shift, gap.denominator))
+
+
+def lengths(positions, convert):
     ordered = sorted(positions)
     gaps = [(F(b) - F(a) + int(i == len(ordered) - 1)) / 2
             for i, (a, b) in enumerate(zip(ordered, ordered[1:] + ordered[:1]))]
     require(len(set(ordered)) == len(ordered) and min(gaps) > 0., "positive represented cyclic gaps")
-    measure = {point: (gaps[i-1] + gaps[i], float(gaps[i-1]) + float(gaps[i]))
+    measure = {point: (gaps[i-1] + gaps[i], convert(gaps[i-1]) + convert(gaps[i]))
                for i, point in enumerate(ordered)}
     require(sum(exact for exact, _ in measure.values()) == 1., "closed exact one-dimensional partition")
     return [measure[point] for point in positions]
 
 
-def cell_volumes(axes):
-    for cell in product(*map(lengths, axes)):
+def cell_volumes(axes, convert):
+    for cell in product(*(lengths(axis, convert) for axis in axes)):
         exact, rounded = zip(*cell)
         yield math.prod(exact), F(math.prod(rounded))
 
 
-def metrics(start, end):
+def metrics(start, end, convert):
     start_total, end_total = F(0), F(0)
     start_float, end_float = F(0), F(0)
     max_error = F(0)
     owner_zero_scale = None
-    for (a, ar), (b, br) in zip(cell_volumes(start), cell_volumes(end)):
+    for (a, ar), (b, br) in zip(cell_volumes(start, convert), cell_volumes(end, convert)):
         if owner_zero_scale is None:
             owner_zero_scale = max(ar, br)
         start_total += a
@@ -86,9 +92,11 @@ def measure(packet):
         _, t, dt, _ = pair[1][:4]
         axes = tuple([wrapped(x, speed * dt) for x in axis] for axis, speed in zip(axes, velocity))
     proposed = tuple([wrapped(x, speed * cap) for x in axis] for axis, speed in zip(axes, velocity))
-    return dict(schema="m2c-c02-rigid-product-volume-replay-v1", original=inputs["original"],
+    return dict(schema="m2c-c02-rigid-product-volume-replay-v2", original=inputs["original"],
                 accepted_steps=len(rows) // 2, accepted_end=t, proposed_dt_at_registered_cap=cap,
-                reported_native_residual=inputs["reported_native_residual"], **metrics(axes, proposed))
+                reported_native_residual=inputs["reported_native_residual"],
+                native_leading_bits=metrics(axes, proposed, leading_gap),
+                nearest_even=metrics(axes, proposed, float))
 
 
 def main():
