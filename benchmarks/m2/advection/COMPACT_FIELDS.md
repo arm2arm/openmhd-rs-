@@ -428,6 +428,33 @@ staged kinematic evolution.
 [Timing samples, controls and observed field errors](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/sphere-fractional-cellwise-curl-results.json) ·
 [Exact source and output arrays](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/sphere-fractional-cellwise-curl-evidence.tar.gz).
 
+### Native staged characteristic pilot
+
+The opt-in `openmhd-f02-characteristic-cellwise-v1` example fits a
+periodic cardinal cubic spline $S$ to the initial centroid potential.
+The fit solves the irregular sampling problem with a separable periodic
+tridiagonal preconditioner on the auxiliary lattice. Each accepted mesh
+epoch uses the world centroid $c_i(t)$ and prescribed constant flow $U$.
+For harmonic field $B_h$ and reference velocity $V$, the stored potential
+and gauge offset are
+
+$$
+a_i(t)=S(c_i(t)-Ut)+t\big[(U-V)\times B_h\big],
+\qquad
+g(t)=t(V\times B_h).
+$$
+
+The native operator fits a cubic on each centroid stencil, integrates its
+moments on the actual polygon fans and applies one shared curl exchange.
+A deforming epoch carries its source and target time, the owner rows and
+the face fans. The driver records the input digest and native receipt for
+each accepted epoch. The independent reviewer rebuilds those inputs and
+recomputes the final analytic enclosures and field measurements from the
+observed output.
+[Native example](../../../crates/mhd-vector-pot/examples/m2c-characteristic-box.rs) ·
+[REANA driver](../../../reana/m2c_characteristic_box.py) ·
+[Trajectory and output review](../../../reana/m2c_characteristic_review.py).
+
 F02 remains open against the registered sphere and tube rules. C01
 physical evolution is gated on F02 and the coupled-stage review.
 [Coupled-stage review](../../../docs/galaxy/M2C_C01_STAGE_REVIEW.md).
