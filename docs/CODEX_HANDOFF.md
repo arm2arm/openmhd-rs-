@@ -5,8 +5,8 @@
 ## M2c checkpoint (2026-12-02, compact-field transport)
 
 F02 ran the 144 independent low-dissipation crossings released after PR #72.
-Independent reviewers verified 23 passing tube ladders and nine failing sphere
-ladders. Sixteen ladders are incomplete. Eleven finest deforming evolutions
+Independent reviewers verified 22 passing tube ladders, one passing rigid regular sphere ladder and
+nine failing sphere ladders. Sixteen ladders are incomplete. Eleven finest deforming evolutions
 reached the two-hour walltime boundary without the registered endpoint.
 Stationary replays of nine original endpoints locate the rigid sphere error
 in the curl and the largest finest fixed and deforming errors in transport.

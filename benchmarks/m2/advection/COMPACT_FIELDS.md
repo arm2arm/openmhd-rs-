@@ -112,8 +112,9 @@ The prescribed periodic release ran all 144 original inputs at
 `low-dissipation-point-v1` with `single-tessellation-v1`. REANA recorded
 133 finished workflows and eleven failed. At the 2 December 2026
 09:37 UTC snapshot, 129 case outputs had passed independent endpoint
-review. Of 48 three-resolution ladders, 23 tube ladders passed, nine
-sphere ladders failed the order check and 16 remained incomplete.
+review. Of 48 three-resolution ladders, 22 tube ladders and the rigid regular
+sphere ladder passed, nine sphere ladders failed the order check and 16
+remained incomplete.
 Each of the eleven failed evolutions was a deforming 32³ case. Their
 backend durations were 7,203–7,206 seconds against a 7,200-second limit.
 The last recorded accepted model times ranged from 0.696 to 0.957.
