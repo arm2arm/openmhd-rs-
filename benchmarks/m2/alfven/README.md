@@ -841,9 +841,11 @@ length and SHA-256. A level-ten checkpoint can be read with
 `m2c-alfven metric-event-resume WAVE CATALOG THREADS CAP_COUNT LEVEL INPUT OUTPUT`.
 The restart requires the same executable, wave, cap count and catalog
 bytes. The solver rebuilds the mesh and checks the derived state before
-advancing the next window from the saved physical time. The checkpoint
-is eligible for scientific use after the independent coverage and
-physical exchange comparisons of the three refinements pass.
+advancing the next window from the saved physical time. A final step
+that would leave an unresolved remainder is split into two intervals,
+both below the original cap, so the clock reaches the represented wave
+period. Scientific use of the checkpoint requires independent coverage
+and physical exchange comparisons of the three refinements.
 
 Both regular shear waves completed 103 of the 256 level-eight intervals.
 The next interval returned `SingularIntersection`. Two independent

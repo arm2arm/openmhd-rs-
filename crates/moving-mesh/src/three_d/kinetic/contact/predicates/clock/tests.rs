@@ -407,3 +407,28 @@ fn certified_component_adds_nested_guards_and_keeps_a_full_path_witness() {
     );
     assert!(clock.component_knots(8, bounds, 24, left as u32).is_err());
 }
+
+#[test]
+fn capped_window_resolves_a_roundoff_sized_terminal_tail() {
+    let end = 1.;
+    let start = 0.75;
+    let limit = 0.25 - 2_f64.powi(-40);
+    let short_start = start + limit;
+    assert!(DyadicClock3::new(short_start, end - short_start, 1.).is_err());
+
+    let first = DyadicClock3::capped(start, limit, end, 1.).unwrap();
+    let middle = first.stage(first.ticks()).unwrap();
+    assert_eq!(middle.time_arg, 0.875);
+    assert_eq!(middle.elapsed_arg, 0.125);
+    let second = DyadicClock3::capped(middle.time_arg, limit, end, 1.).unwrap();
+    assert_eq!(second.stage(second.ticks()).unwrap().time_arg, end);
+    assert_eq!(second.stage(second.ticks()).unwrap().elapsed_arg, 0.125);
+    for level in [8, 9, 10] {
+        assert_eq!(first.branch(level, &[]).unwrap().len(), (1 << level) + 1);
+        assert_eq!(second.branch(level, &[]).unwrap().len(), (1 << level) + 1);
+    }
+
+    let ordinary = DyadicClock3::capped(0., limit, end, 1.).unwrap();
+    assert_eq!(ordinary.stage(ordinary.ticks()).unwrap().elapsed_arg, limit);
+    assert!(DyadicClock3::capped(end, limit, end, 1.).is_err());
+}

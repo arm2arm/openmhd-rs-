@@ -411,8 +411,13 @@ fn metric_event(
 ) -> Result<()> {
     let cfl = sim.timestep_limit();
     let cap = ObliqueWave3::end_time() / f64::from(cap_count);
-    let duration = cap.min(cfl).min(ObliqueWave3::end_time() - sim.time());
-    let clock = DyadicClock3::new(sim.time(), duration, 1.)?;
+    let limit = cap.min(cfl);
+    let clock = if checkpoint.is_some() {
+        DyadicClock3::capped(sim.time(), limit, ObliqueWave3::end_time(), 1.)?
+    } else {
+        DyadicClock3::new(sim.time(), limit, 1.)?
+    };
+    let duration = clock.stage(clock.ticks())?.elapsed_arg;
     let profile = if checkpoint.is_some() {
         "m2c-oblique-metric-event-checkpoint-v1"
     } else if full_window {

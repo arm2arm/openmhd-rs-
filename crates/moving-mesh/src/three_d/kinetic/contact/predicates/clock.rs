@@ -67,6 +67,29 @@ pub struct DyadicClock3 {
 }
 
 impl DyadicClock3 {
+    /// Cap a macro interval at the requested terminal time. Split the final
+    /// pair when a full-sized step would leave a tail shorter than this clock
+    /// can resolve at all three refinement levels.
+    pub fn capped(start: f64, maximum: f64, end: f64, time_unit: f64) -> Result<Self> {
+        if !maximum.is_finite() || maximum <= 0. || !end.is_finite() || end <= start {
+            return Err(GeometryError3::InvalidTopology(
+                "invalid capped event clock",
+            ));
+        }
+        let remaining = end - start;
+        let limited = maximum.min(remaining);
+        let stop = start + limited;
+        let half = 0.5 * remaining;
+        let duration = if limited > half
+            && (stop > end || (stop < end && Self::new(stop, end - stop, time_unit).is_err()))
+        {
+            half
+        } else {
+            limited
+        };
+        Self::new(start, duration, time_unit)
+    }
+
     /// Use the finest clock whose exact quantum is at least
     /// max(H/2^20, 128 ε max(|t0|, H, T_unit)). Levels 8, 9 and 10 are required.
     pub fn new(start: f64, duration: f64, time_unit: f64) -> Result<Self> {
