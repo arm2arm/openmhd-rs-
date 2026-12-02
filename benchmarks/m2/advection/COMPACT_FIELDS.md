@@ -530,6 +530,19 @@ $3.51\times10^{-14}$ against the $10^{-10}$ bound.
 [Saved finest fields and review artifacts](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-fine-evidence.tar.gz) ·
 [Figure source](plot_characteristic_refinement.py).
 
+#### Complete characteristic campaign launch
+
+The full characteristic campaign uses all 144 registered selections
+and carries forward the 14 independently reviewed pilot crossings.
+The other 130 selections have distinct REANA workflow IDs and the same
+two-thread, 8-GiB, two-hour envelope as the original campaign. The initial
+submission recorded 129 verified starts and one lost start response.
+Two fresh observations found the original workflow still created with
+zero jobs. After all 22 uploaded inputs matched byte for byte, the same
+UUID started and entered the queue.
+[Verified workflow identities](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-campaign-launch.json) ·
+[Frozen selection and launch evidence](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-campaign-launch-evidence.tar.gz).
+
 F02 remains open against the registered sphere and tube rules. C01
 physical evolution is gated on F02 and the coupled-stage review.
 [Coupled-stage review](../../../docs/galaxy/M2C_C01_STAGE_REVIEW.md).
