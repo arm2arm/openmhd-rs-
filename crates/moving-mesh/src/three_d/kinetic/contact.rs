@@ -5,6 +5,7 @@ use super::{
     D, Result, exact_image,
     inventory::{PlaneDecision3, owner_plane_inventory3},
 };
+pub use crate::three_d::oracle::indexed::KineticPeriodicIndex3;
 use crate::three_d::{
     Boundary3, BoundaryPatch3, Domain3, Generator3, GeometryError3, Image3, Vec3,
     clip::{self, Budget, Halfspace, Vertex},
