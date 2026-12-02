@@ -1,0 +1,699 @@
+{
+  "archive": {
+    "bytes": 36464917,
+    "sha256": "30fdb04ca960f728cd63c782c7c97a3b730e3a7b74a5a9d9b6fcdc4fed0cf4d2"
+  },
+  "cases": {
+    "n32-regular-fixed-standing-512": {
+      "case": {
+        "args": [
+          "evolve",
+          "standing",
+          "catalog.txt",
+          "4",
+          "512"
+        ],
+        "binary": "2286a44417f7a66dd2366b02ee41719aba59f88c520b84b6b9fdbb3322b34669",
+        "build": "0244ffa5-2001-403f-a7e4-cc4a4dd623c6",
+        "cap_count": 512,
+        "catalog_receipt_sha256": "221c69e25268ae1f6616ead3e0d1e52a81782e37b9cbb6b1644e4cbe6aa227b9",
+        "catalog_sha256": "63343a77a3ace05a80a915a5a88d27e21b0431c76f26fe535106cfcf77693162",
+        "memory": "16Gi",
+        "mesh": "regular",
+        "motion": "fixed",
+        "n": 32,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "06821edea976bdc3493ccb1409607a69058906be",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "native": {
+        "inputs": "b28bcc22b7dd310726ff08777f2474e00340d1a2c0e42ed421f4bdba3c849c26",
+        "outputs": {
+          "result.json": {
+            "bytes": 4017,
+            "sha256": "0c1a708f979cb926dbdd26279ad238ad1b0f3ee4e9b9a70fe4de358c491e4a6d"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "spec": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0",
+        "uuid": "3ceae9f3-1afb-4d66-ac20-b942e31b5cb3",
+        "workflow": "openmhd-c02-wave-n32-regular-fixed-standing-512-a3938dec6d.1"
+      },
+      "raw_stdout_sha256": "a2f2686d8d25fdedc1b8591a80a76079f4f5568273a590eb579b4e145d55b007",
+      "reviewer": {
+        "result": {
+          "case": {
+            "args": [
+              "evolve",
+              "standing",
+              "catalog.txt",
+              "4",
+              "512"
+            ],
+            "binary": "2286a44417f7a66dd2366b02ee41719aba59f88c520b84b6b9fdbb3322b34669",
+            "build": "0244ffa5-2001-403f-a7e4-cc4a4dd623c6",
+            "cap_count": 512,
+            "catalog_receipt_sha256": "221c69e25268ae1f6616ead3e0d1e52a81782e37b9cbb6b1644e4cbe6aa227b9",
+            "catalog_sha256": "63343a77a3ace05a80a915a5a88d27e21b0431c76f26fe535106cfcf77693162",
+            "memory": "16Gi",
+            "mesh": "regular",
+            "motion": "fixed",
+            "n": 32,
+            "program": "m2c-alfven",
+            "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+            "seconds": 14400,
+            "source": "06821edea976bdc3493ccb1409607a69058906be",
+            "threads": 4,
+            "wave": "standing"
+          },
+          "checks": {
+            "gas_budgets": true,
+            "gcl": true,
+            "mean_field": true,
+            "positive_stages": true,
+            "projection": true
+          },
+          "extrema": {
+            "gas_budget": 1.2034817586936697e-13,
+            "gcl": 0.0,
+            "mean_field": 3.260457654525541e-14,
+            "minimum_density": 0.9907631642491996,
+            "minimum_pressure": 0.09869158983846231,
+            "solve_residual": 9.938880852131078e-12
+          },
+          "final": {
+            "A_L1": 0.0003151490209207047,
+            "B_L1_over_amplitude": 0.07944920338251422,
+            "cells": 32768,
+            "divergence_rms": {
+              "cell_ls": 0.023067258223349235,
+              "face_limited": 0.07544433459829213,
+              "face_mean": 0.02306725822334914
+            },
+            "faces": 98304,
+            "gas": [
+              1.0,
+              0.2672612419124244,
+              0.5345224838248488,
+              0.8017837257372732,
+              1.16
+            ],
+            "gas_budget": 0.0,
+            "minimum_density": 0.9907760659170095,
+            "minimum_pressure": 0.09880089739781554,
+            "scaled_mean_drift": 0.0,
+            "step": 513,
+            "time": 0.2672612419124244,
+            "volume": 1.0,
+            "volume_mean_B": [
+              0.2672612419124244,
+              0.5345224838248488,
+              0.8017837257372732
+            ]
+          },
+          "heun_stages": 1026,
+          "initial": {
+            "A_L1": 3.896818733969602e-18,
+            "B_L1_over_amplitude": 0.011065726959348963,
+            "cells": 32768,
+            "divergence_rms": {
+              "cell_ls": 0.024270416817591164,
+              "face_limited": 0.08348348969947329,
+              "face_mean": 0.024270416817590814
+            },
+            "faces": 98304,
+            "gas": [
+              1.0,
+              0.2672612419124244,
+              0.5345224838248488,
+              0.8017837257372732,
+              1.16
+            ],
+            "gas_budget": 0.0,
+            "minimum_density": 1.0,
+            "minimum_pressure": 0.10020563125691774,
+            "scaled_mean_drift": 0.0,
+            "step": 0,
+            "time": 0.0,
+            "volume": 1.0,
+            "volume_mean_B": [
+              0.2672612419124244,
+              0.5345224838248488,
+              0.8017837257372732
+            ]
+          },
+          "native_result_sha256": "0c1a708f979cb926dbdd26279ad238ad1b0f3ee4e9b9a70fe4de358c491e4a6d",
+          "passed": true,
+          "raw_sha256": "a2f2686d8d25fdedc1b8591a80a76079f4f5568273a590eb579b4e145d55b007",
+          "schema": "m2c-full-period-wave-v1",
+          "workflow": "3ceae9f3-1afb-4d66-ac20-b942e31b5cb3"
+        },
+        "workflow": {
+          "inputs": "dd407161f331cbb92e670f553c821c48706401687e8901476856f442e34ac2fe",
+          "outputs": {
+            "review.json": {
+              "bytes": 2905,
+              "sha256": "fb6360b410f4c784b598c6bd2565942e90cd7f365d6ab26aaa74bb988458bd69"
+            }
+          },
+          "spec": "f59a4c429c1eddbf783330b5392eaadf6ba5ad0e61806cb736b3c0ddd328381d",
+          "uuid": "07302eb9-5d4f-4a26-8dcf-9116c8aff568",
+          "workflow": "openmhd-c02-wave-review-55529c8771c2.1"
+        }
+      },
+      "seconds": 7069.684295699932
+    },
+    "n32-regular-fixed-travelling-512": {
+      "case": {
+        "args": [
+          "evolve",
+          "travelling",
+          "catalog.txt",
+          "4",
+          "512"
+        ],
+        "binary": "2286a44417f7a66dd2366b02ee41719aba59f88c520b84b6b9fdbb3322b34669",
+        "build": "0244ffa5-2001-403f-a7e4-cc4a4dd623c6",
+        "cap_count": 512,
+        "catalog_receipt_sha256": "221c69e25268ae1f6616ead3e0d1e52a81782e37b9cbb6b1644e4cbe6aa227b9",
+        "catalog_sha256": "63343a77a3ace05a80a915a5a88d27e21b0431c76f26fe535106cfcf77693162",
+        "memory": "16Gi",
+        "mesh": "regular",
+        "motion": "fixed",
+        "n": 32,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "06821edea976bdc3493ccb1409607a69058906be",
+        "threads": 4,
+        "wave": "travelling"
+      },
+      "native": {
+        "inputs": "79359f3d8d389a24382268a669ad393c28d47b27bfdb86f50b5e517bbf7e325f",
+        "outputs": {
+          "result.json": {
+            "bytes": 4159,
+            "sha256": "373a9ca77562e53aaa04d529e566e66294a98f9681d2b843d3691da05375c972"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "spec": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0",
+        "uuid": "7a18d183-f8b2-4cb8-a166-cc317d7982f5",
+        "workflow": "openmhd-c02-wave-n32-regular-fixed-travelling-512-8459471732.1"
+      },
+      "raw_stdout_sha256": "38da7f3e4b0e42825a208929e6e5a12ffff5c12d9707e3fac3e76b4811122113",
+      "reviewer": {
+        "result": {
+          "case": {
+            "args": [
+              "evolve",
+              "travelling",
+              "catalog.txt",
+              "4",
+              "512"
+            ],
+            "binary": "2286a44417f7a66dd2366b02ee41719aba59f88c520b84b6b9fdbb3322b34669",
+            "build": "0244ffa5-2001-403f-a7e4-cc4a4dd623c6",
+            "cap_count": 512,
+            "catalog_receipt_sha256": "221c69e25268ae1f6616ead3e0d1e52a81782e37b9cbb6b1644e4cbe6aa227b9",
+            "catalog_sha256": "63343a77a3ace05a80a915a5a88d27e21b0431c76f26fe535106cfcf77693162",
+            "memory": "16Gi",
+            "mesh": "regular",
+            "motion": "fixed",
+            "n": 32,
+            "program": "m2c-alfven",
+            "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+            "seconds": 14400,
+            "source": "06821edea976bdc3493ccb1409607a69058906be",
+            "threads": 4,
+            "wave": "travelling"
+          },
+          "checks": {
+            "gas_budgets": true,
+            "gcl": true,
+            "mean_field": true,
+            "positive_stages": true,
+            "projection": true
+          },
+          "extrema": {
+            "gas_budget": 6.616929226765933e-14,
+            "gcl": 0.0,
+            "mean_field": 3.358727832708539e-14,
+            "minimum_density": 0.9895564668346511,
+            "minimum_pressure": 0.09913667405098656,
+            "solve_residual": 9.972746417489546e-12
+          },
+          "final": {
+            "A_L1": 0.0006117258613531432,
+            "B_L1_over_amplitude": 0.15029748651122368,
+            "cells": 32768,
+            "divergence_rms": {
+              "cell_ls": 0.02264593704587256,
+              "face_limited": 0.06271416201635474,
+              "face_mean": 0.0226459370458725
+            },
+            "faces": 98304,
+            "gas": [
+              1.0,
+              5.122365574071377e-19,
+              -4.665325124578678e-18,
+              1.908497579061947e-18,
+              0.66
+            ],
+            "gas_budget": 7.396885763461897e-19,
+            "minimum_density": 0.9904348843109958,
+            "minimum_pressure": 0.10018344043683455,
+            "scaled_mean_drift": 0.0,
+            "step": 513,
+            "time": 0.2672612419124244,
+            "volume": 1.0,
+            "volume_mean_B": [
+              0.2672612419124244,
+              0.5345224838248488,
+              0.8017837257372732
+            ]
+          },
+          "heun_stages": 1026,
+          "initial": {
+            "A_L1": 3.896818733969602e-18,
+            "B_L1_over_amplitude": 0.011065726959348963,
+            "cells": 32768,
+            "divergence_rms": {
+              "cell_ls": 0.024270416817591164,
+              "face_limited": 0.08348348969947329,
+              "face_mean": 0.024270416817590814
+            },
+            "faces": 98304,
+            "gas": [
+              1.0,
+              1.7737399311097083e-19,
+              -4.337946890464891e-18,
+              2.7583350522117074e-18,
+              0.66
+            ],
+            "gas_budget": 0.0,
+            "minimum_density": 1.0,
+            "minimum_pressure": 0.10020563125691788,
+            "scaled_mean_drift": 0.0,
+            "step": 0,
+            "time": 0.0,
+            "volume": 1.0,
+            "volume_mean_B": [
+              0.2672612419124244,
+              0.5345224838248488,
+              0.8017837257372732
+            ]
+          },
+          "native_result_sha256": "373a9ca77562e53aaa04d529e566e66294a98f9681d2b843d3691da05375c972",
+          "passed": true,
+          "raw_sha256": "38da7f3e4b0e42825a208929e6e5a12ffff5c12d9707e3fac3e76b4811122113",
+          "schema": "m2c-full-period-wave-v1",
+          "workflow": "7a18d183-f8b2-4cb8-a166-cc317d7982f5"
+        },
+        "workflow": {
+          "inputs": "1d537966e863a33f074a1d0e0f436c07233128ce8e84c450b5727740f3b07e1f",
+          "outputs": {
+            "review.json": {
+              "bytes": 2946,
+              "sha256": "ced43bc377a098b1dfd441d4d9dc6bc3f744ed6676445fdb15f0c33bac385bc1"
+            }
+          },
+          "spec": "753485e15ff94d74ab1b4114bcf0d5422328614d2af2812f72c579d5fcf4ced5",
+          "uuid": "503c85fb-461e-43d2-b78b-8ecac2ad2cd9",
+          "workflow": "openmhd-c02-wave-review-5d4ef93e604a.1"
+        }
+      },
+      "seconds": 7056.985174748115
+    },
+    "n32-regular-rigid-standing-512": {
+      "case": {
+        "args": [
+          "evolve",
+          "standing",
+          "catalog.txt",
+          "4",
+          "512"
+        ],
+        "binary": "fea7f334d9be9566e5e2e3c9586f1b91c65ef04ecacbf72fae49d6ae3fb5e369",
+        "build": "8bf21e64-f8fd-468b-993c-a96deadd6b34",
+        "cap_count": 512,
+        "catalog_receipt_sha256": "4b33d822e67477861e72f2f1789739da3884cc53cdf2ed3384c07335e2482885",
+        "catalog_sha256": "502761fa7c7a9f66e46051aa712cf1fe340b97c4760aaf60f6f7820e397ebb20",
+        "memory": "16Gi",
+        "mesh": "regular",
+        "motion": "rigid",
+        "n": 32,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "068c4741cdb4c5482d0b1f78ac2a6191eead0846",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "native": {
+        "inputs": "1efbc771dc6b021faef0a5930ea5dbb335880c2775e82347a81ac1b5ffe6dc51",
+        "outputs": {
+          "result.json": {
+            "bytes": 4430,
+            "sha256": "63a30b28649cb5338afbc8af4a69410b87bdb885a8254714700cdceb0490a6f8"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "spec": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0",
+        "uuid": "1ac39a72-8838-453b-9dc8-72fd9ca2bf4a",
+        "workflow": "openmhd-c02-gcl-recheck-standing-4addd3b26a.1"
+      },
+      "raw_stdout_sha256": "37d0959419dc0fa41e882cc4c271966a98438795bcaea089ced64ad49d4c4a28",
+      "reviewer": {
+        "result": {
+          "case": {
+            "args": [
+              "evolve",
+              "standing",
+              "catalog.txt",
+              "4",
+              "512"
+            ],
+            "binary": "fea7f334d9be9566e5e2e3c9586f1b91c65ef04ecacbf72fae49d6ae3fb5e369",
+            "build": "8bf21e64-f8fd-468b-993c-a96deadd6b34",
+            "cap_count": 512,
+            "catalog_receipt_sha256": "4b33d822e67477861e72f2f1789739da3884cc53cdf2ed3384c07335e2482885",
+            "catalog_sha256": "502761fa7c7a9f66e46051aa712cf1fe340b97c4760aaf60f6f7820e397ebb20",
+            "memory": "16Gi",
+            "mesh": "regular",
+            "motion": "rigid",
+            "n": 32,
+            "program": "m2c-alfven",
+            "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+            "seconds": 14400,
+            "source": "068c4741cdb4c5482d0b1f78ac2a6191eead0846",
+            "threads": 4,
+            "wave": "standing"
+          },
+          "checks": {
+            "gas_budgets": true,
+            "gcl": true,
+            "mean_field": true,
+            "positive_stages": true,
+            "projection": true
+          },
+          "extrema": {
+            "gas_budget": 1.652011860642233e-13,
+            "gcl": 9.09498171219944e-13,
+            "mean_field": 3.674433698909131e-14,
+            "minimum_density": 0.9925379362572576,
+            "minimum_pressure": 0.09874956055108887,
+            "solve_residual": 9.998842785341612e-12
+          },
+          "final": {
+            "A_L1": 0.0005864470727263763,
+            "B_L1_over_amplitude": 0.14403610826459673,
+            "cells": 32768,
+            "divergence_rms": {
+              "cell_ls": 0.021339192482454274,
+              "face_limited": 0.07169749860124841,
+              "face_mean": 0.021339192482454278
+            },
+            "faces": 98304,
+            "gas": [
+              1.0,
+              0.2672612419124244,
+              0.5345224838248488,
+              0.8017837257372732,
+              1.16
+            ],
+            "gas_budget": 0.0,
+            "minimum_density": 0.9926261678839146,
+            "minimum_pressure": 0.10001522519552532,
+            "scaled_mean_drift": 0.0,
+            "step": 513,
+            "time": 0.2672612419124244,
+            "volume": 1.0,
+            "volume_mean_B": [
+              0.2672612419124244,
+              0.5345224838248488,
+              0.8017837257372732
+            ]
+          },
+          "heun_stages": 1026,
+          "initial": {
+            "A_L1": 3.896818733969602e-18,
+            "B_L1_over_amplitude": 0.011065726959348963,
+            "cells": 32768,
+            "divergence_rms": {
+              "cell_ls": 0.024270416817591164,
+              "face_limited": 0.08348348969947329,
+              "face_mean": 0.024270416817590814
+            },
+            "faces": 98304,
+            "gas": [
+              1.0,
+              0.2672612419124244,
+              0.5345224838248488,
+              0.8017837257372732,
+              1.16
+            ],
+            "gas_budget": 0.0,
+            "minimum_density": 1.0,
+            "minimum_pressure": 0.10020563125691774,
+            "scaled_mean_drift": 0.0,
+            "step": 0,
+            "time": 0.0,
+            "volume": 1.0,
+            "volume_mean_B": [
+              0.2672612419124244,
+              0.5345224838248488,
+              0.8017837257372732
+            ]
+          },
+          "native_result_sha256": "63a30b28649cb5338afbc8af4a69410b87bdb885a8254714700cdceb0490a6f8",
+          "passed": true,
+          "raw_sha256": "37d0959419dc0fa41e882cc4c271966a98438795bcaea089ced64ad49d4c4a28",
+          "schema": "m2c-full-period-wave-v1",
+          "workflow": "1ac39a72-8838-453b-9dc8-72fd9ca2bf4a"
+        },
+        "workflow": {
+          "inputs": "36ef8952d8f6fa4a549188e579edc955299240abd60f1cb47e5491c15ddb00e4",
+          "outputs": {
+            "review.json": {
+              "bytes": 2922,
+              "sha256": "efd2fc94cccb493381161e39cc3239269125f732117821425172e9690df6506c"
+            }
+          },
+          "spec": "6afc0bd739725c30e053eabca2e9436df0f1be6b72831138b932750451bdd606",
+          "uuid": "40163ee9-1552-451e-abb7-16034b0194a4",
+          "workflow": "openmhd-c02-wave-review-253c93a5c9b4.1"
+        }
+      },
+      "seconds": 3101.664016945986
+    }
+  },
+  "full_C02_qualified": false,
+  "members": {
+    "n32-regular-fixed-standing-512/case/native.json": {
+      "bytes": 5039,
+      "sha256": "f7275bc30a9fc475f24c5abf1742d871e5291e34ab5ca1dc107d4ee06434fa69"
+    },
+    "n32-regular-fixed-standing-512/case/plan.json": {
+      "bytes": 724,
+      "sha256": "f503f3ce00c466673d6fe6a3fa1ed2c92ebcc3efd20b9431bd5f9d5cf1b8e561"
+    },
+    "n32-regular-fixed-standing-512/case/stage/case.json": {
+      "bytes": 717,
+      "sha256": "a3938dec6d3f063529de245c7d21c07501a043452c62dd54dbd69809e9a1beb8"
+    },
+    "n32-regular-fixed-standing-512/case/stage/reana.yaml": {
+      "bytes": 931,
+      "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+    },
+    "n32-regular-fixed-standing-512/case/state/inputs.json": {
+      "bytes": 1132,
+      "sha256": "b28bcc22b7dd310726ff08777f2474e00340d1a2c0e42ed421f4bdba3c849c26"
+    },
+    "n32-regular-fixed-standing-512/case/state/native.gz": {
+      "bytes": 13784334,
+      "sha256": "290917d118840d7710e533ce4cc6325ca018a20fce79d3e82f0fe3cf31b18230"
+    },
+    "n32-regular-fixed-standing-512/case/state/outputs/result.json": {
+      "bytes": 4017,
+      "sha256": "0c1a708f979cb926dbdd26279ad238ad1b0f3ee4e9b9a70fe4de358c491e4a6d"
+    },
+    "n32-regular-fixed-standing-512/case/state/outputs/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "n32-regular-fixed-standing-512/case/state/result.json": {
+      "bytes": 568,
+      "sha256": "fd010a4c8667e82f9c4f71452758cc7fadd9453efdca35e7cf39f28eefb6da42"
+    },
+    "n32-regular-fixed-standing-512/case/state/terminal.json": {
+      "bytes": 241,
+      "sha256": "1a891a77c16c45a0f8a952f30f5059d16bd9269c129df2d93c120e547f7b92fa"
+    },
+    "n32-regular-fixed-standing-512/case/state/verified-start.json": {
+      "bytes": 351,
+      "sha256": "4597519564655a393f8859ea24f6382d812c09fce5dd72a4a5d2894621785fb8"
+    },
+    "n32-regular-fixed-standing-512/independent/plan.json": {
+      "bytes": 3582,
+      "sha256": "966bc29f5034490595b6f8ac9aa674d4655628149eb18b51ec0f7db11ea3410d"
+    },
+    "n32-regular-fixed-standing-512/independent/stage/job.json": {
+      "bytes": 2995,
+      "sha256": "55529c8771c24f5c21c2ddad66652f484688749b840d8fc985423080bc7d1785"
+    },
+    "n32-regular-fixed-standing-512/independent/state/outputs/review.json": {
+      "bytes": 2905,
+      "sha256": "fb6360b410f4c784b598c6bd2565942e90cd7f365d6ab26aaa74bb988458bd69"
+    },
+    "n32-regular-fixed-standing-512/independent/state/result.json": {
+      "bytes": 418,
+      "sha256": "d110f343326caa6e5d84e19a86cdf0dde581ce099fdb608fc8cc1e3d5984c480"
+    },
+    "n32-regular-fixed-standing-512/independent/state/terminal.json": {
+      "bytes": 197,
+      "sha256": "1f6932b67e2a370337b906b7dc3f0d63b198f469744968e91c07aa55f0b2272a"
+    },
+    "n32-regular-fixed-travelling-512/case/native.json": {
+      "bytes": 5191,
+      "sha256": "206e83874c5194d23163f3b0de7f64fe04e3f33a94826d91d2ed278838b6328f"
+    },
+    "n32-regular-fixed-travelling-512/case/plan.json": {
+      "bytes": 724,
+      "sha256": "af5bcd18de217cc9d4a1ce0a18c5c67f65fc5b17fc06f464d7a28013ba4dfbff"
+    },
+    "n32-regular-fixed-travelling-512/case/stage/case.json": {
+      "bytes": 721,
+      "sha256": "8459471732535ef906d5e4f6543d7723d7f78838551de8a394fab36b4aec9b8e"
+    },
+    "n32-regular-fixed-travelling-512/case/stage/reana.yaml": {
+      "bytes": 931,
+      "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+    },
+    "n32-regular-fixed-travelling-512/case/state/inputs.json": {
+      "bytes": 1132,
+      "sha256": "79359f3d8d389a24382268a669ad393c28d47b27bfdb86f50b5e517bbf7e325f"
+    },
+    "n32-regular-fixed-travelling-512/case/state/native.gz": {
+      "bytes": 14446872,
+      "sha256": "5fd3baade161add1e8d0e6f1131fec82baa1cf584cdb077df67c257432f9b12a"
+    },
+    "n32-regular-fixed-travelling-512/case/state/outputs/result.json": {
+      "bytes": 4159,
+      "sha256": "373a9ca77562e53aaa04d529e566e66294a98f9681d2b843d3691da05375c972"
+    },
+    "n32-regular-fixed-travelling-512/case/state/outputs/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "n32-regular-fixed-travelling-512/case/state/result.json": {
+      "bytes": 570,
+      "sha256": "bb3389027e094b429fa20c6c231cda499019d7cdef0a53020c43e39554350be6"
+    },
+    "n32-regular-fixed-travelling-512/case/state/terminal.json": {
+      "bytes": 245,
+      "sha256": "cb6c118a19a5d40ff426f32b614be3a68eb34ff9d2e1c8bf61e841ebd324a040"
+    },
+    "n32-regular-fixed-travelling-512/case/state/verified-start.json": {
+      "bytes": 352,
+      "sha256": "bcd31e578a58d09f651f74ebdf04ea5cd223820209c75d5cdcb5e76ada052c0f"
+    },
+    "n32-regular-fixed-travelling-512/independent/plan.json": {
+      "bytes": 3675,
+      "sha256": "468be5fe446d2682208652e3d0e481b39d539f5d848c2a1ec9c7cc0e3b1ad01e"
+    },
+    "n32-regular-fixed-travelling-512/independent/stage/job.json": {
+      "bytes": 2995,
+      "sha256": "5d4ef93e604a23fa7320c4f504081cf2d8b8bb70e0835d3fae336d950ee0bb09"
+    },
+    "n32-regular-fixed-travelling-512/independent/state/outputs/review.json": {
+      "bytes": 2946,
+      "sha256": "ced43bc377a098b1dfd441d4d9dc6bc3f744ed6676445fdb15f0c33bac385bc1"
+    },
+    "n32-regular-fixed-travelling-512/independent/state/result.json": {
+      "bytes": 418,
+      "sha256": "a22b90aa8d7683b40e16d8fa51291a18a557cd7891bfaba4cce7751e3e70221f"
+    },
+    "n32-regular-fixed-travelling-512/independent/state/terminal.json": {
+      "bytes": 197,
+      "sha256": "5ccfd4a6755e5d121e30bd56c82cbba3899d9ecf7b0ae953e0b56df731f0bf6b"
+    },
+    "n32-regular-rigid-standing-512/case/native.json": {
+      "bytes": 5461,
+      "sha256": "2d51717c18d3410bdda763730d43347d2f2f78f0b973ded94585c9c833215505"
+    },
+    "n32-regular-rigid-standing-512/case/plan.json": {
+      "bytes": 724,
+      "sha256": "0e59d3577c90d3de1de28dc32b8f937bcc11f8b07f2cb170364e51b951643d0c"
+    },
+    "n32-regular-rigid-standing-512/case/stage/case.json": {
+      "bytes": 717,
+      "sha256": "4addd3b26af73a76771f598db8b497a7376ff8ba4edbb1cb55d8fab0edd47696"
+    },
+    "n32-regular-rigid-standing-512/case/stage/reana.yaml": {
+      "bytes": 931,
+      "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+    },
+    "n32-regular-rigid-standing-512/case/state/inputs.json": {
+      "bytes": 1132,
+      "sha256": "1efbc771dc6b021faef0a5930ea5dbb335880c2775e82347a81ac1b5ffe6dc51"
+    },
+    "n32-regular-rigid-standing-512/case/state/native.gz": {
+      "bytes": 15463065,
+      "sha256": "4a71e164880899dbc31e7264598c80902b1377e37a806ef2dcc6f76bbee218ae"
+    },
+    "n32-regular-rigid-standing-512/case/state/outputs/result.json": {
+      "bytes": 4430,
+      "sha256": "63a30b28649cb5338afbc8af4a69410b87bdb885a8254714700cdceb0490a6f8"
+    },
+    "n32-regular-rigid-standing-512/case/state/outputs/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "n32-regular-rigid-standing-512/case/state/result.json": {
+      "bytes": 553,
+      "sha256": "d1a5b413b7f2e062e1c80e8c2a26be30e306963ddeec746b25e8f183dc149a79"
+    },
+    "n32-regular-rigid-standing-512/case/state/terminal.json": {
+      "bytes": 211,
+      "sha256": "e162ee78052f438565af19d509c8252bfd35a6af6e9f0e87b9f971da52e62fcd"
+    },
+    "n32-regular-rigid-standing-512/case/state/verified-start.json": {
+      "bytes": 336,
+      "sha256": "5e6b92403f1e4a7a6d478d1c57ad9051bf0af9021e92a2c8fb325fc87af32bd3"
+    },
+    "n32-regular-rigid-standing-512/independent/plan.json": {
+      "bytes": 3861,
+      "sha256": "1cd763e171b436ba233694b35006d3c42e6840de0034e841df317686ae8b41f9"
+    },
+    "n32-regular-rigid-standing-512/independent/stage/job.json": {
+      "bytes": 2995,
+      "sha256": "253c93a5c9b417d45a6dc44a11cce07f5ac2d05d4fcbd4a6a869ce9fc9b4893b"
+    },
+    "n32-regular-rigid-standing-512/independent/state/outputs/review.json": {
+      "bytes": 2922,
+      "sha256": "efd2fc94cccb493381161e39cc3239269125f732117821425172e9690df6506c"
+    },
+    "n32-regular-rigid-standing-512/independent/state/result.json": {
+      "bytes": 418,
+      "sha256": "18ac2859d5e6554a9db8e607c962e41055e3df6fd148f101d302377fe4593b0a"
+    },
+    "n32-regular-rigid-standing-512/independent/state/terminal.json": {
+      "bytes": 197,
+      "sha256": "eeed6ac8a6503388405e58256f1d9b8108917f10c4eeca57cfd18fd0094c0949"
+    }
+  },
+  "schema": "openmhd-c02-regular32-reviewed-endpoints-v1"
+}

@@ -1,0 +1,259 @@
+{
+  "archive": {
+    "bytes": 69794,
+    "sha256": "9348b9538ef94bb94d3c8f00ddf747eaaa7e8053f72c4be9691de8ef38d5f064"
+  },
+  "coupled_regular": "29f00a58-c70b-4a62-b0d2-2d2de8b2d655",
+  "full_C02_qualified": false,
+  "members": {
+    "coupled-regular-refusal/native.json": {
+      "bytes": 2052,
+      "sha256": "e514cb66561c457faa420fad626da608d0a2f9fd75c30f7c98fc3159cb999291"
+    },
+    "coupled-regular-refusal/stage/case.json": {
+      "bytes": 651,
+      "sha256": "642e92964314e183dbae2e9a5516953ceb82c36d73a540b06b4fd74ca93983a6"
+    },
+    "coupled-regular-refusal/state/outputs/stderr.txt": {
+      "bytes": 60,
+      "sha256": "4c6cd60b1d3ec1d5c90997da16c2e243940f48b28751cbeaaaa16ebbafdfd17d"
+    },
+    "coupled-regular-refusal/state/result.json": {
+      "bytes": 557,
+      "sha256": "f402f91125e5d30819b407b202ba70b8f74c6acbaaeb9dfa7ec3b6327d327f27"
+    },
+    "coupled-regular-refusal/state/terminal.json": {
+      "bytes": 217,
+      "sha256": "39f579278b068e0e801a3fb50e22808a96de8eb3019ac7897572b91a15c9de10"
+    },
+    "jitter/analysis.json": {
+      "bytes": 2199,
+      "sha256": "00ec35268f0b91a30afd1033de22410ec3a54978a3edf6db718ff7174d3bc368"
+    },
+    "jitter/plan.json": {
+      "bytes": 450,
+      "sha256": "69940edf9765c0897ce4640fbe090a0e6779d4b68c1e4f58f963cf9c80f9cdc8"
+    },
+    "jitter/stage/case.json": {
+      "bytes": 649,
+      "sha256": "4e3f6fb79d984452482e617ee01675f47d0df9e62b52686a7c072165f2ff8feb"
+    },
+    "jitter/stage/catalog.txt": {
+      "bytes": 87225,
+      "sha256": "6ce0a13752ebd0a0841f584242e87e58364bef95fd7b80aeba2741db1e630d51"
+    },
+    "jitter/stage/reana.yaml": {
+      "bytes": 837,
+      "sha256": "38bea394c33329ac5ab36839f3f68b81268edf01a7bddc6e95d8924c7685c9a4"
+    },
+    "jitter/stage/run.py": {
+      "bytes": 2434,
+      "sha256": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+    },
+    "jitter/state/inputs.json": {
+      "bytes": 723,
+      "sha256": "04ec6b8750507358e2623d7ca037bfee2d27051887e44c67a01211d6ba3c4fbb"
+    },
+    "jitter/state/native.gz": {
+      "bytes": 14304,
+      "sha256": "df0207455b818e05bbcb9bb1f01feb533bda2619273383d0c40108db0783dcbd"
+    },
+    "jitter/state/outputs/result.json": {
+      "bytes": 1313,
+      "sha256": "192e91d14d17d2325af0f5a49318655ebfbee332cdb4f235ed25d095775992a8"
+    },
+    "jitter/state/outputs/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "jitter/state/result.json": {
+      "bytes": 555,
+      "sha256": "18eeab43f43d10036b0d32e5abbf2aaa10f12b421c51eac29a36117ef5ca655f"
+    },
+    "jitter/state/terminal.json": {
+      "bytes": 215,
+      "sha256": "1aa5ab3844eab5b4781548ed25d8da6afe82c91d057280dd078316d3dd4cacd2"
+    },
+    "jitter/state/verified-start.json": {
+      "bytes": 337,
+      "sha256": "691645689d64592b501f5a261fefa4f3267acf72d5b3ff8014dc5f67f10a3ed9"
+    },
+    "regular/analysis.json": {
+      "bytes": 2285,
+      "sha256": "8a9f75455fedbf43ff285dbb8c88a08bbdee700cd39d09a8646c6fcf215d3c15"
+    },
+    "regular/plan.json": {
+      "bytes": 450,
+      "sha256": "93255ff8f64ffe043ca7695fd44d5c348b039129517bfa4d5579df521c89820d"
+    },
+    "regular/stage/case.json": {
+      "bytes": 718,
+      "sha256": "ed8dc3601092f8ea5ebf10b3b0a986fe24bb9a112bce08b422c620d57323fd25"
+    },
+    "regular/stage/catalog.txt": {
+      "bytes": 67356,
+      "sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3"
+    },
+    "regular/stage/reana.yaml": {
+      "bytes": 837,
+      "sha256": "38bea394c33329ac5ab36839f3f68b81268edf01a7bddc6e95d8924c7685c9a4"
+    },
+    "regular/stage/run.py": {
+      "bytes": 2434,
+      "sha256": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+    },
+    "regular/state/inputs.json": {
+      "bytes": 723,
+      "sha256": "f4a4164ab17e20b8bdb3cdb9483430780bd05931cd77129a82582f3840137d55"
+    },
+    "regular/state/native.gz": {
+      "bytes": 10898,
+      "sha256": "b39f612935c543c30c1bc661ade85148cf0551cd795984fc2f0e4e5cc3502372"
+    },
+    "regular/state/outputs/result.json": {
+      "bytes": 1389,
+      "sha256": "cbec7d0e6d1648a09ec7ac5548f34c3bd251348fb5a13a0b6a7b783bed478ad3"
+    },
+    "regular/state/outputs/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "regular/state/result.json": {
+      "bytes": 554,
+      "sha256": "9256e2175f60f41ab679aca3e66ef081d31734432c3c164fccf55d46c218a5a6"
+    },
+    "regular/state/terminal.json": {
+      "bytes": 213,
+      "sha256": "e19c5072ba1debb7981189eef0b34250712edc20391500f1860d5a00581fb76f"
+    },
+    "regular/state/verified-start.json": {
+      "bytes": 337,
+      "sha256": "7fca66841ee3413d4c7f3a470eefa85b3a12634eedb25480e6681d4c26cfcbfa"
+    }
+  },
+  "results": {
+    "jitter": {
+      "case": {
+        "args": [
+          "event-clock",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128"
+        ],
+        "binary": "132674204baec4fc19e0a714ac1474b5b6d80b949926abe09297434d51f7bb5d",
+        "build": "36975cce-aafb-4a0b-91bf-8050886a932b",
+        "cap_count": 128,
+        "catalog_sha256": "6ce0a13752ebd0a0841f584242e87e58364bef95fd7b80aeba2741db1e630d51",
+        "key": "n8-jitter-initial-event-clock",
+        "mesh": "jitter",
+        "motion": "deforming",
+        "n": 8,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 1800,
+        "source": "073028f6ccf2cc592eb6dcb698ff45e6bfe4051d",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "hydromagnetic_evolution_executed": false,
+      "timing": 1670.8328261882998,
+      "trace": {
+        "duration": 0.0020879784524408156,
+        "face_components": 4068,
+        "held_clouds": 8,
+        "interior_components": 7,
+        "levels": {
+          "10": 1038,
+          "8": 270,
+          "9": 526
+        },
+        "stage_ticks": [
+          179543,
+          364847,
+          524288,
+          579280,
+          613450,
+          807050,
+          887149,
+          900621
+        ]
+      },
+      "workflow": {
+        "inputs": "04ec6b8750507358e2623d7ca037bfee2d27051887e44c67a01211d6ba3c4fbb",
+        "outputs": {
+          "result.json": {
+            "bytes": 1313,
+            "sha256": "192e91d14d17d2325af0f5a49318655ebfbee332cdb4f235ed25d095775992a8"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "spec": "38bea394c33329ac5ab36839f3f68b81268edf01a7bddc6e95d8924c7685c9a4",
+        "uuid": "53ab946d-9593-4da1-b747-da9ea1bc0e82",
+        "workflow": "openmhd-c02-initial-clock-jitter-4e3f6fb79d98.1"
+      }
+    },
+    "regular": {
+      "case": {
+        "args": [
+          "geometry-clock",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128"
+        ],
+        "binary": "de9db98a275fc7125451ef9c6db1870c76a2fb6e95f9f6e06d28ee0ef9f9c538",
+        "build": "070873d7-250a-4d36-b100-726c87366e41",
+        "cap_count": 128,
+        "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+        "coupled_refusal": "29f00a58-c70b-4a62-b0d2-2d2de8b2d655",
+        "key": "n8-regular-initial-geometry-clock",
+        "mesh": "regular",
+        "motion": "deforming",
+        "n": 8,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 1800,
+        "source": "dc7795d3fb3d8af95d0ed8b20acf8b8e5743c00a",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "hydromagnetic_evolution_executed": false,
+      "timing": 284.75940337893553,
+      "trace": {
+        "duration": 0.0020879784524408156,
+        "face_components": 3036,
+        "held_clouds": 1,
+        "interior_components": 0,
+        "levels": {
+          "10": 1024,
+          "8": 256,
+          "9": 512
+        },
+        "stage_ticks": [
+          524288
+        ]
+      },
+      "workflow": {
+        "inputs": "f4a4164ab17e20b8bdb3cdb9483430780bd05931cd77129a82582f3840137d55",
+        "outputs": {
+          "result.json": {
+            "bytes": 1389,
+            "sha256": "cbec7d0e6d1648a09ec7ac5548f34c3bd251348fb5a13a0b6a7b783bed478ad3"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "spec": "38bea394c33329ac5ab36839f3f68b81268edf01a7bddc6e95d8924c7685c9a4",
+        "uuid": "b3f96d28-33d0-425c-8703-91f2aa32e58e",
+        "workflow": "openmhd-c02-pure-geometry-clock-ed8dc3601092.1"
+      }
+    }
+  },
+  "schema": "openmhd-c02-first-shear-clocks-v1"
+}

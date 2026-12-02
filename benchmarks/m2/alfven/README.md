@@ -242,6 +242,14 @@ from 98.88% of the analytic value to 85.47%, with a final phase lag of
 order and finest-error comparisons.
 [Full original trace and both independent reviews](../../../tests/reference/m2c_oblique_wave/c02-rigid-standing-1024-06821edea9/verification.json)
 
+Three more $32^3$ endpoints at the $T/512$ cap passed the independent
+gas budget, mean-field, positivity, GCL and projection checks. The fixed
+standing and travelling waves had 7.94% and 15.03% relative magnetic
+error. The repaired rigid standing wave reached 14.40%, with maximum
+normalized stage GCL residual $9.095\times10^{-13}$. The case records
+identify the original fixed runs and the separate repaired rigid build.
+[Original traces and three endpoint reviews](../../../tests/reference/m2c_oblique_wave/c02-regular32-endpoints-20261202/verification.json)
+
 The original travelling and standing rigid $32^3$ runs with the
 $T/512$ cap both stopped after 154 accepted steps at time 0.0803872.
 The same lowest-ID cell exceeded the normalized GCL limit of $10^{-12}$
@@ -472,6 +480,21 @@ A fluid branch checks the certificate's velocity words against the
 accepted state. A coupled stage at the cubic start still needs a
 validated path derivative and a consistent magnetic reconstruction.
 [Original initialization refusal](../../../tests/reference/m2c_oblique_wave/c02-regular-shear-start-073028f6cc/verification.json)
+
+REANA completed both initial $8^3$ shear clocks on the registered
+$T/128$ interval. The jittered case constructed the coupled initial
+state and applied its CFL bound before planning.
+
+| Catalog | Positive face components | Rounded witness clouds | Intervals at levels 8 / 9 / 10 | Native time |
+| --- | ---: | ---: | ---: | ---: |
+| Regular geometry | 3,036 | 1 | 256 / 512 / 1,024 | 284.8 s |
+| Jittered coupled initial state | 4,068 | 8 | 270 / 526 / 1,038 | 1,670.8 s |
+
+The archive audit checks each rounded stage against the printed root
+bounds and reconstructs the three schedules with their guard knots.
+Seven jittered components have a bound inside the macro interval.
+The measurements stop before the first physical step.
+[Clock traces and verified input receipts](../../../tests/reference/m2c_oblique_wave/c02-first-shear-clocks-20261202/verification.json)
 
 ### Measuring an evolved wave on its final mesh
 
