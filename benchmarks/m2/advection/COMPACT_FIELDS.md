@@ -455,6 +455,11 @@ observed output.
 [REANA driver](../../../reana/m2c_characteristic_box.py) ·
 [Trajectory and output review](../../../reana/m2c_characteristic_review.py).
 
+The first two frozen builds passed formatting and stopped at strict
+Clippy. The fixes give each weighted-fit column its own allocation
+and check the complete shared metric record before assembling the
+cubic map. [Original terminal build records](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-build-attempts.json).
+
 F02 remains open against the registered sphere and tube rules. C01
 physical evolution is gated on F02 and the coupled-stage review.
 [Coupled-stage review](../../../docs/galaxy/M2C_C01_STAGE_REVIEW.md).
