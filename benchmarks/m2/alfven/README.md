@@ -476,6 +476,29 @@ for repeated vector capacity. The revised fit allocates each QR column
 separately. The reader inputs have identical bytes across that revision.
 [Original build and reader receipts](../../../tests/reference/m2c_oblique_wave/c02-face-preflight-history-20261202/verification.json)
 
+The revised REANA build passed formatting, strict Clippy, release
+compilation and test discovery. Three separate tests passed. They cover
+exact quadratic face averages with varying cell covariances, a changed
+shared physical flux with byte-identical restart, and the original compact
+donor restart.
+[Revised build and test receipts](../../../tests/reference/m2c_oblique_wave/c02-quadratic-face-controls-661fe267b4/verification.json)
+
+All four independent comparisons reproduced their original 4,096 initial
+cell records. The traces used zero fallbacks. Each measured phase-rate error
+fell, and the magnitude of the finite-volume amplitude rate rose in every
+case. The rates and phase-rate errors below are in inverse code time.
+
+| Wave and motion | Limited linear target | Quadratic target | Limited linear phase error | Quadratic phase error |
+| --- | ---: | ---: | ---: | ---: |
+| Standing, fixed | +0.416 | +0.535 | 2.998 | 2.493 |
+| Travelling, fixed | −2.998 | −3.859 | 3.141 | 0.756 |
+| Standing, rigid | −1.967 | −2.746 | 2.873 | 1.915 |
+| Travelling, rigid | −4.638 | −5.926 | 3.021 | 0.182 |
+
+The travelling-wave target damping increased by 28.8% on the fixed mesh and
+27.8% on the rigid mesh. The opt-in profile remains a measured comparator.
+[Native traces, independent review and paired original rates](../../../tests/reference/m2c_oblique_wave/c02-quadratic-face-rates-661fe267b4/verification.json)
+
 ### Cost of the screened solve
 
 Each Krylov iteration in the screened induction solve applies the shared-face
