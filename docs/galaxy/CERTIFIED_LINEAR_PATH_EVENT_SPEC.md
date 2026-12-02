@@ -362,9 +362,13 @@ vertices on a line would include a nonextreme middle vertex. The returned
 components retain whether each endpoint has positive area.
 
 This owner-local reference has explicit minor, root-occurrence and basis-check
-limits. The winding-chart pairing between owners, physical stage selection,
-interval-width verification, independent checker and the coupled refinement
-gates remain to be implemented for this interface.
+limits. `choose_component_stage` checks the CL5 bracket widths and compares
+clock candidates to the two algebraic endpoints. Reflection of one defining
+polynomial gives an exact equality test for a midpoint tie. Selection checks
+strict interior membership for the nominal tick, the rounded elapsed argument
+and the rounded absolute argument. The supplied geometry query must confirm
+positive area on the materialized cloud. The winding-chart pairing between
+owners, independent checker and coupled refinement gates remain open.
 
 ## 5. Candidate clock and compulsory physical interior stages
 

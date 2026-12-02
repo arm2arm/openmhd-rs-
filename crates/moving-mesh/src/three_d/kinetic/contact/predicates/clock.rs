@@ -1,4 +1,5 @@
-//! Physical timestep placement for a certified transient triangle (CL6).
+//! Physical timestep placement inside a certified positive face component (CL6).
+mod face_presence;
 mod partition;
 pub use partition::MacroPartition3;
 #[cfg(test)]
@@ -348,69 +349,87 @@ impl<'a> Window<'a> {
         let stride = 1u64 << (self.bits - clock.bits);
         let first = (a.lower / stride + 1) as u32;
         let last = (b.upper.div_ceil(stride) - 1) as u32;
-        let mut report = FaceClockSelection3 {
-            chosen: None,
-            rejected: Vec::new(),
-        };
-        if first > last {
-            return Ok(report);
-        }
-        let mut lo = first;
-        let mut hi = last + 1;
-        while lo < hi {
-            let mid = lo + (hi - lo) / 2;
-            if self.sum_cmp(&D::dyadic(u64::from(2 * mid), clock.bits))? == Ordering::Less {
-                hi = mid;
-            } else {
-                lo = mid + 1;
-            }
-        }
-        let (mut left, mut right) = (
-            lo.checked_sub(1).filter(|&k| k >= first),
-            (lo <= last).then_some(lo),
-        );
         let start = D::from_f64(clock.start);
         let duration = D::from_f64(clock.duration);
-        while left.is_some() || right.is_some() {
-            let take_left = match (left, right) {
-                (Some(l), Some(r)) => {
-                    self.sum_cmp(&D::dyadic(u64::from(l + r), clock.bits))? != Ordering::Greater
+        nearest_stage(
+            clock,
+            first,
+            last,
+            |q| self.sum_cmp(q),
+            |t| {
+                if !allowed(t.tick) {
+                    return Ok(Err(MissedStage3::OutsideLocalGrid));
                 }
-                (Some(_), None) => true,
-                _ => false,
-            };
-            let tick = if take_left {
-                let k = left.unwrap();
-                left = k.checked_sub(1).filter(|&v| v >= first);
-                k
-            } else {
-                let k = right.unwrap();
-                right = (k < last).then_some(k + 1);
-                k
-            };
-            let t = clock.stage(tick)?;
-            if !allowed(tick) {
-                report.rejected.push((t, MissedStage3::OutsideLocalGrid));
-                continue;
+                let elapsed = D::from_f64(t.elapsed_arg);
+                let absolute = D::from_f64(t.time_arg).sub(&start)?;
+                if !self.contains_elapsed(&elapsed, &duration)?
+                    || !self.contains_elapsed(&absolute, &duration)?
+                {
+                    return Ok(Err(MissedStage3::TimeOutsideComponent));
+                }
+                Ok(cloud(t)?.ok_or(MissedStage3::CloudFaceAbsent))
+            },
+        )
+    }
+}
+
+/// Search by exact distance to the component midpoint, breaking ties
+/// toward the smaller clock word. The caller tests its own time and cloud.
+fn nearest_stage<T>(
+    clock: DyadicClock3,
+    first: u32,
+    last: u32,
+    sum_cmp: impl Fn(&D) -> Result<Ordering>,
+    mut inspect: impl FnMut(StageTime3) -> Result<std::result::Result<T, MissedStage3>>,
+) -> Result<FaceClockSelection3<T>> {
+    let mut report = FaceClockSelection3 {
+        chosen: None,
+        rejected: Vec::new(),
+    };
+    if first > last {
+        return Ok(report);
+    }
+    let mut lo = first;
+    let mut hi = last + 1;
+    while lo < hi {
+        let mid = lo + (hi - lo) / 2;
+        if sum_cmp(&D::dyadic(u64::from(2 * mid), clock.bits))? == Ordering::Less {
+            hi = mid;
+        } else {
+            lo = mid + 1;
+        }
+    }
+    let (mut left, mut right) = (
+        lo.checked_sub(1).filter(|&k| k >= first),
+        (lo <= last).then_some(lo),
+    );
+    while left.is_some() || right.is_some() {
+        let take_left = match (left, right) {
+            (Some(l), Some(r)) => {
+                sum_cmp(&D::dyadic(u64::from(l + r), clock.bits))? != Ordering::Greater
             }
-            let elapsed = D::from_f64(t.elapsed_arg);
-            let absolute = D::from_f64(t.time_arg).sub(&start)?;
-            if !self.contains_elapsed(&elapsed, &duration)?
-                || !self.contains_elapsed(&absolute, &duration)?
-            {
-                report
-                    .rejected
-                    .push((t, MissedStage3::TimeOutsideComponent));
-                continue;
-            }
-            if let Some(evidence) = cloud(t)? {
+            (Some(_), None) => true,
+            _ => false,
+        };
+        let tick = if take_left {
+            let k = left.unwrap();
+            left = k.checked_sub(1).filter(|&v| v >= first);
+            k
+        } else {
+            let k = right.unwrap();
+            right = (k < last).then_some(k + 1);
+            k
+        };
+        let t = clock.stage(tick)?;
+        match inspect(t)? {
+            Ok(evidence) => {
                 report.chosen = Some((t, evidence));
                 break;
             }
-            report.rejected.push((t, MissedStage3::CloudFaceAbsent));
+            Err(reason) => report.rejected.push((t, reason)),
         }
-        Ok(report)
     }
+    Ok(report)
 }
 
 impl TransientTriangle3<'_> {

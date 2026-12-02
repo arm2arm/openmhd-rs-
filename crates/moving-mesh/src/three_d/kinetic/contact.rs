@@ -678,6 +678,64 @@ mod tests {
     }
 
     #[test]
+    fn topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie() {
+        use super::predicates::clock::{DyadicClock3, MissedStage3};
+        let peer = generator(8, [0.625, 0.625, 0.125]);
+        let key = OwnerConstraint3::Neighbour(peer.id, Image3::ZERO);
+        let path = clipped_box_path([0.125; 3], peer, [0., 0., 0.75]);
+        let topology = path.face_topology(TOPOLOGY_LIMITS).unwrap();
+        let clock = DyadicClock3::new(0.125, 1., 1.).unwrap();
+        let center = clock.ticks() / 2;
+        let selection = topology
+            .choose_component_stage(key, 0, clock, |time| {
+                let frame = path.at(u64::from(time.tick), time.fraction_bits)?;
+                let positive = frame.contact(key)?.dimension() == Some(2);
+                Ok((time.tick != center && positive).then_some(time.tick))
+            })
+            .unwrap();
+        assert_eq!(
+            selection.rejected,
+            [(clock.stage(center).unwrap(), MissedStage3::CloudFaceAbsent)]
+        );
+        assert_eq!(
+            selection.chosen,
+            Some((clock.stage(center - 1).unwrap(), center - 1))
+        );
+        assert!(
+            clock
+                .branch(8, &[center - 1])
+                .unwrap()
+                .contains(&(center - 1))
+        );
+    }
+
+    #[test]
+    fn topology_clock_reports_a_positive_component_between_all_physical_ticks() {
+        use super::predicates::clock::DyadicClock3;
+        let peer = generator(8, [0.75, 0.625, 0.5625]);
+        let key = OwnerConstraint3::Neighbour(peer.id, Image3::ZERO);
+        let path = clipped_box_path(
+            [0.09375 + 2.0_f64.powi(-52), 0.0625, 0.125],
+            peer,
+            [0., 0., 0.1875],
+        );
+        let topology = path
+            .face_topology(topology::FaceTopologyLimits3 {
+                fraction_bits: 60,
+                ..TOPOLOGY_LIMITS
+            })
+            .unwrap();
+        assert_eq!(topology.components()[&key].len(), 1);
+        let clock = DyadicClock3::new(0., 1., 1.).unwrap();
+        let selection = topology
+            .choose_component_stage::<()>(key, 0, clock, |_| {
+                panic!("there is no eligible clock tick inside this positive component")
+            })
+            .unwrap();
+        assert!(selection.chosen.is_none() && selection.rejected.is_empty());
+    }
+
+    #[test]
     fn topology_rejects_exhausted_minor_root_and_basis_budgets() {
         let path = clipped_box_path(
             [0.125; 3],

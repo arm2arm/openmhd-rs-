@@ -49,11 +49,26 @@ pub struct FacePresenceComponent3 {
 
 #[derive(Debug)]
 pub struct OwnerFaceTopology3 {
-    pub fraction_bits: u8,
+    pub(super) fraction_bits: u8,
+    pub(super) duration: f64,
     pub minor_count: usize,
     pub persistent_minors: usize,
-    pub events: Vec<FaceTopologyEvent3>,
-    pub components: BTreeMap<OwnerConstraint3, Vec<FacePresenceComponent3>>,
+    pub(super) events: Vec<FaceTopologyEvent3>,
+    pub(super) components: BTreeMap<OwnerConstraint3, Vec<FacePresenceComponent3>>,
+}
+
+impl OwnerFaceTopology3 {
+    pub fn fraction_bits(&self) -> u8 {
+        self.fraction_bits
+    }
+
+    pub fn events(&self) -> &[FaceTopologyEvent3] {
+        &self.events
+    }
+
+    pub fn components(&self) -> &BTreeMap<OwnerConstraint3, Vec<FacePresenceComponent3>> {
+        &self.components
+    }
 }
 
 impl KineticCellPath3 {
@@ -89,6 +104,7 @@ impl KineticCellPath3 {
         let components = inventory.classify(&mut events)?;
         Ok(OwnerFaceTopology3 {
             fraction_bits: limits.fraction_bits,
+            duration: self.duration,
             minor_count: count,
             persistent_minors: inventory.persistent_minors,
             events,
