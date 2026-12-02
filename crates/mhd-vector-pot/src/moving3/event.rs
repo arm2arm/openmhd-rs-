@@ -5,8 +5,8 @@ use super::{
     ledger::HeunFaceLedger3,
 };
 use moving_mesh::three_d::{
-    Domain3, FaceKey3, Generator3, GeometryEpoch3, GeometryError3, IndexedPeriodicFaces3,
-    ValidatedGeometry3, Vec3,
+    Domain3, FaceKey3, Generator3, GeometryEpoch3, GeometryError3, HalfSpaceOracle3,
+    IndexedPeriodicFaces3, ValidatedGeometry3, Vec3,
     kinetic::{
         clock::{DyadicClock3, HeunInterval3},
         contact::{KineticPeriodicIndex3, PeriodicFaceWitness3, topology::FaceTopologyLimits3},
@@ -59,11 +59,20 @@ impl CertifiedEventPlan3 {
     }
 
     fn refinement_ticks(&self, level: u8) -> Result<Vec<u32>> {
-        let mut ticks = Vec::new();
+        let mut components = BTreeSet::new();
+        let mut ticks = BTreeSet::new();
         for witness in &self.witnesses {
-            ticks.extend(witness.refinement_knots(self.clock, level)?);
+            // Every face retains its compulsory sample. Components with
+            // identical brackets and sample ticks generate identical guards.
+            if components.insert((
+                witness.root_bounds,
+                witness.root_fraction_bits,
+                witness.stage.tick,
+            )) {
+                ticks.extend(witness.refinement_knots(self.clock, level)?);
+            }
         }
-        Ok(ticks)
+        Ok(ticks.into_iter().collect())
     }
 
     pub fn refinement_intervals(&self, level: u8) -> Result<usize> {
@@ -222,10 +231,14 @@ impl PeriodicMhd3 {
         witnesses: &[u32],
     ) -> Result<FrozenEventBranch3<'_>> {
         let original = self.geometry();
-        if original.cells().len() > 512 || clock.stage(0)?.time_arg.to_bits() != self.time.to_bits()
-        {
-            return Err("event branch owner limit or initial clock mismatch".into());
+        if original.cells().len() > HalfSpaceOracle3::MAX_INDEXED_GENERATORS {
+            return Err(GeometryError3::TooManyGenerators {
+                count: original.cells().len(),
+                limit: HalfSpaceOracle3::MAX_INDEXED_GENERATORS,
+            }
+            .into());
         }
+        self.check_event_start(clock)?;
         let knots = clock.branch(level, witnesses)?;
         let sites = frozen_periodic_cloud3(original, &self.velocity, 0.)?;
         if !original.cells().iter().zip(&sites).all(|(c, s)| {

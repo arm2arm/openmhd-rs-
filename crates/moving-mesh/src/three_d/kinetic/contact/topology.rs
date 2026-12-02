@@ -74,6 +74,39 @@ impl OwnerFaceTopology3 {
     pub fn components(&self) -> &BTreeMap<OwnerConstraint3, Vec<FacePresenceComponent3>> {
         &self.components
     }
+
+    /// The indexed pairer uses completed positive components. For each
+    /// endpoint keep its isolator and the same algebraic authority that the
+    /// full event uses for root comparisons.
+    pub(crate) fn retain_component_endpoints(mut self) -> Self {
+        let mut used = vec![false; self.events.len()];
+        for component in self.components.values().flatten() {
+            used[component.start] = true;
+            used[component.end] = true;
+        }
+
+        let old_events = std::mem::take(&mut self.events);
+        let mut renumber = vec![0; old_events.len()];
+        for (i, mut event) in old_events.into_iter().enumerate() {
+            if !used[i] {
+                continue;
+            }
+            renumber[i] = self.events.len();
+            event.positive_faces.clear();
+            if event.bounds[0] == event.bounds[1] {
+                event.members = Vec::new();
+            } else {
+                event.members.truncate(1);
+                event.members.shrink_to_fit();
+            }
+            self.events.push(event);
+        }
+        for component in self.components.values_mut().flatten() {
+            component.start = renumber[component.start];
+            component.end = renumber[component.end];
+        }
+        self
+    }
 }
 
 impl KineticCellPath3 {

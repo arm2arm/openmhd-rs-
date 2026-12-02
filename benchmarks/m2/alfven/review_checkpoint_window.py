@@ -151,8 +151,8 @@ def read_schedule(stream, case, owners, start, parent_sha):
     row = plan_row()
     require(len(row) == 3 and row[0] == b"EVENT_PLAN", "native event plan header")
     components, clouds = map(int, row[1:])
-    require(0 <= components <= 100_000 and 0 <= clouds <= 64
-            and (components != 0) <= clouds, "event plan inventory within its released budget")
+    require(components >= 0 and 0 <= clouds <= 64 and (components != 0) <= clouds,
+            "nonnegative component count and bounded rounded cloud inventory")
     required = defaultdict(set)
     keys = set()
     for _ in range(components):

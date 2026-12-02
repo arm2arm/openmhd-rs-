@@ -1,7 +1,7 @@
 //! Pair oriented owner-local face components in the continuous periodic lift.
 use super::{KineticPeriodicIndex3, Result};
 use crate::three_d::{
-    FaceKey3, GeometryError3, HalfSpaceOracle3,
+    FaceKey3, GeometryError3,
     kinetic::{
         clock::{DyadicClock3, MissedStage3, StageTime3},
         contact::{
@@ -50,23 +50,28 @@ impl PeriodicFaceWitness3 {
 }
 
 impl KineticPeriodicIndex3 {
-    /// Build a small-path reference using the complete indexed competitor set
-    /// of each owner. A resource limit rejects the whole certificate.
+    /// Build the complete indexed certificate for each owner. The index
+    /// bounds the catalog size and the per-owner limits bound each proof.
     pub fn paired_face_topology(
         &self,
         max_planes: usize,
         limits: FaceTopologyLimits3,
     ) -> Result<PeriodicFaceTopology3> {
-        if self.sites.len() > HalfSpaceOracle3::MAX_GENERATORS {
-            return Err(GeometryError3::ResourceLimit(
-                "exhaustive event path owners",
-            ));
-        }
-        let owners = crate::parallel::map_indexed(self.sites.len(), NonZeroUsize::MIN, |i| {
-            self.owner_path(i, max_planes)?.face_components(limits)
-        })
-        .into_iter()
-        .collect::<Result<Vec<_>>>()?;
+        let mut owners = Vec::with_capacity(self.sites.len());
+        crate::parallel::visit_ordered(
+            self.sites.len(),
+            NonZeroUsize::new(crate::parallel::team_size()).unwrap(),
+            NonZeroUsize::MIN,
+            |i| {
+                self.owner_path(i, max_planes)?
+                    .face_components(limits)
+                    .map(OwnerFaceTopology3::retain_component_endpoints)
+            },
+            |_, proof| -> Result<()> {
+                owners.push(proof?);
+                Ok(())
+            },
+        )?;
         let mut pending = BTreeMap::<_, [Option<Incidence>; 2]>::new();
         for (i, (owner, proof)) in self.sites.iter().zip(&owners).enumerate() {
             for &constraint in proof.components().keys() {
@@ -175,7 +180,9 @@ impl PeriodicFaceTopology3 {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::three_d::{Boundary3, Domain3, Generator3, Image3, kinetic::frozen_periodic_cloud3};
+    use crate::three_d::{
+        Boundary3, Domain3, Generator3, HalfSpaceOracle3, Image3, kinetic::frozen_periodic_cloud3,
+    };
     use galaxy_types::{CellId, EntityId};
 
     #[test]
@@ -224,5 +231,65 @@ mod tests {
                 .iter()
                 .all(|w| w.stage == stage && w.rejected.is_empty())
         );
+    }
+
+    #[cfg(feature = "large-geometry-budget")]
+    #[test]
+    fn pairs_every_face_on_a_16_cubed_periodic_path() {
+        let n = 16;
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites: Vec<_> = (0..n * n * n)
+            .map(|i| Generator3 {
+                id: CellId::new(EntityId::new(73, i)),
+                position: [i / (n * n), (i / n) % n, i % n].map(|k| (k as f64 + 0.5) / n as f64),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        let speeds = sites.iter().map(|g| (g.id, [2., -1., 0.5])).collect();
+        let clock = DyadicClock3::new(0., 1. / 16., 1.).unwrap();
+        let index = KineticPeriodicIndex3::new(domain, &sites, &speeds, 1. / 16.).unwrap();
+        let topology = crate::parallel::with_threads(4, || {
+            index.paired_face_topology(
+                100_000,
+                FaceTopologyLimits3 {
+                    fraction_bits: 60,
+                    max_minors: 120_000,
+                    max_root_occurrences: 100_000,
+                    max_basis_checks: 50_000_000,
+                },
+            )
+        })
+        .unwrap()
+        .unwrap();
+        assert_eq!(topology.keys().len(), 3 * sites.len());
+        let initial = HalfSpaceOracle3::try_supported_product(domain, &sites)
+            .unwrap()
+            .unwrap();
+        let middle = clock.stage(clock.ticks() / 2).unwrap();
+        let cloud =
+            frozen_periodic_cloud3(initial.geometry(), &speeds, middle.elapsed_arg).unwrap();
+        assert!(cloud.iter().any(|g| g.winding != Image3::ZERO));
+        let geometry = HalfSpaceOracle3::try_supported_product(domain, &cloud)
+            .unwrap()
+            .unwrap();
+        let faces: BTreeMap<_, _> = geometry
+            .geometry()
+            .faces()
+            .iter()
+            .map(|f| (f.key, f.area))
+            .collect();
+        assert!(topology.keys().eq(faces.keys().copied()));
+        let positive = topology
+            .witnesses(clock, |stage, key| {
+                assert_eq!(stage, middle);
+                Ok(faces[&key] > 0.)
+            })
+            .unwrap();
+        assert_eq!(positive.len(), faces.len());
+        assert!(positive.iter().all(|w| w.rejected.is_empty()));
     }
 }

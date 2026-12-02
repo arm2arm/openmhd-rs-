@@ -718,6 +718,23 @@ mod tests {
                 .unwrap()
                 .contains(&(center - 1))
         );
+
+        let compact = topology.retain_component_endpoints();
+        let reselected = compact
+            .choose_component_stage(key, 0, clock, |time| {
+                let frame = path.at(u64::from(time.tick), time.fraction_bits)?;
+                let positive = frame.contact(key)?.dimension() == Some(2);
+                Ok((time.tick != center && positive).then_some(time.tick))
+            })
+            .unwrap();
+        assert_eq!(reselected.chosen, selection.chosen);
+        assert_eq!(reselected.rejected, selection.rejected);
+        assert!(
+            compact
+                .events()
+                .iter()
+                .all(|event| event.members.len() <= 1)
+        );
     }
 
     #[test]
