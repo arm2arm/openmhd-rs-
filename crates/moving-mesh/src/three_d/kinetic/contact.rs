@@ -738,6 +738,70 @@ mod tests {
     }
 
     #[test]
+    fn face_basis_path_matches_exhaustive_components_and_stages() {
+        use super::predicates::clock::{DyadicClock3, StageTime3};
+        let clock = DyadicClock3::new(0.125, 1., 1.).unwrap();
+        let paths = [
+            clipped_box_path(
+                [0.125; 3],
+                generator(8, [0.625, 0.625, 0.125]),
+                [0., 0., 0.75],
+            ),
+            clipped_box_path(
+                [0.09375, 0.0625, 0.125],
+                generator(8, [0.75, 0.625, 0.5625]),
+                [0., 0., 0.125],
+            ),
+            clipped_box_path(
+                [0.125; 3],
+                generator(8, [0.75, 0.75, 0.5]),
+                [-0.125, 0., 0.],
+            ),
+        ];
+        for path in paths {
+            let exhaustive = path
+                .face_topology(TOPOLOGY_LIMITS)
+                .unwrap()
+                .retain_component_endpoints();
+            let bases = path
+                .face_components(TOPOLOGY_LIMITS)
+                .unwrap()
+                .retain_component_endpoints();
+            assert!(0 < bases.minor_count && bases.minor_count < exhaustive.minor_count);
+            assert_eq!(bases.components(), exhaustive.components());
+            assert_eq!(
+                bases
+                    .events()
+                    .iter()
+                    .map(|event| event.bounds)
+                    .collect::<Vec<_>>(),
+                exhaustive
+                    .events()
+                    .iter()
+                    .map(|event| event.bounds)
+                    .collect::<Vec<_>>()
+            );
+            for (&key, spans) in exhaustive.components() {
+                for component in 0..spans.len() {
+                    let witness = |time: StageTime3| {
+                        let cell = path.at(u64::from(time.tick), time.fraction_bits)?;
+                        let has_face = cell.contact(key)?.dimension() == Some(2);
+                        Ok((has_face && time.tick != clock.ticks() / 2).then_some(time.tick))
+                    };
+                    let all = exhaustive
+                        .choose_component_stage(key, component, clock, witness)
+                        .unwrap();
+                    let reduced = bases
+                        .choose_component_stage(key, component, clock, witness)
+                        .unwrap();
+                    assert_eq!(all.chosen, reduced.chosen);
+                    assert_eq!(all.rejected, reduced.rejected);
+                }
+            }
+        }
+    }
+
+    #[test]
     fn topology_clock_reports_a_positive_component_between_all_physical_ticks() {
         use super::predicates::clock::DyadicClock3;
         let peer = generator(8, [0.75, 0.625, 0.5625]);

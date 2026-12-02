@@ -116,20 +116,28 @@ impl KineticCellPath3 {
     /// This reference enumerates all orders of minors of [a_x,a_y,a_z,b].
     /// Roots of different predicates in one bin are ordered algebraically.
     pub fn face_topology(&self, limits: FaceTopologyLimits3) -> Result<OwnerFaceTopology3> {
+        self.classify_topology(limits, MinorScope::Exhaustive)
+    }
+
+    fn classify_topology(
+        &self,
+        limits: FaceTopologyLimits3,
+        scope: MinorScope,
+    ) -> Result<OwnerFaceTopology3> {
         limits.validate()?;
         let count = minor_count(self.indices.len(), limits.max_minors)?;
         let halfspaces = self.predicate_rows(1.0)?;
         let keys: Vec<_> = halfspaces.constraints().collect();
         let mut inventory = MinorInventory::new(&keys, count);
         let mut roots = Vec::new();
-        enumerate_minors(&halfspaces, &mut inventory, &mut roots, limits)?;
+        enumerate_minors(&halfspaces, &mut inventory, &mut roots, limits, scope)?;
         let mut events = event_batches(roots, limits.fraction_bits)?;
         let mut remaining = limits.max_basis_checks;
         let components = inventory.classify(&mut events, &mut remaining)?;
         Ok(OwnerFaceTopology3 {
             fraction_bits: limits.fraction_bits,
             duration: self.duration,
-            minor_count: count,
+            minor_count: inventory.first_open_signs.len(),
             persistent_minors: inventory.persistent_minors,
             basis_checks: limits.max_basis_checks - remaining,
             events,
@@ -164,10 +172,13 @@ impl KineticCellPath3 {
             let reduced = self.restrict_to_possible_contacts(&initial)?;
             let path = reduced.as_ref().unwrap_or(self);
             if minor_count(path.rows.len(), limits.max_minors).is_ok() {
-                return path.face_topology(limits);
+                return path.classify_topology(limits, MinorScope::FaceBases);
             }
             let narrower = path.restrict_by_swept_enclosures(limits.max_minors)?;
-            return narrower.as_ref().unwrap_or(path).face_topology(limits);
+            return narrower
+                .as_ref()
+                .unwrap_or(path)
+                .classify_topology(limits, MinorScope::FaceBases);
         }
         let faces: BTreeSet<_> = self
             .indices
@@ -516,23 +527,40 @@ impl<'a> MinorInventory<'a> {
     }
 }
 
+#[derive(Clone, Copy)]
+enum MinorScope {
+    Exhaustive,
+    FaceBases,
+}
+
 fn enumerate_minors(
     halfspaces: &KineticHalfspaces3,
     inventory: &mut MinorInventory<'_>,
     roots: &mut Vec<TopologyRootMember3>,
     limits: FaceTopologyLimits3,
+    scope: MinorScope,
 ) -> Result<()> {
     use PlaneColumn3::{Offset, X, Y, Z};
     let n = inventory.keys.len();
     let all_columns = [X, Y, Z, Offset];
+    // A vertex basis changes rank at a normal triple's zero. Its
+    // feasibility and active rows change at zeros of the corresponding
+    // augmented quadruples (Cramer slack numerators). These are all the
+    // signs consumed by the phase sweep for positive-area facets.
+    let masks = (1_u8..16)
+        .filter(|mask| matches!(scope, MinorScope::Exhaustive) || matches!(*mask, 0b0111 | 0b1111));
     for order in 1..=4 {
-        let mut row_indices: Vec<_> = (0..order).collect();
-        let masks: Vec<_> = (1_u8..16)
+        let columns_for_order: Vec<_> = masks
+            .clone()
             .filter(|mask| mask.count_ones() as usize == order)
             .collect();
+        if columns_for_order.is_empty() {
+            continue;
+        }
+        let mut row_indices: Vec<_> = (0..order).collect();
         loop {
             let rows: Vec<_> = row_indices.iter().map(|&i| inventory.keys[i]).collect();
-            for &mask in &masks {
+            for &mask in &columns_for_order {
                 let slot = inventory.first_open_signs.len();
                 if mask == 0b0111 {
                     inventory
