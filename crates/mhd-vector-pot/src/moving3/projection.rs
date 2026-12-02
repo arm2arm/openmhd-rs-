@@ -12,6 +12,7 @@ pub(super) struct ScreenedCurl {
 }
 
 const CELL_GRAIN: NonZeroUsize = NonZeroUsize::new(64).unwrap();
+const FACE_BATCH: NonZeroUsize = NonZeroUsize::new(1024).unwrap();
 
 fn inner(a: &[Vec3], b: &[Vec3]) -> f64 {
     a.iter().zip(b).map(|(&x, &y)| dot(x, y)).sum()
@@ -22,21 +23,36 @@ impl ScreenedCurl {
         let mesh = op.mesh();
         let volumes: Vec<_> = mesh.cells().iter().map(|c| c.volume).collect();
         let mut cell_rows = vec![BTreeMap::<usize, Vec3>::new(); volumes.len()];
-        for (j, f) in mesh.faces().iter().enumerate() {
-            let right = f.right.ok_or("periodic face without neighbour")?;
-            if f.left == right {
-                continue;
-            }
-            let weights = op.face_weights(j)?;
-            for (i, oriented_area) in [(f.left, f.area), (right, -f.area)] {
-                for (&source, &weight) in &weights {
-                    let g = cell_rows[i].entry(source).or_default();
-                    for (x, n) in g.iter_mut().zip(f.normal) {
-                        *x += oriented_area * n * weight;
+        // Evaluate each shared-face row once. Accumulate its two oriented
+        // contributions in face order, including across batch boundaries.
+        parallel::visit_ordered(
+            mesh.faces().len(),
+            FACE_BATCH,
+            NonZeroUsize::MIN,
+            |j| -> Result<_> {
+                let f = &mesh.faces()[j];
+                let right = f.right.ok_or("periodic face without neighbour")?;
+                if f.left == right {
+                    return Ok(None);
+                }
+                Ok(Some((right, op.face_weights(j)?)))
+            },
+            |j, computed| -> Result<()> {
+                let Some((right, weights)) = computed? else {
+                    return Ok(());
+                };
+                let f = &mesh.faces()[j];
+                for (i, oriented_area) in [(f.left, f.area), (right, -f.area)] {
+                    for (&source, &weight) in &weights {
+                        let g = cell_rows[i].entry(source).or_default();
+                        for (x, n) in g.iter_mut().zip(f.normal) {
+                            *x += oriented_area * n * weight;
+                        }
                     }
                 }
-            }
-        }
+                Ok(())
+            },
+        )?;
         let mut diagonal = vec![[0.; 3]; volumes.len()];
         let mut incoming = vec![0; volumes.len()];
         let rows: Vec<Vec<_>> = cell_rows
@@ -230,9 +246,21 @@ mod tests {
         for threads in [1, 2] {
             with_threads(threads, || {
                 assert_eq!(team_size(), threads);
-                assert_eq!(words(&cached.dual(&input)), words(&scatter));
-                assert_eq!(words(&cached.curl(&input)), words(&serial_curl));
-                let (correction, report) = cached.correction(&input, 1. / 32.).unwrap();
+                let threaded = ScreenedCurl::new(&op).unwrap();
+                assert_eq!(threaded.rows.len(), cached.rows.len());
+                for (actual, expected) in threaded.rows.iter().zip(&cached.rows) {
+                    assert!(
+                        actual
+                            .iter()
+                            .map(|(i, v)| (i, v.map(f64::to_bits)))
+                            .eq(expected.iter().map(|(i, v)| (i, v.map(f64::to_bits))))
+                    );
+                }
+                assert_eq!(threaded.transpose, cached.transpose);
+                assert_eq!(words(&threaded.diagonal), words(&cached.diagonal));
+                assert_eq!(words(&threaded.dual(&input)), words(&scatter));
+                assert_eq!(words(&threaded.curl(&input)), words(&serial_curl));
+                let (correction, report) = threaded.correction(&input, 1. / 32.).unwrap();
                 assert_eq!(words(&correction), words(&serial_correction));
                 assert_eq!(report.iterations, serial_report.iterations);
                 assert_eq!(report.rhs_norm.to_bits(), serial_report.rhs_norm.to_bits());
