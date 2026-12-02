@@ -397,6 +397,15 @@ The [controls](../../benchmarks/m2/events/test_cartesian_departure_reference.py)
 include periodic self images, an analytic axial trajectory and a
 literal reverse shear.
 
+All five controls passed on REANA. On the registered periodic $8^3$ shear,
+the initial mesh has 1,536 positive faces. In each time direction, 1,152
+of its 3,072 line contacts have a nonzero first-order face area. The
+oriented rates from both incidences agree exactly after translating
+between the moving charts. The exact local surface and volume-moment
+identities hold in all 512 cells. These measurements describe the
+geometry at the initial split. The archive retains both directions and
+the individual control receipts. [Measured reference](../../tests/reference/m2c_oblique_wave/c02-cartesian-departure-reference-f213204650/verification.json).
+
 ## 6. Coordinates and reflection conventions
 
 For an orthogonal R, A,K,v,w,u,Vref and outward S are polar vectors;
