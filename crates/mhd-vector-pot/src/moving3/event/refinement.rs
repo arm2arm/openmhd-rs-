@@ -298,6 +298,29 @@ fn next_nested(branch: &mut FrozenEventBranch3<'_>, parent: HeunInterval3) -> Re
 }
 
 impl PeriodicMhd3 {
+    /// Record one complete registered branch from the same accepted state.
+    /// Each level can run in its own workflow before the cross-level review.
+    pub fn review_event_refinement(
+        &self,
+        level: u8,
+        plan: &CertifiedEventPlan3,
+        mut record: impl FnMut(&EventStep3, &PeriodicMhd3) -> Result<()>,
+    ) -> Result<EventBranchSummary3> {
+        if !LEVELS.contains(&level) {
+            return Err("unregistered event refinement level".into());
+        }
+        let mut branch = self.certified_event_branch(level, plan)?;
+        let mut summary = EventBranchSummary3::new(level);
+        while let Some(step) = branch.advance()? {
+            summary.observe(&step, branch.state())?;
+            record(&step, branch.state())?;
+        }
+        if summary.end_tick != plan.clock.ticks() || !summary.within_tolerance() {
+            return Err("incomplete or out-of-tolerance event refinement branch".into());
+        }
+        Ok(summary)
+    }
+
     /// Integrate three private branches from the same accepted state and
     /// candidate-owned knots. Record every accepted step, including steps
     /// from discarded branches, before comparing the two adjacent pairs.

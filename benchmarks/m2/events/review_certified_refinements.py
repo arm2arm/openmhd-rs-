@@ -5,6 +5,7 @@ import gzip
 import hashlib
 import json
 import math
+from contextlib import ExitStack
 from fractions import Fraction as F
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -108,30 +109,50 @@ def read_initial_clock(line, literal, initial_stdout):
     return initial, ticks, by_tick, by_face
 
 
+def write_intervals(line, outputs):
+    """Keep each level's intervals in order when the native writer interleaves them."""
+    markers = {f"REFINEMENT_STEP {level}\n".encode(): output for level, output in outputs.items()}
+    row = line()
+    while row.startswith(b"REFINEMENT_STEP "):
+        require(row in markers, "stream contains an unselected refinement level")
+        branch = markers[row]
+        row = line()
+        require(row.startswith(b"INTERVAL "), "refinement marker must introduce an interval")
+        branch.write(row)
+        row = line()
+        while row.startswith((b"STAGE ", b"CELL ", b"FACE ")):
+            branch.write(row)
+            row = line()
+    return row
+
+
 def split_trace(stream, paths, literal, pins):
-    """Check the acquired bytes and retain one sequential file per level for concurrent replay."""
+    """Check the acquired bytes and retain one sequential file per level."""
     digest = hashlib.sha256()
     line = digesting_reader(stream, digest)
     initial, ticks, by_tick, by_face = read_initial_clock(line, literal, pins["initial_stdout"])
     require(digest.hexdigest() == pins["calibration_stdout"], "same previously measured clock and witnesses")
     windows = read_windows(line, by_face, ticks, contact.word_number(literal["dt"]))
-    row = line()
-    for level, path in zip(LEVELS, paths):
-        marker = f"REFINEMENT_STEP {level}\n".encode()
-        require(row == marker, "complete ordered refinement levels")
-        with path.open("xb") as branch:
-            while row == marker:
-                row = line()
-                require(row.startswith(b"INTERVAL "), "refinement marker must introduce an interval")
-                branch.write(row)
-                row = line()
-                while row.startswith((b"STAGE ", b"CELL ", b"FACE ")):
-                    branch.write(row)
-                    row = line()
+    with ExitStack() as cleanup:
+        outputs = {level: cleanup.enter_context(path.open("xb")) for level, path in zip(LEVELS, paths)}
+        row = write_intervals(line, outputs)
     footer = [row.split()]
     footer.extend(line().split() for _ in range(7))
     require(not line() and digest.hexdigest() == pins["stdout"], "whole original candidate output")
     return initial, ticks, by_tick, by_face, windows, footer
+
+
+def read_level(stream, path, level, literal, pins):
+    digest = hashlib.sha256()
+    line = digesting_reader(stream, digest)
+    initial, ticks, witnesses, by_face = read_initial_clock(line, literal, pins["initial_stdout"])
+    windows = read_windows(line, by_face, ticks, contact.word_number(literal["dt"]))
+    require(digest.hexdigest() == pins["guarded_prefix_stdout"], "same reviewed guarded clock and windows")
+    with path.open("xb") as output:
+        footer = write_intervals(line, {level: output}).split()
+    require(not line() and digest.hexdigest() == pins["branches"][str(level)]["stdout"],
+            "whole acquired single-level trace")
+    return (initial, ticks, witnesses, by_face, windows), footer
 
 
 def interval_header(row, left, right, tick_length, prior_epoch):
@@ -260,18 +281,21 @@ def compare_three(streams, scales, tick_length):
     return pairs
 
 
+def check_branch_footer(level, row, measured):
+    require(
+        len(row) == 9 and row[0] == b"REFINEMENT_LEVEL"
+        and list(map(int, row[1:4])) == [level, measured["intervals"], measured["end_tick"]],
+        "same native terminal branch claims",
+    )
+    density, pressure, gcl, normal, mean = map(exact, row[4:])
+    require(density > 0 and pressure > 0 and 0 <= gcl <= F(1, 10**12)
+            and 0 <= normal <= F(1, 10**9) and 0 <= mean <= F(1, 10**9),
+            "native stage bounds")
+
+
 def check_footer(rows, metrics, pairs):
     for level, row in zip(LEVELS, rows[:3]):
-        measured = metrics[level]
-        require(
-            len(row) == 9 and row[0] == b"REFINEMENT_LEVEL"
-            and list(map(int, row[1:4])) == [level, measured["intervals"], measured["end_tick"]],
-            "same native terminal branch claims",
-        )
-        density, pressure, gcl, normal, mean = map(exact, row[4:])
-        require(density > 0 and pressure > 0 and 0 <= gcl <= F(1, 10**12)
-                and 0 <= normal <= F(1, 10**9) and 0 <= mean <= F(1, 10**9),
-                "native stage bounds")
+        check_branch_footer(level, row, metrics[level])
     decisions = []
     for i, (exchange, state) in enumerate(zip(rows[3:7:2], rows[4:7:2])):
         low, high = map(str, LEVELS[i:i + 2])
@@ -331,60 +355,99 @@ def inspect_clock(stream, literal, pins):
     clock_sha256 = digest.hexdigest()
     duration = contact.word_number(literal["dt"])
     windows = read_windows(line, by_face, ticks, duration)
+    guarded_prefix = digest.hexdigest()
     schedules = read_schedules(line, ticks, witnesses, windows)
     require(not line() and digest.hexdigest() == pins["stdout"], "whole original guarded clock output")
     de = independent_de(literal, pins["de_roots_48"], by_face, duration, ticks)
     return dict(
         schema="m2c-certified-clock-replay-v1", origins=pins, ticks=ticks,
-        inherited_clock_stdout=clock_sha256, schedules=schedules, de_tick=by_face[de][0],
+        inherited_clock_stdout=clock_sha256, guarded_prefix_stdout=guarded_prefix,
+        schedules=schedules, de_tick=by_face[de][0],
         declared_components=sum(map(len, by_face.values())), guarded_components=sum(w != (0, ticks) for w in windows),
         planning_replay_passed=True,
+    )
+
+
+def reduce_levels(paths, clock, literal, pins):
+    initial, ticks, witnesses, by_face, windows = clock
+    duration = contact.word_number(literal["dt"])
+    de = independent_de(literal, pins["de_roots_48"], by_face, duration, ticks)
+    words = initial.splitlines()[1].split()
+    scales = tuple(map(exact, words[5:])) + (exact(words[4]),) * 3 + (duration,)
+    metrics = {level: {} for level in LEVELS}
+    branches = [
+        replay_branch(
+            path, refinement_knots(ticks, level, witnesses, windows),
+            initial, literal, duration / ticks, witnesses, de, metrics[level],
+        )
+        for path, level in zip(paths, LEVELS)
+    ]
+    pairs = compare_three(branches, scales, duration / ticks)
+    comparisons = [pair["exchanges"]["within_pair_tolerance"] and pair["state"]["within_pair_tolerance"]
+                   for pair in pairs]
+    correction = metrics[LEVELS[-1]]["max_relative_corrector_sweep"] <= F(1, 10000)
+    return dict(
+        origins=pins, levels=metrics, pairs=pairs,
+        ticks=ticks, declared_witness_components=sum(map(len, by_face.values())),
+        guarded_components=sum(w != (0, ticks) for w in windows),
+        declared_witnesses_replayed=True,
+        independent_pair_decisions=comparisons, finest_corrector_sweep_passed=correction,
+        complete_paired_stage_replay_passed=all(comparisons) and correction,
     )
 
 
 def inspect(stream, literal, pins):
     with TemporaryDirectory() as work:
         paths = [Path(work) / f"{level}.log" for level in LEVELS]
-        initial, ticks, witnesses, by_face, windows, footer = split_trace(stream, paths, literal, pins)
-        duration = contact.word_number(literal["dt"])
-        de = independent_de(literal, pins["de_roots_48"], by_face, duration, ticks)
-        words = initial.splitlines()[1].split()
-        scales = tuple(map(exact, words[5:])) + (exact(words[4]),) * 3 + (duration,)
-        metrics = {level: {} for level in LEVELS}
-        branches = [
-            replay_branch(
-                path, refinement_knots(ticks, level, witnesses, windows),
-                initial, literal, duration / ticks, witnesses, de, metrics[level],
-            )
-            for path, level in zip(paths, LEVELS)
-        ]
-        pairs = compare_three(branches, scales, duration / ticks)
-    native = check_footer(footer, metrics, pairs)
-    comparisons = [pair["exchanges"]["within_pair_tolerance"] and pair["state"]["within_pair_tolerance"]
-                   for pair in pairs]
-    correction = metrics[LEVELS[-1]]["max_relative_corrector_sweep"] <= F(1, 10000)
-    return dict(
-        schema="m2c-certified-refinement-replay-v1", origins=pins, levels=metrics, pairs=pairs,
-        ticks=ticks, declared_witness_components=sum(map(len, by_face.values())),
-        guarded_components=sum(w != (0, ticks) for w in windows),
-        declared_witnesses_replayed=True, native_pair_decisions=native,
-        independent_pair_decisions=comparisons, finest_corrector_sweep_passed=correction,
-        complete_paired_stage_replay_passed=all(native) and all(comparisons) and correction,
-    )
+        *clock, footer = split_trace(stream, paths, literal, pins)
+        result = reduce_levels(paths, clock, literal, pins)
+    native = check_footer(footer, result["levels"], result["pairs"])
+    result["schema"] = "m2c-certified-refinement-replay-v1"
+    result["native_pair_decisions"] = native
+    result["complete_paired_stage_replay_passed"] &= all(native)
+    return result
+
+
+def inspect_separate(packet, literal, pins):
+    origins = pins["branches"]
+    require(set(origins) == {str(level) for level in LEVELS}, "exact three acquired refinement levels")
+    require(len({case["native"] for case in origins.values()}) == len(LEVELS)
+            and all(case["source"] == pins["source"] and case["binary"] == pins["binary"]
+                    for case in origins.values()),
+            "distinct native workflows from one pinned executable")
+    with TemporaryDirectory() as work:
+        paths = [Path(work) / f"{level}.log" for level in LEVELS]
+        footers = {}
+        original = None
+        for level, path in zip(LEVELS, paths):
+            with gzip.open(packet / f"native-{level}.gz", "rb") as stream:
+                clock, footers[level] = read_level(stream, path, level, literal, pins)
+            require(original is None or original == clock, "matching original guarded branch inputs")
+            original = clock
+        result = reduce_levels(paths, original, literal, pins)
+    for level, row in footers.items():
+        check_branch_footer(level, row, result["levels"][level])
+    return dict(schema="m2c-certified-separate-refinement-replay-v1", **result)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("packet", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--clock", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--clock", action="store_true")
+    mode.add_argument("--separate-levels", action="store_true")
     args = parser.parse_args()
     pins = json.loads((args.packet / "origins.json").read_bytes())
     selection = (args.packet / "selection.json").read_bytes()
     require(hashlib.sha256(selection).hexdigest() == pins["selection_sha256"], "original literal selection")
-    with gzip.open(args.packet / "native.gz", "rb") as stream:
-        replay = inspect_clock if args.clock else inspect
-        result = replay(stream, json.loads(selection)["literal"], pins)
+    literal = json.loads(selection)["literal"]
+    if args.separate_levels:
+        result = inspect_separate(args.packet, literal, pins)
+    else:
+        with gzip.open(args.packet / "native.gz", "rb") as stream:
+            replay = inspect_clock if args.clock else inspect
+            result = replay(stream, literal, pins)
     with args.output.open("x", encoding="utf-8") as output:
         json.dump(result, output, sort_keys=True, indent=2, default=str, allow_nan=False)
         output.write("\n")

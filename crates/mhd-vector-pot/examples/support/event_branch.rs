@@ -2,7 +2,7 @@
 use super::words;
 use mhd_vector_pot::moving3::{
     PeriodicMhd3, Result,
-    event::{CertifiedEventPlan3, EventStep3},
+    event::{CertifiedEventPlan3, EventBranchSummary3, EventStep3},
 };
 use moving_mesh::three_d::{
     FaceKey3, Image3, Vec3,
@@ -362,21 +362,7 @@ pub fn refine_certified(
         Ok(())
     })?;
     for branch in &result.branches {
-        write!(
-            out,
-            "REFINEMENT_LEVEL {} {} {}",
-            branch.level, branch.intervals, branch.end_tick
-        )?;
-        words(
-            out,
-            [
-                branch.min_density,
-                branch.min_pressure,
-                branch.max_gcl_residual,
-                branch.max_solve_residual,
-                branch.max_mean_error,
-            ],
-        )?;
+        record_refinement_summary(out, branch)?;
     }
     for (pair, levels) in result.pairs.iter().zip(result.branches.windows(2)) {
         let lower = levels[0].level;
@@ -429,5 +415,42 @@ pub fn refine_certified(
     if !result.within_candidate_tolerance {
         return Err("adjacent event refinements exceeded the candidate tolerance".into());
     }
+    Ok(())
+}
+
+pub fn refine_certified_level(
+    out: &mut impl Write,
+    sim: &PeriodicMhd3,
+    plan: &CertifiedEventPlan3,
+    level: u8,
+) -> Result<()> {
+    record_refinement_windows(out, plan)?;
+    let summary = sim.review_event_refinement(level, plan, |step, state| {
+        writeln!(out, "REFINEMENT_STEP {level}")?;
+        record_physical_step(out, step, state)?;
+        out.flush()?;
+        Ok(())
+    })?;
+    record_refinement_summary(out, &summary)?;
+    out.flush()?;
+    Ok(())
+}
+
+fn record_refinement_summary(out: &mut impl Write, branch: &EventBranchSummary3) -> Result<()> {
+    write!(
+        out,
+        "REFINEMENT_LEVEL {} {} {}",
+        branch.level, branch.intervals, branch.end_tick
+    )?;
+    words(
+        out,
+        [
+            branch.min_density,
+            branch.min_pressure,
+            branch.max_gcl_residual,
+            branch.max_solve_residual,
+            branch.max_mean_error,
+        ],
+    )?;
     Ok(())
 }

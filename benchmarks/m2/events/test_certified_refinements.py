@@ -6,7 +6,8 @@ from io import BytesIO
 
 from compare_coupled_branches import Face, Step
 from review_certified_refinements import (
-    check_witnesses, compare_three, interval_header, read_clock, read_schedules, read_windows, refinement_knots,
+    check_witnesses, compare_three, interval_header, read_clock, read_schedules, read_windows,
+    refinement_knots, write_intervals,
 )
 
 DIRECT = (b"A", b"B", (0, 0, 0))
@@ -115,6 +116,26 @@ class CertifiedRefinementReplayTests(unittest.TestCase):
         levels = [pieces(knots, F(0)) for knots in ([0, 4], [0, 2, 4], [0, 3, 4])]
         with self.assertRaisesRegex(ValueError, "nested fine time bin"):
             compare_three(levels, SCALES, F(1, 16))
+
+    def test_interleaved_intervals_are_dispatched_in_each_levels_chronological_order(self):
+        blocks = [
+            b"INTERVAL 0 4\nSTAGE P\nCELL 4\nFACE 0 4\n",
+            b"INTERVAL 0 2\nSTAGE P\nCELL 2\nFACE 0 2\n",
+            b"INTERVAL 0 1\nSTAGE P\nCELL 1\nFACE 0 1\n",
+            b"INTERVAL 1 2\nSTAGE P\nCELL 2\nFACE 1 2\n",
+            b"INTERVAL 2 4\nSTAGE P\nCELL 4\nFACE 2 4\n",
+        ]
+        levels = (8, 9, 10, 10, 9)
+        footer = b"REFINEMENT_LEVEL 8 1 4\n"
+        trace = b"".join(f"REFINEMENT_STEP {level}\n".encode() + body
+                         for level, body in zip(levels, blocks)) + footer
+        outputs = {level: BytesIO() for level in {8, 9, 10}}
+        self.assertEqual(write_intervals(BytesIO(trace).readline, outputs), footer)
+        for level, output in outputs.items():
+            self.assertEqual(output.getvalue(), b"".join(body for owner, body in zip(levels, blocks)
+                                                         if owner == level))
+        with self.assertRaisesRegex(ValueError, "unselected refinement level"):
+            write_intervals(BytesIO(trace).readline, {8: BytesIO()})
 
 
 if __name__ == "__main__":

@@ -249,3 +249,17 @@ checks the entire accepted time partition against those windows. The
 original `--certify-events` clock census still supplies the common clock
 and chosen witness identities. `--certify-event-windows` takes the same
 inputs and prints the guarded schedule sizes before any evolution.
+
+On the original 69-cell S20 selection, the guarded census completed in
+110.0 seconds within the original limits. The independent replay matched
+246 declared components, the D–E witness and the nested schedules of
+353, 701 and 1,277 intervals. Three components required local guards.
+The result qualifies the clock on this selection before the three
+physical branches. [Verified census and original replay](../../../tests/reference/m2c_oblique_wave/c02-guarded-clock-6e33c7c9c1/verification.json)
+
+`--refine-event-level 8`, `9` or `10` runs one complete physical
+branch with the same four limits and guarded clock. Each workflow
+records every accepted interval and ends with its level summary. The
+independent `--separate-levels` review checks all three original traces
+against the reviewed clock prefix and one pinned executable, then
+reconstructs the paired exchange and endpoint comparisons.
