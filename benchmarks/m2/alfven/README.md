@@ -251,6 +251,17 @@ nearest-even. The native regression uses the original cap word and checks
 both Euler and Heun sweeps against the registered $10^{-12}$ limit.
 [Both independent replay results](../../../tests/reference/m2c_oblique_wave/c02-rigid-gcl-stop-06821edea9/volume-replay.json)
 
+The geometry-only cap replay follows the represented rigid positions for
+one period at each registered cap, with a shortened final step when needed.
+It sums the exported volume words exactly at each endpoint, weighting each
+distinct product of axis lengths by its multiplicity. The absolute change
+in that sum, divided by the anchor cell volume, measures the residual a
+grounded sweep must accommodate. A third calculation rounds the exact
+cell volume once to help distinguish length rounding from product rounding.
+This replay isolates volume compatibility on the cap schedule. The full
+native stages still check the corrected per-cell swept-volume residual and
+apply the evolving CFL limit. [Cap replay](review_rigid_volume_precision.py)
+
 Independent REANA diagnostics fitted the magnetic field, centroid potential
 and velocity to the analytic circular mode at both saved endpoints of all
 16 runs. Each fit used volume-weighted complex least squares against the

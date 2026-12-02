@@ -1,6 +1,7 @@
-"""Reconstruct the product-cell volumes at a retained rigid-wave GCL stop."""
+"""Independently replay rigid product volumes at the GCL stop or through a cap path."""
 
 import argparse
+from collections import Counter
 from fractions import Fraction as F
 from itertools import product
 import json
@@ -67,7 +68,7 @@ def metrics(start, end, convert):
                 largest_relative_rounding_difference_in_cell_increment=float(max_error))
 
 
-def measure(packet):
+def catalog(packet):
     inputs = json.loads((packet / "selection.json").read_bytes())
     catalog = (packet / "catalog.txt").read_bytes()
     case = inputs["case"]
@@ -80,6 +81,12 @@ def measure(packet):
     axes = tuple(sorted({p[k] for _, p, _ in owners}) for k in range(3))
     require(all(len(axis) == case["n"] for axis in axes)
             and owners[0][1] == tuple(axis[0] for axis in axes), "owner-zero product address")
+    return inputs, axes, velocity
+
+
+def measure(packet):
+    inputs, axes, velocity = catalog(packet)
+    case = inputs["case"]
     cap = END / case["cap_count"]
     t = 0.
     rows = inputs["stages"]
@@ -99,12 +106,67 @@ def measure(packet):
                 nearest_even=metrics(axes, proposed, float))
 
 
+def product_sum(axes, convert, exact_cell):
+    """Sum the exported words exactly, grouping identical axis lengths."""
+    i = 0 if exact_cell else 1
+    measures = [[measure[i] for measure in lengths(axis, convert)] for axis in axes]
+    groups = [Counter(axis).items() for axis in measures]
+    volume_sum = F(0)
+    for cell in product(*groups):
+        sizes, counts = zip(*cell)
+        volume_sum += F(float(math.prod(sizes))) * math.prod(counts)
+    anchor = F(float(math.prod(axis[0] for axis in measures)))
+    require(anchor > 0, "positive anchor volume")
+    return volume_sum, anchor
+
+
+def cap_path(packet, cap_count):
+    inputs, axes, velocity = catalog(packet)
+    cap = END / cap_count
+    modes = [
+        ("leading_gaps", leading_gap, False),
+        ("nearest_even_gaps", float, False),
+        ("nearest_even_exact_cell", float, True),
+    ]
+    history = {label: [] for label, _, _ in modes}
+    peaks = dict.fromkeys(history, F(0))
+    exceed = dict.fromkeys(history, 0)
+    totals = [product_sum(axes, convert, exact) for _, convert, exact in modes]
+    require(all(total == 1 for total, _ in totals), "initial product partitions agree")
+    stop = F(1e-12)
+    t = 0.
+    while t < END:
+        dt = min(cap, END - t)
+        t1 = t + dt
+        step = len(history["nearest_even_gaps"]) + 1
+        require(t < t1 <= END and step <= cap_count + 1, "represented cap clock")
+        axes = tuple([wrapped(x, speed * dt) for x in axis] for axis, speed in zip(axes, velocity))
+        after = [product_sum(axes, convert, exact) for _, convert, exact in modes]
+        for (label, _, _), (old, v0), (new, v1) in zip(modes, totals, after):
+            mismatch = new - old
+            scaled = abs(mismatch) / max(v0, v1)
+            peaks[label] = max(peaks[label], scaled)
+            exceed[label] += scaled > stop
+            history[label].append([t1.hex(), str(mismatch), str(max(v0, v1))])
+        totals = after
+        t = t1
+    return dict(schema="m2c-c02-rigid-cap-volume-replay-v1", original=inputs["original"],
+                catalog=inputs["case"]["catalog_sha256"], cap_count=cap_count,
+                numerical_dt=cap.hex(), end=t.hex(), steps=step, gates_unchanged=True,
+                series_fields=["end_time_hex", "exact_sum_of_rounded_cell_volume_increments",
+                               "anchor_volume_scale"], series=history,
+                max_anchor_scaled_incompatibility={k: float(v) for k, v in peaks.items()},
+                steps_above_anchor_gate=exceed)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("packet", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--cap-path", choices=(512, 1024), type=int,
+                        help="geometry-only replay at a registered constant cap and final remainder")
     args = parser.parse_args()
-    result = measure(args.packet)
+    result = cap_path(args.packet, args.cap_path) if args.cap_path else measure(args.packet)
     with args.output.open("x", encoding="utf-8") as file:
         json.dump(result, file, sort_keys=True, indent=2, allow_nan=False)
         file.write("\n")
