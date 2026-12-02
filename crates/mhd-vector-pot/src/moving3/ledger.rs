@@ -138,6 +138,10 @@ impl HeunFaceLedger3 {
         [self.start, self.end]
     }
 
+    pub fn geometry_epochs(&self) -> [GeometryEpoch3; 2] {
+        self.epochs
+    }
+
     pub fn faces(&self) -> &BTreeMap<FaceKey3, HeunFaceExchange3> {
         &self.faces
     }

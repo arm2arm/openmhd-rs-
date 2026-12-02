@@ -1,6 +1,9 @@
 //! One coupled S20 branch; the candidate selects its physical clock without oracle times.
 use super::words;
-use mhd_vector_pot::moving3::{PeriodicMhd3, Result};
+use mhd_vector_pot::moving3::{
+    PeriodicMhd3, Result,
+    event::{CertifiedEventPlan3, EventStep3},
+};
 use moving_mesh::three_d::{
     FaceKey3, Image3, Vec3,
     kinetic::{
@@ -136,128 +139,19 @@ pub fn run(
     let mut selected = 0usize;
     let mut last = 0;
     for _ in 0..count {
-        let old_epoch = branch.state().geometry().epoch();
         let step = branch
             .advance()?
             .ok_or("trial ended before requested interval")?;
         let span = step.interval;
         let (left, right) = (span.begin.tick, span.end.tick);
         last = right;
-        let state = branch.state();
-        write!(
-            out,
-            "INTERVAL {left} {right} {} {}",
-            old_epoch.value(),
-            state.geometry().epoch().value()
-        )?;
-        words(
-            out,
-            [
-                span.begin.elapsed_arg,
-                span.end.elapsed_arg,
-                span.begin.time_arg,
-                span.end.time_arg,
-                span.step_arg,
-                span.endpoint_weight,
-            ],
-        )?;
-        for (tag, report, origin, gauge) in [
-            (
-                "P",
-                &step.report.predictor,
-                step.predictor.origin,
-                step.predictor.gauge_offset,
-            ),
-            (
-                "H",
-                &step.report.corrector,
-                state.origin(),
-                state.gauge_offset(),
-            ),
-        ] {
-            let [x, y, z] = origin.winding.0;
-            write!(
-                out,
-                "STAGE {right} {tag} {} {} {x} {y} {z}",
-                report.solve.iterations, report.auxiliary_intervals
-            )?;
-            words(
-                out,
-                [
-                    report.solve.rhs_norm,
-                    report.solve.true_residual,
-                    report.max_gcl_residual,
-                    report.min_density,
-                    report.min_pressure,
-                ]
-                .into_iter()
-                .chain(report.mean_field)
-                .chain(origin.position)
-                .chain(gauge),
-            )?;
-        }
-        for (i, c) in state.geometry().cells().iter().enumerate() {
-            let [x, y, z] = c.generator.winding.0;
-            write!(out, "CELL {right} {} {x} {y} {z}", c.generator.id.entity())?;
-            let p = step.predictor.cells[i];
-            let h = state.cells()[i];
-            words(
-                out,
-                c.generator
-                    .position
-                    .into_iter()
-                    .chain(c.centroid_offset)
-                    .chain([c.volume])
-                    .chain(p.conserved)
-                    .chain(p.potential)
-                    .chain([p.phi])
-                    .chain(step.predictor.field[i])
-                    .chain(h.conserved)
-                    .chain(h.potential)
-                    .chain([h.phi])
-                    .chain(state.field()[i])
-                    .chain(step.report.predictor.target_field[i])
-                    .chain(step.report.corrector.target_field[i])
-                    .chain(step.report.predictor.magnetic_transfers[i])
-                    .chain(step.report.corrector.magnetic_transfers[i]),
-            )?;
-        }
-        for (&key, row) in step.ledger.faces() {
-            let FaceKey3::Interior { lo, hi, hi_image } = key else {
-                return Err("unexpected physical boundary".into());
-            };
-            let [x, y, z] = hi_image.0;
-            write!(
-                out,
-                "FACE {left} {right} {} {} {x} {y} {z}",
-                lo.entity(),
-                hi.entity()
-            )?;
-            words(
-                out,
-                [
-                    row.old.area,
-                    row.predictor.area,
-                    row.predictor_raw_swept_volume,
-                    row.predictor_swept_volume_correction,
-                    row.raw_swept_volume,
-                    row.swept_volume_correction,
-                ]
-                .into_iter()
-                .chain(row.old.rate)
-                .chain(row.predictor.rate)
-                .chain(row.predictor_gcl_exchange)
-                .chain(row.gcl_exchange)
-                .chain(step.report.predictor.exchanges[&key])
-                .chain(step.report.corrector.exchanges[&key]),
-            )?;
-            if key == de {
-                for (k, s) in [(left, row.old), (right, row.predictor)] {
-                    if s.area > 0. {
-                        visits += 1;
-                        if k == tick {
-                            selected += 1;
-                        }
+        record_physical_step(out, &step, branch.state())?;
+        if let Some(row) = step.ledger.faces().get(&de) {
+            for (k, sample) in [(left, row.old), (right, row.predictor)] {
+                if sample.area > 0. {
+                    visits += 1;
+                    if k == tick {
+                        selected += 1;
                     }
                 }
             }
@@ -294,5 +188,206 @@ pub fn run(
         u8::from(count == total)
     )?;
     out.flush()?;
+    Ok(())
+}
+
+fn record_physical_step(
+    out: &mut impl Write,
+    step: &EventStep3,
+    state: &PeriodicMhd3,
+) -> Result<()> {
+    let span = step.interval;
+    let (left, right) = (span.begin.tick, span.end.tick);
+    let [old_epoch, new_epoch] = step.ledger.geometry_epochs();
+    write!(
+        out,
+        "INTERVAL {left} {right} {} {}",
+        old_epoch.value(),
+        new_epoch.value()
+    )?;
+    words(
+        out,
+        [
+            span.begin.elapsed_arg,
+            span.end.elapsed_arg,
+            span.begin.time_arg,
+            span.end.time_arg,
+            span.step_arg,
+            span.endpoint_weight,
+        ],
+    )?;
+    for (tag, report, origin, gauge) in [
+        (
+            "P",
+            &step.report.predictor,
+            step.predictor.origin,
+            step.predictor.gauge_offset,
+        ),
+        (
+            "H",
+            &step.report.corrector,
+            state.origin(),
+            state.gauge_offset(),
+        ),
+    ] {
+        let [x, y, z] = origin.winding.0;
+        write!(
+            out,
+            "STAGE {right} {tag} {} {} {x} {y} {z}",
+            report.solve.iterations, report.auxiliary_intervals
+        )?;
+        words(
+            out,
+            [
+                report.solve.rhs_norm,
+                report.solve.true_residual,
+                report.max_gcl_residual,
+                report.min_density,
+                report.min_pressure,
+            ]
+            .into_iter()
+            .chain(report.mean_field)
+            .chain(origin.position)
+            .chain(gauge),
+        )?;
+    }
+    for (i, c) in state.geometry().cells().iter().enumerate() {
+        let [x, y, z] = c.generator.winding.0;
+        write!(out, "CELL {right} {} {x} {y} {z}", c.generator.id.entity())?;
+        let p = step.predictor.cells[i];
+        let h = state.cells()[i];
+        words(
+            out,
+            c.generator
+                .position
+                .into_iter()
+                .chain(c.centroid_offset)
+                .chain([c.volume])
+                .chain(p.conserved)
+                .chain(p.potential)
+                .chain([p.phi])
+                .chain(step.predictor.field[i])
+                .chain(h.conserved)
+                .chain(h.potential)
+                .chain([h.phi])
+                .chain(state.field()[i])
+                .chain(step.report.predictor.target_field[i])
+                .chain(step.report.corrector.target_field[i])
+                .chain(step.report.predictor.magnetic_transfers[i])
+                .chain(step.report.corrector.magnetic_transfers[i]),
+        )?;
+    }
+    for (&key, row) in step.ledger.faces() {
+        let FaceKey3::Interior { lo, hi, hi_image } = key else {
+            return Err("unexpected physical boundary".into());
+        };
+        let [x, y, z] = hi_image.0;
+        write!(
+            out,
+            "FACE {left} {right} {} {} {x} {y} {z}",
+            lo.entity(),
+            hi.entity()
+        )?;
+        words(
+            out,
+            [
+                row.old.area,
+                row.predictor.area,
+                row.predictor_raw_swept_volume,
+                row.predictor_swept_volume_correction,
+                row.raw_swept_volume,
+                row.swept_volume_correction,
+            ]
+            .into_iter()
+            .chain(row.old.rate)
+            .chain(row.predictor.rate)
+            .chain(row.predictor_gcl_exchange)
+            .chain(row.gcl_exchange)
+            .chain(step.report.predictor.exchanges[&key])
+            .chain(step.report.corrector.exchanges[&key]),
+        )?;
+    }
+    Ok(())
+}
+
+pub fn refine_certified(
+    out: &mut impl Write,
+    sim: &PeriodicMhd3,
+    plan: &CertifiedEventPlan3,
+) -> Result<()> {
+    let result = sim.review_event_refinements(plan, |level, step, state| {
+        writeln!(out, "REFINEMENT_STEP {level}")?;
+        record_physical_step(out, step, state)?;
+        out.flush()?;
+        Ok(())
+    })?;
+    for branch in &result.branches {
+        write!(
+            out,
+            "REFINEMENT_LEVEL {} {} {}",
+            branch.level, branch.intervals, branch.end_tick
+        )?;
+        words(
+            out,
+            [
+                branch.min_density,
+                branch.min_pressure,
+                branch.max_gcl_residual,
+                branch.max_solve_residual,
+                branch.max_mean_error,
+            ],
+        )?;
+    }
+    for (pair, levels) in result.pairs.iter().zip(result.branches.windows(2)) {
+        let lower = levels[0].level;
+        let upper = levels[1].level;
+        let exchanges = &pair.exchange;
+        let endpoint = &pair.endpoint;
+        write!(
+            out,
+            "REFINEMENT_EXCHANGE {lower} {upper} {}",
+            exchanges.face_bins
+        )?;
+        words(
+            out,
+            exchanges
+                .signed
+                .into_iter()
+                .chain(exchanges.absolute_net)
+                .chain(exchanges.flux_clock_bound)
+                .chain(exchanges.tag_weighted_signed)
+                .chain(exchanges.tag_weighted_absolute_net)
+                .chain(exchanges.gcl)
+                .chain([
+                    exchanges.area_time,
+                    exchanges.tag_weighted_area_time,
+                    exchanges.area_clock_bound,
+                ]),
+        )?;
+        write!(
+            out,
+            "REFINEMENT_ENDPOINT {lower} {upper} {}",
+            u8::from(pair.within_tolerance)
+        )?;
+        words(
+            out,
+            endpoint
+                .gas_l1
+                .into_iter()
+                .chain(endpoint.gas_max)
+                .chain(endpoint.field_l1)
+                .chain(endpoint.field_max)
+                .chain([endpoint.field_vector_l1, endpoint.field_vector_max]),
+        )?;
+    }
+    writeln!(
+        out,
+        "REFINEMENT_VERDICT {}",
+        u8::from(result.within_candidate_tolerance)
+    )?;
+    out.flush()?;
+    if !result.within_candidate_tolerance {
+        return Err("adjacent event refinements exceeded the candidate tolerance".into());
+    }
     Ok(())
 }

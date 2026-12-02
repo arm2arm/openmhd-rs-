@@ -190,3 +190,11 @@ paired face witnesses before evolving any state. Retain the completed
 `CERTIFIED_CLOCK` and every `CLOCK_WITNESS`, or the exact typed rejection and
 available output. A completed plan requires later independent coverage and
 coupled-reduction checks. [Certificate and stage requirements](../../../docs/galaxy/CERTIFIED_LINEAR_PATH_EVENT_SPEC.md)
+
+The corresponding `--refine-events` selection uses the same four limits
+and clock. It records every private Heun step of levels 8, 9 and 10. Each
+`REFINEMENT_STEP` tag gives the level for the following interval, stage, cell
+and face records. The terminal level rows give interval counts and end ticks.
+The pair rows give the native binned exchange and endpoint differences for
+both adjacent pairs. Independent reductions of the complete streams are
+required to decide the full event gates.
