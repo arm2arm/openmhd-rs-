@@ -315,7 +315,12 @@ per sparse row. The transpose stores the incoming row and term indices in
 the original accumulation order so its output cells can run independently
 on the same Rayon team. Both actions keep their per-cell sums in order, and
 the Krylov dot products still reduce in cell order.
-[Screened curl and the binary64 comparison control](../../../crates/mhd-vector-pot/src/moving3/projection.rs)
+On the frozen REANA build, the $8^3$ control reproduced the original
+scatter's binary64 words, the serial correction, iteration count and
+residuals with one and two threads. The independent face-action residual,
+moving-face ledger and captured rigid GCL regression also passed.
+[Screened curl](../../../crates/mhd-vector-pot/src/moving3/projection.rs) ·
+[Four original controls](../../../tests/reference/m2c_oblique_wave/c02-screen-parallel-068c4741cd/verification.json)
 
 ### Geometry over the timestep
 
