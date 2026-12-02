@@ -49,6 +49,47 @@ def read_clock(line, duration, owners):
     return ticks, by_tick, by_face
 
 
+def read_windows(line, by_face, ticks, duration):
+    """Match the branch's certified outer windows to its original witness list."""
+    windows = []
+    for key, times in by_face.items():
+        for component, tick in enumerate(times):
+            row = line().split()
+            require(len(row) == 12 and row[0] == b"REFINEMENT_WINDOW"
+                    and face_key(row[1:6]) == key and int(row[6]) == component,
+                    "same face and component in refinement window")
+            bits, a, b, c, d = map(int, row[7:])
+            require(1 <= bits <= 60 and 0 <= a <= b < c <= d <= 1 << bits,
+                    "ordered component enclosures")
+            unit = 1 << bits
+            width = max(b - a, d - c)
+            require(width <= 1 and width * 10**10 <= unit and width * 10**8 <= c - b,
+                    "registered component width and clock uncertainty")
+            tag = F(tick, ticks)
+            elapsed_tag = contact.rounded(tag * duration) / duration
+            require(all(F(a, unit) < q < F(d, unit) for q in (tag, elapsed_tag)),
+                    "physical witness belongs to the reported outer window")
+            left, right = a * ticks // unit, -(-d * ticks // unit)
+            windows.append((left, right))
+    return windows
+
+
+def refinement_knots(ticks, level, witnesses, windows):
+    """Reconstruct the physical grid using integer clock bounds and guards."""
+    uniform = ticks >> level
+    knots = set(range(0, ticks + 1, uniform)) | witnesses.keys()
+    for left, right in windows:
+        if left == 0 and right == ticks:
+            continue
+        bins = 32 * 2 ** (level - 8)
+        stride = uniform
+        while stride > 1 and bins * stride > right - left:
+            stride //= 2
+        knots.update((left, right))
+        knots.update(range(left + (-left % stride), right, stride))
+    return sorted(knots)
+
+
 def split_trace(stream, paths, literal, pins):
     """Check the acquired bytes and retain one sequential file per level for concurrent replay."""
     digest = hashlib.sha256()
@@ -65,6 +106,7 @@ def split_trace(stream, paths, literal, pins):
     duration = contact.word_number(literal["dt"])
     ticks, by_tick, by_face = read_clock(line, duration, owners)
     require(digest.hexdigest() == pins["calibration_stdout"], "same previously measured clock and witnesses")
+    windows = read_windows(line, by_face, ticks, duration)
     row = line()
     for level, path in zip(LEVELS, paths):
         marker = f"REFINEMENT_STEP {level}\n".encode()
@@ -81,7 +123,7 @@ def split_trace(stream, paths, literal, pins):
     footer = [row.split()]
     footer.extend(line().split() for _ in range(7))
     require(not line() and digest.hexdigest() == pins["stdout"], "whole original candidate output")
-    return initial, ticks, by_tick, by_face, footer
+    return initial, ticks, by_tick, by_face, windows, footer
 
 
 def interval_header(row, left, right, tick_length, prior_epoch):
@@ -122,10 +164,7 @@ def check_witnesses(faces, required, left, right):
             require(getattr(faces.get(key, ABSENT), stage)[-1] > 0, "compulsory actual positive Heun face")
 
 
-def replay_branch(path, level, initial, literal, ticks, witnesses, de, report):
-    duration = contact.word_number(literal["dt"])
-    tick_length = duration / ticks
-    knots = sorted(set(range(0, ticks + 1, ticks >> level)) | witnesses.keys())
+def replay_branch(path, knots, initial, literal, tick_length, witnesses, de, report):
     lines = initial.decode("ascii").splitlines()
     scale = lines[1].split()
     bscale = number(scale[4])
@@ -247,7 +286,7 @@ def check_footer(rows, metrics, pairs):
 def inspect(stream, literal, pins):
     with TemporaryDirectory() as work:
         paths = [Path(work) / f"{level}.log" for level in LEVELS]
-        initial, ticks, witnesses, by_face, footer = split_trace(stream, paths, literal, pins)
+        initial, ticks, witnesses, by_face, windows, footer = split_trace(stream, paths, literal, pins)
         duration = contact.word_number(literal["dt"])
         sites = literal["sites"]
         de = sites[3]["id"].encode(), sites[4]["id"].encode(), (0, 0, 0)
@@ -268,7 +307,10 @@ def inspect(stream, literal, pins):
         scales = tuple(map(exact, words[5:])) + (exact(words[4]),) * 3 + (duration,)
         metrics = {level: {} for level in LEVELS}
         branches = [
-            replay_branch(path, level, initial, literal, ticks, witnesses, de, metrics[level])
+            replay_branch(
+                path, refinement_knots(ticks, level, witnesses, windows),
+                initial, literal, duration / ticks, witnesses, de, metrics[level],
+            )
             for path, level in zip(paths, LEVELS)
         ]
         pairs = compare_three(branches, scales, duration / ticks)
@@ -279,6 +321,7 @@ def inspect(stream, literal, pins):
     return dict(
         schema="m2c-certified-refinement-replay-v1", origins=pins, levels=metrics, pairs=pairs,
         ticks=ticks, declared_witness_components=sum(map(len, by_face.values())),
+        guarded_components=sum(w != (0, ticks) for w in windows),
         declared_witnesses_replayed=True, native_pair_decisions=native,
         independent_pair_decisions=comparisons, finest_corrector_sweep_passed=correction,
         complete_paired_stage_replay_passed=all(native) and all(comparisons) and correction,

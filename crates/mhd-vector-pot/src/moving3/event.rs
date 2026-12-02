@@ -122,7 +122,10 @@ impl PeriodicMhd3 {
         if self.geometry().epoch() != plan.epoch {
             return Err("event plan belongs to a different geometry epoch".into());
         }
-        let ticks: Vec<_> = plan.required.keys().copied().collect();
+        let mut ticks = Vec::new();
+        for witness in &plan.witnesses {
+            ticks.extend(witness.refinement_knots(plan.clock, level)?);
+        }
         let mut branch = self.event_branch(plan.clock, level, &ticks)?;
         branch.required = Some(&plan.required);
         Ok(branch)

@@ -5,7 +5,9 @@ from fractions import Fraction as F
 from io import BytesIO
 
 from compare_coupled_branches import Face, Step
-from review_certified_refinements import check_witnesses, compare_three, interval_header, read_clock
+from review_certified_refinements import (
+    check_witnesses, compare_three, interval_header, read_clock, read_windows, refinement_knots,
+)
 
 DIRECT = (b"A", b"B", (0, 0, 0))
 IMAGE = (b"A", b"B", (1, 0, 0))
@@ -78,6 +80,26 @@ class CertifiedRefinementReplayTests(unittest.TestCase):
         self.assertTrue(fine["exchanges"]["within_pair_tolerance"])
         self.assertEqual(fine["exchanges"]["counts"]["face_bins"], 8)
         self.assertTrue(fine["state"]["within_pair_tolerance"])
+
+    def test_guarded_contact_replays_nested_physical_knots(self):
+        ticks = 1 << 20
+        left, right, witness = 100_001, 101_301, 100_653
+        scale = 1 << 28
+        a, b = left * scale + 2, left * scale + 3
+        c, d = right * scale - 7, right * scale - 6
+        row = f"REFINEMENT_WINDOW A B 0 0 0 0 48 {a} {b} {c} {d}\n".encode()
+        windows = read_windows(BytesIO(row).readline, {DIRECT: [witness]}, ticks, F(1))
+        self.assertEqual(windows, [(left, right)])
+        previous = set()
+        for level, stride in ((8, 32), (9, 16), (10, 8)):
+            candidate = set(refinement_knots(ticks, level, {witness: {DIRECT}}, windows))
+            reference = set(range(0, ticks + 1, ticks >> level)) | {left, right, witness}
+            reference.update(k for k in range(left, right) if k % stride == 0)
+            self.assertEqual(candidate, reference)
+            self.assertTrue(previous < candidate)
+            previous = candidate
+        with self.assertRaisesRegex(ValueError, "same face and component"):
+            read_windows(BytesIO(row).readline, {IMAGE: [witness]}, ticks, F(1))
 
     def test_finest_interval_cannot_straddle_a_middle_clock_knot(self):
         levels = [pieces(knots, F(0)) for knots in ([0, 4], [0, 2, 4], [0, 3, 4])]

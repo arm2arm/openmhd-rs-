@@ -310,11 +310,51 @@ fn record_physical_step(
     Ok(())
 }
 
+fn record_refinement_windows(out: &mut impl Write, plan: &CertifiedEventPlan3) -> Result<()> {
+    for witness in plan.witnesses() {
+        let FaceKey3::Interior { lo, hi, hi_image } = witness.face else {
+            return Err("unexpected physical boundary in refinement window".into());
+        };
+        let [[a, b], [c, d]] = witness.root_bounds;
+        let [x, y, z] = hi_image.0;
+        writeln!(
+            out,
+            "REFINEMENT_WINDOW {} {} {x} {y} {z} {} {} {a} {b} {c} {d}",
+            lo.entity(),
+            hi.entity(),
+            witness.component,
+            witness.root_fraction_bits,
+        )?;
+    }
+    Ok(())
+}
+
+pub fn inspect_certified_clock(
+    out: &mut impl Write,
+    sim: &PeriodicMhd3,
+    plan: &CertifiedEventPlan3,
+) -> Result<()> {
+    record_refinement_windows(out, plan)?;
+    for level in [8, 9, 10] {
+        let branch = sim.certified_event_branch(level, plan)?;
+        let knots = branch.knots();
+        writeln!(
+            out,
+            "REFINEMENT_SCHEDULE {level} {} {}",
+            knots.len() - 1,
+            knots.last().ok_or("empty certified clock")?,
+        )?;
+    }
+    out.flush()?;
+    Ok(())
+}
+
 pub fn refine_certified(
     out: &mut impl Write,
     sim: &PeriodicMhd3,
     plan: &CertifiedEventPlan3,
 ) -> Result<()> {
+    record_refinement_windows(out, plan)?;
     let result = sim.review_event_refinements(plan, |level, step, state| {
         writeln!(out, "REFINEMENT_STEP {level}")?;
         record_physical_step(out, step, state)?;

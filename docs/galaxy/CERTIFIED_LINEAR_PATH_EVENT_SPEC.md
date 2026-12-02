@@ -453,6 +453,17 @@ uniform grid; failure at ell_max or a budget limit rejects, not accepts
 the last branch. Strict stage-time/backend-key validation is repeated
 when each actual state-dependent physical rate is evaluated.
 
+The coupled candidate also inserts event-local knots around every certified
+positive component's outward bounds. Project the birth lower bound down
+and the death upper bound up to the nearest clock ticks. Between these
+guards use a power-of-two stride anchored at macro time zero. Limit it by
+both the uniform stride and the guard width divided by $32\,2^{\ell-8}$,
+saturating at one tick. Include both guards and the original witness.
+Halving a level keeps all earlier knots. A component whose guards span the
+macro interval uses the original uniform nodes and witness. The same
+geometry and Heun operators evaluate every added node. The solver retains
+the independent time-integrated area and exchange gates.
+
 An interior node becomes the old or predicted-endpoint stage of an actual
 accepted microstep, with Heun weight h_arg/2>0. Thus a face absent at both
 birth/death times but positive between them contributes to the accepted

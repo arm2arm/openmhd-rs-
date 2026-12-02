@@ -28,8 +28,25 @@ pub struct PeriodicFaceTopology3 {
 pub struct PeriodicFaceWitness3 {
     pub face: FaceKey3,
     pub component: usize,
+    pub root_fraction_bits: u8,
+    pub root_bounds: [[u64; 2]; 2],
     pub stage: StageTime3,
     pub rejected: Vec<(StageTime3, MissedStage3)>,
+}
+
+impl PeriodicFaceWitness3 {
+    /// Add guards and nested knots using this component's certificate.
+    pub fn refinement_knots(&self, clock: DyadicClock3, level: u8) -> Result<Vec<u32>> {
+        if clock.stage(self.stage.tick)? != self.stage {
+            return Err(GeometryError3::EpochMismatch);
+        }
+        clock.component_knots(
+            level,
+            self.root_bounds,
+            self.root_fraction_bits,
+            self.stage.tick,
+        )
+    }
 }
 
 impl KineticPeriodicIndex3 {
@@ -131,7 +148,7 @@ impl PeriodicFaceTopology3 {
         let mut witnesses = Vec::new();
         for (&face, &[incidence, _]) in &self.faces {
             let owner = &self.owners[incidence.owner];
-            for component in 0..owner.components()[&incidence.constraint].len() {
+            for (component, span) in owner.components()[&incidence.constraint].iter().enumerate() {
                 let selection =
                     owner.choose_component_stage(incidence.constraint, component, clock, |t| {
                         Ok(positive_face(t, face)?.then_some(()))
@@ -144,6 +161,8 @@ impl PeriodicFaceTopology3 {
                 witnesses.push(PeriodicFaceWitness3 {
                     face,
                     component,
+                    root_fraction_bits: owner.fraction_bits(),
+                    root_bounds: [span.start, span.end].map(|i| owner.events()[i].bounds),
                     stage,
                     rejected: selection.rejected,
                 });

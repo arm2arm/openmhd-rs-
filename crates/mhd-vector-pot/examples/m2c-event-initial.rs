@@ -24,7 +24,8 @@ fn words(out: &mut impl Write, values: impl IntoIterator<Item = f64>) -> io::Res
 fn main() -> Result<()> {
     let mut args = std::env::args().skip(1).peekable();
     let refine = args.next_if(|x| x == "--refine-events").is_some();
-    let certify = if refine || args.next_if(|x| x == "--certify-events").is_some() {
+    let windows = !refine && args.next_if(|x| x == "--certify-event-windows").is_some();
+    let certify = if refine || windows || args.next_if(|x| x == "--certify-events").is_some() {
         let mut read_limit =
             || -> Result<usize> { Ok(args.next().ok_or("missing event resource limit")?.parse()?) };
         let max_minors = read_limit()?;
@@ -199,6 +200,8 @@ fn main() -> Result<()> {
         out.flush()?;
         if refine {
             event_branch::refine_certified(&mut out, &sim, &plan)?;
+        } else if windows {
+            event_branch::inspect_certified_clock(&mut out, &sim, &plan)?;
         }
     }
     Ok(())

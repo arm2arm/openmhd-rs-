@@ -378,3 +378,32 @@ fn component_grid_saturates_at_one_tick_and_rejects_unusable_witnesses() {
     assert!("contact".parse::<FaceSampling3>().is_err());
     assert_eq!("contact-refined".parse::<FaceSampling3>().unwrap() as u8, 2);
 }
+
+#[test]
+fn certified_component_adds_nested_guards_and_keeps_a_full_path_witness() {
+    let clock = DyadicClock3::new(0., 1., 1.).unwrap();
+    let left = 100_001;
+    let right = 101_301;
+    let witness = 100_653;
+    let bounds = [
+        [16 * left + 2, 16 * left + 3],
+        [16 * right - 7, 16 * right - 6],
+    ];
+    let mut previous = Vec::new();
+    for (level, gap) in [(8, 32), (9, 16), (10, 8)] {
+        let added = clock.component_knots(level, bounds, 24, witness).unwrap();
+        assert_eq!(added.first().copied(), Some(left as u32));
+        assert_eq!(added.last().copied(), Some(right as u32));
+        assert!(added.binary_search(&witness).is_ok());
+        assert!(added.windows(2).all(|p| p[1] - p[0] <= gap));
+        assert!(previous.iter().all(|k| added.binary_search(k).is_ok()));
+        previous = added;
+    }
+    assert_eq!(
+        clock
+            .component_knots(8, [[0; 2], [1 << 24; 2]], 24, witness)
+            .unwrap(),
+        [witness]
+    );
+    assert!(clock.component_knots(8, bounds, 24, left as u32).is_err());
+}

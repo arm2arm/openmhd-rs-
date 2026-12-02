@@ -176,6 +176,27 @@ impl DyadicClock3 {
     }
 
     /// Uniform nodes and compulsory interior stages on one common grid.
+    /// Supplement the uniform grid using the certified outer bounds of one
+    /// face component. The component's original witness is always retained.
+    pub(crate) fn component_knots(
+        &self,
+        level: u8,
+        bounds: [[u64; 2]; 2],
+        root_bits: u8,
+        witness: u32,
+    ) -> Result<Vec<u32>> {
+        if !(8..=self.bits).contains(&level) {
+            return Err(GeometryError3::InvalidTopology(
+                "invalid contact refinement level",
+            ));
+        }
+        let (left, right) = component_guards(self.ticks(), bounds, root_bits, witness)?;
+        if left == 0 && right == self.ticks() {
+            return Ok(vec![witness]);
+        }
+        Ok(refine_guarded_interval(*self, level, witness, left, right))
+    }
+
     pub fn branch(&self, level: u8, witnesses: &[u32]) -> Result<Vec<u32>> {
         if !(8..=self.bits).contains(&level)
             || witnesses.iter().any(|&k| k == 0 || k >= self.ticks())
@@ -493,11 +514,21 @@ fn contact_ticks(
     root_bits: u8,
     witness: u32,
 ) -> Result<Vec<u32>> {
-    let grid = clock.ticks();
     if !(8..=clock.bits).contains(&level) {
         return Err(GeometryError3::InvalidTopology("invalid contact window"));
     }
-    let (left, right) = contact_guards(grid, [birth, death], root_bits, witness)?;
+    let (left, right) = contact_guards(clock.ticks(), [birth, death], root_bits, witness)?;
+    Ok(refine_guarded_interval(clock, level, witness, left, right))
+}
+
+fn refine_guarded_interval(
+    clock: DyadicClock3,
+    level: u8,
+    witness: u32,
+    left: u32,
+    right: u32,
+) -> Vec<u32> {
+    let grid = clock.ticks();
     // Anchor the fine grid at macro time zero. The event guards, witness
     // and earlier knots then survive level doubling, including saturation.
     let intervals = 32u32 << (level - 8);
@@ -508,7 +539,7 @@ fn contact_ticks(
     knots.retain(|&k| k != 0 && k != grid);
     knots.sort_unstable();
     knots.dedup();
-    Ok(knots)
+    knots
 }
 
 fn contact_guards(
@@ -517,19 +548,29 @@ fn contact_guards(
     root_bits: u8,
     witness: u32,
 ) -> Result<(u32, u32)> {
-    if !(1..=60).contains(&root_bits)
-        || birth.multiplicity != 1
-        || death.multiplicity != 1
-        || birth.lower > birth.upper
-        || birth.upper >= death.lower
-        || death.lower > death.upper
-        || death.upper > 1u64 << root_bits
-    {
+    if birth.multiplicity != 1 || death.multiplicity != 1 {
+        return Err(GeometryError3::InvalidTopology("invalid contact window"));
+    }
+    component_guards(
+        grid,
+        [[birth.lower, birth.upper], [death.lower, death.upper]],
+        root_bits,
+        witness,
+    )
+}
+
+fn component_guards(
+    grid: u32,
+    [[a, b], [c, d]]: [[u64; 2]; 2],
+    root_bits: u8,
+    witness: u32,
+) -> Result<(u32, u32)> {
+    if !(1..=60).contains(&root_bits) || a > b || b >= c || c > d || d > 1u64 << root_bits {
         return Err(GeometryError3::InvalidTopology("invalid contact window"));
     }
     let denominator = 1u128 << root_bits;
-    let left = (u128::from(birth.lower) * u128::from(grid) / denominator) as u32;
-    let right = (u128::from(death.upper) * u128::from(grid)).div_ceil(denominator) as u32;
+    let left = (u128::from(a) * u128::from(grid) / denominator) as u32;
+    let right = (u128::from(d) * u128::from(grid)).div_ceil(denominator) as u32;
     if witness <= left || witness >= right {
         return Err(GeometryError3::Unrepresentable(
             "no interior contact witness",

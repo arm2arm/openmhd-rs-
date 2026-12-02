@@ -235,3 +235,11 @@ common endpoint geometry and final state. The independent physical
 surface and area references, complete root-coverage review and coupled
 wave gates still apply. [Replay source](review_certified_refinements.py) ·
 [Analytic controls](test_certified_refinements.py)
+
+Every coupled refinement exports a `REFINEMENT_WINDOW` for each face
+component. Its two endpoint brackets determine the outer guards and
+nested local knots. The independent replay reconstructs the guards and
+checks the entire accepted time partition against those windows. The
+original `--certify-events` clock census still supplies the common clock
+and chosen witness identities. `--certify-event-windows` takes the same
+inputs and prints the guarded schedule sizes before any evolution.
