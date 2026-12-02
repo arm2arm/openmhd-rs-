@@ -1,4 +1,5 @@
 //! Coupled physical trials on a single immutable, prescribed periodic trajectory.
+mod refinement;
 use super::{
     Continuation, Epoch, PeriodicMhd3, PredictorState3, Result, StepReport3,
     ledger::HeunFaceLedger3,
@@ -10,6 +11,10 @@ use moving_mesh::three_d::{
         contact::{KineticPeriodicIndex3, PeriodicFaceWitness3, topology::FaceTopologyLimits3},
         frozen_periodic_cloud3,
     },
+};
+pub use refinement::{
+    EventBranchSummary3, EventEndpointDifference3, EventExchangeDifference3, EventRefinementPair3,
+    EventRefinementReport3,
 };
 use std::collections::{BTreeMap, BTreeSet, btree_map::Entry};
 

@@ -212,3 +212,58 @@ fn candidate_event_plan_reaches_a_weighted_stage_on_the_actual_branch() {
     let other = PeriodicMhd3::new(domain(), &sites, flow(&sites), model(), init).unwrap();
     assert!(other.certified_event_branch(8, &plan).is_err());
 }
+
+#[test]
+fn certified_refinements_compare_three_complete_private_branches() {
+    use mhd_vector_pot::moving3::event::CertifiedEventLimits3;
+    use moving_mesh::three_d::kinetic::contact::topology::FaceTopologyLimits3;
+
+    let sites = sites();
+    let base = PeriodicMhd3::new(domain(), &sites, flow(&sites), model(), init).unwrap();
+    let epoch = base.geometry().epoch();
+    let clock = DyadicClock3::new(0., 1. / 16., 1.).unwrap();
+    let plan = base
+        .plan_certified_event(
+            clock,
+            CertifiedEventLimits3 {
+                max_owner_images: 100_000,
+                topology: FaceTopologyLimits3 {
+                    fraction_bits: 52,
+                    max_minors: 80_000,
+                    max_root_occurrences: 16_000,
+                    max_basis_checks: 20_000_000,
+                },
+                max_candidate_clouds: 1,
+            },
+        )
+        .unwrap();
+
+    let mut previous = [0; 3];
+    let mut recorded = [0; 3];
+    let report = base
+        .review_event_refinements(&plan, |level, step, trial| {
+            let i = usize::from(level - 8);
+            assert_eq!(step.interval.begin.tick, previous[i]);
+            assert_eq!(trial.time().to_bits(), step.interval.end.time_arg.to_bits());
+            assert_eq!(
+                step.ledger.interval(),
+                [step.interval.begin.time_arg, trial.time()]
+            );
+            assert_eq!(step.predictor.cells.len(), sites.len());
+            previous[i] = step.interval.end.tick;
+            recorded[i] += 1;
+            Ok(())
+        })
+        .unwrap();
+    assert_eq!(recorded, [256, 512, 1024]);
+    assert_eq!(previous, [clock.ticks(); 3]);
+    assert!(report.within_candidate_tolerance, "{report:?}");
+    assert_eq!(report.branches.map(|branch| branch.intervals), recorded);
+    let faces = base.geometry().faces().len();
+    assert_eq!(
+        report.pairs.map(|pair| pair.exchange.face_bins),
+        [faces * 512, faces * 1024]
+    );
+    assert_eq!(base.geometry().epoch(), epoch);
+    assert_eq!(base.time().to_bits(), 0_f64.to_bits());
+}

@@ -596,6 +596,15 @@ Accept **only the finest complete**
 passing branch with verified actual-stage coverage for every positive
 component. No valid source transaction is committed on a discarded branch.
 
+`PeriodicMhd3::review_event_refinements` evaluates all three registered
+levels on one plan. It supplies the real accepted states and Heun ledgers
+to a caller's recorder as the branches advance. The native comparison uses
+each finer time bin and all canonical faces in either branch. It reports
+signed and absolute-net differences, a separate tag-duration estimate,
+clock bounds, area and GCL diagnostics, and endpoint gas and magnetic
+norms. The caller reviews the private candidates against the independent
+reference before committing a macro state.
+
 Preserve the separate E2/E2a/E3/E4 quantities, channel by channel:
 
 ```text

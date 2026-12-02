@@ -82,6 +82,7 @@ fn nested_event_branches_share_physical_bins_and_keep_gcl_separate() {
                 .exposure(key, 0., fine.interval.end.time_arg)
                 .unwrap()
         );
+        assert_eq!(b.tag_weighted, b.physical);
         assert_eq!(a.gcl_exchange, row.gcl_exchange.map(|x| share * x));
         assert_eq!(b.gcl_exchange, fine.ledger.faces()[&key].gcl_exchange);
         nonzero_gcl |= a.gcl_exchange.iter().any(|&x| x != 0.);

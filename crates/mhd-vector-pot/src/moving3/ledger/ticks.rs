@@ -15,6 +15,9 @@ pub(super) struct EventLedgerTime3 {
 pub struct EventFaceBin3 {
     /// Signed physical flux, absolute net flux and area with the actual Heun weight.
     pub physical: FaceExposure3,
+    /// The same interpolated rate scaled by the dyadic tag duration, with
+    /// that duration rounded once for this floating-point diagnostic.
+    pub tag_weighted: FaceExposure3,
     /// The accepted corrector GCL exchange allocated uniformly on its own interval.
     pub gcl_exchange: [f64; 8],
     /// Signed enclosure of h_arg minus the exact duration of the complete step.
@@ -73,6 +76,8 @@ impl HeunFaceLedger3 {
         let to = f64::from(end - time.begin) / span;
         let share = f64::from(end - begin) / span;
         bin.physical = self.integrate_fraction(key, from, to, self.dt * share)?;
+        let tag_duration = time.clock.stage(end - begin)?.elapsed_arg;
+        bin.tag_weighted = self.integrate_fraction(key, from, to, tag_duration)?;
         bin.gcl_exchange = face.gcl_exchange.map(|x| share * x);
         // On every part of a linear segment, its absolute height is at most
         // the larger absolute endpoint. Round the two nonnegative products
