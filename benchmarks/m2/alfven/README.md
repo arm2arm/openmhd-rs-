@@ -546,6 +546,13 @@ both registered caps at $8^3$, $16^3$ and $32^3$. The $64^3$
 accuracy and convergence checks remain open.
 [Raw periods, independent outcomes and baseline links](../../../tests/reference/m2c_oblique_wave/c02-compact-face-periods-f2e74fad28/verification.json)
 
+All eight $8^3$ cases passed their independent physical checks. The first
+launcher rejected an index for a different geometry generation before the
+wave binary ran. The replacement inputs restored the published index used
+by the matching original cases. Their final magnetic errors ranged from
+66.87% to 69.18%, with zero face fallbacks.
+[Original launcher failures, index repair and eight complete periods](../../../tests/reference/m2c_oblique_wave/c02-compact-n8-index-recovery-f2e74fad28/verification.json)
+
 ### Cost of the screened solve
 
 Each Krylov iteration in the screened induction solve applies the shared-face
