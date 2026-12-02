@@ -1,6 +1,6 @@
 //! Exhaustive owner-cell face presence on a checked affine halfspace path.
 use super::{
-    KineticCellPath3, OwnerConstraint3,
+    KineticCell3, KineticCellPath3, OwnerConstraint3,
     predicates::{KineticHalfspaces3, KineticPredicate3, PlaneColumn3},
 };
 use crate::three_d::{
@@ -130,7 +130,10 @@ impl KineticCellPath3 {
         limits.validate()?;
         let initial = self.at(0, 0)?;
         if !self.fixed_vertex_supports(&initial)? {
-            return self.face_topology(limits);
+            return match self.restrict_to_possible_contacts(&initial)? {
+                Some(path) => path.face_topology(limits),
+                None => self.face_topology(limits),
+            };
         }
         let faces: BTreeSet<_> = self
             .indices
@@ -169,6 +172,67 @@ impl KineticCellPath3 {
             events,
             components,
         })
+    }
+}
+
+impl KineticCellPath3 {
+    /// An outer cell uses the six enclosing planes and every initial facet.
+    /// A discarded plane is strictly inactive even on that larger cell
+    /// throughout the path. Since each slack is affine in position, testing
+    /// all certified outer vertices suffices. Persistent contacts are retained.
+    fn restrict_to_possible_contacts(&self, initial: &KineticCell3<'_>) -> Result<Option<Self>> {
+        let mut keep: BTreeSet<_> = (0..6).chain(initial.facets.iter().copied()).collect();
+        if keep.len() == self.rows.len() {
+            return Ok(None);
+        }
+        let outer = self.subset(&keep);
+        let boundary = outer.at(0, 0)?;
+        if !outer.fixed_vertex_supports(&boundary)? {
+            return Ok(None);
+        }
+        let mut by_row: Vec<_> = outer
+            .indices
+            .iter()
+            .map(|(&key, &row)| (row, key))
+            .collect();
+        by_row.sort_unstable_by_key(|&(row, _)| row);
+        let full = self.predicate_rows(1.0)?;
+        for vertex in &boundary.vertices {
+            let basis = full.vertex_basis(vertex.defining.map(|row| by_row[row].1))?;
+            let sign = basis.determinant.sign_at_dyadic(0, 0)?;
+            for (&key, &row) in &self.indices {
+                if !keep.contains(&row) && basis.slack(key)?.strict_sign(0, 1, 0)? != sign {
+                    keep.insert(row);
+                }
+            }
+        }
+        Ok((keep.len() < self.rows.len()).then(|| self.subset(&keep)))
+    }
+
+    fn subset(&self, keep: &BTreeSet<usize>) -> Self {
+        let remap: BTreeMap<_, _> = keep
+            .iter()
+            .enumerate()
+            .map(|(i, &source)| (source, i))
+            .collect();
+        let indices = self
+            .indices
+            .iter()
+            .filter_map(|(&key, source)| remap.get(source).map(|&row| (key, row)))
+            .collect();
+        let rows = keep
+            .iter()
+            .map(|&source| self.rows[source].clone())
+            .collect();
+        Self {
+            duration: self.duration,
+            owner: self.owner,
+            boundary: self.boundary,
+            width: self.width.clone(),
+            sites: self.sites.clone(),
+            rows,
+            indices,
+        }
     }
 }
 

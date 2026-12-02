@@ -373,6 +373,11 @@ The periodic planner pairs the complete positive time components in the
 continuous image chart, including the two self-image incidences. It checks
 exact equality of algebraic endpoints across the pair. A fixed-support
 certificate allows a positive facet to use the whole macro interval directly.
+For a changing cell, the candidate can also bound the complete cell by its
+initial facets and the enclosing planes. If this outer polyhedron keeps
+its supports, a plane with strictly positive slack at every outer vertex
+throughout the interval is inactive on the full cell. The exhaustive
+classifier then uses the retained planes, including all possible contacts.
 The planner uses the same rounded geometry builder as the physical branch
 and binds the resulting witnesses to the accepted geometry epoch. Before a
 private Heun step advances, its own old or predictor ledger must supply a

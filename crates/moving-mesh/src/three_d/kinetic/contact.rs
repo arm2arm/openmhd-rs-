@@ -89,6 +89,7 @@ impl Halfspace for Equation {
     }
 }
 
+#[derive(Clone)]
 enum MovingPlane {
     Box {
         axis: usize,
@@ -738,6 +739,71 @@ mod tests {
             })
             .unwrap();
         assert!(selection.chosen.is_none() && selection.rejected.is_empty());
+    }
+
+    #[test]
+    fn certified_outer_cell_prunes_a_distant_plane_but_retains_a_transient_contact() {
+        let mut sites = vec![generator(1, [0.5; 3])];
+        for axis in 0..3 {
+            for shift in [-0.25, 0.25] {
+                let mut x = [0.5; 3];
+                x[axis] += shift;
+                sites.push(generator(sites.len() as u64 + 1, x));
+            }
+        }
+        let moving = generator(8, [0.625, 0.625, 0.125]);
+        let distant = generator(9, [0.875; 3]);
+        sites.extend([moving, distant]);
+        let mut velocities = [[0.; 3]; 9];
+        velocities[7] = [0., 0., 0.75];
+        let path = KineticCellPath3::new(
+            unit_box(Boundary3::Bounded),
+            [0.; 3],
+            &sites,
+            &velocities,
+            sites[0].id,
+            1.,
+            32,
+        )
+        .unwrap();
+        let full = path.face_topology(TOPOLOGY_LIMITS).unwrap();
+        let tight = topology::FaceTopologyLimits3 {
+            max_minors: 2400,
+            ..TOPOLOGY_LIMITS
+        };
+        assert_eq!(
+            path.face_topology(tight).unwrap_err(),
+            GeometryError3::ResourceLimit("owner topology minor inventory")
+        );
+        let reduced = path.face_components(tight).unwrap();
+        let partition = |proof: &topology::OwnerFaceTopology3, key| {
+            proof.components()[&key]
+                .iter()
+                .map(|p| {
+                    (
+                        proof.events()[p.start].bounds,
+                        proof.events()[p.end].bounds,
+                        p.start_positive,
+                        p.end_positive,
+                    )
+                })
+                .collect::<Vec<_>>()
+        };
+        let face = OwnerConstraint3::Neighbour(moving.id, Image3::ZERO);
+        assert_eq!(partition(&full, face), partition(&reduced, face));
+        assert_eq!(
+            full.components().keys().collect::<Vec<_>>(),
+            reduced.components().keys().collect::<Vec<_>>()
+        );
+        for key in full.components().keys() {
+            assert_eq!(partition(&full, *key), partition(&reduced, *key));
+        }
+        assert!(reduced.minor_count < full.minor_count);
+        assert!(
+            !reduced
+                .components()
+                .contains_key(&OwnerConstraint3::Neighbour(distant.id, Image3::ZERO))
+        );
     }
 
     #[test]
