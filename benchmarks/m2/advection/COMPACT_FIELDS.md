@@ -217,6 +217,32 @@ cover a single mesh family and preserve the original verdicts.
 [Measured probes, controls and workflow IDs](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/spatial-probe-results.json) ·
 [Probe source and original arrays](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/spatial-probe-evidence.tar.gz).
 
+### Back-and-forth transport compensation
+
+The fixed-grid probe evaluates a forward step, returns the result to
+the original centroid chart and adds half the return error to the
+starting sample before the final forward step. The three transfers
+use the same local interpolator. This tests reduction of accumulated
+interpolation damping at the original 8³–32³ timestep schedules.
+Separate REANA controls verified polynomial moments and exact
+constant and integer translation. Both compensated comparisons
+retained the original shared-face curl.
+
+| Fixed regular sphere | 8³ magnetic error | 16³ magnetic error | 32³ magnetic error | Conservative order |
+| --- | ---: | ---: | ---: | ---: |
+| Original low-dissipation transport | 108.92 | 133.73 | 36.50 | 0.789 |
+| Compensated quintic | 115.33 | 91.85 | 13.14 | 1.567 |
+| Compensated seventh-degree | 110.02 | 67.66 | 8.33 | 1.862 |
+
+The seventh-degree probe crossed the 1.8 sphere order threshold on
+this mesh family. Its finest absolute error fell by 77.2%, and its
+coarsest error rose by 1.0%. The first quintic 8³ submission had an
+uncertain create response. Two independent post-request inventories
+confirmed that the original base had no workflow, and the recovered
+submission used the same staged input hashes and version-one name.
+[Compensated transport results and provenance](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/compensated-probe-results.json) ·
+[Source, workflow receipts and original fields](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/compensated-probe-evidence.tar.gz).
+
 F02 remains open against the registered sphere and tube rules. C01
 physical evolution is gated on F02 and the coupled-stage review.
 [Coupled-stage review](../../../docs/galaxy/M2C_C01_STAGE_REVIEW.md).
