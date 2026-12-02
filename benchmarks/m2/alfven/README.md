@@ -554,6 +554,15 @@ and the accepted curl tangent. The restart control approaches a
 Cartesian root from a sheared cloud and checks the incoming update,
 then restarts the accepted state and checks the outgoing rate.
 
+The compiled restart control measured an $8.67\times10^{-19}$
+maximum potential residual for the incoming corrector. Substituting
+the outgoing rate produced a $7.17\times10^{-10}$ residual on the
+same predictor. The checkpoint rebuilt byte for byte and the next
+step used the outgoing tangent. Both ordinary restart and stationary
+geometry regressions passed on the same build. The independent first
+step reader passed its exact exchange and changed-ledger controls.
+[Build, controls and both physical start receipts](../../../tests/reference/m2c_oblique_wave/c02-metric-event-step-controls-180081c92c/verification.json).
+
 ### Measuring an evolved wave on its final mesh
 
 The full-period comparison reads both endpoint snapshots and every predictor and corrector from the native run. It checks the accepted timesteps, follows each persistent generator through its periodic crossings, and reconstructs the final Voronoi cells from the exported binary64 positions. The original bins still cover the box when the evolved sites leave some bins empty. The farthest corner of each original bin bounds the distance to its assigned evolved site. A common translation keeps this bound tight for rigid motion. The comparison checks cell volumes, centroids, outward polygon vertices and both incidences of each shared face. [Endpoint geometry](jitter_geometry.py) · [Evolution comparison](review_evolution.py)
