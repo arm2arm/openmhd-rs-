@@ -847,6 +847,22 @@ both below the original cap, so the clock reaches the represented wave
 period. Scientific use of the checkpoint requires independent coverage
 and physical exchange comparisons of the three refinements.
 
+On REANA, a deforming 27-cell travelling wave completed 1,024 substeps at
+level 10, saved its state, and then advanced another 257 substeps at level 8.
+The resumed initial snapshot reproduced every cell and polygon word at the
+previous endpoint. The terminal-clock control reached the exact represented
+end time at all three refinement levels. Eight independent controls checked
+the checkpoint words, winding, face coverage and comparisons.
+[REANA controls and exact boundary snapshots](../../../tests/reference/m2c_oblique_wave/c02-checkpoint-controls-089d7e5048/verification.json)
+
+The optional exact comparison of the first window hashes every physical
+record against the original reviewed trace. It changes only the profile
+heading and excludes the added clock, witness and checkpoint records.
+The checker validates those new records separately against the original
+witness schedule and the sealed endpoint before carrying forward the
+independent measurements.
+[Trace comparison source](reuse_first_window_review.py)
+
 Both regular shear waves completed 103 of the 256 level-eight intervals.
 The next interval returned `SingularIntersection`. Two independent
 initialization probes used the same executable and the exact positions
@@ -867,7 +883,10 @@ still returns an error. Regular rounded bases use the original solve.
 The repaired knot 104 used the exact solve on 18 face-vertex occurrences.
 The maximum normalized area-rate closure residual was 1.31 × 10⁻¹⁶.
 The repaired knot 103 reproduced the earlier native snapshot byte for
-byte. Both original wave selections then started full-window reruns.
+byte. The repaired standing and travelling runs each completed all
+256 intervals and wrote 257 snapshots. Both native executables returned
+zero. These receipts cover the first capped interval. The independent
+whole-window checks and finer physical comparisons are separate.
 [Exact checks and repaired adjacent-knot outputs](../../../tests/reference/m2c_oblique_wave/c02-exact-tangent-abff929f82/verification.json)
 
 Compare the independently checked level 8/9 and 9/10 wave windows with

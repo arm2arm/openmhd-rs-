@@ -1,0 +1,188 @@
+{
+  "archive": {
+    "bytes": 73250,
+    "sha256": "f3040b3f8a011fd38ebbf7726203a966c6eff9c8d8b4e88c584bf9fd39c94e1b"
+  },
+  "first_native_runs": {
+    "standing": {
+      "compressed_bytes": 481038595,
+      "compressed_parts": 688,
+      "independent_review_passed": false,
+      "native_seconds": 1475.9640326681547,
+      "parts_present": 75,
+      "raw_bytes": 1421644963,
+      "result_sha256": "b338d98d337cc2602bfeafe51bb55800fb32cb54409b4a4f158e018230e9758d",
+      "status": "finished",
+      "steps": 256,
+      "uuid": "b690c005-3255-40bb-ba5d-29c54e07b9d1"
+    },
+    "travelling": {
+      "compressed_bytes": 484550614,
+      "compressed_parts": 693,
+      "independent_review_passed": false,
+      "native_seconds": 1480.7294218330644,
+      "parts_present": 65,
+      "raw_bytes": 1421644965,
+      "result_sha256": "d2e8e5933bc37da8b4b410fa815b64ae3a3996bd40024344784813316723fef2",
+      "status": "finished",
+      "steps": 256,
+      "uuid": "bb5d2d97-7cc5-4f3c-9a52-c4338cd2b2d6"
+    }
+  },
+  "independent_controls": {
+    "imported": "44567d6f-7a20-4700-9ef3-581d12ed3a5c",
+    "source": "eac420b15b74bf3befb515491bab6eb9338214aa",
+    "workflows": {
+      "test_checkpoint_window.WindowReviewTests.test_actual_checkpoint_words_and_same_native_handoff": "d85e0a02-80a4-4a25-8d43-d7da94a74c6f",
+      "test_checkpoint_window.WindowReviewTests.test_midperiod_clock_checks_absolute_time_and_compulsory_face": "5f431e88-9a1e-4d85-95e0-b45f1230a467",
+      "test_checkpoint_window.WindowReviewTests.test_pair_counts_nonuniform_bins_and_rejects_a_different_plan": "bb624b96-0326-4da5-9c19-cb1cdf3dd0a7",
+      "test_checkpoint_window.WindowReviewTests.test_periodic_winding_is_measured_relative_to_the_checkpoint": "fab9240f-5f5e-475f-b8c6-f456079c7f25",
+      "test_checkpoint_window.WindowReviewTests.test_terminal_clock_stays_on_the_exact_period": "a15d05d1-dd7a-4f48-a8c3-c99289848248",
+      "test_metric_window_pair.EventPairTests.test_actual_equal_rate_and_cell_columns_agree_in_nested_bins": "bb78c74f-1556-485f-89cb-b3084b5ad34f",
+      "test_metric_window_pair.EventPairTests.test_exchange_rows_distinguish_physical_gcl_and_corrected_columns": "f570ca83-7fe5-4f56-81dd-39d813af0af6",
+      "test_metric_window_pair.EventPairTests.test_missing_fine_face_contributes_to_physical_difference": "544c2177-0010-4d46-a874-5ced020165c7"
+    }
+  },
+  "matched_trace_preflight": {
+    "control": "239e4b26-08dd-41b1-a353-b9e108fc4f8f",
+    "imported": "c487decb-02f4-4da6-8c96-c512817b5a4a",
+    "source": "b684cdef3989855c4ef1dc143082ecf878cbb51d"
+  },
+  "members": {
+    "first-native-windows.json": {
+      "bytes": 1000,
+      "sha256": "5c27d4c95c07bd26b2eb6388f3ff16956ff3fcf86fad3e6bb779407a8b246ff9"
+    },
+    "independent-reader/controls.json": {
+      "bytes": 9279,
+      "sha256": "b6e39c7205a679a0d88ad36db4256322e7b43c499e124a09290cf04ac8c17a45"
+    },
+    "matched-physical-trace/preflight.json": {
+      "bytes": 3593,
+      "sha256": "78e5d33b2927d04f96f0508a2cf34b5bdbe742ca23ac8abbdf629a9e5bb0c5ee"
+    },
+    "native-restart/build.json": {
+      "bytes": 21405,
+      "sha256": "9b0939ab61f07cb609c670162893f6fd6f0ec926900490388f2590ebbca9dc04"
+    },
+    "native-restart/first-end.txt": {
+      "bytes": 146933,
+      "sha256": "2474546128c768944bc36faf9055783234b557499f71c8709e3188e3ddc3e1f3"
+    },
+    "native-restart/first.bin": {
+      "bytes": 4860,
+      "sha256": "4d92601b6dad1f1ed2934095051c811b3c48c8134d75273128bc7071ee27a37d"
+    },
+    "native-restart/restart.json": {
+      "bytes": 1569,
+      "sha256": "48078a31b74be498d101346cbf2d22f1370e6290e887d86541ce424513c5c34e"
+    },
+    "native-restart/second-start.txt": {
+      "bytes": 146933,
+      "sha256": "2474546128c768944bc36faf9055783234b557499f71c8709e3188e3ddc3e1f3"
+    },
+    "native-restart/second.bin": {
+      "bytes": 4860,
+      "sha256": "91eb1f5ffca6a43f39703b7de94af2b62d83ebbb5229e4914783bffac73552dc"
+    },
+    "native-restart/verified.json": {
+      "bytes": 3413,
+      "sha256": "bd83335c15e5cf689ba22ab011c774647fe5861891165f389d3302c1aacb9cc1"
+    },
+    "terminal-clock/build.json": {
+      "bytes": 21525,
+      "sha256": "c2139307ce389f51e5f20d9aa5aaeec55196ba3f2fc6aba0645728b3336bd374"
+    },
+    "terminal-clock/controls.json": {
+      "bytes": 2116,
+      "sha256": "030a0a1d8ae4dec810affaae5dea5c60a0617fea4e07a5804598c6b59a23082e"
+    }
+  },
+  "native_restart": {
+    "case": {
+      "binary": "4c6751831514906b07ae0ed75384cbd60f21f6e639d0fc62530d28ac29e19248",
+      "build": "5633bd5e-bf4d-4e9c-ae89-76a2bc4fe5b8",
+      "checker": "7d5ecb3400463133f0dfc87d9091ec4c744dfb49",
+      "control": "acd7c8d68082f03a8f16f59879f44de0301bfcbc931195cc12135aa5f06296e9",
+      "source": "3d4269135f5fb391ca9e98fdfa2d39a68847bd48"
+    },
+    "catalog": "03b3b33b02e209dacd89426fb7cd0bdee20323715e9dbe3ffb043ba48131185e",
+    "passed": true,
+    "schema": "openmhd-c02-metric-window-restart-control-v1",
+    "unrelated_exit": 1,
+    "unrelated_stderr": "caf17f0b2db3b60c546910c9e14632f1f0d8d5982ed258303e3075e84e4c9dc7",
+    "windows": [
+      {
+        "checkpoint": "4d92601b6dad1f1ed2934095051c811b3c48c8134d75273128bc7071ee27a37d",
+        "compulsory_faces": 184,
+        "end": 0.0020879784524408156,
+        "first": "2357c3de2a3184c7d4708b6a0b39350e3c7f82ff81d7a02c45553d94d5298bc3",
+        "last": "2474546128c768944bc36faf9055783234b557499f71c8709e3188e3ddc3e1f3",
+        "raw": "663611252bda8dfa72cfba3255320112e5843a36c35baf5cf4a78f64b9b48d37",
+        "start": 0.0,
+        "steps": 1024
+      },
+      {
+        "checkpoint": "91eb1f5ffca6a43f39703b7de94af2b62d83ebbb5229e4914783bffac73552dc",
+        "compulsory_faces": 187,
+        "end": 0.004175956904881631,
+        "first": "2474546128c768944bc36faf9055783234b557499f71c8709e3188e3ddc3e1f3",
+        "last": "05b3b15bb996b6bf66549653955ecfc2c7e049af9b101f225edf58c1967583dd",
+        "raw": "b0d4277442e64c180accb756cab4a26164ccab3671dfaca684cea2eee2f98231",
+        "start": 0.0020879784524408156,
+        "steps": 257
+      }
+    ]
+  },
+  "restart_workflow": "777b3ab6-5522-4e17-bf14-67808195daf9",
+  "schema": "m2c-c02-checkpoint-controls-v1",
+  "scope": "checkpoint, clock, and byte-comparison controls plus two native first-window receipts",
+  "terminal_clock": {
+    "result": {
+      "case": {
+        "args": [
+          "--exact",
+          "three_d::kinetic::contact::predicates::clock::tests::capped_window_resolves_a_roundoff_sized_terminal_tail",
+          "--nocapture"
+        ],
+        "kind": "test",
+        "program_sha256": "d9c53788324ba391438970a50be4a84fbb60eea9f797294cab53d15a55f05f4d",
+        "timeout": 600
+      },
+      "complete": true,
+      "passed": true,
+      "returncode": 0,
+      "schema": "openmhd-c02-final-clock-control-v1",
+      "seconds": 0.007110520964488387,
+      "selection": {
+        "build": "14adc5a2-beee-449f-a8d0-dec6406583f2",
+        "program": "d9c53788324ba391438970a50be4a84fbb60eea9f797294cab53d15a55f05f4d",
+        "selector": "three_d::kinetic::contact::predicates::clock::tests::capped_window_resolves_a_roundoff_sized_terminal_tail",
+        "source": "089d7e504817de92b679e7216acf8c47eaf5d260"
+      },
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "7774af601371738b1307b5e6925be957fa45fa4b344767c433d02e32d3d9a84e"
+    },
+    "workflow": {
+      "inputs": "c0a1ad961496b84f40ee450d04f26adacabc3e570c6f299e0a6fcc8fbd713fc2",
+      "outputs": {
+        "result.json": {
+          "bytes": 895,
+          "sha256": "03b7716b34a8acddf0479981e96d360a88c6a94b98752e2c3b115c199c515c43"
+        },
+        "stderr.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout.gz": {
+          "bytes": 179,
+          "sha256": "d9acf44ebf5e9718e06a660da70ac0438f405d818da7ff903aa681d92c529730"
+        }
+      },
+      "spec": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60",
+      "uuid": "87d797c1-a1c6-4604-a803-ce2ab9de6b1f",
+      "workflow": "openmhd-c02-final-clock-terminal-tail-089d7e5048.1"
+    }
+  },
+  "whole_C02": false
+}
