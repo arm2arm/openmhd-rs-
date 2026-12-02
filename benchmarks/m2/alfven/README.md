@@ -267,6 +267,14 @@ This replay isolates volume compatibility on the cap schedule. The full
 native stages still check the corrected per-cell swept-volume residual and
 apply the evolving CFL limit. [Cap replay](review_rigid_volume_precision.py)
 
+Both REANA replays reached the common endpoint. At the $T/512$ cap the
+original conversion exceeded the anchor residual limit on 14 intervals.
+The nearest-even half-gaps stayed below the limit on both paths, with
+largest normalized volume mismatches of $9.09\times10^{-13}$ at $T/512$
+and $4.55\times10^{-13}$ at $T/1024$. Rounding each exact cell volume
+once gave $4.41\times10^{-13}$ and $2.81\times10^{-13}$ in the
+independent calculation. [Both full represented paths](../../../tests/reference/m2c_oblique_wave/c02-cap-volume-8b6617b09e/verification.json)
+
 Independent REANA diagnostics fitted the magnetic field, centroid potential
 and velocity to the analytic circular mode at both saved endpoints of all
 16 runs. Each fit used volume-weighted complex least squares against the
