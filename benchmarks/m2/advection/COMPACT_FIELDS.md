@@ -217,6 +217,15 @@ cover a single mesh family and preserve the original verdicts.
 [Measured probes, controls and workflow IDs](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/spatial-probe-results.json) ·
 [Probe source and original arrays](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/spatial-probe-evidence.tar.gz).
 
+An additional six independent REANA replays used the same cubic rule on
+the two fresh jitter seeds. Their conservative orders were 2.564 and
+2.593, and their 32³ errors were 2.142 and 2.134 in units of $10^{-6}$.
+Together with the original seed, the measured cubic reconstruction
+covers all three rigid jittered sphere families. The comparison uses
+their original zero-drift centroid potentials and actual polygon
+geometry. [Additional seed controls, intervals and original workflows](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/rigid-jittered-probe-results.json) ·
+[Cell arrays and exact script](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/rigid-jittered-probe-evidence.tar.gz).
+
 ### Back-and-forth transport compensation
 
 The fixed-grid probe evaluates a forward step, returns the result to
