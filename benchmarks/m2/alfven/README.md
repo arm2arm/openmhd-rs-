@@ -510,6 +510,25 @@ the same physical state and compares amplitude and phase rates against
 both measured face reconstructions. The full-period selection is
 `evolve-compact-cell-averages-v1`.
 
+The compact build passed all three native controls and all three reader
+controls. On that build the original fixed travelling wide-fit probe
+reproduced its raw rate record byte for byte. The compact probes matched
+all 4,096 initial cells per case without falling back on a face.
+
+| Wave and motion | Compact finite-volume amplitude rate | Compact phase-rate error |
+| --- | ---: | ---: |
+| Standing, fixed | +0.270 | 2.795 |
+| Travelling, fixed | −1.862 | 2.205 |
+| Standing, rigid | −1.148 | 2.506 |
+| Travelling, rigid | −2.906 | 1.918 |
+
+Compared with limited linear traces, the compact traces reduced the
+initial travelling-wave target damping by 37.9% on the fixed mesh and
+37.3% on the rigid mesh. The phase-rate error also fell in every case.
+This initial comparison released the four matching $16^3$ full periods
+and their independent endpoint checks.
+[Build, wide-fit replay, four raw probes and full-period selection](../../../tests/reference/m2c_oblique_wave/c02-compact-face-rates-f2e74fad28/verification.json)
+
 ### Cost of the screened solve
 
 Each Krylov iteration in the screened induction solve applies the shared-face
