@@ -889,6 +889,15 @@ witness schedule and the sealed endpoint before carrying forward the
 independent measurements.
 [Trace comparison source](reuse_first_window_review.py)
 
+Both checkpointed 8³ traces reproduced every physical word of their
+original 256-interval windows. The travelling original independently
+passed all 3,036 compulsory face checks. The largest relative volume
+discrepancy was (5.74\times10^{-14}), and the normalized gas-budget
+residual was (1.11\times10^{-18}). The original standing review
+recorded a transfer timeout before starting. Its verified inputs and
+workflow identity are retained for the same-workflow continuation.
+[Travelling review and both physical trace matches](../../../tests/reference/m2c_oblique_wave/c02-first-window-travelling-20261202/verification.json)
+
 Both regular shear waves completed 103 of the 256 level-eight intervals.
 The next interval returned `SingularIntersection`. Two independent
 initialization probes used the same executable and the exact positions
