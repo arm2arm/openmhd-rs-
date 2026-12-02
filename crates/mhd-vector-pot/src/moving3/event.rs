@@ -296,7 +296,7 @@ impl FrozenEventBranch3<'_> {
             self.base.geometry().domain(),
             &sites,
             &self.base.velocity,
-            self.trial.methods.magnetic,
+            self.trial.methods,
         )?;
         let parent_epoch = self.base.geometry().epoch();
         let clock = self.clock;

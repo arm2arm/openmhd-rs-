@@ -1,7 +1,8 @@
 //! C02 on a supplied periodic mesh. Every snapshot retains its actual oriented polygons.
 use mhd_vector_pot::benchmarks::oblique3::ObliqueWave3;
 use mhd_vector_pot::moving3::{
-    CoupledMethods3, InductionTransport3, MagneticReconstruction3, PeriodicMhd3, Result,
+    CoupledMethods3, FaceReconstruction3, InductionTransport3, MagneticReconstruction3,
+    PeriodicMhd3, Result,
     event::{CertifiedEventLimits3, CertifiedEventPlan3},
 };
 use mhd_vector_pot::operators3::{MovingSharedFaceCurl3, independent_divergence};
@@ -92,8 +93,8 @@ fn snapshot(
 
 enum Selection {
     Initial,
-    Evolve(u32, InductionTransport3),
-    Rates,
+    Evolve(u32, CoupledMethods3),
+    Rates(FaceReconstruction3),
     DonorComparison,
     EventClock(u32),
     GeometryClock(u32),
@@ -188,7 +189,13 @@ fn induction_rates(
         ),
         None => {
             baseline = sim.induction_rate_diagnostics()?;
-            ("m2c-oblique-induction-rates-v1", "RATE_CELL", &baseline)
+            let schema = match sim.face_reconstruction() {
+                FaceReconstruction3::LimitedLinear => "m2c-oblique-induction-rates-v1",
+                FaceReconstruction3::QuadraticCellAverages => {
+                    "m2c-oblique-induction-quadratic-cell-averages-v1"
+                }
+            };
+            (schema, "RATE_CELL", &baseline)
         }
     };
     writeln!(
@@ -202,6 +209,13 @@ fn induction_rates(
         out,
         [sim.time(), rate.solve.rhs_norm, rate.solve.true_residual],
     )?;
+    if sim.face_reconstruction() == FaceReconstruction3::QuadraticCellAverages {
+        writeln!(
+            out,
+            "FACE_RECONSTRUCTION {}",
+            sim.face_reconstruction_fallbacks()
+        )?;
+    }
     if let Some(other) = &comparison {
         let solve = other.low_dissipation_solve;
         write!(out, "LOW_DISSIPATION_SOLVE {}", solve.iterations)?;
@@ -461,8 +475,9 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
     }
     let model = wave.model()?;
     let methods = match selection {
-        Selection::Evolve(_, induction) => CoupledMethods3 {
-            induction,
+        Selection::Evolve(_, methods) => methods,
+        Selection::Rates(face) => CoupledMethods3 {
+            face,
             ..CoupledMethods3::default()
         },
         Selection::MetricEventStep(_, _) => CoupledMethods3 {
@@ -482,7 +497,7 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
     let caps = match selection {
         Selection::Initial => None,
         Selection::Evolve(count, _) => Some(count),
-        Selection::Rates => return induction_rates(&mut out, &sim, wave, false),
+        Selection::Rates(_) => return induction_rates(&mut out, &sim, wave, false),
         Selection::DonorComparison => return induction_rates(&mut out, &sim, wave, true),
         Selection::EventClock(count) => {
             return event_clock(
@@ -502,9 +517,14 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
         }
     };
     let end = ObliqueWave3::end_time();
-    let header = match sim.induction_transport() {
-        InductionTransport3::LinearUpwind => "m2c-oblique-alfven-v1",
-        InductionTransport3::LowDissipationPoint => "m2c-oblique-alfven-low-dissipation-point-v1",
+    let header = match (sim.face_reconstruction(), sim.induction_transport()) {
+        (FaceReconstruction3::QuadraticCellAverages, _) => {
+            "m2c-oblique-alfven-quadratic-cell-averages-v1"
+        }
+        (_, InductionTransport3::LinearUpwind) => "m2c-oblique-alfven-v1",
+        (_, InductionTransport3::LowDissipationPoint) => {
+            "m2c-oblique-alfven-low-dissipation-point-v1"
+        }
     };
     write!(
         out,
@@ -586,6 +606,10 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
                 .chain(absolute),
             )?;
         }
+        if sim.face_reconstruction() == FaceReconstruction3::QuadraticCellAverages {
+            let [old, predictor] = report.face_reconstruction_fallbacks;
+            writeln!(out, "FACE_RECONSTRUCTION {step} {old} {predictor}")?;
+        }
     }
     if sim.time().to_bits() != end.to_bits() {
         return Err("C02 did not reach the common represented final time".into());
@@ -601,7 +625,10 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, Selection::Initial)
             }
             [mode, wave, catalog, threads] if mode == "induction-rates" => {
-                (wave, catalog, threads, Selection::Rates)
+                (wave, catalog, threads, Selection::Rates(FaceReconstruction3::LimitedLinear))
+            }
+            [mode, wave, catalog, threads] if mode == "induction-quadratic-cell-averages-v1" => {
+                (wave, catalog, threads, Selection::Rates(FaceReconstruction3::QuadraticCellAverages))
             }
             [mode, wave, catalog, threads] if mode == "induction-donor" => {
                 (wave, catalog, threads, Selection::DonorComparison)
@@ -620,16 +647,26 @@ fn main() -> Result<()> {
             [mode, wave, catalog, threads, count]
                 if matches!(
                     mode.as_str(),
-                    "evolve" | "evolve-low-dissipation-point-v1" | "event-clock" | "geometry-clock"
+                    "evolve" | "evolve-low-dissipation-point-v1" | "evolve-quadratic-cell-averages-v1"
+                        | "event-clock" | "geometry-clock"
                 ) => {
                 let n: u32 = count.parse()?;
                 if n == 0 {
                     return Err("positive timestep cap count required".into());
                 }
                 let selection = match mode.as_str() {
-                    "evolve" => Selection::Evolve(n, InductionTransport3::LinearUpwind),
+                    "evolve" => Selection::Evolve(n, CoupledMethods3::default()),
                     "evolve-low-dissipation-point-v1" => {
-                        Selection::Evolve(n, InductionTransport3::LowDissipationPoint)
+                        Selection::Evolve(n, CoupledMethods3 {
+                            induction: InductionTransport3::LowDissipationPoint,
+                            ..CoupledMethods3::default()
+                        })
+                    }
+                    "evolve-quadratic-cell-averages-v1" => {
+                        Selection::Evolve(n, CoupledMethods3 {
+                            face: FaceReconstruction3::QuadraticCellAverages,
+                            ..CoupledMethods3::default()
+                        })
                     }
                     "event-clock" => Selection::EventClock(n),
                     _ => Selection::GeometryClock(n),
@@ -637,7 +674,7 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, selection)
             }
             _ => return Err(
-                "expected initial/induction-rates/induction-donor/geometry-departure WAVE CATALOG THREADS, or evolve/evolve-low-dissipation-point-v1/event-clock/geometry-clock WAVE CATALOG THREADS CAP_COUNT, or metric-event-step WAVE CATALOG THREADS CAP_COUNT LEVEL"
+                "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Metric-event-step takes CAP_COUNT LEVEL"
                     .into(),
             ),
         };

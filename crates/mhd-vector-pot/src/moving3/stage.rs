@@ -2,8 +2,61 @@
 use super::*;
 use crate::auxiliary3::{SmoothVelocity3, VelocitySample3};
 use mhd_core::{FaceCompletion, Primitive, cross, riemann_with_pressure_blend};
-use moving_mesh::three_d::fit::{FitOrder3, PointFit3, SampleKey3, StencilSample3};
+use moving_mesh::three_d::fit::{
+    CellAverageFit3, CellAveragePolynomial3, FitOrder3, PointFit3, SampleKey3, StencilSample3,
+};
 use moving_mesh::three_d::operator_mesh::{MeshFit3, OperatorMesh3};
+
+pub(super) struct CellAverageFaceFit {
+    fit: CellAverageFit3,
+    owners: Vec<usize>,
+}
+
+impl CellAverageFaceFit {
+    pub(super) fn build_all(g: &ValidatedGeometry3, stencils: &[MeshFit3]) -> Result<Vec<Self>> {
+        let covariance: Vec<_> = g
+            .cells()
+            .iter()
+            .map(|cell| {
+                cell.central_second_moment
+                    .map(|row| row.map(|v| v / cell.volume))
+            })
+            .collect();
+        moving_mesh::parallel::map(stencils.len(), |i| -> Result<_> {
+            let stencil = &stencils[i];
+            let (owners, rows): (Vec<_>, Vec<_>) = stencil
+                .owners
+                .iter()
+                .copied()
+                .zip(stencil.fit.samples())
+                // The metric fit includes the central row. Periodic self
+                // images have nonzero displacement and remain in the fit.
+                .filter(|&(owner, row)| owner != i || row.displacement != [0.; 3])
+                .map(|(owner, row)| (owner, (row.displacement, covariance[owner])))
+                .unzip();
+            let cell = &g.cells()[i];
+            let fit =
+                CellAverageFit3::build(cell.volume, covariance[i], &rows).map_err(|error| {
+                    format!(
+                        "cell {} average reconstruction: {error}",
+                        cell.generator.id.entity()
+                    )
+                })?;
+            Ok(Self { fit, owners })
+        })
+        .into_iter()
+        .collect()
+    }
+
+    fn reconstruct(
+        &self,
+        mean: [f64; 8],
+        averages: &[[f64; 8]],
+    ) -> Result<CellAveragePolynomial3<8>> {
+        let values = self.owners.iter().map(|&i| averages[i]).collect::<Vec<_>>();
+        Ok(self.fit.reconstruct(mean, &values)?)
+    }
+}
 
 pub(super) struct CellFits {
     linear: MeshFit3,
@@ -536,6 +589,30 @@ impl StageGeometry<'_> {
         let mesh = op.mesh();
         let n = state.len();
         let q: Vec<_> = closed.gas.iter().copied().map(pack).collect();
+        let averages: Vec<[f64; 8]> = mesh
+            .cells()
+            .iter()
+            .enumerate()
+            .map(|(i, c)| {
+                std::array::from_fn(|k| {
+                    if k < 5 {
+                        state[i].conserved[k] / c.volume
+                    } else {
+                        closed.b[i][k - 5]
+                    }
+                })
+            })
+            .collect();
+        let face_traces = self
+            .epoch
+            .face_fits
+            .as_ref()
+            .map(|fits| {
+                moving_mesh::parallel::map(n, |i| fits[i].reconstruct(averages[i], &averages))
+                    .into_iter()
+                    .collect::<Result<Vec<_>>>()
+            })
+            .transpose()?;
         let a: Vec<_> = state.iter().map(|s| s.potential).collect();
         let phi: Vec<_> = state.iter().map(|s| [s.phi]).collect();
         let q_grad: Vec<_> = self
@@ -588,11 +665,28 @@ impl StageGeometry<'_> {
         let mut face_flux = BTreeMap::new();
         let mut solutions = Vec::new();
         let mut db = vec![[0.; 3]; n];
+        let mut face_reconstruction_fallbacks = 0;
         for (j, f) in mesh.faces().iter().enumerate() {
             let l = f.left;
             let (r, dl, dr) = side(mesh, l, j, true);
-            let reconstruct = |i: usize, d: Vec3| {
+            let linear = |i: usize, d: Vec3| {
                 primitive(std::array::from_fn(|k| q[i][k] + dot(q_lim[i][k], d)))
+            };
+            let (left, right) = if let Some(traces) = &face_traces {
+                let recover = |i: usize, offset: Vec3| -> Result<_> {
+                    let [rho, x, y, z, energy, bx, by, bz] =
+                        traces[i].average(offset, g.faces()[j].covariance)?;
+                    Ok(model.eos.recover([rho, x, y, z, energy], [bx, by, bz]))
+                };
+                match (recover(l, dl)?, recover(r, dr)?) {
+                    (Ok(left), Ok(right)) => (left, right),
+                    _ => {
+                        face_reconstruction_fallbacks += 1;
+                        (linear(l, dl), linear(r, dr))
+                    }
+                }
+            } else {
+                (linear(l, dl), linear(r, dr))
             };
             let w = axpy(
                 [0.; 3],
@@ -603,8 +697,8 @@ impl StageGeometry<'_> {
             let face_velocity = axpy(w, wn - dot(w, f.normal), f.normal);
             let flux = riemann_with_pressure_blend(
                 model.eos,
-                reconstruct(l, dl),
-                reconstruct(r, dr),
+                left,
+                right,
                 f.normal,
                 face_velocity,
                 FaceCompletion::SignalWeighted,
@@ -718,19 +812,8 @@ impl StageGeometry<'_> {
         let averages = mesh
             .cells()
             .iter()
-            .enumerate()
-            .map(|(i, c)| {
-                (
-                    c.id,
-                    std::array::from_fn(|k| {
-                        if k < 5 {
-                            state[i].conserved[k] / c.volume
-                        } else {
-                            closed.b[i][k - 5]
-                        }
-                    }),
-                )
-            })
+            .zip(averages)
+            .map(|(cell, average)| (cell.id, average))
             .collect();
         if !timestep_limit.is_finite() || timestep_limit <= 0. {
             return Err("invalid MHD timestep limit".into());
@@ -742,6 +825,7 @@ impl StageGeometry<'_> {
             defect,
             face_flux,
             averages,
+            face_reconstruction_fallbacks,
         })
     }
 }

@@ -13,7 +13,9 @@ use mhd_core::{Conservative, IdealGas, cross, dot};
 use moving_mesh::three_d::kinetic::contact::KineticPeriodicIndex3;
 use moving_mesh::three_d::{operator_mesh::CellId, sweeps::SharedSweeps3, *};
 use projection::ScreenedCurl;
-use stage::{CellFits, Closure, FacePotential, PotentialJet, RawPotentialRate3};
+use stage::{
+    CellAverageFaceFit, CellFits, Closure, FacePotential, PotentialJet, RawPotentialRate3,
+};
 use std::{collections::BTreeMap, num::NonZeroUsize};
 
 pub type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
@@ -54,10 +56,20 @@ pub enum MagneticReconstruction3 {
     PeriodicMetric,
 }
 
+/// Spatial traces used by the shared gas and completed-induction flux.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum FaceReconstruction3 {
+    #[default]
+    LimitedLinear,
+    /// Smooth-flow comparator constrained to the conserved owner-cell mean.
+    QuadraticCellAverages,
+}
+
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct CoupledMethods3 {
     pub induction: InductionTransport3,
     pub magnetic: MagneticReconstruction3,
+    pub face: FaceReconstruction3,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -103,6 +115,8 @@ pub struct StepReport3 {
     pub corrector: StageReport3,
     /// One-sided curl tangents at the old state and the endpoint predictor, respectively.
     pub cartesian_departure_sides: [Option<DepartureSide3>; 2],
+    /// Whole-face fallbacks at the old state and endpoint predictor.
+    pub face_reconstruction_fallbacks: [usize; 2],
 }
 
 /// Actual first-stage state on the same endpoint cells as the accepted step.
@@ -178,6 +192,7 @@ struct Epoch {
     incoming: Option<(PrescribedPolygonRates3, MovingSharedFaceCurl3)>,
     screen: ScreenedCurl,
     fits: Vec<CellFits>,
+    face_fits: Option<Vec<CellAverageFaceFit>>,
 }
 
 struct StageGeometry<'a> {
@@ -252,11 +267,11 @@ impl Epoch {
         domain: Domain3,
         sites: &[Generator3],
         velocity: &BTreeMap<CellId, Vec3>,
-        magnetic: MagneticReconstruction3,
+        methods: CoupledMethods3,
     ) -> Result<Self> {
         let support = Self::support_at(domain, sites)?;
         let ordinary = PrescribedPolygonRates3::build(&support, velocity);
-        let ((rates, op), incoming) = match (magnetic, ordinary) {
+        let ((rates, op), incoming) = match (methods.magnetic, ordinary) {
             (MagneticReconstruction3::Topological, Ok(rates)) => {
                 let op = MovingSharedFaceCurl3::assemble(&support, &rates)?;
                 ((rates, op), None)
@@ -291,6 +306,9 @@ impl Epoch {
         let fits = (0..mesh.cells().len())
             .map(|i| CellFits::build(mesh, i))
             .collect::<Result<_>>()?;
+        let face_fits = (methods.face == FaceReconstruction3::QuadraticCellAverages)
+            .then(|| CellAverageFaceFit::build_all(support.geometry(), &op.field().fits))
+            .transpose()?;
         Ok(Self {
             support,
             rates,
@@ -298,6 +316,7 @@ impl Epoch {
             incoming,
             screen,
             fits,
+            face_fits,
         })
     }
 }
@@ -312,6 +331,7 @@ struct Rates {
     face_flux: BTreeMap<FaceKey3, [f64; 8]>,
     averages: BTreeMap<CellId, [f64; 8]>,
     timestep_limit: f64,
+    face_reconstruction_fallbacks: usize,
 }
 
 /// If the sites are a Cartesian product and each plane has one axial speed,
@@ -485,7 +505,7 @@ impl PeriodicMhd3 {
         )
     }
 
-    /// Select the spatial curl and induction transport for all coupled stages.
+    /// Select the spatial curl, induction transport and physical face traces.
     pub fn from_conserved_integrals_with_methods(
         domain: Domain3,
         sites: &[Generator3],
@@ -600,7 +620,7 @@ impl PeriodicMhd3 {
         {
             return Err("periodic geometry and finite frame/mean are required".into());
         }
-        let epoch = Epoch::new(domain, sites, &velocity, methods.magnetic)?;
+        let epoch = Epoch::new(domain, sites, &velocity, methods)?;
         let (state, field) = initial(&epoch)?;
         let current = totals(&state);
         let Continuation {
@@ -684,6 +704,13 @@ impl PeriodicMhd3 {
     }
     pub fn magnetic_reconstruction(&self) -> MagneticReconstruction3 {
         self.methods.magnetic
+    }
+    pub fn face_reconstruction(&self) -> FaceReconstruction3 {
+        self.methods.face
+    }
+    /// Number of pairs that used limited linear traces at this accepted state.
+    pub fn face_reconstruction_fallbacks(&self) -> usize {
+        self.staged.face_reconstruction_fallbacks
     }
     pub fn field(&self) -> &[Vec3] {
         &self.closure.b
@@ -906,7 +933,7 @@ impl PeriodicMhd3 {
         {
             return self.advance_to::<FINITE_ENDPOINT, T>(dt, end_time, None, capture);
         }
-        let end = Epoch::new(g.domain(), &sites, &self.velocity, self.methods.magnetic)?;
+        let end = Epoch::new(g.domain(), &sites, &self.velocity, self.methods)?;
         self.epoch.check_smooth_successor(&end)?;
         if indexed
             && !self
@@ -1082,6 +1109,10 @@ impl PeriodicMhd3 {
             &self.velocity,
             self.methods.induction,
         )?;
+        let face_reconstruction_fallbacks = [
+            old.face_reconstruction_fallbacks,
+            predicted.face_reconstruction_fallbacks,
+        ];
         let cartesian_departure_sides = [
             self.epoch.rates.departure_side(),
             arrival.rates.departure_side(),
@@ -1157,6 +1188,7 @@ impl PeriodicMhd3 {
                 predictor,
                 corrector,
                 cartesian_departure_sides,
+                face_reconstruction_fallbacks,
             },
             observed,
         ))
@@ -1168,6 +1200,75 @@ mod tests {
     use super::*;
     use crate::benchmarks::oblique3::ObliqueWave3;
     use moving_mesh::parallel::partition::EntityId;
+
+    #[test]
+    fn quadratic_cell_average_faces_change_the_shared_flux_and_restart_exactly() {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites: Vec<_> = (0..64)
+            .map(|i| Generator3 {
+                id: CellId::new(EntityId::new(1, i + 1)),
+                position: [i % 4, (i / 4) % 4, i / 16].map(|x| (x as f64 + 0.5) / 4.),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        let velocity = BTreeMap::from_iter(sites.iter().map(|g| (g.id, [0.125, -0.25, 0.125])));
+        let wave = ObliqueWave3::Travelling;
+        let model = wave.model().unwrap();
+        let initial =
+            |geometry: &ValidatedGeometry3, owner| Ok(wave.sample(geometry, owner, 0.)?.state);
+        let baseline = PeriodicMhd3::from_conserved_integrals(
+            domain,
+            &sites,
+            velocity.clone(),
+            model,
+            initial,
+        )
+        .unwrap();
+        let profile = FaceReconstruction3::QuadraticCellAverages;
+        let mut candidate = PeriodicMhd3::from_conserved_integrals_with_methods(
+            domain,
+            &sites,
+            velocity,
+            model,
+            CoupledMethods3 {
+                face: profile,
+                ..CoupledMethods3::default()
+            },
+            initial,
+        )
+        .unwrap();
+        assert_eq!(candidate.field(), baseline.field());
+        assert_eq!(candidate.staged.averages, baseline.staged.averages);
+        assert_eq!(candidate.face_reconstruction_fallbacks(), 0);
+        assert_eq!(
+            candidate.staged.face_flux.len(),
+            baseline.staged.face_flux.len()
+        );
+        assert_ne!(candidate.staged.face_flux, baseline.staged.face_flux);
+        assert_ne!(
+            candidate.induction_rate_diagnostics().unwrap().target,
+            baseline.induction_rate_diagnostics().unwrap().target,
+        );
+        let dt = 1. / 4096.;
+        let stepped = candidate.step(dt).unwrap();
+        assert_eq!(stepped.face_reconstruction_fallbacks, [0; 2]);
+        assert!(stepped.predictor.min_pressure > 0. && stepped.corrector.min_pressure > 0.);
+        let bytes = candidate.checkpoint_bytes(b"quadratic").unwrap();
+        let (mut restored, info) = PeriodicMhd3::from_checkpoint(&bytes).unwrap();
+        assert_eq!(restored.face_reconstruction(), profile);
+        assert_eq!(info, b"quadratic");
+        assert_eq!(bytes, restored.checkpoint_bytes(&info).unwrap());
+        candidate.step(dt).unwrap();
+        restored.step(dt).unwrap();
+        assert_eq!(
+            candidate.checkpoint_bytes(&info).unwrap(),
+            restored.checkpoint_bytes(&info).unwrap(),
+        );
+    }
 
     #[test]
     fn low_dissipation_evolution_reuses_the_measured_donor_and_preserves_its_restart() {
@@ -1426,7 +1527,7 @@ mod tests {
         for _ in 0..3 {
             let (cached, ledger) = reused.step_with_face_ledger(dt).unwrap();
             let start = rebuilt.geometry().epoch();
-            let next = Epoch::new(domain, &sites, &velocity, rebuilt.methods.magnetic).unwrap();
+            let next = Epoch::new(domain, &sites, &velocity, rebuilt.methods).unwrap();
             let time = rebuilt.time() + dt;
             rebuilt.check_interval(dt, time).unwrap();
             let (baseline, separate) = rebuilt

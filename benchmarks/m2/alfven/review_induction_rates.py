@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 
 from diagnose_harmonic import dot, fit, transverse
-from evolution_inputs import require, sha, velocity_words
+from evolution_inputs import QUADRATIC_CELL_AVERAGES, evolution_profile, require, sha, velocity_words
 from oblique_wave import END, GUIDE, K, LENGTH
 from review_evolution import RawLines, header, snapshot_header
 from review_initial import number
@@ -43,7 +43,10 @@ def initial_cells(stream, prior):
 
 def measure_rates(stream, original, case, prior, parallel):
     owners = prior["initial"]["cells"]
-    require(stream.line().split() == [b"m2c-oblique-induction-rates-v1",
+    quadratic = evolution_profile(case) == QUADRATIC_CELL_AVERAGES
+    tag = (b"m2c-oblique-induction-quadratic-cell-averages-v1" if quadratic
+           else b"m2c-oblique-induction-rates-v1")
+    require(stream.line().split() == [tag,
             case["wave"].capitalize().encode(), str(owners).encode(), str(case["threads"]).encode()],
             "same selected wave, thread count and owner count")
     solve = stream.line().split()
@@ -52,6 +55,12 @@ def measure_rates(stream, original, case, prior, parallel):
     start, rhs, residual = map(number, solve[2:])
     require(start == 0. and iterations >= 0 and rhs >= 0. and 0 <= residual <= 1e-9,
             "initial state and verified screening solve")
+    coverage = {}
+    if quadratic:
+        row = stream.line().split()
+        require(len(row) == 2 and row[0] == b"FACE_RECONSTRUCTION" and row[1].isdigit(),
+                "initial quadratic reconstruction fallback count")
+        coverage["quadratic_face_fallbacks"] = int(row[1])
 
     details = {term: [] for term in (*TERMS, "total")}
     for owner, expected in initial_cells(original, prior):
@@ -71,7 +80,7 @@ def measure_rates(stream, original, case, prior, parallel):
     ideal_phase_rate = math.tau * (LENGTH * (1 - parallel) + dot(K, motion))
     return dict(terms=measured, analytic_phase_rate=ideal_phase_rate,
                 period=END, solver=dict(iterations=iterations, rhs_norm=rhs, residual=residual),
-                initial_cells_reproduced=owners)
+                initial_cells_reproduced=owners, **coverage)
 
 
 def measure(packet):
@@ -85,6 +94,14 @@ def measure(packet):
     old_review = verified("original-review.json")
     observe = verified("diagnostic-result.json")
     case = observe["case"]
+    profile = evolution_profile(case)
+    require(profile is None or profile == QUADRATIC_CELL_AVERAGES,
+            "registered initial diagnostic reconstruction")
+    if profile == QUADRATIC_CELL_AVERAGES:
+        mode = "induction-" + profile
+        probe = "initial_quadratic_face_reconstruction"
+    else:
+        mode, probe = "induction-rates", "initial_induction"
     compare = old_review["case"]
     require(old_review["schema"] == "m2c-full-period-wave-v1" and old_review["passed"] is True
             and old_review["workflow"] == pins["original"] != pins["diagnostic"]
@@ -93,9 +110,9 @@ def measure(packet):
             and old["case"] == compare and old["returncode"] == 0 and old["timed_out"] is False,
             "separately reviewed original full-period run")
     require(observe["returncode"] == 0 and observe["timed_out"] is False
-            and case["probe"] == "initial_induction"
+            and case["probe"] == probe
             and case["original"] == old_review["workflow"] and case["source"] == pins["source"]
-            and case["args"] == ["induction-rates", case["wave"], "catalog.txt", str(case["threads"])]
+            and case["args"] == [mode, case["wave"], "catalog.txt", str(case["threads"])]
             and all(case[k] == compare[k] for k in ("wave", "motion", "mesh", "threads", "n", "catalog_sha256"))
             and case["mesh"] == "regular" and case["n"] == 16 and case["motion"] in ("fixed", "rigid"),
             "matched initial induction diagnostic")

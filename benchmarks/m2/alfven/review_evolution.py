@@ -10,7 +10,7 @@ import math
 from pathlib import Path
 from uuid import UUID
 
-from evolution_inputs import catalog_rows, induction_profile, sha, verify_selection
+from evolution_inputs import QUADRATIC_CELL_AVERAGES, catalog_rows, evolution_profile, sha, verify_selection
 from fourier_cell import tau_interval
 from initial_geometry import harmonic, require
 from jitter_geometry import PeriodicCover
@@ -103,7 +103,7 @@ class RawLines:
 
 def header(line, case, parallel):
     fields = line.split()
-    profile = induction_profile(case)
+    profile = evolution_profile(case)
     tag = b"m2c-oblique-alfven-v1" if profile is None else b"m2c-oblique-alfven-" + profile.encode()
     require(len(fields) == 18 and fields[:4] == [tag, case["wave"].capitalize().encode(),
             str(case["threads"]).encode(), str(case["cap_count"]).encode()], "wave evolution header or selection")
@@ -147,6 +147,7 @@ def positions(stream, original, velocity, step, elapsed):
 
 def scan(stream, original, velocity, case, native, parallel):
     scales = header(stream.line(),case,parallel)
+    quadratic = evolution_profile(case) == QUADRATIC_CELL_AVERAGES
     snapshot_header(stream.line(),0,len(original),0.)
     _, _, baseline = positions(stream,original,velocity,0,F(0))
     require(baseline[0]>0 and baseline[4]>0 and maximum(scales,initial_scales(baseline)) <= LOCAL_LIMIT,
@@ -155,11 +156,18 @@ def scan(stream, original, velocity, case, native, parallel):
     time, elapsed, steps = 0., F(0), 0
     extrema = dict(gas_budget=0., mean_field=0., gcl=0., solve_residual=0.,
                    minimum_pressure=math.inf, minimum_density=math.inf)
+    if quadratic:
+        extrema["quadratic_face_fallbacks"] = 0
     last = None
     while time < END:
         steps += 1
         predictor = read_stage(stream.line().split(),steps,b"predictor",time,cap,END)
         corrector = read_stage(stream.line().split(),steps,b"corrector",time,cap,END)
+        if quadratic:
+            row = stream.line().split()
+            require(len(row) == 4 and row[:2] == [b"FACE_RECONSTRUCTION",str(steps).encode()]
+                    and all(word.isdigit() for word in row[2:]), "missing or invalid face reconstruction counts")
+            extrema["quadratic_face_fallbacks"] += sum(map(int, row[2:]))
         require(predictor[:4] == corrector[:4], "predictor and corrector used different steps")
         for z in (predictor,corrector):
             extrema["gas_budget"] = max(extrema["gas_budget"], *(abs(a-b)/s for a,b,s in zip(z[9:14],baseline,scales)))
@@ -277,8 +285,12 @@ def measure(file, case, native, original, velocity, workers):
         stream=RawLines(gz)
         header(stream.line(),case,parallel)
         a=snapshot(stream,PeriodicCover(case["n"],original),workers,0,0.,parallel,baseline,scales)
-        for _ in range(2*steps):
-            require(stream.line().startswith(b"STAGE "), "missing measured stage")
+        quadratic = evolution_profile(case) == QUADRATIC_CELL_AVERAGES
+        for _ in range(steps):
+            for _stage in range(2):
+                require(stream.line().startswith(b"STAGE "), "missing measured stage")
+            if quadratic:
+                require(stream.line().startswith(b"FACE_RECONSTRUCTION "), "missing measured face reconstruction")
         shift=tuple(x*elapsed for x in (2,-1,F(1,2))) if case["motion"]=="rigid" else (0,0,0)
         end=PeriodicCover(case["n"],final,original=original,winding=winding,translation=shift)
         b=snapshot(stream,end,workers,steps,END,parallel,baseline,scales)
@@ -300,7 +312,7 @@ def physical_checks(initial, final, stages):
         low, high = extrema(key, *rows)
         return 0 <= low <= high <= limit
 
-    return dict(
+    checks = dict(
         gas_budgets=bounded("gas_budget", BUDGET_LIMIT, initial, final, stages),
         mean_field=bounded("scaled_mean_drift", MEAN_LIMIT, initial, final)
                    and bounded("mean_field", MEAN_LIMIT, stages),
@@ -309,6 +321,11 @@ def physical_checks(initial, final, stages):
         gcl=bounded("gcl", 1e-12, stages),
         projection=bounded("solve_residual", 1e-9, stages),
     )
+    if "quadratic_face_fallbacks" in stages:
+        count = stages["quadratic_face_fallbacks"]
+        require(type(count) is int and count >= 0, "invalid recorded face fallback count")
+        checks["quadratic_face_coverage"] = count == 0
+    return checks
 
 
 def read(path):
@@ -386,14 +403,17 @@ def ladder(rows):
         case=r["case"]
         ratio,rest=divmod(case["cap_count"],case["n"])
         require(not rest and ratio in (16,32),"registered timestep cap")
-        return case["wave"],case["mesh"],case["motion"],ratio,case["source"],case["binary"],induction_profile(case)
+        return case["wave"],case["mesh"],case["motion"],ratio,case["source"],case["binary"],evolution_profile(case)
     expected = family(rows[0])
-    require(all(family(r)==expected for r in rows),"mixed wave, mesh, motion, cap, induction profile or native generation")
+    require(all(family(r)==expected for r in rows),
+            "mixed wave, mesh, motion, cap, induction profile, face reconstruction or native generation")
     for r in rows:
         case=r["case"]
         require(r["final"]["cells"]==case["n"]**3 and r["final"]["time"]==END and
                 r["initial"]["cells"]==case["n"]**3 and r["initial"]["time"] == 0 and r["initial"]["step"]==0 and
                 r["final"]["step"]>=case["cap_count"] and r["heun_stages"]==2*r["final"]["step"],"incomplete final endpoint")
+        require(("quadratic_face_fallbacks" in r["extrema"]) == (expected[6] == QUADRATIC_CELL_AVERAGES),
+                "missing or unexpected quadratic reconstruction counts")
         checks = physical_checks(r["initial"], r["final"], r["extrema"])
         require(r["checks"].keys() == checks.keys() and all(r["checks"][k] is v for k,v in checks.items())
                 and r["passed"] is all(checks.values()), "case verdict contradicts original physical measurements")
@@ -408,7 +428,10 @@ def ladder(rows):
         uncertainty=math.sqrt(math.fsum((v-(center-slope*x))**2 for x,v in zip((-1,0,1),y))/2)
     checks=dict(all_cases=all(r["passed"] is True for r in rows),finest_three_order=slope is not None and slope>=1.8,
                 finest_relative_error=errors[-1]<=.02)
-    profile = {} if expected[6] is None else {"induction_transport": expected[6]}
+    if expected[6] == QUADRATIC_CELL_AVERAGES:
+        profile = {"face_reconstruction": expected[6]}
+    else:
+        profile = {} if expected[6] is None else {"induction_transport": expected[6]}
     return dict(schema="m2c-full-period-wave-ladder-v1",wave=expected[0],mesh=expected[1],
                 motion=expected[2],cap_per_axis=expected[3],workflows=[r["workflow"] for r in rows],
                 native_builds=[r["case"]["build"] for r in rows], source=rows[0]["case"]["source"],binary=rows[0]["case"]["binary"],

@@ -436,6 +436,37 @@ compact donor and 0.32% with linear upwind. Its final phase error fell
 from 0.947 to 0.272 radians at the $T/128$ cap.
 [Matched phase and amplitude fits](../../../tests/reference/m2c_oblique_wave/c02-first-evolved-donor-harmonics-56ad9683a4/verification.json)
 
+### Quadratic reconstruction of conserved cell averages
+
+The separately named `quadratic-cell-averages-v1` compares the physical
+face flux on the same initial gas, magnetic field and mesh. It fits the five
+conserved gas densities and the three reconstructed volume-mean magnetic
+components. For a cell with centroid displacement $d$ and central covariance
+$K=J/V$, a quadratic with owner mean $\bar Q_i$ predicts the sample average
+
+$$
+\bar Q_i+g_i\cdot d+\frac12 H_i:(dd^\mathsf{T}+K-K_i).
+$$
+
+The fit uses the existing periodic owner/image rows, weights of $1/|d|$,
+and the interval-checked pivoted QR. Each shared face supplies its centroid
+and surface covariance. The two recovered primitive traces feed one Riemann
+solve whose gas and completed-induction fluxes enter the existing shared
+exchange. If either recovered trace has invalid density or pressure, both
+traces use limited linear reconstruction for that face. The smooth-wave
+review checks the original physical bounds and counts every such fallback
+at both Heun evaluations. It requires zero fallbacks for this comparison.
+
+The first comparison uses `m2c-alfven induction-quadratic-cell-averages-v1`
+on the four reviewed regular $16^3$ fixed and rigid catalogs. It measures
+the initial finite-volume amplitude and phase rates and the response of the
+screened curl, using the original trace to verify all initial cells. The
+`evolve-quadratic-cell-averages-v1` selection reports the same physical
+diagnostics through a full period. The C02 order and finest-error thresholds
+also apply to this separately selected reconstruction.
+[Cell-average fit](../../../crates/moving-mesh/src/three_d/fit/average.rs) ·
+[Physical stage](../../../crates/mhd-vector-pot/src/moving3/stage.rs)
+
 ### Cost of the screened solve
 
 Each Krylov iteration in the screened induction solve applies the shared-face

@@ -1,9 +1,11 @@
-//! Free-intercept, point-sampled scalar fits at three-dimensional centroids.
+//! Three-dimensional point fits and reconstructions from region averages.
+mod average;
 mod bounds;
 mod qr;
 mod rate;
 
 use super::{Image3, Tensor3, Vec3};
+pub use average::{CellAverageFit3, CellAveragePolynomial3};
 use bounds::Bound as B;
 use galaxy_types::CellId;
 use qr::{Qr, length};
