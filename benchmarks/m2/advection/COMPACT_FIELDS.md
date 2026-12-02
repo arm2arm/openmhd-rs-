@@ -483,6 +483,28 @@ magnetic field and $1.06\times10^{-17}$ in mean-face divergence.
 [Control results](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-control-results.json) ·
 [Control inputs and artifacts](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-control-evidence.tar.gz).
 
+Ten pilot crossings on the original jitter seed reached time 1 in
+six equal stages. Ten separate REANA reviewers reproduced the
+geometry frames and the volume-reference comparisons. The largest
+stage mean-field residual was $1.84\times10^{-19}$. The largest
+comoving discrete potential and field drifts were $1.15\times10^{-15}$
+and $1.02\times10^{-14}$, respectively.
+
+| Pilot pair | $8^3$ magnetic $L_1$ | $16^3$ magnetic $L_1$ | Two-resolution order |
+|---|---:|---:|---:|
+| Fixed sphere | 79.57 | 11.11 | 2.841 |
+| Comoving sphere | 79.46 | 10.40 | 2.933 |
+| Deforming sphere | 72.08 | 11.48 | 2.650 |
+| Deforming axial tube $z$ | 46.87 | 31.22 | 0.586 |
+
+Errors are in $10^{-6}$ code units. The tube gate uses a strict
+decrease in the enclosed error at each refinement. Both other axial
+orientations also completed the deforming $8^3$ crossing.
+The four measured pairs support extending those families to $32^3$
+with the same profile.
+[Pilot results and reviewer decisions](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-pilot-results.json) ·
+[Saved fields, stage records, and review artifacts](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-pilot-evidence.tar.gz).
+
 F02 remains open against the registered sphere and tube rules. C01
 physical evolution is gated on F02 and the coupled-stage review.
 [Coupled-stage review](../../../docs/galaxy/M2C_C01_STAGE_REVIEW.md).
