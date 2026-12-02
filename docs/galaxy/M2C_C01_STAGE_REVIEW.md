@@ -99,6 +99,17 @@ guard when comparing outcomes near this limit.
   [Stage records](../../crates/mhd-vector-pot/examples/support/event_branch.rs).
 
 The review supports the incremental/GCL design for the prescribed periodic
-C01 fixture. Evidence still needed for C01 includes passing F02, a
-matching binary/input checks at release and the actual uniform, smooth-deformation
-and oblique-face verdicts. The registered C02 wave campaign follows C01.
+C01 fixture. The six archived oblique permutations passed on
+`054d52864c`. Each checks the 210 oriented faces at both stages and
+replays a single face with eight nonzero exchange channels. The largest
+normalized analytic rate error was $1.11\times10^{-15}$.
+[Exact oblique workflow evidence](../../tests/reference/m2_event_stage_moments/054d52864c/oblique-face-exchange.json).
+
+The smooth uniform fixture records both stages through $t=0.1$ on the
+$4^3$ and $8^3$ moving product meshes. Its reviewer reconstructs the
+periodic volume and face geometry and replays the swept-volume, gas and
+induction ledgers from the accepted states. C01 still requires passing
+F02, matching binary and input checks at release, and actual verdicts
+for the smooth and topology-changing uniform trajectories. The
+registered C02 wave campaign follows C01.
+[Smooth fixture and gates](../../benchmarks/m2/events/COUPLED.md#smooth-prescribed-deformation).
