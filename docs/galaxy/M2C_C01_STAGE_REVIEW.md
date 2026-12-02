@@ -123,3 +123,8 @@ three compiled programs, the six staged smooth selections and the prepared
 69-cell topology selection. The physical verdict follows the complete F02
 campaign. [Preflight and case manifest](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-smooth-preflight.json) ·
 [Build outputs and staged selections](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-smooth-preflight.tar.gz).
+
+All six oblique face permutations passed individually on this build. The
+receipt links the exact Rust selector and captured raw output to each
+workflow. [Control manifest](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-oblique-controls.json) ·
+[Workflow outputs](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-oblique-controls.tar.gz).
