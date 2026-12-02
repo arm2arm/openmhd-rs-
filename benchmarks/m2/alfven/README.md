@@ -629,8 +629,11 @@ took 83.29 s on the fixed mesh and 258.44 s on the rigid mesh. The paired
 allocations used the same inputs and retained exact stage and fallback
 records. The original cross-build check required equal complete
 checkpoint hashes. Those envelopes bind each executable, and their
-hashes differ. A per-cell cross-build comparison is still pending.
+hashes differ. The four regular fixed and rigid 8³ wave runs reproduced
+every cell, polygon and accepted stage record across the two builds.
+The 64³ per-cell cross-build comparison remains pending.
 [Timing records and original check](../../../tests/reference/m2c_oblique_wave/c02-screened-short-comparison-952ee51705/verification.json)
+· [Complete 8³ native replay](../../../tests/reference/m2c_oblique_wave/c02-screened-short-comparison-952ee51705/n8-full-period-cross-build.json)
 
 ### Geometry over the timestep
 
