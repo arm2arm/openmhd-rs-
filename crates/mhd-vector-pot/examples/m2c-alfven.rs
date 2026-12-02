@@ -123,13 +123,15 @@ fn run(wave: ObliqueWave3, catalog_path: &str, caps: Option<u32>) -> Result<()> 
     let Some(count) = caps else {
         return Ok(());
     };
+    // Use the same per-owner image envelope as the small coupled event reference.
+    const PATH_IMAGE_BUDGET: usize = 100_000;
     let cap = end / f64::from(count);
     let mut step = 0_usize;
     while sim.time() < end {
         let t0 = sim.time();
         let limit = sim.timestep_limit();
         let dt = cap.min(limit).min(end - t0);
-        let (report, predicted) = sim.step_with_predictor(dt)?;
+        let (report, predicted) = sim.step_with_certified_predictor(dt, PATH_IMAGE_BUDGET)?;
         step += 1;
         for (label, stage, cells, origin, offset) in [
             (

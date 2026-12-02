@@ -10,10 +10,11 @@ mod stage;
 mod time_reference;
 use crate::operators3::{MovingSharedFaceCurl3, SharedFaceCurl3};
 use mhd_core::{Conservative, IdealGas, cross, dot};
+use moving_mesh::three_d::kinetic::contact::KineticPeriodicIndex3;
 use moving_mesh::three_d::{operator_mesh::CellId, sweeps::SharedSweeps3, *};
 use projection::ScreenedCurl;
 use stage::{CellFits, Closure};
-use std::collections::BTreeMap;
+use std::{collections::BTreeMap, num::NonZeroUsize};
 
 pub type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
 fn axpy<const N: usize>(a: [f64; N], s: f64, b: [f64; N]) -> [f64; N] {
@@ -513,7 +514,7 @@ impl PeriodicMhd3 {
     /// S11–S14 on rebuilt endpoint geometry. All trial data are private until
     /// positive predictor/final closure and both screened solves succeed.
     pub fn step(&mut self, dt: f64) -> Result<StepReport3> {
-        Ok(self.step_observing::<false, _>(dt, |_| Ok(()))?.0)
+        Ok(self.step_observing::<false, _>(dt, None, |_| Ok(()))?.0)
     }
 
     /// Report the sampled physical fluxes from the two stages that actually
@@ -522,12 +523,23 @@ impl PeriodicMhd3 {
         &mut self,
         dt: f64,
     ) -> Result<(StepReport3, ledger::HeunFaceLedger3)> {
-        self.step_observing::<false, _>(dt, ledger::HeunFaceLedger3::capture)
+        self.step_observing::<false, _>(dt, None, ledger::HeunFaceLedger3::capture)
     }
 
     /// Retain the actual private Euler predictor only after the full step succeeds.
     pub fn step_with_predictor(&mut self, dt: f64) -> Result<(StepReport3, PredictorState3)> {
-        self.step_observing::<false, _>(dt, PredictorState3::capture)
+        self.step_observing::<false, _>(dt, None, PredictorState3::capture)
+    }
+
+    /// Advance an interval that retains its vertex supports over the prescribed
+    /// affine path. `max_planes` bounds each owner's full path image inventory.
+    /// The rebuilt rounded endpoint must retain those supports in its lift.
+    pub fn step_with_certified_predictor(
+        &mut self,
+        dt: f64,
+        max_planes: usize,
+    ) -> Result<(StepReport3, PredictorState3)> {
+        self.step_observing::<false, _>(dt, Some(max_planes), PredictorState3::capture)
     }
 
     /// Historical finite-endpoint projection as a measurement control. Each
@@ -536,21 +548,54 @@ impl PeriodicMhd3 {
         &mut self,
         dt: f64,
     ) -> Result<(StepReport3, PredictorState3)> {
-        self.step_observing::<true, _>(dt, PredictorState3::capture)
+        self.step_observing::<true, _>(dt, None, PredictorState3::capture)
     }
 
     fn step_observing<const FINITE_ENDPOINT: bool, T>(
         &mut self,
         dt: f64,
+        path_image_budget: Option<usize>,
         capture: impl FnOnce(AcceptedStages<'_>) -> Result<T>,
     ) -> Result<(StepReport3, T)> {
         let end_time = self.time + dt;
         self.check_interval(dt, end_time)?;
         let g = self.geometry();
-        smooth_path(g, &self.velocity, dt)?;
+        let indexed = match (smooth_path(g, &self.velocity, dt), path_image_budget) {
+            (Ok(()), _) => false,
+            (Err(error), None) => return Err(error),
+            (Err(_), Some(max_planes)) => {
+                let sites: Vec<_> = g.cells().iter().map(|c| c.generator).collect();
+                let index = KineticPeriodicIndex3::new(g.domain(), &sites, &self.velocity, dt)?;
+                moving_mesh::parallel::visit_ordered(
+                    sites.len(),
+                    NonZeroUsize::new(moving_mesh::parallel::team_size()).unwrap(),
+                    NonZeroUsize::MIN,
+                    |i| index.certifies_fixed_vertex_supports(sites[i].id, max_planes),
+                    |i, fixed| -> Result<()> {
+                        if !fixed? {
+                            return Err(format!(
+                                "vertex supports require event resolution for {}",
+                                sites[i].id.entity()
+                            )
+                            .into());
+                        }
+                        Ok(())
+                    },
+                )?;
+                true
+            }
+        };
         let sites = generator_endpoints3(g, &self.velocity, dt)?;
         let end = Epoch::new(g.domain(), &sites, &self.velocity)?;
         self.epoch.check_smooth_successor(&end)?;
+        if indexed
+            && !self
+                .epoch
+                .support
+                .same_periodic_vertex_supports(&end.support)?
+        {
+            return Err("rounded endpoint changed the certified vertex supports".into());
+        }
         self.advance_to::<FINITE_ENDPOINT, T>(dt, end_time, end, capture)
     }
 

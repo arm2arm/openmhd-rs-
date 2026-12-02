@@ -183,7 +183,62 @@ impl SupportedGeometry3 {
         self.geometry.face(face)?;
         Ok(&self.support[face.index() as usize].planes)
     }
+
+    /// Compare complete per-vertex supports in each face's continuous lift.
+    /// A periodic recenter can change the stored wrapped image and which
+    /// polygon corner is first, while the supporting planes keep their IDs.
+    pub fn same_periodic_vertex_supports(&self, next: &Self) -> Result<bool, GeometryError3> {
+        let old = &self.geometry;
+        let new = &next.geometry;
+        if old.domain.boundary != Boundary3::Periodic || old.domain != new.domain {
+            return Err(GeometryError3::InvalidDomain);
+        }
+        if old
+            .cells
+            .iter()
+            .map(|c| c.generator.id)
+            .ne(new.cells.iter().map(|c| c.generator.id))
+            || old
+                .faces
+                .iter()
+                .map(|f| f.key)
+                .ne(new.faces.iter().map(|f| f.key))
+        {
+            return Ok(false);
+        }
+        for (i, face) in old.faces.iter().enumerate() {
+            if self.lifted_vertex_supports(i, face)?
+                != next.lifted_vertex_supports(i, &new.faces[i])?
+            {
+                return Ok(false);
+            }
+        }
+        Ok(true)
+    }
+
+    fn lifted_vertex_supports(
+        &self,
+        index: usize,
+        face: &SharedFace3,
+    ) -> Result<Vec<LiftedVertexSupport3>, GeometryError3> {
+        let sites = &self.geometry.cells;
+        let left = sites[face.left as usize].generator.winding;
+        let mut vertices = Vec::with_capacity(face.polygon.len());
+        for support in &self.support[index].planes {
+            let mut keys = Vec::with_capacity(support.len());
+            for plane in support {
+                let other = sites[plane.neighbour as usize].generator;
+                keys.push((other.id, plane.image.trajectory(left, other.winding)?));
+            }
+            keys.sort_unstable();
+            vertices.push(keys);
+        }
+        vertices.sort_unstable();
+        Ok(vertices)
+    }
 }
+
+type LiftedVertexSupport3 = Vec<(CellId, Image3)>;
 
 #[derive(Clone, Debug, Default)]
 pub struct GeometryQuality3 {

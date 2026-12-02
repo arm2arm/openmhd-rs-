@@ -70,7 +70,7 @@ cargo run --release -p mhd-vector-pot --example m2c-alfven -- initial travelling
 cargo run --release -p mhd-vector-pot --example m2c-alfven -- evolve standing catalog.txt 4 128
 ```
 
-The final argument of `evolve` sets the timestep cap to $T/128$ in this example. The solver also applies its CFL limit and clips the last step to the common represented time $T=1/\sqrt{14}$. The native smooth-step route accepts rigid motion and noncrossing Cartesian products of moving planes. A general deforming path needs coverage of interior topology events. The irregular periodic reference builder supports up to 512 owners.
+The final argument of `evolve` sets the timestep cap to $T/128$ in this example. The solver also applies its CFL limit and clips the last step to the common represented time $T=1/\sqrt{14}$. The native smooth-step route accepts rigid motion, noncrossing Cartesian products of moving planes, and intervals with certified fixed vertex supports. A general deforming path needs coverage of interior topology events. The irregular periodic reference builder supports up to 512 owners.
 
 Initialization integrates $\rho$ and $\rho\mathbf v$ over each oriented Voronoi cell. For both waves the total energy density is uniform,
 
@@ -206,6 +206,12 @@ exact dyadic bound $8R^2+32M^2$. The remaining sites retain the full path
 image inventory, including winding and self-images. [Moving index](../../../crates/moving-mesh/src/three_d/oracle/indexed/motion.rs).
 Both moving-index controls and both static indexed regressions passed on the
 frozen `80c92cef57` build. [Workflow and artifact manifest](../../../tests/reference/m2c_oblique_wave/c02-motion-index-80c92cef57/verification.json).
+
+The wave driver uses the indexed certificate when the rigid and Cartesian
+proofs do not apply. It checks every cell over the affine interval and
+compares the rebuilt endpoint's supporting planes by persistent ID and
+continuous image. The unchanged-support path reuses the coupled predictor,
+corrector and per-face geometric correction. [Coupled advance](../../../crates/mhd-vector-pot/src/moving3.rs).
 
 The deforming C02 campaign still requires a controller that advances through
 support changes and includes each transient face in the accepted time
