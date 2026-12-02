@@ -1,0 +1,79 @@
+{
+  "coupled_state_initialized": false,
+  "full_C02_qualified": false,
+  "mode": "event-clock",
+  "native": {
+    "complete_plan": false,
+    "compressed": {
+      "bytes": 20,
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    "observed": {
+      "case": {
+        "args": [
+          "event-clock",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128"
+        ],
+        "binary": "132674204baec4fc19e0a714ac1474b5b6d80b949926abe09297434d51f7bb5d",
+        "build": "36975cce-aafb-4a0b-91bf-8050886a932b",
+        "cap_count": 128,
+        "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+        "key": "n8-regular-initial-event-clock",
+        "mesh": "regular",
+        "motion": "deforming",
+        "n": 8,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 1800,
+        "source": "073028f6ccf2cc592eb6dcb698ff45e6bfe4051d",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "counts": {},
+      "native_stdout_bytes": 0,
+      "parts": {
+        "stdout.part0000": {
+          "bytes": 20,
+          "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+        }
+      },
+      "peak_rss_kib": 24448,
+      "returncode": 1,
+      "seconds": 0.21443899627774954,
+      "stderr_sha256": "4c6cd60b1d3ec1d5c90997da16c2e243940f48b28751cbeaaaa16ebbafdfd17d",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false
+    },
+    "physical_evolution": false,
+    "workflow": {
+      "inputs": "07efbd01d7b8548645b31e4cbc216e0da35afef73f9f35aaf5daf0042208a2a5",
+      "outputs": {
+        "result.json": {
+          "bytes": 1178,
+          "sha256": "f94e4f44b905041e6c915968cd7defd47cbd42140590bfde92ce4b34cb3f4b90"
+        },
+        "stderr.txt": {
+          "bytes": 60,
+          "sha256": "4c6cd60b1d3ec1d5c90997da16c2e243940f48b28751cbeaaaa16ebbafdfd17d"
+        }
+      },
+      "spec": "38bea394c33329ac5ab36839f3f68b81268edf01a7bddc6e95d8924c7685c9a4",
+      "uuid": "29f00a58-c70b-4a62-b0d2-2d2de8b2d655",
+      "workflow": "openmhd-c02-initial-clock-regular-642e92964314.1"
+    }
+  },
+  "native_stderr": "Error: InvalidTopology(\"non-simple moving periodic vertex\")\n",
+  "original_geometry_clock_written": false,
+  "schema": "m2c-c02-regular-shear-start-refusal-v1",
+  "source": "073028f6ccf2cc592eb6dcb698ff45e6bfe4051d",
+  "terminal": {
+    "id": "29f00a58-c70b-4a62-b0d2-2d2de8b2d655",
+    "name": "openmhd-c02-initial-clock-regular-642e92964314",
+    "status": "finished",
+    "version": 1,
+    "workflow": "openmhd-c02-initial-clock-regular-642e92964314.1"
+  }
+}

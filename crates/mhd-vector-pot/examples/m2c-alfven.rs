@@ -1,9 +1,12 @@
 //! C02 on a supplied periodic mesh. Every snapshot retains its actual oriented polygons.
 use mhd_vector_pot::benchmarks::oblique3::ObliqueWave3;
-use mhd_vector_pot::moving3::{PeriodicMhd3, Result, event::CertifiedEventLimits3};
+use mhd_vector_pot::moving3::{
+    PeriodicMhd3, Result,
+    event::{CertifiedEventLimits3, CertifiedEventPlan3},
+};
 use mhd_vector_pot::operators3::independent_divergence;
 use moving_mesh::three_d::{
-    FaceKey3,
+    FaceKey3, HalfSpaceOracle3,
     fit::FitOrder3,
     kinetic::{clock::DyadicClock3, contact::topology::FaceTopologyLimits3},
     motion_io,
@@ -91,6 +94,7 @@ enum Selection {
     Rates,
     DonorComparison,
     EventClock(u32),
+    GeometryClock(u32),
 }
 
 fn induction_rates(
@@ -166,22 +170,32 @@ fn induction_rates(
 
 fn event_clock(
     out: &mut impl Write,
-    sim: &PeriodicMhd3,
     wave: ObliqueWave3,
+    owners: usize,
     cap_count: u32,
+    cfl: Option<f64>,
+    plan: impl FnOnce(DyadicClock3, CertifiedEventLimits3) -> Result<CertifiedEventPlan3>,
 ) -> Result<()> {
-    let cfl = sim.timestep_limit();
     let cap = ObliqueWave3::end_time() / f64::from(cap_count);
-    let duration = cfl.min(cap);
-    let clock = DyadicClock3::new(sim.time(), duration, 1.)?;
+    let duration = cfl.map_or(cap, |bound| cap.min(bound));
+    let clock = DyadicClock3::new(0., duration, 1.)?;
+    let schema = if cfl.is_some() {
+        "m2c-oblique-indexed-event-clock-v1"
+    } else {
+        "m2c-oblique-indexed-geometry-clock-v1"
+    };
     writeln!(
         out,
-        "m2c-oblique-indexed-event-clock-v1 {wave:?} {} {} {cap_count}",
-        sim.cells().len(),
+        "{schema} {wave:?} {owners} {} {cap_count}",
         moving_mesh::parallel::team_size()
     )?;
     write!(out, "CLOCK {} {}", clock.fraction_bits(), clock.ticks())?;
-    words(out, [sim.time(), cfl, cap, duration])?;
+    words(
+        out,
+        [Some(0.), cfl, Some(cap), Some(duration)]
+            .into_iter()
+            .flatten(),
+    )?;
     out.flush()?;
     let limits = CertifiedEventLimits3 {
         max_owner_images: 100_000,
@@ -193,7 +207,7 @@ fn event_clock(
         },
         max_candidate_clouds: 64,
     };
-    let plan = sim.plan_certified_event_indexed_witnesses(clock, limits)?;
+    let plan = plan(clock, limits)?;
     writeln!(
         out,
         "EVENT_PLAN {} {}",
@@ -245,6 +259,21 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
         .iter()
         .map(|(&id, p)| (id, p.velocity))
         .collect();
+    let mut out = io::BufWriter::new(io::stdout().lock());
+    if let Selection::GeometryClock(count) = selection {
+        let geometry =
+            HalfSpaceOracle3::build_indexed_periodic(catalog.domain, &catalog.generators)?;
+        return event_clock(
+            &mut out,
+            wave,
+            geometry.cells().len(),
+            count,
+            None,
+            |clock, limits| {
+                PeriodicMhd3::plan_indexed_event_geometry(&geometry, &velocity, clock, limits)
+            },
+        );
+    }
     let model = wave.model()?;
     let mut sim = PeriodicMhd3::from_conserved_integrals(
         catalog.domain,
@@ -253,13 +282,24 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
         model,
         |g, owner| Ok(wave.sample(g, owner, 0.)?.state),
     )?;
-    let mut out = io::BufWriter::new(io::stdout().lock());
     let caps = match selection {
         Selection::Initial => None,
         Selection::Evolve(count) => Some(count),
         Selection::Rates => return induction_rates(&mut out, &sim, wave, false),
         Selection::DonorComparison => return induction_rates(&mut out, &sim, wave, true),
-        Selection::EventClock(count) => return event_clock(&mut out, &sim, wave, count),
+        Selection::EventClock(count) => {
+            return event_clock(
+                &mut out,
+                wave,
+                sim.cells().len(),
+                count,
+                Some(sim.timestep_limit()),
+                |clock, limits| sim.plan_certified_event_indexed_witnesses(clock, limits),
+            );
+        }
+        Selection::GeometryClock(_) => {
+            return Err("geometry clock must precede fluid construction".into());
+        }
     };
     let end = ObliqueWave3::end_time();
     write!(
@@ -362,20 +402,21 @@ fn main() -> Result<()> {
             [mode, wave, catalog, threads] if mode == "induction-donor" => {
                 (wave, catalog, threads, Selection::DonorComparison)
             }
-            [mode, wave, catalog, threads, count] if matches!(mode.as_str(), "evolve" | "event-clock") => {
+            [mode, wave, catalog, threads, count]
+                if matches!(mode.as_str(), "evolve" | "event-clock" | "geometry-clock") => {
                 let n: u32 = count.parse()?;
                 if n == 0 {
                     return Err("positive timestep cap count required".into());
                 }
-                let selection = if mode == "evolve" {
-                    Selection::Evolve(n)
-                } else {
-                    Selection::EventClock(n)
+                let selection = match mode.as_str() {
+                    "evolve" => Selection::Evolve(n),
+                    "event-clock" => Selection::EventClock(n),
+                    _ => Selection::GeometryClock(n),
                 };
                 (wave, catalog, threads, selection)
             }
             _ => return Err(
-                "expected initial, induction-rates or induction-donor WAVE CATALOG THREADS, or evolve/event-clock WAVE CATALOG THREADS CAP_COUNT"
+                "expected initial, induction-rates or induction-donor WAVE CATALOG THREADS, or evolve/event-clock/geometry-clock WAVE CATALOG THREADS CAP_COUNT"
                     .into(),
             ),
         };

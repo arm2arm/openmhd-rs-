@@ -193,6 +193,13 @@ fn candidate_event_plan_reaches_a_weighted_stage_on_the_actual_branch() {
             full.refinement_intervals(level).unwrap()
         );
     }
+    let rest = sites.iter().map(|g| (g.id, [0.; 3])).collect();
+    let other_path =
+        PeriodicMhd3::plan_indexed_event_geometry(base.geometry(), &rest, clock, limits).unwrap();
+    assert!(matches!(
+        base.certified_event_branch(8, &other_path),
+        Err(error) if error.to_string() == "event plan belongs to a different prescribed velocity"
+    ));
     let middle = clock.ticks() / 2;
     assert_eq!(plan.witnesses().len(), base.geometry().faces().len());
     assert!(

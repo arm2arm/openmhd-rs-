@@ -6,11 +6,13 @@ use super::{
 };
 use moving_mesh::three_d::{
     Domain3, FaceKey3, Generator3, GeometryEpoch3, GeometryError3, IndexedPeriodicFaces3,
+    ValidatedGeometry3, Vec3,
     kinetic::{
         clock::{DyadicClock3, HeunInterval3},
         contact::{KineticPeriodicIndex3, PeriodicFaceWitness3, topology::FaceTopologyLimits3},
         frozen_periodic_cloud3,
     },
+    operator_mesh::CellId,
 };
 pub use refinement::{
     EventBranchSummary3, EventEndpointDifference3, EventExchangeDifference3, EventRefinementPair3,
@@ -40,6 +42,7 @@ pub struct CertifiedEventLimits3 {
 /// the first physical stage. The accepted geometry epoch binds the lift.
 pub struct CertifiedEventPlan3 {
     epoch: GeometryEpoch3,
+    velocity_words: Vec<[u64; 3]>,
     clock: DyadicClock3,
     witnesses: Vec<PeriodicFaceWitness3>,
     required: BTreeMap<u32, BTreeSet<FaceKey3>>,
@@ -87,7 +90,10 @@ impl PeriodicMhd3 {
         clock: DyadicClock3,
         limits: CertifiedEventLimits3,
     ) -> Result<CertifiedEventPlan3> {
-        self.plan_certified_event_using(
+        self.check_event_start(clock)?;
+        Self::plan_event_geometry_using(
+            self.geometry(),
+            &self.velocity,
             clock,
             limits,
             |domain, sites| {
@@ -110,7 +116,28 @@ impl PeriodicMhd3 {
         clock: DyadicClock3,
         limits: CertifiedEventLimits3,
     ) -> Result<CertifiedEventPlan3> {
-        self.plan_certified_event_using(
+        self.check_event_start(clock)?;
+        Self::plan_indexed_event_geometry(self.geometry(), &self.velocity, clock, limits)
+    }
+
+    fn check_event_start(&self, clock: DyadicClock3) -> Result<()> {
+        if clock.stage(0)?.time_arg.to_bits() != self.time.to_bits() {
+            return Err("initial event clock differs from accepted state".into());
+        }
+        Ok(())
+    }
+
+    /// Certify an affine geometry clock before constructing any fluid state.
+    /// This also supports geometric inspection when a coupled stage is unresolved.
+    pub fn plan_indexed_event_geometry(
+        base: &ValidatedGeometry3,
+        velocity: &BTreeMap<CellId, Vec3>,
+        clock: DyadicClock3,
+        limits: CertifiedEventLimits3,
+    ) -> Result<CertifiedEventPlan3> {
+        Self::plan_event_geometry_using(
+            base,
+            velocity,
             clock,
             limits,
             IndexedPeriodicFaces3::new,
@@ -118,20 +145,17 @@ impl PeriodicMhd3 {
         )
     }
 
-    fn plan_certified_event_using<T>(
-        &self,
+    fn plan_event_geometry_using<T>(
+        base: &ValidatedGeometry3,
+        velocity: &BTreeMap<CellId, Vec3>,
         clock: DyadicClock3,
         limits: CertifiedEventLimits3,
         build: impl Fn(Domain3, &[Generator3]) -> std::result::Result<T, GeometryError3>,
         positive: impl Fn(&T, FaceKey3) -> std::result::Result<bool, GeometryError3>,
     ) -> Result<CertifiedEventPlan3> {
-        if clock.stage(0)?.time_arg.to_bits() != self.time.to_bits() {
-            return Err("initial event clock differs from accepted state".into());
-        }
-        let base = self.geometry();
         let cloud: Vec<_> = base.cells().iter().map(|cell| cell.generator).collect();
         let duration = clock.stage(clock.ticks())?.elapsed_arg;
-        let index = KineticPeriodicIndex3::new(base.domain(), &cloud, &self.velocity, duration)?;
+        let index = KineticPeriodicIndex3::new(base.domain(), &cloud, velocity, duration)?;
         let topology = index.paired_face_topology(limits.max_owner_images, limits.topology)?;
         let mut candidate_clouds = BTreeMap::<u32, T>::new();
         let witnesses = topology.witnesses(clock, |t, key| {
@@ -142,7 +166,7 @@ impl PeriodicMhd3 {
                     if !below_limit {
                         return Err(GeometryError3::ResourceLimit("materialized event clouds"));
                     }
-                    let catalog = frozen_periodic_cloud3(base, &self.velocity, t.elapsed_arg)?;
+                    let catalog = frozen_periodic_cloud3(base, velocity, t.elapsed_arg)?;
                     entry.insert(build(base.domain(), &catalog)?)
                 }
             };
@@ -157,6 +181,7 @@ impl PeriodicMhd3 {
         }
         Ok(CertifiedEventPlan3 {
             epoch: base.epoch(),
+            velocity_words: velocity.values().map(|v| v.map(f64::to_bits)).collect(),
             clock,
             witnesses,
             required,
@@ -173,6 +198,14 @@ impl PeriodicMhd3 {
     ) -> Result<FrozenEventBranch3<'a>> {
         if self.geometry().epoch() != plan.epoch {
             return Err("event plan belongs to a different geometry epoch".into());
+        }
+        if !self
+            .velocity
+            .values()
+            .map(|v| v.map(f64::to_bits))
+            .eq(plan.velocity_words.iter().copied())
+        {
+            return Err("event plan belongs to a different prescribed velocity".into());
         }
         let ticks = plan.refinement_ticks(level)?;
         let mut branch = self.event_branch(plan.clock, level, &ticks)?;
