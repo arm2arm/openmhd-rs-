@@ -74,6 +74,42 @@ pub struct KineticHalfspaces3 {
 }
 
 impl KineticCellPath3 {
+    /// Prove that the owner cell has the same labelled vertex supports over
+    /// the entire closed path. An inactive plane must keep strictly positive
+    /// slack. Each additional active plane must coincide at the vertex
+    /// throughout the path, including persistent lower-dimensional contacts.
+    ///
+    /// The tracked vertices stay distinct and extreme. Each original edge
+    /// remains the intersection of its two original facets, so each original
+    /// facet retains its closed boundary. The facet adjacency graph of the
+    /// bounded convex cell is connected, which excludes additional facets.
+    /// `false` leaves the interval uncertified, including a possible change
+    /// of defining basis with unchanged geometry.
+    pub fn certifies_fixed_vertex_supports(&self) -> Result<bool> {
+        let initial = self.at(0, 0)?;
+        let halfspaces = self.predicate_rows(1.0)?;
+        let mut keys: Vec<_> = self.indices.iter().map(|(&key, &row)| (row, key)).collect();
+        keys.sort_unstable_by_key(|&(row, _)| row);
+        for vertex in initial.vertices {
+            let basis = halfspaces.vertex_basis(vertex.defining.map(|row| keys[row].1))?;
+            let orientation = basis.determinant.strict_sign(0, 1, 0)?;
+            if orientation == 0 {
+                return Ok(false);
+            }
+            for &(row, key) in &keys {
+                if vertex.defining.contains(&row) {
+                    continue;
+                }
+                let slack = basis.slack(key)?;
+                if !slack.0.coefficients().is_empty() && slack.strict_sign(0, 1, 0)? != orientation
+                {
+                    return Ok(false);
+                }
+            }
+        }
+        Ok(true)
+    }
+
     /// Construct the [2d, d·d] rows of every retained competitor, including
     /// the six axial own images and lower-dimensional own-image aliases.
     /// A bounded wall uses the supplied fixed length to scale its unit normal.
