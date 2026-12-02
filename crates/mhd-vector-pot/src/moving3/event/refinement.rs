@@ -5,6 +5,7 @@ use moving_mesh::three_d::kinetic::clock::HeunInterval3;
 
 const LEVELS: [u8; 3] = [8, 9, 10];
 const PAIR_TOLERANCE: f64 = 1e-4;
+const FINEST_SWEEP_TOLERANCE: f64 = 1e-4;
 
 /// All exchange differences are scaled sums of per-bin, per-face absolute
 /// differences. The eight rate channels exclude area, which has its own gate.
@@ -47,6 +48,7 @@ pub struct EventBranchSummary3 {
     pub min_density: f64,
     pub min_pressure: f64,
     pub max_gcl_residual: f64,
+    pub max_relative_corrector_sweep: f64,
     pub max_solve_residual: f64,
     pub max_mean_error: f64,
 }
@@ -59,6 +61,25 @@ pub struct EventRefinementReport3 {
     /// gates are decided separately against the recorded physical histories.
     pub within_candidate_tolerance: bool,
 }
+
+/// Completed native trials that failed a gate before independent review.
+#[derive(Debug)]
+pub struct EventRefinementRejection3 {
+    pub report: EventRefinementReport3,
+}
+
+impl std::fmt::Display for EventRefinementRejection3 {
+    fn fmt(&self, out: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            out,
+            "event refinement failed its native gate (pair and stage pass {}, finest sweep {})",
+            self.report.within_candidate_tolerance,
+            self.report.branches[2].max_relative_corrector_sweep
+        )
+    }
+}
+
+impl std::error::Error for EventRefinementRejection3 {}
 
 struct Scales {
     gas: [f64; 5],
@@ -239,6 +260,7 @@ impl EventBranchSummary3 {
             min_density: f64::INFINITY,
             min_pressure: f64::INFINITY,
             max_gcl_residual: 0.,
+            max_relative_corrector_sweep: 0.,
             max_solve_residual: 0.,
             max_mean_error: 0.,
         }
@@ -250,6 +272,11 @@ impl EventBranchSummary3 {
         }
         self.end_tick = step.interval.end.tick;
         self.intervals += 1;
+        let correction = step.report.corrector.max_relative_sweep_correction;
+        if !correction.is_finite() {
+            return Err("nonfinite corrector swept-volume correction".into());
+        }
+        self.max_relative_corrector_sweep = self.max_relative_corrector_sweep.max(correction);
         for stage in [&step.report.predictor, &step.report.corrector] {
             if [
                 stage.min_density,
@@ -327,8 +354,37 @@ impl PeriodicMhd3 {
     pub fn review_event_refinements(
         &self,
         plan: &CertifiedEventPlan3,
-        mut record: impl FnMut(u8, &EventStep3, &PeriodicMhd3) -> Result<()>,
+        record: impl FnMut(u8, &EventStep3, &PeriodicMhd3) -> Result<()>,
     ) -> Result<EventRefinementReport3> {
+        let (report, _) = self.trial_event_refinements(plan, record)?;
+        Ok(report)
+    }
+
+    /// Commit only the finest complete branch after the native pair, stage
+    /// and sweep gates and the caller's independent review of the recorded
+    /// histories. Any error leaves the original accepted state intact.
+    pub fn review_and_commit_event_refinements(
+        &mut self,
+        plan: &CertifiedEventPlan3,
+        record: impl FnMut(u8, &EventStep3, &PeriodicMhd3) -> Result<()>,
+        review: impl FnOnce(&EventRefinementReport3, &PeriodicMhd3) -> Result<()>,
+    ) -> Result<EventRefinementReport3> {
+        let (report, finest) = self.trial_event_refinements(plan, record)?;
+        if !report.within_candidate_tolerance
+            || report.branches[2].max_relative_corrector_sweep > FINEST_SWEEP_TOLERANCE
+        {
+            return Err(Box::new(EventRefinementRejection3 { report }));
+        }
+        review(&report, &finest)?;
+        *self = finest;
+        Ok(report)
+    }
+
+    fn trial_event_refinements(
+        &self,
+        plan: &CertifiedEventPlan3,
+        mut record: impl FnMut(u8, &EventStep3, &PeriodicMhd3) -> Result<()>,
+    ) -> Result<(EventRefinementReport3, PeriodicMhd3)> {
         let mut coarse = self.certified_event_branch(LEVELS[0], plan)?;
         let mut middle = self.certified_event_branch(LEVELS[1], plan)?;
         let mut fine = self.certified_event_branch(LEVELS[2], plan)?;
@@ -377,11 +433,12 @@ impl PeriodicMhd3 {
         let pairs = [a?, b?];
         let within_candidate_tolerance = pairs.iter().all(|p| p.within_tolerance)
             && branches.iter().all(EventBranchSummary3::within_tolerance);
-        Ok(EventRefinementReport3 {
+        let report = EventRefinementReport3 {
             branches,
             pairs,
             within_candidate_tolerance,
-        })
+        };
+        Ok((report, fine.trial))
     }
 }
 

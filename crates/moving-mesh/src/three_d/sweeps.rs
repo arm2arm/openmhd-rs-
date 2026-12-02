@@ -73,6 +73,9 @@ pub struct SharedSweeps3 {
     pub components: Vec<ComponentSweep3>,
     pub max_raw_relative_defect: f64,
     pub max_corrected_relative_defect: f64,
+    /// Largest absolute face correction divided by the smaller adjacent
+    /// volume across the two endpoints.
+    pub max_relative_face_correction: f64,
 }
 
 pub struct SweepExchange3<const N: usize> {
@@ -452,9 +455,17 @@ impl SharedSweeps3 {
                 Ok([e.weight * (lambda[e.left] - lambda[e.right])])
             },
         )?;
+        let mut max_relative_face_correction = 0.0_f64;
         for (e, [correction]) in edges.iter().zip(corrections) {
             let row = faces.get_mut(&e.key).expect("edge from face union");
             row.correction = correction;
+            let volume = start.cells()[e.left]
+                .volume
+                .min(start.cells()[e.right].volume)
+                .min(end.cells()[e.left].volume)
+                .min(end.cells()[e.right].volume);
+            max_relative_face_correction =
+                max_relative_face_correction.max(correction.abs() / volume);
             let sweep = row.raw + row.correction;
             corrected_flux[e.left].add(sweep);
             corrected_flux[e.right].add(-sweep);
@@ -479,6 +490,7 @@ impl SharedSweeps3 {
             components,
             max_raw_relative_defect,
             max_corrected_relative_defect,
+            max_relative_face_correction,
         })
     }
 

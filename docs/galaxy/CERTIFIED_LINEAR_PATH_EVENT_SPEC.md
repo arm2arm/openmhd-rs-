@@ -652,6 +652,14 @@ clock bounds, area and GCL diagnostics, and endpoint gas and magnetic
 norms. The caller reviews the private candidates against the independent
 reference before committing a macro state.
 
+`PeriodicMhd3::review_and_commit_event_refinements` holds the same three
+branches privately through the native pair and stage checks. It also
+measures the finest corrector's largest face correction against the
+minimum adjacent volume across the two endpoints. The caller reviews
+the recorded histories and the proposed finest endpoint before that
+state replaces the accepted macro state. A recording, native gate or
+review error leaves the accepted checkpoint intact.
+
 Preserve the separate E2/E2a/E3/E4 quantities, channel by channel:
 
 ```text

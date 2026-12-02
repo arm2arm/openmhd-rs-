@@ -14,7 +14,7 @@ use moving_mesh::three_d::{
 };
 pub use refinement::{
     EventBranchSummary3, EventEndpointDifference3, EventExchangeDifference3, EventRefinementPair3,
-    EventRefinementReport3,
+    EventRefinementRejection3, EventRefinementReport3,
 };
 use std::collections::{BTreeMap, BTreeSet, btree_map::Entry};
 

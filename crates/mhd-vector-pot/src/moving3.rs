@@ -60,6 +60,7 @@ pub struct SolveReport {
 pub struct StageReport3 {
     pub solve: SolveReport,
     pub max_gcl_residual: f64,
+    pub max_relative_sweep_correction: f64,
     pub auxiliary_intervals: usize,
     pub mean_field: Vec3,
     pub min_pressure: f64,
@@ -789,6 +790,7 @@ impl PeriodicMhd3 {
             let report = StageReport3 {
                 solve: *solve,
                 max_gcl_residual: sweep.max_corrected_relative_defect,
+                max_relative_sweep_correction: sweep.max_relative_face_correction,
                 auxiliary_intervals: closed.auxiliary.intervals(),
                 mean_field: mean.map(|x| x / vol),
                 min_pressure: closed
