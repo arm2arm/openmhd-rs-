@@ -1,8 +1,7 @@
 //! Prepare the C03 blast and 3D Orszag–Tang initial states on a Cartesian tessellation.
-use galaxy_types::{CellId, EntityId};
 use mhd_core::{IdealGas, dot};
 use mhd_vector_pot::moving3::{CellMaterial3, Model3, PeriodicMhd3, Result};
-use moving_mesh::three_d::{Boundary3, Domain3, Generator3, Image3, Vec3};
+use moving_mesh::three_d::{Boundary3, Domain3, Generator3, Image3, Vec3, operator_mesh::CellId};
 use std::f64::consts::TAU;
 use std::io::{self, Write};
 
@@ -116,12 +115,15 @@ fn prepare(out: &mut impl Write, name: &str, n: u32) -> Result<()> {
         boundary: Boundary3::Periodic,
     };
     let sites: Vec<_> = (0..count)
-        .map(|i| Generator3 {
-            id: CellId::new(EntityId::new(303, u64::from(i))),
-            position: [i % n, (i / n) % n, i / (n * n)].map(|j| (f64::from(j) + 0.5) * width),
-            winding: Image3::ZERO,
+        .map(|i| {
+            let entity = format!("{:016x}{i:016x}", 303_u64).parse()?;
+            Ok(Generator3 {
+                id: CellId::new(entity),
+                position: [i % n, (i / n) % n, i / (n * n)].map(|j| (f64::from(j) + 0.5) * width),
+                winding: Image3::ZERO,
+            })
         })
-        .collect();
+        .collect::<Result<_>>()?;
     let mesh_velocity = sites.iter().map(|g| (g.id, [0.; 3])).collect();
     let model = fixture.model()?;
     let sim =
