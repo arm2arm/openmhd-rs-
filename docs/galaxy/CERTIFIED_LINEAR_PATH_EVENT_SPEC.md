@@ -349,6 +349,23 @@ A persistent relation has exact identity evidence instead of a finite-width
 root neighborhood. There is no probabilistic confidence attached to exact
 rational certificates; errors in an implementation remain a separate risk.
 
+### Owner-local face-presence implementation
+
+`KineticCellPath3::face_topology` enumerates the square minors from the checked
+owner inventory. It isolates the roots of nonzero predicates, retains their
+multiplicities and uses exact common-root tests for roots in the same dyadic
+bin. A sign sweep applies each odd-multiplicity flip and sets the corresponding
+predicates to zero at the root itself. Feasible triples and their full active
+sets determine the vertices at each phase. A constraint supporting three
+distinct extreme vertices has a positive-area face, since three extreme
+vertices on a line would include a nonextreme middle vertex. The returned
+components retain whether each endpoint has positive area.
+
+This owner-local reference has explicit minor, root-occurrence and basis-check
+limits. The winding-chart pairing between owners, physical stage selection,
+interval-width verification, independent checker and the coupled refinement
+gates remain to be implemented for this interface.
+
 ## 5. Candidate clock and compulsory physical interior stages
 
 The certificate's exact algebraic root times are **not** new floating

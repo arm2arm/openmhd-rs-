@@ -1,0 +1,386 @@
+//! Exhaustive owner-cell face presence on a checked affine halfspace path.
+use super::{
+    KineticCellPath3, OwnerConstraint3,
+    predicates::{KineticHalfspaces3, KineticPredicate3, PlaneColumn3},
+};
+use crate::three_d::{
+    GeometryError3,
+    kinetic::{CircuitRoots3, DyadicRoot3, Result},
+};
+use std::collections::{BTreeMap, BTreeSet};
+
+/// Bounds for one exhaustive owner path, after the image inventory check.
+/// Root occurrences count every predicate separately, including simultaneous roots.
+#[derive(Clone, Copy, Debug)]
+pub struct FaceTopologyLimits3 {
+    pub fraction_bits: u8,
+    pub max_minors: usize,
+    pub max_root_occurrences: usize,
+    pub max_basis_checks: usize,
+}
+
+#[derive(Debug)]
+pub struct TopologyRootMember3 {
+    pub rows: Vec<OwnerConstraint3>,
+    pub columns: Vec<PlaneColumn3>,
+    pub predicate: KineticPredicate3,
+    pub root_index: usize,
+    pub root: DyadicRoot3,
+    sign_slot: usize,
+}
+
+#[derive(Debug)]
+pub struct FaceTopologyEvent3 {
+    /// Equal endpoints denote an exact dyadic time. Otherwise the root is
+    /// strictly inside this open bracket on the common fractional scale.
+    pub bounds: [u64; 2],
+    pub members: Vec<TopologyRootMember3>,
+    pub positive_faces: BTreeSet<OwnerConstraint3>,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct FacePresenceComponent3 {
+    /// Indices into the path's event array, including the two macro endpoints.
+    pub start: usize,
+    pub end: usize,
+    pub start_positive: bool,
+    pub end_positive: bool,
+}
+
+#[derive(Debug)]
+pub struct OwnerFaceTopology3 {
+    pub fraction_bits: u8,
+    pub minor_count: usize,
+    pub persistent_minors: usize,
+    pub events: Vec<FaceTopologyEvent3>,
+    pub components: BTreeMap<OwnerConstraint3, Vec<FacePresenceComponent3>>,
+}
+
+impl KineticCellPath3 {
+    /// Classify positive-area faces at every root and on every open sign cell.
+    ///
+    /// The complete finite inventory is already checked by the path constructor.
+    /// This reference enumerates all orders of minors of [a_x,a_y,a_z,b].
+    /// Distinct roots within one dyadic bin exhaust the supplied resolution.
+    pub fn face_topology(&self, limits: FaceTopologyLimits3) -> Result<OwnerFaceTopology3> {
+        if !(1..=60).contains(&limits.fraction_bits)
+            || limits.max_minors == 0
+            || limits.max_root_occurrences == 0
+            || limits.max_basis_checks == 0
+        {
+            return Err(GeometryError3::ResourceLimit("owner topology limits"));
+        }
+        let count = minor_count(self.indices.len(), limits.max_minors)?;
+        let halfspaces = self.predicate_rows(1.0)?;
+        let keys: Vec<_> = halfspaces.constraints().collect();
+        let mut inventory = MinorInventory::new(&keys, count);
+        let mut roots = Vec::new();
+        enumerate_minors(&halfspaces, &mut inventory, &mut roots, limits)?;
+        let mut events = event_batches(roots, limits.fraction_bits)?;
+        let checks = events
+            .len()
+            .checked_mul(2)
+            .and_then(|n| n.checked_sub(1))
+            .and_then(|n| n.checked_mul(inventory.normal_triples.len()))
+            .and_then(|n| n.checked_mul(keys.len()));
+        if !checks.is_some_and(|n| n <= limits.max_basis_checks) {
+            return Err(GeometryError3::ResourceLimit("owner topology basis checks"));
+        }
+        let components = inventory.classify(&mut events)?;
+        Ok(OwnerFaceTopology3 {
+            fraction_bits: limits.fraction_bits,
+            minor_count: count,
+            persistent_minors: inventory.persistent_minors,
+            events,
+            components,
+        })
+    }
+}
+
+/// Number of square subdeterminants, with orders 1 through 4.
+fn minor_count(planes: usize, limit: usize) -> Result<usize> {
+    let overflow = GeometryError3::ResourceLimit("owner topology minor inventory");
+    let mut total = 0usize;
+    let mut row_choices = 1usize;
+    for (i, column_choices) in [4, 6, 4, 1].into_iter().enumerate() {
+        row_choices = row_choices
+            .checked_mul(planes - i)
+            .ok_or(overflow.clone())?
+            / (i + 1);
+        total = total
+            .checked_add(
+                row_choices
+                    .checked_mul(column_choices)
+                    .ok_or(overflow.clone())?,
+            )
+            .ok_or(overflow.clone())?;
+        if total > limit {
+            return Err(overflow);
+        }
+    }
+    Ok(total)
+}
+
+struct MinorInventory<'a> {
+    keys: &'a [OwnerConstraint3],
+    normal_triples: BTreeMap<[usize; 3], usize>,
+    augmented_quads: BTreeMap<[usize; 4], usize>,
+    first_open_signs: Vec<i8>,
+    persistent_minors: usize,
+}
+
+impl<'a> MinorInventory<'a> {
+    fn new(keys: &'a [OwnerConstraint3], count: usize) -> Self {
+        Self {
+            keys,
+            normal_triples: BTreeMap::new(),
+            augmented_quads: BTreeMap::new(),
+            first_open_signs: Vec::with_capacity(count),
+            persistent_minors: 0,
+        }
+    }
+
+    fn positive_faces(&self, signs: &[i8]) -> Result<BTreeSet<OwnerConstraint3>> {
+        let n = self.keys.len();
+        let mut vertices = BTreeSet::new();
+        'basis: for (basis, &slot) in &self.normal_triples {
+            let orientation = signs[slot];
+            if orientation == 0 {
+                continue;
+            }
+            let mut active = Vec::new();
+            for peer in 0..n {
+                if basis.contains(&peer) {
+                    active.push(peer);
+                    continue;
+                }
+                let [a, b, c] = *basis;
+                let mut quad = [a, b, c, peer];
+                quad.sort_unstable();
+                // Move j from the last row of [T,j] to its canonical position.
+                // Its signed augmented determinant is P_Tj = b_j Delta - a_j·N.
+                let odd = basis.iter().filter(|&&row| row > peer).count() % 2 == 1;
+                let det = if odd { -orientation } else { orientation };
+                let slack = signs[self.augmented_quads[&quad]] * det;
+                if slack < 0 {
+                    continue 'basis;
+                }
+                if slack == 0 {
+                    active.push(peer);
+                }
+            }
+            // Independent bases at the same vertex have the same complete
+            // active set. Each such set contains a full rank triple.
+            vertices.insert(active);
+        }
+        if vertices.len() < 4 {
+            return Err(GeometryError3::InvalidTopology(
+                "owner path cell lost dimension",
+            ));
+        }
+        let mut incidences = vec![Vec::new(); n];
+        for (vertex, active) in vertices.iter().enumerate() {
+            for &plane in active {
+                incidences[plane].push(vertex);
+            }
+        }
+        let mut face_vertices = BTreeSet::new();
+        let mut positive = BTreeSet::new();
+        for (key, vertices) in self.keys.iter().zip(incidences) {
+            // Three different extreme vertices cannot be collinear. Each
+            // supporting plane with at least three has a positive-area face.
+            if vertices.len() >= 3 {
+                if !face_vertices.insert(vertices) {
+                    return Err(GeometryError3::InvalidTopology(
+                        "ambiguous positive kinetic face",
+                    ));
+                }
+                positive.insert(*key);
+            }
+        }
+        Ok(positive)
+    }
+
+    fn classify(
+        &self,
+        events: &mut [FaceTopologyEvent3],
+    ) -> Result<BTreeMap<OwnerConstraint3, Vec<FacePresenceComponent3>>> {
+        let last = events.len() - 1;
+        let mut signs = self.first_open_signs.clone();
+        let mut left = BTreeSet::new();
+        let mut active = BTreeMap::new();
+        let mut components: BTreeMap<_, Vec<_>> = BTreeMap::new();
+        for (index, event) in events.iter_mut().enumerate() {
+            let mut point_signs = signs.clone();
+            for member in &event.members {
+                point_signs[member.sign_slot] = 0;
+                // The initial signs refer to the open cell right of zero.
+                if index > 0 && member.root.multiplicity % 2 == 1 {
+                    signs[member.sign_slot] = -signs[member.sign_slot];
+                }
+            }
+            let at = self.positive_faces(&point_signs)?;
+            let right = if index == last {
+                BTreeSet::new()
+            } else {
+                self.positive_faces(&signs)?
+            };
+            if at
+                .iter()
+                .any(|key| !left.contains(key) && !right.contains(key))
+            {
+                return Err(GeometryError3::InvalidTopology(
+                    "isolated positive kinetic face",
+                ));
+            }
+            for key in &left {
+                if !(at.contains(key) && right.contains(key)) {
+                    let (start, start_positive) = active.remove(key).ok_or(
+                        GeometryError3::InvalidTopology("missing open face component"),
+                    )?;
+                    components
+                        .entry(*key)
+                        .or_default()
+                        .push(FacePresenceComponent3 {
+                            start,
+                            end: index,
+                            start_positive,
+                            end_positive: at.contains(key),
+                        });
+                }
+            }
+            for key in &right {
+                if !(at.contains(key) && left.contains(key)) {
+                    active.insert(*key, (index, at.contains(key)));
+                }
+            }
+            event.positive_faces = at;
+            left = right;
+        }
+        Ok(components)
+    }
+}
+
+fn enumerate_minors(
+    halfspaces: &KineticHalfspaces3,
+    inventory: &mut MinorInventory<'_>,
+    roots: &mut Vec<TopologyRootMember3>,
+    limits: FaceTopologyLimits3,
+) -> Result<()> {
+    use PlaneColumn3::{Offset, X, Y, Z};
+    let n = inventory.keys.len();
+    let all_columns = [X, Y, Z, Offset];
+    for order in 1..=4 {
+        let mut row_indices: Vec<_> = (0..order).collect();
+        let masks: Vec<_> = (1_u8..16)
+            .filter(|mask| mask.count_ones() as usize == order)
+            .collect();
+        loop {
+            let rows: Vec<_> = row_indices.iter().map(|&i| inventory.keys[i]).collect();
+            for &mask in &masks {
+                let slot = inventory.first_open_signs.len();
+                if mask == 0b0111 {
+                    inventory
+                        .normal_triples
+                        .insert([row_indices[0], row_indices[1], row_indices[2]], slot);
+                }
+                if mask == 0b1111 {
+                    inventory.augmented_quads.insert(
+                        [
+                            row_indices[0],
+                            row_indices[1],
+                            row_indices[2],
+                            row_indices[3],
+                        ],
+                        slot,
+                    );
+                }
+                let columns: Vec<_> = all_columns
+                    .into_iter()
+                    .enumerate()
+                    .filter(|(i, _)| mask & (1 << i) != 0)
+                    .map(|(_, column)| column)
+                    .collect();
+                let predicate = halfspaces.minor(&rows, &columns)?;
+                if predicate.coefficients().next().is_none() {
+                    inventory.persistent_minors += 1;
+                    inventory.first_open_signs.push(0);
+                    continue;
+                }
+                let sign = predicate.strict_sign(0, 1, 0)?;
+                if sign != 0 {
+                    inventory.first_open_signs.push(sign);
+                    continue;
+                }
+                let CircuitRoots3::Isolated {
+                    first_open_sign,
+                    roots: isolated,
+                    ..
+                } = predicate.roots(limits.fraction_bits)?
+                else {
+                    return Err(GeometryError3::InvalidTopology("nonzero persistent minor"));
+                };
+                if isolated.len() > limits.max_root_occurrences - roots.len() {
+                    return Err(GeometryError3::ResourceLimit(
+                        "owner topology root occurrences",
+                    ));
+                }
+                inventory.first_open_signs.push(first_open_sign);
+                roots.extend(isolated.into_iter().enumerate().map(|(root_index, root)| {
+                    TopologyRootMember3 {
+                        rows: rows.clone(),
+                        columns: columns.clone(),
+                        predicate: predicate.clone(),
+                        root_index,
+                        root,
+                        sign_slot: slot,
+                    }
+                }));
+            }
+            let Some(i) = (0..order).rfind(|&i| row_indices[i] < n - order + i) else {
+                break;
+            };
+            row_indices[i] += 1;
+            for k in i + 1..order {
+                row_indices[k] = row_indices[k - 1] + 1;
+            }
+        }
+    }
+    Ok(())
+}
+
+fn event_batches(mut roots: Vec<TopologyRootMember3>, bits: u8) -> Result<Vec<FaceTopologyEvent3>> {
+    roots.sort_unstable_by_key(|r| (r.root.lower, r.root.upper, r.sign_slot));
+    let event = |bounds| FaceTopologyEvent3 {
+        bounds,
+        members: Vec::new(),
+        positive_faces: BTreeSet::new(),
+    };
+    let mut events = vec![event([0, 0])];
+    for root in roots {
+        let bounds = [root.root.lower, root.root.upper];
+        let last = events.last_mut().unwrap();
+        if last.bounds != bounds {
+            events.push(event(bounds));
+        } else if bounds[0] != bounds[1] {
+            let first = &last.members[0];
+            // Two roots occupying one open dyadic bin need exact common-root
+            // evidence. A coincident floating bracket alone proves nothing.
+            if root
+                .predicate
+                .sign_at_root(&first.predicate, first.root_index, bits)?
+                != 0
+            {
+                return Err(GeometryError3::ResourceLimit(
+                    "distinct topology roots in one dyadic bin",
+                ));
+            }
+        }
+        events.last_mut().unwrap().members.push(root);
+    }
+    let end = [1_u64 << bits; 2];
+    if events.last().unwrap().bounds != end {
+        events.push(event(end));
+    }
+    Ok(events)
+}

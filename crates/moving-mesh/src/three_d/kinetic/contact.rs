@@ -1,6 +1,7 @@
 //! Exact intersection of a moving Voronoi cell and one of its supporting
 //! planes at a specified dyadic time. Coordinates are relative to the owner.
 pub mod predicates;
+pub mod topology;
 use super::{
     D, Result, exact_image,
     inventory::{PlaneDecision3, owner_plane_inventory3},
@@ -539,6 +540,179 @@ mod tests {
             assert_eq!(cell.contact(face).unwrap().dimension(), dimension);
         }
         assert!(!path.certifies_fixed_vertex_supports().unwrap());
+    }
+
+    const TOPOLOGY_LIMITS: topology::FaceTopologyLimits3 = topology::FaceTopologyLimits3 {
+        fraction_bits: 52,
+        max_minors: 80_000,
+        max_root_occurrences: 16_000,
+        max_basis_checks: 20_000_000,
+    };
+
+    #[test]
+    fn topology_captures_birth_and_death_between_matching_absent_endpoints() {
+        let peer = generator(8, [0.625, 0.625, 0.125]);
+        let key = OwnerConstraint3::Neighbour(peer.id, Image3::ZERO);
+        let path = clipped_box_path([0.125; 3], peer, [0., 0., 0.75]);
+        let result = path.face_topology(TOPOLOGY_LIMITS).unwrap();
+        let [component] = result.components[&key].as_slice() else {
+            panic!("expected exactly one positive component");
+        };
+        let open = &result.events[component.start];
+        let close = &result.events[component.end];
+        let unit = 1u64 << result.fraction_bits;
+        assert!(open.bounds[1] < unit / 8 && close.bounds[0] > 7 * unit / 8);
+        assert_eq!(open.bounds[1] - open.bounds[0], 1);
+        assert_eq!(close.bounds[1] - close.bounds[0], 1);
+        assert_eq!(open.bounds[0] + close.bounds[1], unit);
+        assert!(!component.start_positive && !component.end_positive);
+        assert!(!open.positive_faces.contains(&key) && !close.positive_faces.contains(&key));
+        assert!(!open.members.is_empty() && !close.members.is_empty());
+        for (tick, positive) in [
+            (0, false),
+            (open.bounds[0], false),
+            (open.bounds[1], true),
+            (unit / 2, true),
+            (close.bounds[0], true),
+            (close.bounds[1], false),
+            (unit, false),
+        ] {
+            let at = path.at(tick, result.fraction_bits).unwrap();
+            assert_eq!(at.contact(key).unwrap().dimension() == Some(2), positive);
+        }
+    }
+
+    #[test]
+    fn topology_retains_a_repeat_root_and_excludes_its_zero_area_contact() {
+        let peer = generator(8, [0.75, 0.625, 0.5625]);
+        let key = OwnerConstraint3::Neighbour(peer.id, Image3::ZERO);
+        let path = clipped_box_path([0.09375, 0.0625, 0.125], peer, [0., 0., 0.125]);
+        let result = path.face_topology(TOPOLOGY_LIMITS).unwrap();
+        let midpoint = 1 << (result.fraction_bits - 1);
+        let contact = result
+            .events
+            .iter()
+            .find(|e| e.bounds == [midpoint; 2])
+            .unwrap();
+        assert!(
+            contact
+                .members
+                .iter()
+                .any(|m| m.rows.contains(&key) && m.root.multiplicity == 2)
+        );
+        assert!(!contact.positive_faces.contains(&key) && !result.components.contains_key(&key));
+        assert_eq!(
+            path.at(1, 1).unwrap().contact(key).unwrap().dimension(),
+            Some(0)
+        );
+    }
+
+    #[test]
+    fn topology_distinguishes_open_and_closed_macro_endpoints() {
+        let peer = generator(8, [0.75, 0.75, 0.5]);
+        let key = OwnerConstraint3::Neighbour(peer.id, Image3::ZERO);
+        let path = clipped_box_path([0.125; 3], peer, [-0.125, 0., 0.]);
+        let result = path.face_topology(TOPOLOGY_LIMITS).unwrap();
+        assert_eq!(
+            result.components[&key],
+            [topology::FacePresenceComponent3 {
+                start: 0,
+                end: result.events.len() - 1,
+                start_positive: false,
+                end_positive: true,
+            }]
+        );
+        assert!(
+            result.events[0]
+                .members
+                .iter()
+                .filter(|p| p.rows.contains(&key))
+                .count()
+                > 1
+        );
+        assert!(!result.events[0].positive_faces.contains(&key));
+        assert!(result.events.last().unwrap().positive_faces.contains(&key));
+    }
+
+    #[test]
+    fn topology_keeps_periodic_self_faces_and_persistent_corner_identities() {
+        let site = generator(1, [0.25, 0.5, 0.75]);
+        let path = KineticCellPath3::new(
+            unit_box(Boundary3::Periodic),
+            [0.; 3],
+            &[site],
+            &[[2., -1., 0.5]],
+            site.id,
+            1.,
+            512,
+        )
+        .unwrap();
+        let result = path.face_topology(TOPOLOGY_LIMITS).unwrap();
+        assert_eq!(result.events.len(), 2);
+        assert!(
+            result
+                .events
+                .iter()
+                .all(|e| e.members.is_empty() && e.positive_faces.len() == 6)
+        );
+        assert_eq!(result.components.len(), 6);
+        assert!(result.persistent_minors > 0);
+        for axis in 0..3 {
+            for sign in [-1, 1] {
+                let mut image = [0; 3];
+                image[axis] = sign;
+                let key = OwnerConstraint3::Neighbour(site.id, Image3(image));
+                assert_eq!(
+                    result.components[&key],
+                    [topology::FacePresenceComponent3 {
+                        start: 0,
+                        end: 1,
+                        start_positive: true,
+                        end_positive: true,
+                    }]
+                );
+            }
+        }
+        let corner = OwnerConstraint3::Neighbour(site.id, Image3([1, 1, 1]));
+        assert!(!result.components.contains_key(&corner));
+    }
+
+    #[test]
+    fn topology_rejects_exhausted_minor_root_and_basis_budgets() {
+        let path = clipped_box_path(
+            [0.125; 3],
+            generator(8, [0.625, 0.625, 0.125]),
+            [0., 0., 0.75],
+        );
+        let cases = [
+            (
+                topology::FaceTopologyLimits3 {
+                    max_minors: 1,
+                    ..TOPOLOGY_LIMITS
+                },
+                "owner topology minor inventory",
+            ),
+            (
+                topology::FaceTopologyLimits3 {
+                    max_root_occurrences: 1,
+                    ..TOPOLOGY_LIMITS
+                },
+                "owner topology root occurrences",
+            ),
+            (
+                topology::FaceTopologyLimits3 {
+                    max_basis_checks: 1,
+                    ..TOPOLOGY_LIMITS
+                },
+                "owner topology basis checks",
+            ),
+        ];
+        for (limits, label) in cases {
+            assert_eq!(
+                path.face_topology(limits).unwrap_err(),
+                GeometryError3::ResourceLimit(label)
+            );
+        }
     }
 
     #[test]
