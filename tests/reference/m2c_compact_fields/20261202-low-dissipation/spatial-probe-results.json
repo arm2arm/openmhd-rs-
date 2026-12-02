@@ -1,0 +1,457 @@
+{
+  "archive": {
+    "bytes": 1662024,
+    "members": {
+      "cubic-face/16/cubic.json": {
+        "bytes": 593,
+        "sha256": "346634edd290ea7866488cd188ae462840654e52ae32396d75ed90dd19d17173"
+      },
+      "cubic-face/16/field.npz": {
+        "bytes": 18216,
+        "sha256": "82a6805f5f1c135291b06e9e2beae9d187b226dd10d4122ec7b89510afe70256"
+      },
+      "cubic-face/16/inputs.json": {
+        "bytes": 3538,
+        "sha256": "d3e17766247fc25a3df23df82b6b8a395068cf4a268744c4abd28eb5cc5e7a7a"
+      },
+      "cubic-face/16/terminal.json": {
+        "bytes": 203,
+        "sha256": "1c7ad5c3612a485b9040139e70e9b7002a9528a15d109f3b4b4a30ef80d5b0af"
+      },
+      "cubic-face/32/cubic.json": {
+        "bytes": 593,
+        "sha256": "bdadbe90c635318fdfadebad04564a87ffab5d014e909653bb178a77d5af2965"
+      },
+      "cubic-face/32/field.npz": {
+        "bytes": 70695,
+        "sha256": "0ce8d2ba2da1a4aebe93e37f5ef811b87427c585251475c52c2349c01d4f7b6e"
+      },
+      "cubic-face/32/inputs.json": {
+        "bytes": 4520,
+        "sha256": "f3904c3bb2b5b2c3cc85e58d8dd5483a51997626d69450a8a88ffdfeab2bf954"
+      },
+      "cubic-face/32/terminal.json": {
+        "bytes": 203,
+        "sha256": "3c3b5b168dfa533aae68623a17da7480d469f7cbf6f6ccc29d6172a461b16f05"
+      },
+      "cubic-face/8/cubic.json": {
+        "bytes": 587,
+        "sha256": "7b50df8b1d98780fa1baeec101e901e05e8aa1d39c6b8620dd7369136077fd93"
+      },
+      "cubic-face/8/field.npz": {
+        "bytes": 5473,
+        "sha256": "d914e09ead591dac235b0c117e0677537d4420ee250b2886d71c5c4637a73920"
+      },
+      "cubic-face/8/inputs.json": {
+        "bytes": 3259,
+        "sha256": "082f30b011b91c5e68753cfa6c6cc49baf254bd85a4c1bd756220513009a03e1"
+      },
+      "cubic-face/8/terminal.json": {
+        "bytes": 203,
+        "sha256": "ebe54d4b34fe57c3c52f775243d82442768fa9cffe637eeb2c265532731b91c5"
+      },
+      "cubic-face/compact_cubic_face.py": {
+        "bytes": 6344,
+        "sha256": "3b5bc5f33f0157e5d9674320d7a2086f0c292118acd5c651971ff98f5d605919"
+      },
+      "cubic-face/control/manufactured.json": {
+        "bytes": 184,
+        "sha256": "a8b59dff1d1ad09fa85114a5cf3db862aba7abb8dd0434554d98cc196994a5e8"
+      },
+      "cubic-face/control/terminal.json": {
+        "bytes": 211,
+        "sha256": "4d501202c6abd1deccd4ed5f72b9a09d995a0799669cb9bb96dda5da54592ab8"
+      },
+      "cubic-face/plan.json": {
+        "bytes": 5681,
+        "sha256": "a108ec648b163a5141732f39cff60c8936fc6dad7ca19bde6fc80e5c2d3002af"
+      },
+      "fixed-characteristic/16/characteristic.json": {
+        "bytes": 1072,
+        "sha256": "ba07ae0034ee64a8b8b12cc433d17ebb0b5f1fab4203d14e1a6936999dab0d43"
+      },
+      "fixed-characteristic/16/field.npz": {
+        "bytes": 168557,
+        "sha256": "55e7c3a4b98f5ef5136f36623a05d508ede527c3a600875eadd0f1203eb9be7b"
+      },
+      "fixed-characteristic/16/inputs.json": {
+        "bytes": 3413,
+        "sha256": "8789f8311a2ff0ae0634a738f61c5b387c0268dbd477b5599ae021cd7b20bb16"
+      },
+      "fixed-characteristic/16/terminal.json": {
+        "bytes": 203,
+        "sha256": "913729a6085e261075c070774b35c95c89c21a6ff1cb1c3bfa1e3fd7120e9123"
+      },
+      "fixed-characteristic/32/characteristic.json": {
+        "bytes": 1073,
+        "sha256": "7272a1e35a696bd6f3d30af019afc6a4dbee1707800ed0e23684dc72affc0074"
+      },
+      "fixed-characteristic/32/field.npz": {
+        "bytes": 1353652,
+        "sha256": "c1d832630b7885f517937283c40a889c90636df4eb11b97a927557db1f7a1439"
+      },
+      "fixed-characteristic/32/inputs.json": {
+        "bytes": 4254,
+        "sha256": "0acb08696e250fa8aa92d4ecc26f368c11f3f0f68d0c742848ca8b482bdd1125"
+      },
+      "fixed-characteristic/32/terminal.json": {
+        "bytes": 203,
+        "sha256": "82b2e055dc83196a1a4bceb73e49389ceb03e88b301d16274f852c754f559c49"
+      },
+      "fixed-characteristic/8/characteristic.json": {
+        "bytes": 1070,
+        "sha256": "7847268993d94fe44055df02f862da3c50897e2433c366150ddeb7a97c60c7a0"
+      },
+      "fixed-characteristic/8/field.npz": {
+        "bytes": 21439,
+        "sha256": "8f8a79ba8baa747e63fdc5a013c5d6d0ba733dbf66ef43eb89160ffd2ae57d33"
+      },
+      "fixed-characteristic/8/inputs.json": {
+        "bytes": 3273,
+        "sha256": "da48c0a3a098eb084ffa49e1424004cd253c45b2d557c290a06c3abe0d780c2e"
+      },
+      "fixed-characteristic/8/terminal.json": {
+        "bytes": 203,
+        "sha256": "a531a707af59962199669f1295096f6345d2f57b7b4f1aac0824c3f283a524ba"
+      },
+      "fixed-characteristic/compact_characteristic_transport.py": {
+        "bytes": 4415,
+        "sha256": "add9f8a42a55808ea287c90a51606029ebdfcddb171d70e5b78768ddc1d1b16a"
+      },
+      "fixed-characteristic/control/manufactured.json": {
+        "bytes": 68,
+        "sha256": "51572a8adac71d45df4e7aa5e988a47a38fd1558c2ebd52b24bbd695ba9d2146"
+      },
+      "fixed-characteristic/control/terminal.json": {
+        "bytes": 211,
+        "sha256": "685fbc53050d03443e9a02b4258460bae87f0fa741bf99f30af2f9014d07c92d"
+      },
+      "fixed-characteristic/plan.json": {
+        "bytes": 5679,
+        "sha256": "6ded4c29d82724be8d7960ab1779679ef2e4f543987402fbc95f7bad5e8824cf"
+      }
+    },
+    "name": "spatial-probe-evidence.tar.gz",
+    "sha256": "44ae4a3882423b36d50ccea3c8ac9169f7676f4de342232979a33e4502aa15e8"
+  },
+  "baseline": "aa7b070253b2ee0fbf3241363156254a11c3ea8131b8694ebfb84560b7a855c9",
+  "f02_qualified": false,
+  "studies": {
+    "cubic-face": {
+      "control": {
+        "inputs": "9b21f073ea3a64fe8f7e73dd773b79c899f5ff759235b8291fae5b58c9a21ff1",
+        "outputs": {
+          "manufactured.json": {
+            "bytes": 184,
+            "sha256": "a8b59dff1d1ad09fa85114a5cf3db862aba7abb8dd0434554d98cc196994a5e8"
+          }
+        },
+        "spec": "beb3d4b3fe4f57091e921fdcbb4bf4f6e52872e68e8edef6449c7a638f2db9fe",
+        "uuid": "9b36a5cb-8694-4772-b212-9a401e6d62d1",
+        "workflow": "openmhd-f02-cubic-face-control-a89465e582fb.1"
+      },
+      "finest_error_decrease": 0.7913543634147842,
+      "minimum_order": 2.5750471211789194,
+      "records": {
+        "16": {
+          "result": {
+            "faces": 32404,
+            "geometry_input_sha256": "796763c66e0b469a88684d3aa5604ce7c86d785337f5070a56e45a55ce5ee3b5",
+            "magnetic_l1": [
+              1.5586793965099937e-05,
+              1.5586929516179616e-05
+            ],
+            "max_fit_condition": 9.607400072775867,
+            "mean_b": [
+              1.702512587941375e-21,
+              -1.8615393329795623e-20,
+              -8.835282730102071e-21
+            ],
+            "n": 16,
+            "original": "74986313-de07-4cae-a298-2def20a50df9",
+            "original_curl_l1": [
+              4.997182078766618e-05,
+              4.9971956545165436e-05
+            ],
+            "output_sha256": "82a6805f5f1c135291b06e9e2beae9d187b226dd10d4122ec7b89510afe70256",
+            "points_per_fit": 48,
+            "schema": "openmhd-f02-cubic-shared-face-diagnostic-v1"
+          },
+          "workflow": {
+            "inputs": "d3e17766247fc25a3df23df82b6b8a395068cf4a268744c4abd28eb5cc5e7a7a",
+            "outputs": {
+              "cubic.json": {
+                "bytes": 593,
+                "sha256": "346634edd290ea7866488cd188ae462840654e52ae32396d75ed90dd19d17173"
+              },
+              "field.npz": {
+                "bytes": 18216,
+                "sha256": "82a6805f5f1c135291b06e9e2beae9d187b226dd10d4122ec7b89510afe70256"
+              }
+            },
+            "spec": "a5735ae3389fef575172e467893ebaa5f63a137296ad40fdf6e811fa767b70db",
+            "uuid": "53cacf46-7cfc-472f-9875-c97e7d5f3f70",
+            "workflow": "openmhd-f02-cubic-face-79d432abf8ee3f8c.1"
+          }
+        },
+        "32": {
+          "result": {
+            "faces": 258850,
+            "geometry_input_sha256": "aba3813ed60206616c25283af1cf6d3f9fed54ca13e9389ef77d1ac9a9e9bdd7",
+            "magnetic_l1": [
+              2.1183935998219287e-06,
+              2.1184595140618508e-06
+            ],
+            "max_fit_condition": 9.74400234777313,
+            "mean_b": [
+              1.4922851801864147e-21,
+              -6.522781696568289e-21,
+              8.355797716681916e-22
+            ],
+            "n": 32,
+            "original": "7932d880-7e1d-47a8-9305-3ecdb902f1b8",
+            "original_curl_l1": [
+              1.0153385178494361e-05,
+              1.0153451937995846e-05
+            ],
+            "output_sha256": "0ce8d2ba2da1a4aebe93e37f5ef811b87427c585251475c52c2349c01d4f7b6e",
+            "points_per_fit": 48,
+            "schema": "openmhd-f02-cubic-shared-face-diagnostic-v1"
+          },
+          "workflow": {
+            "inputs": "f3904c3bb2b5b2c3cc85e58d8dd5483a51997626d69450a8a88ffdfeab2bf954",
+            "outputs": {
+              "cubic.json": {
+                "bytes": 593,
+                "sha256": "bdadbe90c635318fdfadebad04564a87ffab5d014e909653bb178a77d5af2965"
+              },
+              "field.npz": {
+                "bytes": 70695,
+                "sha256": "0ce8d2ba2da1a4aebe93e37f5ef811b87427c585251475c52c2349c01d4f7b6e"
+              }
+            },
+            "spec": "e99e6089dd6d52c446a4c550fc84d846f623e5cfd147d370e453abcd6e6d9623",
+            "uuid": "1432def5-37a1-4925-adad-df351ecc6e16",
+            "workflow": "openmhd-f02-cubic-face-5a7373d13a807948.1"
+          }
+        },
+        "8": {
+          "result": {
+            "faces": 4063,
+            "geometry_input_sha256": "3a6f8cd2eeda3e40b21749cc608080c126646368f0e2d3f644c122a9d55be136",
+            "magnetic_l1": [
+              7.522340986801145e-05,
+              7.522373262791193e-05
+            ],
+            "max_fit_condition": 8.858446612677069,
+            "mean_b": [
+              -1.4016668375971253e-21,
+              2.438397078377501e-22,
+              6.157685468373253e-22
+            ],
+            "n": 8,
+            "original": "40a35ee0-2def-4ab7-97a3-12b7d24ab356",
+            "original_curl_l1": [
+              9.407836785500632e-05,
+              9.407871366843638e-05
+            ],
+            "output_sha256": "d914e09ead591dac235b0c117e0677537d4420ee250b2886d71c5c4637a73920",
+            "points_per_fit": 48,
+            "schema": "openmhd-f02-cubic-shared-face-diagnostic-v1"
+          },
+          "workflow": {
+            "inputs": "082f30b011b91c5e68753cfa6c6cc49baf254bd85a4c1bd756220513009a03e1",
+            "outputs": {
+              "cubic.json": {
+                "bytes": 587,
+                "sha256": "7b50df8b1d98780fa1baeec101e901e05e8aa1d39c6b8620dd7369136077fd93"
+              },
+              "field.npz": {
+                "bytes": 5473,
+                "sha256": "d914e09ead591dac235b0c117e0677537d4420ee250b2886d71c5c4637a73920"
+              }
+            },
+            "spec": "6037a0ccb18d47912d3672486e1bd7877b02a6036b3dde7e48ae130762f2f3e9",
+            "uuid": "c33a3ceb-2445-40c8-86f1-d3b617ab7a08",
+            "workflow": "openmhd-f02-cubic-face-208aa2c31a29a9a6.1"
+          }
+        }
+      }
+    },
+    "fixed-characteristic": {
+      "control": {
+        "inputs": "3d444b1ba16d9ba3276410aa405da08f250200050625be13cb813dbc327ae2e7",
+        "outputs": {
+          "manufactured.json": {
+            "bytes": 68,
+            "sha256": "51572a8adac71d45df4e7aa5e988a47a38fd1558c2ebd52b24bbd695ba9d2146"
+          }
+        },
+        "spec": "87330d77f907ab4b5d7a20e1737cb94fb19b4e078d6df60fa248c53f14e79f6e",
+        "uuid": "dd1fbc3f-a68f-49c5-b0b9-59b2c374b3bf",
+        "workflow": "openmhd-f02-fixed-char-control-1ef70cd94465.1"
+      },
+      "finest_error_decrease": 0.5035493461454305,
+      "minimum_order": 1.2571340318207629,
+      "records": {
+        "16": {
+          "result": {
+            "curl_binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+            "curl_witness": {
+              "input_sha256": "a4958edd392d870f89ebd747c6270aafb7a6eededbecbeaa3de9ad2b9a2ebe42",
+              "output_sha256": "764d277d237aa3b0db9bb77b651743326362cdb52519e1041c0cb9e6ee08cc60",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout": [
+                "ready inf",
+                "at 1.00000000000000000e0 inf",
+                "finished 1 1.00000000000000000e0"
+              ]
+            },
+            "geometry_input_sha256": "825b7f1922620d8660f43dc1bd1846b853226d8d295051fc8fab721e8c7f9b7e",
+            "magnetic_l1": [
+              8.108757222773059e-05,
+              8.108777238163455e-05
+            ],
+            "mean_b": [
+              -2.4606038284038345e-21,
+              1.5658961972980697e-20,
+              -1.5568288760678107e-20
+            ],
+            "n": 16,
+            "original": "aada1ae1-d2c1-45e2-9cee-f1209d0d7a51",
+            "original_magnetic_l1": [
+              0.00013373471665661056,
+              0.00013373491787862835
+            ],
+            "original_potential_l1": 6.824899849437441e-06,
+            "output_sha256": "55e7c3a4b98f5ef5136f36623a05d508ede527c3a600875eadd0f1203eb9be7b",
+            "potential_l1": 3.206773934186937e-06,
+            "schema": "openmhd-f02-fixed-characteristic-diagnostic-v1",
+            "steps": 197
+          },
+          "workflow": {
+            "inputs": "8789f8311a2ff0ae0634a738f61c5b387c0268dbd477b5599ae021cd7b20bb16",
+            "outputs": {
+              "characteristic.json": {
+                "bytes": 1072,
+                "sha256": "ba07ae0034ee64a8b8b12cc433d17ebb0b5f1fab4203d14e1a6936999dab0d43"
+              },
+              "field.npz": {
+                "bytes": 168557,
+                "sha256": "55e7c3a4b98f5ef5136f36623a05d508ede527c3a600875eadd0f1203eb9be7b"
+              }
+            },
+            "spec": "19379c0f0636d2d812c6e1cbdf9cbf6bf222e0cd0a227ee0f39de72a81cd93db",
+            "uuid": "6ae07ada-5ece-4d61-bb86-0af9c719709f",
+            "workflow": "openmhd-f02-fixed-char-84cfca476c3ad4ae.1"
+          }
+        },
+        "32": {
+          "result": {
+            "curl_binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+            "curl_witness": {
+              "input_sha256": "ed2ebced946e04dd46f2cea64132b7d5bde6d64b81477f93f3bf18a5370ae094",
+              "output_sha256": "a81d2fa7dae6c265f8885cf76b8ace1683fb7b6576006a531a71b470b5cf22a7",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout": [
+                "ready inf",
+                "at 1.00000000000000000e0 inf",
+                "finished 1 1.00000000000000000e0"
+              ]
+            },
+            "geometry_input_sha256": "ea4a29d7ab7eb5ba740eb0712dae353f1fa96749727fd4ed0c03e886648b025c",
+            "magnetic_l1": [
+              1.812217047312135e-05,
+              1.8122237241768508e-05
+            ],
+            "mean_b": [
+              -5.631557742105524e-21,
+              3.2598829835729174e-20,
+              -1.4059827599806393e-20
+            ],
+            "n": 32,
+            "original": "f6fcc629-3433-48eb-a366-c39c94b004d1",
+            "original_magnetic_l1": [
+              3.650360232394264e-05,
+              3.6503668720955596e-05
+            ],
+            "original_potential_l1": 1.1279526478692471e-06,
+            "output_sha256": "c1d832630b7885f517937283c40a889c90636df4eb11b97a927557db1f7a1439",
+            "potential_l1": 4.5596634700721276e-07,
+            "schema": "openmhd-f02-fixed-characteristic-diagnostic-v1",
+            "steps": 393
+          },
+          "workflow": {
+            "inputs": "0acb08696e250fa8aa92d4ecc26f368c11f3f0f68d0c742848ca8b482bdd1125",
+            "outputs": {
+              "characteristic.json": {
+                "bytes": 1073,
+                "sha256": "7272a1e35a696bd6f3d30af019afc6a4dbee1707800ed0e23684dc72affc0074"
+              },
+              "field.npz": {
+                "bytes": 1353652,
+                "sha256": "c1d832630b7885f517937283c40a889c90636df4eb11b97a927557db1f7a1439"
+              }
+            },
+            "spec": "05cb40ba377924c9cc78570f6ba0978091bd6f9d73d0e8b9beeb9333f8809962",
+            "uuid": "6c319654-62f5-4f96-831e-3b7e830a1635",
+            "workflow": "openmhd-f02-fixed-char-9d4972add6e9b85e.1"
+          }
+        },
+        "8": {
+          "result": {
+            "curl_binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+            "curl_witness": {
+              "input_sha256": "65c8a998938474c980adebfa3c14e36f31ba5999608feae7bf659e8fa7bd5476",
+              "output_sha256": "435fbdf9cf3d8699f3bf9735c775470cabf93f68a76f97ffb0db87452f949801",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stdout": [
+                "ready inf",
+                "at 1.00000000000000000e0 inf",
+                "finished 1 1.00000000000000000e0"
+              ]
+            },
+            "geometry_input_sha256": "827c776154f6ea55b267f0feb651ab228a3da22845bfc743056c84e901faef28",
+            "magnetic_l1": [
+              0.00010353374317297788,
+              0.00010353392995522945
+            ],
+            "mean_b": [
+              2.7660919683773245e-21,
+              1.7817470394392216e-21,
+              -6.193101246184518e-21
+            ],
+            "n": 8,
+            "original": "9d6860f3-a27d-48cd-b7bd-f6a0a3685198",
+            "original_magnetic_l1": [
+              0.00010891823217919567,
+              0.00010891845056060349
+            ],
+            "original_potential_l1": 8.646800065723433e-06,
+            "output_sha256": "8f8a79ba8baa747e63fdc5a013c5d6d0ba733dbf66ef43eb89160ffd2ae57d33",
+            "potential_l1": 7.451197668688937e-06,
+            "schema": "openmhd-f02-fixed-characteristic-diagnostic-v1",
+            "steps": 99
+          },
+          "workflow": {
+            "inputs": "da48c0a3a098eb084ffa49e1424004cd253c45b2d557c290a06c3abe0d780c2e",
+            "outputs": {
+              "characteristic.json": {
+                "bytes": 1070,
+                "sha256": "7847268993d94fe44055df02f862da3c50897e2433c366150ddeb7a97c60c7a0"
+              },
+              "field.npz": {
+                "bytes": 21439,
+                "sha256": "8f8a79ba8baa747e63fdc5a013c5d6d0ba733dbf66ef43eb89160ffd2ae57d33"
+              }
+            },
+            "spec": "27f6496c7e9356389c2c468d1ddec04d238878a549153529aef6a4995a7f2705",
+            "uuid": "e85d07b4-9295-40a5-8cbf-594fea920169",
+            "workflow": "openmhd-f02-fixed-char-ae3e49894d38f32e.1"
+          }
+        }
+      }
+    }
+  },
+  "utc": "2026-12-02T09:50:01.394723+00:00"
+}

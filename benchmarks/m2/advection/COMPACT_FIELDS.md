@@ -186,6 +186,36 @@ rigid-mesh comparison calls for a more accurate spatial curl.
 [Fixed-grid timestep results](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-time-results.json) ·
 [Original native replays and step journals](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-time-evidence.tar.gz).
 
+### Spatial reconstruction and transport probes
+
+A cubic shared-face reconstruction used the 48 nearest real centroid
+samples in each face chart. It fitted a scaled degree-three polynomial
+and integrated it over the original polygon using a cubic-exact
+triangle rule. The same area-average potential contributed to the two
+oriented owner incidences. REANA checked a manufactured cubic integral
+and measured the three original rigid sphere meshes separately. The
+cubic reconstruction reached order 2.575 and reduced the 32³ field
+error by 79.1% with the exact comoving centroid potential. The
+largest weighted fit condition number was 9.75.
+
+A second probe on fixed Cartesian cells transported the original
+potential over the original accepted timestep sequence. Each step
+reconstructed the departure point with six local samples per axis
+and quintic interpolation. The original shared-face curl recovered
+the endpoint field. This reduced the 32³ error by 50.4%, with order
+1.257 against 1.8. The result directs further work toward spatial
+transport accuracy on fixed and deforming meshes.
+
+| Probe | 8³ magnetic error | 16³ magnetic error | 32³ magnetic error | Conservative order |
+| --- | ---: | ---: | ---: | ---: |
+| Cubic shared face, rigid original seed | 75.22 | 15.59 | 2.12 | 2.575 |
+| Quintic characteristic transport, fixed regular | 103.53 | 81.09 | 18.12 | 1.257 |
+
+All entries use the $10^{-6}$ scale above. These comparisons each
+cover a single mesh family and preserve the original verdicts.
+[Measured probes, controls and workflow IDs](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/spatial-probe-results.json) ·
+[Probe source and original arrays](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/spatial-probe-evidence.tar.gz).
+
 F02 remains open against the registered sphere and tube rules. C01
 physical evolution is gated on F02 and the coupled-stage review.
 [Coupled-stage review](../../../docs/galaxy/M2C_C01_STAGE_REVIEW.md).
