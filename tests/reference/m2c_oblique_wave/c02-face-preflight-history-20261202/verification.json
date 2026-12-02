@@ -1,0 +1,168 @@
+{
+  "archive": {
+    "bytes": 16359,
+    "sha256": "5bccd27ce97243fd1363a3783fe72e07cabd88bfb74b7d59f6304216a73cf320"
+  },
+  "fan_control_seconds": [
+    600,
+    1800
+  ],
+  "fan_control_timeout": "7a169484-6c4d-457e-a622-4b265a6d8db7",
+  "fan_resource_revision": "openmhd-c02-fan-30m-e73d5e4481.1",
+  "first_quadratic_compile_failure": "4953dec6-933f-40e1-851d-e4d485b23239",
+  "fixed_fan_build": "52be1dca-b31e-45b6-9a45-c9f1832db552",
+  "full_C02_qualified": false,
+  "initial_fan_build": "1d6f3b58-ab93-41be-b0cd-cfdbccb04d37",
+  "members": {
+    "fan-compiled/controls/summary.json": {
+      "bytes": 6083,
+      "sha256": "1dd07bb93f9eea8ccc06a538d328d966668abeea1eba7a9985056451efdd7e53"
+    },
+    "fan-compiled/verified.json": {
+      "bytes": 20596,
+      "sha256": "fc505e66d23da9109d2ebf7533f9729f726bcaae4879c29851ca5e4589594fb4"
+    },
+    "fan-timeout-replacement/plan.json": {
+      "bytes": 547,
+      "sha256": "71ea3a878f0b6a0e01e7ac79ebaa00cb9534aa1fcf74f363d454cb9674532ab4"
+    },
+    "fan-timeout-replacement/release.json": {
+      "bytes": 2050,
+      "sha256": "3d1e8f674d2159d9f0ab6dfea074a272ab49f588ac361f1cb82c397cea1ecfb8"
+    },
+    "fan-timeout-replacement/stage/case.json": {
+      "bytes": 268,
+      "sha256": "2d8bb7db64a120a3344cab9bc9e9c14b3c0002b7228b84e05862464e654d49f4"
+    },
+    "fan-timeout-replacement/stage/selection.json": {
+      "bytes": 291,
+      "sha256": "6bdc737608d26e84a220643fe829f3d190be21218bea5ecaffbcfde2441ed2eb"
+    },
+    "fan-timeout-replacement/workflow.json": {
+      "bytes": 631,
+      "sha256": "bc9c1709a7793ccbec0069896e1c307b151069c223f29973da3f5fd970377eec"
+    },
+    "fan-timeout/failure-diagnosis/backend.json": {
+      "bytes": 737,
+      "sha256": "f0f9bd2af01a7214b2421eb4db7b9086708635aa4956b2292faf5fffd0a15703"
+    },
+    "fan-timeout/failure-diagnosis/logs.json": {
+      "bytes": 2943,
+      "sha256": "a308e68e7c3abece22520311ae5b2e7637161ce1973fc58e5a525149d0049afc"
+    },
+    "fan-timeout/planned.json": {
+      "bytes": 979,
+      "sha256": "e340b5235191a6ae4e3a26a4a07c7005ceb7f7436a2fc8a06245c39c6ac97858"
+    },
+    "fan-timeout/stage/case.json": {
+      "bytes": 267,
+      "sha256": "a3daf2916e4002b8bfe343e07b5237c8e5739b60cb6b9cfc3d896e418bc4967d"
+    },
+    "fan-timeout/stage/selection.json": {
+      "bytes": 291,
+      "sha256": "6bdc737608d26e84a220643fe829f3d190be21218bea5ecaffbcfde2441ed2eb"
+    },
+    "fan-timeout/state/terminal.json": {
+      "bytes": 245,
+      "sha256": "db8c9e316e7a82aa900a0a0e676e67f3141d9c40dadd161c48fc83f8a045fe7b"
+    },
+    "fan-timeout/state/verified-start.json": {
+      "bytes": 354,
+      "sha256": "a533d18ad3e7c4ccbb430d89f8589c9cd5bec42012853c6e18a172733d7f3243"
+    },
+    "first-fan-build/failed-outputs/build-0.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "first-fan-build/failed-outputs/build-1.log": {
+      "bytes": 3669,
+      "sha256": "a1bf3c2c28d93cf306222ed39a854a411b2884f46579a28a6e7227ebbe619a2d"
+    },
+    "first-fan-build/failed-outputs/build.json": {
+      "bytes": 904,
+      "sha256": "d74dbfda572c792143d458bf7129dd4996bf5756669421d9965fcf3b7acc50f8"
+    },
+    "first-fan-build/failed-outputs/runtime.json": {
+      "bytes": 2256,
+      "sha256": "eea15bd9b821f69486b49979640c22c353a08c66b6ddb0262cbf86f79c4dd92f"
+    },
+    "first-fan-build/plan.json": {
+      "bytes": 2418,
+      "sha256": "04e7bd0628260b42d766bcd4798b337885d0685f5405c4216655b5ba48796d8a"
+    },
+    "first-fan-build/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "6d58d68a0ff8861e9f9027a64860e366a162517473099017112d7aca600a67de"
+    },
+    "first-fan-build/state/verified-start.json": {
+      "bytes": 327,
+      "sha256": "0ab2aefa3f0dfd6369d948f220b5d9c086f41cf7d78ce4ca072189508e9d7ac7"
+    },
+    "first-quadratic-build/failed-outputs/build-0.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "first-quadratic-build/failed-outputs/build-1.log": {
+      "bytes": 3584,
+      "sha256": "83282db8c4fb6759d9dc7d7b87e2736bbb8605b3a146d6dd7cedc36190b683f3"
+    },
+    "first-quadratic-build/failed-outputs/build.json": {
+      "bytes": 904,
+      "sha256": "4923740828b806307d1583d5e2a1b7ee3f1ed732776ab4e056ed5e99b3bc1b5c"
+    },
+    "first-quadratic-build/failed-outputs/runtime.json": {
+      "bytes": 2257,
+      "sha256": "4427e114317779d22fbccd49e78e0ff23f741e0182f24693a93d0df6b553d97b"
+    },
+    "first-quadratic-build/plan.json": {
+      "bytes": 2418,
+      "sha256": "4e3913215b6ba90d87dce3af9314e2bb7bf06f95688377fae0639d5a88be61e2"
+    },
+    "first-quadratic-build/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "5db6484af98a63456a8a2c92bc59988baef5d72c631c46a7ad5da1c5c23fcb1f"
+    },
+    "first-quadratic-build/state/verified-start.json": {
+      "bytes": 327,
+      "sha256": "6529ef0221d642b92081f3dc431d93a994a85e5db2529c2ccea7cde3ed1c7bf5"
+    },
+    "quadratic-reader/import/verified.json": {
+      "bytes": 2088,
+      "sha256": "19a6f3d48ed526e5da3a5fc8755b5fff7ff1a457124cb4af7e1fa6efe7ae9265"
+    },
+    "quadratic-reader/rate-fit/state/outputs/review.json": {
+      "bytes": 122,
+      "sha256": "e797902dc020df76940a339cc436d204471e519e44c09f6dd99df3f055734218"
+    },
+    "quadratic-reader/test_induction_profile_cannot_change_between_trace_and_case_or_ladder_levels/state/outputs/test.json": {
+      "bytes": 159,
+      "sha256": "53c98b13b3244caa65f7e4090fbaf06e2856e08c6fcf094896b2a5b39ca7c4a4"
+    },
+    "quadratic-reader/test_induction_profile_cannot_change_between_trace_and_case_or_ladder_levels/state/outputs/test.txt": {
+      "bytes": 299,
+      "sha256": "6ea6197d58f8419b0ad17b78ced6d58e962d73b70de7c576508790c4707743f2"
+    },
+    "quadratic-reader/test_induction_profile_cannot_change_between_trace_and_case_or_ladder_levels/state/terminal.json": {
+      "bytes": 203,
+      "sha256": "0c5a08148dcd53a3dd8451624711c009d52c2e97f5d5a5ac5fc9260bb3c299e3"
+    },
+    "quadratic-reader/test_quadratic_face_trace_counts_both_stages_and_rejects_mixed_profiles/state/outputs/test.json": {
+      "bytes": 154,
+      "sha256": "8b25281552bf3cf13b9e1b0f173d58390badb11abca595ea93d1483d180e2dbb"
+    },
+    "quadratic-reader/test_quadratic_face_trace_counts_both_stages_and_rejects_mixed_profiles/state/outputs/test.txt": {
+      "bytes": 289,
+      "sha256": "10a5e764c9f3dde29a7df874c09f57c53faf7483399314381143b353312f3990"
+    },
+    "quadratic-reader/test_quadratic_face_trace_counts_both_stages_and_rejects_mixed_profiles/state/terminal.json": {
+      "bytes": 203,
+      "sha256": "faec8621730009452f45868c734a955f34dd2a1c077c52583ed7f18496651127"
+    },
+    "quadratic-reader/verified.json": {
+      "bytes": 2700,
+      "sha256": "25d473d991a61333fcd3f2b03e4b682f9807cd42d4aef54eaceeac00184cf7bb"
+    }
+  },
+  "quadratic_reader_import": "429115fe-4482-4719-81a9-df9f5a5b7896",
+  "schema": "openmhd-c02-face-preflight-history-v1"
+}

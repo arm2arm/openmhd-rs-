@@ -470,6 +470,12 @@ also apply to this separately selected reconstruction.
 [Cell-average fit](../../../crates/moving-mesh/src/three_d/fit/average.rs) ·
 [Physical stage](../../../crates/mhd-vector-pot/src/moving3/stage.rs)
 
+The independent reader passed its analytic rate control and both profile
+and fallback controls. The first native build stopped on the Clippy check
+for repeated vector capacity. The revised fit allocates each QR column
+separately. The reader inputs have identical bytes across that revision.
+[Original build and reader receipts](../../../tests/reference/m2c_oblique_wave/c02-face-preflight-history-20261202/verification.json)
+
 ### Cost of the screened solve
 
 Each Krylov iteration in the screened induction solve applies the shared-face
@@ -620,6 +626,13 @@ reader also integrates the exact rational polygons. It compares every
 positive face area within $10^{-10}$ relative error before checking
 its flux. The separate thin-triangle control covers identical rounded
 vertices with a nonzero exact area.
+
+The repaired source passed formatting, strict Clippy, release build and
+test discovery. Its three restart and stationary controls passed. The
+512-cell shear control hit the 600-second child timeout. A separate
+allocation uses the same binary and test selector with a 1,800-second
+child limit. Both full first-step wave trials follow that control.
+[Build and timeout receipts](../../../tests/reference/m2c_oblique_wave/c02-face-preflight-history-20261202/verification.json)
 
 ### Measuring an evolved wave on its final mesh
 
