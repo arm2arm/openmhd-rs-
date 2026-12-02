@@ -104,7 +104,7 @@ REANA passed all nine preparation controls, then staged and independently checke
 
 On 1 December 2026 the owner recorded both registered F02 prerequisites for this candidate. F01 is satisfied within the scope of the separately named qualification `openmhd-f01-periodic-kinematic-low-dissipation-v1`. The incremental/GCL design prerequisite is delimited to the kinematic one-box path. That path moves centroid point potentials with two Heun stages on a fresh periodic tessellation and carries no conservative volume integral, so no swept-volume correction enters it. Its moving-mesh evidence is the M02 shear, with a minimum Heun GCL order of 2.9979, the S-CENTROID and S-CDOT moving-geometry measurements, and the eight deforming F01 ladders on the same shear. M02 measured GCL defects only for 64 and 512 cells up to time 0.1. The coupled increment and GCL scheme remains unreviewed and is now a C01 prerequisite.
 
-The 144 staged crossings can now be released, each as its own REANA workflow. No F02 physical result exists yet. [Release prerequisites](../../../tests/reference/m2c_compact_fields/7e877d8069/release-prerequisites.json) · [F01 qualification](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/f01-qualification.json)
+The 144 crossings were released as independent REANA workflows. [Release prerequisites](../../../tests/reference/m2c_compact_fields/7e877d8069/release-prerequisites.json) · [F01 qualification](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/f01-qualification.json)
 
 ## Measured F02 campaign
 
@@ -276,12 +276,43 @@ A second revision bounded each completed interpolation update by the
 previous values of its donor samples and the anchor. Its 8³ and 16³
 endpoints both stayed inside the original component ranges. The field
 errors were $2.70\times10^{-4}$ and $1.06\times10^{-3}$, respectively
-2.47 and 7.94 times the corresponding original errors. The next
-irregular-transport comparison needs a more local stable interpolation
-rule. Both calibration results retain the original registered
-comparisons and provide no 32³ qualification.
+2.47 and 7.94 times the corresponding original errors.
 [Bounded control and measured comparisons](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-bounded-results.json) ·
 [Exact source and output arrays](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-bounded-evidence.tar.gz).
+
+The next probe used the four centroid images of each departure
+tetrahedron. A manufactured REANA control reproduced a linear field
+at an interior and a boundary point and exercised both donor bounds.
+The evolution applied back-and-forth compensation and restricted each
+update to the four donors' component ranges. The bound was active in
+21,556 cell updates at 8³ and 287,770 at 16³.
+[Linear control and measured comparisons](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-tetrahedral-results.json) ·
+[Exact source, REANA receipts and output arrays](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-tetrahedral-evidence.tar.gz).
+
+The quadratic probe estimated each donor gradient from the 24 nearest
+periodic owners. A correction along each of the six tetrahedron edges
+cancels the interpolation error for an exact quadratic. The executed
+manufactured control had zero error in the original and the translated
+periodic chart. Each replay retained the original mesh, total crossing
+time, step count and stationary curl. It subdivided the crossing time
+uniformly and clipped each completed update to the initial component
+ranges.
+
+| Fixed jittered sphere | 8³ magnetic error | 16³ magnetic error |
+| --- | ---: | ---: |
+| Original low-dissipation transport | 109.13 | 133.82 |
+| Bounded four-donor compensation | 124.14 | 145.35 |
+| Quadratic tetrahedron | 96.57 | 97.30 |
+| Compensated quadratic tetrahedron | 115.55 | 92.28 |
+
+Entries are in $10^{-6}$ code units. At 16³ the two quadratic variants
+reduced the original magnetic error by 27.3% and 31.0%. The direct
+variant's error increased slightly on refinement. Compensation lowered
+the field error by 20.1% between the two tested resolutions. It
+triggered the range clamp in 31.0% and 34.9% of 8³ and 16³ cell
+updates, respectively.
+[Quadratic control and four measured replays](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-quadratic-tetrahedra-results.json) ·
+[Exact source, receipts and arrays](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-quadratic-tetrahedra-evidence.tar.gz).
 
 F02 remains open against the registered sphere and tube rules. C01
 physical evolution is gated on F02 and the coupled-stage review.
