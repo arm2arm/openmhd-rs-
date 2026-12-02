@@ -272,3 +272,18 @@ full 69-cell trajectories started as distinct REANA workflows with the
 original literal input and the registered 4-CPU, 16-GiB, 12-hour envelope.
 The paired physical comparison follows acquisition of all three histories.
 [Build, test and verified start records](../../../tests/reference/m2c_oblique_wave/c02-p28-physical-release-6373b4b620/verification.json)
+
+The independent P28 face census uses its single moving site and the
+64 stationary quarter-grid centers. Those centers bound the stationary
+Voronoi covering radius by $\sqrt{3}/8$. A moving image can affect a
+stationary cell only when it approaches within twice that radius.
+Four radii plus the site's full displacement are below one period,
+so at most one moving image can clip any stationary cell along the path.
+
+The reviewer reconstructs the stationary-only polyhedra with exact
+rational arithmetic. At every vertex the slack of the moving bisector
+is a quadratic in normalized time. The reviewer isolates its roots,
+checks the sign on each intervening interval and at each root, and
+derives the positive time components for every static and moving face.
+It then checks the complete clock inventory and the positive-area
+witnesses on the rounded generator clouds. [Independent census](review_single_moving_site.py)
