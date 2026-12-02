@@ -624,6 +624,14 @@ beyond the full-period 12-hour allocation. Each ladder uses one frozen
 executable for all four resolutions.
 [Measured calibrations, byte replay and first full-period release](../../../tests/reference/m2c_oblique_wave/c02-parallel-stage-calibration-e2c7f5f8c6/verification.json)
 
+With batched screened-curl setup, four accepted steps at eight threads
+took 83.29 s on the fixed mesh and 258.44 s on the rigid mesh. The paired
+allocations used the same inputs and retained exact stage and fallback
+records. The original cross-build check required equal complete
+checkpoint hashes. Those envelopes bind each executable, and their
+hashes differ. A per-cell cross-build comparison is still pending.
+[Timing records and original check](../../../tests/reference/m2c_oblique_wave/c02-screened-short-comparison-952ee51705/verification.json)
+
 ### Geometry over the timestep
 
 The fixed-support certificate follows each exact vertex of the initial cell
@@ -820,6 +828,14 @@ and the recomputed mesh at each accepted knot. The closing
 the terminal tick. One such window covers one capped timestep of the
 wave. The separate `metric-event-step` command still captures the first
 interval with the original trace format.
+
+Both regular shear waves completed 103 of the 256 level-eight intervals.
+The next interval returned `SingularIntersection`. Two independent
+initialization probes used the same executable and the exact positions
+at the adjacent knots. The knot 103 probe completed and the knot 104
+probe reproduced the singular-intersection error. The original partial
+physical traces remain pinned to their workflow receipts.
+[Window failures and adjacent-knot probes](../../../tests/reference/m2c_oblique_wave/c02-metric-window-boundary-706bfe455b/verification.json)
 
 For a normalized vertex basis with determinant magnitude at or below
 $10^{-10}$, the tangent solver uses the original dyadic bisectors. If
