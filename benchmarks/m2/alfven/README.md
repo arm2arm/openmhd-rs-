@@ -216,6 +216,23 @@ earlier import failure that identified the missing dependency.
 Convergence and coupled deforming geometry remain separate gates.
 [Verified wave launch and prerequisites](../../../tests/reference/m2c_oblique_wave/c02-n8-fixed-rigid-release-06821edea9/release.json)
 
+The regular fixed and rigid runs at both coarse resolutions finished
+their full periods and passed the independent gas-budget, positivity,
+mean-field, GCL and projection checks. Both cap choices use the same
+verified executable and independent reviewer.
+
+| Resolution | Reviewed runs | Native time per case | Final magnetic error / transverse amplitude |
+| --- | ---: | ---: | ---: |
+| $8^3$ | 8 | 12.6–47.6 s | 66.7–69.1% |
+| $16^3$ | 8 | 152–899 s | 30.4–74.5% |
+
+For the travelling rigid case at the `16N` cap the error rose from 68.7%
+to 74.5%. The other families showed smaller errors at $16^3$. All eight
+registered regular $32^3$ workflows have verified starts. The
+four-resolution ladders will determine the spatial verdict.
+[Coarse measurements](../../../tests/reference/m2c_oblique_wave/c02-regular-coarse-06821edea9/coarse-wave-results.json) ·
+[Verified $32^3$ release](../../../tests/reference/m2c_oblique_wave/c02-regular-coarse-06821edea9/n32-release.json)
+
 ### Geometry over the timestep
 
 The fixed-support certificate follows each exact vertex of the initial cell
