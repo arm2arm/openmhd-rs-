@@ -250,6 +250,13 @@ normalized stage GCL residual $9.095\times10^{-13}$. The case records
 identify the original fixed runs and the separate repaired rigid build.
 [Original traces and three endpoint reviews](../../../tests/reference/m2c_oblique_wave/c02-regular32-endpoints-20261202/verification.json)
 
+The repaired rigid travelling wave at the $T/512$ cap also completed its
+period in 513 accepted steps. The independent review passed the conservation,
+positivity, mean-field, GCL and projection checks. The relative magnetic error
+was 22.29%, down from 74.50% on the matching $16^3$ run. The two-resolution
+comparison leaves the registered finest-error and convergence gates open.
+[Repaired run, original failure and independent review](../../../tests/reference/m2c_oblique_wave/c02-rigid-travelling-512-068c4741cd/verification.json)
+
 The original travelling and standing rigid $32^3$ runs with the
 $T/512$ cap both stopped after 154 accepted steps at time 0.0803872.
 The same lowest-ID cell exceeded the normalized GCL limit of $10^{-12}$
