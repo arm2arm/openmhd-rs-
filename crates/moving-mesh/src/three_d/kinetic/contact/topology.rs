@@ -1,4 +1,5 @@
 //! Exhaustive owner-cell face presence on a checked affine halfspace path.
+mod enclosure;
 use super::{
     KineticCell3, KineticCellPath3, OwnerConstraint3,
     predicates::{KineticHalfspaces3, KineticPredicate3, PlaneColumn3},
@@ -130,10 +131,13 @@ impl KineticCellPath3 {
         limits.validate()?;
         let initial = self.at(0, 0)?;
         if !self.fixed_vertex_supports(&initial)? {
-            return match self.restrict_to_possible_contacts(&initial)? {
-                Some(path) => path.face_topology(limits),
-                None => self.face_topology(limits),
-            };
+            let reduced = self.restrict_to_possible_contacts(&initial)?;
+            let path = reduced.as_ref().unwrap_or(self);
+            if minor_count(path.rows.len(), limits.max_minors).is_ok() {
+                return path.face_topology(limits);
+            }
+            let narrower = path.restrict_by_swept_enclosures(limits.max_minors)?;
+            return narrower.as_ref().unwrap_or(path).face_topology(limits);
         }
         let faces: BTreeSet<_> = self
             .indices

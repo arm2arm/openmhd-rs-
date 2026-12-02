@@ -261,26 +261,7 @@ impl KineticCellPath3 {
             .iter()
             .map(|row| row.at(&s))
             .collect::<Result<Vec<_>>>()?;
-        let mut budget = Budget::default();
-        let mut faces = clip::initial_box(&planes, &mut budget)?;
-        for new in 6..planes.len() {
-            clip::clip(&mut faces, new, &planes, &mut budget)?;
-        }
-        clip::validate(&faces, &planes, &mut budget)?;
-        let facets = faces.iter().map(|face| face.plane).collect();
-        let mut vertices: Vec<Vertex> = Vec::new();
-        for v in faces.into_iter().flat_map(|face| face.vertices) {
-            let mut known = false;
-            for prior in &vertices {
-                if v.point.same(&prior.point)? {
-                    known = true;
-                    break;
-                }
-            }
-            if !known {
-                vertices.push(v);
-            }
-        }
+        let (vertices, facets) = clip_equations(&planes)?;
         Ok(KineticCell3 {
             path: self,
             planes,
@@ -331,6 +312,30 @@ impl FaceContact3 {
             _ => Some(2),
         }
     }
+}
+
+fn clip_equations(planes: &[Equation]) -> Result<(Vec<Vertex>, Vec<usize>)> {
+    let mut budget = Budget::default();
+    let mut faces = clip::initial_box(planes, &mut budget)?;
+    for new in 6..planes.len() {
+        clip::clip(&mut faces, new, planes, &mut budget)?;
+    }
+    clip::validate(&faces, planes, &mut budget)?;
+    let facets = faces.iter().map(|face| face.plane).collect();
+    let mut vertices: Vec<Vertex> = Vec::new();
+    for v in faces.into_iter().flat_map(|face| face.vertices) {
+        let mut known = false;
+        for prior in &vertices {
+            if v.point.same(&prior.point)? {
+                known = true;
+                break;
+            }
+        }
+        if !known {
+            vertices.push(v);
+        }
+    }
+    Ok((vertices, facets))
 }
 
 pub struct KineticCell3<'a> {
@@ -741,8 +746,10 @@ mod tests {
         assert!(selection.chosen.is_none() && selection.rejected.is_empty());
     }
 
-    #[test]
-    fn certified_outer_cell_prunes_a_distant_plane_but_retains_a_transient_contact() {
+    fn outer_contact_path(
+        initial_height: f64,
+        vertical_motion: f64,
+    ) -> (KineticCellPath3, OwnerConstraint3, OwnerConstraint3) {
         let mut sites = vec![generator(1, [0.5; 3])];
         for axis in 0..3 {
             for shift in [-0.25, 0.25] {
@@ -751,11 +758,11 @@ mod tests {
                 sites.push(generator(sites.len() as u64 + 1, x));
             }
         }
-        let moving = generator(8, [0.625, 0.625, 0.125]);
+        let moving = generator(8, [0.625, 0.625, initial_height]);
         let distant = generator(9, [0.875; 3]);
         sites.extend([moving, distant]);
         let mut velocities = [[0.; 3]; 9];
-        velocities[7] = [0., 0., 0.75];
+        velocities[7] = [0., 0., vertical_motion];
         let path = KineticCellPath3::new(
             unit_box(Boundary3::Bounded),
             [0.; 3],
@@ -766,6 +773,17 @@ mod tests {
             32,
         )
         .unwrap();
+        (
+            path,
+            OwnerConstraint3::Neighbour(moving.id, Image3::ZERO),
+            OwnerConstraint3::Neighbour(distant.id, Image3::ZERO),
+        )
+    }
+
+    fn assert_outer_contact_reduction(
+        path: &KineticCellPath3,
+        distant: OwnerConstraint3,
+    ) -> topology::OwnerFaceTopology3 {
         let full = path.face_topology(TOPOLOGY_LIMITS).unwrap();
         let tight = topology::FaceTopologyLimits3 {
             max_minors: 2400,
@@ -789,8 +807,6 @@ mod tests {
                 })
                 .collect::<Vec<_>>()
         };
-        let face = OwnerConstraint3::Neighbour(moving.id, Image3::ZERO);
-        assert_eq!(partition(&full, face), partition(&reduced, face));
         assert_eq!(
             full.components().keys().collect::<Vec<_>>(),
             reduced.components().keys().collect::<Vec<_>>()
@@ -799,11 +815,27 @@ mod tests {
             assert_eq!(partition(&full, *key), partition(&reduced, *key));
         }
         assert!(reduced.minor_count < full.minor_count);
-        assert!(
-            !reduced
-                .components()
-                .contains_key(&OwnerConstraint3::Neighbour(distant.id, Image3::ZERO))
-        );
+        assert!(!reduced.components().contains_key(&distant));
+        reduced
+    }
+
+    #[test]
+    fn certified_outer_cell_prunes_a_distant_plane_but_retains_a_transient_contact() {
+        let (path, moving, distant) = outer_contact_path(0.125, 0.75);
+        let reduced = assert_outer_contact_reduction(&path, distant);
+        let faces = &reduced.components()[&moving];
+        assert_eq!(faces.len(), 1);
+        assert!(!faces[0].start_positive && !faces[0].end_positive);
+    }
+
+    #[test]
+    fn swept_enclosure_preserves_a_disappearing_initial_facet_under_the_exact_budget() {
+        let (path, moving, distant) = outer_contact_path(0.5, 0.375);
+        assert!(!path.certifies_fixed_vertex_supports().unwrap());
+        let reduced = assert_outer_contact_reduction(&path, distant);
+        let faces = &reduced.components()[&moving];
+        assert_eq!(faces.len(), 1);
+        assert!(faces[0].start_positive && !faces[0].end_positive);
     }
 
     #[test]

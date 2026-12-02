@@ -191,6 +191,12 @@ paired face witnesses before evolving any state. Retain the completed
 available output. A completed plan requires later independent coverage and
 coupled-reduction checks. [Certificate and stage requirements](../../../docs/galaxy/CERTIFIED_LINEAR_PATH_EVENT_SPEC.md)
 
+The first calibration on source `f14ea4332e` reproduced the 69-cell
+initialization byte for byte and stopped before choosing a witness. REANA
+workflow `fbb71d9c-467d-4b69-8340-8f66c922c415` recorded the minor-inventory
+resource limit after 26.93 seconds, with a peak RSS of 24,836 KiB. The
+subsequent swept outer-cell proof keeps the same budget and input path.
+
 The corresponding `--refine-events` selection uses the same four limits
 and clock. It records every private Heun step of levels 8, 9 and 10. Each
 `REFINEMENT_STEP` tag gives the level for the following interval, stage, cell

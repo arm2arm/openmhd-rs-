@@ -378,6 +378,21 @@ initial facets and the enclosing planes. If this outer polyhedron keeps
 its supports, a plane with strictly positive slack at every outer vertex
 throughout the interval is inactive on the full cell. The exhaustive
 classifier then uses the retained planes, including all possible contacts.
+
+When this inventory exceeds the minor budget, the planner also tries static
+outer cells on 1, 4 and 16 equal dyadic slabs. For a row with affine normal
+$a(s)$ and offset $b(s)$, write $a_m=(a_l+a_r)/2$ on the slab. The enclosing
+box gives a coordinate bound $|x_j|\le B_j$. The original row implies
+$a_m\cdot x\le\max(b_l,b_r)+\sum_j |a_{r,j}-a_{l,j}|B_j/2$ throughout the
+slab. This uses convexity of the bisector offset $b=|a|^2/2$ and linearity
+of the wall offset. Clip these static halfspaces exactly. At every vertex
+of the clipped outer cell, require all quadratic Bernstein coefficients of
+the original slack to be strictly positive before excluding its row.
+The middle coefficient uses $a_m$ and bisector offset $a_l\cdot a_r/2$.
+The test encloses the cell even as its active facets change. A row is
+discarded only when excluded on every slab. The six enclosing rows and
+every possible zero contact remain in the subsequent exact classification.
+
 The planner uses the same rounded geometry builder as the physical branch
 and binds the resulting witnesses to the accepted geometry epoch. Before a
 private Heun step advances, its own old or predictor ledger must supply a
