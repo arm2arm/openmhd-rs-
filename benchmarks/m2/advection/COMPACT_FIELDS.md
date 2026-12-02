@@ -505,6 +505,31 @@ with the same profile.
 [Pilot results and reviewer decisions](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-pilot-results.json) ·
 [Saved fields, stage records, and review artifacts](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-pilot-evidence.tar.gz).
 
+#### First complete characteristic ladders
+
+Four $32^3$ crossings and their separate REANA output reviews
+completed with the same binary and six-stage schedule. Independent
+ladder workflows applied the registered enclosure rules to the original
+$8^3$ and $16^3$ outputs and the new finest outputs.
+
+| Original jitter seed | $32^3$ magnetic $L_1$ | Lower bound on three-resolution order | Registered result |
+|---|---:|---:|---|
+| Fixed sphere | 1.053 | 3.1200 | Pass, order at least 1.8 |
+| Comoving sphere | 1.059 | 3.1144 | Pass, order and discrete drift |
+| Deforming sphere | 1.056 | 3.0466 | Pass, order at least 1.8 |
+| Deforming axial tube $z$ | 14.960 | 0.8237 | Pass, strict decrease at both refinements |
+
+Errors are in $10^{-6}$ code units. The largest $32^3$ stage mean-field
+residual was $1.33\times10^{-18}$. On the finest comoving sphere the
+potential drift was $1.87\times10^{-15}$ and the magnetic field drift was
+$3.51\times10^{-14}$ against the $10^{-10}$ bound.
+
+![Measured magnetic error for three sphere motions and the deforming axial tube at 8³, 16³ and 32³](../../../docs/images/m2c_moving/f02-characteristic-refinement.png)
+
+[Convergence decisions and workflow identities](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-fine-results.json) ·
+[Saved finest fields and review artifacts](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-fine-evidence.tar.gz) ·
+[Figure source](plot_characteristic_refinement.py).
+
 F02 remains open against the registered sphere and tube rules. C01
 physical evolution is gated on F02 and the coupled-stage review.
 [Coupled-stage review](../../../docs/galaxy/M2C_C01_STAGE_REVIEW.md).
