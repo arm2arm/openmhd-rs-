@@ -1,0 +1,218 @@
+{
+  "archive": {
+    "bytes": 14258,
+    "sha256": "b6fb9a9885154283dac1b927593dab9686d41b5457825086ba56a066f90dcbe2"
+  },
+  "build": "52be1dca-b31e-45b6-9a45-c9f1832db552",
+  "collapsed_fans": 3,
+  "extended_seconds": 1800,
+  "full_C02_qualified": false,
+  "max_area_residual": 0.0,
+  "max_oriented_area_rate_residual": 1.1278695734393226e-16,
+  "members": {
+    "control/512-shear/original-start-reconciliation/additional-start-intent.json": {
+      "bytes": 2647,
+      "sha256": "a0c13316bcffa18beb465da1c0a66ac58e654a089aaa1412ce75837eb8f1389a"
+    },
+    "control/512-shear/original-start-reconciliation/additional-start-response.json": {
+      "bytes": 240,
+      "sha256": "6a3c72850b4cfcc619ce5c6c88b373e4151cb8d6b7915cfdaa4cd8fc57016aa0"
+    },
+    "control/512-shear/original-start-reconciliation/observation.json": {
+      "bytes": 184,
+      "sha256": "17f08b6f8ade4f3b37107ffdea2bdbe23331026008214ae9ddd84d6b29550d4d"
+    },
+    "control/512-shear/plan.json": {
+      "bytes": 547,
+      "sha256": "71ea3a878f0b6a0e01e7ac79ebaa00cb9534aa1fcf74f363d454cb9674532ab4"
+    },
+    "control/512-shear/release.json": {
+      "bytes": 2050,
+      "sha256": "3d1e8f674d2159d9f0ab6dfea074a272ab49f588ac361f1cb82c397cea1ecfb8"
+    },
+    "control/512-shear/stage/case.json": {
+      "bytes": 268,
+      "sha256": "2d8bb7db64a120a3344cab9bc9e9c14b3c0002b7228b84e05862464e654d49f4"
+    },
+    "control/512-shear/stage/selection.json": {
+      "bytes": 291,
+      "sha256": "6bdc737608d26e84a220643fe829f3d190be21218bea5ecaffbcfde2441ed2eb"
+    },
+    "control/512-shear/state/id.json": {
+      "bytes": 97,
+      "sha256": "a9e53b6aae063479356b9fe14beff01233b9c1aa8ff1fe226832fcf8d0112803"
+    },
+    "control/512-shear/state/inputs.json": {
+      "bytes": 862,
+      "sha256": "228d213fc90113f4c788df5b7efa7610b82429d4999be903169fb2dd0a77ad94"
+    },
+    "control/512-shear/state/outputs/result.json": {
+      "bytes": 852,
+      "sha256": "78c729611cfad1d78fab883c1f8f8a6fe66c3d61564d96289be1d33bcc0ef248"
+    },
+    "control/512-shear/state/outputs/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "control/512-shear/state/outputs/stdout.gz": {
+      "bytes": 262,
+      "sha256": "430a340778950481303321ebb05b6a6540f04dfa6bc4858aa25fd290f221e245"
+    },
+    "control/512-shear/state/result.json": {
+      "bytes": 668,
+      "sha256": "dfdfbd0e810990bd701681cf263719b6d0cc9db39e708c16d69dbd2a67db91b9"
+    },
+    "control/512-shear/state/start.json": {
+      "bytes": 92,
+      "sha256": "fee70791c9c297f3ce0b4542a836b7b6cb28626f076eb4363103bdbb8adccb7e"
+    },
+    "control/512-shear/state/terminal.json": {
+      "bytes": 185,
+      "sha256": "ef51f1160e189081e73f0d928050a4ba4c5b02105b6046e35238b214fd84b10c"
+    },
+    "control/512-shear/workflow.json": {
+      "bytes": 631,
+      "sha256": "bc9c1709a7793ccbec0069896e1c307b151069c223f29973da3f5fd970377eec"
+    },
+    "control/controls/summary.json": {
+      "bytes": 8574,
+      "sha256": "d52b7f9a56702e99dacc4b4c4e0ed5fce19807bf39216ce54f774e4e7e6f2ffd"
+    },
+    "reader/control/verified.json": {
+      "bytes": 478,
+      "sha256": "8f3cd6ccbb010f536326506764836e7d1d8c275d842dcf4e0ec61eaf5e62ca04"
+    },
+    "reader/import/verified.json": {
+      "bytes": 1775,
+      "sha256": "6554880324fd76e4612745378765d42cf3627a0a47e43cf786b6dde9a99468d4"
+    },
+    "standing/plan.json": {
+      "bytes": 450,
+      "sha256": "9513d47ba782782621fdd34a4d9a79b5d323071da58bcb695285b3aa857297b4"
+    },
+    "standing/stage/case.json": {
+      "bytes": 663,
+      "sha256": "9748b0cb33315c3548dd9730fb1afd261956256378ad267aa1f8f172b5bc1400"
+    },
+    "standing/stage/catalog.txt": {
+      "bytes": 67356,
+      "sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3"
+    },
+    "standing/state/inputs.json": {
+      "bytes": 723,
+      "sha256": "9f70f150d37e51c0e1012d690df1ac76ea8befca7bab675a2835fcf88ad07c7a"
+    },
+    "standing/state/verified-start.json": {
+      "bytes": 331,
+      "sha256": "3c6177399a9f266b605d55fd7379cd919a33e443ddcce3b8a66668bfe026322e"
+    },
+    "standing/workflow.json": {
+      "bytes": 541,
+      "sha256": "a746d0b107cd9aea416bc152c46ac172ecb354941482a3bfaf0a694d33fe5d86"
+    },
+    "travelling/plan.json": {
+      "bytes": 450,
+      "sha256": "547c8e63952d4f302cdd1917d5322438d7446577362abc5891000ebdb96bcba9"
+    },
+    "travelling/stage/case.json": {
+      "bytes": 667,
+      "sha256": "c3dbb2bf50d0cccf01e87607a900a2cff2a787c7ac6f14f4007f309be47e35da"
+    },
+    "travelling/stage/catalog.txt": {
+      "bytes": 67356,
+      "sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3"
+    },
+    "travelling/state/inputs.json": {
+      "bytes": 723,
+      "sha256": "c722b27e55d1884d3cf984b363ce7ebe6a61b3fecdf9f486281180f1f2125b0e"
+    },
+    "travelling/state/verified-start.json": {
+      "bytes": 332,
+      "sha256": "b1bd51dd3ff0c102f38038e04074d41dc44154faaf70003994e8f7f9c6eda7fd"
+    },
+    "travelling/workflow.json": {
+      "bytes": 541,
+      "sha256": "75b2c6834b2aa976745415f8efe08761c37c791d028f190c085b2187d00a8b07"
+    }
+  },
+  "old_evidence": {
+    "bytes": 6980,
+    "sha256": "5c131b7ab328364cff6bd679a1509c13509fe09dcf7bcd71baef373eb26cd330"
+  },
+  "positive_faces": 3087,
+  "released_first_steps": {
+    "standing": {
+      "case": {
+        "args": [
+          "metric-event-step",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128",
+          "8"
+        ],
+        "binary": "c003e9bea16eb60bcf20e78ea6d5fd4b0eb737cc41f4524bfc93cc81f3732f10",
+        "build": "52be1dca-b31e-45b6-9a45-c9f1832db552",
+        "cap_count": 128,
+        "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+        "event_level": 8,
+        "memory": "16Gi",
+        "mesh": "regular",
+        "motion": "deforming",
+        "n": 8,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 1200,
+        "source": "e73d5e4481b2555b882f1a954460ae83e9b2fcf9",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "workflow": {
+        "inputs": "9f70f150d37e51c0e1012d690df1ac76ea8befca7bab675a2835fcf88ad07c7a",
+        "observed_status": "queued",
+        "spec": "709bbfa404721c495fb8c7026dee864f8234777132a29cbc96c08d4bbc188868",
+        "start_acknowledged": true,
+        "uuid": "ff1c825b-e786-4aee-9ea3-47fd9fb3acfe",
+        "workflow": "openmhd-c02-metric-first-9748b0cb33315c.1"
+      }
+    },
+    "travelling": {
+      "case": {
+        "args": [
+          "metric-event-step",
+          "travelling",
+          "catalog.txt",
+          "4",
+          "128",
+          "8"
+        ],
+        "binary": "c003e9bea16eb60bcf20e78ea6d5fd4b0eb737cc41f4524bfc93cc81f3732f10",
+        "build": "52be1dca-b31e-45b6-9a45-c9f1832db552",
+        "cap_count": 128,
+        "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+        "event_level": 8,
+        "memory": "16Gi",
+        "mesh": "regular",
+        "motion": "deforming",
+        "n": 8,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 1200,
+        "source": "e73d5e4481b2555b882f1a954460ae83e9b2fcf9",
+        "threads": 4,
+        "wave": "travelling"
+      },
+      "workflow": {
+        "inputs": "c722b27e55d1884d3cf984b363ce7ebe6a61b3fecdf9f486281180f1f2125b0e",
+        "observed_status": "pending",
+        "spec": "709bbfa404721c495fb8c7026dee864f8234777132a29cbc96c08d4bbc188868",
+        "start_acknowledged": true,
+        "uuid": "1db1ea9c-b139-43b9-bf9e-9269709fd97e",
+        "workflow": "openmhd-c02-metric-first-c3dbb2bf50d0cc.1"
+      }
+    }
+  },
+  "schema": "openmhd-c02-512-fan-control-v1",
+  "source": "e73d5e4481b2555b882f1a954460ae83e9b2fcf9",
+  "test": "170fad6e-416b-4d02-8ddf-0e6a155957d3"
+}

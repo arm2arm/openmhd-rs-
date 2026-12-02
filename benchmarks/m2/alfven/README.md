@@ -665,8 +665,15 @@ The repaired source passed formatting, strict Clippy, release build and
 test discovery. Its three restart and stationary controls passed. The
 512-cell shear control hit the 600-second child timeout. A separate
 allocation uses the same binary and test selector with a 1,800-second
-child limit. Both full first-step wave trials follow that control.
+child limit.
 [Build and timeout receipts](../../../tests/reference/m2c_oblique_wave/c02-face-preflight-history-20261202/verification.json)
+
+The longer allocation passed. The endpoint contained 3,087 positive-area
+faces and three triangles whose rounded vertices gave a nonpositive area.
+The retained weights recovered each face area and the largest normalized
+oriented area-rate residual was $1.13\times10^{-16}$. The same build then
+released both original $8^3$ wave inputs for the corrected first step.
+[Measured geometry, verified uploads and both workflow starts](../../../tests/reference/m2c_oblique_wave/c02-512-fan-control-e73d5e4481/verification.json)
 
 ### Measuring an evolved wave on its final mesh
 
