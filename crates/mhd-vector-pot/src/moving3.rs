@@ -1,6 +1,7 @@
 //! Coupled ideal MHD on smooth prescribed periodic 3D Voronoi trajectories.
 //! The finite-step reference supports a rigid translation or a non-crossing
 //! product of moving planes. General deforming topology needs an event controller.
+pub mod characteristic;
 mod checkpoint;
 pub mod event;
 pub mod kinematic;
