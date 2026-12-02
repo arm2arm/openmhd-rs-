@@ -271,7 +271,7 @@ impl HalfSpaceOracle3 {
             faces.push(f);
             support.push(FaceSupport3 {
                 planes: active,
-                centered_vertices: None,
+                local_fan: None,
             });
         }
         let length = domain.width.into_iter().fold(0.0, f64::max);

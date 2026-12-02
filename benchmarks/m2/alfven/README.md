@@ -563,6 +563,16 @@ geometry regressions passed on the same build. The independent first
 step reader passed its exact exchange and changed-ledger controls.
 [Build, controls and both physical start receipts](../../../tests/reference/m2c_oblique_wave/c02-metric-event-step-controls-180081c92c/verification.json).
 
+The first standing-wave attempt stopped at the rebuilt endpoint when
+rounded face vertices gave a nonpositive fan weight. The static clipper
+had already validated the exact orientation and positive area. The
+moving derivative now uses the checked triangle areas and displacements
+from the exact fan anchor on such faces. Each of these displacements is
+rounded directly. The registered first shear knot is also a separate
+regression. It checks that the original rounded computation collapses
+at least one triangle, the retained areas recover the same face area,
+and the oriented area rates close around every cell.
+
 ### Measuring an evolved wave on its final mesh
 
 The full-period comparison reads both endpoint snapshots and every predictor and corrector from the native run. It checks the accepted timesteps, follows each persistent generator through its periodic crossings, and reconstructs the final Voronoi cells from the exported binary64 positions. The original bins still cover the box when the evolved sites leave some bins empty. The farthest corner of each original bin bounds the distance to its assigned evolved site. A common translation keeps this bound tight for rigid motion. The comparison checks cell volumes, centroids, outward polygon vertices and both incidences of each shared face. [Endpoint geometry](jitter_geometry.py) · [Evolution comparison](review_evolution.py)

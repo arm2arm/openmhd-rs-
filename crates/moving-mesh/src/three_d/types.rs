@@ -1,3 +1,4 @@
+use super::moments::LocalFaceFan;
 use galaxy_types::CellId;
 
 pub type Vec3 = [f64; 3];
@@ -164,8 +165,8 @@ pub(crate) type FaceVertexSupports3 = Vec<Vec<VertexPlane3>>;
 
 pub(crate) struct FaceSupport3 {
     pub planes: FaceVertexSupports3,
-    /// Physical offsets from the face centroid when the fan required exact weights.
-    pub centered_vertices: Option<Box<[Vec3]>>,
+    /// Physical fan offsets and checked triangle areas for small or thin faces.
+    pub local_fan: Option<LocalFaceFan>,
 }
 
 /// Opt-in retention of exact supporting planes for derivatives on smooth

@@ -71,7 +71,7 @@ impl ClosedFace {
             right_translation,
             support: FaceSupport3 {
                 planes: left.support,
-                centered_vertices: integral.centered_vertices,
+                local_fan: integral.local_fan,
             },
         })
     }

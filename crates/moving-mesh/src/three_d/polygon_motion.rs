@@ -5,7 +5,6 @@ use super::{
     SupportedGeometry3, Tensor3, Vec3, VertexPlane3, prescribed_motion_rates3,
 };
 use galaxy_types::CellId;
-use std::borrow::Cow;
 use std::collections::BTreeMap;
 
 #[derive(Clone, Copy, Debug, Default)]
@@ -128,14 +127,13 @@ impl PrescribedPolygonRates3 {
                     }
                     velocities.push(v);
                 }
-                let x: Cow<'_, [Vec3]> = match &support.centered_vertices {
-                    Some(points) => Cow::Borrowed(points.as_ref()),
-                    None => Cow::Owned(
-                        f.polygon
-                            .iter()
-                            .map(|p| sub(*p, f.centroid_offset))
-                            .collect(),
-                    ),
+                let x: Vec<_> = match &support.local_fan {
+                    Some(fan) => fan.offsets.iter().map(|p| sub(*p, fan.centroid)).collect(),
+                    None => f
+                        .polygon
+                        .iter()
+                        .map(|p| sub(*p, f.centroid_offset))
+                        .collect(),
                 };
                 let mut area_vector = [Sum::default(); 3];
                 let mut area_rate = Sum::default();
@@ -144,13 +142,24 @@ impl PrescribedPolygonRates3 {
                 for k in 1..x.len() - 1 {
                     let p = [x[0], x[k], x[k + 1]];
                     let v = [velocities[0], velocities[k], velocities[k + 1]];
-                    let u = sub(p[1], p[0]);
-                    let l = sub(p[2], p[0]);
+                    // A fan retained by exact clipping can contain a triangle
+                    // whose rounded centered vertices have zero signed area.
+                    let (u, l, q) = match &support.local_fan {
+                        Some(fan) => (
+                            fan.offsets[k],
+                            fan.offsets[k + 1],
+                            fan.triangle_areas[k - 1],
+                        ),
+                        None => {
+                            let u = sub(p[1], p[0]);
+                            let l = sub(p[2], p[0]);
+                            (u, l, 0.5 * dot(cross(u, l), f.normal))
+                        }
+                    };
                     let ds = scale(
                         add(cross(sub(v[1], v[0]), l), cross(u, sub(v[2], v[0]))),
                         0.5,
                     );
-                    let q = 0.5 * dot(cross(u, l), f.normal);
                     let dq = dot(ds, f.normal);
                     if !(q.is_finite() && q > 0.) {
                         return Err(GeometryError3::Unrepresentable("moving face fan area"));
@@ -273,5 +282,106 @@ impl PrescribedPolygonRates3 {
             faces,
             departure_side: Some(departure.side()),
         })
+    }
+}
+
+#[cfg(all(test, feature = "large-geometry-budget"))]
+mod tests {
+    use super::*;
+    use crate::three_d::{
+        Boundary3, Domain3, Generator3, HalfSpaceOracle3, Image3, kinetic::frozen_periodic_cloud3,
+    };
+    use galaxy_types::EntityId;
+
+    #[test]
+    fn registered_shear_retains_positive_tiny_fan_weights() {
+        crate::parallel::with_threads(2, || {
+            let domain = Domain3 {
+                anchor: [0.; 3],
+                width: [1.; 3],
+                boundary: Boundary3::Periodic,
+            };
+            // Rounded velocities from the published regular 512-owner shear catalog.
+            let speed = [
+                0x3f93_97e8_8558_8783,
+                0x3fa7_a6bc_a5c2_0a9f,
+                0x3fa7_a6bc_a5c2_0a9f,
+                0x3f93_97e8_8558_8783,
+                0xbf93_97e8_8558_8783,
+                0xbfa7_a6bc_a5c2_0a9f,
+                0xbfa7_a6bc_a5c2_0a9f,
+                0xbf93_97e8_8558_8783,
+            ]
+            .map(f64::from_bits);
+            let mut velocities = BTreeMap::new();
+            let sites: Vec<_> = (0..512)
+                .map(|i| {
+                    let [x, y, z] = [i / 64, i / 8 % 8, i % 8];
+                    let id = CellId::new(EntityId::new(73, i as u64));
+                    velocities.insert(id, [speed[y], speed[z], speed[x]]);
+                    Generator3 {
+                        id,
+                        position: [x, y, z].map(|j| (j as f64 + 0.5) / 8.),
+                        winding: Image3::ZERO,
+                    }
+                })
+                .collect();
+            let base = HalfSpaceOracle3::try_supported_product(domain, &sites)
+                .unwrap()
+                .unwrap();
+            let first_elapsed = f64::from_bits(0x3ee1_1ace_e560_242a);
+            let moved =
+                frozen_periodic_cloud3(base.geometry(), &velocities, first_elapsed).unwrap();
+            let support = HalfSpaceOracle3::build_supported_periodic(domain, &moved).unwrap();
+            let geometry = support.geometry();
+            let mut collapsed = 0;
+            let mut area_residual = 0.0_f64;
+            for (face, s) in geometry.faces().iter().zip(&support.support) {
+                if let Some(fan) = &s.local_fan {
+                    let x: Vec<_> = fan.offsets.iter().map(|p| sub(*p, fan.centroid)).collect();
+                    let mut area = Sum::default();
+                    for (edge, &weight) in x[1..].windows(2).zip(fan.triangle_areas.iter()) {
+                        assert!(weight.is_finite() && weight > 0.);
+                        area.add(weight);
+                        let rounded =
+                            dot(cross(sub(edge[0], x[0]), sub(edge[1], x[0])), face.normal);
+                        if rounded <= 0. {
+                            collapsed += 1;
+                        }
+                    }
+                    area_residual = area_residual.max((area.get() - face.area).abs() / face.area);
+                }
+            }
+            assert!(
+                collapsed > 0,
+                "fixture must reproduce the rounded triangle failure"
+            );
+            assert!(area_residual <= 128. * f64::EPSILON);
+            let motion = PrescribedPolygonRates3::build(&support, &velocities).unwrap();
+            let mut max_closure = 0.0_f64;
+            for cell in geometry.cells() {
+                let mut closure = [Sum::default(); 3];
+                let mut scale = Sum::default();
+                for incidence in &cell.incidences {
+                    let face = geometry.face_ref(incidence.face as usize).unwrap();
+                    let rate = motion.face(face).unwrap().area_vector_rate;
+                    scale.add(norm(rate));
+                    for (s, r) in closure.iter_mut().zip(rate) {
+                        s.add(f64::from(incidence.sign) * r);
+                    }
+                }
+                max_closure = max_closure
+                    .max(norm(closure.map(Sum::get)) / scale.get().max(f64::MIN_POSITIVE));
+            }
+            println!(
+                "REGISTERED_SHEAR_LOCAL_FAN {} {collapsed} {area_residual:.17e} {max_closure:.17e}",
+                geometry.faces().len()
+            );
+            assert!(
+                max_closure <= 1e-10,
+                "differentiated cell surface closure {max_closure}"
+            );
+        })
+        .unwrap();
     }
 }

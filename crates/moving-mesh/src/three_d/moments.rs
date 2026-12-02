@@ -46,6 +46,15 @@ impl Sum {
     }
 }
 
+/// The original fan in a chart anchored at its first exact vertex.
+/// Offsets and positive triangle weights were rounded independently.
+#[derive(Clone)]
+pub(crate) struct LocalFaceFan {
+    pub offsets: Box<[Vec3]>,
+    pub centroid: Vec3,
+    pub triangle_areas: Box<[f64]>,
+}
+
 #[derive(Clone)]
 pub(crate) struct FaceIntegral {
     pub plane: usize,
@@ -54,7 +63,7 @@ pub(crate) struct FaceIntegral {
     pub area: f64,
     pub centroid: Vec3,
     pub covariance: Tensor3,
-    pub centered_vertices: Option<Box<[Vec3]>>,
+    pub local_fan: Option<LocalFaceFan>,
     pub distance: f64,
 }
 
@@ -122,7 +131,6 @@ fn exact_weights(
 struct SurfaceMoments {
     centroid: Vec3,
     covariance: Tensor3,
-    centered: Box<[Vec3]>,
 }
 
 /// Surface-average moments of the fan (0,k,k+1), in the supplied vertex chart.
@@ -150,7 +158,6 @@ fn surface_moments(vertices: &[Vec3], weights: &[f64], area: f64) -> SurfaceMome
     SurfaceMoments {
         centroid,
         covariance: second.map(|row| row.map(|v| v.get() / area)),
-        centered,
     }
 }
 
@@ -160,9 +167,9 @@ fn local_surface_moments<'a>(
     mut points: impl Iterator<Item = &'a Point>,
     origin: Vec3,
     length: &D,
-    weights: &[f64],
+    weights: Vec<f64>,
     area: f64,
-) -> Result<SurfaceMoments, GeometryError3> {
+) -> Result<(SurfaceMoments, LocalFaceFan), GeometryError3> {
     let anchor = points
         .next()
         .ok_or(GeometryError3::InvalidTopology("empty face"))?;
@@ -175,8 +182,13 @@ fn local_surface_moments<'a>(
     }
     let fractions: Vec<_> = weights.iter().map(|w| w / area).collect();
     let mut moments = surface_moments(&offsets, &fractions, 1.0);
+    let fan = LocalFaceFan {
+        offsets: offsets.into_boxed_slice(),
+        centroid: moments.centroid,
+        triangle_areas: weights.into_boxed_slice(),
+    };
     moments.centroid = add(origin, moments.centroid);
-    Ok(moments)
+    Ok((moments, fan))
 }
 
 pub(crate) fn integrate(
@@ -257,20 +269,23 @@ pub(crate) fn integrate(
             tetrahedra.push(([a, b, c], v));
         }
         let area = area.get();
-        let SurfaceMoments {
-            centroid,
-            covariance,
-            centered,
-        } = if local_chart {
-            local_surface_moments(
+        let (
+            SurfaceMoments {
+                centroid,
+                covariance,
+            },
+            local_fan,
+        ) = if local_chart {
+            let (moments, fan) = local_surface_moments(
                 polygon.vertices.iter().map(|v| &v.point),
                 vertices[0],
                 &unit,
-                &weights,
+                weights,
                 area,
-            )?
+            )?;
+            (moments, Some(fan))
         } else {
-            surface_moments(&vertices, &weights, area)
+            (surface_moments(&vertices, &weights, area), None)
         };
         let distance = dot(centroid, normal);
         if !distance.is_finite() || distance <= 0.0 {
@@ -290,7 +305,7 @@ pub(crate) fn integrate(
             area,
             centroid,
             covariance,
-            centered_vertices: local_chart.then_some(centered),
+            local_fan,
             distance,
         });
     }
@@ -395,14 +410,23 @@ pub(crate) fn integrate(
     for face in &mut faces {
         face.area *= length2;
         face.centroid = scale(face.centroid, length);
-        for p in face
-            .polygon
-            .iter_mut()
-            .chain(face.centered_vertices.iter_mut().flat_map(|v| v.iter_mut()))
-        {
+        for p in face.polygon.iter_mut().chain(
+            face.local_fan
+                .iter_mut()
+                .flat_map(|fan| fan.offsets.iter_mut()),
+        ) {
             *p = scale(*p, length);
             if !p.iter().all(|v| v.is_finite()) {
                 return Err(GeometryError3::Unrepresentable("physical face vertices"));
+            }
+        }
+        if let Some(fan) = &mut face.local_fan {
+            fan.centroid = scale(fan.centroid, length);
+            for area in &mut *fan.triangle_areas {
+                *area *= length2;
+                if !area.is_finite() || *area <= 0.0 {
+                    return Err(GeometryError3::Unrepresentable("physical local fan area"));
+                }
             }
         }
         face.covariance = face.covariance.map(|row| row.map(|v| v * length2));
@@ -507,7 +531,7 @@ mod tests {
                 .all(|point| point.scaled_f64(&length).unwrap() == origin)
         );
         let area = 2.0_f64.sqrt() * side * side / 2.;
-        let m = local_surface_moments(p.iter(), origin, &length, &[area], area).unwrap();
+        let (m, fan) = local_surface_moments(p.iter(), origin, &length, vec![area], area).unwrap();
         let expected = [[2., -1., 2.], [-1., 2., -1.], [2., -1., 2.]];
         for (row, target) in m.covariance.iter().zip(expected) {
             for (&value, wanted) in row.iter().zip(target) {
@@ -515,11 +539,7 @@ mod tests {
             }
             near(row[0] - row[2], 0., side * side);
         }
-        near(
-            norm(sub(m.centered[1], m.centered[0])),
-            2.0_f64.sqrt() * side,
-            side,
-        );
+        near(norm(fan.offsets[1]), 2.0_f64.sqrt() * side, side);
         assert_eq!(m.centroid, origin);
     }
 
@@ -529,15 +549,15 @@ mod tests {
         let p = translated_polygon(&[[0.; 3], [3., 0., 0.], [2., 1., 0.], [0., 1., 0.]], side);
         let length = D::one();
         let a = 0.5 * side * side;
-        let m = local_surface_moments(
+        let (m, fan) = local_surface_moments(
             p.iter(),
             p[0].scaled_f64(&length).unwrap(),
             &length,
-            &[3. * a, 2. * a],
+            vec![3. * a, 2. * a],
             5. * a,
         )
         .unwrap();
-        near(m.centered[0][0], -19. * side / 15., side);
+        near(fan.centroid[0], 19. * side / 15., side);
         near(m.centered[0][1], -7. * side / 15., side);
         let expected = [[506., -37., 0.], [-37., 74., 0.], [0.; 3]];
         for (row, target) in m.covariance.iter().zip(expected) {
@@ -554,11 +574,11 @@ mod tests {
         let length = D::one();
         let area = side * side / 2.;
         assert_eq!(area * side * side, 0.);
-        let m = local_surface_moments(
+        let (m, _) = local_surface_moments(
             p.iter(),
             p[0].scaled_f64(&length).unwrap(),
             &length,
-            &[area],
+            vec![area],
             area,
         )
         .unwrap();
