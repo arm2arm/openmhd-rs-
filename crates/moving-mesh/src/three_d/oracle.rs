@@ -2,6 +2,7 @@ use super::clip::{self, Budget, Halfspace, Plane};
 use super::exact::{D, Point, dot as exact_dot};
 use super::moments::{self, FaceIntegral, Sum};
 use super::*;
+use galaxy_types::CellId;
 use std::cmp::Ordering;
 use std::collections::BTreeMap;
 use std::sync::atomic::{AtomicU64, Ordering as AtomicOrdering};
@@ -46,17 +47,24 @@ pub(super) fn separation(
 }
 
 fn key(left: Generator3, right: Generator3, wrapped: Image3) -> Result<(FaceKey3, i8)> {
-    let image = wrapped.trajectory(left.winding, right.winding)?;
+    lifted_face_key(
+        left.id,
+        right.id,
+        wrapped.trajectory(left.winding, right.winding)?,
+    )
+}
+
+fn lifted_face_key(left: CellId, right: CellId, image: Image3) -> Result<(FaceKey3, i8)> {
     let positive = image.0.iter().find(|v| **v != 0).is_some_and(|v| *v > 0);
-    if left.id == right.id && image == Image3::ZERO {
+    if left == right && image == Image3::ZERO {
         return Err(GeometryError3::InvalidTopology("zero self-image"));
     }
-    let forward = left.id < right.id || (left.id == right.id && positive);
+    let forward = left < right || (left == right && positive);
     Ok(if forward {
         (
             FaceKey3::Interior {
-                lo: left.id,
-                hi: right.id,
+                lo: left,
+                hi: right,
                 hi_image: image,
             },
             1,
@@ -64,8 +72,8 @@ fn key(left: Generator3, right: Generator3, wrapped: Image3) -> Result<(FaceKey3
     } else {
         (
             FaceKey3::Interior {
-                lo: right.id,
-                hi: left.id,
+                lo: right,
+                hi: left,
                 hi_image: image.checked_neg()?,
             },
             -1,

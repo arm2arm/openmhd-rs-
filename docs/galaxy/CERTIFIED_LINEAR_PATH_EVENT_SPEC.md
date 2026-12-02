@@ -367,8 +367,18 @@ clock candidates to the two algebraic endpoints. Reflection of one defining
 polynomial gives an exact equality test for a midpoint tie. Selection checks
 strict interior membership for the nominal tick, the rounded elapsed argument
 and the rounded absolute argument. The supplied geometry query must confirm
-positive area on the materialized cloud. The winding-chart pairing between
-owners, independent checker and coupled refinement gates remain open.
+positive area on the materialized cloud.
+
+The periodic planner pairs the complete positive time components in the
+continuous image chart, including the two self-image incidences. It checks
+exact equality of algebraic endpoints across the pair. A fixed-support
+certificate allows a positive facet to use the whole macro interval directly.
+The planner uses the same rounded geometry builder as the physical branch
+and binds the resulting witnesses to the accepted geometry epoch. Before a
+private Heun step advances, its own old or predictor ledger must supply a
+positive-area sample and finite fluxes at each compulsory node it touches.
+Full polygon certificate replay, the independent checker, scalable
+enumeration and the coupled refinement and commit gates remain open.
 
 ## 5. Candidate clock and compulsory physical interior stages
 

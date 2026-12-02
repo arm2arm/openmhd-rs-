@@ -1,0 +1,209 @@
+//! Pair oriented owner-local face components in the continuous periodic lift.
+use super::{KineticPeriodicIndex3, Result};
+use crate::three_d::{
+    FaceKey3, GeometryError3, HalfSpaceOracle3,
+    kinetic::{
+        clock::{DyadicClock3, MissedStage3, StageTime3},
+        contact::{
+            OwnerConstraint3,
+            topology::{FaceTopologyEvent3, FaceTopologyLimits3, OwnerFaceTopology3},
+        },
+    },
+    oracle::lifted_face_key,
+};
+use std::{collections::BTreeMap, num::NonZeroUsize};
+
+#[derive(Clone, Copy)]
+struct Incidence {
+    owner: usize,
+    constraint: OwnerConstraint3,
+}
+
+/// Both original incidences have the same strict positive time components.
+pub struct PeriodicFaceTopology3 {
+    owners: Vec<OwnerFaceTopology3>,
+    faces: BTreeMap<FaceKey3, [Incidence; 2]>,
+}
+
+pub struct PeriodicFaceWitness3 {
+    pub face: FaceKey3,
+    pub component: usize,
+    pub stage: StageTime3,
+    pub rejected: Vec<(StageTime3, MissedStage3)>,
+}
+
+impl KineticPeriodicIndex3 {
+    /// Build a small-path reference using the complete indexed competitor set
+    /// of each owner. A resource limit rejects the whole certificate.
+    pub fn paired_face_topology(
+        &self,
+        max_planes: usize,
+        limits: FaceTopologyLimits3,
+    ) -> Result<PeriodicFaceTopology3> {
+        if self.sites.len() > HalfSpaceOracle3::MAX_GENERATORS {
+            return Err(GeometryError3::ResourceLimit(
+                "exhaustive event path owners",
+            ));
+        }
+        let owners = crate::parallel::map_indexed(self.sites.len(), NonZeroUsize::MIN, |i| {
+            self.owner_path(i, max_planes)?.face_components(limits)
+        })
+        .into_iter()
+        .collect::<Result<Vec<_>>>()?;
+        let mut pending = BTreeMap::<_, [Option<Incidence>; 2]>::new();
+        for (i, (owner, proof)) in self.sites.iter().zip(&owners).enumerate() {
+            for &constraint in proof.components().keys() {
+                let OwnerConstraint3::Neighbour(peer, image) = constraint else {
+                    return Err(GeometryError3::InvalidTopology("wall in a periodic path"));
+                };
+                let (key, sign) = lifted_face_key(owner.id, peer, image)?;
+                let slot = &mut pending.entry(key).or_default()[usize::from(sign < 0)];
+                if slot
+                    .replace(Incidence {
+                        owner: i,
+                        constraint,
+                    })
+                    .is_some()
+                {
+                    return Err(GeometryError3::FaceMismatch { key });
+                }
+            }
+        }
+        let mut faces = BTreeMap::new();
+        for (key, incidences) in pending {
+            let [Some(a), Some(b)] = incidences else {
+                return Err(GeometryError3::FaceMismatch { key });
+            };
+            let (left, right) = (&owners[a.owner], &owners[b.owner]);
+            let (l, r) = (
+                &left.components()[&a.constraint],
+                &right.components()[&b.constraint],
+            );
+            if l.len() != r.len() {
+                return Err(GeometryError3::FaceMismatch { key });
+            }
+            for (p, q) in l.iter().zip(r) {
+                if p.start_positive != q.start_positive
+                    || p.end_positive != q.end_positive
+                    || !same_time(
+                        &left.events()[p.start],
+                        &right.events()[q.start],
+                        limits.fraction_bits,
+                    )?
+                    || !same_time(
+                        &left.events()[p.end],
+                        &right.events()[q.end],
+                        limits.fraction_bits,
+                    )?
+                {
+                    return Err(GeometryError3::FaceMismatch { key });
+                }
+            }
+            faces.insert(key, [a, b]);
+        }
+        Ok(PeriodicFaceTopology3 { owners, faces })
+    }
+}
+
+fn same_time(a: &FaceTopologyEvent3, b: &FaceTopologyEvent3, bits: u8) -> Result<bool> {
+    if a.bounds != b.bounds {
+        return Ok(false);
+    }
+    if a.bounds[0] == a.bounds[1] {
+        return Ok(true);
+    }
+    let (a, b) = (&a.members[0], &b.members[0]);
+    Ok(b.predicate.sign_at_root(&a.predicate, a.root_index, bits)? == 0)
+}
+
+impl PeriodicFaceTopology3 {
+    pub fn keys(&self) -> impl ExactSizeIterator<Item = FaceKey3> + '_ {
+        self.faces.keys().copied()
+    }
+
+    /// The geometry query uses only the canonical face key and the rounded
+    /// physical stage. The candidate must find a stage for every component.
+    pub fn witnesses(
+        &self,
+        clock: DyadicClock3,
+        mut positive_face: impl FnMut(StageTime3, FaceKey3) -> Result<bool>,
+    ) -> Result<Vec<PeriodicFaceWitness3>> {
+        let mut witnesses = Vec::new();
+        for (&face, &[incidence, _]) in &self.faces {
+            let owner = &self.owners[incidence.owner];
+            for component in 0..owner.components()[&incidence.constraint].len() {
+                let selection =
+                    owner.choose_component_stage(incidence.constraint, component, clock, |t| {
+                        Ok(positive_face(t, face)?.then_some(()))
+                    })?;
+                let Some((stage, ())) = selection.chosen else {
+                    return Err(GeometryError3::Unrepresentable(
+                        "positive face has no admissible physical clock stage",
+                    ));
+                };
+                witnesses.push(PeriodicFaceWitness3 {
+                    face,
+                    component,
+                    stage,
+                    rejected: selection.rejected,
+                });
+            }
+        }
+        Ok(witnesses)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::three_d::{Boundary3, Domain3, Generator3, Image3, kinetic::frozen_periodic_cloud3};
+    use galaxy_types::{CellId, EntityId};
+
+    #[test]
+    fn pairs_self_images_and_witnesses_the_rounded_wrapping_cloud() {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let id = CellId::new(EntityId::new(1, 1));
+        let sites = [Generator3 {
+            id,
+            position: [0.25, 0.5, 0.75],
+            winding: Image3([2, -1, 1]),
+        }];
+        let velocity = BTreeMap::from([(id, [2., -2., 1.])]);
+        let index = KineticPeriodicIndex3::new(domain, &sites, &velocity, 1.).unwrap();
+        let topology = index
+            .paired_face_topology(
+                512,
+                FaceTopologyLimits3 {
+                    fraction_bits: 52,
+                    max_minors: 80_000,
+                    max_root_occurrences: 100,
+                    max_basis_checks: 400_000,
+                },
+            )
+            .unwrap();
+        let source = HalfSpaceOracle3::build(domain, &sites).unwrap();
+        let clock = DyadicClock3::new(0., 1., 1.).unwrap();
+        let stage = clock.stage(clock.ticks() / 2).unwrap();
+        let cloud = frozen_periodic_cloud3(&source, &velocity, stage.elapsed_arg).unwrap();
+        assert_ne!(cloud[0].winding, sites[0].winding);
+        let rebuilt = HalfSpaceOracle3::build(domain, &cloud).unwrap();
+        let keys: Vec<_> = topology.keys().collect();
+        assert!(keys.into_iter().eq(rebuilt.faces().iter().map(|f| f.key)));
+        let witnesses = topology
+            .witnesses(clock, |t, key| {
+                assert_eq!(t, stage);
+                Ok(rebuilt.faces().iter().any(|f| f.key == key && f.area > 0.))
+            })
+            .unwrap();
+        assert_eq!(witnesses.len(), 3);
+        assert!(
+            witnesses
+                .iter()
+                .all(|w| w.stage == stage && w.rejected.is_empty())
+        );
+    }
+}

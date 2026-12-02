@@ -154,3 +154,61 @@ fn private_irregular_trial_rebuilds_geometry_and_closes_uniform_material_budgets
     );
     assert_eq!(base.time(), 0.);
 }
+
+#[test]
+fn candidate_event_plan_reaches_a_weighted_stage_on_the_actual_branch() {
+    use mhd_vector_pot::moving3::event::CertifiedEventLimits3;
+    use moving_mesh::three_d::kinetic::contact::topology::FaceTopologyLimits3;
+
+    let sites = sites();
+    let base = PeriodicMhd3::new(domain(), &sites, flow(&sites), model(), init).unwrap();
+    let epoch = base.geometry().epoch();
+    let clock = DyadicClock3::new(0., 1. / 16., 1.).unwrap();
+    let plan = base
+        .plan_certified_event(
+            clock,
+            CertifiedEventLimits3 {
+                max_owner_images: 100_000,
+                topology: FaceTopologyLimits3 {
+                    fraction_bits: 52,
+                    max_minors: 80_000,
+                    max_root_occurrences: 16_000,
+                    max_basis_checks: 20_000_000,
+                },
+                max_candidate_clouds: 1,
+            },
+        )
+        .unwrap();
+    let middle = clock.ticks() / 2;
+    assert_eq!(plan.witnesses().len(), base.geometry().faces().len());
+    assert!(
+        plan.witnesses()
+            .iter()
+            .all(|w| w.stage.tick == middle && w.component == 0 && w.rejected.is_empty())
+    );
+    let mut branch = base.certified_event_branch(8, &plan).unwrap();
+    loop {
+        let step = branch.advance().unwrap().unwrap();
+        if step.interval.end.tick == middle {
+            assert!(step.interval.endpoint_weight > 0.);
+            assert_eq!(
+                step.ledger.interval()[1],
+                clock.stage(middle).unwrap().time_arg
+            );
+            for w in plan.witnesses() {
+                let integrated = step.ledger.faces()[&w.face];
+                assert!(integrated.predictor.area > 0.);
+                assert!(integrated.predictor.rate.into_iter().all(f64::is_finite));
+            }
+            assert!(
+                step.report.predictor.max_gcl_residual <= 1e-12
+                    && step.report.corrector.max_gcl_residual <= 1e-12
+            );
+            break;
+        }
+    }
+    assert_eq!(base.geometry().epoch(), epoch);
+    assert_eq!(base.time(), 0.);
+    let other = PeriodicMhd3::new(domain(), &sites, flow(&sites), model(), init).unwrap();
+    assert!(other.certified_event_branch(8, &plan).is_err());
+}

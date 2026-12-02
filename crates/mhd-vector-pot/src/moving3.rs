@@ -156,18 +156,25 @@ impl Epoch {
         Ok(())
     }
 
+    fn support_at(
+        domain: Domain3,
+        sites: &[Generator3],
+    ) -> std::result::Result<SupportedGeometry3, GeometryError3> {
+        match HalfSpaceOracle3::try_supported_product(domain, sites)? {
+            Some(product) => Ok(product),
+            None if sites.len() > HalfSpaceOracle3::MAX_GENERATORS => {
+                HalfSpaceOracle3::build_supported_indexed_periodic(domain, sites)
+            }
+            None => HalfSpaceOracle3::build_supported_periodic(domain, sites),
+        }
+    }
+
     fn new(
         domain: Domain3,
         sites: &[Generator3],
         velocity: &BTreeMap<CellId, Vec3>,
     ) -> Result<Self> {
-        let support = match HalfSpaceOracle3::try_supported_product(domain, sites)? {
-            Some(product) => product,
-            None if sites.len() > HalfSpaceOracle3::MAX_GENERATORS => {
-                HalfSpaceOracle3::build_supported_indexed_periodic(domain, sites)?
-            }
-            None => HalfSpaceOracle3::build_supported_periodic(domain, sites)?,
-        };
+        let support = Self::support_at(domain, sites)?;
         let rates = PrescribedPolygonRates3::build(&support, velocity)?;
         let op = MovingSharedFaceCurl3::assemble(&support, &rates)?;
         let screen = ScreenedCurl::new(op.field())?;

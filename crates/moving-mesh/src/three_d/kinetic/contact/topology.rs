@@ -78,13 +78,7 @@ impl KineticCellPath3 {
     /// This reference enumerates all orders of minors of [a_x,a_y,a_z,b].
     /// Distinct roots within one dyadic bin exhaust the supplied resolution.
     pub fn face_topology(&self, limits: FaceTopologyLimits3) -> Result<OwnerFaceTopology3> {
-        if !(1..=60).contains(&limits.fraction_bits)
-            || limits.max_minors == 0
-            || limits.max_root_occurrences == 0
-            || limits.max_basis_checks == 0
-        {
-            return Err(GeometryError3::ResourceLimit("owner topology limits"));
-        }
+        limits.validate()?;
         let count = minor_count(self.indices.len(), limits.max_minors)?;
         let halfspaces = self.predicate_rows(1.0)?;
         let keys: Vec<_> = halfspaces.constraints().collect();
@@ -107,6 +101,71 @@ impl KineticCellPath3 {
             duration: self.duration,
             minor_count: count,
             persistent_minors: inventory.persistent_minors,
+            events,
+            components,
+        })
+    }
+}
+
+impl FaceTopologyLimits3 {
+    fn validate(self) -> Result<()> {
+        if !(1..=60).contains(&self.fraction_bits)
+            || self.max_minors == 0
+            || self.max_root_occurrences == 0
+            || self.max_basis_checks == 0
+        {
+            return Err(GeometryError3::ResourceLimit("owner topology limits"));
+        }
+        Ok(())
+    }
+}
+
+impl KineticCellPath3 {
+    // When the exact fixed-support proof succeeds, each positive facet is
+    // present throughout. Unrelated minor roots need no physical stage.
+    pub(crate) fn face_components(
+        &self,
+        limits: FaceTopologyLimits3,
+    ) -> Result<OwnerFaceTopology3> {
+        limits.validate()?;
+        let initial = self.at(0, 0)?;
+        if !self.fixed_vertex_supports(&initial)? {
+            return self.face_topology(limits);
+        }
+        let faces: BTreeSet<_> = self
+            .indices
+            .iter()
+            .filter(|(_, row)| initial.facets.contains(row))
+            .map(|(&key, _)| key)
+            .collect();
+        let endpoints = [0, 1u64 << limits.fraction_bits];
+        let events = endpoints
+            .into_iter()
+            .map(|tag| FaceTopologyEvent3 {
+                bounds: [tag; 2],
+                members: Vec::new(),
+                positive_faces: faces.clone(),
+            })
+            .collect();
+        let components = faces
+            .into_iter()
+            .map(|key| {
+                (
+                    key,
+                    vec![FacePresenceComponent3 {
+                        start: 0,
+                        end: 1,
+                        start_positive: true,
+                        end_positive: true,
+                    }],
+                )
+            })
+            .collect();
+        Ok(OwnerFaceTopology3 {
+            fraction_bits: limits.fraction_bits,
+            duration: self.duration,
+            minor_count: 0,
+            persistent_minors: 0,
             events,
             components,
         })

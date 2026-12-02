@@ -86,11 +86,14 @@ impl KineticCellPath3 {
     /// `false` leaves the interval uncertified, including a possible change
     /// of defining basis with unchanged geometry.
     pub fn certifies_fixed_vertex_supports(&self) -> Result<bool> {
-        let initial = self.at(0, 0)?;
+        self.fixed_vertex_supports(&self.at(0, 0)?)
+    }
+
+    pub(super) fn fixed_vertex_supports(&self, initial: &super::KineticCell3<'_>) -> Result<bool> {
         let halfspaces = self.predicate_rows(1.0)?;
         let mut keys: Vec<_> = self.indices.iter().map(|(&key, &row)| (row, key)).collect();
         keys.sort_unstable_by_key(|&(row, _)| row);
-        for vertex in initial.vertices {
+        for vertex in &initial.vertices {
             let basis = halfspaces.vertex_basis(vertex.defining.map(|row| keys[row].1))?;
             let orientation = basis.determinant.strict_sign(0, 1, 0)?;
             if orientation == 0 {

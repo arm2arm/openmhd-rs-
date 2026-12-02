@@ -4,7 +4,7 @@
 use super::*;
 use std::num::NonZeroUsize;
 mod motion;
-pub use motion::KineticPeriodicIndex3;
+pub use motion::{KineticPeriodicIndex3, PeriodicFaceTopology3, PeriodicFaceWitness3};
 
 const MAX_CANDIDATE_IMAGES: usize = 65_536;
 
