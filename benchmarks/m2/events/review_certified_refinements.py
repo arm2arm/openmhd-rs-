@@ -430,6 +430,30 @@ def inspect_separate(packet, literal, pins):
     return dict(schema="m2c-certified-separate-refinement-replay-v1", **result)
 
 
+def inspect_level(packet, literal, pins, level):
+    """Audit each completed history before its adjacent levels are available."""
+    origin, = pins["branches"].values()
+    require(set(pins["branches"]) == {str(level)}
+            and origin["source"] == pins["source"] and origin["binary"] == pins["binary"],
+            "exact acquired single-level selection")
+    duration = contact.word_number(literal["dt"])
+    with TemporaryDirectory() as work:
+        path = Path(work) / f"{level}.log"
+        with gzip.open(packet / f"native-{level}.gz", "rb") as stream:
+            clock, footer = read_level(stream, path, level, literal, pins)
+        initial, ticks, witnesses, by_face, windows = clock
+        de = independent_de(literal, pins["de_roots_48"], by_face, duration, ticks)
+        measured = {}
+        knots = refinement_knots(ticks, level, witnesses, windows)
+        for _ in replay_branch(path, knots, initial, literal, duration / ticks, witnesses, de, measured):
+            pass
+    check_branch_footer(level, footer, measured)
+    return dict(schema="m2c-certified-single-refinement-replay-v1", origins=pins, level=level,
+                ticks=ticks, declared_witness_components=sum(map(len, by_face.values())),
+                guarded_components=sum(w != (0, ticks) for w in windows),
+                measured=measured, complete_stage_replay_passed=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("packet", type=Path)
@@ -437,6 +461,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--clock", action="store_true")
     mode.add_argument("--separate-levels", action="store_true")
+    mode.add_argument("--level", type=int, choices=LEVELS)
     args = parser.parse_args()
     pins = json.loads((args.packet / "origins.json").read_bytes())
     selection = (args.packet / "selection.json").read_bytes()
@@ -444,6 +469,8 @@ def main():
     literal = json.loads(selection)["literal"]
     if args.separate_levels:
         result = inspect_separate(args.packet, literal, pins)
+    elif args.level:
+        result = inspect_level(args.packet, literal, pins, args.level)
     else:
         with gzip.open(args.packet / "native.gz", "rb") as stream:
             replay = inspect_clock if args.clock else inspect
