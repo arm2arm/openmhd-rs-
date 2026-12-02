@@ -399,6 +399,23 @@ stage checks against the matching linear-upwind runs. The $32^3$ and
 $64^3$ refinements follow the calibrated cases. The registered finest-grid
 2% error and finest-three order of 1.8 apply to this candidate.
 
+The candidate passed its frozen build and five separate Rust and Python
+controls. REANA released all sixteen matched coarse cases. Four reviewed
+pairs had byte-identical initial snapshot records and passed the
+independent physical checks through a full period.
+
+| Wave and cap | Grid | Linear upwind error | Compact donor error |
+| --- | ---: | ---: | ---: |
+| Rigid standing, $T/128$ | $8^3$ | 69.00% | 73.82% |
+| Rigid travelling, $T/128$ | $8^3$ | 68.67% | 64.14% |
+| Fixed standing, $T/256$ | $16^3$ | 30.38% | 23.79% |
+| Fixed travelling, $T/256$ | $16^3$ | 63.157% | 63.157% |
+
+These are relative magnetic errors on the registered endpoint cells.
+The first two settled there with opposite changes in error. The
+finest-grid convergence gates remain open.
+[Matched endpoints, original controls and launch receipts](../../../tests/reference/m2c_oblique_wave/c02-first-evolved-donor-pairs-56ad9683a4/verification.json)
+
 ### Cost of the screened solve
 
 Each Krylov iteration in the screened induction solve applies the shared-face

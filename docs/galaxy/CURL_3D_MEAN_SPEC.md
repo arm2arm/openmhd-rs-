@@ -328,6 +328,61 @@ sample and moving radius in the weight derivative.
 [Metric support](../../crates/moving-mesh/src/three_d/operator_mesh/metric.rs) ·
 [Metric-supported curl](../../crates/mhd-vector-pot/src/operators3/shared_face_motion.rs)
 
+### One-sided polygon moments at a Cartesian departure
+
+The regular C02 shear starts with positive rectangular faces, line
+contacts and point contacts. At some of those lines the neighbouring
+bisectors separate immediately. The selected spatial ODE needs the
+one-sided derivative of the **unnormalized** face moments on the original
+mesh. Write the lifted bisector of neighbour $j$ in the owner's chart as
+$d_j\cdot x=|d_j|^2/2$. For a chosen departure direction use the
+corresponding generator velocity difference in $\dot d_j$.
+
+On face $f$, move its plane normally with the affine velocity
+
+$$
+v_f(x)=d_f\,[\dot d_f\cdot(d_f-x)]/|d_f|^2 .
+$$
+
+For an oriented edge of a positive polygon let $m$ point outward in the
+face plane, perpendicular to the edge. For each bisector $j$ incident
+along the whole edge, the speed of its intersection with the edge in
+direction $m$ is
+
+$$
+u_j(x)=\frac{\dot d_j\cdot(d_j-x)-d_j\cdot v_f(x)}
+             {d_j\cdot m}.
+$$
+
+The positive-face boundary uses the minimum of the outward bounds for
+which $d_j\cdot m>0$. Each bound is affine along the edge. Integrate its
+lower envelope by splitting at the exact pairwise intersections.
+The derivative of $\int x^{\otimes k}\,dA$ has an interior term from
+replacing each factor $x$ by $v_f$ in turn and a boundary term
+$\int x^{\otimes k}u\,ds$. The normal-plane velocity has zero
+in-plane divergence. The oriented moment derivative also includes
+the normal derivative multiplying the existing moment.
+
+For a face born from a line contact choose either transverse tangent
+$m$. The common support gives an upper bound $U$ from the positive
+denominators and a lower bound $L$ from the negative denominators. The
+first moment measure across the contact line has density
+$\max(0,U-L)$ with respect to arclength. Integrate this density
+against $1,x,x\otimes x$ and use the actual born face's normal. This
+adds its finite derivative to F5 even though its area at the root is
+zero. The stationary-bisector case with zero transverse coefficient
+and an unresolved leading slack needs an exact branch check. A
+point contact contributes zero first variation when the two tangential
+widths are bounded by a constant times the departure interval.
+
+At a root used as both an incoming and outgoing Heun stage, the
+predictor at the end of the incoming step takes the incoming derivative.
+The next step's old stage takes the outgoing derivative. Both use the
+same accepted physical geometry and the appropriate stage values of
+the gas and potential. This geometry construction still needs
+independently rebuilt one-sided moment references, closure of the
+oriented derivative sums and the existing fit, field and event gates.
+
 ## 6. Coordinates and reflection conventions
 
 For an orthogonal R, A,K,v,w,u,Vref and outward S are polar vectors;
