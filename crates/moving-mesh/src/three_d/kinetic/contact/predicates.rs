@@ -10,7 +10,7 @@ use crate::three_d::{
         polynomial::{self, Polynomial},
     },
 };
-use std::collections::BTreeMap;
+use std::{cmp::Ordering, collections::BTreeMap};
 pub use triangle::TransientTriangle3;
 
 /// Components of the augmented row [a_x, a_y, a_z, b] for a·y <= b.
@@ -61,10 +61,20 @@ impl KineticPredicate3 {
     }
 
     /// Exact sign at the indexed distinct root of another polynomial on
-    /// [0,1]. Shared roots require an exact gcd proof. Ambiguous intervals
-    /// can be refined up to 60 fractional bits, after which the query fails.
+    /// [0,1]. The defining root must have its own isolator. A signed
+    /// remainder sequence distinguishes overlap from exact coincidence.
     pub fn sign_at_root(&self, defining: &Self, index: usize, fraction_bits: u8) -> Result<i8> {
         polynomial::sign_at_root(&self.0, &defining.0, index, fraction_bits)
+    }
+
+    pub(super) fn compare_roots_in_bin(
+        &self,
+        other: &Self,
+        bounds: [u64; 2],
+        bits: u8,
+    ) -> Result<Ordering> {
+        let [lo, hi] = bounds.map(|tag| D::dyadic(tag, bits));
+        polynomial::compare_to_isolated_root(&self.0, &lo, &hi, &other.0, &lo)
     }
 }
 

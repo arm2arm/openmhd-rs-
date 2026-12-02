@@ -352,9 +352,19 @@ rational certificates; errors in an implementation remain a separate risk.
 ### Owner-local face-presence implementation
 
 `KineticCellPath3::face_topology` enumerates the square minors from the checked
-owner inventory. It isolates the roots of nonzero predicates, retains their
-multiplicities and uses exact common-root tests for roots in the same dyadic
-bin. A sign sweep applies each odd-multiplicity flip and sets the corresponding
+owner inventory. It isolates the roots of nonzero predicates and retains
+their multiplicities. Across predicates, several distinct roots can occupy
+one open dyadic bracket. The implementation determines the sign of a
+query $Q$ at one isolated root of $P$ by the signed remainder sequence for
+$P$ and $P'Q \bmod P$. The one-sided variation difference is the
+Sturm–Tarski query on that bracket. Exact equality makes one simultaneous
+batch. Otherwise the Sturm sequence of the second predicate evaluated at
+the first root counts whether the second root precedes it. This keeps the
+distinct sign cells of the complete inventory even when their rational
+enclosures coincide. The physical clock and the CL5 width requirements
+are unchanged. [Sturm–Tarski theorem and its formal proof](https://doi.org/10.1007/s10817-017-9424-6)
+
+A sign sweep applies each odd-multiplicity flip and sets the corresponding
 predicates to zero at the root itself. Feasible triples and their full active
 sets determine the vertices at each phase. A constraint supporting three
 distinct extreme vertices has a positive-area face, since three extreme
@@ -364,7 +374,8 @@ components retain whether each endpoint has positive area.
 This owner-local reference has explicit minor, root-occurrence and basis-check
 limits. `choose_component_stage` checks the CL5 bracket widths and compares
 clock candidates to the two algebraic endpoints. Reflection of one defining
-polynomial gives an exact equality test for a midpoint tie. Selection checks
+polynomial gives an exact order and equality test for a midpoint decision.
+Selection checks
 strict interior membership for the nominal tick, the rounded elapsed argument
 and the rounded absolute argument. The supplied geometry query must confirm
 positive area on the materialized cloud.

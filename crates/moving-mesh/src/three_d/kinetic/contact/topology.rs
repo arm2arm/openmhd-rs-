@@ -8,7 +8,10 @@ use crate::three_d::{
     GeometryError3,
     kinetic::{CircuitRoots3, DyadicRoot3, Result},
 };
-use std::collections::{BTreeMap, BTreeSet};
+use std::{
+    cmp::Ordering,
+    collections::{BTreeMap, BTreeSet},
+};
 
 /// Bounds for one exhaustive owner path, after the image inventory check.
 /// Root occurrences count every predicate separately, including simultaneous roots.
@@ -77,7 +80,7 @@ impl KineticCellPath3 {
     ///
     /// The complete finite inventory is already checked by the path constructor.
     /// This reference enumerates all orders of minors of [a_x,a_y,a_z,b].
-    /// Distinct roots within one dyadic bin exhaust the supplied resolution.
+    /// Roots of different predicates in one bin are ordered algebraically.
     pub fn face_topology(&self, limits: FaceTopologyLimits3) -> Result<OwnerFaceTopology3> {
         limits.validate()?;
         let count = minor_count(self.indices.len(), limits.max_minors)?;
@@ -500,30 +503,128 @@ fn event_batches(mut roots: Vec<TopologyRootMember3>, bits: u8) -> Result<Vec<Fa
         positive_faces: BTreeSet::new(),
     };
     let mut events = vec![event([0, 0])];
-    for root in roots {
+    let mut first_in_bin = 0;
+    'roots: for root in roots {
         let bounds = [root.root.lower, root.root.upper];
-        let last = events.last_mut().unwrap();
-        if last.bounds != bounds {
+        if events.last().unwrap().bounds != bounds {
+            first_in_bin = events.len();
             events.push(event(bounds));
-        } else if bounds[0] != bounds[1] {
-            let first = &last.members[0];
-            // Two roots occupying one open dyadic bin need exact common-root
-            // evidence. A coincident floating bracket alone proves nothing.
-            if root
+            events.last_mut().unwrap().members.push(root);
+            continue;
+        }
+        if bounds[0] == bounds[1] {
+            events.last_mut().unwrap().members.push(root);
+            continue;
+        }
+        // Open brackets may contain several roots of different predicates.
+        // Merge only after exact equality and preserve the order of every
+        // distinct event for the sign sweep.
+        let mut lower = first_in_bin;
+        let mut upper = events.len();
+        while lower < upper {
+            let middle = lower + (upper - lower) / 2;
+            let authority = &events[middle].members[0].predicate;
+            match root
                 .predicate
-                .sign_at_root(&first.predicate, first.root_index, bits)?
-                != 0
+                .compare_roots_in_bin(authority, bounds, bits)?
             {
-                return Err(GeometryError3::ResourceLimit(
-                    "distinct topology roots in one dyadic bin",
-                ));
+                Ordering::Less => upper = middle,
+                Ordering::Greater => lower = middle + 1,
+                Ordering::Equal => {
+                    events[middle].members.push(root);
+                    continue 'roots;
+                }
             }
         }
-        events.last_mut().unwrap().members.push(root);
+        let mut distinct = event(bounds);
+        distinct.members.push(root);
+        events.insert(lower, distinct);
     }
     let end = [1_u64 << bits; 2];
     if events.last().unwrap().bounds != end {
         events.push(event(end));
     }
     Ok(events)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::three_d::{Boundary3, Domain3, Generator3, Image3};
+    use galaxy_types::{CellId, EntityId};
+
+    #[test]
+    fn groups_simultaneous_events_and_orders_distinct_roots_in_one_enclosure() {
+        let domain = Domain3 {
+            anchor: [-2.; 3],
+            width: [4.; 3],
+            boundary: Boundary3::Bounded,
+        };
+        let [owner, a, b] = [1, 2, 3].map(|i| CellId::new(EntityId::new(1, i)));
+        let sites = [
+            Generator3 {
+                id: owner,
+                position: [2.0_f64.powi(-66), 0., 0.],
+                winding: Image3::ZERO,
+            },
+            Generator3 {
+                id: a,
+                position: [0.25, 0.25, 0.],
+                winding: Image3::ZERO,
+            },
+            Generator3 {
+                id: b,
+                position: [0.5, -0.25, 0.],
+                winding: Image3::ZERO,
+            },
+        ];
+        let path = KineticCellPath3::new(
+            domain,
+            [0.; 3],
+            &sites,
+            &[[0.; 3], [-0.75, 0., 0.], [-1.5, 0., 0.]],
+            owner,
+            1.,
+            16,
+        )
+        .unwrap();
+        let halfspaces = path.predicate_rows(1.).unwrap();
+        // a meets the owner's x coordinate first. The same predicate in two
+        // slots models a simultaneous root with separate sign-sweep entries.
+        let roots: Vec<_> = [b, a, a]
+            .into_iter()
+            .enumerate()
+            .map(|(sign_slot, peer)| {
+                let rows = vec![OwnerConstraint3::Neighbour(peer, Image3::ZERO)];
+                let columns = vec![PlaneColumn3::X];
+                let predicate = halfspaces.minor(&rows, &columns).unwrap();
+                let CircuitRoots3::Isolated { roots, .. } = predicate.roots(60).unwrap() else {
+                    panic!("expected an isolated crossing");
+                };
+                assert_eq!(roots.len(), 1);
+                TopologyRootMember3 {
+                    rows,
+                    columns,
+                    predicate,
+                    root_index: 0,
+                    root: roots[0],
+                    sign_slot,
+                }
+            })
+            .collect();
+        assert_eq!(roots[0].root, roots[1].root);
+        let events = event_batches(roots, 60).unwrap();
+        assert_eq!(events.len(), 4);
+        assert!(events[0].members.is_empty() && events[3].members.is_empty());
+        assert_eq!(events[1].bounds, events[2].bounds);
+        assert_eq!(
+            events[1]
+                .members
+                .iter()
+                .map(|row| row.sign_slot)
+                .collect::<Vec<_>>(),
+            [1, 2]
+        );
+        assert_eq!(events[2].members[0].sign_slot, 0);
+    }
 }

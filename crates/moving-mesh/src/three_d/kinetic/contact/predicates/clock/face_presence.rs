@@ -9,7 +9,7 @@ use crate::three_d::{
             OwnerConstraint3,
             topology::{FaceTopologyEvent3, OwnerFaceTopology3, TopologyRootMember3},
         },
-        polynomial::{Polynomial, sign_at_root},
+        polynomial::{Polynomial, compare_to_isolated_root, sign_in_isolator},
     },
 };
 use std::cmp::Ordering;
@@ -38,8 +38,8 @@ impl RootTime<'_> {
     }
 
     fn sign_of(&self, query: &Polynomial) -> Result<i8> {
-        let member = self.authority()?;
-        sign_at_root(query, &member.predicate.0, member.root_index, self.bits)
+        let [lo, hi] = self.event.bounds.map(|tag| self.dyadic(tag));
+        sign_in_isolator(query, &self.authority()?.predicate.0, &lo, &hi)
     }
 
     /// Compare scale × root with a dyadic value without dividing by scale.
@@ -89,28 +89,15 @@ fn component_sum_cmp(a: &RootTime<'_>, b: &RootTime<'_>, value: &D) -> Result<Or
             .mul(&reflected)?
             .add(&Polynomial::new(vec![c.clone()]))?;
     }
-    if a.sign_of(&query)? == 0 {
-        return Ok(Ordering::Equal);
-    }
-
-    let mut lower = lo;
-    for bits in b.bits + 1..=60 {
-        let mid = 2 * lower + 1;
-        let point = D::dyadic(mid, bits);
-        let right = b.compare(&point, &one)?;
-        let left = reflected_cmp(&point)?;
-        if right != left || right == Ordering::Equal {
-            return Ok(right.cmp(&left));
-        }
-        lower = if right == Ordering::Greater {
-            mid
-        } else {
-            2 * lower
-        };
-    }
-    Err(GeometryError3::ResourceLimit(
-        "unresolved component midpoint comparison",
-    ))
+    let [a_lo, a_hi] = a.event.bounds.map(|tag| a.dyadic(tag));
+    let reflected_lower = value.sub(&b.dyadic(hi))?;
+    compare_to_isolated_root(
+        &a.authority()?.predicate.0,
+        &a_lo,
+        &a_hi,
+        &query,
+        &reflected_lower,
+    )
 }
 
 impl OwnerFaceTopology3 {

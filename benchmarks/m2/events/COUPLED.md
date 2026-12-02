@@ -198,6 +198,13 @@ resource limit after 26.93 seconds, with a peak RSS of 24,836 KiB. The
 subsequent swept outer-cell proof keeps the same budget and input path.
 [Original planning outcome](../../../tests/reference/m2c_oblique_wave/c02-refinement-clock-20261202/verification.json)
 
+Both swept-cell controls passed on `3aaa3731ac`. At the original budgets,
+REANA workflow `21081de9-a9d4-4fb3-bee4-ded6756b5608` reached the algebraic
+root comparison and rejected two distinct roots unresolved by 60-bit
+brackets. It retained the same initialized bytes and no witness. The
+subsequent signed-remainder comparison preserves the original rational
+brackets and orders the events exactly within each shared bracket.
+
 The corresponding `--refine-events` selection uses the same four limits
 and clock. It records every private Heun step of levels 8, 9 and 10. Each
 `REFINEMENT_STEP` tag gives the level for the following interval, stage, cell
