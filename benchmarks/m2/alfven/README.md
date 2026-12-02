@@ -194,6 +194,8 @@ planes must keep a strict sign on the closed interval. Each remaining plane
 must keep a strictly positive slack or stay incident to that vertex for the
 whole interval. The test catches a transient or tangent contact even when
 both endpoints agree. [Exact vertex-support certificate](../../../crates/moving-mesh/src/three_d/kinetic/contact/predicates.rs).
+Five independent REANA controls passed on the frozen `f0c51bf17f` build.
+[Workflow and artifact manifest](../../../tests/reference/m2c_oblique_wave/c02-vertex-support-f0c51bf17f/verification.json).
 
 The periodic index uses the occupied spatial bins to bound the initial
 covering radius by $R$. In the frame of a common generator drift, let $M$
