@@ -412,9 +412,16 @@ independent physical checks through a full period.
 | Fixed travelling, $T/256$ | $16^3$ | 63.157% | 63.157% |
 
 These are relative magnetic errors on the registered endpoint cells.
-The first two settled there with opposite changes in error. The
-finest-grid convergence gates remain open.
+The finest-grid convergence gates remain open.
 [Matched endpoints, original controls and launch receipts](../../../tests/reference/m2c_oblique_wave/c02-first-evolved-donor-pairs-56ad9683a4/verification.json)
+
+Independent harmonic fits measured 77.77% of the analytic amplitude on
+the compact donor's $16^3$ fixed standing wave, compared with 69.03% on
+the original. The $16^3$ fixed travelling case retained 31.30% in both
+profiles. At $8^3$ the rigid travelling mode retained 7.07% with the
+compact donor and 0.32% with linear upwind. Its final phase error fell
+from 0.947 to 0.272 radians at the $T/128$ cap.
+[Matched phase and amplitude fits](../../../tests/reference/m2c_oblique_wave/c02-first-evolved-donor-harmonics-56ad9683a4/verification.json)
 
 ### Cost of the screened solve
 
