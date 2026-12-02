@@ -821,6 +821,15 @@ the terminal tick. One such window covers one capped timestep of the
 wave. The separate `metric-event-step` command still captures the first
 interval with the original trace format.
 
+For a normalized vertex basis with determinant magnitude at or below
+$10^{-10}$, the tangent solver uses the original dyadic bisectors. If
+$x=X/\Delta$ solves $d_i\cdot x=|d_i|^2/2$, the derivative satisfies
+$\Delta d_i\cdot x'=\Delta d_i'\cdot d_i-d_i'\cdot X$. The solver uses
+Cramer's rule with denominator $\Delta^2$ and checks both equations on
+every active plane in exact arithmetic before converting the velocity to
+binary64. An exactly rank-deficient vertex or inconsistent active plane
+still returns an error. Regular rounded bases use the original solve.
+
 ### Measuring an evolved wave on its final mesh
 
 The full-period comparison reads both endpoint snapshots and every predictor and corrector from the native run. It checks the accepted timesteps, follows each persistent generator through its periodic crossings, and reconstructs the final Voronoi cells from the exported binary64 positions. The original bins still cover the box when the evolved sites leave some bins empty. The farthest corner of each original bin bounds the distance to its assigned evolved site. A common translation keeps this bound tight for rigid motion. The comparison checks cell volumes, centroids, outward polygon vertices and both incidences of each shared face. [Endpoint geometry](jitter_geometry.py) · [Evolution comparison](review_evolution.py)

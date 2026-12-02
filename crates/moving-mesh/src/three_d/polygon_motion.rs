@@ -12,7 +12,10 @@ pub struct PolygonMotion3 {
     pub area_vector_rate: Vec3,
     pub centroid_velocity: Vec3,
     pub covariance_rate: Tensor3,
+    /// Smallest determinant from the rounded normalized rows.
     pub minimum_normalized_vertex_determinant: Option<f64>,
+    /// Count of rounded bases solved through exact bisector differentiation.
+    pub exact_vertex_velocity_count: usize,
 }
 pub struct PrescribedPolygonRates3 {
     rates: MotionRates3,
@@ -72,6 +75,7 @@ impl PrescribedPolygonRates3 {
                 };
                 let mut velocities = Vec::with_capacity(f.polygon.len());
                 let mut det_min = 1.0_f64;
+                let mut exact_vertex_velocity_count = 0;
                 let support = &s.support[i];
                 for (vertex, active) in f.polygon.iter().zip(&support.planes) {
                     // With one axial speed per plane, all eight Cartesian
@@ -107,24 +111,30 @@ impl PrescribedPolygonRates3 {
                         cross(rows[0], rows[1]),
                     ];
                     let determinant = dot(rows[0], reciprocal[0]);
-                    if !determinant.is_finite() || determinant.abs() <= 1e-10 {
+                    if !determinant.is_finite() {
                         return Err(GeometryError3::SingularIntersection);
                     }
                     det_min = det_min.min(determinant.abs());
-                    let v = std::array::from_fn(|k| {
-                        rhs.iter()
-                            .zip(reciprocal)
-                            .map(|(b, r)| b * r[k])
-                            .sum::<f64>()
-                            / determinant
-                    });
-                    if rows
-                        .into_iter()
-                        .zip(rhs)
-                        .any(|(r, b)| (dot(r, v) - b).abs() > 1e-12 * norm(v).max(b.abs()).max(1.))
-                    {
-                        return Err(GeometryError3::Unrepresentable("moving vertex residual"));
-                    }
+                    let v = if determinant.abs() <= 1e-10 {
+                        exact_vertex_velocity_count += 1;
+                        super::persistent_vertex::exact_velocity(
+                            g, &velocity, left, active, triple,
+                        )?
+                    } else {
+                        let v = std::array::from_fn(|k| {
+                            rhs.iter()
+                                .zip(reciprocal)
+                                .map(|(b, r)| b * r[k])
+                                .sum::<f64>()
+                                / determinant
+                        });
+                        if rows.into_iter().zip(rhs).any(|(r, b)| {
+                            (dot(r, v) - b).abs() > 1e-12 * norm(v).max(b.abs()).max(1.)
+                        }) {
+                            return Err(GeometryError3::Unrepresentable("moving vertex residual"));
+                        }
+                        v
+                    };
                     velocities.push(v);
                 }
                 let x: Vec<_> = match &f.local_fan {
@@ -202,6 +212,7 @@ impl PrescribedPolygonRates3 {
                     centroid_velocity,
                     covariance_rate,
                     minimum_normalized_vertex_determinant: Some(det_min),
+                    exact_vertex_velocity_count,
                 })
             })
             .into_iter()
@@ -274,6 +285,7 @@ impl PrescribedPolygonRates3 {
                     centroid_velocity: velocity,
                     covariance_rate,
                     minimum_normalized_vertex_determinant: None,
+                    exact_vertex_velocity_count: 0,
                 })
             })
             .collect::<Result<Vec<_>, _>>()?;
@@ -289,12 +301,17 @@ impl PrescribedPolygonRates3 {
 mod tests {
     use super::*;
     use crate::three_d::{
-        Boundary3, Domain3, Generator3, HalfSpaceOracle3, Image3, kinetic::frozen_periodic_cloud3,
+        Boundary3, Domain3, Generator3, HalfSpaceOracle3, Image3, ValidatedGeometry3,
+        kinetic::frozen_periodic_cloud3,
     };
     use galaxy_types::EntityId;
     use std::time::Instant;
 
     fn registered_shear_endpoint() -> (Domain3, Vec<Generator3>, BTreeMap<CellId, Vec3>) {
+        registered_shear_at(f64::from_bits(0x3ee1_1ace_e560_242a))
+    }
+
+    fn registered_shear_at(elapsed: f64) -> (Domain3, Vec<Generator3>, BTreeMap<CellId, Vec3>) {
         let domain = Domain3 {
             anchor: [0.; 3],
             width: [1.; 3],
@@ -328,9 +345,60 @@ mod tests {
         let base = HalfSpaceOracle3::try_supported_product(domain, &sites)
             .unwrap()
             .unwrap();
-        let first_elapsed = f64::from_bits(0x3ee1_1ace_e560_242a);
-        let moved = frozen_periodic_cloud3(base.geometry(), &velocities, first_elapsed).unwrap();
+        let moved = frozen_periodic_cloud3(base.geometry(), &velocities, elapsed).unwrap();
         (domain, moved, velocities)
+    }
+
+    fn area_rate_closure(geometry: &ValidatedGeometry3, motion: &PrescribedPolygonRates3) -> f64 {
+        let mut maximum = 0.0_f64;
+        for cell in geometry.cells() {
+            let mut closure = [Sum::default(); 3];
+            let mut scale = Sum::default();
+            for incidence in &cell.incidences {
+                let face = geometry.face_ref(incidence.face as usize).unwrap();
+                let rate = motion.face(face).unwrap().area_vector_rate;
+                scale.add(norm(rate));
+                for (s, r) in closure.iter_mut().zip(rate) {
+                    s.add(f64::from(incidence.sign) * r);
+                }
+            }
+            maximum = maximum.max(norm(closure.map(Sum::get)) / scale.get().max(f64::MIN_POSITIVE));
+        }
+        maximum
+    }
+
+    #[test]
+    fn regular_shear_knot_104_keeps_the_exact_vertex_tangent_and_area_closure() {
+        crate::parallel::with_threads(2, || {
+            // These are the retained last accepted knot and its immediate
+            // successor from the registered level-eight wave window.
+            for (elapsed, expected_fallback) in [
+                (0x3f4b_8724_f926_ba34, false),
+                (0x3f4b_cb90_34bc_3ac4, true),
+            ] {
+                let (domain, moved, velocities) = registered_shear_at(f64::from_bits(elapsed));
+                let support =
+                    HalfSpaceOracle3::build_supported_indexed_periodic(domain, &moved).unwrap();
+                let g = support.geometry();
+                let motion = PrescribedPolygonRates3::build(&support, &velocities).unwrap();
+                let count: usize = (0..g.faces().len())
+                    .map(|i| {
+                        motion
+                            .face(g.face_ref(i).unwrap())
+                            .unwrap()
+                            .exact_vertex_velocity_count
+                    })
+                    .sum();
+                let residual = area_rate_closure(g, &motion);
+                println!(
+                    "REGISTERED_SHEAR_TANGENTS {elapsed:016x} {} {count} {residual:.17e}",
+                    g.faces().len()
+                );
+                assert_eq!(count > 0, expected_fallback);
+                assert!(residual <= 1e-10, "oriented area-rate closure {residual}");
+            }
+        })
+        .unwrap();
     }
 
     #[test]
@@ -363,21 +431,7 @@ mod tests {
             );
             assert!(area_residual <= 128. * f64::EPSILON);
             let motion = PrescribedPolygonRates3::build(&support, &velocities).unwrap();
-            let mut max_closure = 0.0_f64;
-            for cell in geometry.cells() {
-                let mut closure = [Sum::default(); 3];
-                let mut scale = Sum::default();
-                for incidence in &cell.incidences {
-                    let face = geometry.face_ref(incidence.face as usize).unwrap();
-                    let rate = motion.face(face).unwrap().area_vector_rate;
-                    scale.add(norm(rate));
-                    for (s, r) in closure.iter_mut().zip(rate) {
-                        s.add(f64::from(incidence.sign) * r);
-                    }
-                }
-                max_closure = max_closure
-                    .max(norm(closure.map(Sum::get)) / scale.get().max(f64::MIN_POSITIVE));
-            }
+            let max_closure = area_rate_closure(geometry, &motion);
             println!(
                 "REGISTERED_SHEAR_LOCAL_FAN {} {collapsed} {area_residual:.17e} {max_closure:.17e}",
                 geometry.faces().len()
