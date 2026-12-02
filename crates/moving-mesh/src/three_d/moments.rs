@@ -558,7 +558,7 @@ mod tests {
         )
         .unwrap();
         near(fan.centroid[0], 19. * side / 15., side);
-        near(m.centered[0][1], -7. * side / 15., side);
+        near(fan.centroid[1], 7. * side / 15., side);
         let expected = [[506., -37., 0.], [-37., 74., 0.], [0.; 3]];
         for (row, target) in m.covariance.iter().zip(expected) {
             for (&value, wanted) in row.iter().zip(target) {
