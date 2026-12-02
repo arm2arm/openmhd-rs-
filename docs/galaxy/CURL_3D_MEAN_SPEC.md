@@ -383,6 +383,20 @@ the gas and potential. This geometry construction still needs
 independently rebuilt one-sided moment references, closure of the
 oriented derivative sums and the existing fit, field and event gates.
 
+The [Cartesian departure reference](../../benchmarks/m2/events/cartesian_departure_reference.py)
+reads the represented generator and velocity words on the complete
+periodic product. It exports rational oriented area, first and second
+moments in the canonical left owner's chart for both departure
+directions. The backward result differentiates with respect to the
+positive departure distance into the past. It must be negated for the
+incoming physical time derivative. The oracle checks both incidences
+after translating their moving charts. For each cell it uses the
+divergence theorem through second degree and the Reynolds volume and
+first-moment rates to check the closed surface and its exact derivative.
+The [controls](../../benchmarks/m2/events/test_cartesian_departure_reference.py)
+include periodic self images, an analytic axial trajectory and a
+literal reverse shear.
+
 ## 6. Coordinates and reflection conventions
 
 For an orthogonal R, A,K,v,w,u,Vref and outward S are polar vectors;
