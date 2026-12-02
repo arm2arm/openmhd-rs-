@@ -329,6 +329,17 @@ names after their first allocations exceeded the client limit and
 recorded zero jobs.
 [All four comparisons and original receipts](../../../tests/reference/m2c_oblique_wave/c02-initial-induction-40f065e3fe/verification.json)
 
+The command `m2c-alfven induction-donor WAVE CATALOG THREADS` replays the
+accepted stage and records the curls of the guide and cleaning source,
+electromotive term, distortion and potential transport. It evaluates the
+existing low-dissipation point donor with its $31/64$ downstream weight
+and recomputes the screened correction against the same physical
+finite-volume target. The reader matches the baseline solve and all
+initial-state and rate words to the earlier measured diagnostic. It
+checks the two raw decompositions and fits each rate to the same mode.
+Full-period evolution remains a separate validation.
+[Independent donor comparison](review_induction_donor.py)
+
 Each Krylov iteration in the screened induction solve applies the shared-face
 curl and its volume-weighted transpose. The curl evaluates one output cell
 per sparse row. The transpose stores the incoming row and term indices in
