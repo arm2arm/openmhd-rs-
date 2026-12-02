@@ -1,21 +1,17 @@
 //! Initial coupled state for the periodic 69-generator S20 face-event case.
+#[path = "support/coupled_trace.rs"]
+mod coupled_trace;
 #[path = "support/event_branch.rs"]
 mod event_branch;
 #[path = "support/event_material.rs"]
 mod event_material;
 #[path = "support/event_stage.rs"]
 mod event_stage;
+use coupled_trace::words;
 use event_material::InitialFields;
 use mhd_vector_pot::moving3::{PeriodicMhd3, Result};
 use moving_mesh::three_d::{Boundary3, Image3, motion_io};
 use std::io::{self, Write};
-
-fn words(out: &mut impl Write, values: impl IntoIterator<Item = f64>) -> io::Result<()> {
-    for x in values {
-        write!(out, " {:016x}", x.to_bits())?;
-    }
-    writeln!(out)
-}
 
 fn main() -> Result<()> {
     let mut args = std::env::args().skip(1).peekable();

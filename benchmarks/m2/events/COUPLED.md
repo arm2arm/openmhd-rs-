@@ -148,6 +148,31 @@ All eight revised controls passed on REANA. Replaying the original initializatio
 
 The full level-8 topology input has a verified preparation packet. REANA replayed the measured initialization, checked all four original staged files and rejected a modified original case before publishing a workflow. The resulting case uses the same executable and uniform material with the complete contact-refined branch to time 0.1. Its plan records the two-CPU, 8-GiB and 30-minute native envelope. The physical run follows the registered F01, F02 and coupling-review prerequisites. [Preparation code](prepare_uniform_full.py) · [Plan and preparation workflow](../../../tests/reference/m2_event_initial_states/uniform-69/full-preparation/prepared-topology.json) · [Original and staged input archive](../../../tests/reference/m2_event_initial_states/uniform-69/full-preparation/prepared-topology.tar.gz)
 
+### Smooth prescribed deformation
+
+The smooth C01 fixture evolves the same uniform material and periodic mean field
+on product grids with $N=4$ and $N=8$. In coordinate direction $k$, plane $j$
+starts at $(j+1/2+d_r)/N$ and moves at $b_k+s_r$, where $r=(j+k)\bmod 4$,
+$d=(-1/8,0,1/8,0)$, $b=(-1/32,1/16,-1/64)$ and
+$s=(-1/8,3/32,1/32,0)$. Coordinates, field and time use code units. The
+planes remain ordered and the cell volumes change. The periodic image
+faces enter both stages through the same shared-face ledger as the S20
+trial.
+
+Each grid has separate 10-, 20- and 40-interval selections through
+$t=0.1$, with two CPU threads, 8 GiB and a 30-minute native limit. The
+native trace records the predictor and corrector from the same accepted
+step. The reviewer reconstructs the product cell volumes, centroids,
+canonical face signs and analytic uniform-state fluxes. It replays the
+gas and induction exchanges and checks the registered $10^{-10}$
+uniform-state and budget limits with positive density and pressure.
+The geometry replay and normal-solve limits are $10^{-12}$ and
+$10^{-9}$, respectively. Final diagnostics report the cell
+least-squares divergence and the two face divergences separately.
+The physical release follows F02.
+[Native fixture](../../../crates/mhd-vector-pot/examples/m2c-c01-smooth.rs) ·
+[Independent smooth review](review_uniform_smooth.py).
+
 ## Oblique two-cell exchange control
 
 The six coordinate permutations of the 27-site irregular periodic fixture keep the physical state fixed in the laboratory. Each control advances one Heun step of duration $1/1024$ through the coupled solver with $\rho=p=1$, $\gamma=5/3$, $\mathbf v=(0.3,-0.2,0.4)$ and $\mathbf B=(0.2,0.1,-0.3)$. The mesh translates at $\mathbf w=(1/8,-1/4,1/16)$ and the gauge reference velocity is $\mathbf u=(1/16,1/4,-1/8)$. All velocities are in code units. [Fixture coordinates](../../../crates/mhd-vector-pot/tests/fixtures/m2c_shared_jitter.bits)

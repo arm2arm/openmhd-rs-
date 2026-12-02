@@ -531,6 +531,20 @@ impl PeriodicMhd3 {
         self.step_observing::<false, _>(dt, PredictorState3::capture)
     }
 
+    /// Retain the predictor and oriented face ledger from the same accepted step.
+    pub fn step_with_face_ledger_and_predictor(
+        &mut self,
+        dt: f64,
+    ) -> Result<(StepReport3, PredictorState3, ledger::HeunFaceLedger3)> {
+        let (report, (predictor, faces)) = self.step_observing::<false, _>(dt, |stages| {
+            Ok((
+                PredictorState3::capture(stages)?,
+                ledger::HeunFaceLedger3::capture(stages)?,
+            ))
+        })?;
+        Ok((report, predictor, faces))
+    }
+
     /// Historical finite-endpoint projection as a measurement control. Each
     /// stage independently solves against its own finite induction target.
     pub fn step_finite_endpoint_control(

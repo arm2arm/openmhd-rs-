@@ -164,17 +164,19 @@ def audit_interval(
     areas1 = {k: x[1] for k, x in faces.items() if x[1] > 0}
     if expected_areas is not None:
         need(areas0 == expected_areas, "geometry continuity at common knot")
-    samples = [areas0.get(de, 0.0), areas1.get(de, 0.0)]
-    tol = F(5, 100000)
-    for got, target in zip(samples, area2):
-        if target:
-            need(
-                got > 0
-                and (1 - tol) ** 2 * target <= F.from_float(got) ** 2 <= (1 + tol) ** 2 * target,
-                "positive rounded-cloud DE area",
-            )
-        else:
-            need(got == 0, "DE outside rounded-cloud support")
+    samples = []
+    if de is not None:
+        samples = [areas0.get(de, 0.0), areas1.get(de, 0.0)]
+        tol = F(5, 100000)
+        for got, target in zip(samples, area2):
+            if target:
+                need(
+                    got > 0
+                    and (1 - tol) ** 2 * target <= F.from_float(got) ** 2 <= (1 + tol) ** 2 * target,
+                    "positive rounded-cloud DE area",
+                )
+            else:
+                need(got == 0, "DE outside rounded-cloud support")
     # Each row contributes once to each of its two real owners, including exact cancellation of self-images.
     inc = {owner: [([[] for _ in range(8)], []) for _ in range(2)] for owner in old}
     max_flux = max_volume = max_state = 0.0

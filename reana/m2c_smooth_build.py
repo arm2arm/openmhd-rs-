@@ -85,6 +85,7 @@ if __name__ == "__main__":
     kind = parser.add_mutually_exclusive_group()
     kind.add_argument("--one-box-transport", action="store_true")
     kind.add_argument("--characteristic-transport", action="store_true")
+    kind.add_argument("--c01-smooth", action="store_true")
     kind.add_argument("--kinetic-circuit", action="store_true")
     kind.add_argument("--kinetic-planes", action="store_true")
     kind.add_argument("--kinetic-vertex", action="store_true")
@@ -102,6 +103,8 @@ if __name__ == "__main__":
     elif args.characteristic_transport:
         main(example="m2c-characteristic-box",
              unit_prefix=("moving3::characteristic::", "operators3::cubic_face::"))
+    elif args.c01_smooth:
+        main(example="m2c-c01-smooth")
     elif args.oblique_wave_indexed_geometry:
         main(example="m2c-alfven", features=("moving-mesh/large-geometry-budget",),
              related_packages=("moving-mesh",), unit_prefix=("moving3::", "three_d::"),
