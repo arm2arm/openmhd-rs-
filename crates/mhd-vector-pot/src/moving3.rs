@@ -256,14 +256,12 @@ impl Epoch {
     fn support_at(
         domain: Domain3,
         sites: &[Generator3],
-        magnetic: MagneticReconstruction3,
     ) -> std::result::Result<SupportedGeometry3, GeometryError3> {
         match HalfSpaceOracle3::try_supported_product(domain, sites)? {
             Some(product) => Ok(product),
-            None if sites.len() > HalfSpaceOracle3::MAX_GENERATORS
-                || (magnetic == MagneticReconstruction3::PeriodicMetric
-                    && sites.len() == HalfSpaceOracle3::MAX_GENERATORS) =>
-            {
+            // Use the occupied-bin cover at the largest nonseparable size
+            // served by the all-pairs oracle as well as above its limit.
+            None if sites.len() >= HalfSpaceOracle3::MAX_GENERATORS => {
                 HalfSpaceOracle3::build_supported_indexed_periodic(domain, sites)
             }
             None => HalfSpaceOracle3::build_supported_periodic(domain, sites),
@@ -276,7 +274,7 @@ impl Epoch {
         velocity: &BTreeMap<CellId, Vec3>,
         methods: CoupledMethods3,
     ) -> Result<Self> {
-        let support = Self::support_at(domain, sites, methods.magnetic)?;
+        let support = Self::support_at(domain, sites)?;
         let ordinary = PrescribedPolygonRates3::build(&support, velocity);
         let ((rates, op), incoming) = match (methods.magnetic, ordinary) {
             (MagneticReconstruction3::Topological, Ok(rates)) => {
