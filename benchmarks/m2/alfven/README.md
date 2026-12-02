@@ -242,28 +242,23 @@ from 98.88% of the analytic value to 85.47%, with a final phase lag of
 order and finest-error comparisons.
 [Full original trace and both independent reviews](../../../tests/reference/m2c_oblique_wave/c02-rigid-standing-1024-06821edea9/verification.json)
 
-Three more $32^3$ endpoints at the $T/512$ cap passed the independent
-gas budget, mean-field, positivity, GCL and projection checks. The fixed
-standing and travelling waves had 7.94% and 15.03% relative magnetic
-error. The repaired rigid standing wave reached 14.40%, with maximum
-normalized stage GCL residual $9.095\times10^{-13}$. The case records
-identify the original fixed runs and the separate repaired rigid build.
-[Original traces and three endpoint reviews](../../../tests/reference/m2c_oblique_wave/c02-regular32-endpoints-20261202/verification.json)
+All eight regular $32^3$ endpoints passed independent gas budget,
+mean-field, positivity, GCL and projection checks. Each cap pair used
+the same catalog. The two rigid $T/512$ endpoints used the separate
+volume-rounding and screened-solve repair.
 
-The repaired rigid travelling wave at the $T/512$ cap also completed its
-period in 513 accepted steps. The independent review passed the conservation,
-positivity, mean-field, GCL and projection checks. The relative magnetic error
-was 22.29%, down from 74.50% on the matching $16^3$ run. The two-resolution
-comparison leaves the registered finest-error and convergence gates open.
-[Repaired run, original failure and independent review](../../../tests/reference/m2c_oblique_wave/c02-rigid-travelling-512-068c4741cd/verification.json)
+| Wave and mesh motion | Relative magnetic error, $T/512$ | Relative magnetic error, $T/1024$ |
+| --- | ---: | ---: |
+| Standing, fixed | 7.9449% | 7.9449% |
+| Travelling, fixed | 15.0297% | 15.0268% |
+| Standing, rigid | 14.4036% | 14.4037% |
+| Travelling, rigid | 22.2923% | 22.2842% |
 
-The original rigid travelling wave reached the same endpoint at the
-$T/1024$ cap in 1,025 steps and passed the independent physical checks.
-Its magnetic error was 22.284%, within 0.008 percentage points of the
-$T/512$ run on the identical catalog. The two builds differ in their
-volume rounding and screened solve. This comparison leads to the
-separate spatial face-reconstruction measurement below.
-[Original $T/1024$ trace and measured cap pair](../../../tests/reference/m2c_oblique_wave/c02-rigid-travelling-1024-06821edea9/verification.json)
+The rigid travelling error fell from 74.50% on the matching $16^3$ run.
+Halving the cap at $32^3$ changed its error by about 0.008 percentage points.
+This motivates the separate spatial face-reconstruction comparison below.
+The registered finest-error and convergence gates remain open.
+[All eight independently reviewed endpoints and original archives](../../../tests/reference/m2c_oblique_wave/c02-regular32-cap-comparison-20261202/verification.json)
 
 The original travelling and standing rigid $32^3$ runs with the
 $T/512$ cap both stopped after 154 accepted steps at time 0.0803872.
