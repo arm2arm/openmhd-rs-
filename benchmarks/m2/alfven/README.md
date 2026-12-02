@@ -566,6 +566,15 @@ cap the compact errors at $8^3$, $16^3$ and $32^3$ were 66.87%,
 The registered fit also needs the $64^3$ endpoint.
 [First five refinement results and original workflow artifacts](../../../tests/reference/m2c_oblique_wave/c02-compact-refinement-first-f2e74fad28/verification.json)
 
+A separate harmonic comparison found that the $32^3$ travelling wave
+retained 91.97% of the analytic magnetic amplitude with the compact
+reconstruction, up from 85.09% with limited linear traces. The relative
+off-mode RMS fell from 0.0338 to 0.00404. The fitted final phase offsets
+were $+0.03182$ and $-0.05747$ radians, respectively. The original compact
+diagnostic stopped at the face-reconstruction records, and the repaired
+parser reread the same native bytes after its count control passed.
+[Measured harmonic pair and original diagnostic failure](../../../tests/reference/m2c_oblique_wave/c02-compact-harmonic-32-8ab802de2c/verification.json)
+
 ### Cost of the screened solve
 
 Each Krylov iteration in the screened induction solve applies the shared-face
@@ -773,6 +782,18 @@ distance $d$ to evaluate $A_{\triangle} d / 3$ on those faces. The owner
 chart determines the triangle order. The exact reviewer still checks
 the full endpoint against independently reconstructed polygons.
 [Both complete ledgers and partial endpoint records](../../../tests/reference/m2c_oblique_wave/c02-first-step-reference-export-nonpass-e73d5e4481/verification.json)
+
+Both repaired wave runs completed their first interval and exported both
+512-cell states. Independent review found 1,551 born faces among the 3,087
+shared exchanges. The largest relative face-area discrepancy was
+$3.35\times10^{-16}$ and the largest corrected volume discrepancy was
+$1.26\times10^{-14}$. Both cellwise gas ledgers reproduced the accepted
+conserved states at the recorded precision. The repaired workflows took
+472–474 seconds. The earlier attempts took approximately 995 seconds and
+stopped at the analytic export. The result qualifies the recorded first
+intervals. Continued topology evolution and full-period convergence have
+their own gates.
+[Verified first steps, native controls and independent results](../../../tests/reference/m2c_oblique_wave/c02-metric-first-verified-9ddeaf111d/verification.json)
 
 ### Measuring an evolved wave on its final mesh
 
