@@ -297,6 +297,14 @@ original literal input and the registered 4-CPU, 16-GiB, 12-hour envelope.
 The paired physical comparison follows acquisition of all three histories.
 [Build, test and verified start records](../../../tests/reference/m2c_oblique_wave/c02-p28-physical-release-6373b4b620/verification.json)
 
+The original level-8 and level-9 histories completed and passed separate
+independent replays. Level 9 advanced 701 accepted intervals. Its largest
+relative volume defect was $3.50\times10^{-15}$ and its largest scaled
+face-exchange reconstruction error was $9.15\times10^{-22}$. The
+compact level-9 packet records the hash of the full trace held for the
+three-level replay. [Level 8](../../../tests/reference/m2c_oblique_wave/c02-guarded-level8-6373b4b620/verification.json) ·
+[Level 9](../../../tests/reference/m2c_oblique_wave/c02-guarded-level9-6373b4b620/verification.json).
+
 The independent P28 face census uses its single moving site and the
 64 stationary quarter-grid centers. Those centers bound the stationary
 Voronoi covering radius by $\sqrt{3}/8$. A moving image can affect a

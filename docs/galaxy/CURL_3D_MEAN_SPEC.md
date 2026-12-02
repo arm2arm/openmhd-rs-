@@ -406,6 +406,17 @@ identities hold in all 512 cells. These measurements describe the
 geometry at the initial split. The archive retains both directions and
 the individual control receipts. [Measured reference](../../tests/reference/m2c_oblique_wave/c02-cartesian-departure-reference-f213204650/verification.json).
 
+The Rust export reproduced the same 2,688 oriented face rows on each
+side. The largest absolute area-vector discrepancy was $1.73\times10^{-18}$
+and the largest cell volume or first-moment rate discrepancy was
+$1.69\times10^{-21}$. In the separately rebuilt curl control, the finest
+errors were $6.77\times10^{-9}$ outgoing and $5.07\times10^{-9}$ incoming.
+The smooth metric control retained its original three samples and reached
+$6.32\times10^{-8}$ on the added $1/8192$ comparison. The threshold is
+$10^{-7}$. The archive retains the earlier failed smooth comparison and
+the recovered start of the one-sided control.
+[Native traces and independent measurements](../../tests/reference/m2c_oblique_wave/c02-cartesian-native-5a83c0c450/verification.json).
+
 ## 6. Coordinates and reflection conventions
 
 For an orthogonal R, A,K,v,w,u,Vref and outward S are polar vectors;
