@@ -500,6 +500,9 @@ impl Epoch {
             bulk: bulk.map(|x| x / total),
         })
     }
+}
+
+impl StageGeometry<'_> {
     pub(super) fn rates(
         &self,
         state: &[CellState3],
@@ -527,7 +530,7 @@ impl Epoch {
         induction_transport: InductionTransport3,
         mut observe: impl FnMut(RawPotentialRate3, Vec3),
     ) -> Result<Rates> {
-        let g = self.support.geometry();
+        let g = self.epoch.support.geometry();
         let motion = self.rates.cells_and_faces();
         let op = self.op.field();
         let mesh = op.mesh();
@@ -536,6 +539,7 @@ impl Epoch {
         let a: Vec<_> = state.iter().map(|s| s.potential).collect();
         let phi: Vec<_> = state.iter().map(|s| [s.phi]).collect();
         let q_grad: Vec<_> = self
+            .epoch
             .fits
             .iter()
             .map(|f| gradients(&f.linear, &q))
@@ -566,7 +570,7 @@ impl Epoch {
             InductionTransport3::LowDissipationPoint => {
                 Donor::CompactPoint(PotentialJet::limited_face_jets(
                     mesh,
-                    &self.fits,
+                    &self.epoch.fits,
                     &op.fits,
                     &a,
                     FacePotential::LOW_DISSIPATION_POINT,
@@ -626,7 +630,7 @@ impl Epoch {
             face_flux.insert(g.faces()[j].key, entry);
             solutions.push(flux);
         }
-        let geom_rate = self.op.apply(&self.support, &self.rates, &a)?;
+        let geom_rate = self.op.apply(&self.epoch.support, self.rates, &a)?;
         let mut raw = Vec::with_capacity(n);
         let mut chi = Vec::with_capacity(n);
         let mut target = Vec::with_capacity(n);
@@ -635,7 +639,7 @@ impl Epoch {
             let kinematics = motion.cell(g.cell_ref(i)?)?;
             let u = closed.auxiliary.sample(c.centroid)?;
             let relative = sub(kinematics.centroid_velocity, u.value);
-            let fit = &self.fits[i];
+            let fit = &self.epoch.fits[i];
             let transport = match &donor {
                 Donor::Linear(limited) => {
                     fit.potential_transport(mesh, i, relative, &a, limited)?

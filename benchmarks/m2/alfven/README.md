@@ -526,6 +526,34 @@ Seven jittered components have a bound inside the macro interval.
 The measurements stop before the first physical step.
 [Clock traces and verified input receipts](../../../tests/reference/m2c_oblique_wave/c02-first-shear-clocks-20261202/verification.json)
 
+### Coupled step at the initial Cartesian split
+
+`m2c-alfven metric-event-step WAVE CATALOG THREADS CAP_COUNT LEVEL`
+uses the periodic metric-supported shared-face curl from initialization
+onward. On a certified branch, the old stage uses the outgoing tangent
+at a Cartesian split. If the predictor ends on a split, it uses the
+incoming tangent there. The accepted state on the same geometry stores
+the outgoing rate for the next interval. Both directions use the same
+cell-average curl and screened solve at the split. Smooth stages use the
+metric tangent. A non-Cartesian derivative failure still stops the trial.
+[One-sided geometry and field reconstruction](../../../docs/galaxy/CURL_3D_MEAN_SPEC.md#one-sided-polygon-moments-at-a-cartesian-departure).
+
+The first coupled pilot uses the archived regular $8^3$ shear catalog
+with each analytic wave, a cap of $T/128$ and event level 8. It plans the
+same complete geometry interval and advances its first certified Heun
+step. The trace retains both meshes, the derivative sides, both screened
+residuals and all predictor and corrector shared-face exchanges. Check
+both stage pressure and density, the configured mean within $10^{-9}$
+of the initial magnetic scale, gas conservation within $10^{-10}$ of
+its registered scales, and the geometric volume closure within $10^{-12}$
+of each cell volume. These are first-interval checks. Complete event
+coverage, refinement and the full-period accuracy gates follow.
+
+The metric checkpoint records the magnetic reconstruction, the donor
+and the accepted curl tangent. The restart control approaches a
+Cartesian root from a sheared cloud and checks the incoming update,
+then restarts the accepted state and checks the outgoing rate.
+
 ### Measuring an evolved wave on its final mesh
 
 The full-period comparison reads both endpoint snapshots and every predictor and corrector from the native run. It checks the accepted timesteps, follows each persistent generator through its periodic crossings, and reconstructs the final Voronoi cells from the exported binary64 positions. The original bins still cover the box when the evolved sites leave some bins empty. The farthest corner of each original bin bounds the distance to its assigned evolved site. A common translation keeps this bound tight for rigid motion. The comparison checks cell volumes, centroids, outward polygon vertices and both incidences of each shared face. [Endpoint geometry](jitter_geometry.py) · [Evolution comparison](review_evolution.py)

@@ -176,6 +176,11 @@ pub struct SupportedGeometry3 {
     pub(crate) cartesian_product: bool,
 }
 impl SupportedGeometry3 {
+    /// Whether this geometry was built using the exact periodic product inventory.
+    pub fn is_cartesian_product(&self) -> bool {
+        self.cartesian_product
+    }
+
     pub fn geometry(&self) -> &ValidatedGeometry3 {
         &self.geometry
     }

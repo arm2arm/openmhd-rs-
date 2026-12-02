@@ -37,11 +37,27 @@ pub struct Model3 {
 }
 
 /// Face donor for the advective part of the centroid potential rate.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum InductionTransport3 {
+    #[default]
     LinearUpwind,
     /// Compact point reconstruction with the fixed 31/64 downstream blend.
     LowDissipationPoint,
+}
+
+/// The spatial shared-face curl used from initialization through each stage.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum MagneticReconstruction3 {
+    #[default]
+    Topological,
+    /// Smooth metric support with analytic one-sided tangents at Cartesian splits.
+    PeriodicMetric,
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct CoupledMethods3 {
+    pub induction: InductionTransport3,
+    pub magnetic: MagneticReconstruction3,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -85,6 +101,8 @@ pub struct StageReport3 {
 pub struct StepReport3 {
     pub predictor: StageReport3,
     pub corrector: StageReport3,
+    /// One-sided curl tangents at the old state and the endpoint predictor, respectively.
+    pub cartesian_departure_sides: [Option<DepartureSide3>; 2],
 }
 
 /// Actual first-stage state on the same endpoint cells as the accepted step.
@@ -157,10 +175,30 @@ struct Epoch {
     support: SupportedGeometry3,
     rates: PrescribedPolygonRates3,
     op: MovingSharedFaceCurl3,
+    incoming: Option<(PrescribedPolygonRates3, MovingSharedFaceCurl3)>,
     screen: ScreenedCurl,
     fits: Vec<CellFits>,
 }
+
+struct StageGeometry<'a> {
+    epoch: &'a Epoch,
+    rates: &'a PrescribedPolygonRates3,
+    op: &'a MovingSharedFaceCurl3,
+}
+
 impl Epoch {
+    fn stage_geometry(&self, side: DepartureSide3) -> StageGeometry<'_> {
+        let (rates, op) = match (&self.incoming, side) {
+            (Some((rates, op)), DepartureSide3::Past) => (rates, op),
+            _ => (&self.rates, &self.op),
+        };
+        StageGeometry {
+            epoch: self,
+            rates,
+            op,
+        }
+    }
+
     fn check_smooth_successor(&self, next: &Self) -> Result<()> {
         let old = self.support.geometry();
         let new = next.support.geometry();
@@ -214,10 +252,40 @@ impl Epoch {
         domain: Domain3,
         sites: &[Generator3],
         velocity: &BTreeMap<CellId, Vec3>,
+        magnetic: MagneticReconstruction3,
     ) -> Result<Self> {
         let support = Self::support_at(domain, sites)?;
-        let rates = PrescribedPolygonRates3::build(&support, velocity)?;
-        let op = MovingSharedFaceCurl3::assemble(&support, &rates)?;
+        let ordinary = PrescribedPolygonRates3::build(&support, velocity);
+        let ((rates, op), incoming) = match (magnetic, ordinary) {
+            (MagneticReconstruction3::Topological, Ok(rates)) => {
+                let op = MovingSharedFaceCurl3::assemble(&support, &rates)?;
+                ((rates, op), None)
+            }
+            (MagneticReconstruction3::PeriodicMetric, Ok(rates)) => {
+                let op = MovingSharedFaceCurl3::assemble_metric(&support, &rates)?;
+                ((rates, op), None)
+            }
+            (
+                MagneticReconstruction3::PeriodicMetric,
+                Err(GeometryError3::InvalidTopology("non-simple moving periodic vertex")),
+            ) if support.is_cartesian_product() => {
+                let tangent = |side| -> Result<_> {
+                    let departure = CartesianDeparture3::build(&support, velocity, side)?;
+                    let rates = PrescribedPolygonRates3::from_cartesian_departure(
+                        &support, velocity, &departure,
+                    )?;
+                    let op = MovingSharedFaceCurl3::assemble_cartesian_departure(
+                        &support, &rates, &departure,
+                    )?;
+                    Ok((rates, op))
+                };
+                (
+                    tangent(DepartureSide3::Future)?,
+                    Some(tangent(DepartureSide3::Past)?),
+                )
+            }
+            (_, Err(error)) => return Err(error.into()),
+        };
         let screen = ScreenedCurl::new(op.field())?;
         let mesh = op.field().mesh();
         let fits = (0..mesh.cells().len())
@@ -227,6 +295,7 @@ impl Epoch {
             support,
             rates,
             op,
+            incoming,
             screen,
             fits,
         })
@@ -333,7 +402,7 @@ impl AuxiliaryOrigin3 {
 
 pub struct PeriodicMhd3 {
     model: Model3,
-    induction_transport: InductionTransport3,
+    methods: CoupledMethods3,
     epoch: Epoch,
     velocity: BTreeMap<CellId, Vec3>,
     state: Vec<CellState3>,
@@ -367,7 +436,7 @@ impl PeriodicMhd3 {
             sites,
             velocity,
             model,
-            InductionTransport3::LinearUpwind,
+            CoupledMethods3::default(),
             initial,
             None,
         )
@@ -403,15 +472,29 @@ impl PeriodicMhd3 {
         induction_transport: InductionTransport3,
         initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<CellState3>,
     ) -> Result<Self> {
-        Self::assemble_integrals(
+        Self::from_conserved_integrals_with_methods(
             domain,
             sites,
             velocity,
             model,
-            induction_transport,
-            None,
+            CoupledMethods3 {
+                induction: induction_transport,
+                ..CoupledMethods3::default()
+            },
             initial,
         )
+    }
+
+    /// Select the spatial curl and induction transport for all coupled stages.
+    pub fn from_conserved_integrals_with_methods(
+        domain: Domain3,
+        sites: &[Generator3],
+        velocity: BTreeMap<CellId, Vec3>,
+        model: Model3,
+        methods: CoupledMethods3,
+        initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<CellState3>,
+    ) -> Result<Self> {
+        Self::assemble_integrals(domain, sites, velocity, model, methods, None, initial)
     }
 
     /// Sample the material and potential on the same tessellation used by the
@@ -429,7 +512,7 @@ impl PeriodicMhd3 {
             sites,
             velocity,
             model,
-            InductionTransport3::LinearUpwind,
+            CoupledMethods3::default(),
             None,
             |epoch| {
                 let geometry = epoch.support.geometry();
@@ -462,7 +545,7 @@ impl PeriodicMhd3 {
         sites: &[Generator3],
         velocity: BTreeMap<CellId, Vec3>,
         model: Model3,
-        induction_transport: InductionTransport3,
+        methods: CoupledMethods3,
         initial: impl Fn(&CellGeometry3) -> Result<CellState3>,
         saved: Option<Continuation>,
     ) -> Result<Self> {
@@ -471,7 +554,7 @@ impl PeriodicMhd3 {
             sites,
             velocity,
             model,
-            induction_transport,
+            methods,
             saved,
             |geometry, owner| initial(geometry.cell(owner)?),
         )
@@ -482,27 +565,19 @@ impl PeriodicMhd3 {
         sites: &[Generator3],
         velocity: BTreeMap<CellId, Vec3>,
         model: Model3,
-        induction_transport: InductionTransport3,
+        methods: CoupledMethods3,
         saved: Option<Continuation>,
         initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<CellState3>,
     ) -> Result<Self> {
-        Self::assemble_catalog(
-            domain,
-            sites,
-            velocity,
-            model,
-            induction_transport,
-            saved,
-            |epoch| {
-                let geometry = epoch.support.geometry();
-                let state = (0..geometry.cells().len())
-                    .map(|i| initial(geometry, geometry.cell_ref(i)?))
-                    .collect::<Result<Vec<_>>>()?;
-                let field =
-                    epoch.magnetic_field(model.mean_field, state.iter().map(|s| s.potential))?;
-                Ok((state, field))
-            },
-        )
+        Self::assemble_catalog(domain, sites, velocity, model, methods, saved, |epoch| {
+            let geometry = epoch.support.geometry();
+            let state = (0..geometry.cells().len())
+                .map(|i| initial(geometry, geometry.cell_ref(i)?))
+                .collect::<Result<Vec<_>>>()?;
+            let field =
+                epoch.magnetic_field(model.mean_field, state.iter().map(|s| s.potential))?;
+            Ok((state, field))
+        })
     }
 
     fn assemble_catalog(
@@ -510,7 +585,7 @@ impl PeriodicMhd3 {
         sites: &[Generator3],
         velocity: BTreeMap<CellId, Vec3>,
         model: Model3,
-        induction_transport: InductionTransport3,
+        methods: CoupledMethods3,
         saved: Option<Continuation>,
         initial: impl FnOnce(&Epoch) -> Result<(Vec<CellState3>, Vec<Vec3>)>,
     ) -> Result<Self> {
@@ -525,7 +600,7 @@ impl PeriodicMhd3 {
         {
             return Err("periodic geometry and finite frame/mean are required".into());
         }
-        let epoch = Epoch::new(domain, sites, &velocity)?;
+        let epoch = Epoch::new(domain, sites, &velocity, methods.magnetic)?;
         let (state, field) = initial(&epoch)?;
         let current = totals(&state);
         let Continuation {
@@ -556,7 +631,13 @@ impl PeriodicMhd3 {
             return Err("invalid accepted time, gauge, initial totals or auxiliary origin".into());
         }
         let closure = epoch.close_with_field(&model, &state, origin.position, field)?;
-        let staged = epoch.rates(&state, &closure, &model, &velocity, induction_transport)?;
+        let staged = epoch.stage_geometry(DepartureSide3::Future).rates(
+            &state,
+            &closure,
+            &model,
+            &velocity,
+            methods.induction,
+        )?;
         let momentum_scale =
             initial_totals[0] * (2. * initial_totals[4] / initial_totals[0]).sqrt();
         let budget_scales = [
@@ -579,7 +660,7 @@ impl PeriodicMhd3 {
         }
         Ok(Self {
             model,
-            induction_transport,
+            methods,
             epoch,
             velocity,
             state,
@@ -599,7 +680,10 @@ impl PeriodicMhd3 {
         &self.state
     }
     pub fn induction_transport(&self) -> InductionTransport3 {
-        self.induction_transport
+        self.methods.induction
+    }
+    pub fn magnetic_reconstruction(&self) -> MagneticReconstruction3 {
+        self.methods.magnetic
     }
     pub fn field(&self) -> &[Vec3] {
         &self.closure.b
@@ -652,7 +736,7 @@ impl PeriodicMhd3 {
     /// Reevaluate the low-dissipation point donor at the same accepted stage.
     /// The two corrections use the same geometry, gas and physical face fluxes.
     pub fn induction_donor_diagnostics(&self) -> Result<InductionDonorDiagnostics3> {
-        if self.induction_transport != InductionTransport3::LinearUpwind {
+        if self.methods.induction != InductionTransport3::LinearUpwind {
             return Err("donor comparison requires the linear upwind baseline".into());
         }
         let baseline = self.induction_rate_diagnostics()?;
@@ -662,17 +746,19 @@ impl PeriodicMhd3 {
         let potential: Vec<_> = self.state.iter().map(|cell| cell.potential).collect();
         let mut samples = Vec::with_capacity(potential.len());
         let mut finite_volume = Vec::with_capacity(potential.len());
-        let replay = epoch.rates_observing(
-            &self.state,
-            &self.closure,
-            &self.model,
-            &self.velocity,
-            self.induction_transport,
-            |row, b| {
-                samples.push(row);
-                finite_volume.push(b);
-            },
-        )?;
+        let replay = epoch
+            .stage_geometry(DepartureSide3::Future)
+            .rates_observing(
+                &self.state,
+                &self.closure,
+                &self.model,
+                &self.velocity,
+                self.methods.induction,
+                |row, b| {
+                    samples.push(row);
+                    finite_volume.push(b);
+                },
+            )?;
         let words = |v: Vec3| v.map(f64::to_bits);
         if !replay
             .raw
@@ -820,7 +906,7 @@ impl PeriodicMhd3 {
         {
             return self.advance_to::<FINITE_ENDPOINT, T>(dt, end_time, None, capture);
         }
-        let end = Epoch::new(g.domain(), &sites, &self.velocity)?;
+        let end = Epoch::new(g.domain(), &sites, &self.velocity, self.methods.magnetic)?;
         self.epoch.check_smooth_successor(&end)?;
         if indexed
             && !self
@@ -987,18 +1073,24 @@ impl PeriodicMhd3 {
         let op = self.origin.shifted(domain, self.closure.bulk, dt)?;
         let (trial, closure_p, predictor) =
             advance(None, &predictor_sweep, predictor_increment.as_ref(), op)?;
-        let predicted = end.rates(
+        // The Heun quadrature approaches the endpoint from this interval.
+        let arrival = end.stage_geometry(DepartureSide3::Past);
+        let predicted = arrival.rates(
             &trial,
             &closure_p,
             &self.model,
             &self.velocity,
-            self.induction_transport,
+            self.methods.induction,
         )?;
+        let cartesian_departure_sides = [
+            self.epoch.rates.departure_side(),
+            arrival.rates.departure_side(),
+        ];
         if dt > predicted.timestep_limit {
             return Err("predictor CFL exceeded".into());
         }
         let heun_sweep =
-            SharedSweeps3::heun(g, old_motion, end_g, end.rates.cells_and_faces(), dt)?;
+            SharedSweeps3::heun(g, old_motion, end_g, arrival.rates.cells_and_faces(), dt)?;
         let corrector_increment = if let Some((zp, _)) = predictor_increment {
             let (mut zh, solve) = end.screen.correction(&predicted.defect, 0.5 * dt)?;
             for (v, p) in zh.iter_mut().zip(zp) {
@@ -1027,12 +1119,13 @@ impl PeriodicMhd3 {
         if !offset.iter().all(|x| x.is_finite()) {
             return Err("nonfinite constant gauge offset".into());
         }
-        let staged = end.rates(
+        // Recompute the accepted right-hand side for the next interval.
+        let staged = end.stage_geometry(DepartureSide3::Future).rates(
             &state,
             &closure,
             &self.model,
             &self.velocity,
-            self.induction_transport,
+            self.methods.induction,
         )?;
         if dt > staged.timestep_limit {
             return Err("corrector CFL exceeded".into());
@@ -1063,6 +1156,7 @@ impl PeriodicMhd3 {
             StepReport3 {
                 predictor,
                 corrector,
+                cartesian_departure_sides,
             },
             observed,
         ))
@@ -1161,6 +1255,147 @@ mod tests {
     }
 
     #[test]
+    fn metric_cartesian_root_uses_incoming_then_outgoing_curl() {
+        use moving_mesh::three_d::kinetic::clock::DyadicClock3;
+
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let root: Vec<_> = (0..27)
+            .map(|i| Generator3 {
+                id: CellId::new(EntityId::new(7, i as u64)),
+                position: [i % 3, (i / 3) % 3, i / 9].map(|j| [0.125, 0.4375, 0.8125][j]),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        let velocity: BTreeMap<_, _> = root
+            .iter()
+            .map(|g| (g.id, [0.125 * g.position[1], 0., 0.]))
+            .collect();
+        let dt = 1. / 32_768.;
+        let start: Vec<_> = root
+            .iter()
+            .map(|g| Generator3 {
+                position: axpy(g.position, -dt, velocity[&g.id]),
+                ..*g
+            })
+            .collect();
+        let wave = ObliqueWave3::Travelling;
+        let model = wave.model().unwrap();
+        let initial = |g: &ValidatedGeometry3, cell| Ok(wave.sample(g, cell, 0.)?.state);
+        assert!(
+            PeriodicMhd3::from_conserved_integrals(domain, &root, velocity.clone(), model, initial)
+                .is_err()
+        );
+        let sim = PeriodicMhd3::from_conserved_integrals_with_methods(
+            domain,
+            &start,
+            velocity.clone(),
+            model,
+            CoupledMethods3 {
+                magnetic: MagneticReconstruction3::PeriodicMetric,
+                ..CoupledMethods3::default()
+            },
+            initial,
+        )
+        .unwrap();
+        let clock = DyadicClock3::new(0., 256. * dt, 1.).unwrap();
+        let mut branch = sim.event_branch(clock, 8, &[]).unwrap();
+        let (old_update, _) = branch
+            .state()
+            .epoch
+            .screen
+            .correction(&branch.state().staged.defect, dt)
+            .unwrap();
+        let incoming_step = branch.advance().unwrap().unwrap();
+        let at_root = branch.state();
+        assert_eq!(at_root.time().to_bits(), dt.to_bits());
+        assert_eq!(
+            incoming_step.report.cartesian_departure_sides,
+            [None, Some(DepartureSide3::Past)]
+        );
+        assert!(at_root.geometry().cells().iter().zip(&root).all(|(c, g)| {
+            c.generator.id == g.id
+                && c.generator.position.map(f64::to_bits) == g.position.map(f64::to_bits)
+        }));
+        assert!(incoming_step.report.predictor.max_gcl_residual <= 1e-12);
+        assert!(incoming_step.report.corrector.max_gcl_residual <= 1e-12);
+        let pred = &incoming_step.predictor;
+        let epoch = &at_root.epoch;
+        let closure = epoch
+            .close(&model, &pred.cells, pred.origin.position)
+            .unwrap();
+        let corrected_with = |side| {
+            let rate = epoch
+                .stage_geometry(side)
+                .rates(
+                    &pred.cells,
+                    &closure,
+                    &model,
+                    &velocity,
+                    sim.methods.induction,
+                )
+                .unwrap();
+            let (increment, _) = epoch.screen.correction(&rate.defect, 0.5 * dt).unwrap();
+            sim.state
+                .iter()
+                .zip(rate.raw)
+                .zip(increment)
+                .zip(&old_update)
+                .enumerate()
+                .map(|(i, (((old, pred_rate), new), old_correction))| {
+                    std::array::from_fn::<_, 3, _>(|k| {
+                        old.potential[k]
+                            + dt * 0.5 * (sim.staged.raw[i][k] + pred_rate[k])
+                            + 0.5 * old_correction[k]
+                            + new[k]
+                    })
+                })
+                .collect::<Vec<_>>()
+        };
+        let incoming = corrected_with(DepartureSide3::Past);
+        let wrong = corrected_with(DepartureSide3::Future);
+        let max_error = |expected: &[Vec3]| {
+            at_root
+                .state
+                .iter()
+                .zip(expected)
+                .flat_map(|(cell, value)| {
+                    cell.potential
+                        .into_iter()
+                        .zip(value)
+                        .map(|(a, b)| (a - b).abs())
+                })
+                .fold(0., f64::max)
+        };
+        let error = max_error(&incoming);
+        let outgoing_error = max_error(&wrong);
+        println!("CARTESIAN_STAGE_RESIDUAL {error:.17e} {outgoing_error:.17e}");
+        assert!(error <= 2e-15, "incoming stage residual {error}");
+        assert!(
+            outgoing_error > 1e-12,
+            "outgoing substitution {outgoing_error}"
+        );
+        let saved = at_root.checkpoint_bytes(b"periodic metric root").unwrap();
+        let (restored, metadata) = PeriodicMhd3::from_checkpoint(&saved).unwrap();
+        assert_eq!(metadata, b"periodic metric root");
+        assert_eq!(restored.methods, sim.methods);
+        assert_eq!(
+            restored.epoch.rates.departure_side(),
+            Some(DepartureSide3::Future)
+        );
+        assert_eq!(restored.checkpoint_bytes(&metadata).unwrap(), saved);
+        let next = branch.advance().unwrap().unwrap();
+        assert_eq!(
+            next.report.cartesian_departure_sides,
+            [Some(DepartureSide3::Future), None]
+        );
+        assert_eq!(sim.time(), 0.);
+    }
+
+    #[test]
     fn stationary_irregular_steps_reuse_geometry_and_match_rebuilt_wave_bytes() {
         let domain = Domain3 {
             anchor: [0.; 3],
@@ -1191,7 +1426,7 @@ mod tests {
         for _ in 0..3 {
             let (cached, ledger) = reused.step_with_face_ledger(dt).unwrap();
             let start = rebuilt.geometry().epoch();
-            let next = Epoch::new(domain, &sites, &velocity).unwrap();
+            let next = Epoch::new(domain, &sites, &velocity, rebuilt.methods.magnetic).unwrap();
             let time = rebuilt.time() + dt;
             rebuilt.check_interval(dt, time).unwrap();
             let (baseline, separate) = rebuilt

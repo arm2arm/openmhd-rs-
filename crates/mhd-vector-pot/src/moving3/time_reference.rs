@@ -97,7 +97,7 @@ impl PeriodicMhd3 {
             sites,
             self.velocity.clone(),
             self.model,
-            self.induction_transport,
+            self.methods,
             |c| {
                 state
                     .get(&c.generator.id)

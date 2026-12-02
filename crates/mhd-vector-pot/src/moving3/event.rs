@@ -246,7 +246,7 @@ impl PeriodicMhd3 {
             &sites,
             self.velocity.clone(),
             self.model,
-            self.induction_transport,
+            self.methods,
             |c| {
                 let i = original
                     .cells()
@@ -292,7 +292,12 @@ impl FrozenEventBranch3<'_> {
             &self.base.velocity,
             interval.end.elapsed_arg,
         )?;
-        let end = Epoch::new(self.base.geometry().domain(), &sites, &self.base.velocity)?;
+        let end = Epoch::new(
+            self.base.geometry().domain(),
+            &sites,
+            &self.base.velocity,
+            self.trial.methods.magnetic,
+        )?;
         let parent_epoch = self.base.geometry().epoch();
         let clock = self.clock;
         let required = self.required;

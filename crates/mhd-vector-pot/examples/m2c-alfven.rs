@@ -1,7 +1,7 @@
 //! C02 on a supplied periodic mesh. Every snapshot retains its actual oriented polygons.
 use mhd_vector_pot::benchmarks::oblique3::ObliqueWave3;
 use mhd_vector_pot::moving3::{
-    InductionTransport3, PeriodicMhd3, Result,
+    CoupledMethods3, InductionTransport3, MagneticReconstruction3, PeriodicMhd3, Result,
     event::{CertifiedEventLimits3, CertifiedEventPlan3},
 };
 use mhd_vector_pot::operators3::{MovingSharedFaceCurl3, independent_divergence};
@@ -98,6 +98,7 @@ enum Selection {
     EventClock(u32),
     GeometryClock(u32),
     GeometryDeparture,
+    MetricEventStep(u32, u8),
 }
 
 fn geometry_departure(
@@ -239,6 +240,17 @@ fn induction_rates(
     Ok(())
 }
 
+const EVENT_LIMITS: CertifiedEventLimits3 = CertifiedEventLimits3 {
+    max_owner_images: 100_000,
+    topology: FaceTopologyLimits3 {
+        fraction_bits: 60,
+        max_minors: 120_000,
+        max_root_occurrences: 100_000,
+        max_basis_checks: 50_000_000,
+    },
+    max_candidate_clouds: 64,
+};
+
 fn event_clock(
     out: &mut impl Write,
     wave: ObliqueWave3,
@@ -268,17 +280,7 @@ fn event_clock(
             .flatten(),
     )?;
     out.flush()?;
-    let limits = CertifiedEventLimits3 {
-        max_owner_images: 100_000,
-        topology: FaceTopologyLimits3 {
-            fraction_bits: 60,
-            max_minors: 120_000,
-            max_root_occurrences: 100_000,
-            max_basis_checks: 50_000_000,
-        },
-        max_candidate_clouds: 64,
-    };
-    let plan = plan(clock, limits)?;
+    let plan = plan(clock, EVENT_LIMITS)?;
     writeln!(
         out,
         "EVENT_PLAN {} {}",
@@ -312,6 +314,113 @@ fn event_clock(
     }
     out.flush()?;
     Ok(())
+}
+
+fn first_metric_event_step(
+    out: &mut impl Write,
+    sim: &PeriodicMhd3,
+    wave: ObliqueWave3,
+    cap_count: u32,
+    level: u8,
+) -> Result<()> {
+    let cfl = sim.timestep_limit();
+    let cap = ObliqueWave3::end_time() / f64::from(cap_count);
+    let clock = DyadicClock3::new(sim.time(), cap.min(cfl), 1.)?;
+    writeln!(
+        out,
+        "m2c-oblique-metric-event-step-v1 {wave:?} {} {} {cap_count} {level}",
+        sim.cells().len(),
+        moving_mesh::parallel::team_size()
+    )?;
+    snapshot(out, sim, wave, 0)?;
+    let plan = sim.plan_certified_event_indexed_witnesses(clock, EVENT_LIMITS)?;
+    let mut branch = sim.certified_event_branch(level, &plan)?;
+    let step = branch
+        .advance()?
+        .ok_or("certified clock contains no physical interval")?;
+    let side = |value| match value {
+        None => "smooth",
+        Some(DepartureSide3::Future) => "outgoing",
+        Some(DepartureSide3::Past) => "incoming",
+    };
+    write!(
+        out,
+        "EVENT_STEP {} {} {} {} {} {} {} {} {}",
+        plan.witnesses().len(),
+        plan.candidate_clouds(),
+        plan.refinement_intervals(level)?,
+        clock.fraction_bits(),
+        clock.ticks(),
+        step.interval.begin.tick,
+        step.interval.end.tick,
+        side(step.report.cartesian_departure_sides[0]),
+        side(step.report.cartesian_departure_sides[1])
+    )?;
+    words(
+        out,
+        [
+            cap,
+            cfl,
+            step.interval.begin.time_arg,
+            step.interval.end.time_arg,
+            step.interval.step_arg,
+            step.interval.endpoint_weight,
+        ],
+    )?;
+    for (name, stage) in [
+        ("predictor", &step.report.predictor),
+        ("corrector", &step.report.corrector),
+    ] {
+        write!(
+            out,
+            "EVENT_STAGE {name} {} {} {}",
+            stage.exchanges.len(),
+            stage.solve.iterations,
+            stage.auxiliary_intervals
+        )?;
+        words(
+            out,
+            [
+                stage.solve.true_residual,
+                stage.max_gcl_residual,
+                stage.min_density,
+                stage.min_pressure,
+            ]
+            .into_iter()
+            .chain(stage.mean_field),
+        )?;
+    }
+    for (key, row) in step.ledger.faces() {
+        let FaceKey3::Interior { lo, hi, hi_image } = key else {
+            return Err("wall face in periodic wave step".into());
+        };
+        let [x, y, z] = hi_image.0;
+        write!(
+            out,
+            "EVENT_EXCHANGE {} {} {x} {y} {z}",
+            lo.entity(),
+            hi.entity()
+        )?;
+        words(
+            out,
+            [
+                row.old.area,
+                row.predictor.area,
+                row.predictor_raw_swept_volume,
+                row.predictor_swept_volume_correction,
+                row.raw_swept_volume,
+                row.swept_volume_correction,
+            ]
+            .into_iter()
+            .chain(row.old.rate)
+            .chain(row.predictor.rate)
+            .chain(row.predictor_gcl_exchange)
+            .chain(row.gcl_exchange)
+            .chain(step.report.predictor.exchanges[key])
+            .chain(step.report.corrector.exchanges[key]),
+        )?;
+    }
+    snapshot(out, branch.state(), wave, 1)
 }
 
 fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<()> {
@@ -351,16 +460,23 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
         return geometry_departure(&mut out, wave, &support, &velocity);
     }
     let model = wave.model()?;
-    let induction_transport = match selection {
-        Selection::Evolve(_, transport) => transport,
-        _ => InductionTransport3::LinearUpwind,
+    let methods = match selection {
+        Selection::Evolve(_, induction) => CoupledMethods3 {
+            induction,
+            ..CoupledMethods3::default()
+        },
+        Selection::MetricEventStep(_, _) => CoupledMethods3 {
+            magnetic: MagneticReconstruction3::PeriodicMetric,
+            ..CoupledMethods3::default()
+        },
+        _ => CoupledMethods3::default(),
     };
-    let mut sim = PeriodicMhd3::from_conserved_integrals_with_induction(
+    let mut sim = PeriodicMhd3::from_conserved_integrals_with_methods(
         catalog.domain,
         &catalog.generators,
         velocity,
         model,
-        induction_transport,
+        methods,
         |g, owner| Ok(wave.sample(g, owner, 0.)?.state),
     )?;
     let caps = match selection {
@@ -377,6 +493,9 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
                 Some(sim.timestep_limit()),
                 |clock, limits| sim.plan_certified_event_indexed_witnesses(clock, limits),
             );
+        }
+        Selection::MetricEventStep(cap, level) => {
+            return first_metric_event_step(&mut out, &sim, wave, cap, level);
         }
         Selection::GeometryClock(_) | Selection::GeometryDeparture => {
             return Err("geometry clock must precede fluid construction".into());
@@ -490,6 +609,14 @@ fn main() -> Result<()> {
             [mode, wave, catalog, threads] if mode == "geometry-departure" => {
                 (wave, catalog, threads, Selection::GeometryDeparture)
             }
+            [mode, wave, catalog, threads, count, level] if mode == "metric-event-step" => {
+                let cap: u32 = count.parse()?;
+                let level: u8 = level.parse()?;
+                if cap == 0 || !(8..=10).contains(&level) {
+                    return Err("positive cap count and event refinement level 8 through 10 required".into());
+                }
+                (wave, catalog, threads, Selection::MetricEventStep(cap, level))
+            }
             [mode, wave, catalog, threads, count]
                 if matches!(
                     mode.as_str(),
@@ -510,7 +637,7 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, selection)
             }
             _ => return Err(
-                "expected initial/induction-rates/induction-donor/geometry-departure WAVE CATALOG THREADS, or evolve/evolve-low-dissipation-point-v1/event-clock/geometry-clock WAVE CATALOG THREADS CAP_COUNT"
+                "expected initial/induction-rates/induction-donor/geometry-departure WAVE CATALOG THREADS, or evolve/evolve-low-dissipation-point-v1/event-clock/geometry-clock WAVE CATALOG THREADS CAP_COUNT, or metric-event-step WAVE CATALOG THREADS CAP_COUNT LEVEL"
                     .into(),
             ),
         };
