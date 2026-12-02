@@ -254,6 +254,70 @@ fn irregular_periodic_cells_integrate_the_oblique_mode_and_preserve_the_guide_fi
 }
 
 #[test]
+fn metric_curl_tangent_reconstructs_smooth_motion_and_preserves_its_mean() {
+    use mhd_vector_pot::operators3::{MovingSharedFaceCurl3, SharedFaceCurl3};
+
+    let seeds = sites();
+    let w = flow(&seeds);
+    let geometry = |t| {
+        let moved: Vec<_> = seeds
+            .iter()
+            .map(|g| Generator3 {
+                position: std::array::from_fn(|k| g.position[k] + t * w[&g.id][k]),
+                ..*g
+            })
+            .collect();
+        HalfSpaceOracle3::try_supported_product(domain(), &moved)
+            .unwrap()
+            .unwrap()
+    };
+    let base = geometry(0.);
+    let rates = PrescribedPolygonRates3::build(&base, &w).unwrap();
+    let curl = MovingSharedFaceCurl3::assemble_metric(&base, &rates).unwrap();
+    let samples: Vec<Vec3> = (0..seeds.len())
+        .map(|i| std::array::from_fn(|k| (((i + 3 * k) * (i + 1)) % 17) as f64 / 17.))
+        .collect();
+    let field = curl.field().apply(&samples).unwrap();
+    let tangent = curl.apply(&base, &rates, &samples).unwrap();
+    let peak = tangent.iter().flatten().map(|v| v.abs()).fold(0., f64::max);
+    assert!(peak > 1e-4);
+    let errors = [1. / 1024., 1. / 2048., 1. / 4096.].map(|h| {
+        let field_at = |t| {
+            SharedFaceCurl3::from_validated_metric(geometry(t).geometry())
+                .unwrap()
+                .apply(&samples)
+                .unwrap()
+        };
+        let low = field_at(-h);
+        let high = field_at(h);
+        let error = low
+            .iter()
+            .flatten()
+            .zip(high.iter().flatten())
+            .zip(tangent.iter().flatten())
+            .map(|((l, r), d)| ((r - l) / (2. * h) - d).abs() / peak)
+            .fold(0., f64::max);
+        println!("METRIC_CURL_RATE {h:.17e} {error:.17e}");
+        error
+    });
+    assert!(errors.windows(2).all(|p| p[0] > 3. * p[1]), "{errors:?}");
+    assert!(errors[2] <= 1e-7, "{errors:?}");
+    let mean: Vec3 = std::array::from_fn(|k| {
+        base.geometry()
+            .cells()
+            .iter()
+            .enumerate()
+            .map(|(i, c)| {
+                let key = base.geometry().cell_ref(i).unwrap();
+                let dv = rates.cells_and_faces().cell(key).unwrap().volume_rate;
+                dv * field[i][k] + c.volume * tangent[i][k]
+            })
+            .sum()
+    });
+    assert!(mean.iter().all(|v| v.abs() <= 1e-12), "{mean:?}");
+}
+
+#[test]
 fn invalid_time_stale_geometry_and_negative_total_energy_are_rejected() {
     let (first, owner) = seam_cell();
     let (second, _) = seam_cell();

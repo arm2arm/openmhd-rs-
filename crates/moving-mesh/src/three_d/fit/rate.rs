@@ -60,16 +60,24 @@ impl PointFit3 {
             .zip(&self.weights)
             .map(|((s, v), sw)| {
                 let d = s.displacement;
-                let radius = length(&d);
                 let u = d.map(|d| d / h);
                 let [x, y, z] = u;
                 let [vx, vy, vz] = std::array::from_fn(|k| v[k] / h - u[k] * dilation);
                 let w = sw * sw;
-                let log_weight_rate: f64 = d
-                    .iter()
-                    .zip(v)
-                    .map(|(d, v)| -(d / radius) * (v / radius))
-                    .sum();
+                let dw = if self.metric_support {
+                    // q=|d/h|²/16, w=(1-q)^4. Differentiate the
+                    // zero-extended weight without dividing by the cutoff gap.
+                    let dq = (x * vx + y * vy + z * vz) / 8.;
+                    -4. * sw * sw.sqrt() * dq
+                } else {
+                    let radius = length(&d);
+                    let log_weight_rate: f64 = d
+                        .iter()
+                        .zip(v)
+                        .map(|(d, v)| -(d / radius) * (v / radius))
+                        .sum();
+                    w * log_weight_rate
+                };
                 SampleRate {
                     x: basis(u),
                     dx: [
@@ -85,7 +93,7 @@ impl PointFit3 {
                         vy * z + y * vz,
                     ],
                     w,
-                    dw: w * log_weight_rate,
+                    dw,
                 }
             })
             .collect();

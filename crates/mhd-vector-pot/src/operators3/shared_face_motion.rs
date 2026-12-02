@@ -1,7 +1,8 @@
 //! Fixed-sample derivative of the shared-face cell-average curl (F5–F9).
 use super::{SharedFaceCurl3, cross, sub};
 use moving_mesh::three_d::{
-    GeometryEpoch3, PrescribedPolygonRates3, SupportedGeometry3, Tensor3, Vec3, fit::FitError3,
+    GeometryEpoch3, PrescribedPolygonRates3, SupportedGeometry3, Tensor3, ValidatedGeometry3, Vec3,
+    fit::FitError3,
 };
 use std::collections::BTreeMap;
 
@@ -33,12 +34,28 @@ impl MovingSharedFaceCurl3 {
         s: &SupportedGeometry3,
         motion: &PrescribedPolygonRates3,
     ) -> Result<Self, FitError3> {
+        Self::assemble_with(s, motion, SharedFaceCurl3::from_validated)
+    }
+
+    /// Differentiate the metric-supported face map through its smooth weight.
+    pub fn assemble_metric(
+        s: &SupportedGeometry3,
+        motion: &PrescribedPolygonRates3,
+    ) -> Result<Self, FitError3> {
+        Self::assemble_with(s, motion, SharedFaceCurl3::from_validated_metric)
+    }
+
+    fn assemble_with(
+        s: &SupportedGeometry3,
+        motion: &PrescribedPolygonRates3,
+        field_at: impl FnOnce(&ValidatedGeometry3) -> Result<SharedFaceCurl3, FitError3>,
+    ) -> Result<Self, FitError3> {
         let g = s.geometry();
         let rates = motion.cells_and_faces();
         if motion.epoch() != g.epoch() {
             return Err(FitError3::MotionMismatch);
         }
-        let field = SharedFaceCurl3::from_validated(g)?;
+        let field = field_at(g)?;
         let mesh = field.mesh();
         let cells = (0..mesh.cells().len())
             .map(|i| {

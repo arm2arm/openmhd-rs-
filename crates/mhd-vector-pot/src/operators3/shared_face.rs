@@ -7,7 +7,7 @@ use moving_mesh::parallel::{
 use moving_mesh::three_d::{
     Boundary3, Tensor3, ValidatedGeometry3, Vec3,
     fit::{FitError3, FitOrder3, ScalarJet3},
-    operator_mesh::{MeshFit3, OperatorMesh3},
+    operator_mesh::{MeshFit3, MetricSupport3, OperatorMesh3},
 };
 use std::collections::BTreeMap;
 
@@ -73,9 +73,26 @@ impl SharedFaceCurl3 {
         )
     }
 
+    /// Use the periodic metric support for both owner fits on every face.
+    pub fn from_validated_metric(g: &ValidatedGeometry3) -> Result<Self, FitError3> {
+        Self::from_metrics_on_support(
+            OperatorMesh3::from_validated(g)?,
+            g.faces().iter().map(|f| f.covariance).collect(),
+            true,
+        )
+    }
+
     /// Construct a map on imported shared metrics. Each covariance must belong
     /// to the same polygon and canonical face order as the mesh.
     pub fn from_metrics(mesh: OperatorMesh3, covariances: Vec<Tensor3>) -> Result<Self, FitError3> {
+        Self::from_metrics_on_support(mesh, covariances, false)
+    }
+
+    fn from_metrics_on_support(
+        mesh: OperatorMesh3,
+        covariances: Vec<Tensor3>,
+        metric_support: bool,
+    ) -> Result<Self, FitError3> {
         if mesh.domain().boundary != Boundary3::Periodic {
             return Err(FitError3::UnsupportedBoundary);
         }
@@ -105,8 +122,14 @@ impl SharedFaceCurl3 {
                 }
             }
         }
+        let support = metric_support
+            .then(|| MetricSupport3::new(&mesh))
+            .transpose()?;
         let fits = parallel::map_indexed(mesh.cells().len(), std::num::NonZeroUsize::MIN, |i| {
-            mesh.fit(i, FitOrder3::Quadratic)
+            match &support {
+                Some(metric) => metric.fit(i),
+                None => mesh.fit(i, FitOrder3::Quadratic),
+            }
         })
         .into_iter()
         .collect::<Result<_, _>>()?;

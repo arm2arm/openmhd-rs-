@@ -317,6 +317,17 @@ represented map unchanged; differentiating those discrete choices does not
 define Cdot. Differentiate normalization/unscaling and W through S5, including
 its residual term, or use the equivalent unnormalized stationarity map.
 
+The Rust metric-support constructor indexes the represented centroids
+in periodic boxes and visits every image within the owner radius. The
+exact cutoff comparison is $(d\cdot d)^3 < 4096 V^2$. The positive
+cutoff gap uses $1-q=(1-q^3)/(1+q+q^2)$ so the subtraction occurs in
+dyadic arithmetic before rounding. The same pivoted QR builds the
+physical fit and solves its differentiated evaluation weights. Supply
+relative centroid velocities and $\dot V/V$ to include both the moving
+sample and moving radius in the weight derivative.
+[Metric support](../../crates/moving-mesh/src/three_d/operator_mesh/metric.rs) ·
+[Metric-supported curl](../../crates/mhd-vector-pot/src/operators3/shared_face_motion.rs)
+
 ## 6. Coordinates and reflection conventions
 
 For an orthogonal R, A,K,v,w,u,Vref and outward S are polar vectors;

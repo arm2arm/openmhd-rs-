@@ -1,0 +1,333 @@
+//! Periodic centroid support with a zero-extended metric objective weight.
+use super::{BTreeMap, Boundary3, FitError3, Image3, MeshFit3, OperatorMesh3};
+use crate::three_d::{
+    GeometryError3,
+    exact::{self, D},
+    fit::{PointFit3, SampleKey3, StencilSample3},
+    kinetic::inventory::image_bound,
+};
+use std::cmp::Ordering;
+
+const ROW_LIMIT: usize = 4096;
+type Result<T> = std::result::Result<T, FitError3>;
+
+/// Index the represented centroid words. Its support depends only on
+/// periodic displacement and the owner volume, independently of face links.
+pub struct MetricSupport3<'a> {
+    mesh: &'a OperatorMesh3,
+    points: Vec<[D; 3]>,
+    addresses: Vec<[i64; 3]>,
+    bins: BTreeMap<[i64; 3], Vec<usize>>,
+    size: i64,
+    widths: [D; 3],
+    steps: [D; 3],
+}
+
+fn fit_error(error: GeometryError3) -> FitError3 {
+    match error {
+        GeometryError3::ImageOverflow => FitError3::ImageOverflow,
+        GeometryError3::ResourceLimit(_) => FitError3::SampleLimit,
+        _ => FitError3::NonFinite,
+    }
+}
+
+fn multiple(length: &D, index: i64) -> Result<D> {
+    let m = D::dyadic(index.unsigned_abs(), 0);
+    length
+        .mul(&if index < 0 { m.neg() } else { m })
+        .map_err(fit_error)
+}
+
+fn floor_ratio(value: &D, step: &D) -> Result<i64> {
+    if let Ok(approx) = value.ratio(step) {
+        let candidate = approx.floor() as i64;
+        if let Some(next) = candidate.checked_add(1)
+            && value.cmp(&multiple(step, candidate)?).map_err(fit_error)? != Ordering::Less
+            && value.cmp(&multiple(step, next)?).map_err(fit_error)? == Ordering::Less
+        {
+            return Ok(candidate);
+        }
+    }
+    image_bound(value, step, false).map_err(fit_error)
+}
+
+fn cube(v: &D) -> Result<D> {
+    v.mul(v).and_then(|sq| sq.mul(v)).map_err(fit_error)
+}
+
+impl<'a> MetricSupport3<'a> {
+    pub const POLICY: &'static str = "periodic-metric-quadratic-support-v1";
+
+    pub fn new(mesh: &'a OperatorMesh3) -> Result<Self> {
+        if mesh.domain.boundary != Boundary3::Periodic {
+            return Err(FitError3::UnsupportedBoundary);
+        }
+        let mut size = 1_i64;
+        while (2 * size).pow(3) as usize <= mesh.cells.len() {
+            size *= 2;
+        }
+        let widths = mesh.domain.width.map(D::from_f64);
+        let fraction = D::dyadic(1, size.trailing_zeros() as u8);
+        let steps = [
+            widths[0].mul(&fraction).map_err(fit_error)?,
+            widths[1].mul(&fraction).map_err(fit_error)?,
+            widths[2].mul(&fraction).map_err(fit_error)?,
+        ];
+        let anchor = mesh.domain.anchor.map(D::from_f64);
+        let mut points = Vec::with_capacity(mesh.cells.len());
+        let mut addresses = Vec::with_capacity(mesh.cells.len());
+        let mut bins = BTreeMap::<_, Vec<_>>::new();
+        for (i, cell) in mesh.cells.iter().enumerate() {
+            let point = cell.centroid.map(D::from_f64);
+            let local = |k: usize| point[k].sub(&anchor[k]).map_err(fit_error);
+            let point = [local(0)?, local(1)?, local(2)?];
+            let address = [
+                floor_ratio(&point[0], &steps[0])?,
+                floor_ratio(&point[1], &steps[1])?,
+                floor_ratio(&point[2], &steps[2])?,
+            ];
+            bins.entry(address.map(|a| a.rem_euclid(size)))
+                .or_default()
+                .push(i);
+            points.push(point);
+            addresses.push(address);
+        }
+        Ok(Self {
+            mesh,
+            points,
+            addresses,
+            bins,
+            size,
+            widths,
+            steps,
+        })
+    }
+
+    pub fn fit(&self, owner: usize) -> Result<MeshFit3> {
+        let center = self
+            .mesh
+            .cells
+            .get(owner)
+            .ok_or(FitError3::MissingNeighbour)?;
+        let volume = center.volume;
+        if !volume.is_normal() || volume < 0. {
+            return Err(FitError3::InvalidVolume);
+        }
+        let exact_volume = D::from_f64(volume);
+        let radius_cubed = exact_volume.mul(&D::dyadic(64, 0)).map_err(fit_error)?;
+        let radius_sixth = radius_cubed.mul(&radius_cubed).map_err(fit_error)?;
+        let radius = 4. * volume.cbrt();
+        let mut upper = radius;
+        while cube(&D::from_f64(upper))?
+            .cmp(&radius_cubed)
+            .map_err(fit_error)?
+            == Ordering::Less
+        {
+            upper = upper.next_up();
+        }
+        let upper = D::from_f64(upper);
+        let mut ranges = [0..=0, 0..=0, 0..=0];
+        for (k, range) in ranges.iter_mut().enumerate() {
+            // This many axial self images would already exceed the row cap.
+            let axis = multiple(&self.widths[k], (ROW_LIMIT / 2 + 1) as i64)?;
+            if cube(&axis)?.cmp(&radius_cubed).map_err(fit_error)? != Ordering::Greater {
+                return Err(FitError3::SampleLimit);
+            }
+            let low = self.points[owner][k].sub(&upper).map_err(fit_error)?;
+            let high = self.points[owner][k].add(&upper).map_err(fit_error)?;
+            *range = floor_ratio(&low, &self.steps[k])?..=floor_ratio(&high, &self.steps[k])?;
+        }
+
+        let mut rows = BTreeMap::new();
+        let mut gaps = BTreeMap::new();
+        for x in ranges[0].clone() {
+            for y in ranges[1].clone() {
+                for z in ranges[2].clone() {
+                    let position = [x, y, z];
+                    let Some(bucket) = self.bins.get(&position.map(|a| a.rem_euclid(self.size)))
+                    else {
+                        continue;
+                    };
+                    for &peer in bucket {
+                        let c = self.mesh.cells[peer];
+                        let image_axis = |k: usize| {
+                            position[k]
+                                .div_euclid(self.size)
+                                .checked_sub(self.addresses[peer][k].div_euclid(self.size))
+                                .ok_or(FitError3::ImageOverflow)
+                        };
+                        let wrapped = Image3([image_axis(0)?, image_axis(1)?, image_axis(2)?]);
+                        let component = |k: usize| {
+                            let d = self.points[peer][k]
+                                .sub(&self.points[owner][k])
+                                .map_err(fit_error)?;
+                            d.add(&multiple(&self.widths[k], wrapped.0[k])?)
+                                .map_err(fit_error)
+                        };
+                        let exact = [component(0)?, component(1)?, component(2)?];
+                        let distance_squared = exact::dot(&exact, &exact).map_err(fit_error)?;
+                        let remaining = radius_sixth
+                            .sub(&cube(&distance_squared)?)
+                            .map_err(fit_error)?;
+                        if remaining.sign() <= 0 {
+                            continue;
+                        }
+                        if rows.len() == ROW_LIMIT {
+                            return Err(FitError3::SampleLimit);
+                        }
+                        let image = wrapped
+                            .trajectory(center.winding, c.winding)
+                            .map_err(fit_error)?;
+                        let key = SampleKey3 { owner: c.id, image };
+                        let displacement = [
+                            exact[0].rounded_binary64().map_err(fit_error)?,
+                            exact[1].rounded_binary64().map_err(fit_error)?,
+                            exact[2].rounded_binary64().map_err(fit_error)?,
+                        ];
+                        // 1-q = (1-q³)/(1+q+q²), with the small numerator
+                        // formed exactly even at the last interior word.
+                        let q: f64 = displacement.iter().map(|d| (d / radius).powi(2)).sum();
+                        let gap =
+                            remaining.ratio(&radius_sixth).map_err(fit_error)? / (1. + q + q * q);
+                        let sample = StencilSample3 {
+                            key,
+                            displacement,
+                            face_area: None,
+                        };
+                        if rows.insert(key, (peer, sample)).is_some() {
+                            return Err(FitError3::DuplicateSample);
+                        }
+                        gaps.insert(key, gap);
+                    }
+                }
+            }
+        }
+        let samples = rows.values().map(|(_, sample)| *sample).collect();
+        let fit = PointFit3::metric_quadratic(volume, samples, &gaps)?;
+        Ok(MeshFit3 {
+            fit,
+            owners: rows.values().map(|(i, _)| *i).collect(),
+            rings: 0,
+            rejected_supports: Vec::new(),
+        })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::three_d::{Domain3, Generator3, HalfSpaceOracle3};
+    use std::collections::BTreeSet;
+
+    #[test]
+    fn metric_support_matches_literal_periodic_images_including_exact_cutoff() {
+        let owner = SampleKey3::from_words(19, 1, Image3::ZERO).owner;
+        // V=1 exactly, R=4, and more than one period fits inside R
+        // on all three axes. The geometry is a single physical cell.
+        let g = HalfSpaceOracle3::build(
+            Domain3 {
+                anchor: [0.; 3],
+                width: [0.5, 1., 2.],
+                boundary: Boundary3::Periodic,
+            },
+            &[Generator3 {
+                id: owner,
+                position: [0.375, 0.875, 1.75],
+                winding: Image3::ZERO,
+            }],
+        )
+        .unwrap();
+        let m = OperatorMesh3::from_validated(&g).unwrap();
+        assert_eq!(m.cells()[0].volume, 1.);
+        let support = MetricSupport3::new(&m).unwrap();
+        let fit = support.fit(0).unwrap();
+        let mut expected = BTreeSet::new();
+        for i in -8..=8 {
+            for j in -4..=4 {
+                for k in -2..=2 {
+                    if i * i + 4 * j * j + 16 * k * k < 64 {
+                        expected.insert(Image3([i, j, k]));
+                    }
+                }
+            }
+        }
+        assert!(expected.contains(&Image3([7, 0, 0])));
+        assert!(!expected.contains(&Image3([8, 0, 0])));
+        let observed: BTreeSet<_> = fit.fit.samples().iter().map(|s| s.key.image).collect();
+        assert_eq!(observed, expected);
+        assert_eq!(observed.len(), fit.fit.samples().len());
+        assert!(fit.owners.iter().all(|&i| i == 0));
+        let field = fit.fit.apply(&vec![2.5; observed.len()]).unwrap();
+        assert_eq!(field.value, 2.5);
+        assert_eq!(field.gradient, [0.; 3]);
+        println!("METRIC_ROWS {}", observed.len());
+    }
+
+    #[test]
+    fn metric_weight_tangent_matches_an_independent_rebuild_at_a_row_cutoff() {
+        let build = |t: f64| {
+            let mut rows = Vec::new();
+            let mut gaps = BTreeMap::new();
+            let mut values = Vec::new();
+            let mut rates = Vec::new();
+            for index in 0..28 {
+                let key = SampleKey3::from_words(7, index, Image3::ZERO);
+                let base = [index % 3, (index / 3) % 3, (index / 9) % 3].map(|i| i as f64 - 1.);
+                let speed = if index == 27 {
+                    1.
+                } else if index == 0 {
+                    0.25
+                } else {
+                    0.
+                };
+                let displacement = if index == 27 {
+                    [4. + t, 0., 0.]
+                } else {
+                    [base[0] + speed * t, base[1], base[2]]
+                };
+                let q = displacement.iter().map(|x| x * x).sum::<f64>() / 16.;
+                if q < 1. {
+                    gaps.insert(key, 1. - q);
+                    rows.push(StencilSample3 {
+                        key,
+                        displacement,
+                        face_area: None,
+                    });
+                    rates.push([speed, 0., 0.]);
+                    values.push(((index * index + 5 * index) % 19) as f64 - 9.);
+                }
+            }
+            (
+                PointFit3::metric_quadratic(1., rows, &gaps).unwrap(),
+                values,
+                rates,
+            )
+        };
+        let (base, values, speeds) = build(0.);
+        let weights = base.quadratic_gradient_rate(&speeds, 0.).unwrap();
+        let tangent: [f64; 3] = std::array::from_fn(|k| {
+            weights
+                .iter()
+                .zip(&values)
+                .map(|(w, y)| w[k] * (y - values[0]))
+                .sum()
+        });
+        assert!(tangent.iter().any(|x| x.abs() > 1e-3));
+        let errors = [1. / 256., 1. / 512., 1. / 1024.].map(|h| {
+            let (left, yl, _) = build(-h);
+            let (right, yr, _) = build(h);
+            assert_eq!(left.samples().len(), 28);
+            assert_eq!(base.samples().len(), 27);
+            assert_eq!(right.samples().len(), 27);
+            let left = left.apply(&yl).unwrap().gradient;
+            let right = right.apply(&yr).unwrap().gradient;
+            let error = (0..3)
+                .map(|k| ((right[k] - left[k]) / (2. * h) - tangent[k]).abs())
+                .fold(0., f64::max);
+            println!("METRIC_WEIGHT_RATE {h:.17e} {error:.17e}");
+            error
+        });
+        assert!(errors.windows(2).all(|p| p[0] > 3. * p[1]), "{errors:?}");
+        assert!(errors[2] <= 1e-7, "{errors:?}");
+    }
+}

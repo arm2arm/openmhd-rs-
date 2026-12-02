@@ -7,6 +7,7 @@ use super::{Image3, Tensor3, Vec3};
 use bounds::Bound as B;
 use galaxy_types::CellId;
 use qr::{Qr, length};
+use std::collections::BTreeMap;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum FitOrder3 {
@@ -86,6 +87,7 @@ pub struct PointFit3 {
     weights: Vec<f64>,
     triangular: Vec<Vec<f64>>,
     map: Vec<Vec<f64>>,
+    metric_support: bool,
 }
 
 fn basis(d: Vec3) -> [f64; 10] {
@@ -124,7 +126,24 @@ impl PointFit3 {
     pub fn build(
         order: FitOrder3,
         volume: f64,
+        samples: Vec<StencilSample3>,
+    ) -> Result<Self, FitError3> {
+        Self::build_on_support(order, volume, samples, None)
+    }
+
+    pub(super) fn metric_quadratic(
+        volume: f64,
+        samples: Vec<StencilSample3>,
+        gaps: &BTreeMap<SampleKey3, f64>,
+    ) -> Result<Self, FitError3> {
+        Self::build_on_support(FitOrder3::Quadratic, volume, samples, Some(gaps))
+    }
+
+    fn build_on_support(
+        order: FitOrder3,
+        volume: f64,
         mut samples: Vec<StencilSample3>,
+        metric_gaps: Option<&BTreeMap<SampleKey3, f64>>,
     ) -> Result<Self, FitError3> {
         let p = order.columns();
         let n = samples.len();
@@ -134,7 +153,7 @@ impl PointFit3 {
         if n <= p {
             return Err(FitError3::InsufficientSamples);
         }
-        if n > 256 {
+        if n > if metric_gaps.is_some() { 4096 } else { 256 } {
             return Err(FitError3::SampleLimit);
         }
         samples.sort_by_key(|s| s.key);
@@ -148,22 +167,45 @@ impl PointFit3 {
         let mut weights = Vec::with_capacity(n);
         for sample in &samples {
             let d = sample.displacement;
-            let db = d.map(B::point);
-            if d.iter().any(|a| !a.is_finite()) || d == [0.; 3] {
+            if d.iter().any(|a| !a.is_finite()) || (metric_gaps.is_none() && d == [0.; 3]) {
                 return Err(FitError3::InvalidSample);
             }
-            let (w, wb) = match order {
-                FitOrder3::Linear => {
-                    let a = sample.face_area.ok_or(FitError3::InvalidSample)?;
-                    (a, B::point(a))
-                }
-                FitOrder3::Quadratic => (1. / length(&d), B::point(1.).div(B::norm(&db))),
+            let db = if metric_gaps.is_some() {
+                d.map(|v| {
+                    if v == 0. {
+                        B::point(0.)
+                    } else {
+                        B(v.next_down(), v.next_up())
+                    }
+                })
+            } else {
+                d.map(B::point)
             };
-            if !w.is_finite() || w <= 0. {
+            let (sw, sb) = if let Some(gaps) = metric_gaps {
+                let gap = *gaps.get(&sample.key).ok_or(FitError3::InvalidSample)?;
+                let scaled_r = B::norm(&db).div(hb.mul(B::point(4.)));
+                let possible = B::point(1.).sub(scaled_r.mul(scaled_r));
+                let nonnegative = B(possible.0.max(0.), possible.1.min(1.));
+                if !(0. < gap && gap <= 1.) || nonnegative.0 > nonnegative.1 {
+                    return Err(FitError3::InvalidSample);
+                }
+                (gap * gap, nonnegative.mul(nonnegative))
+            } else {
+                let (w, wb) = match order {
+                    FitOrder3::Linear => {
+                        let a = sample.face_area.ok_or(FitError3::InvalidSample)?;
+                        (a, B::point(a))
+                    }
+                    FitOrder3::Quadratic => (1. / length(&d), B::point(1.).div(B::norm(&db))),
+                };
+                if !w.is_finite() || w <= 0. {
+                    return Err(FitError3::InvalidSample);
+                }
+                (w.sqrt(), wb.sqrt())
+            };
+            if sw <= 0. || !sw.is_finite() {
                 return Err(FitError3::InvalidSample);
             }
-            let sw = w.sqrt();
-            let sb = wb.sqrt();
             weights.push(sw);
             let x = basis(d.map(|v| v / h));
             let xb = basis_bounds(db.map(|v| v.div(hb)));
@@ -210,6 +252,7 @@ impl PointFit3 {
             weights,
             triangular: qr.triangular,
             map,
+            metric_support: metric_gaps.is_some(),
         })
     }
 

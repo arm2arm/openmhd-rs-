@@ -5,6 +5,9 @@ use super::{Boundary3, Domain3, Image3, ValidatedGeometry3, Vec3};
 pub use galaxy_types::CellId;
 use std::collections::{BTreeMap, BTreeSet};
 
+mod metric;
+pub use metric::MetricSupport3;
+
 #[derive(Debug, Clone, Copy)]
 pub struct OperatorCell3 {
     pub id: CellId,
