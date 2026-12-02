@@ -35,21 +35,46 @@ def endpoint_cells(body):
 def records(body, native, review, clock):
     case = native["case"]
     level,cap = case["event_level"],case["cap_count"]
-    steps = 1 << level
-    expected = [b"m2c-oblique-metric-event-window-v1", case["wave"].capitalize().encode(),
-                b"512",b"4",str(cap).encode(),str(level).encode()]
+    owners, threads = case["n"]**3, case["threads"]
+    checkpoint = review["schema"] == "m2c-oblique-metric-checkpoint-review-v1"
+    tag = b"m2c-oblique-metric-event-checkpoint-v1" if checkpoint else b"m2c-oblique-metric-event-window-v1"
+    expected = [tag, case["wave"].capitalize().encode(), str(owners).encode(),
+                str(threads).encode(), str(cap).encode(), str(level).encode()]
     stream = RawLines(body)
-    require(stream.line().split()==expected and review["intervals"]==steps
-            and review["compulsory_face_samples"]==3036,"exact scope of the independent window review")
-    schedule = regular_schedule(clock,cap,level)
-    initial = snapshot_bytes(stream,0,512,0.)
-    scales = tuple(map(Fraction,initial_scales(review["initial"]["gas"])))
+    require(stream.line().split()==expected, "exact independently reviewed window header")
+    if checkpoint:
+        from review_checkpoint_window import read_interval, read_schedule, schedule_identity
+
+        start = review["clock"]["start"]
+        initial = snapshot_bytes(stream,0,owners,start)
+        catalog_owners = {key.decode("ascii") for key in endpoint_cells(initial)}
+        schedule = read_schedule(stream,case,catalog_owners,start,review["parent_sha256"])
+        steps = schedule["counts"][level]
+        require(schedule_identity(schedule)==review["clock"] and steps==review["intervals"]
+                and schedule["components"]==review["compulsory_face_samples"],
+                "same independently reviewed physical clock and witnesses")
+        baseline = review["initial_gas"]
+    else:
+        steps = 1 << level
+        require(owners==512 and threads==4 and review["intervals"]==steps
+                and review["compulsory_face_samples"]==3036, "exact original regular-shear review")
+        schedule = regular_schedule(clock,cap,level)
+        schedule.update(duration=schedule["cap"],end=schedule["cap"])
+        initial = snapshot_bytes(stream,0,owners,0.)
+        baseline = review["initial"]["gas"]
+    scales = tuple(map(Fraction,initial_scales(baseline)))
     field = Fraction(math.hypot(1.,AMPLITUDE))
-    duration = Fraction(schedule["cap"])
+    duration = Fraction(schedule["duration"])
     yield dict(level=level,initial=sha(initial),ticks=schedule["ticks"],duration=duration,
-               scales=scales+(field,)*3+(duration,))
+               intervals=steps,plan_sha256=schedule.get("plan_sha256"),scales=scales+(field,)*3+(duration,))
+    end = 0
     for index in range(1,steps+1):
-        begin,end,time,h = event_interval(stream.line(),schedule,index,level)
+        row = stream.line()
+        if checkpoint:
+            begin = end
+            end,time,h,_ = read_interval(row.split(),schedule,level,begin)
+        else:
+            begin,end,time,h = event_interval(row,schedule,index,level)
         stages = event_stage_pair([stream.line().split(),stream.line().split()])
         faces = {}
         for _ in range(stages["corrector"]["faces"]):
@@ -58,18 +83,24 @@ def records(body, native, review, clock):
             key = face_key(row)
             require(key not in faces,"one physical face per complete interval")
             faces[key] = terms
-        snapshot = snapshot_bytes(stream,index,512,time)
+        snapshot = snapshot_bytes(stream,index,owners,time)
         cells = endpoint_cells(snapshot) if end==schedule["ticks"] else {}
         yield Step(begin,end,Fraction(h),faces,cells)
     footer = stream.line().split()
     require(len(footer)==4 and footer[:3]==[b"EVENT_WINDOW_END",str(steps).encode(),str(schedule["ticks"]).encode()]
-            and number(footer[3])==schedule["cap"],"the reviewed terminal endpoint")
+            and number(footer[3])==schedule["end"],"the reviewed terminal endpoint")
+    if checkpoint:
+        state = review["checkpoint"]
+        require(stream.line().split()==[b"EVENT_CHECKPOINT",str(case["window"]).encode(),
+                str(state["bytes"]).encode(),state["sha256"].encode()],
+                "same independently reviewed checkpoint receipt")
     stream.finish(native)
 
 
 def compare(coarse, fine):
     a,b = next(coarse),next(fine)
-    require(a["level"]+1 == b["level"] and all(a[k]==b[k] for k in ("initial","ticks","duration","scales")),
+    require(a["level"]+1 == b["level"] and all(a.get(k)==b.get(k)
+            for k in ("initial","ticks","duration","scales","plan_sha256")),
             "adjacent levels of one immutable physical path")
     exchange = ExchangeDifference(a["scales"],a["duration"]/a["ticks"])
     counts = [0,0]
@@ -85,7 +116,7 @@ def compare(coarse, fine):
             previous = f.right
             counts[1] += 1
     require(c is not None and f is not None and next(fine,None) is None
-            and previous==a["ticks"] and counts==[1 << a["level"],1 << b["level"]],
+            and previous==a["ticks"] and counts==[row.get("intervals",1 << row["level"]) for row in (a,b)],
             "both exact complete windows")
     state = end_difference(c.cells,f.cells,a["scales"])
     fields = exchange.finish()
@@ -103,11 +134,15 @@ def original(root, role, pin):
         require(sha(raw)==pin[n+"_sha256"],"same original "+role+" "+n)
         items[n] = json.loads(raw)
     native,review = items["native"],items["review"]
-    require(review["schema"]=="m2c-oblique-metric-event-window-review-v1" and review["passed"] is True
+    require(review["schema"] in ("m2c-oblique-metric-event-window-review-v1","m2c-oblique-metric-checkpoint-review-v1")
+            and review["passed"] is True
             and review["workflow"]==pin["workflow"] and native["case"]==review["case"]
             and native["stdout_sha256"]==review["raw_sha256"]==pin["stdout_sha256"]
             and native["returncode"]==0 and native["timed_out"] is False,
             "independently reviewed original native output")
+    if review["schema"]=="m2c-oblique-metric-checkpoint-review-v1":
+        require(review["checkpoint"]["sha256"]==pin["checkpoint_sha256"],
+                "same independently reviewed checkpoint")
     return directory/"native.gz",native,review
 
 
@@ -118,14 +153,17 @@ def main():
     args = parser.parse_args()
     root = args.inputs
     pins = json.loads((root/"pair.json").read_bytes())
-    raw = (root/"clock.gz").read_bytes()
-    require(sha(raw)==pins["clock_sha256"],"same published witness clock")
-    clock = gzip.decompress(raw)
     c,f = (original(root,name,pins[name]) for name in ("coarse","fine"))
+    require(c[2]["schema"]==f[2]["schema"],"same independent review schema")
+    clock = None
+    if c[2]["schema"]=="m2c-oblique-metric-event-window-review-v1":
+        raw = (root/"clock.gz").read_bytes()
+        require(sha(raw)==pins["clock_sha256"],"same published witness clock")
+        clock = gzip.decompress(raw)
     cases = [v[1]["case"] for v in (c,f)]
     invariant = lambda case: {k:v for k,v in case.items() if k not in ("args","event_level")}
     require(invariant(cases[0])==invariant(cases[1])
-            and cases[0]["args"][:-1]==cases[1]["args"][:-1]
+            and cases[0]["args"][:5]+cases[0]["args"][6:]==cases[1]["args"][:5]+cases[1]["args"][6:]
             and pins["coarse"]["workflow"]!=pins["fine"]["workflow"]
             and pins["coarse"]["reviewer"]!=pins["fine"]["reviewer"],
             "separate same-build original trials and independent reviews")

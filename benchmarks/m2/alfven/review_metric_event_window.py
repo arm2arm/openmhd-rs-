@@ -80,14 +80,16 @@ def snapshot_bytes(stream, step, owners, physical_time):
     return header + b"".join(rows)
 
 
-def measure_snapshot(body, origin, velocity, step, physical_time, parallel, workers, baseline=None, scales=None):
+def measure_snapshot(body, origin, velocity, step, physical_time, parallel, workers, baseline=None, scales=None,
+                     *, n=8, anchor=None):
     stream = RawLines(io.BytesIO(body))
     snapshot_header(stream.line(), step, len(origin), physical_time)
-    points, windings, totals = positions(stream, origin, velocity, step, Fraction(physical_time))
+    start, winding, elapsed = (origin, None, Fraction(physical_time)) if anchor is None else anchor
+    points, windings, totals = positions(stream, start, velocity, step, elapsed, starting_winding=winding)
     require(not stream.line(), "exact measured owner and winding inventory")
     if baseline is None:
         baseline, scales = totals, initial_scales(totals)
-    geometry = PeriodicCover(8, points, original=origin, winding=windings)
+    geometry = PeriodicCover(n, points, original=origin, winding=windings)
     stream = RawLines(io.BytesIO(body))
     areas = {}
 

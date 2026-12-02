@@ -125,7 +125,7 @@ def snapshot_header(line, step, owners, time):
     return faces
 
 
-def positions(stream, original, velocity, step, elapsed):
+def positions(stream, original, velocity, step, elapsed, *, starting_winding=None):
     points, windings = {}, {}
     mass = [array("d") for _ in range(5)]
     row = stream.line()
@@ -134,10 +134,16 @@ def positions(stream, original, velocity, step, elapsed):
         require(len(fields) == 40 and fields[:2] == [b"CELL", owner.encode()], "native owner or cell width")
         w = tuple(map(int, fields[2:5]))
         p = tuple(F(number(x)) for x in fields[5:8])
+        anchor = (0, 0, 0) if starting_winding is None else starting_winding[owner]
         if step == 0:
-            require(w == (0,0,0) and p == start, owner+" different original generator")
-        else:
+            require(w == anchor and p == start, owner+" different original generator")
+        elif starting_winding is None:
             check_motion(owner, p, w, start, velocity[owner], elapsed, step)
+        else:
+            require(all(-(1 << 63) <= axis < (1 << 63) for axis in w), owner+" invalid winding")
+            relative = tuple(axis - prior for axis, prior in zip(w, anchor))
+            # The frozen trajectory multiplies one displacement from this anchor.
+            check_motion(owner, p, relative, start, velocity[owner], elapsed, 1)
         points[owner], windings[owner] = p,w
         for bucket, token in zip(mass, fields[12:17]):
             bucket.append(number(token))
