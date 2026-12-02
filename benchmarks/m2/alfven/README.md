@@ -285,6 +285,14 @@ mesh velocity. The sum of the geometry, raw and screened rates
 describes the initial candidate update. The finite-volume target is
 reported separately. [Rate comparison](review_induction_rates.py)
 
+Each Krylov iteration in the screened induction solve applies the shared-face
+curl and its volume-weighted transpose. The curl evaluates one output cell
+per sparse row. The transpose stores the incoming row and term indices in
+the original accumulation order so its output cells can run independently
+on the same Rayon team. Both actions keep their per-cell sums in order, and
+the Krylov dot products still reduce in cell order.
+[Screened curl and the binary64 comparison control](../../../crates/mhd-vector-pot/src/moving3/projection.rs)
+
 ### Geometry over the timestep
 
 The fixed-support certificate follows each exact vertex of the initial cell

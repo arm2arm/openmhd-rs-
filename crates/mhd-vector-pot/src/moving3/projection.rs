@@ -4,9 +4,14 @@ use mhd_core::cross;
 
 pub(super) struct ScreenedCurl {
     rows: Vec<Vec<(usize, Vec3)>>,
+    // Each entry addresses a row and a term in that row. Keep incoming
+    // entries in ascending row order, exactly as in the original scatter.
+    transpose: Vec<Vec<[u32; 2]>>,
     volumes: Vec<f64>,
     diagonal: Vec<Vec3>,
 }
+
+const CELL_GRAIN: NonZeroUsize = NonZeroUsize::new(64).unwrap();
 
 fn inner(a: &[Vec3], b: &[Vec3]) -> f64 {
     a.iter().zip(b).map(|(&x, &y)| dot(x, y)).sum()
@@ -33,13 +38,15 @@ impl ScreenedCurl {
             }
         }
         let mut diagonal = vec![[0.; 3]; volumes.len()];
-        let rows = cell_rows
+        let mut incoming = vec![0; volumes.len()];
+        let rows: Vec<Vec<_>> = cell_rows
             .into_iter()
             .zip(&volumes)
             .map(|(row, &v)| {
                 row.into_iter()
                     .map(|(j, w)| {
                         let g = w.map(|x| x / v);
+                        incoming[j] += 1;
                         for (k, d) in diagonal[j].iter_mut().enumerate() {
                             *d += v * (g[(k + 1) % 3].powi(2) + g[(k + 2) % 3].powi(2));
                         }
@@ -56,30 +63,37 @@ impl ScreenedCurl {
         {
             return Err("screened curl has a nonfinite or poorly scaled column".into());
         }
+        let mut transpose: Vec<_> = incoming.into_iter().map(Vec::with_capacity).collect();
+        for (i, row) in rows.iter().enumerate() {
+            let i = u32::try_from(i)?;
+            for (term, &(j, _)) in row.iter().enumerate() {
+                transpose[j].push([i, u32::try_from(term)?]);
+            }
+        }
         Ok(Self {
             rows,
+            transpose,
             volumes,
             diagonal,
         })
     }
     fn curl(&self, x: &[Vec3]) -> Vec<Vec3> {
-        self.rows
-            .iter()
-            .map(|row| {
-                row.iter()
-                    .fold([0.; 3], |s, &(j, g)| add(s, cross(g, x[j])))
-            })
-            .collect()
+        moving_mesh::parallel::map_indexed(self.rows.len(), CELL_GRAIN, |i| {
+            self.rows[i]
+                .iter()
+                .fold([0.; 3], |s, &(j, g)| add(s, cross(g, x[j])))
+        })
     }
     fn dual(&self, x: &[Vec3]) -> Vec<Vec3> {
-        let mut y = vec![[0.; 3]; x.len()];
-        for ((row, &b), &v) in self.rows.iter().zip(x).zip(&self.volumes) {
-            let weighted = b.map(|x| v * x);
-            for &(j, g) in row {
-                y[j] = add(y[j], cross(weighted, g));
-            }
-        }
-        y
+        let weighted = moving_mesh::parallel::map_indexed(self.rows.len(), CELL_GRAIN, |i| {
+            x[i].map(|b| self.volumes[i] * b)
+        });
+        moving_mesh::parallel::map_indexed(self.transpose.len(), CELL_GRAIN, |j| {
+            self.transpose[j].iter().fold([0.; 3], |sum, &[i, term]| {
+                let i = i as usize;
+                add(sum, cross(weighted[i], self.rows[i][term as usize].1))
+            })
+        })
     }
     fn normal(&self, x: &[Vec3]) -> Vec<Vec3> {
         self.dual(&self.curl(x))
@@ -172,7 +186,65 @@ impl ScreenedCurl {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use moving_mesh::parallel::{team_size, with_threads};
     use moving_mesh::three_d::fit::SampleKey3;
+
+    #[test]
+    fn screened_curl_parallel_solve_preserves_scatter_and_serial_words() {
+        const N: usize = 8;
+        let sites: Vec<_> = (0..N.pow(3))
+            .map(|i| Generator3 {
+                id: SampleKey3::from_words(19, i as u64, Image3::ZERO).owner,
+                position: [i / (N * N), (i / N) % N, i % N].map(|q| (q as f64 + 0.5) / N as f64),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let mesh = HalfSpaceOracle3::try_supported_product(domain, &sites)
+            .unwrap()
+            .unwrap();
+        let op = SharedFaceCurl3::from_validated(mesh.geometry()).unwrap();
+        let cached = ScreenedCurl::new(&op).unwrap();
+        let input: Vec<Vec3> = (0..sites.len())
+            .map(|i| std::array::from_fn(|k| (((37 * i + 13 * k) % 199) as f64 - 97.) / 31.))
+            .collect();
+        let mut scatter = vec![[0.; 3]; input.len()];
+        let mut serial_curl = Vec::new();
+        for (i, row) in cached.rows.iter().enumerate() {
+            let weighted = input[i].map(|x| cached.volumes[i] * x);
+            let mut field = [0.; 3];
+            for &(j, g) in row {
+                scatter[j] = add(scatter[j], cross(weighted, g));
+                field = add(field, cross(g, input[j]));
+            }
+            serial_curl.push(field);
+        }
+        let words =
+            |values: &[Vec3]| -> Vec<_> { values.iter().flatten().map(|x| x.to_bits()).collect() };
+        let (serial_correction, serial_report) = cached.correction(&input, 1. / 32.).unwrap();
+        assert!(serial_report.iterations > 0);
+        for threads in [1, 2] {
+            with_threads(threads, || {
+                assert_eq!(team_size(), threads);
+                assert_eq!(words(&cached.dual(&input)), words(&scatter));
+                assert_eq!(words(&cached.curl(&input)), words(&serial_curl));
+                let (correction, report) = cached.correction(&input, 1. / 32.).unwrap();
+                assert_eq!(words(&correction), words(&serial_correction));
+                assert_eq!(report.iterations, serial_report.iterations);
+                assert_eq!(report.rhs_norm.to_bits(), serial_report.rhs_norm.to_bits());
+                assert_eq!(
+                    report.true_residual.to_bits(),
+                    serial_report.true_residual.to_bits()
+                );
+            })
+            .unwrap();
+        }
+    }
+
     #[test]
     fn moving_screen_matches_independent_face_actions_and_normal_residual() {
         let sites: Vec<_> = include_str!("../../tests/fixtures/m2c_shared_jitter.bits")
