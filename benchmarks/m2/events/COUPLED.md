@@ -305,6 +305,16 @@ compact level-9 packet records the hash of the full trace held for the
 three-level replay. [Level 8](../../../tests/reference/m2c_oblique_wave/c02-guarded-level8-6373b4b620/verification.json) ·
 [Level 9](../../../tests/reference/m2c_oblique_wave/c02-guarded-level9-6373b4b620/verification.json).
 
+The finest trajectory completed 1,277 physical intervals. Its largest
+relative volume defect was $4.15\times10^{-15}$ and its largest scaled
+face-exchange reconstruction error was $2.83\times10^{-22}$.
+The independent reduction passed both paired comparisons and checked
+all 246 declared face components. The maximum scaled signed or absolute
+exchange difference including the clock bound fell from
+$3.80\times10^{-7}$ to $9.51\times10^{-8}$ against the $10^{-4}$
+limit. The separate exact face census is pending.
+[Three complete branch receipts and independent paired decisions](../../../tests/reference/m2c_oblique_wave/c02-p28-three-level-review-6373b4b620/verification.json)
+
 The independent P28 face census uses its single moving site and the
 64 stationary quarter-grid centers. Those centers bound the stationary
 Voronoi covering radius by $\sqrt{3}/8$. A moving image can affect a

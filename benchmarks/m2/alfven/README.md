@@ -607,6 +607,23 @@ and permits comparisons across thread counts before a full-period
 allocation. The final magnetic error and spatial order use the separate
 full-period outputs.
 
+All six short runs completed and the fixed $16^3$ full-period replay
+reproduced the archived native bytes. The paired short runs matched
+checkpoint digests and stage words across their thread layouts.
+
+| Mesh | Threads | Time for four accepted steps |
+| --- | ---: | ---: |
+| Fixed $32^3$ | 1 / 4 | 24.60 / 14.56 s |
+| Fixed $64^3$ | 4 / 8 | 117.94 / 93.68 s |
+| Rigid $64^3$ | 4 / 8 | 369.59 / 287.25 s |
+
+These are wall times from the individual REANA allocations. The first
+fixed travelling $64^3$ period uses eight threads, 32 GiB and the
+registered $T/1024$ cap. The slower measured rigid steps project
+beyond the full-period 12-hour allocation. Each ladder uses one frozen
+executable for all four resolutions.
+[Measured calibrations, byte replay and first full-period release](../../../tests/reference/m2c_oblique_wave/c02-parallel-stage-calibration-e2c7f5f8c6/verification.json)
+
 ### Geometry over the timestep
 
 The fixed-support certificate follows each exact vertex of the initial cell
