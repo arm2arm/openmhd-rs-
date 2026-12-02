@@ -15,36 +15,33 @@ from review_evolution import RawLines, initial_scales, positions, snapshot, snap
 from review_initial import BUDGET_LIMIT, LOCAL_LIMIT, MEAN_LIMIT, maximum, number, require
 
 VOLUME_LIMIT = 1e-12
+AREA_LIMIT = 1e-10
 SOLVE_LIMIT = 1e-11
 EXCHANGE_ROUNDOFF = 64 * 2.0**-52
 
 
-def area(vertices):
+def area(encoded_vertices):
+    # The independent clipper supplies exact rational vertices in one chart.
+    # Round their oriented area components only after summing the fan.
+    vertices = [tuple(map(Fraction, v.split(","))) for v in encoded_vertices.decode("ascii").split(";")]
     origin = vertices[0]
     vectors = [tuple(x - a for x, a in zip(p, origin)) for p in vertices[1:]]
     components = (
-        math.fsum(u[j] * v[k] - u[k] * v[j] for u, v in zip(vectors, vectors[1:]))
+        sum(u[j] * v[k] - u[k] * v[j] for u, v in zip(vectors, vectors[1:]))
         for j, k in ((1, 2), (2, 0), (0, 1))
     )
-    return math.hypot(*components) / 2
+    return math.hypot(*(float(c) for c in components)) / 2
 
 
-def geometry_fields(raw):
-    cells, faces = {}, {}
+def cell_fields(raw):
+    cells = {}
     for row in map(bytes.split, raw.splitlines()):
         if row[0] == b"CELL":
             owner = row[1].decode("ascii")
             require(len(row) == 40 and owner not in cells, "unique exported cell")
             values = list(map(number, row[5:]))
             cells[owner] = (values[6], values[7:12], values[16:19])
-        elif row[0] == b"POLYGON" and row[3] == b"1":
-            key = (row[1].decode("ascii"), row[4].decode("ascii"), tuple(map(int, row[5:8])))
-            points = list(map(number, row[9:]))
-            require(len(points) == 3 * int(row[8]) and key not in faces, "unique canonical polygon")
-            face_area = area([points[i:i + 3] for i in range(0, len(points), 3)])
-            require(face_area > 0, "degenerate canonical polygon")
-            faces[key] = face_area
-    return cells, faces
+    return cells
 
 
 def exchange_error(values, dt):
@@ -63,9 +60,9 @@ def exchange_error(values, dt):
     return error
 
 
-def measure_ledger(rows, before, after, dt, scales):
-    a, left_faces = geometry_fields(before)
-    b, right_faces = geometry_fields(after)
+def measure_ledger(rows, before, after, faces, dt, scales):
+    a, b = map(cell_fields, (before, after))
+    left_faces, right_faces = faces
     require(a.keys() == b.keys(), "same lifted owners on the first step")
     available = left_faces.keys() | right_faces.keys()
     seen = set()
@@ -83,7 +80,7 @@ def measure_ledger(rows, before, after, dt, scales):
         for reported, faces, rate in ((v[0], left_faces, v[6:14]), (v[1], right_faces, v[14:22])):
             if key in faces:
                 require(reported > 0, "positive face suppressed in a physical stage")
-                area_error = max(area_error, abs(reported - faces[key]))
+                area_error = max(area_error, abs(reported - faces[key]) / faces[key])
             else:
                 require(reported == 0 and not any(rate), "absent face has a physical stage rate")
         face_error = max(face_error, exchange_error(v, dt))
@@ -94,7 +91,7 @@ def measure_ledger(rows, before, after, dt, scales):
                 predictor[owner].append(-sign * v[38])
                 for bucket, face in zip(corrector[owner], v[46:54]):
                     bucket.append(-sign * face)
-    require(seen == available and area_error <= LOCAL_LIMIT, "complete face union and independently recomputed areas")
+    require(seen == available and area_error <= AREA_LIMIT, "complete face union and independent relative area bound")
 
     volume_error = [0.0, 0.0]
     gas_error = target_error = 0.0
@@ -119,7 +116,7 @@ def measure_ledger(rows, before, after, dt, scales):
     volume_total = math.fsum(v[0] for v in b.values())
     target_mean = [math.fsum(col) / volume_total for col in target_sums]
     return dict(preexisting=len(left_faces), endpoint=len(right_faces), union=len(seen),
-                born=len(right_faces.keys() - left_faces.keys()), area_error=area_error, exchange_error=face_error,
+                born=len(right_faces.keys() - left_faces.keys()), relative_area_error=area_error, exchange_error=face_error,
                 relative_volume_error=volume_error, normalized_cell_gas_error=gas_error,
                 predictor_min_density=density_predictor, target_mean=target_mean, max_target_field_difference=target_error)
 
@@ -184,21 +181,30 @@ def measure(raw, catalog, case, native, workers):
         windings.append(w)
         baselines.append(gas)
     scales = initial_scales(baselines[0])
-    physical = measure_ledger(records[3:], initial, final, dt, scales)
+    parallel = {"standing": 1, "travelling": 0}[case["wave"]]
+    summaries, face_areas = [], []
+    for i, (body, time) in enumerate(zip((initial, final), times)):
+        stream = RawLines(io.BytesIO(body))
+        cover = PeriodicCover(case["n"], points[i], original=origin, winding=windings[i])
+        areas = {}
+
+        def observe_face(key, vertices):
+            weight = area(vertices)
+            require(key not in areas and weight > 0 and math.isfinite(weight), "positive exact reference face area")
+            areas[key] = weight
+
+        result = snapshot(stream, cover, workers, i, time, parallel, baselines[0], scales, observe_face=observe_face)
+        require(not stream.line() and result["gas_budget"] <= BUDGET_LIMIT
+                and result["scaled_mean_drift"] <= MEAN_LIMIT
+                and min(result["minimum_pressure"], result["minimum_density"]) > 0, "independent endpoint physical gates")
+        require(len(areas) == result["faces"], "exact area coverage of each endpoint")
+        summaries.append(result)
+        face_areas.append(areas)
+    physical = measure_ledger(records[3:], initial, final, face_areas, dt, scales)
     require(physical["born"] > 0 and all(s["faces"] == physical["union"] for s in stages.values())
             and abs(physical["predictor_min_density"] - stages["predictor"]["min_density"]) <= LOCAL_LIMIT
             and math.dist(physical["target_mean"], GUIDE) / math.hypot(1, AMPLITUDE) <= MEAN_LIMIT,
             "born faces, reconstructed predictor density or conservative target mean")
-    parallel = {"standing": 1, "travelling": 0}[case["wave"]]
-    summaries = []
-    for i, (body, time) in enumerate(zip((initial, final), times)):
-        stream = RawLines(io.BytesIO(body))
-        cover = PeriodicCover(case["n"], points[i], original=origin, winding=windings[i])
-        result = snapshot(stream, cover, workers, i, time, parallel, baselines[0], scales)
-        require(not stream.line() and result["gas_budget"] <= BUDGET_LIMIT
-                and result["scaled_mean_drift"] <= MEAN_LIMIT
-                and min(result["minimum_pressure"], result["minimum_density"]) > 0, "independent endpoint physical gates")
-        summaries.append(result)
     accepted = summaries[1]
     require(maximum(accepted["volume_mean_B"], stages["corrector"]["mean"]) <= LOCAL_LIMIT
             and abs(accepted["minimum_density"] - stages["corrector"]["min_density"]) <= LOCAL_LIMIT
@@ -208,6 +214,9 @@ def measure(raw, catalog, case, native, workers):
 
 
 def control():
+    sliver = b"1,0,1;1152921504606846977/1152921504606846976,0,1;1,1,1"
+    require(float(1 + Fraction(1, 1 << 60)) == 1.0 and area(sliver) == 2.0**-61,
+            "independent exact face area survives rounded vertex coincidence")
     # Components have distinct signed rates. The second sample sees a birth.
     old, new = [0.] * 8, [float(i - 3) for i in range(8)]
     p, c = [0.] * 8, [0.03125] * 8
@@ -243,7 +252,7 @@ def main():
         case = native["case"]
         require(case["source"] == origin["source"] and case["build"] == origin["build"], "native source and build")
         result = measure(gzip.decompress(compressed), catalog, case, native, 2)
-        summary = dict(schema="m2c-oblique-metric-event-step-review-v1", origin=origin, case=case, passed=True,
+        summary = dict(schema="m2c-oblique-metric-event-step-review-v2", origin=origin, case=case, passed=True,
                        whole_C02=False, **result)
     with args.output.open("x") as out:
         json.dump(summary, out, sort_keys=True, indent=2, allow_nan=False)

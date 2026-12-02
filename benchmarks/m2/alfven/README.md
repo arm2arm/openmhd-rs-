@@ -571,7 +571,11 @@ from the exact fan anchor on such faces. Each of these displacements is
 rounded directly. The registered first shear knot is also a separate
 regression. It checks that the original rounded computation collapses
 at least one triangle, the retained areas recover the same face area,
-and the oriented area rates close around every cell.
+and the oriented area rates close around every cell. The independent
+reader also integrates the exact rational polygons. It compares every
+positive face area within $10^{-10}$ relative error before checking
+its flux. The separate thin-triangle control covers identical rounded
+vertices with a nonzero exact area.
 
 ### Measuring an evolved wave on its final mesh
 

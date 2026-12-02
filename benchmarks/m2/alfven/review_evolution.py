@@ -201,7 +201,7 @@ def compare_cell(z, cell, rotation, time, parallel):
     return math.dist(z[16:19],ref["magnetic"]), math.dist(z[12:15],a)
 
 
-def snapshot(stream, cover, workers, step, time, parallel, baseline, scales):
+def snapshot(stream, cover, workers, step, time, parallel, baseline, scales, *, observe_face=None):
     nfaces = snapshot_header(stream.line(),step,len(cover.points),time)
     seen = bytearray(nfaces)
     pending = {}
@@ -218,6 +218,8 @@ def snapshot(stream, cover, workers, step, time, parallel, baseline, scales):
         volume_hi += quotient+bool(remainder)
         for key, sign, data in exact_faces:
             pairs.add(key,sign,data)
+            if observe_face is not None and sign == 1:
+                observe_face(key, data)
         owner = cell["id"]
         fields = stream.line().split()
         require(len(fields)==40 and fields[:2]==[b"CELL",owner.encode()] and tuple(map(int,fields[2:5]))==cover.winding[owner],
