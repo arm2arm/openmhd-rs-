@@ -255,6 +255,18 @@ screened correction per unit time and finite-volume target reconstructed
 from the stored stage defect. The state and mesh stay at time zero during
 this calculation.
 
+The independent rate comparison first checks that the generator positions,
+volumes and both magnetic fields match the already reviewed initial
+snapshot bit for bit. It projects each diagnostic rate onto the current
+transverse magnetic mode. For the complex field $b=B_2+iB_1$ after
+subtracting the guide field, the fitted coefficient is
+$\sum_i V_i\dot b_i\overline b_i/\sum_i V_i|b_i|^2$. Its real part is
+the initial fractional amplitude rate and its imaginary part is the
+phase rate. The reference phase rate includes the prescribed rigid
+mesh velocity. The sum of the geometry, raw and screened rates
+describes the initial candidate update. The finite-volume target is
+reported separately. [Rate comparison](review_induction_rates.py)
+
 ### Geometry over the timestep
 
 The fixed-support certificate follows each exact vertex of the initial cell
