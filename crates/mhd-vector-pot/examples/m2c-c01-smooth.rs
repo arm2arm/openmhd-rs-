@@ -28,7 +28,22 @@ fn plane(axis: usize, j: usize, n: usize) -> [f64; 2] {
     [center, speed]
 }
 
-fn run(n: usize, steps: u32) -> Result<()> {
+fn cfl_ladder_steps(requested: u32, limit: f64) -> Result<u32> {
+    if !limit.is_finite() || limit <= 0. {
+        return Err("invalid initial C01 CFL limit".into());
+    }
+    let mut factor = 1_u32;
+    while 1. / (100. * f64::from(factor)) > 0.5 * limit {
+        factor = factor
+            .checked_mul(2)
+            .ok_or("C01 subdivision factor overflow")?;
+    }
+    requested
+        .checked_mul(factor)
+        .ok_or_else(|| "C01 interval count overflow".into())
+}
+
+fn run(n: usize, requested: u32, cfl_ladder: bool) -> Result<()> {
     let mut sites = Vec::with_capacity(n.pow(3));
     let mut motion = BTreeMap::new();
     for i in 0..n.pow(3) {
@@ -68,8 +83,22 @@ fn run(n: usize, steps: u32) -> Result<()> {
             })
         },
     )?;
+    let initial_limit = sim.timestep_limit();
+    let steps = if cfl_ladder {
+        cfl_ladder_steps(requested, initial_limit)?
+    } else {
+        requested
+    };
+    let clock_denominator = steps
+        .checked_mul(10)
+        .ok_or("C01 clock denominator overflow")?;
     let mut out = io::BufWriter::new(io::stdout().lock());
-    writeln!(out, "m2c-c01-smooth-v1 {n} {steps}")?;
+    if cfl_ladder {
+        write!(out, "m2c-c01-smooth-cfl-v2 {n} {requested} {steps}")?;
+        words(&mut out, [initial_limit])?;
+    } else {
+        writeln!(out, "m2c-c01-smooth-v1 {n} {steps}")?;
+    }
     let origin = sim.origin();
     let [x, y, z] = origin.winding.0;
     write!(out, "ORIGIN {x} {y} {z}")?;
@@ -99,7 +128,7 @@ fn run(n: usize, steps: u32) -> Result<()> {
         let left = right - 1;
         let old_time = sim.time();
         let start = sim.geometry().epoch();
-        let want = f64::from(right) / f64::from(10 * steps);
+        let want = f64::from(right) / f64::from(clock_denominator);
         let dt = want - old_time;
         let (report, predictor, ledger) = sim.step_with_face_ledger_and_predictor(dt)?;
         if sim.time() != want || ledger.interval() != [old_time, want] {
@@ -132,8 +161,10 @@ fn run(n: usize, steps: u32) -> Result<()> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let [n, steps, threads] = args.as_slice() else {
-        return Err("usage: m2c-c01-smooth N STEPS THREADS".into());
+    let (n, steps, threads, cfl_ladder) = match args.as_slice() {
+        [n, steps, threads] => (n, steps, threads, false),
+        [mode, n, steps, threads] if mode == "--cfl-ladder" => (n, steps, threads, true),
+        _ => return Err("usage: m2c-c01-smooth [--cfl-ladder] N STEPS THREADS".into()),
     };
     let n: usize = n.parse()?;
     let steps: u32 = steps.parse()?;
@@ -141,6 +172,21 @@ fn main() -> Result<()> {
     if !matches!(n, 4 | 8) || !matches!(steps, 10 | 20 | 40) || threads != 2 {
         return Err("expected the registered C01 grid, timestep count and threads".into());
     }
-    moving_mesh::parallel::with_threads(threads, || run(n, steps))??;
+    moving_mesh::parallel::with_threads(threads, || run(n, steps, cfl_ladder))??;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::cfl_ladder_steps;
+
+    #[test]
+    fn dyadic_cfl_refinement_preserves_nominal_step_ratios() {
+        assert_eq!(cfl_ladder_steps(10, 0.003).unwrap(), 80);
+        assert_eq!(cfl_ladder_steps(20, 0.003).unwrap(), 160);
+        assert_eq!(cfl_ladder_steps(40, 0.003).unwrap(), 320);
+        assert_eq!(cfl_ladder_steps(10, 0.005).unwrap(), 40);
+        assert!(cfl_ladder_steps(10, 0.).is_err());
+        assert!(cfl_ladder_steps(10, f64::NAN).is_err());
+    }
 }

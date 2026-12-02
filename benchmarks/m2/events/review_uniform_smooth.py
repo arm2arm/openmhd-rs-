@@ -141,9 +141,26 @@ def divergence(stream, row, state, faces, field_scale):
     return row,stats,error
 
 
-def inspect(stream, n, steps):
+def inspect(stream, n, steps, cfl_ladder=False):
     require(n in (4,8) and steps in (10,20,40), "registered smooth C01 selection")
-    require(fields(stream) == ["m2c-c01-smooth-v1",str(n),str(steps)], "trace header and selection")
+    header = fields(stream)
+    schedule = None
+    if cfl_ladder:
+        require(len(header) == 5 and header[:3] == ["m2c-c01-smooth-cfl-v2",str(n),str(steps)],
+                "CFL-refined trace header and selection")
+        actual = int(header[3])
+        limit = number(header[4])
+        factor, remainder = divmod(actual,steps)
+        require(0 < actual <= (2**32-1)//10 and remainder == 0 and factor > 0
+                and factor & (factor-1) == 0 and math.isfinite(limit) and limit > 0.,
+                "positive exact dyadic CFL subdivision")
+        reserve = 0.5 * limit
+        require(1. / (100*factor) <= reserve and (factor == 1 or 1. / (50*factor) > reserve),
+                "smallest dyadic subdivision under half the measured initial CFL bound")
+        schedule = dict(nominal_steps=steps, accepted_steps=actual, factor=factor, initial_cfl_limit=limit)
+        steps = actual
+    else:
+        require(header == ["m2c-c01-smooth-v1",str(n),str(steps)], "trace header and selection")
     origin = fields(stream)
     require(len(origin) == 10 and origin[0] == "ORIGIN", "actual initial auxiliary origin")
     initial_origin = [float(w)+number(x) for w,x in zip(map(int,origin[1:4]),origin[4:7])]
@@ -221,12 +238,15 @@ def inspect(stream, n, steps):
     require(deformed and history.intervals == steps, "measured volume changes and both stages at every interval")
     require(max_flux <= 1e-10 and max_origin <= GEOMETRY_TOLERANCE and max_gauge <= GEOMETRY_TOLERANCE,
             "uniform analytic face flux, auxiliary origin and gauge")
-    return dict(schema="m2c-c01-smooth-review-v1",n=n,steps=steps,end=0.1,passed=history.passed(),
+    result = dict(schema="m2c-c01-smooth-review-v1",n=n,steps=steps,end=0.1,passed=history.passed(),
                 stages=history.stages,min_volume=smallest,final_divergence=divergence_stats,
                 scaled_face_mean_divergence_replay_error=divergence_error,
                 max_scaled_analytic_face_flux_error=max_flux,max_origin_error=max_origin,max_gauge_error=max_gauge,
                 max_scaled_face_exchange_error=maxima[0],max_relative_volume_error=maxima[1],
                 max_scaled_cell_reconstruction_error=maxima[2])
+    if schedule is not None:
+        result.update(schema="m2c-c01-smooth-cfl-review-v2", schedule=schedule)
+    return result
 
 
 def main():
@@ -235,10 +255,11 @@ def main():
     cli.add_argument("n",type=int)
     cli.add_argument("steps",type=int)
     cli.add_argument("output",type=Path)
+    cli.add_argument("--cfl-ladder",action="store_true")
     args = cli.parse_args()
     open_stream = gzip.open if args.raw.suffix == ".gz" else Path.open
     with open_stream(args.raw,"rb") as stream:
-        result = inspect(stream,args.n,args.steps)
+        result = inspect(stream,args.n,args.steps,args.cfl_ladder)
     with args.output.open("xb") as out:
         out.write(encoded(result))
     return int(not result["passed"])

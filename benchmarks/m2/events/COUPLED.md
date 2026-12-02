@@ -173,6 +173,23 @@ The physical release follows F02.
 [Native fixture](../../../crates/mhd-vector-pot/examples/m2c-c01-smooth.rs) ·
 [Independent smooth review](review_uniform_smooth.py).
 
+### CFL-calibrated smooth selections
+
+The original fixed 10-, 20- and 40-interval selections returned five
+first-step CFL refusals. The 4³, 40-interval selection finished and passed
+independent replay to time 0.1. [Original results](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-original-smooth-results.json) ·
+[Captured native output and replay](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-original-smooth-evidence.tar.gz).
+
+The `--cfl-ladder` selection starts on the same product grids with the
+registered uniform material. It selects the smallest common power-of-two
+multiplier for which the coarsest interval uses at most half the measured
+initial solver CFL limit. Applying that multiplier to 10, 20 and 40 retains
+the twofold spacing between selections. Each native step still checks its
+actual CFL limits. The trace reports the original request, actual interval
+count and binary64 initial limit. The reviewer checks that schedule and
+replays every accepted interval through time 0.1. The revised campaign has
+its own build, schedule control and physical results.
+
 ## Oblique two-cell exchange control
 
 The six coordinate permutations of the 27-site irregular periodic fixture keep the physical state fixed in the laboratory. Each control advances one Heun step of duration $1/1024$ through the coupled solver with $\rho=p=1$, $\gamma=5/3$, $\mathbf v=(0.3,-0.2,0.4)$ and $\mathbf B=(0.2,0.1,-0.3)$. The mesh translates at $\mathbf w=(1/8,-1/4,1/16)$ and the gauge reference velocity is $\mathbf u=(1/16,1/4,-1/8)$. All velocities are in code units. [Fixture coordinates](../../../crates/mhd-vector-pot/tests/fixtures/m2c_shared_jitter.bits)
