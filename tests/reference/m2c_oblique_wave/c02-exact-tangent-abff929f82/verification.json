@@ -1,0 +1,218 @@
+{
+  "archive": {
+    "bytes": 606575,
+    "sha256": "57418c1ccf8921de8d103f10049a16dddc9be55f165475a5d928c77ebc2da221"
+  },
+  "build": "015fee14-f1e9-4568-9a5d-6f65e36fc1e7",
+  "controls": {
+    "3f4b8724f926ba34": {
+      "exact_face_vertices": 0,
+      "faces": 3075,
+      "relative_area_rate_closure": 1.0184159026161481e-16
+    },
+    "3f4bcb9034bc3ac4": {
+      "exact_face_vertices": 18,
+      "faces": 3087,
+      "relative_area_rate_closure": 1.3053450078609104e-16
+    }
+  },
+  "full_window_qualified": false,
+  "members": {
+    "controls/boundary-104/stage/selection.json": {
+      "bytes": 311,
+      "sha256": "4148e41c0526da2fe09d345c10d8a7c7e0d51468f4d56456e8182d1b09cfe173"
+    },
+    "controls/boundary-104/state/outputs/result.json": {
+      "bytes": 895,
+      "sha256": "882192a02436ca58b5df8f19eda159092352415f0fe2d089285cd752e40cb14e"
+    },
+    "controls/boundary-104/state/outputs/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controls/boundary-104/state/outputs/stdout.gz": {
+      "bytes": 283,
+      "sha256": "6c2e2a69ec1938229e34b5caed6e8273ede47754bba565e8edd5a55a0dea8fc3"
+    },
+    "controls/boundary-104/state/terminal.json": {
+      "bytes": 223,
+      "sha256": "5345070f241ed6c57ccf3f466145f2ebd23ec5df2992c188274d7b20180f4317"
+    },
+    "controls/dependent-basis/stage/selection.json": {
+      "bytes": 287,
+      "sha256": "b04f704a567ec4f09c7d3a1540ab22b6ea221e36f9b9e731aa40ad98384fb103"
+    },
+    "controls/dependent-basis/state/outputs/result.json": {
+      "bytes": 849,
+      "sha256": "528ae3002b427efd7e0e0159565160683b905e79867fbdebd96705046197dc9f"
+    },
+    "controls/dependent-basis/state/outputs/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controls/dependent-basis/state/outputs/stdout.gz": {
+      "bytes": 160,
+      "sha256": "cc3a04b8ee0541b38bd6a77414df1d1ca8b41a90ca00bae2d4f903afcf45045b"
+    },
+    "controls/dependent-basis/state/terminal.json": {
+      "bytes": 229,
+      "sha256": "02c18fb38c29929ce3714e38985b2f2e7bdf6c93bdac2aefb88d1101b27479fe"
+    },
+    "controls/first-knot-volumes/stage/selection.json": {
+      "bytes": 301,
+      "sha256": "7113d77e28f0ce2837956422fb055e84788c81858c49fa41e6dfc443dbb08c87"
+    },
+    "controls/first-knot-volumes/state/outputs/result.json": {
+      "bytes": 875,
+      "sha256": "7ca7173bfed25b74cade4ae0e58307915aac498010a24410bb0fab9078351fc0"
+    },
+    "controls/first-knot-volumes/state/outputs/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controls/first-knot-volumes/state/outputs/stdout.gz": {
+      "bytes": 230,
+      "sha256": "908320b3b211add1120642eaaf27ea10a8ce65c568783904490680dc6ae1b127"
+    },
+    "controls/first-knot-volumes/state/terminal.json": {
+      "bytes": 235,
+      "sha256": "ce04c575a990ff4276f98671051057a1179d74c7e40883993c1fefa40a8fc0b0"
+    },
+    "controls/persistence-negative/stage/selection.json": {
+      "bytes": 306,
+      "sha256": "b3e4d1253dceb081d0622a7221aa6a2178907e6284f85d7885b64d6672ff6c77"
+    },
+    "controls/persistence-negative/state/outputs/result.json": {
+      "bytes": 887,
+      "sha256": "39e25c8d623f5f6a44603bdcd1ee262dd179e781ca57804422ae2a4c75faee76"
+    },
+    "controls/persistence-negative/state/outputs/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controls/persistence-negative/state/outputs/stdout.gz": {
+      "bytes": 170,
+      "sha256": "adb2cdaa6c760ced090127a1f911aea068a4dfcd449fd8fbe7f88898451c7271"
+    },
+    "controls/persistence-negative/state/terminal.json": {
+      "bytes": 239,
+      "sha256": "98470525c3f708db8ef5db8ad29b9b0243bd00e781b37d19db2d7aa83c1638ec"
+    },
+    "controls/summary.json": {
+      "bytes": 8043,
+      "sha256": "b8926315efe9e5854c3d92ffec32d8401b4fe25e230ad4f7213e752a8bdf1372"
+    },
+    "probe-release.json": {
+      "bytes": 1762,
+      "sha256": "643ab6bc303caaeef75d3a805889d176bcdd51eb60d876ec6b0e463d1449b1e0"
+    },
+    "probe-summary.json": {
+      "bytes": 500,
+      "sha256": "f2aa30135cfd2d335348945026871c3d8aa46dfea6ef8447c1faefe95675b460"
+    },
+    "probe/103/stage/case.json": {
+      "bytes": 731,
+      "sha256": "791f79ed014d6935e12f592d9a9ad252d9644730906d976aff5c6e99dd963690"
+    },
+    "probe/103/stage/catalog.txt": {
+      "bytes": 86940,
+      "sha256": "7d14f7d70803c9d349f6097008836c10d4ffbfc3f78468e81ac9e225ee02a8a0"
+    },
+    "probe/103/stage/reana.yaml": {
+      "bytes": 836,
+      "sha256": "822d04074767520418aeebb0ce16ac95fe670adc56aa8043054f9c9efa9fdffd"
+    },
+    "probe/103/state/inputs.json": {
+      "bytes": 723,
+      "sha256": "d15aa6b4dcc57803eed2f69edc63c90eb87a4ae82595239e1cd4210627ff7067"
+    },
+    "probe/103/state/native.gz": {
+      "bytes": 294022,
+      "sha256": "cc308fbd8971ae002b190c2db39f1ca1661f452baf2cad92a999f20ba412bded"
+    },
+    "probe/103/state/result.json": {
+      "bytes": 549,
+      "sha256": "6414209ca6a6d838806e7c33b27b1dbf559d25a63d3031d7148c45f896c21b47"
+    },
+    "probe/103/state/terminal.json": {
+      "bytes": 203,
+      "sha256": "4ad142055292ca051225fdb736f449ee91fa97f6a815715c63265082992e0927"
+    },
+    "probe/103/verification.json": {
+      "bytes": 2570,
+      "sha256": "254999e44bdd506dd3ff11cad2c3cefd46e9d32551eb64005ef9cb9f0f1fd516"
+    },
+    "probe/104/stage/case.json": {
+      "bytes": 731,
+      "sha256": "4f049394b3198a9894ce698a9858c65a2e1081f6aa338473262a9afc84c89db0"
+    },
+    "probe/104/stage/catalog.txt": {
+      "bytes": 87516,
+      "sha256": "8a15ea23bcc5ceab6a9e3c46d80dd15763473816eabbf63a60db42e3c0dbb59a"
+    },
+    "probe/104/stage/reana.yaml": {
+      "bytes": 836,
+      "sha256": "822d04074767520418aeebb0ce16ac95fe670adc56aa8043054f9c9efa9fdffd"
+    },
+    "probe/104/state/inputs.json": {
+      "bytes": 723,
+      "sha256": "e1dd3eaa24c4c7c56e6b5be906839bdc15ec15490c789f6cab2dbe085476cdf7"
+    },
+    "probe/104/state/native.gz": {
+      "bytes": 283626,
+      "sha256": "43a255979890da1fc1528c14251472705215d28c59deeaebae9d50f021143aae"
+    },
+    "probe/104/state/result.json": {
+      "bytes": 549,
+      "sha256": "9cb4558915093deaf3f7dff7bec5f989728f369004216263f10bcc60db2ebfba"
+    },
+    "probe/104/state/terminal.json": {
+      "bytes": 203,
+      "sha256": "3aeb75e66537471d070f6d42c578c5ef8fa9e0774cac2696f407b63a64a4df66"
+    },
+    "probe/104/verification.json": {
+      "bytes": 2571,
+      "sha256": "b595c33324ea7937559dd14eace86e13e0d019230ae0c4e73a925b4e35879efa"
+    },
+    "released-window/boundary-release.json": {
+      "bytes": 476,
+      "sha256": "bf32411dac61a7cafb66a3078c7ab4e2cdc35fc6fd602de28092bcbb6ca1f7ce"
+    },
+    "released-window/release.json": {
+      "bytes": 13307,
+      "sha256": "84e40d4f6c62a3f003f30bf5e4a6a335814d74c636728eda627ab5ba7f3148c3"
+    },
+    "state/result.json": {
+      "bytes": 1773,
+      "sha256": "eb2c76e4523216f71eec92c240ac510fdc0abec5fcb2c78d2632d9769cc87977"
+    },
+    "state/terminal.json": {
+      "bytes": 193,
+      "sha256": "0cde67816d94482fbe9aae177949ab8d77adc45ee7d88659953fd448a9a34019"
+    },
+    "verified.json": {
+      "bytes": 21405,
+      "sha256": "8d22df5c43e25e114f8c9cabff1214cfdba85631616c3bbaa0dd00d92f39e0dd"
+    }
+  },
+  "probes": {
+    "103": {
+      "baseline": "922e7d78-0dcc-4334-acc6-e5f4d88a892b",
+      "complete": true,
+      "passed": true,
+      "raw_sha256": "00ee925080e3165304d8d92b645e62c7758e52b8b1c94242f17ccfe6eff0da9c",
+      "same_native_words": true,
+      "uuid": "8af890f7-d3c1-4c0d-842b-7a04ba3ed86b"
+    },
+    "104": {
+      "baseline": "ad75883a-b43b-43f6-885f-81d9e6c98561",
+      "complete": true,
+      "passed": true,
+      "raw_sha256": "3f3a6cf7c667a356e906a363b0da8d0cae688d15cb7ef4846443c9a954e5dc48",
+      "same_native_words": false,
+      "uuid": "3ac89dc8-4313-4958-b268-c626377577e8"
+    }
+  },
+  "schema": "m2c-oblique-adjacent-knot-repair-v1",
+  "source": "abff929f82a9a1730ed168491a02cfbea5b0dad1"
+}

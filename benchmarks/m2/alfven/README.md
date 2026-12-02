@@ -846,6 +846,12 @@ every active plane in exact arithmetic before converting the velocity to
 binary64. An exactly rank-deficient vertex or inconsistent active plane
 still returns an error. Regular rounded bases use the original solve.
 
+The repaired knot 104 used the exact solve on 18 face-vertex occurrences.
+The maximum normalized area-rate closure residual was (1.31	imes10^{-16}).
+The repaired knot 103 reproduced the earlier native snapshot byte for
+byte. Both original wave selections then started full-window reruns.
+[Exact checks and repaired adjacent-knot outputs](../../../tests/reference/m2c_oblique_wave/c02-exact-tangent-abff929f82/verification.json)
+
 ### Measuring an evolved wave on its final mesh
 
 The full-period comparison reads both endpoint snapshots and every predictor and corrector from the native run. It checks the accepted timesteps, follows each persistent generator through its periodic crossings, and reconstructs the final Voronoi cells from the exported binary64 positions. The original bins still cover the box when the evolved sites leave some bins empty. The farthest corner of each original bin bounds the distance to its assigned evolved site. A common translation keeps this bound tight for rigid motion. The comparison checks cell volumes, centroids, outward polygon vertices and both incidences of each shared face. [Endpoint geometry](jitter_geometry.py) · [Evolution comparison](review_evolution.py)
