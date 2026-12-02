@@ -252,6 +252,37 @@ submission used the same staged input hashes and version-one name.
 [Compensated transport results and provenance](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/compensated-probe-results.json) ·
 [Source, workflow receipts and original fields](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/compensated-probe-evidence.tar.gz).
 
+### Fixed jittered calibration
+
+For the fixed jittered mesh, the departure interpolation used a
+degree-five polynomial anchored at the target owner's stored centroid
+value, with 80 neighboring periodic samples. The same geometry
+supported both directions of the back-and-forth correction. The first
+manufactured control had five distinct coordinates per axis, which
+cannot distinguish all degree-five modes. Its replacement used six
+coordinates per axis and passed exact polynomial reconstruction.
+
+The two original-seed evolutions exposed severe instability in the
+unbounded interpolation. Their endpoint errors were 2.17 at 8³ and
+$3.83\times10^9$ at 16³ in code units. The corresponding original
+errors were $1.09\times10^{-4}$ and $1.34\times10^{-4}$. The largest
+sum of absolute interpolation weights, including the anchor
+coefficient, grew from 2.06 to 2.28. These results rule out advancing
+that profile to a 32³ crossing.
+[Executed controls, failure history and measurements](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-unbounded-results.json) ·
+[Exact source and output arrays](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-unbounded-evidence.tar.gz).
+
+A second revision bounded each completed interpolation update by the
+previous values of its donor samples and the anchor. Its 8³ and 16³
+endpoints both stayed inside the original component ranges. The field
+errors were $2.70\times10^{-4}$ and $1.06\times10^{-3}$, respectively
+2.47 and 7.94 times the corresponding original errors. The next
+irregular-transport comparison needs a more local stable interpolation
+rule. Both calibration results retain the original registered
+comparisons and provide no 32³ qualification.
+[Bounded control and measured comparisons](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-bounded-results.json) ·
+[Exact source and output arrays](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-bounded-evidence.tar.gz).
+
 F02 remains open against the registered sphere and tube rules. C01
 physical evolution is gated on F02 and the coupled-stage review.
 [Coupled-stage review](../../../docs/galaxy/M2C_C01_STAGE_REVIEW.md).

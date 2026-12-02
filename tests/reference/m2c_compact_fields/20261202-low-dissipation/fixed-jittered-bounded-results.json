@@ -1,0 +1,184 @@
+{
+  "archive": {
+    "bytes": 155828,
+    "members": {
+      "fixed/compact_bounded_anchored_transport.py": {
+        "bytes": 7374,
+        "sha256": "e97da368e795f2b287d8a578699f02fc1bd0e3eed9f7ba4c4bf0b09a05ec18bb"
+      },
+      "fixed/control/outputs/manufactured.json": {
+        "bytes": 116,
+        "sha256": "39afc77fe887887407ebc067ad99ab97e2c38c17c170017f5c4a6aa20b32222b"
+      },
+      "fixed/control/terminal.json": {
+        "bytes": 217,
+        "sha256": "45815d5f240d88096509eff9e31705f5a402aa531d19e5a8acd73fb6a186085b"
+      },
+      "fixed/f02-fixed-original-sphere-n16/characteristic.json": {
+        "bytes": 1204,
+        "sha256": "366d3a437ba00d6fba39e1d732773da307433ca23ce46fcc54a5ceff5e3e2c42"
+      },
+      "fixed/f02-fixed-original-sphere-n16/field.npz": {
+        "bytes": 129890,
+        "sha256": "d8bbe215d042b5d676a42a9499a01f7d836d48bdbae14dbe04a11367095251e5"
+      },
+      "fixed/f02-fixed-original-sphere-n16/terminal.json": {
+        "bytes": 209,
+        "sha256": "14738fa75838df11e580652ca4c8a54fe6ce5bdf23e9d6dd661fa62a863122ab"
+      },
+      "fixed/f02-fixed-original-sphere-n16/verified-start.json": {
+        "bytes": 334,
+        "sha256": "2ee0a915df57e71eb03dd9849520111d4cd9d5c96fcf330fb4fa425d99cb3fe5"
+      },
+      "fixed/f02-fixed-original-sphere-n8/characteristic.json": {
+        "bytes": 1208,
+        "sha256": "09f7b0344cc4f23871dd32f3075528c85a7aa629721f9d232e181d0568ef9f78"
+      },
+      "fixed/f02-fixed-original-sphere-n8/field.npz": {
+        "bytes": 16333,
+        "sha256": "24aa30d837f1bf63ce7ad09682c06ef1fc28faf48afcf2ed27f37fa5a1eb799a"
+      },
+      "fixed/f02-fixed-original-sphere-n8/terminal.json": {
+        "bytes": 209,
+        "sha256": "bd00eaa2cf7f3494e8ee3a4d9c09861d9255b7b93bdd8701212abc98b184fb68"
+      },
+      "fixed/f02-fixed-original-sphere-n8/verified-start.json": {
+        "bytes": 335,
+        "sha256": "8286e3c1e31a4801cdfe0fec2e15493809f962033b387fb0674deb33e8b66e6b"
+      },
+      "fixed/plan.json": {
+        "bytes": 4041,
+        "sha256": "96229b5d12dc6743746da7b60fb526fa90ae3798dd68e3a3a3503f9ccb1fc883"
+      },
+      "fixed/summary.json": {
+        "bytes": 4623,
+        "sha256": "b452160d1c0582cf1a70e925f602fc1878e21811d8f5342dbecff1d2eef879bd"
+      },
+      "manufactured-control-revision.json": {
+        "bytes": 627,
+        "sha256": "f5a64d5b6523525c919e3e653921fe5e557166462588b240c08fe9c1f278e142"
+      }
+    },
+    "name": "fixed-jittered-bounded-evidence.tar.gz",
+    "sha256": "5b1c7bb107541d74c8fc8bbe1b78cd5e3ae7872cde3f2a5be40f2b11cd70d33c"
+  },
+  "f02_qualified": false,
+  "orders": {},
+  "studies": {
+    "fixed": {
+      "f02-fixed-original-sphere-n16": {
+        "result": {
+          "curl_binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+          "curl_witness": {
+            "input_sha256": "47737de2e1b94b156dbb1a9e2f5f5787d7ca61a8e847dc9a6aa048ac94a0fb01",
+            "output_sha256": "6b350d56d086389f87f942c6d508090181a617537648b71aa2a029c7fee08577",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout": [
+              "ready inf",
+              "at 1.00000000000000000e0 inf",
+              "finished 1 1.00000000000000000e0"
+            ]
+          },
+          "geometry_input_sha256": "5770e39e46bd8703fb04f4be9f185e6ce176c42409a6d4782400bce51fef5dd1",
+          "limited_cell_updates": 455287,
+          "magnetic_l1": [
+            0.0010630066123315585,
+            0.0010630067627613328
+          ],
+          "max_fit_condition": 386.7394855199764,
+          "max_weight_norm": 2.27980199400117,
+          "mean_b": [
+            4.870439446712227e-21,
+            -8.999725064576941e-21,
+            1.5114244152568922e-20
+          ],
+          "n": 16,
+          "original": "ee1f8b2d-c4a5-4a67-8420-838bb0cba210",
+          "original_magnetic_l1": [
+            0.00013381767364034744,
+            0.0001338178167574582
+          ],
+          "original_potential_l1": 8.525836998214392e-06,
+          "output_sha256": "d8bbe215d042b5d676a42a9499a01f7d836d48bdbae14dbe04a11367095251e5",
+          "potential_l1": 0.0003755283541787497,
+          "schema": "openmhd-f02-fixed-jittered-bounded-anchored-diagnostic-v1",
+          "steps": 235,
+          "supports": 80
+        },
+        "workflow": {
+          "inputs": "30a3e888ccc72317663165ec61bbe70163e07e38051dd1f07724c23f1c721f85",
+          "outputs": {
+            "characteristic.json": {
+              "bytes": 1204,
+              "sha256": "366d3a437ba00d6fba39e1d732773da307433ca23ce46fcc54a5ceff5e3e2c42"
+            },
+            "field.npz": {
+              "bytes": 129890,
+              "sha256": "d8bbe215d042b5d676a42a9499a01f7d836d48bdbae14dbe04a11367095251e5"
+            }
+          },
+          "spec": "14f9dd30e789bc2ba67947f5d23c9427e77f3ddf584543130425ca15f2baa743",
+          "uuid": "ccc39383-6001-4913-9dcf-af31a3805801",
+          "workflow": "openmhd-f02-fixed-bounded-69c7f223cb5c6156.1"
+        }
+      },
+      "f02-fixed-original-sphere-n8": {
+        "result": {
+          "curl_binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+          "curl_witness": {
+            "input_sha256": "7d149e612cd46a834f8c5864678248ba5600a9341ed4915778b3566e92505c7d",
+            "output_sha256": "082661528e650e310aa148e03907167b32b6f5506132695c01c20def03d5099d",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout": [
+              "ready inf",
+              "at 1.00000000000000000e0 inf",
+              "finished 1 1.00000000000000000e0"
+            ]
+          },
+          "geometry_input_sha256": "bfc920da08f283150be7d91b948b3f1ac8e1b75d19503f9e7369150928a8531f",
+          "limited_cell_updates": 26505,
+          "magnetic_l1": [
+            0.0002695161440287368,
+            0.0002695164765221095
+          ],
+          "max_fit_condition": 353.8256754961466,
+          "max_weight_norm": 2.0635968967194995,
+          "mean_b": [
+            2.0117032497289633e-21,
+            -1.4134862307306137e-20,
+            -5.61159327555974e-21
+          ],
+          "n": 8,
+          "original": "d2582349-aeec-47a7-99bd-9778453554d3",
+          "original_magnetic_l1": [
+            0.00010913266132457077,
+            0.00010913300299833796
+          ],
+          "original_potential_l1": 1.1251010656929847e-05,
+          "output_sha256": "24aa30d837f1bf63ce7ad09682c06ef1fc28faf48afcf2ed27f37fa5a1eb799a",
+          "potential_l1": 0.00015739848428968786,
+          "schema": "openmhd-f02-fixed-jittered-bounded-anchored-diagnostic-v1",
+          "steps": 114,
+          "supports": 80
+        },
+        "workflow": {
+          "inputs": "d8e01cb89aed05beb35f8ec006f84827fde3776ea2112a1d0edd6161c54a00c7",
+          "outputs": {
+            "characteristic.json": {
+              "bytes": 1208,
+              "sha256": "09f7b0344cc4f23871dd32f3075528c85a7aa629721f9d232e181d0568ef9f78"
+            },
+            "field.npz": {
+              "bytes": 16333,
+              "sha256": "24aa30d837f1bf63ce7ad09682c06ef1fc28faf48afcf2ed27f37fa5a1eb799a"
+            }
+          },
+          "spec": "113b9a59303ed595c2588ce77d4f1cd4b6facb110210073a3f68444a986d02b3",
+          "uuid": "02c3d14b-de6d-4968-9fdf-d0b4fbe11bef",
+          "workflow": "openmhd-f02-fixed-bounded-e09f9bd10931775a.1"
+        }
+      }
+    }
+  },
+  "utc": "2026-12-02T10:07:12.528414+00:00"
+}
