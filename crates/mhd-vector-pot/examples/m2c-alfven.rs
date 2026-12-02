@@ -83,14 +83,34 @@ enum Selection {
     Initial,
     Evolve(u32),
     Rates,
+    DonorComparison,
 }
 
-fn induction_rates(out: &mut impl Write, sim: &PeriodicMhd3, wave: ObliqueWave3) -> Result<()> {
+fn induction_rates(
+    out: &mut impl Write,
+    sim: &PeriodicMhd3,
+    wave: ObliqueWave3,
+    compare_donor: bool,
+) -> Result<()> {
     let geometry = sim.geometry();
-    let rate = sim.induction_rate_diagnostics()?;
+    let comparison = compare_donor
+        .then(|| sim.induction_donor_diagnostics())
+        .transpose()?;
+    let baseline;
+    let (schema, row_label, rate) = match &comparison {
+        Some(row) => (
+            "m2c-oblique-induction-donor-v1",
+            "DONOR_CELL",
+            &row.baseline,
+        ),
+        None => {
+            baseline = sim.induction_rate_diagnostics()?;
+            ("m2c-oblique-induction-rates-v1", "RATE_CELL", &baseline)
+        }
+    };
     writeln!(
         out,
-        "m2c-oblique-induction-rates-v1 {wave:?} {} {}",
+        "{schema} {wave:?} {} {}",
         geometry.cells().len(),
         moving_mesh::parallel::team_size()
     )?;
@@ -99,20 +119,38 @@ fn induction_rates(out: &mut impl Write, sim: &PeriodicMhd3, wave: ObliqueWave3)
         out,
         [sim.time(), rate.solve.rhs_norm, rate.solve.true_residual],
     )?;
+    if let Some(other) = &comparison {
+        let solve = other.low_dissipation_solve;
+        write!(out, "LOW_DISSIPATION_SOLVE {}", solve.iterations)?;
+        words(out, [solve.rhs_norm, solve.true_residual])?;
+    }
     for (i, cell) in geometry.cells().iter().enumerate() {
         let exact = wave.sample(geometry, geometry.cell_ref(i)?, sim.time())?;
-        write!(out, "RATE_CELL {}", cell.generator.id.entity())?;
+        write!(out, "{row_label} {}", cell.generator.id.entity())?;
+        let baseline = [cell.volume]
+            .into_iter()
+            .chain(cell.generator.position)
+            .chain(sim.field()[i])
+            .chain(exact.mean_field)
+            .chain(rate.geometry[i])
+            .chain(rate.raw[i])
+            .chain(rate.correction[i])
+            .chain(rate.target[i]);
+        let additional = comparison.as_ref().map(|row| {
+            [
+                row.guide_cleaning[i],
+                row.electromotive[i],
+                row.distortion[i],
+                row.baseline_transport[i],
+                row.low_dissipation_transport[i],
+                row.low_dissipation_raw[i],
+                row.low_dissipation_correction[i],
+                row.finite_volume[i],
+            ]
+        });
         words(
             out,
-            [cell.volume]
-                .into_iter()
-                .chain(cell.generator.position)
-                .chain(sim.field()[i])
-                .chain(exact.mean_field)
-                .chain(rate.geometry[i])
-                .chain(rate.raw[i])
-                .chain(rate.correction[i])
-                .chain(rate.target[i]),
+            baseline.chain(additional.into_iter().flatten().flatten()),
         )?;
     }
     out.flush()?;
@@ -147,7 +185,8 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
     let caps = match selection {
         Selection::Initial => None,
         Selection::Evolve(count) => Some(count),
-        Selection::Rates => return induction_rates(&mut out, &sim, wave),
+        Selection::Rates => return induction_rates(&mut out, &sim, wave, false),
+        Selection::DonorComparison => return induction_rates(&mut out, &sim, wave, true),
     };
     let end = ObliqueWave3::end_time();
     write!(
@@ -247,6 +286,9 @@ fn main() -> Result<()> {
             [mode, wave, catalog, threads] if mode == "induction-rates" => {
                 (wave, catalog, threads, Selection::Rates)
             }
+            [mode, wave, catalog, threads] if mode == "induction-donor" => {
+                (wave, catalog, threads, Selection::DonorComparison)
+            }
             [mode, wave, catalog, threads, count] if mode == "evolve" => {
                 let n: u32 = count.parse()?;
                 if n == 0 {
@@ -255,7 +297,7 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, Selection::Evolve(n))
             }
             _ => return Err(
-                "expected initial or induction-rates WAVE CATALOG THREADS, or evolve WAVE CATALOG THREADS CAP_COUNT"
+                "expected initial, induction-rates or induction-donor WAVE CATALOG THREADS, or evolve WAVE CATALOG THREADS CAP_COUNT"
                     .into(),
             ),
         };

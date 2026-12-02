@@ -13,7 +13,7 @@ use mhd_core::{Conservative, IdealGas, cross, dot};
 use moving_mesh::three_d::kinetic::contact::KineticPeriodicIndex3;
 use moving_mesh::three_d::{operator_mesh::CellId, sweeps::SharedSweeps3, *};
 use projection::ScreenedCurl;
-use stage::{CellFits, Closure};
+use stage::{CellFits, Closure, FacePotential, PotentialJet, RawPotentialRate3};
 use std::{collections::BTreeMap, num::NonZeroUsize};
 
 pub type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
@@ -99,6 +99,23 @@ pub struct InductionRateDiagnostics3 {
     /// Finite-volume rate reconstructed from the stored stage defect.
     pub target: Vec<Vec3>,
     pub solve: SolveReport,
+}
+
+/// Current-stage curl rates on the accepted gas and mesh, with a second
+/// donor evaluated for comparison. Each row has an unchanged physical target.
+#[derive(Debug)]
+pub struct InductionDonorDiagnostics3 {
+    pub baseline: InductionRateDiagnostics3,
+    pub guide_cleaning: Vec<Vec3>,
+    pub electromotive: Vec<Vec3>,
+    /// Includes the minus sign from the potential equation.
+    pub distortion: Vec<Vec3>,
+    pub baseline_transport: Vec<Vec3>,
+    pub low_dissipation_transport: Vec<Vec3>,
+    pub low_dissipation_raw: Vec<Vec3>,
+    pub low_dissipation_correction: Vec<Vec3>,
+    pub finite_volume: Vec<Vec3>,
+    pub low_dissipation_solve: SolveReport,
 }
 
 impl PredictorState3 {
@@ -555,6 +572,86 @@ impl PeriodicMhd3 {
             correction,
             target,
             solve,
+        })
+    }
+
+    /// Reevaluate the low-dissipation point donor at the same accepted stage.
+    /// The two corrections use the same geometry, gas and physical face fluxes.
+    pub fn induction_donor_diagnostics(&self) -> Result<InductionDonorDiagnostics3> {
+        let baseline = self.induction_rate_diagnostics()?;
+        let epoch = &self.epoch;
+        let op = epoch.op.field();
+        let mesh = op.mesh();
+        let potential: Vec<_> = self.state.iter().map(|cell| cell.potential).collect();
+        let mut samples = Vec::with_capacity(potential.len());
+        let mut finite_volume = Vec::with_capacity(potential.len());
+        let replay = epoch.rates_observing(
+            &self.state,
+            &self.closure,
+            &self.model,
+            &self.velocity,
+            |row, b| {
+                samples.push(row);
+                finite_volume.push(b);
+            },
+        )?;
+        let words = |v: Vec3| v.map(f64::to_bits);
+        if !replay
+            .raw
+            .iter()
+            .copied()
+            .map(words)
+            .eq(self.staged.raw.iter().copied().map(words))
+            || !replay.defect.iter().copied().map(words).eq(self
+                .staged
+                .defect
+                .iter()
+                .copied()
+                .map(words))
+        {
+            return Err("donor comparison did not reproduce the accepted stage rates".into());
+        }
+        let sampling = FacePotential::LOW_DISSIPATION_POINT;
+        let jets =
+            PotentialJet::limited_face_jets(mesh, &epoch.fits, &op.fits, &potential, sampling)?;
+        let transport = moving_mesh::parallel::map(potential.len(), |i| {
+            epoch.fits[i].quadratic_potential_transport(
+                mesh,
+                i,
+                samples[i].relative_velocity,
+                &potential,
+                &jets,
+                sampling,
+            )
+        })
+        .into_iter()
+        .collect::<Result<Vec<_>>>()?;
+        let candidate: Vec<_> = samples
+            .iter()
+            .zip(&transport)
+            .map(|(row, &direction)| row.combine(direction))
+            .collect();
+        let low_dissipation_raw = op.apply(&candidate)?;
+        let defect: Vec<_> = finite_volume
+            .iter()
+            .zip(baseline.geometry.iter().zip(&low_dissipation_raw))
+            .map(|(&target, (&geometry, &raw))| sub(sub(target, geometry), raw))
+            .collect();
+        let (increment, low_dissipation_solve) = epoch.screen.correction(&defect, 1.)?;
+        let curl = |term: fn(&RawPotentialRate3) -> Vec3| {
+            op.apply(&samples.iter().map(term).collect::<Vec<_>>())
+        };
+        Ok(InductionDonorDiagnostics3 {
+            baseline,
+            guide_cleaning: curl(|row| row.guide_cleaning)?,
+            electromotive: curl(|row| row.electromotive)?,
+            distortion: curl(|row| row.distortion.map(|x| -x))?,
+            baseline_transport: curl(|row| row.transport)?,
+            low_dissipation_transport: op.apply(&transport)?,
+            low_dissipation_raw,
+            low_dissipation_correction: op.apply(&increment)?,
+            finite_volume,
+            low_dissipation_solve,
         })
     }
 

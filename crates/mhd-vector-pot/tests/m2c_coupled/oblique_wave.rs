@@ -172,6 +172,49 @@ fn diagnosed_induction_rate_matches_the_stationary_wave_predictor() {
 }
 
 #[test]
+fn donor_comparison_replays_the_raw_rates_and_keeps_the_accepted_wave() {
+    let wave = ObliqueWave3::Travelling;
+    let seeds = sites();
+    let velocity = seeds.iter().map(|g| (g.id, [2., -1., 0.5])).collect();
+    let sim = PeriodicMhd3::from_conserved_integrals(
+        domain(),
+        &seeds,
+        velocity,
+        wave.model().unwrap(),
+        |g, c| Ok(wave.sample(g, c, 0.)?.state),
+    )
+    .unwrap();
+    let state = sim.checkpoint_bytes(b"donor comparison").unwrap();
+    let epoch = sim.geometry().epoch();
+    let compared = sim.induction_donor_diagnostics().unwrap();
+    assert_eq!(sim.geometry().epoch(), epoch);
+    assert_eq!(sim.checkpoint_bytes(b"donor comparison").unwrap(), state);
+    let mut transport_change = 0.0_f64;
+    for (i, target) in compared.finite_volume.iter().enumerate() {
+        for (k, &target_value) in target.iter().enumerate() {
+            let common = compared.guide_cleaning[i][k]
+                + compared.electromotive[i][k]
+                + compared.distortion[i][k];
+            near(
+                compared.baseline.raw[i][k],
+                common + compared.baseline_transport[i][k],
+            );
+            near(
+                compared.low_dissipation_raw[i][k],
+                common + compared.low_dissipation_transport[i][k],
+            );
+            near(compared.baseline.target[i][k], target_value);
+            assert!(compared.low_dissipation_correction[i][k].is_finite());
+            transport_change = transport_change.max(
+                (compared.baseline_transport[i][k] - compared.low_dissipation_transport[i][k])
+                    .abs(),
+            );
+        }
+    }
+    assert!(transport_change > 1e-8);
+}
+
+#[test]
 fn irregular_periodic_cells_integrate_the_oblique_mode_and_preserve_the_guide_field() {
     let mut seeds = Vec::new();
     for (i, line) in include_str!("../fixtures/m2c_shared_jitter.bits")

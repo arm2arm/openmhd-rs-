@@ -214,6 +214,10 @@ pub(super) enum FacePotential {
 }
 
 impl FacePotential {
+    pub(super) const LOW_DISSIPATION_POINT: Self = Self::CompactPoint {
+        downstream_weight: 31. / 64.,
+    };
+
     fn increment(self, jet: &PotentialJet, k: usize, offset: Vec3, chord: Vec3, jump: f64) -> f64 {
         let point = jet.increment(k, offset);
         match self {
@@ -291,6 +295,42 @@ impl PotentialJet {
         }
         result.jump_scale = scale;
         result
+    }
+
+    pub(super) fn limited_face_jets(
+        mesh: &OperatorMesh3,
+        faces: &[CellFits],
+        wide: &[MeshFit3],
+        potential: &[Vec3],
+        sampling: FacePotential,
+    ) -> Result<Vec<Self>> {
+        use moving_mesh::parallel;
+        let fits = parallel::map(potential.len(), |i| match sampling {
+            FacePotential::Quadratic => Self::fit(&wide[i], potential),
+            FacePotential::CompactPoint { .. } => faces[i].compact_donor_jet(&wide[i], potential),
+        })
+        .into_iter()
+        .collect::<Result<Vec<_>>>()?;
+        Ok(parallel::map(potential.len(), |i| {
+            Self::limited(mesh, i, potential, &fits, sampling)
+        }))
+    }
+}
+
+#[derive(Clone, Copy)]
+pub(super) struct RawPotentialRate3 {
+    pub guide_cleaning: Vec3,
+    pub electromotive: Vec3,
+    pub distortion: Vec3,
+    pub relative_velocity: Vec3,
+    pub transport: Vec3,
+}
+
+impl RawPotentialRate3 {
+    pub(super) fn combine(self, transport: Vec3) -> Vec3 {
+        std::array::from_fn(|k| {
+            self.guide_cleaning[k] + (self.electromotive[k] - self.distortion[k] + transport[k])
+        })
     }
 }
 
@@ -467,6 +507,17 @@ impl Epoch {
         model: &Model3,
         velocity: &BTreeMap<CellId, Vec3>,
     ) -> Result<Rates> {
+        self.rates_observing(state, closed, model, velocity, |_, _| {})
+    }
+
+    pub(super) fn rates_observing(
+        &self,
+        state: &[CellState3],
+        closed: &Closure,
+        model: &Model3,
+        velocity: &BTreeMap<CellId, Vec3>,
+        mut observe: impl FnMut(RawPotentialRate3, Vec3),
+    ) -> Result<Rates> {
         let g = self.support.geometry();
         let motion = self.rates.cells_and_faces();
         let op = self.op.field();
@@ -573,11 +624,15 @@ impl Epoch {
                 area += f.area;
             }
             let mean_source = cross(sub(u.value, model.reference_velocity), model.mean_field);
-            let mut rate = add(phi_grad[i], mean_source);
-            for (k, v) in rate.iter_mut().enumerate() {
-                let distortion: f64 = (0..3).map(|j| u.jacobian[j][k] * a[i][j]).sum();
-                *v += emf[k] / area - distortion + transport[k];
-            }
+            let rate = RawPotentialRate3 {
+                guide_cleaning: add(phi_grad[i], mean_source),
+                electromotive: emf.map(|x| x / area),
+                distortion: std::array::from_fn(|k| {
+                    (0..3).map(|j| u.jacobian[j][k] * a[i][j]).sum()
+                }),
+                relative_velocity: relative,
+                transport,
+            };
             let cs2 = model.eos.gamma() * q[i][4] / q[i][0];
             let radius = (3. * c.volume / (4. * std::f64::consts::PI)).cbrt();
             let cleaning = crate::gauge::Cleaning::default().bounds(cs2.sqrt(), radius)?;
@@ -607,10 +662,12 @@ impl Epoch {
                 cs2.sqrt(),
                 radius,
             )?);
-            raw.push(rate);
-            target.push(std::array::from_fn(|k| {
+            raw.push(rate.combine(transport));
+            let physical = std::array::from_fn(|k| {
                 (db[i][k] - kinematics.volume_rate * closed.b[i][k]) / c.volume
-            }));
+            });
+            target.push(physical);
+            observe(rate, physical);
         }
         let raw_curl = op.apply(&raw)?;
         let defect = (0..n)
