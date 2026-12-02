@@ -309,6 +309,26 @@ mesh velocity. The sum of the geometry, raw and screened rates
 describes the initial candidate update. The finite-volume target is
 reported separately. [Rate comparison](review_induction_rates.py)
 
+All four independent REANA comparisons matched the 4,096 original
+initial-state cell records. The geometry term was zero at this instant.
+The fractional amplitude rates below are in inverse code time.
+
+| Wave and mesh motion | Raw potential curl | Screened correction | Update | Finite-volume target |
+| --- | ---: | ---: | ---: | ---: |
+| Standing, fixed | −4.156 | +3.860 | −0.296 | +0.416 |
+| Standing, rigid | −4.725 | +2.344 | −2.381 | −1.967 |
+| Travelling, fixed | −0.937 | −1.725 | −2.662 | −2.998 |
+| Travelling, rigid | −5.827 | +1.045 | −4.781 | −4.638 |
+
+The raw potential curl supplies the largest initial damping in both
+rigid cases. The correction offsets some of it. For the fixed
+travelling case the correction supplies the larger contribution.
+These rates locate the initial error and the full-period measurements
+remain the convergence test. Two travelling diagnostics used shorter
+names after their first allocations exceeded the client limit and
+recorded zero jobs.
+[All four comparisons and original receipts](../../../tests/reference/m2c_oblique_wave/c02-initial-induction-40f065e3fe/verification.json)
+
 Each Krylov iteration in the screened induction solve applies the shared-face
 curl and its volume-weighted transpose. The curl evaluates one output cell
 per sparse row. The transpose stores the incoming row and term indices in
