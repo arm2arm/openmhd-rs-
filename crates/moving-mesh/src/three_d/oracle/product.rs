@@ -4,6 +4,9 @@
 use super::*;
 use std::array;
 
+mod departure;
+pub use departure::{CartesianDeparture3, DepartureSide3, OrientedFaceMomentRate3};
+
 #[derive(Clone, Copy)]
 struct Interval {
     lo: f64,

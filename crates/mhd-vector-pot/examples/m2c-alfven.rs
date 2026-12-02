@@ -4,14 +4,16 @@ use mhd_vector_pot::moving3::{
     InductionTransport3, PeriodicMhd3, Result,
     event::{CertifiedEventLimits3, CertifiedEventPlan3},
 };
-use mhd_vector_pot::operators3::independent_divergence;
+use mhd_vector_pot::operators3::{MovingSharedFaceCurl3, independent_divergence};
 use moving_mesh::three_d::{
-    FaceKey3, HalfSpaceOracle3,
+    CartesianDeparture3, DepartureSide3, FaceKey3, HalfSpaceOracle3, PrescribedPolygonRates3,
+    SupportedGeometry3, Vec3,
     fit::FitOrder3,
     kinetic::{clock::DyadicClock3, contact::topology::FaceTopologyLimits3},
     motion_io,
-    operator_mesh::OperatorMesh3,
+    operator_mesh::{CellId, OperatorMesh3},
 };
+use std::collections::BTreeMap;
 use std::io::{self, Write};
 
 fn words(out: &mut impl Write, values: impl IntoIterator<Item = f64>) -> io::Result<()> {
@@ -95,6 +97,75 @@ enum Selection {
     DonorComparison,
     EventClock(u32),
     GeometryClock(u32),
+    GeometryDeparture,
+}
+
+fn geometry_departure(
+    out: &mut impl Write,
+    wave: ObliqueWave3,
+    support: &SupportedGeometry3,
+    velocity: &BTreeMap<CellId, Vec3>,
+) -> Result<()> {
+    let g = support.geometry();
+    let potential = (0..g.cells().len())
+        .map(|i| {
+            wave.sample(g, g.cell_ref(i)?, 0.)
+                .map(|w| w.state.potential)
+        })
+        .collect::<Result<Vec<_>>>()?;
+    writeln!(
+        out,
+        "m2c-oblique-cartesian-departure-v1 {wave:?} {}",
+        g.cells().len()
+    )?;
+    for (name, side) in [
+        ("future", DepartureSide3::Future),
+        ("past", DepartureSide3::Past),
+    ] {
+        let departure = CartesianDeparture3::build(support, velocity, side)?;
+        let polygons =
+            PrescribedPolygonRates3::from_cartesian_departure(support, velocity, &departure)?;
+        let map =
+            MovingSharedFaceCurl3::assemble_cartesian_departure(support, &polygons, &departure)?;
+        let b = map.field().apply(&potential)?;
+        let bdot = map.apply(support, &polygons, &potential)?;
+        writeln!(out, "DEPARTURE {name} {}", departure.faces().len())?;
+        for (&key, f) in departure.faces() {
+            let FaceKey3::Interior { lo, hi, hi_image } = key else {
+                return Err("wall face in a Cartesian departure".into());
+            };
+            let [x, y, z] = hi_image.0;
+            write!(
+                out,
+                "MOMENT_FACE {} {} {x} {y} {z} {}",
+                lo.entity(),
+                hi.entity(),
+                u8::from(f.positive_at_epoch)
+            )?;
+            words(out, f.rates.into_iter().flatten())?;
+        }
+        for (i, c) in g.cells().iter().enumerate() {
+            let id = c.generator.id;
+            let rate = departure.motion().cell(g.cell_ref(i)?)?;
+            let vd = rate.volume_rate;
+            let moment: Vec3 = std::array::from_fn(|k| {
+                vd * c.centroid_offset[k]
+                    + c.volume * (rate.centroid_velocity[k] - velocity[&id][k])
+            });
+            write!(out, "MOMENT_CELL {}", id.entity())?;
+            words(
+                out,
+                [c.volume, vd]
+                    .into_iter()
+                    .chain(moment)
+                    .chain(b[i])
+                    .chain(bdot[i]),
+            )?;
+        }
+        writeln!(out, "END_DEPARTURE {name}")?;
+    }
+    out.flush()?;
+    Ok(())
 }
 
 fn induction_rates(
@@ -274,6 +345,11 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
             },
         );
     }
+    if matches!(selection, Selection::GeometryDeparture) {
+        let support = HalfSpaceOracle3::try_supported_product(catalog.domain, &catalog.generators)?
+            .ok_or("geometry departure requires a periodic Cartesian product")?;
+        return geometry_departure(&mut out, wave, &support, &velocity);
+    }
     let model = wave.model()?;
     let induction_transport = match selection {
         Selection::Evolve(_, transport) => transport,
@@ -302,7 +378,7 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
                 |clock, limits| sim.plan_certified_event_indexed_witnesses(clock, limits),
             );
         }
-        Selection::GeometryClock(_) => {
+        Selection::GeometryClock(_) | Selection::GeometryDeparture => {
             return Err("geometry clock must precede fluid construction".into());
         }
     };
@@ -411,6 +487,9 @@ fn main() -> Result<()> {
             [mode, wave, catalog, threads] if mode == "induction-donor" => {
                 (wave, catalog, threads, Selection::DonorComparison)
             }
+            [mode, wave, catalog, threads] if mode == "geometry-departure" => {
+                (wave, catalog, threads, Selection::GeometryDeparture)
+            }
             [mode, wave, catalog, threads, count]
                 if matches!(
                     mode.as_str(),
@@ -431,7 +510,7 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, selection)
             }
             _ => return Err(
-                "expected initial, induction-rates or induction-donor WAVE CATALOG THREADS, or evolve/evolve-low-dissipation-point-v1/event-clock/geometry-clock WAVE CATALOG THREADS CAP_COUNT"
+                "expected initial/induction-rates/induction-donor/geometry-departure WAVE CATALOG THREADS, or evolve/evolve-low-dissipation-point-v1/event-clock/geometry-clock WAVE CATALOG THREADS CAP_COUNT"
                     .into(),
             ),
         };

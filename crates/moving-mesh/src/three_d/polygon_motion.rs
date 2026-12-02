@@ -1,8 +1,8 @@
 //! Smooth periodic polygon derivatives with exact Voronoi vertex identities.
 use super::moments::{Sum, add, cross, dot, norm, scale, sub};
 use super::{
-    FaceRef3, GeometryEpoch3, GeometryError3, MotionRates3, SupportedGeometry3, Tensor3, Vec3,
-    VertexPlane3, prescribed_motion_rates3,
+    CartesianDeparture3, DepartureSide3, FaceRef3, GeometryEpoch3, GeometryError3, MotionRates3,
+    SupportedGeometry3, Tensor3, Vec3, VertexPlane3, prescribed_motion_rates3,
 };
 use galaxy_types::CellId;
 use std::borrow::Cow;
@@ -18,6 +18,7 @@ pub struct PolygonMotion3 {
 pub struct PrescribedPolygonRates3 {
     rates: MotionRates3,
     faces: Vec<PolygonMotion3>,
+    departure_side: Option<DepartureSide3>,
 }
 impl PrescribedPolygonRates3 {
     pub fn cells_and_faces(&self) -> &MotionRates3 {
@@ -25,6 +26,9 @@ impl PrescribedPolygonRates3 {
     }
     pub fn epoch(&self) -> GeometryEpoch3 {
         self.rates.epoch()
+    }
+    pub fn departure_side(&self) -> Option<DepartureSide3> {
+        self.departure_side
     }
     pub fn face(&self, handle: FaceRef3) -> Result<&PolygonMotion3, GeometryError3> {
         self.rates.face(handle)?;
@@ -193,6 +197,81 @@ impl PrescribedPolygonRates3 {
             })
             .into_iter()
             .collect::<Result<Vec<_>, GeometryError3>>()?;
-        Ok(Self { rates, faces })
+        Ok(Self {
+            rates,
+            faces,
+            departure_side: None,
+        })
+    }
+
+    /// Convert the positive rectangles' raw moment derivatives to the
+    /// normalized quantities used in the ordinary moving-curl construction.
+    pub fn from_cartesian_departure(
+        support: &SupportedGeometry3,
+        w: &BTreeMap<CellId, Vec3>,
+        departure: &CartesianDeparture3,
+    ) -> Result<Self, GeometryError3> {
+        let g = support.geometry();
+        let rates = prescribed_motion_rates3(g, w, [0.; 3])
+            .map_err(|_| GeometryError3::InvalidTopology("Cartesian polygon velocities"))?;
+        if departure.motion().epoch() != g.epoch()
+            || rates.trajectory_digest() != departure.motion().trajectory_digest()
+        {
+            return Err(GeometryError3::EpochMismatch);
+        }
+        let faces = g
+            .faces()
+            .iter()
+            .map(|f| {
+                let d = departure
+                    .faces()
+                    .get(&f.key)
+                    .filter(|m| {
+                        m.positive_at_epoch
+                            && m.left == f.left as usize
+                            && Some(m.right as u32) == f.right
+                            && m.wrapped_image == f.right_wrapped_image
+                    })
+                    .ok_or(GeometryError3::InvalidTopology(
+                        "missing Cartesian polygon moment rate",
+                    ))?;
+                let normal_rate = |i| dot(f.normal, d.rates[i]);
+                let dilation = normal_rate(0) / f.area;
+                let frame_rate: Vec3 = std::array::from_fn(|k| {
+                    normal_rate(k + 1) / f.area - dilation * f.centroid_offset[k]
+                });
+                let index = [[4, 5, 6], [5, 7, 8], [6, 8, 9]];
+                let covariance_rate: Tensor3 = std::array::from_fn(|j| {
+                    std::array::from_fn(|k| {
+                        let [x, y] = [f.centroid_offset[j], f.centroid_offset[k]];
+                        normal_rate(index[j][k]) / f.area
+                            - dilation * (f.covariance[j][k] + x * y)
+                            - frame_rate[j] * y
+                            - x * frame_rate[k]
+                    })
+                });
+                let velocity = add(frame_rate, w[&g.cells()[d.left].generator.id]);
+                if !velocity
+                    .iter()
+                    .chain(covariance_rate.iter().flatten())
+                    .all(|v| v.is_finite())
+                {
+                    return Err(GeometryError3::Unrepresentable(
+                        "Cartesian polygon moment rate",
+                    ));
+                }
+                Ok(PolygonMotion3 {
+                    area_vector_rate: d.rates[0],
+                    centroid_velocity: velocity,
+                    covariance_rate,
+                    minimum_normalized_vertex_determinant: None,
+                })
+            })
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok(Self {
+            rates,
+            faces,
+            departure_side: Some(departure.side()),
+        })
     }
 }

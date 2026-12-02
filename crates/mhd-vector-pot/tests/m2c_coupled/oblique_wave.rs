@@ -281,7 +281,7 @@ fn metric_curl_tangent_reconstructs_smooth_motion_and_preserves_its_mean() {
     let tangent = curl.apply(&base, &rates, &samples).unwrap();
     let peak = tangent.iter().flatten().map(|v| v.abs()).fold(0., f64::max);
     assert!(peak > 1e-4);
-    let errors = [1. / 1024., 1. / 2048., 1. / 4096.].map(|h| {
+    let errors = [1. / 1024., 1. / 2048., 1. / 4096., 1. / 8192.].map(|h| {
         let field_at = |t| {
             SharedFaceCurl3::from_validated_metric(geometry(t).geometry())
                 .unwrap()
@@ -301,7 +301,7 @@ fn metric_curl_tangent_reconstructs_smooth_motion_and_preserves_its_mean() {
         error
     });
     assert!(errors.windows(2).all(|p| p[0] > 3. * p[1]), "{errors:?}");
-    assert!(errors[2] <= 1e-7, "{errors:?}");
+    assert!(errors[3] <= 1e-7, "{errors:?}");
     let mean: Vec3 = std::array::from_fn(|k| {
         base.geometry()
             .cells()
@@ -315,6 +315,72 @@ fn metric_curl_tangent_reconstructs_smooth_motion_and_preserves_its_mean() {
             .sum()
     });
     assert!(mean.iter().all(|v| v.abs() <= 1e-12), "{mean:?}");
+}
+
+#[test]
+fn cartesian_departure_curl_matches_both_rebuilt_shear_limits() {
+    use mhd_vector_pot::operators3::{MovingSharedFaceCurl3, SharedFaceCurl3};
+
+    let seeds = sites();
+    let w: BTreeMap<_, _> = seeds
+        .iter()
+        .map(|g| (g.id, [0.125 * g.position[1], 0., 0.]))
+        .collect();
+    let start = HalfSpaceOracle3::try_supported_product(domain(), &seeds)
+        .unwrap()
+        .unwrap();
+    let samples: Vec<Vec3> = (0..seeds.len())
+        .map(|i| std::array::from_fn(|k| (((i + 3 * k) * (i + 1)) % 17) as f64 / 17.))
+        .collect();
+    let before = SharedFaceCurl3::from_validated_metric(start.geometry())
+        .unwrap()
+        .apply(&samples)
+        .unwrap();
+    let field_at = |t| {
+        let moved: Vec<_> = seeds
+            .iter()
+            .map(|g| Generator3 {
+                position: std::array::from_fn(|k| g.position[k] + t * w[&g.id][k]),
+                ..*g
+            })
+            .collect();
+        let geom = HalfSpaceOracle3::build_motion_epoch(domain(), &moved).unwrap();
+        SharedFaceCurl3::from_validated_metric(&geom)
+            .unwrap()
+            .apply(&samples)
+            .unwrap()
+    };
+    for (side, sign) in [(DepartureSide3::Future, 1.), (DepartureSide3::Past, -1.)] {
+        let raw = CartesianDeparture3::build(&start, &w, side).unwrap();
+        assert!(raw.faces().values().any(|r| !r.positive_at_epoch));
+        let rates = PrescribedPolygonRates3::from_cartesian_departure(&start, &w, &raw).unwrap();
+        assert!(MovingSharedFaceCurl3::assemble_metric(&start, &rates).is_err());
+        let tangent = MovingSharedFaceCurl3::assemble_cartesian_departure(&start, &rates, &raw)
+            .unwrap()
+            .apply(&start, &rates, &samples)
+            .unwrap();
+        let peak = tangent.iter().flatten().map(|v| v.abs()).fold(0., f64::max);
+        assert!(peak > 1e-4);
+        let errors = [1. / 1024., 1. / 2048., 1. / 4096., 1. / 8192.].map(|h| {
+            let near = field_at(sign * h);
+            let far = field_at(sign * 2. * h);
+            let error = before
+                .iter()
+                .flatten()
+                .zip(near.iter().flatten())
+                .zip(far.iter().flatten())
+                .zip(tangent.iter().flatten())
+                .map(|(((o, n), f), d)| ((4. * n - 3. * o - f) / (sign * 2. * h) - d).abs() / peak)
+                .fold(0., f64::max);
+            println!("CARTESIAN_CURL {side:?} {h:.17e} {error:.17e}");
+            error
+        });
+        assert!(
+            errors.windows(2).all(|p| p[0] > 3. * p[1]),
+            "{side:?} {errors:?}"
+        );
+        assert!(errors[3] <= 1e-7, "{side:?} {errors:?}");
+    }
 }
 
 #[test]
