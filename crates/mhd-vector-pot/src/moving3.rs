@@ -35,6 +35,15 @@ pub struct Model3 {
     /// Fixed positive initial magnetic scale for the 1e-9 configured-mean check.
     pub field_scale: f64,
 }
+
+/// Face donor for the advective part of the centroid potential rate.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum InductionTransport3 {
+    LinearUpwind,
+    /// Compact point reconstruction with the fixed 31/64 downstream blend.
+    LowDissipationPoint,
+}
+
 #[derive(Clone, Copy, Debug)]
 pub struct CellState3 {
     pub conserved: Conservative,
@@ -324,6 +333,7 @@ impl AuxiliaryOrigin3 {
 
 pub struct PeriodicMhd3 {
     model: Model3,
+    induction_transport: InductionTransport3,
     epoch: Epoch,
     velocity: BTreeMap<CellId, Vec3>,
     state: Vec<CellState3>,
@@ -352,7 +362,15 @@ impl PeriodicMhd3 {
         model: Model3,
         initial: impl Fn(&CellGeometry3) -> Result<CellState3>,
     ) -> Result<Self> {
-        Self::assemble(domain, sites, velocity, model, initial, None)
+        Self::assemble(
+            domain,
+            sites,
+            velocity,
+            model,
+            InductionTransport3::LinearUpwind,
+            initial,
+            None,
+        )
     }
 
     /// Initialize with the total conserved integrals on the solver's actual cells.
@@ -366,7 +384,34 @@ impl PeriodicMhd3 {
         model: Model3,
         initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<CellState3>,
     ) -> Result<Self> {
-        Self::assemble_integrals(domain, sites, velocity, model, None, initial)
+        Self::from_conserved_integrals_with_induction(
+            domain,
+            sites,
+            velocity,
+            model,
+            InductionTransport3::LinearUpwind,
+            initial,
+        )
+    }
+
+    /// Use a named donor for the full initial, predictor and corrector stages.
+    pub fn from_conserved_integrals_with_induction(
+        domain: Domain3,
+        sites: &[Generator3],
+        velocity: BTreeMap<CellId, Vec3>,
+        model: Model3,
+        induction_transport: InductionTransport3,
+        initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<CellState3>,
+    ) -> Result<Self> {
+        Self::assemble_integrals(
+            domain,
+            sites,
+            velocity,
+            model,
+            induction_transport,
+            None,
+            initial,
+        )
     }
 
     /// Sample the material and potential on the same tessellation used by the
@@ -379,29 +424,37 @@ impl PeriodicMhd3 {
         model: Model3,
         initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<CellMaterial3>,
     ) -> Result<Self> {
-        Self::assemble_catalog(domain, sites, velocity, model, None, |epoch| {
-            let geometry = epoch.support.geometry();
-            let material = (0..geometry.cells().len())
-                .map(|i| initial(geometry, geometry.cell_ref(i)?))
-                .collect::<Result<Vec<_>>>()?;
-            let field =
-                epoch.magnetic_field(model.mean_field, material.iter().map(|s| s.potential))?;
-            let state = material
-                .into_iter()
-                .zip(geometry.cells())
-                .zip(&field)
-                .map(|((s, cell), &b)| {
-                    let mut conserved = s.gas_conserved;
-                    conserved[4] += 0.5 * cell.volume * dot(b, b);
-                    CellState3 {
-                        conserved,
-                        potential: s.potential,
-                        phi: s.phi,
-                    }
-                })
-                .collect();
-            Ok((state, field))
-        })
+        Self::assemble_catalog(
+            domain,
+            sites,
+            velocity,
+            model,
+            InductionTransport3::LinearUpwind,
+            None,
+            |epoch| {
+                let geometry = epoch.support.geometry();
+                let material = (0..geometry.cells().len())
+                    .map(|i| initial(geometry, geometry.cell_ref(i)?))
+                    .collect::<Result<Vec<_>>>()?;
+                let field =
+                    epoch.magnetic_field(model.mean_field, material.iter().map(|s| s.potential))?;
+                let state = material
+                    .into_iter()
+                    .zip(geometry.cells())
+                    .zip(&field)
+                    .map(|((s, cell), &b)| {
+                        let mut conserved = s.gas_conserved;
+                        conserved[4] += 0.5 * cell.volume * dot(b, b);
+                        CellState3 {
+                            conserved,
+                            potential: s.potential,
+                            phi: s.phi,
+                        }
+                    })
+                    .collect();
+                Ok((state, field))
+            },
+        )
     }
 
     fn assemble(
@@ -409,12 +462,19 @@ impl PeriodicMhd3 {
         sites: &[Generator3],
         velocity: BTreeMap<CellId, Vec3>,
         model: Model3,
+        induction_transport: InductionTransport3,
         initial: impl Fn(&CellGeometry3) -> Result<CellState3>,
         saved: Option<Continuation>,
     ) -> Result<Self> {
-        Self::assemble_integrals(domain, sites, velocity, model, saved, |geometry, owner| {
-            initial(geometry.cell(owner)?)
-        })
+        Self::assemble_integrals(
+            domain,
+            sites,
+            velocity,
+            model,
+            induction_transport,
+            saved,
+            |geometry, owner| initial(geometry.cell(owner)?),
+        )
     }
 
     fn assemble_integrals(
@@ -422,18 +482,27 @@ impl PeriodicMhd3 {
         sites: &[Generator3],
         velocity: BTreeMap<CellId, Vec3>,
         model: Model3,
+        induction_transport: InductionTransport3,
         saved: Option<Continuation>,
         initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<CellState3>,
     ) -> Result<Self> {
-        Self::assemble_catalog(domain, sites, velocity, model, saved, |epoch| {
-            let geometry = epoch.support.geometry();
-            let state = (0..geometry.cells().len())
-                .map(|i| initial(geometry, geometry.cell_ref(i)?))
-                .collect::<Result<Vec<_>>>()?;
-            let field =
-                epoch.magnetic_field(model.mean_field, state.iter().map(|s| s.potential))?;
-            Ok((state, field))
-        })
+        Self::assemble_catalog(
+            domain,
+            sites,
+            velocity,
+            model,
+            induction_transport,
+            saved,
+            |epoch| {
+                let geometry = epoch.support.geometry();
+                let state = (0..geometry.cells().len())
+                    .map(|i| initial(geometry, geometry.cell_ref(i)?))
+                    .collect::<Result<Vec<_>>>()?;
+                let field =
+                    epoch.magnetic_field(model.mean_field, state.iter().map(|s| s.potential))?;
+                Ok((state, field))
+            },
+        )
     }
 
     fn assemble_catalog(
@@ -441,6 +510,7 @@ impl PeriodicMhd3 {
         sites: &[Generator3],
         velocity: BTreeMap<CellId, Vec3>,
         model: Model3,
+        induction_transport: InductionTransport3,
         saved: Option<Continuation>,
         initial: impl FnOnce(&Epoch) -> Result<(Vec<CellState3>, Vec<Vec3>)>,
     ) -> Result<Self> {
@@ -486,7 +556,7 @@ impl PeriodicMhd3 {
             return Err("invalid accepted time, gauge, initial totals or auxiliary origin".into());
         }
         let closure = epoch.close_with_field(&model, &state, origin.position, field)?;
-        let staged = epoch.rates(&state, &closure, &model, &velocity)?;
+        let staged = epoch.rates(&state, &closure, &model, &velocity, induction_transport)?;
         let momentum_scale =
             initial_totals[0] * (2. * initial_totals[4] / initial_totals[0]).sqrt();
         let budget_scales = [
@@ -509,6 +579,7 @@ impl PeriodicMhd3 {
         }
         Ok(Self {
             model,
+            induction_transport,
             epoch,
             velocity,
             state,
@@ -526,6 +597,9 @@ impl PeriodicMhd3 {
     }
     pub fn cells(&self) -> &[CellState3] {
         &self.state
+    }
+    pub fn induction_transport(&self) -> InductionTransport3 {
+        self.induction_transport
     }
     pub fn field(&self) -> &[Vec3] {
         &self.closure.b
@@ -578,6 +652,9 @@ impl PeriodicMhd3 {
     /// Reevaluate the low-dissipation point donor at the same accepted stage.
     /// The two corrections use the same geometry, gas and physical face fluxes.
     pub fn induction_donor_diagnostics(&self) -> Result<InductionDonorDiagnostics3> {
+        if self.induction_transport != InductionTransport3::LinearUpwind {
+            return Err("donor comparison requires the linear upwind baseline".into());
+        }
         let baseline = self.induction_rate_diagnostics()?;
         let epoch = &self.epoch;
         let op = epoch.op.field();
@@ -590,6 +667,7 @@ impl PeriodicMhd3 {
             &self.closure,
             &self.model,
             &self.velocity,
+            self.induction_transport,
             |row, b| {
                 samples.push(row);
                 finite_volume.push(b);
@@ -909,7 +987,13 @@ impl PeriodicMhd3 {
         let op = self.origin.shifted(domain, self.closure.bulk, dt)?;
         let (trial, closure_p, predictor) =
             advance(None, &predictor_sweep, predictor_increment.as_ref(), op)?;
-        let predicted = end.rates(&trial, &closure_p, &self.model, &self.velocity)?;
+        let predicted = end.rates(
+            &trial,
+            &closure_p,
+            &self.model,
+            &self.velocity,
+            self.induction_transport,
+        )?;
         if dt > predicted.timestep_limit {
             return Err("predictor CFL exceeded".into());
         }
@@ -943,7 +1027,13 @@ impl PeriodicMhd3 {
         if !offset.iter().all(|x| x.is_finite()) {
             return Err("nonfinite constant gauge offset".into());
         }
-        let staged = end.rates(&state, &closure, &self.model, &self.velocity)?;
+        let staged = end.rates(
+            &state,
+            &closure,
+            &self.model,
+            &self.velocity,
+            self.induction_transport,
+        )?;
         if dt > staged.timestep_limit {
             return Err("corrector CFL exceeded".into());
         }
@@ -984,6 +1074,91 @@ mod tests {
     use super::*;
     use crate::benchmarks::oblique3::ObliqueWave3;
     use moving_mesh::parallel::partition::EntityId;
+
+    #[test]
+    fn low_dissipation_evolution_reuses_the_measured_donor_and_preserves_its_restart() {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites: Vec<_> = (0..64)
+            .map(|i| Generator3 {
+                id: CellId::new(EntityId::new(1, i + 1)),
+                position: [i % 4, (i / 4) % 4, i / 16].map(|x| (x as f64 + 0.5) / 4.),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        let velocity = BTreeMap::from_iter(sites.iter().map(|g| (g.id, [0.125, -0.25, 0.125])));
+        let wave = ObliqueWave3::Travelling;
+        let model = wave.model().unwrap();
+        let initial =
+            |geometry: &ValidatedGeometry3, owner| Ok(wave.sample(geometry, owner, 0.)?.state);
+        let mut baseline = PeriodicMhd3::from_conserved_integrals(
+            domain,
+            &sites,
+            velocity.clone(),
+            model,
+            initial,
+        )
+        .unwrap();
+        let profile = InductionTransport3::LowDissipationPoint;
+        let mut alternative = PeriodicMhd3::from_conserved_integrals_with_induction(
+            domain, &sites, velocity, model, profile, initial,
+        )
+        .unwrap();
+        let comparison = baseline.induction_donor_diagnostics().unwrap();
+        let actual = alternative.induction_rate_diagnostics().unwrap();
+        let words = |v: &Vec3| v.map(f64::to_bits);
+        assert!(
+            actual
+                .raw
+                .iter()
+                .map(words)
+                .eq(comparison.low_dissipation_raw.iter().map(words))
+        );
+        assert!(
+            actual
+                .correction
+                .iter()
+                .map(words)
+                .eq(comparison.low_dissipation_correction.iter().map(words))
+        );
+        assert_ne!(comparison.baseline.raw, actual.raw);
+        assert_eq!(baseline.staged.face_flux, alternative.staged.face_flux);
+        assert_eq!(baseline.staged.chi, alternative.staged.chi);
+        assert!(alternative.induction_donor_diagnostics().is_err());
+
+        let dt = 1. / 4096.;
+        let clock =
+            moving_mesh::three_d::kinetic::clock::DyadicClock3::new(0., 256. * dt, 1.).unwrap();
+        {
+            let private = alternative.event_branch(clock, 8, &[]).unwrap();
+            assert_eq!(private.state().induction_transport(), profile);
+        }
+        let original = baseline.step(dt).unwrap();
+        let modified = alternative.step(dt).unwrap();
+        assert_eq!(original.predictor.exchanges, modified.predictor.exchanges);
+        assert_ne!(
+            baseline.cells()[0].potential,
+            alternative.cells()[0].potential
+        );
+        let saved = alternative.checkpoint_bytes(b"donor").unwrap();
+        let original_format = baseline.checkpoint_bytes(b"donor").unwrap();
+        let (mut restored, info) = PeriodicMhd3::from_checkpoint(&saved).unwrap();
+        assert_ne!(&saved[16..24], &original_format[16..24]);
+        assert_eq!(restored.induction_transport(), profile);
+        assert_eq!(info, b"donor");
+        assert_eq!(saved, restored.checkpoint_bytes(&info).unwrap());
+        alternative.step(dt).unwrap();
+        restored.step(dt).unwrap();
+        assert_eq!(
+            alternative.checkpoint_bytes(&info).unwrap(),
+            restored.checkpoint_bytes(&info).unwrap()
+        );
+        restored.step_rk4_reference(dt).unwrap();
+        assert_eq!(restored.induction_transport(), profile);
+    }
 
     #[test]
     fn stationary_irregular_steps_reuse_geometry_and_match_rebuilt_wave_bytes() {

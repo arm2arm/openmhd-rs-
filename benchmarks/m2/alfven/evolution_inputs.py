@@ -14,6 +14,7 @@ SHAPES = ("regular", "jitter")
 MOTIONS = ("fixed", "rigid", "deforming")
 WAVES = ("travelling", "standing")
 CAPS_PER_AXIS = (16, 32)
+LOW_DISSIPATION_POINT = "low-dissipation-point-v1"
 DOMAIN = b"domain periodic 0 0 0 1 1 1\n"
 ZERO_TAIL = b" 0 0 0 0\n"
 
@@ -137,12 +138,22 @@ def prepared_selections(witness):
             for selection in selections(witness["n"], witness["mesh"], witness["motion"])]
 
 
+def induction_profile(case):
+    if "induction_transport" not in case:
+        return None
+    require(case["induction_transport"] == LOW_DISSIPATION_POINT, "unsupported induction transport profile")
+    return LOW_DISSIPATION_POINT
+
+
 def verify_selection(case, catalog, witness, index):
     n, mesh, motion = case["n"], case["mesh"], case["motion"]
     origin = parent(index, n, mesh)
     require(sha(witness) == case["catalog_receipt_sha256"] and sha(catalog) == case["catalog_sha256"]
             and witness == encode(receipt(catalog, n, mesh, motion, origin)), "motion catalog receipt")
     allowed = selections(n, mesh, motion)
+    if (profile := induction_profile(case)) is not None:
+        for selection in allowed:
+            selection["args"][0] = "evolve-" + profile
     require(case["program"] == "m2c-alfven" and any(all(type(case.get(k)) is type(v) and case[k] == v
                 for k, v in selection.items()) for selection in allowed), "full-period native selection or resources")
     fixed_hash = hashlib.sha256(DOMAIN)

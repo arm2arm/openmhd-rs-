@@ -141,6 +141,21 @@ class EvolutionInputTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "motion catalog receipt"):
             inputs.verify_selection(case, raw, encoded+b" ", index)
 
+    def test_low_dissipation_selection_binds_profile_and_exact_command(self):
+        fixed, meta, index = original("regular")
+        raw, witness = inputs.prepare(fixed, meta, index, 8, "regular", "rigid")
+        case = inputs.prepared_selections(witness)[0]
+        encoded = inputs.encode(witness)
+        profile = inputs.LOW_DISSIPATION_POINT
+        args = ["evolve-" + profile, *case["args"][1:]]
+        inputs.verify_selection(dict(case, induction_transport=profile, args=args), raw, encoded, index)
+        inputs.verify_selection(case, raw, encoded, index)
+        for forged in (dict(case, args=args), dict(case, induction_transport=profile)):
+            with self.assertRaisesRegex(ValueError, "full-period native selection or resources"):
+                inputs.verify_selection(forged, raw, encoded, index)
+        with self.assertRaisesRegex(ValueError, "unsupported induction transport profile"):
+            inputs.verify_selection(dict(case, induction_transport="other"), raw, encoded, index)
+
     def test_cli_publishes_four_bound_selections_and_preserves_existing_output(self):
         fixed, meta, index = original("regular")
         with tempfile.TemporaryDirectory() as tmp:

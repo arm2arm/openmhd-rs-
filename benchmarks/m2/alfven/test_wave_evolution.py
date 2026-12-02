@@ -15,9 +15,10 @@ import unittest
 from uuid import UUID
 
 import galaxy_geometry3_general_reference as exact
+from evolution_inputs import LOW_DISSIPATION_POINT
 from jitter_geometry import PeriodicCover, cycle
 from oblique_wave import AMPLITUDE, END, E1, E2, GAMMA, GUIDE, point
-from review_evolution import check_motion, initial_scales, ladder, measure, phase_rotation, rotated_mean, verify_uploads
+from review_evolution import check_motion, header, initial_scales, ladder, measure, phase_rotation, rotated_mean, verify_uploads
 
 
 OWNER = f"{73:016x}{0:016x}"
@@ -207,6 +208,25 @@ class WaveEvolutionTests(unittest.TestCase):
         rows[1]["extrema"]["mean_field"]=1.
         with self.assertRaisesRegex(ValueError,"contradicts"):
             ladder(rows)
+
+    def test_induction_profile_cannot_change_between_trace_and_case_or_ladder_levels(self):
+        original = cube_stream()[0].encode("ascii")
+        modified = original.replace(b"m2c-oblique-alfven-v1", b"m2c-oblique-alfven-" + LOW_DISSIPATION_POINT.encode(), 1)
+        baseline = dict(wave="travelling", threads=1, cap_count=1)
+        alternative = dict(baseline, induction_transport=LOW_DISSIPATION_POINT)
+        self.assertEqual(header(modified, alternative, 0), header(original, baseline, 0))
+        for trace, case in ((original, alternative), (modified, baseline)):
+            with self.assertRaisesRegex(ValueError, "wave evolution header"):
+                header(trace, case, 0)
+        rows = reports()
+        rows[0]["case"]["induction_transport"] = LOW_DISSIPATION_POINT
+        with self.assertRaisesRegex(ValueError, "mixed .*induction profile"):
+            ladder(rows)
+        for row in rows:
+            row["case"]["induction_transport"] = LOW_DISSIPATION_POINT
+        result = ladder(rows)
+        self.assertEqual(result["induction_transport"], LOW_DISSIPATION_POINT)
+        self.assertTrue(result["passed"])
 
     def test_uploaded_generation_binds_executable_workflow_and_restored_catalog(self):
         def digest(body):

@@ -506,8 +506,16 @@ impl Epoch {
         closed: &Closure,
         model: &Model3,
         velocity: &BTreeMap<CellId, Vec3>,
+        induction_transport: InductionTransport3,
     ) -> Result<Rates> {
-        self.rates_observing(state, closed, model, velocity, |_, _| {})
+        self.rates_observing(
+            state,
+            closed,
+            model,
+            velocity,
+            induction_transport,
+            |_, _| {},
+        )
     }
 
     pub(super) fn rates_observing(
@@ -516,6 +524,7 @@ impl Epoch {
         closed: &Closure,
         model: &Model3,
         velocity: &BTreeMap<CellId, Vec3>,
+        induction_transport: InductionTransport3,
         mut observe: impl FnMut(RawPotentialRate3, Vec3),
     ) -> Result<Rates> {
         let g = self.support.geometry();
@@ -544,9 +553,26 @@ impl Epoch {
         let q_lim: Vec<_> = (0..n)
             .map(|i| limited(mesh, i, &q, &q_grad, false))
             .collect();
-        let a_lim: Vec<_> = (0..n)
-            .map(|i| limited(mesh, i, &a, &a_grad, true))
-            .collect();
+        enum Donor {
+            Linear(Vec<[Vec3; 3]>),
+            CompactPoint(Vec<PotentialJet>),
+        }
+        let donor = match induction_transport {
+            InductionTransport3::LinearUpwind => Donor::Linear(
+                (0..n)
+                    .map(|i| limited(mesh, i, &a, &a_grad, true))
+                    .collect(),
+            ),
+            InductionTransport3::LowDissipationPoint => {
+                Donor::CompactPoint(PotentialJet::limited_face_jets(
+                    mesh,
+                    &self.fits,
+                    &op.fits,
+                    &a,
+                    FacePotential::LOW_DISSIPATION_POINT,
+                )?)
+            }
+        };
         let mut ratios = vec![1.0_f64; n];
         for f in mesh.faces() {
             let l = f.left;
@@ -610,7 +636,19 @@ impl Epoch {
             let u = closed.auxiliary.sample(c.centroid)?;
             let relative = sub(kinematics.centroid_velocity, u.value);
             let fit = &self.fits[i];
-            let transport = fit.potential_transport(mesh, i, relative, &a, &a_lim)?;
+            let transport = match &donor {
+                Donor::Linear(limited) => {
+                    fit.potential_transport(mesh, i, relative, &a, limited)?
+                }
+                Donor::CompactPoint(jets) => fit.quadratic_potential_transport(
+                    mesh,
+                    i,
+                    relative,
+                    &a,
+                    jets,
+                    FacePotential::LOW_DISSIPATION_POINT,
+                )?,
+            };
             let mut emf = [0.; 3];
             let mut area = 0.;
             for &(j, _) in &fit.samples {

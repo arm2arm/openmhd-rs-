@@ -10,7 +10,7 @@ import math
 from pathlib import Path
 from uuid import UUID
 
-from evolution_inputs import catalog_rows, sha, verify_selection
+from evolution_inputs import catalog_rows, induction_profile, sha, verify_selection
 from fourier_cell import tau_interval
 from initial_geometry import harmonic, require
 from jitter_geometry import PeriodicCover
@@ -103,7 +103,9 @@ class RawLines:
 
 def header(line, case, parallel):
     fields = line.split()
-    require(len(fields) == 18 and fields[:4] == [b"m2c-oblique-alfven-v1", case["wave"].capitalize().encode(),
+    profile = induction_profile(case)
+    tag = b"m2c-oblique-alfven-v1" if profile is None else b"m2c-oblique-alfven-" + profile.encode()
+    require(len(fields) == 18 and fields[:4] == [tag, case["wave"].capitalize().encode(),
             str(case["threads"]).encode(), str(case["cap_count"]).encode()], "wave evolution header or selection")
     z=list(map(number,fields[4:]))
     expected = [END,GAMMA,math.sqrt(1+AMPLITUDE**2),*GUIDE,*(parallel*x for x in GUIDE)]
@@ -382,8 +384,9 @@ def ladder(rows):
         case=r["case"]
         ratio,rest=divmod(case["cap_count"],case["n"])
         require(not rest and ratio in (16,32),"registered timestep cap")
-        return case["wave"],case["mesh"],case["motion"],ratio,case["source"],case["binary"]
-    require(all(family(r)==family(rows[0]) for r in rows),"mixed wave, mesh, motion, cap or native generation")
+        return case["wave"],case["mesh"],case["motion"],ratio,case["source"],case["binary"],induction_profile(case)
+    expected = family(rows[0])
+    require(all(family(r)==expected for r in rows),"mixed wave, mesh, motion, cap, induction profile or native generation")
     for r in rows:
         case=r["case"]
         require(r["final"]["cells"]==case["n"]**3 and r["final"]["time"]==END and
@@ -403,11 +406,12 @@ def ladder(rows):
         uncertainty=math.sqrt(math.fsum((v-(center-slope*x))**2 for x,v in zip((-1,0,1),y))/2)
     checks=dict(all_cases=all(r["passed"] is True for r in rows),finest_three_order=slope is not None and slope>=1.8,
                 finest_relative_error=errors[-1]<=.02)
-    return dict(schema="m2c-full-period-wave-ladder-v1",wave=family(rows[0])[0],mesh=family(rows[0])[1],
-                motion=family(rows[0])[2],cap_per_axis=family(rows[0])[3],workflows=[r["workflow"] for r in rows],
+    profile = {} if expected[6] is None else {"induction_transport": expected[6]}
+    return dict(schema="m2c-full-period-wave-ladder-v1",wave=expected[0],mesh=expected[1],
+                motion=expected[2],cap_per_axis=expected[3],workflows=[r["workflow"] for r in rows],
                 native_builds=[r["case"]["build"] for r in rows], source=rows[0]["case"]["source"],binary=rows[0]["case"]["binary"],
                 resolutions=[8,16,32,64],B_L1_over_amplitude=errors,finest_three_order=slope,
-                slope_standard_error=uncertainty,checks=checks,passed=all(checks.values()))
+                slope_standard_error=uncertainty,checks=checks,passed=all(checks.values()),**profile)
 
 
 if __name__ == "__main__":

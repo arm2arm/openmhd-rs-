@@ -371,6 +371,28 @@ develops initial growth, and the fixed travelling case changes little.
 Full-period comparisons must check both wave families.
 [Measured terms and original workflow receipts](../../../tests/reference/m2c_oblique_wave/c02-donor-comparison-4aa505c3bb/verification.json)
 
+### Low-dissipation full-period candidate
+
+`m2c-alfven evolve-low-dissipation-point-v1 WAVE CATALOG THREADS CAP_COUNT`
+uses the measured compact donor at initialization and reevaluates it on
+the Heun predictor and accepted state. The same shared-face physical
+fluxes, screening solve, GCL checks and dynamic timestep checks apply.
+The benchmark descriptor records `induction_transport=low-dissipation-point-v1`
+and the native trace carries the profile in its header. The reviewer
+requires both and checks the profile across every resolution in a ladder.
+Checkpoint format 2 records the donor and binds it to the rebuilt stage
+witness. The ordinary `evolve` command continues to use linear upwind and
+its format 1 checkpoint.
+
+The first full-period comparisons use both waves on the registered
+regular fixed and rigid catalogs at $8^3$ and $16^3$, with both
+timestep caps. Measure the endpoint normalized magnetic error and all
+stage checks against the matching linear-upwind runs. The $32^3$ and
+$64^3$ refinements follow the calibrated cases. The registered finest-grid
+2% error and finest-three order of 1.8 apply to this candidate.
+
+### Cost of the screened solve
+
 Each Krylov iteration in the screened induction solve applies the shared-face
 curl and its volume-weighted transpose. The curl evaluates one output cell
 per sparse row. The transpose stores the incoming row and term indices in

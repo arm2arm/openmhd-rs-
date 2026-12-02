@@ -1,7 +1,7 @@
 //! C02 on a supplied periodic mesh. Every snapshot retains its actual oriented polygons.
 use mhd_vector_pot::benchmarks::oblique3::ObliqueWave3;
 use mhd_vector_pot::moving3::{
-    PeriodicMhd3, Result,
+    InductionTransport3, PeriodicMhd3, Result,
     event::{CertifiedEventLimits3, CertifiedEventPlan3},
 };
 use mhd_vector_pot::operators3::independent_divergence;
@@ -90,7 +90,7 @@ fn snapshot(
 
 enum Selection {
     Initial,
-    Evolve(u32),
+    Evolve(u32, InductionTransport3),
     Rates,
     DonorComparison,
     EventClock(u32),
@@ -275,16 +275,21 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
         );
     }
     let model = wave.model()?;
-    let mut sim = PeriodicMhd3::from_conserved_integrals(
+    let induction_transport = match selection {
+        Selection::Evolve(_, transport) => transport,
+        _ => InductionTransport3::LinearUpwind,
+    };
+    let mut sim = PeriodicMhd3::from_conserved_integrals_with_induction(
         catalog.domain,
         &catalog.generators,
         velocity,
         model,
+        induction_transport,
         |g, owner| Ok(wave.sample(g, owner, 0.)?.state),
     )?;
     let caps = match selection {
         Selection::Initial => None,
-        Selection::Evolve(count) => Some(count),
+        Selection::Evolve(count, _) => Some(count),
         Selection::Rates => return induction_rates(&mut out, &sim, wave, false),
         Selection::DonorComparison => return induction_rates(&mut out, &sim, wave, true),
         Selection::EventClock(count) => {
@@ -302,9 +307,13 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
         }
     };
     let end = ObliqueWave3::end_time();
+    let header = match sim.induction_transport() {
+        InductionTransport3::LinearUpwind => "m2c-oblique-alfven-v1",
+        InductionTransport3::LowDissipationPoint => "m2c-oblique-alfven-low-dissipation-point-v1",
+    };
     write!(
         out,
-        "m2c-oblique-alfven-v1 {wave:?} {} {}",
+        "{header} {wave:?} {} {}",
         moving_mesh::parallel::team_size(),
         caps.unwrap_or(0)
     )?;
@@ -403,20 +412,26 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, Selection::DonorComparison)
             }
             [mode, wave, catalog, threads, count]
-                if matches!(mode.as_str(), "evolve" | "event-clock" | "geometry-clock") => {
+                if matches!(
+                    mode.as_str(),
+                    "evolve" | "evolve-low-dissipation-point-v1" | "event-clock" | "geometry-clock"
+                ) => {
                 let n: u32 = count.parse()?;
                 if n == 0 {
                     return Err("positive timestep cap count required".into());
                 }
                 let selection = match mode.as_str() {
-                    "evolve" => Selection::Evolve(n),
+                    "evolve" => Selection::Evolve(n, InductionTransport3::LinearUpwind),
+                    "evolve-low-dissipation-point-v1" => {
+                        Selection::Evolve(n, InductionTransport3::LowDissipationPoint)
+                    }
                     "event-clock" => Selection::EventClock(n),
                     _ => Selection::GeometryClock(n),
                 };
                 (wave, catalog, threads, selection)
             }
             _ => return Err(
-                "expected initial, induction-rates or induction-donor WAVE CATALOG THREADS, or evolve/event-clock/geometry-clock WAVE CATALOG THREADS CAP_COUNT"
+                "expected initial, induction-rates or induction-donor WAVE CATALOG THREADS, or evolve/evolve-low-dissipation-point-v1/event-clock/geometry-clock WAVE CATALOG THREADS CAP_COUNT"
                     .into(),
             ),
         };
