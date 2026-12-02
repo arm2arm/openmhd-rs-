@@ -845,7 +845,7 @@ impl PeriodicMhd3 {
 mod tests {
     use super::*;
     use crate::benchmarks::oblique3::ObliqueWave3;
-    use galaxy_types::EntityId;
+    use moving_mesh::parallel::partition::EntityId;
 
     #[test]
     fn stationary_irregular_steps_reuse_geometry_and_match_rebuilt_wave_bytes() {
