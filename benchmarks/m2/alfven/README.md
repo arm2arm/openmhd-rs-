@@ -251,6 +251,11 @@ nearest-even. The native regression uses the original cap word and checks
 both Euler and Heun sweeps against the registered $10^{-12}$ limit.
 [Both independent replay results](../../../tests/reference/m2c_oblique_wave/c02-rigid-gcl-stop-06821edea9/volume-replay.json)
 
+On the frozen repaired REANA build, both native sweeps had a largest
+normalized residual of $6.94\times10^{-18}$ at that step. The dyadic rounding
+control and moving-face ledger control also passed in separate workflows.
+[Native repair controls](../../../tests/reference/m2c_oblique_wave/c02-gcl-product-79505ab909/verification.json)
+
 The geometry-only cap replay follows the represented rigid positions for
 one period at each registered cap, with a shortened final step when needed.
 It sums the exported volume words exactly at each endpoint, weighting each
