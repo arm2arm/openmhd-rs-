@@ -459,6 +459,10 @@ The first two frozen builds passed formatting and stopped at strict
 Clippy. The fixes give each weighted-fit column its own allocation
 and check the complete shared metric record before assembling the
 cubic map. [Original terminal build records](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-build-attempts.json).
+Two original compact-driver controls passed on the updated Python
+entry point. They exercise imposed-mean rejection and retention of
+partial output after an interrupted evolution.
+[Compatibility executions and log hashes](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-compatibility.json).
 
 F02 remains open against the registered sphere and tube rules. C01
 physical evolution is gated on F02 and the coupled-stage review.
