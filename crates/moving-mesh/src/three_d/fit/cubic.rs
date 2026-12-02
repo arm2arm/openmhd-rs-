@@ -46,8 +46,12 @@ pub fn cubic_weights(displacements: &[Vec3]) -> Result<Vec<Vec<f64>>, FitError3>
     if displacements.iter().flatten().any(|d| !d.is_finite()) {
         return Err(FitError3::NonFinite);
     }
-    let mut columns = vec![Vec::with_capacity(displacements.len()); CUBIC_TERMS];
-    let mut bounds = vec![Vec::with_capacity(displacements.len()); CUBIC_TERMS];
+    let mut columns: Vec<_> = (0..CUBIC_TERMS)
+        .map(|_| Vec::with_capacity(displacements.len()))
+        .collect();
+    let mut bounds: Vec<_> = (0..CUBIC_TERMS)
+        .map(|_| Vec::with_capacity(displacements.len()))
+        .collect();
     let mut weights = Vec::with_capacity(displacements.len());
     for &d in displacements {
         let w = 1. / (1. + d.into_iter().map(|x| x * x).sum::<f64>());
