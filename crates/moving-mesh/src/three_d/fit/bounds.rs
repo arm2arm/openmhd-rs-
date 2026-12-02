@@ -2,7 +2,7 @@
 #[derive(Clone, Copy, Debug)]
 pub(super) struct Bound(pub f64, pub f64);
 
-fn next(x: f64, up: bool) -> f64 {
+pub(super) fn next(x: f64, up: bool) -> f64 {
     if x.is_nan() || x == if up { f64::INFINITY } else { f64::NEG_INFINITY } {
         return x;
     }

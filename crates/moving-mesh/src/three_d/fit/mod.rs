@@ -175,7 +175,7 @@ impl PointFit3 {
                     if v == 0. {
                         B::point(0.)
                     } else {
-                        B(v.next_down(), v.next_up())
+                        B(bounds::next(v, false), bounds::next(v, true))
                     }
                 })
             } else {

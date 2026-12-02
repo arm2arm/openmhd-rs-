@@ -41,9 +41,12 @@ fn multiple(length: &D, index: i64) -> Result<D> {
 fn floor_ratio(value: &D, step: &D) -> Result<i64> {
     if let Ok(approx) = value.ratio(step) {
         let candidate = approx.floor() as i64;
-        if let Some(next) = candidate.checked_add(1)
+        if candidate != i64::MAX
             && value.cmp(&multiple(step, candidate)?).map_err(fit_error)? != Ordering::Less
-            && value.cmp(&multiple(step, next)?).map_err(fit_error)? == Ordering::Less
+            && value
+                .cmp(&multiple(step, candidate + 1)?)
+                .map_err(fit_error)?
+                == Ordering::Less
         {
             return Ok(candidate);
         }
@@ -123,7 +126,7 @@ impl<'a> MetricSupport3<'a> {
             .map_err(fit_error)?
             == Ordering::Less
         {
-            upper = upper.next_up();
+            upper = f64::from_bits(upper.to_bits() + 1);
         }
         let upper = D::from_f64(upper);
         let mut ranges = [0..=0, 0..=0, 0..=0];
