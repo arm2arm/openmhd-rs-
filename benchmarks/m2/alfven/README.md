@@ -70,7 +70,9 @@ cargo run --release -p mhd-vector-pot --example m2c-alfven -- initial travelling
 cargo run --release -p mhd-vector-pot --example m2c-alfven -- evolve standing catalog.txt 4 128
 ```
 
-The final argument of `evolve` sets the timestep cap to $T/128$ in this example. The solver also applies its CFL limit and clips the last step to the common represented time $T=1/\sqrt{14}$. The native smooth-step route accepts rigid motion, noncrossing Cartesian products of moving planes, and intervals with certified fixed vertex supports. A general deforming path needs coverage of interior topology events. The irregular periodic reference builder supports up to 512 owners.
+The final argument of `evolve` sets the timestep cap to $T/128$ in this example. The solver also applies its CFL limit and clips the last step to the common represented time $T=1/\sqrt{14}$. The native smooth-step route accepts rigid motion, noncrossing Cartesian products of moving planes, and intervals with certified fixed vertex supports. A general deforming path needs coverage of interior topology events. The all-pairs periodic builder supports up to 512 owners. The large-geometry profile uses the indexed periodic builder for larger irregular clouds.
+
+The REANA build at `55629f5` passed formatting, strict Clippy, release compilation and test discovery. Three individual controls passed. A 27-cell jittered mesh with affine motion preserved a uniform magnetized state through both stages. An exhausted image budget preserved the last accepted state, and a periodic wrapping control preserved the lifted face supports while rejecting an actual topology change. [Build, individual workflow receipts and output hashes](../../../tests/reference/m2c_oblique_wave/c02-certified-advance-55629f5cb6/verification.json)
 
 Initialization integrates $\rho$ and $\rho\mathbf v$ over each oriented Voronoi cell. For both waves the total energy density is uniform,
 
