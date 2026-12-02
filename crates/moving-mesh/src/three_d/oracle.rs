@@ -760,5 +760,5 @@ fn publish_geometry(
 
 mod assembly;
 mod distributed;
-mod indexed;
+pub(super) mod indexed;
 mod product;
