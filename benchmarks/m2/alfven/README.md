@@ -260,6 +260,14 @@ compares the rebuilt endpoint's supporting planes by persistent ID and
 continuous image. The unchanged-support path reuses the coupled predictor,
 corrector and per-face geometric correction. [Coupled advance](../../../crates/mhd-vector-pot/src/moving3.rs).
 
+On stationary meshes, the solver can reuse the geometry, metric operators
+and reconstruction fits when every generator retains its original
+coordinate words and winding. Three REANA controls passed on `42e8174f61`.
+The stationary 27-cell wave control reproduced the checkpoints and
+predictor and corrector exchanges from three steps with fresh geometry.
+The moving-face ledger and restart controls also passed.
+[Original build and control records](../../../tests/reference/m2c_oblique_wave/c02-stationary-42e8174f61/verification.json)
+
 The deforming C02 campaign still requires a controller that advances through
 support changes and includes each transient face in the accepted time
 integration. [Certified event intervals](../../../docs/galaxy/CERTIFIED_LINEAR_PATH_EVENT_SPEC.md).
