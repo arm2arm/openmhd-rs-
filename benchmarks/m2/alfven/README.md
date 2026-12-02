@@ -675,6 +675,15 @@ oriented area-rate residual was $1.13\times10^{-16}$. The same build then
 released both original $8^3$ wave inputs for the corrected first step.
 [Measured geometry, verified uploads and both workflow starts](../../../tests/reference/m2c_oblique_wave/c02-512-fan-control-e73d5e4481/verification.json)
 
+The indexed clipping comparison uses the same registered 512-cell
+endpoint and its original prescribed velocities. It times both builders
+with four threads and compares every cell and shared face, including the
+oriented vertex-support cycles and both owners' incidences. Relative
+volume and area differences, absolute metric differences in the unit
+box and absolute motion-rate differences must stay within $10^{-10}$.
+The motion comparison covers the face flux, cell volume and centroid
+rates and the area-vector and covariance derivatives.
+
 ### Measuring an evolved wave on its final mesh
 
 The full-period comparison reads both endpoint snapshots and every predictor and corrector from the native run. It checks the accepted timesteps, follows each persistent generator through its periodic crossings, and reconstructs the final Voronoi cells from the exported binary64 positions. The original bins still cover the box when the evolved sites leave some bins empty. The farthest corner of each original bin bounds the distance to its assigned evolved site. A common translation keeps this bound tight for rigid motion. The comparison checks cell volumes, centroids, outward polygon vertices and both incidences of each shared face. [Endpoint geometry](jitter_geometry.py) · [Evolution comparison](review_evolution.py)

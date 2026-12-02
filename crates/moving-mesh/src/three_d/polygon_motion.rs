@@ -292,46 +292,51 @@ mod tests {
         Boundary3, Domain3, Generator3, HalfSpaceOracle3, Image3, kinetic::frozen_periodic_cloud3,
     };
     use galaxy_types::EntityId;
+    use std::time::Instant;
+
+    fn registered_shear_endpoint() -> (Domain3, Vec<Generator3>, BTreeMap<CellId, Vec3>) {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        // Rounded velocities from the published regular 512-owner shear catalog.
+        let speed = [
+            0x3f93_97e8_8558_8783,
+            0x3fa7_a6bc_a5c2_0a9f,
+            0x3fa7_a6bc_a5c2_0a9f,
+            0x3f93_97e8_8558_8783,
+            0xbf93_97e8_8558_8783,
+            0xbfa7_a6bc_a5c2_0a9f,
+            0xbfa7_a6bc_a5c2_0a9f,
+            0xbf93_97e8_8558_8783,
+        ]
+        .map(f64::from_bits);
+        let mut velocities = BTreeMap::new();
+        let sites: Vec<_> = (0..512)
+            .map(|i| {
+                let [x, y, z] = [i / 64, i / 8 % 8, i % 8];
+                let id = CellId::new(EntityId::new(73, i as u64));
+                velocities.insert(id, [speed[y], speed[z], speed[x]]);
+                Generator3 {
+                    id,
+                    position: [x, y, z].map(|j| (j as f64 + 0.5) / 8.),
+                    winding: Image3::ZERO,
+                }
+            })
+            .collect();
+        let base = HalfSpaceOracle3::try_supported_product(domain, &sites)
+            .unwrap()
+            .unwrap();
+        let first_elapsed = f64::from_bits(0x3ee1_1ace_e560_242a);
+        let moved = frozen_periodic_cloud3(base.geometry(), &velocities, first_elapsed).unwrap();
+        (domain, moved, velocities)
+    }
 
     #[test]
     fn registered_shear_retains_positive_tiny_fan_weights() {
         crate::parallel::with_threads(2, || {
-            let domain = Domain3 {
-                anchor: [0.; 3],
-                width: [1.; 3],
-                boundary: Boundary3::Periodic,
-            };
-            // Rounded velocities from the published regular 512-owner shear catalog.
-            let speed = [
-                0x3f93_97e8_8558_8783,
-                0x3fa7_a6bc_a5c2_0a9f,
-                0x3fa7_a6bc_a5c2_0a9f,
-                0x3f93_97e8_8558_8783,
-                0xbf93_97e8_8558_8783,
-                0xbfa7_a6bc_a5c2_0a9f,
-                0xbfa7_a6bc_a5c2_0a9f,
-                0xbf93_97e8_8558_8783,
-            ]
-            .map(f64::from_bits);
-            let mut velocities = BTreeMap::new();
-            let sites: Vec<_> = (0..512)
-                .map(|i| {
-                    let [x, y, z] = [i / 64, i / 8 % 8, i % 8];
-                    let id = CellId::new(EntityId::new(73, i as u64));
-                    velocities.insert(id, [speed[y], speed[z], speed[x]]);
-                    Generator3 {
-                        id,
-                        position: [x, y, z].map(|j| (j as f64 + 0.5) / 8.),
-                        winding: Image3::ZERO,
-                    }
-                })
-                .collect();
-            let base = HalfSpaceOracle3::try_supported_product(domain, &sites)
-                .unwrap()
-                .unwrap();
-            let first_elapsed = f64::from_bits(0x3ee1_1ace_e560_242a);
-            let moved =
-                frozen_periodic_cloud3(base.geometry(), &velocities, first_elapsed).unwrap();
+            let (domain, moved, velocities) = registered_shear_endpoint();
             let support = HalfSpaceOracle3::build_supported_periodic(domain, &moved).unwrap();
             let geometry = support.geometry();
             let mut collapsed = 0;
@@ -383,5 +388,90 @@ mod tests {
             );
         })
         .unwrap();
+    }
+
+    #[test]
+    fn indexed_registered_shear_preserves_geometry_and_polygon_rates() {
+        crate::parallel::with_threads(4, || {
+            let (domain, moved, velocities) = registered_shear_endpoint();
+            let start = Instant::now();
+            let reference = HalfSpaceOracle3::build_supported_periodic(domain, &moved).unwrap();
+            let all_pairs_seconds = start.elapsed().as_secs_f64();
+            let start = Instant::now();
+            let indexed = HalfSpaceOracle3::build_supported_indexed_periodic(domain, &moved).unwrap();
+            let indexed_seconds = start.elapsed().as_secs_f64();
+            let (old, new) = (reference.geometry(), indexed.geometry());
+            assert_eq!(old.cells().len(), 512);
+            assert_eq!(old.faces().len(), 3_087);
+            assert!(reference.same_periodic_vertex_supports(&indexed).unwrap());
+            let old_rates = PrescribedPolygonRates3::build(&reference, &velocities).unwrap();
+            let new_rates = PrescribedPolygonRates3::build(&indexed, &velocities).unwrap();
+            assert_eq!(
+                old_rates.cells_and_faces().trajectory_digest(),
+                new_rates.cells_and_faces().trajectory_digest()
+            );
+            let mut measure_maximum = 0.0_f64;
+            let mut metric_maximum = 0.0_f64;
+            let mut rate_maximum = 0.0_f64;
+            let compare = |a: f64, b: f64, scale: f64, maximum: &mut f64| {
+                assert!(a.is_finite() && b.is_finite() && scale > 0.);
+                *maximum = (*maximum).max((a - b).abs() / scale);
+            };
+            for (i, (a, b)) in old.cells().iter().zip(new.cells()).enumerate() {
+                assert_eq!(a.generator, b.generator);
+                assert_eq!(a.incidences.len(), b.incidences.len());
+                for (left, right) in a.incidences.iter().zip(&b.incidences) {
+                    assert_eq!((left.face, left.sign, left.neighbour, left.chart_translation),
+                               (right.face, right.sign, right.neighbour, right.chart_translation));
+                }
+                compare(a.volume, b.volume, a.volume, &mut measure_maximum);
+                for (x, y) in a.centroid_offset.into_iter().chain(a.central_second_moment.into_iter().flatten())
+                    .zip(b.centroid_offset.into_iter().chain(b.central_second_moment.into_iter().flatten())) {
+                    compare(x, y, 1., &mut metric_maximum);
+                }
+                let x = old_rates.cells_and_faces().cell(old.cell_ref(i).unwrap()).unwrap();
+                let y = new_rates.cells_and_faces().cell(new.cell_ref(i).unwrap()).unwrap();
+                compare(x.volume_rate, y.volume_rate, 1., &mut rate_maximum);
+                for (u,v) in x.centroid_velocity.into_iter().zip(y.centroid_velocity) {
+                    compare(u,v,1.,&mut rate_maximum);
+                }
+            }
+            for (i, (a, b)) in old.faces().iter().zip(new.faces()).enumerate() {
+                assert_eq!((a.key, a.left, a.right, a.right_wrapped_image),
+                           (b.key, b.left, b.right, b.right_wrapped_image));
+                assert_eq!(a.polygon.len(), b.polygon.len());
+                compare(a.area,b.area,a.area,&mut measure_maximum);
+                for (x, y) in a.normal.into_iter().chain(a.centroid_offset).chain(a.covariance.into_iter().flatten())
+                    .zip(b.normal.into_iter().chain(b.centroid_offset).chain(b.covariance.into_iter().flatten())) {
+                    compare(x, y, 1., &mut metric_maximum);
+                }
+                let (old_face,new_face) = (old.face_ref(i).unwrap(),new.face_ref(i).unwrap());
+                let (a_support,b_support) = (reference.vertex_supports(old_face).unwrap(),indexed.vertex_supports(new_face).unwrap());
+                let rotation = b_support.iter().position(|planes| planes==&a_support[0]).unwrap();
+                for (j, planes) in a_support.iter().enumerate() {
+                    let k = (rotation + j) % b_support.len();
+                    assert_eq!(planes,&b_support[k]);
+                    for (&x,y) in a.polygon[j].iter().zip(b.polygon[k]) {
+                        compare(x,y,1.,&mut metric_maximum);
+                    }
+                }
+                let (x,y) = (old_rates.face(old_face).unwrap(),new_rates.face(new_face).unwrap());
+                for (u,v) in x.area_vector_rate.into_iter().chain(x.centroid_velocity).chain(x.covariance_rate.into_iter().flatten())
+                    .zip(y.area_vector_rate.into_iter().chain(y.centroid_velocity).chain(y.covariance_rate.into_iter().flatten())) {
+                    compare(u,v,1.,&mut rate_maximum);
+                }
+                let x = old_rates.cells_and_faces().face(old_face).unwrap();
+                let y = new_rates.cells_and_faces().face(new_face).unwrap();
+                compare(x.normal_speed, y.normal_speed, 1., &mut rate_maximum);
+                compare(x.volume_flux, y.volume_flux, 1., &mut rate_maximum);
+                for (u,v) in x.normal_speed_gradient.into_iter().chain(x.central_moment_flux)
+                    .zip(y.normal_speed_gradient.into_iter().chain(y.central_moment_flux)) {
+                    compare(u,v,1.,&mut rate_maximum);
+                }
+            }
+            println!("REGISTERED_SHEAR_INDEXED {} {} {all_pairs_seconds:.9} {indexed_seconds:.9} {measure_maximum:.17e} {metric_maximum:.17e} {rate_maximum:.17e}",
+                old.cells().len(), old.faces().len());
+            assert!(measure_maximum <= 1e-10 && metric_maximum <= 1e-10 && rate_maximum <= 1e-10);
+        }).unwrap();
     }
 }
