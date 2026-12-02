@@ -210,3 +210,21 @@ Three independent REANA controls passed on `06821edea9`. They checked
 that signed cancellation cannot hide an exposure discrepancy, reproduced
 the clock-bin regression, and compared the complete three-level coupled
 branches on the moving 27-cell fixture. [Measured controls and build receipts](../../../tests/reference/m2c_oblique_wave/c02-refinement-clock-20261202/verification.json)
+
+### Independent replay of the certified clock
+
+The three-level replay binds the raw evolving run to the earlier clock
+census and independently reviewed initial bytes. It reconstructs the
+nested partitions from the shared clock, checks actual Heun weights and
+replays the predictor and corrector ledgers on every accepted interval.
+Each declared witness must have positive area in the actual old and
+predictor face records on its two incident intervals. The D–E witness
+also has to lie inside the independently bracketed circumsphere contact.
+
+The reducer streams both adjacent comparisons on the finer time bins.
+It accumulates signed and absolute-net differences per canonical face
+and bin, keeps exact-tag and swept-volume terms separate, and checks the
+common endpoint geometry and final state. The independent physical
+surface and area references, complete root-coverage review and coupled
+wave gates still apply. [Replay source](review_certified_refinements.py) ·
+[Analytic controls](test_certified_refinements.py)

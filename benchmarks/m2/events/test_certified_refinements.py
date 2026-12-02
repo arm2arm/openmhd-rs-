@@ -1,0 +1,89 @@
+"""Analytic controls for the independent three-level event replay."""
+import struct
+import unittest
+from fractions import Fraction as F
+from io import BytesIO
+
+from compare_coupled_branches import Face, Step
+from review_certified_refinements import check_witnesses, compare_three, interval_header, read_clock
+
+DIRECT = (b"A", b"B", (0, 0, 0))
+IMAGE = (b"A", b"B", (1, 0, 0))
+SCALES = (F(1),) * 9
+ZERO_RATES = (F(0),) * 8
+
+
+def word(value):
+    return struct.pack(">d", value).hex().encode()
+
+
+def witness(component, tick, elapsed):
+    return (f"CLOCK_WITNESS A B 0 0 0 {component} {tick} 0 ".encode()
+            + b" ".join((word(elapsed), word(elapsed))) + b"\n")
+
+
+def face(mass=F(0), area=F(1)):
+    rates = (mass, *ZERO_RATES[1:], area)
+    return Face(rates, rates, ZERO_RATES)
+
+
+def pieces(knots, mass):
+    cells = {key: ((word(1),), (word(0),) * 5, (word(0),) * 3) for key in (b"A", b"B")}
+    for left, right in zip(knots, knots[1:]):
+        yield Step(left, right, F(right - left, 16), {DIRECT: face(mass), IMAGE: face(-mass)}, cells)
+
+
+class CertifiedRefinementReplayTests(unittest.TestCase):
+    def test_clock_binds_sequential_components_and_rounded_times(self):
+        raw = b"CERTIFIED_CLOCK 10 1024 2\n" + witness(0, 5, F(5, 2048)) + witness(1, 11, F(11, 2048))
+        ticks, required, components = read_clock(BytesIO(raw).readline, F(1, 2), {b"A", b"B"})
+        self.assertEqual((ticks, required, components), (1024, {5: {DIRECT}, 11: {DIRECT}}, {DIRECT: [5, 11]}))
+        for bad in (witness(0, 11, F(11, 2048)), witness(1, 11, F(5, 2048))):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "component and rounded"):
+                prefix = b"CERTIFIED_CLOCK 10 1024 2\n" + witness(0, 5, F(5, 2048))
+                read_clock(BytesIO(prefix + bad).readline, F(1, 2), {b"A", b"B"})
+
+    def test_heun_weights_belong_to_the_connected_exact_interval(self):
+        stamp = [F(3, 1024), F(6, 1024)] * 2 + [F(3, 1024), F(3, 2048)]
+        row = b"INTERVAL 3 6 19 20 " + b" ".join(map(word, stamp))
+        self.assertEqual(interval_header(row, 3, 6, F(1, 1024), 19), (20, F(3, 1024)))
+        with self.assertRaisesRegex(ValueError, "connected geometry epochs"):
+            interval_header(row, 3, 6, F(1, 1024), 18)
+        with self.assertRaisesRegex(ValueError, "actual Heun stamps"):
+            interval_header(row.rsplit(b" ", 1)[0] + b" " + word(F(3, 1024)), 3, 6, F(1, 1024), 19)
+
+    def test_witness_requires_the_original_face_at_each_incidence(self):
+        required = {4: {DIRECT}}
+        positive, absent = face().old, face(area=F(0)).old
+        entry = Face(absent, positive, ZERO_RATES)
+        exit = Face(positive, absent, ZERO_RATES)
+        check_witnesses({DIRECT: entry}, required, 0, 4)
+        check_witnesses({DIRECT: exit}, required, 4, 8)
+        for faces, interval in (({DIRECT: entry}, (4, 8)), ({IMAGE: exit}, (4, 8))):
+            with self.subTest(faces=faces, interval=interval), self.assertRaisesRegex(
+                ValueError, "compulsory actual positive Heun face"
+            ):
+                check_witnesses(faces, required, *interval)
+
+    def test_adjacent_comparisons_replay_distinct_faces_without_cancellation(self):
+        levels = [
+            pieces([0, 4], F(0)),
+            pieces([0, 2, 4], F(1, 2)),
+            pieces([0, 1, 2, 3, 4], F(1, 2)),
+        ]
+        coarse, fine = compare_three(levels, SCALES, F(1, 16))
+        self.assertEqual(coarse["exchanges"]["scaled"]["signed"][0], (F(1, 4), F(1, 4)))
+        self.assertEqual(coarse["exchanges"]["scaled"]["absolute_net"][0], (F(1, 4), F(1, 4)))
+        self.assertFalse(coarse["exchanges"]["within_pair_tolerance"])
+        self.assertTrue(fine["exchanges"]["within_pair_tolerance"])
+        self.assertEqual(fine["exchanges"]["counts"]["face_bins"], 8)
+        self.assertTrue(fine["state"]["within_pair_tolerance"])
+
+    def test_finest_interval_cannot_straddle_a_middle_clock_knot(self):
+        levels = [pieces(knots, F(0)) for knots in ([0, 4], [0, 2, 4], [0, 3, 4])]
+        with self.assertRaisesRegex(ValueError, "nested fine time bin"):
+            compare_three(levels, SCALES, F(1, 16))
+
+
+if __name__ == "__main__":
+    unittest.main()
