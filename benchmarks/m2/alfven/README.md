@@ -204,6 +204,8 @@ touch an owner cell must have initial separation at most $2R+4M$ from
 that owner. The index compares the squared initial separation against the
 exact dyadic bound $8R^2+32M^2$. The remaining sites retain the full path
 image inventory, including winding and self-images. [Moving index](../../../crates/moving-mesh/src/three_d/oracle/indexed/motion.rs).
+Both moving-index controls and both static indexed regressions passed on the
+frozen `80c92cef57` build. [Workflow and artifact manifest](../../../tests/reference/m2c_oblique_wave/c02-motion-index-80c92cef57/verification.json).
 
 The deforming C02 campaign still requires a controller that advances through
 support changes and includes each transient face in the accepted time
