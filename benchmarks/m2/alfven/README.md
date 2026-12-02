@@ -347,7 +347,11 @@ finite-volume target. The reader matches the baseline solve and all
 initial-state and rate words to the earlier measured diagnostic. It
 checks the two raw decompositions and fits each rate to the same mode.
 Full-period evolution remains a separate validation.
-[Independent donor comparison](review_induction_donor.py)
+The coupled raw-rate, baseline predictor and two kinematic regressions
+passed on the frozen REANA build. The independent reader passed its
+decomposition and changed-transport control.
+[Independent donor comparison](review_induction_donor.py) ·
+[Five original controls](../../../tests/reference/m2c_oblique_wave/c02-donor-controls-56adcfcd56/verification.json)
 
 Each Krylov iteration in the screened induction solve applies the shared-face
 curl and its volume-weighted transpose. The curl evaluates one output cell
