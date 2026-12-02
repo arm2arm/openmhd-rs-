@@ -858,6 +858,18 @@ respectively. Both runs declared four threads. This was an exact
 clock replay across two builds and allocations.
 [Clock replay and measured resources](../../../tests/reference/m2c_oblique_wave/c02-scaled-event-d6df38a703/replay.json)
 
+The next indexed implementation certifies face components with exact
+normal-triple determinants and augmented quadruple determinants. Every
+vertex of a bounded full-dimensional cell has an independent normal
+triple. Cramer's rule gives the sign of each remaining plane's slack
+from the triple and the corresponding augmented determinant. The
+roots of these polynomials delimit all changes in vertex feasibility
+and in the incident planes. The public exhaustive classifier retains
+its full minor inventory. Three REANA controls checked equality with
+its exact component endpoints and stage choices, certified outer
+pruning, and a compulsory weighted flux stage.
+[Vertex-basis controls](../../../tests/reference/m2c_oblique_wave/c02-face-basis-3398813e4e/verification.json)
+
 To prepare another capped interval, use
 `m2c-alfven metric-event-checkpoint WAVE CATALOG THREADS CAP_COUNT LEVEL OUTPUT`.
 The driver records the clock and its exact face witnesses in the native
@@ -892,8 +904,8 @@ independent measurements.
 Both checkpointed 8³ traces reproduced every physical word of their
 original 256-interval windows. The travelling original independently
 passed all 3,036 compulsory face checks. The largest relative volume
-discrepancy was (5.74\times10^{-14}), and the normalized gas-budget
-residual was (1.11\times10^{-18}). The original standing review
+discrepancy was $5.74\times10^{-14}$, and the normalized gas-budget
+residual was $1.11\times10^{-18}$. The original standing review
 recorded a transfer timeout before starting. Its verified inputs and
 workflow identity are retained for the same-workflow continuation.
 [Travelling review and both physical trace matches](../../../tests/reference/m2c_oblique_wave/c02-first-window-travelling-20261202/verification.json)
