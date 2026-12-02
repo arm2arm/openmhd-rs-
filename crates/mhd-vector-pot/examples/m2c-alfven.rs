@@ -79,7 +79,47 @@ fn snapshot(
     Ok(())
 }
 
-fn run(wave: ObliqueWave3, catalog_path: &str, caps: Option<u32>) -> Result<()> {
+enum Selection {
+    Initial,
+    Evolve(u32),
+    Rates,
+}
+
+fn induction_rates(out: &mut impl Write, sim: &PeriodicMhd3, wave: ObliqueWave3) -> Result<()> {
+    let geometry = sim.geometry();
+    let rate = sim.induction_rate_diagnostics()?;
+    writeln!(
+        out,
+        "m2c-oblique-induction-rates-v1 {wave:?} {} {}",
+        geometry.cells().len(),
+        moving_mesh::parallel::team_size()
+    )?;
+    write!(out, "SCALES {}", rate.solve.iterations)?;
+    words(
+        out,
+        [sim.time(), rate.solve.rhs_norm, rate.solve.true_residual],
+    )?;
+    for (i, cell) in geometry.cells().iter().enumerate() {
+        let exact = wave.sample(geometry, geometry.cell_ref(i)?, sim.time())?;
+        write!(out, "RATE_CELL {}", cell.generator.id.entity())?;
+        words(
+            out,
+            [cell.volume]
+                .into_iter()
+                .chain(cell.generator.position)
+                .chain(sim.field()[i])
+                .chain(exact.mean_field)
+                .chain(rate.geometry[i])
+                .chain(rate.raw[i])
+                .chain(rate.correction[i])
+                .chain(rate.target[i]),
+        )?;
+    }
+    out.flush()?;
+    Ok(())
+}
+
+fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<()> {
     let catalog = motion_io::read_catalog(catalog_path).map_err(|e| e.to_string())?;
     if catalog
         .flow
@@ -104,6 +144,11 @@ fn run(wave: ObliqueWave3, catalog_path: &str, caps: Option<u32>) -> Result<()> 
         |g, owner| Ok(wave.sample(g, owner, 0.)?.state),
     )?;
     let mut out = io::BufWriter::new(io::stdout().lock());
+    let caps = match selection {
+        Selection::Initial => None,
+        Selection::Evolve(count) => Some(count),
+        Selection::Rates => return induction_rates(&mut out, &sim, wave),
+    };
     let end = ObliqueWave3::end_time();
     write!(
         out,
@@ -194,18 +239,23 @@ fn run(wave: ObliqueWave3, catalog_path: &str, caps: Option<u32>) -> Result<()> 
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let (wave, catalog, threads, caps) =
+    let (wave, catalog, threads, selection) =
         match args.as_slice() {
-            [mode, wave, catalog, threads] if mode == "initial" => (wave, catalog, threads, None),
+            [mode, wave, catalog, threads] if mode == "initial" => {
+                (wave, catalog, threads, Selection::Initial)
+            }
+            [mode, wave, catalog, threads] if mode == "induction-rates" => {
+                (wave, catalog, threads, Selection::Rates)
+            }
             [mode, wave, catalog, threads, count] if mode == "evolve" => {
                 let n: u32 = count.parse()?;
                 if n == 0 {
                     return Err("positive timestep cap count required".into());
                 }
-                (wave, catalog, threads, Some(n))
+                (wave, catalog, threads, Selection::Evolve(n))
             }
             _ => return Err(
-                "expected initial WAVE CATALOG THREADS or evolve WAVE CATALOG THREADS CAP_COUNT"
+                "expected initial or induction-rates WAVE CATALOG THREADS, or evolve WAVE CATALOG THREADS CAP_COUNT"
                     .into(),
             ),
         };
@@ -214,6 +264,6 @@ fn main() -> Result<()> {
         "standing" => ObliqueWave3::Standing,
         _ => return Err("expected travelling or standing".into()),
     };
-    moving_mesh::parallel::with_threads(threads.parse()?, || run(wave, catalog, caps))??;
+    moving_mesh::parallel::with_threads(threads.parse()?, || run(wave, catalog, selection))??;
     Ok(())
 }

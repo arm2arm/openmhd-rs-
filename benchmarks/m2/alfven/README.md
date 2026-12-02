@@ -248,6 +248,13 @@ similar measurements within each family. The final potential amplitude
 ranged from 22.09% to 80.58% and the velocity amplitude from 25.30% to 71.21%.
 [Fit control and all measured outcomes](../../../tests/reference/m2c_oblique_wave/c02-regular-harmonics-addbe03898/verification.json)
 
+The diagnostic command `m2c-alfven induction-rates WAVE CATALOG THREADS`
+exports the initial field and four contributions on each persistent
+cell. It records the moving curl, curl of the raw potential derivative,
+screened correction per unit time and finite-volume target reconstructed
+from the stored stage defect. The state and mesh stay at time zero during
+this calculation.
+
 ### Geometry over the timestep
 
 The fixed-support certificate follows each exact vertex of the initial cell

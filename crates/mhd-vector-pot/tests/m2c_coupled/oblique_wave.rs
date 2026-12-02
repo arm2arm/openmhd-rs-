@@ -143,6 +143,35 @@ fn coupled_initialization_keeps_integrated_wave_energy_with_the_actual_discrete_
 }
 
 #[test]
+fn diagnosed_induction_rate_matches_the_stationary_wave_predictor() {
+    let wave = ObliqueWave3::Travelling;
+    let seeds = sites();
+    let model = wave.model().unwrap();
+    let velocity = seeds.iter().map(|g| (g.id, [0.; 3])).collect();
+    let mut sim =
+        PeriodicMhd3::from_conserved_integrals(domain(), &seeds, velocity, model, |g, c| {
+            Ok(wave.sample(g, c, 0.)?.state)
+        })
+        .unwrap();
+    let epoch = sim.geometry().epoch();
+    let field = sim.field().to_vec();
+    let diagnostic = sim.induction_rate_diagnostics().unwrap();
+    assert_eq!(sim.time(), 0.);
+    assert_eq!(sim.geometry().epoch(), epoch);
+    assert_eq!(sim.field(), field);
+    assert!(diagnostic.correction.iter().flatten().any(|&v| v != 0.));
+    assert!(diagnostic.geometry.iter().flatten().all(|&v| v == 0.));
+    let dt = 1. / 4096.;
+    let (_, predictor) = sim.step_with_certified_predictor(dt, 100_000).unwrap();
+    for (i, old) in field.iter().enumerate() {
+        for (k, &b) in old.iter().enumerate() {
+            let estimate = b + dt * (diagnostic.raw[i][k] + diagnostic.correction[i][k]);
+            near(predictor.field[i][k], estimate);
+        }
+    }
+}
+
+#[test]
 fn irregular_periodic_cells_integrate_the_oblique_mode_and_preserve_the_guide_field() {
     let mut seeds = Vec::new();
     for (i, line) in include_str!("../fixtures/m2c_shared_jitter.bits")

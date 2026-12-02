@@ -86,6 +86,20 @@ pub struct PredictorState3 {
     pub gauge_offset: Vec3,
 }
 
+/// Magnetic rates on the current cell volumes, in persistent owner order.
+#[derive(Debug)]
+pub struct InductionRateDiagnostics3 {
+    /// Change due to the motion of the shared-face curl.
+    pub geometry: Vec<Vec3>,
+    /// Curl of the unscreened potential rate.
+    pub raw: Vec<Vec3>,
+    /// Curl of the screened correction per unit time.
+    pub correction: Vec<Vec3>,
+    /// Finite-volume rate reconstructed from the stored stage defect.
+    pub target: Vec<Vec3>,
+    pub solve: SolveReport,
+}
+
 impl PredictorState3 {
     fn capture(step: AcceptedStages<'_>) -> Result<Self> {
         Ok(Self {
@@ -516,6 +530,31 @@ impl PeriodicMhd3 {
     }
     pub fn gauge_offset(&self) -> Vec3 {
         self.gauge_offset
+    }
+
+    /// Inspect the current tangent update without advancing gas or geometry.
+    pub fn induction_rate_diagnostics(&self) -> Result<InductionRateDiagnostics3> {
+        let epoch = &self.epoch;
+        let op = epoch.op.field();
+        let potential: Vec<_> = self.state.iter().map(|cell| cell.potential).collect();
+        let geometry = epoch.op.apply(&epoch.support, &epoch.rates, &potential)?;
+        let raw = op.apply(&self.staged.raw)?;
+        let (increment, solve) = epoch.screen.correction(&self.staged.defect, 1.)?;
+        let correction = op.apply(&increment)?;
+        let target = self
+            .staged
+            .defect
+            .iter()
+            .zip(geometry.iter().zip(&raw))
+            .map(|(&error, (&moving, &uncorrected))| add(add(error, uncorrected), moving))
+            .collect();
+        Ok(InductionRateDiagnostics3 {
+            geometry,
+            raw,
+            correction,
+            target,
+            solve,
+        })
     }
 
     /// S11–S14 on rebuilt endpoint geometry. All trial data are private until
