@@ -38,8 +38,8 @@ impl CellAverageFit3 {
         let hb = B::cbrt(volume);
         let h2 = h * h;
         let h2b = hb.mul(hb);
-        let mut a = vec![Vec::with_capacity(samples.len()); 9];
-        let mut ab = vec![Vec::with_capacity(samples.len()); 9];
+        let mut a: Vec<_> = (0..9).map(|_| Vec::with_capacity(samples.len())).collect();
+        let mut ab: Vec<_> = (0..9).map(|_| Vec::with_capacity(samples.len())).collect();
         let mut weights = Vec::with_capacity(samples.len());
         for (offset, sample_covariance) in samples {
             if !offset
