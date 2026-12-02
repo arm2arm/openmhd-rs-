@@ -114,6 +114,20 @@ Both refinement pairs passed the registered $10^{-4}$ limit on the eight conserv
 
 Each comparison used the two original trajectories and their independent stage reviews. The finer comparison verified all 365 compressed input parts. [319–635 comparison](../../../tests/reference/m2_event_stage_moments/60a562b249/full-contact/levels-8-9.json) · [319–635 workflow evidence](../../../tests/reference/m2_event_stage_moments/60a562b249/full-contact/levels-8-9-evidence.tar.gz) · [635–1,147 comparison](../../../tests/reference/m2_event_stage_moments/60a562b249/full-contact/levels-9-10.json) · [635–1,147 workflow evidence](../../../tests/reference/m2_event_stage_moments/60a562b249/full-contact/levels-9-10-evidence.tar.gz)
 
+### Guarded D–E area exposure
+
+The guarded-clock comparison joins the independent all-face census, the
+replay of the three coupled trajectories, and the published positive D–E
+area enclosure. The literal geometry and clock words must agree. The
+coupled gas parameters may differ from the prescribed reference because
+the area integral depends only on the generator paths. Use the absolute
+error at the farther endpoint of the reference enclosure and add the
+clock-rounding bound from the actual physical intervals. Divide by the
+certified positive lower bound. The finest area limit is 1%, with the
+reference width and root contribution checked separately. The signed
+physical exchange and energy budgets retain their own gates.
+[Guarded area comparison](review_guarded_area.py) · [Integrated area reference](AREA.md)
+
 ### Auxiliary origin and mean field on moving cells
 
 The nonuniform S20 trajectory records both stages of every accepted timestep. For the auxiliary origin, form the volume-weighted gas velocity from each cell's volume $V_i$, integrated momentum $\mathbf P_i$ and mass $M_i$.
