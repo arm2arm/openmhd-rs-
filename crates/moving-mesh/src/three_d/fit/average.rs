@@ -1,7 +1,14 @@
 //! Quadratic reconstruction of cell averages with a fixed mean in the owner.
-use super::{B, FitError3, Qr, Tensor3, Vec3, length};
+use super::{B, FitError3, FitOrder3, PointFit3, Qr, Tensor3, Vec3, length};
 
 const SECOND: [(usize, usize); 6] = [(0, 0), (1, 1), (2, 2), (0, 1), (0, 2), (1, 2)];
+
+fn mean_quadratic_terms(d: Vec3, covariance: Tensor3, owner: Tensor3) -> [f64; 6] {
+    SECOND.map(|(i, j)| {
+        let symmetry = if i == j { 0.5 } else { 1. };
+        symmetry * (d[i] * d[j] + (covariance[i][j] - owner[i][j]))
+    })
+}
 
 pub struct CellAverageFit3 {
     covariance: Tensor3,
@@ -123,17 +130,64 @@ impl CellAverageFit3 {
 }
 
 impl<const N: usize> CellAveragePolynomial3<N> {
+    /// Replace the gradient using a linear stencil after removing the
+    /// wide fit's curvature from each neighbour's cell average.
+    pub fn refit_gradient(
+        &mut self,
+        linear: &PointFit3,
+        samples: &[([f64; N], Tensor3)],
+    ) -> Result<(), FitError3> {
+        if linear.order != FitOrder3::Linear || samples.len() != linear.samples().len() {
+            return Err(FitError3::InvalidSample);
+        }
+        let corrected: Vec<[f64; N]> = linear
+            .samples()
+            .iter()
+            .zip(samples)
+            .map(|(row, &(average, covariance))| {
+                let moments = mean_quadratic_terms(row.displacement, covariance, self.covariance);
+                std::array::from_fn(|k| {
+                    average[k]
+                        - self.mean[k]
+                        - moments
+                            .iter()
+                            .zip(&self.coefficients[3..])
+                            .map(|(m, h)| m * h[k])
+                            .sum::<f64>()
+                })
+            })
+            .collect();
+        if !corrected.iter().flatten().all(|v| v.is_finite()) {
+            return Err(FitError3::NonFinite);
+        }
+        let base = corrected[0];
+        let gradient: [[f64; N]; 3] = std::array::from_fn(|i| {
+            std::array::from_fn(|k| {
+                linear.coefficients()[i + 1]
+                    .iter()
+                    .zip(&corrected)
+                    .map(|(w, q)| w * (q[k] - base[k]))
+                    .sum()
+            })
+        });
+        if !gradient.iter().flatten().all(|v| v.is_finite()) {
+            return Err(FitError3::NonFinite);
+        }
+        self.coefficients[..3].copy_from_slice(&gradient);
+        Ok(())
+    }
+
     /// Average on a face or another region with this centroid displacement
     /// and central covariance. Zero displacement and the owner covariance
     /// give exactly the prescribed owner mean.
     pub fn average(&self, displacement: Vec3, covariance: Tensor3) -> Result<[f64; N], FitError3> {
         let mut row = [0.; 9];
         row[..3].copy_from_slice(&displacement);
-        for (k, (i, j)) in SECOND.into_iter().enumerate() {
-            let symmetry = if i == j { 0.5 } else { 1. };
-            row[k + 3] = symmetry
-                * (displacement[i] * displacement[j] + (covariance[i][j] - self.covariance[i][j]));
-        }
+        row[3..].copy_from_slice(&mean_quadratic_terms(
+            displacement,
+            covariance,
+            self.covariance,
+        ));
         let value = std::array::from_fn(|k| {
             self.mean[k]
                 + row
@@ -152,6 +206,10 @@ impl<const N: usize> CellAveragePolynomial3<N> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::three_d::{
+        Image3,
+        fit::{SampleKey3, StencilSample3},
+    };
 
     #[test]
     fn varying_source_covariances_reproduce_quadratic_face_averages() {
@@ -179,7 +237,7 @@ mod tests {
                 for z in -1..=1 {
                     if [x, y, z] != [0; 3] {
                         let offset = [x, y, z].map(f64::from);
-                        samples.push((offset, cov(0.002 * f64::from(x + 2 * y + 3 * z).abs())));
+                        samples.push((offset, cov(0.002 * f64::from(x + 2 * y + 3 * z))));
                     }
                 }
             }
@@ -190,18 +248,45 @@ mod tests {
             .collect::<Vec<_>>();
         let mean = evaluate([0.; 3], center);
         let fit = CellAverageFit3::build(1., center, &samples).unwrap();
-        let poly = fit.reconstruct(mean, &values).unwrap();
-        assert_eq!(poly.average([0.; 3], center).unwrap(), mean);
-        for d in [[0.5, 0.1, -0.07], [0.09, -0.5, 0.31]] {
-            let surface = [[0., 0., 0.], [0., 0.07, 0.03], [0., 0.03, 0.12]];
-            let value = poly.average(d, surface).unwrap();
-            assert!(
-                value
-                    .iter()
-                    .zip(evaluate(d, surface))
-                    .all(|(a, b)| (a - b).abs() <= 3e-14)
-            );
-        }
+        let mut poly = fit.reconstruct(mean, &values).unwrap();
+        let check_faces = |poly: &CellAveragePolynomial3<2>| {
+            assert_eq!(poly.average([0.; 3], center).unwrap(), mean);
+            for d in [[0.5, 0.1, -0.07], [0.09, -0.5, 0.31]] {
+                let surface = [[0., 0., 0.], [0., 0.07, 0.03], [0., 0.03, 0.12]];
+                let value = poly.average(d, surface).unwrap();
+                assert!(
+                    value
+                        .iter()
+                        .zip(evaluate(d, surface))
+                        .all(|(a, b)| (a - b).abs() <= 3e-14)
+                );
+            }
+        };
+        check_faces(&poly);
+        let (one_ring, rows): (Vec<_>, Vec<_>) = samples
+            .iter()
+            .enumerate()
+            .filter(|&(_, (d, _))| d.iter().map(|x| x.abs()).sum::<f64>() == 1.)
+            .map(|(i, &(d, c))| {
+                (
+                    StencilSample3 {
+                        key: SampleKey3::from_words(0, i as u64, Image3::ZERO),
+                        displacement: d,
+                        face_area: Some(1.),
+                    },
+                    (evaluate(d, c), c),
+                )
+            })
+            .unzip();
+        let linear = PointFit3::build(FitOrder3::Linear, 1., one_ring).unwrap();
+        let uncorrected_covariance: Vec<_> = rows.iter().map(|&(v, _)| (v, center)).collect();
+        poly.refit_gradient(&linear, &uncorrected_covariance)
+            .unwrap();
+        let d = [0.5, 0., 0.];
+        let wrong = poly.average(d, center).unwrap();
+        assert!((wrong[0] - evaluate(d, center)[0]).abs() > 1e-4);
+        poly.refit_gradient(&linear, &rows).unwrap();
+        check_faces(&poly);
         assert!(fit.reconstruct(mean, &values[..25]).is_err());
     }
 }

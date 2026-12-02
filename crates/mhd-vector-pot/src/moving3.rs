@@ -14,7 +14,7 @@ use moving_mesh::three_d::kinetic::contact::KineticPeriodicIndex3;
 use moving_mesh::three_d::{operator_mesh::CellId, sweeps::SharedSweeps3, *};
 use projection::ScreenedCurl;
 use stage::{
-    CellAverageFaceFit, CellFits, Closure, FacePotential, PotentialJet, RawPotentialRate3,
+    CellAverageFaceFits, CellFits, Closure, FacePotential, PotentialJet, RawPotentialRate3,
 };
 use std::{collections::BTreeMap, num::NonZeroUsize};
 
@@ -63,6 +63,8 @@ pub enum FaceReconstruction3 {
     LimitedLinear,
     /// Smooth-flow comparator constrained to the conserved owner-cell mean.
     QuadraticCellAverages,
+    /// Refit the gradient on the face neighbours using the wide quadratic curvature.
+    CompactCellAverages,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -192,7 +194,7 @@ struct Epoch {
     incoming: Option<(PrescribedPolygonRates3, MovingSharedFaceCurl3)>,
     screen: ScreenedCurl,
     fits: Vec<CellFits>,
-    face_fits: Option<Vec<CellAverageFaceFit>>,
+    face_fits: Option<CellAverageFaceFits>,
 }
 
 struct StageGeometry<'a> {
@@ -306,8 +308,8 @@ impl Epoch {
         let fits = (0..mesh.cells().len())
             .map(|i| CellFits::build(mesh, i))
             .collect::<Result<_>>()?;
-        let face_fits = (methods.face == FaceReconstruction3::QuadraticCellAverages)
-            .then(|| CellAverageFaceFit::build_all(support.geometry(), &op.field().fits))
+        let face_fits = (methods.face != FaceReconstruction3::LimitedLinear)
+            .then(|| CellAverageFaceFits::build(support.geometry(), &op.field().fits, methods.face))
             .transpose()?;
         Ok(Self {
             support,
@@ -1228,46 +1230,61 @@ mod tests {
             initial,
         )
         .unwrap();
-        let profile = FaceReconstruction3::QuadraticCellAverages;
-        let mut candidate = PeriodicMhd3::from_conserved_integrals_with_methods(
-            domain,
-            &sites,
-            velocity,
-            model,
-            CoupledMethods3 {
-                face: profile,
-                ..CoupledMethods3::default()
-            },
-            initial,
-        )
-        .unwrap();
-        assert_eq!(candidate.field(), baseline.field());
-        assert_eq!(candidate.staged.averages, baseline.staged.averages);
-        assert_eq!(candidate.face_reconstruction_fallbacks(), 0);
-        assert_eq!(
-            candidate.staged.face_flux.len(),
-            baseline.staged.face_flux.len()
-        );
-        assert_ne!(candidate.staged.face_flux, baseline.staged.face_flux);
+        let candidates = [
+            FaceReconstruction3::QuadraticCellAverages,
+            FaceReconstruction3::CompactCellAverages,
+        ]
+        .map(|face| {
+            PeriodicMhd3::from_conserved_integrals_with_methods(
+                domain,
+                &sites,
+                velocity.clone(),
+                model,
+                CoupledMethods3 {
+                    face,
+                    ..CoupledMethods3::default()
+                },
+                initial,
+            )
+            .unwrap()
+        });
         assert_ne!(
-            candidate.induction_rate_diagnostics().unwrap().target,
-            baseline.induction_rate_diagnostics().unwrap().target,
+            candidates[0].staged.face_flux,
+            candidates[1].staged.face_flux
         );
-        let dt = 1. / 4096.;
-        let stepped = candidate.step(dt).unwrap();
-        assert_eq!(stepped.face_reconstruction_fallbacks, [0; 2]);
-        assert!(stepped.predictor.min_pressure > 0. && stepped.corrector.min_pressure > 0.);
-        let bytes = candidate.checkpoint_bytes(b"quadratic").unwrap();
-        let (mut restored, info) = PeriodicMhd3::from_checkpoint(&bytes).unwrap();
-        assert_eq!(restored.face_reconstruction(), profile);
-        assert_eq!(info, b"quadratic");
-        assert_eq!(bytes, restored.checkpoint_bytes(&info).unwrap());
-        candidate.step(dt).unwrap();
-        restored.step(dt).unwrap();
-        assert_eq!(
-            candidate.checkpoint_bytes(&info).unwrap(),
-            restored.checkpoint_bytes(&info).unwrap(),
-        );
+        let target = baseline.induction_rate_diagnostics().unwrap().target;
+        for mut candidate in candidates {
+            assert_eq!(candidate.field(), baseline.field());
+            assert_eq!(candidate.staged.averages, baseline.staged.averages);
+            assert_eq!(candidate.face_reconstruction_fallbacks(), 0);
+            assert_eq!(
+                candidate.staged.face_flux.len(),
+                baseline.staged.face_flux.len()
+            );
+            assert_ne!(candidate.staged.face_flux, baseline.staged.face_flux);
+            assert_ne!(
+                candidate.induction_rate_diagnostics().unwrap().target,
+                target
+            );
+            let dt = 1. / 4096.;
+            let stepped = candidate.step(dt).unwrap();
+            assert_eq!(stepped.face_reconstruction_fallbacks, [0; 2]);
+            assert!(stepped.predictor.min_pressure > 0. && stepped.corrector.min_pressure > 0.);
+            let bytes = candidate.checkpoint_bytes(b"quadratic").unwrap();
+            let (mut restored, info) = PeriodicMhd3::from_checkpoint(&bytes).unwrap();
+            assert_eq!(
+                restored.face_reconstruction(),
+                candidate.face_reconstruction()
+            );
+            assert_eq!(info, b"quadratic");
+            assert_eq!(bytes, restored.checkpoint_bytes(&info).unwrap());
+            candidate.step(dt).unwrap();
+            restored.step(dt).unwrap();
+            assert_eq!(
+                candidate.checkpoint_bytes(&info).unwrap(),
+                restored.checkpoint_bytes(&info).unwrap(),
+            );
+        }
     }
 
     #[test]

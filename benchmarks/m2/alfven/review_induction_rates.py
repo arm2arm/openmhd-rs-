@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 
 from diagnose_harmonic import dot, fit, transverse
-from evolution_inputs import QUADRATIC_CELL_AVERAGES, evolution_profile, require, sha, velocity_words
+from evolution_inputs import FACE_RECONSTRUCTIONS, evolution_profile, require, sha, velocity_words
 from oblique_wave import END, GUIDE, K, LENGTH
 from review_evolution import RawLines, header, snapshot_header
 from review_initial import number
@@ -43,8 +43,9 @@ def initial_cells(stream, prior):
 
 def measure_rates(stream, original, case, prior, parallel):
     owners = prior["initial"]["cells"]
-    quadratic = evolution_profile(case) == QUADRATIC_CELL_AVERAGES
-    tag = (b"m2c-oblique-induction-quadratic-cell-averages-v1" if quadratic
+    profile = evolution_profile(case)
+    quadratic = profile in FACE_RECONSTRUCTIONS
+    tag = (b"m2c-oblique-induction-" + profile.encode() if quadratic
            else b"m2c-oblique-induction-rates-v1")
     require(stream.line().split() == [tag,
             case["wave"].capitalize().encode(), str(owners).encode(), str(case["threads"]).encode()],
@@ -95,9 +96,9 @@ def measure(packet):
     observe = verified("diagnostic-result.json")
     case = observe["case"]
     profile = evolution_profile(case)
-    require(profile is None or profile == QUADRATIC_CELL_AVERAGES,
+    require(profile is None or profile in FACE_RECONSTRUCTIONS,
             "registered initial diagnostic reconstruction")
-    if profile == QUADRATIC_CELL_AVERAGES:
+    if profile in FACE_RECONSTRUCTIONS:
         mode = "induction-" + profile
         probe = "initial_quadratic_face_reconstruction"
     else:

@@ -499,6 +499,17 @@ The travelling-wave target damping increased by 28.8% on the fixed mesh and
 27.8% on the rigid mesh. The opt-in profile remains a measured comparator.
 [Native traces, independent review and paired original rates](../../../tests/reference/m2c_oblique_wave/c02-quadratic-face-rates-661fe267b4/verification.json)
 
+The separately named `compact-cell-averages-v1` uses that quadratic fit for
+the Hessian. For each immediate neighbour, it subtracts
+$\tfrac12 H_i:(dd^\mathsf{T}+K-K_i)$ from the difference between the two
+cell averages. The existing face-area-weighted linear fit supplies the
+slope from those corrected samples. The reconstructed owner mean and wide
+Hessian are retained. The same shared-face solve and fallback checks
+apply. The initial comparison uses the four original $16^3$ catalogs at
+the same physical state and compares amplitude and phase rates against
+both measured face reconstructions. The full-period selection is
+`evolve-compact-cell-averages-v1`.
+
 ### Cost of the screened solve
 
 Each Krylov iteration in the screened induction solve applies the shared-face

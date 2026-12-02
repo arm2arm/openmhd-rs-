@@ -15,7 +15,7 @@ import unittest
 from uuid import UUID
 
 import galaxy_geometry3_general_reference as exact
-from evolution_inputs import LOW_DISSIPATION_POINT, QUADRATIC_CELL_AVERAGES
+from evolution_inputs import COMPACT_CELL_AVERAGES, LOW_DISSIPATION_POINT, QUADRATIC_CELL_AVERAGES
 from jitter_geometry import PeriodicCover, cycle
 from oblique_wave import AMPLITUDE, END, E1, E2, GAMMA, GUIDE, point
 from review_evolution import check_motion, header, initial_scales, ladder, measure, phase_rotation, rotated_mean, verify_uploads
@@ -230,22 +230,25 @@ class WaveEvolutionTests(unittest.TestCase):
 
     def test_quadratic_face_trace_counts_both_stages_and_rejects_mixed_profiles(self):
         baseline = cube_stream()
-        rows = list(baseline)
-        rows[0] = rows[0].replace("alfven-v1", "alfven-" + QUADRATIC_CELL_AVERAGES)
-        i = next(i for i, row in enumerate(rows) if row.startswith("SNAPSHOT 1"))
-        with self.assertRaisesRegex(ValueError, "missing or invalid face reconstruction counts"):
-            review_cube(rows, face_reconstruction=QUADRATIC_CELL_AVERAGES)
-        rows.insert(i, "FACE_RECONSTRUCTION 1 0 0")
-        report = review_cube(rows, face_reconstruction=QUADRATIC_CELL_AVERAGES)
-        self.assertTrue(report["passed"])
-        self.assertEqual(report["extrema"]["quadratic_face_fallbacks"], 0)
-        rows[i] = "FACE_RECONSTRUCTION 1 0 1"
-        report = review_cube(rows, face_reconstruction=QUADRATIC_CELL_AVERAGES)
-        self.assertFalse(report["checks"]["quadratic_face_coverage"])
-        self.assertFalse(report["passed"])
-        with self.assertRaisesRegex(ValueError, "mixed face reconstruction"):
-            review_cube(rows, face_reconstruction=QUADRATIC_CELL_AVERAGES,
-                        induction_transport=LOW_DISSIPATION_POINT)
+        for version, other in ((QUADRATIC_CELL_AVERAGES, COMPACT_CELL_AVERAGES),
+                               (COMPACT_CELL_AVERAGES, QUADRATIC_CELL_AVERAGES)):
+            rows = list(baseline)
+            rows[0] = rows[0].replace("alfven-v1", "alfven-" + version)
+            i = next(i for i, row in enumerate(rows) if row.startswith("SNAPSHOT 1"))
+            with self.assertRaisesRegex(ValueError, "missing or invalid face reconstruction counts"):
+                review_cube(rows, face_reconstruction=version)
+            rows.insert(i, "FACE_RECONSTRUCTION 1 0 0")
+            report = review_cube(rows, face_reconstruction=version)
+            self.assertTrue(report["passed"])
+            self.assertEqual(report["extrema"]["quadratic_face_fallbacks"], 0)
+            with self.assertRaisesRegex(ValueError, "wave evolution header"):
+                review_cube(rows, face_reconstruction=other)
+            rows[i] = "FACE_RECONSTRUCTION 1 0 1"
+            report = review_cube(rows, face_reconstruction=version)
+            self.assertFalse(report["checks"]["quadratic_face_coverage"])
+            self.assertFalse(report["passed"])
+            with self.assertRaisesRegex(ValueError, "mixed face reconstruction"):
+                review_cube(rows, face_reconstruction=version, induction_transport=LOW_DISSIPATION_POINT)
 
     def test_uploaded_generation_binds_executable_workflow_and_restored_catalog(self):
         def digest(body):

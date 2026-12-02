@@ -16,6 +16,8 @@ WAVES = ("travelling", "standing")
 CAPS_PER_AXIS = (16, 32)
 LOW_DISSIPATION_POINT = "low-dissipation-point-v1"
 QUADRATIC_CELL_AVERAGES = "quadratic-cell-averages-v1"
+COMPACT_CELL_AVERAGES = "compact-cell-averages-v1"
+FACE_RECONSTRUCTIONS = frozenset((QUADRATIC_CELL_AVERAGES, COMPACT_CELL_AVERAGES))
 DOMAIN = b"domain periodic 0 0 0 1 1 1\n"
 ZERO_TAIL = b" 0 0 0 0\n"
 
@@ -141,10 +143,11 @@ def prepared_selections(witness):
 
 def evolution_profile(case):
     if "face_reconstruction" in case:
+        profile = case["face_reconstruction"]
         require("induction_transport" not in case
-                and case["face_reconstruction"] == QUADRATIC_CELL_AVERAGES,
+                and type(profile) is str and profile in FACE_RECONSTRUCTIONS,
                 "unsupported or mixed face reconstruction profile")
-        return QUADRATIC_CELL_AVERAGES
+        return profile
     if "induction_transport" in case:
         require(case["induction_transport"] == LOW_DISSIPATION_POINT, "unsupported induction transport profile")
         return LOW_DISSIPATION_POINT

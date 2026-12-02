@@ -7,13 +7,22 @@ use moving_mesh::three_d::fit::{
 };
 use moving_mesh::three_d::operator_mesh::{MeshFit3, OperatorMesh3};
 
-pub(super) struct CellAverageFaceFit {
+struct CellAverageFaceFit {
     fit: CellAverageFit3,
     owners: Vec<usize>,
 }
 
-impl CellAverageFaceFit {
-    pub(super) fn build_all(g: &ValidatedGeometry3, stencils: &[MeshFit3]) -> Result<Vec<Self>> {
+pub(super) struct CellAverageFaceFits {
+    fits: Vec<CellAverageFaceFit>,
+    compact_covariances: Option<Vec<Tensor3>>,
+}
+
+impl CellAverageFaceFits {
+    pub(super) fn build(
+        g: &ValidatedGeometry3,
+        stencils: &[MeshFit3],
+        reconstruction: FaceReconstruction3,
+    ) -> Result<Self> {
         let covariance: Vec<_> = g
             .cells()
             .iter()
@@ -22,7 +31,7 @@ impl CellAverageFaceFit {
                     .map(|row| row.map(|v| v / cell.volume))
             })
             .collect();
-        moving_mesh::parallel::map(stencils.len(), |i| -> Result<_> {
+        let fits = moving_mesh::parallel::map(stencils.len(), |i| -> Result<_> {
             let stencil = &stencils[i];
             let (owners, rows): (Vec<_>, Vec<_>) = stencil
                 .owners
@@ -42,19 +51,40 @@ impl CellAverageFaceFit {
                         cell.generator.id.entity()
                     )
                 })?;
-            Ok(Self { fit, owners })
+            Ok(CellAverageFaceFit { fit, owners })
         })
         .into_iter()
-        .collect()
+        .collect::<Result<_>>()?;
+        let compact_covariances =
+            (reconstruction == FaceReconstruction3::CompactCellAverages).then_some(covariance);
+        Ok(Self {
+            fits,
+            compact_covariances,
+        })
     }
 
     fn reconstruct(
         &self,
-        mean: [f64; 8],
+        owner_fits: &[CellFits],
         averages: &[[f64; 8]],
-    ) -> Result<CellAveragePolynomial3<8>> {
-        let values = self.owners.iter().map(|&i| averages[i]).collect::<Vec<_>>();
-        Ok(self.fit.reconstruct(mean, &values)?)
+    ) -> Result<Vec<CellAveragePolynomial3<8>>> {
+        moving_mesh::parallel::map(averages.len(), |i| -> Result<_> {
+            let wide = &self.fits[i];
+            let values = wide.owners.iter().map(|&j| averages[j]).collect::<Vec<_>>();
+            let mut poly = wide.fit.reconstruct(averages[i], &values)?;
+            if let Some(covariance) = &self.compact_covariances {
+                let linear = &owner_fits[i].linear;
+                let samples: Vec<_> = linear
+                    .owners
+                    .iter()
+                    .map(|&j| (averages[j], covariance[j]))
+                    .collect();
+                poly.refit_gradient(&linear.fit, &samples)?;
+            }
+            Ok(poly)
+        })
+        .into_iter()
+        .collect()
     }
 }
 
@@ -607,11 +637,7 @@ impl StageGeometry<'_> {
             .epoch
             .face_fits
             .as_ref()
-            .map(|fits| {
-                moving_mesh::parallel::map(n, |i| fits[i].reconstruct(averages[i], &averages))
-                    .into_iter()
-                    .collect::<Result<Vec<_>>>()
-            })
+            .map(|fits| fits.reconstruct(&self.epoch.fits, &averages))
             .transpose()?;
         let a: Vec<_> = state.iter().map(|s| s.potential).collect();
         let phi: Vec<_> = state.iter().map(|s| [s.phi]).collect();

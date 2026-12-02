@@ -194,6 +194,9 @@ fn induction_rates(
                 FaceReconstruction3::QuadraticCellAverages => {
                     "m2c-oblique-induction-quadratic-cell-averages-v1"
                 }
+                FaceReconstruction3::CompactCellAverages => {
+                    "m2c-oblique-induction-compact-cell-averages-v1"
+                }
             };
             (schema, "RATE_CELL", &baseline)
         }
@@ -209,7 +212,7 @@ fn induction_rates(
         out,
         [sim.time(), rate.solve.rhs_norm, rate.solve.true_residual],
     )?;
-    if sim.face_reconstruction() == FaceReconstruction3::QuadraticCellAverages {
+    if sim.face_reconstruction() != FaceReconstruction3::LimitedLinear {
         writeln!(
             out,
             "FACE_RECONSTRUCTION {}",
@@ -521,6 +524,9 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
         (FaceReconstruction3::QuadraticCellAverages, _) => {
             "m2c-oblique-alfven-quadratic-cell-averages-v1"
         }
+        (FaceReconstruction3::CompactCellAverages, _) => {
+            "m2c-oblique-alfven-compact-cell-averages-v1"
+        }
         (_, InductionTransport3::LinearUpwind) => "m2c-oblique-alfven-v1",
         (_, InductionTransport3::LowDissipationPoint) => {
             "m2c-oblique-alfven-low-dissipation-point-v1"
@@ -606,7 +612,7 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection) -> Result<(
                 .chain(absolute),
             )?;
         }
-        if sim.face_reconstruction() == FaceReconstruction3::QuadraticCellAverages {
+        if sim.face_reconstruction() != FaceReconstruction3::LimitedLinear {
             let [old, predictor] = report.face_reconstruction_fallbacks;
             writeln!(out, "FACE_RECONSTRUCTION {step} {old} {predictor}")?;
         }
@@ -630,6 +636,9 @@ fn main() -> Result<()> {
             [mode, wave, catalog, threads] if mode == "induction-quadratic-cell-averages-v1" => {
                 (wave, catalog, threads, Selection::Rates(FaceReconstruction3::QuadraticCellAverages))
             }
+            [mode, wave, catalog, threads] if mode == "induction-compact-cell-averages-v1" => {
+                (wave, catalog, threads, Selection::Rates(FaceReconstruction3::CompactCellAverages))
+            }
             [mode, wave, catalog, threads] if mode == "induction-donor" => {
                 (wave, catalog, threads, Selection::DonorComparison)
             }
@@ -648,7 +657,7 @@ fn main() -> Result<()> {
                 if matches!(
                     mode.as_str(),
                     "evolve" | "evolve-low-dissipation-point-v1" | "evolve-quadratic-cell-averages-v1"
-                        | "event-clock" | "geometry-clock"
+                        | "evolve-compact-cell-averages-v1" | "event-clock" | "geometry-clock"
                 ) => {
                 let n: u32 = count.parse()?;
                 if n == 0 {
@@ -668,13 +677,19 @@ fn main() -> Result<()> {
                             ..CoupledMethods3::default()
                         })
                     }
+                    "evolve-compact-cell-averages-v1" => {
+                        Selection::Evolve(n, CoupledMethods3 {
+                            face: FaceReconstruction3::CompactCellAverages,
+                            ..CoupledMethods3::default()
+                        })
+                    }
                     "event-clock" => Selection::EventClock(n),
                     _ => Selection::GeometryClock(n),
                 };
                 (wave, catalog, threads, selection)
             }
             _ => return Err(
-                "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Metric-event-step takes CAP_COUNT LEVEL"
+                "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Metric-event-step takes CAP_COUNT LEVEL"
                     .into(),
             ),
         };

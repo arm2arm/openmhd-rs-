@@ -10,7 +10,7 @@ import math
 from pathlib import Path
 from uuid import UUID
 
-from evolution_inputs import QUADRATIC_CELL_AVERAGES, catalog_rows, evolution_profile, sha, verify_selection
+from evolution_inputs import FACE_RECONSTRUCTIONS, catalog_rows, evolution_profile, sha, verify_selection
 from fourier_cell import tau_interval
 from initial_geometry import harmonic, require
 from jitter_geometry import PeriodicCover
@@ -147,7 +147,7 @@ def positions(stream, original, velocity, step, elapsed):
 
 def scan(stream, original, velocity, case, native, parallel):
     scales = header(stream.line(),case,parallel)
-    quadratic = evolution_profile(case) == QUADRATIC_CELL_AVERAGES
+    quadratic = evolution_profile(case) in FACE_RECONSTRUCTIONS
     snapshot_header(stream.line(),0,len(original),0.)
     _, _, baseline = positions(stream,original,velocity,0,F(0))
     require(baseline[0]>0 and baseline[4]>0 and maximum(scales,initial_scales(baseline)) <= LOCAL_LIMIT,
@@ -285,7 +285,7 @@ def measure(file, case, native, original, velocity, workers):
         stream=RawLines(gz)
         header(stream.line(),case,parallel)
         a=snapshot(stream,PeriodicCover(case["n"],original),workers,0,0.,parallel,baseline,scales)
-        quadratic = evolution_profile(case) == QUADRATIC_CELL_AVERAGES
+        quadratic = evolution_profile(case) in FACE_RECONSTRUCTIONS
         for _ in range(steps):
             for _stage in range(2):
                 require(stream.line().startswith(b"STAGE "), "missing measured stage")
@@ -412,7 +412,7 @@ def ladder(rows):
         require(r["final"]["cells"]==case["n"]**3 and r["final"]["time"]==END and
                 r["initial"]["cells"]==case["n"]**3 and r["initial"]["time"] == 0 and r["initial"]["step"]==0 and
                 r["final"]["step"]>=case["cap_count"] and r["heun_stages"]==2*r["final"]["step"],"incomplete final endpoint")
-        require(("quadratic_face_fallbacks" in r["extrema"]) == (expected[6] == QUADRATIC_CELL_AVERAGES),
+        require(("quadratic_face_fallbacks" in r["extrema"]) == (expected[6] in FACE_RECONSTRUCTIONS),
                 "missing or unexpected quadratic reconstruction counts")
         checks = physical_checks(r["initial"], r["final"], r["extrema"])
         require(r["checks"].keys() == checks.keys() and all(r["checks"][k] is v for k,v in checks.items())
@@ -428,7 +428,7 @@ def ladder(rows):
         uncertainty=math.sqrt(math.fsum((v-(center-slope*x))**2 for x,v in zip((-1,0,1),y))/2)
     checks=dict(all_cases=all(r["passed"] is True for r in rows),finest_three_order=slope is not None and slope>=1.8,
                 finest_relative_error=errors[-1]<=.02)
-    if expected[6] == QUADRATIC_CELL_AVERAGES:
+    if expected[6] in FACE_RECONSTRUCTIONS:
         profile = {"face_reconstruction": expected[6]}
     else:
         profile = {} if expected[6] is None else {"induction_transport": expected[6]}
