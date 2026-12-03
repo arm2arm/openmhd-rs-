@@ -1,0 +1,187 @@
+{
+  "build": {
+    "commands": [
+      {
+        "argv": [
+          "cargo",
+          "fmt",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "returncode": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "cargo",
+          "clippy",
+          "--workspace",
+          "--all-targets",
+          "--all-features",
+          "--locked",
+          "--offline",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "returncode": 0,
+        "sha256": "e07603b0b0917d1780792a31be05b8256553b807a31504bfbd8962c5c6ee2e45"
+      },
+      {
+        "argv": [
+          "cargo",
+          "build",
+          "--release",
+          "--locked",
+          "--offline",
+          "-p",
+          "cosmology",
+          "--example",
+          "cosmology-box",
+          "--message-format=json"
+        ],
+        "returncode": 0,
+        "sha256": "742447a2dde241f85fe5d94aa8a0905cf87f53060d57310aff2bc72164678585"
+      },
+      {
+        "argv": [
+          "cargo",
+          "test",
+          "--release",
+          "--locked",
+          "--offline",
+          "-p",
+          "cosmology",
+          "--lib",
+          "--test",
+          "periodic_box",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "returncode": 0,
+        "sha256": "a8a349e716f509958b1ddfedf07a5861090a902603827bcb79d62edddb0288c5"
+      }
+    ],
+    "lock": "10a256ee35df37f0a51529efcec4b4068f02b23fcbb9adacd64ca2ac987998af",
+    "programs": {
+      "cosmology": {
+        "bytes": 1251832,
+        "compressed_sha256": "0bbd3573dd76f05d10b028b2aaed6a9d6f0f28d811c3624a65d5d874a9fe513e",
+        "selectors": [
+          "mesh::tests::odd_mesh_transform_round_trips_three_axes"
+        ],
+        "sha256": "daaaad38babfb3948527ec4ca221417bd92e8a9551597d68542712f2cfa0ffb1"
+      },
+      "cosmology-box": {
+        "bytes": 985592,
+        "compressed_sha256": "beb4f98da49fd662d4b7bab45834d060896c13dfdb955519fe54c58c2d143158",
+        "selectors": [],
+        "sha256": "551ed0cf9e52a756d6dac50516011a575a5c22ef5dba02505d939501f76be4b6"
+      },
+      "periodic_box": {
+        "bytes": 1415672,
+        "compressed_sha256": "519684094df6b92018a38f490d7c670970e311186f7c3f802e4eb70cfe1ad32b",
+        "selectors": [
+          "flat_background_and_eds_time_factors_match_analytic_values",
+          "invalid_mass_and_nonadvancing_steps_are_rejected_atomically",
+          "matched_assignment_and_gather_have_zero_internal_net_force",
+          "mesh_refinement_recovers_flat_lambda_cdm_linear_growth",
+          "nyquist_component_has_a_real_spectral_gradient_on_other_axes",
+          "periodic_poisson_matches_oblique_fourier_force",
+          "timestep_refinement_converges_to_fixed_mesh_linear_growth",
+          "uniform_density_free_streams_with_periodic_wrapping"
+        ],
+        "sha256": "25f21db534d09bc67824ed9935f87aa4ce593024c5102777b96d70efb3f8a822"
+      }
+    },
+    "runtime": "c71016fa47e5be78f77b8dbdc05a0d5794e29b4ed003dfea9cfc0ab5119eefa1",
+    "source": "61d6e7080db5aff1fd8373ef60336262a16c42dd",
+    "vendor": "84ee58df27f96c40e2392f70b31e2ddabddf6e082b4be7b1a14d4753ea9254d5"
+  },
+  "runtime": {
+    "bootstrap_file": "remote.py",
+    "bootstrap_sha256": "d5f6a544f5d8b36b9ab2a5a62b0f6ef30999a07498e427cf6885d16afbb91110",
+    "cpu.max": "max 100000",
+    "created_utc": "2026-12-03T21:07:41.751268+00:00",
+    "image": "gitlab-p4n.aip.de:5005/p4nreana/reana-env@sha256:aebd7911df9e1e97ad67d15f4c32ab23996000282183fad3bf7a480756522bd7",
+    "machine": "x86_64",
+    "matplotlib": "3.8.0",
+    "memory.max": "8589934592",
+    "numpy": "1.26.4",
+    "platform": "Linux-5.14.0-687.61.1.el9_8.x86_64-x86_64-with-glibc2.35",
+    "python": "3.11.6 | packaged by conda-forge | (main, Oct  3 2023, 10:40:35) [GCC 12.3.0]",
+    "resumed_preparation": false,
+    "rust_packages": {
+      "cargo": {
+        "sha256": "7373132c13e394755d15f01bda4374af59b4daef01b12a83cb3df3f3be38e289",
+        "url": "https://static.rust-lang.org/dist/2025-03-18/cargo-1.85.1-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "clippy-preview": {
+        "sha256": "3ba8c5b9ad1c6911ad17f3fc816d5c580e891416da6db65f9358d7bdcba56b96",
+        "url": "https://static.rust-lang.org/dist/2025-03-18/clippy-1.85.1-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "rust-std": {
+        "sha256": "0aaeffba85359503f874315cd08e0ae8490275d14b41470d36d4fa57fd085916",
+        "url": "https://static.rust-lang.org/dist/2025-03-18/rust-std-1.85.1-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "rustc": {
+        "sha256": "92a5c532b9e87912190128704e0d65825912e3b08a6ee9203c4068d6d1df62c4",
+        "url": "https://static.rust-lang.org/dist/2025-03-18/rustc-1.85.1-x86_64-unknown-linux-gnu.tar.xz"
+      },
+      "rustfmt-preview": {
+        "sha256": "6e6e7d094a2d756dc223d3246fc8978a75195b289d5860f99f9c492c2fd409fa",
+        "url": "https://static.rust-lang.org/dist/2025-03-18/rustfmt-1.85.1-x86_64-unknown-linux-gnu.tar.xz"
+      }
+    },
+    "rustc": "rustc 1.85.1 (4eb161250 2025-03-15)\nbinary: rustc\ncommit-hash: 4eb161250e340c8f48f66e2b929ef4a5bed7c181\ncommit-date: 2025-03-15\nhost: x86_64-unknown-linux-gnu\nrelease: 1.85.1\nLLVM version: 19.1.7\n",
+    "snapshot_sha256": "bde241aabe2af914c9d66c4395b2c78b9193ca36305cfca647b1b27242993e81",
+    "source_bootstrap_sha256": "d5f6a544f5d8b36b9ab2a5a62b0f6ef30999a07498e427cf6885d16afbb91110",
+    "thread_policy": "study controls case/thread allocation within 24 cores; FFI threads=1",
+    "visible_cpus": 8
+  },
+  "workflow": {
+    "inputs": "55aa57e5df0ac9390d67d5fd5a2dc8486e1e947cdf4f4290c93289c6017a333d",
+    "outputs": {
+      "outputs/cosmology/build-0.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "outputs/cosmology/build-1.log": {
+        "bytes": 3855,
+        "sha256": "e07603b0b0917d1780792a31be05b8256553b807a31504bfbd8962c5c6ee2e45"
+      },
+      "outputs/cosmology/build-2.log": {
+        "bytes": 28222,
+        "sha256": "742447a2dde241f85fe5d94aa8a0905cf87f53060d57310aff2bc72164678585"
+      },
+      "outputs/cosmology/build-3.log": {
+        "bytes": 28369,
+        "sha256": "a8a349e716f509958b1ddfedf07a5861090a902603827bcb79d62edddb0288c5"
+      },
+      "outputs/cosmology/build.json": {
+        "bytes": 3018,
+        "sha256": "43309ae6aa41bcc124724c14a22593cbcec8e4fcc6d0e655e9a795adee8bfc51"
+      },
+      "outputs/cosmology/cosmology-box.gz": {
+        "bytes": 416768,
+        "sha256": "beb4f98da49fd662d4b7bab45834d060896c13dfdb955519fe54c58c2d143158"
+      },
+      "outputs/cosmology/cosmology.gz": {
+        "bytes": 515847,
+        "sha256": "0bbd3573dd76f05d10b028b2aaed6a9d6f0f28d811c3624a65d5d874a9fe513e"
+      },
+      "outputs/cosmology/periodic_box.gz": {
+        "bytes": 580979,
+        "sha256": "519684094df6b92018a38f490d7c670970e311186f7c3f802e4eb70cfe1ad32b"
+      },
+      "outputs/runtime.json": {
+        "bytes": 2256,
+        "sha256": "c71016fa47e5be78f77b8dbdc05a0d5794e29b4ed003dfea9cfc0ab5119eefa1"
+      }
+    },
+    "spec": "bee45d393ab66b29881d459f089408e9b7c94205c39b488cb0db21b6a2952eed",
+    "uuid": "e35348ee-f56b-4a6f-98ed-dda10480e7ca",
+    "workflow": "openmhd-c1-pm-build-61d6e7080d.1"
+  }
+}

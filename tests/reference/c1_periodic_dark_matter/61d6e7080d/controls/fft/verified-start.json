@@ -1,0 +1,8 @@
+{
+  "inputs": "a030dac611026a4d6fe63ab658fbe424cd04ac12a104e325f08dc826e53ac0ca",
+  "observed_status": "queued",
+  "spec": "6a26f6b20e2f2e54678654135ae1b14f55220ac7e165190850d7d2bac008b3fe",
+  "start_acknowledged": true,
+  "uuid": "d15aa7a1-2ee8-471a-9fed-3fbfcdecb4ed",
+  "workflow": "openmhd-c1-fft-61d6e7080d.1"
+}

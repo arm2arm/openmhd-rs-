@@ -1,0 +1,17 @@
+{
+  "case": {
+    "args": [
+      "--exact",
+      "invalid_mass_and_nonadvancing_steps_are_rejected_atomically",
+      "--nocapture"
+    ],
+    "kind": "test",
+    "program_sha256": "25f21db534d09bc67824ed9935f87aa4ce593024c5102777b96d70efb3f8a822",
+    "timeout": 180
+  },
+  "returncode": 0,
+  "complete": true,
+  "seconds": 0.010863223113119602,
+  "stdout_sha256": "2371ed79f1f6d3e0307d87067cdcc5b5bcee80eb52761342b732b5907dd57911",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

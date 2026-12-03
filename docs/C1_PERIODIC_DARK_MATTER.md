@@ -46,3 +46,31 @@ cargo run --release -p cosmology --example cosmology-box -- \
 ```
 
 The output contains the run configuration, a snapshot index with scale factors and redshifts, and particle CSVs with comoving positions, peculiar velocities and specific canonical momenta. For the matched REANA pilot, freeze a common initial-condition file, box size, cosmology, output epochs, force-grid and timestep refinements and the GADGET-4 configuration. Compare the power spectrum over the preregistered resolved modes. Halo comparisons require enough particles and objects for the chosen mass bins.
+
+## Measured REANA results
+
+The immutable Linux build of `61d6e7080d` passed formatting, strict
+workspace Clippy, the release build and compile-only test discovery on
+Rust 1.85.1. All nine controls then passed as separate workflows on its
+compiled test binaries. Continuum growth error fell from 3.897% on the
+$8^3$ force grid to 1.008% on the $16^3$ grid. Against the fixed-grid
+linear prediction, the errors at 4, 8 and 16 steps were 0.552%, 0.139%
+and 0.0348%. [Build, actual control outputs and manifest](../tests/reference/c1_periodic_dark_matter/61d6e7080d/controls/summary.json)
+
+The single-mode pilot evolved $32^3$ equal-mass particles on a $32^3$
+force grid in a unit periodic cube, with $\Omega_m=0.3$, $H_0=G=L=1$
+in code units. The initial density contrast was $10^{-5}$ in the
+fundamental axial mode. The comparison used the independent growing-mode
+quadrature proportional to $H(a)\int_0^a da'/(a'^3 H(a')^3)$. The
+preregistered growth error limit was 1% at both output scale factors.
+
+| Scale factor | Accepted steps | Relative growth error |
+| --- | ---: | ---: |
+| 0.35 | 28 | 0.0984% |
+| 0.60 | 55 | 0.2565% |
+
+The reported total particle mass was unchanged across the three
+snapshots. The native executable took 0.433 seconds on the four-CPU REANA
+allocation. The downloads include the generated initial conditions and
+all three snapshots. The matched GADGET-4 initial-condition, nonlinear
+power-spectrum and halo comparisons remain pending. [Pilot result, source and snapshot archive](../tests/reference/c1_periodic_dark_matter/61d6e7080d/linear-box/)

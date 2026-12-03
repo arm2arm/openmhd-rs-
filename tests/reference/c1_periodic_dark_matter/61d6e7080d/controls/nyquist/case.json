@@ -1,0 +1,10 @@
+{
+  "args": [
+    "--exact",
+    "nyquist_component_has_a_real_spectral_gradient_on_other_axes",
+    "--nocapture"
+  ],
+  "kind": "test",
+  "program_sha256": "25f21db534d09bc67824ed9935f87aa4ce593024c5102777b96d70efb3f8a822",
+  "timeout": 180
+}

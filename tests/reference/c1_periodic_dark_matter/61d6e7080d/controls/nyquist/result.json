@@ -1,0 +1,17 @@
+{
+  "case": {
+    "args": [
+      "--exact",
+      "nyquist_component_has_a_real_spectral_gradient_on_other_axes",
+      "--nocapture"
+    ],
+    "kind": "test",
+    "program_sha256": "25f21db534d09bc67824ed9935f87aa4ce593024c5102777b96d70efb3f8a822",
+    "timeout": 180
+  },
+  "returncode": 0,
+  "complete": true,
+  "seconds": 0.008540896931663156,
+  "stdout_sha256": "aa0d3d2df0bba681b361fb99c15d65278e950c5ce34edcc74508cc0157ef9ef2",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

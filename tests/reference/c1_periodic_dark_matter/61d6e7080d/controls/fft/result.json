@@ -1,0 +1,17 @@
+{
+  "case": {
+    "args": [
+      "--exact",
+      "mesh::tests::odd_mesh_transform_round_trips_three_axes",
+      "--nocapture"
+    ],
+    "kind": "test",
+    "program_sha256": "daaaad38babfb3948527ec4ca221417bd92e8a9551597d68542712f2cfa0ffb1",
+    "timeout": 180
+  },
+  "returncode": 0,
+  "complete": true,
+  "seconds": 0.0038206300232559443,
+  "stdout_sha256": "3169181a05ab18e79e2d5b874c6511e2e89ddc443392584f28d16e516521a90e",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

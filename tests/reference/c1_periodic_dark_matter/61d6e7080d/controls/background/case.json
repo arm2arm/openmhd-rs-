@@ -1,0 +1,10 @@
+{
+  "args": [
+    "--exact",
+    "flat_background_and_eds_time_factors_match_analytic_values",
+    "--nocapture"
+  ],
+  "kind": "test",
+  "program_sha256": "25f21db534d09bc67824ed9935f87aa4ce593024c5102777b96d70efb3f8a822",
+  "timeout": 180
+}

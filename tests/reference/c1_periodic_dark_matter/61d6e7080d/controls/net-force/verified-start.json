@@ -1,0 +1,8 @@
+{
+  "inputs": "4d51fc463016d5436aa930424bf09c831bb1d3e5e03891f2c7e5b012940d2ebf",
+  "observed_status": "queued",
+  "spec": "6a26f6b20e2f2e54678654135ae1b14f55220ac7e165190850d7d2bac008b3fe",
+  "start_acknowledged": true,
+  "uuid": "1273e147-3849-4af3-8012-f883bba813ad",
+  "workflow": "openmhd-c1-net-force-61d6e7080d.1"
+}

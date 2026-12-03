@@ -1,0 +1,8 @@
+{
+  "inputs": "2b448c7b4862c98fb66bc482692bba2bca4d48fa40887d5a28218b811e59f548",
+  "observed_status": "queued",
+  "spec": "6a26f6b20e2f2e54678654135ae1b14f55220ac7e165190850d7d2bac008b3fe",
+  "start_acknowledged": true,
+  "uuid": "f5b5989f-6d4f-4d04-9256-f7490b26ca03",
+  "workflow": "openmhd-c1-atomic-rejection-61d6e7080d.1"
+}

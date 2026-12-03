@@ -1,0 +1,8 @@
+{
+  "inputs": "f718dec7e5ac83c8dab9dd90ebe51fda86631ea427ff89fdd09b424fe60bcde2",
+  "observed_status": "queued",
+  "spec": "6a26f6b20e2f2e54678654135ae1b14f55220ac7e165190850d7d2bac008b3fe",
+  "start_acknowledged": true,
+  "uuid": "7013004d-524a-4a5b-814a-306788d74338",
+  "workflow": "openmhd-c1-force-grid-61d6e7080d.1"
+}

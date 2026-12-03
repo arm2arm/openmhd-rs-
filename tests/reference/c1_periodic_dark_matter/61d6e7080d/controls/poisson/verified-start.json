@@ -1,0 +1,8 @@
+{
+  "inputs": "d48f89574ccf4eaa7f1976e7135cdbf6f51fe0fb17354b7f171cf74b24bc6dcb",
+  "observed_status": "queued",
+  "spec": "6a26f6b20e2f2e54678654135ae1b14f55220ac7e165190850d7d2bac008b3fe",
+  "start_acknowledged": true,
+  "uuid": "a9ce2eeb-5401-49f1-be19-cccd4370dd6d",
+  "workflow": "openmhd-c1-poisson-61d6e7080d.1"
+}

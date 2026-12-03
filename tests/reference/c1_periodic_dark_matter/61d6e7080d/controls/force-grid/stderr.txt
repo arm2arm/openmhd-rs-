@@ -1,0 +1,1 @@
+continuum growth relative errors at 8 and 16 cells 3.897095e-2 1.008498e-2

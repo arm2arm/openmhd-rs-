@@ -1,0 +1,8 @@
+{
+  "inputs": "2b88b9ac31f425730cfb80d7a0558f42e08c4a1d9af20a535f1974173a6ff23c",
+  "observed_status": "queued",
+  "spec": "6a26f6b20e2f2e54678654135ae1b14f55220ac7e165190850d7d2bac008b3fe",
+  "start_acknowledged": true,
+  "uuid": "7970e712-24c0-4cf6-bcaa-bd925d94ee93",
+  "workflow": "openmhd-c1-uniform-61d6e7080d.1"
+}

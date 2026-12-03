@@ -1,0 +1,8 @@
+{
+  "inputs": "55aa57e5df0ac9390d67d5fd5a2dc8486e1e947cdf4f4290c93289c6017a333d",
+  "observed_status": "pending",
+  "spec": "bee45d393ab66b29881d459f089408e9b7c94205c39b488cb0db21b6a2952eed",
+  "start_acknowledged": true,
+  "uuid": "e35348ee-f56b-4a6f-98ed-dda10480e7ca",
+  "workflow": "openmhd-c1-pm-build-61d6e7080d.1"
+}

@@ -1,0 +1,10 @@
+{
+  "args": [
+    "--exact",
+    "mesh::tests::odd_mesh_transform_round_trips_three_axes",
+    "--nocapture"
+  ],
+  "kind": "test",
+  "program_sha256": "daaaad38babfb3948527ec4ca221417bd92e8a9551597d68542712f2cfa0ffb1",
+  "timeout": 180
+}

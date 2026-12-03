@@ -1,0 +1,8 @@
+{
+  "inputs": "0a63a596f6d1f80ab2e4769a033d1d1badbbe589216158675c60d80ad11623bc",
+  "observed_status": "queued",
+  "spec": "6a26f6b20e2f2e54678654135ae1b14f55220ac7e165190850d7d2bac008b3fe",
+  "start_acknowledged": true,
+  "uuid": "9e7510d6-39b5-4251-9c05-6f55158e6c65",
+  "workflow": "openmhd-c1-nyquist-61d6e7080d.1"
+}

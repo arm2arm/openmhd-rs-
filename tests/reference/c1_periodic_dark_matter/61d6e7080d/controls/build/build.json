@@ -1,0 +1,100 @@
+{
+  "source": "61d6e7080db5aff1fd8373ef60336262a16c42dd",
+  "lock": "10a256ee35df37f0a51529efcec4b4068f02b23fcbb9adacd64ca2ac987998af",
+  "vendor": "84ee58df27f96c40e2392f70b31e2ddabddf6e082b4be7b1a14d4753ea9254d5",
+  "runtime": "c71016fa47e5be78f77b8dbdc05a0d5794e29b4ed003dfea9cfc0ab5119eefa1",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "returncode": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "returncode": 0,
+      "sha256": "e07603b0b0917d1780792a31be05b8256553b807a31504bfbd8962c5c6ee2e45"
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "cosmology",
+        "--example",
+        "cosmology-box",
+        "--message-format=json"
+      ],
+      "returncode": 0,
+      "sha256": "742447a2dde241f85fe5d94aa8a0905cf87f53060d57310aff2bc72164678585"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "cosmology",
+        "--lib",
+        "--test",
+        "periodic_box",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "returncode": 0,
+      "sha256": "a8a349e716f509958b1ddfedf07a5861090a902603827bcb79d62edddb0288c5"
+    }
+  ],
+  "programs": {
+    "cosmology-box": {
+      "sha256": "551ed0cf9e52a756d6dac50516011a575a5c22ef5dba02505d939501f76be4b6",
+      "bytes": 985592,
+      "compressed_sha256": "beb4f98da49fd662d4b7bab45834d060896c13dfdb955519fe54c58c2d143158",
+      "selectors": []
+    },
+    "periodic_box": {
+      "sha256": "25f21db534d09bc67824ed9935f87aa4ce593024c5102777b96d70efb3f8a822",
+      "bytes": 1415672,
+      "compressed_sha256": "519684094df6b92018a38f490d7c670970e311186f7c3f802e4eb70cfe1ad32b",
+      "selectors": [
+        "flat_background_and_eds_time_factors_match_analytic_values",
+        "invalid_mass_and_nonadvancing_steps_are_rejected_atomically",
+        "matched_assignment_and_gather_have_zero_internal_net_force",
+        "mesh_refinement_recovers_flat_lambda_cdm_linear_growth",
+        "nyquist_component_has_a_real_spectral_gradient_on_other_axes",
+        "periodic_poisson_matches_oblique_fourier_force",
+        "timestep_refinement_converges_to_fixed_mesh_linear_growth",
+        "uniform_density_free_streams_with_periodic_wrapping"
+      ]
+    },
+    "cosmology": {
+      "sha256": "daaaad38babfb3948527ec4ca221417bd92e8a9551597d68542712f2cfa0ffb1",
+      "bytes": 1251832,
+      "compressed_sha256": "0bbd3573dd76f05d10b028b2aaed6a9d6f0f28d811c3624a65d5d874a9fe513e",
+      "selectors": [
+        "mesh::tests::odd_mesh_transform_round_trips_three_axes"
+      ]
+    }
+  }
+}

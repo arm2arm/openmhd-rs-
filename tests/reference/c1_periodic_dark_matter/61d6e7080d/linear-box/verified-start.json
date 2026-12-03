@@ -1,0 +1,8 @@
+{
+  "inputs": "b50bb3a1083481e0a8dbbe5ba0c9080754c0d62dded5f7b36e568262e7a70f81",
+  "observed_status": "pending",
+  "spec": "0af1284ac001964f20e8d8f4421022926670aba7740fe4d094bda8d56f374e33",
+  "start_acknowledged": true,
+  "uuid": "e824c89b-ae9e-4b32-b907-1142ab91eb76",
+  "workflow": "openmhd-c1-linear-box32-61d6e7080d.1"
+}

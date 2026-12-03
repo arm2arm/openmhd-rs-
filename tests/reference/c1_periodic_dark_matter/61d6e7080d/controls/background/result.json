@@ -1,0 +1,17 @@
+{
+  "case": {
+    "args": [
+      "--exact",
+      "flat_background_and_eds_time_factors_match_analytic_values",
+      "--nocapture"
+    ],
+    "kind": "test",
+    "program_sha256": "25f21db534d09bc67824ed9935f87aa4ce593024c5102777b96d70efb3f8a822",
+    "timeout": 180
+  },
+  "returncode": 0,
+  "complete": true,
+  "seconds": 0.004766969941556454,
+  "stdout_sha256": "20938eb45c30c90c02c7070f02769e160a11a6ed02b5d7adf6f564e56a1ad558",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

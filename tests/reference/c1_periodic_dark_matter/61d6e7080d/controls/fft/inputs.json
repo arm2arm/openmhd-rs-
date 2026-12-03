@@ -1,0 +1,25 @@
+{
+  "files": {
+    "case.json": {
+      "bytes": 239,
+      "sha256": "7e54da756723ac5762199f6fe8678e75254a93e202e3cbb370233c0eaa150e31"
+    },
+    "m2c_smooth_case.py": {
+      "bytes": 2616,
+      "sha256": "80c46ac823ad71a16e40e124be4c59de112002ad265e202d6b37760c37dfd45e"
+    },
+    "program.gz": {
+      "bytes": 515847,
+      "sha256": "0bbd3573dd76f05d10b028b2aaed6a9d6f0f28d811c3624a65d5d874a9fe513e"
+    },
+    "reana.yaml": {
+      "bytes": 881,
+      "sha256": "6a26f6b20e2f2e54678654135ae1b14f55220ac7e165190850d7d2bac008b3fe"
+    },
+    "selection.json": {
+      "bytes": 349,
+      "sha256": "59aeabb46801262546990b1c4bad5d8705ac4e62b54e360f3075f6a910e533c6"
+    }
+  },
+  "uuid": "d15aa7a1-2ee8-471a-9fed-3fbfcdecb4ed"
+}

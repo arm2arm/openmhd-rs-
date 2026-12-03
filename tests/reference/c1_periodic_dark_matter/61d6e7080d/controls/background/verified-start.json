@@ -1,0 +1,8 @@
+{
+  "inputs": "361089d6f449583d42b3923034121fdf2dff42314737337f00fa3651c0759776",
+  "observed_status": "pending",
+  "spec": "6a26f6b20e2f2e54678654135ae1b14f55220ac7e165190850d7d2bac008b3fe",
+  "start_acknowledged": true,
+  "uuid": "40e351b4-b6d5-45de-a866-1c316d400f68",
+  "workflow": "openmhd-c1-background-61d6e7080d.1"
+}

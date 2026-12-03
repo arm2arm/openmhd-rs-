@@ -1,0 +1,17 @@
+{
+  "case": {
+    "args": [
+      "--exact",
+      "mesh_refinement_recovers_flat_lambda_cdm_linear_growth",
+      "--nocapture"
+    ],
+    "kind": "test",
+    "program_sha256": "25f21db534d09bc67824ed9935f87aa4ce593024c5102777b96d70efb3f8a822",
+    "timeout": 180
+  },
+  "returncode": 0,
+  "complete": true,
+  "seconds": 0.028873684001155198,
+  "stdout_sha256": "8dd62f7e30b24ee6bd15bb5127415985d109df0110b0fc81b9fcdf5487f6c944",
+  "stderr_sha256": "3c93d9f13266b06dc4d3f6194cc8f3fcc3609b1fe0e740935b46402688fcab4f"
+}

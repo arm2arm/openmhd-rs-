@@ -1,0 +1,8 @@
+{
+  "inputs": "713c7aff57cf8c6b2204e57bea13af75ef0a133627703ceb3805427dfa72a52a",
+  "observed_status": "queued",
+  "spec": "6a26f6b20e2f2e54678654135ae1b14f55220ac7e165190850d7d2bac008b3fe",
+  "start_acknowledged": true,
+  "uuid": "04b9064d-de61-48e2-87a6-8d069983ca0e",
+  "workflow": "openmhd-c1-time-step-61d6e7080d.1"
+}

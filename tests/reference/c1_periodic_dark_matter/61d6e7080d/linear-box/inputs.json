@@ -1,0 +1,21 @@
+{
+  "files": {
+    "case.json": {
+      "bytes": 699,
+      "sha256": "407e7f38e03b5e6dcb0b87c50510c3166134b343a59ec859c62c76f28e301611"
+    },
+    "program.gz": {
+      "bytes": 416768,
+      "sha256": "beb4f98da49fd662d4b7bab45834d060896c13dfdb955519fe54c58c2d143158"
+    },
+    "reana.yaml": {
+      "bytes": 897,
+      "sha256": "0af1284ac001964f20e8d8f4421022926670aba7740fe4d094bda8d56f374e33"
+    },
+    "run_c1_linear_box.py": {
+      "bytes": 10432,
+      "sha256": "0469ce9b75f8a84a0d8189a28dc1f77ad8f00ab603fdea61a859a14d6fe44a62"
+    }
+  },
+  "uuid": "e824c89b-ae9e-4b32-b907-1142ab91eb76"
+}

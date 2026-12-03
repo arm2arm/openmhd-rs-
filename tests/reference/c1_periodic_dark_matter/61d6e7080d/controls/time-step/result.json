@@ -1,0 +1,17 @@
+{
+  "case": {
+    "args": [
+      "--exact",
+      "timestep_refinement_converges_to_fixed_mesh_linear_growth",
+      "--nocapture"
+    ],
+    "kind": "test",
+    "program_sha256": "25f21db534d09bc67824ed9935f87aa4ce593024c5102777b96d70efb3f8a822",
+    "timeout": 180
+  },
+  "returncode": 0,
+  "complete": true,
+  "seconds": 0.006908594979904592,
+  "stdout_sha256": "cf0f66ed42878ce43775535951860dec6bab47d60c0353f6860b70379d52966c",
+  "stderr_sha256": "0c8cf7722316ece24801acaa1e924a1b2481904a3ae257db5f27e5445754d0fe"
+}

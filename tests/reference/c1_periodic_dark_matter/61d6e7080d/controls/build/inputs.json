@@ -1,0 +1,89 @@
+{
+  "files": {
+    "c1_build.py": {
+      "bytes": 277,
+      "sha256": "cf5ec67b3f141696d7ee33f94679f3efb9955ee25f943a89681ff8e1bffddb7a"
+    },
+    "m2c_smooth_build.py": {
+      "bytes": 7171,
+      "sha256": "e2a02e58843ddc865b5d08a38de7989be7ea28737d5027a6b821729823c338fa"
+    },
+    "reana.yaml": {
+      "bytes": 1706,
+      "sha256": "bee45d393ab66b29881d459f089408e9b7c94205c39b488cb0db21b6a2952eed"
+    },
+    "remote.py": {
+      "bytes": 24991,
+      "sha256": "d5f6a544f5d8b36b9ab2a5a62b0f6ef30999a07498e427cf6885d16afbb91110"
+    },
+    "snapshot.json": {
+      "bytes": 33411,
+      "sha256": "bde241aabe2af914c9d66c4395b2c78b9193ca36305cfca647b1b27242993e81"
+    },
+    "source.bundle.part000": {
+      "bytes": 625000,
+      "sha256": "7eeb574152d715d401bc64da780e142f0d482fc8a68997ac26170d0c7cb73ef0"
+    },
+    "source.bundle.part001": {
+      "bytes": 35416,
+      "sha256": "34c5e778b596faf98df55eef99818ea4a8dc4fced3fc7f356dfd7df1a1b5fbea"
+    },
+    "source.tar.gz.part000": {
+      "bytes": 548762,
+      "sha256": "f60c6166afbc8ea30f97176a8d423f524ab494ba71c358ed3a8c822ea0033785"
+    },
+    "vendor.tar.gz.part000": {
+      "bytes": 625000,
+      "sha256": "e53275f9e77472fab0db57fcab94427166d1c8be69c56c0cd6c22331e8844964"
+    },
+    "vendor.tar.gz.part001": {
+      "bytes": 625000,
+      "sha256": "3c61644e49c7b892238450cb4c984f8084a167503cbc07bb17532f747500867a"
+    },
+    "vendor.tar.gz.part002": {
+      "bytes": 625000,
+      "sha256": "1caa8b7ac6e651cfdb67d6d7159f201221c521e69ae3929fcbc0985a7b73fe8b"
+    },
+    "vendor.tar.gz.part003": {
+      "bytes": 625000,
+      "sha256": "e546eb908c1227190e2d54eaea4e2efa84119eb136ae34ebfe865f3fdec055c2"
+    },
+    "vendor.tar.gz.part004": {
+      "bytes": 625000,
+      "sha256": "d30bff113aafd3f0e3eace1777bacd5f1583d8ef818a62d7f6f187b0850edc97"
+    },
+    "vendor.tar.gz.part005": {
+      "bytes": 625000,
+      "sha256": "a1daac3b52fe3ab350d299d00557a785b5cbd297e978f50ef81d97c44c452d49"
+    },
+    "vendor.tar.gz.part006": {
+      "bytes": 625000,
+      "sha256": "8ef24a2c520fa933737825f1cd69bce752008214512dae7a0215cb90ba8c20b2"
+    },
+    "vendor.tar.gz.part007": {
+      "bytes": 625000,
+      "sha256": "5cb75803b717490df69d45817a19acac28ba615546b6f073e46f6df0218637da"
+    },
+    "vendor.tar.gz.part008": {
+      "bytes": 625000,
+      "sha256": "b9687ed830e77bd095ba24c9fd8b4d040422f580934c858aac5ca48036a59472"
+    },
+    "vendor.tar.gz.part009": {
+      "bytes": 625000,
+      "sha256": "33ae6e9bb8f06598143a9ffdcca3aebcac89b1244152c242f956d55f6569e02c"
+    },
+    "vendor.tar.gz.part010": {
+      "bytes": 625000,
+      "sha256": "23c506383316983d154eb23e0592adf2cb6aa72310e9511c4b1aa32f4b0e5657"
+    },
+    "vendor.tar.gz.part011": {
+      "bytes": 625000,
+      "sha256": "0ec0dffe826ee94ed5ff95c8dfce0d32ecaffaf9bd0dc75be12301f0382fe749"
+    },
+    "vendor.tar.gz.part012": {
+      "bytes": 553739,
+      "sha256": "af41fe4ad2724b86e497fe4adbbfc5c0a23d268d32273b4e348a48694c73454a"
+    }
+  },
+  "uuid": "e35348ee-f56b-4a6f-98ed-dda10480e7ca"
+}

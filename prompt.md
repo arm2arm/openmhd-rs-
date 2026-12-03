@@ -1352,3 +1352,11 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **20:54:25 · Orca (logged)**
 
 > any measurements on progress in percentage and steps
+
+**21:07:53 · Orca (logged)**
+
+> can u check faster? what is the  time bottleneck?
+
+**21:13:37 · Orca (logged)**
+
+> whi part we can speedup  more?

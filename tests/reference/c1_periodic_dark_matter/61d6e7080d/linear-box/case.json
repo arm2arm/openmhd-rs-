@@ -1,0 +1,24 @@
+{
+  "G": 1.0,
+  "binary_sha256": "551ed0cf9e52a756d6dac50516011a575a5c22ef5dba02505d939501f76be4b6",
+  "box_length": 1.0,
+  "build": "e35348ee-f56b-4a6f-98ed-dda10480e7ca",
+  "controls_sha256": "1b17fafee8b0e3d61fd3667439682b3d8b81791b4856f9ebfc5411b0b89dc354",
+  "density_amplitude": 1e-05,
+  "growth_limit": 0.01,
+  "h0": 1.0,
+  "initial_scale_factor": 0.2,
+  "mass_limit": 1e-12,
+  "max_log_step": 0.02,
+  "native_timeout": 240,
+  "omega_m": 0.3,
+  "output_scale_factors": [
+    0.35,
+    0.6
+  ],
+  "phase_limit": 1e-05,
+  "script_sha256": "0469ce9b75f8a84a0d8189a28dc1f77ad8f00ab603fdea61a859a14d6fe44a62",
+  "side": 32,
+  "source": "61d6e7080db5aff1fd8373ef60336262a16c42dd",
+  "threads": 4
+}
