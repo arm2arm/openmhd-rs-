@@ -104,4 +104,16 @@ REANA passed all nine preparation controls, then staged and independently checke
 
 On 1 December 2026 the owner recorded both registered F02 prerequisites for this candidate. F01 is satisfied within the scope of the separately named qualification `openmhd-f01-periodic-kinematic-low-dissipation-v1`. The incremental/GCL design prerequisite is delimited to the kinematic one-box path. That path moves centroid point potentials with two Heun stages on a fresh periodic tessellation and carries no conservative volume integral, so no swept-volume correction enters it. Its moving-mesh evidence is the M02 shear, with a minimum Heun GCL order of 2.9979, the S-CENTROID and S-CDOT moving-geometry measurements, and the eight deforming F01 ladders on the same shear. M02 measured GCL defects only for 64 and 512 cells up to time 0.1. The coupled increment and GCL scheme remains unreviewed and is now a C01 prerequisite.
 
-The 144 staged crossings can now be released, each as its own REANA workflow. No F02 physical result exists yet. [Release prerequisites](../../../tests/reference/m2c_compact_fields/7e877d8069/release-prerequisites.json) · [F01 qualification](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/f01-qualification.json)
+The 144 staged crossings ran under these prerequisites, each as its own REANA workflow. [Release prerequisites](../../../tests/reference/m2c_compact_fields/7e877d8069/release-prerequisites.json) · [F01 qualification](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/f01-qualification.json)
+
+### Scoped characteristic qualification
+
+The later `openmhd-f02-periodic-kinematic-characteristic-v1` campaign
+passed all 144 registered periodic sphere and tube crossings and their 48
+three-resolution comparisons. It includes 130 newly executed cases and 14
+cases with verified matching workflow identities. Sphere orders ranged
+from 3.008 to 3.183, and all 36 tube families decreased on both
+refinements. The qualification covers prescribed kinematic transport on
+the registered fixed, comoving and deforming meshes. The original
+low-dissipation campaign and its failures are recorded in the comparison.
+[Measured campaigns](https://github.com/arm2arm/openmhd-rs-/blob/ef6d8254eb0cd92b62c5d7b9e6c1deee8192c072/benchmarks/m2/advection/COMPACT_FIELDS.md#scoped-characteristic-qualification) · [Qualification](https://github.com/arm2arm/openmhd-rs-/blob/ef6d8254eb0cd92b62c5d7b9e6c1deee8192c072/tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-qualification.json)
