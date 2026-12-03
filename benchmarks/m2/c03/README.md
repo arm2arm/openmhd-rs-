@@ -65,6 +65,14 @@ material energy and reports the Voronoi-to-CT magnetic difference
 separately. This characterizes the two initial discrete fields before
 their evolution.
 
+The CT endpoint driver seals the cycle-zero table, the endpoint table
+and the native stopping record using the same pinned binary and input.
+The separate `probe` mode allows exactly one cycle at 8³ and records
+the actual time reached. The `evolve` mode requires the registered
+fixture time and Athena++'s time-limit termination. Each native table
+retains its own staggered divergence.
+[CT endpoint driver](athena/reference.py)
+
 ## Measured initial states
 
 The corrected Rust build passed formatting, strict Clippy, release

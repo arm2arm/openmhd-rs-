@@ -1,9 +1,10 @@
-"""Build the pinned Cartesian CT reference and record its cycle-zero outputs."""
+"""Build the pinned Cartesian CT reference and record its endpoint tables."""
 
 import argparse
 import gzip
 import hashlib
 import json
+import math
 from pathlib import Path, PurePosixPath
 import subprocess
 import sys
@@ -15,6 +16,7 @@ REVISION = "209a9258ee158d1965557f1a5c4193101b704dd9"
 FIXTURES = {"periodic-blast-v1": "0.02", "periodic-orszag-tang-v1": "1"}
 BUILD = "openmhd-c03-athena-build-v1"
 RUN = "openmhd-c03-athena-initial-v1"
+EVOLUTION = "openmhd-c03-athena-endpoints-v1"
 
 
 def pin(data):
@@ -103,11 +105,7 @@ def build(inputs, threads):
         raise RuntimeError("Athena++ build returned a nonzero status")
 
 
-def initial(inputs):
-    selected = json.loads((inputs / "case.json").read_bytes())
-    name, n = selected["fixture"], selected["n"]
-    if name not in FIXTURES or type(n) is not int or n not in (8, 16, 32):
-        raise ValueError("expected one registered C03 Cartesian initialization")
+def prepare_run(inputs, selected, directory):
     build_receipt = json.loads(verified(inputs / "build.json", selected["build"]))
     if build_receipt["schema"] != BUILD or build_receipt["upstream"]["revision"] != REVISION:
         raise ValueError("unexpected CT reference build")
@@ -116,13 +114,22 @@ def initial(inputs):
     plain = gzip.decompress(program)
     if pin(plain) != binary["program"]:
         raise ValueError("unexpected uncompressed reference executable")
-    target = Path("initial").resolve()
+    target = Path(directory).resolve()
     target.mkdir()
     executable = target / "athena"
     executable.write_bytes(plain)
     executable.chmod(0o755)
     cfg = verified(inputs / "athinput.initial", selected["input"])
     (target / "athinput.initial").write_bytes(cfg)
+    return target
+
+
+def initial(inputs):
+    selected = json.loads((inputs / "case.json").read_bytes())
+    name, n = selected["fixture"], selected["n"]
+    if name not in FIXTURES or type(n) is not int or n not in (8, 16, 32):
+        raise ValueError("expected one registered C03 Cartesian initialization")
+    target = prepare_run(inputs, selected, "initial")
     argv = ["./athena", "-i", "athinput.initial", f"problem/fixture={name}",
             f"time/tlim={FIXTURES[name]}", "time/nlim=0"]
     if n != 8:
@@ -150,16 +157,84 @@ def initial(inputs):
     record(Path("result.json"), report)
 
 
+def table_time_cycle(body):
+    header = body.split(b"\n", 1)[0].split()
+    if (len(header) != 7 or header[:4] != [b"#", b"Athena++", b"data", b"at"]
+            or not header[4].startswith(b"time=") or not header[5].startswith(b"cycle=")
+            or header[6] != b"variables=cons,p,uov"):
+        raise ValueError("unexpected Athena++ endpoint header")
+    time = float(header[4][5:])
+    cycle = int(header[5][6:])
+    if not math.isfinite(time) or time < 0 or cycle < 0:
+        raise ValueError("invalid Athena++ endpoint time or cycle")
+    return time, cycle
+
+
+def evolve(inputs, calibration):
+    selected = json.loads((inputs / "case.json").read_bytes())
+    name, n, limit = (selected[key] for key in ("fixture", "n", "seconds"))
+    if (name not in FIXTURES or type(n) is not int or n < 8 or n & (n - 1) != 0
+            or type(limit) is not int or limit <= 0):
+        raise ValueError("expected a registered Cartesian CT endpoint selection")
+    if selected["calibration"] is not calibration or (calibration and (n != 8 or limit > 120)):
+        raise ValueError("the single-cycle control requires the bounded 8-cubed selection")
+    target = prepare_run(inputs, selected, "evolution")
+    requested = float(FIXTURES[name])
+    argv = ["./athena", "-i", "athinput.initial", f"problem/fixture={name}",
+            f"time/tlim={FIXTURES[name]}", f"time/nlim={1 if calibration else -1}",
+            *(f"mesh/nx{axis}={n}" for axis in (1, 2, 3))]
+    if calibration:
+        argv.append("output1/dcycle=1")
+
+    with Path("run.log").open("xb") as out:
+        execution = invoke(argv, target, out, limit)
+    log = Path("run.log").read_bytes()
+    termination = b"Terminating on cycle limit" if calibration else b"Terminating on time limit"
+    if execution["returncode"] != 0 or execution["timed_out"] or termination not in log.splitlines():
+        raise RuntimeError("Cartesian CT evolution did not reach its declared stopping criterion")
+
+    files, states = {}, {}
+    for path in sorted(target.glob("c03.block*.initial.*.tab")):
+        if not path.name.startswith("c03.block0."):
+            raise ValueError("C03 endpoint tables require a single Cartesian block")
+        body = path.read_bytes()
+        files[path.name] = pin(body)
+        time, cycle = table_time_cycle(body)
+        if states.setdefault((time, cycle), body) != body:
+            raise ValueError("different CT table bytes at the same reported time and cycle")
+
+    start = (0., 0)
+    if len(states) != 2 or start not in states:
+        raise ValueError("expected cycle zero and one closed endpoint")
+    endpoint, = (state for state in states if state != start)
+    time, cycle = endpoint
+    if not (0 < time <= requested and cycle > 0):
+        raise ValueError("invalid CT endpoint relative to the selected final time")
+    if (calibration and cycle != 1) or (not calibration and time != requested):
+        raise ValueError("CT endpoint does not match the recorded stopping criterion")
+
+    archives = {}
+    for label, state in (("initial", start), ("endpoint", endpoint)):
+        data = states[state]
+        compressed = gzip.compress(data, mtime=0)
+        Path(label + ".tab.gz").write_bytes(compressed)
+        archives[label] = dict(time=state[0], cycle=state[1], table=pin(data), compressed_table=pin(compressed))
+    record(Path("result.json"), dict(schema=EVOLUTION, case=selected, command=execution,
+                                    tables=files, snapshots=archives, log=pin(log)))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("task", choices=("build", "initial"))
+    parser.add_argument("task", choices=("build", "initial", "probe", "evolve"))
     parser.add_argument("inputs", type=Path)
     parser.add_argument("--threads", type=int, default=4, choices=(1, 2, 4))
     args = parser.parse_args()
     if args.task == "build":
         build(args.inputs, args.threads)
-    else:
+    elif args.task == "initial":
         initial(args.inputs)
+    else:
+        evolve(args.inputs, calibration=args.task == "probe")
 
 
 if __name__ == "__main__":
