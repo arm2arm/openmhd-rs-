@@ -1,9 +1,6 @@
 //! Coupled physical trials on a single immutable, prescribed periodic trajectory.
 mod refinement;
-use super::{
-    Continuation, Epoch, PeriodicMhd3, PredictorState3, Result, StepReport3,
-    ledger::HeunFaceLedger3,
-};
+use super::{Epoch, PeriodicMhd3, PredictorState3, Result, StepReport3, ledger::HeunFaceLedger3};
 use moving_mesh::three_d::{
     Domain3, FaceKey3, Generator3, GeometryEpoch3, GeometryError3, HalfSpaceOracle3,
     IndexedPeriodicFaces3, ValidatedGeometry3, Vec3,
@@ -248,27 +245,7 @@ impl PeriodicMhd3 {
         }) {
             return Err("materialized initial cloud differs from accepted owners".into());
         }
-        let saved = Continuation {
-            time: self.time,
-            origin: self.origin,
-            gauge_offset: self.gauge_offset,
-            initial_totals: self.initial_totals,
-        };
-        let trial = Self::assemble(
-            original.domain(),
-            &sites,
-            self.velocity.clone(),
-            self.model,
-            self.methods,
-            |c| {
-                let i = original
-                    .cells()
-                    .binary_search_by_key(&c.generator.id, |v| v.generator.id)
-                    .map_err(|_| "event branch lost its original owner")?;
-                Ok(self.state[i])
-            },
-            Some(saved),
-        )?;
+        let trial = self.rebuild_for_velocity(&sites, self.velocity.clone())?;
         Ok(FrozenEventBranch3 {
             base: self,
             trial,

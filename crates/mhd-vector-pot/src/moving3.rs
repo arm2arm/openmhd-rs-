@@ -5,6 +5,7 @@ mod checkpoint;
 pub mod event;
 pub mod kinematic;
 pub mod ledger;
+pub mod midpoint;
 mod projection;
 mod stage;
 mod time_reference;
@@ -327,6 +328,13 @@ impl Epoch {
 }
 fn totals(state: &[CellState3]) -> Conservative {
     state.iter().fold([0.; 5], |sum, c| add(sum, c.conserved))
+}
+
+struct StageUpdate<'a> {
+    next: Option<&'a Rates>,
+    sweep: &'a SharedSweeps3,
+    increment: Option<&'a (Vec<Vec3>, SolveReport)>,
+    origin: AuxiliaryOrigin3,
 }
 
 struct Rates {
@@ -961,6 +969,186 @@ impl PeriodicMhd3 {
         Ok(())
     }
 
+    fn rebuild_for_velocity(
+        &self,
+        sites: &[Generator3],
+        velocity: BTreeMap<CellId, Vec3>,
+    ) -> Result<Self> {
+        let original = self.geometry();
+        let saved = Continuation {
+            time: self.time,
+            origin: self.origin,
+            gauge_offset: self.gauge_offset,
+            initial_totals: self.initial_totals,
+        };
+        Self::assemble(
+            original.domain(),
+            sites,
+            velocity,
+            self.model,
+            self.methods,
+            |c| {
+                let i = original
+                    .cells()
+                    .binary_search_by_key(&c.generator.id, |v| v.generator.id)
+                    .map_err(|_| "event branch lost its original owner")?;
+                Ok(self.state[i])
+            },
+            Some(saved),
+        )
+    }
+
+    fn gauge_offset_after(&self, dt: f64) -> Result<Vec3> {
+        let offset = axpy(
+            self.gauge_offset,
+            dt,
+            cross(self.model.reference_velocity, self.model.mean_field),
+        );
+        if !offset.iter().all(|x| x.is_finite()) {
+            return Err("nonfinite constant gauge offset".into());
+        }
+        Ok(offset)
+    }
+
+    fn field_on_epoch(&self, epoch: &Epoch) -> Result<Vec<Vec3>> {
+        let potential: Vec<_> = self.state.iter().map(|s| s.potential).collect();
+        Ok(epoch
+            .op
+            .field()
+            .apply(&potential)?
+            .into_iter()
+            .map(|v| add(v, self.model.mean_field))
+            .collect())
+    }
+
+    fn trial_stage(
+        &self,
+        end: &Epoch,
+        dt: f64,
+        bg: &[Vec3],
+        update: StageUpdate<'_>,
+    ) -> Result<(Vec<CellState3>, Closure, StageReport3)> {
+        let StageUpdate {
+            next: new,
+            sweep,
+            increment,
+            origin,
+        } = update;
+        let old = &self.staged;
+        let g = self.geometry();
+        let end_g = end.support.geometry();
+        let op1 = end.op.field();
+        let integrated = ledger::integrated_fluxes(
+            sweep.faces().keys(),
+            &old.face_flux,
+            new.map(|r| &r.face_flux),
+            dt,
+        );
+        let exchange = sweep.exchanges(&integrated, &old.averages, new.map(|r| &r.averages))?;
+        let mut trial = Vec::with_capacity(self.state.len());
+        let mut raw_a = Vec::new();
+        let mut target_field = Vec::new();
+        for (i, (s, c)) in self.state.iter().zip(end_g.cells()).enumerate() {
+            let delta = exchange.cell_increments[&c.generator.id];
+            let (r, chi) = if let Some(next) = new {
+                (
+                    add(old.raw[i], next.raw[i]).map(|x| 0.5 * x),
+                    0.5 * (old.chi[i] + next.chi[i]),
+                )
+            } else {
+                (old.raw[i], old.chi[i])
+            };
+            let raw = axpy(s.potential, dt, r);
+            raw_a.push(raw);
+            trial.push(CellState3 {
+                conserved: std::array::from_fn(|k| s.conserved[k] + delta[k]),
+                potential: raw,
+                phi: s.phi + dt * chi,
+            });
+            target_field.push(std::array::from_fn(|k| {
+                (g.cells()[i].volume * self.field()[i][k] + delta[k + 5]) / c.volume
+            }));
+        }
+        let braw = op1.apply(&raw_a)?;
+        let endpoint_increment;
+        let (correction, solve) = match increment {
+            Some(pair) => pair,
+            None => {
+                // Historical v1, using the actual target on V1 and a single endpoint solve.
+                let mismatch: Vec<_> = target_field
+                    .iter()
+                    .zip(&braw)
+                    .map(|(&target, &curl)| sub(sub(target, self.model.mean_field), curl))
+                    .collect();
+                endpoint_increment = end.screen.correction(&mismatch, 1.)?;
+                &endpoint_increment
+            }
+        };
+        for (cell, &z) in trial.iter_mut().zip(correction) {
+            cell.potential = add(cell.potential, z);
+        }
+        let closed = end.close(&self.model, &trial, origin.position)?;
+        if closed.auxiliary.intervals() != self.closure.auxiliary.intervals() {
+            return Err("auxiliary root changed on smooth step".into());
+        }
+        if totals(&trial)
+            .iter()
+            .zip(self.initial_totals)
+            .zip(self.budget_scales)
+            .any(|((&v, initial), scale)| !v.is_finite() || (v - initial).abs() > 1e-10 * scale)
+        {
+            return Err("periodic gas budget exceeded".into());
+        }
+        let mut mean = [0.; 3];
+        let mut vol = 0.;
+        let transfers = end_g
+            .cells()
+            .iter()
+            .enumerate()
+            .map(|(i, c)| {
+                let eb = |b: Vec3| 0.5 * dot(b, b);
+                let raw = add(braw[i], self.model.mean_field);
+                mean = axpy(mean, c.volume, closed.b[i]);
+                vol += c.volume;
+                [
+                    c.volume * eb(bg[i]) - g.cells()[i].volume * eb(self.field()[i]),
+                    c.volume * (eb(raw) - eb(bg[i])),
+                    c.volume * (eb(closed.b[i]) - eb(raw)),
+                ]
+            })
+            .collect::<Vec<_>>();
+        if !transfers
+            .iter()
+            .flatten()
+            .chain(target_field.iter().flatten())
+            .chain(&mean)
+            .all(|x| x.is_finite())
+        {
+            return Err("nonfinite field ledger".into());
+        }
+        let report = StageReport3 {
+            solve: *solve,
+            max_gcl_residual: sweep.max_corrected_relative_defect,
+            max_relative_sweep_correction: sweep.max_relative_face_correction,
+            auxiliary_intervals: closed.auxiliary.intervals(),
+            mean_field: mean.map(|x| x / vol),
+            min_pressure: closed
+                .gas
+                .iter()
+                .map(|q| q.pressure)
+                .fold(f64::INFINITY, f64::min),
+            min_density: closed
+                .gas
+                .iter()
+                .map(|q| q.density)
+                .fold(f64::INFINITY, f64::min),
+            magnetic_transfers: transfers,
+            target_field,
+            exchanges: exchange.faces,
+        };
+        Ok((trial, closed, report))
+    }
+
     fn advance_to<const FINITE_ENDPOINT: bool, T>(
         &mut self,
         dt: f64,
@@ -980,131 +1168,19 @@ impl PeriodicMhd3 {
         } else {
             Some(self.epoch.screen.correction(&old.defect, dt)?)
         };
-        let op1 = end.op.field();
-        let ga: Vec<_> = self.state.iter().map(|s| s.potential).collect();
-        let bg: Vec<_> = op1
-            .apply(&ga)?
-            .into_iter()
-            .map(|v| add(v, self.model.mean_field))
-            .collect();
-        let advance = |new: Option<&Rates>,
-                       sweep: &SharedSweeps3,
-                       tangent_increment: Option<&(Vec<Vec3>, SolveReport)>,
-                       origin: AuxiliaryOrigin3|
-         -> Result<_> {
-            let integrated = ledger::integrated_fluxes(
-                sweep.faces().keys(),
-                &old.face_flux,
-                new.map(|r| &r.face_flux),
-                dt,
-            );
-            let exchange = sweep.exchanges(&integrated, &old.averages, new.map(|r| &r.averages))?;
-            let mut trial = Vec::with_capacity(self.state.len());
-            let mut raw_a = Vec::new();
-            let mut target_field = Vec::new();
-            for (i, (s, c)) in self.state.iter().zip(end_g.cells()).enumerate() {
-                let delta = exchange.cell_increments[&c.generator.id];
-                let (r, chi) = if let Some(next) = new {
-                    (
-                        add(old.raw[i], next.raw[i]).map(|x| 0.5 * x),
-                        0.5 * (old.chi[i] + next.chi[i]),
-                    )
-                } else {
-                    (old.raw[i], old.chi[i])
-                };
-                let raw = axpy(s.potential, dt, r);
-                raw_a.push(raw);
-                trial.push(CellState3 {
-                    conserved: std::array::from_fn(|k| s.conserved[k] + delta[k]),
-                    potential: raw,
-                    phi: s.phi + dt * chi,
-                });
-                target_field.push(std::array::from_fn(|k| {
-                    (g.cells()[i].volume * self.field()[i][k] + delta[k + 5]) / c.volume
-                }));
-            }
-            let braw = op1.apply(&raw_a)?;
-            let endpoint_increment;
-            let (correction, solve) = match tangent_increment {
-                Some(pair) => pair,
-                None => {
-                    // Historical v1, using the actual target on V1 and a single endpoint solve.
-                    let mismatch: Vec<_> = target_field
-                        .iter()
-                        .zip(&braw)
-                        .map(|(&target, &curl)| sub(sub(target, self.model.mean_field), curl))
-                        .collect();
-                    endpoint_increment = end.screen.correction(&mismatch, 1.)?;
-                    &endpoint_increment
-                }
-            };
-            for (cell, &z) in trial.iter_mut().zip(correction) {
-                cell.potential = add(cell.potential, z);
-            }
-            let closed = end.close(&self.model, &trial, origin.position)?;
-            if closed.auxiliary.intervals() != self.closure.auxiliary.intervals() {
-                return Err("auxiliary root changed on smooth step".into());
-            }
-            if totals(&trial)
-                .iter()
-                .zip(self.initial_totals)
-                .zip(self.budget_scales)
-                .any(|((&v, initial), scale)| !v.is_finite() || (v - initial).abs() > 1e-10 * scale)
-            {
-                return Err("periodic gas budget exceeded".into());
-            }
-            let mut mean = [0.; 3];
-            let mut vol = 0.;
-            let transfers = end_g
-                .cells()
-                .iter()
-                .enumerate()
-                .map(|(i, c)| {
-                    let eb = |b: Vec3| 0.5 * dot(b, b);
-                    let raw = add(braw[i], self.model.mean_field);
-                    mean = axpy(mean, c.volume, closed.b[i]);
-                    vol += c.volume;
-                    [
-                        c.volume * eb(bg[i]) - g.cells()[i].volume * eb(self.field()[i]),
-                        c.volume * (eb(raw) - eb(bg[i])),
-                        c.volume * (eb(closed.b[i]) - eb(raw)),
-                    ]
-                })
-                .collect::<Vec<_>>();
-            if !transfers
-                .iter()
-                .flatten()
-                .chain(target_field.iter().flatten())
-                .chain(&mean)
-                .all(|x| x.is_finite())
-            {
-                return Err("nonfinite field ledger".into());
-            }
-            let report = StageReport3 {
-                solve: *solve,
-                max_gcl_residual: sweep.max_corrected_relative_defect,
-                max_relative_sweep_correction: sweep.max_relative_face_correction,
-                auxiliary_intervals: closed.auxiliary.intervals(),
-                mean_field: mean.map(|x| x / vol),
-                min_pressure: closed
-                    .gas
-                    .iter()
-                    .map(|q| q.pressure)
-                    .fold(f64::INFINITY, f64::min),
-                min_density: closed
-                    .gas
-                    .iter()
-                    .map(|q| q.density)
-                    .fold(f64::INFINITY, f64::min),
-                magnetic_transfers: transfers,
-                target_field,
-                exchanges: exchange.faces,
-            };
-            Ok((trial, closed, report))
-        };
+        let bg = self.field_on_epoch(end)?;
         let op = self.origin.shifted(domain, self.closure.bulk, dt)?;
-        let (trial, closure_p, predictor) =
-            advance(None, &predictor_sweep, predictor_increment.as_ref(), op)?;
+        let (trial, closure_p, predictor) = self.trial_stage(
+            end,
+            dt,
+            &bg,
+            StageUpdate {
+                next: None,
+                sweep: &predictor_sweep,
+                increment: predictor_increment.as_ref(),
+                origin: op,
+            },
+        )?;
         // The Heun quadrature approaches the endpoint from this interval.
         let arrival = end.stage_geometry(DepartureSide3::Past);
         let predicted = arrival.rates(
@@ -1141,20 +1217,18 @@ impl PeriodicMhd3 {
             add(self.closure.bulk, closure_p.bulk).map(|x| 0.5 * x),
             dt,
         )?;
-        let (state, closure, corrector) = advance(
-            Some(&predicted),
-            &heun_sweep,
-            corrector_increment.as_ref(),
-            origin,
-        )?;
-        let offset = axpy(
-            self.gauge_offset,
+        let (state, closure, corrector) = self.trial_stage(
+            end,
             dt,
-            cross(self.model.reference_velocity, self.model.mean_field),
-        );
-        if !offset.iter().all(|x| x.is_finite()) {
-            return Err("nonfinite constant gauge offset".into());
-        }
+            &bg,
+            StageUpdate {
+                next: Some(&predicted),
+                sweep: &heun_sweep,
+                increment: corrector_increment.as_ref(),
+                origin,
+            },
+        )?;
+        let offset = self.gauge_offset_after(dt)?;
         // Recompute the accepted right-hand side for the next interval.
         let staged = end.stage_geometry(DepartureSide3::Future).rates(
             &state,
