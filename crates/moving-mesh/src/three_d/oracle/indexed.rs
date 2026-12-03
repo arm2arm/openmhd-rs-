@@ -21,7 +21,6 @@ pub(super) struct PeriodicBins {
     offsets: Vec<[i64; 3]>,
     radius_squared: D,
     twice_radius_squared: D,
-    rounded_cover_limit: Option<f64>,
 }
 
 fn flatten([x, y, z]: [i64; 3], size: i64) -> usize {
@@ -228,47 +227,6 @@ fn candidate_offsets(
     Ok(offsets)
 }
 
-// One binary64 predecessor bounds a round-to-nearest result from below.
-fn predecessor(value: f64) -> f64 {
-    if value == 0. {
-        -f64::from_bits(1)
-    } else if value > 0. {
-        f64::from_bits(value.to_bits() - 1)
-    } else if value.is_finite() {
-        f64::from_bits(value.to_bits() + 1)
-    } else {
-        f64::NEG_INFINITY
-    }
-}
-
-fn beyond_cover(
-    owner: [f64; 3],
-    peer: [f64; 3],
-    image: Image3,
-    width: [f64; 3],
-    upper: f64,
-) -> bool {
-    let mut lower = 0.;
-    for (axis, wrap) in image.0.into_iter().enumerate() {
-        let difference = peer[axis] - owner[axis];
-        if !difference.is_finite() {
-            return false;
-        }
-        // For a wrapped coordinate, bound the displacement in the direction
-        // of the wrap. Its nonnegative part is bounded by the magnitude.
-        let component = match wrap {
-            1 => predecessor(predecessor(difference) + width[axis]),
-            -1 => predecessor(predecessor(-difference) + width[axis]),
-            _ => predecessor(difference.abs()),
-        }
-        .max(0.);
-        let square = predecessor(component * component).max(0.);
-        lower = predecessor(lower + square).max(0.);
-    }
-    // Equality and an inconclusive lower bound use the exact comparison.
-    lower > upper
-}
-
 impl PeriodicBins {
     fn new(
         sites: &[Generator3],
@@ -345,13 +303,6 @@ impl PeriodicBins {
             };
             let twice_radius_squared = radius_squared.add(&radius_squared)?;
             let limit = twice_radius_squared.add(&twice_radius_squared)?;
-            // The successor of the rounded exact limit encloses it from
-            // above. If it is unavailable, the exact path handles all peers.
-            let rounded_cover_limit = limit
-                .rounded_binary64()
-                .ok()
-                .map(|rounded| f64::from_bits(rounded.to_bits() + 1))
-                .filter(|upper| upper.is_finite());
             return Ok(Self {
                 size,
                 owners,
@@ -360,7 +311,6 @@ impl PeriodicBins {
                 offsets: candidate_offsets(size, width, &limit, usize::MAX)?,
                 radius_squared,
                 twice_radius_squared,
-                rounded_cover_limit,
             });
         }
     }
@@ -417,17 +367,6 @@ impl PeriodicBins {
             }
             for &peer in occupants {
                 if owner == peer && image.0.iter().filter(|v| **v != 0).count() <= 1 {
-                    continue;
-                }
-                if self.rounded_cover_limit.is_some_and(|upper| {
-                    beyond_cover(
-                        sites[owner].position,
-                        sites[peer].position,
-                        image,
-                        domain.width,
-                        upper,
-                    )
-                }) {
                     continue;
                 }
                 let d = self.displacement(owner, peer, image, width)?;
@@ -599,71 +538,6 @@ impl HalfSpaceOracle3 {
 mod tests {
     use super::*;
     use galaxy_types::EntityId;
-
-    #[test]
-    fn distance_filter_keeps_exact_cutoff_contacts_and_periodic_images() {
-        let half = 0.5_f64;
-        let above_half = f64::from_bits(half.to_bits() + 1);
-        assert!(!beyond_cover(
-            [0.; 3],
-            [half, 0., 0.],
-            Image3::ZERO,
-            [1.; 3],
-            0.25,
-        ));
-        assert!(!beyond_cover(
-            [0.; 3],
-            [above_half, 0., 0.],
-            Image3::ZERO,
-            [1.; 3],
-            0.25,
-        ));
-        assert!(beyond_cover(
-            [0.; 3],
-            [0.75; 3],
-            Image3::ZERO,
-            [1.; 3],
-            0.25,
-        ));
-        assert!(!beyond_cover(
-            [-f64::MAX; 3],
-            [f64::MAX; 3],
-            Image3::ZERO,
-            [f64::MAX; 3],
-            f64::MAX,
-        ));
-
-        for exponent in [-600, -450, 0, 450] {
-            let scale = 2.0_f64.powi(exponent);
-            let width = [scale; 3];
-            let upper = scale * (scale * 0.25);
-            let exact = D::from_f64(upper);
-            let owners = [[-0.125, -0.75, 0.], [0.25, 0.125, 0.5]];
-            let peers = [[0.375, -0.25, 0.25], [-0.5, 0., 0.75]];
-            for (owner, peer) in owners.into_iter().zip(peers) {
-                let owner = owner.map(|coordinate| coordinate * scale);
-                let peer = peer.map(|coordinate| coordinate * scale);
-                for x in -1..=1 {
-                    for y in -1..=1 {
-                        for z in -1..=1 {
-                            let image = Image3([x, y, z]);
-                            let d = std::array::from_fn(|axis| {
-                                D::from_f64(peer[axis])
-                                    .sub(&D::from_f64(owner[axis]))
-                                    .unwrap()
-                                    .add(&D::from_f64(image.0[axis] as f64 * scale))
-                                    .unwrap()
-                            });
-                            let squared = exact_dot(&d, &d).unwrap();
-                            if beyond_cover(owner, peer, image, width, upper) {
-                                assert_eq!(squared.cmp(&exact).unwrap(), Ordering::Greater);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
 
     #[test]
     fn shifted_cover_keeps_fine_search_bins_through_a_rigid_translation() {
