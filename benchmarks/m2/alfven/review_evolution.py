@@ -10,7 +10,8 @@ import math
 from pathlib import Path
 from uuid import UUID
 
-from evolution_inputs import FACE_RECONSTRUCTIONS, boost_velocity, catalog_rows, evolution_profile, sha, verify_selection
+from evolution_inputs import (COMPACT_RESIDUAL_CORRECTION, FACE_RECONSTRUCTIONS, boost_velocity, catalog_rows,
+                              evolution_profile, sha, verify_selection)
 from fourier_cell import tau_interval
 from initial_geometry import harmonic, require
 from jitter_geometry import FixedCartesianCover, PeriodicCover
@@ -437,12 +438,49 @@ def review(inputs, outputs, workers, *, observe_cell=None):
                 native_result_sha256=service["outputs"]["result.json"]["sha256"],**science)
 
 
+def period_workflows(report):
+    if report["schema"] == "m2c-full-period-wave-v1":
+        return [str(UUID(report["workflow"]))]
+    require(report["schema"] == "m2c-segmented-full-period-wave-v1"
+            and evolution_profile(report["case"]) == COMPACT_RESIDUAL_CORRECTION, "full-period measurement schema")
+    assembled = report["assembled"]
+    segments, receipts = report["segments"], assembled["segments"]
+    require(segments and len(segments) == len(receipts) == assembled["part_count"],
+            "complete reviewed segment inventory")
+    previous, first, time, parent = None, 0, 0., "-"
+    ids = []
+    for i, (segment, receipt) in enumerate(zip(segments, receipts)):
+        uid = str(UUID(segment["workflow"]))
+        request = segment["request"]
+        last, stop = receipt["last"], receipt["time"]
+        size, digest = receipt["size"], receipt["digest"]
+        require(type(receipt["first"]) is int and type(last) is int and type(request["steps"]) is int
+                and type(size) is int and size > 0 and isinstance(digest, str)
+                and len(digest) == 64 and all(c in "0123456789abcdef" for c in digest),
+                "reviewed checkpoint identity")
+        final = i == len(segments)-1
+        count = last-first
+        require(request["previous"] == previous and receipt["first"] == first and receipt["parent"] == parent
+                and receipt["finished"] is final and time < stop <= END and (stop == END) is final
+                and 0 < count <= request["steps"] and (final or count == request["steps"]),
+                "contiguous reviewed checkpoint chain")
+        previous = dict(workflow=uid, step=last, bytes=size, sha256=digest)
+        first, time, parent = last, stop, digest
+        ids.append(uid)
+    require(assembled["final_time"] == time == report["final"]["time"] == END
+            and assembled["accepted_steps"] == first == report["final"]["step"]
+            and assembled["final_checkpoint"] == parent, "reviewed checkpoint terminal endpoint")
+    return ids
+
+
 def ladder(rows):
-    require(len(rows)==4 and all(r["schema"]=="m2c-full-period-wave-v1" for r in rows),"four full-period measurements")
+    require(len(rows)==4, "four full-period measurements")
     require(all("boost" not in r["case"] for r in rows), "B01 boost comparisons use their own reduction")
     rows=sorted(rows,key=lambda r:r["case"]["n"])
-    require([r["case"]["n"] for r in rows]==[8,16,32,64] and len({str(UUID(r["workflow"])) for r in rows})==4,
-            "four distinct original resolutions")
+    origins = [period_workflows(row) for row in rows]
+    ids = [uid for chain in origins for uid in chain]
+    require([r["case"]["n"] for r in rows]==[8,16,32,64] and len(set(ids))==len(ids),
+            "four distinct original resolutions and native workflows")
     def family(r):
         case=r["case"]
         ratio,rest=divmod(case["cap_count"],case["n"])
@@ -476,8 +514,11 @@ def ladder(rows):
         profile = {"face_reconstruction": expected[6]}
     else:
         profile = {} if expected[6] is None else {"induction_transport": expected[6]}
-    return dict(schema="m2c-full-period-wave-ladder-v1",wave=expected[0],mesh=expected[1],
-                motion=expected[2],cap_per_axis=expected[3],workflows=[r["workflow"] for r in rows],
+    segmented = any(row["schema"] == "m2c-segmented-full-period-wave-v1" for row in rows)
+    schema = "m2c-full-period-wave-ladder-v2" if segmented else "m2c-full-period-wave-ladder-v1"
+    provenance = {"native_workflows": origins} if segmented else {"workflows": [r["workflow"] for r in rows]}
+    return dict(schema=schema,wave=expected[0],mesh=expected[1],motion=expected[2],cap_per_axis=expected[3],
+                **provenance,
                 native_builds=[r["case"]["build"] for r in rows], source=rows[0]["case"]["source"],binary=rows[0]["case"]["binary"],
                 resolutions=[8,16,32,64],B_L1_over_amplitude=errors,finest_three_order=slope,
                 slope_standard_error=uncertainty,checks=checks,passed=all(checks.values()),**profile)

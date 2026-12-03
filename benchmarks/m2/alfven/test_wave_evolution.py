@@ -16,7 +16,7 @@ from unittest.mock import patch
 from uuid import UUID
 
 import galaxy_geometry3_general_reference as exact
-from evolution_inputs import (BLENDED_CELL_AVERAGES, COMPACT_CELL_AVERAGES, LOW_DISSIPATION_POINT,
+from evolution_inputs import (BLENDED_CELL_AVERAGES, COMPACT_CELL_AVERAGES, COMPACT_RESIDUAL_CORRECTION, LOW_DISSIPATION_POINT,
                               QUADRATIC_CELL_AVERAGES, WIDE_CENTER_COMPACT_JUMP)
 from jitter_geometry import FixedCartesianCover, PeriodicCover, cycle
 from oblique_wave import AMPLITUDE, END, E1, E2, GAMMA, GUIDE, point
@@ -92,6 +92,29 @@ def reports():
                         checks=dict.fromkeys(("gas_budgets","mean_field","positive_stages","gcl","projection"),True),
                         final=dict(state,step=c["cap_count"],time=END,B_L1_over_amplitude=32./n**2)))
     return out
+
+
+def linked_reports():
+    rows = reports()
+    for row in rows:
+        row["case"]["face_reconstruction"] = COMPACT_RESIDUAL_CORRECTION
+        row["extrema"]["quadratic_face_fallbacks"] = 0
+        row["checks"]["quadratic_face_coverage"] = True
+    linked = rows[1]
+    del linked["workflow"]
+    linked["schema"] = "m2c-segmented-full-period-wave-v1"
+    ids = [str(UUID(int=128)), str(UUID(int=129))]
+    steps = linked["final"]["step"]
+    middle = steps // 2
+    prior = dict(workflow=ids[0], step=middle, bytes=4001, sha256="a"*64)
+    linked["segments"] = [
+        dict(workflow=ids[0], request=dict(steps=middle, seconds=1000, previous=None)),
+        dict(workflow=ids[1], request=dict(steps=middle, seconds=1000, previous=prior)),
+    ]
+    linked["assembled"] = dict(part_count=2, final_time=END, accepted_steps=steps, final_checkpoint="b"*64,
+        segments=[dict(first=0, last=middle, time=END/2, parent="-", finished=False, size=4001, digest="a"*64),
+                  dict(first=middle, last=steps, time=END, parent="a"*64, finished=True, size=4002, digest="b"*64)])
+    return rows, ids
 
 
 class WaveEvolutionTests(unittest.TestCase):
@@ -269,6 +292,32 @@ class WaveEvolutionTests(unittest.TestCase):
         rows=reports()
         rows[1]["extrema"]["mean_field"]=1.
         with self.assertRaisesRegex(ValueError,"contradicts"):
+            ladder(rows)
+
+    def test_checkpointed_and_ordinary_periods_use_the_same_ladder_gates(self):
+        rows, ids = linked_reports()
+        fit = ladder(rows[::-1])
+        self.assertEqual(fit["schema"], "m2c-full-period-wave-ladder-v2")
+        self.assertEqual(fit["native_workflows"], [[rows[0]["workflow"]], ids,
+                                                  [rows[2]["workflow"]], [rows[3]["workflow"]]])
+        self.assertAlmostEqual(fit["finest_three_order"], 2.)
+        self.assertTrue(fit["passed"])
+        rows[1]["extrema"]["quadratic_face_fallbacks"] = 1
+        with self.assertRaisesRegex(ValueError, "contradicts"):
+            ladder(rows)
+
+    def test_ladder_rejects_broken_duplicate_and_unfinished_checkpoint_links(self):
+        rows, _ = linked_reports()
+        rows[1]["segments"][1]["request"]["previous"]["sha256"] = "0"*64
+        with self.assertRaisesRegex(ValueError, "contiguous reviewed checkpoint chain"):
+            ladder(rows)
+        rows, _ = linked_reports()
+        rows[1]["segments"][1]["workflow"] = rows[0]["workflow"]
+        with self.assertRaisesRegex(ValueError, "distinct original"):
+            ladder(rows)
+        rows, _ = linked_reports()
+        rows[1]["assembled"]["segments"][-1]["finished"] = False
+        with self.assertRaisesRegex(ValueError, "contiguous reviewed checkpoint chain"):
             ladder(rows)
 
     def test_induction_profile_cannot_change_between_trace_and_case_or_ladder_levels(self):
