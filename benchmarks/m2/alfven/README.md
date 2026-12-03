@@ -811,6 +811,17 @@ and permits comparisons across thread counts before a full-period
 allocation. The final magnetic error and spatial order use the separate
 full-period outputs.
 
+The residual-correction command
+`m2c-alfven calibrate-compact-cell-averages-residual-correction-v1 WAVE CATALOG THREADS CAP_COUNT STEPS`
+times four steps of the repeated solve. The standing-wave calibration
+reproduced the recorded stage values of the original $32^3$ run bit for
+bit. At $64^3$ on eight threads, the four accepted steps took 26.12–28.46
+seconds each and peak RSS was 8.34 GiB. Initialization plus 1,025 steps at
+the slowest measured rate projects 8 hours 7 minutes. This released the
+full-period standing wave on the original residual-correction binary
+at cap $T/1024$ with eight threads, 32 GiB and 12 hours.
+[Actual calibration records and standing-wave release](../../../tests/reference/m2c_oblique_wave/c02-residual-standing-calibration-20261203/verification.json)
+
 All six short runs completed and the fixed $16^3$ full-period replay
 reproduced the archived native bytes. The paired short runs matched
 checkpoint digests and stage words across their thread layouts.
@@ -1390,6 +1401,13 @@ The development branch uses the retained-support path for the full
 wave campaigns. The evidence includes the corrected four-CPU
 polygon-rate regression and the exact implementation tested.
 [Timing, source revision and control evidence](../../../tests/reference/m2c_oblique_wave/c02-rigid-geometry-calibration-20261203/verification.json)
+
+At $8^3$ and cap $T/128$, the two complete residual-correction periods on
+jittered fixed meshes took 60.9–61.1 seconds. Their rigid counterparts
+took 6,657–6,740 seconds in separate four-CPU REANA allocations. Each run
+accepted 128 steps, and the recorded stage solve counts spanned 85–88.
+These timings motivate profiling the moving geometry over a complete
+period. [Fixed-wave traces](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/coarse-n8-fixed-regular-rigid/verification.json) · [Rigid-wave traces](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/n8-jitter-rigid-lower-cap/verification.json)
 
 ### Stationary geometry reuse
 

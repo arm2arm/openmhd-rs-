@@ -54,7 +54,10 @@ The same binary passed independent physical reviews for 14 $8^3$ and
 at both caps and both $8^3$ rigid jittered waves at the lower cap. On regular
 $32^3$ meshes the fixed standing and rigid
 travelling waves passed independent physical review and measured 3.77%
-and 12.32% magnetic errors. [Wave matrix and provenance](../benchmarks/m2/alfven/README.md#coarse-fixed-and-rigid-wave-matrix)
+and 12.32% magnetic errors. The residual-correction standing-wave
+calibration projected 8 hours 7 minutes for $64^3$ and released the
+registered 12-hour case on the same binary as its three coarser runs.
+[Wave matrix and provenance](../benchmarks/m2/alfven/README.md#coarse-fixed-and-rigid-wave-matrix) · [Standing-wave timing and release](../tests/reference/m2c_oblique_wave/c02-residual-standing-calibration-20261203/verification.json)
 
 The midpoint-frozen trajectory uses a private predictor and a shared
 affine path for the three physical refinements. Six REANA controls
