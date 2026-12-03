@@ -634,6 +634,9 @@ $T=1/\sqrt{14}$ in 1,025 steps with a normalized gas-budget drift of
 $2.94\times10^{-19}$ and zero recorded mean-field drift.
 [Four original endpoint reviews and failed ladder verdict](../../../tests/reference/m2c_oblique_wave/c02-fixed-travelling-four-resolutions-20261203/verification.json)
 
+![Fixed travelling Alfvén wave magnetic error across four resolutions. The 64³ point is above the 2% accuracy limit.](../../../docs/images/m2c_moving/fixed-travelling-wave-ladder.png)
+[Plot source](plot_spatial_ladder.py)
+
 With batched screened-curl setup, four accepted steps at eight threads
 took 83.29 s on the fixed mesh and 258.44 s on the rigid mesh. The paired
 allocations used the same inputs and retained exact stage and fallback
