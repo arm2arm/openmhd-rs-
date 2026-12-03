@@ -794,9 +794,10 @@ wave at the upper cap also passed independent review.
 [Three additional reviewed periods](../../../tests/reference/m2c_oblique_wave/c02-shifted-cover-rigid-n8-matrix-20261203/verification.json)
 
 At cap $T/512$, the $32^3$ regular fixed standing wave measured 3.77%
-magnetic error and the regular rigid travelling wave measured 12.32%.
-Both passed independent positivity, gas budgets, geometric conservation,
-mean field, projection and zero fallback checks. [Standing and rigid travelling reports](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/n32-fixed-standing-rigid-travelling/verification.json)
+magnetic error. The regular rigid standing and travelling waves measured
+7.71% and 12.32%, respectively. All three passed independent positivity,
+gas budgets, geometric conservation, mean field, projection and zero
+fallback checks. [Fixed standing and rigid travelling reports](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/n32-fixed-standing-rigid-travelling/verification.json) · [Rigid standing report and original workflows](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/n32-regular-rigid-standing/verification.json)
 
 The fixed standing wave on the same $32^3$ catalog also passed its physical
 review at cap $T/1024$. Magnetic errors at $T/512$ and $T/1024$ were
@@ -818,6 +819,16 @@ was 4.55% in both cases. The final errors were 6.16% for the standing wave
 and 13.96% for the travelling wave. These are intermediate spatial
 refinements. Both ladders still require the $64^3$ result.
 [Jittered full-period reports and original workflow receipts](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/n32-jitter-fixed-periods/verification.json)
+
+The fixed-jitter reviewer certifies the periodic tessellation once when the
+stored endpoint positions and windings agree exactly. It checks each
+snapshot's field values, oriented polygons and shared-face handles against
+that geometry. Three REANA controls covered the shared reconstruction,
+corruption in either snapshot and a rigid boundary crossing. Four
+alternating reviews of the original $16^3$ travelling period reproduced
+its report byte for byte. Median review time fell from 221.20 to 112.41
+seconds in the same four-CPU allocation.
+[Fixed-jitter review measurements and control receipts](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter-reviewer-reuse-20261203/verification.json)
 
 ### Cost of the screened solve
 

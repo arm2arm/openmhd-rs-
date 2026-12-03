@@ -1332,3 +1332,13 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **22:02:16 · Claude Code**
 
 > can you host this interactive html view to my webpage as a one of the projects? https://arm2arm.github.io/
+
+## 2026-12-03
+
+**20:40:26 · Orca (logged)**
+
+> is parallelization done by specific load balancing  like peano-hilbert curve chopping, and making parallel.
+
+**20:42:31 · Orca (logged)**
+
+> what stage are we? review and show what left to run 32^3 DM only  cosmological box?

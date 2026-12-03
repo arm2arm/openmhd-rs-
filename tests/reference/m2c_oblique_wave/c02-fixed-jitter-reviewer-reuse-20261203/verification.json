@@ -1,0 +1,209 @@
+{
+  "archive": {
+    "bytes": 10728,
+    "members": {
+      "comparison/plan.json": {
+        "bytes": 2777,
+        "sha256": "80795dc4dfa25be50d79bc189c33c365fb0d092d09f7dc119c1cf5aa9f1b1796"
+      },
+      "comparison/stage/job.json": {
+        "bytes": 5211,
+        "sha256": "78e0e1dc4f0d4a0379bbbb9c81ebb06d994a5de18dc3610811722b9ac259d3f7"
+      },
+      "comparison/stage/parts.json": {
+        "bytes": 3443,
+        "sha256": "bae4fd05ad09e2a6cb76049457fcbc1df2c7343511dd7c6c6c64dd1cfd85c0a1"
+      },
+      "comparison/stage/run_pair.py": {
+        "bytes": 1311,
+        "sha256": "84d52c107f3b2f5e94c35e09d47a6ff7d8007229124066f19d89ef0e4ebd8b56"
+      },
+      "comparison/state/inputs.json": {
+        "bytes": 4219,
+        "sha256": "0437adf042be472ebcb9d8c18f80301bf0d5c266377676f38e923724ba60a7a1"
+      },
+      "comparison/state/outputs/review-0.json": {
+        "bytes": 3132,
+        "sha256": "f06719c2a620cd4383c1bcd767ef58654dd5bdda79eb7c47d6b6e85b85cca44a"
+      },
+      "comparison/state/outputs/review-1.json": {
+        "bytes": 3132,
+        "sha256": "f06719c2a620cd4383c1bcd767ef58654dd5bdda79eb7c47d6b6e85b85cca44a"
+      },
+      "comparison/state/outputs/review-2.json": {
+        "bytes": 3132,
+        "sha256": "f06719c2a620cd4383c1bcd767ef58654dd5bdda79eb7c47d6b6e85b85cca44a"
+      },
+      "comparison/state/outputs/review-3.json": {
+        "bytes": 3132,
+        "sha256": "f06719c2a620cd4383c1bcd767ef58654dd5bdda79eb7c47d6b6e85b85cca44a"
+      },
+      "comparison/state/outputs/timings.json": {
+        "bytes": 902,
+        "sha256": "c718eae63e8dda7d6fc1f31b4fb78541d8a86807b878a27cbca50361dfe86eea"
+      },
+      "comparison/state/result.json": {
+        "bytes": 966,
+        "sha256": "8f40cafb53c166f1c94edc9fe50480560f89352a19e52ddeb23155e762055e8c"
+      },
+      "comparison/state/terminal.json": {
+        "bytes": 221,
+        "sha256": "7f9e137026616b182fa33e2b342279188e1b42e7870ef807658196067b5a9965"
+      },
+      "comparison/state/verified-start.json": {
+        "bytes": 341,
+        "sha256": "166fd2d7d007e2ad20a07ad2b80f5f009bb6cf80fd41b6ca7bbe6970cd6259d4"
+      },
+      "comparison/verified.json": {
+        "bytes": 2559,
+        "sha256": "3c6c0daf4c81439cc04b6a1c8c18620d0a0696cda4f47ba2b322e2c9e67cc861"
+      },
+      "import/plan.json": {
+        "bytes": 1662,
+        "sha256": "d089434def684bf513ebf63b2fe8070841ff6564d7ba2e73ae26cc052a06ff43"
+      },
+      "import/stage/identity.json": {
+        "bytes": 1565,
+        "sha256": "b343478ec7c488d293b14d0e5f19f7f362880f6ca5c085399ce91215bed35a8e"
+      },
+      "import/state/inputs.json": {
+        "bytes": 2479,
+        "sha256": "6198f93da5e75816e400eb43afbf1415c5e91d2f38ae45ba1bcbb19e65fdb655"
+      },
+      "import/state/outputs/verified-import.json": {
+        "bytes": 1499,
+        "sha256": "efeaa58b8eb842fbc6d39aa451b1743407daaf6f6ea79bc327293fd5b57a1953"
+      },
+      "import/state/result.json": {
+        "bytes": 439,
+        "sha256": "1f3be4834edbd4995b1a381a0ad0e9ef998a106130584189de0da8cafa9eb8bc"
+      },
+      "import/state/terminal.json": {
+        "bytes": 221,
+        "sha256": "5d83f43a0b03880fca730f2226e86306d33a09057f09fd16d193520937ae1e62"
+      },
+      "import/state/verified-start.json": {
+        "bytes": 341,
+        "sha256": "13ee5be7f507e60a363dfe1a4f8f33f5c6fa436dc3a0bdda5b396d9888e4614e"
+      },
+      "import/verified.json": {
+        "bytes": 2107,
+        "sha256": "ef8698e1f898fc673f847d13477f61a466e81795f1ceda063305defefa76a155"
+      },
+      "original-review.json": {
+        "bytes": 3132,
+        "sha256": "f06719c2a620cd4383c1bcd767ef58654dd5bdda79eb7c47d6b6e85b85cca44a"
+      },
+      "summary.json": {
+        "bytes": 5838,
+        "sha256": "78304fe3daf9881378562ce105ed051558f8f3616ff3b9cd31ec23d209231475"
+      },
+      "test_complete_rigid_crossing_and_stationary_endpoint_close_all_budgets/plan.json": {
+        "bytes": 1569,
+        "sha256": "657ebe5e74e8000c74ad9f25fb065d1204643ef6f2a28130759aa2efee7474b0"
+      },
+      "test_complete_rigid_crossing_and_stationary_endpoint_close_all_budgets/state/inputs.json": {
+        "bytes": 2341,
+        "sha256": "c12cb62918d45e5247b1158e61e6b5ca108374107286d097c89d817f5f58a65c"
+      },
+      "test_complete_rigid_crossing_and_stationary_endpoint_close_all_budgets/state/outputs/test.json": {
+        "bytes": 153,
+        "sha256": "c37f69b9068c589fe52c12c08704a0557cbeb91a39a6af8dbde80b90c00d6e21"
+      },
+      "test_complete_rigid_crossing_and_stationary_endpoint_close_all_budgets/state/outputs/test.txt": {
+        "bytes": 287,
+        "sha256": "52a8a90f2aa0a34d4cfc806f6d8ce8a96040e04d6a529ff54c95846795b80d6d"
+      },
+      "test_complete_rigid_crossing_and_stationary_endpoint_close_all_budgets/state/result.json": {
+        "bytes": 552,
+        "sha256": "9beab9f6847fa14e35517b718318ff13ab2eef441947c4439cce8e328af086f6"
+      },
+      "test_complete_rigid_crossing_and_stationary_endpoint_close_all_budgets/state/terminal.json": {
+        "bytes": 215,
+        "sha256": "fd0d6faf67c6babd58a00e27663fae07a58d863faa196c990fd61a64dce06503"
+      },
+      "test_complete_rigid_crossing_and_stationary_endpoint_close_all_budgets/state/verified-start.json": {
+        "bytes": 338,
+        "sha256": "9c4db92f3b00a1f4e76557f58b65c297e4c4940d827566e54ad5cab1e68b1f54"
+      },
+      "test_fixed_jitter_checks_both_sets_of_reported_polygons/plan.json": {
+        "bytes": 1569,
+        "sha256": "255e61fc88f2d548bb71776b93d353783a432abe1a0e4e89f5c920e334378c3a"
+      },
+      "test_fixed_jitter_checks_both_sets_of_reported_polygons/state/inputs.json": {
+        "bytes": 2341,
+        "sha256": "c728f0e41c585da1d50c5f4f0356a56147ee2143e9155c36e0b805ec2a549152"
+      },
+      "test_fixed_jitter_checks_both_sets_of_reported_polygons/state/outputs/test.json": {
+        "bytes": 138,
+        "sha256": "5aa7e83399f93135a375b2979c495016a9466fb01669cb99e03a2aa3d611cc5e"
+      },
+      "test_fixed_jitter_checks_both_sets_of_reported_polygons/state/outputs/test.txt": {
+        "bytes": 257,
+        "sha256": "6551ed23fe5369827650ed7782ae8a255ffb2730c099f9cc07669ef732630b11"
+      },
+      "test_fixed_jitter_checks_both_sets_of_reported_polygons/state/result.json": {
+        "bytes": 552,
+        "sha256": "46743c4a4a2eedc5d1895cdedcea5c7e7f425523b2f64e84697b8dfb4e1c1e32"
+      },
+      "test_fixed_jitter_checks_both_sets_of_reported_polygons/state/terminal.json": {
+        "bytes": 215,
+        "sha256": "51aea9d0d00f4829784bf569e3c3d8c91f6288467a5b93d28d9f34f448d494d6"
+      },
+      "test_fixed_jitter_checks_both_sets_of_reported_polygons/state/verified-start.json": {
+        "bytes": 337,
+        "sha256": "c6be3fe4ea54559bcc557437b506132c8151ad120015b3fc883511f84813b58d"
+      },
+      "test_fixed_jitter_reuses_certified_geometry_for_both_endpoint_fields/plan.json": {
+        "bytes": 1569,
+        "sha256": "33109ab7f0fee10140202af71be48f7c2ac9d86ce5cc720be0835238b9b87354"
+      },
+      "test_fixed_jitter_reuses_certified_geometry_for_both_endpoint_fields/state/inputs.json": {
+        "bytes": 2341,
+        "sha256": "8aa30e59bdbba309c337b41313aa9e634ad117467209ad6376c5503fe20767a7"
+      },
+      "test_fixed_jitter_reuses_certified_geometry_for_both_endpoint_fields/state/outputs/test.json": {
+        "bytes": 151,
+        "sha256": "176f4e2df0c39bfd3910f91876dcf5d256993699f23b5870764cfb3b674dc0fb"
+      },
+      "test_fixed_jitter_reuses_certified_geometry_for_both_endpoint_fields/state/outputs/test.txt": {
+        "bytes": 283,
+        "sha256": "11d58b52740ab69aebe546435a741c80eb314d8aaa3626f933aba02f6ab83ba2"
+      },
+      "test_fixed_jitter_reuses_certified_geometry_for_both_endpoint_fields/state/result.json": {
+        "bytes": 552,
+        "sha256": "e6700e28b3884f7151903dacb03ef4a7480c25cfd3f450aa18e618ceb8911e04"
+      },
+      "test_fixed_jitter_reuses_certified_geometry_for_both_endpoint_fields/state/terminal.json": {
+        "bytes": 215,
+        "sha256": "bd123c45285c18559831904334957458cbc17190660a8e65389104d054fbbca5"
+      },
+      "test_fixed_jitter_reuses_certified_geometry_for_both_endpoint_fields/state/verified-start.json": {
+        "bytes": 337,
+        "sha256": "23efd560b3580453a5ce0c8b16bf8a4cd7b9980baa6f39d891c15f3fdf2a921c"
+      }
+    },
+    "sha256": "ad73f004d01d2bff3703659c8defb6fe1b701f627af887e85990f14bf20ff093"
+  },
+  "baseline": "3e3c3c2269e0ec930e8f99f2b2d8dfe6b36f8669",
+  "comparison": "50a01589-624e-4015-b258-4eba6ccfdbab",
+  "controls": {
+    "test_complete_rigid_crossing_and_stationary_endpoint_close_all_budgets": "d4e88838-61a5-4e9f-9f1a-af7fb50bf7e6",
+    "test_fixed_jitter_checks_both_sets_of_reported_polygons": "3670cd11-45a7-42d8-97eb-71d6da82fdb6",
+    "test_fixed_jitter_reuses_certified_geometry_for_both_endpoint_fields": "0121d36e-ee6b-4530-a107-3b30ad189cc5"
+  },
+  "exact_report": {
+    "bytes": 3132,
+    "sha256": "f06719c2a620cd4383c1bcd767ef58654dd5bdda79eb7c47d6b6e85b85cca44a"
+  },
+  "import_preflight": "0847c0e3-905b-4906-87cb-6fec848644a5",
+  "native": "5297b534-fdd3-4fe8-926d-08306430a6d7",
+  "original_review": "e42a8ffe-38d3-4452-b9d1-881823f81a23",
+  "seconds": {
+    "baseline": 221.19964228384197,
+    "candidate": 112.41453933692537
+  },
+  "source": "c6505484786fe0a8db318c35c600f716e257fc30",
+  "wall_time_reduction": 0.49179601659266814,
+  "whole_C02": false
+}
