@@ -888,6 +888,13 @@ verified basis executable, using the same catalogs, runner and REANA
 resources. The original reports and new workflow identities are retained
 together. [Timeout and recovery evidence](../../../tests/reference/m2c_oblique_wave/c02-scaled-n16-original-d6df38a703/verification.json)
 
+Both basis runs also reached 3,420 seconds with only the clock header
+and no face witnesses. The subsequent allocations allow 7,200 seconds
+of native time. Each keeps four threads, 16 GiB, the exact executable,
+catalog and numerical arguments. The signed-off uploads differ only in
+the native and outer duration limits.
+[Captured timeouts and replacement inputs](../../../tests/reference/m2c_oblique_wave/c02-basis-n16-extended-3398813e4e/verification.json)
+
 To prepare another capped interval, use
 `m2c-alfven metric-event-checkpoint WAVE CATALOG THREADS CAP_COUNT LEVEL OUTPUT`.
 The driver records the clock and its exact face witnesses in the native
