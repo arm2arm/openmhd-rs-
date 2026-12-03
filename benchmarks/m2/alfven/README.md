@@ -774,6 +774,12 @@ endpoint at each resolution. The finest-error and order decisions use
 the independently reviewed spatial ladders for each wave, mesh, motion
 and timestep cap. [12 reviewed $8^3$ endpoints](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/coarse-n8-fixed-regular-rigid/verification.json) · [2 reviewed jittered rigid $8^3$ endpoints](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/n8-jitter-rigid-lower-cap/verification.json) · [8 reviewed regular $16^3$ endpoints](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/coarse-n16-regular/verification.json) · [4 reviewed jittered fixed $16^3$ endpoints](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/n16-jitter-fixed/verification.json)
 
+With the translated covering boxes, the jittered rigid $8^3$ standing
+wave passed independent review at both registered caps. Its lower-cap
+trace matched the original executable byte for byte. The travelling
+wave at the upper cap also passed independent review.
+[Three additional reviewed periods](../../../tests/reference/m2c_oblique_wave/c02-shifted-cover-rigid-n8-matrix-20261203/verification.json)
+
 At cap $T/512$, the $32^3$ regular fixed standing wave measured 3.77%
 magnetic error and the regular rigid travelling wave measured 12.32%.
 Both passed independent positivity, gas budgets, geometric conservation,
@@ -840,6 +846,10 @@ period. A separate fresh-process control reproduced the uninterrupted
 trace and rejected six invalid continuations or fragment orders.
 [Workflow identities, raw fragment hashes and physical review](../../../tests/reference/m2c_oblique_wave/c02-residual-checkpoint-chain-20261203/verification.json)
 
+Four fresh processes also reproduced all 6,592,543 bytes of the earlier
+independently reviewed jittered rigid $8^3$ period at cap $T/128$.
+[Rigid restart and native build records](../../../tests/reference/m2c_oblique_wave/c02-rigid-restart-and-matched-cost-20261203/verification.json)
+
 ### Short runs for thread and resource calibration
 
 The coupled stages compute cell fits, gradients, limited traces and face
@@ -897,6 +907,13 @@ recorded 60 through $0.234375T$. The short initial calibration had projected
 about 2 hours 16 minutes for a period. Future allocations for these rigid
 cases need timing from later in the trajectory.
 [Original timeout receipts and retained stage records](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter-walltime-20261203/verification.json)
+
+Matched initial four-step trials on that same $16^3$ mesh preserved all
+stage words. Median travelling-wave time changed from 150.08 to 140.46 s.
+Median standing-wave time changed from 474.85 to 490.03 s. Each wave used
+its own allocation and paired both executables there. These measurements
+cover the initial steps.
+[Paired runtime and exact stage checks](../../../tests/reference/m2c_oblique_wave/c02-rigid-restart-and-matched-cost-20261203/verification.json)
 
 All six short runs completed and the fixed $16^3$ full-period replay
 reproduced the archived native bytes. The paired short runs matched
@@ -1323,13 +1340,16 @@ differences all stayed below the registered $10^{-4}$ limit.
 | Standing | $2.011\times10^{-6}$ | $2.051\times10^{-6}$ | $2.340\times10^{-7}$ |
 | Travelling | $2.714\times10^{-6}$ | $2.589\times10^{-6}$ | $1.824\times10^{-7}$ |
 
-Both second-window workflows started from the reviewed 1,024-step endpoint
-at $T/128$, after the two adjacent comparisons for each wave passed. They
-use the original binary, generator catalog and step controller. The
-full-period wave gates remain open.
+Both coarse second-window workflows started from the reviewed 1,024-step
+endpoint at $T/128$. Both passed independent review through $T/64$, covering
+258 accepted intervals and 3,099 compulsory face samples each. The same
+starting checkpoints and exact witness clocks released the 514- and
+1,026-interval refinements for both waves. The full-period wave gates
+remain open.
 [Recovered 1,024-step reviews](../../../tests/reference/m2c_oblique_wave/c02-deforming-first-window-1024-review-20261203/verification.json) ·
 [256-to-512-step comparisons](../../../tests/reference/m2c_oblique_wave/c02-deforming-first-window-256-512-20261203/verification.json) ·
-[512-to-1,024-step comparisons and second-window starts](../../../tests/reference/m2c_oblique_wave/c02-deforming-first-window-512-1024-20261203/verification.json)
+[512-to-1,024-step comparisons](../../../tests/reference/m2c_oblique_wave/c02-deforming-first-window-512-1024-20261203/verification.json) ·
+[Coarse second-window reviews and refinement releases](../../../tests/reference/m2c_oblique_wave/c02-deforming-second-window-coarse-20261203/verification.json)
 
 Both regular shear waves completed 103 of the 256 level-eight intervals.
 The next interval returned `SingularIntersection`. Two independent
@@ -1373,9 +1393,11 @@ on the original grid and keeps the separate clock terms for rounded widths.
 All 38 selected controls passed in individual REANA workflows. The exact
 report over 50,328 original standing-wave face/time bins reproduced every
 bound. In one allocation, the median reduction time fell from 23.53 to
-14.30 seconds. A complete 256-to-512-step standing-wave replay uses the
-same inputs as the archived independent comparison.
-[Exact controls and matched reduction timing](../../../tests/reference/m2c_oblique_wave/c02-exact-clock-reducer-20261203/verification.json)
+14.30 seconds. The complete 256-to-512-step standing-wave replay
+reproduced the comparison report byte for byte across 1,611,726 face/time
+bins.
+[Exact controls and matched reduction timing](../../../tests/reference/m2c_oblique_wave/c02-exact-clock-reducer-20261203/verification.json) ·
+[Complete replay and original comparison](../../../tests/reference/m2c_oblique_wave/c02-exact-clock-reducer-full-pair-20261203/verification.json)
 
 ### Measuring an evolved wave on its final mesh
 

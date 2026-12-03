@@ -14,8 +14,10 @@ passed all 3,036 compulsory witnesses. The read-only collector recovered
 each compact record on its original workflow. Both 512-to-1,024-step
 comparisons passed. The largest scaled signed flux difference, including
 the clock bound, was $2.714\times10^{-6}$ against the $10^{-4}$ limit.
-Both second windows started from their reviewed finest checkpoint.
-[First refinement and provenance](../tests/reference/m2c_oblique_wave/c02-deforming-first-window-256-512-20261203/verification.json) · [Second refinement and continuation inputs](../tests/reference/m2c_oblique_wave/c02-deforming-first-window-512-1024-20261203/verification.json)
+Both coarse second windows independently passed all 258 intervals and
+3,099 compulsory face samples. The 514- and 1,026-interval runs use the
+same reviewed starting checkpoints for each wave.
+[First refinement and provenance](../tests/reference/m2c_oblique_wave/c02-deforming-first-window-256-512-20261203/verification.json) · [Second refinement and continuation inputs](../tests/reference/m2c_oblique_wave/c02-deforming-first-window-512-1024-20261203/verification.json) · [Second-window reviews and refined releases](../tests/reference/m2c_oblique_wave/c02-deforming-second-window-coarse-20261203/verification.json)
 
 The regular fixed travelling ladder at cap $T/(16N)$ passed its
 finest-three order at 2.243 and missed the 2% finest-field error gate.
