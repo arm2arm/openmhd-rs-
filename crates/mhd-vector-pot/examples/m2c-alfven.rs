@@ -127,6 +127,9 @@ enum Selection<'a> {
     CalibrateCompact(u32, usize, InductionCorrection3),
     Rates(FaceReconstruction3),
     DonorComparison,
+    CompactResidualRates {
+        compare_donor: bool,
+    },
     EventClock(u32),
     GeometryClock(u32),
     GeometryDeparture,
@@ -329,11 +332,15 @@ fn induction_rates(
         .transpose()?;
     let baseline;
     let (schema, row_label, rate) = match &comparison {
-        Some(row) => (
-            "m2c-oblique-induction-donor-v1",
-            "DONOR_CELL",
-            &row.baseline,
-        ),
+        Some(row) => {
+            let schema = match sim.induction_correction() {
+                InductionCorrection3::Screened => "m2c-oblique-induction-donor-v1",
+                InductionCorrection3::RefineResidual => {
+                    "m2c-oblique-induction-compact-residual-donor-v1"
+                }
+            };
+            (schema, "DONOR_CELL", &row.baseline)
+        }
         None => {
             baseline = sim.induction_rate_diagnostics()?;
             let schema = match sim.face_reconstruction() {
@@ -341,9 +348,14 @@ fn induction_rates(
                 FaceReconstruction3::QuadraticCellAverages => {
                     "m2c-oblique-induction-quadratic-cell-averages-v1"
                 }
-                FaceReconstruction3::CompactCellAverages => {
-                    "m2c-oblique-induction-compact-cell-averages-v1"
-                }
+                FaceReconstruction3::CompactCellAverages => match sim.induction_correction() {
+                    InductionCorrection3::Screened => {
+                        "m2c-oblique-induction-compact-cell-averages-v1"
+                    }
+                    InductionCorrection3::RefineResidual => {
+                        "m2c-oblique-induction-compact-cell-averages-residual-correction-v1"
+                    }
+                },
                 FaceReconstruction3::BlendedCellAverages => {
                     "m2c-oblique-induction-blended-cell-averages-v1"
                 }
@@ -848,6 +860,11 @@ fn run(
             face,
             ..CoupledMethods3::default()
         },
+        Selection::CompactResidualRates { .. } => CoupledMethods3 {
+            face: FaceReconstruction3::CompactCellAverages,
+            correction: InductionCorrection3::RefineResidual,
+            ..CoupledMethods3::default()
+        },
         Selection::CalibrateCompact(_, _, correction) => CoupledMethods3 {
             face: FaceReconstruction3::CompactCellAverages,
             correction,
@@ -950,6 +967,9 @@ fn run(
         }
         Selection::Rates(_) => return induction_rates(&mut out, &sim, wave, false),
         Selection::DonorComparison => return induction_rates(&mut out, &sim, wave, true),
+        Selection::CompactResidualRates { compare_donor } => {
+            return induction_rates(&mut out, &sim, wave, compare_donor);
+        }
         Selection::EventClock(count) => {
             return event_clock(
                 &mut out,
@@ -1161,6 +1181,16 @@ fn main() -> Result<()> {
             }
             [mode, wave, catalog, threads] if mode == "induction-donor" => {
                 (wave, catalog, threads, Selection::DonorComparison)
+            }
+            [mode, wave, catalog, threads]
+                if matches!(
+                    mode.as_str(),
+                    "induction-compact-cell-averages-residual-correction-v1"
+                        | "induction-compact-residual-donor-v1"
+                ) =>
+            {
+                let compare_donor = mode == "induction-compact-residual-donor-v1";
+                (wave, catalog, threads, Selection::CompactResidualRates { compare_donor })
             }
             [mode, wave, catalog, threads] if mode == "geometry-departure" => {
                 (wave, catalog, threads, Selection::GeometryDeparture)

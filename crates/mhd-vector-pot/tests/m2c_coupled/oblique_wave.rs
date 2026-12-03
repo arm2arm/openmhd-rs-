@@ -222,14 +222,28 @@ fn diagnosed_induction_rate_matches_the_stationary_wave_predictor() {
 
 #[test]
 fn donor_comparison_replays_the_raw_rates_and_keeps_the_accepted_wave() {
+    check_donor_comparison(CoupledMethods3::default());
+}
+
+#[test]
+fn compact_residual_donor_comparison_preserves_the_physical_target() {
+    check_donor_comparison(CoupledMethods3 {
+        face: FaceReconstruction3::CompactCellAverages,
+        correction: InductionCorrection3::RefineResidual,
+        ..CoupledMethods3::default()
+    });
+}
+
+fn check_donor_comparison(methods: CoupledMethods3) {
     let wave = ObliqueWave3::Travelling;
     let seeds = sites();
     let velocity = seeds.iter().map(|g| (g.id, [2., -1., 0.5])).collect();
-    let sim = PeriodicMhd3::from_conserved_integrals(
+    let sim = PeriodicMhd3::from_conserved_integrals_with_methods(
         domain(),
         &seeds,
         velocity,
         wave.model().unwrap(),
+        methods,
         |g, c| Ok(wave.sample(g, c, 0.)?.state),
     )
     .unwrap();
