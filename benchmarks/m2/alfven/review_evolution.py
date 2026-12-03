@@ -8,6 +8,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+from tempfile import TemporaryFile
 from uuid import UUID
 
 from evolution_inputs import (COMPACT_RESIDUAL_CORRECTION, FACE_RECONSTRUCTIONS, boost_velocity, catalog_rows,
@@ -228,15 +229,75 @@ def compare_cell(z, cell, rotation, time, parallel, boost=(0., 0., 0.)):
     return math.dist(z[16:19],ref["magnetic"]), math.dist(z[12:15],a)
 
 
-def snapshot(stream, cover, workers, step, time, parallel, baseline, scales, *,
-             observe_face=None, boost=(0., 0., 0.), observe_cell=None):
-    nfaces = snapshot_header(stream.line(),step,len(cover.points),time)
-    seen = bytearray(nfaces)
-    pending = {}
+class SnapshotMeasurement:
+    def __init__(self, stream, cover, step, time, parallel, baseline, scales, boost, observe_cell):
+        self.stream = stream
+        self.step = step
+        self.time = time
+        self.parallel = parallel
+        self.baseline = baseline
+        self.scales = scales
+        self.boost = boost
+        self.observe_cell = observe_cell
+        self.nfaces = snapshot_header(stream.line(), step, len(cover.points), time)
+        self.seen = bytearray(self.nfaces)
+        self.pending = {}
+        self.sums = [array("d") for _ in range(14)]
+        self.minima = [math.inf, math.inf]
+        self.rotation = phase_rotation(time, parallel, boost)
+
+    def add_cell(self, cell, winding, expected):
+        owner = cell["id"]
+        fields = self.stream.line().split()
+        require(len(fields)==40 and fields[:2]==[b"CELL",owner.encode()] and tuple(map(int,fields[2:5]))==winding,
+                "different cell identity or winding on measured pass")
+        z = list(map(number,fields[5:]))
+        error_b, error_a = compare_cell(z, cell, self.rotation, self.time, self.parallel, self.boost)
+        if self.observe_cell is not None:
+            self.observe_cell(self.step, self.time, owner, winding, z)
+        v = z[6]
+        vals = [v,v*error_b,v*error_a,*z[7:12],*(v*b for b in z[16:19]),*(v*d*d for d in z[32:35])]
+        for column,val in zip(self.sums,vals):
+            column.append(val)
+        self.minima = [min(x,y) for x,y in zip(self.minima,z[19:21])]
+        for _ in range(len(expected)):
+            f = self.stream.line().split()
+            require(len(f)>=18 and f[:2]==[b"POLYGON",owner.encode()], "polygon owner")
+            index, sign = int(f[2]),int(f[3])
+            peer = f[4].decode("ascii")
+            image = tuple(map(int,f[5:8]))
+            vertices = expected.pop((peer,image), None)
+            require(vertices is not None and 0<=index<self.nfaces and self.seen[index]<2 and int(f[8])==len(vertices)
+                    and len(f)==9+3*len(vertices), "periodic polygon peer, winding, handle or length")
+            forward = owner<peer or (owner==peer and next((k for k in image if k),0)>0)
+            require(sign == (1 if forward else -1), "outward face sign")
+            xyz = list(map(number,f[9:]))
+            require(cycle_error([xyz[i:i+3] for i in range(0,len(xyz),3)],vertices)<=LOCAL_LIMIT,
+                    "outward polygon differs from independent bisectors")
+            if self.seen[index]:
+                require(self.pending.pop(index)==(peer,owner,tuple(-k for k in image)), "different owners on shared face handle")
+            else:
+                self.pending[index]=(owner,peer,image)
+            self.seen[index]+=1
+
+    def finish(self, count, reference_faces):
+        require(not self.pending and self.seen.count(2)==self.nfaces==reference_faces, "closed oriented domain")
+        require(self.stream.line().split()==[b"END_SNAPSHOT",str(self.step).encode()], "end of measured snapshot")
+        result = list(map(math.fsum, self.sums))
+        volume = result[0]
+        require(abs(volume-1)<=LOCAL_LIMIT, "exported box volume")
+        mean = [x/volume for x in result[8:11]]
+        return dict(cells=count,faces=self.nfaces,time=self.time,step=self.step,volume=volume,gas=result[3:8],
+                    gas_budget=max(abs(x-y)/s for x,y,s in zip(result[3:8],self.baseline,self.scales)),volume_mean_B=mean,
+                    scaled_mean_drift=math.dist(mean,GUIDE)/math.sqrt(1+AMPLITUDE**2),minimum_density=self.minima[0],
+                    minimum_pressure=self.minima[1],B_L1_over_amplitude=result[1]/(volume*AMPLITUDE),A_L1=result[2]/volume,
+                    divergence_rms=dict(zip(("cell_ls","face_mean","face_limited"),(math.sqrt(v/volume) for v in result[11:14]))))
+
+
+def measure_snapshots(cover, workers, measurements, observe_face=None):
     pairs = FacePairs()
-    sums = [array("d") for _ in range(14)]
-    minima = [math.inf, math.inf]
-    rotation = phase_rotation(time,parallel,boost)
+    earlier = measurements[:-1]
+    last = measurements[-1]
     quant = 1 << 128
     volume_lo = volume_hi = count = 0
     for cell, exact_volume, exact_faces in cells(cover,workers):
@@ -248,53 +309,47 @@ def snapshot(stream, cover, workers, step, time, parallel, baseline, scales, *,
             pairs.add(key,sign,data)
             if observe_face is not None and sign == 1:
                 observe_face(key, data)
-        owner = cell["id"]
-        fields = stream.line().split()
-        require(len(fields)==40 and fields[:2]==[b"CELL",owner.encode()] and tuple(map(int,fields[2:5]))==cover.winding[owner],
-                "different cell identity or winding on measured pass")
-        z = list(map(number,fields[5:]))
-        error_b, error_a = compare_cell(z,cell,rotation,time,parallel,boost)
-        if observe_cell is not None:
-            observe_cell(step, time, owner, cover.winding[owner], z)
-        v = z[6]
-        vals = [v,v*error_b,v*error_a,*z[7:12],*(v*b for b in z[16:19]),*(v*d*d for d in z[32:35])]
-        for column,val in zip(sums,vals):
-            column.append(val)
-        minima = [min(x,y) for x,y in zip(minima,z[19:21])]
-        expected = {}
+        winding = cover.winding[cell["id"]]
+        polygons = {}
         for peer,image,vertices in cell["polygons"]:
-            trajectory = tuple(j+a-b for j,a,b in zip(image,cover.winding[owner],cover.winding[peer]))
-            expected[(peer,trajectory)] = vertices
-        for _ in range(len(expected)):
-            f = stream.line().split()
-            require(len(f)>=18 and f[:2]==[b"POLYGON",owner.encode()], "polygon owner")
-            index, sign = int(f[2]),int(f[3])
-            peer = f[4].decode("ascii")
-            image = tuple(map(int,f[5:8]))
-            vertices = expected.pop((peer,image), None)
-            require(vertices is not None and 0<=index<nfaces and seen[index]<2 and int(f[8])==len(vertices)
-                    and len(f)==9+3*len(vertices), "periodic polygon peer, winding, handle or length")
-            forward = owner<peer or (owner==peer and next((k for k in image if k),0)>0)
-            require(sign == (1 if forward else -1), "outward face sign")
-            xyz = list(map(number,f[9:]))
-            require(cycle_error([xyz[i:i+3] for i in range(0,len(xyz),3)],vertices)<=LOCAL_LIMIT,
-                    "outward polygon differs from independent bisectors")
-            if seen[index]:
-                require(pending.pop(index)==(peer,owner,tuple(-k for k in image)), "different owners on shared face handle")
-            else:
-                pending[index]=(owner,peer,image)
-            seen[index]+=1
-    require(count == len(cover.points) and not pending and seen.count(2)==nfaces and pairs.finish()==nfaces
-            and volume_lo<=quant<=volume_hi and volume_hi-volume_lo<=count, "closed oriented domain")
-    require(stream.line().split()==[b"END_SNAPSHOT",str(step).encode()], "end of measured snapshot")
-    result = list(map(math.fsum,sums)); volume = result[0]
-    require(abs(volume-1)<=LOCAL_LIMIT, "exported box volume")
-    mean=[x/volume for x in result[8:11]]
-    return dict(cells=count,faces=nfaces,time=time,step=step,volume=volume,gas=result[3:8],
-                gas_budget=max(abs(x-y)/s for x,y,s in zip(result[3:8],baseline,scales)),volume_mean_B=mean,
-                scaled_mean_drift=math.dist(mean,GUIDE)/math.sqrt(1+AMPLITUDE**2),minimum_density=minima[0],
-                minimum_pressure=minima[1],B_L1_over_amplitude=result[1]/(volume*AMPLITUDE),A_L1=result[2]/volume,
-                divergence_rms=dict(zip(("cell_ls","face_mean","face_limited"),(math.sqrt(v/volume) for v in result[11:14]))))
+            trajectory = tuple(j+a-b for j,a,b in zip(image,winding,cover.winding[peer]))
+            polygons[(peer,trajectory)] = vertices
+        for measurement in earlier:
+            measurement.add_cell(cell, winding, polygons.copy())
+        last.add_cell(cell, winding, polygons)
+    require(count == len(cover.points) and volume_lo<=quant<=volume_hi and volume_hi-volume_lo<=count, "closed oriented domain")
+    reference_faces = pairs.finish()
+    return [measurement.finish(count, reference_faces) for measurement in measurements]
+
+
+def snapshot(stream, cover, workers, step, time, parallel, baseline, scales, *,
+             observe_face=None, boost=(0., 0., 0.), observe_cell=None):
+    measurement = SnapshotMeasurement(stream, cover, step, time, parallel, baseline, scales, boost, observe_cell)
+    return measure_snapshots(cover, workers, [measurement], observe_face)[0]
+
+
+def skip_stage_rows(stream, steps, quadratic):
+    for _ in range(steps):
+        for _stage in range(2):
+            require(stream.line().startswith(b"STAGE "), "missing measured stage")
+        if quadratic:
+            require(stream.line().startswith(b"FACE_RECONSTRUCTION "), "missing measured face reconstruction")
+
+
+def stationary_snapshots(stream, cover, workers, steps, parallel, baseline, scales, quadratic, boost):
+    # The initial snapshot is replayed from the same raw pass that supplies the
+    # final snapshot and checks the native hash. Keep the spool off the heap.
+    with TemporaryFile() as first:
+        while raw := stream.line():
+            first.write(raw)
+            if raw.lstrip().startswith(b"END_SNAPSHOT"):
+                break
+        require(raw.split() == [b"END_SNAPSHOT", b"0"], "end of initial stationary snapshot")
+        first.seek(0)
+        skip_stage_rows(stream, steps, quadratic)
+        initial = SnapshotMeasurement(RawLines(first), cover, 0, 0., parallel, baseline, scales, boost, None)
+        final = SnapshotMeasurement(stream, cover, steps, END, parallel, baseline, scales, boost, None)
+        return measure_snapshots(cover, workers, [initial, final])
 
 
 def measure(file, case, native, original, velocity, workers, *, observe_cell=None):
@@ -311,19 +366,18 @@ def measure(file, case, native, original, velocity, workers, *, observe_cell=Non
     with gzip.GzipFile(fileobj=file) as gz:
         stream=RawLines(gz)
         header(stream.line(),case,parallel)
-        a=snapshot(stream,cartesian or PeriodicCover(case["n"],original),workers,0,0.,parallel,baseline,scales,
-                   boost=boost,observe_cell=observe_cell)
         quadratic = evolution_profile(case) in FACE_RECONSTRUCTIONS
-        for _ in range(steps):
-            for _stage in range(2):
-                require(stream.line().startswith(b"STAGE "), "missing measured stage")
-            if quadratic:
-                require(stream.line().startswith(b"FACE_RECONSTRUCTION "), "missing measured face reconstruction")
-        rigid = (2,-1,F(1,2)) if case["motion"]=="rigid" else (0,0,0)
-        shift=tuple((x+F(b))*elapsed for x,b in zip(rigid,boost))
-        end=cartesian or PeriodicCover(case["n"],final,original=original,winding=winding,translation=shift)
-        b=snapshot(stream,end,workers,steps,END,parallel,baseline,scales,
-                   boost=boost,observe_cell=observe_cell)
+        starting = cartesian or PeriodicCover(case["n"],original)
+        fixed_jitter = case.get("mesh") == "jitter" and case["motion"] == "fixed" and not any(boost)
+        if fixed_jitter and observe_cell is None and final == original and winding == starting.winding:
+            a,b = stationary_snapshots(stream, starting, workers, steps, parallel, baseline, scales, quadratic, boost)
+        else:
+            a=snapshot(stream,starting,workers,0,0.,parallel,baseline,scales,boost=boost,observe_cell=observe_cell)
+            skip_stage_rows(stream, steps, quadratic)
+            rigid = (2,-1,F(1,2)) if case["motion"]=="rigid" else (0,0,0)
+            shift=tuple((x+F(b))*elapsed for x,b in zip(rigid,boost))
+            end=cartesian or PeriodicCover(case["n"],final,original=original,winding=winding,translation=shift)
+            b=snapshot(stream,end,workers,steps,END,parallel,baseline,scales,boost=boost,observe_cell=observe_cell)
         stream.finish(native)
     require(maximum(b["volume_mean_B"],last[14:17])<=LOCAL_LIMIT and
             maximum([b["minimum_density"],b["minimum_pressure"]],last[7:9])<=LOCAL_LIMIT,

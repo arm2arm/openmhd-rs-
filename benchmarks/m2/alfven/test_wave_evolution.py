@@ -224,6 +224,27 @@ class WaveEvolutionTests(unittest.TestCase):
             self.assertLess(result["final"]["B_L1_over_amplitude"],1e-14)
             self.assertEqual(result["final"]["time"],END)
 
+    def test_fixed_jitter_reuses_certified_geometry_for_both_endpoint_fields(self):
+        rows = cube_stream("fixed")
+        original = review_cube(rows, "fixed")
+        with patch.object(PeriodicCover, "cell", autospec=True, side_effect=PeriodicCover.cell) as reconstructed:
+            measured = review_cube(rows, "fixed", mesh="jitter")
+        self.assertEqual(reconstructed.call_count, 1)
+        self.assertEqual(measured, original)
+        self.assertTrue(measured["passed"])
+
+    def test_fixed_jitter_checks_both_sets_of_reported_polygons(self):
+        original = cube_stream("fixed")
+        polygons = [i for i, row in enumerate(original) if row.startswith("POLYGON ")]
+        for corrupt in (polygons[0], polygons[-1]):
+            with self.subTest(polygon=corrupt):
+                rows = original.copy()
+                fields = rows[corrupt].split()
+                fields[-1] = words([.125])
+                rows[corrupt] = " ".join(fields)
+                with self.assertRaisesRegex(ValueError, "outward polygon differs"):
+                    review_cube(rows, "fixed", mesh="jitter")
+
     def test_missing_predictor_and_different_corrector_cap_are_rejected(self):
         rows=cube_stream()
         index=next(i for i,s in enumerate(rows) if s.startswith("STAGE 1 predictor"))
