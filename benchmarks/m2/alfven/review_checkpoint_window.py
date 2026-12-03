@@ -2,6 +2,7 @@
 
 import argparse
 from collections import defaultdict
+from contextlib import ExitStack
 from fractions import Fraction
 import gzip
 import hashlib
@@ -12,6 +13,7 @@ from pathlib import Path
 import struct
 from uuid import UUID
 
+from checkpoint_pair_data import PairWriter
 from evolution_inputs import SHAPES, SIZES, catalog_rows, sha, velocity_words
 from oblique_wave import AMPLITUDE, END, GAMMA, GUIDE
 from review_evolution import RawLines, initial_scales
@@ -225,7 +227,7 @@ def previous_state(checkpoint, review, case):
     return baseline
 
 
-def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=None):
+def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=None, *, pair_writer=None):
     case = native["case"]
     wave, n, level = case["wave"], case["n"], case["event_level"]
     first = parent is None
@@ -267,6 +269,8 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
                 and all(tuple(map(Fraction, value[2])) == velocity[key] for key, value in state["owners"].items()),
                 "checkpoint generator identities and prescribed motion")
     before = snapshot_bytes(stream, 0, len(origin), start)
+    if pair_writer is not None:
+        pair_writer.start(before)
     if not first:
         require(checkpoint_snapshot(before, saved) == prior["snapshot_sha256"],
                 "bit-identical parent and resumed snapshot")
@@ -295,6 +299,8 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
         )
         required = tuple(schedule["required"].get(t, set()) for t in (tick, last))
         physical = verify_ledger(rows, before, after, (areas, new_areas), dt, scales, stages, current, required)
+        if pair_writer is not None:
+            pair_writer.interval(tick, last, dt, rows)
         for t, faces in zip((tick, last), required):
             seen.update((t, key) for key in faces)
         ledgers.append(dict(first=tick, last=last, stages=stages, ledger=physical))
@@ -311,6 +317,8 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
             str(ending["bytes"]).encode(), ending["sha256"].encode()], "same emitted checkpoint receipt")
     stream.finish(native)
     seen_hash = checkpoint_snapshot(before, ending)
+    if pair_writer is not None:
+        pair_writer.finish(before)
     return dict(initial=initial, final=current, initial_gas=baseline, snapshot_sha256=seen_hash,
                 clock=schedule_identity(schedule),
                 checkpoint={k: v for k, v in ending.items() if k != "owners"},
@@ -325,6 +333,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--pair-records", type=Path)
     args = parser.parse_args()
     root = args.inputs
     native = json.loads((root / "native.json").read_bytes())
@@ -339,9 +348,16 @@ def main():
         prior = json.loads(raw)
     checkpoint = (root / "checkpoint.bin").read_bytes()
     require(sha(checkpoint) == job["checkpoint_sha256"], "new checkpoint input pin")
-    with gzip.open(root / "native.gz", "rb") as source:
+    with ExitStack() as stack:
+        source = stack.enter_context(gzip.open(root / "native.gz", "rb"))
+        writer = None
+        if args.pair_records is not None:
+            output = stack.enter_context(args.pair_records.open("xb"))
+            writer = PairWriter(stack.enter_context(gzip.GzipFile(filename="", fileobj=output, mode="wb", mtime=0)))
         report = measure(RawLines(source), native, (root / "catalog.txt").read_bytes(),
-                         checkpoint, job["workers"], parent, prior)
+                         checkpoint, job["workers"], parent, prior, pair_writer=writer)
+    if writer is not None:
+        report["pair_records"] = writer.identity(args.pair_records, native)
     with args.output.open("x") as stream:
         json.dump(dict(schema=SCHEMA, passed=True, whole_C02=False, case=native["case"],
                        workflow=job["native"], raw_sha256=native["stdout_sha256"], **report),

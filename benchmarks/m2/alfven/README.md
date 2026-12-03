@@ -929,6 +929,15 @@ The 512- and 1,024-interval refinements were submitted from that verified
 case while the standing checkpoint evaluation was still uploading.
 [Checkpoint and refinement submissions](../../../tests/reference/m2c_oblique_wave/c02-checkpoint-first-travelling-20261203/verification.json)
 
+The checkpoint reviewer can emit `--pair-records pair-records.gz` while
+it reads the full trace. The file preserves the binary64 physical
+face rates, stage areas and geometric conservation corrections for every
+interval. It includes the original final cell words used by the paired
+comparison. The review binds it to the full native digest, the initial
+snapshot digest and the checked interval ledger. The comparison can use
+either form of reviewed input with the same exact arithmetic and gates.
+[Record format](checkpoint_pair_data.py) · [Controls](test_checkpoint_pair_data.py)
+
 Both regular shear waves completed 103 of the 256 level-eight intervals.
 The next interval returned `SingularIntersection`. Two independent
 initialization probes used the same executable and the exact positions

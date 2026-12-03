@@ -1,35 +1,21 @@
 """Compare two independently reviewed C02 branches on the same physical time bins."""
 
 import argparse
+from contextlib import ExitStack, closing
 from fractions import Fraction
 import gzip
 import json
 import math
 from pathlib import Path
 
-from compare_coupled_branches import CHANNELS, LIMIT, ExchangeDifference, Face, Step, end_difference, exact
+from checkpoint_pair_data import endpoint_cells, exchange_terms, records as compact_records
+from compare_coupled_branches import CHANNELS, LIMIT, ExchangeDifference, Step, end_difference
 from evolution_inputs import sha
 from oblique_wave import AMPLITUDE
 from review_evolution import RawLines, initial_scales
 from review_initial import number, require
 from review_metric_event_step import event_stage_pair
 from review_metric_event_window import event_interval, face_key, regular_schedule, snapshot_bytes
-
-
-def exchange_terms(row):
-    require(len(row)==60 and row[0]==b"EVENT_EXCHANGE","native physical face row")
-    values = tuple(map(exact,row[6:]))
-    return Face(values[6:14]+(values[0],),values[14:22]+(values[1],),values[30:38])
-
-
-def endpoint_cells(body):
-    cells = {}
-    for line in body.splitlines():
-        if line.startswith(b"CELL "):
-            words = line.split()
-            require(len(words)==40 and words[1] not in cells,"one final record per persistent owner")
-            cells[words[1]] = tuple(words[2:12]),words[12:17],words[21:24]
-    return cells
 
 
 def records(body, native, review, clock):
@@ -143,6 +129,9 @@ def original(root, role, pin):
     if review["schema"]=="m2c-oblique-metric-checkpoint-review-v1":
         require(review["checkpoint"]["sha256"]==pin["checkpoint_sha256"],
                 "same independently reviewed checkpoint")
+    if "pair_records" in pin:
+        require(pin["pair_records"] == review.get("pair_records"), "same independently published C02 pair records")
+        return directory/"pair-records.gz",native,review
     return directory/"native.gz",native,review
 
 
@@ -167,8 +156,15 @@ def main():
             and pins["coarse"]["workflow"]!=pins["fine"]["workflow"]
             and pins["coarse"]["reviewer"]!=pins["fine"]["reviewer"],
             "separate same-build original trials and independent reviews")
-    with gzip.open(c[0],"rb") as a,gzip.open(f[0],"rb") as b:
-        report = compare(records(a,*c[1:],clock),records(b,*f[1:],clock))
+    with ExitStack() as stack:
+        def branch(selected, role):
+            path, native, review = selected
+            if "pair_records" in pins[role]:
+                return stack.enter_context(closing(compact_records(path, native, review)))
+            source = stack.enter_context(gzip.open(path, "rb"))
+            return records(source, native, review, clock)
+
+        report = compare(branch(c, "coarse"), branch(f, "fine"))
     with args.output.open("x") as stream:
         json.dump(dict(inputs=pins,**report),stream,default=str,sort_keys=True,indent=2,allow_nan=False)
         stream.write("\n")
