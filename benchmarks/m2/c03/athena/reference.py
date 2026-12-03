@@ -180,11 +180,19 @@ def evolve(inputs, calibration):
         raise ValueError("the single-cycle control requires the bounded 8-cubed selection")
     target = prepare_run(inputs, selected, "evolution")
     requested = float(FIXTURES[name])
-    argv = ["./athena", "-i", "athinput.initial", f"problem/fixture={name}",
+    input_name = "athinput.initial"
+    input_bytes = (target / input_name).read_bytes()
+    if calibration:
+        _, separator, output = input_bytes.rpartition(b"\n<output1>\n")
+        if not separator or b"<" in output or b"dcycle" in output:
+            raise ValueError("the frozen output block must come last and omit cycle cadence")
+        # Athena++ command-line overrides can only replace existing keys.
+        input_bytes = input_bytes.rstrip(b"\n") + b"\ndcycle = 1\n"
+        input_name = "athinput.probe"
+        (target / input_name).write_bytes(input_bytes)
+    argv = ["./athena", "-i", input_name, f"problem/fixture={name}",
             f"time/tlim={FIXTURES[name]}", f"time/nlim={1 if calibration else -1}",
             *(f"mesh/nx{axis}={n}" for axis in (1, 2, 3))]
-    if calibration:
-        argv.append("output1/dcycle=1")
 
     with Path("run.log").open("xb") as out:
         execution = invoke(argv, target, out, limit)
@@ -220,7 +228,7 @@ def evolve(inputs, calibration):
         Path(label + ".tab.gz").write_bytes(compressed)
         archives[label] = dict(time=state[0], cycle=state[1], table=pin(data), compressed_table=pin(compressed))
     record(Path("result.json"), dict(schema=EVOLUTION, case=selected, command=execution,
-                                    tables=files, snapshots=archives, log=pin(log)))
+                                    applied_input=pin(input_bytes), tables=files, snapshots=archives, log=pin(log)))
 
 
 def main():
