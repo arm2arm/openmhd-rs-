@@ -811,6 +811,13 @@ and permits comparisons across thread counts before a full-period
 allocation. The final magnetic error and spatial order use the separate
 full-period outputs.
 
+Prefix an ordinary wave evolution or a compact calibration with
+`--time-stages` to record wall time on stderr. `C02_INIT_WALL` records
+solver initialization. Each `C02_STEP_WALL` line gives the accepted step
+number and four binary64 hexadecimal times in seconds, in order of path
+preparation, endpoint tessellation, geometry operators and the Heun
+advance. The scientific trace remains on stdout.
+
 The residual-correction command
 `m2c-alfven calibrate-compact-cell-averages-residual-correction-v1 WAVE CATALOG THREADS CAP_COUNT STEPS`
 times four steps of the repeated solve. The standing-wave calibration
