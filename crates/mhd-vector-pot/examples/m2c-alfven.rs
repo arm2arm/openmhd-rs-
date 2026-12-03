@@ -123,7 +123,7 @@ enum Selection<'a> {
     Initial,
     Evolve(u32, CoupledMethods3),
     Boost(u32, Vec3),
-    CalibrateCompact(u32, usize),
+    CalibrateCompact(u32, usize, InductionCorrection3),
     Rates(FaceReconstruction3),
     DonorComparison,
     EventClock(u32),
@@ -615,9 +615,13 @@ fn calibrate_compact(
 ) -> Result<()> {
     let end = ObliqueWave3::end_time();
     let cap = end / f64::from(cap_count);
+    let profile = match sim.induction_correction() {
+        InductionCorrection3::Screened => "m2c-oblique-compact-calibration-v1",
+        InductionCorrection3::RefineResidual => "m2c-oblique-compact-residual-calibration-v1",
+    };
     writeln!(
         out,
-        "m2c-oblique-compact-calibration-v1 {wave:?} {} {} {} {cap_count} {steps}",
+        "{profile} {wave:?} {} {} {} {cap_count} {steps}",
         sim.cells().len(),
         sim.geometry().faces().len(),
         moving_mesh::parallel::team_size(),
@@ -747,7 +751,12 @@ fn run(
             face,
             ..CoupledMethods3::default()
         },
-        Selection::CalibrateCompact(_, _) | Selection::Boost(_, _) => CoupledMethods3 {
+        Selection::CalibrateCompact(_, _, correction) => CoupledMethods3 {
+            face: FaceReconstruction3::CompactCellAverages,
+            correction,
+            ..CoupledMethods3::default()
+        },
+        Selection::Boost(_, _) => CoupledMethods3 {
             face: FaceReconstruction3::CompactCellAverages,
             ..CoupledMethods3::default()
         },
@@ -795,7 +804,7 @@ fn run(
     let caps = match selection {
         Selection::Initial => None,
         Selection::Evolve(count, _) | Selection::Boost(count, _) => Some(count),
-        Selection::CalibrateCompact(cap, steps) => {
+        Selection::CalibrateCompact(cap, steps, _) => {
             return calibrate_compact(&mut out, sim, wave, cap, steps, start.elapsed());
         }
         Selection::Rates(_) => return induction_rates(&mut out, &sim, wave, false),
@@ -996,13 +1005,24 @@ fn main() -> Result<()> {
                 let checkpoint = Selection::MetricCheckpoint { cap, level, from: Some(input), output };
                 (wave, catalog, threads, checkpoint)
             }
-            [mode, wave, catalog, threads, count, steps] if mode == "calibrate-compact-cell-averages-v1" => {
+            [mode, wave, catalog, threads, count, steps]
+                if matches!(
+                    mode.as_str(),
+                    "calibrate-compact-cell-averages-v1"
+                        | "calibrate-compact-cell-averages-residual-correction-v1"
+                ) =>
+            {
                 let cap: u32 = count.parse()?;
                 let steps: usize = steps.parse()?;
                 if steps == 0 || steps >= cap as usize {
                     return Err("calibration steps must be positive and below the cap count".into());
                 }
-                (wave, catalog, threads, Selection::CalibrateCompact(cap, steps))
+                let correction = if mode == "calibrate-compact-cell-averages-residual-correction-v1" {
+                    InductionCorrection3::RefineResidual
+                } else {
+                    InductionCorrection3::Screened
+                };
+                (wave, catalog, threads, Selection::CalibrateCompact(cap, steps, correction))
             }
             [mode, wave, catalog, threads, count, boost]
                 if mode == "evolve-compact-cell-averages-boost-v1" =>
@@ -1076,7 +1096,7 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, selection)
             }
             _ => return Err(
-                "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1, induction-blended-cell-averages-v1, induction-wide-center-compact-jump-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Prefix the matched fixed travelling comparison with --sample-phase to record accepted-time mode data. Metric-event-step and metric-event-window take CAP_COUNT LEVEL. Metric-event-checkpoint takes CAP_COUNT LEVEL OUTPUT, and metric-event-resume takes CAP_COUNT LEVEL INPUT OUTPUT. Calibrate-compact-cell-averages-v1 takes CAP_COUNT STEPS. Evolve-compact-cell-averages-boost-v1 takes CAP_COUNT BOOST"
+                "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1, induction-blended-cell-averages-v1, induction-wide-center-compact-jump-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Prefix the matched fixed travelling comparison with --sample-phase to record accepted-time mode data. Metric-event-step and metric-event-window take CAP_COUNT LEVEL. Metric-event-checkpoint takes CAP_COUNT LEVEL OUTPUT, and metric-event-resume takes CAP_COUNT LEVEL INPUT OUTPUT. Calibrate-compact-cell-averages-v1 and calibrate-compact-cell-averages-residual-correction-v1 take CAP_COUNT STEPS. Evolve-compact-cell-averages-boost-v1 takes CAP_COUNT BOOST"
                     .into(),
             ),
         };
