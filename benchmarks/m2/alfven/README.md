@@ -597,6 +597,21 @@ amplitude rates against both original reconstructions before committing
 to a complete period. The 1.8 order and 2% finest-field gates apply to
 the new profile's eventual ladder.
 
+All three native controls, both separate reader controls and the
+analytic fit control passed. The three rate comparisons matched all
+4,096 initial cells and used zero face fallbacks.
+
+| Reconstruction | Total amplitude rate | Absolute phase-rate error |
+| --- | ---: | ---: |
+| Wide quadratic | −3.4345 | 0.7558 |
+| Compact | −1.6500 | 2.2048 |
+| Blended | −2.5423 | 1.4803 |
+
+The blended gradient reduces the initial compact phase-rate error by
+32.9% and increases its damping. A single fixed 16³ period tests that
+trade-off on the same initial conditions.
+[Original rates, build and independent control results](../../../tests/reference/m2c_oblique_wave/c02-blended-face-rates-20261203/verification.json)
+
 ### Cost of the screened solve
 
 Each Krylov iteration in the screened induction solve applies the shared-face

@@ -322,3 +322,15 @@ fluid-velocity words. The `--diagnose-motion` selection records
 the initial and frozen velocity words, private midpoint coordinates,
 volumes and centroid offsets before checking the next path.
 [Original four failures and accepted prefixes](../../tests/reference/m2c_oblique_wave/c02-midpoint-order-second-step-failures-20261203/verification.json)
+
+The instrumented two-step replay reproduced every original physical
+record. Within a second-step starting layer, the largest spread in
+the recorded frozen velocity was $6.94\times10^{-18}$. The separate
+REANA reader replayed the multiply and add rounding on all 20-bit
+clock nodes. It found 124 interior nodes where a starting layer
+split into different coordinate words. Both endpoints and all
+nodes of the finest regular 1,024-step grid kept each layer
+intact. The endpoint geometry and regular sample grid alone
+therefore miss these changes. The accepted-path coverage gate and
+the failed temporal verdict still apply.
+[Native velocity words and independent clock replay](../../tests/reference/m2c_oblique_wave/c02-midpoint-rounded-layers-20261203/verification.json)
