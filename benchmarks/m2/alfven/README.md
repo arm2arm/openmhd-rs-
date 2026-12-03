@@ -1756,6 +1756,20 @@ at $8^3$, and from 60.86 to 64.93 seconds at $16^3$. Median child CPU
 time changed by about 1% at both sizes. The development branch reverted
 the filter after the larger comparison. [Matched filter trials and exact saved-state check](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-distance-filter.json)
 
+### Parallel shared-face checks
+
+The indexed tessellator stages matched owner polygons in bounded batches.
+Each exact polygon comparison can run on a separate Rayon worker. Face
+indices and incidences are published in canonical key order. The
+validator resolves errors in the same owner order as the serial path.
+
+All ten independent REANA controls passed, including a test that injects
+an earlier polygon mismatch and a later owner error. On the recorded
+$8^3$ mesh, median tessellation time was 3.55 seconds before the change
+and 3.60 seconds afterward. The scientific stage records and a separate
+saved-state comparison with the original build agreed byte for byte.
+[Build, exact controls, paired timing and saved-state evidence](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-parallel-face-pairing-late8.json)
+
 ### Stationary geometry reuse
 
 A fixed-mesh step can retain its validated geometry, polygon rates, curl,
