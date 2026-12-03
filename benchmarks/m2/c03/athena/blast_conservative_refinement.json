@@ -1,0 +1,49 @@
+{
+  "build": {
+    "bytes": 1702,
+    "sha256": "5b2c755fbdc365e4bf334b10018febc5011e0e0c2647d333608a4ac0ae0abac2"
+  },
+  "build_workflow": "5a561057-5824-42a7-a19b-3950b3bf28c1",
+  "calibration_revision": "f46ddabbdf0a412b3be2c4b69e8488760fc7ef80",
+  "cfl_number": "0.03125",
+  "configured_input": {
+    "bytes": 465,
+    "sha256": "ba5e53ef0216b1aec81f6961f91afb6f7a8dc512af3b7edcd7fc4539ed3f76d3"
+  },
+  "end_time": "0.02",
+  "finest_review": {
+    "bytes": 10377,
+    "sha256": "c93267a826488a00cec8b3521d53b987283cd8210e69531a0f04f241f6d69455"
+  },
+  "finest_workflow": "f20718aa-f555-4231-af4f-25c734869823",
+  "fixture": "periodic-blast-v1",
+  "flux": "hlle",
+  "full_C03": false,
+  "levels": [
+    8,
+    16,
+    32
+  ],
+  "native_seconds": 180,
+  "original_cycle_zero_ladder": "c21829424b",
+  "pass_conditions": {
+    "all_material_budget_residuals_at_most": 1e-10,
+    "native_minimum_pressure_strictly_above": 3.469446951953614e-18,
+    "pressure_l1_change_strictly_above": 0.0
+  },
+  "reference_source": "d8f140088deee19394a97c0f863e91ce1319f1c3",
+  "schema": "openmhd-c03-ct-blast-conservative-refinement-v1",
+  "workflow": {
+    "native": {
+      "cpu_threads": 1,
+      "memory": "4Gi",
+      "timeout_seconds": 300
+    },
+    "review": {
+      "cpu_threads": 1,
+      "memory": "4Gi",
+      "timeout_seconds": 300
+    }
+  },
+  "xorder": 2
+}
