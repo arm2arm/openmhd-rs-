@@ -974,6 +974,16 @@ checks over 514 Heun stages. Its final magnetic error was 62.16% of the
 transverse amplitude. The full C02 accuracy gate remains open.
 [Nine native segments, original timeout and independent review](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter-standing-period-20261203/verification.json)
 
+A harmonic fit paired this period with the fixed jittered standing wave
+at the same $T/256$ cap. All 4,096 initial generator positions matched,
+and both initialized the magnetic mode at 0.6273 of its reference
+amplitude. The final ratios were 0.6154 on the fixed mesh and 0.3233 on
+the rigid mesh. Phase lags were 0.0299 and 0.1232 radians, respectively.
+Attenuation accounted for over 98.9% of the squared fitted mode error
+in both trials. The two executable revisions used the named
+residual-correction reconstruction.
+[Fitted fields, initial geometry and independent endpoint identities](../../../tests/reference/m2c_oblique_wave/c02-jitter-standing-harmonics-20261203/verification.json)
+
 The original $32^3$ regular rigid travelling wave at cap $T/1024$ also
 reached the four-hour native limit. Its trace contains 788 complete
 intervals through $0.76953125T$.
