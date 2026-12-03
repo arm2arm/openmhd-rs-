@@ -394,3 +394,17 @@ $1.73\times10^{-18}$. The corrected review checked the original native
 trace after a reader variable error. The four remaining counts were
 released after the pilot review passed.
 [Two-step pilot, three controls and release evidence](../../tests/reference/m2c_oblique_wave/c02-midpoint-rounded-pilot-20261203/verification.json)
+
+All five registered refinements passed the independent uniform-slab
+review. All 31 macro steps kept 81 certified product faces and completed
+their three physical schedules. The lower convergence orders were
+2.00294, 2.00143, 2.00054 and 1.99958. The endpoint error bound fell
+from $1.11418\times10^{-9}$ to $4.33783\times10^{-12}$. Across the ladder
+the maximum primitive error was $6.44\times10^{-15}$, the maximum
+volume error was $2.61\times10^{-18}$ and the largest chord endpoint
+rounding perturbation was $2.66\times10^{-17}$. A separate REANA control
+changed one bit in a recorded chord speed and reached the exact endpoint
+rejection. This passes the registered uniform-slab temporal check for
+the rounded-endpoint profile. General state-dependent motion and the
+coupled moving-MHD gates remain open.
+[Complete refinement ladder and independent reader control](../../tests/reference/m2c_oblique_wave/c02-midpoint-rounded-ladder-20261203/verification.json)

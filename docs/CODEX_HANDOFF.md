@@ -43,12 +43,13 @@ and the regular grid keep the layers intact.
 [Midpoint temporal control and failure evidence](galaxy/MIDPOINT_FROZEN_MESH_MOTION_SPEC.md#6-uniform-slab-temporal-control)
 
 An exhaustive clock audit found 60 continuous face keys with no rounded
-geometry witness. The distinct rounded-endpoint midpoint path completed
-the independently reviewed two-step pilot with all 81 faces certified in
-each step. The generator error was $2.78\times10^{-10}$. The registered
-1, 4, 8 and 16 counts were released and still control the temporal order
-decision. The original slab verdict remains recorded.
-[Audit, comparator and pilot](galaxy/MIDPOINT_FROZEN_MESH_MOTION_SPEC.md#rounded-endpoint-motion-comparator)
+geometry witness. The distinct rounded-endpoint midpoint path passed all
+five independently reviewed uniform-slab refinements. The minimum lower
+order was 1.99958 and the finest generator error was bounded by
+$4.33783\times10^{-12}$. This closes the uniform slab slice of the
+temporal validation. General state-dependent motion and coupled wave
+accuracy remain open, and the original slab verdict is recorded.
+[Audit, comparator and results](galaxy/MIDPOINT_FROZEN_MESH_MOTION_SPEC.md#rounded-endpoint-motion-comparator)
 
 ## M2c checkpoint (2026-11-30, prescribed transport validation)
 
