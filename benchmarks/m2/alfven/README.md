@@ -929,6 +929,10 @@ The 512- and 1,024-interval refinements were submitted from that verified
 case while the standing checkpoint evaluation was still uploading.
 [Checkpoint and refinement submissions](../../../tests/reference/m2c_oblique_wave/c02-checkpoint-first-travelling-20261203/verification.json)
 
+The separate standing checkpoint review also passed 256 intervals and
+3,036 face witnesses. Its two finer runs were submitted from that verified
+case. [Standing checkpoint and refinement submissions](../../../tests/reference/m2c_oblique_wave/c02-checkpoint-first-standing-20261203/verification.json)
+
 The checkpoint reviewer can emit `--pair-records pair-records.gz` while
 it reads the full trace. The file preserves the binary64 physical
 face rates, stage areas and geometric conservation corrections for every
@@ -937,6 +941,15 @@ comparison. The review binds it to the full native digest, the initial
 snapshot digest and the checked interval ledger. The comparison can use
 either form of reviewed input with the same exact arithmetic and gates.
 [Record format](checkpoint_pair_data.py) · [Controls](test_checkpoint_pair_data.py)
+
+All twelve selected controls passed on REANA. On the independently
+reviewed first 8³ travelling-wave step, the compact file retained all
+3,087 faces and 512 endpoint cells. This reduced the compressed
+comparison input from 1,493,315 to 610,470 bytes. A separate three-part
+transfer verified complete reconstruction by digest. Subsequent
+reviews of the same four running native refinements will publish these
+records for the pair comparator.
+[Byte measurement, REANA controls and release evidence](../../../tests/reference/m2c_oblique_wave/c02-pair-records-b45b0bc0fe/verification.json)
 
 Both regular shear waves completed 103 of the 256 level-eight intervals.
 The next interval returned `SingularIntersection`. Two independent
@@ -1030,6 +1043,12 @@ bytes. Four compact baselines were released at 8³ and cap $T/128$.
 Each baseline's independent review gates its two boosts with the
 same compiled executable and catalog.
 [Jittered selection and control receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-jitter-3da00d3b1b/verification.json)
+
+The first independently reviewed jittered pair was the fixed standing-wave
+baseline and boost $(10,7,-3)$. Its maximum normalized L1 difference
+was $3.51\times10^{-13}$ across the registered endpoints. This is one
+of the eight required fixed and rigid jittered comparisons.
+[First measured jittered pair](../../../tests/reference/m2c_oblique_wave/c02-b01-jitter-first-20261203/verification.json)
 
 ### Stationary geometry reuse
 
