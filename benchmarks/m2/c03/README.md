@@ -97,6 +97,16 @@ $5.02\times10^{-15}$.
 [Reduced-CFL and target-time evidence](../../../tests/reference/m2c_c03_initial/ct-reduced-cfl-563833d707/verification.json) ·
 [Frozen blast flux and reconstruction cases](athena/blast_flux_calibration.json)
 
+At the same CFL number of 0.0625, the HLLD donor-cell run still
+increased total energy by $4.04\times10^{-4}$ by $t=0.02$. Both HLLE
+runs reproduced the original initial table and met the unchanged
+budget. With donor-cell and linear reconstruction, the maximum
+material residuals were $1.32\times10^{-15}$ and $1.55\times10^{-15}$,
+respectively. The independent blast refinement uses HLLE with linear
+reconstruction and CFL 0.0625.
+[Three target-time comparisons and the HLLE build](../../../tests/reference/m2c_c03_initial/ct-blast-flux-34ab65234c/verification.json) ·
+[Frozen blast reference levels](athena/blast_refinement.json)
+
 ## Measured initial states
 
 The corrected Rust build passed formatting, strict Clippy, release

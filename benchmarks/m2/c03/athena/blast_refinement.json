@@ -1,0 +1,46 @@
+{
+  "cfl_number": "0.0625",
+  "configured_input": {
+    "bytes": 464,
+    "sha256": "a127699b14cb7a1a38d4874ae57e4e9bbf45b634778e9bb9732b388d62ba122a"
+  },
+  "end_time": "0.02",
+  "fixture": "periodic-blast-v1",
+  "flux": "hlle",
+  "full_C03": false,
+  "levels": [
+    16,
+    32
+  ],
+  "native_seconds": 180,
+  "original_input": {
+    "bytes": 462,
+    "sha256": "a71ad8713dee9b2bc98ea4e653697e7538e71a6bd3ffdf6dc1e09ede6736e5bf"
+  },
+  "pass_conditions": {
+    "all_material_budget_residuals_at_most": 1e-10,
+    "native_minimum_pressure_strictly_above": 3.469446951953614e-18,
+    "pressure_l1_change_strictly_above": 0.0
+  },
+  "prerequisite_calibration": "hlle-linear",
+  "prerequisite_calibration_plan": {
+    "bytes": 1782,
+    "sha256": "674e010b6c278ae19b90653a68c369de4db03dba272d9d8c0e1e304e0ff556ad"
+  },
+  "prerequisite_calibration_revision": "34ab65234c506debe79253e5fe7f27c9595ff3fd",
+  "reference_initial_ladder_revision": "c21829424b",
+  "schema": "openmhd-c03-ct-blast-reference-refinement-v1",
+  "workflow": {
+    "native": {
+      "cpu_threads": 1,
+      "memory": "4Gi",
+      "timeout_seconds": 300
+    },
+    "review": {
+      "cpu_threads": 1,
+      "memory": "4Gi",
+      "timeout_seconds": 300
+    }
+  },
+  "xorder": 2
+}
