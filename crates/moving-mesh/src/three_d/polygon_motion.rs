@@ -1,8 +1,9 @@
 //! Smooth periodic polygon derivatives with exact Voronoi vertex identities.
 use super::moments::{Sum, add, cross, dot, norm, scale, sub};
 use super::{
-    CartesianDeparture3, DepartureSide3, FaceRef3, GeometryEpoch3, GeometryError3, MotionRates3,
-    SupportedGeometry3, Tensor3, Vec3, VertexPlane3, prescribed_motion_rates3,
+    Boundary3, CartesianDeparture3, DepartureSide3, FaceRef3, GeometryEpoch3, GeometryError3,
+    MotionRates3, SupportedGeometry3, Tensor3, ValidatedGeometry3, Vec3, VertexPlane3,
+    prescribed_motion_rates3,
 };
 use galaxy_types::CellId;
 use std::collections::BTreeMap;
@@ -36,6 +37,42 @@ impl PrescribedPolygonRates3 {
         self.rates.face(handle)?;
         Ok(&self.faces[handle.index() as usize])
     }
+    /// Build polygon rates for a uniform periodic translation using the
+    /// validated geometry. The face moments have exact rigid derivatives.
+    pub fn build_rigid(
+        geometry: &ValidatedGeometry3,
+        velocity: &BTreeMap<CellId, Vec3>,
+    ) -> Result<Self, GeometryError3> {
+        let common = velocity
+            .values()
+            .next()
+            .copied()
+            .filter(|common| velocity.values().all(|v| v == common))
+            .ok_or(GeometryError3::InvalidTopology(
+                "uniform polygon velocity required",
+            ))?;
+        if geometry.domain().boundary != Boundary3::Periodic {
+            return Err(GeometryError3::InvalidDomain);
+        }
+        let rates = prescribed_motion_rates3(geometry, velocity, [0.; 3])
+            .map_err(|_| GeometryError3::InvalidTopology("prescribed polygon velocities"))?;
+        Ok(Self::rigid_polygons(rates, geometry.faces().len(), common))
+    }
+
+    fn rigid_polygons(rates: MotionRates3, face_count: usize, velocity: Vec3) -> Self {
+        Self {
+            rates,
+            faces: vec![
+                PolygonMotion3 {
+                    centroid_velocity: velocity,
+                    ..PolygonMotion3::default()
+                };
+                face_count
+            ],
+            departure_side: None,
+        }
+    }
+
     pub fn build(
         s: &SupportedGeometry3,
         w: &BTreeMap<CellId, Vec3>,
@@ -44,9 +81,10 @@ impl PrescribedPolygonRates3 {
         let rates = prescribed_motion_rates3(g, w, [0.; 3])
             .map_err(|_| GeometryError3::InvalidTopology("prescribed polygon velocities"))?;
         let velocity: Vec<_> = g.cells().iter().map(|c| w[&c.generator.id]).collect();
-        let rigid = velocity.iter().all(|v| *v == velocity[0]);
+        if velocity.iter().all(|v| *v == velocity[0]) {
+            return Ok(Self::rigid_polygons(rates, g.faces().len(), velocity[0]));
+        }
         let separable = s.cartesian_product
-            && !rigid
             && (0..3).all(|k| {
                 let mut speeds = BTreeMap::new();
                 g.cells().iter().zip(&velocity).all(|(c, v)| {
@@ -58,12 +96,6 @@ impl PrescribedPolygonRates3 {
             crate::parallel::map_indexed(g.faces().len(), std::num::NonZeroUsize::MIN, |i| {
                 let f = &g.faces()[i];
                 let left = f.left as usize;
-                if rigid {
-                    return Ok(PolygonMotion3 {
-                        centroid_velocity: velocity[0],
-                        ..PolygonMotion3::default()
-                    });
-                }
                 let plane_data = |p: VertexPlane3| {
                     let other = p.neighbour as usize;
                     let d = std::array::from_fn(|k| {

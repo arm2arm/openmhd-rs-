@@ -58,7 +58,7 @@ impl MovingSharedFaceCurl3 {
         s: &SupportedGeometry3,
         motion: &PrescribedPolygonRates3,
     ) -> Result<Self, FitError3> {
-        Self::assemble_with(s, motion, None, SharedFaceCurl3::from_validated)
+        Self::assemble_on_geometry(s.geometry(), motion, false)
     }
 
     /// Differentiate the metric-supported face map through its smooth weight.
@@ -66,7 +66,20 @@ impl MovingSharedFaceCurl3 {
         s: &SupportedGeometry3,
         motion: &PrescribedPolygonRates3,
     ) -> Result<Self, FitError3> {
-        Self::assemble_with(s, motion, None, SharedFaceCurl3::from_validated_metric)
+        Self::assemble_on_geometry(s.geometry(), motion, true)
+    }
+
+    pub(crate) fn assemble_on_geometry(
+        geometry: &ValidatedGeometry3,
+        motion: &PrescribedPolygonRates3,
+        metric: bool,
+    ) -> Result<Self, FitError3> {
+        let field_at: fn(&ValidatedGeometry3) -> Result<SharedFaceCurl3, FitError3> = if metric {
+            SharedFaceCurl3::from_validated_metric
+        } else {
+            SharedFaceCurl3::from_validated
+        };
+        Self::assemble_with(geometry, motion, None, field_at)
     }
 
     /// Full metric-supported derivative at the specified Cartesian side.
@@ -84,7 +97,7 @@ impl MovingSharedFaceCurl3 {
             return Err(FitError3::MotionMismatch);
         }
         let mut map = Self::assemble_with(
-            support,
+            g,
             motion,
             Some(departure.side()),
             SharedFaceCurl3::from_validated_metric,
@@ -151,12 +164,11 @@ impl MovingSharedFaceCurl3 {
     }
 
     fn assemble_with(
-        s: &SupportedGeometry3,
+        g: &ValidatedGeometry3,
         motion: &PrescribedPolygonRates3,
         departure_side: Option<DepartureSide3>,
         field_at: impl FnOnce(&ValidatedGeometry3) -> Result<SharedFaceCurl3, FitError3>,
     ) -> Result<Self, FitError3> {
-        let g = s.geometry();
         let rates = motion.cells_and_faces();
         if motion.epoch() != g.epoch() || motion.departure_side() != departure_side {
             return Err(FitError3::MotionMismatch);
@@ -267,8 +279,8 @@ impl MovingSharedFaceCurl3 {
             departure_side,
         })
     }
-    fn check(&self, g: &SupportedGeometry3, m: &PrescribedPolygonRates3) -> Result<(), FitError3> {
-        if self.epoch != g.geometry().epoch()
+    fn check(&self, g: &ValidatedGeometry3, m: &PrescribedPolygonRates3) -> Result<(), FitError3> {
+        if self.epoch != g.epoch()
             || m.epoch() != self.epoch
             || self.trajectory != m.cells_and_faces().trajectory_digest()
             || m.departure_side() != self.departure_side
@@ -286,6 +298,14 @@ impl MovingSharedFaceCurl3 {
         m: &PrescribedPolygonRates3,
         a: &[Vec3],
     ) -> Result<Vec<Vec3>, FitError3> {
+        self.apply_on_geometry(g.geometry(), m, a)
+    }
+    pub(crate) fn apply_on_geometry(
+        &self,
+        g: &ValidatedGeometry3,
+        m: &PrescribedPolygonRates3,
+        a: &[Vec3],
+    ) -> Result<Vec<Vec3>, FitError3> {
         self.check(g, m)?;
         self.map(a, false)
     }
@@ -295,7 +315,7 @@ impl MovingSharedFaceCurl3 {
         m: &PrescribedPolygonRates3,
         b: &[Vec3],
     ) -> Result<Vec<Vec3>, FitError3> {
-        self.check(g, m)?;
+        self.check(g.geometry(), m)?;
         self.map(b, true)
     }
     fn check_values(&self, input: &[Vec3]) -> Result<(), FitError3> {

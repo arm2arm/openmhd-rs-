@@ -172,7 +172,7 @@ impl PeriodicMhd3 {
         let old_geometry = base.geometry();
         let sites = frozen_periodic_cloud3(old_geometry, &base.velocity, interval.end.elapsed_arg)?;
         let end = Epoch::new(old_geometry.domain(), &sites, &base.velocity, base.methods)?;
-        let midpoint_geometry = end.support.geometry();
+        let midpoint_geometry = end.geometry();
         let sweep = SharedSweeps3::euler(
             old_geometry,
             base.epoch.rates.cells_and_faces(),

@@ -711,7 +711,7 @@ impl StageGeometry<'_> {
         induction_transport: InductionTransport3,
         mut observe: impl FnMut(RawPotentialRate3, Vec3),
     ) -> Result<Rates> {
-        let g = self.epoch.support.geometry();
+        let g = self.epoch.geometry();
         let motion = self.rates.cells_and_faces();
         let op = self.op.field();
         let mesh = op.mesh();
@@ -856,7 +856,7 @@ impl StageGeometry<'_> {
                 Ok(())
             },
         )?;
-        let geom_rate = self.op.apply(&self.epoch.support, self.rates, &a)?;
+        let geom_rate = self.op.apply_on_geometry(g, self.rates, &a)?;
         let cell_rate = |i: usize| -> Result<_> {
             let c = &mesh.cells()[i];
             let kinematics = motion.cell(g.cell_ref(i)?)?;

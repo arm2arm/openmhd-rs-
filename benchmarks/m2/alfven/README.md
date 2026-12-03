@@ -1323,6 +1323,23 @@ reviewed fixed and rigid wave pairs now pass on regular and jittered
 in the roadmap.
 [Rigid standing boosts and complete jittered result inventory](../../../tests/reference/m2c_oblique_wave/c02-b01-jitter-rigid-standing-20261203/verification.json)
 
+### Geometry rebuild for rigid jittered meshes
+
+A uniform periodic translation has constant face area vectors and
+covariances, and each polygon centroid moves at the common generator
+velocity. The non-product rigid path can build the rounded endpoint
+geometry with the same exact clipping, shared-face assembly and
+validation used by the full support path. It can omit the separate
+inventory of all incident bisectors at every vertex because the
+polygon derivatives follow directly from the common velocity.
+The cell and face rates still come from the rebuilt metrics and
+the usual shared-face swept-volume construction.
+
+The paired seam-crossing control compares the checkpoint words and
+both physical exchange ledgers against the full-support path. The
+prepared jittered rigid travelling catalogs supply a small matched
+calibration at both $8^3$ and $16^3$ before escalation.
+
 ### Stationary geometry reuse
 
 A fixed-mesh step can retain its validated geometry, polygon rates, curl,
