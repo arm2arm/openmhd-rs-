@@ -912,9 +912,18 @@ review on all 4,096 cells, including 14,488 newly opened faces. The
 largest relative volume discrepancy was $4.97\times10^{-14}$. The
 normalized gas-budget drift and configured magnetic-mean drift were
 zero at the recorded precision. Its native time, including event
-planning, was 1,965 seconds. The jittered interval and the full-period
-wave results have separate reviews.
+planning, was 1,965 seconds.
 [Original clocks and regular first physical interval](../../../tests/reference/m2c_oblique_wave/c02-n16-clock-and-regular-first-step-20261203/verification.json)
+
+The jittered first interval also passed independent review on all 4,096
+cells and 32,404 shared faces. It advanced by $2.55\times10^{-7}$ in 4,577
+native seconds, including event planning. The largest relative volume
+discrepancy was $3.95\times10^{-15}$ and the largest scaled face exchange
+difference was $4.11\times10^{-16}$. The normalized gas-budget drift and
+configured magnetic-mean drift were zero at the recorded precision.
+Both first intervals had zero compulsory interior face samples. The
+full-period wave gates require their own output comparisons.
+[Jittered first physical interval and independent review](../../../tests/reference/m2c_oblique_wave/c02-n16-jitter-first-step-20261203/verification.json)
 
 To prepare another capped interval, use
 `m2c-alfven metric-event-checkpoint WAVE CATALOG THREADS CAP_COUNT LEVEL OUTPUT`.
