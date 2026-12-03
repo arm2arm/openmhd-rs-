@@ -2,6 +2,23 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## M2c checkpoint (2026-12-03, coupled 3D waves)
+
+The regular and jittered 16³ first intervals passed independent geometry,
+positivity, mean-field and conservation checks. The fixed and rigid 8³
+wave comparison completed all 16 registered boost pairs. At 8³, the
+standing and travelling deforming waves completed the 512- and
+1,024-step refinements of their first checkpointed window. The
+independent adjacent-refinement comparisons control the release of the
+next window. [Coupled wave results](../benchmarks/m2/alfven/README.md)
+
+The midpoint-frozen trajectory uses a private predictor and a shared
+affine path for the three physical refinements. Six REANA controls
+passed for the law, private prediction, rollback, stationary output,
+restart and certified event trial. State-dependent convergence and the
+full moving C03 benchmarks have separate physical gates.
+[Midpoint controls and C03 reference](../benchmarks/m2/c03/README.md#state-dependent-mesh-motion)
+
 ## M2c checkpoint (2026-11-30, prescribed transport validation)
 
 The registered M02 periodic mesh-motion gate passed six shear trajectories and 54 transient-face paths. The opt-in low-dissipation F01 profile passed 57 controls and 15 complete three-resolution comparisons. Four additional Cartesian comparisons passed their separately registered roundoff diagnostic. Five finest deforming crossings reached the original walltime limit and have same-input continuations. F01 qualification remains open. [M02 scope](../tests/reference/m2_prescribed_motion/20261129-m02.json) · [F01 measurements and recovery](../benchmarks/m2/advection/LOW_DISSIPATION_POINT.md).

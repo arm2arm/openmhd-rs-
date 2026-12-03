@@ -978,6 +978,14 @@ The separate standing checkpoint review also passed 256 intervals and
 3,036 face witnesses. Its two finer runs were submitted from that verified
 case. [Standing checkpoint and refinement submissions](../../../tests/reference/m2c_oblique_wave/c02-checkpoint-first-standing-20261203/verification.json)
 
+Both original 512-step and both original 1,024-step workflows completed.
+The recovered records bind the exact raw traces, native wall times and
+four endpoint checkpoints. The two 1,024-step traces are 5.69 GB each
+before compression. These are native completion receipts. Each wave
+needs both independent refinement comparisons before the next window
+can use its finest checkpoint.
+[Four original native traces and checkpoint identities](../../../tests/reference/m2c_oblique_wave/c02-checkpoint-finer-native-20261203/verification.json)
+
 The checkpoint reviewer can emit `--pair-records pair-records.gz` while
 it reads the full trace. The file preserves the binary64 physical
 face rates, stage areas and geometric conservation corrections for every
