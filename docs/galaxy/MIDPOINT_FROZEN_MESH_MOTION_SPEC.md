@@ -313,3 +313,12 @@ shell placeholder. A direct Python launch reviewed the same native
 trace. The host corrected its exit-receipt check before releasing
 the four finer cases. The full temporal order requires their outputs.
 [Actual pilot, failed launch and four independent refinement starts](../../tests/reference/m2c_oblique_wave/c02-midpoint-order-pilot-20261203/verification.json)
+
+All four finer cases finished one macro step and returned the
+`materialized event clouds` resource limit while certifying the next
+path. No temporal order was measured. Their last accepted positions
+still form a Cartesian product. Some cells in a column have different
+fluid-velocity words. The `--diagnose-motion` selection records
+the initial and frozen velocity words, private midpoint coordinates,
+volumes and centroid offsets before checking the next path.
+[Original four failures and accepted prefixes](../../tests/reference/m2c_oblique_wave/c02-midpoint-order-second-step-failures-20261203/verification.json)

@@ -3,7 +3,7 @@ use mhd_core::{IdealGas, Primitive};
 use mhd_vector_pot::moving3::{
     CellState3, CoupledMethods3, MagneticReconstruction3, Model3, PeriodicMhd3, Result,
     event::CertifiedEventLimits3,
-    midpoint::{MeshMotionLaw3, PROFILE},
+    midpoint::{MeshMotionLaw3, MidpointObservation3, PROFILE},
 };
 use moving_mesh::three_d::{
     Boundary3, Domain3, Generator3, Image3,
@@ -49,7 +49,44 @@ fn emit_state(out: &mut impl Write, macro_index: usize, state: &PeriodicMhd3) ->
     Ok(())
 }
 
-fn run(steps: usize) -> Result<()> {
+fn emit_motion(
+    out: &mut impl Write,
+    macro_index: usize,
+    observation: MidpointObservation3<'_>,
+) -> io::Result<()> {
+    match observation {
+        MidpointObservation3::Prediction(prediction) => {
+            for (i, generator) in prediction.generators.iter().enumerate() {
+                write!(out, "MOTION {macro_index} {}", generator.id.entity())?;
+                for value in generator
+                    .position
+                    .into_iter()
+                    .chain([prediction.volumes[i]])
+                    .chain(prediction.centroid_offsets[i])
+                    .chain(prediction.initial_velocity[&generator.id])
+                    .chain(prediction.frozen_velocity[&generator.id])
+                {
+                    write!(out, " {:016x}", value.to_bits())?;
+                }
+                writeln!(out)?;
+            }
+            out.flush()?;
+        }
+        MidpointObservation3::CertifiedPath(plan) => {
+            writeln!(
+                out,
+                "CERTIFICATE {macro_index} {} {}",
+                plan.witnesses().len(),
+                plan.candidate_clouds()
+            )?;
+            out.flush()?;
+        }
+        MidpointObservation3::PhysicalStep { .. } => {}
+    }
+    Ok(())
+}
+
+fn run(steps: usize, diagnose_motion: bool) -> Result<()> {
     let columns = [1. / 16., 5. / 16., 11. / 16.];
     let transverse = [1. / 8., 3. / 8., 5. / 8.];
     let domain = Domain3 {
@@ -108,7 +145,12 @@ fn run(steps: usize) -> Result<()> {
             clock,
             LIMITS,
             MeshMotionLaw3::CentroidRegularized,
-            |_| Ok(()),
+            |observation| {
+                if diagnose_motion {
+                    emit_motion(&mut out, i, observation)?;
+                }
+                Ok(())
+            },
             |_, _, fine| {
                 if fine.time() != i as f64 * duration
                     || !fine.primitives().iter().all(|q| {
@@ -137,12 +179,14 @@ fn run(steps: usize) -> Result<()> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let [steps, threads] = args.as_slice() else {
-        return Err("usage: m2c-midpoint-slab MACRO_STEPS THREADS".into());
+    let diagnose_motion = args.first().is_some_and(|arg| arg == "--diagnose-motion");
+    let positional = &args[usize::from(diagnose_motion)..];
+    let [steps, threads] = positional else {
+        return Err("usage: m2c-midpoint-slab [--diagnose-motion] MACRO_STEPS THREADS".into());
     };
     let steps = steps.parse()?;
     if ![1, 2, 4, 8, 16].contains(&steps) {
         return Err("select one registered slab refinement".into());
     }
-    moving_mesh::parallel::with_threads(threads.parse()?, || run(steps))?
+    moving_mesh::parallel::with_threads(threads.parse()?, || run(steps, diagnose_motion))?
 }
