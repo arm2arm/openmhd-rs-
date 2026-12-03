@@ -18,6 +18,12 @@ The 64³ endpoint error was 2.254% with zero recorded mean-field drift.
 That gate holds the long coupled C03 blast and vortex.
 [Retained ladder decision](../tests/reference/m2c_oblique_wave/c02-fixed-travelling-four-resolutions-20261203/verification.json)
 
+The finest harmonic fit measured a phase lag of 0.020835 radians.
+The blended face-gradient trial reduced the initial phase-rate
+error on 16³, then increased the full-period error from 50.51% to
+64.62% from the same initial conditions.
+[Measured initial rates and complete periods](../benchmarks/m2/alfven/README.md#blended-gradients-for-the-fixed-travelling-wave)
+
 The midpoint-frozen trajectory uses a private predictor and a shared
 affine path for the three physical refinements. Six REANA controls
 passed for the law, private prediction, rollback, stationary output,
@@ -28,6 +34,13 @@ uniform MHD state to $6.44\times10^{-15}$. Sharing immutable endpoint
 geometries removed 768 duplicate builds on the nested 1,792-step control
 without changing the checkpoint or flux words in the independent replay.
 [Midpoint controls and C03 reference](../benchmarks/m2/c03/README.md#state-dependent-mesh-motion)
+
+The four finer slab cases reached the limit on materialized clouds on
+their second macro step. The motion replay kept the original accepted
+prefix. The independent clock reader found 124 interior nodes where
+binary64 rounding splits a starting layer even though both endpoints
+and the regular grid keep the layers intact.
+[Midpoint temporal control and failure evidence](galaxy/MIDPOINT_FROZEN_MESH_MOTION_SPEC.md#6-uniform-slab-temporal-control)
 
 ## M2c checkpoint (2026-11-30, prescribed transport validation)
 

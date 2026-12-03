@@ -612,6 +612,15 @@ The blended gradient reduces the initial compact phase-rate error by
 trade-off on the same initial conditions.
 [Original rates, build and independent control results](../../../tests/reference/m2c_oblique_wave/c02-blended-face-rates-20261203/verification.json)
 
+The matched full periods passed the independent physical checks on
+the same initial state. The blended magnetic error was 64.62% of the
+wave amplitude, compared with 50.51% for compact traces. The fitted
+amplitude fell to 36.34% of the analytic value with the blend and
+49.41% with compact traces. The final phase lag grew from 0.319 to
+0.518 radians. The initial-rate improvement did not persist over the
+period. The blended profile remains a comparator at this scope.
+[Matched native, independent and harmonic full-period outputs](../../../tests/reference/m2c_oblique_wave/c02-blended-fixed-period-20261203/verification.json)
+
 ### Cost of the screened solve
 
 Each Krylov iteration in the screened induction solve applies the shared-face
