@@ -1342,3 +1342,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **20:42:31 · Orca (logged)**
 
 > what stage are we? review and show what left to run 32^3 DM only  cosmological box?
+
+**21:21:53 · Orca (logged)**
+
+> can u parallize and prioritize speed up: Speed up Voronoi tessellation first.

@@ -437,9 +437,12 @@ impl HalfSpaceOracle3 {
         let cloud = IndexedPeriodicFaces3::new(domain, sites)?;
         let work = cloud.clipping(support.is_some());
         let mut assembly = assembly::PeriodicAssembly::default();
+        // Give each worker several independent owners before the ordered
+        // assembly barrier. Clipping budgets vary substantially by owner.
+        let batch = NonZeroUsize::new(crate::parallel::team_size().saturating_mul(4)).unwrap();
         crate::parallel::visit_ordered(
             cloud.sites.len(),
-            NonZeroUsize::new(crate::parallel::team_size()).unwrap(),
+            batch,
             NonZeroUsize::MIN,
             |owner| {
                 let mut piece = OwnerAssembly::default();

@@ -1,6 +1,7 @@
 use super::exact::{D, Point, det, dot};
 use super::{FaceKey3, GeometryError3, Image3};
 use std::cmp::Ordering;
+use std::collections::{BTreeMap, btree_map::Entry};
 
 type Result<T> = std::result::Result<T, GeometryError3>;
 pub(crate) const MAX_FACES: usize = 256;
@@ -300,11 +301,23 @@ pub(super) fn clip(
 ) -> Result<()> {
     budget.planes += 1;
     let plane = &planes[new];
+    // Every copy with the same defining triple represents the intersection
+    // of the same three immutable planes. Different triples can share an
+    // exact point, but they do not have to share a cache entry.
+    let mut signs = BTreeMap::new();
     let mut outside = false;
     let mut contact = false;
     for face in faces.iter_mut() {
         for vertex in &mut face.vertices {
-            match plane.side(&vertex.point, budget)? {
+            let sign = match signs.entry(vertex.defining) {
+                Entry::Vacant(entry) => *entry.insert(plane.side(&vertex.point, budget)?),
+                Entry::Occupied(entry) => {
+                    // Retain the logical predicate accounting for cached queries.
+                    budget.tick()?;
+                    *entry.get()
+                }
+            };
+            match sign {
                 1 => outside = true,
                 0 => {
                     vertex.add_support(new)?;
@@ -327,8 +340,10 @@ pub(super) fn clip(
         for a in 0..face.vertices.len() {
             let left = &face.vertices[a];
             let right = &face.vertices[(a + 1) % face.vertices.len()];
-            let sl = plane.side(&left.point, budget)?;
-            let sr = plane.side(&right.point, budget)?;
+            budget.tick()?;
+            budget.tick()?;
+            let sl = signs[&left.defining];
+            let sr = signs[&right.defining];
             if sl <= 0 {
                 kept.push(left.clone());
                 if sl == 0 {
@@ -434,4 +449,65 @@ pub(super) fn validate(
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::cell::Cell;
+
+    struct CountedPlane {
+        normal: [D; 3],
+        offset: D,
+        calls: Cell<usize>,
+    }
+
+    impl CountedPlane {
+        fn new(normal: [f64; 3], offset: f64) -> Self {
+            Self {
+                normal: normal.map(D::from_f64),
+                offset: D::from_f64(offset),
+                calls: Cell::new(0),
+            }
+        }
+    }
+
+    impl Halfspace for CountedPlane {
+        fn normal(&self) -> &[D; 3] {
+            &self.normal
+        }
+
+        fn offset(&self) -> &D {
+            &self.offset
+        }
+
+        fn side(&self, point: &Point, budget: &mut Budget) -> Result<i8> {
+            self.calls.set(self.calls.get() + 1);
+            budget.tick()?;
+            Ok(dot(&self.normal, &point.numerator)?
+                .sub(&self.offset.mul(&point.denominator)?)?
+                .sign())
+        }
+    }
+
+    #[test]
+    fn shared_vertex_signs_are_reused_for_a_cut_and_a_contact() {
+        for (height, expected_faces, contact) in [(0.75, 7, 0), (1.5, 6, 1)] {
+            let mut planes: Vec<_> = (0..6)
+                .map(|index| {
+                    let mut normal = [0.0; 3];
+                    normal[index / 2] = if index % 2 == 0 { -1.0 } else { 1.0 };
+                    CountedPlane::new(normal, 0.5)
+                })
+                .collect();
+            planes.push(CountedPlane::new([1.0; 3], height));
+            let mut budget = Budget::default();
+            let mut faces = initial_box(&planes, &mut budget).unwrap();
+            clip(&mut faces, 6, &planes, &mut budget).unwrap();
+            assert_eq!(planes[6].calls.get(), 8);
+            assert_eq!(budget.contacts, contact);
+            assert_eq!(faces.len(), expected_faces);
+            validate(&faces, &planes, &mut budget).unwrap();
+        }
+    }
 }
