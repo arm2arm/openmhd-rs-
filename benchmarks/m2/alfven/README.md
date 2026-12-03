@@ -732,6 +732,18 @@ phase lag before advancing this variant to finer runs. The registered
 spatial order and finest-field limits apply to any subsequent ladder.
 [Measured compact baseline](../../../tests/reference/m2c_oblique_wave/c02-fixed-phase-samples-20261203/verification.json)
 
+All three native REANA controls passed for the volume-weighted defect,
+checkpoint/restart of the new method and the original restart. The
+fixed $16^3$ period passed its separate physical review with zero face
+fallbacks. The magnetic field error fell from 50.51% to 49.12% of the
+analytic wave amplitude, and the final magnetic phase lag fell from
+0.31896 to 0.20337 radians. The fitted amplitude ratio moved from
+0.49412 to 0.48106. The phase improvement was sufficient to reduce the
+full-field error on this coarse mesh. The reviewed period supplied the
+$16^3$ endpoint for the ladder, and the $8^3$, $32^3$ and $64^3$
+workflows were released separately at the original resource declarations.
+[Actual REANA controls, physical review and ladder release](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/verification.json)
+
 ### Cost of the screened solve
 
 Each Krylov iteration in the screened induction solve applies the shared-face

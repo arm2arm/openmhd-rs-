@@ -37,6 +37,13 @@ byte. On the compact trajectory the sampled realized phase error is
 The remaining −0.24875 radians motivates a separate residual-correction
 comparison. [Complete replays and phase budget](../benchmarks/m2/alfven/README.md#phase-through-the-fixed-travelling-period)
 
+A second application of the screened solve to the remaining target defect
+passed the fixed $16^3$ full-period screen. Magnetic error fell from 50.51%
+to 49.12%, and phase lag fell from 0.319 to 0.203 radians. The same build
+passed the three native controls, including checkpoint replay. The remaining
+three fixed-wave resolutions are released for the original convergence and
+finest-error gates. [Physical review and registered ladder](../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/verification.json)
+
 The midpoint-frozen trajectory uses a private predictor and a shared
 affine path for the three physical refinements. Six REANA controls
 passed for the law, private prediction, rollback, stationary output,
