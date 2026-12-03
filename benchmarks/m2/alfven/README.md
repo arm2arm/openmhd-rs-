@@ -1785,6 +1785,27 @@ at $8^3$, and from 60.86 to 64.93 seconds at $16^3$. Median child CPU
 time changed by about 1% at both sizes. The development branch reverted
 the filter after the larger comparison. [Matched filter trials and exact saved-state check](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-distance-filter.json)
 
+### Direct accumulation of aligned dyadic limbs
+
+Exact sums and differences read limbs from the two input significands
+at their aligned positions and accumulate directly in the result. The
+REANA controls checked signed integer references, carry and alignment
+limits, binary64 rounding, clipped polygons, periodic images and
+threaded geometry. All 15 controls passed.
+
+The medians below use eight threads and two trials per build on each
+recorded mesh. The baseline uses the tighter periodic cover. Each
+pair reproduced the scientific stage records. A separate $8^3$ replay
+against the original tessellator reproduced the saved scientific state.
+
+| Mesh | Baseline tessellation | Direct-accumulation tessellation | Baseline native run | Direct-accumulation native run |
+| --- | ---: | ---: | ---: | ---: |
+| $8^3$ | 10.72 s | 10.12 s | 18.45 s | 17.40 s |
+| $16^3$ | 18.77 s | 15.89 s | 34.01 s | 29.51 s |
+
+Median child CPU time on $16^3$ fell from 157.11 to 133.58 seconds.
+[Paired trials, arithmetic controls and saved-state evidence](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-virtual-dyadic.json)
+
 ### Parallel shared-face experiment
 
 The indexed tessellator stages matched owner polygons in bounded batches.
