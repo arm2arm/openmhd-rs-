@@ -131,7 +131,7 @@ def prepare_run(inputs, selected, directory):
 def initial(inputs):
     selected = json.loads((inputs / "case.json").read_bytes())
     name, n = selected["fixture"], selected["n"]
-    if name not in FIXTURES or type(n) is not int or n not in (8, 16, 32):
+    if name not in FIXTURES or type(n) is not int or n not in (8, 16, 32, 64):
         raise ValueError("expected one registered C03 Cartesian initialization")
     target = prepare_run(inputs, selected, "initial")
     argv = ["./athena", "-i", "athinput.initial", f"problem/fixture={name}",
