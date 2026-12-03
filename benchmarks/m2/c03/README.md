@@ -364,3 +364,13 @@ passed for stationary output words, exact restart and the existing
 certified event trial. State-dependent convergence, actual topology
 coverage and the full physical benchmarks still require their registered evidence.
 [Build and six independent REANA controls](../../../tests/reference/m2c_oblique_wave/c02-midpoint-90662cbb37/verification.json)
+
+The next acceptance-path control starts 27 periodic generators on a
+nonuniform Cartesian product with uniform density, pressure and nonzero
+three-component magnetic field. The independent slab reference places
+each face halfway between its two generators and evaluates the motion
+law from those widths and centroid offsets. Over a macro interval of
+`1/256`, require the committed generator positions, cell volumes and
+primitive values to agree with the reference within `1e-10` in code
+units. The three dyadic branches must cover the whole interval and the
+accepted state must reproduce the reviewed finest checkpoint.

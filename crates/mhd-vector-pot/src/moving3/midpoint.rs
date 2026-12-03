@@ -426,4 +426,158 @@ mod tests {
         assert_eq!(observed, ["prediction", "path", "physical"]);
         assert_eq!(sim.checkpoint_bytes(b"midpoint-rejection").unwrap(), before);
     }
+
+    #[test]
+    fn midpoint_frozen_path_commits_nonuniform_motion_and_preserves_uniform_mhd() {
+        use moving_mesh::three_d::fit::SampleKey3;
+
+        const DURATION: f64 = 1. / 256.;
+        const TOLERANCE: f64 = 1e-10;
+        const CHECKPOINT: &[u8] = b"midpoint-uniform-slab";
+        let columns = [1. / 16., 5. / 16., 11. / 16.];
+        let transverse = [1. / 8., 3. / 8., 5. / 8.];
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1., 0.75, 0.75],
+            boundary: Boundary3::Periodic,
+        };
+        let sites: Vec<_> = (0..27)
+            .map(|i| Generator3 {
+                id: SampleKey3::from_words(303, i as u64, Image3::ZERO).owner,
+                position: [columns[i % 3], transverse[(i / 3) % 3], transverse[i / 9]],
+                winding: Image3::ZERO,
+            })
+            .collect();
+        let gas = Primitive {
+            density: 1.,
+            velocity: [0.; 3],
+            pressure: 0.5,
+            magnetic: [1.; 3],
+        };
+        let model = Model3 {
+            eos: IdealGas::new(2.).unwrap(),
+            mean_field: gas.magnetic,
+            reference_velocity: gas.velocity,
+            field_scale: 2.,
+        };
+        let mut sim = PeriodicMhd3::from_conserved_integrals_with_methods(
+            domain,
+            &sites,
+            sites.iter().map(|g| (g.id, [0.; 3])).collect(),
+            model,
+            CoupledMethods3 {
+                magnetic: MagneticReconstruction3::PeriodicMetric,
+                ..CoupledMethods3::default()
+            },
+            |geometry, owner| {
+                let volume = geometry.cell(owner)?.volume;
+                Ok(CellState3 {
+                    conserved: model.eos.conservative(gas)?.map(|q| q * volume),
+                    potential: [0.; 3],
+                    phi: 0.,
+                })
+            },
+        )
+        .unwrap();
+
+        // The Cartesian product makes each x face the midpoint of two
+        // neighbouring x coordinates. The transverse area is exactly 1/16.
+        // Uniform rho, p and B give a signal speed of exactly 2.
+        let slab = |x: [f64; 3], i: usize| {
+            let left = (x[i] - x[(i + 2) % 3]).rem_euclid(1.);
+            let right = (x[(i + 1) % 3] - x[i]).rem_euclid(1.);
+            ((left + right) / 32., (right - left) / 4.)
+        };
+        let reference_velocity = |x, i| {
+            let (volume, offset) = slab(x, i);
+            0.5 * offset / (volume.powf(2. / 3.) + offset * offset).sqrt()
+        };
+        let initial_velocity = std::array::from_fn::<_, 3, _>(|i| reference_velocity(columns, i));
+        let middle = std::array::from_fn(|i| columns[i] + (DURATION / 2.) * initial_velocity[i]);
+        let frozen_velocity = std::array::from_fn::<_, 3, _>(|i| reference_velocity(middle, i));
+        let end = std::array::from_fn(|i| columns[i] + DURATION * frozen_velocity[i]);
+        assert!((end[0] - columns[0] - DURATION * initial_velocity[0]).abs() > 1e-8);
+
+        let clock = DyadicClock3::new(sim.time(), DURATION, 1.).unwrap();
+        let before = sim.geometry().epoch();
+        let mut observed = [0; 3];
+        let mut reviewed_checkpoint = None;
+        let report = sim
+            .review_and_commit_midpoint_frozen(
+                clock,
+                CASE_LIMITS,
+                MeshMotionLaw3::CentroidRegularized,
+                |entry| {
+                    if let MidpointObservation3::PhysicalStep { level, step, state } = entry {
+                        assert_eq!(step.interval.end.time_arg.to_bits(), state.time().to_bits());
+                        observed[usize::from(level - 8)] += 1;
+                    }
+                    Ok(())
+                },
+                |prediction, refinement, fine| {
+                    assert_eq!(prediction.stage.elapsed_arg, DURATION / 2.);
+                    assert_eq!(fine.time(), DURATION);
+                    assert!(refinement.within_candidate_tolerance);
+                    let mut position_error = 0_f64;
+                    let mut volume_error = 0_f64;
+                    let mut gas_error = 0_f64;
+                    for (i, ((cell, &q), site)) in fine
+                        .geometry()
+                        .cells()
+                        .iter()
+                        .zip(fine.primitives())
+                        .zip(&sites)
+                        .enumerate()
+                    {
+                        let col = i % 3;
+                        assert_eq!(cell.generator.id, site.id);
+                        assert_eq!(cell.generator.winding, Image3::ZERO);
+                        let mut expected = site.position;
+                        expected[0] = end[col];
+                        for (actual, want) in cell.generator.position.into_iter().zip(expected) {
+                            position_error = position_error.max((actual - want).abs());
+                        }
+                        volume_error = volume_error.max((cell.volume - slab(end, col).0).abs());
+                        for (actual, want) in q
+                            .magnetic
+                            .into_iter()
+                            .zip(gas.magnetic)
+                            .chain(q.velocity.into_iter().zip(gas.velocity))
+                            .chain([(q.pressure, gas.pressure), (q.density, gas.density)])
+                        {
+                            assert!(actual.is_finite());
+                            gas_error = gas_error.max((actual - want).abs());
+                        }
+                        assert!(
+                            (prediction.frozen_velocity[&site.id][0] - frozen_velocity[col]).abs()
+                                <= TOLERANCE
+                        );
+                    }
+                    println!(
+                        "accepted slab endpoint position_error={position_error:e} \
+                         volume_error={volume_error:e} primitive_error={gas_error:e}"
+                    );
+                    assert!(position_error <= TOLERANCE && volume_error <= TOLERANCE);
+                    assert!(gas_error <= TOLERANCE);
+                    reviewed_checkpoint = Some(fine.checkpoint_bytes(CHECKPOINT)?);
+                    Ok(())
+                },
+            )
+            .unwrap();
+        assert_ne!(sim.geometry().epoch(), before);
+        assert_eq!(sim.time(), DURATION);
+        assert_eq!(
+            observed,
+            report.physical.branches.map(|branch| {
+                assert_eq!(branch.end_tick, clock.ticks());
+                assert!(branch.intervals >= (1 << branch.level));
+                branch.intervals
+            })
+        );
+        println!("slab physical intervals={observed:?}");
+        assert_eq!(
+            sim.checkpoint_bytes(CHECKPOINT).unwrap(),
+            reviewed_checkpoint.unwrap()
+        );
+    }
 }
