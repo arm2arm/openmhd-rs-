@@ -808,6 +808,21 @@ moving-face ledger and captured rigid GCL regression also passed.
 [Screened curl](../../../crates/mhd-vector-pot/src/moving3/projection.rs) ·
 [Four original controls](../../../tests/reference/m2c_oblique_wave/c02-screen-parallel-068c4741cd/verification.json)
 
+A screened solve now reuses the weighted curl, normal-action and
+preconditioned-residual work vectors across its Krylov iterations. The
+row, transpose and scalar reduction orders are unchanged. Four separate
+REANA controls passed, including an independently accumulated normal
+action and two restart controls. In the paired fixed-mesh trials, both
+executables reproduced the original science words through four accepted
+steps.
+
+| Fixed mesh | Median baseline Heun time | Median reused-buffer Heun time |
+| --- | ---: | ---: |
+| Jittered $16^3$ | 19.81 s | 16.28 s |
+| Regular $32^3$ | 27.61 s | 25.68 s |
+
+[Matched trials and exact control results](../../../tests/reference/m2c_oblique_wave/c02-screen-buffer-20261203/verification.json)
+
 ### Short runs for thread and resource calibration
 
 The coupled stages compute cell fits, gradients, limited traces and face
