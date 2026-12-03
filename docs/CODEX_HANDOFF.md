@@ -24,6 +24,13 @@ error on 16³, then increased the full-period error from 50.51% to
 64.62% from the same initial conditions.
 [Measured initial rates and complete periods](../benchmarks/m2/alfven/README.md#blended-gradients-for-the-fixed-travelling-wave)
 
+The wide-mean and compact-jump reconstruction reduced the initial phase
+rate error from 2.20483 to 0.75649 on the same initial cells. Its initial
+amplitude rate stayed near −1.65. The complete period increased the
+magnetic error from 50.51% to 62.94% and therefore missed its screen for
+finer runs. Both the magnetic and velocity harmonics lagged further.
+[Face-pair comparison and archived results](../benchmarks/m2/alfven/README.md#wide-face-mean-with-a-compact-jump)
+
 The midpoint-frozen trajectory uses a private predictor and a shared
 affine path for the three physical refinements. Six REANA controls
 passed for the law, private prediction, rollback, stationary output,

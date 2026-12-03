@@ -651,6 +651,21 @@ The period must pass the existing physical checks and reduce the final
 field error before release of a finer ladder. The registered order of 1.8
 and finest-field error of 2% still govern that ladder.
 
+The compact replay reproduced the previous rate output byte for byte.
+The new reconstruction moved the initial absolute phase-rate error from
+2.20483 to 0.75649, and the total amplitude rate moved from −1.65004 to
+−1.64912. Both independent comparisons matched all 4,096 initial cells
+and found zero fallbacks. The initial screen therefore released one
+full period.
+
+The independent period review passed its physical checks with zero
+fallbacks. The final magnetic error was 62.94% of the analytic wave
+amplitude, versus 50.51% in the compact period. The fitted amplitude
+ratio rose from 0.49412 to 0.51267. The final magnetic phase lag grew
+from 0.31896 to 0.69442 radians, and the velocity lag grew from 0.24324
+to 0.55153 radians. The comparison missed the full-period screen for
+finer runs. [Initial rates, full period and harmonic fit](../../../tests/reference/m2c_oblique_wave/c02-wide-center-compact-jump-20261203/verification.json)
+
 ### Cost of the screened solve
 
 Each Krylov iteration in the screened induction solve applies the shared-face
