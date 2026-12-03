@@ -1453,6 +1453,16 @@ scientific output byte in 50.99 seconds, with 42.78 seconds in the Heun
 advance across all 128 steps.
 [Paired wall times, CPU times and full fixed replay](../../../tests/reference/m2c_oblique_wave/c02-rigid-thread-cost-20261203/verification.json)
 
+Replaying the actual rigid step sizes reproduced the recorded final
+generator positions and winding counters exactly. The anchored covering
+grid used four bins per axis on 92 of 128 accepted steps because some
+finer boxes were empty. A translated partition had an occupied box at
+every location on the eight-bin grid throughout the replay. At step 41,
+the anchored fine grid occupied 490 of 512 boxes, while shifting the
+cover around the first owner occupied all 512. The stored step-41 catalog
+gives both cover methods the same rounded geometry.
+[Exact occupancy replay and late geometry fixture](../../../tests/reference/m2c_oblique_wave/c02-rigid-bin-occupancy-20261203/verification.json)
+
 ### Stationary geometry reuse
 
 A fixed-mesh step can retain its validated geometry, polygon rates, curl,
