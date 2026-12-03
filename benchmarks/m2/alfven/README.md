@@ -1519,6 +1519,16 @@ Median total tessellation time fell from 208.79 to 42.38 seconds. A
 separate full-period replay checks the original wave from its initial state.
 [Translated-cover controls and late-geometry comparison](../../../tests/reference/m2c_oblique_wave/c02-shifted-cover-late-replay-20261203/verification.json)
 
+The translated cover reproduced all 6,592,543 bytes of the complete
+independently reviewed travelling-wave trace at $8^3$ and cap $T/128$.
+Across its 128 accepted steps, tessellation took 549.84 seconds. The
+timed baseline used 2,726.59 seconds for tessellation. Total native
+times were 588.62 and 2,766.49 seconds in separate four-CPU allocations.
+The replicated science and full-period timings support running the
+standing wave at both caps and the travelling wave at $T/256$ on the
+same optimized executable.
+[Complete replay and registered case releases](../../../tests/reference/m2c_oblique_wave/c02-shifted-cover-full-rigid-period-20261203/verification.json)
+
 ### Stationary geometry reuse
 
 A fixed-mesh step can retain its validated geometry, polygon rates, curl,

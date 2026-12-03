@@ -1,0 +1,1737 @@
+{
+  "accepted_steps": 128,
+  "allocation_comparison": "separate four-CPU REANA allocations; use the late paired trial for same-allocation performance",
+  "archive": {
+    "bytes": 25815,
+    "members": {
+      "additional-rigid-cases/n8-jitter-rigid-standing-128/plan.json": {
+        "bytes": 724,
+        "sha256": "02ab5d760e1770d8483fe8b8c112f5299469df44b561570145a3b09719699d15"
+      },
+      "additional-rigid-cases/n8-jitter-rigid-standing-128/stage/case.json": {
+        "bytes": 833,
+        "sha256": "91998010b6dfe1ab41e98c5ae93579cfe8959384fcd6848c90ade83eb045021d"
+      },
+      "additional-rigid-cases/n8-jitter-rigid-standing-256/plan.json": {
+        "bytes": 724,
+        "sha256": "94be75ed627129fe5e25a220c588e44d54badbee9c8f332d7fd4b34c6157a570"
+      },
+      "additional-rigid-cases/n8-jitter-rigid-standing-256/stage/case.json": {
+        "bytes": 833,
+        "sha256": "47c280983a61dda2cd29c494b11120ac02cd2aec08e85632349ac3613281b089"
+      },
+      "additional-rigid-cases/n8-jitter-rigid-travelling-256/plan.json": {
+        "bytes": 724,
+        "sha256": "cbbf29e0b0becadaf65532817756f29e9d45a83d255a526a4c04b0c2337a0f59"
+      },
+      "additional-rigid-cases/n8-jitter-rigid-travelling-256/stage/case.json": {
+        "bytes": 837,
+        "sha256": "7bacbd8c98a3ae7efbaf7f9a8bec796f15c4f61005094d5e01f8f35adf2b485f"
+      },
+      "additional-rigid-cases/release.json": {
+        "bytes": 9810,
+        "sha256": "2ecd2bd57078d9ead2a69e79cf32d3a83c889be4fbeb45b0a4c5a51232d1bcbb"
+      },
+      "original/native.json": {
+        "bytes": 2731,
+        "sha256": "1c98a4aa7edea8dae14ec81a0109e644a536eb655033030f35e65d734522889b"
+      },
+      "original/verified.json": {
+        "bytes": 3838,
+        "sha256": "4edfabf4eb28d909fc7b5a7ac8bb01b1d1499f82c861f10b382b0b8c9118fff8"
+      },
+      "shifted-cover/capture.json": {
+        "bytes": 3096,
+        "sha256": "48bb975acd513c6fe92d60926a7a5f62c608aa6e2f014fcb684239ad26754cdf"
+      },
+      "shifted-cover/plan.json": {
+        "bytes": 813,
+        "sha256": "2455de8d6c459cade5f0f81e61ebb8ab8fcebb869aa16109ddb45f57130f1d09"
+      },
+      "shifted-cover/release.json": {
+        "bytes": 2228,
+        "sha256": "b374e98a2fe8b6d739218b81d62277c0f65fcdbb0276f9741704e8850b7e15c0"
+      },
+      "shifted-cover/stage/case.json": {
+        "bytes": 858,
+        "sha256": "6c4d0c5eb50ad756d4ed35c95f2c2003f1d8ad6f5bc68d492da46e7ba708af6a"
+      },
+      "shifted-cover/state/inputs.json": {
+        "bytes": 1265,
+        "sha256": "3a54050b95fe6a0f4519c0c4e919c9dbccabda7122c9b85e1870a30050a78f7a"
+      },
+      "shifted-cover/state/outputs/result.json": {
+        "bytes": 1883,
+        "sha256": "788a335f2e3301164708e42478514f250fd2974dfd5d5f005a5ade992d881bea"
+      },
+      "shifted-cover/state/outputs/stderr.txt": {
+        "bytes": 10931,
+        "sha256": "44c047236bbb451d967a0eed1cb40010a2f2c06fcfde2bf668a66f1c7e123bb1"
+      },
+      "shifted-cover/state/result.json": {
+        "bytes": 563,
+        "sha256": "a1eab6da306bef06364fca7747baa5f0d2c68cd1cd3259b33f9659f9094f32d2"
+      },
+      "shifted-cover/state/terminal.json": {
+        "bytes": 223,
+        "sha256": "15951a89ed0e11bb429107f573a7db53a27062a28cef3ec7ec98dbbd72a8a7f1"
+      },
+      "shifted-cover/state/verified-start.json": {
+        "bytes": 341,
+        "sha256": "01b65fb0aaa7847fa55d10ac2446f41724365319ed23ad2ee604630cb64e03b5"
+      },
+      "shifted-cover/verified.json": {
+        "bytes": 23265,
+        "sha256": "4706deca8ce5c74820df77f9a9cac0ce38d565e1915b44a2c46391f979752ebf"
+      },
+      "timed-baseline/capture.json": {
+        "bytes": 3090,
+        "sha256": "3d807d1ac9cd2078f2f0de74ddd6b1d372d1fb3d6f606cc3624944ee433f9abc"
+      },
+      "timed-baseline/plan.json": {
+        "bytes": 813,
+        "sha256": "eab18dff740cb82fd35e5eea03ec981fd5083728ed97ef75a4ec580e1e974c95"
+      },
+      "timed-baseline/release.json": {
+        "bytes": 2105,
+        "sha256": "d9792f11327aede1338707d06153cafdd95613570536aa3b4ac3a85e12dbf315"
+      },
+      "timed-baseline/stage/case.json": {
+        "bytes": 858,
+        "sha256": "4047a71e9ff111eb5f1a7a25e572abefab062ffb485cd536baab5fc97fe8b844"
+      },
+      "timed-baseline/state/inputs.json": {
+        "bytes": 1265,
+        "sha256": "e46bd95b1c6b14dafa71b34617a2926c3a0f2e86dedd06621e05871d7e0ea4a8"
+      },
+      "timed-baseline/state/outputs/result.json": {
+        "bytes": 1884,
+        "sha256": "bede9a8995904fa7bcb413bc61b9de72e9c811d992c2abf298de10aa38d61b8a"
+      },
+      "timed-baseline/state/outputs/stderr.txt": {
+        "bytes": 10931,
+        "sha256": "73369947f1e97cb68393300fb402afdf089a09e817ce7003f03f78311a10d6dd"
+      },
+      "timed-baseline/state/result.json": {
+        "bytes": 556,
+        "sha256": "37926e50d6245e8a2f1c5d6d3f53f945d150ceaed8ba9d276d013f390b9dba03"
+      },
+      "timed-baseline/state/terminal.json": {
+        "bytes": 209,
+        "sha256": "9d9d059d17176638ba4a8c35931ab2608103cf360e99d3cf3bec30fa4c6b4ed5"
+      },
+      "timed-baseline/state/verified-start.json": {
+        "bytes": 335,
+        "sha256": "b2f61994cf314af557dac5de31534227e3a743fb5ab3188086ff7204db7a9155"
+      },
+      "timed-baseline/verified.json": {
+        "bytes": 23333,
+        "sha256": "a028896b6f3cd5d31193668c93e1c8f1ffb9299bb8594a543d8057e53f7dceb3"
+      }
+    },
+    "sha256": "8d521bbbeb9ef399769e77cc3a2443caa905b17e4992264ba5697b7504054833"
+  },
+  "case": "8³ rigid jittered travelling wave at T/128",
+  "exact_full_period_trace": {
+    "bytes": 6592543,
+    "sha256": "9b55bcbe1c44170e56a4dabd9c5e5dca92ce312ae9fc35bc7be3136040a11a88"
+  },
+  "independent_review": "1ebd0050-01bd-4748-9645-eb03f15f35ab",
+  "new_rows": {
+    "n8-jitter-rigid-standing-128": "openmhd-c02-shifted-rigid-wave-91998010b6df.1",
+    "n8-jitter-rigid-standing-256": "openmhd-c02-shifted-rigid-wave-47c280983a61.1",
+    "n8-jitter-rigid-travelling-256": "openmhd-c02-shifted-rigid-wave-7bacbd8c98a3.1"
+  },
+  "original": "caf27b45-3508-42a8-bc92-eeae112fc3a7",
+  "timed_cases": {
+    "shifted-cover": {
+      "original": "caf27b45-3508-42a8-bc92-eeae112fc3a7",
+      "phases": {
+        "initial_seconds": 2.731060958,
+        "maximum_step": 80,
+        "maximum_step_seconds": 9.854623294,
+        "measured_native_seconds": 588.6226547758561,
+        "medians": {
+          "geometry_operators": 0.19487946750000001,
+          "heun_advance": 0.0845740385,
+          "path_preparation": 0.0008180945000000001,
+          "tessellation": 4.1608899565
+        },
+        "phase_seconds": [
+          {
+            "geometry_operators": 0.173489412,
+            "heun_advance": 0.085026246,
+            "path_preparation": 5.1851e-05,
+            "tessellation": 2.332689384
+          },
+          {
+            "geometry_operators": 0.161719356,
+            "heun_advance": 0.069329106,
+            "path_preparation": 0.000102311,
+            "tessellation": 2.686655209
+          },
+          {
+            "geometry_operators": 0.172683302,
+            "heun_advance": 0.076896162,
+            "path_preparation": 0.000139761,
+            "tessellation": 3.149323569
+          },
+          {
+            "geometry_operators": 0.178504989,
+            "heun_advance": 0.069981453,
+            "path_preparation": 0.000138851,
+            "tessellation": 3.655341237
+          },
+          {
+            "geometry_operators": 0.194594324,
+            "heun_advance": 0.073988679,
+            "path_preparation": 0.000132912,
+            "tessellation": 3.843396475
+          },
+          {
+            "geometry_operators": 0.177147223,
+            "heun_advance": 0.070711222,
+            "path_preparation": 0.000221273,
+            "tessellation": 4.582759442
+          },
+          {
+            "geometry_operators": 0.178608533,
+            "heun_advance": 0.076051539,
+            "path_preparation": 0.000155542,
+            "tessellation": 4.351770718
+          },
+          {
+            "geometry_operators": 0.183664931,
+            "heun_advance": 0.075119628,
+            "path_preparation": 0.000169842,
+            "tessellation": 4.742498862
+          },
+          {
+            "geometry_operators": 0.185746665,
+            "heun_advance": 0.076159399,
+            "path_preparation": 0.000338004,
+            "tessellation": 4.76570848
+          },
+          {
+            "geometry_operators": 0.183748632,
+            "heun_advance": 0.078220943,
+            "path_preparation": 0.000319094,
+            "tessellation": 5.180343328
+          },
+          {
+            "geometry_operators": 0.178516682,
+            "heun_advance": 0.076357442,
+            "path_preparation": 0.000403344,
+            "tessellation": 4.22365011
+          },
+          {
+            "geometry_operators": 0.192442273,
+            "heun_advance": 0.076456883,
+            "path_preparation": 0.000223163,
+            "tessellation": 4.12501647
+          },
+          {
+            "geometry_operators": 0.190919235,
+            "heun_advance": 0.07879155,
+            "path_preparation": 0.000336314,
+            "tessellation": 4.025341699
+          },
+          {
+            "geometry_operators": 0.17663972,
+            "heun_advance": 0.085347126,
+            "path_preparation": 0.000389035,
+            "tessellation": 4.144034999
+          },
+          {
+            "geometry_operators": 0.191479861,
+            "heun_advance": 0.072637809,
+            "path_preparation": 0.000289353,
+            "tessellation": 4.10848754
+          },
+          {
+            "geometry_operators": 0.19044645,
+            "heun_advance": 0.077367964,
+            "path_preparation": 0.000527547,
+            "tessellation": 4.224022703
+          },
+          {
+            "geometry_operators": 0.196285807,
+            "heun_advance": 0.078555867,
+            "path_preparation": 0.000505496,
+            "tessellation": 4.319014131
+          },
+          {
+            "geometry_operators": 0.181895921,
+            "heun_advance": 0.081700303,
+            "path_preparation": 0.000829209,
+            "tessellation": 4.071700985
+          },
+          {
+            "geometry_operators": 0.195863382,
+            "heun_advance": 0.08574182,
+            "path_preparation": 0.000388935,
+            "tessellation": 4.22629989
+          },
+          {
+            "geometry_operators": 0.230523196,
+            "heun_advance": 0.11632962,
+            "path_preparation": 0.000735428,
+            "tessellation": 7.486050785
+          },
+          {
+            "geometry_operators": 0.179392606,
+            "heun_advance": 0.076911767,
+            "path_preparation": 0.001511238,
+            "tessellation": 7.389649898
+          },
+          {
+            "geometry_operators": 0.198062432,
+            "heun_advance": 0.078333833,
+            "path_preparation": 0.000707058,
+            "tessellation": 4.243005505
+          },
+          {
+            "geometry_operators": 0.223640597,
+            "heun_advance": 0.092119071,
+            "path_preparation": 0.00082796,
+            "tessellation": 4.076713339
+          },
+          {
+            "geometry_operators": 0.212768451,
+            "heun_advance": 0.090963369,
+            "path_preparation": 0.000731008,
+            "tessellation": 4.114182671
+          },
+          {
+            "geometry_operators": 0.19615003,
+            "heun_advance": 0.085562486,
+            "path_preparation": 0.001082273,
+            "tessellation": 4.120702675
+          },
+          {
+            "geometry_operators": 0.191548997,
+            "heun_advance": 0.098468924,
+            "path_preparation": 0.000715918,
+            "tessellation": 4.17137091
+          },
+          {
+            "geometry_operators": 0.199162694,
+            "heun_advance": 0.077922798,
+            "path_preparation": 0.000824569,
+            "tessellation": 4.127331913
+          },
+          {
+            "geometry_operators": 0.193113445,
+            "heun_advance": 0.077772806,
+            "path_preparation": 0.000714308,
+            "tessellation": 4.112284989
+          },
+          {
+            "geometry_operators": 0.19098252,
+            "heun_advance": 0.081160495,
+            "path_preparation": 0.000576507,
+            "tessellation": 4.296807645
+          },
+          {
+            "geometry_operators": 0.1979445,
+            "heun_advance": 0.07891806,
+            "path_preparation": 0.001188954,
+            "tessellation": 4.084515739
+          },
+          {
+            "geometry_operators": 0.190277632,
+            "heun_advance": 0.077299131,
+            "path_preparation": 0.000962361,
+            "tessellation": 4.509973691
+          },
+          {
+            "geometry_operators": 0.198330585,
+            "heun_advance": 0.090516413,
+            "path_preparation": 0.000516016,
+            "tessellation": 4.147464124
+          },
+          {
+            "geometry_operators": 0.190620977,
+            "heun_advance": 0.083416031,
+            "path_preparation": 0.000818719,
+            "tessellation": 4.221494957
+          },
+          {
+            "geometry_operators": 0.194369377,
+            "heun_advance": 0.080856616,
+            "path_preparation": 0.000639398,
+            "tessellation": 4.010862607
+          },
+          {
+            "geometry_operators": 0.239667442,
+            "heun_advance": 0.091921343,
+            "path_preparation": 0.000547007,
+            "tessellation": 4.28823862
+          },
+          {
+            "geometry_operators": 0.185753588,
+            "heun_advance": 0.07521429,
+            "path_preparation": 0.000576147,
+            "tessellation": 3.964194213
+          },
+          {
+            "geometry_operators": 0.209352032,
+            "heun_advance": 0.086091505,
+            "path_preparation": 0.000552427,
+            "tessellation": 4.187403964
+          },
+          {
+            "geometry_operators": 0.186465937,
+            "heun_advance": 0.088019908,
+            "path_preparation": 0.001001832,
+            "tessellation": 4.183157025
+          },
+          {
+            "geometry_operators": 0.190516683,
+            "heun_advance": 0.084194344,
+            "path_preparation": 0.00081806,
+            "tessellation": 8.941415192000001
+          },
+          {
+            "geometry_operators": 0.211045701,
+            "heun_advance": 0.083000729,
+            "path_preparation": 0.001241634,
+            "tessellation": 9.361324037
+          },
+          {
+            "geometry_operators": 0.193206554,
+            "heun_advance": 0.083951131,
+            "path_preparation": 0.000693568,
+            "tessellation": 3.97084129
+          },
+          {
+            "geometry_operators": 0.191358233,
+            "heun_advance": 0.083613157,
+            "path_preparation": 0.000751488,
+            "tessellation": 4.087272647
+          },
+          {
+            "geometry_operators": 0.191553096,
+            "heun_advance": 0.080722873,
+            "path_preparation": 0.000587526,
+            "tessellation": 4.039915509
+          },
+          {
+            "geometry_operators": 0.193899392,
+            "heun_advance": 0.082288052,
+            "path_preparation": 0.000295333,
+            "tessellation": 4.1447673720000004
+          },
+          {
+            "geometry_operators": 0.172739837,
+            "heun_advance": 0.085786742,
+            "path_preparation": 0.000656327,
+            "tessellation": 4.175267695
+          },
+          {
+            "geometry_operators": 0.202486979,
+            "heun_advance": 0.085242771,
+            "path_preparation": 0.000537686,
+            "tessellation": 4.103256732
+          },
+          {
+            "geometry_operators": 0.194381766,
+            "heun_advance": 0.084867917,
+            "path_preparation": 0.000691888,
+            "tessellation": 4.201943337
+          },
+          {
+            "geometry_operators": 0.211613865,
+            "heun_advance": 0.084962458,
+            "path_preparation": 0.001191673,
+            "tessellation": 4.060289757
+          },
+          {
+            "geometry_operators": 0.196875455,
+            "heun_advance": 0.085415943,
+            "path_preparation": 0.000749019,
+            "tessellation": 4.172954303
+          },
+          {
+            "geometry_operators": 0.193887691,
+            "heun_advance": 0.084539443,
+            "path_preparation": 0.001416116,
+            "tessellation": 4.058792
+          },
+          {
+            "geometry_operators": 0.189573541,
+            "heun_advance": 0.080848111,
+            "path_preparation": 0.000679628,
+            "tessellation": 4.222606895
+          },
+          {
+            "geometry_operators": 0.198912079,
+            "heun_advance": 0.076928095,
+            "path_preparation": 0.000555097,
+            "tessellation": 4.070050499
+          },
+          {
+            "geometry_operators": 0.207511758,
+            "heun_advance": 0.098271741,
+            "path_preparation": 0.000688338,
+            "tessellation": 4.156702996
+          },
+          {
+            "geometry_operators": 0.201910853,
+            "heun_advance": 0.083873415,
+            "path_preparation": 0.000590437,
+            "tessellation": 4.262893878
+          },
+          {
+            "geometry_operators": 0.204840947,
+            "heun_advance": 0.090036696,
+            "path_preparation": 0.00082735,
+            "tessellation": 4.267034786
+          },
+          {
+            "geometry_operators": 0.196909316,
+            "heun_advance": 0.091809336,
+            "path_preparation": 0.001285864,
+            "tessellation": 4.452279578
+          },
+          {
+            "geometry_operators": 0.188064134,
+            "heun_advance": 0.084976148,
+            "path_preparation": 0.000641468,
+            "tessellation": 4.084198772
+          },
+          {
+            "geometry_operators": 0.205695927,
+            "heun_advance": 0.092332342,
+            "path_preparation": 0.000914471,
+            "tessellation": 4.240831194
+          },
+          {
+            "geometry_operators": 0.194963503,
+            "heun_advance": 0.084866887,
+            "path_preparation": 0.001845341,
+            "tessellation": 4.052598279
+          },
+          {
+            "geometry_operators": 0.189916835,
+            "heun_advance": 0.080500477,
+            "path_preparation": 0.000376174,
+            "tessellation": 4.284138943
+          },
+          {
+            "geometry_operators": 0.193140093,
+            "heun_advance": 0.082021824,
+            "path_preparation": 0.000991202,
+            "tessellation": 4.178628755
+          },
+          {
+            "geometry_operators": 0.217448703,
+            "heun_advance": 0.098656955,
+            "path_preparation": 0.000772939,
+            "tessellation": 4.156118295
+          },
+          {
+            "geometry_operators": 0.198845209,
+            "heun_advance": 0.084608634,
+            "path_preparation": 0.001412447,
+            "tessellation": 4.226856469
+          },
+          {
+            "geometry_operators": 0.193475627,
+            "heun_advance": 0.090141067,
+            "path_preparation": 0.000659218,
+            "tessellation": 4.067135631
+          },
+          {
+            "geometry_operators": 0.204507814,
+            "heun_advance": 0.08688147,
+            "path_preparation": 0.001017162,
+            "tessellation": 4.118933017
+          },
+          {
+            "geometry_operators": 0.184621675,
+            "heun_advance": 0.089148896,
+            "path_preparation": 0.001301085,
+            "tessellation": 4.124216958
+          },
+          {
+            "geometry_operators": 0.179554626,
+            "heun_advance": 0.078420363,
+            "path_preparation": 0.000812539,
+            "tessellation": 4.154112972
+          },
+          {
+            "geometry_operators": 0.186812231,
+            "heun_advance": 0.080343383,
+            "path_preparation": 0.001083313,
+            "tessellation": 4.014955711
+          },
+          {
+            "geometry_operators": 0.197976539,
+            "heun_advance": 0.088383587,
+            "path_preparation": 0.00085195,
+            "tessellation": 4.361663781
+          },
+          {
+            "geometry_operators": 0.187179624,
+            "heun_advance": 0.083124297,
+            "path_preparation": 0.000660197,
+            "tessellation": 4.075920373
+          },
+          {
+            "geometry_operators": 0.20763703,
+            "heun_advance": 0.08687398,
+            "path_preparation": 0.001330985,
+            "tessellation": 4.054650077
+          },
+          {
+            "geometry_operators": 0.17202564,
+            "heun_advance": 0.078073339,
+            "path_preparation": 0.001893802,
+            "tessellation": 4.135817041
+          },
+          {
+            "geometry_operators": 0.194795432,
+            "heun_advance": 0.091727406,
+            "path_preparation": 0.000607747,
+            "tessellation": 4.203913215
+          },
+          {
+            "geometry_operators": 0.198869869,
+            "heun_advance": 0.079696597,
+            "path_preparation": 0.001666599,
+            "tessellation": 4.238390612
+          },
+          {
+            "geometry_operators": 0.195999116,
+            "heun_advance": 0.076952876,
+            "path_preparation": 0.001482257,
+            "tessellation": 4.062143414
+          },
+          {
+            "geometry_operators": 0.201038531,
+            "heun_advance": 0.088033637,
+            "path_preparation": 0.000742499,
+            "tessellation": 4.268700404
+          },
+          {
+            "geometry_operators": 0.203293437,
+            "heun_advance": 0.0892218,
+            "path_preparation": 0.001847351,
+            "tessellation": 3.992778942
+          },
+          {
+            "geometry_operators": 0.200584346,
+            "heun_advance": 0.094726303,
+            "path_preparation": 0.001379556,
+            "tessellation": 4.195498733
+          },
+          {
+            "geometry_operators": 0.207242912,
+            "heun_advance": 0.084924631,
+            "path_preparation": 0.001356975,
+            "tessellation": 3.993792264
+          },
+          {
+            "geometry_operators": 0.206852329,
+            "heun_advance": 0.089171939,
+            "path_preparation": 0.002015423,
+            "tessellation": 9.556583603
+          },
+          {
+            "geometry_operators": 0.197901795,
+            "heun_advance": 0.086668091,
+            "path_preparation": 0.000932251,
+            "tessellation": 4.140048632
+          },
+          {
+            "geometry_operators": 0.202770191,
+            "heun_advance": 0.091926082,
+            "path_preparation": 0.000813509,
+            "tessellation": 4.2824578859999995
+          },
+          {
+            "geometry_operators": 0.196478729,
+            "heun_advance": 0.098368616,
+            "path_preparation": 0.00169691,
+            "tessellation": 4.10788072
+          },
+          {
+            "geometry_operators": 0.200714678,
+            "heun_advance": 0.087668352,
+            "path_preparation": 0.000719438,
+            "tessellation": 4.136906196
+          },
+          {
+            "geometry_operators": 0.187504415,
+            "heun_advance": 0.07622446,
+            "path_preparation": 0.001149913,
+            "tessellation": 4.174238587
+          },
+          {
+            "geometry_operators": 0.202219265,
+            "heun_advance": 0.080919484,
+            "path_preparation": 0.000818129,
+            "tessellation": 4.308130293
+          },
+          {
+            "geometry_operators": 0.192991078,
+            "heun_advance": 0.082916797,
+            "path_preparation": 0.000625777,
+            "tessellation": 4.167303477
+          },
+          {
+            "geometry_operators": 0.18357402,
+            "heun_advance": 0.076710666,
+            "path_preparation": 0.001518628,
+            "tessellation": 4.268189201
+          },
+          {
+            "geometry_operators": 0.207239575,
+            "heun_advance": 0.090668594,
+            "path_preparation": 0.002186826,
+            "tessellation": 3.972146289
+          },
+          {
+            "geometry_operators": 0.209012006,
+            "heun_advance": 0.093096801,
+            "path_preparation": 0.001946802,
+            "tessellation": 4.085357672
+          },
+          {
+            "geometry_operators": 0.198012759,
+            "heun_advance": 0.083542211,
+            "path_preparation": 0.004187198,
+            "tessellation": 4.162177237
+          },
+          {
+            "geometry_operators": 0.199192033,
+            "heun_advance": 0.08952653,
+            "path_preparation": 0.001775061,
+            "tessellation": 4.159482065
+          },
+          {
+            "geometry_operators": 0.185359393,
+            "heun_advance": 0.083952336,
+            "path_preparation": 0.002673341,
+            "tessellation": 4.300121614
+          },
+          {
+            "geometry_operators": 0.18418998,
+            "heun_advance": 0.084857987,
+            "path_preparation": 0.001594389,
+            "tessellation": 4.159602676
+          },
+          {
+            "geometry_operators": 0.207057773,
+            "heun_advance": 0.086357714,
+            "path_preparation": 0.000983061,
+            "tessellation": 4.236191958
+          },
+          {
+            "geometry_operators": 0.188021044,
+            "heun_advance": 0.080565707,
+            "path_preparation": 0.000753959,
+            "tessellation": 4.237663845
+          },
+          {
+            "geometry_operators": 0.204269131,
+            "heun_advance": 0.083726933,
+            "path_preparation": 0.001351455,
+            "tessellation": 4.239149163
+          },
+          {
+            "geometry_operators": 0.196654864,
+            "heun_advance": 0.089936515,
+            "path_preparation": 0.000844339,
+            "tessellation": 4.049054604
+          },
+          {
+            "geometry_operators": 0.208762872,
+            "heun_advance": 0.091335901,
+            "path_preparation": 0.000879351,
+            "tessellation": 7.064770225
+          },
+          {
+            "geometry_operators": 0.187736861,
+            "heun_advance": 0.086088081,
+            "path_preparation": 0.00085517,
+            "tessellation": 6.947816379
+          },
+          {
+            "geometry_operators": 0.198345312,
+            "heun_advance": 0.083243809,
+            "path_preparation": 0.000749358,
+            "tessellation": 4.189794765
+          },
+          {
+            "geometry_operators": 0.197384731,
+            "heun_advance": 0.083886371,
+            "path_preparation": 0.000690008,
+            "tessellation": 4.152793883
+          },
+          {
+            "geometry_operators": 0.203735573,
+            "heun_advance": 0.085646571,
+            "path_preparation": 0.001176944,
+            "tessellation": 4.163973124
+          },
+          {
+            "geometry_operators": 0.202266657,
+            "heun_advance": 0.088460983,
+            "path_preparation": 0.000192172,
+            "tessellation": 4.245576988
+          },
+          {
+            "geometry_operators": 0.197298309,
+            "heun_advance": 0.081762887,
+            "path_preparation": 0.000710148,
+            "tessellation": 4.287427658
+          },
+          {
+            "geometry_operators": 0.184322081,
+            "heun_advance": 0.090792809,
+            "path_preparation": 0.000620688,
+            "tessellation": 4.049604834
+          },
+          {
+            "geometry_operators": 0.197752764,
+            "heun_advance": 0.084147893,
+            "path_preparation": 0.001915912,
+            "tessellation": 4.301928274
+          },
+          {
+            "geometry_operators": 0.191945848,
+            "heun_advance": 0.084762861,
+            "path_preparation": 0.000917651,
+            "tessellation": 4.105751357
+          },
+          {
+            "geometry_operators": 0.195521968,
+            "heun_advance": 0.09172886,
+            "path_preparation": 0.001091562,
+            "tessellation": 3.973748577
+          },
+          {
+            "geometry_operators": 0.197800145,
+            "heun_advance": 0.079980786,
+            "path_preparation": 0.001111553,
+            "tessellation": 4.924587894
+          },
+          {
+            "geometry_operators": 0.202505269,
+            "heun_advance": 0.099002694,
+            "path_preparation": 0.000772069,
+            "tessellation": 4.584996545
+          },
+          {
+            "geometry_operators": 0.183998127,
+            "heun_advance": 0.090152822,
+            "path_preparation": 0.000956381,
+            "tessellation": 4.377036974
+          },
+          {
+            "geometry_operators": 0.191646854,
+            "heun_advance": 0.077138754,
+            "path_preparation": 0.001410906,
+            "tessellation": 4.3034668719999996
+          },
+          {
+            "geometry_operators": 0.21045373,
+            "heun_advance": 0.086970936,
+            "path_preparation": 0.001970883,
+            "tessellation": 4.215872768
+          },
+          {
+            "geometry_operators": 0.186947731,
+            "heun_advance": 0.081631005,
+            "path_preparation": 0.001019162,
+            "tessellation": 3.878820448
+          },
+          {
+            "geometry_operators": 0.174328487,
+            "heun_advance": 0.102782087,
+            "path_preparation": 0.001159923,
+            "tessellation": 3.568700037
+          },
+          {
+            "geometry_operators": 0.204196619,
+            "heun_advance": 0.094723472,
+            "path_preparation": 0.001298064,
+            "tessellation": 3.269170212
+          },
+          {
+            "geometry_operators": 0.174709635,
+            "heun_advance": 0.073509091,
+            "path_preparation": 0.000822668,
+            "tessellation": 2.9066031260000003
+          },
+          {
+            "geometry_operators": 0.198870517,
+            "heun_advance": 0.090007774,
+            "path_preparation": 0.000790968,
+            "tessellation": 2.737412354
+          },
+          {
+            "geometry_operators": 0.185592174,
+            "heun_advance": 0.079373379,
+            "path_preparation": 0.002283512,
+            "tessellation": 2.327095826
+          },
+          {
+            "geometry_operators": 0.190460632,
+            "heun_advance": 0.100237696,
+            "path_preparation": 0.000629026,
+            "tessellation": 2.614932157
+          },
+          {
+            "geometry_operators": 0.201475812,
+            "heun_advance": 0.079430309,
+            "path_preparation": 0.001704447,
+            "tessellation": 3.150974585
+          },
+          {
+            "geometry_operators": 0.188270101,
+            "heun_advance": 0.080390359,
+            "path_preparation": 0.000575805,
+            "tessellation": 3.191481226
+          },
+          {
+            "geometry_operators": 0.173134001,
+            "heun_advance": 0.089234667,
+            "path_preparation": 0.001279782,
+            "tessellation": 3.583025007
+          },
+          {
+            "geometry_operators": 0.200842749,
+            "heun_advance": 0.088252944,
+            "path_preparation": 0.000725577,
+            "tessellation": 4.163794049
+          },
+          {
+            "geometry_operators": 0.195607298,
+            "heun_advance": 0.087359424,
+            "path_preparation": 0.001319176,
+            "tessellation": 4.261683096
+          },
+          {
+            "geometry_operators": 0.196472097,
+            "heun_advance": 0.089829183,
+            "path_preparation": 0.001768821,
+            "tessellation": 4.569259841
+          },
+          {
+            "geometry_operators": 0.178554682,
+            "heun_advance": 0.082151944,
+            "path_preparation": 0.001374686,
+            "tessellation": 4.457549977
+          }
+        ],
+        "summed_seconds": {
+          "geometry_operators": 24.890391028999993,
+          "heun_advance": 10.838051627000002,
+          "path_preparation": 0.12215405600000001,
+          "tessellation": 549.8413976319996
+        }
+      },
+      "review": "1ebd0050-01bd-4748-9645-eb03f15f35ab",
+      "source": "19a340c48424514dfb5f62318dfbd74f1b9b3a05",
+      "workflow": "872f9817-8122-4e40-bb4a-a3a3538ef962"
+    },
+    "timed-baseline": {
+      "original": "caf27b45-3508-42a8-bc92-eeae112fc3a7",
+      "phases": {
+        "initial_seconds": 3.027812925,
+        "maximum_step": 84,
+        "maximum_step_seconds": 38.82444036300001,
+        "measured_native_seconds": 2766.4883643500507,
+        "medians": {
+          "geometry_operators": 0.19328585850000002,
+          "heun_advance": 0.08170456400000001,
+          "path_preparation": 0.0006876580000000001,
+          "tessellation": 26.970846102
+        },
+        "phase_seconds": [
+          {
+            "geometry_operators": 0.178459893,
+            "heun_advance": 0.071953535,
+            "path_preparation": 5.7351e-05,
+            "tessellation": 2.436588014
+          },
+          {
+            "geometry_operators": 0.179697696,
+            "heun_advance": 0.068657118,
+            "path_preparation": 8.0961e-05,
+            "tessellation": 2.875715622
+          },
+          {
+            "geometry_operators": 0.177990397,
+            "heun_advance": 0.071875174,
+            "path_preparation": 0.000243803,
+            "tessellation": 3.083265015
+          },
+          {
+            "geometry_operators": 0.171983549,
+            "heun_advance": 0.074587186,
+            "path_preparation": 0.000136431,
+            "tessellation": 3.4556523439999998
+          },
+          {
+            "geometry_operators": 0.182937733,
+            "heun_advance": 0.076590278,
+            "path_preparation": 0.000212482,
+            "tessellation": 3.858117695
+          },
+          {
+            "geometry_operators": 0.185703634,
+            "heun_advance": 0.07759208,
+            "path_preparation": 0.000174642,
+            "tessellation": 4.161988189
+          },
+          {
+            "geometry_operators": 0.173063232,
+            "heun_advance": 0.074297632,
+            "path_preparation": 0.000216963,
+            "tessellation": 4.387728857
+          },
+          {
+            "geometry_operators": 0.193731456,
+            "heun_advance": 0.078859854,
+            "path_preparation": 0.000235133,
+            "tessellation": 4.693006757
+          },
+          {
+            "geometry_operators": 0.178275131,
+            "heun_advance": 0.074697766,
+            "path_preparation": 0.000307334,
+            "tessellation": 4.861640567
+          },
+          {
+            "geometry_operators": 0.189589239,
+            "heun_advance": 0.069238684,
+            "path_preparation": 0.000228622,
+            "tessellation": 4.974914213
+          },
+          {
+            "geometry_operators": 0.166709859,
+            "heun_advance": 0.075727378,
+            "path_preparation": 0.000240443,
+            "tessellation": 32.015586863
+          },
+          {
+            "geometry_operators": 0.210798655,
+            "heun_advance": 0.097740909,
+            "path_preparation": 0.000470965,
+            "tessellation": 30.248019558
+          },
+          {
+            "geometry_operators": 0.201365686,
+            "heun_advance": 0.077700657,
+            "path_preparation": 0.000477865,
+            "tessellation": 30.97259821
+          },
+          {
+            "geometry_operators": 0.198290018,
+            "heun_advance": 0.088256301,
+            "path_preparation": 0.000293034,
+            "tessellation": 29.219459285
+          },
+          {
+            "geometry_operators": 0.184926667,
+            "heun_advance": 0.067846819,
+            "path_preparation": 0.000324063,
+            "tessellation": 26.842111219
+          },
+          {
+            "geometry_operators": 0.205314809,
+            "heun_advance": 0.081584076,
+            "path_preparation": 0.000311644,
+            "tessellation": 25.79051634
+          },
+          {
+            "geometry_operators": 0.183592698,
+            "heun_advance": 0.073794525,
+            "path_preparation": 0.000392114,
+            "tessellation": 25.965604928
+          },
+          {
+            "geometry_operators": 0.157331163,
+            "heun_advance": 0.074416643,
+            "path_preparation": 0.000616357,
+            "tessellation": 26.063609714
+          },
+          {
+            "geometry_operators": 0.196528231,
+            "heun_advance": 0.07842777,
+            "path_preparation": 0.000656677,
+            "tessellation": 26.188150426
+          },
+          {
+            "geometry_operators": 0.196181358,
+            "heun_advance": 0.074430385,
+            "path_preparation": 0.000703708,
+            "tessellation": 7.491801706
+          },
+          {
+            "geometry_operators": 0.19910114,
+            "heun_advance": 0.073506635,
+            "path_preparation": 0.000391425,
+            "tessellation": 7.048042987
+          },
+          {
+            "geometry_operators": 0.203927766,
+            "heun_advance": 0.079571114,
+            "path_preparation": 0.000361554,
+            "tessellation": 27.426023435
+          },
+          {
+            "geometry_operators": 0.198880458,
+            "heun_advance": 0.085321879,
+            "path_preparation": 0.000819579,
+            "tessellation": 27.006980725
+          },
+          {
+            "geometry_operators": 0.189052847,
+            "heun_advance": 0.091184165,
+            "path_preparation": 0.000294143,
+            "tessellation": 27.720187435
+          },
+          {
+            "geometry_operators": 0.217727123,
+            "heun_advance": 0.08457658,
+            "path_preparation": 0.00084384,
+            "tessellation": 27.750299155
+          },
+          {
+            "geometry_operators": 0.191565965,
+            "heun_advance": 0.073692547,
+            "path_preparation": 0.000749058,
+            "tessellation": 28.389345744
+          },
+          {
+            "geometry_operators": 0.181403304,
+            "heun_advance": 0.084461352,
+            "path_preparation": 0.000476325,
+            "tessellation": 28.728239934
+          },
+          {
+            "geometry_operators": 0.278958213,
+            "heun_advance": 0.078182061,
+            "path_preparation": 0.000970431,
+            "tessellation": 29.194403159
+          },
+          {
+            "geometry_operators": 0.198706018,
+            "heun_advance": 0.088500628,
+            "path_preparation": 0.000471705,
+            "tessellation": 29.497307553
+          },
+          {
+            "geometry_operators": 0.208510389,
+            "heun_advance": 0.097225986,
+            "path_preparation": 0.001111362,
+            "tessellation": 29.827190739
+          },
+          {
+            "geometry_operators": 0.194509903,
+            "heun_advance": 0.08380649,
+            "path_preparation": 0.000527536,
+            "tessellation": 29.114889365
+          },
+          {
+            "geometry_operators": 0.191518511,
+            "heun_advance": 0.076368609,
+            "path_preparation": 0.001032322,
+            "tessellation": 29.379621641
+          },
+          {
+            "geometry_operators": 0.204667661,
+            "heun_advance": 0.0867771,
+            "path_preparation": 0.001054241,
+            "tessellation": 28.576693835
+          },
+          {
+            "geometry_operators": 0.191452992,
+            "heun_advance": 0.08501126,
+            "path_preparation": 0.00096981,
+            "tessellation": 27.986463496
+          },
+          {
+            "geometry_operators": 0.183862046,
+            "heun_advance": 0.079063523,
+            "path_preparation": 0.000786039,
+            "tessellation": 27.210874128
+          },
+          {
+            "geometry_operators": 0.196418412,
+            "heun_advance": 0.079529896,
+            "path_preparation": 0.000519256,
+            "tessellation": 26.199832952
+          },
+          {
+            "geometry_operators": 0.190436705,
+            "heun_advance": 0.079992851,
+            "path_preparation": 0.000627057,
+            "tessellation": 25.938858913
+          },
+          {
+            "geometry_operators": 0.188199238,
+            "heun_advance": 0.077972769,
+            "path_preparation": 0.000767009,
+            "tessellation": 24.967738966
+          },
+          {
+            "geometry_operators": 0.179571622,
+            "heun_advance": 0.08429044,
+            "path_preparation": 0.000468155,
+            "tessellation": 8.962780823
+          },
+          {
+            "geometry_operators": 0.200300716,
+            "heun_advance": 0.081489628,
+            "path_preparation": 0.000691008,
+            "tessellation": 9.580833764
+          },
+          {
+            "geometry_operators": 0.244892599,
+            "heun_advance": 0.133241981,
+            "path_preparation": 0.00092992,
+            "tessellation": 28.96525532
+          },
+          {
+            "geometry_operators": 0.275001582,
+            "heun_advance": 0.116621402,
+            "path_preparation": 0.000561057,
+            "tessellation": 27.991537341
+          },
+          {
+            "geometry_operators": 0.24443006,
+            "heun_advance": 0.095048002,
+            "path_preparation": 0.00094185,
+            "tessellation": 27.607813299
+          },
+          {
+            "geometry_operators": 0.252526161,
+            "heun_advance": 0.119894709,
+            "path_preparation": 0.001249234,
+            "tessellation": 27.198236345
+          },
+          {
+            "geometry_operators": 0.264591375,
+            "heun_advance": 0.094448474,
+            "path_preparation": 0.001574748,
+            "tessellation": 27.208720402
+          },
+          {
+            "geometry_operators": 0.270833407,
+            "heun_advance": 0.104718098,
+            "path_preparation": 0.000595777,
+            "tessellation": 27.722955008
+          },
+          {
+            "geometry_operators": 0.278613082,
+            "heun_advance": 0.102101757,
+            "path_preparation": 0.000590757,
+            "tessellation": 29.304084895
+          },
+          {
+            "geometry_operators": 0.224657495,
+            "heun_advance": 0.089465545,
+            "path_preparation": 0.000921091,
+            "tessellation": 28.552737637
+          },
+          {
+            "geometry_operators": 0.200367882,
+            "heun_advance": 0.075900263,
+            "path_preparation": 0.001371055,
+            "tessellation": 24.665504181
+          },
+          {
+            "geometry_operators": 0.181668622,
+            "heun_advance": 0.078993798,
+            "path_preparation": 0.000582767,
+            "tessellation": 25.019735992
+          },
+          {
+            "geometry_operators": 0.193001976,
+            "heun_advance": 0.08462366,
+            "path_preparation": 0.001213953,
+            "tessellation": 26.198097402
+          },
+          {
+            "geometry_operators": 0.182404457,
+            "heun_advance": 0.087634114,
+            "path_preparation": 0.001127012,
+            "tessellation": 27.016080899
+          },
+          {
+            "geometry_operators": 0.185739744,
+            "heun_advance": 0.076601029,
+            "path_preparation": 0.000609317,
+            "tessellation": 27.123282032
+          },
+          {
+            "geometry_operators": 0.193872826,
+            "heun_advance": 0.088337411,
+            "path_preparation": 0.00085674,
+            "tessellation": 28.659984038
+          },
+          {
+            "geometry_operators": 0.195202601,
+            "heun_advance": 0.077276807,
+            "path_preparation": 0.000603846,
+            "tessellation": 29.016142204
+          },
+          {
+            "geometry_operators": 0.192892767,
+            "heun_advance": 0.074169183,
+            "path_preparation": 0.00096158,
+            "tessellation": 30.057681629
+          },
+          {
+            "geometry_operators": 0.187701208,
+            "heun_advance": 0.081163072,
+            "path_preparation": 0.000641187,
+            "tessellation": 29.629701751
+          },
+          {
+            "geometry_operators": 0.178860789,
+            "heun_advance": 0.07925358,
+            "path_preparation": 0.001082792,
+            "tessellation": 32.058431811
+          },
+          {
+            "geometry_operators": 0.184656264,
+            "heun_advance": 0.081765578,
+            "path_preparation": 0.00088941,
+            "tessellation": 31.091820415
+          },
+          {
+            "geometry_operators": 0.223639184,
+            "heun_advance": 0.096270689,
+            "path_preparation": 0.000506236,
+            "tessellation": 30.613153202
+          },
+          {
+            "geometry_operators": 0.19462211,
+            "heun_advance": 0.079368379,
+            "path_preparation": 0.0009481,
+            "tessellation": 29.568684754
+          },
+          {
+            "geometry_operators": 0.187891084,
+            "heun_advance": 0.09910354,
+            "path_preparation": 0.001385615,
+            "tessellation": 30.007803853
+          },
+          {
+            "geometry_operators": 0.194813732,
+            "heun_advance": 0.088089346,
+            "path_preparation": 0.001111562,
+            "tessellation": 29.042883955
+          },
+          {
+            "geometry_operators": 0.167564281,
+            "heun_advance": 0.091994562,
+            "path_preparation": 0.000940011,
+            "tessellation": 29.958379823
+          },
+          {
+            "geometry_operators": 0.273147296,
+            "heun_advance": 0.141162494,
+            "path_preparation": 0.001341465,
+            "tessellation": 30.179370233
+          },
+          {
+            "geometry_operators": 0.187866518,
+            "heun_advance": 0.082276953,
+            "path_preparation": 0.000574237,
+            "tessellation": 31.435737974
+          },
+          {
+            "geometry_operators": 0.18883496,
+            "heun_advance": 0.080927318,
+            "path_preparation": 0.000246563,
+            "tessellation": 28.363855648
+          },
+          {
+            "geometry_operators": 0.183451018,
+            "heun_advance": 0.075906002,
+            "path_preparation": 0.001463176,
+            "tessellation": 26.934711479
+          },
+          {
+            "geometry_operators": 0.188566565,
+            "heun_advance": 0.088240779,
+            "path_preparation": 0.000587537,
+            "tessellation": 26.120523133
+          },
+          {
+            "geometry_operators": 0.192733482,
+            "heun_advance": 0.083472766,
+            "path_preparation": 0.000552976,
+            "tessellation": 26.449408989
+          },
+          {
+            "geometry_operators": 0.208836572,
+            "heun_advance": 0.091495746,
+            "path_preparation": 0.000625877,
+            "tessellation": 26.086146995
+          },
+          {
+            "geometry_operators": 0.190375985,
+            "heun_advance": 0.082318203,
+            "path_preparation": 0.000700348,
+            "tessellation": 23.80748082
+          },
+          {
+            "geometry_operators": 0.198313014,
+            "heun_advance": 0.090345453,
+            "path_preparation": 0.001637948,
+            "tessellation": 21.823828676
+          },
+          {
+            "geometry_operators": 0.182077644,
+            "heun_advance": 0.077658372,
+            "path_preparation": 0.001996772,
+            "tessellation": 21.083112827
+          },
+          {
+            "geometry_operators": 0.185403811,
+            "heun_advance": 0.0818941,
+            "path_preparation": 0.000572686,
+            "tessellation": 20.474942483
+          },
+          {
+            "geometry_operators": 0.200138686,
+            "heun_advance": 0.088434873,
+            "path_preparation": 0.002482568,
+            "tessellation": 21.172091009
+          },
+          {
+            "geometry_operators": 0.193861197,
+            "heun_advance": 0.083167093,
+            "path_preparation": 0.001688599,
+            "tessellation": 21.611076698
+          },
+          {
+            "geometry_operators": 0.190502399,
+            "heun_advance": 0.077470979,
+            "path_preparation": 0.001452336,
+            "tessellation": 22.202135062
+          },
+          {
+            "geometry_operators": 0.193609354,
+            "heun_advance": 0.083828211,
+            "path_preparation": 0.000606507,
+            "tessellation": 22.565867185
+          },
+          {
+            "geometry_operators": 0.198229775,
+            "heun_advance": 0.080797697,
+            "path_preparation": 0.001095622,
+            "tessellation": 9.313973895
+          },
+          {
+            "geometry_operators": 0.30726806,
+            "heun_advance": 0.149178395,
+            "path_preparation": 0.001045472,
+            "tessellation": 27.797189891
+          },
+          {
+            "geometry_operators": 0.203511005,
+            "heun_advance": 0.082348375,
+            "path_preparation": 0.000536096,
+            "tessellation": 30.583501682
+          },
+          {
+            "geometry_operators": 0.283386722,
+            "heun_advance": 0.152628064,
+            "path_preparation": 0.00088774,
+            "tessellation": 33.393634044
+          },
+          {
+            "geometry_operators": 0.3170799,
+            "heun_advance": 0.147249994,
+            "path_preparation": 0.00081517,
+            "tessellation": 38.359295299
+          },
+          {
+            "geometry_operators": 0.172140235,
+            "heun_advance": 0.081752354,
+            "path_preparation": 0.000579406,
+            "tessellation": 35.86925528
+          },
+          {
+            "geometry_operators": 0.197396697,
+            "heun_advance": 0.086348466,
+            "path_preparation": 0.000684108,
+            "tessellation": 26.05679796
+          },
+          {
+            "geometry_operators": 0.194402304,
+            "heun_advance": 0.098184918,
+            "path_preparation": 0.000717708,
+            "tessellation": 28.807443616
+          },
+          {
+            "geometry_operators": 0.190714732,
+            "heun_advance": 0.077899011,
+            "path_preparation": 0.000747318,
+            "tessellation": 28.883699018
+          },
+          {
+            "geometry_operators": 0.172842259,
+            "heun_advance": 0.072631734,
+            "path_preparation": 0.000619546,
+            "tessellation": 29.470002143
+          },
+          {
+            "geometry_operators": 0.20065987,
+            "heun_advance": 0.094679902,
+            "path_preparation": 0.000601497,
+            "tessellation": 28.422176076
+          },
+          {
+            "geometry_operators": 0.191191353,
+            "heun_advance": 0.07936755,
+            "path_preparation": 0.000421145,
+            "tessellation": 27.773967617
+          },
+          {
+            "geometry_operators": 0.17846851,
+            "heun_advance": 0.089081199,
+            "path_preparation": 0.001123763,
+            "tessellation": 27.651471383
+          },
+          {
+            "geometry_operators": 0.190968475,
+            "heun_advance": 0.078318411,
+            "path_preparation": 0.000521306,
+            "tessellation": 27.814405901
+          },
+          {
+            "geometry_operators": 0.186601566,
+            "heun_advance": 0.078974388,
+            "path_preparation": 0.000321674,
+            "tessellation": 27.897375457
+          },
+          {
+            "geometry_operators": 0.239179451,
+            "heun_advance": 0.119588871,
+            "path_preparation": 0.000486735,
+            "tessellation": 28.118051102
+          },
+          {
+            "geometry_operators": 0.183951616,
+            "heun_advance": 0.077873047,
+            "path_preparation": 0.000941341,
+            "tessellation": 27.603833214
+          },
+          {
+            "geometry_operators": 0.199916329,
+            "heun_advance": 0.085934683,
+            "path_preparation": 0.000590077,
+            "tessellation": 27.133899362
+          },
+          {
+            "geometry_operators": 0.19339165,
+            "heun_advance": 0.078591369,
+            "path_preparation": 0.001944522,
+            "tessellation": 27.085978107
+          },
+          {
+            "geometry_operators": 0.195654635,
+            "heun_advance": 0.077371746,
+            "path_preparation": 0.000472686,
+            "tessellation": 6.725078731
+          },
+          {
+            "geometry_operators": 0.193380889,
+            "heun_advance": 0.081656774,
+            "path_preparation": 0.000800039,
+            "tessellation": 6.931018299
+          },
+          {
+            "geometry_operators": 0.199591839,
+            "heun_advance": 0.08315368,
+            "path_preparation": 0.000149311,
+            "tessellation": 26.179957061
+          },
+          {
+            "geometry_operators": 0.201098036,
+            "heun_advance": 0.097669052,
+            "path_preparation": 0.001385856,
+            "tessellation": 25.883191924
+          },
+          {
+            "geometry_operators": 0.193190828,
+            "heun_advance": 0.084590495,
+            "path_preparation": 0.001440536,
+            "tessellation": 25.435895073
+          },
+          {
+            "geometry_operators": 0.185575542,
+            "heun_advance": 0.08376116,
+            "path_preparation": 0.00087536,
+            "tessellation": 25.461204451
+          },
+          {
+            "geometry_operators": 0.190909092,
+            "heun_advance": 0.081239062,
+            "path_preparation": 0.000593886,
+            "tessellation": 27.268442286
+          },
+          {
+            "geometry_operators": 0.252677635,
+            "heun_advance": 0.128968067,
+            "path_preparation": 0.000548736,
+            "tessellation": 28.57167185
+          },
+          {
+            "geometry_operators": 0.203210611,
+            "heun_advance": 0.083213153,
+            "path_preparation": 0.002109164,
+            "tessellation": 32.362523069
+          },
+          {
+            "geometry_operators": 0.193984177,
+            "heun_advance": 0.083330995,
+            "path_preparation": 0.000500066,
+            "tessellation": 29.391818583
+          },
+          {
+            "geometry_operators": 0.195314173,
+            "heun_advance": 0.073352489,
+            "path_preparation": 0.001530857,
+            "tessellation": 30.571548368
+          },
+          {
+            "geometry_operators": 0.202430814,
+            "heun_advance": 0.086677441,
+            "path_preparation": 0.001380646,
+            "tessellation": 4.815393877
+          },
+          {
+            "geometry_operators": 0.192774633,
+            "heun_advance": 0.077726759,
+            "path_preparation": 0.001345935,
+            "tessellation": 4.5314575
+          },
+          {
+            "geometry_operators": 0.199122417,
+            "heun_advance": 0.077346045,
+            "path_preparation": 0.000746428,
+            "tessellation": 4.510191567
+          },
+          {
+            "geometry_operators": 0.174720098,
+            "heun_advance": 0.08045165,
+            "path_preparation": 0.00086071,
+            "tessellation": 4.2247710529999996
+          },
+          {
+            "geometry_operators": 0.189386435,
+            "heun_advance": 0.085242165,
+            "path_preparation": 0.000740008,
+            "tessellation": 4.108884309
+          },
+          {
+            "geometry_operators": 0.191132695,
+            "heun_advance": 0.078078573,
+            "path_preparation": 0.000796,
+            "tessellation": 3.796369015
+          },
+          {
+            "geometry_operators": 0.157022835,
+            "heun_advance": 0.071377866,
+            "path_preparation": 0.001460246,
+            "tessellation": 3.288171826
+          },
+          {
+            "geometry_operators": 0.188526385,
+            "heun_advance": 0.080050295,
+            "path_preparation": 0.000680778,
+            "tessellation": 3.176492139
+          },
+          {
+            "geometry_operators": 0.201055102,
+            "heun_advance": 0.086297586,
+            "path_preparation": 0.000726528,
+            "tessellation": 2.718055721
+          },
+          {
+            "geometry_operators": 0.191671377,
+            "heun_advance": 0.080250929,
+            "path_preparation": 0.000684308,
+            "tessellation": 2.52123162
+          },
+          {
+            "geometry_operators": 0.180070737,
+            "heun_advance": 0.077140354,
+            "path_preparation": 0.000459965,
+            "tessellation": 2.293568801
+          },
+          {
+            "geometry_operators": 0.202396117,
+            "heun_advance": 0.087217397,
+            "path_preparation": 0.001056142,
+            "tessellation": 2.648118032
+          },
+          {
+            "geometry_operators": 0.166434095,
+            "heun_advance": 0.07497885,
+            "path_preparation": 0.000661737,
+            "tessellation": 2.74971321
+          },
+          {
+            "geometry_operators": 0.19914152,
+            "heun_advance": 0.080112738,
+            "path_preparation": 0.000741108,
+            "tessellation": 3.20486773
+          },
+          {
+            "geometry_operators": 0.186261887,
+            "heun_advance": 0.076925771,
+            "path_preparation": 0.001956101,
+            "tessellation": 3.622975772
+          },
+          {
+            "geometry_operators": 0.200052551,
+            "heun_advance": 0.078341408,
+            "path_preparation": 0.001070812,
+            "tessellation": 3.870600245
+          },
+          {
+            "geometry_operators": 0.185232185,
+            "heun_advance": 0.083142041,
+            "path_preparation": 0.000531816,
+            "tessellation": 4.26377669
+          },
+          {
+            "geometry_operators": 0.191757878,
+            "heun_advance": 0.085314096,
+            "path_preparation": 0.001281295,
+            "tessellation": 4.226545072
+          },
+          {
+            "geometry_operators": 0.219646879,
+            "heun_advance": 0.093101183,
+            "path_preparation": 0.000579467,
+            "tessellation": 4.518573664
+          }
+        ],
+        "summed_seconds": {
+          "geometry_operators": 25.58413052799999,
+          "heun_advance": 10.992992852000011,
+          "path_preparation": 0.10188443200000001,
+          "tessellation": 2726.5897402550013
+        }
+      },
+      "review": "1ebd0050-01bd-4748-9645-eb03f15f35ab",
+      "source": "445643f90d0595172afd784264752e772578b88c",
+      "workflow": "3df751d6-7fb5-4f66-ad9b-0ea8ed1c7244"
+    }
+  },
+  "whole_C02": false
+}
