@@ -404,6 +404,44 @@ pub(crate) struct Point {
     pub denominator: D,
 }
 
+/// Solve three plane equations in homogeneous coordinates. Cramer's four
+/// determinants share the six two-column minors of the last two rows.
+pub(super) fn plane_intersection([a, b, c]: [&[D; 3]; 3], [ha, hb, hc]: [&D; 3]) -> Result<Point> {
+    let minor = |u: [&D; 2], v: [&D; 2]| u[0].mul(v[1])?.sub(&u[1].mul(v[0])?);
+    let yz = minor([&b[1], &b[2]], [&c[1], &c[2]])?;
+    let leading = a[0].mul(&yz)?;
+    let xz = minor([&b[0], &b[2]], [&c[0], &c[2]])?;
+    let partial = leading.sub(&a[1].mul(&xz)?)?;
+    let xy = minor([&b[0], &b[1]], [&c[0], &c[1]])?;
+    let mut denominator = partial.add(&a[2].mul(&xy)?)?;
+    if denominator.sign == 0 {
+        return Err(GeometryError3::SingularIntersection);
+    }
+
+    let leading = ha.mul(&yz)?;
+    let hz = minor([hb, &b[2]], [hc, &c[2]])?;
+    let partial = leading.sub(&a[1].mul(&hz)?)?;
+    let yh = minor([&b[1], hb], [&c[1], hc])?;
+    let x = partial.sub(&a[2].mul(&yh)?)?;
+
+    let partial = a[0].mul(&hz)?.sub(&ha.mul(&xz)?)?;
+    let xh = minor([&b[0], hb], [&c[0], hc])?;
+    let y = partial.add(&a[2].mul(&xh)?)?;
+    let z = a[0].mul(&yh)?.sub(&a[1].mul(&xh)?)?.add(&ha.mul(&xy)?)?;
+
+    let mut numerator = [x, y, z];
+    if denominator.sign < 0 {
+        denominator.sign = -denominator.sign;
+        for component in &mut numerator {
+            component.sign = -component.sign;
+        }
+    }
+    Ok(Point {
+        numerator,
+        denominator,
+    })
+}
+
 impl Point {
     pub fn same(&self, other: &Self) -> Result<bool> {
         for a in 0..3 {
@@ -460,6 +498,62 @@ impl Point {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn shared_plane_minors_match_four_direct_determinants() {
+        let next = f64::from_bits(1_f64.to_bits() + 1);
+        let tiny = f64::from_bits(1);
+        let matrices = [
+            [[1., 0., 0.], [0., 1., 0.], [0., 0., 1.]],
+            [[4., 1., 0.5], [-2., 3., 1.], [1., -4., 2.]],
+            [[1., 1., 1.], [1., next, 1.], [1., 1., next]],
+            [[tiny, 0., 0.], [0., f64::MAX, 0.], [0., 0., -1.]],
+            [[1., 2., 3.], [2., 4., 6.], [1., 1., 1.]],
+        ];
+        for matrix in matrices {
+            let rows = matrix.map(|row| row.map(D::from_f64));
+            for order in [
+                [0, 1, 2],
+                [1, 2, 0],
+                [2, 0, 1],
+                [1, 0, 2],
+                [0, 2, 1],
+                [2, 1, 0],
+            ] {
+                let selected = order.map(|index| rows[index].clone());
+                let denominator = det(&selected).unwrap();
+                for values in [[-2.5, 1.25, 3.], [0., 0., 0.], [tiny, -1., next]] {
+                    let offsets = order.map(|index| D::from_f64(values[index]));
+                    let point = plane_intersection(selected.each_ref(), offsets.each_ref());
+                    if denominator.sign() == 0 {
+                        assert!(matches!(point, Err(GeometryError3::SingularIntersection)));
+                        continue;
+                    }
+                    let point = point.unwrap();
+                    let positive = |value: D| {
+                        if denominator.sign() < 0 {
+                            value.neg()
+                        } else {
+                            value
+                        }
+                    };
+                    assert_eq!(
+                        point.denominator.components(),
+                        positive(denominator.clone()).components()
+                    );
+                    for (axis, coordinate) in point.numerator.iter().enumerate() {
+                        let replaced = std::array::from_fn(|row| {
+                            let mut replaced = selected[row].clone();
+                            replaced[axis] = offsets[row].clone();
+                            replaced
+                        });
+                        let expected = positive(det(&replaced).unwrap());
+                        assert_eq!(coordinate.components(), expected.components());
+                    }
+                }
+            }
+        }
+    }
 
     #[test]
     fn virtual_limb_arithmetic_matches_signed_integer_reference() {

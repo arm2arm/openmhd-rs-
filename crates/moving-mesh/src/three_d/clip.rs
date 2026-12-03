@@ -1,4 +1,4 @@
-use super::exact::{D, Point, det, dot};
+use super::exact::{D, Point, det, dot, plane_intersection};
 use super::{FaceKey3, GeometryError3, Image3};
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, btree_map::Entry};
@@ -101,31 +101,15 @@ pub(super) fn intersection(
     budget: &mut Budget,
 ) -> Result<Vertex> {
     budget.tick()?;
-    let rows = indices.map(|i| planes[i].normal().clone());
-    let mut denominator = det(&rows)?;
-    if denominator.sign() == 0 {
-        return Err(GeometryError3::SingularIntersection);
-    }
-    let mut numerator = [D::zero(), D::zero(), D::zero()];
-    for (a, value) in numerator.iter_mut().enumerate() {
-        let mut replaced = rows.clone();
-        for k in 0..3 {
-            replaced[k][a] = planes[indices[k]].offset().clone();
-        }
-        *value = det(&replaced)?;
-    }
-    if denominator.sign() < 0 {
-        denominator = denominator.neg();
-        numerator = numerator.map(|v| v.neg());
-    }
+    let point = plane_intersection(
+        indices.map(|i| planes[i].normal()),
+        indices.map(|i| planes[i].offset()),
+    )?;
     let mut support = indices.to_vec();
     support.sort_unstable();
     Ok(Vertex {
         defining: indices,
-        point: Point {
-            numerator,
-            denominator,
-        },
+        point,
         support,
     })
 }
