@@ -744,6 +744,11 @@ $16^3$ endpoint for the ladder, and the $8^3$, $32^3$ and $64^3$
 workflows were released separately at the original resource declarations.
 [Actual REANA controls, physical review and ladder release](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/verification.json)
 
+The $8^3$ endpoint passed its independent positivity, conservation and
+mean-field checks. Its magnetic field error was 67.95%, compared with
+66.87% for the original compact profile. The order fit uses the $16^3$,
+$32^3$ and $64^3$ endpoints. [Coarsest reviewed endpoint](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/ladder-n8/verification.json)
+
 ### Cost of the screened solve
 
 Each Krylov iteration in the screened induction solve applies the shared-face
