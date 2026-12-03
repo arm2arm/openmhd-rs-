@@ -1,0 +1,121 @@
+{
+  "after": {
+    "inputs": "de29da77da629a694ec9144764c1b1603586c402de74876cd0aae53b7df27ff2",
+    "outputs": {
+      "result.json": {
+        "bytes": 881,
+        "sha256": "2c9884dca69164b7ab57637c1855dac7ccc58e7b16fbf61c555d532cb0b330cb"
+      },
+      "stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout.gz": {
+        "bytes": 285,
+        "sha256": "b1a827f4ce6d2530a1a246d83f93ca3095f3531ba94267fa1073a102ae125c22"
+      }
+    },
+    "spec": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60",
+    "uuid": "0d328d18-beed-449e-a4ab-5a2c060a7d82",
+    "workflow": "openmhd-c02-reuse-slab-commit-42a26349a7.1"
+  },
+  "after_seconds": 112.85353181511164,
+  "archive": {
+    "bytes": 3169,
+    "members": {
+      "commit/outputs/result.json": {
+        "bytes": 881,
+        "sha256": "2c9884dca69164b7ab57637c1855dac7ccc58e7b16fbf61c555d532cb0b330cb"
+      },
+      "commit/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "commit/outputs/stdout.gz": {
+        "bytes": 285,
+        "sha256": "b1a827f4ce6d2530a1a246d83f93ca3095f3531ba94267fa1073a102ae125c22"
+      },
+      "commit/planned.json": {
+        "bytes": 974,
+        "sha256": "5aefb8f387eeb1b436643dd8a2733c0c4ceaa4ae4b9ced5a4a2fa4c3e3325ef1"
+      },
+      "commit/reana.yaml": {
+        "bytes": 885,
+        "sha256": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60"
+      },
+      "commit/result.json": {
+        "bytes": 678,
+        "sha256": "4b1a275fd2e63af934b8a641cd126ab118d03394e31e82f23faa697c6ae62daa"
+      },
+      "commit/terminal.json": {
+        "bytes": 205,
+        "sha256": "a500ae0a28c987eb2025920727180fed6aedc95985c8abe402fa18497bf13403"
+      },
+      "commit/verified-start.json": {
+        "bytes": 333,
+        "sha256": "6e2a98a25aae61a64944ab91fe54eb7a20b34e034c1e3ebe7c66a6470bf11484"
+      },
+      "slab-commit/outputs/result.json": {
+        "bytes": 880,
+        "sha256": "e5d2c010581dae3baae35e7d31cd0a6bd8505cd2eeaf206c0050182b51b02e96"
+      },
+      "slab-commit/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "slab-commit/outputs/stdout.gz": {
+        "bytes": 285,
+        "sha256": "6283bcf452e1f9eab750e2b07eb204e1f5b3caed5ff0c91fd124425ba6260776"
+      },
+      "slab-commit/planned.json": {
+        "bytes": 977,
+        "sha256": "b8db03630a4fe0a260a69abe86c636d9aa7c8ccefec51f97f6a8e3b4e3587781"
+      },
+      "slab-commit/reana.yaml": {
+        "bytes": 885,
+        "sha256": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60"
+      },
+      "slab-commit/result.json": {
+        "bytes": 681,
+        "sha256": "f31012133151b64b1552c1e583bd2b594efb49c5d1f50a5db751db179de7fcfe"
+      },
+      "slab-commit/terminal.json": {
+        "bytes": 211,
+        "sha256": "ee45d5b76a6c60d531befe42f930fa00d598bac9f01ca4b78c61c6a7971472f1"
+      },
+      "slab-commit/verified-start.json": {
+        "bytes": 336,
+        "sha256": "c1c0c4c207a851de3a243d04cb12fa90846b7930818f56b9034641389252df43"
+      }
+    },
+    "sha256": "b4a40168636d5802c5e3f05adc370760e352168a132b8446b1b1f8aec70548e6"
+  },
+  "before": {
+    "inputs": "6460e0e225a16e8c149870fd6ad8388f544f1905bd81b6a8a4ad75c6ca7821f7",
+    "outputs": {
+      "result.json": {
+        "bytes": 880,
+        "sha256": "e5d2c010581dae3baae35e7d31cd0a6bd8505cd2eeaf206c0050182b51b02e96"
+      },
+      "stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout.gz": {
+        "bytes": 285,
+        "sha256": "6283bcf452e1f9eab750e2b07eb204e1f5b3caed5ff0c91fd124425ba6260776"
+      }
+    },
+    "spec": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60",
+    "uuid": "26d21c8c-907d-4479-8f90-e66fb777baf5",
+    "workflow": "openmhd-c02-midpoint-slab-commit-4b1ca1d681.1"
+  },
+  "before_seconds": 188.5686944690533,
+  "fraction_reduced": 0.4015256236838801,
+  "scope": "one_manufactured_case_matched_wall_time",
+  "shared_science": [
+    "accepted slab endpoint position_error=0e0 volume_error=0e0 primitive_error=6.439293542825908e-15",
+    "slab physical intervals=[256, 512, 1024]"
+  ],
+  "whole_C02": false
+}

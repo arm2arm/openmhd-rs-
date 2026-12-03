@@ -365,7 +365,7 @@ certified event trial. State-dependent convergence, actual topology
 coverage and the full physical benchmarks still require their registered evidence.
 [Build and six independent REANA controls](../../../tests/reference/m2c_oblique_wave/c02-midpoint-90662cbb37/verification.json)
 
-The next acceptance-path control starts 27 periodic generators on a
+The acceptance-path control starts 27 periodic generators on a
 nonuniform Cartesian product with uniform density, pressure and nonzero
 three-component magnetic field. The independent slab reference places
 each face halfway between its two generators and evaluates the motion
@@ -375,10 +375,25 @@ primitive values to agree with the reference within `1e-10` in code
 units. The three dyadic branches must cover the whole interval and the
 accepted state must reproduce the reviewed finest checkpoint.
 
+The REANA control passed with exact endpoint position and volume words
+for this fixture. The largest primitive-state error was
+$6.44\times10^{-15}$. The three branches completed 256, 512 and 1,024
+physical steps and the reviewed finest checkpoint was committed.
+
 The joint refinement trial can share its immutable geometry, geometric
 rates and reconstruction operators where the branches reach the same
 exact tick on the same path. Each branch still advances its own fluid
 and field state with its own face exchanges. The regression checks
 one geometry per endpoint on a nested 256/512/1,024-step plan, then
 replays the middle branch independently and compares every face
-exchange and checkpoint word.
+exchange and checkpoint word. It passed on REANA with 1,024 endpoint
+geometries across 1,792 physical steps. The weighted-contact, stationary,
+restart and physical-observer rollback controls passed on the same
+source.
+[Actual slab commit and five geometry-sharing controls](../../../tests/reference/m2c_oblique_wave/c02-midpoint-slab-and-epoch-sharing-20261203/verification.json)
+
+The two matched slab controls took 188.57 and 112.85 native seconds on
+REANA, a 40.2% reduction with shared geometry. Both printed identical
+endpoint errors and branch counts. This comparison measures the joint
+refinement trial on the 27-cell fixture.
+[Exact before-and-after timing receipts](../../../tests/reference/m2c_oblique_wave/c02-midpoint-slab-timing-20261203/verification.json)

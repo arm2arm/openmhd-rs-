@@ -16,7 +16,11 @@ The midpoint-frozen trajectory uses a private predictor and a shared
 affine path for the three physical refinements. Six REANA controls
 passed for the law, private prediction, rollback, stationary output,
 restart and certified event trial. State-dependent convergence and the
-full moving C03 benchmarks have separate physical gates.
+full moving C03 benchmarks have separate physical gates. A manufactured
+27-cell slab committed the reviewed finest branch and preserved the
+uniform MHD state to $6.44\times10^{-15}$. Sharing immutable endpoint
+geometries removed 768 duplicate builds on the nested 1,792-step control
+without changing the checkpoint or flux words in the independent replay.
 [Midpoint controls and C03 reference](../benchmarks/m2/c03/README.md#state-dependent-mesh-motion)
 
 ## M2c checkpoint (2026-11-30, prescribed transport validation)
