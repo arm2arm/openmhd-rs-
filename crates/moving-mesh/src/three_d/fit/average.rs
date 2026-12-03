@@ -157,6 +157,24 @@ impl<const N: usize> CellAveragePolynomial3<N> {
         Ok(())
     }
 
+    /// Install the compact gradient and return the wide gradient minus the refit.
+    /// Both polynomials use the same owner mean, covariance and curvature.
+    pub fn refit_gradient_with_difference(
+        &mut self,
+        linear: &PointFit3,
+        samples: &[([f64; N], Tensor3)],
+    ) -> Result<[[f64; N]; 3], FitError3> {
+        let gradient = self.refitted_gradient(linear, samples)?;
+        let difference: [[f64; N]; 3] = std::array::from_fn(|axis| {
+            std::array::from_fn(|k| self.coefficients[axis][k] - gradient[axis][k])
+        });
+        if !difference.iter().flatten().all(|v| v.is_finite()) {
+            return Err(FitError3::NonFinite);
+        }
+        self.coefficients[..3].copy_from_slice(&gradient);
+        Ok(difference)
+    }
+
     fn refitted_gradient(
         &self,
         linear: &PointFit3,

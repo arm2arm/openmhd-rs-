@@ -15,7 +15,8 @@ import unittest
 from uuid import UUID
 
 import galaxy_geometry3_general_reference as exact
-from evolution_inputs import BLENDED_CELL_AVERAGES, COMPACT_CELL_AVERAGES, LOW_DISSIPATION_POINT, QUADRATIC_CELL_AVERAGES
+from evolution_inputs import (BLENDED_CELL_AVERAGES, COMPACT_CELL_AVERAGES, LOW_DISSIPATION_POINT,
+                              QUADRATIC_CELL_AVERAGES, WIDE_CENTER_COMPACT_JUMP)
 from jitter_geometry import PeriodicCover, cycle
 from oblique_wave import AMPLITUDE, END, E1, E2, GAMMA, GUIDE, point
 from review_evolution import check_motion, header, initial_scales, ladder, measure, phase_rotation, rotated_mean, verify_uploads
@@ -233,7 +234,9 @@ class WaveEvolutionTests(unittest.TestCase):
         for version, other in ((QUADRATIC_CELL_AVERAGES, COMPACT_CELL_AVERAGES),
                                (COMPACT_CELL_AVERAGES, QUADRATIC_CELL_AVERAGES),
                                (BLENDED_CELL_AVERAGES, COMPACT_CELL_AVERAGES),
-                               (COMPACT_CELL_AVERAGES, BLENDED_CELL_AVERAGES)):
+                               (COMPACT_CELL_AVERAGES, BLENDED_CELL_AVERAGES),
+                               (WIDE_CENTER_COMPACT_JUMP, COMPACT_CELL_AVERAGES),
+                               (COMPACT_CELL_AVERAGES, WIDE_CENTER_COMPACT_JUMP)):
             rows = list(baseline)
             rows[0] = rows[0].replace("alfven-v1", "alfven-" + version)
             i = next(i for i, row in enumerate(rows) if row.startswith("SNAPSHOT 1"))

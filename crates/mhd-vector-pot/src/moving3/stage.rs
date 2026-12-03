@@ -25,7 +25,58 @@ struct CellAverageFaceFit {
 pub(super) struct CellAverageFaceFits {
     fits: Vec<CellAverageFaceFit>,
     compact_covariances: Option<Vec<Tensor3>>,
-    blend_gradients: bool,
+    reconstruction: FaceReconstruction3,
+}
+
+struct CompactFaceTrace {
+    polynomial: CellAveragePolynomial3<8>,
+    wide_minus_compact: [[f64; 8]; 3],
+}
+
+enum CellAverageFaceTraces {
+    Independent(Vec<CellAveragePolynomial3<8>>),
+    WideCenter(Vec<CompactFaceTrace>),
+}
+
+/// Apply the same difference of face means to both compact traces.
+fn with_wide_center(
+    compact: [[f64; 8]; 2],
+    offsets: [Vec3; 2],
+    gradient_differences: [&[[f64; 8]; 3]; 2],
+) -> [[f64; 8]; 2] {
+    let change: [f64; 8] = std::array::from_fn(|k| {
+        let [left, right] =
+            std::array::from_fn(|i| dot(offsets[i], gradient_differences[i].map(|row| row[k])));
+        0.5 * left + 0.5 * right
+    });
+    compact.map(|state| std::array::from_fn(|k| state[k] + change[k]))
+}
+
+impl CellAverageFaceTraces {
+    fn pair(
+        &self,
+        [left, right]: [usize; 2],
+        offsets: [Vec3; 2],
+        covariance: Tensor3,
+    ) -> Result<[[f64; 8]; 2]> {
+        match self {
+            Self::Independent(poly) => Ok([
+                poly[left].average(offsets[0], covariance)?,
+                poly[right].average(offsets[1], covariance)?,
+            ]),
+            Self::WideCenter(trace) => Ok(with_wide_center(
+                [
+                    trace[left].polynomial.average(offsets[0], covariance)?,
+                    trace[right].polynomial.average(offsets[1], covariance)?,
+                ],
+                offsets,
+                [
+                    &trace[left].wide_minus_compact,
+                    &trace[right].wide_minus_compact,
+                ],
+            )),
+        }
+    }
 }
 
 impl CellAverageFaceFits {
@@ -66,14 +117,17 @@ impl CellAverageFaceFits {
         })
         .into_iter()
         .collect::<Result<_>>()?;
-        let blend_gradients = reconstruction == FaceReconstruction3::BlendedCellAverages;
-        let compact_covariances = (blend_gradients
-            || reconstruction == FaceReconstruction3::CompactCellAverages)
-            .then_some(covariance);
+        let compact_covariances = matches!(
+            reconstruction,
+            FaceReconstruction3::CompactCellAverages
+                | FaceReconstruction3::BlendedCellAverages
+                | FaceReconstruction3::WideCenterCompactJump
+        )
+        .then_some(covariance);
         Ok(Self {
             fits,
             compact_covariances,
-            blend_gradients,
+            reconstruction,
         })
     }
 
@@ -81,19 +135,45 @@ impl CellAverageFaceFits {
         &self,
         owner_fits: &[CellFits],
         averages: &[[f64; 8]],
-    ) -> Result<Vec<CellAveragePolynomial3<8>>> {
-        parallel::map(averages.len(), |i| -> Result<_> {
+    ) -> Result<CellAverageFaceTraces> {
+        let wide_polynomial = |i: usize| {
             let wide = &self.fits[i];
             let values = wide.owners.iter().map(|&j| averages[j]).collect::<Vec<_>>();
-            let mut poly = wide.fit.reconstruct(averages[i], &values)?;
+            wide.fit.reconstruct(averages[i], &values)
+        };
+        let refit_samples = |linear: &MeshFit3, covariance: &[Tensor3]| {
+            linear
+                .owners
+                .iter()
+                .map(|&j| (averages[j], covariance[j]))
+                .collect::<Vec<_>>()
+        };
+        if self.reconstruction == FaceReconstruction3::WideCenterCompactJump {
+            let covariance = self
+                .compact_covariances
+                .as_deref()
+                .ok_or("missing compact face covariance")?;
+            let traces = parallel::map(averages.len(), |i| -> Result<_> {
+                let mut polynomial = wide_polynomial(i)?;
+                let linear = &owner_fits[i].linear;
+                let samples = refit_samples(linear, covariance);
+                let wide_minus_compact =
+                    polynomial.refit_gradient_with_difference(&linear.fit, &samples)?;
+                Ok(CompactFaceTrace {
+                    polynomial,
+                    wide_minus_compact,
+                })
+            })
+            .into_iter()
+            .collect::<Result<_>>()?;
+            return Ok(CellAverageFaceTraces::WideCenter(traces));
+        }
+        let independent = parallel::map(averages.len(), |i| -> Result<_> {
+            let mut poly = wide_polynomial(i)?;
             if let Some(covariance) = &self.compact_covariances {
                 let linear = &owner_fits[i].linear;
-                let samples: Vec<_> = linear
-                    .owners
-                    .iter()
-                    .map(|&j| (averages[j], covariance[j]))
-                    .collect();
-                if self.blend_gradients {
+                let samples = refit_samples(linear, covariance);
+                if self.reconstruction == FaceReconstruction3::BlendedCellAverages {
                     poly.average_refitted_gradient(&linear.fit, &samples)?;
                 } else {
                     poly.refit_gradient(&linear.fit, &samples)?;
@@ -102,7 +182,8 @@ impl CellAverageFaceFits {
             Ok(poly)
         })
         .into_iter()
-        .collect()
+        .collect::<Result<_>>()?;
+        Ok(CellAverageFaceTraces::Independent(independent))
     }
 }
 
@@ -702,12 +783,11 @@ impl StageGeometry<'_> {
                 primitive(std::array::from_fn(|k| q[i][k] + dot(q_lim[i][k], d)))
             };
             let (left, right, fallback) = if let Some(traces) = &face_traces {
-                let recover = |i: usize, offset: Vec3| -> Result<_> {
-                    let [rho, x, y, z, energy, bx, by, bz] =
-                        traces[i].average(offset, g.faces()[j].covariance)?;
-                    Ok(model.eos.recover([rho, x, y, z, energy], [bx, by, bz]))
+                let [left, right] = traces.pair([l, r], [dl, dr], g.faces()[j].covariance)?;
+                let recover = |[rho, x, y, z, energy, bx, by, bz]| {
+                    model.eos.recover([rho, x, y, z, energy], [bx, by, bz])
                 };
-                match (recover(l, dl)?, recover(r, dr)?) {
+                match (recover(left), recover(right)) {
                     (Ok(left), Ok(right)) => (left, right, 0),
                     _ => (linear(l, dl), linear(r, dr), 1),
                 }
@@ -894,6 +974,28 @@ impl StageGeometry<'_> {
 #[cfg(test)]
 mod compact_donor_tests {
     use super::*;
+
+    #[test]
+    fn wide_center_keeps_the_compact_jump_in_either_face_orientation() {
+        let compact = [[3.; 8], [5.; 8]];
+        let offsets = [[0.25, 0.125, 0.], [-0.5, 0.25, 0.]];
+        let left = [[4.; 8], [8.; 8], [0.; 8]];
+        let right = [[2.; 8], [0.; 8], [0.; 8]];
+        let traces = with_wide_center(compact, offsets, [&left, &right]);
+        assert_eq!(traces, [[3.5; 8], [5.5; 8]]);
+        assert_eq!(
+            with_wide_center(
+                [compact[1], compact[0]],
+                [offsets[1], offsets[0]],
+                [&right, &left]
+            ),
+            [traces[1], traces[0]]
+        );
+        assert_eq!(
+            with_wide_center(compact, offsets, [&[[0.; 8]; 3]; 2]),
+            compact
+        );
+    }
 
     #[test]
     fn one_ring_recovers_all_quadratic_slopes_on_an_asymmetric_product() {

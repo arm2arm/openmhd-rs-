@@ -263,6 +263,9 @@ fn induction_rates(
                 FaceReconstruction3::BlendedCellAverages => {
                     "m2c-oblique-induction-blended-cell-averages-v1"
                 }
+                FaceReconstruction3::WideCenterCompactJump => {
+                    "m2c-oblique-induction-wide-center-compact-jump-v1"
+                }
             };
             (schema, "RATE_CELL", &baseline)
         }
@@ -789,6 +792,9 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection<'_>) -> Resu
         (FaceReconstruction3::BlendedCellAverages, _) => {
             "m2c-oblique-alfven-blended-cell-averages-v1"
         }
+        (FaceReconstruction3::WideCenterCompactJump, _) => {
+            "m2c-oblique-alfven-wide-center-compact-jump-v1"
+        }
         (_, InductionTransport3::LinearUpwind) => "m2c-oblique-alfven-v1",
         (_, InductionTransport3::LowDissipationPoint) => {
             "m2c-oblique-alfven-low-dissipation-point-v1"
@@ -911,6 +917,9 @@ fn main() -> Result<()> {
             [mode, wave, catalog, threads] if mode == "induction-blended-cell-averages-v1" => {
                 (wave, catalog, threads, Selection::Rates(FaceReconstruction3::BlendedCellAverages))
             }
+            [mode, wave, catalog, threads] if mode == "induction-wide-center-compact-jump-v1" => {
+                (wave, catalog, threads, Selection::Rates(FaceReconstruction3::WideCenterCompactJump))
+            }
             [mode, wave, catalog, threads] if mode == "induction-donor" => {
                 (wave, catalog, threads, Selection::DonorComparison)
             }
@@ -963,6 +972,7 @@ fn main() -> Result<()> {
                     mode.as_str(),
                     "evolve" | "evolve-low-dissipation-point-v1" | "evolve-quadratic-cell-averages-v1"
                         | "evolve-compact-cell-averages-v1" | "evolve-blended-cell-averages-v1"
+                        | "evolve-wide-center-compact-jump-v1"
                         | "event-clock" | "geometry-clock"
                 ) => {
                 let n: u32 = count.parse()?;
@@ -995,13 +1005,19 @@ fn main() -> Result<()> {
                             ..CoupledMethods3::default()
                         })
                     }
+                    "evolve-wide-center-compact-jump-v1" => {
+                        Selection::Evolve(n, CoupledMethods3 {
+                            face: FaceReconstruction3::WideCenterCompactJump,
+                            ..CoupledMethods3::default()
+                        })
+                    }
                     "event-clock" => Selection::EventClock(n),
                     _ => Selection::GeometryClock(n),
                 };
                 (wave, catalog, threads, selection)
             }
             _ => return Err(
-                "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1, induction-blended-cell-averages-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Metric-event-step and metric-event-window take CAP_COUNT LEVEL. Metric-event-checkpoint takes CAP_COUNT LEVEL OUTPUT, and metric-event-resume takes CAP_COUNT LEVEL INPUT OUTPUT. Calibrate-compact-cell-averages-v1 takes CAP_COUNT STEPS. Evolve-compact-cell-averages-boost-v1 takes CAP_COUNT BOOST"
+                "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1, induction-blended-cell-averages-v1, induction-wide-center-compact-jump-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Metric-event-step and metric-event-window take CAP_COUNT LEVEL. Metric-event-checkpoint takes CAP_COUNT LEVEL OUTPUT, and metric-event-resume takes CAP_COUNT LEVEL INPUT OUTPUT. Calibrate-compact-cell-averages-v1 takes CAP_COUNT STEPS. Evolve-compact-cell-averages-boost-v1 takes CAP_COUNT BOOST"
                     .into(),
             ),
         };

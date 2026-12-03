@@ -621,6 +621,36 @@ amplitude fell to 36.34% of the analytic value with the blend and
 period. The blended profile remains a comparator at this scope.
 [Matched native, independent and harmonic full-period outputs](../../../tests/reference/m2c_oblique_wave/c02-blended-fixed-period-20261203/verification.json)
 
+### Wide face mean with a compact jump
+
+The opt-in `wide-center-compact-jump-v1` comparator separates the shared
+face mean from the jump in the eight conserved and magnetic inputs to the
+Riemann solve. Let $W_L,W_R$ and $C_L,C_R$ be the original wide and compact
+cell-average traces at the same oriented face. The new pair is
+
+$$
+D = \tfrac12[(W_L-C_L)+(W_R-C_R)], \qquad
+Q_L = C_L+D, \qquad Q_R = C_R+D .
+$$
+
+In exact arithmetic the pair mean is wide and the jump is compact. Both
+inputs retain the same owner averages and wide curvature. Only the
+gradient differences enter $D$. Primitive recovery and the same shared
+Riemann solve still run on the resulting pair, so the wave speeds and
+the measured damping can change. If recovery rejects either state, both
+sides use the existing limited-linear fallback. Each face has one flux
+and the original equal-and-opposite exchange.
+
+Start with the same reviewed $16^3$ fixed travelling-wave catalog and
+measure both the compact and new initial induction rates using the same
+compiled executable. Require matched initial cell records and zero face
+fallbacks. Release a single $16^3$ period at $T/256$ if the new absolute
+phase-rate error is at most 90% of the compact error, the fitted amplitude
+rate remains nonpositive and its damping magnitude grows by at most 5%.
+The period must pass the existing physical checks and reduce the final
+field error before release of a finer ladder. The registered order of 1.8
+and finest-field error of 2% still govern that ladder.
+
 ### Cost of the screened solve
 
 Each Krylov iteration in the screened induction solve applies the shared-face
