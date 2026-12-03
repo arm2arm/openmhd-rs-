@@ -302,3 +302,14 @@ smooth uniform slab slice of SM-STAGE. The full three-dimensional
 trajectory and topology controls remain separate.
 [Native slab driver](../../crates/mhd-vector-pot/examples/m2c-midpoint-slab.rs) ·
 [Independent scalar reference](../../benchmarks/m2/motion/review_midpoint_slab.py)
+
+The original one-step pilot completed in 70.12 native seconds. Its
+independent review enclosed the generator endpoint error near
+$1.11417\times10^{-9}$ with a maximum reference interval width of
+$2.70\times10^{-15}$. The largest primitive and geometry-volume errors
+were $6.44\times10^{-15}$ and $2.60\times10^{-18}$. The first reviewer
+submission stopped before job creation because REANA interpreted a
+shell placeholder. A direct Python launch reviewed the same native
+trace. The host corrected its exit-receipt check before releasing
+the four finer cases. The full temporal order requires their outputs.
+[Actual pilot, failed launch and four independent refinement starts](../../tests/reference/m2c_oblique_wave/c02-midpoint-order-pilot-20261203/verification.json)
