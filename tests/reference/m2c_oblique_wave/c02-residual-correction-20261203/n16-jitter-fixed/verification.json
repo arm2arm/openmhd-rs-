@@ -1,0 +1,466 @@
+{
+  "archive": {
+    "bytes": 48243184,
+    "members": {
+      "n16-jitter-fixed-standing-256/native.json": {
+        "bytes": 4922,
+        "sha256": "6bb62a2176ea5fc21d881f51ef997c3085a8af8694133015f3c6c2d65246a56e"
+      },
+      "n16-jitter-fixed-standing-256/native/outputs/result.json": {
+        "bytes": 3930,
+        "sha256": "e326cc3e1fd841b897d6548af405aa05956c4b5ab4954a2ab7dfd1ab72000e48"
+      },
+      "n16-jitter-fixed-standing-256/native/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "n16-jitter-fixed-standing-256/native/result.json": {
+        "bytes": 550,
+        "sha256": "f9d6e53eedd529b128b974da5e68e86ff4bcd9120106c5b22778471c80802538"
+      },
+      "n16-jitter-fixed-standing-256/native/terminal.json": {
+        "bytes": 205,
+        "sha256": "919b592699b31b7da59ce47d399914a8d04ca7778c4f3c807c988964e5e14a17"
+      },
+      "n16-jitter-fixed-standing-256/native/trace.gz": {
+        "bytes": 12005985,
+        "sha256": "4740adee235f5ea4bf1c0e6a9281ccba44d8472e0fd1d8995a8734f80ecf3899"
+      },
+      "n16-jitter-fixed-standing-256/native/verified-start.json": {
+        "bytes": 332,
+        "sha256": "2cc857c05f27ef09a10d7160f101d85c9675ef3d70dcb3213cf60e868b6680f1"
+      },
+      "n16-jitter-fixed-standing-256/plan.json": {
+        "bytes": 724,
+        "sha256": "5379fa0139ebb55389d0d00c25ae1e17d4d244d801fb1c3c2bab7982faef8885"
+      },
+      "n16-jitter-fixed-standing-256/review/outputs/review.json": {
+        "bytes": 3085,
+        "sha256": "1b7130c58d8c5cb97cdfcf6e50e114f6503ffc1be29e340ba66d9f879ed40459"
+      },
+      "n16-jitter-fixed-standing-256/review/result.json": {
+        "bytes": 418,
+        "sha256": "a4266e371184d02528f4c5ea761c22a21822801b71126d7431af47cd4100320d"
+      },
+      "n16-jitter-fixed-standing-256/review/stage/job.json": {
+        "bytes": 3290,
+        "sha256": "caadd94bdf17dd32ab1539502f3d1c5c372efff26173f7a8d163f3ab402f0033"
+      },
+      "n16-jitter-fixed-standing-256/review/terminal.json": {
+        "bytes": 197,
+        "sha256": "5d50b07f765fb70247a3e3859284b38aed7011af2f9dcfb476ac81edf7ba3800"
+      },
+      "n16-jitter-fixed-standing-256/review/verified-start.json": {
+        "bytes": 329,
+        "sha256": "4ba2020361209d158e281785da075e4cd18dbb0f4df2a25a7c7885fc9e595704"
+      },
+      "n16-jitter-fixed-standing-256/stage/case.json": {
+        "bytes": 834,
+        "sha256": "e396e5dfadd7942fad8d7233c778267873389430adffa552db1987ca5f0a67ae"
+      },
+      "n16-jitter-fixed-standing-256/verified.json": {
+        "bytes": 3774,
+        "sha256": "b30515e4b1aa3b05622b433147824e468c1d63630606d17d437a5a104b5360dc"
+      },
+      "n16-jitter-fixed-standing-512/native.json": {
+        "bytes": 4923,
+        "sha256": "8dec4ac6247b30f2fae40c424e63d8292fb289530aaa5e42904f42934d21bdfc"
+      },
+      "n16-jitter-fixed-standing-512/native/outputs/result.json": {
+        "bytes": 3931,
+        "sha256": "81363148bbe412a597f2edff2b80c7d7a061c4404faa28b69439ee53d6e370e4"
+      },
+      "n16-jitter-fixed-standing-512/native/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "n16-jitter-fixed-standing-512/native/result.json": {
+        "bytes": 550,
+        "sha256": "b2c62ab7e2dab7cbd821b15309bc041f97381ddb8f2446762d3b45206df74f12"
+      },
+      "n16-jitter-fixed-standing-512/native/terminal.json": {
+        "bytes": 205,
+        "sha256": "435fc6efb003e554ec1d493938cd092f56b534608509d4d4ef4779c68b1cae61"
+      },
+      "n16-jitter-fixed-standing-512/native/trace.gz": {
+        "bytes": 12072434,
+        "sha256": "7f4576a6c079f11d7ab9cf9205c203fe0d6bf965ad841b3244958ca5c28ea068"
+      },
+      "n16-jitter-fixed-standing-512/native/verified-start.json": {
+        "bytes": 332,
+        "sha256": "b4d790a523c57058ebbf4f95827baa75214df0da861f67f568ab0931cf843d7a"
+      },
+      "n16-jitter-fixed-standing-512/plan.json": {
+        "bytes": 724,
+        "sha256": "714f3de1b356df8b090a20108648874cb39a1b9313364754cea0b2a0a4feede0"
+      },
+      "n16-jitter-fixed-standing-512/review/outputs/review.json": {
+        "bytes": 3082,
+        "sha256": "a78bbcf400d2f517a78143a75d4b139e539f75972222b1c3ebc528b691efd43e"
+      },
+      "n16-jitter-fixed-standing-512/review/result.json": {
+        "bytes": 418,
+        "sha256": "3e0976f5402e450f606b9aa2858295239bf26f25325db0db445460ad0af52dce"
+      },
+      "n16-jitter-fixed-standing-512/review/stage/job.json": {
+        "bytes": 3290,
+        "sha256": "0d1d2878616c11bb3f4cfa7ee40213a365202513f1459af71db4f6d7516e69f0"
+      },
+      "n16-jitter-fixed-standing-512/review/terminal.json": {
+        "bytes": 197,
+        "sha256": "a5f83d876e37e49f690ff158cd2e9cff61307bcc8f50e791b96d029ad5263f29"
+      },
+      "n16-jitter-fixed-standing-512/review/verified-start.json": {
+        "bytes": 329,
+        "sha256": "eab4ad16d5d146f896581061d07ce0098692b6fc7361f2c71fb4dc0fa8fafa61"
+      },
+      "n16-jitter-fixed-standing-512/stage/case.json": {
+        "bytes": 834,
+        "sha256": "b59d9385e14b33a0dd8d93c653feb4a976ebd29c1eeac0bc78d64fc2b3af2d5e"
+      },
+      "n16-jitter-fixed-standing-512/transfer-recovery.json": {
+        "bytes": 194,
+        "sha256": "43abe416173470c2964f0566d48addb7dc94f6a0292f82fa664dad02ff11e74a"
+      },
+      "n16-jitter-fixed-standing-512/verified.json": {
+        "bytes": 3771,
+        "sha256": "634b6e7b726b2c59eae92fdbe91b9de860653c3fd55517cee3dcb8113589a784"
+      },
+      "n16-jitter-fixed-travelling-256/native.json": {
+        "bytes": 4926,
+        "sha256": "687035307e541aad8102bb65060277425d7f6478ff7e056ce5ff4face66fad2a"
+      },
+      "n16-jitter-fixed-travelling-256/native/outputs/result.json": {
+        "bytes": 3934,
+        "sha256": "7ad5e13c7f3b1572a5a4bd18e46de131334137424e095c5e3a167b09ff513285"
+      },
+      "n16-jitter-fixed-travelling-256/native/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "n16-jitter-fixed-travelling-256/native/result.json": {
+        "bytes": 550,
+        "sha256": "c41b43a6ae6884ea5fded9cfdc4f3154c30c90735c80319b5f5663afb9a44ca2"
+      },
+      "n16-jitter-fixed-travelling-256/native/terminal.json": {
+        "bytes": 205,
+        "sha256": "301deb993de0142b15bafc49032f668add5556a094171fb12b0b63c2ce1ae2bc"
+      },
+      "n16-jitter-fixed-travelling-256/native/trace.gz": {
+        "bytes": 12028913,
+        "sha256": "05aabf824d2ab8e3d5f8bb59b1760787e829661f0340f5c74ff2ff081ff88f37"
+      },
+      "n16-jitter-fixed-travelling-256/native/verified-start.json": {
+        "bytes": 332,
+        "sha256": "9abfb25e405be215d921a2e794936afe95c6e8171e880de91a84348fa33ae8a5"
+      },
+      "n16-jitter-fixed-travelling-256/plan.json": {
+        "bytes": 724,
+        "sha256": "d2dc4659f106df7f87508bd4a20655457d0ce1f08c1d9054b2da3b911c1726ad"
+      },
+      "n16-jitter-fixed-travelling-256/review/outputs/review.json": {
+        "bytes": 3132,
+        "sha256": "f06719c2a620cd4383c1bcd767ef58654dd5bdda79eb7c47d6b6e85b85cca44a"
+      },
+      "n16-jitter-fixed-travelling-256/review/result.json": {
+        "bytes": 418,
+        "sha256": "fb6b758434f7548b805f66ba2501bdfd54490222f9c9838b1c379c2bc161c62c"
+      },
+      "n16-jitter-fixed-travelling-256/review/stage/job.json": {
+        "bytes": 3290,
+        "sha256": "728af6ad77028cfa830beb6ade1aca5b47e3dfe179d9f7f794332a125b94fe52"
+      },
+      "n16-jitter-fixed-travelling-256/review/terminal.json": {
+        "bytes": 197,
+        "sha256": "f9741b014ee2013e1de96133aaca9449115b0fb83d90cf260e790f8c1e4001a9"
+      },
+      "n16-jitter-fixed-travelling-256/review/verified-start.json": {
+        "bytes": 329,
+        "sha256": "aef3b781b187bf59a8c8f6be54eee9b406232e1debdad5af734600153bba4bfd"
+      },
+      "n16-jitter-fixed-travelling-256/stage/case.json": {
+        "bytes": 838,
+        "sha256": "dcf20e3a4e9b1e095b4bf427b1efe7d7eb4193cfeccfe18c9a659f52acf07871"
+      },
+      "n16-jitter-fixed-travelling-256/verified.json": {
+        "bytes": 3821,
+        "sha256": "b109a4cf105cdf9ef8ce798aaf63119703d345a3d55130f0c656ccec8b6cd7dd"
+      },
+      "n16-jitter-fixed-travelling-512/native.json": {
+        "bytes": 4928,
+        "sha256": "c69796ce13371fcfcaa7c10be34a31ccaaa80079ad658ffb48df9e2b9dd2b65c"
+      },
+      "n16-jitter-fixed-travelling-512/native/outputs/result.json": {
+        "bytes": 3936,
+        "sha256": "3e98b0b4d7d54658cf0d95c80ef352f9d4cb6278760eca9e61fa802732c8b4d1"
+      },
+      "n16-jitter-fixed-travelling-512/native/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "n16-jitter-fixed-travelling-512/native/result.json": {
+        "bytes": 550,
+        "sha256": "7363999bb62c103e3d0b6e210e1621d0ae207108e755996204a99ba4f57ea565"
+      },
+      "n16-jitter-fixed-travelling-512/native/terminal.json": {
+        "bytes": 205,
+        "sha256": "69af8801da4102424f64903f878f6f8b878089dc73a453214eb25866370f0976"
+      },
+      "n16-jitter-fixed-travelling-512/native/trace.gz": {
+        "bytes": 12097335,
+        "sha256": "b8095a2cdb7d6c433c3de53dfd3d3e8bf1fe0e62bbac23295b68b0ec4034eb53"
+      },
+      "n16-jitter-fixed-travelling-512/native/verified-start.json": {
+        "bytes": 332,
+        "sha256": "52e8e9a5939b7d98944feae65e34a555c557088f575b2669441f8092e9dd52b4"
+      },
+      "n16-jitter-fixed-travelling-512/plan.json": {
+        "bytes": 724,
+        "sha256": "ea4dc4992e8280762eb2ba072730bf709afda9debff6c76636e0259f04f7f0a2"
+      },
+      "n16-jitter-fixed-travelling-512/review/outputs/review.json": {
+        "bytes": 3135,
+        "sha256": "5e33467c111ce476f0d95194aafdc69d684626b402a1c9df750719648dd27979"
+      },
+      "n16-jitter-fixed-travelling-512/review/result.json": {
+        "bytes": 418,
+        "sha256": "eccfc1f840caa4c4aa5945d6703a51ea4ccea0fbdd78e47d78f4c222375ca270"
+      },
+      "n16-jitter-fixed-travelling-512/review/stage/job.json": {
+        "bytes": 3290,
+        "sha256": "a8e5cd4b47700a2dfe79e70fe3ff2f396ed4bdbd855793846980429de3d9092f"
+      },
+      "n16-jitter-fixed-travelling-512/review/terminal.json": {
+        "bytes": 197,
+        "sha256": "1c27429c95ea995c09b7d6384574ff7d37054dcccbd88cdf17845e666cf7c094"
+      },
+      "n16-jitter-fixed-travelling-512/review/verified-start.json": {
+        "bytes": 328,
+        "sha256": "7adbc47f92646c123b875cef4713834a1ba2d0b7e30b046e55adbb284a164faf"
+      },
+      "n16-jitter-fixed-travelling-512/stage/case.json": {
+        "bytes": 838,
+        "sha256": "7cfef62e241b61cbc60451cd1c242d6892bf6ca62012c22c23e587d3170ab688"
+      },
+      "n16-jitter-fixed-travelling-512/transfer-recovery.json": {
+        "bytes": 194,
+        "sha256": "6f40f926efa2262ab5df45755408849673b5eeed631803d6f358c8801bb4cabb"
+      },
+      "n16-jitter-fixed-travelling-512/verified.json": {
+        "bytes": 3824,
+        "sha256": "e185222672cb95022001dca89b4de4a3970b5b08dddf6471fa2878203a4212e1"
+      },
+      "release.json": {
+        "bytes": 72810,
+        "sha256": "9c682748254b428c8b03833416dbbb9e8f890b741746372303a68a728969da10"
+      }
+    },
+    "sha256": "31769ffe2a10abbc9eb04a8ee80d83b48ba4ed28a8cb546f48ed7c31a01b7469"
+  },
+  "binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+  "reviewed": {
+    "n16-jitter-fixed-standing-256": {
+      "accepted_steps": 257,
+      "case": {
+        "args": [
+          "evolve-compact-cell-averages-residual-correction-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "256"
+        ],
+        "binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+        "build": "60a2b574-5eb3-4c89-9afb-6106b0ec87d8",
+        "cap_count": 256,
+        "catalog_receipt_sha256": "f4daf72d854fa5fa8929b482be0035e9546affeca111b2a0de2eb61bcf1f7552",
+        "catalog_sha256": "dde5d9c5bb4bebb967e1b34d436a5457bd952a2a5bf86b5e9345d1c01f609313",
+        "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+        "memory": "16Gi",
+        "mesh": "jitter",
+        "motion": "fixed",
+        "n": 16,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "native": "5f598305-9146-4efa-8fe9-13e291bbfe84",
+      "physical_extrema": {
+        "gas_budget": 6.508203937457801e-15,
+        "gcl": 0.0,
+        "mean_field": 5.482817479376307e-15,
+        "minimum_density": 0.9786549542210629,
+        "minimum_pressure": 0.09200947006146355,
+        "quadratic_face_fallbacks": 0,
+        "solve_residual": 8.945534077947009e-12
+      },
+      "raw_stdout_sha256": "3982e276e05dfa999afeff83d6bd9f2c881d4b2b6d8a229bf05aab46ff4e12a4",
+      "relative_magnetic_error": 0.35490833536341165,
+      "reviewer": "4eeafb76-8ffe-4db7-869d-36a62db0bc25",
+      "seconds": 1550.694175247103
+    },
+    "n16-jitter-fixed-standing-512": {
+      "accepted_steps": 513,
+      "case": {
+        "args": [
+          "evolve-compact-cell-averages-residual-correction-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "512"
+        ],
+        "binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+        "build": "60a2b574-5eb3-4c89-9afb-6106b0ec87d8",
+        "cap_count": 512,
+        "catalog_receipt_sha256": "f4daf72d854fa5fa8929b482be0035e9546affeca111b2a0de2eb61bcf1f7552",
+        "catalog_sha256": "dde5d9c5bb4bebb967e1b34d436a5457bd952a2a5bf86b5e9345d1c01f609313",
+        "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+        "memory": "16Gi",
+        "mesh": "jitter",
+        "motion": "fixed",
+        "n": 16,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "native": "14a0fde7-04b0-4430-bcec-d24ff452f9d5",
+      "physical_extrema": {
+        "gas_budget": 5.933950648858583e-15,
+        "gcl": 0.0,
+        "mean_field": 6.30969203802745e-15,
+        "minimum_density": 0.9786563371943593,
+        "minimum_pressure": 0.0920110165796905,
+        "quadratic_face_fallbacks": 0,
+        "solve_residual": 8.94462551232004e-12
+      },
+      "raw_stdout_sha256": "1ac79dd3161cdab4c11257449142e810129cddb0dc403c357fe47a1010fb48a2",
+      "relative_magnetic_error": 0.3549238789318243,
+      "reviewer": "2bfb2116-fe2b-49c2-8ff5-adfc7ab08c5b",
+      "seconds": 2752.565630491823
+    },
+    "n16-jitter-fixed-travelling-256": {
+      "accepted_steps": 257,
+      "case": {
+        "args": [
+          "evolve-compact-cell-averages-residual-correction-v1",
+          "travelling",
+          "catalog.txt",
+          "4",
+          "256"
+        ],
+        "binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+        "build": "60a2b574-5eb3-4c89-9afb-6106b0ec87d8",
+        "cap_count": 256,
+        "catalog_receipt_sha256": "f4daf72d854fa5fa8929b482be0035e9546affeca111b2a0de2eb61bcf1f7552",
+        "catalog_sha256": "dde5d9c5bb4bebb967e1b34d436a5457bd952a2a5bf86b5e9345d1c01f609313",
+        "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+        "memory": "16Gi",
+        "mesh": "jitter",
+        "motion": "fixed",
+        "n": 16,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+        "threads": 4,
+        "wave": "travelling"
+      },
+      "checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "native": "5297b534-fdd3-4fe8-926d-08306430a6d7",
+      "physical_extrema": {
+        "gas_budget": 6.896840001459303e-15,
+        "gcl": 0.0,
+        "mean_field": 5.35529592267226e-15,
+        "minimum_density": 0.9777414934501464,
+        "minimum_pressure": 0.09273504204968694,
+        "quadratic_face_fallbacks": 0,
+        "solve_residual": 9.97028890412794e-12
+      },
+      "raw_stdout_sha256": "2e487ddf032efb41ad08b7bf84650defc5276316cf23b1ee7fa34d1461c4fcd6",
+      "relative_magnetic_error": 0.6794088174505689,
+      "reviewer": "e42a8ffe-38d3-4452-b9d1-881823f81a23",
+      "seconds": 1521.334932886064
+    },
+    "n16-jitter-fixed-travelling-512": {
+      "accepted_steps": 513,
+      "case": {
+        "args": [
+          "evolve-compact-cell-averages-residual-correction-v1",
+          "travelling",
+          "catalog.txt",
+          "4",
+          "512"
+        ],
+        "binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+        "build": "60a2b574-5eb3-4c89-9afb-6106b0ec87d8",
+        "cap_count": 512,
+        "catalog_receipt_sha256": "f4daf72d854fa5fa8929b482be0035e9546affeca111b2a0de2eb61bcf1f7552",
+        "catalog_sha256": "dde5d9c5bb4bebb967e1b34d436a5457bd952a2a5bf86b5e9345d1c01f609313",
+        "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+        "memory": "16Gi",
+        "mesh": "jitter",
+        "motion": "fixed",
+        "n": 16,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+        "threads": 4,
+        "wave": "travelling"
+      },
+      "checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "native": "e987b3bd-c526-4898-93a6-2ed02a6ed92e",
+      "physical_extrema": {
+        "gas_budget": 6.883382752675959e-15,
+        "gcl": 0.0,
+        "mean_field": 6.256276722317203e-15,
+        "minimum_density": 0.977741563012031,
+        "minimum_pressure": 0.09270044351535535,
+        "quadratic_face_fallbacks": 0,
+        "solve_residual": 9.972953044881816e-12
+      },
+      "raw_stdout_sha256": "5384eb8f0397dee91a76342c463f4dbc728b3a94843db4278a34ea08f1bf3b08",
+      "relative_magnetic_error": 0.6793974892288277,
+      "reviewer": "ab3eec60-d187-4ace-9aee-b8e98bdf32ab",
+      "seconds": 2767.6786344470456
+    }
+  },
+  "schema": "m2c-c02-residual-correction-wave-endpoints-v1",
+  "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+  "whole_C02": false
+}
