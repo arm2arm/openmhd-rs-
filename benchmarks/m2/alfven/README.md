@@ -1755,6 +1755,15 @@ every saved scientific state byte and the full numerical trace. Each
 checkpoint envelope kept its own source and executable fingerprints.
 [Matched trials, geometry controls and full-state comparison](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-shifted-cover.json)
 
+A matched $32^3$ jittered rigid travelling-wave run compared the combined
+changes with the original tessellator on eight threads. Tessellation
+during the first accepted step fell from 806.25 to 301.48 seconds.
+Initialization fell from 575.54 to 324.63 seconds, and total native time
+fell from 1,448.00 to 690.06 seconds. Child CPU time fell from 3,152.96
+to 2,383.94 seconds. Both trials used the same prepared catalog and their
+scientific stage records matched byte for byte.
+[Matched first-step timing, input and source identities](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-initial32.json)
+
 A floating-point distance filter rejected only pairs whose outward-rounded
 lower bound exceeded the exact cover limit's upper bound. All ten
 controls and the full $8^3$ saved-state comparison passed. At eight
