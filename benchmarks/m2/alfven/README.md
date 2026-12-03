@@ -1466,6 +1466,20 @@ scientific output byte in 50.99 seconds, with 42.78 seconds in the Heun
 advance across all 128 steps.
 [Paired wall times, CPU times and full fixed replay](../../../tests/reference/m2c_oblique_wave/c02-rigid-thread-cost-20261203/verification.json)
 
+The timed rigid $8^3$ travelling wave reproduced all 6,592,543 bytes of its
+previously reviewed scientific trace. In this allocation the native run
+took 2,766.49 seconds. Tessellation used 98.67% of measured step time.
+Its median rose from 2.98 seconds during the first four steps to 26.97
+seconds over the full 128-step period. Geometry operators took 25.58
+seconds in total and the Heun advance took 10.99 seconds.
+
+An ordered shared-face validation trial reproduced the same early stage
+words. Its median four-step wall time rose from 42.19 to 43.99 seconds
+in the paired allocation, and the change was reverted. In the first
+timing trial on the late geometry, the baseline exceeded the 180-second
+child limit before completing four steps.
+[Complete rigid timings, paired face trial and deadline receipt](../../../tests/reference/m2c_oblique_wave/c02-rigid-full-period-timing-20261203/verification.json)
+
 Replaying the actual rigid step sizes reproduced the recorded final
 generator positions and winding counters exactly. The anchored covering
 grid used four bins per axis on 92 of 128 accepted steps because some
