@@ -1342,3 +1342,13 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **01:44:58 · Claude Code**
 
 > continue
+
+## 2026-12-03
+
+**20:48:28 · Orca (logged)**
+
+> is our implementations lcdm conform?
+
+**20:54:25 · Orca (logged)**
+
+> any measurements on progress in percentage and steps

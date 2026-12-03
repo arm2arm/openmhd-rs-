@@ -1,0 +1,278 @@
+use cosmology::{
+    ComovingParticle, ComovingSystem, EntityId, FlatLambdaCdm, ParticleId, ParticleMesh, Vec3,
+};
+use std::f64::consts::TAU;
+
+fn id(index: usize) -> ParticleId {
+    ParticleId::new(EntityId::new(1, index as u64))
+}
+
+fn particle(index: usize, mass: f64, position: Vec3, velocity: Vec3, a: f64) -> ComovingParticle {
+    ComovingParticle::from_peculiar_velocity(id(index), mass, position, velocity, a).unwrap()
+}
+
+fn lattice(side: usize, offset: f64) -> impl Iterator<Item = (usize, Vec3)> {
+    (0..side.pow(3)).map(move |i| {
+        let index = [i % side, i / side % side, i / (side * side)];
+        (i, index.map(|j| (j as f64 + offset) / side as f64))
+    })
+}
+
+#[test]
+fn flat_background_and_eds_time_factors_match_analytic_values() {
+    let flat = FlatLambdaCdm::new(2.0, 0.3, 0.7).unwrap();
+    assert_eq!(flat.hubble(1.0).unwrap(), 2.0);
+    assert!((flat.hubble(0.5).unwrap() / 2.0 - 3.1_f64.sqrt()).abs() < 4e-16);
+    let eds = FlatLambdaCdm::new(1.5, 1.0, 1.0).unwrap();
+    let (a, b) = (0.25_f64, 1.0_f64);
+    let mid = (a * b).sqrt();
+    let (kick_before, drift, kick_after) = eds.step_factors(a, b).unwrap();
+    let reference = [
+        2.0 / 1.5 * (mid.sqrt() - a.sqrt()),
+        2.0 / 1.5 * (a.sqrt().recip() - b.sqrt().recip()),
+        2.0 / 1.5 * (b.sqrt() - mid.sqrt()),
+    ];
+    for (measured, exact) in [kick_before, drift, kick_after].into_iter().zip(reference) {
+        assert!(
+            (measured / exact - 1.0).abs() < 4e-15,
+            "{measured} versus {exact}"
+        );
+    }
+    assert!(FlatLambdaCdm::new(1.0, 1.01, 1.0).is_err());
+    assert!(eds.step_factors(a, a).is_err());
+}
+
+#[test]
+fn uniform_density_free_streams_with_periodic_wrapping() {
+    let cosmology = FlatLambdaCdm::new(1.0, 1.0, 1.0).unwrap();
+    let a = 0.25;
+    let b = 0.5_f64;
+    let velocity = [1.2, -0.5, 0.25];
+    let side = 8_usize;
+    let mass = cosmology.mean_density_today() / side.pow(3) as f64;
+    let particles = lattice(side, 0.0)
+        .map(|(i, x)| particle(i, mass, x, velocity, a))
+        .collect();
+    let mut system = ComovingSystem::new(
+        cosmology,
+        ParticleMesh::new(side, 1.0).unwrap(),
+        a,
+        particles,
+    )
+    .unwrap();
+    for g in system.forces() {
+        assert_eq!(*g, [0.0; 3]);
+    }
+    system.step_to(b).unwrap();
+    let drift = 2.0 * (a.sqrt().recip() - b.sqrt().recip());
+    for (p, (_, initial)) in system.particles().iter().zip(lattice(side, 0.0)) {
+        for axis in 0..3 {
+            let expected = (initial[axis] + drift * a * velocity[axis]).rem_euclid(1.0);
+            assert!((p.position()[axis] - expected).abs() < 2e-14);
+            assert!((p.canonical_momentum()[axis] - a * velocity[axis]).abs() < 2e-14);
+        }
+    }
+    assert!(system.forces().iter().flatten().all(|g| g.abs() < 2e-14));
+}
+
+fn check_force_mode(mode: [i32; 3], nyquist: Option<usize>) {
+    let side = 8_usize;
+    let length = 2.0;
+    let mean_density = 0.75;
+    let gravitational_constant = 0.6;
+    let density_amplitude = 0.2;
+    let k = mode.map(|m| TAU * f64::from(m) / length);
+    let k2: f64 = k.iter().map(|m| m * m).sum();
+    let mean_mass = mean_density * (length / side as f64).powi(3);
+    let theta = |x: Vec3| {
+        k.iter()
+            .zip(x)
+            .map(|(m, coordinate)| m * coordinate)
+            .sum::<f64>()
+            + 0.37
+    };
+    let particles: Vec<_> = lattice(side, 0.0)
+        .map(|(i, x)| {
+            let position = x.map(|p| length * p);
+            particle(
+                i,
+                mean_mass * (1.0 + density_amplitude * theta(position).cos()),
+                position,
+                [0.0; 3],
+                1.0,
+            )
+        })
+        .collect();
+    let forces = ParticleMesh::new(side, length)
+        .unwrap()
+        .forces(&particles, gravitational_constant)
+        .unwrap();
+    let scale = 2.0 * TAU * gravitational_constant * mean_density * density_amplitude / k2;
+    for (g, p) in forces.iter().zip(&particles) {
+        for (axis, acceleration) in g.iter().enumerate() {
+            let expected = if Some(axis) == nyquist {
+                0.0
+            } else {
+                -scale * k[axis] * theta(p.position()).sin()
+            };
+            assert!(
+                (acceleration - expected).abs() < 2e-13,
+                "{p:?} axis {axis} {acceleration} versus {expected}"
+            );
+        }
+    }
+}
+
+#[test]
+fn periodic_poisson_matches_oblique_fourier_force() {
+    check_force_mode([1, 2, -1], None);
+}
+
+#[test]
+fn nyquist_component_has_a_real_spectral_gradient_on_other_axes() {
+    check_force_mode([4, 1, 0], Some(0));
+}
+
+#[test]
+fn matched_assignment_and_gather_have_zero_internal_net_force() {
+    let particles = [
+        particle(0, 0.3, [0.99, 0.2, 0.1], [0.0; 3], 1.0),
+        particle(1, 0.4, [0.01, 0.17, 0.19], [0.0; 3], 1.0),
+        particle(2, 0.7, [1.5, -0.025, 0.81], [0.0; 3], 1.0),
+    ];
+    let mesh = ParticleMesh::new(9, 1.0).unwrap();
+    let forces = mesh.forces(&particles, 1.0).unwrap();
+    for axis in 0..3 {
+        let net = forces
+            .iter()
+            .zip(particles)
+            .map(|(g, p)| g[axis] * p.mass())
+            .sum::<f64>();
+        assert!(net.abs() < 2e-13, "axis {axis} net force {net}");
+    }
+    let self_force = mesh.forces(&particles[..1], 1.0).unwrap()[0];
+    assert!(self_force.into_iter().all(|g| g.abs() < 2e-13));
+}
+
+// Independent linear displacement equation in ln(a). The second component
+// is dD/dln(a). response=1 is the continuum, and a staggered CIC mode has
+// response=sin(kh)/(kh) in the small displacement limit used below.
+fn linear_growth(omega_m: f64, response: f64, end: f64) -> [f64; 2] {
+    let early = 0.001_f64;
+    let lambda = ((1.0 + 24.0 * response).sqrt() - 1.0) / 4.0;
+    let start = early.ln();
+    let steps = 4096;
+    let h = (end.ln() - start) / f64::from(steps);
+    let mut state = [1.0, lambda];
+    let derive = |time: f64, [d, velocity]: [f64; 2]| {
+        let matter = omega_m / (omega_m + (1.0 - omega_m) * (3.0 * time).exp());
+        [
+            velocity,
+            1.5 * matter * response * d - (2.0 - 1.5 * matter) * velocity,
+        ]
+    };
+    let stage = |y: [f64; 2], k: [f64; 2], dt: f64| std::array::from_fn(|i| y[i] + dt * k[i]);
+    for i in 0..steps {
+        let time = start + f64::from(i) * h;
+        let k1 = derive(time, state);
+        let k2 = derive(time + h / 2.0, stage(state, k1, h / 2.0));
+        let k3 = derive(time + h / 2.0, stage(state, k2, h / 2.0));
+        let k4 = derive(time + h, stage(state, k3, h));
+        for j in 0..2 {
+            state[j] += h / 6.0 * (k1[j] + 2.0 * (k2[j] + k3[j]) + k4[j]);
+        }
+    }
+    state
+}
+
+fn growth_error(side: usize, steps: u32, response: f64) -> f64 {
+    let a_start = 0.2_f64;
+    let a_end = 0.6_f64;
+    let omega_m = 0.3;
+    let amplitude = 1e-5;
+    let background = FlatLambdaCdm::new(1.0, omega_m, 1.0).unwrap();
+    let mass = background.mean_density_today() / side.pow(3) as f64;
+    let initial = linear_growth(omega_m, response, a_start);
+    let expected = linear_growth(omega_m, response, a_end)[0] / initial[0];
+    let particles = lattice(side, 0.5)
+        .map(|(i, mut x)| {
+            let displacement = -amplitude / TAU * (TAU * x[0]).sin();
+            let growing_velocity = a_start
+                * background.hubble(a_start).unwrap()
+                * (initial[1] / initial[0])
+                * displacement;
+            x[0] += displacement;
+            particle(i, mass, x, [growing_velocity, 0.0, 0.0], a_start)
+        })
+        .collect();
+    let mut system = ComovingSystem::new(
+        background,
+        ParticleMesh::new(side, 1.0).unwrap(),
+        a_start,
+        particles,
+    )
+    .unwrap();
+    for step in 1..=steps {
+        let a = if step == steps {
+            a_end
+        } else {
+            a_start * (a_end / a_start).powf(f64::from(step) / f64::from(steps))
+        };
+        system.step_to(a).unwrap();
+    }
+    let sine_projection: f64 = system
+        .particles()
+        .iter()
+        .zip(lattice(side, 0.5))
+        .map(|(p, (_, x))| (p.position()[0] - x[0]) * (TAU * x[0]).sin())
+        .sum();
+    let actual = -2.0 * TAU * sine_projection / (side.pow(3) as f64 * amplitude);
+    ((actual - expected) / expected).abs()
+}
+
+#[test]
+fn mesh_refinement_recovers_flat_lambda_cdm_linear_growth() {
+    let coarse = growth_error(8, 48, 1.0);
+    let refined = growth_error(16, 48, 1.0);
+    eprintln!("continuum growth relative errors at 8 and 16 cells {coarse:.6e} {refined:.6e}");
+    assert!(refined < 0.45 * coarse && refined < 0.03);
+}
+
+#[test]
+fn timestep_refinement_converges_to_fixed_mesh_linear_growth() {
+    let wave_spacing = TAU / 8.0;
+    let response = wave_spacing.sin() / wave_spacing;
+    let errors = [4, 8, 16].map(|steps| growth_error(8, steps, response));
+    eprintln!("fixed-mesh growth relative errors at 4, 8 and 16 steps {errors:?}");
+    assert!(errors.windows(2).all(|pair| pair[0] > 3.0 * pair[1]));
+    assert!(errors[2] < 0.003);
+}
+
+#[test]
+fn invalid_mass_and_nonadvancing_steps_are_rejected_atomically() {
+    let background = FlatLambdaCdm::new(1.0, 0.3, 1.0).unwrap();
+    let mass = background.mean_density_today();
+    let input = |m| vec![particle(0, m, [0.49, 0.5, 0.51], [0.0; 3], 0.25)];
+    assert!(
+        ComovingSystem::new(
+            background,
+            ParticleMesh::new(8, 1.0).unwrap(),
+            0.25,
+            input(0.99 * mass)
+        )
+        .is_err()
+    );
+    let mut system = ComovingSystem::new(
+        background,
+        ParticleMesh::new(8, 1.0).unwrap(),
+        0.25,
+        input(mass),
+    )
+    .unwrap();
+    let before = system.particles().to_vec();
+    let forces = system.forces().to_vec();
+    assert!(system.step_to(0.24).is_err());
+    assert_eq!(system.particles(), before);
+    assert_eq!(system.forces(), forces);
+    assert_eq!(system.scale_factor(), 0.25);
+}
