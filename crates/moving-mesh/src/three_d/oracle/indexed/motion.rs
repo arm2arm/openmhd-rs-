@@ -1,6 +1,6 @@
 //! The static occupied-bin cover, enlarged by exact relative motion bounds.
 mod topology;
-use super::{MAX_CANDIDATE_IMAGES, PeriodicBins, candidate_offsets};
+use super::{CoverPhase, MAX_CANDIDATE_IMAGES, PeriodicBins, candidate_offsets};
 use crate::three_d::kinetic::contact::KineticCellPath3;
 use crate::three_d::oracle::{Result, checked_inputs, vector_sub};
 use crate::three_d::{
@@ -55,7 +55,7 @@ impl KineticPeriodicIndex3 {
                 })
                 .collect::<Result<Vec<_>>>()?;
         let width = domain.width.map(D::from_f64);
-        let bins = PeriodicBins::new(&sites, domain, &width)?;
+        let bins = PeriodicBins::new(&sites, domain, &width, CoverPhase::Anchored)?;
         let step = D::from_f64(duration);
         let step_squared = step.mul(&step)?;
         let frame = velocities[0].map(D::from_f64);
