@@ -328,6 +328,16 @@
       "sampled_sha256": "a533305a882d319c9c52af100b2ddd6ed53b92a83218538413cff38a2a32775a"
     }
   },
+  "figure": {
+    "phase-comparison.png": {
+      "bytes": 236878,
+      "sha256": "f0a7339b43944a54d947b3b95ce301b919fecc50a942ad68a2058882d00279c8"
+    },
+    "plot_phase.py": {
+      "bytes": 4036,
+      "sha256": "16a38d883b0126b37ec3bce27663a2c06330c92a5aa63edb57a57d6807460c07"
+    }
+  },
   "phase_budget": {
     "method": "Read-only reduction of the two immutable independent REANA phase reviews",
     "phase-budget.json": {
@@ -335,8 +345,8 @@
       "sha256": "fb8a846d5122f2adb79c3f29340ab06aebb15792b8b09b25c4863e0e92c0e17d"
     },
     "phase_budget.py": {
-      "bytes": 5489,
-      "sha256": "58766023a2f467c682d3ce4453c30bce86a6dfe2b1b637060b80e21c1c93f641"
+      "bytes": 5578,
+      "sha256": "318c0442aeba57a128e1f0218a3b824044744c102c0312538609ee413de37c0c"
     }
   },
   "scope": "regular_n16_fixed_travelling_time_resolved_comparison",

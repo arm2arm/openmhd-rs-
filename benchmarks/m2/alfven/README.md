@@ -695,6 +695,8 @@ following phase budget, in radians.
 | Compact | −0.31896 | −0.31506 | −0.06631 | −0.24875 |
 | Wide center with compact jump | −0.69442 | −0.68962 | −0.47359 | −0.21602 |
 
+![Observed and finite-volume target phase errors over a fixed travelling wave period](../../../tests/reference/m2c_oblique_wave/c02-fixed-phase-samples-20261203/phase-comparison.png)
+
 The realized-minus-target term accounts for about 79% of the compact
 profile's sampled phase lag. The wide-center profile accumulates more lag
 in the finite-volume target on its own trajectory. These integrals measure

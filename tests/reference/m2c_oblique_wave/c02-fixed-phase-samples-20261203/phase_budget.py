@@ -19,7 +19,7 @@ def integral(times, rates):
     )
 
 
-def compare(root):
+def read_phase_archive(root):
     declaration = json.loads((root / "verification.json").read_bytes())["archive"]
     packed = (root / "evidence.tar.gz").read_bytes()
     if pin(packed) != {key: declaration[key] for key in ("bytes", "sha256")}:
@@ -39,7 +39,11 @@ def compare(root):
             if pin(body) != declaration["members"][name]:
                 raise ValueError("archived phase evidence identity")
             archive[name] = body
+    return archive
 
+
+def compare(root):
+    archive = read_phase_archive(root)
     profiles = ("compact-cell-averages-v1", "wide-center-compact-jump-v1")
     body = archive["summary.json"]
     summary = json.loads(body)
