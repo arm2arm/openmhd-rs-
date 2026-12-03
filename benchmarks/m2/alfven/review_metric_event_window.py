@@ -89,7 +89,7 @@ def measure_snapshot(body, origin, velocity, step, physical_time, parallel, work
     require(not stream.line(), "exact measured owner and winding inventory")
     if baseline is None:
         baseline, scales = totals, initial_scales(totals)
-    geometry = PeriodicCover(n, points, original=origin, winding=windings)
+    geometry = PeriodicCover(n, points, original=origin, winding=windings, dual_proposal=True)
     stream = RawLines(io.BytesIO(body))
     areas = {}
 

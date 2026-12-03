@@ -1,5 +1,6 @@
 """Exact periodic Voronoi reference for the fixed and moving C02 catalogs."""
 from fractions import Fraction
+from importlib import import_module
 from itertools import product
 from math import isqrt
 
@@ -56,12 +57,18 @@ class FixedCartesianCover:
 class PeriodicCover:
     """A finite set of candidate planes, certified from the actual dyadic sites in a unit cube."""
 
-    def __init__(self, n, points, *, original=None, winding=None, translation=(0, 0, 0)):
+    def __init__(self, n, points, *, original=None, winding=None, translation=(0, 0, 0), dual_proposal=False):
         require(type(n) is int and 1 <= n <= 64 and n & (n - 1) == 0, "power-of-two bin count")
         require(len(points) == n**3, "one generator per bin in the original catalog")
         original = points if original is None else original
         self.winding = dict.fromkeys(points, (0, 0, 0)) if winding is None else winding
         require(points.keys() == original.keys() == self.winding.keys(), "persistent endpoint owner inventory")
+        self.dual_proposal = dual_proposal
+        if self.dual_proposal:
+            try:
+                import_module("scipy.spatial")
+            except ImportError:
+                self.dual_proposal = False
 
         def dyadic(x):
             return type(x) in (int, Fraction) and x.denominator & (x.denominator - 1) == 0
@@ -136,8 +143,11 @@ class PeriodicCover:
 
     def polygons(self, owner):
         planes = self.planes(owner)
-        vertices, faces, certificate = geometry.certified_surface(
-            planes, self.width, geometry.exact_vertices(planes))
+        if self.dual_proposal:
+            vertices, faces, certificate = geometry.certify_cell(planes, self.width)
+        else:
+            vertices, faces, certificate = geometry.certified_surface(
+                planes, self.width, geometry.exact_vertices(planes))
         require(all(geometry.dot(v, v) <= self.radius_squared for v in vertices),
                 "a reference vertex exceeds the generator covering radius")
         polygons = {(plane["other"], plane["image"]): [vertices[k] for k in loop]

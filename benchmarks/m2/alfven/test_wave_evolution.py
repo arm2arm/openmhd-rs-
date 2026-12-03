@@ -12,6 +12,7 @@ from pathlib import Path
 import tempfile
 import struct
 import unittest
+from unittest.mock import patch
 from uuid import UUID
 
 import galaxy_geometry3_general_reference as exact
@@ -94,6 +95,38 @@ def reports():
 
 
 class WaveEvolutionTests(unittest.TestCase):
+    def test_dual_proposal_matches_exact_periodic_cells_after_deformation(self):
+        points = {f"{73:016x}{i:016x}": tuple(F(2*k+1, 4) for k in xyz)
+                  for i, xyz in enumerate(product(range(2), repeat=3))}
+        moved = {}
+        winding = {}
+        for i, (owner, point) in enumerate(points.items()):
+            lifted = tuple(x + shift + F((i*(j+1)) % 7 - 3, 128)
+                           for j, (x, shift) in enumerate(zip(point, (F(3, 8), F(-1, 2), F(5, 16)))))
+            winding[owner] = tuple(math.floor(x) for x in lifted)
+            moved[owner] = tuple(x % 1 for x in lifted)
+        clipped = PeriodicCover(2, moved, original=points, winding=winding)
+        proposed = PeriodicCover(2, moved, original=points, winding=winding, dual_proposal=True)
+        accepted = 0
+        for owner in points:
+            polygons, certificate = proposed.polygons(owner)
+            reference, _ = clipped.polygons(owner)
+            self.assertEqual(polygons, reference)
+            accepted += certificate["vertex_enumeration"] == "certified-dual-proposal"
+        self.assertGreater(accepted, 0)
+        self.assertTrue(any(any(turns) for turns in winding.values()))
+
+    def test_unclosed_dual_proposal_falls_back_to_complete_exact_cells(self):
+        points = {f"{73:016x}{i:016x}": tuple(F(2*k+1, 4) for k in xyz)
+                  for i, xyz in enumerate(product(range(2), repeat=3))}
+        oracle = PeriodicCover(2, points)
+        cover = PeriodicCover(2, points, dual_proposal=True)
+        with patch.object(exact, "proposed_vertices", return_value=iter(())):
+            actual, proof = cover.polygons(OWNER)
+        expected, _ = oracle.polygons(OWNER)
+        self.assertEqual(actual, expected)
+        self.assertEqual(proof["vertex_enumeration"], "exact-edge-walk")
+
     def test_fixed_cartesian_cells_match_all_certified_periodic_faces(self):
         for n in (1, 2, 4):
             points = {f"{73:016x}{i:016x}": tuple(F(2*k+1,2*n) for k in xyz)
