@@ -1,0 +1,211 @@
+"""Conservatively project a periodic Voronoi snapshot onto Cartesian comparison cells."""
+
+import argparse
+from collections import defaultdict
+from dataclasses import dataclass
+from fractions import Fraction
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+
+from evolution_inputs import catalog_rows, sha
+from galaxy_geometry3_general_reference import cross, det, polygon, sub
+from jitter_geometry import PeriodicCover
+from review_evolution import initial_scales
+from review_initial import BUDGET_LIMIT, LOCAL_LIMIT, number, require
+
+
+CHANNELS = ("dens", "mom1", "mom2", "mom3", "Etot", "press", "Bcc1", "Bcc2", "Bcc3", "magnetic_energy")
+SCHEMA = "openmhd-c03-voronoi-cartesian-remap-v1"
+
+
+@dataclass(frozen=True)
+class CellState:
+    point: tuple
+    winding: tuple
+    volume: float
+    conserved: tuple
+    pressure: float
+    magnetic: tuple
+
+
+def volume(faces):
+    # The oriented boundary formula works in any lifted chart. Keeping
+    # the signs preserves cancellation when the origin lies outside.
+    tetrahedra = (det((face[0], a, b)) for face in faces for a, b in zip(face[1:-1], face[2:]))
+    result = sum(tetrahedra, Fraction(0)) / 6
+    require(result >= 0, "outward overlap boundary")
+    return result
+
+
+def clip(faces, axis, plane, sign):
+    """Keep the halfspace sign * (x[axis] - plane) <= 0 and close its cap."""
+    if not faces:
+        return ()
+    offsets = {p: sign * (p[axis] - plane) for face in faces for p in face}
+    if max(offsets.values()) <= 0:
+        return faces
+    if min(offsets.values()) >= 0:
+        return ()
+    kept = []
+    cap = set()
+    for face in faces:
+        loop = []
+        for a, b in zip(face, (*face[1:], face[0])):
+            da, db = offsets[a], offsets[b]
+            if da <= 0:
+                loop.append(a)
+            if (da < 0 < db) or (db < 0 < da):
+                t = Fraction(da, da - db)
+                loop.append(tuple(x + t * (y - x) for x, y in zip(a, b)))
+        cap.update(p for p in loop if p[axis] == plane)
+        if len(loop) >= 3 and any(
+            any(cross(sub(a, loop[0]), sub(b, loop[0]))) for a, b in zip(loop[1:-1], loop[2:])
+        ):
+            kept.append(tuple(loop))
+    vertices = sorted(cap)
+    normal = tuple(sign if i == axis else 0 for i in range(3))
+    loop = polygon(range(len(vertices)), vertices, normal)
+    require(loop, "an interior plane cut must have a positive closing face")
+    kept.append(tuple(vertices[i] for i in loop))
+    return tuple(kept)
+
+
+def axis_bins(faces, axis, n):
+    values = [p[axis] for face in faces for p in face]
+    return range(math.floor(n * min(values)), math.ceil(n * max(values)))
+
+
+def slices(faces, axis, n):
+    for i in axis_bins(faces, axis, n):
+        low, high = Fraction(i, n), Fraction(i + 1, n)
+        piece = clip(clip(faces, axis, low, -1), axis, high, 1)
+        if piece:
+            yield i, piece
+
+
+def overlaps(faces, n):
+    """Exact positive intersections, folded from lifted boxes into the unit torus."""
+    weights = defaultdict(Fraction)
+    for i, x in slices(faces, 0, n):
+        for j, y in slices(x, 1, n):
+            for k, z in slices(y, 2, n):
+                part = volume(z)
+                if part:
+                    weights[i % n, j % n, k % n] += part
+    require(sum(weights.values(), Fraction(0)) == volume(faces), "source cell overlap volume closure")
+    return weights
+
+
+def unpack_snapshot(snapshot, n):
+    lines = snapshot.splitlines()
+    require(bool(lines), "nonempty Voronoi endpoint")
+    header = lines[0].split()
+    require(len(header) == 5 and header[0] == b"SNAPSHOT", "same native snapshot grammar")
+    step, owners, faces = map(int, header[1:4])
+    time = number(header[4])
+    require(step >= 0 and time >= 0 and owners == n**3 and faces > 0
+            and lines[-1] == f"END_SNAPSHOT {step}".encode()
+            and len(lines) == 2 + owners + 2 * faces, "complete snapshot inventory")
+    records, polygons = {}, 0
+    owner = None
+    for line in lines[1:-1]:
+        fields = line.split()
+        if fields[:1] == [b"POLYGON"]:
+            require(owner is not None, "polygon without preceding owner")
+            polygons += 1
+            continue
+        require(len(fields) == 40 and fields[0] == b"CELL", "complete native cell record")
+        owner = fields[1].decode("ascii")
+        require(owner not in records, "unique persistent endpoint owner")
+        point = tuple(Fraction(number(word)) for word in fields[5:8])
+        winding = tuple(map(int, fields[2:5]))
+        state = CellState(point, winding, number(fields[11]), tuple(map(number, fields[12:17])),
+                          number(fields[25]), tuple(map(number, fields[21:24])))
+        require(state.volume > 0 and min(state.conserved[0], state.conserved[-1], state.pressure) > 0,
+                "positive cell volume and material state")
+        records[owner] = state
+    require(len(records) == owners and polygons == 2 * faces, "complete owner and polygon inventory")
+    return records, time
+
+
+def project(cells, original, source_n, target_n):
+    require(type(target_n) is int and target_n > 0, "positive Cartesian resolution")
+    points = {owner: cell.point for owner, cell in cells.items()}
+    windings = {owner: cell.winding for owner, cell in cells.items()}
+    cover = PeriodicCover(source_n, points, original=original, winding=windings)
+    shape = (target_n,) * 3 + (len(CHANNELS),)
+    result = np.zeros(shape, dtype=np.float64)
+    compensation = np.zeros_like(result)
+    occupied = defaultdict(Fraction)
+    largest_volume_error = 0.0
+    pieces = 0
+    for owner in sorted(cells):
+        cell = cells[owner]
+        local, _ = cover.polygons(owner)
+        global_faces = tuple(tuple(tuple(x + o for x, o in zip(p, cell.point)) for p in loop) for loop in local.values())
+        cell_volume = volume(global_faces)
+        require(cell_volume > 0, "positive independently rebuilt Voronoi volume")
+        error = abs(float(cell_volume) - cell.volume) / cell.volume
+        require(error <= LOCAL_LIMIT, "native and independently rebuilt source cell volume")
+        largest_volume_error = max(largest_volume_error, error)
+        field = (*cell.magnetic, .5 * math.fsum(b * b for b in cell.magnetic))
+        conserved = np.asarray(cell.conserved, dtype=np.float64)
+        diagnostics = np.asarray((cell.pressure, *field), dtype=np.float64)
+        weights = overlaps(global_faces, target_n)
+        pieces += len(weights)
+        for index, v in weights.items():
+            contribution = np.concatenate((float(v / cell_volume) * conserved, float(v) * diagnostics))
+            # Neumaier summation retains small partial contributions even
+            # when a later cell provides a much larger signed momentum.
+            previous = result[index]
+            combined = previous + contribution
+            compensation[index] += np.where(np.abs(previous) >= np.abs(contribution),
+                                            (previous - combined) + contribution, (contribution - combined) + previous)
+            result[index] = combined
+            occupied[index] += v
+    result += compensation
+    bin_volume = Fraction(1, target_n**3)
+    require(len(occupied) == target_n**3 and all(v == bin_volume for v in occupied.values()),
+            "exact Cartesian target coverage")
+    grid = result * target_n**3
+    require(np.isfinite(grid).all(), "finite projected cell means")
+    expected = [math.fsum(cell.conserved[i] for cell in cells.values()) for i in range(5)]
+    measured = [math.fsum(grid[..., i].flat) / target_n**3 for i in range(5)]
+    error = [abs(a - b) / s for a, b, s in zip(expected, measured, initial_scales(expected))]
+    require(max(error) <= BUDGET_LIMIT, "conservative material transfer with fixed input scales")
+    return grid, dict(
+        source_cells=len(cells), target_cells=len(occupied), positive_intersections=pieces,
+        exact_source_and_target_volume=True, max_native_volume_error=largest_volume_error,
+        input_conserved=expected, projected_conserved=measured, normalized_conserved_error=error,
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("snapshot", type=Path)
+    parser.add_argument("catalog", type=Path)
+    parser.add_argument("source_n", type=int)
+    parser.add_argument("target_n", type=int)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    snapshot, catalog = args.snapshot.read_bytes(), args.catalog.read_bytes()
+    cells, time = unpack_snapshot(snapshot, args.source_n)
+    original = {line.split()[1].decode("ascii"): tuple(map(Fraction, point))
+                for line, point, _ in catalog_rows(catalog, args.source_n)}
+    grid, report = project(cells, original, args.source_n, args.target_n)
+    args.output.mkdir()
+    with (args.output / "grid.npz").open("xb") as stream:
+        np.savez_compressed(stream, fields=grid)
+    with (args.output / "remap.json").open("x") as stream:
+        json.dump(dict(schema=SCHEMA, time=time, channels=CHANNELS, source_n=args.source_n,
+                       target_n=args.target_n, snapshot_sha256=sha(snapshot), catalog_sha256=sha(catalog),
+                       grid_sha256=sha((args.output / "grid.npz").read_bytes()), **report),
+                  stream, sort_keys=True, indent=2, allow_nan=False)
+        stream.write("\n")
+
+
+if __name__ == "__main__":
+    main()

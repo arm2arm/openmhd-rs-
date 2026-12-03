@@ -127,6 +127,25 @@ The blast fields agreed exactly. The vortex's relative magnetic
 differences at 16³ and 32³ were 2.396% and 0.1682%, respectively.
 [Verified finer CT–Voronoi pairs](../../../tests/reference/m2c_c03_initial/ct-voronoi-finer-fac57e73ba/verification.json)
 
+## Projecting a moving endpoint onto the comparison grid
+
+The remap independently rebuilds each periodic cell from its generator
+coordinates. It clips its exact rational polygons against each intersected
+Cartesian box in the lifted chart, then folds the box indices into the
+unit cube. The source overlap volumes must sum exactly to that source
+cell's volume, and each target cell must receive exactly its Cartesian
+volume. The rebuilt source volumes are also checked against the native
+records.
+
+A source material integral $Q_i$ contributes
+$Q_i |V_i\cap G_j|/|V_i|$ to target $G_j$. Pressure, magnetic field and
+magnetic energy use the overlap volume to average the original measured
+fields separately. This preserves the integrated mass, momentum and
+energy while providing explicitly defined Cartesian diagnostic fields.
+The native divergence diagnostics remain tied to their own mesh operators.
+[Conservative projection](voronoi_cartesian_remap.py) ·
+[Exact and measured controls](test_voronoi_cartesian_remap.py)
+
 C03 physical release follows C02 and B01. It requires a pinned
 independent constrained-transport reference with matched initial data,
 a refinement uncertainty study and frozen tolerances before the

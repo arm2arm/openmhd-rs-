@@ -1,0 +1,102 @@
+"""Exact geometry, conservation and native-output controls for C03 projection."""
+
+from fractions import Fraction
+import gzip
+from itertools import product
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+import numpy as np
+
+from evolution_inputs import sha
+from review_evolution import RawLines
+from voronoi_cartesian_remap import CellState, overlaps, project
+
+
+class VoronoiRemapTests(unittest.TestCase):
+    def test_exact_oblique_tetrahedron_and_lifted_periodic_images(self):
+        o, x, y, z = (0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1)
+        faces = ((o, y, x), (o, x, z), (o, z, y), (x, y, z))
+        expected = {(0, 0, 0): Fraction(5, 48), (1, 0, 0): Fraction(1, 48),
+                    (0, 1, 0): Fraction(1, 48), (0, 0, 1): Fraction(1, 48)}
+        self.assertEqual(overlaps(faces, 2), expected)
+        shifted = tuple(tuple((a - 1, b + 1, c - 2) for a, b, c in face) for face in faces)
+        self.assertEqual(overlaps(shifted, 2), expected)
+
+    def test_wrapped_cartesian_mesh_preserves_mass_momentum_energy_and_field_statistics(self):
+        original, cells = {}, {}
+        for counter, index in enumerate(product(range(2), repeat=3)):
+            owner = f"{303:016x}{counter:016x}"
+            x, y, z = (Fraction(2 * i + 1, 4) for i in index)
+            original[owner] = x, y, z
+            lifted = x + Fraction(7, 8)
+            winding = lifted.numerator // lifted.denominator
+            rho = 2.0 if index[0] == 0 else 6.0
+            b = 1.0 if index[0] == 0 else 3.0
+            q = tuple(component / 8 for component in (rho, -2 * rho, .25 * rho, 0., 10 * rho))
+            cells[owner] = CellState((lifted - winding, y, z), (winding, 0, 0), 0.125, q, rho, (b, 0., 0.))
+        grid, identity = project(cells, original, 2, 2)
+        expected = np.asarray(((3., -6., .75, 0., 30., 3., 1.5, 0., 0., 1.5),
+                               (5., -10., 1.25, 0., 50., 5., 2.5, 0., 0., 3.5)))
+        np.testing.assert_array_equal(grid, np.broadcast_to(expected[:, None, None, :], grid.shape))
+        self.assertTrue(identity["exact_source_and_target_volume"])
+        self.assertEqual(identity["normalized_conserved_error"], [0.] * 5)
+        self.assertEqual(identity["positive_intersections"], 16)
+
+    def test_rejects_mismatched_native_volume_before_projecting_material(self):
+        point = (Fraction(1, 2),) * 3
+        owner = f"{303:016x}{0:016x}"
+        cell = CellState(point, (0, 0, 0), .5, (1., 0., 0., 0., 2.), 1., (0., 0., 0.))
+        with self.assertRaisesRegex(ValueError, "independently rebuilt source cell volume"):
+            project({owner: cell}, {owner: point}, 1, 2)
+
+    def test_project_real_independently_reviewed_moving_endpoint(self):
+        native = json.loads(Path("sample-native.json").read_bytes())
+        origin = json.loads(Path("sample-origin.json").read_bytes())
+        catalog = Path("catalog.txt").read_bytes()
+        self.assertEqual(native["stdout_sha256"], origin["native_stdout_sha256"])
+        self.assertEqual(sha(catalog), native["case"]["catalog_sha256"])
+        self.assertEqual((native["case"]["n"], native["returncode"], native["timed_out"]), (8, 0, False))
+        with gzip.open("sample-native.gz", "rb") as source:
+            stream = RawLines(source)
+            block, final = None, None
+            while line := stream.line():
+                if line.startswith(b"SNAPSHOT "):
+                    self.assertIsNone(block)
+                    block = [line]
+                elif block is not None:
+                    block.append(line)
+                    if line.startswith(b"END_SNAPSHOT "):
+                        final = b"".join(block)
+                        block = None
+            stream.finish(native)
+        self.assertIsNotNone(final)
+        self.assertIsNone(block)
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            snapshot = root / "snapshot.txt"
+            snapshot.write_bytes(final)
+            output = root / "projection"
+            subprocess.run([sys.executable, "-B", "voronoi_cartesian_remap.py", str(snapshot),
+                            "catalog.txt", "8", "8", str(output)], check=True)
+            report = json.loads((output / "remap.json").read_bytes())
+            grid_file = output / "grid.npz"
+            self.assertEqual(sha(grid_file.read_bytes()), report["grid_sha256"])
+            with np.load(grid_file, allow_pickle=False) as archive:
+                grid = archive["fields"]
+        self.assertGreater(report["time"], 0)
+        self.assertEqual(report["snapshot_sha256"], sha(final))
+        self.assertEqual(grid.shape, (8, 8, 8, 10))
+        self.assertTrue(report["exact_source_and_target_volume"])
+        self.assertEqual((report["source_cells"], report["target_cells"]), (512, 512))
+        self.assertGreater(report["positive_intersections"], 512)
+        self.assertLessEqual(max(report["normalized_conserved_error"]), 1e-10)
+        self.assertGreater(grid[..., 0].min(), 0)
+        self.assertGreater(grid[..., 5].min(), 0)
+        output = dict(case="verified moving geometry control", physical_C03=False, origin=origin,
+                      **report)
+        Path("remap-control.json").write_text(json.dumps(output, sort_keys=True))
