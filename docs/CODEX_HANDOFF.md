@@ -42,6 +42,14 @@ binary64 rounding splits a starting layer even though both endpoints
 and the regular grid keep the layers intact.
 [Midpoint temporal control and failure evidence](galaxy/MIDPOINT_FROZEN_MESH_MOTION_SPEC.md#6-uniform-slab-temporal-control)
 
+An exhaustive clock audit found 60 continuous face keys with no rounded
+geometry witness. The distinct rounded-endpoint midpoint path completed
+the independently reviewed two-step pilot with all 81 faces certified in
+each step. The generator error was $2.78\times10^{-10}$. The registered
+1, 4, 8 and 16 counts were released and still control the temporal order
+decision. The original slab verdict remains recorded.
+[Audit, comparator and pilot](galaxy/MIDPOINT_FROZEN_MESH_MOTION_SPEC.md#rounded-endpoint-motion-comparator)
+
 ## M2c checkpoint (2026-11-30, prescribed transport validation)
 
 The registered M02 periodic mesh-motion gate passed six shear trajectories and 54 transient-face paths. The opt-in low-dissipation F01 profile passed 57 controls and 15 complete three-resolution comparisons. Four additional Cartesian comparisons passed their separately registered roundoff diagnostic. Five finest deforming crossings reached the original walltime limit and have same-input continuations. F01 qualification remains open. [M02 scope](../tests/reference/m2_prescribed_motion/20261129-m02.json) · [F01 measurements and recovery](../benchmarks/m2/advection/LOW_DISSIPATION_POINT.md).

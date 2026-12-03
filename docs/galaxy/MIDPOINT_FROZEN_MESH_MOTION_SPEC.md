@@ -383,3 +383,14 @@ workflows. The original lower order bound of 1.8 on each adjacent halving
 applies to the full new ladder. This experiment targets the uniform slab
 with dyadic macro intervals. General coupled and moving-target validation
 are separate.
+
+The two-step pilot completed in 136.32 native seconds with 81 certified
+faces per macro step. Both steps integrated all 256, 512 and 1,024
+interval branches. The independent scalar reference bounded the final
+generator error near $2.77975\times10^{-10}$. The largest endpoint rounding
+perturbation was $2.40\times10^{-17}$, and the maximum uniform-primitive
+and geometry-volume errors were $3.11\times10^{-15}$ and
+$1.73\times10^{-18}$. The corrected review checked the original native
+trace after a reader variable error. The four remaining counts were
+released after the pilot review passed.
+[Two-step pilot, three controls and release evidence](../../tests/reference/m2c_oblique_wave/c02-midpoint-rounded-pilot-20261203/verification.json)
