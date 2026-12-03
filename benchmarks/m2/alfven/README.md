@@ -1806,6 +1806,12 @@ against the original tessellator reproduced the saved scientific state.
 Median child CPU time on $16^3$ fell from 157.11 to 133.58 seconds.
 [Paired trials, arithmetic controls and saved-state evidence](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-virtual-dyadic.json)
 
+On the same prepared $32^3$ catalog, one paired first-step trial per
+build measured 93.44 and 79.96 seconds in tessellation. Total native
+time fell from 206.11 to 178.12 seconds, and child CPU time fell from
+976.81 to 825.08 seconds. The paired stage records agreed byte for byte.
+[Matched $32^3$ arithmetic trial and preparation receipts](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-virtual-dyadic32.json)
+
 ### Parallel shared-face experiment
 
 The indexed tessellator stages matched owner polygons in bounded batches.

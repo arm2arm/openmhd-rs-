@@ -1,0 +1,143 @@
+{
+  "archive": {
+    "bytes": 1196775,
+    "members": {
+      "fixture16/catalog-receipt.json": {
+        "bytes": 908,
+        "sha256": "518eb817c8e3f19ec1750a5001d1498d3a5126774db18a7aaebf605fc957f99a"
+      },
+      "fixture16/catalog.txt": {
+        "bytes": 471363,
+        "sha256": "22bdfebbbf1ccb33f27e24a0f59194c74c03f4f0160ef310898b52d12939d51a"
+      },
+      "fixture32/origin.json": {
+        "bytes": 1532,
+        "sha256": "0a9597c0072350fac6a98e094a79ee9b9fb57b561611147d630986dc463cecb8"
+      },
+      "previous/verification-virtual-dyadic.json": {
+        "bytes": 89058,
+        "sha256": "25004edfde2d94512f59d015f91b4adf2545af78d7d7840196db15ad68dc78b2"
+      },
+      "timing/dyadic32/input/case.json": {
+        "bytes": 1046,
+        "sha256": "60704ef8f0779ee3312edd30af4382f524ff9669c1448e799ad04c6cc9d0448c"
+      },
+      "timing/dyadic32/input/catalog.txt.gz": {
+        "bytes": 1034606,
+        "sha256": "b2fd84602efd57b9d23e0f2499ea4c92b5a84757b1d3a6602cb09920d22dacfe"
+      },
+      "timing/dyadic32/input/run.py": {
+        "bytes": 2553,
+        "sha256": "cf95d0ded3786c988822d2d7723bf2ebc83c29fc379d0448c3aceec33412bf32"
+      },
+      "timing/dyadic32/inputs.json": {
+        "bytes": 866,
+        "sha256": "455f3c924f87162cd6c051915dfb51ba1e64e7c149d694e7dcb1484c0a6891c9"
+      },
+      "timing/dyadic32/outputs/paired.json": {
+        "bytes": 3752,
+        "sha256": "3dd8282db7f123e2568011711837bc4e001e398f872bf5bc56480afa79027a85"
+      },
+      "timing/dyadic32/reana.yaml": {
+        "bytes": 843,
+        "sha256": "d72caf046ffd6d5892ca6cdb119221da9082350a261390e757ba7f0f8a0d1ff8"
+      },
+      "timing/dyadic32/result.json": {
+        "bytes": 431,
+        "sha256": "05e5f0f8f21858b9685f2626f63c1783ad062a92ef2173217a9de1af6992476d"
+      },
+      "timing/dyadic32/terminal.json": {
+        "bytes": 223,
+        "sha256": "31a96d92dad07747cf4f2798ff49d2e69c1518a50bd73fea4bf9caaeb15d7644"
+      },
+      "timing/dyadic32/verified-start.json": {
+        "bytes": 341,
+        "sha256": "46c38093678d836d1c045019285952441d871c77a86108559f5a269c20f5fb5a"
+      },
+      "timing/dyadic32/verified.json": {
+        "bytes": 3864,
+        "sha256": "48b420f7cfb6251ec74c7b446052977d4a06e6202625deee59882d80d9baf813"
+      }
+    },
+    "name": "evidence-virtual-dyadic32.tar.gz",
+    "sha256": "d0e85df4f6d687d2cc1160081ef470413f5454627627f45da0ea9dd0322b6449"
+  },
+  "builds": [],
+  "controls": {},
+  "previous_late8": {
+    "bytes": 75674,
+    "sha256": "068c92536c7b060bdc5f3066e07386872927ec23058ac0116784b182a65d65ad"
+  },
+  "saved_state": null,
+  "scope": "virtual-dyadic32",
+  "timing": {
+    "dyadic32": {
+      "case": {
+        "cap_count": 512,
+        "catalog_sha256": "35e8891c368709477f04d13a3adf1a245b344b0e2cd3401fa0e98f88bd61caf5",
+        "child_timeout": 2100,
+        "command": "calibrate-compact-cell-averages-residual-correction-v1",
+        "fixture": "ec24d665-5576-4120-8d64-419fc2b4e140",
+        "fixture_receipt": {
+          "bytes": 1532,
+          "sha256": "0a9597c0072350fac6a98e094a79ee9b9fb57b561611147d630986dc463cecb8"
+        },
+        "fixture_step": 0,
+        "programs": {
+          "baseline": {
+            "binary": "cfa61b00a92621075655b0f7ec5212ec547998c11443295dd09203297612938b",
+            "build": "9f0c0563-4d6c-49d7-a995-6469d14ea49e",
+            "source": "31f56b434b85278e9d0c7e2dc4ae327cf0d0bfd1"
+          },
+          "candidate": {
+            "binary": "9f3dad089aa6bf23aee946c9d3d5a877f24d114fc71770446f36ca6089967fcb",
+            "build": "54cf61bc-e72b-4359-b385-b81fb87a8fd8",
+            "source": "7969338bb08b0d1089dcad3d69f4092289d62d93"
+          }
+        },
+        "sequence": [
+          [
+            "baseline",
+            8
+          ],
+          [
+            "candidate",
+            8
+          ]
+        ],
+        "side": 32,
+        "start_step": 0,
+        "steps": 1,
+        "wave": "travelling"
+      },
+      "checkpoint_sha256_by_build": {
+        "baseline": "baed2526e3a9430900c0fea96df48b58bd54dcf93a9d7f6ccff5e1b98921423d",
+        "candidate": "733f87bc0a568483628add31de139eb3d828b911383b6a70c82ac0171299dc81"
+      },
+      "medians": {
+        "baseline-8": {
+          "tessellation_seconds": 93.439560381,
+          "wall_seconds": 206.1113558569923
+        },
+        "candidate-8": {
+          "tessellation_seconds": 79.963016932,
+          "wall_seconds": 178.11533766798675
+        }
+      },
+      "scientific_sha256": "a5fed80b7ea8d4cdf3cc6381cb6468070309838b739ba0b5277d174b7c694029",
+      "workflow": {
+        "inputs": "455f3c924f87162cd6c051915dfb51ba1e64e7c149d694e7dcb1484c0a6891c9",
+        "outputs": {
+          "paired.json": {
+            "bytes": 3752,
+            "sha256": "3dd8282db7f123e2568011711837bc4e001e398f872bf5bc56480afa79027a85"
+          }
+        },
+        "spec": "d72caf046ffd6d5892ca6cdb119221da9082350a261390e757ba7f0f8a0d1ff8",
+        "uuid": "28eda464-5188-4eb7-9fdb-5276f781be7c",
+        "workflow": "openmhd-c02-tess-throughput-dyadic32-60704ef8f077.1"
+      }
+    }
+  },
+  "whole_C02": false
+}
