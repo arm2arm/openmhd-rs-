@@ -575,6 +575,28 @@ diagnostic stopped at the face-reconstruction records, and the repaired
 parser reread the same native bytes after its count control passed.
 [Measured harmonic pair and original diagnostic failure](../../../tests/reference/m2c_oblique_wave/c02-compact-harmonic-32-8ab802de2c/verification.json)
 
+### Blended gradients for the fixed travelling wave
+
+The harmonic fit on the original 64³ endpoint measured a magnetic
+amplitude ratio of 0.990864, a phase lag of 0.020835 radians and a
+relative residual RMS of 0.000788. The phase shift alone would give a
+2.083% difference on a unit-amplitude mode. The fit used the unchanged
+native trace and the independent full-period review.
+[Measured 64³ phase, amplitude and residual](../../../tests/reference/m2c_oblique_wave/c02-fixed-travelling-n64-harmonics-20261203/verification.json)
+
+The opt-in `blended-cell-averages-v1` profile averages the wide quadratic
+gradient and the compact face-neighbour refit with equal weights. Both
+estimates use the same cell mean and wide Hessian. The resulting face
+average uses the same measured face covariance and the shared Riemann
+solve. The comparison retains the existing fallback checks and has a
+distinct checkpoint format.
+
+The first physical measurement is the initial induction rate on the
+same reviewed fixed travelling 16³ catalog. Compare the phase and
+amplitude rates against both original reconstructions before committing
+to a complete period. The 1.8 order and 2% finest-field gates apply to
+the new profile's eventual ladder.
+
 ### Cost of the screened solve
 
 Each Krylov iteration in the screened induction solve applies the shared-face

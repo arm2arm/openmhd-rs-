@@ -137,6 +137,31 @@ impl<const N: usize> CellAveragePolynomial3<N> {
         linear: &PointFit3,
         samples: &[([f64; N], Tensor3)],
     ) -> Result<(), FitError3> {
+        let gradient = self.refitted_gradient(linear, samples)?;
+        self.coefficients[..3].copy_from_slice(&gradient);
+        Ok(())
+    }
+
+    /// Keep the owner mean and wide Hessian and average the two gradients.
+    pub fn average_refitted_gradient(
+        &mut self,
+        linear: &PointFit3,
+        samples: &[([f64; N], Tensor3)],
+    ) -> Result<(), FitError3> {
+        let gradient = self.refitted_gradient(linear, samples)?;
+        for (wide, local) in self.coefficients[..3].iter_mut().zip(gradient) {
+            for (w, l) in wide.iter_mut().zip(local) {
+                *w = 0.5 * *w + 0.5 * l;
+            }
+        }
+        Ok(())
+    }
+
+    fn refitted_gradient(
+        &self,
+        linear: &PointFit3,
+        samples: &[([f64; N], Tensor3)],
+    ) -> Result<[[f64; N]; 3], FitError3> {
         if linear.order != FitOrder3::Linear || samples.len() != linear.samples().len() {
             return Err(FitError3::InvalidSample);
         }
@@ -173,8 +198,7 @@ impl<const N: usize> CellAveragePolynomial3<N> {
         if !gradient.iter().flatten().all(|v| v.is_finite()) {
             return Err(FitError3::NonFinite);
         }
-        self.coefficients[..3].copy_from_slice(&gradient);
-        Ok(())
+        Ok(gradient)
     }
 
     /// Average on a face or another region with this centroid displacement

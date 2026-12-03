@@ -67,6 +67,8 @@ pub enum FaceReconstruction3 {
     QuadraticCellAverages,
     /// Refit the gradient on the face neighbours using the wide quadratic curvature.
     CompactCellAverages,
+    /// Average the wide quadratic and compact refitted gradients.
+    BlendedCellAverages,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -1370,6 +1372,7 @@ mod tests {
         let candidates = [
             FaceReconstruction3::QuadraticCellAverages,
             FaceReconstruction3::CompactCellAverages,
+            FaceReconstruction3::BlendedCellAverages,
         ]
         .map(|face| {
             PeriodicMhd3::from_conserved_integrals_with_methods(
@@ -1387,6 +1390,14 @@ mod tests {
         });
         assert_ne!(
             candidates[0].staged.face_flux,
+            candidates[1].staged.face_flux
+        );
+        assert_ne!(
+            candidates[2].staged.face_flux,
+            candidates[0].staged.face_flux
+        );
+        assert_ne!(
+            candidates[2].staged.face_flux,
             candidates[1].staged.face_flux
         );
         let target = baseline.induction_rate_diagnostics().unwrap().target;

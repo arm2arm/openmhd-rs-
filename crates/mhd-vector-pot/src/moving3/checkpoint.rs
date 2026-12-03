@@ -11,6 +11,7 @@ const LOW_DISSIPATION_POINT_FORMAT: u64 = 0x4d32_4333_0000_0002;
 const PERIODIC_METRIC_FORMAT: u64 = 0x4d32_4333_0000_0003;
 const QUADRATIC_CELL_AVERAGES_FORMAT: u64 = 0x4d32_4333_0000_0004;
 const COMPACT_CELL_AVERAGES_FORMAT: u64 = 0x4d32_4333_0000_0005;
+const BLENDED_CELL_AVERAGES_FORMAT: u64 = 0x4d32_4333_0000_0006;
 const RECORD_BYTES: usize = 20 * 8;
 
 fn cell_average_format(reconstruction: FaceReconstruction3) -> Option<u64> {
@@ -18,6 +19,7 @@ fn cell_average_format(reconstruction: FaceReconstruction3) -> Option<u64> {
         FaceReconstruction3::LimitedLinear => None,
         FaceReconstruction3::QuadraticCellAverages => Some(QUADRATIC_CELL_AVERAGES_FORMAT),
         FaceReconstruction3::CompactCellAverages => Some(COMPACT_CELL_AVERAGES_FORMAT),
+        FaceReconstruction3::BlendedCellAverages => Some(BLENDED_CELL_AVERAGES_FORMAT),
     }
 }
 
@@ -142,6 +144,10 @@ impl PeriodicMhd3 {
             (
                 COMPACT_CELL_AVERAGES_FORMAT,
                 FaceReconstruction3::CompactCellAverages,
+            ),
+            (
+                BLENDED_CELL_AVERAGES_FORMAT,
+                FaceReconstruction3::BlendedCellAverages,
             ),
         ]
         .into_iter()

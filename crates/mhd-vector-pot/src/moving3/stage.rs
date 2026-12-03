@@ -25,6 +25,7 @@ struct CellAverageFaceFit {
 pub(super) struct CellAverageFaceFits {
     fits: Vec<CellAverageFaceFit>,
     compact_covariances: Option<Vec<Tensor3>>,
+    blend_gradients: bool,
 }
 
 impl CellAverageFaceFits {
@@ -65,11 +66,14 @@ impl CellAverageFaceFits {
         })
         .into_iter()
         .collect::<Result<_>>()?;
-        let compact_covariances =
-            (reconstruction == FaceReconstruction3::CompactCellAverages).then_some(covariance);
+        let blend_gradients = reconstruction == FaceReconstruction3::BlendedCellAverages;
+        let compact_covariances = (blend_gradients
+            || reconstruction == FaceReconstruction3::CompactCellAverages)
+            .then_some(covariance);
         Ok(Self {
             fits,
             compact_covariances,
+            blend_gradients,
         })
     }
 
@@ -89,7 +93,11 @@ impl CellAverageFaceFits {
                     .iter()
                     .map(|&j| (averages[j], covariance[j]))
                     .collect();
-                poly.refit_gradient(&linear.fit, &samples)?;
+                if self.blend_gradients {
+                    poly.average_refitted_gradient(&linear.fit, &samples)?;
+                } else {
+                    poly.refit_gradient(&linear.fit, &samples)?;
+                }
             }
             Ok(poly)
         })
