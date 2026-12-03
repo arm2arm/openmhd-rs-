@@ -682,8 +682,24 @@ magnetic derivative divided by the current complex magnetic coefficient.
 The reader reports the contributions of the raw and screened rates and
 the phase rate implied by the conservative target. It also integrates the
 sampled rate errors by trapezoidal quadrature and records the actual
-phase change from the samples. These measurements locate when the lag
-accumulates in the two existing profiles.
+phase change from the samples.
+
+Both replays matched their original ordinary traces byte for byte. The
+first sampled negative phase-rate error occurred at $t=0.03341$ on the
+compact trajectory and $t=0.01670$ on the wide-center trajectory.
+Trapezoidal integration over the same 22 accepted-time samples gave the
+following phase budget, in radians.
+
+| Profile | Measured phase change | Integrated realized rate error | Integrated target rate error | Realized minus target |
+| --- | ---: | ---: | ---: | ---: |
+| Compact | −0.31896 | −0.31506 | −0.06631 | −0.24875 |
+| Wide center with compact jump | −0.69442 | −0.68962 | −0.47359 | −0.21602 |
+
+The realized-minus-target term accounts for about 79% of the compact
+profile's sampled phase lag. The wide-center profile accumulates more lag
+in the finite-volume target on its own trajectory. These integrals measure
+the already evolved states. Changing the correction also changes later
+states and fluxes. [Raw replays, independent reports and phase budget](../../../tests/reference/m2c_oblique_wave/c02-fixed-phase-samples-20261203/verification.json)
 
 ### Cost of the screened solve
 

@@ -31,6 +31,12 @@ magnetic error from 50.51% to 62.94% and therefore missed its screen for
 finer runs. Both the magnetic and velocity harmonics lagged further.
 [Face-pair comparison and archived results](../benchmarks/m2/alfven/README.md#wide-face-mean-with-a-compact-jump)
 
+Both fixed-wave phase replays reproduce the ordinary trajectories byte for
+byte. On the compact trajectory the sampled realized phase error is
+−0.31506 radians and the finite-volume target contributes −0.06631 radians.
+The remaining −0.24875 radians motivates a separate residual-correction
+comparison. [Complete replays and phase budget](../benchmarks/m2/alfven/README.md#phase-through-the-fixed-travelling-period)
+
 The midpoint-frozen trajectory uses a private predictor and a shared
 affine path for the three physical refinements. Six REANA controls
 passed for the law, private prediction, rollback, stationary output,

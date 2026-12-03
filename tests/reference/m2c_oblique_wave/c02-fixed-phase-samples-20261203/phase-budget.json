@@ -1,0 +1,101 @@
+{
+  "method": "composite trapezoid on the same recorded accepted states",
+  "phase_review_summary": {
+    "bytes": 59867,
+    "sha256": "650a6439efd426dd92df966b1cc31a9fc2cb350c3c96efdb978117ebce17b309"
+  },
+  "profiles": {
+    "compact-cell-averages-v1": {
+      "evolution_uuid": "e16495ea-3ebe-48d0-a19c-7f752161a9da",
+      "finite_volume_target_rate_error_integral": -0.06631485315402082,
+      "first_negative_rate_time": 0.033407655239053057,
+      "initial_rate_error": 2.204832226777416,
+      "measured_minus_sampled_integral": -0.0038985470841050307,
+      "measured_phase_change": -0.3189625526855878,
+      "rate_terms_integrals": {
+        "correction": 1.3513651532916522,
+        "geometry": 0.0,
+        "raw": 4.616756148286451
+      },
+      "realized_minus_target_integral": -0.24874915244746196,
+      "realized_rate_error_integral": -0.3150640056014828,
+      "review": {
+        "bytes": 22648,
+        "sha256": "aeea765b55b51077c68e3b77356cc59df7fbab327bfbe8045a409d050579ec26",
+        "uuid": "2aaccfa9-c147-4f57-9463-1c10602a8816"
+      }
+    },
+    "wide-center-compact-jump-v1": {
+      "evolution_uuid": "8589230b-2742-4d03-840c-8775f6a01b21",
+      "finite_volume_target_rate_error_integral": -0.4735942235012111,
+      "first_negative_rate_time": 0.01670382761952652,
+      "initial_rate_error": 0.7564850493585027,
+      "measured_minus_sampled_integral": -0.00480384237212883,
+      "measured_phase_change": -0.6944197362725087,
+      "rate_terms_integrals": {
+        "correction": 1.1848935123213813,
+        "geometry": 0.0,
+        "raw": 4.4086759009578245
+      },
+      "realized_minus_target_integral": -0.21602167039916878,
+      "realized_rate_error_integral": -0.6896158939003799,
+      "review": {
+        "bytes": 22663,
+        "sha256": "e4a57d21c85c1def2103699a5532121adae087b2c0ba6ea3a0ebdde351a79fd2",
+        "uuid": "8a6e5ad4-de1b-4ed3-86a7-de9cc497082a"
+      }
+    }
+  },
+  "sample_steps": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    112,
+    128,
+    144,
+    160,
+    176,
+    192,
+    208,
+    224,
+    240,
+    256,
+    257
+  ],
+  "sample_times": [
+    0.0,
+    0.0010439892262204078,
+    0.0020879784524408156,
+    0.004175956904881631,
+    0.00835191380976326,
+    0.01670382761952652,
+    0.033407655239053057,
+    0.05011148285857955,
+    0.06681531047810607,
+    0.08351913809763267,
+    0.10022296571715927,
+    0.11692679333668587,
+    0.13363062095621236,
+    0.15033444857573874,
+    0.16703827619526512,
+    0.1837421038147915,
+    0.20044593143431788,
+    0.21714975905384426,
+    0.23385358667337064,
+    0.250557414292897,
+    0.2672612419124234,
+    0.2672612419124244
+  ],
+  "schema": "openmhd-c02-phase-budget-v1",
+  "source": "de8a5065abf6402262c72ef9aea6acfc49609845",
+  "units": "radians",
+  "whole_C02": false
+}
