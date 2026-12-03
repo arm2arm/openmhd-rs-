@@ -19,35 +19,50 @@ COLUMNS = ("i", "x1v", "j", "x2v", "k", "x3v", "dens", "Etot", "press", "mom1",
            "mom2", "mom3", "Bcc1", "Bcc2", "Bcc3", "ct_divergence")
 
 
-def ct_cells(table, n):
+def ct_rows(table, n, *, time=0.0, cycle=0):
+    """Read one complete cell-centred Athena++ table on a dyadic unit grid."""
+    require(type(n) is int and n > 0 and n & (n - 1) == 0, "dyadic CT resolution")
+    require(math.isfinite(time) and time >= 0 and type(cycle) is int and cycle >= 0, "valid CT endpoint")
     row_source = io.BytesIO(table)
     header = row_source.readline().split()
-    require(header[:6] == [b"#", b"Athena++", b"data", b"at", b"time=0.000000e+00", b"cycle=0"],
-            "actual Athena++ cycle-zero table")
+    require(header == [b"#", b"Athena++", b"data", b"at", f"time={time:.6e}".encode(),
+                       f"cycle={cycle}".encode(), b"variables=cons,p,uov"],
+            "actual Athena++ table at the selected time and cycle")
     columns = row_source.readline().decode("ascii").split()
-    require(columns[0] == "#" and sorted(columns[1:]) == sorted(COLUMNS),
+    require(columns[:1] == ["#"] and sorted(columns[1:]) == sorted(COLUMNS),
             "complete CT material, field and divergence columns")
-    cells = {}
+    seen = bytearray(n**3)
+    count = 0
     offset = None
     for row in row_source:
         words = row.split()
         require(len(words) == len(COLUMNS) and row.endswith(b"\n"), "complete CT cell record")
-        z = {column: float(word) for column, word in zip(columns[1:], words)}
-        require(all(map(math.isfinite, z.values())), "finite CT cell primitives")
-        center = tuple(z[f"x{axis}v"] for axis in (1, 2, 3))
+        values = {column: float(word) for column, word in zip(columns[1:], words)}
+        require(all(map(math.isfinite, values.values())), "finite CT cell primitives")
+        center = tuple(values[f"x{axis}v"] for axis in (1, 2, 3))
+        require(all(0 <= coordinate < 1 for coordinate in center), "CT cell centre in the periodic unit box")
         indices = tuple(int(n * coordinate) for coordinate in center)
-        basis = tuple(z[key] - index for key, index in zip(("i", "j", "k"), indices))
+        basis = tuple(values[key] - index for key, index in zip(("i", "j", "k"), indices))
         if offset is None:
             offset = basis
+        x, y, z = indices
+        index = (x * n + y) * n + z
         require(basis == offset and all(value.is_integer() for value in basis)
-                and all(0 <= index < n and coordinate == (index + 0.5) / n
-                        for index, coordinate in zip(indices, center))
-                and center not in cells, "unique native Cartesian CT cell indices")
-        field = [z[key] for key in ("Bcc1", "Bcc2", "Bcc3")]
-        gas = [z[key] for key in ("dens", "mom1", "mom2", "mom3")]
-        gas.append(z["Etot"] - 0.5 * math.fsum(b * b for b in field))
-        cells[center] = (gas, field, z["press"], z["ct_divergence"])
-    require(len(cells) == n**3, "complete CT cell inventory")
+                and all(coordinate == (i + 0.5) / n for i, coordinate in zip(indices, center))
+                and not seen[index], "unique native Cartesian CT cell indices")
+        seen[index] = 1
+        count += 1
+        yield indices, center, values
+    require(count == n**3, "complete CT cell inventory")
+
+
+def ct_cells(table, n):
+    cells = {}
+    for _, center, values in ct_rows(table, n):
+        field = [values[key] for key in ("Bcc1", "Bcc2", "Bcc3")]
+        gas = [values[key] for key in ("dens", "mom1", "mom2", "mom3")]
+        gas.append(values["Etot"] - 0.5 * math.fsum(b * b for b in field))
+        cells[center] = (gas, field, values["press"], values["ct_divergence"])
     return cells
 
 

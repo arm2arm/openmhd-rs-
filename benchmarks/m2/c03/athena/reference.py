@@ -105,9 +105,9 @@ def build(inputs, threads):
 
 def initial(inputs):
     selected = json.loads((inputs / "case.json").read_bytes())
-    name = selected["fixture"]
-    if name not in FIXTURES or selected["n"] != 8:
-        raise ValueError("expected one registered 8-cubed C03 initialization")
+    name, n = selected["fixture"], selected["n"]
+    if name not in FIXTURES or type(n) is not int or n not in (8, 16, 32):
+        raise ValueError("expected one registered C03 Cartesian initialization")
     build_receipt = json.loads(verified(inputs / "build.json", selected["build"]))
     if build_receipt["schema"] != BUILD or build_receipt["upstream"]["revision"] != REVISION:
         raise ValueError("unexpected CT reference build")
@@ -125,6 +125,8 @@ def initial(inputs):
     (target / "athinput.initial").write_bytes(cfg)
     argv = ["./athena", "-i", "athinput.initial", f"problem/fixture={name}",
             f"time/tlim={FIXTURES[name]}", "time/nlim=0"]
+    if n != 8:
+        argv.extend(f"mesh/nx{axis}={n}" for axis in (1, 2, 3))
     with Path("run.log").open("xb") as out:
         result = invoke(argv, target, out, 120)
     snapshots = sorted(target.glob("c03.block*.initial.*.tab"))
@@ -136,10 +138,16 @@ def initial(inputs):
         not filename.startswith("c03.block0.") or content != table for filename, content in tables.items()
     ):
         raise ValueError("expected the single-block cycle-zero table")
-    Path("initial.tab").write_bytes(table)
-    record(Path("result.json"), dict(schema=RUN, case=selected, command=result,
-                                     tables={name: pin(data) for name, data in tables.items()},
-                                     table=pin(table), log=pin(Path("run.log").read_bytes())))
+    report = dict(schema=RUN, case=selected, command=result,
+                  tables={filename: pin(data) for filename, data in tables.items()},
+                  table=pin(table), log=pin(Path("run.log").read_bytes()))
+    if n == 8:
+        Path("initial.tab").write_bytes(table)
+    else:
+        compressed = gzip.compress(table, mtime=0)
+        Path("initial.tab.gz").write_bytes(compressed)
+        report["compressed_table"] = pin(compressed)
+    record(Path("result.json"), report)
 
 
 def main():

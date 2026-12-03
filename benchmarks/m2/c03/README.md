@@ -86,6 +86,26 @@ cell averages at initialization. The vortex's adjacent refinement
 orders were 3.33 and 3.83.
 [Measured cases, source hashes and original output archive](../../../tests/reference/m2c_c03_initial/9af0e871b0/verification.json)
 
+## Cartesian refinement measurements
+
+The independent CT initializer supports 8³, 16³ and 32³ cells with the
+same pinned binary. For a fine-to-coarse comparison, each group of eight
+fine cells contributes its equal-volume average to the enclosing coarse
+cell. This preserves the integrated mass, momentum and total energy.
+Pressure and cell-centred magnetic field are averaged as separate measured
+quantities. The reader reports the native staggered CT divergence and
+checks the initial cell data against analytic box integrals.
+
+The magnetic spectrum sums $|\widehat{B}(k)|^2/2$ over shells centred on
+integer mode radii. The Fourier coefficients use $1/N^3$ normalization.
+The reported real-space magnetic energy checks the spectral sum, including
+the uniform field in shell zero. Adjacent-grid differences measure the
+cycle-zero discretizations, including the changing cell-centre hot mask
+in the blast. The physical reference uncertainty will require snapshots
+at the registered final times.
+[Refinement reader](review_athena_refinement.py) ·
+[Analytic controls](test_athena_refinement.py)
+
 C03 physical release follows C02 and B01. It requires a pinned
 independent constrained-transport reference with matched initial data,
 a refinement uncertainty study and frozen tolerances before the
