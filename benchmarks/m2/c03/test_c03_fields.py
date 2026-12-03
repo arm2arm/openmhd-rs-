@@ -72,6 +72,7 @@ class C03FieldTests(unittest.TestCase):
 
     def test_blast_central_inversion_uses_polar_momentum_and_axial_field(self):
         grid = np.ones((2, 2, 2, len(CHANNELS)))
+        grid[..., 1:4] = 0.
         grid[0, ..., 1] = -1.
         grid[1, ..., 1] = 1.
         exact = statistics(grid, BLAST)["central_inversion_l1"]
