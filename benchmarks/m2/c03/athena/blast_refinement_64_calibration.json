@@ -1,0 +1,41 @@
+{
+  "definitions": {
+    "donor": {
+      "cfl_number": "0.0625",
+      "xorder": 1
+    },
+    "linear-half-cfl": {
+      "cfl_number": "0.03125",
+      "xorder": 2
+    }
+  },
+  "end_time": "0.02",
+  "fixture": "periodic-blast-v1",
+  "flux": "hlle",
+  "full_C03": false,
+  "levels": [
+    64
+  ],
+  "native_seconds": 420,
+  "pass_conditions": {
+    "all_material_budget_residuals_at_most": 1e-10,
+    "native_minimum_pressure_strictly_above": 3.469446951953614e-18,
+    "pressure_l1_change_strictly_above": 0.0
+  },
+  "reference_revision": "d8f140088deee19394a97c0f863e91ce1319f1c3",
+  "schema": "openmhd-c03-ct-blast-finest-calibration-v1",
+  "transition": {
+    "original_cfl_number": "0.0625",
+    "original_cycle_zero": {
+      "bytes": 85721354,
+      "sha256": "96f455f266aa1fe201f3999a1d5ef0be9789a56092395ca491a0636321336c47"
+    },
+    "original_end_time": "0.02",
+    "original_review": {
+      "bytes": 10527,
+      "sha256": "c089fe8e6dc891e6ae3c5ecf53312cadd37ea366494ca96ade46da9bf1f3b925"
+    },
+    "original_workflow": "8107c9fb-aef5-473c-95c4-bc6575f066bb",
+    "original_xorder": 2
+  }
+}
