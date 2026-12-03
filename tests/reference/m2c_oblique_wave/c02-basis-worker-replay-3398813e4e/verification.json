@@ -1,0 +1,195 @@
+{
+  "archive": {
+    "bytes": 20879,
+    "members": {
+      "threads-4/case.json": {
+        "bytes": 718,
+        "sha256": "ca85ae594d42bbf4d4c1396168440163b23c2abcc546972c105baf1c6d7a2c06"
+      },
+      "threads-4/comparison.json": {
+        "bytes": 2587,
+        "sha256": "1851aadf2483c0889df7f104a3cad25405b5380bc48ce96cbac35d24c2a0bb8a"
+      },
+      "threads-4/native.gz": {
+        "bytes": 10898,
+        "sha256": "b39f612935c543c30c1bc661ade85148cf0551cd795984fc2f0e4e5cc3502372"
+      },
+      "threads-4/outputs/result.json": {
+        "bytes": 1387,
+        "sha256": "c5640c0d281871346a23b47d0e21dc2a46e849a77b4637de1d5e67f1786c98b7"
+      },
+      "threads-4/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "threads-4/result.json": {
+        "bytes": 551,
+        "sha256": "5860476e2a126d42dbf806c30375d7e19a80f62d2b257a9b62f395968bfe5846"
+      },
+      "threads-4/terminal.json": {
+        "bytes": 207,
+        "sha256": "07a3b6cf44f68238fdda24c5d64d0422f35bde48da58e3672d6b23c499911c88"
+      },
+      "threads-4/verified-start.json": {
+        "bytes": 334,
+        "sha256": "1e15d5715f4c8598548b7a42f23db7b5dee5897ea21fe52540722743b6d732e5"
+      },
+      "threads-8/case.json": {
+        "bytes": 718,
+        "sha256": "89af1459d2fad4c56c899f02066b8748905869baed9f2dd900e7eb378fd1f87e"
+      },
+      "threads-8/comparison.json": {
+        "bytes": 2607,
+        "sha256": "903d4a6ba5cea6a29519edcb9c2f41b5efd6d7a87f07f17dc7f6cd9b3a6a7186"
+      },
+      "threads-8/native.gz": {
+        "bytes": 10898,
+        "sha256": "1a0a70109ebca8a3075c4f3b5d0498e4ea65af0940b50135ba3f20aeb2b3932e"
+      },
+      "threads-8/outputs/result.json": {
+        "bytes": 1387,
+        "sha256": "eba7703dd03b7fc243005b5be53ee4cc9baf63f1bb726de2a89f0f3a941acd9d"
+      },
+      "threads-8/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "threads-8/result.json": {
+        "bytes": 556,
+        "sha256": "63dbc8b3dff646c4a2dc9b25dde1410680e252916521c4883178f24eacdfd23c"
+      },
+      "threads-8/terminal.json": {
+        "bytes": 217,
+        "sha256": "e0b3e21de0db8dc591af6b50b088a11cc4bd3af0ccdbc4d27ff55cd78c565e96"
+      },
+      "threads-8/verified-start.json": {
+        "bytes": 339,
+        "sha256": "24b29de15965d68dbb41ef3d8d9bf34e31149c7c693855e9294d3b0614f3b39a"
+      }
+    },
+    "sha256": "075b43f0fd465669424bc8c0344b4718a27b588e01aaa25fdaaadc0155963a9d"
+  },
+  "face_witnesses": 3036,
+  "levels": 3,
+  "physical_evolution": false,
+  "schema": "openmhd-c02-basis-worker-replay-v1",
+  "source": "3398813e4ec8d98241373a8208bdba098710d50e",
+  "vertices_clock_matches": true,
+  "whole_C02": false,
+  "workflows": {
+    "4": {
+      "case": {
+        "args": [
+          "geometry-clock",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128"
+        ],
+        "binary": "82ea9fb1e34e256554d57cf9270362b20bf7f6708f8d62f9c8c7dbac7f735075",
+        "build": "b6fb6e63-fb41-4225-bc76-1d45e5bd9fef",
+        "cap_count": 128,
+        "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+        "coupled_refusal": "29f00a58-c70b-4a62-b0d2-2d2de8b2d655",
+        "key": "n8-regular-initial-geometry-clock",
+        "mesh": "regular",
+        "motion": "deforming",
+        "n": 8,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 1800,
+        "source": "3398813e4ec8d98241373a8208bdba098710d50e",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "normalized_clock": {
+        "bytes": 532090,
+        "sha256": "ce04172f1999265e7ad19f44ccd7aea777fd4e68f925307b1bf8294407a535ac"
+      },
+      "peak_rss_kib": 43024,
+      "printed_clock": {
+        "bytes": 532090,
+        "sha256": "ce04172f1999265e7ad19f44ccd7aea777fd4e68f925307b1bf8294407a535ac"
+      },
+      "resources": {
+        "kubernetes_cpu_limit": "4",
+        "kubernetes_cpu_request": "4",
+        "kubernetes_memory_limit": "16Gi"
+      },
+      "seconds": 213.23139205412008,
+      "workflow": {
+        "inputs": "3a6f03d07e786ab76ef5a9eb7214432590551fec457947824fe07ddad00a74e9",
+        "outputs": {
+          "result.json": {
+            "bytes": 1387,
+            "sha256": "c5640c0d281871346a23b47d0e21dc2a46e849a77b4637de1d5e67f1786c98b7"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "spec": "38bea394c33329ac5ab36839f3f68b81268edf01a7bddc6e95d8924c7685c9a4",
+        "uuid": "8f6aa4b0-dd22-4971-88f0-62ca12d5cc92",
+        "workflow": "openmhd-c02-scaled-n8-replay-ca85ae594d42.1"
+      }
+    },
+    "8": {
+      "case": {
+        "args": [
+          "geometry-clock",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128"
+        ],
+        "binary": "82ea9fb1e34e256554d57cf9270362b20bf7f6708f8d62f9c8c7dbac7f735075",
+        "build": "b6fb6e63-fb41-4225-bc76-1d45e5bd9fef",
+        "cap_count": 128,
+        "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+        "coupled_refusal": "29f00a58-c70b-4a62-b0d2-2d2de8b2d655",
+        "key": "n8-regular-initial-geometry-clock",
+        "mesh": "regular",
+        "motion": "deforming",
+        "n": 8,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 1800,
+        "source": "3398813e4ec8d98241373a8208bdba098710d50e",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "normalized_clock": {
+        "bytes": 532090,
+        "sha256": "ce04172f1999265e7ad19f44ccd7aea777fd4e68f925307b1bf8294407a535ac"
+      },
+      "peak_rss_kib": 76756,
+      "printed_clock": {
+        "bytes": 532090,
+        "sha256": "2656fff4311e709388f4e9439552f4e76be8dcfd7fbf0cf87187ca52019cb204"
+      },
+      "resources": {
+        "kubernetes_cpu_limit": "8",
+        "kubernetes_cpu_request": "8",
+        "kubernetes_memory_limit": "16Gi"
+      },
+      "seconds": 408.33640262205154,
+      "workflow": {
+        "inputs": "eaf5e33dd303b2959bd5d244ca15fa95ad397b32505d9916f0cd3c2fb6a95676",
+        "outputs": {
+          "result.json": {
+            "bytes": 1387,
+            "sha256": "eba7703dd03b7fc243005b5be53ee4cc9baf63f1bb726de2a89f0f3a941acd9d"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "spec": "b38f10c64702c3f2983ab9c57b725c8fdde8a685badc240391330b0aff8636f2",
+        "uuid": "f4377a57-1f85-499b-bc9c-18c883e1c950",
+        "workflow": "openmhd-c02-basis-n8-eight-thread-89af1459d2fa.1"
+      }
+    }
+  }
+}

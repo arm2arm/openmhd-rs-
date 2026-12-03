@@ -873,6 +873,14 @@ measured 213 seconds and 42.0 MiB of peak child RSS with four threads.
 [Vertex-basis controls](../../../tests/reference/m2c_oblique_wave/c02-face-basis-3398813e4e/verification.json) ·
 [Exact replay](../../../tests/reference/m2c_oblique_wave/c02-face-basis-3398813e4e/replay.json)
 
+The same 8³ geometry clock was replayed in a separate eight-thread REANA
+allocation with the same executable and catalog. Apart from the thread
+count in its header, all 532,090 output bytes matched the four-thread
+replay. Native wall time was 408 seconds with eight threads and 213
+seconds with four. Both allocations requested 16 GiB. Keep four threads
+for the current larger-clock runs based on this measured pair.
+[Clock bytes and resource comparison](../../../tests/reference/m2c_oblique_wave/c02-basis-worker-replay-3398813e4e/verification.json)
+
 At 16³, the original scaled regular and jittered runs reached the
 3,420-second native cap before producing a complete face plan. Their
 peak child RSS was 78.2 and 85.5 MiB. Both cases were resubmitted with the
@@ -1049,6 +1057,12 @@ baseline and boost $(10,7,-3)$. Its maximum normalized L1 difference
 was $3.51\times10^{-13}$ across the registered endpoints. This is one
 of the eight required fixed and rigid jittered comparisons.
 [First measured jittered pair](../../../tests/reference/m2c_oblique_wave/c02-b01-jitter-first-20261203/verification.json)
+
+The fixed jittered travelling wave with boost $(2,-1,0.5)$ also passed
+its independent review. The maximum endpoint normalized L1 difference
+was $1.02\times10^{-14}$. Two of the eight fixed and rigid jittered
+pairs now have passing reviews.
+[Travelling pair and review](../../../tests/reference/m2c_oblique_wave/c02-b01-jitter-travelling-20261203/verification.json)
 
 ### Stationary geometry reuse
 

@@ -146,6 +146,15 @@ The native divergence diagnostics remain tied to their own mesh operators.
 [Conservative projection](voronoi_cartesian_remap.py) ·
 [Exact and measured controls](test_voronoi_cartesian_remap.py)
 
+All four remap controls passed on REANA. The measured control projected
+512 cells from the independently reviewed first moving Alfvén step
+onto an 8³ Cartesian grid. It verified exact coverage on both meshes.
+Mass and total energy matched at the stored precision, and the maximum
+normalized momentum residual was $9.44\times10^{-20}$. The other cases
+covered an analytic oblique cell, a wrapped grid and rejection of an
+inconsistent source volume.
+[REANA results and measured remap](../../../tests/reference/m2c_c03_initial/voronoi-remap-f39e85f523/verification.json)
+
 C03 physical release follows C02 and B01. It requires a pinned
 independent constrained-transport reference with matched initial data,
 a refinement uncertainty study and frozen tolerances before the
