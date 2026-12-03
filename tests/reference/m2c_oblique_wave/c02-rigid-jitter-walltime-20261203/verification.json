@@ -1,0 +1,119 @@
+{
+  "archive": {
+    "bytes": 42147,
+    "members": {
+      "release.json": {
+        "bytes": 4325,
+        "sha256": "e21f24f1bb2a3c641e1fa45cdfda9d94d2428b785ddae1f863c12300fa826f53"
+      },
+      "standing/native.json": {
+        "bytes": 3615,
+        "sha256": "15bd2c270582fe0910b6641793661ac777cb75c75e0de37cadabfd47a0883d32"
+      },
+      "standing/partial-stage-records.txt": {
+        "bytes": 56922,
+        "sha256": "a0202bf11428e460f26b21caa30702791d674f3748a27526c3173bc1860ebd03"
+      },
+      "standing/plan.json": {
+        "bytes": 724,
+        "sha256": "a685d4dd9fb44dd37327cf1d7e38ba4262346a1acbb4b0204d2de1653f224351"
+      },
+      "standing/state/outputs/result.json": {
+        "bytes": 2689,
+        "sha256": "d80a697db7610914285d729e42ee2fdcc3759922255f50109efea3fbcda2c280"
+      },
+      "standing/state/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "standing/state/result.json": {
+        "bytes": 556,
+        "sha256": "712df2c0fb375d73a8e69f6e3b0555bf999e585cb1f1aec44164ebd9dbb68e2d"
+      },
+      "standing/state/terminal.json": {
+        "bytes": 217,
+        "sha256": "a503db1442055f16184f98ee365a014631da9a156c365ac07f4bee817e961233"
+      },
+      "travelling/native.json": {
+        "bytes": 3619,
+        "sha256": "3c874d7ff24e7e9e90f33f29803fcabf9ac5af74245b940a0cde551c390600bf"
+      },
+      "travelling/partial-stage-records.txt": {
+        "bytes": 65279,
+        "sha256": "c91df357eda8f796f016460ccd0294eb778199df70adb1a6a84ca2882634f12d"
+      },
+      "travelling/plan.json": {
+        "bytes": 724,
+        "sha256": "cd4b6ae86daaabd730d597032ca295403d453ccccfe557bc336d33205537338e"
+      },
+      "travelling/state/outputs/result.json": {
+        "bytes": 2693,
+        "sha256": "12a7c140ba74825eb957be1acac582044aed5f861cce310565c8ef3e70e3c016"
+      },
+      "travelling/state/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "travelling/state/result.json": {
+        "bytes": 556,
+        "sha256": "2187d5ec15c3bb1f15187d6aaaf207e4e9bf3dde93dad23baceab10b3147b8cd"
+      },
+      "travelling/state/terminal.json": {
+        "bytes": 217,
+        "sha256": "c7e3fb71ce52731ceb687d03ec2c54e524a42364e62dd5f00551af952c58235b"
+      }
+    },
+    "sha256": "a9164453e7226103b728b8e7dcdfd397a2a7e4c2ab208fc6973a7024b9b15fb3"
+  },
+  "cases": {
+    "standing": {
+      "accepted_time": 0.05428743976346117,
+      "complete_stage_pairs": 52,
+      "compression": {
+        "bytes": 5803588,
+        "sha256": "06982ce915cc623647650d81240f2eda711f47e49bce021dbedbe750822435d3"
+      },
+      "elapsed_seconds": 14400.022918389994,
+      "full_retained_stdout": {
+        "bytes": 25846221,
+        "sha256": "a0b979815276b0f45c95e2f8046cec660582e6d888878d31ae2fff32bc4685f0"
+      },
+      "last_logged_predictor": 53,
+      "partial_stages": {
+        "bytes": 56922,
+        "sha256": "a0202bf11428e460f26b21caa30702791d674f3748a27526c3173bc1860ebd03"
+      },
+      "period_fraction": 0.20312499999999986,
+      "terminal_status": "finished",
+      "timed_out": true,
+      "workflow": "a76d8167-5a28-41b5-9256-86a2218444a4"
+    },
+    "travelling": {
+      "accepted_time": 0.06263935357322442,
+      "complete_stage_pairs": 60,
+      "compression": {
+        "bytes": 5813834,
+        "sha256": "7bc0cbaa91d1aa7563ab4e36011797e1eae05de1b3bdf9967c59d9ad11775861"
+      },
+      "elapsed_seconds": 14400.022200483829,
+      "full_retained_stdout": {
+        "bytes": 25854580,
+        "sha256": "dd3604568eba379d3393ed267e8170e3d2303b72a1acc7c3bb35a13f1c3243c5"
+      },
+      "last_logged_predictor": 60,
+      "partial_stages": {
+        "bytes": 65279,
+        "sha256": "c91df357eda8f796f016460ccd0294eb778199df70adb1a6a84ca2882634f12d"
+      },
+      "period_fraction": 0.23437499999999983,
+      "terminal_status": "finished",
+      "timed_out": true,
+      "workflow": "5c652434-d447-4264-8dd9-db4b681ea2b6"
+    }
+  },
+  "expected_seconds_from_initial_calibration": 8159.71251757,
+  "initial_calibration": "47177e31-deda-4972-ae94-b75ce9b22ab1",
+  "scope": "16-cubed jittered rigid residual-correction periods at T/256",
+  "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+  "whole_C02": false
+}

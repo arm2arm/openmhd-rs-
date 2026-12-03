@@ -890,6 +890,14 @@ and 3 hours 30 minutes for the standing wave. Both full periods started on
 the original residual-correction binary at cap $T/512$ with four threads,
 16 GiB and four hours per workflow. [Actual jittered timing and release](../../../tests/reference/m2c_oblique_wave/c02-residual-jitter-fixed-calibration-20261203/verification.json)
 
+On the earlier residual-correction executable, both $16^3$ jittered rigid
+waves reached the four-hour native limit at cap $T/256$. The standing wave
+recorded 52 complete steps through $0.203125T$. The travelling wave
+recorded 60 through $0.234375T$. The short initial calibration had projected
+about 2 hours 16 minutes for a period. Future allocations for these rigid
+cases need timing from later in the trajectory.
+[Original timeout receipts and retained stage records](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter-walltime-20261203/verification.json)
+
 All six short runs completed and the fixed $16^3$ full-period replay
 reproduced the archived native bytes. The paired short runs matched
 checkpoint digests and stage words across their thread layouts.
