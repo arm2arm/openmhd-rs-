@@ -177,6 +177,13 @@ measures central inversion of the blast, with odd momentum and even
 magnetic field.
 [Common-grid reader](review_c03_fields.py) · [Reader controls](test_c03_fields.py)
 
+The three independent REANA controls passed. They cover unresolved
+magnetic energy, swapped endpoint provenance and the central inversion
+of the blast. The original symmetry control had nonzero uniform
+transverse momentum. Its failure is retained, and the corrected fixture
+sets those components to zero before checking the intended symmetry.
+[Passing checks and original failed fixture](../../../tests/reference/m2c_c03_initial/common-grid-d9508030f4/verification.json)
+
 C03 physical release follows C02 and B01. It requires a pinned
 independent constrained-transport reference with matched initial data,
 a refinement uncertainty study and frozen tolerances before the

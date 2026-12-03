@@ -1,0 +1,255 @@
+{
+  "archive": {
+    "bytes": 4203,
+    "members": {
+      "corrected/import/outputs/verified-import.json": {
+        "bytes": 2846,
+        "sha256": "9f3a26b0dbdb7e743b05b68f8d38ccc14b72544d78fbeacd800e42bdeb1fdd54"
+      },
+      "corrected/import/result.json": {
+        "bytes": 438,
+        "sha256": "1b1575ced8989e9f578bc02adee6ebd500edc47e7da032b6b4535e5837fb2f9b"
+      },
+      "corrected/import/terminal.json": {
+        "bytes": 219,
+        "sha256": "42dbf416f6f701c658a4c89403f32ea462c94e053ed1040294a5c42b669dfba2"
+      },
+      "corrected/import/verified-start.json": {
+        "bytes": 340,
+        "sha256": "7b25842656171b5a83d170b6d0c1d763d40eaa0380a6b50bb3b5855c93e447df"
+      },
+      "corrected/test_blast_central_inversion_uses_polar_momentum_and_axial_field/outputs/test.json": {
+        "bytes": 138,
+        "sha256": "1eac785ac07f10f132787fe98deb85955c79e63f7147e5b5950c56ebfcff917d"
+      },
+      "corrected/test_blast_central_inversion_uses_polar_momentum_and_axial_field/outputs/test.txt": {
+        "bytes": 266,
+        "sha256": "30ef61fc8f5a76d78b3921d3c263403212af314fe0e8456ee25fb1b203757cc6"
+      },
+      "corrected/test_blast_central_inversion_uses_polar_momentum_and_axial_field/result.json": {
+        "bytes": 555,
+        "sha256": "aac382dc9a27d03c14ca80b9224fe5654646208780937c41a47a9e61d2a169a6"
+      },
+      "corrected/test_blast_central_inversion_uses_polar_momentum_and_axial_field/terminal.json": {
+        "bytes": 221,
+        "sha256": "c83523eaeba77aabc778629fb3e8c1e65ccf9185293cdb1022afe15259db6746"
+      },
+      "corrected/test_blast_central_inversion_uses_polar_momentum_and_axial_field/verified-start.json": {
+        "bytes": 341,
+        "sha256": "431dbfb773c59e5e7a12d922e174d8defc647511eaaae604cc69c46016812ab2"
+      },
+      "initial/import/outputs/verified-import.json": {
+        "bytes": 2846,
+        "sha256": "b87d83ad2d371f201580ce9a08916d5bd2c660c0122392f62e8413ef52ffe3b6"
+      },
+      "initial/import/result.json": {
+        "bytes": 438,
+        "sha256": "160e304c69dc94cf5d38218aa26d32e910d24a6950f4ed4862389701d979732f"
+      },
+      "initial/import/terminal.json": {
+        "bytes": 219,
+        "sha256": "6689df89bd15eb7b94dceaad06ec52d44a0d8f1928bcb72fc90012e2904d15a1"
+      },
+      "initial/import/verified-start.json": {
+        "bytes": 339,
+        "sha256": "c3ca465f0a91973d713552e901dafd379c870363d21ab9483d4ab57e7b638088"
+      },
+      "initial/test_blast_central_inversion_uses_polar_momentum_and_axial_field/outputs/test.json": {
+        "bytes": 139,
+        "sha256": "35470a57239693da8e6621c55cb77f8b3417968bccd66d171b31dce45c713a36"
+      },
+      "initial/test_blast_central_inversion_uses_polar_momentum_and_axial_field/outputs/test.original-pin.json": {
+        "bytes": 93,
+        "sha256": "37891be12bb03c05d8ab54252b7955c0709b04b20689e4ac222cd05f94debef6"
+      },
+      "initial/test_blast_central_inversion_uses_polar_momentum_and_axial_field/outputs/test.redacted.txt": {
+        "bytes": 828,
+        "sha256": "bfa4783dd274eee901d51a046e99c6e0dc549f45c449f9405c98f575dba38e3c"
+      },
+      "initial/test_blast_central_inversion_uses_polar_momentum_and_axial_field/result.json": {
+        "bytes": 555,
+        "sha256": "4974237ae3ae7fe2c6424ba13bc730911c49bbf0dc9d9f014e6f72c268f4053b"
+      },
+      "initial/test_blast_central_inversion_uses_polar_momentum_and_axial_field/terminal.json": {
+        "bytes": 221,
+        "sha256": "2255ff54fece490f288e61720d28bb0a37053e095a84bcc6a22979754e0879e6"
+      },
+      "initial/test_blast_central_inversion_uses_polar_momentum_and_axial_field/verified-start.json": {
+        "bytes": 340,
+        "sha256": "4d76a544f866a6ba517e22d206073d0d0310137404c5eabf2142e6b0126abc94"
+      },
+      "initial/test_ct_restriction_keeps_unresolved_magnetic_energy_out_of_gas/outputs/test.json": {
+        "bytes": 137,
+        "sha256": "4336ddb2cdfb7f5dd3a90001c518a20e08dbcb79d0aec1744efb41f8ce09688d"
+      },
+      "initial/test_ct_restriction_keeps_unresolved_magnetic_energy_out_of_gas/outputs/test.txt": {
+        "bytes": 264,
+        "sha256": "a30677728568348a41c8173a16bfcc0832f7ebb825be8bdd15107dc8ee2d8e44"
+      },
+      "initial/test_ct_restriction_keeps_unresolved_magnetic_energy_out_of_gas/result.json": {
+        "bytes": 555,
+        "sha256": "42037ff6d18547c303bd4d15cec55ccbde51109123facfaf727c8f62899b054d"
+      },
+      "initial/test_ct_restriction_keeps_unresolved_magnetic_energy_out_of_gas/terminal.json": {
+        "bytes": 221,
+        "sha256": "23637453361bc1381ec5cbd9a86c04d47734f14b4a441daa6c792bbd424f753b"
+      },
+      "initial/test_ct_restriction_keeps_unresolved_magnetic_energy_out_of_gas/verified-start.json": {
+        "bytes": 341,
+        "sha256": "64444d2080ff63731029e7f7c378fc05c1fd561997c7a599434b6ff7d0b739b3"
+      },
+      "initial/test_rejects_pinned_ct_table_from_another_cycle_and_unpinned_remap/outputs/test.json": {
+        "bytes": 140,
+        "sha256": "87a02ffdcece3d14a1cfa60494044d10fa4320f717b08125b8df87fa2dd061b0"
+      },
+      "initial/test_rejects_pinned_ct_table_from_another_cycle_and_unpinned_remap/outputs/test.txt": {
+        "bytes": 270,
+        "sha256": "76fe16e7ac4cb8a7b7ff983cb10894b91be32ec2c40c273225ab1401276b0051"
+      },
+      "initial/test_rejects_pinned_ct_table_from_another_cycle_and_unpinned_remap/result.json": {
+        "bytes": 555,
+        "sha256": "42cedb48bf3e7dd51e105e9a852f79e3b5b1b021b51dc87d2a59252713075dc6"
+      },
+      "initial/test_rejects_pinned_ct_table_from_another_cycle_and_unpinned_remap/terminal.json": {
+        "bytes": 221,
+        "sha256": "59b5317a79871dd8d18686a34c351196902d5c6c84e636adb48b6211aad380db"
+      },
+      "initial/test_rejects_pinned_ct_table_from_another_cycle_and_unpinned_remap/verified-start.json": {
+        "bytes": 340,
+        "sha256": "18876b0dcf9535f0bac9866f8d7780b47c10fecce0b91c8fc931d2b85a77280e"
+      }
+    },
+    "sha256": "44978c7373b5ad8eb9c237573eb1604e3ebc250e7f273167b03fb03642dbb14b"
+  },
+  "controls": {
+    "test_blast_central_inversion_uses_polar_momentum_and_axial_field": {
+      "inputs": "10561084ec477e7db9cac6e1d67d99b87bf73421942257889a0a72376655d706",
+      "outputs": {
+        "test.json": {
+          "bytes": 138,
+          "sha256": "1eac785ac07f10f132787fe98deb85955c79e63f7147e5b5950c56ebfcff917d"
+        },
+        "test.txt": {
+          "bytes": 266,
+          "sha256": "30ef61fc8f5a76d78b3921d3c263403212af314fe0e8456ee25fb1b203757cc6"
+        }
+      },
+      "spec": "4d5af973820e8cab0f289187a6b5140c2761fe9373e2b5c6ef5f45059bc464b3",
+      "uuid": "272b8144-7085-472a-ba68-36bc30c79b73",
+      "workflow": "openmhd-c03-ct-common-field-control-822e64e29f36.1"
+    },
+    "test_ct_restriction_keeps_unresolved_magnetic_energy_out_of_gas": {
+      "inputs": "7b633763d9053d75c7d4928f192131a6f34f3339535659de44cffe772ab44008",
+      "outputs": {
+        "test.json": {
+          "bytes": 137,
+          "sha256": "4336ddb2cdfb7f5dd3a90001c518a20e08dbcb79d0aec1744efb41f8ce09688d"
+        },
+        "test.txt": {
+          "bytes": 264,
+          "sha256": "a30677728568348a41c8173a16bfcc0832f7ebb825be8bdd15107dc8ee2d8e44"
+        }
+      },
+      "spec": "4d5af973820e8cab0f289187a6b5140c2761fe9373e2b5c6ef5f45059bc464b3",
+      "uuid": "1dea0cbb-acf4-43ac-898a-3db6a9f4737a",
+      "workflow": "openmhd-c03-ct-common-field-control-2f1301d2a0b0.1"
+    },
+    "test_rejects_pinned_ct_table_from_another_cycle_and_unpinned_remap": {
+      "inputs": "91bbe741cfa96ea0a22124ab5710271c36d701adf9001118fb01646197c50344",
+      "outputs": {
+        "test.json": {
+          "bytes": 140,
+          "sha256": "87a02ffdcece3d14a1cfa60494044d10fa4320f717b08125b8df87fa2dd061b0"
+        },
+        "test.txt": {
+          "bytes": 270,
+          "sha256": "76fe16e7ac4cb8a7b7ff983cb10894b91be32ec2c40c273225ab1401276b0051"
+        }
+      },
+      "spec": "4d5af973820e8cab0f289187a6b5140c2761fe9373e2b5c6ef5f45059bc464b3",
+      "uuid": "432cf419-63cc-4f3c-a95e-6212659eef65",
+      "workflow": "openmhd-c03-ct-common-field-control-563f97f682a0.1"
+    }
+  },
+  "import_workflow": {
+    "inputs": "a30314a86ce894bacf043499d3f1f29216ff4064ba78c006a90733e7b6597d43",
+    "outputs": {
+      "verified-import.json": {
+        "bytes": 2846,
+        "sha256": "9f3a26b0dbdb7e743b05b68f8d38ccc14b72544d78fbeacd800e42bdeb1fdd54"
+      }
+    },
+    "spec": "beff492ab5ae28b36aacd289665aeceb5bbe0bab907e575e4bf90e57d3a80214",
+    "uuid": "cd088444-7aa0-434e-adb3-a205d72bf4f8",
+    "workflow": "openmhd-c03-ct-common-field-import-4d08ef6e2201.1"
+  },
+  "original": {
+    "controls": {
+      "test_blast_central_inversion_uses_polar_momentum_and_axial_field": {
+        "inputs": "7ba7c1bc0b103ba1d4dd48962581491693cc20a6592e4effee074f0fb46207bb",
+        "outputs": {
+          "test.json": {
+            "bytes": 139,
+            "sha256": "35470a57239693da8e6621c55cb77f8b3417968bccd66d171b31dce45c713a36"
+          },
+          "test.txt": {
+            "bytes": 920,
+            "sha256": "12e116089cf5f645aabe2b5095e7fe54aadcbd27f5cf0ef47303a1bee70ec5a7"
+          }
+        },
+        "spec": "4d5af973820e8cab0f289187a6b5140c2761fe9373e2b5c6ef5f45059bc464b3",
+        "uuid": "90f37163-d266-4e72-9af6-ed6cd5bcf56c",
+        "workflow": "openmhd-c03-ct-common-field-control-193b2f7a9cdd.1"
+      },
+      "test_ct_restriction_keeps_unresolved_magnetic_energy_out_of_gas": {
+        "inputs": "7b633763d9053d75c7d4928f192131a6f34f3339535659de44cffe772ab44008",
+        "outputs": {
+          "test.json": {
+            "bytes": 137,
+            "sha256": "4336ddb2cdfb7f5dd3a90001c518a20e08dbcb79d0aec1744efb41f8ce09688d"
+          },
+          "test.txt": {
+            "bytes": 264,
+            "sha256": "a30677728568348a41c8173a16bfcc0832f7ebb825be8bdd15107dc8ee2d8e44"
+          }
+        },
+        "spec": "4d5af973820e8cab0f289187a6b5140c2761fe9373e2b5c6ef5f45059bc464b3",
+        "uuid": "1dea0cbb-acf4-43ac-898a-3db6a9f4737a",
+        "workflow": "openmhd-c03-ct-common-field-control-2f1301d2a0b0.1"
+      },
+      "test_rejects_pinned_ct_table_from_another_cycle_and_unpinned_remap": {
+        "inputs": "91bbe741cfa96ea0a22124ab5710271c36d701adf9001118fb01646197c50344",
+        "outputs": {
+          "test.json": {
+            "bytes": 140,
+            "sha256": "87a02ffdcece3d14a1cfa60494044d10fa4320f717b08125b8df87fa2dd061b0"
+          },
+          "test.txt": {
+            "bytes": 270,
+            "sha256": "76fe16e7ac4cb8a7b7ff983cb10894b91be32ec2c40c273225ab1401276b0051"
+          }
+        },
+        "spec": "4d5af973820e8cab0f289187a6b5140c2761fe9373e2b5c6ef5f45059bc464b3",
+        "uuid": "432cf419-63cc-4f3c-a95e-6212659eef65",
+        "workflow": "openmhd-c03-ct-common-field-control-563f97f682a0.1"
+      }
+    },
+    "import_workflow": {
+      "inputs": "4f06433f53ec0771e15ea8ce7a6f775fef49370abc4a2f55a612bf5df44a1e1a",
+      "outputs": {
+        "verified-import.json": {
+          "bytes": 2846,
+          "sha256": "b87d83ad2d371f201580ce9a08916d5bd2c660c0122392f62e8413ef52ffe3b6"
+        }
+      },
+      "spec": "beff492ab5ae28b36aacd289665aeceb5bbe0bab907e575e4bf90e57d3a80214",
+      "uuid": "fd8ed96f-c61a-43ef-810e-7639887cc2d8",
+      "workflow": "openmhd-c03-ct-common-field-import-975e19ba438f.1"
+    },
+    "source": "027642f98e8030008093f69631c0055c61e8eec5"
+  },
+  "passed": true,
+  "physical_C03": false,
+  "repaired_selector": "test_blast_central_inversion_uses_polar_momentum_and_axial_field",
+  "source": "d9508030f4700f1ea5e19b3f2c84267e4a732842"
+}
