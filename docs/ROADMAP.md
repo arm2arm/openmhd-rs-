@@ -151,6 +151,7 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 - [x] Compare one-, two- and four-rank scientific output and measure preliminary strong and weak scaling on REANA.
 - [x] Exchange 3D shared-face magnetic, ALE and swept-mesh rows with subscribing ranks and verify the single-node full/sparse comparisons. [Sparse halo measurements](M3_SPARSE_HALOS.md).
 - [ ] Distribute the tessellation and the remaining globally gathered stages, and measure inter-node performance on Slurm.
+  The local periodic tessellator uses Rayon for owner clipping and cell closure. A tighter covering-radius certificate reduced tessellation from 114.56 to 60.75 seconds in a matched eight-thread C02 trial on the stored $16^3$ jittered mesh. The paired stage records agreed, and a separate $8^3$ replay reproduced the saved scientific state byte for byte. [Measured local tessellation speed and checks](../benchmarks/m2/alfven/README.md#tighter-certified-periodic-search).
 - [ ] Exchange local-timestep metadata when the M4 hierarchical stepping algorithm is available.
 
 **Gate for this stage.** On the registered layouts, final states, checkpoints and conserved quantities reproduce the serial calculation. The coupled 3D moving-MHD physical gates remain in M2.
