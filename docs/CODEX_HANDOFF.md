@@ -8,9 +8,11 @@ The regular and jittered 16³ first intervals passed independent geometry,
 positivity, mean-field and conservation checks. The fixed and rigid 8³
 wave comparison completed all 16 registered boost pairs. At 8³, the
 standing and travelling deforming waves completed the 512- and
-1,024-step refinements of their first checkpointed window. The
-independent adjacent-refinement comparisons control the release of the
-next window. [Coupled wave results](../benchmarks/m2/alfven/README.md)
+1,024-step refinements of their first checkpointed window. Both
+256-to-512-step comparisons passed. The original 1,024-step review
+workflows are running, and their outputs feed both 512-to-1,024-step
+comparisons before the next window can use either finest checkpoint.
+[Paired comparisons and provenance](../tests/reference/m2c_oblique_wave/c02-deforming-first-window-256-512-20261203/verification.json)
 
 The regular fixed travelling ladder at cap $T/(16N)$ passed its
 finest-three order at 2.243 and missed the 2% finest-field error gate.

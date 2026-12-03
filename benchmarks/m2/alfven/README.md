@@ -1204,10 +1204,17 @@ All twelve selected controls passed on REANA. On the independently
 reviewed first 8³ travelling-wave step, the compact file retained all
 3,087 faces and 512 endpoint cells. This reduced the compressed
 comparison input from 1,493,315 to 610,470 bytes. A separate three-part
-transfer verified complete reconstruction by digest. Subsequent
-reviews of the same four running native refinements will publish these
-records for the pair comparator.
+transfer verified complete reconstruction by digest.
 [Byte measurement, REANA controls and release evidence](../../../tests/reference/m2c_oblique_wave/c02-pair-records-b45b0bc0fe/verification.json)
+
+Both deforming waves passed their independent 256-to-512-step comparisons
+of the first checkpoint window. Each comparison covered 1,611,726
+face/time bins. The largest scaled absolute-net exchange difference,
+including the clock bound, was $2.55\times10^{-6}$ for the standing wave
+and $3.43\times10^{-6}$ for the travelling wave, below the registered
+$10^{-4}$ limit. The final gas and magnetic differences also passed.
+The original 1,024-step review outputs feed the next adjacent comparisons.
+[Both first-window comparisons and their input proofs](../../../tests/reference/m2c_oblique_wave/c02-deforming-first-window-256-512-20261203/verification.json)
 
 Both regular shear waves completed 103 of the 256 level-eight intervals.
 The next interval returned `SingularIntersection`. Two independent
