@@ -18,7 +18,12 @@ use projection::ScreenedCurl;
 use stage::{
     CellAverageFaceFits, CellFits, Closure, FacePotential, PotentialJet, RawPotentialRate3,
 };
-use std::{collections::BTreeMap, num::NonZeroUsize, sync::Arc};
+use std::{
+    collections::BTreeMap,
+    num::NonZeroUsize,
+    sync::Arc,
+    time::{Duration, Instant},
+};
 
 pub type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
 fn axpy<const N: usize>(a: [f64; N], s: f64, b: [f64; N]) -> [f64; N] {
@@ -205,6 +210,26 @@ struct AcceptedStages<'a> {
     end_time: f64,
 }
 
+/// Elapsed wall time in the successive phases of an accepted smooth step.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct StepWallTimes3 {
+    /// Interval, path and represented generator endpoint checks.
+    pub path_preparation: Duration,
+    /// Building the supported endpoint mesh.
+    pub tessellation: Duration,
+    /// Constructing endpoint operators and checking the old and new epochs.
+    pub geometry_operators: Duration,
+    /// Advancing both Heun stages and committing the accepted state.
+    pub heun_advance: Duration,
+}
+
+enum StepPhase {
+    PathPreparation,
+    Tessellation,
+    GeometryOperators,
+    HeunAdvance,
+}
+
 struct Epoch {
     support: SupportedGeometry3,
     rates: PrescribedPolygonRates3,
@@ -292,6 +317,14 @@ impl Epoch {
         methods: CoupledMethods3,
     ) -> Result<Self> {
         let support = Self::support_at(domain, sites)?;
+        Self::from_support(support, velocity, methods)
+    }
+
+    fn from_support(
+        support: SupportedGeometry3,
+        velocity: &BTreeMap<CellId, Vec3>,
+        methods: CoupledMethods3,
+    ) -> Result<Self> {
         let ordinary = PrescribedPolygonRates3::build(&support, velocity);
         let ((rates, op), incoming) = match (methods.magnetic, ordinary) {
             (MagneticReconstruction3::Topological, Ok(rates)) => {
@@ -882,7 +915,9 @@ impl PeriodicMhd3 {
     /// S11–S14 on rebuilt endpoint geometry. All trial data are private until
     /// positive predictor/final closure and both screened solves succeed.
     pub fn step(&mut self, dt: f64) -> Result<StepReport3> {
-        Ok(self.step_observing::<false, _>(dt, None, |_| Ok(()))?.0)
+        Ok(self
+            .step_observing::<false, _>(dt, None, |_| {}, |_| Ok(()))?
+            .0)
     }
 
     /// Report the sampled physical fluxes from the two stages that actually
@@ -891,12 +926,12 @@ impl PeriodicMhd3 {
         &mut self,
         dt: f64,
     ) -> Result<(StepReport3, ledger::HeunFaceLedger3)> {
-        self.step_observing::<false, _>(dt, None, ledger::HeunFaceLedger3::capture)
+        self.step_observing::<false, _>(dt, None, |_| {}, ledger::HeunFaceLedger3::capture)
     }
 
     /// Retain the actual private Euler predictor only after the full step succeeds.
     pub fn step_with_predictor(&mut self, dt: f64) -> Result<(StepReport3, PredictorState3)> {
-        self.step_observing::<false, _>(dt, None, PredictorState3::capture)
+        self.step_observing::<false, _>(dt, None, |_| {}, PredictorState3::capture)
     }
 
     /// Advance an interval that retains its vertex supports over the prescribed
@@ -907,7 +942,36 @@ impl PeriodicMhd3 {
         dt: f64,
         max_planes: usize,
     ) -> Result<(StepReport3, PredictorState3)> {
-        self.step_observing::<false, _>(dt, Some(max_planes), PredictorState3::capture)
+        self.step_observing::<false, _>(dt, Some(max_planes), |_| {}, PredictorState3::capture)
+    }
+
+    /// Advance the certified step and measure its wall time by phase.
+    /// A reused stationary epoch does no tessellation or operator construction.
+    pub fn step_with_certified_predictor_timed(
+        &mut self,
+        dt: f64,
+        max_planes: usize,
+    ) -> Result<(StepReport3, PredictorState3, StepWallTimes3)> {
+        let mut times = StepWallTimes3::default();
+        let mut previous = Instant::now();
+        let observe = |phase| {
+            let now = Instant::now();
+            let elapsed = now.duration_since(previous);
+            previous = now;
+            match phase {
+                StepPhase::PathPreparation => times.path_preparation = elapsed,
+                StepPhase::Tessellation => times.tessellation = elapsed,
+                StepPhase::GeometryOperators => times.geometry_operators = elapsed,
+                StepPhase::HeunAdvance => times.heun_advance = elapsed,
+            }
+        };
+        let (report, predictor) = self.step_observing::<false, _>(
+            dt,
+            Some(max_planes),
+            observe,
+            PredictorState3::capture,
+        )?;
+        Ok((report, predictor, times))
     }
 
     /// Historical finite-endpoint projection as a measurement control. Each
@@ -919,13 +983,14 @@ impl PeriodicMhd3 {
         if self.methods.correction != InductionCorrection3::Screened {
             return Err("finite-endpoint control requires the original screened solve".into());
         }
-        self.step_observing::<true, _>(dt, None, PredictorState3::capture)
+        self.step_observing::<true, _>(dt, None, |_| {}, PredictorState3::capture)
     }
 
     fn step_observing<const FINITE_ENDPOINT: bool, T>(
         &mut self,
         dt: f64,
         path_image_budget: Option<usize>,
+        mut observe: impl FnMut(StepPhase),
         capture: impl FnOnce(AcceptedStages<'_>) -> Result<T>,
     ) -> Result<(StepReport3, T)> {
         let end_time = self.time + dt;
@@ -959,27 +1024,39 @@ impl PeriodicMhd3 {
         let sites = generator_endpoints3(g, &self.velocity, dt)?;
         // A stationary layout keeps the original metric and all of its
         // epoch-bound operators when every represented endpoint is identical.
-        if self.velocity.values().all(|w| *w == [0.; 3])
+        let stationary = self.velocity.values().all(|w| *w == [0.; 3])
             && g.cells().iter().zip(&sites).all(|(cell, next)| {
                 let current = cell.generator;
                 current.id == next.id
                     && current.winding == next.winding
                     && current.position.map(f64::to_bits) == next.position.map(f64::to_bits)
-            })
-        {
-            return self.advance_to::<FINITE_ENDPOINT, T>(dt, end_time, None, capture);
-        }
-        let end = Epoch::new(g.domain(), &sites, &self.velocity, self.methods)?;
-        self.epoch.check_smooth_successor(&end)?;
-        if indexed
-            && !self
-                .epoch
-                .support
-                .same_periodic_vertex_supports(&end.support)?
-        {
-            return Err("rounded endpoint changed the certified vertex supports".into());
-        }
-        self.advance_to::<FINITE_ENDPOINT, T>(dt, end_time, Some(Arc::new(end)), capture)
+            });
+        observe(StepPhase::PathPreparation);
+        let support = if stationary {
+            None
+        } else {
+            Some(Epoch::support_at(g.domain(), &sites)?)
+        };
+        observe(StepPhase::Tessellation);
+        let rebuilt = if let Some(support) = support {
+            let end = Epoch::from_support(support, &self.velocity, self.methods)?;
+            self.epoch.check_smooth_successor(&end)?;
+            if indexed
+                && !self
+                    .epoch
+                    .support
+                    .same_periodic_vertex_supports(&end.support)?
+            {
+                return Err("rounded endpoint changed the certified vertex supports".into());
+            }
+            Some(Arc::new(end))
+        } else {
+            None
+        };
+        observe(StepPhase::GeometryOperators);
+        let accepted = self.advance_to::<FINITE_ENDPOINT, T>(dt, end_time, rebuilt, capture)?;
+        observe(StepPhase::HeunAdvance);
+        Ok(accepted)
     }
 
     fn check_interval(&self, dt: f64, end_time: f64) -> Result<()> {

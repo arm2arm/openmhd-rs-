@@ -2,7 +2,7 @@
 use mhd_vector_pot::benchmarks::oblique3::ObliqueWave3;
 use mhd_vector_pot::moving3::{
     CoupledMethods3, FaceReconstruction3, InductionCorrection3, InductionTransport3,
-    MagneticReconstruction3, PeriodicMhd3, Result,
+    MagneticReconstruction3, PeriodicMhd3, PredictorState3, Result, StepReport3,
     event::{CertifiedEventLimits3, CertifiedEventPlan3, EventStep3},
 };
 use mhd_vector_pot::operators3::{MovingSharedFaceCurl3, independent_divergence};
@@ -605,6 +605,31 @@ fn record_metric_event_step(
     Ok(())
 }
 
+fn wave_step(
+    sim: &mut PeriodicMhd3,
+    dt: f64,
+    step: usize,
+    timings: &mut Option<impl Write>,
+) -> Result<(StepReport3, PredictorState3)> {
+    let Some(out) = timings else {
+        return sim.step_with_certified_predictor(dt, PATH_IMAGE_BUDGET);
+    };
+    let (report, predictor, elapsed) =
+        sim.step_with_certified_predictor_timed(dt, PATH_IMAGE_BUDGET)?;
+    write!(out, "C02_STEP_WALL {step}")?;
+    words(
+        out,
+        [
+            elapsed.path_preparation,
+            elapsed.tessellation,
+            elapsed.geometry_operators,
+            elapsed.heun_advance,
+        ]
+        .map(|duration| duration.as_secs_f64()),
+    )?;
+    Ok((report, predictor))
+}
+
 fn calibrate_compact(
     out: &mut impl Write,
     mut sim: PeriodicMhd3,
@@ -612,6 +637,7 @@ fn calibrate_compact(
     cap_count: u32,
     steps: usize,
     initialization: Duration,
+    timings: &mut Option<impl Write>,
 ) -> Result<()> {
     let end = ObliqueWave3::end_time();
     let cap = end / f64::from(cap_count);
@@ -633,7 +659,7 @@ fn calibrate_compact(
         let cfl = sim.timestep_limit();
         let dt = cap.min(cfl).min(end - t0);
         let start = Instant::now();
-        let (report, _) = sim.step_with_certified_predictor(dt, PATH_IMAGE_BUDGET)?;
+        let (report, _) = wave_step(&mut sim, dt, step, timings)?;
         let elapsed = start.elapsed();
         write!(out, "TIMING {step}")?;
         words(out, [elapsed.as_secs_f64()])?;
@@ -680,7 +706,16 @@ fn run(
     catalog_path: &str,
     selection: Selection<'_>,
     sample_phase: bool,
+    time_stages: bool,
 ) -> Result<()> {
+    if time_stages
+        && !matches!(
+            selection,
+            Selection::Evolve(..) | Selection::CalibrateCompact(..)
+        )
+    {
+        return Err("stage timing requires ordinary evolution or a compact calibration".into());
+    }
     let catalog_text = fs::read_to_string(catalog_path)?;
     let catalog = motion_io::parse_catalog(&catalog_text).map_err(|e| e.to_string())?;
     if catalog
@@ -801,11 +836,25 @@ fn run(
         return metric_event(&mut out, &sim, wave, cap, level, true, Some(checkpoint));
     }
     let mut sim = initialize()?;
+    let initialization = start.elapsed();
+    let mut timings = time_stages.then(|| io::stderr().lock());
+    if let Some(out) = &mut timings {
+        write!(out, "C02_INIT_WALL")?;
+        words(out, [initialization.as_secs_f64()])?;
+    }
     let caps = match selection {
         Selection::Initial => None,
         Selection::Evolve(count, _) | Selection::Boost(count, _) => Some(count),
         Selection::CalibrateCompact(cap, steps, _) => {
-            return calibrate_compact(&mut out, sim, wave, cap, steps, start.elapsed());
+            return calibrate_compact(
+                &mut out,
+                sim,
+                wave,
+                cap,
+                steps,
+                initialization,
+                &mut timings,
+            );
         }
         Selection::Rates(_) => return induction_rates(&mut out, &sim, wave, false),
         Selection::DonorComparison => return induction_rates(&mut out, &sim, wave, true),
@@ -879,8 +928,8 @@ fn run(
         let t0 = sim.time();
         let limit = sim.timestep_limit();
         let dt = cap.min(limit).min(end - t0);
-        let (report, predicted) = sim.step_with_certified_predictor(dt, PATH_IMAGE_BUDGET)?;
         step += 1;
+        let (report, predicted) = wave_step(&mut sim, dt, step, &mut timings)?;
         for (label, stage, cells, origin, offset) in [
             (
                 "predictor",
@@ -959,7 +1008,8 @@ fn metric_window_args(count: &str, level: &str) -> Result<(u32, u8)> {
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let sample_phase = args.first().is_some_and(|arg| arg == "--sample-phase");
-    let args = &args[usize::from(sample_phase)..];
+    let time_stages = args.first().is_some_and(|arg| arg == "--time-stages");
+    let args = &args[usize::from(sample_phase || time_stages)..];
     let (wave, catalog, threads, selection) =
         match args {
             [mode, wave, catalog, threads] if mode == "initial" => {
@@ -1096,7 +1146,7 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, selection)
             }
             _ => return Err(
-                "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1, induction-blended-cell-averages-v1, induction-wide-center-compact-jump-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Prefix the matched fixed travelling comparison with --sample-phase to record accepted-time mode data. Metric-event-step and metric-event-window take CAP_COUNT LEVEL. Metric-event-checkpoint takes CAP_COUNT LEVEL OUTPUT, and metric-event-resume takes CAP_COUNT LEVEL INPUT OUTPUT. Calibrate-compact-cell-averages-v1 and calibrate-compact-cell-averages-residual-correction-v1 take CAP_COUNT STEPS. Evolve-compact-cell-averages-boost-v1 takes CAP_COUNT BOOST"
+                "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1, induction-blended-cell-averages-v1, induction-wide-center-compact-jump-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Prefix the matched fixed travelling comparison with --sample-phase to record accepted-time mode data. Metric-event-step and metric-event-window take CAP_COUNT LEVEL. Metric-event-checkpoint takes CAP_COUNT LEVEL OUTPUT, and metric-event-resume takes CAP_COUNT LEVEL INPUT OUTPUT. Calibrate-compact-cell-averages-v1 and calibrate-compact-cell-averages-residual-correction-v1 take CAP_COUNT STEPS. Prefix an ordinary evolution or compact calibration with --time-stages for wall-clock phases on stderr. Evolve-compact-cell-averages-boost-v1 takes CAP_COUNT BOOST"
                     .into(),
             ),
         };
@@ -1106,7 +1156,7 @@ fn main() -> Result<()> {
         _ => return Err("expected travelling or standing".into()),
     };
     moving_mesh::parallel::with_threads(threads.parse()?, || {
-        run(wave, catalog, selection, sample_phase)
+        run(wave, catalog, selection, sample_phase, time_stages)
     })??;
     Ok(())
 }
