@@ -1080,6 +1080,13 @@ was $1.02\times10^{-14}$. Two of the eight fixed and rigid jittered
 pairs now have passing reviews.
 [Travelling pair and review](../../../tests/reference/m2c_oblique_wave/c02-b01-jitter-travelling-20261203/verification.json)
 
+Both rigid-motion jittered travelling-wave boost pairs passed their
+independent comparisons. Their maximum endpoint normalized L1
+differences were $8.13\times10^{-15}$ and $2.02\times10^{-13}$ for
+the smaller and larger boosts, respectively. This supplies four of
+the eight registered jittered comparisons.
+[Rigid travelling pairs and reviews](../../../tests/reference/m2c_oblique_wave/c02-b01-jitter-rigid-travelling-20261203/verification.json)
+
 ### Stationary geometry reuse
 
 A fixed-mesh step can retain its validated geometry, polygon rates, curl,

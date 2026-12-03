@@ -1,0 +1,105 @@
+{
+  "archive": {
+    "bytes": 5298,
+    "members": {
+      "boost-1/review/outputs/review.json": {
+        "bytes": 11566,
+        "sha256": "b968eda5924b98d2cdd98b3dba65a6c890df0de025bcdaa354603068086086d7"
+      },
+      "boost-1/review/result.json": {
+        "bytes": 418,
+        "sha256": "baf037656b8c75c35af1bd1cf3a5030e9058cd6d088367955a9e0eef7fadc887"
+      },
+      "boost-1/review/terminal.json": {
+        "bytes": 195,
+        "sha256": "62de3ecaedbcea67ca91678b520c78c7a11a0fa37dc3a64f323f81b6acaa30dc"
+      },
+      "boost-1/review/verified-start.json": {
+        "bytes": 328,
+        "sha256": "aa5355cb1c0e6ce2acebe478109708e7085cca76325a2ac744369504a1c93e33"
+      },
+      "boost-2/review/outputs/review.json": {
+        "bytes": 11562,
+        "sha256": "b47db5280e67bd8e8c9e33d40d582e202136b4aaf329e1ac0aae09ca6979cfde"
+      },
+      "boost-2/review/result.json": {
+        "bytes": 418,
+        "sha256": "6e188131e579cbad67af58ba108dc25be47182a7c9c4d75903b53370d9113ee2"
+      },
+      "boost-2/review/terminal.json": {
+        "bytes": 195,
+        "sha256": "bd7263e40e89528216f019e23b8fcd01565fa35a193cf849517b59a733bb1da1"
+      },
+      "boost-2/review/verified-start.json": {
+        "bytes": 327,
+        "sha256": "526a20d4d6a168fc983d9d9bef5f3c3165a4736428081126d8d6b642a916048e"
+      },
+      "native/base/outputs/result.json": {
+        "bytes": 1801,
+        "sha256": "f34a79a2ee0b153251c17671eb0e21903b21ed74005b5002fb3d14817d156d79"
+      },
+      "native/base/terminal.json": {
+        "bytes": 195,
+        "sha256": "7ef1e1e50010f7540bfc82bea75027c3a5dfd026331949ca4d8bc105b6002a4f"
+      },
+      "native/base/verified-start.json": {
+        "bytes": 327,
+        "sha256": "eaec43ee14b5965f4a188bb8e2de8f11b85084f0961fbb0f6cafc94d792cfb15"
+      },
+      "native/boost-1/outputs/result.json": {
+        "bytes": 1834,
+        "sha256": "7992cd77fd32a33857ff6b3817b7e23203278c49d4934ca7e5d22e75b7011efa"
+      },
+      "native/boost-1/terminal.json": {
+        "bytes": 195,
+        "sha256": "68cda716c9e06ca7d3140e1be8e783ab45530f5990b2ffcffa721b49493cf13e"
+      },
+      "native/boost-1/verified-start.json": {
+        "bytes": 328,
+        "sha256": "49eab4467ca75d8fba2ac8f5cc946c24d62860ac7900d7c3ff3486b292844b1b"
+      },
+      "native/boost-2/outputs/result.json": {
+        "bytes": 1833,
+        "sha256": "51a67efae31fff04cfd6011a29efe8f27d544215b88b4ecd07069203e2fe1a9d"
+      },
+      "native/boost-2/terminal.json": {
+        "bytes": 195,
+        "sha256": "5bfd301b1e536f65d3c8924d955fc105e53c81b0be312757b24c170ee04b6042"
+      },
+      "native/boost-2/verified-start.json": {
+        "bytes": 327,
+        "sha256": "893e66c71d94b7c38e6338f82b871a49b5d6cfa219406d382d34be83c80e0440"
+      }
+    },
+    "sha256": "6092c48bee3504b8730007cb695b0ec72fc0bfa65a142e35ad18bfd5f166c089"
+  },
+  "comparisons": {
+    "boost-1": {
+      "baseline": "66723c52-3ac7-4f98-8f1e-85ac14d97a40",
+      "boost": [
+        2.0,
+        -1.0,
+        0.5
+      ],
+      "boosted": "645926ec-a8d5-4e5c-9c96-7d3fc0c42672",
+      "maximum_normalized_L1": 8.130309000338663e-15,
+      "reviewer": "87ce92f0-a2e9-4402-974b-6df5e4e006dc"
+    },
+    "boost-2": {
+      "baseline": "66723c52-3ac7-4f98-8f1e-85ac14d97a40",
+      "boost": [
+        10.0,
+        7.0,
+        -3.0
+      ],
+      "boosted": "0aa7e652-9ca5-4db4-a927-6492a03906a4",
+      "maximum_normalized_L1": 2.0208768434644574e-13,
+      "reviewer": "637d6a51-fd7a-489c-81bc-ab1f905a20dc"
+    }
+  },
+  "passed": true,
+  "schema": "openmhd-c02-b01-jitter-pair-evidence-v1",
+  "scope": "n8-jitter-rigid-travelling-128",
+  "whole_B01": false,
+  "whole_C02": false
+}

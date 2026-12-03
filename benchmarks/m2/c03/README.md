@@ -85,6 +85,18 @@ reference runs. The archive retains both original output-cadence
 rejections and the corrected native tables.
 [Native tables, budget diagnosis and workflow evidence](../../../tests/reference/m2c_c03_initial/ct-endpoints-b9efaade7d/verification.json)
 
+Reducing the blast CFL number from 0.25 to 0.125 and 0.0625 kept the
+first-cycle minimum pressure at 0.297 and 0.651. Both matched the
+cycle-zero table exactly and met the budget at one cycle. The two
+short reference-only evolutions to $t=0.02$ still gained $3.11\times10^{-4}$
+and $2.78\times10^{-4}$ in relative total energy across 21 and 41
+cycles, respectively. The energy budget also tests for
+corrections accumulated before the endpoint. The vortex reference at $t=1$
+passed in 69 cycles with maximum normalized budget drift
+$5.02\times10^{-15}$.
+[Reduced-CFL and target-time evidence](../../../tests/reference/m2c_c03_initial/ct-reduced-cfl-563833d707/verification.json) ·
+[Frozen blast flux and reconstruction cases](athena/blast_flux_calibration.json)
+
 ## Measured initial states
 
 The corrected Rust build passed formatting, strict Clippy, release
