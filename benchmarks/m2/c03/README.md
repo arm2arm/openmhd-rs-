@@ -235,6 +235,22 @@ result is excluded from the conservative reference ladder.
 [Original nonpassing blast](../../../tests/reference/m2c_c03_initial/ct-refinement64-d8f140088d/blast/verification.json) ·
 [Athena++ equation of state at the pinned revision](https://github.com/PrincetonUniversity/athena/blob/209a9258ee158d1965557f1a5c4193101b704dd9/src/eos/adiabatic_mhd.cpp#L58-L76)
 
+### Vortex timestep sensitivity at 64³
+
+A second 64³ vortex used the same reference binary and cycle-zero
+table with the CFL number halved from 0.25 to 0.125. It reached
+$t=1$ in 1,405 cycles and passed the independent pressure and budget
+checks. The minimum pressure was 0.02609 and the maximum normalized
+budget drift was $6.91\times10^{-12}$.
+[Frozen timestep control](athena/vortex_refinement_64_timestep.json)
+
+On the common 8³ grid, halving CFL changed the pressure and
+magnetic-vector L1 values by 0.000273 and 0.000496, respectively.
+The matched-time 32³ to 64³ differences on that grid were
+0.02330 and 0.08547. The measured spatial difference in the magnetic
+field was 172 times the change from halving the timestep.
+[Reviewed timestep outputs and read-only comparison](../../../tests/reference/m2c_c03_initial/ct-vortex64-timestep-9043df6998/verification.json)
+
 ### Matched blast ladder with half the CFL number
 
 The 64³ blast was repeated with two separate controls. HLLE donor-cell
