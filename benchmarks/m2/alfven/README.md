@@ -779,6 +779,12 @@ magnetic error and the regular rigid travelling wave measured 12.32%.
 Both passed independent positivity, gas budgets, geometric conservation,
 mean field, projection and zero fallback checks. [Standing and rigid travelling reports](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/n32-fixed-standing-rigid-travelling/verification.json)
 
+The fixed standing wave on the same $32^3$ catalog also passed its physical
+review at cap $T/1024$. Magnetic errors at $T/512$ and $T/1024$ were
+3.76723% and 3.76740% of the wave amplitude, respectively. Both runs used
+the same executable and initial cell data.
+[Matched timestep and independent reviews](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/n32-fixed-standing-timestep-comparison/verification.json)
+
 ### Cost of the screened solve
 
 Each Krylov iteration in the screened induction solve applies the shared-face

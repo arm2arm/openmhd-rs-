@@ -1,0 +1,120 @@
+{
+  "accepted_steps": [
+    513,
+    1025
+  ],
+  "archive": {
+    "bytes": 11336050,
+    "members": {
+      "lower/plan.json": {
+        "bytes": 724,
+        "sha256": "c0afb6d362858f37e7a5023d94f29cef24f1b8857b767c877fd3b314f6380ff6"
+      },
+      "lower/published-index.json": {
+        "bytes": 9942,
+        "sha256": "fcbad442adcb23ff7096b1ee0532166efa77335d4f8ac40a98e7ba10c6d29f93"
+      },
+      "lower/review/stage/job.json": {
+        "bytes": 3290,
+        "sha256": "65dde55c62f3c56927fe529f35bd96d3de618ed57f5cdfb60756f33f20c9830b"
+      },
+      "lower/stage/case.json": {
+        "bytes": 835,
+        "sha256": "e847ae3263c31775c71254d0ee524e8faa4c54ae4c7eb7788aac3d3d8c725bc1"
+      },
+      "lower/verified.json": {
+        "bytes": 3787,
+        "sha256": "f054e71886924f46b8b555c7340325ffd7388bb91cb1b8f5b3d7f82d26bee148"
+      },
+      "upper/native/captured.json": {
+        "bytes": 5220,
+        "sha256": "e04121544b5be21e3cfb66fcd0526d0799f08db02ffcb34c6f53b57b23b3b22b"
+      },
+      "upper/native/outputs/result.json": {
+        "bytes": 4215,
+        "sha256": "dd38aa30efce1d421fad4b2a635ec8980a24059fe6f513ac6ec9a6380d424ea8"
+      },
+      "upper/native/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "upper/native/result.json": {
+        "bytes": 547,
+        "sha256": "87773fccc94418ac1a765af726b1d07df62b9820aa490a779bd61204dd33b438"
+      },
+      "upper/native/stdout.gz": {
+        "bytes": 13829404,
+        "sha256": "5d660a7903faa88ee77038310967fce171c20b0f42ad2237b97e2d18fb44d1d6"
+      },
+      "upper/native/terminal.json": {
+        "bytes": 199,
+        "sha256": "850e683c50aed1a93899f12a3ed9e69c3957e12bcc60cfdbd083ee8cc1852c36"
+      },
+      "upper/native/verified-start.json": {
+        "bytes": 329,
+        "sha256": "aef748b82bfb6acc30f592bb86512469e18cb674f9d4920d962d2c3f42568ee0"
+      },
+      "upper/plan.json": {
+        "bytes": 724,
+        "sha256": "2d381bddcd64cc7aafcc4035e43c7916f667b59fb036804c751668b346adba1f"
+      },
+      "upper/release.json": {
+        "bytes": 2224,
+        "sha256": "674c059f00e4aa3e981bab4a45eb08830fa5452ea60264b1e517f1263e9134ca"
+      },
+      "upper/review/outputs/review.json": {
+        "bytes": 3103,
+        "sha256": "0fba8de750d022e6d592d91ccf758d0f048827322055bc6949ad64bf82eea493"
+      },
+      "upper/review/result.json": {
+        "bytes": 418,
+        "sha256": "5129850dc01ce9ecb8dcadd05c78b023f2a2dfc4ab9d3b5c83813b8126e53bc3"
+      },
+      "upper/review/stage/job.json": {
+        "bytes": 3290,
+        "sha256": "d70f5cf779c00172e9bbfb8778bb3759f507075f82db673d03cc66986186bfb8"
+      },
+      "upper/review/terminal.json": {
+        "bytes": 197,
+        "sha256": "722ff7e6325467fc97ce9f8d9e6c60f18c3184dfd8135ee0bb6fd46f30d6daca"
+      },
+      "upper/review/verified-start.json": {
+        "bytes": 329,
+        "sha256": "e68748a9d9a105f5b71fce45de1015ff0c9c8f6cb8d04492c4096eea88ba6e16"
+      },
+      "upper/stage/case.json": {
+        "bytes": 837,
+        "sha256": "3c7ba8a2ab9f965250fce835e5abef81209cd08cab6cb8111378ad54924b35e9"
+      },
+      "upper/verified.json": {
+        "bytes": 3792,
+        "sha256": "588043cacfc3bbe52a8606ec7e92f4aa30b3c7e330557af65f63cd48a7ea0301"
+      }
+    },
+    "sha256": "53c812a564a1060047bc396f0c8b0d392d00f190a2fc0c8ab24b5b344415b135"
+  },
+  "binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+  "caps": [
+    512,
+    1024
+  ],
+  "cells_per_axis": 32,
+  "difference_normalized_to_amplitude": 1.6962619360447184e-06,
+  "field_errors": [
+    0.03767226288744313,
+    0.037673959149379176
+  ],
+  "independent_reviews": [
+    "96286ad7-21aa-4b9e-ab42-2dfb55eb7b86",
+    "f2f1d795-71f3-4d2b-8dad-25e62a207d7d"
+  ],
+  "native_seconds": 1492.6065965711605,
+  "originals": [
+    "9f8ac712-bd64-4781-9fef-3eff5077e4d1",
+    "04aa1065-5a6c-41ca-9cd6-7f73dfc124a7"
+  ],
+  "relative_error_change": 4.5026812992699575e-05,
+  "schema": "m2c-c02-residual-fixed-standing-timestep-comparison-v1",
+  "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+  "whole_C02": false
+}
