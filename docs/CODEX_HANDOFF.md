@@ -49,9 +49,10 @@ independently reviewed fixed travelling $32^3$ error fell from 9.52% to
 endpoint is still required for the registered convergence and finest-error
 decisions. [Physical review and registered ladder](../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/verification.json) · [Independent $32^3$ harmonic fit](../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/ladder-n32/verification.json)
 
-The same binary passed independent physical reviews for 12 $8^3$ and
+The same binary passed independent physical reviews for 14 $8^3$ and
 12 $16^3$ endpoints, including fixed jittered standing and travelling waves
-at both caps. On regular $32^3$ meshes the fixed standing and rigid
+at both caps and both $8^3$ rigid jittered waves at the lower cap. On regular
+$32^3$ meshes the fixed standing and rigid
 travelling waves passed independent physical review and measured 3.77%
 and 12.32% magnetic errors. [Wave matrix and provenance](../benchmarks/m2/alfven/README.md#coarse-fixed-and-rigid-wave-matrix)
 

@@ -752,16 +752,19 @@ magnetic harmonic fit measured 0.02486 radians of phase lag, down from
 0.05747 radians, and an amplitude ratio of 0.91586 versus 0.91975. The
 order fit still needs the $64^3$ result. [Coarsest reviewed endpoint](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/ladder-n8/verification.json) · [Measured $32^3$ endpoint and harmonic fit](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/ladder-n32/verification.json)
 
+![Measured magnetic error and phase lag for oblique Alfvén waves on fixed 3D meshes](../../../docs/images/m2c_moving/fixed-wave-residual-correction.png)
+
 ### Coarse fixed and rigid wave matrix
 
-The same residual-correction binary completed both wave types and both
-registered timestep caps in the following groups. Each endpoint passed
-its own independent full-period physical review, with zero face fallbacks.
+Each endpoint passed its own independent full-period physical review with
+zero face fallbacks. The $8^3$ jittered rigid waves used cap $T/128$. Each
+other row contains both registered caps.
 
 | Resolution and mesh | Motion | Reviewed periods | Magnetic error / transverse amplitude |
 | --- | --- | ---: | ---: |
 | $8^3$ regular and jittered | Fixed | 8 | 65.35–69.09% |
 | $8^3$ regular | Rigid | 4 | 68.54–69.17% |
+| $8^3$ jittered | Rigid | 2 | 68.45–68.76% |
 | $16^3$ regular | Fixed | 4 | 18.27–49.12% |
 | $16^3$ regular | Rigid | 4 | 40.82–60.60% |
 | $16^3$ jittered | Fixed | 4 | 35.49–67.94% |
@@ -769,7 +772,7 @@ its own independent full-period physical review, with zero face fallbacks.
 The matrix reused the previously reviewed regular fixed travelling
 endpoint at each resolution. The finest-error and order decisions use
 the independently reviewed spatial ladders for each wave, mesh, motion
-and timestep cap. [12 reviewed $8^3$ endpoints](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/coarse-n8-fixed-regular-rigid/verification.json) · [8 reviewed regular $16^3$ endpoints](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/coarse-n16-regular/verification.json) · [4 reviewed jittered fixed $16^3$ endpoints](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/n16-jitter-fixed/verification.json)
+and timestep cap. [12 reviewed $8^3$ endpoints](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/coarse-n8-fixed-regular-rigid/verification.json) · [2 reviewed jittered rigid $8^3$ endpoints](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/n8-jitter-rigid-lower-cap/verification.json) · [8 reviewed regular $16^3$ endpoints](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/coarse-n16-regular/verification.json) · [4 reviewed jittered fixed $16^3$ endpoints](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/n16-jitter-fixed/verification.json)
 
 At cap $T/512$, the $32^3$ regular fixed standing wave measured 3.77%
 magnetic error and the regular rigid travelling wave measured 12.32%.
