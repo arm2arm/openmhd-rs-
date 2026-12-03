@@ -1711,6 +1711,32 @@ matched every scientific stage word. The eight-thread baseline exceeded
 the 360-second child limit and stopped the eight-trial sequence after
 the first four attempts. [Completed trials and preserved timeout](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-late16-parallel-prefix.json)
 
+### Tighter certified periodic search
+
+The index proposes a shifted cover by centering the gaps between generator
+residues along each axis. It checks every box for occupancy and computes
+the cover bound $R^2$ with exact dyadic distances to corners. A candidate
+whose squared separation exceeds $4R^2$ cannot support a cell vertex.
+The original bin addresses and exact clipping order are preserved.
+
+All eight REANA controls passed, covering exact geometry, a clustered
+mesh with empty bins, seam crossings, thread ordering and the uniform
+coupled step. The timings compare the previous aligned-dyadic build with
+the centered cover. Both binaries initialized on the same recorded
+geometry at eight threads. Every stage word matched. The $8^3$ row gives
+medians from two three-step trials per build. The $16^3$ row gives one
+two-step trial per build.
+
+| Mesh | Previous tessellation | Centered-cover tessellation | Previous native run | Centered-cover native run |
+| --- | ---: | ---: | ---: | ---: |
+| $8^3$ | 21.05 s | 14.90 s | 31.92 s | 23.67 s |
+| $16^3$ | 114.56 s | 60.75 s | 207.49 s | 115.68 s |
+
+A separate $8^3$ comparison with the original tessellator reproduced
+every saved scientific state byte and the full numerical trace. Each
+checkpoint envelope kept its own source and executable fingerprints.
+[Matched trials, geometry controls and full-state comparison](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-shifted-cover.json)
+
 ### Stationary geometry reuse
 
 A fixed-mesh step can retain its validated geometry, polygon rates, curl,
