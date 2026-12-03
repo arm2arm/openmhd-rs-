@@ -16,6 +16,7 @@ pub use refinement::{
     EventRefinementRejection3, EventRefinementReport3,
 };
 use std::collections::{BTreeMap, BTreeSet, btree_map::Entry};
+use std::sync::Arc;
 
 /// An isolated branch of the S-EVENT experiment. Each returned ledger comes
 /// from the two Riemann stages that actually advance the branch state.
@@ -268,6 +269,13 @@ impl FrozenEventBranch3<'_> {
     /// Advance one exact clock interval. A rejection preserves the trial at its
     /// previous knot. Each endpoint cloud is evaluated from the macro origin.
     pub fn advance(&mut self) -> Result<Option<EventStep3>> {
+        self.advance_with_parent_endpoint(None)
+    }
+
+    fn advance_with_parent_endpoint(
+        &mut self,
+        parent: Option<&Self>,
+    ) -> Result<Option<EventStep3>> {
         let Some(&next) = self.knots.get(self.cursor + 1) else {
             return Ok(None);
         };
@@ -277,17 +285,29 @@ impl FrozenEventBranch3<'_> {
         }
         self.trial
             .check_interval(interval.step_arg, interval.end.time_arg)?;
-        let sites = frozen_periodic_cloud3(
-            self.base.geometry(),
-            &self.base.velocity,
-            interval.end.elapsed_arg,
-        )?;
-        let end = Epoch::new(
-            self.base.geometry().domain(),
-            &sites,
-            &self.base.velocity,
-            self.trial.methods,
-        )?;
+        // A completed parent at the same tick used the same immutable
+        // path, geometry and reconstruction. The child still evaluates
+        // both physical stages from its own state.
+        let shared = parent.filter(|parent| {
+            std::ptr::eq(self.base, parent.base)
+                && self.clock == parent.clock
+                && parent.knots[parent.cursor] == next
+        });
+        let end = if let Some(parent) = shared {
+            Arc::clone(&parent.trial.epoch)
+        } else {
+            let sites = frozen_periodic_cloud3(
+                self.base.geometry(),
+                &self.base.velocity,
+                interval.end.elapsed_arg,
+            )?;
+            Arc::new(Epoch::new(
+                self.base.geometry().domain(),
+                &sites,
+                &self.base.velocity,
+                self.trial.methods,
+            )?)
+        };
         let parent_epoch = self.base.geometry().epoch();
         let clock = self.clock;
         let required = self.required;

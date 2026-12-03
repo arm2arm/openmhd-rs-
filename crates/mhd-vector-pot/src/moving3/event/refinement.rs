@@ -314,11 +314,16 @@ impl EventBranchSummary3 {
     }
 }
 
-fn next_nested(branch: &mut FrozenEventBranch3<'_>, parent: HeunInterval3) -> Result<EventStep3> {
+fn next_nested<'a>(
+    branch: &mut FrozenEventBranch3<'a>,
+    parent: &FrozenEventBranch3<'a>,
+    interval: HeunInterval3,
+) -> Result<EventStep3> {
     let step = branch
-        .advance()?
+        .advance_with_parent_endpoint(Some(parent))?
         .ok_or("nested branch ended before its parent")?;
-    if step.interval.begin.tick < parent.begin.tick || step.interval.end.tick > parent.end.tick {
+    if step.interval.begin.tick < interval.begin.tick || step.interval.end.tick > interval.end.tick
+    {
         return Err("event refinement bins are not nested".into());
     }
     Ok(step)
@@ -396,12 +401,12 @@ impl PeriodicMhd3 {
             branches[0].observe(&c, coarse.state())?;
             record(LEVELS[0], &c, coarse.state())?;
             while branches[1].end_tick < branches[0].end_tick {
-                let m = next_nested(&mut middle, c.interval)?;
+                let m = next_nested(&mut middle, &coarse, c.interval)?;
                 branches[1].observe(&m, middle.state())?;
                 record(LEVELS[1], &m, middle.state())?;
                 cm.add_bin(&c, &m, &scales)?;
                 while branches[2].end_tick < branches[1].end_tick {
-                    let f = next_nested(&mut fine, m.interval)?;
+                    let f = next_nested(&mut fine, &middle, m.interval)?;
                     branches[2].observe(&f, fine.state())?;
                     record(LEVELS[2], &f, fine.state())?;
                     mf.add_bin(&m, &f, &scales)?;

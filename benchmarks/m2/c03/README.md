@@ -374,3 +374,11 @@ law from those widths and centroid offsets. Over a macro interval of
 primitive values to agree with the reference within `1e-10` in code
 units. The three dyadic branches must cover the whole interval and the
 accepted state must reproduce the reviewed finest checkpoint.
+
+The joint refinement trial can share its immutable geometry, geometric
+rates and reconstruction operators where the branches reach the same
+exact tick on the same path. Each branch still advances its own fluid
+and field state with its own face exchanges. The regression checks
+one geometry per endpoint on a nested 256/512/1,024-step plan, then
+replays the middle branch independently and compares every face
+exchange and checkpoint word.

@@ -1,5 +1,5 @@
 use super::*;
-use mhd_vector_pot::moving3::event::{CertifiedEventLimits3, CertifiedEventPlan3};
+use mhd_vector_pot::moving3::event::{CertifiedEventLimits3, CertifiedEventPlan3, EventStep3};
 use moving_mesh::three_d::kinetic::contact::topology::FaceTopologyLimits3;
 use moving_mesh::three_d::kinetic::{clock::DyadicClock3, frozen_periodic_cloud3};
 
@@ -261,7 +261,32 @@ fn certified_refinements_compare_three_complete_private_branches() {
 
     let mut previous = [0; 3];
     let mut recorded = [0; 3];
-    let mut coarse_endpoint = None;
+    let mut geometry_at_tick = BTreeMap::new();
+    let mut middle_frames = Vec::new();
+    let flux_words = |step: &EventStep3| {
+        step.ledger
+            .faces()
+            .iter()
+            .map(|(&face, row)| {
+                let words = [
+                    row.old.area,
+                    row.predictor.area,
+                    row.predictor_raw_swept_volume,
+                    row.predictor_swept_volume_correction,
+                    row.raw_swept_volume,
+                    row.swept_volume_correction,
+                ]
+                .into_iter()
+                .chain(row.old.rate)
+                .chain(row.predictor.rate)
+                .chain(row.predictor_gcl_exchange)
+                .chain(row.gcl_exchange)
+                .map(f64::to_bits)
+                .collect::<Vec<_>>();
+                (face, words)
+            })
+            .collect::<Vec<_>>()
+    };
     let report = base
         .review_event_refinements(&plan, |level, step, trial| {
             let i = usize::from(level - 8);
@@ -274,13 +299,28 @@ fn certified_refinements_compare_three_complete_private_branches() {
             assert_eq!(step.predictor.cells.len(), sites.len());
             previous[i] = step.interval.end.tick;
             recorded[i] += 1;
-            if level == 8 && previous[i] == clock.ticks() {
-                coarse_endpoint = Some(trial.checkpoint_bytes(b"certified level 8")?);
+            let current = trial.geometry().epoch();
+            assert_eq!(step.ledger.geometry_epochs()[1], current);
+            if let Some(shared) = geometry_at_tick.insert(previous[i], current) {
+                assert_eq!(current, shared);
+            }
+            if level == 9 {
+                middle_frames.push((
+                    previous[i],
+                    flux_words(step),
+                    trial.checkpoint_bytes(b"certified level 9")?,
+                ));
             }
             Ok(())
         })
         .unwrap();
     assert_eq!(recorded, [256, 512, 1024]);
+    assert_eq!(geometry_at_tick.len(), recorded[2]);
+    println!(
+        "physical intervals={} distinct_endpoint_geometries={}",
+        recorded.into_iter().sum::<usize>(),
+        geometry_at_tick.len()
+    );
     assert_eq!(previous, [clock.ticks(); 3]);
     assert!(report.within_candidate_tolerance, "{report:?}");
     assert_eq!(report.branches.map(|branch| branch.intervals), recorded);
@@ -290,20 +330,19 @@ fn certified_refinements_compare_three_complete_private_branches() {
         [faces * 512, faces * 1024]
     );
     let mut separate_intervals = 0;
-    let mut separate_endpoint = None;
     let separate = base
-        .review_event_refinement(8, &plan, |step, trial| {
+        .review_event_refinement(9, &plan, |step, trial| {
+            let (tick, words, checkpoint) = &middle_frames[separate_intervals];
+            assert_eq!(step.interval.end.tick, *tick);
+            assert_eq!(&flux_words(step), words);
+            assert_eq!(&trial.checkpoint_bytes(b"certified level 9")?, checkpoint);
             separate_intervals += 1;
-            if step.interval.end.tick == clock.ticks() {
-                separate_endpoint = Some(trial.checkpoint_bytes(b"certified level 8")?);
-            }
             Ok(())
         })
         .unwrap();
-    assert_eq!(separate_intervals, recorded[0]);
+    assert_eq!(separate_intervals, recorded[1]);
     assert_eq!(separate.intervals, separate_intervals);
     assert_eq!(separate.end_tick, clock.ticks());
-    assert_eq!(separate_endpoint, coarse_endpoint);
     assert!(
         base.review_event_refinement(7, &plan, |_, _| unreachable!())
             .is_err()

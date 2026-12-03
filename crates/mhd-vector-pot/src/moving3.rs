@@ -18,7 +18,7 @@ use projection::ScreenedCurl;
 use stage::{
     CellAverageFaceFits, CellFits, Closure, FacePotential, PotentialJet, RawPotentialRate3,
 };
-use std::{collections::BTreeMap, num::NonZeroUsize};
+use std::{collections::BTreeMap, num::NonZeroUsize, sync::Arc};
 
 pub type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
 fn axpy<const N: usize>(a: [f64; N], s: f64, b: [f64; N]) -> [f64; N] {
@@ -436,7 +436,7 @@ impl AuxiliaryOrigin3 {
 pub struct PeriodicMhd3 {
     model: Model3,
     methods: CoupledMethods3,
-    epoch: Epoch,
+    epoch: Arc<Epoch>,
     velocity: BTreeMap<CellId, Vec3>,
     state: Vec<CellState3>,
     closure: Closure,
@@ -633,7 +633,7 @@ impl PeriodicMhd3 {
         {
             return Err("periodic geometry and finite frame/mean are required".into());
         }
-        let epoch = Epoch::new(domain, sites, &velocity, methods)?;
+        let epoch = Arc::new(Epoch::new(domain, sites, &velocity, methods)?);
         let (state, field) = initial(&epoch)?;
         let current = totals(&state);
         let Continuation {
@@ -956,7 +956,7 @@ impl PeriodicMhd3 {
         {
             return Err("rounded endpoint changed the certified vertex supports".into());
         }
-        self.advance_to::<FINITE_ENDPOINT, T>(dt, end_time, Some(end), capture)
+        self.advance_to::<FINITE_ENDPOINT, T>(dt, end_time, Some(Arc::new(end)), capture)
     }
 
     fn check_interval(&self, dt: f64, end_time: f64) -> Result<()> {
@@ -1153,10 +1153,10 @@ impl PeriodicMhd3 {
         &mut self,
         dt: f64,
         end_time: f64,
-        rebuilt: Option<Epoch>,
+        rebuilt: Option<Arc<Epoch>>,
         capture: impl FnOnce(AcceptedStages<'_>) -> Result<T>,
     ) -> Result<(StepReport3, T)> {
-        let end = rebuilt.as_ref().unwrap_or(&self.epoch);
+        let end = rebuilt.as_deref().unwrap_or(&self.epoch);
         let g = self.geometry();
         let domain = g.domain();
         let old = &self.staged;
@@ -1685,7 +1685,12 @@ mod tests {
             let time = rebuilt.time() + dt;
             rebuilt.check_interval(dt, time).unwrap();
             let (baseline, separate) = rebuilt
-                .advance_to::<false, _>(dt, time, Some(next), ledger::HeunFaceLedger3::capture)
+                .advance_to::<false, _>(
+                    dt,
+                    time,
+                    Some(Arc::new(next)),
+                    ledger::HeunFaceLedger3::capture,
+                )
                 .unwrap();
             assert_eq!(ledger.geometry_epochs(), [original; 2]);
             assert_ne!(separate.geometry_epochs()[1], start);
