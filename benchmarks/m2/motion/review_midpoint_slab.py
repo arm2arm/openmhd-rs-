@@ -152,12 +152,12 @@ def review(trace, profile=PREDICTED):
         max_history = max(max_history, endpoint_upper)
         for first in range(0, 27, 3):
             row = cells[first:first + 3]
-            positions = [x for x, _ in row]
-            if not positions[0] < positions[1] < positions[2]:
+            columns = [x for x, _ in row]
+            if not columns[0] < columns[1] < columns[2]:
                 raise ValueError("column order changed")
             for col, (_, measured) in enumerate(row):
-                previous = positions[col - 1] - (col == 0)
-                following = positions[(col + 1) % 3] + (col == 2)
+                previous = columns[col - 1] - (col == 0)
+                following = columns[(col + 1) % 3] + (col == 2)
                 max_volume = max(max_volume, abs(measured - (following - previous) / 32))
     if next(lines, None) is not None:
         raise ValueError("unexpected records after terminal time")
