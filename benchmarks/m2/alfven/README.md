@@ -873,6 +873,13 @@ measured 213 seconds and 42.0 MiB of peak child RSS with four threads.
 [Vertex-basis controls](../../../tests/reference/m2c_oblique_wave/c02-face-basis-3398813e4e/verification.json) ·
 [Exact replay](../../../tests/reference/m2c_oblique_wave/c02-face-basis-3398813e4e/replay.json)
 
+At 16³, the original scaled regular and jittered runs reached the
+3,420-second native cap before producing a complete face plan. Their
+peak child RSS was 78.2 and 85.5 MiB. Both cases were resubmitted with the
+verified basis executable, using the same catalogs, runner and REANA
+resources. The original reports and new workflow identities are retained
+together. [Timeout and recovery evidence](../../../tests/reference/m2c_oblique_wave/c02-scaled-n16-original-d6df38a703/verification.json)
+
 To prepare another capped interval, use
 `m2c-alfven metric-event-checkpoint WAVE CATALOG THREADS CAP_COUNT LEVEL OUTPUT`.
 The driver records the clock and its exact face witnesses in the native
