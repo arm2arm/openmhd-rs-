@@ -762,6 +762,18 @@ The original compact profile measured 2.254%. Other C02 wave families
 require their own accuracy decisions.
 [Four-resolution decision, measurements and original workflows](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/regular-fixed-travelling-ladder/verification.json)
 
+At $64^3$, the independent travelling-wave harmonic fit measured phase
+lag of 0.013629 radians with the correction and 0.020835 radians with the
+original profile. The fitted amplitude ratios were 0.990319 and 0.990864,
+respectively. [Measured harmonic fit and matched baseline](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/harmonic-n64/verification.json)
+
+The separately reviewed regular fixed standing wave at the same cap
+reached the period in 1,025 steps and 23,980 seconds of native time.
+All physical checks passed. Its 2.102% magnetic error exceeds the
+registered finest-grid limit of 2%. The independent four-grid reducer
+measured a finest-three order of 1.560 (standard error 0.415) against the
+minimum order of 1.8. [Native run and independent endpoint review](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/standing-n64/verification.json) · [Standing-wave ladder decision](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/regular-fixed-standing-ladder/verification.json)
+
 ![Measured magnetic error and phase lag for oblique Alfvén waves on fixed 3D meshes](../../../docs/images/m2c_moving/fixed-wave-residual-correction.png)
 
 The figure uses the archived numerical reports and harmonic fits.

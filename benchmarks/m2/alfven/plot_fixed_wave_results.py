@@ -29,25 +29,31 @@ def render(output):
     corrected = read(RESIDUAL / "regular-fixed-travelling-ladder/verification.json")["decision"]
     fit16 = read(RESIDUAL / "verification.json")
     fit32 = read(RESIDUAL / "ladder-n32/verification.json")
+    fit64 = read(RESIDUAL / "harmonic-n64/verification.json")
     coarse8 = read(RESIDUAL / "coarse-n8-fixed-regular-rigid/verification.json")["reviewed"]
     coarse16 = read(RESIDUAL / "coarse-n16-regular/verification.json")["reviewed"]
     standing32 = read(RESIDUAL / "n32-fixed-standing-rigid-travelling/verification.json")["reviewed"]
+    standing64 = read(RESIDUAL / "standing-n64/verification.json")
     standing = [
         coarse8["n8-regular-fixed-standing-128"]["B_L1_over_amplitude"],
         coarse16["n16-regular-fixed-standing-256"]["B_L1_over_amplitude"],
         standing32["n32-regular-fixed-standing-512"]["relative_magnetic_error"],
+        standing64["relative_magnetic_error"],
     ]
     travelling = corrected["B_L1_over_amplitude"]
-    expected = [fit16["field_error"], fit32["candidate"]["magnetic_error"]]
-    if not corrected["passed"] or baseline["passed"] or travelling[1:3] != expected:
+    expected = [fit16["field_error"], fit32["candidate"]["magnetic_error"],
+                fit64["candidate"]["magnetic_error"]]
+    if not corrected["passed"] or baseline["passed"] or travelling[1:] != expected:
         raise ValueError("The archived wave decisions and harmonic endpoints disagree")
     lag_before = [
         abs(fit16["baseline"]["magnetic"]["phase_radians"]),
         abs(fit32["baseline"]["result"]["phase_radians"]),
+        abs(fit64["baseline"]["magnetic"]["phase_radians"]),
     ]
     lag_after = [
         abs(fit16["magnetic"]["phase_radians"]),
         abs(fit32["candidate"]["result"]["phase_radians"]),
+        abs(fit64["candidate"]["magnetic"]["phase_radians"]),
     ]
 
     figure = Figure(figsize=(11.4, 5.25))
@@ -82,12 +88,14 @@ def render(output):
                color=neutral, linewidth=1.6, markersize=5, label="Original travelling")
     error.plot(corrected["resolutions"], travelling, "o-", color=teal, linewidth=2,
                markersize=6, label="Residual correction · travelling")
-    error.plot([8, 16, 32], standing, "s-", color=ochre, linewidth=2,
+    error.plot(corrected["resolutions"], standing, "s-", color=ochre, linewidth=2,
                markersize=6, label="Residual correction · standing")
     before64 = baseline["B_L1_over_amplitude"][-1]
     error.plot(64, before64, "o", color=red, markersize=7)
     error.annotate(f"{before64:.3%}", (64, before64), xytext=(-7, 17),
                    textcoords="offset points", ha="right", color=red, fontsize=9.5)
+    error.annotate(f"{standing[-1]:.3%}", (64, standing[-1]), xytext=(-39, 3),
+                   textcoords="offset points", ha="right", color=ochre, fontsize=9.5)
     error.annotate(f"{travelling[-1]:.3%}", (64, travelling[-1]), xytext=(-8, -14),
                    textcoords="offset points", ha="right", color=teal, fontsize=9.5, weight="bold")
     error.annotate(f"{limit:.0%} finest-grid limit", (8, .0141), color="#41665a", fontsize=9.5)
@@ -97,11 +105,11 @@ def render(output):
     phase.set(ylim=(0, .37), ylabel="Absolute magnetic phase lag (radians)")
     for offset, heights, color, label in ((-.17, lag_before, neutral, "Original"),
                                           (.17, lag_after, teal, "Residual correction")):
-        points = [offset, 1 + offset]
+        points = [index + offset for index in range(len(heights))]
         phase.bar(points, heights, width=.3, color=color, label=label)
         for point, height in zip(points, heights):
             phase.text(point, height + .008, f"{height:.3f}", ha="center", color=color, fontsize=9)
-    phase.set_xticks([0, 1], ["16³", "32³"])
+    phase.set_xticks([0, 1, 2], ["16³", "32³", "64³"])
     phase.legend(loc="upper right", frameon=False, fontsize=9)
     figure.text(.095, .05,
                 f"The travelling-wave order over the three finest grids was {corrected['finest_three_order']:.2f} "

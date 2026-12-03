@@ -1,0 +1,16 @@
+{
+  "inputs": "565d27dbb287ce1c8c22256672859da308eaa2509cbb5f752e819c7c22a78296",
+  "outputs": {
+    "result.json": {
+      "bytes": 26160,
+      "sha256": "f196ca385e880a34780dc40cccce3d77d0151d7ddbd4d2d0c0fce35c62deea0c"
+    },
+    "stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "spec": "6075a85dd1802a2a42d4841732ae1ee6b205424df8f05ee99c6d2fcf7420662e",
+  "uuid": "1f6eaa33-9de2-4fb9-af21-1ce97dbf9e09",
+  "workflow": "openmhd-c02-residual-standing64-f69450cd5eec.1"
+}

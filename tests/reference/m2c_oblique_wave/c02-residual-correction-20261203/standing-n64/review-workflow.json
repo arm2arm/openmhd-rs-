@@ -1,0 +1,12 @@
+{
+  "inputs": "fad2684125b51b48226b8aadefe7c43f8e806ae0fff44970acf5a4642054e530",
+  "outputs": {
+    "review.json": {
+      "bytes": 3110,
+      "sha256": "6b1d62149783d3190a284cb7c589b408019c39a8635ecbc7443c7b3d776ddfd8"
+    }
+  },
+  "spec": "35ad5d76a21d41d004fb7bd75f88a7756b816f0957e1db28a5b68e3e7a5fa6d1",
+  "uuid": "11c375be-cbf4-449e-9921-c7a85ed7cb40",
+  "workflow": "openmhd-c02-wave64-review-88a7cddc1fa7.1"
+}

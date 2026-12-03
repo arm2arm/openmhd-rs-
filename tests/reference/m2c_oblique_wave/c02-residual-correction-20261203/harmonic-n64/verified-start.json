@@ -1,0 +1,8 @@
+{
+  "inputs": "685c4dafc62bb8872e55e2e6fd5d0f07aaf85dea549a6e9f77e820599a4f7ca9",
+  "observed_status": "pending",
+  "spec": "19de3923f1af3b60d5edbf278624e3c3b5d08d74d8c2cef11ec62162d5bf96c7",
+  "start_acknowledged": true,
+  "uuid": "b4d838ee-b198-462d-b6af-8ef50fec46a8",
+  "workflow": "openmhd-c02-harmonic-7f1c77b0a78d.1"
+}

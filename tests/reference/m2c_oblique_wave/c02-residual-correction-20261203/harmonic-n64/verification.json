@@ -1,0 +1,77 @@
+{
+  "baseline": {
+    "harmonic": {
+      "inputs": "5c75994ed2c3f532cf36cf46071fa335f078f544375dddf0c3a57d226e564546",
+      "outputs": {
+        "harmonic.json": {
+          "bytes": 2817,
+          "sha256": "d6c501d69900b64a99ec8ce2ab01ed6dbc8d394075969f741213ae5fa7a569e9"
+        }
+      },
+      "spec": "19de3923f1af3b60d5edbf278624e3c3b5d08d74d8c2cef11ec62162d5bf96c7",
+      "uuid": "f751b67a-c45a-478d-9015-2fef72a666ee",
+      "workflow": "openmhd-c02-harmonic-af149b2a113a.1"
+    },
+    "magnetic": {
+      "amplitude_ratio": 0.9908644367824666,
+      "in_phase": 0.9906493795293279,
+      "phase_radians": -0.020834965208835127,
+      "quadrature": -0.0206431324752936,
+      "relative_residual_rms": 0.0007876127204906231
+    },
+    "native": "aebe9234-437b-4d85-a414-3194ac1fa5ec",
+    "report": {
+      "bytes": 6033,
+      "sha256": "ee425b848064c49f0e81e08074152f75888075175e76d4a663827a3c81687a52"
+    }
+  },
+  "candidate": {
+    "harmonic": "b4d838ee-b198-462d-b6af-8ef50fec46a8",
+    "independent_review": "2001b7a1-1f7c-4915-a0d2-66ad046778b2",
+    "magnetic": {
+      "amplitude_ratio": 0.9903189539321142,
+      "in_phase": 0.9902269733553293,
+      "phase_radians": -0.013629467174694697,
+      "quadrature": -0.013497101790424165,
+      "relative_residual_rms": 0.0006658500378524915
+    },
+    "magnetic_error": 0.01657696218922652,
+    "native": "a1cf40f3-7e38-4e1a-9c00-7f0d2699806e"
+  },
+  "matched_cartesian_ladder": {
+    "bytes": 21322,
+    "sha256": "101aa6be76345171f10eaa6d83a62ecaa92400aad5c6ae66f15013cfd19c2d32"
+  },
+  "retained_files": {
+    "comparison.json": {
+      "bytes": 1442,
+      "sha256": "f7d4bf622875104b76d987284e49578872a0da1c5cbe3b4a7b7c50aba6ae970e"
+    },
+    "harmonic.json": {
+      "bytes": 2860,
+      "sha256": "4ec079e499370dbd270651f54d866b7767f886e82ebd5854f4569ee64daae505"
+    },
+    "inputs.json": {
+      "bytes": 29617,
+      "sha256": "685c4dafc62bb8872e55e2e6fd5d0f07aaf85dea549a6e9f77e820599a4f7ca9"
+    },
+    "job.json": {
+      "bytes": 2039,
+      "sha256": "7f1c77b0a78df4de35f930e67ff08a846038edd0c4b44bc6478c6d384bb54262"
+    },
+    "terminal.json": {
+      "bytes": 191,
+      "sha256": "afdac7baa6ddc6437d9b0e51c556f919a5a01d8cfcd27b1c4c47a899eb98a519"
+    },
+    "verified-start.json": {
+      "bytes": 326,
+      "sha256": "13f1ba4bd18a1eb7057657ce853094124c6be6ce650a8a381420b063143dc65e"
+    },
+    "workflow.json": {
+      "bytes": 417,
+      "sha256": "753cd57ccc946d26f708081193bf281de8af5205ef6f8f2f9e489511a356e803"
+    }
+  },
+  "scope": "fixed regular travelling wave at N64 and cap T/1024, harmonic diagnostic",
+  "whole_C02": false
+}

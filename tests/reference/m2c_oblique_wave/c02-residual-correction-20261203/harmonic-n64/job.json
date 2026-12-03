@@ -1,0 +1,28 @@
+{
+  "archive": "e749e9faeb756eeeaed8eceda9c60415eabd39effabf6dfdecc33615db9ffe22",
+  "code": {
+    "diagnose_harmonic.py": "2fe79e4677898d7a835e26af1e394efe81cd4fa42b45036a03103f95bd0ea2ff",
+    "evolution_inputs.py": "2fe88309244a175e1e6a5c14137079685006cad248247b05a4ca7bd932f48a5d",
+    "fourier_cell.py": "a792bd1b04bdc8ef1d268793356be439e883bc068179633bd0278bee779a35b7",
+    "galaxy_geometry3_general_bridge.py": "b9dcc0e58efbe21879d28d47368a613395f58388d3a4d55bba328c5e8179b2a9",
+    "galaxy_geometry3_general_reference.py": "06fe8035a84056bb3bcea4fdfff368c1e133607727e2904a3e0d71b209fc2ce7",
+    "galaxy_geometry3_reference.py": "2b9f55d5ed72a08a90c3445fcd62b7702598174e04603e7ecd0d672c387df2df",
+    "initial_geometry.py": "d67c56f08585b7d4537fa3636b7371a5acddf1e3f36210f9e1151de28c3a6a9e",
+    "jitter_geometry.py": "010acb4e269bf1ce8183220c962c0dba467ed488010d3c3af532954ed735af91",
+    "jitter_reference.py": "54b397f5d4395e20ca01dee7c87ccc965c48314c4440a13085e09c9e3e33062d",
+    "oblique_wave.py": "be3e5454e0251716e999ce2bbcd5e4e0f2a83cfbd1edf00a671c41c175a14752",
+    "restore.py": "78fe94688dd46d450b0752f7167710fef6eb366c4621a869d94334e3becfb538",
+    "review_evolution.py": "0503e4de767002c9f7f00a617139e7146063c0da7cbfabe0f5e3736e6334cf25",
+    "review_induction_rates.py": "44558b1a478e3fae6074ac67b405c7344cdc5b2f0d5ca31fe8cc87b2ff500529",
+    "review_initial.py": "ab353f5bf90dc51ba7b59ba2a09458d2ac196bd36c99936f058b6b0dba599828",
+    "test_wave_evolution.py": "9b2be84223747cb36792b2d4f6d66b951f1ed29baa729591a84576774836d217",
+    "unpack_review.py": "02acfb62a214a6dbb137272e3a533bb10f87aa64d678f13faba505660f7d62c5"
+  },
+  "files": {
+    "native-result.json": "ffa47da9536827e336f693814e3e289f5fe9d0b87ae82d8817da1221cf5a09b8",
+    "native.gz": "0d01a5bcab47df1a48770890cd7b734474b59aac2be238fb08de445d197985b0",
+    "origins.json": "e826bb8edf32b4a93f41bce9f433b0ddb1f4b3f9138eeecc65a74549ca2a8f5a",
+    "review.json": "d39b8a106435d181c5dd6abfe86a932bca4605b4d81759f2224867829c653818"
+  },
+  "mode": "case"
+}

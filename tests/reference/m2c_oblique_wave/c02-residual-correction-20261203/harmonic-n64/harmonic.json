@@ -1,0 +1,83 @@
+{
+  "case": {
+    "args": [
+      "evolve-compact-cell-averages-residual-correction-v1",
+      "travelling",
+      "catalog.txt",
+      "8",
+      "1024"
+    ],
+    "binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+    "build": "60a2b574-5eb3-4c89-9afb-6106b0ec87d8",
+    "cap_count": 1024,
+    "catalog_receipt_sha256": "d5c32f9d7d6c1f5bdb98c5e24077526a6273007e2459be92ac5f9b5cb2728082",
+    "catalog_sha256": "fbf54e6445e95b2b4b25b12e4923706fb2c10ceae421ac9a7f47c07ff98255ae",
+    "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+    "memory": "32Gi",
+    "mesh": "regular",
+    "motion": "fixed",
+    "n": 64,
+    "program": "m2c-alfven",
+    "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+    "seconds": 43200,
+    "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+    "threads": 8,
+    "wave": "travelling"
+  },
+  "final": {
+    "magnetic": {
+      "amplitude_ratio": 0.9903189539321142,
+      "in_phase": 0.9902269733553293,
+      "phase_radians": -0.013629467174694697,
+      "quadrature": -0.013497101790424165,
+      "relative_residual_rms": 0.0006658500378524915
+    },
+    "potential": {
+      "amplitude_ratio": 0.9910507942393465,
+      "in_phase": 0.9909587454568509,
+      "phase_radians": -0.013629484392763704,
+      "quadrature": -0.013507093137450276,
+      "relative_residual_rms": 0.0012512010259845847
+    },
+    "velocity": {
+      "amplitude_ratio": 0.9910602781915817,
+      "in_phase": 0.9909677347479913,
+      "phase_radians": -0.013665992256334542,
+      "quadrature": -0.013543400518708022,
+      "relative_residual_rms": 0.0014405387660143757
+    }
+  },
+  "initial": {
+    "magnetic": {
+      "amplitude_ratio": 0.9992616687239412,
+      "in_phase": 0.9992616687239412,
+      "phase_radians": -5.482785693568088e-17,
+      "quadrature": -5.478737581410599e-17,
+      "relative_residual_rms": 0.00011799375477605616
+    },
+    "potential": {
+      "amplitude_ratio": 1.0,
+      "in_phase": 1.0,
+      "phase_radians": 0.0,
+      "quadrature": 0.0,
+      "relative_residual_rms": 0.0
+    },
+    "velocity": {
+      "amplitude_ratio": 1.0,
+      "in_phase": 1.0,
+      "phase_radians": 0.0,
+      "quadrature": 0.0,
+      "relative_residual_rms": 0.0
+    }
+  },
+  "origins": {
+    "diagnostic_source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+    "fit_control": "38b942dd-4a29-473e-99ef-9f7000661eb8",
+    "native": "a1cf40f3-7e38-4e1a-9c00-7f0d2699806e",
+    "native_result_sha256": "ffa47da9536827e336f693814e3e289f5fe9d0b87ae82d8817da1221cf5a09b8",
+    "raw_stdout_sha256": "c517ea18cc231866144854d963d710863e77749595385acf113b2feb62bf9422",
+    "review_sha256": "d39b8a106435d181c5dd6abfe86a932bca4605b4d81759f2224867829c653818",
+    "reviewer": "2001b7a1-1f7c-4915-a0d2-66ad046778b2"
+  },
+  "schema": "m2c-alfven-harmonic-diagnostic-v1"
+}
