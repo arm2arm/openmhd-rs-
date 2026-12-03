@@ -1671,6 +1671,32 @@ standing wave at both caps and the travelling wave at $T/256$ on the
 same optimized executable.
 [Complete replay and registered case releases](../../../tests/reference/m2c_oblique_wave/c02-shifted-cover-full-rigid-period-20261203/verification.json)
 
+### Parallel tessellation and reused exact predicates
+
+The indexed builder feeds four owners per Rayon worker to each ordered
+assembly batch. The shared-face closure checks run independently by cell
+and preserve the incidence sum order. Within a clip, copies of a vertex
+with the same defining plane triple reuse its exact halfspace sign. The
+clipping order and logical predicate budget are preserved.
+
+Six separate REANA controls covered exact cuts and contacts, threaded
+ordering, agreement with all-pairs geometry, periodic crossings,
+self-images and the certified uniform-state step. The short rigid-wave
+comparison initialized the two builds from the same analytic state on the
+stored $8^3$ step-41 geometry. Every recorded stage word matched across
+both builds and thread counts. A separate three-step comparison also
+matched the saved scientific state and full numerical trace. The two
+sealed checkpoint envelopes retained their respective executable and
+source fingerprints. Each result below is the median of two three-step
+trials in the same eight-CPU allocation.
+
+| Threads | Baseline tessellation | Candidate tessellation | Baseline native run | Candidate native run |
+| ---: | ---: | ---: | ---: | ---: |
+| 4 | 29.37 s | 22.18 s | 41.79 s | 32.35 s |
+| 8 | 22.50 s | 12.66 s | 33.23 s | 19.61 s |
+
+[Matched trials, exact controls and sealed state evidence](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-late8.json)
+
 ### Stationary geometry reuse
 
 A fixed-mesh step can retain its validated geometry, polygon rates, curl,
