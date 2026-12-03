@@ -738,6 +738,60 @@ mod tests {
     }
 
     #[test]
+    fn cached_normal_cofactors_match_oriented_augmented_coefficients() {
+        use super::predicates::PlaneColumn3::{Offset, X, Y, Z};
+        let sites = [
+            generator(1, [0.125, 0.125, 0.125]),
+            generator(2, [0.25, 0.125, 0.125]),
+            generator(3, [0.125, 0.375, 0.125]),
+            generator(4, [0.125, 0.125, 0.5]),
+            generator(5, [0.25, 0.25, 0.25]),
+        ];
+        let velocities = [
+            [0.; 3],
+            [0.125, 0., 0.],
+            [0., 0.25, 0.],
+            [0., 0., 0.375],
+            [0.25, 0.125, 0.375],
+        ];
+        let path = KineticCellPath3::new(
+            unit_box(Boundary3::Bounded),
+            [0.; 3],
+            &sites,
+            &velocities,
+            sites[0].id,
+            1.,
+            32,
+        )
+        .unwrap();
+        let planes = path.predicate_rows(1.).unwrap();
+        let [a, b, c, d] =
+            [1, 2, 3, 4].map(|i| OwnerConstraint3::Neighbour(sites[i].id, Image3::ZERO));
+        let walls = [0, 1, 2, 3].map(|i| OwnerConstraint3::Wall(BoundaryPatch3(i)));
+        for (rows, terms, leading_sign) in
+            [([a, b, c, d], 6, 1), ([b, a, c, d], 6, -1), (walls, 0, 0)]
+        {
+            let [a, b, c, d] = rows;
+            let cofactors = [[b, c, d], [a, c, d], [a, b, d], [a, b, c]]
+                .map(|keys| planes.minor(&keys, &[X, Y, Z]).unwrap());
+            let expanded = planes
+                .augmented_minor_from_normals(rows, cofactors.each_ref())
+                .unwrap();
+            let direct = planes.minor(&rows, &[X, Y, Z, Offset]).unwrap();
+            assert!(expanded.coefficients().eq(direct.coefficients()));
+            assert_eq!(expanded.coefficients().len(), terms);
+            if terms != 0 {
+                // In the leading coefficient the first three normals are
+                // diagonal. The remaining offset after elimination is 1/64.
+                assert_eq!(
+                    expanded.coefficients().last(),
+                    Some((leading_sign, -11, &[3][..]))
+                );
+            }
+        }
+    }
+
+    #[test]
     fn face_basis_path_matches_exhaustive_components_and_stages() {
         use super::predicates::clock::{DyadicClock3, StageTime3};
         let clock = DyadicClock3::new(0.125, 1., 1.).unwrap();
