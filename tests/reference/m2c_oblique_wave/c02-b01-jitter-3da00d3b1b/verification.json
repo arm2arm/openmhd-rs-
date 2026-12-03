@@ -1,0 +1,141 @@
+{
+  "archive": {
+    "bytes": 4044,
+    "members": {
+      "native/stage-words/result.json": {
+        "bytes": 848,
+        "sha256": "4cc61a792c5ebc3a2fda409dcac96acb05c42a0dc6711e99135416a6a6b7ea12"
+      },
+      "native/stage-words/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/stage-words/stdout.gz": {
+        "bytes": 164,
+        "sha256": "d1e444df64cc62004c95fe7d4e33f6c1a5204654096a1db8e4f21657449a2e9a"
+      },
+      "native/wave-boost/result.json": {
+        "bytes": 848,
+        "sha256": "44b6adcae1fb84c839a6f113c76a3cc01ae743403da4f8fa876877df572577f1"
+      },
+      "native/wave-boost/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/wave-boost/stdout.gz": {
+        "bytes": 161,
+        "sha256": "bdd78345ff37aed6a89b34f26ab6864289e0f1c8ebf9049eec9ccd945d2958e7"
+      },
+      "native/wave-seam/result.json": {
+        "bytes": 864,
+        "sha256": "8340ce717955de73b8058fb625eada1c077418f7faa3193f3bce09b2a4365589"
+      },
+      "native/wave-seam/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/wave-seam/stdout.gz": {
+        "bytes": 168,
+        "sha256": "bf21845cdd998ee2b2fcd1bb5f7f2b232246255d00664367277e6b110206801f"
+      },
+      "reader-import.json": {
+        "bytes": 1677,
+        "sha256": "4d350a2dc768c90a099cdcafea3ccb47c6af7fd00bb46f65204ecc36be2af7cf"
+      },
+      "release.json": {
+        "bytes": 4844,
+        "sha256": "044ca16e158d938856f4bebb327bf4698b788a220a228e9cb1bebfef63d93af2"
+      },
+      "reviewer/deboost/test.json": {
+        "bytes": 131,
+        "sha256": "ea489d4a37be6ad80d52e0e0dc479efb449f67758ed483e6ea6ac457ab7fc042"
+      },
+      "reviewer/deboost/test.txt": {
+        "bytes": 251,
+        "sha256": "65141a1b07dfc39d0dc4de0be5af055e98e9ff50cf828c1a656fd0c7f67b4b88"
+      },
+      "reviewer/field-sensitivity/test.json": {
+        "bytes": 139,
+        "sha256": "571eb6e10c70329a485f5dfe64be533e7eeb89b82a197372022c5a048d6c9094"
+      },
+      "reviewer/field-sensitivity/test.txt": {
+        "bytes": 267,
+        "sha256": "eb2467ef11ac004361b2ff4897d72ff8892d6c458626302d6c8b7d6dc39d6a79"
+      },
+      "reviewer/seam-sensitivity/test.json": {
+        "bytes": 135,
+        "sha256": "2beed37dea6ff29aa8dd5bb775ad8b17927546f7597d91e609b723e108a22c20"
+      },
+      "reviewer/seam-sensitivity/test.txt": {
+        "bytes": 259,
+        "sha256": "35ae80b769220eb2471f3bc188e48275ebb28dcf776970a9d341f0a18df8acff"
+      },
+      "reviewer/selection/test.json": {
+        "bytes": 144,
+        "sha256": "f0f33358d2ffbee3c386751f206020bd3d4b75ec581995740b169a6d173833f2"
+      },
+      "reviewer/selection/test.txt": {
+        "bytes": 266,
+        "sha256": "528e81a3eb554df6407b98a1c032d85a14b2025e0a6cf769112f509bc3ac324a"
+      },
+      "reviewer/stationary-rigid-replay/test.json": {
+        "bytes": 153,
+        "sha256": "c37f69b9068c589fe52c12c08704a0557cbeb91a39a6af8dbde80b90c00d6e21"
+      },
+      "reviewer/stationary-rigid-replay/test.txt": {
+        "bytes": 287,
+        "sha256": "0a0056fdb7ee41345da84d5e1e32cabd53eeacf9adf862a57d5e63c8bfaba61e"
+      }
+    },
+    "sha256": "3ef3457875522f23532791b9b320f748277dc81fde421793401fd2ed5b4e3ee3"
+  },
+  "cases": {
+    "n8-jitter-fixed-standing-128": {
+      "prerequisite": "d3770138-025e-48e0-b7ec-fcca4fd65ba5",
+      "workflow": "openmhd-c02-b01-jitter-bec68c655051.1"
+    },
+    "n8-jitter-fixed-travelling-128": {
+      "prerequisite": "e6d564e5-60ed-42b0-a4b6-abccc68cc8ec",
+      "workflow": "openmhd-c02-b01-jitter-7aa3c3949ebb.1"
+    },
+    "n8-jitter-rigid-standing-128": {
+      "prerequisite": "4e0e645b-f16e-47b7-829e-8c991cee2b2d",
+      "workflow": "openmhd-c02-b01-jitter-b467d923c691.1"
+    },
+    "n8-jitter-rigid-travelling-128": {
+      "prerequisite": "baaedf1f-4c33-45c2-9fe5-e155fbf1d5d8",
+      "workflow": "openmhd-c02-b01-jitter-4911713bc302.1"
+    }
+  },
+  "native_build": {
+    "binary": "82ea9fb1e34e256554d57cf9270362b20bf7f6708f8d62f9c8c7dbac7f735075",
+    "uuid": "b6fb6e63-fb41-4225-bc76-1d45e5bd9fef"
+  },
+  "native_controls": {
+    "stage-words": {
+      "selector": "moving3::tests::parallel_coupled_stages_preserve_checkpoint_and_exchange_words",
+      "workflow": "bee13093-eb65-4c40-87a6-d941c0896209"
+    },
+    "wave-boost": {
+      "selector": "oblique_wave::boosted_wave_transforms_cell_integrals_across_the_periodic_seam",
+      "workflow": "294b5c39-81b8-41f3-8638-d68e2244237e"
+    },
+    "wave-seam": {
+      "selector": "oblique_wave::seam_cell_matches_independent_analytic_momentum_potential_and_mean_field",
+      "workflow": "68c66131-e12e-4f59-babf-64989f5fd86f"
+    }
+  },
+  "native_source": "3398813e4ec8d98241373a8208bdba098710d50e",
+  "read_import": "1b4d544c-71f0-462c-8f16-ef1400c82d6a",
+  "reader_source": "3da00d3b1b534c8b1ea6ab8d390630ee489a1b16",
+  "reviewer_controls": {
+    "deboost": "e7bdc46c-726b-4d14-ae2c-91f53ee55fc1",
+    "field-sensitivity": "91cb81ed-5c1a-41b7-9869-8ba4ecd6be9a",
+    "seam-sensitivity": "4a09c401-6cbe-47f8-805c-da06f54a0a8b",
+    "selection": "1c84a354-11aa-43a5-ba97-8f9a7a297f10",
+    "stationary-rigid-replay": "04606958-fddf-4603-8c98-26143e4b027e"
+  },
+  "schema": "openmhd-c02-b01-jitter-release-evidence-v1",
+  "whole_B01": false,
+  "whole_C02": false
+}

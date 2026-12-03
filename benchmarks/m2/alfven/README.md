@@ -998,6 +998,14 @@ passed, with the largest normalized difference at either endpoint
 of the regular fixed and rigid \(8^3\) compact waves at \(T/128\).
 [Native traces, controls and independent pair reviews](../../../tests/reference/m2c_oblique_wave/c02-b01-regular-1ffe723419/verification.json)
 
+The jittered continuation applies the same checks to the original
+registered jittered catalogs. Three native and five reader controls
+passed, including a selection check that rejects mismatched catalog
+bytes. Four compact baselines were released at 8³ and cap $T/128$.
+Each baseline's independent review gates its two boosts with the
+same compiled executable and catalog.
+[Jittered selection and control receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-jitter-3da00d3b1b/verification.json)
+
 ### Stationary geometry reuse
 
 A fixed-mesh step can retain its validated geometry, polygon rates, curl,
