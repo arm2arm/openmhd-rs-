@@ -1711,6 +1711,16 @@ matched every scientific stage word. The eight-thread baseline exceeded
 the 360-second child limit and stopped the eight-trial sequence after
 the first four attempts. [Completed trials and preserved timeout](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-late16-parallel-prefix.json)
 
+A follow-up on that geometry compared exact dyadic distances with aligned
+limbs and avoided temporary allocations. All eight timed trials finished
+with matching scientific stage words. Median tessellation time at four
+threads fell from 203.80 to 170.83 seconds. At eight threads it changed
+from 114.63 to 116.67 seconds, and median child CPU time fell from 845.87
+to 765.01 seconds. The host checker initially compared the full
+cross-build checkpoint hashes. A read-only reduction of the original
+outputs confirmed identical stage words and stable checkpoint hashes
+within each build. [Eight timing trials, exact arithmetic controls and both checker results](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-late16-aligned.json)
+
 ### Tighter certified periodic search
 
 The index proposes a shifted cover by centering the gaps between generator
@@ -1732,6 +1742,7 @@ two-step trial per build.
 | $8^3$ | 21.05 s | 14.90 s | 31.92 s | 23.67 s |
 | $16^3$ | 114.56 s | 60.75 s | 207.49 s | 115.68 s |
 
+In the $16^3$ pair, child CPU time fell from 760.66 to 363.82 seconds.
 A separate $8^3$ comparison with the original tessellator reproduced
 every saved scientific state byte and the full numerical trace. Each
 checkpoint envelope kept its own source and executable fingerprints.
