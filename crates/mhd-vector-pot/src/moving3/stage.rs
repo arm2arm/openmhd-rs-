@@ -784,7 +784,7 @@ impl StageGeometry<'_> {
             };
             let (left, right, fallback) = if let Some(traces) = &face_traces {
                 let [left, right] = traces.pair([l, r], [dl, dr], g.faces()[j].covariance)?;
-                let recover = |[rho, x, y, z, energy, bx, by, bz]| {
+                let recover = |[rho, x, y, z, energy, bx, by, bz]: [f64; 8]| {
                     model.eos.recover([rho, x, y, z, energy], [bx, by, bz])
                 };
                 match (recover(left), recover(right)) {
