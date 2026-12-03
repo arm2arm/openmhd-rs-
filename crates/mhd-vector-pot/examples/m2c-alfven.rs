@@ -21,6 +21,7 @@ use std::time::{Duration, Instant};
 
 const PATH_IMAGE_BUDGET: usize = 100_000;
 const METRIC_WINDOW_CHECKPOINT: &str = "m2c-oblique-metric-window-v1";
+const RESIDUAL_SEGMENT_CHECKPOINT: &str = "m2c-oblique-residual-segment-v1";
 
 fn words(out: &mut impl Write, values: impl IntoIterator<Item = f64>) -> io::Result<()> {
     for v in values {
@@ -136,6 +137,33 @@ enum Selection<'a> {
         from: Option<&'a str>,
         output: &'a str,
     },
+    ResidualSegment(ResidualSegment<'a>),
+}
+
+#[derive(Clone, Copy)]
+struct ResidualSegment<'a> {
+    cap: u32,
+    steps: usize,
+    from: Option<&'a str>,
+    output: &'a str,
+}
+
+impl<'a> ResidualSegment<'a> {
+    fn new(cap: &str, steps: &str, from: Option<&'a str>, output: &'a str) -> Result<Self> {
+        let cap = cap.parse()?;
+        let steps = steps.parse()?;
+        if cap == 0 || steps == 0 {
+            return Err(
+                "residual evolution needs a positive timestep cap and segment length".into(),
+            );
+        }
+        Ok(Self {
+            cap,
+            steps,
+            from,
+            output,
+        })
+    }
 }
 
 struct WindowCheckpoint<'a> {
@@ -145,9 +173,9 @@ struct WindowCheckpoint<'a> {
     window: u64,
 }
 
-fn window_identity(wave: ObliqueWave3, cap: u32, catalog: &str) -> [u8; 32] {
+fn checkpoint_identity(profile: &str, wave: ObliqueWave3, cap: u32, catalog: &str) -> [u8; 32] {
     mhd_io::digest(&[
-        METRIC_WINDOW_CHECKPOINT.as_bytes(),
+        profile.as_bytes(),
         &[u8::from(wave == ObliqueWave3::Standing)],
         &cap.to_le_bytes(),
         &mhd_io::digest(&[catalog.as_bytes()]),
@@ -178,6 +206,40 @@ fn restore_window(state: &[u8], case: &[u8; 32]) -> Result<(PeriodicMhd3, u64)> 
         .checked_add(1)
         .ok_or("metric window ordinal overflow")?;
     Ok((sim, next))
+}
+
+fn restore_residual_segment(state: &[u8], case: &[u8; 32]) -> Result<(PeriodicMhd3, usize)> {
+    let (sim, metadata) = PeriodicMhd3::from_checkpoint(state)?;
+    let mut r = mhd_io::Decoder::new(&metadata);
+    if r.string()? != RESIDUAL_SEGMENT_CHECKPOINT || r.bytes()? != case {
+        return Err("checkpoint belongs to a different residual wave case".into());
+    }
+    let step = r.usize()?;
+    let time = r.float()?;
+    r.finish()?;
+    if step == 0
+        || !(0. < time && time < ObliqueWave3::end_time())
+        || sim.time().to_bits() != time.to_bits()
+        || sim.face_reconstruction() != FaceReconstruction3::CompactCellAverages
+        || sim.induction_correction() != InductionCorrection3::RefineResidual
+        || sim.induction_transport() != InductionTransport3::LinearUpwind
+        || sim.magnetic_reconstruction() != MagneticReconstruction3::Topological
+    {
+        return Err("residual segment checkpoint must precede the common end time".into());
+    }
+    Ok((sim, step))
+}
+
+fn publish_residual_state(output: &str, state: &[u8]) -> Result<()> {
+    let partial = format!("{output}.partial");
+    let mut file = fs::File::create_new(&partial)?;
+    file.write_all(state)?;
+    file.sync_all()?;
+    // Both names use the same directory. Publishing a hard link preserves
+    // any older checkpoint at the requested destination.
+    fs::hard_link(&partial, output)?;
+    fs::remove_file(&partial)?;
+    Ok(())
 }
 
 fn hexadecimal(out: &mut impl Write, bytes: &[u8]) -> io::Result<()> {
@@ -711,7 +773,7 @@ fn run(
     if time_stages
         && !matches!(
             selection,
-            Selection::Evolve(..) | Selection::CalibrateCompact(..)
+            Selection::Evolve(..) | Selection::CalibrateCompact(..) | Selection::ResidualSegment(_)
         )
     {
         return Err("stage timing requires ordinary evolution or a compact calibration".into());
@@ -791,6 +853,11 @@ fn run(
             correction,
             ..CoupledMethods3::default()
         },
+        Selection::ResidualSegment(_) => CoupledMethods3 {
+            face: FaceReconstruction3::CompactCellAverages,
+            correction: InductionCorrection3::RefineResidual,
+            ..CoupledMethods3::default()
+        },
         Selection::Boost(_, _) => CoupledMethods3 {
             face: FaceReconstruction3::CompactCellAverages,
             ..CoupledMethods3::default()
@@ -819,7 +886,7 @@ fn run(
         output,
     } = selection
     {
-        let case = window_identity(wave, cap, &catalog_text);
+        let case = checkpoint_identity(METRIC_WINDOW_CHECKPOINT, wave, cap, &catalog_text);
         let (sim, window, parent) = if let Some(parent) = from {
             let data = fs::read(parent)?;
             let (sim, window) = restore_window(&data, &case)?;
@@ -835,7 +902,31 @@ fn run(
         };
         return metric_event(&mut out, &sim, wave, cap, level, true, Some(checkpoint));
     }
-    let mut sim = initialize()?;
+    let segment = match selection {
+        Selection::ResidualSegment(request) => Some((
+            request,
+            checkpoint_identity(
+                RESIDUAL_SEGMENT_CHECKPOINT,
+                wave,
+                request.cap,
+                &catalog_text,
+            ),
+        )),
+        _ => None,
+    };
+    let (mut sim, start_step, parent_digest) = match segment {
+        Some((
+            ResidualSegment {
+                from: Some(path), ..
+            },
+            case,
+        )) => {
+            let state = fs::read(path)?;
+            let (sim, step) = restore_residual_segment(&state, &case)?;
+            (sim, step, Some(mhd_io::digest(&[&state])))
+        }
+        _ => (initialize()?, 0, None),
+    };
     let initialization = start.elapsed();
     let mut timings = time_stages.then(|| io::stderr().lock());
     if let Some(out) = &mut timings {
@@ -845,6 +936,7 @@ fn run(
     let caps = match selection {
         Selection::Initial => None,
         Selection::Evolve(count, _) | Selection::Boost(count, _) => Some(count),
+        Selection::ResidualSegment(request) => Some(request.cap),
         Selection::CalibrateCompact(cap, steps, _) => {
             return calibrate_compact(
                 &mut out,
@@ -901,30 +993,38 @@ fn run(
             "m2c-oblique-alfven-low-dissipation-point-v1"
         }
     };
-    write!(
-        out,
-        "{header} {wave:?} {} {}",
-        moving_mesh::parallel::team_size(),
-        caps.unwrap_or(0)
-    )?;
-    words(
-        &mut out,
-        [end, model.eos.gamma(), model.field_scale]
-            .into_iter()
-            .chain(model.mean_field)
-            .chain(model.reference_velocity)
-            .chain(sim.conservation_scales()),
-    )?;
-    snapshot(&mut out, &sim, wave, 0, boost)?;
-    if sample_phase {
-        phase_sample(&mut out, &sim, 0)?;
+    if start_step == 0 {
+        write!(
+            out,
+            "{header} {wave:?} {} {}",
+            moving_mesh::parallel::team_size(),
+            caps.unwrap_or(0)
+        )?;
+        words(
+            &mut out,
+            [end, model.eos.gamma(), model.field_scale]
+                .into_iter()
+                .chain(model.mean_field)
+                .chain(model.reference_velocity)
+                .chain(sim.conservation_scales()),
+        )?;
+        snapshot(&mut out, &sim, wave, 0, boost)?;
+        if sample_phase {
+            phase_sample(&mut out, &sim, 0)?;
+        }
     }
     let Some(count) = caps else {
         return Ok(());
     };
     let cap = end / f64::from(count);
-    let mut step = 0_usize;
-    while sim.time() < end {
+    let mut step = start_step;
+    let stop = match segment {
+        Some((request, _)) => start_step
+            .checked_add(request.steps)
+            .ok_or("segment step overflow")?,
+        None => usize::MAX,
+    };
+    while sim.time() < end && step < stop {
         let t0 = sim.time();
         let limit = sim.timestep_limit();
         let dt = cap.min(limit).min(end - t0);
@@ -990,10 +1090,39 @@ fn run(
             phase_sample(&mut out, &sim, step)?;
         }
     }
-    if sim.time().to_bits() != end.to_bits() {
+    let finished = sim.time().to_bits() == end.to_bits();
+    if finished {
+        snapshot(&mut out, &sim, wave, step, boost)?;
+    } else if segment.is_none() || step != stop || !sim.time().is_finite() || sim.time() >= end {
         return Err("C02 did not reach the common represented final time".into());
     }
-    snapshot(&mut out, &sim, wave, step, boost)
+    if let Some((request, case)) = segment {
+        out.flush()?;
+        drop(timings);
+        let mut metadata = mhd_io::Encoder::new();
+        metadata.string(RESIDUAL_SEGMENT_CHECKPOINT);
+        metadata.bytes(&case);
+        metadata.usize(step);
+        metadata.float(sim.time());
+        let state = sim.checkpoint_bytes(&metadata.finish())?;
+        publish_residual_state(request.output, &state)?;
+        let mut receipt = io::stderr().lock();
+        write!(
+            receipt,
+            "C02_SEGMENT {start_step} {step} {} {} ",
+            u8::from(finished),
+            state.len()
+        )?;
+        hexadecimal(&mut receipt, &mhd_io::digest(&[&state]))?;
+        write!(receipt, " ")?;
+        if let Some(parent) = parent_digest {
+            hexadecimal(&mut receipt, &parent)?;
+        } else {
+            write!(receipt, "-")?;
+        }
+        words(&mut receipt, [sim.time()])?;
+    }
+    Ok(())
 }
 
 fn metric_window_args(count: &str, level: &str) -> Result<(u32, u8)> {
@@ -1054,6 +1183,14 @@ fn main() -> Result<()> {
                 let (cap, level) = metric_window_args(count, level)?;
                 let checkpoint = Selection::MetricCheckpoint { cap, level, from: Some(input), output };
                 (wave, catalog, threads, checkpoint)
+            }
+            [mode, wave, catalog, threads, cap, steps, output] if mode == "evolve-residual-segment-v1" => {
+                let request = ResidualSegment::new(cap, steps, None, output)?;
+                (wave, catalog, threads, Selection::ResidualSegment(request))
+            }
+            [mode, wave, catalog, threads, cap, steps, input, output] if mode == "resume-residual-segment-v1" => {
+                let request = ResidualSegment::new(cap, steps, Some(input), output)?;
+                (wave, catalog, threads, Selection::ResidualSegment(request))
             }
             [mode, wave, catalog, threads, count, steps]
                 if matches!(
@@ -1146,7 +1283,7 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, selection)
             }
             _ => return Err(
-                "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1, induction-blended-cell-averages-v1, induction-wide-center-compact-jump-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Prefix the matched fixed travelling comparison with --sample-phase to record accepted-time mode data. Metric-event-step and metric-event-window take CAP_COUNT LEVEL. Metric-event-checkpoint takes CAP_COUNT LEVEL OUTPUT, and metric-event-resume takes CAP_COUNT LEVEL INPUT OUTPUT. Calibrate-compact-cell-averages-v1 and calibrate-compact-cell-averages-residual-correction-v1 take CAP_COUNT STEPS. Prefix an ordinary evolution or compact calibration with --time-stages for wall-clock phases on stderr. Evolve-compact-cell-averages-boost-v1 takes CAP_COUNT BOOST"
+                    "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1, induction-blended-cell-averages-v1, induction-wide-center-compact-jump-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Prefix the matched fixed travelling comparison with --sample-phase to record accepted-time mode data. Metric-event-step and metric-event-window take CAP_COUNT LEVEL. Metric-event-checkpoint takes CAP_COUNT LEVEL OUTPUT, and metric-event-resume takes CAP_COUNT LEVEL INPUT OUTPUT. Evolve-residual-segment-v1 takes CAP_COUNT STEPS OUTPUT, and resume-residual-segment-v1 takes CAP_COUNT STEPS INPUT OUTPUT. Calibrate-compact-cell-averages-v1 and calibrate-compact-cell-averages-residual-correction-v1 take CAP_COUNT STEPS. Prefix ordinary evolution, residual segments or compact calibration with --time-stages for wall-clock phases on stderr. Evolve-compact-cell-averages-boost-v1 takes CAP_COUNT BOOST"
                     .into(),
             ),
         };
