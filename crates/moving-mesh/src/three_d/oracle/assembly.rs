@@ -1,8 +1,6 @@
 //! Match the two independently clipped exact polygons before retaining a single shared face.
 use super::*;
 
-const MATCHES_PER_BATCH: usize = 32;
-
 pub(super) struct ClosedFace {
     face: SharedFace3,
     right_translation: Vec3,
@@ -125,31 +123,13 @@ pub(super) struct PeriodicAssembly {
     cells: Vec<CellGeometry3>,
     pending: BTreeMap<FaceKey3, RawFace>,
     pending_vertices: usize,
-    closed: BTreeMap<FaceKey3, Option<ClosedFace>>,
-    matched: Vec<(FaceKey3, [RawFace; 2])>,
+    closed: BTreeMap<FaceKey3, ClosedFace>,
     tile: Budget,
     quality: GeometryQuality3,
 }
 
 impl PeriodicAssembly {
     pub(super) fn append(
-        &mut self,
-        owner: usize,
-        piece: Result<OwnerAssembly>,
-        sites: &[Generator3],
-        width: &[D; 3],
-        length: f64,
-    ) -> Result<()> {
-        let staged = piece.and_then(|piece| self.stage_owner(owner, piece, sites, width, length));
-        if let Err(error) = staged {
-            // Complete earlier pairs before returning a later failure.
-            self.complete_pairs(sites, width, length)?;
-            return Err(error);
-        }
-        Ok(())
-    }
-
-    fn stage_owner(
         &mut self,
         owner: usize,
         piece: OwnerAssembly,
@@ -187,7 +167,6 @@ impl PeriodicAssembly {
             .maximum_centroid_closure
             .max(piece.quality.maximum_centroid_closure);
         self.cells.extend(piece.cells);
-        let parallel = crate::parallel::team_size() > 1;
         for (key, sides) in piece.raw {
             for side in sides {
                 if self.closed.contains_key(&key) {
@@ -198,17 +177,9 @@ impl PeriodicAssembly {
                     if self.closed.len() >= 4_194_304 {
                         return Err(GeometryError3::ResourceLimit("indexed shared faces"));
                     }
-                    if parallel {
-                        self.closed.insert(key, None);
-                        self.matched.push((key, [other, side]));
-                        if self.matched.len() == MATCHES_PER_BATCH {
-                            self.complete_pairs(sites, width, length)?;
-                        }
-                    } else {
-                        let face =
-                            ClosedFace::from_owners(key, vec![other, side], sites, width, length)?;
-                        self.closed.insert(key, Some(face));
-                    }
+                    let face =
+                        ClosedFace::from_owners(key, vec![other, side], sites, width, length)?;
+                    self.closed.insert(key, face);
                 } else {
                     self.pending_vertices += side.points.len();
                     if self.pending_vertices > 16 * MAX_RAW_VERTICES {
@@ -217,33 +188,6 @@ impl PeriodicAssembly {
                     self.pending.insert(key, side);
                 }
             }
-        }
-        Ok(())
-    }
-
-    /// Exact validation is independent between matched faces. Commit the
-    /// results in the same order in which the second owner matched each face.
-    pub(super) fn complete_pairs(
-        &mut self,
-        sites: &[Generator3],
-        width: &[D; 3],
-        length: f64,
-    ) -> Result<()> {
-        if self.matched.is_empty() {
-            return Ok(());
-        }
-        let matched = std::mem::replace(&mut self.matched, Vec::with_capacity(MATCHES_PER_BATCH));
-        let validated = crate::parallel::map_owned(matched, |(key, sides)| {
-            ClosedFace::from_owners(key, Vec::from(sides), sites, width, length)
-                .map(|face| (key, face))
-        });
-        for checked in validated {
-            let (key, face) = checked?;
-            let entry = self
-                .closed
-                .get_mut(&key)
-                .ok_or(GeometryError3::FaceMismatch { key })?;
-            *entry = Some(face);
         }
         Ok(())
     }
@@ -261,12 +205,8 @@ impl PeriodicAssembly {
         if let Some(output) = &mut support {
             output.reserve(self.closed.len());
         }
-        for (key, face) in self.closed {
-            face.ok_or(GeometryError3::FaceMismatch { key })?.publish(
-                &mut self.cells,
-                &mut faces,
-                support.as_deref_mut(),
-            )?;
+        for face in self.closed.into_values() {
+            face.publish(&mut self.cells, &mut faces, support.as_deref_mut())?;
         }
         publish_geometry(domain, self.cells, faces, length, self.quality)
     }
