@@ -66,6 +66,26 @@ material energy and reports the Voronoi-to-CT magnetic difference
 separately. This characterizes the two initial discrete fields before
 their evolution.
 
+## Measured initial states
+
+The corrected Rust build passed formatting, strict Clippy, release
+compilation and test discovery. Six independent initial-state reviews
+passed on REANA. The two 8³ Athena++ comparisons passed at cycle zero.
+The largest difference in material density, momentum, gas energy or
+pressure was $1.67\times10^{-16}$ across both pairs. Every reported CT
+divergence was exactly zero.
+
+| Cells per axis | Blast magnetic error | Vortex magnetic error |
+|---:|---:|---:|
+| 8 | 0 | 24.024% |
+| 16 | 0 | 2.396% |
+| 32 | 0 | 0.1682% |
+
+These are relative volume-weighted L1 errors against analytic magnetic
+cell averages at initialization. The vortex's adjacent refinement
+orders were 3.33 and 3.83.
+[Measured cases, source hashes and original output archive](../../../tests/reference/m2c_c03_initial/9af0e871b0/verification.json)
+
 C03 physical release follows C02 and B01. It requires a pinned
 independent constrained-transport reference with matched initial data,
 a refinement uncertainty study and frozen tolerances before the
