@@ -1319,6 +1319,16 @@ with clock bounds, and checks the final cell integrals and field against
 the same 1e-4 pair tolerance. GCL differences and area exposure remain
 separate measured quantities.
 
+When the native and exact-tag widths coincide, the reducer adds each
+directed contribution to both sums. It rounds each face/time contribution
+on the original grid and keeps the separate clock terms for rounded widths.
+All 38 selected controls passed in individual REANA workflows. The exact
+report over 50,328 original standing-wave face/time bins reproduced every
+bound. In one allocation, the median reduction time fell from 23.53 to
+14.30 seconds. A complete 256-to-512-step standing-wave replay uses the
+same inputs as the archived independent comparison.
+[Exact controls and matched reduction timing](../../../tests/reference/m2c_oblique_wave/c02-exact-clock-reducer-20261203/verification.json)
+
 ### Measuring an evolved wave on its final mesh
 
 The full-period comparison reads both endpoint snapshots and every predictor and corrector from the native run. It checks the accepted timesteps, follows each persistent generator through its periodic crossings, and reconstructs the final Voronoi cells from the exported binary64 positions. The original bins still cover the box when the evolved sites leave some bins empty. The farthest corner of each original bin bounds the distance to its assigned evolved site. A common translation keeps this bound tight for rigid motion. The comparison checks cell volumes, centroids, outward polygon vertices and both incidences of each shared face. [Endpoint geometry](jitter_geometry.py) · [Evolution comparison](review_evolution.py)
@@ -1489,6 +1499,17 @@ the anchored fine grid occupied 490 of 512 boxes, while shifting the
 cover around the first owner occupied all 512. The stored step-41 catalog
 gives both cover methods the same rounded geometry.
 [Exact occupancy replay and late geometry fixture](../../../tests/reference/m2c_oblique_wave/c02-rigid-bin-occupancy-20261203/verification.json)
+
+The translated cover bounds the radius with an actual site in every
+shifted bin. The search uses the original bin addresses and exact distance
+criterion. If the shifted cover has an empty bin, construction uses the
+coarser cover. Five independent geometry and evolution controls passed.
+Starting both executables on the stored step-41 geometry reproduced every
+recorded stage value in four accepted steps. In the same four-CPU
+allocation, median four-step wall time fell from 269.39 to 57.31 seconds.
+Median total tessellation time fell from 208.79 to 42.38 seconds. A
+separate full-period replay checks the original wave from its initial state.
+[Translated-cover controls and late-geometry comparison](../../../tests/reference/m2c_oblique_wave/c02-shifted-cover-late-replay-20261203/verification.json)
 
 ### Stationary geometry reuse
 
