@@ -967,6 +967,13 @@ about 2 hours 16 minutes for a period. Future allocations for these rigid
 cases need timing from later in the trajectory.
 [Original timeout receipts and retained stage records](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter-walltime-20261203/verification.json)
 
+A checkpointed continuation reproduced all 52 accepted stages of the
+original jittered rigid standing prefix, then reached $T$ in 257 steps
+across nine workflows. The independent physical review passed all six
+checks over 514 Heun stages. Its final magnetic error was 62.16% of the
+transverse amplitude. The full C02 accuracy gate remains open.
+[Nine native segments, original timeout and independent review](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter-standing-period-20261203/verification.json)
+
 The original $32^3$ regular rigid travelling wave at cap $T/1024$ also
 reached the four-hour native limit. Its trace contains 788 complete
 intervals through $0.76953125T$.
