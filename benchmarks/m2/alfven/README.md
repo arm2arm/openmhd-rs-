@@ -922,6 +922,13 @@ resumed with its verified inputs and passed all 256 intervals and
 [Travelling review and both physical trace matches](../../../tests/reference/m2c_oblique_wave/c02-first-window-travelling-20261202/verification.json)
 · [Recovered standing review](../../../tests/reference/m2c_oblique_wave/c02-first-window-standing-20261203/verification.json)
 
+The separate travelling checkpoint review passed all 256 intervals and
+3,036 face witnesses. It validated the endpoint checkpoint and joined
+the byte-identical physical records to the original independent review.
+The 512- and 1,024-interval refinements were submitted from that verified
+case while the standing checkpoint evaluation was still uploading.
+[Checkpoint and refinement submissions](../../../tests/reference/m2c_oblique_wave/c02-checkpoint-first-travelling-20261203/verification.json)
+
 Both regular shear waves completed 103 of the 256 level-eight intervals.
 The next interval returned `SingularIntersection`. Two independent
 initialization probes used the same executable and the exact positions
