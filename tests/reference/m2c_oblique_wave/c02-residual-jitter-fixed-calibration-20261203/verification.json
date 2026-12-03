@@ -1,0 +1,220 @@
+{
+  "archive": {
+    "bytes": 14661,
+    "members": {
+      "regular-stage-word-control.json": {
+        "bytes": 3895,
+        "sha256": "3aa4a20949c3f7c1892a5e72c8197a2dffc222ab17fb39348568b946d2891e3a"
+      },
+      "run_c02_residual_jitter_fixed_n32_20261203.py": {
+        "bytes": 8577,
+        "sha256": "06c78c6fd97ae56539e5db28dbf060abddfa94ffa984be3bd9def692521a188c"
+      },
+      "run_c02_residual_standing_calibration_20261203.py": {
+        "bytes": 12322,
+        "sha256": "7c3b02fcb1bae5ab5b707632d25827cbc595fc8369ca896ce6b99c3a4932ab3d"
+      },
+      "standing/calibration/outputs/result.json": {
+        "bytes": 1528,
+        "sha256": "4ba9ad297eebe8c17fd9a59c6699a8e4588b77a44f8ca340b4c17b5f426b880a"
+      },
+      "standing/calibration/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "standing/calibration/plan.json": {
+        "bytes": 542,
+        "sha256": "1d84669c20b110c3f771fa837147fbdf4351b6a5624830a9b0f595a6267a6fa1"
+      },
+      "standing/calibration/result.json": {
+        "bytes": 546,
+        "sha256": "0317cfb93f1863d5b090b16d6a7cf8e64e3b8e4f77afb683fb97e981e91e391b"
+      },
+      "standing/calibration/stage/case.json": {
+        "bytes": 845,
+        "sha256": "bbf943fe261c32d43e0f619d16b3b6d679755b7cfd0a14ad56b62a77ab120332"
+      },
+      "standing/calibration/terminal.json": {
+        "bytes": 197,
+        "sha256": "20d8ef671bcb8bc8b207ce9500c3ae0412c4223d8747eeafcbe943ae330e0bd9"
+      },
+      "standing/calibration/trace.gz": {
+        "bytes": 665,
+        "sha256": "a5f92c282a4c273febb97f1d660db94623289558173aa090854d2e1992d9f44d"
+      },
+      "standing/calibration/verified-start.json": {
+        "bytes": 329,
+        "sha256": "7642cca6d2efefe03cffe0b61e2eebf07921d04b5e2537387042703ed1f3df31"
+      },
+      "standing/calibration/verified.json": {
+        "bytes": 6000,
+        "sha256": "b265810a07f4d6007ed841fb6492a9ea947ac0e093854c4ec8998d5c024bd454"
+      },
+      "standing/plan.json": {
+        "bytes": 724,
+        "sha256": "5000d8d2bda613281ee7fd587486b5542ec921087158774fc1368e71df692b8c"
+      },
+      "standing/release.json": {
+        "bytes": 2910,
+        "sha256": "72986dc2b5f5150dd1805b41c8d85c98ff7fc15dbd223ae882d753cdb54366af"
+      },
+      "standing/stage/case.json": {
+        "bytes": 834,
+        "sha256": "35b28573d96884df452c1b713d5d4736fe020dbd235523f5e553ac33ca2e3ede"
+      },
+      "standing/state/id.json": {
+        "bytes": 109,
+        "sha256": "f00872e4b7130302fcd3e48c9374d23cc0259c7ffc4abbd2f62c0925571bacef"
+      },
+      "standing/state/verified-start.json": {
+        "bytes": 334,
+        "sha256": "4716ca4c6bf6982ca585d97874c0067a0d205d3b446c5e2786279c1b407c5838"
+      },
+      "travelling/calibration/outputs/result.json": {
+        "bytes": 1532,
+        "sha256": "72453dd1f0b89f8d9f695154be33c8700d9cf178ef8a0fb89f1171f20ba1c655"
+      },
+      "travelling/calibration/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "travelling/calibration/plan.json": {
+        "bytes": 542,
+        "sha256": "67fc726d3d35b3ea99d1ee08046f123d1a07d76627f8b544b60c33fa3a176c9b"
+      },
+      "travelling/calibration/result.json": {
+        "bytes": 546,
+        "sha256": "6eabc897c5dd21151604d5d6e6af5fad30be63b705475dfd788e63eedb1f2bf0"
+      },
+      "travelling/calibration/stage/case.json": {
+        "bytes": 849,
+        "sha256": "726178601d25b6657744c4f01f02e78ad8f44c8ef39d7b041fb4bb527e5ba650"
+      },
+      "travelling/calibration/terminal.json": {
+        "bytes": 197,
+        "sha256": "8d6430791b64f4be32693d27fa9af7739eb3f74804bb7052d64ee469026c3b2b"
+      },
+      "travelling/calibration/trace.gz": {
+        "bytes": 672,
+        "sha256": "6f36699c0f844950eff4f0e78f59f14601dc2473fad27c64711f0513053899a1"
+      },
+      "travelling/calibration/verified-start.json": {
+        "bytes": 328,
+        "sha256": "3e97ff8228a1c941bd4f881e439d85a5fcecdf39cb1aa1ec26d83afb69382529"
+      },
+      "travelling/calibration/verified.json": {
+        "bytes": 6039,
+        "sha256": "dc4a109939bba7a33a8cc97eabf3e4c3a1c0feb5e029e14bc9aa1708ee071358"
+      },
+      "travelling/plan.json": {
+        "bytes": 724,
+        "sha256": "030afeda12e0bfa9e37e188a027a03cdff9de20cc5d632e5dac0d39a790f79fd"
+      },
+      "travelling/release.json": {
+        "bytes": 2918,
+        "sha256": "6a85e2192c3ac7b4d1e9dbcf90d22cd9d654e9ff61582d6d12ee0390c4747f7d"
+      },
+      "travelling/stage/case.json": {
+        "bytes": 838,
+        "sha256": "353bbb0722f5217c822a2dea9dc1af0252a20bc51e063f505c036551a40a49ae"
+      },
+      "travelling/state/id.json": {
+        "bytes": 109,
+        "sha256": "8cbe279e18f34e90a833aa409e946896554b2ea72e8ba02ed1477d7fad0efc4b"
+      },
+      "travelling/state/verified-start.json": {
+        "bytes": 334,
+        "sha256": "bd50015b1ec6c00c51910a23873504f710b4232ebdbad4d9f4f8ba74c2401271"
+      }
+    },
+    "sha256": "8edcb483de7d72d79a882b67c1ae96524f8f1b8429df2bbfea3ce271d454980d"
+  },
+  "calibration_source": "e5c3d22bf16e23ef544065b178f958f9db645ce3",
+  "rows": {
+    "standing": {
+      "calibration": "d9f0ac61-951e-47c4-b759-c4d292daa28a",
+      "case": {
+        "args": [
+          "evolve-compact-cell-averages-residual-correction-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "512"
+        ],
+        "binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+        "build": "60a2b574-5eb3-4c89-9afb-6106b0ec87d8",
+        "cap_count": 512,
+        "catalog_receipt_sha256": "15f1214844135c4f73ce982b7cc1aace6ec38f6bf401606f2566313d4a9dc19a",
+        "catalog_sha256": "f4a404ddf1912e5861dfdd14302ab1b6608c7467534abaa2770ecec7d550b072",
+        "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+        "memory": "16Gi",
+        "mesh": "jitter",
+        "motion": "fixed",
+        "n": 32,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "measurements": {
+        "initial_seconds": 482.936278267,
+        "peak_rss_kib": 2844380,
+        "projected_seconds": 12587.913950932,
+        "stage_sha256": "e474da1954bf0fa9aeaede24d6ef19f02432346882543a6f681c092bdde6cd1b",
+        "step_seconds": [
+          23.596447705,
+          21.934195069,
+          23.227012069,
+          22.832624068
+        ]
+      },
+      "workflow": "bcc0fd60-8133-44b2-8f59-38cf95826b3a"
+    },
+    "travelling": {
+      "calibration": "bd026b0a-f614-4f09-a15d-3ed021bf9f67",
+      "case": {
+        "args": [
+          "evolve-compact-cell-averages-residual-correction-v1",
+          "travelling",
+          "catalog.txt",
+          "4",
+          "512"
+        ],
+        "binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+        "build": "60a2b574-5eb3-4c89-9afb-6106b0ec87d8",
+        "cap_count": 512,
+        "catalog_receipt_sha256": "15f1214844135c4f73ce982b7cc1aace6ec38f6bf401606f2566313d4a9dc19a",
+        "catalog_sha256": "f4a404ddf1912e5861dfdd14302ab1b6608c7467534abaa2770ecec7d550b072",
+        "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+        "memory": "16Gi",
+        "mesh": "jitter",
+        "motion": "fixed",
+        "n": 32,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+        "threads": 4,
+        "wave": "travelling"
+      },
+      "measurements": {
+        "initial_seconds": 480.96190563,
+        "peak_rss_kib": 2845664,
+        "projected_seconds": 12472.884575709,
+        "stage_sha256": "30be1447e2c52a4a41657f5cc90390765edb61394f315ca2bdb5532ca2f0a7be",
+        "step_seconds": [
+          23.376067583,
+          22.491897505,
+          22.77778405,
+          23.14277813
+        ]
+      },
+      "workflow": "8ba808fe-2226-4b54-bf65-6aed379f763f"
+    }
+  },
+  "schema": "m2c-c02-residual-fixed-jitter-calibration-v1",
+  "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+  "whole_C02": false
+}

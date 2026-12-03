@@ -822,6 +822,13 @@ full-period standing wave on the original residual-correction binary
 at cap $T/1024$ with eight threads, 32 GiB and 12 hours.
 [Actual calibration records and standing-wave release](../../../tests/reference/m2c_oblique_wave/c02-residual-standing-calibration-20261203/verification.json)
 
+On the $32^3$ fixed jittered mesh with 258,850 shared faces, initialization
+took about eight minutes and the accepted steps took 21.93–23.60 seconds.
+The four-step projections were 3 hours 28 minutes for the travelling wave
+and 3 hours 30 minutes for the standing wave. Both full periods started on
+the original residual-correction binary at cap $T/512$ with four threads,
+16 GiB and four hours per workflow. [Actual jittered timing and release](../../../tests/reference/m2c_oblique_wave/c02-residual-jitter-fixed-calibration-20261203/verification.json)
+
 All six short runs completed and the fixed $16^3$ full-period replay
 reproduced the archived native bytes. The paired short runs matched
 checkpoint digests and stage words across their thread layouts.
