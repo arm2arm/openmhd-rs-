@@ -543,7 +543,6 @@ fn enumerate_minors(
     use PlaneColumn3::{Offset, X, Y, Z};
     let n = inventory.keys.len();
     let all_columns = [X, Y, Z, Offset];
-    let mut normal_polynomials = Vec::new();
     // A vertex basis changes rank at a normal triple's zero. Its
     // feasibility and active rows change at zeros of the corresponding
     // augmented quadruples (Cramer slack numerators). These are all the
@@ -585,27 +584,7 @@ fn enumerate_minors(
                     .filter(|(i, _)| mask & (1 << i) != 0)
                     .map(|(_, column)| column)
                     .collect();
-                let predicate = match (scope, row_indices.as_slice()) {
-                    (MinorScope::FaceBases, &[_, _, _]) => {
-                        let normal = halfspaces.minor(&rows, &columns)?;
-                        // In the indexed path the first slots are exactly the
-                        // normal triples in this order. Keep their unscaled
-                        // polynomials for the subsequent offset expansions.
-                        debug_assert_eq!(normal_polynomials.len(), slot);
-                        normal_polynomials.push(normal.clone());
-                        normal
-                    }
-                    (MinorScope::FaceBases, &[a, b, c, d]) => {
-                        let triples = [[b, c, d], [a, c, d], [a, b, d], [a, b, c]];
-                        halfspaces.augmented_minor_from_normals(
-                            [a, b, c, d].map(|i| inventory.keys[i]),
-                            triples.map(|triple| {
-                                &normal_polynomials[inventory.normal_triples[&triple]]
-                            }),
-                        )?
-                    }
-                    _ => halfspaces.minor(&rows, &columns)?,
-                };
+                let predicate = halfspaces.minor(&rows, &columns)?;
                 if predicate.coefficients().next().is_none() {
                     inventory.persistent_minors += 1;
                     inventory.first_open_signs.push(0);

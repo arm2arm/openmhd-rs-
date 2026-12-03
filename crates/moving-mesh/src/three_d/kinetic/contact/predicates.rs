@@ -215,21 +215,6 @@ impl KineticHalfspaces3 {
         Ok(KineticPredicate3(determinant(&rows, &indices)?))
     }
 
-    /// Expand the augmented minor along its offset column. Each cofactor
-    /// is the oriented normal triple in the original order with row i removed.
-    pub(super) fn augmented_minor_from_normals(
-        &self,
-        keys: [OwnerConstraint3; 4],
-        cofactors: [&KineticPredicate3; 4],
-    ) -> Result<KineticPredicate3> {
-        let mut sum = Polynomial::zero();
-        for (i, (key, cofactor)) in keys.into_iter().zip(cofactors).enumerate() {
-            let term = self.row(key)?[PlaneColumn3::Offset as usize].mul(&cofactor.0)?;
-            sum = sum.add(&if i % 2 == 0 { term.neg() } else { term })?;
-        }
-        Ok(KineticPredicate3(sum))
-    }
-
     /// Homogeneous vertex (N, Δ) of an ordered triple. A singular triple
     /// retains its determinant polynomial, including a persistent zero.
     pub fn vertex_basis(&self, keys: [OwnerConstraint3; 3]) -> Result<VertexBasis3<'_>> {
