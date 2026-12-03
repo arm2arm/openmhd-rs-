@@ -980,8 +980,11 @@ and both initialized the magnetic mode at 0.6273 of its reference
 amplitude. The final ratios were 0.6154 on the fixed mesh and 0.3233 on
 the rigid mesh. Phase lags were 0.0299 and 0.1232 radians, respectively.
 Attenuation accounted for over 98.9% of the squared fitted mode error
-in both trials. The two executable revisions used the named
-residual-correction reconstruction.
+in both trials. The initial fitted potential amplitude matched the
+analytic mode. Its final amplitude ratios were 0.9779 and 0.5146, while
+the normalized magnetic-to-potential mode gain spanned
+0.6273–0.6293 across the four snapshots. The two executable revisions
+used the named residual-correction reconstruction.
 [Fitted fields, initial geometry and independent endpoint identities](../../../tests/reference/m2c_oblique_wave/c02-jitter-standing-harmonics-20261203/verification.json)
 
 The original $32^3$ regular rigid travelling wave at cap $T/1024$ also
