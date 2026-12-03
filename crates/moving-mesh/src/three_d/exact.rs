@@ -124,51 +124,48 @@ impl D {
         Ok((whole, shift, length))
     }
 
-    fn shifted(&self, exponent: i32) -> Result<Vec<u32>> {
-        if self.sign == 0 {
-            return Ok(Vec::new());
-        }
-        let (whole, shift, length) = self.shifted_layout(exponent)?;
-        let mut result = vec![0; length];
-        for (i, value) in self.words.iter().enumerate() {
-            result[i + whole] |= *value << shift;
-            if shift != 0 {
-                result[i + whole + 1] |= *value >> (32 - shift);
-            }
-        }
-        while result.last() == Some(&0) {
-            result.pop();
-        }
-        Ok(result)
+    pub fn add(&self, other: &Self) -> Result<Self> {
+        self.add_signed(other, other.sign)
     }
 
-    pub fn add(&self, other: &Self) -> Result<Self> {
+    pub fn sub(&self, other: &Self) -> Result<Self> {
+        self.add_signed(other, -other.sign)
+    }
+
+    fn add_signed(&self, other: &Self, other_sign: i8) -> Result<Self> {
         if self.sign == 0 {
-            return Ok(other.clone());
+            let mut result = other.clone();
+            result.sign = other_sign;
+            return Ok(result);
         }
-        if other.sign == 0 {
+        if other_sign == 0 {
             return Ok(self.clone());
         }
         let exponent = self.exponent.min(other.exponent);
-        let a = self.shifted(exponent)?;
-        let b = other.shifted(exponent)?;
-        let magnitude = a
-            .len()
-            .cmp(&b.len())
-            .then_with(|| a.iter().rev().cmp(b.iter().rev()));
-        if self.sign != other.sign && magnitude == Ordering::Equal {
-            return Ok(Self::zero());
-        }
-        let (large, small, sign) = if magnitude == Ordering::Less {
-            (&b, &a, other.sign)
+        let (left_whole, left_bits, left_len) = self.shifted_layout(exponent)?;
+        let (right_whole, right_bits, right_len) = other.shifted_layout(exponent)?;
+        let length = left_len.max(right_len);
+        let left = self.aligned_words(left_whole, left_bits, length);
+        let right = other.aligned_words(right_whole, right_bits, length);
+        let same_sign = self.sign == other_sign;
+        let (left, right, sign) = if same_sign {
+            (left, right, self.sign)
         } else {
-            (&a, &b, self.sign)
+            let magnitude = self
+                .leading_exponent()
+                .cmp(&other.leading_exponent())
+                .then_with(|| left.clone().rev().cmp(right.clone().rev()));
+            match magnitude {
+                Ordering::Less => (right, left, other_sign),
+                Ordering::Equal => return Ok(Self::zero()),
+                Ordering::Greater => (left, right, self.sign),
+            }
         };
-        let mut words = Vec::with_capacity(large.len() + 1);
-        if self.sign == other.sign {
+        let mut words = Vec::with_capacity(length + 1);
+        if same_sign {
             let mut carry = 0_u64;
-            for (i, &word) in large.iter().enumerate() {
-                let sum = u64::from(word) + u64::from(small.get(i).copied().unwrap_or(0)) + carry;
+            for (a, b) in left.zip(right) {
+                let sum = u64::from(a) + u64::from(b) + carry;
                 words.push(sum as u32);
                 carry = sum >> 32;
             }
@@ -177,9 +174,8 @@ impl D {
             }
         } else {
             let mut borrow = 0_i64;
-            for (i, &word) in large.iter().enumerate() {
-                let difference =
-                    i64::from(word) - i64::from(small.get(i).copied().unwrap_or(0)) - borrow;
+            for (a, b) in left.zip(right) {
+                let difference = i64::from(a) - i64::from(b) - borrow;
                 words.push(difference as u32);
                 borrow = i64::from(difference < 0);
             }
@@ -194,10 +190,6 @@ impl D {
         };
         result.normalize();
         Ok(result)
-    }
-
-    pub fn sub(&self, other: &Self) -> Result<Self> {
-        self.add(&other.neg())
     }
 
     pub fn mul(&self, other: &Self) -> Result<Self> {
@@ -244,12 +236,14 @@ impl D {
             let exponent = self.exponent.min(other.exponent);
             let (left_words, left_bits, left_len) = self.shifted_layout(exponent)?;
             let (right_words, right_bits, right_len) = other.shifted_layout(exponent)?;
-            let top = |value: &Self| i64::from(value.exponent) + value.significant_bits() as i64;
-            top(self).cmp(&top(other)).then_with(|| {
-                let length = left_len.max(right_len);
-                self.aligned_words(left_words, left_bits, length)
-                    .cmp(other.aligned_words(right_words, right_bits, length))
-            })
+            self.leading_exponent()
+                .cmp(&other.leading_exponent())
+                .then_with(|| {
+                    let length = left_len.max(right_len);
+                    self.aligned_words(left_words, left_bits, length)
+                        .rev()
+                        .cmp(other.aligned_words(right_words, right_bits, length).rev())
+                })
         };
         Ok(if self.sign < 0 {
             magnitude.reverse()
@@ -258,15 +252,15 @@ impl D {
         })
     }
 
-    // Visit the virtual shifted limbs from high to low. The unshifted
-    // significand stays in its original allocation.
+    // Visit virtual shifted limbs. The significand stays in its original allocation,
+    // and both operands can use the same zero-padded length.
     fn aligned_words(
         &self,
         whole: usize,
         bits: usize,
         length: usize,
-    ) -> impl Iterator<Item = u32> + '_ {
-        (0..length).rev().map(move |index| {
+    ) -> impl DoubleEndedIterator<Item = u32> + Clone + '_ {
+        (0..length).map(move |index| {
             let Some(index) = index.checked_sub(whole) else {
                 return 0;
             };
@@ -280,6 +274,10 @@ impl D {
                 .unwrap_or(0);
             (current << bits) | (lower >> (32 - bits))
         })
+    }
+
+    fn leading_exponent(&self) -> i64 {
+        i64::from(self.exponent) + self.significant_bits() as i64
     }
 
     fn significant_bits(&self) -> usize {
@@ -462,6 +460,62 @@ impl Point {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn virtual_limb_arithmetic_matches_signed_integer_reference() {
+        // Express both operands in units of 2^-65. Their sums and differences
+        // fit in i128 even across several alignment boundaries.
+        let scaled_integer = |value: &D| {
+            let (sign, exponent, limbs) = value.components();
+            let integer = limbs
+                .iter()
+                .rev()
+                .fold(0_i128, |prefix, &limb| (prefix << 32) + i128::from(limb));
+            i128::from(sign) * (integer << (65 + exponent))
+        };
+        let mut values = vec![(0, D::zero())];
+        for offset in [0, 1, 31, 32, 33, 63, 64, 65] {
+            for magnitude in [1, (1 << 32) - 1, (1 << 32) + 1, (1 << 54) + 3] {
+                let dyadic = D::dyadic(magnitude, 65 - offset);
+                let integer = i128::from(magnitude) << offset;
+                values.push((integer, dyadic.clone()));
+                values.push((-integer, dyadic.neg()));
+            }
+        }
+        for (a, left) in &values {
+            for (b, right) in &values {
+                assert_eq!(scaled_integer(&left.add(right).unwrap()), a + b);
+                assert_eq!(scaled_integer(&left.sub(right).unwrap()), a - b);
+            }
+        }
+    }
+
+    #[test]
+    fn virtual_limb_arithmetic_preserves_alignment_and_carry_limits() {
+        let unit = D::one();
+        let mut top_word = unit.clone();
+        top_word.exponent = (32 * (MAX_WORDS - 1)) as i32;
+        let exact = top_word.add(&unit).unwrap();
+        assert_eq!(exact.words.len(), MAX_WORDS);
+        assert_eq!(exact.words.first(), Some(&1));
+        assert_eq!(exact.words.last(), Some(&1));
+
+        top_word.exponent += 1;
+        assert!(matches!(
+            top_word.sub(&unit),
+            Err(GeometryError3::ResourceLimit("dyadic words"))
+        ));
+        let full = D {
+            sign: 1,
+            words: vec![u32::MAX; MAX_WORDS],
+            exponent: 0,
+        };
+        assert!(matches!(
+            full.add(&unit),
+            Err(GeometryError3::ResourceLimit("dyadic words"))
+        ));
+        assert_eq!(full.sub(&full).unwrap().components(), (0, 0, &[][..]));
+    }
 
     #[test]
     fn aligned_comparison_matches_subtraction_at_limb_boundaries() {
