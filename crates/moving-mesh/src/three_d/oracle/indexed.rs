@@ -355,8 +355,9 @@ impl HalfSpaceOracle3 {
                 let mut piece = OwnerAssembly::default();
                 work.append_owner(owner, &mut piece).map(|()| piece)
             },
-            |owner, piece| assembly.append(owner, piece?, &cloud.sites, &cloud.width, cloud.length),
+            |owner, piece| assembly.append(owner, piece, &cloud.sites, &cloud.width, cloud.length),
         )?;
+        assembly.complete_pairs(&cloud.sites, &cloud.width, cloud.length)?;
         assembly.finish(domain, cloud.length, support)
     }
 }

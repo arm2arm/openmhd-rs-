@@ -39,6 +39,15 @@ pub fn team_size() -> usize {
     }
 }
 
+/// Transform owned values in input order using the active team, when present.
+pub fn map_owned<T: Send, U: Send>(values: Vec<T>, work: impl Fn(T) -> U + Sync + Send) -> Vec<U> {
+    if team_size() > 1 {
+        values.into_par_iter().map(work).collect()
+    } else {
+        values.into_iter().map(work).collect()
+    }
+}
+
 /// Ordered work with a caller-selected granularity. Geometry owners are much
 /// more expensive than individual arithmetic operations and can use grain 1.
 pub fn map_indexed<T: Send>(
