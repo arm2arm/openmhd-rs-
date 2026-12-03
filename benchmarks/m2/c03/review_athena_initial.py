@@ -69,16 +69,17 @@ def ct_cells(table, n):
 def measure(table, zipped, selected, rust):
     name, n = selected["fixture"], selected["n"]
     case = rust["case"]
-    require(name in CASES and n == 8 and (case["name"], case["n"]) == (name, n)
+    require(name in CASES and n in (8, 16, 32) and (case["name"], case["n"]) == (name, n)
             and rust["returncode"] == 0 and rust["timed_out"] is False,
-            "same completed 8-cubed material fixture")
+            "same completed Cartesian material fixture")
     reference = ct_cells(table, n)
+    count = str(n**3).encode()
     differences, analytic_errors, magnetic_errors = [], [], []
     scale = 10. if name == BLAST else 1. / math.sqrt(NORMALIZATION)
     with gzip.GzipFile(fileobj=io.BytesIO(zipped)) as body:
         stream = RawLines(body)
-        require(stream.line().split() == [b"openmhd-c03-cartesian-initial-v1", name.encode(), b"8",
-                str(case["threads"]).encode(), b"512"], "original Rust fixture header")
+        require(stream.line().split() == [b"openmhd-c03-cartesian-initial-v1", name.encode(), str(n).encode(),
+                str(case["threads"]).encode(), count], "original Rust fixture header")
         require(stream.line().startswith(b"MODEL "), "original Rust initializer model")
         for i in range(n**3):
             row = stream.line().split()
@@ -101,7 +102,7 @@ def measure(table, zipped, selected, rust):
             analytic_errors.append(error)
             differences.append(difference)
             magnetic_errors.append(math.dist(field, ct_field) * volume / scale)
-        require(not reference and stream.line().split() == [b"END", b"512"], "closed compared cell inventory")
+        require(not reference and stream.line().split() == [b"END", count], "closed compared cell inventory")
         stream.finish(rust)
     return dict(cells=n**3, max_ct_reference_error=max(analytic_errors), max_material_difference=max(differences),
                 relative_voronoi_field_difference=math.fsum(magnetic_errors), ct_max_abs_divergence=0.)
@@ -115,20 +116,29 @@ def main():
     origin = json.loads((args.inputs / "origin.json").read_bytes())
     ids = [origin[key] for key in ("ct_workflow", "voronoi_workflow", "voronoi_review")]
     require(len(set(ids)) == 3 and all(str(UUID(uid)) == uid for uid in ids), "three original workflow IDs")
-    names = ("ct.json", "initial.tab", "voronoi-native.json", "voronoi.gz", "voronoi-review.json")
-    files = {name: (args.inputs / name).read_bytes() for name in names}
+    ct_body = (args.inputs / "ct.json").read_bytes()
+    ct = json.loads(ct_body)
+    n = ct["case"]["n"]
+    require(type(n) is int and n in (8, 16, 32), "registered CT resolution")
+    table_name = "initial.tab" if n == 8 else "initial.tab.gz"
+    names = (table_name, "voronoi-native.json", "voronoi.gz", "voronoi-review.json")
+    files = {"ct.json": ct_body, **{name: (args.inputs / name).read_bytes() for name in names}}
     require(origin["files"] == {name: sha(body) for name, body in files.items()}, "original paired input bytes")
-    ct, native, review = (json.loads(files[name]) for name in ("ct.json", "voronoi-native.json", "voronoi-review.json"))
+    native, review = (json.loads(files[name]) for name in ("voronoi-native.json", "voronoi-review.json"))
+    table = files[table_name]
+    if n != 8:
+        require(ct["compressed_table"] == {"sha256": sha(table), "bytes": len(table)}, "whole compressed CT table")
+        table = gzip.decompress(table)
     require(ct["schema"] == "openmhd-c03-athena-initial-v1" and ct["command"]["returncode"] == 0
             and ct["command"]["timed_out"] is False and "time/nlim=0" in ct["command"]["argv"]
-            and ct["table"] == {"sha256": sha(files["initial.tab"]), "bytes": len(files["initial.tab"])}
+            and ct["table"] == {"sha256": sha(table), "bytes": len(table)}
             and review["schema"] == "openmhd-c03-cartesian-initial-review-v1"
             and review["origin"]["workflow"] == origin["voronoi_workflow"] and review["passed"] is True
             and review["physical_evolution"] is False and review["case"] == native["case"]
             and review["origin"]["files"] == {"native.json": sha(files["voronoi-native.json"]),
                                               "native.gz": sha(files["voronoi.gz"])},
             "same cycle-zero CT state and independently reviewed Voronoi initialization")
-    measured = measure(files["initial.tab"], files["voronoi.gz"], ct["case"], native)
+    measured = measure(table, files["voronoi.gz"], ct["case"], native)
     with args.output.open("x") as out:
         json.dump(dict(schema=SCHEMA, passed=True, physical_evolution=False, origin=origin,
                        fixture=ct["case"]["fixture"], **measured), out, sort_keys=True, indent=2, allow_nan=False)
