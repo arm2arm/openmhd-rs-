@@ -343,3 +343,24 @@ evolutions. Relevant outputs include the blast's midplane density,
 pressure and energy maps and the vortex's midplane magnetic energy,
 volume spectra and cleaning diagnostics.
 [C03 roadmap gates](../../../docs/galaxy/MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies)
+
+### State-dependent mesh motion
+
+The opt-in `midpoint-predicted-frozen-path-v1` implementation computes
+one private Euler midpoint state with the old generator velocity. It
+evaluates the centroid regularization law on the recovered midpoint
+primitives, then rebuilds the old physical stage with those frozen
+velocities. Each certified physical refinement uses the same affine
+path. The caller reviews the physical ledgers before the finest branch
+replaces the accepted state.
+[Midpoint equations](../../../docs/galaxy/MIDPOINT_FROZEN_MESH_MOTION_SPEC.md#2-private-midpoint-prediction-and-immutable-path) ·
+[Independent source review](../../../docs/galaxy/MIDPOINT_FROZEN_MOTION_DESIGN_REVIEW.md)
+
+Formatting, strict Clippy, release build and test discovery passed on
+REANA. Three new controls checked the centroid law and its joint boost,
+pressure-driven changes in midpoint velocity on the private cloud,
+and rollback after observing a physical step. Three further controls
+passed for stationary output words, exact restart and the existing
+certified event trial. State-dependent convergence, actual topology
+coverage and the full physical benchmarks still require their registered evidence.
+[Build and six independent REANA controls](../../../tests/reference/m2c_oblique_wave/c02-midpoint-90662cbb37/verification.json)

@@ -904,6 +904,18 @@ catalog and numerical arguments. The signed-off uploads differ only in
 the native and outer duration limits.
 [Captured timeouts and replacement inputs](../../../tests/reference/m2c_oblique_wave/c02-basis-n16-extended-3398813e4e/verification.json)
 
+Both longer 16³ geometry clocks completed on the original selections.
+The regular and jittered clocks retained 26,428 and 32,421 face
+components, respectively. Their native times were 2,919 and 5,240
+seconds. The regular coupled first interval then passed independent
+review on all 4,096 cells, including 14,488 newly opened faces. The
+largest relative volume discrepancy was $4.97\times10^{-14}$. The
+normalized gas-budget drift and configured magnetic-mean drift were
+zero at the recorded precision. Its native time, including event
+planning, was 1,965 seconds. The jittered interval and the full-period
+wave results have separate reviews.
+[Original clocks and regular first physical interval](../../../tests/reference/m2c_oblique_wave/c02-n16-clock-and-regular-first-step-20261203/verification.json)
+
 To prepare another capped interval, use
 `m2c-alfven metric-event-checkpoint WAVE CATALOG THREADS CAP_COUNT LEVEL OUTPUT`.
 The driver records the clock and its exact face witnesses in the native
@@ -1098,6 +1110,14 @@ with maximum normalized L1 difference $1.83\times10^{-14}$. Both
 fixed standing comparisons passed. Six of eight jittered
 pairs now have passing independent reviews.
 [Smaller fixed standing boost and source receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-jitter-standing-small-boost-20261203/verification.json)
+
+The last two jittered pairs used the rigid standing wave. The smaller
+and larger boosts passed with maximum normalized endpoint L1 differences
+of $1.43\times10^{-14}$ and $2.28\times10^{-13}$. The 16 independently
+reviewed fixed and rigid wave pairs now pass on regular and jittered
+8³ meshes at $T/128$. Deforming motion and the other B01 cases remain
+in the roadmap.
+[Rigid standing boosts and complete jittered result inventory](../../../tests/reference/m2c_oblique_wave/c02-b01-jitter-rigid-standing-20261203/verification.json)
 
 ### Stationary geometry reuse
 
