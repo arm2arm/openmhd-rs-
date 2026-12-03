@@ -987,6 +987,18 @@ the normalized magnetic-to-potential mode gain spanned
 used the named residual-correction reconstruction.
 [Fitted fields, initial geometry and independent endpoint identities](../../../tests/reference/m2c_oblique_wave/c02-jitter-standing-harmonics-20261203/verification.json)
 
+A matched initial-rate comparison used the same compact residual
+reconstruction and reproduced all 4,096 initial cell records for each
+motion. On the rigid mesh, the low-dissipation donor changed the fitted
+amplitude rate of the raw transport term from −10.148 to −0.083 per
+unit of code time. With the common finite-volume target and the screened
+correction, the total rate moved from −1.946 to −1.879. The fixed-mesh
+total changed from 0.949 to 1.005. The donor choice is diagnostic at the
+initial state. The original review workflows stopped on a missing archive
+manifest. Both independent reviews passed after receiving that manifest
+with the same probe outputs.
+[Measured terms, input identities and review receipts](../../../tests/reference/m2c_oblique_wave/c02-compact-residual-donor-20261203/verification.json)
+
 The original $32^3$ regular rigid travelling wave at cap $T/1024$ also
 reached the four-hour native limit. Its trace contains 788 complete
 intervals through $0.76953125T$.
