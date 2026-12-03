@@ -1,0 +1,164 @@
+{
+  "archive": {
+    "bytes": 3923,
+    "members": {
+      "import/terminal.json": {
+        "bytes": 217,
+        "sha256": "2d356110a7f5abac3a906ab62c1769d5ceda31e8e35b42a6819aab5655c47feb"
+      },
+      "import/verified-import.json": {
+        "bytes": 2288,
+        "sha256": "04a8aea0b9417bb3a1e4a4135856f656758fa64a96ad732a5eb2e0e704f89820"
+      },
+      "import/verified-start.json": {
+        "bytes": 338,
+        "sha256": "ee69471c5495e54daa6db8225fe342d52a8bf57f2b145dad8c2a394003cbe193"
+      },
+      "periodic-blast-v1-16/comparison.json": {
+        "bytes": 1119,
+        "sha256": "69021c442d874f46bdfb9bbfa6ba8c0174420bb3d3373d4393ce0850623000e3"
+      },
+      "periodic-blast-v1-16/terminal.json": {
+        "bytes": 217,
+        "sha256": "015b55f0e52ef3a347a77297782153eefd6c5f65cc37d8bfcc35d286a9ff8db3"
+      },
+      "periodic-blast-v1-16/verified-start.json": {
+        "bytes": 338,
+        "sha256": "b2902cbab5690e5f7a6976d22681e1b58e7d2ec54422b379ec9626618b8e87d2"
+      },
+      "periodic-blast-v1-32/comparison.json": {
+        "bytes": 1120,
+        "sha256": "0b4f5586db7ee29f132277c230d0ac85328c22d7cbf04cd5f0a3721dcca0ff63"
+      },
+      "periodic-blast-v1-32/terminal.json": {
+        "bytes": 217,
+        "sha256": "7b46cbf62a997fff86b3dc1cfc3000e7880d5e84ce30a62f4eb4a8f3a288b5c7"
+      },
+      "periodic-blast-v1-32/verified-start.json": {
+        "bytes": 338,
+        "sha256": "cdd9183daa4cc5aa4ea41f726fbae9d3e0fd52b9c0b203883236c8aed1cdc8e0"
+      },
+      "periodic-orszag-tang-v1-16/comparison.json": {
+        "bytes": 1158,
+        "sha256": "40e7b7c87498f22cb2531056ff9fe0237fb24e9d85ce4ef6e985732f54ae1d9a"
+      },
+      "periodic-orszag-tang-v1-16/terminal.json": {
+        "bytes": 217,
+        "sha256": "db2a7ac26204ae4c7278052a7a754188241fa267a9c4ec7f6378b1131dfa967b"
+      },
+      "periodic-orszag-tang-v1-16/verified-start.json": {
+        "bytes": 338,
+        "sha256": "932139fade35d1a7307a36a32efe81444e83cc29756b46426133dcf1a08a252b"
+      },
+      "periodic-orszag-tang-v1-32/comparison.json": {
+        "bytes": 1163,
+        "sha256": "3a12a8d40b9aabc1f1ffca04427381008515494ba8cb3acf90edcf4ee0f33f32"
+      },
+      "periodic-orszag-tang-v1-32/terminal.json": {
+        "bytes": 217,
+        "sha256": "8a59fab65bcf9d81f78569d583ad052fa4a33dbe68e687ede8f67e06d47279db"
+      },
+      "periodic-orszag-tang-v1-32/verified-start.json": {
+        "bytes": 338,
+        "sha256": "b54ea3defe72405639e120e1f5dee1b31221a7f9f0edf9019c906be43464da4c"
+      }
+    },
+    "sha256": "6c2c593a7ff663e4b4d594352fdf79ffb110d7fe0983555b766f472a61a88f93"
+  },
+  "c03_qualified": false,
+  "cases": {
+    "periodic-blast-v1-16": {
+      "cells": 4096,
+      "ct_max_abs_divergence": 0.0,
+      "max_ct_reference_error": 1.4210854715202004e-14,
+      "max_material_difference": 0.0,
+      "origin": {
+        "ct_ladder": "a1c75f8e-9550-4d7a-a757-e2b2218c9858",
+        "ct_workflow": "9bebd33d-48e5-46b2-b8e5-3036ba531805",
+        "files": {
+          "ct.json": "97ef59ecbfc5ccd067669f867e02b2b1aefb31483054c3468750f4f87792a4fa",
+          "initial.tab.gz": "67041a0fd67068c2a44c26c2228f0cdce598bda91dbdfcb5aa3df730c3256c02",
+          "voronoi-native.json": "f5378bdf124f6c5ae3fc69889e2aab5078ee4906f2eaf5ac6384e39f400835bd",
+          "voronoi-review.json": "00b8271080df0fc4fd26254672739333c6d0408af507f8259e08e9838ba82778",
+          "voronoi.gz": "2e7bfa4e0d8bc0a22071bb4bfa8bdc4b45cb6840a0026783e91d4bf8e17fe6cf"
+        },
+        "reader_import": "fb8870ba-e42f-411c-a315-1b3487e3e5a1",
+        "voronoi_review": "00794488-8530-4f72-a245-ea24ab8ff536",
+        "voronoi_workflow": "dd622507-472a-4ede-8276-0f85afba96c3"
+      },
+      "relative_voronoi_field_difference": 0.0,
+      "workflow": "814150a8-54f8-418f-9452-27b07baa7763"
+    },
+    "periodic-blast-v1-32": {
+      "cells": 32768,
+      "ct_max_abs_divergence": 0.0,
+      "max_ct_reference_error": 1.4210854715202004e-14,
+      "max_material_difference": 0.0,
+      "origin": {
+        "ct_ladder": "a1c75f8e-9550-4d7a-a757-e2b2218c9858",
+        "ct_workflow": "c173054b-9ab5-49a0-8869-4c5808f41163",
+        "files": {
+          "ct.json": "179779e300f50ca538a23cfe5dc7dbaacc184f24a0259d7df74676e2538208dd",
+          "initial.tab.gz": "8b62651ae94754a849b1ccc80140e1b0cfbf55df5f29804f4a99cb0dba21b8da",
+          "voronoi-native.json": "f78eac36b5cbeba39cee6e5c83a6550c3c7bca59870e07255352e94085f85831",
+          "voronoi-review.json": "8ff3c4c5238be6336b0f217b09d019b4f228e61b65c4f51a525867f90b2c4dbe",
+          "voronoi.gz": "85241e5275edd75a61e8858ae87759238e3d3977bc52bbf1dc6d30122849be97"
+        },
+        "reader_import": "fb8870ba-e42f-411c-a315-1b3487e3e5a1",
+        "voronoi_review": "f21bfdff-af32-466b-998e-bc12b0ceae74",
+        "voronoi_workflow": "47aec0d1-fd66-4e4a-8364-697d8515d2a5"
+      },
+      "relative_voronoi_field_difference": 0.0,
+      "workflow": "c512b31c-af1c-4877-a858-2604bfc2b891"
+    },
+    "periodic-orszag-tang-v1-16": {
+      "cells": 4096,
+      "ct_max_abs_divergence": 0.0,
+      "max_ct_reference_error": 1.1102230246251565e-16,
+      "max_material_difference": 2.220446049250313e-16,
+      "origin": {
+        "ct_ladder": "c54d21e4-c8ea-4efc-b8af-f1f97a4fd3e2",
+        "ct_workflow": "45587f51-241b-4eed-b4b3-fee7eb964d7f",
+        "files": {
+          "ct.json": "bc10c1039f0f8b67930320d4440aafdc7936988b14f4425cb025f5f1e0f9e713",
+          "initial.tab.gz": "e87aea09e5eeedbeb75778b7ab284875e2367b3821a022d909a32a2e21df1cb1",
+          "voronoi-native.json": "e6308be07c159786b5d15292b1c6d3ecd919f71778c0e520baa4340093ad306e",
+          "voronoi-review.json": "fc42e6135b585739962dde36a00f533dab2b80d45a80394249496e5c1a0089ba",
+          "voronoi.gz": "70b6db5958113b9c696340ae3e8eab044f13f01e50b9a0c32df18ec893d51aa3"
+        },
+        "reader_import": "fb8870ba-e42f-411c-a315-1b3487e3e5a1",
+        "voronoi_review": "323cbeeb-a85f-42d3-845e-d3eb413ffaed",
+        "voronoi_workflow": "16aaef8b-2732-433c-a1a8-3a5ef5723582"
+      },
+      "relative_voronoi_field_difference": 0.0239642276230908,
+      "workflow": "fdfce4b0-0e05-440e-a7af-772a0582603c"
+    },
+    "periodic-orszag-tang-v1-32": {
+      "cells": 32768,
+      "ct_max_abs_divergence": 0.0,
+      "max_ct_reference_error": 1.6653345369377348e-16,
+      "max_material_difference": 2.7755575615628914e-16,
+      "origin": {
+        "ct_ladder": "c54d21e4-c8ea-4efc-b8af-f1f97a4fd3e2",
+        "ct_workflow": "546b3aeb-7a5e-4e25-9b3e-eaf4295308b5",
+        "files": {
+          "ct.json": "4fb5324123b529daeb7ba2349c5faa0b1a85b4fe89a5d399a915d48405587cae",
+          "initial.tab.gz": "ec5936747d2a74ac1f3bcac02d8264e150d2fc1f64c8f48539d86393722edec7",
+          "voronoi-native.json": "47f9fe586c9efbcc1accf5566ef2e2cbf70ff2a1ec6dbfe79e3fc3eba7a0d0e7",
+          "voronoi-review.json": "f1f8955fd327a4cc350e706147d234fbd63c45a47e27fca74f823736f5dff731",
+          "voronoi.gz": "f78cab4b475f4cac1395d098a4cc9f5b89915b06682cf86562130a8a4604ebff"
+        },
+        "reader_import": "fb8870ba-e42f-411c-a315-1b3487e3e5a1",
+        "voronoi_review": "7c5f328b-eaa4-4481-b0e3-0aa84b2665f9",
+        "voronoi_workflow": "f4026bbb-5a65-427d-b8d6-1c00d6f89bb8"
+      },
+      "relative_voronoi_field_difference": 0.0016819591315721265,
+      "workflow": "31a62129-80ed-48be-b336-856fb25655cb"
+    }
+  },
+  "initial_comparisons_passed": true,
+  "physical_evolution": false,
+  "reader_import": "fb8870ba-e42f-411c-a315-1b3487e3e5a1",
+  "schema": "openmhd-c03-finer-ct-voronoi-initial-evidence-v1",
+  "source": "fac57e73bac81fa4ab79afa3e8ae194bb993fc2f"
+}

@@ -60,8 +60,7 @@ constrained-transport divergence diagnostic.
 The [initial run configuration](athena/athinput.initial) exports
 conserved fields, recovered pressure, cell-centred magnetic fields
 and staggered divergence at cycle zero. The [pair reader](review_athena_initial.py)
-reconciles all 512 cells of each test by their common Cartesian
-coordinates. It subtracts each code's magnetic energy before comparing
+reconciles the full cell inventory by its common Cartesian coordinates. It subtracts each code's magnetic energy before comparing
 material energy and reports the Voronoi-to-CT magnetic difference
 separately. This characterizes the two initial discrete fields before
 their evolution.
@@ -120,6 +119,13 @@ with the restricted finer pressure. Periodic budgets for each future
 run need to use that run's own initial integral because the blast mask
 changes with resolution.
 [Verified ladders, controls and native initial tables](../../../tests/reference/m2c_c03_initial/ct-refinement-c21829424b/verification.json)
+
+Four more independent comparisons paired the 16³ and 32³ CT grids
+with the reviewed Rust initial states. The maximum difference in
+density, momentum, gas energy or pressure was $2.78\times10^{-16}$.
+The blast fields agreed exactly. The vortex's relative magnetic
+differences at 16³ and 32³ were 2.396% and 0.1682%, respectively.
+[Verified finer CT–Voronoi pairs](../../../tests/reference/m2c_c03_initial/ct-voronoi-finer-fac57e73ba/verification.json)
 
 C03 physical release follows C02 and B01. It requires a pinned
 independent constrained-transport reference with matched initial data,
