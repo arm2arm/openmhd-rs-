@@ -206,6 +206,35 @@ are still pending.
 
 [Independent target-time reductions, budgets and source pins](../../../tests/reference/m2c_c03_initial/ct-target-refinement-c88f742e57/verification.json)
 
+### Reference extension to 64³
+
+The two initial-state runs checked all 262,144 cells per fixture against
+the analytic Cartesian integrals. Their largest absolute discrepancies
+were $1.42\times10^{-14}$ for the blast and $2.22\times10^{-16}$ for the
+vortex. Staggered divergence was zero in both initial tables. Each
+evolution reproduced its independently reviewed cycle-zero bytes.
+[Frozen reference extension](athena/target_refinement_64.json)
+
+The vortex reached $t=1$ in 702 cycles. It passed the pressure checks
+and the unchanged $10^{-10}$ budget limit. Across 32³ and 64³, the
+pressure and magnetic-vector L1 differences on the 32³ grid were
+0.03172 and 0.12387. Restricted again to the common 8³ grid, they were
+0.02330 and 0.08547. The magnetic difference decreased from the
+previous adjacent-grid value of 0.13603. The pressure difference grew
+from 0.02941. These are reference differences in the benchmark's code units.
+[Reviewed vortex tables and pair measurements](../../../tests/reference/m2c_c03_initial/ct-refinement64-d8f140088d/vortex/verification.json)
+
+The linear HLLE blast reached $t=0.02$ in 367 cycles with minimum
+pressure 0.78461. It failed the energy budget with relative drift
+$1.24\times10^{-7}$. A compensated sum of both archived energy tables
+confirmed the drift. The same calculation gave identical binary64
+mass and energy totals for the vortex. Athena++ can change the
+conserved energy when enforcing a pressure floor at a stage, so the blast's
+positive endpoint does not rule out an earlier correction. Its 64³
+result is excluded from the conservative reference ladder.
+[Original nonpassing blast](../../../tests/reference/m2c_c03_initial/ct-refinement64-d8f140088d/blast/verification.json) ·
+[Athena++ equation of state at the pinned revision](https://github.com/PrincetonUniversity/athena/blob/209a9258ee158d1965557f1a5c4193101b704dd9/src/eos/adiabatic_mhd.cpp#L58-L76)
+
 ## Projecting a moving endpoint onto the comparison grid
 
 The remap independently rebuilds each periodic cell from its generator
