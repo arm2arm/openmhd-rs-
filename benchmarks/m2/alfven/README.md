@@ -624,6 +624,16 @@ beyond the full-period 12-hour allocation. Each ladder uses one frozen
 executable for all four resolutions.
 [Measured calibrations, byte replay and first full-period release](../../../tests/reference/m2c_oblique_wave/c02-parallel-stage-calibration-e2c7f5f8c6/verification.json)
 
+The regular fixed travelling wave completed the four-resolution ladder
+at cap $T/(16N)$. The final magnetic errors for $N=8,16,32,64$ were
+66.87%, 50.51%, 9.52% and 2.254% of the transverse amplitude. The
+finest-three order was 2.243. All four endpoints passed the independent
+physical checks. The ladder failed the registered 2% finest-error
+limit, so the C02 accuracy gate remains open. The 64³ workflow reached
+$T=1/\sqrt{14}$ in 1,025 steps with a normalized gas-budget drift of
+$2.94\times10^{-19}$ and zero recorded mean-field drift.
+[Four original endpoint reviews and failed ladder verdict](../../../tests/reference/m2c_oblique_wave/c02-fixed-travelling-four-resolutions-20261203/verification.json)
+
 With batched screened-curl setup, four accepted steps at eight threads
 took 83.29 s on the fixed mesh and 258.44 s on the rigid mesh. The paired
 allocations used the same inputs and retained exact stage and fallback

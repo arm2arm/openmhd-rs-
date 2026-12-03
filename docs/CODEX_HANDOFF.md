@@ -12,6 +12,12 @@ standing and travelling deforming waves completed the 512- and
 independent adjacent-refinement comparisons control the release of the
 next window. [Coupled wave results](../benchmarks/m2/alfven/README.md)
 
+The regular fixed travelling ladder at cap $T/(16N)$ passed its
+finest-three order at 2.243 and missed the 2% finest-field error gate.
+The 64³ endpoint error was 2.254% with zero recorded mean-field drift.
+That gate holds the long coupled C03 blast and vortex.
+[Retained ladder decision](../tests/reference/m2c_oblique_wave/c02-fixed-travelling-four-resolutions-20261203/verification.json)
+
 The midpoint-frozen trajectory uses a private predictor and a shared
 affine path for the three physical refinements. Six REANA controls
 passed for the law, private prediction, rollback, stationary output,
