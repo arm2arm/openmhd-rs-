@@ -1,0 +1,124 @@
+"""Measure C03 fields on the same Cartesian cells with two finer CT references."""
+
+import argparse
+import gzip
+import io
+import json
+from pathlib import Path
+
+import numpy as np
+
+from reference import FIXTURES, pin
+from review_athena_initial import ct_rows
+from review_athena_refinement import MAGNETIC, restrict, spectrum
+from review_c03_initial import BLAST
+from review_initial import require
+from voronoi_cartesian_remap import CHANNELS, SCHEMA as REMAP_SCHEMA
+
+
+SCHEMA = "openmhd-c03-common-grid-measurement-v1"
+AXES = (0, 1, 2)
+ENERGY, PRESSURE, MAGNETIC_ENERGY = (CHANNELS.index(name) for name in ("Etot", "press", "magnetic_energy"))
+
+
+def ct_endpoint(table, n, time, cycle):
+    field = np.empty((n, n, n, len(CHANNELS)), dtype=np.float64)
+    for indices, _, values in ct_rows(table, n, time=time, cycle=cycle):
+        field[indices] = tuple(values[name] for name in CHANNELS[:-1]) + (values["ct_divergence"],)
+    staggered = field[..., MAGNETIC_ENERGY]
+    diagnostics = dict(n=n, cycle=cycle, min_density=float(field[..., 0].min()),
+                       min_pressure=float(field[..., PRESSURE].min()),
+                       max_abs_staggered_divergence=float(np.max(np.abs(staggered))),
+                       staggered_divergence_rms=float(np.sqrt(np.mean(staggered**2))))
+    # Preserve the CT magnetic energy before restricting the cell means.
+    field[..., MAGNETIC_ENERGY] = 0.5 * np.sum(field[..., MAGNETIC]**2, axis=-1)
+    check_fields(field, n)
+    return field, diagnostics
+
+
+def check_fields(field, n):
+    require(field.shape == (n, n, n, len(CHANNELS)) and field.dtype == np.dtype("float64")
+            and np.isfinite(field).all(), "complete finite binary64 common-grid means")
+    require((field[..., 0] > 0).all() and (field[..., PRESSURE] > 0).all()
+            and (field[..., MAGNETIC_ENERGY] >= 0).all()
+            and (field[..., ENERGY] > field[..., MAGNETIC_ENERGY]).all(),
+            "positive common-grid material and nonnegative magnetic energy")
+
+
+def difference(lhs, rhs):
+    delta = lhs - rhs
+    norms = dict(zip(CHANNELS, np.mean(np.abs(delta), axis=AXES).tolist()))
+    norms["gas_energy"] = float(np.mean(np.abs(delta[..., ENERGY] - delta[..., MAGNETIC_ENERGY])))
+    norms["magnetic_vector"] = float(np.linalg.norm(delta[..., MAGNETIC], axis=-1).mean())
+    return norms
+
+
+def statistics(field, name):
+    integral = dict(zip(CHANNELS, field.mean(axis=AXES).tolist()))
+    integral["gas_energy"] = integral["Etot"] - integral["magnetic_energy"]
+    result = dict(integrals=integral, resolved_spectrum=spectrum(field[..., MAGNETIC]))
+    if name == BLAST:
+        # Invert about the box centre. Momentum is polar and B is axial.
+        image = field[::-1, ::-1, ::-1, :].copy()
+        image[..., 1:4] *= -1
+        result["central_inversion_l1"] = difference(field, image)
+    return result
+
+
+def analyze(inputs, case):
+    fixture, time, n = (case[k] for k in ("fixture", "time", "comparison_n"))
+    require(fixture in FIXTURES and type(n) is int and n >= 2 and n & (n - 1) == 0,
+            "registered C03 fixture and dyadic comparison grid")
+    require(type(time) in (float, int) and time in (0, float(FIXTURES[fixture])),
+            "cycle zero or the registered fixture comparison time")
+    levels = (n, 2 * n, 4 * n)
+    tables = [f"ct-n{size}.tab.gz" for size in levels]
+    require(set(case["ct_cycles"]) == {str(size) for size in levels}
+            and set(case["files"]) == {"remap.json", "grid.npz", *tables},
+            "complete remap and three matching CT snapshots")
+
+    def read(name):
+        body = (inputs / name).read_bytes()
+        require(pin(body) == case["files"][name], f"original file bytes: {name}")
+        return body
+
+    remap, blob = json.loads(read("remap.json")), read("grid.npz")
+    require(remap["schema"] == REMAP_SCHEMA and remap["time"] == time and remap["target_n"] == n
+            and remap["target_cells"] == n**3 and remap["exact_source_and_target_volume"] is True
+            and remap["channels"] == list(CHANNELS) and remap["grid_sha256"] == pin(blob)["sha256"],
+            "covered Voronoi projection at the requested comparison time")
+    with np.load(io.BytesIO(blob), allow_pickle=False) as archive:
+        require(archive.files == ["fields"], "same projected grid members")
+        projected = archive["fields"]
+    check_fields(projected, n)
+
+    reference_native, common = [], [projected]
+    for size, name in zip(levels, tables):
+        cycle = case["ct_cycles"][str(size)]
+        require(type(cycle) is int and ((cycle == 0) if time == 0 else (cycle > 0)),
+                "cycle-zero or evolved CT snapshot as requested")
+        grid, facts = ct_endpoint(gzip.decompress(read(name)), size, time, cycle)
+        common.append(restrict(grid, n))
+        reference_native.append(facts)
+    labels = ["voronoi", *(f"ct_n{size}" for size in levels)]
+    statistics_by_source = {label: statistics(grid, fixture) for label, grid in zip(labels, common)}
+    return dict(schema=SCHEMA, origin=case, coverage=remap, physical_gate_evaluated=False,
+                native_ct=reference_native, common_grid=statistics_by_source,
+                voronoi_to_finest_ct_l1=difference(common[0], common[-1]),
+                observed_ct_adjacent_l1={f"{a}_to_{b}": difference(left, right) for a, b, left, right in
+                                        zip(levels, levels[1:], common[1:], common[2:])})
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("inputs", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    case = json.loads((args.inputs / "case.json").read_bytes())
+    report = json.dumps(analyze(args.inputs, case), sort_keys=True, indent=2, allow_nan=False)
+    with args.output.open("x") as stream:
+        stream.write(report + "\n")
+
+
+if __name__ == "__main__":
+    main()

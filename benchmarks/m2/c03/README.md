@@ -155,6 +155,20 @@ covered an analytic oblique cell, a wrapped grid and rejection of an
 inconsistent source volume.
 [REANA results and measured remap](../../../tests/reference/m2c_c03_initial/voronoi-remap-f39e85f523/verification.json)
 
+## Measuring common-grid errors
+
+The common-grid reader accepts a covered remap and three Cartesian CT
+tables at the selected time. It averages each CT mesh onto the remap
+grid and measures the differences between adjacent CT resolutions on
+those same cells. The candidate comparison uses the finest restricted
+reference. Preserve the native magnetic energy through the averages
+when subtracting it from total energy to recover gas energy. The
+spectrum instead measures the resolved magnetic cell means. The reader
+records native staggered CT divergence on each original mesh and also
+measures central inversion of the blast, with odd momentum and even
+magnetic field.
+[Common-grid reader](review_c03_fields.py) · [Reader controls](test_c03_fields.py)
+
 C03 physical release follows C02 and B01. It requires a pinned
 independent constrained-transport reference with matched initial data,
 a refinement uncertainty study and frozen tolerances before the
