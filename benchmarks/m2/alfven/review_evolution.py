@@ -13,7 +13,7 @@ from uuid import UUID
 from evolution_inputs import FACE_RECONSTRUCTIONS, boost_velocity, catalog_rows, evolution_profile, sha, verify_selection
 from fourier_cell import tau_interval
 from initial_geometry import harmonic, require
-from jitter_geometry import PeriodicCover
+from jitter_geometry import FixedCartesianCover, PeriodicCover
 from jitter_reference import FacePairs, cells
 from oblique_wave import AMPLITUDE, END, GAMMA, GUIDE, K, phase_at_time, point, primitive
 from review_initial import BUDGET_LIMIT, LOCAL_LIMIT, MEAN_LIMIT, cycle_error, field_values, maximum, number
@@ -302,11 +302,15 @@ def measure(file, case, native, original, velocity, workers, *, observe_cell=Non
     require(type(workers) is int and 1<=workers<=case["threads"],"declared review workers")
     with gzip.GzipFile(fileobj=file) as gz:
         steps,elapsed,final,winding,baseline,scales,extrema,last = scan(RawLines(gz),original,velocity,case,native,parallel)
+    fixed_cartesian = case.get("mesh") == "regular" and case["motion"] == "fixed" and not any(boost)
+    cartesian = FixedCartesianCover(case["n"], original) if fixed_cartesian else None
+    require(cartesian is None or (final == original and winding == cartesian.winding),
+            "stationary Cartesian endpoint")
     file.seek(0)
     with gzip.GzipFile(fileobj=file) as gz:
         stream=RawLines(gz)
         header(stream.line(),case,parallel)
-        a=snapshot(stream,PeriodicCover(case["n"],original),workers,0,0.,parallel,baseline,scales,
+        a=snapshot(stream,cartesian or PeriodicCover(case["n"],original),workers,0,0.,parallel,baseline,scales,
                    boost=boost,observe_cell=observe_cell)
         quadratic = evolution_profile(case) in FACE_RECONSTRUCTIONS
         for _ in range(steps):
@@ -316,7 +320,7 @@ def measure(file, case, native, original, velocity, workers, *, observe_cell=Non
                 require(stream.line().startswith(b"FACE_RECONSTRUCTION "), "missing measured face reconstruction")
         rigid = (2,-1,F(1,2)) if case["motion"]=="rigid" else (0,0,0)
         shift=tuple((x+F(b))*elapsed for x,b in zip(rigid,boost))
-        end=PeriodicCover(case["n"],final,original=original,winding=winding,translation=shift)
+        end=cartesian or PeriodicCover(case["n"],final,original=original,winding=winding,translation=shift)
         b=snapshot(stream,end,workers,steps,END,parallel,baseline,scales,
                    boost=boost,observe_cell=observe_cell)
         stream.finish(native)

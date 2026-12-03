@@ -111,7 +111,7 @@ def cell_row(owner, position, polygons):
     return row, volume, center
 
 
-def regular_cell(owner, position, n):
+def regular_polygons(position, n):
     h = F(1, n)
     index = tuple(int(x * n) for x in position)
     require(position == tuple((i + F(1, 2)) * h for i in index), "regular generator position")
@@ -130,8 +130,13 @@ def regular_cell(owner, position, n):
             corner[(axis + 2) % 3] = v
             cycle.append(tuple(s * h / 2 for s in corner))
         polygons[peer_id, tuple(image)] = cycle if sign == 1 else cycle[::-1]
+    return polygons
+
+
+def regular_cell(owner, position, n):
+    polygons = regular_polygons(position, n)
     row, volume, center = cell_row(owner, position, polygons)
-    require(volume == h**3 and center == (0, 0, 0), "regular geometry moments")
+    require(volume == F(1, n)**3 and center == (0, 0, 0), "regular geometry moments")
     return row
 
 

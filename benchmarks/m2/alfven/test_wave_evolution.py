@@ -17,7 +17,7 @@ from uuid import UUID
 import galaxy_geometry3_general_reference as exact
 from evolution_inputs import (BLENDED_CELL_AVERAGES, COMPACT_CELL_AVERAGES, LOW_DISSIPATION_POINT,
                               QUADRATIC_CELL_AVERAGES, WIDE_CENTER_COMPACT_JUMP)
-from jitter_geometry import PeriodicCover, cycle
+from jitter_geometry import FixedCartesianCover, PeriodicCover, cycle
 from oblique_wave import AMPLITUDE, END, E1, E2, GAMMA, GUIDE, point
 from review_evolution import check_motion, header, initial_scales, ladder, measure, phase_rotation, rotated_mean, verify_uploads
 
@@ -94,6 +94,34 @@ def reports():
 
 
 class WaveEvolutionTests(unittest.TestCase):
+    def test_fixed_cartesian_cells_match_all_certified_periodic_faces(self):
+        for n in (1, 2, 4):
+            points = {f"{73:016x}{i:016x}": tuple(F(2*k+1,2*n) for k in xyz)
+                      for i, xyz in enumerate(product(range(n),repeat=3))}
+            cartesian = FixedCartesianCover(n, points)
+            clipped = PeriodicCover(n, points)
+            for owner in points:
+                a, va, fa = cartesian.cell(owner)
+                b, vb, fb = clipped.cell(owner)
+                self.assertEqual(va, vb)
+                self.assertEqual(sorted(fa), sorted(fb))
+                for name in ("id", "position", "volume", "centroid_offset"):
+                    self.assertEqual(a[name], b[name])
+                lo, hi = (list(map(F, cell["harmonic_bounds"])) for cell in (a, b))
+                for index in (0, 2):
+                    self.assertLessEqual(max(lo[index], hi[index]), min(lo[index+1], hi[index+1]))
+
+    def test_fixed_cartesian_rejects_any_moved_or_renumbered_site(self):
+        points = {f"{73:016x}{i:016x}": tuple(F(2*k+1,4) for k in xyz)
+                  for i, xyz in enumerate(product(range(2),repeat=3))}
+        moved = dict(points)
+        moved[OWNER] = (F(1,8), F(1,4), F(1,4))
+        peer = f"{73:016x}{1:016x}"
+        reordered = dict(points, **{OWNER: points[peer], peer: points[OWNER]})
+        for bad in (moved, reordered):
+            with self.assertRaisesRegex(ValueError, "exact centered Cartesian generator"):
+                FixedCartesianCover(2, bad)
+
     def test_occupied_and_empty_endpoint_bins_match_exhaustive_periodic_polygons(self):
         original={str(i):tuple(F(2*k+1,4) for k in xyz) for i,xyz in enumerate(product(range(2),repeat=3))}
         final=dict(original)

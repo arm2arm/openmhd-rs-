@@ -4,13 +4,53 @@ from itertools import product
 from math import isqrt
 
 import galaxy_geometry3_general_reference as geometry
-from initial_geometry import cell_row, require
+from initial_geometry import cell_row, regular_polygons, require
 
 
 def cycle(vertices):
     """Cyclic order with a deterministic first vertex; the orientation is preserved."""
     start = min(range(len(vertices)), key=vertices.__getitem__)
     return vertices[start:] + vertices[:start]
+
+
+def oriented_cell(owner, points, winding, polygons):
+    row, volume, _ = cell_row(owner, points[owner], polygons)
+    faces = []
+    for (peer, image), vertices in polygons.items():
+        key, sign = geometry.plane_key(owner, peer, image, winding)
+        if sign < 0:
+            # Translate the right owner's polygon to the left chart and reverse its orientation.
+            to_left = tuple(b + w - a for a, b, w in zip(points[owner], points[peer], image))
+            vertices = [geometry.sub(v, to_left) for v in reversed(vertices)]
+        canonical = cycle(vertices)
+        exact = ";".join(",".join(map(str, v)) for v in canonical).encode("ascii")
+        faces.append((key, sign, exact))
+    return row, volume, faces
+
+
+class FixedCartesianCover:
+    """Oriented periodic cubic cells on the exact centered C02 catalog.
+
+    The six axial neighbours bound the cube of half-width h/2. Every
+    lattice displacement is h*m for an integer vector m. The whole cube
+    satisfies its bisector because sum(abs(m)) is at most sum(m*m).
+    """
+
+    def __init__(self, n, points):
+        require(type(n) is int and 1 <= n <= 64 and n & (n - 1) == 0, "power-of-two Cartesian resolution")
+        require(len(points) == n**3, "complete stationary Cartesian owner inventory")
+        coordinates = [Fraction(2*i+1, 2*n) for i in range(n)]
+        for i, position in enumerate(product(coordinates, repeat=3)):
+            actual = points.get(f"{73:016x}{i:016x}")
+            require(actual == position and all(type(x) is Fraction for x in actual),
+                    "exact centered Cartesian generator")
+        self.n = n
+        self.points = points
+        self.winding = dict.fromkeys(points, (0, 0, 0))
+
+    def cell(self, owner):
+        polygons = regular_polygons(self.points[owner], self.n)
+        return oriented_cell(owner, self.points, self.winding, polygons)
 
 
 class PeriodicCover:
@@ -107,17 +147,7 @@ class PeriodicCover:
 
     def cell(self, owner):
         polygons, certificate = self.polygons(owner)
-        row, volume, _ = cell_row(owner, self.points[owner], polygons)
+        row, volume, faces = oriented_cell(owner, self.points, self.winding, polygons)
         row["exact_halfspaces"] = certificate["exact_halfspaces"]
         row["vertex_support_triples"] = certificate["vertex_support_triples"]
-        faces = []
-        for (peer, image), vertices in polygons.items():
-            key, sign = geometry.plane_key(owner, peer, image, self.winding)
-            if sign < 0:
-                # Translate the right owner's polygon to the left chart and reverse its orientation.
-                to_left = tuple(b + w - a for a, b, w in zip(self.points[owner], self.points[peer], image))
-                vertices = [geometry.sub(v, to_left) for v in reversed(vertices)]
-            canonical = cycle(vertices)
-            exact = ";".join(",".join(map(str, v)) for v in canonical).encode("ascii")
-            faces.append((key, sign, exact))
         return row, volume, faces
