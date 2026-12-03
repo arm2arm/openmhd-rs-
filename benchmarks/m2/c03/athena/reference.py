@@ -183,11 +183,12 @@ def evolve(inputs, calibration):
     input_name = "athinput.initial"
     input_bytes = (target / input_name).read_bytes()
     if calibration:
-        _, separator, output = input_bytes.rpartition(b"\n<output1>\n")
-        if not separator or b"<" in output or b"dcycle" in output:
-            raise ValueError("the frozen output block must come last and omit cycle cadence")
-        # Athena++ command-line overrides can only replace existing keys.
-        input_bytes = input_bytes.rstrip(b"\n") + b"\ndcycle = 1\n"
+        prefix, separator, output = input_bytes.rpartition(b"\n<output1>\n")
+        cadence = b"\ndt = 1\n"
+        if not separator or b"<" in output or b"dcycle" in output or output.count(cadence) != 1:
+            raise ValueError("expected the original CT output block and time cadence")
+        # Athena++ accepts one of dt and dcycle in an output block.
+        input_bytes = prefix + separator + output.replace(cadence, b"\ndcycle = 1\n")
         input_name = "athinput.probe"
         (target / input_name).write_bytes(input_bytes)
     argv = ["./athena", "-i", input_name, f"problem/fixture={name}",
