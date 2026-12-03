@@ -909,9 +909,11 @@ original 256-interval windows. The travelling original independently
 passed all 3,036 compulsory face checks. The largest relative volume
 discrepancy was $5.74\times10^{-14}$, and the normalized gas-budget
 residual was $1.11\times10^{-18}$. The original standing review
-recorded a transfer timeout before starting. Its verified inputs and
-workflow identity are retained for the same-workflow continuation.
+recorded a transfer timeout before starting. The same workflow
+resumed with its verified inputs and passed all 256 intervals and
+3,036 compulsory face checks.
 [Travelling review and both physical trace matches](../../../tests/reference/m2c_oblique_wave/c02-first-window-travelling-20261202/verification.json)
+· [Recovered standing review](../../../tests/reference/m2c_oblique_wave/c02-first-window-standing-20261203/verification.json)
 
 Both regular shear waves completed 103 of the 256 level-eight intervals.
 The next interval returned `SingularIntersection`. Two independent

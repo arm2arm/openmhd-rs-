@@ -1,0 +1,34 @@
+{
+  "compulsory_face_samples": 3036,
+  "gas_budget": 0.0,
+  "intervals": 256,
+  "mean_drift": 0.0,
+  "native": "b690c005-3255-40bb-ba5d-29c54e07b9d1",
+  "native_raw_sha256": "961b86a314610ef789777b6ad429a6416d7fa1ef2cd283c565a1c9585fa48954",
+  "passed": true,
+  "recovery": {
+    "observed": {
+      "id": "78c38a73-136d-4c9a-990f-50ddcdc7efe6",
+      "name": "openmhd-c02-window-review-5d9b4581a938",
+      "status": "created",
+      "version": 1,
+      "workflow": "openmhd-c02-window-review-5d9b4581a938.1"
+    },
+    "original_summary_sha256": "f5cf1d23afe2c0116192bfceaadc9f5af65514b4154cd3adf879c4c0cc4b8710",
+    "plan_sha256": "2ae64c385f04ab8197e0a8876168bd6610c03ab79232bfa7f9148a40bb7b9cad",
+    "source": "abff929f82a9a1730ed168491a02cfbea5b0dad1",
+    "uuid": "78c38a73-136d-4c9a-990f-50ddcdc7efe6"
+  },
+  "review": "78c38a73-136d-4c9a-990f-50ddcdc7efe6",
+  "review_body": {
+    "bytes": 367447,
+    "sha256": "434310515b7feb9ab9e0662140ac962b019c5fe2c23352e9e958c5d153ceee67"
+  },
+  "review_gzip": {
+    "bytes": 41430,
+    "sha256": "deebbbf5752ac05ecddc6f5d84f41d3e440ab2f8e08905a4144b33652e2ac614"
+  },
+  "schema": "openmhd-c02-standing-window-review-v1",
+  "volume_error": 5.739853026147892e-14,
+  "whole_C02": false
+}
