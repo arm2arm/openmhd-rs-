@@ -1829,6 +1829,43 @@ time fell from 206.11 to 178.12 seconds, and child CPU time fell from
 976.81 to 825.08 seconds. The paired stage records agreed byte for byte.
 [Matched $32^3$ arithmetic trial and preparation receipts](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-virtual-dyadic32.json)
 
+### Reusing exact plane minors
+
+Three intersecting planes define each clipped vertex. The denominator
+and three coordinate numerators reuse the six exact two-column minors
+from the last two rows. All 16 REANA controls passed, including a direct
+comparison of the exact integer words against four separate determinants.
+
+The paired eight-thread runs use the same prepared catalogs and reproduce
+the scientific stage records. The $8^3$ and $16^3$ rows give medians of
+two trials per build, covering three and two accepted steps respectively.
+The $32^3$ row gives one first-step trial per build in a separate
+allocation. In the $32^3$ pair, child CPU time fell from 1,967.65 to
+1,855.10 seconds. A separate $8^3$ replay also matched the saved
+scientific state across four and eight threads.
+
+| Mesh | Baseline tessellation | Tessellation with reuse | Baseline native run | Native run with reuse |
+| --- | ---: | ---: | ---: | ---: |
+| $8^3$ | 9.08 s | 6.20 s | 15.89 s | 11.55 s |
+| $16^3$ | 12.57 s | 11.75 s | 23.47 s | 22.35 s |
+| $32^3$ | 191.85 s | 185.11 s | 434.45 s | 400.24 s |
+
+The same optimized executable also ran on the $16^3$ catalog with
+one, two, four and eight threads in one allocation. There were two
+trials per layout and two accepted steps per trial. Every layout
+produced the same scientific stage records and checkpoint digest.
+Eight threads gave a $5.38\times$ tessellation speedup and a
+$4.62\times$ speedup for the whole native invocation.
+
+| Threads | Median tessellation | Median native run |
+| ---: | ---: | ---: |
+| 1 | 61.95 s | 102.44 s |
+| 2 | 38.84 s | 64.00 s |
+| 4 | 20.46 s | 35.79 s |
+| 8 | 11.51 s | 22.15 s |
+
+[Exact controls, paired timings, thread scaling and saved-state evidence](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-shared-plane-minors.json)
+
 ### Parallel shared-face experiment
 
 The indexed tessellator stages matched owner polygons in bounded batches.
