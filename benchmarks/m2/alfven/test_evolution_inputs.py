@@ -157,22 +157,26 @@ class EvolutionInputTests(unittest.TestCase):
             inputs.verify_selection(dict(case, induction_transport="other"), raw, encoded, index)
 
     def test_b01_binds_boost_number_exact_command_and_base_catalog(self):
-        fixed, meta, index = original("regular")
-        raw, witness = inputs.prepare(fixed, meta, index, 8, "regular", "rigid")
-        base = inputs.prepared_selections(witness)[0]
-        encoded = inputs.encode(witness)
-        args = [inputs.BOOST_MODE, *base["args"][1:], "2"]
-        case = dict(base, face_reconstruction=inputs.COMPACT_CELL_AVERAGES, args=args, boost=2)
-        self.assertEqual(inputs.boost_velocity(case), (10., 7., -3.))
-        inputs.verify_selection(case, raw, encoded, index)
-        for update, error in (
-            (dict(boost=True), "registered B01 boost"),
-            (dict(boost=1), "full-period native selection"),
-            (dict(args=base["args"]), "full-period native selection"),
-            (dict(face_reconstruction=inputs.QUADRATIC_CELL_AVERAGES), "regular fixed or rigid compact"),
-        ):
-            with self.assertRaisesRegex(ValueError, error):
-                inputs.verify_selection(dict(case, **update), raw, encoded, index)
+        for mesh, motion in (("regular", "rigid"), ("jitter", "fixed"), ("jitter", "rigid")):
+            with self.subTest(mesh=mesh, motion=motion):
+                fixed, meta, index = original(mesh)
+                raw, witness = inputs.prepare(fixed, meta, index, 8, mesh, motion)
+                base = inputs.prepared_selections(witness)[0]
+                encoded = inputs.encode(witness)
+                args = [inputs.BOOST_MODE, *base["args"][1:], "2"]
+                case = dict(base, face_reconstruction=inputs.COMPACT_CELL_AVERAGES, args=args, boost=2)
+                self.assertEqual(inputs.boost_velocity(case), (10., 7., -3.))
+                inputs.verify_selection(case, raw, encoded, index)
+                other = "jitter" if mesh == "regular" else "regular"
+                for update, error in (
+                    (dict(boost=True), "registered B01 boost"),
+                    (dict(boost=1), "full-period native selection"),
+                    (dict(args=base["args"]), "full-period native selection"),
+                    (dict(face_reconstruction=inputs.QUADRATIC_CELL_AVERAGES), "fixed or rigid compact"),
+                    (dict(mesh=other), "motion catalog receipt"),
+                ):
+                    with self.assertRaisesRegex(ValueError, error):
+                        inputs.verify_selection(dict(case, **update), raw, encoded, index)
 
     def test_cli_publishes_four_bound_selections_and_preserves_existing_output(self):
         fixed, meta, index = original("regular")

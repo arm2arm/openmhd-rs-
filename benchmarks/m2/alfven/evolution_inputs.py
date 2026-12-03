@@ -173,8 +173,8 @@ def verify_selection(case, catalog, witness, index):
     profile = evolution_profile(case)
     if "boost" in case:
         boost_velocity(case)
-        require(profile == COMPACT_CELL_AVERAGES and mesh == "regular" and motion in ("fixed", "rigid"),
-                "B01 requires regular fixed or rigid compact wave input")
+        require(profile == COMPACT_CELL_AVERAGES and motion in ("fixed", "rigid"),
+                "B01 requires fixed or rigid compact wave input")
         for selection in allowed:
             selection["args"][0] = BOOST_MODE
             selection["args"].append(str(case["boost"]))
