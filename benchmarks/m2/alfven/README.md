@@ -1440,12 +1440,17 @@ Both coarse second-window workflows started from the reviewed 1,024-step
 endpoint at $T/128$. Both passed independent review through $T/64$, covering
 258 accepted intervals and 3,099 compulsory face samples each. The same
 starting checkpoints and exact witness clocks released the 514- and
-1,026-interval refinements for both waves. The full-period wave gates
-remain open.
+1,026-interval refinements for both waves. Both 514-interval runs passed
+independent review of all 3,099 required samples. The maximum measured
+face-exchange reconstruction error was $4.153\times10^{-16}$ and the
+maximum relative cell-volume error was $4.463\times10^{-14}$. Both
+1,026-interval runs finished. Their reviews and the adjacent-refinement
+comparisons are still underway.
 [Recovered 1,024-step reviews](../../../tests/reference/m2c_oblique_wave/c02-deforming-first-window-1024-review-20261203/verification.json) ·
 [256-to-512-step comparisons](../../../tests/reference/m2c_oblique_wave/c02-deforming-first-window-256-512-20261203/verification.json) ·
 [512-to-1,024-step comparisons](../../../tests/reference/m2c_oblique_wave/c02-deforming-first-window-512-1024-20261203/verification.json) ·
-[Coarse second-window reviews and refinement releases](../../../tests/reference/m2c_oblique_wave/c02-deforming-second-window-coarse-20261203/verification.json)
+[Coarse second-window reviews and refinement releases](../../../tests/reference/m2c_oblique_wave/c02-deforming-second-window-coarse-20261203/verification.json) ·
+[Both 514-interval reviews](../../../tests/reference/m2c_oblique_wave/c02-deforming-second-window-514-20261203/verification.json)
 
 The independent deforming reviewer can now propose vertices with a dual
 halfspace intersection. Exact arithmetic checks every halfspace and the
