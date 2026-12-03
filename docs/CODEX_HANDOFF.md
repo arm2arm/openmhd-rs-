@@ -9,9 +9,10 @@ positivity, mean-field and conservation checks. The fixed and rigid 8³
 wave comparison completed all 16 registered boost pairs. At 8³, the
 standing and travelling deforming waves completed the 512- and
 1,024-step refinements of their first checkpointed window. Both
-256-to-512-step comparisons passed. The original 1,024-step review
-workflows are running, and their outputs feed both 512-to-1,024-step
-comparisons before the next window can use either finest checkpoint.
+256-to-512-step comparisons passed. Both original 1,024-step reviews
+passed all 3,036 compulsory witnesses. The read-only collector recovered
+each compact record on its original workflow. The 512-to-1,024-step pair
+comparisons control the next-window release.
 [Paired comparisons and provenance](../tests/reference/m2c_oblique_wave/c02-deforming-first-window-256-512-20261203/verification.json)
 
 The regular fixed travelling ladder at cap $T/(16N)$ passed its

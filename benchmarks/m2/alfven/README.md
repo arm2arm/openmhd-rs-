@@ -1213,7 +1213,10 @@ face/time bins. The largest scaled absolute-net exchange difference,
 including the clock bound, was $2.55\times10^{-6}$ for the standing wave
 and $3.43\times10^{-6}$ for the travelling wave, below the registered
 $10^{-4}$ limit. The final gas and magnetic differences also passed.
-The original 1,024-step review outputs feed the next adjacent comparisons.
+Both original 1,024-step independent reviews then passed all 3,036
+compulsory face witnesses. The compact records were recovered by digest
+and feed the two 512-to-1,024-step comparisons.
+[Recovered 1,024-step reviews](../../../tests/reference/m2c_oblique_wave/c02-deforming-first-window-1024-review-20261203/verification.json) ·
 [Both first-window comparisons and their input proofs](../../../tests/reference/m2c_oblique_wave/c02-deforming-first-window-256-512-20261203/verification.json)
 
 Both regular shear waves completed 103 of the 256 level-eight intervals.
@@ -1360,10 +1363,21 @@ polygon derivatives follow directly from the common velocity.
 The cell and face rates still come from the rebuilt metrics and
 the usual shared-face swept-volume construction.
 
-The paired seam-crossing control compares the checkpoint words and
-both physical exchange ledgers against the full-support path. The
-prepared jittered rigid travelling catalogs supply a small matched
-calibration at both $8^3$ and $16^3$ before escalation.
+The seam-crossing control reproduced the full-support checkpoint bytes
+and both physical exchange ledgers. Both jittered rigid travelling
+calibrations reproduced every recorded stage word. These are elapsed
+times for two accepted steps in separate four-CPU REANA allocations.
+
+| Resolution | Retained supports | Omitted supports | Peak RSS, retained and omitted |
+| --- | ---: | ---: | ---: |
+| $8^3$ | 5.26 s | 12.60 s | 90,772 and 81,324 KiB |
+| $16^3$ | 61.31 s | 102.29 s | 641,340 and 581,804 KiB |
+
+The measured memory fell and the elapsed time rose in both allocations.
+The development branch uses the retained-support path for the full
+wave campaigns. The evidence includes the corrected four-CPU
+polygon-rate regression and the exact implementation tested.
+[Timing, source revision and control evidence](../../../tests/reference/m2c_oblique_wave/c02-rigid-geometry-calibration-20261203/verification.json)
 
 ### Stationary geometry reuse
 

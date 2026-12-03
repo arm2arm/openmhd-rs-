@@ -205,28 +205,8 @@ struct AcceptedStages<'a> {
     end_time: f64,
 }
 
-enum EpochGeometry {
-    WithSupports(SupportedGeometry3),
-    Rigid(ValidatedGeometry3),
-}
-impl EpochGeometry {
-    fn view(&self) -> &ValidatedGeometry3 {
-        match self {
-            Self::WithSupports(supported) => supported.geometry(),
-            Self::Rigid(geometry) => geometry,
-        }
-    }
-
-    fn supports(&self) -> Result<&SupportedGeometry3> {
-        match self {
-            Self::WithSupports(supported) => Ok(supported),
-            Self::Rigid(_) => Err("vertex supports required for a deforming path".into()),
-        }
-    }
-}
-
 struct Epoch {
-    geometry: EpochGeometry,
+    support: SupportedGeometry3,
     rates: PrescribedPolygonRates3,
     op: MovingSharedFaceCurl3,
     incoming: Option<(PrescribedPolygonRates3, MovingSharedFaceCurl3)>,
@@ -242,10 +222,6 @@ struct StageGeometry<'a> {
 }
 
 impl Epoch {
-    fn geometry(&self) -> &ValidatedGeometry3 {
-        self.geometry.view()
-    }
-
     fn stage_geometry(&self, side: DepartureSide3) -> StageGeometry<'_> {
         let (rates, op) = match (&self.incoming, side) {
             (Some((rates, op)), DepartureSide3::Past) => (rates, op),
@@ -259,8 +235,8 @@ impl Epoch {
     }
 
     fn check_smooth_successor(&self, next: &Self) -> Result<()> {
-        let old = self.geometry();
-        let new = next.geometry();
+        let old = self.support.geometry();
+        let new = next.support.geometry();
         if !old
             .cells()
             .iter()
@@ -298,22 +274,14 @@ impl Epoch {
         domain: Domain3,
         sites: &[Generator3],
     ) -> std::result::Result<SupportedGeometry3, GeometryError3> {
-        if let Some(product) = HalfSpaceOracle3::try_supported_product(domain, sites)? {
-            return Ok(product);
-        }
-        Self::irregular_support_at(domain, sites)
-    }
-
-    fn irregular_support_at(
-        domain: Domain3,
-        sites: &[Generator3],
-    ) -> std::result::Result<SupportedGeometry3, GeometryError3> {
-        // Use the occupied-bin cover at the largest nonseparable size
-        // served by the all-pairs oracle as well as above its limit.
-        if sites.len() >= HalfSpaceOracle3::MAX_GENERATORS {
-            HalfSpaceOracle3::build_supported_indexed_periodic(domain, sites)
-        } else {
-            HalfSpaceOracle3::build_supported_periodic(domain, sites)
+        match HalfSpaceOracle3::try_supported_product(domain, sites)? {
+            Some(product) => Ok(product),
+            // Use the occupied-bin cover at the largest nonseparable size
+            // served by the all-pairs oracle as well as above its limit.
+            None if sites.len() >= HalfSpaceOracle3::MAX_GENERATORS => {
+                HalfSpaceOracle3::build_supported_indexed_periodic(domain, sites)
+            }
+            None => HalfSpaceOracle3::build_supported_periodic(domain, sites),
         }
     }
 
@@ -323,55 +291,28 @@ impl Epoch {
         velocity: &BTreeMap<CellId, Vec3>,
         methods: CoupledMethods3,
     ) -> Result<Self> {
-        let translating = velocity
-            .values()
-            .next()
-            .is_some_and(|common| *common != [0.; 3] && velocity.values().all(|v| v == common));
-        let epoch = match HalfSpaceOracle3::try_supported_product(domain, sites)? {
-            Some(product) => EpochGeometry::WithSupports(product),
-            None if translating => {
-                let geometry = if sites.len() >= HalfSpaceOracle3::MAX_GENERATORS {
-                    HalfSpaceOracle3::build_indexed_periodic(domain, sites)?
-                } else {
-                    HalfSpaceOracle3::build(domain, sites)?
-                };
-                EpochGeometry::Rigid(geometry)
-            }
-            None => EpochGeometry::WithSupports(Self::irregular_support_at(domain, sites)?),
-        };
-        Self::from_geometry(epoch, velocity, methods)
-    }
-
-    fn from_geometry(
-        geometry: EpochGeometry,
-        velocity: &BTreeMap<CellId, Vec3>,
-        methods: CoupledMethods3,
-    ) -> Result<Self> {
-        let g = geometry.view();
-        let ordinary = match &geometry {
-            EpochGeometry::WithSupports(supported) => {
-                PrescribedPolygonRates3::build(supported, velocity)
-            }
-            EpochGeometry::Rigid(g) => PrescribedPolygonRates3::build_rigid(g, velocity),
-        };
-        let metric = methods.magnetic == MagneticReconstruction3::PeriodicMetric;
-        let ((rates, op), incoming) = match ordinary {
-            Ok(rates) => {
-                let op = MovingSharedFaceCurl3::assemble_on_geometry(g, &rates, metric)?;
+        let support = Self::support_at(domain, sites)?;
+        let ordinary = PrescribedPolygonRates3::build(&support, velocity);
+        let ((rates, op), incoming) = match (methods.magnetic, ordinary) {
+            (MagneticReconstruction3::Topological, Ok(rates)) => {
+                let op = MovingSharedFaceCurl3::assemble(&support, &rates)?;
                 ((rates, op), None)
             }
-            Err(GeometryError3::InvalidTopology("non-simple moving periodic vertex"))
-                if metric
-                    && matches!(&geometry, EpochGeometry::WithSupports(s) if s.is_cartesian_product()) =>
-            {
-                let support = geometry.supports()?;
+            (MagneticReconstruction3::PeriodicMetric, Ok(rates)) => {
+                let op = MovingSharedFaceCurl3::assemble_metric(&support, &rates)?;
+                ((rates, op), None)
+            }
+            (
+                MagneticReconstruction3::PeriodicMetric,
+                Err(GeometryError3::InvalidTopology("non-simple moving periodic vertex")),
+            ) if support.is_cartesian_product() => {
                 let tangent = |side| -> Result<_> {
-                    let departure = CartesianDeparture3::build(support, velocity, side)?;
+                    let departure = CartesianDeparture3::build(&support, velocity, side)?;
                     let rates = PrescribedPolygonRates3::from_cartesian_departure(
-                        support, velocity, &departure,
+                        &support, velocity, &departure,
                     )?;
                     let op = MovingSharedFaceCurl3::assemble_cartesian_departure(
-                        support, &rates, &departure,
+                        &support, &rates, &departure,
                     )?;
                     Ok((rates, op))
                 };
@@ -380,7 +321,7 @@ impl Epoch {
                     Some(tangent(DepartureSide3::Past)?),
                 )
             }
-            Err(error) => return Err(error.into()),
+            (_, Err(error)) => return Err(error.into()),
         };
         let screen = ScreenedCurl::new(op.field(), methods.correction)?;
         let mesh = op.field().mesh();
@@ -388,10 +329,10 @@ impl Epoch {
             .into_iter()
             .collect::<Result<_>>()?;
         let face_fits = (methods.face != FaceReconstruction3::LimitedLinear)
-            .then(|| CellAverageFaceFits::build(g, &op.field().fits, methods.face))
+            .then(|| CellAverageFaceFits::build(support.geometry(), &op.field().fits, methods.face))
             .transpose()?;
         Ok(Self {
-            geometry,
+            support,
             rates,
             op,
             incoming,
@@ -623,7 +564,7 @@ impl PeriodicMhd3 {
             CoupledMethods3::default(),
             None,
             |epoch| {
-                let geometry = epoch.geometry();
+                let geometry = epoch.support.geometry();
                 let material = (0..geometry.cells().len())
                     .map(|i| initial(geometry, geometry.cell_ref(i)?))
                     .collect::<Result<Vec<_>>>()?;
@@ -678,7 +619,7 @@ impl PeriodicMhd3 {
         initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<CellState3>,
     ) -> Result<Self> {
         Self::assemble_catalog(domain, sites, velocity, model, methods, saved, |epoch| {
-            let geometry = epoch.geometry();
+            let geometry = epoch.support.geometry();
             let state = (0..geometry.cells().len())
                 .map(|i| initial(geometry, geometry.cell_ref(i)?))
                 .collect::<Result<Vec<_>>>()?;
@@ -782,7 +723,7 @@ impl PeriodicMhd3 {
         })
     }
     pub fn geometry(&self) -> &ValidatedGeometry3 {
-        self.epoch.geometry()
+        self.epoch.support.geometry()
     }
     pub fn cells(&self) -> &[CellState3] {
         &self.state
@@ -832,9 +773,7 @@ impl PeriodicMhd3 {
         let epoch = &self.epoch;
         let op = epoch.op.field();
         let potential: Vec<_> = self.state.iter().map(|cell| cell.potential).collect();
-        let geometry = epoch
-            .op
-            .apply_on_geometry(epoch.geometry(), &epoch.rates, &potential)?;
+        let geometry = epoch.op.apply(&epoch.support, &epoch.rates, &potential)?;
         let raw = op.apply(&self.staged.raw)?;
         let (increment, solve) = epoch.screen.correction(&self.staged.defect, 1.)?;
         let correction = op.apply(&increment)?;
@@ -1035,9 +974,8 @@ impl PeriodicMhd3 {
         if indexed
             && !self
                 .epoch
-                .geometry
-                .supports()?
-                .same_periodic_vertex_supports(end.geometry.supports()?)?
+                .support
+                .same_periodic_vertex_supports(&end.support)?
         {
             return Err("rounded endpoint changed the certified vertex supports".into());
         }
@@ -1121,7 +1059,7 @@ impl PeriodicMhd3 {
         } = update;
         let old = &self.staged;
         let g = self.geometry();
-        let end_g = end.geometry();
+        let end_g = end.support.geometry();
         let op1 = end.op.field();
         let integrated = ledger::integrated_fluxes(
             sweep.faces().keys(),
@@ -1246,7 +1184,7 @@ impl PeriodicMhd3 {
         let domain = g.domain();
         let old = &self.staged;
         let old_motion = self.epoch.rates.cells_and_faces();
-        let end_g = end.geometry();
+        let end_g = end.support.geometry();
         let predictor_sweep = SharedSweeps3::euler(g, old_motion, end_g, dt)?;
         let predictor_increment = if FINITE_ENDPOINT {
             None
@@ -1801,108 +1739,6 @@ mod tests {
             [Some(DepartureSide3::Future), None]
         );
         assert_eq!(sim.time(), 0.);
-    }
-
-    #[test]
-    fn rigid_irregular_step_matches_retained_vertex_supports_across_a_seam() {
-        let domain = Domain3 {
-            anchor: [0.; 3],
-            width: [1.; 3],
-            boundary: Boundary3::Periodic,
-        };
-        let mut sites: Vec<_> = include_str!("../tests/fixtures/m2c_shared_jitter.bits")
-            .lines()
-            .enumerate()
-            .map(|(i, row)| Generator3 {
-                id: CellId::new(EntityId::new(1, i as u64 + 1)),
-                position: row
-                    .split_whitespace()
-                    .map(|word| f64::from_bits(u64::from_str_radix(word, 16).unwrap()))
-                    .collect::<Vec<_>>()
-                    .try_into()
-                    .unwrap(),
-                winding: Image3::ZERO,
-            })
-            .collect();
-        let rightmost = sites.iter().map(|g| g.position[0]).fold(0., f64::max);
-        for site in &mut sites {
-            site.position[0] += 0.9998 - rightmost;
-        }
-        let velocity = BTreeMap::from_iter(sites.iter().map(|g| (g.id, [2., -1., 0.5])));
-        let methods = CoupledMethods3 {
-            correction: InductionCorrection3::RefineResidual,
-            face: FaceReconstruction3::CompactCellAverages,
-            ..CoupledMethods3::default()
-        };
-        let wave = ObliqueWave3::Travelling;
-        let init = || {
-            PeriodicMhd3::from_conserved_integrals_with_methods(
-                domain,
-                &sites,
-                velocity.clone(),
-                wave.model().unwrap(),
-                methods,
-                |geometry, owner| Ok(wave.sample(geometry, owner, 0.)?.state),
-            )
-            .unwrap()
-        };
-        let reference_epoch = |sites: &[Generator3]| {
-            Arc::new(
-                Epoch::from_geometry(
-                    EpochGeometry::WithSupports(Epoch::support_at(domain, sites).unwrap()),
-                    &velocity,
-                    methods,
-                )
-                .unwrap(),
-            )
-        };
-        let mut fast = init();
-        assert!(matches!(&fast.epoch.geometry, EpochGeometry::Rigid(_)));
-        let mut reference = init();
-        reference.epoch = reference_epoch(&sites);
-        reference.closure = reference
-            .epoch
-            .close(
-                &reference.model,
-                &reference.state,
-                reference.origin.position,
-            )
-            .unwrap();
-        reference.staged = reference
-            .epoch
-            .stage_geometry(DepartureSide3::Future)
-            .rates(
-                &reference.state,
-                &reference.closure,
-                &reference.model,
-                &velocity,
-                methods.induction,
-            )
-            .unwrap();
-        let checkpoint = |sim: &PeriodicMhd3| sim.checkpoint_bytes(b"uniform translation").unwrap();
-        assert_eq!(checkpoint(&fast), checkpoint(&reference));
-        let dt = 1. / 4096.;
-        for _ in 0..2 {
-            let sites = generator_endpoints3(reference.geometry(), &velocity, dt).unwrap();
-            let next = reference_epoch(&sites);
-            reference.epoch.check_smooth_successor(&next).unwrap();
-            let time = reference.time() + dt;
-            reference.check_interval(dt, time).unwrap();
-            let (slow, _) = reference
-                .advance_to::<false, _>(dt, time, Some(next), |_| Ok(()))
-                .unwrap();
-            let actual = fast.step(dt).unwrap();
-            assert!(matches!(&fast.epoch.geometry, EpochGeometry::Rigid(_)));
-            assert_eq!(actual.predictor.exchanges, slow.predictor.exchanges);
-            assert_eq!(actual.corrector.exchanges, slow.corrector.exchanges);
-            assert_eq!(checkpoint(&fast), checkpoint(&reference));
-        }
-        assert!(
-            fast.geometry()
-                .cells()
-                .iter()
-                .any(|c| c.generator.winding.0[0] == 1)
-        );
     }
 
     #[test]

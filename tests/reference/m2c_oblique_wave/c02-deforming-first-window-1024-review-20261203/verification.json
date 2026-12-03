@@ -1,0 +1,131 @@
+{
+  "archive": {
+    "bytes": 966682,
+    "members": {
+      "campaign/resume_c02_higher_reviews.py": {
+        "bytes": 6314,
+        "sha256": "4e15e2f04413a78952957abd7aafc616ce7f21bcc81c288bfd6dad160dfe7ce5"
+      },
+      "standing/native/captured.json": {
+        "bytes": 424400,
+        "sha256": "0bac1f456841e0e538a005c0a646e7c2be2728241cc3cf14589192febde6ceaa"
+      },
+      "standing/release.json": {
+        "bytes": 4096,
+        "sha256": "b2cca83180376416329cc98f8922a359be9bb64c010461dc36908b1353316bc3"
+      },
+      "standing/review/job.json": {
+        "bytes": 4404,
+        "sha256": "65b4850a0a0b70d8cc7eefadf0c24f9c2ce6b871f720d083ec3ee7e903ef9efb"
+      },
+      "standing/review/outputs/pair-parts.json": {
+        "bytes": 94679,
+        "sha256": "f2d9a7dec9bc04baa2d7641acafa87c1d4192c90b596c8f83b9eb439108ce511"
+      },
+      "standing/review/outputs/review.json": {
+        "bytes": 1463400,
+        "sha256": "fa397ee58db3889912540f1cc89a4d500335ea4dbe94e1ac7dda684f79cba1f7"
+      },
+      "standing/review/reattachment.json": {
+        "bytes": 416,
+        "sha256": "3f09d55271ec68077b54f5aa7e859c3de716a6feccd9a6dbaa299a976c4d9c4e"
+      },
+      "standing/review/result.json": {
+        "bytes": 572,
+        "sha256": "1542910f3d4be357945d102511febf9bcba836216ecec1c38228257a323a7d43"
+      },
+      "standing/review/terminal.json": {
+        "bytes": 225,
+        "sha256": "ef7ec708cef27373be87a1ca5e453c79c1355554a20f99d51b9fd893f6eb70fe"
+      },
+      "standing/review/verified-start.json": {
+        "bytes": 344,
+        "sha256": "45d1a646f2129aabf71be0effed054d4b1cf0478d728cf7787dfabb9ce277091"
+      },
+      "standing/review/verified.json": {
+        "bytes": 1567357,
+        "sha256": "06c91c56ba43863a710320f30c56961048bedd4bf72239b4cd81e91c17d01034"
+      },
+      "summary.json": {
+        "bytes": 1068,
+        "sha256": "02e88f60367c2805044e004ef6fdd4bfe9cbfa09bba9fd2ca15b8e4bdf2461b4"
+      },
+      "travelling/native/captured.json": {
+        "bytes": 427791,
+        "sha256": "76eef0d9ba069497cf9327deb22545ed51fc5a04a50270ecffa81d950e84156c"
+      },
+      "travelling/release.json": {
+        "bytes": 4108,
+        "sha256": "ecfad825fc941db6f803c3695c1c12101b9fa7b11f927d8f3cb86bd01b5fc799"
+      },
+      "travelling/review/job.json": {
+        "bytes": 4408,
+        "sha256": "ad312e0f4df11fb3d884cbca12ab5530e656eed597059910b27cb5d89c6814b1"
+      },
+      "travelling/review/outputs/pair-parts.json": {
+        "bytes": 95095,
+        "sha256": "b7c9d28ee82d265671b7456be0a1f1c5122382dd3d78983bf4ea2defcb865c47"
+      },
+      "travelling/review/outputs/review.json": {
+        "bytes": 1463340,
+        "sha256": "114d31be5af25cf71726c87cf868083453cb0e6b03fdd1c5f84f0e00e4eb978a"
+      },
+      "travelling/review/reattachment.json": {
+        "bytes": 416,
+        "sha256": "675f99a16c2d1fd8deeb83a78fb3dfb3f6bdeb30e4d1361100354b0c75b94005"
+      },
+      "travelling/review/result.json": {
+        "bytes": 572,
+        "sha256": "1cc5783e438a84e7da2047a904becc124bfbb40f926d8ac38099ed8eb4182eb4"
+      },
+      "travelling/review/terminal.json": {
+        "bytes": 225,
+        "sha256": "ffbc786b954b61b41ef1be0c29e9747211a48e26cae04a6141401fc6d7cdcc7e"
+      },
+      "travelling/review/verified-start.json": {
+        "bytes": 344,
+        "sha256": "4b9b6747ac0224e35d30da9fe9226968a3c6a6c76a0774b53003516a85bca3f3"
+      },
+      "travelling/review/verified.json": {
+        "bytes": 1567297,
+        "sha256": "a15b4292ed99a40f1d3e73ba7338365eb51107953e44018f459fa92622aa5705"
+      }
+    },
+    "sha256": "7d41c672f7c03be5ffb59290a2f27156d671b6b8160ff7e4311639b551836c7d"
+  },
+  "paired_512_to_1024_required": true,
+  "results": {
+    "standing": {
+      "compact_pair_parts": 907,
+      "compact_pair_records": {
+        "bytes": 634361064,
+        "initial_snapshot_sha256": "58bcf88e8ede40d61350b4a9785a4afe87bbbd4439858111b5597dc1a5fa97cf",
+        "native_sha256": "25f582c57e9f29fba1f8e595a9bd5094022ca7fb1b6c9c7277061f15e32135a2",
+        "schema": "m2c-checkpoint-pair-records-v1",
+        "sha256": "ad6243ac0cdeb95469c8cfd06caaac802e27a79758db5b9808d42fa1ea74edf9"
+      },
+      "compulsory_face_samples": 3036,
+      "intervals": 1024,
+      "native": "0723f2dd-00be-4b16-926a-da863d5382da",
+      "passed": true,
+      "workflow": "df5adb14-b29e-4e51-bbf2-5b58960a5829"
+    },
+    "travelling": {
+      "compact_pair_parts": 911,
+      "compact_pair_records": {
+        "bytes": 637335494,
+        "initial_snapshot_sha256": "2e42007787c3f8615ebf6cdfc450fe02436510aa94fbc9f1669d73673bf71b92",
+        "native_sha256": "c93fac6bd4847978ce349a2e5ddb7fe76eeb20b9ed757323f9cda63a5572c1d4",
+        "schema": "m2c-checkpoint-pair-records-v1",
+        "sha256": "77eff6aae8dfce85d03c875227a25966bd40341087fb465b4a8af0ae8faed339"
+      },
+      "compulsory_face_samples": 3036,
+      "intervals": 1024,
+      "native": "3f809bff-99c4-49b0-8daa-dc5391c8d3af",
+      "passed": true,
+      "workflow": "8f66c3e2-2b02-4f41-94aa-b04032cf8f40"
+    }
+  },
+  "scope": "The independent standing and travelling level-ten first-window reviews",
+  "whole_C02": false
+}
