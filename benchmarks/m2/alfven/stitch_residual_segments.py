@@ -95,7 +95,8 @@ def stitch(case, parts, output):
                 if complete:
                     copy_snapshot(take, marker["last"], case["n"] ** 3, time)
                 require(not raw.line(), "unexpected record after segment boundary")
-                proofs.append(dict(**marker, stdout_sha256=raw.hash.hexdigest(), stdout_bytes=raw.size))
+                proofs.append(dict(**marker, stdout_sha256=raw.hash.hexdigest(), stdout_bytes=raw.size,
+                                   counts=dict(raw.counts)))
                 counts.update(raw.counts)
                 size += raw.size
             start, parent = marker["last"], marker["digest"]

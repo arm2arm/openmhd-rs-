@@ -357,7 +357,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def verify_uploads(inputs, outputs, service, case):
+def verify_uploads(inputs, outputs, service, case, required_inputs=()):
     inventory = (outputs/"inputs.json").read_bytes()
     originals = json.loads(inventory)
     require(originals["uuid"] == service["uuid"] and sha(inventory) == service["inputs"], "original input receipt")
@@ -382,11 +382,10 @@ def verify_uploads(inputs, outputs, service, case):
             require(size == meta["bytes"] and digest.hexdigest() == meta["sha256"] == sha((inputs/name).read_bytes()),
                     "restored logical input " + name)
     linked = set(files) | (set(read(inputs/"parts.json")) if "parts.json" in files else set())
-    require({"catalog.txt", "catalog.json", "mesh-index.json"} <= linked, "native catalog inputs")
+    require({"catalog.txt", "catalog.json", "mesh-index.json", *required_inputs} <= linked, "native wave inputs")
 
 
-def review(inputs, outputs, workers, *, observe_cell=None):
-    case = read(inputs/"case.json")
+def reference_positions(inputs, case):
     catalog = (inputs/"catalog.txt").read_bytes()
     verify_selection(case,catalog,(inputs/"catalog.json").read_bytes(),(inputs/"mesh-index.json").read_bytes())
     original, velocity = {}, {}
@@ -395,26 +394,40 @@ def review(inputs, outputs, workers, *, observe_cell=None):
         owner=prefix.split()[1].decode("ascii")
         original[owner]=tuple(map(F,xyz))
         velocity[owner]=tuple(F(float(v)+b) for v,b in zip(speeds.split(),boost))
+    return original, velocity
+
+
+def verify_capture(inputs, outputs, case, required_inputs=()):
     terminal,service,native=(read(outputs/n) for n in ("terminal.json","service.json","result.json"))
     uid=str(UUID(service["uuid"]))
     require(terminal["id"]==uid and terminal["workflow"]==service["workflow"] and terminal["status"]=="finished"
             and terminal["version"]==1 and native["case"]==case and type(native["returncode"]) is int
             and native["returncode"]==0 and native["timed_out"] is False, "completed original native wave")
-    verify_uploads(inputs, outputs, service, case)
+    verify_uploads(inputs, outputs, service, case, required_inputs)
     for name in ("result.json","stderr.txt"):
         body=(outputs/name).read_bytes()
         require(service["outputs"][name]=={"bytes":len(body),"sha256":sha(body)}, "downloaded "+name)
     require(native["stderr_sha256"]==sha((outputs/"stderr.txt").read_bytes()), "original native stderr")
+    return uid, service, native
+
+
+def verify_parts(file, parts, prefix):
+    require(bool(parts), "empty native " + prefix + " stream")
+    for i in range(len(parts)):
+        meta = parts[f"{prefix}.part{i:04d}"]
+        require(type(meta["bytes"]) is int and 0<meta["bytes"]<=700_000, "native part length")
+        body = file.read(meta["bytes"])
+        require(len(body)==meta["bytes"] and sha(body)==meta["sha256"], "original " + prefix + " part")
+    require(not file.read(1), "extra native " + prefix + " data")
+    file.seek(0)
+
+
+def review(inputs, outputs, workers, *, observe_cell=None):
+    case = read(inputs/"case.json")
+    original, velocity = reference_positions(inputs, case)
+    uid, service, native = verify_capture(inputs, outputs, case)
     with (outputs/"stdout.gz").open("rb") as file:
-        parts=native["parts"]
-        require(bool(parts), "empty compressed wave stream")
-        for i in range(len(parts)):
-            meta=parts[f"stdout.part{i:04d}"]
-            require(type(meta["bytes"]) is int and 0<meta["bytes"]<=700_000, "native part length")
-            body=file.read(meta["bytes"])
-            require(len(body)==meta["bytes"] and sha(body)==meta["sha256"], "original compressed part")
-        require(not file.read(1), "extra compressed wave data")
-        file.seek(0)
+        verify_parts(file, native["parts"], "stdout")
         science=measure(file,case,native,original,velocity,workers,observe_cell=observe_cell)
     return dict(schema="m2c-full-period-wave-v1",workflow=uid,case=case,raw_sha256=native["stdout_sha256"],
                 native_result_sha256=service["outputs"]["result.json"]["sha256"],**science)
