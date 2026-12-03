@@ -823,6 +823,23 @@ steps.
 
 [Matched trials and exact control results](../../../tests/reference/m2c_oblique_wave/c02-screen-buffer-20261203/verification.json)
 
+### Resume an ordinary residual-correction period
+
+The residual-correction executable can save an accepted step and resume it
+with the same mesh catalog, wave, timestep cap and executable. Each
+checkpoint binds the accepted step number, time, solver state and geometry
+rebuild witness. The resumed trace continues the original stage numbers and
+writes the final snapshot when it reaches the common end time.
+
+A fixed jittered $8^3$ travelling wave at cap $T/128$ ran in two REANA
+workflows, with a checkpoint transfer at accepted step 47. The independent
+review verified both original workflows and their checkpoint link, then
+recomputed the full-period geometry and physical checks. The assembled
+128-step trace reproduced all 6,592,415 bytes of the earlier reviewed
+period. A separate fresh-process control reproduced the uninterrupted
+trace and rejected six invalid continuations or fragment orders.
+[Workflow identities, raw fragment hashes and physical review](../../../tests/reference/m2c_oblique_wave/c02-residual-checkpoint-chain-20261203/verification.json)
+
 ### Short runs for thread and resource calibration
 
 The coupled stages compute cell fits, gradients, limited traces and face
