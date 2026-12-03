@@ -881,6 +881,15 @@ seconds with four. Both allocations requested 16 GiB. Keep four threads
 for the current larger-clock runs based on this measured pair.
 [Clock bytes and resource comparison](../../../tests/reference/m2c_oblique_wave/c02-basis-worker-replay-3398813e4e/verification.json)
 
+A separate build expanded each augmented determinant along its offset
+column using cached exact normal cofactors. All four selected controls
+passed, including a direct coefficient comparison and the coupled
+weighted-flux-stage control. The four-thread replay matched all
+532,090 original clock bytes. It took 338 seconds versus 213 seconds
+in the earlier allocation. Retain the earlier geometry path for the
+current 16³ runs.
+[Exact control and performance trial records](../../../tests/reference/m2c_oblique_wave/c02-cached-normal-clock-26ff01b128/verification.json)
+
 At 16³, the original scaled regular and jittered runs reached the
 3,420-second native cap before producing a complete face plan. Their
 peak child RSS was 78.2 and 85.5 MiB. Both cases were resubmitted with the

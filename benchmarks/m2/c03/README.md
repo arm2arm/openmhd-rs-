@@ -73,6 +73,18 @@ fixture time and Athena++'s time-limit termination. Each native table
 retains its own staggered divergence.
 [CT endpoint driver](athena/reference.py)
 
+At 8³ both probes reproduced their archived cycle-zero tables byte for
+byte and exported one new endpoint. The vortex passed, with maximum
+normalized material drift of $5.52\times10^{-15}$. The blast failed
+its energy budget. A separate REANA read of the same captured bytes
+measured relative energy growth of $8.16\times10^{-5}$ against the
+$10^{-10}$ limit. Its minimum pressure was $3.47\times10^{-18}$, the
+default Athena++ pressure floor. The blast reference needs a
+configuration that avoids this energy correction before full-time
+reference runs. The archive retains both original output-cadence
+rejections and the corrected native tables.
+[Native tables, budget diagnosis and workflow evidence](../../../tests/reference/m2c_c03_initial/ct-endpoints-b9efaade7d/verification.json)
+
 ## Measured initial states
 
 The corrected Rust build passed formatting, strict Clippy, release
