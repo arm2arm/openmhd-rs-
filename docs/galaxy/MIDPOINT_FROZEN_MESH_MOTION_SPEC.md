@@ -247,3 +247,58 @@ geometry/operators, literal independent fixture review and actual preflight:
 Each independent ready control runs in its own REANA workflow with explicit
 CPU/memory after the relevant source preflight. Local source/hash/manual
 checks of this note supply no numerical validation or M1 acceptance.
+
+## 6. Uniform slab temporal control
+
+The periodic box has sides $(1,3/4,3/4)$. Each transverse axis has
+three evenly spaced generators, and the initial longitudinal positions
+are $(1/16,5/16,11/16)$. The gas starts at rest with $\rho=1$,
+$p=1/2$, $\gamma=2$ and $B=(1,1,1)$. Uniform MHD leaves the signal
+speed in the centroid law at 2. Symmetry fixes the third column and
+the centre $x=3/16$ of the other two columns. If $d$ is their
+half-separation, their volume is $V=(1/2+d)/32$. The centroid offset
+of each moving column points away from the centre with magnitude
+$c=(1/2-3d)/4$.
+The exact scalar motion and inverse-speed quadrature are
+
+\[
+\dot d=\frac{c}{2\sqrt{V^{2/3}+c^2}},
+\qquad t(d)=\int_{1/8}^{d}\frac{2\sqrt{V(s)^{2/3}+c(s)^2}}{c(s)}\,ds.
+\]
+
+During the registered time $T=1/256$, $d$ stays in
+$[1/8,1/8+T/16]$. The speed is below $1/16$ there, since
+$V^{1/3}>0.26$ and $c\le 1/32$. For $g=V^{2/3}+c^2$ on the larger
+interval $[0.125,0.126]$ the bounds
+$0.26<\sqrt g<0.29$, $|g'|<0.128$, $|g''|<1.18$ and $c\ge0.0305$
+give
+
+\[
+\left|\left(2\sqrt g/c\right)''\right|
+\le \frac{|g''|}{c\sqrt g}
+ + \frac{|g'|^2}{2c g^{3/2}}
+ + \frac{2|g'||c'|}{c^2\sqrt g}
+ + \frac{4\sqrt g(c')^2}{c^3}
+ <32768.
+\]
+
+Use the composite midpoint rule with 1,024 subintervals for this time
+integral, with the corresponding second-derivative error bound and
+60-decimal-digit arithmetic. The independent reader bisects the
+enclosed travel time and converts any remaining time uncertainty to
+a position interval using the speed bound.
+
+Run the coupled midpoint solver with 1, 2, 4, 8 and 16 equal macro
+steps to $T$, each in its own REANA workflow. Require all nested
+intervals, stable cell identities and zero windings. The history
+generator error must stay within $10^{-5}$ of the smallest box side.
+The reference interval width must stay below $10^{-13}$ in code
+units to resolve the finest error. Uniform primitives and volumes
+from the observed columns must agree within $10^{-10}$. Require
+terminal generator convergence order at least 1.8 on each halving,
+using the lower coarse error and the upper fine error. Acquire and
+read the first case before the remaining four start. This is the
+smooth uniform slab slice of SM-STAGE. The full three-dimensional
+trajectory and topology controls remain separate.
+[Native slab driver](../../crates/mhd-vector-pot/examples/m2c-midpoint-slab.rs) ·
+[Independent scalar reference](../../benchmarks/m2/motion/review_midpoint_slab.py)
