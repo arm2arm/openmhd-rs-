@@ -1,0 +1,275 @@
+{
+  "archive": {
+    "bytes": 273406,
+    "members": {
+      "fixture16/catalog-receipt.json": {
+        "bytes": 908,
+        "sha256": "518eb817c8e3f19ec1750a5001d1498d3a5126774db18a7aaebf605fc957f99a"
+      },
+      "fixture16/catalog.txt": {
+        "bytes": 471363,
+        "sha256": "22bdfebbbf1ccb33f27e24a0f59194c74c03f4f0160ef310898b52d12939d51a"
+      },
+      "timing/late16geometry/input/case.json": {
+        "bytes": 1353,
+        "sha256": "c577a4169d042cc279489529cbe04760586466ddb7408b88e0520c9012985c3b"
+      },
+      "timing/late16geometry/input/catalog.txt.gz": {
+        "bytes": 131937,
+        "sha256": "1729f1c4e04d69f8d074e0658c2af8c9f2dad7b6e4d5098b2a7850c91f9e34c0"
+      },
+      "timing/late16geometry/input/run.py": {
+        "bytes": 2553,
+        "sha256": "cf95d0ded3786c988822d2d7723bf2ebc83c29fc379d0448c3aceec33412bf32"
+      },
+      "timing/late16geometry/inputs.json": {
+        "bytes": 865,
+        "sha256": "9ae3760659667a182d274a48dfdd16f56030714e704419ebf8f7f529b53472ed"
+      },
+      "timing/late16geometry/outputs/paired.json": {
+        "bytes": 7645,
+        "sha256": "b849c8de4f4f6a5e39ed59bb35ffa7ab9441816488e48c01f37e8a8a86479bdf"
+      },
+      "timing/late16geometry/reana.yaml": {
+        "bytes": 843,
+        "sha256": "c9f73f84225cec01346a15007dbcb059541fc88d54ee2b08022ef6ef26281e54"
+      },
+      "timing/late16geometry/result.json": {
+        "bytes": 437,
+        "sha256": "9d535a0ca82c3bbfe9ca88d12d003bcdbfe0c7114e5e1f86aba52f979024faf4"
+      },
+      "timing/late16geometry/terminal.json": {
+        "bytes": 235,
+        "sha256": "a5fbfca7a1b34695100b7f3fe321fca8228822637375e3cb740b17da4572dd75"
+      },
+      "timing/late16geometry/verified-start.json": {
+        "bytes": 348,
+        "sha256": "9e8e25859afefccefd0186e4cc25660ee72957f1c2c2d2342fa5fb851a4e42ac"
+      }
+    },
+    "name": "evidence-late16-parallel-prefix.tar.gz",
+    "sha256": "17184f582146f48a9d3ac4b1b4b24816b724c2b733fff3da1309ff4ea32690f3"
+  },
+  "builds": [],
+  "controls": {},
+  "previous_late8": {
+    "bytes": 75674,
+    "sha256": "068c92536c7b060bdc5f3066e07386872927ec23058ac0116784b182a65d65ad"
+  },
+  "scope": "late16-parallel-prefix",
+  "timing": {
+    "late16geometry": {
+      "case": {
+        "cap_count": 256,
+        "catalog_sha256": "22bdfebbbf1ccb33f27e24a0f59194c74c03f4f0160ef310898b52d12939d51a",
+        "child_timeout": 360,
+        "command": "calibrate-compact-cell-averages-residual-correction-v1",
+        "earlier_checkpoint_refusal": "a7588fdf-8934-4f72-bebb-c16fbdb69f69",
+        "fixture": "bbf38c5c-9e45-4dae-90c8-255dcf8ce0fd",
+        "fixture_receipt": {
+          "bytes": 908,
+          "sha256": "518eb817c8e3f19ec1750a5001d1498d3a5126774db18a7aaebf605fc957f99a"
+        },
+        "fixture_step": 128,
+        "programs": {
+          "baseline": {
+            "binary": "4146444aefc6668eff349bd0049c46abae6c41c5fef5725024e0c2970a45f631",
+            "build": "c3f16935-5cdc-48d7-892c-705d3ae6ad7d",
+            "source": "e41ac66389538eb7c8ab012ba7ab8767688eb9c5"
+          },
+          "candidate": {
+            "binary": "e276779e20209d1becadef24e9e4e91242c30935194f7e473f13db6900d5e16d",
+            "build": "b773c203-3f85-4632-bea7-bcbf4a3c289d",
+            "source": "4fef77d1e49dd36087974f77bc8b14f9ee084d5d"
+          }
+        },
+        "sequence": [
+          [
+            "baseline",
+            4
+          ],
+          [
+            "candidate",
+            4
+          ],
+          [
+            "candidate",
+            8
+          ],
+          [
+            "baseline",
+            8
+          ],
+          [
+            "baseline",
+            8
+          ],
+          [
+            "candidate",
+            8
+          ],
+          [
+            "candidate",
+            4
+          ],
+          [
+            "baseline",
+            4
+          ]
+        ],
+        "side": 16,
+        "start_step": 0,
+        "steps": 2,
+        "wave": "standing"
+      },
+      "complete": false,
+      "completed_prefix": {
+        "checkpoint_sha256_by_build": {
+          "baseline": "409595a0191680b1643ab367bbcd60fd8faa0da922274a4912a3ff28df44abc9",
+          "candidate": "768d7319154713cce69c4ede5b1efdcd340b7a7abe7ae0b35d3dc656a3c1ced3"
+        },
+        "equal_science": true,
+        "medians": {
+          "baseline-4": {
+            "tessellation_seconds": 237.403528007,
+            "wall_seconds": 354.092423601076
+          },
+          "candidate-4": {
+            "tessellation_seconds": 162.413867624,
+            "wall_seconds": 255.35914503177628
+          },
+          "candidate-8": {
+            "tessellation_seconds": 125.491629534,
+            "wall_seconds": 193.0549180591479
+          }
+        },
+        "observations": [
+          {
+            "initial_seconds": 99.05178534,
+            "label": "baseline",
+            "maximum_step": 2,
+            "maximum_step_seconds": 134.394578717,
+            "measured_native_seconds": 354.092423601076,
+            "medians": {
+              "geometry_operators": 4.2993798405,
+              "heun_advance": 4.272982075,
+              "path_preparation": 0.0010552995000000002,
+              "tessellation": 118.7017640035
+            },
+            "phase_seconds": [
+              {
+                "geometry_operators": 4.549129296,
+                "heun_advance": 5.132132393,
+                "path_preparation": 0.000552912,
+                "tessellation": 110.473969119
+              },
+              {
+                "geometry_operators": 4.049630385,
+                "heun_advance": 3.413831757,
+                "path_preparation": 0.001557687,
+                "tessellation": 126.929558888
+              }
+            ],
+            "summed_seconds": {
+              "geometry_operators": 8.598759681,
+              "heun_advance": 8.54596415,
+              "path_preparation": 0.0021105990000000003,
+              "tessellation": 237.403528007
+            },
+            "threads": 4
+          },
+          {
+            "initial_seconds": 78.921169336,
+            "label": "candidate",
+            "maximum_step": 2,
+            "maximum_step_seconds": 91.17936532200001,
+            "measured_native_seconds": 255.35914503177628,
+            "medians": {
+              "geometry_operators": 3.3022552110000003,
+              "heun_advance": 3.494466584,
+              "path_preparation": 0.0007148155,
+              "tessellation": 81.206933812
+            },
+            "phase_seconds": [
+              {
+                "geometry_operators": 3.552452722,
+                "heun_advance": 1.995115287,
+                "path_preparation": 0.000537719,
+                "tessellation": 79.281269795
+              },
+              {
+                "geometry_operators": 3.0520577,
+                "heun_advance": 4.993817881,
+                "path_preparation": 0.000891912,
+                "tessellation": 83.132597829
+              }
+            ],
+            "summed_seconds": {
+              "geometry_operators": 6.604510422000001,
+              "heun_advance": 6.988933168,
+              "path_preparation": 0.001429631,
+              "tessellation": 162.413867624
+            },
+            "threads": 4
+          },
+          {
+            "initial_seconds": 44.780496551,
+            "label": "candidate",
+            "maximum_step": 2,
+            "maximum_step_seconds": 82.99510307899999,
+            "measured_native_seconds": 193.0549180591479,
+            "medians": {
+              "geometry_operators": 4.599771272,
+              "heun_advance": 6.587163148,
+              "path_preparation": 0.0014232505,
+              "tessellation": 62.745814767
+            },
+            "phase_seconds": [
+              {
+                "geometry_operators": 4.527551968,
+                "heun_advance": 6.7647457509999995,
+                "path_preparation": 0.000719381,
+                "tessellation": 53.580224696
+              },
+              {
+                "geometry_operators": 4.671990576,
+                "heun_advance": 6.409580545,
+                "path_preparation": 0.00212712,
+                "tessellation": 71.911404838
+              }
+            ],
+            "summed_seconds": {
+              "geometry_operators": 9.199542544,
+              "heun_advance": 13.174326296,
+              "path_preparation": 0.002846501,
+              "tessellation": 125.491629534
+            },
+            "threads": 8
+          }
+        ],
+        "scientific_sha256": "21f8182b915319c770ee40c97da34f9ba4f35fa097835ae744f044fd1eb44296"
+      },
+      "timeout": {
+        "cpu_seconds": 874.9025640000001,
+        "label": "baseline",
+        "returncode": null,
+        "seconds": 360.18227880913764,
+        "threads": 8,
+        "timed_out": true
+      },
+      "workflow": {
+        "inputs": "9ae3760659667a182d274a48dfdd16f56030714e704419ebf8f7f529b53472ed",
+        "outputs": {
+          "paired.json": {
+            "bytes": 7645,
+            "sha256": "b849c8de4f4f6a5e39ed59bb35ffa7ab9441816488e48c01f37e8a8a86479bdf"
+          }
+        },
+        "spec": "c9f73f84225cec01346a15007dbcb059541fc88d54ee2b08022ef6ef26281e54",
+        "uuid": "0bf87c90-a281-4ed3-b25c-5ef605f4cec4",
+        "workflow": "openmhd-c02-tess-throughput-late16geometry-c577a4169d04.1"
+      }
+    }
+  },
+  "whole_C02": false
+}

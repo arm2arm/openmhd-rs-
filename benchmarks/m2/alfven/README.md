@@ -774,6 +774,13 @@ registered finest-grid limit of 2%. The independent four-grid reducer
 measured a finest-three order of 1.560 (standard error 0.415) against the
 minimum order of 1.8. [Native run and independent endpoint review](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/standing-n64/verification.json) · [Standing-wave ladder decision](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/regular-fixed-standing-ladder/verification.json)
 
+A read-only harmonic reduction of the four original standing-wave
+trajectories measured magnetic amplitude ratios of 0.96795 at $32^3$
+and 0.99231 at $64^3$. The phase lag changed from 0.02059 to 0.01975
+radians. At $64^3$ the phase component dominates the fitted mode error,
+with a relative nonmodal RMS of 0.00135. The independent ladder verdict
+remains failed. [Four harmonic fits and original trace identities](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/standing-harmonics/verification.json)
+
 ![Measured magnetic error and phase lag for oblique Alfvén waves on fixed 3D meshes](../../../docs/images/m2c_moving/fixed-wave-residual-correction.png)
 
 The figure uses the archived numerical reports and harmonic fits.
@@ -1696,6 +1703,13 @@ trials in the same eight-CPU allocation.
 | 8 | 22.50 s | 12.66 s | 33.23 s | 19.61 s |
 
 [Matched trials, exact controls and sealed state evidence](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-late8.json)
+
+On the stored $16^3$ step-128 geometry, the first four-thread pair
+reduced tessellation from 237.40 to 162.41 seconds and native time from
+354.09 to 255.36 seconds across two steps. The three completed trials
+matched every scientific stage word. The eight-thread baseline exceeded
+the 360-second child limit and stopped the eight-trial sequence after
+the first four attempts. [Completed trials and preserved timeout](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-late16-parallel-prefix.json)
 
 ### Stationary geometry reuse
 
