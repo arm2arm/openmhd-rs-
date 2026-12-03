@@ -868,7 +868,10 @@ and in the incident planes. The public exhaustive classifier retains
 its full minor inventory. Three REANA controls checked equality with
 its exact component endpoints and stage choices, certified outer
 pruning, and a compulsory weighted flux stage.
-[Vertex-basis controls](../../../tests/reference/m2c_oblique_wave/c02-face-basis-3398813e4e/verification.json)
+The 8³ replay again matched the whole original trace. This allocation
+measured 213 seconds and 42.0 MiB of peak child RSS with four threads.
+[Vertex-basis controls](../../../tests/reference/m2c_oblique_wave/c02-face-basis-3398813e4e/verification.json) ·
+[Exact replay](../../../tests/reference/m2c_oblique_wave/c02-face-basis-3398813e4e/replay.json)
 
 To prepare another capped interval, use
 `m2c-alfven metric-event-checkpoint WAVE CATALOG THREADS CAP_COUNT LEVEL OUTPUT`.

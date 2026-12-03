@@ -1,0 +1,42 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "returncode": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "returncode": 101,
+      "sha256": "a583d1221de3e2309bf4d4aca3cc2fa560386816b1315440ea0579b8a4100651"
+    }
+  ],
+  "error": "E0432: unresolved import galaxy_types in the C03 example",
+  "initial_cases_executed": 0,
+  "original_diagnostic": {
+    "bytes": 3752,
+    "sha256": "a583d1221de3e2309bf4d4aca3cc2fa560386816b1315440ea0579b8a4100651"
+  },
+  "repaired_source": "9af0e871b08a68e2c36f0747567b8de82b47611b",
+  "schema": "openmhd-c03-initial-build-failure-v1",
+  "source": "d4834487fa12f31fed583ec3f488593c99994279",
+  "status": "failed",
+  "workflow": "aa2eec47-d6d4-4132-936a-df38042d4166"
+}

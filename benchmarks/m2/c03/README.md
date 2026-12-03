@@ -42,6 +42,11 @@ Both steps run on REANA.
 [Native initializer](../../../crates/mhd-vector-pot/examples/m2c-c03-initial.rs) ·
 [Independent reader](review_c03_initial.py)
 
+The first REANA preflight passed formatting and stopped at a cell-ID
+import error during Clippy. The repaired example uses the cell-ID
+API exposed by the mesh crate.
+[Original preflight receipt](../../../tests/reference/m2c_c03_initial/build-d4834487fa-failure.json)
+
 C03 physical release follows C02 and B01. It requires a pinned
 independent constrained-transport reference with matched initial data,
 a refinement uncertainty study and frozen tolerances before the
