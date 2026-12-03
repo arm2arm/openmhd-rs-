@@ -1437,6 +1437,22 @@ accepted 128 steps, and the recorded stage solve counts spanned 85–88.
 These timings motivate profiling the moving geometry over a complete
 period. [Fixed-wave traces](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/coarse-n8-fixed-regular-rigid/verification.json) · [Rigid-wave traces](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/n8-jitter-rigid-lower-cap/verification.json)
 
+A paired REANA allocation ran the first four $8^3$ rigid jittered steps twice
+at each Rayon team size. Every invocation reproduced the stage words and
+checkpoint digest. The table gives medians across the two invocations.
+
+| Rayon threads | Median tessellation time per step | Four-step wall time including startup | Child CPU time |
+| ---: | ---: | ---: | ---: |
+| 1 | 17.59 s | 90.26 s | 87.98 s |
+| 4 | 8.80 s | 45.69 s | 105.45 s |
+| 8 | 7.60 s | 40.79 s | 107.31 s |
+
+Eight threads reduced wall time by 10.7% relative to four in that
+allocation. The complete timed fixed-mesh replay reproduced every native
+scientific output byte in 50.99 seconds, with 42.78 seconds in the Heun
+advance across all 128 steps.
+[Paired wall times, CPU times and full fixed replay](../../../tests/reference/m2c_oblique_wave/c02-rigid-thread-cost-20261203/verification.json)
+
 ### Stationary geometry reuse
 
 A fixed-mesh step can retain its validated geometry, polygon rates, curl,
