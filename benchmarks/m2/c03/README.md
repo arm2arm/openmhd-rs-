@@ -235,6 +235,42 @@ result is excluded from the conservative reference ladder.
 [Original nonpassing blast](../../../tests/reference/m2c_c03_initial/ct-refinement64-d8f140088d/blast/verification.json) ·
 [Athena++ equation of state at the pinned revision](https://github.com/PrincetonUniversity/athena/blob/209a9258ee158d1965557f1a5c4193101b704dd9/src/eos/adiabatic_mhd.cpp#L58-L76)
 
+### Matched blast ladder with half the CFL number
+
+The 64³ blast was repeated with two separate controls. HLLE donor-cell
+reconstruction at CFL 0.0625 passed in 323 cycles. The maximum
+normalized budget residual was $7.22\times10^{-14}$. Keeping
+linear reconstruction and halving the CFL number to 0.03125 also
+passed, in 732 cycles. Its maximum residual was
+$4.74\times10^{-14}$. Both controls reproduced the original
+cycle-zero table byte for byte. The smaller-CFL profile retains the
+original reconstruction order.
+[Donor-cell control](../../../tests/reference/m2c_c03_initial/ct-blast64-calibration-f46ddabbdf/donor/verification.json) ·
+[Linear half-CFL control](../../../tests/reference/m2c_c03_initial/ct-blast64-calibration-f46ddabbdf/linear-half-cfl/verification.json)
+
+All four matched linear HLLE grids reached $t=0.02$ with the
+same CFL number of 0.03125. Their minimum endpoint pressures were
+0.84623, 0.80586, 0.76137 and 0.78856. The coarser native REANA
+runs and their separate workspace reviews retained the original
+cycle-zero tables. The finest passing control was reused. A
+read-only reduction of the verified outputs measured pressure
+and magnetic-vector differences on each pair's coarser grid.
+
+| Grid pair | Pressure L1 | Magnetic vector L1 |
+| --- | ---: | ---: |
+| 8³ and 16³ | 0.80122 | 0.11124 |
+| 16³ and 32³ | 0.24461 | 0.07552 |
+| 32³ and 64³ | 0.14912 | 0.03788 |
+
+The 32³ to 64³ differences on the common 8³ grid were 0.10112 in
+pressure and 0.01497 in magnetic field. The independent blast
+reference ladder passes the budget and pressure checks. These
+differences quantify resolution sensitivity for the later moving
+Voronoi comparison.
+[Matched blast evidence and figure sources](../../../tests/reference/m2c_c03_initial/ct-blast-conservative-db7f8bffba/verification.json)
+
+![Blast pressure and vortex magnetic energy from the 32³ and 64³ Cartesian references, with their differences on the same grid](../../../tests/reference/m2c_c03_initial/ct-blast-conservative-db7f8bffba/reference-midplanes.png)
+
 ## Projecting a moving endpoint onto the comparison grid
 
 The remap independently rebuilds each periodic cell from its generator

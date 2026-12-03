@@ -1093,6 +1093,12 @@ $2.49\times10^{-13}$ across the two endpoints. Five of eight
 jittered comparisons have passing independent reviews.
 [Larger fixed travelling boost and source receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-jitter-travelling-large-boost-20261203/verification.json)
 
+The smaller fixed jittered standing-wave boost $(2,-1,0.5)$ passed
+with maximum normalized L1 difference $1.83\times10^{-14}$. Both
+fixed standing comparisons passed. Six of eight jittered
+pairs now have passing independent reviews.
+[Smaller fixed standing boost and source receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-jitter-standing-small-boost-20261203/verification.json)
+
 ### Stationary geometry reuse
 
 A fixed-mesh step can retain its validated geometry, polygon rates, curl,
