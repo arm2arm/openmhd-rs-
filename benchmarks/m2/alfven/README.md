@@ -1748,6 +1748,14 @@ every saved scientific state byte and the full numerical trace. Each
 checkpoint envelope kept its own source and executable fingerprints.
 [Matched trials, geometry controls and full-state comparison](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-shifted-cover.json)
 
+A floating-point distance filter rejected only pairs whose outward-rounded
+lower bound exceeded the exact cover limit's upper bound. All ten
+controls and the full $8^3$ saved-state comparison passed. At eight
+threads the median tessellation time changed from 3.60 to 3.47 seconds
+at $8^3$, and from 60.86 to 64.93 seconds at $16^3$. Median child CPU
+time changed by about 1% at both sizes. The development branch reverted
+the filter after the larger comparison. [Matched filter trials and exact saved-state check](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-distance-filter.json)
+
 ### Stationary geometry reuse
 
 A fixed-mesh step can retain its validated geometry, polygon rates, curl,
