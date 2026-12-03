@@ -785,6 +785,14 @@ review at cap $T/1024$. Magnetic errors at $T/512$ and $T/1024$ were
 the same executable and initial cell data.
 [Matched timestep and independent reviews](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/n32-fixed-standing-timestep-comparison/verification.json)
 
+The fixed travelling wave on its $32^3$ regular catalog also passed at
+both caps. The executable and starting snapshot matched byte for byte.
+Halving the cap changed the final magnetic error from 8.55222% to
+8.55499% of the wave amplitude, a relative change of 0.0323%. This
+measures timestep sensitivity on one grid. The spatial qualification
+uses the original finest-three order and $64^3$ error limits.
+[Travelling-wave comparison and independent reviews](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/n32-fixed-travelling-timestep-comparison/verification.json)
+
 ### Cost of the screened solve
 
 Each Krylov iteration in the screened induction solve applies the shared-face
