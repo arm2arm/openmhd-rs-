@@ -908,6 +908,11 @@ about 2 hours 16 minutes for a period. Future allocations for these rigid
 cases need timing from later in the trajectory.
 [Original timeout receipts and retained stage records](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter-walltime-20261203/verification.json)
 
+The original $32^3$ regular rigid travelling wave at cap $T/1024$ also
+reached the four-hour native limit. Its trace contains 788 complete
+intervals through $0.76953125T$.
+[Original tight-cap timeout receipt](../../../tests/reference/m2c_oblique_wave/c02-residual-n32-rigid-tightcap-walltime-20261203/verification.json)
+
 Matched initial four-step trials on that same $16^3$ mesh preserved all
 stage words. Median travelling-wave time changed from 150.08 to 140.46 s.
 Median standing-wave time changed from 474.85 to 490.03 s. Each wave used
@@ -1402,6 +1407,18 @@ bins.
 ### Measuring an evolved wave on its final mesh
 
 The full-period comparison reads both endpoint snapshots and every predictor and corrector from the native run. It checks the accepted timesteps, follows each persistent generator through its periodic crossings, and reconstructs the final Voronoi cells from the exported binary64 positions. The original bins still cover the box when the evolved sites leave some bins empty. The farthest corner of each original bin bounds the distance to its assigned evolved site. A common translation keeps this bound tight for rigid motion. The comparison checks cell volumes, centroids, outward polygon vertices and both incidences of each shared face. [Endpoint geometry](jitter_geometry.py) · [Evolution comparison](review_evolution.py)
+
+On the stationary regular catalog, the reader certifies all generator
+positions and IDs and constructs the six exact axial faces of each cube.
+For lattice displacement $h\boldsymbol m$ and any point in the cube,
+the remaining bisectors hold because
+$\sum_i |m_i| \leq \sum_i m_i^2$ for integer $m_i$. The same independent
+field, volume and oriented-face checks apply. The actual $8^3$ fixed
+travelling report matched byte for byte in four paired replays. Median
+review time fell from 4.52 to 2.04 seconds. Three additional REANA
+controls checked exact face cycles and Fourier enclosures, rejection of
+changed sites and the existing rigid endpoint.
+[Paired review timings and three exact controls](../../../tests/reference/m2c_oblique_wave/c02-fixed-cartesian-reviewer-20261203/verification.json)
 
 On each reconstructed cell the comparison integrates the oblique Fourier mode and shifts its phase to the recorded physical time. It measures the volume-weighted vector magnetic error relative to the wave amplitude, the centroid vector-potential error, three divergence diagnostics, gas budgets and mean field. For each mesh, motion, wave and timestep cap it fits the magnetic convergence order at 16, 32 and 64 cells per axis and reports its standard error. The registered gates require order at least 1.8 and finest relative error at most 0.02. [C02 specification](../../../docs/galaxy/MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies)
 

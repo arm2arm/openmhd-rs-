@@ -1,0 +1,127 @@
+{
+  "accepted_steps": 788,
+  "last_logged_predictor": 789,
+  "original": {
+    "complete": false,
+    "compressed": {
+      "bytes": 5769802,
+      "sha256": "17ce36e276c76b9001cdc8461615dd288b8e98cf780a7031670b828c45140844"
+    },
+    "observed": {
+      "case": {
+        "args": [
+          "evolve-compact-cell-averages-residual-correction-v1",
+          "travelling",
+          "catalog.txt",
+          "4",
+          "1024"
+        ],
+        "binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+        "build": "60a2b574-5eb3-4c89-9afb-6106b0ec87d8",
+        "cap_count": 1024,
+        "catalog_receipt_sha256": "4b33d822e67477861e72f2f1789739da3884cc53cdf2ed3384c07335e2482885",
+        "catalog_sha256": "502761fa7c7a9f66e46051aa712cf1fe340b97c4760aaf60f6f7820e397ebb20",
+        "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+        "memory": "16Gi",
+        "mesh": "regular",
+        "motion": "rigid",
+        "n": 32,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+        "threads": 4,
+        "wave": "travelling"
+      },
+      "counts": {
+        "CELL": 32768,
+        "END_SNAPSHOT": 1,
+        "FACE_RECONSTRUCTION": 788,
+        "POLYGON": 196608,
+        "SNAPSHOT": 1,
+        "STAGE": 1577,
+        "m2c-oblique-alfven-compact-cell-averages-residual-correction-v1": 1
+      },
+      "native_stdout_bytes": 79680161,
+      "parts": {
+        "stdout.part0000": {
+          "bytes": 700000,
+          "sha256": "53afdf33291b0a5c22ff9121bc35340a740b5d5c3dfc5fc3a8216fd30e7b3bda"
+        },
+        "stdout.part0001": {
+          "bytes": 700000,
+          "sha256": "da615fcc1cc4d4acf3ba558903a6ed5af4e15ea10a46e98ed28ef809489bcf1a"
+        },
+        "stdout.part0002": {
+          "bytes": 700000,
+          "sha256": "b16a2d8e1fd9ae14b591085c8e78824a82d1eab1f2327f0ded57907b84b19a3d"
+        },
+        "stdout.part0003": {
+          "bytes": 700000,
+          "sha256": "2398d682714600a7caa5113cd4bf4bc0dd349ee372593bea5797c6947501d15c"
+        },
+        "stdout.part0004": {
+          "bytes": 700000,
+          "sha256": "1838f6b2051694544b0c9ab80dcd317a33a6378e2ca228b90cce5af30580f419"
+        },
+        "stdout.part0005": {
+          "bytes": 700000,
+          "sha256": "a9d6f69351b011a0b065994cfbc364deca1711d1d527493f176a36d4cf2cda1a"
+        },
+        "stdout.part0006": {
+          "bytes": 700000,
+          "sha256": "6b8eb5bd2e99609cb98109168841f4696696cd9c166c53c79787a140fa044391"
+        },
+        "stdout.part0007": {
+          "bytes": 700000,
+          "sha256": "a5e1a2db3588374bebe0b7d1a66d109047ad8d567297cb8d5c44d46450d27c83"
+        },
+        "stdout.part0008": {
+          "bytes": 169802,
+          "sha256": "8cf90f32ef267c95001e6acafede68051adfe327d994eed5fd5493f59ee88450"
+        }
+      },
+      "peak_rss_kib": 2184388,
+      "returncode": null,
+      "seconds": 14400.189035960007,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ff4ccdadb1c14828f37103d61ca61fcaeff58908c4aec86846ce6705a5f59763",
+      "timed_out": true
+    },
+    "workflow": {
+      "inputs": "cc172f85c4489df33722e5144892d3924fcf52c50892199b16857f30776c7f56",
+      "outputs": {
+        "result.json": {
+          "bytes": 2701,
+          "sha256": "e13e9b5e6be298a9eb514b18ed5fe4276d3632b6cb1211405802a36acbf405fc"
+        },
+        "stderr.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "spec": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0",
+      "uuid": "111f538d-bb71-448b-9ebb-a8fa31ee8c2d",
+      "workflow": "openmhd-c02-residual-n32-1b9ec2160118.1"
+    }
+  },
+  "period_fraction": 0.7695312499999946,
+  "release": {
+    "inputs": "cc172f85c4489df33722e5144892d3924fcf52c50892199b16857f30776c7f56",
+    "observed_status": "queued",
+    "spec": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0",
+    "start_acknowledged": true,
+    "uuid": "111f538d-bb71-448b-9ebb-a8fa31ee8c2d",
+    "workflow": "openmhd-c02-residual-n32-1b9ec2160118.1"
+  },
+  "schema": "m2c-c02-native-walltime-prefix-v1",
+  "terminal": {
+    "id": "111f538d-bb71-448b-9ebb-a8fa31ee8c2d",
+    "name": "openmhd-c02-residual-n32-1b9ec2160118",
+    "status": "finished",
+    "version": 1,
+    "workflow": "openmhd-c02-residual-n32-1b9ec2160118.1"
+  },
+  "time": 0.20566587756541888,
+  "whole_C02": false
+}
