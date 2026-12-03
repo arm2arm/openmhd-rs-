@@ -334,3 +334,52 @@ intact. The endpoint geometry and regular sample grid alone
 therefore miss these changes. The accepted-path coverage gate and
 the failed temporal verdict still apply.
 [Native velocity words and independent clock replay](../../tests/reference/m2c_oblique_wave/c02-midpoint-rounded-layers-20261203/verification.json)
+
+A separate audit used the original second-step position and velocity words.
+It verified that the rounded coordinate layers stay ordered without a seam
+crossing over the interval. At every unsplit clock node the point set is
+therefore the same Cartesian product topology with its original 81 face
+keys. The audit rebuilt the 124 split clouds with the all-pairs supported
+geometry used by the physical stage. All 124 rebuilt successfully.
+The continuous certificate requires 157 keys, including 76 additional
+ones. The rounded clouds expose only 16 of those 76, even when every key
+is allowed to use the whole clock instead of its certified component.
+The independent reader reproduced the exact list of split nodes. A
+separate moving product control retained all 81 continuous keys.
+Increasing the number of clouds searched cannot supply a witness for any
+of the 60 absent keys on this registered path and clock.
+[Native audit and independent tick comparison](../../tests/reference/m2c_oblique_wave/c02-midpoint-clock-coverage-20261203/verification.json)
+
+### Rounded endpoint motion comparator
+
+The opt-in `midpoint-rounded-endpoint-frozen-path-v1` evaluates the same
+MF1 predictor and centroid regularization. For each lifted coordinate it
+selects the original rounded macro endpoint and constructs a new chord
+to that endpoint:
+
+```text
+x1 = RN(x0 + RN(H ν))
+ν_chord H = x1 - x0              (exact dyadic equality)
+x_chord(s) = x0 + s H ν_chord    (0 ≤ s ≤ 1)
+```
+
+The new path differs from the predictor's line at fraction $s$ by
+$s[x_1-(x_0+H\nu)]$. The endpoint difference is bounded coordinatewise by
+the sum of the half-ulp bounds of the two rounding operations. A chord
+speed outside binary64, or a drift that fails to replay the rounded
+endpoint words and winding, rejects the step. The trial starts from the
+accepted geometry and rebuilds all rates and the kinetic certificate with
+the chord speed. Each continuous component still needs its
+own admissible clock witness and physical exchange. The original profile
+and its failed verdict retain their original definitions.
+
+First run the two-macro-step manufactured slab, which reaches the interval
+that exhausted the original witness search. The independent reader must
+verify the recorded predicted and chord velocities, exact endpoint and
+rounding bounds, all 81 product faces, the three physical schedules and
+the original positivity, uniform-state, volume and history limits. After
+that pilot, run the remaining 1, 4, 8 and 16 counts in separate REANA
+workflows. The original lower order bound of 1.8 on each adjacent halving
+applies to the full new ladder. This experiment targets the uniform slab
+with dyadic macro intervals. General coupled and moving-target validation
+are separate.

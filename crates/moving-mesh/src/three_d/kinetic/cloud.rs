@@ -11,6 +11,15 @@ fn representable(value: &D) -> Result<f64> {
     Ok(x)
 }
 
+fn lifted_coordinate(site: Generator3, axis: usize, width: f64) -> Result<f64> {
+    let position = site.position[axis];
+    let image = site.winding.0[axis];
+    if image == 0 {
+        return Ok(position);
+    }
+    representable(&D::from_f64(position).add(&D::from_f64(width).mul(&exact_image(image))?)?)
+}
+
 fn recenter(lift: f64, anchor: f64, width: f64) -> Result<(f64, i64)> {
     let hi = anchor + width;
     if (anchor..hi).contains(&lift) {
@@ -71,15 +80,7 @@ pub fn frozen_periodic_cloud3(
             let mut site = cell.generator;
             for (k, w) in velocity[&site.id].into_iter().enumerate() {
                 let width = domain.width[k];
-                let old = site.winding.0[k];
-                let start = if old == 0 {
-                    site.position[k]
-                } else {
-                    representable(
-                        &D::from_f64(site.position[k])
-                            .add(&D::from_f64(width).mul(&exact_image(old))?)?,
-                    )?
-                };
+                let start = lifted_coordinate(site, k, width)?;
                 let displacement = w * elapsed;
                 let lift = start + displacement;
                 if !lift.is_finite() {
@@ -90,4 +91,101 @@ pub fn frozen_periodic_cloud3(
             Ok(site)
         })
         .collect()
+}
+
+/// Bind an affine trajectory to its proposed rounded endpoint in the same
+/// periodic lift. The exact chord speed must be binary64, and the separated
+/// drift and recentering must reproduce the proposed endpoint words.
+pub fn rounded_endpoint_velocities3(
+    original: &ValidatedGeometry3,
+    predicted: &BTreeMap<CellId, Vec3>,
+    duration: f64,
+) -> Result<BTreeMap<CellId, Vec3>> {
+    if !duration.is_finite() || duration <= 0. {
+        return Err(GeometryError3::InvalidTopology("rounded endpoint duration"));
+    }
+    let endpoint = frozen_periodic_cloud3(original, predicted, duration)?;
+    let widths = original.domain().width;
+    let mut velocity = BTreeMap::new();
+    for (cell, &end) in original.cells().iter().zip(&endpoint) {
+        let mut speed = [0.; 3];
+        for (axis, (component, width)) in speed.iter_mut().zip(widths).enumerate() {
+            let a = lifted_coordinate(cell.generator, axis, width)?;
+            let b = lifted_coordinate(end, axis, width)?;
+            let displacement = D::from_f64(b).sub(&D::from_f64(a))?;
+            *component = displacement.exact_quotient_f64(duration)?.ok_or(
+                GeometryError3::Unrepresentable("rounded endpoint chord speed"),
+            )?;
+        }
+        velocity.insert(end.id, speed);
+    }
+    let observed = frozen_periodic_cloud3(original, &velocity, duration)?;
+    if !endpoint.iter().zip(&observed).all(|(expected, actual)| {
+        expected.id == actual.id
+            && expected.winding == actual.winding
+            && expected.position.map(f64::to_bits) == actual.position.map(f64::to_bits)
+    }) {
+        return Err(GeometryError3::Unrepresentable(
+            "rounded endpoint cloud replay",
+        ));
+    }
+    Ok(velocity)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::three_d::{Domain3, HalfSpaceOracle3, Image3};
+    use galaxy_types::EntityId;
+
+    fn product(x: f64) -> ValidatedGeometry3 {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites = [0.25, 0.75].map(|y| Generator3 {
+            id: CellId::new(EntityId::new(1, u64::from(y > 0.5))),
+            position: [x, y, 0.5],
+            winding: Image3::ZERO,
+        });
+        HalfSpaceOracle3::build(domain, &sites).unwrap()
+    }
+
+    #[test]
+    fn rounded_endpoint_chord_keeps_the_layer_and_crosses_the_same_seam() {
+        let geometry = product(0.9375);
+        let motion = BTreeMap::from([
+            (geometry.cells()[0].generator.id, [1., 0., 0.]),
+            (
+                geometry.cells()[1].generator.id,
+                [f64::from_bits(1_f64.to_bits() + 1), 0., 0.],
+            ),
+        ]);
+        let duration = 3. / 32.;
+        let anchored = rounded_endpoint_velocities3(&geometry, &motion, duration).unwrap();
+        assert!(anchored.values().all(|v| *v == [1., 0., 0.]));
+        let cloud = frozen_periodic_cloud3(&geometry, &anchored, duration).unwrap();
+        assert!(
+            cloud
+                .iter()
+                .all(|g| g.position[0] == 0.03125 && g.winding == Image3([1, 0, 0]))
+        );
+    }
+
+    #[test]
+    fn rounded_endpoint_chord_rejects_a_nondyadic_speed() {
+        let geometry = product(0.5);
+        let motion = geometry
+            .cells()
+            .iter()
+            .map(|c| (c.generator.id, [2_f64.powi(-50), 0., 0.]))
+            .collect();
+        assert!(matches!(
+            rounded_endpoint_velocities3(&geometry, &motion, 3. / 32.),
+            Err(GeometryError3::Unrepresentable(
+                "rounded endpoint chord speed"
+            ))
+        ));
+    }
 }

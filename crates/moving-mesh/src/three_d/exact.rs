@@ -296,6 +296,30 @@ impl D {
         }
         Ok(result)
     }
+
+    /// Return the exact quotient if it has a finite binary64 representation.
+    pub(super) fn exact_quotient_f64(&self, denominator: f64) -> Result<Option<f64>> {
+        if !denominator.is_finite() || denominator <= 0. {
+            return Err(GeometryError3::InvalidTopology("positive dyadic divisor"));
+        }
+        let scale = Self::from_f64(denominator);
+        let divisor = u128::from(scale.words[0])
+            + (u128::from(scale.words.get(1).copied().unwrap_or(0)) << 32);
+        let mut quotient = self.clone();
+        quotient.exponent -= scale.exponent;
+        let mut remainder = 0;
+        for word in quotient.words.iter_mut().rev() {
+            let dividend = (remainder << 32) + u128::from(*word);
+            *word = (dividend / divisor) as u32;
+            remainder = dividend % divisor;
+        }
+        if remainder != 0 {
+            return Ok(None);
+        }
+        quotient.normalize();
+        let value = quotient.rounded_binary64()?;
+        Ok((Self::from_f64(value).cmp(&quotient)? == Ordering::Equal).then_some(value))
+    }
 }
 
 pub(crate) fn dot(a: &[D; 3], b: &[D; 3]) -> Result<D> {

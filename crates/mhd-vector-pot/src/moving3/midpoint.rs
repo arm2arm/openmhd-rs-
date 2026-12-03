@@ -10,7 +10,7 @@ use moving_mesh::three_d::{
     Generator3, GeometryEpoch3, ValidatedGeometry3, Vec3,
     kinetic::{
         clock::{DyadicClock3, StageTime3},
-        frozen_periodic_cloud3,
+        frozen_periodic_cloud3, rounded_endpoint_velocities3,
     },
     operator_mesh::CellId,
     sweeps::SharedSweeps3,
@@ -18,6 +18,24 @@ use moving_mesh::three_d::{
 use std::collections::BTreeMap;
 
 pub const PROFILE: &str = "midpoint-predicted-frozen-path-v1";
+pub const ROUNDED_ENDPOINT_PROFILE: &str = "midpoint-rounded-endpoint-frozen-path-v1";
+
+/// Select the continuous affine path after evaluating the same private predictor.
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+pub enum MidpointPath3 {
+    #[default]
+    PredictedVelocity,
+    RoundedEndpoint,
+}
+
+impl MidpointPath3 {
+    pub fn profile(self) -> &'static str {
+        match self {
+            Self::PredictedVelocity => PROFILE,
+            Self::RoundedEndpoint => ROUNDED_ENDPOINT_PROFILE,
+        }
+    }
+}
 
 /// SM1 with alpha=1/4, or the separately named alpha=0 control.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -40,6 +58,8 @@ pub struct MidpointPrediction3 {
     pub midpoint: PredictorState3,
     pub initial_velocity: BTreeMap<CellId, Vec3>,
     pub frozen_velocity: BTreeMap<CellId, Vec3>,
+    /// The applied chord speeds for the rounded endpoint path, when selected.
+    pub endpoint_anchored_velocity: Option<BTreeMap<CellId, Vec3>>,
     pub solve: SolveReport,
     pub max_gcl_residual: f64,
     pub mean_field: Vec3,
@@ -210,6 +230,7 @@ impl PeriodicMhd3 {
             },
             initial_velocity: base.velocity,
             frozen_velocity,
+            endpoint_anchored_velocity: None,
             solve: report.solve,
             max_gcl_residual: report.max_gcl_residual,
             mean_field: report.mean_field,
@@ -226,12 +247,45 @@ impl PeriodicMhd3 {
         clock: DyadicClock3,
         limits: CertifiedEventLimits3,
         law: MeshMotionLaw3,
+        record: impl FnMut(MidpointObservation3<'_>) -> Result<()>,
+        review: impl FnOnce(&MidpointPrediction3, &EventRefinementReport3, &PeriodicMhd3) -> Result<()>,
+    ) -> Result<MidpointRefinementReport3> {
+        self.review_and_commit_midpoint_path(
+            clock,
+            limits,
+            law,
+            MidpointPath3::PredictedVelocity,
+            record,
+            review,
+        )
+    }
+
+    /// Certify the selected continuous path and require the full physical branch
+    /// review. A rejected chord, certificate or branch leaves the state untouched.
+    pub fn review_and_commit_midpoint_path(
+        &mut self,
+        clock: DyadicClock3,
+        limits: CertifiedEventLimits3,
+        law: MeshMotionLaw3,
+        path: MidpointPath3,
         mut record: impl FnMut(MidpointObservation3<'_>) -> Result<()>,
         review: impl FnOnce(&MidpointPrediction3, &EventRefinementReport3, &PeriodicMhd3) -> Result<()>,
     ) -> Result<MidpointRefinementReport3> {
-        let prediction = self.midpoint_prediction(clock, law)?;
+        let mut prediction = self.midpoint_prediction(clock, law)?;
+        if path == MidpointPath3::RoundedEndpoint {
+            let duration = clock.stage(clock.ticks())?.elapsed_arg;
+            prediction.endpoint_anchored_velocity = Some(rounded_endpoint_velocities3(
+                self.geometry(),
+                &prediction.frozen_velocity,
+                duration,
+            )?);
+        }
         record(MidpointObservation3::Prediction(&prediction))?;
-        let mut trial = self.rebuild_midpoint_base(prediction.frozen_velocity.clone())?;
+        let velocity = prediction
+            .endpoint_anchored_velocity
+            .as_ref()
+            .unwrap_or(&prediction.frozen_velocity);
+        let mut trial = self.rebuild_midpoint_base(velocity.clone())?;
         let plan = trial.plan_certified_event_indexed_witnesses(clock, limits)?;
         record(MidpointObservation3::CertifiedPath(&plan))?;
         let physical = trial.review_and_commit_event_refinements(
