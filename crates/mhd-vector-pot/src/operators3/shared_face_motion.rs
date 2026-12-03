@@ -364,7 +364,7 @@ impl MovingSharedFaceCurl3 {
         partition: &moving_mesh::parallel::partition::Partition,
         layout: &L,
     ) -> Result<Vec<Vec3>, String> {
-        self.check(g, m)
+        self.check(g.geometry(), m)
             .and_then(|()| self.check_values(input))
             .map_err(|e| e.to_string())?;
         if partition.ranks() != layout.ranks() {
@@ -383,7 +383,7 @@ impl MovingSharedFaceCurl3 {
         partition: &moving_mesh::parallel::partition::Partition,
         layout: &L,
     ) -> Result<Vec<Vec3>, String> {
-        self.check(g, m)
+        self.check(g.geometry(), m)
             .and_then(|()| self.check_values(input))
             .map_err(|e| e.to_string())?;
         if partition.ranks() != layout.ranks() {
