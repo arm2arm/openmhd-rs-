@@ -19,10 +19,9 @@ Both coarse second windows independently passed all 258 intervals and
 same reviewed starting checkpoints for each wave.
 [First refinement and provenance](../tests/reference/m2c_oblique_wave/c02-deforming-first-window-256-512-20261203/verification.json) · [Second refinement and continuation inputs](../tests/reference/m2c_oblique_wave/c02-deforming-first-window-512-1024-20261203/verification.json) · [Second-window reviews and refined releases](../tests/reference/m2c_oblique_wave/c02-deforming-second-window-coarse-20261203/verification.json)
 
-The regular fixed travelling ladder at cap $T/(16N)$ passed its
+The original compact regular fixed travelling ladder at cap $T/(16N)$ passed its
 finest-three order at 2.243 and missed the 2% finest-field error gate.
 The 64³ endpoint error was 2.254% with zero recorded mean-field drift.
-That gate holds the long coupled C03 blast and vortex.
 [Retained ladder decision](../tests/reference/m2c_oblique_wave/c02-fixed-travelling-four-resolutions-20261203/verification.json)
 
 The finest harmonic fit measured a phase lag of 0.020835 radians.
@@ -49,9 +48,11 @@ passed the fixed $16^3$ full-period screen. Magnetic error fell from 50.51%
 to 49.12%, and phase lag fell from 0.319 to 0.203 radians. The same build
 passed the three native controls, including checkpoint replay. The
 independently reviewed fixed travelling $32^3$ error fell from 9.52% to
-8.55%, and phase lag fell from 0.05747 to 0.02486 radians. The $64^3$
-endpoint is still required for the registered convergence and finest-error
-decisions. [Physical review and registered ladder](../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/verification.json) · [Independent $32^3$ harmonic fit](../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/ladder-n32/verification.json)
+8.55%, and phase lag fell from 0.05747 to 0.02486 radians. The independent
+$64^3$ review measured 1.658% magnetic error after 1,025 steps. The regular
+fixed travelling ladder passed at cap $T/(16N)$ with order 2.444. Broader
+C02 accuracy and conservation gates still precede the long coupled C03
+blast and vortex. [Four-resolution measurement and decision](../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/regular-fixed-travelling-ladder/verification.json) · [Independent $32^3$ harmonic fit](../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/ladder-n32/verification.json)
 
 The same binary passed independent physical reviews for 14 $8^3$ and
 12 $16^3$ endpoints, including fixed jittered standing and travelling waves

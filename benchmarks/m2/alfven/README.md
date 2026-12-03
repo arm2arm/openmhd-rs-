@@ -750,9 +750,22 @@ mean-field checks. Its magnetic field error was 67.95%, compared with
 same checks, and its error fell from 9.52% to 8.55%. The independent
 magnetic harmonic fit measured 0.02486 radians of phase lag, down from
 0.05747 radians, and an amplitude ratio of 0.91586 versus 0.91975. The
-order fit still needs the $64^3$ result. [Coarsest reviewed endpoint](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/ladder-n8/verification.json) · [Measured $32^3$ endpoint and harmonic fit](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/ladder-n32/verification.json)
+four spatial levels used one frozen executable.
+[Coarsest reviewed endpoint](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/ladder-n8/verification.json) · [Measured $32^3$ endpoint and harmonic fit](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/ladder-n32/verification.json)
+
+At $64^3$, independent review passed all 2,050 stages and measured 1.658%
+magnetic error, below the 2% limit. The exact Cartesian cross-check
+reproduced the full review report byte for byte. The three finest grids gave order
+2.444 (standard error 0.045), clearing the 1.8 order requirement.
+The reducer passed the regular fixed travelling family at cap $T/(16N)$.
+The original compact profile measured 2.254%. Other C02 wave families
+require their own accuracy decisions.
+[Four-resolution decision, measurements and original workflows](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/regular-fixed-travelling-ladder/verification.json)
 
 ![Measured magnetic error and phase lag for oblique Alfvén waves on fixed 3D meshes](../../../docs/images/m2c_moving/fixed-wave-residual-correction.png)
+
+The figure uses the archived numerical reports and harmonic fits.
+[Plotting script](plot_fixed_wave_results.py)
 
 ### Coarse fixed and rigid wave matrix
 

@@ -1,6 +1,6 @@
 # OpenMHD-RS at a glance
 
-*Updated 28 November 2026.* [Illustrated progress report (PDF)](OVERVIEW.pdf) · [Recent figures](#recent-figures) · [Numerical method](#the-method)
+*Updated 3 December 2026.* [November illustrated progress report (PDF)](OVERVIEW.pdf) · [Recent figures](#recent-figures) · [Numerical method](#the-method)
 
 OpenMHD-RS is an independent implementation, in Rust, of the
 vector-potential moving-mesh method for ideal magnetohydrodynamics (MHD) of
@@ -18,7 +18,7 @@ The method evolves a vector potential **A** on a moving Voronoi mesh and obtains
 | M1 | Periodic fixed or rigidly translating 2.5D MHD, single process | **Accepted** for the named iterative profile. [214 fresh cases and 58 checks](../tests/reference/m1_final_acceptance/README.md) |
 | M2a | Static bounded and periodic 3D Voronoi geometry | **Accepted.** [Geometry decision and scope](../tests/reference/m2a_static_geometry/acceptance.json) |
 | M2b | Static 3D spatial operators, including the quadratic curl | **Accepted** under revision 2. [Operator decision](../tests/reference/m2b_static_operators/acceptance.json) |
-| M2c | Coupled MHD on moving 3D meshes | **In progress.** The translating and stationary helices converged with spatial orders 2.57 and 3.04 on deforming meshes. Coupled evolution through face topology changes and the 3D blast and vortex benchmarks remain open. [Field measurements](galaxy/M2C_SPATIAL_REFINEMENT.md#spatial-convergence) |
+| M2c | Coupled MHD on moving 3D meshes | **In progress.** The first C02 wave family passed at 1.658% magnetic error and order 2.44 on fixed Cartesian meshes. The translating and stationary helices converged with orders 2.57 and 3.04 on deforming meshes. Full-period moving waves and the 3D blast and vortex benchmarks remain open. [C02 results](#an-oblique-alfvén-wave-on-a-fixed-3d-mesh) · [Helix measurements](galaxy/M2C_SPATIAL_REFINEMENT.md#spatial-convergence) |
 | M3 | MPI ranks and Rayon threads | All 21 measured problem families matched serial output on one, two and four ranks. Alfvén-wave and gravity checkpoints resumed on a different rank count. [Parallel results](M3_PARALLEL_RESULTS.md) |
 | M4 | Refinement, local time steps and gravity | Direct collisionless gravity and a mesh-refinement visualization are implemented. Coupled adaptive MHD and local stepping remain open. [Roadmap](ROADMAP.md) |
 | M5 | Validation and release report | Scoped milestone reports are available. The full release remains open. [Validation plan](VALIDATION.md) |
@@ -82,6 +82,12 @@ The gas and magnetic potential evolved together to time 1/32. The relative L1 er
 ![Spatial error and timestep sensitivity for the two analytic magnetic fields on identical moving meshes](galaxy/results/m2c_stationary/9a77e38fee/comparison.png)
 
 With the fluid initially at rest, the double-harmonic field reached 0.522% error at 32³ against the stationary solution. Shifting the reference by the other run’s fluid velocity gave 19.6% error. The half-timestep run recovered the same phase distinction. [Stationary field, 3D plot and raw measurements](galaxy/M2C_STATIONARY_HELIX.md#measured-laboratory-frame-field) · [Illustrated comparison, page 29](OVERVIEW.pdf#page=29).
+
+### An oblique Alfvén wave on a fixed 3D mesh
+
+![Four-resolution magnetic convergence and measured travelling-wave phase lag with screened residual correction](images/m2c_moving/fixed-wave-residual-correction.png)
+
+After one full period on a fixed Cartesian grid, the screened residual correction reduced the $64^3$ magnetic error from 2.254% to 1.658%. The three finest grids gave convergence order 2.44 and the case passed both registered accuracy gates. The phase panel shows independently measured phase lags at $16^3$ and $32^3$. [Four-resolution results and workflow records](../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/regular-fixed-travelling-ladder/verification.json).
 
 ### Magnetic transport after one box crossing
 

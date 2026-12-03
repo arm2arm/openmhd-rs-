@@ -233,10 +233,11 @@ gas and the magnetic field on prescribed, smoothly deforming periodic meshes.
 [Centroid-motion figure and measured rates](docs/galaxy/M2C_CENTROID_RATES.md#measured-reana-results) ·
 [M2a geometry results](docs/galaxy/M2A_FINALIZATION_STATUS.md) · [3D motion and validation plan](docs/galaxy/MESH_3D_SPEC.md).
 
-The fixed $32^3$ travelling Alfvén wave measured 8.55% magnetic error with
-screened residual correction, down from 9.52% on the same grid. The
-$64^3$ result will determine whether this variant clears the 2% accuracy
-limit. [Independent wave reviews and harmonic measurements](benchmarks/m2/alfven/README.md#screened-residual-correction-for-the-compact-wave)
+The screened residual correction passed the full-period travelling Alfvén
+wave benchmark on a fixed Cartesian mesh. Independent reviews measured
+1.658% magnetic error at $64^3$, below the 2% limit, and convergence order
+2.44 from $16^3$ through $64^3$. The original compact profile reached
+2.254% on the finest grid. [Independent wave reviews and harmonic measurements](benchmarks/m2/alfven/README.md#screened-residual-correction-for-the-compact-wave)
 
 ![Measured magnetic error and phase lag for oblique Alfvén waves on fixed 3D meshes](docs/images/m2c_moving/fixed-wave-residual-correction.png)
 
