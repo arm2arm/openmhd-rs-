@@ -666,6 +666,25 @@ from 0.31896 to 0.69442 radians, and the velocity lag grew from 0.24324
 to 0.55153 radians. The comparison missed the full-period screen for
 finer runs. [Initial rates, full period and harmonic fit](../../../tests/reference/m2c_oblique_wave/c02-wide-center-compact-jump-20261203/verification.json)
 
+### Phase through the fixed travelling period
+
+The `--sample-phase` diagnostic records the magnetic field, velocity and
+the geometric, raw, screened and finite-volume target rates on the accepted
+fixed $16^3$ cells. It samples the initial state, steps 1, 2, 4 and 8,
+every sixteenth accepted step and the final state. The independent reader
+removes the sample rows and requires the ordinary period trace to match
+the archived raw bytes. It reconstructs the rotating analytic basis from
+the original initial cell averages and checks the initial and final
+mode fits against the separate harmonic review.
+
+The instantaneous phase rate is the imaginary part of the projected
+magnetic derivative divided by the current complex magnetic coefficient.
+The reader reports the contributions of the raw and screened rates and
+the phase rate implied by the conservative target. It also integrates the
+sampled rate errors by trapezoidal quadrature and records the actual
+phase change from the samples. These measurements locate when the lag
+accumulates in the two existing profiles.
+
 ### Cost of the screened solve
 
 Each Krylov iteration in the screened induction solve applies the shared-face

@@ -97,6 +97,28 @@ fn snapshot(
     Ok(())
 }
 
+fn phase_sample(out: &mut impl Write, sim: &PeriodicMhd3, step: usize) -> Result<()> {
+    let rate = sim.induction_rate_diagnostics()?;
+    write!(out, "PHASE_SAMPLE {step} {}", sim.cells().len())?;
+    words(out, [sim.time()])?;
+    for (i, cell) in sim.geometry().cells().iter().enumerate() {
+        write!(out, "PHASE_CELL {}", cell.generator.id.entity())?;
+        words(
+            out,
+            [cell.volume]
+                .into_iter()
+                .chain(sim.field()[i])
+                .chain(sim.primitives()[i].velocity)
+                .chain(rate.geometry[i])
+                .chain(rate.raw[i])
+                .chain(rate.correction[i])
+                .chain(rate.target[i]),
+        )?;
+    }
+    writeln!(out, "END_PHASE_SAMPLE {step}")?;
+    Ok(())
+}
+
 enum Selection<'a> {
     Initial,
     Evolve(u32, CoupledMethods3),
@@ -649,7 +671,12 @@ fn calibrate_compact(
     Ok(())
 }
 
-fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection<'_>) -> Result<()> {
+fn run(
+    wave: ObliqueWave3,
+    catalog_path: &str,
+    selection: Selection<'_>,
+    sample_phase: bool,
+) -> Result<()> {
     let catalog_text = fs::read_to_string(catalog_path)?;
     let catalog = motion_io::parse_catalog(&catalog_text).map_err(|e| e.to_string())?;
     if catalog
@@ -659,6 +686,17 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection<'_>) -> Resu
     {
         return Err(
             "supply prescribed finite mesh velocities and zero sound-speed placeholders".into(),
+        );
+    }
+    if sample_phase
+        && !(wave == ObliqueWave3::Travelling
+            && catalog.generators.len() == 16_usize.pow(3)
+            && catalog.flow.values().all(|p| p.velocity == [0.; 3])
+            && matches!(selection, Selection::Evolve(256, methods) if matches!(methods.face,
+                   FaceReconstruction3::CompactCellAverages | FaceReconstruction3::WideCenterCompactJump)))
+    {
+        return Err(
+            "phase sampling requires the matched 16-cubed fixed travelling-wave comparison".into(),
         );
     }
     let boost = match selection {
@@ -815,6 +853,9 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection<'_>) -> Resu
             .chain(sim.conservation_scales()),
     )?;
     snapshot(&mut out, &sim, wave, 0, boost)?;
+    if sample_phase {
+        phase_sample(&mut out, &sim, 0)?;
+    }
     let Some(count) = caps else {
         return Ok(());
     };
@@ -882,6 +923,9 @@ fn run(wave: ObliqueWave3, catalog_path: &str, selection: Selection<'_>) -> Resu
             let [old, predictor] = report.face_reconstruction_fallbacks;
             writeln!(out, "FACE_RECONSTRUCTION {step} {old} {predictor}")?;
         }
+        if sample_phase && ([1, 2, 4, 8].contains(&step) || step % 16 == 0 || sim.time() == end) {
+            phase_sample(&mut out, &sim, step)?;
+        }
     }
     if sim.time().to_bits() != end.to_bits() {
         return Err("C02 did not reach the common represented final time".into());
@@ -900,8 +944,10 @@ fn metric_window_args(count: &str, level: &str) -> Result<(u32, u8)> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    let sample_phase = args.first().is_some_and(|arg| arg == "--sample-phase");
+    let args = &args[usize::from(sample_phase)..];
     let (wave, catalog, threads, selection) =
-        match args.as_slice() {
+        match args {
             [mode, wave, catalog, threads] if mode == "initial" => {
                 (wave, catalog, threads, Selection::Initial)
             }
@@ -1017,7 +1063,7 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, selection)
             }
             _ => return Err(
-                "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1, induction-blended-cell-averages-v1, induction-wide-center-compact-jump-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Metric-event-step and metric-event-window take CAP_COUNT LEVEL. Metric-event-checkpoint takes CAP_COUNT LEVEL OUTPUT, and metric-event-resume takes CAP_COUNT LEVEL INPUT OUTPUT. Calibrate-compact-cell-averages-v1 takes CAP_COUNT STEPS. Evolve-compact-cell-averages-boost-v1 takes CAP_COUNT BOOST"
+                "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1, induction-blended-cell-averages-v1, induction-wide-center-compact-jump-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Prefix the matched fixed travelling comparison with --sample-phase to record accepted-time mode data. Metric-event-step and metric-event-window take CAP_COUNT LEVEL. Metric-event-checkpoint takes CAP_COUNT LEVEL OUTPUT, and metric-event-resume takes CAP_COUNT LEVEL INPUT OUTPUT. Calibrate-compact-cell-averages-v1 takes CAP_COUNT STEPS. Evolve-compact-cell-averages-boost-v1 takes CAP_COUNT BOOST"
                     .into(),
             ),
         };
@@ -1026,6 +1072,8 @@ fn main() -> Result<()> {
         "standing" => ObliqueWave3::Standing,
         _ => return Err("expected travelling or standing".into()),
     };
-    moving_mesh::parallel::with_threads(threads.parse()?, || run(wave, catalog, selection))??;
+    moving_mesh::parallel::with_threads(threads.parse()?, || {
+        run(wave, catalog, selection, sample_phase)
+    })??;
     Ok(())
 }
