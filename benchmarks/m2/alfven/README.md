@@ -967,7 +967,7 @@ about 2 hours 16 minutes for a period. Future allocations for these rigid
 cases need timing from later in the trajectory.
 [Original timeout receipts and retained stage records](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter-walltime-20261203/verification.json)
 
-A checkpointed continuation reproduced all 52 accepted stages of the
+A checkpointed continuation reproduced all 52 accepted steps of the
 original jittered rigid standing prefix, then reached $T$ in 257 steps
 across nine workflows. The independent physical review passed all six
 checks over 514 Heun stages. Its final magnetic error was 62.16% of the
@@ -1763,7 +1763,7 @@ at $8^3$, and from 60.86 to 64.93 seconds at $16^3$. Median child CPU
 time changed by about 1% at both sizes. The development branch reverted
 the filter after the larger comparison. [Matched filter trials and exact saved-state check](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-distance-filter.json)
 
-### Parallel shared-face checks
+### Parallel shared-face experiment
 
 The indexed tessellator stages matched owner polygons in bounded batches.
 Each exact polygon comparison can run on a separate Rayon worker. Face
@@ -1776,6 +1776,11 @@ $8^3$ mesh, median tessellation time was 3.55 seconds before the change
 and 3.60 seconds afterward. The scientific stage records and a separate
 saved-state comparison with the original build agreed byte for byte.
 [Build, exact controls, paired timing and saved-state evidence](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-parallel-face-pairing-late8.json)
+
+The two-step $16^3$ trials raised median tessellation time from 61.23 to
+68.77 seconds and median native time from 116.01 to 131.59 seconds.
+Median child CPU time rose from 359.64 to 372.43 seconds. The development
+branch reverted this experiment. [Four matched $16^3$ trials](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-parallel-face-pairing-late16.json)
 
 ### Stationary geometry reuse
 
