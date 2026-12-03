@@ -95,36 +95,41 @@ impl ScreenedCurl {
             method,
         })
     }
+    fn curl_row(&self, x: &[Vec3], i: usize) -> Vec3 {
+        self.rows[i]
+            .iter()
+            .fold([0.; 3], |s, &(j, g)| add(s, cross(g, x[j])))
+    }
     fn curl(&self, x: &[Vec3]) -> Vec<Vec3> {
-        moving_mesh::parallel::map_indexed(self.rows.len(), CELL_GRAIN, |i| {
-            self.rows[i]
-                .iter()
-                .fold([0.; 3], |s, &(j, g)| add(s, cross(g, x[j])))
+        parallel::map_indexed(self.rows.len(), CELL_GRAIN, |i| self.curl_row(x, i))
+    }
+    fn dual_column(&self, weighted: &[Vec3], j: usize) -> Vec3 {
+        self.transpose[j].iter().fold([0.; 3], |sum, &[i, term]| {
+            let i = i as usize;
+            add(sum, cross(weighted[i], self.rows[i][term as usize].1))
         })
     }
     fn dual(&self, x: &[Vec3]) -> Vec<Vec3> {
-        let weighted = moving_mesh::parallel::map_indexed(self.rows.len(), CELL_GRAIN, |i| {
+        let weighted = parallel::map_indexed(self.rows.len(), CELL_GRAIN, |i| {
             x[i].map(|b| self.volumes[i] * b)
         });
-        moving_mesh::parallel::map_indexed(self.transpose.len(), CELL_GRAIN, |j| {
-            self.transpose[j].iter().fold([0.; 3], |sum, &[i, term]| {
-                let i = i as usize;
-                add(sum, cross(weighted[i], self.rows[i][term as usize].1))
-            })
+        parallel::map_indexed(self.transpose.len(), CELL_GRAIN, |j| {
+            self.dual_column(&weighted, j)
         })
     }
-    fn normal(&self, x: &[Vec3]) -> Vec<Vec3> {
-        self.dual(&self.curl(x))
-            .into_iter()
-            .enumerate()
-            .map(|(i, y)| std::array::from_fn(|k| y[k] + self.diagonal[i][k] * x[i][k]))
-            .collect()
+    fn normal_into(&self, x: &[Vec3], weighted: &mut [Vec3], output: &mut [Vec3]) {
+        parallel::fill_indexed(weighted, CELL_GRAIN, |i| {
+            self.curl_row(x, i).map(|b| self.volumes[i] * b)
+        });
+        parallel::fill_indexed(output, CELL_GRAIN, |i| {
+            let y = self.dual_column(weighted, i);
+            std::array::from_fn(|k| y[k] + self.diagonal[i][k] * x[i][k])
+        });
     }
-    fn precondition(&self, x: &[Vec3]) -> Vec<Vec3> {
-        x.iter()
-            .zip(&self.diagonal)
-            .map(|(r, d)| std::array::from_fn(|k| if d[k] == 0. { 0. } else { r[k] / d[k] }))
-            .collect()
+    fn precondition_into(&self, x: &[Vec3], output: &mut [Vec3]) {
+        for ((slot, r), d) in output.iter_mut().zip(x).zip(&self.diagonal) {
+            *slot = std::array::from_fn(|k| if d[k] == 0. { 0. } else { r[k] / d[k] });
+        }
     }
     pub(super) fn correction(
         &self,
@@ -183,10 +188,14 @@ impl ScreenedCurl {
             ));
         }
         let mut r = b.clone();
-        let mut p = self.precondition(&r);
+        let mut p = vec![[0.; 3]; b.len()];
+        let mut z = vec![[0.; 3]; b.len()];
+        let mut weighted = vec![[0.; 3]; b.len()];
+        let mut hp = vec![[0.; 3]; b.len()];
+        self.precondition_into(&r, &mut p);
         let mut rz = inner(&r, &p);
         for iterations in 1..=24 * b.len() {
-            let hp = self.normal(&p);
+            self.normal_into(&p, &mut weighted, &mut hp);
             let curvature = inner(&p, &hp);
             if !(curvature.is_finite() && curvature > 0. && rz.is_finite() && rz > 0.) {
                 return Err("invalid screened induction curvature".into());
@@ -197,13 +206,11 @@ impl ScreenedCurl {
                 r[i] = axpy(r[i], -alpha, hp[i]);
             }
             if inner(&r, &r).sqrt() <= 1e-11 * norm {
-                let residual: Vec<_> = self
-                    .normal(&x)
-                    .into_iter()
-                    .zip(&b)
-                    .map(|(h, &rhs)| sub(rhs, h))
-                    .collect();
-                let true_residual = inner(&residual, &residual).sqrt() / norm;
+                self.normal_into(&x, &mut weighted, &mut hp);
+                for (value, &rhs) in hp.iter_mut().zip(&b) {
+                    *value = sub(rhs, *value);
+                }
+                let true_residual = inner(&hp, &hp).sqrt() / norm;
                 if !true_residual.is_finite() || true_residual > 1e-9 {
                     return Err("screened induction true residual exceeds tolerance".into());
                 }
@@ -216,9 +223,9 @@ impl ScreenedCurl {
                     },
                 ));
             }
-            let z = self.precondition(&r);
+            self.precondition_into(&r, &mut z);
             let next = inner(&r, &z);
-            for (direction, v) in p.iter_mut().zip(z) {
+            for (direction, &v) in p.iter_mut().zip(&z) {
                 *direction = axpy(v, next / rz, *direction);
             }
             rz = next;
@@ -288,6 +295,18 @@ mod tests {
                 assert_eq!(words(&threaded.diagonal), words(&cached.diagonal));
                 assert_eq!(words(&threaded.dual(&input)), words(&scatter));
                 assert_eq!(words(&threaded.curl(&input)), words(&serial_curl));
+                let expected: Vec<_> = cached
+                    .dual(&serial_curl)
+                    .into_iter()
+                    .enumerate()
+                    .map(|(i, y)| {
+                        std::array::from_fn(|k| y[k] + cached.diagonal[i][k] * input[i][k])
+                    })
+                    .collect();
+                let mut weighted = vec![[f64::NAN; 3]; input.len()];
+                let mut normal = vec![[f64::NAN; 3]; input.len()];
+                threaded.normal_into(&input, &mut weighted, &mut normal);
+                assert_eq!(words(&normal), words(&expected));
                 let (correction, report) = threaded.correction(&input, 1. / 32.).unwrap();
                 assert_eq!(words(&correction), words(&serial_correction));
                 assert_eq!(report.iterations, serial_report.iterations);

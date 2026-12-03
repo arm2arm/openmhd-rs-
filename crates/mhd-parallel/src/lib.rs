@@ -57,6 +57,25 @@ pub fn map_indexed<T: Send>(
     }
 }
 
+/// Write one independent result per index into caller-owned storage.
+pub fn fill_indexed<T: Send>(
+    output: &mut [T],
+    min_grain: std::num::NonZeroUsize,
+    work: impl Fn(usize) -> T + Sync + Send,
+) {
+    if team_size() > 1 {
+        output
+            .par_iter_mut()
+            .with_min_len(min_grain.get())
+            .enumerate()
+            .for_each(|(i, slot)| *slot = work(i));
+    } else {
+        for (i, slot) in output.iter_mut().enumerate() {
+            *slot = work(i);
+        }
+    }
+}
+
 /// Compute independent entries concurrently; commit in ascending ordinal
 /// order with bounded temporary storage. The one-thread path streams directly.
 pub fn visit_ordered<T: Send, E>(
