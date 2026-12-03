@@ -109,18 +109,26 @@ impl D {
         r
     }
 
-    fn shifted(&self, exponent: i32) -> Result<Vec<u32>> {
-        if self.sign == 0 {
-            return Ok(Vec::new());
-        }
-        let bits = usize::try_from(self.exponent - exponent)
-            .map_err(|_| GeometryError3::ResourceLimit("dyadic exponent alignment"))?;
+    fn shifted_layout(&self, exponent: i32) -> Result<(usize, usize, usize)> {
+        let bits = self
+            .exponent
+            .checked_sub(exponent)
+            .and_then(|bits| usize::try_from(bits).ok())
+            .ok_or(GeometryError3::ResourceLimit("dyadic exponent alignment"))?;
         let whole = bits / 32;
         let shift = bits % 32;
         let length = self.words.len() + whole + usize::from(shift != 0);
         if length > MAX_WORDS {
             return Err(GeometryError3::ResourceLimit("dyadic words"));
         }
+        Ok((whole, shift, length))
+    }
+
+    fn shifted(&self, exponent: i32) -> Result<Vec<u32>> {
+        if self.sign == 0 {
+            return Ok(Vec::new());
+        }
+        let (whole, shift, length) = self.shifted_layout(exponent)?;
         let mut result = vec![0; length];
         for (i, value) in self.words.iter().enumerate() {
             result[i + whole] |= *value << shift;
@@ -219,7 +227,59 @@ impl D {
     }
 
     pub fn cmp(&self, other: &Self) -> Result<Ordering> {
-        Ok(self.sub(other)?.sign.cmp(&0))
+        if self.sign == 0 || other.sign == 0 {
+            return Ok(self.sign.cmp(&other.sign));
+        }
+        // Opposite signs previously formed a magnitude sum. Keep its exact
+        // limb-budget check, including a possible carry into another word.
+        if self.sign != other.sign {
+            return Ok(self.sub(other)?.sign.cmp(&0));
+        }
+        let magnitude = if self.exponent == other.exponent {
+            self.words
+                .len()
+                .cmp(&other.words.len())
+                .then_with(|| self.words.iter().rev().cmp(other.words.iter().rev()))
+        } else {
+            let exponent = self.exponent.min(other.exponent);
+            let (left_words, left_bits, left_len) = self.shifted_layout(exponent)?;
+            let (right_words, right_bits, right_len) = other.shifted_layout(exponent)?;
+            let top = |value: &Self| i64::from(value.exponent) + value.significant_bits() as i64;
+            top(self).cmp(&top(other)).then_with(|| {
+                let length = left_len.max(right_len);
+                self.aligned_words(left_words, left_bits, length)
+                    .cmp(other.aligned_words(right_words, right_bits, length))
+            })
+        };
+        Ok(if self.sign < 0 {
+            magnitude.reverse()
+        } else {
+            magnitude
+        })
+    }
+
+    // Visit the virtual shifted limbs from high to low. The unshifted
+    // significand stays in its original allocation.
+    fn aligned_words(
+        &self,
+        whole: usize,
+        bits: usize,
+        length: usize,
+    ) -> impl Iterator<Item = u32> + '_ {
+        (0..length).rev().map(move |index| {
+            let Some(index) = index.checked_sub(whole) else {
+                return 0;
+            };
+            let current = self.words.get(index).copied().unwrap_or(0);
+            if bits == 0 {
+                return current;
+            }
+            let lower = index
+                .checked_sub(1)
+                .and_then(|index| self.words.get(index).copied())
+                .unwrap_or(0);
+            (current << bits) | (lower >> (32 - bits))
+        })
     }
 
     fn significant_bits(&self) -> usize {
@@ -402,6 +462,44 @@ impl Point {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn aligned_comparison_matches_subtraction_at_limb_boundaries() {
+        let unit = D::one();
+        let mut values = vec![D::zero(), unit.clone(), unit.neg()];
+        for exponent in [-1, -31, -32, -33, -63, -64, -1074] {
+            let epsilon = D::from_f64(if exponent == -1074 {
+                f64::from_bits(1)
+            } else {
+                2_f64.powi(exponent)
+            });
+            let difference = unit.sub(&epsilon).unwrap();
+            let sum = unit.add(&epsilon).unwrap();
+            values.extend([
+                epsilon.clone(),
+                epsilon.neg(),
+                difference.clone(),
+                difference.neg(),
+                sum.clone(),
+                sum.neg(),
+            ]);
+        }
+        for exponent in [32 * MAX_WORDS - 32, 32 * MAX_WORDS - 31, 32 * MAX_WORDS] {
+            let mut large = unit.clone();
+            large.exponent = exponent as i32;
+            values.push(large.neg());
+            values.push(large);
+        }
+        for left in &values {
+            for right in &values {
+                assert_eq!(
+                    left.cmp(right),
+                    left.sub(right).map(|difference| difference.sign().cmp(&0)),
+                    "{left:?} versus {right:?}"
+                );
+            }
+        }
+    }
 
     #[test]
     fn dyadic_binary64_rounding_keeps_ties_sticky_bits_and_subnormals() {
