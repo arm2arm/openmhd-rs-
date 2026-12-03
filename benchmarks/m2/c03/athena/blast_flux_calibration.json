@@ -1,0 +1,66 @@
+{
+  "case_seconds": 120,
+  "cases": {
+    "hlld-donor": {
+      "cfl_number": "0.0625",
+      "end_time": "0.02",
+      "fixture": "periodic-blast-v1",
+      "flux": "hlld",
+      "input": {
+        "bytes": 464,
+        "sha256": "26ea151f80e3d026a4de2f93c8203a67dfc5d4eb61d999c8ebea10b2d426e2e7"
+      },
+      "xorder": 1
+    },
+    "hlle-donor": {
+      "cfl_number": "0.0625",
+      "end_time": "0.02",
+      "fixture": "periodic-blast-v1",
+      "flux": "hlle",
+      "input": {
+        "bytes": 464,
+        "sha256": "26ea151f80e3d026a4de2f93c8203a67dfc5d4eb61d999c8ebea10b2d426e2e7"
+      },
+      "xorder": 1
+    },
+    "hlle-linear": {
+      "cfl_number": "0.0625",
+      "end_time": "0.02",
+      "fixture": "periodic-blast-v1",
+      "flux": "hlle",
+      "input": {
+        "bytes": 464,
+        "sha256": "a127699b14cb7a1a38d4874ae57e4e9bbf45b634778e9bb9732b388d62ba122a"
+      },
+      "xorder": 2
+    }
+  },
+  "full_C03": false,
+  "hlle_build": {
+    "cpu_threads": 4,
+    "memory": "8Gi",
+    "timeout_seconds": 1740
+  },
+  "n": 8,
+  "original_input": {
+    "bytes": 462,
+    "sha256": "a71ad8713dee9b2bc98ea4e653697e7538e71a6bd3ffdf6dc1e09ede6736e5bf"
+  },
+  "pass_conditions": {
+    "all_material_budget_residuals_at_most": 1e-10,
+    "initial_table_matches": true,
+    "native_minimum_pressure_strictly_above": 3.469446951953614e-18,
+    "pressure_l1_change_strictly_above": 0.0
+  },
+  "prior_target_time_plan": {
+    "bytes": 1573,
+    "sha256": "433e0eb58e07d6277dcd865bc34f34376e60f3c1ef77791f97138d720815d58a"
+  },
+  "prior_target_time_revision": "563833d7073359d93c410319f994ee016e4069f9",
+  "schema": "openmhd-c03-ct-blast-riemann-reconstruction-calibration-v1",
+  "workflow": {
+    "cpu_threads": 1,
+    "memory": "4Gi",
+    "timeout_seconds": 300
+  }
+}

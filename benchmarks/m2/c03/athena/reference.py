@@ -46,7 +46,7 @@ def invoke(argv, cwd, out, seconds):
     return dict(argv=argv, seconds=time.monotonic() - start, **status)
 
 
-def build(inputs, threads):
+def build(inputs, threads, flux="hlld"):
     provenance = json.loads((inputs / "source.json").read_bytes())
     prefix = "athena-" + REVISION
     package = inputs / "athena.tar.gz"
@@ -78,7 +78,7 @@ def build(inputs, threads):
     commands = [
         (["g++", "--version"], 60),
         ([sys.executable, "configure.py", "--prob=c03", "--coord=cartesian", "--eos=adiabatic",
-          "-b", "--flux=hlld", "--cxx=g++"], 120),
+          "-b", f"--flux={flux}", "--cxx=g++"], 120),
         (["make", "-j", str(threads)], 1500),
     ]
     results = []
@@ -109,6 +109,10 @@ def prepare_run(inputs, selected, directory):
     build_receipt = json.loads(verified(inputs / "build.json", selected["build"]))
     if build_receipt["schema"] != BUILD or build_receipt["upstream"]["revision"] != REVISION:
         raise ValueError("unexpected CT reference build")
+    if "flux" in selected:
+        configure = build_receipt["commands"][1]["argv"]
+        if [arg for arg in configure if arg.startswith("--flux=")] != [f"--flux={selected['flux']}"]:
+            raise ValueError("the executable uses a different CT Riemann solver")
     binary = build_receipt["binary"]
     program = verified(inputs / "program.gz", binary["compressed"])
     plain = gzip.decompress(program)
@@ -237,9 +241,12 @@ def main():
     parser.add_argument("task", choices=("build", "initial", "probe", "evolve"))
     parser.add_argument("inputs", type=Path)
     parser.add_argument("--threads", type=int, default=4, choices=(1, 2, 4))
+    parser.add_argument("--flux", choices=("hlld", "hlle"))
     args = parser.parse_args()
+    if args.flux is not None and args.task != "build":
+        parser.error("--flux selects the solver at build time")
     if args.task == "build":
-        build(args.inputs, args.threads)
+        build(args.inputs, args.threads, args.flux or "hlld")
     elif args.task == "initial":
         initial(args.inputs)
     else:
