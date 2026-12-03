@@ -11,9 +11,11 @@ standing and travelling deforming waves completed the 512- and
 1,024-step refinements of their first checkpointed window. Both
 256-to-512-step comparisons passed. Both original 1,024-step reviews
 passed all 3,036 compulsory witnesses. The read-only collector recovered
-each compact record on its original workflow. The 512-to-1,024-step pair
-comparisons control the next-window release.
-[Paired comparisons and provenance](../tests/reference/m2c_oblique_wave/c02-deforming-first-window-256-512-20261203/verification.json)
+each compact record on its original workflow. Both 512-to-1,024-step
+comparisons passed. The largest scaled signed flux difference, including
+the clock bound, was $2.714\times10^{-6}$ against the $10^{-4}$ limit.
+Both second windows started from their reviewed finest checkpoint.
+[First refinement and provenance](../tests/reference/m2c_oblique_wave/c02-deforming-first-window-256-512-20261203/verification.json) · [Second refinement and continuation inputs](../tests/reference/m2c_oblique_wave/c02-deforming-first-window-512-1024-20261203/verification.json)
 
 The regular fixed travelling ladder at cap $T/(16N)$ passed its
 finest-three order at 2.243 and missed the 2% finest-field error gate.

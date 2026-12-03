@@ -1264,11 +1264,24 @@ face/time bins. The largest scaled absolute-net exchange difference,
 including the clock bound, was $2.55\times10^{-6}$ for the standing wave
 and $3.43\times10^{-6}$ for the travelling wave, below the registered
 $10^{-4}$ limit. The final gas and magnetic differences also passed.
-Both original 1,024-step independent reviews then passed all 3,036
-compulsory face witnesses. The compact records were recovered by digest
-and feed the two 512-to-1,024-step comparisons.
+Both original 1,024-step independent reviews passed all 3,036 compulsory
+face witnesses. The compact records recovered by digest supplied the two
+512-to-1,024-step comparisons. Each covered 3,222,312 face/time bins and
+passed. The largest scaled signed flux, final gas and final magnetic
+differences all stayed below the registered $10^{-4}$ limit.
+
+| Wave | Signed exchange with clock bound | Final gas | Final magnetic vector |
+|---|---:|---:|---:|
+| Standing | $2.011\times10^{-6}$ | $2.051\times10^{-6}$ | $2.340\times10^{-7}$ |
+| Travelling | $2.714\times10^{-6}$ | $2.589\times10^{-6}$ | $1.824\times10^{-7}$ |
+
+Both second-window workflows started from the reviewed 1,024-step endpoint
+at $T/128$, after the two adjacent comparisons for each wave passed. They
+use the original binary, generator catalog and step controller. The
+full-period wave gates remain open.
 [Recovered 1,024-step reviews](../../../tests/reference/m2c_oblique_wave/c02-deforming-first-window-1024-review-20261203/verification.json) ·
-[Both first-window comparisons and their input proofs](../../../tests/reference/m2c_oblique_wave/c02-deforming-first-window-256-512-20261203/verification.json)
+[256-to-512-step comparisons](../../../tests/reference/m2c_oblique_wave/c02-deforming-first-window-256-512-20261203/verification.json) ·
+[512-to-1,024-step comparisons and second-window starts](../../../tests/reference/m2c_oblique_wave/c02-deforming-first-window-512-1024-20261203/verification.json)
 
 Both regular shear waves completed 103 of the 256 level-eight intervals.
 The next interval returned `SingularIntersection`. Two independent
