@@ -1,0 +1,198 @@
+{
+  "archive": {
+    "bytes": 503321,
+    "members": {
+      "controls/test_magnetic_spectrum_resolves_mean_and_two_named_wavenumbers/terminal.json": {
+        "bytes": 217,
+        "sha256": "23d3e5353a29b3093df0d4806a39619e82327d593ab0b0e9b168d8d7adbed709"
+      },
+      "controls/test_magnetic_spectrum_resolves_mean_and_two_named_wavenumbers/test.json": {
+        "bytes": 154,
+        "sha256": "773478e1c506d3d270d418c43214e7fee3ec84efccf19bae42a94444869f4fc4"
+      },
+      "controls/test_magnetic_spectrum_resolves_mean_and_two_named_wavenumbers/test.txt": {
+        "bytes": 280,
+        "sha256": "15b817f2b234c9dd358b6242f1db3f74da01a4d16f1415ff046f8b95c179fe9c"
+      },
+      "controls/test_magnetic_spectrum_resolves_mean_and_two_named_wavenumbers/verified-start.json": {
+        "bytes": 339,
+        "sha256": "f327f0f06265dcefb24dd816cdb6e2af3822c5d03f029b9cbfc64c35d67886e2"
+      },
+      "controls/test_restriction_preserves_each_block_and_global_conserved_means/terminal.json": {
+        "bytes": 217,
+        "sha256": "4def29822b897332517ec7b75ffd7216cc146155aa588150a609265bb119e10d"
+      },
+      "controls/test_restriction_preserves_each_block_and_global_conserved_means/test.json": {
+        "bytes": 156,
+        "sha256": "05a99f5d2d23a0f2614d291bcaa48c3d2d8c302580c8cb26d32af9fbf591631c"
+      },
+      "controls/test_restriction_preserves_each_block_and_global_conserved_means/test.txt": {
+        "bytes": 284,
+        "sha256": "5b261ed1dd5575a70812d14635ff1fc61a2050cd8b4abe452a2725da6e5602b3"
+      },
+      "controls/test_restriction_preserves_each_block_and_global_conserved_means/verified-start.json": {
+        "bytes": 339,
+        "sha256": "10ac34b2b603e6094362ab6a5de822974ec967967ff9d85f0155d6294d0cf7d1"
+      },
+      "import/terminal.json": {
+        "bytes": 215,
+        "sha256": "d0c841405aa38593eeac1c70a012d9fdbc16dd6adb031250db627884a2e2efe2"
+      },
+      "import/verified-import.json": {
+        "bytes": 2568,
+        "sha256": "3d6813688e22b2eee076ed57835df19147222242c3fd3b0e08164640e5055f96"
+      },
+      "import/verified-start.json": {
+        "bytes": 337,
+        "sha256": "a3173cf9bb838dc8e0a6c73a4acd3e55fa11e9800bacbb263373b6773e06ebf3"
+      },
+      "original-control-launch-disposition.json": {
+        "bytes": 424,
+        "sha256": "a1abc2fc326a0dc9134207b405ae717d72cd593b9d54744a904ddd71aafcd7e3"
+      },
+      "periodic-blast-v1/16/initial.tab.gz": {
+        "bytes": 15488,
+        "sha256": "67041a0fd67068c2a44c26c2228f0cdce598bda91dbdfcb5aa3df730c3256c02"
+      },
+      "periodic-blast-v1/16/result.json": {
+        "bytes": 1347,
+        "sha256": "97ef59ecbfc5ccd067669f867e02b2b1aefb31483054c3468750f4f87792a4fa"
+      },
+      "periodic-blast-v1/16/run.log": {
+        "bytes": 306,
+        "sha256": "32f98fcd7726730e3e2edab65136bd0c8715770108638fdbb5ce4b60e666303d"
+      },
+      "periodic-blast-v1/16/terminal.json": {
+        "bytes": 201,
+        "sha256": "196eb64af3567a7320957b2e279056a12e11721568b57713cc6d32fc833c94ff"
+      },
+      "periodic-blast-v1/16/verified-start.json": {
+        "bytes": 330,
+        "sha256": "e239f1dc528e64e5a94eaa2ecafdf66cbf31a026fd2b89085d01b2e4e4fb0f63"
+      },
+      "periodic-blast-v1/32/initial.tab.gz": {
+        "bytes": 123570,
+        "sha256": "8b62651ae94754a849b1ccc80140e1b0cfbf55df5f29804f4a99cb0dba21b8da"
+      },
+      "periodic-blast-v1/32/result.json": {
+        "bytes": 1350,
+        "sha256": "179779e300f50ca538a23cfe5dc7dbaacc184f24a0259d7df74676e2538208dd"
+      },
+      "periodic-blast-v1/32/run.log": {
+        "bytes": 306,
+        "sha256": "baeaa5f45ccc0aced75fe6790335db51b715612f9af3f1ec8e4808140539e515"
+      },
+      "periodic-blast-v1/32/terminal.json": {
+        "bytes": 201,
+        "sha256": "8ace129c058006e0a0b8b49050b4dc57769e324ed40e9d9e3590daa09ba23c26"
+      },
+      "periodic-blast-v1/32/verified-start.json": {
+        "bytes": 330,
+        "sha256": "a2d8d95d9f7c57c0c72f6da39469cc7f158988227116153aa6832274ed8706ff"
+      },
+      "periodic-blast-v1/ladder/refinement.json": {
+        "bytes": 5416,
+        "sha256": "4117a6b8a588ef38789de7b27df28390d22e0eefdd56704924ffc4c907487ff6"
+      },
+      "periodic-blast-v1/ladder/terminal.json": {
+        "bytes": 215,
+        "sha256": "61abc38bb72d687668151d2f677ea544e486c45d1cb83265f1e161bc8c548182"
+      },
+      "periodic-blast-v1/ladder/verified-start.json": {
+        "bytes": 338,
+        "sha256": "23b557c806d5d3c1a5b34fef45609734d9daa0019dba756d124057bf7dbbb0da"
+      },
+      "periodic-orszag-tang-v1/16/initial.tab.gz": {
+        "bytes": 51882,
+        "sha256": "e87aea09e5eeedbeb75778b7ab284875e2367b3821a022d909a32a2e21df1cb1"
+      },
+      "periodic-orszag-tang-v1/16/result.json": {
+        "bytes": 1356,
+        "sha256": "bc10c1039f0f8b67930320d4440aafdc7936988b14f4425cb025f5f1e0f9e713"
+      },
+      "periodic-orszag-tang-v1/16/run.log": {
+        "bytes": 306,
+        "sha256": "9eb869ba85e11712df92c38b8073ed794af109bd55da68651f64dca799d8c376"
+      },
+      "periodic-orszag-tang-v1/16/terminal.json": {
+        "bytes": 201,
+        "sha256": "df8900718d2c5d8d2869388554b718b43c079c679cfac8ce11b2d196faccb051"
+      },
+      "periodic-orszag-tang-v1/16/verified-start.json": {
+        "bytes": 330,
+        "sha256": "7945fcfb6736afdbddbaa2536e787a988011c7610147b026cc7364ddcbdbe928"
+      },
+      "periodic-orszag-tang-v1/32/initial.tab.gz": {
+        "bytes": 547964,
+        "sha256": "ec5936747d2a74ac1f3bcac02d8264e150d2fc1f64c8f48539d86393722edec7"
+      },
+      "periodic-orszag-tang-v1/32/result.json": {
+        "bytes": 1359,
+        "sha256": "4fb5324123b529daeb7ba2349c5faa0b1a85b4fe89a5d399a915d48405587cae"
+      },
+      "periodic-orszag-tang-v1/32/run.log": {
+        "bytes": 306,
+        "sha256": "26e10cc7f157d81725acc23ab63086a281ee0930503d1e6263dc42e0d6f2917e"
+      },
+      "periodic-orszag-tang-v1/32/terminal.json": {
+        "bytes": 201,
+        "sha256": "872a3a4b72e635efd6e3c1e613c38c13fcf66ea82f5aaf3ab801e0a07590476d"
+      },
+      "periodic-orszag-tang-v1/32/verified-start.json": {
+        "bytes": 331,
+        "sha256": "9345587c953c3d3b2ff0f420eac19a24948a952d552f9169511876abf0d28c38"
+      },
+      "periodic-orszag-tang-v1/ladder/refinement.json": {
+        "bytes": 6625,
+        "sha256": "28b1b965a481be0a48f67d2b301555062871e97738438f0e129652fd46df6f83"
+      },
+      "periodic-orszag-tang-v1/ladder/terminal.json": {
+        "bytes": 215,
+        "sha256": "d5bc67bbb1ab62a8716beff377a1f72fdef2c96238d566945e99218d151ea1b7"
+      },
+      "periodic-orszag-tang-v1/ladder/verified-start.json": {
+        "bytes": 337,
+        "sha256": "3ace616b08ed422a586b55d3df6b65b7bd66e65396e8e420c4dbf849446f3dda"
+      }
+    },
+    "sha256": "8e75bb579b5a0c3d3562ddb766332cb99e781b1f6428d5db204d974d83e54f47"
+  },
+  "build": "7ddfa843-1f55-4dc0-aa9c-5efd3a1224fa",
+  "c03_qualified": false,
+  "cases": {
+    "periodic-blast-v1": {
+      "new": {
+        "16": "9bebd33d-48e5-46b2-b8e5-3036ba531805",
+        "32": "c173054b-9ab5-49a0-8869-4c5808f41163"
+      },
+      "old_8": "d3f6524f-696a-423c-8a85-3db4ed24c8b4",
+      "review": "a1c75f8e-9550-4d7a-a757-e2b2218c9858"
+    },
+    "periodic-orszag-tang-v1": {
+      "new": {
+        "16": "45587f51-241b-4eed-b4b3-fee7eb964d7f",
+        "32": "546b3aeb-7a5e-4e25-9b3e-eaf4295308b5"
+      },
+      "old_8": "8591bd14-d5cf-4dbf-8b58-d8bc3c61cbc0",
+      "review": "c54d21e4-c8ea-4efc-b8af-f1f97a4fd3e2"
+    }
+  },
+  "controls": {
+    "test_magnetic_spectrum_resolves_mean_and_two_named_wavenumbers": "9ae4486e-1770-4821-8157-01bf2e80475d",
+    "test_restriction_preserves_each_block_and_global_conserved_means": "8b145524-193a-40c6-8d1e-77680bc17b73"
+  },
+  "initial_checks_passed": true,
+  "original_control_launch": {
+    "cause": "The selector appeared in the command but was missing from the workflow-name digest.",
+    "created_zero_backend_jobs": [
+      "cbc34c43-436f-4553-add2-b1e12ca8a1ea",
+      "48434da8-40f7-4e96-99ee-eb48fbd1d0ea"
+    ],
+    "disposition": "The corrected test payload pins the selector. The two original unstarted allocations contribute no evidence.",
+    "workflow_base": "openmhd-c03-ct-refinement-control-e023be26c2b4"
+  },
+  "physical_evolution": false,
+  "reader_import": "98114fba-d354-4f03-b5a5-e13f660bde37",
+  "schema": "openmhd-c03-ct-initial-ladders-evidence-v1",
+  "source": "c21829424b35d116b3035254811c30a6f2b824eb"
+}

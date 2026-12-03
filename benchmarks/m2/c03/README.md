@@ -106,6 +106,21 @@ at the registered final times.
 [Refinement reader](review_athena_refinement.py) ·
 [Analytic controls](test_athena_refinement.py)
 
+Both three-resolution CT ladders and the two analytic controls passed
+on REANA. Across 74,752 inspected cells, the largest absolute discrepancy
+from the analytic initial data was $1.42\times10^{-14}$. Staggered
+divergence was exactly zero throughout the initial data. The real-space
+and spectral magnetic energies differed by at most $6.94\times10^{-18}$.
+
+The classified hot volume of the blast was 0.015625, 0.0078125 and
+0.00854492 at 8³, 16³ and 32³. Its adjacent pressure L1 differences
+were 0.77344 and 0.21753. The corresponding vortex differences were
+0.002931 and 0.000748. Each pair compares the coarser native pressure
+with the restricted finer pressure. Periodic budgets for each future
+run need to use that run's own initial integral because the blast mask
+changes with resolution.
+[Verified ladders, controls and native initial tables](../../../tests/reference/m2c_c03_initial/ct-refinement-c21829424b/verification.json)
+
 C03 physical release follows C02 and B01. It requires a pinned
 independent constrained-transport reference with matched initial data,
 a refinement uncertainty study and frozen tolerances before the
