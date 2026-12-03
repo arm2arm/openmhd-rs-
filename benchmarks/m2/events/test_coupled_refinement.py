@@ -3,6 +3,7 @@
 import struct
 import unittest
 from fractions import Fraction as F
+from math import ceil, floor
 
 from review_contact_path import extra_ticks, sampling_code
 from compare_coupled_branches import (
@@ -157,6 +158,29 @@ class CoupledRefinementTests(unittest.TestCase):
         self.assertLessEqual(lo, sum(terms))
         self.assertGreaterEqual(hi, sum(terms))
         self.assertLessEqual(hi - lo, F(len(terms), Bounds.grid))
+
+    def test_matched_and_rounded_bins_retain_per_bin_outward_bounds(self):
+        acc = ExchangeDifference((F(3),) * 9, F(1, 2))
+        coarse = step(0, 2, 1, 2, 2, 2)
+        acc.add_bin(coarse, step(0, 1, F(1, 2), 1, 1, 0))
+        acc.add_bin(coarse, step(1, 2, F(7, 16), 2, 2, 3))
+
+        def intervals(*terms):
+            low = sum(floor(x * Bounds.grid) for x in terms)
+            high = sum(ceil(x * Bounds.grid) for x in terms)
+            return F(low, Bounds.grid), F(high, Bounds.grid)
+
+        values = acc.finish()["scaled"]
+        native = intervals(F(1, 6), F(1, 24))
+        self.assertEqual(values["signed"], [native] * 9)
+        self.assertEqual(values["absolute_net"], [native] * 9)
+        self.assertEqual(values["exact_tag_signed"], [intervals(F(1, 6))] * 9)
+        self.assertEqual(values["exact_tag_absolute_net"], [intervals(F(1, 6))] * 9)
+        self.assertEqual(values["coarse_clock_bound"], [(0, 0)] * 9)
+        self.assertEqual(values["coarse_signed_clock_bias"], [(0, 0)] * 9)
+        self.assertEqual(values["fine_clock_bound"], [intervals(F(1, 24))] * 9)
+        self.assertEqual(values["fine_signed_clock_bias"], [intervals(-F(1, 24))] * 9)
+        self.assertEqual(values["gcl"], [intervals(F(1, 3), F(2, 3))] * 8)
 
     def test_cell_volume_weighting_and_vector_norm_use_fixed_initial_scales(self):
         eps = F(1, 1 << 15)

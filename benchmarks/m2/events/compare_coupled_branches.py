@@ -25,6 +25,7 @@ CHANNELS = (
 )
 LIMIT = F(1, 10000)
 ZERO = (F(0),) * len(CHANNELS)
+UNIT_WIDTH = F(1)
 
 
 @lru_cache(maxsize=8192)
@@ -40,10 +41,19 @@ class Bounds:
     def __init__(self):
         self.lo = self.hi = 0
 
-    def add(self, value):
-        floor, remainder = divmod(value.numerator * self.grid, value.denominator)
+    def add(self, value, scale=1, *, shared=None):
+        if not value:
+            return
+        floor, remainder = divmod(
+            value.numerator * scale.denominator * self.grid,
+            value.denominator * scale.numerator,
+        )
+        ceiling = floor + bool(remainder)
         self.lo += floor
-        self.hi += floor + bool(remainder)
+        self.hi += ceiling
+        if shared is not None:
+            shared.lo += floor
+            shared.hi += ceiling
 
     def interval(self):
         return F(self.lo, self.grid), F(self.hi, self.grid)
@@ -212,8 +222,13 @@ class ExchangeDifference:
         require(coarse.left <= fine.left < fine.right <= coarse.right, "nested fine time bin")
         a = F(fine.left - coarse.left, coarse.right - coarse.left)
         b = F(fine.right - coarse.left, coarse.right - coarse.left)
+        span = b - a
         coarse_tag = self.tick * (coarse.right - coarse.left)
         fine_tag = self.tick * (fine.right - fine.left)
+        coarse_clock, fine_clock = coarse.h - coarse_tag, fine.h - fine_tag
+        matched_clock = coarse_clock == fine_clock == 0
+        coarse_clock_bound, fine_clock_bound = abs(coarse_clock), abs(fine_clock)
+        totals = self.totals
         for key in coarse.faces.keys() | fine.faces.keys():
             c, f = coarse.faces.get(key, ABSENT), fine.faces.get(key, ABSENT)
             self.counts["face_bins"] += 1
@@ -221,24 +236,28 @@ class ExchangeDifference:
             self.counts["fine_only"] += key not in coarse.faces
             for i, scale in enumerate(self.scales):
                 # Integrate over normalized tag time, then apply the native rounded Heun width.
-                cs, cj = integrate(c.old[i], c.predicted[i], F(1), a, b)
-                fs, fj = integrate(f.old[i], f.predicted[i], F(1))
-                cclock, fclock = coarse.h - coarse_tag, fine.h - fine_tag
-                terms = (
-                    abs(coarse.h * cs - fine.h * fs),
-                    abs(coarse.h * cj - fine.h * fj),
-                    abs(coarse_tag * cs - fine_tag * fs),
-                    abs(coarse_tag * cj - fine_tag * fj),
-                    abs(cclock) * cj,
-                    abs(fclock) * fj,
-                    cclock * cs,
-                    fclock * fs,
+                cs, cj = integrate(c.old[i], c.predicted[i], UNIT_WIDTH, a, b)
+                fs, fj = integrate(f.old[i], f.predicted[i], UNIT_WIDTH)
+                # When the widths coincide, both reports get the same
+                # outward-rounded contribution from this face and bin.
+                totals["signed"][i].add(
+                    abs(coarse.h * cs - fine.h * fs), scale,
+                    shared=totals["exact_tag_signed"][i] if matched_clock else None,
                 )
-                for accumulators, term in zip(self.totals.values(), terms):
-                    accumulators[i].add(term / scale)
+                totals["absolute_net"][i].add(
+                    abs(coarse.h * cj - fine.h * fj), scale,
+                    shared=totals["exact_tag_absolute_net"][i] if matched_clock else None,
+                )
+                if not matched_clock:
+                    totals["exact_tag_signed"][i].add(abs(coarse_tag * cs - fine_tag * fs), scale)
+                    totals["exact_tag_absolute_net"][i].add(abs(coarse_tag * cj - fine_tag * fj), scale)
+                    totals["coarse_clock_bound"][i].add(coarse_clock_bound * cj, scale)
+                    totals["fine_clock_bound"][i].add(fine_clock_bound * fj, scale)
+                    totals["coarse_signed_clock_bias"][i].add(coarse_clock * cs, scale)
+                    totals["fine_signed_clock_bias"][i].add(fine_clock * fs, scale)
                 if i < len(self.gcl):
                     # Allocate the separately recorded full-step correction uniformly on its own interval.
-                    self.gcl[i].add(abs((b - a) * c.gcl[i] - f.gcl[i]) / scale)
+                    self.gcl[i].add(abs(span * c.gcl[i] - f.gcl[i]), scale)
 
     def finish(self):
         result = {name: [a.interval() for a in group] for name, group in self.totals.items()}
