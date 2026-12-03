@@ -818,6 +818,14 @@ number and four binary64 hexadecimal times in seconds, in order of path
 preparation, endpoint tessellation, geometry operators and the Heun
 advance. The scientific trace remains on stdout.
 
+Three four-step measurements reproduced the archived residual-correction
+stage words exactly. In the $8^3$ rigid jittered run, tessellation took
+93.04% of the recorded step time and operator construction took 4.76%.
+On the fixed jittered runs, the stationary epoch was reused and the Heun
+advance accounted for more than 99.9% of the recorded step time. These
+short measurements concern the start of each period.
+[Timing streams, matched cases and regression controls](../../../tests/reference/m2c_oblique_wave/c02-wave-phase-timing-20261203/verification.json)
+
 The residual-correction command
 `m2c-alfven calibrate-compact-cell-averages-residual-correction-v1 WAVE CATALOG THREADS CAP_COUNT STEPS`
 times four steps of the repeated solve. The standing-wave calibration
