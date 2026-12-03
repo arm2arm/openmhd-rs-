@@ -142,8 +142,8 @@ integer mode radii. The Fourier coefficients use $1/N^3$ normalization.
 The reported real-space magnetic energy checks the spectral sum, including
 the uniform field in shell zero. Adjacent-grid differences measure the
 cycle-zero discretizations, including the changing cell-centre hot mask
-in the blast. The physical reference uncertainty will require snapshots
-at the registered final times.
+in the blast. The target-time comparisons below measure the corresponding
+evolved reference grids.
 [Refinement reader](review_athena_refinement.py) ·
 [Analytic controls](test_athena_refinement.py)
 
@@ -168,6 +168,43 @@ density, momentum, gas energy or pressure was $2.78\times10^{-16}$.
 The blast fields agreed exactly. The vortex's relative magnetic
 differences at 16³ and 32³ were 2.396% and 0.1682%, respectively.
 [Verified finer CT–Voronoi pairs](../../../tests/reference/m2c_c03_initial/ct-voronoi-finer-fac57e73ba/verification.json)
+
+### Evolved reference grids
+
+The 16³ and 32³ Athena++ blast and vortex runs reached their registered
+times and passed independent endpoint budget and pressure checks.
+Each case ran two ordered REANA steps, `native` and `review`. The reader
+used the original native files in the same workspace and verified the
+cycle-zero table against its frozen identity. The host launcher initially
+named the cases using only the workflow specification, which was shared
+by both resolutions. The missing levels were launched with names keyed
+to the complete input plan. The two completed native runs were reused.
+
+| Fixture | Time | Grid | Cycles | Minimum pressure | Maximum normalized budget drift |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Blast, HLLE with linear reconstruction | 0.02 | 16³ | 75 | 0.79763 | $4.66\times10^{-15}$ |
+| Blast, HLLE with linear reconstruction | 0.02 | 32³ | 173 | 0.74605 | $2.22\times10^{-14}$ |
+| Vortex, HLLD with linear reconstruction | 1 | 16³ | 153 | 0.08762 | $1.02\times10^{-13}$ |
+| Vortex, HLLD with linear reconstruction | 1 | 32³ | 333 | 0.04944 | $2.13\times10^{-13}$ |
+
+[Native and review steps, output hashes and recovery receipts](../../../tests/reference/m2c_c03_initial/ct-workspace-refinement-20261203/verification.json)
+
+A separate REANA reduction of each 8³–32³ ladder compared the evolved
+coarse grid with the volume-averaged finer grid in code units. The
+magnetic error integrates the magnitude of the vector difference.
+The vortex's magnetic disagreement increased on the second refinement.
+These values quantify disagreement within the Athena++ reference
+family. The evolved Voronoi cases and their common-grid comparisons
+are still pending.
+
+| Fixture | Grid pair | Pressure L1 | Magnetic vector L1 |
+| --- | --- | ---: | ---: |
+| Blast | 8³ and 16³ | 0.79970 | 0.11177 |
+| Blast | 16³ and 32³ | 0.24451 | 0.07555 |
+| Vortex | 8³ and 16³ | 0.02993 | 0.08898 |
+| Vortex | 16³ and 32³ | 0.02941 | 0.13603 |
+
+[Independent target-time reductions, budgets and source pins](../../../tests/reference/m2c_c03_initial/ct-target-refinement-c88f742e57/verification.json)
 
 ## Projecting a moving endpoint onto the comparison grid
 
