@@ -73,11 +73,21 @@ pub enum FaceReconstruction3 {
     WideCenterCompactJump,
 }
 
+/// Response of the screened curl solve to the conservative rate defect.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum InductionCorrection3 {
+    #[default]
+    Screened,
+    /// Reapply the same screened solve to the remaining physical defect.
+    RefineResidual,
+}
+
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct CoupledMethods3 {
     pub induction: InductionTransport3,
     pub magnetic: MagneticReconstruction3,
     pub face: FaceReconstruction3,
+    pub correction: InductionCorrection3,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -96,9 +106,11 @@ pub struct CellMaterial3 {
 }
 #[derive(Clone, Copy, Debug)]
 pub struct SolveReport {
+    /// Total iterations when the screened correction uses two solves.
     pub iterations: usize,
+    /// Largest normal-equation RHS norm over the solves.
     pub rhs_norm: f64,
-    /// Relative for an active solve, absolute when the RHS is at or below 1e-30.
+    /// Largest true residual. Relative for each active solve, absolute below the RHS floor.
     pub true_residual: f64,
 }
 #[derive(Debug)]
@@ -311,7 +323,7 @@ impl Epoch {
             }
             (_, Err(error)) => return Err(error.into()),
         };
-        let screen = ScreenedCurl::new(op.field())?;
+        let screen = ScreenedCurl::new(op.field(), methods.correction)?;
         let mesh = op.field().mesh();
         let fits = parallel::map(mesh.cells().len(), |i| CellFits::build(mesh, i))
             .into_iter()
@@ -522,7 +534,7 @@ impl PeriodicMhd3 {
         )
     }
 
-    /// Select the spatial curl, induction transport and physical face traces.
+    /// Select the spatial curl, induction transport, correction and physical face traces.
     pub fn from_conserved_integrals_with_methods(
         domain: Domain3,
         sites: &[Generator3],
@@ -725,6 +737,10 @@ impl PeriodicMhd3 {
     pub fn face_reconstruction(&self) -> FaceReconstruction3 {
         self.methods.face
     }
+
+    pub fn induction_correction(&self) -> InductionCorrection3 {
+        self.methods.correction
+    }
     /// Number of pairs that used limited linear traces at this accepted state.
     pub fn face_reconstruction_fallbacks(&self) -> usize {
         self.staged.face_reconstruction_fallbacks
@@ -900,6 +916,9 @@ impl PeriodicMhd3 {
         &mut self,
         dt: f64,
     ) -> Result<(StepReport3, PredictorState3)> {
+        if self.methods.correction != InductionCorrection3::Screened {
+            return Err("finite-endpoint control requires the original screened solve".into());
+        }
         self.step_observing::<true, _>(dt, None, PredictorState3::capture)
     }
 
@@ -1341,6 +1360,56 @@ mod tests {
         assert!(
             run(2) == run(1),
             "checkpoint or exchange differs across threads"
+        );
+    }
+
+    #[test]
+    fn refined_induction_defect_preserves_the_compact_wave_restart() {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites: Vec<_> = (0..64)
+            .map(|i| Generator3 {
+                id: CellId::new(EntityId::new(1, i + 1)),
+                position: [i % 4, (i / 4) % 4, i / 16].map(|x| (x as f64 + 0.5) / 4.),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        let velocity = BTreeMap::from_iter(sites.iter().map(|g| (g.id, [0.; 3])));
+        let wave = ObliqueWave3::Travelling;
+        let methods = CoupledMethods3 {
+            face: FaceReconstruction3::CompactCellAverages,
+            correction: InductionCorrection3::RefineResidual,
+            ..CoupledMethods3::default()
+        };
+        let mut sim = PeriodicMhd3::from_conserved_integrals_with_methods(
+            domain,
+            &sites,
+            velocity,
+            wave.model().unwrap(),
+            methods,
+            |g, owner| Ok(wave.sample(g, owner, 0.)?.state),
+        )
+        .unwrap();
+        let dt = 1. / 4096.;
+        let before = sim.checkpoint_bytes(b"refined correction").unwrap();
+        assert!(sim.step_finite_endpoint_control(dt).is_err());
+        assert_eq!(before, sim.checkpoint_bytes(b"refined correction").unwrap());
+        let report = sim.step(dt).unwrap();
+        assert_eq!(report.face_reconstruction_fallbacks, [0; 2]);
+        assert!(report.corrector.solve.iterations > 0);
+        let checkpoint = sim.checkpoint_bytes(b"refined correction").unwrap();
+        let (mut resumed, metadata) = PeriodicMhd3::from_checkpoint(&checkpoint).unwrap();
+        assert_eq!(resumed.methods, methods);
+        assert_eq!(metadata, b"refined correction");
+        assert_eq!(checkpoint, resumed.checkpoint_bytes(&metadata).unwrap());
+        sim.step(dt).unwrap();
+        resumed.step(dt).unwrap();
+        assert_eq!(
+            sim.checkpoint_bytes(&metadata).unwrap(),
+            resumed.checkpoint_bytes(&metadata).unwrap(),
         );
     }
 

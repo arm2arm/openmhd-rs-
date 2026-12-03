@@ -701,6 +701,35 @@ in the finite-volume target on its own trajectory. These integrals measure
 the already evolved states. Changing the correction also changes later
 states and fluxes. [Raw replays, independent reports and phase budget](../../../tests/reference/m2c_oblique_wave/c02-fixed-phase-samples-20261203/verification.json)
 
+### Screened residual correction for the compact wave
+
+The opt-in `compact-cell-averages-residual-correction-v1` uses the compact
+face fluxes and the same screened matrix at each Heun stage. For the
+physical defect $e$, curl $C$, volume weights $V$ and screened normal
+matrix $H$, define $L=H^{-1}C^T V$. The rate correction is
+
+$$
+z_1=L e,\qquad z_2=L(e-Cz_1),\qquad
+\dot A=r+z_1+z_2.
+$$
+
+On a fixed stage, $P=C L$ is self-adjoint in the volume-weighted inner
+product. Its eigenvalues are in $[0,1)$ because $H=C^T V C+D$ includes
+the positive diagonal $D$ on active columns. The remaining physical
+defect is $(I-P)^2 e$. The second solve reduces the residual in attainable
+modes while retaining the same shared-face curl and screening on both
+solves. The same geometry and gas update feed the two solves. Each solve
+must pass its own normal residual check. Restart stores the chosen
+correction profile.
+
+First compare the fixed travelling $16^3$ period at $T/256$ with the
+archived compact run on the identical catalog. Require positive stages,
+the original conservation and mean-field checks, zero face fallbacks,
+and improvements in both full-field error and absolute magnetic
+phase lag before advancing this variant to finer runs. The registered
+spatial order and finest-field limits apply to any subsequent ladder.
+[Measured compact baseline](../../../tests/reference/m2c_oblique_wave/c02-fixed-phase-samples-20261203/verification.json)
+
 ### Cost of the screened solve
 
 Each Krylov iteration in the screened induction solve applies the shared-face

@@ -9,6 +9,7 @@ pub(super) struct ScreenedCurl {
     transpose: Vec<Vec<[u32; 2]>>,
     volumes: Vec<f64>,
     diagonal: Vec<Vec3>,
+    method: InductionCorrection3,
 }
 
 const CELL_GRAIN: NonZeroUsize = NonZeroUsize::new(64).unwrap();
@@ -19,7 +20,7 @@ fn inner(a: &[Vec3], b: &[Vec3]) -> f64 {
 }
 
 impl ScreenedCurl {
-    pub(super) fn new(op: &SharedFaceCurl3) -> Result<Self> {
+    pub(super) fn new(op: &SharedFaceCurl3, method: InductionCorrection3) -> Result<Self> {
         let mesh = op.mesh();
         let volumes: Vec<_> = mesh.cells().iter().map(|c| c.volume).collect();
         let mut cell_rows = vec![BTreeMap::<usize, Vec3>::new(); volumes.len()];
@@ -91,6 +92,7 @@ impl ScreenedCurl {
             transpose,
             volumes,
             diagonal,
+            method,
         })
     }
     fn curl(&self, x: &[Vec3]) -> Vec<Vec3> {
@@ -129,6 +131,32 @@ impl ScreenedCurl {
         defect: &[Vec3],
         interval: f64,
     ) -> Result<(Vec<Vec3>, SolveReport)> {
+        let (mut correction, report) = self.solve(defect, interval)?;
+        if self.method == InductionCorrection3::Screened {
+            return Ok((correction, report));
+        }
+        // Both normal solves use the same SPD operator. The second RHS is
+        // the physical target remaining after the first curl increment.
+        let remaining: Vec<_> = defect
+            .iter()
+            .zip(self.curl(&correction))
+            .map(|(&error, actual)| sub(error.map(|x| interval * x), actual))
+            .collect();
+        let (increment, next) = self.solve(&remaining, 1.)?;
+        for (total, extra) in correction.iter_mut().zip(increment) {
+            *total = add(*total, extra);
+        }
+        Ok((
+            correction,
+            SolveReport {
+                iterations: report.iterations + next.iterations,
+                rhs_norm: report.rhs_norm.max(next.rhs_norm),
+                true_residual: report.true_residual.max(next.true_residual),
+            },
+        ))
+    }
+
+    fn solve(&self, defect: &[Vec3], interval: f64) -> Result<(Vec<Vec3>, SolveReport)> {
         let b: Vec<_> = self
             .dual(defect)
             .into_iter()
@@ -224,7 +252,7 @@ mod tests {
             .unwrap()
             .unwrap();
         let op = SharedFaceCurl3::from_validated(mesh.geometry()).unwrap();
-        let cached = ScreenedCurl::new(&op).unwrap();
+        let cached = ScreenedCurl::new(&op, InductionCorrection3::Screened).unwrap();
         let input: Vec<Vec3> = (0..sites.len())
             .map(|i| std::array::from_fn(|k| (((37 * i + 13 * k) % 199) as f64 - 97.) / 31.))
             .collect();
@@ -246,7 +274,7 @@ mod tests {
         for threads in [1, 2] {
             with_threads(threads, || {
                 assert_eq!(team_size(), threads);
-                let threaded = ScreenedCurl::new(&op).unwrap();
+                let threaded = ScreenedCurl::new(&op, InductionCorrection3::Screened).unwrap();
                 assert_eq!(threaded.rows.len(), cached.rows.len());
                 for (actual, expected) in threaded.rows.iter().zip(&cached.rows) {
                     assert!(
@@ -300,7 +328,7 @@ mod tests {
         )
         .unwrap();
         let op = SharedFaceCurl3::from_validated(g.geometry()).unwrap();
-        let cached = ScreenedCurl::new(&op).unwrap();
+        let cached = ScreenedCurl::new(&op, InductionCorrection3::Screened).unwrap();
         let a: Vec<Vec3> = (0..sites.len())
             .map(|i| std::array::from_fn(|k| (((7 * i + 11 * k + 1) % 19) as f64 - 9.) / 16.))
             .collect();
@@ -341,5 +369,26 @@ mod tests {
         let (zero, sol) = cached.correction(&a, 0.).unwrap();
         assert!(zero.iter().flatten().all(|x| *x == 0.));
         assert_eq!(sol.iterations, 0);
+
+        let refined = ScreenedCurl::new(&op, InductionCorrection3::RefineResidual).unwrap();
+        let (z, report_refined) = refined.correction(&a, dt).unwrap();
+        let induced = op.apply(&z).unwrap();
+        let remaining: Vec<_> = induced
+            .iter()
+            .zip(&a)
+            .map(|(&actual, &target)| axpy(actual, -dt, target))
+            .collect();
+        let norm = |rows: &[Vec3]| inner(rows, &scaled(rows)).sqrt();
+        assert!(norm(&remaining) < norm(&physical));
+        assert!(report_refined.iterations > report.iterations);
+        assert!(report_refined.true_residual <= 1e-9);
+        let mean = induced
+            .iter()
+            .zip(&cached.volumes)
+            .fold([0.; 3], |sum, (&row, &volume)| axpy(sum, volume, row));
+        assert!(mean.iter().all(|x| x.abs() < 1e-12));
+        let (zero, report_zero) = refined.correction(&a, 0.).unwrap();
+        assert!(zero.iter().flatten().all(|&x| x == 0.));
+        assert_eq!(report_zero.iterations, 0);
     }
 }

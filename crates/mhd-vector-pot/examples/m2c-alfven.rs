@@ -1,8 +1,8 @@
 //! C02 on a supplied periodic mesh. Every snapshot retains its actual oriented polygons.
 use mhd_vector_pot::benchmarks::oblique3::ObliqueWave3;
 use mhd_vector_pot::moving3::{
-    CoupledMethods3, FaceReconstruction3, InductionTransport3, MagneticReconstruction3,
-    PeriodicMhd3, Result,
+    CoupledMethods3, FaceReconstruction3, InductionCorrection3, InductionTransport3,
+    MagneticReconstruction3, PeriodicMhd3, Result,
     event::{CertifiedEventLimits3, CertifiedEventPlan3, EventStep3},
 };
 use mhd_vector_pot::operators3::{MovingSharedFaceCurl3, independent_divergence};
@@ -821,6 +821,11 @@ fn run(
     };
     let end = ObliqueWave3::end_time();
     let header = match (sim.face_reconstruction(), sim.induction_transport()) {
+        (FaceReconstruction3::CompactCellAverages, _)
+            if sim.induction_correction() == InductionCorrection3::RefineResidual =>
+        {
+            "m2c-oblique-alfven-compact-cell-averages-residual-correction-v1"
+        }
         (FaceReconstruction3::QuadraticCellAverages, _) => {
             "m2c-oblique-alfven-quadratic-cell-averages-v1"
         }
@@ -1019,6 +1024,7 @@ fn main() -> Result<()> {
                     "evolve" | "evolve-low-dissipation-point-v1" | "evolve-quadratic-cell-averages-v1"
                         | "evolve-compact-cell-averages-v1" | "evolve-blended-cell-averages-v1"
                         | "evolve-wide-center-compact-jump-v1"
+                        | "evolve-compact-cell-averages-residual-correction-v1"
                         | "event-clock" | "geometry-clock"
                 ) => {
                 let n: u32 = count.parse()?;
@@ -1054,6 +1060,13 @@ fn main() -> Result<()> {
                     "evolve-wide-center-compact-jump-v1" => {
                         Selection::Evolve(n, CoupledMethods3 {
                             face: FaceReconstruction3::WideCenterCompactJump,
+                            ..CoupledMethods3::default()
+                        })
+                    }
+                    "evolve-compact-cell-averages-residual-correction-v1" => {
+                        Selection::Evolve(n, CoupledMethods3 {
+                            face: FaceReconstruction3::CompactCellAverages,
+                            correction: InductionCorrection3::RefineResidual,
                             ..CoupledMethods3::default()
                         })
                     }
