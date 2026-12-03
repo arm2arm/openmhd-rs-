@@ -749,6 +749,24 @@ mean-field checks. Its magnetic field error was 67.95%, compared with
 66.87% for the original compact profile. The order fit uses the $16^3$,
 $32^3$ and $64^3$ endpoints. [Coarsest reviewed endpoint](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/ladder-n8/verification.json)
 
+### Coarse fixed and rigid wave matrix
+
+The same residual-correction binary completed both wave types and both
+registered timestep caps in the following groups. Each endpoint passed
+its own independent full-period physical review, with zero face fallbacks.
+
+| Resolution and mesh | Motion | Reviewed periods | Magnetic error / transverse amplitude |
+| --- | --- | ---: | ---: |
+| $8^3$ regular and jittered | Fixed | 8 | 65.35–69.09% |
+| $8^3$ regular | Rigid | 4 | 68.54–69.17% |
+| $16^3$ regular | Fixed | 4 | 18.27–49.12% |
+| $16^3$ regular | Rigid | 4 | 40.82–60.60% |
+
+The matrix reused the previously reviewed regular fixed travelling
+endpoint at each resolution. The finest-error and order decisions use
+the independently reviewed spatial ladders for each wave, mesh, motion
+and timestep cap. [12 reviewed $8^3$ endpoints](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/coarse-n8-fixed-regular-rigid/verification.json) · [8 reviewed $16^3$ endpoints](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/coarse-n16-regular/verification.json)
+
 ### Cost of the screened solve
 
 Each Krylov iteration in the screened induction solve applies the shared-face

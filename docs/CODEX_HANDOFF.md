@@ -44,6 +44,12 @@ passed the three native controls, including checkpoint replay. The remaining
 three fixed-wave resolutions are released for the original convergence and
 finest-error gates. [Physical review and registered ladder](../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/verification.json)
 
+The same binary passed independent physical reviews for 12
+$8^3$ and eight regular $16^3$ endpoints, counting the reused travelling
+endpoint at each resolution. The scope includes both waves and both caps
+on regular fixed and rigid meshes, plus the jittered fixed $8^3$ cases.
+[Coarse matrix data and reviews](../benchmarks/m2/alfven/README.md#coarse-fixed-and-rigid-wave-matrix)
+
 The midpoint-frozen trajectory uses a private predictor and a shared
 affine path for the three physical refinements. Six REANA controls
 passed for the law, private prediction, rollback, stationary output,
