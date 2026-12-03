@@ -116,26 +116,26 @@ impl ClosedFace {
     }
 }
 
-/// Consume owners in persistent-ID order. Match polygons within a bounded
-/// batch, then publish the validated shared faces in key order.
+/// Consume owners in persistent-ID order. The first side retains its exact
+/// polygon only until the opposite owner checks it in the same periodic chart.
 #[derive(Default)]
 pub(super) struct PeriodicAssembly {
     cells: Vec<CellGeometry3>,
     pending: BTreeMap<FaceKey3, RawFace>,
     pending_vertices: usize,
-    closed: BTreeMap<FaceKey3, Option<ClosedFace>>,
+    closed: BTreeMap<FaceKey3, ClosedFace>,
     tile: Budget,
     quality: GeometryQuality3,
 }
 
-type FacePair = (FaceKey3, [RawFace; 2]);
-
 impl PeriodicAssembly {
-    fn stage_owner(
+    pub(super) fn append(
         &mut self,
         owner: usize,
         piece: OwnerAssembly,
-        pairs: &mut Vec<FacePair>,
+        sites: &[Generator3],
+        width: &[D; 3],
+        length: f64,
     ) -> Result<()> {
         // The fixed all-pairs work limit applies to each 512-owner tile.
         if owner % HalfSpaceOracle3::MAX_GENERATORS == 0 {
@@ -177,10 +177,9 @@ impl PeriodicAssembly {
                     if self.closed.len() >= 4_194_304 {
                         return Err(GeometryError3::ResourceLimit("indexed shared faces"));
                     }
-                    // This slot counts against the same face budget and
-                    // rejects a third side even before the pair is checked.
-                    self.closed.insert(key, None);
-                    pairs.push((key, [other, side]));
+                    let face =
+                        ClosedFace::from_owners(key, vec![other, side], sites, width, length)?;
+                    self.closed.insert(key, face);
                 } else {
                     self.pending_vertices += side.points.len();
                     if self.pending_vertices > 16 * MAX_RAW_VERTICES {
@@ -191,42 +190,6 @@ impl PeriodicAssembly {
             }
         }
         Ok(())
-    }
-
-    pub(super) fn append_batch(
-        &mut self,
-        first_owner: usize,
-        pieces: impl IntoIterator<Item = Result<OwnerAssembly>>,
-        sites: &[Generator3],
-        width: &[D; 3],
-        length: f64,
-    ) -> Result<()> {
-        let mut pairs = Vec::new();
-        let staged = pieces
-            .into_iter()
-            .enumerate()
-            .try_for_each(|(offset, piece)| {
-                self.stage_owner(first_owner + offset, piece?, &mut pairs)
-            });
-        let check = |(key, rows): FacePair| {
-            (
-                key,
-                ClosedFace::from_owners(key, Vec::from(rows), sites, width, length),
-            )
-        };
-        let commit = |(key, face): (FaceKey3, Result<ClosedFace>)| -> Result<()> {
-            self.closed.insert(key, Some(face?));
-            Ok(())
-        };
-        // All staged pairs precede a staging error in serial owner order.
-        // Resolve their results in that order before returning the error.
-        if crate::parallel::team_size() > 1 {
-            let checked: Vec<_> = pairs.into_par_iter().with_min_len(8).map(check).collect();
-            checked.into_iter().try_for_each(commit)?;
-        } else {
-            pairs.into_iter().map(check).try_for_each(commit)?;
-        }
-        staged
     }
 
     pub(super) fn finish(
@@ -242,66 +205,9 @@ impl PeriodicAssembly {
         if let Some(output) = &mut support {
             output.reserve(self.closed.len());
         }
-        for (key, face) in self.closed {
-            face.ok_or(GeometryError3::FaceMismatch { key })?.publish(
-                &mut self.cells,
-                &mut faces,
-                support.as_deref_mut(),
-            )?;
+        for face in self.closed.into_values() {
+            face.publish(&mut self.cells, &mut faces, support.as_deref_mut())?;
         }
         publish_geometry(domain, self.cells, faces, length, self.quality)
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use galaxy_types::EntityId;
-
-    #[test]
-    fn a_mismatched_face_precedes_a_later_owner_error_in_each_thread_layout() {
-        let check = || {
-            let domain = Domain3 {
-                anchor: [0.; 3],
-                width: [1.; 3],
-                boundary: Boundary3::Periodic,
-            };
-            let sites: [Generator3; 8] = std::array::from_fn(|i| Generator3 {
-                id: CellId::new(EntityId::new(4, i as u64)),
-                position: [i >> 2, (i >> 1) & 1, i & 1].map(|j| 0.25 + 0.5 * j as f64),
-                winding: Image3::ZERO,
-            });
-            let width = domain.width.map(D::from_f64);
-            let clip = OwnerClipping {
-                generators: &sites,
-                domain,
-                width: &width,
-                length: 1.,
-                motion_bounds: false,
-                bins: None,
-                supported: false,
-            };
-            let mut pieces: Vec<_> = (0..sites.len())
-                .map(|owner| {
-                    let mut piece = OwnerAssembly::default();
-                    clip.append_owner(owner, &mut piece).unwrap();
-                    piece
-                })
-                .collect();
-            let (&key, sides) = pieces[0]
-                .raw
-                .iter_mut()
-                .find(|(key, _)| matches!(key, FaceKey3::Interior { lo, hi, .. } if lo != hi))
-                .unwrap();
-            sides[0].points.clear();
-            let parts = pieces.into_iter().map(Ok).chain(std::iter::once(Err(
-                GeometryError3::ResourceLimit("later owner"),
-            )));
-            let error = PeriodicAssembly::default().append_batch(0, parts, &sites, &width, 1.);
-            assert!(matches!(error, Err(GeometryError3::FaceMismatch { key: bad }) if bad == key));
-        };
-        for threads in [1, 2] {
-            crate::parallel::with_threads(threads, check).unwrap();
-        }
     }
 }

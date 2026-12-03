@@ -504,32 +504,19 @@ impl HalfSpaceOracle3 {
         let cloud = IndexedPeriodicFaces3::new(domain, sites)?;
         let work = cloud.clipping(support.is_some());
         let mut assembly = assembly::PeriodicAssembly::default();
-        let clip = |owner| {
-            let mut piece = OwnerAssembly::default();
-            work.append_owner(owner, &mut piece).map(|()| piece)
-        };
-        let team = crate::parallel::team_size();
         // Give each worker several independent owners before the ordered
-        // assembly barrier. Retain the same bounded batch for face checks.
-        if team == 1 {
-            for owner in 0..cloud.sites.len() {
-                assembly.append_batch(
-                    owner,
-                    std::iter::once(clip(owner)),
-                    &cloud.sites,
-                    &cloud.width,
-                    cloud.length,
-                )?;
-            }
-        } else {
-            let batch = team.saturating_mul(4);
-            for start in (0..cloud.sites.len()).step_by(batch) {
-                let count = (cloud.sites.len() - start).min(batch);
-                let pieces =
-                    crate::parallel::map_indexed(count, NonZeroUsize::MIN, |j| clip(start + j));
-                assembly.append_batch(start, pieces, &cloud.sites, &cloud.width, cloud.length)?;
-            }
-        }
+        // assembly barrier. Clipping budgets vary substantially by owner.
+        let batch = NonZeroUsize::new(crate::parallel::team_size().saturating_mul(4)).unwrap();
+        crate::parallel::visit_ordered(
+            cloud.sites.len(),
+            batch,
+            NonZeroUsize::MIN,
+            |owner| {
+                let mut piece = OwnerAssembly::default();
+                work.append_owner(owner, &mut piece).map(|()| piece)
+            },
+            |owner, piece| assembly.append(owner, piece?, &cloud.sites, &cloud.width, cloud.length),
+        )?;
         assembly.finish(domain, cloud.length, support)
     }
 }
