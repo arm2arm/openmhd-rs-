@@ -799,6 +799,13 @@ measures timestep sensitivity on one grid. The spatial qualification
 uses the original finest-three order and $64^3$ error limits.
 [Travelling-wave comparison and independent reviews](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/n32-fixed-travelling-timestep-comparison/verification.json)
 
+Both fixed jittered $32^3$ waves also completed 513 steps at cap $T/512$
+and passed the independent physical checks. The initial magnetic error
+was 4.55% in both cases. The final errors were 6.16% for the standing wave
+and 13.96% for the travelling wave. These are intermediate spatial
+refinements. Both ladders still require the $64^3$ result.
+[Jittered full-period reports and original workflow receipts](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/n32-jitter-fixed-periods/verification.json)
+
 ### Cost of the screened solve
 
 Each Krylov iteration in the screened induction solve applies the shared-face
@@ -849,6 +856,15 @@ trace and rejected six invalid continuations or fragment orders.
 Four fresh processes also reproduced all 6,592,543 bytes of the earlier
 independently reviewed jittered rigid $8^3$ period at cap $T/128$.
 [Rigid restart and native build records](../../../tests/reference/m2c_oblique_wave/c02-rigid-restart-and-matched-cost-20261203/verification.json)
+
+A spatial ladder can now use both ordinary full periods and independently
+reviewed periods assembled across checkpoints. The reducer checks every
+checkpoint link and lists the original native workflow IDs for each
+resolution. All four resolutions still use the same executable, wave,
+mesh and cap family, and the same accuracy and conservation gates. Four
+REANA controls passed, including a replay of the report from the actual
+128-step period across two workflows.
+[Ladder controls and the original chain replay](../../../tests/reference/m2c_oblique_wave/c02-checkpoint-ladder-reader-20261203/verification.json)
 
 ### Short runs for thread and resource calibration
 
@@ -1355,6 +1371,17 @@ remain open.
 [256-to-512-step comparisons](../../../tests/reference/m2c_oblique_wave/c02-deforming-first-window-256-512-20261203/verification.json) ·
 [512-to-1,024-step comparisons](../../../tests/reference/m2c_oblique_wave/c02-deforming-first-window-512-1024-20261203/verification.json) ·
 [Coarse second-window reviews and refinement releases](../../../tests/reference/m2c_oblique_wave/c02-deforming-second-window-coarse-20261203/verification.json)
+
+The independent deforming reviewer can now propose vertices with a dual
+halfspace intersection. Exact arithmetic checks every halfspace and the
+closed face surface. If certification fails or the optional library is
+unavailable, the reviewer walks the exact edges. Two REANA controls
+verified matching geometry across a periodic seam and rejection of an
+incomplete proposal. In four alternating reviews of the original
+jittered $16^3$ deforming interval, every report matched the original
+review byte for byte. Median review time fell from 92.51 to 82.90 seconds
+in that allocation.
+[Paired review timings and exact report identities](../../../tests/reference/m2c_oblique_wave/c02-exact-dual-deforming-reviewer-20261203/verification.json)
 
 Both regular shear waves completed 103 of the 256 level-eight intervals.
 The next interval returned `SingularIntersection`. Two independent

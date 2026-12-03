@@ -1,0 +1,142 @@
+{
+  "actual_chain": {
+    "bytes": 5686,
+    "importer": "8bbfa4a6-7cdf-4940-baaa-70ed766e2024",
+    "native_workflows": [
+      "043554ac-9f98-4318-b12b-0f88debb14df",
+      "a9193b42-bb9f-448a-bfff-2c38c49f35eb"
+    ],
+    "original_review": "baca8f41-5a07-41fa-97ce-becf3203ba07",
+    "passed": true,
+    "raw_sha256": "433a3eeb9c4798f55884bbd7afac143a456aef7f16e24cbd47caa2af1716904b",
+    "source": "5f43d12e7acc8efd2722c8ae525b120b99512179",
+    "steps": 128
+  },
+  "actual_chain_control": "aca31815-9967-4d8e-a3ee-870fbe97fb86",
+  "archive": {
+    "bytes": 6218,
+    "members": {
+      "actual-chain/plan.json": {
+        "bytes": 1762,
+        "sha256": "e01ee5404266c43ce78b012e1f9c8d914161c5d7be5c1c335b511fa0c19dde0f"
+      },
+      "actual-chain/stage/identity.json": {
+        "bytes": 407,
+        "sha256": "1bdcd7e43f03d3930b3620543e362a2b60a7ae121f0c16fed470ae91bb80c957"
+      },
+      "actual-chain/stage/original-report.json": {
+        "bytes": 5686,
+        "sha256": "433a3eeb9c4798f55884bbd7afac143a456aef7f16e24cbd47caa2af1716904b"
+      },
+      "actual-chain/state/outputs/result.json": {
+        "bytes": 395,
+        "sha256": "6853b6ad9818bec28c53bc7140bf7f658b45ddf4dc10440d6c60cc0d2bc6ebdb"
+      },
+      "actual-chain/state/result.json": {
+        "bytes": 424,
+        "sha256": "43f807765aac48d8f015692c3f8b95d3e11f9c813ef1c7c47dec9f158c1d208a"
+      },
+      "actual-chain/state/terminal.json": {
+        "bytes": 211,
+        "sha256": "5a79d736f29c77f3fecdf5bed50c9e531aa8478fc83d238a09274f28c7811822"
+      },
+      "actual-chain/verified.json": {
+        "bytes": 950,
+        "sha256": "2c13f0d0615a6e7255b4165ad935c3f4697302f5791ebc90aa7062b054f46b8b"
+      },
+      "import/plan.json": {
+        "bytes": 1662,
+        "sha256": "106f4d47343981ca74651cf147c3ec20617930756ec24709f45bc55508beb1c8"
+      },
+      "import/state/outputs/verified-import.json": {
+        "bytes": 1460,
+        "sha256": "9c853c99b2b4568a5afd0a9563cf3886fd1636314fa7b91c0fc0e4e9d50c67b1"
+      },
+      "import/state/result.json": {
+        "bytes": 438,
+        "sha256": "e0f5a58f972a0cf89931029124eb8109c113d5315a73fdc85ec081573b52a48c"
+      },
+      "import/state/terminal.json": {
+        "bytes": 219,
+        "sha256": "a25863e216df7d8d953fee9144c746cbe5cd39d2ca5ad8483957c07bbf407fd5"
+      },
+      "import/verified.json": {
+        "bytes": 2055,
+        "sha256": "9518bed1b87b15be9f1f64231b8db7a5875de9d954e2797156e82df53f4f0d31"
+      },
+      "summary.json": {
+        "bytes": 4020,
+        "sha256": "594ed118b88f4a44eb9fbbe4fb053d83886eb88d6561068bc5fa8cdf93b66454"
+      },
+      "test_checkpointed_and_ordinary_periods_use_the_same_ladder_gates/plan.json": {
+        "bytes": 1569,
+        "sha256": "b7ec2efeee4830e66891cd5b91c2bc998c50de92556012f6ff9220ed043bb684"
+      },
+      "test_checkpointed_and_ordinary_periods_use_the_same_ladder_gates/state/outputs/test.json": {
+        "bytes": 147,
+        "sha256": "3f2ee4c3277bb21ffe6e4c5f4355babf6765e8fd43f7c12112fb5d69fb845fb8"
+      },
+      "test_checkpointed_and_ordinary_periods_use_the_same_ladder_gates/state/outputs/test.txt": {
+        "bytes": 275,
+        "sha256": "1ab036a1486bd1aec77568eb8a714f00815c84b64fcfc7f79e76d5fa1b17a6e9"
+      },
+      "test_checkpointed_and_ordinary_periods_use_the_same_ladder_gates/state/result.json": {
+        "bytes": 557,
+        "sha256": "04f5c0f42b7a64c2860c9ef59da59ccd77c7b8afb6760a87ba433b33b5d5cffc"
+      },
+      "test_checkpointed_and_ordinary_periods_use_the_same_ladder_gates/state/terminal.json": {
+        "bytes": 225,
+        "sha256": "43d3ff10dfe875f934187ca219ca19536d7dacef2fc9bb19d7df98142c7ecbe8"
+      },
+      "test_finest_three_order_uncertainty_and_scaled_finest_gate/plan.json": {
+        "bytes": 1569,
+        "sha256": "968d518ea7960f0a4a15be4878c19a6ae8505343fdbb19259097ae645f112d86"
+      },
+      "test_finest_three_order_uncertainty_and_scaled_finest_gate/state/outputs/test.json": {
+        "bytes": 141,
+        "sha256": "5eba401e7609d7e94b062e2b0f173a9a6fd89beb4ba825f804498972decfacab"
+      },
+      "test_finest_three_order_uncertainty_and_scaled_finest_gate/state/outputs/test.txt": {
+        "bytes": 263,
+        "sha256": "d999abab8560c50dc2f71522316551fc06a8dbb26839f5b7547ae6f67df09d4c"
+      },
+      "test_finest_three_order_uncertainty_and_scaled_finest_gate/state/result.json": {
+        "bytes": 557,
+        "sha256": "9e09dce694d8094d448320a0c3fa5e2e7244508bd51111c17d5361b2daa0725e"
+      },
+      "test_finest_three_order_uncertainty_and_scaled_finest_gate/state/terminal.json": {
+        "bytes": 225,
+        "sha256": "35aeace69cf0396db3bb97e35efc2e58e7bcd8a419646d7887c17a1b12bf9960"
+      },
+      "test_ladder_rejects_broken_duplicate_and_unfinished_checkpoint_links/plan.json": {
+        "bytes": 1569,
+        "sha256": "76aff7dcf998942d39be2a3260d059749450659e2e721833493b846be9647813"
+      },
+      "test_ladder_rejects_broken_duplicate_and_unfinished_checkpoint_links/state/outputs/test.json": {
+        "bytes": 151,
+        "sha256": "0e175fc9a4c4f52902a832ce98c2c5dbdb7c1830199632cd7c469da7a09cca81"
+      },
+      "test_ladder_rejects_broken_duplicate_and_unfinished_checkpoint_links/state/outputs/test.txt": {
+        "bytes": 283,
+        "sha256": "b0bf35b6d3809b4d303b8230ffce9aa0f2645b63d57b074ad3837a4b72f28e61"
+      },
+      "test_ladder_rejects_broken_duplicate_and_unfinished_checkpoint_links/state/result.json": {
+        "bytes": 557,
+        "sha256": "fde60080a8ba239128d9849191b682055ab318d5dfae22686fa1f3d603638f47"
+      },
+      "test_ladder_rejects_broken_duplicate_and_unfinished_checkpoint_links/state/terminal.json": {
+        "bytes": 225,
+        "sha256": "1ab137851de0d260101d16b85743ead2768bed07b0e580ea4b882dbd6945ad1e"
+      }
+    },
+    "sha256": "ec480c23b1ecd6f0ca874b3069fa35eee42c558fd75c0ba1d36610b2efd1e9d3"
+  },
+  "legacy_single_workflow_thresholds": true,
+  "source": "5f43d12e7acc8efd2722c8ae525b120b99512179",
+  "test_workflows": {
+    "test_checkpointed_and_ordinary_periods_use_the_same_ladder_gates": "3988d609-4b7d-4f3e-b2ed-a32e289ee2f2",
+    "test_finest_three_order_uncertainty_and_scaled_finest_gate": "3bd3c182-1458-4af6-b46e-9c7d7ad9130a",
+    "test_ladder_rejects_broken_duplicate_and_unfinished_checkpoint_links": "2d71144b-e36a-4dfd-ae8a-03eca92a9683"
+  },
+  "whole_C02": false
+}
