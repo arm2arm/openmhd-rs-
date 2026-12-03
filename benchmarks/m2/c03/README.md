@@ -47,6 +47,25 @@ import error during Clippy. The repaired example uses the cell-ID
 API exposed by the mesh crate.
 [Original preflight receipt](../../../tests/reference/m2c_c03_initial/build-d4834487fa-failure.json)
 
+## Independent constrained-transport comparison
+
+The [source pin](athena/source.json) uses the same Athena++ v24.0
+revision and BSD-3-Clause license as the M0 reference. The [problem
+generator](athena/c03.cpp) initializes the staggered face means by
+integrating the analytic field in each transverse direction. It writes
+the sum of opposing face fluxes per cell volume as the independent
+constrained-transport divergence diagnostic.
+[Athena++ source](https://github.com/PrincetonUniversity/athena/tree/209a9258ee158d1965557f1a5c4193101b704dd9)
+
+The [initial run configuration](athena/athinput.initial) exports
+conserved fields, recovered pressure, cell-centred magnetic fields
+and staggered divergence at cycle zero. The [pair reader](review_athena_initial.py)
+reconciles all 512 cells of each test by their common Cartesian
+coordinates. It subtracts each code's magnetic energy before comparing
+material energy and reports the Voronoi-to-CT magnetic difference
+separately. This characterizes the two initial discrete fields before
+their evolution.
+
 C03 physical release follows C02 and B01. It requires a pinned
 independent constrained-transport reference with matched initial data,
 a refinement uncertainty study and frozen tolerances before the
