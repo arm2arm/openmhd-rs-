@@ -1698,6 +1698,11 @@ snapshot and stopped before the first physical step with the exact
 arithmetic error `dyadic product words`.
 [Original native traces and receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-deforming-b87442d608-first-failures/verification.json).
 
+Both original unboosted windows passed independent review. The standing
+and travelling runs each completed 256 intervals and all 3,036 compulsory
+face samples. The campaign verdict remains open pending a passing boost
+comparison. [Complete original campaign evidence](../../../tests/reference/m2c_oblique_wave/c02-b01-deforming-b87442d608/verification.json).
+
 The coefficient-reduction revision removes positive common content from
 large exact pseudo-remainders at each elimination. With coefficients
 $s_i m_i 2^{e_i}$ and odd $m_i$, the integer content after alignment is
