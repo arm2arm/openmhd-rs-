@@ -1,0 +1,30 @@
+{
+  "schema": "openmhd-c1-nonlinear-timestep-diagnostic-v1",
+  "source_snapshot": {
+    "workflow": "b98013f3-dcdc-4d00-b9b2-a14d73c8f676",
+    "selection": "rust512-half",
+    "name": "snapshot-02.gz",
+    "compressed_sha256": "0b68c0c8dbc066ed3be63b2162e48e876403bd655c02ee78084c6bbb1feba686",
+    "csv_sha256": "82969c49e9f331847f6540ebc8717d0778d3863dedf3d064663d3da6c0dbef15",
+    "particles": 262144
+  },
+  "scale_factor_start": 0.5946035575013605,
+  "scale_factor_end": 0.6060090340080124,
+  "box_length_mpc_over_h": 100.0,
+  "omega_m": 0.308,
+  "hubble_today": 100.0,
+  "gravitational_constant": 43.0187083681447,
+  "force_profile": "gaussian-split-tsc-v1",
+  "force_mesh_side": 512,
+  "softening_comoving_mpc_over_h": 0.01,
+  "max_log_steps": [0.01, 0.005, 0.0025, 0.00125],
+  "expected_step_counts": [2, 4, 8, 16],
+  "resources": {"threads": 8, "memory_gib": 20, "seconds": 3600},
+  "comparisons": [
+    "Require the same initial positions and specific canonical momenta and an exact common final scale factor",
+    "Measure adjacent endpoint RMS and maximum minimum-image position differences in units of the declared comoving softening",
+    "Measure adjacent endpoint RMS and maximum peculiar velocity differences and scale RMS by the finer velocity RMS",
+    "Report the change of adjacent differences with timestep at fixed force-grid resolution"
+  ],
+  "matched_box_acceptance": false
+}

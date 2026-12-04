@@ -10,25 +10,51 @@ use std::{
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
+const INITIAL_COLUMNS: &str = "id,mass,x,y,z,vx,vy,vz";
+const SNAPSHOT_COLUMNS: &str = "id,mass,x,y,z,vx,vy,vz,qx,qy,qz";
+
 fn read_particles(path: &str, a: f64) -> Result<Vec<ComovingParticle>> {
-    let bytes = fs::read_to_string(path)?;
-    let mut lines = bytes.lines();
-    if lines.next() != Some("id,mass,x,y,z,vx,vy,vz") {
-        return Err("expected CSV header id,mass,x,y,z,vx,vy,vz".into());
+    parse_particles(&fs::read_to_string(path)?, a)
+}
+
+fn parse_particles(csv: &str, a: f64) -> Result<Vec<ComovingParticle>> {
+    let mut lines = csv.lines();
+    let columns = match lines.next() {
+        Some(INITIAL_COLUMNS) => 8,
+        Some(SNAPSHOT_COLUMNS) => 11,
+        _ => return Err("expected initial particle or synchronized snapshot CSV header".into()),
+    };
+    if !a.is_finite() || a <= 0.0 {
+        return Err("particle scale factor must be positive and finite".into());
     }
     lines
         .map(|line| {
             let fields: Vec<_> = line.split(',').map(str::trim).collect();
-            let [id, mass, x, y, z, vx, vy, vz] = fields.as_slice() else {
-                return Err("expected eight columns in each particle row".into());
-            };
-            Ok(ComovingParticle::from_peculiar_velocity(
-                ParticleId::new(EntityId::new(1, id.parse()?)),
-                mass.parse()?,
-                [x.parse()?, y.parse()?, z.parse()?],
-                [vx.parse()?, vy.parse()?, vz.parse()?],
-                a,
-            )?)
+            if fields.len() != columns {
+                return Err("particle row does not match the CSV header".into());
+            }
+            let id = ParticleId::new(EntityId::new(1, fields[0].parse()?));
+            let mass = fields[1].parse()?;
+            let position = [fields[2].parse()?, fields[3].parse()?, fields[4].parse()?];
+            let velocity = [
+                fields[5].parse::<f64>()?,
+                fields[6].parse()?,
+                fields[7].parse()?,
+            ];
+            if columns == 8 {
+                return Ok(ComovingParticle::from_peculiar_velocity(
+                    id, mass, position, velocity, a,
+                )?);
+            }
+            let momentum = [
+                fields[8].parse::<f64>()?,
+                fields[9].parse()?,
+                fields[10].parse()?,
+            ];
+            if momentum.map(|q| (q / a).to_bits()) != velocity.map(f64::to_bits) {
+                return Err("snapshot canonical momentum and velocity disagree at the supplied scale factor".into());
+            }
+            Ok(ComovingParticle::from_canonical_momentum(id, mass, position, momentum)?)
         })
         .collect()
 }
@@ -53,7 +79,7 @@ fn write_snapshot(dir: &Path, snapshot: usize, system: &ComovingSystem) -> Resul
     let name = dir.join(format!("particles-{snapshot:04}.csv"));
     let mut file = BufWriter::new(fs::File::create_new(name)?);
     let a = system.scale_factor();
-    writeln!(file, "id,mass,x,y,z,vx,vy,vz,qx,qy,qz")?;
+    writeln!(file, "{SNAPSHOT_COLUMNS}")?;
     for p in system.particles() {
         let q = p.canonical_momentum();
         write!(file, "{},{:.17e}", p.id().entity().counter(), p.mass())?;
@@ -259,4 +285,29 @@ fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     mhd_parallel::run_cli(&args, run)?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn snapshot_preserves_stored_canonical_momentum() {
+        let a = f64::from_bits(0x3fe3_06fe_0a31_b715);
+        let q = f64::from_bits(0xc05d_e2b5_3b6c_b6bd);
+        let v = q / a;
+        assert_ne!((a * v).to_bits(), q.to_bits());
+        let input = format!("{SNAPSHOT_COLUMNS}\n1,2,3,4,5,0,{v:.17e},0,0,{q:.17e},0\n");
+        let particles = parse_particles(&input, a).unwrap();
+        assert_eq!(particles[0].canonical_momentum()[1].to_bits(), q.to_bits());
+        assert!(parse_particles(&input, a * 2.0).is_err());
+    }
+
+    #[test]
+    fn initial_particle_csv_converts_peculiar_velocity() {
+        let input = format!("{INITIAL_COLUMNS}\n17,2,3,4,5,8,10,12\n");
+        let particles = parse_particles(&input, 0.25).unwrap();
+        assert_eq!(particles[0].id().entity().counter(), 17);
+        assert_eq!(particles[0].canonical_momentum(), [2.0, 2.5, 3.0]);
+    }
 }

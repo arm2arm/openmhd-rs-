@@ -72,12 +72,22 @@ impl ComovingParticle {
         scale_factor: f64,
     ) -> Result<Self, Error> {
         positive(scale_factor, "initial scale factor")?;
+        Self::from_canonical_momentum(id, mass, position, velocity.map(|v| scale_factor * v))
+    }
+
+    /// Restore a synchronized comoving state from its stored specific momentum.
+    pub fn from_canonical_momentum(
+        id: ParticleId,
+        mass: f64,
+        position: Vec3,
+        canonical_momentum: Vec3,
+    ) -> Result<Self, Error> {
         Ok(Self {
             id,
             mass: positive(mass, "particle mass")?,
             position: finite_vector(position, "particle position")?,
             canonical_momentum: finite_vector(
-                velocity.map(|v| scale_factor * v),
+                canonical_momentum,
                 "initial canonical momentum per mass",
             )?,
         })

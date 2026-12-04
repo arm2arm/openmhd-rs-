@@ -54,6 +54,11 @@ The controls cover the Einstein–de Sitter limit, periodic free streaming, obli
 
 The initial CSV header is `id,mass,x,y,z,vx,vy,vz`. IDs are unique unsigned integers. Positions are wrapped into $[0,L)$ and the user supplies $a$ separately. An epoch file lists strictly increasing scale factors beyond the initial snapshot. The driver caps steps in $\ln a$ and lands exactly on each requested output epoch.
 
+The driver can also start from its synchronized particle CSV at the scale
+factor from `snapshots.csv`. It restores the stored specific canonical
+momentum and checks its corresponding peculiar velocity at the supplied
+scale factor before recomputing the endpoint force.
+
 ```sh
 cargo run --release -p cosmology --example cosmology-box -- \
   --threads 4 initial.csv BOX_LENGTH MESH_SIDE OMEGA_M H0 G \
@@ -368,6 +373,14 @@ therefore remains open. The next controlled comparison starts from a
 common nonlinear Rust snapshot and refines the timestep at fixed force
 resolution.
 [Three epoch reports and original workflow identities](../tests/reference/c1_periodic_dark_matter/6542b4e3b/matched-box64-slurm/verification.json).
+
+The registered short diagnostic starts all four runs from the same
+finest Rust snapshot at $a=0.5946035575$ and ends at $a=0.6060090340$.
+It holds the $512^3$ force mesh and comoving softening fixed and measures
+periodic position and peculiar velocity differences across three
+successive timestep halvings. Full matched-box qualification requires
+the power and halo checks above.
+[Snapshot digest, timestep ladder and resource declaration](../benchmarks/cosmology/c1_box64_nonlinear_timestep.json).
 
 ### Measured Rust refinement
 
