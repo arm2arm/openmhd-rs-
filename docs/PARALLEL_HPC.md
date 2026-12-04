@@ -52,7 +52,7 @@ Use `field3-tangent-points` to evaluate both magnetic representations at the sam
 
 ## Indexed periodic tessellation
 
-The opt-in `mesh-indexed` mode uses the certified periodic search on the cells owned by each MPI rank. Ranks exchange the defining planes of the clipped vertices and reconstruct and validate the oriented shared geometry in persistent-ID order. `mesh-indexed-reference` uses the corresponding one-rank serial builder. The result is a complete geometry catalogue on every rank. [Rank-owned clipping and reconstruction](../crates/moving-mesh/src/three_d/oracle/distributed.rs).
+The opt-in `mesh-indexed` mode uses the certified periodic search on the cells owned by each MPI rank. By default, ranks send the defining planes of their clipped vertices to rank zero. Rank zero reconstructs and validates the oriented geometry in persistent-ID order and writes the mesh. The ranks receive the next epoch's wrapped generators and clipping work weights for repartitioning. Each rank uses the replicated generator catalogue for periodic search. Use `--halo full` to reconstruct the complete geometry on every rank, or `mesh-indexed-reference` to run the one-rank serial builder. [Rank-owned clipping and reconstruction](../crates/moving-mesh/src/three_d/oracle/distributed.rs).
 
 ```bash
 cat > periodic-site.txt <<'EOF'
@@ -72,6 +72,11 @@ All nine hybrid comparisons produced byte-identical mesh files to the four seria
 | Four ranks × one thread | 15.63 | 130.79 |
 
 Each table entry is the median of two runs of the sum of the slowest-rank tessellation time at each of the two epochs. Each layout ran in its own one-node REANA workflow. One rank with four threads was fastest on both meshes, about 3.34× and 3.08× faster than the serial tessellation. The original empty-rank attempt reconstructed the identical geometry and failed the timing reader when stderr messages interleaved. The repeated workflow used the same executable and scientific inputs with Hydra's per-rank stderr files. The archive retains both attempts. [Hydra output settings](https://github.com/pmodels/mpich/blob/main/doc/wiki/how_to/Using_the_Hydra_Process_Manager.md#managing-output).
+
+On Newton, four-rank controls passed for variable-length packets delivered
+only to rank zero and for a failed producer reaching all ranks. The sparse
+halo routing and producer-error controls passed on the same build.
+[Build and transport control receipts](../tests/reference/m3_parallel/newton-slurm-validation/root-packet-controls-ca0c341.json)
 
 ## Scope and performance
 

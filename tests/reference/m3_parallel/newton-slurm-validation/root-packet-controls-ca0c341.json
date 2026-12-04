@@ -1,0 +1,62 @@
+{
+  "contract_build_job": "391",
+  "contract_example": {
+    "bytes": 912848,
+    "sha256": "d3a520354c28048e3ce144b655fedfd60e43e09ef289d2bcdb1b3f5c27ed3021"
+  },
+  "control_array": "392",
+  "controls": [
+    {
+      "array_task": 0,
+      "job_id": "394",
+      "ranks": 4,
+      "selector": "root-packets",
+      "stdout": {
+        "bytes": 144,
+        "sha256": "f618fffe5e47c74aa05bf7574e0acac39eb09798cc0bae8fd5226c103b29d70f"
+      }
+    },
+    {
+      "array_task": 1,
+      "job_id": "395",
+      "ranks": 4,
+      "selector": "root-packet-error",
+      "stdout": {
+        "bytes": 164,
+        "sha256": "26b514b3a9f8842c5981a0854a00625b9084cddc7b20dee2ca017014111ec208"
+      }
+    },
+    {
+      "array_task": 2,
+      "job_id": "396",
+      "ranks": 4,
+      "selector": "routing",
+      "stdout": {
+        "bytes": 124,
+        "sha256": "013a004c5ad6103bda7e8ec35d1c380bc86a5baa2bdc200898aca7a2bc232757"
+      }
+    },
+    {
+      "array_task": 3,
+      "job_id": "392",
+      "ranks": 4,
+      "selector": "producer-error",
+      "stdout": {
+        "bytes": 152,
+        "sha256": "d7499896fc57f4fa9ae843920e60d929f4b2fb34b282f5d190ee14f86b49f183"
+      }
+    }
+  ],
+  "driver": {
+    "bytes": 9980648,
+    "sha256": "daa79c3b7f3714aea4ff210e69b7ed33f80e2cd743fcdee84fc2bf9a06c7a701"
+  },
+  "driver_build_job": "381",
+  "earlier_format_failure": {
+    "bytes": 8309,
+    "sha256": "0fbbd98755e256554f7778c67efd676d3a65513d189e194e3f0c93bbd1346760"
+  },
+  "passed": true,
+  "schema": "openmhd.slurm.root-packet-controls.v1",
+  "source": "ca0c3415a5939686731a8d48f14533d47bb5d615"
+}
