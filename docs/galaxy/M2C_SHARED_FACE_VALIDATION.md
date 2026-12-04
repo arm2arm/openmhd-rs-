@@ -224,3 +224,12 @@ All four $32^3$ profile replays reproduced their earlier native outputs byte for
 Use the original numerical limits and report the two adjacent orders and the finest-three fit for each potential and sampling. Record the three raw divergence series and the analytic reference on the same grids. The separately reported 8³–32³ verdicts remain the original CF-SPACE evidence.
 
 The analytic diagnostic at 64³ evaluates the existing divergence operators on the newly bounded reference samples. It recomputes the arithmetic-face result independently and repeats the signed compression control. Join the original 8³, 16³ and 32³ data to the finer results by workflow and array digest. For each sampling and operator, report the RMS difference between the reconstructed-field and analytic-field diagnostics. Also report the volume-weighted RMS after multiplying each cell's difference by its cube-root volume and dividing by the fixed field scale. Use the actual difference of the limiter outputs. These measurements quantify the diagnostic error induced by reconstruction on each mesh.
+
+All four finest cubic comparisons and all four analytic-injection controls completed. The independent reduction matched the field errors, divergence diagnostics and verdicts computed from the retained data. Both shared-face ladders exceeded order 1.8 and met the finest 10% field-error limit. Their scaled mean errors were zero at the recorded precision, and the largest signed shared-face sum across the four ladders was $9.11\times10^{-18}$. The limited-face RMS decreased at both refinements for all four ladders. The cell least-squares and arithmetic-face RMS increased from $16^3$ to $32^3$, then decreased at $64^3$. All four ladders therefore fail the registered strict three-operator divergence gate. [Independent reduction, raw arrays and workflow identities](../../tests/reference/m2c_shared_face_localized/finer-grid/verification.json).
+
+| Potential | Curl | 16³–32³ order | 32³–64³ order | Finest-three order | Relative L1 at 64³ |
+| --- | --- | ---: | ---: | ---: | ---: |
+| xy | Shared face | 1.747 | 2.420 | 2.084 | 1.001% |
+| xy | Point | 1.762 | 2.343 | 2.052 | 1.990% |
+| xyz | Shared face | 1.761 | 2.350 | 2.056 | 1.106% |
+| xyz | Point | 1.819 | 2.325 | 2.072 | 2.141% |
