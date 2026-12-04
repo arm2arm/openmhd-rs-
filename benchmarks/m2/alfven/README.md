@@ -1693,6 +1693,22 @@ the window and resolve a face birth. This measures the registered first
 topology-changing window. Full-period comparisons and the other B01
 fixtures have their own acceptance gates.
 
+All four original boosted executions reached their 512-cell initial
+snapshot and stopped before the first physical step with the exact
+arithmetic error `dyadic product words`.
+[Original native traces and receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-deforming-b87442d608-first-failures/verification.json).
+
+The coefficient-reduction revision removes positive common content from
+large exact pseudo-remainders at each elimination. With coefficients
+$s_i m_i 2^{e_i}$ and odd $m_i$, the integer content after alignment is
+$\gcd(m_i)$ and the common binary scale is $2^{\min_i e_i}$. Both factors
+are positive. Dividing by them preserves all signs, zeros and
+multiplicities. Each following pseudo-division therefore has the same
+remainder sign as before while carrying fewer redundant integer limbs.
+The same word limit still applies. Before releasing new boosted
+evolutions, run both exact arithmetic controls and reconstruct the clock
+with the two actual boosted velocity sets and the original $T/128$ cap.
+
 ### Geometry rebuild for rigid jittered meshes
 
 A uniform periodic translation has constant face area vectors and

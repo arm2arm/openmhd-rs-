@@ -88,6 +88,16 @@ impl Polynomial {
         }
         Ok(0)
     }
+    /// Small rows are cheaper to leave alone. For larger rows, positive
+    /// rescaling keeps the exact signs and avoids carrying common factors
+    /// forward through successive pseudo-divisions.
+    fn reduce_content(&mut self) -> Result<()> {
+        if self.0.iter().any(|value| value.components().2.len() > 32) {
+            D::remove_common_content(&mut self.0)?;
+        }
+        Ok(())
+    }
+
     /// Pseudo-division using a *positive* multiplier at every elimination.
     /// This preserves the signs of Euclidean remainders for Sturm variation.
     fn remainder(&self, divisor: &Self) -> Result<Self> {
@@ -121,6 +131,7 @@ impl Polynomial {
                 *a = a.sub(&factor.mul(b)?)?;
             }
             remainder = Self::new(c);
+            remainder.reduce_content()?;
         }
         Ok(remainder)
     }
@@ -128,12 +139,15 @@ impl Polynomial {
 
 struct Sturm(Vec<Polynomial>);
 impl Sturm {
-    fn new(p: Polynomial) -> Result<Self> {
+    fn new(mut p: Polynomial) -> Result<Self> {
+        p.reduce_content()?;
         let next = p.derivative()?;
         Self::with_second(p, next)
     }
 
-    fn with_second(p: Polynomial, mut next: Polynomial) -> Result<Self> {
+    fn with_second(mut p: Polynomial, mut next: Polynomial) -> Result<Self> {
+        p.reduce_content()?;
+        next.reduce_content()?;
         let mut rows = vec![p];
         while !next.0.is_empty() {
             let rem = rows.last().unwrap().remainder(&next)?.neg();
@@ -340,8 +354,12 @@ pub(super) fn sign_in_isolator(
     // The Cauchy index of defining' * query / defining is the sum of
     // query signs at distinct defining roots. A polynomial quotient has
     // no poles. The positive pseudo-remainder keeps the numerator sign.
-    let numerator = defining.derivative()?.mul(query)?.remainder(defining)?;
-    let chain = Sturm::with_second(defining.clone(), numerator)?;
+    let mut defining = defining.clone();
+    let mut query = query.clone();
+    defining.reduce_content()?;
+    query.reduce_content()?;
+    let numerator = defining.derivative()?.mul(&query)?.remainder(&defining)?;
+    let chain = Sturm::with_second(defining, numerator)?;
     let before = chain.variations(lower, true)? as i32;
     let after = chain.variations(upper, false)? as i32;
     let sign = before - after;
@@ -407,6 +425,35 @@ mod tests {
             [(0, 0, 1), (4, 4, 1), (8, 8, 2), (16, 16, 1)]
         );
         assert_eq!(roots(f.neg(), 4), roots(f, 4));
+    }
+
+    #[test]
+    fn primitive_remainders_keep_roots_and_signs_under_large_odd_scaling() {
+        let factor = (0..50)
+            .try_fold(D::one(), |value, _| value.mul(&D::from_f64(2f64.powi(200))))
+            .unwrap()
+            .add(&D::one())
+            .unwrap();
+        let scale = Polynomial::new(vec![factor]);
+        let plain = [-0.125, -0.25, -0.5, -0.5, -0.75]
+            .into_iter()
+            .try_fold(Polynomial::one(), |f, root| f.mul(&p(&[root, 1.])))
+            .unwrap();
+        let scaled = plain.mul(&scale).unwrap();
+        assert_eq!(
+            roots(scaled.clone(), 4),
+            [(2, 2, 1), (4, 4, 1), (8, 8, 2), (12, 12, 1)]
+        );
+        assert_eq!(roots(scaled.neg(), 4), roots(plain, 4));
+
+        let q = p(&[1., -8., 8.]);
+        let defining = q.mul(&q).unwrap().mul(&p(&[-1., 2.])).unwrap();
+        let query = q.mul(&p(&[-1., 4.])).unwrap();
+        let defining = defining.mul(&scale).unwrap();
+        let query = query.mul(&scale).unwrap();
+        for (index, sign) in [0, -1, 0].into_iter().enumerate() {
+            assert_eq!(sign_at_root(&query, &defining, index, 12).unwrap(), sign);
+        }
     }
 
     #[test]
