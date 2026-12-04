@@ -251,6 +251,31 @@ the first kick or drift. A filtered long-range force with a complementary
 short-range correction can be tested on these same targets before a new box
 evolution. [Independent REANA review and closed evidence archive](../tests/reference/c1_periodic_dark_matter/69b987da64/same-snapshot-forces/verification.json).
 
+#### Gaussian split candidate
+
+The opt-in `--gaussian-split SOFTENING` profile retains the periodic mean-free
+Poisson solve. The long-range Fourier kernel is multiplied by
+$\exp(-|\mathbf{k}|^2 r_s^2)$ with $r_s=1.5\Delta x$. CIC deposition and
+gather are compensated by $\prod_j \mathrm{sinc}(k_j\Delta x/2)^{-4}$.
+The nearest-image correction replaces the enclosed Gaussian force with the
+enclosed cubic-spline force inside $2.8\epsilon$ and with the Newtonian
+force outside it. Here $\epsilon$ is the comoving Plummer-equivalent
+softening length. The correction cutoff is $\max(8r_s,2.8\epsilon)$ and
+must be below half the box length. Periodic buckets confine the direct
+correction to neighboring buckets. Each target accumulates its interactions
+in a fixed order. The Gaussian split follows the periodic decomposition in
+equations 14–15 of the GADGET-4 paper. [Published derivation](https://arxiv.org/pdf/2010.03567#page=7).
+
+The candidate reruns the same six force samples at the reference's
+$0.01\,\mathrm{Mpc}/h$ comoving spline softening. The two original Ewald
+references remain applicable if the minimum target separation exceeds
+$2.8\epsilon$. Require at most 5% relative RMS against Ewald for each
+origin and half-cell sample, 2% for each half-cell translation and 5%
+between the two unshifted grids. The original Ewald split agreement and
+whole-cell invariance checks also apply. These are force diagnostics that
+precede the matched evolution and halo comparisons.
+[Registered force limits](../benchmarks/cosmology/c1_gaussian_split_validation.json).
+
 ### Measured Rust refinement
 
 All four Rust runs reached all three registered epochs with the original

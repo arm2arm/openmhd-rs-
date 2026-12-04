@@ -1,0 +1,16 @@
+{
+  "schema": "openmhd-c1-gaussian-split-validation-v1",
+  "original_force_protocol": "benchmarks/cosmology/c1_same_snapshot_forces.json",
+  "original_force_review": "tests/reference/c1_periodic_dark_matter/69b987da64/same-snapshot-forces/verification.json",
+  "force_profile": {
+    "name": "gaussian-split-v1",
+    "split_width_in_cell_widths": 1.5,
+    "cutoff_in_split_widths": 8.0,
+    "softening_comoving_mpc_over_h": 0.01,
+    "softening_spline_radius_multiple": 2.8
+  },
+  "max_relative_rms_on_each_ewald_sample": 0.05,
+  "max_half_cell_shift_relative_rms": 0.02,
+  "max_grid_pair_relative_rms": 0.05,
+  "milestone_qualification": false
+}

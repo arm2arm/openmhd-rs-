@@ -9,6 +9,7 @@ description = "Periodic particle-mesh gravity for a flat Lambda-CDM reference bo
 
 [dependencies]
 galaxy-types = { path = "../galaxy-types" }
+libm = "=0.2.16"
 mhd-core = { path = "../mhd-core" }
 mhd-parallel = { path = "../mhd-parallel" }
 rayon = "=1.10.0"

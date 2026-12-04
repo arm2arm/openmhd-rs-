@@ -1,4 +1,8 @@
-use crate::{ComovingParticle, Error, Vec3, finite_vector, positive, wrap};
+use crate::{
+    ComovingParticle, Error, Vec3, finite_vector, positive,
+    split::{GaussianSplit, ShortRange},
+    wrap,
+};
 use rayon::prelude::*;
 use rustfft::{Fft, FftPlanner, num_complex::Complex64};
 use std::{f64::consts::PI, sync::Arc};
@@ -14,6 +18,7 @@ pub struct ParticleMesh {
     wave_numbers: Vec<f64>,
     forward: Arc<dyn Fft<f64>>,
     inverse: Arc<dyn Fft<f64>>,
+    split: Option<GaussianSplit>,
 }
 
 impl ParticleMesh {
@@ -54,7 +59,21 @@ impl ParticleMesh {
             wave_numbers,
             forward: planner.plan_fft_forward(side),
             inverse: planner.plan_fft_inverse(side),
+            split: None,
         })
+    }
+
+    /// Use a Gaussian-filtered, CIC-compensated mesh with a periodic local
+    /// correction. Softening is a comoving Plummer-equivalent spline length.
+    pub fn gaussian_split(side: usize, box_length: f64, softening: f64) -> Result<Self, Error> {
+        let mut mesh = Self::new(side, box_length)?;
+        mesh.split = Some(GaussianSplit::new(
+            &mesh.wave_numbers,
+            mesh.cell_width,
+            box_length,
+            softening,
+        )?);
+        Ok(mesh)
     }
 
     pub fn box_length(&self) -> f64 {
@@ -113,6 +132,9 @@ impl ParticleMesh {
             return Err(Error::Nonrepresentable("mesh mass spectrum"));
         }
         mass[0] = zero;
+        if let Some(split) = &self.split {
+            apply_filter(self.side, &split.filter, &mut mass);
+        }
 
         let mut work = allocate(self.cells, zero)?;
         let mut field = allocate(self.cells, [0.0; 3])?;
@@ -131,11 +153,25 @@ impl ParticleMesh {
             }
         }
 
+        let short = self
+            .split
+            .as_ref()
+            .map(|split| ShortRange::new(split, self.box_length, particles))
+            .transpose()?;
         mhd_parallel::map(particles.len(), |i| {
             let mut force = [0.0; 3];
             for &(index, weight) in &stencils[i] {
                 for (value, g) in force.iter_mut().zip(field[index]) {
                     *value += weight * g;
+                }
+            }
+            if let Some(short) = &short {
+                for (value, g) in
+                    force
+                        .iter_mut()
+                        .zip(short.acceleration(i, particles, gravitational_constant))
+                {
+                    *value += g;
                 }
             }
             finite_vector(force, "particle-mesh force")
@@ -176,6 +212,20 @@ impl ParticleMesh {
                 *value = Complex64::new(0.0, scale * (k[axis] / k2)) * mass[flat];
             }
         }
+    }
+}
+
+fn apply_filter(n: usize, filter: &[f64], mass: &mut [Complex64]) {
+    let apply = |(row, line): (usize, &mut [Complex64])| {
+        let weight = filter[row % n] * filter[row / n];
+        for (value, w) in line.iter_mut().zip(filter) {
+            *value *= weight * w;
+        }
+    };
+    if mhd_parallel::team_size() > 1 {
+        mass.par_chunks_mut(n).enumerate().for_each(apply);
+    } else {
+        mass.chunks_mut(n).enumerate().for_each(apply);
     }
 }
 

@@ -69,9 +69,24 @@ fn write_snapshot(dir: &Path, snapshot: usize, system: &ComovingSystem) -> Resul
     Ok(())
 }
 
+fn force_mesh(side: usize, length: f64, softening: Option<f64>) -> Result<ParticleMesh> {
+    Ok(match softening {
+        Some(value) => ParticleMesh::gaussian_split(side, length, value)?,
+        None => ParticleMesh::new(side, length)?,
+    })
+}
+
 fn run(args: &[String]) -> Result<()> {
+    let (softening, args) = if args.first().is_some_and(|arg| arg == "--gaussian-split") {
+        let value = args
+            .get(1)
+            .ok_or("--gaussian-split requires a comoving softening length")?;
+        (Some(value.parse()?), &args[2..])
+    } else {
+        (None, args)
+    };
     if args.first().is_some_and(|arg| arg == "--initial-forces") {
-        return initial_forces(&args[1..]);
+        return initial_forces(&args[1..], softening);
     }
     let [
         input,
@@ -87,7 +102,8 @@ fn run(args: &[String]) -> Result<()> {
     ] = args
     else {
         return Err(concat!(
-            "usage: cosmology-box [--threads N] INPUT BOX_LENGTH MESH_SIDE OMEGA_M H0 G ",
+            "usage: cosmology-box [--threads N] [--gaussian-split SOFTENING] ",
+            "INPUT BOX_LENGTH MESH_SIDE OMEGA_M H0 G ",
             "INITIAL_A MAX_LOG_STEP OUTPUT_EPOCHS OUTPUT_DIRECTORY"
         )
         .into());
@@ -104,14 +120,21 @@ fn run(args: &[String]) -> Result<()> {
     let requested = read_epochs(epochs, a)?;
     let mut system = ComovingSystem::new(
         background,
-        ParticleMesh::new(side, box_length)?,
+        force_mesh(side, box_length, softening)?,
         a,
         read_particles(input, a)?,
     )?;
     let dir = Path::new(output);
     fs::create_dir(dir)?;
     let mut header = fs::File::create_new(dir.join("configuration.txt"))?;
-    writeln!(header, "model=flat-lambda-cdm-pm-v1")?;
+    if let Some(value) = softening {
+        writeln!(
+            header,
+            "model=flat-lambda-cdm-gaussian-split-v1\nsoftening_comoving={value:.17e}"
+        )?;
+    } else {
+        writeln!(header, "model=flat-lambda-cdm-pm-v1")?;
+    }
     writeln!(
         header,
         "box_length={box_length:.17e}\nmesh_side={side}\nparticles={}",
@@ -150,7 +173,7 @@ fn run(args: &[String]) -> Result<()> {
     Ok(())
 }
 
-fn initial_forces(args: &[String]) -> Result<()> {
+fn initial_forces(args: &[String], softening: Option<f64>) -> Result<()> {
     let [
         input,
         length,
@@ -165,7 +188,8 @@ fn initial_forces(args: &[String]) -> Result<()> {
     ] = args
     else {
         return Err(concat!(
-            "usage: cosmology-box [--threads N] --initial-forces INPUT BOX_LENGTH MESH_SIDE ",
+            "usage: cosmology-box [--threads N] [--gaussian-split SOFTENING] ",
+            "--initial-forces INPUT BOX_LENGTH MESH_SIDE ",
             "OMEGA_M H0 G INITIAL_A SHIFT_X SHIFT_Y SHIFT_Z"
         )
         .into());
@@ -174,7 +198,7 @@ fn initial_forces(args: &[String]) -> Result<()> {
     let side: usize = side.parse()?;
     let a: f64 = initial.parse()?;
     let background = FlatLambdaCdm::new(hubble.parse()?, matter.parse()?, gravity.parse()?)?;
-    let mesh = ParticleMesh::new(side, length)?;
+    let mesh = force_mesh(side, length, softening)?;
     let width = length / side as f64;
     let shift = [
         sx.parse::<f64>()? * width,

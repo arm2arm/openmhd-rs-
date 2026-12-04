@@ -3,6 +3,7 @@
 
 mod background;
 mod mesh;
+mod split;
 
 pub use background::FlatLambdaCdm;
 pub use galaxy_types::{EntityId, ParticleId};
