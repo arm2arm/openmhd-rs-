@@ -1,0 +1,13 @@
+{
+  "schema": "openmhd-c1-gaussian-split-early-growth-v1",
+  "original_early_protocol": "benchmarks/cosmology/c1_box32_early_growth.json",
+  "force_protocol": "benchmarks/cosmology/c1_gaussian_tsc_validation.json",
+  "force_build_source": "6455382e7c90782fe73a79e53676c223827a5b40",
+  "force_measurement_source": "6455382e7c90782fe73a79e53676c223827a5b40",
+  "relative_displacement_and_velocity_rms_limits": {
+    "rust_mesh": 0.05,
+    "rust_time": 0.01,
+    "matched": 0.05
+  },
+  "milestone_qualification": false
+}
