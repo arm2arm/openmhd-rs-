@@ -277,6 +277,14 @@ comparison retains the $0<\beta\leq 0.05$ initial limit and the density,
 energy, reference, temporal, boost, and magnetic partition gates. The
 connectivity-change test requires its own passing evidence.
 
+All nine controls and all nine projected-initialization cases completed.
+The initial beta ranged from 0.01905 to 0.02844, and the lowest
+independently recovered pressure was 0.00958. The endpoint orders for the
+magnetic field, potential and conserved state were 2.055, 2.050 and 2.100.
+The independent temporal, frame and magnetic-energy partition verdicts
+passed. The projected profile is the input to the separate Cartesian-root
+comparison. [Projected low-beta measurements and verdict](../../tests/reference/m2c_shared_face_localized/cubic-projected-low-beta-96abe3a742/verification.json).
+
 ### Cubic reconstruction at 2.25 cell widths
 
 Repeat the two point and two shared-face ladders on the original six frozen references. Set the metric radius to $R=(9/4)V^{1/3}$ to reduce the portion of the cutoff transition seen by each fit. The support test uses $R^3=729V/64$ in exact dyadic arithmetic. The twenty-term QR, weights, face moments and mean tests follow the 2.5-width comparison. No lower-order fallback is allowed. Require exact reproduction of the twenty lifted polynomial coefficients on the one-cell periodic control and verify its image inventory. A separate 2.5-width replay of both operators checks the earlier native output words.

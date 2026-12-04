@@ -1913,6 +1913,7 @@ mod tests {
                 ..CoupledMethods3::default()
             },
             ObliqueWave3::Travelling,
+            false,
         );
     }
 
@@ -1924,6 +1925,7 @@ mod tests {
                 ..CoupledMethods3::default()
             },
             ObliqueWave3::Travelling,
+            false,
         );
     }
 
@@ -1936,10 +1938,24 @@ mod tests {
                 ..CoupledMethods3::default()
             },
             ObliqueWave3::TravellingLowBeta,
+            false,
         );
     }
 
-    fn check_cartesian_root(methods: CoupledMethods3, wave: ObliqueWave3) {
+    #[test]
+    fn projected_low_beta_curl_preserves_the_cartesian_root_exchange() {
+        check_cartesian_root(
+            CoupledMethods3 {
+                magnetic: MagneticReconstruction3::PeriodicMetricCubic,
+                induction: InductionTransport3::DirectionalUpwind,
+                ..CoupledMethods3::default()
+            },
+            ObliqueWave3::TravellingLowBeta,
+            true,
+        );
+    }
+
+    fn check_cartesian_root(methods: CoupledMethods3, wave: ObliqueWave3, project_initial: bool) {
         use moving_mesh::three_d::kinetic::clock::DyadicClock3;
 
         let domain = Domain3 {
@@ -1972,14 +1988,28 @@ mod tests {
             PeriodicMhd3::from_conserved_integrals(domain, &root, velocity.clone(), model, initial)
                 .is_err()
         );
-        let sim = PeriodicMhd3::from_conserved_integrals_with_methods(
-            domain,
-            &start,
-            velocity.clone(),
-            model,
-            methods,
-            initial,
-        )
+        let sim = if project_initial {
+            PeriodicMhd3::from_conserved_integrals_with_projected_field(
+                domain,
+                &start,
+                velocity.clone(),
+                model,
+                methods,
+                |g, cell| {
+                    let sample = wave.sample(g, cell, 0.)?;
+                    Ok((sample.state, sample.mean_field))
+                },
+            )
+        } else {
+            PeriodicMhd3::from_conserved_integrals_with_methods(
+                domain,
+                &start,
+                velocity.clone(),
+                model,
+                methods,
+                initial,
+            )
+        }
         .unwrap();
         let clock = DyadicClock3::new(0., 256. * dt, 1.).unwrap();
         let mut branch = sim.event_branch(clock, 8, &[]).unwrap();
