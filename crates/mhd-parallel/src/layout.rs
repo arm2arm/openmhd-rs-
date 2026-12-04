@@ -39,6 +39,21 @@ pub trait Layout {
         Ok((self.rank() == 0).then_some(packets))
     }
 
+    /// Prepare one variable-size message per rank on rank zero and distribute
+    /// them collectively. A preparation error is reported to every rank.
+    fn packet_from_root<F>(&self, prepare: F) -> Result<Vec<u8>, String>
+    where
+        F: FnOnce() -> Result<Vec<Vec<u8>>, String>,
+    {
+        if self.rank() != 0 || self.ranks() != NonZeroUsize::MIN {
+            return Err("this layout does not support rank-specific root packets".into());
+        }
+        let packets = prepare()?;
+        let [packet] = <[Vec<u8>; 1]>::try_from(packets)
+            .map_err(|_| "one root packet is required for the local rank")?;
+        Ok(packet)
+    }
+
     /// Compute on producers and return only rows subscribed to by this rank.
     fn halo_rows<const N: usize, F>(
         &self,

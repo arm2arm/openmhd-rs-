@@ -2,7 +2,12 @@ mod halo;
 use mhd_io::{Decoder, Encoder, digest};
 use mhd_parallel::halo::{HaloPlan, HaloRows};
 use mhd_parallel::{RankTeam, layout::Layout, map_indexed};
-use mpi::{Count, datatype::PartitionMut, topology::SimpleCommunicator, traits::*};
+use mpi::{
+    Count,
+    datatype::{Partition, PartitionMut},
+    topology::SimpleCommunicator,
+    traits::*,
+};
 use std::{cell::Cell, num::NonZeroUsize, time::Instant};
 
 /// MPI on the initialization thread, with rank-owned numerical work on a Rayon team.
@@ -226,5 +231,69 @@ impl Layout for MpiLayout<'_> {
         F: Fn(usize) -> Result<Vec<u8>, String> + Send + Sync,
     {
         self.compute_packets(owners, compute, true)
+    }
+    fn packet_from_root<F>(&self, prepare: F) -> Result<Vec<u8>, String>
+    where
+        F: FnOnce() -> Result<Vec<Vec<u8>>, String>,
+    {
+        let rank = self.rank();
+        let prepared = if rank == 0 {
+            prepare()
+                .and_then(|packets| {
+                    if packets.len() != self.ranks().get() {
+                        return Err("expected one root packet per MPI rank".into());
+                    }
+                    let mut counts = Vec::with_capacity(packets.len());
+                    let mut offsets = Vec::with_capacity(packets.len());
+                    let mut total: Count = 0;
+                    for packet in &packets {
+                        let count = Count::try_from(packet.len())
+                            .map_err(|_| "root packet exceeds MPI_Count range")?;
+                        counts.push(count);
+                        offsets.push(total);
+                        total = total
+                            .checked_add(count)
+                            .ok_or("root distribution exceeds MPI_Scatterv count range")?;
+                    }
+                    let mut bytes = Vec::new();
+                    bytes
+                        .try_reserve_exact(total as usize)
+                        .map_err(|_| "root packet distribution allocation failed")?;
+                    for packet in packets {
+                        bytes.extend(packet);
+                    }
+                    Ok((bytes, counts, offsets))
+                })
+                .map(Some)
+        } else {
+            Ok(None)
+        };
+        let start = Instant::now();
+        let root = self.world.process_at_rank(0);
+        let mut ready = i32::from(prepared.is_ok());
+        root.broadcast_into(&mut ready);
+        let prepared = prepared?;
+        if ready == 0 {
+            return Err("MPI root could not prepare the rank packets".into());
+        }
+
+        let mut count: Count = 0;
+        if let Some((_, counts, _)) = &prepared {
+            root.scatter_into_root(&counts[..], &mut count);
+        } else {
+            root.scatter_into(&mut count);
+        }
+        let mut bytes = vec![0u8; count as usize];
+        if let Some((send, counts, offsets)) = &prepared {
+            let partition = Partition::new(&send[..], &counts[..], &offsets[..]);
+            root.scatter_varcount_into_root(&partition, &mut bytes[..]);
+        } else {
+            root.scatter_varcount_into(&mut bytes[..]);
+            self.bytes_received
+                .set(self.bytes_received.get() + count as u64);
+        }
+        self.exchange_seconds
+            .set(self.exchange_seconds.get() + start.elapsed().as_secs_f64());
+        Ok(bytes)
     }
 }

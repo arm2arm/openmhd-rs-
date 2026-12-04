@@ -10,6 +10,34 @@ fn check(layout: &MpiLayout<'_>, selector: &str) -> Result<(), String> {
     if size < 4 {
         return Err("contract fixture requires at least four ranks".into());
     }
+    if matches!(selector, "root-scatter" | "root-scatter-error") {
+        let packet = |target| vec![target as u8; target];
+        let received = layout.packet_from_root(|| {
+            assert_eq!(rank, 0, "root preparation ran on a worker");
+            let count = if selector == "root-scatter" {
+                size
+            } else {
+                size - 1
+            };
+            Ok((0..count).map(packet).collect())
+        });
+        if selector == "root-scatter" {
+            return if received? == packet(rank) {
+                Ok(())
+            } else {
+                Err("incorrect root scatter payload".into())
+            };
+        }
+        let expected = if rank == 0 {
+            "expected one root packet"
+        } else {
+            "MPI root could not prepare"
+        };
+        return match received {
+            Err(error) if error.contains(expected) => Ok(()),
+            other => Err(format!("expected {expected}, got {other:?}")),
+        };
+    }
     if matches!(selector, "root-packets" | "root-packet-error") {
         let owners = [2, 0, 1, 0];
         let packets = layout.packets_to_root(&owners, |i| {
