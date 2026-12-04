@@ -1,0 +1,187 @@
+{
+  "label": "jitter-mesh",
+  "kind": "layout",
+  "source": "d79c1257d81e641fe0168add5462e800a253dcb7",
+  "parent": "181",
+  "binary_sha256": "053a0a81b99938bd9449f9f0113116248f51a4f938e968ab5253af1c527a7aa9",
+  "cases": [
+    {
+      "job_id": "182",
+      "case": {
+        "binary_sha256": "053a0a81b99938bd9449f9f0113116248f51a4f938e968ab5253af1c527a7aa9",
+        "family": "mesh",
+        "label": "jitter-mesh",
+        "n": 4,
+        "parent": "181",
+        "problem": "jitter",
+        "ranks": 1,
+        "reference": false,
+        "repeats": 3,
+        "source": "d79c1257d81e641fe0168add5462e800a253dcb7",
+        "threads": 1,
+        "timeout": 420,
+        "times": [
+          "0.03125"
+        ]
+      },
+      "seconds": 43.46934110001894,
+      "min_seconds": 43.45251119101886,
+      "max_seconds": 43.488390829006676,
+      "steps": 3,
+      "diagnostics": {
+        "epochs": 2,
+        "cells": 64,
+        "reciprocal_faces": 982,
+        "max_volume_residual": 0.0
+      },
+      "affinity": [
+        2
+      ],
+      "cpu_max": "max 100000",
+      "median_rank_compute_wall": 41.445613556,
+      "halo_bytes": 0,
+      "work": [
+        129
+      ],
+      "speedup_vs_reference": 1.0,
+      "relative_to_mpi_1x1": 1.0
+    },
+    {
+      "job_id": "183",
+      "case": {
+        "binary_sha256": "053a0a81b99938bd9449f9f0113116248f51a4f938e968ab5253af1c527a7aa9",
+        "family": "mesh",
+        "label": "jitter-mesh",
+        "n": 4,
+        "parent": "181",
+        "problem": "jitter",
+        "ranks": 1,
+        "reference": false,
+        "repeats": 3,
+        "source": "d79c1257d81e641fe0168add5462e800a253dcb7",
+        "threads": 2,
+        "timeout": 420,
+        "times": [
+          "0.03125"
+        ]
+      },
+      "seconds": 26.090594100998715,
+      "min_seconds": 26.08541962900199,
+      "max_seconds": 26.0979941530386,
+      "steps": 3,
+      "diagnostics": {
+        "epochs": 2,
+        "cells": 64,
+        "reciprocal_faces": 982,
+        "max_volume_residual": 0.0
+      },
+      "affinity": [
+        2,
+        3
+      ],
+      "cpu_max": "max 100000",
+      "median_rank_compute_wall": 24.095779181,
+      "halo_bytes": 0,
+      "work": [
+        129
+      ],
+      "speedup_vs_reference": 1.6660924213433295,
+      "relative_to_mpi_1x1": 1.6660924213433295
+    },
+    {
+      "job_id": "184",
+      "case": {
+        "binary_sha256": "053a0a81b99938bd9449f9f0113116248f51a4f938e968ab5253af1c527a7aa9",
+        "family": "mesh",
+        "label": "jitter-mesh",
+        "n": 4,
+        "parent": "181",
+        "problem": "jitter",
+        "ranks": 1,
+        "reference": false,
+        "repeats": 3,
+        "source": "d79c1257d81e641fe0168add5462e800a253dcb7",
+        "threads": 4,
+        "timeout": 420,
+        "times": [
+          "0.03125"
+        ]
+      },
+      "seconds": 16.964491724036634,
+      "min_seconds": 16.830029072007164,
+      "max_seconds": 16.967171015043277,
+      "steps": 3,
+      "diagnostics": {
+        "epochs": 2,
+        "cells": 64,
+        "reciprocal_faces": 982,
+        "max_volume_residual": 0.0
+      },
+      "affinity": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "cpu_max": "max 100000",
+      "median_rank_compute_wall": 14.962196434,
+      "halo_bytes": 0,
+      "work": [
+        129
+      ],
+      "speedup_vs_reference": 2.5623721480808137,
+      "relative_to_mpi_1x1": 2.5623721480808137
+    },
+    {
+      "job_id": "185",
+      "case": {
+        "binary_sha256": "053a0a81b99938bd9449f9f0113116248f51a4f938e968ab5253af1c527a7aa9",
+        "family": "mesh",
+        "label": "jitter-mesh",
+        "n": 4,
+        "parent": "181",
+        "problem": "jitter",
+        "ranks": 1,
+        "reference": false,
+        "repeats": 3,
+        "source": "d79c1257d81e641fe0168add5462e800a253dcb7",
+        "threads": 8,
+        "timeout": 420,
+        "times": [
+          "0.03125"
+        ]
+      },
+      "seconds": 12.35839935299009,
+      "min_seconds": 12.347108373010997,
+      "max_seconds": 12.541398164001293,
+      "steps": 3,
+      "diagnostics": {
+        "epochs": 2,
+        "cells": 64,
+        "reciprocal_faces": 982,
+        "max_volume_residual": 0.0
+      },
+      "affinity": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "cpu_max": "max 100000",
+      "median_rank_compute_wall": 10.366993456,
+      "halo_bytes": 0,
+      "work": [
+        129
+      ],
+      "speedup_vs_reference": 3.5173924922163655,
+      "relative_to_mpi_1x1": 3.5173924922163655
+    }
+  ],
+  "reference_job_id": "182",
+  "comparison_sha256": "fca47ac6f6dbd4dbc008ddeebb3ce46ab213b6df7a1acc0d07ac2f0e45671288",
+  "scheduler": "slurm"
+}
