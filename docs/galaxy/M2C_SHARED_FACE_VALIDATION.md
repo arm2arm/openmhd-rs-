@@ -87,6 +87,8 @@ All 12 exact-field cases finished and their arithmetic-face RMS values were inde
 | xyz | Centroid | 0.36375 | 0.53334 | 0.42501 |
 | xyz | Cell average | 0.20204 | 0.29117 | 0.29142 |
 
+On these fixed grids the generator spacing is at least about $0.7/N$ even with jitter. Each face is at least half the nearest-generator distance from its site. Summing the cones from the site to the faces gives a conservative surface-to-volume bound of $9N$. A uniform vector uncertainty $\epsilon_B$ in the reference therefore changes the arithmetic-face divergence and its volume-weighted RMS by at most $9N\epsilon_B$. For the smallest observed increase, the xyz cell averages from 16³ to 32³, the combined propagated volume-reference uncertainty is below $4.08\times10^{-6}$ compared with the increase of $2.55\times10^{-4}$.
+
 ### Compact metric support comparison
 
 Keep the same periodic weighted quadratic fit and one Stokes exchange per shared face. In the compact comparison set the search radius to $R_i=(5/2)V_i^{1/3}$ and keep the weight $(1-q)^4$ for $q=|d|^2/R_i^2<1$. The cutoff test compares $|d|^6$ to $(125V_i/8)^2$ in dyadic arithmetic. The quadrature, QR bounds, rank criteria and volume derivative of the weights all use the selected radius. A deficient fit still rejects. This is a separate, opt-in static comparison for the existing localized accuracy failure.
