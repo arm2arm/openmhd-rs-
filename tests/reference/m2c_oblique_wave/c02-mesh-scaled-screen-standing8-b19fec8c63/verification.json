@@ -1,0 +1,139 @@
+{
+  "checks": {
+    "gas_budgets": true,
+    "gcl": true,
+    "mean_field": true,
+    "positive_stages": true,
+    "projection": true,
+    "quadratic_face_coverage": true
+  },
+  "evidence": {
+    "bytes": 155327,
+    "members": {
+      "catalog.txt": {
+        "bytes": 37404,
+        "sha256": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5"
+      },
+      "coordinator.py": {
+        "bytes": 8460,
+        "sha256": "e34bade7f76016b26a7c46c96dfa6c6c5ef57a4431ce204ba489cca540e230e1"
+      },
+      "input-control/inputs.json": {
+        "bytes": 1006,
+        "sha256": "4696a4371e6a2fc7e3df000fd832af117685ef2c0aa474db81d01b40285737e9"
+      },
+      "input-control/outputs/selection.json": {
+        "bytes": 878,
+        "sha256": "0a261572f613e2b37812c0ec23b5eb1f66e33b2cc8dc320f0a74e35a1fcd6468"
+      },
+      "input-control/reana.yaml": {
+        "bytes": 892,
+        "sha256": "ca1f8a993f0907d9eb4c53c4604a2c1ffcabcc7476bd681d12955bda60c7fc09"
+      },
+      "input-control/result.json": {
+        "bytes": 430,
+        "sha256": "3b7abc869d4a47df4adcdc52dea1e9d1c352e6b490187711525d6aa25d7069f2"
+      },
+      "input-control/terminal.json": {
+        "bytes": 217,
+        "sha256": "8006c78f0c1d9e65e1833182ad351d6b54fa3159c356bd57e9965fcb000f8c50"
+      },
+      "input-control/verified-start.json": {
+        "bytes": 339,
+        "sha256": "4214caafa4b19bf8b3a2e43b9e5b0388297561d815befadf7e8145ce808a1fe3"
+      },
+      "mesh-index.json": {
+        "bytes": 1487,
+        "sha256": "725c3000184edba1935ff0c3f80cf1956ba61630c53d18a4d0067aa56ee1e7b3"
+      },
+      "original-coordinator.py": {
+        "bytes": 12226,
+        "sha256": "66081b97699e6ff314e83b26d70a29c9c0276f3c04d8d32f940d492bf733e347"
+      },
+      "period/case.json": {
+        "bytes": 836,
+        "sha256": "497859f11a6f746516f5c0040f62365a0c59793927ed2d99b180e3164d87f105"
+      },
+      "period/inputs.json": {
+        "bytes": 1132,
+        "sha256": "ae7f127206c10b52291c1ffd38c13294463b7c597c8e9a9ba5cc4729b41c0fbd"
+      },
+      "period/native.gz": {
+        "bytes": 155590,
+        "sha256": "17fceecdd4a41a36ccf9a5f134eedf6f4886b024ec06395b4079095f7fda2837"
+      },
+      "period/outputs/result.json": {
+        "bytes": 1584,
+        "sha256": "0115e56069280ce6e1d1a416b2fc85539865a5a2b0f7f426cbb75558edbe9980"
+      },
+      "period/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "period/reana.yaml": {
+        "bytes": 931,
+        "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+      },
+      "period/release.json": {
+        "bytes": 2266,
+        "sha256": "3d4986cbd5ae6763341288fce553f1112d8b9afb48c9a650bb8c5e266ac6e121"
+      },
+      "period/result.json": {
+        "bytes": 562,
+        "sha256": "e762d33b777bed08bdbf5c16e754891c756b103da49745549e842a96cf1b5091"
+      },
+      "period/terminal.json": {
+        "bytes": 229,
+        "sha256": "239ffb77269e08a1962ed5c9e981c48fa97645c4ba38d4598ce60643370b9b05"
+      },
+      "period/verified-start.json": {
+        "bytes": 345,
+        "sha256": "b8436c9cacd23e299969f90e1051d66cf466e6a01cdba132220f0192d1529f30"
+      },
+      "review/inputs.json": {
+        "bytes": 3434,
+        "sha256": "c60faf0f34a36c0c21a879bc042568c19a6ff94ee315b2f2032374f31690428c"
+      },
+      "review/outputs/review.json": {
+        "bytes": 3125,
+        "sha256": "a2facc5704609481da65f526c824e82f9dbb72bd8a572baa9f28381d14737c9e"
+      },
+      "review/reana.yaml": {
+        "bytes": 1460,
+        "sha256": "b4f81b7419c9929bf9d898967fec6c6ae5970601eb6de3a4a2546bd3a7272261"
+      },
+      "review/result.json": {
+        "bytes": 418,
+        "sha256": "46969f797c9c040ab9b508aeada234862294c3beb5acf8cdace1c6f6e7e3081f"
+      },
+      "review/terminal.json": {
+        "bytes": 197,
+        "sha256": "b2fb11842b91139ecd23f89c1476afc53b021b95d737af9a5d869d33e2dd66f2"
+      },
+      "review/verified-start.json": {
+        "bytes": 329,
+        "sha256": "d06b8b5df1dc44053b4aee451e867bf50ad4226f57f8c59afb05b75624ea5e3f"
+      },
+      "source-input-correction.json": {
+        "bytes": 1922,
+        "sha256": "408b30c0ecd3b2ac4357eaab2fea37a01104b0c25b4d46b101e1caa61c327100"
+      }
+    },
+    "name": "evidence.tar.gz",
+    "sha256": "f52a7a4d0593b11c252cc36b1d0b6fae0dca1c1ab841ad55b6a5776c1b8fbd16"
+  },
+  "magnetic_error": 0.5035633858758642,
+  "native": "d4f87e6a-fb3f-4e63-8eaa-cb65f3383d93",
+  "original": {
+    "id": "d1383bea-4e6f-4d2c-9e65-7a39e59ff043",
+    "name": "openmhd-c02-mesh-scaled-ladder-497859f11a6f",
+    "status": "failed",
+    "version": 1,
+    "workflow": "openmhd-c02-mesh-scaled-ladder-497859f11a6f.1"
+  },
+  "original_native_runs": 0,
+  "reviewer": "0834b82a-7cb3-458f-b72f-bdb37cd63d08",
+  "source": "b19fec8c63391db0877afd8eb05305efd4ce92fe",
+  "stages": 256,
+  "whole_C02": false
+}

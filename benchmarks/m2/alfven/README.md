@@ -840,6 +840,14 @@ first four steps at their measured cost, then project the remaining
 steps with the maximum of the next twelve. The twelve-hour allocation
 and original validation thresholds apply to this ladder.
 
+The first $8^3$ attempt stopped before native launch when its mesh-index
+check received the per-resolution file. The grouped published $8^3$
+index passed the input control with the same catalog, executable and
+arguments. The replacement reached one period in 128 steps and passed
+all independent physical checks. Its relative magnetic error was
+50.356%. [Original input rejection, corrected release and reviewed
+period](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-screen-standing8-b19fec8c63/verification.json).
+
 On the fixed jittered $64^3$ mesh, both waves reached the first checkpoint
 after 128 steps and 256 Heun stages. Both reproduced the verified calibration
 prefix. Each used eight threads and peaked at 21.42 GiB. The native standing
