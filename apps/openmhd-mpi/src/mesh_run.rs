@@ -1,3 +1,4 @@
+mod indexed;
 mod sweeps;
 use super::{MpiLayout, Result, save, shared_input};
 use galaxy_types::CellId;
@@ -85,6 +86,13 @@ pub fn run(layout: &MpiLayout<'_>, args: &[String], mode: &str) -> Result<()> {
     }
     let lloyd = mode.starts_with("lloyd");
     let catalog = motion_io::parse_catalog(std::str::from_utf8(&shared_input(layout, file)?)?)?;
+    let dt = steps
+        .iter()
+        .map(|v| v.parse::<f64>())
+        .collect::<std::result::Result<Vec<_>, _>>()?;
+    if mode == "mesh-indexed" && layout.sparse_halos() {
+        return indexed::export(layout, catalog, &dt, Path::new(out));
+    }
     let mut builder = Builder {
         layout,
         reference,
@@ -107,10 +115,6 @@ pub fn run(layout: &MpiLayout<'_>, args: &[String], mode: &str) -> Result<()> {
         Ok::<_, Box<dyn std::error::Error>>(geometry)
     };
     let mut g = build_epoch(&mut builder, &catalog.generators, 0)?;
-    let dt = steps
-        .iter()
-        .map(|v| v.parse::<f64>())
-        .collect::<std::result::Result<Vec<_>, _>>()?;
     let prescribed = catalog
         .flow
         .iter()

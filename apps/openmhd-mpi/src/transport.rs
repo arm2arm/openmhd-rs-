@@ -27,6 +27,9 @@ impl<'a> MpiLayout<'a> {
             exchange_seconds: Cell::new(0.),
         }
     }
+    pub fn sparse_halos(&self) -> bool {
+        self.sparse
+    }
     fn agree_bytes(&self, input: &[u8]) -> Result<(), String> {
         let hash = digest(&[input]);
         let mut hashes = vec![0u8; 32 * self.ranks().get()];
@@ -37,6 +40,10 @@ impl<'a> MpiLayout<'a> {
         Ok(())
     }
     fn exchange(&self, send: &[u8]) -> Result<Vec<Vec<u8>>, String> {
+        self.exchange_packets(send, false)?
+            .ok_or_else(|| "missing all-rank exchange".into())
+    }
+    fn exchange_packets(&self, send: &[u8], root_only: bool) -> Result<Option<Vec<Vec<u8>>>, String> {
         let start = Instant::now();
         let n = self.ranks().get();
         let mut sizes = vec![0u64; n];
@@ -54,10 +61,21 @@ impl<'a> MpiLayout<'a> {
                 .checked_add(count)
                 .ok_or("MPI exchange exceeds all-gatherv count range")?;
         }
+        let root = self.world.process_at_rank(0);
+        if root_only && self.rank() != 0 {
+            root.gather_varcount_into(send);
+            self.exchange_seconds
+                .set(self.exchange_seconds.get() + start.elapsed().as_secs_f64());
+            return Ok(None);
+        }
         let mut bytes = vec![0u8; end as usize];
         {
             let mut target = PartitionMut::new(&mut bytes[..], &counts[..], &offsets[..]);
-            self.world.all_gather_varcount_into(send, &mut target);
+            if root_only {
+                root.gather_varcount_into_root(send, &mut target);
+            } else {
+                self.world.all_gather_varcount_into(send, &mut target);
+            }
         }
         let result = offsets
             .iter()
@@ -68,43 +86,21 @@ impl<'a> MpiLayout<'a> {
             .set(self.bytes_received.get() + end as u64 - send.len() as u64);
         self.exchange_seconds
             .set(self.exchange_seconds.get() + start.elapsed().as_secs_f64());
-        Ok(result)
+        Ok(Some(result))
     }
-}
-impl Layout for MpiLayout<'_> {
-    fn agree(&self, input: &[u8]) -> Result<(), String> {
-        self.agree_bytes(input)
-    }
-    fn rank(&self) -> usize {
-        self.world.rank() as usize
-    }
-    fn ranks(&self) -> NonZeroUsize {
-        NonZeroUsize::new(self.world.size() as usize).unwrap()
-    }
-    fn with_local_team<T, F>(&self, compute: F) -> Result<T, String>
-    where
-        T: Send,
-        F: FnOnce() -> T + Send,
-    {
-        Ok(self.team.install(compute))
-    }
-    fn halo_rows<const N: usize, F>(
+
+    fn compute_packets<F>(
         &self,
-        stage: &str,
-        plan: &HaloPlan,
+        owners: &[usize],
         compute: F,
-    ) -> Result<HaloRows<N>, String>
-    where
-        F: Fn(usize) -> Result<[f64; N], String> + Sync + Send,
-    {
-        self.fixed_halo(stage, plan, compute)
-    }
-    fn packets<F>(&self, owners: &[usize], compute: F) -> Result<Vec<Vec<u8>>, String>
+        root_only: bool,
+    ) -> Result<Option<Vec<Vec<u8>>>, String>
     where
         F: Fn(usize) -> Result<Vec<u8>, String> + Sync + Send,
     {
         // Check the collective plan before a rank can exit early on bad ownership.
         let mut plan = Encoder::new();
+        plan.boolean(root_only);
         for &owner in owners {
             plan.usize(owner);
         }
@@ -138,7 +134,25 @@ impl Layout for MpiLayout<'_> {
                 }
             }
         }
-        let messages = self.exchange(&msg.finish())?;
+        let messages = self.exchange_packets(&msg.finish(), root_only)?;
+        let result = messages
+            .map(|messages| decode_packets(owners, messages))
+            .transpose();
+        if root_only {
+            let agreed = self.agree_bytes(if result.is_ok() {
+                b"valid root packets"
+            } else {
+                b"invalid root packets"
+            });
+            let packets = result?;
+            agreed?;
+            return Ok(packets);
+        }
+        result
+    }
+}
+
+fn decode_packets(owners: &[usize], messages: Vec<Vec<u8>>) -> Result<Vec<Vec<u8>>, String> {
         let mut assembled: Vec<Option<Result<Vec<u8>, String>>> =
             (0..owners.len()).map(|_| None).collect();
         for (source, body) in messages.iter().enumerate() {
@@ -162,5 +176,47 @@ impl Layout for MpiLayout<'_> {
             .into_iter()
             .map(|row| row.ok_or_else(|| String::from("missing MPI row"))?)
             .collect()
+}
+
+impl Layout for MpiLayout<'_> {
+    fn agree(&self, input: &[u8]) -> Result<(), String> {
+        self.agree_bytes(input)
+    }
+    fn rank(&self) -> usize {
+        self.world.rank() as usize
+    }
+    fn ranks(&self) -> NonZeroUsize {
+        NonZeroUsize::new(self.world.size() as usize).unwrap()
+    }
+    fn with_local_team<T, F>(&self, compute: F) -> Result<T, String>
+    where
+        T: Send,
+        F: FnOnce() -> T + Send,
+    {
+        Ok(self.team.install(compute))
+    }
+    fn halo_rows<const N: usize, F>(
+        &self,
+        stage: &str,
+        plan: &HaloPlan,
+        compute: F,
+    ) -> Result<HaloRows<N>, String>
+    where
+        F: Fn(usize) -> Result<[f64; N], String> + Sync + Send,
+    {
+        self.fixed_halo(stage, plan, compute)
+    }
+    fn packets<F>(&self, owners: &[usize], compute: F) -> Result<Vec<Vec<u8>>, String>
+    where
+        F: Fn(usize) -> Result<Vec<u8>, String> + Send + Sync,
+    {
+        self.compute_packets(owners, compute, false)?
+            .ok_or_else(|| "missing all-rank owner packets".into())
+    }
+    fn packets_to_root<F>(&self, owners: &[usize], compute: F) -> Result<Option<Vec<Vec<u8>>>, String>
+    where
+        F: Fn(usize) -> Result<Vec<u8>, String> + Send + Sync,
+    {
+        self.compute_packets(owners, compute, true)
     }
 }

@@ -26,6 +26,19 @@ pub trait Layout {
     where
         F: Fn(usize) -> Result<Vec<u8>, String> + Send + Sync;
 
+    /// Gather canonical owner packets on rank zero for a root-only consumer.
+    fn packets_to_root<F>(
+        &self,
+        owners: &[usize],
+        compute: F,
+    ) -> Result<Option<Vec<Vec<u8>>>, String>
+    where
+        F: Fn(usize) -> Result<Vec<u8>, String> + Send + Sync,
+    {
+        let packets = self.packets(owners, compute)?;
+        Ok((self.rank() == 0).then_some(packets))
+    }
+
     /// Compute on producers and return only rows subscribed to by this rank.
     fn halo_rows<const N: usize, F>(
         &self,

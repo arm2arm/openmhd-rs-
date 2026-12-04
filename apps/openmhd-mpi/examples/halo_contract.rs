@@ -10,6 +10,35 @@ fn check(layout: &MpiLayout<'_>, selector: &str) -> Result<(), String> {
     if size < 4 {
         return Err("contract fixture requires at least four ranks".into());
     }
+    if matches!(selector, "root-packets" | "root-packet-error") {
+        let owners = [2, 0, 1, 0];
+        let packets = layout.packets_to_root(&owners, |i| {
+            if owners[i] != rank {
+                return Err("wrong packet producer".into());
+            }
+            if selector == "root-packet-error" && i == 2 {
+                return Err("failed owner packet".into());
+            }
+            Ok(vec![i as u8; i])
+        });
+        if selector == "root-packet-error" {
+            let expected = if rank == 0 {
+                "failed owner packet"
+            } else {
+                "MPI ranks disagree"
+            };
+            return match packets {
+                Err(err) if err.contains(expected) => Ok(()),
+                other => Err(format!("expected {expected}, got {other:?}")),
+            };
+        }
+        let expected = (rank == 0).then(|| (0..owners.len()).map(|i| vec![i as u8; i]).collect());
+        return if packets? == expected {
+            Ok(())
+        } else {
+            Err("incorrect root packet order or destination".into())
+        };
+    }
     // Rank 3 has no producers; row 3 has no consumers. Duplicate needs model images.
     let mut needs = vec![(0, 0), (0, 3), (0, 3), (1, 2), (2, 1), (2, 2)];
     if selector == "mismatch" && rank == 1 {

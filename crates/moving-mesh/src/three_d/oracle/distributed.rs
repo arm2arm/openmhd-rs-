@@ -134,6 +134,27 @@ impl HalfSpaceOracle3 {
         partition: &Partition,
         layout: &L,
     ) -> std::result::Result<(ValidatedGeometry3, Vec<u64>), String> {
+        Self::build_indexed_layout_inner(domain, sites, partition, layout, false)?
+            .ok_or_else(|| "missing all-rank indexed geometry".into())
+    }
+
+    /// Gather the exact owner packets to rank zero and certify the exported mesh there.
+    pub fn build_indexed_root_layout<L: Layout>(
+        domain: Domain3,
+        sites: &[Generator3],
+        partition: &Partition,
+        layout: &L,
+    ) -> std::result::Result<Option<(ValidatedGeometry3, Vec<u64>)>, String> {
+        Self::build_indexed_layout_inner(domain, sites, partition, layout, true)
+    }
+
+    fn build_indexed_layout_inner<L: Layout>(
+        domain: Domain3,
+        sites: &[Generator3],
+        partition: &Partition,
+        layout: &L,
+        root_only: bool,
+    ) -> std::result::Result<Option<(ValidatedGeometry3, Vec<u64>)>, String> {
         let prepared = (|| -> std::result::Result<_, String> {
             if layout.ranks() != partition.ranks() {
                 return Err("different layout and partition rank counts".into());
@@ -150,37 +171,57 @@ impl HalfSpaceOracle3 {
         }
         let (cloud, (generation, owners)) = prepared?;
         let work = cloud.clipping(false);
-        let packets = layout.packets(&owners, |owner| work.packet(owner, &generation))?;
-        if packets.len() != owners.len() {
-            return Err("incomplete indexed owner clipping exchange".into());
+        let compute = |owner| work.packet(owner, &generation);
+        let packets = if root_only {
+            layout.packets_to_root(&owners, compute)?
+        } else {
+            Some(layout.packets(&owners, compute)?)
+        };
+        let result = packets.map_or(Ok(None), |packets| {
+            if packets.len() != owners.len() {
+                return Err("incomplete indexed owner clipping exchange".into());
+            }
+            layout.with_local_team(|| {
+                let mut geometry = assembly::PeriodicAssembly::default();
+                let mut weights = Vec::with_capacity(owners.len());
+                let batch =
+                    NonZeroUsize::new(crate::parallel::team_size().saturating_mul(4)).unwrap();
+                crate::parallel::visit_ordered(
+                    packets.len(),
+                    batch,
+                    NonZeroUsize::MIN,
+                    |owner| -> std::result::Result<_, String> {
+                        let mut piece = OwnerAssembly::default();
+                        let weight =
+                            work.receive(owner, &generation, &packets[owner], &mut piece)?;
+                        Ok((piece, weight))
+                    },
+                    |owner, decoded| -> std::result::Result<(), String> {
+                        let (piece, weight) = decoded?;
+                        geometry
+                            .append(owner, piece, work.generators, work.width, work.length)
+                            .map_err(|error| error.to_string())?;
+                        weights.push(weight);
+                        Ok(())
+                    },
+                )?;
+                let mesh = geometry
+                    .finish(domain, work.length, None)
+                    .map_err(|error| error.to_string())?;
+                Ok(Some((mesh, weights)))
+            })?
+        });
+        if root_only {
+            let agreed = layout.agree(if result.is_ok() {
+                b"valid indexed export"
+            } else {
+                b"invalid indexed export"
+            });
+            let mesh = result?;
+            agreed?;
+            return Ok(mesh);
         }
-        layout.with_local_team(|| {
-            let mut geometry = assembly::PeriodicAssembly::default();
-            let mut weights = Vec::with_capacity(owners.len());
-            let batch = NonZeroUsize::new(crate::parallel::team_size().saturating_mul(4)).unwrap();
-            crate::parallel::visit_ordered(
-                packets.len(),
-                batch,
-                NonZeroUsize::MIN,
-                |owner| -> std::result::Result<_, String> {
-                    let mut piece = OwnerAssembly::default();
-                    let weight = work.receive(owner, &generation, &packets[owner], &mut piece)?;
-                    Ok((piece, weight))
-                },
-                |owner, decoded| -> std::result::Result<(), String> {
-                    let (piece, weight) = decoded?;
-                    geometry
-                        .append(owner, piece, work.generators, work.width, work.length)
-                        .map_err(|error| error.to_string())?;
-                    weights.push(weight);
-                    Ok(())
-                },
-            )?;
-            let mesh = geometry
-                .finish(domain, work.length, None)
-                .map_err(|error| error.to_string())?;
-            Ok((mesh, weights))
-        })?
+        result
     }
 
     /// Exact rank-owned clipping with a conservative, full-generator halo.
