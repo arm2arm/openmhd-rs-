@@ -815,6 +815,16 @@ eight- and sixteen-thread timings compare the stage words and the final
 checkpoint to the four-thread calibration before any larger allocation
 is used. [Build, controls and original calibration decisions](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-screen-controls-b19fec8c63/verification.json)
 
+The $16^3$ run completed its period in 355 native seconds and passed
+every independent physical check. Its magnetic error fell from 18.27%
+to 16.99%, and the fitted absolute phase lag fell from 0.03334 to
+0.01471 radians. The eight- and sixteen-thread $32^3$ runs reproduced
+every calibrated stage and checkpoint word. Their projected periods
+took 6.75 and 7.84 hours, compared with 6.50 hours on four threads.
+Allow an eight-hour allocation for one four-thread, 16 GiB standing
+period at $32^3$ and cap $T/512$. The original four-hour hold remains
+part of the timing evidence.
+
 On the fixed jittered $64^3$ mesh, both waves reached the first checkpoint
 after 128 steps and 256 Heun stages. Both reproduced the verified calibration
 prefix. Each used eight threads and peaked at 21.42 GiB. The native standing

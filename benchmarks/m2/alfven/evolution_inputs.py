@@ -187,6 +187,9 @@ def verify_selection(case, catalog, witness, index):
     elif profile is not None:
         for selection in allowed:
             selection["args"][0] = "evolve-" + profile
+        if profile == COMPACT_MESH_SCALED_RESIDUAL and (n, mesh, motion) == (32, "regular", "fixed"):
+            allowed += [dict(selection, seconds=28800) for selection in allowed
+                        if selection["wave"] == "standing" and selection["cap_count"] == 16 * n]
     require(case["program"] == "m2c-alfven" and any(all(type(case.get(k)) is type(v) and case[k] == v
                 for k, v in selection.items()) for selection in allowed), "full-period native selection or resources")
     fixed_hash = hashlib.sha256(DOMAIN)
