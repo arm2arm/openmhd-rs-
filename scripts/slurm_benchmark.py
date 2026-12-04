@@ -23,6 +23,7 @@ REPLAY = ARCHIVES / "hybrid-26750efba-26750efba.tar.gz"
 GRAVITY_ARCHIVE = Path("tests/reference/m3_gravity_threading")
 HYBRID_MANIFEST = Path("apps/openmhd-mpi/Cargo.toml")
 FLIP = Path("docs/galaxy/fixtures/m2c_tessellation_flip.txt")
+ANALYTIC_GEOMETRY = Path("docs/galaxy/fixtures/geometry3_analytic_v1.json")
 JITTER = Path("crates/mhd-vector-pot/tests/fixtures/m2c_shared_jitter.bits")
 
 sys.path[:0] = [str(ROOT / M3), str(ROOT / GRAVITY)]
@@ -64,7 +65,7 @@ def archive_source(run):
     subprocess.run(["git", "diff", "--quiet", "HEAD"], cwd=ROOT, check=True)
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     paths = ["Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "crates", "apps",
-             str(M3), str(GRAVITY), str(FLIP), "scripts/slurm_benchmark.py",
+             str(M3), str(GRAVITY), str(FLIP), str(ANALYTIC_GEOMETRY), "scripts/slurm_benchmark.py",
              "examples/slurm/campaign.sbatch", str(REPLAY),
              str(ARCHIVES / "cases-512c762ebb.tar.gz"),
              str(ARCHIVES / "large-kdk-512c762ebb-131cbfc7.tar.gz"),
