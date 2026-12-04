@@ -282,11 +282,10 @@ mod tests {
 
     #[test]
     fn mesh_scaled_screen_matches_the_periodic_fourier_defect() {
-        let n = 8;
-        let h = 1. / f64::from(n);
+        let n = 8_usize;
+        let h = 1. / n as f64;
         let volume = h.powi(3);
-        let cell_count = (n * n * n) as usize;
-        let n = n as usize;
+        let cell_count = n.pow(3);
         let volumes = vec![volume; cell_count];
         let coefficient = volume / (2. * h);
         let rows: Vec<_> = (0..cell_count)
@@ -305,7 +304,7 @@ mod tests {
         let potential: Vec<_> = (0..cell_count)
             .map(|i| [0., (angle * (i % n) as f64).sin(), 0.])
             .collect();
-        let measure = |method, scale| {
+        let measure = |method, scale: f64| {
             let screen = ScreenedCurl::from_rows(volumes.clone(), rows.clone(), method).unwrap();
             let target = screen.curl(&potential);
             let (increment, solve) = screen.correction(&target, 1.).unwrap();
