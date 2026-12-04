@@ -303,7 +303,123 @@ A general three-component 2D test no longer inherits the single-Az simplificatio
 
 **P, p. 17, Eqs. (93)-(95):** an optional initial-field inversion solves `laplacian(A)=-curl(B_star)` with matched discrete gradient/divergence operators using BiCGSTAB. The scalar in Helmholtz decomposition (93) is not automatically the evolved cleaning state. **D/U:** separate the periodic mean first, fix the periodic Poisson nullspace and specify residual tolerances; unstructured discrete curl/divergence compositions do not automatically reproduce continuum identities. **E:** start from analytic periodic A and explicit mean_B instead of implementing this solve.
 
-**P, pp. 36-37, Appendix A:** cosmological variables and (A1)-(A6) were read; they are outside M0/M1 implementation scope. They must receive a separate derivation/review before use, including their printed scale factors and pressure conventions. No cosmological factors enter this Newtonian specification.
+## C2 comoving fluxes and expansion
+
+The C2 reference keeps cosmic time $t$ and uses the same $a$, $H$ and
+peculiar velocity convention as C1. Let $\mathbf r=a\mathbf x$ and
+$\mathbf v=a\dot{\mathbf x}$. Use $\rho_c=a^3\rho$, $P_c=a^3 P$,
+$\mathbf B_c=a^2\mathbf B$, $\mathbf A_c=a\mathbf A$, and comoving volume
+$V_c=V/a^3$. Write $u$ for specific thermal energy in the gas equations
+and $\mathbf u_s$ for the smoothed peculiar velocity in the gauge equation.
+The specific canonical momentum is $\mathbf q=a\mathbf v$ for both gas
+and dark matter. [C1 background and integration](C1_PERIODIC_DARK_MATTER.md#background-and-integration) ·
+[Appendix A, pp. 36–37](https://arxiv.org/pdf/2609.35989v1#page=36).
+
+In the following equations $\mu_0=1$ and $\nabla_c=\nabla_{\mathbf x}$.
+Define the gas primitives and stored densities by
+$$
+P_c=(\gamma-1)\rho_c u,\qquad
+P_{\rm tot,c}=P_c+\frac{|\mathbf B_c|^2}{2a},\qquad
+E_c=\rho_c\left(u+\tfrac12|\mathbf v|^2\right)
+       +\frac{|\mathbf B_c|^2}{2a},\qquad
+\mathbf m_c=a\rho_c\mathbf v,\quad \mathcal E=a^2 E_c.
+$$
+The finite-volume state stores $V_c(\rho_c,\mathbf m_c,\mathcal E)$.
+The gravitational potential is the C1 variable $\psi=a\Phi$ from the
+combined periodic gas and dark-matter density contrast, with
+$\mathbf g=-\nabla_c\psi$. At fixed comoving coordinates the fluxes and
+sources for these densities are
+$$
+\begin{aligned}
+ F_\rho &= \rho_c\mathbf v/a,& S_\rho &= 0,\\
+ F_m &= \rho_c\mathbf v\mathbf v^{\mathsf T}
+         +P_{\rm tot,c} I-\mathbf B_c\mathbf B_c^{\mathsf T}/a,
+      & S_m &= \rho_c\mathbf g/a,\\
+ F_{\mathcal E} &=a\left[(E_c+P_{\rm tot,c})\mathbf v
+                   -\frac{(\mathbf v\cdot\mathbf B_c)\mathbf B_c}{a}\right],
+      & S_{\mathcal E} &= H a^2(2\rho_c u-3P_c)
+                    +\frac{\dot a}{2}|\mathbf B_c|^2+\rho_c\mathbf v\cdot\mathbf g .
+\end{aligned}
+$$
+Each density $U$ satisfies $\partial_t U+\nabla_c\cdot F_U=S_U$.
+Multiplication by $a$ cancels the Hubble drag in peculiar momentum.
+For energy, the background part of $\partial_t E_c$ is
+$-H(\rho_c|\mathbf v|^2+3P_c+|\mathbf B_c|^2/(2a))$.
+The derivative of the factor $a^2$ cancels the kinetic contribution
+and leaves the thermal and magnetic terms above. The thermal term
+vanishes for $\gamma=5/3$. The scaled momentum and energy fluxes and
+that magnetic source agree with the conservative forms in Eqs. (16)–(17).
+[Derivation and Riemann scaling in Pakmor & Springel, §2.2](https://arxiv.org/pdf/1212.1452#page=3).
+
+The v1 PDF prints $P_{\rm tot}=P_c+|\mathbf B_c|^2/a$ before (A1).
+It prints $1/a$ outside both the conjugate-momentum and scaled-energy
+fluxes in (A2)–(A3), $H$ in the scaled magnetic source, and a final $a^2$
+without $\dot{\mathbf x}$ in footnote 14. The C2 formulas above follow the
+Newtonian stress in Eqs. (8)–(9), the volume and variable change, and the
+earlier comoving derivation. The PDF reviewed for this audit has SHA-256
+`6e12da18a86c57536fc26f2baf86d15d6db2e378e040a59bc9b82870b2dfcb84`.
+[Printed Appendix A and footnote](https://arxiv.org/pdf/2609.35989v1#page=36) ·
+[Newtonian pressure and energy conventions](https://arxiv.org/html/2609.35989v1#S2.SS1).
+
+For a unit outward normal $\mathbf n$ and comoving face speed
+$w_n=\dot{\mathbf x}_{\rm face}\cdot\mathbf n$, the flux per comoving
+face area is $F_U\cdot\mathbf n-w_n U$. A Newtonian moving-face Riemann
+solve can use $\rho_c$, $\mathbf v$, $P_c$, $\mathbf B_c/\sqrt a$ and
+peculiar face velocity $a\dot{\mathbf x}_{\rm face}$. Convert its mass, momentum, energy and
+magnetic predictor fluxes by $1/a$, $1$, $a$ and $\sqrt a/a$,
+respectively. Both cells use the same stage $a$ and shared flux, with
+opposite outward signs. At constant $a=1$ the fluxes and homogeneous
+expansion terms reduce to those of the Newtonian solver.
+[Face-frame construction](https://arxiv.org/html/1212.1452#S2.SS2).
+
+Use $\mathbf B_c=\mathbf B_{c,\rm mean}+\nabla_c\times\mathbf A_c$
+on the periodic domain, retaining the imposed mean explicitly.
+Appendix A gives the smooth-flow entropy proxy $P/\rho^\gamma$,
+the induction predictor with flux
+$(\mathbf B_c\mathbf v^{\mathsf T}-\mathbf v\mathbf B_c^{\mathsf T})/a$,
+and the vector-potential rate
+$$
+\left.\partial_t\mathbf A_c\right|_{\mathbf x}
+=\frac{\mathbf v\times\mathbf B_c
+            -\nabla_c(\mathbf u_s\cdot\mathbf A_c)+\nabla_c\phi_c}{a},
+\qquad \phi_c=a\phi.
+$$
+A moving cell-centroid rate adds its comoving transport derivative to
+this fixed-position rate. The vector potential supplies the evolved
+magnetic field, and the induction update supplies the intermediate
+Riemann predictor. Apply the conversion $dt=d\ln a/H$ once when a
+clock is parameterized by $\ln a$. The expansion and gravity sources,
+stage geometry, and the cleaning-scalar update require their own
+coupled tests. [Appendix A, p. 37](https://arxiv.org/pdf/2609.35989v1#page=37) ·
+[C1 kick and drift](C1_PERIODIC_DARK_MATTER.md#background-and-integration).
+
+### Analytic C2 checks
+
+During homogeneous adiabatic expansion with zero gravity and a fixed
+comoving volume, $m$, $\mathbf q$ and $\mathbf B_c$ are constant. The
+specific thermal energy scales as $u\propto a^{-3(\gamma-1)}$.
+Equivalently, if $K=|m\mathbf q|^2/(2m)$ and
+$M(a)=a V_c|\mathbf B_c|^2/2$, the cell energy is
+$$
+E(a_1)=K+M(a_1)+[E(a_0)-K-M(a_0)]
+                     (a_1/a_0)^{5-3\gamma}.
+$$
+The registered cases use $a_0=1/8$ and $a_1=1/2$. For the common initial
+scaled energy $7/16$, the endpoint is $43/64$ for $\gamma=5/3$ and
+$13/16$ for $\gamma=4/3$. The second case exposes a missing thermal
+source. A moving-face case at $a=1/2$ checks the four flux channels,
+their shared-face signs, and the independent gravity and expansion
+sources using exact rational values. The reference computes the face
+fluxes in proper variables and transforms the result back to comoving
+area and canonical units.
+[Registered inputs and exact targets](../benchmarks/cosmology/c2_comoving_analytic.json) ·
+[Independent reference calculation](../benchmarks/cosmology/verify_c2_formalism.py).
+
+These fixtures establish analytic targets for the first C2 validations.
+The C1 matched-box and moving MHD prerequisites lead to live uniform
+expansion, periodic divergence and conservation checks, followed by
+the registered gas and dark-matter comparison with AREPO.
+[C2 milestones and acceptance criteria](ROADMAP.md#c2--gas-and-magnetic-fields-in-an-expanding-box).
 
 ## Equation-to-code and operator-test map
 

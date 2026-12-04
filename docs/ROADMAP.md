@@ -193,6 +193,7 @@ The periodic particle-mesh and comoving time-integration reference is described 
 
 ### C2 — Gas and magnetic fields in an expanding box
 
+- [x] Derive the canonical comoving fluxes and register exact homogeneous expansion and moving-face checks. [Appendix A audit and analytic targets](PAPER_IMPLEMENTATION_SPEC.md#c2-comoving-fluxes-and-expansion).
 - [ ] Build on C1 and the validated moving 3D MHD operators. Review the scale-factor conventions for gas, magnetic field and vector potential in Appendix A, and couple gas and dark matter to the same periodic gravity solver. [Equation map](PAPER_IMPLEMENTATION_SPEC.md)
 - [ ] Verify homogeneous adiabatic expansion and magnetic flux freezing, then compare a non-radiative gas and dark-matter box with AREPO from matched initial conditions. Measure convergence, baryon mass conservation and independent magnetic-divergence diagnostics. [AREPO cosmological examples](https://arepo-code.org/wp-content/userguide/simtypes.html#cosmological-simulations)
 

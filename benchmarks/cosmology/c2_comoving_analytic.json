@@ -1,0 +1,78 @@
+{
+  "schema": "openmhd-c2-comoving-analytic-v1",
+  "cases": {
+    "monatomic-expansion": {
+      "kind": "uniform-expansion",
+      "input": {
+        "gamma": "5/3",
+        "scale_factor_initial": "1/8",
+        "scale_factor_final": "1/2",
+        "comoving_volume": "1",
+        "cell_mass": "2",
+        "initial_specific_thermal_energy": "3/2",
+        "specific_canonical_momentum": ["1/2", "-1/4", "0"],
+        "comoving_magnetic_field": ["1", "-1/2", "0"]
+      },
+      "expected": {
+        "comoving_density": "2",
+        "initial_scaled_energy": "7/16",
+        "final_scaled_energy": "43/64",
+        "final_peculiar_velocity": ["1", "-1/2", "0"],
+        "final_physical_density": "16",
+        "final_physical_pressure": "1",
+        "final_physical_field": ["4", "-2", "0"],
+        "final_specific_thermal_energy": "3/32",
+        "canonical_momentum": ["1", "-1/2", "0"]
+      }
+    },
+    "nonmonatomic-expansion": {
+      "kind": "uniform-expansion",
+      "input": {
+        "gamma": "4/3",
+        "scale_factor_initial": "1/8",
+        "scale_factor_final": "1/2",
+        "comoving_volume": "1",
+        "cell_mass": "2",
+        "initial_specific_thermal_energy": "3/2",
+        "specific_canonical_momentum": ["1/2", "-1/4", "0"],
+        "comoving_magnetic_field": ["1", "-1/2", "0"]
+      },
+      "expected": {
+        "comoving_density": "2",
+        "initial_scaled_energy": "7/16",
+        "final_scaled_energy": "13/16",
+        "final_peculiar_velocity": ["1", "-1/2", "0"],
+        "final_physical_density": "16",
+        "final_physical_pressure": "2",
+        "final_physical_field": ["4", "-2", "0"],
+        "final_specific_thermal_energy": "3/8",
+        "canonical_momentum": ["1", "-1/2", "0"]
+      }
+    },
+    "moving-face-flux": {
+      "kind": "moving-face",
+      "input": {
+        "gamma": "5/3",
+        "scale_factor": "1/2",
+        "hubble_rate": "4",
+        "comoving_density": "2",
+        "specific_thermal_energy": "3/4",
+        "peculiar_velocity": ["1", "2", "-1"],
+        "comoving_magnetic_field": ["2", "1", "-1"],
+        "face_normal": ["1", "0", "0"],
+        "face_comoving_normal_speed": "1/4",
+        "gravity_kernel": ["-1", "1", "-1"]
+      },
+      "expected": {
+        "comoving_total_pressure": "7",
+        "mass_flux": "7/2",
+        "canonical_momentum_flux": ["3/4", "-1/2", "9/4"],
+        "scaled_energy_flux": "-19/32",
+        "comoving_field_flux": ["-1/2", "-25/4", "9/4"],
+        "canonical_momentum_source": ["-4", "4", "-4"],
+        "scaled_gravitational_work": "4",
+        "scaled_expansion_source": "6"
+      }
+    }
+  }
+}
