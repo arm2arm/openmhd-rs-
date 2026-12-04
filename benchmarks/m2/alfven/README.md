@@ -1795,6 +1795,16 @@ represented step time. The same geometry, positivity, conservation and
 mean-field limits apply to all three frames. The independent boost
 comparison uses the two reviewed endpoints through $T/128$.
 
+All six split first steps passed individual geometry, positivity and
+conservation reviews. The four frame comparisons passed at the initial
+state. At the end of the first Heun step, the worst geometry difference
+was $6.67\times10^{-16}$ and the measured mean-field differences were
+zero. The maximum state differences ranged from $1.11\times10^{-7}$ to
+$2.94\times10^{-7}$, above the $10^{-8}$ limit in every pair. The first
+full-window workflows remain held. The full-window reader passed all
+four independently executed controls. [Measured steps, boost verdicts
+and reader receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-split-first-step-0019ab3b06/verification.json).
+
 The coupled build passed the three exact controls, including first-step
 restart and the original Cartesian root. The independent physical reader
 passed its import and rejects a trajectory that loses the deformation
