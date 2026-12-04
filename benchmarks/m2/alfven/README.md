@@ -797,6 +797,12 @@ trace, parent linkage and sealed checkpoint were verified on the alternate
 shared volume. The full-period endpoint comparison remains open.
 [Acquired traces, timing and restart identity](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-standing-checkpoint-589-20261204/verification.json)
 
+The travelling task closed its next checkpoint after 145 steps, from
+step 438 to 583. Its native run averaged 86.86 seconds per step with
+eight threads. The raw trace and sealed checkpoint verified on the
+alternate volume. The controller had aged out the task record by
+collection time. [Travelling restart and native output evidence](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-travelling-checkpoint-583-20261204/verification.json)
+
 ![Measured magnetic error and phase lag for oblique Alfvén waves on fixed 3D meshes](../../../docs/images/m2c_moving/fixed-wave-residual-correction.png)
 
 The figure uses the archived numerical reports and harmonic fits.
