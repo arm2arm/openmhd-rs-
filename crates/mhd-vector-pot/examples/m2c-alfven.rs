@@ -1359,7 +1359,18 @@ fn main() -> Result<()> {
     let wave = match wave.as_str() {
         "travelling" => ObliqueWave3::Travelling,
         "standing" => ObliqueWave3::Standing,
-        _ => return Err("expected travelling or standing".into()),
+        "travelling-low-beta" => {
+            if !matches!(
+                selection,
+                Selection::CubicAffine(case) if case.induction() == InductionTransport3::DirectionalUpwind
+            ) {
+                return Err(
+                    "travelling-low-beta requires the directional cubic time comparison".into(),
+                );
+            }
+            ObliqueWave3::TravellingLowBeta
+        }
+        _ => return Err("expected travelling, standing or travelling-low-beta".into()),
     };
     moving_mesh::parallel::with_threads(threads.parse()?, || {
         run(wave, catalog, selection, sample_phase, time_stages)

@@ -86,6 +86,42 @@ fn travelling_and_standing_clocks_match_the_quarter_period_reference() {
 }
 
 #[test]
+fn low_beta_wave_changes_only_the_analytic_thermal_energy() {
+    let (mesh, owner) = seam_cell();
+    let geometry = mesh.geometry();
+    let cell = geometry.cell(owner).unwrap();
+    let regular = ObliqueWave3::Travelling;
+    let low_beta = ObliqueWave3::TravellingLowBeta;
+    let time = 1. / 16.;
+    for boost in [[0.; 3], [10., 7., -3.]] {
+        let q = regular
+            .sample_boosted(geometry, owner, time, boost)
+            .unwrap();
+        let cold = low_beta
+            .sample_boosted(geometry, owner, time, boost)
+            .unwrap();
+        assert_eq!(cold.state.conserved[..4], q.state.conserved[..4]);
+        assert_eq!(cold.state.potential, q.state.potential);
+        assert_eq!(cold.state.phi, q.state.phi);
+        assert_eq!(cold.mean_field, q.mean_field);
+        near(
+            (q.state.conserved[4] - cold.state.conserved[4]) / cell.volume,
+            (0.1 - 0.00505) / (2. / 3.),
+        );
+        let gas = low_beta
+            .model()
+            .unwrap()
+            .eos
+            .recover(
+                cold.state.conserved.map(|value| value / cell.volume),
+                cold.mean_field,
+            )
+            .unwrap();
+        assert!(gas.pressure > 0.0 && gas.pressure < 0.02);
+    }
+}
+
+#[test]
 fn boosted_wave_transforms_cell_integrals_across_the_periodic_seam() {
     let (mesh, owner) = seam_cell();
     let base = mesh.geometry();

@@ -22,6 +22,8 @@ CASES = {**{f"heun-{n}": ("heun", n, 0) for n in LEVELS},
 FIELD_SCALE = math.sqrt(1.01)
 POTENTIAL_SCALE = 0.1 / (math.tau * math.sqrt(14))
 Q_SCALES = (1., 0.1, 0.1, 0.1, 0.66)
+LOW_BETA_PRESSURE = 0.00505
+LOW_BETA_ENERGY = 0.51 + LOW_BETA_PRESSURE / (2 / 3)
 GUIDE = tuple(x / math.sqrt(14) for x in (1, 2, 3))
 
 
@@ -130,12 +132,12 @@ class Rows:
         return line
 
 
-def read_run(raw, choice, inventory, scheme=SCHEME):
+def read_run(raw, choice, inventory, scheme=SCHEME, wave="Travelling"):
     method, count, boost = choice
     dt = END / count
     lines = Rows(raw)
     header = next(lines)
-    require(header[:6] == [scheme, "Travelling", method, str(count), str(boost), "2"]
+    require(header[:6] == [scheme, wave, method, str(count), str(boost), "2"]
             and words(header[6:], 2) == (dt, END), "one frozen native selection")
     states, snapshots, stages, ledger, stages_rk4 = {}, {}, {}, {}, {}
     for row in lines:
@@ -242,15 +244,28 @@ def unboost(q, b):
     return (m,*momentum,e-math.fsum(bv*pv for bv,pv in zip(b,p))+m*energy(b))
 
 
-def distance(base, other, time, boost=(0.,0.,0.)):
+def low_beta_initial(state, boost):
+    beta = [cell.pressure / energy(cell.b) for cell in state.values()]
+    density_error = max(abs(cell.q[0] / cell.volume - 1.) for cell in state.values())
+    energy_error = max(
+        abs(unboost(cell.q, boost)[4] / cell.volume - LOW_BETA_ENERGY)
+        for cell in state.values()
+    )
+    return dict(passed=density_error <= 2e-12 and energy_error <= 2e-12
+                       and 0. < min(beta) <= max(beta) <= 0.05,
+                density_error=density_error, energy_error=energy_error,
+                beta_min=min(beta), beta_max=max(beta))
+
+
+def distance(base, other, time, boost=(0.,0.,0.), *, q_scales=Q_SCALES, pressure_scale=0.1):
     weights = []
     for owner,x in base.items():
         y = other[owner]
         material = unboost(y.q, boost)
-        delta_q = [(u/x.volume-v/y.volume)/s for u,v,s in zip(x.q,material,Q_SCALES)]
+        delta_q = [(u/x.volume-v/y.volume)/s for u,v,s in zip(x.q,material,q_scales)]
         delta_x = math.dist(x.lifted, tuple(z-time*b for z,b in zip(y.lifted,boost)))
         weights.append((x.volume, (math.dist(x.b,y.b)/0.1, math.dist(x.a,y.a)/POTENTIAL_SCALE,
-                                  math.hypot(*delta_q), abs(x.pressure-y.pressure)/0.1),
+                                  math.hypot(*delta_q), abs(x.pressure-y.pressure)/pressure_scale),
                         max(delta_x, math.dist(x.offset,y.offset), abs(x.volume-y.volume)/x.volume)))
     return (dict(zip(("B","A","Q","pressure"), (math.fsum(v*r[k] for v,r,_ in weights) for k in range(4)))),
             max(d for _,_,d in weights))
@@ -332,10 +347,15 @@ def legacy_donor_trace(root, pins, catalog, sites):
 def review(root):
     pins = json.loads((root/"index.json").read_bytes())
     profile = pins.get("profile","legacy")
-    require(profile in ("legacy","directional"),"explicit affine transport profile")
-    directional = profile == "directional"
+    require(profile in ("legacy","directional","directional-low-beta"),
+            "explicit affine transport profile")
+    low_beta = profile == "directional-low-beta"
+    directional = profile in ("directional", "directional-low-beta")
     scheme = DIRECTIONAL_SCHEME if directional else SCHEME
     command = "shared-face-cubic-directional" if directional else "shared-face-cubic-affine"
+    wave_arg, wave_name = ("travelling-low-beta", "TravellingLowBeta") if low_beta else ("travelling", "Travelling")
+    distance_scales = (dict(q_scales=(*Q_SCALES[:4], LOW_BETA_ENERGY),
+                            pressure_scale=LOW_BETA_PRESSURE) if low_beta else {})
     catalog, sites = read_catalog(root/"catalog.txt")
     require(set(pins["cases"]) == set(CASES), "exact nine-case review inventory")
     measured, outcomes, uuids = {}, {}, set()
@@ -352,7 +372,7 @@ def review(root):
                 and (case["source"], case["build"], case["binary"]) == (pins["source"], pins["build"], pins["binary"])
                 and (case["method"], case["steps"], case["boost"], case["label"]) == (*choice, label)
                 and case.get("profile","legacy") == profile
-                and case["args"] == [f"{command}-{method}", "travelling", "catalog.txt",
+                and case["args"] == [f"{command}-{method}", wave_arg, "catalog.txt",
                                      "2", str(count), str(boost)]
                 and proof["complete"] is True and proof["observed"]["returncode"] == 0
                 and proof["observed"]["timed_out"] is False, "native case, catalog and exact transport")
@@ -360,9 +380,18 @@ def review(root):
         raw = gzip.decompress(packed)
         require(digest(raw) == proof["observed"]["stdout_sha256"]
                 and len(raw) == proof["observed"]["native_stdout_bytes"], "same observed raw stdout")
-        data = read_run(raw, choice, sites, scheme)
+        data = read_run(raw, choice, sites, scheme, wave_name)
         measured[label] = data
-        outcomes[label] = check_run(choice, data, sites)
+        outcome = check_run(choice, data, sites)
+        if low_beta:
+            initial = low_beta_initial(data[0], BOOSTS[boost])
+            outcome["low_beta_initial"] = initial
+            outcome["passed"] = outcome["passed"] and initial["passed"]
+        outcomes[label] = outcome
+    if low_beta:
+        require(all(measured[label][0] == measured["heun-1"][0]
+                    for label, choice in CASES.items() if not choice[2]),
+                "identical unboosted low-beta initial integrals")
     coarse, fine = measured["rk4-32"][2], measured["rk4-64"][2]
     errors = {"predictor":{}, "final":{}}
     uncertainty = {"predictor":{}, "final":{}}
@@ -373,10 +402,13 @@ def review(root):
         for label, t in (("predictor", END/n), ("final", END)):
             intervals = n if label == "predictor" else 1
             ref = fine["reference",64//intervals]
-            uncertainty[label][n], geom = distance(ref, coarse["reference",32//intervals], t)
+            uncertainty[label][n], geom = distance(ref, coarse["reference",32//intervals], t,
+                                                    **distance_scales)
             geometries.append(geom)
             native = measured[f"heun-{n}"]
-            errors[label][n], geom = distance(ref, native[2]["predictor",1] if label == "predictor" else native[1], t)
+            errors[label][n], geom = distance(
+                ref, native[2]["predictor",1] if label == "predictor" else native[1],
+                t, **distance_scales)
             geometries.append(geom)
             if label == "final":
                 de = [native[1][owner].eb-c.eb for owner,c in ref.items()]
@@ -388,7 +420,8 @@ def review(root):
                    and all(uncertainty[label][n][k] <= 1e-10
                            and errors[label][n][k] > uncertainty[label][n][k] for n in LEVELS)
                    for label in errors for k in norms)
-    boost_rows = {i: [distance(measured["heun-4"][which], measured[f"boost-{i}"][which], t, BOOSTS[i])
+    boost_rows = {i: [distance(measured["heun-4"][which], measured[f"boost-{i}"][which],
+                               t, BOOSTS[i], **distance_scales)
                       for which,t in ((0,0.),(1,END))] for i in (1,2)}
     frame = all(g <= 2e-11 and max(err[k] for k in ("B","Q","pressure")) <= 1e-8
                 for rows in boost_rows.values() for err,g in rows)
@@ -400,11 +433,14 @@ def review(root):
                 passed=all(row["passed"] for row in outcomes.values()) and max(geometries) <= 2e-11
                        and temporal and frame and partition,
                 full_cf_qualification=False)
-    if directional:
+    if profile == "directional":
         trace = legacy_donor_trace(root,pins,catalog,sites)
         require(pins["legacy_trace"] not in uuids and pins["legacy_baseline"] not in uuids,
                 "separate legacy, traced and directional identities")
         manifest.update(profile=profile,legacy_donor_trace=trace)
+    if low_beta:
+        manifest.update(profile=profile, analytic_beta=0.01,
+                        analytic_pressure=LOW_BETA_PRESSURE, q_scales=distance_scales["q_scales"])
     return manifest
 
 

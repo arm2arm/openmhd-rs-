@@ -8,12 +8,14 @@ use std::f64::consts::TAU;
 const WAVE: Vec3 = [1., 2., 3.];
 const AMPLITUDE: f64 = 0.1;
 const PRESSURE: f64 = 0.1;
+const LOW_BETA_PRESSURE: f64 = 0.01 * (1. + AMPLITUDE * AMPLITUDE) / 2.;
 const GAMMA: f64 = 5. / 3.;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ObliqueWave3 {
     Travelling,
     Standing,
+    TravellingLowBeta,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -30,7 +32,7 @@ impl ObliqueWave3 {
 
     fn parallel_speed(self) -> f64 {
         match self {
-            Self::Travelling => 0.,
+            Self::Travelling | Self::TravellingLowBeta => 0.,
             Self::Standing => 1.,
         }
     }
@@ -125,8 +127,12 @@ impl ObliqueWave3 {
         let (point_s, point_c) = (TAU * centroid_turns.rem_euclid(1.)).sin_cos();
         let potential = transverse(point_s, point_c).map(|x| x / (TAU * wavenumber));
         let velocity: Vec3 = std::array::from_fn(|k| parallel * guide[k] + mean[k]);
+        let pressure = match self {
+            Self::TravellingLowBeta => LOW_BETA_PRESSURE,
+            Self::Travelling | Self::Standing => PRESSURE,
+        };
         let energy =
-            PRESSURE / (GAMMA - 1.) + (parallel * parallel + 1.) / 2. + AMPLITUDE * AMPLITUDE;
+            pressure / (GAMMA - 1.) + (parallel * parallel + 1.) / 2. + AMPLITUDE * AMPLITUDE;
         let mut conserved =
             [1., velocity[0], velocity[1], velocity[2], energy].map(|q| cell.volume * q);
         if boosted {
