@@ -95,8 +95,21 @@ Keep the same periodic weighted quadratic fit and one Stokes exchange per shared
 
 Compare the compact point and shared-face curls with the same six frozen reference packets, using the earlier error, order, divergence and mean limits. Replay the standard four-width point and shared-face profiles on the first quadratic fixture and compare their output bytes against the original executable. Evaluate the original and compact image cutoffs, the weight-rate calculation across a cutoff and the compact shared-face mean and constant-potential identities before releasing the fit comparisons.
 
+The REANA build passed formatting, strict workspace Clippy, release build and test discovery. Five separate controls passed. Both four-width replays matched the original binary output byte for byte. All 12 compact comparisons finished. The independent reduction reproduced all four ladder verdicts from the retained field arrays. [Measured comparisons and workflow identities](../../tests/reference/m2c_shared_face_localized/compact-support/verification.json) · [Raw inputs, arrays, and receipts](../../tests/reference/m2c_shared_face_localized/compact-support/original-compact-support-study.tar.gz).
+
+| Potential | Curl | Physical L1 order | Four-width relative L1 at 32³ | Compact relative L1 at 32³ |
+| --- | --- | ---: | ---: | ---: |
+| xy | Shared face | 1.210 | 22.50% | 8.78% |
+| xyz | Shared face | 1.225 | 25.19% | 9.87% |
+| xy | Point | 0.934 | 43.13% | 22.92% |
+| xyz | Point | 0.901 | 47.86% | 25.87% |
+
+Both shared-face comparisons passed the 10% finest-error limit. Their scaled mean errors were zero at the recorded precision, and both signed face budgets passed. All four ladders fell short of the required 1.8 order, and all four failed strict decrease across the three independent divergence RMS measures. The localized spatial gate remains open.
+
 ### Reproduction on the quadratic plateau
 
 Use the same localized xy potential. Determine eligibility before inspecting the fitted magnetic fields. For a metric stencil, require its entire search ball to fit in the radius-0.2 plateau. For a topological stencil, require the centroid of every cell reachable within three rings to lie inside the same copy of the plateau. For a cell-average curl, also require both fits on every incident face and every vertex of the cell's polygons to lie inside that plateau. Use the actual imported volumes and face charts for these checks.
 
 There the curl is affine and its volume mean equals its value at the volume centroid. Compare both native samplings against that expression with a scaled $10^{-10}$ tolerance. Record an empty eligible set explicitly. This comparison checks exact reproduction on eligible cells alongside the full-mesh accuracy and divergence verdicts.
+
+The three REANA measurements passed on every eligible cell. At $8^3$ every eligible set was empty. At $16^3$ only the compact point stencil qualified, with two cells. At $32^3$ all six selections had eligible cells. The compact shared-face stencil reproduced the affine field in 73 cells, with maximum scaled error $1.40\times10^{-15}$. The standard metric and topological shared-face stencils qualified in eight and five cells, respectively. [Eligibility, errors and workflow identities](../../tests/reference/m2c_shared_face_localized/quadratic-plateau/verification.json) · [Per-cell masks and errors](../../tests/reference/m2c_shared_face_localized/quadratic-plateau/original-quadratic-plateau.tar.gz).
