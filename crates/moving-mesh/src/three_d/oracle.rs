@@ -796,4 +796,6 @@ mod distributed;
 pub(super) mod indexed;
 pub use indexed::IndexedPeriodicFaces3;
 mod product;
-pub use product::{CartesianDeparture3, DepartureSide3, OrientedFaceMomentRate3};
+pub use product::{
+    CartesianDeparture3, CubicCartesianDeparture3, DepartureSide3, OrientedFaceMomentRate3,
+};

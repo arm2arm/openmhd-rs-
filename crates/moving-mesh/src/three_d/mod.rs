@@ -32,8 +32,8 @@ pub use motion::{
     CellMotionRate3, FaceMotionRate3, MotionRateError3, MotionRates3, prescribed_motion_rates3,
 };
 pub use oracle::{
-    CartesianDeparture3, DepartureSide3, HalfSpaceOracle3, IndexedPeriodicFaces3,
-    OrientedFaceMomentRate3,
+    CartesianDeparture3, CubicCartesianDeparture3, DepartureSide3, HalfSpaceOracle3,
+    IndexedPeriodicFaces3, OrientedFaceMomentRate3,
 };
 pub use oriented::OrientedFace3;
 pub use polygon_motion::{

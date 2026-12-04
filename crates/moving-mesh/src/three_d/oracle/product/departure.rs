@@ -3,6 +3,7 @@ use super::{Product, Result, key, separation};
 use crate::three_d::{
     FaceKey3, GeometryError3, Image3, MotionRates3, SupportedGeometry3, Vec3,
     exact::{self, D},
+    fit::CUBIC_TERMS3,
     moments::{Sum, add, scale, sub},
     prescribed_motion_rates3,
 };
@@ -18,28 +19,37 @@ pub enum DepartureSide3 {
 
 /// Derivatives of the oriented surface integrals of
 /// [1, x, y, z, xx, xy, xz, yy, yz, zz] in the moving left generator chart.
+/// The twenty-term form appends the raw monomials in \`CUBIC_TERMS3\` order.
 /// Both sides are reported per increasing physical time.
 #[derive(Clone, Debug)]
-pub struct OrientedFaceMomentRate3 {
+pub struct OrientedFaceMomentRate3<const N: usize = 10> {
     pub left: usize,
     pub right: usize,
     pub wrapped_image: Image3,
     pub generator_displacement: Vec3,
     pub positive_at_epoch: bool,
-    pub rates: [Vec3; 10],
+    pub rates: [Vec3; N],
 }
 
-pub struct CartesianDeparture3 {
+pub struct CartesianDeparture3<const N: usize = 10> {
     side: DepartureSide3,
     motion: MotionRates3,
-    faces: BTreeMap<FaceKey3, OrientedFaceMomentRate3>,
+    faces: BTreeMap<FaceKey3, OrientedFaceMomentRate3<N>>,
 }
 
+/// One-sided Cartesian face moments through total degree three.
+pub type CubicCartesianDeparture3 = CartesianDeparture3<20>;
+
 type Point = [D; 3];
-type ScalarMoments = [f64; 10];
-type VectorMoments = [Vec3; 10];
+type ScalarMoments<const N: usize> = [f64; N];
+type VectorMoments<const N: usize> = [Vec3; N];
 
 const GAUSS: [f64; 2] = [0.211_324_865_405_187_13, 0.788_675_134_594_812_9];
+const CUBIC_EDGE_RULE: [(f64, f64); 3] = [
+    (0.112_701_665_379_258_31, 5. / 18.),
+    (0.5, 4. / 9.),
+    (0.887_298_334_620_741_7, 5. / 18.),
+];
 
 struct Plane {
     peer: usize,
@@ -100,12 +110,21 @@ fn rounded(x: &Point) -> Result<Vec3> {
     ])
 }
 
-fn basis([x, y, z]: Vec3) -> ScalarMoments {
-    [1., x, y, z, x * x, x * y, x * z, y * y, y * z, z * z]
+fn basis<const N: usize>(point: Vec3) -> ScalarMoments<N> {
+    let [x, y, z] = point;
+    let mut out = [0.; N];
+    out[..10].copy_from_slice(&[1., x, y, z, x * x, x * y, x * z, y * y, y * z, z * z]);
+    for (term, [i, j, k]) in out[10..].iter_mut().zip(CUBIC_TERMS3) {
+        *term = point[i] * point[j] * point[k];
+    }
+    out
 }
 
-fn basis_rate([x, y, z]: Vec3, [a, b, c]: Vec3) -> ScalarMoments {
-    [
+fn basis_rate<const N: usize>(point: Vec3, rate: Vec3) -> ScalarMoments<N> {
+    let [x, y, z] = point;
+    let [a, b, c] = rate;
+    let mut out = [0.; N];
+    out[..10].copy_from_slice(&[
         0.,
         a,
         b,
@@ -116,7 +135,13 @@ fn basis_rate([x, y, z]: Vec3, [a, b, c]: Vec3) -> ScalarMoments {
         2. * y * b,
         b * z + y * c,
         2. * z * c,
-    ]
+    ]);
+    for (term, [i, j, k]) in out[10..].iter_mut().zip(CUBIC_TERMS3) {
+        *term = rate[i] * point[j] * point[k]
+            + point[i] * rate[j] * point[k]
+            + point[i] * point[j] * rate[k];
+    }
+    out
 }
 
 fn shift(axis: usize, n: i8) -> [i8; 3] {
@@ -152,21 +177,40 @@ fn interpolate(a: f64, b: f64, s: f64) -> f64 {
     (1. - s) * a + s * b
 }
 
-fn integrate_line(start: Vec3, end: Vec3, length: f64, weight: [f64; 2]) -> ScalarMoments {
+fn integrate_line<const N: usize>(
+    start: Vec3,
+    end: Vec3,
+    length: f64,
+    weight: [f64; 2],
+) -> ScalarMoments<N> {
     let [a, b] = GAUSS.map(|s| {
         let p = array::from_fn(|k| interpolate(start[k], end[k], s));
-        basis(p).map(|x| x * interpolate(weight[0], weight[1], s))
+        basis::<10>(p).map(|x| x * interpolate(weight[0], weight[1], s))
     });
-    array::from_fn(|k| 0.5 * length * (a[k] + b[k]))
+    let mut out = [0.; N];
+    for (value, (a, b)) in out[..10].iter_mut().zip(a.into_iter().zip(b)) {
+        *value = 0.5 * length * (a + b);
+    }
+    // A degree-three moment times the affine contact width is degree four.
+    if N > 10 {
+        for (s, w) in CUBIC_EDGE_RULE {
+            let p: Vec3 = array::from_fn(|k| interpolate(start[k], end[k], s));
+            let scaled_weight = length * w * interpolate(weight[0], weight[1], s);
+            for (value, [i, j, k]) in out[10..].iter_mut().zip(CUBIC_TERMS3) {
+                *value += scaled_weight * (p[i] * p[j] * p[k]);
+            }
+        }
+    }
+    out
 }
 
-fn envelope(
+fn envelope<const N: usize>(
     ends: &[Point; 2],
     length: f64,
     first: &Line,
     second: &Line,
     lower: bool,
-) -> Result<ScalarMoments> {
+) -> Result<ScalarMoments<N>> {
     let difference = first.difference(second)?;
     let left = difference.lo.sign();
     let right = difference.hi.sign();
@@ -197,13 +241,13 @@ fn envelope(
         .mul(&right_gap)?
         .add(&first.hi.mul(&left_gap)?)?
         .ratio(&first.den.mul(&span)?)?;
-    let a = integrate_line(
+    let a = integrate_line::<N>(
         start,
         split,
         length * t,
         [choose(left).endpoints()?[0], shared],
     );
-    let b = integrate_line(
+    let b = integrate_line::<N>(
         split,
         end,
         length * remaining,
@@ -212,12 +256,12 @@ fn envelope(
     Ok(array::from_fn(|k| a[k] + b[k]))
 }
 
-fn positive(
+fn positive<const N: usize>(
     offset: [i8; 3],
     planes: &BTreeMap<[i8; 3], Plane>,
     low: &Point,
     high: &Point,
-) -> Result<VectorMoments> {
+) -> Result<VectorMoments<N>> {
     let face = &planes[&offset];
     let axis = offset
         .iter()
@@ -235,8 +279,8 @@ fn positive(
     let pos = rounded(&face.center())?;
     let length = sub(hi, lo);
     let area = length[tangents[0]] * length[tangents[1]];
-    let mut value = [Sum::default(); 10];
-    let mut rate = [Sum::default(); 10];
+    let mut value = [Sum::default(); N];
+    let mut rate = [Sum::default(); N];
     for a in GAUSS {
         for b in GAUSS {
             let mut point = pos;
@@ -244,10 +288,10 @@ fn positive(
             point[tangents[1]] = interpolate(lo[tangents[1]], hi[tangents[1]], b);
             let mut frame_rate = [0.; 3];
             frame_rate[axis] = crate::three_d::moments::dot(velocity, sub(d, point)) / d[axis];
-            for (acc, x) in value.iter_mut().zip(basis(point)) {
+            for (acc, x) in value.iter_mut().zip(basis::<N>(point)) {
                 acc.add(0.25 * area * x);
             }
-            for (acc, x) in rate.iter_mut().zip(basis_rate(point, frame_rate)) {
+            for (acc, x) in rate.iter_mut().zip(basis_rate::<N>(point, frame_rate)) {
                 acc.add(0.25 * area * x);
             }
         }
@@ -266,9 +310,9 @@ fn positive(
             let transverse = other.map(|x| D::from_f64(f64::from(x)));
             let axial = line(&planes[&other], face, &ends, &transverse)?;
             let diag = line(&planes[&diagonal], face, &ends, &transverse)?;
-            for (acc, x) in rate
-                .iter_mut()
-                .zip(envelope(&ends, length[free], &axial, &diag, true)?)
+            for (acc, x) in
+                rate.iter_mut()
+                    .zip(envelope::<N>(&ends, length[free], &axial, &diag, true)?)
             {
                 acc.add(x);
             }
@@ -282,12 +326,12 @@ fn positive(
     }))
 }
 
-fn born(
+fn born<const N: usize>(
     offset: [i8; 3],
     planes: &BTreeMap<[i8; 3], Plane>,
     low: &Point,
     high: &Point,
-) -> Result<VectorMoments> {
+) -> Result<VectorMoments<N>> {
     let free = offset
         .iter()
         .position(|&n| n == 0)
@@ -313,7 +357,7 @@ fn born(
     )?)?;
     let zero = Line::new(D::zero(), D::zero(), D::one())?;
     let length = high[free].sub(&low[free])?.rounded_binary64()?;
-    let integrated = envelope(&ends, length, &width, &zero, false)?;
+    let integrated = envelope::<N>(&ends, length, &width, &zero, false)?;
     let d = rounded(&face.d)?;
     Ok(integrated.map(|w| scale(d, w)))
 }
@@ -322,6 +366,27 @@ impl CartesianDeparture3 {
     /// Certify the supporting Cartesian chart, then integrate the appropriate
     /// one-sided positive rectangles and zero-area line contacts on it.
     pub fn build(
+        support: &SupportedGeometry3,
+        velocities: &BTreeMap<CellId, Vec3>,
+        side: DepartureSide3,
+    ) -> Result<Self> {
+        Self::build_degree(support, velocities, side)
+    }
+}
+
+impl CartesianDeparture3<20> {
+    /// Integrate cubic oriented moments on the same one-sided Cartesian inventory.
+    pub fn build_cubic(
+        support: &SupportedGeometry3,
+        velocities: &BTreeMap<CellId, Vec3>,
+        side: DepartureSide3,
+    ) -> Result<Self> {
+        Self::build_degree(support, velocities, side)
+    }
+}
+
+impl<const N: usize> CartesianDeparture3<N> {
+    fn build_degree(
         support: &SupportedGeometry3,
         velocities: &BTreeMap<CellId, Vec3>,
         side: DepartureSide3,
@@ -389,9 +454,9 @@ impl CartesianDeparture3 {
                     }
                     let positive_at_epoch = offset.iter().filter(|&&n| n != 0).count() == 1;
                     let raw = if positive_at_epoch {
-                        positive(offset, &planes, &low, &high)?
+                        positive::<N>(offset, &planes, &low, &high)?
                     } else {
-                        born(offset, &planes, &low, &high)?
+                        born::<N>(offset, &planes, &low, &high)?
                     };
                     if raw.iter().flatten().any(|x| !x.is_finite()) {
                         return Err(GeometryError3::Unrepresentable(
@@ -469,7 +534,52 @@ impl CartesianDeparture3 {
         &self.motion
     }
 
-    pub fn faces(&self) -> &BTreeMap<FaceKey3, OrientedFaceMomentRate3> {
+    pub fn faces(&self) -> &BTreeMap<FaceKey3, OrientedFaceMomentRate3<N>> {
         &self.faces
+    }
+}
+
+impl OrientedFaceMomentRate3<20> {
+    /// Translate the oriented rate to a fixed offset in the left chart.
+    /// The output uses the cubic fit's physical monomial order, including
+    /// the factors of one half on the three pure quadratic terms.
+    pub fn translated_basis_rates(&self, center: Vec3) -> [Vec3; 20] {
+        let raw = &self.rates;
+        let second = [[4, 5, 6], [5, 7, 8], [6, 8, 9]];
+        let first = |a: usize| sub(raw[a + 1], scale(raw[0], center[a]));
+        let quadratic = |a: usize, b: usize, weight| {
+            let shifted = sub(
+                sub(raw[second[a][b]], scale(raw[b + 1], center[a])),
+                scale(raw[a + 1], center[b]),
+            );
+            scale(add(shifted, scale(raw[0], center[a] * center[b])), weight)
+        };
+        let mut out = [[0.; 3]; 20];
+        out[..10].copy_from_slice(&[
+            raw[0],
+            first(0),
+            first(1),
+            first(2),
+            quadratic(0, 0, 0.5),
+            quadratic(1, 1, 0.5),
+            quadratic(2, 2, 0.5),
+            quadratic(0, 1, 1.),
+            quadratic(0, 2, 1.),
+            quadratic(1, 2, 1.),
+        ]);
+        for (index, [i, j, k]) in CUBIC_TERMS3.into_iter().enumerate() {
+            let [x, y, z] = [center[i], center[j], center[k]];
+            out[10 + index] = array::from_fn(|a| {
+                raw[10 + index][a]
+                    - x * raw[second[j][k]][a]
+                    - y * raw[second[i][k]][a]
+                    - z * raw[second[i][j]][a]
+                    + x * y * raw[k + 1][a]
+                    + x * z * raw[j + 1][a]
+                    + y * z * raw[i + 1][a]
+                    - x * y * z * raw[0][a]
+            });
+        }
+        out
     }
 }

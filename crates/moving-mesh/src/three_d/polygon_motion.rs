@@ -2,8 +2,9 @@
 use super::cubic_moments::{FanMotion, third_moments, triangle_edges_and_area};
 use super::moments::{Sum, add, cross, dot, norm, scale, sub};
 use super::{
-    CartesianDeparture3, DepartureSide3, FaceRef3, GeometryEpoch3, GeometryError3, MotionRates3,
-    SharedFace3, SupportedGeometry3, Tensor3, Vec3, VertexPlane3, prescribed_motion_rates3,
+    CartesianDeparture3, CubicCartesianDeparture3, DepartureSide3, FaceRef3, GeometryEpoch3,
+    GeometryError3, MotionRates3, SharedFace3, SupportedGeometry3, Tensor3, Vec3, VertexPlane3,
+    fit::CUBIC_TERMS3, prescribed_motion_rates3,
 };
 use galaxy_types::CellId;
 use std::collections::BTreeMap;
@@ -245,10 +246,10 @@ impl PrescribedPolygonRates3 {
 
     /// Convert the positive rectangles' raw moment derivatives to the
     /// normalized quantities used in the ordinary moving-curl construction.
-    pub fn from_cartesian_departure(
+    pub fn from_cartesian_departure<const N: usize>(
         support: &SupportedGeometry3,
         w: &BTreeMap<CellId, Vec3>,
-        departure: &CartesianDeparture3,
+        departure: &CartesianDeparture3<N>,
     ) -> Result<Self, GeometryError3> {
         let g = support.geometry();
         let rates = prescribed_motion_rates3(g, w, [0.; 3])
@@ -350,6 +351,51 @@ impl PrescribedCubicPolygonRates3 {
             },
             cubic,
         })
+    }
+
+    /// Obtain central moment rates on the positive faces of the selected
+    /// Cartesian side. The departure separately retains the born line faces.
+    pub fn from_cartesian_departure(
+        support: &SupportedGeometry3,
+        velocities: &BTreeMap<CellId, Vec3>,
+        departure: &CubicCartesianDeparture3,
+    ) -> Result<Self, GeometryError3> {
+        let polygon =
+            PrescribedPolygonRates3::from_cartesian_departure(support, velocities, departure)?;
+        let faces = support.geometry().faces();
+        let cubic = crate::parallel::map(faces.len(), |j| {
+            let face = &faces[j];
+            let rate = departure
+                .faces()
+                .get(&face.key)
+                .ok_or(GeometryError3::InvalidTopology(
+                    "missing cubic Cartesian moment rate",
+                ))?;
+            let third = face.central_third_moments()?;
+            let translated = rate.translated_basis_rates(face.centroid_offset);
+            let density = |i: usize| dot(translated[i], face.normal) / face.area;
+            let dilation = density(0);
+            let [cx, cy, cz] = [density(1), density(2), density(3)];
+            let dc = [cx, cy, cz];
+            let c = &face.covariance;
+            let third_rate = std::array::from_fn(|m| {
+                let [i, j, k] = CUBIC_TERMS3[m];
+                density(10 + m)
+                    - dilation * third[m]
+                    - dc[i] * c[j][k]
+                    - dc[j] * c[i][k]
+                    - dc[k] * c[i][j]
+            });
+            if third_rate.iter().any(|v| !v.is_finite()) {
+                return Err(GeometryError3::Unrepresentable(
+                    "cubic Cartesian moment rate",
+                ));
+            }
+            Ok(CubicPolygonMotion3 { third, third_rate })
+        })
+        .into_iter()
+        .collect::<Result<Vec<_>, _>>()?;
+        Ok(Self { polygon, cubic })
     }
 
     pub fn polygon(&self) -> &PrescribedPolygonRates3 {

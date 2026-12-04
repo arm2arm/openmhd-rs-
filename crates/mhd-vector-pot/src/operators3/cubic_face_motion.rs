@@ -1,4 +1,4 @@
-//! Shared cubic Stokes map and its derivative for smooth periodic motion.
+//! Shared cubic Stokes map for smooth motion and one-sided Cartesian departures.
 use super::{
     CubicFaceMoments3, cross, scatter, shared_face::validate_face_covariance,
     shared_face_motion::basis_rate, sub,
@@ -6,9 +6,10 @@ use super::{
 use moving_mesh::{
     parallel,
     three_d::{
-        Boundary3, GeometryEpoch3, PrescribedCubicPolygonRates3, SupportedGeometry3, Tensor3, Vec3,
+        Boundary3, CubicCartesianDeparture3, DepartureSide3, GeometryEpoch3,
+        PrescribedCubicPolygonRates3, SupportedGeometry3, Tensor3, Vec3,
         fit::{CUBIC_TERMS3, FitError3},
-        operator_mesh::{MetricRadius3, MetricSupport3, OperatorMesh3},
+        operator_mesh::{MeshFit3, MetricRadius3, MetricSupport3, OperatorMesh3},
     },
 };
 use std::collections::BTreeMap;
@@ -33,6 +34,7 @@ pub struct CubicCurlEvaluation3 {
 pub struct MovingCubicFaceCurl3 {
     epoch: GeometryEpoch3,
     trajectory: [u8; 32],
+    departure_side: Option<DepartureSide3>,
     // Cell volume and its logarithmic derivative, in the sample order.
     cells: Vec<(f64, f64)>,
     faces: Vec<FaceRow>,
@@ -68,6 +70,32 @@ fn cubic_basis_rate(
     rate
 }
 
+fn add_owner_trace(
+    weights: &mut BTreeMap<usize, [f64; 2]>,
+    fit: &MeshFit3,
+    basis: [f64; 20],
+    derivatives: impl IntoIterator<Item = f64>,
+) {
+    let baseline = fit.owners[0];
+    weights.entry(baseline).or_default()[0] += 0.5;
+    for (column, (&owner, rate)) in fit.owners.iter().zip(derivatives).enumerate() {
+        if owner == baseline {
+            continue;
+        }
+        let value: f64 = fit
+            .fit
+            .coefficients()
+            .iter()
+            .zip(basis)
+            .map(|(term, basis)| term[column] * basis)
+            .sum();
+        for (k, increment) in [0.5 * value, 0.5 * rate].into_iter().enumerate() {
+            weights.entry(owner).or_default()[k] += increment;
+            weights.entry(baseline).or_default()[k] -= increment;
+        }
+    }
+}
+
 impl MovingCubicFaceCurl3 {
     /// Build the cubic trace and its tangent on one supported periodic epoch.
     pub fn assemble(
@@ -75,10 +103,37 @@ impl MovingCubicFaceCurl3 {
         motion: &PrescribedCubicPolygonRates3,
         radius: MetricRadius3,
     ) -> Result<Self, FitError3> {
+        Self::assemble_side(geometry, motion, radius, None)
+    }
+
+    /// Build the one-sided derivative including the faces born in the
+    /// adjacent open interval, using their signed oriented moment rates.
+    pub fn assemble_cartesian_departure(
+        geometry: &SupportedGeometry3,
+        motion: &PrescribedCubicPolygonRates3,
+        departure: &CubicCartesianDeparture3,
+        radius: MetricRadius3,
+    ) -> Result<Self, FitError3> {
+        Self::assemble_side(geometry, motion, radius, Some(departure))
+    }
+
+    fn assemble_side(
+        geometry: &SupportedGeometry3,
+        motion: &PrescribedCubicPolygonRates3,
+        radius: MetricRadius3,
+        departure: Option<&CubicCartesianDeparture3>,
+    ) -> Result<Self, FitError3> {
         let g = geometry.geometry();
         let polygon = motion.polygon();
         let rates = polygon.cells_and_faces();
-        if polygon.epoch() != g.epoch() {
+        let side = departure.map(CubicCartesianDeparture3::side);
+        if polygon.epoch() != g.epoch()
+            || polygon.departure_side() != side
+            || departure.is_some_and(|d| {
+                d.motion().epoch() != g.epoch()
+                    || d.motion().trajectory_digest() != rates.trajectory_digest()
+            })
+        {
             return Err(FitError3::MotionMismatch);
         }
         let mesh = OperatorMesh3::from_validated(g)?;
@@ -119,7 +174,7 @@ impl MovingCubicFaceCurl3 {
                 })
                 .collect::<Vec<_>>()
         });
-        let faces = parallel::map(mesh.faces().len(), |j| -> Result<_, FitError3> {
+        let mut faces = parallel::map(mesh.faces().len(), |j| -> Result<_, FitError3> {
             let f = &mesh.faces()[j];
             let right = f.right.ok_or(FitError3::UnsupportedBoundary)?;
             if f.left == right {
@@ -154,24 +209,7 @@ impl MovingCubicFaceCurl3 {
                 let dw = fit
                     .fit
                     .cubic_evaluation_weight_rate(&relative[i], cells[i].1, b, db)?;
-                let baseline = fit.owners[0];
-                weights.entry(baseline).or_default()[0] += 0.5;
-                for (column, (&owner, rate)) in fit.owners.iter().zip(dw).enumerate() {
-                    if owner == baseline {
-                        continue;
-                    }
-                    let value: f64 = fit
-                        .fit
-                        .coefficients()
-                        .iter()
-                        .zip(b)
-                        .map(|(term, basis)| term[column] * basis)
-                        .sum();
-                    for (k, increment) in [0.5 * value, 0.5 * rate].into_iter().enumerate() {
-                        weights.entry(owner).or_default()[k] += increment;
-                        weights.entry(baseline).or_default()[k] -= increment;
-                    }
-                }
+                add_owner_trace(&mut weights, fit, b, dw);
             }
             if weights.values().flatten().any(|x| !x.is_finite()) {
                 return Err(FitError3::NonFinite);
@@ -188,10 +226,49 @@ impl MovingCubicFaceCurl3 {
         .collect::<Result<Vec<_>, _>>()?
         .into_iter()
         .flatten()
-        .collect();
+        .collect::<Vec<_>>();
+        if let Some(departure) = departure {
+            for birth in departure
+                .faces()
+                .values()
+                .filter(|f| !f.positive_at_epoch && f.left != f.right)
+            {
+                let surface_rate = birth.rates[0];
+                // At a zero-area birth all oriented rate moments are parallel.
+                // Choose their largest component to normalize without a squared norm.
+                let axis = (0..3)
+                    .max_by(|&i, &j| surface_rate[i].abs().total_cmp(&surface_rate[j].abs()))
+                    .unwrap();
+                if surface_rate[axis] == 0. {
+                    return Err(FitError3::InvalidSample);
+                }
+                let left = g.cells()[birth.left].centroid_offset;
+                let right = std::array::from_fn(|k| {
+                    birth.generator_displacement[k] + g.cells()[birth.right].centroid_offset[k]
+                });
+                let mut weights = BTreeMap::new();
+                for (i, center) in [(birth.left, left), (birth.right, right)] {
+                    let basis = birth
+                        .translated_basis_rates(center)
+                        .map(|moment| moment[axis] / surface_rate[axis]);
+                    add_owner_trace(&mut weights, &fits[i], basis, std::iter::repeat(0.));
+                }
+                if weights.values().flatten().any(|w| !w.is_finite()) {
+                    return Err(FitError3::NonFinite);
+                }
+                faces.push(FaceRow {
+                    left: birth.left,
+                    right: birth.right,
+                    surface: [0.; 3],
+                    surface_rate,
+                    weights: weights.into_iter().collect(),
+                });
+            }
+        }
         Ok(Self {
             epoch: g.epoch(),
             trajectory: rates.trajectory_digest(),
+            departure_side: side,
             cells,
             faces,
         })
@@ -207,6 +284,7 @@ impl MovingCubicFaceCurl3 {
         if geometry.geometry().epoch() != self.epoch
             || m.epoch() != self.epoch
             || m.cells_and_faces().trajectory_digest() != self.trajectory
+            || m.departure_side() != self.departure_side
         {
             return Err(FitError3::MotionMismatch);
         }

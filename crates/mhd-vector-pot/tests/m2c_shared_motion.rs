@@ -672,3 +672,328 @@ fn cubic_stokes_rigid_self_images_cancel() {
         [[0.; 3]]
     );
 }
+
+struct CartesianShear {
+    sites: Vec<Generator3>,
+    domain: Domain3,
+    velocities: BTreeMap<CellId, Vec3>,
+}
+
+impl CartesianShear {
+    fn new() -> Self {
+        let sites: Vec<_> = (0..27)
+            .map(|i| Generator3 {
+                id: id(i),
+                position: [i % 3, (i / 3) % 3, i / 9].map(|k| [0.125, 0.4375, 0.8125][k]),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        let velocities = sites
+            .iter()
+            .map(|g| (g.id, [0.125 * g.position[1], 0., 0.]))
+            .collect();
+        Self {
+            sites,
+            domain: Domain3 {
+                anchor: [0.; 3],
+                width: [1.; 3],
+                boundary: Boundary3::Periodic,
+            },
+            velocities,
+        }
+    }
+
+    fn initial(&self) -> SupportedGeometry3 {
+        HalfSpaceOracle3::try_supported_product(self.domain, &self.sites)
+            .unwrap()
+            .unwrap()
+    }
+
+    fn rebuild(&self, t: f64) -> ValidatedGeometry3 {
+        let moved: Vec<_> = self
+            .sites
+            .iter()
+            .map(|g| Generator3 {
+                position: std::array::from_fn(|k| g.position[k] + t * self.velocities[&g.id][k]),
+                ..*g
+            })
+            .collect();
+        HalfSpaceOracle3::build_motion_epoch(self.domain, &moved).unwrap()
+    }
+}
+
+fn time_sign(side: DepartureSide3) -> f64 {
+    match side {
+        DepartureSide3::Future => 1.,
+        DepartureSide3::Past => -1.,
+    }
+}
+
+fn oriented_third(geometry: &ValidatedGeometry3) -> BTreeMap<FaceKey3, [Vec3; 10]> {
+    geometry
+        .faces()
+        .iter()
+        .map(|face| {
+            let centered = face.central_third_moments().unwrap();
+            let d = face.centroid_offset;
+            let c = &face.covariance;
+            let moments = std::array::from_fn(|m| {
+                let [i, j, k] = CUBIC_TERMS3[m];
+                let average = d[i] * d[j] * d[k]
+                    + d[i] * c[j][k]
+                    + d[j] * c[i][k]
+                    + d[k] * c[i][j]
+                    + centered[m];
+                face.normal.map(|n| n * face.area * average)
+            });
+            (face.key, moments)
+        })
+        .collect()
+}
+
+fn one_sided_difference(
+    h: f64,
+    base: &[Vec3],
+    near: &[Vec3],
+    far: &[Vec3],
+    tangent: &[Vec3],
+) -> (f64, f64) {
+    let mut error: f64 = 0.;
+    let mut peak: f64 = 1.;
+    let mut roundoff: f64 = 0.;
+    for (((x, y), z), q) in base
+        .iter()
+        .flatten()
+        .zip(near.iter().flatten())
+        .zip(far.iter().flatten())
+        .zip(tangent.iter().flatten())
+    {
+        error = error.max(((4. * (y - x) - (z - x)) / (2. * h) - q).abs());
+        peak = peak.max(q.abs());
+        let ulp = |value: f64| {
+            let word = value.abs();
+            f64::from_bits(word.to_bits() + 1) - word
+        };
+        roundoff = roundoff.max((3. * ulp(*x) + 4. * ulp(*y) + ulp(*z)) / (2. * h.abs()));
+    }
+    (error / peak, roundoff / peak)
+}
+
+fn check_one_sided_ladder(differences: &[(f64, f64); 5]) {
+    assert!(differences[4].0 <= 1e-7, "{differences:?}");
+    assert!(
+        differences
+            .windows(2)
+            .all(|p| p[1].0 <= (p[0].0 / 3.).max(32. * p[1].1)),
+        "{differences:?}"
+    );
+}
+
+fn check_cartesian_cubic_moments(side: DepartureSide3) {
+    let shear = CartesianShear::new();
+    let initial = shear.initial();
+    let linear = CartesianDeparture3::build(&initial, &shear.velocities, side).unwrap();
+    let cubic = CubicCartesianDeparture3::build_cubic(&initial, &shear.velocities, side).unwrap();
+    let expected = cubic.faces();
+    assert!(expected.keys().eq(linear.faces().keys()));
+    let mut born = 0;
+    for (key, row) in expected {
+        let quadratic = &linear.faces()[key];
+        assert_eq!(&row.rates[..10], quadratic.rates.as_slice());
+        assert_eq!(row.positive_at_epoch, quadratic.positive_at_epoch);
+        if !row.positive_at_epoch {
+            born += 1;
+        }
+    }
+    assert!(born > 0);
+    println!("CUBIC_BORN_COUNT {side:?} {born} {}", expected.len() - born);
+    let tangent = expected
+        .values()
+        .flat_map(|f| f.rates[10..].iter().copied())
+        .collect::<Vec<_>>();
+    assert!(tangent.iter().flatten().any(|v| v.abs() > 1e-6));
+    let samples = |rows: &BTreeMap<FaceKey3, [Vec3; 10]>| {
+        expected
+            .keys()
+            .flat_map(|key| rows.get(key).copied().unwrap_or([[0.; 3]; 10]))
+            .collect::<Vec<_>>()
+    };
+    let base = samples(&oriented_third(initial.geometry()));
+    let diffs = CUBIC_HALVES.map(|h| {
+        let h = time_sign(side) * h;
+        let near = oriented_third(&shear.rebuild(h));
+        let far = oriented_third(&shear.rebuild(2. * h));
+        assert!(near.keys().eq(expected.keys()) && far.keys().eq(expected.keys()));
+        let result = one_sided_difference(h, &base, &samples(&near), &samples(&far), &tangent);
+        println!(
+            "CUBIC_DEPARTURE_MOMENTS {side:?} {:.17e} {:.17e} {:.17e}",
+            h.abs(),
+            result.0,
+            result.1
+        );
+        result
+    });
+    check_one_sided_ladder(&diffs);
+}
+
+#[test]
+fn cubic_cartesian_past_moments_match_rebuilt_faces() {
+    check_cartesian_cubic_moments(DepartureSide3::Past);
+}
+
+#[test]
+fn cubic_cartesian_future_moments_match_rebuilt_faces() {
+    check_cartesian_cubic_moments(DepartureSide3::Future);
+}
+
+fn departure_field(g: &ValidatedGeometry3, a: &[Vec3]) -> Vec<Vec3> {
+    let mesh = OperatorMesh3::from_validated(g).unwrap();
+    let moments = g
+        .faces()
+        .iter()
+        .map(CubicFaceMoments3::from_face)
+        .collect::<Result<Vec<_>, _>>()
+        .unwrap();
+    periodic_metric_cubic_curl(&mesh, &moments, a, CUBIC_RADIUS).unwrap()
+}
+
+fn check_cartesian_cubic_stokes(side: DepartureSide3) {
+    let shear = CartesianShear::new();
+    let initial = shear.initial();
+    let g = initial.geometry();
+    let n = g.cells().len();
+    let departure =
+        CubicCartesianDeparture3::build_cubic(&initial, &shear.velocities, side).unwrap();
+    let motion = PrescribedCubicPolygonRates3::from_cartesian_departure(
+        &initial,
+        &shear.velocities,
+        &departure,
+    )
+    .unwrap();
+    let map = MovingCubicFaceCurl3::assemble_cartesian_departure(
+        &initial,
+        &motion,
+        &departure,
+        CUBIC_RADIUS,
+    )
+    .unwrap();
+    assert!(matches!(
+        MovingCubicFaceCurl3::assemble(&initial, &motion, CUBIC_RADIUS),
+        Err(FitError3::MotionMismatch)
+    ));
+    let fixed = (0..n).map(sample).collect::<Vec<_>>();
+    let (a, adot) = transported(g, Some(motion.polygon().cells_and_faces()));
+    let expected = map.apply(&initial, &motion, &fixed).unwrap();
+    let moving = map.apply(&initial, &motion, &a).unwrap();
+    let sampling = map.apply(&initial, &motion, &adot).unwrap().field;
+    let derivative: Vec<Vec3> = moving
+        .fixed_sample_rate
+        .iter()
+        .zip(sampling)
+        .map(|(d, s)| std::array::from_fn(|k| d[k] + s[k]))
+        .collect();
+    let before = departure_field(g, &fixed);
+    let before_moving = departure_field(g, &a);
+    let mismatch = before
+        .iter()
+        .flatten()
+        .zip(expected.field.iter().flatten())
+        .map(|(x, y)| (x - y).abs())
+        .fold(0., f64::max);
+    assert!(
+        mismatch <= 1e-12
+            && expected
+                .fixed_sample_rate
+                .iter()
+                .flatten()
+                .any(|v| v.abs() > 1e-4)
+    );
+    let derive = |t| {
+        let end = shear.rebuild(t);
+        (
+            departure_field(&end, &fixed),
+            departure_field(&end, &transported(&end, None).0),
+        )
+    };
+    let diffs = CUBIC_HALVES.map(|h| {
+        let dt = time_sign(side) * h;
+        let (f, a) = derive(dt);
+        let (ff, aa) = derive(2. * dt);
+        let fixed = one_sided_difference(dt, &before, &f, &ff, &expected.fixed_sample_rate);
+        let moving = one_sided_difference(dt, &before_moving, &a, &aa, &derivative);
+        println!(
+            "CUBIC_DEPARTURE_CURL {side:?} {h:.17e} {:.17e} {:.17e} {:.17e} {:.17e}",
+            fixed.0, fixed.1, moving.0, moving.1
+        );
+        (fixed, moving)
+    });
+    check_one_sided_ladder(&diffs.map(|r| r.0));
+    check_one_sided_ladder(&diffs.map(|r| r.1));
+
+    let zeros = vec![[0.; 3]; n];
+    let dual: Vec<_> = (0..n).map(|i| sample((i + 3) % n)).collect();
+    let adjoint = map.transpose(&initial, &motion, &zeros, &dual).unwrap();
+    let dot = |p: &[Vec3], q: &[Vec3]| {
+        p.iter()
+            .flatten()
+            .zip(q.iter().flatten())
+            .map(|(x, y)| x * y)
+            .sum::<f64>()
+    };
+    let lhs = dot(&dual, &expected.fixed_sample_rate);
+    let rhs = dot(&adjoint, &fixed);
+    let adjoint_error = (lhs - rhs).abs() / lhs.abs().max(rhs.abs()).max(1.);
+    let constant = map
+        .apply(&initial, &motion, &vec![[2., -3., 5.]; n])
+        .unwrap();
+    let constant_error = constant
+        .fixed_sample_rate
+        .iter()
+        .flatten()
+        .map(|x| x.abs())
+        .fold(0., f64::max);
+    let mean: Vec3 = std::array::from_fn(|k| {
+        g.cells()
+            .iter()
+            .enumerate()
+            .map(|(i, c)| {
+                let vdot = motion
+                    .polygon()
+                    .cells_and_faces()
+                    .cell(g.cell_ref(i).unwrap())
+                    .unwrap()
+                    .volume_rate;
+                c.volume * expected.fixed_sample_rate[i][k] + vdot * expected.field[i][k]
+            })
+            .sum()
+    });
+    let conservation = mean.into_iter().map(f64::abs).fold(0., f64::max);
+    println!(
+        "CUBIC_DEPARTURE_IDENTITIES {side:?} {adjoint_error:.17e} {constant_error:.17e} {conservation:.17e}"
+    );
+    assert!(
+        [adjoint_error, constant_error, conservation]
+            .into_iter()
+            .all(|err| err <= 1e-12)
+    );
+    let opposite = match side {
+        DepartureSide3::Past => DepartureSide3::Future,
+        DepartureSide3::Future => DepartureSide3::Past,
+    };
+    let wrong =
+        CubicCartesianDeparture3::build_cubic(&initial, &shear.velocities, opposite).unwrap();
+    assert!(matches!(
+        MovingCubicFaceCurl3::assemble_cartesian_departure(&initial, &motion, &wrong, CUBIC_RADIUS),
+        Err(FitError3::MotionMismatch)
+    ));
+}
+
+#[test]
+fn cubic_cartesian_past_stokes_matches_rebuilt_endpoints() {
+    check_cartesian_cubic_stokes(DepartureSide3::Past);
+}
+
+#[test]
+fn cubic_cartesian_future_stokes_matches_rebuilt_endpoints() {
+    check_cartesian_cubic_stokes(DepartureSide3::Future);
+}
