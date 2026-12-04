@@ -63,11 +63,13 @@ by the same exact search, including the wrapped images, and clips in
 persistent-ID order. The per-rank catalogue logs record delivered site
 counts and bytes. A wide cover can request the complete catalogue.
 
-Rank zero receives the defining planes of the clipped vertices in bounded
-gathers, checks the oriented geometry and writes the mesh. The next
-epoch's wrapped coordinates and clipping weights set the partition for a
-fresh scatter. Use `--halo full` for the replicated geometry comparison
-and `mesh-indexed-reference` for the one-rank serial builder.
+Workers clip the sites marked as locally owned in their catalogue. Rank
+zero retains the complete owner table and checks the producing rank and
+coverage of every batch of clipped vertices. It reconstructs the vertices
+from their defining planes, checks the oriented geometry and writes the
+mesh. The next epoch's wrapped coordinates and clipping weights set the
+partition for a fresh scatter. Use `--halo full` for the replicated
+geometry comparison and `mesh-indexed-reference` for the one-rank serial builder.
 [Rank-specific catalogue packets](../crates/moving-mesh/src/three_d/oracle/distributed/catalogue.rs) ·
 [Exact search and reconstruction](../crates/moving-mesh/src/three_d/oracle/distributed.rs).
 
@@ -223,6 +225,14 @@ their mesh and ownership files byte for byte. For the 6³ and 9³ fixtures,
 the conservative cover included the full catalogue on each computing
 rank. In the single-cell case, the two nonroot ranks with no cells received
 zero coordinates at both epochs. [Replay, traffic and file hashes](../tests/reference/m3_parallel/newton-slurm-validation/scattered-catalogue-replay-0804226.json)
+
+A four-rank follow-up on the Newton login host reproduced the mesh and
+ownership CSVs byte for byte for the two-epoch 216-cell and single-cell
+periodic fixtures. Across both epochs, received catalogue bytes fell from
+104,616 to 95,544 for the 216-cell fixture and from 1,056 to 1,010 for
+the single-cell fixture. Seven geometry tests and ten MPI controls passed,
+including empty, missing and misowned packet checks.
+[Measured traffic, controls and output hashes](../tests/reference/m3_parallel/newton-slurm-validation/rank-owned-catalogue-f7402bb.json)
 
 The 27-cell moving-field control ran on the Newton login host with eight
 MPI ranks and one thread per rank. Sparse and full exchange both reproduced

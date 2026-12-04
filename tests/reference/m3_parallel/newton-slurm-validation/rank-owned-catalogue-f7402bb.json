@@ -1,0 +1,285 @@
+{
+  "archive": {
+    "bytes": 6512640,
+    "sha256": "4e4e5ac47af8ed9d80c71e40082fc93be2198fc2fca6f049ffddf8ad9d4ebe86"
+  },
+  "baseline": "08042268743c5b44cfec166e29c3033bea169220",
+  "baseline_receipt": {
+    "bytes": 14120,
+    "sha256": "c386ba5a483210042f06bc7c1d77ac77e3d9693d6161f9b23608aa7638d71b5b"
+  },
+  "build_log": {
+    "bytes": 9992,
+    "sha256": "1ebeab8dc0394a1e75899c00071b05ce818c72cd64857aadc2245557810dc9cf"
+  },
+  "captured_archive": {
+    "bytes": 959586,
+    "sha256": "860a3c5872ee0fdb2a51e928c9b4c636d967957cf9954e1ef2bff472fdd6f8a3"
+  },
+  "contract_binary": {
+    "bytes": 964192,
+    "sha256": "89534956eb64a5763fb3ae0f45f675b0e6e71aa374485273913b41071ab961cc"
+  },
+  "controls": {
+    "owned-root-count": {
+      "bytes": 160,
+      "sha256": "de4be8d4a824d218745948d0445ee38688c3f1ccd74a4e7b141b03844b479863"
+    },
+    "owned-root-invalid": {
+      "bytes": 168,
+      "sha256": "4b69a3c76778deb2620dbb848fd8d303473f9b5c49220a2f37e5ed05a10700ad"
+    },
+    "owned-root-misowned": {
+      "bytes": 172,
+      "sha256": "390035c343ed0b2602a947ac07d36e1b9ee5c318c251339d04ca19bf885a8757"
+    },
+    "owned-root-missing": {
+      "bytes": 168,
+      "sha256": "9a379083f7cf387f549104bd7405c71edbff3f449443943481c07b82a39c7315"
+    },
+    "owned-root-packets": {
+      "bytes": 168,
+      "sha256": "419432129d67817fa6079793a6ab6794d925a8aef3671fb00345fd79c6b4d852"
+    },
+    "owned-root-producer-error": {
+      "bytes": 196,
+      "sha256": "b9118589df954aad8c4b66e8912f8c4da40a0f6f14ff0405cf6d519eab9071d2"
+    },
+    "root-packet-error": {
+      "bytes": 164,
+      "sha256": "26b514b3a9f8842c5981a0854a00625b9084cddc7b20dee2ca017014111ec208"
+    },
+    "root-packets": {
+      "bytes": 144,
+      "sha256": "f618fffe5e47c74aa05bf7574e0acac39eb09798cc0bae8fd5226c103b29d70f"
+    },
+    "root-scatter": {
+      "bytes": 144,
+      "sha256": "daa33078461ab4fb147ebd6f24b94f98b9bd39a1d68f793fa046bd8d2dcdfe91"
+    },
+    "root-scatter-error": {
+      "bytes": 168,
+      "sha256": "af4dbf9384626c9a0a8afa37f142f6300b249bb81068b6def179bb47e15d98a2"
+    }
+  },
+  "execution": "Newton login host, four Open MPI ranks, one Rayon thread per rank",
+  "format": true,
+  "geometry_tests": 7,
+  "mpi_version": "mpicc: Open MPI 5.0.10 (Language: C)",
+  "passed": true,
+  "plan": {
+    "bytes": 56238,
+    "sha256": "d2ea931bfd20eca1797419b4b3f124266764a0c0040dabf72b9efd4adfb3790b"
+  },
+  "raw_result": {
+    "bytes": 13603,
+    "sha256": "17569d01521ad3cfde3d66815745ef8e2d0c8319ea7d5e71933ca9607912b57c"
+  },
+  "release_build": true,
+  "runs": [
+    {
+      "catalogue": [
+        {
+          "coordinates": 216,
+          "epoch": 0,
+          "new_bytes": 0,
+          "old_bytes": 0,
+          "rank": 0,
+          "total": 216
+        },
+        {
+          "coordinates": 216,
+          "epoch": 1,
+          "new_bytes": 0,
+          "old_bytes": 0,
+          "rank": 0,
+          "total": 216
+        },
+        {
+          "coordinates": 216,
+          "epoch": 0,
+          "new_bytes": 15924,
+          "old_bytes": 17436,
+          "rank": 1,
+          "total": 216
+        },
+        {
+          "coordinates": 216,
+          "epoch": 1,
+          "new_bytes": 15924,
+          "old_bytes": 17436,
+          "rank": 1,
+          "total": 216
+        },
+        {
+          "coordinates": 216,
+          "epoch": 0,
+          "new_bytes": 15924,
+          "old_bytes": 17436,
+          "rank": 2,
+          "total": 216
+        },
+        {
+          "coordinates": 216,
+          "epoch": 1,
+          "new_bytes": 15924,
+          "old_bytes": 17436,
+          "rank": 2,
+          "total": 216
+        },
+        {
+          "coordinates": 216,
+          "epoch": 0,
+          "new_bytes": 15924,
+          "old_bytes": 17436,
+          "rank": 3,
+          "total": 216
+        },
+        {
+          "coordinates": 216,
+          "epoch": 1,
+          "new_bytes": 15924,
+          "old_bytes": 17436,
+          "rank": 3,
+          "total": 216
+        }
+      ],
+      "diagnostics": {
+        "cells": 216,
+        "epochs": 2,
+        "max_volume_residual": 0.0,
+        "periodic_crossing": true,
+        "reciprocal_faces": 3284
+      },
+      "files": {
+        "mesh.csv": {
+          "bytes": 12605243,
+          "sha256": "5edeb6f938ed7ca5b31d9cc1e4e1c24a18d12b52333b13f751caba958bf1b4d3"
+        },
+        "ownership.csv": {
+          "bytes": 18804,
+          "sha256": "35884dfae36d114ca43602af882108ffec27230451551fa193155f539b8176ba"
+        }
+      },
+      "index": 3,
+      "inputs": {
+        "fields.txt": "0adc65bbbc39d2412a130c2a3898a1e07cc523ff495b588066b39ab6ce4ee847",
+        "input.txt": "37e29b86e348580c3693a6268eea7e3e1064878823bd20fada45ca54309b4ba4"
+      },
+      "label": "indexed-n6",
+      "log": {
+        "bytes": 2367,
+        "sha256": "44df0f659b8ce3eff62a9a7c453e32894f62f244e0f7338558baa4944b07abbd"
+      },
+      "new_catalogue_bytes": 95544,
+      "old_catalogue_bytes": 104616,
+      "prior_job": "477"
+    },
+    {
+      "catalogue": [
+        {
+          "coordinates": 1,
+          "epoch": 0,
+          "new_bytes": 0,
+          "old_bytes": 0,
+          "rank": 0,
+          "total": 1
+        },
+        {
+          "coordinates": 1,
+          "epoch": 1,
+          "new_bytes": 0,
+          "old_bytes": 0,
+          "rank": 0,
+          "total": 1
+        },
+        {
+          "coordinates": 0,
+          "epoch": 0,
+          "new_bytes": 144,
+          "old_bytes": 152,
+          "rank": 1,
+          "total": 1
+        },
+        {
+          "coordinates": 0,
+          "epoch": 1,
+          "new_bytes": 144,
+          "old_bytes": 152,
+          "rank": 1,
+          "total": 1
+        },
+        {
+          "coordinates": 1,
+          "epoch": 0,
+          "new_bytes": 217,
+          "old_bytes": 224,
+          "rank": 2,
+          "total": 1
+        },
+        {
+          "coordinates": 1,
+          "epoch": 1,
+          "new_bytes": 217,
+          "old_bytes": 224,
+          "rank": 2,
+          "total": 1
+        },
+        {
+          "coordinates": 0,
+          "epoch": 0,
+          "new_bytes": 144,
+          "old_bytes": 152,
+          "rank": 3,
+          "total": 1
+        },
+        {
+          "coordinates": 0,
+          "epoch": 1,
+          "new_bytes": 144,
+          "old_bytes": 152,
+          "rank": 3,
+          "total": 1
+        }
+      ],
+      "diagnostics": {
+        "cells": 1,
+        "epochs": 2,
+        "max_volume_residual": 0.0,
+        "periodic_crossing": true,
+        "reciprocal_faces": 6
+      },
+      "files": {
+        "mesh.csv": {
+          "bytes": 17412,
+          "sha256": "b69151e03e965138eab6dd80e070a04e5ab2a82d385e9a69b709af2a64720a5a"
+        },
+        "ownership.csv": {
+          "bytes": 116,
+          "sha256": "f27f048a7b68ac3cc03e43b15184607efc17417f0c3a3935f70ad54f7c95de9f"
+        }
+      },
+      "index": 10,
+      "inputs": {
+        "fields.txt": "710bf07a82f8472cb518db89f5c3b020072c7184e5941c12ffc071177815aa86",
+        "input.txt": "c04f3f08b28134aa61d99ac385f606e68495b2c83343cd14c1d9390de3e2b204"
+      },
+      "label": "indexed-n1",
+      "log": {
+        "bytes": 2299,
+        "sha256": "e283870277b884259edf35ee47ddded3b085653c91e9feb92b851f4b1a315688"
+      },
+      "new_catalogue_bytes": 1010,
+      "old_catalogue_bytes": 1056,
+      "prior_job": "450"
+    }
+  ],
+  "rust_version": "1.85.1",
+  "schema": "openmhd.newton.indexed-rank-owned-catalogue.v1",
+  "solver": {
+    "bytes": 10434896,
+    "sha256": "73d10c981d5ccb8513a962b2a0725bce5043fa3e8e12a1224963cf5aa83a868a"
+  },
+  "source": "f7402bb7161d36083494bb227d738b2c14dd5f53",
+  "strict_clippy": true
+}
