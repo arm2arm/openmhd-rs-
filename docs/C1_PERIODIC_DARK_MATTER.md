@@ -276,6 +276,16 @@ whole-cell invariance checks also apply. These are force diagnostics that
 precede the matched evolution and halo comparisons.
 [Registered force limits](../benchmarks/cosmology/c1_gaussian_split_validation.json).
 
+The immutable Gaussian-split build passed format, strict Clippy, release
+build and compile-only discovery. All twelve separate Rust controls passed.
+The independent force review found origin and half-cell Ewald errors of
+1.846% and 1.241% on $128^3$ and 0.773% and 0.841% on $256^3$. Between
+the unshifted grids the relative RMS fell to 2.045%. The $128^3$ half-cell
+response measured 3.049%, above its 2% limit. The $256^3$ response was
+1.612%. The registered force verdict failed on the $128^3$ response and
+the early-evolution guard held the physical runs.
+[Measured candidate and original verdict](../tests/reference/c1_periodic_dark_matter/3b56b8a658/gaussian-split-forces/verification.json).
+
 ### Measured Rust refinement
 
 All four Rust runs reached all three registered epochs with the original
