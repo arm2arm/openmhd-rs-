@@ -16,6 +16,9 @@ def pin(data):
 def run(inputs):
     case = json.loads((inputs / "case.json").read_bytes())
     names = ("forces.json", "initial.json", "particles.csv.gz", "cosmology-box.gz")
+    profile = case.get("force_profile")
+    if profile is not None:
+        names += ("candidate.json",)
     bodies = {name: (inputs / name).read_bytes() for name in names}
     if {name: pin(data) for name, data in bodies.items()} != case["files"]:
         raise ValueError("different same-snapshot force inputs")
@@ -27,6 +30,13 @@ def run(inputs):
             or selection["offset"] != protocol["shifts_in_cell_widths"][selection["phase"]]
             or selection["resources"] != resources):
         raise ValueError("different registered force grid or shift")
+    switches = []
+    if profile is not None:
+        candidate = json.loads(bodies["candidate.json"])
+        if (candidate["schema"] != "openmhd-c1-gaussian-split-validation-v1"
+                or profile != candidate["force_profile"] or profile["name"] != "gaussian-split-v1"):
+            raise ValueError("different registered Gaussian split")
+        switches = ["--gaussian-split", str(profile["softening_comoving_mpc_over_h"])]
 
     initial = json.loads(bodies["initial.json"])["import"]
     particles = gzip.decompress(bodies["particles.csv.gz"])
@@ -41,7 +51,7 @@ def run(inputs):
     program.chmod(0o755)
 
     header = initial["header"]
-    argv = ["./cosmology-box", "--threads", str(resources["cpus"]), "--initial-forces", "initial.csv",
+    argv = ["./cosmology-box", "--threads", str(resources["cpus"]), *switches, "--initial-forces", "initial.csv",
             str(header["box_length"]), str(selection["side"]),
             *(str(header[name]) for name in ("omega_m", "hubble_today", "gravitational_constant", "scale_factor")),
             *(str(value) for value in selection["offset"])]

@@ -50,6 +50,10 @@ def reference_force(body, split, plan, targets, ids, positions, units):
             or observation["g_unit"] != units or not 0 <= observation["tail_bound_normalized"] <= plan["tail_limit"]
             or not math.isfinite(observation["minimum_target_distance"]) or observation["minimum_target_distance"] <= 0):
         raise ValueError("different resolved Ewald reference")
+    profile = plan.get("force_profile")
+    if profile and observation["minimum_target_distance"] <= (
+            profile["softening_spline_radius_multiple"] * profile["softening_comoving_mpc_over_h"]):
+        raise ValueError("the point-force reference includes a target inside the spline radius")
     rows = observation["records"]
     result = np.asarray([row["force"] for row in rows])
     if ([row["id"] for row in rows] != ids[targets].tolist()
@@ -65,11 +69,23 @@ def native_force(report, packed, selection, plan, initial, ids, masses, position
     if (report["schema"] != "openmhd-c1-pm-force-snapshot-v1" or report["complete"] is not True
             or report["returncode"] != 0 or report["timed_out"] is not False
             or report["output"] != pin(packed) or report["raw"] != pin(raw)
-            or case["source"] != plan["capture_source"] or case["native_source"] != plan["reference_source"]
+            or case["source"] != plan["capture_source"]
+            or case["native_source"] != plan.get("native_source", plan["reference_source"])
+            or case.get("force_profile") != plan.get("force_profile")
             or case["initial"] != plan["initial"] or case["csv"] != plan["csv"]
             or case["binary"] != plan["binary"] or case["build"] != plan["build"]
             or case["particles"] != len(ids) or case["selection"] != selection):
         raise ValueError("different complete native force capture")
+    profile = plan.get("force_profile")
+    switches = ["--gaussian-split", str(profile["softening_comoving_mpc_over_h"])] if profile else []
+    expected_args = [
+        "./cosmology-box", "--threads", str(selection["resources"]["cpus"]), *switches,
+        "--initial-forces", "initial.csv", str(initial["box_length"]), str(selection["side"]),
+        *(str(initial[key]) for key in ("omega_m", "hubble_today", "gravitational_constant", "scale_factor")),
+        *(str(value) for value in selection["offset"]),
+    ]
+    if report["argv"] != expected_args:
+        raise ValueError("different native force command")
     length = initial["box_length"]
     shift = (length / selection["side"]) * np.asarray(selection["offset"])
     actual, forces = force_columns(raw, ids, masses)
@@ -127,11 +143,26 @@ def review(root):
                                ewald={name: compare_vector(value[targets], references[-1], sample_weights)
                                       for name, value in phased.items()})
     coarse, fine = protocol["sides"]
-    return dict(schema="openmhd-c1-same-snapshot-force-review-v1", input=plan, particles=len(ids),
-                targets=len(targets), reference=reference_pair, reference_passed=reference_passed, grids=grids,
-                mesh_change=compare_vector(origins[coarse], origins[fine], weights),
-                controls_passed=reference_passed and all(g["whole_cell_passed"] for g in grids.values()),
-                milestone_qualification=False)
+    mesh_change = compare_vector(origins[coarse], origins[fine], weights)
+    report = dict(schema="openmhd-c1-same-snapshot-force-review-v1", input=plan, particles=len(ids),
+                  targets=len(targets), reference=reference_pair, reference_passed=reference_passed, grids=grids,
+                  mesh_change=mesh_change,
+                  controls_passed=reference_passed and all(g["whole_cell_passed"] for g in grids.values()),
+                  milestone_qualification=False)
+    if plan.get("force_profile") is not None:
+        candidate = json.loads(bodies["candidate.json"])
+        if (candidate["schema"] != "openmhd-c1-gaussian-split-validation-v1"
+                or candidate["force_profile"] != plan["force_profile"]):
+            raise ValueError("different registered candidate force limits")
+        checks = dict(controls=report["controls_passed"],
+                      grid_pair=mesh_change["relative_residual"] <= candidate["max_grid_pair_relative_rms"])
+        for side, grid in grids.items():
+            checks[side + "-half-cell"] = grid["half_cell"]["relative_residual"] <= candidate["max_half_cell_shift_relative_rms"]
+            for phase in ("origin", "half"):
+                checks[side + "-ewald-" + phase] = (
+                    grid["ewald"][phase]["relative_residual"] <= candidate["max_relative_rms_on_each_ewald_sample"])
+        report["candidate"] = dict(checks=checks, passed=all(checks.values()))
+    return report
 
 
 if __name__ == "__main__":
