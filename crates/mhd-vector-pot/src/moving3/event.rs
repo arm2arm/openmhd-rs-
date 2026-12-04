@@ -420,7 +420,7 @@ mod tests {
         let velocities = sites.iter().map(|site| (site.id, [0.; 3])).collect();
         let clock = DyadicClock3::new(0., 0.25, 1.).unwrap();
         let limits = CertifiedEventLimits3 {
-            max_owner_images: 2_000,
+            max_owner_images: 100_000,
             topology: FaceTopologyLimits3 {
                 fraction_bits: 60,
                 max_minors: 120_000,
