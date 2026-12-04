@@ -1829,6 +1829,11 @@ the physical step. Run all six matched first steps and both boosts for
 each wave through the same independent review and state limits. A
 passing first-step result would release a separate full-window test.
 
+The first build passed formatting and failed strict Clippy because the
+restart test module needed the face-reconstruction enum import. The
+test import was corrected for a fresh build. [Original build and passing
+Python reader receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-face-build-334949d749/verification.json).
+
 The coupled build passed the three exact controls, including first-step
 restart and the original Cartesian root. The independent physical reader
 passed its import and rejects a trajectory that loses the deformation

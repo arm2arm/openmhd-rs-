@@ -431,7 +431,7 @@ impl FrozenEventBranch3<'_> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::benchmarks::oblique3::ObliqueWave3;
+    use crate::{benchmarks::oblique3::ObliqueWave3, moving3::FaceReconstruction3};
     use moving_mesh::parallel::partition::EntityId;
     use moving_mesh::three_d::{Boundary3, Image3};
 
