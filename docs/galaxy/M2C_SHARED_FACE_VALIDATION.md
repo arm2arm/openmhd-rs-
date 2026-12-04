@@ -181,3 +181,9 @@ All twelve REANA comparisons passed the sensitivity test. Across the 36 operator
 | xyz | Cell least squares | 0.18584 | 0.24733 | 0.22541 |
 | xyz | Arithmetic face | 0.20204 | 0.29117 | 0.29142 |
 | xyz | Limited face | 0.28282 | 0.35881 | 0.24602 |
+
+### Finer-grid diagnostic
+
+Extend the 2.5-width cubic comparison to a separately named 16³, 32³ and 64³ ladder to measure the resolved cutoff transition. Keep the same seed, support radius in cell widths, weights, polynomial degree, existing 16³ and 32³ cubic outputs, and imposed mean. At 64³ evaluate the independent surface and volume references for both potentials before the four new fit cases. Bind generator words, actual cell centres and face metrics as in the original comparison. Allocate two CPUs, 16 GiB and up to three hours for each reference, and two CPUs, 16 GiB and up to 30 minutes for each fit. Run each selection independently on REANA.
+
+Use the original numerical limits and report the two adjacent orders and the finest-three fit for each potential and sampling. Record the three raw divergence series and the analytic reference on the same grids. The separately reported 8³–32³ verdicts remain the original CF-SPACE evidence.

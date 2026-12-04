@@ -55,7 +55,7 @@ fn run(input: &[u8], operator: &str, support: &str) -> Result<Vec<u8>> {
         return Err("unknown field input schema".into());
     }
     let count = reader.usize()?;
-    if !(1..=32768).contains(&count) {
+    if !(1..=64usize.pow(3)).contains(&count) {
         return Err("cell count".into());
     }
     let domain = Domain3 {

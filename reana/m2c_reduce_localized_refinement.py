@@ -84,30 +84,32 @@ def compare(folder, manifest, monomial, n, operator, support):
 
 def main(folder, output, selection="registered"):
     supports = {"registered": ("rings", "metric"), "compact": ("compact-metric",),
-                "cubic": ("cubic-compact-metric",), "cubic-2p25": ("cubic-2p25-metric",)}
+                "cubic": ("cubic-compact-metric",), "cubic-2p25": ("cubic-2p25-metric",),
+                "cubic-64": ("cubic-compact-metric",)}
     require(selection in supports, "registered reduction selection")
+    levels = (16, 32, 64) if selection == "cubic-64" else RESOLUTIONS
     profiles = tuple(product(("point", "shared"), supports[selection]))
     folder, output = Path(folder), Path(output)
     manifest = json.loads((folder / "inventory.json").read_bytes())
-    all_tags = {f"{monomial}-n{n}-reference" for monomial, n in product(MONOMIALS, RESOLUTIONS)}
+    all_tags = {f"{monomial}-n{n}-reference" for monomial, n in product(MONOMIALS, levels)}
     all_tags.update(f"{monomial}-n{n}-{operator}-{support}"
-                    for monomial, n, (operator, support) in product(MONOMIALS, RESOLUTIONS, profiles))
+                    for monomial, n, (operator, support) in product(MONOMIALS, levels, profiles))
     require(set(manifest) == all_tags and len({UUID(row["uuid"]) for row in manifest.values()}) == len(all_tags),
             "complete independent reference and profile workflow inventory")
     ladders = {}
     for monomial, (operator, support) in product(MONOMIALS, profiles):
-        levels = [compare(folder, manifest, monomial, n, operator, support) for n in RESOLUTIONS]
-        error = [x["physical_l1"] for x in levels]
-        slope = float(np.polyfit(-np.log(RESOLUTIONS), np.log(error), 1)[0])
-        decrease = {k: all(left["rms"][k] > right["rms"][k] for left,right in zip(levels, levels[1:]))
+        measured = [compare(folder, manifest, monomial, n, operator, support) for n in levels]
+        error = [x["physical_l1"] for x in measured]
+        slope = float(np.polyfit(-np.log(levels), np.log(error), 1)[0])
+        decrease = {k: all(left["rms"][k] > right["rms"][k] for left,right in zip(measured, measured[1:]))
                     for k in DIVERGENCES}
-        checks = dict(reference=all(row["reference_uncertainty"] <= 1e-5 for row in levels),
-                      order=slope >= 1.8, relative_l1=levels[-1]["normalized_l1"] <= 0.1,
-                      shared_face_sum=all(row["signed_shared_face_sum"] <= 1e-12 for row in levels),
+        checks = dict(reference=all(row["reference_uncertainty"] <= 1e-5 for row in measured),
+                      order=slope >= 1.8, relative_l1=measured[-1]["normalized_l1"] <= 0.1,
+                      shared_face_sum=all(row["signed_shared_face_sum"] <= 1e-12 for row in measured),
                       divergence=all(decrease.values()))
         if operator == "shared":
-            checks["mean"] = all(row["scaled_mean_error"] <= 1e-9 for row in levels)
-        ladders[f"{monomial}-{operator}-{support}"] = dict(levels=levels, slope=slope,
+            checks["mean"] = all(row["scaled_mean_error"] <= 1e-9 for row in measured)
+        ladders[f"{monomial}-{operator}-{support}"] = dict(levels=measured, slope=slope,
                                                             decreasing_rms=decrease, checks=checks,
                                                             passed=all(checks.values()))
     report = dict(schema="openmhd.m2c.localized-refinement-reduction.v1", ladders=ladders,

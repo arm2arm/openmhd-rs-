@@ -35,7 +35,7 @@ B_SCALE = 1 / SUPPORT
 
 def get_geometry(selection):
     n, family = selection["n"], selection["mesh"]
-    if n not in (8, 16, 32) or family not in ("seed1", "seed2", "seed3"):
+    if n not in (8, 16, 32, 64) or family not in ("seed1", "seed2", "seed3"):
         raise ValueError("unregistered localized mesh")
     literal = gzip.decompress(Path("generator-words.gz").read_bytes())
     generators = np.frombuffer(literal, dtype="<f8").reshape(n**3, 3)
