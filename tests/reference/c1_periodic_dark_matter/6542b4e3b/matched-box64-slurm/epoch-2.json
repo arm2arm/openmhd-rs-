@@ -1,0 +1,5421 @@
+{
+  "halo_tests": null,
+  "haloes": {
+    "gadget-base": {
+      "bins": {
+        "1024": {
+          "density_per_log_mass": 0.0,
+          "groups": 0,
+          "high": 2048,
+          "low": 1024
+        },
+        "128": {
+          "density_per_log_mass": 5.1937021472002684e-05,
+          "groups": 36,
+          "high": 256,
+          "low": 128
+        },
+        "2048": {
+          "density_per_log_mass": 0.0,
+          "groups": 0,
+          "high": 4096,
+          "low": 2048
+        },
+        "256": {
+          "density_per_log_mass": 2.885390081777927e-05,
+          "groups": 20,
+          "high": 512,
+          "low": 256
+        },
+        "4096": {
+          "density_per_log_mass": 0.0,
+          "groups": 0,
+          "high": 262145,
+          "low": 4096
+        },
+        "512": {
+          "density_per_log_mass": 1.0098865286222745e-05,
+          "groups": 7,
+          "high": 1024,
+          "low": 512
+        },
+        "64": {
+          "density_per_log_mass": 0.0002005346106835659,
+          "groups": 139,
+          "high": 128,
+          "low": 64
+        }
+      },
+      "linking_length": 0.31250000000000006,
+      "retained_groups": [
+        {
+          "leader": 50237,
+          "mass": 29830.18295854409,
+          "particles": 915
+        },
+        {
+          "leader": 5825,
+          "mass": 22005.87267433576,
+          "particles": 675
+        },
+        {
+          "leader": 158551,
+          "mass": 20995.23259595885,
+          "particles": 644
+        },
+        {
+          "leader": 81131,
+          "mass": 20017.193810432807,
+          "particles": 614
+        },
+        {
+          "leader": 1,
+          "mass": 19169.560196310238,
+          "particles": 588
+        },
+        {
+          "leader": 130620,
+          "mass": 18876.148560652426,
+          "particles": 579
+        },
+        {
+          "leader": 46865,
+          "mass": 18745.743389248953,
+          "particles": 575
+        },
+        {
+          "leader": 165979,
+          "mass": 16496.254182539058,
+          "particles": 506
+        },
+        {
+          "leader": 15044,
+          "mass": 14670.58178289045,
+          "particles": 450
+        },
+        {
+          "leader": 67157,
+          "mass": 14474.97402578524,
+          "particles": 444
+        },
+        {
+          "leader": 119392,
+          "mass": 14344.568854381769,
+          "particles": 440
+        },
+        {
+          "leader": 99469,
+          "mass": 13659.94170451354,
+          "particles": 419
+        },
+        {
+          "leader": 1397,
+          "mass": 13301.327483153991,
+          "particles": 408
+        },
+        {
+          "leader": 24773,
+          "mass": 12681.902918987498,
+          "particles": 389
+        },
+        {
+          "leader": 104919,
+          "mass": 11671.262840610589,
+          "particles": 358
+        },
+        {
+          "leader": 36319,
+          "mass": 11475.65508350538,
+          "particles": 352
+        },
+        {
+          "leader": 97196,
+          "mass": 10073.799490918054,
+          "particles": 309
+        },
+        {
+          "leader": 35489,
+          "mass": 9584.780098155034,
+          "particles": 294
+        },
+        {
+          "leader": 142373,
+          "mass": 9584.780098155034,
+          "particles": 294
+        },
+        {
+          "leader": 124896,
+          "mass": 9552.178805304166,
+          "particles": 293
+        },
+        {
+          "leader": 141484,
+          "mass": 9389.172341049825,
+          "particles": 288
+        },
+        {
+          "leader": 3347,
+          "mass": 9193.564583944617,
+          "particles": 282
+        },
+        {
+          "leader": 226509,
+          "mass": 9128.36199824288,
+          "particles": 280
+        },
+        {
+          "leader": 160789,
+          "mass": 9063.159412541145,
+          "particles": 278
+        },
+        {
+          "leader": 75089,
+          "mass": 8606.741312628992,
+          "particles": 264
+        },
+        {
+          "leader": 186552,
+          "mass": 8574.140019778124,
+          "particles": 263
+        },
+        {
+          "leader": 137910,
+          "mass": 8476.33614122552,
+          "particles": 260
+        },
+        {
+          "leader": 184748,
+          "mass": 7987.3167484625055,
+          "particles": 245
+        },
+        {
+          "leader": 3843,
+          "mass": 7041.8792557873585,
+          "particles": 216
+        },
+        {
+          "leader": 202158,
+          "mass": 7009.277962936491,
+          "particles": 215
+        },
+        {
+          "leader": 88926,
+          "mass": 6944.075377234757,
+          "particles": 213
+        },
+        {
+          "leader": 161085,
+          "mass": 6846.271498682156,
+          "particles": 210
+        },
+        {
+          "leader": 28,
+          "mass": 6715.866327278687,
+          "particles": 206
+        },
+        {
+          "leader": 198640,
+          "mass": 6683.26503442782,
+          "particles": 205
+        },
+        {
+          "leader": 154405,
+          "mass": 6552.859863024351,
+          "particles": 201
+        },
+        {
+          "leader": 117476,
+          "mass": 6455.05598447175,
+          "particles": 198
+        },
+        {
+          "leader": 145760,
+          "mass": 6422.454691620883,
+          "particles": 197
+        },
+        {
+          "leader": 213590,
+          "mass": 6422.454691620883,
+          "particles": 197
+        },
+        {
+          "leader": 176309,
+          "mass": 6324.650813068281,
+          "particles": 194
+        },
+        {
+          "leader": 205802,
+          "mass": 6324.650813068281,
+          "particles": 194
+        },
+        {
+          "leader": 54605,
+          "mass": 6259.448227366547,
+          "particles": 192
+        },
+        {
+          "leader": 191241,
+          "mass": 5835.631420305274,
+          "particles": 179
+        },
+        {
+          "leader": 150787,
+          "mass": 5770.42883460354,
+          "particles": 177
+        },
+        {
+          "leader": 167456,
+          "mass": 5737.827541752673,
+          "particles": 176
+        },
+        {
+          "leader": 190310,
+          "mass": 5509.618491796603,
+          "particles": 169
+        },
+        {
+          "leader": 76343,
+          "mass": 5444.415906094869,
+          "particles": 167
+        },
+        {
+          "leader": 206052,
+          "mass": 5379.213320393134,
+          "particles": 165
+        },
+        {
+          "leader": 177451,
+          "mass": 5346.612027542267,
+          "particles": 164
+        },
+        {
+          "leader": 300,
+          "mass": 5314.0107346914,
+          "particles": 163
+        },
+        {
+          "leader": 35857,
+          "mass": 5020.599099033596,
+          "particles": 154
+        },
+        {
+          "leader": 31651,
+          "mass": 4987.997806182729,
+          "particles": 153
+        },
+        {
+          "leader": 36056,
+          "mass": 4890.193927630127,
+          "particles": 150
+        },
+        {
+          "leader": 211672,
+          "mass": 4890.193927630127,
+          "particles": 150
+        },
+        {
+          "leader": 56505,
+          "mass": 4857.59263477926,
+          "particles": 149
+        },
+        {
+          "leader": 62512,
+          "mass": 4857.59263477926,
+          "particles": 149
+        },
+        {
+          "leader": 72888,
+          "mass": 4661.984877674057,
+          "particles": 143
+        },
+        {
+          "leader": 21898,
+          "mass": 4596.782291972323,
+          "particles": 141
+        },
+        {
+          "leader": 152419,
+          "mass": 4596.782291972323,
+          "particles": 141
+        },
+        {
+          "leader": 11530,
+          "mass": 4564.180999121456,
+          "particles": 140
+        },
+        {
+          "leader": 54934,
+          "mass": 4564.180999121456,
+          "particles": 140
+        },
+        {
+          "leader": 147108,
+          "mass": 4531.579706270589,
+          "particles": 139
+        },
+        {
+          "leader": 51932,
+          "mass": 4270.769363463652,
+          "particles": 131
+        },
+        {
+          "leader": 127051,
+          "mass": 4205.566777761917,
+          "particles": 129
+        },
+        {
+          "leader": 99878,
+          "mass": 4107.762899209316,
+          "particles": 126
+        },
+        {
+          "leader": 969,
+          "mass": 4075.1616063584484,
+          "particles": 125
+        },
+        {
+          "leader": 72227,
+          "mass": 4075.1616063584484,
+          "particles": 125
+        },
+        {
+          "leader": 79691,
+          "mass": 4075.1616063584484,
+          "particles": 125
+        },
+        {
+          "leader": 130427,
+          "mass": 4009.959020656713,
+          "particles": 123
+        },
+        {
+          "leader": 206386,
+          "mass": 4009.959020656713,
+          "particles": 123
+        },
+        {
+          "leader": 54138,
+          "mass": 3977.3577278058456,
+          "particles": 122
+        },
+        {
+          "leader": 178615,
+          "mass": 3977.3577278058456,
+          "particles": 122
+        },
+        {
+          "leader": 72536,
+          "mass": 3912.1551421041104,
+          "particles": 120
+        },
+        {
+          "leader": 76724,
+          "mass": 3814.3512635515076,
+          "particles": 117
+        },
+        {
+          "leader": 142754,
+          "mass": 3781.74997070064,
+          "particles": 116
+        },
+        {
+          "leader": 743,
+          "mass": 3749.1486778497724,
+          "particles": 115
+        },
+        {
+          "leader": 136674,
+          "mass": 3716.547384998905,
+          "particles": 114
+        },
+        {
+          "leader": 231385,
+          "mass": 3716.547384998905,
+          "particles": 114
+        },
+        {
+          "leader": 231507,
+          "mass": 3683.946092148037,
+          "particles": 113
+        },
+        {
+          "leader": 4168,
+          "mass": 3651.3447992971696,
+          "particles": 112
+        },
+        {
+          "leader": 152662,
+          "mass": 3651.3447992971696,
+          "particles": 112
+        },
+        {
+          "leader": 618,
+          "mass": 3618.743506446302,
+          "particles": 111
+        },
+        {
+          "leader": 26572,
+          "mass": 3618.743506446302,
+          "particles": 111
+        },
+        {
+          "leader": 31828,
+          "mass": 3553.540920744567,
+          "particles": 109
+        },
+        {
+          "leader": 99849,
+          "mass": 3553.540920744567,
+          "particles": 109
+        },
+        {
+          "leader": 105269,
+          "mass": 3553.540920744567,
+          "particles": 109
+        },
+        {
+          "leader": 182644,
+          "mass": 3553.540920744567,
+          "particles": 109
+        },
+        {
+          "leader": 34239,
+          "mass": 3455.737042191964,
+          "particles": 106
+        },
+        {
+          "leader": 150115,
+          "mass": 3455.737042191964,
+          "particles": 106
+        },
+        {
+          "leader": 874,
+          "mass": 3423.1357493410965,
+          "particles": 105
+        },
+        {
+          "leader": 12869,
+          "mass": 3423.1357493410965,
+          "particles": 105
+        },
+        {
+          "leader": 14514,
+          "mass": 3423.1357493410965,
+          "particles": 105
+        },
+        {
+          "leader": 226396,
+          "mass": 3423.1357493410965,
+          "particles": 105
+        },
+        {
+          "leader": 83157,
+          "mass": 3390.534456490229,
+          "particles": 104
+        },
+        {
+          "leader": 91498,
+          "mass": 3390.534456490229,
+          "particles": 104
+        },
+        {
+          "leader": 44304,
+          "mass": 3357.9331636393613,
+          "particles": 103
+        },
+        {
+          "leader": 158620,
+          "mass": 3357.9331636393613,
+          "particles": 103
+        },
+        {
+          "leader": 199825,
+          "mass": 3357.9331636393613,
+          "particles": 103
+        },
+        {
+          "leader": 3832,
+          "mass": 3325.3318707884937,
+          "particles": 102
+        },
+        {
+          "leader": 32774,
+          "mass": 3325.3318707884937,
+          "particles": 102
+        },
+        {
+          "leader": 40219,
+          "mass": 3260.1292850867585,
+          "particles": 100
+        },
+        {
+          "leader": 155274,
+          "mass": 3260.1292850867585,
+          "particles": 100
+        },
+        {
+          "leader": 72447,
+          "mass": 3227.527992235891,
+          "particles": 99
+        },
+        {
+          "leader": 99165,
+          "mass": 3227.527992235891,
+          "particles": 99
+        },
+        {
+          "leader": 109568,
+          "mass": 3227.527992235891,
+          "particles": 99
+        },
+        {
+          "leader": 85765,
+          "mass": 3194.9266993850233,
+          "particles": 98
+        },
+        {
+          "leader": 223219,
+          "mass": 3194.9266993850233,
+          "particles": 98
+        },
+        {
+          "leader": 2966,
+          "mass": 3162.3254065341557,
+          "particles": 97
+        },
+        {
+          "leader": 88394,
+          "mass": 3129.724113683288,
+          "particles": 96
+        },
+        {
+          "leader": 210909,
+          "mass": 3129.724113683288,
+          "particles": 96
+        },
+        {
+          "leader": 103269,
+          "mass": 3097.1228208324205,
+          "particles": 95
+        },
+        {
+          "leader": 196052,
+          "mass": 3097.1228208324205,
+          "particles": 95
+        },
+        {
+          "leader": 2609,
+          "mass": 3031.9202351306853,
+          "particles": 93
+        },
+        {
+          "leader": 128480,
+          "mass": 3031.9202351306853,
+          "particles": 93
+        },
+        {
+          "leader": 154217,
+          "mass": 3031.9202351306853,
+          "particles": 93
+        },
+        {
+          "leader": 83204,
+          "mass": 2966.71764942895,
+          "particles": 91
+        },
+        {
+          "leader": 139306,
+          "mass": 2966.71764942895,
+          "particles": 91
+        },
+        {
+          "leader": 197008,
+          "mass": 2966.71764942895,
+          "particles": 91
+        },
+        {
+          "leader": 16263,
+          "mass": 2934.1163565780826,
+          "particles": 90
+        },
+        {
+          "leader": 193252,
+          "mass": 2934.1163565780826,
+          "particles": 90
+        },
+        {
+          "leader": 409,
+          "mass": 2901.515063727215,
+          "particles": 89
+        },
+        {
+          "leader": 203355,
+          "mass": 2901.515063727215,
+          "particles": 89
+        },
+        {
+          "leader": 217553,
+          "mass": 2901.515063727215,
+          "particles": 89
+        },
+        {
+          "leader": 598,
+          "mass": 2868.9137708763474,
+          "particles": 88
+        },
+        {
+          "leader": 2776,
+          "mass": 2868.9137708763474,
+          "particles": 88
+        },
+        {
+          "leader": 72840,
+          "mass": 2868.9137708763474,
+          "particles": 88
+        },
+        {
+          "leader": 187885,
+          "mass": 2868.9137708763474,
+          "particles": 88
+        },
+        {
+          "leader": 76153,
+          "mass": 2836.31247802548,
+          "particles": 87
+        },
+        {
+          "leader": 79126,
+          "mass": 2803.711185174612,
+          "particles": 86
+        },
+        {
+          "leader": 205074,
+          "mass": 2803.711185174612,
+          "particles": 86
+        },
+        {
+          "leader": 5516,
+          "mass": 2771.1098923237446,
+          "particles": 85
+        },
+        {
+          "leader": 38852,
+          "mass": 2771.1098923237446,
+          "particles": 85
+        },
+        {
+          "leader": 76292,
+          "mass": 2771.1098923237446,
+          "particles": 85
+        },
+        {
+          "leader": 169127,
+          "mass": 2771.1098923237446,
+          "particles": 85
+        },
+        {
+          "leader": 40348,
+          "mass": 2738.508599472877,
+          "particles": 84
+        },
+        {
+          "leader": 178223,
+          "mass": 2738.508599472877,
+          "particles": 84
+        },
+        {
+          "leader": 226420,
+          "mass": 2738.508599472877,
+          "particles": 84
+        },
+        {
+          "leader": 229390,
+          "mass": 2738.508599472877,
+          "particles": 84
+        },
+        {
+          "leader": 162771,
+          "mass": 2705.9073066220094,
+          "particles": 83
+        },
+        {
+          "leader": 220868,
+          "mass": 2705.9073066220094,
+          "particles": 83
+        },
+        {
+          "leader": 179817,
+          "mass": 2673.306013771142,
+          "particles": 82
+        },
+        {
+          "leader": 183239,
+          "mass": 2673.306013771142,
+          "particles": 82
+        },
+        {
+          "leader": 220219,
+          "mass": 2673.306013771142,
+          "particles": 82
+        },
+        {
+          "leader": 223135,
+          "mass": 2673.306013771142,
+          "particles": 82
+        },
+        {
+          "leader": 5643,
+          "mass": 2640.704720920274,
+          "particles": 81
+        },
+        {
+          "leader": 14715,
+          "mass": 2640.704720920274,
+          "particles": 81
+        },
+        {
+          "leader": 82907,
+          "mass": 2640.704720920274,
+          "particles": 81
+        },
+        {
+          "leader": 165023,
+          "mass": 2640.704720920274,
+          "particles": 81
+        },
+        {
+          "leader": 188012,
+          "mass": 2640.704720920274,
+          "particles": 81
+        },
+        {
+          "leader": 231425,
+          "mass": 2640.704720920274,
+          "particles": 81
+        },
+        {
+          "leader": 125104,
+          "mass": 2608.1034280694066,
+          "particles": 80
+        },
+        {
+          "leader": 231289,
+          "mass": 2608.1034280694066,
+          "particles": 80
+        },
+        {
+          "leader": 6795,
+          "mass": 2575.502135218539,
+          "particles": 79
+        },
+        {
+          "leader": 234341,
+          "mass": 2575.502135218539,
+          "particles": 79
+        },
+        {
+          "leader": 239502,
+          "mass": 2575.502135218539,
+          "particles": 79
+        },
+        {
+          "leader": 28929,
+          "mass": 2542.9008423676714,
+          "particles": 78
+        },
+        {
+          "leader": 80569,
+          "mass": 2542.9008423676714,
+          "particles": 78
+        },
+        {
+          "leader": 152031,
+          "mass": 2542.9008423676714,
+          "particles": 78
+        },
+        {
+          "leader": 14289,
+          "mass": 2510.299549516804,
+          "particles": 77
+        },
+        {
+          "leader": 112940,
+          "mass": 2510.299549516804,
+          "particles": 77
+        },
+        {
+          "leader": 186990,
+          "mass": 2510.299549516804,
+          "particles": 77
+        },
+        {
+          "leader": 222063,
+          "mass": 2510.299549516804,
+          "particles": 77
+        },
+        {
+          "leader": 167249,
+          "mass": 2477.6982566659362,
+          "particles": 76
+        },
+        {
+          "leader": 189025,
+          "mass": 2477.6982566659362,
+          "particles": 76
+        },
+        {
+          "leader": 45834,
+          "mass": 2445.0969638150686,
+          "particles": 75
+        },
+        {
+          "leader": 48111,
+          "mass": 2445.0969638150686,
+          "particles": 75
+        },
+        {
+          "leader": 76418,
+          "mass": 2445.0969638150686,
+          "particles": 75
+        },
+        {
+          "leader": 175166,
+          "mass": 2445.0969638150686,
+          "particles": 75
+        },
+        {
+          "leader": 176780,
+          "mass": 2445.0969638150686,
+          "particles": 75
+        },
+        {
+          "leader": 109702,
+          "mass": 2412.495670964201,
+          "particles": 74
+        },
+        {
+          "leader": 235614,
+          "mass": 2412.495670964201,
+          "particles": 74
+        },
+        {
+          "leader": 198456,
+          "mass": 2379.8943781133335,
+          "particles": 73
+        },
+        {
+          "leader": 223997,
+          "mass": 2379.8943781133335,
+          "particles": 73
+        },
+        {
+          "leader": 32904,
+          "mass": 2347.293085262466,
+          "particles": 72
+        },
+        {
+          "leader": 80312,
+          "mass": 2347.293085262466,
+          "particles": 72
+        },
+        {
+          "leader": 113381,
+          "mass": 2347.293085262466,
+          "particles": 72
+        },
+        {
+          "leader": 195525,
+          "mass": 2347.293085262466,
+          "particles": 72
+        },
+        {
+          "leader": 43615,
+          "mass": 2314.6917924115983,
+          "particles": 71
+        },
+        {
+          "leader": 118066,
+          "mass": 2314.6917924115983,
+          "particles": 71
+        },
+        {
+          "leader": 161118,
+          "mass": 2314.6917924115983,
+          "particles": 71
+        },
+        {
+          "leader": 19533,
+          "mass": 2282.0904995607307,
+          "particles": 70
+        },
+        {
+          "leader": 87590,
+          "mass": 2282.0904995607307,
+          "particles": 70
+        },
+        {
+          "leader": 99932,
+          "mass": 2282.0904995607307,
+          "particles": 70
+        },
+        {
+          "leader": 123811,
+          "mass": 2282.0904995607307,
+          "particles": 70
+        },
+        {
+          "leader": 3394,
+          "mass": 2249.489206709863,
+          "particles": 69
+        },
+        {
+          "leader": 14166,
+          "mass": 2249.489206709863,
+          "particles": 69
+        },
+        {
+          "leader": 113093,
+          "mass": 2249.489206709863,
+          "particles": 69
+        },
+        {
+          "leader": 128814,
+          "mass": 2249.489206709863,
+          "particles": 69
+        },
+        {
+          "leader": 160843,
+          "mass": 2249.489206709863,
+          "particles": 69
+        },
+        {
+          "leader": 195196,
+          "mass": 2249.489206709863,
+          "particles": 69
+        },
+        {
+          "leader": 55130,
+          "mass": 2216.8879138589955,
+          "particles": 68
+        },
+        {
+          "leader": 1674,
+          "mass": 2184.286621008128,
+          "particles": 67
+        },
+        {
+          "leader": 11094,
+          "mass": 2184.286621008128,
+          "particles": 67
+        },
+        {
+          "leader": 36517,
+          "mass": 2184.286621008128,
+          "particles": 67
+        },
+        {
+          "leader": 145451,
+          "mass": 2184.286621008128,
+          "particles": 67
+        },
+        {
+          "leader": 211291,
+          "mass": 2151.6853281572603,
+          "particles": 66
+        },
+        {
+          "leader": 41606,
+          "mass": 2119.0840353063927,
+          "particles": 65
+        },
+        {
+          "leader": 152611,
+          "mass": 2119.0840353063927,
+          "particles": 65
+        },
+        {
+          "leader": 235505,
+          "mass": 2119.0840353063927,
+          "particles": 65
+        },
+        {
+          "leader": 240139,
+          "mass": 2119.0840353063927,
+          "particles": 65
+        },
+        {
+          "leader": 78577,
+          "mass": 2086.482742455525,
+          "particles": 64
+        },
+        {
+          "leader": 135424,
+          "mass": 2086.482742455525,
+          "particles": 64
+        },
+        {
+          "leader": 143792,
+          "mass": 2086.482742455525,
+          "particles": 64
+        }
+      ],
+      "total_groups": 163100
+    },
+    "gadget-force": {
+      "bins": {
+        "1024": {
+          "density_per_log_mass": 0.0,
+          "groups": 0,
+          "high": 2048,
+          "low": 1024
+        },
+        "128": {
+          "density_per_log_mass": 5.91504966764475e-05,
+          "groups": 41,
+          "high": 256,
+          "low": 128
+        },
+        "2048": {
+          "density_per_log_mass": 0.0,
+          "groups": 0,
+          "high": 4096,
+          "low": 2048
+        },
+        "256": {
+          "density_per_log_mass": 2.452581569511238e-05,
+          "groups": 17,
+          "high": 512,
+          "low": 256
+        },
+        "4096": {
+          "density_per_log_mass": 0.0,
+          "groups": 0,
+          "high": 262145,
+          "low": 4096
+        },
+        "512": {
+          "density_per_log_mass": 1.0098865286222745e-05,
+          "groups": 7,
+          "high": 1024,
+          "low": 512
+        },
+        "64": {
+          "density_per_log_mass": 0.00019043574539734316,
+          "groups": 132,
+          "high": 128,
+          "low": 64
+        }
+      },
+      "linking_length": 0.31250000000000006,
+      "retained_groups": [
+        {
+          "leader": 50237,
+          "mass": 29601.973908588014,
+          "particles": 908
+        },
+        {
+          "leader": 5825,
+          "mass": 22560.094652800515,
+          "particles": 692
+        },
+        {
+          "leader": 81130,
+          "mass": 20636.6183745993,
+          "particles": 633
+        },
+        {
+          "leader": 158551,
+          "mass": 20180.200274687148,
+          "particles": 619
+        },
+        {
+          "leader": 46863,
+          "mass": 19658.57958907326,
+          "particles": 603
+        },
+        {
+          "leader": 130620,
+          "mass": 18973.95243920503,
+          "particles": 582
+        },
+        {
+          "leader": 1,
+          "mass": 18908.749853503294,
+          "particles": 580
+        },
+        {
+          "leader": 24773,
+          "mass": 15126.999882802602,
+          "particles": 464
+        },
+        {
+          "leader": 165979,
+          "mass": 14898.790832846526,
+          "particles": 457
+        },
+        {
+          "leader": 15044,
+          "mass": 14800.986954293921,
+          "particles": 454
+        },
+        {
+          "leader": 67156,
+          "mass": 14735.784368592185,
+          "particles": 452
+        },
+        {
+          "leader": 119327,
+          "mass": 14507.575318636109,
+          "particles": 445
+        },
+        {
+          "leader": 99469,
+          "mass": 12844.909383241838,
+          "particles": 394
+        },
+        {
+          "leader": 1397,
+          "mass": 12486.29516188229,
+          "particles": 383
+        },
+        {
+          "leader": 104919,
+          "mass": 11834.269304864929,
+          "particles": 363
+        },
+        {
+          "leader": 36319,
+          "mass": 11410.452497803644,
+          "particles": 350
+        },
+        {
+          "leader": 97196,
+          "mass": 10236.805955172395,
+          "particles": 314
+        },
+        {
+          "leader": 35489,
+          "mass": 10106.400783768922,
+          "particles": 310
+        },
+        {
+          "leader": 142436,
+          "mass": 9715.185269558506,
+          "particles": 298
+        },
+        {
+          "leader": 226509,
+          "mass": 9323.96975534809,
+          "particles": 286
+        },
+        {
+          "leader": 3347,
+          "mass": 9258.767169646353,
+          "particles": 284
+        },
+        {
+          "leader": 141484,
+          "mass": 9193.564583944617,
+          "particles": 282
+        },
+        {
+          "leader": 79183,
+          "mass": 8965.35553398854,
+          "particles": 275
+        },
+        {
+          "leader": 124895,
+          "mass": 8769.747776883332,
+          "particles": 269
+        },
+        {
+          "leader": 161113,
+          "mass": 8150.323212716841,
+          "particles": 250
+        },
+        {
+          "leader": 137910,
+          "mass": 8019.918041313373,
+          "particles": 246
+        },
+        {
+          "leader": 186551,
+          "mass": 8019.918041313373,
+          "particles": 246
+        },
+        {
+          "leader": 184748,
+          "mass": 7759.107698506436,
+          "particles": 238
+        },
+        {
+          "leader": 160956,
+          "mass": 7367.89218429603,
+          "particles": 226
+        },
+        {
+          "leader": 3777,
+          "mass": 7302.689598594296,
+          "particles": 224
+        },
+        {
+          "leader": 202158,
+          "mass": 6976.676670085624,
+          "particles": 214
+        },
+        {
+          "leader": 30,
+          "mass": 6878.872791533023,
+          "particles": 211
+        },
+        {
+          "leader": 88926,
+          "mass": 6813.6702058312885,
+          "particles": 209
+        },
+        {
+          "leader": 198640,
+          "mass": 6748.467620129554,
+          "particles": 207
+        },
+        {
+          "leader": 205802,
+          "mass": 6618.062448726086,
+          "particles": 203
+        },
+        {
+          "leader": 117476,
+          "mass": 6455.05598447175,
+          "particles": 198
+        },
+        {
+          "leader": 154405,
+          "mass": 6455.05598447175,
+          "particles": 198
+        },
+        {
+          "leader": 54606,
+          "mass": 6389.853398770016,
+          "particles": 196
+        },
+        {
+          "leader": 213590,
+          "mass": 6389.853398770016,
+          "particles": 196
+        },
+        {
+          "leader": 176309,
+          "mass": 6259.448227366547,
+          "particles": 192
+        },
+        {
+          "leader": 167456,
+          "mass": 5705.226248901806,
+          "particles": 175
+        },
+        {
+          "leader": 149667,
+          "mass": 5672.624956050939,
+          "particles": 174
+        },
+        {
+          "leader": 239,
+          "mass": 5574.821077498337,
+          "particles": 171
+        },
+        {
+          "leader": 150787,
+          "mass": 5542.21978464747,
+          "particles": 170
+        },
+        {
+          "leader": 191241,
+          "mass": 5509.618491796603,
+          "particles": 169
+        },
+        {
+          "leader": 76343,
+          "mass": 5314.0107346914,
+          "particles": 163
+        },
+        {
+          "leader": 190315,
+          "mass": 5216.206856138799,
+          "particles": 160
+        },
+        {
+          "leader": 36056,
+          "mass": 5118.402977586197,
+          "particles": 157
+        },
+        {
+          "leader": 62512,
+          "mass": 5020.599099033596,
+          "particles": 154
+        },
+        {
+          "leader": 35857,
+          "mass": 4824.991341928393,
+          "particles": 148
+        },
+        {
+          "leader": 31650,
+          "mass": 4792.390049077526,
+          "particles": 147
+        },
+        {
+          "leader": 56505,
+          "mass": 4792.390049077526,
+          "particles": 147
+        },
+        {
+          "leader": 11530,
+          "mass": 4727.187463375792,
+          "particles": 145
+        },
+        {
+          "leader": 51932,
+          "mass": 4727.187463375792,
+          "particles": 145
+        },
+        {
+          "leader": 72888,
+          "mass": 4661.984877674057,
+          "particles": 143
+        },
+        {
+          "leader": 211671,
+          "mass": 4596.782291972323,
+          "particles": 141
+        },
+        {
+          "leader": 152419,
+          "mass": 4531.579706270589,
+          "particles": 139
+        },
+        {
+          "leader": 206052,
+          "mass": 4531.579706270589,
+          "particles": 139
+        },
+        {
+          "leader": 969,
+          "mass": 4498.978413419722,
+          "particles": 138
+        },
+        {
+          "leader": 742,
+          "mass": 4466.3771205688545,
+          "particles": 137
+        },
+        {
+          "leader": 79691,
+          "mass": 4433.775827717987,
+          "particles": 136
+        },
+        {
+          "leader": 147108,
+          "mass": 4401.17453486712,
+          "particles": 135
+        },
+        {
+          "leader": 21898,
+          "mass": 4368.573242016253,
+          "particles": 134
+        },
+        {
+          "leader": 127051,
+          "mass": 4335.971949165386,
+          "particles": 133
+        },
+        {
+          "leader": 54934,
+          "mass": 4172.96548491105,
+          "particles": 128
+        },
+        {
+          "leader": 174711,
+          "mass": 4107.762899209316,
+          "particles": 126
+        },
+        {
+          "leader": 231507,
+          "mass": 4075.1616063584484,
+          "particles": 125
+        },
+        {
+          "leader": 99879,
+          "mass": 4042.5603135075808,
+          "particles": 124
+        },
+        {
+          "leader": 54138,
+          "mass": 4009.959020656713,
+          "particles": 123
+        },
+        {
+          "leader": 68321,
+          "mass": 4009.959020656713,
+          "particles": 123
+        },
+        {
+          "leader": 177451,
+          "mass": 4009.959020656713,
+          "particles": 123
+        },
+        {
+          "leader": 186925,
+          "mass": 3912.1551421041104,
+          "particles": 120
+        },
+        {
+          "leader": 203355,
+          "mass": 3879.553849253243,
+          "particles": 119
+        },
+        {
+          "leader": 136674,
+          "mass": 3846.952556402375,
+          "particles": 118
+        },
+        {
+          "leader": 231385,
+          "mass": 3846.952556402375,
+          "particles": 118
+        },
+        {
+          "leader": 26572,
+          "mass": 3749.1486778497724,
+          "particles": 115
+        },
+        {
+          "leader": 44304,
+          "mass": 3749.1486778497724,
+          "particles": 115
+        },
+        {
+          "leader": 199825,
+          "mass": 3749.1486778497724,
+          "particles": 115
+        },
+        {
+          "leader": 4168,
+          "mass": 3683.946092148037,
+          "particles": 113
+        },
+        {
+          "leader": 31769,
+          "mass": 3683.946092148037,
+          "particles": 113
+        },
+        {
+          "leader": 182644,
+          "mass": 3683.946092148037,
+          "particles": 113
+        },
+        {
+          "leader": 88329,
+          "mass": 3618.743506446302,
+          "particles": 111
+        },
+        {
+          "leader": 196052,
+          "mass": 3618.743506446302,
+          "particles": 111
+        },
+        {
+          "leader": 618,
+          "mass": 3586.1422135954344,
+          "particles": 110
+        },
+        {
+          "leader": 76724,
+          "mass": 3586.1422135954344,
+          "particles": 110
+        },
+        {
+          "leader": 130427,
+          "mass": 3586.1422135954344,
+          "particles": 110
+        },
+        {
+          "leader": 14514,
+          "mass": 3553.540920744567,
+          "particles": 109
+        },
+        {
+          "leader": 150115,
+          "mass": 3553.540920744567,
+          "particles": 109
+        },
+        {
+          "leader": 3832,
+          "mass": 3520.9396278936993,
+          "particles": 108
+        },
+        {
+          "leader": 226396,
+          "mass": 3520.9396278936993,
+          "particles": 108
+        },
+        {
+          "leader": 105267,
+          "mass": 3488.3383350428317,
+          "particles": 107
+        },
+        {
+          "leader": 12870,
+          "mass": 3455.737042191964,
+          "particles": 106
+        },
+        {
+          "leader": 24711,
+          "mass": 3455.737042191964,
+          "particles": 106
+        },
+        {
+          "leader": 34239,
+          "mass": 3423.1357493410965,
+          "particles": 105
+        },
+        {
+          "leader": 83157,
+          "mass": 3423.1357493410965,
+          "particles": 105
+        },
+        {
+          "leader": 103070,
+          "mass": 3357.9331636393613,
+          "particles": 103
+        },
+        {
+          "leader": 158684,
+          "mass": 3325.3318707884937,
+          "particles": 102
+        },
+        {
+          "leader": 210909,
+          "mass": 3325.3318707884937,
+          "particles": 102
+        },
+        {
+          "leader": 109568,
+          "mass": 3292.730577937626,
+          "particles": 101
+        },
+        {
+          "leader": 142754,
+          "mass": 3292.730577937626,
+          "particles": 101
+        },
+        {
+          "leader": 152662,
+          "mass": 3292.730577937626,
+          "particles": 101
+        },
+        {
+          "leader": 229390,
+          "mass": 3260.1292850867585,
+          "particles": 100
+        },
+        {
+          "leader": 873,
+          "mass": 3227.527992235891,
+          "particles": 99
+        },
+        {
+          "leader": 2609,
+          "mass": 3227.527992235891,
+          "particles": 99
+        },
+        {
+          "leader": 72536,
+          "mass": 3194.9266993850233,
+          "particles": 98
+        },
+        {
+          "leader": 85765,
+          "mass": 3194.9266993850233,
+          "particles": 98
+        },
+        {
+          "leader": 103269,
+          "mass": 3194.9266993850233,
+          "particles": 98
+        },
+        {
+          "leader": 206387,
+          "mass": 3194.9266993850233,
+          "particles": 98
+        },
+        {
+          "leader": 40219,
+          "mass": 3162.3254065341557,
+          "particles": 97
+        },
+        {
+          "leader": 91498,
+          "mass": 3162.3254065341557,
+          "particles": 97
+        },
+        {
+          "leader": 223282,
+          "mass": 3162.3254065341557,
+          "particles": 97
+        },
+        {
+          "leader": 3029,
+          "mass": 3097.1228208324205,
+          "particles": 95
+        },
+        {
+          "leader": 72840,
+          "mass": 3097.1228208324205,
+          "particles": 95
+        },
+        {
+          "leader": 79127,
+          "mass": 3097.1228208324205,
+          "particles": 95
+        },
+        {
+          "leader": 128480,
+          "mass": 3064.521527981553,
+          "particles": 94
+        },
+        {
+          "leader": 155274,
+          "mass": 3064.521527981553,
+          "particles": 94
+        },
+        {
+          "leader": 197007,
+          "mass": 3064.521527981553,
+          "particles": 94
+        },
+        {
+          "leader": 103819,
+          "mass": 3031.9202351306853,
+          "particles": 93
+        },
+        {
+          "leader": 189024,
+          "mass": 2999.3189422798177,
+          "particles": 92
+        },
+        {
+          "leader": 40413,
+          "mass": 2966.71764942895,
+          "particles": 91
+        },
+        {
+          "leader": 76090,
+          "mass": 2966.71764942895,
+          "particles": 91
+        },
+        {
+          "leader": 231289,
+          "mass": 2966.71764942895,
+          "particles": 91
+        },
+        {
+          "leader": 193189,
+          "mass": 2934.1163565780826,
+          "particles": 90
+        },
+        {
+          "leader": 409,
+          "mass": 2868.9137708763474,
+          "particles": 88
+        },
+        {
+          "leader": 83204,
+          "mass": 2868.9137708763474,
+          "particles": 88
+        },
+        {
+          "leader": 139306,
+          "mass": 2868.9137708763474,
+          "particles": 88
+        },
+        {
+          "leader": 169127,
+          "mass": 2868.9137708763474,
+          "particles": 88
+        },
+        {
+          "leader": 239501,
+          "mass": 2868.9137708763474,
+          "particles": 88
+        },
+        {
+          "leader": 38852,
+          "mass": 2836.31247802548,
+          "particles": 87
+        },
+        {
+          "leader": 76292,
+          "mass": 2836.31247802548,
+          "particles": 87
+        },
+        {
+          "leader": 82907,
+          "mass": 2836.31247802548,
+          "particles": 87
+        },
+        {
+          "leader": 178223,
+          "mass": 2836.31247802548,
+          "particles": 87
+        },
+        {
+          "leader": 72509,
+          "mass": 2803.711185174612,
+          "particles": 86
+        },
+        {
+          "leader": 118066,
+          "mass": 2803.711185174612,
+          "particles": 86
+        },
+        {
+          "leader": 205074,
+          "mass": 2803.711185174612,
+          "particles": 86
+        },
+        {
+          "leader": 226420,
+          "mass": 2803.711185174612,
+          "particles": 86
+        },
+        {
+          "leader": 2776,
+          "mass": 2771.1098923237446,
+          "particles": 85
+        },
+        {
+          "leader": 162771,
+          "mass": 2771.1098923237446,
+          "particles": 85
+        },
+        {
+          "leader": 220867,
+          "mass": 2771.1098923237446,
+          "particles": 85
+        },
+        {
+          "leader": 87590,
+          "mass": 2738.508599472877,
+          "particles": 84
+        },
+        {
+          "leader": 187884,
+          "mass": 2738.508599472877,
+          "particles": 84
+        },
+        {
+          "leader": 5516,
+          "mass": 2705.9073066220094,
+          "particles": 83
+        },
+        {
+          "leader": 183241,
+          "mass": 2673.306013771142,
+          "particles": 82
+        },
+        {
+          "leader": 217617,
+          "mass": 2673.306013771142,
+          "particles": 82
+        },
+        {
+          "leader": 221999,
+          "mass": 2673.306013771142,
+          "particles": 82
+        },
+        {
+          "leader": 227455,
+          "mass": 2673.306013771142,
+          "particles": 82
+        },
+        {
+          "leader": 14715,
+          "mass": 2640.704720920274,
+          "particles": 81
+        },
+        {
+          "leader": 28929,
+          "mass": 2640.704720920274,
+          "particles": 81
+        },
+        {
+          "leader": 60884,
+          "mass": 2640.704720920274,
+          "particles": 81
+        },
+        {
+          "leader": 112940,
+          "mass": 2640.704720920274,
+          "particles": 81
+        },
+        {
+          "leader": 187885,
+          "mass": 2640.704720920274,
+          "particles": 81
+        },
+        {
+          "leader": 223135,
+          "mass": 2640.704720920274,
+          "particles": 81
+        },
+        {
+          "leader": 234341,
+          "mass": 2640.704720920274,
+          "particles": 81
+        },
+        {
+          "leader": 597,
+          "mass": 2608.1034280694066,
+          "particles": 80
+        },
+        {
+          "leader": 48111,
+          "mass": 2608.1034280694066,
+          "particles": 80
+        },
+        {
+          "leader": 80312,
+          "mass": 2575.502135218539,
+          "particles": 79
+        },
+        {
+          "leader": 195196,
+          "mass": 2575.502135218539,
+          "particles": 79
+        },
+        {
+          "leader": 152031,
+          "mass": 2542.9008423676714,
+          "particles": 78
+        },
+        {
+          "leader": 220219,
+          "mass": 2542.9008423676714,
+          "particles": 78
+        },
+        {
+          "leader": 80569,
+          "mass": 2510.299549516804,
+          "particles": 77
+        },
+        {
+          "leader": 14166,
+          "mass": 2477.6982566659362,
+          "particles": 76
+        },
+        {
+          "leader": 16263,
+          "mass": 2477.6982566659362,
+          "particles": 76
+        },
+        {
+          "leader": 76418,
+          "mass": 2477.6982566659362,
+          "particles": 76
+        },
+        {
+          "leader": 175166,
+          "mass": 2477.6982566659362,
+          "particles": 76
+        },
+        {
+          "leader": 43551,
+          "mass": 2445.0969638150686,
+          "particles": 75
+        },
+        {
+          "leader": 125104,
+          "mass": 2445.0969638150686,
+          "particles": 75
+        },
+        {
+          "leader": 167249,
+          "mass": 2445.0969638150686,
+          "particles": 75
+        },
+        {
+          "leader": 5644,
+          "mass": 2412.495670964201,
+          "particles": 74
+        },
+        {
+          "leader": 45897,
+          "mass": 2379.8943781133335,
+          "particles": 73
+        },
+        {
+          "leader": 143792,
+          "mass": 2379.8943781133335,
+          "particles": 73
+        },
+        {
+          "leader": 165023,
+          "mass": 2379.8943781133335,
+          "particles": 73
+        },
+        {
+          "leader": 179817,
+          "mass": 2379.8943781133335,
+          "particles": 73
+        },
+        {
+          "leader": 154217,
+          "mass": 2347.293085262466,
+          "particles": 72
+        },
+        {
+          "leader": 188256,
+          "mass": 2347.293085262466,
+          "particles": 72
+        },
+        {
+          "leader": 38933,
+          "mass": 2314.6917924115983,
+          "particles": 71
+        },
+        {
+          "leader": 55131,
+          "mass": 2314.6917924115983,
+          "particles": 71
+        },
+        {
+          "leader": 235614,
+          "mass": 2314.6917924115983,
+          "particles": 71
+        },
+        {
+          "leader": 195525,
+          "mass": 2282.0904995607307,
+          "particles": 70
+        },
+        {
+          "leader": 11094,
+          "mass": 2249.489206709863,
+          "particles": 69
+        },
+        {
+          "leader": 14289,
+          "mass": 2249.489206709863,
+          "particles": 69
+        },
+        {
+          "leader": 113093,
+          "mass": 2249.489206709863,
+          "particles": 69
+        },
+        {
+          "leader": 223997,
+          "mass": 2249.489206709863,
+          "particles": 69
+        },
+        {
+          "leader": 44043,
+          "mass": 2216.8879138589955,
+          "particles": 68
+        },
+        {
+          "leader": 103963,
+          "mass": 2216.8879138589955,
+          "particles": 68
+        },
+        {
+          "leader": 117477,
+          "mass": 2216.8879138589955,
+          "particles": 68
+        },
+        {
+          "leader": 464,
+          "mass": 2184.286621008128,
+          "particles": 67
+        },
+        {
+          "leader": 17865,
+          "mass": 2184.286621008128,
+          "particles": 67
+        },
+        {
+          "leader": 19533,
+          "mass": 2184.286621008128,
+          "particles": 67
+        },
+        {
+          "leader": 36517,
+          "mass": 2184.286621008128,
+          "particles": 67
+        },
+        {
+          "leader": 240139,
+          "mass": 2184.286621008128,
+          "particles": 67
+        },
+        {
+          "leader": 176780,
+          "mass": 2151.6853281572603,
+          "particles": 66
+        },
+        {
+          "leader": 41606,
+          "mass": 2119.0840353063927,
+          "particles": 65
+        },
+        {
+          "leader": 123811,
+          "mass": 2119.0840353063927,
+          "particles": 65
+        },
+        {
+          "leader": 134239,
+          "mass": 2119.0840353063927,
+          "particles": 65
+        },
+        {
+          "leader": 68886,
+          "mass": 2086.482742455525,
+          "particles": 64
+        },
+        {
+          "leader": 156363,
+          "mass": 2086.482742455525,
+          "particles": 64
+        },
+        {
+          "leader": 161118,
+          "mass": 2086.482742455525,
+          "particles": 64
+        }
+      ],
+      "total_groups": 162908
+    },
+    "gadget-time": {
+      "bins": {
+        "1024": {
+          "density_per_log_mass": 0.0,
+          "groups": 0,
+          "high": 2048,
+          "low": 1024
+        },
+        "128": {
+          "density_per_log_mass": 5.482241155378061e-05,
+          "groups": 38,
+          "high": 256,
+          "low": 128
+        },
+        "2048": {
+          "density_per_log_mass": 0.0,
+          "groups": 0,
+          "high": 4096,
+          "low": 2048
+        },
+        "256": {
+          "density_per_log_mass": 2.7411205776890304e-05,
+          "groups": 19,
+          "high": 512,
+          "low": 256
+        },
+        "4096": {
+          "density_per_log_mass": 0.0,
+          "groups": 0,
+          "high": 262145,
+          "low": 4096
+        },
+        "512": {
+          "density_per_log_mass": 1.0098865286222745e-05,
+          "groups": 7,
+          "high": 1024,
+          "low": 512
+        },
+        "64": {
+          "density_per_log_mass": 0.00019187844043823214,
+          "groups": 133,
+          "high": 128,
+          "low": 64
+        }
+      },
+      "linking_length": 0.31250000000000006,
+      "retained_groups": [
+        {
+          "leader": 50237,
+          "mass": 30156.19588705277,
+          "particles": 925
+        },
+        {
+          "leader": 5825,
+          "mass": 21614.65716012534,
+          "particles": 663
+        },
+        {
+          "leader": 158551,
+          "mass": 20441.010617494092,
+          "particles": 627
+        },
+        {
+          "leader": 46863,
+          "mass": 20310.60544609062,
+          "particles": 623
+        },
+        {
+          "leader": 81130,
+          "mass": 19528.174417669787,
+          "particles": 599
+        },
+        {
+          "leader": 1,
+          "mass": 19299.96536771371,
+          "particles": 592
+        },
+        {
+          "leader": 130620,
+          "mass": 18680.540803547217,
+          "particles": 573
+        },
+        {
+          "leader": 165979,
+          "mass": 15909.430911223435,
+          "particles": 488
+        },
+        {
+          "leader": 15044,
+          "mass": 14540.176611486977,
+          "particles": 446
+        },
+        {
+          "leader": 119392,
+          "mass": 14051.157218723956,
+          "particles": 431
+        },
+        {
+          "leader": 67156,
+          "mass": 13985.95463302222,
+          "particles": 429
+        },
+        {
+          "leader": 99469,
+          "mass": 12975.31455464531,
+          "particles": 398
+        },
+        {
+          "leader": 24773,
+          "mass": 12714.504211838366,
+          "particles": 390
+        },
+        {
+          "leader": 1397,
+          "mass": 12160.28223337361,
+          "particles": 373
+        },
+        {
+          "leader": 36319,
+          "mass": 11899.471890566665,
+          "particles": 365
+        },
+        {
+          "leader": 104919,
+          "mass": 11410.452497803644,
+          "particles": 350
+        },
+        {
+          "leader": 97196,
+          "mass": 9910.793026663714,
+          "particles": 304
+        },
+        {
+          "leader": 138531,
+          "mass": 9845.590440961978,
+          "particles": 302
+        },
+        {
+          "leader": 141484,
+          "mass": 9389.172341049825,
+          "particles": 288
+        },
+        {
+          "leader": 226509,
+          "mass": 9356.571048198957,
+          "particles": 287
+        },
+        {
+          "leader": 35489,
+          "mass": 9323.96975534809,
+          "particles": 286
+        },
+        {
+          "leader": 3284,
+          "mass": 9226.165876795485,
+          "particles": 283
+        },
+        {
+          "leader": 124896,
+          "mass": 8997.956826839409,
+          "particles": 276
+        },
+        {
+          "leader": 152856,
+          "mass": 8932.754241137673,
+          "particles": 274
+        },
+        {
+          "leader": 186551,
+          "mass": 8834.950362585068,
+          "particles": 271
+        },
+        {
+          "leader": 75089,
+          "mass": 8345.930969822048,
+          "particles": 256
+        },
+        {
+          "leader": 184748,
+          "mass": 8019.918041313373,
+          "particles": 246
+        },
+        {
+          "leader": 137910,
+          "mass": 7856.911577059037,
+          "particles": 241
+        },
+        {
+          "leader": 29,
+          "mass": 7433.094769997764,
+          "particles": 228
+        },
+        {
+          "leader": 161085,
+          "mass": 7139.68313433996,
+          "particles": 219
+        },
+        {
+          "leader": 5,
+          "mass": 7074.480548638226,
+          "particles": 217
+        },
+        {
+          "leader": 198640,
+          "mass": 6911.47408438389,
+          "particles": 212
+        },
+        {
+          "leader": 202158,
+          "mass": 6748.467620129554,
+          "particles": 207
+        },
+        {
+          "leader": 154405,
+          "mass": 6650.663741576953,
+          "particles": 204
+        },
+        {
+          "leader": 205802,
+          "mass": 6650.663741576953,
+          "particles": 204
+        },
+        {
+          "leader": 191243,
+          "mass": 6618.062448726086,
+          "particles": 203
+        },
+        {
+          "leader": 213590,
+          "mass": 6585.4611558752185,
+          "particles": 202
+        },
+        {
+          "leader": 54605,
+          "mass": 6324.650813068281,
+          "particles": 194
+        },
+        {
+          "leader": 176309,
+          "mass": 6324.650813068281,
+          "particles": 194
+        },
+        {
+          "leader": 117476,
+          "mass": 6161.644348813946,
+          "particles": 189
+        },
+        {
+          "leader": 150787,
+          "mass": 6129.043055963079,
+          "particles": 188
+        },
+        {
+          "leader": 88989,
+          "mass": 6096.441763112211,
+          "particles": 187
+        },
+        {
+          "leader": 149667,
+          "mass": 5835.631420305274,
+          "particles": 179
+        },
+        {
+          "leader": 167456,
+          "mass": 5803.030127454407,
+          "particles": 178
+        },
+        {
+          "leader": 238,
+          "mass": 5248.808148989666,
+          "particles": 161
+        },
+        {
+          "leader": 190315,
+          "mass": 5151.004270437064,
+          "particles": 158
+        },
+        {
+          "leader": 76343,
+          "mass": 5118.402977586197,
+          "particles": 157
+        },
+        {
+          "leader": 62510,
+          "mass": 4955.396513331862,
+          "particles": 152
+        },
+        {
+          "leader": 35921,
+          "mass": 4922.795220480994,
+          "particles": 151
+        },
+        {
+          "leader": 36056,
+          "mass": 4890.193927630127,
+          "particles": 150
+        },
+        {
+          "leader": 206052,
+          "mass": 4857.59263477926,
+          "particles": 149
+        },
+        {
+          "leader": 969,
+          "mass": 4824.991341928393,
+          "particles": 148
+        },
+        {
+          "leader": 31651,
+          "mass": 4759.788756226659,
+          "particles": 146
+        },
+        {
+          "leader": 177450,
+          "mass": 4759.788756226659,
+          "particles": 146
+        },
+        {
+          "leader": 211672,
+          "mass": 4727.187463375792,
+          "particles": 145
+        },
+        {
+          "leader": 72888,
+          "mass": 4694.5861705249245,
+          "particles": 144
+        },
+        {
+          "leader": 152419,
+          "mass": 4694.5861705249245,
+          "particles": 144
+        },
+        {
+          "leader": 54934,
+          "mass": 4564.180999121456,
+          "particles": 140
+        },
+        {
+          "leader": 56505,
+          "mass": 4466.3771205688545,
+          "particles": 137
+        },
+        {
+          "leader": 147108,
+          "mass": 4466.3771205688545,
+          "particles": 137
+        },
+        {
+          "leader": 11530,
+          "mass": 4368.573242016253,
+          "particles": 134
+        },
+        {
+          "leader": 79691,
+          "mass": 4270.769363463652,
+          "particles": 131
+        },
+        {
+          "leader": 51932,
+          "mass": 4238.1680706127845,
+          "particles": 130
+        },
+        {
+          "leader": 99814,
+          "mass": 4238.1680706127845,
+          "particles": 130
+        },
+        {
+          "leader": 21898,
+          "mass": 4107.762899209316,
+          "particles": 126
+        },
+        {
+          "leader": 127051,
+          "mass": 4107.762899209316,
+          "particles": 126
+        },
+        {
+          "leader": 34239,
+          "mass": 4042.5603135075808,
+          "particles": 124
+        },
+        {
+          "leader": 203355,
+          "mass": 4042.5603135075808,
+          "particles": 124
+        },
+        {
+          "leader": 26572,
+          "mass": 3944.756434954978,
+          "particles": 121
+        },
+        {
+          "leader": 136610,
+          "mass": 3944.756434954978,
+          "particles": 121
+        },
+        {
+          "leader": 226396,
+          "mass": 3912.1551421041104,
+          "particles": 120
+        },
+        {
+          "leader": 142755,
+          "mass": 3879.553849253243,
+          "particles": 119
+        },
+        {
+          "leader": 231507,
+          "mass": 3879.553849253243,
+          "particles": 119
+        },
+        {
+          "leader": 68321,
+          "mass": 3846.952556402375,
+          "particles": 118
+        },
+        {
+          "leader": 178679,
+          "mass": 3846.952556402375,
+          "particles": 118
+        },
+        {
+          "leader": 231385,
+          "mass": 3846.952556402375,
+          "particles": 118
+        },
+        {
+          "leader": 206386,
+          "mass": 3814.3512635515076,
+          "particles": 117
+        },
+        {
+          "leader": 99849,
+          "mass": 3781.74997070064,
+          "particles": 116
+        },
+        {
+          "leader": 105267,
+          "mass": 3781.74997070064,
+          "particles": 116
+        },
+        {
+          "leader": 54138,
+          "mass": 3749.1486778497724,
+          "particles": 115
+        },
+        {
+          "leader": 186925,
+          "mass": 3716.547384998905,
+          "particles": 114
+        },
+        {
+          "leader": 195794,
+          "mass": 3716.547384998905,
+          "particles": 114
+        },
+        {
+          "leader": 88394,
+          "mass": 3683.946092148037,
+          "particles": 113
+        },
+        {
+          "leader": 618,
+          "mass": 3618.743506446302,
+          "particles": 111
+        },
+        {
+          "leader": 44304,
+          "mass": 3618.743506446302,
+          "particles": 111
+        },
+        {
+          "leader": 83157,
+          "mass": 3618.743506446302,
+          "particles": 111
+        },
+        {
+          "leader": 99165,
+          "mass": 3618.743506446302,
+          "particles": 111
+        },
+        {
+          "leader": 223282,
+          "mass": 3618.743506446302,
+          "particles": 111
+        },
+        {
+          "leader": 12869,
+          "mass": 3553.540920744567,
+          "particles": 109
+        },
+        {
+          "leader": 31828,
+          "mass": 3553.540920744567,
+          "particles": 109
+        },
+        {
+          "leader": 196052,
+          "mass": 3520.9396278936993,
+          "particles": 108
+        },
+        {
+          "leader": 874,
+          "mass": 3488.3383350428317,
+          "particles": 107
+        },
+        {
+          "leader": 155274,
+          "mass": 3488.3383350428317,
+          "particles": 107
+        },
+        {
+          "leader": 742,
+          "mass": 3455.737042191964,
+          "particles": 106
+        },
+        {
+          "leader": 3832,
+          "mass": 3423.1357493410965,
+          "particles": 105
+        },
+        {
+          "leader": 40219,
+          "mass": 3423.1357493410965,
+          "particles": 105
+        },
+        {
+          "leader": 91498,
+          "mass": 3423.1357493410965,
+          "particles": 105
+        },
+        {
+          "leader": 130427,
+          "mass": 3423.1357493410965,
+          "particles": 105
+        },
+        {
+          "leader": 14514,
+          "mass": 3390.534456490229,
+          "particles": 104
+        },
+        {
+          "leader": 152662,
+          "mass": 3390.534456490229,
+          "particles": 104
+        },
+        {
+          "leader": 76853,
+          "mass": 3357.9331636393613,
+          "particles": 103
+        },
+        {
+          "leader": 103269,
+          "mass": 3357.9331636393613,
+          "particles": 103
+        },
+        {
+          "leader": 150115,
+          "mass": 3357.9331636393613,
+          "particles": 103
+        },
+        {
+          "leader": 2609,
+          "mass": 3325.3318707884937,
+          "particles": 102
+        },
+        {
+          "leader": 72536,
+          "mass": 3292.730577937626,
+          "particles": 101
+        },
+        {
+          "leader": 109568,
+          "mass": 3292.730577937626,
+          "particles": 101
+        },
+        {
+          "leader": 186676,
+          "mass": 3292.730577937626,
+          "particles": 101
+        },
+        {
+          "leader": 24711,
+          "mass": 3227.527992235891,
+          "particles": 99
+        },
+        {
+          "leader": 72509,
+          "mass": 3227.527992235891,
+          "particles": 99
+        },
+        {
+          "leader": 85765,
+          "mass": 3227.527992235891,
+          "particles": 99
+        },
+        {
+          "leader": 68809,
+          "mass": 3162.3254065341557,
+          "particles": 97
+        },
+        {
+          "leader": 158620,
+          "mass": 3162.3254065341557,
+          "particles": 97
+        },
+        {
+          "leader": 197007,
+          "mass": 3129.724113683288,
+          "particles": 96
+        },
+        {
+          "leader": 5643,
+          "mass": 3097.1228208324205,
+          "particles": 95
+        },
+        {
+          "leader": 210909,
+          "mass": 3097.1228208324205,
+          "particles": 95
+        },
+        {
+          "leader": 76090,
+          "mass": 3031.9202351306853,
+          "particles": 93
+        },
+        {
+          "leader": 178223,
+          "mass": 3031.9202351306853,
+          "particles": 93
+        },
+        {
+          "leader": 40348,
+          "mass": 2999.3189422798177,
+          "particles": 92
+        },
+        {
+          "leader": 80312,
+          "mass": 2999.3189422798177,
+          "particles": 92
+        },
+        {
+          "leader": 409,
+          "mass": 2966.71764942895,
+          "particles": 91
+        },
+        {
+          "leader": 2776,
+          "mass": 2966.71764942895,
+          "particles": 91
+        },
+        {
+          "leader": 79126,
+          "mass": 2966.71764942895,
+          "particles": 91
+        },
+        {
+          "leader": 128480,
+          "mass": 2966.71764942895,
+          "particles": 91
+        },
+        {
+          "leader": 205074,
+          "mass": 2966.71764942895,
+          "particles": 91
+        },
+        {
+          "leader": 76291,
+          "mass": 2934.1163565780826,
+          "particles": 90
+        },
+        {
+          "leader": 217553,
+          "mass": 2934.1163565780826,
+          "particles": 90
+        },
+        {
+          "leader": 16263,
+          "mass": 2901.515063727215,
+          "particles": 89
+        },
+        {
+          "leader": 231289,
+          "mass": 2901.515063727215,
+          "particles": 89
+        },
+        {
+          "leader": 597,
+          "mass": 2868.9137708763474,
+          "particles": 88
+        },
+        {
+          "leader": 2966,
+          "mass": 2868.9137708763474,
+          "particles": 88
+        },
+        {
+          "leader": 139306,
+          "mass": 2868.9137708763474,
+          "particles": 88
+        },
+        {
+          "leader": 239501,
+          "mass": 2868.9137708763474,
+          "particles": 88
+        },
+        {
+          "leader": 187885,
+          "mass": 2836.31247802548,
+          "particles": 87
+        },
+        {
+          "leader": 82907,
+          "mass": 2803.711185174612,
+          "particles": 86
+        },
+        {
+          "leader": 193252,
+          "mass": 2803.711185174612,
+          "particles": 86
+        },
+        {
+          "leader": 223135,
+          "mass": 2803.711185174612,
+          "particles": 86
+        },
+        {
+          "leader": 220219,
+          "mass": 2771.1098923237446,
+          "particles": 85
+        },
+        {
+          "leader": 5518,
+          "mass": 2738.508599472877,
+          "particles": 84
+        },
+        {
+          "leader": 118066,
+          "mass": 2738.508599472877,
+          "particles": 84
+        },
+        {
+          "leader": 187884,
+          "mass": 2738.508599472877,
+          "particles": 84
+        },
+        {
+          "leader": 220867,
+          "mass": 2738.508599472877,
+          "particles": 84
+        },
+        {
+          "leader": 229390,
+          "mass": 2738.508599472877,
+          "particles": 84
+        },
+        {
+          "leader": 83204,
+          "mass": 2705.9073066220094,
+          "particles": 83
+        },
+        {
+          "leader": 4170,
+          "mass": 2673.306013771142,
+          "particles": 82
+        },
+        {
+          "leader": 38852,
+          "mass": 2673.306013771142,
+          "particles": 82
+        },
+        {
+          "leader": 125104,
+          "mass": 2673.306013771142,
+          "particles": 82
+        },
+        {
+          "leader": 154217,
+          "mass": 2673.306013771142,
+          "particles": 82
+        },
+        {
+          "leader": 234341,
+          "mass": 2673.306013771142,
+          "particles": 82
+        },
+        {
+          "leader": 112940,
+          "mass": 2640.704720920274,
+          "particles": 81
+        },
+        {
+          "leader": 183239,
+          "mass": 2640.704720920274,
+          "particles": 81
+        },
+        {
+          "leader": 189025,
+          "mass": 2640.704720920274,
+          "particles": 81
+        },
+        {
+          "leader": 221999,
+          "mass": 2640.704720920274,
+          "particles": 81
+        },
+        {
+          "leader": 43551,
+          "mass": 2608.1034280694066,
+          "particles": 80
+        },
+        {
+          "leader": 152031,
+          "mass": 2510.299549516804,
+          "particles": 77
+        },
+        {
+          "leader": 14166,
+          "mass": 2477.6982566659362,
+          "particles": 76
+        },
+        {
+          "leader": 48111,
+          "mass": 2477.6982566659362,
+          "particles": 76
+        },
+        {
+          "leader": 226420,
+          "mass": 2477.6982566659362,
+          "particles": 76
+        },
+        {
+          "leader": 87590,
+          "mass": 2412.495670964201,
+          "particles": 74
+        },
+        {
+          "leader": 14715,
+          "mass": 2379.8943781133335,
+          "particles": 73
+        },
+        {
+          "leader": 76418,
+          "mass": 2379.8943781133335,
+          "particles": 73
+        },
+        {
+          "leader": 113093,
+          "mass": 2379.8943781133335,
+          "particles": 73
+        },
+        {
+          "leader": 114705,
+          "mass": 2379.8943781133335,
+          "particles": 73
+        },
+        {
+          "leader": 123812,
+          "mass": 2379.8943781133335,
+          "particles": 73
+        },
+        {
+          "leader": 179817,
+          "mass": 2379.8943781133335,
+          "particles": 73
+        },
+        {
+          "leader": 227455,
+          "mass": 2379.8943781133335,
+          "particles": 73
+        },
+        {
+          "leader": 80569,
+          "mass": 2347.293085262466,
+          "particles": 72
+        },
+        {
+          "leader": 117477,
+          "mass": 2347.293085262466,
+          "particles": 72
+        },
+        {
+          "leader": 169127,
+          "mass": 2347.293085262466,
+          "particles": 72
+        },
+        {
+          "leader": 175166,
+          "mass": 2347.293085262466,
+          "particles": 72
+        },
+        {
+          "leader": 195259,
+          "mass": 2347.293085262466,
+          "particles": 72
+        },
+        {
+          "leader": 195525,
+          "mass": 2347.293085262466,
+          "particles": 72
+        },
+        {
+          "leader": 28929,
+          "mass": 2314.6917924115983,
+          "particles": 71
+        },
+        {
+          "leader": 55131,
+          "mass": 2314.6917924115983,
+          "particles": 71
+        },
+        {
+          "leader": 128814,
+          "mass": 2314.6917924115983,
+          "particles": 71
+        },
+        {
+          "leader": 162771,
+          "mass": 2314.6917924115983,
+          "particles": 71
+        },
+        {
+          "leader": 3394,
+          "mass": 2282.0904995607307,
+          "particles": 70
+        },
+        {
+          "leader": 11093,
+          "mass": 2282.0904995607307,
+          "particles": 70
+        },
+        {
+          "leader": 36517,
+          "mass": 2282.0904995607307,
+          "particles": 70
+        },
+        {
+          "leader": 109702,
+          "mass": 2282.0904995607307,
+          "particles": 70
+        },
+        {
+          "leader": 14288,
+          "mass": 2249.489206709863,
+          "particles": 69
+        },
+        {
+          "leader": 152611,
+          "mass": 2216.8879138589955,
+          "particles": 68
+        },
+        {
+          "leader": 167249,
+          "mass": 2216.8879138589955,
+          "particles": 68
+        },
+        {
+          "leader": 235614,
+          "mass": 2216.8879138589955,
+          "particles": 68
+        },
+        {
+          "leader": 464,
+          "mass": 2184.286621008128,
+          "particles": 67
+        },
+        {
+          "leader": 19533,
+          "mass": 2184.286621008128,
+          "particles": 67
+        },
+        {
+          "leader": 96657,
+          "mass": 2184.286621008128,
+          "particles": 67
+        },
+        {
+          "leader": 24701,
+          "mass": 2151.6853281572603,
+          "particles": 66
+        },
+        {
+          "leader": 44044,
+          "mass": 2151.6853281572603,
+          "particles": 66
+        },
+        {
+          "leader": 144800,
+          "mass": 2151.6853281572603,
+          "particles": 66
+        },
+        {
+          "leader": 17929,
+          "mass": 2119.0840353063927,
+          "particles": 65
+        },
+        {
+          "leader": 192666,
+          "mass": 2119.0840353063927,
+          "particles": 65
+        },
+        {
+          "leader": 240139,
+          "mass": 2119.0840353063927,
+          "particles": 65
+        },
+        {
+          "leader": 160843,
+          "mass": 2086.482742455525,
+          "particles": 64
+        },
+        {
+          "leader": 176780,
+          "mass": 2086.482742455525,
+          "particles": 64
+        },
+        {
+          "leader": 177170,
+          "mass": 2086.482742455525,
+          "particles": 64
+        },
+        {
+          "leader": 194336,
+          "mass": 2086.482742455525,
+          "particles": 64
+        },
+        {
+          "leader": 204877,
+          "mass": 2086.482742455525,
+          "particles": 64
+        }
+      ],
+      "total_groups": 162978
+    },
+    "rust256": {
+      "bins": {
+        "1024": {
+          "density_per_log_mass": 0.0,
+          "groups": 0,
+          "high": 2048,
+          "low": 1024
+        },
+        "128": {
+          "density_per_log_mass": 2.7411205776890304e-05,
+          "groups": 19,
+          "high": 256,
+          "low": 128
+        },
+        "2048": {
+          "density_per_log_mass": 0.0,
+          "groups": 0,
+          "high": 4096,
+          "low": 2048
+        },
+        "256": {
+          "density_per_log_mass": 1.4426950408889635e-05,
+          "groups": 10,
+          "high": 512,
+          "low": 256
+        },
+        "4096": {
+          "density_per_log_mass": 0.0,
+          "groups": 0,
+          "high": 262145,
+          "low": 4096
+        },
+        "512": {
+          "density_per_log_mass": 7.2134752044448175e-06,
+          "groups": 5,
+          "high": 1024,
+          "low": 512
+        },
+        "64": {
+          "density_per_log_mass": 0.00010531673798489434,
+          "groups": 73,
+          "high": 128,
+          "low": 64
+        }
+      },
+      "linking_length": 0.31250000000000006,
+      "retained_groups": [
+        {
+          "leader": 50237,
+          "mass": 27189.478237623778,
+          "particles": 834
+        },
+        {
+          "leader": 5824,
+          "mass": 20962.63130310798,
+          "particles": 643
+        },
+        {
+          "leader": 158614,
+          "mass": 18973.95243920503,
+          "particles": 582
+        },
+        {
+          "leader": 46863,
+          "mass": 17800.30589657378,
+          "particles": 546
+        },
+        {
+          "leader": 81131,
+          "mass": 17669.900725170308,
+          "particles": 542
+        },
+        {
+          "leader": 1,
+          "mass": 15942.032204074303,
+          "particles": 489
+        },
+        {
+          "leader": 130620,
+          "mass": 15550.816689863886,
+          "particles": 477
+        },
+        {
+          "leader": 63063,
+          "mass": 11834.269304864929,
+          "particles": 363
+        },
+        {
+          "leader": 99469,
+          "mass": 11834.269304864929,
+          "particles": 363
+        },
+        {
+          "leader": 165979,
+          "mass": 11508.256376356248,
+          "particles": 353
+        },
+        {
+          "leader": 24709,
+          "mass": 11182.243447847568,
+          "particles": 343
+        },
+        {
+          "leader": 115486,
+          "mass": 10888.831812189756,
+          "particles": 334
+        },
+        {
+          "leader": 15045,
+          "mass": 10497.616297979339,
+          "particles": 322
+        },
+        {
+          "leader": 1397,
+          "mass": 10432.413712277603,
+          "particles": 320
+        },
+        {
+          "leader": 36321,
+          "mass": 9943.394319514582,
+          "particles": 305
+        },
+        {
+          "leader": 105109,
+          "mass": 8182.924505567708,
+          "particles": 251
+        },
+        {
+          "leader": 138531,
+          "mass": 7889.512869909904,
+          "particles": 242
+        },
+        {
+          "leader": 124835,
+          "mass": 7726.506405655568,
+          "particles": 237
+        },
+        {
+          "leader": 97196,
+          "mass": 7465.696062848631,
+          "particles": 229
+        },
+        {
+          "leader": 35554,
+          "mass": 7270.0883057434285,
+          "particles": 223
+        },
+        {
+          "leader": 152856,
+          "mass": 6813.6702058312885,
+          "particles": 209
+        },
+        {
+          "leader": 184748,
+          "mass": 6618.062448726086,
+          "particles": 203
+        },
+        {
+          "leader": 79185,
+          "mass": 6357.252105919149,
+          "particles": 195
+        },
+        {
+          "leader": 141624,
+          "mass": 5477.017198945736,
+          "particles": 168
+        },
+        {
+          "leader": 186551,
+          "mass": 5477.017198945736,
+          "particles": 168
+        },
+        {
+          "leader": 54606,
+          "mass": 5379.213320393134,
+          "particles": 165
+        },
+        {
+          "leader": 3284,
+          "mass": 5151.004270437064,
+          "particles": 158
+        },
+        {
+          "leader": 137517,
+          "mass": 4792.390049077526,
+          "particles": 147
+        },
+        {
+          "leader": 202158,
+          "mass": 4727.187463375792,
+          "particles": 145
+        },
+        {
+          "leader": 149667,
+          "mass": 4531.579706270589,
+          "particles": 139
+        },
+        {
+          "leader": 226575,
+          "mass": 4531.579706270589,
+          "particles": 139
+        },
+        {
+          "leader": 35859,
+          "mass": 4466.3771205688545,
+          "particles": 137
+        },
+        {
+          "leader": 117476,
+          "mass": 4433.775827717987,
+          "particles": 136
+        },
+        {
+          "leader": 88926,
+          "mass": 4303.370656314519,
+          "particles": 132
+        },
+        {
+          "leader": 150788,
+          "mass": 4107.762899209316,
+          "particles": 126
+        },
+        {
+          "leader": 177387,
+          "mass": 4107.762899209316,
+          "particles": 126
+        },
+        {
+          "leader": 31,
+          "mass": 4042.5603135075808,
+          "particles": 124
+        },
+        {
+          "leader": 239,
+          "mass": 4009.959020656713,
+          "particles": 123
+        },
+        {
+          "leader": 167392,
+          "mass": 3944.756434954978,
+          "particles": 121
+        },
+        {
+          "leader": 165051,
+          "mass": 3879.553849253243,
+          "particles": 119
+        },
+        {
+          "leader": 95847,
+          "mass": 3814.3512635515076,
+          "particles": 117
+        },
+        {
+          "leader": 62510,
+          "mass": 3716.547384998905,
+          "particles": 114
+        },
+        {
+          "leader": 154468,
+          "mass": 3618.743506446302,
+          "particles": 111
+        },
+        {
+          "leader": 191241,
+          "mass": 3455.737042191964,
+          "particles": 106
+        },
+        {
+          "leader": 79690,
+          "mass": 3423.1357493410965,
+          "particles": 105
+        },
+        {
+          "leader": 190376,
+          "mass": 3423.1357493410965,
+          "particles": 105
+        },
+        {
+          "leader": 970,
+          "mass": 3390.534456490229,
+          "particles": 104
+        },
+        {
+          "leader": 31651,
+          "mass": 3292.730577937626,
+          "particles": 101
+        },
+        {
+          "leader": 35791,
+          "mass": 3292.730577937626,
+          "particles": 101
+        },
+        {
+          "leader": 202292,
+          "mass": 3292.730577937626,
+          "particles": 101
+        },
+        {
+          "leader": 211735,
+          "mass": 3292.730577937626,
+          "particles": 101
+        },
+        {
+          "leader": 221590,
+          "mass": 3292.730577937626,
+          "particles": 101
+        },
+        {
+          "leader": 72888,
+          "mass": 3227.527992235891,
+          "particles": 99
+        },
+        {
+          "leader": 205926,
+          "mass": 3194.9266993850233,
+          "particles": 98
+        },
+        {
+          "leader": 12032,
+          "mass": 3162.3254065341557,
+          "particles": 97
+        },
+        {
+          "leader": 51933,
+          "mass": 3162.3254065341557,
+          "particles": 97
+        },
+        {
+          "leader": 620,
+          "mass": 3031.9202351306853,
+          "particles": 93
+        },
+        {
+          "leader": 76724,
+          "mass": 3031.9202351306853,
+          "particles": 93
+        },
+        {
+          "leader": 56505,
+          "mass": 2999.3189422798177,
+          "particles": 92
+        },
+        {
+          "leader": 18057,
+          "mass": 2966.71764942895,
+          "particles": 91
+        },
+        {
+          "leader": 76343,
+          "mass": 2966.71764942895,
+          "particles": 91
+        },
+        {
+          "leader": 72509,
+          "mass": 2901.515063727215,
+          "particles": 89
+        },
+        {
+          "leader": 136674,
+          "mass": 2901.515063727215,
+          "particles": 89
+        },
+        {
+          "leader": 87590,
+          "mass": 2868.9137708763474,
+          "particles": 88
+        },
+        {
+          "leader": 196052,
+          "mass": 2868.9137708763474,
+          "particles": 88
+        },
+        {
+          "leader": 158620,
+          "mass": 2803.711185174612,
+          "particles": 86
+        },
+        {
+          "leader": 155274,
+          "mass": 2738.508599472877,
+          "particles": 84
+        },
+        {
+          "leader": 202863,
+          "mass": 2705.9073066220094,
+          "particles": 83
+        },
+        {
+          "leader": 105267,
+          "mass": 2673.306013771142,
+          "particles": 82
+        },
+        {
+          "leader": 152663,
+          "mass": 2673.306013771142,
+          "particles": 82
+        },
+        {
+          "leader": 176503,
+          "mass": 2673.306013771142,
+          "particles": 82
+        },
+        {
+          "leader": 145451,
+          "mass": 2640.704720920274,
+          "particles": 81
+        },
+        {
+          "leader": 103819,
+          "mass": 2608.1034280694066,
+          "particles": 80
+        },
+        {
+          "leader": 83157,
+          "mass": 2575.502135218539,
+          "particles": 79
+        },
+        {
+          "leader": 103269,
+          "mass": 2575.502135218539,
+          "particles": 79
+        },
+        {
+          "leader": 182644,
+          "mass": 2575.502135218539,
+          "particles": 79
+        },
+        {
+          "leader": 44304,
+          "mass": 2542.9008423676714,
+          "particles": 78
+        },
+        {
+          "leader": 64283,
+          "mass": 2542.9008423676714,
+          "particles": 78
+        },
+        {
+          "leader": 167249,
+          "mass": 2542.9008423676714,
+          "particles": 78
+        },
+        {
+          "leader": 130427,
+          "mass": 2510.299549516804,
+          "particles": 77
+        },
+        {
+          "leader": 206114,
+          "mass": 2510.299549516804,
+          "particles": 77
+        },
+        {
+          "leader": 11594,
+          "mass": 2477.6982566659362,
+          "particles": 76
+        },
+        {
+          "leader": 99167,
+          "mass": 2445.0969638150686,
+          "particles": 75
+        },
+        {
+          "leader": 5643,
+          "mass": 2379.8943781133335,
+          "particles": 73
+        },
+        {
+          "leader": 12870,
+          "mass": 2379.8943781133335,
+          "particles": 73
+        },
+        {
+          "leader": 14715,
+          "mass": 2379.8943781133335,
+          "particles": 73
+        },
+        {
+          "leader": 92425,
+          "mass": 2379.8943781133335,
+          "particles": 73
+        },
+        {
+          "leader": 231572,
+          "mass": 2379.8943781133335,
+          "particles": 73
+        },
+        {
+          "leader": 220867,
+          "mass": 2347.293085262466,
+          "particles": 72
+        },
+        {
+          "leader": 221998,
+          "mass": 2347.293085262466,
+          "particles": 72
+        },
+        {
+          "leader": 226396,
+          "mass": 2347.293085262466,
+          "particles": 72
+        },
+        {
+          "leader": 76291,
+          "mass": 2314.6917924115983,
+          "particles": 71
+        },
+        {
+          "leader": 199390,
+          "mass": 2314.6917924115983,
+          "particles": 71
+        },
+        {
+          "leader": 223219,
+          "mass": 2314.6917924115983,
+          "particles": 71
+        },
+        {
+          "leader": 68261,
+          "mass": 2282.0904995607307,
+          "particles": 70
+        },
+        {
+          "leader": 2776,
+          "mass": 2249.489206709863,
+          "particles": 69
+        },
+        {
+          "leader": 229263,
+          "mass": 2249.489206709863,
+          "particles": 69
+        },
+        {
+          "leader": 3832,
+          "mass": 2216.8879138589955,
+          "particles": 68
+        },
+        {
+          "leader": 150115,
+          "mass": 2216.8879138589955,
+          "particles": 68
+        },
+        {
+          "leader": 44124,
+          "mass": 2184.286621008128,
+          "particles": 67
+        },
+        {
+          "leader": 147109,
+          "mass": 2184.286621008128,
+          "particles": 67
+        },
+        {
+          "leader": 54934,
+          "mass": 2151.6853281572603,
+          "particles": 66
+        },
+        {
+          "leader": 148004,
+          "mass": 2151.6853281572603,
+          "particles": 66
+        },
+        {
+          "leader": 186926,
+          "mass": 2151.6853281572603,
+          "particles": 66
+        },
+        {
+          "leader": 183303,
+          "mass": 2086.482742455525,
+          "particles": 64
+        },
+        {
+          "leader": 193189,
+          "mass": 2086.482742455525,
+          "particles": 64
+        },
+        {
+          "leader": 231289,
+          "mass": 2086.482742455525,
+          "particles": 64
+        }
+      ],
+      "total_groups": 194701
+    },
+    "rust512": {
+      "bins": {
+        "1024": {
+          "density_per_log_mass": 0.0,
+          "groups": 0,
+          "high": 2048,
+          "low": 1024
+        },
+        "128": {
+          "density_per_log_mass": 3.462468098133512e-05,
+          "groups": 24,
+          "high": 256,
+          "low": 128
+        },
+        "2048": {
+          "density_per_log_mass": 0.0,
+          "groups": 0,
+          "high": 4096,
+          "low": 2048
+        },
+        "256": {
+          "density_per_log_mass": 1.58696454497786e-05,
+          "groups": 11,
+          "high": 512,
+          "low": 256
+        },
+        "4096": {
+          "density_per_log_mass": 0.0,
+          "groups": 0,
+          "high": 262145,
+          "low": 4096
+        },
+        "512": {
+          "density_per_log_mass": 5.7707801635558535e-06,
+          "groups": 4,
+          "high": 1024,
+          "low": 512
+        },
+        "64": {
+          "density_per_log_mass": 9.666056773956055e-05,
+          "groups": 67,
+          "high": 128,
+          "low": 64
+        }
+      },
+      "linking_length": 0.31250000000000006,
+      "retained_groups": [
+        {
+          "leader": 50237,
+          "mass": 25918.027816439924,
+          "particles": 795
+        },
+        {
+          "leader": 5697,
+          "mass": 21908.068795783154,
+          "particles": 672
+        },
+        {
+          "leader": 158554,
+          "mass": 19984.59251758194,
+          "particles": 613
+        },
+        {
+          "leader": 42961,
+          "mass": 17963.31236082812,
+          "particles": 551
+        },
+        {
+          "leader": 130620,
+          "mass": 16365.849011135588,
+          "particles": 502
+        },
+        {
+          "leader": 81131,
+          "mass": 16072.437375477775,
+          "particles": 493
+        },
+        {
+          "leader": 1,
+          "mass": 16039.836082626907,
+          "particles": 492
+        },
+        {
+          "leader": 166045,
+          "mass": 12323.28869762795,
+          "particles": 378
+        },
+        {
+          "leader": 63063,
+          "mass": 12029.877061970137,
+          "particles": 369
+        },
+        {
+          "leader": 20871,
+          "mass": 11703.864133461457,
+          "particles": 359
+        },
+        {
+          "leader": 15109,
+          "mass": 11606.060254908853,
+          "particles": 356
+        },
+        {
+          "leader": 119389,
+          "mass": 11377.851204952776,
+          "particles": 349
+        },
+        {
+          "leader": 1397,
+          "mass": 10595.420176531943,
+          "particles": 325
+        },
+        {
+          "leader": 99469,
+          "mass": 10530.217590830207,
+          "particles": 323
+        },
+        {
+          "leader": 36257,
+          "mass": 9519.577512453297,
+          "particles": 292
+        },
+        {
+          "leader": 138531,
+          "mass": 8052.51933416424,
+          "particles": 247
+        },
+        {
+          "leader": 124835,
+          "mass": 7596.1012342521,
+          "particles": 233
+        },
+        {
+          "leader": 105047,
+          "mass": 7530.898648550366,
+          "particles": 231
+        },
+        {
+          "leader": 35552,
+          "mass": 7498.297355699498,
+          "particles": 230
+        },
+        {
+          "leader": 79184,
+          "mass": 6976.676670085624,
+          "particles": 214
+        },
+        {
+          "leader": 97196,
+          "mass": 6976.676670085624,
+          "particles": 214
+        },
+        {
+          "leader": 141485,
+          "mass": 6911.47408438389,
+          "particles": 212
+        },
+        {
+          "leader": 161044,
+          "mass": 6781.068912980421,
+          "particles": 208
+        },
+        {
+          "leader": 184746,
+          "mass": 6683.26503442782,
+          "particles": 205
+        },
+        {
+          "leader": 226576,
+          "mass": 6357.252105919149,
+          "particles": 195
+        },
+        {
+          "leader": 202158,
+          "mass": 5509.618491796603,
+          "particles": 169
+        },
+        {
+          "leader": 3284,
+          "mass": 5477.017198945736,
+          "particles": 168
+        },
+        {
+          "leader": 137910,
+          "mass": 5346.612027542267,
+          "particles": 164
+        },
+        {
+          "leader": 137507,
+          "mass": 5053.200391884463,
+          "particles": 155
+        },
+        {
+          "leader": 202670,
+          "mass": 5020.599099033596,
+          "particles": 154
+        },
+        {
+          "leader": 54606,
+          "mass": 4890.193927630127,
+          "particles": 150
+        },
+        {
+          "leader": 186551,
+          "mass": 4890.193927630127,
+          "particles": 150
+        },
+        {
+          "leader": 167456,
+          "mass": 4661.984877674057,
+          "particles": 143
+        },
+        {
+          "leader": 117476,
+          "mass": 4564.180999121456,
+          "particles": 140
+        },
+        {
+          "leader": 150787,
+          "mass": 4498.978413419722,
+          "particles": 138
+        },
+        {
+          "leader": 29,
+          "mass": 4466.3771205688545,
+          "particles": 137
+        },
+        {
+          "leader": 35794,
+          "mass": 4368.573242016253,
+          "particles": 134
+        },
+        {
+          "leader": 87722,
+          "mass": 4238.1680706127845,
+          "particles": 130
+        },
+        {
+          "leader": 161085,
+          "mass": 4238.1680706127845,
+          "particles": 130
+        },
+        {
+          "leader": 62,
+          "mass": 4140.364192060183,
+          "particles": 127
+        },
+        {
+          "leader": 904,
+          "mass": 4107.762899209316,
+          "particles": 126
+        },
+        {
+          "leader": 221590,
+          "mass": 3944.756434954978,
+          "particles": 121
+        },
+        {
+          "leader": 62510,
+          "mass": 3912.1551421041104,
+          "particles": 120
+        },
+        {
+          "leader": 76343,
+          "mass": 3683.946092148037,
+          "particles": 113
+        },
+        {
+          "leader": 154406,
+          "mass": 3586.1422135954344,
+          "particles": 110
+        },
+        {
+          "leader": 201900,
+          "mass": 3455.737042191964,
+          "particles": 106
+        },
+        {
+          "leader": 190310,
+          "mass": 3357.9331636393613,
+          "particles": 103
+        },
+        {
+          "leader": 31651,
+          "mass": 3325.3318707884937,
+          "particles": 102
+        },
+        {
+          "leader": 35859,
+          "mass": 3325.3318707884937,
+          "particles": 102
+        },
+        {
+          "leader": 207704,
+          "mass": 3325.3318707884937,
+          "particles": 102
+        },
+        {
+          "leader": 238,
+          "mass": 3227.527992235891,
+          "particles": 99
+        },
+        {
+          "leader": 176310,
+          "mass": 3129.724113683288,
+          "particles": 96
+        },
+        {
+          "leader": 191179,
+          "mass": 3031.9202351306853,
+          "particles": 93
+        },
+        {
+          "leader": 54935,
+          "mass": 2999.3189422798177,
+          "particles": 92
+        },
+        {
+          "leader": 68450,
+          "mass": 2999.3189422798177,
+          "particles": 92
+        },
+        {
+          "leader": 223219,
+          "mass": 2999.3189422798177,
+          "particles": 92
+        },
+        {
+          "leader": 18121,
+          "mass": 2966.71764942895,
+          "particles": 91
+        },
+        {
+          "leader": 51932,
+          "mass": 2966.71764942895,
+          "particles": 91
+        },
+        {
+          "leader": 54138,
+          "mass": 2934.1163565780826,
+          "particles": 90
+        },
+        {
+          "leader": 99101,
+          "mass": 2934.1163565780826,
+          "particles": 90
+        },
+        {
+          "leader": 152419,
+          "mass": 2901.515063727215,
+          "particles": 89
+        },
+        {
+          "leader": 3832,
+          "mass": 2868.9137708763474,
+          "particles": 88
+        },
+        {
+          "leader": 56505,
+          "mass": 2836.31247802548,
+          "particles": 87
+        },
+        {
+          "leader": 44304,
+          "mass": 2803.711185174612,
+          "particles": 86
+        },
+        {
+          "leader": 199261,
+          "mass": 2803.711185174612,
+          "particles": 86
+        },
+        {
+          "leader": 620,
+          "mass": 2673.306013771142,
+          "particles": 82
+        },
+        {
+          "leader": 72825,
+          "mass": 2673.306013771142,
+          "particles": 82
+        },
+        {
+          "leader": 136674,
+          "mass": 2673.306013771142,
+          "particles": 82
+        },
+        {
+          "leader": 181417,
+          "mass": 2673.306013771142,
+          "particles": 82
+        },
+        {
+          "leader": 206114,
+          "mass": 2640.704720920274,
+          "particles": 81
+        },
+        {
+          "leader": 210910,
+          "mass": 2608.1034280694066,
+          "particles": 80
+        },
+        {
+          "leader": 150115,
+          "mass": 2510.299549516804,
+          "particles": 77
+        },
+        {
+          "leader": 4170,
+          "mass": 2477.6982566659362,
+          "particles": 76
+        },
+        {
+          "leader": 230363,
+          "mass": 2477.6982566659362,
+          "particles": 76
+        },
+        {
+          "leader": 80312,
+          "mass": 2445.0969638150686,
+          "particles": 75
+        },
+        {
+          "leader": 103269,
+          "mass": 2445.0969638150686,
+          "particles": 75
+        },
+        {
+          "leader": 199825,
+          "mass": 2445.0969638150686,
+          "particles": 75
+        },
+        {
+          "leader": 76291,
+          "mass": 2412.495670964201,
+          "particles": 74
+        },
+        {
+          "leader": 223997,
+          "mass": 2412.495670964201,
+          "particles": 74
+        },
+        {
+          "leader": 5643,
+          "mass": 2379.8943781133335,
+          "particles": 73
+        },
+        {
+          "leader": 88394,
+          "mass": 2379.8943781133335,
+          "particles": 73
+        },
+        {
+          "leader": 87593,
+          "mass": 2347.293085262466,
+          "particles": 72
+        },
+        {
+          "leader": 158620,
+          "mass": 2347.293085262466,
+          "particles": 72
+        },
+        {
+          "leader": 44251,
+          "mass": 2314.6917924115983,
+          "particles": 71
+        },
+        {
+          "leader": 196052,
+          "mass": 2314.6917924115983,
+          "particles": 71
+        },
+        {
+          "leader": 31830,
+          "mass": 2282.0904995607307,
+          "particles": 70
+        },
+        {
+          "leader": 139306,
+          "mass": 2282.0904995607307,
+          "particles": 70
+        },
+        {
+          "leader": 89054,
+          "mass": 2249.489206709863,
+          "particles": 69
+        },
+        {
+          "leader": 175178,
+          "mass": 2249.489206709863,
+          "particles": 69
+        },
+        {
+          "leader": 220867,
+          "mass": 2249.489206709863,
+          "particles": 69
+        },
+        {
+          "leader": 742,
+          "mass": 2216.8879138589955,
+          "particles": 68
+        },
+        {
+          "leader": 72631,
+          "mass": 2216.8879138589955,
+          "particles": 68
+        },
+        {
+          "leader": 167249,
+          "mass": 2216.8879138589955,
+          "particles": 68
+        },
+        {
+          "leader": 206451,
+          "mass": 2216.8879138589955,
+          "particles": 68
+        },
+        {
+          "leader": 231950,
+          "mass": 2216.8879138589955,
+          "particles": 68
+        },
+        {
+          "leader": 14514,
+          "mass": 2184.286621008128,
+          "particles": 67
+        },
+        {
+          "leader": 87189,
+          "mass": 2184.286621008128,
+          "particles": 67
+        },
+        {
+          "leader": 95500,
+          "mass": 2184.286621008128,
+          "particles": 67
+        },
+        {
+          "leader": 109822,
+          "mass": 2151.6853281572603,
+          "particles": 66
+        },
+        {
+          "leader": 178679,
+          "mass": 2151.6853281572603,
+          "particles": 66
+        },
+        {
+          "leader": 130492,
+          "mass": 2119.0840353063927,
+          "particles": 65
+        },
+        {
+          "leader": 162771,
+          "mass": 2119.0840353063927,
+          "particles": 65
+        },
+        {
+          "leader": 2609,
+          "mass": 2086.482742455525,
+          "particles": 64
+        },
+        {
+          "leader": 36937,
+          "mass": 2086.482742455525,
+          "particles": 64
+        },
+        {
+          "leader": 147109,
+          "mass": 2086.482742455525,
+          "particles": 64
+        },
+        {
+          "leader": 152663,
+          "mass": 2086.482742455525,
+          "particles": 64
+        }
+      ],
+      "total_groups": 194825
+    },
+    "rust512-half": {
+      "bins": {
+        "1024": {
+          "density_per_log_mass": 0.0,
+          "groups": 0,
+          "high": 2048,
+          "low": 1024
+        },
+        "128": {
+          "density_per_log_mass": 4.039546114489098e-05,
+          "groups": 28,
+          "high": 256,
+          "low": 128
+        },
+        "2048": {
+          "density_per_log_mass": 0.0,
+          "groups": 0,
+          "high": 4096,
+          "low": 2048
+        },
+        "256": {
+          "density_per_log_mass": 2.1640425613334452e-05,
+          "groups": 15,
+          "high": 512,
+          "low": 256
+        },
+        "4096": {
+          "density_per_log_mass": 0.0,
+          "groups": 0,
+          "high": 262145,
+          "low": 4096
+        },
+        "512": {
+          "density_per_log_mass": 1.0098865286222745e-05,
+          "groups": 7,
+          "high": 1024,
+          "low": 512
+        },
+        "64": {
+          "density_per_log_mass": 0.00011541560327111708,
+          "groups": 80,
+          "high": 128,
+          "low": 64
+        }
+      },
+      "linking_length": 0.31250000000000006,
+      "retained_groups": [
+        {
+          "leader": 50237,
+          "mass": 29275.960980079333,
+          "particles": 898
+        },
+        {
+          "leader": 5825,
+          "mass": 23016.512752712668,
+          "particles": 706
+        },
+        {
+          "leader": 158551,
+          "mass": 22005.87267433576,
+          "particles": 675
+        },
+        {
+          "leader": 46863,
+          "mass": 18778.34468209982,
+          "particles": 576
+        },
+        {
+          "leader": 81131,
+          "mass": 18582.736924994613,
+          "particles": 570
+        },
+        {
+          "leader": 130620,
+          "mass": 17604.69813946857,
+          "particles": 540
+        },
+        {
+          "leader": 1,
+          "mass": 17213.482625258155,
+          "particles": 528
+        },
+        {
+          "leader": 166044,
+          "mass": 15094.398589951734,
+          "particles": 463
+        },
+        {
+          "leader": 67220,
+          "mass": 13692.542997364408,
+          "particles": 420
+        },
+        {
+          "leader": 15109,
+          "mass": 12812.30809039097,
+          "particles": 393
+        },
+        {
+          "leader": 119327,
+          "mass": 12649.30162613663,
+          "particles": 388
+        },
+        {
+          "leader": 105045,
+          "mass": 12258.086111926214,
+          "particles": 376
+        },
+        {
+          "leader": 99469,
+          "mass": 12160.28223337361,
+          "particles": 373
+        },
+        {
+          "leader": 1397,
+          "mass": 11801.66801201406,
+          "particles": 362
+        },
+        {
+          "leader": 24709,
+          "mass": 11540.857669207116,
+          "particles": 354
+        },
+        {
+          "leader": 36319,
+          "mass": 11214.844740698436,
+          "particles": 344
+        },
+        {
+          "leader": 35489,
+          "mass": 9584.780098155034,
+          "particles": 294
+        },
+        {
+          "leader": 138403,
+          "mass": 9258.767169646353,
+          "particles": 284
+        },
+        {
+          "leader": 97196,
+          "mass": 8997.956826839409,
+          "particles": 276
+        },
+        {
+          "leader": 120929,
+          "mass": 8574.140019778124,
+          "particles": 263
+        },
+        {
+          "leader": 137452,
+          "mass": 8378.532262672916,
+          "particles": 257
+        },
+        {
+          "leader": 156757,
+          "mass": 8378.532262672916,
+          "particles": 257
+        },
+        {
+          "leader": 222605,
+          "mass": 7922.114162760771,
+          "particles": 243
+        },
+        {
+          "leader": 75220,
+          "mass": 7889.512869909904,
+          "particles": 242
+        },
+        {
+          "leader": 3284,
+          "mass": 7530.898648550366,
+          "particles": 231
+        },
+        {
+          "leader": 184748,
+          "mass": 7270.0883057434285,
+          "particles": 223
+        },
+        {
+          "leader": 133495,
+          "mass": 6976.676670085624,
+          "particles": 214
+        },
+        {
+          "leader": 186551,
+          "mass": 6650.663741576953,
+          "particles": 204
+        },
+        {
+          "leader": 31,
+          "mass": 6161.644348813946,
+          "particles": 189
+        },
+        {
+          "leader": 54605,
+          "mass": 5933.435298857876,
+          "particles": 182
+        },
+        {
+          "leader": 5,
+          "mass": 5542.21978464747,
+          "particles": 170
+        },
+        {
+          "leader": 202158,
+          "mass": 5509.618491796603,
+          "particles": 169
+        },
+        {
+          "leader": 117476,
+          "mass": 5444.415906094869,
+          "particles": 167
+        },
+        {
+          "leader": 194482,
+          "mass": 5314.0107346914,
+          "particles": 163
+        },
+        {
+          "leader": 150787,
+          "mass": 5216.206856138799,
+          "particles": 160
+        },
+        {
+          "leader": 88926,
+          "mass": 5183.605563287932,
+          "particles": 159
+        },
+        {
+          "leader": 176373,
+          "mass": 5183.605563287932,
+          "particles": 159
+        },
+        {
+          "leader": 149667,
+          "mass": 5085.80168473533,
+          "particles": 156
+        },
+        {
+          "leader": 44304,
+          "mass": 4759.788756226659,
+          "particles": 146
+        },
+        {
+          "leader": 160893,
+          "mass": 4694.5861705249245,
+          "particles": 144
+        },
+        {
+          "leader": 205867,
+          "mass": 4661.984877674057,
+          "particles": 143
+        },
+        {
+          "leader": 213527,
+          "mass": 4531.579706270589,
+          "particles": 139
+        },
+        {
+          "leader": 238,
+          "mass": 4368.573242016253,
+          "particles": 134
+        },
+        {
+          "leader": 87783,
+          "mass": 4368.573242016253,
+          "particles": 134
+        },
+        {
+          "leader": 205925,
+          "mass": 4368.573242016253,
+          "particles": 134
+        },
+        {
+          "leader": 76291,
+          "mass": 4303.370656314519,
+          "particles": 132
+        },
+        {
+          "leader": 154468,
+          "mass": 4270.769363463652,
+          "particles": 131
+        },
+        {
+          "leader": 171427,
+          "mass": 4270.769363463652,
+          "particles": 131
+        },
+        {
+          "leader": 904,
+          "mass": 4238.1680706127845,
+          "particles": 130
+        },
+        {
+          "leader": 76343,
+          "mass": 4205.566777761917,
+          "particles": 129
+        },
+        {
+          "leader": 31588,
+          "mass": 4140.364192060183,
+          "particles": 127
+        },
+        {
+          "leader": 54934,
+          "mass": 3912.1551421041104,
+          "particles": 120
+        },
+        {
+          "leader": 191242,
+          "mass": 3879.553849253243,
+          "particles": 119
+        },
+        {
+          "leader": 206387,
+          "mass": 3879.553849253243,
+          "particles": 119
+        },
+        {
+          "leader": 35859,
+          "mass": 3749.1486778497724,
+          "particles": 115
+        },
+        {
+          "leader": 51932,
+          "mass": 3749.1486778497724,
+          "particles": 115
+        },
+        {
+          "leader": 35857,
+          "mass": 3716.547384998905,
+          "particles": 114
+        },
+        {
+          "leader": 62510,
+          "mass": 3716.547384998905,
+          "particles": 114
+        },
+        {
+          "leader": 190311,
+          "mass": 3716.547384998905,
+          "particles": 114
+        },
+        {
+          "leader": 618,
+          "mass": 3683.946092148037,
+          "particles": 113
+        },
+        {
+          "leader": 56571,
+          "mass": 3651.3447992971696,
+          "particles": 112
+        },
+        {
+          "leader": 56505,
+          "mass": 3618.743506446302,
+          "particles": 111
+        },
+        {
+          "leader": 99785,
+          "mass": 3618.743506446302,
+          "particles": 111
+        },
+        {
+          "leader": 155274,
+          "mass": 3586.1422135954344,
+          "particles": 110
+        },
+        {
+          "leader": 79271,
+          "mass": 3553.540920744567,
+          "particles": 109
+        },
+        {
+          "leader": 211672,
+          "mass": 3455.737042191964,
+          "particles": 106
+        },
+        {
+          "leader": 147108,
+          "mass": 3390.534456490229,
+          "particles": 104
+        },
+        {
+          "leader": 226396,
+          "mass": 3325.3318707884937,
+          "particles": 102
+        },
+        {
+          "leader": 31828,
+          "mass": 3292.730577937626,
+          "particles": 101
+        },
+        {
+          "leader": 79691,
+          "mass": 3194.9266993850233,
+          "particles": 98
+        },
+        {
+          "leader": 99101,
+          "mass": 3194.9266993850233,
+          "particles": 98
+        },
+        {
+          "leader": 745,
+          "mass": 3162.3254065341557,
+          "particles": 97
+        },
+        {
+          "leader": 72509,
+          "mass": 3097.1228208324205,
+          "particles": 95
+        },
+        {
+          "leader": 223219,
+          "mass": 3097.1228208324205,
+          "particles": 95
+        },
+        {
+          "leader": 91498,
+          "mass": 3064.521527981553,
+          "particles": 94
+        },
+        {
+          "leader": 196052,
+          "mass": 3064.521527981553,
+          "particles": 94
+        },
+        {
+          "leader": 231570,
+          "mass": 3064.521527981553,
+          "particles": 94
+        },
+        {
+          "leader": 101304,
+          "mass": 3031.9202351306853,
+          "particles": 93
+        },
+        {
+          "leader": 210910,
+          "mass": 3031.9202351306853,
+          "particles": 93
+        },
+        {
+          "leader": 38852,
+          "mass": 2934.1163565780826,
+          "particles": 90
+        },
+        {
+          "leader": 18056,
+          "mass": 2901.515063727215,
+          "particles": 89
+        },
+        {
+          "leader": 34239,
+          "mass": 2901.515063727215,
+          "particles": 89
+        },
+        {
+          "leader": 136674,
+          "mass": 2901.515063727215,
+          "particles": 89
+        },
+        {
+          "leader": 220867,
+          "mass": 2836.31247802548,
+          "particles": 87
+        },
+        {
+          "leader": 3832,
+          "mass": 2771.1098923237446,
+          "particles": 85
+        },
+        {
+          "leader": 26572,
+          "mass": 2771.1098923237446,
+          "particles": 85
+        },
+        {
+          "leader": 72632,
+          "mass": 2771.1098923237446,
+          "particles": 85
+        },
+        {
+          "leader": 12869,
+          "mass": 2738.508599472877,
+          "particles": 84
+        },
+        {
+          "leader": 182582,
+          "mass": 2738.508599472877,
+          "particles": 84
+        },
+        {
+          "leader": 103269,
+          "mass": 2705.9073066220094,
+          "particles": 83
+        },
+        {
+          "leader": 229263,
+          "mass": 2673.306013771142,
+          "particles": 82
+        },
+        {
+          "leader": 130427,
+          "mass": 2640.704720920274,
+          "particles": 81
+        },
+        {
+          "leader": 181417,
+          "mass": 2640.704720920274,
+          "particles": 81
+        },
+        {
+          "leader": 14716,
+          "mass": 2608.1034280694066,
+          "particles": 80
+        },
+        {
+          "leader": 804,
+          "mass": 2575.502135218539,
+          "particles": 79
+        },
+        {
+          "leader": 199825,
+          "mass": 2575.502135218539,
+          "particles": 79
+        },
+        {
+          "leader": 88394,
+          "mass": 2542.9008423676714,
+          "particles": 78
+        },
+        {
+          "leader": 150115,
+          "mass": 2542.9008423676714,
+          "particles": 78
+        },
+        {
+          "leader": 162771,
+          "mass": 2542.9008423676714,
+          "particles": 78
+        },
+        {
+          "leader": 197008,
+          "mass": 2542.9008423676714,
+          "particles": 78
+        },
+        {
+          "leader": 2966,
+          "mass": 2510.299549516804,
+          "particles": 77
+        },
+        {
+          "leader": 152663,
+          "mass": 2510.299549516804,
+          "particles": 77
+        },
+        {
+          "leader": 199262,
+          "mass": 2510.299549516804,
+          "particles": 77
+        },
+        {
+          "leader": 2609,
+          "mass": 2477.6982566659362,
+          "particles": 76
+        },
+        {
+          "leader": 11595,
+          "mass": 2477.6982566659362,
+          "particles": 76
+        },
+        {
+          "leader": 68451,
+          "mass": 2477.6982566659362,
+          "particles": 76
+        },
+        {
+          "leader": 54140,
+          "mass": 2445.0969638150686,
+          "particles": 75
+        },
+        {
+          "leader": 152483,
+          "mass": 2445.0969638150686,
+          "particles": 75
+        },
+        {
+          "leader": 87255,
+          "mass": 2412.495670964201,
+          "particles": 74
+        },
+        {
+          "leader": 128480,
+          "mass": 2379.8943781133335,
+          "particles": 73
+        },
+        {
+          "leader": 139306,
+          "mass": 2379.8943781133335,
+          "particles": 73
+        },
+        {
+          "leader": 205074,
+          "mass": 2379.8943781133335,
+          "particles": 73
+        },
+        {
+          "leader": 5644,
+          "mass": 2347.293085262466,
+          "particles": 72
+        },
+        {
+          "leader": 178678,
+          "mass": 2347.293085262466,
+          "particles": 72
+        },
+        {
+          "leader": 2776,
+          "mass": 2314.6917924115983,
+          "particles": 71
+        },
+        {
+          "leader": 136266,
+          "mass": 2314.6917924115983,
+          "particles": 71
+        },
+        {
+          "leader": 142755,
+          "mass": 2314.6917924115983,
+          "particles": 71
+        },
+        {
+          "leader": 40219,
+          "mass": 2282.0904995607307,
+          "particles": 70
+        },
+        {
+          "leader": 4170,
+          "mass": 2249.489206709863,
+          "particles": 69
+        },
+        {
+          "leader": 76024,
+          "mass": 2249.489206709863,
+          "particles": 69
+        },
+        {
+          "leader": 186990,
+          "mass": 2249.489206709863,
+          "particles": 69
+        },
+        {
+          "leader": 410,
+          "mass": 2184.286621008128,
+          "particles": 67
+        },
+        {
+          "leader": 28929,
+          "mass": 2184.286621008128,
+          "particles": 67
+        },
+        {
+          "leader": 152031,
+          "mass": 2151.6853281572603,
+          "particles": 66
+        },
+        {
+          "leader": 158620,
+          "mass": 2151.6853281572603,
+          "particles": 66
+        },
+        {
+          "leader": 165023,
+          "mass": 2151.6853281572603,
+          "particles": 66
+        },
+        {
+          "leader": 167249,
+          "mass": 2119.0840353063927,
+          "particles": 65
+        },
+        {
+          "leader": 183239,
+          "mass": 2119.0840353063927,
+          "particles": 65
+        },
+        {
+          "leader": 183914,
+          "mass": 2119.0840353063927,
+          "particles": 65
+        },
+        {
+          "leader": 103898,
+          "mass": 2086.482742455525,
+          "particles": 64
+        }
+      ],
+      "total_groups": 185965
+    }
+  },
+  "haloes_passed": null,
+  "input": {
+    "epoch_index": 2,
+    "inputs": {
+      "gadget-base.gz": "316ad625795ae63678f5efcb50c37d63bb756ff474bbe50defe7a125033a54fa",
+      "gadget-base.json": "42354483254a7826b4b07c485008b0fc5b6722ad82e9a846ed6f627b9097f783",
+      "gadget-force.gz": "35559ae552d77c7bf8c055aedec4b555d14cd1ab1a8b2792a4fd2e4739b25fbf",
+      "gadget-force.json": "dae6f311f626721a7f48fcbf3ae56d5f568ecdd0f1b43d41397c817261eff056",
+      "gadget-time.gz": "4cde49060bd231989843ad929df58294e04aff5e2dc7a602d3c09bc12c66cfd3",
+      "gadget-time.json": "2c8a0e5d245b591ec2051e13ef3d06e7048a5c848cfdc70587727dc94f1f2f9c",
+      "particles.csv.gz": "194585980695c8ef6431a841a4d5752f32a7ffa07b441df19eb0c649efdeb32b",
+      "rust256.gz": "5d0ceaca87d9a43bdc2ce9fe2fea706e324f176333118c218bd3fcc63b0de7d9",
+      "rust256.json": "90c06017a2710a81e2dcd4be0e4e7bef846e82dd6546e81e591305619eb7a265",
+      "rust512-half.gz": "0b68c0c8dbc066ed3be63b2162e48e876403bd655c02ee78084c6bbb1feba686",
+      "rust512-half.json": "97097dafbc32db9d270d67b6b03b97c79c41981b1e20f5f68830ae07449f99c7",
+      "rust512.gz": "ec5d7ae6dbabb7dd1273a6f8ff475ed86a3c7f159c054d1aaac10318ab87efdd",
+      "rust512.json": "ac2a986dd603ae42582dca38f6c651b88c4eb22c991a65c4500c86fdfa5b4cb3",
+      "validation.json": "de6e2b07dc986cfd54acf0fc10ed5eed48f456705a2d2dec93c67f40b5ddf681"
+    },
+    "prerequisites": {
+      "approved_force": "14d3dfa5-c3ab-42a1-810e-d21ddcf6219c",
+      "native_import": "8c945410-24d2-4c3c-b33e-d5b5e83f5020",
+      "reviewer": {
+        "imported": {
+          "inputs": "92224e10b8dd1e8b7a25e6aa902e5dc7b0cd291be8a5e76c962cc497b87105f4",
+          "outputs": {
+            "import.json": {
+              "bytes": 756,
+              "sha256": "1daef017beb6c8ea55bd07b3b6536365d51c3475804379ac79e8e5e5b018551d"
+            }
+          },
+          "spec": "10496357df125a5ec8ea2fadcffa9ff3c98f1526fdd9b37a78cca0f2a5f573d8",
+          "uuid": "71e608f4-857e-47f5-81b3-6e938165721c",
+          "workflow": "openmhd-c1-review-import-6542b4e3bf.1"
+        },
+        "tests": {
+          "test_equal_but_low_signal_power_is_unresolved": {
+            "inputs": "ebb2451da31b9009d2b9e6c4f0bf05c515841ab6e328060a37fe7300bbe8294a",
+            "outputs": {
+              "test.json": {
+                "bytes": 135,
+                "sha256": "f806880492c2138ad05e325f9ad8af84ffd540ce8c8e49c502ebaa18cbfcbb56"
+              },
+              "test.txt": {
+                "bytes": 244,
+                "sha256": "b40a555a87b61301238c73e2236cf5588869356f4b6da7bcde448ecdb06bb01a"
+              }
+            },
+            "spec": "36364802fc80e38e86157a6a4497639de916998d5d6a7fa4c281b4d1773f6239",
+            "uuid": "0788fa80-9fc6-4904-8254-c5da29cdf294",
+            "workflow": "openmhd-c1-review-control-6542b4e3bf-1.1"
+          },
+          "test_exact_weighted_modes_and_translation_phase": {
+            "inputs": "0446e8c23cf3f77fed0c10bfdca08bab0dc3eabd298a32b1ffb4ecbd199dd8e1",
+            "outputs": {
+              "test.json": {
+                "bytes": 137,
+                "sha256": "b4b05b51aa7b1ebc689f6052b13a117d651c8a2817b982360031dfcb601a89c0"
+              },
+              "test.txt": {
+                "bytes": 248,
+                "sha256": "d3de4616458d3bdaf25bb988a6cbe6aff86c9e2542a7c46fb615e987908ab75f"
+              }
+            },
+            "spec": "44dadee8ba2d4f65580c3f65acbff3fc26436b75e00a9dd697986559b8cd1642",
+            "uuid": "b147f248-9224-4d91-b2ad-411a984ee615",
+            "workflow": "openmhd-c1-review-control-6542b4e3bf-2.1"
+          },
+          "test_halo_comparison_requires_resolved_counts_and_count_agreement": {
+            "inputs": "9a526dc7905ec7597afab7a1e40851819656bc990e87f4b13008f4abd4657999",
+            "outputs": {
+              "test.json": {
+                "bytes": 155,
+                "sha256": "ce5f45d57ae7763f53830efc6a84c6f93a1e9fd49e348ccb08b53127cf1683c9"
+              },
+              "test.txt": {
+                "bytes": 284,
+                "sha256": "a36533e6155e0d684a29e5a130b7310b2f2165ab86bc875fa2db899b1b37ad98"
+              }
+            },
+            "spec": "f361a15c21f3eb43874b7dc8da3300e6b2ed2297259c3d529580940984559f9e",
+            "uuid": "1a49e65e-5ce4-4522-a5d4-11fc3785bb88",
+            "workflow": "openmhd-c1-review-control-6542b4e3bf-3.1"
+          },
+          "test_periodic_fof_counts_transitive_groups_and_mass": {
+            "inputs": "04f59a1a6e98b97fb27b63be57c85f6d2742080fb7ba0ae2cf73e068f9c1828c",
+            "outputs": {
+              "test.json": {
+                "bytes": 141,
+                "sha256": "abc5a7dc05eeb00749a092d919d95a280adf7bb248111d20808f5e212d81fab7"
+              },
+              "test.txt": {
+                "bytes": 256,
+                "sha256": "d66d23d26dc61a6a52ecb9d2e3b0f26e7d47024844e5a7dd134f80e0164d53d7"
+              }
+            },
+            "spec": "bbf3ae7435194475541f052613b32967ebc1c9f51fb0637e8deebdeb9fdc6441",
+            "uuid": "5e29692b-a312-4fe0-839a-3180dfe565c3",
+            "workflow": "openmhd-c1-review-control-6542b4e3bf-4.1"
+          },
+          "test_power_match_still_detects_a_phase_reversal": {
+            "inputs": "a7775c371143ffab6dbc17557694eedf76c2569a59de6beb7e8245e7a9b28d9f",
+            "outputs": {
+              "test.json": {
+                "bytes": 137,
+                "sha256": "0e817e276d9714a05218b52dd432c9bd5b1f1af3b991648fd2a6bfe4d0ce7f1a"
+              },
+              "test.txt": {
+                "bytes": 248,
+                "sha256": "b656982e77c525f23cae0d5b7e99160277f90c1a218528e4335663bda05c1791"
+              }
+            },
+            "spec": "711f8148ccd504a9e3226e7a8008189fac8e6efe403f921379fd0ae190866017",
+            "uuid": "92c858b9-d517-43ef-8b07-5e2c5737120e",
+            "workflow": "openmhd-c1-review-control-6542b4e3bf-5.1"
+          },
+          "test_refinement_scope_retains_original_rust_pairs_and_limits": {
+            "inputs": "3c646f3bad1fefb9409da0dde10de35155900ec6a94ef2a70b6bbe16b6c7fe33",
+            "outputs": {
+              "test.json": {
+                "bytes": 150,
+                "sha256": "c9aa0f79a561fc106ca1337b160c9531220d6ddab28512991a76c84805405d7d"
+              },
+              "test.txt": {
+                "bytes": 274,
+                "sha256": "af3363edcbeac17566e7d69730b41d910a66a66c230354315ec770710d5cdbdc"
+              }
+            },
+            "spec": "23441c754d91c12903b1420b4b754b0d028eb8072a8298d9699d0efd6529f2f0",
+            "uuid": "261473cc-6037-4719-b0a5-85ac7655ade2",
+            "workflow": "openmhd-c1-review-control-6542b4e3bf-6.1"
+          },
+          "test_registered_mode_shell_counts_and_conjugate_exclusion": {
+            "inputs": "c463a58f3034997a38dbd8d7f0e1b5c307d9cd8ff20e24fe4ed15b685b82b1e4",
+            "outputs": {
+              "test.json": {
+                "bytes": 147,
+                "sha256": "f2147e352f86e658116d0a82ae14eea54d2cd95646b64cba8fe62735d5e6f3e2"
+              },
+              "test.txt": {
+                "bytes": 268,
+                "sha256": "96428e7af47b2d17968b368bef15cd75b5ecbb70acfb1b6d6d534acf456fa05e"
+              }
+            },
+            "spec": "ee6a140d85b0e127a2f70b369e526c8375c57ba438aa14881e0f299b0cc48512",
+            "uuid": "322fbd40-f07c-41bd-9f04-633447cef8ed",
+            "workflow": "openmhd-c1-review-control-6542b4e3bf-7.1"
+          }
+        }
+      }
+    },
+    "scope": "matched",
+    "source": "6542b4e3bf89c47e342475aecbde0621672e95d3"
+  },
+  "poisson_power": 3.814697265625,
+  "power_passed": false,
+  "powers": {
+    "gadget_force": [
+      {
+        "candidate_power": 1180.9421656937186,
+        "coherence": 0.9999999768894227,
+        "cross_power": 1181.1253594040863,
+        "modes": 112,
+        "passed": true,
+        "reference_power": 1181.3086361338358,
+        "relative_difference": 0.00031022412679260203,
+        "resolved": true
+      },
+      {
+        "candidate_power": 494.57127781493267,
+        "coherence": 0.9999993561512143,
+        "cross_power": 494.78385891796523,
+        "modes": 926,
+        "passed": true,
+        "reference_power": 494.99716880097856,
+        "relative_difference": 0.0008603907514814768,
+        "resolved": true
+      },
+      {
+        "candidate_power": 282.72625788757983,
+        "coherence": 0.9999939897051774,
+        "cross_power": 282.8940725284819,
+        "modes": 2510,
+        "passed": true,
+        "reference_power": 283.0653893798936,
+        "relative_difference": 0.0011980676728323703,
+        "resolved": true
+      },
+      {
+        "candidate_power": 197.9073848278088,
+        "coherence": 0.9999689495430379,
+        "cross_power": 198.04800163129931,
+        "modes": 4977,
+        "passed": true,
+        "reference_power": 198.20102661939328,
+        "relative_difference": 0.0014815351695849355,
+        "resolved": true
+      }
+    ],
+    "gadget_time": [
+      {
+        "candidate_power": 1180.8129086771032,
+        "coherence": 0.9999999368007902,
+        "cross_power": 1180.87746078635,
+        "modes": 112,
+        "passed": true,
+        "reference_power": 1180.9421656937186,
+        "relative_difference": 0.00010945245277060867,
+        "resolved": true
+      },
+      {
+        "candidate_power": 494.57138633297836,
+        "coherence": 0.9999990412834965,
+        "cross_power": 494.5708579202543,
+        "modes": 926,
+        "passed": true,
+        "reference_power": 494.57127781493267,
+        "relative_difference": 2.1941841454875544e-07,
+        "resolved": true
+      },
+      {
+        "candidate_power": 282.77159918688966,
+        "coherence": 0.9999923422462894,
+        "cross_power": 282.74676240672505,
+        "modes": 2510,
+        "passed": true,
+        "reference_power": 282.72625788757983,
+        "relative_difference": 0.00016037173076388633,
+        "resolved": true
+      },
+      {
+        "candidate_power": 197.99467605451002,
+        "coherence": 0.99996309926306,
+        "cross_power": 197.94372109079214,
+        "modes": 4977,
+        "passed": true,
+        "reference_power": 197.9073848278088,
+        "relative_difference": 0.00044107109382074405,
+        "resolved": true
+      }
+    ],
+    "matched": [
+      {
+        "candidate_power": 1167.1926477960812,
+        "coherence": 0.9999886334364493,
+        "cross_power": 1174.216083300045,
+        "modes": 112,
+        "passed": true,
+        "reference_power": 1181.3086361338358,
+        "relative_difference": 0.011949449877851626,
+        "resolved": true
+      },
+      {
+        "candidate_power": 473.176543993474,
+        "coherence": 0.9997489150183486,
+        "cross_power": 483.8423768233443,
+        "modes": 926,
+        "passed": true,
+        "reference_power": 494.99716880097856,
+        "relative_difference": 0.04408232245117727,
+        "resolved": true
+      },
+      {
+        "candidate_power": 258.1461871972966,
+        "coherence": 0.9986707635680666,
+        "cross_power": 269.9594775307848,
+        "modes": 2510,
+        "passed": false,
+        "reference_power": 283.0653893798936,
+        "relative_difference": 0.08803337715425763,
+        "resolved": true
+      },
+      {
+        "candidate_power": 169.98924297594476,
+        "coherence": 0.9964252848840651,
+        "cross_power": 182.89776953751348,
+        "modes": 4977,
+        "passed": false,
+        "reference_power": 198.20102661939328,
+        "relative_difference": 0.1423392407428029,
+        "resolved": true
+      }
+    ],
+    "rust_mesh": [
+      {
+        "candidate_power": 1147.6607610166752,
+        "coherence": 0.9999699562774158,
+        "cross_power": 1146.5043141985536,
+        "modes": 112,
+        "passed": true,
+        "reference_power": 1145.417856879357,
+        "relative_difference": 0.001958153632621862,
+        "resolved": true
+      },
+      {
+        "candidate_power": 447.1938184782582,
+        "coherence": 0.9996044466952655,
+        "cross_power": 446.6927615049485,
+        "modes": 926,
+        "passed": true,
+        "reference_power": 446.54546113757465,
+        "relative_difference": 0.0014519402773278678,
+        "resolved": true
+      },
+      {
+        "candidate_power": 232.6786840709258,
+        "coherence": 0.9984288373050736,
+        "cross_power": 232.14895735845008,
+        "modes": 2510,
+        "passed": true,
+        "reference_power": 232.34998232626376,
+        "relative_difference": 0.0014146837515163213,
+        "resolved": true
+      },
+      {
+        "candidate_power": 147.94587509741942,
+        "coherence": 0.9960919121241684,
+        "cross_power": 147.16917585894132,
+        "modes": 4977,
+        "passed": true,
+        "reference_power": 147.5475583358532,
+        "relative_difference": 0.0026995821961319777,
+        "resolved": true
+      }
+    ],
+    "rust_time": [
+      {
+        "candidate_power": 1145.417856879357,
+        "coherence": 0.9999671788543706,
+        "cross_power": 1156.2160455275528,
+        "modes": 112,
+        "passed": false,
+        "reference_power": 1167.1926477960812,
+        "relative_difference": 0.018655695748118206,
+        "resolved": true
+      },
+      {
+        "candidate_power": 446.54546113757465,
+        "coherence": 0.9996059359331906,
+        "cross_power": 459.48704382380333,
+        "modes": 926,
+        "passed": false,
+        "reference_power": 473.176543993474,
+        "relative_difference": 0.05628149407225613,
+        "resolved": true
+      },
+      {
+        "candidate_power": 232.34998232626376,
+        "coherence": 0.9983747347405141,
+        "cross_power": 244.51063943661566,
+        "modes": 2510,
+        "passed": false,
+        "reference_power": 258.1461871972966,
+        "relative_difference": 0.09992866891083418,
+        "resolved": true
+      },
+      {
+        "candidate_power": 147.5475583358532,
+        "coherence": 0.9960961603881621,
+        "cross_power": 157.7531352992332,
+        "modes": 4977,
+        "passed": false,
+        "reference_power": 169.98924297594476,
+        "relative_difference": 0.13201826331603395,
+        "resolved": true
+      }
+    ]
+  },
+  "receipts": {
+    "gadget-base": {
+      "raw": {
+        "bytes": 13644656,
+        "sha256": "3b545d02e77ce2286dc3557d4a29bd009634b82fbe5d6493b3dd0a6250c34e75"
+      },
+      "scale_factor": 0.5946035575013603,
+      "uuid": "2daf1868-2785-4aa6-8112-7cf5fc544942"
+    },
+    "gadget-force": {
+      "raw": {
+        "bytes": 13644656,
+        "sha256": "ce6a42427c2f0a61aa630e59bff2cebc7b1eb7a8bb15366a512cc2ef63aae945"
+      },
+      "scale_factor": 0.5946035575013603,
+      "uuid": "6b790a4b-5178-4287-8c98-60d2a5fd2281"
+    },
+    "gadget-time": {
+      "raw": {
+        "bytes": 13644656,
+        "sha256": "31c9db0ff8ebc1e5428e1f04346bf11d43083f9b24e6d67b203051ea03cce49b"
+      },
+      "scale_factor": 0.5946035575013603,
+      "uuid": "36b51af1-774d-42d7-8524-80ff7b96d84c"
+    },
+    "rust256": {
+      "raw": {
+        "bytes": 60198219,
+        "sha256": "0a1caa598cc2df9c8a2cdcf1bf20ee02c080328cc2572c7ab4f5d2c6f61e2c56"
+      },
+      "scale_factor": 0.5946035575013605,
+      "uuid": "68b6e4cf-c9ef-49ca-9d18-3ff9e668bcf4"
+    },
+    "rust512": {
+      "raw": {
+        "bytes": 60197781,
+        "sha256": "b78b60b7726ece73fab5cf2424c64515104e56e2db47d2f981b3da0963ae2e27"
+      },
+      "scale_factor": 0.5946035575013605,
+      "uuid": "a6d7cdf9-98c1-42fe-bc5f-53932d0396ee"
+    },
+    "rust512-half": {
+      "raw": {
+        "bytes": 60197684,
+        "sha256": "82969c49e9f331847f6540ebc8717d0778d3863dedf3d064663d3da6c0dbef15"
+      },
+      "scale_factor": 0.5946035575013605,
+      "uuid": "b98013f3-dcdc-4d00-b9b2-a14d73c8f676"
+    }
+  },
+  "scale_factor": 0.5946035575013605,
+  "schema": "openmhd-c1-matched-epoch-review-v1",
+  "scope": "matched"
+}

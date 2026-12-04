@@ -1,0 +1,177 @@
+{
+  "box_length_mpc_over_h": 100.0,
+  "epoch_absolute_tolerance": 1e-12,
+  "force_profile": {
+    "cutoff_in_split_widths": 8.0,
+    "name": "gaussian-split-tsc-v1",
+    "softening_comoving_mpc_over_h": 0.01,
+    "softening_spline_radius_multiple": 2.8,
+    "split_width_in_cell_widths": 1.5
+  },
+  "gadget_commit": "c64a4a2dd3c95fc97f3c1efb4b7287599ea9ea4b",
+  "gadget_parameter_file": "gadget_c1_box64.txt",
+  "haloes": {
+    "comparison_scale_factor": 1.0,
+    "count_edges": [
+      64,
+      128,
+      256,
+      512,
+      1024,
+      2048,
+      4096,
+      262145
+    ],
+    "count_relative_tolerance": 0.15,
+    "finest_rust_selection": "rust512-half",
+    "linking_length_over_spacing": 0.2,
+    "min_radius_in_fine_mesh_cells": 2.0,
+    "min_reference_groups_per_bin": 20,
+    "required_bin_lower_edges": [
+      128,
+      256
+    ]
+  },
+  "handoff_workflows": {
+    "256": "143b7ca6-3980-47cd-a439-633be8e70950",
+    "512": "b43f5d40-8a47-4c77-89c5-fdfed508ac11"
+  },
+  "initial_csv_sha256": "64f32d501533103653e1f7a5e3faa00b6315d86aae81e889f27d714e9a61224d",
+  "initial_hdf5_sha256": "6320653fbce034e18e0ddeb31b73f979038c6d4d92cd600d78e0763aa9b40191",
+  "initial_scale_factor": 0.015625,
+  "initial_workflow": "b70f9b3d-9f13-4220-8231-cef539808ad1",
+  "particles": 262144,
+  "power": {
+    "comparisons": {
+      "gadget_force": {
+        "candidate": "gadget-time",
+        "coherence_min": 0.999,
+        "reference": "gadget-force",
+        "relative_power_limit": 0.01
+      },
+      "gadget_time": {
+        "candidate": "gadget-base",
+        "coherence_min": 0.999,
+        "reference": "gadget-time",
+        "relative_power_limit": 0.01
+      },
+      "matched": {
+        "candidate": "rust512-half",
+        "coherence_min": 0.98,
+        "reference": "gadget-force",
+        "relative_power_limit": 0.05
+      },
+      "rust_mesh": {
+        "candidate": "rust256",
+        "coherence_min": 0.99,
+        "reference": "rust512",
+        "relative_power_limit": 0.03
+      },
+      "rust_time": {
+        "candidate": "rust512",
+        "coherence_min": 0.999,
+        "reference": "rust512-half",
+        "relative_power_limit": 0.01
+      }
+    },
+    "min_independent_modes": 12,
+    "min_reference_to_poisson_ratio": 4.0,
+    "mode_edges": [
+      2,
+      4,
+      8,
+      12,
+      16
+    ]
+  },
+  "rust_initial_output_sha256": "71350b163cbacd16bf781e880135b5d0ab139e1904e261db83fadb72fe8768d9",
+  "scale_factors": [
+    0.3535533905932738,
+    0.5946035575013605,
+    1.0
+  ],
+  "schema": "openmhd-c1-box64-matched-validation-v1",
+  "selections": {
+    "gadget-base": {
+      "cpus": 4,
+      "engine": "gadget",
+      "memory": "8Gi",
+      "parameters": {
+        "ErrTolForceAcc": 0.002,
+        "ErrTolIntAccuracy": 0.01,
+        "MaxSizeTimestep": 0.005
+      },
+      "ranks": 4,
+      "seconds": 14400
+    },
+    "gadget-force": {
+      "cpus": 4,
+      "engine": "gadget",
+      "memory": "8Gi",
+      "parameters": {
+        "ErrTolForceAcc": 0.001,
+        "ErrTolIntAccuracy": 0.0025,
+        "MaxSizeTimestep": 0.0025
+      },
+      "ranks": 4,
+      "seconds": 14400
+    },
+    "gadget-time": {
+      "cpus": 4,
+      "engine": "gadget",
+      "memory": "8Gi",
+      "parameters": {
+        "ErrTolForceAcc": 0.002,
+        "ErrTolIntAccuracy": 0.0025,
+        "MaxSizeTimestep": 0.0025
+      },
+      "ranks": 4,
+      "seconds": 14400
+    },
+    "rust256": {
+      "cpus": 8,
+      "engine": "rust",
+      "force_profile": {
+        "cutoff_in_split_widths": 8.0,
+        "name": "gaussian-split-tsc-v1",
+        "softening_comoving_mpc_over_h": 0.01,
+        "softening_spline_radius_multiple": 2.8,
+        "split_width_in_cell_widths": 1.5
+      },
+      "max_log_step": 0.01,
+      "memory": "8Gi",
+      "mesh": 256,
+      "seconds": 21046
+    },
+    "rust512": {
+      "cpus": 8,
+      "engine": "rust",
+      "force_profile": {
+        "cutoff_in_split_widths": 8.0,
+        "name": "gaussian-split-tsc-v1",
+        "softening_comoving_mpc_over_h": 0.01,
+        "softening_spline_radius_multiple": 2.8,
+        "split_width_in_cell_widths": 1.5
+      },
+      "max_log_step": 0.01,
+      "memory": "20Gi",
+      "mesh": 512,
+      "seconds": 87799
+    },
+    "rust512-half": {
+      "cpus": 8,
+      "engine": "rust",
+      "force_profile": {
+        "cutoff_in_split_widths": 8.0,
+        "name": "gaussian-split-tsc-v1",
+        "softening_comoving_mpc_over_h": 0.01,
+        "softening_spline_radius_multiple": 2.8,
+        "split_width_in_cell_widths": 1.5
+      },
+      "max_log_step": 0.005,
+      "memory": "20Gi",
+      "mesh": 512,
+      "seconds": 174697
+    }
+  }
+}

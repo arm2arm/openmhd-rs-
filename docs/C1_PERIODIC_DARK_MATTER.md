@@ -345,6 +345,30 @@ changed those quantities by at most 0.0260% and 0.0473%, respectively.
 Halving the step cap changed them by at most 0.00146% and 0.000180%.
 [TSC early-evolution results and independent reductions](../tests/reference/c1_periodic_dark_matter/3e36eb3af9/gaussian-split-early-growth/verification.json).
 
+### Matched 64³ particle results
+
+All six native simulations reached the three registered epochs with the
+common particle IDs and masses. Newton reviewed their original snapshots
+at $a=0.35355$, $0.59460$ and $1$. All four power bands were resolved in
+each comparison.
+
+| Comparison | Power bands passed | Largest relative difference |
+|---|---:|---:|
+| GADGET-4 force refinement | 12 / 12 | 0.148% |
+| GADGET-4 timestep refinement | 12 / 12 | 0.195% |
+| Rust mesh refinement, $256^3$ to $512^3$ | 12 / 12 | 0.458% |
+| Rust timestep refinement, $\Delta\ln a=0.01$ to $0.005$ | 1 / 12 | 15.70% |
+| Finest Rust result against the refined-force GADGET-4 result | 6 / 12 | 14.23% |
+
+Halving the Rust timestep increased power in every band. At $a=1$, the
+finest Rust run had 49 and 32 groups in the registered 128–255 and
+256–511-particle bins, compared with 72 and 43 in the GADGET-4 reference.
+Both bins missed the count tolerance. The registered matched-box gate
+therefore remains open. The next controlled comparison starts from a
+common nonlinear Rust snapshot and refines the timestep at fixed force
+resolution.
+[Three epoch reports and original workflow identities](../tests/reference/c1_periodic_dark_matter/6542b4e3b/matched-box64-slurm/verification.json).
+
 ### Measured Rust refinement
 
 All four Rust runs reached all three registered epochs with the original
