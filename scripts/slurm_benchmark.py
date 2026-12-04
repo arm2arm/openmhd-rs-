@@ -147,14 +147,16 @@ def submit(args):
     run = args.run.resolve()
     plan = load(run)
     check_source(run, plan)
-    require((args.mpi_prefix / "bin/mpicc").is_file() and (args.rust_bin / "cargo").is_file(),
-            "private site MPI and pinned Rust paths")
+    if plan["tasks"]:
+        require(args.mpi and args.mpi_prefix and args.rust_bin
+                and (args.mpi_prefix / "bin/mpicc").is_file() and (args.rust_bin / "cargo").is_file(),
+                "benchmark cases require the site MPI and pinned Rust toolchain")
     state = run / "submission"
     state.mkdir(exist_ok=False)
     (run / "logs").mkdir()
     configuration = dict(plan=pin(run / "plan.json"), partition=args.partition, node=args.node,
-                         mpi=args.mpi, mpi_prefix=str(args.mpi_prefix.resolve()),
-                         rust_bin=str(args.rust_bin.resolve()))
+                         mpi=args.mpi, mpi_prefix=str(args.mpi_prefix.resolve()) if args.mpi_prefix else None,
+                         rust_bin=str(args.rust_bin.resolve()) if args.rust_bin else None)
     write(state / "configuration.json", configuration)
     jobs = {}
 
@@ -415,15 +417,16 @@ def worker(run, stage, index):
     plan = load(run)
     configuration = read(run / "submission/configuration.json")
     require(configuration["plan"] == pin(run / "plan.json"), "submitted plan identity")
-    mpi = Path(configuration["mpi_prefix"])
     if configuration["node"]:
         require(os.environ["SLURMD_NODENAME"] == configuration["node"], "requested Slurm node")
-    env = dict(os.environ, OPENMHD_JOB_SCHEDULER="slurm", OPENMHD_SLURM_MPI=configuration["mpi"],
-               MPICC=str(mpi / "bin/mpicc"), OMP_NUM_THREADS="1",
+    env = dict(os.environ, OPENMHD_JOB_SCHEDULER="slurm", OMP_NUM_THREADS="1",
                MKL_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
-    env["PATH"] = os.pathsep.join((configuration["rust_bin"], str(mpi / "bin"), env["PATH"]))
-    env["LD_LIBRARY_PATH"] = os.pathsep.join(
-        (str(mpi / "lib"), str(mpi / "lib64"), env.get("LD_LIBRARY_PATH", ""))).rstrip(os.pathsep)
+    if plan["tasks"]:
+        mpi = Path(configuration["mpi_prefix"])
+        env.update(OPENMHD_SLURM_MPI=configuration["mpi"], MPICC=str(mpi / "bin/mpicc"))
+        env["PATH"] = os.pathsep.join((configuration["rust_bin"], str(mpi / "bin"), env["PATH"]))
+        env["LD_LIBRARY_PATH"] = os.pathsep.join(
+            (str(mpi / "lib"), str(mpi / "lib64"), env.get("LD_LIBRARY_PATH", ""))).rstrip(os.pathsep)
     env["PYTHONPATH"] = os.pathsep.join(map(str, (run / "source" / M3, run / "source" / GRAVITY)))
     if stage == "build":
         check_source(run, plan)
@@ -468,9 +471,9 @@ def main():
     start.add_argument("--partition", required=True)
     start.add_argument("--node")
     start.add_argument("--account")
-    start.add_argument("--mpi", required=True)
-    start.add_argument("--mpi-prefix", type=Path, required=True)
-    start.add_argument("--rust-bin", type=Path, required=True)
+    start.add_argument("--mpi")
+    start.add_argument("--mpi-prefix", type=Path)
+    start.add_argument("--rust-bin", type=Path)
     invoke = cli.add_parser("worker")
     invoke.add_argument("run", type=Path)
     invoke.add_argument("stage", choices=("build", "case", "review"))

@@ -64,7 +64,7 @@ For a controlled threading comparison, the standalone direct-gravity benchmark r
 
 Use the repository's pinned Rust version and the site's MPI installation. The Slurm driver uses the same case generators and numerical checks as the REANA benchmark runners. Its MPI launch runs inside the requested allocation with one Rayon or OpenMP team per rank. [Case runner](../reana/m3/mpi_case.py) · [Gravity runner](../benchmarks/m3/gravity-threading/case.py)
 
-Prepare a clean committed source tree on a machine that has Git. Copy the complete resulting run directory to shared cluster storage if preparation takes place elsewhere. Submit from a Slurm client host. The site paths and scheduler settings are supplied at submission.
+Prepare a clean committed source tree on a machine that has Git. Copy the complete resulting run directory to shared cluster storage if preparation takes place elsewhere. Submit from a Slurm client host. Load the site's MPI environment before submission so its dependent libraries are available to the jobs. The site paths and scheduler settings are supplied at submission.
 
 ```bash
 run="$NEWTON_RUN_ROOT/openmhd-canary"
@@ -80,4 +80,4 @@ The canary uses the archived 3D face flip on one and two ranks and the analytic 
 
 The build job checks formatting and strict Clippy, compiles each selected executable once, and records the compiler, linked libraries, job ID and executable checksums. Array groups share one resource declaration. Tasks run one at a time for comparable timing. The independent review depends on successful completion of the build and every array group. Keep `plan.json`, `submission/`, `build/receipt.json`, case receipts, raw outputs and `verified.json` with the results. Memory is the Slurm job cgroup peak when the site exposes it.
 
-The manually dispatched GitHub workflow requires a protected default branch, a site-approved self-hosted submit runner in the `newton-slurm` group, and the `newton-benchmarks` environment. Configure its site variables there. The workflow waits for the numerical verdict and uploads the result and scheduler IDs. [GitHub workflow](../.github/workflows/slurm-benchmarks.yml) · [Slurm job arrays](https://slurm.schedmd.com/job_array.html).
+The manually dispatched GitHub workflow requires a protected default branch, a site-approved self-hosted submit runner in the `newton-slurm` group, and the `newton-benchmarks` environment. Restrict the runner group to the default-branch workflow and configure its site variables in that environment. The workflow waits for the numerical verdict and uploads the result and scheduler IDs. [GitHub workflow](../.github/workflows/slurm-benchmarks.yml) · [Slurm job arrays](https://slurm.schedmd.com/job_array.html).
