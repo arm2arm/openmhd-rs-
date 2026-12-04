@@ -25,6 +25,8 @@ FACE_RECONSTRUCTIONS = frozenset((QUADRATIC_CELL_AVERAGES, COMPACT_CELL_AVERAGES
                                  COMPACT_RESIDUAL_CORRECTION))
 BOOSTS = {1: (2., -1., 0.5), 2: (10., 7., -3.)}
 BOOST_MODE = "evolve-compact-cell-averages-boost-v1"
+SPLIT_BOOST_CHECKPOINT_MODE = "metric-event-split-boost-checkpoint"
+SPLIT_BOOST_CHECKPOINT_PROFILE = "m2c-oblique-metric-split-boost-checkpoint-v1"
 DOMAIN = b"domain periodic 0 0 0 1 1 1\n"
 ZERO_TAIL = b" 0 0 0 0\n"
 
@@ -167,6 +169,18 @@ def boost_velocity(case):
     index = case["boost"]
     require(type(index) is int and index in BOOSTS, "registered B01 boost")
     return BOOSTS[index]
+
+
+def split_checkpoint_translation(case):
+    """Return the common translation for the registered split B01 window."""
+    args = case.get("args")
+    if not args or args[0] != SPLIT_BOOST_CHECKPOINT_MODE:
+        return None
+    index = case.get("boost")
+    require((case["n"], case["mesh"], case["motion"], case["window"], case["event_level"],
+             case["cap_count"], case["threads"]) == (8, "regular", "deforming", 1, 8, 128, 4)
+            and type(index) is int and (index == 0 or index in BOOSTS), "registered split B01 window")
+    return (0., 0., 0.) if index == 0 else BOOSTS[index]
 
 
 def verify_selection(case, catalog, witness, index):

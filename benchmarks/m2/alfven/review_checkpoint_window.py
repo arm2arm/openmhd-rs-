@@ -14,7 +14,8 @@ import struct
 from uuid import UUID
 
 from checkpoint_pair_data import PairWriter
-from evolution_inputs import SHAPES, SIZES, boost_velocity, catalog_rows, sha, velocity_words
+from evolution_inputs import (SHAPES, SIZES, SPLIT_BOOST_CHECKPOINT_MODE, SPLIT_BOOST_CHECKPOINT_PROFILE,
+                              boost_velocity, catalog_rows, sha, split_checkpoint_translation, velocity_words)
 from oblique_wave import AMPLITUDE, END, GAMMA, GUIDE
 from review_evolution import RawLines, initial_scales
 from review_initial import BUDGET_LIMIT, LOCAL_LIMIT, maximum, number, require
@@ -26,6 +27,8 @@ SCHEMA = "m2c-oblique-metric-checkpoint-review-v1"
 PROFILE = b"m2c-oblique-metric-event-checkpoint-v1"
 CHECKPOINT_DOMAIN = b"m2c-oblique-metric-window-v1"
 FORMAT = 0x4D32433300000003
+SPLIT_FORMAT = 0x4D3243330000000C
+SPLIT_CHECKPOINT_DOMAIN = b"m2c-oblique-metric-split-boost-window-v1"
 LEVELS = (8, 9, 10)
 
 
@@ -47,23 +50,30 @@ def read_checkpoint(body, case):
         require(all(map(math.isfinite, values)), "nonfinite checkpoint value")
         return values
 
+    split = split_checkpoint_translation(case)
+    format_word = FORMAT if split is None else SPLIT_FORMAT
+    domain = CHECKPOINT_DOMAIN if split is None else SPLIT_CHECKPOINT_DOMAIN
+    boost = boost_velocity(case) if split is None else split
     require(len(body) >= 64 and body[:16] == b"OPENMHD-RESTART\0"
-            and struct.unpack("<QQ", body[16:32]) == (FORMAT, len(body) - 64)
+            and struct.unpack("<QQ", body[16:32]) == (format_word, len(body) - 64)
             and hashlib.sha256(body[:-32]).digest() == body[-32:],
             "sealed metric checkpoint")
     stream = io.BytesIO(body[32:-32])
-    require(integer(stream) == 0, "registered linear-upwind induction")
+    if split is None:
+        require(integer(stream) == 0, "registered linear-upwind induction")
+    else:
+        require(struct.pack("<3d", *reals(stream, 3)) == struct.pack("<3d", *split),
+                "checkpoint split translation")
     sized(stream, 32)  # Source fingerprint. The native reader checks its build identity.
     require(sized(stream, 32).hex() == case["binary"], "checkpoint executable identity")
-    meta = io.BytesIO(sized(stream, (8 + len(CHECKPOINT_DOMAIN)) + (8 + 32) + 24))
+    meta = io.BytesIO(sized(stream, (8 + len(domain)) + (8 + 32) + 24))
     case_digest = hashlib.sha256(
-        CHECKPOINT_DOMAIN + bytes([case["wave"] == "standing"])
+        domain + bytes([case["wave"] == "standing"])
         + struct.pack("<I", case["cap_count"]) + bytes.fromhex(case["catalog_sha256"])
     ).digest()
-    boost = boost_velocity(case)
     if "boost" in case:
         case_digest = hashlib.sha256(case_digest + struct.pack("<3d", *boost)).digest()
-    require(sized(meta, len(CHECKPOINT_DOMAIN)) == CHECKPOINT_DOMAIN
+    require(sized(meta, len(domain)) == domain
             and sized(meta, 32) == case_digest, "checkpoint wave, catalog and cap")
     window, level = integer(meta), integer(meta)
     time = reals(meta, 1)[0]
@@ -237,10 +247,11 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
     wave, n, level = case["wave"], case["n"], case["event_level"]
     first = parent is None
     mode = "metric-event-checkpoint" if first else "metric-event-resume"
-    boost = boost_velocity(case)
+    split = split_checkpoint_translation(case)
+    boost = boost_velocity(case) if split is None else split
     if "boost" in case:
         require(first, "B01 requires a fresh boosted initial state")
-        mode = "metric-event-boost-checkpoint"
+        mode = "metric-event-boost-checkpoint" if split is None else SPLIT_BOOST_CHECKPOINT_MODE
     threads = str(8 if n == 64 else 4).encode()
     arguments = [mode, wave, "catalog.txt", threads.decode(), str(case["cap_count"]), str(level)]
     if "boost" in case:
@@ -253,15 +264,26 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
             and case["args"] == arguments
             and native["returncode"] == 0 and native["timed_out"] is False
             and sha(catalog) == case["catalog_sha256"], "completed selected checkpointed C02 branch")
-    tag = [PROFILE, wave.capitalize().encode(), str(n**3).encode(), threads,
+    profile = PROFILE if split is None else SPLIT_BOOST_CHECKPOINT_PROFILE.encode()
+    tag = [profile, wave.capitalize().encode(), str(n**3).encode(), threads,
            str(case["cap_count"]).encode(), str(level).encode()]
     require(stream.line().split() == tag, "native checkpointed C02 trace")
-    origin, velocity = {}, {}
+    if split is not None:
+        shift = [struct.pack(">d", value).hex().encode() for value in split]
+        require(stream.line().split() == [b"SPLIT_TRANSLATION", *shift], "native split translation words")
+    origin, velocity, checkpoint_velocity = {}, {}, {}
     for row, point, speed in catalog_rows(catalog, n):
         require(speed == velocity_words("deforming", point), "registered generator velocity words")
         owner = row.split()[1].decode("ascii")
         origin[owner] = tuple(map(Fraction, point))
-        velocity[owner] = tuple(Fraction(float(value) + b) for value, b in zip(speed.split(), boost))
+        values = tuple(map(float, speed.split()))
+        if split is None:
+            velocity[owner] = tuple(Fraction(value + b) for value, b in zip(values, boost))
+            checkpoint_velocity[owner] = velocity[owner]
+        else:
+            # The restart stores deformation speeds. The trajectory combines their exact words.
+            checkpoint_velocity[owner] = tuple(map(Fraction, values))
+            velocity[owner] = tuple(value + Fraction(b) for value, b in zip(checkpoint_velocity[owner], boost))
     ending = read_checkpoint(checkpoint, case)
     require((ending["window"], ending["level"]) == (case["window"], level), "new checkpoint ordinal and level")
     states = [ending]
@@ -278,7 +300,8 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
         states.append(saved)
     for state in states:
         require(state["owners"].keys() == origin.keys()
-                and all(tuple(map(Fraction, value[2])) == velocity[key] for key, value in state["owners"].items()),
+                and all(tuple(map(Fraction, value[2])) == checkpoint_velocity[key]
+                        for key, value in state["owners"].items()),
                 "checkpoint generator identities and prescribed motion")
     before = snapshot_bytes(stream, 0, len(origin), start)
     initial_snapshot = before if capture_boost_endpoints else None
@@ -290,12 +313,15 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
     else:
         require(case.get("parent_sha256") is None, "first checkpoint has no predecessor")
     schedule = read_schedule(stream, case, origin, start, parent_sha)
+    if split is not None:
+        require(schedule["components"] == 3036 and schedule["duration"] == schedule["cap"],
+                "registered split B01 window and continuous components")
     scales = None if baseline is None else initial_scales(baseline)
     parallel = int(wave == "standing")
     args = (origin, velocity)
     initial, areas, baseline, scales = measure_snapshot(
         before, *args, 0, start, parallel, workers, baseline, scales,
-        n=n, anchor=(points, winding, Fraction(0)), boost=boost,
+        n=n, anchor=(points, winding, Fraction(0)), boost=boost, once_rounded=split is not None,
     )
     for state in states:
         require(all(abs(a - b) <= BUDGET_LIMIT * scale for a, b, scale in zip(state["initial_gas"], baseline, scales)),
@@ -308,9 +334,10 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
         stages = event_stage_pair([stream.line().split(), stream.line().split()])
         rows = [stream.line().split() for _ in range(stages["corrector"]["faces"])]
         after = snapshot_bytes(stream, index, len(origin), time)
+        elapsed_arg = elapsed if split is None else Fraction(float(elapsed))
         current, new_areas, _, _ = measure_snapshot(
             after, *args, index, time, parallel, workers, baseline, scales,
-            n=n, anchor=(points, winding, elapsed), boost=boost,
+            n=n, anchor=(points, winding, elapsed_arg), boost=boost, once_rounded=split is not None,
         )
         required = tuple(schedule["required"].get(t, set()) for t in (tick, last))
         physical = verify_ledger(rows, before, after, (areas, new_areas), dt, scales, stages, current, required)

@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 from uuid import UUID
 
-from evolution_inputs import COMPACT_CELL_AVERAGES, boost_velocity
+from evolution_inputs import COMPACT_CELL_AVERAGES, boost_velocity, split_checkpoint_translation
 from initial_geometry import require
 from oblique_wave import AMPLITUDE, END, PRESSURE, primitive
 from review_evolution import review
@@ -98,11 +98,18 @@ def pair(base, shifted, workers):
 def deforming_pair(baseline, boosted):
     """Compare two independently reconstructed, complete first-window reports."""
     old, new = baseline["case"], boosted["case"]
-    boost = boost_velocity(new)
-    require("boost" not in old and "boost" in new and old["wave"] in ("standing", "travelling")
+    old_split, new_split = split_checkpoint_translation(old), split_checkpoint_translation(new)
+    if old_split is None:
+        require(new_split is None and "boost" not in old and "boost" in new, "same original first-window profile")
+        boost = boost_velocity(new)
+    else:
+        require(new_split is not None and old["boost"] == 0 and new["boost"] in (1, 2),
+                "same split B01 profile and explicit zero-boost baseline")
+        boost = new_split
+    require(old["wave"] in ("standing", "travelling")
             and (old["mesh"], old["motion"], old["n"], old["window"], old["event_level"], old["cap_count"])
                 == ("regular", "deforming", 8, 1, 8, 128)
-            and {k: v for k, v in old.items() if k != "args"}
+            and {k: v for k, v in old.items() if k not in ("args", "boost")}
                 == {k: v for k, v in new.items() if k not in ("args", "boost")}
             and UUID(baseline["workflow"]) != UUID(boosted["workflow"]),
             "same deforming wave, build, catalog, clock cap and resources")

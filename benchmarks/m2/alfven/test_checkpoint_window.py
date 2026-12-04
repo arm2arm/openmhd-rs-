@@ -2,13 +2,14 @@ from fractions import Fraction
 import hashlib
 import io
 import json
+import math
 from pathlib import Path
 import struct
 import unittest
 
 from compare_coupled_branches import Face, Step
 from compare_metric_event_windows import compare
-from oblique_wave import END
+from oblique_wave import AMPLITUDE, END, GAMMA, GUIDE
 from review_checkpoint_window import checkpoint_snapshot, read_checkpoint, read_interval, read_schedule
 from review_evolution import RawLines, positions
 from reuse_first_window_review import OriginalTrace
@@ -58,6 +59,45 @@ class WindowReviewTests(unittest.TestCase):
         checkpoint[100] ^= 1
         with self.assertRaisesRegex(ValueError, "sealed metric checkpoint"):
             read_checkpoint(checkpoint, case)
+
+    def test_split_checkpoint_binds_translation_and_wave_case(self):
+        case = dict(wave="travelling", n=8, mesh="regular", motion="deforming", window=1, event_level=8,
+                    cap_count=128, threads=4, boost=1, binary="11" * 32, catalog_sha256="23" * 32,
+                    args=["metric-event-split-boost-checkpoint", "travelling", "catalog.txt", "4", "128", "8",
+                          "1", "checkpoint.bin"])
+        translation = (2., -1., .5)
+        time = END / 128
+        domain = b"m2c-oblique-metric-split-boost-window-v1"
+
+        def sized(data):
+            return struct.pack("<Q", len(data)) + data
+
+        raw_case = domain + b"\0" + struct.pack("<I", 128) + bytes.fromhex(case["catalog_sha256"])
+        identity = hashlib.sha256(hashlib.sha256(raw_case).digest() + struct.pack("<3d", *translation)).digest()
+        base_speed = (2. ** -46, -.02, .03)
+        owners = b"".join(struct.pack("<2Q3d3q3d9d", 0, owner, .25, .75, .5, 0, 0, 0, *base_speed,
+                                      1., 0., 0., 0., 2., 0., 0., 0., 0.) for owner in range(512))
+
+        def envelope(shift, digest):
+            meta = sized(domain) + sized(digest) + struct.pack("<QQd", 1, 8, time)
+            before_owners = struct.pack("<6d8dd3d3q3d5dQ", 0., 0., 0., 1., 1., 1.,
+                                        GAMMA, *GUIDE, *translation, math.hypot(1., AMPLITUDE), time,
+                                        0., 0., 0., 0, 0, 0, 0., 0., 0., 512., 0., 0., 0., 1024., 512)
+            payload = (struct.pack("<3d", *shift) + sized(bytes(32)) + sized(bytes.fromhex(case["binary"]))
+                       + sized(meta) + before_owners + owners + sized(bytes(32)))
+            message = b"OPENMHD-RESTART\0" + struct.pack("<QQ", 0x4D3243330000000C, len(payload)) + payload
+            return message + hashlib.sha256(message).digest()
+
+        check = read_checkpoint(envelope(translation, identity), case)
+        self.assertEqual((check["window"], check["level"], check["time"]), (1, 8, time))
+        self.assertEqual(check["owners"]["0" * 32][2], base_speed)
+        with self.assertRaisesRegex(ValueError, "checkpoint split translation"):
+            read_checkpoint(envelope((10., 7., -3.), identity), case)
+        with self.assertRaisesRegex(ValueError, "checkpoint wave, catalog and cap"):
+            read_checkpoint(envelope(translation, bytes(32)), case)
+        legacy = {key: value for key, value in case.items() if key not in ("args", "boost")}
+        with self.assertRaisesRegex(ValueError, "sealed metric checkpoint"):
+            read_checkpoint(envelope(translation, identity), legacy)
 
     def test_midperiod_clock_checks_absolute_time_and_compulsory_face(self):
         start, cap = .125, END / 128

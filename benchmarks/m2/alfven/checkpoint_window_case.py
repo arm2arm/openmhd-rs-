@@ -8,6 +8,8 @@ from run import digest, main as run_native
 
 SCHEMA = "m2c-oblique-checkpoint-capture-v1"
 PROFILE = "m2c-oblique-metric-event-checkpoint-v1"
+SPLIT_MODE = "metric-event-split-boost-checkpoint"
+SPLIT_PROFILE = "m2c-oblique-metric-split-boost-checkpoint-v1"
 CHECKPOINT = "checkpoint.bin"
 
 
@@ -22,7 +24,13 @@ def verify_inputs(case):
             and case["wave"] in ("travelling", "standing"), "selected metric wave window")
     first = window == 1
     mode = "metric-event-checkpoint" if first else "metric-event-resume"
-    if "boost" in case:
+    if case["args"] and case["args"][0] == SPLIT_MODE:
+        require((case["n"], case["mesh"], case["motion"], window, level,
+                 case["cap_count"], case["threads"]) == (8, "regular", "deforming", 1, 8, 128, 4)
+                and type(case.get("boost")) is int and case["boost"] in (0, 1, 2),
+                "registered split B01 window")
+        mode = SPLIT_MODE
+    elif "boost" in case:
         require(first and type(case["boost"]) is int and case["boost"] in (1, 2),
                 "registered first-window B01 boost")
         mode = "metric-event-boost-checkpoint"
@@ -50,10 +58,13 @@ def capture(case, native):
     data = target.read_bytes() if target.is_file() else None
     pin = dict(bytes=len(data), sha256=digest(data)) if data is not None else None
     counts = native["counts"]
+    args = case.get("args")
+    profile = SPLIT_PROFILE if args and args[0] == SPLIT_MODE else PROFILE
     steps = counts.get("EVENT_STEP", 0)
     if native["returncode"] != 0 or native["timed_out"] is not False:
         reason = "native_return"
-    elif (counts.get(PROFILE) != 1 or counts.get("EVENT_WINDOW_BEGIN") != 1 or counts.get("CLOCK") != 1
+    elif (counts.get(profile) != 1 or (profile == SPLIT_PROFILE and counts.get("SPLIT_TRANSLATION") != 1)
+          or counts.get("EVENT_WINDOW_BEGIN") != 1 or counts.get("CLOCK") != 1
           or counts.get("EVENT_PLAN") != 1 or counts.get("EVENT_LEVEL") != 3
           or counts.get("EVENT_WINDOW_END") != 1 or counts.get("EVENT_CHECKPOINT") != 1
           or steps < 1 << case["event_level"] or counts.get("EVENT_STAGE") != 2 * steps

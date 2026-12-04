@@ -1787,6 +1787,14 @@ deformation velocity. Review the first accepted step, its exact
 checkpoint reconstruction and the matched translated clocks before
 releasing full pressure, conservation and B01 comparisons.
 
+For the first full window, the checkpoint reader verifies the split
+translation, executable hash, wave metadata and stored deformation
+velocities. Each saved cloud is reconstructed from the initial positions
+and the exact sum of the translation and deformation speeds at the
+represented step time. The same geometry, positivity, conservation and
+mean-field limits apply to all three frames. The independent boost
+comparison uses the two reviewed endpoints through $T/128$.
+
 The coupled build passed the three exact controls, including first-step
 restart and the original Cartesian root. The independent physical reader
 passed its import and rejects a trajectory that loses the deformation

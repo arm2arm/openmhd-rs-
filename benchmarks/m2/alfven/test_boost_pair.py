@@ -77,3 +77,14 @@ class BoostPairTests(unittest.TestCase):
             deforming_pair(base, dict(boost, checkpoint=dict(time=stop / 2)))
         with self.assertRaisesRegex(ValueError, "complete endpoint owner inventory"):
             deforming_pair(base, dict(boost, boost_endpoints=[endpoint(0., 1), endpoint(stop, 1)[:-1]]))
+
+        def split(report, index):
+            args = ["metric-event-split-boost-checkpoint", "standing", "catalog.txt", "4", "128", "8",
+                    str(index), "checkpoint.bin"]
+            return dict(report, case=dict(report["case"], threads=4, boost=index, args=args))
+
+        self.assertTrue(deforming_pair(split(base, 0), split(boost, 2))["passed"])
+        with self.assertRaisesRegex(ValueError, "same split B01 profile"):
+            deforming_pair(split(base, 1), split(boost, 2))
+        with self.assertRaisesRegex(ValueError, "same original first-window profile"):
+            deforming_pair(base, split(boost, 2))
