@@ -1969,6 +1969,30 @@ Each $8^3$ row covers three accepted steps and each $16^3$ row covers
 two. Both give medians of two trials per build. Each $32^3$ row gives
 one first-step trial per build. [Both executable orders and exact validation](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-shared-edge-reuse.json)
 
+### Reusing exact clips in the event clock
+
+The indexed witness query retains the latest left-owner clip within each
+immutable rounded cloud. A query copies that clip and its predicate and
+vertex budgets, clips the other owner, and checks their complete common
+polygon. The cache holds at most 1,024 vertices per cloud. The original
+uncached query remains the reference in the owner-face control.
+
+Both builds passed the frozen build checks. Three separate REANA
+controls passed for periodic images, left-owner reuse against the
+all-pairs reference, and the complete weighted physical witness.
+
+On the regular deforming $8^3$ standing-wave clock at cap $T/128$, all
+four measurements emitted the same complete clock and 3,036 face
+witnesses. The same worker ran the builds in baseline, candidate,
+candidate, baseline order with four threads and 16 GiB. Baseline times
+were 165.88 and 201.27 seconds, with a median of 183.57 seconds. The
+candidate took 156.08 and 156.04 seconds, with a median of 156.06 seconds.
+The measured median speedup was 1.18× on this clock. The initial local
+header check rejected the multiline capture because it expected the
+first line to contain only its schema word. The corrected checker
+verified the original capture with the full header and face count.
+[Exact clock, raw timings and build and test receipts](../../../tests/reference/m2c_oblique_wave/c02-owner-clip-reuse-6d6788927f/verification.json).
+
 ### Parallel shared-face experiment
 
 The indexed tessellator stages matched owner polygons in bounded batches.
