@@ -228,6 +228,29 @@ phase sensitivity and two-phase mean with that reference before choosing
 a revised force kernel. [Registered cases and limits](../benchmarks/cosmology/c1_same_snapshot_forces.json) ·
 [Periodic Ewald potential and TreePM split](https://arxiv.org/pdf/2010.03567#page=4).
 
+#### Same-snapshot force measurements
+
+Two independent Ewald runs agreed to a relative RMS of $1.01\times10^{-13}$ on
+the 64 registered particles. The normalized absolute tail bounds were
+$9.40\times10^{-14}$ and $3.23\times10^{-21}$. The six native workflows retained
+all 32,768 particle IDs and masses. Their positions matched the prescribed
+periodic translations exactly in the independent comparison.
+
+| Force grid | Whole-cell shift RMS | Half-cell shift RMS | Origin error against Ewald | Half-cell error against Ewald | Two-phase mean error against Ewald |
+|---|---:|---:|---:|---:|---:|
+| $128^3$ | $1.05\times10^{-14}$ | 102.2% | 117.1% | 77.2% | 57.4% |
+| $256^3$ | $1.15\times10^{-14}$ | 166.1% | 263.2% | 346.6% | 198.6% |
+
+The shift columns compare forces on all particles with the unshifted force at
+the same resolution. The Ewald columns use the 64 fixed target indices. The
+unshifted $128^3$ and $256^3$ forces differed by 67.7% relative RMS over all
+particles. Averaging the two phases reduced the reference error at each
+resolution. The averaged error still increased with grid resolution. This
+isolates a force-sampling error in the original high-redshift snapshot before
+the first kick or drift. A filtered long-range force with a complementary
+short-range correction can be tested on these same targets before a new box
+evolution. [Independent REANA review and closed evidence archive](../tests/reference/c1_periodic_dark_matter/69b987da64/same-snapshot-forces/verification.json).
+
 ### Measured Rust refinement
 
 All four Rust runs reached all three registered epochs with the original
