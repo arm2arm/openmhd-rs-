@@ -781,6 +781,15 @@ radians. At $64^3$ the phase component dominates the fitted mode error,
 with a relative nonmodal RMS of 0.00135. The independent ladder verdict
 remains failed. [Four harmonic fits and original trace identities](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/standing-harmonics/verification.json)
 
+On the fixed jittered $64^3$ mesh, both waves reached the first checkpoint
+after 128 steps and 256 Heun stages. Both reproduced the verified calibration
+prefix. Each used eight threads and peaked at 21.42 GiB. The native standing
+and travelling runs took 4.92 and 5.01 hours, including setup, or 138.4 and
+141.0 seconds per accepted step. The acquired checkpoint and trajectory
+digests were independently verified against the receipts. Full-period
+integration continues from these checkpoints before the endpoint accuracy review.
+[First checkpoint and timing evidence](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-first-checkpoints-20261204/verification.json)
+
 ![Measured magnetic error and phase lag for oblique Alfvén waves on fixed 3D meshes](../../../docs/images/m2c_moving/fixed-wave-residual-correction.png)
 
 The figure uses the archived numerical reports and harmonic fits.
