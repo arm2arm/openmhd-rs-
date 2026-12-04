@@ -1,0 +1,41 @@
+{
+  "array_groups": 6,
+  "controls": {
+    "peer_membership": {
+      "log": {
+        "bytes": 770,
+        "sha256": "3328bf00c828bb42297c3f4b6ddd60ef31c1b260c8f08d68e7362aa4a05e7f2f"
+      },
+      "observed_nodes": [
+        "nnew001"
+      ],
+      "partition": "pilot",
+      "submission_rejected": true
+    },
+    "rank_placement": {
+      "log": {
+        "bytes": 695,
+        "sha256": "8e8aca5f1b1a43f08086f53f9037b81ae8146eb1880c24c8cf1c014bbb0b2f56"
+      },
+      "passed": 7
+    },
+    "submission_and_replay": {
+      "array_groups": 6,
+      "emitted_submission_controls": 8,
+      "expected_cases": 11,
+      "original_mesh_rechecks": 13,
+      "passed": true,
+      "placement_controls": 7,
+      "source": "ab2f262648641cca1d62e65f0cc5c464696c7e1a"
+    }
+  },
+  "fixture_cases": 11,
+  "plan": {
+    "bytes": 55766,
+    "sha256": "7a18b2e8fca5079648086fca3f9c7f9130053c4a3327c746d2238aa59b8863ca"
+  },
+  "scheduler": "slurm",
+  "schema": "openmhd-inter-node-preflight-v1",
+  "source": "ab2f262648641cca1d62e65f0cc5c464696c7e1a",
+  "submitted": false
+}

@@ -159,6 +159,11 @@ writes the raw scientific outputs to scratch on its batch host. The
 completed case archives the scientific files with the rank logs and
 checksums. [Slurm task placement](https://slurm.schedmd.com/srun.html)
 
+The Newton preflight passed seven placement checks and reproduced all
+thirteen existing mesh diagnostics with the streaming reader. The live
+submission check found one compute node in `pilot` and stopped before
+queuing the inter-node campaign. [Preflight receipt](../tests/reference/m3_parallel/newton-slurm-validation/inter-node-preflight-ab2f262.json)
+
 ### Newton validation on Rocky Linux 9.9
 
 The pinned Rust 1.85.1 build linked against Open MPI 5.0.10 with the site UCX libraries on the loader path. The native face-flip outputs reproduced the archived scientific files at one and two MPI ranks. The two-particle OpenMP and Rayon cases produced identical force files with disjoint rank CPU masks. The separate Slurm analysis job reproduced six archived mesh layouts and verified the archived 48-case gravity study. The recorded attempts retain the initial linker error and archive-selection failure. [Newton evidence](../tests/reference/m3_parallel/newton-slurm-validation/verification.json)
