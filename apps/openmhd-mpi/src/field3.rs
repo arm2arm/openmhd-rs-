@@ -3,8 +3,10 @@ use super::{MpiLayout, Result, mesh_run::partition, save, shared_input};
 use galaxy_types::EntityId;
 use mhd_core::{IdealGas, Primitive};
 use mhd_parallel::layout::{Layout, LocalLayout};
-use mhd_vector_pot::operators3::{SharedFaceCurl3, conservative_rates_on};
-use moving_mesh::three_d::{HalfSpaceOracle3, motion_io, prescribed_motion_rates3};
+use mhd_vector_pot::operators3::{
+    SharedFaceCurl3, conservative_rates_on, conservative_rates_to_root,
+};
+use moving_mesh::three_d::{HalfSpaceOracle3, Vec3, motion_io, prescribed_motion_rates3};
 use std::{collections::BTreeMap, io::Write, num::NonZeroUsize, path::Path};
 
 pub fn run(layout: &MpiLayout<'_>, args: &[String], mode: &str) -> Result<()> {
@@ -100,21 +102,15 @@ pub fn run(layout: &MpiLayout<'_>, args: &[String], mode: &str) -> Result<()> {
         .team
         .install(|| SharedFaceCurl3::from_validated(mesh))
         .map_err(|e| format!("{e:?}"))?;
-    let fluctuation = if reference {
-        op.apply(&a).map_err(|e| format!("{e:?}"))?
-    } else {
-        op.apply_on(&a, &part, layout)?
-    };
-    let q = fields
-        .iter()
-        .zip(&fluctuation)
-        .map(|(r, b)| Primitive {
+    let primitive = |i: usize, b: Vec3| {
+        let r = fields[i];
+        Primitive {
             density: r[0],
             velocity: [r[1], r[2], r[3]],
             pressure: r[4],
             magnetic: std::array::from_fn(|k| harmonic[k] + b[k]),
-        })
-        .collect::<Vec<_>>();
+        }
+    };
     let velocities = catalog
         .flow
         .iter()
@@ -124,18 +120,49 @@ pub fn run(layout: &MpiLayout<'_>, args: &[String], mode: &str) -> Result<()> {
         .team
         .install(|| prescribed_motion_rates3(mesh, &velocities, [0.; 3]))?;
     let velocity = velocities.values().copied().collect::<Vec<_>>();
-    let rate = if reference {
-        conservative_rates_on(
-            mesh,
-            &motion,
-            &q,
-            &velocity,
-            model,
-            &part,
-            &LocalLayout(NonZeroUsize::MIN),
-        )?
+    let owners = mesh
+        .cells()
+        .iter()
+        .map(|c| part.owner(c.generator.id.entity()))
+        .collect::<std::result::Result<Vec<_>, _>>()?;
+    let (fluctuation, rate) = if !reference && layout.sparse_halos() {
+        let owned = op.apply_owned_on(&a, &part, layout)?;
+        let magnetic = |i: usize| {
+            owned
+                .get(&i)
+                .copied()
+                .ok_or_else(|| "missing owned magnetic field".into())
+        };
+        let rates = conservative_rates_to_root(mesh, &motion, model, &part, layout, |i| {
+            Ok((primitive(i, magnetic(i)?), velocity[i]))
+        })?;
+        let field = layout.rows_to_root("curl-output-field", &owners, magnetic)?;
+        (field.unwrap_or_default(), rates.unwrap_or_default())
     } else {
-        conservative_rates_on(mesh, &motion, &q, &velocity, model, &part, layout)?
+        let field = if reference {
+            op.apply(&a).map_err(|e| format!("{e:?}"))?
+        } else {
+            op.apply_on(&a, &part, layout)?
+        };
+        let q = field
+            .iter()
+            .enumerate()
+            .map(|(i, &b)| primitive(i, b))
+            .collect::<Vec<_>>();
+        let rates = if reference {
+            conservative_rates_on(
+                mesh,
+                &motion,
+                &q,
+                &velocity,
+                model,
+                &part,
+                &LocalLayout(NonZeroUsize::MIN),
+            )?
+        } else {
+            conservative_rates_on(mesh, &motion, &q, &velocity, model, &part, layout)?
+        };
+        (field, rates)
     };
     let operators = crate::field_analysis::Fields {
         mesh,
@@ -146,11 +173,6 @@ pub fn run(layout: &MpiLayout<'_>, args: &[String], mode: &str) -> Result<()> {
     }
     .record(&op, &a, &fluctuation, &velocity)?;
     let points = if mode.contains("-points") {
-        let owners = mesh
-            .cells()
-            .iter()
-            .map(|c| part.owner(c.generator.id.entity()))
-            .collect::<std::result::Result<Vec<_>, _>>()?;
         Some(
             crate::point3::PointFields {
                 geometry: mesh,
@@ -167,9 +189,13 @@ pub fn run(layout: &MpiLayout<'_>, args: &[String], mode: &str) -> Result<()> {
     if layout.rank() == 0 {
         let mut bytes = Vec::new();
         writeln!(bytes, "id,volume,bx,by,bz,dm,dpx,dpy,dpz,de")?;
-        for ((c, q), v) in mesh.cells().iter().zip(q).zip(rate) {
+        for (i, ((c, field), v)) in mesh.cells().iter().zip(fluctuation).zip(rate).enumerate() {
             write!(bytes, "{}", c.generator.id.entity())?;
-            for x in [c.volume].into_iter().chain(q.magnetic).chain(v) {
+            for x in [c.volume]
+                .into_iter()
+                .chain(primitive(i, field).magnetic)
+                .chain(v)
+            {
                 write!(bytes, ",{x:.17e}")?;
             }
             writeln!(bytes)?;

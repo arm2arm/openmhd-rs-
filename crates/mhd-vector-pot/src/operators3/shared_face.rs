@@ -2,7 +2,7 @@
 use super::{cross, sub};
 use moving_mesh::parallel::{
     self,
-    halo::{FaceHalo, HaloPlan},
+    halo::{FaceHalo, HaloPlan, HaloRows},
 };
 use moving_mesh::three_d::{
     Boundary3, Tensor3, ValidatedGeometry3, Vec3,
@@ -276,6 +276,33 @@ impl SharedFaceCurl3 {
         partition: &parallel::partition::Partition,
         layout: &L,
     ) -> Result<Vec<Vec3>, String> {
+        let (routes, fluxes) = self.exchange_faces(a, partition, layout)?;
+        layout.rows(routes.to_faces.owners(), |i| {
+            self.cell_curl(i, &routes, &fluxes)
+        })
+    }
+
+    /// Retain the completed magnetic field only on its owning cell ranks.
+    pub fn apply_owned_on<L: parallel::layout::Layout>(
+        &self,
+        a: &[Vec3],
+        partition: &parallel::partition::Partition,
+        layout: &L,
+    ) -> Result<HaloRows<3>, String> {
+        let (routes, fluxes) = self.exchange_faces(a, partition, layout)?;
+        let owners = routes.to_faces.owners();
+        let plan = HaloPlan::new(owners.to_vec(), owners.iter().copied().enumerate())?;
+        layout.halo_rows("curl-owned-field", &plan, |i| {
+            self.cell_curl(i, &routes, &fluxes)
+        })
+    }
+
+    fn exchange_faces<L: parallel::layout::Layout>(
+        &self,
+        a: &[Vec3],
+        partition: &parallel::partition::Partition,
+        layout: &L,
+    ) -> Result<(FaceHalo, HaloRows<3>), String> {
         let compatible = a.len() == self.fits.len() && partition.ranks() == layout.ranks();
         layout.agree(&[u8::from(compatible)])?;
         if !compatible {
@@ -314,23 +341,25 @@ impl SharedFaceCurl3 {
             });
             Ok(cross(f.normal.map(|n| n * f.area), value))
         })?;
-        layout.rows(routes.to_faces.owners(), |i| {
-            let mut out = [0.; 3];
-            for &(j, forward) in &routes.incidences[i] {
-                for (x, term) in out.iter_mut().zip(fluxes[&j]) {
-                    if forward {
-                        *x += term;
-                    } else {
-                        *x -= term;
-                    }
+        Ok((routes, fluxes))
+    }
+
+    fn cell_curl(&self, i: usize, routes: &FaceHalo, fluxes: &HaloRows<3>) -> Result<Vec3, String> {
+        let mut out = [0.; 3];
+        for &(j, forward) in &routes.incidences[i] {
+            for (x, term) in out.iter_mut().zip(fluxes[&j]) {
+                if forward {
+                    *x += term;
+                } else {
+                    *x -= term;
                 }
             }
-            out = out.map(|x| x / self.mesh.cells()[i].volume);
-            if !out.iter().all(|v| v.is_finite()) {
-                return Err("nonfinite distributed curl".into());
-            }
-            Ok(out)
-        })
+        }
+        out = out.map(|x| x / self.mesh.cells()[i].volume);
+        if !out.iter().all(|v| v.is_finite()) {
+            return Err("nonfinite distributed curl".into());
+        }
+        Ok(out)
     }
     /// Accumulate one extensive exchange on both incidences before dividing by
     /// cell volume. The prescribed harmonic mean is a separate field component.
@@ -374,11 +403,29 @@ impl SharedFaceCurl3 {
         partition: &parallel::partition::Partition,
         layout: &L,
     ) -> Result<Vec<Vec3>, String> {
+        let owners = self.transpose_owners(b, partition, layout)?;
+        super::scatter::ranked(b.len(), &owners, layout, |j| self.transpose_face(b, j))
+    }
+    /// Gather the canonical ordered adjoint sum on the output rank only.
+    pub fn transpose_to_root<L: parallel::layout::Layout>(
+        &self,
+        b: &[Vec3],
+        partition: &parallel::partition::Partition,
+        layout: &L,
+    ) -> Result<Option<Vec<Vec3>>, String> {
+        let owners = self.transpose_owners(b, partition, layout)?;
+        super::scatter::ranked_to_root(b.len(), &owners, layout, |j| self.transpose_face(b, j))
+    }
+    fn transpose_owners<L: parallel::layout::Layout>(
+        &self,
+        b: &[Vec3],
+        partition: &parallel::partition::Partition,
+        layout: &L,
+    ) -> Result<Vec<usize>, String> {
         if b.len() != self.fits.len() || !finite(b) || partition.ranks() != layout.ranks() {
             return Err("invalid distributed curl transpose input".into());
         }
-        let owners = self.face_owners(partition)?;
-        super::scatter::ranked(b.len(), &owners, layout, |j| self.transpose_face(b, j))
+        self.face_owners(partition)
     }
     /// Block diagonal after combining all images of each real generator.
     fn gram_cell(&self, i: usize) -> Result<super::scatter::Contributions, FitError3> {
@@ -417,11 +464,27 @@ impl SharedFaceCurl3 {
         partition: &parallel::partition::Partition,
         layout: &L,
     ) -> Result<Vec<Vec3>, String> {
+        let owners = self.gram_owners(partition, layout)?;
+        super::scatter::ranked(self.fits.len(), &owners, layout, |i| self.gram_cell(i))
+    }
+    /// Gather the complete Gram diagonal on the output rank only.
+    pub fn gram_diagonal_to_root<L: parallel::layout::Layout>(
+        &self,
+        partition: &parallel::partition::Partition,
+        layout: &L,
+    ) -> Result<Option<Vec<Vec3>>, String> {
+        let owners = self.gram_owners(partition, layout)?;
+        super::scatter::ranked_to_root(self.fits.len(), &owners, layout, |i| self.gram_cell(i))
+    }
+    fn gram_owners<L: parallel::layout::Layout>(
+        &self,
+        partition: &parallel::partition::Partition,
+        layout: &L,
+    ) -> Result<Vec<usize>, String> {
         if partition.ranks() != layout.ranks() {
             return Err("invalid Gram diagonal partition".into());
         }
-        let owners = self.cell_owners(partition)?;
-        super::scatter::ranked(self.fits.len(), &owners, layout, |i| self.gram_cell(i))
+        self.cell_owners(partition)
     }
     pub(super) fn cell_owners(
         &self,

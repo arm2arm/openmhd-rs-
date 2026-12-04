@@ -15,9 +15,44 @@ pub fn conservative_rates_on<L: Layout>(
     owners: &Partition,
     layout: &L,
 ) -> Result<Vec<Conservative>, String> {
+    if q.len() != mesh.cells().len() || q.len() != velocity.len() {
+        return Err("incompatible periodic ALE rate inputs".into());
+    }
+    exchange_rates(
+        mesh,
+        motion,
+        eos,
+        owners,
+        layout,
+        |i| Ok((q[i], velocity[i])),
+        false,
+    )?
+    .ok_or_else(|| "missing extensive rates".into())
+}
+
+/// Evaluate each supplied primitive state on its owner and gather the resulting
+/// extensive rates only for the output writer.
+pub fn conservative_rates_to_root<L: Layout>(
+    mesh: &ValidatedGeometry3,
+    motion: &MotionRates3,
+    eos: IdealGas,
+    owners: &Partition,
+    layout: &L,
+    state: impl Fn(usize) -> Result<(Primitive, Vec3), String> + Send + Sync,
+) -> Result<Option<Vec<Conservative>>, String> {
+    exchange_rates(mesh, motion, eos, owners, layout, state, true)
+}
+
+fn exchange_rates<L: Layout>(
+    mesh: &ValidatedGeometry3,
+    motion: &MotionRates3,
+    eos: IdealGas,
+    owners: &Partition,
+    layout: &L,
+    state: impl Fn(usize) -> Result<(Primitive, Vec3), String> + Send + Sync,
+    root_only: bool,
+) -> Result<Option<Vec<Conservative>>, String> {
     if mesh.domain().boundary != Boundary3::Periodic
-        || q.len() != mesh.cells().len()
-        || q.len() != velocity.len()
         || mesh.epoch() != motion.epoch()
         || layout.ranks() != owners.ranks()
     {
@@ -46,13 +81,13 @@ pub fn conservative_rates_on<L: Layout>(
         .collect::<Vec<_>>();
     let routes = FaceHalo::new(cell_owners, send, &endpoints)?;
     let states = layout.halo_rows("ale-states", &routes.to_faces, |i| {
+        let (state, [wx, wy, wz]) = state(i)?;
         let Primitive {
             density,
             velocity: [vx, vy, vz],
             pressure,
             magnetic: [bx, by, bz],
-        } = q[i];
-        let [wx, wy, wz] = velocity[i];
+        } = state;
         Ok([density, vx, vy, vz, pressure, bx, by, bz, wx, wy, wz])
     })?;
     let unpack = |i: usize| {
@@ -84,7 +119,7 @@ pub fn conservative_rates_on<L: Layout>(
             .fluid
             .map(|v| f.area * v))
     })?;
-    layout.rows(routes.to_faces.owners(), |i| {
+    let rate = |i: usize| {
         let mut rate = [0.; 5];
         for &(j, forward) in &routes.incidences[i] {
             for (x, v) in rate.iter_mut().zip(fluxes[&j]) {
@@ -99,5 +134,10 @@ pub fn conservative_rates_on<L: Layout>(
             return Err("nonfinite extensive rate".into());
         }
         Ok(rate)
-    })
+    };
+    if root_only {
+        layout.rows_to_root("ale-output-rates", routes.to_faces.owners(), rate)
+    } else {
+        layout.rows(routes.to_faces.owners(), rate).map(Some)
+    }
 }

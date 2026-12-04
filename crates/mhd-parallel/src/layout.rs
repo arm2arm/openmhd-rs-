@@ -9,6 +9,13 @@ pub trait Layout {
     fn agree(&self, _generation: &[u8]) -> Result<(), String> {
         Ok(())
     }
+    /// Propagate a local validation failure before peers enter the next collective.
+    fn agree_result<T>(&self, result: Result<T, String>) -> Result<T, String> {
+        let agreement = self.agree(&[u8::from(result.is_ok())]);
+        let value = result?;
+        agreement?;
+        Ok(value)
+    }
     fn rank(&self) -> usize;
     fn ranks(&self) -> NonZeroUsize;
 
@@ -71,6 +78,27 @@ pub trait Layout {
             .enumerate()
             .filter(|(i, _)| plan.wanted(*i, self.rank()))
             .collect())
+    }
+    /// Collect completed rows only on the writer, in canonical row order.
+    fn rows_to_root<const N: usize, F>(
+        &self,
+        stage: &str,
+        owners: &[usize],
+        compute: F,
+    ) -> Result<Option<Vec<[f64; N]>>, String>
+    where
+        F: Fn(usize) -> Result<[f64; N], String> + Send + Sync,
+    {
+        let plan = HaloPlan::new(owners.to_vec(), (0..owners.len()).map(|i| (i, 0)))?;
+        let rows = self.halo_rows(stage, &plan, compute)?;
+        let result = if self.rank() == 0 && rows.keys().copied().eq(0..owners.len()) {
+            Ok(Some(rows.into_values().collect()))
+        } else if self.rank() != 0 && rows.is_empty() {
+            Ok(None)
+        } else {
+            Err(format!("incomplete or misrouted output rows at {stage}"))
+        };
+        self.agree_result(result)
     }
     fn rows<const N: usize, F>(&self, owners: &[usize], compute: F) -> Result<Vec<[f64; N]>, String>
     where

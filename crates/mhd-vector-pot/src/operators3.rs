@@ -4,7 +4,7 @@ pub use cubic_face::{CubicFaceMoments3, periodic_metric_cubic_curl};
 mod cubic_face_motion;
 pub use cubic_face_motion::{CubicCurlEvaluation3, MovingCubicFaceCurl3};
 mod flux;
-pub use flux::conservative_rates_on;
+pub use flux::{conservative_rates_on, conservative_rates_to_root};
 mod motion;
 mod scatter;
 mod shared_face;

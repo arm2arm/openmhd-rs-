@@ -344,14 +344,22 @@ impl MovingSharedFaceCurl3 {
         partition: &moving_mesh::parallel::partition::Partition,
         layout: &L,
     ) -> Result<Vec<Vec3>, String> {
-        self.check(g, m)
-            .and_then(|()| self.check_values(input))
-            .map_err(|e| e.to_string())?;
-        if partition.ranks() != layout.ranks() {
-            return Err("different moving curl partition".into());
-        }
-        let owners = self.field.cell_owners(partition)?;
+        let owners = self.operator_owners(g, m, input, partition, layout)?;
         layout.rows(&owners, |i| {
+            self.apply_row(i, input).map_err(|e| e.to_string())
+        })
+    }
+    /// Gather moving-curl values only for the output writer.
+    pub fn apply_to_root<L: moving_mesh::parallel::layout::Layout>(
+        &self,
+        g: &SupportedGeometry3,
+        m: &PrescribedPolygonRates3,
+        input: &[Vec3],
+        partition: &moving_mesh::parallel::partition::Partition,
+        layout: &L,
+    ) -> Result<Option<Vec<Vec3>>, String> {
+        let owners = self.operator_owners(g, m, input, partition, layout)?;
+        layout.rows_to_root("moving-curl-output", &owners, |i| {
             self.apply_row(i, input).map_err(|e| e.to_string())
         })
     }
@@ -363,15 +371,39 @@ impl MovingSharedFaceCurl3 {
         partition: &moving_mesh::parallel::partition::Partition,
         layout: &L,
     ) -> Result<Vec<Vec3>, String> {
+        let owners = self.operator_owners(g, m, input, partition, layout)?;
+        super::scatter::ranked(input.len(), &owners, layout, |i| {
+            Ok(self.transpose_row(i, input))
+        })
+    }
+    /// Gather and accumulate the moving-curl adjoint only on the output rank.
+    pub fn transpose_to_root<L: moving_mesh::parallel::layout::Layout>(
+        &self,
+        g: &SupportedGeometry3,
+        m: &PrescribedPolygonRates3,
+        input: &[Vec3],
+        partition: &moving_mesh::parallel::partition::Partition,
+        layout: &L,
+    ) -> Result<Option<Vec<Vec3>>, String> {
+        let owners = self.operator_owners(g, m, input, partition, layout)?;
+        super::scatter::ranked_to_root(input.len(), &owners, layout, |i| {
+            Ok(self.transpose_row(i, input))
+        })
+    }
+    fn operator_owners<L: moving_mesh::parallel::layout::Layout>(
+        &self,
+        g: &SupportedGeometry3,
+        m: &PrescribedPolygonRates3,
+        input: &[Vec3],
+        partition: &moving_mesh::parallel::partition::Partition,
+        layout: &L,
+    ) -> Result<Vec<usize>, String> {
         self.check(g, m)
             .and_then(|()| self.check_values(input))
             .map_err(|e| e.to_string())?;
         if partition.ranks() != layout.ranks() {
             return Err("different moving curl partition".into());
         }
-        let owners = self.field.cell_owners(partition)?;
-        super::scatter::ranked(input.len(), &owners, layout, |i| {
-            Ok(self.transpose_row(i, input))
-        })
+        self.field.cell_owners(partition)
     }
 }

@@ -79,16 +79,10 @@ fn operations<const N: usize>(
         })
         .collect::<Result<_>>();
     if layout.sparse_halos() {
-        let agreed = layout.agree(if profiles.is_ok() {
-            b"valid point profiles"
-        } else {
-            b"invalid point profiles"
-        });
-        let rows = profiles?;
-        agreed?;
-        return Ok(rows);
+        layout.agree_result(profiles)
+    } else {
+        profiles
     }
-    profiles
 }
 
 pub struct PointFields<'a> {

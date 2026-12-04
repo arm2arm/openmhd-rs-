@@ -359,10 +359,14 @@ def main():
             sample["rank_stderr_sha256"] = {name: sha(raw) for name, raw in rank_stderr.items()}
             if c["family"] == "field3" and not c["reference"]:
                 stages = {"auxiliary-interpolation": 1}
+                mode = c.get("halo", "sparse")
+                if mode == "sparse":
+                    stages.update({"curl-owned-field": 0, "curl-output-field": 1, "ale-output-rates": 1})
+                    if c.get("tangent"):
+                        stages["moving-curl-output"] = 1
                 if c.get("points"):
                     stages["point3-reconstruction"] = 3
                 records = {stage: {} for stage in stages}
-                mode = c.get("halo", "sparse")
                 pattern = (r"openmhd-halo rank=(\d+) stage=(\S+) mode=(\S+) calls=(\d+) "
                            r"payload_bytes=(\d+) full_bytes=(\d+)")
                 for rank, stage, actual, calls, payload, full in re.findall(pattern, stderr.decode()):
@@ -376,6 +380,19 @@ def main():
                 require(all(set(rows) == set(range(c["ranks"])) for rows in records.values()),
                         "all MPI diagnostic exchange records")
                 sample["diagnostic_halos"] = records
+                operators = {"static-adjoint-gram": {}}
+                if c.get("tangent"):
+                    operators["moving-forward-adjoint"] = {}
+                pattern = r"openmhd-operator-gather rank=(\d+) stage=(\S+) payload_bytes=(\d+)"
+                for rank, stage, payload in re.findall(pattern, stderr.decode()):
+                    rank, payload = int(rank), int(payload)
+                    require(stage in operators and rank not in operators[stage], "one operator gather per rank")
+                    require((payload > 0) == (c["ranks"] > 1 and (mode == "full" or rank == 0)),
+                            "root-only output accumulation in sparse mode")
+                    operators[stage][rank] = payload
+                require(all(set(rows) == set(range(c["ranks"])) for rows in operators.values()),
+                        "all MPI operator gather records")
+                sample["operator_gathers"] = operators
         if c.get("indexed"):
             timings = {}
             for match in re.finditer(r"openmhd-indexed-mesh rank=(\d+) epoch=(\d+) tessellation_seconds=([\d.]+)",

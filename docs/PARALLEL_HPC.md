@@ -129,11 +129,14 @@ Select `indexed-geometry` to replay the registered MPI geometry matrix on Slurm.
 
 Select `field-operators` to compare sparse and complete exchange for the
 static, moving shared-face and point-sampled magnetic diagnostic files.
-Only rank zero needs the auxiliary interpolation rows and finished point
-operator columns. The ranks that evaluate the three divergence profiles
-receive the reconstructed field. The suite checks all declared receivers
-and compares the CSV files byte for byte with the serial reference through
-eight ranks, including a reversed point-sampled input.
+Shared-face curl stays on the cell owners while the ALE solver exchanges
+primitive states and their signed face fluxes. Rank zero gathers the
+finished field and extensive rates, the shared-face adjoint and Gram terms,
+the auxiliary interpolation, and the final diagnostic columns. Only the
+ranks that evaluate the three point divergence profiles receive their
+reconstructed fields. The suite checks these receivers and compares the
+CSV files byte for byte with the serial reference through eight ranks,
+including a reversed point-sampled input.
 
 The manually dispatched GitHub workflow requires a protected default branch, a site-approved self-hosted submit runner in the `newton-slurm` group, and the `newton-benchmarks` environment. Restrict the runner group to the default-branch workflow and configure its site variables in that environment. The workflow waits for the numerical verdict and uploads the result and scheduler IDs. [GitHub workflow](../.github/workflows/slurm-benchmarks.yml) · [Slurm job arrays](https://slurm.schedmd.com/job_array.html).
 
