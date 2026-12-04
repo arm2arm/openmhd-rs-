@@ -195,6 +195,8 @@ For a target cell $i$ and real sample owner $j$, sum the signed face area vector
 
 On the Cartesian shear fixture, compare the two time sides byte for byte and use the explicit static curl applied to each of the 81 unit potential columns as an independent diagonal reference. Require all measured columns to be active and the maximum relative difference to be at most $10^{-12}$. [Cubic Gram operator](../../crates/mhd-vector-pot/src/operators3/cubic_face_motion.rs).
 
+The separate REANA column check passed for all 81 columns. The two sides agree exactly and the largest relative error against explicit static columns was $2.38\times10^{-15}$. [Build, measured columns and exact workflow receipt](../../tests/reference/m2c_shared_face_localized/cubic-gram-diagonal/verification.json).
+
 ### Cubic reconstruction at 2.25 cell widths
 
 Repeat the two point and two shared-face ladders on the original six frozen references. Set the metric radius to $R=(9/4)V^{1/3}$ to reduce the portion of the cutoff transition seen by each fit. The support test uses $R^3=729V/64$ in exact dyadic arithmetic. The twenty-term QR, weights, face moments and mean tests follow the 2.5-width comparison. No lower-order fallback is allowed. Require exact reproduction of the twenty lifted polynomial coefficients on the one-cell periodic control and verify its image inventory. A separate 2.5-width replay of both operators checks the earlier native output words.
