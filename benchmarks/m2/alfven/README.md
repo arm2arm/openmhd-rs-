@@ -1563,6 +1563,25 @@ bins.
 [Exact controls and matched reduction timing](../../../tests/reference/m2c_oblique_wave/c02-exact-clock-reducer-20261203/verification.json) ·
 [Complete replay and original comparison](../../../tests/reference/m2c_oblique_wave/c02-exact-clock-reducer-full-pair-20261203/verification.json)
 
+### Replay beside the native C02 trace
+
+The third travelling level-nine run produced 1,399 compressed trace
+parts totalling 0.912 GiB. About 1,482 seconds elapsed between its
+observed terminal status and collection of the last part, before
+uploading the trace for independent review.
+
+The next checkpoint window can run the
+[`review_checkpoint_capture.py`](review_checkpoint_capture.py) process
+after the native capture in the same REANA workspace. The reader
+verifies the captured checkpoint and reviewed parent, reconstructs the
+geometry and face exchanges from the original raw trace, and checks its
+full digest. It exports the review and the same compact comparison
+records used by the existing adjacent-level reducer. The full trace
+stays available under the original workflow. Each physical selection
+still has its own workflow and each adjacent pair has a separate
+reduction. A failed native or independent replay leaves an explicit
+failed review and no complete comparison inventory.
+
 ### Measuring an evolved wave on its final mesh
 
 The full-period comparison reads both endpoint snapshots and every predictor and corrector from the native run. It checks the accepted timesteps, follows each persistent generator through its periodic crossings, and reconstructs the final Voronoi cells from the exported binary64 positions. The original bins still cover the box when the evolved sites leave some bins empty. The farthest corner of each original bin bounds the distance to its assigned evolved site. A common translation keeps this bound tight for rigid motion. The comparison checks cell volumes, centroids, outward polygon vertices and both incidences of each shared face. [Endpoint geometry](jitter_geometry.py) · [Evolution comparison](review_evolution.py)
