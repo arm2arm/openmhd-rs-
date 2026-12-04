@@ -1,0 +1,109 @@
+{
+  "case": {
+    "level": 8,
+    "mesh": "regular",
+    "motion": "deforming",
+    "n": 8,
+    "wave": "standing",
+    "window": 4
+  },
+  "inputs": {
+    "bytes": 3883,
+    "sha256": "9463aae7380011bb27780004f675e03cbed21fdcb84c5915fffe9026924311c6"
+  },
+  "job": {
+    "JobId": "492",
+    "JobName": "openmhd-c02-standing-window4-level8-9463aa",
+    "JobState": "PENDING",
+    "NumCPUs": "4",
+    "Reason": "ReqNodeNotAvail,_May_be_reserved_for_other_job",
+    "TimeLimit": "08:30:00"
+  },
+  "job_intent": {
+    "bytes": 1072,
+    "sha256": "0e972c238ff4469d2ead1dfe94e3a5d93883064d93cfe829c8634c0419ea9943"
+  },
+  "launcher_source": "eb0f4f2ee31a375bea0b6f9ab1dd3f67d2d3059a",
+  "loader_first_attempts": {
+    "c02-lnnew26-loader-cross-control.log": {
+      "bytes": 2226,
+      "sha256": "d1baf9a64e9408645ff52e9efa6f7e89b8898e5900d8d9df93b40caf95b7db3c"
+    },
+    "c02-standing-fourth-level8-lnnew26-compute-preflight.log": {
+      "bytes": 3835,
+      "sha256": "35e320da9f745cec3c5ed79abcaabf92d5be77fa94a90664ada68a13d204025d"
+    },
+    "c02-standing-fourth-level8-lnnew26-preflight.log": {
+      "bytes": 3859,
+      "sha256": "ae095dac74f6fe08e7ba5085532d04b5d07f4ffaf397de87412a05ec6cee94ea"
+    }
+  },
+  "loader_preflight": "passed_on_compute_host",
+  "mount_probe": {
+    "bytes": 367,
+    "sha256": "38b51f1c917f0390052ad1dd5e0ab4b4edc990a1798742ca96173a85b0070b49"
+  },
+  "passing_compute_preflight_log": {
+    "bytes": 2737,
+    "sha256": "f9932e12a306c40ef5fce402cdda75fc60efc3c1577875afe1e46f278ab89e10"
+  },
+  "preceding_comparison_jobs": [
+    180,
+    179
+  ],
+  "preflight": {
+    "case": {
+      "args": [
+        "metric-event-resume",
+        "standing",
+        "catalog.txt",
+        "4",
+        "128",
+        "8",
+        "parent.bin",
+        "checkpoint.bin"
+      ],
+      "binary": "2c64bf49d0f18d6a6432d11f3e72db36d20e9981153287428cf701e97a91e2bc",
+      "build": "14adc5a2-beee-449f-a8d0-dec6406583f2",
+      "cap_count": 128,
+      "capture_source": "25a04b64afc2033996b45b4f9a2980e305d9a44a",
+      "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+      "event_level": 8,
+      "matched_origin": "b690c005-3255-40bb-ba5d-29c54e07b9d1",
+      "memory": "16Gi",
+      "mesh": "regular",
+      "motion": "deforming",
+      "n": 8,
+      "parent_sha256": "02b239cc27ba84b1c40fdf09244bec88983af8cd9f7bed8f76366621e043cf3a",
+      "program": "m2c-alfven",
+      "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+      "seconds": 14220,
+      "source": "089d7e504817de92b679e7216acf8c47eaf5d260",
+      "threads": 4,
+      "wave": "standing",
+      "window": 4,
+      "wrapper": "a52a1993ce310a1f06422108cbf967315b13b00c194491923d63d1fdc3f25d25"
+    },
+    "executed_native": false,
+    "loader": {
+      "bytes": 420,
+      "sha256": "eb76a54c00abf1cf5824218ea0e96346754a33d3e961024b5856306a2c3387ea"
+    },
+    "parent": {
+      "bytes": 82460,
+      "sha256": "02b239cc27ba84b1c40fdf09244bec88983af8cd9f7bed8f76366621e043cf3a"
+    },
+    "reader": {
+      "bytes": 4579,
+      "sha256": "5c924fab5a1c9d575e706e3f99cb6d0c6ddf91f062d2032e2f15d17314a5f4ec"
+    }
+  },
+  "schema": "openmhd-c02-standing-window4-slurm-release-v1",
+  "storage_mount": "/lnnew26",
+  "submission_reply": {
+    "bytes": 59,
+    "sha256": "2c00aaa0162feb99bf617470af3e8a9027f545dff5d3ff212bcf1760652684a6"
+  },
+  "submitted_utc": "2026-12-04T19:03:20.995177+00:00",
+  "whole_C02": false
+}

@@ -790,6 +790,13 @@ digests were independently verified against the receipts. Full-period
 integration continues from these checkpoints before the endpoint accuracy review.
 [First checkpoint and timing evidence](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-first-checkpoints-20261204/verification.json)
 
+Newton job 412 continued the fixed jittered standing wave from step 444
+through step 589 with eight threads. Its native run took 3 hours 26 minutes,
+or 85.33 seconds per accepted step across this interval. The acquired
+trace, parent linkage and sealed checkpoint were verified on the alternate
+shared volume. The full-period endpoint comparison remains open.
+[Acquired traces, timing and restart identity](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-standing-checkpoint-589-20261204/verification.json)
+
 ![Measured magnetic error and phase lag for oblique Alfvén waves on fixed 3D meshes](../../../docs/images/m2c_moving/fixed-wave-residual-correction.png)
 
 The figure uses the archived numerical reports and harmonic fits.
@@ -1641,6 +1648,15 @@ occupies 490.1 MB. The new reader passed its frozen REANA import,
 byte-for-byte part reconstruction and changed-parent rejection controls.
 The fourth window is gated by both adjacent comparisons on its own
 third-window parent. [Replay control receipts](../../../tests/reference/m2c_review_transfer/inline/48c4af8439/verification.json).
+
+Newton job 492 stages the level-eight standing continuation on
+\`/lnnew26\`. It uses the two passing third-window comparisons and their
+verified parent. The compute-host loader preflight passed with the
+original image libraries. The Slurm worker writes its native trace and
+independent replay to node-local scratch, then verifies the copied
+artifacts on the shared volume. The job was queued at the recorded
+submission check.
+[Staged input, preflight and job receipt](../../../tests/reference/m2c_oblique_wave/c02-slurm-standing-window4-lnnew26-20261204/verification.json)
 
 ### Measuring an evolved wave on its final mesh
 
