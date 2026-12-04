@@ -56,3 +56,20 @@ This first paired ladder follows the two existing monomials on seed 1. The remai
 ### Measured volume references
 
 All three quadrature controls passed independently on REANA. The six references for the two localized potentials at 8³, 16³ and 32³ also passed. The largest surface–volume difference plus the surface uncertainty allowance was $1.188\times10^{-8}$ of the field scale against the $10^{-5}$ limit. The uncertainty calculation was replayed from the original point, surface and volume arrays. The observer initially rejected valid receipts when it compared an in-memory exponent tuple with a JSON array. Comparing the serialized case recovered the same six workflow identities and bytes. [Reference results and replay](../../tests/reference/m2c_shared_face_localized/refinement-references/verification.json) · [Raw arrays](../../tests/reference/m2c_shared_face_localized/refinement-references/observed-localized-references.tar.gz).
+
+### Outcome of the eight paired ladders
+
+All 24 native comparisons finished on the same frozen grids as their reference. The native preflight passed format, strict Clippy, release build and corrected test discovery. A separate REANA test matched the metric-supported curl from the imported face moments to the curl from the native geometry, distinguished it from the ring-supported fit and verified the periodic volume-weighted mean. The original preflight used an empty library test namespace. It is retained with the successful rebuild of the same Rust sources. [Build, native control and independent reduction](../../tests/reference/m2c_shared_face_localized/refinement-measurements/verification.json) · [Raw arrays and provenance](../../tests/reference/m2c_shared_face_localized/refinement-measurements/paired-curl-measurements.tar.gz).
+
+| Potential | Curl | Support | Physical L1 order | Relative L1 at 32³ |
+| --- | --- | --- | ---: | ---: |
+| xy | Shared face | Rings | 0.902 | 23.44% |
+| xy | Shared face | Metric | 0.875 | 22.50% |
+| xyz | Shared face | Rings | 0.879 | 27.03% |
+| xyz | Shared face | Metric | 0.852 | 25.19% |
+| xy | Point | Rings | 0.631 | 41.77% |
+| xy | Point | Metric | 0.594 | 43.13% |
+| xyz | Point | Rings | 0.564 | 46.80% |
+| xyz | Point | Metric | 0.528 | 47.86% |
+
+Each ladder fell short of the required order 1.8 and the 10% finest-error limit. All three measured divergence RMS values increased at both refinements in all eight ladders. The shared-face magnetic means and signed arithmetic-face budgets passed. The independent reduction reproduced every verdict from the retained arrays. The localized spatial gate remains open.
