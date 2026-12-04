@@ -1,0 +1,140 @@
+{
+  "archive": {
+    "bytes": 97217,
+    "members": {
+      "native/inputs.json": {
+        "bytes": 1002,
+        "sha256": "3ddba6aa04b399eb3eb683d2ce71baa9d954ed817dc5f350b02a9048f3a83927"
+      },
+      "native/outputs/checkpoint.json": {
+        "bytes": 425,
+        "sha256": "cdbacd36b8d8061e3e8522b338e808ed74a2910a429735c6378665046c40dff3"
+      },
+      "native/outputs/result.json": {
+        "bytes": 98555,
+        "sha256": "65f076e8545a5f7742c4c0749fd928a85fda3ff47b1df6372df099640615aa1f"
+      },
+      "native/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/reana.yaml": {
+        "bytes": 937,
+        "sha256": "9bbf4789c7bc8738a6f5a2b7989d9a804eb7d88f8e879808c0f37cd278896927"
+      },
+      "native/release.json": {
+        "bytes": 2981,
+        "sha256": "db7dc3005ad77f2bc277ed6f8d5017a0936b66365f0f014a16bbaa71382524bf"
+      },
+      "native/result.json": {
+        "bytes": 683,
+        "sha256": "35db710d905f3d9f7d7c4b38c72d2df675e235ee85551ea4e3aea1490ad5edc1"
+      },
+      "native/state-checkpoint.json": {
+        "bytes": 425,
+        "sha256": "cdbacd36b8d8061e3e8522b338e808ed74a2910a429735c6378665046c40dff3"
+      },
+      "native/terminal.json": {
+        "bytes": 199,
+        "sha256": "bceda48c7b3bf23123c87c2ad1929ad14e0db33e4cdd5b4f36dd84d4c0f25ea3"
+      },
+      "native/verified-start.json": {
+        "bytes": 330,
+        "sha256": "de1eba3585177356810d73835f2241ef72e29ee1eb51a4bde7d13151781804de"
+      },
+      "review/compact-pair-identity.json": {
+        "bytes": 105,
+        "sha256": "59ca2ebbf803de1c13f4e411210ec886e7cbb3f819458b136bd1380da20e22c4"
+      },
+      "review/inputs.json": {
+        "bytes": 20702,
+        "sha256": "7078c15925af11229e03b0fb89be185b552eeae389f481ad316b3ecb35b1b099"
+      },
+      "review/job.json": {
+        "bytes": 4893,
+        "sha256": "b06b728446ea24d981862e95349fdd6231011c038658816df56150d481ee9025"
+      },
+      "review/outputs/pair-parts.json": {
+        "bytes": 24270,
+        "sha256": "c08252bb0cd38a8fbd2f71b28e442938fa40dac1e1ea2259d3fe5f9c330a5fa4"
+      },
+      "review/outputs/review.json": {
+        "bytes": 371920,
+        "sha256": "28ef63706a3db0c465c076e8dc5f24bb71d02efc49eae28f08534cc42a0ccace"
+      },
+      "review/reana.yaml": {
+        "bytes": 4959,
+        "sha256": "0077d84eb215d547df63919e7d4a6c49b62c712eec6b2b61e49638ce098fcc4c"
+      },
+      "review/result.json": {
+        "bytes": 565,
+        "sha256": "92710565f421b98112cddc2f23fd8acc43996802f00102bddc4ea4be966e31aa"
+      },
+      "review/split_pair_records.py": {
+        "bytes": 933,
+        "sha256": "7e84cb64194cca78a38c6c3ff41434ec09483d6d61f33e7412dfc85e8cc4d398"
+      },
+      "review/terminal.json": {
+        "bytes": 213,
+        "sha256": "c1e6052199f320b9e9dd53874771d666688eab8e76e763d8b5c8f9e60e44d333"
+      },
+      "review/verified-start.json": {
+        "bytes": 337,
+        "sha256": "3731cd41c8bcf69efe1ea21224554ec26fb52a9df01045467149f89cdde91d00"
+      }
+    },
+    "name": "evidence.tar.gz",
+    "sha256": "3240d1a513f00758795b5b4c3a36ce64d43759915f5d440b037858e65b271343"
+  },
+  "compulsory_face_samples": 3099,
+  "end": 0.006263935357322447,
+  "independent": {
+    "inputs": "7078c15925af11229e03b0fb89be185b552eeae389f481ad316b3ecb35b1b099",
+    "outputs": {
+      "pair-parts.json": {
+        "bytes": 24270,
+        "sha256": "c08252bb0cd38a8fbd2f71b28e442938fa40dac1e1ea2259d3fe5f9c330a5fa4"
+      },
+      "review.json": {
+        "bytes": 371920,
+        "sha256": "28ef63706a3db0c465c076e8dc5f24bb71d02efc49eae28f08534cc42a0ccace"
+      }
+    },
+    "spec": "0077d84eb215d547df63919e7d4a6c49b62c712eec6b2b61e49638ce098fcc4c",
+    "uuid": "2e87d08b-3695-4c76-b9b3-c60302ca09c4",
+    "workflow": "openmhd-c02-third-window-review-b06b728446ea.1"
+  },
+  "intervals": 258,
+  "native_checkpoint_sha256": "59237ca6ca5092458ecc86a0d0fc6f2ddda4f6bf5f9a6cb38e621839ce153ce5",
+  "numerical_review_passed": true,
+  "original": {
+    "inputs": "3ddba6aa04b399eb3eb683d2ce71baa9d954ed817dc5f350b02a9048f3a83927",
+    "outputs": {
+      "checkpoint.json": {
+        "bytes": 425,
+        "sha256": "cdbacd36b8d8061e3e8522b338e808ed74a2910a429735c6378665046c40dff3"
+      },
+      "result.json": {
+        "bytes": 98555,
+        "sha256": "65f076e8545a5f7742c4c0749fd928a85fda3ff47b1df6372df099640615aa1f"
+      },
+      "stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "spec": "9bbf4789c7bc8738a6f5a2b7989d9a804eb7d88f8e879808c0f37cd278896927",
+    "uuid": "0eb270b9-3f6d-4502-9323-acd649c7dab4",
+    "workflow": "openmhd-c02-third-window-a632920388a1.1"
+  },
+  "pair_records": {
+    "bytes": 160319469,
+    "initial_snapshot_sha256": "a5997da3ee47f55e12ecc82ff3aaa78d5c484476457e5f989ef0123bd1c1e105",
+    "native_sha256": "e12888ebe62ce935129cbfc6a2c8fab1ba4ad2b152fbb4abccfe6a5102994f11",
+    "schema": "m2c-checkpoint-pair-records-v1",
+    "sha256": "94ab907a608de7246b3a24274c2dd8cd04aefc54a707bc4210091851772512c5"
+  },
+  "schema": "openmhd-c02-third-window-coarse-standing-v1",
+  "start": 0.004175956904881631,
+  "whole_C02": false
+}

@@ -1497,9 +1497,12 @@ the numerical comparison and wrote the compact records. The workflow then
 failed at export because its input manifest omitted the splitting script.
 Both outputs were recovered from that same workflow and the compact file
 matched the byte count and SHA-256 recorded by the independent reviewer.
-The corrected exporter is included in the standing review and later
-refinements. Third-window refinement and full-period qualification remain
-open. [Original and recovered review evidence](../../../tests/reference/m2c_oblique_wave/c02-deforming-third-window-recovery-20261204/verification.json).
+The standing continuation passed the same 258-interval and 3,099-sample
+review with the corrected exporter. Its maximum scaled face-exchange error
+was $4.15\times10^{-16}$. Third-window refinement and full-period
+qualification remain open.
+[Travelling export recovery](../../../tests/reference/m2c_oblique_wave/c02-deforming-third-window-recovery-20261204/verification.json) ·
+[Standing coarse review](../../../tests/reference/m2c_oblique_wave/c02-deforming-standing-third-window-coarse-20261204/verification.json).
 
 The independent deforming reviewer can now propose vertices with a dual
 halfspace intersection. Exact arithmetic checks every halfspace and the
