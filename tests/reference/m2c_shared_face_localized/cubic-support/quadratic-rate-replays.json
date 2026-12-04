@@ -1,0 +1,179 @@
+{
+  "build": "448ffa77-000f-4162-8dfe-26cdbdc687ae",
+  "evidence": {
+    "bytes": 3266,
+    "members": {
+      "compact-weight-rate/inputs.json": {
+        "bytes": 862,
+        "sha256": "8d135fc33699adb02a632e25422aa9f0d26485dce4e3b1d93faac6cb7eb04f0b"
+      },
+      "compact-weight-rate/outputs/result.json": {
+        "bytes": 899,
+        "sha256": "d3f1a2c56220a3db2cbbe6e081d290bee5612f92830b5f9eb90560e7e4dc5e9d"
+      },
+      "compact-weight-rate/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compact-weight-rate/outputs/stdout.gz": {
+        "bytes": 288,
+        "sha256": "fc2fba64335f00645cae73ecf1d20437e113e87be307dd2f4e40a6ebc3fc4c69"
+      },
+      "compact-weight-rate/reana.yaml": {
+        "bytes": 885,
+        "sha256": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60"
+      },
+      "compact-weight-rate/result.json": {
+        "bytes": 710,
+        "sha256": "334b0bbc6fa578b943bc0c603f51166bf66408c3c5d3166e186dd73cada2e0d5"
+      },
+      "compact-weight-rate/selection.json": {
+        "bytes": 314,
+        "sha256": "71904d34ec8378c470d1e726a4c3ed2ec538adabb6c73810aedc9980acd8318c"
+      },
+      "compact-weight-rate/terminal.json": {
+        "bytes": 269,
+        "sha256": "5b0a7f556b6aaf3efea73ba5e1d0fd488f1e8546bd11fc2ca0f7238ec33c7a1e"
+      },
+      "compact-weight-rate/verified-start.json": {
+        "bytes": 364,
+        "sha256": "2e84f890a069af78da0fef3336e14c824da7ba3fda956604385f63512462f603"
+      },
+      "four-width-rate/inputs.json": {
+        "bytes": 862,
+        "sha256": "868bbf4419b321a572f569c59d947c2075918129afa613b937163bb7b7ab5b95"
+      },
+      "four-width-rate/outputs/result.json": {
+        "bytes": 901,
+        "sha256": "5a992394606e98a61778283df930339d13b0919c8c7be1d69c4a0953b537773b"
+      },
+      "four-width-rate/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "four-width-rate/outputs/stdout.gz": {
+        "bytes": 291,
+        "sha256": "6833552c5c226389e570f93192952121456b47c2200084a9d6ab8de5db4f77e6"
+      },
+      "four-width-rate/reana.yaml": {
+        "bytes": 885,
+        "sha256": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60"
+      },
+      "four-width-rate/result.json": {
+        "bytes": 706,
+        "sha256": "ccbfd10fb38f52c5e7f392c9632cafed1ba0b28dbfb861ef2c9493d3c1458f4d"
+      },
+      "four-width-rate/selection.json": {
+        "bytes": 316,
+        "sha256": "074817b6d7259e92cb5d472fe56988a766e74ccebdf31100604ed927f55ce3cc"
+      },
+      "four-width-rate/terminal.json": {
+        "bytes": 261,
+        "sha256": "d579538fdbb268d6046a662ea897c6e7796a7cf940433eca99311ad47a4c3846"
+      },
+      "four-width-rate/verified-start.json": {
+        "bytes": 360,
+        "sha256": "76f80cb1a441e4c30265fab9bc1cd21f09895a181ce2809ccd14bc1adb279a53"
+      }
+    },
+    "name": "original-quadratic-rate-replays.tar.gz",
+    "sha256": "b77029afabccd8b6c2eeb4998aee35de577f84d655517e751fea737ec02bf8fb"
+  },
+  "native": "0dfc3d19f9681695823757c71dd4449d16bbb6b2",
+  "verified": {
+    "compact-weight-rate": {
+      "result": {
+        "case": {
+          "args": [
+            "--exact",
+            "three_d::operator_mesh::metric::tests::compact_metric_weight_tangent_matches_rebuild_with_changing_volume",
+            "--nocapture"
+          ],
+          "kind": "test",
+          "program_sha256": "ef6702c679efea9403a800bc649b19346c7cffa9cc439ca67a4c7fb8e03d4cbd",
+          "timeout": 600
+        },
+        "complete": true,
+        "passed": true,
+        "returncode": 0,
+        "schema": "openmhd-cf-cubic-quadratic-regression-v1",
+        "seconds": 0.013153681997209787,
+        "selection": {
+          "build": "448ffa77-000f-4162-8dfe-26cdbdc687ae",
+          "program": "ef6702c679efea9403a800bc649b19346c7cffa9cc439ca67a4c7fb8e03d4cbd",
+          "selector": "three_d::operator_mesh::metric::tests::compact_metric_weight_tangent_matches_rebuild_with_changing_volume",
+          "source": "0dfc3d19f9681695823757c71dd4449d16bbb6b2"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "c1e5c2eb01883276f81623f26120191143e8e9bd4d6f215a1fd87894d82923b6"
+      },
+      "workflow": {
+        "inputs": "8d135fc33699adb02a632e25422aa9f0d26485dce4e3b1d93faac6cb7eb04f0b",
+        "outputs": {
+          "result.json": {
+            "bytes": 899,
+            "sha256": "d3f1a2c56220a3db2cbbe6e081d290bee5612f92830b5f9eb90560e7e4dc5e9d"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.gz": {
+            "bytes": 288,
+            "sha256": "fc2fba64335f00645cae73ecf1d20437e113e87be307dd2f4e40a6ebc3fc4c69"
+          }
+        },
+        "spec": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60",
+        "uuid": "8475b1bc-6c67-45dd-a176-400a80ba4109",
+        "workflow": "openmhd-c02-cf-cubic-quadratic-regression-compact-weight-rate-0dfc3d19f9.1"
+      }
+    },
+    "four-width-rate": {
+      "result": {
+        "case": {
+          "args": [
+            "--exact",
+            "three_d::operator_mesh::metric::tests::metric_weight_tangent_matches_an_independent_rebuild_at_a_row_cutoff",
+            "--nocapture"
+          ],
+          "kind": "test",
+          "program_sha256": "ef6702c679efea9403a800bc649b19346c7cffa9cc439ca67a4c7fb8e03d4cbd",
+          "timeout": 600
+        },
+        "complete": true,
+        "passed": true,
+        "returncode": 0,
+        "schema": "openmhd-cf-cubic-quadratic-regression-v1",
+        "seconds": 0.0127177769318223,
+        "selection": {
+          "build": "448ffa77-000f-4162-8dfe-26cdbdc687ae",
+          "program": "ef6702c679efea9403a800bc649b19346c7cffa9cc439ca67a4c7fb8e03d4cbd",
+          "selector": "three_d::operator_mesh::metric::tests::metric_weight_tangent_matches_an_independent_rebuild_at_a_row_cutoff",
+          "source": "0dfc3d19f9681695823757c71dd4449d16bbb6b2"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "2093ca3aa7217d48e393a063f1c0288b94288fde51543e0e1865be90b5a099ef"
+      },
+      "workflow": {
+        "inputs": "868bbf4419b321a572f569c59d947c2075918129afa613b937163bb7b7ab5b95",
+        "outputs": {
+          "result.json": {
+            "bytes": 901,
+            "sha256": "5a992394606e98a61778283df930339d13b0919c8c7be1d69c4a0953b537773b"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.gz": {
+            "bytes": 291,
+            "sha256": "6833552c5c226389e570f93192952121456b47c2200084a9d6ab8de5db4f77e6"
+          }
+        },
+        "spec": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60",
+        "uuid": "ebf44c1d-e1f4-4be7-b4ec-cd24a3bc5278",
+        "workflow": "openmhd-c02-cf-cubic-quadratic-regression-four-width-rate-0dfc3d19f9.1"
+      }
+    }
+  }
+}

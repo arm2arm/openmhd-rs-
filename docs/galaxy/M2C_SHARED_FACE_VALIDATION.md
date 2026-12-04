@@ -137,3 +137,14 @@ $$
 Integrate $M$ analytically over the existing oriented triangle fan. With centered triangle vertices $(0,u,v)$ and uniform positive area measure, the third average uses $(2u_i u_j u_k+2v_i v_j v_k+(u+v)_i(u+v)_j(u+v)_k)/30$. The original metric bytes and the additive third moments have separate identities. With a uniformly conditioned dimensionless fit and a bounded fourth derivative of $A$, the face-average error is $O(h^4)$. On a shape-regular cell the Stokes exchange then gives a third-order local field estimate.
 
 Before releasing the twelve cases, verify the twenty-term fit on literal lifted samples, algebraic face moments, periodic mean and constants, and match the original four-width and compact quadratic examples byte for byte. Measure the registered errors, mean, signed flux and all three divergence RMS values against the same six references. This is a static test of the separately named cubic candidate. Moving adoption requires its own supported derivative, adjoint and coupled checks.
+
+The first REANA preflight stopped at an existing test that still called the former quadratic-only fit API. The repaired build passed formatting, strict workspace Clippy, release build and test discovery. Three Rust and two Python cubic controls passed independently. Both original quadratic tangent controls passed on the repaired binary, and all four quadratic profile replays matched their original native bytes. [Preflight, original failure, and final measurements](../../tests/reference/m2c_shared_face_localized/cubic-support/verification.json) · [Raw receipts and arrays](../../tests/reference/m2c_shared_face_localized/cubic-support/original-cubic-support-study.tar.gz) · [Quadratic tangent replays](../../tests/reference/m2c_shared_face_localized/cubic-support/quadratic-rate-replays.json).
+
+| Potential | Curl | Physical L1 order | Compact quadratic relative L1 at 32³ | Cubic relative L1 at 32³ |
+| --- | --- | ---: | ---: | ---: |
+| xy | Shared face | 1.464 | 8.78% | 5.44% |
+| xyz | Shared face | 1.455 | 9.87% | 5.73% |
+| xy | Point | 1.452 | 22.92% | 10.10% |
+| xyz | Point | 1.450 | 25.87% | 10.71% |
+
+The independent reduction reproduced all four verdicts from the twelve completed cases. Both cubic shared-face profiles passed the finest-error, imposed-mean and signed-flux checks. Their two finest levels gave adjacent orders of 1.747 and 1.761. The full ladders missed order 1.8, and each divergence RMS increased on the first refinement. All four ladders failed the registered spatial criteria.
