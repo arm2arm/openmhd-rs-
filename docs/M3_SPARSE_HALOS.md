@@ -28,7 +28,10 @@ For each row of width $w$ doubles, the sparse payload across all ranks is $8w$ t
 
 Each rank's `openmhd-halo` record reports its stage, call count, remote payload received, corresponding full payload and time inside the payload collective. These byte counts exclude collective implementation overhead, plan hashes and count metadata. Wall time includes planning, packing, MPI, geometry, numerical work and output.
 
-The validated tessellation, fit topology, grounded sweep graph solve and public global field outputs still use replicated data. The transpose, Gram, point operators and other solver families retain their existing transport. These are single-node MPI measurements. Cross-node tests and fully distributed geometry remain separate roadmap items.
+In this campaign the tessellation, fit topology, grounded sweep graph solve,
+adjoint and Gram terms, point operators and public global field outputs used
+replicated data. These are single-node MPI measurements. Subsequent Newton
+experiments cover the indexed catalogue and field output exchanges. [Newton campaigns](PARALLEL_HPC.md#slurm-benchmark-campaigns)
 
 ## REANA results on November 28, 2026
 

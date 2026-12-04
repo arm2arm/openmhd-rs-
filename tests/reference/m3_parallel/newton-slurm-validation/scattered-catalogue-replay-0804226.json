@@ -1,0 +1,490 @@
+{
+  "baseline_source": "31af0441b1ead25f65d26e2d628a2886405531f7",
+  "cases": [
+    {
+      "case": 0,
+      "inputs": {
+        "fields.txt": "0adc65bbbc39d2412a130c2a3898a1e07cc523ff495b588066b39ab6ce4ee847",
+        "input.txt": "37e29b86e348580c3693a6268eea7e3e1064878823bd20fada45ca54309b4ba4"
+      },
+      "job_id": "456",
+      "label": "indexed-n6",
+      "matched": {
+        "mesh.csv": {
+          "bytes": 12605243,
+          "sha256": "5edeb6f938ed7ca5b31d9cc1e4e1c24a18d12b52333b13f751caba958bf1b4d3"
+        },
+        "ownership.csv": {
+          "bytes": 34,
+          "sha256": "7218d8418e67b7081389496c4b83468485809f09f02a1bca5511448b15c69d74"
+        }
+      },
+      "old_job_id": "433",
+      "process_log": {
+        "bytes": 536,
+        "sha256": "6e5942c99c1903d76ec7d871b0329dabe0687f476eb4a9d070de58e07b43b9fa"
+      },
+      "rank_epoch_rows": 0,
+      "ranks": 1,
+      "threads": 1
+    },
+    {
+      "case": 1,
+      "inputs": {
+        "fields.txt": "0adc65bbbc39d2412a130c2a3898a1e07cc523ff495b588066b39ab6ce4ee847",
+        "input.txt": "37e29b86e348580c3693a6268eea7e3e1064878823bd20fada45ca54309b4ba4"
+      },
+      "job_id": "458",
+      "label": "indexed-n6",
+      "matched": {
+        "mesh.csv": {
+          "bytes": 12605243,
+          "sha256": "5edeb6f938ed7ca5b31d9cc1e4e1c24a18d12b52333b13f751caba958bf1b4d3"
+        },
+        "ownership.csv": {
+          "bytes": 18804,
+          "sha256": "85ff02d09b6804aa78eaa6a392651abb5649ccc640b6f86ec6b2868b5ef3c5fc"
+        }
+      },
+      "old_job_id": "440",
+      "process_log": {
+        "bytes": 1156,
+        "sha256": "4356e885faffa274cdb75fa060186bd65325cd89d89a036404fe3a15c3037faf"
+      },
+      "rank_epoch_rows": 4,
+      "ranks": 1,
+      "threads": 4
+    },
+    {
+      "case": 2,
+      "inputs": {
+        "fields.txt": "0adc65bbbc39d2412a130c2a3898a1e07cc523ff495b588066b39ab6ce4ee847",
+        "input.txt": "37e29b86e348580c3693a6268eea7e3e1064878823bd20fada45ca54309b4ba4"
+      },
+      "job_id": "460",
+      "label": "indexed-n6",
+      "matched": {
+        "mesh.csv": {
+          "bytes": 12605243,
+          "sha256": "5edeb6f938ed7ca5b31d9cc1e4e1c24a18d12b52333b13f751caba958bf1b4d3"
+        },
+        "ownership.csv": {
+          "bytes": 18804,
+          "sha256": "4d1ea30de11d4531226bfa812d36a0f7e5a63bd4e4f99cd2c32bfe199611a753"
+        }
+      },
+      "old_job_id": "441",
+      "process_log": {
+        "bytes": 2370,
+        "sha256": "f0239a6ea33c833cbbc901c0fc28c4f5d2c874771b47ad3bc5c98678eec65ea6"
+      },
+      "rank_epoch_rows": 8,
+      "ranks": 2,
+      "threads": 2
+    },
+    {
+      "case": 3,
+      "inputs": {
+        "fields.txt": "0adc65bbbc39d2412a130c2a3898a1e07cc523ff495b588066b39ab6ce4ee847",
+        "input.txt": "37e29b86e348580c3693a6268eea7e3e1064878823bd20fada45ca54309b4ba4"
+      },
+      "job_id": "477",
+      "label": "indexed-n6",
+      "matched": {
+        "mesh.csv": {
+          "bytes": 12605243,
+          "sha256": "5edeb6f938ed7ca5b31d9cc1e4e1c24a18d12b52333b13f751caba958bf1b4d3"
+        },
+        "ownership.csv": {
+          "bytes": 18804,
+          "sha256": "35884dfae36d114ca43602af882108ffec27230451551fa193155f539b8176ba"
+        }
+      },
+      "old_job_id": "443",
+      "process_log": {
+        "bytes": 4742,
+        "sha256": "0bcf56f9fe697b2c37617e725ae16e6abe14563953b5b6614f7eaa84224eb551"
+      },
+      "rank_epoch_rows": 16,
+      "ranks": 4,
+      "threads": 1
+    },
+    {
+      "case": 4,
+      "inputs": {
+        "fields.txt": "4d09d7156ad8456896654e558b79c269e743bacab70f6ecda5944c8e85d876b4",
+        "input.txt": "20db758f3f36ee2bd027d2a0132a90b1119f526c2d343f039efb42c9ee751431"
+      },
+      "job_id": "474",
+      "label": "indexed-n6",
+      "matched": {
+        "mesh.csv": {
+          "bytes": 12605243,
+          "sha256": "5edeb6f938ed7ca5b31d9cc1e4e1c24a18d12b52333b13f751caba958bf1b4d3"
+        },
+        "ownership.csv": {
+          "bytes": 18804,
+          "sha256": "4d1ea30de11d4531226bfa812d36a0f7e5a63bd4e4f99cd2c32bfe199611a753"
+        }
+      },
+      "old_job_id": "442",
+      "process_log": {
+        "bytes": 2370,
+        "sha256": "86b9b2defd9d854d833fbb301e01787ec7b396f21d40cf65cd51a6e9ad3f2cd1"
+      },
+      "rank_epoch_rows": 8,
+      "ranks": 2,
+      "threads": 2
+    },
+    {
+      "case": 5,
+      "inputs": {
+        "fields.txt": "1470ed438e20a2c49af664550e50ce31f3bc7a220bb49e6415f79435644347b0",
+        "input.txt": "67860c2cd181c7997843250e1fd28243802cbaf5a6cb32a5aba8d907815aff4a"
+      },
+      "job_id": "445",
+      "label": "indexed-n9",
+      "matched": {
+        "mesh.csv": {
+          "bytes": 44688823,
+          "sha256": "1977643d75e87370e8952d1367ddac0acb9e21792e98778fdcf4185c8584b32f"
+        },
+        "ownership.csv": {
+          "bytes": 34,
+          "sha256": "7218d8418e67b7081389496c4b83468485809f09f02a1bca5511448b15c69d74"
+        }
+      },
+      "old_job_id": "422",
+      "process_log": {
+        "bytes": 540,
+        "sha256": "299f38b53db92d8699bd2c8269f848b605edec94fd5cf8526287b55bfc5a5120"
+      },
+      "rank_epoch_rows": 0,
+      "ranks": 1,
+      "threads": 1
+    },
+    {
+      "case": 6,
+      "inputs": {
+        "fields.txt": "1470ed438e20a2c49af664550e50ce31f3bc7a220bb49e6415f79435644347b0",
+        "input.txt": "67860c2cd181c7997843250e1fd28243802cbaf5a6cb32a5aba8d907815aff4a"
+      },
+      "job_id": "446",
+      "label": "indexed-n9",
+      "matched": {
+        "mesh.csv": {
+          "bytes": 44688823,
+          "sha256": "1977643d75e87370e8952d1367ddac0acb9e21792e98778fdcf4185c8584b32f"
+        },
+        "ownership.csv": {
+          "bytes": 63540,
+          "sha256": "0ceb46067540b642ff15bc0b13c6ac55731d4a587a3a0a6241617b4eba9131dd"
+        }
+      },
+      "old_job_id": "423",
+      "process_log": {
+        "bytes": 1163,
+        "sha256": "d383d925f936dd4680701ba9f0cd6defaed8a87f51e5782479f66a5ae78038b6"
+      },
+      "rank_epoch_rows": 4,
+      "ranks": 1,
+      "threads": 4
+    },
+    {
+      "case": 7,
+      "inputs": {
+        "fields.txt": "1470ed438e20a2c49af664550e50ce31f3bc7a220bb49e6415f79435644347b0",
+        "input.txt": "67860c2cd181c7997843250e1fd28243802cbaf5a6cb32a5aba8d907815aff4a"
+      },
+      "job_id": "447",
+      "label": "indexed-n9",
+      "matched": {
+        "mesh.csv": {
+          "bytes": 44688823,
+          "sha256": "1977643d75e87370e8952d1367ddac0acb9e21792e98778fdcf4185c8584b32f"
+        },
+        "ownership.csv": {
+          "bytes": 63540,
+          "sha256": "74568273146bc9e3c9aacafc6b9cb92e25147be0e8d799f5f9b237e43cbfaaa9"
+        }
+      },
+      "old_job_id": "424",
+      "process_log": {
+        "bytes": 2392,
+        "sha256": "447007eb3866550996513421d99dbdce8569c93df57d4180ea28fa6a90222811"
+      },
+      "rank_epoch_rows": 8,
+      "ranks": 2,
+      "threads": 2
+    },
+    {
+      "case": 8,
+      "inputs": {
+        "fields.txt": "1470ed438e20a2c49af664550e50ce31f3bc7a220bb49e6415f79435644347b0",
+        "input.txt": "67860c2cd181c7997843250e1fd28243802cbaf5a6cb32a5aba8d907815aff4a"
+      },
+      "job_id": "448",
+      "label": "indexed-n9",
+      "matched": {
+        "mesh.csv": {
+          "bytes": 44688823,
+          "sha256": "1977643d75e87370e8952d1367ddac0acb9e21792e98778fdcf4185c8584b32f"
+        },
+        "ownership.csv": {
+          "bytes": 63540,
+          "sha256": "72632dc93ebaca7c4d30a0c383b0ec6e2d5b39d5c4aaa01c78a943cc497de08c"
+        }
+      },
+      "old_job_id": "425",
+      "process_log": {
+        "bytes": 4788,
+        "sha256": "686db86461daacc54b85f9e7160f57d320c048332b1792e7564529bcbe47e2f0"
+      },
+      "rank_epoch_rows": 16,
+      "ranks": 4,
+      "threads": 1
+    },
+    {
+      "case": 9,
+      "inputs": {
+        "fields.txt": "710bf07a82f8472cb518db89f5c3b020072c7184e5941c12ffc071177815aa86",
+        "input.txt": "c04f3f08b28134aa61d99ac385f606e68495b2c83343cd14c1d9390de3e2b204"
+      },
+      "job_id": "449",
+      "label": "indexed-n1",
+      "matched": {
+        "mesh.csv": {
+          "bytes": 17412,
+          "sha256": "b69151e03e965138eab6dd80e070a04e5ab2a82d385e9a69b709af2a64720a5a"
+        },
+        "ownership.csv": {
+          "bytes": 34,
+          "sha256": "7218d8418e67b7081389496c4b83468485809f09f02a1bca5511448b15c69d74"
+        }
+      },
+      "old_job_id": "426",
+      "process_log": {
+        "bytes": 265,
+        "sha256": "f162353407a4eae41881d7959871743e908d36b116a0e87af75b4efafc44a6b3"
+      },
+      "rank_epoch_rows": 0,
+      "ranks": 1,
+      "threads": 1
+    },
+    {
+      "case": 10,
+      "inputs": {
+        "fields.txt": "710bf07a82f8472cb518db89f5c3b020072c7184e5941c12ffc071177815aa86",
+        "input.txt": "c04f3f08b28134aa61d99ac385f606e68495b2c83343cd14c1d9390de3e2b204"
+      },
+      "job_id": "450",
+      "label": "indexed-n1",
+      "matched": {
+        "mesh.csv": {
+          "bytes": 17412,
+          "sha256": "b69151e03e965138eab6dd80e070a04e5ab2a82d385e9a69b709af2a64720a5a"
+        },
+        "ownership.csv": {
+          "bytes": 116,
+          "sha256": "f27f048a7b68ac3cc03e43b15184607efc17417f0c3a3935f70ad54f7c95de9f"
+        }
+      },
+      "old_job_id": "427",
+      "process_log": {
+        "bytes": 2299,
+        "sha256": "bdcf2ef0c1ce366ecc229cb1d420c2193f7fd2411794d8b97c848a582c942f12"
+      },
+      "rank_epoch_rows": 8,
+      "ranks": 4,
+      "threads": 1
+    },
+    {
+      "case": 11,
+      "inputs": {
+        "fields.txt": "2707fed37aee6df1323e8c059ecac1f18c759e8c92b122f8b6f0bca17245ec7b",
+        "input.txt": "07b663a750daea561759ab004868416a3e990eb4edda7db060943cb56a4a4141"
+      },
+      "job_id": "451",
+      "label": "jitter-mesh",
+      "matched": {
+        "mesh.csv": {
+          "bytes": 1586812,
+          "sha256": "eb5acd1e519f7525b374a27fa260bf9023032708f9d401df7c8829ef7c9231dc"
+        },
+        "ownership.csv": {
+          "bytes": 34,
+          "sha256": "7218d8418e67b7081389496c4b83468485809f09f02a1bca5511448b15c69d74"
+        }
+      },
+      "old_job_id": "428",
+      "process_log": {
+        "bytes": 127,
+        "sha256": "1641dec98b2ff7cccf12c44f4a491c39db09beb0fc13ce9e924788dd3642fb19"
+      },
+      "rank_epoch_rows": 0,
+      "ranks": 1,
+      "threads": 1
+    },
+    {
+      "case": 12,
+      "inputs": {
+        "fields.txt": "2707fed37aee6df1323e8c059ecac1f18c759e8c92b122f8b6f0bca17245ec7b",
+        "input.txt": "07b663a750daea561759ab004868416a3e990eb4edda7db060943cb56a4a4141"
+      },
+      "job_id": "452",
+      "label": "jitter-mesh",
+      "matched": {
+        "mesh.csv": {
+          "bytes": 1586812,
+          "sha256": "eb5acd1e519f7525b374a27fa260bf9023032708f9d401df7c8829ef7c9231dc"
+        },
+        "ownership.csv": {
+          "bytes": 2388,
+          "sha256": "b788cb52eb3521dc05e1f90976abcc3f2b8765704ecd136a589a0cb5cc6acf8d"
+        }
+      },
+      "old_job_id": "429",
+      "process_log": {
+        "bytes": 264,
+        "sha256": "d29c9c5fef08aca07ec14f61a049af39658420948eba74e120bcdc07d3e08576"
+      },
+      "rank_epoch_rows": 0,
+      "ranks": 2,
+      "threads": 1
+    }
+  ],
+  "catalogue": [
+    {
+      "case": 1,
+      "catalogue_bytes": 0,
+      "full_coordinates": 216,
+      "job_id": "458",
+      "label": "indexed-n6",
+      "records": 4,
+      "reduced_worker_rows": 0,
+      "worker_coordinate_counts": [],
+      "worker_rows": 0
+    },
+    {
+      "case": 2,
+      "catalogue_bytes": 69744,
+      "full_coordinates": 216,
+      "job_id": "460",
+      "label": "indexed-n6",
+      "records": 8,
+      "reduced_worker_rows": 0,
+      "worker_coordinate_counts": [
+        216
+      ],
+      "worker_rows": 4
+    },
+    {
+      "case": 3,
+      "catalogue_bytes": 209232,
+      "full_coordinates": 216,
+      "job_id": "477",
+      "label": "indexed-n6",
+      "records": 16,
+      "reduced_worker_rows": 0,
+      "worker_coordinate_counts": [
+        216
+      ],
+      "worker_rows": 12
+    },
+    {
+      "case": 4,
+      "catalogue_bytes": 69744,
+      "full_coordinates": 216,
+      "job_id": "474",
+      "label": "indexed-n6",
+      "records": 8,
+      "reduced_worker_rows": 0,
+      "worker_coordinate_counts": [
+        216
+      ],
+      "worker_rows": 4
+    },
+    {
+      "case": 6,
+      "catalogue_bytes": 0,
+      "full_coordinates": 729,
+      "job_id": "446",
+      "label": "indexed-n9",
+      "records": 4,
+      "reduced_worker_rows": 0,
+      "worker_coordinate_counts": [],
+      "worker_rows": 0
+    },
+    {
+      "case": 7,
+      "catalogue_bytes": 233904,
+      "full_coordinates": 729,
+      "job_id": "447",
+      "label": "indexed-n9",
+      "records": 8,
+      "reduced_worker_rows": 0,
+      "worker_coordinate_counts": [
+        729
+      ],
+      "worker_rows": 4
+    },
+    {
+      "case": 8,
+      "catalogue_bytes": 701712,
+      "full_coordinates": 729,
+      "job_id": "448",
+      "label": "indexed-n9",
+      "records": 16,
+      "reduced_worker_rows": 0,
+      "worker_coordinate_counts": [
+        729
+      ],
+      "worker_rows": 12
+    },
+    {
+      "case": 10,
+      "catalogue_bytes": 1056,
+      "full_coordinates": 1,
+      "job_id": "450",
+      "label": "indexed-n1",
+      "records": 8,
+      "reduced_worker_rows": 4,
+      "worker_coordinate_counts": [
+        0,
+        1
+      ],
+      "worker_rows": 6
+    }
+  ],
+  "driver": {
+    "bytes": 10124768,
+    "sha256": "99080c3e2811bd691d042ea29ff28cbda36f603fc25613f55b6f13ffafdbe868"
+  },
+  "jobs": {
+    "build": "444",
+    "cases-0": "445",
+    "cases-1": "446",
+    "cases-2": "447",
+    "cases-3": "448",
+    "cases-4": "449",
+    "cases-5": "450",
+    "cases-6": "451",
+    "cases-7": "452",
+    "review": "453"
+  },
+  "original_body_manifest": {
+    "bytes": 17627,
+    "sha256": "d99d1d991e96c6910984ef96c88692386ed5566748271f81c00090bd4029a4d4"
+  },
+  "passed": true,
+  "plan": {
+    "bytes": 55774,
+    "sha256": "597aa8705c02906bba998ffefc48213d5dcf9037911e7814c4d53ab5152f2f1f"
+  },
+  "review": {
+    "bytes": 859,
+    "sha256": "cbb941d325424e7812ddf50ab2f7a5b26bae6255b3492858d9f99ca4b5f45020"
+  },
+  "schema": "openmhd.slurm.root-export-replay-v1",
+  "source": "08042268743c5b44cfec166e29c3033bea169220"
+}

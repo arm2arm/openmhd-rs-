@@ -194,4 +194,10 @@ root-only exporter byte for byte. All 72 rank and epoch records confirmed
 that rank zero alone assembled the exported mesh.
 [Batched replay and artifact hashes](../tests/reference/m3_parallel/newton-slurm-validation/root-batch-replay-31af044.json)
 
+After the catalogue scatter was enabled, all 13 cases again reproduced
+their mesh and ownership files byte for byte. For the 6³ and 9³ fixtures,
+the conservative cover included the full catalogue on each computing
+rank. In the single-cell case, the two nonroot ranks with no cells received
+zero coordinates at both epochs. [Replay, traffic and file hashes](../tests/reference/m3_parallel/newton-slurm-validation/scattered-catalogue-replay-0804226.json)
+
 At 2,048 particles on one MPI rank, the seven-sample median force-kernel time fell from 87.77 ms on one thread to 5.50 ms on sixteen OpenMP threads. Rayon went from 87.89 ms to 5.57 ms. These are single-node direct-force measurements. [Timings and execution identities](../tests/reference/m3_parallel/newton-slurm-validation/native-gravity-15fd804.json)
