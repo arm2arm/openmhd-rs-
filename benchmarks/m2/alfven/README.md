@@ -803,6 +803,18 @@ before extending the pilot. Any later standing-wave qualification also
 requires the original finest error limit of 2% and finest-three order of
 at least 1.8 on one binary at all four registered resolutions.
 
+The corrected build passed formatting, strict Clippy, release
+compilation and test discovery. Independent workflows passed the
+Fourier response and both restart controls. The original build failed
+on the new test's scalar types before executing a control.
+
+Four-step, four-thread calibrations projected 487 seconds at $16^3$ and
+23,413 seconds at $32^3$, with zero reconstruction fallbacks. The
+$32^3$ projection exceeds the four-hour allocation. Its separate
+eight- and sixteen-thread timings compare the stage words and the final
+checkpoint to the four-thread calibration before any larger allocation
+is used. [Build, controls and original calibration decisions](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-screen-controls-b19fec8c63/verification.json)
+
 On the fixed jittered $64^3$ mesh, both waves reached the first checkpoint
 after 128 steps and 256 Heun stages. Both reproduced the verified calibration
 prefix. Each used eight threads and peaked at 21.42 GiB. The native standing
