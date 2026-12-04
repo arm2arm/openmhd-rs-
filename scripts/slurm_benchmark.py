@@ -143,6 +143,32 @@ def check_source(run, plan, names=None):
                 "staged source or input changed: " + str(name))
 
 
+def reuse_build(run, prior, plan, configuration):
+    old_plan = load(prior)
+    old_config = read(prior / "submission/configuration.json")
+    verified = read(prior / "verified.json")
+    source = prior / "build"
+    receipt = read(source / "receipt.json")
+    require(verified["passed"] is True and verified["plan"] == pin(prior / "plan.json")
+            and receipt["source"] == plan["source"] == old_plan["source"]
+            and receipt["archive"] == plan["source_archive"] == old_plan["source_archive"]
+            and all(configuration[key] == old_config[key]
+                    for key in ("mpi_prefix", "mpi", "rust_bin", "libraries")),
+            "verified build for the same source archive and site environment")
+    names = {"openmhd-mpi" if row["kind"] == "hybrid" else "gravity-kernel" for row in plan["tasks"]}
+    target = run / "build"
+    target.mkdir()
+    for name in sorted(names):
+        require(pin(source / name) == receipt["binaries"][name]["file"], "reused compiled executable")
+        shutil.copy2(source / name, target / name)
+    require(pin(source / "logs/commands.log") == receipt["log"], "reused build log")
+    (target / "logs").mkdir()
+    shutil.copyfile(source / "logs/commands.log", target / "logs/commands.log")
+    shutil.copyfile(source / "receipt.json", target / "receipt.json")
+    write(run / "submission/reused-build.json", dict(job_id=receipt["job_id"], source=receipt["source"],
+                                                     receipt=pin(target / "receipt.json")))
+
+
 def submit(args):
     run = args.run.resolve()
     plan = load(run)
@@ -156,7 +182,8 @@ def submit(args):
     (run / "logs").mkdir()
     configuration = dict(plan=pin(run / "plan.json"), partition=args.partition, node=args.node,
                          mpi=args.mpi, mpi_prefix=str(args.mpi_prefix.resolve()) if args.mpi_prefix else None,
-                         rust_bin=str(args.rust_bin.resolve()) if args.rust_bin else None)
+                         rust_bin=str(args.rust_bin.resolve()) if args.rust_bin else None,
+                         libraries=os.environ.get("LD_LIBRARY_PATH", ""))
     write(state / "configuration.json", configuration)
     jobs = {}
 
@@ -186,7 +213,11 @@ def submit(args):
         return token
 
     if plan["tasks"]:
-        dependency = send("build", ["build"], threads=8, memory=8192, minutes=45)
+        if args.build_from:
+            reuse_build(run, args.build_from.resolve(), plan, configuration)
+            dependency = None
+        else:
+            dependency = send("build", ["build"], threads=8, memory=8192, minutes=45)
         for index, group in enumerate(plan["groups"]):
             dependency = send("cases-" + str(index), ["case", str(index)], parent=dependency,
                               ranks=group["ranks"], threads=group["threads"],
@@ -426,7 +457,7 @@ def worker(run, stage, index):
         env.update(OPENMHD_SLURM_MPI=configuration["mpi"], MPICC=str(mpi / "bin/mpicc"))
         env["PATH"] = os.pathsep.join((configuration["rust_bin"], str(mpi / "bin"), env["PATH"]))
         env["LD_LIBRARY_PATH"] = os.pathsep.join(
-            (str(mpi / "lib"), str(mpi / "lib64"), env.get("LD_LIBRARY_PATH", ""))).rstrip(os.pathsep)
+            (str(mpi / "lib"), str(mpi / "lib64"), configuration["libraries"])).rstrip(os.pathsep)
     env["PYTHONPATH"] = os.pathsep.join(map(str, (run / "source" / M3, run / "source" / GRAVITY)))
     if stage == "build":
         check_source(run, plan)
@@ -474,6 +505,7 @@ def main():
     start.add_argument("--mpi")
     start.add_argument("--mpi-prefix", type=Path)
     start.add_argument("--rust-bin", type=Path)
+    start.add_argument("--build-from", type=Path)
     invoke = cli.add_parser("worker")
     invoke.add_argument("run", type=Path)
     invoke.add_argument("stage", choices=("build", "case", "review"))
