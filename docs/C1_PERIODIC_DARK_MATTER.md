@@ -47,6 +47,31 @@ cargo run --release -p cosmology --example cosmology-box -- \
 
 The output contains the run configuration, a snapshot index with scale factors and redshifts, and particle CSVs with comoving positions, peculiar velocities and specific canonical momenta. For the matched REANA pilot, freeze a common initial-condition file, box size, cosmology, output epochs, force-grid and timestep refinements and the GADGET-4 configuration. Compare the power spectrum over the preregistered resolved modes. Halo comparisons require enough particles and objects for the chosen mass bins.
 
+## Matching the GADGET-4 initial state
+
+Use the cycle-zero HDF5 output of the pinned GADGET-4 run as the common
+particle state. The [snapshot reader](../benchmarks/cosmology/gadget_snapshot.py)
+checks the source commit, complete shard inventory, unique unsigned IDs,
+periodic comoving configuration, flat background and total particle mass.
+It reads the native `PartType1` datasets from captured bytes and writes the
+C1 CSV sorted by particle ID. Use the same reader at each comparison epoch.
+[Snapshot writer and dataset names](https://gitlab.mpcdf.mpg.de/vrs/gadget4/-/blob/c64a4a2dd3c95fc97f3c1efb4b7287599ea9ea4b/src/io/snap_io.cc)
+
+```sh
+python3 benchmarks/cosmology/gadget_snapshot.py \
+  --commit "$GADGET4_REVISION" --count 32768 --scale-factor "$INITIAL_A" \
+  --output c1-initial snapshot_000.hdf5
+```
+
+Pass the recorded box length, matter fraction, internal Hubble constant,
+internal gravitational constant and scale factor to `cosmology-box` with
+`c1-initial/particles.csv`. The reader uses GADGET-4's internal length and
+mass units directly. It converts the stored velocity $u$ to the peculiar
+velocity $\sqrt a\,u$, which the Rust driver then converts to $q=a\sqrt a\,u$.
+For `GravityConstantInternal = 0`, the reader derives $G$ from the stored
+units and the source's cgs constant. `snapshot.json` records those values and
+the input and output hashes. [Velocity writer](https://gitlab.mpcdf.mpg.de/vrs/gadget4/-/blob/c64a4a2dd3c95fc97f3c1efb4b7287599ea9ea4b/src/io/snap_io.h) · [Code units](https://gitlab.mpcdf.mpg.de/vrs/gadget4/-/blob/c64a4a2dd3c95fc97f3c1efb4b7287599ea9ea4b/src/main/begrun.cc)
+
 ## Measured REANA results
 
 The immutable Linux build of `61d6e7080d` passed formatting, strict
