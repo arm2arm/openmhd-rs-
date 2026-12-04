@@ -307,15 +307,26 @@ def main():
     samples, repetitions = [], []
     for rep in range(c["repeats"]):
         out = "epoch-"+str(rep)
-        args = ["mpiexec","-launcher","fork","-n",str(c["ranks"]),str(exe),str(c["threads"]),*(["--halo", c["halo"]] if "halo" in c else []),*arguments(c,out)]
+        args = ["mpiexec", "-launcher", "fork", "-n", str(c["ranks"])]
+        rank_paths = []
+        if c.get("indexed"):
+            # Hydra may interleave partial writes from different ranks. A
+            # dedicated stderr file keeps each rank's timing rows intact.
+            args.extend(["-errfile-pattern", f"stderr-{rep}-%r"])
+            rank_paths = [Path(f"stderr-{rep}-{rank}") for rank in range(c["ranks"])]
+        args.extend([str(exe), str(c["threads"]), *(["--halo", c["halo"]] if "halo" in c else []),
+                     *arguments(c, out)])
         begin=time.monotonic()
         run=subprocess.run(args,env=env,capture_output=True,timeout=c["timeout"])
         sec=time.monotonic()-begin
+        rank_stderr = {path.name: path.read_bytes() for path in rank_paths if path.is_file()}
+        stderr = run.stderr + b"".join(rank_stderr.values())
         with Path("process.log").open("ab") as log:
-            log.write(run.stdout+run.stderr)
-        require(run.returncode==0,"driver exited "+str(run.returncode)+" "+run.stderr[-1200:].decode(errors="replace"))
+            log.write(run.stdout + stderr)
+        require(run.returncode == 0, "driver exited " + str(run.returncode) + " " + stderr[-1200:].decode(errors="replace"))
+        require(len(rank_stderr) == len(rank_paths), "missing original per-rank stderr")
         stats = []
-        for match in re.finditer(r"openmhd-mpi rank=(\d+) ranks=(\d+) threads=(\d+) work_items=(\d+) halo_bytes_received=(\d+) exchange_seconds=([\d.]+) total_seconds=([\d.]+)",run.stderr.decode()):
+        for match in re.finditer(r"openmhd-mpi rank=(\d+) ranks=(\d+) threads=(\d+) work_items=(\d+) halo_bytes_received=(\d+) exchange_seconds=([\d.]+) total_seconds=([\d.]+)",stderr.decode()):
             idx,r,t,work,halo,exchange,elapsed=match.groups()
             require((int(r),int(t))==(c["ranks"],c["threads"]),"MPI layout report")
             stats.append(dict(rank=int(idx),work=int(work),halo=int(halo),exchange=float(exchange),elapsed=float(elapsed)))
@@ -338,7 +349,7 @@ def main():
         if c.get("indexed"):
             timings = {}
             for match in re.finditer(r"openmhd-indexed-mesh rank=(\d+) epoch=(\d+) tessellation_seconds=([\d.]+)",
-                                     run.stderr.decode()):
+                                     stderr.decode()):
                 rank, epoch, elapsed = match.groups()
                 key = (int(rank), int(epoch))
                 value = float(elapsed)
@@ -349,6 +360,7 @@ def main():
             require(set(timings) == {(rank, epoch) for rank in ranks for epoch in epochs},
                     "all rank and epoch timings")
             sample["tessellation_seconds"] = [max(timings[rank, epoch] for rank in ranks) for epoch in epochs]
+            sample["rank_stderr_sha256"] = {name: sha(raw) for name, raw in rank_stderr.items()}
         samples.append(sample)
     require(all(h==repetitions[0] for h in repetitions), "nondeterministic repeated scientific output")
     result=dict(case=c,inputs=inputs,scientific=repetitions[0],diagnostics=diagnostics,samples=samples,
