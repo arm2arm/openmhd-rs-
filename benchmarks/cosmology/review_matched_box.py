@@ -148,12 +148,17 @@ def particles_for_epoch(root, selection, protocol, epoch_index, expected):
         ids, masses, positions = csv_particles(raw)
     else:
         raise ValueError("mismatched particle format and engine")
+    positions = ordered_positions(ids, masses, positions, box, expected)
+    return positions, dict(uuid=report["workflow"]["uuid"], raw=row["raw"], scale_factor=row["scale_factor"])
+
+
+def ordered_positions(ids, masses, positions, box, expected):
     order = np.argsort(ids)
     if (not np.array_equal(ids[order], expected[0]) or not np.array_equal(masses[order], expected[1])
             or positions.shape != (len(ids), 3) or not np.isfinite(positions).all()
             or np.any(positions < 0.0) or np.any(positions >= box)):
         raise ValueError("evolved particle IDs, masses or periodic geometry differ from the common input")
-    return positions[order], dict(uuid=report["workflow"]["uuid"], raw=row["raw"], scale_factor=row["scale_factor"])
+    return positions[order]
 
 
 def review_selection(protocol, scope):
@@ -167,7 +172,7 @@ def review_selection(protocol, scope):
     return selections, comparisons
 
 
-def review(root):
+def review(root, load_particles=particles_for_epoch):
     protocol = json.loads((root / "validation.json").read_bytes())
     manifest = json.loads((root / "review-input.json").read_bytes())
     epoch_index = manifest["epoch_index"]
@@ -191,13 +196,15 @@ def review(root):
     offsets = np.cumsum([0, *map(len, modes)])
     spectra, haloes, receipts = {}, {}, {}
     for label in selections:
-        positions, receipts[label] = particles_for_epoch(root, label, protocol, epoch_index, (initial_ids, masses))
+        positions, receipts[label] = load_particles(root, label, protocol, epoch_index, (initial_ids, masses))
         values = fourier(positions, masses, box, modes_all)
         spectra[label] = [values[a:b] for a, b in zip(offsets, offsets[1:])]
         groups, linking = friends(positions, masses, initial_ids, box, halo_policy["linking_length_over_spacing"])
         haloes[label] = halo_catalog(groups, linking, box, halo_policy["count_edges"])
-    if len({receipt["uuid"] for receipt in receipts.values()}) != len(receipts):
-        raise ValueError("C1 comparisons need distinct native workflows for each selected run")
+    identities = {("reana", row["uuid"]) if "uuid" in row else ("slurm", row["job_id"])
+                  for row in receipts.values()}
+    if len(identities) != len(receipts):
+        raise ValueError("C1 comparisons need distinct native jobs for each selected run")
     powers = {label: [compare_power(c, r, box, poisson, power_policy, pair)
                       for c, r in zip(spectra[pair["candidate"]], spectra[pair["reference"]])]
               for label, pair in comparisons.items()}

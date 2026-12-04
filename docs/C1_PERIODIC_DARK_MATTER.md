@@ -453,6 +453,16 @@ the original high-redshift particle state.
 [Job, clock and endpoint identities](../tests/reference/c1_periodic_dark_matter/32ab5c1/acceleration-clock/verification.json) ·
 [Direct adaptive comparison](../tests/reference/c1_periodic_dark_matter/32ab5c1/acceleration-clock/adaptive-pair.json).
 
+The registered Newton follow-up uses the original high-redshift catalogue,
+the three matched scale factors and the original GADGET-4 snapshots. It
+compares both clock settings at $512^3$ and checks mesh refinement at the
+finer clock setting against $256^3$. Each interval starts from the exact
+output of its predecessor at a registered epoch. The runner verifies the
+proper-time clock and records the synchronized endpoint for the next job.
+The original mode bands, correlation limits and halo count tolerances
+apply. [Matched-box registration](../benchmarks/cosmology/c1_box64_adaptive_match.json) ·
+[Interval runner](../benchmarks/cosmology/run_adaptive_interval.py).
+
 ### Measured Rust refinement
 
 All four Rust runs reached all three registered epochs with the original

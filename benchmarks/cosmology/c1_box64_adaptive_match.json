@@ -1,0 +1,35 @@
+{
+  "schema": "openmhd-c1-box64-adaptive-match-v1",
+  "original_protocol": {
+    "bytes": 4635,
+    "sha256": "de6e2b07dc986cfd54acf0fc10ed5eed48f456705a2d2dec93c67f40b5ddf681"
+  },
+  "native_source": "32ab5c118e2605b5f68e82cde3526a945f8f2df8",
+  "binary": {
+    "bytes": 1350256,
+    "sha256": "0681f7cbdfac3f9c7c030d1b76dfd051bebce9a7cf29fa307d4092447d9b62d4"
+  },
+  "accepted_clock_diagnostic_job": "438",
+  "initial_scale_factor": 0.015625,
+  "scale_factors": [0.3535533905932738, 0.5946035575013605, 1.0],
+  "particles": 262144,
+  "box_length_mpc_over_h": 100.0,
+  "omega_m": 0.308,
+  "hubble_today": 100.0,
+  "gravitational_constant": 43.0187083681447,
+  "force_profile": "gaussian-split-tsc-v1",
+  "softening_comoving_mpc_over_h": 0.01,
+  "max_log_step": 0.005,
+  "selections": {
+    "adaptive256-fine": {"mesh": 256, "eta": 0.0025, "threads": 4, "memory_gib": 8, "hours": 24},
+    "adaptive512": {"mesh": 512, "eta": 0.01, "threads": 8, "memory_gib": 12, "hours": 48},
+    "adaptive512-fine": {"mesh": 512, "eta": 0.0025, "threads": 8, "memory_gib": 12, "hours": 96}
+  },
+  "replacement_pairs": {
+    "rust_mesh": {"candidate": "adaptive256-fine", "reference": "adaptive512-fine"},
+    "rust_time": {"candidate": "adaptive512", "reference": "adaptive512-fine"},
+    "matched": {"candidate": "adaptive512-fine", "reference": "gadget-force"}
+  },
+  "finest_rust_selection": "adaptive512-fine",
+  "review_resources": {"threads": 4, "memory_gib": 12, "hours": 1}
+}
