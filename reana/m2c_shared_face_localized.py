@@ -13,8 +13,9 @@ from m2c_shared_face_map import native, sha
 from m2c_shared_face_spatial import encode_fields, ordered_polygons, polygon_moments, positions
 
 
-def cell_reference(mesh, vertices, groups, exponents):
-    """Integrate the analytic A_z on the actual polygons by Stokes' theorem."""
+def cell_reference(mesh, vertices, groups, exponents, component=2):
+    """Integrate one analytic potential component on the actual polygons."""
+    axis = np.eye(3)[component]
     nf = len(mesh["area"])
     count = len(mesh["vol"])
     covariance = np.empty((nf, 3, 3))
@@ -34,7 +35,7 @@ def cell_reference(mesh, vertices, groups, exponents):
             largest_fan = max(largest_fan, int(visits.max()))
         face_integral = np.einsum("ij,ij->i", weights, means.reshape(weights.shape))
         face_bound = np.einsum("ij,ij->i", weights, errors.reshape(weights.shape))
-        face_curl = np.cross(mesh["normal"][indices], [0, 0, 1]) * face_integral[:, None]
+        face_curl = np.cross(mesh["normal"][indices], axis) * face_integral[:, None]
         for owners, sign in ((mesh["left"][indices], 1), (mesh["right"][indices], -1)):
             np.add.at(curl, owners, sign * face_curl)
             np.add.at(bound, owners, face_bound)

@@ -42,3 +42,13 @@ The import preflight resolved four controls and executed zero test methods. All 
 | Localized xyz | 1.12898 |
 
 These are coarse-grid errors. The finest-grid limit is 0.1. Both the refinement order and the finest error remain to be measured with the two support policies.
+
+### Paired refinement protocol
+
+Extend the two pilot monomials to 8³, 16³ and 32³ cells on jitter seed 1 at the same imposed mean. At each resolution freeze the exact generator words and use the same ordered cell and face metrics for the reference and all four comparisons. Run the topological two-ring fit with its rank fallback and the periodic metric fit of radius four effective cell widths. Apply each support to both the quadratic point curl and the shared-face cell-average curl. Run each resolution, field, reference, operator and support selection in its own REANA workflow. Each scientific workflow requests two CPU threads, 8 GiB and 30 minutes. Guard independently measured topology and cell volumes before using the data.
+
+Evaluate the analytic point curl at each actual volume centroid. For the cell average, cone every oriented polygon triangle to the site of each incident cell in its own periodic image chart. Integrate the independently differentiated cutoff and monomial on each tetrahedron. Inside the plateau, a positive four-point rule is exact through degree two, which includes the derivative of a cubic. Outside the support the integral is zero. In the transition, use fourth- and eighth-order tensor Gauss rules with a Duffy map. Bisect the longest tetrahedron edge when their embedded change exceeds $2 \times 10^{-7}$ of the field scale. Retain the embedded changes and compare each final cell integral against the analytic surface reference. The surface error allowance plus the actual surface–volume difference bounds the recorded volume reference against that oracle.
+
+Keep the reference uncertainty limit of $10^{-5}$ of the field scale. Calculate volume-weighted physical magnetic L1 error against the corresponding point or cell-average target. Require order at least 1.8 on all three resolutions, finest normalized L1 at most 0.1 and strict decrease of all nonzero independent divergence RMS values. Retain the signed face sum, mean and the discrepancy with an independently summed arithmetic-face divergence. The shared-face mean limit is $10^{-9}$ of the field scale. Record the point-fit mean error without modifying its field or selecting cases based on that error.
+
+This first paired ladder follows the two existing monomials on seed 1. The remaining seeds, the full component monomial basis, the regular and Fourier comparisons, and the moving physical gates still require their own measurements.
