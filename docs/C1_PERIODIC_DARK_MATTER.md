@@ -322,6 +322,14 @@ force calculation for the registered initial particle state and releases
 the short matched growth comparison.
 [TSC force results and retained evidence](../tests/reference/c1_periodic_dark_matter/6455382e7c/gaussian-split-forces/verification.json).
 
+The three early TSC evolutions and the pinned GADGET-4 reference passed
+all registered displacement and peculiar-velocity comparisons. Across
+the three epochs, the largest matched relative RMS was 0.0337% in
+displacement and 0.0620% in peculiar velocity. Force-grid refinement
+changed those quantities by at most 0.0260% and 0.0473%, respectively.
+Halving the step cap changed them by at most 0.00146% and 0.000180%.
+[TSC early-evolution results and independent reductions](../tests/reference/c1_periodic_dark_matter/3e36eb3af9/gaussian-split-early-growth/verification.json).
+
 ### Measured Rust refinement
 
 All four Rust runs reached all three registered epochs with the original
