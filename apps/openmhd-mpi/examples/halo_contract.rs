@@ -4,11 +4,60 @@ use mpi::{Threading, traits::*};
 use openmhd_mpi::transport::MpiLayout;
 use std::num::NonZeroUsize;
 
+fn check_owned_root(layout: &MpiLayout<'_>, selector: &str) -> Result<(), String> {
+    let rank = layout.rank();
+    let owners = [2, 0, 1, 0];
+    let local: &[usize] = match rank {
+        0 => &[1, 3],
+        1 if selector == "owned-root-misowned" => &[0, 2],
+        1 => &[2],
+        2 if selector == "owned-root-missing" => &[],
+        2 => &[0],
+        3 if selector == "owned-root-invalid" => &[2, 2],
+        _ => &[],
+    };
+    let count = owners.len() + usize::from(rank == 3 && selector == "owned-root-count");
+    let packets = layout.owned_packets_to_root(count, local, (rank == 0).then_some(&owners), |i| {
+        if selector == "owned-root-producer-error" && i == 2 {
+            return Err("failed local packet".into());
+        }
+        Ok(vec![i as u8; i])
+    });
+    if selector == "owned-root-packets" {
+        let expected = (rank == 0).then(|| (0..owners.len()).map(|i| vec![i as u8; i]).collect());
+        if packets? != expected {
+            return Err("incorrect rank-local packet order or destination".into());
+        }
+        let empty = layout.owned_packets_to_root(0, &[], (rank == 0).then_some(&[]), |_| {
+            Err("empty packet batch called a producer".into())
+        })?;
+        if empty == (rank == 0).then(Vec::new) {
+            return Ok(());
+        }
+        return Err("incorrect empty rank-local packet batch".into());
+    }
+
+    let expected = match (selector, rank) {
+        ("owned-root-misowned", 0) => "duplicate or misowned MPI row",
+        ("owned-root-missing", 0) => "missing MPI row",
+        ("owned-root-producer-error", 0) => "failed local packet",
+        ("owned-root-invalid", 3) => "invalid rank-local packet ownership",
+        _ => "MPI ranks disagree",
+    };
+    match packets {
+        Err(err) if err.contains(expected) => Ok(()),
+        other => Err(format!("expected {expected}, got {other:?}")),
+    }
+}
+
 fn check(layout: &MpiLayout<'_>, selector: &str) -> Result<(), String> {
     let rank = layout.rank();
     let size = layout.ranks().get();
     if size < 4 {
         return Err("contract fixture requires at least four ranks".into());
+    }
+    if selector.starts_with("owned-root-") {
+        return check_owned_root(layout, selector);
     }
     if matches!(selector, "root-scatter" | "root-scatter-error") {
         let packet = |target| vec![target as u8; target];

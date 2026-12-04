@@ -4,7 +4,7 @@
 use super::*;
 use mhd_io::{Decoder, Encoder, digest};
 use mhd_parallel::{layout::Layout, partition::Partition};
-use std::num::NonZeroUsize;
+use std::{num::NonZeroUsize, ops::Range};
 
 mod catalogue;
 
@@ -193,19 +193,19 @@ impl OwnerClipping<'_> {
 fn gather_indexed<L, F>(
     receiver: Option<&OwnerClipping<'_>>,
     generation: &[u8; 32],
-    owners: &[usize],
+    total: usize,
     root_batch: Option<NonZeroUsize>,
     layout: &L,
-    compute: F,
+    mut exchange: F,
 ) -> std::result::Result<Option<(ValidatedGeometry3, Vec<u64>)>, String>
 where
     L: Layout,
-    F: Fn(usize) -> std::result::Result<Vec<u8>, String> + Send + Sync,
+    F: FnMut(Range<usize>) -> std::result::Result<Option<Vec<Vec<u8>>>, String>,
 {
     let mut assembly = receiver.map(|_| {
         (
             assembly::PeriodicAssembly::default(),
-            Vec::with_capacity(owners.len()),
+            Vec::with_capacity(total),
         )
     });
     let mut append = |first, packets: Vec<Vec<u8>>| {
@@ -243,21 +243,20 @@ where
         })?
     };
     if let Some(batch) = root_batch {
-        for (index, group) in owners.chunks(batch.get()).enumerate() {
-            let first = index * batch.get();
-            let packets = layout.packets_to_root(group, |relative| compute(first + relative))?;
+        for first in (0..total).step_by(batch.get()) {
+            let end = first + batch.get().min(total - first);
+            let packets = exchange(first..end)?;
             let result = match packets {
-                Some(packets) if packets.len() == group.len() => append(first, packets),
+                Some(packets) if packets.len() == end - first => append(first, packets),
                 None if layout.rank() != 0 => Ok(()),
                 _ => Err("incomplete indexed export batch".into()),
             };
             agree_root_export(layout, result)?;
         }
     } else {
-        let packets = layout.packets(owners, compute)?;
-        if packets.len() != owners.len() {
-            return Err("incomplete indexed owner clipping exchange".into());
-        }
+        let packets = exchange(0..total)?
+            .filter(|packets| packets.len() == total)
+            .ok_or("incomplete indexed owner clipping exchange")?;
         append(0, packets)?;
     }
     let result = receiver
@@ -303,7 +302,8 @@ impl HalfSpaceOracle3 {
     }
 
     /// Keep the full periodic catalogue at root and distribute each worker's
-    /// certified candidate bins. Exact vertex recovery and mesh closure run at root.
+    /// certified candidate bins with local ownership markers. Exact vertex
+    /// recovery and mesh closure run at root.
     pub fn build_indexed_scattered_layout<L: Layout>(
         root_input: Option<(Domain3, &[Generator3], &Partition)>,
         layout: &L,
@@ -338,21 +338,27 @@ impl HalfSpaceOracle3 {
             catalogue::RankCatalogue::decode(&payload, rank, ranks.get()).and_then(|local| {
                 if (rank == 0) != root_input.is_some()
                     || prepared.as_ref().is_some_and(|root| {
-                        root.owners != local.owners || root.generation != local.generation
+                        root.owners.len() != local.total_coordinates
+                            || root.generation != local.generation
                     })
                 {
                     return Err("inconsistent root input for indexed catalogue scatter".into());
                 }
                 Ok(local)
             });
-        let agreement = layout.agree(match &decoded {
-            Ok(local) => &local.generation,
-            Err(_) => b"invalid indexed catalogue",
-        });
+        let agreement = match &decoded {
+            Ok(local) => {
+                let mut signature = Encoder::new();
+                signature.bytes(&local.generation);
+                signature.usize(local.total_coordinates);
+                layout.agree(&signature.finish())
+            }
+            Err(_) => layout.agree(b"invalid indexed catalogue"),
+        };
         let local = decoded?;
         agreement?;
         let work = prepared.as_ref().map(|plan| plan.cloud.clipping(false));
-        let total_coordinates = local.owners.len();
+        let total_coordinates = local.total_coordinates;
         let local_coordinates = if rank == 0 {
             total_coordinates
         } else {
@@ -363,12 +369,32 @@ impl HalfSpaceOracle3 {
         let root = gather_indexed(
             work.as_ref(),
             &local.generation,
-            &local.owners,
+            total_coordinates,
             Some(ROOT_PACKET_BATCH),
             layout,
-            |owner| match &work {
-                Some(clipping) => clipping.packet(owner, &local.generation),
-                None => local.packet(owner),
+            |window| {
+                let first = window.start;
+                let count = window.len();
+                let root_owners = prepared.as_ref().map(|plan| &plan.owners[window.clone()]);
+                let owned: Vec<_> = match root_owners {
+                    Some(owners) => owners
+                        .iter()
+                        .enumerate()
+                        .filter_map(|(i, &owner)| (owner == 0).then_some(i))
+                        .collect(),
+                    None => {
+                        let start = local.owned_ordinals.partition_point(|&i| i < first);
+                        let end = local.owned_ordinals.partition_point(|&i| i < window.end);
+                        local.owned_ordinals[start..end]
+                            .iter()
+                            .map(|i| i - first)
+                            .collect()
+                    }
+                };
+                layout.owned_packets_to_root(count, &owned, root_owners, |relative| match &work {
+                    Some(clipping) => clipping.packet(first + relative, &local.generation),
+                    None => local.packet(first + relative),
+                })
             },
         )?;
         Ok(ScatteredIndexedGeometry3 {
@@ -397,10 +423,19 @@ impl HalfSpaceOracle3 {
         gather_indexed(
             (root_batch.is_none() || layout.rank() == 0).then_some(&work),
             &plan.generation,
-            &plan.owners,
+            plan.owners.len(),
             root_batch,
             layout,
-            |owner| work.packet(owner, &plan.generation),
+            |window| {
+                let first = window.start;
+                let owners = &plan.owners[window];
+                let compute = |relative| work.packet(first + relative, &plan.generation);
+                if root_batch.is_some() {
+                    layout.packets_to_root(owners, compute)
+                } else {
+                    layout.packets(owners, compute).map(Some)
+                }
+            },
         )
     }
 

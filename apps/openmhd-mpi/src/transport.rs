@@ -124,6 +124,22 @@ impl<'a> MpiLayout<'a> {
             .enumerate()
             .filter_map(|(i, &r)| (r == rank).then_some(i))
             .collect();
+        let body = self.encode_local_packets(&local, compute);
+        let messages = self.exchange_packets(&body, root_only)?;
+        let result = messages
+            .map(|messages| decode_packets(owners, messages))
+            .transpose();
+        if root_only {
+            self.agree_result(result)
+        } else {
+            result
+        }
+    }
+
+    fn encode_local_packets<F>(&self, local: &[usize], compute: F) -> Vec<u8>
+    where
+        F: Fn(usize) -> Result<Vec<u8>, String> + Sync + Send,
+    {
         let rows = self
             .team
             .install(|| map_indexed(local.len(), NonZeroUsize::MIN, |j| compute(local[j])));
@@ -143,21 +159,7 @@ impl<'a> MpiLayout<'a> {
                 }
             }
         }
-        let messages = self.exchange_packets(&msg.finish(), root_only)?;
-        let result = messages
-            .map(|messages| decode_packets(owners, messages))
-            .transpose();
-        if root_only {
-            let agreed = self.agree_bytes(if result.is_ok() {
-                b"valid root packets"
-            } else {
-                b"invalid root packets"
-            });
-            let packets = result?;
-            agreed?;
-            return Ok(packets);
-        }
-        result
+        msg.finish()
     }
 }
 
@@ -231,6 +233,44 @@ impl Layout for MpiLayout<'_> {
         F: Fn(usize) -> Result<Vec<u8>, String> + Send + Sync,
     {
         self.compute_packets(owners, compute, true)
+    }
+    fn owned_packets_to_root<F>(
+        &self,
+        count: usize,
+        local: &[usize],
+        owners_at_root: Option<&[usize]>,
+        compute: F,
+    ) -> Result<Option<Vec<Vec<u8>>>, String>
+    where
+        F: Fn(usize) -> Result<Vec<u8>, String> + Sync + Send,
+    {
+        let rank = self.rank();
+        let ranks = self.ranks().get();
+        let valid_root = match owners_at_root {
+            Some(owners) => rank == 0 && owners.len() == count && owners.iter().all(|&r| r < ranks),
+            None => rank != 0,
+        };
+        let valid = valid_root
+            && local.last().is_none_or(|&i| i < count)
+            && local.windows(2).all(|pair| pair[0] < pair[1]);
+        let mut plan = Encoder::new();
+        plan.string("openmhd-owned-packets-to-root-v1");
+        plan.usize(count);
+        plan.boolean(valid);
+        let agreement = self.agree(&plan.finish());
+        if !valid {
+            return Err("invalid rank-local packet ownership".into());
+        }
+        agreement?;
+
+        let body = self.encode_local_packets(local, compute);
+        let messages = self.exchange_packets(&body, true)?;
+        let result = match (owners_at_root, messages) {
+            (Some(owners), Some(messages)) => decode_packets(owners, messages).map(Some),
+            (None, None) => Ok(None),
+            _ => Err("rank-local packet gather completed at the wrong rank".into()),
+        };
+        self.agree_result(result)
     }
     fn packet_from_root<F>(&self, prepare: F) -> Result<Vec<u8>, String>
     where

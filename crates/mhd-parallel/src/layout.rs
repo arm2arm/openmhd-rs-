@@ -46,6 +46,31 @@ pub trait Layout {
         Ok((self.rank() == 0).then_some(packets))
     }
 
+    /// Gather a batch from each rank's sorted local ordinals. Only rank zero
+    /// supplies the complete owner table and receives the canonical packets.
+    fn owned_packets_to_root<F>(
+        &self,
+        count: usize,
+        local: &[usize],
+        owners_at_root: Option<&[usize]>,
+        compute: F,
+    ) -> Result<Option<Vec<Vec<u8>>>, String>
+    where
+        F: Fn(usize) -> Result<Vec<u8>, String> + Send + Sync,
+    {
+        if self.rank() != 0 || self.ranks() != NonZeroUsize::MIN {
+            return Err("this layout does not support rank-local packet ownership".into());
+        }
+        let owners = owners_at_root.ok_or("owner table required at root")?;
+        if owners.len() != count
+            || owners.iter().any(|&owner| owner != 0)
+            || !local.iter().copied().eq(0..count)
+        {
+            return Err("invalid local packet ownership".into());
+        }
+        self.packets_to_root(owners, compute)
+    }
+
     /// Prepare one variable-size message per rank on rank zero and distribute
     /// them collectively. A preparation error is reported to every rank.
     fn packet_from_root<F>(&self, prepare: F) -> Result<Vec<u8>, String>

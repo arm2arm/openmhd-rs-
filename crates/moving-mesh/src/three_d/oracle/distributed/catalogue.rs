@@ -23,9 +23,6 @@ pub(super) fn packets(
         common.i32(word as i32);
     }
     common.usize(owners.len());
-    for &owner in owners {
-        common.usize(owner);
-    }
     let common = common.finish();
 
     cloud
@@ -40,6 +37,7 @@ pub(super) fn packets(
             for ordinal in ordinals {
                 let generator = clipping.generators[ordinal];
                 packet.usize(ordinal);
+                packet.boolean(owners[ordinal] == rank);
                 packet.u64(generator.id.entity().namespace());
                 packet.u64(generator.id.entity().counter());
                 packet.floats(&generator.position);
@@ -54,7 +52,8 @@ pub(super) fn packets(
 
 pub(super) struct RankCatalogue {
     pub generation: [u8; 32],
-    pub owners: Vec<usize>,
+    pub total_coordinates: usize,
+    pub owned_ordinals: Vec<usize>,
     ordinals: Vec<usize>,
     cloud: Option<IndexedPeriodicFaces3>,
 }
@@ -66,7 +65,7 @@ impl RankCatalogue {
         ranks: usize,
     ) -> std::result::Result<Self, String> {
         let mut packet = Decoder::new(body);
-        if packet.usize()? != rank {
+        if rank >= ranks || packet.usize()? != rank {
             return Err("indexed catalogue delivered to the wrong rank".into());
         }
         let mut header = Decoder::new(packet.bytes()?);
@@ -87,37 +86,38 @@ impl RankCatalogue {
             .map(|_| header.i32().map(|word| word as u32))
             .collect::<std::result::Result<_, _>>()?;
         let radius = D::cover_radius_squared(exponent, words).map_err(|error| error.to_string())?;
-        let total = header.count(8)?;
-        if total > HalfSpaceOracle3::MAX_INDEXED_GENERATORS
+        let total_coordinates = header.usize()?;
+        if total_coordinates > HalfSpaceOracle3::MAX_INDEXED_GENERATORS
             || !size.is_power_of_two()
-            || size.checked_pow(3).is_none_or(|bins| bins > total)
+            || size
+                .checked_pow(3)
+                .is_none_or(|bins| bins > total_coordinates)
         {
             return Err("invalid indexed catalogue size or cover dimensions".into());
         }
-        let owners = (0..total)
-            .map(|_| header.usize())
-            .collect::<std::result::Result<Vec<_>, _>>()?;
         header.finish()?;
-        if owners.iter().any(|&owner| owner >= ranks) {
-            return Err("indexed catalogue owner outside the communicator".into());
-        }
 
-        let count = packet.count(72)?;
-        if count > total || (rank == 0 && count != 0) {
+        let count = packet.count(73)?;
+        if count > total_coordinates || (rank == 0 && count != 0) {
             return Err("invalid indexed worker catalogue size".into());
         }
         let mut ordinals = Vec::with_capacity(count);
+        let mut owned_ordinals = Vec::new();
         let mut sites: Vec<Generator3> = Vec::with_capacity(count);
         for _ in 0..count {
             let ordinal = packet.usize()?;
+            let owned = packet.boolean()?;
             let id = CellId::new(EntityId::new(packet.u64()?, packet.u64()?));
-            if ordinal >= total
+            if ordinal >= total_coordinates
                 || ordinals.last().is_some_and(|&last| last >= ordinal)
                 || sites.last().is_some_and(|last| last.id >= id)
             {
                 return Err("noncanonical indexed worker catalogue row".into());
             }
             ordinals.push(ordinal);
+            if owned {
+                owned_ordinals.push(ordinal);
+            }
             sites.push(Generator3 {
                 id,
                 position: packet.floats()?,
@@ -129,12 +129,7 @@ impl RankCatalogue {
             });
         }
         packet.finish()?;
-        if rank != 0
-            && owners
-                .iter()
-                .enumerate()
-                .any(|(i, &owner)| owner == rank && ordinals.binary_search(&i).is_err())
-        {
+        if count != 0 && owned_ordinals.is_empty() {
             return Err("indexed worker catalogue lacks an owned generator".into());
         }
         let cloud = if sites.is_empty() {
@@ -147,7 +142,8 @@ impl RankCatalogue {
         };
         Ok(Self {
             generation,
-            owners,
+            total_coordinates,
+            owned_ordinals,
             ordinals,
             cloud,
         })
@@ -158,6 +154,9 @@ impl RankCatalogue {
     }
 
     pub(super) fn packet(&self, global_owner: usize) -> std::result::Result<Vec<u8>, String> {
+        if self.owned_ordinals.binary_search(&global_owner).is_err() {
+            return Err("generator is outside local clipping ownership".into());
+        }
         let local = self
             .ordinals
             .binary_search(&global_owner)
@@ -222,14 +221,23 @@ mod tests {
         for rank in [1, 21, 63] {
             let worker = RankCatalogue::decode(&shapes[rank], rank, 64).unwrap();
             assert!(worker.coordinates() < full.owners.len());
-            assert_eq!(worker.owners, full.owners);
+            assert_eq!(worker.total_coordinates, full.owners.len());
             assert_eq!(worker.generation, full.generation);
-            for (ordinal, &owner) in full.owners.iter().enumerate() {
-                if owner == rank {
+            let owned: Vec<_> = full
+                .owners
+                .iter()
+                .enumerate()
+                .filter_map(|(i, &owner)| (owner == rank).then_some(i))
+                .collect();
+            assert_eq!(worker.owned_ordinals, owned);
+            for &ordinal in &worker.ordinals {
+                if full.owners[ordinal] == rank {
                     assert_eq!(
                         worker.packet(ordinal).unwrap(),
                         clipping.packet(ordinal, &full.generation).unwrap()
                     );
+                } else {
+                    assert!(worker.packet(ordinal).is_err());
                 }
             }
         }
@@ -242,10 +250,12 @@ mod tests {
         assert_eq!(full.owners, [2]);
         let empty = RankCatalogue::decode(&shapes[1], 1, 4).unwrap();
         assert_eq!(empty.coordinates(), 0);
+        assert!(empty.owned_ordinals.is_empty());
         assert!(empty.packet(0).is_err());
         assert!(RankCatalogue::decode(&shapes[1], 2, 4).is_err());
         let worker = RankCatalogue::decode(&shapes[2], 2, 4).unwrap();
         assert_eq!(worker.coordinates(), 1);
+        assert_eq!(worker.owned_ordinals, [0]);
         assert_eq!(
             worker.packet(0).unwrap(),
             full.cloud
