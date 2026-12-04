@@ -33,6 +33,12 @@ $$
 
 The $L^{-3}$ factor includes the normalization for the unnormalized inverse FFT on the nodal mass grid. In each Cartesian force component the gradient of its Nyquist mode is zero, as required for a real antisymmetric discrete gradient. The denominator retains all three squared wavenumbers. The measured force resolution includes the effects of cloud-in-cell assignment and gather. RustFFT uses the version in the workspace lock with CPU-specific dispatch features disabled. [RustFFT package and normalization](https://docs.rs/rustfft/6.4.1/rustfft/)
 
+### Matched particle-mesh timing
+
+The four-thread transform distributes the horizontal planes and processes the vertical columns in contiguous blocks of 128. Register two paired timings on REANA at force-grid sides 128 and 256, each with four CPUs and 4 GiB. Compare the original `61d6e7080d` build and the tiled `872a71289a` build in each allocation, with both executables using four threads. Use the common $32^3$ particle initial conditions and take four steps from $a=1/64$ to $a=0.0162$ with the existing maximum log-step 0.01.
+
+Alternate executable order for three pairs on the same worker. Report the individual elapsed native-process times and their medians, including initialization and snapshot output. Require byte-identical initial and final particle outputs, snapshot clocks and configurations for all six runs in each pair comparison. Report the full runtime and build identities. This short comparison measures execution cost and reproducibility on larger force grids. [Timing runner](../benchmarks/cosmology/time_particle_mesh.py).
+
 ## Controls and use
 
 The controls cover the Einstein–de Sitter limit, periodic free streaming, oblique Fourier forces, Nyquist handling, net force, spatial and temporal refinement of a linear mode in flat ΛCDM, checked state updates and an odd-mesh FFT round trip. The linear comparison integrates an independent displacement equation in $\ln a$. The timestep test holds the mesh fixed and includes its analytic small-amplitude response $\sin(kh)/(kh)$ for particles staggered by half a cell in a fundamental axis-aligned mode. The spatial test uses the continuum growth reference.
