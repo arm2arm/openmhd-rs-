@@ -1721,6 +1721,9 @@ level-eight schedules contain 263 and 265 intervals respectively.
 This clock-only verdict releases the rebuilt standing and travelling
 windows for their physical boost comparisons. [Exact controls, clock records and receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-primitive-clock-51b3bba74c/verification.json).
 
+The two rebuilt unboosted runs each passed 256 intervals and all 3,036
+compulsory face samples. [Rebuilt campaign results](../../../tests/reference/m2c_oblique_wave/c02-b01-deforming-51b3bba74c/verification.json).
+
 All four rebuilt boosted runs constructed the complete geometry clock.
 They stopped before the first physical step with
 `non-simple moving periodic vertex`. Six short diagnostics reproduced
