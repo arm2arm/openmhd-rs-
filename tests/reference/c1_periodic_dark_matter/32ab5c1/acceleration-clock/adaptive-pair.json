@@ -1,0 +1,28 @@
+{
+  "candidate_eta": 0.01,
+  "comparison_job_id": "457",
+  "differences": {
+    "position_max_over_softening": 0.08899489818618693,
+    "position_rms_over_softening": 0.0007992755102241611,
+    "relative_velocity_rms": 0.00019729857721666901,
+    "velocity_max": 13.531786977499106,
+    "velocity_rms": 0.09663135724395362
+  },
+  "endpoints": [
+    {
+      "bytes": 60197647,
+      "sha256": "8db40195111b6756746d919f15d82712081d302192ff1c0e43ddfdbc93c78d01"
+    },
+    {
+      "bytes": 60197651,
+      "sha256": "5de73d2a4171906af7387235a93f6802309cfd045c24855defc5e4c0fdc51169"
+    }
+  ],
+  "matched_box_acceptance": false,
+  "original_review": {
+    "bytes": 8574,
+    "sha256": "482d254790d77b8d31d88beddaa75dd5a49abee5b975233d6dd6053b352dc146"
+  },
+  "reference_eta": 0.0025,
+  "schema": "openmhd-c1-acceleration-clock-pair-v1"
+}

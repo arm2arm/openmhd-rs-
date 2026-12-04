@@ -434,6 +434,25 @@ velocities and elapsed time. The registered full-box power and halo
 requirements apply to the production comparison.
 [Acceleration clock experiment](../benchmarks/cosmology/c1_box64_acceleration_step.json).
 
+The Newton build passed formatting, strict Clippy and all 17 Rust controls.
+With the default clock, the configuration and all three snapshot files
+matched the earlier two-step control byte for byte. The independent
+review reconstructed every adaptive step and verified the proper-time
+bound and the exact endpoint at $a=0.6060090340$.
+
+| $\eta$ | Steps | Force-limited steps | Position RMS / softening against the 61-step run | Relative velocity RMS against the 61-step run | Time |
+|---|---:|---:|---:|---:|---:|
+| 0.01 | 55 | 54 | $5.60\times10^{-4}$ | 0.0122% | 742 s |
+| 0.0025 | 109 | 108 | $4.31\times10^{-4}$ | 0.0123% | 1,445 s |
+
+The separately reduced difference between the two adaptive endpoints
+was 0.0197% in relative velocity RMS and 0.0890 softening lengths in
+maximum displacement. These measurements cover the same short nonlinear
+interval. The full-box power and halo gates apply to the evolution from
+the original high-redshift particle state.
+[Job, clock and endpoint identities](../tests/reference/c1_periodic_dark_matter/32ab5c1/acceleration-clock/verification.json) ·
+[Direct adaptive comparison](../tests/reference/c1_periodic_dark_matter/32ab5c1/acceleration-clock/adaptive-pair.json).
+
 ### Measured Rust refinement
 
 All four Rust runs reached all three registered epochs with the original
