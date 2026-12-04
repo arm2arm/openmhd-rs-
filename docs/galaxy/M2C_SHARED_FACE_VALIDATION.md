@@ -233,3 +233,5 @@ All four finest cubic comparisons and all four analytic-injection controls compl
 | xy | Point | 1.762 | 2.343 | 2.052 | 1.990% |
 | xyz | Shared face | 1.761 | 2.350 | 2.056 | 1.106% |
 | xyz | Point | 1.819 | 2.325 | 2.072 | 2.141% |
+
+The four paired reductions that include $64^3$ passed their separate input and arithmetic checks. The divergence difference between the fitted and analytic samples decreased on both $16^3$–$64^3$ refinements in each of the twelve potential, sampling and operator combinations, in both dimensional and cell-width-scaled units. At $64^3$ the six shared-face scaled RMS differences ranged from 0.000283 to 0.001747. The registered divergence gate still applies to the raw fitted-field RMS. [Paired finer-grid residuals and receipts](../../tests/reference/m2c_shared_face_localized/paired-divergence-residuals/extended/verification.json).
