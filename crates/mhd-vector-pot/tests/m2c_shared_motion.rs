@@ -333,3 +333,29 @@ fn rigid_self_faces_and_degenerate_nonrigid_vertex() {
         ))
     ));
 }
+
+#[test]
+fn metric_curl_from_imported_face_moments_matches_native_metric_geometry() {
+    let source = geometry(&jitter(), 0.);
+    let geometry = source.geometry();
+    let mesh = OperatorMesh3::from_validated(geometry).unwrap();
+    let covariance: Vec<_> = geometry.faces().iter().map(|f| f.covariance).collect();
+    let imported =
+        SharedFaceCurl3::from_metrics_with_metric_support(mesh.clone(), covariance.clone())
+            .unwrap();
+    let native = SharedFaceCurl3::from_validated_metric(geometry).unwrap();
+    let rings = SharedFaceCurl3::from_metrics(mesh, covariance).unwrap();
+    let values: Vec<_> = (0..geometry.cells().len()).map(sample).collect();
+    let metric_field = imported.apply(&values).unwrap();
+    assert_eq!(metric_field, native.apply(&values).unwrap());
+    assert_ne!(metric_field, rings.apply(&values).unwrap());
+    for direction in 0..3 {
+        let volume_mean: f64 = geometry
+            .cells()
+            .iter()
+            .zip(&metric_field)
+            .map(|(cell, b)| cell.volume * b[direction])
+            .sum();
+        assert!(volume_mean.abs() < 1e-12);
+    }
+}

@@ -75,10 +75,9 @@ impl SharedFaceCurl3 {
 
     /// Use the periodic metric support for both owner fits on every face.
     pub fn from_validated_metric(g: &ValidatedGeometry3) -> Result<Self, FitError3> {
-        Self::from_metrics_on_support(
+        Self::from_metrics_with_metric_support(
             OperatorMesh3::from_validated(g)?,
             g.faces().iter().map(|f| f.covariance).collect(),
-            true,
         )
     }
 
@@ -86,6 +85,15 @@ impl SharedFaceCurl3 {
     /// to the same polygon and canonical face order as the mesh.
     pub fn from_metrics(mesh: OperatorMesh3, covariances: Vec<Tensor3>) -> Result<Self, FitError3> {
         Self::from_metrics_on_support(mesh, covariances, false)
+    }
+
+    /// Use the same periodic metric support on imported, canonically ordered
+    /// face metrics and their surface covariance tensors.
+    pub fn from_metrics_with_metric_support(
+        mesh: OperatorMesh3,
+        covariances: Vec<Tensor3>,
+    ) -> Result<Self, FitError3> {
+        Self::from_metrics_on_support(mesh, covariances, true)
     }
 
     fn from_metrics_on_support(
