@@ -1,0 +1,899 @@
+{
+  "controls": {
+    "arithmetic-control": {
+      "result": {
+        "control": {
+          "files": {
+            "m2c_localized_divergence_residuals.py": "4847ec1b43b9703badef18d5cfe1aac6e8834ee87e90bdb8aedd8dd36b2e843a",
+            "test_m2c_localized_divergence_residuals.py": "03ca665cfc98769bcb84b4ebac56e819a41ab1960bfd8433314c63c052318939"
+          },
+          "method": "test_scales_the_difference_with_actual_per_cell_volumes",
+          "methods": [
+            "test_scales_the_difference_with_actual_per_cell_volumes"
+          ],
+          "parent": "fca6a401-d3dd-47bf-b85a-924ae5efcc2e",
+          "source": "20b51cd237accd78da12c9aeb50a9aa7c9cd6f78"
+        },
+        "discovered": [
+          "test_scales_the_difference_with_actual_per_cell_volumes"
+        ],
+        "errors": 0,
+        "failed": 0,
+        "log": "test_scales_the_difference_with_actual_per_cell_volumes (test_m2c_localized_divergence_residuals.LocalizedDivergenceResidualTests.test_scales_the_difference_with_actual_per_cell_volumes) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK\n",
+        "numpy": "1.26.4",
+        "ran": 1,
+        "scipy": "1.11.3",
+        "skipped": 0
+      },
+      "workflow": {
+        "inputs": "acac95d477ffe3f8d4a40caaa20f6b93129f78c549c53a012e18dea1348f45e4",
+        "outputs": {
+          "control-result.json": {
+            "bytes": 1046,
+            "sha256": "fabb5cf40fb244effe863544e9b579052841968dad3c355a4ccd1780b0547dc9"
+          }
+        },
+        "spec": "d48237e67712c27fd4f715490ab1445b4dfeedd2ec0e5f5b9bd63a328a9bc67a",
+        "uuid": "8f17b5f8-46da-4372-b820-9cfc7c0ddc67",
+        "workflow": "openmhd-cf-div-residual-20b51cd237-arithmetic-control.1"
+      }
+    },
+    "import": {
+      "result": {
+        "control": {
+          "files": {
+            "m2c_localized_divergence_residuals.py": "4847ec1b43b9703badef18d5cfe1aac6e8834ee87e90bdb8aedd8dd36b2e843a",
+            "test_m2c_localized_divergence_residuals.py": "03ca665cfc98769bcb84b4ebac56e819a41ab1960bfd8433314c63c052318939"
+          },
+          "method": null,
+          "methods": [
+            "test_scales_the_difference_with_actual_per_cell_volumes"
+          ],
+          "parent": null,
+          "source": "20b51cd237accd78da12c9aeb50a9aa7c9cd6f78"
+        },
+        "discovered": [
+          "test_scales_the_difference_with_actual_per_cell_volumes"
+        ],
+        "errors": 0,
+        "failed": 0,
+        "numpy": "1.26.4",
+        "ran": 0,
+        "scipy": "1.11.3",
+        "skipped": 0
+      },
+      "workflow": {
+        "inputs": "24d92b7f0bcb3bbb9bf037187e6d71e78ca2f7f28e93bb898717003bb277e34b",
+        "outputs": {
+          "control-result.json": {
+            "bytes": 649,
+            "sha256": "b6ad1f1943358ece7a4b59a2b0a5aad6ad59ccf13590c6a62947e15535a0898c"
+          }
+        },
+        "spec": "d48237e67712c27fd4f715490ab1445b4dfeedd2ec0e5f5b9bd63a328a9bc67a",
+        "uuid": "fca6a401-d3dd-47bf-b85a-924ae5efcc2e",
+        "workflow": "openmhd-cf-div-residual-20b51cd237-import.1"
+      }
+    }
+  },
+  "evidence": {
+    "bytes": 16541,
+    "members": {
+      "controls/arithmetic-control/control.json": {
+        "bytes": 512,
+        "sha256": "65bb31531808c16ea155bc59e904d3d276a4049c54340ba8e49e9566bd1a174b"
+      },
+      "controls/arithmetic-control/inputs.json": {
+        "bytes": 790,
+        "sha256": "acac95d477ffe3f8d4a40caaa20f6b93129f78c549c53a012e18dea1348f45e4"
+      },
+      "controls/arithmetic-control/outputs/control-result.json": {
+        "bytes": 1046,
+        "sha256": "fabb5cf40fb244effe863544e9b579052841968dad3c355a4ccd1780b0547dc9"
+      },
+      "controls/arithmetic-control/reana.yaml": {
+        "bytes": 906,
+        "sha256": "d48237e67712c27fd4f715490ab1445b4dfeedd2ec0e5f5b9bd63a328a9bc67a"
+      },
+      "controls/arithmetic-control/result.json": {
+        "bytes": 443,
+        "sha256": "3a5d4783f1de230fedf8ad6a28ef60d40be14f86c32c7017d904fae82ac815a8"
+      },
+      "controls/arithmetic-control/terminal.json": {
+        "bytes": 231,
+        "sha256": "37405c9dd5523b4ba0741f8c65788dddffbd38717937200cd0a6252b9c57d027"
+      },
+      "controls/arithmetic-control/verified-start.json": {
+        "bytes": 346,
+        "sha256": "aad7cac026ebf84439f3a590bb7662cfba9e108be6d73a74ac2acc1145453262"
+      },
+      "controls/import/control.json": {
+        "bytes": 425,
+        "sha256": "2ce6fa1417fd17fedb6330d955abf2e4994593f59246bb34558d1f838b41e2a8"
+      },
+      "controls/import/inputs.json": {
+        "bytes": 790,
+        "sha256": "24d92b7f0bcb3bbb9bf037187e6d71e78ca2f7f28e93bb898717003bb277e34b"
+      },
+      "controls/import/outputs/control-result.json": {
+        "bytes": 649,
+        "sha256": "b6ad1f1943358ece7a4b59a2b0a5aad6ad59ccf13590c6a62947e15535a0898c"
+      },
+      "controls/import/reana.yaml": {
+        "bytes": 906,
+        "sha256": "d48237e67712c27fd4f715490ab1445b4dfeedd2ec0e5f5b9bd63a328a9bc67a"
+      },
+      "controls/import/result.json": {
+        "bytes": 430,
+        "sha256": "8319ebb5cbc3d61b685c5daec8d00e179d0b5ddaf3f8afab22538086355c606f"
+      },
+      "controls/import/terminal.json": {
+        "bytes": 207,
+        "sha256": "abdd18a24560baf9679872c74337d2fd6bb4aa80b073b3407b9104f4258e48aa"
+      },
+      "controls/import/verified-start.json": {
+        "bytes": 334,
+        "sha256": "41df1fd7f064644437a70850534242617cd0cb65a24f13d93cd9ded7791ef180"
+      },
+      "coordinator.py": {
+        "bytes": 10201,
+        "sha256": "2bdf608608d53a9457394f633b592daeea9c50a62d8b2cb0fe1df732f15381e1"
+      },
+      "source/m2c_localized_divergence_residuals.py": {
+        "bytes": 4903,
+        "sha256": "4847ec1b43b9703badef18d5cfe1aac6e8834ee87e90bdb8aedd8dd36b2e843a"
+      },
+      "source/test_m2c_localized_divergence_residuals.py": {
+        "bytes": 824,
+        "sha256": "03ca665cfc98769bcb84b4ebac56e819a41ab1960bfd8433314c63c052318939"
+      },
+      "xy-point/inputs.json": {
+        "bytes": 1025,
+        "sha256": "c82e02c5ece398be9dbd9b8c8bb5bfa33346e58e35d86ef66c45fc6dedb5fc1c"
+      },
+      "xy-point/job.json": {
+        "bytes": 1873,
+        "sha256": "da9a6bcc287cf08e5401d9a5d61f430efffd27e2fb6240249832748b35ccc762"
+      },
+      "xy-point/outputs/result.json": {
+        "bytes": 4660,
+        "sha256": "e3c64a738ed9f668d96d4849e2cb5415c9a96138fd781c8fd8718500795a5b0e"
+      },
+      "xy-point/parts.json": {
+        "bytes": 293,
+        "sha256": "f2979b2e0e6717dca98ca7a1ad2a710c74081beaca134d1eb7e771e28b92b18d"
+      },
+      "xy-point/question.json": {
+        "bytes": 2006,
+        "sha256": "01af8d507cc8969a3b21b43791bb33f90a6aba7993e51673f5fbb191cbc73295"
+      },
+      "xy-point/reana.yaml": {
+        "bytes": 989,
+        "sha256": "17b43e1364fb1eca8d9f1c19d4fefd3d38608472db1e369c70b1a376b3b303a4"
+      },
+      "xy-point/result.json": {
+        "bytes": 423,
+        "sha256": "c134a08b98f03e13185f6b578c86d01be9f93249f835ecc5fb36094ce49a4710"
+      },
+      "xy-point/terminal.json": {
+        "bytes": 207,
+        "sha256": "f7b08f570f8348e378d2ec27fe4265b411a9d1afbee6f41b84afd3ac9344f88a"
+      },
+      "xy-point/verified-start.json": {
+        "bytes": 333,
+        "sha256": "fdb0620d9542ed16a0b783a6142cea4eeb54a0d8a0d9e5ecc6b1c8f3bae3c3b4"
+      },
+      "xy-shared/inputs.json": {
+        "bytes": 1025,
+        "sha256": "c7445c39f657aafda236095fe82732702bdd7995ca6c1f39816577c742936099"
+      },
+      "xy-shared/job.json": {
+        "bytes": 1873,
+        "sha256": "e01bc074b0ae2bdb13208ce71b21e3958493fc4e6e8bb21caf398c8c33c809b6"
+      },
+      "xy-shared/outputs/result.json": {
+        "bytes": 4658,
+        "sha256": "df7904920e025923a7ae8752ff020b08a395e1d9bd857a5b30c4aae36ac94ce1"
+      },
+      "xy-shared/parts.json": {
+        "bytes": 293,
+        "sha256": "f9a878c2b4d8ee6335861d417458862b6eae82b728597994557b4f7f78986786"
+      },
+      "xy-shared/question.json": {
+        "bytes": 2007,
+        "sha256": "b981f5ce56a7ed9669026da3969c694ced30983bc5c09cece11d90ece891919f"
+      },
+      "xy-shared/reana.yaml": {
+        "bytes": 989,
+        "sha256": "17b43e1364fb1eca8d9f1c19d4fefd3d38608472db1e369c70b1a376b3b303a4"
+      },
+      "xy-shared/result.json": {
+        "bytes": 423,
+        "sha256": "9dbdd7723cac872b5b90f12c796022460b71e0d22e65a0bda9c485c743785ec3"
+      },
+      "xy-shared/terminal.json": {
+        "bytes": 207,
+        "sha256": "58a1fc770210bc85938c554125eed89db69a87ba5b833bbab4ed9e687c30d658"
+      },
+      "xy-shared/verified-start.json": {
+        "bytes": 333,
+        "sha256": "7304082e9f4033decd7ed4a0d61bb1b74146666d83d93b03fd458b776a740f6d"
+      },
+      "xyz-point/inputs.json": {
+        "bytes": 1025,
+        "sha256": "58a4d87f2588ddfa03b360ffaa8b31645943c402c6ef152f1698c54752f2f427"
+      },
+      "xyz-point/job.json": {
+        "bytes": 1873,
+        "sha256": "56ae718d253f12c4f1a917e6e0cd355cca0a18ac843968b1b8989a1d53829ec1"
+      },
+      "xyz-point/outputs/result.json": {
+        "bytes": 4671,
+        "sha256": "a9e141dece3d22e21f07d3b242b55645604c217bae229033c1a0d29f24d8010b"
+      },
+      "xyz-point/parts.json": {
+        "bytes": 293,
+        "sha256": "c8195874154a2e00838a31de75dc7c04197cf2a0f1d28ba6a5bedf436c9ca56c"
+      },
+      "xyz-point/question.json": {
+        "bytes": 2007,
+        "sha256": "3235332f143c603f678bb2d0219b5e76f6900b62a94703b8498857eba7162520"
+      },
+      "xyz-point/reana.yaml": {
+        "bytes": 989,
+        "sha256": "17b43e1364fb1eca8d9f1c19d4fefd3d38608472db1e369c70b1a376b3b303a4"
+      },
+      "xyz-point/result.json": {
+        "bytes": 423,
+        "sha256": "c35d748fb1f9381a437bd0fa3a86baa690a7d40ba3dcd593e7c4afa196421af0"
+      },
+      "xyz-point/terminal.json": {
+        "bytes": 207,
+        "sha256": "16916648250a9cefe343ff2425df3c40ddb8bfd20c9b460a595a2601242cbe26"
+      },
+      "xyz-point/verified-start.json": {
+        "bytes": 333,
+        "sha256": "1cc9818bfc1543fd7edd92d5a2311100e541a45ddf70fc452655117a98c86792"
+      },
+      "xyz-shared/inputs.json": {
+        "bytes": 1025,
+        "sha256": "39fadd64c4d5e007c42d832be23196bdeaaa05deec584187af8e1707b7c1ab27"
+      },
+      "xyz-shared/job.json": {
+        "bytes": 1873,
+        "sha256": "7a85b326993e98d61f270b6270f801442cb42eae87ea347195230bd536d21a36"
+      },
+      "xyz-shared/outputs/result.json": {
+        "bytes": 4688,
+        "sha256": "cde2aeb8675e850b813320824932b1d73d27204e1dc86b3a98a94089dd7e0797"
+      },
+      "xyz-shared/parts.json": {
+        "bytes": 293,
+        "sha256": "f7736c3542286f60be88cf5a6c6be1b3934993d497fdb19fcc9e80567275e2f3"
+      },
+      "xyz-shared/question.json": {
+        "bytes": 2008,
+        "sha256": "c5970f77bd88f3c53279c183830cdb5793214bf64c07e6879374a817a7eccbf5"
+      },
+      "xyz-shared/reana.yaml": {
+        "bytes": 989,
+        "sha256": "17b43e1364fb1eca8d9f1c19d4fefd3d38608472db1e369c70b1a376b3b303a4"
+      },
+      "xyz-shared/result.json": {
+        "bytes": 423,
+        "sha256": "b1ad392d60152719f8d1113c1a998225ae455cdb93432d946d7fceb46f19e642"
+      },
+      "xyz-shared/terminal.json": {
+        "bytes": 207,
+        "sha256": "e945359de45ef445ba87cfe6160f98fd29a640608a0c31768721670f247ee146"
+      },
+      "xyz-shared/verified-start.json": {
+        "bytes": 334,
+        "sha256": "568c8d9c9f1a8315159c8ea32ce43ec92e4c64f14056529cb59102e38cda1498"
+      }
+    },
+    "name": "matched-residual-evidence.tar.gz",
+    "sha256": "ad946fdb22d063622b7c69165a52f6a56a071338a944d62a2269dbb871227ad5"
+  },
+  "ladders": {
+    "xy-point": {
+      "result": {
+        "observations": [
+          {
+            "analytic": "46ca9d02-6849-41ce-8f77-526995ad1db6",
+            "analytic_sensitivity": true,
+            "metrics": {
+              "cell_ls": {
+                "analytic": 1.1060780439021909,
+                "delta": 1.0617980659061808,
+                "fitted": 0.350400307870997,
+                "scaled_delta": 0.046333787575971355
+              },
+              "face_limited": {
+                "analytic": 1.5615075614798906,
+                "delta": 1.4730046252998132,
+                "fitted": 0.48113818675816095,
+                "scaled_delta": 0.06436439763863702
+              },
+              "face_mean": {
+                "analytic": 1.1716373986112083,
+                "delta": 1.1062758828507153,
+                "fitted": 0.40082785111003566,
+                "scaled_delta": 0.048219575088193294
+              }
+            },
+            "model": "539cbff0-e8bb-42d5-a318-cb7b583fe50c",
+            "n": 8
+          },
+          {
+            "analytic": "9454c62c-9c92-4725-98b4-3a9c55e5d713",
+            "analytic_sensitivity": true,
+            "metrics": {
+              "cell_ls": {
+                "analytic": 1.8776341067905893,
+                "delta": 1.6430901585781685,
+                "fitted": 0.6051592716980532,
+                "scaled_delta": 0.03587803842314521
+              },
+              "face_limited": {
+                "analytic": 2.4725827362006534,
+                "delta": 2.4487081817678145,
+                "fitted": 0.9187297269340386,
+                "scaled_delta": 0.05349250220299116
+              },
+              "face_mean": {
+                "analytic": 2.0559813497480084,
+                "delta": 1.7398783977262702,
+                "fitted": 0.7499907359892386,
+                "scaled_delta": 0.03797671229685718
+              }
+            },
+            "model": "c1f5f56e-b439-450c-b826-bc625a06976d",
+            "n": 16
+          },
+          {
+            "analytic": "0135263e-417b-46a7-a856-55e8061a4ad1",
+            "analytic_sensitivity": true,
+            "metrics": {
+              "cell_ls": {
+                "analytic": 1.3730957401606088,
+                "delta": 1.1430540314104118,
+                "fitted": 0.6402107851652082,
+                "scaled_delta": 0.012465651893196197
+              },
+              "face_limited": {
+                "analytic": 1.6507529243477432,
+                "delta": 1.64540878411761,
+                "fitted": 0.8468189933798607,
+                "scaled_delta": 0.017939659141173434
+              },
+              "face_mean": {
+                "analytic": 1.5962792820009244,
+                "delta": 1.2260883527029431,
+                "fitted": 0.8844573501293493,
+                "scaled_delta": 0.013370323745362227
+              }
+            },
+            "model": "cbc7c1aa-2cb4-4d9e-8017-55616eddff15",
+            "n": 32
+          }
+        ],
+        "question": {
+          "controls": {
+            "arithmetic-control": "8f17b5f8-46da-4372-b820-9cfc7c0ddc67",
+            "import": "fca6a401-d3dd-47bf-b85a-924ae5efcc2e"
+          },
+          "family": "xy",
+          "levels": [
+            {
+              "analytic": {
+                "arrays_sha256": "2ade4dae98a21e5e8a1915d3807bb3846e7cf619e9011af67354046cf6f1876e",
+                "result_sha256": "1ad3e08b07fb94598e11e35d31de42e0358be63137106aaeef4d798a2e970303",
+                "workflow": "46ca9d02-6849-41ce-8f77-526995ad1db6"
+              },
+              "n": 8,
+              "profile": {
+                "arrays_sha256": "b30778b5c68063908bfdd707fcc7135bc0d9944620815cbcb5a843df4bd24269",
+                "result_sha256": "d771346d8beed6b12e16152de9704cc0c15665c3c81ffde78edde347e8e30f39",
+                "workflow": "539cbff0-e8bb-42d5-a318-cb7b583fe50c"
+              }
+            },
+            {
+              "analytic": {
+                "arrays_sha256": "b9a49cd0463b6e089fca83e1cbc98ab738df8e242dd9c0a3be8d78a1d8bd6b1d",
+                "result_sha256": "5db6dfa3c4249e69d53af2b95f3c0bbe0074dc82d317281c8a1c8eab7078bbf0",
+                "workflow": "9454c62c-9c92-4725-98b4-3a9c55e5d713"
+              },
+              "n": 16,
+              "profile": {
+                "arrays_sha256": "846dfc44acce3f85b1055e7c440cd1fc2a4f210aad14b94c8ba68bab779d4645",
+                "result_sha256": "0b75aa613c96c579775565816d15865cdcb406e14f547efdce6574975280605a",
+                "workflow": "c1f5f56e-b439-450c-b826-bc625a06976d"
+              }
+            },
+            {
+              "analytic": {
+                "arrays_sha256": "5f4920ebafab9d9a016218e3f84eb8bd26a3c591b14a4537ac1d9e21245e9bde",
+                "result_sha256": "bbf072346d5ca950beb0700eaa867ca6918d143d55682710c614ebcca9bc2066",
+                "workflow": "0135263e-417b-46a7-a856-55e8061a4ad1"
+              },
+              "n": 32,
+              "profile": {
+                "arrays_sha256": "cfd21fd71a6113b463e875754264c3a780846d5872169af712e4b078e1dab80a",
+                "result_sha256": "26cd58b4e954a89bd5f6a9b5753c710d7f74a00b41f36c96e193d86df457ce53",
+                "workflow": "cbc7c1aa-2cb4-4d9e-8017-55616eddff15"
+              }
+            }
+          ],
+          "operator": "point",
+          "selection": "original",
+          "source": "20b51cd237accd78da12c9aeb50a9aa7c9cd6f78"
+        },
+        "schema": "openmhd.m2c.localized-divergence-residuals.v1",
+        "whole_cf_space": false
+      },
+      "workflow": {
+        "inputs": "c82e02c5ece398be9dbd9b8c8bb5bfa33346e58e35d86ef66c45fc6dedb5fc1c",
+        "outputs": {
+          "result.json": {
+            "bytes": 4660,
+            "sha256": "e3c64a738ed9f668d96d4849e2cb5415c9a96138fd781c8fd8718500795a5b0e"
+          }
+        },
+        "spec": "17b43e1364fb1eca8d9f1c19d4fefd3d38608472db1e369c70b1a376b3b303a4",
+        "uuid": "70a84e48-331d-44b2-b1b2-c97667c9ef2b",
+        "workflow": "openmhd-cf-paired-divergence-da9a6bcc287c.1"
+      }
+    },
+    "xy-shared": {
+      "result": {
+        "observations": [
+          {
+            "analytic": "1470cfb7-9786-46bc-8c2b-6e449fb41900",
+            "analytic_sensitivity": true,
+            "metrics": {
+              "cell_ls": {
+                "analytic": 0.5654340874408353,
+                "delta": 0.4285040816862897,
+                "fitted": 0.332199561391965,
+                "scaled_delta": 0.01876904840835667
+              },
+              "face_limited": {
+                "analytic": 0.8601899165157872,
+                "delta": 0.6691000167903388,
+                "fitted": 0.4122783912042761,
+                "scaled_delta": 0.02922214447581078
+              },
+              "face_mean": {
+                "analytic": 0.6230193046591627,
+                "delta": 0.45732235009644506,
+                "fitted": 0.3804632642300796,
+                "scaled_delta": 0.02001321958654097
+              }
+            },
+            "model": "29fea51e-b9b9-4c01-bdd6-0fe7b62b9d53",
+            "n": 8
+          },
+          {
+            "analytic": "977309d7-60c5-4b16-86de-40f96ace0ce8",
+            "analytic_sensitivity": true,
+            "metrics": {
+              "cell_ls": {
+                "analytic": 1.0680918489215672,
+                "delta": 0.7238033686726895,
+                "fitted": 0.6119180256556723,
+                "scaled_delta": 0.01580436194619206
+              },
+              "face_limited": {
+                "analytic": 1.418235091521749,
+                "delta": 1.1359052232247884,
+                "fitted": 0.8540914923745224,
+                "scaled_delta": 0.02485595918880467
+              },
+              "face_mean": {
+                "analytic": 1.2020808599416906,
+                "delta": 0.7706157503551435,
+                "fitted": 0.7364048524360547,
+                "scaled_delta": 0.016825746840601227
+              }
+            },
+            "model": "6862fbcd-3445-4c44-9826-dd201302d6d9",
+            "n": 16
+          },
+          {
+            "analytic": "22e7f54d-09f9-4b02-b48f-fbb95550c3d4",
+            "analytic_sensitivity": true,
+            "metrics": {
+              "cell_ls": {
+                "analytic": 0.8867603895446321,
+                "delta": 0.52288519412874,
+                "fitted": 0.6467355088272153,
+                "scaled_delta": 0.005706940945889696
+              },
+              "face_limited": {
+                "analytic": 0.9330753257433304,
+                "delta": 0.7659712411712357,
+                "fitted": 0.6597757343642651,
+                "scaled_delta": 0.008365465436837126
+              },
+              "face_mean": {
+                "analytic": 1.0913125100885392,
+                "delta": 0.5643379732271697,
+                "fitted": 0.8619283600430724,
+                "scaled_delta": 0.006159450755815308
+              }
+            },
+            "model": "6631588f-b8a6-4ca7-b754-7bee7365e7c6",
+            "n": 32
+          }
+        ],
+        "question": {
+          "controls": {
+            "arithmetic-control": "8f17b5f8-46da-4372-b820-9cfc7c0ddc67",
+            "import": "fca6a401-d3dd-47bf-b85a-924ae5efcc2e"
+          },
+          "family": "xy",
+          "levels": [
+            {
+              "analytic": {
+                "arrays_sha256": "e21b0886e48e4ec785b682b620d46442596123f10c9f33a16e656a12f18a7e49",
+                "result_sha256": "64463cb5ab5841f8f12110883bb7a120c94067f5568aedd408bfc93859dca9c7",
+                "workflow": "1470cfb7-9786-46bc-8c2b-6e449fb41900"
+              },
+              "n": 8,
+              "profile": {
+                "arrays_sha256": "ca6e82250d100c74aeea470e9f86988f6f86444b4a74863f5ec412b7165bd91a",
+                "result_sha256": "d3169e1c3a99182b8eb7ba94a7fe166fe0b7d6e25321a347c5a3af3733f4348c",
+                "workflow": "29fea51e-b9b9-4c01-bdd6-0fe7b62b9d53"
+              }
+            },
+            {
+              "analytic": {
+                "arrays_sha256": "667dd4cc59826f6168b1db9d0d13a3149ca42b23d320b9efe9812f65c1b8b1e3",
+                "result_sha256": "1d4ccba17f64c8b001ea4555d4dbbd00d02b4371bbca3552b18d919cedf46439",
+                "workflow": "977309d7-60c5-4b16-86de-40f96ace0ce8"
+              },
+              "n": 16,
+              "profile": {
+                "arrays_sha256": "b507f005cf6db73ddffd9415f0439869a5d28455ef6b99c6484ac4cd66d703a4",
+                "result_sha256": "00fb4165c09e49dc28eab35b3d6ceb99612d79e3275d868c53fc536544ec3126",
+                "workflow": "6862fbcd-3445-4c44-9826-dd201302d6d9"
+              }
+            },
+            {
+              "analytic": {
+                "arrays_sha256": "8c2f1d2b3248ce4704ba04c50762d7865e93f44b3ff2db4779254928c2659ae3",
+                "result_sha256": "0fd898de304218cba93a3679d27877511649a39873d9e7c20bda55d4d756a255",
+                "workflow": "22e7f54d-09f9-4b02-b48f-fbb95550c3d4"
+              },
+              "n": 32,
+              "profile": {
+                "arrays_sha256": "328aed6adc261e9a375fc801dddfbeafa454f779c0a9628ddd9911bb3560e65c",
+                "result_sha256": "7251f45836f1a2f6c653ac2b71c4d08636d02f21b60aea3a406a470d86a4e2ff",
+                "workflow": "6631588f-b8a6-4ca7-b754-7bee7365e7c6"
+              }
+            }
+          ],
+          "operator": "shared",
+          "selection": "original",
+          "source": "20b51cd237accd78da12c9aeb50a9aa7c9cd6f78"
+        },
+        "schema": "openmhd.m2c.localized-divergence-residuals.v1",
+        "whole_cf_space": false
+      },
+      "workflow": {
+        "inputs": "c7445c39f657aafda236095fe82732702bdd7995ca6c1f39816577c742936099",
+        "outputs": {
+          "result.json": {
+            "bytes": 4658,
+            "sha256": "df7904920e025923a7ae8752ff020b08a395e1d9bd857a5b30c4aae36ac94ce1"
+          }
+        },
+        "spec": "17b43e1364fb1eca8d9f1c19d4fefd3d38608472db1e369c70b1a376b3b303a4",
+        "uuid": "06fc90d9-9d65-4aca-8401-d45379f83c58",
+        "workflow": "openmhd-cf-paired-divergence-e01bc074b0ae.1"
+      }
+    },
+    "xyz-point": {
+      "result": {
+        "observations": [
+          {
+            "analytic": "e8a3455b-a0b5-4882-be55-21b2f4ad27be",
+            "analytic_sensitivity": true,
+            "metrics": {
+              "cell_ls": {
+                "analytic": 0.34492966529549196,
+                "delta": 0.3230108698970351,
+                "fitted": 0.103315945915734,
+                "scaled_delta": 0.01415308316710085
+              },
+              "face_limited": {
+                "analytic": 0.4892311271442512,
+                "delta": 0.4476769240683325,
+                "fitted": 0.1704807158516902,
+                "scaled_delta": 0.01963454405358783
+              },
+              "face_mean": {
+                "analytic": 0.3637483221127227,
+                "delta": 0.3371324651124736,
+                "fitted": 0.12154585136298535,
+                "scaled_delta": 0.014767565053997594
+              }
+            },
+            "model": "d3f74249-acfe-426e-8ef7-e435eb14b133",
+            "n": 8
+          },
+          {
+            "analytic": "e25472ba-6e20-443a-bcef-4211265afe7b",
+            "analytic_sensitivity": true,
+            "metrics": {
+              "cell_ls": {
+                "analytic": 0.47387270529919445,
+                "delta": 0.4219008222516572,
+                "fitted": 0.17122735426339022,
+                "scaled_delta": 0.009197957864515138
+              },
+              "face_limited": {
+                "analytic": 0.6801079761399365,
+                "delta": 0.6442537879047028,
+                "fitted": 0.265883670606369,
+                "scaled_delta": 0.014077779218485279
+              },
+              "face_mean": {
+                "analytic": 0.5333369065227878,
+                "delta": 0.4563594723017845,
+                "fitted": 0.21726822790766648,
+                "scaled_delta": 0.00994897650958549
+              }
+            },
+            "model": "f7527a9b-d808-4f07-b888-fc7d80bced1d",
+            "n": 16
+          },
+          {
+            "analytic": "e4175346-dfe5-462a-a83f-83dfb15c09d9",
+            "analytic_sensitivity": true,
+            "metrics": {
+              "cell_ls": {
+                "analytic": 0.35497280315115165,
+                "delta": 0.2908484186325794,
+                "fitted": 0.17987958192245468,
+                "scaled_delta": 0.0031708190226182415
+              },
+              "face_limited": {
+                "analytic": 0.44537779024520113,
+                "delta": 0.42964984323047833,
+                "fitted": 0.239268989269458,
+                "scaled_delta": 0.004687882669366273
+              },
+              "face_mean": {
+                "analytic": 0.4250077917986974,
+                "delta": 0.3159093800572063,
+                "fitted": 0.25627323140110797,
+                "scaled_delta": 0.003444997765428947
+              }
+            },
+            "model": "1b7ebcf0-847f-4011-ad33-9f2112263fe5",
+            "n": 32
+          }
+        ],
+        "question": {
+          "controls": {
+            "arithmetic-control": "8f17b5f8-46da-4372-b820-9cfc7c0ddc67",
+            "import": "fca6a401-d3dd-47bf-b85a-924ae5efcc2e"
+          },
+          "family": "xyz",
+          "levels": [
+            {
+              "analytic": {
+                "arrays_sha256": "54c8d9404a8a1ab7d9f4ee6d467d3c7ff058e07bf017d25e9f6188a9863236f4",
+                "result_sha256": "7c98c0c425fd94e894c9ac8d4e2cd3ca5dd1cab4fb0bd8d3dab67e8d56f2fbc7",
+                "workflow": "e8a3455b-a0b5-4882-be55-21b2f4ad27be"
+              },
+              "n": 8,
+              "profile": {
+                "arrays_sha256": "588ab7b15c09e1d40f19319897cc8e8fea9e9ef077a4fe173117cb48e9f0ecb1",
+                "result_sha256": "8a1a0ae9e36d35b0776216e56743935564e4ffa4ba4abd2514b4b3ea6c7b10a9",
+                "workflow": "d3f74249-acfe-426e-8ef7-e435eb14b133"
+              }
+            },
+            {
+              "analytic": {
+                "arrays_sha256": "f88bd5fd38c1b3a7cea34bdc1f61e5f7329ea592c8e332a67007a2ae91a0bca5",
+                "result_sha256": "59dc315c72f3cc9c81d898d5814d803ef0b7ca01d4b6da7ab357a794b8ffc58a",
+                "workflow": "e25472ba-6e20-443a-bcef-4211265afe7b"
+              },
+              "n": 16,
+              "profile": {
+                "arrays_sha256": "d17afb53b33564f2a2a6295b2ffa5d3c6cf8a8e8ca91c8783818ff16a5e6b483",
+                "result_sha256": "6efc4e2e7c094c004ddaa3bb0270ca30f5abddf50dd3f98baf6c85f4a7c61f9c",
+                "workflow": "f7527a9b-d808-4f07-b888-fc7d80bced1d"
+              }
+            },
+            {
+              "analytic": {
+                "arrays_sha256": "5236c36bc5c59cba95c53b04008a0a720ca27038bd5201e66da2fdd2fe7258fb",
+                "result_sha256": "a6508464449634e2caab6751cc6ea8664cb8a11ec316f0bb6c8c1eb79ad60d8d",
+                "workflow": "e4175346-dfe5-462a-a83f-83dfb15c09d9"
+              },
+              "n": 32,
+              "profile": {
+                "arrays_sha256": "dc4747833efba16f4ec6bdec11d752a3327cd719d77c6b7a2167d619d3725f46",
+                "result_sha256": "13069ac7a14e32c99e3ba08eb3df57b64a9bc33cdff3b1678ee6defd58699a8f",
+                "workflow": "1b7ebcf0-847f-4011-ad33-9f2112263fe5"
+              }
+            }
+          ],
+          "operator": "point",
+          "selection": "original",
+          "source": "20b51cd237accd78da12c9aeb50a9aa7c9cd6f78"
+        },
+        "schema": "openmhd.m2c.localized-divergence-residuals.v1",
+        "whole_cf_space": false
+      },
+      "workflow": {
+        "inputs": "58a4d87f2588ddfa03b360ffaa8b31645943c402c6ef152f1698c54752f2f427",
+        "outputs": {
+          "result.json": {
+            "bytes": 4671,
+            "sha256": "a9e141dece3d22e21f07d3b242b55645604c217bae229033c1a0d29f24d8010b"
+          }
+        },
+        "spec": "17b43e1364fb1eca8d9f1c19d4fefd3d38608472db1e369c70b1a376b3b303a4",
+        "uuid": "159584f1-e60b-42a0-9a41-0ff6513c9da8",
+        "workflow": "openmhd-cf-paired-divergence-56ae718d253f.1"
+      }
+    },
+    "xyz-shared": {
+      "result": {
+        "observations": [
+          {
+            "analytic": "7be5a8ed-b2e6-411f-856a-2cdb2bc26b30",
+            "analytic_sensitivity": true,
+            "metrics": {
+              "cell_ls": {
+                "analytic": 0.18584061323841877,
+                "delta": 0.13406896503686908,
+                "fitted": 0.09216320696926558,
+                "scaled_delta": 0.005880579805857282
+              },
+              "face_limited": {
+                "analytic": 0.28281950683210216,
+                "delta": 0.19097324763493315,
+                "fitted": 0.1550767558946756,
+                "scaled_delta": 0.008395782527975598
+              },
+              "face_mean": {
+                "analytic": 0.20204239403770308,
+                "delta": 0.14235325703154428,
+                "fitted": 0.10685942135374557,
+                "scaled_delta": 0.006244136806686865
+              }
+            },
+            "model": "01e5267e-b9a4-4fd4-9ff1-f367da42c060",
+            "n": 8
+          },
+          {
+            "analytic": "df03ea5a-42ba-47eb-87c0-0a6636ecd643",
+            "analytic_sensitivity": true,
+            "metrics": {
+              "cell_ls": {
+                "analytic": 0.24733439092563736,
+                "delta": 0.16099046623581845,
+                "fitted": 0.16157172716763268,
+                "scaled_delta": 0.003509425249900839
+              },
+              "face_limited": {
+                "analytic": 0.3588072467705731,
+                "delta": 0.2618134225223837,
+                "fitted": 0.23202343455403687,
+                "scaled_delta": 0.0057226185493091395
+              },
+              "face_mean": {
+                "analytic": 0.2911701136667557,
+                "delta": 0.1761057979920006,
+                "fitted": 0.2020441530286457,
+                "scaled_delta": 0.0038400892585783103
+              }
+            },
+            "model": "d2c7ec9c-5e5a-427c-81fc-20418a10a5b6",
+            "n": 16
+          },
+          {
+            "analytic": "faff68ca-cddb-4441-8958-1bfd1295a93d",
+            "analytic_sensitivity": true,
+            "metrics": {
+              "cell_ls": {
+                "analytic": 0.22541176788700962,
+                "delta": 0.1250969028537124,
+                "fitted": 0.17373367314141525,
+                "scaled_delta": 0.0013639387865979696
+              },
+              "face_limited": {
+                "analytic": 0.24601845572264425,
+                "delta": 0.1900061923147771,
+                "fitted": 0.18869941800215365,
+                "scaled_delta": 0.002073376722345971
+              },
+              "face_mean": {
+                "analytic": 0.2914247362005067,
+                "delta": 0.13693368384928212,
+                "fitted": 0.2421163500879682,
+                "scaled_delta": 0.0014935990592726681
+              }
+            },
+            "model": "6fc038c7-7d0e-4d24-8823-5ec7f618cb90",
+            "n": 32
+          }
+        ],
+        "question": {
+          "controls": {
+            "arithmetic-control": "8f17b5f8-46da-4372-b820-9cfc7c0ddc67",
+            "import": "fca6a401-d3dd-47bf-b85a-924ae5efcc2e"
+          },
+          "family": "xyz",
+          "levels": [
+            {
+              "analytic": {
+                "arrays_sha256": "a57c59f13d94b2f64c2fa1bb89312432222352b18bcde90fbd13108aeeb859e4",
+                "result_sha256": "9ff4e23250de4daca746fa7f5b82d679d821b361e04ad6a8a77ccabfb883f9ca",
+                "workflow": "7be5a8ed-b2e6-411f-856a-2cdb2bc26b30"
+              },
+              "n": 8,
+              "profile": {
+                "arrays_sha256": "cd39ed9e8327d0a97b83fd260161e8829bb9bde0f7178cc023b73e34086b5e91",
+                "result_sha256": "ec192ee1a698ae139785288621a3ecc943a5edf6a1770d14fd83468c09cc79ac",
+                "workflow": "01e5267e-b9a4-4fd4-9ff1-f367da42c060"
+              }
+            },
+            {
+              "analytic": {
+                "arrays_sha256": "c8aa8e27e9b2df0edcb67dcff5132eda66af9d03cf1ceaec11d5374c2efda0fb",
+                "result_sha256": "043e1c48960be6a17c095ec58963ad0886c39f929c63292f4bb59b71da0525e9",
+                "workflow": "df03ea5a-42ba-47eb-87c0-0a6636ecd643"
+              },
+              "n": 16,
+              "profile": {
+                "arrays_sha256": "eaffa81a0f255f94f447e0452080683a79ec0219b77ed6d8f912e59f1e41baf1",
+                "result_sha256": "66ff5d92ec837e99f8b49191384c41d3d1b811166ce55f1d4ad30646cd0a21b9",
+                "workflow": "d2c7ec9c-5e5a-427c-81fc-20418a10a5b6"
+              }
+            },
+            {
+              "analytic": {
+                "arrays_sha256": "b7f125dd973c6cd5e58cea8d1fee2a7d74777d6da76a514634fe8f07c812051a",
+                "result_sha256": "9671ba0a2e9410e80a49978ca62823b4f2e8cf7631b6dcd45f299281ecad2e7c",
+                "workflow": "faff68ca-cddb-4441-8958-1bfd1295a93d"
+              },
+              "n": 32,
+              "profile": {
+                "arrays_sha256": "c15a6c4d4fc349b3ca66ad7ad1ead26e9a828d882bce36511dca32a0d499c490",
+                "result_sha256": "043e656cbe74298b9b43d139b69774d5d05fa819f877017c0c77263e69d02761",
+                "workflow": "6fc038c7-7d0e-4d24-8823-5ec7f618cb90"
+              }
+            }
+          ],
+          "operator": "shared",
+          "selection": "original",
+          "source": "20b51cd237accd78da12c9aeb50a9aa7c9cd6f78"
+        },
+        "schema": "openmhd.m2c.localized-divergence-residuals.v1",
+        "whole_cf_space": false
+      },
+      "workflow": {
+        "inputs": "39fadd64c4d5e007c42d832be23196bdeaaa05deec584187af8e1707b7c1ab27",
+        "outputs": {
+          "result.json": {
+            "bytes": 4688,
+            "sha256": "cde2aeb8675e850b813320824932b1d73d27204e1dc86b3a98a94089dd7e0797"
+          }
+        },
+        "spec": "17b43e1364fb1eca8d9f1c19d4fefd3d38608472db1e369c70b1a376b3b303a4",
+        "uuid": "e6310f4b-658b-4de0-976b-ef54a8c42edf",
+        "workflow": "openmhd-cf-paired-divergence-7a85b326993e.1"
+      }
+    }
+  },
+  "selection": "original",
+  "source": "20b51cd237accd78da12c9aeb50a9aa7c9cd6f78",
+  "whole_cf_space": false
+}

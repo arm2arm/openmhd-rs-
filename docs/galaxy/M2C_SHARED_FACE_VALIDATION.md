@@ -182,6 +182,21 @@ All twelve REANA comparisons passed the sensitivity test. Across the 36 operator
 | xyz | Arithmetic face | 0.20204 | 0.29117 | 0.29142 |
 | xyz | Limited face | 0.28282 | 0.35881 | 0.24602 |
 
+### Matched divergence residual on the original grids
+
+Run the paired reduction on the retained $8^3$, $16^3$ and $32^3$ 2.5-width cubic fits and their independently integrated reference samples. Pair the fitted and analytic rows on the same cells and volumes. For each discrete operator $D$, compare $D(B_{\mathrm{fit}})-D(B_{\mathrm{ref}})$ and report both its dimensional RMS and the volume-weighted RMS after multiplying each cell's residual by $h_i/B_{\mathrm{scale}}$, with $h_i=V_i^{1/3}$. For the limited face diagnostic take the difference of the two independently limited results.
+
+All four matched reductions passed their input and arithmetic checks on REANA. The scaled residual decreased at both refinements for all twelve sequences across two potentials, two samplings and three operators. Each dimensional residual increased from $8^3$ to $16^3$ and decreased from $16^3$ to $32^3$. The scaled result measures reconstruction-induced diagnostic error at the local cell width. The original spatial-order and raw-RMS gates remain open. [Matched reductions and workflow identities](../../tests/reference/m2c_shared_face_localized/paired-divergence-residuals/original/verification.json) · [Retained inputs, reduced results and receipts](../../tests/reference/m2c_shared_face_localized/paired-divergence-residuals/original/matched-residual-evidence.tar.gz).
+
+| Potential with cell-average fields | Divergence operator | Scaled RMS at 8³ | Scaled RMS at 16³ | Scaled RMS at 32³ |
+| --- | --- | ---: | ---: | ---: |
+| xy | Cell least squares | 0.018769 | 0.015804 | 0.005707 |
+| xy | Arithmetic face | 0.020013 | 0.016826 | 0.006159 |
+| xy | Limited face | 0.029222 | 0.024856 | 0.008365 |
+| xyz | Cell least squares | 0.005881 | 0.003509 | 0.001364 |
+| xyz | Arithmetic face | 0.006244 | 0.003840 | 0.001494 |
+| xyz | Limited face | 0.008396 | 0.005723 | 0.002073 |
+
 ### Finer-grid diagnostic
 
 Extend the 2.5-width cubic comparison to a separately named 16³, 32³ and 64³ ladder to measure the resolved cutoff transition. Keep the same seed, support radius in cell widths, weights, polynomial degree, existing 16³ and 32³ cubic outputs, and imposed mean. At 64³ evaluate the independent surface and volume references for both potentials before the four new fit cases. Bind generator words, actual cell centres and face metrics as in the original comparison. Allocate two CPUs, 16 GiB and up to three hours for each reference, and two CPUs, 16 GiB and up to 30 minutes for each fit. Run each selection independently on REANA.
