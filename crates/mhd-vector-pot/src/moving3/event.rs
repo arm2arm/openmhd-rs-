@@ -148,7 +148,7 @@ impl PeriodicMhd3 {
             clock,
             limits,
             IndexedPeriodicFaces3::new,
-            IndexedPeriodicFaces3::positive_face,
+            IndexedPeriodicFaces3::positive_face_reusing_left,
         )
     }
 
@@ -158,7 +158,7 @@ impl PeriodicMhd3 {
         clock: DyadicClock3,
         limits: CertifiedEventLimits3,
         build: impl Fn(Domain3, &[Generator3]) -> std::result::Result<T, GeometryError3>,
-        positive: impl Fn(&T, FaceKey3) -> std::result::Result<bool, GeometryError3>,
+        positive: impl Fn(&mut T, FaceKey3) -> std::result::Result<bool, GeometryError3>,
     ) -> Result<CertifiedEventPlan3> {
         let cloud: Vec<_> = base.cells().iter().map(|cell| cell.generator).collect();
         let duration = clock.stage(clock.ticks())?.elapsed_arg;
