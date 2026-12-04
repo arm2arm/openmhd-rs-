@@ -64,3 +64,34 @@ def environment(root, env, build=False):
         gccinc = subprocess.check_output(["cc","-print-file-name=include"],text=True,env=result).strip()
         result["BINDGEN_EXTRA_CLANG_ARGS"] = "-isystem " + gccinc
     return result
+
+
+def layout_launch(case, env, reana_options=()):
+    """Resolve the runner for one registered layout."""
+    ranks, threads = case["ranks"], case["threads"]
+    scheduler = os.environ.get("OPENMHD_JOB_SCHEDULER", "reana")
+    if scheduler == "slurm":
+        if (os.environ.get("SLURM_NTASKS") != str(ranks)
+                or os.environ.get("SLURM_CPUS_PER_TASK") != str(threads)
+                or not os.environ.get("SLURM_JOB_ID")):
+            raise ValueError("Slurm allocation does not match the registered ranks and threads")
+        mpi = os.environ["OPENMHD_SLURM_MPI"]
+        argv = ["srun", "--mpi=" + mpi, "--cpu-bind=cores", "--kill-on-bad-exit=1",
+                "--ntasks=" + str(ranks), "--cpus-per-task=" + str(threads)]
+        return argv, env
+    if scheduler != "reana":
+        raise ValueError("unknown MPI scheduler " + scheduler)
+    if int(os.environ["RAYON_NUM_THREADS"]) != ranks * threads:
+        raise ValueError("declared REANA CPU allocation")
+    return ["mpiexec", "-launcher", "fork", *reana_options, "-n", str(ranks)], environment("mpi", env)
+
+
+def cpu_max():
+    if os.environ.get("OPENMHD_JOB_SCHEDULER") == "slurm":
+        for line in Path("/proc/self/cgroup").read_text().splitlines():
+            if line.startswith("0::"):
+                path = Path("/sys/fs/cgroup") / line[3:].lstrip("/") / "cpu.max"
+                if path.is_file():
+                    return path.read_text().strip()
+        return "unavailable"
+    return Path("/sys/fs/cgroup/cpu.max").read_text().strip()

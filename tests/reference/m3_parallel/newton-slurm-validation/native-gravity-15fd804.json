@@ -1,0 +1,502 @@
+{
+  "build_job": "110",
+  "executable": {
+    "bytes": 4962896,
+    "sha256": "2ee71b4ef4ec1f22f424e3b6e1458a75487382e2f17cbcb358b20ed440a75024"
+  },
+  "independent_review": {
+    "cases": 48,
+    "checks": {
+      "n2-openmp-1x1": {
+        "category": "gravity",
+        "job_id": "136",
+        "medians": {
+          "kernel_seconds": 4.370000000752938e-07,
+          "stage_seconds": 5.290000000268691e-07
+        },
+        "memory_peak_bytes": 190300160
+      },
+      "n2-openmp-2x2": {
+        "category": "gravity",
+        "job_id": "147",
+        "medians": {
+          "kernel_seconds": 1.1210000000483333e-06,
+          "stage_seconds": 1.6740000000625699e-06
+        },
+        "memory_peak_bytes": 326209536
+      },
+      "n2-rayon-1x1": {
+        "category": "gravity",
+        "job_id": "143",
+        "medians": {
+          "kernel_seconds": 1.0799999994315357e-07,
+          "stage_seconds": 2.040000000036457e-07
+        },
+        "memory_peak_bytes": 190058496
+      },
+      "n2-rayon-2x2": {
+        "category": "gravity",
+        "job_id": "148",
+        "medians": {
+          "kernel_seconds": 8.599999989922225e-08,
+          "stage_seconds": 5.189999999766215e-07
+        },
+        "memory_peak_bytes": 326352896
+      },
+      "n2048-openmp-1x1": {
+        "category": "gravity",
+        "job_id": "146",
+        "medians": {
+          "kernel_seconds": 0.08777370799999995,
+          "stage_seconds": 0.08777727299999993
+        },
+        "memory_peak_bytes": 193331200
+      },
+      "n2048-openmp-1x16": {
+        "category": "gravity",
+        "job_id": "163",
+        "medians": {
+          "kernel_seconds": 0.0054965370000000235,
+          "stage_seconds": 0.005500975499999949
+        },
+        "memory_peak_bytes": 196653056
+      },
+      "n2048-openmp-1x2": {
+        "category": "gravity",
+        "job_id": "154",
+        "medians": {
+          "kernel_seconds": 0.04386404599999999,
+          "stage_seconds": 0.04386864650000005
+        },
+        "memory_peak_bytes": 193384448
+      },
+      "n2048-openmp-1x4": {
+        "category": "gravity",
+        "job_id": "157",
+        "medians": {
+          "kernel_seconds": 0.021989614499999977,
+          "stage_seconds": 0.021993855000000007
+        },
+        "memory_peak_bytes": 193527808
+      },
+      "n2048-openmp-1x8": {
+        "category": "gravity",
+        "job_id": "160",
+        "medians": {
+          "kernel_seconds": 0.011015900000000023,
+          "stage_seconds": 0.011020290000000044
+        },
+        "memory_peak_bytes": 194338816
+      },
+      "n2048-openmp-2x1": {
+        "category": "gravity",
+        "job_id": "166",
+        "medians": {
+          "kernel_seconds": 0.04390312249999995,
+          "stage_seconds": 0.043933011999999994
+        },
+        "memory_peak_bytes": 333565952
+      },
+      "n2048-openmp-2x2": {
+        "category": "gravity",
+        "job_id": "151",
+        "medians": {
+          "kernel_seconds": 0.021939731000000018,
+          "stage_seconds": 0.021963981500000007
+        },
+        "memory_peak_bytes": 334209024
+      },
+      "n2048-openmp-2x4": {
+        "category": "gravity",
+        "job_id": "169",
+        "medians": {
+          "kernel_seconds": 0.010987703000000015,
+          "stage_seconds": 0.011013213999999993
+        },
+        "memory_peak_bytes": 335364096
+      },
+      "n2048-openmp-4x1": {
+        "category": "gravity",
+        "job_id": "172",
+        "medians": {
+          "kernel_seconds": 0.021955288000000017,
+          "stage_seconds": 0.021973552499999938
+        },
+        "memory_peak_bytes": 620818432
+      },
+      "n2048-openmp-4x2": {
+        "category": "gravity",
+        "job_id": "175",
+        "medians": {
+          "kernel_seconds": 0.010986180000000012,
+          "stage_seconds": 0.011002612500000009
+        },
+        "memory_peak_bytes": 616865792
+      },
+      "n2048-openmp-8x1": {
+        "category": "gravity",
+        "job_id": "178",
+        "medians": {
+          "kernel_seconds": 0.01099040249999994,
+          "stage_seconds": 0.011008809000000008
+        },
+        "memory_peak_bytes": 1180053504
+      },
+      "n2048-rayon-1x1": {
+        "category": "gravity",
+        "job_id": "124",
+        "medians": {
+          "kernel_seconds": 0.08788848400000004,
+          "stage_seconds": 0.08789206949999995
+        },
+        "memory_peak_bytes": 192974848
+      },
+      "n2048-rayon-1x16": {
+        "category": "gravity",
+        "job_id": "129",
+        "medians": {
+          "kernel_seconds": 0.005571773999999974,
+          "stage_seconds": 0.0055788594999999774
+        },
+        "memory_peak_bytes": 196882432
+      },
+      "n2048-rayon-1x2": {
+        "category": "gravity",
+        "job_id": "126",
+        "medians": {
+          "kernel_seconds": 0.04390820299999998,
+          "stage_seconds": 0.04391518150000007
+        },
+        "memory_peak_bytes": 193421312
+      },
+      "n2048-rayon-1x4": {
+        "category": "gravity",
+        "job_id": "127",
+        "medians": {
+          "kernel_seconds": 0.022057631999999994,
+          "stage_seconds": 0.022067910999999996
+        },
+        "memory_peak_bytes": 193929216
+      },
+      "n2048-rayon-1x8": {
+        "category": "gravity",
+        "job_id": "128",
+        "medians": {
+          "kernel_seconds": 0.011051045500000023,
+          "stage_seconds": 0.011061265499999973
+        },
+        "memory_peak_bytes": 194961408
+      },
+      "n2048-rayon-2x1": {
+        "category": "gravity",
+        "job_id": "130",
+        "medians": {
+          "kernel_seconds": 0.043960777000000006,
+          "stage_seconds": 0.04399326699999995
+        },
+        "memory_peak_bytes": 334053376
+      },
+      "n2048-rayon-2x2": {
+        "category": "gravity",
+        "job_id": "125",
+        "medians": {
+          "kernel_seconds": 0.021970798999999985,
+          "stage_seconds": 0.021995808999999977
+        },
+        "memory_peak_bytes": 334458880
+      },
+      "n2048-rayon-2x4": {
+        "category": "gravity",
+        "job_id": "131",
+        "medians": {
+          "kernel_seconds": 0.011008162000000099,
+          "stage_seconds": 0.011038077499999965
+        },
+        "memory_peak_bytes": 335273984
+      },
+      "n2048-rayon-4x1": {
+        "category": "gravity",
+        "job_id": "132",
+        "medians": {
+          "kernel_seconds": 0.021979362499999988,
+          "stage_seconds": 0.021998355499999955
+        },
+        "memory_peak_bytes": 616116224
+      },
+      "n2048-rayon-4x2": {
+        "category": "gravity",
+        "job_id": "133",
+        "medians": {
+          "kernel_seconds": 0.011002860499999934,
+          "stage_seconds": 0.011018691999999997
+        },
+        "memory_peak_bytes": 617488384
+      },
+      "n2048-rayon-8x1": {
+        "category": "gravity",
+        "job_id": "134",
+        "medians": {
+          "kernel_seconds": 0.011002884499999865,
+          "stage_seconds": 0.011021372999999945
+        },
+        "memory_peak_bytes": 1181298688
+      },
+      "n256-openmp-1x1": {
+        "category": "gravity",
+        "job_id": "144",
+        "medians": {
+          "kernel_seconds": 0.0013984108750000057,
+          "stage_seconds": 0.0013989240000000028
+        },
+        "memory_peak_bytes": 186425344
+      },
+      "n256-openmp-1x16": {
+        "category": "gravity",
+        "job_id": "161",
+        "medians": {
+          "kernel_seconds": 8.94481250000162e-05,
+          "stage_seconds": 9.007812499999684e-05
+        },
+        "memory_peak_bytes": 190210048
+      },
+      "n256-openmp-1x2": {
+        "category": "gravity",
+        "job_id": "152",
+        "medians": {
+          "kernel_seconds": 0.0007003176875000003,
+          "stage_seconds": 0.0007011242499999973
+        },
+        "memory_peak_bytes": 186970112
+      },
+      "n256-openmp-1x4": {
+        "category": "gravity",
+        "job_id": "155",
+        "medians": {
+          "kernel_seconds": 0.0003498933750000141,
+          "stage_seconds": 0.000350680000000006
+        },
+        "memory_peak_bytes": 187027456
+      },
+      "n256-openmp-1x8": {
+        "category": "gravity",
+        "job_id": "158",
+        "medians": {
+          "kernel_seconds": 0.0001779639374999975,
+          "stage_seconds": 0.00017861281249999944
+        },
+        "memory_peak_bytes": 188014592
+      },
+      "n256-openmp-2x1": {
+        "category": "gravity",
+        "job_id": "164",
+        "medians": {
+          "kernel_seconds": 0.0007009597500000075,
+          "stage_seconds": 0.0007081388750000001
+        },
+        "memory_peak_bytes": 327393280
+      },
+      "n256-openmp-2x2": {
+        "category": "gravity",
+        "job_id": "149",
+        "medians": {
+          "kernel_seconds": 0.0003515834999999884,
+          "stage_seconds": 0.00035631718750000346
+        },
+        "memory_peak_bytes": 327864320
+      },
+      "n256-openmp-2x4": {
+        "category": "gravity",
+        "job_id": "167",
+        "medians": {
+          "kernel_seconds": 0.0001771489999999945,
+          "stage_seconds": 0.0001823188124999986
+        },
+        "memory_peak_bytes": 328454144
+      },
+      "n256-openmp-4x1": {
+        "category": "gravity",
+        "job_id": "170",
+        "medians": {
+          "kernel_seconds": 0.00035263137499998154,
+          "stage_seconds": 0.00035597137499999987
+        },
+        "memory_peak_bytes": 609189888
+      },
+      "n256-openmp-4x2": {
+        "category": "gravity",
+        "job_id": "173",
+        "medians": {
+          "kernel_seconds": 0.0001789579374999739,
+          "stage_seconds": 0.0001828264374999916
+        },
+        "memory_peak_bytes": 610537472
+      },
+      "n256-openmp-8x1": {
+        "category": "gravity",
+        "job_id": "176",
+        "medians": {
+          "kernel_seconds": 0.00017497918749998648,
+          "stage_seconds": 0.000177164437500002
+        },
+        "memory_peak_bytes": 1173102592
+      },
+      "n256-rayon-1x1": {
+        "category": "gravity",
+        "job_id": "145",
+        "medians": {
+          "kernel_seconds": 0.001409706374999993,
+          "stage_seconds": 0.0014102476249999996
+        },
+        "memory_peak_bytes": 186347520
+      },
+      "n256-rayon-1x16": {
+        "category": "gravity",
+        "job_id": "162",
+        "medians": {
+          "kernel_seconds": 0.00010771012500000732,
+          "stage_seconds": 0.00010845156250000043
+        },
+        "memory_peak_bytes": 190615552
+      },
+      "n256-rayon-1x2": {
+        "category": "gravity",
+        "job_id": "153",
+        "medians": {
+          "kernel_seconds": 0.000709188687499987,
+          "stage_seconds": 0.0007098002500000034
+        },
+        "memory_peak_bytes": 186994688
+      },
+      "n256-rayon-1x4": {
+        "category": "gravity",
+        "job_id": "156",
+        "medians": {
+          "kernel_seconds": 0.00036422950000000037,
+          "stage_seconds": 0.00036493168750000027
+        },
+        "memory_peak_bytes": 187301888
+      },
+      "n256-rayon-1x8": {
+        "category": "gravity",
+        "job_id": "159",
+        "medians": {
+          "kernel_seconds": 0.00018995724999998354,
+          "stage_seconds": 0.00019046731249999782
+        },
+        "memory_peak_bytes": 188473344
+      },
+      "n256-rayon-2x1": {
+        "category": "gravity",
+        "job_id": "165",
+        "medians": {
+          "kernel_seconds": 0.00070977856250002,
+          "stage_seconds": 0.0007166835625000006
+        },
+        "memory_peak_bytes": 327692288
+      },
+      "n256-rayon-2x2": {
+        "category": "gravity",
+        "job_id": "150",
+        "medians": {
+          "kernel_seconds": 0.00036290818749999676,
+          "stage_seconds": 0.000368384187500001
+        },
+        "memory_peak_bytes": 327733248
+      },
+      "n256-rayon-2x4": {
+        "category": "gravity",
+        "job_id": "168",
+        "medians": {
+          "kernel_seconds": 0.00019104731250000478,
+          "stage_seconds": 0.0001954146874999993
+        },
+        "memory_peak_bytes": 329154560
+      },
+      "n256-rayon-4x1": {
+        "category": "gravity",
+        "job_id": "171",
+        "medians": {
+          "kernel_seconds": 0.00035916612499999057,
+          "stage_seconds": 0.0003638061875000029
+        },
+        "memory_peak_bytes": 609259520
+      },
+      "n256-rayon-4x2": {
+        "category": "gravity",
+        "job_id": "174",
+        "medians": {
+          "kernel_seconds": 0.0001857403750000139,
+          "stage_seconds": 0.00018959443750000277
+        },
+        "memory_peak_bytes": 610832384
+      },
+      "n256-rayon-8x1": {
+        "category": "gravity",
+        "job_id": "177",
+        "medians": {
+          "kernel_seconds": 0.000183581812499993,
+          "stage_seconds": 0.00018717524999999763
+        },
+        "memory_peak_bytes": 1174233088
+      }
+    },
+    "passed": true,
+    "plan": {
+      "bytes": 59127,
+      "sha256": "cd8c86bc9b8e5121c7ab32d456a0e19faa7fc442f8572616d4a1f1ce3c636c35"
+    },
+    "review_job_id": "135",
+    "schema": "openmhd.slurm.benchmark-result.v1",
+    "source": "15fd80442036f8c1ea997b0ec6544df359ff346a",
+    "suite": "gravity"
+  },
+  "measurements": [
+    {
+      "catalogue_sha256": "7c9450d9f5493773e9ae0145d05ed5b722a1431bd2db4461f243538fb5be940b",
+      "common_forces_sha256": "e65fc4a6f11a749b9f1ec6e99caf98651b22eead6c6403e28d2321c5f821cd32",
+      "layouts": 4,
+      "particles": 2
+    },
+    {
+      "catalogue_sha256": "685701c6240a3ed0b22729155d0f45f995fd7df56c056e0dcf2a1da18444fa10",
+      "common_forces_sha256": "0c261ce4e82ccc4efded53d9f5c090a0a8c1327b77df16b272f09020b58c2bab",
+      "layouts": 22,
+      "particles": 256
+    },
+    {
+      "catalogue_sha256": "379fc8581ec7096a06a98da1d9009a3438fd8f35e49152c9c5449bf78b51ccd4",
+      "common_forces_sha256": "69bdc9f6a21e2a5cdafec73c0712c40a4e443aed33410f3836ca9f4a6592ab26",
+      "layouts": 22,
+      "particles": 2048
+    }
+  ],
+  "observed_maximum_errors": {
+    "max_scaled_acceleration_error": 1.927470528863119e-16,
+    "relative_energy_error": 1.8503717077085943e-16,
+    "scaled_net_force": 0
+  },
+  "registrations": {
+    "physics_limits": {
+      "max_scaled_acceleration_error": 5e-13,
+      "relative_energy_error": 5e-13,
+      "scaled_net_force": 5e-13
+    },
+    "samples_per_layout": 7
+  },
+  "retained": {
+    "archive": {
+      "bytes": 1496169,
+      "sha256": "6f2aada8c200d7d83626a2566ed702f2a2cb5499eeda924e951b75ff712f6df9"
+    },
+    "bodies": 512,
+    "manifest": {
+      "bytes": 68410,
+      "sha256": "b9e126c1c585274f56454470e424d2b55f29fa264704f36b9914f479e747264c"
+    },
+    "review": {
+      "bytes": 12040,
+      "sha256": "2f765f22dd9290c979dd29dd40a91e0e24b41e0825828689fa1722186ad672d9"
+    }
+  },
+  "schema": "openmhd.newton.direct-gravity-measurements.v1"
+}

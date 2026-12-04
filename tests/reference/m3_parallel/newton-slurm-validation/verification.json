@@ -1,0 +1,205 @@
+{
+  "archive_replay": {
+    "cases": 0,
+    "checks": {
+      "archived-flip": {
+        "bytes": 9791,
+        "sha256": "39fc43d9d89422284a04a1be510c869970bf5f8744ea1f2b4086dcfb930489d7"
+      },
+      "archived-gravity": {
+        "bytes": 882,
+        "sha256": "715b9c5db35acd6a433c4924cb66771286ac7909e6c7eb3b98665c4bb89eb053"
+      }
+    },
+    "passed": true,
+    "plan": {
+      "bytes": 45393,
+      "sha256": "d73235176dfb2013385df5be254e723f018038c6cd3a2fc5a7f7ef7e11cfdbf9"
+    },
+    "review_job_id": "109",
+    "schema": "openmhd.slurm.benchmark-result.v1",
+    "source": "15fd80442036f8c1ea997b0ec6544df359ff346a",
+    "suite": "analysis"
+  },
+  "integration_canary": {
+    "build_job": "110",
+    "completing_job": "117",
+    "observed_utc": "2026-12-04T12:47:40Z",
+    "pending_array_task": "113_1",
+    "review_job": "114",
+    "source": "15fd80442036f8c1ea997b0ec6544df359ff346a"
+  },
+  "mpi": "Open MPI 5.0.10",
+  "native": {
+    "archive_reference": "340abea8-4e33-47af-95d9-505e944fa391",
+    "build": {
+      "bytes": 5086,
+      "sha256": "bc0cc3051e2422b99883f0b304f9e608acd77cbcaf766ade3375137b92608ca9"
+    },
+    "build_job": "102",
+    "cases": [
+      {
+        "case": {
+          "binary_sha256": "fe25dec5e93a33963f6dc588d97b989e673bd9f3842eeff24e92f2d7794eebac",
+          "family": "mesh",
+          "label": "flip-mesh",
+          "n": 5,
+          "parent": "102",
+          "problem": "flip",
+          "ranks": 1,
+          "reference": true,
+          "repeats": 1,
+          "source": "95a37ae411b9ab96846d80569a549e1947213c41",
+          "threads": 1,
+          "timeout": 420,
+          "times": [
+            "0.5",
+            "0.5"
+          ]
+        },
+        "diagnostics": {
+          "cells": 5,
+          "epochs": 3,
+          "max_volume_residual": 0.0,
+          "reciprocal_faces": 28
+        },
+        "job_id": "103",
+        "memory_peak_bytes": 196878336,
+        "raw_result": {
+          "bytes": 1258,
+          "sha256": "e008fefd97a65a7f3a0dc9dba1891ed77f1e454f68034d228df060837da071b2"
+        },
+        "scientific": {
+          "mesh.csv": "fc628b7f3dc6f8791fdb4219940527699fbae7a06c79902b9501974dcd0d9abf"
+        }
+      },
+      {
+        "case": {
+          "binary_sha256": "fe25dec5e93a33963f6dc588d97b989e673bd9f3842eeff24e92f2d7794eebac",
+          "family": "mesh",
+          "label": "flip-mesh",
+          "n": 5,
+          "parent": "102",
+          "problem": "flip",
+          "ranks": 2,
+          "reference": false,
+          "repeats": 1,
+          "source": "95a37ae411b9ab96846d80569a549e1947213c41",
+          "threads": 1,
+          "timeout": 420,
+          "times": [
+            "0.5",
+            "0.5"
+          ]
+        },
+        "diagnostics": {
+          "cells": 5,
+          "epochs": 3,
+          "max_volume_residual": 0.0,
+          "reciprocal_faces": 28
+        },
+        "job_id": "104",
+        "memory_peak_bytes": 330973184,
+        "raw_result": {
+          "bytes": 1429,
+          "sha256": "74e8b9366ba4790a169adf5950566ed5e1ba4e4a4cfdb0d81b7cfefe012e43ba"
+        },
+        "scientific": {
+          "mesh.csv": "fc628b7f3dc6f8791fdb4219940527699fbae7a06c79902b9501974dcd0d9abf"
+        }
+      },
+      {
+        "case": {
+          "backend": "openmp",
+          "batch": 1,
+          "catalogue": "7c9450d9f5493773e9ae0145d05ed5b722a1431bd2db4461f243538fb5be940b",
+          "executable": "2ee71b4ef4ec1f22f424e3b6e1458a75487382e2f17cbcb358b20ed440a75024",
+          "n": 2,
+          "parent": "102",
+          "ranks": 2,
+          "reference": "242d73b329ad0f3f2ba9863b520c3c1e6821707d40aa0b27c6ef4ebbedfea06a",
+          "source": "95a37ae411b9ab96846d80569a549e1947213c41",
+          "threads": 2
+        },
+        "forces": {
+          "bytes": 113,
+          "sha256": "e65fc4a6f11a749b9f1ec6e99caf98651b22eead6c6403e28d2321c5f821cd32"
+        },
+        "job_id": "108",
+        "memory_peak_bytes": 326422528,
+        "physics": {
+          "max_scaled_acceleration_error": 1.927470528863119e-16,
+          "potential_energy": -1.2000000000000002,
+          "relative_energy_error": 1.8503717077085943e-16,
+          "scaled_net_force": 0.0
+        },
+        "placement": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ]
+        },
+        "raw_result": {
+          "bytes": 1659,
+          "sha256": "b06f3ff8b2921204fa3300367017ff171c6fc7b5b138d2c892a02ea7a13d652c"
+        }
+      },
+      {
+        "case": {
+          "backend": "rayon",
+          "batch": 1,
+          "catalogue": "7c9450d9f5493773e9ae0145d05ed5b722a1431bd2db4461f243538fb5be940b",
+          "executable": "2ee71b4ef4ec1f22f424e3b6e1458a75487382e2f17cbcb358b20ed440a75024",
+          "n": 2,
+          "parent": "102",
+          "ranks": 2,
+          "reference": "242d73b329ad0f3f2ba9863b520c3c1e6821707d40aa0b27c6ef4ebbedfea06a",
+          "source": "95a37ae411b9ab96846d80569a549e1947213c41",
+          "threads": 2
+        },
+        "forces": {
+          "bytes": 113,
+          "sha256": "e65fc4a6f11a749b9f1ec6e99caf98651b22eead6c6403e28d2321c5f821cd32"
+        },
+        "job_id": "105",
+        "memory_peak_bytes": 326569984,
+        "physics": {
+          "max_scaled_acceleration_error": 1.927470528863119e-16,
+          "potential_energy": -1.2000000000000002,
+          "relative_energy_error": 1.8503717077085943e-16,
+          "scaled_net_force": 0.0
+        },
+        "placement": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ]
+        },
+        "raw_result": {
+          "bytes": 1655,
+          "sha256": "2d7ae129f43d2650474adaa42be27ce8ffbe69e4189fdfb55e1f52c3a0021521"
+        }
+      }
+    ],
+    "original_review": {
+      "job_id": "106",
+      "state": "failed archived entry selection"
+    },
+    "plan": {
+      "bytes": 47034,
+      "sha256": "687cbadc377fedebb323218b1bd14938e196f74dac2ac806cd875d449d1ca253"
+    },
+    "source": "95a37ae411b9ab96846d80569a549e1947213c41"
+  },
+  "rust": "1.85.1",
+  "schema": "openmhd.slurm.newton-validation.v1",
+  "system": "Rocky Linux 9.9"
+}

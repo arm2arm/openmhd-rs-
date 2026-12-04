@@ -82,3 +82,35 @@ The registered comparisons record actual workflow identities, source and executa
 [Measured parallel results](M3_PARALLEL_RESULTS.md).
 
 For a controlled threading comparison, the standalone direct-gravity benchmark runs OpenMP and Rayon against the same compiled force kernel. Both use MPICH to partition targets and gather the results. The reproduction instructions cover the pinned REANA build, input catalogues, CPU placement and individual rank/thread layouts. [Gravity benchmark](../benchmarks/m3/gravity-threading/README.md).
+
+## Slurm benchmark campaigns
+
+Use the repository's pinned Rust version and the site's MPI installation. The Slurm driver uses the same case generators and numerical checks as the REANA benchmark runners. Its MPI launch runs inside the requested allocation with one Rayon or OpenMP team per rank. [Case runner](../reana/m3/mpi_case.py) · [Gravity runner](../benchmarks/m3/gravity-threading/case.py)
+
+Prepare a clean committed source tree on a machine that has Git. Copy the complete resulting run directory to shared cluster storage if preparation takes place elsewhere. Submit from a Slurm client host. Load the site's MPI environment before submission so its dependent libraries are available to the jobs. The site paths and scheduler settings are supplied at submission.
+
+```bash
+run="$NEWTON_RUN_ROOT/openmhd-canary"
+python3 -B scripts/slurm_benchmark.py prepare "$run" canary
+python3 -B "$run/source/scripts/slurm_benchmark.py" check "$run"
+python3 -B "$run/source/scripts/slurm_benchmark.py" submit "$run" \
+  --partition "$NEWTON_PARTITION" --node "$NEWTON_NODE" \
+  --mpi "$NEWTON_MPI" --mpi-prefix "$NEWTON_MPI_PREFIX" --rust-bin "$NEWTON_RUST_BIN"
+python3 -B "$run/source/scripts/slurm_benchmark.py" wait "$run"
+```
+
+The canary uses the archived 3D face flip on one and two ranks and the analytic two-particle gravity case with both threading backends. `mesh` times a fixed jittered $8^3$ mesh on 1, 2, 4 and 8 threads. The first Newton attempt for this size hit the seven-minute trial limit on the exact reference path. The revised single-thread baseline on the production path also reached that limit. Use `mesh-calibration` to measure the same layouts on a $4^3$ fixture. Both timing suites use one solver path throughout and verify scientific files against their single-thread output. The canary provides the exact-reference comparison. `hybrid` and `gravity` stage the registered strong-scaling and force-kernel matrices. `analysis` reruns the published face-flip reduction and the archived 48-case gravity audit.
+
+The build job checks formatting and strict Clippy, compiles each selected executable once, and records the compiler, linked libraries, job ID and executable checksums. Array groups share one resource declaration. Tasks run one at a time for comparable timing. The independent review depends on successful completion of the build and every array group. Use `--build-from` with a verified run directory to reuse binaries for the same source and site environment. Keep `plan.json`, `submission/`, `build/receipt.json`, case receipts, raw outputs and `verified.json` with the results. Memory is the Slurm job cgroup peak when the site exposes it.
+
+Select `indexed-geometry` to replay the registered MPI geometry matrix on Slurm. The 6³ and 9³ periodic meshes cover prescribed deformation and periodic crossings. Other cases exercise reversed generator order, empty rank ownership and the legacy geometry driver. The independent reduction requires byte-identical scientific output for every layout against its family's serial reference. Each Slurm task writes rank-specific stderr files so the runner can verify both tessellation timings for every rank. [Registered cases](../reana/m3/mpi_matrix.py) · [Independent reduction](../reana/m3/mpi_reduce.py)
+
+The manually dispatched GitHub workflow requires a protected default branch, a site-approved self-hosted submit runner in the `newton-slurm` group, and the `newton-benchmarks` environment. Restrict the runner group to the default-branch workflow and configure its site variables in that environment. The workflow waits for the numerical verdict and uploads the result and scheduler IDs. [GitHub workflow](../.github/workflows/slurm-benchmarks.yml) · [Slurm job arrays](https://slurm.schedmd.com/job_array.html).
+
+### Newton validation on Rocky Linux 9.9
+
+The pinned Rust 1.85.1 build linked against Open MPI 5.0.10 with the site UCX libraries on the loader path. The native face-flip outputs reproduced the archived scientific files at one and two MPI ranks. The two-particle OpenMP and Rayon cases produced identical force files with disjoint rank CPU masks. The separate Slurm analysis job reproduced six archived mesh layouts and verified the archived 48-case gravity study. The recorded attempts retain the initial linker error and archive-selection failure. [Newton evidence](../tests/reference/m3_parallel/newton-slurm-validation/verification.json)
+
+The native Newton gravity campaign ran 48 cases at 2, 256 and 2,048 particles. Every layout and both threading backends produced the same force file for each catalogue. The maximum scaled acceleration and relative potential-energy errors were $1.93\times10^{-16}$ and $1.85\times10^{-16}$, with zero measured net-force residual. The independent reduction verified the force, timing and CPU placement records. [Native gravity measurements](../tests/reference/m3_parallel/newton-slurm-validation/native-gravity-15fd804.json)
+
+At 2,048 particles on one MPI rank, the seven-sample median force-kernel time fell from 87.77 ms on one thread to 5.50 ms on sixteen OpenMP threads. Rayon went from 87.89 ms to 5.57 ms. These are single-node direct-force measurements. [Timings and execution identities](../tests/reference/m3_parallel/newton-slurm-validation/native-gravity-15fd804.json)

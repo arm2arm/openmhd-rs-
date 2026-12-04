@@ -14,7 +14,7 @@ import tarfile
 import time
 from pathlib import Path
 
-from mpi_runtime import environment
+from mpi_runtime import cpu_max, layout_launch
 
 
 def require(value, message):
@@ -299,25 +299,34 @@ def main():
     exe = Path("openmhd-mpi").resolve()
     require(sha(exe.read_bytes()) == c["binary_sha256"], "executable identity")
     exe.chmod(0o755)
-    require(int(os.environ["RAYON_NUM_THREADS"]) == c["ranks"]*c["threads"], "declared CPU allocation")
-    env = environment("mpi", dict(os.environ, RAYON_NUM_THREADS=str(c["threads"]),
-                      OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1"))
+    launch, env = layout_launch(c, dict(os.environ, RAYON_NUM_THREADS=str(c["threads"]),
+                                       OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1"))
     make_inputs(c)
     inputs = {p:sha(Path(p).read_bytes()) for p in ("input.txt","fields.txt","flip.txt","jitter.bits","restart.bin") if Path(p).exists()}
     samples, repetitions = [], []
     for rep in range(c["repeats"]):
         out = "epoch-"+str(rep)
-        args = ["mpiexec", "-launcher", "fork", "-n", str(c["ranks"])]
+        args = launch.copy()
         rank_paths = []
         if c.get("indexed"):
-            # Hydra may interleave partial writes from different ranks. A
-            # dedicated stderr file keeps each rank's timing rows intact.
-            args.extend(["-errfile-pattern", f"stderr-{rep}-%r"])
+            # Dedicated files keep each rank's timing and work records intact.
+            if launch[0] == "srun":
+                args.append(f"--error=stderr-{rep}-%t")
+            else:
+                args.extend(["-errfile-pattern", f"stderr-{rep}-%r"])
             rank_paths = [Path(f"stderr-{rep}-{rank}") for rank in range(c["ranks"])]
         args.extend([str(exe), str(c["threads"]), *(["--halo", c["halo"]] if "halo" in c else []),
                      *arguments(c, out)])
         begin=time.monotonic()
-        run=subprocess.run(args,env=env,capture_output=True,timeout=c["timeout"])
+        try:
+            run = subprocess.run(args, env=env, capture_output=True, timeout=c["timeout"])
+        except subprocess.TimeoutExpired as failure:
+            with Path("process.log").open("ab") as log:
+                log.write((failure.stdout or b"") + (failure.stderr or b""))
+                for path in rank_paths:
+                    if path.is_file():
+                        log.write(path.read_bytes())
+            raise
         sec=time.monotonic()-begin
         rank_stderr = {path.name: path.read_bytes() for path in rank_paths if path.is_file()}
         stderr = run.stderr + b"".join(rank_stderr.values())
@@ -366,7 +375,7 @@ def main():
     result=dict(case=c,inputs=inputs,scientific=repetitions[0],diagnostics=diagnostics,samples=samples,
                 median_seconds=statistics.median(s["wall_seconds"] for s in samples),
                 archive_sha256=sha(Path("output.tar.gz").read_bytes()),stdout_stderr_sha256=sha(Path("process.log").read_bytes()),
-                affinity=sorted(os.sched_getaffinity(0)),cpu_max=Path("/sys/fs/cgroup/cpu.max").read_text().strip())
+                affinity=sorted(os.sched_getaffinity(0)),cpu_max=cpu_max())
     Path("result.json").write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
 
 
