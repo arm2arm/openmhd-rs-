@@ -1546,6 +1546,17 @@ The next deforming window requires the finest travelling comparison as
 well.
 [Standing refinement reports and input identities](../../../tests/reference/m2c_oblique_wave/c02-slurm-standing-third-20261204/verification.json)
 
+The finest travelling review reached its four-hour limit on Newton. Its
+retained gzip prefix contains 941 of the 1,026 interval records. Slurm
+cancelled the dependent comparison. A six-interval replay of the original
+trace reproduced the snapshot measurements, face areas and physical
+ledgers in both layouts. The four workers per snapshot took 65.84 seconds.
+Three concurrent snapshots with the validator on the main process took
+82.18 seconds. The recovery uses the four-worker layout and stages the
+original inputs on node-local scratch. The six-hour review and its
+dependent comparison are queued while the Newton compute node is drained.
+[Timeout, replay measurements and recovery submissions](../../../tests/reference/m2c_oblique_wave/c02-slurm-travelling-third-fine-walltime-20261204/verification.json)
+
 The independent deforming reviewer can now propose vertices with a dual
 halfspace intersection. Exact arithmetic checks every halfspace and the
 closed face surface. If certification fails or the optional library is
