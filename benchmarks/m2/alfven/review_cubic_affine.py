@@ -13,6 +13,8 @@ from uuid import UUID
 END = 1 / 512
 LEVELS = (1, 2, 4, 8, 16)
 SCHEME = "m2c-oblique-shared-face-cubic-affine-v1"
+DIRECTIONAL_SCHEME = "m2c-oblique-shared-face-cubic-directional-affine-v1"
+TRACE_SCHEME = "m2c-oblique-shared-face-cubic-donor-trace-v1"
 BOOSTS = ((0., 0., 0.), (2., -1., 0.5), (10., 7., -3.))
 CASES = {**{f"heun-{n}": ("heun", n, 0) for n in LEVELS},
          "rk4-32": ("rk4", 32, 0), "rk4-64": ("rk4", 64, 0),
@@ -128,12 +130,12 @@ class Rows:
         return line
 
 
-def read_run(raw, choice, inventory):
+def read_run(raw, choice, inventory, scheme=SCHEME):
     method, count, boost = choice
     dt = END / count
     lines = Rows(raw)
     header = next(lines)
-    require(header[:6] == [SCHEME, "Travelling", method, str(count), str(boost), "2"]
+    require(header[:6] == [scheme, "Travelling", method, str(count), str(boost), "2"]
             and words(header[6:], 2) == (dt, END), "one frozen native selection")
     states, snapshots, stages, ledger, stages_rk4 = {}, {}, {}, {}, {}
     for row in lines:
@@ -262,8 +264,78 @@ def order(errors):
     return -math.fsum((a-center)*math.log2(e) for a,e in zip(x,errors))/math.fsum((a-center)**2 for a in x)
 
 
+def legacy_donor_trace(root, pins, catalog, sites):
+    baseline = json.loads((root/"legacy-reference.json").read_bytes())
+    trace = json.loads((root/"legacy-trace.json").read_bytes())
+    old_case, new_case = (r["observed"]["case"] for r in (baseline,trace))
+    require(baseline["workflow"]["uuid"] == pins["legacy_baseline"]
+            and trace["workflow"]["uuid"] == pins["legacy_trace"]
+            and new_case["profile"] == "legacy-trace"
+            and (new_case["source"],new_case["build"],new_case["binary"]) == (pins["source"],pins["build"],pins["binary"])
+            and old_case["args"] == ["shared-face-cubic-affine-rk4","travelling","catalog.txt","2","64","0"]
+            and new_case["args"] == ["shared-face-cubic-affine-donor-trace",*old_case["args"][1:]]
+            and old_case["catalog_sha256"] == new_case["catalog_sha256"] == digest(catalog),
+            "same legacy trajectory and passive trace selection")
+    bodies = []
+    for label, proof in (("legacy-reference",baseline),("legacy-trace",trace)):
+        packed = (root/(label+".gz")).read_bytes()
+        required = proof["observed"]
+        require(proof["complete"] is True and required["returncode"] == 0
+                and required["timed_out"] is False
+                and digest(packed) == proof["compressed"]["sha256"] == pins[label],
+                "actual legacy reference and trace output identities")
+        raw = gzip.decompress(packed)
+        require(digest(raw) == required["stdout_sha256"]
+                and len(raw) == required["native_stdout_bytes"], "same observed legacy raw output")
+        bodies.append(raw)
+    old, new = bodies
+    require(old.startswith(SCHEME.encode()+b" ") and new.startswith(TRACE_SCHEME.encode()+b" "),
+            "explicit passive legacy trace header")
+    rows = new.splitlines(keepends=True)
+    without_trace = b"".join(row for row in rows if not row.startswith(b"AFFINE_DONOR "))
+    require(without_trace.replace(TRACE_SCHEME.encode(),SCHEME.encode(),1) == old,
+            "passive donor observations reproduce every science byte")
+    by_step = {}
+    for raw in rows:
+        if not raw.startswith(b"AFFINE_DONOR "):
+            continue
+        _, step, owner, lo, hi, ix,iy,iz,forward,*encoded = raw.decode("ascii").split()
+        k = int(step)
+        key = (owner,lo,hi,int(ix),int(iy),int(iz),forward)
+        seq = by_step.setdefault(k,{})
+        time, signal, weight, *jump = words(encoded,6)
+        require(32 <= k <= 64 and time == END*k/64 and key not in seq
+                and lo in sites and hi in sites and forward in ("0","1")
+                and owner == (lo if forward == "1" else hi), "one oriented donor per represented face and owner")
+        seq[key] = (signal,weight,jump)
+    faces = int(next(row.split()[3] for row in new.splitlines() if row.startswith(b"SNAPSHOT 0 ")))
+    keys = set(by_step[32])
+    require(sorted(by_step) == list(range(32,65)) and len(keys) == 2*faces
+            and all(set(values)==keys for values in by_step.values()), "exact matched second-half donor inventory")
+    switches = []
+    for k in range(32,64):
+        for key in sorted(keys):
+            a,w,u = by_step[k][key]
+            b,z,v = by_step[k+1][key]
+            if (a < 0.) == (b < 0.):
+                continue
+            fraction = -a/(b-a)
+            weight = w+fraction*(z-w)
+            value = [p+fraction*(q-p) for p,q in zip(u,v)]
+            switches.append(dict(face=list(key),step=[k,k+1],signal=[a,b],
+                                 weight=[w,z], interpolated_rate_jump=abs(weight)*math.hypot(*value)))
+    return dict(passive_byte_match=True,faces=faces,accepted_trace_samples=len(by_step),
+                switches=switches,max_interpolated_rate_jump=max(
+                    (row["interpolated_rate_jump"] for row in switches),default=0.))
+
+
 def review(root):
     pins = json.loads((root/"index.json").read_bytes())
+    profile = pins.get("profile","legacy")
+    require(profile in ("legacy","directional"),"explicit affine transport profile")
+    directional = profile == "directional"
+    scheme = DIRECTIONAL_SCHEME if directional else SCHEME
+    command = "shared-face-cubic-directional" if directional else "shared-face-cubic-affine"
     catalog, sites = read_catalog(root/"catalog.txt")
     require(set(pins["cases"]) == set(CASES), "exact nine-case review inventory")
     measured, outcomes, uuids = {}, {}, set()
@@ -279,7 +351,8 @@ def review(root):
                 and case["catalog_sha256"] == digest(catalog)
                 and (case["source"], case["build"], case["binary"]) == (pins["source"], pins["build"], pins["binary"])
                 and (case["method"], case["steps"], case["boost"], case["label"]) == (*choice, label)
-                and case["args"] == [f"shared-face-cubic-affine-{method}", "travelling", "catalog.txt",
+                and case.get("profile","legacy") == profile
+                and case["args"] == [f"{command}-{method}", "travelling", "catalog.txt",
                                      "2", str(count), str(boost)]
                 and proof["complete"] is True and proof["observed"]["returncode"] == 0
                 and proof["observed"]["timed_out"] is False, "native case, catalog and exact transport")
@@ -287,7 +360,7 @@ def review(root):
         raw = gzip.decompress(packed)
         require(digest(raw) == proof["observed"]["stdout_sha256"]
                 and len(raw) == proof["observed"]["native_stdout_bytes"], "same observed raw stdout")
-        data = read_run(raw, choice, sites)
+        data = read_run(raw, choice, sites, scheme)
         measured[label] = data
         outcomes[label] = check_run(choice, data, sites)
     coarse, fine = measured["rk4-32"][2], measured["rk4-64"][2]
@@ -320,13 +393,19 @@ def review(root):
     frame = all(g <= 2e-11 and max(err[k] for k in ("B","Q","pressure")) <= 1e-8
                 for rows in boost_rows.values() for err,g in rows)
     partition = all(max(abs(row["signed"]),row["absolute"]) <= 1e-3 for row in energies.values())
-    return dict(schema="openmhd-cubic-affine-review-v1", source=pins["source"], native_uuids=sorted(uuids),
+    manifest = dict(schema="openmhd-cubic-affine-review-v1", source=pins["source"], native_uuids=sorted(uuids),
                 cases=outcomes, errors=errors, reference_difference=uncertainty,
                 orders=orders, temporal=temporal, geometry=max(geometries),
                 boosts=boost_rows, frame=frame, energies=energies, partition=partition,
                 passed=all(row["passed"] for row in outcomes.values()) and max(geometries) <= 2e-11
                        and temporal and frame and partition,
                 full_cf_qualification=False)
+    if directional:
+        trace = legacy_donor_trace(root,pins,catalog,sites)
+        require(pins["legacy_trace"] not in uuids and pins["legacy_baseline"] not in uuids,
+                "separate legacy, traced and directional identities")
+        manifest.update(profile=profile,legacy_donor_trace=trace)
+    return manifest
 
 
 if __name__ == "__main__":
