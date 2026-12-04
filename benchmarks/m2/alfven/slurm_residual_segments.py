@@ -87,6 +87,7 @@ def verify_slurm_inputs(root, directory, case, log):
              "evolution_inputs.py", "evolution_segments.py", "run.py", "program.gz", "expected.json")
     required = ({str(selected / name) for name in names} | {"replay.py", "replay.sbatch", "runtime-proof.json"}
                 | {f"runtime/{name}" for name in libraries["files"]})
+    required.update(name for name in inputs if name.startswith("source/"))
     if (directory / "previous.gz").exists():
         required.add(str(selected / "previous.gz"))
     require(required <= inputs.keys(), "complete Slurm input inventory")

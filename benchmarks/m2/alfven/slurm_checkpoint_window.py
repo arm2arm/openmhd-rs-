@@ -7,7 +7,6 @@ import json
 import os
 from pathlib import Path
 import resource
-import shutil
 import subprocess
 import time
 
@@ -16,6 +15,7 @@ from checkpoint_window_case import capture, verify_inputs
 from review_checkpoint_capture import pinned, replay
 from review_checkpoint_window import SCHEMA, previous_state, read_checkpoint
 from review_initial import require
+from slurm_wave_runtime import executable
 
 
 def read(path):
@@ -26,44 +26,6 @@ def write(path, value):
     with path.open("x") as stream:
         json.dump(value, stream, indent=2, sort_keys=True, allow_nan=False)
         stream.write("\n")
-
-
-def executable(case):
-    runtime = read(Path("runtime-proof.json"))["result"]
-    library_path = "/lib/x86_64-linux-gnu"
-    loader = "/lib64/ld-linux-x86-64.so.2"
-    libraries = {"ld-linux-x86-64.so.2", "libc.so.6", "libgcc_s.so.1", "libm.so.6"}
-    require(runtime["glibc"] == "glibc 2.35" and set(runtime["files"]) == libraries,
-            "original sandbox runtime inventory")
-    for name in sorted(libraries):
-        require(file_pin(Path("runtime") / name) == runtime["files"][name], "original runtime library " + name)
-    rootfs = Path("sandbox")
-    rootfs.mkdir()
-    for folder in ("lib64", library_path[1:], "work", "dev", "proc", "sys", "tmp",
-                   "etc", "run", "root", "home", "var/tmp"):
-        (rootfs / folder).mkdir(parents=True, exist_ok=True)
-    for name in sorted(libraries):
-        shutil.copy2(Path("runtime") / name, rootfs / library_path[1:] / name)
-    (rootfs / library_path[1:] / "ld-linux-x86-64.so.2").chmod(0o755)
-    (rootfs / loader[1:]).symlink_to(library_path + "/ld-linux-x86-64.so.2")
-    program = Path("program")
-    binary = gzip.decompress(Path("program.gz").read_bytes())
-    require(hashlib.sha256(binary).hexdigest() == case["binary"], "checkpoint-compatible original executable")
-    with program.open("xb") as stream:
-        stream.write(binary)
-    program.chmod(0o700)
-    env = (f"LC_ALL=C,OMP_NUM_THREADS=1,OPENBLAS_NUM_THREADS=1,"
-           f"RAYON_NUM_THREADS={case['threads']},LD_LIBRARY_PATH={library_path}")
-    command = ["apptainer", "exec", "--cleanenv", "--containall", "--no-eval", "--env", env,
-               "--bind", f"{Path.cwd()}:/work", "--pwd", "/work", str(rootfs.resolve())]
-    linked = subprocess.run([*command, loader, "--list", "/work/program"], capture_output=True,
-                            timeout=30, text=True)
-    with Path("linked.txt").open("x") as stream:
-        stream.write(linked.stdout + linked.stderr)
-    linked.check_returncode()
-    for name in sorted(libraries - {"ld-linux-x86-64.so.2"}):
-        require(f"{name} => {library_path}/{name} " in linked.stdout, "original-image library resolution")
-    return [*command, "/work/program"]
 
 
 def record_native(case, command, workflow):
