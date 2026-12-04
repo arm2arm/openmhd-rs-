@@ -72,6 +72,12 @@ For `GravityConstantInternal = 0`, the reader derives $G$ from the stored
 units and the source's cgs constant. `snapshot.json` records those values and
 the input and output hashes. [Velocity writer](https://gitlab.mpcdf.mpg.de/vrs/gadget4/-/blob/c64a4a2dd3c95fc97f3c1efb4b7287599ea9ea4b/src/io/snap_io.h) · [Code units](https://gitlab.mpcdf.mpg.de/vrs/gadget4/-/blob/c64a4a2dd3c95fc97f3c1efb4b7287599ea9ea4b/src/main/begrun.cc)
 
+The REANA import used h5py 3.10.0 and NumPy 1.26.4. Six independent
+workflows passed with HDF5 fixtures covering the velocity and code-unit
+conversions, IDs above $2^{63}$, ordering across shards, variable masses
+and rejection of incomplete or inconsistent inputs. The first comparison
+with an actual GADGET-4 snapshot is pending. [Source, workflows and evidence archive](../tests/reference/c1_periodic_dark_matter/47d0072523/gadget-snapshot-import/verification.json)
+
 ## Measured REANA results
 
 The immutable Linux build of `61d6e7080d` passed formatting, strict
