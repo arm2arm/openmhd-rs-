@@ -175,7 +175,7 @@ impl PeriodicMhd3 {
         let midpoint_geometry = end.support.geometry();
         let sweep = SharedSweeps3::euler(
             old_geometry,
-            base.epoch.rates.cells_and_faces(),
+            base.epoch.magnetic.rates.cells_and_faces(),
             midpoint_geometry,
             dt,
         )?;

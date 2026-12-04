@@ -613,9 +613,8 @@ impl Epoch {
         potentials: impl Iterator<Item = Vec3>,
     ) -> Result<Vec<Vec3>> {
         Ok(self
-            .op
-            .field()
-            .apply(&potentials.collect::<Vec<_>>())?
+            .magnetic
+            .field(&self.support, &potentials.collect::<Vec<_>>())?
             .into_iter()
             .map(|curl| add(curl, mean))
             .collect())
@@ -638,7 +637,7 @@ impl Epoch {
         origin: Vec3,
         b: Vec<Vec3>,
     ) -> Result<Closure> {
-        let mesh = self.op.field().mesh();
+        let mesh = self.magnetic.samples().mesh();
         let mut gas = Vec::with_capacity(b.len());
         let mut samples = Vec::with_capacity(b.len());
         let mut bulk = [0.; 3];
@@ -712,8 +711,8 @@ impl StageGeometry<'_> {
         mut observe: impl FnMut(RawPotentialRate3, Vec3),
     ) -> Result<Rates> {
         let g = self.epoch.support.geometry();
-        let motion = self.rates.cells_and_faces();
-        let op = self.op.field();
+        let motion = self.magnetic.rates.cells_and_faces();
+        let op = self.magnetic.samples();
         let mesh = op.mesh();
         let n = state.len();
         let q: Vec<_> = closed.gas.iter().copied().map(pack).collect();
@@ -856,7 +855,7 @@ impl StageGeometry<'_> {
                 Ok(())
             },
         )?;
-        let geom_rate = self.op.apply(&self.epoch.support, self.rates, &a)?;
+        let geom_rate = self.magnetic.rate(&self.epoch.support, &a)?;
         let cell_rate = |i: usize| -> Result<_> {
             let c = &mesh.cells()[i];
             let kinematics = motion.cell(g.cell_ref(i)?)?;
@@ -946,7 +945,7 @@ impl StageGeometry<'_> {
                 Ok(())
             },
         )?;
-        let raw_curl = op.apply(&raw)?;
+        let raw_curl = self.magnetic.field(&self.epoch.support, &raw)?;
         let defect = (0..n)
             .map(|i| sub(sub(target[i], geom_rate[i]), raw_curl[i]))
             .collect();

@@ -14,6 +14,7 @@ const COMPACT_CELL_AVERAGES_FORMAT: u64 = 0x4d32_4333_0000_0005;
 const BLENDED_CELL_AVERAGES_FORMAT: u64 = 0x4d32_4333_0000_0006;
 const WIDE_CENTER_COMPACT_JUMP_FORMAT: u64 = 0x4d32_4333_0000_0007;
 const REFINED_CORRECTION_FORMAT: u64 = 0x4d32_4333_0000_0008;
+const PERIODIC_CUBIC_FORMAT: u64 = 0x4d32_4333_0000_0009;
 const RECORD_BYTES: usize = 20 * 8;
 
 const CELL_AVERAGE_FORMATS: [(u64, FaceReconstruction3); 4] = [
@@ -39,6 +40,17 @@ fn cell_average_format(face: FaceReconstruction3) -> Option<u64> {
     CELL_AVERAGE_FORMATS
         .into_iter()
         .find_map(|(format, candidate)| (face == candidate).then_some(format))
+}
+
+fn get_face(reader: &mut Decoder<'_>) -> Result<FaceReconstruction3> {
+    let format = reader.u64()?;
+    if format == FORMAT {
+        return Ok(FaceReconstruction3::LimitedLinear);
+    }
+    CELL_AVERAGE_FORMATS
+        .into_iter()
+        .find_map(|(candidate, face)| (format == candidate).then_some(face))
+        .ok_or_else(|| "invalid checkpoint face reconstruction".into())
 }
 
 fn put_image(w: &mut Encoder, image: Image3) {
@@ -84,9 +96,14 @@ impl PeriodicMhd3 {
         if self.methods.induction == InductionTransport3::LowDissipationPoint {
             w.u64(LOW_DISSIPATION_POINT_FORMAT);
         }
-        if self.methods.magnetic == MagneticReconstruction3::PeriodicMetric {
-            w.u64(PERIODIC_METRIC_FORMAT);
-            w.u64(match self.epoch.rates.departure_side() {
+        let magnetic_format = match self.methods.magnetic {
+            MagneticReconstruction3::Topological => None,
+            MagneticReconstruction3::PeriodicMetric => Some(PERIODIC_METRIC_FORMAT),
+            MagneticReconstruction3::PeriodicMetricCubic => Some(PERIODIC_CUBIC_FORMAT),
+        };
+        if let Some(format) = magnetic_format {
+            w.u64(format);
+            w.u64(match self.epoch.magnetic.rates.departure_side() {
                 None => 0,
                 Some(DepartureSide3::Future) => 1,
                 Some(DepartureSide3::Past) => 2,
@@ -99,7 +116,14 @@ impl PeriodicMhd3 {
         if self.methods.correction == InductionCorrection3::RefineResidual {
             w.u64(REFINED_CORRECTION_FORMAT);
         }
-        w.bytes(&self.epoch.rates.cells_and_faces().trajectory_digest());
+        w.bytes(
+            &self
+                .epoch
+                .magnetic
+                .rates
+                .cells_and_faces()
+                .trajectory_digest(),
+        );
         w.usize(self.closure.auxiliary.intervals());
         w.floats(&self.closure.bulk);
         w.float(self.staged.timestep_limit);
@@ -130,7 +154,13 @@ impl PeriodicMhd3 {
         let metric = self.methods.magnetic == MagneticReconstruction3::PeriodicMetric;
         let low_dissipation = self.methods.induction == InductionTransport3::LowDissipationPoint;
         let face_format = cell_average_format(self.methods.face);
-        let format = if self.methods.correction == InductionCorrection3::RefineResidual {
+        let refine = self.methods.correction == InductionCorrection3::RefineResidual;
+        let format = if self.methods.magnetic == MagneticReconstruction3::PeriodicMetricCubic {
+            w.u64(face_format.unwrap_or(FORMAT));
+            w.u64(u64::from(low_dissipation));
+            w.u64(u64::from(refine));
+            PERIODIC_CUBIC_FORMAT
+        } else if refine {
             w.u64(face_format.unwrap_or(FORMAT));
             w.u64(u64::from(metric));
             w.u64(u64::from(low_dissipation));
@@ -186,18 +216,27 @@ impl PeriodicMhd3 {
                 .ok()
                 .map(|payload| (payload, face))
         });
-        let (mut r, methods) = if let Ok(payload) = mhd_io::unseal(bytes, REFINED_CORRECTION_FORMAT)
-        {
+        let (mut r, methods) = if let Ok(payload) = mhd_io::unseal(bytes, PERIODIC_CUBIC_FORMAT) {
             let mut reader = Decoder::new(payload);
-            let format = reader.u64()?;
-            let face = if format == FORMAT {
-                FaceReconstruction3::LimitedLinear
-            } else {
-                CELL_AVERAGE_FORMATS
-                    .into_iter()
-                    .find_map(|(candidate, face)| (format == candidate).then_some(face))
-                    .ok_or("invalid checkpoint face reconstruction")?
+            let face = get_face(&mut reader)?;
+            let induction = get_induction(&mut reader)?;
+            let correction = match reader.u64()? {
+                0 => InductionCorrection3::Screened,
+                1 => InductionCorrection3::RefineResidual,
+                _ => return Err("invalid checkpoint induction correction".into()),
             };
+            (
+                reader,
+                CoupledMethods3 {
+                    induction,
+                    magnetic: MagneticReconstruction3::PeriodicMetricCubic,
+                    face,
+                    correction,
+                },
+            )
+        } else if let Ok(payload) = mhd_io::unseal(bytes, REFINED_CORRECTION_FORMAT) {
+            let mut reader = Decoder::new(payload);
+            let face = get_face(&mut reader)?;
             let methods =
                 get_face_methods(&mut reader, face, InductionCorrection3::RefineResidual)?;
             (reader, methods)

@@ -7,7 +7,7 @@ use moving_mesh::{
     parallel,
     three_d::{
         Boundary3, CubicCartesianDeparture3, DepartureSide3, GeometryEpoch3,
-        PrescribedCubicPolygonRates3, SupportedGeometry3, Tensor3, Vec3,
+        PrescribedCubicPolygonRates3, PrescribedPolygonRates3, SupportedGeometry3, Tensor3, Vec3,
         fit::{CUBIC_TERMS3, FitError3},
         operator_mesh::{MeshFit3, MetricRadius3, MetricSupport3, OperatorMesh3},
     },
@@ -97,6 +97,8 @@ fn add_owner_trace(
 }
 
 impl MovingCubicFaceCurl3 {
+    pub const POLICY: &'static str = "periodic-shared-face-cubic-curl-v1";
+
     /// Build the cubic trace and its tangent on one supported periodic epoch.
     pub fn assemble(
         geometry: &SupportedGeometry3,
@@ -277,13 +279,12 @@ impl MovingCubicFaceCurl3 {
     fn check_motion(
         &self,
         geometry: &SupportedGeometry3,
-        motion: &PrescribedCubicPolygonRates3,
+        motion: &PrescribedPolygonRates3,
     ) -> Result<(), FitError3> {
-        let m = motion.polygon();
         if geometry.geometry().epoch() != self.epoch
-            || m.epoch() != self.epoch
-            || m.cells_and_faces().trajectory_digest() != self.trajectory
-            || m.departure_side() != self.departure_side
+            || motion.epoch() != self.epoch
+            || motion.cells_and_faces().trajectory_digest() != self.trajectory
+            || motion.departure_side() != self.departure_side
         {
             return Err(FitError3::MotionMismatch);
         }
@@ -293,7 +294,7 @@ impl MovingCubicFaceCurl3 {
     fn check(
         &self,
         geometry: &SupportedGeometry3,
-        motion: &PrescribedCubicPolygonRates3,
+        motion: &PrescribedPolygonRates3,
         input: &[Vec3],
     ) -> Result<(), FitError3> {
         self.check_motion(geometry, motion)?;
@@ -309,9 +310,42 @@ impl MovingCubicFaceCurl3 {
         motion: &PrescribedCubicPolygonRates3,
         samples: &[Vec3],
     ) -> Result<CubicCurlEvaluation3, FitError3> {
+        self.evaluate::<true>(geometry, motion.polygon(), samples)
+    }
+
+    pub(crate) fn apply_field(
+        &self,
+        geometry: &SupportedGeometry3,
+        motion: &PrescribedPolygonRates3,
+        samples: &[Vec3],
+    ) -> Result<Vec<Vec3>, FitError3> {
+        Ok(self.evaluate::<false>(geometry, motion, samples)?.field)
+    }
+
+    pub(crate) fn apply_rate(
+        &self,
+        geometry: &SupportedGeometry3,
+        motion: &PrescribedPolygonRates3,
+        samples: &[Vec3],
+    ) -> Result<Vec<Vec3>, FitError3> {
+        Ok(self
+            .evaluate::<true>(geometry, motion, samples)?
+            .fixed_sample_rate)
+    }
+
+    fn evaluate<const RATE: bool>(
+        &self,
+        geometry: &SupportedGeometry3,
+        motion: &PrescribedPolygonRates3,
+        samples: &[Vec3],
+    ) -> Result<CubicCurlEvaluation3, FitError3> {
         self.check(geometry, motion, samples)?;
         let mut field = vec![[0.; 3]; self.cells.len()];
-        let mut rate = vec![[0.; 3]; self.cells.len()];
+        let mut rate = if RATE {
+            vec![[0.; 3]; self.cells.len()]
+        } else {
+            Vec::new()
+        };
         let batch = NonZeroUsize::new(parallel::team_size().saturating_mul(4)).unwrap();
         parallel::visit_ordered(
             self.faces.len(),
@@ -319,17 +353,26 @@ impl MovingCubicFaceCurl3 {
             NonZeroUsize::MIN,
             |i| {
                 let f = &self.faces[i];
+                if !RATE && f.surface == [0.; 3] {
+                    return ([0.; 3], [0.; 3]);
+                }
                 let [mut a, mut da] = [[0.; 3]; 2];
                 for &(j, [w, dw]) in &f.weights {
                     for (k, x) in samples[j].into_iter().enumerate() {
                         a[k] += w * x;
-                        da[k] += dw * x;
+                        if RATE {
+                            da[k] += dw * x;
+                        }
                     }
                 }
                 let flux = cross(f.surface, a);
-                let tangent = cross(f.surface_rate, a);
-                let shift = cross(f.surface, da);
-                let tangent: Vec3 = std::array::from_fn(|k| tangent[k] + shift[k]);
+                let tangent = if RATE {
+                    let tangent = cross(f.surface_rate, a);
+                    let shift = cross(f.surface, da);
+                    std::array::from_fn(|k| tangent[k] + shift[k])
+                } else {
+                    [0.; 3]
+                };
                 (flux, tangent)
             },
             |i, (flux, tangent)| {
@@ -337,18 +380,22 @@ impl MovingCubicFaceCurl3 {
                 for (k, (b, db)) in flux.into_iter().zip(tangent).enumerate() {
                     field[f.left][k] += b;
                     field[f.right][k] -= b;
-                    rate[f.left][k] += db;
-                    rate[f.right][k] -= db;
+                    if RATE {
+                        rate[f.left][k] += db;
+                        rate[f.right][k] -= db;
+                    }
                 }
                 Ok::<_, FitError3>(())
             },
         )?;
-        for ((fluctuation, tangent), &(volume, dilation)) in
-            field.iter_mut().zip(&mut rate).zip(&self.cells)
+        for (i, (fluctuation, &(volume, dilation))) in field.iter_mut().zip(&self.cells).enumerate()
         {
-            for (b, db) in fluctuation.iter_mut().zip(tangent) {
+            for (k, b) in fluctuation.iter_mut().enumerate() {
                 *b /= volume;
-                *db = *db / volume - dilation * *b;
+                if RATE {
+                    let db = &mut rate[i][k];
+                    *db = *db / volume - dilation * *b;
+                }
             }
         }
         if field.iter().chain(&rate).flatten().any(|x| !x.is_finite()) {
@@ -360,13 +407,7 @@ impl MovingCubicFaceCurl3 {
         })
     }
 
-    /// Diagonal of the volume-weighted static Gram operator C^T V C.
-    pub fn gram_diagonal(
-        &self,
-        geometry: &SupportedGeometry3,
-        motion: &PrescribedCubicPolygonRates3,
-    ) -> Result<Vec<Vec3>, FitError3> {
-        self.check_motion(geometry, motion)?;
+    fn static_incidences(&self) -> Vec<Vec<(usize, f64)>> {
         let mut incidences = vec![Vec::new(); self.cells.len()];
         for (j, f) in self.faces.iter().enumerate() {
             if f.surface != [0.; 3] {
@@ -374,18 +415,40 @@ impl MovingCubicFaceCurl3 {
                 incidences[f.right].push((j, -1.));
             }
         }
-        scatter::local(self.cells.len(), self.cells.len(), |i| {
-            let mut blocks = BTreeMap::<usize, Vec3>::new();
-            for &(j, sign) in &incidences[i] {
-                let f = &self.faces[j];
-                for &(owner, [w, _]) in &f.weights {
-                    for (g, n) in blocks.entry(owner).or_default().iter_mut().zip(f.surface) {
-                        *g += sign * n * w;
-                    }
+        incidences
+    }
+
+    fn static_row(&self, incidents: &[(usize, f64)]) -> BTreeMap<usize, Vec3> {
+        let mut blocks = BTreeMap::<usize, Vec3>::new();
+        for &(j, sign) in incidents {
+            let f = &self.faces[j];
+            for &(owner, [w, _]) in &f.weights {
+                for (g, n) in blocks.entry(owner).or_default().iter_mut().zip(f.surface) {
+                    *g += sign * n * w;
                 }
             }
+        }
+        blocks
+    }
+
+    /// Unnormalized real-owner rows with all incident face terms coalesced.
+    pub(crate) fn static_rows(&self) -> Vec<BTreeMap<usize, Vec3>> {
+        let incidences = self.static_incidences();
+        parallel::map(self.cells.len(), |i| self.static_row(&incidences[i]))
+    }
+
+    /// Diagonal of the volume-weighted static Gram operator C^T V C.
+    pub fn gram_diagonal(
+        &self,
+        geometry: &SupportedGeometry3,
+        motion: &PrescribedCubicPolygonRates3,
+    ) -> Result<Vec<Vec3>, FitError3> {
+        self.check_motion(geometry, motion.polygon())?;
+        let incidences = self.static_incidences();
+        scatter::local(self.cells.len(), self.cells.len(), |i| {
             let volume = self.cells[i].0;
-            Ok(blocks
+            Ok(self
+                .static_row(&incidences[i])
                 .into_iter()
                 .map(|(owner, g)| {
                     let diagonal = std::array::from_fn(|k| {
@@ -405,8 +468,8 @@ impl MovingCubicFaceCurl3 {
         field_dual: &[Vec3],
         rate_dual: &[Vec3],
     ) -> Result<Vec<Vec3>, FitError3> {
-        self.check(geometry, motion, field_dual)?;
-        self.check(geometry, motion, rate_dual)?;
+        self.check(geometry, motion.polygon(), field_dual)?;
+        self.check(geometry, motion.polygon(), rate_dual)?;
         let adjusted = |i: usize| {
             let (volume, dilation) = self.cells[i];
             std::array::from_fn(|k| (field_dual[i][k] - dilation * rate_dual[i][k]) / volume)

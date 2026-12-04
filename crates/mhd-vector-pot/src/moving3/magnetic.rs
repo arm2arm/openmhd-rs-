@@ -1,0 +1,144 @@
+//! Bind the selected magnetic field and its geometry rate to one time side.
+use super::*;
+use crate::operators3::{MovingCubicFaceCurl3, MovingSharedFaceCurl3};
+use moving_mesh::three_d::operator_mesh::MetricRadius3;
+
+const CUBIC_RADIUS: MetricRadius3 = MetricRadius3::TwoAndAHalfWidths;
+
+enum Curl {
+    Quadratic(MovingSharedFaceCurl3),
+    Cubic {
+        op: MovingCubicFaceCurl3,
+        samples: Arc<SharedFaceCurl3>,
+    },
+}
+
+pub(super) struct MagneticStage {
+    curl: Curl,
+    pub(super) rates: PrescribedPolygonRates3,
+}
+
+impl MagneticStage {
+    pub(super) fn build(
+        support: &SupportedGeometry3,
+        velocity: &BTreeMap<CellId, Vec3>,
+        method: MagneticReconstruction3,
+    ) -> Result<(Self, Option<Self>)> {
+        if method == MagneticReconstruction3::PeriodicMetricCubic {
+            return Self::build_cubic(support, velocity);
+        }
+        let metric = method == MagneticReconstruction3::PeriodicMetric;
+        match PrescribedPolygonRates3::build(support, velocity) {
+            Ok(rates) => {
+                let op = if metric {
+                    MovingSharedFaceCurl3::assemble_metric(support, &rates)?
+                } else {
+                    MovingSharedFaceCurl3::assemble(support, &rates)?
+                };
+                Ok((
+                    Self {
+                        curl: Curl::Quadratic(op),
+                        rates,
+                    },
+                    None,
+                ))
+            }
+            Err(GeometryError3::InvalidTopology("non-simple moving periodic vertex"))
+                if metric && support.is_cartesian_product() =>
+            {
+                let tangent = |side| -> Result<_> {
+                    let departure = CartesianDeparture3::build(support, velocity, side)?;
+                    let rates = PrescribedPolygonRates3::from_cartesian_departure(
+                        support, velocity, &departure,
+                    )?;
+                    let op = MovingSharedFaceCurl3::assemble_cartesian_departure(
+                        support, &rates, &departure,
+                    )?;
+                    Ok(Self {
+                        curl: Curl::Quadratic(op),
+                        rates,
+                    })
+                };
+                Ok((
+                    tangent(DepartureSide3::Future)?,
+                    Some(tangent(DepartureSide3::Past)?),
+                ))
+            }
+            Err(error) => Err(error.into()),
+        }
+    }
+
+    fn build_cubic(
+        support: &SupportedGeometry3,
+        velocity: &BTreeMap<CellId, Vec3>,
+    ) -> Result<(Self, Option<Self>)> {
+        // The raw potential, gauge and gas fits keep their metric quadratic sampling.
+        let samples = Arc::new(SharedFaceCurl3::from_validated_metric(support.geometry())?);
+        let stage = |op, rates: PrescribedCubicPolygonRates3| Self {
+            curl: Curl::Cubic {
+                op,
+                samples: Arc::clone(&samples),
+            },
+            rates: rates.into_polygon(),
+        };
+        match PrescribedCubicPolygonRates3::build(support, velocity) {
+            Ok(rates) => {
+                let op = MovingCubicFaceCurl3::assemble(support, &rates, CUBIC_RADIUS)?;
+                Ok((stage(op, rates), None))
+            }
+            Err(GeometryError3::InvalidTopology("non-simple moving periodic vertex"))
+                if support.is_cartesian_product() =>
+            {
+                let tangent = |side| -> Result<_> {
+                    let departure = CubicCartesianDeparture3::build_cubic(support, velocity, side)?;
+                    let rates = PrescribedCubicPolygonRates3::from_cartesian_departure(
+                        support, velocity, &departure,
+                    )?;
+                    let op = MovingCubicFaceCurl3::assemble_cartesian_departure(
+                        support,
+                        &rates,
+                        &departure,
+                        CUBIC_RADIUS,
+                    )?;
+                    Ok(stage(op, rates))
+                };
+                Ok((
+                    tangent(DepartureSide3::Future)?,
+                    Some(tangent(DepartureSide3::Past)?),
+                ))
+            }
+            Err(error) => Err(error.into()),
+        }
+    }
+
+    pub(super) fn samples(&self) -> &SharedFaceCurl3 {
+        match &self.curl {
+            Curl::Quadratic(op) => op.field(),
+            Curl::Cubic { samples, .. } => samples,
+        }
+    }
+
+    pub(super) fn field(&self, support: &SupportedGeometry3, a: &[Vec3]) -> Result<Vec<Vec3>> {
+        Ok(match &self.curl {
+            Curl::Quadratic(op) => op.field().apply(a)?,
+            Curl::Cubic { op, .. } => op.apply_field(support, &self.rates, a)?,
+        })
+    }
+
+    pub(super) fn rate(&self, support: &SupportedGeometry3, a: &[Vec3]) -> Result<Vec<Vec3>> {
+        Ok(match &self.curl {
+            Curl::Quadratic(op) => op.apply(support, &self.rates, a)?,
+            Curl::Cubic { op, .. } => op.apply_rate(support, &self.rates, a)?,
+        })
+    }
+
+    pub(super) fn screen(&self, method: InductionCorrection3) -> Result<ScreenedCurl> {
+        match &self.curl {
+            Curl::Quadratic(op) => ScreenedCurl::new(op.field(), method),
+            Curl::Cubic { op, samples } => {
+                let volumes = samples.mesh().cells().iter().map(|c| c.volume).collect();
+                ScreenedCurl::from_rows(volumes, op.static_rows(), method)
+            }
+        }
+    }
+}

@@ -5,11 +5,13 @@ mod checkpoint;
 pub mod event;
 pub mod kinematic;
 pub mod ledger;
+mod magnetic;
 pub mod midpoint;
 mod projection;
 mod stage;
 mod time_reference;
-use crate::operators3::{MovingSharedFaceCurl3, SharedFaceCurl3};
+use crate::operators3::SharedFaceCurl3;
+use magnetic::MagneticStage;
 use mhd_core::{Conservative, IdealGas, cross, dot};
 use moving_mesh::parallel;
 use moving_mesh::three_d::kinetic::contact::KineticPeriodicIndex3;
@@ -61,6 +63,8 @@ pub enum MagneticReconstruction3 {
     Topological,
     /// Smooth metric support with analytic one-sided tangents at Cartesian splits.
     PeriodicMetric,
+    /// Two-and-a-half-width cubic Stokes reconstruction on the same periodic stages.
+    PeriodicMetricCubic,
 }
 
 /// Spatial traces used by the shared gas and completed-induction flux.
@@ -232,9 +236,8 @@ enum StepPhase {
 
 struct Epoch {
     support: SupportedGeometry3,
-    rates: PrescribedPolygonRates3,
-    op: MovingSharedFaceCurl3,
-    incoming: Option<(PrescribedPolygonRates3, MovingSharedFaceCurl3)>,
+    magnetic: MagneticStage,
+    incoming: Option<MagneticStage>,
     screen: ScreenedCurl,
     fits: Vec<CellFits>,
     face_fits: Option<CellAverageFaceFits>,
@@ -242,20 +245,18 @@ struct Epoch {
 
 struct StageGeometry<'a> {
     epoch: &'a Epoch,
-    rates: &'a PrescribedPolygonRates3,
-    op: &'a MovingSharedFaceCurl3,
+    magnetic: &'a MagneticStage,
 }
 
 impl Epoch {
     fn stage_geometry(&self, side: DepartureSide3) -> StageGeometry<'_> {
-        let (rates, op) = match (&self.incoming, side) {
-            (Some((rates, op)), DepartureSide3::Past) => (rates, op),
-            _ => (&self.rates, &self.op),
+        let magnetic = match (&self.incoming, side) {
+            (Some(incoming), DepartureSide3::Past) => incoming,
+            _ => &self.magnetic,
         };
         StageGeometry {
             epoch: self,
-            rates,
-            op,
+            magnetic,
         }
     }
 
@@ -278,8 +279,8 @@ impl Epoch {
         {
             return Err("face keys changed on smooth path".into());
         }
-        let a = &self.op.field().fits;
-        let b = &next.op.field().fits;
+        let a = &self.magnetic.samples().fits;
+        let b = &next.magnetic.samples().fits;
         if a.len() != b.len()
             || !a.iter().zip(b).all(|(a, b)| {
                 a.rings == b.rings
@@ -325,49 +326,19 @@ impl Epoch {
         velocity: &BTreeMap<CellId, Vec3>,
         methods: CoupledMethods3,
     ) -> Result<Self> {
-        let ordinary = PrescribedPolygonRates3::build(&support, velocity);
-        let ((rates, op), incoming) = match (methods.magnetic, ordinary) {
-            (MagneticReconstruction3::Topological, Ok(rates)) => {
-                let op = MovingSharedFaceCurl3::assemble(&support, &rates)?;
-                ((rates, op), None)
-            }
-            (MagneticReconstruction3::PeriodicMetric, Ok(rates)) => {
-                let op = MovingSharedFaceCurl3::assemble_metric(&support, &rates)?;
-                ((rates, op), None)
-            }
-            (
-                MagneticReconstruction3::PeriodicMetric,
-                Err(GeometryError3::InvalidTopology("non-simple moving periodic vertex")),
-            ) if support.is_cartesian_product() => {
-                let tangent = |side| -> Result<_> {
-                    let departure = CartesianDeparture3::build(&support, velocity, side)?;
-                    let rates = PrescribedPolygonRates3::from_cartesian_departure(
-                        &support, velocity, &departure,
-                    )?;
-                    let op = MovingSharedFaceCurl3::assemble_cartesian_departure(
-                        &support, &rates, &departure,
-                    )?;
-                    Ok((rates, op))
-                };
-                (
-                    tangent(DepartureSide3::Future)?,
-                    Some(tangent(DepartureSide3::Past)?),
-                )
-            }
-            (_, Err(error)) => return Err(error.into()),
-        };
-        let screen = ScreenedCurl::new(op.field(), methods.correction)?;
-        let mesh = op.field().mesh();
+        let (magnetic, incoming) = MagneticStage::build(&support, velocity, methods.magnetic)?;
+        let screen = magnetic.screen(methods.correction)?;
+        let sampler = magnetic.samples();
+        let mesh = sampler.mesh();
         let fits = parallel::map(mesh.cells().len(), |i| CellFits::build(mesh, i))
             .into_iter()
             .collect::<Result<_>>()?;
         let face_fits = (methods.face != FaceReconstruction3::LimitedLinear)
-            .then(|| CellAverageFaceFits::build(support.geometry(), &op.field().fits, methods.face))
+            .then(|| CellAverageFaceFits::build(support.geometry(), &sampler.fits, methods.face))
             .transpose()?;
         Ok(Self {
             support,
-            rates,
-            op,
+            magnetic,
             incoming,
             screen,
             fits,
@@ -804,12 +775,11 @@ impl PeriodicMhd3 {
     /// Inspect the current tangent update without advancing gas or geometry.
     pub fn induction_rate_diagnostics(&self) -> Result<InductionRateDiagnostics3> {
         let epoch = &self.epoch;
-        let op = epoch.op.field();
         let potential: Vec<_> = self.state.iter().map(|cell| cell.potential).collect();
-        let geometry = epoch.op.apply(&epoch.support, &epoch.rates, &potential)?;
-        let raw = op.apply(&self.staged.raw)?;
+        let geometry = epoch.magnetic.rate(&epoch.support, &potential)?;
+        let raw = epoch.magnetic.field(&epoch.support, &self.staged.raw)?;
         let (increment, solve) = epoch.screen.correction(&self.staged.defect, 1.)?;
-        let correction = op.apply(&increment)?;
+        let correction = epoch.magnetic.field(&epoch.support, &increment)?;
         let target = self
             .staged
             .defect
@@ -834,7 +804,7 @@ impl PeriodicMhd3 {
         }
         let baseline = self.induction_rate_diagnostics()?;
         let epoch = &self.epoch;
-        let op = epoch.op.field();
+        let op = epoch.magnetic.samples();
         let mesh = op.mesh();
         let potential: Vec<_> = self.state.iter().map(|cell| cell.potential).collect();
         let mut samples = Vec::with_capacity(potential.len());
@@ -888,7 +858,7 @@ impl PeriodicMhd3 {
             .zip(&transport)
             .map(|(row, &direction)| row.combine(direction))
             .collect();
-        let low_dissipation_raw = op.apply(&candidate)?;
+        let low_dissipation_raw = epoch.magnetic.field(&epoch.support, &candidate)?;
         let defect: Vec<_> = finite_volume
             .iter()
             .zip(baseline.geometry.iter().zip(&low_dissipation_raw))
@@ -896,7 +866,10 @@ impl PeriodicMhd3 {
             .collect();
         let (increment, low_dissipation_solve) = epoch.screen.correction(&defect, 1.)?;
         let curl = |term: fn(&RawPotentialRate3) -> Vec3| {
-            op.apply(&samples.iter().map(term).collect::<Vec<_>>())
+            epoch.magnetic.field(
+                &epoch.support,
+                &samples.iter().map(term).collect::<Vec<_>>(),
+            )
         };
         Ok(InductionDonorDiagnostics3 {
             baseline,
@@ -904,9 +877,9 @@ impl PeriodicMhd3 {
             electromotive: curl(|row| row.electromotive)?,
             distortion: curl(|row| row.distortion.map(|x| -x))?,
             baseline_transport: curl(|row| row.transport)?,
-            low_dissipation_transport: op.apply(&transport)?,
+            low_dissipation_transport: epoch.magnetic.field(&epoch.support, &transport)?,
             low_dissipation_raw,
-            low_dissipation_correction: op.apply(&increment)?,
+            low_dissipation_correction: epoch.magnetic.field(&epoch.support, &increment)?,
             finite_volume,
             low_dissipation_solve,
         })
@@ -1111,14 +1084,10 @@ impl PeriodicMhd3 {
     }
 
     fn field_on_epoch(&self, epoch: &Epoch) -> Result<Vec<Vec3>> {
-        let potential: Vec<_> = self.state.iter().map(|s| s.potential).collect();
-        Ok(epoch
-            .op
-            .field()
-            .apply(&potential)?
-            .into_iter()
-            .map(|v| add(v, self.model.mean_field))
-            .collect())
+        epoch.magnetic_field(
+            self.model.mean_field,
+            self.state.iter().map(|s| s.potential),
+        )
     }
 
     fn trial_stage(
@@ -1137,7 +1106,6 @@ impl PeriodicMhd3 {
         let old = &self.staged;
         let g = self.geometry();
         let end_g = end.support.geometry();
-        let op1 = end.op.field();
         let integrated = ledger::integrated_fluxes(
             sweep.faces().keys(),
             &old.face_flux,
@@ -1169,7 +1137,7 @@ impl PeriodicMhd3 {
                 (g.cells()[i].volume * self.field()[i][k] + delta[k + 5]) / c.volume
             }));
         }
-        let braw = op1.apply(&raw_a)?;
+        let braw = end.magnetic.field(&end.support, &raw_a)?;
         let endpoint_increment;
         let (correction, solve) = match increment {
             Some(pair) => pair,
@@ -1260,7 +1228,7 @@ impl PeriodicMhd3 {
         let g = self.geometry();
         let domain = g.domain();
         let old = &self.staged;
-        let old_motion = self.epoch.rates.cells_and_faces();
+        let old_motion = self.epoch.magnetic.rates.cells_and_faces();
         let end_g = end.support.geometry();
         let predictor_sweep = SharedSweeps3::euler(g, old_motion, end_g, dt)?;
         let predictor_increment = if FINITE_ENDPOINT {
@@ -1295,14 +1263,19 @@ impl PeriodicMhd3 {
             predicted.face_reconstruction_fallbacks,
         ];
         let cartesian_departure_sides = [
-            self.epoch.rates.departure_side(),
-            arrival.rates.departure_side(),
+            self.epoch.magnetic.rates.departure_side(),
+            arrival.magnetic.rates.departure_side(),
         ];
         if dt > predicted.timestep_limit {
             return Err("predictor CFL exceeded".into());
         }
-        let heun_sweep =
-            SharedSweeps3::heun(g, old_motion, end_g, arrival.rates.cells_and_faces(), dt)?;
+        let heun_sweep = SharedSweeps3::heun(
+            g,
+            old_motion,
+            end_g,
+            arrival.magnetic.rates.cells_and_faces(),
+            dt,
+        )?;
         let corrector_increment = if let Some((zp, _)) = predictor_increment {
             let (mut zh, solve) = end.screen.correction(&predicted.defect, 0.5 * dt)?;
             for (v, p) in zh.iter_mut().zip(zp) {
@@ -1679,6 +1652,15 @@ mod tests {
 
     #[test]
     fn metric_cartesian_root_uses_incoming_then_outgoing_curl() {
+        check_cartesian_root(MagneticReconstruction3::PeriodicMetric);
+    }
+
+    #[test]
+    fn cubic_cartesian_root_uses_incoming_then_outgoing_curl() {
+        check_cartesian_root(MagneticReconstruction3::PeriodicMetricCubic);
+    }
+
+    fn check_cartesian_root(magnetic: MagneticReconstruction3) {
         use moving_mesh::three_d::kinetic::clock::DyadicClock3;
 
         let domain = Domain3 {
@@ -1718,7 +1700,7 @@ mod tests {
             velocity.clone(),
             model,
             CoupledMethods3 {
-                magnetic: MagneticReconstruction3::PeriodicMetric,
+                magnetic,
                 ..CoupledMethods3::default()
             },
             initial,
@@ -1806,7 +1788,7 @@ mod tests {
         assert_eq!(metadata, b"periodic metric root");
         assert_eq!(restored.methods, sim.methods);
         assert_eq!(
-            restored.epoch.rates.departure_side(),
+            restored.epoch.magnetic.rates.departure_side(),
             Some(DepartureSide3::Future)
         );
         assert_eq!(restored.checkpoint_bytes(&metadata).unwrap(), saved);
@@ -1815,7 +1797,62 @@ mod tests {
             next.report.cartesian_departure_sides,
             [Some(DepartureSide3::Future), None]
         );
+        if magnetic == MagneticReconstruction3::PeriodicMetricCubic {
+            let end = branch.state();
+            let field_error = check_cubic_stage_field(&restored).max(check_cubic_stage_field(end));
+            let magnetic_energy = |state: &PeriodicMhd3| {
+                state
+                    .geometry()
+                    .cells()
+                    .iter()
+                    .zip(state.field())
+                    .map(|(c, &b)| 0.5 * c.volume * dot(b, b))
+                    .sum::<f64>()
+            };
+            let partition: f64 = [&incoming_step.report.corrector, &next.report.corrector]
+                .into_iter()
+                .flat_map(|stage| stage.magnetic_transfers.iter().flatten())
+                .sum();
+            let partition_error = (partition - magnetic_energy(end) + magnetic_energy(&sim)).abs();
+            assert!(partition_error < 1e-12);
+            println!(
+                "CUBIC_COUPLED_EVENT {error:.17e} {outgoing_error:.17e} {field_error:.17e} {partition_error:.17e}"
+            );
+        }
         assert_eq!(sim.time(), 0.);
+    }
+
+    fn check_cubic_stage_field(sim: &PeriodicMhd3) -> f64 {
+        use crate::operators3::{CubicFaceMoments3, periodic_metric_cubic_curl};
+        use moving_mesh::three_d::operator_mesh::{MetricRadius3, OperatorMesh3};
+
+        let g = sim.geometry();
+        let a: Vec<_> = sim.cells().iter().map(|c| c.potential).collect();
+        let mesh = OperatorMesh3::from_validated(g).unwrap();
+        let moments: Vec<_> = g
+            .faces()
+            .iter()
+            .map(|f| CubicFaceMoments3::from_face(f).unwrap())
+            .collect();
+        let expected =
+            periodic_metric_cubic_curl(&mesh, &moments, &a, MetricRadius3::TwoAndAHalfWidths)
+                .unwrap();
+        let quadratic = SharedFaceCurl3::from_validated_metric(g)
+            .unwrap()
+            .apply(&a)
+            .unwrap();
+        let error = |other: &[Vec3]| {
+            sim.field()
+                .iter()
+                .zip(other)
+                .flat_map(|(&stored, &reference)| sub(stored, add(reference, sim.model.mean_field)))
+                .map(f64::abs)
+                .fold(0., f64::max)
+        };
+        let field_error = error(&expected);
+        assert!(field_error < 1e-12, "cubic endpoint residual {field_error}");
+        assert!(error(&quadratic) > 1e-6);
+        field_error
     }
 
     #[test]

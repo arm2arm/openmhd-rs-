@@ -133,7 +133,7 @@ enum Selection<'a> {
     EventClock(u32),
     GeometryClock(u32),
     GeometryDeparture,
-    MetricEvent(u32, u8, bool),
+    MetricEvent(u32, u8, bool, MagneticReconstruction3),
     MetricCheckpoint {
         cap: u32,
         level: u8,
@@ -520,7 +520,13 @@ fn metric_event(
         DyadicClock3::new(sim.time(), limit, 1.)?
     };
     let duration = clock.stage(clock.ticks())?.elapsed_arg;
-    let profile = if checkpoint.is_some() {
+    let profile = if sim.magnetic_reconstruction() == MagneticReconstruction3::PeriodicMetricCubic {
+        if full_window {
+            "m2c-oblique-shared-face-cubic-event-window-v1"
+        } else {
+            "m2c-oblique-shared-face-cubic-event-step-v1"
+        }
+    } else if checkpoint.is_some() {
         "m2c-oblique-metric-event-checkpoint-v1"
     } else if full_window {
         "m2c-oblique-metric-event-window-v1"
@@ -879,7 +885,11 @@ fn run(
             face: FaceReconstruction3::CompactCellAverages,
             ..CoupledMethods3::default()
         },
-        Selection::MetricEvent(_, _, _) | Selection::MetricCheckpoint { .. } => CoupledMethods3 {
+        Selection::MetricEvent(_, _, _, magnetic) => CoupledMethods3 {
+            magnetic,
+            ..CoupledMethods3::default()
+        },
+        Selection::MetricCheckpoint { .. } => CoupledMethods3 {
             magnetic: MagneticReconstruction3::PeriodicMetric,
             ..CoupledMethods3::default()
         },
@@ -980,7 +990,7 @@ fn run(
                 |clock, limits| sim.plan_certified_event_indexed_witnesses(clock, limits),
             );
         }
-        Selection::MetricEvent(cap, level, full_window) => {
+        Selection::MetricEvent(cap, level, full_window, _) => {
             return metric_event(&mut out, &sim, wave, cap, level, full_window, None);
         }
         Selection::GeometryClock(_)
@@ -1196,10 +1206,19 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, Selection::GeometryDeparture)
             }
             [mode, wave, catalog, threads, count, level]
-                if matches!(mode.as_str(), "metric-event-step" | "metric-event-window") =>
+                if matches!(
+                    mode.as_str(),
+                    "metric-event-step" | "metric-event-window"
+                        | "shared-face-cubic-event-step" | "shared-face-cubic-event-window"
+                ) =>
             {
                 let (cap, level) = metric_window_args(count, level)?;
-                (wave, catalog, threads, Selection::MetricEvent(cap, level, mode == "metric-event-window"))
+                let magnetic = if mode.starts_with("shared-face-cubic-") {
+                    MagneticReconstruction3::PeriodicMetricCubic
+                } else {
+                    MagneticReconstruction3::PeriodicMetric
+                };
+                (wave, catalog, threads, Selection::MetricEvent(cap, level, mode.ends_with("-window"), magnetic))
             }
             [mode, wave, catalog, threads, count, level, output]
                 if mode == "metric-event-checkpoint" =>
@@ -1313,7 +1332,7 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, selection)
             }
             _ => return Err(
-                    "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1, induction-blended-cell-averages-v1, induction-wide-center-compact-jump-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Prefix the matched fixed travelling comparison with --sample-phase to record accepted-time mode data. Metric-event-step and metric-event-window take CAP_COUNT LEVEL. Metric-event-checkpoint takes CAP_COUNT LEVEL OUTPUT, and metric-event-resume takes CAP_COUNT LEVEL INPUT OUTPUT. Evolve-residual-segment-v1 takes CAP_COUNT STEPS OUTPUT, and resume-residual-segment-v1 takes CAP_COUNT STEPS INPUT OUTPUT. Calibrate-compact-cell-averages-v1 and calibrate-compact-cell-averages-residual-correction-v1 take CAP_COUNT STEPS. Prefix ordinary evolution, residual segments or compact calibration with --time-stages for wall-clock phases on stderr. Evolve-compact-cell-averages-boost-v1 takes CAP_COUNT BOOST"
+                    "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1, induction-blended-cell-averages-v1, induction-wide-center-compact-jump-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Prefix the matched fixed travelling comparison with --sample-phase to record accepted-time mode data. The metric-event and shared-face-cubic-event step and window modes take CAP_COUNT LEVEL. Metric-event-checkpoint takes CAP_COUNT LEVEL OUTPUT, and metric-event-resume takes CAP_COUNT LEVEL INPUT OUTPUT. Evolve-residual-segment-v1 takes CAP_COUNT STEPS OUTPUT, and resume-residual-segment-v1 takes CAP_COUNT STEPS INPUT OUTPUT. Calibrate-compact-cell-averages-v1 and calibrate-compact-cell-averages-residual-correction-v1 take CAP_COUNT STEPS. Prefix ordinary evolution, residual segments or compact calibration with --time-stages for wall-clock phases on stderr. Evolve-compact-cell-averages-boost-v1 takes CAP_COUNT BOOST"
                     .into(),
             ),
         };

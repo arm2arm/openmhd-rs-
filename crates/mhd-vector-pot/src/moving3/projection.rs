@@ -54,6 +54,14 @@ impl ScreenedCurl {
                 Ok(())
             },
         )?;
+        Self::from_rows(volumes, cell_rows, method)
+    }
+
+    pub(super) fn from_rows(
+        volumes: Vec<f64>,
+        cell_rows: Vec<BTreeMap<usize, Vec3>>,
+        method: InductionCorrection3,
+    ) -> Result<Self> {
         let mut diagonal = vec![[0.; 3]; volumes.len()];
         let mut incoming = vec![0; volumes.len()];
         let rows: Vec<Vec<_>> = cell_rows
@@ -239,6 +247,77 @@ mod tests {
     use super::*;
     use moving_mesh::parallel::{team_size, with_threads};
     use moving_mesh::three_d::fit::SampleKey3;
+
+    #[test]
+    fn cubic_screened_normal_residual_matches_face_actions() {
+        use crate::operators3::MovingCubicFaceCurl3;
+        use moving_mesh::three_d::operator_mesh::MetricRadius3;
+
+        let sites: Vec<_> = (0..27)
+            .map(|i| Generator3 {
+                id: SampleKey3::from_words(19, i as u64, Image3::ZERO).owner,
+                position: [i % 3, i / 3 % 3, i / 9].map(|j| [0.125, 0.4375, 0.8125][j]),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let velocity =
+            BTreeMap::from_iter(sites.iter().map(|g| (g.id, [g.position[1] / 8., 0., 0.])));
+        let mesh = HalfSpaceOracle3::try_supported_product(domain, &sites)
+            .unwrap()
+            .unwrap();
+        let (stage, _) = MagneticStage::build(
+            &mesh,
+            &velocity,
+            MagneticReconstruction3::PeriodicMetricCubic,
+        )
+        .unwrap();
+        let screen = stage.screen(InductionCorrection3::Screened).unwrap();
+        let root = CubicCartesianDeparture3::build_cubic(&mesh, &velocity, DepartureSide3::Future)
+            .unwrap();
+        let motion =
+            PrescribedCubicPolygonRates3::from_cartesian_departure(&mesh, &velocity, &root)
+                .unwrap();
+        let direct = MovingCubicFaceCurl3::assemble_cartesian_departure(
+            &mesh,
+            &motion,
+            &root,
+            MetricRadius3::TwoAndAHalfWidths,
+        )
+        .unwrap();
+        let target: Vec<_> = (0..sites.len())
+            .map(|i| std::array::from_fn(|k| ((7 * i + 11 * k + 1) % 19) as f64 / 16. - 9. / 16.))
+            .collect();
+        let dt = 1. / 32.;
+        let (z, solve) = screen.correction(&target, dt).unwrap();
+        let physical: Vec<_> = direct
+            .apply(&mesh, &motion, &z)
+            .unwrap()
+            .field
+            .into_iter()
+            .zip(&target)
+            .zip(mesh.geometry().cells())
+            .map(|((actual, &b), c)| axpy(actual, -dt, b).map(|x| c.volume * x))
+            .collect();
+        let zero = vec![[0.; 3]; sites.len()];
+        let mut defect = direct.transpose(&mesh, &motion, &physical, &zero).unwrap();
+        let diagonal = direct.gram_diagonal(&mesh, &motion).unwrap();
+        for ((r, d), x) in defect.iter_mut().zip(diagonal).zip(z) {
+            for k in 0..3 {
+                r[k] += d[k] * x[k];
+            }
+        }
+        let independent = inner(&defect, &defect).sqrt() / solve.rhs_norm;
+        println!(
+            "CUBIC_COUPLED_NORMAL {} {independent:.17e}",
+            solve.iterations
+        );
+        assert!(solve.iterations > 0 && independent <= 1e-9);
+    }
 
     #[test]
     fn screened_curl_parallel_solve_preserves_scatter_and_serial_words() {

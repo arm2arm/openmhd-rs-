@@ -402,6 +402,11 @@ impl PrescribedCubicPolygonRates3 {
         &self.polygon
     }
 
+    /// Retain the common polygon kinematics after assembling the cubic trace.
+    pub fn into_polygon(self) -> PrescribedPolygonRates3 {
+        self.polygon
+    }
+
     pub fn face(&self, face: FaceRef3) -> Result<&CubicPolygonMotion3, GeometryError3> {
         self.polygon.face(face)?;
         Ok(&self.cubic[face.index() as usize])
