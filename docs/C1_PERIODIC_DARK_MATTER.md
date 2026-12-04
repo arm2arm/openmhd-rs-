@@ -189,6 +189,12 @@ $512^3$ force grids. Each selection uses one eight-thread process. The
 registered matrix gives the finer grid a larger memory allocation.
 [Larger-box handoff and timing selections](../benchmarks/cosmology/c1_box64_tsc_handoff.json).
 
+Both handoffs reproduced all 262,144 IDs, masses, positions, peculiar
+velocities and canonical momenta exactly. The $256^3$ and $512^3$ runs each
+advanced one synchronized step to $a=65/4096$. Their end-to-end native
+commands took 16.14 and 69.63 seconds, including initialization and the two
+CSV writes. [Native handoffs, timings and particle snapshots](../tests/reference/c1_periodic_dark_matter/93b5123a49/box64-tsc-handoff/verification.json).
+
 The larger matched comparison uses the original three epochs and the same
 power, coherence and halo-count limits. Its integer Fourier edges are
 doubled to keep the original physical wavenumber bands in the doubled box.
