@@ -1,8 +1,9 @@
 //! Smooth periodic polygon derivatives with exact Voronoi vertex identities.
+use super::cubic_moments::{FanMotion, third_moments, triangle_edges_and_area};
 use super::moments::{Sum, add, cross, dot, norm, scale, sub};
 use super::{
     CartesianDeparture3, DepartureSide3, FaceRef3, GeometryEpoch3, GeometryError3, MotionRates3,
-    SupportedGeometry3, Tensor3, Vec3, VertexPlane3, prescribed_motion_rates3,
+    SharedFace3, SupportedGeometry3, Tensor3, Vec3, VertexPlane3, prescribed_motion_rates3,
 };
 use galaxy_types::CellId;
 use std::collections::BTreeMap;
@@ -40,6 +41,26 @@ impl PrescribedPolygonRates3 {
         s: &SupportedGeometry3,
         w: &BTreeMap<CellId, Vec3>,
     ) -> Result<Self, GeometryError3> {
+        let (rates, faces) = Self::smooth_face_rates(s, w, |_, face, _| Ok(face))?;
+        Ok(Self {
+            rates,
+            faces,
+            departure_side: None,
+        })
+    }
+
+    /// Compute each face's smooth vertex motion once. The extension adds
+    /// moments only for callers that require them.
+    fn smooth_face_rates<T: Send>(
+        s: &SupportedGeometry3,
+        w: &BTreeMap<CellId, Vec3>,
+        extend: impl Fn(
+            &SharedFace3,
+            PolygonMotion3,
+            Option<FanMotion<'_>>,
+        ) -> Result<T, GeometryError3>
+        + Sync,
+    ) -> Result<(MotionRates3, Vec<T>), GeometryError3> {
         let g = s.geometry();
         let rates = prescribed_motion_rates3(g, w, [0.; 3])
             .map_err(|_| GeometryError3::InvalidTopology("prescribed polygon velocities"))?;
@@ -59,10 +80,14 @@ impl PrescribedPolygonRates3 {
                 let f = &g.faces()[i];
                 let left = f.left as usize;
                 if rigid {
-                    return Ok(PolygonMotion3 {
-                        centroid_velocity: velocity[0],
-                        ..PolygonMotion3::default()
-                    });
+                    return extend(
+                        f,
+                        PolygonMotion3 {
+                            centroid_velocity: velocity[0],
+                            ..PolygonMotion3::default()
+                        },
+                        None,
+                    );
                 }
                 let plane_data = |p: VertexPlane3| {
                     let other = p.neighbour as usize;
@@ -154,18 +179,7 @@ impl PrescribedPolygonRates3 {
                     let v = [velocities[0], velocities[k], velocities[k + 1]];
                     // A fan retained by exact clipping can contain a triangle
                     // whose rounded centered vertices have zero signed area.
-                    let (u, l, q) = match &f.local_fan {
-                        Some(fan) => (
-                            fan.offsets[k],
-                            fan.offsets[k + 1],
-                            fan.triangle_areas[k - 1],
-                        ),
-                        None => {
-                            let u = sub(p[1], p[0]);
-                            let l = sub(p[2], p[0]);
-                            (u, l, 0.5 * dot(cross(u, l), f.normal))
-                        }
-                    };
+                    let (u, l, q) = triangle_edges_and_area(f, k, p);
                     let ds = scale(
                         add(cross(sub(v[1], v[0]), l), cross(u, sub(v[2], v[0]))),
                         0.5,
@@ -193,7 +207,8 @@ impl PrescribedPolygonRates3 {
                     }
                 }
                 let area_vector_rate = area_vector.map(Sum::get);
-                let centroid_velocity = add(velocity[left], first.map(|x| x.get() / f.area));
+                let relative_centroid_velocity = first.map(|x| x.get() / f.area);
+                let centroid_velocity = add(velocity[left], relative_centroid_velocity);
                 let covariance_rate: Tensor3 = std::array::from_fn(|i| {
                     std::array::from_fn(|j| {
                         (second[i][j].get() - area_rate.get() * f.covariance[i][j]) / f.area
@@ -207,21 +222,25 @@ impl PrescribedPolygonRates3 {
                 {
                     return Err(GeometryError3::Unrepresentable("moving face moments"));
                 }
-                Ok(PolygonMotion3 {
-                    area_vector_rate,
-                    centroid_velocity,
-                    covariance_rate,
-                    minimum_normalized_vertex_determinant: Some(det_min),
-                    exact_vertex_velocity_count,
-                })
+                extend(
+                    f,
+                    PolygonMotion3 {
+                        area_vector_rate,
+                        centroid_velocity,
+                        covariance_rate,
+                        minimum_normalized_vertex_determinant: Some(det_min),
+                        exact_vertex_velocity_count,
+                    },
+                    Some(FanMotion {
+                        velocities: &velocities,
+                        centroid_velocity: relative_centroid_velocity,
+                        area_rate: area_rate.get(),
+                    }),
+                )
             })
             .into_iter()
             .collect::<Result<Vec<_>, GeometryError3>>()?;
-        Ok(Self {
-            rates,
-            faces,
-            departure_side: None,
-        })
+        Ok((rates, faces))
     }
 
     /// Convert the positive rectangles' raw moment derivatives to the
@@ -294,6 +313,52 @@ impl PrescribedPolygonRates3 {
             faces,
             departure_side: Some(departure.side()),
         })
+    }
+}
+
+/// Surface-average third central moments and their physical time derivatives.
+#[derive(Clone, Copy, Debug)]
+pub struct CubicPolygonMotion3 {
+    pub third: [f64; 10],
+    pub third_rate: [f64; 10],
+}
+
+/// Smooth-branch polygon motion with the additional cubic surface moments.
+pub struct PrescribedCubicPolygonRates3 {
+    polygon: PrescribedPolygonRates3,
+    cubic: Vec<CubicPolygonMotion3>,
+}
+impl PrescribedCubicPolygonRates3 {
+    pub fn build(
+        geometry: &SupportedGeometry3,
+        velocities: &BTreeMap<CellId, Vec3>,
+    ) -> Result<Self, GeometryError3> {
+        let (rates, values) = PrescribedPolygonRates3::smooth_face_rates(
+            geometry,
+            velocities,
+            |face, motion, fan| {
+                let (third, third_rate) = third_moments(face, fan)?;
+                Ok((motion, CubicPolygonMotion3 { third, third_rate }))
+            },
+        )?;
+        let (faces, cubic) = values.into_iter().unzip();
+        Ok(Self {
+            polygon: PrescribedPolygonRates3 {
+                rates,
+                faces,
+                departure_side: None,
+            },
+            cubic,
+        })
+    }
+
+    pub fn polygon(&self) -> &PrescribedPolygonRates3 {
+        &self.polygon
+    }
+
+    pub fn face(&self, face: FaceRef3) -> Result<&CubicPolygonMotion3, GeometryError3> {
+        self.polygon.face(face)?;
+        Ok(&self.cubic[face.index() as usize])
     }
 }
 

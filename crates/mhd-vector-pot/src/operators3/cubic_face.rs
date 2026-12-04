@@ -7,7 +7,7 @@ use super::{
 use moving_mesh::{
     parallel,
     three_d::{
-        Boundary3, Tensor3, Vec3,
+        Boundary3, GeometryError3, SharedFace3, Tensor3, Vec3,
         fit::{CUBIC_TERMS3, FitError3},
         operator_mesh::{MetricRadius3, MetricSupport3, OperatorMesh3},
     },
@@ -22,7 +22,14 @@ pub struct CubicFaceMoments3 {
 }
 
 impl CubicFaceMoments3 {
-    fn validate_third(&self, normal: Vec3) -> Result<(), FitError3> {
+    pub fn from_face(face: &SharedFace3) -> Result<Self, GeometryError3> {
+        Ok(Self {
+            covariance: face.covariance,
+            third: face.central_third_moments()?,
+        })
+    }
+
+    pub(super) fn validate_third(&self, normal: Vec3) -> Result<(), FitError3> {
         if self.third.iter().any(|x| !x.is_finite()) {
             return Err(FitError3::InvalidSample);
         }
@@ -66,7 +73,7 @@ impl CubicFaceMoments3 {
         Ok(())
     }
 
-    fn basis(&self, d: Vec3) -> [f64; 20] {
+    pub(super) fn basis(&self, d: Vec3) -> [f64; 20] {
         let c = &self.covariance;
         let mut out = [0.; 20];
         out[..10].copy_from_slice(&face_basis(d, c));

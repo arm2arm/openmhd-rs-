@@ -6,6 +6,7 @@
 
 mod advance;
 mod clip;
+mod cubic_moments;
 mod exact;
 pub mod fit;
 pub mod kinetic;
@@ -35,5 +36,7 @@ pub use oracle::{
     OrientedFaceMomentRate3,
 };
 pub use oriented::OrientedFace3;
-pub use polygon_motion::{PolygonMotion3, PrescribedPolygonRates3};
+pub use polygon_motion::{
+    CubicPolygonMotion3, PolygonMotion3, PrescribedCubicPolygonRates3, PrescribedPolygonRates3,
+};
 pub use types::*;

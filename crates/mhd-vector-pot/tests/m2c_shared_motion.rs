@@ -1,7 +1,10 @@
 //! F5–F9 on the literal 27-generator map, with direct endpoint rebuilds.
-use mhd_vector_pot::operators3::{MovingSharedFaceCurl3, SharedFaceCurl3};
+use mhd_vector_pot::operators3::{
+    CubicFaceMoments3, MovingCubicFaceCurl3, MovingSharedFaceCurl3, SharedFaceCurl3,
+    periodic_metric_cubic_curl,
+};
 use moving_mesh::three_d::{
-    fit::{FitOrder3, SampleKey3},
+    fit::{CUBIC_TERMS3, FitError3, FitOrder3, SampleKey3},
     operator_mesh::{CellId, MetricRadius3, OperatorMesh3},
     *,
 };
@@ -394,4 +397,278 @@ fn compact_metric_shared_curl_preserves_the_periodic_mean_and_constant_potential
         .map(f64::abs)
         .fold(0., f64::max);
     assert!(error < 1e-12);
+}
+
+// Integrate independently in an anchored triangle chart and shift the
+// explicit monomial integrals to the face centroid.
+fn reference_third(face: &SharedFace3) -> [f64; 10] {
+    let displacement = |a: Vec3, b: Vec3| -> Vec3 { std::array::from_fn(|k| a[k] - b[k]) };
+    let p = face.polygon[0];
+    let d = displacement(p, face.centroid_offset);
+    let mut result = [0.; 10];
+    for edge in face.polygon[1..].windows(2) {
+        let u = displacement(edge[0], p);
+        let v = displacement(edge[1], p);
+        let cross = [
+            u[1] * v[2] - u[2] * v[1],
+            u[2] * v[0] - u[0] * v[2],
+            u[0] * v[1] - u[1] * v[0],
+        ];
+        let area = 0.5
+            * cross
+                .into_iter()
+                .zip(face.normal)
+                .map(|(x, n)| x * n)
+                .sum::<f64>();
+        assert!(area > 0.);
+        let z: Vec3 = std::array::from_fn(|k| u[k] + v[k]);
+        let second = |i: usize, j: usize| (u[i] * u[j] + v[i] * v[j] + z[i] * z[j]) / 12.;
+        for (sum, [i, j, k]) in result.iter_mut().zip(CUBIC_TERMS3) {
+            let third =
+                (2. * u[i] * u[j] * u[k] + 2. * v[i] * v[j] * v[k] + z[i] * z[j] * z[k]) / 30.;
+            let mixed = d[i] * second(j, k) + d[j] * second(i, k) + d[k] * second(i, j);
+            let linear = (d[i] * d[j] * z[k] + d[i] * d[k] * z[j] + d[j] * d[k] * z[i]) / 3.;
+            *sum += (area / face.area) * (d[i] * d[j] * d[k] + linear + mixed + third);
+        }
+    }
+    result
+}
+
+const CUBIC_HALVES: [f64; 5] = [1. / 512., 1. / 1024., 1. / 2048., 1. / 4096., 1. / 8192.];
+const CUBIC_RADIUS: MetricRadius3 = MetricRadius3::TwoAndAHalfWidths;
+
+#[test]
+fn cubic_polygon_rate_matches_independent_third_moments() {
+    let sites = jitter();
+    let center = geometry(&sites, 0.);
+    let base = center.geometry();
+    let supports = shape_branch(&center);
+    let motion = PrescribedCubicPolygonRates3::build(&center, &velocities(sites.len())).unwrap();
+    let mut predicted = Vec::new();
+    let mut nonzero: f64 = 0.;
+    let mut static_error: f64 = 0.;
+    for (i, face) in base.faces().iter().enumerate() {
+        let rate = motion.face(base.face_ref(i).unwrap()).unwrap();
+        let static_moments = CubicFaceMoments3::from_face(face).unwrap();
+        assert_eq!(static_moments.third, rate.third);
+        for (actual, expected) in rate.third.into_iter().zip(reference_third(face)) {
+            static_error = static_error.max((actual - expected).abs());
+        }
+        nonzero = nonzero.max(rate.third_rate.into_iter().map(f64::abs).fold(0., f64::max));
+        predicted.push(rate.third_rate);
+    }
+    println!("CUBIC_FACE_MOMENTS {:.17e} {:.17e}", static_error, nonzero);
+    assert!(static_error <= 1e-12 && nonzero > 1e-6);
+    let rebuild = |t| {
+        let endpoint = geometry(&sites, t);
+        assert_eq!(shape_branch(&endpoint), supports);
+        endpoint
+            .geometry()
+            .faces()
+            .iter()
+            .map(reference_third)
+            .collect::<Vec<_>>()
+    };
+    let errors = CUBIC_HALVES.map(|h| {
+        let lo = rebuild(-h);
+        let hi = rebuild(h);
+        let error = lo
+            .iter()
+            .flatten()
+            .zip(hi.iter().flatten())
+            .zip(predicted.iter().flatten())
+            .map(|((l, r), p)| ((r - l) / (2. * h) - p).abs())
+            .fold(0., f64::max);
+        println!("CUBIC_FACE_RATE {:.17e} {:.17e}", h, error);
+        error
+    });
+    assert!(
+        errors[4] <= 1e-7 && errors.windows(2).all(|p| p[0] > 3. * p[1]),
+        "{errors:?}"
+    );
+}
+
+fn independent_cubic_field(geometry: &ValidatedGeometry3, a: &[Vec3]) -> Vec<Vec3> {
+    let mesh = OperatorMesh3::from_validated(geometry).unwrap();
+    let moments = geometry
+        .faces()
+        .iter()
+        .map(|f| CubicFaceMoments3 {
+            covariance: f.covariance,
+            third: reference_third(f),
+        })
+        .collect::<Vec<_>>();
+    periodic_metric_cubic_curl(&mesh, &moments, a, CUBIC_RADIUS).unwrap()
+}
+
+#[test]
+fn cubic_stokes_rate_matches_rebuilt_endpoints() {
+    let sites = jitter();
+    let center = geometry(&sites, 0.);
+    let shape = shape_branch(&center);
+    let g = center.geometry();
+    let motion = PrescribedCubicPolygonRates3::build(&center, &velocities(sites.len())).unwrap();
+    let operator = MovingCubicFaceCurl3::assemble(&center, &motion, CUBIC_RADIUS).unwrap();
+    let fixed = (0..sites.len()).map(sample).collect::<Vec<_>>();
+    let at_center = operator.apply(&center, &motion, &fixed).unwrap();
+    let static_error = independent_cubic_field(g, &fixed)
+        .iter()
+        .flatten()
+        .zip(at_center.field.iter().flatten())
+        .map(|(a, b)| (a - b).abs())
+        .fold(0., f64::max);
+    println!("CUBIC_STOKES_FIELD {:.17e}", static_error);
+    assert!(static_error <= 1e-12);
+    let (a, adot) = transported(g, Some(motion.polygon().cells_and_faces()));
+    let derivative = operator
+        .apply(&center, &motion, &a)
+        .unwrap()
+        .fixed_sample_rate;
+    let sampling = operator.apply(&center, &motion, &adot).unwrap().field;
+    let transported_rate = derivative
+        .iter()
+        .zip(&sampling)
+        .map(|(a, b)| std::array::from_fn(|k| a[k] + b[k]))
+        .collect::<Vec<Vec3>>();
+    let rebuild = |t| {
+        let endpoint = geometry(&sites, t);
+        assert_eq!(shape_branch(&endpoint), shape);
+        let g = endpoint.geometry();
+        let (a, _) = transported(g, None);
+        (
+            independent_cubic_field(g, &fixed),
+            independent_cubic_field(g, &a),
+        )
+    };
+    let differences = CUBIC_HALVES.map(|h| {
+        let (fl, al) = rebuild(-h);
+        let (fr, ar) = rebuild(h);
+        let fixed = normalized_difference(h, &fl, &fr, &at_center.fixed_sample_rate);
+        let moving = normalized_difference(h, &al, &ar, &transported_rate);
+        println!(
+            "CUBIC_STOKES_RATE {:.17e} {:.17e} {:.17e} {:.17e} {:.17e}",
+            h, fixed.0, fixed.1, moving.0, moving.1
+        );
+        [fixed, moving]
+    });
+    for i in [0, 1] {
+        assert!(differences[4][i].0 <= 1e-7, "{differences:?}");
+        assert!(
+            differences
+                .windows(2)
+                .all(|p| p[1][i].0 <= (p[0][i].0 / 3.).max(32. * p[1][i].1)),
+            "{differences:?}"
+        );
+    }
+}
+
+#[test]
+fn cubic_stokes_preserves_mean_adjoint_and_epoch() {
+    let sites = jitter();
+    let n = sites.len();
+    let center = geometry(&sites, 0.);
+    let g = center.geometry();
+    let motion = PrescribedCubicPolygonRates3::build(&center, &velocities(n)).unwrap();
+    let operator = MovingCubicFaceCurl3::assemble(&center, &motion, CUBIC_RADIUS).unwrap();
+    let a: Vec<_> = (0..n).map(sample).collect();
+    let y: Vec<_> = (0..n).map(|i| sample((i + 3) % n)).collect();
+    let zeros = vec![[0.; 3]; n];
+    let evaluation = operator.apply(&center, &motion, &a).unwrap();
+    let constant = operator
+        .apply(&center, &motion, &vec![[2., -3., 5.]; n])
+        .unwrap();
+    let constant_error = constant
+        .field
+        .iter()
+        .chain(&constant.fixed_sample_rate)
+        .flatten()
+        .map(|x| x.abs())
+        .fold(0., f64::max);
+    let dot = |a: &[Vec3], b: &[Vec3]| -> f64 {
+        a.iter()
+            .flatten()
+            .zip(b.iter().flatten())
+            .map(|(x, y)| x * y)
+            .sum()
+    };
+    let mut adjoints = [0.; 2];
+    for (error, (value, by, dy)) in adjoints.iter_mut().zip([
+        (&evaluation.field, &y, &zeros),
+        (&evaluation.fixed_sample_rate, &zeros, &y),
+    ]) {
+        let t = operator.transpose(&center, &motion, by, dy).unwrap();
+        assert_eq!(t.len(), n);
+        let left = dot(value, &y);
+        let right = dot(&a, &t);
+        *error = (left - right).abs() / left.abs().max(right.abs()).max(1.);
+    }
+    let mut average = [0.; 3];
+    let mut derivative = [0.; 3];
+    for (i, cell) in g.cells().iter().enumerate() {
+        let rate = motion
+            .polygon()
+            .cells_and_faces()
+            .cell(g.cell_ref(i).unwrap())
+            .unwrap();
+        for k in 0..3 {
+            average[k] += cell.volume * evaluation.field[i][k];
+            derivative[k] += cell.volume * evaluation.fixed_sample_rate[i][k]
+                + rate.volume_rate * evaluation.field[i][k];
+        }
+    }
+    let conservation = average
+        .into_iter()
+        .chain(derivative)
+        .map(f64::abs)
+        .fold(0., f64::max);
+    println!(
+        "CUBIC_IDENTITIES {:.17e} {:.17e} {:.17e} {:.17e}",
+        adjoints[0], adjoints[1], conservation, constant_error
+    );
+    assert!(
+        adjoints
+            .into_iter()
+            .chain([conservation, constant_error])
+            .all(|x| x <= 1e-12)
+    );
+    let parallel = moving_mesh::parallel::with_threads(2, || operator.apply(&center, &motion, &a))
+        .unwrap()
+        .unwrap();
+    assert_eq!(parallel.field, evaluation.field);
+    assert_eq!(parallel.fixed_sample_rate, evaluation.fixed_sample_rate);
+    let other = geometry(&sites, 0.);
+    assert!(matches!(
+        operator.apply(&other, &motion, &a),
+        Err(FitError3::MotionMismatch)
+    ));
+    let reversed = velocities(n)
+        .into_iter()
+        .map(|(id, v)| (id, v.map(|x| -x)))
+        .collect();
+    let reversed = PrescribedCubicPolygonRates3::build(&center, &reversed).unwrap();
+    assert!(matches!(
+        operator.transpose(&center, &reversed, &y, &zeros),
+        Err(FitError3::MotionMismatch)
+    ));
+}
+
+#[test]
+fn cubic_stokes_rigid_self_images_cancel() {
+    let geometry = geometry(&[[0.5; 3]], 0.);
+    let velocities = [(id(0), [0.25, -0.5, 1.])].into_iter().collect();
+    let motion = PrescribedCubicPolygonRates3::build(&geometry, &velocities).unwrap();
+    for i in 0..geometry.geometry().faces().len() {
+        let face = geometry.geometry().face_ref(i).unwrap();
+        assert_eq!(motion.face(face).unwrap().third_rate, [0.; 10]);
+    }
+    let curl = MovingCubicFaceCurl3::assemble(&geometry, &motion, CUBIC_RADIUS).unwrap();
+    let values = [sample(0)];
+    let result = curl.apply(&geometry, &motion, &values).unwrap();
+    assert_eq!(result.field, [[0.; 3]]);
+    assert_eq!(result.fixed_sample_rate, [[0.; 3]]);
+    assert_eq!(
+        curl.transpose(&geometry, &motion, &values, &values)
+            .unwrap(),
+        [[0.; 3]]
+    );
 }

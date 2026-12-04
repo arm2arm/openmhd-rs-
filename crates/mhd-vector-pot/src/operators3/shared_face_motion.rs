@@ -6,7 +6,7 @@ use moving_mesh::three_d::{
 };
 use std::collections::BTreeMap;
 
-fn basis_rate(d: Vec3, v: Vec3, c: &Tensor3) -> [f64; 10] {
+pub(super) fn basis_rate(d: Vec3, v: Vec3, c: &Tensor3) -> [f64; 10] {
     let [x, y, z] = d;
     let [u, v, w] = v;
     [
