@@ -1,0 +1,62 @@
+{
+  "binary": "8e61b2ad34f02bae769d471c6a1321d5504fb912d95fc3a387c5121017380db0",
+  "c01_qualified": false,
+  "continuation": {
+    "native_seconds": 7200,
+    "outer_seconds": 7380,
+    "plan": {
+      "bytes": 8498,
+      "sha256": "785a53218c23a2744b10e4bdf300656f17a0a071039a479f2baa249c6ad4e672"
+    },
+    "same_program": true,
+    "same_runner": true,
+    "same_scientific_configuration": true,
+    "uuid": "2cc74d77-7ef6-4648-a1a7-791a788b75e6",
+    "verified_start": {
+      "inputs": "8895aef6c99e2bcf004b42a3dcd880d382bea44cf59b5f56e0094af0795fb2e7",
+      "observed_status": "pending",
+      "spec": "049495b7badc78a869ce699f318b918fbdd841dae3c869e2ce7a886f3b137d14",
+      "start_acknowledged": true,
+      "uuid": "2cc74d77-7ef6-4648-a1a7-791a788b75e6",
+      "workflow": "openmhd-c01-full-p28-walltime2h-88fdd85699e6.1"
+    },
+    "workflow": "openmhd-c01-full-p28-walltime2h-88fdd85699e6.1"
+  },
+  "original": {
+    "accepted_intervals": 146,
+    "native_receipt": {
+      "bytes": 9827,
+      "sha256": "c94da715ad079e91463ca642f53bb0ef1592030c4a3755132821c836894bece4"
+    },
+    "native_seconds": 1800,
+    "outer_seconds": 1980,
+    "partial_compressed": {
+      "bytes": 10265748,
+      "sha256": "c0440fad7c9492bbde7068210aea91228e9b0fb81610b4cf5f542148b9bf2a0b"
+    },
+    "partial_raw_bytes": 43858180,
+    "partial_raw_sha256": "63716d6a7dcd8d5489bfd0f4fc181aa7c97956f522a6fd09edae61b7e5ed4a58",
+    "returncode": null,
+    "scheduled_intervals": 319,
+    "timed_out": true,
+    "workflow": {
+      "inputs": "7ae2500dbd50b62141f4db24601eca9d4c1b7f4c89ebd901f87ba49950d67906",
+      "outputs": {
+        "result.json": {
+          "bytes": 8845,
+          "sha256": "06b2488e0b4848204fded516487dbd42977de4dac2aebb9df9660bee4b9fb4d5"
+        },
+        "stderr.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "spec": "27efa063a9a1deb08769c461eb2fa7647cd68c474c203477aa2841c71b633190",
+      "uuid": "b955a849-8eb0-428d-b293-3cfa155d0d2b",
+      "workflow": "openmhd-c01-full-p28-9205b68bddb634c0.1"
+    }
+  },
+  "schema": "openmhd-c01-topology-walltime-continuation-v1",
+  "source": "60a562b249c36aee221d9912dbec9ebd8e832320",
+  "verdict_at_release": "original timed out; continuation requires complete trace, original byte-prefix replay and independent review"
+}

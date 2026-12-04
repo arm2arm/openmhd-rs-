@@ -2,6 +2,17 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## M2c checkpoint (2026-12-04, scoped C01 qualification)
+
+The registered periodic uniform-state suite passed six smooth trajectories,
+six oblique face permutations and a 69-cell transient-face trajectory
+through all 319 intervals. The complete trajectory reproduced the original
+wall-time-limited prefix byte for byte. The independent topology review
+measured a maximum normalized uniform-state drift of $2.97\times10^{-15}$
+and a maximum relative swept-volume residual of $3.57\times10^{-15}$.
+The C02 full-period wave and deforming-mesh convergence gates remain open.
+[C01 scope and evidence](galaxy/M2C_C01_STAGE_REVIEW.md#scoped-c01-qualification).
+
 ## M2c checkpoint (2026-12-02, scoped F02 qualification)
 
 The named characteristic transport profile passed the 144 periodic sphere and

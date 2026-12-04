@@ -6,7 +6,8 @@ when a prescribed Voronoi mesh deforms and changes connectivity. The test
 includes a full transient-face path, smooth deformation and oblique-face
 exchange controls. The prepared level-8 path uses 69 cells and ends at
 $t=0.1$. Its initialization and input preparation have passed on REANA.
-C01 physical release remains gated on F02 and the scope of the coupled review.
+The physical release required the scoped F02 qualification and this coupled
+stage review.
 [Registered C01 gates](MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies) ·
 [Uniform gas and topology fixture](../../benchmarks/m2/events/COUPLED.md#c01-uniform-magnetized-gas-through-a-transient-face).
 
@@ -99,6 +100,77 @@ guard when comparing outcomes near this limit.
   [Stage records](../../crates/mhd-vector-pot/examples/support/event_branch.rs).
 
 The review supports the incremental/GCL design for the prescribed periodic
-C01 fixture. Evidence still needed for C01 includes passing F02, a
-matching binary/input checks at release and the actual uniform, smooth-deformation
-and oblique-face verdicts. The registered C02 wave campaign follows C01.
+C01 fixture. The six archived oblique permutations passed on
+`054d52864c`. Each checks the 210 oriented faces at both stages and
+replays a single face with eight nonzero exchange channels. The largest
+normalized analytic rate error was $1.11\times10^{-15}$.
+[Exact oblique workflow evidence](../../tests/reference/m2_event_stage_moments/054d52864c/oblique-face-exchange.json).
+
+The smooth uniform fixture records both stages through $t=0.1$ on the
+$4^3$ and $8^3$ moving product meshes. Its reviewer reconstructs the
+periodic volume and face geometry and replays the swept-volume, gas and
+induction ledgers from the accepted states. The C01 release required the
+F02 decision, matching binaries and inputs, and independent verdicts for
+the smooth and topology-changing uniform trajectories. The
+registered C02 wave campaign follows C01.
+[Smooth fixture and gates](../../benchmarks/m2/events/COUPLED.md#smooth-prescribed-deformation).
+
+## REANA preflight
+
+The frozen `6cc1ee1285` source passed workspace format and strict Clippy,
+release build and test discovery. The independent Python preflight imported
+the reviewer and resolved its five source files. The archive retains the
+three compiled programs, the six staged smooth selections and the prepared
+69-cell topology selection. The physical verdict follows the complete F02
+campaign. [Preflight and case manifest](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-smooth-preflight.json) ·
+[Build outputs and staged selections](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-smooth-preflight.tar.gz).
+
+All six oblique face permutations passed individually on this build. The
+receipt links the exact Rust selector and captured raw output to each
+workflow. [Control manifest](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-oblique-controls.json) ·
+[Workflow outputs](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-oblique-controls.tar.gz).
+
+## Topology run wall-time continuation
+
+The original 69-cell run reached 146 of its 319 planned intervals at the
+30-minute native limit. The wrapper retained 43,858,180 bytes of raw
+trajectory and recorded an incomplete native outcome. The separate two-hour
+continuation uses the exact same executable, runner and scientific inputs.
+Its closure requires the full trajectory to reproduce the original raw prefix
+byte for byte and pass a separate review. [Original timeout and verified continuation release](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-topology-walltime-continuation.json).
+
+## Scoped C01 qualification
+
+The six CFL-calibrated smooth trajectories and their independent reviews
+passed. They cover 80/160/320 accepted steps at 4³ and 160/320/640 at 8³.
+The largest normalized field or material drift was `4.42e-14` and the
+largest scaled gas-budget error was `2.59e-16`.
+
+The two-hour continuation reached time 0.1 in all 319 intervals and
+reproduced the original 43,858,180-byte partial stream exactly. Its
+independent review observed 122 positive stage incidences of the
+transient face, including both Heun incidences of the compulsory
+witness. Maximum normalized uniform-state drift was `2.97e-15`,
+the maximum relative swept-volume residual was `3.57e-15`, and the five
+scaled gas budgets were zero at the recorded precision.
+
+The closed decision qualifies the registered periodic uniform-state C01
+suite, including the six oblique exchanges. The publication joins the
+separately reviewed initial state with the two recorded topology stage
+sets. The retained original incomplete run and the passing continuation
+have distinct workflow identities. C02 wave convergence and full M2c
+validation remain open. [C01 decision](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-uniform-qualification.json) ·
+[Independent review and workflow evidence](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-uniform-campaign-evidence.tar.gz) ·
+[Complete topology trajectory](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-complete-topology-trace.gz)
+
+### Integrated source check
+
+The Linux build of `0acb61f` on Newton passed formatting, strict Clippy
+and release compilation. All six oblique exchanges and the CFL schedule
+control passed. The 69-cell initialization reproduced the archived trace
+byte for byte. The independent smooth-case reviewer passed the 80-step
+replay through time 0.1. Its maximum relative volume residual was
+$7.44\times10^{-15}$. Five recorded solver iteration counts differed from
+the archived replay. The largest scaled difference among the reported
+binary64 words was $8.27\times10^{-12}$.
+[Integration receipt](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-merged-source-control-0acb61f.json).
