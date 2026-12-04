@@ -37,7 +37,7 @@ impl ParticleMesh {
         }
         let cells = side.checked_pow(3).ok_or(Error::Allocation)?;
         // Check the largest individual buffer before planning the transforms.
-        std::alloc::Layout::array::<Vec3>(cells).map_err(|_| Error::Allocation)?;
+        std::alloc::Layout::array::<Complex64>(cells).map_err(|_| Error::Allocation)?;
         positive(box_length, "periodic comoving box length")?;
         positive(box_length.powi(3), "comoving box volume")?;
         let cell_width = positive(box_length / side as f64, "force cell width")?;
@@ -180,7 +180,7 @@ impl ParticleMesh {
         }
 
         let mut work = allocate(self.cells, zero)?;
-        let mut field = allocate(self.cells, [0.0; 3])?;
+        let mut long_range = allocate(particles.len(), [0.0; 3])?;
         for axis in 0..3 {
             self.spectral_force(&mass, &mut work, axis, coefficient);
             transform(
@@ -191,8 +191,17 @@ impl ParticleMesh {
                 &mut scratch,
                 &mut tile,
             );
-            for (cell, vector) in work.iter().zip(&mut field) {
-                vector[axis] = cell.re;
+            // Gather while this inverse transform is still in the work buffer.
+            // Every particle component sees its stencil in the same order.
+            let gather = |(force, stencil): (&mut Vec3, &[(usize, f64); N])| {
+                for &(index, weight) in stencil {
+                    force[axis] += weight * work[index].re;
+                }
+            };
+            if mhd_parallel::team_size() > 1 {
+                long_range.par_iter_mut().zip(&stencils).for_each(gather);
+            } else {
+                long_range.iter_mut().zip(&stencils).for_each(gather);
             }
         }
 
@@ -202,12 +211,7 @@ impl ParticleMesh {
             .map(|split| ShortRange::new(split, self.box_length, particles))
             .transpose()?;
         mhd_parallel::map(particles.len(), |i| {
-            let mut force = [0.0; 3];
-            for &(index, weight) in &stencils[i] {
-                for (value, g) in force.iter_mut().zip(field[index]) {
-                    *value += weight * g;
-                }
-            }
+            let mut force = long_range[i];
             if let Some(short) = &short {
                 for (value, g) in
                     force
@@ -265,19 +269,33 @@ impl ParticleMesh {
 
     fn spectral_force(&self, mass: &[Complex64], field: &mut [Complex64], axis: usize, scale: f64) {
         let n = self.side;
-        for (flat, value) in field.iter_mut().enumerate() {
-            let index = [flat % n, flat / n % n, flat / (n * n)];
-            let k = index.map(|i| self.wave_numbers[i]);
-            // An even mesh's Nyquist mode has no real spectral gradient along
-            // that axis. Retain its full magnitude in Poisson's denominator.
-            if k[axis] == 0.0 || (n % 2 == 0 && index[axis] == n / 2) {
-                *value = Complex64::new(0.0, 0.0);
-            } else {
-                let k2 = k.iter().map(|value| value * value).sum::<f64>();
-                // Input is mass per node. The inverse FFT is unnormalized,
-                // so converting the spectrum to density contributes 1/L³.
-                *value = Complex64::new(0.0, scale * (k[axis] / k2)) * mass[flat];
+        let fill = |(row, (mass, field)): (usize, (&[Complex64], &mut [Complex64]))| {
+            let (y, z) = (row % n, row / n);
+            for (x, (mass, value)) in mass.iter().zip(field).enumerate() {
+                let index = [x, y, z];
+                let k = index.map(|i| self.wave_numbers[i]);
+                // The even-mesh Nyquist mode contributes to Poisson's
+                // denominator and has zero gradient along its own axis.
+                if k[axis] == 0.0 || (n % 2 == 0 && index[axis] == n / 2) {
+                    *value = Complex64::new(0.0, 0.0);
+                } else {
+                    let k2 = k.iter().map(|value| value * value).sum::<f64>();
+                    // The inverse FFT is unnormalized. Input mass per
+                    // node contributes the 1/L³ factor in scale.
+                    *value = Complex64::new(0.0, scale * (k[axis] / k2)) * *mass;
+                }
             }
+        };
+        if mhd_parallel::team_size() > 1 {
+            mass.par_chunks_exact(n)
+                .zip(field.par_chunks_exact_mut(n))
+                .enumerate()
+                .for_each(fill);
+        } else {
+            mass.chunks_exact(n)
+                .zip(field.chunks_exact_mut(n))
+                .enumerate()
+                .for_each(fill);
         }
     }
 }

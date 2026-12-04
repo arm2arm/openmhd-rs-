@@ -155,6 +155,35 @@ fn matched_assignment_and_gather_have_zero_internal_net_force() {
 }
 
 #[test]
+fn parallel_force_gather_preserves_each_particle_component() {
+    let particles = [
+        particle(0, 0.3, [0.99, 0.2, 0.1], [0.0; 3], 1.0),
+        particle(1, 0.4, [0.01, 0.17, 0.19], [0.0; 3], 1.0),
+        particle(2, 0.7, [0.42, 0.51, 0.81], [0.0; 3], 1.0),
+    ];
+    for mesh in [
+        ParticleMesh::new(32, 1.0).unwrap(),
+        ParticleMesh::gaussian_split(32, 1.0, 0.01).unwrap(),
+        ParticleMesh::gaussian_split_tsc(32, 1.0, 0.01).unwrap(),
+    ] {
+        let serial = mesh.forces(&particles, 1.0).unwrap();
+        let parallel = mhd_parallel::with_threads(2, || mesh.forces(&particles, 1.0))
+            .unwrap()
+            .unwrap();
+        assert_eq!(
+            serial
+                .into_iter()
+                .map(|g| g.map(f64::to_bits))
+                .collect::<Vec<_>>(),
+            parallel
+                .into_iter()
+                .map(|g| g.map(f64::to_bits))
+                .collect::<Vec<_>>()
+        );
+    }
+}
+
+#[test]
 fn gaussian_split_resolves_a_softened_pair_across_the_periodic_seam() {
     let spline_radius = 1.0 / 64.0;
     let separation = 1.0 / 256.0;
