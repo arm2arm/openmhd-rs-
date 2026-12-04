@@ -177,6 +177,12 @@ registered halo counts require an evolved matched comparison. Initial
 generation has its own particle inventory, mass and unit checks.
 [Larger-box initial configuration](../benchmarks/cosmology/c1_box64_initial.json).
 
+REANA generated and imported all 262,144 dark-matter particles at $a=1/64$.
+The total particle mass and the background mass both equal 8,546,233.313097822
+in the registered code units. The evidence includes the original HDF5
+snapshot and its byte-pinned converted particle catalogue.
+[Verified larger-box initial state](../tests/reference/c1_periodic_dark_matter/d7369b84f4/gadget-initial-box64/verification.json).
+
 ### Early growth comparison
 
 Use the same initial particle words to measure where the discrepancy starts.

@@ -1,0 +1,295 @@
+{
+  "archive": {
+    "bytes": 23632036,
+    "members": {
+      "box64.json": {
+        "bytes": 492,
+        "sha256": "de3e85c0007308fc30a73fc7dffc7a4bf02a0af8c49c9b32737a7f3630d60f26"
+      },
+      "build.json": {
+        "bytes": 3910,
+        "sha256": "95f16d6b93178d7810a59bbcecda289c320a82e77c2b14d24b956767771f61ea"
+      },
+      "build/verified.json": {
+        "bytes": 5005,
+        "sha256": "7aa41555e6914061144120f9ac35479ab65572cc85227cd7f0cfed2e0a3477c3"
+      },
+      "c1_gadget_build.py": {
+        "bytes": 4689,
+        "sha256": "9cbbf0aac79bbfa603e2cecb6b27218f91b389afe36df2da2ff067a523fc2c6c"
+      },
+      "coordinator.py": {
+        "bytes": 8481,
+        "sha256": "39598ee2f5972f6ee52ecd0039d5bfb5c37704ff04801b7eb05250f65d950183"
+      },
+      "driver.py": {
+        "bytes": 3526,
+        "sha256": "b014fd5269b6c81291c592f66c869039d502cf33181fed4af4194a151672de9a"
+      },
+      "gadget_c1_box64.txt": {
+        "bytes": 2210,
+        "sha256": "da1efba70ffde7a80c6c0ed35a35571c145b8568d0b1b8f09a5c1fa57e7cb18a"
+      },
+      "gadget_snapshot.py": {
+        "bytes": 10097,
+        "sha256": "381d70aa9c8fdd87af26a5842f9e9bcbe2e9e632bfe7a8123fbb821692eee579"
+      },
+      "generation/inputs.json": {
+        "bytes": 2128,
+        "sha256": "bbd3280fc6f2e5083e0345c7b447ecb9a5ff4bd0742b3e31769f11863cd9cc5c"
+      },
+      "generation/outputs/gadget.log": {
+        "bytes": 10250,
+        "sha256": "3851bbbe14313fbbb0056b2cd8fdfd3847cdc2a3a28fec2a3d62fe0d05f06fbe"
+      },
+      "generation/outputs/initial.hdf5.gz": {
+        "bytes": 9506243,
+        "sha256": "62d24cd760f794c85985eddc2f0882e4291925d7dfd733ed761385be7a08513a"
+      },
+      "generation/outputs/initial.json": {
+        "bytes": 4664,
+        "sha256": "370e8b13826c160f9ac8667804e4bbadcf4041bdc2583f5a963ea2f9ef5903cb"
+      },
+      "generation/outputs/particles.csv.gz": {
+        "bytes": 14448429,
+        "sha256": "194585980695c8ef6431a841a4d5752f32a7ffa07b441df19eb0c649efdeb32b"
+      },
+      "generation/reana.yaml": {
+        "bytes": 1226,
+        "sha256": "2a440640f486d0f3d84741d711bf67c07a0692f83d773338c8432f469f22ce2e"
+      },
+      "generation/result.json": {
+        "bytes": 833,
+        "sha256": "f335a4c09cbc105c1aa321fa23cde89c6267338f438789b0485f8331c5702844"
+      },
+      "generation/terminal.json": {
+        "bytes": 201,
+        "sha256": "1caa33d4a48421e042db23ae47c22283a262b53352630cce73583c236f0f39f6"
+      },
+      "generation/verified-start.json": {
+        "bytes": 331,
+        "sha256": "6bda8db1c6c6ba232493d004628dc79eb7da50742d4690d062cc6189e2907312"
+      },
+      "import/inputs.json": {
+        "bytes": 1006,
+        "sha256": "f4d4d4522f6902af60c5d6739a992fc09e9bdc59d7316e917b7af60c5a973b73"
+      },
+      "import/outputs/import.json": {
+        "bytes": 381,
+        "sha256": "d785381073e41018c71edaf4105598bac7a00286663f06d8c88c2a3f2539a20e"
+      },
+      "import/reana.yaml": {
+        "bytes": 884,
+        "sha256": "621d4e08b0ca7ecda4b97a0067a0b6378ac8ae9c430d0909a340b10d43ba9e44"
+      },
+      "import/result.json": {
+        "bytes": 414,
+        "sha256": "1be828616e3a621e2a8390caaec5f7bb81f9e56e0f2ab5eb155e463a9e38f180"
+      },
+      "import/terminal.json": {
+        "bytes": 191,
+        "sha256": "5a03dbd5d909a8089968900f1a623735dfb4b574ac6537ce4686c61fa92e78ee"
+      },
+      "import/verified-start.json": {
+        "bytes": 326,
+        "sha256": "0181f791467f168bfc41fa9ddebb067817ffd60aa81665144f82adac85bf104e"
+      },
+      "initial-input.json": {
+        "bytes": 2659,
+        "sha256": "c8bdc395784ceeda99ff9c6f75667dceafa677df6bc7eda8f10009189a4b60c7"
+      },
+      "mpi_runtime.py": {
+        "bytes": 3088,
+        "sha256": "4ba26c451e1f925156f861ee89945e0fc29e1a33d395199efc99c501d9af3775"
+      },
+      "output_scale_factors.txt": {
+        "bytes": 22,
+        "sha256": "89b492dbe84f933c5e62ad5887e3625bebfaaccb403743714f1de3a7d645f5fb"
+      },
+      "packages.json": {
+        "bytes": 1719,
+        "sha256": "5f7142af462edadac9d3d63a50f2022e5f80a1a4ff96a4f2ae62185fc9bced5c"
+      }
+    },
+    "name": "initial-evidence.tar.gz",
+    "sha256": "cff2d58bc44e19d7c1442b273684e402ba39ab16b4cb2aff488f45edfe6c2c9a"
+  },
+  "matched_evolution": false,
+  "original_box": "1500bdac-3737-402e-979c-bbee81260b51",
+  "result": {
+    "command": {
+      "argv": [
+        "mpiexec",
+        "-n",
+        "1",
+        "./Gadget4",
+        "gadget_c1_box64.txt",
+        "6"
+      ],
+      "log": {
+        "bytes": 10250,
+        "sha256": "3851bbbe14313fbbb0056b2cd8fdfd3847cdc2a3a28fec2a3d62fe0d05f06fbe"
+      },
+      "returncode": 0
+    },
+    "compressed": {
+      "initial.hdf5.gz": {
+        "bytes": 9506243,
+        "sha256": "62d24cd760f794c85985eddc2f0882e4291925d7dfd733ed761385be7a08513a"
+      },
+      "particles.csv.gz": {
+        "bytes": 14448429,
+        "sha256": "194585980695c8ef6431a841a4d5752f32a7ffa07b441df19eb0c649efdeb32b"
+      }
+    },
+    "import": {
+      "background_mass": 8546233.313097822,
+      "gadget_commit": "c64a4a2dd3c95fc97f3c1efb4b7287599ea9ea4b",
+      "header": {
+        "box_length": 100.0,
+        "files": 1,
+        "gravitational_constant": 43.0187083681447,
+        "gravity_parameter": 0.0,
+        "hubble_today": 100.0,
+        "mass_table": [
+          0.0,
+          32.601292850867544
+        ],
+        "omega_lambda": 0.692,
+        "omega_m": 0.308,
+        "redshift": 63.0,
+        "scale_factor": 0.015625,
+        "totals": [
+          0,
+          262144
+        ],
+        "units": {
+          "HubbleParam": 0.678,
+          "UnitLength_in_cm": 3.085678e+24,
+          "UnitMass_in_g": 1.989e+43,
+          "UnitVelocity_in_cm_per_s": 100000.0
+        }
+      },
+      "input_velocity": "gadget-u",
+      "observed_mass": 8546233.313097822,
+      "output": {
+        "bytes": 35817620,
+        "sha256": "64f32d501533103653e1f7a5e3faa00b6315d86aae81e889f27d714e9a61224d"
+      },
+      "output_velocity": "peculiar=sqrt(a)*u",
+      "particles": 262144,
+      "schema": "openmhd-c1-gadget4-snapshot-v1",
+      "source_shards": {
+        "snapshot_ics_000.hdf5": {
+          "bytes": 13644664,
+          "particles": 262144,
+          "sha256": "6320653fbce034e18e0ddeb31b73f979038c6d4d92cd600d78e0763aa9b40191"
+        }
+      }
+    },
+    "input": {
+      "binary": {
+        "bytes": 736176,
+        "sha256": "0623e412aee7f4aa660a01d86ce3d7cd4ed31ee8c9666d85012d89cd370b8c6d"
+      },
+      "build": "aa62e801-6ccc-4aac-9831-c4514bd29d5a",
+      "commit": "c64a4a2dd3c95fc97f3c1efb4b7287599ea9ea4b",
+      "files": {
+        "Gadget4.gz": {
+          "bytes": 318230,
+          "sha256": "c271fe64c7b57da6ee0e099411f287cb103f31aceadf34d1e4a463e9213a8a53"
+        },
+        "box64.json": {
+          "bytes": 492,
+          "sha256": "de3e85c0007308fc30a73fc7dffc7a4bf02a0af8c49c9b32737a7f3630d60f26"
+        },
+        "build.json": {
+          "bytes": 3910,
+          "sha256": "95f16d6b93178d7810a59bbcecda289c320a82e77c2b14d24b956767771f61ea"
+        },
+        "c1_gadget_build.py": {
+          "bytes": 4689,
+          "sha256": "9cbbf0aac79bbfa603e2cecb6b27218f91b389afe36df2da2ff067a523fc2c6c"
+        },
+        "driver.py": {
+          "bytes": 3526,
+          "sha256": "b014fd5269b6c81291c592f66c869039d502cf33181fed4af4194a151672de9a"
+        },
+        "gadget_c1_box64.txt": {
+          "bytes": 2210,
+          "sha256": "da1efba70ffde7a80c6c0ed35a35571c145b8568d0b1b8f09a5c1fa57e7cb18a"
+        },
+        "gadget_snapshot.py": {
+          "bytes": 10097,
+          "sha256": "381d70aa9c8fdd87af26a5842f9e9bcbe2e9e632bfe7a8123fbb821692eee579"
+        },
+        "libfftw3-dev_3.3.8-2ubuntu8_amd64.deb": {
+          "bytes": 2100628,
+          "sha256": "176bf4e4544f06659718aa8c007ff8110fad4ae5c61deae5dd14020dc65dbe24"
+        },
+        "libfftw3-double3_3.3.8-2ubuntu8_amd64.deb": {
+          "bytes": 769900,
+          "sha256": "aaea681aa1bff2e6a16b3584d9957e2f6f7ae59a908e981c123a313e52459804"
+        },
+        "libgsl-dev_2.7.1+dfsg-3_amd64.deb": {
+          "bytes": 1256826,
+          "sha256": "fca43426d2e3de4bc0609cefffa2068bac4041de72a6e881b813822ddc30f482"
+        },
+        "libgsl27_2.7.1+dfsg-3_amd64.deb": {
+          "bytes": 1000076,
+          "sha256": "14e07c946852b43131246386676f23b8d8ad1b79222d74abb971fb03cd583d66"
+        },
+        "libgslcblas0_2.7.1+dfsg-3_amd64.deb": {
+          "bytes": 94412,
+          "sha256": "f470e79b49b45149a60204f8b837e0f639b19dcc623d025f65b64811eb95e1ac"
+        },
+        "mpi_runtime.py": {
+          "bytes": 3088,
+          "sha256": "4ba26c451e1f925156f861ee89945e0fc29e1a33d395199efc99c501d9af3775"
+        },
+        "output_scale_factors.txt": {
+          "bytes": 22,
+          "sha256": "89b492dbe84f933c5e62ad5887e3625bebfaaccb403743714f1de3a7d645f5fb"
+        },
+        "packages.json": {
+          "bytes": 1719,
+          "sha256": "5f7142af462edadac9d3d63a50f2022e5f80a1a4ff96a4f2ae62185fc9bced5c"
+        }
+      },
+      "geometry": {
+        "box_length": 100.0,
+        "parameter_file": "gadget_c1_box64.txt",
+        "particles": 262144,
+        "scale_factor": 0.015625
+      },
+      "import_workflow": "e9fb3e2e-5b53-44c2-9b99-a5184caddb09",
+      "source": "d7369b84f4b72e80660b5eb8e47b741cdd27c65b"
+    }
+  },
+  "schema": "openmhd-c1-box64-verified-initial-v1",
+  "source": "d7369b84f4b72e80660b5eb8e47b741cdd27c65b",
+  "workflow": {
+    "inputs": "bbd3280fc6f2e5083e0345c7b447ecb9a5ff4bd0742b3e31769f11863cd9cc5c",
+    "outputs": {
+      "gadget.log": {
+        "bytes": 10250,
+        "sha256": "3851bbbe14313fbbb0056b2cd8fdfd3847cdc2a3a28fec2a3d62fe0d05f06fbe"
+      },
+      "initial.hdf5.gz": {
+        "bytes": 9506243,
+        "sha256": "62d24cd760f794c85985eddc2f0882e4291925d7dfd733ed761385be7a08513a"
+      },
+      "initial.json": {
+        "bytes": 4664,
+        "sha256": "370e8b13826c160f9ac8667804e4bbadcf4041bdc2583f5a963ea2f9ef5903cb"
+      },
+      "particles.csv.gz": {
+        "bytes": 14448429,
+        "sha256": "194585980695c8ef6431a841a4d5752f32a7ffa07b441df19eb0c649efdeb32b"
+      }
+    },
+    "spec": "2a440640f486d0f3d84741d711bf67c07a0692f83d773338c8432f469f22ce2e",
+    "uuid": "b70f9b3d-9f13-4220-8231-cef539808ad1",
+    "workflow": "openmhd-c1-gadget-initial64-d7369b84f4.1"
+  }
+}
