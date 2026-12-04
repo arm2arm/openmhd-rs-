@@ -133,4 +133,14 @@ Two ranks with two threads each took 133.00 s, and four single-threaded
 ranks took 147.42 s.
 [Timings, corrected feature selection and comparison hashes](../tests/reference/m3_parallel/newton-slurm-validation/native-indexed-54b2837.json)
 
+Three paired four-rank runs compared root-only geometry export with
+full geometry assembly on every rank. Each pair produced identical
+`mesh.csv` and `ownership.csv` bytes. In the root-only run, only rank
+zero received and assembled the geometry in both epochs. The sum of
+reported received bytes across all four ranks fell by 72.65% on the
+6³ mesh, 71.79% on the 9³ mesh and 50.99% on the single-cell control
+with empty ranks. The full and root-only 9³ runs took 147.01 and
+148.17 seconds, respectively. Each mode ran once on one node.
+[Paired geometry, ownership and per-rank communication records](../tests/reference/m3_parallel/newton-slurm-validation/root-mesh-pairs-ca0c341.json)
+
 At 2,048 particles on one MPI rank, the seven-sample median force-kernel time fell from 87.77 ms on one thread to 5.50 ms on sixteen OpenMP threads. Rayon went from 87.89 ms to 5.57 ms. These are single-node direct-force measurements. [Timings and execution identities](../tests/reference/m3_parallel/newton-slurm-validation/native-gravity-15fd804.json)
