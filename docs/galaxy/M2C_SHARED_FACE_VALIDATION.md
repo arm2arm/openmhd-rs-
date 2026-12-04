@@ -73,3 +73,7 @@ All 24 native comparisons finished on the same frozen grids as their reference. 
 | xyz | Point | Metric | 0.528 | 47.86% |
 
 Each ladder fell short of the required order 1.8 and the 10% finest-error limit. All three measured divergence RMS values increased at both refinements in all eight ladders. The shared-face magnetic means and signed arithmetic-face budgets passed. The independent reduction reproduced every verdict from the retained arrays. The localized spatial gate remains open.
+
+### Arithmetic-face diagnostic on the analytic field
+
+Use the same six frozen reference packets and the same metric input words. Apply the independent arithmetic-face divergence to the analytic centroid field and to the independently integrated cell-average field in separate workflows. Add the same imposed mean. Record the signed sum, RMS and adjacent changes at each resolution. This checks how the divergence diagnostic behaves on the prescribed field sampled on these meshes. The original spatial verdict and its thresholds remain in force.
