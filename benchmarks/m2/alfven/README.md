@@ -1487,6 +1487,20 @@ cover the second window through $T/64$.
 [Standing 258-to-514-interval comparison](../../../tests/reference/m2c_oblique_wave/c02-deforming-standing-second-window-pair-20261204/verification.json) ·
 [Travelling 258-to-514-interval comparison](../../../tests/reference/m2c_oblique_wave/c02-deforming-travelling-second-window-pair-20261204/verification.json)
 
+### Third-window travelling coarse continuation
+
+The 258-interval travelling continuation advanced from $T/64$ to $3T/128$.
+Its independent review passed all 3,099 required face samples. The maximum
+scaled face-exchange error was $4.15\times10^{-16}$ and the maximum relative
+volume error was $4.29\times10^{-14}$. The original review workflow finished
+the numerical comparison and wrote the compact records. The workflow then
+failed at export because its input manifest omitted the splitting script.
+Both outputs were recovered from that same workflow and the compact file
+matched the byte count and SHA-256 recorded by the independent reviewer.
+The corrected exporter is included in the standing review and later
+refinements. Third-window refinement and full-period qualification remain
+open. [Original and recovered review evidence](../../../tests/reference/m2c_oblique_wave/c02-deforming-third-window-recovery-20261204/verification.json).
+
 The independent deforming reviewer can now propose vertices with a dual
 halfspace intersection. Exact arithmetic checks every halfspace and the
 closed face surface. If certification fails or the optional library is
