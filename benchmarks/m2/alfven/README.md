@@ -803,6 +803,15 @@ eight threads. The raw trace and sealed checkpoint verified on the
 alternate volume. The controller had aged out the task record by
 collection time. [Travelling restart and native output evidence](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-travelling-checkpoint-583-20261204/verification.json)
 
+Newton array 493 resumes these two fixed jittered waves from steps 589
+and 583. Each task allows up to 256 accepted steps on eight cores with
+32 GiB and a 12-hour Slurm limit. Both parent traces passed the stage-clock
+reader, and the compute-host preflights verified the original executable
+and loader. The shared reader also reproduced all 6,592,415 bytes of an
+archived 128-step period. The two native continuations write to node-local
+scratch and publish their checked outputs to the staged volume.
+[Continuation cases, preflights and Slurm submission](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-next-residual-lnnew26-20261204/verification.json)
+
 ![Measured magnetic error and phase lag for oblique Alfvén waves on fixed 3D meshes](../../../docs/images/m2c_moving/fixed-wave-residual-correction.png)
 
 The figure uses the archived numerical reports and harmonic fits.
