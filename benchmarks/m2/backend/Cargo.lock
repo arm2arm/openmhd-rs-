@@ -237,6 +237,7 @@ dependencies = [
  "mhd-io",
  "mhd-parallel",
  "rayon",
+ "smallvec",
 ]
 
 [[package]]
