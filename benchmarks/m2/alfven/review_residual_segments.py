@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 from evolution_inputs import require, sha, verify_selection
 from evolution_segments import invocation, verify_previous
-from review_evolution import measure, read, reference_positions, verify_capture, verify_parts
+from review_evolution import measure, period_workflows, read, reference_positions, verify_capture, verify_parts
 from stitch_residual_segments import receipt, stitch
 
 
@@ -45,9 +45,15 @@ def review_segment(directory, case, previous, raw):
     return (raw, stderr, checkpoint), native, origin, next_checkpoint
 
 
-def review(segments, workers):
+def review(segments, workers, *, slurm_from=None):
     require(segments, "at least one finished original segment workflow")
-    inputs = segments[0] / "inputs"
+    mixed = slurm_from is not None
+    require(not mixed or type(slurm_from) is int and 0 <= slurm_from < len(segments),
+            "first Slurm segment index")
+    if mixed:
+        from slurm_residual_segments import review_slurm_capture, slurm_identity
+
+    inputs = segments[0] if slurm_from == 0 else segments[0] / "inputs"
     case = read(inputs / "case.json")
     original, velocity = reference_positions(inputs, case)
     previous = None
@@ -55,11 +61,17 @@ def review(segments, workers):
     with TemporaryDirectory() as temporary:
         work = Path(temporary)
         for i, directory in enumerate(segments):
-            part, native, origin, previous = review_segment(directory, case, previous, work / f"{i:04d}.raw")
+            if mixed and i >= slurm_from:
+                part, native, origin = review_slurm_capture(directory, case, previous)
+                marker = receipt(part[1].read_bytes())
+                previous = dict(slurm=origin["slurm"], step=marker["last"], bytes=marker["size"], sha256=marker["digest"])
+            else:
+                part, native, origin, previous = review_segment(directory, case, previous, work / f"{i:04d}.raw")
             parts.append(part)
             receipts.append(native)
             origins.append(origin)
-        require(len({o["workflow"] for o in origins}) == len(segments), "distinct original segment UUIDs")
+        identifiers = {slurm_identity(o["slurm"]) if "slurm" in o else o["workflow"] for o in origins}
+        require(len(identifiers) == len(segments), "distinct original segment allocations")
         combined = work / "complete.raw"
         assembled = stitch(case, parts, combined)
         for proof, native in zip(assembled["segments"], receipts):
@@ -72,7 +84,11 @@ def review(segments, workers):
             shutil.copyfileobj(stream, dest)
         with zipped.open("rb") as stream:
             science = measure(stream, case, raw, original, velocity, workers)
-    return dict(schema="m2c-segmented-full-period-wave-v1", case=case, segments=origins, assembled=assembled, **science)
+    schema = "m2c-segmented-full-period-wave-v2" if mixed else "m2c-segmented-full-period-wave-v1"
+    report = dict(schema=schema, case=case, segments=origins, assembled=assembled, **science)
+    if mixed:
+        period_workflows(report)
+    return report
 
 
 if __name__ == "__main__":
@@ -80,8 +96,9 @@ if __name__ == "__main__":
     parser.add_argument("result", type=Path)
     parser.add_argument("segments", nargs="+", type=Path)
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--slurm-from", type=int, help="zero-based index of the first Slurm case directory")
     args = parser.parse_args()
-    report = review(args.segments, args.workers)
+    report = review(args.segments, args.workers, slurm_from=args.slurm_from)
     with args.result.open("x") as dest:
         json.dump(report, dest, sort_keys=True, indent=2, allow_nan=False)
         dest.write("\n")

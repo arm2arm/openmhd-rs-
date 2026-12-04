@@ -495,16 +495,29 @@ def review(inputs, outputs, workers, *, observe_cell=None):
 def period_workflows(report):
     if report["schema"] == "m2c-full-period-wave-v1":
         return [str(UUID(report["workflow"]))]
-    require(report["schema"] == "m2c-segmented-full-period-wave-v1"
+    mixed = report["schema"] == "m2c-segmented-full-period-wave-v2"
+    require((mixed or report["schema"] == "m2c-segmented-full-period-wave-v1")
             and evolution_profile(report["case"]) == COMPACT_RESIDUAL_CORRECTION, "full-period measurement schema")
+    if mixed:
+        from slurm_residual_segments import slurm_identity
+
     assembled = report["assembled"]
     segments, receipts = report["segments"], assembled["segments"]
     require(segments and len(segments) == len(receipts) == assembled["part_count"],
             "complete reviewed segment inventory")
     previous, first, time, parent = None, 0, 0., "-"
     ids = []
+    seen_slurm = False
     for i, (segment, receipt) in enumerate(zip(segments, receipts)):
-        uid = str(UUID(segment["workflow"]))
+        if "slurm" in segment:
+            require(mixed and "workflow" not in segment, "explicit Slurm segment origin")
+            uid = slurm_identity(segment["slurm"])
+            origin = dict(slurm=segment["slurm"])
+            seen_slurm = True
+        else:
+            require(not seen_slurm, "REANA segments precede the Slurm continuation")
+            uid = str(UUID(segment["workflow"]))
+            origin = dict(workflow=uid)
         request = segment["request"]
         last, stop = receipt["last"], receipt["time"]
         size, digest = receipt["size"], receipt["digest"]
@@ -518,10 +531,11 @@ def period_workflows(report):
                 and receipt["finished"] is final and time < stop <= END and (stop == END) is final
                 and 0 < count <= request["steps"] and (final or count == request["steps"]),
                 "contiguous reviewed checkpoint chain")
-        previous = dict(workflow=uid, step=last, bytes=size, sha256=digest)
+        previous = dict(**origin, step=last, bytes=size, sha256=digest)
         first, time, parent = last, stop, digest
         ids.append(uid)
-    require(assembled["final_time"] == time == report["final"]["time"] == END
+    require(mixed is seen_slurm and len(ids) == len(set(ids)) and
+            assembled["final_time"] == time == report["final"]["time"] == END
             and assembled["accepted_steps"] == first == report["final"]["step"]
             and assembled["final_checkpoint"] == parent, "reviewed checkpoint terminal endpoint")
     return ids
@@ -569,8 +583,13 @@ def ladder(rows):
     else:
         profile = {} if expected[6] is None else {"induction_transport": expected[6]}
     segmented = any(row["schema"] == "m2c-segmented-full-period-wave-v1" for row in rows)
-    schema = "m2c-full-period-wave-ladder-v2" if segmented else "m2c-full-period-wave-ladder-v1"
-    provenance = {"native_workflows": origins} if segmented else {"workflows": [r["workflow"] for r in rows]}
+    mixed = any(row["schema"] == "m2c-segmented-full-period-wave-v2" for row in rows)
+    if mixed:
+        schema, provenance = "m2c-full-period-wave-ladder-v3", {"native_origins": origins}
+    elif segmented:
+        schema, provenance = "m2c-full-period-wave-ladder-v2", {"native_workflows": origins}
+    else:
+        schema, provenance = "m2c-full-period-wave-ladder-v1", {"workflows": [r["workflow"] for r in rows]}
     return dict(schema=schema,wave=expected[0],mesh=expected[1],motion=expected[2],cap_per_axis=expected[3],
                 **provenance,
                 native_builds=[r["case"]["build"] for r in rows], source=rows[0]["case"]["source"],binary=rows[0]["case"]["binary"],

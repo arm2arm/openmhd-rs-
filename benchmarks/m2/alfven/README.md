@@ -918,6 +918,24 @@ REANA controls passed, including a replay of the report from the actual
 128-step period across two workflows.
 [Ladder controls and the original chain replay](../../../tests/reference/m2c_oblique_wave/c02-checkpoint-ladder-reader-20261203/verification.json)
 
+A mixed REANA and Slurm review now follows the same checkpoint chain.
+Pass the original workflow directories and the Newton case directories in
+order to `review_residual_segments.py`, with `--slurm-from` set to the
+zero-based index of the first Slurm case. The review verifies the Slurm
+submission, staged inputs, executable, runtime libraries and native output
+receipts. Each accepted checkpoint retains its producer's workflow or job
+identity. The spatial reducer applies the same convergence and error limits
+to the resulting period.
+
+On Newton, the original 47-step REANA segment and the 81-step Slurm
+continuation reproduced all 6,592,415 bytes of the $8^3$ travelling wave.
+Using the same reader and allocation, the mixed and REANA-only chains
+produced identical physical measurements and passed all six checks. One
+stage mean-field diagnostic differed from the archived REANA report by
+one binary64 ULP. The initial import failure, cross-platform comparison
+and five passing reader controls are recorded with the matched result.
+[Mixed-scheduler review and original receipts](../../../tests/reference/m2c_oblique_wave/c02-slurm-mixed-period-20261204/verification.json)
+
 ### Short runs for thread and resource calibration
 
 The coupled stages compute cell fits, gradients, limited traces and face
