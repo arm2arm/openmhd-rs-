@@ -221,6 +221,8 @@ For the cubic coupled selector, the raw quadratic fits use the fixed four-width 
 
 Using the original 27-owner trajectory, bracket the observed sample transition between $16/32768$ and $18/32768$. Rebuild the Voronoi mesh and four-width fit at each point, check exact vertex supports and bisect a changing sample key 14 times. Hold all sample values fixed. Require the largest scaled difference in the fitted value, gradient and Hessian to decrease by a factor exceeding 1000 and fall below $10^{-8}$. After this control and the original four controls pass, repeat the same nine case inputs with the repaired binary. The original nonpassing run remains part of the evidence.
 
+The cutoff control passed at owner index 16. The scaled jet difference fell from $4.77\times10^{-6}$ to $2.91\times10^{-10}$ in the final $3.73\times10^{-9}$ bracket. The four regression cases passed separately on the same rebuilt source. [Cutoff measurements and frozen control receipts](../../tests/reference/m2c_shared_face_localized/cubic-affine-donor-cutoff/verification.json).
+
 ### Cubic reconstruction at 2.25 cell widths
 
 Repeat the two point and two shared-face ladders on the original six frozen references. Set the metric radius to $R=(9/4)V^{1/3}$ to reduce the portion of the cutoff transition seen by each fit. The support test uses $R^3=729V/64$ in exact dyadic arithmetic. The twenty-term QR, weights, face moments and mean tests follow the 2.5-width comparison. No lower-order fallback is allowed. Require exact reproduction of the twenty lifted polynomial coefficients on the one-cell periodic control and verify its image inventory. A separate 2.5-width replay of both operators checks the earlier native output words.

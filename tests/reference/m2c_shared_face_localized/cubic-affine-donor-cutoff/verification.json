@@ -1,0 +1,66 @@
+{
+  "bracket_width": 3.725290298461914e-09,
+  "build": "ff015b2e-0ee6-4a77-acb9-295b30d5b718",
+  "control": "883bf9c5-9f67-49cb-98aa-dc13595137e4",
+  "evidence": {
+    "bytes": 10071,
+    "members": {
+      "build-verified.json": {
+        "bytes": 24369,
+        "sha256": "c48b4bb2439359f440daccca9f9eb45379475f5c301dc829a90ad3ecb025e708"
+      },
+      "controls/summary.json": {
+        "bytes": 9762,
+        "sha256": "af364d3c81140eb7f8f6e8e2aa3e455ca5509c9f8f3a1161506784b07d8c2d7a"
+      },
+      "selected/inputs.json": {
+        "bytes": 862,
+        "sha256": "0d329dacf2820d4290136c9c3019d3180a2e7b081e340b4889a0df39d6d375ae"
+      },
+      "selected/outputs/result.json": {
+        "bytes": 831,
+        "sha256": "0100d00de13fba1475617505011d73939789eaf38bd53e3587d26f0b5fa92a53"
+      },
+      "selected/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "selected/outputs/stdout.gz": {
+        "bytes": 240,
+        "sha256": "7d85cb2a75ff3e02f0d8e3ad1867764c904298a88e1d87aa3444dd7b2716adbe"
+      },
+      "selected/plan.json": {
+        "bytes": 963,
+        "sha256": "f0a34c4543ad0a82b084b56abdbfaee86b5f23c9f31d31bfce6a032376e19f69"
+      },
+      "selected/reana.yaml": {
+        "bytes": 885,
+        "sha256": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60"
+      },
+      "selected/result.json": {
+        "bytes": 692,
+        "sha256": "54f65e30137012322c16e83ae7ab847e4c07d178f199d15196cfe18f43ae234d"
+      },
+      "selected/terminal.json": {
+        "bytes": 233,
+        "sha256": "0d721dc7fd6e7f5a43a7d238a66ace0e6b989a9c13a6f5b482755fb31df53d2f"
+      },
+      "selected/verified-start.json": {
+        "bytes": 346,
+        "sha256": "e1f30528bfca58fb089535f47750e1432497688c6f8b2adb3ad2782e998d41a7"
+      }
+    },
+    "name": "cutoff-control-evidence.tar.gz",
+    "sha256": "a38650bdda532ee0be163d90e577d9bcae62f31b6b57c4eefe1b1a35812cc054"
+  },
+  "finest_jet_difference": 2.909459574072597e-10,
+  "initial_jet_difference": 4.7668259495635165e-06,
+  "original": {
+    "bytes": 46458,
+    "sha256": "69ec17f9c58ec57e8414e96f925cd215e4f0014e8be3bf49554e51d261547ef5"
+  },
+  "owner_index": 16,
+  "passed": true,
+  "source": "f16e8b317749785ba08d92f1e5e8c6416478c922",
+  "whole_affine_time_frame": false
+}
