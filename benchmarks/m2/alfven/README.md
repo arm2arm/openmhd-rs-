@@ -1428,6 +1428,16 @@ comparison input from 1,493,315 to 610,470 bytes. A separate three-part
 transfer verified complete reconstruction by digest.
 [Byte measurement, REANA controls and release evidence](../../../tests/reference/m2c_oblique_wave/c02-pair-records-b45b0bc0fe/verification.json)
 
+For the next checkpoint window, use the streaming transfer packer with
+4 MiB parts. It checks each original member while producing the gzip
+archive and reads one checked part at a time during staging. Two REANA
+controls verified the exact round trip and rejection of changed files.
+A separate REANA workflow restored an 8,389,385-byte prefix of the actual
+standing-wave trace and its metadata byte for byte through the existing
+archive reader. The three uploaded archive parts measured 4,194,304,
+4,194,304 and 9,490 bytes. [Streaming implementation](stream_review_input.py) ·
+[Controls and actual restored bytes](../../../tests/reference/m2c_review_transfer/streamed/verification.json)
+
 Both deforming waves passed their independent 256-to-512-step comparisons
 of the first checkpoint window. Each comparison covered 1,611,726
 face/time bins. The largest scaled absolute-net exchange difference,
