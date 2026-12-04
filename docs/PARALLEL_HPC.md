@@ -177,4 +177,10 @@ gathers. The initial paired launch stopped at the dynamic loader before
 either solver ran. The successful replay used the site's MPI library path.
 [Large batch comparison and original job receipts](../tests/reference/m3_parallel/newton-slurm-validation/root-batch-pair-31af044.json)
 
+The batched exporter also passed the full 13-case indexed replay on
+Newton. Every same-layout mesh and ownership file matched the original
+root-only exporter byte for byte. All 72 rank and epoch records confirmed
+that rank zero alone assembled the exported mesh.
+[Batched replay and artifact hashes](../tests/reference/m3_parallel/newton-slurm-validation/root-batch-replay-31af044.json)
+
 At 2,048 particles on one MPI rank, the seven-sample median force-kernel time fell from 87.77 ms on one thread to 5.50 ms on sixteen OpenMP threads. Rayon went from 87.89 ms to 5.57 ms. These are single-node direct-force measurements. [Timings and execution identities](../tests/reference/m3_parallel/newton-slurm-validation/native-gravity-15fd804.json)
