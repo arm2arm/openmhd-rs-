@@ -1808,6 +1808,17 @@ full-window workflows remain held. The full-window reader passed all
 four independently executed controls. [Measured steps, boost verdicts
 and reader receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-split-first-step-0019ab3b06/verification.json).
 
+Four ledger assemblies from the original traces reproduced the final
+frame-dependent gas update to $4.69\times10^{-14}$ per unit cell volume.
+The weighted corrector face-rate differences accounted for normalized
+momentum L1 differences of $1.11\times10^{-7}$ to $2.94\times10^{-7}$.
+The predictor and geometric-conservation contributions stayed below
+$2.26\times10^{-15}$. Each pair had 54 or 70 unmatched corrector faces.
+Their maximum area was $1.76\times10^{-23}$ and their direct momentum
+contribution stayed below $1.25\times10^{-26}$. These measurements
+localize the discrepancy to the fluxes on faces shared by both frames.
+[Gas flux decomposition and read-only workflow receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-split-flux-9ebf2979ac/verification.json).
+
 The coupled build passed the three exact controls, including first-step
 restart and the original Cartesian root. The independent physical reader
 passed its import and rejects a trajectory that loses the deformation
