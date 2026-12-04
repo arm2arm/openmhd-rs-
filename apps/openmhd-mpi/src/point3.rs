@@ -1,7 +1,7 @@
 //! Cell-owned point reconstruction and independent diagnostics on one periodic epoch.
 use crate::{MpiLayout, Result};
 use mhd_io::{Decoder, Encoder};
-use mhd_parallel::layout::Layout;
+use mhd_parallel::{halo::HaloPlan, layout::Layout};
 use mhd_vector_pot::operators3::{
     MovingPointCurl3, curvature_corrected_field, independent_divergence, recover,
     skew_face_divergence, trace,
@@ -35,8 +35,8 @@ fn reconstruct(
     ])
 }
 
-/// Each operation owns its ordered accumulation. Exchanging finished columns
-/// lets the existing library supply exactly the same stencils and signed sums.
+/// Each operation owns its ordered accumulation. The sparse layout delivers
+/// the finished columns to the CSV writer.
 fn operations<const N: usize>(
     layout: &MpiLayout<'_>,
     reference: bool,
@@ -50,7 +50,7 @@ fn operations<const N: usize>(
             .collect::<std::result::Result<_, _>>()?);
     }
     let owners: Vec<_> = (0..count).map(|i| i % layout.ranks().get()).collect();
-    let packets = layout.packets(&owners, |i| {
+    let encode = |i| {
         let rows = evaluate(i).map_err(|e| e.to_string())?;
         let mut e = Encoder::new();
         e.usize(rows.len());
@@ -58,20 +58,37 @@ fn operations<const N: usize>(
             e.floats(&row);
         }
         Ok(e.finish())
-    })?;
-    let mut profiles = Vec::with_capacity(count);
-    for packet in packets {
-        let mut d = Decoder::new(&packet);
-        if d.count(8 * N)? != cells {
-            return Err("point operator returned a different cell count".into());
-        }
-        let rows = (0..cells)
-            .map(|_| d.floats())
-            .collect::<std::result::Result<_, _>>()?;
-        d.finish()?;
-        profiles.push(rows);
+    };
+    let packets = if layout.sparse_halos() {
+        layout.packets_to_root(&owners, encode)?.unwrap_or_default()
+    } else {
+        layout.packets(&owners, encode)?
+    };
+    let profiles = packets
+        .into_iter()
+        .map(|packet| {
+            let mut d = Decoder::new(&packet);
+            if d.count(8 * N)? != cells {
+                return Err("point operator returned a different cell count".into());
+            }
+            let rows = (0..cells)
+                .map(|_| d.floats())
+                .collect::<std::result::Result<_, _>>()?;
+            d.finish()?;
+            Ok(rows)
+        })
+        .collect::<Result<_>>();
+    if layout.sparse_halos() {
+        let agreed = layout.agree(if profiles.is_ok() {
+            b"valid point profiles"
+        } else {
+            b"invalid point profiles"
+        });
+        let rows = profiles?;
+        agreed?;
+        return Ok(rows);
     }
-    Ok(profiles)
+    profiles
 }
 
 pub struct PointFields<'a> {
@@ -86,30 +103,56 @@ impl PointFields<'_> {
     pub fn record(&self, layout: &MpiLayout<'_>, reference: bool) -> Result<Vec<u8>> {
         let mesh = OperatorMesh3::from_validated(self.geometry)?;
         let n = mesh.cells().len();
-        let linear = layout
-            .team
-            .install(|| {
-                moving_mesh::parallel::map_indexed(n, NonZeroUsize::MIN, |i| {
-                    mesh.fit(i, FitOrder3::Linear)
-                })
-            })
-            .into_iter()
-            .collect::<std::result::Result<Vec<_>, _>>()?;
-        let point = |i: usize| reconstruct(&mesh, &linear[i], i, self.potential, self.mean);
+        let divergence_owners = 3.min(layout.ranks().get());
+        let linear = if layout.rank() < divergence_owners {
+            Some(
+                layout
+                    .team
+                    .install(|| {
+                        moving_mesh::parallel::map_indexed(n, NonZeroUsize::MIN, |i| {
+                            mesh.fit(i, FitOrder3::Linear)
+                        })
+                    })
+                    .into_iter()
+                    .collect::<std::result::Result<Vec<_>, _>>()?,
+            )
+        } else {
+            None
+        };
+        let point = |i: usize| {
+            let owned;
+            let fit = if let Some(linear) = &linear {
+                &linear[i]
+            } else {
+                owned = mesh.fit(i, FitOrder3::Linear)?;
+                &owned
+            };
+            reconstruct(&mesh, fit, i, self.potential, self.mean)
+        };
         let jets: Vec<_> = if reference {
             (0..n).map(point).collect::<std::result::Result<_, _>>()?
         } else {
-            layout.rows(self.owners, |i| point(i).map_err(|e| e.to_string()))?
+            let plan = HaloPlan::new(
+                self.owners.to_vec(),
+                (0..n).flat_map(|i| (0..divergence_owners).map(move |rank| (i, rank))),
+            )?;
+            layout
+                .halo_rows("point3-reconstruction", &plan, |i| {
+                    point(i).map_err(|e| e.to_string())
+                })?
+                .into_values()
+                .collect()
         };
 
         let divergences = operations(layout, reference, 3, n, |profile| {
+            let linear = linear.as_ref().ok_or(FitError3::InvalidSample)?;
             let offset = [0, 4, 9][profile];
             let field: Vec<Vec3> = jets
                 .iter()
                 .map(|r| [r[offset], r[offset + 1], r[offset + 2]])
                 .collect();
-            let div = independent_divergence(&mesh, &field, &linear)?;
-            let skew = skew_face_divergence(&mesh, &field, &linear)?;
+            let div = independent_divergence(&mesh, &field, linear)?;
+            let skew = skew_face_divergence(&mesh, &field, linear)?;
             Ok((0..n)
                 .map(|i| {
                     [
@@ -121,15 +164,24 @@ impl PointFields<'_> {
                 })
                 .collect())
         })?;
-        let moving = layout
-            .team
-            .install(|| MovingPointCurl3::assemble(self.geometry, self.motion))?;
-        let (curl, tangent) = moving.operators(self.geometry, self.motion)?;
+        let moving = if layout.rank() < 6 {
+            Some(
+                layout
+                    .team
+                    .install(|| MovingPointCurl3::assemble(self.geometry, self.motion))?,
+            )
+        } else {
+            None
+        };
         let volumes: Vec<_> = mesh.cells().iter().map(|c| c.volume).collect();
         let dual: Vec<Vec3> = (0..n)
             .map(|i| std::array::from_fn(|k| (((7 * i + 11 * k + 1) % 23) as f64 - 11.) / 16.))
             .collect();
         let maps = operations(layout, reference, 6, n, |task| {
+            let (curl, tangent) = moving
+                .as_ref()
+                .ok_or(FitError3::InvalidSample)?
+                .operators(self.geometry, self.motion)?;
             let op = [curl, tangent][task / 3];
             match task % 3 {
                 0 => op.apply(self.potential),

@@ -1,6 +1,6 @@
 //! Numerical records for the static and smooth-branch 3D operators.
 use crate::{MpiLayout, Result};
-use mhd_parallel::{layout::Layout, partition::Partition};
+use mhd_parallel::{halo::HaloPlan, layout::Layout, partition::Partition};
 use mhd_vector_pot::{
     auxiliary3::{SmoothVelocity3, VelocitySample3},
     operators3::{MovingSharedFaceCurl3, SharedFaceCurl3},
@@ -80,7 +80,11 @@ impl Fields<'_, '_> {
                 .iter()
                 .map(|c| self.partition.owner(c.generator.id.entity()))
                 .collect::<std::result::Result<Vec<_>, _>>()?;
-            self.layout.rows(&owners, aux)?
+            let plan = HaloPlan::new(owners, (0..cells.len()).map(|i| (i, 0)))?;
+            self.layout
+                .halo_rows("auxiliary-interpolation", &plan, aux)?
+                .into_values()
+                .collect()
         };
         let tangent = if let Some(s) = self.support {
             let velocity: BTreeMap<_, _> = cells

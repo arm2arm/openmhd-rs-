@@ -308,7 +308,7 @@ def main():
         out = "epoch-"+str(rep)
         args = launch.copy()
         rank_paths = []
-        if c.get("indexed"):
+        if c.get("indexed") or c.get("rank_stderr"):
             # Dedicated files keep each rank's timing and work records intact.
             if launch[0] == "srun":
                 args.append(f"--error=stderr-{rep}-%t")
@@ -355,6 +355,27 @@ def main():
         if rep==0:
             Path("output.tar.gz").write_bytes(archive(directory))
         sample = dict(wall_seconds=sec,ranks=sorted(stats,key=lambda x:x["rank"]))
+        if c.get("rank_stderr"):
+            sample["rank_stderr_sha256"] = {name: sha(raw) for name, raw in rank_stderr.items()}
+            if c["family"] == "field3" and not c["reference"]:
+                stages = {"auxiliary-interpolation": 1}
+                if c.get("points"):
+                    stages["point3-reconstruction"] = 3
+                records = {stage: {} for stage in stages}
+                mode = c.get("halo", "sparse")
+                pattern = (r"openmhd-halo rank=(\d+) stage=(\S+) mode=(\S+) calls=(\d+) "
+                           r"payload_bytes=(\d+) full_bytes=(\d+)")
+                for rank, stage, actual, calls, payload, full in re.findall(pattern, stderr.decode()):
+                    if stage in stages:
+                        rank, payload, full = int(rank), int(payload), int(full)
+                        require(rank not in records[stage] and actual == mode and int(calls) == 1,
+                                "one declared MPI diagnostic exchange per rank")
+                        expected = full if mode == "full" or rank < stages[stage] else 0
+                        require(payload == expected, "MPI diagnostic rows delivered only to consumers")
+                        records[stage][rank] = dict(payload=payload, full=full)
+                require(all(set(rows) == set(range(c["ranks"])) for rows in records.values()),
+                        "all MPI diagnostic exchange records")
+                sample["diagnostic_halos"] = records
         if c.get("indexed"):
             timings = {}
             for match in re.finditer(r"openmhd-indexed-mesh rank=(\d+) epoch=(\d+) tessellation_seconds=([\d.]+)",

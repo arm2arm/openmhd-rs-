@@ -97,6 +97,15 @@ def cases_for(suite):
         mesh = [dict(case, label=case.get("label", f"indexed-n{case['n']}"))
                 for case in indexed_mesh().values()]
         gravity = {}
+    elif suite == "field-operators":
+        mesh = [fixed(label, ranks, threads, reference, rank_stderr=True, **options)
+                for label in ("moving-curl3", "curl-flux3", "point-curl3")
+                for ranks, threads, reference, options in (
+                    (1, 1, True, {}), (2, 2, False, {}), (4, 1, False, {}),
+                    (4, 1, False, {"halo": "full"}))]
+        mesh.extend(fixed("point-curl3", 8, 1, rank_stderr=True, **options)
+                    for options in ({}, {"halo": "full"}, {"reverse": True}))
+        gravity = {}
     elif suite == "hybrid":
         mesh, gravity = strong(), {}
     else:
@@ -515,7 +524,7 @@ def main():
     stage = cli.add_parser("prepare")
     stage.add_argument("run", type=Path)
     stage.add_argument("suite", choices=("canary", "mesh", "mesh-calibration", "indexed-geometry",
-                                         "hybrid", "gravity", "analysis"))
+                                         "field-operators", "hybrid", "gravity", "analysis"))
     check = cli.add_parser("check")
     check.add_argument("run", type=Path)
     start = cli.add_parser("submit")

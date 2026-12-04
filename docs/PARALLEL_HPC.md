@@ -127,6 +127,14 @@ The build job checks formatting and strict Clippy, compiles each selected execut
 
 Select `indexed-geometry` to replay the registered MPI geometry matrix on Slurm. The 6³ and 9³ periodic meshes cover prescribed deformation and periodic crossings. Other cases exercise reversed generator order, empty rank ownership and the legacy geometry driver. The suite opts into Cargo's `moving-mesh/large-geometry-budget` feature, as in the original REANA build. The independent reduction requires byte-identical scientific output for every layout against its family's serial reference. Each Slurm task writes rank-specific stderr files so the runner can verify both tessellation timings for every rank. [Registered cases](../reana/m3/mpi_matrix.py) · [Independent reduction](../reana/m3/mpi_reduce.py)
 
+Select `field-operators` to compare sparse and complete exchange for the
+static, moving shared-face and point-sampled magnetic diagnostic files.
+Only rank zero needs the auxiliary interpolation rows and finished point
+operator columns. The ranks that evaluate the three divergence profiles
+receive the reconstructed field. The suite checks all declared receivers
+and compares the CSV files byte for byte with the serial reference through
+eight ranks, including a reversed point-sampled input.
+
 The manually dispatched GitHub workflow requires a protected default branch, a site-approved self-hosted submit runner in the `newton-slurm` group, and the `newton-benchmarks` environment. Restrict the runner group to the default-branch workflow and configure its site variables in that environment. The workflow waits for the numerical verdict and uploads the result and scheduler IDs. [GitHub workflow](../.github/workflows/slurm-benchmarks.yml) · [Slurm job arrays](https://slurm.schedmd.com/job_array.html).
 
 ### Newton validation on Rocky Linux 9.9
