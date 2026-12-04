@@ -148,6 +148,12 @@ def check_source(run, plan, names=None):
                 "staged source or input changed: " + str(name))
 
 
+def build_features(plan, name):
+    if plan["suite"] == "indexed-geometry" and name == "openmhd-mpi":
+        return ["moving-mesh/large-geometry-budget"]
+    return []
+
+
 def reuse_build(run, prior, plan, configuration):
     old_plan = load(prior)
     old_config = read(prior / "submission/configuration.json")
@@ -164,7 +170,9 @@ def reuse_build(run, prior, plan, configuration):
     target = run / "build"
     target.mkdir()
     for name in sorted(names):
-        require(pin(source / name) == receipt["binaries"][name]["file"], "reused compiled executable")
+        binary = receipt["binaries"][name]
+        require(binary.get("features", []) == build_features(plan, name)
+                and pin(source / name) == binary["file"], "reused compiled executable and features")
         shutil.copy2(source / name, target / name)
     require(pin(source / "logs/commands.log") == receipt["log"], "reused build log")
     (target / "logs").mkdir()
@@ -275,11 +283,13 @@ def build(run, plan, env):
         builds["gravity-kernel"] = (source / GRAVITY / "Cargo.toml", build_dir / "gravity-target")
     for name, (manifest, target) in builds.items():
         options = ["--manifest-path", str(manifest)]
+        features = build_features(plan, name)
+        compile_options = ["--features", ",".join(features)] if features else []
         selected = dict(env, CARGO_TARGET_DIR=str(target), CARGO_BUILD_JOBS=os.environ["SLURM_CPUS_PER_TASK"])
         command(["cargo", "fmt", *options, "--all", "--", "--check"], logs, selected)
-        command(["cargo", "clippy", *options, "--release", "--all-targets", "--locked", "--",
+        command(["cargo", "clippy", *options, *compile_options, "--release", "--all-targets", "--locked", "--",
                  "-D", "warnings"], logs, selected)
-        command(["cargo", "build", *options, "--release", "--locked"], logs, selected)
+        command(["cargo", "build", *options, *compile_options, "--release", "--locked"], logs, selected)
         dest = build_dir / name
         if name == "openmhd-mpi":
             shutil.copyfile(target / "release" / name, dest)
@@ -291,7 +301,7 @@ def build(run, plan, env):
                      "-o", str(dest)], logs, env)
         linked = subprocess.check_output(["ldd", str(dest)], env=env, text=True)
         require("libmpi" in linked and "not found" not in linked, "site MPI dynamic linkage")
-        binaries[name] = dict(file=pin(dest), libraries=linked)
+        binaries[name] = dict(file=pin(dest), libraries=linked, features=features)
     write(build_dir / "receipt.json", dict(job_id=os.environ["SLURM_JOB_ID"], source=plan["source"],
                                            archive=plan["source_archive"], binaries=binaries,
                                            compiler=subprocess.check_output(["rustc", "-Vv"], env=env, text=True),
@@ -316,7 +326,9 @@ def execute_case(run, plan, group_index, env):
     require(built["source"] == plan["source"] and built["archive"] == plan["source_archive"], "case build source")
     name = "openmhd-mpi" if row["kind"] == "hybrid" else "gravity-kernel"
     binary = build_dir / name
-    require(pin(binary) == built["binaries"][name]["file"], "Slurm build binary")
+    binary_receipt = built["binaries"][name]
+    require(pin(binary) == binary_receipt["file"]
+            and binary_receipt.get("features", []) == build_features(plan, name), "Slurm build binary and features")
     os.link(binary, folder / name)
     case.update(source=plan["source"], parent=built["job_id"])
     if row["kind"] == "hybrid":
