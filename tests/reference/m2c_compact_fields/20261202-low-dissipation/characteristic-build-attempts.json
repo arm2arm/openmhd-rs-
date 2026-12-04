@@ -1,0 +1,114 @@
+{
+  "attempts": [
+    {
+      "commands": [
+        {
+          "argv": [
+            "cargo",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "returncode": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "cargo",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--all-features",
+            "--locked",
+            "--offline",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "returncode": 101,
+          "sha256": "f2b1103406749d38875f685fee7ee7e60e73a7a2522c7e24498c37d94a9a4b0f"
+        }
+      ],
+      "diagnostics": [
+        "error: repeating `Vec::with_capacity` using `vec![x; n]`, which does not retain capacity",
+        "error: repeating `Vec::with_capacity` using `vec![x; n]`, which does not retain capacity",
+        "error: could not compile `moving-mesh` (lib) due to 2 previous errors"
+      ],
+      "logs": {
+        "build-0.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "build-1.log": {
+          "bytes": 3716,
+          "sha256": "f2b1103406749d38875f685fee7ee7e60e73a7a2522c7e24498c37d94a9a4b0f"
+        }
+      },
+      "numerical_cases_released": false,
+      "source": "3c704e4a43045322286047c52c2e3ef9459ad4c5",
+      "workflow": {
+        "id": "c6f498fd-dcd0-47f8-bd8b-e07fbe500849",
+        "name": "openmhd-f02-characteristic-build-3c704e4a43",
+        "status": "failed",
+        "version": 1,
+        "workflow": "openmhd-f02-characteristic-build-3c704e4a43.1"
+      }
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "cargo",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "returncode": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "cargo",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--all-features",
+            "--locked",
+            "--offline",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "returncode": 101,
+          "sha256": "e9986efc486a9de0e3a8f7f1c8de6fd56c0465cba29279e4cb89213431c8ddf7"
+        }
+      ],
+      "diagnostics": [
+        "error: field `covariance` is never read",
+        "error: could not compile `mhd-vector-pot` (example \"m2c-characteristic-box\") due to 1 previous error"
+      ],
+      "logs": {
+        "build-0.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "build-1.log": {
+          "bytes": 3878,
+          "sha256": "e9986efc486a9de0e3a8f7f1c8de6fd56c0465cba29279e4cb89213431c8ddf7"
+        }
+      },
+      "numerical_cases_released": false,
+      "source": "b0b53382705900bb8f504ec3c4a46d43cd7ce84f",
+      "workflow": {
+        "id": "e29c286f-c926-4a8e-96df-5765cc863d27",
+        "name": "openmhd-f02-characteristic-build-b0b5338270",
+        "status": "failed",
+        "version": 1,
+        "workflow": "openmhd-f02-characteristic-build-b0b5338270.1"
+      }
+    }
+  ],
+  "f02_qualified": false
+}

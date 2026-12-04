@@ -1,0 +1,59 @@
+{
+  "cases": {
+    "test_m2c_compact_transport.CompactTransportTests.test_compact_driver_rejects_imposed_mean_before_native_launch": {
+      "inputs": "4278a2827d09519d5c0c23db24fe78989bd9b892282fbc22ff539c95ccb8ce67",
+      "outputs": {
+        "unittest.log": {
+          "bytes": 279,
+          "sha256": "1776edc19710891e4d362d29e42e84d1d9616b81284684d2dac302f6daa6f782"
+        }
+      },
+      "spec": "fbd40b6187df35cdbc3416da42e93004627516543c7ac80644fce3efc34113a2",
+      "uuid": "649bdc31-6e29-4a9c-887e-cf20ddd78f8d",
+      "workflow": "openmhd-f02-characteristic-compat-d8b749389a24.1"
+    },
+    "test_m2c_compact_transport.CompactTransportTests.test_failed_real_entry_retains_the_native_artifact_and_cannot_pass_offline": {
+      "inputs": "0c690922c345a39a5b1b24259df4cb019240f0569ab400e195e4781a8dec3850",
+      "outputs": {
+        "unittest.log": {
+          "bytes": 305,
+          "sha256": "5224a7144fa62bc5e4516ec46eb2e8db65ed3d3957d2048e8be7dede443b7b7b"
+        }
+      },
+      "spec": "3a0b78e047a0bc7c8cc2970935c17ae52e5a4bcbf2d61218f5c4d9d4e5b059a8",
+      "uuid": "70db36b0-819b-4191-a748-9fd54de55ba7",
+      "workflow": "openmhd-f02-characteristic-compat-2e33001d70fd.1"
+    }
+  },
+  "f02_qualified": false,
+  "observed": {
+    "649bdc31-6e29-4a9c-887e-cf20ddd78f8d": {
+      "terminal": {
+        "id": "649bdc31-6e29-4a9c-887e-cf20ddd78f8d",
+        "name": "openmhd-f02-characteristic-compat-d8b749389a24",
+        "status": "finished",
+        "version": 1,
+        "workflow": "openmhd-f02-characteristic-compat-d8b749389a24.1"
+      },
+      "unittest_log": {
+        "bytes": 279,
+        "sha256": "1776edc19710891e4d362d29e42e84d1d9616b81284684d2dac302f6daa6f782"
+      }
+    },
+    "70db36b0-819b-4191-a748-9fd54de55ba7": {
+      "terminal": {
+        "id": "70db36b0-819b-4191-a748-9fd54de55ba7",
+        "name": "openmhd-f02-characteristic-compat-2e33001d70fd",
+        "status": "finished",
+        "version": 1,
+        "workflow": "openmhd-f02-characteristic-compat-2e33001d70fd.1"
+      },
+      "unittest_log": {
+        "bytes": 305,
+        "sha256": "5224a7144fa62bc5e4516ec46eb2e8db65ed3d3957d2048e8be7dede443b7b7b"
+      }
+    }
+  },
+  "passed": true,
+  "source": "c3887037aa0369abea82a084f0c7e14d19ca580c"
+}

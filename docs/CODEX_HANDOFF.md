@@ -2,6 +2,33 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## M2c checkpoint (2026-12-02, scoped F02 qualification)
+
+The named characteristic transport profile passed the 144 periodic sphere and
+tube crossings and all 48 three-resolution comparisons. The 130 new native
+runs have separate independent reviews, and the 14 carried results retain
+their original identities. Conservative sphere orders are 3.008–3.183. All 36
+tube families show strict decrease on both refinements. The scope is
+periodic prescribed kinematic transport. C01 follows with six smooth
+uniform trajectories and the 69-cell topology-changing trajectory.
+[Scoped decision](../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-qualification.json) · [Original and revised campaigns](../benchmarks/m2/advection/COMPACT_FIELDS.md).
+
+## M2c checkpoint (2026-12-02, compact-field transport)
+
+F02 ran the 144 independent low-dissipation crossings released after PR #72.
+Independent reviewers verified 25 passing tube ladders, one passing rigid regular sphere ladder and
+nine failing sphere ladders. Thirteen ladders are incomplete. Eleven finest deforming evolutions
+reached the two-hour walltime boundary without the registered endpoint.
+Stationary replays of nine original endpoints locate the rigid sphere error
+in the curl and the largest finest fixed and deforming errors in transport.
+The independent spline pullback and cubic curl give orders 2.457 and 2.519
+at a fractional displacement on one fixed and one prescribed-shear mesh
+family. Fitting one cubic per cell raises these orders to 2.903 and 3.044 and
+cuts the 32³ reconstruction time from about 35 s to 7 s. The trajectory and
+full F02 sphere and tube campaign remain open.
+C01 follows F02. [Campaign evidence and diagnostics](../benchmarks/m2/advection/COMPACT_FIELDS.md#measured-f02-campaign) ·
+[Coupled-stage review](galaxy/M2C_C01_STAGE_REVIEW.md).
+
 ## M2c checkpoint (2026-11-30, prescribed transport validation)
 
 The registered M02 periodic mesh-motion gate passed six shear trajectories and 54 transient-face paths. The opt-in low-dissipation F01 profile passed 57 controls and 15 complete three-resolution comparisons. Four additional Cartesian comparisons passed their separately registered roundoff diagnostic. Five finest deforming crossings reached the original walltime limit and have same-input continuations. F01 qualification remains open. [M02 scope](../tests/reference/m2_prescribed_motion/20261129-m02.json) · [F01 measurements and recovery](../benchmarks/m2/advection/LOW_DISSIPATION_POINT.md).

@@ -104,4 +104,461 @@ REANA passed all nine preparation controls, then staged and independently checke
 
 On 1 December 2026 the owner recorded both registered F02 prerequisites for this candidate. F01 is satisfied within the scope of the separately named qualification `openmhd-f01-periodic-kinematic-low-dissipation-v1`. The incremental/GCL design prerequisite is delimited to the kinematic one-box path. That path moves centroid point potentials with two Heun stages on a fresh periodic tessellation and carries no conservative volume integral, so no swept-volume correction enters it. Its moving-mesh evidence is the M02 shear, with a minimum Heun GCL order of 2.9979, the S-CENTROID and S-CDOT moving-geometry measurements, and the eight deforming F01 ladders on the same shear. M02 measured GCL defects only for 64 and 512 cells up to time 0.1. The coupled increment and GCL scheme remains unreviewed and is now a C01 prerequisite.
 
-The 144 staged crossings can now be released, each as its own REANA workflow. No F02 physical result exists yet. [Release prerequisites](../../../tests/reference/m2c_compact_fields/7e877d8069/release-prerequisites.json) · [F01 qualification](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/f01-qualification.json)
+The 144 crossings were released as independent REANA workflows. [Release prerequisites](../../../tests/reference/m2c_compact_fields/7e877d8069/release-prerequisites.json) · [F01 qualification](../../../tests/reference/m2c_one_box_transport/low-dissipation-point-v1/f01-qualification.json)
+
+## Measured F02 campaign
+
+The prescribed periodic release ran all 144 original inputs at
+`low-dissipation-point-v1` with `single-tessellation-v1`. REANA recorded
+133 finished workflows and eleven failed. At the 2 December 2026
+09:37 UTC snapshot, 129 case outputs had passed independent endpoint
+review. Of 48 three-resolution ladders, 22 tube ladders and the rigid regular
+sphere ladder passed, nine sphere ladders failed the order check and 16
+remained incomplete.
+Each of the eleven failed evolutions was a deforming 32³ case. Their
+backend durations were 7,203–7,206 seconds against a 7,200-second limit.
+The last recorded accepted model times ranged from 0.696 to 0.957.
+[Workflow identities, decisions and exact output hashes](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/index.json) ·
+[Original independent reports and partial-run timing audit](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/review-results.tar.gz).
+
+On the same day three more independent endpoint reviews passed after
+submission recovery. The recovery started one previously created
+review and submitted two reviews whose original requests left no
+workflow. All three used the original finished simulation UUIDs and
+byte-matched inputs. This brings the measured snapshot to 132 passing
+endpoint reviews, 25 passing tube ladders, one passing rigid regular
+sphere ladder, nine failing sphere ladders and 13 incomplete ladders.
+[Recovered review identities and verdicts](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/tube-review-recovery-results.json) ·
+[Original and recovered submissions with raw review outputs](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/tube-review-recovery-evidence.tar.gz).
+
+| Failing sphere families | Reviewed ladders | Lower bound on observed order | Required order |
+| --- | ---: | ---: | ---: |
+| Fixed | 4 | 0.727–0.789 | 1.8 |
+| Rigid comoving | 3 | 1.606–1.622 | 1.8 |
+| Deforming | 2 | 0.742–0.747 | 1.8 |
+
+The four fixed and two deforming sphere ladders increased their field
+error from 8³ to 16³. All three rigid comoving ladders decreased at both
+refinements and kept the discrete potential and field fixed. Their
+convergence shortfall is therefore present with exact comoving
+transport. [Original ladder records](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/index.json).
+
+### Separating spatial reconstruction and transport
+
+Nine REANA replays used the original binary on the archived endpoint
+geometries. The first diagnostic revision stopped at the byte-digest
+check. The corrected revision verified its import and a single replay
+before processing the other eight. It reproduced every archived
+magnetic field word and applied the same linear curl $C$ to the exact
+centroid potential and to the error in the transported potential.
+The sum of these two fields reproduced the original to roundoff.
+[Replay source, original failure receipts and measured fields](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/review-results.tar.gz).
+
+| 32³ sphere mesh | Total field error | Curl error with exact potential | Field error due to potential transport |
+| --- | ---: | ---: | ---: |
+| Fixed, regular | 36.50 | 4.74 | 34.12 |
+| Rigid, original seed | 10.15 | 10.15 | <0.001 |
+| Deforming, original seed | 40.88 | 8.92 | 36.09 |
+
+Entries are volume-weighted vector $L_1$ norms in $10^{-6}$ code units.
+The total and exact-potential comparisons use the same interval for
+the analytic magnetic cell average. The transport column is the norm
+of $C(A_{\mathrm{evolved}}-A_{\mathrm{exact}})$. The independently
+measured squared $L_2$ cross term records the interaction between the
+two error fields. [Numerical intervals and cross terms](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/index.json).
+
+![Measured total error, curl error and transport contribution across 8³–32³ for fixed, rigid and deforming 3D meshes](../../../docs/images/m2c_moving/f02-sphere-error-split.png)
+
+[Figure source](plot_f02_error_split.py).
+
+On the fixed regular grid, Fourier analysis of the retained fields
+assigns 94% of the squared transport-induced magnetic error at 16³
+and 99% at 32³ to phase and polarization differences. The comparison
+uses the discrete curl of the exact centroid potential as its reference.
+[Fixed-grid spectral measurements](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/index.json).
+
+### Fixed-grid timestep sensitivity
+
+Three additional REANA workflows used the same binary and fixed geometry.
+The 8³ replay used the original 99 accepted timesteps and reproduced the
+complete native output byte for byte. Doubling the number of steps gave
+the following field errors at the same endpoint.
+
+| Fixed regular sphere | Original magnetic error | Half-timestep error | Endpoint field change |
+| --- | ---: | ---: | ---: |
+| 8³ | 108.92 | 109.01 | 1.00 |
+| 16³ | 133.73 | 134.18 | 3.34 |
+
+All entries use the $10^{-6}$ scale above. The magnetic errors increased
+by 0.09% and 0.34%. On these two meshes, the field change from halving the
+timestep was at most 2.50% of the original error. The fixed-grid results
+support investigating spatial transport dispersion. The independent
+rigid-mesh comparison calls for a more accurate spatial curl.
+[Fixed-grid timestep results](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-time-results.json) ·
+[Original native replays and step journals](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-time-evidence.tar.gz).
+
+### Spatial reconstruction and transport probes
+
+A cubic shared-face reconstruction used the 48 nearest real centroid
+samples in each face chart. It fitted a scaled degree-three polynomial
+and integrated it over the original polygon using a cubic-exact
+triangle rule. The same area-average potential contributed to the two
+oriented owner incidences. REANA checked a manufactured cubic integral
+and measured the three original rigid sphere meshes separately. The
+cubic reconstruction reached order 2.575 and reduced the 32³ field
+error by 79.1% with the exact comoving centroid potential. The
+largest weighted fit condition number was 9.75.
+
+A second probe on fixed Cartesian cells transported the original
+potential over the original accepted timestep sequence. Each step
+reconstructed the departure point with six local samples per axis
+and quintic interpolation. The original shared-face curl recovered
+the endpoint field. This reduced the 32³ error by 50.4%, with order
+1.257 against 1.8. The result directs further work toward spatial
+transport accuracy on fixed and deforming meshes.
+
+| Probe | 8³ magnetic error | 16³ magnetic error | 32³ magnetic error | Conservative order |
+| --- | ---: | ---: | ---: | ---: |
+| Cubic shared face, rigid original seed | 75.22 | 15.59 | 2.12 | 2.575 |
+| Quintic characteristic transport, fixed regular | 103.53 | 81.09 | 18.12 | 1.257 |
+
+All entries use the $10^{-6}$ scale above. These comparisons each
+cover a single mesh family and preserve the original verdicts.
+[Measured probes, controls and workflow IDs](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/spatial-probe-results.json) ·
+[Probe source and original arrays](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/spatial-probe-evidence.tar.gz).
+
+An additional six independent REANA replays used the same cubic rule on
+the two fresh jitter seeds. Their conservative orders were 2.564 and
+2.593, and their 32³ errors were 2.142 and 2.134 in units of $10^{-6}$.
+Together with the original seed, the measured cubic reconstruction
+covers all three rigid jittered sphere families. The comparison uses
+their original zero-drift centroid potentials and actual polygon
+geometry. [Additional seed controls, intervals and original workflows](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/rigid-jittered-probe-results.json) ·
+[Cell arrays and exact script](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/rigid-jittered-probe-evidence.tar.gz).
+
+### Back-and-forth transport compensation
+
+The fixed-grid probe evaluates a forward step, returns the result to
+the original centroid chart and adds half the return error to the
+starting sample before the final forward step. The three transfers
+use the same local interpolator. This tests reduction of accumulated
+interpolation damping at the original 8³–32³ timestep schedules.
+Separate REANA controls verified polynomial moments and exact
+constant and integer translation. Both compensated comparisons
+retained the original shared-face curl.
+
+| Fixed regular sphere | 8³ magnetic error | 16³ magnetic error | 32³ magnetic error | Conservative order |
+| --- | ---: | ---: | ---: | ---: |
+| Original low-dissipation transport | 108.92 | 133.73 | 36.50 | 0.789 |
+| Compensated quintic | 115.33 | 91.85 | 13.14 | 1.567 |
+| Compensated seventh-degree | 110.02 | 67.66 | 8.33 | 1.862 |
+
+The seventh-degree probe crossed the 1.8 sphere order threshold on
+this mesh family. Its finest absolute error fell by 77.2%, and its
+coarsest error rose by 1.0%. The first quintic 8³ submission had an
+uncertain create response. Two independent post-request inventories
+confirmed that the original base had no workflow, and the recovered
+submission used the same staged input hashes and version-one name.
+[Compensated transport results and provenance](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/compensated-probe-results.json) ·
+[Source, workflow receipts and original fields](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/compensated-probe-evidence.tar.gz).
+
+### Fixed jittered calibration
+
+For the fixed jittered mesh, the departure interpolation used a
+degree-five polynomial anchored at the target owner's stored centroid
+value, with 80 neighboring periodic samples. The same geometry
+supported both directions of the back-and-forth correction. The first
+manufactured control had five distinct coordinates per axis, which
+cannot distinguish all degree-five modes. Its replacement used six
+coordinates per axis and passed exact polynomial reconstruction.
+
+The two original-seed evolutions exposed severe instability in the
+unbounded interpolation. Their endpoint errors were 2.17 at 8³ and
+$3.83\times10^9$ at 16³ in code units. The corresponding original
+errors were $1.09\times10^{-4}$ and $1.34\times10^{-4}$. The largest
+sum of absolute interpolation weights, including the anchor
+coefficient, grew from 2.06 to 2.28. These results rule out advancing
+that profile to a 32³ crossing.
+[Executed controls, failure history and measurements](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-unbounded-results.json) ·
+[Exact source and output arrays](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-unbounded-evidence.tar.gz).
+
+A second revision bounded each completed interpolation update by the
+previous values of its donor samples and the anchor. Its 8³ and 16³
+endpoints both stayed inside the original component ranges. The field
+errors were $2.70\times10^{-4}$ and $1.06\times10^{-3}$, respectively
+2.47 and 7.94 times the corresponding original errors.
+[Bounded control and measured comparisons](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-bounded-results.json) ·
+[Exact source and output arrays](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-bounded-evidence.tar.gz).
+
+The next probe used the four centroid images of each departure
+tetrahedron. A manufactured REANA control reproduced a linear field
+at an interior and a boundary point and exercised both donor bounds.
+The evolution applied back-and-forth compensation and restricted each
+update to the four donors' component ranges. The bound was active in
+21,556 cell updates at 8³ and 287,770 at 16³.
+[Linear control and measured comparisons](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-tetrahedral-results.json) ·
+[Exact source, REANA receipts and output arrays](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-tetrahedral-evidence.tar.gz).
+
+The quadratic probe estimated each donor gradient from the 24 nearest
+periodic owners. A correction along each of the six tetrahedron edges
+cancels the interpolation error for an exact quadratic. The executed
+manufactured control had zero error in the original and the translated
+periodic chart. Each replay retained the original mesh, total crossing
+time, step count and stationary curl. It subdivided the crossing time
+uniformly and clipped each completed update to the initial component
+ranges.
+
+| Fixed jittered sphere | 8³ magnetic error | 16³ magnetic error |
+| --- | ---: | ---: |
+| Original low-dissipation transport | 109.13 | 133.82 |
+| Bounded four-donor compensation | 124.14 | 145.35 |
+| Quadratic tetrahedron | 96.57 | 97.30 |
+| Compensated quadratic tetrahedron | 115.55 | 92.28 |
+
+Entries are in $10^{-6}$ code units. At 16³ the two quadratic variants
+reduced the original magnetic error by 27.3% and 31.0%. The direct
+variant's error increased slightly on refinement. Compensation lowered
+the field error by 20.1% between the two tested resolutions. It
+triggered the range clamp in 31.0% and 34.9% of 8³ and 16³ cell
+updates, respectively.
+[Quadratic control and four measured replays](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-quadratic-tetrahedra-results.json) ·
+[Exact source, receipts and arrays](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-quadratic-tetrahedra-evidence.tar.gz).
+
+The same compensated source at 32³ gave a magnetic error of
+$40.5804\times10^{-6}$, 2.92% above the original at that resolution.
+The conservative 8³–32³ order was 0.755 against the registered 1.8
+requirement. The finest potential error also rose by 30.6%. This
+comparison covers the fixed original jitter seed.
+[Finest result and measured order](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-quadratic-fine-results.json) ·
+[Exact source, geometry lineage and finest output](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-quadratic-fine-evidence.tar.gz).
+
+### Characteristic pullback from the initial samples
+
+A separate endpoint reference reconstructs a periodic cubic spline
+$S$ from the original stored centroid potential. It solves
+$S(x_i)=A_i(0)$ and evaluates $S(x_i-U)$ at time one, using the
+prescribed uniform velocity $U=(1,1/2,-1/4)$. A REANA control checked
+the four literal spline weights on a half knot, exact periodic
+chart translation and coefficient recovery from a jittered cloud. The
+three fixed-mesh solves met their residual limit in 15–18 iterations.
+The archived native curl then gives the cell field on the original
+geometry.
+
+| Fixed jittered sphere | 8³ magnetic error | 16³ magnetic error | 32³ magnetic error | Conservative order |
+| --- | ---: | ---: | ---: | ---: |
+| Original low-dissipation transport | 109.13 | 133.82 | 39.43 | 0.734 |
+| Spline pullback and original curl | 98.28 | 52.15 | 10.10 | 1.641 |
+| Same spline pullback and cubic shared-face curl | 77.27 | 16.36 | 2.123 | 2.593 |
+
+Entries are in $10^{-6}$ code units. The finest potential error fell
+by 99.82% and the magnetic error from the original curl by 74.38%.
+The endpoint shift is an integer number of
+auxiliary lattice cells at all three resolutions. The reference
+samples the stored initial field once and measures the time-one
+error for this prescribed translation. The report includes the
+maximum excursion from the initial component range.
+[Control, measured errors and solve residuals](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-spline-pullback-results.json) ·
+[Exact source, original geometry lineage and output arrays](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-spline-pullback-evidence.tar.gz).
+
+Three additional REANA replays used the same saved spline potentials
+and original polygons with the independently controlled cubic
+shared-face reconstruction. The 32³ magnetic error fell by 94.6%
+relative to the original crossing. The combined endpoint diagnostic
+exceeds the 1.8 order requirement on this fixed original jitter seed.
+[Combined control, intervals and provenance](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-cubic-pullback-results.json) ·
+[Exact shared-face source and three output arrays](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/fixed-jittered-cubic-pullback-evidence.tar.gz).
+
+### Fractional displacement on fixed and deforming meshes
+
+Six further REANA cases use $t=3/5$, where all three components of
+$NUt$ are fractional at all three resolutions. The fixed and shearing
+cases use byte-identical initial centroid samples at each resolution.
+The deforming cases rebuild the Voronoi polygons from the original
+generator velocities and evaluate the characteristic at the actual
+volume centroids. The largest displacement at 32³ was 0.05190 box
+lengths. The analytic cell means are integrated independently on
+each rebuilt geometry with a maximum component interval width of
+$7.65\times10^{-9}$ across the six cases.
+
+| Original jitter seed at $t=3/5$ | 8³ magnetic error | 16³ magnetic error | 32³ magnetic error | Conservative order |
+| --- | ---: | ---: | ---: | ---: |
+| Fixed | 68.14 | 16.66 | 2.259 | 2.457 |
+| Prescribed shear | 73.11 | 16.39 | 2.225 | 2.519 |
+
+Entries are in $10^{-6}$ code units. Applying the same cubic curl to
+the exact centroid potential gives a 32³ error of $2.120\times10^{-6}$
+on both geometries. The volume-weighted norm of the curl of the
+potential error is $2.09\times10^{-7}$ on the fixed mesh and
+$1.75\times10^{-7}$ on the deforming mesh.
+
+The independent divergence uses the arithmetic mean of the two
+adjacent magnetic cell fields on each oriented polygon. Its
+volume-weighted RMS rises on the first refinement and falls on the
+second, reaching $6.91\times10^{-4}$ and $6.87\times10^{-4}$ at 32³.
+The volume-weighted magnetic mean is within $10^{-21}$ per component
+there. The 32³ half-peak potential sets each have one component with
+zero winding. Each case retains the energy, extrema and analytic
+level-set comparison alongside the raw arrays.
+[Fractional phase measurements and workflow identities](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/sphere-fractional-spline-cubic-results.json) ·
+[Exact source, field arrays and analytic enclosures](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/sphere-fractional-spline-cubic-evidence.tar.gz).
+
+### Cubic reconstruction with one fit per cell
+
+The cellwise variant fits one cubic per centroid. For each shared
+polygon it integrates the two incident polynomials using the right
+owner's periodic image. Their arithmetic mean supplies one shared
+face value and one equal-and-opposite curl exchange. REANA controls
+checked translated cubic triangle moments, a constant field, equal
+distance stencil selection on a Cartesian lattice, and the literal
+interior cell average of the curl of $A_z=x^3$.
+
+| Original jitter seed at $t=3/5$ | 8³ magnetic error | 16³ magnetic error | 32³ magnetic error | Conservative order | 32³ reconstruction time |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fixed | 67.40 | 12.04 | 1.204 | 2.903 | 35.69 s to 7.19 s |
+| Prescribed shear | 73.62 | 11.55 | 1.082 | 3.044 | 35.01 s to 6.97 s |
+
+Entries are in $10^{-6}$ code units. Each case replayed the facewise
+field byte for byte and timed three paired evaluations on the same
+geometry and spline samples. The reconstruction timings include
+stencil fitting, integration and scatter. The median speed ratios
+range from 4.24 to 5.13. The 32³ errors fell by 46.7% and 51.3%
+relative to the facewise fits. The 8³ shearing error rose by 0.70%.
+These endpoint results support a trial of the cellwise operator in a
+staged kinematic evolution.
+[Timing samples, controls and observed field errors](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/sphere-fractional-cellwise-curl-results.json) ·
+[Exact source and output arrays](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/sphere-fractional-cellwise-curl-evidence.tar.gz).
+
+### Native staged characteristic pilot
+
+The opt-in `openmhd-f02-characteristic-cellwise-v1` example fits a
+periodic cardinal cubic spline $S$ to the initial centroid potential.
+The fit solves the irregular sampling problem with a separable periodic
+tridiagonal preconditioner on the auxiliary lattice. Each accepted mesh
+epoch uses the world centroid $c_i(t)$ and prescribed constant flow $U$.
+For harmonic field $B_h$ and reference velocity $V$, the stored potential
+and gauge offset are
+
+$$
+a_i(t)=S(c_i(t)-Ut)+t\big[(U-V)\times B_h\big],
+\qquad
+g(t)=t(V\times B_h).
+$$
+
+The native operator fits a cubic on each centroid stencil, integrates its
+moments on the actual polygon fans and applies one shared curl exchange.
+A deforming epoch carries its source and target time, the owner rows and
+the face fans. The driver records the input digest and native receipt for
+each accepted epoch. The independent reviewer rebuilds those inputs and
+recomputes the final analytic enclosures and field measurements from the
+observed output.
+[Native example](../../../crates/mhd-vector-pot/examples/m2c-characteristic-box.rs) ·
+[REANA driver](../../../reana/m2c_characteristic_box.py) ·
+[Trajectory and output review](../../../reana/m2c_characteristic_review.py).
+
+The first two frozen builds passed formatting and stopped at strict
+Clippy. The fixes give each weighted-fit column its own allocation
+and check the complete shared metric record before assembling the
+cubic map. [Original terminal build records](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-build-attempts.json).
+On the corrected snapshot `c3887037aa`, REANA passed formatting, strict
+Clippy, the release build and compile-only test discovery. The observed
+Linux binary and test catalog are retained with their frozen source and
+workflow records.
+[Build results](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-build-results.json) ·
+[Binary and build evidence](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-build-evidence.tar.gz).
+
+Two original compact-driver controls passed on the updated Python
+entry point. They exercise imposed-mean rejection and retention of
+partial output after an interrupted evolution.
+[Compatibility executions and log hashes](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-compatibility.json).
+
+All six native controls passed on separate REANA workflows. The
+three Rust checks cover the periodic spline and literal triangle
+moments. The epoch driver preserved the imposed harmonic field
+within $1.22\times10^{-14}$, reproduced the prescribed gauge
+offset exactly, and rejected an incoming frame with a stale source
+time after one accepted epoch. At $t=3/5$ on the deforming $8^3$
+mesh, the native field and the independently measured spline and
+cellwise curl differed by at most $3.91\times10^{-18}$ in the
+magnetic field and $1.06\times10^{-17}$ in mean-face divergence.
+[Control results](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-control-results.json) ·
+[Control inputs and artifacts](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-control-evidence.tar.gz).
+
+Ten pilot crossings on the original jitter seed reached time 1 in
+six equal stages. Ten separate REANA reviewers reproduced the
+geometry frames and the volume-reference comparisons. The largest
+stage mean-field residual was $1.84\times10^{-19}$. The largest
+comoving discrete potential and field drifts were $1.15\times10^{-15}$
+and $1.02\times10^{-14}$, respectively.
+
+| Pilot pair | $8^3$ magnetic $L_1$ | $16^3$ magnetic $L_1$ | Two-resolution order |
+|---|---:|---:|---:|
+| Fixed sphere | 79.57 | 11.11 | 2.841 |
+| Comoving sphere | 79.46 | 10.40 | 2.933 |
+| Deforming sphere | 72.08 | 11.48 | 2.650 |
+| Deforming axial tube $z$ | 46.87 | 31.22 | 0.586 |
+
+Errors are in $10^{-6}$ code units. The tube gate uses a strict
+decrease in the enclosed error at each refinement. Both other axial
+orientations also completed the deforming $8^3$ crossing.
+The four measured pairs support extending those families to $32^3$
+with the same profile.
+[Pilot results and reviewer decisions](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-pilot-results.json) ·
+[Saved fields, stage records, and review artifacts](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-pilot-evidence.tar.gz).
+
+#### First complete characteristic ladders
+
+Four $32^3$ crossings and their separate REANA output reviews
+completed with the same binary and six-stage schedule. Independent
+ladder workflows applied the registered enclosure rules to the original
+$8^3$ and $16^3$ outputs and the new finest outputs.
+
+| Original jitter seed | $32^3$ magnetic $L_1$ | Lower bound on three-resolution order | Registered result |
+|---|---:|---:|---|
+| Fixed sphere | 1.053 | 3.1200 | Pass, order at least 1.8 |
+| Comoving sphere | 1.059 | 3.1144 | Pass, order and discrete drift |
+| Deforming sphere | 1.056 | 3.0466 | Pass, order at least 1.8 |
+| Deforming axial tube $z$ | 14.960 | 0.8237 | Pass, strict decrease at both refinements |
+
+Errors are in $10^{-6}$ code units. The largest $32^3$ stage mean-field
+residual was $1.33\times10^{-18}$. On the finest comoving sphere the
+potential drift was $1.87\times10^{-15}$ and the magnetic field drift was
+$3.51\times10^{-14}$ against the $10^{-10}$ bound.
+
+![Measured magnetic error for three sphere motions and the deforming axial tube at 8³, 16³ and 32³](../../../docs/images/m2c_moving/f02-characteristic-refinement.png)
+
+[Convergence decisions and workflow identities](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-fine-results.json) ·
+[Saved finest fields and review artifacts](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-fine-evidence.tar.gz) ·
+[Figure source](plot_characteristic_refinement.py).
+
+#### Complete characteristic campaign launch
+
+The full characteristic campaign uses all 144 registered selections
+and carries forward the 14 independently reviewed pilot crossings.
+The other 130 selections have distinct REANA workflow IDs and the same
+two-thread, 8-GiB, two-hour envelope as the original campaign. The initial
+submission recorded 129 verified starts and one lost start response.
+Two fresh observations found the original workflow still created with
+zero jobs. After all 22 uploaded inputs matched byte for byte, the same
+UUID started and entered the queue.
+[Verified workflow identities](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-campaign-launch.json) ·
+[Frozen selection and launch evidence](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-campaign-launch-evidence.tar.gz).
+
+F02 remains open against the registered sphere and tube rules. C01
+physical evolution is gated on F02 and the coupled-stage review.
+[Coupled-stage review](../../../docs/galaxy/M2C_C01_STAGE_REVIEW.md).
+
+#### Scoped characteristic qualification
+
+The named profile `openmhd-f02-periodic-kinematic-characteristic-v1` passed all 144 registered periodic sphere and
+tube crossings and all 48 three-resolution comparisons on REANA. The corpus
+contains 130 new runs with separate independent reviews and 14 carried cases
+with matching workflow identities. The conservative sphere orders range
+from **3.008–3.183** across 12 families. All 36 tube families decrease on both
+refinements. The fixed fresh-A axial-z reduction used a separate workflow
+with the original 32 input and specification bytes. The archive retains the
+original pending allocation alongside the measured recovery.
+The qualification covers prescribed kinematic transport for the
+registered fixed, comoving and deforming meshes. The coupled C01 trajectories
+follow this measured scope. [Qualification](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-qualification.json) ·
+[Measured results](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-campaign-results.json) ·
+[Workflow and reduction receipts](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-campaign-evidence.tar.gz).

@@ -1,4 +1,6 @@
 //! Unlimited point curl. Array indices are [field component][coordinate].
+mod cubic_face;
+pub use cubic_face::{CUBIC_SAMPLES, CubicFaceCurl3};
 mod flux;
 pub use flux::conservative_rates_on;
 mod motion;

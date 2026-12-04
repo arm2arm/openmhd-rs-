@@ -1,0 +1,283 @@
+{
+  "archive": {
+    "bytes": 3938860,
+    "members": {
+      "outputs/runtime.json": {
+        "bytes": 2257,
+        "sha256": "79e60b1156d30783f891bc45a98d770f8842256f06e95ea4ac3fec69f1c93f32"
+      },
+      "outputs/smooth/build.json": {
+        "bytes": 9350,
+        "sha256": "c62306c1166f52f51a391d65f8fb7be55da5705baaa8d110839eea5fdb1eca0e"
+      },
+      "outputs/smooth/m2c-characteristic-box.gz": {
+        "bytes": 378026,
+        "sha256": "2e7dda1f5c102c9cb8a652993a780e6c595dcd16a0a86194cf21da7eda99ac95"
+      },
+      "outputs/smooth/m2c_coupled.gz": {
+        "bytes": 1515083,
+        "sha256": "368205f23247161a5c9e8b1b0f0d912b824a254b729f8bf8f6cc27416b317742"
+      },
+      "outputs/smooth/mhd_vector_pot.gz": {
+        "bytes": 2032068,
+        "sha256": "9bb6f7a948dc9f1d53db3fc7c3a91683d6504abb710f56524b26e9306cc7ee74"
+      },
+      "plan.json": {
+        "bytes": 2319,
+        "sha256": "ad470c163d553584f3cae816ef514f7414a5627c3fd55a412453ee0aabcacc9c"
+      },
+      "source/build_characteristic.py": {
+        "bytes": 5507,
+        "sha256": "87ec57e57b3f1d5059ccc41bbca94ce2d9c37ff401acbdc8200362bc7b42c040"
+      },
+      "stage/reana.yaml": {
+        "bytes": 1833,
+        "sha256": "97ad8b231fb0574c4345f209c160d2293a5ff553528e694976686e79ab844325"
+      },
+      "stage/snapshot.json": {
+        "bytes": 33399,
+        "sha256": "f0ac0ab17d0958a3360fc7942fcb06dad7bf284ff84e91d4428d7a04e5256059"
+      },
+      "state/inputs.json": {
+        "bytes": 3486,
+        "sha256": "d1c055c23edcb152a4c6cad9f217a32d16ebecc5c283982efe6f4e52cd2673cc"
+      },
+      "state/result.json": {
+        "bytes": 1639,
+        "sha256": "120fd7a9dbc7528a5a7d30f6d4e106a2ea8083aa29e6bb898d737f3ed44e464c"
+      },
+      "state/terminal.json": {
+        "bytes": 211,
+        "sha256": "063613f8fabede060ea9a583ec45f0fa8d31f3013844fe1ebfb4069c6360c393"
+      },
+      "state/verified-start.json": {
+        "bytes": 336,
+        "sha256": "5ba635dc18b9db87dbd8b7ff104eaf9e75d230c27f10da7d3a02175cb7c8dd5f"
+      },
+      "verified.json": {
+        "bytes": 11445,
+        "sha256": "4b12bc0d7fc11fffe7854750ed8ed27dc7485905d7edd1aa678bede59900266a"
+      }
+    },
+    "name": "characteristic-build-evidence.tar.gz",
+    "sha256": "fe02da44a99b64300feac7d1d9fa7c4e212c713e1b48bc7c230d04cca031c280"
+  },
+  "build": {
+    "build": {
+      "commands": [
+        {
+          "argv": [
+            "cargo",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "returncode": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "cargo",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--all-features",
+            "--locked",
+            "--offline",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "returncode": 0,
+          "sha256": "def514d8de23ada0abb62ca62ed2e815a976617c222e1e617c45c045488ab974"
+        },
+        {
+          "argv": [
+            "cargo",
+            "build",
+            "--release",
+            "--locked",
+            "--offline",
+            "-p",
+            "mhd-vector-pot",
+            "--example",
+            "m2c-characteristic-box",
+            "--message-format=json"
+          ],
+          "returncode": 0,
+          "sha256": "bd71393cd4f12b7a9ccfc75d3b0097a3836437051e7867742c4541fd943d2bb3"
+        },
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "--release",
+            "--locked",
+            "--offline",
+            "-p",
+            "mhd-vector-pot",
+            "--lib",
+            "--test",
+            "m2c_coupled",
+            "--no-run",
+            "--message-format=json"
+          ],
+          "returncode": 0,
+          "sha256": "efb0c4b49a68a13e45f294e975c322a6e1e85d41a04c7340f1586740fb523ac3"
+        }
+      ],
+      "lock": "e7d0dedfd8348f15bf8e6d182a3fa2b7c857e8377d80900a986047d4de498c26",
+      "programs": {
+        "m2c-characteristic-box": {
+          "bytes": 854520,
+          "compressed_sha256": "2e7dda1f5c102c9cb8a652993a780e6c595dcd16a0a86194cf21da7eda99ac95",
+          "selectors": [],
+          "sha256": "103c3fd4820f47e189d487f49f2156b3bfee54081560e7dcb20ce57b0a0b40ac"
+        },
+        "m2c_coupled": {
+          "bytes": 4327936,
+          "compressed_sha256": "368205f23247161a5c9e8b1b0f0d912b824a254b729f8bf8f6cc27416b317742",
+          "selectors": [
+            "event::event_branch_uses_absolute_macro_positions_and_keeps_accepted_state",
+            "event::event_trial_reproduces_the_smooth_solver_on_a_shared_dyadic_step",
+            "event::failed_event_microstep_preserves_its_knot_and_physical_state",
+            "event::frozen_cloud_preserves_seams_and_rejects_an_inexact_backend_chart",
+            "event::private_irregular_trial_rebuilds_geometry_and_closes_uniform_material_budgets",
+            "finite_step_preserves_uniform_gas_and_advances_constant_gauge",
+            "irregular_spatial::empty_fine_bins_coarsen_for_a_clustered_mesh",
+            "irregular_spatial::invalid_domain_and_coincident_generators_are_rejected",
+            "irregular_spatial::irregular_solver_initialization_above_the_all_pairs_limit_obeys_the_profile",
+            "irregular_spatial::jittered_mesh_matches_all_pairs_polygons_supports_and_rates",
+            "irregular_spatial::one_and_two_threads_agree_after_input_reversal",
+            "irregular_spatial::periodic_self_images_and_equidistant_diagonals_are_retained",
+            "irregular_spatial::rectangular_domain_crossings_and_input_order_preserve_oriented_faces",
+            "kinematic_transport::an_independent_joint_velocity_boost_preserves_the_reduced_transport_update",
+            "kinematic_transport::blended_upwind_point_reproduces_the_local_quadratic_rate_on_unequal_cells",
+            "kinematic_transport::blended_upwind_point_retains_boost_covariance_and_separates_rigid_gauge_motion",
+            "kinematic_transport::blended_upwind_point_uses_the_cubic_exact_stencil_for_both_flow_signs",
+            "kinematic_transport::compact_donor_advances_a_distinct_field_and_respects_a_joint_velocity_boost",
+            "kinematic_transport::compact_rigid_transport_preserves_the_field_and_rejects_mixed_endpoint_profiles",
+            "kinematic_transport::compact_upwind_point_reproduces_the_local_quadratic_rate_on_unequal_cells",
+            "kinematic_transport::compact_upwind_point_retains_boost_covariance_and_separates_rigid_gauge_motion",
+            "kinematic_transport::compact_upwind_point_uses_the_cubic_exact_stencil_for_both_flow_signs",
+            "kinematic_transport::frame_offset_and_harmonic_source_give_the_complete_uniform_electric_source",
+            "kinematic_transport::incompatible_endpoint_and_invalid_input_are_rejected_before_an_update",
+            "kinematic_transport::low_dissipation_point_has_one_thirty_second_upwind_damping_for_both_flow_signs",
+            "kinematic_transport::low_dissipation_point_reproduces_the_local_quadratic_rate_on_unequal_cells",
+            "kinematic_transport::low_dissipation_point_retains_boost_covariance_and_separates_rigid_gauge_motion",
+            "kinematic_transport::nonrigid_step_uses_actual_centroid_motion_and_reevaluates_the_endpoint",
+            "kinematic_transport::quadratic_face_reproduces_the_local_quadratic_rate_on_unequal_cells",
+            "kinematic_transport::quadratic_face_retains_boost_covariance_and_separates_rigid_gauge_motion",
+            "kinematic_transport::rigid_nonuniform_cells_preserve_all_potentials_and_magnetic_components_over_one_box",
+            "ledger::finer_bins_split_at_step_boundaries_and_keep_periodic_images_separate",
+            "ledger::invalid_bins_and_mixed_trajectories_are_rejected",
+            "ledger::physical_flux_and_independent_gcl_reconstruct_all_eight_corrected_exchanges",
+            "ledger::recorded_mass_rates_use_stage_areas_and_the_moving_face_frame",
+            "ledger::two_active_steps_reproduce_cell_gas_and_induction_budgets",
+            "material::cell_integrals_match_separable_box_density_and_stored_curl_pressure",
+            "material::material_initialization_preserves_uniform_state_and_rejects_negative_thermal_energy",
+            "material::material_rejects_unbounded_quadrature_and_invalid_physical_scales",
+            "material::tetrahedron_mode_matches_analytic_simplex_and_periodic_translation",
+            "nonpositive_thermal_energy_is_rejected_at_initialization",
+            "oblique::uniform_face_xyz",
+            "oblique::uniform_face_xzy",
+            "oblique::uniform_face_yxz",
+            "oblique::uniform_face_yzx",
+            "oblique::uniform_face_zxy",
+            "oblique::uniform_face_zyx",
+            "oblique_wave::coupled_initialization_keeps_integrated_wave_energy_with_the_actual_discrete_curl",
+            "oblique_wave::invalid_time_stale_geometry_and_negative_total_energy_are_rejected",
+            "oblique_wave::irregular_periodic_cells_integrate_the_oblique_mode_and_preserve_the_guide_field",
+            "oblique_wave::seam_cell_matches_independent_analytic_momentum_potential_and_mean_field",
+            "oblique_wave::skew_tetrahedron_oblique_projection_matches_independent_harmonic_bounds",
+            "oblique_wave::travelling_and_standing_clocks_match_the_quarter_period_reference",
+            "rejected_timestep_preserves_state_origin_gauge_and_geometry",
+            "restart::corrupt_truncated_and_foreign_format_checkpoints_are_rejected",
+            "restart::exact_restart_rebuilds_new_epoch_and_matches_every_subsequent_checkpoint",
+            "restart::rejected_trial_keeps_persisted_origin_gauge_and_accepted_budget",
+            "restart::valid_outer_checksum_cannot_hide_an_inconsistent_rebuild_witness",
+            "spatial::grounded_sparse_ring_matches_exact_inverse_row_sum",
+            "spatial::incomplete_product_and_invalid_catalogs_fail_closed",
+            "spatial::large_product_retains_all_cells_faces_and_reciprocals",
+            "spatial::product_above_32_cubed_obeys_the_selected_budget",
+            "spatial::product_and_all_pairs_enforce_their_own_generator_limits",
+            "spatial::product_matches_all_pairs_oriented_support_and_motion_across_seams",
+            "spatial::product_matches_periodic_self_and_two_plane_images",
+            "spatial::sparse_grounded_correction_closes_deforming_product_cells",
+            "temporal::historical_endpoint_changes_on_a_deforming_metric_with_the_same_first_gas_exchange",
+            "temporal::historical_endpoint_reduces_to_current_heun_on_a_fixed_metric",
+            "temporal::observed_predictor_uses_ordinary_step_and_differs_from_the_corrector",
+            "temporal::rk4_moves_nonuniform_fields_conservatively_on_deforming_cells",
+            "temporal::rk4_rejects_invalid_steps_and_nonseparable_trajectory_atomically",
+            "temporal::rk4_rigid_uniform_solution_advances_gauge_and_lifted_origin",
+            "tick_bins::integer_bins_resolve_area_when_absolute_timestamps_round",
+            "tick_bins::nested_event_branches_share_physical_bins_and_keep_gcl_separate",
+            "tick_bins::signed_duration_residual_includes_halfway_and_underflow_cases",
+            "tick_bins::tick_bins_reject_unrelated_origins_clocks_and_extents",
+            "unproved_irregular_deformation_keeps_the_accepted_epoch"
+          ],
+          "sha256": "39ee40cf49b1888d66136f2dcc37b9ed35089968a4f314952b1f1dc5a8185db8"
+        },
+        "mhd_vector_pot": {
+          "bytes": 6945352,
+          "compressed_sha256": "9bb6f7a948dc9f1d53db3fc7c3a91683d6504abb710f56524b26e9306cc7ee74",
+          "selectors": [
+            "moving3::characteristic::spline::tests::half_knot_crosses_the_periodic_seam",
+            "moving3::characteristic::spline::tests::periodic_spline_preserves_a_constant",
+            "operators3::cubic_face::tests::translated_cubic_triangle_has_literal_moments"
+          ],
+          "sha256": "821e070416b31c16fe80290841111efd0cb590576a460665223edd0b2b81f90f"
+        }
+      },
+      "runtime": "79e60b1156d30783f891bc45a98d770f8842256f06e95ea4ac3fec69f1c93f32",
+      "source": "c3887037aa0369abea82a084f0c7e14d19ca580c",
+      "vendor": "a92a8b20d770bbcbaf025e84c70beea43032fb8752e0e622c572aad940f0b5de"
+    },
+    "workflow": {
+      "inputs": "d1c055c23edcb152a4c6cad9f217a32d16ebecc5c283982efe6f4e52cd2673cc",
+      "outputs": {
+        "outputs/runtime.json": {
+          "bytes": 2257,
+          "sha256": "79e60b1156d30783f891bc45a98d770f8842256f06e95ea4ac3fec69f1c93f32"
+        },
+        "outputs/smooth/build-0.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "outputs/smooth/build-1.log": {
+          "bytes": 3538,
+          "sha256": "def514d8de23ada0abb62ca62ed2e815a976617c222e1e617c45c045488ab974"
+        },
+        "outputs/smooth/build-2.log": {
+          "bytes": 99386,
+          "sha256": "bd71393cd4f12b7a9ccfc75d3b0097a3836437051e7867742c4541fd943d2bb3"
+        },
+        "outputs/smooth/build-3.log": {
+          "bytes": 97712,
+          "sha256": "efb0c4b49a68a13e45f294e975c322a6e1e85d41a04c7340f1586740fb523ac3"
+        },
+        "outputs/smooth/build.json": {
+          "bytes": 9350,
+          "sha256": "c62306c1166f52f51a391d65f8fb7be55da5705baaa8d110839eea5fdb1eca0e"
+        },
+        "outputs/smooth/m2c-characteristic-box.gz": {
+          "bytes": 378026,
+          "sha256": "2e7dda1f5c102c9cb8a652993a780e6c595dcd16a0a86194cf21da7eda99ac95"
+        },
+        "outputs/smooth/m2c_coupled.gz": {
+          "bytes": 1515083,
+          "sha256": "368205f23247161a5c9e8b1b0f0d912b824a254b729f8bf8f6cc27416b317742"
+        },
+        "outputs/smooth/mhd_vector_pot.gz": {
+          "bytes": 2032068,
+          "sha256": "9bb6f7a948dc9f1d53db3fc7c3a91683d6504abb710f56524b26e9306cc7ee74"
+        }
+      },
+      "spec": "97ad8b231fb0574c4345f209c160d2293a5ff553528e694976686e79ab844325",
+      "uuid": "e7bf909d-7b47-47dc-a785-2b2b6b2eccca",
+      "workflow": "openmhd-f02-characteristic-build-c3887037aa.1"
+    }
+  },
+  "f02_qualified": false
+}

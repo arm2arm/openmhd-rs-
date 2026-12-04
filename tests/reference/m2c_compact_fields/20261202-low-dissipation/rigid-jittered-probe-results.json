@@ -1,0 +1,387 @@
+{
+  "archive": {
+    "bytes": 202408,
+    "members": {
+      "rigid/compact_cubic_face_seeds.py": {
+        "bytes": 6342,
+        "sha256": "a41f38e8ccf71223cd006ce88d04e2f86691b2c1d288ac595e0bb25b2b604fc2"
+      },
+      "rigid/control/outputs/manufactured.json": {
+        "bytes": 184,
+        "sha256": "a8b59dff1d1ad09fa85114a5cf3db862aba7abb8dd0434554d98cc196994a5e8"
+      },
+      "rigid/control/terminal.json": {
+        "bytes": 213,
+        "sha256": "10718963317963484654d6a808087dfbc9c1fb438c44f60fbcbcde5cfafac60b"
+      },
+      "rigid/f02-comoving-fresh-a-sphere-n16/cubic.json": {
+        "bytes": 612,
+        "sha256": "9dc590a18e7ac8bf308e3af6e16250cfe2fa3b2db1fda044b3dd8197fe826b08"
+      },
+      "rigid/f02-comoving-fresh-a-sphere-n16/field.npz": {
+        "bytes": 18027,
+        "sha256": "c331a20477ab5e8f24ee4db9b248a3f1b7cdeaf590ec825e50e13aa312bb16a1"
+      },
+      "rigid/f02-comoving-fresh-a-sphere-n16/terminal.json": {
+        "bytes": 205,
+        "sha256": "227c5a26a52642a0c1e21fc2cd9e349a2ef5059afc40bb38493feb950c68f6a5"
+      },
+      "rigid/f02-comoving-fresh-a-sphere-n16/verified-start.json": {
+        "bytes": 332,
+        "sha256": "73c79fb7db9972a10ad8dc6f9f1ea66a604aec4d02a0c1bed938d1ddd9ccc7c7"
+      },
+      "rigid/f02-comoving-fresh-a-sphere-n32/cubic.json": {
+        "bytes": 613,
+        "sha256": "d6ee70559d54c08972476f50c5622cce88780219d0788dce9cad9bf1629be03c"
+      },
+      "rigid/f02-comoving-fresh-a-sphere-n32/field.npz": {
+        "bytes": 71013,
+        "sha256": "57fc25903c3b61de2afecf0f57030aff3068b41fbb37755ecdce1a57c7b68bc1"
+      },
+      "rigid/f02-comoving-fresh-a-sphere-n32/terminal.json": {
+        "bytes": 205,
+        "sha256": "0114bbdc2187b48d7c3b8b9f1e88c85715f56a2fbf21baa88c5c2ceb5203ff7f"
+      },
+      "rigid/f02-comoving-fresh-a-sphere-n32/verified-start.json": {
+        "bytes": 332,
+        "sha256": "a194d51345376c242b56f960c07d56c521c4f24b38aa4ac6f355365e0e255508"
+      },
+      "rigid/f02-comoving-fresh-a-sphere-n8/cubic.json": {
+        "bytes": 605,
+        "sha256": "d05119d0ba24b2f40e3785d3110598f4549d5593c3720a24b9d4737b7b332df2"
+      },
+      "rigid/f02-comoving-fresh-a-sphere-n8/field.npz": {
+        "bytes": 5633,
+        "sha256": "0a915ed3307faa7e1b5d10528ec728616e6fdff57f1498cf332defd87a58c66d"
+      },
+      "rigid/f02-comoving-fresh-a-sphere-n8/terminal.json": {
+        "bytes": 205,
+        "sha256": "590df7baf3a3410f83904054528ff4545e0ad95396b2724180998f962107f6ca"
+      },
+      "rigid/f02-comoving-fresh-a-sphere-n8/verified-start.json": {
+        "bytes": 333,
+        "sha256": "0a5553b583813a2ba2dd60d220a46207a09244ccf5181612d529bf1b89d1fd19"
+      },
+      "rigid/f02-comoving-fresh-b-sphere-n16/cubic.json": {
+        "bytes": 611,
+        "sha256": "19f6a5cfc81c9be7b2aaeb36ee489f38070397503539a6df8fd301c9378337fe"
+      },
+      "rigid/f02-comoving-fresh-b-sphere-n16/field.npz": {
+        "bytes": 18183,
+        "sha256": "d13227940e6096183cdb246ca959adbad11d13185e31eabab78dd254dcae7829"
+      },
+      "rigid/f02-comoving-fresh-b-sphere-n16/terminal.json": {
+        "bytes": 205,
+        "sha256": "767423cd2d0b2c160b1d9ed34257a9450ba40ea1e6f49876bde13dfd8b8af2b0"
+      },
+      "rigid/f02-comoving-fresh-b-sphere-n16/verified-start.json": {
+        "bytes": 332,
+        "sha256": "c456e9be3f7898285e2f36cc7874518a8fe0a2361fad514ccc35906f7a022b89"
+      },
+      "rigid/f02-comoving-fresh-b-sphere-n32/cubic.json": {
+        "bytes": 612,
+        "sha256": "50ae228b7d9be5c3a8871918485a5f443936460e4cc1e69d956746821e97c9eb"
+      },
+      "rigid/f02-comoving-fresh-b-sphere-n32/field.npz": {
+        "bytes": 70561,
+        "sha256": "07c6cdba4255bb0a7ee6e69320c0bb79bf8585bf71908184ea176cd7d117b719"
+      },
+      "rigid/f02-comoving-fresh-b-sphere-n32/terminal.json": {
+        "bytes": 205,
+        "sha256": "704440fef292f45125fbbb9f5b03971a8ffa87c2d82f75368354c7eed39a6bfd"
+      },
+      "rigid/f02-comoving-fresh-b-sphere-n32/verified-start.json": {
+        "bytes": 332,
+        "sha256": "3450a8294a0085ddb28feec2fe13bc70a4ac056fe87c5324c2e10e08c0ee322b"
+      },
+      "rigid/f02-comoving-fresh-b-sphere-n8/cubic.json": {
+        "bytes": 605,
+        "sha256": "5726cc8a2666eb309ea9f5e6a6d57b98ab3293522f2a537d9215d33a6c87928d"
+      },
+      "rigid/f02-comoving-fresh-b-sphere-n8/field.npz": {
+        "bytes": 6266,
+        "sha256": "83b24973c257686c0589edbed7b0a3391dfbb93e4b919f0ab8a90292ac1bc870"
+      },
+      "rigid/f02-comoving-fresh-b-sphere-n8/terminal.json": {
+        "bytes": 205,
+        "sha256": "208c324abfbf28d54a56d1cd6bc5b7be3cfae9da9b4505a47402eee269e5e07d"
+      },
+      "rigid/f02-comoving-fresh-b-sphere-n8/verified-start.json": {
+        "bytes": 332,
+        "sha256": "1667c410cff06002ca2b248bea6f06d3de37d6f5785b96dd36333741d4454f49"
+      },
+      "rigid/plan.json": {
+        "bytes": 10902,
+        "sha256": "0a456645897d3f2636a898e66b938d832a5cb661fefa4e075cd6037fee0b9237"
+      },
+      "rigid/summary.json": {
+        "bytes": 9335,
+        "sha256": "cbe65d751c3aa01464c6a50ae77398735a9ad9b8bd0c5d589e3b913b0519b621"
+      }
+    },
+    "name": "rigid-jittered-probe-evidence.tar.gz",
+    "sha256": "07dce91248b074e5e27ad5c5061ea6bd171a78cc6690a5f9b60a9f1eac4da8f2"
+  },
+  "f02_qualified": false,
+  "orders": {
+    "fresh-a": 2.564153632405093,
+    "fresh-b": 2.5925806864056886
+  },
+  "studies": {
+    "rigid": {
+      "f02-comoving-fresh-a-sphere-n16": {
+        "result": {
+          "faces": 32291,
+          "geometry_input_sha256": "40505519112c90aa2329e3d3dd9a46e81837d8601554632c9cafc682fc74be13",
+          "magnetic_l1": [
+            1.5751590633087742e-05,
+            1.5751734126020213e-05
+          ],
+          "max_fit_condition": 9.298164125623517,
+          "mean_b": [
+            -1.1816714698279698e-21,
+            1.1636835488693913e-20,
+            7.640605354705933e-21
+          ],
+          "mesh": "fresh-a",
+          "n": 16,
+          "original": "9a1f98f6-6e60-40de-8adf-f9c6a09a341a",
+          "original_curl_l1": [
+            4.9717496768858415e-05,
+            4.971764010978195e-05
+          ],
+          "output_sha256": "c331a20477ab5e8f24ee4db9b248a3f1b7cdeaf590ec825e50e13aa312bb16a1",
+          "points_per_fit": 48,
+          "schema": "openmhd-f02-cubic-shared-face-diagnostic-v1"
+        },
+        "workflow": {
+          "inputs": "3ffc41538cebb8c3f783573f9cf4e781e50d7524d6d048f64267dba999c6c122",
+          "outputs": {
+            "cubic.json": {
+              "bytes": 612,
+              "sha256": "9dc590a18e7ac8bf308e3af6e16250cfe2fa3b2db1fda044b3dd8197fe826b08"
+            },
+            "field.npz": {
+              "bytes": 18027,
+              "sha256": "c331a20477ab5e8f24ee4db9b248a3f1b7cdeaf590ec825e50e13aa312bb16a1"
+            }
+          },
+          "spec": "e0bb86718c4328088360781f8ebf24ab9a7f760a48b721c52015927089e68cec",
+          "uuid": "16f4c034-470b-49e1-a4d0-522b07d20026",
+          "workflow": "openmhd-f02-cubic-seeds-a76cc7072bfce074.1"
+        }
+      },
+      "f02-comoving-fresh-a-sphere-n32": {
+        "result": {
+          "faces": 258727,
+          "geometry_input_sha256": "5f518878def58fd5a403172a39be17ff32b57b00233fae2c29236a021548a594",
+          "magnetic_l1": [
+            2.1415635814079805e-06,
+            2.1416315146898263e-06
+          ],
+          "max_fit_condition": 9.53710726388102,
+          "mean_b": [
+            -2.4435324383021113e-21,
+            -2.98721872030329e-20,
+            1.2205420765743745e-20
+          ],
+          "mesh": "fresh-a",
+          "n": 32,
+          "original": "faa3b466-1828-463d-813b-dd1daaf95283",
+          "original_curl_l1": [
+            1.0278790801358332e-05,
+            1.0278859896146362e-05
+          ],
+          "output_sha256": "57fc25903c3b61de2afecf0f57030aff3068b41fbb37755ecdce1a57c7b68bc1",
+          "points_per_fit": 48,
+          "schema": "openmhd-f02-cubic-shared-face-diagnostic-v1"
+        },
+        "workflow": {
+          "inputs": "78827f34855aa414349de189f3f2a399a46602002b23217ae481870ed0c24a24",
+          "outputs": {
+            "cubic.json": {
+              "bytes": 613,
+              "sha256": "d6ee70559d54c08972476f50c5622cce88780219d0788dce9cad9bf1629be03c"
+            },
+            "field.npz": {
+              "bytes": 71013,
+              "sha256": "57fc25903c3b61de2afecf0f57030aff3068b41fbb37755ecdce1a57c7b68bc1"
+            }
+          },
+          "spec": "1c0c8cc4eb2310a37106b01480a6f5781c17fdae42a06735c216e6c209a2534b",
+          "uuid": "cf0f73f8-5ec2-4d47-b088-58748e6ba3a4",
+          "workflow": "openmhd-f02-cubic-seeds-596973500e8e6b5c.1"
+        }
+      },
+      "f02-comoving-fresh-a-sphere-n8": {
+        "result": {
+          "faces": 4037,
+          "geometry_input_sha256": "996f971fc70e186cec3909f4b5b1da7d04adb21fed9506a7506a6d42f99291e7",
+          "magnetic_l1": [
+            7.490642367915692e-05,
+            7.490671155846012e-05
+          ],
+          "max_fit_condition": 9.020801442947258,
+          "mean_b": [
+            9.64801171379404e-22,
+            4.001226911490282e-21,
+            -2.5134569536955654e-21
+          ],
+          "mesh": "fresh-a",
+          "n": 8,
+          "original": "e4d42699-9ce5-448b-8452-0399243b5400",
+          "original_curl_l1": [
+            9.742611285294742e-05,
+            9.742641374954771e-05
+          ],
+          "output_sha256": "0a915ed3307faa7e1b5d10528ec728616e6fdff57f1498cf332defd87a58c66d",
+          "points_per_fit": 48,
+          "schema": "openmhd-f02-cubic-shared-face-diagnostic-v1"
+        },
+        "workflow": {
+          "inputs": "0ef459ced8fbdb4b92f8d59d2619b551c590169c7a93574cd299d3c7ca6417cc",
+          "outputs": {
+            "cubic.json": {
+              "bytes": 605,
+              "sha256": "d05119d0ba24b2f40e3785d3110598f4549d5593c3720a24b9d4737b7b332df2"
+            },
+            "field.npz": {
+              "bytes": 5633,
+              "sha256": "0a915ed3307faa7e1b5d10528ec728616e6fdff57f1498cf332defd87a58c66d"
+            }
+          },
+          "spec": "18faeeac9689f6e0ea2bfb7096ac22b2b390c3f885e8a7a978f73a1854012e08",
+          "uuid": "1601c3d1-4910-4158-a679-9457e2009f73",
+          "workflow": "openmhd-f02-cubic-seeds-43ed238c604654dc.1"
+        }
+      },
+      "f02-comoving-fresh-b-sphere-n16": {
+        "result": {
+          "faces": 32420,
+          "geometry_input_sha256": "6c1a1114e4bcf8aade2680fe955efb99fc7727852ffd2011072949ecef2b097a",
+          "magnetic_l1": [
+            1.6004474978839488e-05,
+            1.6004620290428835e-05
+          ],
+          "max_fit_condition": 9.172936543817729,
+          "mean_b": [
+            2.7322948700347004e-21,
+            -6.956044624924586e-21,
+            -9.12048154429812e-21
+          ],
+          "mesh": "fresh-b",
+          "n": 16,
+          "original": "660c8a54-da3d-4c9e-b7df-abdf61898be6",
+          "original_curl_l1": [
+            5.150094672601379e-05,
+            5.1501089032237434e-05
+          ],
+          "output_sha256": "d13227940e6096183cdb246ca959adbad11d13185e31eabab78dd254dcae7829",
+          "points_per_fit": 48,
+          "schema": "openmhd-f02-cubic-shared-face-diagnostic-v1"
+        },
+        "workflow": {
+          "inputs": "5db1df0ea04d0bde4bb390a56698454be2b76e4fab6bb446c4b73f4c70b924de",
+          "outputs": {
+            "cubic.json": {
+              "bytes": 611,
+              "sha256": "19f6a5cfc81c9be7b2aaeb36ee489f38070397503539a6df8fd301c9378337fe"
+            },
+            "field.npz": {
+              "bytes": 18183,
+              "sha256": "d13227940e6096183cdb246ca959adbad11d13185e31eabab78dd254dcae7829"
+            }
+          },
+          "spec": "e0bb86718c4328088360781f8ebf24ab9a7f760a48b721c52015927089e68cec",
+          "uuid": "39e6fa16-b37f-4cef-ba37-8be125bf52c2",
+          "workflow": "openmhd-f02-cubic-seeds-dab876a3693be4b9.1"
+        }
+      },
+      "f02-comoving-fresh-b-sphere-n32": {
+        "result": {
+          "faces": 258919,
+          "geometry_input_sha256": "29828fbbccb8ba0aaa0f51d3537262f250c8fe62f1b7b27eb323b82d10dba097",
+          "magnetic_l1": [
+            2.133800225938406e-06,
+            2.1338666379495256e-06
+          ],
+          "max_fit_condition": 9.53044363795883,
+          "mean_b": [
+            -2.4525662921255686e-21,
+            2.401306738454844e-20,
+            -4.995944282798946e-21
+          ],
+          "mesh": "fresh-b",
+          "n": 32,
+          "original": "db711db2-b0d3-425b-8d42-c2c0d764b8f5",
+          "original_curl_l1": [
+            1.0387621406698952e-05,
+            1.0387688306046735e-05
+          ],
+          "output_sha256": "07c6cdba4255bb0a7ee6e69320c0bb79bf8585bf71908184ea176cd7d117b719",
+          "points_per_fit": 48,
+          "schema": "openmhd-f02-cubic-shared-face-diagnostic-v1"
+        },
+        "workflow": {
+          "inputs": "a76f90a85290c416773f4cb7c55e5ed63eefbdaa6aeee0aac91431b1376935ba",
+          "outputs": {
+            "cubic.json": {
+              "bytes": 612,
+              "sha256": "50ae228b7d9be5c3a8871918485a5f443936460e4cc1e69d956746821e97c9eb"
+            },
+            "field.npz": {
+              "bytes": 70561,
+              "sha256": "07c6cdba4255bb0a7ee6e69320c0bb79bf8585bf71908184ea176cd7d117b719"
+            }
+          },
+          "spec": "1c0c8cc4eb2310a37106b01480a6f5781c17fdae42a06735c216e6c209a2534b",
+          "uuid": "e0d08104-26a8-493a-b7a9-c8f2c579aa05",
+          "workflow": "openmhd-f02-cubic-seeds-6ae46c2fffacda4a.1"
+        }
+      },
+      "f02-comoving-fresh-b-sphere-n8": {
+        "result": {
+          "faces": 4011,
+          "geometry_input_sha256": "7e9ebde7253f21f092ecfe6e11e7d31fb3938e106e466980d712a695ca745617",
+          "magnetic_l1": [
+            7.763478936677489e-05,
+            7.763506076514924e-05
+          ],
+          "max_fit_condition": 8.963139341283366,
+          "mean_b": [
+            2.014607325148922e-21,
+            2.884421199546394e-21,
+            2.2452131093748026e-21
+          ],
+          "mesh": "fresh-b",
+          "n": 8,
+          "original": "3504d86d-6984-4eae-bc87-b29b95f0ca70",
+          "original_curl_l1": [
+            9.759655135668144e-05,
+            9.759683548882472e-05
+          ],
+          "output_sha256": "83b24973c257686c0589edbed7b0a3391dfbb93e4b919f0ab8a90292ac1bc870",
+          "points_per_fit": 48,
+          "schema": "openmhd-f02-cubic-shared-face-diagnostic-v1"
+        },
+        "workflow": {
+          "inputs": "f0cc946b907b070faab7e56ea59d78b9acedf128102cb6ce050708971a69adc5",
+          "outputs": {
+            "cubic.json": {
+              "bytes": 605,
+              "sha256": "5726cc8a2666eb309ea9f5e6a6d57b98ab3293522f2a537d9215d33a6c87928d"
+            },
+            "field.npz": {
+              "bytes": 6266,
+              "sha256": "83b24973c257686c0589edbed7b0a3391dfbb93e4b919f0ab8a90292ac1bc870"
+            }
+          },
+          "spec": "18faeeac9689f6e0ea2bfb7096ac22b2b390c3f885e8a7a978f73a1854012e08",
+          "uuid": "2f15964f-802c-4aba-9ec0-84d401bd93c3",
+          "workflow": "openmhd-f02-cubic-seeds-992c128d3c5a80bb.1"
+        }
+      }
+    }
+  },
+  "utc": "2026-12-02T10:01:56.996067+00:00"
+}
