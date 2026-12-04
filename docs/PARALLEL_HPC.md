@@ -243,6 +243,14 @@ verified against its own executable fingerprint. We restored the
 heap-backed significand implementation after this comparison.
 [Measured samples, exact state hashes and test receipts](../tests/reference/m3_parallel/newton-slurm-validation/inline-dyadic-trial-0e76400.json)
 
+A separate trial reused exact intersections within each received owner
+packet. The four-rank runs reproduced the mesh and ownership CSVs for the
+216-cell periodic mesh and the single-cell case with empty ranks. The
+nine geometry controls passed. Across two trials per build on the
+216-cell fixture, median tessellation time rose from 14.19 to 15.11
+seconds. We restored the original receiver after this comparison.
+[Newton timing and exact geometry receipts](../tests/reference/m3_parallel/newton-slurm-validation/received-vertex-cache-148446b.json)
+
 The 27-cell moving-field control ran on the Newton login host with eight
 MPI ranks and one thread per rank. Sparse and full exchange both reproduced
 all three serial field, operator and rate CSVs byte for byte. For the

@@ -1,0 +1,297 @@
+{
+  "archive": {
+    "bytes": 6512640,
+    "sha256": "ed2f480217f9da17bf698f45e4be276bc0b7898c39cc814e151411694867baf0"
+  },
+  "baseline_archive": {
+    "bytes": 6512640,
+    "sha256": "4e4e5ac47af8ed9d80c71e40082fc93be2198fc2fca6f049ffddf8ad9d4ebe86"
+  },
+  "baseline_source": "f7402bb7161d36083494bb227d738b2c14dd5f53",
+  "binaries": {
+    "baseline": {
+      "bytes": 10434896,
+      "sha256": "73d10c981d5ccb8513a962b2a0725bce5043fa3e8e12a1224963cf5aa83a868a"
+    },
+    "cached": {
+      "bytes": 10451072,
+      "sha256": "ac4744fe61e340628458e5a852c03bde4f55575eca96e5b2eaa61848aefdb10b"
+    }
+  },
+  "build_finished_utc": "2026-12-04 18:41:45 UTC",
+  "build_log": {
+    "bytes": 10603,
+    "sha256": "cea06fcfd0b89861dfe178f8861c63c172f1843cc86b900c9a5380149af3636c"
+  },
+  "candidate_source": "148446b8cf9ef33e70df040929118476e3b7bad0",
+  "captured_files": 36,
+  "compiled_plan": {
+    "bytes": 56238,
+    "sha256": "b6534b54445238044fb1a8e20050a97518c5be394357310161648edf86e55748"
+  },
+  "disposition": "restore_original_intersection_reconstruction",
+  "empty_rank_control": [
+    {
+      "case": "indexed-n1",
+      "diagnostics": {
+        "cells": 1,
+        "epochs": 2,
+        "max_volume_residual": 0.0,
+        "periodic_crossing": true,
+        "reciprocal_faces": 6
+      },
+      "inputs": {
+        "fields.txt": "710bf07a82f8472cb518db89f5c3b020072c7184e5941c12ffc071177815aa86",
+        "input.txt": "c04f3f08b28134aa61d99ac385f606e68495b2c83343cd14c1d9390de3e2b204"
+      },
+      "observations": {
+        "slowest_rank_seconds": 0.001043965,
+        "writer_seconds": 0.001043515
+      },
+      "order": 0,
+      "original_job": "450",
+      "outputs": {
+        "mesh.csv": {
+          "bytes": 17412,
+          "sha256": "b69151e03e965138eab6dd80e070a04e5ab2a82d385e9a69b709af2a64720a5a"
+        },
+        "ownership.csv": {
+          "bytes": 116,
+          "sha256": "f27f048a7b68ac3cc03e43b15184607efc17417f0c3a3935f70ad54f7c95de9f"
+        }
+      },
+      "profile": "baseline",
+      "seconds": 0.2656132229603827,
+      "source": "f7402bb7161d36083494bb227d738b2c14dd5f53",
+      "status": 0,
+      "stdout_stderr": {
+        "bytes": 2299,
+        "sha256": "3372dfb97749b5547f7bd93206bd4cafcd2dadb3eb761e21310beba8cc448300"
+      }
+    },
+    {
+      "case": "indexed-n1",
+      "diagnostics": {
+        "cells": 1,
+        "epochs": 2,
+        "max_volume_residual": 0.0,
+        "periodic_crossing": true,
+        "reciprocal_faces": 6
+      },
+      "inputs": {
+        "fields.txt": "710bf07a82f8472cb518db89f5c3b020072c7184e5941c12ffc071177815aa86",
+        "input.txt": "c04f3f08b28134aa61d99ac385f606e68495b2c83343cd14c1d9390de3e2b204"
+      },
+      "observations": {
+        "slowest_rank_seconds": 0.001047014,
+        "writer_seconds": 0.001047014
+      },
+      "order": 1,
+      "original_job": "450",
+      "outputs": {
+        "mesh.csv": {
+          "bytes": 17412,
+          "sha256": "b69151e03e965138eab6dd80e070a04e5ab2a82d385e9a69b709af2a64720a5a"
+        },
+        "ownership.csv": {
+          "bytes": 116,
+          "sha256": "f27f048a7b68ac3cc03e43b15184607efc17417f0c3a3935f70ad54f7c95de9f"
+        }
+      },
+      "profile": "cached",
+      "seconds": 0.26533681101864204,
+      "source": "148446b8cf9ef33e70df040929118476e3b7bad0",
+      "status": 0,
+      "stdout_stderr": {
+        "bytes": 2299,
+        "sha256": "c73d09df952497fde480252ec4953dc75e388f8028d5b169dd976486d3cbfe5c"
+      }
+    }
+  ],
+  "environment": {
+    "host": "nnewl2.nnew",
+    "mpi": "mpirun (Open MPI) 5.0.10\n\nReport bugs to https://www.open-mpi.org/community/help/",
+    "ranks": 4,
+    "rayon_threads_per_rank": 1
+  },
+  "geometry_controls": 9,
+  "medians": {
+    "baseline": {
+      "slowest_rank_seconds": 14.1946272695,
+      "writer_seconds": 14.194613002
+    },
+    "cached": {
+      "slowest_rank_seconds": 15.11124633,
+      "writer_seconds": 15.111204450999999
+    }
+  },
+  "passed": true,
+  "recorded_cases": {
+    "bytes": 3961,
+    "sha256": "607f28dbb59bb47c1a774069f070c8889e71c94e0fb31f48dab7e85f85c4d5b2"
+  },
+  "relative_slowest_rank_time_change": 0.06457507077128688,
+  "result_archive": {
+    "bytes": 3819443,
+    "sha256": "f27e99e5f5f914b10d02535b0bcb5f317ba26b3d512a2ba85c2010e9c58c241e"
+  },
+  "runner": {
+    "bytes": 5684,
+    "sha256": "bd44602921f7af6e7ca06603f910629648b1d712a309b7e945ea2a2f1e4a34fe"
+  },
+  "schema": "openmhd-newton-received-vertex-cache-v1",
+  "trials": [
+    {
+      "case": "indexed-n6",
+      "diagnostics": {
+        "cells": 216,
+        "epochs": 2,
+        "max_volume_residual": 0.0,
+        "periodic_crossing": true,
+        "reciprocal_faces": 3284
+      },
+      "inputs": {
+        "fields.txt": "0adc65bbbc39d2412a130c2a3898a1e07cc523ff495b588066b39ab6ce4ee847",
+        "input.txt": "37e29b86e348580c3693a6268eea7e3e1064878823bd20fada45ca54309b4ba4"
+      },
+      "observations": {
+        "slowest_rank_seconds": 14.187612109,
+        "writer_seconds": 14.187597749
+      },
+      "order": 0,
+      "original_job": "477",
+      "outputs": {
+        "mesh.csv": {
+          "bytes": 12605243,
+          "sha256": "5edeb6f938ed7ca5b31d9cc1e4e1c24a18d12b52333b13f751caba958bf1b4d3"
+        },
+        "ownership.csv": {
+          "bytes": 18804,
+          "sha256": "35884dfae36d114ca43602af882108ffec27230451551fa193155f539b8176ba"
+        }
+      },
+      "profile": "baseline",
+      "seconds": 14.649162854999304,
+      "source": "f7402bb7161d36083494bb227d738b2c14dd5f53",
+      "status": 0,
+      "stdout_stderr": {
+        "bytes": 2367,
+        "sha256": "c4cafc1a79b7036b7b30ef9d5f00a316f2e5a8741fd03527a9db84e9e012f08f"
+      }
+    },
+    {
+      "case": "indexed-n6",
+      "diagnostics": {
+        "cells": 216,
+        "epochs": 2,
+        "max_volume_residual": 0.0,
+        "periodic_crossing": true,
+        "reciprocal_faces": 3284
+      },
+      "inputs": {
+        "fields.txt": "0adc65bbbc39d2412a130c2a3898a1e07cc523ff495b588066b39ab6ce4ee847",
+        "input.txt": "37e29b86e348580c3693a6268eea7e3e1064878823bd20fada45ca54309b4ba4"
+      },
+      "observations": {
+        "slowest_rank_seconds": 15.133871591999998,
+        "writer_seconds": 15.133829709
+      },
+      "order": 1,
+      "original_job": "477",
+      "outputs": {
+        "mesh.csv": {
+          "bytes": 12605243,
+          "sha256": "5edeb6f938ed7ca5b31d9cc1e4e1c24a18d12b52333b13f751caba958bf1b4d3"
+        },
+        "ownership.csv": {
+          "bytes": 18804,
+          "sha256": "35884dfae36d114ca43602af882108ffec27230451551fa193155f539b8176ba"
+        }
+      },
+      "profile": "cached",
+      "seconds": 15.550737585988827,
+      "source": "148446b8cf9ef33e70df040929118476e3b7bad0",
+      "status": 0,
+      "stdout_stderr": {
+        "bytes": 2367,
+        "sha256": "bbf72b9249b4e8ed572327a50be7dd5ee8a97194dfcaea2e464ef4dd4e9ffc4d"
+      }
+    },
+    {
+      "case": "indexed-n6",
+      "diagnostics": {
+        "cells": 216,
+        "epochs": 2,
+        "max_volume_residual": 0.0,
+        "periodic_crossing": true,
+        "reciprocal_faces": 3284
+      },
+      "inputs": {
+        "fields.txt": "0adc65bbbc39d2412a130c2a3898a1e07cc523ff495b588066b39ab6ce4ee847",
+        "input.txt": "37e29b86e348580c3693a6268eea7e3e1064878823bd20fada45ca54309b4ba4"
+      },
+      "observations": {
+        "slowest_rank_seconds": 15.088621068,
+        "writer_seconds": 15.088579193
+      },
+      "order": 2,
+      "original_job": "477",
+      "outputs": {
+        "mesh.csv": {
+          "bytes": 12605243,
+          "sha256": "5edeb6f938ed7ca5b31d9cc1e4e1c24a18d12b52333b13f751caba958bf1b4d3"
+        },
+        "ownership.csv": {
+          "bytes": 18804,
+          "sha256": "35884dfae36d114ca43602af882108ffec27230451551fa193155f539b8176ba"
+        }
+      },
+      "profile": "cached",
+      "seconds": 15.551636332995258,
+      "source": "148446b8cf9ef33e70df040929118476e3b7bad0",
+      "status": 0,
+      "stdout_stderr": {
+        "bytes": 2367,
+        "sha256": "1da11ceb31c0a5e9af516f656c7aa6c01efcbbc5ecfc70e8192e5f7a145b6047"
+      }
+    },
+    {
+      "case": "indexed-n6",
+      "diagnostics": {
+        "cells": 216,
+        "epochs": 2,
+        "max_volume_residual": 0.0,
+        "periodic_crossing": true,
+        "reciprocal_faces": 3284
+      },
+      "inputs": {
+        "fields.txt": "0adc65bbbc39d2412a130c2a3898a1e07cc523ff495b588066b39ab6ce4ee847",
+        "input.txt": "37e29b86e348580c3693a6268eea7e3e1064878823bd20fada45ca54309b4ba4"
+      },
+      "observations": {
+        "slowest_rank_seconds": 14.20164243,
+        "writer_seconds": 14.201628255
+      },
+      "order": 3,
+      "original_job": "477",
+      "outputs": {
+        "mesh.csv": {
+          "bytes": 12605243,
+          "sha256": "5edeb6f938ed7ca5b31d9cc1e4e1c24a18d12b52333b13f751caba958bf1b4d3"
+        },
+        "ownership.csv": {
+          "bytes": 18804,
+          "sha256": "35884dfae36d114ca43602af882108ffec27230451551fa193155f539b8176ba"
+        }
+      },
+      "profile": "baseline",
+      "seconds": 14.648775228008162,
+      "source": "f7402bb7161d36083494bb227d738b2c14dd5f53",
+      "status": 0,
+      "stdout_stderr": {
+        "bytes": 2367,
+        "sha256": "14ee064ef8d6161cad15fd024a98d63dbde3edc3b27e53cdcdaf65f4a1e75bcb"
+      }
+    }
+  ]
+}

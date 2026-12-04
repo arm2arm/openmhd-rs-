@@ -30,7 +30,7 @@ impl Budget {
         self.contacts += extra.contacts;
     }
 
-    pub(super) fn tick(&mut self) -> Result<()> {
+    fn tick(&mut self) -> Result<()> {
         self.predicates += 1;
         if self.predicates > MAX_PREDICATES {
             return Err(GeometryError3::ResourceLimit("predicate operations"));

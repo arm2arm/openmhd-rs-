@@ -4,7 +4,7 @@
 use super::*;
 use mhd_io::{Decoder, Encoder, digest};
 use mhd_parallel::{layout::Layout, partition::Partition};
-use std::{collections::btree_map::Entry, num::NonZeroUsize, ops::Range};
+use std::{num::NonZeroUsize, ops::Range};
 
 mod catalogue;
 
@@ -162,7 +162,6 @@ impl OwnerClipping<'_> {
         // Reconstruction performs extra local checks, excluded from the serial-equivalent
         // predicate ledger. Its own hard budget stays active.
         let mut extra = Budget::default();
-        let mut intersections = BTreeMap::new();
         for _ in 0..count {
             let plane = d.usize()?;
             let n = d.count(24)?;
@@ -175,19 +174,9 @@ impl OwnerClipping<'_> {
                 if indices.iter().any(|&i| i >= planes.len()) {
                     return Err("unknown vertex support in clipping packet".into());
                 }
-                // Face incidences sharing a defining triple use the same immutable
-                // planes. Charge each incidence to the reconstruction budget.
-                let vertex = match intersections.entry(indices) {
-                    Entry::Occupied(entry) => {
-                        extra.tick().map_err(|e| e.to_string())?;
-                        entry.into_mut()
-                    }
-                    Entry::Vacant(entry) => entry.insert(
-                        clip::intersection(indices, &planes, &mut extra)
-                            .map_err(|e| e.to_string())?,
-                    ),
-                };
-                vertices.push(vertex.clone());
+                vertices.push(
+                    clip::intersection(indices, &planes, &mut extra).map_err(|e| e.to_string())?,
+                );
             }
             polygons.push(clip::Polygon { plane, vertices });
         }
