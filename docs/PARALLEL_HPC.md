@@ -143,4 +143,10 @@ with empty ranks. The full and root-only 9³ runs took 147.01 and
 148.17 seconds, respectively. Each mode ran once on one node.
 [Paired geometry, ownership and per-rank communication records](../tests/reference/m3_parallel/newton-slurm-validation/root-mesh-pairs-ca0c341.json)
 
+The root-only executable also passed the full 13-case indexed replay.
+Every mesh and ownership file matched the earlier all-rank campaign for
+the same layout. The 72 rank/epoch records verify that only rank zero
+assembled the exported geometry.
+[Full indexed replay and artifact hashes](../tests/reference/m3_parallel/newton-slurm-validation/root-export-replay-ca0c341.json)
+
 At 2,048 particles on one MPI rank, the seven-sample median force-kernel time fell from 87.77 ms on one thread to 5.50 ms on sixteen OpenMP threads. Rayon went from 87.89 ms to 5.57 ms. These are single-node direct-force measurements. [Timings and execution identities](../tests/reference/m3_parallel/newton-slurm-validation/native-gravity-15fd804.json)
