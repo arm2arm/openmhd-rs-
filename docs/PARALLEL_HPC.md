@@ -76,7 +76,7 @@ python3 -B "$run/source/scripts/slurm_benchmark.py" submit "$run" \
 python3 -B "$run/source/scripts/slurm_benchmark.py" wait "$run"
 ```
 
-The canary uses the archived 3D face flip on one and two ranks and the analytic two-particle gravity case with both threading backends. `mesh` measures a fixed jittered (8^3) mesh on 1, 2, 4 and 8 threads. `hybrid` and `gravity` stage the registered strong-scaling and force-kernel matrices. `analysis` reruns the published face-flip reduction and the archived 48-case gravity audit.
+The canary uses the archived 3D face flip on one and two ranks and the analytic two-particle gravity case with both threading backends. `mesh` measures a fixed jittered $8^3$ mesh on 1, 2, 4 and 8 threads. All four timings use the same solver path and verify scientific files against the single-thread output. The canary provides the exact-reference comparison. `hybrid` and `gravity` stage the registered strong-scaling and force-kernel matrices. `analysis` reruns the published face-flip reduction and the archived 48-case gravity audit.
 
 The build job checks formatting and strict Clippy, compiles each selected executable once, and records the compiler, linked libraries, job ID and executable checksums. Array groups share one resource declaration. Tasks run one at a time for comparable timing. The independent review depends on successful completion of the build and every array group. Use `--build-from` with a verified run directory to reuse binaries for the same source and site environment. Keep `plan.json`, `submission/`, `build/receipt.json`, case receipts, raw outputs and `verified.json` with the results. Memory is the Slurm job cgroup peak when the site exposes it.
 

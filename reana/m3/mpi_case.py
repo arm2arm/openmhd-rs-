@@ -280,7 +280,12 @@ def main():
         args = [*launch, str(exe), str(c["threads"]),
                 *(["--halo", c["halo"]] if "halo" in c else []), *arguments(c, out)]
         begin=time.monotonic()
-        run=subprocess.run(args,env=env,capture_output=True,timeout=c["timeout"])
+        try:
+            run=subprocess.run(args,env=env,capture_output=True,timeout=c["timeout"])
+        except subprocess.TimeoutExpired as failure:
+            with Path("process.log").open("ab") as log:
+                log.write((failure.stdout or b"") + (failure.stderr or b""))
+            raise
         sec=time.monotonic()-begin
         with Path("process.log").open("ab") as log:
             log.write(run.stdout+run.stderr)

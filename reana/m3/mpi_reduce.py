@@ -55,7 +55,15 @@ def main():
                          halo_bytes=sum(r["halo"] for r in result["samples"][0]["ranks"]),
                          work=[r["work"] for r in result["samples"][0]["ranks"]]))
     flavor=plan["kind"]
-    ref=next(row for row in rows if row["case"]["reference"]) if flavor!="weak" else rows[0]
+    require(flavor in ("strong", "weak", "restart") or
+            (flavor == "layout" and scheduler == "slurm"), "known comparison kind")
+    if flavor == "layout":
+        require(all(not row["case"]["reference"] for row in rows), "one solver across timed layouts")
+        baselines = [row for row in rows if (row["case"]["ranks"], row["case"]["threads"]) == (1, 1)]
+        require(len(baselines) == 1, "one timed single-rank, single-thread baseline")
+        ref = baselines[0]
+    else:
+        ref=next(row for row in rows if row["case"]["reference"]) if flavor!="weak" else rows[0]
     expected=science[ref[identity]]
     for row in rows:
         c=row["case"]

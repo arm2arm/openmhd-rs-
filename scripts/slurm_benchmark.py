@@ -90,7 +90,7 @@ def cases_for(suite):
         mesh = [fixed("flip-mesh", 1, 1, True), fixed("flip-mesh", 2, 1)]
         gravity = {k: v for k, v in gravity_matrix().items() if v["n"] == 2 and v["ranks"] == 2}
     elif suite == "mesh":
-        mesh = [fixed("jitter-mesh", 1, t, t == 1, n=8, repeats=3) for t in (1, 2, 4, 8)]
+        mesh = [fixed("jitter-mesh", 1, threads, n=8, repeats=3) for threads in (1, 2, 4, 8)]
         gravity = {}
     elif suite == "hybrid":
         mesh, gravity = strong(), {}
@@ -340,7 +340,7 @@ def execute_case(run, plan, group_index, env):
                                        memory_peak_bytes=memory_peak(), outputs={n: pin(folder / n) for n in outputs}))
 
 
-def compare(run, label, rows, env, archive=False):
+def compare(run, label, rows, env, archive=False, kind="strong"):
     folder = run / "review" / label
     folder.mkdir(parents=True)
     first = rows[0][1]
@@ -356,7 +356,7 @@ def compare(run, label, rows, env, archive=False):
                            "result_sha256": pin(result_path)["sha256"],
                            "archive_sha256": pin(archive_path)["sha256"]})
     plan = dict(label=settings["label"], source=settings["source"], parent=settings["parent"],
-                exe=settings["binary_sha256"], kind="strong", cases=identities)
+                exe=settings["binary_sha256"], kind=kind, cases=identities)
     if not archive:
         plan["scheduler"] = "slurm"
     write(folder / "comparison.json", plan)
@@ -439,7 +439,8 @@ def review(run, plan, env):
                     {name: hashlib.sha256(body).hexdigest() for name, body in reference.items()
                      if name != "ownership.csv"}, "native flip reproduces archived scientific files")
     for label, rows in by_family.items():
-        verified[label] = pin(compare(run, label, rows, env))
+        kind = "layout" if plan["suite"] == "mesh" else "strong"
+        verified[label] = pin(compare(run, label, rows, env, kind=kind))
     write(run / "verified.json", dict(schema="openmhd.slurm.benchmark-result.v1",
                                       source=plan["source"], suite=plan["suite"], cases=len(jobs),
                                       plan=pin(run / "plan.json"), review_job_id=os.environ["SLURM_JOB_ID"],
