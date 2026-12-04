@@ -1,0 +1,748 @@
+{
+  "cases": [
+    {
+      "result": {
+        "cells": 512,
+        "checks": {
+          "independent_face_divergence_difference": 7.595486739564449e-16,
+          "magnetic_mean": 0.0,
+          "reference_uncertainty": 5.0144566217519485e-11,
+          "signed_shared_face_sum": 3.623945761532798e-18
+        },
+        "divergence": {
+          "cell_ls": {
+            "l1": 0.06673324384217061,
+            "maximum": 0.4835386723243439,
+            "rms": 0.09943054862990519,
+            "signed_mean": -0.0011352852106096638
+          },
+          "face_limited": {
+            "l1": 0.10481415074648956,
+            "maximum": 0.8707746234048711,
+            "rms": 0.16589472335417965,
+            "signed_mean": -7.806255641895632e-18
+          },
+          "face_mean": {
+            "l1": 0.07771057839152891,
+            "maximum": 0.602183149817965,
+            "rms": 0.11531103734675155,
+            "signed_mean": 1.0354130747236567e-17
+          }
+        },
+        "faces": 4067,
+        "input_sha256": "ec94b1dcc453975deb20138db8cf94fbdc80c00a6cec9bc875069cda94f96b73",
+        "largest_triangle_visits": 1945,
+        "limits": {
+          "independent_face_divergence_difference": 1e-12,
+          "magnetic_mean": 1e-09,
+          "reference_uncertainty": 1e-05,
+          "signed_shared_face_sum": 1e-12
+        },
+        "native_sha256": "ec6163954e4fb4f0903d1d0fe1ec9a2074be39248ffe87e2db93375777413597",
+        "observations_sha256": "a9b95b05a70ba2c9758951cf63e53497c54ab21f06c3e2ceecfb83feb5d5c60c",
+        "passed": true,
+        "reference_scale": 2.857142857142857,
+        "relative_l1": 0.9864907849135334,
+        "schema": "openmhd.m2c.localized-shared-face-pilot.v1",
+        "selection": {
+          "build_uuid": "3b4395a5-d79c-4eae-bdde-11588c9d13f0",
+          "component": "z",
+          "control_preflight": "6f53d7e3-1e86-4542-8031-ae38cb35793c",
+          "exponents": [
+            1,
+            1,
+            0
+          ],
+          "inputs": {
+            "field-operator": "23564f5544474264c09cc9ffb03fcc8788cd0ed4afbbbf968a29d20baf084052",
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+            "m2c_shared_face_localized.py": "38a723b8d723196b0e592521ee897256e938c3f1a83f177e9c0419867143e103",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "protocol.md": "ba6963f3472dec42f3c89da1b0b7a066909fc73f3d24099009de51064005fc50"
+          },
+          "mean": [
+            0.3,
+            -0.2,
+            0.4
+          ],
+          "mesh": "seed1",
+          "n": 8,
+          "polynomial_controls": {
+            "test_all_plateau_monomials_through_degree_three": "d5216267-6c78-4fac-acf6-19771e8eb828",
+            "test_periodic_translation_orientation_and_outside": "ce56abb3-83be-4c41-b642-ecb5bc4bad3c",
+            "test_rejects_an_unsupported_chart_and_monomial": "ffb44f02-e8c9-48fd-9bbd-d0efc22c6b0a",
+            "test_transition_against_independent_adaptive_integrals": "afc083d7-b573-4a83-a63c-788f6c9212c7"
+          },
+          "profile": "topological",
+          "reference_revision": "0236a6af4b4fca9e8834367d9fe8507bb1673a16",
+          "source_revision": "217560ccf7675f09aaf956c24b9de3013bc27a1a",
+          "threads": 2
+        },
+        "signed_mean_error": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "workflow": {
+        "inputs": "b3dd4c2925ab7f1cefea1c4fafc00e458f1a2ef94659213b1be2fd7d484e3cd6",
+        "outputs": {
+          "input.bin": {
+            "bytes": 663172,
+            "sha256": "ec94b1dcc453975deb20138db8cf94fbdc80c00a6cec9bc875069cda94f96b73"
+          },
+          "native.bin": {
+            "bytes": 24663,
+            "sha256": "ec6163954e4fb4f0903d1d0fe1ec9a2074be39248ffe87e2db93375777413597"
+          },
+          "native.stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observations.npz": {
+            "bytes": 60121,
+            "sha256": "a9b95b05a70ba2c9758951cf63e53497c54ab21f06c3e2ceecfb83feb5d5c60c"
+          },
+          "result.json": {
+            "bytes": 3210,
+            "sha256": "1ffbec4946ef25c61f9e4d67a97f111fba9f650b9b7cc6773016e98a18b1acbb"
+          }
+        },
+        "spec": "bb26a7401121e1372f48f504d8637734d5a032d1fabf6445bfbff4ec0087873f",
+        "uuid": "ec3fb793-f1f4-48f9-b806-41f1f4266a2f",
+        "workflow": "openmhd-cf-polynomial-0236a6af4b-xy.1"
+      }
+    },
+    {
+      "result": {
+        "cells": 512,
+        "checks": {
+          "independent_face_divergence_difference": 6.608103821081901e-16,
+          "magnetic_mean": 0.0,
+          "reference_uncertainty": 5.0144566217519485e-11,
+          "signed_shared_face_sum": 4.155204826050695e-18
+        },
+        "divergence": {
+          "cell_ls": {
+            "l1": 0.013721435568519243,
+            "maximum": 0.0840309913496589,
+            "rms": 0.01956143706738704,
+            "signed_mean": -6.18927381969167e-05
+          },
+          "face_limited": {
+            "l1": 0.022915359229905913,
+            "maximum": 0.14052813852860863,
+            "rms": 0.03278783937368889,
+            "signed_mean": -1.599198204416119e-17
+          },
+          "face_mean": {
+            "l1": 0.015588337306313198,
+            "maximum": 0.09663206533704914,
+            "rms": 0.022186335243817613,
+            "signed_mean": -1.1872013788716274e-17
+          }
+        },
+        "faces": 4067,
+        "input_sha256": "353f94c1e1adfd35513674f0a8bd07b381aa501040a33c4dd7c42a7483a7a46a",
+        "largest_triangle_visits": 1945,
+        "limits": {
+          "independent_face_divergence_difference": 1e-12,
+          "magnetic_mean": 1e-09,
+          "reference_uncertainty": 1e-05,
+          "signed_shared_face_sum": 1e-12
+        },
+        "native_sha256": "7023d5cecb4c411ceab3c3fe65549ca75a5a5235e10d85dc24316a3ee2c4a3fb",
+        "observations_sha256": "969e40ddbe881982665ea3efc179e13ae82974107def6832c6630269b1505f9d",
+        "passed": true,
+        "reference_scale": 2.857142857142857,
+        "relative_l1": 1.1289829711258295,
+        "schema": "openmhd.m2c.localized-shared-face-pilot.v1",
+        "selection": {
+          "build_uuid": "3b4395a5-d79c-4eae-bdde-11588c9d13f0",
+          "component": "z",
+          "control_preflight": "6f53d7e3-1e86-4542-8031-ae38cb35793c",
+          "exponents": [
+            1,
+            1,
+            1
+          ],
+          "inputs": {
+            "field-operator": "23564f5544474264c09cc9ffb03fcc8788cd0ed4afbbbf968a29d20baf084052",
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+            "m2c_shared_face_localized.py": "38a723b8d723196b0e592521ee897256e938c3f1a83f177e9c0419867143e103",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "protocol.md": "ba6963f3472dec42f3c89da1b0b7a066909fc73f3d24099009de51064005fc50"
+          },
+          "mean": [
+            0.3,
+            -0.2,
+            0.4
+          ],
+          "mesh": "seed1",
+          "n": 8,
+          "polynomial_controls": {
+            "test_all_plateau_monomials_through_degree_three": "d5216267-6c78-4fac-acf6-19771e8eb828",
+            "test_periodic_translation_orientation_and_outside": "ce56abb3-83be-4c41-b642-ecb5bc4bad3c",
+            "test_rejects_an_unsupported_chart_and_monomial": "ffb44f02-e8c9-48fd-9bbd-d0efc22c6b0a",
+            "test_transition_against_independent_adaptive_integrals": "afc083d7-b573-4a83-a63c-788f6c9212c7"
+          },
+          "profile": "topological",
+          "reference_revision": "0236a6af4b4fca9e8834367d9fe8507bb1673a16",
+          "source_revision": "217560ccf7675f09aaf956c24b9de3013bc27a1a",
+          "threads": 2
+        },
+        "signed_mean_error": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "workflow": {
+        "inputs": "c7308c5164b8a136fb6f007ed6204bea0cb7b395b990e2f5d63f86a336175289",
+        "outputs": {
+          "input.bin": {
+            "bytes": 663172,
+            "sha256": "353f94c1e1adfd35513674f0a8bd07b381aa501040a33c4dd7c42a7483a7a46a"
+          },
+          "native.bin": {
+            "bytes": 24663,
+            "sha256": "7023d5cecb4c411ceab3c3fe65549ca75a5a5235e10d85dc24316a3ee2c4a3fb"
+          },
+          "native.stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "observations.npz": {
+            "bytes": 60091,
+            "sha256": "969e40ddbe881982665ea3efc179e13ae82974107def6832c6630269b1505f9d"
+          },
+          "result.json": {
+            "bytes": 3217,
+            "sha256": "376eae99d1666f8e369f5c6a581cf89f810ddc7129d6e4dad10cf00bfbe2d22b"
+          }
+        },
+        "spec": "bb26a7401121e1372f48f504d8637734d5a032d1fabf6445bfbff4ec0087873f",
+        "uuid": "b4a96f03-7bf3-41b6-ada0-18600fb2261d",
+        "workflow": "openmhd-cf-polynomial-0236a6af4b-xyz.1"
+      }
+    }
+  ],
+  "controls": {
+    "test_all_plateau_monomials_through_degree_three": {
+      "result": {
+        "control": {
+          "files": {
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+            "m2c_shared_face_localized.py": "38a723b8d723196b0e592521ee897256e938c3f1a83f177e9c0419867143e103",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "test_m2c_polynomial_reference.py": "17fb72182e5b7f4efe007bc021b928c8460671112a8d2563b5743c45385f441a"
+          },
+          "method": "test_all_plateau_monomials_through_degree_three",
+          "methods": [
+            "test_all_plateau_monomials_through_degree_three",
+            "test_periodic_translation_orientation_and_outside",
+            "test_rejects_an_unsupported_chart_and_monomial",
+            "test_transition_against_independent_adaptive_integrals"
+          ],
+          "parent": "6f53d7e3-1e86-4542-8031-ae38cb35793c",
+          "source": "0236a6af4b4fca9e8834367d9fe8507bb1673a16"
+        },
+        "discovered": [
+          "test_all_plateau_monomials_through_degree_three",
+          "test_periodic_translation_orientation_and_outside",
+          "test_rejects_an_unsupported_chart_and_monomial",
+          "test_transition_against_independent_adaptive_integrals"
+        ],
+        "errors": 0,
+        "failed": 0,
+        "log": "test_all_plateau_monomials_through_degree_three (test_m2c_polynomial_reference.LocalizedPolynomialReferenceTests.test_all_plateau_monomials_through_degree_three) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK\n",
+        "numpy": "1.26.4",
+        "ran": 1,
+        "scipy": "1.11.3",
+        "skipped": 0
+      },
+      "workflow": {
+        "inputs": "e66476ec839bd24b6bf86f3dcbefc1dc391eecbfea2dcd546bb9b74b3fb78d6d",
+        "outputs": {
+          "control-result.json": {
+            "bytes": 1829,
+            "sha256": "55e7eecdc43e9cc4e92e7456291d1bd5f071184087fccfd4d953f484ac75a532"
+          }
+        },
+        "spec": "8f03108e13d7579c3968f719b954775aa80a3b959788deaf31829a4a14eca555",
+        "uuid": "d5216267-6c78-4fac-acf6-19771e8eb828",
+        "workflow": "openmhd-cf-polynomial-0236a6af4b-5fe4e7ea26aa.1"
+      }
+    },
+    "test_periodic_translation_orientation_and_outside": {
+      "result": {
+        "control": {
+          "files": {
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+            "m2c_shared_face_localized.py": "38a723b8d723196b0e592521ee897256e938c3f1a83f177e9c0419867143e103",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "test_m2c_polynomial_reference.py": "17fb72182e5b7f4efe007bc021b928c8460671112a8d2563b5743c45385f441a"
+          },
+          "method": "test_periodic_translation_orientation_and_outside",
+          "methods": [
+            "test_all_plateau_monomials_through_degree_three",
+            "test_periodic_translation_orientation_and_outside",
+            "test_rejects_an_unsupported_chart_and_monomial",
+            "test_transition_against_independent_adaptive_integrals"
+          ],
+          "parent": "6f53d7e3-1e86-4542-8031-ae38cb35793c",
+          "source": "0236a6af4b4fca9e8834367d9fe8507bb1673a16"
+        },
+        "discovered": [
+          "test_all_plateau_monomials_through_degree_three",
+          "test_periodic_translation_orientation_and_outside",
+          "test_rejects_an_unsupported_chart_and_monomial",
+          "test_transition_against_independent_adaptive_integrals"
+        ],
+        "errors": 0,
+        "failed": 0,
+        "log": "test_periodic_translation_orientation_and_outside (test_m2c_polynomial_reference.LocalizedPolynomialReferenceTests.test_periodic_translation_orientation_and_outside) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.108s\n\nOK\n",
+        "numpy": "1.26.4",
+        "ran": 1,
+        "scipy": "1.11.3",
+        "skipped": 0
+      },
+      "workflow": {
+        "inputs": "bb387cf2735bc36405796b26a833f33a2055c9122262f316fd4674e00fde8df8",
+        "outputs": {
+          "control-result.json": {
+            "bytes": 1835,
+            "sha256": "66b2c6b526658fd1417105040ec3ab5284b0bee6a59b1fc23f18e5febcca220b"
+          }
+        },
+        "spec": "8f03108e13d7579c3968f719b954775aa80a3b959788deaf31829a4a14eca555",
+        "uuid": "ce56abb3-83be-4c41-b642-ecb5bc4bad3c",
+        "workflow": "openmhd-cf-polynomial-0236a6af4b-c3288410c355.1"
+      }
+    },
+    "test_rejects_an_unsupported_chart_and_monomial": {
+      "result": {
+        "control": {
+          "files": {
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+            "m2c_shared_face_localized.py": "38a723b8d723196b0e592521ee897256e938c3f1a83f177e9c0419867143e103",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "test_m2c_polynomial_reference.py": "17fb72182e5b7f4efe007bc021b928c8460671112a8d2563b5743c45385f441a"
+          },
+          "method": "test_rejects_an_unsupported_chart_and_monomial",
+          "methods": [
+            "test_all_plateau_monomials_through_degree_three",
+            "test_periodic_translation_orientation_and_outside",
+            "test_rejects_an_unsupported_chart_and_monomial",
+            "test_transition_against_independent_adaptive_integrals"
+          ],
+          "parent": "6f53d7e3-1e86-4542-8031-ae38cb35793c",
+          "source": "0236a6af4b4fca9e8834367d9fe8507bb1673a16"
+        },
+        "discovered": [
+          "test_all_plateau_monomials_through_degree_three",
+          "test_periodic_translation_orientation_and_outside",
+          "test_rejects_an_unsupported_chart_and_monomial",
+          "test_transition_against_independent_adaptive_integrals"
+        ],
+        "errors": 0,
+        "failed": 0,
+        "log": "test_rejects_an_unsupported_chart_and_monomial (test_m2c_polynomial_reference.LocalizedPolynomialReferenceTests.test_rejects_an_unsupported_chart_and_monomial) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+        "numpy": "1.26.4",
+        "ran": 1,
+        "scipy": "1.11.3",
+        "skipped": 0
+      },
+      "workflow": {
+        "inputs": "a0b9ca357be14532fb794e206e130e2c718dee8d2fe7af5ad32dd4381c082f64",
+        "outputs": {
+          "control-result.json": {
+            "bytes": 1826,
+            "sha256": "b12825454e15aa8af2248a56f9668b48b7d2ae6561d1beaab747147a8ea2d30f"
+          }
+        },
+        "spec": "8f03108e13d7579c3968f719b954775aa80a3b959788deaf31829a4a14eca555",
+        "uuid": "ffb44f02-e8c9-48fd-9bbd-d0efc22c6b0a",
+        "workflow": "openmhd-cf-polynomial-0236a6af4b-a9d233210469.1"
+      }
+    },
+    "test_transition_against_independent_adaptive_integrals": {
+      "result": {
+        "control": {
+          "files": {
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+            "m2c_shared_face_localized.py": "38a723b8d723196b0e592521ee897256e938c3f1a83f177e9c0419867143e103",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "test_m2c_polynomial_reference.py": "17fb72182e5b7f4efe007bc021b928c8460671112a8d2563b5743c45385f441a"
+          },
+          "method": "test_transition_against_independent_adaptive_integrals",
+          "methods": [
+            "test_all_plateau_monomials_through_degree_three",
+            "test_periodic_translation_orientation_and_outside",
+            "test_rejects_an_unsupported_chart_and_monomial",
+            "test_transition_against_independent_adaptive_integrals"
+          ],
+          "parent": "6f53d7e3-1e86-4542-8031-ae38cb35793c",
+          "source": "0236a6af4b4fca9e8834367d9fe8507bb1673a16"
+        },
+        "discovered": [
+          "test_all_plateau_monomials_through_degree_three",
+          "test_periodic_translation_orientation_and_outside",
+          "test_rejects_an_unsupported_chart_and_monomial",
+          "test_transition_against_independent_adaptive_integrals"
+        ],
+        "errors": 0,
+        "failed": 0,
+        "log": "test_transition_against_independent_adaptive_integrals (test_m2c_polynomial_reference.LocalizedPolynomialReferenceTests.test_transition_against_independent_adaptive_integrals) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.848s\n\nOK\n",
+        "numpy": "1.26.4",
+        "ran": 1,
+        "scipy": "1.11.3",
+        "skipped": 0
+      },
+      "workflow": {
+        "inputs": "1133a30f745e687f10a70dd10b63b9d77b9b4e161b5da16260895acf04fc2ced",
+        "outputs": {
+          "control-result.json": {
+            "bytes": 1850,
+            "sha256": "be3b6663c91899c7bbbd38e5637216f21f34faa338aea45bbb58978d94f1db0c"
+          }
+        },
+        "spec": "8f03108e13d7579c3968f719b954775aa80a3b959788deaf31829a4a14eca555",
+        "uuid": "afc083d7-b573-4a83-a63c-788f6c9212c7",
+        "workflow": "openmhd-cf-polynomial-0236a6af4b-92dea9cae364.1"
+      }
+    }
+  },
+  "evidence": {
+    "bytes": 1119433,
+    "members": {
+      "controls/all-plateau-monomials-through-degree-three/control.json": {
+        "bytes": 1139,
+        "sha256": "5fe4e7ea26aa6b3b306f64f76f75de407a4e26ecf9300e088ba3da607ab2a201"
+      },
+      "controls/all-plateau-monomials-through-degree-three/inputs.json": {
+        "bytes": 1489,
+        "sha256": "e66476ec839bd24b6bf86f3dcbefc1dc391eecbfea2dcd546bb9b74b3fb78d6d"
+      },
+      "controls/all-plateau-monomials-through-degree-three/outputs/control-result.json": {
+        "bytes": 1829,
+        "sha256": "55e7eecdc43e9cc4e92e7456291d1bd5f071184087fccfd4d953f484ac75a532"
+      },
+      "controls/all-plateau-monomials-through-degree-three/reana.yaml": {
+        "bytes": 1046,
+        "sha256": "8f03108e13d7579c3968f719b954775aa80a3b959788deaf31829a4a14eca555"
+      },
+      "controls/all-plateau-monomials-through-degree-three/result.json": {
+        "bytes": 435,
+        "sha256": "93104d1935bf4ed607902dd1da2e0f4729b9124d2fc33f4ec6197c10895d07ce"
+      },
+      "controls/all-plateau-monomials-through-degree-three/terminal.json": {
+        "bytes": 215,
+        "sha256": "515f5bf284265f8cb8af95064bdaacdcd1995bfe647a29e9131697216e955641"
+      },
+      "controls/all-plateau-monomials-through-degree-three/verified-start.json": {
+        "bytes": 337,
+        "sha256": "c018374808988a79bff58e7125ad31b696b46c0fed40afe1f1ea6682f735d2e7"
+      },
+      "controls/periodic-translation-orientation-and-outside/control.json": {
+        "bytes": 1141,
+        "sha256": "c3288410c35558f89df27ac5b8046ef7acea155b61b8a4192b8868fa85cbdd7a"
+      },
+      "controls/periodic-translation-orientation-and-outside/inputs.json": {
+        "bytes": 1489,
+        "sha256": "bb387cf2735bc36405796b26a833f33a2055c9122262f316fd4674e00fde8df8"
+      },
+      "controls/periodic-translation-orientation-and-outside/outputs/control-result.json": {
+        "bytes": 1835,
+        "sha256": "66b2c6b526658fd1417105040ec3ab5284b0bee6a59b1fc23f18e5febcca220b"
+      },
+      "controls/periodic-translation-orientation-and-outside/reana.yaml": {
+        "bytes": 1046,
+        "sha256": "8f03108e13d7579c3968f719b954775aa80a3b959788deaf31829a4a14eca555"
+      },
+      "controls/periodic-translation-orientation-and-outside/result.json": {
+        "bytes": 435,
+        "sha256": "52f23d4b16f2f34837a6da243b798b8f8606009c1708cf4c2f3b12cf549623d5"
+      },
+      "controls/periodic-translation-orientation-and-outside/terminal.json": {
+        "bytes": 215,
+        "sha256": "c77459db31f7f0f2f5dfdba7a8f3d78060c5402d08974abb03a7f5563d499fd5"
+      },
+      "controls/periodic-translation-orientation-and-outside/verified-start.json": {
+        "bytes": 338,
+        "sha256": "d8a6da0d1490376f0e3dae18bc1857d92e945bfc86df79b0637718af6b00f102"
+      },
+      "controls/rejects-an-unsupported-chart-and-monomial/control.json": {
+        "bytes": 1138,
+        "sha256": "a9d2332104692affc770d04775df23bb1f760b76065d901d92dea035be5ee5ef"
+      },
+      "controls/rejects-an-unsupported-chart-and-monomial/inputs.json": {
+        "bytes": 1489,
+        "sha256": "a0b9ca357be14532fb794e206e130e2c718dee8d2fe7af5ad32dd4381c082f64"
+      },
+      "controls/rejects-an-unsupported-chart-and-monomial/outputs/control-result.json": {
+        "bytes": 1826,
+        "sha256": "b12825454e15aa8af2248a56f9668b48b7d2ae6561d1beaab747147a8ea2d30f"
+      },
+      "controls/rejects-an-unsupported-chart-and-monomial/reana.yaml": {
+        "bytes": 1046,
+        "sha256": "8f03108e13d7579c3968f719b954775aa80a3b959788deaf31829a4a14eca555"
+      },
+      "controls/rejects-an-unsupported-chart-and-monomial/result.json": {
+        "bytes": 435,
+        "sha256": "2511758515c584bf56965d00adea10e0cc8e586eb54f23d132d13c6db8841712"
+      },
+      "controls/rejects-an-unsupported-chart-and-monomial/terminal.json": {
+        "bytes": 215,
+        "sha256": "f8c85d1012ad2dddc90fd066d80257192c97ec3a160f012027f1cdadf62d8dd0"
+      },
+      "controls/rejects-an-unsupported-chart-and-monomial/verified-start.json": {
+        "bytes": 337,
+        "sha256": "92f420ac49fa2ce8ccb058d9dbc781dbed1eba8c080f7fe766c3af6fc43f1b5f"
+      },
+      "controls/transition-against-independent-adaptive-integrals/control.json": {
+        "bytes": 1146,
+        "sha256": "92dea9cae3646db3885ff0677729ea843dd11e8665c2e7061a6a8dcddf8ecf08"
+      },
+      "controls/transition-against-independent-adaptive-integrals/inputs.json": {
+        "bytes": 1489,
+        "sha256": "1133a30f745e687f10a70dd10b63b9d77b9b4e161b5da16260895acf04fc2ced"
+      },
+      "controls/transition-against-independent-adaptive-integrals/outputs/control-result.json": {
+        "bytes": 1850,
+        "sha256": "be3b6663c91899c7bbbd38e5637216f21f34faa338aea45bbb58978d94f1db0c"
+      },
+      "controls/transition-against-independent-adaptive-integrals/reana.yaml": {
+        "bytes": 1046,
+        "sha256": "8f03108e13d7579c3968f719b954775aa80a3b959788deaf31829a4a14eca555"
+      },
+      "controls/transition-against-independent-adaptive-integrals/result.json": {
+        "bytes": 435,
+        "sha256": "a42ae3a33d9ef19a49b0825bbce8f6b443fa56093421c1aa28db024ead9c13a2"
+      },
+      "controls/transition-against-independent-adaptive-integrals/terminal.json": {
+        "bytes": 215,
+        "sha256": "c2ff2fc2787a19819214410e32c9cb08a493c99b26774e7471f057c92c5a1cd0"
+      },
+      "controls/transition-against-independent-adaptive-integrals/verified-start.json": {
+        "bytes": 337,
+        "sha256": "ed26c845a3c92ebb1bf94f9ac8c25dcd46ff223985d5f2f79f319e8b39bc1814"
+      },
+      "coordinator/archive_m2c_localized_polynomial_pilot_20261204.py": {
+        "bytes": 7035,
+        "sha256": "d093ce3429cacc542cccb455713e5efa6f8dee9809de4bc25c7a8c894be0b015"
+      },
+      "coordinator/run_c02_localized_polynomial_pilot_20261204.py": {
+        "bytes": 9194,
+        "sha256": "112daa1854a829bd6c92963fd6ea83b202e0c4f903f249767c49c6f5b9717dfd"
+      },
+      "frozen.json": {
+        "bytes": 1461,
+        "sha256": "83842e87133d2e300fe6b6d70d1ad2841efe405267f2a5b5522648521dd963fe"
+      },
+      "operator-origin.json": {
+        "bytes": 5045,
+        "sha256": "db072b7d84c9659b75434ce15ae2e5ddd41bca425d1f44046f5964e9c9242c81"
+      },
+      "preflight/control.json": {
+        "bytes": 1060,
+        "sha256": "97ed6995e4ab7df919b0a48cad95b12ebc609f5490076eaf73fa3d556297d86d"
+      },
+      "preflight/inputs.json": {
+        "bytes": 1489,
+        "sha256": "08d4d930cb5f3cf85b05d23397f5214c31a831964758a2b7d7de7600c81fe015"
+      },
+      "preflight/outputs/control-result.json": {
+        "bytes": 1465,
+        "sha256": "d476e005e690a7aefc48a510b70c02c7dd80765ec97e2ab81e8d28cf569944fd"
+      },
+      "preflight/reana.yaml": {
+        "bytes": 1046,
+        "sha256": "8f03108e13d7579c3968f719b954775aa80a3b959788deaf31829a4a14eca555"
+      },
+      "preflight/result.json": {
+        "bytes": 435,
+        "sha256": "adf5d2c917b8aa9eb1ad65ebcf69d85da86f559e5cd8b266949ea7bfe8ef4fc7"
+      },
+      "preflight/terminal.json": {
+        "bytes": 215,
+        "sha256": "6c6a177f940c7cd37c7ccf9ae916a18fb2653fae4ff5a893c4ca072bff8ead7a"
+      },
+      "preflight/verified-start.json": {
+        "bytes": 338,
+        "sha256": "731403e334777f01d7806027b0f33d0bcf742a817b4b6077cc250988efd4e32e"
+      },
+      "xy/inputs.json": {
+        "bytes": 1469,
+        "sha256": "b3dd4c2925ab7f1cefea1c4fafc00e458f1a2ef94659213b1be2fd7d484e3cd6"
+      },
+      "xy/outputs/input.bin": {
+        "bytes": 663172,
+        "sha256": "ec94b1dcc453975deb20138db8cf94fbdc80c00a6cec9bc875069cda94f96b73"
+      },
+      "xy/outputs/native.bin": {
+        "bytes": 24663,
+        "sha256": "ec6163954e4fb4f0903d1d0fe1ec9a2074be39248ffe87e2db93375777413597"
+      },
+      "xy/outputs/native.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "xy/outputs/observations.npz": {
+        "bytes": 60121,
+        "sha256": "a9b95b05a70ba2c9758951cf63e53497c54ab21f06c3e2ceecfb83feb5d5c60c"
+      },
+      "xy/outputs/result.json": {
+        "bytes": 3210,
+        "sha256": "1ffbec4946ef25c61f9e4d67a97f111fba9f650b9b7cc6773016e98a18b1acbb"
+      },
+      "xy/reana.yaml": {
+        "bytes": 1116,
+        "sha256": "bb26a7401121e1372f48f504d8637734d5a032d1fabf6445bfbff4ec0087873f"
+      },
+      "xy/result.json": {
+        "bytes": 950,
+        "sha256": "7034045b8546ea77b679103ff5f72425af514a70dfd2ca63f082e61e8aa53d82"
+      },
+      "xy/selection.json": {
+        "bytes": 1641,
+        "sha256": "42995543bae36977c96f13daafda434d3584f2918fca6762465b05af728466d7"
+      },
+      "xy/terminal.json": {
+        "bytes": 195,
+        "sha256": "cb262881e68bf2f2630e8209978b66da4f7a871375c633c3c1e519fc61acbf7b"
+      },
+      "xy/verified-start.json": {
+        "bytes": 327,
+        "sha256": "acea96610db703a4614ff76b0fc9b5b6ebc56220c8842b64c06d2fa232ab8c7c"
+      },
+      "xyz/inputs.json": {
+        "bytes": 1469,
+        "sha256": "c7308c5164b8a136fb6f007ed6204bea0cb7b395b990e2f5d63f86a336175289"
+      },
+      "xyz/outputs/input.bin": {
+        "bytes": 663172,
+        "sha256": "353f94c1e1adfd35513674f0a8bd07b381aa501040a33c4dd7c42a7483a7a46a"
+      },
+      "xyz/outputs/native.bin": {
+        "bytes": 24663,
+        "sha256": "7023d5cecb4c411ceab3c3fe65549ca75a5a5235e10d85dc24316a3ee2c4a3fb"
+      },
+      "xyz/outputs/native.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "xyz/outputs/observations.npz": {
+        "bytes": 60091,
+        "sha256": "969e40ddbe881982665ea3efc179e13ae82974107def6832c6630269b1505f9d"
+      },
+      "xyz/outputs/result.json": {
+        "bytes": 3217,
+        "sha256": "376eae99d1666f8e369f5c6a581cf89f810ddc7129d6e4dad10cf00bfbe2d22b"
+      },
+      "xyz/reana.yaml": {
+        "bytes": 1116,
+        "sha256": "bb26a7401121e1372f48f504d8637734d5a032d1fabf6445bfbff4ec0087873f"
+      },
+      "xyz/result.json": {
+        "bytes": 951,
+        "sha256": "6649b9add72ccb0981f5133b67105f31ad95b45b2dc0327551bc594f5cef1f92"
+      },
+      "xyz/selection.json": {
+        "bytes": 1641,
+        "sha256": "d68d9d62303488643cd9fc9c2bf27989d112cf68862d299ce07615fc797cd683"
+      },
+      "xyz/terminal.json": {
+        "bytes": 197,
+        "sha256": "11719c9a7daac51ae14916dd8940b9c0705fc3b64153e7d94a790d61df719adc"
+      },
+      "xyz/verified-start.json": {
+        "bytes": 329,
+        "sha256": "f35b9c1e37d63b1e58dcdfdc2451fe5a4efcd5640ed58efca1215fcd8cbd0367"
+      }
+    },
+    "name": "localized-polynomial-pilot.tar.gz",
+    "sha256": "d0c7a3fe03c9e02ccb1dac5f3b949c27ed733e37b51daefba5040e51a3e01fd3"
+  },
+  "full_cf_space": false,
+  "pilot_passed": true,
+  "preflight": {
+    "result": {
+      "control": {
+        "files": {
+          "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+          "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+          "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+          "m2c_shared_face_localized.py": "38a723b8d723196b0e592521ee897256e938c3f1a83f177e9c0419867143e103",
+          "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+          "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+          "test_m2c_polynomial_reference.py": "17fb72182e5b7f4efe007bc021b928c8460671112a8d2563b5743c45385f441a"
+        },
+        "method": null,
+        "methods": [
+          "test_all_plateau_monomials_through_degree_three",
+          "test_periodic_translation_orientation_and_outside",
+          "test_rejects_an_unsupported_chart_and_monomial",
+          "test_transition_against_independent_adaptive_integrals"
+        ],
+        "parent": null,
+        "source": "0236a6af4b4fca9e8834367d9fe8507bb1673a16"
+      },
+      "discovered": [
+        "test_all_plateau_monomials_through_degree_three",
+        "test_periodic_translation_orientation_and_outside",
+        "test_rejects_an_unsupported_chart_and_monomial",
+        "test_transition_against_independent_adaptive_integrals"
+      ],
+      "errors": 0,
+      "failed": 0,
+      "numpy": "1.26.4",
+      "ran": 0,
+      "scipy": "1.11.3",
+      "skipped": 0
+    },
+    "workflow": {
+      "inputs": "08d4d930cb5f3cf85b05d23397f5214c31a831964758a2b7d7de7600c81fe015",
+      "outputs": {
+        "control-result.json": {
+          "bytes": 1465,
+          "sha256": "d476e005e690a7aefc48a510b70c02c7dd80765ec97e2ab81e8d28cf569944fd"
+        }
+      },
+      "spec": "8f03108e13d7579c3968f719b954775aa80a3b959788deaf31829a4a14eca555",
+      "uuid": "6f53d7e3-1e86-4542-8031-ae38cb35793c",
+      "workflow": "openmhd-cf-polynomial-0236a6af4b-97ed6995e4ab.1"
+    }
+  },
+  "replay": {
+    "xy": {
+      "independent_face_divergence_difference": 2.373101715136272e-15,
+      "max_mean_error": 0.0,
+      "relative_l1": 0.9864907849135336
+    },
+    "xyz": {
+      "independent_face_divergence_difference": 2.67841304690819e-15,
+      "max_mean_error": 0.0,
+      "relative_l1": 1.1289829711258295
+    }
+  },
+  "source": "0236a6af4b4fca9e8834367d9fe8507bb1673a16"
+}

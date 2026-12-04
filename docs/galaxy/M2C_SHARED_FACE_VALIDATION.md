@@ -31,3 +31,14 @@ Use the registered radial cutoff with plateau radius 0.2 and outer radius 0.35. 
 The reference integrates the analytic potential across the independently constructed clipped polygons. The signed sum of these fluxes gives the cell-average curl by the divergence theorem. It uses no reconstructed potential from the Rust operator. A three-node Gauss rule in each Duffy coordinate integrates polynomials on the plateau. An accepted triangle in the transition uses 24 Gauss nodes in each coordinate. Split a triangle into four until it has an error estimate or reaches the stated refinement budget. Treat the flat endpoint intervals of width 1/32 in the normalized squared radius as constant, with the exponential tail retained in the error estimate. For transition triangles, bound the analytic integrand on a radius-1/2 complex disk in each Duffy coordinate. Cauchy's derivative estimate and the Gauss-Legendre remainder on [0,1] bound the truncation. The error estimate includes a binary64 allowance at the polygon and cell stages. [Gauss-Legendre remainder](https://dlmf.nist.gov/3.5.v).
 
 The four reference controls cover the exact plateau moments of all monomials through degree three, independent adaptive integration through the cutoff, periodic chart and orientation invariance, and rejection of an unsupported chart or degree. The pilot reports field error and the three divergence norms. Its pass criteria cover reference uncertainty, the imposed magnetic mean and the independently summed face divergence. The full spatial gate also requires the independent volume reference, all component monomials, both support policies, the point-curl comparator and the registered refinement and divergence measurements.
+
+### Measured pilot
+
+The import preflight resolved four controls and executed zero test methods. All four controls then passed as individual REANA workflows. The quadratic and cubic field pilots both used the original shared-face release binary. Their scaled reference uncertainty was at most $5.02\times10^{-11}$, the volume-weighted imposed field matched to the recorded precision, and the scaled signed face-divergence sums were below $4.2\times10^{-18}$. Independent replay recovered the field errors from the original binary arrays and recomputed the arithmetic-face divergence. [Workflow identities, limits and replay](../../tests/reference/m2c_shared_face_localized/verification.json) · [Raw inputs and measurements](../../tests/reference/m2c_shared_face_localized/localized-polynomial-pilot.tar.gz).
+
+| Potential | Coarse $8^3$ normalized magnetic L1 error |
+| --- | ---: |
+| Localized xy | 0.98649 |
+| Localized xyz | 1.12898 |
+
+These are coarse-grid errors. The finest-grid limit is 0.1. Both the refinement order and the finest error remain to be measured with the two support policies.
