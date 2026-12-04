@@ -1,0 +1,33 @@
+{
+  "schema": "openmhd-c1-box32-early-growth-v1",
+  "purpose": "Locate the onset of the matched-box discrepancy before nonlinear evolution",
+  "base_protocol": "benchmarks/cosmology/c1_box32_validation.json",
+  "matched_native_source": "f0d4c8f9973a205399cbc7182f2f5b8af7a06f8e",
+  "gadget_build_source": "2810b94678f56e3ac90a51cf8a6cbd698cc6374e",
+  "rust_build_source": "872a71289a2a8f05afd9fd1837617bbe58d765da",
+  "scale_factors": [0.01667406876057537, 0.017793572418073306, 0.020263118041422026],
+  "selections": {
+    "gadget-early": {
+      "engine": "gadget",
+      "ranks": 2,
+      "cpus": 2,
+      "memory": "4Gi",
+      "seconds": 720,
+      "parameters": {
+        "TimeMax": 0.020263118041422026,
+        "ErrTolIntAccuracy": 0.0025,
+        "MaxSizeTimestep": 0.0025,
+        "ErrTolForceAcc": 0.001
+      }
+    },
+    "rust128-early": {"engine": "rust", "mesh": 128, "max_log_step": 0.01, "cpus": 4, "memory": "4Gi", "seconds": 720},
+    "rust256-early": {"engine": "rust", "mesh": 256, "max_log_step": 0.01, "cpus": 4, "memory": "4Gi", "seconds": 720},
+    "rust256half-early": {"engine": "rust", "mesh": 256, "max_log_step": 0.005, "cpus": 4, "memory": "4Gi", "seconds": 720}
+  },
+  "pairs": {
+    "rust_mesh": {"candidate": "rust128-early", "reference": "rust256-early"},
+    "rust_time": {"candidate": "rust256-early", "reference": "rust256half-early"},
+    "matched": {"candidate": "rust256half-early", "reference": "gadget-early"}
+  },
+  "milestone_qualification": false
+}

@@ -170,6 +170,23 @@ The original matched-box verdict remains open for power agreement and
 resolved halo counts. [All 21 native snapshots, independent reductions
 and verdict](../tests/reference/c1_periodic_dark_matter/3ebd072099/matched-box32/verification.json).
 
+### Early growth comparison
+
+Use the same initial particle words to measure where the discrepancy starts.
+Run the original finer GADGET-4 force settings and the verified tiled Rust
+build at three earlier epochs. The epochs are at fractions $1/64$, $1/32$
+and $1/16$ of the original $\ln a$ interval. GADGET-4 ends at the third
+epoch, so all three requested times retain dyadic spacing in its shorter
+interval. Compare Rust force grids $128^3$ and $256^3$ at the same timestep
+cap, then halve the cap on $256^3$. Each selection is a separate workflow.
+
+Use the same particle IDs to compare the periodic displacements from the
+common initial catalogue and the peculiar velocities after applying the
+recorded format conversions. Retain the Fourier-band discrepancies with
+their signal-resolution flags. The three early comparisons locate
+differences before late-time halo formation. [Registered early epochs,
+resources and comparisons](../benchmarks/cosmology/c1_box32_early_growth.json).
+
 ### Measured Rust refinement
 
 All four Rust runs reached all three registered epochs with the original
