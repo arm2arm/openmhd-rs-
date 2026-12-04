@@ -48,6 +48,19 @@ The tiled build passed formatting, strict Clippy, release compilation and all te
 
 Both timings used AMD EPYC 9335 workers and four declared CPUs. The table measures the four-step evolution, including startup and output. [Raw endpoints, build provenance and timings](../tests/reference/c1_periodic_dark_matter/89b6ccbfb5/fft-timings/verification.json).
 
+On Newton, the $512^3$ TSC build applies the spectral force by mesh row
+and gathers each component immediately after its inverse transform.
+The acceleration buffer holds one vector per particle alongside the
+two complex grid buffers. Each component retains its original stencil order.
+The eight-thread nonlinear two-step replay used two trials per binary
+in baseline, streamed, streamed, baseline order. All four trials
+reproduced the registered particle, clock and configuration files byte
+for byte. Median elapsed time fell from 74.15 to 47.87 seconds
+(1.55× faster), and peak process RSS fell from 7.18 to 4.19 GiB.
+The build passed formatting, strict Clippy and all 16 cosmology tests.
+[Case and measurement plan](../benchmarks/cosmology/c1_box64_force_gather_timing.json) ·
+[Timings, memory and exact scientific output hashes](../tests/reference/c1_periodic_dark_matter/1164e3b/force-gather-slurm.json).
+
 ## Controls and use
 
 The controls cover the Einstein–de Sitter limit, periodic free streaming, oblique Fourier forces, Nyquist handling, net force, spatial and temporal refinement of a linear mode in flat ΛCDM, checked state updates and an odd-mesh FFT round trip. The linear comparison integrates an independent displacement equation in $\ln a$. The timestep test holds the mesh fixed and includes its analytic small-amplitude response $\sin(kh)/(kh)$ for particles staggered by half a cell in a fundamental axis-aligned mode. The spatial test uses the continuum growth reference.
