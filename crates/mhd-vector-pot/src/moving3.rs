@@ -119,7 +119,7 @@ pub struct CellMaterial3 {
 }
 #[derive(Clone, Copy, Debug)]
 pub struct SolveReport {
-    /// Total iterations when the screened correction uses two solves.
+    /// Conjugate-gradient iterations summed over normal solves. Direct solves add zero.
     pub iterations: usize,
     /// Largest normal-equation RHS norm over the solves.
     pub rhs_norm: f64,

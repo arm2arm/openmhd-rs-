@@ -848,6 +848,40 @@ all independent physical checks. Its relative magnetic error was
 50.356%. [Original input rejection, corrected release and reviewed
 period](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-screen-standing8-b19fec8c63/verification.json).
 
+### Fourier solve for the mesh-scaled screen
+
+The original eight-thread $64^3$ calibration completed 16 accepted steps.
+Its forecast was 275,433 seconds, above the 43,200-second allocation.
+Each of the first two Heun stages needed 390 conjugate-gradient iterations
+across the two screened solves. [Original calibration and runtime hold](../../../tests/reference/m2c_oblique_wave/c02-scaled-64-standing-calibration-b19fec8c63/hold.json).
+
+For a uniform periodic lattice the rows of the shared curl are translates.
+Map the actual owners to lattice indices and transform one assembled row.
+For each Fourier mode with stencil symbol $g$, set $w=\sqrt V g$.
+The corresponding screened normal matrix is
+$Q-ww^\ast$, where $Q=\operatorname{diag}(|w|^2+S_i)$ and $S$ is the
+original mesh-scaled screen. Solve this diagonal plus rank-one system in
+Fourier space using the same scalar screen, then evaluate the relative
+residual against the full assembled sparse matrix. A direct result must
+meet $10^{-11}$. The sparse conjugate-gradient path handles other meshes
+and any Fourier candidate that misses this tolerance. Both normal solves
+still run for each stage of the mesh-scaled profile.
+
+First compare the two solves on shuffled owners of the same regular mesh.
+Check that a deliberately different sparse row triggers the fallback and
+that the Fourier coefficients match at one and four threads. Use the same
+published $64^3$ standing catalog, 16-step calibration, cap, eight threads,
+and 32 GiB as before. Recompute the wall-time forecast by charging setup
+and the first four accepted timesteps at their measured cost, then
+projecting the remaining timesteps with the maximum of the next twelve
+accepted-step costs. Release a full period only after the actual build,
+solver checks, positivity, conservation, mean field, geometry and runtime
+checks pass. Reuse the original published catalogs for the four spatial
+levels, all on the new binary. The original 2% error and 1.8 order
+thresholds govern the complete ladder.
+
+### Fixed jittered continuation
+
 On the fixed jittered $64^3$ mesh, both waves reached the first checkpoint
 after 128 steps and 256 Heun stages. Both reproduced the verified calibration
 prefix. Each used eight threads and peaked at 21.42 GiB. The native standing

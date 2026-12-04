@@ -25,6 +25,16 @@ The package declarations support combining these dependencies with the project's
 
 The mesh review covers 33 versions from an earlier isolated lock. Match each name, version and checksum before reusing its material. For a vendored source tree preserve upstream sources, copyright notices, complete license texts and applicable change notices. For a binary, installer or container, include the readable notices and corresponding-source information for its actual components. Review the native libraries and data separately. [Third-party notices](../THIRD_PARTY.md)
 
+### Periodic Fourier solver
+
+The periodic normal solver pins RustFFT 6.4.1 with its optional SIMD
+features disabled. The workspace and MPI lockfiles also add num-integer
+0.1.47, primal-check 0.3.4, strength_reduce 0.2.4 and transpose 0.2.3.
+All five archive hashes match the two lockfiles. The published manifests
+offer MIT or Apache-2.0 for each package. Retain the published license
+and copyright notices for the chosen terms when distributing them.
+[Workspace lock](../Cargo.lock) · [MPI lock](../apps/openmhd-mpi/Cargo.lock).
+
 ## Reproduce or update the inventory
 
 Run from the repository root with Cargo and Python 3.11 or newer. Fetching populates Cargo’s registry cache without running build scripts. The inventory reader checks archive hashes and reads the published manifests. A changed row calls for a fresh review of its actual license files, headers and enabled features.
