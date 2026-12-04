@@ -1,0 +1,66 @@
+% C1 first matched box. Use restart mode 6 to write the common initial state.
+InitCondFile                 initial.hdf5
+OutputDir                    reference
+SnapshotFileBase             snapshot
+OutputListFilename           output_scale_factors.txt
+OutputListOn                 1
+ICFormat                     3
+SnapFormat                   3
+NumFilesPerSnapshot          1
+MaxFilesWithConcurrentIO     1
+
+ComovingIntegrationOn        1
+TimeBegin                    0.015625
+TimeMax                      1.0
+TimeOfFirstSnapshot          0.015625
+TimeBetSnapshot              0.0
+TimeBetStatistics            0.01
+BoxSize                      50.0
+Omega0                       0.308
+OmegaLambda                  0.692
+OmegaBaryon                  0.0482
+HubbleParam                  0.678
+Hubble                       100.0
+UnitLength_in_cm             3.085678e24
+UnitMass_in_g                1.989e43
+UnitVelocity_in_cm_per_s     1.0e5
+GravityConstantInternal      0.0
+
+NSample                      32
+GridSize                     32
+Seed                         181170
+SphereMode                   1
+PowerSpectrumType            0
+ReNormalizeInputSpectrum     1
+PrimordialIndex              1.0
+ShapeGamma                   0.21
+Sigma8                       0.9
+PowerSpectrumFile            unused-power-spectrum.txt
+InputSpectrum_UnitLength_in_cm 3.085678e24
+
+TypeOfOpeningCriterion       1
+ErrTolTheta                  0.75
+ErrTolThetaMax               1.0
+ErrTolForceAcc               0.002
+TopNodeFactor                3.0
+ActivePartFracForNewDomainDecomp 0.01
+ActivePartFracForPMinsteadOfEwald 0.05
+SofteningComovingClass0      0.01
+SofteningMaxPhysClass0       0.01
+SofteningClassOfPartType0    0
+SofteningClassOfPartType1    0
+
+ErrTolIntAccuracy            0.01
+MaxSizeTimestep              0.005
+MinSizeTimestep              0.0
+TimeLimitCPU                 1200
+CpuTimeBetRestartFile        600
+MaxMemSize                   900
+
+% Mandatory input fields for the external executable's parameter parser.
+CourantFac                   0.3
+ArtBulkViscConst             1.0
+DesNumNgb                    64
+MaxNumNgbDeviation           1
+InitGasTemp                  0.0
+MinEgySpec                   0.0

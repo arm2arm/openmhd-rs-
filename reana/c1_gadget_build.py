@@ -17,16 +17,13 @@ def pin(data):
     return dict(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
 
 
-def build(inputs):
-    plan = json.loads((inputs / "build-input.json").read_bytes())
+def verify_inputs(inputs, plan):
     for name, expected in plan["files"].items():
         if pin((inputs / name).read_bytes()) != expected:
             raise ValueError(f"GADGET-4 build input differs for {name}")
-    commit, tree = plan["commit"], plan["tree"]
-    if not all(re.fullmatch(r"[0-9a-f]{40}", value) for value in (commit, tree)):
-        raise ValueError("invalid frozen GADGET-4 Git identity")
-    workspace = Path("gadget-build").resolve()
-    workspace.mkdir()
+
+
+def runtime(inputs, workspace):
     deps = workspace / "packages"
     deps.mkdir()
     package_manifest = json.loads((inputs / "packages.json").read_bytes())
@@ -36,6 +33,21 @@ def build(inputs):
         if pin(data) != dict(bytes=int(package["size"]), sha256=package["sha256"]):
             raise ValueError(f"wrong Ubuntu package {filename}")
         subprocess.run(["dpkg-deb", "-x", str(inputs / filename), str(deps)], check=True)
+    conda = Path(sys.prefix).resolve()
+    lib = deps / "usr/lib/x86_64-linux-gnu"
+    env = environment(workspace / "mpi", os.environ)
+    env["LD_LIBRARY_PATH"] = os.pathsep.join(map(str, (lib, conda / "lib", env["LD_LIBRARY_PATH"])))
+    return env, deps / "usr/include", lib, conda
+
+
+def build(inputs):
+    plan = json.loads((inputs / "build-input.json").read_bytes())
+    verify_inputs(inputs, plan)
+    commit, tree = plan["commit"], plan["tree"]
+    if not all(re.fullmatch(r"[0-9a-f]{40}", value) for value in (commit, tree)):
+        raise ValueError("invalid frozen GADGET-4 Git identity")
+    workspace = Path("gadget-build").resolve()
+    workspace.mkdir()
     source = workspace / "source"
     subprocess.run(["git", "init", "-q", str(source)], check=True)
     metadata = source / ".git"
@@ -50,12 +62,8 @@ def build(inputs):
     if actual != [commit, tree] or not clean:
         raise ValueError("unexpected GADGET-4 Git checkout")
 
-    conda = Path(sys.prefix).resolve()
-    include = deps / "usr/include"
-    lib = deps / "usr/lib/x86_64-linux-gnu"
-    env = environment(workspace / "mpi", os.environ)
+    env, include, lib, conda = runtime(inputs, workspace)
     env["SYSTYPE"] = "Generic-gcc"
-    env["LD_LIBRARY_PATH"] = os.pathsep.join(map(str, (lib, conda / "lib", env["LD_LIBRARY_PATH"])))
     nthreads = plan["threads"]
     command = ["make", f"-j{nthreads}", f"CONFIG={inputs / 'Gadget4Config.sh'}", "PYTHON=python3",
                "OPTIMIZE=-O2 -Wall -march=x86-64",
