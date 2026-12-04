@@ -57,11 +57,12 @@ fn bin_edges(domain: Domain3, width: &[D; 3], size: i64) -> Result<[Vec<D>; 3]> 
     ])
 }
 
-fn bin_sites(
-    points: &[[D; 3]],
-    edges: &[Vec<D>; 3],
-    size: i64,
-) -> Result<(Vec<Vec<usize>>, Vec<[i64; 3]>)> {
+struct BinnedSites {
+    owners: Vec<Vec<usize>>,
+    addresses: Vec<[i64; 3]>,
+}
+
+fn bin_sites(points: &[[D; 3]], edges: &[Vec<D>; 3], size: i64) -> Result<BinnedSites> {
     let mut owners = vec![Vec::new(); size.pow(3) as usize];
     let mut addresses = Vec::with_capacity(points.len());
     for (owner, point) in points.iter().enumerate() {
@@ -73,7 +74,7 @@ fn bin_sites(
         owners[flatten(address, size)].push(owner);
         addresses.push(address);
     }
-    Ok((owners, addresses))
+    Ok(BinnedSites { owners, addresses })
 }
 
 fn corner_radius(point: &[D; 3], address: [i64; 3], edges: &[Vec<D>; 3]) -> Result<D> {
@@ -269,7 +270,7 @@ impl PeriodicBins {
         }
         loop {
             let edges = bin_edges(domain, width, size)?;
-            let (owners, addresses) = bin_sites(&points, &edges, size)?;
+            let BinnedSites { owners, addresses } = bin_sites(&points, &edges, size)?;
             let mut radius_squared = if owners.iter().any(Vec::is_empty) {
                 match phase {
                     CoverPhase::Anchored => None,
@@ -480,7 +481,7 @@ impl IndexedPeriodicFaces3 {
             .map(|site| site.position.map(D::from_f64))
             .collect();
         let edges = bin_edges(domain, &width, size)?;
-        let (owners, addresses) = bin_sites(&points, &edges, size)?;
+        let BinnedSites { owners, addresses } = bin_sites(&points, &edges, size)?;
         let bins =
             PeriodicBins::from_cover(size, owners, addresses, points, &width, radius_squared)?;
         Ok(Self {
