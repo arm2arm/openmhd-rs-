@@ -1819,6 +1819,16 @@ contribution stayed below $1.25\times10^{-26}$. These measurements
 localize the discrepancy to the fluxes on faces shared by both frames.
 [Gas flux decomposition and read-only workflow receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-split-flux-9ebf2979ac/verification.json).
 
+`metric-event-split-resolved-face-step` tests whether roundoff-area
+faces alter gas reconstruction on their resolved neighbours. The
+limiter and pressure stencil use faces with
+$A_f>64\epsilon\min(V_i,V_j)^{2/3}$, where $\epsilon$ is binary64
+machine epsilon. The other faces use first-order owner-cell gas traces.
+Their oriented flux, geometry and magnetic reconstruction still enter
+the physical step. Run all six matched first steps and both boosts for
+each wave through the same independent review and state limits. A
+passing first-step result would release a separate full-window test.
+
 The coupled build passed the three exact controls, including first-step
 restart and the original Cartesian root. The independent physical reader
 passed its import and rejects a trajectory that loses the deformation

@@ -499,6 +499,15 @@ mod tests {
 
     #[test]
     fn split_metric_event_restarts_its_accepted_first_step() {
+        check_split_first_step_restart(FaceReconstruction3::LimitedLinear);
+    }
+
+    #[test]
+    fn split_metric_resolved_faces_restarts_its_accepted_first_step() {
+        check_split_first_step_restart(FaceReconstruction3::LimitedLinearResolvedFaces);
+    }
+
+    fn check_split_first_step_restart(face: FaceReconstruction3) {
         let domain = Domain3 {
             anchor: [0.; 3],
             width: [1.; 3],
@@ -519,12 +528,13 @@ mod tests {
         let wave = ObliqueWave3::Travelling;
         let mut model = wave.model().unwrap();
         model.reference_velocity = translation;
-        let sim = PeriodicMhd3::from_conserved_integrals_with_split_translation(
+        let sim = PeriodicMhd3::from_conserved_integrals_with_split_translation_and_faces(
             domain,
             &sites,
             velocity,
             translation,
             model,
+            face,
             |geometry, owner| Ok(wave.sample_boosted(geometry, owner, 0., translation)?.state),
         )
         .unwrap();
@@ -549,6 +559,7 @@ mod tests {
         let (restored, got) = PeriodicMhd3::from_checkpoint(&bytes).unwrap();
         assert_eq!(got, metadata);
         assert_eq!(restored.prescribed_translation(), Some(translation));
+        assert_eq!(restored.face_reconstruction(), face);
         assert_eq!(accepted.velocity, restored.velocity);
         assert_eq!(bytes, restored.checkpoint_bytes(metadata).unwrap());
     }

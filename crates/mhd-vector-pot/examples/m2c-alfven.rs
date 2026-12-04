@@ -149,7 +149,7 @@ enum Selection<'a> {
         translation: Vec3,
     },
     MetricEvent(u32, u8, bool, MagneticReconstruction3),
-    MetricSplitBoostStep(u32, u8, Vec3),
+    MetricSplitBoostStep(u32, u8, Vec3, FaceReconstruction3),
     CubicAffine(cubic_affine::AffineCase),
     MetricCheckpoint {
         cap: u32,
@@ -565,7 +565,9 @@ fn metric_event(
             "m2c-oblique-shared-face-cubic-event-step-v1"
         }
     } else if translation.is_some() {
-        if checkpoint.is_some() {
+        if sim.face_reconstruction() == FaceReconstruction3::LimitedLinearResolvedFaces {
+            "m2c-oblique-metric-split-resolved-face-step-v1"
+        } else if checkpoint.is_some() {
             "m2c-oblique-metric-split-boost-checkpoint-v1"
         } else {
             "m2c-oblique-metric-split-boost-step-v1"
@@ -946,7 +948,7 @@ fn run(
     }
     let boost = match selection {
         Selection::Boost(_, boost)
-        | Selection::MetricSplitBoostStep(_, _, boost)
+        | Selection::MetricSplitBoostStep(_, _, boost, _)
         | Selection::MetricCheckpoint { boost, .. } => boost,
         Selection::CubicAffine(case) => case.boost(),
         _ => [0.; 3],
@@ -1073,12 +1075,17 @@ fn run(
     let start = Instant::now();
     let initialize = || {
         if split {
-            return PeriodicMhd3::from_conserved_integrals_with_split_translation(
+            let face = match selection {
+                Selection::MetricSplitBoostStep(_, _, _, face) => face,
+                _ => FaceReconstruction3::LimitedLinear,
+            };
+            return PeriodicMhd3::from_conserved_integrals_with_split_translation_and_faces(
                 catalog.domain,
                 &catalog.generators,
                 velocity,
                 boost,
                 model,
+                face,
                 |g, owner| Ok(wave.sample_boosted(g, owner, 0., boost)?.state),
             );
         }
@@ -1204,7 +1211,7 @@ fn run(
         Selection::MetricEvent(cap, level, full_window, _) => {
             return metric_event(&mut out, &sim, wave, cap, level, full_window, None);
         }
-        Selection::MetricSplitBoostStep(cap, level, _) => {
+        Selection::MetricSplitBoostStep(cap, level, _, _) => {
             return metric_event(&mut out, &sim, wave, cap, level, false, None);
         }
         Selection::CubicAffine(case) => return cubic_affine::run(&mut out, sim, wave, case),
@@ -1486,10 +1493,15 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, Selection::MetricCheckpoint { cap, level, boost: [0.; 3], split: false, from: None, output })
             }
             [mode, wave, catalog, threads, count, level, boost]
-                if mode == "metric-event-split-boost-step" =>
+                if matches!(mode.as_str(), "metric-event-split-boost-step" | "metric-event-split-resolved-face-step") =>
             {
                 let (cap, level) = metric_window_args(count, level)?;
-                (wave, catalog, threads, Selection::MetricSplitBoostStep(cap, level, split_boost(boost)?))
+                let face = if mode == "metric-event-split-resolved-face-step" {
+                    FaceReconstruction3::LimitedLinearResolvedFaces
+                } else {
+                    FaceReconstruction3::LimitedLinear
+                };
+                (wave, catalog, threads, Selection::MetricSplitBoostStep(cap, level, split_boost(boost)?, face))
             }
             [mode, wave, catalog, threads, count, level, boost, output]
                 if matches!(mode.as_str(), "metric-event-boost-checkpoint" | "metric-event-split-boost-checkpoint") =>

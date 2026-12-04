@@ -18,7 +18,10 @@ from review_metric_event_window import measure_snapshot, snapshot_bytes, verify_
 
 
 SCHEMA = "m2c-oblique-metric-split-boost-first-step-review-v1"
-HEADER = b"m2c-oblique-metric-split-boost-step-v1"
+PROFILES = {
+    "metric-event-split-boost-step": b"m2c-oblique-metric-split-boost-step-v1",
+    "metric-event-split-resolved-face-step": b"m2c-oblique-metric-split-resolved-face-step-v1",
+}
 
 
 def translation(case):
@@ -30,14 +33,14 @@ def translation(case):
 def measure(stream, native, catalog, workers):
     case = native["case"]
     wave, boost = case["wave"], translation(case)
+    mode = case["args"][0]
     require((case["n"], case["mesh"], case["motion"], case["cap_count"], case["event_level"], case["threads"])
             == (8, "regular", "deforming", 128, 8, 4)
-            and wave in ("standing", "travelling") and 1 <= workers <= 4
-            and case["args"] == ["metric-event-split-boost-step", wave, "catalog.txt", "4", "128", "8",
-                                 str(case["boost"])]
+            and wave in ("standing", "travelling") and 1 <= workers <= 4 and mode in PROFILES
+            and case["args"] == [mode, wave, "catalog.txt", "4", "128", "8", str(case["boost"])]
             and native["returncode"] == 0 and native["timed_out"] is False
             and sha(catalog) == case["catalog_sha256"], "completed selected split-translation step")
-    require(stream.line().split() == [HEADER, wave.capitalize().encode(), b"512", b"4", b"128", b"8"],
+    require(stream.line().split() == [PROFILES[mode], wave.capitalize().encode(), b"512", b"4", b"128", b"8"],
             "exact split step header")
     shift = stream.line().split()
     require(len(shift) == 4 and shift[0] == b"SPLIT_TRANSLATION" and tuple(map(number, shift[1:])) == boost,
@@ -80,6 +83,7 @@ def measure(stream, native, catalog, workers):
 def compare_steps(base, shifted):
     old, new = base["case"], shifted["case"]
     require(old["boost"] == 0 and new["boost"] in (1, 2)
+            and old["args"][:-1] == new["args"][:-1]
             and {k: v for k, v in old.items() if k not in ("args", "boost")}
                 == {k: v for k, v in new.items() if k not in ("args", "boost")}
             and UUID(base["workflow"]) != UUID(shifted["workflow"])

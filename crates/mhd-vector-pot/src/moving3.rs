@@ -74,6 +74,8 @@ pub enum MagneticReconstruction3 {
 pub enum FaceReconstruction3 {
     #[default]
     LimitedLinear,
+    /// Use owner-cell states on roundoff-area faces and keep those faces out of gas limiting.
+    LimitedLinearResolvedFaces,
     /// Smooth-flow comparator constrained to the conserved owner-cell mean.
     QuadraticCellAverages,
     /// Refit the gradient on the face neighbours using the wide quadratic curvature.
@@ -255,6 +257,7 @@ struct Epoch {
     screen: ScreenedCurl,
     fits: Vec<CellFits>,
     face_fits: Option<CellAverageFaceFits>,
+    gas_limiter_faces: Option<Vec<bool>>,
 }
 
 struct StageGeometry<'a> {
@@ -357,8 +360,15 @@ impl Epoch {
         methods: CoupledMethods3,
         translation: Option<Vec3>,
     ) -> Result<Self> {
-        if translation.is_some() && methods != SPLIT_TRANSLATED_METRIC {
+        if translation.is_some()
+            && methods != SPLIT_TRANSLATED_METRIC
+            && methods != SPLIT_RESOLVED_FACES_METRIC
+        {
             return Err("split translation requires the registered periodic metric methods".into());
+        }
+        if translation.is_none() && methods.face == FaceReconstruction3::LimitedLinearResolvedFaces
+        {
+            return Err("the resolved-face comparator requires split translation".into());
         }
         let (magnetic, incoming) =
             MagneticStage::build(&support, velocity, methods.magnetic, translation)?;
@@ -368,9 +378,15 @@ impl Epoch {
         let fits = parallel::map(mesh.cells().len(), |i| CellFits::build(mesh, i))
             .into_iter()
             .collect::<Result<_>>()?;
-        let face_fits = (methods.face != FaceReconstruction3::LimitedLinear)
+        let uses_cell_averages = !matches!(
+            methods.face,
+            FaceReconstruction3::LimitedLinear | FaceReconstruction3::LimitedLinearResolvedFaces
+        );
+        let face_fits = uses_cell_averages
             .then(|| CellAverageFaceFits::build(support.geometry(), &sampler.fits, methods.face))
             .transpose()?;
+        let gas_limiter_faces = (methods.face == FaceReconstruction3::LimitedLinearResolvedFaces)
+            .then(|| stage::resolved_gas_faces(mesh));
         Ok(Self {
             support,
             translation,
@@ -379,6 +395,7 @@ impl Epoch {
             screen,
             fits,
             face_fits,
+            gas_limiter_faces,
         })
     }
 }
@@ -511,6 +528,11 @@ const SPLIT_TRANSLATED_METRIC: CoupledMethods3 = CoupledMethods3 {
     correction: InductionCorrection3::Screened,
 };
 
+const SPLIT_RESOLVED_FACES_METRIC: CoupledMethods3 = CoupledMethods3 {
+    face: FaceReconstruction3::LimitedLinearResolvedFaces,
+    ..SPLIT_TRANSLATED_METRIC
+};
+
 #[derive(Clone, Copy)]
 struct Continuation {
     time: f64,
@@ -611,12 +633,36 @@ impl PeriodicMhd3 {
         model: Model3,
         initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<CellState3>,
     ) -> Result<Self> {
+        Self::from_conserved_integrals_with_split_translation_and_faces(
+            domain,
+            sites,
+            deformation,
+            translation,
+            model,
+            FaceReconstruction3::LimitedLinear,
+            initial,
+        )
+    }
+
+    /// Initialize a split trajectory and select its gas face reconstruction.
+    pub fn from_conserved_integrals_with_split_translation_and_faces(
+        domain: Domain3,
+        sites: &[Generator3],
+        deformation: BTreeMap<CellId, Vec3>,
+        translation: Vec3,
+        model: Model3,
+        face: FaceReconstruction3,
+        initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<CellState3>,
+    ) -> Result<Self> {
         Self::assemble_integrals(
             domain,
             sites,
             (deformation, Some(translation)),
             model,
-            SPLIT_TRANSLATED_METRIC,
+            CoupledMethods3 {
+                face,
+                ..SPLIT_TRANSLATED_METRIC
+            },
             None,
             initial,
         )

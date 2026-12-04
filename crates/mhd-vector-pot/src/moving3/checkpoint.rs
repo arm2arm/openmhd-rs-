@@ -17,6 +17,7 @@ const REFINED_CORRECTION_FORMAT: u64 = 0x4d32_4333_0000_0008;
 const PERIODIC_CUBIC_FORMAT: u64 = 0x4d32_4333_0000_0009;
 const DIRECTIONAL_UPWIND_FORMAT: u64 = 0x4d32_4333_0000_000a;
 const SPLIT_TRANSLATED_METRIC_FORMAT: u64 = 0x4d32_4333_0000_000c;
+const SPLIT_RESOLVED_FACES_METRIC_FORMAT: u64 = 0x4d32_4333_0000_000d;
 const RECORD_BYTES: usize = 20 * 8;
 
 const CELL_AVERAGE_FORMATS: [(u64, FaceReconstruction3); 4] = [
@@ -95,6 +96,9 @@ impl PeriodicMhd3 {
     // comparing them. Transient epoch numbers are intentionally absent.
     fn derived_witness(&self) -> [u8; 32] {
         let mut w = Encoder::new();
+        if self.methods.face == FaceReconstruction3::LimitedLinearResolvedFaces {
+            w.u64(SPLIT_RESOLVED_FACES_METRIC_FORMAT);
+        }
         match self.methods.induction {
             InductionTransport3::LinearUpwind => {}
             InductionTransport3::LowDissipationPoint => w.u64(LOW_DISSIPATION_POINT_FORMAT),
@@ -161,7 +165,11 @@ impl PeriodicMhd3 {
         let refine = self.methods.correction == InductionCorrection3::RefineResidual;
         let format = if let Some(translation) = self.epoch.translation {
             w.floats(&translation);
-            SPLIT_TRANSLATED_METRIC_FORMAT
+            if self.methods.face == FaceReconstruction3::LimitedLinearResolvedFaces {
+                SPLIT_RESOLVED_FACES_METRIC_FORMAT
+            } else {
+                SPLIT_TRANSLATED_METRIC_FORMAT
+            }
         } else if self.methods.induction == InductionTransport3::DirectionalUpwind {
             w.u64(face_format.unwrap_or(FORMAT));
             w.u64(match self.methods.magnetic {
@@ -233,11 +241,16 @@ impl PeriodicMhd3 {
                 .map(|payload| (payload, face))
         });
         let mut translation = None;
-        let translated = mhd_io::unseal(bytes, SPLIT_TRANSLATED_METRIC_FORMAT);
-        let (mut r, methods) = if let Ok(payload) = translated {
+        let translated = mhd_io::unseal(bytes, SPLIT_TRANSLATED_METRIC_FORMAT)
+            .map(|payload| (payload, SPLIT_TRANSLATED_METRIC))
+            .or_else(|_| {
+                mhd_io::unseal(bytes, SPLIT_RESOLVED_FACES_METRIC_FORMAT)
+                    .map(|payload| (payload, SPLIT_RESOLVED_FACES_METRIC))
+            });
+        let (mut r, methods) = if let Ok((payload, methods)) = translated {
             let mut reader = Decoder::new(payload);
             translation = Some(reader.floats()?);
-            (reader, SPLIT_TRANSLATED_METRIC)
+            (reader, methods)
         } else if let Ok(payload) = mhd_io::unseal(bytes, DIRECTIONAL_UPWIND_FORMAT) {
             let mut reader = Decoder::new(payload);
             let face = get_face(&mut reader)?;
