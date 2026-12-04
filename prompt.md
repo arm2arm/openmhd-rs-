@@ -1356,3 +1356,8 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **00:13:27 · Orca (logged)**
 
 > can u report what milesstones are arrived.
+
+**00:20:52 · Orca (logged)**
+
+> why this is in milestone still open:
+> Validate the separately named shared-face cell-average curl for periodic moving MHD. Candidate and gates.
