@@ -149,4 +149,15 @@ the same layout. The 72 rank/epoch records verify that only rank zero
 assembled the exported geometry.
 [Full indexed replay and artifact hashes](../tests/reference/m3_parallel/newton-slurm-validation/root-export-replay-ca0c341.json)
 
+The batched exporter gathers at most 1,024 owner packets at a time and
+discards each raw batch after rank zero has reconstructed it. A paired
+1,331-point periodic case exercised two batches per epoch on four MPI
+ranks with two threads each. Both versions wrote byte-identical mesh and
+ownership files. The original exporter took 64.36 seconds and the
+batched exporter took 75.79 seconds in this pair. Five geometry controls
+passed, including a check that a truncated batch prevents subsequent
+gathers. The initial paired launch stopped at the dynamic loader before
+either solver ran. The successful replay used the site's MPI library path.
+[Large batch comparison and original job receipts](../tests/reference/m3_parallel/newton-slurm-validation/root-batch-pair-31af044.json)
+
 At 2,048 particles on one MPI rank, the seven-sample median force-kernel time fell from 87.77 ms on one thread to 5.50 ms on sixteen OpenMP threads. Rayon went from 87.89 ms to 5.57 ms. These are single-node direct-force measurements. [Timings and execution identities](../tests/reference/m3_parallel/newton-slurm-validation/native-gravity-15fd804.json)

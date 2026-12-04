@@ -1,0 +1,117 @@
+{
+  "body": {
+    "bytes": 2520,
+    "sha256": "f7262cca16ffbfd7720c5bf12e816b42066facfe62815486f9031d6b66197fdb"
+  },
+  "build_job": "421",
+  "case": {
+    "baseline": {
+      "bytes": 9980648,
+      "sha256": "daa79c3b7f3714aea4ff210e69b7ed33f80e2cd743fcdee84fc2bf9a06c7a701"
+    },
+    "baseline_source": "ca0c3415a5939686731a8d48f14533d47bb5d615",
+    "candidate_source": "31af0441b1ead25f65d26e2d628a2886405531f7",
+    "input": {
+      "bytes": 158736,
+      "sha256": "f996ba586d3eb7564fa796074a678fcded209b8197d01162004698cd46436963"
+    },
+    "packet_batch": 1024,
+    "ranks": 4,
+    "sites": 1331,
+    "step": "0.75",
+    "threads": 2
+  },
+  "controls": 5,
+  "controls_job": "431",
+  "failed_launch": {
+    "job": "432",
+    "reason": "libmpi.so.40 absent from the job library search path",
+    "receipt": {
+      "bytes": 1025,
+      "sha256": "515d7b6d08ebb37542bc8efee0bd1dcf769ddea404c4f9ede37674b1a7ff2506"
+    }
+  },
+  "job_id": "434",
+  "manifest": {
+    "bytes": 3681,
+    "sha256": "389298f717d90c5cef7eee8e2a336c446bf917eb779d1a078656ce434cde3809"
+  },
+  "passed": true,
+  "plan": {
+    "bytes": 467,
+    "sha256": "a366cf8596c11a652c1e6b5dfabc7949fedc705d5c446eed77cb1ad16890ef49"
+  },
+  "runs": {
+    "baseline": {
+      "binary": {
+        "bytes": 9980648,
+        "sha256": "daa79c3b7f3714aea4ff210e69b7ed33f80e2cd743fcdee84fc2bf9a06c7a701"
+      },
+      "files": {
+        "mesh.csv": {
+          "bytes": 35153144,
+          "sha256": "903339b6c6dfbaa538ff92e9f6bde6d8a6f15e899e84e6a3c0f7feb32536365a"
+        },
+        "ownership.csv": {
+          "bytes": 116656,
+          "sha256": "9b4d80a3f31c258730b25ae1037f7963a8dcda4e5aa4b731fe05f95ab1dfc16c"
+        }
+      },
+      "logs": {
+        "baseline-0.log": {
+          "bytes": 428,
+          "sha256": "79274ef8478b11f43ce9f6424ae16e0efed55106ebbccad414212f4723069215"
+        },
+        "baseline-1.log": {
+          "bytes": 417,
+          "sha256": "9497554c9db37ddcb7a87034f287a2f87d56aacf9cb64f657ba5e6af5e47441e"
+        },
+        "baseline-2.log": {
+          "bytes": 417,
+          "sha256": "1d75682ccdca27d2bc132cb92f14f40bef98f29ab75b6954de813f2b03f7e061"
+        },
+        "baseline-3.log": {
+          "bytes": 417,
+          "sha256": "1ffc4bb64ec82c0871db566b880e2323cc3c0cc1a846e22fe200d957de2c4e76"
+        }
+      },
+      "seconds": 64.35682661901228
+    },
+    "batched": {
+      "binary": {
+        "bytes": 10009296,
+        "sha256": "56b23de6ff44b443d1418bc25f88c5d29be77498b09ded073de8cc3ef97df653"
+      },
+      "files": {
+        "mesh.csv": {
+          "bytes": 35153144,
+          "sha256": "903339b6c6dfbaa538ff92e9f6bde6d8a6f15e899e84e6a3c0f7feb32536365a"
+        },
+        "ownership.csv": {
+          "bytes": 116656,
+          "sha256": "9b4d80a3f31c258730b25ae1037f7963a8dcda4e5aa4b731fe05f95ab1dfc16c"
+        }
+      },
+      "logs": {
+        "batched-0.log": {
+          "bytes": 428,
+          "sha256": "897d5b63f807c3d67301c4e988bf1458532b38de645d3dfe8c84f6e40aa29985"
+        },
+        "batched-1.log": {
+          "bytes": 418,
+          "sha256": "68089731c8df1463f79fe97f8c3b8702407f4b1f0328fa960ad8d623a4e3dbb4"
+        },
+        "batched-2.log": {
+          "bytes": 418,
+          "sha256": "be908db942b993d76ba59c4f9189eac63ad98fefd183b0c95304787e48176f8d"
+        },
+        "batched-3.log": {
+          "bytes": 418,
+          "sha256": "1d5364628481869f736866dfcc4eb9e70acb1169b3afa199c9002b9d78fc6a64"
+        }
+      },
+      "seconds": 75.79050366900628
+    }
+  },
+  "schema": "openmhd.slurm.indexed-root-batch-pair.v1"
+}
