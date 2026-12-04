@@ -238,7 +238,7 @@ impl PeriodicMhd3 {
                 PERIODIC_CUBIC_FORMAT => MagneticReconstruction3::PeriodicMetricCubic,
                 _ => return Err("invalid checkpoint magnetic reconstruction".into()),
             };
-            let correction = get_correction(&mut reader)?;
+            let correction = Self::get_correction(&mut reader)?;
             (
                 reader,
                 CoupledMethods3 {
@@ -252,7 +252,7 @@ impl PeriodicMhd3 {
             let mut reader = Decoder::new(payload);
             let face = get_face(&mut reader)?;
             let induction = get_induction(&mut reader)?;
-            let correction = get_correction(&mut reader)?;
+            let correction = Self::get_correction(&mut reader)?;
             (
                 reader,
                 CoupledMethods3 {
