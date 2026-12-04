@@ -655,6 +655,19 @@ impl PeriodicMhd3 {
         }
         let epoch = Arc::new(Epoch::new(domain, sites, &velocity, methods)?);
         let (state, field) = initial(&epoch)?;
+        Self::finish_assembly(epoch, velocity, model, methods, saved, state, field)
+    }
+
+    fn finish_assembly(
+        epoch: Arc<Epoch>,
+        velocity: BTreeMap<CellId, Vec3>,
+        model: Model3,
+        methods: CoupledMethods3,
+        saved: Option<Continuation>,
+        state: Vec<CellState3>,
+        field: Vec<Vec3>,
+    ) -> Result<Self> {
+        let domain = epoch.support.geometry().domain();
         let current = totals(&state);
         let Continuation {
             time,
@@ -959,6 +972,49 @@ impl PeriodicMhd3 {
         self.step_observing::<true, _>(dt, None, |_| {}, PredictorState3::capture)
     }
 
+    /// Certify the general affine path before any new stage uses its geometry.
+    /// The separable and translation paths already have a direct certificate.
+    fn check_smooth_interval(&self, dt: f64, path_image_budget: Option<usize>) -> Result<bool> {
+        let g = self.geometry();
+        let max_planes = match (smooth_path(g, &self.velocity, dt), path_image_budget) {
+            (Ok(()), _) => return Ok(false),
+            (Err(error), None) => return Err(error),
+            (Err(_), Some(max_planes)) => max_planes,
+        };
+        let sites: Vec<_> = g.cells().iter().map(|c| c.generator).collect();
+        let index = KineticPeriodicIndex3::new(g.domain(), &sites, &self.velocity, dt)?;
+        parallel::visit_ordered(
+            sites.len(),
+            NonZeroUsize::new(parallel::team_size()).unwrap(),
+            NonZeroUsize::MIN,
+            |i| index.certifies_fixed_vertex_supports(sites[i].id, max_planes),
+            |i, fixed| -> Result<()> {
+                if !fixed? {
+                    return Err(format!(
+                        "vertex supports require event resolution for {}",
+                        sites[i].id.entity()
+                    )
+                    .into());
+                }
+                Ok(())
+            },
+        )?;
+        Ok(true)
+    }
+
+    fn check_smooth_epoch(&self, end: &Epoch, indexed: bool) -> Result<()> {
+        self.epoch.check_smooth_successor(end)?;
+        if indexed
+            && !self
+                .epoch
+                .support
+                .same_periodic_vertex_supports(&end.support)?
+        {
+            return Err("rounded endpoint changed the certified vertex supports".into());
+        }
+        Ok(())
+    }
+
     fn step_observing<const FINITE_ENDPOINT: bool, T>(
         &mut self,
         dt: f64,
@@ -969,31 +1025,7 @@ impl PeriodicMhd3 {
         let end_time = self.time + dt;
         self.check_interval(dt, end_time)?;
         let g = self.geometry();
-        let indexed = match (smooth_path(g, &self.velocity, dt), path_image_budget) {
-            (Ok(()), _) => false,
-            (Err(error), None) => return Err(error),
-            (Err(_), Some(max_planes)) => {
-                let sites: Vec<_> = g.cells().iter().map(|c| c.generator).collect();
-                let index = KineticPeriodicIndex3::new(g.domain(), &sites, &self.velocity, dt)?;
-                moving_mesh::parallel::visit_ordered(
-                    sites.len(),
-                    NonZeroUsize::new(moving_mesh::parallel::team_size()).unwrap(),
-                    NonZeroUsize::MIN,
-                    |i| index.certifies_fixed_vertex_supports(sites[i].id, max_planes),
-                    |i, fixed| -> Result<()> {
-                        if !fixed? {
-                            return Err(format!(
-                                "vertex supports require event resolution for {}",
-                                sites[i].id.entity()
-                            )
-                            .into());
-                        }
-                        Ok(())
-                    },
-                )?;
-                true
-            }
-        };
+        let indexed = self.check_smooth_interval(dt, path_image_budget)?;
         let sites = generator_endpoints3(g, &self.velocity, dt)?;
         // A stationary layout keeps the original metric and all of its
         // epoch-bound operators when every represented endpoint is identical.
@@ -1013,15 +1045,7 @@ impl PeriodicMhd3 {
         observe(StepPhase::Tessellation);
         let rebuilt = if let Some(support) = support {
             let end = Epoch::from_support(support, &self.velocity, self.methods)?;
-            self.epoch.check_smooth_successor(&end)?;
-            if indexed
-                && !self
-                    .epoch
-                    .support
-                    .same_periodic_vertex_supports(&end.support)?
-            {
-                return Err("rounded endpoint changed the certified vertex supports".into());
-            }
+            self.check_smooth_epoch(&end, indexed)?;
             Some(Arc::new(end))
         } else {
             None

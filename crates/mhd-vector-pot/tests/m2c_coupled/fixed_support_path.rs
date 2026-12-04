@@ -1,5 +1,8 @@
 use super::{domain, init, model, sites};
-use mhd_vector_pot::moving3::PeriodicMhd3;
+use mhd_vector_pot::{
+    benchmarks::oblique3::ObliqueWave3,
+    moving3::{CoupledMethods3, MagneticReconstruction3, PeriodicMhd3},
+};
 use moving_mesh::three_d::{
     Generator3, GeometryError3, HalfSpaceOracle3, generator_endpoints3, operator_mesh::CellId,
 };
@@ -86,6 +89,50 @@ fn exhausted_support_budget_preserves_the_accepted_state() {
         assert_eq!(published.potential, prior.potential);
         assert_eq!(published.phi, prior.phi);
     }
+}
+
+#[test]
+fn cubic_rk4_certification_rejects_insufficient_budget_atomically() {
+    let sites = irregular_cloud();
+    let motion = sites
+        .iter()
+        .map(|site| (site.id, site.position.map(|p| (p - 0.5) / 64.)))
+        .collect();
+    let wave = ObliqueWave3::Travelling;
+    let mut sim = PeriodicMhd3::from_conserved_integrals_with_methods(
+        domain(),
+        &sites,
+        motion,
+        wave.model().unwrap(),
+        CoupledMethods3 {
+            magnetic: MagneticReconstruction3::PeriodicMetricCubic,
+            ..CoupledMethods3::default()
+        },
+        |g, owner| Ok(wave.sample(g, owner, 0.)?.state),
+    )
+    .unwrap();
+    let dt = 1. / 262_144.;
+    let initial = sim.checkpoint_bytes(b"cubic smooth reference").unwrap();
+    assert!(sim.step_rk4_reference(dt).is_err());
+    let failure = sim.step_rk4_certified_reference(dt, 1).unwrap_err();
+    assert!(matches!(
+        failure.downcast_ref::<GeometryError3>(),
+        Some(GeometryError3::ResourceLimit(
+            "continuous path image inventory"
+        ))
+    ));
+    assert_eq!(
+        sim.checkpoint_bytes(b"cubic smooth reference").unwrap(),
+        initial
+    );
+    let residuals = sim.step_rk4_certified_reference(dt, 100_000).unwrap();
+    assert_eq!(sim.time(), dt);
+    assert!(residuals.into_iter().all(|r| r.is_finite() && r <= 1e-9));
+    assert!(
+        sim.primitives()
+            .iter()
+            .all(|p| p.pressure > 0. && p.density > 0.)
+    );
 }
 
 #[test]

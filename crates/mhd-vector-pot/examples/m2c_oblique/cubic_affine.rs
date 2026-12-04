@@ -1,0 +1,147 @@
+//! Short certified temporal and frame comparisons on the registered jitter fixture.
+use super::*;
+use mhd_vector_pot::moving3::CellState3;
+
+const END: f64 = 1. / 512.;
+const HEUN_STEPS: [usize; 5] = [1, 2, 4, 8, 16];
+const RK4_STEPS: [usize; 2] = [32, 64];
+
+#[derive(Clone, Copy)]
+pub(super) struct AffineCase {
+    steps: usize,
+    reference: bool,
+    boost_index: usize,
+}
+
+impl AffineCase {
+    pub(super) fn parse(mode: &str, steps: &str, boost: &str) -> Result<Self> {
+        let steps = steps.parse()?;
+        let boost_index = boost.parse()?;
+        let reference = mode == "shared-face-cubic-affine-rk4";
+        let registered = if reference {
+            boost_index == 0 && RK4_STEPS.contains(&steps)
+        } else {
+            (boost_index == 0 && HEUN_STEPS.contains(&steps))
+                || (steps == 4 && (1..=2).contains(&boost_index))
+        };
+        if !registered {
+            return Err("unregistered cubic affine time or boost selection".into());
+        }
+        Ok(Self {
+            steps,
+            reference,
+            boost_index,
+        })
+    }
+
+    pub(super) fn boost(self) -> Vec3 {
+        [[0.; 3], [2., -1., 0.5], [10., 7., -3.]][self.boost_index]
+    }
+}
+
+fn state(
+    out: &mut impl Write,
+    label: &str,
+    step: usize,
+    sim: &PeriodicMhd3,
+    cells: &[CellState3],
+    field: &[Vec3],
+) -> Result<()> {
+    let geometry = sim.geometry();
+    write!(out, "AFFINE_STATE {label} {step} {}", cells.len())?;
+    words(out, [sim.time()])?;
+    for ((c, q), &b) in geometry.cells().iter().zip(cells).zip(field) {
+        let g = c.generator;
+        let [ix, iy, iz] = g.winding.0;
+        write!(out, "AFFINE_CELL {} {ix} {iy} {iz}", g.id.entity())?;
+        words(
+            out,
+            g.position
+                .into_iter()
+                .chain(c.centroid_offset)
+                .chain([c.volume])
+                .chain(q.conserved)
+                .chain(q.potential)
+                .chain([q.phi])
+                .chain(b),
+        )?;
+    }
+    writeln!(out, "END_AFFINE_STATE {label} {step}")?;
+    Ok(())
+}
+
+pub(super) fn run(
+    out: &mut impl Write,
+    mut sim: PeriodicMhd3,
+    wave: ObliqueWave3,
+    case: AffineCase,
+) -> Result<()> {
+    if sim.cells().len() != 27 {
+        return Err("the cubic affine time comparison requires 27 generators".into());
+    }
+    let dt = END / case.steps as f64;
+    let method = if case.reference { "rk4" } else { "heun" };
+    write!(
+        out,
+        "m2c-oblique-shared-face-cubic-affine-v1 {wave:?} {method} {} {} {}",
+        case.steps,
+        case.boost_index,
+        moving_mesh::parallel::team_size(),
+    )?;
+    words(out, [dt, END])?;
+    snapshot(out, &sim, wave, 0, case.boost())?;
+    state(out, "initial", 0, &sim, sim.cells(), sim.field())?;
+    for step in 1..=case.steps {
+        if case.reference {
+            let solve = sim.step_rk4_certified_reference(dt, PATH_IMAGE_BUDGET)?;
+            write!(out, "AFFINE_RK4 {step}")?;
+            words(out, [sim.time()].into_iter().chain(solve))?;
+            if HEUN_STEPS.iter().any(|&count| step == case.steps / count) {
+                state(out, "reference", step, &sim, sim.cells(), sim.field())?;
+            }
+        } else {
+            let (report, predictor) = sim.step_with_certified_predictor(dt, PATH_IMAGE_BUDGET)?;
+            if step == 1 {
+                state(
+                    out,
+                    "predictor",
+                    step,
+                    &sim,
+                    &predictor.cells,
+                    &predictor.field,
+                )?;
+            }
+            for (name, stage) in [
+                ("predictor", report.predictor),
+                ("corrector", report.corrector),
+            ] {
+                write!(out, "AFFINE_STAGE {step} {name} {}", stage.solve.iterations)?;
+                words(
+                    out,
+                    [
+                        sim.time(),
+                        stage.solve.true_residual,
+                        stage.max_gcl_residual,
+                        stage.max_relative_sweep_correction,
+                        stage.min_density,
+                        stage.min_pressure,
+                    ]
+                    .into_iter()
+                    .chain(stage.mean_field),
+                )?;
+                for (cell, energy) in sim.geometry().cells().iter().zip(&stage.magnetic_transfers) {
+                    write!(
+                        out,
+                        "AFFINE_ENERGY {step} {name} {}",
+                        cell.generator.id.entity()
+                    )?;
+                    words(out, *energy)?;
+                }
+            }
+            // Keep each accepted cell so the energy ledger can be replayed per step.
+            state(out, "accepted", step, &sim, sim.cells(), sim.field())?;
+        }
+    }
+    snapshot(out, &sim, wave, case.steps, case.boost())?;
+    Ok(())
+}

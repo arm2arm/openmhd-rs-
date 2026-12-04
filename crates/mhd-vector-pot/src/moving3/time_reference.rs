@@ -10,6 +10,14 @@ struct Derivative {
 }
 
 impl PeriodicMhd3 {
+    fn reference_epoch(&self, dt: f64, indexed: bool) -> Result<Arc<Epoch>> {
+        let g = self.geometry();
+        let sites = generator_endpoints3(g, &self.velocity, dt)?;
+        let epoch = Epoch::new(g.domain(), &sites, &self.velocity, self.methods)?;
+        self.check_smooth_epoch(&epoch, indexed)?;
+        Ok(Arc::new(epoch))
+    }
+
     fn instantaneous_derivative(&self) -> Result<Derivative> {
         let geometry = self.geometry();
         let indices: BTreeMap<_, _> = geometry
@@ -54,13 +62,13 @@ impl PeriodicMhd3 {
     /// Every trial uses the same accepted base state, including the wrapped origin.
     fn rk_stage(
         &self,
-        sites: &[Generator3],
+        epoch: &Arc<Epoch>,
         interval: f64,
         weights: &[(&Derivative, f64)],
         full_dt: f64,
     ) -> Result<Self> {
-        let mut state = BTreeMap::new();
-        for (i, (cell, &base)) in self.geometry().cells().iter().zip(&self.state).enumerate() {
+        let mut state = Vec::with_capacity(self.state.len());
+        for (i, &base) in self.state.iter().enumerate() {
             let mut q = [0.; 5];
             let mut a = [0.; 3];
             let mut phi = 0.;
@@ -69,14 +77,11 @@ impl PeriodicMhd3 {
                 a = axpy(a, w, d.cells[i].potential);
                 phi += w * d.cells[i].phi;
             }
-            state.insert(
-                cell.generator.id,
-                CellState3 {
-                    conserved: axpy(base.conserved, interval, q),
-                    potential: axpy(base.potential, interval, a),
-                    phi: base.phi + interval * phi,
-                },
-            );
+            state.push(CellState3 {
+                conserved: axpy(base.conserved, interval, q),
+                potential: axpy(base.potential, interval, a),
+                phi: base.phi + interval * phi,
+            });
         }
         let bulk = weights
             .iter()
@@ -92,21 +97,19 @@ impl PeriodicMhd3 {
             ),
             initial_totals: self.initial_totals,
         };
-        let next = Self::assemble(
-            domain,
-            sites,
+        // The epoch certificate binds the persistent owner order at this stage.
+        // Only the geometry operators are shared. Each state gets its own closure and rates.
+        let field =
+            epoch.magnetic_field(self.model.mean_field, state.iter().map(|s| s.potential))?;
+        let next = Self::finish_assembly(
+            Arc::clone(epoch),
             self.velocity.clone(),
             self.model,
             self.methods,
-            |c| {
-                state
-                    .get(&c.generator.id)
-                    .copied()
-                    .ok_or_else(|| "unknown RK4 cell".into())
-            },
             Some(continuation),
+            state,
+            field,
         )?;
-        self.epoch.check_smooth_successor(&next.epoch)?;
         if next.closure.auxiliary.intervals() != self.closure.auxiliary.intervals() {
             return Err("auxiliary root changed at RK4 stage".into());
         }
@@ -119,6 +122,16 @@ impl PeriodicMhd3 {
     /// A same-spatial-ODE time reference for smooth prescribed paths. Returns the
     /// four true screened-rate residuals. Failed intermediate states are discarded.
     pub fn step_rk4_reference(&mut self, dt: f64) -> Result<[f64; 4]> {
+        self.step_rk4_smooth(dt, None)
+    }
+
+    /// Same spatial ODE on a certified smooth affine trajectory. Reject paths
+    /// that require an event or change vertex supports at a rounded stage.
+    pub fn step_rk4_certified_reference(&mut self, dt: f64, max_planes: usize) -> Result<[f64; 4]> {
+        self.step_rk4_smooth(dt, Some(max_planes))
+    }
+
+    fn step_rk4_smooth(&mut self, dt: f64, path_image_budget: Option<usize>) -> Result<[f64; 4]> {
         let t = self.time + dt;
         if !dt.is_finite()
             || !t.is_finite()
@@ -128,17 +141,16 @@ impl PeriodicMhd3 {
         {
             return Err("invalid RK4 timestep or old-stage CFL exceeded".into());
         }
-        let g = self.geometry();
-        smooth_path(g, &self.velocity, dt)?;
-        let middle = generator_endpoints3(g, &self.velocity, 0.5 * dt)?;
-        let end = generator_endpoints3(g, &self.velocity, dt)?;
+        let indexed = self.check_smooth_interval(dt, path_image_budget)?;
         let k1 = self.instantaneous_derivative()?;
+        let middle = self.reference_epoch(0.5 * dt, indexed)?;
         let k2 = self
             .rk_stage(&middle, 0.5 * dt, &[(&k1, 1.)], dt)?
             .instantaneous_derivative()?;
         let k3 = self
             .rk_stage(&middle, 0.5 * dt, &[(&k2, 1.)], dt)?
             .instantaneous_derivative()?;
+        let end = self.reference_epoch(dt, indexed)?;
         let k4 = self
             .rk_stage(&end, dt, &[(&k3, 1.)], dt)?
             .instantaneous_derivative()?;

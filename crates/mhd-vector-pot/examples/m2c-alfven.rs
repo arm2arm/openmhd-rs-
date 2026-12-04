@@ -19,6 +19,9 @@ use std::fs;
 use std::io::{self, Write};
 use std::time::{Duration, Instant};
 
+#[path = "m2c_oblique/cubic_affine.rs"]
+mod cubic_affine;
+
 const PATH_IMAGE_BUDGET: usize = 100_000;
 const METRIC_WINDOW_CHECKPOINT: &str = "m2c-oblique-metric-window-v1";
 const RESIDUAL_SEGMENT_CHECKPOINT: &str = "m2c-oblique-residual-segment-v1";
@@ -134,6 +137,7 @@ enum Selection<'a> {
     GeometryClock(u32),
     GeometryDeparture,
     MetricEvent(u32, u8, bool, MagneticReconstruction3),
+    CubicAffine(cubic_affine::AffineCase),
     MetricCheckpoint {
         cap: u32,
         level: u8,
@@ -820,6 +824,7 @@ fn run(
     }
     let boost = match selection {
         Selection::Boost(_, boost) => boost,
+        Selection::CubicAffine(case) => case.boost(),
         _ => [0.; 3],
     };
     let velocity = catalog
@@ -887,6 +892,10 @@ fn run(
         },
         Selection::MetricEvent(_, _, _, magnetic) => CoupledMethods3 {
             magnetic,
+            ..CoupledMethods3::default()
+        },
+        Selection::CubicAffine(_) => CoupledMethods3 {
+            magnetic: MagneticReconstruction3::PeriodicMetricCubic,
             ..CoupledMethods3::default()
         },
         Selection::MetricCheckpoint { .. } => CoupledMethods3 {
@@ -993,6 +1002,7 @@ fn run(
         Selection::MetricEvent(cap, level, full_window, _) => {
             return metric_event(&mut out, &sim, wave, cap, level, full_window, None);
         }
+        Selection::CubicAffine(case) => return cubic_affine::run(&mut out, sim, wave, case),
         Selection::GeometryClock(_)
         | Selection::GeometryDeparture
         | Selection::MetricCheckpoint { .. } => {
@@ -1204,6 +1214,12 @@ fn main() -> Result<()> {
             }
             [mode, wave, catalog, threads] if mode == "geometry-departure" => {
                 (wave, catalog, threads, Selection::GeometryDeparture)
+            }
+            [mode, wave, catalog, threads, count, level]
+                if matches!(mode.as_str(), "shared-face-cubic-affine-heun" | "shared-face-cubic-affine-rk4") =>
+            {
+                let case = cubic_affine::AffineCase::parse(mode, count, level)?;
+                (wave, catalog, threads, Selection::CubicAffine(case))
             }
             [mode, wave, catalog, threads, count, level]
                 if matches!(
