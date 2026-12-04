@@ -794,6 +794,7 @@ fn publish_geometry(
 
 mod assembly;
 mod distributed;
+pub use distributed::ScatteredIndexedGeometry3;
 pub(super) mod indexed;
 pub use indexed::IndexedPeriodicFaces3;
 mod product;

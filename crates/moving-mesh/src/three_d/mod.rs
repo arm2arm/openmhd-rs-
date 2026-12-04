@@ -33,7 +33,7 @@ pub use motion::{
 };
 pub use oracle::{
     CartesianDeparture3, CubicCartesianDeparture3, DepartureSide3, HalfSpaceOracle3,
-    IndexedPeriodicFaces3, OrientedFaceMomentRate3,
+    IndexedPeriodicFaces3, OrientedFaceMomentRate3, ScatteredIndexedGeometry3,
 };
 pub use oriented::OrientedFace3;
 pub use polygon_motion::{

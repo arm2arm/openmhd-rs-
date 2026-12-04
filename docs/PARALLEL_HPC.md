@@ -52,7 +52,24 @@ Use `field3-tangent-points` to evaluate both magnetic representations at the sam
 
 ## Indexed periodic tessellation
 
-The opt-in `mesh-indexed` mode uses the certified periodic search on the cells owned by each MPI rank. By default, ranks send the defining planes of their clipped vertices to rank zero. Rank zero reconstructs and validates the oriented geometry in persistent-ID order and writes the mesh. The ranks receive the next epoch's wrapped generators and clipping work weights for repartitioning. Each rank uses the replicated generator catalogue for periodic search. Use `--halo full` to reconstruct the complete geometry on every rank, or `mesh-indexed-reference` to run the one-rank serial builder. [Rank-owned clipping and reconstruction](../crates/moving-mesh/src/three_d/oracle/distributed.rs).
+The opt-in `mesh-indexed` driver uses the certified periodic search on each
+rank's owned cells. Rank zero reads and retains the global catalogue,
+chooses the exact periodic cover and computes the weighted Morton split.
+It sends each worker the union of the occupied candidate bins for that
+worker's owned sites. The periodic covering radius bounds the distance
+from an owner to its cell vertices. A bisector farther than that radius
+cannot support a vertex. The worker keeps all sites in the bins admitted
+by the same exact search, including the wrapped images, and clips in
+persistent-ID order. The per-rank catalogue logs record delivered site
+counts and bytes. A wide cover can request the complete catalogue.
+
+Rank zero receives the defining planes of the clipped vertices in bounded
+gathers, checks the oriented geometry and writes the mesh. The next
+epoch's wrapped coordinates and clipping weights set the partition for a
+fresh scatter. Use `--halo full` for the replicated geometry comparison
+and `mesh-indexed-reference` for the one-rank serial builder.
+[Rank-specific catalogue packets](../crates/moving-mesh/src/three_d/oracle/distributed/catalogue.rs) ·
+[Exact search and reconstruction](../crates/moving-mesh/src/three_d/oracle/distributed.rs).
 
 ```bash
 cat > periodic-site.txt <<'EOF'
@@ -80,7 +97,7 @@ halo routing and producer-error controls passed on the same build.
 
 ## Scope and performance
 
-The 3D shared-face curl, ALE flux and conservative swept-mesh update route numerical rows to their consumer ranks by default. Use `--halo full` after the thread count for the complete-row comparison. The geometry catalogue, grounded mesh solve and several other operators still use replicated data. The REANA measurements use distinct MPICH processes in one Kubernetes pod. Inter-node scaling, distributed geometry and parallel HDF5 remain open. [Sparse exchange and timings](M3_SPARSE_HALOS.md) · [M2 and M3 roadmap](ROADMAP.md#m3--hybrid-mpi--rayon-36-weeks).
+The 3D shared-face curl, ALE flux and conservative swept-mesh update route numerical rows to their consumer ranks by default. Use `--halo full` after the thread count for the complete-row comparison. The grounded mesh solve and geometry outside the indexed exporter use replicated data. The REANA measurements use distinct MPICH processes in one Kubernetes pod. Inter-node scaling, the remaining distributed geometry stages and parallel HDF5 remain open. [Sparse exchange and timings](M3_SPARSE_HALOS.md) · [M2 and M3 roadmap](ROADMAP.md#m3--hybrid-mpi--rayon-36-weeks).
 
 The registered comparisons record actual workflow identities, source and executable hashes, full numerical outputs, rank work, halo bytes, wall time and the available CPU affinity. Strong scaling holds the physical input fixed. Weak scaling increases the number of cells per job or, for direct gravity, keeps pair evaluations per rank nearly constant. The release also compares complete checkpoints across a change of layout. [Case runner](../reana/m3/mpi_case.py) · [REANA comparison and timing reduction](../reana/m3/mpi_reduce.py).
 

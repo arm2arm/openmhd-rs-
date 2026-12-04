@@ -2,7 +2,7 @@
 //! Every point of a true owner cell lies within that radius of its generator.
 //! A bisector at distance greater than the radius cannot support even a vertex.
 use super::*;
-use std::num::NonZeroUsize;
+use std::{collections::BTreeSet, num::NonZeroUsize};
 mod motion;
 pub use motion::{KineticPeriodicIndex3, PeriodicFaceTopology3, PeriodicFaceWitness3};
 
@@ -47,6 +47,33 @@ fn edges(low: f64, width: &D, size: i64) -> Result<Vec<D>> {
     (0..=size)
         .map(|i| anchor.add(&width.mul(&D::dyadic(i as u64, size.trailing_zeros() as u8))?))
         .collect()
+}
+
+fn bin_edges(domain: Domain3, width: &[D; 3], size: i64) -> Result<[Vec<D>; 3]> {
+    Ok([
+        edges(domain.anchor[0], &width[0], size)?,
+        edges(domain.anchor[1], &width[1], size)?,
+        edges(domain.anchor[2], &width[2], size)?,
+    ])
+}
+
+fn bin_sites(
+    points: &[[D; 3]],
+    edges: &[Vec<D>; 3],
+    size: i64,
+) -> Result<(Vec<Vec<usize>>, Vec<[i64; 3]>)> {
+    let mut owners = vec![Vec::new(); size.pow(3) as usize];
+    let mut addresses = Vec::with_capacity(points.len());
+    for (owner, point) in points.iter().enumerate() {
+        let address = [
+            interval(&edges[0], &point[0])? as i64,
+            interval(&edges[1], &point[1])? as i64,
+            interval(&edges[2], &point[2])? as i64,
+        ];
+        owners[flatten(address, size)].push(owner);
+        addresses.push(address);
+    }
+    Ok((owners, addresses))
 }
 
 fn corner_radius(point: &[D; 3], address: [i64; 3], edges: &[Vec<D>; 3]) -> Result<D> {
@@ -241,22 +268,8 @@ impl PeriodicBins {
             size *= 2;
         }
         loop {
-            let edges = [
-                edges(domain.anchor[0], &width[0], size)?,
-                edges(domain.anchor[1], &width[1], size)?,
-                edges(domain.anchor[2], &width[2], size)?,
-            ];
-            let mut owners = vec![Vec::new(); size.pow(3) as usize];
-            let mut addresses = Vec::with_capacity(points.len());
-            for (owner, point) in points.iter().enumerate() {
-                let address = [
-                    interval(&edges[0], &point[0])? as i64,
-                    interval(&edges[1], &point[1])? as i64,
-                    interval(&edges[2], &point[2])? as i64,
-                ];
-                owners[flatten(address, size)].push(owner);
-                addresses.push(address);
-            }
+            let edges = bin_edges(domain, width, size)?;
+            let (owners, addresses) = bin_sites(&points, &edges, size)?;
             let mut radius_squared = if owners.iter().any(Vec::is_empty) {
                 match phase {
                     CoverPhase::Anchored => None,
@@ -302,18 +315,45 @@ impl PeriodicBins {
                 size /= 2;
                 continue;
             };
-            let twice_radius_squared = radius_squared.add(&radius_squared)?;
-            let limit = twice_radius_squared.add(&twice_radius_squared)?;
-            return Ok(Self {
-                size,
-                owners,
-                addresses,
-                points,
-                offsets: candidate_offsets(size, width, &limit, usize::MAX)?,
-                radius_squared,
-                twice_radius_squared,
-            });
+            return Self::from_cover(size, owners, addresses, points, width, radius_squared);
         }
+    }
+
+    fn from_cover(
+        size: i64,
+        owners: Vec<Vec<usize>>,
+        addresses: Vec<[i64; 3]>,
+        points: Vec<[D; 3]>,
+        width: &[D; 3],
+        radius_squared: D,
+    ) -> Result<Self> {
+        let twice_radius_squared = radius_squared.add(&radius_squared)?;
+        let limit = twice_radius_squared.add(&twice_radius_squared)?;
+        Ok(Self {
+            size,
+            owners,
+            addresses,
+            points,
+            offsets: candidate_offsets(size, width, &limit, usize::MAX)?,
+            radius_squared,
+            twice_radius_squared,
+        })
+    }
+
+    fn candidate_bin_indices<'a>(
+        &'a self,
+        address: [i64; 3],
+        offsets: &'a [[i64; 3]],
+    ) -> impl Iterator<Item = (Image3, usize)> + 'a {
+        offsets.iter().filter_map(move |shift| {
+            let target: [i64; 3] = std::array::from_fn(|i| address[i] + shift[i]);
+            let image = Image3(target.map(|a| a.div_euclid(self.size)));
+            if image.0.iter().any(|v| !(-1..=1).contains(v)) {
+                return None;
+            }
+            let address = target.map(|a| a.rem_euclid(self.size));
+            Some((image, flatten(address, self.size)))
+        })
     }
 
     fn candidate_bins<'a>(
@@ -321,15 +361,8 @@ impl PeriodicBins {
         owner: usize,
         offsets: &'a [[i64; 3]],
     ) -> impl Iterator<Item = (Image3, &'a [usize])> + 'a {
-        offsets.iter().filter_map(move |shift| {
-            let target: [i64; 3] = std::array::from_fn(|i| self.addresses[owner][i] + shift[i]);
-            let image = Image3(target.map(|a| a.div_euclid(self.size)));
-            if image.0.iter().any(|v| !(-1..=1).contains(v)) {
-                return None;
-            }
-            let address = target.map(|a| a.rem_euclid(self.size));
-            Some((image, self.owners[flatten(address, self.size)].as_slice()))
-        })
+        self.candidate_bin_indices(self.addresses[owner], offsets)
+            .map(|(image, bin)| (image, self.owners[bin].as_slice()))
     }
 
     fn displacement(
@@ -430,6 +463,65 @@ impl IndexedPeriodicFaces3 {
             bins,
             last_left_owner: None,
         })
+    }
+
+    /// Use the root's exact cover and bin size to index the subscribed sites.
+    pub(super) fn from_root_cover(
+        domain: Domain3,
+        subset: &[Generator3],
+        size: i64,
+        radius_squared: D,
+    ) -> Result<Self> {
+        let sites = checked_inputs(domain, subset, HalfSpaceOracle3::MAX_INDEXED_GENERATORS)?;
+        let width = domain.width.map(D::from_f64);
+        let length = domain.width.into_iter().fold(0.0_f64, f64::max);
+        let points: Vec<_> = sites
+            .iter()
+            .map(|site| site.position.map(D::from_f64))
+            .collect();
+        let edges = bin_edges(domain, &width, size)?;
+        let (owners, addresses) = bin_sites(&points, &edges, size)?;
+        let bins =
+            PeriodicBins::from_cover(size, owners, addresses, points, &width, radius_squared)?;
+        Ok(Self {
+            sites,
+            domain,
+            width,
+            length,
+            bins,
+            last_left_owner: None,
+        })
+    }
+
+    pub(super) fn cover(&self) -> (i64, &D) {
+        (self.bins.size, &self.bins.radius_squared)
+    }
+
+    /// Return the union of complete candidate bins for each worker. Owners
+    /// in the same anchored bin have the same possible neighbour bins.
+    pub(super) fn worker_ordinals(&self, owners: &[usize], ranks: usize) -> Vec<Vec<usize>> {
+        let bins = &self.bins;
+        let mut occupied = vec![BTreeSet::new(); ranks];
+        let mut subscribed = vec![BTreeSet::new(); ranks];
+        for (&rank, &address) in owners.iter().zip(&bins.addresses) {
+            if rank != 0 && occupied[rank].insert(address) {
+                subscribed[rank].extend(
+                    bins.candidate_bin_indices(address, &bins.offsets)
+                        .map(|(_, bin)| bin),
+                );
+            }
+        }
+        subscribed
+            .into_iter()
+            .map(|wanted| {
+                let mut ordinals: Vec<_> = wanted
+                    .into_iter()
+                    .flat_map(|bin| bins.owners[bin].iter().copied())
+                    .collect();
+                ordinals.sort_unstable();
+                ordinals
+            })
+            .collect()
     }
 
     pub(super) fn clipping(&self, supported: bool) -> OwnerClipping<'_> {

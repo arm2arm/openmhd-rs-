@@ -6,6 +6,8 @@ use mhd_io::{Decoder, Encoder, digest};
 use mhd_parallel::{layout::Layout, partition::Partition};
 use std::num::NonZeroUsize;
 
+mod catalogue;
+
 // An owner clip has at most 4,096 polygon incidences. Batching keeps each
 // geometry gather below MPI's signed count limit even at the clipping cap.
 const ROOT_PACKET_BATCH: NonZeroUsize = NonZeroUsize::new(1024).unwrap();
@@ -22,6 +24,41 @@ fn agree_root_export<T>(
     let accepted = result?;
     agreed?;
     Ok(accepted)
+}
+
+struct IndexedClipPlan {
+    cloud: IndexedPeriodicFaces3,
+    generation: [u8; 32],
+    owners: Vec<usize>,
+}
+
+impl IndexedClipPlan {
+    fn new(
+        domain: Domain3,
+        sites: &[Generator3],
+        partition: &Partition,
+        ranks: NonZeroUsize,
+        root_batch: Option<NonZeroUsize>,
+    ) -> std::result::Result<Self, String> {
+        if ranks != partition.ranks() {
+            return Err("different layout and partition rank counts".into());
+        }
+        let cloud = IndexedPeriodicFaces3::new(domain, sites).map_err(|error| error.to_string())?;
+        let (generation, owners) = cloud.clipping(false).clip_plan(partition, root_batch)?;
+        Ok(Self {
+            cloud,
+            generation,
+            owners,
+        })
+    }
+}
+
+/// A root-only indexed mesh and the generator catalogue footprint of this rank.
+pub struct ScatteredIndexedGeometry3 {
+    pub root: Option<(ValidatedGeometry3, Vec<u64>)>,
+    pub local_coordinates: usize,
+    pub total_coordinates: usize,
+    pub received_catalogue_bytes: usize,
 }
 
 impl OwnerClipping<'_> {
@@ -57,12 +94,21 @@ impl OwnerClipping<'_> {
     }
 
     fn packet(&self, owner: usize, generation: &[u8; 32]) -> std::result::Result<Vec<u8>, String> {
-        let planes = self.planes(owner).map_err(|e| e.to_string())?;
+        self.packet_for(owner, owner, generation)
+    }
+
+    fn packet_for(
+        &self,
+        local_owner: usize,
+        global_owner: usize,
+        generation: &[u8; 32],
+    ) -> std::result::Result<Vec<u8>, String> {
+        let planes = self.planes(local_owner).map_err(|e| e.to_string())?;
         let mut budget = Budget::default();
         let polygons = self.clip(&planes, &mut budget).map_err(|e| e.to_string())?;
         let mut e = Encoder::new();
         e.bytes(generation);
-        e.usize(owner);
+        e.usize(global_owner);
         for n in [
             budget.predicates,
             budget.planes,
@@ -144,6 +190,94 @@ impl OwnerClipping<'_> {
     }
 }
 
+fn gather_indexed<L, F>(
+    receiver: Option<&OwnerClipping<'_>>,
+    generation: &[u8; 32],
+    owners: &[usize],
+    root_batch: Option<NonZeroUsize>,
+    layout: &L,
+    compute: F,
+) -> std::result::Result<Option<(ValidatedGeometry3, Vec<u64>)>, String>
+where
+    L: Layout,
+    F: Fn(usize) -> std::result::Result<Vec<u8>, String> + Send + Sync,
+{
+    let mut assembly = receiver.map(|_| {
+        (
+            assembly::PeriodicAssembly::default(),
+            Vec::with_capacity(owners.len()),
+        )
+    });
+    let mut append = |first, packets: Vec<Vec<u8>>| {
+        let work = receiver.ok_or("indexed packets received outside the assembly rank")?;
+        let (geometry, weights) = assembly
+            .as_mut()
+            .ok_or("missing indexed assembly on the receiving rank")?;
+        layout.with_local_team(|| {
+            let batch = NonZeroUsize::new(crate::parallel::team_size().saturating_mul(4)).unwrap();
+            crate::parallel::visit_ordered(
+                packets.len(),
+                batch,
+                NonZeroUsize::MIN,
+                |relative| -> std::result::Result<_, String> {
+                    let mut piece = OwnerAssembly::default();
+                    let weight =
+                        work.receive(first + relative, generation, &packets[relative], &mut piece)?;
+                    Ok((piece, weight))
+                },
+                |relative, decoded| -> std::result::Result<(), String> {
+                    let (piece, weight) = decoded?;
+                    geometry
+                        .append(
+                            first + relative,
+                            piece,
+                            work.generators,
+                            work.width,
+                            work.length,
+                        )
+                        .map_err(|error| error.to_string())?;
+                    weights.push(weight);
+                    Ok(())
+                },
+            )
+        })?
+    };
+    if let Some(batch) = root_batch {
+        for (index, group) in owners.chunks(batch.get()).enumerate() {
+            let first = index * batch.get();
+            let packets = layout.packets_to_root(group, |relative| compute(first + relative))?;
+            let result = match packets {
+                Some(packets) if packets.len() == group.len() => append(first, packets),
+                None if layout.rank() != 0 => Ok(()),
+                _ => Err("incomplete indexed export batch".into()),
+            };
+            agree_root_export(layout, result)?;
+        }
+    } else {
+        let packets = layout.packets(owners, compute)?;
+        if packets.len() != owners.len() {
+            return Err("incomplete indexed owner clipping exchange".into());
+        }
+        append(0, packets)?;
+    }
+    let result = receiver
+        .zip(assembly)
+        .map(|(work, (geometry, weights))| {
+            layout.with_local_team(|| {
+                let mesh = geometry
+                    .finish(work.domain, work.length, None)
+                    .map_err(|error| error.to_string())?;
+                Ok((mesh, weights))
+            })?
+        })
+        .transpose();
+    if root_batch.is_some() {
+        agree_root_export(layout, result)
+    } else {
+        result
+    }
+}
+
 impl HalfSpaceOracle3 {
     /// Clip rank-owned cells with the certified periodic index. Each rank
     /// reconstructs the shared geometry in persistent-ID order and returns
@@ -168,6 +302,83 @@ impl HalfSpaceOracle3 {
         Self::build_indexed_layout_inner(domain, sites, partition, layout, Some(ROOT_PACKET_BATCH))
     }
 
+    /// Keep the full periodic catalogue at root and distribute each worker's
+    /// certified candidate bins. Exact vertex recovery and mesh closure run at root.
+    pub fn build_indexed_scattered_layout<L: Layout>(
+        root_input: Option<(Domain3, &[Generator3], &Partition)>,
+        layout: &L,
+    ) -> std::result::Result<ScatteredIndexedGeometry3, String> {
+        let rank = layout.rank();
+        let ranks = layout.ranks();
+        let prepared = if rank == 0 {
+            root_input
+                .ok_or_else(|| String::from("indexed catalogue missing at root"))
+                .and_then(|(domain, sites, partition)| {
+                    IndexedClipPlan::new(domain, sites, partition, ranks, Some(ROOT_PACKET_BATCH))
+                })
+                .map(Some)
+        } else {
+            Ok(None)
+        };
+        let payload = layout.packet_from_root(|| {
+            let plan = prepared
+                .as_ref()
+                .map_err(Clone::clone)?
+                .as_ref()
+                .ok_or("indexed catalogue missing at root")?;
+            Ok(catalogue::packets(
+                &plan.cloud,
+                &plan.generation,
+                &plan.owners,
+                ranks.get(),
+            ))
+        })?;
+        let prepared = prepared?;
+        let decoded =
+            catalogue::RankCatalogue::decode(&payload, rank, ranks.get()).and_then(|local| {
+                if (rank == 0) != root_input.is_some()
+                    || prepared.as_ref().is_some_and(|root| {
+                        root.owners != local.owners || root.generation != local.generation
+                    })
+                {
+                    return Err("inconsistent root input for indexed catalogue scatter".into());
+                }
+                Ok(local)
+            });
+        let agreement = layout.agree(match &decoded {
+            Ok(local) => &local.generation,
+            Err(_) => b"invalid indexed catalogue",
+        });
+        let local = decoded?;
+        agreement?;
+        let work = prepared.as_ref().map(|plan| plan.cloud.clipping(false));
+        let total_coordinates = local.owners.len();
+        let local_coordinates = if rank == 0 {
+            total_coordinates
+        } else {
+            local.coordinates()
+        };
+        let received_catalogue_bytes = if rank == 0 { 0 } else { payload.len() };
+        drop(payload);
+        let root = gather_indexed(
+            work.as_ref(),
+            &local.generation,
+            &local.owners,
+            Some(ROOT_PACKET_BATCH),
+            layout,
+            |owner| match &work {
+                Some(clipping) => clipping.packet(owner, &local.generation),
+                None => local.packet(owner),
+            },
+        )?;
+        Ok(ScatteredIndexedGeometry3 {
+            root,
+            local_coordinates,
+            total_coordinates,
+            received_catalogue_bytes,
+        })
+    }
+
     fn build_indexed_layout_inner<L: Layout>(
         domain: Domain3,
         sites: &[Generator3],
@@ -175,101 +386,22 @@ impl HalfSpaceOracle3 {
         layout: &L,
         root_batch: Option<NonZeroUsize>,
     ) -> std::result::Result<Option<(ValidatedGeometry3, Vec<u64>)>, String> {
-        let prepared = (|| -> std::result::Result<_, String> {
-            if layout.ranks() != partition.ranks() {
-                return Err("different layout and partition rank counts".into());
-            }
-            let cloud =
-                IndexedPeriodicFaces3::new(domain, sites).map_err(|error| error.to_string())?;
-            let plan = cloud.clipping(false).clip_plan(partition, root_batch)?;
-            Ok((cloud, plan))
-        })();
+        let prepared = IndexedClipPlan::new(domain, sites, partition, layout.ranks(), root_batch);
         // All ranks participate in agreement even if local preparation fails.
         match &prepared {
-            Ok((_, (generation, _))) => layout.agree(generation)?,
+            Ok(plan) => layout.agree(&plan.generation)?,
             Err(_) => layout.agree(b"invalid indexed tessellation input")?,
         }
-        let (cloud, (generation, owners)) = prepared?;
-        let work = cloud.clipping(false);
-        let compute = |owner| work.packet(owner, &generation);
-        let mut assembly = (root_batch.is_none() || layout.rank() == 0).then(|| {
-            (
-                assembly::PeriodicAssembly::default(),
-                Vec::with_capacity(owners.len()),
-            )
-        });
-        let mut append = |first, packets: Vec<Vec<u8>>| {
-            let (geometry, weights) = assembly
-                .as_mut()
-                .ok_or("indexed packets received outside the assembly rank")?;
-            layout.with_local_team(|| {
-                let batch =
-                    NonZeroUsize::new(crate::parallel::team_size().saturating_mul(4)).unwrap();
-                crate::parallel::visit_ordered(
-                    packets.len(),
-                    batch,
-                    NonZeroUsize::MIN,
-                    |relative| -> std::result::Result<_, String> {
-                        let mut piece = OwnerAssembly::default();
-                        let weight = work.receive(
-                            first + relative,
-                            &generation,
-                            &packets[relative],
-                            &mut piece,
-                        )?;
-                        Ok((piece, weight))
-                    },
-                    |relative, decoded| -> std::result::Result<(), String> {
-                        let (piece, weight) = decoded?;
-                        geometry
-                            .append(
-                                first + relative,
-                                piece,
-                                work.generators,
-                                work.width,
-                                work.length,
-                            )
-                            .map_err(|error| error.to_string())?;
-                        weights.push(weight);
-                        Ok(())
-                    },
-                )
-            })?
-        };
-        if let Some(batch) = root_batch {
-            for (index, group) in owners.chunks(batch.get()).enumerate() {
-                let first = index * batch.get();
-                let packets =
-                    layout.packets_to_root(group, |relative| compute(first + relative))?;
-                let result = match packets {
-                    Some(packets) if packets.len() == group.len() => append(first, packets),
-                    None if layout.rank() != 0 => Ok(()),
-                    _ => Err("incomplete indexed export batch".into()),
-                };
-                agree_root_export(layout, result)?;
-            }
-        } else {
-            let packets = layout.packets(&owners, compute)?;
-            if packets.len() != owners.len() {
-                return Err("incomplete indexed owner clipping exchange".into());
-            }
-            append(0, packets)?;
-        }
-        let result = assembly
-            .map(|(geometry, weights)| {
-                layout.with_local_team(|| {
-                    let mesh = geometry
-                        .finish(domain, work.length, None)
-                        .map_err(|error| error.to_string())?;
-                    Ok((mesh, weights))
-                })?
-            })
-            .transpose();
-        if root_batch.is_some() {
-            agree_root_export(layout, result)
-        } else {
-            result
-        }
+        let plan = prepared?;
+        let work = plan.cloud.clipping(false);
+        gather_indexed(
+            (root_batch.is_none() || layout.rank() == 0).then_some(&work),
+            &plan.generation,
+            &plan.owners,
+            root_batch,
+            layout,
+            |owner| work.packet(owner, &plan.generation),
+        )
     }
 
     /// Exact rank-owned clipping with a conservative, full-generator halo.

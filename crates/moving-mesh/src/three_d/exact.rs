@@ -4,7 +4,7 @@
 use super::GeometryError3;
 use std::cmp::Ordering;
 
-const MAX_WORDS: usize = 1024;
+pub(super) const MAX_WORDS: usize = 1024;
 type Result<T> = std::result::Result<T, GeometryError3>;
 
 #[derive(Clone, Debug)]
@@ -93,6 +93,26 @@ impl D {
             if self.sign == 0 { 0 } else { self.exponent },
             &self.words,
         )
+    }
+
+    /// Decode the canonical positive dyadic used for a squared cover radius.
+    pub(super) fn cover_radius_squared(exponent: i32, words: Vec<u32>) -> Result<Self> {
+        // Binary64 coordinates and the dyadic bin widths used by the cover
+        // give squared exponents inside this interval, including subnormals.
+        if !(-4096..=4096).contains(&exponent)
+            || words.len() > MAX_WORDS
+            || words.first().is_none_or(|word| word & 1 == 0)
+            || words.last() == Some(&0)
+        {
+            return Err(GeometryError3::InvalidTopology(
+                "invalid exact cover radius",
+            ));
+        }
+        Ok(Self {
+            sign: 1,
+            words,
+            exponent,
+        })
     }
 
     pub fn sign(&self) -> i8 {

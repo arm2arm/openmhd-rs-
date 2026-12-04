@@ -85,14 +85,14 @@ pub fn run(layout: &MpiLayout<'_>, args: &[String], mode: &str) -> Result<()> {
         return Err("serial mesh requires one rank".into());
     }
     let lloyd = mode.starts_with("lloyd");
-    let catalog = motion_io::parse_catalog(std::str::from_utf8(&shared_input(layout, file)?)?)?;
     let dt = steps
         .iter()
         .map(|v| v.parse::<f64>())
         .collect::<std::result::Result<Vec<_>, _>>()?;
     if mode == "mesh-indexed" && layout.sparse_halos() {
-        return indexed::export(layout, catalog, &dt, Path::new(out));
+        return indexed::export(layout, file, &dt, Path::new(out));
     }
+    let catalog = motion_io::parse_catalog(std::str::from_utf8(&shared_input(layout, file)?)?)?;
     let mut builder = Builder {
         layout,
         reference,
