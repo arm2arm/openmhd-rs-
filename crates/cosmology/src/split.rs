@@ -7,6 +7,7 @@ const CUTOFF_WIDTHS: f64 = 8.0;
 /// Gaussian long-range PM and the complementary spherically softened force.
 pub(crate) struct GaussianSplit {
     pub(crate) filter: Vec<f64>,
+    pub(crate) softening: f64,
     cutoff: f64,
     inv_diameter: f64,
     spline_radius: f64,
@@ -51,6 +52,7 @@ impl GaussianSplit {
             .collect();
         Ok(Self {
             filter,
+            softening,
             cutoff,
             inv_diameter,
             spline_radius,

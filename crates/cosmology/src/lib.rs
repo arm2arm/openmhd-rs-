@@ -171,6 +171,48 @@ impl ComovingSystem {
         self.scale_factor
     }
 
+    /// Limit a synchronized step using the common softening and the largest
+    /// cached force norm. Return the selected epoch and the norm of g used.
+    pub fn acceleration_limited_epoch(&self, ceiling: f64, eta: f64) -> Result<(f64, f64), Error> {
+        positive(eta, "acceleration timestep accuracy")?;
+        let softening = self.mesh.comoving_softening().ok_or(Error::Invalid(
+            "acceleration timestep without comoving softening",
+        ))?;
+        let log_start = self.scale_factor.ln();
+        let log_ceiling = positive(ceiling, "acceleration timestep ceiling")?.ln();
+        let log_interval = positive(
+            log_ceiling - log_start,
+            "advancing acceleration timestep ceiling",
+        )?;
+        let h = self.background.hubble(ceiling)?;
+        let g_max = self
+            .force
+            .iter()
+            .map(|&[x, y, z]| x.hypot(y).hypot(z))
+            .fold(0.0, f64::max);
+        if g_max == 0.0 {
+            return Ok((ceiling, g_max));
+        }
+        positive(g_max, "maximum cached force norm")?;
+        // The physical acceleration is |g| / a² and the physical softening
+        // is a ε. H decreases toward the ceiling, so use H(ceiling) to
+        // convert the nominal time limit to a conservative log-scale limit.
+        let log_limit = h.ln()
+            + 0.5
+                * (std::f64::consts::LN_2 + eta.ln() + softening.ln() + 3.0 * log_start
+                    - g_max.ln());
+        if log_limit >= log_interval.ln() {
+            return Ok((ceiling, g_max));
+        }
+        let epoch = (log_start + log_limit.exp()).exp().min(ceiling);
+        if epoch <= self.scale_factor {
+            return Err(Error::Nonrepresentable(
+                "advancing acceleration-limited step",
+            ));
+        }
+        Ok((epoch, g_max))
+    }
+
     /// Advance with symmetric kicks about the midpoint in ln(a).
     pub fn step_to(&mut self, scale_end: f64) -> Result<(), Error> {
         let (first_kick, drift, last_kick) =

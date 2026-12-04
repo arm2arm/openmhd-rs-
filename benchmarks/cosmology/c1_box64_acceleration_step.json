@@ -1,0 +1,100 @@
+{
+  "schema": "openmhd-c1-acceleration-clock-diagnostic-v1",
+  "source_snapshot": {
+    "workflow": "b98013f3-dcdc-4d00-b9b2-a14d73c8f676",
+    "selection": "rust512-half",
+    "name": "snapshot-02.gz",
+    "compressed_sha256": "0b68c0c8dbc066ed3be63b2162e48e876403bd655c02ee78084c6bbb1feba686",
+    "csv_sha256": "82969c49e9f331847f6540ebc8717d0778d3863dedf3d064663d3da6c0dbef15",
+    "particles": 262144
+  },
+  "scale_factor_start": 0.5946035575013605,
+  "scale_factor_end": 0.6060090340080124,
+  "box_length_mpc_over_h": 100.0,
+  "omega_m": 0.308,
+  "hubble_today": 100.0,
+  "gravitational_constant": 43.0187083681447,
+  "force_profile": "gaussian-split-tsc-v1",
+  "force_mesh_side": 512,
+  "softening_comoving_mpc_over_h": 0.01,
+  "resources": {
+    "threads": 8,
+    "memory_gib": 12,
+    "seconds": 5400
+  },
+  "comparisons": [
+    "Require the byte-identical start state and the common final scale factor",
+    "Reconstruct each accepted ceiling and represented step from the maximum force norm",
+    "Check the proper-time interval against the acceleration limit using the analytic flat background",
+    "Compare positions and velocities against both fixed controls and report work and time"
+  ],
+  "matched_box_acceptance": false,
+  "max_log_step": 0.005,
+  "eta_values": [
+    0.01,
+    0.0025
+  ],
+  "gadget_parameter_source": {
+    "bytes": 4635,
+    "sha256": "de6e2b07dc986cfd54acf0fc10ed5eed48f456705a2d2dec93c67f40b5ddf681"
+  },
+  "references": {
+    "record": {
+      "bytes": 5405,
+      "sha256": "0d4e2a45b59395437479d97b803312227969078ce8bf8c8b20d7d59e88c56b4d"
+    },
+    "review_job": "417",
+    "array_job": "416",
+    "solver_revision": "96536cb27ce3b1d3f208e1db9debbfc76671ae5c",
+    "steps": [
+      31,
+      61
+    ],
+    "fixed_caps": [
+      0.000625,
+      0.0003125
+    ],
+    "endpoints": [
+      {
+        "job_id": "418",
+        "file": {
+          "bytes": 60197650,
+          "sha256": "222f5e71abe5b62c2eeafcecd0cea91eb9a62182cfa13580e9d06f75ca765dc8"
+        }
+      },
+      {
+        "job_id": "416",
+        "file": {
+          "bytes": 60197654,
+          "sha256": "825a673913bef4348800477cf0cb65a777337eb20896259eb4ffde6a06b00258"
+        }
+      }
+    ]
+  },
+  "default_control": {
+    "record": {
+      "bytes": 9021,
+      "sha256": "0f80ae1087bc2378dae781dbf07c35d364aa446af40cf271059d6db53b1b6b9e"
+    },
+    "max_log_step": 0.01,
+    "steps": 2,
+    "outputs": {
+      "configuration.txt": {
+        "bytes": 276,
+        "sha256": "00e2cfb6155c3569db4de5e38fd1676c3b55f7c50d120a12fc2a0f60a1408480"
+      },
+      "particles-0000.csv": {
+        "bytes": 60197684,
+        "sha256": "82969c49e9f331847f6540ebc8717d0778d3863dedf3d064663d3da6c0dbef15"
+      },
+      "particles-0001.csv": {
+        "bytes": 60197620,
+        "sha256": "31996d58c2fb64cfe8105ba7922b9fa5fe073dfdf21e78834659e5f773c012f6"
+      },
+      "snapshots.csv": {
+        "bytes": 136,
+        "sha256": "a351a059347086586b0d0e174e668ec2d7cf5c3c87d910bdc2aa444330a77ee4"
+      }
+    }
+  }
+}

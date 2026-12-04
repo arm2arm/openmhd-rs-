@@ -129,6 +129,21 @@ fn run(args: &[String]) -> Result<()> {
     if args.first().is_some_and(|arg| arg == "--initial-forces") {
         return initial_forces(&args[1..], profile);
     }
+    let (accuracy, args) = if args.first().is_some_and(|arg| arg == "--acceleration-step") {
+        let eta = args
+            .get(1)
+            .ok_or("acceleration timestepping requires an accuracy parameter")?
+            .parse::<f64>()?;
+        if !(eta.is_finite() && eta > 0.0) {
+            return Err("acceleration timestep accuracy must be positive and finite".into());
+        }
+        if matches!(profile, ForceProfile::ParticleMesh) {
+            return Err("acceleration timestepping requires a softened Gaussian split".into());
+        }
+        (Some(eta), &args[2..])
+    } else {
+        (None, args)
+    };
     let [
         input,
         box_length,
@@ -144,7 +159,7 @@ fn run(args: &[String]) -> Result<()> {
     else {
         return Err(concat!(
             "usage: cosmology-box [--threads N] [--gaussian-split SOFTENING | --gaussian-split-tsc SOFTENING] ",
-            "INPUT BOX_LENGTH MESH_SIDE OMEGA_M H0 G ",
+            "[--acceleration-step ETA] INPUT BOX_LENGTH MESH_SIDE OMEGA_M H0 G ",
             "INITIAL_A MAX_LOG_STEP OUTPUT_EPOCHS OUTPUT_DIRECTORY"
         )
         .into());
@@ -189,6 +204,20 @@ fn run(args: &[String]) -> Result<()> {
         "omega_m={omega_m:.17e}\nhubble_today={hubble_today:.17e}\ng={gravitational_constant:.17e}"
     )?;
     writeln!(header, "max_log_step={max_step:.17e}")?;
+    let mut adaptive = if let Some(eta) = accuracy {
+        writeln!(
+            header,
+            "timestep=acceleration-limited-global-v1\nacceleration_step_eta={eta:.17e}"
+        )?;
+        let mut log = BufWriter::new(fs::File::create_new(dir.join("timesteps.csv"))?);
+        writeln!(
+            log,
+            "step,scale_start,scale_ceiling,scale_end,maximum_force_norm"
+        )?;
+        Some((eta, log))
+    } else {
+        None
+    };
     let mut index = BufWriter::new(fs::File::create_new(dir.join("snapshots.csv"))?);
     writeln!(index, "snapshot,scale_factor,redshift,step")?;
     write_snapshot(dir, 0, &system)?;
@@ -196,14 +225,24 @@ fn run(args: &[String]) -> Result<()> {
     let mut steps = 0_usize;
     for (i, end) in requested.into_iter().enumerate() {
         while system.scale_factor() < end {
-            let target_log = system.scale_factor().ln() + max_step;
-            let target = if target_log >= end.ln() {
+            let start = system.scale_factor();
+            let target_log = start.ln() + max_step;
+            let ceiling = if target_log >= end.ln() {
                 end
             } else {
                 target_log.exp().min(end)
             };
-            system.step_to(target)?;
             steps = steps.checked_add(1).ok_or("step count overflow")?;
+            if let Some((eta, log)) = &mut adaptive {
+                let (target, g_max) = system.acceleration_limited_epoch(ceiling, *eta)?;
+                system.step_to(target)?;
+                writeln!(
+                    log,
+                    "{steps},{start:.17e},{ceiling:.17e},{target:.17e},{g_max:.17e}"
+                )?;
+            } else {
+                system.step_to(ceiling)?;
+            }
         }
         write_snapshot(dir, i + 1, &system)?;
         writeln!(
@@ -214,6 +253,9 @@ fn run(args: &[String]) -> Result<()> {
         )?;
     }
     index.flush()?;
+    if let Some((_, mut log)) = adaptive {
+        log.flush()?;
+    }
     Ok(())
 }
 

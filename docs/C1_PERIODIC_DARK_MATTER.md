@@ -410,6 +410,30 @@ Matched-box qualification requires the power and halo checks above.
 [Finer diagnostic plan](../benchmarks/cosmology/c1_box64_nonlinear_timestep_fine.json) ·
 [Finer runs and endpoint comparison](../tests/reference/c1_periodic_dark_matter/96536cb/timestep-fine-slurm.json).
 
+### Acceleration-limited global clock
+
+The softened Gaussian profiles accept `--acceleration-step ETA` after
+the softening argument. All particles share the selected step. For each
+synchronized state the candidate evaluates $g_{\max}=\max_i |\boldsymbol g_i|$,
+where $\boldsymbol g=-\nabla_x(a\Phi)$ is the cached force used by the
+kick. The physical acceleration magnitude is $g_{\max}/a^2$ and the
+physical softening is $a\epsilon$. The nominal time cap is
+$\sqrt{2\eta\epsilon a^3/g_{\max}}$, using the common kinematical
+timestep criterion. [GADGET-4 timestep criterion](https://wwwmpa.mpa-garching.mpg.de/gadget4/05_parameterfile/#errtolintaccuracy)
+
+The existing log step and output boundary define a ceiling $a_c$.
+$H(a)$ decreases in this background, so the candidate multiplies the
+nominal time cap by $H(a_c)$ to bound the advance in $\ln a$. A zero
+force norm uses the ceiling. The optional `timesteps.csv` records each
+accepted start, ceiling, endpoint and cached maximum force norm.
+
+The diagnostic pairs $\eta=0.01$ and $0.0025$ with the 31- and 61-step
+fixed endpoints from the same nonlinear snapshot. It compares exact
+start identities, force-dependent clocks, positions, peculiar
+velocities and elapsed time. The registered full-box power and halo
+requirements apply to the production comparison.
+[Acceleration clock experiment](../benchmarks/cosmology/c1_box64_acceleration_step.json).
+
 ### Measured Rust refinement
 
 All four Rust runs reached all three registered epochs with the original

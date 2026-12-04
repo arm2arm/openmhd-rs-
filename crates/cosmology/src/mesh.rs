@@ -112,6 +112,10 @@ impl ParticleMesh {
         self.side
     }
 
+    pub(crate) fn comoving_softening(&self) -> Option<f64> {
+        self.split.as_ref().map(|split| split.softening)
+    }
+
     /// Evaluate -grad_x(a Φ) in input order. The zero Fourier mode is omitted.
     pub fn forces(
         &self,

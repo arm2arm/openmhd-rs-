@@ -328,6 +328,56 @@ fn timestep_refinement_converges_to_fixed_mesh_linear_growth() {
 }
 
 #[test]
+fn global_acceleration_step_uses_physical_time_and_the_cached_force() {
+    let background = FlatLambdaCdm::new(1.0, 0.3, 1.0).unwrap();
+    let (a, ceiling, softening, eta) = (0.5_f64, 0.55_f64, 0.01_f64, 0.0025_f64);
+    let mass = 0.5 * background.mean_density_today();
+    let particles = vec![
+        particle(0, mass, [0.494, 0.5, 0.5], [0.0; 3], a),
+        particle(1, mass, [0.506, 0.5, 0.5], [0.0; 3], a),
+    ];
+    let system = ComovingSystem::new(
+        background,
+        ParticleMesh::gaussian_split_tsc(32, 1.0, softening).unwrap(),
+        a,
+        particles.clone(),
+    )
+    .unwrap();
+    let cached = system.forces().to_vec();
+    let observed = cached
+        .iter()
+        .map(|&g| g.into_iter().map(|x| x * x).sum::<f64>().sqrt())
+        .fold(0.0, f64::max);
+    let (next, g_max) = system.acceleration_limited_epoch(ceiling, eta).unwrap();
+    let physical_acceleration = observed / a.powi(2);
+    let dt = (2.0 * eta * a * softening / physical_acceleration).sqrt();
+    let expected = background.hubble(ceiling).unwrap() * dt;
+    assert!(a < next && next < ceiling);
+    assert!((g_max / observed - 1.0).abs() < 4.0 * f64::EPSILON);
+    assert!((next.ln() - a.ln() - expected).abs() < 2e-15);
+    assert_eq!(
+        system
+            .acceleration_limited_epoch(ceiling, 1e6)
+            .unwrap()
+            .0
+            .to_bits(),
+        ceiling.to_bits()
+    );
+    assert!(system.acceleration_limited_epoch(a, eta).is_err());
+    assert!(
+        system
+            .acceleration_limited_epoch(ceiling, f64::NAN)
+            .is_err()
+    );
+    assert_eq!(system.scale_factor(), a);
+    assert_eq!(system.forces(), cached);
+
+    let unsoftened =
+        ComovingSystem::new(background, ParticleMesh::new(8, 1.0).unwrap(), a, particles).unwrap();
+    assert!(unsoftened.acceleration_limited_epoch(ceiling, eta).is_err());
+}
+
+#[test]
 fn invalid_mass_and_nonadvancing_steps_are_rejected_atomically() {
     let background = FlatLambdaCdm::new(1.0, 0.3, 1.0).unwrap();
     let mass = background.mean_density_today();
