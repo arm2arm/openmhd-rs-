@@ -4,7 +4,7 @@ import unittest
 import numpy as np
 
 from review_matched_box import (
-    compare_halo_bins, compare_power, fourier, friends, halo_catalog, independent_modes,
+    compare_halo_bins, compare_power, fourier, friends, halo_catalog, independent_modes, review_selection,
 )
 
 
@@ -72,6 +72,20 @@ class MatchedBoxReviewTests(unittest.TestCase):
         changed = compare_halo_bins(different, equal, protocol)
         self.assertEqual(changed["256"]["count_limit"], 5.0)
         self.assertFalse(changed["256"]["passed"])
+
+    def test_refinement_scope_retains_original_rust_pairs_and_limits(self):
+        pairs = {
+            "rust_time": dict(candidate="rust128", reference="rust128-half", relative_power_limit=.01),
+            "matched": dict(candidate="rust128-half", reference="gadget-force", relative_power_limit=.05),
+        }
+        protocol = dict(selections={"rust128": {"engine": "rust"}, "rust128-half": {"engine": "rust"},
+                                    "gadget-force": {"engine": "gadget"}}, power={"comparisons": pairs})
+        selections, measured = review_selection(protocol, "rust-refinement")
+        self.assertEqual(list(selections), ["rust128", "rust128-half"])
+        self.assertEqual(measured, {"rust_time": pairs["rust_time"]})
+        self.assertEqual(review_selection(protocol, "matched"), (protocol["selections"], pairs))
+        with self.assertRaisesRegex(ValueError, "unrecognized"):
+            review_selection(protocol, "unregistered")
 
 
 if __name__ == "__main__":

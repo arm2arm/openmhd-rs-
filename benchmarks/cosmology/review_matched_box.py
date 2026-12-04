@@ -156,10 +156,23 @@ def particles_for_epoch(root, selection, protocol, epoch_index, expected):
     return positions[order], dict(uuid=report["workflow"]["uuid"], raw=row["raw"], scale_factor=row["scale_factor"])
 
 
+def review_selection(protocol, scope):
+    selections = protocol["selections"]
+    if scope == "rust-refinement":
+        selections = {name: selection for name, selection in selections.items() if selection["engine"] == "rust"}
+    elif scope != "matched":
+        raise ValueError("unrecognized C1 reviewer scope")
+    comparisons = {name: pair for name, pair in protocol["power"]["comparisons"].items()
+                   if pair["candidate"] in selections and pair["reference"] in selections}
+    return selections, comparisons
+
+
 def review(root):
     protocol = json.loads((root / "validation.json").read_bytes())
     manifest = json.loads((root / "review-input.json").read_bytes())
     epoch_index = manifest["epoch_index"]
+    scope = manifest.get("scope", "matched")
+    selections, comparisons = review_selection(protocol, scope)
     for path, digest in manifest["inputs"].items():
         if pin((root / path).read_bytes())["sha256"] != digest:
             raise ValueError("wrong retained input " + path)
@@ -177,15 +190,14 @@ def review(root):
     modes_all = np.concatenate(modes)
     offsets = np.cumsum([0, *map(len, modes)])
     spectra, haloes, receipts = {}, {}, {}
-    for label in protocol["selections"]:
+    for label in selections:
         positions, receipts[label] = particles_for_epoch(root, label, protocol, epoch_index, (initial_ids, masses))
         values = fourier(positions, masses, box, modes_all)
         spectra[label] = [values[a:b] for a, b in zip(offsets, offsets[1:])]
         groups, linking = friends(positions, masses, initial_ids, box, halo_policy["linking_length_over_spacing"])
         haloes[label] = halo_catalog(groups, linking, box, halo_policy["count_edges"])
     if len({receipt["uuid"] for receipt in receipts.values()}) != len(receipts):
-        raise ValueError("C1 comparisons need seven distinct native workflows")
-    comparisons = power_policy["comparisons"]
+        raise ValueError("C1 comparisons need distinct native workflows for each selected run")
     powers = {label: [compare_power(c, r, box, poisson, power_policy, pair)
                       for c, r in zip(spectra[pair["candidate"]], spectra[pair["reference"]])]
               for label, pair in comparisons.items()}
@@ -196,11 +208,11 @@ def review(root):
     if scale_factor == halo_policy["comparison_scale_factor"]:
         halo_tests = {label: compare_halo_bins(haloes[comparisons[label]["candidate"]],
                                              haloes[comparisons[label]["reference"]], protocol)
-                      for label in ("gadget_time", "rust_time", "matched")}
+                      for label in ("gadget_time", "rust_time", "matched") if label in comparisons}
         halo_pass = all(row["passed"] for comparison in halo_tests.values() for row in comparison.values())
     return dict(schema="openmhd-c1-matched-epoch-review-v1", input=manifest, scale_factor=scale_factor,
                 receipts=receipts, poisson_power=float(poisson), powers=powers, haloes=haloes,
-                halo_tests=halo_tests, power_passed=power_pass, haloes_passed=halo_pass)
+                halo_tests=halo_tests, power_passed=power_pass, haloes_passed=halo_pass, scope=scope)
 
 
 if __name__ == "__main__":
