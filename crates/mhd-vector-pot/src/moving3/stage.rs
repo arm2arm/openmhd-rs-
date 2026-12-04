@@ -292,6 +292,59 @@ impl CellFits {
         })
     }
 
+    pub(super) fn directional_potential_transport(
+        &self,
+        mesh: &OperatorMesh3,
+        i: usize,
+        relative: Vec3,
+        a: &[Vec3],
+        limited: &[[Vec3; 3]],
+    ) -> Result<Vec3> {
+        let weights = self.directional_weights(relative);
+        let mut transport = [0.; 3];
+        for (&(j, forward), w) in self.samples.iter().zip(weights) {
+            let (other, d, d_other) = side(mesh, i, j, forward);
+            let (owner, offset) = if w < 0. { (i, d) } else { (other, d_other) };
+            for (k, rate) in transport.iter_mut().enumerate() {
+                let trace = (a[owner][k] - a[i][k]) + dot(limited[owner][k], offset);
+                *rate += w * trace;
+            }
+        }
+        if transport.iter().any(|x| !x.is_finite()) {
+            return Err("nonfinite directional potential transport".into());
+        }
+        Ok(transport)
+    }
+
+    pub(super) fn linear_donor_observations(
+        &self,
+        mesh: &OperatorMesh3,
+        geometry: &ValidatedGeometry3,
+        i: usize,
+        relative: Vec3,
+        a: &[Vec3],
+        limited: &[[Vec3; 3]],
+    ) -> Vec<PotentialDonorObservation3> {
+        self.samples
+            .iter()
+            .zip(self.directional_weights(relative))
+            .map(|(&(j, forward), w)| {
+                let (other, d, d_other) = side(mesh, i, j, forward);
+                PotentialDonorObservation3 {
+                    owner: mesh.cells()[i].id,
+                    face: geometry.faces()[j].key,
+                    forward,
+                    centroid_contraction: dot(relative, d),
+                    rate_weight: w,
+                    neighbour_minus_owner: std::array::from_fn(|k| {
+                        (a[other][k] - a[i][k])
+                            + (dot(limited[other][k], d_other) - dot(limited[i][k], d))
+                    }),
+                }
+            })
+            .collect()
+    }
+
     /// Evaluate a quadratic donor at the face centroid and remove the
     /// receiver's Taylor curvature before the linear face fit.
     pub(super) fn quadratic_potential_transport(
@@ -372,13 +425,20 @@ impl CellFits {
         Ok(transport)
     }
 
-    pub(super) fn transport_time(&self, relative: Vec3) -> f64 {
+    fn directional_weights(&self, relative: Vec3) -> Vec<f64> {
         let coeff = self.faces.coefficients();
-        let raw_weights: Vec<_> = (0..self.samples.len())
+        let mut weights: Vec<_> = (0..self.samples.len())
             .map(|j| dot(relative, [coeff[1][j], coeff[2][j], coeff[3][j]]))
             .collect();
-        let others = &raw_weights[1..];
-        1. / (others.iter().sum::<f64>().abs() + others.iter().map(|v| v.abs()).sum::<f64>())
+        // The fit acts on sample differences from row zero. Use its actual
+        // rate coefficient after multiplying out those differences.
+        weights[0] = -weights[1..].iter().sum::<f64>();
+        weights
+    }
+
+    pub(super) fn transport_time(&self, relative: Vec3) -> f64 {
+        let weights = self.directional_weights(relative);
+        1. / (weights[0].abs() + weights[1..].iter().map(|v| v.abs()).sum::<f64>())
     }
 }
 
@@ -753,7 +813,7 @@ impl StageGeometry<'_> {
             CompactPoint(Vec<PotentialJet>),
         }
         let donor = match induction_transport {
-            InductionTransport3::LinearUpwind => {
+            InductionTransport3::LinearUpwind | InductionTransport3::DirectionalUpwind => {
                 Donor::Linear(parallel::map(n, |i| limited(mesh, i, &a, &a_grad, true)))
             }
             InductionTransport3::LowDissipationPoint => {
@@ -863,6 +923,11 @@ impl StageGeometry<'_> {
             let relative = sub(kinematics.centroid_velocity, u.value);
             let fit = &self.epoch.fits[i];
             let transport = match &donor {
+                Donor::Linear(limited)
+                    if induction_transport == InductionTransport3::DirectionalUpwind =>
+                {
+                    fit.directional_potential_transport(mesh, i, relative, &a, limited)?
+                }
                 Donor::Linear(limited) => {
                     fit.potential_transport(mesh, i, relative, &a, limited)?
                 }
@@ -973,6 +1038,82 @@ impl StageGeometry<'_> {
 #[cfg(test)]
 mod compact_donor_tests {
     use super::*;
+
+    #[test]
+    fn directional_upwind_is_continuous_at_the_geometric_donor_switch() {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites = super::super::tests::cubic_jitter_sites();
+        let g = HalfSpaceOracle3::build_supported_periodic(domain, &sites).unwrap();
+        let mesh = OperatorMesh3::from_validated(g.geometry()).unwrap();
+        let eps = 2.0_f64.powi(-30);
+        let (i, fit, toward_owner, toward_peer) = (0..sites.len())
+            .find_map(|i| {
+                let fit = CellFits::build(&mesh, i).unwrap();
+                let (j, forward) = fit.samples[0];
+                let (other, offset, _) = side(&mesh, i, j, forward);
+                if other == i {
+                    return None;
+                }
+                let coefficient = std::array::from_fn(|k| {
+                    -fit.faces.coefficients()[k + 1][1..].iter().sum::<f64>()
+                });
+                let tangential = axpy(
+                    coefficient,
+                    -dot(offset, coefficient) / dot(offset, offset),
+                    offset,
+                );
+                let toward_owner = axpy(tangential, -eps, offset);
+                let toward_peer = axpy(tangential, eps, offset);
+                let isolated = fit.samples[1..].iter().all(|&(j, forward)| {
+                    let (_, d, _) = side(&mesh, i, j, forward);
+                    (dot(toward_owner, d) < 0.) == (dot(toward_peer, d) < 0.)
+                });
+                (isolated
+                    && dot(toward_owner, offset) < 0.
+                    && dot(toward_peer, offset) > 0.
+                    && fit.directional_weights(tangential)[0] > 1e-3)
+                    .then_some((i, fit, toward_owner, toward_peer))
+            })
+            .expect("a geometric switch of the reference sample on the unstructured fixture");
+        let (j, forward) = fit.samples[0];
+        let (other, d, _) = side(&mesh, i, j, forward);
+        let mut a = vec![[0.; 3]; sites.len()];
+        a[other] = [1., -2., 4.];
+        let limited = vec![[[0.; 3]; 3]; sites.len()];
+        let measure = |direction| {
+            (
+                fit.potential_transport(&mesh, i, direction, &a, &limited)
+                    .unwrap(),
+                fit.directional_potential_transport(&mesh, i, direction, &a, &limited)
+                    .unwrap(),
+            )
+        };
+        let lo = measure(toward_owner);
+        let hi = measure(toward_peer);
+        let scale = fit.directional_weights(axpy(toward_owner, eps, d))[0];
+        let expected = a[other].map(|x| scale * x);
+        let old_jump = sub(hi.0, lo.0);
+        let error = sub(old_jump, expected);
+        let continuous_jump = sub(hi.1, lo.1);
+        assert!(dot(old_jump, old_jump).sqrt() > 1e-3);
+        assert!(dot(error, error).sqrt() < 1e-6);
+        assert!(dot(continuous_jump, continuous_jump).sqrt() < 1e-6);
+        let constant = vec![[2., -3., 6.]; sites.len()];
+        assert_eq!(
+            fit.directional_potential_transport(&mesh, i, toward_peer, &constant, &limited)
+                .unwrap(),
+            [0.; 3]
+        );
+        println!(
+            "DIRECTIONAL_UPWIND_SWITCH {scale:.17e} {:.17e} {:.17e}",
+            dot(old_jump, old_jump).sqrt(),
+            dot(continuous_jump, continuous_jump).sqrt()
+        );
+    }
 
     #[test]
     fn wide_center_keeps_the_compact_jump_in_either_face_orientation() {

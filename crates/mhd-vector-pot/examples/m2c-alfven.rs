@@ -894,7 +894,8 @@ fn run(
             magnetic,
             ..CoupledMethods3::default()
         },
-        Selection::CubicAffine(_) => CoupledMethods3 {
+        Selection::CubicAffine(case) => CoupledMethods3 {
+            induction: case.induction(),
             magnetic: MagneticReconstruction3::PeriodicMetricCubic,
             ..CoupledMethods3::default()
         },
@@ -1032,6 +1033,7 @@ fn run(
         (_, InductionTransport3::LowDissipationPoint) => {
             "m2c-oblique-alfven-low-dissipation-point-v1"
         }
+        (_, InductionTransport3::DirectionalUpwind) => "m2c-oblique-alfven-directional-upwind-v1",
     };
     if start_step == 0 {
         write!(
@@ -1216,7 +1218,9 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, Selection::GeometryDeparture)
             }
             [mode, wave, catalog, threads, count, level]
-                if matches!(mode.as_str(), "shared-face-cubic-affine-heun" | "shared-face-cubic-affine-rk4") =>
+                if matches!(mode.as_str(), "shared-face-cubic-affine-heun" | "shared-face-cubic-affine-rk4"
+                            | "shared-face-cubic-affine-donor-trace"
+                            | "shared-face-cubic-directional-heun" | "shared-face-cubic-directional-rk4") =>
             {
                 let case = cubic_affine::AffineCase::parse(mode, count, level)?;
                 (wave, catalog, threads, Selection::CubicAffine(case))

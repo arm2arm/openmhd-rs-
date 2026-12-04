@@ -11,15 +11,30 @@ pub(super) struct AffineCase {
     steps: usize,
     reference: bool,
     boost_index: usize,
+    induction: InductionTransport3,
+    donor_trace: bool,
 }
 
 impl AffineCase {
     pub(super) fn parse(mode: &str, steps: &str, boost: &str) -> Result<Self> {
         let steps = steps.parse()?;
         let boost_index = boost.parse()?;
-        let reference = mode == "shared-face-cubic-affine-rk4";
+        let (reference, induction, donor_trace) = match mode {
+            "shared-face-cubic-affine-heun" => (false, InductionTransport3::LinearUpwind, false),
+            "shared-face-cubic-affine-rk4" => (true, InductionTransport3::LinearUpwind, false),
+            "shared-face-cubic-affine-donor-trace" => {
+                (true, InductionTransport3::LinearUpwind, true)
+            }
+            "shared-face-cubic-directional-heun" => {
+                (false, InductionTransport3::DirectionalUpwind, false)
+            }
+            "shared-face-cubic-directional-rk4" => {
+                (true, InductionTransport3::DirectionalUpwind, false)
+            }
+            _ => return Err("unknown cubic affine selection".into()),
+        };
         let registered = if reference {
-            boost_index == 0 && RK4_STEPS.contains(&steps)
+            boost_index == 0 && RK4_STEPS.contains(&steps) && (!donor_trace || steps == 64)
         } else {
             (boost_index == 0 && HEUN_STEPS.contains(&steps))
                 || (steps == 4 && (1..=2).contains(&boost_index))
@@ -31,12 +46,52 @@ impl AffineCase {
             steps,
             reference,
             boost_index,
+            induction,
+            donor_trace,
         })
     }
 
     pub(super) fn boost(self) -> Vec3 {
         [[0.; 3], [2., -1., 0.5], [10., 7., -3.]][self.boost_index]
     }
+
+    pub(super) fn induction(self) -> InductionTransport3 {
+        self.induction
+    }
+
+    fn scheme(self) -> &'static str {
+        if self.donor_trace {
+            "m2c-oblique-shared-face-cubic-donor-trace-v1"
+        } else if self.induction == InductionTransport3::DirectionalUpwind {
+            "m2c-oblique-shared-face-cubic-directional-affine-v1"
+        } else {
+            "m2c-oblique-shared-face-cubic-affine-v1"
+        }
+    }
+}
+
+fn donor_trace(out: &mut impl Write, sim: &PeriodicMhd3, step: usize) -> Result<()> {
+    for row in sim.potential_donor_observations()? {
+        let FaceKey3::Interior { lo, hi, hi_image } = row.face else {
+            return Err("nonperiodic donor trace".into());
+        };
+        let [ix, iy, iz] = hi_image.0;
+        write!(
+            out,
+            "AFFINE_DONOR {step} {} {} {} {ix} {iy} {iz} {}",
+            row.owner.entity(),
+            lo.entity(),
+            hi.entity(),
+            u8::from(row.forward),
+        )?;
+        words(
+            out,
+            [sim.time(), row.centroid_contraction, row.rate_weight]
+                .into_iter()
+                .chain(row.neighbour_minus_owner),
+        )?;
+    }
+    Ok(())
 }
 
 fn state(
@@ -83,7 +138,8 @@ pub(super) fn run(
     let method = if case.reference { "rk4" } else { "heun" };
     write!(
         out,
-        "m2c-oblique-shared-face-cubic-affine-v1 {wave:?} {method} {} {} {}",
+        "{} {wave:?} {method} {} {} {}",
+        case.scheme(),
         case.steps,
         case.boost_index,
         moving_mesh::parallel::team_size(),
@@ -96,6 +152,9 @@ pub(super) fn run(
             let solve = sim.step_rk4_certified_reference(dt, PATH_IMAGE_BUDGET)?;
             write!(out, "AFFINE_RK4 {step}")?;
             words(out, [sim.time()].into_iter().chain(solve))?;
+            if case.donor_trace && step >= case.steps / 2 {
+                donor_trace(out, &sim, step)?;
+            }
             if HEUN_STEPS.iter().any(|&count| step == case.steps / count) {
                 state(out, "reference", step, &sim, sim.cells(), sim.field())?;
             }

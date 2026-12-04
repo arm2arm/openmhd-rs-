@@ -15,6 +15,7 @@ const BLENDED_CELL_AVERAGES_FORMAT: u64 = 0x4d32_4333_0000_0006;
 const WIDE_CENTER_COMPACT_JUMP_FORMAT: u64 = 0x4d32_4333_0000_0007;
 const REFINED_CORRECTION_FORMAT: u64 = 0x4d32_4333_0000_0008;
 const PERIODIC_CUBIC_FORMAT: u64 = 0x4d32_4333_0000_0009;
+const DIRECTIONAL_UPWIND_FORMAT: u64 = 0x4d32_4333_0000_000a;
 const RECORD_BYTES: usize = 20 * 8;
 
 const CELL_AVERAGE_FORMATS: [(u64, FaceReconstruction3); 4] = [
@@ -93,8 +94,10 @@ impl PeriodicMhd3 {
     // comparing them. Transient epoch numbers are intentionally absent.
     fn derived_witness(&self) -> [u8; 32] {
         let mut w = Encoder::new();
-        if self.methods.induction == InductionTransport3::LowDissipationPoint {
-            w.u64(LOW_DISSIPATION_POINT_FORMAT);
+        match self.methods.induction {
+            InductionTransport3::LinearUpwind => {}
+            InductionTransport3::LowDissipationPoint => w.u64(LOW_DISSIPATION_POINT_FORMAT),
+            InductionTransport3::DirectionalUpwind => w.u64(DIRECTIONAL_UPWIND_FORMAT),
         }
         let magnetic_format = match self.methods.magnetic {
             MagneticReconstruction3::Topological => None,
@@ -155,7 +158,16 @@ impl PeriodicMhd3 {
         let low_dissipation = self.methods.induction == InductionTransport3::LowDissipationPoint;
         let face_format = cell_average_format(self.methods.face);
         let refine = self.methods.correction == InductionCorrection3::RefineResidual;
-        let format = if self.methods.magnetic == MagneticReconstruction3::PeriodicMetricCubic {
+        let format = if self.methods.induction == InductionTransport3::DirectionalUpwind {
+            w.u64(face_format.unwrap_or(FORMAT));
+            w.u64(match self.methods.magnetic {
+                MagneticReconstruction3::Topological => FORMAT,
+                MagneticReconstruction3::PeriodicMetric => PERIODIC_METRIC_FORMAT,
+                MagneticReconstruction3::PeriodicMetricCubic => PERIODIC_CUBIC_FORMAT,
+            });
+            w.u64(u64::from(refine));
+            DIRECTIONAL_UPWIND_FORMAT
+        } else if self.methods.magnetic == MagneticReconstruction3::PeriodicMetricCubic {
             w.u64(face_format.unwrap_or(FORMAT));
             w.u64(u64::from(low_dissipation));
             w.u64(u64::from(refine));
@@ -216,15 +228,31 @@ impl PeriodicMhd3 {
                 .ok()
                 .map(|payload| (payload, face))
         });
-        let (mut r, methods) = if let Ok(payload) = mhd_io::unseal(bytes, PERIODIC_CUBIC_FORMAT) {
+        let (mut r, methods) = if let Ok(payload) = mhd_io::unseal(bytes, DIRECTIONAL_UPWIND_FORMAT)
+        {
+            let mut reader = Decoder::new(payload);
+            let face = get_face(&mut reader)?;
+            let magnetic = match reader.u64()? {
+                FORMAT => MagneticReconstruction3::Topological,
+                PERIODIC_METRIC_FORMAT => MagneticReconstruction3::PeriodicMetric,
+                PERIODIC_CUBIC_FORMAT => MagneticReconstruction3::PeriodicMetricCubic,
+                _ => return Err("invalid checkpoint magnetic reconstruction".into()),
+            };
+            let correction = get_correction(&mut reader)?;
+            (
+                reader,
+                CoupledMethods3 {
+                    induction: InductionTransport3::DirectionalUpwind,
+                    magnetic,
+                    face,
+                    correction,
+                },
+            )
+        } else if let Ok(payload) = mhd_io::unseal(bytes, PERIODIC_CUBIC_FORMAT) {
             let mut reader = Decoder::new(payload);
             let face = get_face(&mut reader)?;
             let induction = get_induction(&mut reader)?;
-            let correction = match reader.u64()? {
-                0 => InductionCorrection3::Screened,
-                1 => InductionCorrection3::RefineResidual,
-                _ => return Err("invalid checkpoint induction correction".into()),
-            };
+            let correction = get_correction(&mut reader)?;
             (
                 reader,
                 CoupledMethods3 {
@@ -349,6 +377,14 @@ impl PeriodicMhd3 {
             return Err("3D restart derived-state mismatch".into());
         }
         Ok((restored, metadata))
+    }
+
+    fn get_correction(reader: &mut Decoder<'_>) -> Result<InductionCorrection3> {
+        match reader.u64()? {
+            0 => Ok(InductionCorrection3::Screened),
+            1 => Ok(InductionCorrection3::RefineResidual),
+            _ => Err("invalid checkpoint induction correction".into()),
+        }
     }
 
     pub fn write_checkpoint(&self, path: &Path, metadata: &[u8]) -> Result<()> {

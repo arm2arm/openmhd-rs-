@@ -54,6 +54,8 @@ pub enum InductionTransport3 {
     LinearUpwind,
     /// Compact point reconstruction with the fixed 31/64 downstream blend.
     LowDissipationPoint,
+    /// Select each donor by the coefficient of the directional least-squares rate.
+    DirectionalUpwind,
 }
 
 /// The spatial shared-face curl used from initialization through each stage.
@@ -186,6 +188,17 @@ pub struct InductionDonorDiagnostics3 {
     pub low_dissipation_correction: Vec<Vec3>,
     pub finite_volume: Vec<Vec3>,
     pub low_dissipation_solve: SolveReport,
+}
+
+/// One linear potential donor pair on a represented accepted geometry.
+#[derive(Clone, Copy, Debug)]
+pub struct PotentialDonorObservation3 {
+    pub owner: CellId,
+    pub face: FaceKey3,
+    pub forward: bool,
+    pub centroid_contraction: f64,
+    pub rate_weight: f64,
+    pub neighbour_minus_owner: Vec3,
 }
 
 impl PredictorState3 {
@@ -815,6 +828,32 @@ impl PeriodicMhd3 {
         })
     }
 
+    /// Inspect the two linear traces, geometric donor signal and actual rate weight.
+    pub fn potential_donor_observations(&self) -> Result<Vec<PotentialDonorObservation3>> {
+        let epoch = &self.epoch;
+        let geometry = self.geometry();
+        let op = epoch.magnetic.samples();
+        let mesh = op.mesh();
+        let rates = epoch.magnetic.rates.cells_and_faces();
+        let a: Vec<_> = self.state.iter().map(|state| state.potential).collect();
+        let gradient = parallel::map(a.len(), |i| stage::gradients(&op.fits[i], &a))
+            .into_iter()
+            .collect::<Result<Vec<_>>>()?;
+        let limited = parallel::map(a.len(), |i| stage::limited(mesh, i, &a, &gradient, true));
+        let mut observations = Vec::new();
+        for (i, c) in mesh.cells().iter().enumerate() {
+            let centroid_velocity = rates.cell(geometry.cell_ref(i)?)?.centroid_velocity;
+            let b = sub(
+                centroid_velocity,
+                self.closure.auxiliary.sample(c.centroid)?.value,
+            );
+            observations.extend(
+                epoch.fits[i].linear_donor_observations(mesh, geometry, i, b, &a, &limited),
+            );
+        }
+        Ok(observations)
+    }
+
     /// Reevaluate the low-dissipation point donor at the same accepted stage.
     /// The two corrections use the same geometry, gas and physical face fluxes.
     pub fn induction_donor_diagnostics(&self) -> Result<InductionDonorDiagnostics3> {
@@ -1383,12 +1422,8 @@ mod tests {
     use crate::benchmarks::oblique3::ObliqueWave3;
     use moving_mesh::parallel::partition::EntityId;
 
-    #[test]
-    fn cubic_affine_metric_cutoff_has_a_continuous_quadratic_jet() {
-        use moving_mesh::three_d::operator_mesh::{MetricSupport3, OperatorMesh3};
-        use std::collections::BTreeSet;
-
-        let sites: Vec<_> = include_str!("../tests/fixtures/m2c_shared_jitter.bits")
+    pub(super) fn cubic_jitter_sites() -> Vec<Generator3> {
+        include_str!("../tests/fixtures/m2c_shared_jitter.bits")
             .lines()
             .enumerate()
             .map(|(i, row)| {
@@ -1402,7 +1437,47 @@ mod tests {
                     winding: Image3::ZERO,
                 }
             })
-            .collect();
+            .collect()
+    }
+
+    #[test]
+    fn directional_cubic_checkpoint_preserves_all_selected_methods() {
+        let sites = cubic_jitter_sites();
+        let g = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let wave = ObliqueWave3::Travelling;
+        let methods = CoupledMethods3 {
+            induction: InductionTransport3::DirectionalUpwind,
+            magnetic: MagneticReconstruction3::PeriodicMetricCubic,
+            face: FaceReconstruction3::CompactCellAverages,
+            correction: InductionCorrection3::RefineResidual,
+        };
+        let v = sites.iter().map(|g| (g.id, [0.; 3])).collect();
+        let sim = PeriodicMhd3::from_conserved_integrals_with_methods(
+            g,
+            &sites,
+            v,
+            wave.model().unwrap(),
+            methods,
+            |g, owner| Ok(wave.sample(g, owner, 0.)?.state),
+        )
+        .unwrap();
+        let bytes = sim.checkpoint_bytes(b"directional upwind").unwrap();
+        let (restored, context) = PeriodicMhd3::from_checkpoint(&bytes).unwrap();
+        assert_eq!(restored.methods, methods);
+        assert_eq!(context, b"directional upwind");
+        assert_eq!(restored.checkpoint_bytes(&context).unwrap(), bytes);
+    }
+
+    #[test]
+    fn cubic_affine_metric_cutoff_has_a_continuous_quadratic_jet() {
+        use moving_mesh::three_d::operator_mesh::{MetricSupport3, OperatorMesh3};
+        use std::collections::BTreeSet;
+
+        let sites = cubic_jitter_sites();
         let velocity = BTreeMap::from_iter(sites.iter().enumerate().map(|(i, g)| {
             let speed = [
                 ((7 * i + 3) % 13) as f64 - 6.,
