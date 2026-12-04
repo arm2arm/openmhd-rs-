@@ -1,6 +1,9 @@
 use crate::{ComovingParticle, Error, Vec3, finite_vector, positive, wrap};
+use rayon::prelude::*;
 use rustfft::{Fft, FftPlanner, num_complex::Complex64};
 use std::{f64::consts::PI, sync::Arc};
+
+const FFT_TILE_COLUMNS: usize = 128;
 
 /// A cubic periodic mesh with matched cloud-in-cell assignment and gather.
 pub struct ParticleMesh {
@@ -92,12 +95,19 @@ impl ParticleMesh {
             .max(self.inverse.get_inplace_scratch_len());
         let mut scratch = allocate(scratch_len, zero)?;
         let mut line = allocate(self.side, zero)?;
+        let tile_cells = if mhd_parallel::team_size() > 1 && self.side >= 32 {
+            self.side * FFT_TILE_COLUMNS
+        } else {
+            0
+        };
+        let mut tile = allocate(tile_cells, zero)?;
         transform(
             self.side,
             self.forward.as_ref(),
             &mut mass,
             &mut line,
             &mut scratch,
+            &mut tile,
         );
         if mass.iter().any(|z| !z.re.is_finite() || !z.im.is_finite()) {
             return Err(Error::Nonrepresentable("mesh mass spectrum"));
@@ -114,6 +124,7 @@ impl ParticleMesh {
                 &mut work,
                 &mut line,
                 &mut scratch,
+                &mut tile,
             );
             for (cell, vector) in work.iter().zip(&mut field) {
                 vector[axis] = cell.re;
@@ -183,7 +194,12 @@ fn transform(
     grid: &mut [Complex64],
     line: &mut [Complex64],
     scratch: &mut [Complex64],
+    tile: &mut [Complex64],
 ) {
+    if !tile.is_empty() {
+        transform_parallel(n, fft, grid, tile);
+        return;
+    }
     // Consecutive x-lines can be transformed as a batch.
     fft.process_with_scratch(grid, scratch);
     for z in 0..n {
@@ -193,6 +209,49 @@ fn transform(
     }
     for base in 0..n * n {
         transform_line(fft, grid, line, scratch, base, n * n);
+    }
+}
+
+fn transform_parallel(
+    n: usize,
+    fft: &dyn Fft<f64>,
+    grid: &mut [Complex64],
+    tile: &mut [Complex64],
+) {
+    let plane_cells = n * n;
+    let scratch_len = fft.get_inplace_scratch_len();
+    let zero = Complex64::new(0.0, 0.0);
+    // Both horizontal transforms stay within the same disjoint z plane.
+    grid.par_chunks_mut(plane_cells).for_each_init(
+        || (vec![zero; n], vec![zero; scratch_len]),
+        |(line, scratch), plane| {
+            fft.process_with_scratch(plane, scratch);
+            for x in 0..n {
+                transform_line(fft, plane, line, scratch, x, n);
+            }
+        },
+    );
+
+    // Gather adjacent columns together so the strided z pass touches each
+    // plane in contiguous blocks. Only this bounded tile is transposed.
+    let tile_columns = tile.len() / n;
+    for start in (0..plane_cells).step_by(tile_columns) {
+        let end = (start + tile_columns).min(plane_cells);
+        let values = &mut tile[..(end - start) * n];
+        for (z, plane) in grid.chunks_exact(plane_cells).enumerate() {
+            for (line, value) in values.chunks_exact_mut(n).zip(&plane[start..end]) {
+                line[z] = *value;
+            }
+        }
+        values.par_chunks_mut(n * 8).for_each_init(
+            || vec![zero; scratch_len],
+            |scratch, lines| fft.process_with_scratch(lines, scratch),
+        );
+        for (z, plane) in grid.chunks_exact_mut(plane_cells).enumerate() {
+            for (line, value) in values.chunks_exact(n).zip(&mut plane[start..end]) {
+                *value = line[z];
+            }
+        }
     }
 }
 
@@ -236,6 +295,7 @@ mod tests {
             &mut work,
             &mut line,
             &mut scratch,
+            &mut [],
         );
         transform(
             mesh.side,
@@ -243,9 +303,53 @@ mod tests {
             &mut work,
             &mut line,
             &mut scratch,
+            &mut [],
         );
         for (reference, measured) in signal.into_iter().zip(work) {
             assert!((reference - measured / mesh.cells as f64).norm() < 3e-15);
+        }
+    }
+
+    #[test]
+    fn parallel_fft_preserves_every_serial_coefficient() {
+        for n in [32, 33] {
+            let mesh = ParticleMesh::new(n, 1.0).unwrap();
+            let signal: Vec<_> = (0..mesh.cells)
+                .map(|i| Complex64::new((i % 131) as f64 / 128.0, (i % 23) as f64 / 16.0))
+                .collect();
+            for fft in [&mesh.forward, &mesh.inverse] {
+                let zero = Complex64::new(0.0, 0.0);
+                let mut serial = signal.clone();
+                let mut parallel = signal.clone();
+                let mut line = vec![zero; n];
+                let mut scratch = vec![zero; fft.get_inplace_scratch_len()];
+                transform(
+                    n,
+                    fft.as_ref(),
+                    &mut serial,
+                    &mut line,
+                    &mut scratch,
+                    &mut [],
+                );
+                mhd_parallel::with_threads(2, || {
+                    let mut tile = vec![zero; n * FFT_TILE_COLUMNS];
+                    transform(
+                        n,
+                        fft.as_ref(),
+                        &mut parallel,
+                        &mut line,
+                        &mut scratch,
+                        &mut tile,
+                    );
+                })
+                .unwrap();
+                for (a, b) in serial.into_iter().zip(parallel) {
+                    assert_eq!(
+                        [a.re.to_bits(), a.im.to_bits()],
+                        [b.re.to_bits(), b.im.to_bits()]
+                    );
+                }
+            }
         }
     }
 }

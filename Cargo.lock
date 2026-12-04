@@ -62,6 +62,7 @@ dependencies = [
  "galaxy-types",
  "mhd-core",
  "mhd-parallel",
+ "rayon",
  "rustfft",
 ]
 
