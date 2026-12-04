@@ -151,7 +151,8 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 - [x] Write rank-level work and exchange records, and restart the 2.5D MHD and gravity states on a different rank layout.
 - [x] Compare one-, two- and four-rank scientific output and measure preliminary strong and weak scaling on REANA.
 - [x] Exchange 3D shared-face magnetic, ALE and swept-mesh rows with subscribing ranks and verify the single-node full/sparse comparisons. [Sparse halo measurements](M3_SPARSE_HALOS.md).
-- [ ] Distribute the tessellation and the remaining globally gathered stages, and measure inter-node performance on Slurm.
+- [x] Run indexed periodic clipping with MPI rank ownership. Nine one-node layout comparisons matched their serial files byte for byte, including periodic wrapping and empty ranks. [Indexed geometry and timings](PARALLEL_HPC.md#indexed-periodic-tessellation).
+- [ ] Distribute the geometry catalogue and the remaining globally gathered stages, and measure inter-node performance on Slurm.
   The local periodic tessellator uses Rayon for owner clipping and cell closure. The combined changes reduced time for the first tessellation from 806.25 to 301.48 seconds in a matched eight-thread C02 trial on a $32^3$ jittered rigid mesh. Reusing the exact plane minors reduced the same measured phase from 191.85 to 185.11 seconds in a separate matched allocation. On $16^3$, the optimized executable took 61.95 seconds at one thread and 11.51 seconds at eight threads, with identical scientific stage records and checkpoint digests. [Certified periodic search](../benchmarks/m2/alfven/README.md#tighter-certified-periodic-search) · [Exact plane intersections and thread scaling](../benchmarks/m2/alfven/README.md#reusing-exact-plane-minors).
 - [ ] Exchange local-timestep metadata when the M4 hierarchical stepping algorithm is available.
 
