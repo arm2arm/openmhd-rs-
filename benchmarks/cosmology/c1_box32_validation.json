@@ -1,0 +1,48 @@
+{
+  "schema": "openmhd-c1-box32-validation-v1",
+  "particles": 32768,
+  "box_length_mpc_over_h": 50.0,
+  "initial_scale_factor": 0.015625,
+  "initial_workflow": "1500bdac-3737-402e-979c-bbee81260b51",
+  "handoff_workflow": "f38caa21-d5bc-4081-970c-bdc997e2b62c",
+  "initial_hdf5_sha256": "a2e37c95f11b0e7f7971df7baa8b43cbf87dd5276ae6777b7bd30f6712eda93b",
+  "initial_csv_sha256": "6fff5fd5c4f94a5cc1ebcf6109dbe972f2ddcbc92d43109ca11c2f69a9e90647",
+  "rust_initial_output_sha256": "0a652049baf29bcd4c4fc9c29e288fbeacc1e9df17c245373c681d2b464e45f0",
+  "scale_factors": [0.3535533905932738, 0.5946035575013605, 1.0],
+  "epoch_absolute_tolerance": 1e-12,
+  "gadget_commit": "c64a4a2dd3c95fc97f3c1efb4b7287599ea9ea4b",
+  "selections": {
+    "gadget-base": {"engine": "gadget", "ranks": 2, "cpus": 2, "memory": "4Gi", "seconds": 2200,
+      "parameters": {"ErrTolIntAccuracy": 0.01, "MaxSizeTimestep": 0.005, "ErrTolForceAcc": 0.002}},
+    "gadget-time": {"engine": "gadget", "ranks": 2, "cpus": 2, "memory": "4Gi", "seconds": 2200,
+      "parameters": {"ErrTolIntAccuracy": 0.0025, "MaxSizeTimestep": 0.0025, "ErrTolForceAcc": 0.002}},
+    "gadget-force": {"engine": "gadget", "ranks": 2, "cpus": 2, "memory": "4Gi", "seconds": 2200,
+      "parameters": {"ErrTolIntAccuracy": 0.0025, "MaxSizeTimestep": 0.0025, "ErrTolForceAcc": 0.001}},
+    "rust32": {"engine": "rust", "mesh": 32, "max_log_step": 0.01, "cpus": 2, "memory": "4Gi", "seconds": 1200},
+    "rust64": {"engine": "rust", "mesh": 64, "max_log_step": 0.01, "cpus": 2, "memory": "4Gi", "seconds": 1800},
+    "rust128": {"engine": "rust", "mesh": 128, "max_log_step": 0.01, "cpus": 2, "memory": "4Gi", "seconds": 3300},
+    "rust128-half": {"engine": "rust", "mesh": 128, "max_log_step": 0.005, "cpus": 2, "memory": "4Gi", "seconds": 3600}
+  },
+  "power": {
+    "mode_edges": [1, 2, 4, 6, 8],
+    "min_independent_modes": 12,
+    "min_reference_to_poisson_ratio": 4.0,
+    "comparisons": {
+      "gadget_time": {"candidate": "gadget-base", "reference": "gadget-time", "relative_power_limit": 0.01, "coherence_min": 0.999},
+      "gadget_force": {"candidate": "gadget-time", "reference": "gadget-force", "relative_power_limit": 0.01, "coherence_min": 0.999},
+      "rust_coarse": {"candidate": "rust32", "reference": "rust64"},
+      "rust_mesh": {"candidate": "rust64", "reference": "rust128", "relative_power_limit": 0.03, "coherence_min": 0.99},
+      "rust_time": {"candidate": "rust128", "reference": "rust128-half", "relative_power_limit": 0.01, "coherence_min": 0.999},
+      "matched": {"candidate": "rust128-half", "reference": "gadget-force", "relative_power_limit": 0.05, "coherence_min": 0.98}
+    }
+  },
+  "haloes": {
+    "linking_length_over_spacing": 0.2,
+    "count_edges": [64, 128, 256, 512, 1024, 2048, 4096, 32769],
+    "required_bin_lower_edges": [128, 256],
+    "min_reference_groups_per_bin": 20,
+    "min_radius_in_fine_mesh_cells": 2.0,
+    "count_relative_tolerance": 0.15,
+    "comparison_scale_factor": 1.0
+  }
+}

@@ -96,6 +96,41 @@ $32^3$ force mesh. Every ID and mass was conserved, and the maximum
 periodic displacement was $0.00543670\,\mathrm{Mpc}/h$.
 [HDF5 to Rust handoff, first step and raw snapshots](../tests/reference/c1_periodic_dark_matter/adb9a0ebc1/gadget-rust-handoff/verification.json)
 
+## Registered matched box comparison
+
+Begin each run at the verified $a=1/64$ state and retain endpoints at
+$a=2^{-3/2},2^{-3/4},1$. These times lie at fractions $3/4,7/8,1$
+of the full $ln a$ interval. They are shared dyadic output times under
+both GADGET-4 timestep caps. The reference reads the original HDF5
+with restart flag `2 0`. Its first comparison tightens the timestep
+settings at fixed force settings. Its second tightens the force criterion
+at the finer timestep. The Rust runs refine the force mesh from $32^3$
+to $128^3$ at fixed $Delta\ln a$, then halve the step cap on $128^3$.
+[Frozen inputs, resource declarations and engineering tolerances](../benchmarks/cosmology/c1_box32_validation.json) · [GADGET-4 snapshot restart](https://wwwmpa.mpa-garching.mpg.de/gadget4/02_running/#restarting-from-snapshot-files)
+
+Use the direct mass-weighted particle Fourier sum
+$\delta_{\mathbf n}=\sum_p m_p\exp(-2\pi i\mathbf n\cdot\mathbf x_p/L)/\sum_p m_p$.
+Report $L^3\langle|\delta_{\mathbf n}|^2\rangle$ in the four preregistered
+mode bands through $|\mathbf n|=8$, half the particle Nyquist wavenumber.
+Count one mode per conjugate pair. Require at least 12 independent modes
+per band and reference power greater than four times the equal-mass
+Poisson level $L^3/N$. Retain the unsubtracted powers, signed cross spectra
+and normalized correlation. The finest matched pair requires at most 5%
+relative power error and correlation at least 0.98 in every band and epoch.
+The separate force and timestep comparisons must meet their tighter
+limits. A band below the reference signal floor is unresolved.
+
+Apply the same periodic friends-of-friends definition to both particle
+sets with link length $0.2L/N^{1/3}$. Record group counts and number density
+per logarithmic mass interval. At $a=1$, the registered acceptance bins begin
+at 128 and 256 particles. Their $R_{200\mathrm{m}}$ at the lower bin edge
+must be at least two finest Rust mesh widths, and the reference must have
+at least 20 groups per bin. Require the matched count and the two finest-time
+count checks to agree within the greater of 15% and one Poisson count
+standard deviation. Keep all original counts if the volume supplies too few
+groups. The halo criterion then requires a higher-statistics common box.
+[GADGET-4 friends-of-friends definitions](https://wwwmpa.mpa-garching.mpg.de/gadget4/04_config-options/#group-finding-options)
+
 ## Measured REANA results
 
 The immutable Linux build of `61d6e7080d` passed formatting, strict
