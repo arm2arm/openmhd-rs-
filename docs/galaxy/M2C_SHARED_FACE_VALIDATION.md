@@ -165,6 +165,8 @@ The first cubic derivative control decreased by factors of 4.02–4.09 on refine
 
 Register a distinct smaller-offset comparison with three more halvings through $1/8192$. Keep the production derivative, manufactured samples, query path and existing numerical limits. Apply the absolute error limit to the new finest offset and require the same decrease on every pair. The original $1/1024$ result is recorded in the initial comparison.
 
+The smaller-offset control passed independently on REANA. It reproduced the first four measured differences exactly and reached $2.32\times10^{-8}$ at $1/8192$. The full sequence decreased by factors of 4.00–4.09. The first creation request for this control lost its acknowledgement. Two fresh all-version scans found no allocation, and one reconciled create released the same plan at version one. The cubic polygon-moment and assembled moving Stokes-map derivatives remain to be verified. [Finer-offset results and launch receipts](../../tests/reference/m2c_shared_face_localized/cubic-fit-derivative/verification.json).
+
 ### Cubic reconstruction at 2.25 cell widths
 
 Repeat the two point and two shared-face ladders on the original six frozen references. Set the metric radius to $R=(9/4)V^{1/3}$ to reduce the portion of the cutoff transition seen by each fit. The support test uses $R^3=729V/64$ in exact dyadic arithmetic. The twenty-term QR, weights, face moments and mean tests follow the 2.5-width comparison. No lower-order fallback is allowed. Require exact reproduction of the twenty lifted polynomial coefficients on the one-cell periodic control and verify its image inventory. A separate 2.5-width replay of both operators checks the earlier native output words.
