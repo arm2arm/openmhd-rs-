@@ -376,10 +376,47 @@ normalized conservation residual was $2.31\times10^{-15}$ and the
 observed GCL residual was zero. The initial bytes matched the previous
 driver for both fixtures. The independent remap reconstructed all four
 endpoints with exact overlap coverage and a maximum normalized
-conservation residual of $2.32\times10^{-18}$. Full-duration,
-deforming-mesh and reference-accuracy evaluation remain gated by C02
-and B01.
+conservation residual of $2.32\times10^{-18}$. Full-duration evolution
+and reference-accuracy evaluation remain gated by C02 and B01.
 [Commands, data and independent checks](../../../tests/reference/m2c_c03_initial/native-cartesian-pilot-0d7626a/verification.json)
+
+### Face exchange on a deforming product mesh
+
+The `separable` profile freezes each axial generator speed to
+$w_k(x_k^0)=a_k(1/4-|x_k^0-1/2|)$, with
+$a=(1/4,-3/16,1/8)$ and $x^0$ the initial wrapped position.
+The lift $x_k^0+t\,w_k$ preserves the cyclic order of the planes for
+the registered fixture durations. Voronoi face positions follow from
+the adjacent plane midpoints, so an independent Cartesian product
+calculation gives the time-dependent volumes, areas and centroid
+offsets.
+
+The `audit` invocation adds eight-channel face exchanges and per-cell
+records for both Heun stages. The reviewer applies each exchange with
+opposite signs at its two owners. The five material components recover
+the predictor and corrector cell integrals. The last three recover the
+volume-integrated induction target used by the projection. The evolved
+curl field is retained separately and supplies the next step's old
+magnetic integral.
+
+```sh
+"$driver" audit periodic-orszag-tang-v1 8 2 separable 0.001953125 4 > audit.txt
+PYTHONPATH=benchmarks/m2/alfven:scripts python3 benchmarks/m2/c03/review_c03_face_audit.py \
+  initial.txt audit.txt audited-endpoint.txt > face-audit-review.json
+```
+
+Both Newton controls covered four accepted steps at 8³. The vortex
+changed cell volumes by up to 0.110%, and the blast by up to 0.00687%.
+Each audit reconstructed 12,288 shared exchanges. The largest normalized
+induction-target residual was $2.14\times10^{-35}$ and the largest
+geometric conservation residual was $5.33\times10^{-15}$. The gas
+integrals matched at stored precision. The remaps closed both meshes'
+overlap volumes exactly. The audit and ordinary evolutions produced the
+same endpoints, and the one- and two-thread audit bodies matched byte
+for byte. The reviewer rejected independently changed mass and induction
+exchanges and a duplicated face. Full-duration physical agreement and
+topology-changing motion still require their registered evidence.
+[Raw traces and independent checks](../../../tests/reference/m2c_c03_initial/native-separable-audit-7555cbd/verification.json)
 
 ### State-dependent mesh motion
 

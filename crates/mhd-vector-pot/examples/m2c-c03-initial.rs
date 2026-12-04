@@ -1,9 +1,11 @@
 //! Initialize and evolve the C03 blast and 3D Orszag–Tang fixtures.
 use mhd_core::{IdealGas, dot};
-use mhd_vector_pot::moving3::{CellMaterial3, Model3, PeriodicMhd3, Result};
+use mhd_vector_pot::moving3::{
+    CellMaterial3, CellState3, Model3, PeriodicMhd3, Result, StageReport3,
+};
 use mhd_vector_pot::operators3::independent_divergence;
 use moving_mesh::three_d::{
-    Boundary3, Domain3, Generator3, Image3, Vec3,
+    Boundary3, Domain3, FaceKey3, Generator3, Image3, ValidatedGeometry3, Vec3,
     fit::FitOrder3,
     operator_mesh::{CellId, OperatorMesh3},
 };
@@ -18,6 +20,42 @@ const PATH_IMAGE_BUDGET: usize = 100_000;
 enum Fixture {
     Blast,
     Vortex,
+}
+
+#[derive(Clone, Copy)]
+enum Motion {
+    Fixed,
+    Rigid,
+    Separable,
+}
+
+impl Motion {
+    fn select(name: &str) -> Result<Self> {
+        match name {
+            "fixed" => Ok(Self::Fixed),
+            "rigid" => Ok(Self::Rigid),
+            "separable" => Ok(Self::Separable),
+            _ => Err("select fixed, rigid or separable mesh motion".into()),
+        }
+    }
+
+    fn parameters(self) -> Vec3 {
+        match self {
+            Self::Fixed => [0.; 3],
+            Self::Rigid => [0.5, -0.25, 0.125],
+            Self::Separable => [0.25, -0.1875, 0.125],
+        }
+    }
+
+    fn velocity(self, position: Vec3) -> Vec3 {
+        let parameters = self.parameters();
+        match self {
+            Self::Fixed | Self::Rigid => parameters,
+            Self::Separable => {
+                std::array::from_fn(|k| parameters[k] * (0.25 - (position[k] - 0.5).abs()))
+            }
+        }
+    }
 }
 
 impl Fixture {
@@ -111,7 +149,7 @@ fn words(out: &mut impl Write, values: impl IntoIterator<Item = f64>) -> io::Res
     writeln!(out)
 }
 
-fn initialize(fixture: Fixture, n: u32, motion: Vec3) -> Result<PeriodicMhd3> {
+fn initialize(fixture: Fixture, n: u32, motion: Motion) -> Result<PeriodicMhd3> {
     let width = f64::from(n).recip();
     let count = n.pow(3);
     let domain = Domain3 {
@@ -129,7 +167,10 @@ fn initialize(fixture: Fixture, n: u32, motion: Vec3) -> Result<PeriodicMhd3> {
             })
         })
         .collect::<Result<_>>()?;
-    let mesh_velocity = sites.iter().map(|g| (g.id, motion)).collect();
+    let mesh_velocity = sites
+        .iter()
+        .map(|g| (g.id, motion.velocity(g.position)))
+        .collect();
     PeriodicMhd3::from_material_integrals(
         domain,
         &sites,
@@ -149,7 +190,7 @@ fn prepare(out: &mut impl Write, name: &str, n: u32) -> Result<()> {
     let fixture = Fixture::select(name)?;
     let model = fixture.model()?;
     let count = n.pow(3);
-    let sim = initialize(fixture, n, [0.; 3])?;
+    let sim = initialize(fixture, n, Motion::Fixed)?;
     writeln!(
         out,
         "openmhd-c03-cartesian-initial-v1 {name} {n} {} {count}",
@@ -243,6 +284,40 @@ fn write_endpoint(out: &mut impl Write, sim: &PeriodicMhd3, step: usize) -> Resu
     Ok(())
 }
 
+fn write_stage_audit(
+    out: &mut impl Write,
+    stage: &StageReport3,
+    geometry: &ValidatedGeometry3,
+    cells: &[CellState3],
+    field: &[Vec3],
+) -> Result<()> {
+    for (key, &exchange) in &stage.exchanges {
+        let FaceKey3::Interior { lo, hi, hi_image } = key else {
+            return Err("wall exchange in periodic C03".into());
+        };
+        let [ix, iy, iz] = hi_image.0;
+        write!(
+            out,
+            "EXCHANGE {} {} {ix} {iy} {iz}",
+            lo.entity(),
+            hi.entity()
+        )?;
+        words(out, exchange)?;
+    }
+    for (i, c) in geometry.cells().iter().enumerate() {
+        write!(out, "STAGE_CELL {}", c.generator.id.entity())?;
+        words(
+            out,
+            [c.volume]
+                .into_iter()
+                .chain(cells[i].conserved)
+                .chain(field[i])
+                .chain(stage.target_field[i]),
+        )?;
+    }
+    Ok(())
+}
+
 fn evolve(
     out: &mut impl Write,
     name: &str,
@@ -250,13 +325,10 @@ fn evolve(
     motion: &str,
     end: f64,
     cap_count: u32,
+    audit: bool,
 ) -> Result<()> {
     let fixture = Fixture::select(name)?;
-    let velocity = match motion {
-        "fixed" => [0.; 3],
-        "rigid" => [0.5, -0.25, 0.125],
-        _ => return Err("select fixed or rigid mesh motion".into()),
-    };
+    let prescribed = Motion::select(motion)?;
     if !end.is_finite() || end <= 0. || end > fixture.end_time() || cap_count == 0 {
         return Err(
             "expected positive end time within the fixture duration and nonzero cap count".into(),
@@ -266,11 +338,16 @@ fn evolve(
     if cap == 0. {
         return Err("timestep cap underflow".into());
     }
-    let mut sim = initialize(fixture, n, velocity)?;
+    let mut sim = initialize(fixture, n, prescribed)?;
     let model = fixture.model()?;
+    let schema = if audit {
+        "openmhd-c03-cartesian-face-audit-v1"
+    } else {
+        "openmhd-c03-cartesian-evolution-v1"
+    };
     writeln!(
         out,
-        "openmhd-c03-cartesian-evolution-v1 {name} {n} {} {motion} {cap_count}",
+        "{schema} {name} {n} {} {motion} {cap_count}",
         moving_mesh::parallel::team_size()
     )?;
     write!(out, "EVOLUTION")?;
@@ -278,7 +355,7 @@ fn evolve(
         out,
         [end, cap, GAMMA, model.field_scale]
             .into_iter()
-            .chain(velocity)
+            .chain(prescribed.parameters())
             .chain(model.mean_field)
             .chain(sim.conservation_scales()),
     )?;
@@ -289,9 +366,14 @@ fn evolve(
         let dt = cap.min(limit).min(end - start);
         let (report, predictor) = sim.step_with_certified_predictor(dt, PATH_IMAGE_BUDGET)?;
         step += 1;
-        for (label, stage, cells) in [
-            ("predictor", &report.predictor, predictor.cells.as_slice()),
-            ("corrector", &report.corrector, sim.cells()),
+        for (label, stage, cells, field) in [
+            (
+                "predictor",
+                &report.predictor,
+                predictor.cells.as_slice(),
+                predictor.field.as_slice(),
+            ),
+            ("corrector", &report.corrector, sim.cells(), sim.field()),
         ] {
             let totals: [f64; 5] =
                 std::array::from_fn(|k| cells.iter().map(|cell| cell.conserved[k]).sum());
@@ -319,6 +401,9 @@ fn evolve(
                 .chain(totals)
                 .chain(stage.mean_field),
             )?;
+            if audit {
+                write_stage_audit(out, stage, sim.geometry(), cells, field)?;
+            }
         }
     }
     if sim.time().to_bits() != end.to_bits() {
@@ -332,11 +417,13 @@ fn main() -> Result<()> {
     let (name, side, threads, evolution) =
         match args.as_slice() {
             [name, side, threads] => (name, side, threads, None),
-            [command, name, side, threads, motion, end, cap_count] if command == "evolve" => {
-                (name, side, threads, Some((motion, end, cap_count)))
+            [command, name, side, threads, motion, end, cap_count]
+                if matches!(command.as_str(), "evolve" | "audit") =>
+            {
+                (name, side, threads, Some((motion, end, cap_count, command == "audit")))
             }
             _ => return Err(
-                "expected FIXTURE N THREADS or evolve FIXTURE N THREADS MOTION END_TIME CAP_COUNT"
+                "expected FIXTURE N THREADS or evolve/audit FIXTURE N THREADS MOTION END_TIME CAP_COUNT"
                     .into(),
             ),
         };
@@ -346,7 +433,7 @@ fn main() -> Result<()> {
     }
     moving_mesh::parallel::with_threads(threads.parse()?, || -> Result<()> {
         let mut output = io::BufWriter::new(io::stdout().lock());
-        if let Some((motion, end, cap_count)) = evolution {
+        if let Some((motion, end, cap_count, audit)) = evolution {
             evolve(
                 &mut output,
                 name,
@@ -354,6 +441,7 @@ fn main() -> Result<()> {
                 motion,
                 end.parse()?,
                 cap_count.parse()?,
+                audit,
             )?;
         } else {
             prepare(&mut output, name, n)?;
