@@ -3,7 +3,7 @@ use super::{BTreeMap, Boundary3, FitError3, Image3, MeshFit3, OperatorMesh3};
 use crate::three_d::{
     GeometryError3,
     exact::{self, D},
-    fit::{PointFit3, SampleKey3, StencilSample3},
+    fit::{FitOrder3, PointFit3, SampleKey3, StencilSample3},
     kinetic::inventory::image_bound,
 };
 use std::cmp::Ordering;
@@ -136,6 +136,15 @@ impl<'a> MetricSupport3<'a> {
     }
 
     pub fn fit(&self, owner: usize) -> Result<MeshFit3> {
+        self.fit_order(owner, FitOrder3::Quadratic)
+    }
+
+    /// Same exact periodic image support with all degree-three fit terms.
+    pub fn fit_cubic(&self, owner: usize) -> Result<MeshFit3> {
+        self.fit_order(owner, FitOrder3::Cubic)
+    }
+
+    fn fit_order(&self, owner: usize, order: FitOrder3) -> Result<MeshFit3> {
         let center = self
             .mesh
             .cells
@@ -238,7 +247,7 @@ impl<'a> MetricSupport3<'a> {
             }
         }
         let samples = rows.values().map(|(_, sample)| *sample).collect();
-        let fit = PointFit3::metric_quadratic(volume, samples, &gaps, radius_factor)?;
+        let fit = PointFit3::metric_polynomial(order, volume, samples, &gaps, radius_factor)?;
         Ok(MeshFit3 {
             fit,
             owners: rows.values().map(|(i, _)| *i).collect(),
@@ -270,6 +279,67 @@ mod tests {
         )
         .unwrap();
         OperatorMesh3::from_validated(&g).unwrap()
+    }
+
+    #[test]
+    fn compact_periodic_cubic_fit_reproduces_twenty_lifted_coefficients() {
+        let g = HalfSpaceOracle3::build(
+            Domain3 {
+                anchor: [0.; 3],
+                width: [1.; 3],
+                boundary: Boundary3::Periodic,
+            },
+            &[Generator3 {
+                id: SampleKey3::from_words(19, 1, Image3::ZERO).owner,
+                position: [0.5; 3],
+                winding: Image3::ZERO,
+            }],
+        )
+        .unwrap();
+        let mesh = OperatorMesh3::from_validated(&g).unwrap();
+        let f = MetricSupport3::with_radius(&mesh, MetricRadius3::TwoAndAHalfWidths)
+            .unwrap()
+            .fit_cubic(0)
+            .unwrap();
+        let data: Vec<_> = f
+            .fit
+            .samples()
+            .iter()
+            .map(|&s| {
+                let [x, y, z] = s.displacement;
+                1. + 2. * x
+                    + 3. * y
+                    + 4. * z
+                    + 2.5 * x * x
+                    + 3. * y * y
+                    + 3.5 * z * z
+                    + 8. * x * y
+                    + 9. * x * z
+                    + 10. * y * z
+                    + 11. * x.powi(3)
+                    + 12. * x * x * y
+                    + 13. * x * x * z
+                    + 14. * x * y * y
+                    + 15. * x * y * z
+                    + 16. * x * z * z
+                    + 17. * y.powi(3)
+                    + 18. * y * y * z
+                    + 19. * y * z * z
+                    + 20. * z.powi(3)
+            })
+            .collect();
+        assert_eq!(f.fit.quality.rank, 20);
+        for (i, c) in f.fit.apply_cubic(&data).unwrap().into_iter().enumerate() {
+            assert!((c - (i + 1) as f64).abs() < 2e-12, "term {i}");
+        }
+        let jet = f.fit.apply(&data).unwrap();
+        assert!(jet.weighted_rms_residual < 2e-12);
+        assert!((jet.gradient[0] - 2.).abs() < 2e-12);
+        assert!(
+            f.fit
+                .quadratic_gradient_rate(&vec![[0.; 3]; data.len()], 0.)
+                .is_err()
+        );
     }
 
     #[test]

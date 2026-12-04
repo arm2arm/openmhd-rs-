@@ -22,6 +22,12 @@ LABELS = {
     "point": ("periodic-ls-quadratic-point-curl-v1", "a-point-b-point-v1"),
     "shared": ("periodic-shared-face-quadratic-curl-v1", "a-point-b-cell-average-v1"),
 }
+CUBIC_LABELS = {
+    "point": ("periodic-ls-cubic-point-curl-v1", "a-point-b-point-v1"),
+    "shared": ("periodic-shared-face-cubic-curl-v1", "a-point-b-cell-average-v1"),
+}
+CUBIC_TERMS = ((0, 0, 0), (0, 0, 1), (0, 0, 2), (0, 1, 1), (0, 1, 2),
+               (0, 2, 2), (1, 1, 1), (1, 1, 2), (1, 2, 2), (2, 2, 2))
 BACKGROUND = [0.3, -0.2, 0.4]
 B_SCALE = 1 / SUPPORT
 
@@ -103,16 +109,40 @@ def reference(selection, mesh, vertices, groups, exponents, component):
                 max_surface_visits=surface_work, max_volume_visits=volume_work)
 
 
+def third_polygon_moments(d, e, weights, normals):
+    """Analytic central third moments of the existing oriented triangle fan."""
+    def tangent(delta):
+        offset = np.einsum("fvi,fi->fv", delta, normals)
+        if np.max(abs(offset)) > 64 * np.finfo(float).eps * 3:
+            raise ValueError("polygon leaves its bisector beyond coordinate roundoff")
+        return delta - offset[:, :, None] * normals[:, None, :]
+
+    d, e = tangent(d), tangent(e)
+    sum_edges = d + e
+    result = np.zeros((len(weights), len(CUBIC_TERMS)))
+    for k, (i, j, l) in enumerate(CUBIC_TERMS):
+        for weight, term in ((2, d), (2, e), (1, sum_edges)):
+            result[:, k] += weight * np.einsum(
+                "fv,fv,fv,fv->f", weights, term[:, :, i], term[:, :, j], term[:, :, l])
+    return result / (30 * weights.sum(axis=1)[:, None])
+
+
 def fit_profile(selection, mesh, vertices, groups, exponents, component):
     operator, support = selection["operator"], selection["support"]
-    if operator not in LABELS or support not in ("rings", "metric", "compact-metric"):
+    if operator not in LABELS or support not in ("rings", "metric", "compact-metric", "cubic-compact-metric"):
         raise ValueError("unknown periodic curl profile")
+    cubic = support == "cubic-compact-metric"
+    labels = CUBIC_LABELS if cubic else LABELS
     covariance = np.empty((len(mesh["area"]), 3, 3))
-    for ix, _, _, _, cov in polygon_moments(mesh, ordered_polygons(mesh, vertices, groups)):
+    third = np.empty((len(covariance), len(CUBIC_TERMS)), dtype="<f8") if cubic and operator == "shared" else None
+    for ix, d, e, weights, cov in polygon_moments(mesh, ordered_polygons(mesh, vertices, groups)):
         covariance[ix] = cov
+        if third is not None:
+            third[ix] = third_polygon_moments(d, e, weights, mesh["normal"][ix])
     values = field_values(mesh, exponents, component)
     encoded = encode_fields(mesh, values, selection["mean"], covariance)
-    Path("input.bin").write_bytes(encoded)
+    extended = b"M2CCUB01" + third.tobytes() if third is not None else b""
+    Path("input.bin").write_bytes(encoded + extended)
     executable = gzip.decompress(Path("native.gz").read_bytes())
     if sha256(executable).hexdigest() != selection["binary_sha256"]:
         raise ValueError("incorrect native curl executable")
@@ -129,7 +159,7 @@ def fit_profile(selection, mesh, vertices, groups, exponents, component):
     reader = Stream("native.bin")
     profile, fitted_support, sampling = reader.label(), reader.label(), reader.label()
     nc = len(mesh["vol"])
-    if (profile, sampling) != LABELS[operator] or fitted_support != support or reader.count() != nc:
+    if (profile, sampling) != labels[operator] or fitted_support != support or reader.count() != nc:
         raise ValueError("invalid measured curl profile")
     raw = reader.array(nc * 6).reshape(nc, 6)
     if reader.reader.read(1) or not np.isfinite(raw).all():
@@ -146,11 +176,14 @@ def fit_profile(selection, mesh, vertices, groups, exponents, component):
     face_sum = abs(divergence["face_mean"]["signed_mean"])/B_SCALE
     np.savez_compressed("observations.npz", volume=volume, field=field, divergence=raw[:, 3:],
                         arithmetic_face_divergence=independent)
-    return dict(metric_input_sha256=sha256(encoded).hexdigest(), native_sha256=sha("native.bin"),
+    report = dict(metric_input_sha256=sha256(encoded).hexdigest(), native_sha256=sha("native.bin"),
                 sampled_field=sampling, native_seconds=seconds, divergence=divergence,
                 mean_error=mean_error, scaled_mean_error=max(map(abs, mean_error))/B_SCALE,
                 signed_shared_face_sum=face_sum, independent_face_difference=gap,
                 passed=gap <= 1e-12 and face_sum <= 1e-12)
+    if extended:
+        report["third_moment_input_sha256"] = sha256(extended).hexdigest()
+    return report
 
 
 def main():

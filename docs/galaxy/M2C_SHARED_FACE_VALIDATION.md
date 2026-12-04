@@ -123,3 +123,17 @@ Use the same localized xy potential. Determine eligibility before inspecting the
 There the curl is affine and its volume mean equals its value at the volume centroid. Compare both native samplings against that expression with a scaled $10^{-10}$ tolerance. Record an empty eligible set explicitly. This comparison checks exact reproduction on eligible cells alongside the full-mesh accuracy and divergence verdicts.
 
 The three REANA measurements passed on every eligible cell. At $8^3$ every eligible set was empty. At $16^3$ only the compact point stencil qualified, with two cells. At $32^3$ all six selections had eligible cells. The compact shared-face stencil reproduced the affine field in 73 cells, with maximum scaled error $1.40\times10^{-15}$. The standard metric and topological shared-face stencils qualified in eight and five cells, respectively. [Eligibility, errors and workflow identities](../../tests/reference/m2c_shared_face_localized/quadratic-plateau/verification.json) · [Per-cell masks and errors](../../tests/reference/m2c_shared_face_localized/quadratic-plateau/original-quadratic-plateau.tar.gz).
+
+### Cubic metric reconstruction comparison
+
+On the same six fixtures, keep the exact periodic metric support of 2.5 effective cell widths and its original weights. Fit all twenty monomials through degree three using the scaled QR and its rank and conditioning checks. An unusable stencil rejects. The point comparator recovers the curl at the volume centroid. The shared-face candidate averages each owner's fitted potential over the actual polygon, forms one mean trace, and applies its Stokes exchange with opposite signs in the two incident cells.
+
+For displacement $d$ from the fit centroid to the face centroid, face covariance $C$, and central third moments $M$, the cubic basis value on the face is
+
+$$
+\overline{x_i x_j x_k}=d_i d_j d_k + d_i C_{jk}+d_j C_{ik}+d_k C_{ij}+M_{ijk}.
+$$
+
+Integrate $M$ analytically over the existing oriented triangle fan. With centered triangle vertices $(0,u,v)$ and uniform positive area measure, the third average uses $(2u_i u_j u_k+2v_i v_j v_k+(u+v)_i(u+v)_j(u+v)_k)/30$. The original metric bytes and the additive third moments have separate identities. With a uniformly conditioned dimensionless fit and a bounded fourth derivative of $A$, the face-average error is $O(h^4)$. On a shape-regular cell the Stokes exchange then gives a third-order local field estimate.
+
+Before releasing the twelve cases, verify the twenty-term fit on literal lifted samples, algebraic face moments, periodic mean and constants, and match the original four-width and compact quadratic examples byte for byte. Measure the registered errors, mean, signed flux and all three divergence RMS values against the same six references. This is a static test of the separately named cubic candidate. Moving adoption requires its own supported derivative, adjoint and coupled checks.

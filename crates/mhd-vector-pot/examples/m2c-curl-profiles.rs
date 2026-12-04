@@ -2,7 +2,9 @@
 #[path = "support/field_metrics.rs"]
 mod field_metrics;
 use mhd_io::{Decoder, Encoder};
-use mhd_vector_pot::operators3::{SharedFaceCurl3, independent_divergence, recover};
+use mhd_vector_pot::operators3::{
+    CubicFaceMoments3, SharedFaceCurl3, independent_divergence, periodic_metric_cubic_curl, recover,
+};
 use moving_mesh::{
     parallel,
     three_d::{
@@ -20,12 +22,14 @@ fn point_field(
     values: &[Vec3],
     mean: Vec3,
     metric: Option<MetricRadius3>,
+    cubic: bool,
 ) -> std::result::Result<Vec<Vec3>, FitError3> {
     let metric_support = metric
         .map(|radius| MetricSupport3::with_radius(mesh, radius))
         .transpose()?;
     parallel::map(mesh.cells().len(), |owner| {
         let fit = match &metric_support {
+            Some(support) if cubic => support.fit_cubic(owner)?,
             Some(support) => support.fit(owner)?,
             None => mesh.fit(owner, FitOrder3::Quadratic)?,
         };
@@ -40,9 +44,10 @@ fn run(input: &[u8], operator: &str, support: &str) -> Result<Vec<u8>> {
     let metric = match support {
         "rings" => None,
         "metric" => Some(MetricRadius3::FourWidths),
-        "compact-metric" => Some(MetricRadius3::TwoAndAHalfWidths),
-        _ => return Err("unknown quadratic support".into()),
+        "compact-metric" | "cubic-compact-metric" => Some(MetricRadius3::TwoAndAHalfWidths),
+        _ => return Err("unknown polynomial support".into()),
     };
+    let cubic = support == "cubic-compact-metric";
     let mut reader = Decoder::new(input);
     if reader.take(8)? != b"M2CFFLD1" {
         return Err("unknown field input schema".into());
@@ -62,19 +67,55 @@ fn run(input: &[u8], operator: &str, support: &str) -> Result<Vec<u8>> {
         values,
         mean,
     } = field_metrics::read(&mut reader, count, domain)?;
+    let moments = if cubic && operator == "shared" {
+        if reader.take(8)? != b"M2CCUB01" {
+            return Err("missing central third polygon moments".into());
+        }
+        covariance
+            .iter()
+            .map(|&covariance| {
+                Ok(CubicFaceMoments3 {
+                    covariance,
+                    third: reader.floats()?,
+                })
+            })
+            .collect::<Result<Vec<_>>>()?
+    } else {
+        Vec::new()
+    };
     reader.finish()?;
     let linear = parallel::map(count, |i| mesh.fit(i, FitOrder3::Linear))
         .into_iter()
         .collect::<std::result::Result<Vec<_>, _>>()?;
     let (field, divergence, policy, sampling) = match operator {
         "point" => {
-            let field = point_field(&mesh, &values, mean, metric)?;
+            let field = point_field(&mesh, &values, mean, metric, cubic)?;
+            let divergence = independent_divergence(&mesh, &field, &linear)?;
+            let policy = if cubic {
+                "periodic-ls-cubic-point-curl-v1"
+            } else {
+                "periodic-ls-quadratic-point-curl-v1"
+            };
+            (field, divergence, policy, "a-point-b-point-v1")
+        }
+        "shared" if cubic => {
+            let mut field = periodic_metric_cubic_curl(
+                &mesh,
+                &moments,
+                &values,
+                MetricRadius3::TwoAndAHalfWidths,
+            )?;
+            for v in &mut field {
+                for (x, m) in v.iter_mut().zip(mean) {
+                    *x += m;
+                }
+            }
             let divergence = independent_divergence(&mesh, &field, &linear)?;
             (
                 field,
                 divergence,
-                "periodic-ls-quadratic-point-curl-v1",
-                "a-point-b-point-v1",
+                "periodic-shared-face-cubic-curl-v1",
+                SharedFaceCurl3::SAMPLING,
             )
         }
         "shared" => {

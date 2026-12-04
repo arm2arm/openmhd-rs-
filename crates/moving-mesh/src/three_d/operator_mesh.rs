@@ -237,7 +237,7 @@ impl OperatorMesh3 {
                         | FitError3::IllConditioned
                         | FitError3::InsufficientSamples
                         | FitError3::PeriodicFitDecisionUnresolved),
-                    ) if order == FitOrder3::Quadratic && ring < 3 => rejected.push((ring, e)),
+                    ) if order != FitOrder3::Linear && ring < 3 => rejected.push((ring, e)),
                     Err(e) => return Err(e),
                 }
             }

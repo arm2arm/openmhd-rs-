@@ -7,7 +7,7 @@ use moving_mesh::parallel::{
 use moving_mesh::three_d::{
     Boundary3, Tensor3, ValidatedGeometry3, Vec3,
     fit::{FitError3, FitOrder3, ScalarJet3},
-    operator_mesh::{MeshFit3, MetricRadius3, MetricSupport3, OperatorMesh3},
+    operator_mesh::{MeshFit3, MetricRadius3, MetricSupport3, OperatorFace3, OperatorMesh3},
 };
 use std::collections::BTreeMap;
 
@@ -19,7 +19,7 @@ pub struct SharedFaceCurl3 {
     pub(crate) fits: Vec<MeshFit3>,
 }
 
-fn face_basis(d: Vec3, c: &Tensor3) -> [f64; 10] {
+pub(super) fn face_basis(d: Vec3, c: &Tensor3) -> [f64; 10] {
     let [x, y, z] = d;
     [
         1.,
@@ -56,6 +56,60 @@ fn evaluate(jet: &[f64; 10], b: &[f64; 10]) -> f64 {
 }
 fn finite(field: &[Vec3]) -> bool {
     field.iter().flatten().all(|v| v.is_finite())
+}
+
+pub(super) fn validate_face_covariance(
+    cov: &Tensor3,
+    face: &OperatorFace3,
+) -> Result<(), FitError3> {
+    let scale = cov
+        .iter()
+        .flatten()
+        .copied()
+        .map(f64::abs)
+        .fold(0., f64::max);
+    if !finite(cov) || scale == 0. {
+        return Err(FitError3::InvalidSample);
+    }
+    let scaled = cov.map(|row| row.map(|v| v / scale));
+    for (i, row) in scaled.iter().enumerate() {
+        let normal: f64 = row.iter().zip(face.normal).map(|(x, n)| x * n).sum();
+        if normal.abs() > 1e-9
+            || row[i] < -1e-12
+            || row.iter().enumerate().any(|(j, &v)| {
+                (v - scaled[j][i]).abs() > 1e-12 || row[i] * scaled[j][j] - v * v < -1e-12
+            })
+        {
+            return Err(FitError3::InvalidSample);
+        }
+    }
+    Ok(())
+}
+
+pub(super) fn accumulate_face_potential(
+    mesh: &OperatorMesh3,
+    values: Vec<Vec3>,
+) -> Result<Vec<Vec3>, FitError3> {
+    let mut out = vec![[0.; 3]; mesh.cells().len()];
+    for (f, value) in mesh.faces().iter().zip(values) {
+        let r = f.right.ok_or(FitError3::UnsupportedBoundary)?;
+        if r == f.left {
+            continue;
+        }
+        let flux = cross(f.normal.map(|n| n * f.area), value);
+        for (k, term) in flux.into_iter().enumerate() {
+            out[f.left][k] += term;
+            out[r][k] -= term;
+        }
+    }
+    for (v, c) in out.iter_mut().zip(mesh.cells()) {
+        *v = v.map(|x| x / c.volume);
+    }
+    if finite(&out) {
+        Ok(out)
+    } else {
+        Err(FitError3::NonFinite)
+    }
 }
 
 impl SharedFaceCurl3 {
@@ -117,27 +171,7 @@ impl SharedFaceCurl3 {
             return Err(FitError3::InvalidSample);
         }
         for (cov, face) in covariances.iter().zip(mesh.faces()) {
-            let scale = cov
-                .iter()
-                .flatten()
-                .copied()
-                .map(f64::abs)
-                .fold(0., f64::max);
-            if !finite(cov) || scale == 0. {
-                return Err(FitError3::InvalidSample);
-            }
-            let scaled = cov.map(|row| row.map(|v| v / scale));
-            for (i, row) in scaled.iter().enumerate() {
-                let normal: f64 = row.iter().zip(face.normal).map(|(x, n)| x * n).sum();
-                if normal.abs() > 1e-9
-                    || row[i] < -1e-12
-                    || row.iter().enumerate().any(|(j, &v)| {
-                        (v - scaled[j][i]).abs() > 1e-12 || row[i] * scaled[j][j] - v * v < -1e-12
-                    })
-                {
-                    return Err(FitError3::InvalidSample);
-                }
-            }
+            validate_face_covariance(cov, face)?;
         }
         let support = metric_radius
             .map(|radius| MetricSupport3::with_radius(&mesh, radius))
@@ -301,29 +335,7 @@ impl SharedFaceCurl3 {
     /// Accumulate one extensive exchange on both incidences before dividing by
     /// cell volume. The prescribed harmonic mean is a separate field component.
     pub fn apply(&self, a: &[Vec3]) -> Result<Vec<Vec3>, FitError3> {
-        self.accumulate(self.face_values(a)?)
-    }
-    fn accumulate(&self, values: Vec<Vec3>) -> Result<Vec<Vec3>, FitError3> {
-        let mut out = vec![[0.; 3]; self.fits.len()];
-        for (f, value) in self.mesh.faces().iter().zip(values) {
-            let r = f.right.expect("validated periodic face");
-            if r == f.left {
-                continue;
-            }
-            let flux = cross(f.normal.map(|n| n * f.area), value);
-            for (k, term) in flux.into_iter().enumerate() {
-                out[f.left][k] += term;
-                out[r][k] -= term;
-            }
-        }
-        for (v, c) in out.iter_mut().zip(self.mesh.cells()) {
-            *v = v.map(|x| x / c.volume);
-        }
-        if finite(&out) {
-            Ok(out)
-        } else {
-            Err(FitError3::NonFinite)
-        }
+        accumulate_face_potential(&self.mesh, self.face_values(a)?)
     }
 
     /// Euclidean transpose. The test vector carries no implicit volume weight.

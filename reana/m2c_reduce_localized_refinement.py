@@ -83,7 +83,8 @@ def compare(folder, manifest, monomial, n, operator, support):
 
 
 def main(folder, output, selection="registered"):
-    supports = {"registered": ("rings", "metric"), "compact": ("compact-metric",)}
+    supports = {"registered": ("rings", "metric"), "compact": ("compact-metric",),
+                "cubic": ("cubic-compact-metric",)}
     require(selection in supports, "registered reduction selection")
     profiles = tuple(product(("point", "shared"), supports[selection]))
     folder, output = Path(folder), Path(output)
@@ -112,7 +113,7 @@ def main(folder, output, selection="registered"):
     report = dict(schema="openmhd.m2c.localized-refinement-reduction.v1", ladders=ladders,
                   ladders_passing=sum(row["passed"] for row in ladders.values()),
                   whole_cf_space=False, inventory_sha256=sha256((folder / "inventory.json").read_bytes()).hexdigest())
-    if selection == "compact":
+    if selection != "registered":
         report["selection"] = selection
     with output.open("x") as stream:
         json.dump(report, stream, indent=2, allow_nan=False)
