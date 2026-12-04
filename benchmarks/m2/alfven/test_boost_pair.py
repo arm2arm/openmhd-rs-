@@ -1,14 +1,15 @@
 import math
+import struct
 import unittest
 
 from oblique_wave import END
-from review_boost import compare_snapshot, undo_boost
+from review_boost import compare_snapshot, deforming_pair, undo_boost
 
 
 BOOST = (10., 7., -3.)
 
 
-def cells():
+def cells(time=END):
     a = [0.]*35
     a[:3] = [.875,.30,.125]
     a[3:7] = [.01,-.02,.03,.125]
@@ -18,7 +19,7 @@ def cells():
     b = a.copy()
     b[8:11] = [p+q[0]*u for p,u in zip(q[1:4],BOOST)]
     b[11] = q[4] + sum(p*u for p,u in zip(q[1:4],BOOST)) + q[0]*sum(u*u for u in BOOST)/2
-    lift = [x+u*END for x,u in zip(a[:3],BOOST)]
+    lift = [x+u*time for x,u in zip(a[:3],BOOST)]
     b[:3] = [v%1. for v in lift]
     return {"id": ((0,0,0),a)}, {"id": (tuple(map(math.floor,lift)),b)}
 
@@ -50,3 +51,29 @@ class BoostPairTests(unittest.TestCase):
         result = compare_snapshot(base,shifted,END,BOOST,1)
         self.assertTrue(result["state_passed"])
         self.assertFalse(result["geometry_passed"])
+
+    def test_deforming_window_matches_only_complete_physical_endpoints(self):
+        case = dict(wave="standing", mesh="regular", motion="deforming", n=8, window=1,
+                    event_level=8, cap_count=128, source="source", binary="binary", catalog_sha256="catalog")
+        stop = END / case["cap_count"]
+        end = dict(time=stop, volume_mean_B=[1., 0., 0.])
+        report = dict(schema="m2c-oblique-metric-checkpoint-review-v1", passed=True,
+                      initial=dict(end, time=0.), final=end, checkpoint=dict(time=stop),
+                      intervals=256, ledgers=[{"ledger": {"born": 1}}] * 256,
+                      compulsory_face_samples=1, raw_sha256="raw")
+
+        def endpoint(time, shifted):
+            winding, values = cells(time)[shifted]["id"]
+            return [" ".join(["CELL", f"{owner:032x}", *map(str, winding),
+                              *(struct.pack(">d", v).hex() for v in values)])
+                    for owner in range(512)]
+
+        base = dict(report, case=case, workflow="c72cd99e-2d19-4a14-9f62-2cb09a58b0f1",
+                    boost_endpoints=[endpoint(0., 0), endpoint(stop, 0)])
+        boost = dict(report, case=dict(case, boost=2), workflow="69ae473a-16a7-42ba-bfbb-9291ac02e13b",
+                     boost_endpoints=[endpoint(0., 1), endpoint(stop, 1)])
+        self.assertTrue(deforming_pair(base, boost)["passed"])
+        with self.assertRaisesRegex(ValueError, "complete independently reviewed"):
+            deforming_pair(base, dict(boost, checkpoint=dict(time=stop / 2)))
+        with self.assertRaisesRegex(ValueError, "complete endpoint owner inventory"):
+            deforming_pair(base, dict(boost, boost_endpoints=[endpoint(0., 1), endpoint(stop, 1)[:-1]]))

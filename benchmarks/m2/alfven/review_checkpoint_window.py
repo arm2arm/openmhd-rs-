@@ -14,7 +14,7 @@ import struct
 from uuid import UUID
 
 from checkpoint_pair_data import PairWriter
-from evolution_inputs import SHAPES, SIZES, catalog_rows, sha, velocity_words
+from evolution_inputs import SHAPES, SIZES, boost_velocity, catalog_rows, sha, velocity_words
 from oblique_wave import AMPLITUDE, END, GAMMA, GUIDE
 from review_evolution import RawLines, initial_scales
 from review_initial import BUDGET_LIMIT, LOCAL_LIMIT, maximum, number, require
@@ -60,6 +60,9 @@ def read_checkpoint(body, case):
         CHECKPOINT_DOMAIN + bytes([case["wave"] == "standing"])
         + struct.pack("<I", case["cap_count"]) + bytes.fromhex(case["catalog_sha256"])
     ).digest()
+    boost = boost_velocity(case)
+    if "boost" in case:
+        case_digest = hashlib.sha256(case_digest + struct.pack("<3d", *boost)).digest()
     require(sized(meta, len(CHECKPOINT_DOMAIN)) == CHECKPOINT_DOMAIN
             and sized(meta, 32) == case_digest, "checkpoint wave, catalog and cap")
     window, level = integer(meta), integer(meta)
@@ -68,7 +71,7 @@ def read_checkpoint(body, case):
     require(reals(stream, 6) == (0., 0., 0., 1., 1., 1.), "checkpoint periodic unit box")
     gamma, *model = reals(stream, 8)
     parallel = int(case["wave"] == "standing")
-    expected = (*GUIDE, *(parallel * value for value in GUIDE), math.hypot(1., AMPLITUDE))
+    expected = (*GUIDE, *(parallel * value + b for value, b in zip(GUIDE, boost)), math.hypot(1., AMPLITUDE))
     require(gamma == GAMMA and maximum(model, expected) <= LOCAL_LIMIT
             and reals(stream, 1) == (time,), "checkpoint wave model and time")
     require(all(0 <= v < 1 for v in reals(stream, 3)), "checkpoint auxiliary origin")
@@ -227,18 +230,26 @@ def previous_state(checkpoint, review, case):
     return baseline
 
 
-def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=None, *, pair_writer=None):
+def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=None, *,
+            pair_writer=None, capture_boost_endpoints=False):
     case = native["case"]
     wave, n, level = case["wave"], case["n"], case["event_level"]
     first = parent is None
     mode = "metric-event-checkpoint" if first else "metric-event-resume"
+    boost = boost_velocity(case)
+    if "boost" in case:
+        require(first, "B01 requires a fresh boosted initial state")
+        mode = "metric-event-boost-checkpoint"
     threads = str(8 if n == 64 else 4).encode()
+    arguments = [mode, wave, "catalog.txt", threads.decode(), str(case["cap_count"]), str(level)]
+    if "boost" in case:
+        arguments.append(str(case["boost"]))
+    arguments.extend(["checkpoint.bin"] if first else ["parent.bin", "checkpoint.bin"])
     require(wave in ("standing", "travelling") and n in SIZES and str(case["threads"]).encode() == threads
             and case["mesh"] in SHAPES and case["motion"] == "deforming"
             and case["cap_count"] in (16 * n, 32 * n) and level in LEVELS and 1 <= workers <= 4
             and type(case["window"]) is int and (case["window"] == 1 if first else case["window"] > 1)
-            and case["args"] == [mode, wave, "catalog.txt", threads.decode(), str(case["cap_count"]), str(level)]
-                + ([] if first else ["parent.bin"]) + ["checkpoint.bin"]
+            and case["args"] == arguments
             and native["returncode"] == 0 and native["timed_out"] is False
             and sha(catalog) == case["catalog_sha256"], "completed selected checkpointed C02 branch")
     tag = [PROFILE, wave.capitalize().encode(), str(n**3).encode(), threads,
@@ -249,7 +260,7 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
         require(speed == velocity_words("deforming", point), "registered generator velocity words")
         owner = row.split()[1].decode("ascii")
         origin[owner] = tuple(map(Fraction, point))
-        velocity[owner] = tuple(Fraction(float(value)) for value in speed.split())
+        velocity[owner] = tuple(Fraction(float(value) + b) for value, b in zip(speed.split(), boost))
     ending = read_checkpoint(checkpoint, case)
     require((ending["window"], ending["level"]) == (case["window"], level), "new checkpoint ordinal and level")
     states = [ending]
@@ -269,6 +280,7 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
                 and all(tuple(map(Fraction, value[2])) == velocity[key] for key, value in state["owners"].items()),
                 "checkpoint generator identities and prescribed motion")
     before = snapshot_bytes(stream, 0, len(origin), start)
+    initial_snapshot = before if capture_boost_endpoints else None
     if pair_writer is not None:
         pair_writer.start(before)
     if not first:
@@ -281,7 +293,8 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
     parallel = int(wave == "standing")
     args = (origin, velocity)
     initial, areas, baseline, scales = measure_snapshot(
-        before, *args, 0, start, parallel, workers, baseline, scales, n=n, anchor=(points, winding, Fraction(0)),
+        before, *args, 0, start, parallel, workers, baseline, scales,
+        n=n, anchor=(points, winding, Fraction(0)), boost=boost,
     )
     for state in states:
         require(all(abs(a - b) <= BUDGET_LIMIT * scale for a, b, scale in zip(state["initial_gas"], baseline, scales)),
@@ -295,7 +308,8 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
         rows = [stream.line().split() for _ in range(stages["corrector"]["faces"])]
         after = snapshot_bytes(stream, index, len(origin), time)
         current, new_areas, _, _ = measure_snapshot(
-            after, *args, index, time, parallel, workers, baseline, scales, n=n, anchor=(points, winding, elapsed),
+            after, *args, index, time, parallel, workers, baseline, scales,
+            n=n, anchor=(points, winding, elapsed), boost=boost,
         )
         required = tuple(schedule["required"].get(t, set()) for t in (tick, last))
         physical = verify_ledger(rows, before, after, (areas, new_areas), dt, scales, stages, current, required)
@@ -319,7 +333,7 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
     seen_hash = checkpoint_snapshot(before, ending)
     if pair_writer is not None:
         pair_writer.finish(before)
-    return dict(initial=initial, final=current, initial_gas=baseline, snapshot_sha256=seen_hash,
+    report = dict(initial=initial, final=current, initial_gas=baseline, snapshot_sha256=seen_hash,
                 clock=schedule_identity(schedule),
                 checkpoint={k: v for k, v in ending.items() if k != "owners"},
                 parent_sha256=parent_sha, intervals=steps, compulsory_face_samples=len(seen),
@@ -327,6 +341,12 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
                 max_face_exchange_error=max(p["ledger"]["exchange_error"] for p in ledgers),
                 max_relative_volume_error=max(max(p["ledger"]["relative_volume_error"]) for p in ledgers),
                 max_normalized_cell_gas_error=max(p["ledger"]["normalized_cell_gas_error"] for p in ledgers))
+    if initial_snapshot is not None:
+        report["boost_endpoints"] = [
+            [row.decode("ascii") for row in body.splitlines() if row.startswith(b"CELL ")]
+            for body in (initial_snapshot, before)
+        ]
+    return report
 
 
 def main():
@@ -334,6 +354,7 @@ def main():
     parser.add_argument("inputs", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--pair-records", type=Path)
+    parser.add_argument("--boost-endpoints", action="store_true")
     args = parser.parse_args()
     root = args.inputs
     native = json.loads((root / "native.json").read_bytes())
@@ -355,7 +376,8 @@ def main():
             output = stack.enter_context(args.pair_records.open("xb"))
             writer = PairWriter(stack.enter_context(gzip.GzipFile(filename="", fileobj=output, mode="wb", mtime=0)))
         report = measure(RawLines(source), native, (root / "catalog.txt").read_bytes(),
-                         checkpoint, job["workers"], parent, prior, pair_writer=writer)
+                         checkpoint, job["workers"], parent, prior, pair_writer=writer,
+                         capture_boost_endpoints=args.boost_endpoints)
     if writer is not None:
         report["pair_records"] = writer.identity(args.pair_records, native)
     with args.output.open("x") as stream:

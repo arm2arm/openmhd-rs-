@@ -1671,6 +1671,28 @@ reviewed fixed and rigid wave pairs now pass on regular and jittered
 in the roadmap.
 [Rigid standing boosts and complete jittered result inventory](../../../tests/reference/m2c_oblique_wave/c02-b01-jitter-rigid-standing-20261203/verification.json)
 
+### Deforming-wave boost through the first certified window
+
+Use the two previously reviewed $8^3$ regular-shear wave catalogs and
+the level-eight certified Heun window with cap $T/128$. For each wave,
+run the same metric magnetic reconstruction and executable once in the
+original frame and once for each B01 boost. The
+`metric-event-boost-checkpoint WAVE CATALOG THREADS CAP_COUNT LEVEL BOOST OUTPUT`
+selection adds the boost to the fluid, generator and reference velocities.
+Its first-window checkpoint identity binds that boost. Each selection is
+a separate four-CPU, 16 GiB REANA workflow with a four-hour child limit.
+
+The independent checkpoint reader reconstructs the wrapped geometry and
+the analytic fields in each frame, verifies every mandatory positive face
+sample and both physical stage ledgers, and retains the native initial and
+final cell rows. Test the actual joint coordinate and conserved-state
+transformation at the two shared times, $0$ and $T/128$. Use the same
+geometry, $10^{-8}$ normalized L1, $10^{-9}$ mean-field and $10^{-10}$
+budget limits as the other B01 cases. Require each trajectory to complete
+the window and resolve a face birth. This measures the registered first
+topology-changing window. Full-period comparisons and the other B01
+fixtures have their own acceptance gates.
+
 ### Geometry rebuild for rigid jittered meshes
 
 A uniform periodic translation has constant face area vectors and

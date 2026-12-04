@@ -38,6 +38,8 @@ class WindowReviewTests(unittest.TestCase):
         case = dict(wave="travelling", n=3, cap_count=128,
                     binary=facts["case"]["binary"], catalog_sha256=facts["catalog"])
         first, second = [read_checkpoint(Path(name).read_bytes(), case) for name in ("first.bin", "second.bin")]
+        with self.assertRaisesRegex(ValueError, "checkpoint wave, catalog and cap"):
+            read_checkpoint(Path("first.bin").read_bytes(), dict(case, boost=1))
         self.assertEqual((first["window"], first["level"]), (1, 10))
         self.assertEqual((second["window"], second["level"]), (2, 8))
         previous, resumed = (Path(name).read_bytes() for name in ("first-end.txt", "second-start.txt"))

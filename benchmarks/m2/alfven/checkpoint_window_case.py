@@ -22,7 +22,13 @@ def verify_inputs(case):
             and case["wave"] in ("travelling", "standing"), "selected metric wave window")
     first = window == 1
     mode = "metric-event-checkpoint" if first else "metric-event-resume"
+    if "boost" in case:
+        require(first and type(case["boost"]) is int and case["boost"] in (1, 2),
+                "registered first-window B01 boost")
+        mode = "metric-event-boost-checkpoint"
     command = [mode, case["wave"], "catalog.txt", str(case["threads"]), str(case["cap_count"]), str(level)]
+    if "boost" in case:
+        command.append(str(case["boost"]))
     parent = Path("parent.bin")
     if first:
         require(case.get("parent_sha256") is None and not parent.exists(), "first window has no parent")

@@ -141,6 +141,7 @@ enum Selection<'a> {
     MetricCheckpoint {
         cap: u32,
         level: u8,
+        boost: Vec3,
         from: Option<&'a str>,
         output: &'a str,
     },
@@ -178,6 +179,7 @@ struct WindowCheckpoint<'a> {
     from: Option<[u8; 32]>,
     output: &'a str,
     window: u64,
+    boost: Vec3,
 }
 
 fn checkpoint_identity(profile: &str, wave: ObliqueWave3, cap: u32, catalog: &str) -> [u8; 32] {
@@ -543,7 +545,8 @@ fn metric_event(
         sim.cells().len(),
         moving_mesh::parallel::team_size()
     )?;
-    snapshot(out, sim, wave, 0, [0.; 3])?;
+    let boost = checkpoint.as_ref().map_or([0.; 3], |record| record.boost);
+    snapshot(out, sim, wave, 0, boost)?;
     let plan = sim.plan_certified_event_indexed_witnesses(clock, EVENT_LIMITS)?;
     if let Some(record) = &checkpoint {
         write!(out, "EVENT_WINDOW_BEGIN {} ", record.window)?;
@@ -567,7 +570,7 @@ fn metric_event(
             .ok_or("certified branch ended before its declared interval count")?;
         record_metric_event_step(out, &plan, clock, intervals, [cap, cfl], &step)?;
         last_tick = step.interval.end.tick;
-        snapshot(out, branch.state(), wave, index, [0.; 3])?;
+        snapshot(out, branch.state(), wave, index, boost)?;
     }
     if full_window {
         if last_tick != clock.ticks() || branch.advance()?.is_some() {
@@ -823,7 +826,7 @@ fn run(
         );
     }
     let boost = match selection {
-        Selection::Boost(_, boost) => boost,
+        Selection::Boost(_, boost) | Selection::MetricCheckpoint { boost, .. } => boost,
         Selection::CubicAffine(case) => case.boost(),
         _ => [0.; 3],
     };
@@ -932,11 +935,16 @@ fn run(
     if let Selection::MetricCheckpoint {
         cap,
         level,
+        boost,
         from,
         output,
     } = selection
     {
-        let case = checkpoint_identity(METRIC_WINDOW_CHECKPOINT, wave, cap, &catalog_text);
+        let mut case = checkpoint_identity(METRIC_WINDOW_CHECKPOINT, wave, cap, &catalog_text);
+        if boost != [0.; 3] {
+            let [x, y, z] = boost.map(f64::to_le_bytes);
+            case = mhd_io::digest(&[&case, &x, &y, &z]);
+        }
         let (sim, window, parent) = if let Some(parent) = from {
             let data = fs::read(parent)?;
             let (sim, window) = restore_window(&data, &case)?;
@@ -949,6 +957,7 @@ fn run(
             from: parent,
             output,
             window,
+            boost,
         };
         return metric_event(&mut out, &sim, wave, cap, level, true, Some(checkpoint));
     }
@@ -1189,6 +1198,14 @@ fn metric_window_args(count: &str, level: &str) -> Result<(u32, u8)> {
     Ok((count, level))
 }
 
+fn b01_boost(selection: &str) -> Result<Vec3> {
+    match selection {
+        "1" => Ok([2., -1., 0.5]),
+        "2" => Ok([10., 7., -3.]),
+        _ => Err("select B01 boost 1 or 2".into()),
+    }
+}
+
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let sample_phase = args.first().is_some_and(|arg| arg == "--sample-phase");
@@ -1258,13 +1275,20 @@ fn main() -> Result<()> {
                 if mode == "metric-event-checkpoint" =>
             {
                 let (cap, level) = metric_window_args(count, level)?;
-                (wave, catalog, threads, Selection::MetricCheckpoint { cap, level, from: None, output })
+                (wave, catalog, threads, Selection::MetricCheckpoint { cap, level, boost: [0.; 3], from: None, output })
+            }
+            [mode, wave, catalog, threads, count, level, boost, output]
+                if mode == "metric-event-boost-checkpoint" =>
+            {
+                let (cap, level) = metric_window_args(count, level)?;
+                let boost = b01_boost(boost)?;
+                (wave, catalog, threads, Selection::MetricCheckpoint { cap, level, boost, from: None, output })
             }
             [mode, wave, catalog, threads, count, level, input, output]
                 if mode == "metric-event-resume" =>
             {
                 let (cap, level) = metric_window_args(count, level)?;
-                let checkpoint = Selection::MetricCheckpoint { cap, level, from: Some(input), output };
+                let checkpoint = Selection::MetricCheckpoint { cap, level, boost: [0.; 3], from: Some(input), output };
                 (wave, catalog, threads, checkpoint)
             }
             [mode, wave, catalog, threads, cap, steps, output] if mode == "evolve-residual-segment-v1" => {
@@ -1298,11 +1322,7 @@ fn main() -> Result<()> {
                 if mode == "evolve-compact-cell-averages-boost-v1" =>
             {
                 let cap: u32 = count.parse()?;
-                let speed = match boost.as_str() {
-                    "1" => [2., -1., 0.5],
-                    "2" => [10., 7., -3.],
-                    _ => return Err("select B01 boost 1 or 2".into()),
-                };
+                let speed = b01_boost(boost)?;
                 if cap == 0 {
                     return Err("positive timestep cap count required".into());
                 }
@@ -1366,7 +1386,7 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, selection)
             }
             _ => return Err(
-                    "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1, induction-blended-cell-averages-v1, induction-wide-center-compact-jump-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Prefix the matched fixed travelling comparison with --sample-phase to record accepted-time mode data. The metric-event and shared-face-cubic-event step and window modes take CAP_COUNT LEVEL. Metric-event-checkpoint takes CAP_COUNT LEVEL OUTPUT, and metric-event-resume takes CAP_COUNT LEVEL INPUT OUTPUT. Evolve-residual-segment-v1 takes CAP_COUNT STEPS OUTPUT, and resume-residual-segment-v1 takes CAP_COUNT STEPS INPUT OUTPUT. Calibrate-compact-cell-averages-v1 and calibrate-compact-cell-averages-residual-correction-v1 take CAP_COUNT STEPS. Prefix ordinary evolution, residual segments or compact calibration with --time-stages for wall-clock phases on stderr. Evolve-compact-cell-averages-boost-v1 takes CAP_COUNT BOOST"
+                    "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1, induction-blended-cell-averages-v1, induction-wide-center-compact-jump-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Prefix the matched fixed travelling comparison with --sample-phase to record accepted-time mode data. The metric-event and shared-face-cubic-event step and window modes take CAP_COUNT LEVEL. Metric-event-checkpoint takes CAP_COUNT LEVEL OUTPUT, metric-event-boost-checkpoint takes CAP_COUNT LEVEL BOOST OUTPUT, and metric-event-resume takes CAP_COUNT LEVEL INPUT OUTPUT. Evolve-residual-segment-v1 takes CAP_COUNT STEPS OUTPUT, and resume-residual-segment-v1 takes CAP_COUNT STEPS INPUT OUTPUT. Calibrate-compact-cell-averages-v1 and calibrate-compact-cell-averages-residual-correction-v1 take CAP_COUNT STEPS. Prefix ordinary evolution, residual segments or compact calibration with --time-stages for wall-clock phases on stderr. Evolve-compact-cell-averages-boost-v1 takes CAP_COUNT BOOST"
                     .into(),
             ),
         };

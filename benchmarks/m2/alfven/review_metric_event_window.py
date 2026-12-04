@@ -81,7 +81,7 @@ def snapshot_bytes(stream, step, owners, physical_time):
 
 
 def measure_snapshot(body, origin, velocity, step, physical_time, parallel, workers, baseline=None, scales=None,
-                     *, n=8, anchor=None):
+                     *, n=8, anchor=None, boost=(0., 0., 0.)):
     stream = RawLines(io.BytesIO(body))
     snapshot_header(stream.line(), step, len(origin), physical_time)
     start, winding, elapsed = (origin, None, Fraction(physical_time)) if anchor is None else anchor
@@ -98,7 +98,8 @@ def measure_snapshot(body, origin, velocity, step, physical_time, parallel, work
         require(key not in areas and weight > 0 and math.isfinite(weight), "positive exact reference face area")
         areas[key] = weight
 
-    report = snapshot(stream, geometry, workers, step, physical_time, parallel, baseline, scales, observe_face=exact_face)
+    report = snapshot(stream, geometry, workers, step, physical_time, parallel, baseline, scales,
+                      observe_face=exact_face, boost=boost)
     require(not stream.line() and len(areas) == report["faces"] and report["gas_budget"] <= BUDGET_LIMIT
             and report["scaled_mean_drift"] <= MEAN_LIMIT
             and min(report["minimum_pressure"], report["minimum_density"]) > 0, "independent window endpoint gates")
