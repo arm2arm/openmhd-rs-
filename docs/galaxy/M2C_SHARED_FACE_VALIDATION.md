@@ -91,9 +91,13 @@ On these fixed grids the generator spacing is at least about $0.7/N$ even with j
 
 On the same six frozen meshes and fields, evaluate the arithmetic-face operator $D$ independently on the fitted field, the analytic samples, and their difference. Use centroid samples for the point curl and volume averages for the shared-face curl. Compare the original four-width and compact 2.5-width support. Use the volume-weighted inner product and record the terms in
 
-`\|DB_h\|_V^2 = \|D B_{\rm ref}\|_V^2 + \|D(B_h-B_{\rm ref})\|_V^2 + 2\langle D B_{\rm ref},D(B_h-B_{\rm ref})\rangle_V`.
+$$
+\|DB_h\|_V^2 = \|D B_{\mathrm{ref}}\|_V^2 + \|D(B_h-B_{\mathrm{ref}})\|_V^2 + 2\langle D B_{\mathrm{ref}},D(B_h-B_{\mathrm{ref}})\rangle_V.
+$$
 
 The last term can be negative, so a lower raw divergence RMS can accompany a larger reconstruction residual. Verify the independently recomputed reference and fitted arrays against their original arithmetic-face measurements. Keep the existing CF-SPACE verdict alongside this diagnostic.
+
+Both controls and all six matched comparisons passed their arithmetic checks on REANA. The recomputed reference and fitted divergence arrays matched the retained arrays exactly. The cross term was negative in all 24 measured rows. Across all 12 comparisons between the four-width and compact stencils, the compact stencil had a smaller reconstruction residual and a larger raw RMS. For the $32^3$ shared-face xy test, the reconstruction-residual RMS fell from 0.8682 to 0.6656, while the raw RMS rose from 0.5487 to 0.7209. The arithmetic-face diagnostic of the analytic cell averages has RMS 1.0913 on that same mesh. This isolates an effect of applying the discrete face operator to localized samples. [Matched divergence measurements](../../tests/reference/m2c_shared_face_localized/divergence-attribution/verification.json) · [Raw arrays and workflow receipts](../../tests/reference/m2c_shared_face_localized/divergence-attribution/original-divergence-attribution.tar.gz).
 
 ### Compact metric support comparison
 
