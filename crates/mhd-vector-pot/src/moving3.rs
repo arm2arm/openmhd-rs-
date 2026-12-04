@@ -1866,15 +1866,39 @@ mod tests {
 
     #[test]
     fn metric_cartesian_root_uses_incoming_then_outgoing_curl() {
-        check_cartesian_root(MagneticReconstruction3::PeriodicMetric);
+        check_cartesian_root(
+            CoupledMethods3 {
+                magnetic: MagneticReconstruction3::PeriodicMetric,
+                ..CoupledMethods3::default()
+            },
+            ObliqueWave3::Travelling,
+        );
     }
 
     #[test]
     fn cubic_cartesian_root_uses_incoming_then_outgoing_curl() {
-        check_cartesian_root(MagneticReconstruction3::PeriodicMetricCubic);
+        check_cartesian_root(
+            CoupledMethods3 {
+                magnetic: MagneticReconstruction3::PeriodicMetricCubic,
+                ..CoupledMethods3::default()
+            },
+            ObliqueWave3::Travelling,
+        );
     }
 
-    fn check_cartesian_root(magnetic: MagneticReconstruction3) {
+    #[test]
+    fn low_beta_directional_curl_preserves_the_cartesian_root_exchange() {
+        check_cartesian_root(
+            CoupledMethods3 {
+                magnetic: MagneticReconstruction3::PeriodicMetricCubic,
+                induction: InductionTransport3::DirectionalUpwind,
+                ..CoupledMethods3::default()
+            },
+            ObliqueWave3::TravellingLowBeta,
+        );
+    }
+
+    fn check_cartesian_root(methods: CoupledMethods3, wave: ObliqueWave3) {
         use moving_mesh::three_d::kinetic::clock::DyadicClock3;
 
         let domain = Domain3 {
@@ -1901,7 +1925,6 @@ mod tests {
                 ..*g
             })
             .collect();
-        let wave = ObliqueWave3::Travelling;
         let model = wave.model().unwrap();
         let initial = |g: &ValidatedGeometry3, cell| Ok(wave.sample(g, cell, 0.)?.state);
         assert!(
@@ -1913,10 +1936,7 @@ mod tests {
             &start,
             velocity.clone(),
             model,
-            CoupledMethods3 {
-                magnetic,
-                ..CoupledMethods3::default()
-            },
+            methods,
             initial,
         )
         .unwrap();
@@ -2011,7 +2031,39 @@ mod tests {
             next.report.cartesian_departure_sides,
             [Some(DepartureSide3::Future), None]
         );
-        if magnetic == MagneticReconstruction3::PeriodicMetricCubic {
+        if wave == ObliqueWave3::TravellingLowBeta {
+            let beta_bounds = sim
+                .primitives()
+                .iter()
+                .zip(sim.field())
+                .map(|(primitive, &field)| {
+                    let beta = 2. * primitive.pressure / dot(field, field);
+                    assert!(beta > 0. && beta <= 0.05);
+                    beta
+                })
+                .fold((f64::INFINITY, 0_f64), |(lo, hi), beta| {
+                    (lo.min(beta), hi.max(beta))
+                });
+            let stages = [
+                &incoming_step.report.predictor,
+                &incoming_step.report.corrector,
+                &next.report.predictor,
+                &next.report.corrector,
+            ];
+            let min_pressure = stages
+                .iter()
+                .map(|stage| stage.min_pressure)
+                .fold(f64::INFINITY, f64::min);
+            assert!(min_pressure > 0.);
+            assert!(stages.iter().all(|stage| stage.min_density > 0.
+                && stage.max_gcl_residual <= 1e-12
+                && stage.solve.true_residual <= 1e-9));
+            println!(
+                "LOW_BETA_CARTESIAN_ROOT {:.17e} {:.17e} {min_pressure:.17e}",
+                beta_bounds.0, beta_bounds.1
+            );
+        }
+        if methods.magnetic == MagneticReconstruction3::PeriodicMetricCubic {
             let end = branch.state();
             let field_error = check_cubic_stage_field(&restored).max(check_cubic_stage_field(end));
             let magnetic_energy = |state: &PeriodicMhd3| {
