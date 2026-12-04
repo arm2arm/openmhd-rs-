@@ -148,3 +148,13 @@ The first REANA preflight stopped at an existing test that still called the form
 | xyz | Point | 1.450 | 25.87% | 10.71% |
 
 The independent reduction reproduced all four verdicts from the twelve completed cases. Both cubic shared-face profiles passed the finest-error, imposed-mean and signed-flux checks. Their two finest levels gave adjacent orders of 1.747 and 1.761. The full ladders missed order 1.8, and each divergence RMS increased on the first refinement. All four ladders failed the registered spatial criteria.
+
+### Cubic reconstruction at 2.25 cell widths
+
+Repeat the two point and two shared-face ladders on the original six frozen references. Set the metric radius to $R=(9/4)V^{1/3}$ to reduce the portion of the cutoff transition seen by each fit. The support test uses $R^3=729V/64$ in exact dyadic arithmetic. The twenty-term QR, weights, face moments and mean tests follow the 2.5-width comparison. No lower-order fallback is allowed. Require exact reproduction of the twenty lifted polynomial coefficients on the one-cell periodic control and verify its image inventory. A separate 2.5-width replay of both operators checks the earlier native output words.
+
+### Divergence response on the analytic samples
+
+Evaluate the three original divergence operators on each frozen analytic field with its imposed mean. Use both the centroid values and the integrated cell averages. The diagnostic recomputes the original arithmetic-face flux from the same words. In each comparison add a prescribed displacement $B_{m scale}\sin(2\pi x)/4$ to the first field component using each cell's centroid abscissa $x$. Subtract the volume-weighted mean of these increments. This defines a known perturbation of the discrete field samples.
+
+Measure each operator's difference from its own analytic-field diagnostic, including the limiter's response to the injected sample. Require gain between 0.5 and 1.5 and volume-weighted correlation at least 0.75 against $2\pi B_{m scale}\cos(2\pi x)/4$. Use the exact same input geometry for the base and perturbed data. The twelve independent comparisons report the analytic RMS and the signed response. The existing verdicts retain their original definitions.

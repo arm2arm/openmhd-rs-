@@ -84,7 +84,7 @@ def compare(folder, manifest, monomial, n, operator, support):
 
 def main(folder, output, selection="registered"):
     supports = {"registered": ("rings", "metric"), "compact": ("compact-metric",),
-                "cubic": ("cubic-compact-metric",)}
+                "cubic": ("cubic-compact-metric",), "cubic-2p25": ("cubic-2p25-metric",)}
     require(selection in supports, "registered reduction selection")
     profiles = tuple(product(("point", "shared"), supports[selection]))
     folder, output = Path(folder), Path(output)

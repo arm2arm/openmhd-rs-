@@ -45,9 +45,11 @@ fn run(input: &[u8], operator: &str, support: &str) -> Result<Vec<u8>> {
         "rings" => None,
         "metric" => Some(MetricRadius3::FourWidths),
         "compact-metric" | "cubic-compact-metric" => Some(MetricRadius3::TwoAndAHalfWidths),
+        "cubic-2p25-metric" => Some(MetricRadius3::TwoAndAQuarterWidths),
+        "external" if operator == "field" => None,
         _ => return Err("unknown polynomial support".into()),
     };
-    let cubic = support == "cubic-compact-metric";
+    let cubic = matches!(support, "cubic-compact-metric" | "cubic-2p25-metric");
     let mut reader = Decoder::new(input);
     if reader.take(8)? != b"M2CFFLD1" {
         return Err("unknown field input schema".into());
@@ -103,7 +105,7 @@ fn run(input: &[u8], operator: &str, support: &str) -> Result<Vec<u8>> {
                 &mesh,
                 &moments,
                 &values,
-                MetricRadius3::TwoAndAHalfWidths,
+                metric.ok_or("cubic face curl requires a metric radius")?,
             )?;
             for v in &mut field {
                 for (x, m) in v.iter_mut().zip(mean) {
@@ -136,6 +138,15 @@ fn run(input: &[u8], operator: &str, support: &str) -> Result<Vec<u8>> {
                 divergence,
                 SharedFaceCurl3::POLICY,
                 SharedFaceCurl3::SAMPLING,
+            )
+        }
+        "field" if support == "external" => {
+            let divergence = independent_divergence(&mesh, &values, &linear)?;
+            (
+                values,
+                divergence,
+                "periodic-external-field-divergence-v1",
+                "delivered-b-v1",
             )
         }
         _ => return Err("unknown curl profile".into()),

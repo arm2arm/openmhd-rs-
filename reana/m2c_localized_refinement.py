@@ -26,6 +26,7 @@ CUBIC_LABELS = {
     "point": ("periodic-ls-cubic-point-curl-v1", "a-point-b-point-v1"),
     "shared": ("periodic-shared-face-cubic-curl-v1", "a-point-b-cell-average-v1"),
 }
+CUBIC_SUPPORTS = ("cubic-compact-metric", "cubic-2p25-metric")
 CUBIC_TERMS = ((0, 0, 0), (0, 0, 1), (0, 0, 2), (0, 1, 1), (0, 1, 2),
                (0, 2, 2), (1, 1, 1), (1, 1, 2), (1, 2, 2), (2, 2, 2))
 BACKGROUND = [0.3, -0.2, 0.4]
@@ -129,9 +130,9 @@ def third_polygon_moments(d, e, weights, normals):
 
 def fit_profile(selection, mesh, vertices, groups, exponents, component):
     operator, support = selection["operator"], selection["support"]
-    if operator not in LABELS or support not in ("rings", "metric", "compact-metric", "cubic-compact-metric"):
+    if operator not in LABELS or support not in ("rings", "metric", "compact-metric", *CUBIC_SUPPORTS):
         raise ValueError("unknown periodic curl profile")
-    cubic = support == "cubic-compact-metric"
+    cubic = support in CUBIC_SUPPORTS
     labels = CUBIC_LABELS if cubic else LABELS
     covariance = np.empty((len(mesh["area"]), 3, 3))
     third = np.empty((len(covariance), len(CUBIC_TERMS)), dtype="<f8") if cubic and operator == "shared" else None

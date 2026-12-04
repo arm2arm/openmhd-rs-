@@ -16,6 +16,7 @@ type Result<T> = std::result::Result<T, FitError3>;
 pub enum MetricRadius3 {
     FourWidths,
     TwoAndAHalfWidths,
+    TwoAndAQuarterWidths,
 }
 
 impl MetricRadius3 {
@@ -23,6 +24,7 @@ impl MetricRadius3 {
         match self {
             Self::FourWidths => 4.,
             Self::TwoAndAHalfWidths => 2.5,
+            Self::TwoAndAQuarterWidths => 2.25,
         }
     }
 
@@ -30,6 +32,7 @@ impl MetricRadius3 {
         match self {
             Self::FourWidths => D::dyadic(64, 0),
             Self::TwoAndAHalfWidths => D::dyadic(125, 3),
+            Self::TwoAndAQuarterWidths => D::dyadic(729, 6),
         }
     }
 }
@@ -281,8 +284,7 @@ mod tests {
         OperatorMesh3::from_validated(&g).unwrap()
     }
 
-    #[test]
-    fn compact_periodic_cubic_fit_reproduces_twenty_lifted_coefficients() {
+    fn check_cubic_fit_on_periodic_cube(radius: MetricRadius3) -> MeshFit3 {
         let g = HalfSpaceOracle3::build(
             Domain3 {
                 anchor: [0.; 3],
@@ -297,7 +299,7 @@ mod tests {
         )
         .unwrap();
         let mesh = OperatorMesh3::from_validated(&g).unwrap();
-        let f = MetricSupport3::with_radius(&mesh, MetricRadius3::TwoAndAHalfWidths)
+        let f = MetricSupport3::with_radius(&mesh, radius)
             .unwrap()
             .fit_cubic(0)
             .unwrap();
@@ -340,6 +342,25 @@ mod tests {
                 .quadratic_gradient_rate(&vec![[0.; 3]; data.len()], 0.)
                 .is_err()
         );
+        f
+    }
+
+    #[test]
+    fn compact_periodic_cubic_fit_reproduces_twenty_lifted_coefficients() {
+        check_cubic_fit_on_periodic_cube(MetricRadius3::TwoAndAHalfWidths);
+    }
+
+    #[test]
+    fn two_and_a_quarter_widths_preserve_cubic_reproduction_and_image_order() {
+        let f = check_cubic_fit_on_periodic_cube(MetricRadius3::TwoAndAQuarterWidths);
+        let expected = (-2i64..=2).flat_map(|x| {
+            (-2i64..=2).flat_map(move |y| {
+                (-2i64..=2).filter_map(move |z| {
+                    (16 * (x * x + y * y + z * z) < 81).then_some(Image3([x, y, z]))
+                })
+            })
+        });
+        assert!(f.fit.samples().iter().map(|s| s.key.image).eq(expected));
     }
 
     #[test]
