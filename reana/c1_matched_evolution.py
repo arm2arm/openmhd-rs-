@@ -75,7 +75,13 @@ def run_rust(workspace, inputs, csv_body, header, ids, masses, protocol, selecti
     write(workspace / "initial.csv", csv_body)
     epochs = "".join(f"{a:.17g}\n" for a in protocol["scale_factors"])
     write(Path("epochs.txt"), epochs.encode("ascii"))
-    command = ["./cosmology-box", "--threads", str(selection["cpus"]), "initial.csv", str(header["box_length"]),
+    profile = selection.get("force_profile")
+    switches = []
+    if profile is not None:
+        if profile != protocol["force_profile"] or profile["name"] != "gaussian-split-v1":
+            raise ValueError("different registered cosmology force profile")
+        switches = ["--gaussian-split", str(profile["softening_comoving_mpc_over_h"])]
+    command = ["./cosmology-box", "--threads", str(selection["cpus"]), *switches, "initial.csv", str(header["box_length"]),
                str(selection["mesh"]), *(str(header[k]) for k in (
                    "omega_m", "hubble_today", "gravitational_constant", "scale_factor"
                )), str(selection["max_log_step"]), str(Path("epochs.txt").resolve()), "output"]
