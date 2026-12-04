@@ -1,0 +1,182 @@
+{
+  "anchor": {
+    "caps": [
+      0.00125,
+      0.000625
+    ],
+    "fine_review": {
+      "bytes": 4296,
+      "sha256": "eb05ffbf58c9c8c28424801d1279da1895879374c364f92d5c6a38b77f29cb25"
+    },
+    "matched_box_acceptance": false,
+    "new_job": "418",
+    "old_job": "407",
+    "position_max_over_softening": 1.509364626882866,
+    "position_rms_over_softening": 0.015941424506035064,
+    "prior_review": {
+      "bytes": 8708,
+      "sha256": "cc845aee2af9718699d73780bb9fffdedd3b8caa99e659a050aebf9765941b1b"
+    },
+    "relative_velocity_rms": 0.0031424054833479207,
+    "schema": "openmhd-c1-nonlinear-timestep-diagnostic-v1",
+    "velocity_max": 159.4183622937316,
+    "velocity_rms": 1.539049611402056
+  },
+  "array_id": "416",
+  "body_manifest": {
+    "bytes": 3491,
+    "sha256": "0945e5357b97c2d98990f81c717ad2bdb457ec7458da3270f2c83166d5d567f0"
+  },
+  "cases": [
+    {
+      "argv": [
+        "source/target/release/examples/cosmology-box",
+        "--threads",
+        "8",
+        "--gaussian-split-tsc",
+        "0.01",
+        "start.csv",
+        "100.0",
+        "512",
+        "0.308",
+        "100.0",
+        "43.0187083681447",
+        "0.5946035575013605",
+        "0.000625",
+        "cases/0/epochs.txt",
+        "cases/0/output"
+      ],
+      "array_id": "416",
+      "binary": {
+        "bytes": 1308384,
+        "sha256": "ea1bdb44e3b7ff094f9eab1f2ef8438ce246abeb3ae02da22c9d618407a4e48a"
+      },
+      "index": 0,
+      "job_id": "418",
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "outputs": {
+        "configuration.txt": {
+          "bytes": 276,
+          "sha256": "a3d263f3f4a455b217df80510b7335148826b1985285d480133bac9d3c8892cf"
+        },
+        "particles-0000.csv": {
+          "bytes": 60197684,
+          "sha256": "82969c49e9f331847f6540ebc8717d0778d3863dedf3d064663d3da6c0dbef15"
+        },
+        "particles-0001.csv": {
+          "bytes": 60197650,
+          "sha256": "222f5e71abe5b62c2eeafcecd0cea91eb9a62182cfa13580e9d06f75ca765dc8"
+        },
+        "snapshots.csv": {
+          "bytes": 137,
+          "sha256": "6d5051ed5a37c2c7fd0f6c6995993304d86505615e2488c72662e8ee6cc336e3"
+        }
+      },
+      "plan": {
+        "bytes": 2170,
+        "sha256": "7ba7f815b3c9835303eb58ff4047a3fabf5717a3b28b5bf2d231b8d94ef0f34a"
+      },
+      "returncode": 0,
+      "seconds": 683.9556930420222,
+      "source_revision": "96536cb27ce3b1d3f208e1db9debbfc76671ae5c",
+      "start": {
+        "bytes": 60197684,
+        "sha256": "82969c49e9f331847f6540ebc8717d0778d3863dedf3d064663d3da6c0dbef15"
+      },
+      "usage": {
+        "max_rss_kib": 7557516,
+        "system_seconds": 167.249938,
+        "user_seconds": 1387.926136
+      }
+    },
+    {
+      "argv": [
+        "source/target/release/examples/cosmology-box",
+        "--threads",
+        "8",
+        "--gaussian-split-tsc",
+        "0.01",
+        "start.csv",
+        "100.0",
+        "512",
+        "0.308",
+        "100.0",
+        "43.0187083681447",
+        "0.5946035575013605",
+        "0.0003125",
+        "cases/1/epochs.txt",
+        "cases/1/output"
+      ],
+      "array_id": "416",
+      "binary": {
+        "bytes": 1308384,
+        "sha256": "ea1bdb44e3b7ff094f9eab1f2ef8438ce246abeb3ae02da22c9d618407a4e48a"
+      },
+      "index": 1,
+      "job_id": "416",
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "outputs": {
+        "configuration.txt": {
+          "bytes": 276,
+          "sha256": "bb2f4c53688e3172d0bbd7732de61dc65df63152085559e23dc19a427a19325e"
+        },
+        "particles-0000.csv": {
+          "bytes": 60197684,
+          "sha256": "82969c49e9f331847f6540ebc8717d0778d3863dedf3d064663d3da6c0dbef15"
+        },
+        "particles-0001.csv": {
+          "bytes": 60197654,
+          "sha256": "825a673913bef4348800477cf0cb65a777337eb20896259eb4ffde6a06b00258"
+        },
+        "snapshots.csv": {
+          "bytes": 137,
+          "sha256": "d05639ebb7c62fa31d154476868886bb91338df566b80e8abdda85edadf06afd"
+        }
+      },
+      "plan": {
+        "bytes": 2170,
+        "sha256": "7ba7f815b3c9835303eb58ff4047a3fabf5717a3b28b5bf2d231b8d94ef0f34a"
+      },
+      "returncode": 0,
+      "seconds": 1319.552033127984,
+      "source_revision": "96536cb27ce3b1d3f208e1db9debbfc76671ae5c",
+      "start": {
+        "bytes": 60197684,
+        "sha256": "82969c49e9f331847f6540ebc8717d0778d3863dedf3d064663d3da6c0dbef15"
+      },
+      "usage": {
+        "max_rss_kib": 7557544,
+        "system_seconds": 321.226339,
+        "user_seconds": 2673.603525
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "caps": [
+        0.000625,
+        0.0003125
+      ],
+      "position_max_over_softening": 0.21899962712923832,
+      "position_rms_over_softening": 0.002078725518853157,
+      "relative_velocity_rms": 0.0005504117359477694,
+      "velocity_max": 39.33491574713959,
+      "velocity_rms": 0.2695759652951305
+    }
+  ],
+  "matched_box_acceptance": false,
+  "plan": {
+    "bytes": 2170,
+    "sha256": "7ba7f815b3c9835303eb58ff4047a3fabf5717a3b28b5bf2d231b8d94ef0f34a"
+  },
+  "plan_revision": "98fcd29d51aedba80d1046b59fc526d8f4d6d7db",
+  "review": "417",
+  "schema": "openmhd-c1-nonlinear-timestep-diagnostic-v1",
+  "solver_revision": "96536cb27ce3b1d3f208e1db9debbfc76671ae5c"
+}

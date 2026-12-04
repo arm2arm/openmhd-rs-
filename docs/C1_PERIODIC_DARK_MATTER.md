@@ -387,9 +387,9 @@ common nonlinear Rust snapshot and refines the timestep at fixed force
 resolution.
 [Three epoch reports and original workflow identities](../tests/reference/c1_periodic_dark_matter/6542b4e3b/matched-box64-slurm/verification.json).
 
-All four short diagnostic runs restored byte-identical initial snapshots
-at $a=0.5946035575$ and landed at $a=0.6060090340$ after 2, 4, 8 and
-16 steps. They used the same $512^3$ force mesh and comoving softening.
+All six short diagnostic runs restored byte-identical initial snapshots
+at $a=0.5946035575$ and landed at $a=0.6060090340$ after 2, 4, 8, 16, 31
+and 61 steps. They used the same $512^3$ force mesh and comoving softening.
 The position differences use the periodic minimum image. The velocity
 differences are normalized by the finer run's peculiar velocity RMS.
 
@@ -398,15 +398,17 @@ differences are normalized by the finer run's peculiar velocity RMS.
 | $0.01$ and $0.005$ | 0.4020 | 11.18 | 6.61% |
 | $0.005$ and $0.0025$ | 0.2556 | 9.85 | 4.34% |
 | $0.0025$ and $0.00125$ | 0.0905 | 4.03 | 1.60% |
+| $0.00125$ and $0.000625$ | 0.0159 | 1.51 | 0.314% |
+| $0.000625$ and $0.0003125$ | 0.00208 | 0.219 | 0.0550% |
 
-These are local differences at one nonlinear epoch. The finest pair
-still differs by four softening lengths for individual particles.
-The follow-up holds the same state and force calculation fixed and
-uses caps $0.000625$ and $0.0003125$. The full matched-box qualification
-requires the power and halo checks above.
+These differences measure convergence over one nonlinear interval.
+The finer comparison uses the original 16-step endpoint and verifies
+the start state, executable and endpoint hashes across both campaigns.
+Matched-box qualification requires the power and halo checks above.
 [Initial diagnostic plan](../benchmarks/cosmology/c1_box64_nonlinear_timestep.json) ·
 [Four completed runs and their independent endpoint reduction](../tests/reference/c1_periodic_dark_matter/96536cb/timestep-slurm.json) ·
-[Finer diagnostic plan](../benchmarks/cosmology/c1_box64_nonlinear_timestep_fine.json).
+[Finer diagnostic plan](../benchmarks/cosmology/c1_box64_nonlinear_timestep_fine.json) ·
+[Finer runs and endpoint comparison](../tests/reference/c1_periodic_dark_matter/96536cb/timestep-fine-slurm.json).
 
 ### Measured Rust refinement
 
