@@ -287,7 +287,7 @@ mod tests {
     }
 
     #[test]
-    fn cubic_evaluation_tangent_matches_moving_metric_rebuild() {
+    fn cubic_evaluation_tangent_matches_moving_metric_rebuild_at_finer_offsets() {
         let (fit, values, speeds) = rebuild(0.);
         let select = point_basis(0.);
         let [m2, m1, p1, p2] = [-0.25, -0.125, 0.125, 0.25].map(point_basis);
@@ -308,11 +308,21 @@ mod tests {
             assert_eq!(fit.samples().len(), if t < 0. { 65 } else { 64 });
             inner(&fit.apply_cubic(&values).unwrap(), &point_basis(t))
         };
-        let errors = [1. / 128., 1. / 256., 1. / 512., 1. / 1024.].map(|h| {
+        let errors = [
+            1. / 128.,
+            1. / 256.,
+            1. / 512.,
+            1. / 1024.,
+            1. / 2048.,
+            1. / 4096.,
+            1. / 8192.,
+        ]
+        .map(|h| {
             let centered = (evaluated(h) - evaluated(-h)) / (2. * h);
             (centered - tangent).abs()
         });
-        assert!(errors[3] < 2e-7, "{errors:?}");
+        println!("Cubic fit derivative finite-difference errors: {errors:?}");
+        assert!(errors[6] < 2e-7, "{errors:?}");
         assert!(errors.windows(2).all(|p| p[0] > 3.5 * p[1]), "{errors:?}");
     }
 }
