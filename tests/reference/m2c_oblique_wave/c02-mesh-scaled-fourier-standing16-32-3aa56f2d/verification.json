@@ -1,0 +1,105 @@
+{
+  "executable": "f327029907173b108f8c49b7955717b1b76cefeb0ad0ba3bd6f841c59f7bdc42",
+  "full_standing_ladder_passed": false,
+  "retained_sources": {
+    "native.sbatch": {
+      "bytes": 1415,
+      "sha256": "b4e2f329a767993240ccabb25f1aab419e25c4eb67a1713c299f0749d197f871"
+    },
+    "review.sbatch": {
+      "bytes": 1053,
+      "sha256": "a8b2c14dd570b981bf370c2247091e1eb3c98931cefb1f960cc822553403d290"
+    },
+    "review_period.py": {
+      "bytes": 2998,
+      "sha256": "f5e5b9b7047c23fa843279173e18894a560e57a5aab5d131c943a27cbb591242"
+    },
+    "run_timed.py": {
+      "bytes": 678,
+      "sha256": "dda4ef5436b6173f00875b7400e3d4e6ae8514ad970f6a864d1a4391f2c45bc2"
+    },
+    "standing16-review.json": {
+      "bytes": 5747,
+      "sha256": "85e23539847056fefeaff1252f5b61f7feec004d5a70706bc233d732ce1f35f1"
+    },
+    "standing32-case.json": {
+      "bytes": 878,
+      "sha256": "6cdbf599c7b1d077d264c63a867f3ba3b858880b86da15491e3248e74d27ec9b"
+    },
+    "standing32-prior.json": {
+      "bytes": 325,
+      "sha256": "c078ecc316662883f77d507967a2b1116be3535f0fe092015e1a2ee78cd633e1"
+    }
+  },
+  "schema": "openmhd-c02-fourier-standing16-32-v1",
+  "standing16": {
+    "backend": "Newton login",
+    "checks": {
+      "gas_budgets": true,
+      "gcl": true,
+      "mean_field": true,
+      "positive_stages": true,
+      "projection": true,
+      "quadratic_face_coverage": true
+    },
+    "final_step": 257,
+    "inputs_manifest": {
+      "bytes": 36412,
+      "sha256": "b021601b78c06c1099e622cba8acc3c73bbe8b276f19619e985f192370d55cf2"
+    },
+    "lightweight_control_wall_limit_seconds": 120,
+    "magnetic_error_relative": 0.16994163830351913,
+    "magnetic_phase_radians": -0.014709271883288473,
+    "native_elapsed_seconds": 37.457787585037295,
+    "native_finish_utc": "2026-12-04 19:57:14 UTC",
+    "native_start_utc": "2026-12-04 19:56:37 UTC",
+    "passing": true,
+    "peak_rss_kib": 142944,
+    "phase_and_field_change": {
+      "magnetic_L1_relative": 2.220446049250313e-16,
+      "magnetic_phase_radians": -2.237793284010081e-16
+    },
+    "raw_archive": {
+      "bytes": 1432519,
+      "sha256": "e7e433a3d05db80123d2bf55e510e8eef0e97dc87e39c756cb7fa3922457f023"
+    },
+    "stage_count": 514
+  },
+  "standing32": {
+    "canary": {
+      "accepted_timesteps": 4,
+      "conjugate_gradient_iterations": 0,
+      "maximum_sparse_residual": 5.591136583013472e-16,
+      "native_sha256": "9c150dd016573e3899db1ae8184a6d8b344bb1d4a3c27111f7a06a4005832327",
+      "passed": true,
+      "resource_measurement": {
+        "elapsed_seconds": 11.923379387997556,
+        "peak_rss_kib": 1109980,
+        "returncode": 0
+      },
+      "stage_count": 8
+    },
+    "child_wall_seconds": 28800,
+    "independent_review_acquired": false,
+    "native_cpus": 4,
+    "native_job_id": "496",
+    "native_memory_mib": 16384,
+    "native_output_acquired": false,
+    "native_reason_at_submission": "(Priority)",
+    "native_state_at_submission": "PENDING",
+    "native_wall_seconds": 28980,
+    "review_cpus": 4,
+    "review_job_id": "497",
+    "review_memory_mib": 16384,
+    "review_wall_seconds": 3600,
+    "reviewer_dependency": "afterok:496",
+    "staged_packet": {
+      "bytes": 1103995,
+      "sha256": "c1fb7ea3cef0a6ea015152c1417961e9f1ef98cc95766230aafd59af2b0567dc"
+    },
+    "submission_utc": "2026-12-04 20:00:24 UTC",
+    "verified_input_manifest_sha256": "72c5f82f405839d93f34e50db8d13e0250b966d00abb3fcdad04db6d02606b7b"
+  },
+  "tested_source": "3aa56f2d821b0a2bed656237b90f38c1c6e2e3f8",
+  "whole_C02": false
+}

@@ -901,6 +901,14 @@ completed four $16^3$ steps with eight checked stages and no
 conjugate-gradient iterations. The new $64^3$ timing remains pending.
 [Corrected launch and timing checks](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-fourier-3aa56f2d-portable-timing/verification.json).
 
+The new binary completed the $16^3$ fixed standing period in 37.46
+seconds on the Newton login host. Independent review passed all 514
+stages and reproduced the published magnetic error and phase to within
+$2.3\times10^{-16}$. The four-step $32^3$ test also used zero
+conjugate-gradient iterations. Slurm job 496 runs the full $32^3$
+period, and job 497 reviews its completed output separately.
+[Standing-wave review and job receipts](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-fourier-standing16-32-3aa56f2d/verification.json).
+
 ### Fixed jittered continuation
 
 On the fixed jittered $64^3$ mesh, both waves reached the first checkpoint

@@ -1,0 +1,25 @@
+{
+  "args": [
+    "evolve-compact-cell-averages-mesh-scaled-residual-v1",
+    "standing",
+    "catalog.txt",
+    "4",
+    "512"
+  ],
+  "binary": "f327029907173b108f8c49b7955717b1b76cefeb0ad0ba3bd6f841c59f7bdc42",
+  "build": "newton-login-cea218ce83ebf39b42b1b522847ecf071036160ad2d6f833210f4f1461354b6e",
+  "cap_count": 512,
+  "catalog_receipt_sha256": "221c69e25268ae1f6616ead3e0d1e52a81782e37b9cbb6b1644e4cbe6aa227b9",
+  "catalog_sha256": "63343a77a3ace05a80a915a5a88d27e21b0431c76f26fe535106cfcf77693162",
+  "face_reconstruction": "compact-cell-averages-mesh-scaled-residual-v1",
+  "memory": "16Gi",
+  "mesh": "regular",
+  "motion": "fixed",
+  "n": 32,
+  "program": "m2c-alfven",
+  "runner": "dda4ef5436b6173f00875b7400e3d4e6ae8514ad970f6a864d1a4391f2c45bc2",
+  "seconds": 28800,
+  "source": "3aa56f2d821b0a2bed656237b90f38c1c6e2e3f8",
+  "threads": 4,
+  "wave": "standing"
+}
