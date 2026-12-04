@@ -1834,6 +1834,10 @@ restart test module needed the face-reconstruction enum import. The
 test import was corrected for a fresh build. [Original build and passing
 Python reader receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-face-build-334949d749/verification.json).
 
+The second build reached the example and exposed an omitted dispatch
+arm for the induction-rate label. The resolved-face profile now has
+its own diagnostic label. [Second build receipt](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-face-build-8896d45ef3/verification.json).
+
 The coupled build passed the three exact controls, including first-step
 restart and the original Cartesian root. The independent physical reader
 passed its import and rejects a trajectory that loses the deformation

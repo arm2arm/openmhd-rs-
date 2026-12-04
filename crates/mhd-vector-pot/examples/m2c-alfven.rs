@@ -372,6 +372,9 @@ fn induction_rates(
             baseline = sim.induction_rate_diagnostics()?;
             let schema = match sim.face_reconstruction() {
                 FaceReconstruction3::LimitedLinear => "m2c-oblique-induction-rates-v1",
+                FaceReconstruction3::LimitedLinearResolvedFaces => {
+                    "m2c-oblique-induction-resolved-face-rates-v1"
+                }
                 FaceReconstruction3::QuadraticCellAverages => {
                     "m2c-oblique-induction-quadratic-cell-averages-v1"
                 }

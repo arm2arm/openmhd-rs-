@@ -1,0 +1,98 @@
+{
+  "build": {
+    "commands": [
+      {
+        "argv": [
+          "cargo",
+          "fmt",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "returncode": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "argv": [
+          "cargo",
+          "clippy",
+          "--workspace",
+          "--all-targets",
+          "--all-features",
+          "--locked",
+          "--offline",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "returncode": 101,
+        "sha256": "27b8d62cffbe40d7516f39ec0f0542f1d85b87559e72d0e5885eaaed66bd0196"
+      }
+    ],
+    "lock": "e7d0dedfd8348f15bf8e6d182a3fa2b7c857e8377d80900a986047d4de498c26",
+    "programs": {},
+    "runtime": "45b06b71bd2e3f2040728f5b91c62f02e570bc298061824c4d288eb85fca77f3",
+    "source": "8896d45ef3d54f5edaf2d9664fde415a3febb61b",
+    "vendor": "a92a8b20d770bbcbaf025e84c70beea43032fb8752e0e622c572aad940f0b5de"
+  },
+  "evidence": {
+    "bytes": 21938,
+    "members": {
+      "failed-outputs/build-0.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "failed-outputs/build-1.log": {
+        "bytes": 4858,
+        "sha256": "27b8d62cffbe40d7516f39ec0f0542f1d85b87559e72d0e5885eaaed66bd0196"
+      },
+      "failed-outputs/build.json": {
+        "bytes": 904,
+        "sha256": "973459b1072010a5d97b0ea72bbf5c7061af162b08a0b93b2de57104470a44c4"
+      },
+      "failed-outputs/runtime.json": {
+        "bytes": 2256,
+        "sha256": "45b06b71bd2e3f2040728f5b91c62f02e570bc298061824c4d288eb85fca77f3"
+      },
+      "plan.json": {
+        "bytes": 2515,
+        "sha256": "b361bc93fdda8df750ccffbeebd813b92eed5684caa7f459f6f08ffbf181f5e2"
+      },
+      "reader/verified.json": {
+        "bytes": 3711,
+        "sha256": "b44c306805022b25fe3da70ccffeeca64b49131f5e2c74bc2c40511b5ddb1fcc"
+      },
+      "stage/reana.yaml": {
+        "bytes": 1901,
+        "sha256": "0988b14ce00b7c43a9ac2de985f43707bd3b1b96fca348f3ae6535edcece474c"
+      },
+      "stage/snapshot.json": {
+        "bytes": 35518,
+        "sha256": "716c5b63c1968adf326298f6b37ad04d8d1c39c28ac8caf2bf5ecf0c00cece98"
+      },
+      "state/inputs.json": {
+        "bytes": 3773,
+        "sha256": "be6cad734e523c6c8690952f9123d70c6828778ae81ea37631b1a883aa3668ce"
+      },
+      "state/terminal.json": {
+        "bytes": 191,
+        "sha256": "1f868204cf0fca03782da1188b0f2f4920c012c4badcc68406ebef186a4a861d"
+      },
+      "state/verified-start.json": {
+        "bytes": 327,
+        "sha256": "414477af451928bceb6cec8ea222161142eb161c37603db3170fd86926775f48"
+      }
+    },
+    "name": "evidence.tar.gz",
+    "sha256": "4a6e6cbf8c5110854116bed0785e8cbcb8d069844e7a052e9da0053f3a270f8b"
+  },
+  "source": "8896d45ef3d54f5edaf2d9664fde415a3febb61b",
+  "test_methods_executed": 0,
+  "workflow": {
+    "id": "4cb654e8-a252-4ed2-8ac5-767f6f261325",
+    "name": "openmhd-c02-event-build-8896d45ef3",
+    "status": "failed",
+    "version": 1,
+    "workflow": "openmhd-c02-event-build-8896d45ef3.1"
+  }
+}
