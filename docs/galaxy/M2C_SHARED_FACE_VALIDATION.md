@@ -155,6 +155,19 @@ Repeat the two point and two shared-face ladders on the original six frozen refe
 
 ### Divergence response on the analytic samples
 
-Evaluate the three original divergence operators on each frozen analytic field with its imposed mean. Use both the centroid values and the integrated cell averages. The diagnostic recomputes the original arithmetic-face flux from the same words. In each comparison add a prescribed displacement $B_{m scale}\sin(2\pi x)/4$ to the first field component using each cell's centroid abscissa $x$. Subtract the volume-weighted mean of these increments. This defines a known perturbation of the discrete field samples.
+Evaluate the three original divergence operators on each frozen analytic field with its imposed mean. Use both the centroid values and the integrated cell averages. The diagnostic recomputes the original arithmetic-face flux from the same words. In each comparison add a prescribed displacement $B_{
+m scale}\sin(2\pi x)/4$ to the first field component using each cell's centroid abscissa $x$. Subtract the volume-weighted mean of these increments. This defines a known perturbation of the discrete field samples.
 
-Measure each operator's difference from its own analytic-field diagnostic, including the limiter's response to the injected sample. Require gain between 0.5 and 1.5 and volume-weighted correlation at least 0.75 against $2\pi B_{m scale}\cos(2\pi x)/4$. Use the exact same input geometry for the base and perturbed data. The twelve independent comparisons report the analytic RMS and the signed response. The existing verdicts retain their original definitions.
+Measure each operator's difference from its own analytic-field diagnostic, including the limiter's response to the injected sample. Require gain between 0.5 and 1.5 and volume-weighted correlation at least 0.75 against $2\pi B_{
+m scale}\cos(2\pi x)/4$. Use the exact same input geometry for the base and perturbed data. The twelve independent comparisons report the analytic RMS and the signed response. The existing verdicts retain their original definitions.
+
+All twelve REANA comparisons passed the sensitivity test. Across the 36 operator responses, the measured gains ranged from 0.903 to 1.024 and the smallest correlation was 0.985. Each of the twelve analytic-field RMS sequences increased from $8^3$ to $16^3$. This increase occurs when the diagnostic is applied directly to the reference samples, including the cell averages used to assess the shared-face curl. The independent reduction reproduced the metrics from the returned arrays and exactly matched the earlier arithmetic-face samples. [All three operators, both samplings, and the injected-mode responses](../../tests/reference/m2c_shared_face_localized/all-analytic-divergence/verification.json) · [Raw arrays and workflow receipts](../../tests/reference/m2c_shared_face_localized/all-analytic-divergence/original-three-operator-response.tar.gz).
+
+| Potential with analytic cell averages | Divergence operator | RMS at 8³ | RMS at 16³ | RMS at 32³ |
+| --- | --- | ---: | ---: | ---: |
+| xy | Cell least squares | 0.56543 | 1.06809 | 0.88676 |
+| xy | Arithmetic face | 0.62302 | 1.20208 | 1.09131 |
+| xy | Limited face | 0.86019 | 1.41823 | 0.93308 |
+| xyz | Cell least squares | 0.18584 | 0.24733 | 0.22541 |
+| xyz | Arithmetic face | 0.20204 | 0.29117 | 0.29142 |
+| xyz | Limited face | 0.28282 | 0.35881 | 0.24602 |
