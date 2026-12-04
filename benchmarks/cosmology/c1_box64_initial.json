@@ -1,0 +1,14 @@
+{
+  "schema": "openmhd-c1-box64-initial-v1",
+  "base_parameter_file": "benchmarks/cosmology/gadget_c1_box32.txt",
+  "gadget_commit": "c64a4a2dd3c95fc97f3c1efb4b7287599ea9ea4b",
+  "overrides": {"BoxSize": "100.0", "NSample": "64", "GridSize": "64"},
+  "geometry": {
+    "particles": 262144,
+    "scale_factor": 0.015625,
+    "box_length": 100.0,
+    "parameter_file": "gadget_c1_box64.txt"
+  },
+  "resources": {"cpus": 1, "memory": "4Gi", "seconds": 600},
+  "milestone_qualification": false
+}

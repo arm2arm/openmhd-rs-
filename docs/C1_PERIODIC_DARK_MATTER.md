@@ -170,6 +170,13 @@ The original matched-box verdict remains open for power agreement and
 resolved halo counts. [All 21 native snapshots, independent reductions
 and verdict](../tests/reference/c1_periodic_dark_matter/3ebd072099/matched-box32/verification.json).
 
+A $64^3$ initial-condition study uses a $100\,\mathrm{Mpc}/h$ box, the same
+comoving particle spacing and mass resolution, and eight times the volume.
+It uses the same GADGET-4 generator, cosmological parameters and seed. The
+registered halo counts require an evolved matched comparison. Initial
+generation has its own particle inventory, mass and unit checks.
+[Larger-box initial configuration](../benchmarks/cosmology/c1_box64_initial.json).
+
 ### Early growth comparison
 
 Use the same initial particle words to measure where the discrepancy starts.
