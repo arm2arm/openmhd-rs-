@@ -5,6 +5,7 @@ use super::{
     D, Result, exact_image,
     inventory::{PlaneDecision3, owner_plane_inventory3},
 };
+pub use crate::three_d::oracle::indexed::KineticPeriodicIndex3;
 use crate::three_d::{
     Boundary3, BoundaryPatch3, Domain3, Generator3, GeometryError3, Image3, Vec3,
     clip::{self, Budget, Halfspace, Vertex},
@@ -420,6 +421,125 @@ impl KineticCell3<'_> {
 mod tests {
     use super::*;
     use galaxy_types::EntityId;
+
+    fn generator(counter: u64, position: Vec3) -> Generator3 {
+        Generator3 {
+            id: CellId::new(EntityId::new(1, counter)),
+            position,
+            winding: Image3::ZERO,
+        }
+    }
+
+    fn unit_box(boundary: Boundary3) -> Domain3 {
+        Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary,
+        }
+    }
+
+    fn clipped_box_path(half_widths: Vec3, peer: Generator3, speed: Vec3) -> KineticCellPath3 {
+        let mut sites = vec![generator(1, [0.5; 3])];
+        for (axis, half_width) in half_widths.into_iter().enumerate() {
+            for sign in [-1., 1.] {
+                let mut position = [0.5; 3];
+                position[axis] += sign * 2. * half_width;
+                sites.push(generator(sites.len() as u64 + 1, position));
+            }
+        }
+        sites.push(peer);
+        let mut velocities = [[0.; 3]; 8];
+        velocities[7] = speed;
+        KineticCellPath3::new(
+            unit_box(Boundary3::Bounded),
+            [0.; 3],
+            &sites,
+            &velocities,
+            sites[0].id,
+            1.,
+            32,
+        )
+        .unwrap()
+    }
+
+    #[test]
+    fn fixed_supports_certify_a_tilting_bounded_face() {
+        let sites = [
+            generator(1, [0.25, 0.5, 0.5]),
+            generator(2, [0.75, 0.5, 0.5]),
+        ];
+        for site in sites {
+            let path = KineticCellPath3::new(
+                unit_box(Boundary3::Bounded),
+                [0.; 3],
+                &sites,
+                &[[0.; 3], [0., 0.125, -0.125]],
+                site.id,
+                1.,
+                7,
+            )
+            .unwrap();
+            assert!(path.certifies_fixed_vertex_supports().unwrap());
+        }
+    }
+
+    #[test]
+    fn fixed_supports_allow_persistent_periodic_vertex_contacts() {
+        let site = Generator3 {
+            winding: Image3([3, -2, 1]),
+            ..generator(1, [0.25, 0.5, 0.75])
+        };
+        let path = KineticCellPath3::new(
+            unit_box(Boundary3::Periodic),
+            [0.; 3],
+            &[site],
+            &[[2., -1., 0.5]],
+            site.id,
+            1.,
+            512,
+        )
+        .unwrap();
+        let corner = OwnerConstraint3::Neighbour(site.id, Image3([1, 1, 1]));
+        let initial = path.at(0, 0).unwrap();
+        assert_eq!(initial.contact(corner).unwrap().dimension(), Some(0));
+        assert!(path.certifies_fixed_vertex_supports().unwrap());
+    }
+
+    #[test]
+    fn fixed_supports_reject_an_interior_transient_face() {
+        let peer = generator(8, [0.625, 0.625, 0.125]);
+        let path = clipped_box_path([0.125; 3], peer, [0., 0., 0.75]);
+        let face = OwnerConstraint3::Neighbour(peer.id, Image3::ZERO);
+        for (tag, dimension) in [None, Some(2), None].into_iter().enumerate() {
+            let cell = path.at(tag as u64, 1).unwrap();
+            assert_eq!(cell.contact(face).unwrap().dimension(), dimension);
+        }
+        assert!(!path.certifies_fixed_vertex_supports().unwrap());
+    }
+
+    #[test]
+    fn fixed_supports_detect_an_interior_tangent_contact() {
+        let peer = generator(8, [0.75, 0.625, 0.5625]);
+        let path = clipped_box_path([0.09375, 0.0625, 0.125], peer, [0., 0., 0.125]);
+        let face = OwnerConstraint3::Neighbour(peer.id, Image3::ZERO);
+        for (tag, dimension) in [None, Some(0), None].into_iter().enumerate() {
+            let cell = path.at(tag as u64, 1).unwrap();
+            assert_eq!(cell.contact(face).unwrap().dimension(), dimension);
+        }
+        assert!(!path.certifies_fixed_vertex_supports().unwrap());
+    }
+
+    #[test]
+    fn fixed_supports_reject_an_initial_contact_that_opens() {
+        let peer = generator(8, [0.75, 0.75, 0.5]);
+        let path = clipped_box_path([0.125; 3], peer, [-0.125, 0., 0.]);
+        let face = OwnerConstraint3::Neighbour(peer.id, Image3::ZERO);
+        for (tag, dimension) in [Some(1), Some(2)].into_iter().enumerate() {
+            let cell = path.at(tag as u64, 0).unwrap();
+            assert_eq!(cell.contact(face).unwrap().dimension(), dimension);
+        }
+        assert!(!path.certifies_fixed_vertex_supports().unwrap());
+    }
 
     #[test]
     fn target_keeps_sub_ulp_drift_in_its_exact_homogeneous_vertices() {

@@ -1,0 +1,500 @@
+{
+  "archive": {
+    "bytes": 1987799,
+    "members": {
+      "build/outputs/outputs/kinetic/build-0.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "build/outputs/outputs/kinetic/build-1.log": {
+        "bytes": 3538,
+        "sha256": "8223250191a350360025b0fa711cee8fff294021db626f90bbfba3f2bbd93ef3"
+      },
+      "build/outputs/outputs/kinetic/build-2.log": {
+        "bytes": 29340,
+        "sha256": "3ede8104edcb50135fa818f25ce00f64c62ffe2be3a5dfff080a55e25672ef71"
+      },
+      "build/outputs/outputs/kinetic/build-3.log": {
+        "bytes": 29478,
+        "sha256": "7696e2fd58dbfa3ab933cdb81813dc1325e2f089fc18091c4360d2a2a2da5798"
+      },
+      "build/outputs/outputs/kinetic/build.json": {
+        "bytes": 6085,
+        "sha256": "6c08383814f186f7af312dcfdac3b8c7a181de2d86ec0cb1bbb7ef0901284bb6"
+      },
+      "build/outputs/outputs/kinetic/kinetic-contact3.gz": {
+        "bytes": 427946,
+        "sha256": "9b245e20f9195f1df4fe2db8f752c327b9be475b03a5b8821a9af621ee80b73c"
+      },
+      "build/outputs/outputs/kinetic/kinetic_contact3.gz": {
+        "bytes": 601521,
+        "sha256": "592aecd0d7b62cf23c322c1651f6b4452ff1ddb548620f21d3d78c2b1e8f126c"
+      },
+      "build/outputs/outputs/kinetic/moving_mesh.gz": {
+        "bytes": 937554,
+        "sha256": "5e5187239dcbea563f5d0cbc51acaa6d50d5f59a8c9eb270efb21e7c64366da5"
+      },
+      "build/outputs/outputs/runtime.json": {
+        "bytes": 2257,
+        "sha256": "671bb15b04a27f79961af418eb80e89806d2205988e645e84e25dbd8e6475b16"
+      },
+      "build/plan.json": {
+        "bytes": 2319,
+        "sha256": "83c7cdd6e2fffb040284af7a871aa642acd4826a57593ba74f7ce71092e7dd00"
+      },
+      "build/stage/reana.yaml": {
+        "bytes": 1828,
+        "sha256": "9ebe31d134b39c2ca82b19ad769e80cb479e2d299bcc300a8d069461993349e8"
+      },
+      "build/state/inputs.json": {
+        "bytes": 3486,
+        "sha256": "c6aacf5e6dc7b85cd2c67f298198bd169e84b28606704768bf0c75b1b12af769"
+      },
+      "build/state/result.json": {
+        "bytes": 1634,
+        "sha256": "2bfb0c85b01acedc154eb442b22d6d84dd2f232ffc259b9d08015dd5232ecc55"
+      },
+      "build/state/terminal.json": {
+        "bytes": 197,
+        "sha256": "19552d18655e9a9dc8a4a3bd93a9d705ac6079e80fb9d69930670f1d0403a93d"
+      },
+      "build/state/verified-start.json": {
+        "bytes": 328,
+        "sha256": "16d864de057737eb0a4044d0bf7e4e98234a550699d55edef4034923d55704f1"
+      },
+      "build/verified.json": {
+        "bytes": 8083,
+        "sha256": "0e4018b02daa7a7e995886d048676bfab1c56232ae9d5c3b9677f386262d58cc"
+      },
+      "controls/allocation-continuation.json": {
+        "bytes": 8464,
+        "sha256": "dc443abbf1c5e14129a0eea3f0b577c63cf25e70f0a9097c23d44773f879076d"
+      },
+      "controls/fixed_supports_allow_persistent_periodic_vertex_contacts/allocation-continuation/after-start.json": {
+        "bytes": 267,
+        "sha256": "761c41e96f2f3a0e267e776cc8cbf170607275fe4bdc76b9b745b19a0bd9612b"
+      },
+      "controls/fixed_supports_allow_persistent_periodic_vertex_contacts/allocation-continuation/all-versions.json": {
+        "bytes": 166,
+        "sha256": "009fe1baa41a5b21c7bbba183327e106e55f253389f3bf74542a4367bc74ea41"
+      },
+      "controls/fixed_supports_allow_persistent_periodic_vertex_contacts/allocation-continuation/before-start.json": {
+        "bytes": 814,
+        "sha256": "1c9006079382fd2f035e2c4b7fae673bdb2fcbd7b2d57b43309db74aa662bbf4"
+      },
+      "controls/fixed_supports_allow_persistent_periodic_vertex_contacts/allocation-continuation/before.json": {
+        "bytes": 814,
+        "sha256": "bfcfe7e6dd639ab116588bf1f043e4653723d2d480603e2110c21b06acc82517"
+      },
+      "controls/fixed_supports_allow_persistent_periodic_vertex_contacts/allocation-continuation/upload-6d79b3aea11f-20261202T131502824482Z.json": {
+        "bytes": 227,
+        "sha256": "3fce2e467ab8c9cfe3864ac4bed89845bc126cd15106055ec5bd8f269ff6bcd0"
+      },
+      "controls/fixed_supports_allow_persistent_periodic_vertex_contacts/allocation-continuation/upload-70dda36cd740-20261202T131508088121Z.json": {
+        "bytes": 218,
+        "sha256": "d7c2b9fa565b69d120b690c226471a66c74980183d46781e661f698fc58af939"
+      },
+      "controls/fixed_supports_allow_persistent_periodic_vertex_contacts/allocation-continuation/upload-94b21f99eb85-20261202T131503388911Z.json": {
+        "bytes": 221,
+        "sha256": "30da71e7eb364fe6915b0454418f16f4ffe75c53ff2af551ed320de716fe31ea"
+      },
+      "controls/fixed_supports_allow_persistent_periodic_vertex_contacts/allocation-continuation/upload-9a1125655779-20261202T131502199621Z.json": {
+        "bytes": 217,
+        "sha256": "495b20b1f55a63c9caccae2522cea1e1a41034d8bea2b11737eb925705529745"
+      },
+      "controls/fixed_supports_allow_persistent_periodic_vertex_contacts/allocation-continuation/upload-af3f9eba95d4-20261202T131507381633Z.json": {
+        "bytes": 222,
+        "sha256": "67f6a469e89ff805f390a78e929ddb03c387329aba596cd5dfb615b513e97f90"
+      },
+      "controls/fixed_supports_allow_persistent_periodic_vertex_contacts/allocation-continuation/upload-d6af0459a37d-20261202T131506503309Z.json": {
+        "bytes": 214,
+        "sha256": "3b0782e842ab20562e0dd80d95da16cbd540ef9046b9d1bca68447dfc7bc2f1e"
+      },
+      "controls/fixed_supports_allow_persistent_periodic_vertex_contacts/outputs/result.json": {
+        "bytes": 952,
+        "sha256": "622497a4878474919ad89d128322f9237ddfc29ef9abbab5e0723661243fe5b1"
+      },
+      "controls/fixed_supports_allow_persistent_periodic_vertex_contacts/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/fixed_supports_allow_persistent_periodic_vertex_contacts/outputs/stdout.gz": {
+        "bytes": 167,
+        "sha256": "72b52bbf00104469b81bc83e3d00208cd0fb020f47c922fe3a833c43f660a190"
+      },
+      "controls/fixed_supports_allow_persistent_periodic_vertex_contacts/planned.json": {
+        "bytes": 1080,
+        "sha256": "bcfbb297b1a626ee6e7a3c34569972cf1b629c95425e9493f7a31a674347882f"
+      },
+      "controls/fixed_supports_allow_persistent_periodic_vertex_contacts/stage/case.json": {
+        "bytes": 275,
+        "sha256": "2c8ed9fc622cbe74e6f550f8b6f65b63ef3438b27ef925bb97a3eb612afc43fe"
+      },
+      "controls/fixed_supports_allow_persistent_periodic_vertex_contacts/stage/reana.yaml": {
+        "bytes": 885,
+        "sha256": "069de0aabd577f4566fb0660766228d48f34a034e3d01c63697f83d58b4d9e11"
+      },
+      "controls/fixed_supports_allow_persistent_periodic_vertex_contacts/state/create.json": {
+        "bytes": 237,
+        "sha256": "16dbd30ebfb4a0c992cd48fd42a250ee4eaae7dca770a6a13feca4ce711c65dc"
+      },
+      "controls/fixed_supports_allow_persistent_periodic_vertex_contacts/state/inputs.json": {
+        "bytes": 861,
+        "sha256": "8170c78014a0e80fb417a288966ba90b3adfcf96e698b90e0f5c25317ac17398"
+      },
+      "controls/fixed_supports_allow_persistent_periodic_vertex_contacts/state/result.json": {
+        "bytes": 710,
+        "sha256": "2c8047699c8caa238c5478e74b676479a4e8e9621b5b46a5c1b3a7e10315285e"
+      },
+      "controls/fixed_supports_allow_persistent_periodic_vertex_contacts/state/start.json": {
+        "bytes": 282,
+        "sha256": "c7aaf6569d3cc420dc92fa127230c82c810ea6e91deab2cdc428a6bcc51efee7"
+      },
+      "controls/fixed_supports_allow_persistent_periodic_vertex_contacts/state/terminal.json": {
+        "bytes": 269,
+        "sha256": "dd37eba5abcc773bb4ea737fa73226abe459103e63f431f0f10a4ed0be7439ab"
+      },
+      "controls/fixed_supports_allow_persistent_periodic_vertex_contacts/state/verified-start.json": {
+        "bytes": 364,
+        "sha256": "2db7ec53edd28af7d5978f90961a92b3004a84bad34e06257cd4c56182effbb2"
+      },
+      "controls/fixed_supports_certify_a_tilting_bounded_face/outputs/result.json": {
+        "bytes": 929,
+        "sha256": "8a7bec4c5904f446bfb47580c1ecfba744fc855ef9cd29705559a5ae2cf1f79f"
+      },
+      "controls/fixed_supports_certify_a_tilting_bounded_face/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/fixed_supports_certify_a_tilting_bounded_face/outputs/stdout.gz": {
+        "bytes": 164,
+        "sha256": "9b100db0a4292d8d51223ce1a6cb01f1ea8e6e21f2acea251e57f3518fa79220"
+      },
+      "controls/fixed_supports_certify_a_tilting_bounded_face/planned.json": {
+        "bytes": 1058,
+        "sha256": "05a98fc7e1a3df70762d23b20f94fd879f8dd22333207a34b3becd7176adb9c4"
+      },
+      "controls/fixed_supports_certify_a_tilting_bounded_face/stage/case.json": {
+        "bytes": 264,
+        "sha256": "800ea282f344d7bcba531a4c6e78e44831c482148d0bbd47019c42219de7931d"
+      },
+      "controls/fixed_supports_certify_a_tilting_bounded_face/stage/reana.yaml": {
+        "bytes": 885,
+        "sha256": "069de0aabd577f4566fb0660766228d48f34a034e3d01c63697f83d58b4d9e11"
+      },
+      "controls/fixed_supports_certify_a_tilting_bounded_face/state/create.json": {
+        "bytes": 226,
+        "sha256": "565d292b13796e08b49a2cd93fcab50d7a2730625c2d1007d390479b98acbdb3"
+      },
+      "controls/fixed_supports_certify_a_tilting_bounded_face/state/inputs.json": {
+        "bytes": 861,
+        "sha256": "e9558b40b326a56f863274a1213a7e7552253b4957375622c04a455f194aa048"
+      },
+      "controls/fixed_supports_certify_a_tilting_bounded_face/state/result.json": {
+        "bytes": 699,
+        "sha256": "941ce4ae081eed85d5677b356659484234f89e9515aefe917f37e0213081798f"
+      },
+      "controls/fixed_supports_certify_a_tilting_bounded_face/state/start.json": {
+        "bytes": 271,
+        "sha256": "452c51062358942b7ce94adc822021a971a1e62cccbcd84786fff9acf6d13385"
+      },
+      "controls/fixed_supports_certify_a_tilting_bounded_face/state/terminal.json": {
+        "bytes": 247,
+        "sha256": "ce194a949ca8c0b3d4a9807689ea1e481ce024b0e11b83b2a8b9c991f81f2e13"
+      },
+      "controls/fixed_supports_certify_a_tilting_bounded_face/state/verified-start.json": {
+        "bytes": 353,
+        "sha256": "9bcc3d70dd70545b8d04f0a72cbdedcef21a9d5994f574429ff163f77ddd1f3a"
+      },
+      "controls/fixed_supports_detect_an_interior_tangent_contact/allocation-continuation/after-start.json": {
+        "bytes": 253,
+        "sha256": "f9af8ea7a894e14f743fae5e8f4419872b5715999ae5026446ffa126d60ca59b"
+      },
+      "controls/fixed_supports_detect_an_interior_tangent_contact/allocation-continuation/all-versions.json": {
+        "bytes": 159,
+        "sha256": "7e490e17be1df3164c7630246b9473ed4b136c9e7dad43fbc483ce344ca66737"
+      },
+      "controls/fixed_supports_detect_an_interior_tangent_contact/allocation-continuation/before-start.json": {
+        "bytes": 800,
+        "sha256": "f4ac9714cd4dec6c31b3139c3e4d35f800103f364545ed361c26a79afc51d5a4"
+      },
+      "controls/fixed_supports_detect_an_interior_tangent_contact/allocation-continuation/before.json": {
+        "bytes": 800,
+        "sha256": "f2fb558f62d49e6e03138f5b1441d056da1b03bfdcc7cb05402412ae2df47015"
+      },
+      "controls/fixed_supports_detect_an_interior_tangent_contact/allocation-continuation/upload-6d79b3aea11f-20261202T131502858311Z.json": {
+        "bytes": 227,
+        "sha256": "5a9e93bbaf9396612908ee985782a9eecd5088c21159e36b1208d56cd7973f0c"
+      },
+      "controls/fixed_supports_detect_an_interior_tangent_contact/allocation-continuation/upload-70dda36cd740-20261202T131511711975Z.json": {
+        "bytes": 218,
+        "sha256": "1388ca0aa72aaa07557d30073922fec2683549f263d105346590743a41cc077b"
+      },
+      "controls/fixed_supports_detect_an_interior_tangent_contact/allocation-continuation/upload-94b21f99eb85-20261202T131503523013Z.json": {
+        "bytes": 221,
+        "sha256": "8f5c152e56a67a6b8c7f61f26c35ad9a324e84651d0460e767235d7ebdeb84fb"
+      },
+      "controls/fixed_supports_detect_an_interior_tangent_contact/allocation-continuation/upload-9a1125655779-20261202T131502240670Z.json": {
+        "bytes": 217,
+        "sha256": "4826e6196809a3801aab71355b3efe34ec5988d9ff3f42d63758852b8d881a0f"
+      },
+      "controls/fixed_supports_detect_an_interior_tangent_contact/allocation-continuation/upload-af3f9eba95d4-20261202T131511099810Z.json": {
+        "bytes": 222,
+        "sha256": "ef556915b086163ce7e651c9c7a417152a083aadbc92acd1fcfdcfe135d62a4a"
+      },
+      "controls/fixed_supports_detect_an_interior_tangent_contact/allocation-continuation/upload-d6af0459a37d-20261202T131510469052Z.json": {
+        "bytes": 214,
+        "sha256": "9f38ccb66c3980a18c886b7dc6c937eab434af03c689b8477eed90f4db866be6"
+      },
+      "controls/fixed_supports_detect_an_interior_tangent_contact/outputs/result.json": {
+        "bytes": 937,
+        "sha256": "401a888155e4deb0fbd319d786e3ad898eb9c9769cab5fa99edffd002196b0b3"
+      },
+      "controls/fixed_supports_detect_an_interior_tangent_contact/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/fixed_supports_detect_an_interior_tangent_contact/outputs/stdout.gz": {
+        "bytes": 163,
+        "sha256": "edf8582a01bfdb8b16afff9d16ab785e1d9a1c90dfa4e7e024e83709f32ddc52"
+      },
+      "controls/fixed_supports_detect_an_interior_tangent_contact/planned.json": {
+        "bytes": 1066,
+        "sha256": "fc7651e92f972db97b74a8dced639063e77c6e0d1e87d08531c24a52e2fb3ff2"
+      },
+      "controls/fixed_supports_detect_an_interior_tangent_contact/stage/case.json": {
+        "bytes": 268,
+        "sha256": "1e0f73a282e1432b25559828fac49b4098266bc78723ebe0f031e24de08a5b64"
+      },
+      "controls/fixed_supports_detect_an_interior_tangent_contact/stage/reana.yaml": {
+        "bytes": 885,
+        "sha256": "069de0aabd577f4566fb0660766228d48f34a034e3d01c63697f83d58b4d9e11"
+      },
+      "controls/fixed_supports_detect_an_interior_tangent_contact/state/create.json": {
+        "bytes": 230,
+        "sha256": "823b025d47c9eb7fee1d65f8a0db92b5926acd65be3bcc7baa384ad91d6ac060"
+      },
+      "controls/fixed_supports_detect_an_interior_tangent_contact/state/inputs.json": {
+        "bytes": 861,
+        "sha256": "afc2388985536ce63a98d6150cb29371a51724dde965f3620e385515f1bd01f6"
+      },
+      "controls/fixed_supports_detect_an_interior_tangent_contact/state/result.json": {
+        "bytes": 703,
+        "sha256": "82dbe060ae7bf38873ce21e3c6cb5f21cac65242e0874898fdf45b76a1e46103"
+      },
+      "controls/fixed_supports_detect_an_interior_tangent_contact/state/start.json": {
+        "bytes": 275,
+        "sha256": "143f78635edc5845ff8cb680b7bab6454e33dddc46b908de5982d23d96a3cb74"
+      },
+      "controls/fixed_supports_detect_an_interior_tangent_contact/state/terminal.json": {
+        "bytes": 255,
+        "sha256": "573ca9ee1ff8fb5b346f0cb00130c2775e59741375dcfe5ff995efc229d15f0e"
+      },
+      "controls/fixed_supports_detect_an_interior_tangent_contact/state/verified-start.json": {
+        "bytes": 357,
+        "sha256": "4d6d4c2b35abbc976a2ebb4c2f0f54b5d543c6c43a739dbfae25fa6633338a4a"
+      },
+      "controls/fixed_supports_reject_an_initial_contact_that_opens/allocation-continuation/after-start.json": {
+        "bytes": 257,
+        "sha256": "81019b56afd9d3547a86cb84aaa67d5b32b4911b2e6ef9e26c94de80b4d9bd28"
+      },
+      "controls/fixed_supports_reject_an_initial_contact_that_opens/allocation-continuation/all-versions.json": {
+        "bytes": 161,
+        "sha256": "2cb6672cdb13cfb3c9105d6e67c8d550f60aba2a1edcb0582e2ae7960561dfa0"
+      },
+      "controls/fixed_supports_reject_an_initial_contact_that_opens/allocation-continuation/before-start.json": {
+        "bytes": 804,
+        "sha256": "fd1709171acda01157947905b18a4e008d30189d895dfde9564976c06d4dfa3f"
+      },
+      "controls/fixed_supports_reject_an_initial_contact_that_opens/allocation-continuation/before.json": {
+        "bytes": 804,
+        "sha256": "a6f509eaf089ca89b6087aa7b0421cfd494186b2225688e0ac68de7e6cf8ac49"
+      },
+      "controls/fixed_supports_reject_an_initial_contact_that_opens/allocation-continuation/upload-6d79b3aea11f-20261202T131502815373Z.json": {
+        "bytes": 227,
+        "sha256": "919277b7ad4b290759ec6a5c57b8be4f4056368c1fcc7dce5682b81c4c1323dc"
+      },
+      "controls/fixed_supports_reject_an_initial_contact_that_opens/allocation-continuation/upload-70dda36cd740-20261202T131520869532Z.json": {
+        "bytes": 218,
+        "sha256": "0fc18cf00dd1d181e4944a102902e6f49727103f4819ed78eee3c53918927c0d"
+      },
+      "controls/fixed_supports_reject_an_initial_contact_that_opens/allocation-continuation/upload-94b21f99eb85-20261202T131517738589Z.json": {
+        "bytes": 221,
+        "sha256": "6a76d336d02736c80e2e45002281b7787d7f1795912f6842a6685409ba9751ee"
+      },
+      "controls/fixed_supports_reject_an_initial_contact_that_opens/allocation-continuation/upload-9a1125655779-20261202T131502199404Z.json": {
+        "bytes": 217,
+        "sha256": "0c98a6ddc8556c7ababdaae1d6e32d384fbff5a46eb8aaebea080b6c21ba0b87"
+      },
+      "controls/fixed_supports_reject_an_initial_contact_that_opens/allocation-continuation/upload-af3f9eba95d4-20261202T131520267224Z.json": {
+        "bytes": 222,
+        "sha256": "a4b9519416dcbbc666270c62abfafb8923e1041e2c7037b1c22bc1550fa41ff6"
+      },
+      "controls/fixed_supports_reject_an_initial_contact_that_opens/allocation-continuation/upload-d6af0459a37d-20261202T131519673108Z.json": {
+        "bytes": 214,
+        "sha256": "c3311aef9b351f46ef67cbbe9bbb401461ab2555d3995087a12660347774d751"
+      },
+      "controls/fixed_supports_reject_an_initial_contact_that_opens/outputs/result.json": {
+        "bytes": 941,
+        "sha256": "82357d23af9d7d80fbf2ff420f856cd9e80eb9bf1932723a27e55e7eb9ff7549"
+      },
+      "controls/fixed_supports_reject_an_initial_contact_that_opens/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/fixed_supports_reject_an_initial_contact_that_opens/outputs/stdout.gz": {
+        "bytes": 165,
+        "sha256": "f54c6afed95b079ec75bbfcebb7c4f9230e1bf4dda56d1348aa81604c435f205"
+      },
+      "controls/fixed_supports_reject_an_initial_contact_that_opens/planned.json": {
+        "bytes": 1070,
+        "sha256": "3ca6878e6eb606162f30f8ff731bc816c96571e980d285f9fdd6aff0aad98eb9"
+      },
+      "controls/fixed_supports_reject_an_initial_contact_that_opens/stage/case.json": {
+        "bytes": 270,
+        "sha256": "3909a2f31bdc3167cbed9270db44a248cabcafa9cb7b60f068825e717cb348e0"
+      },
+      "controls/fixed_supports_reject_an_initial_contact_that_opens/stage/reana.yaml": {
+        "bytes": 885,
+        "sha256": "069de0aabd577f4566fb0660766228d48f34a034e3d01c63697f83d58b4d9e11"
+      },
+      "controls/fixed_supports_reject_an_initial_contact_that_opens/state/create.json": {
+        "bytes": 232,
+        "sha256": "034f490785d75cd57515fc6efb7854677fe35c67bf53e39e53a6fe7e6384f410"
+      },
+      "controls/fixed_supports_reject_an_initial_contact_that_opens/state/inputs.json": {
+        "bytes": 861,
+        "sha256": "edca98b3c3175d1c1a74ca04adeccedcfbbbcbe3cde99c719ec5ce99730be533"
+      },
+      "controls/fixed_supports_reject_an_initial_contact_that_opens/state/result.json": {
+        "bytes": 705,
+        "sha256": "35e7cfcbdb7d089001206dc11a51e2b5ceb43284da2e4a28f9ea9aab9b803f87"
+      },
+      "controls/fixed_supports_reject_an_initial_contact_that_opens/state/start.json": {
+        "bytes": 277,
+        "sha256": "60cd71889e0ed8a1a223eee51de446e8dcfba9f642c40c41b637c6edb0cbcc91"
+      },
+      "controls/fixed_supports_reject_an_initial_contact_that_opens/state/terminal.json": {
+        "bytes": 259,
+        "sha256": "2505f34dd426d8f744711d959df894cc0aa07ff240cbee0871625c4664f578fd"
+      },
+      "controls/fixed_supports_reject_an_initial_contact_that_opens/state/verified-start.json": {
+        "bytes": 359,
+        "sha256": "bc2430d6be6832c20b55174d2de0e6ccbe65263c9db5668273e301c2001c3785"
+      },
+      "controls/fixed_supports_reject_an_interior_transient_face/allocation-continuation/after-start.json": {
+        "bytes": 251,
+        "sha256": "5a2bd255d7cbdee70666f6c002798d65ba80546c9ae5af9124b12f26d365d59e"
+      },
+      "controls/fixed_supports_reject_an_interior_transient_face/allocation-continuation/all-versions.json": {
+        "bytes": 158,
+        "sha256": "e20bc3a40ae47857fad322daaf0640fb76fed2b2e28df46e06d3f534f3e6fd85"
+      },
+      "controls/fixed_supports_reject_an_interior_transient_face/allocation-continuation/before-start.json": {
+        "bytes": 798,
+        "sha256": "2a4b10f31bf2326715a394582d8540ef18b744d152fd594b1169feb6b27281c2"
+      },
+      "controls/fixed_supports_reject_an_interior_transient_face/allocation-continuation/before.json": {
+        "bytes": 798,
+        "sha256": "9b639def1b29a294c3a274ce590b192c7887be0930c08288c56dca9f7fead1cc"
+      },
+      "controls/fixed_supports_reject_an_interior_transient_face/allocation-continuation/upload-6d79b3aea11f-20261202T131502870843Z.json": {
+        "bytes": 227,
+        "sha256": "5125984e8369b2837555282d54f90120ac6044a128b4e89924725909f1b78d07"
+      },
+      "controls/fixed_supports_reject_an_interior_transient_face/allocation-continuation/upload-70dda36cd740-20261202T131511380785Z.json": {
+        "bytes": 218,
+        "sha256": "22ceace649dba1e082e750060ac8bd32d016267178253e6734b3ea637c23c3cd"
+      },
+      "controls/fixed_supports_reject_an_interior_transient_face/allocation-continuation/upload-94b21f99eb85-20261202T131503531923Z.json": {
+        "bytes": 221,
+        "sha256": "fba9781d5735bec3ca6e6c6d516849f61a8e1cb841801a03fdddfbac8554109e"
+      },
+      "controls/fixed_supports_reject_an_interior_transient_face/allocation-continuation/upload-9a1125655779-20261202T131502226513Z.json": {
+        "bytes": 217,
+        "sha256": "0f36680a0886b79c5568ad5f316b83568fbd31445c43cd3307cbfcfc598059b6"
+      },
+      "controls/fixed_supports_reject_an_interior_transient_face/allocation-continuation/upload-af3f9eba95d4-20261202T131510775630Z.json": {
+        "bytes": 222,
+        "sha256": "c6641f18354525b7d8fed1dfa006f398d8b7d09d0a010e5ff379afab8f544bc5"
+      },
+      "controls/fixed_supports_reject_an_interior_transient_face/allocation-continuation/upload-d6af0459a37d-20261202T131510208619Z.json": {
+        "bytes": 214,
+        "sha256": "e3ebd16668f2c554f8e1d5e1fed2272882cd23206a9b1cdda5d573aa97c9bb0f"
+      },
+      "controls/fixed_supports_reject_an_interior_transient_face/outputs/result.json": {
+        "bytes": 934,
+        "sha256": "9d4f339125f4f1f13b7917d5290ffadb69f7b1fa9a429c88828cac5cd7b40599"
+      },
+      "controls/fixed_supports_reject_an_interior_transient_face/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/fixed_supports_reject_an_interior_transient_face/outputs/stdout.gz": {
+        "bytes": 165,
+        "sha256": "4bcc211b71d6d708cd85690e30aa176887ba5dedb077c72e238c2ed7bbc076bf"
+      },
+      "controls/fixed_supports_reject_an_interior_transient_face/planned.json": {
+        "bytes": 1064,
+        "sha256": "ddfcf57e6bcc971c7249bc88ab2882489e77f54448cea0331d63fc03d5515be9"
+      },
+      "controls/fixed_supports_reject_an_interior_transient_face/stage/case.json": {
+        "bytes": 267,
+        "sha256": "e1786cfeb03bc41cd1b27118ed85a1ede7a3e9d4326b47d40a1748c904be02a8"
+      },
+      "controls/fixed_supports_reject_an_interior_transient_face/stage/reana.yaml": {
+        "bytes": 885,
+        "sha256": "069de0aabd577f4566fb0660766228d48f34a034e3d01c63697f83d58b4d9e11"
+      },
+      "controls/fixed_supports_reject_an_interior_transient_face/state/create.json": {
+        "bytes": 229,
+        "sha256": "d603270cb18154f3da74e9c8e485fa1b370425361401d8ec527ec8576f5934b3"
+      },
+      "controls/fixed_supports_reject_an_interior_transient_face/state/inputs.json": {
+        "bytes": 861,
+        "sha256": "9f5ba160775a4c674f42151e213dd6465829e2c89a6437639884714724912aa8"
+      },
+      "controls/fixed_supports_reject_an_interior_transient_face/state/result.json": {
+        "bytes": 702,
+        "sha256": "ff9661551f9629bbf4af9955778345cccb5f350fbe74829b14f005e44ed5b676"
+      },
+      "controls/fixed_supports_reject_an_interior_transient_face/state/start.json": {
+        "bytes": 274,
+        "sha256": "1ae7b95a9725425bac79a10996364f30c8e8913e2082221b0335f9d52ee56e35"
+      },
+      "controls/fixed_supports_reject_an_interior_transient_face/state/terminal.json": {
+        "bytes": 253,
+        "sha256": "abea0eec616ad572c60e849c868a3e47f549cd7a85be17a142e5e84c88855b1b"
+      },
+      "controls/fixed_supports_reject_an_interior_transient_face/state/verified-start.json": {
+        "bytes": 356,
+        "sha256": "02c00958913db6534cf10ad8902c0ce983901e8056b8c3b46dac287cd92f0c6a"
+      },
+      "controls/summary.json": {
+        "bytes": 2508,
+        "sha256": "c6a222e3fe6665185d50255784b4f8014c7e06630a2e55fce8dbe1a217690c4b"
+      }
+    },
+    "name": "vertex-support-evidence.tar.gz",
+    "sha256": "fce928374447b4d7c119501e6db6b2fd9ba223ed7d537ffdff5319d35387ffe1"
+  },
+  "build": "afa00228-438f-43a5-8cda-e37cc14df3ef",
+  "c02_qualified": false,
+  "continued_same_allocations": [
+    "fixed_supports_allow_persistent_periodic_vertex_contacts",
+    "fixed_supports_detect_an_interior_tangent_contact",
+    "fixed_supports_reject_an_initial_contact_that_opens",
+    "fixed_supports_reject_an_interior_transient_face"
+  ],
+  "original_workflows": {
+    "fixed_supports_allow_persistent_periodic_vertex_contacts": "7cec58c9-338b-4db7-a473-692f692b8cfb",
+    "fixed_supports_certify_a_tilting_bounded_face": "df88cc80-d07f-4246-ba08-fc2d105d1e65",
+    "fixed_supports_detect_an_interior_tangent_contact": "abd2e0a5-ec97-46ae-b09e-8b0f3ab5ce6b",
+    "fixed_supports_reject_an_initial_contact_that_opens": "87f9c9ee-8bd8-414c-a0ae-feb52b9366fc",
+    "fixed_supports_reject_an_interior_transient_face": "da88b668-5ba4-4786-bfe2-feadf8191407"
+  },
+  "passed": 5,
+  "schema": "openmhd-c02-vertex-support-review-v1",
+  "scope": "frozen owner-cell paths with fixed vertex supports",
+  "source": "f0c51bf17f14d15ba924ec661b4977859ac78a52"
+}

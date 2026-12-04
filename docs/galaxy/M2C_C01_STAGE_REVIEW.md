@@ -6,7 +6,8 @@ when a prescribed Voronoi mesh deforms and changes connectivity. The test
 includes a full transient-face path, smooth deformation and oblique-face
 exchange controls. The prepared level-8 path uses 69 cells and ends at
 $t=0.1$. Its initialization and input preparation have passed on REANA.
-C01 physical release remains gated on F02 and the scope of the coupled review.
+The physical release required the scoped F02 qualification and this coupled
+stage review.
 [Registered C01 gates](MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies) ·
 [Uniform gas and topology fixture](../../benchmarks/m2/events/COUPLED.md#c01-uniform-magnetized-gas-through-a-transient-face).
 
@@ -108,9 +109,9 @@ normalized analytic rate error was $1.11\times10^{-15}$.
 The smooth uniform fixture records both stages through $t=0.1$ on the
 $4^3$ and $8^3$ moving product meshes. Its reviewer reconstructs the
 periodic volume and face geometry and replays the swept-volume, gas and
-induction ledgers from the accepted states. C01 still requires passing
-F02, matching binary and input checks at release, and actual verdicts
-for the smooth and topology-changing uniform trajectories. The
+induction ledgers from the accepted states. The C01 release required the
+F02 decision, matching binaries and inputs, and independent verdicts for
+the smooth and topology-changing uniform trajectories. The
 registered C02 wave campaign follows C01.
 [Smooth fixture and gates](../../benchmarks/m2/events/COUPLED.md#smooth-prescribed-deformation).
 

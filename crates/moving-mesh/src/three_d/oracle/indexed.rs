@@ -3,6 +3,10 @@
 //! A bisector at distance greater than the radius cannot support even a vertex.
 use super::*;
 use std::num::NonZeroUsize;
+mod motion;
+pub use motion::KineticPeriodicIndex3;
+
+const MAX_CANDIDATE_IMAGES: usize = 65_536;
 
 pub(super) struct PeriodicBins {
     size: i64,
@@ -56,7 +60,12 @@ fn corner_radius(point: &[D; 3], address: [i64; 3], edges: &[Vec<D>; 3]) -> Resu
 
 // A periodic owner/peer pair in the original +/-1 image inventory has an
 // unwrapped bin-index difference of at most 2*n-1 in each coordinate.
-fn candidate_offsets(size: i64, width: &[D; 3], limit: &D) -> Result<Vec<[i64; 3]>> {
+fn candidate_offsets(
+    size: i64,
+    width: &[D; 3],
+    limit: &D,
+    max_offsets: usize,
+) -> Result<Vec<[i64; 3]>> {
     let mut axes: [Vec<(i64, D)>; 3] = std::array::from_fn(|_| Vec::new());
     for (extent, axis) in width.iter().zip(&mut axes) {
         let step = extent.mul(&D::dyadic(1, size.trailing_zeros() as u8))?;
@@ -81,6 +90,9 @@ fn candidate_offsets(size: i64, width: &[D; 3], limit: &D) -> Result<Vec<[i64; 3
             }
             for (z, dz) in &axes[2] {
                 if xy.add(dz)?.cmp(limit)? != Ordering::Greater {
+                    if offsets.len() == max_offsets {
+                        return Err(GeometryError3::ResourceLimit("indexed candidate offsets"));
+                    }
                     offsets.push([*x, *y, *z]);
                 }
             }
@@ -139,11 +151,45 @@ impl PeriodicBins {
                 owners,
                 addresses,
                 points,
-                offsets: candidate_offsets(size, width, &limit)?,
+                offsets: candidate_offsets(size, width, &limit, usize::MAX)?,
                 radius_squared,
                 twice_radius_squared,
             });
         }
+    }
+
+    fn candidate_bins<'a>(
+        &'a self,
+        owner: usize,
+        offsets: &'a [[i64; 3]],
+    ) -> impl Iterator<Item = (Image3, &'a [usize])> + 'a {
+        offsets.iter().filter_map(move |shift| {
+            let target: [i64; 3] = std::array::from_fn(|i| self.addresses[owner][i] + shift[i]);
+            let image = Image3(target.map(|a| a.div_euclid(self.size)));
+            if image.0.iter().any(|v| !(-1..=1).contains(v)) {
+                return None;
+            }
+            let address = target.map(|a| a.rem_euclid(self.size));
+            Some((image, self.owners[flatten(address, self.size)].as_slice()))
+        })
+    }
+
+    fn displacement(
+        &self,
+        owner: usize,
+        peer: usize,
+        image: Image3,
+        width: &[D; 3],
+    ) -> Result<[D; 3]> {
+        let mut d = vector_sub(&self.points[peer], &self.points[owner])?;
+        for ((value, wrap), extent) in d.iter_mut().zip(image.0).zip(width) {
+            match wrap {
+                1 => *value = value.add(extent)?,
+                -1 => *value = value.sub(extent)?,
+                _ => {}
+            }
+        }
+        Ok(d)
     }
 
     pub(super) fn planes(
@@ -155,16 +201,9 @@ impl PeriodicBins {
     ) -> Result<Vec<Plane>> {
         let mut planes = box_planes(owner, sites, domain, width)?;
         let mut examined = 0;
-        for &shift in &self.offsets {
-            let target: [i64; 3] = std::array::from_fn(|i| self.addresses[owner][i] + shift[i]);
-            let image = Image3(target.map(|a| a.div_euclid(self.size)));
-            if image.0.iter().any(|v| !(-1..=1).contains(v)) {
-                continue;
-            }
-            let address = target.map(|a| a.rem_euclid(self.size));
-            let occupants = &self.owners[flatten(address, self.size)];
+        for (image, occupants) in self.candidate_bins(owner, &self.offsets) {
             examined += occupants.len();
-            if examined > 65_536 {
+            if examined > MAX_CANDIDATE_IMAGES {
                 return Err(GeometryError3::ResourceLimit(
                     "indexed candidate images per owner",
                 ));
@@ -173,14 +212,7 @@ impl PeriodicBins {
                 if owner == peer && image.0.iter().filter(|v| **v != 0).count() <= 1 {
                     continue;
                 }
-                let mut d = vector_sub(&self.points[peer], &self.points[owner])?;
-                for ((v, &wrap), extent) in d.iter_mut().zip(&image.0).zip(width) {
-                    match wrap {
-                        1 => *v = v.add(extent)?,
-                        -1 => *v = v.sub(extent)?,
-                        _ => {}
-                    }
-                }
+                let d = self.displacement(owner, peer, image, width)?;
                 let h = exact_dot(&d, &d)?.half();
                 if h.cmp(&self.twice_radius_squared)? != Ordering::Greater {
                     planes.push(plane_from_bisector(

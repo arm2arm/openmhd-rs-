@@ -530,6 +530,35 @@ $3.51\times10^{-14}$ against the $10^{-10}$ bound.
 [Saved finest fields and review artifacts](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-fine-evidence.tar.gz) ·
 [Figure source](plot_characteristic_refinement.py).
 
+#### Complete characteristic campaign launch
+
+The full characteristic campaign uses all 144 registered selections
+and carries forward the 14 independently reviewed pilot crossings.
+The other 130 selections have distinct REANA workflow IDs and the same
+two-thread, 8-GiB, two-hour envelope as the original campaign. The initial
+submission recorded 129 verified starts and one lost start response.
+Two fresh observations found the original workflow still created with
+zero jobs. After all 22 uploaded inputs matched byte for byte, the same
+UUID started and entered the queue.
+[Verified workflow identities](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-campaign-launch.json) ·
+[Frozen selection and launch evidence](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-campaign-launch-evidence.tar.gz).
+
 F02 remains open against the registered sphere and tube rules. C01
 physical evolution is gated on F02 and the coupled-stage review.
 [Coupled-stage review](../../../docs/galaxy/M2C_C01_STAGE_REVIEW.md).
+
+#### Scoped characteristic qualification
+
+The named profile `openmhd-f02-periodic-kinematic-characteristic-v1` passed all 144 registered periodic sphere and
+tube crossings and all 48 three-resolution comparisons on REANA. The corpus
+contains 130 new runs with separate independent reviews and 14 carried cases
+with matching workflow identities. The conservative sphere orders range
+from **3.008–3.183** across 12 families. All 36 tube families decrease on both
+refinements. The fixed fresh-A axial-z reduction used a separate workflow
+with the original 32 input and specification bytes. The archive retains the
+original pending allocation alongside the measured recovery.
+The qualification covers prescribed kinematic transport for the
+registered fixed, comoving and deforming meshes. The coupled C01 trajectories
+follow this measured scope. [Qualification](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-qualification.json) ·
+[Measured results](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-campaign-results.json) ·
+[Workflow and reduction receipts](../../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-campaign-evidence.tar.gz).
