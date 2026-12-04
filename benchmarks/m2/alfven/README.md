@@ -1866,6 +1866,31 @@ $4.62\times$ speedup for the whole native invocation.
 
 [Exact controls, paired timings, thread scaling and saved-state evidence](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-shared-plane-minors.json)
 
+### Reusing the intersection on a shared edge
+
+When a plane cuts a polyhedron edge, both adjoining face loops reuse the
+exact vertex from the two edge supports and the cutting plane. Each loop
+keeps its own additional supports, and each intersection request counts
+toward the original predicate limit. All 17 REANA controls passed.
+
+The paired eight-thread trials reproduced the scientific stage records
+at all three sizes. A separate $8^3$ replay matched the saved scientific
+state. The $16^3$ and $32^3$ comparisons also ran with the executable order
+reversed in separate allocations. The cache reduced child CPU time in
+all five comparisons, while the smaller wall timings varied.
+
+| Mesh and trial order | Baseline tessellation | Tessellation with reuse | Baseline child CPU | Child CPU with reuse |
+| --- | ---: | ---: | ---: | ---: |
+| $8^3$, original | 6.21 s | 6.56 s | 44.71 s | 44.06 s |
+| $16^3$, original | 15.67 s | 20.00 s | 124.68 s | 123.49 s |
+| $16^3$, reversed | 11.66 s | 11.38 s | 124.27 s | 122.06 s |
+| $32^3$, original | 62.01 s | 52.09 s | 748.94 s | 712.07 s |
+| $32^3$, reversed | 211.92 s | 206.09 s | 1,876.07 s | 1,834.35 s |
+
+Each $8^3$ row covers three accepted steps and each $16^3$ row covers
+two. Both give medians of two trials per build. Each $32^3$ row gives
+one first-step trial per build. [Both executable orders and exact validation](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-shared-edge-reuse.json)
+
 ### Parallel shared-face experiment
 
 The indexed tessellator stages matched owner polygons in bounded batches.
