@@ -113,4 +113,11 @@ The pinned Rust 1.85.1 build linked against Open MPI 5.0.10 with the site UCX li
 
 The native Newton gravity campaign ran 48 cases at 2, 256 and 2,048 particles. Every layout and both threading backends produced the same force file for each catalogue. The maximum scaled acceleration and relative potential-energy errors were $1.93\times10^{-16}$ and $1.85\times10^{-16}$, with zero measured net-force residual. The independent reduction verified the force, timing and CPU placement records. [Native gravity measurements](../tests/reference/m3_parallel/newton-slurm-validation/native-gravity-15fd804.json)
 
+The Newton hybrid campaign verified all 131 cases across 21 benchmark
+families. The independent reducer compared the scientific files with
+each family's serial reference on the same node. The campaign includes
+one-, two- and four-rank layouts, up to four Rayon threads per rank,
+and five reversed-input controls.
+[Build, array jobs and comparison hashes](../tests/reference/m3_parallel/newton-slurm-validation/native-hybrid-54b2837.json)
+
 At 2,048 particles on one MPI rank, the seven-sample median force-kernel time fell from 87.77 ms on one thread to 5.50 ms on sixteen OpenMP threads. Rayon went from 87.89 ms to 5.57 ms. These are single-node direct-force measurements. [Timings and execution identities](../tests/reference/m3_parallel/newton-slurm-validation/native-gravity-15fd804.json)

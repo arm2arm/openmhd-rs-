@@ -1,0 +1,167 @@
+{
+  "archived_output": {
+    "bytes": 4393446,
+    "sha256": "91e451215a8866fab61437b2609bb1ab788d250a29b0678452bf00c7d7edd786"
+  },
+  "binary": {
+    "bytes": 9973976,
+    "sha256": "a44effce52d667ae9e1376367c8e1b1d30511fb65338deef49bff1069a3ed017"
+  },
+  "build_receipt": {
+    "bytes": 3183,
+    "sha256": "cc87ef5be4d48f3b6e1b1a8980779da80c796758801f3403c704a4b7849148fd"
+  },
+  "cases": 131,
+  "comparisons": {
+    "alfven": {
+      "bytes": 8597,
+      "sha256": "ea5567245898249b184e021fd259ff96c51ae0c8ee465dc44c22e7d9e8a99d94"
+    },
+    "boosted-loop": {
+      "bytes": 8385,
+      "sha256": "d15584856e4abfaac8edaeeb47a82468021f51e2ed7d485a9955ade8d51af16d"
+    },
+    "brio": {
+      "bytes": 8345,
+      "sha256": "f4bc451a9460feef37325f901b3caebd7a8db444cbca5c4858777138dc5bb44e"
+    },
+    "ct": {
+      "bytes": 8216,
+      "sha256": "4716eab192c1822eeed262e53a1a05a473fde9bf51fc00c6c9e7415418130b05"
+    },
+    "ct-limited": {
+      "bytes": 8323,
+      "sha256": "68c85ec4ca4ecb86a99fc9ce9e862fb3258f5782737587af4d1d0ad079bad9c7"
+    },
+    "curl-flux3": {
+      "bytes": 10097,
+      "sha256": "0556e62cf32e50602522dc848c1eaf7ce6f3dfdb1246e5fd65bfc6723db2f055"
+    },
+    "deforming-alfven": {
+      "bytes": 8771,
+      "sha256": "77c0673ade4af0accb7de2e7bedf3acbd92b8dbe705966068c054053700b9fff"
+    },
+    "flip-mesh": {
+      "bytes": 6926,
+      "sha256": "c1bf9b1e74f960e575e9e220bae3884256b3633f5b3465ed49c60fe77fea379c"
+    },
+    "jitter-mesh": {
+      "bytes": 8025,
+      "sha256": "ec488f7a183ec53bbe3cea8d732e1fb936718fb6a145490cc240b89e3d383a81"
+    },
+    "kdk": {
+      "bytes": 8629,
+      "sha256": "7e4160b3034833993cdb4f054060be1ab8c5822ef1866191533a51191598d337"
+    },
+    "lloyd": {
+      "bytes": 7982,
+      "sha256": "252585f70dc5802ae806f81d073bfc50c22af48c9bfc8c1362cd4c491d77f624"
+    },
+    "moving-curl3": {
+      "bytes": 10089,
+      "sha256": "71b4d6a0ae26769492a9fb88eaf8662f00dda6afa56c5a5eb0b87ea6e6ec47b0"
+    },
+    "passive": {
+      "bytes": 6774,
+      "sha256": "89ef06ffb92d041ce76a76453fe61682534480a266271bb274178f98ed61962b"
+    },
+    "periodic-self": {
+      "bytes": 7006,
+      "sha256": "bd5135b8cb7557ffa6936bdd8105bc761db78f000d453c29ed4388e96c618319"
+    },
+    "planar": {
+      "bytes": 8021,
+      "sha256": "1c9a7a4f2c6d764fa501f9c2d89ca56e7f904e8f6983ef025ee7c489a94599d0"
+    },
+    "point-curl3": {
+      "bytes": 16977,
+      "sha256": "edfd46cc03172182172c00d2ce2229ef9847e5ae5da32c63f337233da680d6d5"
+    },
+    "prescribed": {
+      "bytes": 6813,
+      "sha256": "4fe8f8ec26df5342e1f56f647847f5a981b5e105f5efa247357d9c1e17500f6c"
+    },
+    "rigid-mesh": {
+      "bytes": 6977,
+      "sha256": "629455842a0baa780bf04df7aa534c8670322129ab5a1a4795e1424a32529909"
+    },
+    "swept-flip": {
+      "bytes": 8028,
+      "sha256": "5f2d430f0ea8f6395c629425f05a2586dad41526860c5489f8e07aecf80b7ac8"
+    },
+    "swept-jitter": {
+      "bytes": 7990,
+      "sha256": "06efe304efd67c5bdc61a04b4bc33fea7c3ef0996752155a8111997a7406e6fd"
+    },
+    "vortex": {
+      "bytes": 8447,
+      "sha256": "58913285f48c6110f2cda3d6717852cf47d0ce7b3f422b95bc14669c149449fc"
+    }
+  },
+  "engine": "Slurm",
+  "families": 21,
+  "input_plan": {
+    "bytes": 106456,
+    "sha256": "a9438f59a8a50f17e37d18c4bfaac7750fde95b58c518b16155cd067da1ae4a7"
+  },
+  "jobs": {
+    "build": "216",
+    "cases-0": "217",
+    "cases-1": "218",
+    "cases-2": "219",
+    "cases-3": "220",
+    "cases-4": "221",
+    "cases-5": "222",
+    "cases-6": "223",
+    "cases-7": "224",
+    "cases-8": "225",
+    "cases-9": "226",
+    "review": "227"
+  },
+  "layouts": [
+    {
+      "cases": 42,
+      "ranks": 1,
+      "threads": 1
+    },
+    {
+      "cases": 21,
+      "ranks": 1,
+      "threads": 4
+    },
+    {
+      "cases": 21,
+      "ranks": 2,
+      "threads": 1
+    },
+    {
+      "cases": 26,
+      "ranks": 2,
+      "threads": 2
+    },
+    {
+      "cases": 21,
+      "ranks": 4,
+      "threads": 1
+    }
+  ],
+  "output_inventory": {
+    "bytes": 135676,
+    "sha256": "6c51215f3585489eac8487401a629bbccd9edd667ba3f830d7d79477f1f454c1"
+  },
+  "passed": true,
+  "platform": "Rocky Linux 9.9",
+  "reduction": {
+    "bytes": 3055,
+    "sha256": "878eabee3330bbf0a63dc8079445efdc8488514c64bd7af316d7cd328525a467"
+  },
+  "reversed_orders": 5,
+  "schema": "openmhd.slurm.hybrid-verification.v1",
+  "scope": "single node",
+  "serial_references": 21,
+  "source": "54b283782cf09200fcfe282f501df12ba66b7b0e",
+  "source_archive": {
+    "bytes": 6420480,
+    "sha256": "8dd1ae2867eb5b980820ac6d776f3476e50502b6b3b669c6658e016f3a1cf9b1"
+  }
+}
