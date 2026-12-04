@@ -1522,6 +1522,13 @@ qualification remain open.
 [Travelling export recovery](../../../tests/reference/m2c_oblique_wave/c02-deforming-third-window-recovery-20261204/verification.json) ·
 [Standing coarse review](../../../tests/reference/m2c_oblique_wave/c02-deforming-standing-third-window-coarse-20261204/verification.json).
 
+The travelling comparison from 258 to 514 intervals passed on Newton.
+The reducer joined the independently reviewed traces over 1,596,495
+face/time bins and met the registered limits for physical exchange
+and endpoint states. The adjacent 514-to-1,026-interval comparison
+is a separate gate for the next window.
+[Slurm comparison, input identities and exact bounds](../../../tests/reference/m2c_oblique_wave/c02-slurm-travelling-third-8-9-20261204/verification.json)
+
 The independent deforming reviewer can now propose vertices with a dual
 halfspace intersection. Exact arithmetic checks every halfspace and the
 closed face surface. If certification fails or the optional library is
