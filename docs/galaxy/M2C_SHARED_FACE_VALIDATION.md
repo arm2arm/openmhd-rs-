@@ -86,3 +86,9 @@ All 12 exact-field cases finished and their arithmetic-face RMS values were inde
 | xy | Cell average | 0.62302 | 1.20208 | 1.09131 |
 | xyz | Centroid | 0.36375 | 0.53334 | 0.42501 |
 | xyz | Cell average | 0.20204 | 0.29117 | 0.29142 |
+
+### Compact metric support comparison
+
+Keep the same periodic weighted quadratic fit and one Stokes exchange per shared face. In the compact comparison set the search radius to $R_i=(5/2)V_i^{1/3}$ and keep the weight $(1-q)^4$ for $q=|d|^2/R_i^2<1$. The cutoff test compares $|d|^6$ to $(125V_i/8)^2$ in dyadic arithmetic. The quadrature, QR bounds, rank criteria and volume derivative of the weights all use the selected radius. A deficient fit still rejects. This is a separate, opt-in static comparison for the existing localized accuracy failure.
+
+Compare the compact point and shared-face curls with the same six frozen reference packets, using the earlier error, order, divergence and mean limits. Replay the standard four-width point and shared-face profiles on the first quadratic fixture and compare their output bytes against the original executable. Evaluate the original and compact image cutoffs, the weight-rate calculation across a cutoff and the compact shared-face mean and constant-potential identities before releasing the fit comparisons.

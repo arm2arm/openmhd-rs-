@@ -2,7 +2,7 @@
 use mhd_vector_pot::operators3::{MovingSharedFaceCurl3, SharedFaceCurl3};
 use moving_mesh::three_d::{
     fit::{FitOrder3, SampleKey3},
-    operator_mesh::{CellId, OperatorMesh3},
+    operator_mesh::{CellId, MetricRadius3, OperatorMesh3},
     *,
 };
 use std::collections::BTreeMap;
@@ -358,4 +358,40 @@ fn metric_curl_from_imported_face_moments_matches_native_metric_geometry() {
             .sum();
         assert!(volume_mean.abs() < 1e-12);
     }
+}
+
+#[test]
+fn compact_metric_shared_curl_preserves_the_periodic_mean_and_constant_potential() {
+    let source = geometry(&jitter(), 0.);
+    let geometry = source.geometry();
+    let mesh = OperatorMesh3::from_validated(geometry).unwrap();
+    let covariance = geometry.faces().iter().map(|f| f.covariance).collect();
+    let compact = SharedFaceCurl3::from_metrics_with_metric_radius(
+        mesh,
+        covariance,
+        MetricRadius3::TwoAndAHalfWidths,
+    )
+    .unwrap();
+    let standard = SharedFaceCurl3::from_validated_metric(geometry).unwrap();
+    let values: Vec<_> = (0..geometry.cells().len()).map(sample).collect();
+    let field = compact.apply(&values).unwrap();
+    assert_ne!(field, standard.apply(&values).unwrap());
+    for direction in 0..3 {
+        let mean: f64 = geometry
+            .cells()
+            .iter()
+            .zip(&field)
+            .map(|(cell, b)| cell.volume * b[direction])
+            .sum();
+        assert!(mean.abs() < 1e-12);
+    }
+    let constant = vec![[2., -0.5, 1.]; field.len()];
+    let error = compact
+        .apply(&constant)
+        .unwrap()
+        .into_iter()
+        .flatten()
+        .map(f64::abs)
+        .fold(0., f64::max);
+    assert!(error < 1e-12);
 }

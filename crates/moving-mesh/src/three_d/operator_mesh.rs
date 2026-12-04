@@ -6,7 +6,7 @@ pub use galaxy_types::CellId;
 use std::collections::{BTreeMap, BTreeSet};
 
 mod metric;
-pub use metric::MetricSupport3;
+pub use metric::{MetricRadius3, MetricSupport3};
 
 #[derive(Debug, Clone, Copy)]
 pub struct OperatorCell3 {

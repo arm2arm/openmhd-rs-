@@ -11,10 +11,34 @@ use std::cmp::Ordering;
 const ROW_LIMIT: usize = 4096;
 type Result<T> = std::result::Result<T, FitError3>;
 
+/// Radius of a compact metric stencil in units of the owner's cube-root volume.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum MetricRadius3 {
+    FourWidths,
+    TwoAndAHalfWidths,
+}
+
+impl MetricRadius3 {
+    fn factor(self) -> f64 {
+        match self {
+            Self::FourWidths => 4.,
+            Self::TwoAndAHalfWidths => 2.5,
+        }
+    }
+
+    fn exact_cubed_factor(self) -> D {
+        match self {
+            Self::FourWidths => D::dyadic(64, 0),
+            Self::TwoAndAHalfWidths => D::dyadic(125, 3),
+        }
+    }
+}
+
 /// Index the represented centroid words. Its support depends only on
 /// periodic displacement and the owner volume, independently of face links.
 pub struct MetricSupport3<'a> {
     mesh: &'a OperatorMesh3,
+    radius: MetricRadius3,
     points: Vec<[D; 3]>,
     addresses: Vec<[i64; 3]>,
     bins: BTreeMap<[i64; 3], Vec<usize>>,
@@ -62,6 +86,10 @@ impl<'a> MetricSupport3<'a> {
     pub const POLICY: &'static str = "periodic-metric-quadratic-support-v1";
 
     pub fn new(mesh: &'a OperatorMesh3) -> Result<Self> {
+        Self::with_radius(mesh, MetricRadius3::FourWidths)
+    }
+
+    pub fn with_radius(mesh: &'a OperatorMesh3, radius: MetricRadius3) -> Result<Self> {
         if mesh.domain.boundary != Boundary3::Periodic {
             return Err(FitError3::UnsupportedBoundary);
         }
@@ -97,6 +125,7 @@ impl<'a> MetricSupport3<'a> {
         }
         Ok(Self {
             mesh,
+            radius,
             points,
             addresses,
             bins,
@@ -117,9 +146,12 @@ impl<'a> MetricSupport3<'a> {
             return Err(FitError3::InvalidVolume);
         }
         let exact_volume = D::from_f64(volume);
-        let radius_cubed = exact_volume.mul(&D::dyadic(64, 0)).map_err(fit_error)?;
+        let radius_cubed = exact_volume
+            .mul(&self.radius.exact_cubed_factor())
+            .map_err(fit_error)?;
         let radius_sixth = radius_cubed.mul(&radius_cubed).map_err(fit_error)?;
-        let radius = 4. * volume.cbrt();
+        let radius_factor = self.radius.factor();
+        let radius = radius_factor * volume.cbrt();
         let mut upper = radius;
         while cube(&D::from_f64(upper))?
             .cmp(&radius_cubed)
@@ -206,7 +238,7 @@ impl<'a> MetricSupport3<'a> {
             }
         }
         let samples = rows.values().map(|(_, sample)| *sample).collect();
-        let fit = PointFit3::metric_quadratic(volume, samples, &gaps)?;
+        let fit = PointFit3::metric_quadratic(volume, samples, &gaps, radius_factor)?;
         Ok(MeshFit3 {
             fit,
             owners: rows.values().map(|(i, _)| *i).collect(),
@@ -222,11 +254,8 @@ mod tests {
     use crate::three_d::{Domain3, Generator3, HalfSpaceOracle3};
     use std::collections::BTreeSet;
 
-    #[test]
-    fn metric_support_matches_literal_periodic_images_including_exact_cutoff() {
+    fn single_owner_box() -> OperatorMesh3 {
         let owner = SampleKey3::from_words(19, 1, Image3::ZERO).owner;
-        // V=1 exactly, R=4, and more than one period fits inside R
-        // on all three axes. The geometry is a single physical cell.
         let g = HalfSpaceOracle3::build(
             Domain3 {
                 anchor: [0.; 3],
@@ -240,7 +269,14 @@ mod tests {
             }],
         )
         .unwrap();
-        let m = OperatorMesh3::from_validated(&g).unwrap();
+        OperatorMesh3::from_validated(&g).unwrap()
+    }
+
+    #[test]
+    fn metric_support_matches_literal_periodic_images_including_exact_cutoff() {
+        // V=1 exactly, R=4, and more than one period fits inside R
+        // on all three axes. The geometry is a single physical cell.
+        let m = single_owner_box();
         assert_eq!(m.cells()[0].volume, 1.);
         let support = MetricSupport3::new(&m).unwrap();
         let fit = support.fit(0).unwrap();
@@ -267,8 +303,46 @@ mod tests {
     }
 
     #[test]
+    fn compact_metric_support_matches_literal_periodic_images_at_exact_cutoff() {
+        let m = single_owner_box();
+        assert_eq!(m.cells()[0].volume, 1.);
+        let support = MetricSupport3::with_radius(&m, MetricRadius3::TwoAndAHalfWidths).unwrap();
+        let fit = support.fit(0).unwrap();
+        let mut expected = BTreeSet::new();
+        for i in -5..=5 {
+            for j in -2..=2 {
+                for k in -1..=1 {
+                    if i * i + 4 * j * j + 16 * k * k < 25 {
+                        expected.insert(Image3([i, j, k]));
+                    }
+                }
+            }
+        }
+        assert!(expected.contains(&Image3([2, 1, 1])));
+        assert!(!expected.contains(&Image3([3, 0, 1])));
+        assert!(!expected.contains(&Image3([5, 0, 0])));
+        let observed: BTreeSet<_> = fit.fit.samples().iter().map(|s| s.key.image).collect();
+        assert_eq!(observed, expected);
+        assert_eq!(observed.len(), fit.fit.samples().len());
+        assert!(fit.owners.iter().all(|&owner| owner == 0));
+        let field = fit.fit.apply(&vec![2.5; observed.len()]).unwrap();
+        assert_eq!(field.value, 2.5);
+        assert_eq!(field.gradient, [0.; 3]);
+    }
+
+    #[test]
     fn metric_weight_tangent_matches_an_independent_rebuild_at_a_row_cutoff() {
+        check_metric_weight_tangent(4., 0.);
+    }
+
+    #[test]
+    fn compact_metric_weight_tangent_matches_rebuild_with_changing_volume() {
+        check_metric_weight_tangent(2.5, 0.125);
+    }
+
+    fn check_metric_weight_tangent(radius_factor: f64, dilation_rate: f64) {
         let build = |t: f64| {
+            let width = 1. + dilation_rate * t;
             let mut rows = Vec::new();
             let mut gaps = BTreeMap::new();
             let mut values = Vec::new();
@@ -284,11 +358,12 @@ mod tests {
                     0.
                 };
                 let displacement = if index == 27 {
-                    [4. + t, 0., 0.]
+                    [radius_factor + t, 0., 0.]
                 } else {
                     [base[0] + speed * t, base[1], base[2]]
                 };
-                let q = displacement.iter().map(|x| x * x).sum::<f64>() / 16.;
+                let q = displacement.iter().map(|x| x * x).sum::<f64>()
+                    / (radius_factor * width).powi(2);
                 if q < 1. {
                     gaps.insert(key, 1. - q);
                     rows.push(StencilSample3 {
@@ -301,13 +376,15 @@ mod tests {
                 }
             }
             (
-                PointFit3::metric_quadratic(1., rows, &gaps).unwrap(),
+                PointFit3::metric_quadratic(width.powi(3), rows, &gaps, radius_factor).unwrap(),
                 values,
                 rates,
             )
         };
         let (base, values, speeds) = build(0.);
-        let weights = base.quadratic_gradient_rate(&speeds, 0.).unwrap();
+        let weights = base
+            .quadratic_gradient_rate(&speeds, 3. * dilation_rate)
+            .unwrap();
         let tangent: [f64; 3] = std::array::from_fn(|k| {
             weights
                 .iter()

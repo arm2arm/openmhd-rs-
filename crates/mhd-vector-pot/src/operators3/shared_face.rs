@@ -7,7 +7,7 @@ use moving_mesh::parallel::{
 use moving_mesh::three_d::{
     Boundary3, Tensor3, ValidatedGeometry3, Vec3,
     fit::{FitError3, FitOrder3, ScalarJet3},
-    operator_mesh::{MeshFit3, MetricSupport3, OperatorMesh3},
+    operator_mesh::{MeshFit3, MetricRadius3, MetricSupport3, OperatorMesh3},
 };
 use std::collections::BTreeMap;
 
@@ -84,7 +84,7 @@ impl SharedFaceCurl3 {
     /// Construct a map on imported shared metrics. Each covariance must belong
     /// to the same polygon and canonical face order as the mesh.
     pub fn from_metrics(mesh: OperatorMesh3, covariances: Vec<Tensor3>) -> Result<Self, FitError3> {
-        Self::from_metrics_on_support(mesh, covariances, false)
+        Self::from_metrics_on_support(mesh, covariances, None)
     }
 
     /// Use the same periodic metric support on imported, canonically ordered
@@ -93,13 +93,22 @@ impl SharedFaceCurl3 {
         mesh: OperatorMesh3,
         covariances: Vec<Tensor3>,
     ) -> Result<Self, FitError3> {
-        Self::from_metrics_on_support(mesh, covariances, true)
+        Self::from_metrics_with_metric_radius(mesh, covariances, MetricRadius3::FourWidths)
+    }
+
+    /// Evaluate the same shared-face map with a selected metric radius.
+    pub fn from_metrics_with_metric_radius(
+        mesh: OperatorMesh3,
+        covariances: Vec<Tensor3>,
+        radius: MetricRadius3,
+    ) -> Result<Self, FitError3> {
+        Self::from_metrics_on_support(mesh, covariances, Some(radius))
     }
 
     fn from_metrics_on_support(
         mesh: OperatorMesh3,
         covariances: Vec<Tensor3>,
-        metric_support: bool,
+        metric_radius: Option<MetricRadius3>,
     ) -> Result<Self, FitError3> {
         if mesh.domain().boundary != Boundary3::Periodic {
             return Err(FitError3::UnsupportedBoundary);
@@ -130,8 +139,8 @@ impl SharedFaceCurl3 {
                 }
             }
         }
-        let support = metric_support
-            .then(|| MetricSupport3::new(&mesh))
+        let support = metric_radius
+            .map(|radius| MetricSupport3::with_radius(&mesh, radius))
             .transpose()?;
         let fits = parallel::map_indexed(mesh.cells().len(), std::num::NonZeroUsize::MIN, |i| {
             match &support {

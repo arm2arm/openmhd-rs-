@@ -105,7 +105,7 @@ def reference(selection, mesh, vertices, groups, exponents, component):
 
 def fit_profile(selection, mesh, vertices, groups, exponents, component):
     operator, support = selection["operator"], selection["support"]
-    if operator not in LABELS or support not in ("rings", "metric"):
+    if operator not in LABELS or support not in ("rings", "metric", "compact-metric"):
         raise ValueError("unknown periodic curl profile")
     covariance = np.empty((len(mesh["area"]), 3, 3))
     for ix, _, _, _, cov in polygon_moments(mesh, ordered_polygons(mesh, vertices, groups)):

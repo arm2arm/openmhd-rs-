@@ -89,7 +89,7 @@ pub struct PointFit3 {
     weights: Vec<f64>,
     triangular: Vec<Vec<f64>>,
     map: Vec<Vec<f64>>,
-    metric_support: bool,
+    metric_radius_factor: Option<f64>,
 }
 
 fn basis(d: Vec3) -> [f64; 10] {
@@ -137,15 +137,21 @@ impl PointFit3 {
         volume: f64,
         samples: Vec<StencilSample3>,
         gaps: &BTreeMap<SampleKey3, f64>,
+        radius_factor: f64,
     ) -> Result<Self, FitError3> {
-        Self::build_on_support(FitOrder3::Quadratic, volume, samples, Some(gaps))
+        Self::build_on_support(
+            FitOrder3::Quadratic,
+            volume,
+            samples,
+            Some((gaps, radius_factor)),
+        )
     }
 
     fn build_on_support(
         order: FitOrder3,
         volume: f64,
         mut samples: Vec<StencilSample3>,
-        metric_gaps: Option<&BTreeMap<SampleKey3, f64>>,
+        metric: Option<(&BTreeMap<SampleKey3, f64>, f64)>,
     ) -> Result<Self, FitError3> {
         let p = order.columns();
         let n = samples.len();
@@ -155,7 +161,7 @@ impl PointFit3 {
         if n <= p {
             return Err(FitError3::InsufficientSamples);
         }
-        if n > if metric_gaps.is_some() { 4096 } else { 256 } {
+        if n > if metric.is_some() { 4096 } else { 256 } {
             return Err(FitError3::SampleLimit);
         }
         samples.sort_by_key(|s| s.key);
@@ -169,10 +175,10 @@ impl PointFit3 {
         let mut weights = Vec::with_capacity(n);
         for sample in &samples {
             let d = sample.displacement;
-            if d.iter().any(|a| !a.is_finite()) || (metric_gaps.is_none() && d == [0.; 3]) {
+            if d.iter().any(|a| !a.is_finite()) || (metric.is_none() && d == [0.; 3]) {
                 return Err(FitError3::InvalidSample);
             }
-            let db = if metric_gaps.is_some() {
+            let db = if metric.is_some() {
                 d.map(|v| {
                     if v == 0. {
                         B::point(0.)
@@ -183,9 +189,9 @@ impl PointFit3 {
             } else {
                 d.map(B::point)
             };
-            let (sw, sb) = if let Some(gaps) = metric_gaps {
+            let (sw, sb) = if let Some((gaps, radius_factor)) = metric {
                 let gap = *gaps.get(&sample.key).ok_or(FitError3::InvalidSample)?;
-                let scaled_r = B::norm(&db).div(hb.mul(B::point(4.)));
+                let scaled_r = B::norm(&db).div(hb.mul(B::point(radius_factor)));
                 let possible = B::point(1.).sub(scaled_r.mul(scaled_r));
                 let nonnegative = B(possible.0.max(0.), possible.1.min(1.));
                 if !(0. < gap && gap <= 1.) || nonnegative.0 > nonnegative.1 {
@@ -254,7 +260,7 @@ impl PointFit3 {
             weights,
             triangular: qr.triangular,
             map,
-            metric_support: metric_gaps.is_some(),
+            metric_radius_factor: metric.map(|(_, factor)| factor),
         })
     }
 

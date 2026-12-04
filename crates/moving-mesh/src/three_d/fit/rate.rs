@@ -64,10 +64,10 @@ impl PointFit3 {
                 let [x, y, z] = u;
                 let [vx, vy, vz] = std::array::from_fn(|k| v[k] / h - u[k] * dilation);
                 let w = sw * sw;
-                let dw = if self.metric_support {
-                    // q=|d/h|²/16, w=(1-q)^4. Differentiate the
-                    // zero-extended weight without dividing by the cutoff gap.
-                    let dq = (x * vx + y * vy + z * vz) / 8.;
+                let dw = if let Some(radius_factor) = self.metric_radius_factor {
+                    // q=|d/h|²/radius_factor², w=(1-q)^4. Differentiate
+                    // the zero-extended weight without dividing by the cutoff gap.
+                    let dq = (x * vx + y * vy + z * vz) / (0.5 * radius_factor.powi(2));
                     -4. * sw * sw.sqrt() * dq
                 } else {
                     let radius = length(&d);

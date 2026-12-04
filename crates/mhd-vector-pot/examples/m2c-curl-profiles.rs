@@ -8,7 +8,7 @@ use moving_mesh::{
     three_d::{
         Boundary3, Domain3, Vec3,
         fit::{FitError3, FitOrder3},
-        operator_mesh::{MetricSupport3, OperatorMesh3},
+        operator_mesh::{MetricRadius3, MetricSupport3, OperatorMesh3},
     },
 };
 use std::{error::Error, fs, io::Write};
@@ -19,9 +19,11 @@ fn point_field(
     mesh: &OperatorMesh3,
     values: &[Vec3],
     mean: Vec3,
-    metric: bool,
+    metric: Option<MetricRadius3>,
 ) -> std::result::Result<Vec<Vec3>, FitError3> {
-    let metric_support = metric.then(|| MetricSupport3::new(mesh)).transpose()?;
+    let metric_support = metric
+        .map(|radius| MetricSupport3::with_radius(mesh, radius))
+        .transpose()?;
     parallel::map(mesh.cells().len(), |owner| {
         let fit = match &metric_support {
             Some(support) => support.fit(owner)?,
@@ -36,8 +38,9 @@ fn point_field(
 
 fn run(input: &[u8], operator: &str, support: &str) -> Result<Vec<u8>> {
     let metric = match support {
-        "rings" => false,
-        "metric" => true,
+        "rings" => None,
+        "metric" => Some(MetricRadius3::FourWidths),
+        "compact-metric" => Some(MetricRadius3::TwoAndAHalfWidths),
         _ => return Err("unknown quadratic support".into()),
     };
     let mut reader = Decoder::new(input);
@@ -75,8 +78,8 @@ fn run(input: &[u8], operator: &str, support: &str) -> Result<Vec<u8>> {
             )
         }
         "shared" => {
-            let op = if metric {
-                SharedFaceCurl3::from_metrics_with_metric_support(mesh, covariance)?
+            let op = if let Some(radius) = metric {
+                SharedFaceCurl3::from_metrics_with_metric_radius(mesh, covariance, radius)?
             } else {
                 SharedFaceCurl3::from_metrics(mesh, covariance)?
             };

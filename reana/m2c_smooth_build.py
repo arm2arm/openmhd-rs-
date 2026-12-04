@@ -85,6 +85,7 @@ if __name__ == "__main__":
     kind = parser.add_mutually_exclusive_group()
     kind.add_argument("--one-box-transport", action="store_true")
     kind.add_argument("--curl-profiles", action="store_true")
+    kind.add_argument("--compact-curl-profiles", action="store_true")
     kind.add_argument("--kinetic-circuit", action="store_true")
     kind.add_argument("--kinetic-planes", action="store_true")
     kind.add_argument("--kinetic-vertex", action="store_true")
@@ -101,6 +102,9 @@ if __name__ == "__main__":
         main(example="m2c-one-box")
     elif args.curl_profiles:
         main(example="m2c-curl-profiles", integration="m2c_shared_motion")
+    elif args.compact_curl_profiles:
+        main(example="m2c-curl-profiles", integration="m2c_shared_motion",
+             related_packages=("moving-mesh",), unit_prefix=("moving3::", "three_d::operator_mesh::metric::"))
     elif args.oblique_wave_indexed_geometry:
         main(example="m2c-alfven", features=("moving-mesh/large-geometry-budget",),
              related_packages=("moving-mesh",), unit_prefix=("moving3::", "three_d::"),
