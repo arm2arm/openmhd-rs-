@@ -9,6 +9,7 @@ pub(super) struct ScreenedCurl {
     transpose: Vec<Vec<[u32; 2]>>,
     volumes: Vec<f64>,
     diagonal: Vec<Vec3>,
+    screen_scales: Option<Vec<f64>>,
     method: InductionCorrection3,
 }
 
@@ -88,6 +89,32 @@ impl ScreenedCurl {
         {
             return Err("screened curl has a nonfinite or poorly scaled column".into());
         }
+        let screen_scales = if method == InductionCorrection3::MeshScaledResidual {
+            let total: f64 = volumes.iter().sum();
+            if !total.is_finite() || total <= 0. {
+                return Err("invalid box volume for mesh-scaled curl screen".into());
+            }
+            let scales: Vec<_> = volumes
+                .iter()
+                .map(|&volume| (volume / total).cbrt().powi(2))
+                .collect();
+            if scales
+                .iter()
+                .zip(&volumes)
+                .zip(&diagonal)
+                .any(|((&scale, &v), d)| {
+                    v <= 0.
+                        || !scale.is_finite()
+                        || scale <= 0.
+                        || d.iter().any(|&v| v > 0. && v * scale == 0.)
+                })
+            {
+                return Err("invalid mesh-scaled curl screen".into());
+            }
+            Some(scales)
+        } else {
+            None
+        };
         let mut transpose: Vec<_> = incoming.into_iter().map(Vec::with_capacity).collect();
         for (i, row) in rows.iter().enumerate() {
             let i = u32::try_from(i)?;
@@ -100,6 +127,7 @@ impl ScreenedCurl {
             transpose,
             volumes,
             diagonal,
+            screen_scales,
             method,
         })
     }
@@ -131,11 +159,15 @@ impl ScreenedCurl {
         });
         parallel::fill_indexed(output, CELL_GRAIN, |i| {
             let y = self.dual_column(weighted, i);
-            std::array::from_fn(|k| y[k] + self.diagonal[i][k] * x[i][k])
+            let scale = self.screen_scales.as_ref().map_or(1., |scales| scales[i]);
+            std::array::from_fn(|k| y[k] + (scale * self.diagonal[i][k]) * x[i][k])
         });
     }
     fn precondition_into(&self, x: &[Vec3], output: &mut [Vec3]) {
-        for ((slot, r), d) in output.iter_mut().zip(x).zip(&self.diagonal) {
+        for (i, ((slot, r), &column)) in output.iter_mut().zip(x).zip(&self.diagonal).enumerate() {
+            let d = self.screen_scales.as_ref().map_or(column, |scales| {
+                column.map(|value| value + scales[i] * value)
+            });
             *slot = std::array::from_fn(|k| if d[k] == 0. { 0. } else { r[k] / d[k] });
         }
     }
@@ -247,6 +279,58 @@ mod tests {
     use super::*;
     use moving_mesh::parallel::{team_size, with_threads};
     use moving_mesh::three_d::fit::SampleKey3;
+
+    #[test]
+    fn mesh_scaled_screen_matches_the_periodic_fourier_defect() {
+        let n = 8;
+        let h = 1. / f64::from(n);
+        let volume = h.powi(3);
+        let cell_count = (n * n * n) as usize;
+        let n = n as usize;
+        let volumes = vec![volume; cell_count];
+        let coefficient = volume / (2. * h);
+        let rows: Vec<_> = (0..cell_count)
+            .map(|i| {
+                let x = i % n;
+                let row = i - x;
+                let left = row + (x + n - 1) % n;
+                let right = row + (x + 1) % n;
+                BTreeMap::from([
+                    (left, [-coefficient, 0., 0.]),
+                    (right, [coefficient, 0., 0.]),
+                ])
+            })
+            .collect();
+        let angle = std::f64::consts::TAU * h;
+        let potential: Vec<_> = (0..cell_count)
+            .map(|i| [0., (angle * (i % n) as f64).sin(), 0.])
+            .collect();
+        let measure = |method, scale| {
+            let screen = ScreenedCurl::from_rows(volumes.clone(), rows.clone(), method).unwrap();
+            let target = screen.curl(&potential);
+            let (increment, solve) = screen.correction(&target, 1.).unwrap();
+            assert!(solve.iterations >= 2 && solve.true_residual <= 1e-9);
+            let corrected = screen.curl(&increment);
+            let remaining: Vec<_> = target
+                .iter()
+                .zip(&corrected)
+                .map(|(&expected, &actual)| sub(expected, actual))
+                .collect();
+            let fraction = (inner(&remaining, &remaining) / inner(&target, &target)).sqrt();
+            let diagonal = volume * scale / (2. * h * h);
+            let eigenvalue = volume * (angle.sin() / h).powi(2);
+            let predicted = (diagonal / (eigenvalue + diagonal)).powi(2);
+            assert!((fraction - predicted).abs() < 1e-10);
+            let mean = corrected
+                .iter()
+                .fold([0.; 3], |sum, &row| axpy(sum, volume, row));
+            assert!(dot(mean, mean).sqrt() < 1e-13);
+            fraction
+        };
+        let original = measure(InductionCorrection3::RefineResidual, 1.);
+        let scaled = measure(InductionCorrection3::MeshScaledResidual, h * h);
+        assert!(scaled < 0.01 * original);
+    }
 
     #[test]
     fn cubic_screened_normal_residual_matches_face_actions() {

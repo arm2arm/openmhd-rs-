@@ -91,6 +91,8 @@ pub enum InductionCorrection3 {
     Screened,
     /// Reapply the same screened solve to the remaining physical defect.
     RefineResidual,
+    /// Scale the normal-matrix screen by the squared cell-to-box length ratio.
+    MeshScaledResidual,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -1670,6 +1672,21 @@ mod tests {
 
     #[test]
     fn refined_induction_defect_preserves_the_compact_wave_restart() {
+        check_compact_wave_correction_restart(
+            InductionCorrection3::RefineResidual,
+            ObliqueWave3::Travelling,
+        );
+    }
+
+    #[test]
+    fn mesh_scaled_residual_preserves_the_compact_wave_restart() {
+        check_compact_wave_correction_restart(
+            InductionCorrection3::MeshScaledResidual,
+            ObliqueWave3::Standing,
+        );
+    }
+
+    fn check_compact_wave_correction_restart(correction: InductionCorrection3, wave: ObliqueWave3) {
         let domain = Domain3 {
             anchor: [0.; 3],
             width: [1.; 3],
@@ -1683,10 +1700,9 @@ mod tests {
             })
             .collect();
         let velocity = BTreeMap::from_iter(sites.iter().map(|g| (g.id, [0.; 3])));
-        let wave = ObliqueWave3::Travelling;
         let methods = CoupledMethods3 {
             face: FaceReconstruction3::CompactCellAverages,
-            correction: InductionCorrection3::RefineResidual,
+            correction,
             ..CoupledMethods3::default()
         };
         let mut sim = PeriodicMhd3::from_conserved_integrals_with_methods(

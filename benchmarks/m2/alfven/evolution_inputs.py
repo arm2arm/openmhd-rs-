@@ -20,9 +20,10 @@ COMPACT_CELL_AVERAGES = "compact-cell-averages-v1"
 BLENDED_CELL_AVERAGES = "blended-cell-averages-v1"
 WIDE_CENTER_COMPACT_JUMP = "wide-center-compact-jump-v1"
 COMPACT_RESIDUAL_CORRECTION = "compact-cell-averages-residual-correction-v1"
+COMPACT_MESH_SCALED_RESIDUAL = "compact-cell-averages-mesh-scaled-residual-v1"
 FACE_RECONSTRUCTIONS = frozenset((QUADRATIC_CELL_AVERAGES, COMPACT_CELL_AVERAGES,
                                  BLENDED_CELL_AVERAGES, WIDE_CENTER_COMPACT_JUMP,
-                                 COMPACT_RESIDUAL_CORRECTION))
+                                 COMPACT_RESIDUAL_CORRECTION, COMPACT_MESH_SCALED_RESIDUAL))
 BOOSTS = {1: (2., -1., 0.5), 2: (10., 7., -3.)}
 BOOST_MODE = "evolve-compact-cell-averages-boost-v1"
 DOMAIN = b"domain periodic 0 0 0 1 1 1\n"

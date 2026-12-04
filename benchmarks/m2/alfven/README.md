@@ -781,6 +781,28 @@ radians. At $64^3$ the phase component dominates the fitted mode error,
 with a relative nonmodal RMS of 0.00135. The independent ladder verdict
 remains failed. [Four harmonic fits and original trace identities](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/standing-harmonics/verification.json)
 
+### Mesh-scaled induction screen pilot
+
+The opt-in `compact-cell-averages-mesh-scaled-residual-v1` profile retains the
+compact face traces, the shared-face curl $C$ and both residual solves. It
+changes the positive screen in the normal system from $D$ to
+$D_i(V_i/V_{\rm box})^{2/3}$, where $D$ is the diagonal of $C^T V C$ and $V$ is
+the cell-volume weight. On a regular grid, $D_i$ scales as $V_i/h^2$. The new
+factor gives a screen proportional to $V_i/L^2$, where $L=V_{\rm box}^{1/3}$.
+For a reachable mode with curl magnitude $k_h$ on that grid, the fraction
+left after two corrections is $[D_i^\star/(V_i k_h^2 + D_i^\star)]^2$.
+This motivates testing the response to a smooth mode as the grid refines.
+
+Validate the Fourier response and checkpoint continuation before running
+separate fixed, regular standing-wave periods at $16^3$ and $32^3$. Use the
+original catalogs and cap $T/(16N)$, with four CPU threads and 16 GiB each.
+Retain the prior compact residual scheme as the same-grid comparator. Require
+all independent physical checks, zero face reconstruction fallbacks and
+smaller full-field magnetic error and absolute phase lag on both grids
+before extending the pilot. Any later standing-wave qualification also
+requires the original finest error limit of 2% and finest-three order of
+at least 1.8 on one binary at all four registered resolutions.
+
 On the fixed jittered $64^3$ mesh, both waves reached the first checkpoint
 after 128 steps and 256 Heun stages. Both reproduced the verified calibration
 prefix. Each used eight threads and peaked at 21.42 GiB. The native standing

@@ -131,6 +131,7 @@ enum Selection<'a> {
     Rates(FaceReconstruction3),
     DonorComparison,
     CompactResidualRates {
+        correction: InductionCorrection3,
         compare_donor: bool,
     },
     EventClock(u32),
@@ -342,6 +343,11 @@ fn induction_rates(
                 InductionCorrection3::RefineResidual => {
                     "m2c-oblique-induction-compact-residual-donor-v1"
                 }
+                InductionCorrection3::MeshScaledResidual => {
+                    return Err(
+                        "donor comparison is not registered for the mesh-scaled screen".into(),
+                    );
+                }
             };
             (schema, "DONOR_CELL", &row.baseline)
         }
@@ -358,6 +364,9 @@ fn induction_rates(
                     }
                     InductionCorrection3::RefineResidual => {
                         "m2c-oblique-induction-compact-cell-averages-residual-correction-v1"
+                    }
+                    InductionCorrection3::MeshScaledResidual => {
+                        "m2c-oblique-induction-compact-cell-averages-mesh-scaled-residual-v1"
                     }
                 },
                 FaceReconstruction3::BlendedCellAverages => {
@@ -728,6 +737,9 @@ fn calibrate_compact(
     let profile = match sim.induction_correction() {
         InductionCorrection3::Screened => "m2c-oblique-compact-calibration-v1",
         InductionCorrection3::RefineResidual => "m2c-oblique-compact-residual-calibration-v1",
+        InductionCorrection3::MeshScaledResidual => {
+            "m2c-oblique-compact-mesh-scaled-residual-calibration-v1"
+        }
     };
     writeln!(
         out,
@@ -871,9 +883,9 @@ fn run(
             face,
             ..CoupledMethods3::default()
         },
-        Selection::CompactResidualRates { .. } => CoupledMethods3 {
+        Selection::CompactResidualRates { correction, .. } => CoupledMethods3 {
             face: FaceReconstruction3::CompactCellAverages,
-            correction: InductionCorrection3::RefineResidual,
+            correction,
             ..CoupledMethods3::default()
         },
         Selection::CalibrateCompact(_, _, correction) => CoupledMethods3 {
@@ -1000,7 +1012,7 @@ fn run(
         }
         Selection::Rates(_) => return induction_rates(&mut out, &sim, wave, false),
         Selection::DonorComparison => return induction_rates(&mut out, &sim, wave, true),
-        Selection::CompactResidualRates { compare_donor } => {
+        Selection::CompactResidualRates { compare_donor, .. } => {
             return induction_rates(&mut out, &sim, wave, compare_donor);
         }
         Selection::EventClock(count) => {
@@ -1029,6 +1041,11 @@ fn run(
             if sim.induction_correction() == InductionCorrection3::RefineResidual =>
         {
             "m2c-oblique-alfven-compact-cell-averages-residual-correction-v1"
+        }
+        (FaceReconstruction3::CompactCellAverages, _)
+            if sim.induction_correction() == InductionCorrection3::MeshScaledResidual =>
+        {
+            "m2c-oblique-alfven-compact-cell-averages-mesh-scaled-residual-v1"
         }
         (FaceReconstruction3::QuadraticCellAverages, _) => {
             "m2c-oblique-alfven-quadratic-cell-averages-v1"
@@ -1222,10 +1239,16 @@ fn main() -> Result<()> {
                     mode.as_str(),
                     "induction-compact-cell-averages-residual-correction-v1"
                         | "induction-compact-residual-donor-v1"
+                        | "induction-compact-cell-averages-mesh-scaled-residual-v1"
                 ) =>
             {
                 let compare_donor = mode == "induction-compact-residual-donor-v1";
-                (wave, catalog, threads, Selection::CompactResidualRates { compare_donor })
+                let correction = if mode == "induction-compact-cell-averages-mesh-scaled-residual-v1" {
+                    InductionCorrection3::MeshScaledResidual
+                } else {
+                    InductionCorrection3::RefineResidual
+                };
+                (wave, catalog, threads, Selection::CompactResidualRates { correction, compare_donor })
             }
             [mode, wave, catalog, threads] if mode == "geometry-departure" => {
                 (wave, catalog, threads, Selection::GeometryDeparture)
@@ -1280,6 +1303,7 @@ fn main() -> Result<()> {
                     mode.as_str(),
                     "calibrate-compact-cell-averages-v1"
                         | "calibrate-compact-cell-averages-residual-correction-v1"
+                        | "calibrate-compact-cell-averages-mesh-scaled-residual-v1"
                 ) =>
             {
                 let cap: u32 = count.parse()?;
@@ -1287,10 +1311,10 @@ fn main() -> Result<()> {
                 if steps == 0 || steps >= cap as usize {
                     return Err("calibration steps must be positive and below the cap count".into());
                 }
-                let correction = if mode == "calibrate-compact-cell-averages-residual-correction-v1" {
-                    InductionCorrection3::RefineResidual
-                } else {
-                    InductionCorrection3::Screened
+                let correction = match mode.as_str() {
+                    "calibrate-compact-cell-averages-residual-correction-v1" => InductionCorrection3::RefineResidual,
+                    "calibrate-compact-cell-averages-mesh-scaled-residual-v1" => InductionCorrection3::MeshScaledResidual,
+                    _ => InductionCorrection3::Screened,
                 };
                 (wave, catalog, threads, Selection::CalibrateCompact(cap, steps, correction))
             }
@@ -1315,6 +1339,7 @@ fn main() -> Result<()> {
                         | "evolve-compact-cell-averages-v1" | "evolve-blended-cell-averages-v1"
                         | "evolve-wide-center-compact-jump-v1"
                         | "evolve-compact-cell-averages-residual-correction-v1"
+                        | "evolve-compact-cell-averages-mesh-scaled-residual-v1"
                         | "event-clock" | "geometry-clock"
                 ) => {
                 let n: u32 = count.parse()?;
@@ -1357,6 +1382,13 @@ fn main() -> Result<()> {
                         Selection::Evolve(n, CoupledMethods3 {
                             face: FaceReconstruction3::CompactCellAverages,
                             correction: InductionCorrection3::RefineResidual,
+                            ..CoupledMethods3::default()
+                        })
+                    }
+                    "evolve-compact-cell-averages-mesh-scaled-residual-v1" => {
+                        Selection::Evolve(n, CoupledMethods3 {
+                            face: FaceReconstruction3::CompactCellAverages,
+                            correction: InductionCorrection3::MeshScaledResidual,
                             ..CoupledMethods3::default()
                         })
                     }
