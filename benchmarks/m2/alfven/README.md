@@ -1539,6 +1539,13 @@ and endpoint states. The adjacent 514-to-1,026-interval comparison
 is a separate gate for the next window.
 [Slurm comparison, input identities and exact bounds](../../../tests/reference/m2c_oblique_wave/c02-slurm-travelling-third-8-9-20261204/verification.json)
 
+Both standing comparisons passed on Newton. The 258-to-514 and
+514-to-1,026 refinements met the registered physical exchange and
+endpoint limits in 1,596,495 and 3,189,555 face/time bins, respectively.
+The next deforming window requires the finest travelling comparison as
+well.
+[Standing refinement reports and input identities](../../../tests/reference/m2c_oblique_wave/c02-slurm-standing-third-20261204/verification.json)
+
 The independent deforming reviewer can now propose vertices with a dual
 halfspace intersection. Exact arithmetic checks every halfspace and the
 closed face surface. If certification fails or the optional library is
