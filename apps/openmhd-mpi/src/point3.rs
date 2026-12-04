@@ -77,12 +77,13 @@ fn operations<const N: usize>(
             d.finish()?;
             Ok(rows)
         })
-        .collect::<Result<_>>();
-    if layout.sparse_halos() {
+        .collect::<std::result::Result<_, String>>();
+    let profiles = if layout.sparse_halos() {
         layout.agree_result(profiles)
     } else {
         profiles
-    }
+    };
+    Ok(profiles?)
 }
 
 pub struct PointFields<'a> {
