@@ -936,6 +936,16 @@ one binary64 ULP. The initial import failure, cross-platform comparison
 and five passing reader controls are recorded with the matched result.
 [Mixed-scheduler review and original receipts](../../../tests/reference/m2c_oblique_wave/c02-slurm-mixed-period-20261204/verification.json)
 
+Both fixed jittered $64^3$ two-step restart checks finished on Newton
+with eight threads each. They reproduced the original REANA stage and
+face-reconstruction traces byte for byte and wrote hash-verified Slurm
+checkpoints. The earlier attempts reached the 1,800-second child timeout
+before writing a stage trace. With the child limit increased to 7,200
+seconds, the same checks completed in 1,866 and 1,869 seconds. Slurm
+released the two 145-step continuations after both short checks passed.
+Full-period accuracy requires the independent review.
+[Restart inputs, traces and checkpoint hashes](../../../tests/reference/m2c_oblique_wave/c02-slurm-jitter64-restart-20261204.json)
+
 ### Short runs for thread and resource calibration
 
 The coupled stages compute cell fits, gradients, limited traces and face
