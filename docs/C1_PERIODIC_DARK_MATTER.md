@@ -187,6 +187,23 @@ their signal-resolution flags. The three early comparisons locate
 differences before late-time halo formation. [Registered early epochs,
 resources and comparisons](../benchmarks/cosmology/c1_box32_early_growth.json).
 
+All four REANA runs completed and the independent review matched every
+particle ID across the twelve native snapshots. The differences below are
+mass-weighted RMS vector residuals divided by the RMS of the paired reference.
+
+| Scale factor | Rust–GADGET-4 displacement | Rust–GADGET-4 peculiar velocity | Rust force-grid velocity | Rust timestep velocity |
+|---|---:|---:|---:|---:|
+| 0.0166741 | 12.88% | 24.90% | 17.76% | 0.00324% |
+| 0.0177936 | 24.83% | 46.49% | 31.23% | 0.00494% |
+| 0.0202631 | 45.98% | 80.43% | 47.55% | 0.00797% |
+
+At the last early epoch the matched velocity projection onto the reference
+was 1.046 and its normalized correlation was 0.793. The discrepancy is
+already present near the initial time and is sensitive to force resolution.
+A same-snapshot acceleration comparison can distinguish mesh sampling and
+short-range force effects. [Native early outputs and three independent
+comparisons](../tests/reference/c1_periodic_dark_matter/299fca32b3/early-growth/verification.json).
+
 ### Measured Rust refinement
 
 All four Rust runs reached all three registered epochs with the original
