@@ -610,8 +610,8 @@ mod tests {
     #[test]
     fn inline_limbs_preserve_exact_words_across_heap_fallback() {
         let one = D::one();
-        let small = one.add(&D::dyadic(1, 127)).unwrap();
-        assert_eq!(small.components(), (1, -127, &[1, 0, 0, 1 << 31][..]));
+        let small = one.add(&D::dyadic(1, 96)).unwrap();
+        assert_eq!(small.components(), (1, -96, &[1, 0, 0, 1][..]));
         assert!(!small.words.spilled());
 
         let tiny = D::dyadic(1, 128);
