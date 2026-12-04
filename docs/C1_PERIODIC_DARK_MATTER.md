@@ -183,6 +183,12 @@ in the registered code units. The evidence includes the original HDF5
 snapshot and its byte-pinned converted particle catalogue.
 [Verified larger-box initial state](../tests/reference/c1_periodic_dark_matter/d7369b84f4/gadget-initial-box64/verification.json).
 
+Before evolving the larger box, compare the native Rust start with every
+HDF5 particle value and time one synchronized TSC step on $256^3$ and
+$512^3$ force grids. Each selection uses one eight-thread process. The
+registered matrix gives the finer grid a larger memory allocation.
+[Larger-box handoff and timing selections](../benchmarks/cosmology/c1_box64_tsc_handoff.json).
+
 ### Early growth comparison
 
 Use the same initial particle words to measure where the discrepancy starts.
@@ -306,6 +312,15 @@ The combined compensation is $\prod_j \mathrm{sinc}(k_j\Delta x/2)^{-6}$.
 The Gaussian smoothing length, short-range correction, softening, initial
 particles and all force limits carry over from the first split campaign.
 [Registered TSC force comparison](../benchmarks/cosmology/c1_gaussian_tsc_validation.json).
+
+The immutable TSC build passed all four build gates and all thirteen Rust
+controls. All six force selections and the independent review passed. The
+largest relative RMS against Ewald was 0.1385%. The half-cell response
+was 0.2817% on $128^3$ and 0.1096% on $256^3$, below the 2% limit on both
+grids. The unshifted grids differed by 0.1474% RMS. This qualifies the TSC
+force calculation for the registered initial particle state and releases
+the short matched growth comparison.
+[TSC force results and retained evidence](../tests/reference/c1_periodic_dark_matter/6455382e7c/gaussian-split-forces/verification.json).
 
 ### Measured Rust refinement
 

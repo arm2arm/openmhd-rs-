@@ -1,0 +1,13 @@
+{
+  "schema": "openmhd-c1-box64-tsc-handoff-v1",
+  "initial_source": "d7369b84f4b72e80660b5eb8e47b741cdd27c65b",
+  "force_source": "6455382e7c90782fe73a79e53676c223827a5b40",
+  "force_protocol": "benchmarks/cosmology/c1_gaussian_tsc_validation.json",
+  "particles": 262144,
+  "box_length_mpc_over_h": 100.0,
+  "selections": [
+    {"side": 256, "cpus": 8, "memory": "8Gi", "seconds": 600},
+    {"side": 512, "cpus": 8, "memory": "20Gi", "seconds": 600}
+  ],
+  "milestone_qualification": false
+}
