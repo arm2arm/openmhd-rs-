@@ -1582,6 +1582,13 @@ still has its own workflow and each adjacent pair has a separate
 reduction. A failed native or independent replay leaves an explicit
 failed review and no complete comparison inventory.
 
+For the already completed third standing coarse window, the compact
+comparison records occupy 160.3 MB and the compressed native trace
+occupies 490.1 MB. The new reader passed its frozen REANA import,
+byte-for-byte part reconstruction and changed-parent rejection controls.
+The fourth window is gated by both adjacent comparisons on its own
+third-window parent. [Replay control receipts](../../../tests/reference/m2c_review_transfer/inline/48c4af8439/verification.json).
+
 ### Measuring an evolved wave on its final mesh
 
 The full-period comparison reads both endpoint snapshots and every predictor and corrector from the native run. It checks the accepted timesteps, follows each persistent generator through its periodic crossings, and reconstructs the final Voronoi cells from the exported binary64 positions. The original bins still cover the box when the evolved sites leave some bins empty. The farthest corner of each original bin bounds the distance to its assigned evolved site. A common translation keeps this bound tight for rigid motion. The comparison checks cell volumes, centroids, outward polygon vertices and both incidences of each shared face. [Endpoint geometry](jitter_geometry.py) · [Evolution comparison](review_evolution.py)
