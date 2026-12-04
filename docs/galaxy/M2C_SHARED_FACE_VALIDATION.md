@@ -91,7 +91,7 @@ On these fixed grids the generator spacing is at least about $0.7/N$ even with j
 
 ### Compact metric support comparison
 
-Keep the same periodic weighted quadratic fit and one Stokes exchange per shared face. In the compact comparison set the search radius to $R_i=(5/2)V_i^{1/3}$ and keep the weight $(1-q)^4$ for $q=|d|^2/R_i^2<1$. The cutoff test compares $|d|^6$ to $(125V_i/8)^2$ in dyadic arithmetic. The quadrature, QR bounds, rank criteria and volume derivative of the weights all use the selected radius. A deficient fit still rejects. This is a separate, opt-in static comparison for the existing localized accuracy failure.
+Keep the same periodic weighted quadratic fit and one Stokes exchange per shared face. In the compact comparison set the search radius to $R_i=(5/2)V_i^{1/3}$ and keep the weight $(1-q)^4$ for $q=|d|^2/R_i^2<1$. The cutoff test compares $|d|^6$ to $(125V_i/8)^2$ in dyadic arithmetic. The selected radius enters both the QR weight bounds and the volume derivative of the weights. Face quadrature and rank criteria follow the original shared-face formulation. A deficient fit rejects. This is a separate, opt-in static comparison for the existing localized accuracy failure.
 
 Compare the compact point and shared-face curls with the same six frozen reference packets, using the earlier error, order, divergence and mean limits. Replay the standard four-width point and shared-face profiles on the first quadratic fixture and compare their output bytes against the original executable. Evaluate the original and compact image cutoffs, the weight-rate calculation across a cutoff and the compact shared-face mean and constant-potential identities before releasing the fit comparisons.
 
