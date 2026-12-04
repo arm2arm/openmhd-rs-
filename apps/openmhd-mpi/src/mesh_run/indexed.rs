@@ -30,7 +30,8 @@ pub(super) fn export(
         let assign = partition(catalog.domain, &sites, &weights, layout)?;
         let start = Instant::now();
         let received_before = layout.bytes_received.get();
-        let assembled = HalfSpaceOracle3::build_indexed_root_layout(catalog.domain, &sites, &assign, layout)?;
+        let assembled =
+            HalfSpaceOracle3::build_indexed_root_layout(catalog.domain, &sites, &assign, layout)?;
         eprintln!(
             "openmhd-indexed-mesh rank={} epoch={epoch} tessellation_seconds={:.9}",
             layout.rank(),
@@ -47,34 +48,34 @@ pub(super) fn export(
         // next partition needs just wrapped generator positions and measured weights.
         let update = assembled
             .map(|(geometry, work)| -> Result<Vec<u8>> {
-            motion_io::write_epoch(&mut mesh, epoch, time, &geometry)?;
-            for (cell, &cost) in geometry.cells().iter().zip(&work) {
-                let id = cell.generator.id.entity();
-                writeln!(loads, "{epoch},{id},{},{cost}", assign.owner(id)?)?;
-            }
-            let Some(&step) = steps.get(epoch) else {
-                std::fs::create_dir(out)?;
-                save(out, "mesh.csv", &mesh)?;
-                save(out, "ownership.csv", &loads)?;
-                return Ok(Vec::new());
-            };
-            if !((time + step).is_finite() && time + step > time) {
-                return Err("invalid mesh clock".into());
-            }
-            let next = generator_endpoints3(&geometry, &prescribed, step)?;
-            let mut payload = Encoder::new();
-            payload.usize(next.len());
-            for (site, cost) in next.into_iter().zip(work) {
-                let id = site.id.entity();
-                payload.u64(id.namespace());
-                payload.u64(id.counter());
-                payload.floats(&site.position);
-                for image in site.winding.0 {
-                    payload.u64(image as u64);
+                motion_io::write_epoch(&mut mesh, epoch, time, &geometry)?;
+                for (cell, &cost) in geometry.cells().iter().zip(&work) {
+                    let id = cell.generator.id.entity();
+                    writeln!(loads, "{epoch},{id},{},{cost}", assign.owner(id)?)?;
                 }
-                payload.u64(cost);
-            }
-            Ok(payload.finish())
+                let Some(&step) = steps.get(epoch) else {
+                    std::fs::create_dir(out)?;
+                    save(out, "mesh.csv", &mesh)?;
+                    save(out, "ownership.csv", &loads)?;
+                    return Ok(Vec::new());
+                };
+                if !((time + step).is_finite() && time + step > time) {
+                    return Err("invalid mesh clock".into());
+                }
+                let next = generator_endpoints3(&geometry, &prescribed, step)?;
+                let mut payload = Encoder::new();
+                payload.usize(next.len());
+                for (site, cost) in next.into_iter().zip(work) {
+                    let id = site.id.entity();
+                    payload.u64(id.namespace());
+                    payload.u64(id.counter());
+                    payload.floats(&site.position);
+                    for image in site.winding.0 {
+                        payload.u64(image as u64);
+                    }
+                    payload.u64(cost);
+                }
+                Ok(payload.finish())
             })
             .transpose()
             .map_err(|error| error.to_string());
@@ -97,12 +98,20 @@ pub(super) fn export(
         for _ in 0..count {
             let id = CellId::new(EntityId::new(input.u64()?, input.u64()?));
             let position = input.floats()?;
-            let winding = Image3([input.u64()? as i64, input.u64()? as i64, input.u64()? as i64]);
+            let winding = Image3([
+                input.u64()? as i64,
+                input.u64()? as i64,
+                input.u64()? as i64,
+            ]);
             let cost = input.u64()?;
             if !catalog.flow.contains_key(&id) || cost == 0 || weights.insert(id, cost).is_some() {
                 return Err("invalid indexed geometry endpoint owner".into());
             }
-            sites.push(Generator3 { id, position, winding });
+            sites.push(Generator3 {
+                id,
+                position,
+                winding,
+            });
         }
         input.finish()?;
         time += step;

@@ -43,7 +43,11 @@ impl<'a> MpiLayout<'a> {
         self.exchange_packets(send, false)?
             .ok_or_else(|| "missing all-rank exchange".into())
     }
-    fn exchange_packets(&self, send: &[u8], root_only: bool) -> Result<Option<Vec<Vec<u8>>>, String> {
+    fn exchange_packets(
+        &self,
+        send: &[u8],
+        root_only: bool,
+    ) -> Result<Option<Vec<Vec<u8>>>, String> {
         let start = Instant::now();
         let n = self.ranks().get();
         let mut sizes = vec![0u64; n];
@@ -153,29 +157,29 @@ impl<'a> MpiLayout<'a> {
 }
 
 fn decode_packets(owners: &[usize], messages: Vec<Vec<u8>>) -> Result<Vec<Vec<u8>>, String> {
-        let mut assembled: Vec<Option<Result<Vec<u8>, String>>> =
-            (0..owners.len()).map(|_| None).collect();
-        for (source, body) in messages.iter().enumerate() {
-            let mut d = Decoder::new(body);
-            let count = d.count(17)?;
-            for _ in 0..count {
-                let i = d.usize()?;
-                if owners.get(i) != Some(&source) || assembled[i].is_some() {
-                    return Err("duplicate or misowned MPI row".into());
-                }
-                let success = d.boolean()?;
-                assembled[i] = Some(if success {
-                    Ok(d.bytes()?.to_vec())
-                } else {
-                    Err(d.string()?)
-                });
+    let mut assembled: Vec<Option<Result<Vec<u8>, String>>> =
+        (0..owners.len()).map(|_| None).collect();
+    for (source, body) in messages.iter().enumerate() {
+        let mut d = Decoder::new(body);
+        let count = d.count(17)?;
+        for _ in 0..count {
+            let i = d.usize()?;
+            if owners.get(i) != Some(&source) || assembled[i].is_some() {
+                return Err("duplicate or misowned MPI row".into());
             }
-            d.finish()?;
+            let success = d.boolean()?;
+            assembled[i] = Some(if success {
+                Ok(d.bytes()?.to_vec())
+            } else {
+                Err(d.string()?)
+            });
         }
-        assembled
-            .into_iter()
-            .map(|row| row.ok_or_else(|| String::from("missing MPI row"))?)
-            .collect()
+        d.finish()?;
+    }
+    assembled
+        .into_iter()
+        .map(|row| row.ok_or_else(|| String::from("missing MPI row"))?)
+        .collect()
 }
 
 impl Layout for MpiLayout<'_> {
@@ -213,7 +217,11 @@ impl Layout for MpiLayout<'_> {
         self.compute_packets(owners, compute, false)?
             .ok_or_else(|| "missing all-rank owner packets".into())
     }
-    fn packets_to_root<F>(&self, owners: &[usize], compute: F) -> Result<Option<Vec<Vec<u8>>>, String>
+    fn packets_to_root<F>(
+        &self,
+        owners: &[usize],
+        compute: F,
+    ) -> Result<Option<Vec<Vec<u8>>>, String>
     where
         F: Fn(usize) -> Result<Vec<u8>, String> + Send + Sync,
     {
