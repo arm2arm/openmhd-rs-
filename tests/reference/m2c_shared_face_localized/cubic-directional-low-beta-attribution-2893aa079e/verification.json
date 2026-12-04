@@ -1,0 +1,312 @@
+{
+  "evidence": {
+    "bytes": 116247,
+    "members": {
+      "attribution/inputs.json": {
+        "bytes": 1156,
+        "sha256": "52370d216aebafc1ddf28a027ffbcda8de82187cb70800be2823e1d9470a632d"
+      },
+      "attribution/outputs/review.json": {
+        "bytes": 9714,
+        "sha256": "67fc795825d38ae4c71f189c341a0f4f1831f963a33d03ecfe70b3bf52d9c32d"
+      },
+      "attribution/reana.yaml": {
+        "bytes": 999,
+        "sha256": "11a777194a3b5a016e615aa5f0f7a962c04ddc161d0ad727861626db6ce0ca84"
+      },
+      "attribution/result.json": {
+        "bytes": 428,
+        "sha256": "3d8c662e28a06017c9ee6291f4d95911c3a151441dff85571317b09f02ff3034"
+      },
+      "attribution/terminal.json": {
+        "bytes": 217,
+        "sha256": "afec2c5f695d07da258cd20bb7bdc76bcbadc931b4fd4a3c7be9ffb27325255a"
+      },
+      "attribution/verified-start.json": {
+        "bytes": 339,
+        "sha256": "dd68d6e0a1386a78de54d8684ec3a99385942526007859c3d1873f11f056ce57"
+      },
+      "coordinator.py": {
+        "bytes": 3757,
+        "sha256": "0fd563a12a72ea249ca9fe42a8cdf6f5497244129ef6e8475b80305775405780"
+      },
+      "job.json": {
+        "bytes": 836,
+        "sha256": "700543f9f7f9237c4cfcb4854a25ca34bc8d3b44865f9e5a2776ae1eb211bf43"
+      },
+      "original/catalog.txt": {
+        "bytes": 3369,
+        "sha256": "5c9f8f6f5411e04f19265093f5ac5cedfecd7c4216e981374b352420a65ca25e"
+      },
+      "original/heun-1.gz": {
+        "bytes": 85562,
+        "sha256": "ddaae3eb375f82bab0164a149fa567b824fa0914c799904528cf9398c60d56f5"
+      },
+      "original/verification.json": {
+        "bytes": 67519,
+        "sha256": "d336c701823b2dc9ab0d190ed8fcb6bb0a51e7f4ab571a21d5271c72bd083d7b"
+      },
+      "restore.py": {
+        "bytes": 577,
+        "sha256": "78fe94688dd46d450b0752f7167710fef6eb366c4621a869d94334e3becfb538"
+      },
+      "review_cubic_affine.py": {
+        "bytes": 22408,
+        "sha256": "7a15de03521537df4fa9dd495c0a0663a545985b032e595df30dcce7b081678e"
+      },
+      "review_low_beta_initial.py": {
+        "bytes": 4989,
+        "sha256": "e3718c8973a300e515a2d01f8fd7fc0571d3e734cb91cb3ece4af8a2cd293a83"
+      },
+      "unpack_review.py": {
+        "bytes": 1256,
+        "sha256": "02acfb62a214a6dbb137272e3a533bb10f87aa64d678f13faba505660f7d62c5"
+      }
+    },
+    "name": "beta-attribution-evidence.tar.gz",
+    "sha256": "ac5ff722acc5e93fea8abf8c5830bd44a1d7964c6ed1929dc3e141c875af25a8"
+  },
+  "observation": {
+    "analytic_field_outside_limit": [],
+    "cells": {
+      "00000000000000490000000000000000": {
+        "analytic_field_beta": 0.023409042041638732,
+        "analytic_field_pressure": 0.01170473058008384,
+        "pressure_difference_from_field": -0.007430829662545626,
+        "solver_beta": 0.008361258862888118,
+        "solver_pressure": 0.0042739009175382136,
+        "volume": 0.03350101679500636
+      },
+      "00000000000000490000000000000001": {
+        "analytic_field_beta": 0.02341146101646821,
+        "analytic_field_pressure": 0.01170591921833484,
+        "pressure_difference_from_field": -0.0050601212733299,
+        "solver_beta": 0.01309263387580409,
+        "solver_pressure": 0.006645797945004941,
+        "volume": 0.04172354910556672
+      },
+      "00000000000000490000000000000002": {
+        "analytic_field_beta": 0.023427655878738015,
+        "analytic_field_pressure": 0.011713876956643821,
+        "pressure_difference_from_field": -0.00010005092738630998,
+        "solver_beta": 0.023220585167224955,
+        "solver_pressure": 0.01161382602925751,
+        "volume": 0.03536905576788449
+      },
+      "00000000000000490000000000000003": {
+        "analytic_field_beta": 0.023389904555527488,
+        "analytic_field_pressure": 0.01169532663376336,
+        "pressure_difference_from_field": -0.0034927558430066954,
+        "solver_beta": 0.016234512350361472,
+        "solver_pressure": 0.008202570790756664,
+        "volume": 0.03450733387974072
+      },
+      "00000000000000490000000000000004": {
+        "analytic_field_beta": 0.02342884415278734,
+        "analytic_field_pressure": 0.011714460836433245,
+        "pressure_difference_from_field": -0.0006263267537886414,
+        "solver_beta": 0.022134604442678743,
+        "solver_pressure": 0.011088134082644602,
+        "volume": 0.03956524603615523
+      },
+      "00000000000000490000000000000005": {
+        "analytic_field_beta": 0.023364523592618158,
+        "analytic_field_pressure": 0.011682854303624594,
+        "pressure_difference_from_field": -0.0031662134520025437,
+        "solver_beta": 0.016872163359891435,
+        "solver_pressure": 0.00851664085162205,
+        "volume": 0.037085929863877924
+      },
+      "00000000000000490000000000000006": {
+        "analytic_field_beta": 0.02340035352880457,
+        "analytic_field_pressure": 0.011700461175076523,
+        "pressure_difference_from_field": 0.008116350475574302,
+        "solver_beta": 0.040621736612300785,
+        "solver_pressure": 0.019816811650650825,
+        "volume": 0.0376879215982527
+      },
+      "00000000000000490000000000000007": {
+        "analytic_field_beta": 0.023392769079838553,
+        "analytic_field_pressure": 0.011696734245808037,
+        "pressure_difference_from_field": 0.011997657130628796,
+        "solver_beta": 0.049156605326909325,
+        "solver_pressure": 0.023694391376436832,
+        "volume": 0.03964573636596437
+      },
+      "00000000000000490000000000000008": {
+        "analytic_field_beta": 0.023422576452142546,
+        "analytic_field_pressure": 0.011711381077655798,
+        "pressure_difference_from_field": 0.00912361606702487,
+        "solver_beta": 0.04284228427888552,
+        "solver_pressure": 0.020834997144680668,
+        "volume": 0.03746581524682456
+      },
+      "00000000000000490000000000000009": {
+        "analytic_field_beta": 0.023378444861140282,
+        "analytic_field_pressure": 0.011689695341302288,
+        "pressure_difference_from_field": 0.009582998907920129,
+        "solver_beta": 0.043802905964877244,
+        "solver_pressure": 0.021272694249222415,
+        "volume": 0.03904184592046173
+      },
+      "0000000000000049000000000000000a": {
+        "analytic_field_beta": 0.023339984281793187,
+        "analytic_field_pressure": 0.011670795121749603,
+        "pressure_difference_from_field": 0.0130752586413171,
+        "solver_beta": 0.05150904560795893,
+        "solver_pressure": 0.024746053763066704,
+        "volume": 0.03680618955077643
+      },
+      "0000000000000049000000000000000b": {
+        "analytic_field_beta": 0.023422962474177144,
+        "analytic_field_pressure": 0.01171157075804587,
+        "pressure_difference_from_field": 0.009900695845021549,
+        "solver_beta": 0.04454734173605954,
+        "solver_pressure": 0.021612266603067417,
+        "volume": 0.039316990893229924
+      },
+      "0000000000000049000000000000000c": {
+        "analytic_field_beta": 0.023400206039309365,
+        "analytic_field_pressure": 0.011700388700476742,
+        "pressure_difference_from_field": -0.005921986586496079,
+        "solver_beta": 0.011354798092444676,
+        "solver_pressure": 0.005778402113980663,
+        "volume": 0.04264738136317185
+      },
+      "0000000000000049000000000000000d": {
+        "analytic_field_beta": 0.02338148615186559,
+        "analytic_field_pressure": 0.011691189840476858,
+        "pressure_difference_from_field": -0.004784014583071212,
+        "solver_beta": 0.01361837852089225,
+        "solver_pressure": 0.006907175257405646,
+        "volume": 0.03303141911356585
+      },
+      "0000000000000049000000000000000e": {
+        "analytic_field_beta": 0.023428868260870223,
+        "analytic_field_pressure": 0.011714472682362042,
+        "pressure_difference_from_field": -0.007699170657948401,
+        "solver_beta": 0.007849279392284258,
+        "solver_pressure": 0.004015302024413642,
+        "volume": 0.040108385345715925
+      },
+      "0000000000000049000000000000000f": {
+        "analytic_field_beta": 0.023426268359089956,
+        "analytic_field_pressure": 0.011713195172657674,
+        "pressure_difference_from_field": -0.007954101722188751,
+        "solver_beta": 0.007342929441387544,
+        "solver_pressure": 0.0037590934504689224,
+        "volume": 0.035049027184951995
+      },
+      "00000000000000490000000000000010": {
+        "analytic_field_beta": 0.02336260453658547,
+        "analytic_field_pressure": 0.011681911251065383,
+        "pressure_difference_from_field": -0.007160146102974531,
+        "solver_beta": 0.008852904497701392,
+        "solver_pressure": 0.004521765148090853,
+        "volume": 0.03719992019042255
+      },
+      "00000000000000490000000000000011": {
+        "analytic_field_beta": 0.023409313672473286,
+        "analytic_field_pressure": 0.011704864054523997,
+        "pressure_difference_from_field": -0.007274567907983535,
+        "solver_beta": 0.008671201056068169,
+        "solver_pressure": 0.004430296146540461,
+        "volume": 0.03858259269198644
+      },
+      "00000000000000490000000000000012": {
+        "analytic_field_beta": 0.023432398862789732,
+        "analytic_field_pressure": 0.011716207500911211,
+        "pressure_difference_from_field": -0.006901149964316098,
+        "solver_beta": 0.009434776159531009,
+        "solver_pressure": 0.004815057536595114,
+        "volume": 0.031886616026580286
+      },
+      "00000000000000490000000000000013": {
+        "analytic_field_beta": 0.02342551670711321,
+        "analytic_field_pressure": 0.011712825833679585,
+        "pressure_difference_from_field": -0.006041298069428475,
+        "solver_beta": 0.011141071736489414,
+        "solver_pressure": 0.005671527764251111,
+        "volume": 0.03366117859780425
+      },
+      "00000000000000490000000000000014": {
+        "analytic_field_beta": 0.02343246961395091,
+        "analytic_field_pressure": 0.011716242265550155,
+        "pressure_difference_from_field": -0.0032788451062842577,
+        "solver_beta": 0.016710411131369812,
+        "solver_pressure": 0.008437397159265897,
+        "volume": 0.03567701395985031
+      },
+      "00000000000000490000000000000015": {
+        "analytic_field_beta": 0.023421223558170876,
+        "analytic_field_pressure": 0.011710716302689167,
+        "pressure_difference_from_field": 0.010306498093913121,
+        "solver_beta": 0.04543897330069878,
+        "solver_pressure": 0.022017214396602286,
+        "volume": 0.043302884582853245
+      },
+      "00000000000000490000000000000016": {
+        "analytic_field_beta": 0.023420693292672455,
+        "analytic_field_pressure": 0.011710455744415068,
+        "pressure_difference_from_field": 0.007284441152449075,
+        "solver_beta": 0.038838175166812205,
+        "solver_pressure": 0.018994896896864143,
+        "volume": 0.03061473212013686
+      },
+      "00000000000000490000000000000017": {
+        "analytic_field_beta": 0.023424911397212814,
+        "analytic_field_pressure": 0.011712528402460681,
+        "pressure_difference_from_field": 0.00941857554416787,
+        "solver_beta": 0.043490802145051265,
+        "solver_pressure": 0.02113110394662855,
+        "volume": 0.03609478527057543
+      },
+      "00000000000000490000000000000018": {
+        "analytic_field_beta": 0.023403400263111274,
+        "analytic_field_pressure": 0.011701958300884352,
+        "pressure_difference_from_field": -0.007798698933657853,
+        "solver_beta": 0.007627887646056444,
+        "solver_pressure": 0.0039032593672264993,
+        "volume": 0.037999510239093384
+      },
+      "00000000000000490000000000000019": {
+        "analytic_field_beta": 0.023405694318431362,
+        "analytic_field_pressure": 0.011703085565541761,
+        "pressure_difference_from_field": -0.004412548145722185,
+        "solver_beta": 0.014390288167589997,
+        "solver_pressure": 0.0072905374198195755,
+        "volume": 0.03773240407308112
+      },
+      "0000000000000049000000000000001a": {
+        "analytic_field_beta": 0.023361521538566132,
+        "analytic_field_pressure": 0.011681379048619852,
+        "pressure_difference_from_field": -0.004212072486877399,
+        "solver_beta": 0.014751430031508566,
+        "solver_pressure": 0.007469306561742452,
+        "volume": 0.03469551821646936
+      }
+    },
+    "highest_analytic_field_beta_owner": "00000000000000490000000000000014",
+    "highest_solver_beta_owner": "0000000000000049000000000000000a",
+    "original_workflow": "a80229a3-d8a4-4583-9bb1-c8a06a550d92",
+    "schema": "openmhd-cf-beta-initial-attribution-v1",
+    "solver_outside_limit": [
+      "0000000000000049000000000000000a"
+    ],
+    "source": "32989a70bc031d8bfb241a91d8968fe5250208b1"
+  },
+  "source": "2893aa079e22c896852b655dc8e36629600dd532",
+  "whole_cf": false,
+  "workflow": {
+    "inputs": "52370d216aebafc1ddf28a027ffbcda8de82187cb70800be2823e1d9470a632d",
+    "outputs": {
+      "review.json": {
+        "bytes": 9714,
+        "sha256": "67fc795825d38ae4c71f189c341a0f4f1831f963a33d03ecfe70b3bf52d9c32d"
+      }
+    },
+    "spec": "11a777194a3b5a016e615aa5f0f7a962c04ddc161d0ad727861626db6ce0ca84",
+    "uuid": "33279868-b414-4488-a6a0-b29ea23e4378",
+    "workflow": "openmhd-cf-beta-initial-attribution-2893aa079e.1"
+  }
+}
