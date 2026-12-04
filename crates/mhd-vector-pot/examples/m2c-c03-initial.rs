@@ -1,12 +1,18 @@
-//! Prepare the C03 blast and 3D Orszag–Tang initial states on a Cartesian tessellation.
+//! Initialize and evolve the C03 blast and 3D Orszag–Tang fixtures.
 use mhd_core::{IdealGas, dot};
 use mhd_vector_pot::moving3::{CellMaterial3, Model3, PeriodicMhd3, Result};
-use moving_mesh::three_d::{Boundary3, Domain3, Generator3, Image3, Vec3, operator_mesh::CellId};
+use mhd_vector_pot::operators3::independent_divergence;
+use moving_mesh::three_d::{
+    Boundary3, Domain3, Generator3, Image3, Vec3,
+    fit::FitOrder3,
+    operator_mesh::{CellId, OperatorMesh3},
+};
 use std::f64::consts::TAU;
 use std::io::{self, Write};
 
 const GAMMA: f64 = 5. / 3.;
 const EPSILON: f64 = 0.2;
+const PATH_IMAGE_BUDGET: usize = 100_000;
 
 #[derive(Clone, Copy)]
 enum Fixture {
@@ -105,8 +111,7 @@ fn words(out: &mut impl Write, values: impl IntoIterator<Item = f64>) -> io::Res
     writeln!(out)
 }
 
-fn prepare(out: &mut impl Write, name: &str, n: u32) -> Result<()> {
-    let fixture = Fixture::select(name)?;
+fn initialize(fixture: Fixture, n: u32, motion: Vec3) -> Result<PeriodicMhd3> {
     let width = f64::from(n).recip();
     let count = n.pow(3);
     let domain = Domain3 {
@@ -124,16 +129,27 @@ fn prepare(out: &mut impl Write, name: &str, n: u32) -> Result<()> {
             })
         })
         .collect::<Result<_>>()?;
-    let mesh_velocity = sites.iter().map(|g| (g.id, [0.; 3])).collect();
-    let model = fixture.model()?;
-    let sim =
-        PeriodicMhd3::from_material_integrals(domain, &sites, mesh_velocity, model, |g, owner| {
+    let mesh_velocity = sites.iter().map(|g| (g.id, motion)).collect();
+    PeriodicMhd3::from_material_integrals(
+        domain,
+        &sites,
+        mesh_velocity,
+        fixture.model()?,
+        |g, owner| {
             let cell = g.cell(owner)?;
             if cell.volume != width.powi(3) || cell.centroid_offset != [0.; 3] {
                 return Err("C03 seed requires the registered Cartesian cells".into());
             }
             Ok(fixture.material(cell.generator.position, width, cell.volume))
-        })?;
+        },
+    )
+}
+
+fn prepare(out: &mut impl Write, name: &str, n: u32) -> Result<()> {
+    let fixture = Fixture::select(name)?;
+    let model = fixture.model()?;
+    let count = n.pow(3);
+    let sim = initialize(fixture, n, [0.; 3])?;
     writeln!(
         out,
         "openmhd-c03-cartesian-initial-v1 {name} {n} {} {count}",
@@ -167,18 +183,181 @@ fn prepare(out: &mut impl Write, name: &str, n: u32) -> Result<()> {
     Ok(())
 }
 
+fn write_endpoint(out: &mut impl Write, sim: &PeriodicMhd3, step: usize) -> Result<()> {
+    let geometry = sim.geometry();
+    let mesh = OperatorMesh3::from_validated(geometry)?;
+    let fits = (0..geometry.cells().len())
+        .map(|i| mesh.fit(i, FitOrder3::Linear))
+        .collect::<std::result::Result<Vec<_>, _>>()?;
+    let divergence = independent_divergence(&mesh, sim.field(), &fits)?;
+    write!(
+        out,
+        "C03_SNAPSHOT {step} {} {}",
+        geometry.cells().len(),
+        geometry.faces().len()
+    )?;
+    words(out, [sim.time()])?;
+    for (i, cell) in geometry.cells().iter().enumerate() {
+        let id = cell.generator.id.entity();
+        let [ix, iy, iz] = cell.generator.winding.0;
+        let state = sim.cells()[i];
+        let gas = sim.primitives()[i];
+        write!(out, "CELL {id} {ix} {iy} {iz}")?;
+        words(
+            out,
+            cell.generator
+                .position
+                .into_iter()
+                .chain(cell.centroid_offset)
+                .chain([cell.volume])
+                .chain(state.conserved)
+                .chain(state.potential)
+                .chain([state.phi])
+                .chain(sim.field()[i])
+                .chain([gas.density, gas.pressure])
+                .chain([
+                    divergence.cell_ls[i],
+                    divergence.face_mean[i],
+                    divergence.face_limited[i],
+                ]),
+        )?;
+        for face in geometry.oriented_faces(geometry.cell_ref(i)?)? {
+            let (peer, image) = face
+                .incidence
+                .neighbour
+                .ok_or("wall face in periodic C03")?;
+            let [jx, jy, jz] = image.0;
+            let vertices = face.vertices();
+            write!(
+                out,
+                "POLYGON {id} {} {} {} {jx} {jy} {jz} {}",
+                face.handle.index(),
+                face.incidence.sign,
+                peer.entity(),
+                vertices.len()
+            )?;
+            words(out, vertices.flatten())?;
+        }
+    }
+    writeln!(out, "END_SNAPSHOT {step}")?;
+    Ok(())
+}
+
+fn evolve(
+    out: &mut impl Write,
+    name: &str,
+    n: u32,
+    motion: &str,
+    end: f64,
+    cap_count: u32,
+) -> Result<()> {
+    let fixture = Fixture::select(name)?;
+    let velocity = match motion {
+        "fixed" => [0.; 3],
+        "rigid" => [0.5, -0.25, 0.125],
+        _ => return Err("select fixed or rigid mesh motion".into()),
+    };
+    if !end.is_finite() || end <= 0. || end > fixture.end_time() || cap_count == 0 {
+        return Err(
+            "expected positive end time within the fixture duration and nonzero cap count".into(),
+        );
+    }
+    let cap = end / f64::from(cap_count);
+    if cap == 0. {
+        return Err("timestep cap underflow".into());
+    }
+    let mut sim = initialize(fixture, n, velocity)?;
+    let model = fixture.model()?;
+    writeln!(
+        out,
+        "openmhd-c03-cartesian-evolution-v1 {name} {n} {} {motion} {cap_count}",
+        moving_mesh::parallel::team_size()
+    )?;
+    write!(out, "EVOLUTION")?;
+    words(
+        out,
+        [end, cap, GAMMA, model.field_scale]
+            .into_iter()
+            .chain(velocity)
+            .chain(model.mean_field)
+            .chain(sim.conservation_scales()),
+    )?;
+    let mut step = 0;
+    while sim.time() < end {
+        let start = sim.time();
+        let limit = sim.timestep_limit();
+        let dt = cap.min(limit).min(end - start);
+        let (report, predictor) = sim.step_with_certified_predictor(dt, PATH_IMAGE_BUDGET)?;
+        step += 1;
+        for (label, stage, cells) in [
+            ("predictor", &report.predictor, predictor.cells.as_slice()),
+            ("corrector", &report.corrector, sim.cells()),
+        ] {
+            let totals: [f64; 5] =
+                std::array::from_fn(|k| cells.iter().map(|cell| cell.conserved[k]).sum());
+            write!(
+                out,
+                "STAGE {step} {label} {} {} {}",
+                stage.solve.iterations,
+                stage.auxiliary_intervals,
+                stage.exchanges.len()
+            )?;
+            words(
+                out,
+                [
+                    start,
+                    sim.time(),
+                    dt,
+                    limit,
+                    stage.solve.true_residual,
+                    stage.max_gcl_residual,
+                    stage.max_relative_sweep_correction,
+                    stage.min_density,
+                    stage.min_pressure,
+                ]
+                .into_iter()
+                .chain(totals)
+                .chain(stage.mean_field),
+            )?;
+        }
+    }
+    if sim.time().to_bits() != end.to_bits() {
+        return Err("C03 did not reach its represented endpoint".into());
+    }
+    write_endpoint(out, &sim, step)
+}
+
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let [name, side, threads] = args.as_slice() else {
-        return Err("expected C03 fixture name, cells per side and thread count".into());
-    };
+    let (name, side, threads, evolution) =
+        match args.as_slice() {
+            [name, side, threads] => (name, side, threads, None),
+            [command, name, side, threads, motion, end, cap_count] if command == "evolve" => {
+                (name, side, threads, Some((motion, end, cap_count)))
+            }
+            _ => return Err(
+                "expected FIXTURE N THREADS or evolve FIXTURE N THREADS MOTION END_TIME CAP_COUNT"
+                    .into(),
+            ),
+        };
     let n: u32 = side.parse()?;
     if ![8, 16, 32, 64].contains(&n) {
         return Err("select 8, 16, 32 or 64 cells per side".into());
     }
     moving_mesh::parallel::with_threads(threads.parse()?, || -> Result<()> {
         let mut output = io::BufWriter::new(io::stdout().lock());
-        prepare(&mut output, name, n)?;
+        if let Some((motion, end, cap_count)) = evolution {
+            evolve(
+                &mut output,
+                name,
+                n,
+                motion,
+                end.parse()?,
+                cap_count.parse()?,
+            )?;
+        } else {
+            prepare(&mut output, name, n)?;
+        }
         output.flush()?;
         Ok(())
     })??;

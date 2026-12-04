@@ -103,7 +103,8 @@ def unpack_snapshot(snapshot, n):
     lines = snapshot.splitlines()
     require(bool(lines), "nonempty Voronoi endpoint")
     header = lines[0].split()
-    require(len(header) == 5 and header[0] == b"SNAPSHOT", "same native snapshot grammar")
+    cell_words = {b"SNAPSHOT": 40, b"C03_SNAPSHOT": 29}
+    require(len(header) == 5 and header[0] in cell_words, "same native snapshot grammar")
     step, owners, faces = map(int, header[1:4])
     time = number(header[4])
     require(step >= 0 and time >= 0 and owners == n**3 and faces > 0
@@ -117,7 +118,7 @@ def unpack_snapshot(snapshot, n):
             require(owner is not None, "polygon without preceding owner")
             polygons += 1
             continue
-        require(len(fields) == 40 and fields[0] == b"CELL", "complete native cell record")
+        require(len(fields) == cell_words[header[0]] and fields[0] == b"CELL", "complete native cell record")
         owner = fields[1].decode("ascii")
         require(owner not in records, "unique persistent endpoint owner")
         point = tuple(Fraction(number(word)) for word in fields[5:8])
@@ -183,26 +184,52 @@ def project(cells, original, source_n, target_n):
     )
 
 
+def c03_origin_points(initial, n):
+    lines = initial.splitlines()
+    require(len(lines) == n**3 + 3, "complete C03 initial inventory")
+    tag = lines[0].split()
+    require(len(tag) == 5 and tag[0] == b"openmhd-c03-cartesian-initial-v1"
+            and tag[1] in (b"periodic-blast-v1", b"periodic-orszag-tang-v1")
+            and int(tag[2]) == n and int(tag[3]) > 0 and int(tag[4]) == n**3
+            and lines[-1] == f"END {n**3}".encode(), "same C03 initial mesh")
+    points = {}
+    for i, line in enumerate(lines[2:-1]):
+        words = line.split()
+        owner = f"{303:016x}{i:016x}"
+        require(len(words) == 20 and words[:2] == [b"CELL", owner.encode()],
+                "canonical C03 initial owner")
+        point = tuple(Fraction(number(word)) for word in words[2:5])
+        center = tuple(Fraction(2 * j + 1, 2 * n) for j in (i % n, i // n % n, i // n**2))
+        require(point == center, "registered C03 initial generator")
+        points[owner] = point
+    return points
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot", type=Path)
-    parser.add_argument("catalog", type=Path)
+    parser.add_argument("catalog", type=Path, help="generator catalog or C03 native initial output")
     parser.add_argument("source_n", type=int)
     parser.add_argument("target_n", type=int)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     snapshot, catalog = args.snapshot.read_bytes(), args.catalog.read_bytes()
     cells, time = unpack_snapshot(snapshot, args.source_n)
-    original = {line.split()[1].decode("ascii"): tuple(map(Fraction, point))
-                for line, point, _ in catalog_rows(catalog, args.source_n)}
+    if snapshot.startswith(b"C03_SNAPSHOT "):
+        original = c03_origin_points(catalog, args.source_n)
+        origin = {"c03_initial_sha256": sha(catalog)}
+    else:
+        original = {line.split()[1].decode("ascii"): tuple(map(Fraction, point))
+                    for line, point, _ in catalog_rows(catalog, args.source_n)}
+        origin = {"catalog_sha256": sha(catalog)}
     grid, report = project(cells, original, args.source_n, args.target_n)
     args.output.mkdir()
     with (args.output / "grid.npz").open("xb") as stream:
         np.savez_compressed(stream, fields=grid)
     with (args.output / "remap.json").open("x") as stream:
         json.dump(dict(schema=SCHEMA, time=time, channels=CHANNELS, source_n=args.source_n,
-                       target_n=args.target_n, snapshot_sha256=sha(snapshot), catalog_sha256=sha(catalog),
-                       grid_sha256=sha((args.output / "grid.npz").read_bytes()), **report),
+                       target_n=args.target_n, snapshot_sha256=sha(snapshot),
+                       grid_sha256=sha((args.output / "grid.npz").read_bytes()), **origin, **report),
                   stream, sort_keys=True, indent=2, allow_nan=False)
         stream.write("\n")
 

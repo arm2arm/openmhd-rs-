@@ -344,6 +344,43 @@ pressure and energy maps and the vortex's midplane magnetic energy,
 volume spectra and cleaning diagnostics.
 [C03 roadmap gates](../../../docs/galaxy/MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies)
 
+### Short native evolution controls
+
+The Cartesian driver advances either named fixture on a fixed mesh or a
+rigidly translating mesh with generator velocity $(1/2,-1/4,1/8)$.
+Both use the same lab-frame initial material state and the solver's
+default coupled operators. Each certified Heun step takes the smallest
+of the old-stage CFL limit, the remaining interval and the requested
+end time divided by the cap count.
+
+The original three-argument invocation writes the initial state. The
+`evolve` form writes predictor and corrector diagnostics followed by
+the accepted endpoint and both oriented incidences of every shared face.
+The endpoint records cell least-squares, arithmetic-mean-face and
+limited-face divergence separately.
+
+```sh
+cargo build --locked --release -p mhd-vector-pot --example m2c-c03-initial
+driver=target/release/examples/m2c-c03-initial
+"$driver" periodic-orszag-tang-v1 8 2 > initial.txt
+"$driver" evolve periodic-orszag-tang-v1 8 2 rigid 0.001953125 4 > trace.txt
+sed -n '/^C03_SNAPSHOT /,$p' trace.txt > endpoint.txt
+PYTHONPATH=benchmarks/m2/alfven:scripts python3 benchmarks/m2/c03/voronoi_cartesian_remap.py \
+  endpoint.txt initial.txt 8 8 remap
+```
+
+On Newton, both fixtures completed four steps in each motion mode at
+8³ with two threads. The blast reached $1/8192$ and the vortex reached
+$1/512$. All stage densities and pressures stayed positive. The largest
+normalized conservation residual was $2.31\times10^{-15}$ and the
+observed GCL residual was zero. The initial bytes matched the previous
+driver for both fixtures. The independent remap reconstructed all four
+endpoints with exact overlap coverage and a maximum normalized
+conservation residual of $2.32\times10^{-18}$. Full-duration,
+deforming-mesh and reference-accuracy evaluation remain gated by C02
+and B01.
+[Commands, data and independent checks](../../../tests/reference/m2c_c03_initial/native-cartesian-pilot-0d7626a/verification.json)
+
 ### State-dependent mesh motion
 
 The opt-in `midpoint-predicted-frozen-path-v1` implementation computes
