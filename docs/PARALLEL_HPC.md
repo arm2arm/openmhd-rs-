@@ -120,4 +120,12 @@ one-, two- and four-rank layouts, up to four Rayon threads per rank,
 and five reversed-input controls.
 [Build, array jobs and comparison hashes](../tests/reference/m3_parallel/newton-slurm-validation/native-hybrid-54b2837.json)
 
+All 13 indexed geometry cases also passed on Newton. The 6³ and 9³
+periodic deformation cases, reversed input, empty ranks and legacy control
+reproduced their serial scientific files. For the 9³ case, elapsed time was
+389.55 s on one thread and 101.68 s on four threads within one rank.
+Two ranks with two threads each took 133.00 s, and four single-threaded
+ranks took 147.42 s.
+[Timings, corrected feature selection and comparison hashes](../tests/reference/m3_parallel/newton-slurm-validation/native-indexed-54b2837.json)
+
 At 2,048 particles on one MPI rank, the seven-sample median force-kernel time fell from 87.77 ms on one thread to 5.50 ms on sixteen OpenMP threads. Rayon went from 87.89 ms to 5.57 ms. These are single-node direct-force measurements. [Timings and execution identities](../tests/reference/m3_parallel/newton-slurm-validation/native-gravity-15fd804.json)
