@@ -11,6 +11,7 @@ on:
         options:
           - canary
           - mesh
+          - mesh-calibration
           - hybrid
           - gravity
           - analysis

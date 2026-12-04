@@ -89,8 +89,9 @@ def cases_for(suite):
     if suite == "canary":
         mesh = [fixed("flip-mesh", 1, 1, True), fixed("flip-mesh", 2, 1)]
         gravity = {k: v for k, v in gravity_matrix().items() if v["n"] == 2 and v["ranks"] == 2}
-    elif suite == "mesh":
-        mesh = [fixed("jitter-mesh", 1, threads, n=8, repeats=3) for threads in (1, 2, 4, 8)]
+    elif suite in ("mesh", "mesh-calibration"):
+        n = 8 if suite == "mesh" else 4
+        mesh = [fixed("jitter-mesh", 1, threads, n=n, repeats=3) for threads in (1, 2, 4, 8)]
         gravity = {}
     elif suite == "hybrid":
         mesh, gravity = strong(), {}
@@ -439,7 +440,7 @@ def review(run, plan, env):
                     {name: hashlib.sha256(body).hexdigest() for name, body in reference.items()
                      if name != "ownership.csv"}, "native flip reproduces archived scientific files")
     for label, rows in by_family.items():
-        kind = "layout" if plan["suite"] == "mesh" else "strong"
+        kind = "layout" if plan["suite"] in ("mesh", "mesh-calibration") else "strong"
         verified[label] = pin(compare(run, label, rows, env, kind=kind))
     write(run / "verified.json", dict(schema="openmhd.slurm.benchmark-result.v1",
                                       source=plan["source"], suite=plan["suite"], cases=len(jobs),
@@ -497,7 +498,7 @@ def main():
     cli = parser.add_subparsers(dest="action", required=True)
     stage = cli.add_parser("prepare")
     stage.add_argument("run", type=Path)
-    stage.add_argument("suite", choices=("canary", "mesh", "hybrid", "gravity", "analysis"))
+    stage.add_argument("suite", choices=("canary", "mesh", "mesh-calibration", "hybrid", "gravity", "analysis"))
     check = cli.add_parser("check")
     check.add_argument("run", type=Path)
     start = cli.add_parser("submit")
