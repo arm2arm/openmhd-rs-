@@ -92,3 +92,25 @@ class BoostPairTests(unittest.TestCase):
         self.assertTrue(deforming_pair(split(base, 0, resolved), split(boost, 2, resolved))["passed"])
         with self.assertRaisesRegex(ValueError, "same split B01 profile"):
             deforming_pair(split(base, 0), split(boost, 2, resolved))
+
+        def resume(report, index, parent, endpoint_sha):
+            args = ["metric-event-split-resolved-face-resume", "standing", "catalog.txt",
+                    "4", "128", "8", str(index), "parent.bin", "checkpoint.bin"]
+            return dict(
+                report,
+                case=dict(report["case"], threads=4, window=2, boost=index, args=args, parent_sha256=parent),
+                parent_sha256=parent, initial=dict(end, time=stop), final=dict(end, time=2 * stop),
+                checkpoint=dict(window=2, level=8, time=2 * stop, sha256=endpoint_sha),
+                clock=dict(start=stop, end=2 * stop), boost_endpoints=[endpoint(stop, index != 0),
+                                                                     endpoint(2 * stop, index != 0)],
+                ledgers=[{"ledger": {"born": 0}}] * 256, compulsory_face_samples=0,
+            )
+
+        resumed_base = resume(base, 0, "a" * 64, "b" * 64)
+        resumed_boost = resume(boost, 2, "c" * 64, "d" * 64)
+        paired = deforming_pair(resumed_base, resumed_boost)
+        self.assertTrue(paired["passed"])
+        self.assertEqual([row["time"] for row in paired["snapshots"]], [stop, 2 * stop])
+        self.assertEqual(paired["parent_sha256"], ["a" * 64, "c" * 64])
+        with self.assertRaisesRegex(ValueError, "same reviewed parent, clock"):
+            deforming_pair(resumed_base, dict(resumed_boost, parent_sha256="a" * 64))

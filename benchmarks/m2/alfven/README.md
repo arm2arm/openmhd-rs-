@@ -1862,6 +1862,44 @@ velocity in the rounded boost. The first-step and full-window wave
 comparisons retain separate physical gates. [Split clocks, restart and
 reader receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-split-clock-and-restart-0019ab3b06/verification.json).
 
+#### Continuing the resolved-face comparison
+
+The four independent first-window boost comparisons passed at $8^3$,
+with a largest normalized L1 difference of $2.72\times10^{-9}$.
+[Registered first-window evidence](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-face-window-newton-39e1acbc1e/verification.json)
+
+Use the same executable and catalog for every window of each frame.
+The resume command takes the reviewed checkpoint from the preceding
+level-eight window.
+
+```sh
+m2c-alfven metric-event-split-resolved-face-resume \
+  travelling catalog.txt 4 128 8 2 parent.bin checkpoint.bin
+```
+
+The capture and independent review bind the parent digest, source, wave,
+mesh, cap and boost. The reviewer checks that the resumed physical
+snapshot matches the previous endpoint exactly. The pair comparison
+checks the actual start and end times in both frames and removes the
+common boost at those absolute times. The first window retains the
+registered 3,036 compulsory face samples and face-birth check. Later
+windows verify every witness in their own certified event plan, including
+windows with no face birth.
+
+The Newton restart control used a 27-cell deforming product with cap
+$T/4096$. Both the base frame and $(10,7,-3)$ completed two consecutive
+256-step windows with byte-identical physical handoffs. The second
+endpoint's largest normalized L1 difference was $6.55\times10^{-13}$.
+The native path rejected a different boost, cap, refinement level or
+executable. The updated reader reproduced all four archived first-window
+comparisons byte for byte.
+
+The checkpoint pins the executable. The registered continuation under the
+new build starts with a fresh first window for each frame. Full-period
+B01 acceptance requires the corresponding independently reviewed window
+and pair chains.
+[Native restarts, capture controls and replay evidence](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-face-resume-d3a7559/verification.json)
+
 ### Geometry rebuild for rigid jittered meshes
 
 A uniform periodic translation has constant face area vectors and

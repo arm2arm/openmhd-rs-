@@ -10,7 +10,7 @@ import unittest
 from compare_coupled_branches import Face, Step
 from compare_metric_event_windows import compare
 from oblique_wave import AMPLITUDE, END, GAMMA, GUIDE
-from review_checkpoint_window import checkpoint_snapshot, read_checkpoint, read_interval, read_schedule
+from review_checkpoint_window import checkpoint_snapshot, previous_state, read_checkpoint, read_interval, read_schedule
 from review_evolution import RawLines, positions
 from reuse_first_window_review import OriginalTrace
 
@@ -34,6 +34,26 @@ def schedule_bytes(start, duration, cap, window=2):
 
 
 class WindowReviewTests(unittest.TestCase):
+    def test_resolved_face_continuation_keeps_parent_profile_boost_and_level(self):
+        begin = "metric-event-split-resolved-face-checkpoint"
+        resume = "metric-event-split-resolved-face-resume"
+        old = dict(wave="standing", n=8, mesh="regular", motion="deforming", cap_count=128,
+                   catalog_sha256="catalog", binary="binary", source="source", threads=4,
+                   window=1, event_level=8, boost=2, args=[begin])
+        case = dict(old, window=2, args=[resume])
+        checkpoint = dict(window=1, level=8, sha256="d" * 64, time=END / 128)
+        review = dict(schema="m2c-oblique-metric-checkpoint-review-v1", passed=True,
+                      case=old, checkpoint=checkpoint, final=dict(time=checkpoint["time"]),
+                      initial_gas=[1., 0., 0., 0., 2.])
+        self.assertEqual(previous_state(checkpoint, review, case), review["initial_gas"])
+        for change in (dict(boost=1), dict(args=["metric-event-split-boost-checkpoint"]),
+                       dict(source="different")):
+            with self.subTest(change=change):
+                with self.assertRaisesRegex(ValueError, "same resolved-face parent profile"):
+                    previous_state(checkpoint, dict(review, case=dict(old, **change)), case)
+        with self.assertRaisesRegex(ValueError, "checkpoint at the required parent level"):
+            previous_state(dict(checkpoint, level=10), review, case)
+
     def test_actual_checkpoint_words_and_same_native_handoff(self):
         facts = json.loads(Path("restart.json").read_bytes())
         case = dict(wave="travelling", n=3, cap_count=128,

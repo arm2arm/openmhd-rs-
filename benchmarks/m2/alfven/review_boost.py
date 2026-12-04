@@ -4,9 +4,10 @@ import argparse
 import json
 import math
 from pathlib import Path
+import re
 from uuid import UUID
 
-from evolution_inputs import COMPACT_CELL_AVERAGES, boost_velocity, split_checkpoint_translation
+from evolution_inputs import COMPACT_CELL_AVERAGES, RESOLVED_FACE_RESUME_MODE, boost_velocity, split_checkpoint_translation
 from initial_geometry import require
 from oblique_wave import AMPLITUDE, END, PRESSURE, primitive
 from review_evolution import review
@@ -96,7 +97,7 @@ def pair(base, shifted, workers):
 
 
 def deforming_pair(baseline, boosted):
-    """Compare two independently reconstructed, complete first-window reports."""
+    """Compare two independently reconstructed reports for one complete wave window."""
     old, new = baseline["case"], boosted["case"]
     old_split, new_split = split_checkpoint_translation(old), split_checkpoint_translation(new)
     if old_split is None:
@@ -107,23 +108,41 @@ def deforming_pair(baseline, boosted):
                 and old["boost"] == 0 and new["boost"] in (1, 2),
                 "same split B01 profile and explicit zero-boost baseline")
         boost = new_split
+    window = old["window"]
+    continuing = window > 1
+    frame_fields = ("args", "boost", "parent_sha256") if continuing else ("args", "boost")
     require(old["wave"] in ("standing", "travelling")
-            and (old["mesh"], old["motion"], old["n"], old["window"], old["event_level"], old["cap_count"])
-                == ("regular", "deforming", 8, 1, 8, 128)
-            and {k: v for k, v in old.items() if k not in ("args", "boost")}
-                == {k: v for k, v in new.items() if k not in ("args", "boost")}
+            and (old["mesh"], old["motion"], old["n"], old["event_level"], old["cap_count"])
+                == ("regular", "deforming", 8, 8, 128)
+            and type(window) is int and (old_split is not None and old["args"][0] == RESOLVED_FACE_RESUME_MODE
+                                         if continuing else window == 1)
+            and {k: v for k, v in old.items() if k not in frame_fields}
+                == {k: v for k, v in new.items() if k not in frame_fields}
             and UUID(baseline["workflow"]) != UUID(boosted["workflow"]),
             "same deforming wave, build, catalog, clock cap and resources")
-    stop = END / old["cap_count"]
+    start, stop = 0., END / old["cap_count"]
+    if continuing:
+        start, stop = baseline["initial"]["time"], baseline["final"]["time"]
+        parents = [case.get("parent_sha256", "") for case in (old, new)]
+        require(0 < start < stop <= END and len(set(parents)) == 2
+                and all(re.fullmatch(r"[0-9a-f]{64}", digest or "") for digest in parents),
+                "two distinct reviewed parent checkpoints at a common noninitial window")
     snapshots = []
     for report in (baseline, boosted):
         require(report["schema"] == "m2c-oblique-metric-checkpoint-review-v1"
-                and report["passed"] is True and report["initial"]["time"] == 0.
+                and report["passed"] is True and report["initial"]["time"] == start
                 and report["final"]["time"] == report["checkpoint"]["time"] == stop
                 and report["intervals"] == len(report["ledgers"]) >= 256
-                and report["compulsory_face_samples"] > 0
-                and any(row["ledger"]["born"] > 0 for row in report["ledgers"]),
-                "complete independently reviewed deforming window with a face birth")
+                and (report["compulsory_face_samples"] >= 0 if continuing
+                     else report["compulsory_face_samples"] > 0 and
+                     any(row["ledger"]["born"] > 0 for row in report["ledgers"])),
+                "complete independently reviewed deforming window")
+        if continuing:
+            require(report["parent_sha256"] == report["case"]["parent_sha256"]
+                    and (report["clock"]["start"], report["clock"]["end"]) == (start, stop)
+                    and (report["checkpoint"]["window"], report["checkpoint"]["level"]) == (window, 8)
+                    and re.fullmatch(r"[0-9a-f]{64}", report["checkpoint"]["sha256"]),
+                    "same reviewed parent, clock and level-eight endpoint")
         endpoints = report["boost_endpoints"]
         require(len(endpoints) == 2, "both reviewed endpoints")
         cells = []
@@ -139,10 +158,10 @@ def deforming_pair(baseline, boosted):
         snapshots.append(cells)
     parallel = int(old["wave"] == "standing")
     comparisons = [compare_snapshot(a, b, t, boost, parallel)
-                   for a, b, t in zip(*snapshots, (0., stop))]
+                   for a, b, t in zip(*snapshots, (start, stop))]
     mean = [math.dist(baseline[k]["volume_mean_B"], boosted[k]["volume_mean_B"]) / math.hypot(1., AMPLITUDE)
             for k in ("initial", "final")]
-    return dict(schema="m2c-b01-deforming-window-boost-v1", boost=list(boost), wave=old["wave"],
+    result = dict(schema="m2c-b01-deforming-window-boost-v1", boost=list(boost), wave=old["wave"],
                 catalog_sha256=old["catalog_sha256"], source=old["source"], binary=old["binary"],
                 native_workflows=[report["workflow"] for report in (baseline, boosted)],
                 raw_sha256=[report["raw_sha256"] for report in (baseline, boosted)],
@@ -150,6 +169,10 @@ def deforming_pair(baseline, boosted):
                 snapshots=comparisons, scaled_mean_difference=mean,
                 passed=max(mean) <= MEAN_LIMIT and all(row["geometry_passed"] and row["state_passed"]
                                                        for row in comparisons))
+    if continuing:
+        result.update(window=window, parent_sha256=parents,
+                      checkpoint_sha256=[report["checkpoint"]["sha256"] for report in (baseline, boosted)])
+    return result
 
 
 if __name__ == "__main__":

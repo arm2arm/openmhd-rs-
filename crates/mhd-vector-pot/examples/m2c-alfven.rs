@@ -224,17 +224,23 @@ fn restore_window(
     let level = r.u64()?;
     let time = r.float()?;
     r.finish()?;
+    let (parent_level, face) = if tag == RESOLVED_FACE_METRIC_WINDOW_CHECKPOINT {
+        (8, FaceReconstruction3::LimitedLinearResolvedFaces)
+    } else {
+        (10, FaceReconstruction3::LimitedLinear)
+    };
     if window == 0
-        || level != 10
+        || level != parent_level
         || !(0. < time && time < ObliqueWave3::end_time())
         || sim.time().to_bits() != time.to_bits()
         || sim.magnetic_reconstruction() != MagneticReconstruction3::PeriodicMetric
-        || sim.face_reconstruction() != FaceReconstruction3::LimitedLinear
+        || sim.face_reconstruction() != face
+        || sim.induction_correction() != InductionCorrection3::Screened
         || sim.induction_transport() != InductionTransport3::LinearUpwind
         || sim.prescribed_translation().map(|v| v.map(f64::to_bits))
             != translation.map(|v| v.map(f64::to_bits))
     {
-        return Err("checkpoint is not a complete finest metric window before the end time".into());
+        return Err("checkpoint is not a complete metric window at the required parent level before the end time".into());
     }
     let next = window
         .checked_add(1)
@@ -1536,11 +1542,19 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, checkpoint)
             }
             [mode, wave, catalog, threads, count, level, boost, input, output]
-                if mode == "metric-event-split-boost-resume" =>
+                if matches!(mode.as_str(), "metric-event-split-boost-resume" | "metric-event-split-resolved-face-resume") =>
             {
                 let (cap, level) = metric_window_args(count, level)?;
+                let face = if mode == "metric-event-split-resolved-face-resume" {
+                    if level != 8 {
+                        return Err("resolved-face B01 continuation requires level 8".into());
+                    }
+                    FaceReconstruction3::LimitedLinearResolvedFaces
+                } else {
+                    FaceReconstruction3::LimitedLinear
+                };
                 let checkpoint = Selection::MetricCheckpoint {
-                    cap, level, boost: split_boost(boost)?, split: true, face: FaceReconstruction3::LimitedLinear, from: Some(input), output,
+                    cap, level, boost: split_boost(boost)?, split: true, face, from: Some(input), output,
                 };
                 (wave, catalog, threads, checkpoint)
             }

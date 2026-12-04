@@ -14,7 +14,7 @@ import struct
 from uuid import UUID
 
 from checkpoint_pair_data import PairWriter
-from evolution_inputs import (RESOLVED_FACE_CHECKPOINT_MODE, SHAPES, SIZES, SPLIT_CHECKPOINT_PROFILES,
+from evolution_inputs import (RESOLVED_FACE_CHECKPOINT_MODE, RESOLVED_FACE_RESUME_MODE, SHAPES, SIZES, SPLIT_CHECKPOINT_PROFILES,
                               boost_velocity, catalog_rows, sha, split_checkpoint_translation, velocity_words)
 from oblique_wave import AMPLITUDE, END, GAMMA, GUIDE
 from review_evolution import RawLines, initial_scales
@@ -55,7 +55,7 @@ def read_checkpoint(body, case):
     split = split_checkpoint_translation(case)
     if split is None:
         format_word, domain = FORMAT, CHECKPOINT_DOMAIN
-    elif case["args"][0] == RESOLVED_FACE_CHECKPOINT_MODE:
+    elif case["args"][0] in (RESOLVED_FACE_CHECKPOINT_MODE, RESOLVED_FACE_RESUME_MODE):
         format_word, domain = RESOLVED_FACE_FORMAT, RESOLVED_FACE_CHECKPOINT_DOMAIN
     else:
         format_word, domain = SPLIT_FORMAT, SPLIT_CHECKPOINT_DOMAIN
@@ -233,14 +233,20 @@ def read_interval(row, schedule, level, first):
 
 def previous_state(checkpoint, review, case):
     old = review["case"]
+    parent_level = 10
+    if (case.get("args") or [""])[0] == RESOLVED_FACE_RESUME_MODE:
+        parent_level = 8
+        parent_mode = RESOLVED_FACE_CHECKPOINT_MODE if case["window"] == 2 else RESOLVED_FACE_RESUME_MODE
+        require((old.get("args") or [""])[0] == parent_mode and old.get("boost") == case["boost"]
+                and old.get("source") == case["source"], "same resolved-face parent profile, source and boost")
     require(review["schema"] == SCHEMA and review["passed"] is True
-            and (old["window"], old["event_level"]) == (case["window"] - 1, 10)
+            and (old["window"], old["event_level"]) == (case["window"] - 1, parent_level)
             and all(old[key] == case[key] for key in ("binary", "wave", "n", "mesh", "motion",
                                                      "cap_count", "catalog_sha256", "threads"))
             and review["checkpoint"]["sha256"] == checkpoint["sha256"]
             and review["checkpoint"]["time"] == checkpoint["time"] == review["final"]["time"] < END
-            and checkpoint["window"] == old["window"] and checkpoint["level"] == 10,
-            "same previously reviewed finest-window checkpoint")
+            and checkpoint["window"] == old["window"] and checkpoint["level"] == parent_level,
+            "same previously reviewed checkpoint at the required parent level")
     baseline = review["initial_gas"]
     require(len(baseline) == 5 and all(map(math.isfinite, baseline)) and min(baseline[0], baseline[4]) > 0,
             "original independently measured conservation baseline")
@@ -255,9 +261,12 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
     mode = "metric-event-checkpoint" if first else "metric-event-resume"
     split = split_checkpoint_translation(case)
     boost = boost_velocity(case) if split is None else split
-    if "boost" in case:
-        require(first, "B01 requires a fresh boosted initial state")
-        mode = "metric-event-boost-checkpoint" if split is None else case["args"][0]
+    if split is not None:
+        mode = case["args"][0]
+        require(first == (mode != RESOLVED_FACE_RESUME_MODE), "same split B01 checkpoint lineage")
+    elif "boost" in case:
+        require(first, "original B01 profile requires a fresh boosted initial state")
+        mode = "metric-event-boost-checkpoint"
     threads = str(8 if n == 64 else 4).encode()
     arguments = [mode, wave, "catalog.txt", threads.decode(), str(case["cap_count"]), str(level)]
     if "boost" in case:
@@ -319,9 +328,9 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
     else:
         require(case.get("parent_sha256") is None, "first checkpoint has no predecessor")
     schedule = read_schedule(stream, case, origin, start, parent_sha)
-    if split is not None:
+    if split is not None and first:
         require(schedule["components"] == 3036 and schedule["duration"] == schedule["cap"],
-                "registered split B01 window and continuous components")
+                "registered first split B01 window and continuous components")
     scales = None if baseline is None else initial_scales(baseline)
     parallel = int(wave == "standing")
     args = (origin, velocity)

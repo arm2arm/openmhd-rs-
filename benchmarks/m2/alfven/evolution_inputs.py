@@ -28,9 +28,12 @@ BOOST_MODE = "evolve-compact-cell-averages-boost-v1"
 SPLIT_BOOST_CHECKPOINT_MODE = "metric-event-split-boost-checkpoint"
 SPLIT_BOOST_CHECKPOINT_PROFILE = "m2c-oblique-metric-split-boost-checkpoint-v1"
 RESOLVED_FACE_CHECKPOINT_MODE = "metric-event-split-resolved-face-checkpoint"
+RESOLVED_FACE_RESUME_MODE = "metric-event-split-resolved-face-resume"
+RESOLVED_FACE_CHECKPOINT_PROFILE = "m2c-oblique-metric-split-resolved-face-checkpoint-v1"
 SPLIT_CHECKPOINT_PROFILES = {
     SPLIT_BOOST_CHECKPOINT_MODE: SPLIT_BOOST_CHECKPOINT_PROFILE,
-    RESOLVED_FACE_CHECKPOINT_MODE: "m2c-oblique-metric-split-resolved-face-checkpoint-v1",
+    RESOLVED_FACE_CHECKPOINT_MODE: RESOLVED_FACE_CHECKPOINT_PROFILE,
+    RESOLVED_FACE_RESUME_MODE: RESOLVED_FACE_CHECKPOINT_PROFILE,
 }
 DOMAIN = b"domain periodic 0 0 0 1 1 1\n"
 ZERO_TAIL = b" 0 0 0 0\n"
@@ -182,8 +185,10 @@ def split_checkpoint_translation(case):
     if not args or args[0] not in SPLIT_CHECKPOINT_PROFILES:
         return None
     index = case.get("boost")
-    require((case["n"], case["mesh"], case["motion"], case["window"], case["event_level"],
-             case["cap_count"], case["threads"]) == (8, "regular", "deforming", 1, 8, 128, 4)
+    window = case["window"]
+    require((case["n"], case["mesh"], case["motion"], case["event_level"],
+             case["cap_count"], case["threads"]) == (8, "regular", "deforming", 8, 128, 4)
+            and type(window) is int and (window > 1 if args[0] == RESOLVED_FACE_RESUME_MODE else window == 1)
             and type(index) is int and (index == 0 or index in BOOSTS), "registered split B01 window")
     return (0., 0., 0.) if index == 0 else BOOSTS[index]
 

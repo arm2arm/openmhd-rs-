@@ -8,9 +8,11 @@ from run import digest, main as run_native
 
 SCHEMA = "m2c-oblique-checkpoint-capture-v1"
 PROFILE = "m2c-oblique-metric-event-checkpoint-v1"
+RESOLVED_FACE_RESUME = "metric-event-split-resolved-face-resume"
 SPLIT_PROFILES = {
     "metric-event-split-boost-checkpoint": "m2c-oblique-metric-split-boost-checkpoint-v1",
     "metric-event-split-resolved-face-checkpoint": "m2c-oblique-metric-split-resolved-face-checkpoint-v1",
+    RESOLVED_FACE_RESUME: "m2c-oblique-metric-split-resolved-face-checkpoint-v1",
 }
 CHECKPOINT = "checkpoint.bin"
 
@@ -27,11 +29,12 @@ def verify_inputs(case):
     first = window == 1
     mode = "metric-event-checkpoint" if first else "metric-event-resume"
     if case["args"] and case["args"][0] in SPLIT_PROFILES:
-        require((case["n"], case["mesh"], case["motion"], window, level,
-                 case["cap_count"], case["threads"]) == (8, "regular", "deforming", 1, 8, 128, 4)
+        mode = case["args"][0]
+        require((case["n"], case["mesh"], case["motion"], level,
+                 case["cap_count"], case["threads"]) == (8, "regular", "deforming", 8, 128, 4)
+                and first == (mode != RESOLVED_FACE_RESUME)
                 and type(case.get("boost")) is int and case["boost"] in (0, 1, 2),
                 "registered split B01 window")
-        mode = case["args"][0]
     elif "boost" in case:
         require(first and type(case["boost"]) is int and case["boost"] in (1, 2),
                 "registered first-window B01 boost")
