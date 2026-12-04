@@ -823,7 +823,7 @@ every calibrated stage and checkpoint word. Their projected periods
 took 6.75 and 7.84 hours, compared with 6.50 hours on four threads.
 Allow an eight-hour allocation for one four-thread, 16 GiB standing
 period at $32^3$ and cap $T/512$. The original four-hour hold remains
-part of the timing evidence.
+part of the timing evidence. [Reviewed $16^3$ period, harmonic fit and thread timings](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-screen-standing16-b19fec8c63/verification.json)
 
 On the fixed jittered $64^3$ mesh, both waves reached the first checkpoint
 after 128 steps and 256 Heun stages. Both reproduced the verified calibration
