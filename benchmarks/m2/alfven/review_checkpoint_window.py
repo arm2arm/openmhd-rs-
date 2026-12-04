@@ -322,8 +322,10 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
     initial_snapshot = before if capture_boost_endpoints else None
     if pair_writer is not None:
         pair_writer.start(before)
+    resumed_snapshot_sha256 = None
     if not first:
-        require(checkpoint_snapshot(before, saved) == prior["snapshot_sha256"],
+        resumed_snapshot_sha256 = checkpoint_snapshot(before, saved)
+        require(resumed_snapshot_sha256 == prior["snapshot_sha256"],
                 "bit-identical parent and resumed snapshot")
     else:
         require(case.get("parent_sha256") is None, "first checkpoint has no predecessor")
@@ -389,6 +391,8 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
             [row.decode("ascii") for row in body.splitlines() if row.startswith(b"CELL ")]
             for body in (initial_snapshot, before)
         ]
+    if mode == RESOLVED_FACE_RESUME_MODE:
+        report["initial_snapshot_sha256"] = resumed_snapshot_sha256
     return report
 
 
@@ -423,6 +427,8 @@ def main():
                          capture_boost_endpoints=args.boost_endpoints)
     if writer is not None:
         report["pair_records"] = writer.identity(args.pair_records, native)
+    if native["case"]["args"][0] == RESOLVED_FACE_RESUME_MODE:
+        report["parent_review_sha256"] = job["parent"]["review"]
     with args.output.open("x") as stream:
         json.dump(dict(schema=SCHEMA, passed=True, whole_C02=False, case=native["case"],
                        workflow=job["native"], raw_sha256=native["stdout_sha256"], **report),

@@ -1900,6 +1900,32 @@ B01 acceptance requires the corresponding independently reviewed window
 and pair chains.
 [Native restarts, capture controls and replay evidence](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-face-resume-d3a7559/verification.json)
 
+To reduce the full period, prepare a JSON manifest with schema
+`m2c-b01-resolved-face-period-input-v1` and a `waves` object containing
+`standing` and `travelling`. Each wave contains its windows in order.
+Every window lists the three independently reviewed JSON reports in boost
+order 0, 1 and 2. Each report entry gives its `path`, byte count
+(`bytes`) and `sha256`. Paths can be relative to the manifest.
+
+```sh
+PYTHONPATH=scripts python3 -B benchmarks/m2/alfven/review_b01_period.py manifest.json period-review.json
+```
+
+The reducer checks each reviewed parent checkpoint, parent report and
+resumed physical snapshot before comparing each pair in the common
+frame. It requires one source, executable and catalog across the matrix.
+Both chains must start at zero and reach the exact represented period
+for a passing verdict. An incomplete chain writes a partial report
+and exits with status 1.
+
+The Newton regression reproduced the four comparisons from the six
+archived first windows at $T/128$. It kept the period verdict incomplete.
+The controls also exercised exact terminal coverage, missing windows,
+duplicate workflows and altered parent lineage. A passing period
+report covers the registered regular deforming wave matrix. The
+remaining B01 cases have separate gates.
+[Chain controls and original first-window prefix](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-face-period-reducer-2d73a6d/verification.json)
+
 ### Geometry rebuild for rigid jittered meshes
 
 A uniform periodic translation has constant face area vectors and
