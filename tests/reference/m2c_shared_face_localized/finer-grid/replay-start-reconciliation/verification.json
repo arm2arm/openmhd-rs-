@@ -1,0 +1,76 @@
+{
+  "evidence": {
+    "bytes": 5118,
+    "members": {
+      "coordinator.py": {
+        "bytes": 4103,
+        "sha256": "8423e288a4e51a13184bb17d7a066e73982ecef984cd5c615df3ef6fc5c5efe4"
+      },
+      "observed.json": {
+        "bytes": 4649,
+        "sha256": "e5a3b8ca8bdb5b30412b58a29f132d3d8e2a7e9147dde245431d69643997240e"
+      },
+      "plan.json": {
+        "bytes": 1256,
+        "sha256": "d8e27c3e98b99331b26aef93e6caf9bcf567282a36eedd170157e1e49704ff9c"
+      },
+      "start-reconciliation/additional-start-intent.json": {
+        "bytes": 3761,
+        "sha256": "3fc8578d7ed7805a4fe318cd33235e7b35c613d1f24dec584b7b2f8b38d27521"
+      },
+      "start-reconciliation/additional-start-observed.json": {
+        "bytes": 262,
+        "sha256": "a5cac26c5095d1d8436940bbd7c7b2d300def47cea2dbc376fc80f74f1c050cb"
+      },
+      "start-reconciliation/additional-start-response.json": {
+        "bytes": 279,
+        "sha256": "80cd02cbc89dcc5f1dfdb63a2d95e8ad1f6b406ea3b2af81077dace4c3bb45db"
+      },
+      "state/id.json": {
+        "bytes": 136,
+        "sha256": "8ed07779adb6443f4723d1bfbd105d1ffa8b02357316c5e09c8dfafd59a220ec"
+      },
+      "state/inputs.json": {
+        "bytes": 1894,
+        "sha256": "173c4fa7d185e63f0d005abfc3e0537ee2db5d05613965aaa986d3419fe787d4"
+      },
+      "state/intent.json": {
+        "bytes": 1336,
+        "sha256": "4032a202c4002793a50b82b35e4277acbee319dc6b345765119c9b4f203c14a6"
+      },
+      "state/result.json": {
+        "bytes": 856,
+        "sha256": "75e20e072efdb61fba8c5e574a901d78c0b57f1364f76edff483d843e58e7803"
+      },
+      "state/start-intent.json": {
+        "bytes": 98,
+        "sha256": "51f4d54f7484fd042d319c215e56bb6a0dd8c4d57ef7915c7377d435473a433b"
+      },
+      "state/start.json": {
+        "bytes": 92,
+        "sha256": "c5a74fdd1e7d6fb6512a4cdafc7aeeef3dd0f82281342db202d8bf4202d76686"
+      },
+      "state/terminal.json": {
+        "bytes": 263,
+        "sha256": "aa01420627144d9ed3753b414fa039dbc10ce4984abf03d2072f92e6f9df0a83"
+      },
+      "state/verified-start.json": {
+        "bytes": 363,
+        "sha256": "cc8e34f537f9ab88f0aceea4e1361f9078a086937e4231b19feb9b79f2693c38"
+      },
+      "workflow.json": {
+        "bytes": 1393,
+        "sha256": "b1f00f9d5463c57354397fce8dba6b0f816a98dc9dfcef853623e4a6eee258f4"
+      }
+    },
+    "name": "replay-reconciliation-evidence.tar.gz",
+    "sha256": "9fdf557147104597b4e5a0f223c66723a6851b5c5b56c1a342524f653799c0dd"
+  },
+  "native_output_equal": true,
+  "original_start_transport_acknowledged": false,
+  "original_workflow": "openmhd-cf-cubic-a2bce3d814-replay-xy-n32-shared-cubic-compact-metric.1",
+  "same_uuid_started": true,
+  "source": "a2bce3d814f810b6f5672b7e1339c815a2c665e5",
+  "uuid": "2f7d4856-80ef-42a7-8b74-fe4070abe11b",
+  "verified_inputs": 13
+}
