@@ -1,0 +1,76 @@
+{
+  "canary16": {
+    "accepted_timesteps": 4,
+    "conjugate_gradient_iterations": 0,
+    "maximum_sparse_residual": 7.95398265290359e-16,
+    "native_sha256": "a7d351900de4bd9b1fd9de62bc7333b0d1b814cf6c32d43ec29fdca38826f538",
+    "passed": true,
+    "resource_measurement": {
+      "elapsed_seconds": 1.3905430299928412,
+      "peak_rss_kib": 150820,
+      "returncode": 0
+    },
+    "stage_count": 8
+  },
+  "cause": "GNU time absent on the Newton compute node",
+  "full_period_accepted": false,
+  "offline_calibration_replay": {
+    "actual_original_workflow": "1beddd28-b878-4a3f-a2cf-683a189646a5",
+    "archived_raw_match": true,
+    "archived_resource_match": true,
+    "archived_stage_match": true,
+    "projection_seconds": 275432.988123136,
+    "replay_passed": true
+  },
+  "predecessor": {
+    "allocation_started": false,
+    "native_execution_started": false,
+    "slurm_job_id": "494",
+    "terminal_state": "CANCELLED"
+  },
+  "replacement": {
+    "cpus": 8,
+    "memory_mib": 32768,
+    "observed_utc": "Fri Dec  4 19:54:05 UTC 2026",
+    "reason": "(Nodes required for job are DOWN, DRAINED or reserved for jobs in higher priority partitions)",
+    "registered_steps": 16,
+    "slurm_job_id": "495",
+    "staged_packet": {
+      "bytes": 1536155,
+      "sha256": "a9ff47339c728d337b8f23191ebc55c3383297dd71976c5b0b2aca61ac7f4ecf"
+    },
+    "state": "PENDING",
+    "submission_utc": "2026-12-04 19:53:45 UTC",
+    "verified_input_manifest_sha256": "3af5d09882513d93775e893b1f443104b085abf6cff26e762928824b131e03fc",
+    "wall_seconds": 3600
+  },
+  "retained_sources": {
+    "calibration.sbatch": {
+      "bytes": 1346,
+      "sha256": "9ab7981f1d1519117a5731911e21e21208be215369cfdc123012695fd095670e"
+    },
+    "plan.json": {
+      "bytes": 1355,
+      "sha256": "2e424e760fcace9f0a43b64eea07a676c884fee407848ba35e8487d215926f07"
+    },
+    "review_calibration.py": {
+      "bytes": 4495,
+      "sha256": "90f7c22a7bc9f340bc2c2c21fbb22797ab45be4b07ffb4ebcbded93a5c34a9fa"
+    },
+    "run_timed.py": {
+      "bytes": 678,
+      "sha256": "dda4ef5436b6173f00875b7400e3d4e6ae8514ad970f6a864d1a4391f2c45bc2"
+    }
+  },
+  "schema": "openmhd-c02-mesh-scaled-fourier-portable-timing-v1",
+  "tested_source": "3aa56f2d821b0a2bed656237b90f38c1c6e2e3f8",
+  "unchanged_catalog": {
+    "bytes": 21495836,
+    "sha256": "fbf54e6445e95b2b4b25b12e4923706fb2c10ceae421ac9a7f47c07ff98255ae"
+  },
+  "unchanged_program": {
+    "bytes": 6430600,
+    "sha256": "f327029907173b108f8c49b7955717b1b76cefeb0ad0ba3bd6f841c59f7bdc42"
+  },
+  "whole_C02": false
+}

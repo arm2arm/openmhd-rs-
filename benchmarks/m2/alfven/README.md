@@ -893,6 +893,14 @@ calibration's 275,433-second forecast was reproduced by the independent
 calibration reader. The new $64^3$ runtime and full standing-wave ladder
 still require measured results. [Build, controls and calibration release](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-fourier-3aa56f2d/verification.json).
 
+The compute-node check found that GNU time was unavailable. Job 494 was
+cancelled before allocation, and job 495 keeps the original executable,
+catalog, 16-step request and resource limits. Its launcher measures
+elapsed time and child peak RSS with Python. The corrected launcher
+completed four $16^3$ steps with eight checked stages and no
+conjugate-gradient iterations. The new $64^3$ timing remains pending.
+[Corrected launch and timing checks](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-fourier-3aa56f2d-portable-timing/verification.json).
+
 ### Fixed jittered continuation
 
 On the fixed jittered $64^3$ mesh, both waves reached the first checkpoint
