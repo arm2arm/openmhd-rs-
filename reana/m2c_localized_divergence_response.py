@@ -93,9 +93,13 @@ def main():
     injected[:, 0] += added
     analytic, independent, original_row = observe(mesh, covariance, selection, base, "analytic")
     perturbed, _, injection_row = observe(mesh, covariance, selection, injected, "perturbed")
-    archived = np.load("arithmetic.npy", allow_pickle=False)
-    if independent.shape != archived.shape or independent.tobytes() != archived.tobytes():
-        raise ValueError("analytic arithmetic-face array differs from the original run")
+    previous_arithmetic = "arithmetic.npy" in job["inputs"]
+    if previous_arithmetic:
+        archived = np.load("arithmetic.npy", allow_pickle=False)
+        if independent.shape != archived.shape or independent.tobytes() != archived.tobytes():
+            raise ValueError("analytic arithmetic-face array differs from the original run")
+    elif selection["n"] != 64:
+        raise ValueError("missing preceding arithmetic-face reference")
 
     measurements = {}
     for j, name in enumerate(OPERATORS):
@@ -108,6 +112,8 @@ def main():
                   arrays_sha256=sha("observations.npz"),
                   sensitivity_passed=all(row["perturbation"]["passed"] for row in measurements.values()),
                   whole_cf_space=False)
+    if not previous_arithmetic:
+        report["arithmetic_recomputed_on_fine_grid"] = True
     with Path("result.json").open("x") as stream:
         json.dump(report, stream, indent=2, allow_nan=False)
         stream.write("\n")
