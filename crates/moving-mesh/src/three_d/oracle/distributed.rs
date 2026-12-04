@@ -6,17 +6,37 @@ use mhd_io::{Decoder, Encoder, digest};
 use mhd_parallel::{layout::Layout, partition::Partition};
 use std::num::NonZeroUsize;
 
+// An owner clip has at most 4,096 polygon incidences. Batching keeps each
+// geometry gather below MPI's signed count limit even at the clipping cap.
+const ROOT_PACKET_BATCH: NonZeroUsize = NonZeroUsize::new(1024).unwrap();
+
+fn agree_root_export<T>(
+    layout: &impl Layout,
+    result: std::result::Result<T, String>,
+) -> std::result::Result<T, String> {
+    let agreed = layout.agree(if result.is_ok() {
+        b"valid indexed export"
+    } else {
+        b"invalid indexed export"
+    });
+    let accepted = result?;
+    agreed?;
+    Ok(accepted)
+}
+
 impl OwnerClipping<'_> {
     fn clip_plan(
         &self,
         partition: &Partition,
+        root_batch: Option<NonZeroUsize>,
     ) -> std::result::Result<([u8; 32], Vec<usize>), String> {
         let mut id = Encoder::new();
-        id.string(if self.bins.is_some() {
-            "openmhd-indexed-owner-clip-v1"
+        if self.bins.is_some() {
+            id.string("openmhd-indexed-owner-clip-v2");
+            id.usize(root_batch.map_or(0, NonZeroUsize::get));
         } else {
-            "openmhd-owner-clip-v1"
-        });
+            id.string("openmhd-owner-clip-v1");
+        }
         id.floats(&self.domain.width);
         id.floats(&self.domain.anchor);
         id.boolean(self.domain.boundary == Boundary3::Periodic);
@@ -134,7 +154,7 @@ impl HalfSpaceOracle3 {
         partition: &Partition,
         layout: &L,
     ) -> std::result::Result<(ValidatedGeometry3, Vec<u64>), String> {
-        Self::build_indexed_layout_inner(domain, sites, partition, layout, false)?
+        Self::build_indexed_layout_inner(domain, sites, partition, layout, None)?
             .ok_or_else(|| "missing all-rank indexed geometry".into())
     }
 
@@ -145,7 +165,7 @@ impl HalfSpaceOracle3 {
         partition: &Partition,
         layout: &L,
     ) -> std::result::Result<Option<(ValidatedGeometry3, Vec<u64>)>, String> {
-        Self::build_indexed_layout_inner(domain, sites, partition, layout, true)
+        Self::build_indexed_layout_inner(domain, sites, partition, layout, Some(ROOT_PACKET_BATCH))
     }
 
     fn build_indexed_layout_inner<L: Layout>(
@@ -153,7 +173,7 @@ impl HalfSpaceOracle3 {
         sites: &[Generator3],
         partition: &Partition,
         layout: &L,
-        root_only: bool,
+        root_batch: Option<NonZeroUsize>,
     ) -> std::result::Result<Option<(ValidatedGeometry3, Vec<u64>)>, String> {
         let prepared = (|| -> std::result::Result<_, String> {
             if layout.ranks() != partition.ranks() {
@@ -161,7 +181,7 @@ impl HalfSpaceOracle3 {
             }
             let cloud =
                 IndexedPeriodicFaces3::new(domain, sites).map_err(|error| error.to_string())?;
-            let plan = cloud.clipping(false).clip_plan(partition)?;
+            let plan = cloud.clipping(false).clip_plan(partition, root_batch)?;
             Ok((cloud, plan))
         })();
         // All ranks participate in agreement even if local preparation fails.
@@ -172,56 +192,84 @@ impl HalfSpaceOracle3 {
         let (cloud, (generation, owners)) = prepared?;
         let work = cloud.clipping(false);
         let compute = |owner| work.packet(owner, &generation);
-        let packets = if root_only {
-            layout.packets_to_root(&owners, compute)?
-        } else {
-            Some(layout.packets(&owners, compute)?)
-        };
-        let result = packets.map_or(Ok(None), |packets| {
-            if packets.len() != owners.len() {
-                return Err("incomplete indexed owner clipping exchange".into());
-            }
+        let mut assembly = (root_batch.is_none() || layout.rank() == 0).then(|| {
+            (
+                assembly::PeriodicAssembly::default(),
+                Vec::with_capacity(owners.len()),
+            )
+        });
+        let mut append = |first, packets: Vec<Vec<u8>>| {
+            let (geometry, weights) = assembly
+                .as_mut()
+                .ok_or("indexed packets received outside the assembly rank")?;
             layout.with_local_team(|| {
-                let mut geometry = assembly::PeriodicAssembly::default();
-                let mut weights = Vec::with_capacity(owners.len());
                 let batch =
                     NonZeroUsize::new(crate::parallel::team_size().saturating_mul(4)).unwrap();
                 crate::parallel::visit_ordered(
                     packets.len(),
                     batch,
                     NonZeroUsize::MIN,
-                    |owner| -> std::result::Result<_, String> {
+                    |relative| -> std::result::Result<_, String> {
                         let mut piece = OwnerAssembly::default();
-                        let weight =
-                            work.receive(owner, &generation, &packets[owner], &mut piece)?;
+                        let weight = work.receive(
+                            first + relative,
+                            &generation,
+                            &packets[relative],
+                            &mut piece,
+                        )?;
                         Ok((piece, weight))
                     },
-                    |owner, decoded| -> std::result::Result<(), String> {
+                    |relative, decoded| -> std::result::Result<(), String> {
                         let (piece, weight) = decoded?;
                         geometry
-                            .append(owner, piece, work.generators, work.width, work.length)
+                            .append(
+                                first + relative,
+                                piece,
+                                work.generators,
+                                work.width,
+                                work.length,
+                            )
                             .map_err(|error| error.to_string())?;
                         weights.push(weight);
                         Ok(())
                     },
-                )?;
-                let mesh = geometry
-                    .finish(domain, work.length, None)
-                    .map_err(|error| error.to_string())?;
-                Ok(Some((mesh, weights)))
+                )
             })?
-        });
-        if root_only {
-            let agreed = layout.agree(if result.is_ok() {
-                b"valid indexed export"
-            } else {
-                b"invalid indexed export"
-            });
-            let mesh = result?;
-            agreed?;
-            return Ok(mesh);
+        };
+        if let Some(batch) = root_batch {
+            for (index, group) in owners.chunks(batch.get()).enumerate() {
+                let first = index * batch.get();
+                let packets =
+                    layout.packets_to_root(group, |relative| compute(first + relative))?;
+                let result = match packets {
+                    Some(packets) if packets.len() == group.len() => append(first, packets),
+                    None if layout.rank() != 0 => Ok(()),
+                    _ => Err("incomplete indexed export batch".into()),
+                };
+                agree_root_export(layout, result)?;
+            }
+        } else {
+            let packets = layout.packets(&owners, compute)?;
+            if packets.len() != owners.len() {
+                return Err("incomplete indexed owner clipping exchange".into());
+            }
+            append(0, packets)?;
         }
-        result
+        let result = assembly
+            .map(|(geometry, weights)| {
+                layout.with_local_team(|| {
+                    let mesh = geometry
+                        .finish(domain, work.length, None)
+                        .map_err(|error| error.to_string())?;
+                    Ok((mesh, weights))
+                })?
+            })
+            .transpose();
+        if root_batch.is_some() {
+            agree_root_export(layout, result)
+        } else {
+            result
+        }
     }
 
     /// Exact rank-owned clipping with a conservative, full-generator halo.
@@ -288,7 +336,7 @@ impl HalfSpaceOracle3 {
             bins: None,
             supported: catalog.is_some(),
         };
-        let (generation, owners) = work.clip_plan(partition)?;
+        let (generation, owners) = work.clip_plan(partition, None)?;
         let parts = layout.packets(&owners, |i| work.packet(i, &generation))?;
         if parts.len() != owners.len() {
             return Err("incomplete owner clipping exchange".into());
@@ -301,5 +349,121 @@ impl HalfSpaceOracle3 {
         let g = Self::finish_geometry(result, &generators, domain, width, length, catalog)
             .map_err(|e| e.to_string())?;
         Ok((g, weights))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use galaxy_types::EntityId;
+    use mhd_parallel::{layout::LocalLayout, partition::Site};
+    use std::cell::RefCell;
+
+    struct RecordingRoot {
+        sizes: RefCell<Vec<usize>>,
+        truncate_batch: Option<usize>,
+    }
+
+    impl Layout for RecordingRoot {
+        fn rank(&self) -> usize {
+            0
+        }
+
+        fn ranks(&self) -> NonZeroUsize {
+            NonZeroUsize::MIN
+        }
+
+        fn packets<F>(
+            &self,
+            owners: &[usize],
+            compute: F,
+        ) -> std::result::Result<Vec<Vec<u8>>, String>
+        where
+            F: Fn(usize) -> std::result::Result<Vec<u8>, String> + Send + Sync,
+        {
+            LocalLayout(self.ranks()).packets(owners, compute)
+        }
+
+        fn packets_to_root<F>(
+            &self,
+            owners: &[usize],
+            compute: F,
+        ) -> std::result::Result<Option<Vec<Vec<u8>>>, String>
+        where
+            F: Fn(usize) -> std::result::Result<Vec<u8>, String> + Send + Sync,
+        {
+            let mut sizes = self.sizes.borrow_mut();
+            let truncate = self.truncate_batch == Some(sizes.len());
+            sizes.push(owners.len());
+            let mut packets = self.packets(owners, compute)?;
+            if truncate {
+                packets.pop();
+            }
+            Ok(Some(packets))
+        }
+    }
+
+    #[test]
+    fn indexed_root_gathers_bounded_batches_without_reordering_geometry() {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let generators: Vec<_> = (0..8)
+            .map(|i| Generator3 {
+                id: CellId::new(EntityId::new(1, i)),
+                position: std::array::from_fn(|axis| {
+                    0.25 + 0.5 * ((i >> axis) & 1) as f64 + i as f64 / 256.0
+                }),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        let sites: Vec<_> = generators
+            .iter()
+            .map(|site| Site {
+                id: site.id.entity(),
+                position: site.position,
+                weight: 1,
+            })
+            .collect();
+        let partition =
+            Partition::new(&sites, domain.anchor, domain.width, NonZeroUsize::MIN).unwrap();
+        let run = |layout| {
+            HalfSpaceOracle3::build_indexed_layout_inner(
+                domain,
+                &generators,
+                &partition,
+                layout,
+                NonZeroUsize::new(3),
+            )
+        };
+        let root = RecordingRoot {
+            sizes: RefCell::default(),
+            truncate_batch: None,
+        };
+        let (actual, weights) = run(&root).unwrap().unwrap();
+        assert_eq!(*root.sizes.borrow(), [3, 3, 2]);
+        let (reference, expected_weights) = HalfSpaceOracle3::build_indexed_layout(
+            domain,
+            &generators,
+            &partition,
+            &LocalLayout(NonZeroUsize::MIN),
+        )
+        .unwrap();
+        let data = |mesh: &ValidatedGeometry3| {
+            format!("{:?}|{:?}|{:?}", mesh.cells(), mesh.faces(), mesh.quality())
+        };
+        assert_eq!(data(&actual), data(&reference));
+        assert_eq!(weights, expected_weights);
+
+        let incomplete = RecordingRoot {
+            sizes: RefCell::default(),
+            truncate_batch: Some(1),
+        };
+        assert!(
+            matches!(run(&incomplete), Err(error) if error == "incomplete indexed export batch")
+        );
+        assert_eq!(*incomplete.sizes.borrow(), [3, 3]);
     }
 }
