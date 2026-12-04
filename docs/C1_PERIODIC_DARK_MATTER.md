@@ -105,7 +105,7 @@ both GADGET-4 timestep caps. The reference reads the original HDF5
 with restart flag `2 0`. Its first comparison tightens the timestep
 settings at fixed force settings. Its second tightens the force criterion
 at the finer timestep. The Rust runs refine the force mesh from $32^3$
-to $128^3$ at fixed $Delta\ln a$, then halve the step cap on $128^3$.
+to $128^3$ at fixed $\Delta\ln a$, then halve the step cap on $128^3$.
 [Frozen inputs, resource declarations and engineering tolerances](../benchmarks/cosmology/c1_box32_validation.json) · [GADGET-4 snapshot restart](https://wwwmpa.mpa-garching.mpg.de/gadget4/02_running/#restarting-from-snapshot-files)
 
 Use the direct mass-weighted particle Fourier sum
@@ -130,6 +130,24 @@ count checks to agree within the greater of 15% and one Poisson count
 standard deviation. Keep all original counts if the volume supplies too few
 groups. The halo criterion then requires a higher-statistics common box.
 [GADGET-4 friends-of-friends definitions](https://wwwmpa.mpa-garching.mpg.de/gadget4/04_config-options/#group-finding-options)
+
+### Measured Rust refinement
+
+All four Rust runs reached all three registered epochs with the original
+32,768 particle IDs and masses. The independently tested estimator
+resolved every power band. On $128^3$, halving $\Delta\ln a$ changed
+power by at most 0.0189%, and the smallest cross-correlation was
+0.999999992. All 12 timestep comparisons passed. At fixed timestep,
+the $64^3$ to $128^3$ mesh change reached 6.575% in power and reduced
+the smallest cross-correlation to 0.975651. Four of 12 mesh comparisons
+passed the 3% and 0.99 limits.
+
+The two finest-timestep halo catalogues at $z=0$ each contained 18 groups
+in the 128–255-particle bin and six in the 256–511-particle bin. Both bins
+fall below the registered minimum of 20 groups. The measured results
+require finer force meshes and a larger common volume. The matched
+GADGET-4 reductions remain separate from this Rust refinement result.
+[Three REANA reductions and their native workflow identities](../tests/reference/c1_periodic_dark_matter/2b52825012/rust-refinements/verification.json)
 
 ## Measured REANA results
 
