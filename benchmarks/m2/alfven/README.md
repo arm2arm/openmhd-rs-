@@ -825,6 +825,21 @@ Allow an eight-hour allocation for one four-thread, 16 GiB standing
 period at $32^3$ and cap $T/512$. The original four-hour hold remains
 part of the timing evidence. [Reviewed $16^3$ period, harmonic fit and thread timings](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-screen-standing16-b19fec8c63/verification.json)
 
+The complete $32^3$ period took 2,793 native seconds with all 1,026 Heun
+stages and no reconstruction fallbacks. Every independent physical check
+passed. The magnetic error fell from 3.767% to 2.223%, and the absolute
+magnetic phase lag fell from 0.020593 to 0.000212 radians. The measured
+full period was shorter than the four-step runtime projection. [Complete
+$32^3$ period and harmonic](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-screen-standing32-b19fec8c63/verification.json).
+
+Both measured pilot grids meet the field and phase release checks. Round
+out the fixed standing ladder at $8^3$ and $64^3$ using the same binary
+and the registered $T/(16N)$ caps. Calibrate the $64^3$ case with 16 steps
+on its registered eight threads and 32 GiB. Bill initialization and the
+first four steps at their measured cost, then project the remaining
+steps with the maximum of the next twelve. The twelve-hour allocation
+and original validation thresholds apply to this ladder.
+
 On the fixed jittered $64^3$ mesh, both waves reached the first checkpoint
 after 128 steps and 256 Heun stages. Both reproduced the verified calibration
 prefix. Each used eight threads and peaked at 21.42 GiB. The native standing
