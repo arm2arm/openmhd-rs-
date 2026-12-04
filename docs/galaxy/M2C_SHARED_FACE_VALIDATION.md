@@ -149,6 +149,18 @@ The first REANA preflight stopped at an existing test that still called the form
 
 The independent reduction reproduced all four verdicts from the twelve completed cases. Both cubic shared-face profiles passed the finest-error, imposed-mean and signed-flux checks. Their two finest levels gave adjacent orders of 1.747 and 1.761. The full ladders missed order 1.8, and each divergence RMS increased on the first refinement. All four ladders failed the registered spatial criteria.
 
+### Cubic fit derivative on a smooth branch
+
+For the twenty-term fit, use $u=d/h$ and $\dot u=\dot d/h-u\dot V/(3V)$. Differentiate the corresponding cubic monomials and the zero-extended metric weight. Let $X$ be the normalized design, $W$ the diagonal sample weights and $\ell$ the face evaluation row converted to normalized coefficient units. The derivative of the weights multiplying the fixed sample differences follows from
+
+$$
+N z=\ell,\qquad
+N\dot z=\dot\ell-\dot N z,\qquad
+\frac{\mathrm{d}}{\mathrm{d}t}(WXz)=\dot W Xz+W\dot Xz+WX\dot z,\qquad N=X^\mathsf{T}WX .
+$$
+
+Use the stored scaled QR for both solves. The evaluation-row rate includes the physical basis rate and the derivative of its power of $h$. Check all twenty terms on 64 interior sample rows with nonpolynomial values and one row crossing the metric cutoff. Independently rebuild the fits at signed offsets from $1/128$ through $1/1024$ while the query point, samples and volume move. Require the finest difference from the analytic tangent to be below $2\times10^{-7}$ and a decrease by more than 3.5 at each halving. Replay both existing quadratic weight-tangent controls on the same revision. The cubic polygon-moment derivative and the assembled Stokes-map derivative have their own moving checks. [Fit derivative and focused control](../../crates/moving-mesh/src/three_d/fit/rate.rs).
+
 ### Cubic reconstruction at 2.25 cell widths
 
 Repeat the two point and two shared-face ladders on the original six frozen references. Set the metric radius to $R=(9/4)V^{1/3}$ to reduce the portion of the cutoff transition seen by each fit. The support test uses $R^3=729V/64$ in exact dyadic arithmetic. The twenty-term QR, weights, face moments and mean tests follow the 2.5-width comparison. No lower-order fallback is allowed. Require exact reproduction of the twenty lifted polynomial coefficients on the one-cell periodic control and verify its image inventory. A separate 2.5-width replay of both operators checks the earlier native output words.

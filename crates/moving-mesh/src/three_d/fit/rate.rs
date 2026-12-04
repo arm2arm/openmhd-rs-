@@ -1,15 +1,13 @@
-//! Derivative of the physical gradient weights on a fixed quadratic stencil.
-use super::{FitError3, FitOrder3, PointFit3, Vec3, basis, length};
+//! Derivatives of polynomial fit weights with respect to the sample geometry.
+use super::{CUBIC_TERMS3, FitError3, PointFit3, Vec3, basis, length};
 
-type Basis = [f64; 10];
-
-fn inner(a: &Basis, b: &Basis) -> f64 {
+fn inner<const N: usize>(a: &[f64; N], b: &[f64; N]) -> f64 {
     a.iter().zip(b).map(|(a, b)| a * b).sum()
 }
 
-struct SampleRate {
-    x: Basis,
-    dx: Basis,
+struct SampleRate<const N: usize> {
+    x: [f64; N],
+    dx: [f64; N],
     w: f64,
     dw: f64,
 }
@@ -17,16 +15,16 @@ struct SampleRate {
 impl PointFit3 {
     // Solve XᵀWX z = rhs through the existing scaled, pivoted QR. The
     // returned vector and rhs both belong to the unnormalized polynomial basis.
-    fn solve_quadratic_dual(&self, rhs: Basis) -> Basis {
+    fn solve_dual<const N: usize>(&self, rhs: [f64; N]) -> [f64; N] {
         let p = &self.quality.permutation;
         let scales = &self.quality.scales;
         let r = &self.triangular;
-        let mut v = [0.; 10];
+        let mut v = [0.; N];
         for (k, &column) in p.iter().enumerate() {
             let previous: f64 = v[..k].iter().zip(r).map(|(v, row)| v * row[k]).sum();
             v[k] = (rhs[column] / scales[column] - previous) / r[k][k];
         }
-        let mut out = [0.; 10];
+        let mut out = [0.; N];
         for (k, &column) in p.iter().enumerate().rev() {
             let upper: f64 = r[k][k + 1..]
                 .iter()
@@ -39,12 +37,12 @@ impl PointFit3 {
         out
     }
 
-    fn sample_rates(
+    fn sample_rates<const N: usize>(
         &self,
         relative_velocities: &[Vec3],
         relative_volume_rate: f64,
-    ) -> Result<Vec<SampleRate>, FitError3> {
-        if self.order != FitOrder3::Quadratic
+    ) -> Result<Vec<SampleRate<N>>, FitError3> {
+        if self.order.columns() != N
             || relative_velocities.len() != self.samples.len()
             || !relative_volume_rate.is_finite()
             || !relative_velocities.iter().flatten().all(|v| v.is_finite())
@@ -62,7 +60,8 @@ impl PointFit3 {
                 let d = s.displacement;
                 let u = d.map(|d| d / h);
                 let [x, y, z] = u;
-                let [vx, vy, vz] = std::array::from_fn(|k| v[k] / h - u[k] * dilation);
+                let du = std::array::from_fn(|k| v[k] / h - u[k] * dilation);
+                let [vx, vy, vz] = du;
                 let w = sw * sw;
                 let dw = if let Some(radius_factor) = self.metric_radius_factor {
                     // q=|d/h|²/radius_factor², w=(1-q)^4. Differentiate
@@ -78,20 +77,32 @@ impl PointFit3 {
                         .sum();
                     w * log_weight_rate
                 };
+                let mut terms = [0.; N];
+                let mut rates = [0.; N];
+                terms[..10].copy_from_slice(&basis(u));
+                rates[..10].copy_from_slice(&[
+                    0.,
+                    vx,
+                    vy,
+                    vz,
+                    x * vx,
+                    y * vy,
+                    z * vz,
+                    vx * y + x * vy,
+                    vx * z + x * vz,
+                    vy * z + y * vz,
+                ]);
+                for ((term, rate), [i, j, k]) in terms[10..]
+                    .iter_mut()
+                    .zip(&mut rates[10..])
+                    .zip(CUBIC_TERMS3)
+                {
+                    *term = u[i] * u[j] * u[k];
+                    *rate = du[i] * u[j] * u[k] + u[i] * du[j] * u[k] + u[i] * u[j] * du[k];
+                }
                 SampleRate {
-                    x: basis(u),
-                    dx: [
-                        0.,
-                        vx,
-                        vy,
-                        vz,
-                        x * vx,
-                        y * vy,
-                        z * vz,
-                        vx * y + x * vy,
-                        vx * z + x * vz,
-                        vy * z + y * vz,
-                    ],
+                    x: terms,
+                    dx: rates,
                     w,
                     dw,
                 }
@@ -100,8 +111,13 @@ impl PointFit3 {
         Ok(rows)
     }
 
-    fn dual_rate(&self, rows: &[SampleRate], select: Basis, select_rate: Basis) -> Vec<f64> {
-        let z = self.solve_quadratic_dual(select);
+    fn dual_rate<const N: usize>(
+        &self,
+        rows: &[SampleRate<N>],
+        select: [f64; N],
+        select_rate: [f64; N],
+    ) -> Vec<f64> {
+        let z = self.solve_dual(select);
         // N z' = select' - N' z. Apply both X' terms as well as W' directly
         // to z, including the residual contribution for non-polynomial data.
         let mut rhs = select_rate;
@@ -112,7 +128,7 @@ impl PointFit3 {
                 *v -= r.dx[j] * r.w * xz + r.x[j] * factor;
             }
         }
-        let dz = self.solve_quadratic_dual(rhs);
+        let dz = self.solve_dual(rhs);
         rows.iter()
             .map(|r| r.dw * inner(&r.x, &z) + r.w * (inner(&r.dx, &z) + inner(&r.x, &dz)))
             .collect()
@@ -128,14 +144,55 @@ impl PointFit3 {
         physical_basis: [f64; 10],
         physical_basis_rate: [f64; 10],
     ) -> Result<Vec<f64>, FitError3> {
+        self.evaluation_weight_rate(
+            relative_velocities,
+            relative_volume_rate,
+            physical_basis,
+            physical_basis_rate,
+        )
+    }
+
+    /// Differentiate an evaluation row of the cubic fit at fixed sample values.
+    /// The physical basis and its rate use the same coefficient order as
+    /// apply_cubic. Supply centroid-relative sample velocities and Vdot/V.
+    /// The returned weights act on sample-minus-baseline values.
+    pub fn cubic_evaluation_weight_rate(
+        &self,
+        relative_velocities: &[Vec3],
+        relative_volume_rate: f64,
+        physical_basis: [f64; 20],
+        physical_basis_rate: [f64; 20],
+    ) -> Result<Vec<f64>, FitError3> {
+        self.evaluation_weight_rate(
+            relative_velocities,
+            relative_volume_rate,
+            physical_basis,
+            physical_basis_rate,
+        )
+    }
+
+    fn evaluation_weight_rate<const N: usize>(
+        &self,
+        relative_velocities: &[Vec3],
+        relative_volume_rate: f64,
+        physical_basis: [f64; N],
+        physical_basis_rate: [f64; N],
+    ) -> Result<Vec<f64>, FitError3> {
         let rows = self.sample_rates(relative_velocities, relative_volume_rate)?;
         let h = self.quality.h;
         let mut select = physical_basis;
         let mut rate = physical_basis_rate;
-        for (i, degree) in [0, 1, 1, 1, 2, 2, 2, 2, 2, 2].into_iter().enumerate() {
+        for (i, (value, derivative)) in select.iter_mut().zip(&mut rate).enumerate() {
+            let degree = match i {
+                0 => 0,
+                1..=3 => 1,
+                4..=9 => 2,
+                _ => 3,
+            };
             let scale = h.powi(degree);
-            select[i] /= scale;
-            rate[i] = (rate[i] - physical_basis[i] * f64::from(degree) * relative_volume_rate / 3.)
+            *value /= scale;
+            *derivative = (*derivative
+                - physical_basis[i] * f64::from(degree) * relative_volume_rate / 3.)
                 / scale;
         }
         let out = self.dual_rate(&rows, select, rate);
@@ -171,5 +228,91 @@ impl PointFit3 {
         } else {
             Err(FitError3::NonFinite)
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::three_d::{
+        Image3,
+        fit::{FitOrder3, SampleKey3, StencilSample3},
+    };
+    use std::collections::BTreeMap;
+
+    fn point_basis(t: f64) -> [f64; 20] {
+        let d = [0.125 - t / 16., -0.3125 + t / 8., 0.1875 + t / 4.];
+        let mut terms = [0.; 20];
+        terms[..10].copy_from_slice(&basis(d));
+        for (term, [i, j, k]) in terms[10..].iter_mut().zip(CUBIC_TERMS3) {
+            *term = d[i] * d[j] * d[k];
+        }
+        terms
+    }
+
+    fn rebuild(t: f64) -> (PointFit3, Vec<f64>, Vec<Vec3>) {
+        let width = 1. + t / 16.;
+        let radius = 2.5;
+        let mut rows = Vec::new();
+        let mut gaps = BTreeMap::new();
+        let mut values = Vec::new();
+        let mut speeds = Vec::new();
+        for index in 0..65 {
+            let key = SampleKey3::from_words(37, index, Image3::ZERO);
+            let (origin, speed) = if index == 64 {
+                ([radius, 0., 0.], [1., 0., 0.])
+            } else {
+                (
+                    [index / 16, index / 4 % 4, index % 4].map(|i| (i as f64 - 1.5) * 0.5),
+                    [11, 13, 17].map(|k| (((k * index + 3) % 19) as f64 - 9.) / 32.),
+                )
+            };
+            let displacement = std::array::from_fn(|k| origin[k] + t * speed[k]);
+            let q = displacement.iter().map(|x| x * x).sum::<f64>() / (radius * width).powi(2);
+            if q < 1. {
+                rows.push(StencilSample3 {
+                    key,
+                    displacement,
+                    face_area: None,
+                });
+                gaps.insert(key, 1. - q);
+                values.push(((index * index + 5 * index) % 41) as f64 / 16. - 1.);
+                speeds.push(speed);
+            }
+        }
+        let fit =
+            PointFit3::metric_polynomial(FitOrder3::Cubic, width.powi(3), rows, &gaps, radius)
+                .unwrap();
+        (fit, values, speeds)
+    }
+
+    #[test]
+    fn cubic_evaluation_tangent_matches_moving_metric_rebuild() {
+        let (fit, values, speeds) = rebuild(0.);
+        let select = point_basis(0.);
+        let [m2, m1, p1, p2] = [-0.25, -0.125, 0.125, 0.25].map(point_basis);
+        // The centered four-point derivative is exact for every cubic term.
+        let rate = std::array::from_fn(|i| (8. * (p1[i] - m1[i]) - (p2[i] - m2[i])) / 1.5);
+        let weights = fit
+            .cubic_evaluation_weight_rate(&speeds, 3. / 16., select, rate)
+            .unwrap();
+        let tangent = weights
+            .iter()
+            .zip(&values)
+            .map(|(w, y)| w * (y - values[0]))
+            .sum::<f64>();
+        assert_eq!(fit.samples().len(), 64);
+        assert!(tangent.abs() > 1e-3);
+        let evaluated = |t| {
+            let (fit, values, _) = rebuild(t);
+            assert_eq!(fit.samples().len(), if t < 0. { 65 } else { 64 });
+            inner(&fit.apply_cubic(&values).unwrap(), &point_basis(t))
+        };
+        let errors = [1. / 128., 1. / 256., 1. / 512., 1. / 1024.].map(|h| {
+            let centered = (evaluated(h) - evaluated(-h)) / (2. * h);
+            (centered - tangent).abs()
+        });
+        assert!(errors[3] < 2e-7, "{errors:?}");
+        assert!(errors.windows(2).all(|p| p[0] > 3.5 * p[1]), "{errors:?}");
     }
 }
