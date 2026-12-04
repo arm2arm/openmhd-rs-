@@ -259,6 +259,24 @@ The largest initial reconstructed beta was 0.051509, above the registered 0.05 m
 
 The independent attribution reproduced the failure on exactly one of the 27 cells. At that owner, the reconstructed-field beta was 0.051509 and the analytic-cell-average-field beta was 0.023340 with the same conserved integrals. The reconstructed magnetic energy density was smaller, which increased the recovered pressure by 0.013075 in code units. Every analytic-cell-average-field beta was below 0.05. This locates the excess in the coarse spatial reconstruction at the initial time. [Cell-by-cell paired attribution](../../tests/reference/m2c_shared_face_localized/cubic-directional-low-beta-attribution-2893aa079e/verification.json).
 
+### Projected low-beta initial field
+
+The separately named low-beta candidate retains each analytic mass, momentum
+and total-energy integral. From the same sampled potential, form the defect
+between the analytic volume-averaged field and the cell field reconstructed
+by the cubic shared-face curl. Apply two screened residual updates to the
+initial potential on that geometry. Each update uses the same weighted curl
+normal operator as the accepted-stage induction correction. Only the initial
+potential changes in this candidate.
+
+The `shared-face-cubic-projected-heun` and `shared-face-cubic-projected-rk4`
+drivers use the original nine cases, geometry, boosts and tolerances. The
+release control requires the projected field to move closer to the analytic
+cell averages while preserving the original integrals. The independent
+comparison retains the $0<\beta\leq 0.05$ initial limit and the density,
+energy, reference, temporal, boost, and magnetic partition gates. The
+connectivity-change test requires its own passing evidence.
+
 ### Cubic reconstruction at 2.25 cell widths
 
 Repeat the two point and two shared-face ladders on the original six frozen references. Set the metric radius to $R=(9/4)V^{1/3}$ to reduce the portion of the cutoff transition seen by each fit. The support test uses $R^3=729V/64$ in exact dyadic arithmetic. The twenty-term QR, weights, face moments and mean tests follow the 2.5-width comparison. No lower-order fallback is allowed. Require exact reproduction of the twenty lifted polynomial coefficients on the one-cell periodic control and verify its image inventory. A separate 2.5-width replay of both operators checks the earlier native output words.

@@ -569,6 +569,47 @@ impl PeriodicMhd3 {
         Self::assemble_integrals(domain, sites, velocity, model, methods, None, initial)
     }
 
+    /// Fit an independently prescribed cell-average field on the initial curl
+    /// using two screened residual updates to A. The supplied gas integrals
+    /// remain the initial conserved state. The configured periodic mean fixes
+    /// the harmonic part of B, and the final assembly checks positive pressure.
+    pub fn from_conserved_integrals_with_projected_field(
+        domain: Domain3,
+        sites: &[Generator3],
+        velocity: BTreeMap<CellId, Vec3>,
+        model: Model3,
+        methods: CoupledMethods3,
+        initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<(CellState3, Vec3)>,
+    ) -> Result<Self> {
+        Self::assemble_catalog(domain, sites, velocity, model, methods, None, |epoch| {
+            let geometry = epoch.support.geometry();
+            let (mut state, target): (Vec<_>, Vec<_>) = (0..geometry.cells().len())
+                .map(|i| initial(geometry, geometry.cell_ref(i)?))
+                .collect::<Result<Vec<_>>>()?
+                .into_iter()
+                .unzip();
+            if target.iter().flatten().any(|b| !b.is_finite()) {
+                return Err("nonfinite initial cell-average magnetic target".into());
+            }
+            let mut field =
+                epoch.magnetic_field(model.mean_field, state.iter().map(|s| s.potential))?;
+            for _ in 0..2 {
+                let defect: Vec<_> = target
+                    .iter()
+                    .zip(&field)
+                    .map(|(&want, &actual)| sub(want, actual))
+                    .collect();
+                let (increment, _) = epoch.screen.correction(&defect, 1.)?;
+                for (cell, z) in state.iter_mut().zip(increment) {
+                    cell.potential = add(cell.potential, z);
+                }
+                field =
+                    epoch.magnetic_field(model.mean_field, state.iter().map(|s| s.potential))?;
+            }
+            Ok((state, field))
+        })
+    }
+
     /// Sample the material and potential on the same tessellation used by the
     /// solver. Add V |B|² / 2 to each gas-energy integral using its discrete
     /// cell-average B, including the configured mean field.

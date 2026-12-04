@@ -122,6 +122,64 @@ fn low_beta_wave_changes_only_the_analytic_thermal_energy() {
 }
 
 #[test]
+fn projected_initial_curl_moves_towards_the_cell_averages_and_preserves_integrals() {
+    let seeds = sites();
+    let wave = ObliqueWave3::Travelling;
+    let methods = CoupledMethods3 {
+        magnetic: MagneticReconstruction3::PeriodicMetricCubic,
+        induction: InductionTransport3::DirectionalUpwind,
+        ..CoupledMethods3::default()
+    };
+    let anchor = wave.model().unwrap();
+    let raw = PeriodicMhd3::from_conserved_integrals_with_methods(
+        domain(),
+        &seeds,
+        flow(&seeds),
+        anchor,
+        methods,
+        |g, cell| Ok(wave.sample(g, cell, 0.)?.state),
+    )
+    .unwrap();
+    let projected = PeriodicMhd3::from_conserved_integrals_with_projected_field(
+        domain(),
+        &seeds,
+        flow(&seeds),
+        anchor,
+        methods,
+        |g, cell| {
+            let sample = wave.sample(g, cell, 0.)?;
+            Ok((sample.state, sample.mean_field))
+        },
+    )
+    .unwrap();
+    let error = |sim: &PeriodicMhd3| {
+        let geometry = sim.geometry();
+        geometry
+            .cells()
+            .iter()
+            .zip(sim.field())
+            .enumerate()
+            .map(|(i, (cell, actual))| {
+                let expected = wave
+                    .sample(geometry, geometry.cell_ref(i).unwrap(), 0.)
+                    .unwrap();
+                cell.volume
+                    * actual
+                        .iter()
+                        .zip(expected.mean_field)
+                        .map(|(x, y)| (x - y).powi(2))
+                        .sum::<f64>()
+            })
+            .sum::<f64>()
+    };
+    assert!(error(&projected) < error(&raw));
+    for (before, after) in raw.cells().iter().zip(projected.cells()) {
+        assert_eq!(before.conserved, after.conserved);
+        assert_eq!(before.phi, after.phi);
+    }
+}
+
+#[test]
 fn boosted_wave_transforms_cell_integrals_across_the_periodic_seam() {
     let (mesh, owner) = seam_cell();
     let base = mesh.geometry();

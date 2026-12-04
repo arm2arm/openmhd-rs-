@@ -14,6 +14,7 @@ END = 1 / 512
 LEVELS = (1, 2, 4, 8, 16)
 SCHEME = "m2c-oblique-shared-face-cubic-affine-v1"
 DIRECTIONAL_SCHEME = "m2c-oblique-shared-face-cubic-directional-affine-v1"
+PROJECTED_SCHEME = "m2c-oblique-shared-face-cubic-projected-affine-v1"
 TRACE_SCHEME = "m2c-oblique-shared-face-cubic-donor-trace-v1"
 BOOSTS = ((0., 0., 0.), (2., -1., 0.5), (10., 7., -3.))
 CASES = {**{f"heun-{n}": ("heun", n, 0) for n in LEVELS},
@@ -347,12 +348,15 @@ def legacy_donor_trace(root, pins, catalog, sites):
 def review(root):
     pins = json.loads((root/"index.json").read_bytes())
     profile = pins.get("profile","legacy")
-    require(profile in ("legacy","directional","directional-low-beta"),
+    require(profile in ("legacy", "directional", "directional-low-beta", "projected-low-beta"),
             "explicit affine transport profile")
-    low_beta = profile == "directional-low-beta"
-    directional = profile in ("directional", "directional-low-beta")
-    scheme = DIRECTIONAL_SCHEME if directional else SCHEME
-    command = "shared-face-cubic-directional" if directional else "shared-face-cubic-affine"
+    low_beta = profile in ("directional-low-beta", "projected-low-beta")
+    scheme, command = {
+        "legacy": (SCHEME, "shared-face-cubic-affine"),
+        "directional": (DIRECTIONAL_SCHEME, "shared-face-cubic-directional"),
+        "directional-low-beta": (DIRECTIONAL_SCHEME, "shared-face-cubic-directional"),
+        "projected-low-beta": (PROJECTED_SCHEME, "shared-face-cubic-projected"),
+    }[profile]
     wave_arg, wave_name = ("travelling-low-beta", "TravellingLowBeta") if low_beta else ("travelling", "Travelling")
     distance_scales = (dict(q_scales=(*Q_SCALES[:4], LOW_BETA_ENERGY),
                             pressure_scale=LOW_BETA_PRESSURE) if low_beta else {})

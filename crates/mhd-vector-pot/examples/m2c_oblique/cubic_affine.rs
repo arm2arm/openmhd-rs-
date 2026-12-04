@@ -13,23 +13,34 @@ pub(super) struct AffineCase {
     boost_index: usize,
     induction: InductionTransport3,
     donor_trace: bool,
+    project_initial_field: bool,
 }
 
 impl AffineCase {
     pub(super) fn parse(mode: &str, steps: &str, boost: &str) -> Result<Self> {
         let steps = steps.parse()?;
         let boost_index = boost.parse()?;
-        let (reference, induction, donor_trace) = match mode {
-            "shared-face-cubic-affine-heun" => (false, InductionTransport3::LinearUpwind, false),
-            "shared-face-cubic-affine-rk4" => (true, InductionTransport3::LinearUpwind, false),
+        let (reference, induction, donor_trace, project_initial_field) = match mode {
+            "shared-face-cubic-affine-heun" => {
+                (false, InductionTransport3::LinearUpwind, false, false)
+            }
+            "shared-face-cubic-affine-rk4" => {
+                (true, InductionTransport3::LinearUpwind, false, false)
+            }
             "shared-face-cubic-affine-donor-trace" => {
-                (true, InductionTransport3::LinearUpwind, true)
+                (true, InductionTransport3::LinearUpwind, true, false)
             }
             "shared-face-cubic-directional-heun" => {
-                (false, InductionTransport3::DirectionalUpwind, false)
+                (false, InductionTransport3::DirectionalUpwind, false, false)
             }
             "shared-face-cubic-directional-rk4" => {
-                (true, InductionTransport3::DirectionalUpwind, false)
+                (true, InductionTransport3::DirectionalUpwind, false, false)
+            }
+            "shared-face-cubic-projected-heun" => {
+                (false, InductionTransport3::DirectionalUpwind, false, true)
+            }
+            "shared-face-cubic-projected-rk4" => {
+                (true, InductionTransport3::DirectionalUpwind, false, true)
             }
             _ => return Err("unknown cubic affine selection".into()),
         };
@@ -48,6 +59,7 @@ impl AffineCase {
             boost_index,
             induction,
             donor_trace,
+            project_initial_field,
         })
     }
 
@@ -59,9 +71,15 @@ impl AffineCase {
         self.induction
     }
 
+    pub(super) fn project_initial_field(self) -> bool {
+        self.project_initial_field
+    }
+
     fn scheme(self) -> &'static str {
         if self.donor_trace {
             "m2c-oblique-shared-face-cubic-donor-trace-v1"
+        } else if self.project_initial_field {
+            "m2c-oblique-shared-face-cubic-projected-affine-v1"
         } else if self.induction == InductionTransport3::DirectionalUpwind {
             "m2c-oblique-shared-face-cubic-directional-affine-v1"
         } else {

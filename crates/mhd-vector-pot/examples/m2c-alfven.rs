@@ -907,6 +907,19 @@ fn run(
     };
     let start = Instant::now();
     let initialize = || {
+        if matches!(selection, Selection::CubicAffine(case) if case.project_initial_field()) {
+            return PeriodicMhd3::from_conserved_integrals_with_projected_field(
+                catalog.domain,
+                &catalog.generators,
+                velocity,
+                model,
+                methods,
+                |g, owner| {
+                    let sample = wave.sample_boosted(g, owner, 0., boost)?;
+                    Ok((sample.state, sample.mean_field))
+                },
+            );
+        }
         PeriodicMhd3::from_conserved_integrals_with_methods(
             catalog.domain,
             &catalog.generators,
@@ -1220,7 +1233,8 @@ fn main() -> Result<()> {
             [mode, wave, catalog, threads, count, level]
                 if matches!(mode.as_str(), "shared-face-cubic-affine-heun" | "shared-face-cubic-affine-rk4"
                             | "shared-face-cubic-affine-donor-trace"
-                            | "shared-face-cubic-directional-heun" | "shared-face-cubic-directional-rk4") =>
+                            | "shared-face-cubic-directional-heun" | "shared-face-cubic-directional-rk4"
+                            | "shared-face-cubic-projected-heun" | "shared-face-cubic-projected-rk4") =>
             {
                 let case = cubic_affine::AffineCase::parse(mode, count, level)?;
                 (wave, catalog, threads, Selection::CubicAffine(case))
