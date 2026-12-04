@@ -368,6 +368,8 @@ def replay(run, env):
     index, files = bundle(run / "source" / REPLAY)
     rows = []
     for uid, entry in index.items():
+        if set(entry["outputs"]) != {"result.json", "output.tar.gz", "process.log"}:
+            continue
         body = files[entry["outputs"]["result.json"]]
         result = json.loads(body)
         selection = result["case"]
