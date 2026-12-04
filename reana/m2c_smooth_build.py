@@ -108,7 +108,8 @@ if __name__ == "__main__":
              related_packages=("moving-mesh",), unit_prefix=("moving3::", "three_d::operator_mesh::metric::"))
     elif args.cubic_curl_profiles:
         main(example="m2c-curl-profiles", integration="m2c_shared_motion", related_packages=("moving-mesh",),
-             unit_prefix=("moving3::", "operators3::cubic_face::", "three_d::operator_mesh::metric::"))
+             unit_prefix=("moving3::", "operators3::cubic_face::", "three_d::operator_mesh::metric::",
+                          "three_d::fit::rate::"))
     elif args.oblique_wave_indexed_geometry:
         main(example="m2c-alfven", features=("moving-mesh/large-geometry-budget",),
              related_packages=("moving-mesh",), unit_prefix=("moving3::", "three_d::"),
