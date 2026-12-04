@@ -11,7 +11,6 @@ import numpy as np
 
 RESOLUTIONS = (8, 16, 32)
 MONOMIALS = {"xy": [1, 1, 0], "xyz": [1, 1, 1]}
-PROFILES = tuple(product(("point", "shared"), ("rings", "metric")))
 DIVERGENCES = ("cell_ls", "face_mean", "face_limited")
 
 
@@ -83,16 +82,19 @@ def compare(folder, manifest, monomial, n, operator, support):
                 signed_shared_face_sum=signed_face_sum, rms={k:float(v) for k,v in zip(DIVERGENCES, rms)})
 
 
-def main(folder, output):
+def main(folder, output, selection="registered"):
+    supports = {"registered": ("rings", "metric"), "compact": ("compact-metric",)}
+    require(selection in supports, "registered reduction selection")
+    profiles = tuple(product(("point", "shared"), supports[selection]))
     folder, output = Path(folder), Path(output)
     manifest = json.loads((folder / "inventory.json").read_bytes())
     all_tags = {f"{monomial}-n{n}-reference" for monomial, n in product(MONOMIALS, RESOLUTIONS)}
     all_tags.update(f"{monomial}-n{n}-{operator}-{support}"
-                    for monomial, n, (operator, support) in product(MONOMIALS, RESOLUTIONS, PROFILES))
+                    for monomial, n, (operator, support) in product(MONOMIALS, RESOLUTIONS, profiles))
     require(set(manifest) == all_tags and len({UUID(row["uuid"]) for row in manifest.values()}) == len(all_tags),
             "complete independent reference and profile workflow inventory")
     ladders = {}
-    for monomial, (operator, support) in product(MONOMIALS, PROFILES):
+    for monomial, (operator, support) in product(MONOMIALS, profiles):
         levels = [compare(folder, manifest, monomial, n, operator, support) for n in RESOLUTIONS]
         error = [x["physical_l1"] for x in levels]
         slope = float(np.polyfit(-np.log(RESOLUTIONS), np.log(error), 1)[0])
@@ -110,6 +112,8 @@ def main(folder, output):
     report = dict(schema="openmhd.m2c.localized-refinement-reduction.v1", ladders=ladders,
                   ladders_passing=sum(row["passed"] for row in ladders.values()),
                   whole_cf_space=False, inventory_sha256=sha256((folder / "inventory.json").read_bytes()).hexdigest())
+    if selection == "compact":
+        report["selection"] = selection
     with output.open("x") as stream:
         json.dump(report, stream, indent=2, allow_nan=False)
         stream.write("\n")
