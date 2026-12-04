@@ -44,6 +44,7 @@ def executable(case):
         (rootfs / folder).mkdir(parents=True, exist_ok=True)
     for name in sorted(libraries):
         shutil.copy2(Path("runtime") / name, rootfs / library_path[1:] / name)
+    (rootfs / library_path[1:] / "ld-linux-x86-64.so.2").chmod(0o755)
     (rootfs / loader[1:]).symlink_to(library_path + "/ld-linux-x86-64.so.2")
     program = Path("program")
     binary = gzip.decompress(Path("program.gz").read_bytes())
@@ -56,9 +57,10 @@ def executable(case):
     command = ["apptainer", "exec", "--cleanenv", "--containall", "--no-eval", "--env", env,
                "--bind", f"{Path.cwd()}:/work", "--pwd", "/work", str(rootfs.resolve())]
     linked = subprocess.run([*command, loader, "--list", "/work/program"], capture_output=True,
-                            timeout=30, check=True, text=True)
+                            timeout=30, text=True)
     with Path("linked.txt").open("x") as stream:
         stream.write(linked.stdout + linked.stderr)
+    linked.check_returncode()
     for name in sorted(libraries - {"ld-linux-x86-64.so.2"}):
         require(f"{name} => {library_path}/{name} " in linked.stdout, "original-image library resolution")
     return [*command, "/work/program"]
