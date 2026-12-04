@@ -1716,6 +1716,36 @@ level-eight schedules contain 263 and 265 intervals respectively.
 This clock-only verdict releases the rebuilt standing and travelling
 windows for their physical boost comparisons. [Exact controls, clock records and receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-primitive-clock-51b3bba74c/verification.json).
 
+All four rebuilt boosted runs constructed the complete geometry clock.
+They stopped before the first physical step with
+`non-simple moving periodic vertex`. Six short diagnostics reproduced
+the error at the first scheduled tick, 4096, and at ticks 4095 and 4097,
+for both boosts. At tick 4096, initialization passed on the boosted
+coordinates when polygon differentiation used the original shear speeds.
+It failed on the unboosted coordinates when differentiation used the
+rounded sums of shear and boost. The boost can change the relative
+velocity words before the exact tangent test. [Four original rejections
+and twelve independent diagnostics](../../../tests/reference/m2c_oblique_wave/c02-b01-first-node-51b3bba74c/verification.json).
+
+The separately named `geometry-split-boost` diagnostic retains the
+deformation velocity $\boldsymbol w_i$ and uniform translation
+$\boldsymbol b$ separately. It rounds the exact lifted position
+$\boldsymbol r_i(0)+t(\boldsymbol w_i+\boldsymbol b)$ once before exact
+periodic recentering. The shape derivative uses
+$\boldsymbol w_j-\boldsymbol w_i$. Translation then adds
+$\boldsymbol b\cdot\boldsymbol n_f$ to face normal speed and
+$\boldsymbol b$ to each face and cell centroid velocity. The area
+vector, covariance and volume derivatives retain their deformation
+values. The rate digest binds the deformation and translation.
+
+The diagnostic takes `WAVE CATALOG THREADS ELAPSED_BITS BOOST` and
+exports the actual rounded owner cloud, oriented face rates and
+shared-face magnetic curl and geometry derivative. Validate the
+rounding and the two boost cases at the original first-node time.
+A coupled candidate also needs the same split path in continuous
+event certification, positive weighted Heun stages, a matching
+checkpoint and a fresh B01 comparison against the same physical gates.
+
 ### Geometry rebuild for rigid jittered meshes
 
 A uniform periodic translation has constant face area vectors and

@@ -59,6 +59,41 @@ pub fn frozen_periodic_cloud3(
     velocity: &BTreeMap<CellId, Vec3>,
     elapsed: f64,
 ) -> Result<Vec<Generator3>> {
+    evaluate_cloud(original, velocity, elapsed, |start, w, _| {
+        // The historical path rounds displacement and addition separately.
+        Ok(start + w * elapsed)
+    })
+}
+
+/// Evaluate each exact sum `r0 + elapsed * (deformation + translation)` with
+/// one binary64 rounding before exact periodic recentering. The affine
+/// separation of two owners depends only on their deformation velocities.
+pub fn frozen_translated_periodic_cloud3(
+    original: &ValidatedGeometry3,
+    deformation: &BTreeMap<CellId, Vec3>,
+    translation: Vec3,
+    elapsed: f64,
+) -> Result<Vec<Generator3>> {
+    if !elapsed.is_finite() || !translation.into_iter().all(f64::is_finite) {
+        return Err(GeometryError3::Unrepresentable(
+            "periodic cloud translation",
+        ));
+    }
+    let common = translation.map(D::from_f64);
+    let time = D::from_f64(elapsed);
+    evaluate_cloud(original, deformation, elapsed, |start, w, axis| {
+        D::from_f64(start)
+            .add(&D::from_f64(w).add(&common[axis])?.mul(&time)?)?
+            .rounded_binary64()
+    })
+}
+
+fn evaluate_cloud(
+    original: &ValidatedGeometry3,
+    velocity: &BTreeMap<CellId, Vec3>,
+    elapsed: f64,
+    lift_at: impl Fn(f64, f64, usize) -> Result<f64>,
+) -> Result<Vec<Generator3>> {
     let domain = original.domain();
     if domain.boundary != Boundary3::Periodic
         || !elapsed.is_finite()
@@ -81,8 +116,10 @@ pub fn frozen_periodic_cloud3(
             for (k, w) in velocity[&site.id].into_iter().enumerate() {
                 let width = domain.width[k];
                 let start = lifted_coordinate(site, k, width)?;
-                let displacement = w * elapsed;
-                let lift = start + displacement;
+                if !w.is_finite() {
+                    return Err(GeometryError3::Unrepresentable("frozen periodic drift"));
+                }
+                let lift = lift_at(start, w, k)?;
                 if !lift.is_finite() {
                     return Err(GeometryError3::Unrepresentable("frozen periodic drift"));
                 }
@@ -187,5 +224,35 @@ mod tests {
                 "rounded endpoint chord speed"
             ))
         ));
+    }
+
+    #[test]
+    fn split_periodic_translation_retains_small_motion_and_exact_windings() {
+        let geometry = product(0.5);
+        let motion = geometry
+            .cells()
+            .iter()
+            .map(|cell| (cell.generator.id, [2_f64.powi(-55), 0., 0.]))
+            .collect();
+        let displaced =
+            frozen_translated_periodic_cloud3(&geometry, &motion, [-0.5, 0., 0.], 1.).unwrap();
+        assert!(
+            displaced.iter().all(|cell| {
+                cell.position[0] == 2_f64.powi(-55) && cell.winding == Image3::ZERO
+            })
+        );
+
+        let motion = geometry
+            .cells()
+            .iter()
+            .map(|cell| (cell.generator.id, [0.125, 0., 0.]))
+            .collect();
+        let wrapped =
+            frozen_translated_periodic_cloud3(&geometry, &motion, [1., 0., 0.], 0.5).unwrap();
+        assert!(
+            wrapped
+                .iter()
+                .all(|cell| cell.position[0] == 0.0625 && cell.winding == Image3([1, 0, 0]))
+        );
     }
 }

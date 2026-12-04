@@ -7,10 +7,13 @@ use mhd_vector_pot::moving3::{
 };
 use mhd_vector_pot::operators3::{MovingSharedFaceCurl3, independent_divergence};
 use moving_mesh::three_d::{
-    CartesianDeparture3, DepartureSide3, FaceKey3, HalfSpaceOracle3, PrescribedPolygonRates3,
-    SupportedGeometry3, Vec3,
+    CartesianDeparture3, DepartureSide3, Domain3, FaceKey3, Generator3, HalfSpaceOracle3,
+    PrescribedPolygonRates3, SupportedGeometry3, Vec3,
     fit::FitOrder3,
-    kinetic::{clock::DyadicClock3, contact::topology::FaceTopologyLimits3},
+    kinetic::{
+        clock::DyadicClock3, contact::topology::FaceTopologyLimits3,
+        frozen_translated_periodic_cloud3,
+    },
     motion_io,
     operator_mesh::{CellId, OperatorMesh3},
 };
@@ -136,6 +139,10 @@ enum Selection<'a> {
     EventClock(u32),
     GeometryClock(u32),
     GeometryDeparture,
+    GeometrySplitBoost {
+        elapsed: f64,
+        translation: Vec3,
+    },
     MetricEvent(u32, u8, bool, MagneticReconstruction3),
     CubicAffine(cubic_affine::AffineCase),
     MetricCheckpoint {
@@ -599,6 +606,76 @@ fn metric_event(
     Ok(())
 }
 
+fn geometry_split_boost(
+    out: &mut impl Write,
+    wave: ObliqueWave3,
+    domain: Domain3,
+    sites: &[Generator3],
+    deformation: &BTreeMap<CellId, Vec3>,
+    elapsed: f64,
+    translation: Vec3,
+) -> Result<()> {
+    let initial = HalfSpaceOracle3::build_indexed_periodic(domain, sites)?;
+    let cloud = frozen_translated_periodic_cloud3(&initial, deformation, translation, elapsed)?;
+    let support = HalfSpaceOracle3::build_supported_indexed_periodic(domain, &cloud)?;
+    let rates = PrescribedPolygonRates3::build(&support, deformation)?
+        .with_periodic_translation(&support, translation)?;
+    let curl = MovingSharedFaceCurl3::assemble_metric(&support, &rates)?;
+    let mesh = support.geometry();
+    let potential = (0..mesh.cells().len())
+        .map(|i| -> Result<_> {
+            let sample = wave.sample_boosted(mesh, mesh.cell_ref(i)?, elapsed, translation)?;
+            Ok(sample.state.potential)
+        })
+        .collect::<Result<Vec<_>>>()?;
+    let field = curl.field().apply(&potential)?;
+    let derivative = curl.apply(&support, &rates, &potential)?;
+    writeln!(
+        out,
+        "m2c-oblique-split-boost-geometry-v1 {wave:?} {} {} {}",
+        mesh.cells().len(),
+        mesh.faces().len(),
+        moving_mesh::parallel::team_size()
+    )?;
+    write!(out, "SPLIT_TRANSLATION")?;
+    words(out, [elapsed].into_iter().chain(translation))?;
+    for (i, cell) in mesh.cells().iter().enumerate() {
+        let id = cell.generator.id.entity();
+        let [ix, iy, iz] = cell.generator.winding.0;
+        let rate = rates.cells_and_faces().cell(mesh.cell_ref(i)?)?;
+        write!(out, "CELL {id} {ix} {iy} {iz}")?;
+        words(
+            out,
+            cell.generator
+                .position
+                .into_iter()
+                .chain([cell.volume, rate.volume_rate])
+                .chain(rate.centroid_velocity)
+                .chain(field[i])
+                .chain(derivative[i]),
+        )?;
+    }
+    for (i, face) in mesh.faces().iter().enumerate() {
+        let FaceKey3::Interior { lo, hi, hi_image } = face.key else {
+            return Err("wall face in periodic split translation".into());
+        };
+        let [x, y, z] = hi_image.0;
+        let handle = mesh.face_ref(i)?;
+        let rate = rates.cells_and_faces().face(handle)?;
+        let polygon = rates.face(handle)?;
+        write!(out, "FACE {} {} {x} {y} {z}", lo.entity(), hi.entity())?;
+        words(
+            out,
+            [face.area, rate.normal_speed, rate.volume_flux]
+                .into_iter()
+                .chain(face.normal)
+                .chain(polygon.area_vector_rate),
+        )?;
+    }
+    out.flush()?;
+    Ok(())
+}
+
 fn record_metric_event_step(
     out: &mut impl Write,
     plan: &CertifiedEventPlan3,
@@ -862,6 +939,21 @@ fn run(
             .ok_or("geometry departure requires a periodic Cartesian product")?;
         return geometry_departure(&mut out, wave, &support, &velocity);
     }
+    if let Selection::GeometrySplitBoost {
+        elapsed,
+        translation,
+    } = selection
+    {
+        return geometry_split_boost(
+            &mut out,
+            wave,
+            catalog.domain,
+            &catalog.generators,
+            &velocity,
+            elapsed,
+            translation,
+        );
+    }
     let mut model = wave.model()?;
     if boost != [0.; 3] {
         for (reference, b) in model.reference_velocity.iter_mut().zip(boost) {
@@ -1028,6 +1120,7 @@ fn run(
         Selection::CubicAffine(case) => return cubic_affine::run(&mut out, sim, wave, case),
         Selection::GeometryClock(_)
         | Selection::GeometryDeparture
+        | Selection::GeometrySplitBoost { .. }
         | Selection::MetricCheckpoint { .. } => {
             return Err("selected command must precede direct fluid construction".into());
         }
@@ -1246,6 +1339,14 @@ fn main() -> Result<()> {
             }
             [mode, wave, catalog, threads] if mode == "geometry-departure" => {
                 (wave, catalog, threads, Selection::GeometryDeparture)
+            }
+            [mode, wave, catalog, threads, elapsed, boost] if mode == "geometry-split-boost" => {
+                let elapsed = f64::from_bits(u64::from_str_radix(elapsed, 16)?);
+                if !elapsed.is_finite() || elapsed <= 0. {
+                    return Err("a positive represented elapsed time is required".into());
+                }
+                let translation = b01_boost(boost)?;
+                (wave, catalog, threads, Selection::GeometrySplitBoost { elapsed, translation })
             }
             [mode, wave, catalog, threads, count, level]
                 if matches!(mode.as_str(), "shared-face-cubic-affine-heun" | "shared-face-cubic-affine-rk4"
