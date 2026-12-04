@@ -1,0 +1,214 @@
+{
+  "evidence": {
+    "bytes": 6206272,
+    "members": {
+      "build/verified.json": {
+        "bytes": 7317,
+        "sha256": "9015ce423ade7934ec89c86eda6462ef165b1466fed341cd88850dc360b63ab5"
+      },
+      "c1_gadget_build.py": {
+        "bytes": 4689,
+        "sha256": "9cbbf0aac79bbfa603e2cecb6b27218f91b389afe36df2da2ff067a523fc2c6c"
+      },
+      "c1_gadget_handoff.py": {
+        "bytes": 5176,
+        "sha256": "e0228adb72031ba9c629a8de2d8720487f017e7be853ad81658cbd17e8ca263e"
+      },
+      "handoff-input.json": {
+        "bytes": 1267,
+        "sha256": "24b67fd22a9e33006582cd94a28e282e33f6e603f274e4054a21f41f32e8f616"
+      },
+      "handoff/inputs.json": {
+        "bytes": 1566,
+        "sha256": "6a2b9b61ebbadcd23d691300b9f8d5f102da80b9b5d8fc014d2c201d2a3a2a8c"
+      },
+      "handoff/outputs/configuration.txt": {
+        "bytes": 216,
+        "sha256": "1622f2792db0047066c6ac1f0bbff51e4cda4ea6a75918de82ea71df07796a4d"
+      },
+      "handoff/outputs/driver.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "handoff/outputs/handoff.json": {
+        "bytes": 2417,
+        "sha256": "db19a3cedd632ad1bc57f1abc31a5b5151a8390df8a74c1e49e351b6e05105ae"
+      },
+      "handoff/outputs/particles-0000.csv.gz": {
+        "bytes": 3035835,
+        "sha256": "9bb6f67cad6531d9d06cd138590875cba0118f8a9e00d4733f594644282dc899"
+      },
+      "handoff/outputs/particles-0001.csv.gz": {
+        "bytes": 3152195,
+        "sha256": "46ccefdf997a0b1292ea1599e95e613cf6c7e275b3df15967e12609172ce86d7"
+      },
+      "handoff/outputs/snapshots.csv": {
+        "bytes": 134,
+        "sha256": "6813099d6156ea678f00474a9754c5542e670a229920d894e1a28b1ee0dcb9a8"
+      },
+      "handoff/reana.yaml": {
+        "bytes": 1190,
+        "sha256": "2905f7e3f6a58948d62e230c03172e9c6e03581a58e09470ab13ef289469843e"
+      },
+      "handoff/result.json": {
+        "bytes": 1107,
+        "sha256": "f410008f9f66f1c9a519d859464db587a9c579bb01cdff51bbfd9d07e68fcc16"
+      },
+      "handoff/terminal.json": {
+        "bytes": 197,
+        "sha256": "3f25e7162fccb3b218838ca6d7aa61982ff8edc0b44d0d61ea4c9a052315d1ee"
+      },
+      "handoff/verified-start.json": {
+        "bytes": 329,
+        "sha256": "6778d518e0ddcf5087f856aca345b748968dc1883a8e19bdf777b3c1b0d75094"
+      },
+      "initial.json": {
+        "bytes": 4301,
+        "sha256": "70c7c4d111cba1b4403136152a70a322282937bcef0f94b6ce68b16f5b47b115"
+      },
+      "initial/verified.json": {
+        "bytes": 5486,
+        "sha256": "9eeebdb348abfe4ffdf712458bc796d513b89d7027b9aa3aa3afe4218991ae50"
+      },
+      "job.json": {
+        "bytes": 926,
+        "sha256": "88885b729589e1470d8db63d5d9c90d16bbf09769c715704f36cc2117dcc0e11"
+      },
+      "mpi_runtime.py": {
+        "bytes": 3088,
+        "sha256": "4ba26c451e1f925156f861ee89945e0fc29e1a33d395199efc99c501d9af3775"
+      },
+      "parts.json": {
+        "bytes": 977,
+        "sha256": "1672708ee1fb83ce17f174ad556fb5554106fd6166796e2526a6b4717c7d4c03"
+      }
+    },
+    "name": "handoff-evidence.tar.gz",
+    "sha256": "658f40ee62529e7d0d630ca39fd04f213668cfe83a502d0c8cc35d8ad05db566"
+  },
+  "result": {
+    "argv": [
+      "./cosmology-box",
+      "--threads",
+      "2",
+      "initial.csv",
+      "50.0",
+      "32",
+      "0.308",
+      "100.0",
+      "43.0187083681447",
+      "0.015625",
+      "0.02",
+      "epochs.txt",
+      "rust"
+    ],
+    "checks": {
+      "box_length": 50.0,
+      "exact_initial_values": true,
+      "largest_displacement": 0.005436702610007769,
+      "particles": 32768
+    },
+    "epochs": [
+      [
+        0,
+        0.015625,
+        0
+      ],
+      [
+        1,
+        0.015869140625,
+        1
+      ]
+    ],
+    "input": {
+      "binary": {
+        "bytes": 985592,
+        "sha256": "551ed0cf9e52a756d6dac50516011a575a5c22ef5dba02505d939501f76be4b6"
+      },
+      "build": "e35348ee-f56b-4a6f-98ed-dda10480e7ca",
+      "files": {
+        "c1_gadget_build.py": {
+          "bytes": 4689,
+          "sha256": "9cbbf0aac79bbfa603e2cecb6b27218f91b389afe36df2da2ff067a523fc2c6c"
+        },
+        "c1_gadget_handoff.py": {
+          "bytes": 5176,
+          "sha256": "e0228adb72031ba9c629a8de2d8720487f017e7be853ad81658cbd17e8ca263e"
+        },
+        "cosmology-box.gz": {
+          "bytes": 416768,
+          "sha256": "beb4f98da49fd662d4b7bab45834d060896c13dfdb955519fe54c58c2d143158"
+        },
+        "initial.hdf5.gz": {
+          "bytes": 1202041,
+          "sha256": "7ea63abb6ce06c23e3442e099d86ec1eb559c72d27594eac966f45ff10a0ec56"
+        },
+        "initial.json": {
+          "bytes": 4301,
+          "sha256": "70c7c4d111cba1b4403136152a70a322282937bcef0f94b6ce68b16f5b47b115"
+        },
+        "mpi_runtime.py": {
+          "bytes": 3088,
+          "sha256": "4ba26c451e1f925156f861ee89945e0fc29e1a33d395199efc99c501d9af3775"
+        },
+        "particles.csv.gz": {
+          "bytes": 1819246,
+          "sha256": "8533e02baab85c9fa474025fb460c93d60982daa9bfa05e289089038c45dcdd0"
+        }
+      },
+      "initial": "1500bdac-3737-402e-979c-bbee81260b51",
+      "source": "adb9a0ebc1e59eeeb5e46a6f8f06e8ae2f7c65d8"
+    },
+    "outputs": {
+      "configuration.txt": {
+        "bytes": 216,
+        "sha256": "1622f2792db0047066c6ac1f0bbff51e4cda4ea6a75918de82ea71df07796a4d"
+      },
+      "particles-0000.csv.gz": {
+        "bytes": 3035835,
+        "sha256": "9bb6f67cad6531d9d06cd138590875cba0118f8a9e00d4733f594644282dc899"
+      },
+      "particles-0001.csv.gz": {
+        "bytes": 3152195,
+        "sha256": "46ccefdf997a0b1292ea1599e95e613cf6c7e275b3df15967e12609172ce86d7"
+      },
+      "snapshots.csv": {
+        "bytes": 134,
+        "sha256": "6813099d6156ea678f00474a9754c5542e670a229920d894e1a28b1ee0dcb9a8"
+      }
+    }
+  },
+  "whole_matched_box": false,
+  "workflow": {
+    "inputs": "6a2b9b61ebbadcd23d691300b9f8d5f102da80b9b5d8fc014d2c201d2a3a2a8c",
+    "outputs": {
+      "configuration.txt": {
+        "bytes": 216,
+        "sha256": "1622f2792db0047066c6ac1f0bbff51e4cda4ea6a75918de82ea71df07796a4d"
+      },
+      "driver.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "handoff.json": {
+        "bytes": 2417,
+        "sha256": "db19a3cedd632ad1bc57f1abc31a5b5151a8390df8a74c1e49e351b6e05105ae"
+      },
+      "particles-0000.csv.gz": {
+        "bytes": 3035835,
+        "sha256": "9bb6f67cad6531d9d06cd138590875cba0118f8a9e00d4733f594644282dc899"
+      },
+      "particles-0001.csv.gz": {
+        "bytes": 3152195,
+        "sha256": "46ccefdf997a0b1292ea1599e95e613cf6c7e275b3df15967e12609172ce86d7"
+      },
+      "snapshots.csv": {
+        "bytes": 134,
+        "sha256": "6813099d6156ea678f00474a9754c5542e670a229920d894e1a28b1ee0dcb9a8"
+      }
+    },
+    "spec": "2905f7e3f6a58948d62e230c03172e9c6e03581a58e09470ab13ef289469843e",
+    "uuid": "f38caa21-d5bc-4081-970c-bdc997e2b62c",
+    "workflow": "openmhd-c1-gadget-handoff-adb9a0ebc1.1"
+  }
+}

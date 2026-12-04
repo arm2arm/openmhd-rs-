@@ -88,6 +88,14 @@ and actual build and generation records. The matched evolution and
 power-spectrum and halo comparisons remain pending.
 [Parameters](../benchmarks/cosmology/gadget_c1_box32.txt) · [Native initial state and receipts](../tests/reference/c1_periodic_dark_matter/01607391b8/gadget-initial-box32/verification.json)
 
+A separate REANA run read the converted CSV into the Rust solver. An
+independent comparison of its initial output with the native HDF5
+matched all 32,768 IDs, masses, positions, peculiar velocities and
+canonical momenta exactly. One accepted step reached $a=65/4096$ on a
+$32^3$ force mesh. Every ID and mass was conserved, and the maximum
+periodic displacement was $0.00543670\,\mathrm{Mpc}/h$.
+[HDF5 to Rust handoff, first step and raw snapshots](../tests/reference/c1_periodic_dark_matter/adb9a0ebc1/gadget-rust-handoff/verification.json)
+
 ## Measured REANA results
 
 The immutable Linux build of `61d6e7080d` passed formatting, strict
