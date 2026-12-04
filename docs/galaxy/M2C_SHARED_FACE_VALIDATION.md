@@ -153,13 +153,23 @@ The independent reduction reproduced all four verdicts from the twelve completed
 
 Repeat the two point and two shared-face ladders on the original six frozen references. Set the metric radius to $R=(9/4)V^{1/3}$ to reduce the portion of the cutoff transition seen by each fit. The support test uses $R^3=729V/64$ in exact dyadic arithmetic. The twenty-term QR, weights, face moments and mean tests follow the 2.5-width comparison. No lower-order fallback is allowed. Require exact reproduction of the twenty lifted polynomial coefficients on the one-cell periodic control and verify its image inventory. A separate 2.5-width replay of both operators checks the earlier native output words.
 
+
+The 2.25-width build passed formatting, strict Clippy, release build and four individual Rust controls. Both 2.5-width replays reproduced the native output byte for byte. All twelve narrower-stencil runs completed, and the independent reducer reproduced their four verdicts. The narrow stencil had larger field errors at every measured level in these comparisons. Its fitted orders rose because the coarse errors increased more than the finer errors. [Measured ladders and build provenance](../../tests/reference/m2c_shared_face_localized/cubic-2p25-support/verification.json) · [Raw arrays](../../tests/reference/m2c_shared_face_localized/cubic-2p25-support/original-cubic-2p25-study.tar.gz).
+
+| Potential | Curl | Physical L1 order | 2.5-width relative L1 at 32³ | 2.25-width relative L1 at 32³ |
+| --- | --- | ---: | ---: | ---: |
+| xy | Shared face | 1.491 | 5.44% | 5.51% |
+| xyz | Shared face | 1.500 | 5.73% | 5.91% |
+| xy | Point | 1.462 | 10.10% | 10.61% |
+| xyz | Point | 1.474 | 10.71% | 11.52% |
+
+Both shared-face finite-resolution errors and mean checks passed. None of the four ladders met the 1.8 order or strict divergence-decrease requirement. The 2.5-width cubic support has the smaller measured field errors.
+
 ### Divergence response on the analytic samples
 
-Evaluate the three original divergence operators on each frozen analytic field with its imposed mean. Use both the centroid values and the integrated cell averages. The diagnostic recomputes the original arithmetic-face flux from the same words. In each comparison add a prescribed displacement $B_{
-m scale}\sin(2\pi x)/4$ to the first field component using each cell's centroid abscissa $x$. Subtract the volume-weighted mean of these increments. This defines a known perturbation of the discrete field samples.
+Evaluate the three original divergence operators on each frozen analytic field with its imposed mean. Use both the centroid values and the integrated cell averages. The diagnostic recomputes the original arithmetic-face flux from the same words. In each comparison add a prescribed displacement $B_{\mathrm{scale}}\sin(2\pi x)/4$ to the first field component using each cell's centroid abscissa $x$. Subtract the volume-weighted mean of these increments. This defines a known perturbation of the discrete field samples.
 
-Measure each operator's difference from its own analytic-field diagnostic, including the limiter's response to the injected sample. Require gain between 0.5 and 1.5 and volume-weighted correlation at least 0.75 against $2\pi B_{
-m scale}\cos(2\pi x)/4$. Use the exact same input geometry for the base and perturbed data. The twelve independent comparisons report the analytic RMS and the signed response. The existing verdicts retain their original definitions.
+Measure each operator's difference from its own analytic-field diagnostic, including the limiter's response to the injected sample. Require gain between 0.5 and 1.5 and volume-weighted correlation at least 0.75 against $2\pi B_{\mathrm{scale}}\cos(2\pi x)/4$. Use the exact same input geometry for the base and perturbed data. The twelve independent comparisons report the analytic RMS and the signed response. The existing verdicts retain their original definitions.
 
 All twelve REANA comparisons passed the sensitivity test. Across the 36 operator responses, the measured gains ranged from 0.903 to 1.024 and the smallest correlation was 0.985. Each of the twelve analytic-field RMS sequences increased from $8^3$ to $16^3$. This increase occurs when the diagnostic is applied directly to the reference samples, including the cell averages used to assess the shared-face curl. The independent reduction reproduced the metrics from the returned arrays and exactly matched the earlier arithmetic-face samples. [All three operators, both samplings, and the injected-mode responses](../../tests/reference/m2c_shared_face_localized/all-analytic-divergence/verification.json) · [Raw arrays and workflow receipts](../../tests/reference/m2c_shared_face_localized/all-analytic-divergence/original-three-operator-response.tar.gz).
 
