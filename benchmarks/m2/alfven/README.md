@@ -1763,6 +1763,12 @@ translation. A coupled candidate requires the same split path through
 positive weighted Heun stages, a matching checkpoint and a fresh B01
 comparison against the same physical gates.
 
+Both split clocks reproduced the original 3,036 continuous face witnesses
+and root brackets. Each clock certified 256, 512 and 1,024 intervals
+with zero fluid steps. The first translated-seam control reached its
+fixture image limit. The same geometry code passed after the fixture
+used the registered image budget.
+
 The candidate command
 `metric-event-split-boost-step WAVE CATALOG THREADS CAP_COUNT LEVEL BOOST`
 uses the split path in the first coupled Heun interval. Boost zero
@@ -1780,6 +1786,13 @@ binds the split translation, and each owner record retains its
 deformation velocity. Review the first accepted step, its exact
 checkpoint reconstruction and the matched translated clocks before
 releasing full pressure, conservation and B01 comparisons.
+
+The coupled build passed the three exact controls, including first-step
+restart and the original Cartesian root. The independent physical reader
+passed its import and rejects a trajectory that loses the deformation
+velocity in the rounded boost. The first-step and full-window wave
+comparisons retain separate physical gates. [Split clocks, restart and
+reader receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-split-clock-and-restart-0019ab3b06/verification.json).
 
 ### Geometry rebuild for rigid jittered meshes
 
