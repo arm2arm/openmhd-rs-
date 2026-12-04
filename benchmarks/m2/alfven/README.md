@@ -1444,13 +1444,20 @@ starting checkpoints and exact witness clocks released the 514- and
 independent review of all 3,099 required samples. The maximum measured
 face-exchange reconstruction error was $4.153\times10^{-16}$ and the
 maximum relative cell-volume error was $4.463\times10^{-14}$. Both
-1,026-interval runs finished. Their reviews and the adjacent-refinement
-comparisons are still underway.
+258-to-514-interval comparisons passed. The largest scaled face-exchange
+differences with the clock bound were $1.351\times10^{-6}$ for the standing
+wave and $1.794\times10^{-6}$ for the travelling wave, below the registered
+$10^{-4}$ limit. The final magnetic-vector L1 difference bounds were
+$3.411\times10^{-8}$ and $2.663\times10^{-8}$, respectively. Both
+1,026-interval runs finished. Their independent reviews and the remaining
+adjacent comparisons are underway.
 [Recovered 1,024-step reviews](../../../tests/reference/m2c_oblique_wave/c02-deforming-first-window-1024-review-20261203/verification.json) ·
 [256-to-512-step comparisons](../../../tests/reference/m2c_oblique_wave/c02-deforming-first-window-256-512-20261203/verification.json) ·
 [512-to-1,024-step comparisons](../../../tests/reference/m2c_oblique_wave/c02-deforming-first-window-512-1024-20261203/verification.json) ·
 [Coarse second-window reviews and refinement releases](../../../tests/reference/m2c_oblique_wave/c02-deforming-second-window-coarse-20261203/verification.json) ·
-[Both 514-interval reviews](../../../tests/reference/m2c_oblique_wave/c02-deforming-second-window-514-20261203/verification.json)
+[Both 514-interval reviews](../../../tests/reference/m2c_oblique_wave/c02-deforming-second-window-514-20261203/verification.json) ·
+[Standing 258-to-514-interval comparison](../../../tests/reference/m2c_oblique_wave/c02-deforming-standing-second-window-pair-20261204/verification.json) ·
+[Travelling 258-to-514-interval comparison](../../../tests/reference/m2c_oblique_wave/c02-deforming-travelling-second-window-pair-20261204/verification.json)
 
 The independent deforming reviewer can now propose vertices with a dual
 halfspace intersection. Exact arithmetic checks every halfspace and the
