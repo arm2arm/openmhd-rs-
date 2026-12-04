@@ -1,0 +1,61 @@
+name: Slurm benchmarks and analysis
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Registered campaign
+        type: choice
+        required: true
+        default: canary
+        options:
+          - canary
+          - mesh
+          - hybrid
+          - gravity
+          - analysis
+
+permissions:
+  contents: read
+
+jobs:
+  slurm:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: [self-hosted, linux, newton-slurm]
+    environment: newton-benchmarks
+    timeout-minutes: 360
+    env:
+      SUITE: ${{ inputs.suite }}
+      NEWTON_RUN_ROOT: ${{ vars.NEWTON_RUN_ROOT }}
+      NEWTON_PARTITION: ${{ vars.NEWTON_PARTITION }}
+      NEWTON_NODE: ${{ vars.NEWTON_NODE }}
+      NEWTON_MPI: ${{ vars.NEWTON_MPI }}
+      NEWTON_MPI_PREFIX: ${{ vars.NEWTON_MPI_PREFIX }}
+      NEWTON_RUST_BIN: ${{ vars.NEWTON_RUST_BIN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Submit the frozen campaign
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${NEWTON_RUN_ROOT:?configure a shared run directory}"
+          : "${NEWTON_PARTITION:?configure the Slurm partition}"
+          : "${NEWTON_MPI:?configure the site MPI launcher}"
+          : "${NEWTON_MPI_PREFIX:?configure the installed site MPI}"
+          : "${NEWTON_RUST_BIN:?configure the repository's pinned Rust toolchain}"
+          run="$NEWTON_RUN_ROOT/github-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          printf 'RUN_DIRECTORY=%s\n' "$run" >> "$GITHUB_ENV"
+          python3 -B scripts/slurm_benchmark.py prepare "$run" "$SUITE"
+          node=()
+          if [[ -n "$NEWTON_NODE" ]]; then node=(--node "$NEWTON_NODE"); fi
+          python3 -B scripts/slurm_benchmark.py submit "$run" --partition "$NEWTON_PARTITION" \
+            "${node[@]}" --mpi "$NEWTON_MPI" --mpi-prefix "$NEWTON_MPI_PREFIX" --rust-bin "$NEWTON_RUST_BIN"
+      - name: Verify the Slurm result
+        run: python3 -B scripts/slurm_benchmark.py wait "$RUN_DIRECTORY" --minutes 330
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slurm-verdict
+          path: |
+            ${{ env.RUN_DIRECTORY }}/verified.json
+            ${{ env.RUN_DIRECTORY }}/submission/jobs.json
+          if-no-files-found: error

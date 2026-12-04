@@ -14,7 +14,7 @@ import tarfile
 import time
 from pathlib import Path
 
-from mpi_runtime import environment
+from mpi_runtime import cpu_max, layout_launch
 
 
 def require(value, message):
@@ -270,15 +270,15 @@ def main():
     exe = Path("openmhd-mpi").resolve()
     require(sha(exe.read_bytes()) == c["binary_sha256"], "executable identity")
     exe.chmod(0o755)
-    require(int(os.environ["RAYON_NUM_THREADS"]) == c["ranks"]*c["threads"], "declared CPU allocation")
-    env = environment("mpi", dict(os.environ, RAYON_NUM_THREADS=str(c["threads"]),
-                      OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1"))
+    launch, env = layout_launch(c, dict(os.environ, RAYON_NUM_THREADS=str(c["threads"]),
+                                       OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1"))
     make_inputs(c)
     inputs = {p:sha(Path(p).read_bytes()) for p in ("input.txt","fields.txt","flip.txt","jitter.bits","restart.bin") if Path(p).exists()}
     samples, repetitions = [], []
     for rep in range(c["repeats"]):
         out = "epoch-"+str(rep)
-        args = ["mpiexec","-launcher","fork","-n",str(c["ranks"]),str(exe),str(c["threads"]),*(["--halo", c["halo"]] if "halo" in c else []),*arguments(c,out)]
+        args = [*launch, str(exe), str(c["threads"]),
+                *(["--halo", c["halo"]] if "halo" in c else []), *arguments(c, out)]
         begin=time.monotonic()
         run=subprocess.run(args,env=env,capture_output=True,timeout=c["timeout"])
         sec=time.monotonic()-begin
@@ -310,7 +310,7 @@ def main():
     result=dict(case=c,inputs=inputs,scientific=repetitions[0],diagnostics=diagnostics,samples=samples,
                 median_seconds=statistics.median(s["wall_seconds"] for s in samples),
                 archive_sha256=sha(Path("output.tar.gz").read_bytes()),stdout_stderr_sha256=sha(Path("process.log").read_bytes()),
-                affinity=sorted(os.sched_getaffinity(0)),cpu_max=Path("/sys/fs/cgroup/cpu.max").read_text().strip())
+                affinity=sorted(os.sched_getaffinity(0)),cpu_max=cpu_max())
     Path("result.json").write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
 
 

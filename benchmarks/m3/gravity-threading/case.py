@@ -69,7 +69,7 @@ def placements(log, case):
 
 
 def main():
-    from mpi_runtime import environment
+    from mpi_runtime import cpu_max, layout_launch
     c=json.loads(Path("case.json").read_bytes())
     exe=Path("gravity-kernel").resolve()
     binary_hash=sha(exe.read_bytes())
@@ -79,13 +79,13 @@ def main():
     ref_bytes=Path("reference.json").read_bytes()
     ref=json.loads(ref_bytes)
     need(c["reference"]==sha(ref_bytes) and c["catalogue"]==sha(cat) and c["n"]==ref["n"],"input release")
-    need(int(os.environ["RAYON_NUM_THREADS"])==c["ranks"]*c["threads"],"declared CPU request")
     # Only the chosen backend creates workers; MPI calls stay on the main thread.
-    env=environment("mpi",dict(os.environ,
+    launch, env=layout_launch(c, dict(os.environ,
         OMP_NUM_THREADS=str(c["threads"]) if c["backend"]=="openmp" else "1",
         RAYON_NUM_THREADS=str(c["threads"]) if c["backend"]=="rayon" else "1",
-        OMP_DYNAMIC="false",OMP_PROC_BIND="false",OPENBLAS_NUM_THREADS="1",MKL_NUM_THREADS="1"))
-    cmd=["mpiexec","-launcher","fork","-bind-to","none","-n",str(c["ranks"]),str(exe),c["backend"],
+        OMP_DYNAMIC="false",OMP_PROC_BIND="false",OPENBLAS_NUM_THREADS="1",MKL_NUM_THREADS="1"),
+        reana_options=("-bind-to", "none"))
+    cmd=[*launch,str(exe),c["backend"],
          str(c["threads"]),"catalogue.txt",str(ref["epsilon"]),str(c["batch"])]
     begin=time.monotonic()
     p=subprocess.run(cmd,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=420)
@@ -101,7 +101,7 @@ def main():
                     if line.startswith("model name")),"unknown")
     Path("result.json").write_bytes(encoded(dict(case=c,physics=physics,medians=medians,placement=masks,
         forces_sha256=sha(force),timings_sha256=sha(timing),log_sha256=sha(p.stdout),wall_seconds=wall,
-        cpu=cpu_model,cpu_max=Path("/sys/fs/cgroup/cpu.max").read_text().strip(),child_argv=cmd[1:],
+        cpu=cpu_model,cpu_max=cpu_max(),child_argv=cmd[1:],
         environment={k:env[k] for k in ("OMP_NUM_THREADS","OMP_DYNAMIC","OMP_PROC_BIND","RAYON_NUM_THREADS")})))
 
 if __name__=="__main__":

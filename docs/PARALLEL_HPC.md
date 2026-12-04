@@ -59,3 +59,25 @@ The registered comparisons record actual workflow identities, source and executa
 [Measured parallel results](M3_PARALLEL_RESULTS.md).
 
 For a controlled threading comparison, the standalone direct-gravity benchmark runs OpenMP and Rayon against the same compiled force kernel. Both use MPICH to partition targets and gather the results. The reproduction instructions cover the pinned REANA build, input catalogues, CPU placement and individual rank/thread layouts. [Gravity benchmark](../benchmarks/m3/gravity-threading/README.md).
+
+## Slurm benchmark campaigns
+
+Use the repository's pinned Rust version and the site's MPI installation. The Slurm driver uses the same case generators and numerical checks as the REANA benchmark runners. Its MPI launch runs inside the requested allocation with one Rayon or OpenMP team per rank. [Case runner](../reana/m3/mpi_case.py) · [Gravity runner](../benchmarks/m3/gravity-threading/case.py)
+
+Prepare a clean committed source tree on a machine that has Git. Copy the complete resulting run directory to shared cluster storage if preparation takes place elsewhere. Submit from a Slurm client host. The site paths and scheduler settings are supplied at submission.
+
+```bash
+run="$NEWTON_RUN_ROOT/openmhd-canary"
+python3 -B scripts/slurm_benchmark.py prepare "$run" canary
+python3 -B "$run/source/scripts/slurm_benchmark.py" check "$run"
+python3 -B "$run/source/scripts/slurm_benchmark.py" submit "$run" \
+  --partition "$NEWTON_PARTITION" --node "$NEWTON_NODE" \
+  --mpi "$NEWTON_MPI" --mpi-prefix "$NEWTON_MPI_PREFIX" --rust-bin "$NEWTON_RUST_BIN"
+python3 -B "$run/source/scripts/slurm_benchmark.py" wait "$run"
+```
+
+The canary uses the archived 3D face flip on one and two ranks and the analytic two-particle gravity case with both threading backends. `mesh` measures a fixed jittered (8^3) mesh on 1, 2, 4 and 8 threads. `hybrid` and `gravity` stage the registered strong-scaling and force-kernel matrices. `analysis` reruns the published face-flip reduction and the archived 48-case gravity audit.
+
+The build job checks formatting and strict Clippy, compiles each selected executable once, and records the compiler, linked libraries, job ID and executable checksums. Array groups share one resource declaration. Tasks run one at a time for comparable timing. The independent review depends on successful completion of the build and every array group. Keep `plan.json`, `submission/`, `build/receipt.json`, case receipts, raw outputs and `verified.json` with the results. Memory is the Slurm job cgroup peak when the site exposes it.
+
+The manually dispatched GitHub workflow requires a protected default branch, a site-approved self-hosted submit runner in the `newton-slurm` group, and the `newton-benchmarks` environment. Configure its site variables there. The workflow waits for the numerical verdict and uploads the result and scheduler IDs. [GitHub workflow](../.github/workflows/slurm-benchmarks.yml) · [Slurm job arrays](https://slurm.schedmd.com/job_array.html).
