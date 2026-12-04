@@ -1,0 +1,87 @@
+{
+  "files": {
+    "matched.sha256": {
+      "bytes": 433,
+      "sha256": "27489b92c3d23beb2c954573b21b12269736a65bc66e9ef60e16be07e9b2bcc0"
+    },
+    "plan.json": {
+      "bytes": 1469,
+      "sha256": "298593d3dbf998daebdfedbfa4fc9eefd313d384dbf2ccd45cccaeebceeb8207"
+    },
+    "restart-canary/verified.json": {
+      "bytes": 710,
+      "sha256": "017c45f421a0ae68b83f13b8cb24de2b0345f6c989d47302365b2362d668fda6"
+    },
+    "review_adaptive_box.py": {
+      "bytes": 5780,
+      "sha256": "a960437014867039f185d4caa9df71f7f79b8753aa656aab3abad36a46489f5a"
+    },
+    "review_matched_box.py": {
+      "bytes": 12180,
+      "sha256": "02dd8677597c1b18cefb7a3c8c5524d0554094bbdfcab2ed8e101a7bd74db2a3"
+    },
+    "run_adaptive_interval.py": {
+      "bytes": 9360,
+      "sha256": "27cd1c5967083daebe06106b7fe230bb2279a984906db268b3a77289d775ecad"
+    },
+    "staged.sha256": {
+      "bytes": 323,
+      "sha256": "d75d43d43e8c0bab1014af3b57a08df737836c7c4b08dbe83fcf22af0f95d72e"
+    }
+  },
+  "jobs": {
+    "adaptive256-fine-1": "462",
+    "adaptive256-fine-2": "463",
+    "adaptive256-fine-3": "464",
+    "adaptive512-1": "465",
+    "adaptive512-2": "466",
+    "adaptive512-3": "467",
+    "adaptive512-fine-1": "468",
+    "adaptive512-fine-2": "469",
+    "adaptive512-fine-3": "470",
+    "restart-canary": "459",
+    "review-1": "471",
+    "review-2": "472",
+    "review-3": "473",
+    "review-controls": "461"
+  },
+  "matched_box_acceptance": false,
+  "restart_control": {
+    "binary": {
+      "bytes": 1350256,
+      "sha256": "0681f7cbdfac3f9c7c030d1b76dfd051bebce9a7cf29fa307d4092447d9b62d4"
+    },
+    "job_id": "459",
+    "match_plan": {
+      "bytes": 1469,
+      "sha256": "298593d3dbf998daebdfedbfa4fc9eefd313d384dbf2ccd45cccaeebceeb8207"
+    },
+    "matched_box_acceptance": false,
+    "passed": true,
+    "raw_snapshots": [
+      {
+        "bytes": 60888568,
+        "sha256": "989587c72e1fe875622302c54c03ec63fb68568fd8e97b8595f9d1d1d82614af"
+      },
+      {
+        "bytes": 60888404,
+        "sha256": "d6aa563a0ac9ca6fe2a48cd0f529664e8dbef6283da4d9f18ce2e5bf50cfd31b"
+      }
+    ],
+    "restart_epochs": [
+      0.01563,
+      0.015635
+    ],
+    "source": "32ab5c118e2605b5f68e82cde3526a945f8f2df8",
+    "steps": 2
+  },
+  "review_controls": {
+    "log": {
+      "bytes": 1060,
+      "sha256": "b794a43ed1598c69971f958a779e8b1e8921a903a076dc658c61cc190d916c98"
+    },
+    "passed": 7
+  },
+  "schema": "openmhd-c1-adaptive-slurm-release-v1",
+  "source": "32ab5c118e2605b5f68e82cde3526a945f8f2df8"
+}

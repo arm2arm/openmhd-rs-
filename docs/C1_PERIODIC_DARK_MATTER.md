@@ -463,6 +463,12 @@ The original mode bands, correlation limits and halo count tolerances
 apply. [Matched-box registration](../benchmarks/cosmology/c1_box64_adaptive_match.json) ·
 [Interval runner](../benchmarks/cosmology/run_adaptive_interval.py).
 
+The restart control reproduced both continuous-run snapshots and all
+accepted clock entries byte for byte. All seven independent estimator
+controls passed in the same Newton analysis environment. The three
+matched evolutions have separate interval jobs and one independent
+comparison per registered epoch. [Preflight and Slurm job identities](../tests/reference/c1_periodic_dark_matter/32ab5c1/adaptive-match/slurm-release.json).
+
 ### Measured Rust refinement
 
 All four Rust runs reached all three registered epochs with the original
