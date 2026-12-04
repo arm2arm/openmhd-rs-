@@ -72,20 +72,23 @@ class WindowReviewTests(unittest.TestCase):
         def sized(data):
             return struct.pack("<Q", len(data)) + data
 
-        raw_case = domain + b"\0" + struct.pack("<I", 128) + bytes.fromhex(case["catalog_sha256"])
-        identity = hashlib.sha256(hashlib.sha256(raw_case).digest() + struct.pack("<3d", *translation)).digest()
+        def case_identity(tag):
+            raw_case = tag + b"\0" + struct.pack("<I", 128) + bytes.fromhex(case["catalog_sha256"])
+            return hashlib.sha256(hashlib.sha256(raw_case).digest() + struct.pack("<3d", *translation)).digest()
+
+        identity = case_identity(domain)
         base_speed = (2. ** -46, -.02, .03)
         owners = b"".join(struct.pack("<2Q3d3q3d9d", 0, owner, .25, .75, .5, 0, 0, 0, *base_speed,
                                       1., 0., 0., 0., 2., 0., 0., 0., 0.) for owner in range(512))
 
-        def envelope(shift, digest):
-            meta = sized(domain) + sized(digest) + struct.pack("<QQd", 1, 8, time)
+        def envelope(shift, digest, tag=domain, format_word=0x4D3243330000000C):
+            meta = sized(tag) + sized(digest) + struct.pack("<QQd", 1, 8, time)
             before_owners = struct.pack("<6d8dd3d3q3d5dQ", 0., 0., 0., 1., 1., 1.,
                                         GAMMA, *GUIDE, *translation, math.hypot(1., AMPLITUDE), time,
                                         0., 0., 0., 0, 0, 0, 0., 0., 0., 512., 0., 0., 0., 1024., 512)
             payload = (struct.pack("<3d", *shift) + sized(bytes(32)) + sized(bytes.fromhex(case["binary"]))
                        + sized(meta) + before_owners + owners + sized(bytes(32)))
-            message = b"OPENMHD-RESTART\0" + struct.pack("<QQ", 0x4D3243330000000C, len(payload)) + payload
+            message = b"OPENMHD-RESTART\0" + struct.pack("<QQ", format_word, len(payload)) + payload
             return message + hashlib.sha256(message).digest()
 
         check = read_checkpoint(envelope(translation, identity), case)
@@ -98,6 +101,20 @@ class WindowReviewTests(unittest.TestCase):
         legacy = {key: value for key, value in case.items() if key not in ("args", "boost")}
         with self.assertRaisesRegex(ValueError, "sealed metric checkpoint"):
             read_checkpoint(envelope(translation, identity), legacy)
+
+        resolved_domain = b"m2c-oblique-metric-split-resolved-face-window-v1"
+        resolved_case = dict(case, args=["metric-event-split-resolved-face-checkpoint", *case["args"][1:]])
+        resolved = envelope(translation, case_identity(resolved_domain), resolved_domain, 0x4D3243330000000D)
+        check = read_checkpoint(resolved, resolved_case)
+        self.assertEqual((check["window"], check["level"], check["time"]), (1, 8, time))
+        self.assertEqual(check["owners"]["0" * 32][2], base_speed)
+        with self.assertRaisesRegex(ValueError, "sealed metric checkpoint"):
+            read_checkpoint(resolved, case)
+        with self.assertRaisesRegex(ValueError, "sealed metric checkpoint"):
+            read_checkpoint(envelope(translation, identity), resolved_case)
+        wrong_scope = envelope(translation, identity, resolved_domain, 0x4D3243330000000D)
+        with self.assertRaisesRegex(ValueError, "checkpoint wave, catalog and cap"):
+            read_checkpoint(wrong_scope, resolved_case)
 
     def test_midperiod_clock_checks_absolute_time_and_compulsory_face(self):
         start, cap = .125, END / 128

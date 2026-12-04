@@ -14,7 +14,7 @@ import struct
 from uuid import UUID
 
 from checkpoint_pair_data import PairWriter
-from evolution_inputs import (SHAPES, SIZES, SPLIT_BOOST_CHECKPOINT_MODE, SPLIT_BOOST_CHECKPOINT_PROFILE,
+from evolution_inputs import (RESOLVED_FACE_CHECKPOINT_MODE, SHAPES, SIZES, SPLIT_CHECKPOINT_PROFILES,
                               boost_velocity, catalog_rows, sha, split_checkpoint_translation, velocity_words)
 from oblique_wave import AMPLITUDE, END, GAMMA, GUIDE
 from review_evolution import RawLines, initial_scales
@@ -29,6 +29,8 @@ CHECKPOINT_DOMAIN = b"m2c-oblique-metric-window-v1"
 FORMAT = 0x4D32433300000003
 SPLIT_FORMAT = 0x4D3243330000000C
 SPLIT_CHECKPOINT_DOMAIN = b"m2c-oblique-metric-split-boost-window-v1"
+RESOLVED_FACE_FORMAT = 0x4D3243330000000D
+RESOLVED_FACE_CHECKPOINT_DOMAIN = b"m2c-oblique-metric-split-resolved-face-window-v1"
 LEVELS = (8, 9, 10)
 
 
@@ -51,8 +53,12 @@ def read_checkpoint(body, case):
         return values
 
     split = split_checkpoint_translation(case)
-    format_word = FORMAT if split is None else SPLIT_FORMAT
-    domain = CHECKPOINT_DOMAIN if split is None else SPLIT_CHECKPOINT_DOMAIN
+    if split is None:
+        format_word, domain = FORMAT, CHECKPOINT_DOMAIN
+    elif case["args"][0] == RESOLVED_FACE_CHECKPOINT_MODE:
+        format_word, domain = RESOLVED_FACE_FORMAT, RESOLVED_FACE_CHECKPOINT_DOMAIN
+    else:
+        format_word, domain = SPLIT_FORMAT, SPLIT_CHECKPOINT_DOMAIN
     boost = boost_velocity(case) if split is None else split
     require(len(body) >= 64 and body[:16] == b"OPENMHD-RESTART\0"
             and struct.unpack("<QQ", body[16:32]) == (format_word, len(body) - 64)
@@ -251,7 +257,7 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
     boost = boost_velocity(case) if split is None else split
     if "boost" in case:
         require(first, "B01 requires a fresh boosted initial state")
-        mode = "metric-event-boost-checkpoint" if split is None else SPLIT_BOOST_CHECKPOINT_MODE
+        mode = "metric-event-boost-checkpoint" if split is None else case["args"][0]
     threads = str(8 if n == 64 else 4).encode()
     arguments = [mode, wave, "catalog.txt", threads.decode(), str(case["cap_count"]), str(level)]
     if "boost" in case:
@@ -264,7 +270,7 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
             and case["args"] == arguments
             and native["returncode"] == 0 and native["timed_out"] is False
             and sha(catalog) == case["catalog_sha256"], "completed selected checkpointed C02 branch")
-    profile = PROFILE if split is None else SPLIT_BOOST_CHECKPOINT_PROFILE.encode()
+    profile = PROFILE if split is None else SPLIT_CHECKPOINT_PROFILES[mode].encode()
     tag = [profile, wave.capitalize().encode(), str(n**3).encode(), threads,
            str(case["cap_count"]).encode(), str(level).encode()]
     require(stream.line().split() == tag, "native checkpointed C02 trace")

@@ -103,7 +103,8 @@ def deforming_pair(baseline, boosted):
         require(new_split is None and "boost" not in old and "boost" in new, "same original first-window profile")
         boost = boost_velocity(new)
     else:
-        require(new_split is not None and old["boost"] == 0 and new["boost"] in (1, 2),
+        require(new_split is not None and old["args"][0] == new["args"][0]
+                and old["boost"] == 0 and new["boost"] in (1, 2),
                 "same split B01 profile and explicit zero-boost baseline")
         boost = new_split
     require(old["wave"] in ("standing", "travelling")

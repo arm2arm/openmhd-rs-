@@ -1838,6 +1838,23 @@ The second build reached the example and exposed an omitted dispatch
 arm for the induction-rate label. The resolved-face profile now has
 its own diagnostic label. [Second build receipt](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-face-build-8896d45ef3/verification.json).
 
+The corrected resolved-face build passed all four targeted controls.
+All six first steps on the $8^3$ regular deforming mesh passed independent
+geometry, positivity and conservation review. All four joint boost
+comparisons met the original $10^{-8}$ state limit. At the first accepted
+endpoint the largest normalized state difference was
+$1.480\times10^{-13}$, the largest geometry difference was
+$6.662\times10^{-16}$ and the measured mean-field differences were zero.
+[Native results, reader and boost receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-face-first-step-ed018898f3/verification.json).
+
+The full-window command is `metric-event-split-resolved-face-checkpoint
+WAVE CATALOG THREADS CAP LEVEL BOOST OUTPUT`. The registered comparison
+starts fresh at level 8 with both wave types and three frames per wave.
+The independent reader binds the resolved-face checkpoint's distinct
+format word and case digest, and rejects mixed-profile boost pairs.
+Full-window numerical acceptance requires all 256 intervals, the
+3,036 compulsory face samples and the existing endpoint limits.
+
 The coupled build passed the three exact controls, including first-step
 restart and the original Cartesian root. The independent physical reader
 passed its import and rejects a trajectory that loses the deformation

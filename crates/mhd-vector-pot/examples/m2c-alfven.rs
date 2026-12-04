@@ -28,6 +28,8 @@ mod cubic_affine;
 const PATH_IMAGE_BUDGET: usize = 100_000;
 const METRIC_WINDOW_CHECKPOINT: &str = "m2c-oblique-metric-window-v1";
 const SPLIT_METRIC_WINDOW_CHECKPOINT: &str = "m2c-oblique-metric-split-boost-window-v1";
+const RESOLVED_FACE_METRIC_WINDOW_CHECKPOINT: &str =
+    "m2c-oblique-metric-split-resolved-face-window-v1";
 const RESIDUAL_SEGMENT_CHECKPOINT: &str = "m2c-oblique-residual-segment-v1";
 
 fn words(out: &mut impl Write, values: impl IntoIterator<Item = f64>) -> io::Result<()> {
@@ -156,6 +158,7 @@ enum Selection<'a> {
         level: u8,
         boost: Vec3,
         split: bool,
+        face: FaceReconstruction3,
         from: Option<&'a str>,
         output: &'a str,
     },
@@ -190,6 +193,7 @@ impl<'a> ResidualSegment<'a> {
 
 struct WindowCheckpoint<'a> {
     case: [u8; 32],
+    domain: &'static str,
     from: Option<[u8; 32]>,
     output: &'a str,
     window: u64,
@@ -569,7 +573,11 @@ fn metric_event(
         }
     } else if translation.is_some() {
         if sim.face_reconstruction() == FaceReconstruction3::LimitedLinearResolvedFaces {
-            "m2c-oblique-metric-split-resolved-face-step-v1"
+            if checkpoint.is_some() {
+                "m2c-oblique-metric-split-resolved-face-checkpoint-v1"
+            } else {
+                "m2c-oblique-metric-split-resolved-face-step-v1"
+            }
         } else if checkpoint.is_some() {
             "m2c-oblique-metric-split-boost-checkpoint-v1"
         } else {
@@ -632,11 +640,7 @@ fn metric_event(
     if let Some(record) = checkpoint {
         out.flush()?;
         let mut metadata = mhd_io::Encoder::new();
-        metadata.string(if translation.is_some() {
-            SPLIT_METRIC_WINDOW_CHECKPOINT
-        } else {
-            METRIC_WINDOW_CHECKPOINT
-        });
+        metadata.string(record.domain);
         metadata.bytes(&record.case);
         metadata.u64(record.window);
         metadata.u64(u64::from(level));
@@ -1079,7 +1083,8 @@ fn run(
     let initialize = || {
         if split {
             let face = match selection {
-                Selection::MetricSplitBoostStep(_, _, _, face) => face,
+                Selection::MetricSplitBoostStep(_, _, _, face)
+                | Selection::MetricCheckpoint { face, .. } => face,
                 _ => FaceReconstruction3::LimitedLinear,
             };
             return PeriodicMhd3::from_conserved_integrals_with_split_translation_and_faces(
@@ -1119,11 +1124,14 @@ fn run(
         level,
         boost,
         split,
+        face,
         from,
         output,
     } = selection
     {
-        let tag = if split {
+        let tag = if face == FaceReconstruction3::LimitedLinearResolvedFaces {
+            RESOLVED_FACE_METRIC_WINDOW_CHECKPOINT
+        } else if split {
             SPLIT_METRIC_WINDOW_CHECKPOINT
         } else {
             METRIC_WINDOW_CHECKPOINT
@@ -1142,6 +1150,7 @@ fn run(
         };
         let checkpoint = WindowCheckpoint {
             case,
+            domain: tag,
             from: parent,
             output,
             window,
@@ -1493,7 +1502,7 @@ fn main() -> Result<()> {
                 if mode == "metric-event-checkpoint" =>
             {
                 let (cap, level) = metric_window_args(count, level)?;
-                (wave, catalog, threads, Selection::MetricCheckpoint { cap, level, boost: [0.; 3], split: false, from: None, output })
+                (wave, catalog, threads, Selection::MetricCheckpoint { cap, level, boost: [0.; 3], split: false, face: FaceReconstruction3::LimitedLinear, from: None, output })
             }
             [mode, wave, catalog, threads, count, level, boost]
                 if matches!(mode.as_str(), "metric-event-split-boost-step" | "metric-event-split-resolved-face-step") =>
@@ -1507,18 +1516,23 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, Selection::MetricSplitBoostStep(cap, level, split_boost(boost)?, face))
             }
             [mode, wave, catalog, threads, count, level, boost, output]
-                if matches!(mode.as_str(), "metric-event-boost-checkpoint" | "metric-event-split-boost-checkpoint") =>
+                if matches!(mode.as_str(), "metric-event-boost-checkpoint" | "metric-event-split-boost-checkpoint" | "metric-event-split-resolved-face-checkpoint") =>
             {
                 let (cap, level) = metric_window_args(count, level)?;
-                let split = mode == "metric-event-split-boost-checkpoint";
+                let split = mode != "metric-event-boost-checkpoint";
                 let boost = if split { split_boost(boost)? } else { b01_boost(boost)? };
-                (wave, catalog, threads, Selection::MetricCheckpoint { cap, level, boost, split, from: None, output })
+                let face = if mode == "metric-event-split-resolved-face-checkpoint" {
+                    FaceReconstruction3::LimitedLinearResolvedFaces
+                } else {
+                    FaceReconstruction3::LimitedLinear
+                };
+                (wave, catalog, threads, Selection::MetricCheckpoint { cap, level, boost, split, face, from: None, output })
             }
             [mode, wave, catalog, threads, count, level, input, output]
                 if mode == "metric-event-resume" =>
             {
                 let (cap, level) = metric_window_args(count, level)?;
-                let checkpoint = Selection::MetricCheckpoint { cap, level, boost: [0.; 3], split: false, from: Some(input), output };
+                let checkpoint = Selection::MetricCheckpoint { cap, level, boost: [0.; 3], split: false, face: FaceReconstruction3::LimitedLinear, from: Some(input), output };
                 (wave, catalog, threads, checkpoint)
             }
             [mode, wave, catalog, threads, count, level, boost, input, output]
@@ -1526,7 +1540,7 @@ fn main() -> Result<()> {
             {
                 let (cap, level) = metric_window_args(count, level)?;
                 let checkpoint = Selection::MetricCheckpoint {
-                    cap, level, boost: split_boost(boost)?, split: true, from: Some(input), output,
+                    cap, level, boost: split_boost(boost)?, split: true, face: FaceReconstruction3::LimitedLinear, from: Some(input), output,
                 };
                 (wave, catalog, threads, checkpoint)
             }

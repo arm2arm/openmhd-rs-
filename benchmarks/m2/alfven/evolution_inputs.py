@@ -27,6 +27,11 @@ BOOSTS = {1: (2., -1., 0.5), 2: (10., 7., -3.)}
 BOOST_MODE = "evolve-compact-cell-averages-boost-v1"
 SPLIT_BOOST_CHECKPOINT_MODE = "metric-event-split-boost-checkpoint"
 SPLIT_BOOST_CHECKPOINT_PROFILE = "m2c-oblique-metric-split-boost-checkpoint-v1"
+RESOLVED_FACE_CHECKPOINT_MODE = "metric-event-split-resolved-face-checkpoint"
+SPLIT_CHECKPOINT_PROFILES = {
+    SPLIT_BOOST_CHECKPOINT_MODE: SPLIT_BOOST_CHECKPOINT_PROFILE,
+    RESOLVED_FACE_CHECKPOINT_MODE: "m2c-oblique-metric-split-resolved-face-checkpoint-v1",
+}
 DOMAIN = b"domain periodic 0 0 0 1 1 1\n"
 ZERO_TAIL = b" 0 0 0 0\n"
 
@@ -174,7 +179,7 @@ def boost_velocity(case):
 def split_checkpoint_translation(case):
     """Return the common translation for the registered split B01 window."""
     args = case.get("args")
-    if not args or args[0] != SPLIT_BOOST_CHECKPOINT_MODE:
+    if not args or args[0] not in SPLIT_CHECKPOINT_PROFILES:
         return None
     index = case.get("boost")
     require((case["n"], case["mesh"], case["motion"], case["window"], case["event_level"],
