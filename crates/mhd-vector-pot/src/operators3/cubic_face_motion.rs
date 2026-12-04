@@ -274,11 +274,10 @@ impl MovingCubicFaceCurl3 {
         })
     }
 
-    fn check(
+    fn check_motion(
         &self,
         geometry: &SupportedGeometry3,
         motion: &PrescribedCubicPolygonRates3,
-        input: &[Vec3],
     ) -> Result<(), FitError3> {
         let m = motion.polygon();
         if geometry.geometry().epoch() != self.epoch
@@ -288,6 +287,16 @@ impl MovingCubicFaceCurl3 {
         {
             return Err(FitError3::MotionMismatch);
         }
+        Ok(())
+    }
+
+    fn check(
+        &self,
+        geometry: &SupportedGeometry3,
+        motion: &PrescribedCubicPolygonRates3,
+        input: &[Vec3],
+    ) -> Result<(), FitError3> {
+        self.check_motion(geometry, motion)?;
         if input.len() != self.cells.len() || input.iter().flatten().any(|v| !v.is_finite()) {
             return Err(FitError3::InvalidSample);
         }
@@ -348,6 +357,43 @@ impl MovingCubicFaceCurl3 {
         Ok(CubicCurlEvaluation3 {
             field,
             fixed_sample_rate: rate,
+        })
+    }
+
+    /// Diagonal of the volume-weighted static Gram operator C^T V C.
+    pub fn gram_diagonal(
+        &self,
+        geometry: &SupportedGeometry3,
+        motion: &PrescribedCubicPolygonRates3,
+    ) -> Result<Vec<Vec3>, FitError3> {
+        self.check_motion(geometry, motion)?;
+        let mut incidences = vec![Vec::new(); self.cells.len()];
+        for (j, f) in self.faces.iter().enumerate() {
+            if f.surface != [0.; 3] {
+                incidences[f.left].push((j, 1.));
+                incidences[f.right].push((j, -1.));
+            }
+        }
+        scatter::local(self.cells.len(), self.cells.len(), |i| {
+            let mut blocks = BTreeMap::<usize, Vec3>::new();
+            for &(j, sign) in &incidences[i] {
+                let f = &self.faces[j];
+                for &(owner, [w, _]) in &f.weights {
+                    for (g, n) in blocks.entry(owner).or_default().iter_mut().zip(f.surface) {
+                        *g += sign * n * w;
+                    }
+                }
+            }
+            let volume = self.cells[i].0;
+            Ok(blocks
+                .into_iter()
+                .map(|(owner, g)| {
+                    let diagonal = std::array::from_fn(|k| {
+                        (g[(k + 1) % 3].powi(2) + g[(k + 2) % 3].powi(2)) / volume
+                    });
+                    (owner, diagonal)
+                })
+                .collect())
         })
     }
 

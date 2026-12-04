@@ -997,3 +997,55 @@ fn cubic_cartesian_past_stokes_matches_rebuilt_endpoints() {
 fn cubic_cartesian_future_stokes_matches_rebuilt_endpoints() {
     check_cartesian_cubic_stokes(DepartureSide3::Future);
 }
+
+#[test]
+fn cubic_cartesian_gram_diagonal_matches_static_columns() {
+    let shear = CartesianShear::new();
+    let initial = shear.initial();
+    let g = initial.geometry();
+    let n = g.cells().len();
+    let measured = [DepartureSide3::Past, DepartureSide3::Future].map(|side| {
+        let departure =
+            CubicCartesianDeparture3::build_cubic(&initial, &shear.velocities, side).unwrap();
+        let motion = PrescribedCubicPolygonRates3::from_cartesian_departure(
+            &initial,
+            &shear.velocities,
+            &departure,
+        )
+        .unwrap();
+        let curl = MovingCubicFaceCurl3::assemble_cartesian_departure(
+            &initial,
+            &motion,
+            &departure,
+            CUBIC_RADIUS,
+        )
+        .unwrap();
+        curl.gram_diagonal(&initial, &motion).unwrap()
+    });
+    assert_eq!(measured[0], measured[1]);
+    let mesh = OperatorMesh3::from_validated(g).unwrap();
+    let moments = g
+        .faces()
+        .iter()
+        .map(CubicFaceMoments3::from_face)
+        .collect::<Result<Vec<_>, _>>()
+        .unwrap();
+    let mut error: f64 = 0.;
+    let mut ones = vec![[0.; 3]; n];
+    for (owner, row) in measured[0].iter().enumerate() {
+        for (k, &diagonal) in row.iter().enumerate() {
+            ones[owner][k] = 1.;
+            let column = periodic_metric_cubic_curl(&mesh, &moments, &ones, CUBIC_RADIUS).unwrap();
+            ones[owner][k] = 0.;
+            let expected: f64 = column
+                .iter()
+                .zip(g.cells())
+                .map(|(field, c)| c.volume * field.iter().map(|v| v * v).sum::<f64>())
+                .sum();
+            assert!(diagonal > 0. && expected > 0.);
+            error = error.max((diagonal - expected).abs() / expected);
+        }
+    }
+    println!("CUBIC_GRAM_COLUMNS {} {error:.17e}", 3 * n);
+    assert!(error <= 1e-12);
+}

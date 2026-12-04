@@ -187,6 +187,12 @@ Translate the raw oriented moments to the face centroid on the positive polygons
 
 Use the registered nonuniform 27-owner Cartesian product with axis locations $(1/8,7/16,13/16)$ and generator speed $(y/8,0,0)$. For each direction compare the raw oriented cubic moments and the fixed- and transported-sample Stokes rates to independent tessellations at signed offsets $h$ and $2h$, with $|h|=1/512$ through $1/8192$. Require the rebuilt positive keys to agree with the predicted persistent and born keys in the moment controls. Verify byte equality of the ten lower-order moment-rate terms with the quadratic routine. Require a scaled one-sided finite-difference error at most $10^{-7}$ at the finest offset and at least a factor-three reduction per halving above 32 times the endpoint ulp bound. Require the base field, tangent transpose, constant samples and differentiated mean to agree within $10^{-12}$. Run each side and comparison separately on REANA and replay the smooth cubic endpoint and transpose controls.
 
+### Cubic screening diagonal
+
+For a target cell $i$ and real sample owner $j$, sum the signed face area vectors multiplied by the coalesced cubic trace weights to obtain $g_{ij}$. Accumulate the three diagonal entries of $C^\mathsf{T}VC$ as $(g_{ij,l}^2+g_{ij,m}^2)/V_i$ for the two coordinates perpendicular to the input component. Combine all same-owner face terms before squaring. A zero-area birth contributes to the tangent and has zero static weight in this calculation.
+
+On the Cartesian shear fixture, compare the two time sides byte for byte and use the explicit static curl applied to each of the 81 unit potential columns as an independent diagonal reference. Require all measured columns to be active and the maximum relative difference to be at most $10^{-12}$. [Cubic Gram operator](../../crates/mhd-vector-pot/src/operators3/cubic_face_motion.rs).
+
 ### Cubic reconstruction at 2.25 cell widths
 
 Repeat the two point and two shared-face ladders on the original six frozen references. Set the metric radius to $R=(9/4)V^{1/3}$ to reduce the portion of the cutoff transition seen by each fit. The support test uses $R^3=729V/64$ in exact dyadic arithmetic. The twenty-term QR, weights, face moments and mean tests follow the 2.5-width comparison. No lower-order fallback is allowed. Require exact reproduction of the twenty lifted polynomial coefficients on the one-cell periodic control and verify its image inventory. A separate 2.5-width replay of both operators checks the earlier native output words.
