@@ -1650,7 +1650,7 @@ The fourth window is gated by both adjacent comparisons on its own
 third-window parent. [Replay control receipts](../../../tests/reference/m2c_review_transfer/inline/48c4af8439/verification.json).
 
 Newton job 492 stages the level-eight standing continuation on
-\`/lnnew26\`. It uses the two passing third-window comparisons and their
+`/lnnew26`. It uses the two passing third-window comparisons and their
 verified parent. The compute-host loader preflight passed with the
 original image libraries. The Slurm worker writes its native trace and
 independent replay to node-local scratch, then verifies the copied
