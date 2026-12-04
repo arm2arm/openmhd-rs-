@@ -162,3 +162,15 @@ have distinct workflow identities. C02 wave convergence and full M2c
 validation remain open. [C01 decision](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-uniform-qualification.json) ·
 [Independent review and workflow evidence](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-uniform-campaign-evidence.tar.gz) ·
 [Complete topology trajectory](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-complete-topology-trace.gz)
+
+### Integrated source check
+
+The Linux build of `0acb61f` on Newton passed formatting, strict Clippy
+and release compilation. All six oblique exchanges and the CFL schedule
+control passed. The 69-cell initialization reproduced the archived trace
+byte for byte. The independent smooth-case reviewer passed the 80-step
+replay through time 0.1. Its maximum relative volume residual was
+$7.44\times10^{-15}$. Five recorded solver iteration counts differed from
+the archived replay. The largest scaled difference among the reported
+binary64 words was $8.27\times10^{-12}$.
+[Integration receipt](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-merged-source-control-0acb61f.json).
