@@ -204,6 +204,30 @@ A same-snapshot acceleration comparison can distinguish mesh sampling and
 short-range force effects. [Native early outputs and three independent
 comparisons](../tests/reference/c1_periodic_dark_matter/299fca32b3/early-growth/verification.json).
 
+### Same-snapshot force comparison
+
+Use the common particle snapshot at $a=1/64$ without advancing the clock.
+Export $g=-\nabla_x(a\Phi)$ directly from the cached initial particle-mesh
+force. For each of the $128^3$ and $256^3$ force grids, run the original
+coordinates, the translation $(1,-2,3)$ in cell widths and the translation
+$(1/2,1/2,1/2)$ in cell widths as separate REANA cases. The whole-cell
+translation tests the periodic indexing and must reproduce the force to
+$10^{-8}$ relative RMS. The half-cell translation measures mesh-phase
+sensitivity. Report both raw fields and the arithmetic mean of the two
+half-cell-separated fields.
+
+Compare forces on 64 particles selected by the registered fixed stride in
+sorted ID order. Evaluate the Ewald force of all particles with the uniform
+background removed and no softening. Use two independent real/Fourier splits
+on the same periodic cube, in units of $GM/L^2$. The real sum includes the
+nearest chart and its 26 image neighbours. The reference checks a Newtonian
+close pair, periodic inversion symmetry, translations and split agreement.
+Report a bound on the omitted real and reciprocal tails and require both
+splits to agree below $2\times10^{-9}$ relative RMS. Compare the mesh forces,
+phase sensitivity and two-phase mean with that reference before choosing
+a revised force kernel. [Registered cases and limits](../benchmarks/cosmology/c1_same_snapshot_forces.json) ·
+[Periodic Ewald potential and TreePM split](https://arxiv.org/pdf/2010.03567#page=4).
+
 ### Measured Rust refinement
 
 All four Rust runs reached all three registered epochs with the original

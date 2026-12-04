@@ -1,0 +1,20 @@
+{
+  "schema": "openmhd-c1-same-snapshot-forces-v1",
+  "protocol": "benchmarks/cosmology/c1_box32_validation.json",
+  "snapshot": "gadget-initial",
+  "first_sorted_index": 19,
+  "sorted_index_stride": 503,
+  "targets": 64,
+  "sides": [128, 256],
+  "shifts_in_cell_widths": {"origin": [0, 0, 0], "whole": [1, -2, 3], "half": [0.5, 0.5, 0.5]},
+  "reference": [
+    {"name": "alpha4", "alpha_times_box": 4, "reciprocal_cube": 9},
+    {"name": "alpha6", "alpha_times_box": 6, "reciprocal_cube": 13}
+  ],
+  "reference_tail_in_gm_over_l2": 1e-10,
+  "reference_pair_relative_rms_limit": 2e-9,
+  "whole_cell_shift_relative_rms_limit": 1e-8,
+  "pm_resources": {"cpus": 4, "memory": "4Gi", "seconds": 240},
+  "reference_resources": {"cpus": 2, "memory": "4Gi", "seconds": 480},
+  "milestone_qualification": false
+}

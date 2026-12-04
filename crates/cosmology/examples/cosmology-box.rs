@@ -4,7 +4,7 @@ use cosmology::{
 use std::{
     error::Error,
     fs,
-    io::{BufWriter, Write},
+    io::{self, BufWriter, Write},
     path::Path,
 };
 
@@ -70,6 +70,9 @@ fn write_snapshot(dir: &Path, snapshot: usize, system: &ComovingSystem) -> Resul
 }
 
 fn run(args: &[String]) -> Result<()> {
+    if args.first().is_some_and(|arg| arg == "--initial-forces") {
+        return initial_forces(&args[1..]);
+    }
     let [
         input,
         box_length,
@@ -144,6 +147,69 @@ fn run(args: &[String]) -> Result<()> {
         )?;
     }
     index.flush()?;
+    Ok(())
+}
+
+fn initial_forces(args: &[String]) -> Result<()> {
+    let [
+        input,
+        length,
+        side,
+        matter,
+        hubble,
+        gravity,
+        initial,
+        sx,
+        sy,
+        sz,
+    ] = args
+    else {
+        return Err(concat!(
+            "usage: cosmology-box [--threads N] --initial-forces INPUT BOX_LENGTH MESH_SIDE ",
+            "OMEGA_M H0 G INITIAL_A SHIFT_X SHIFT_Y SHIFT_Z"
+        )
+        .into());
+    };
+    let length: f64 = length.parse()?;
+    let side: usize = side.parse()?;
+    let a: f64 = initial.parse()?;
+    let background = FlatLambdaCdm::new(hubble.parse()?, matter.parse()?, gravity.parse()?)?;
+    let mesh = ParticleMesh::new(side, length)?;
+    let width = length / side as f64;
+    let shift = [
+        sx.parse::<f64>()? * width,
+        sy.parse::<f64>()? * width,
+        sz.parse::<f64>()? * width,
+    ];
+    let particles = read_particles(input, a)?
+        .into_iter()
+        .map(|particle| {
+            let position = particle.position();
+            ComovingParticle::from_peculiar_velocity(
+                particle.id(),
+                particle.mass(),
+                std::array::from_fn(|axis| position[axis] + shift[axis]),
+                particle.canonical_momentum().map(|q| q / a),
+                a,
+            )
+        })
+        .collect::<std::result::Result<Vec<_>, _>>()?;
+    let system = ComovingSystem::new(background, mesh, a, particles)?;
+    let mut out = BufWriter::new(io::stdout().lock());
+    writeln!(out, "id,mass,x,y,z,gx,gy,gz")?;
+    for (particle, acceleration) in system.particles().iter().zip(system.forces()) {
+        write!(
+            out,
+            "{},{:.17e}",
+            particle.id().entity().counter(),
+            particle.mass()
+        )?;
+        for value in particle.position().into_iter().chain(*acceleration) {
+            write!(out, ",{value:.17e}")?;
+        }
+        writeln!(out)?;
+    }
+    out.flush()?;
     Ok(())
 }
 
