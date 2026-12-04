@@ -1,0 +1,27 @@
+{
+  "schema": "openmhd-c1-box64-matched-validation-v1",
+  "base_protocol": "benchmarks/cosmology/c1_box32_validation.json",
+  "initial_source": "d7369b84f4b72e80660b5eb8e47b741cdd27c65b",
+  "force_source": "6455382e7c90782fe73a79e53676c223827a5b40",
+  "early_source": "3e36eb3af946c43abca1ed339e9a6db3cff66850",
+  "handoff_source": "93b5123a499ce634169e6a9a218ddf6b8fa97c90",
+  "scale_factors": [0.3535533905932738, 0.5946035575013605, 1.0],
+  "particles": 262144,
+  "box_length_mpc_over_h": 100.0,
+  "mode_edges": [2, 4, 8, 12, 16],
+  "halo_count_edges": [64, 128, 256, 512, 1024, 2048, 4096, 262145],
+  "finest_rust_selection": "rust512-half",
+  "gadget_resources": {"ranks": 4, "cpus": 4, "memory": "8Gi", "seconds": 14400},
+  "rust_selections": {
+    "rust256": {"mesh": 256, "max_log_step": 0.01},
+    "rust512": {"mesh": 512, "max_log_step": 0.01},
+    "rust512-half": {"mesh": 512, "max_log_step": 0.005}
+  },
+  "rust_runtime_budget": {"measured_driver_multiplier": 3.0, "fixed_seconds": 900, "minimum_seconds": 3600},
+  "review_resources": {"cpus": 4, "memory": "12Gi", "seconds": 3600},
+  "power_pairs": {
+    "rust_mesh": {"candidate": "rust256", "reference": "rust512"},
+    "rust_time": {"candidate": "rust512", "reference": "rust512-half"},
+    "matched": {"candidate": "rust512-half", "reference": "gadget-force"}
+  }
+}

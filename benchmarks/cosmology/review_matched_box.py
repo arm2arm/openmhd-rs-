@@ -102,7 +102,7 @@ def halo_catalog(groups, linking, box, edges):
 
 def compare_halo_bins(candidate, reference, protocol):
     policy = protocol["haloes"]
-    fine = protocol["selections"]["rust128-half"]["mesh"]
+    fine = protocol["selections"][policy.get("finest_rust_selection", "rust128-half")]["mesh"]
     compared = {}
     for lower in policy["required_bin_lower_edges"]:
         a = candidate["bins"][str(lower)]["groups"]

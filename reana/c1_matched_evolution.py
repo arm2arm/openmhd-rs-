@@ -108,10 +108,12 @@ def run_rust(workspace, inputs, csv_body, header, ids, masses, protocol, selecti
     return recorded, snapshots, steps
 
 
-def gadget_parameters(inputs, selection):
+def gadget_parameters(inputs, selection, name="gadget_c1_box32.txt"):
+    if Path(name).name != name:
+        raise ValueError("GADGET-4 parameter input must be a staged file name")
     replacements = {**selection["parameters"], "TimeLimitCPU": selection["seconds"] - 120}
     revised = []
-    for line in (inputs / "gadget_c1_box32.txt").read_text().splitlines():
+    for line in (inputs / name).read_text().splitlines():
         stripped = line.strip()
         if stripped and not stripped.startswith("%"):
             key = stripped.split()[0]
@@ -137,7 +139,7 @@ def run_gadget(workspace, inputs, header, ids, masses, protocol, selection, sele
     reference.mkdir()
     first = reference / "snapshot_000.hdf5"
     write(first, native)
-    parameters = gadget_parameters(inputs, selection)
+    parameters = gadget_parameters(inputs, selection, protocol.get("gadget_parameter_file", "gadget_c1_box32.txt"))
     write(workspace / "params.txt", parameters)
     write(Path("resolved-parameters.txt"), parameters)
     epochs = "".join(f"{a:.17g} 1\n" for a in protocol["scale_factors"])

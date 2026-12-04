@@ -189,6 +189,15 @@ $512^3$ force grids. Each selection uses one eight-thread process. The
 registered matrix gives the finer grid a larger memory allocation.
 [Larger-box handoff and timing selections](../benchmarks/cosmology/c1_box64_tsc_handoff.json).
 
+The larger matched comparison uses the original three epochs and the same
+power, coherence and halo-count limits. Its integer Fourier edges are
+doubled to keep the original physical wavenumber bands in the doubled box.
+The Rust selections use $256^3$ and $512^3$ force grids, with a second
+$512^3$ run at half the timestep cap. GADGET-4 uses the same three accuracy
+selections as in the smaller box. The resolved Rust walltimes derive from
+the measured one-step handoffs and include margin for later clustering.
+[Larger matched-box registration](../benchmarks/cosmology/c1_box64_matched_validation.json).
+
 ### Early growth comparison
 
 Use the same initial particle words to measure where the discrepancy starts.
