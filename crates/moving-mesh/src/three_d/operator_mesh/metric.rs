@@ -446,7 +446,14 @@ mod tests {
                 }
             }
             (
-                PointFit3::metric_quadratic(width.powi(3), rows, &gaps, radius_factor).unwrap(),
+                PointFit3::metric_polynomial(
+                    FitOrder3::Quadratic,
+                    width.powi(3),
+                    rows,
+                    &gaps,
+                    radius_factor,
+                )
+                .unwrap(),
                 values,
                 rates,
             )
