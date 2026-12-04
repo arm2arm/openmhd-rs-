@@ -100,7 +100,7 @@ mass sum and the flat-background prediction both equal 1,068,279.1641372277
 in the recorded mass unit at the reported precision. The archive retains
 the native HDF5, converted CSV, upstream source identity, dependency pins
 and actual build and generation records. The matched evolution and
-power-spectrum and halo comparisons remain pending.
+power-spectrum and halo comparisons use this same initial state.
 [Parameters](../benchmarks/cosmology/gadget_c1_box32.txt) · [Native initial state and receipts](../tests/reference/c1_periodic_dark_matter/01607391b8/gadget-initial-box32/verification.json)
 
 A separate REANA run read the converted CSV into the Rust solver. An
@@ -145,6 +145,30 @@ count checks to agree within the greater of 15% and one Poisson count
 standard deviation. Keep all original counts if the volume supplies too few
 groups. The halo criterion then requires a higher-statistics common box.
 [GADGET-4 friends-of-friends definitions](https://wwwmpa.mpa-garching.mpg.de/gadget4/04_config-options/#group-finding-options)
+
+### Measured matched evolution
+
+All four Rust runs and all three GADGET-4 runs reached the three registered
+epochs with the same initial conditions and retained all 32,768 particle IDs
+and masses. Three independent REANA reductions resolved all four power bands
+at each epoch. Both GADGET-4 refinements and the Rust timestep refinement
+passed every power comparison. The Rust force-grid comparison and the
+cross-code comparison missed their limits.
+
+| Comparison | Passing bands across the three epochs | Largest power difference | Smallest correlation |
+|---|---:|---:|---:|
+| GADGET-4 timestep | 12 / 12 | 0.189% | 0.999934 |
+| GADGET-4 force accuracy | 12 / 12 | 0.126% | 0.999953 |
+| Rust timestep at $128^3$ | 12 / 12 | 0.0189% | 0.999999992 |
+| Rust force grid, $64^3$ to $128^3$ | 4 / 12 | 6.575% | 0.975651 |
+| Rust versus GADGET-4, finest registered settings | 0 / 12 | 16.964% | 0.744262 |
+
+At $a=1$, the finer GADGET-4 force run had 17 and 7 friends-of-friends
+groups in the 128–255 and 256–511-particle bins. The matched Rust run had
+18 and 6. Both bins are below the registered 20-reference-group floor.
+The original matched-box verdict remains open for power agreement and
+resolved halo counts. [All 21 native snapshots, independent reductions
+and verdict](../tests/reference/c1_periodic_dark_matter/3ebd072099/matched-box32/verification.json).
 
 ### Measured Rust refinement
 

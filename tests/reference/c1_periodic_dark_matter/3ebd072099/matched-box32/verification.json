@@ -1,0 +1,5663 @@
+{
+  "all_registered_power_passed": false,
+  "epochs": [
+    {
+      "verdict": {
+        "halo_tests": null,
+        "haloes": {
+          "gadget-base": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 32769,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 6.924936196267025e-05,
+                "groups": 6,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "retained_groups": [
+              {
+                "leader": 7425,
+                "mass": 3781.74997070064,
+                "particles": 116
+              },
+              {
+                "leader": 1409,
+                "mass": 3031.9202351306853,
+                "particles": 93
+              },
+              {
+                "leader": 21195,
+                "mass": 2803.711185174612,
+                "particles": 86
+              },
+              {
+                "leader": 11062,
+                "mass": 2640.704720920274,
+                "particles": 81
+              },
+              {
+                "leader": 22030,
+                "mass": 2282.0904995607307,
+                "particles": 70
+              },
+              {
+                "leader": 6601,
+                "mass": 2249.489206709863,
+                "particles": 69
+              }
+            ],
+            "total_groups": 26319
+          },
+          "gadget-force": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 32769,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 6.924936196267025e-05,
+                "groups": 6,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "retained_groups": [
+              {
+                "leader": 7423,
+                "mass": 3651.3447992971696,
+                "particles": 112
+              },
+              {
+                "leader": 1409,
+                "mass": 2934.1163565780826,
+                "particles": 90
+              },
+              {
+                "leader": 21195,
+                "mass": 2640.704720920274,
+                "particles": 81
+              },
+              {
+                "leader": 11062,
+                "mass": 2608.1034280694066,
+                "particles": 80
+              },
+              {
+                "leader": 6600,
+                "mass": 2510.299549516804,
+                "particles": 77
+              },
+              {
+                "leader": 15503,
+                "mass": 2086.482742455525,
+                "particles": 64
+              }
+            ],
+            "total_groups": 26305
+          },
+          "gadget-time": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 32769,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 5.770780163555854e-05,
+                "groups": 5,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "retained_groups": [
+              {
+                "leader": 7424,
+                "mass": 3553.540920744567,
+                "particles": 109
+              },
+              {
+                "leader": 1409,
+                "mass": 2836.31247802548,
+                "particles": 87
+              },
+              {
+                "leader": 11094,
+                "mass": 2608.1034280694066,
+                "particles": 80
+              },
+              {
+                "leader": 21195,
+                "mass": 2510.299549516804,
+                "particles": 77
+              },
+              {
+                "leader": 6600,
+                "mass": 2477.6982566659362,
+                "particles": 76
+              }
+            ],
+            "total_groups": 26312
+          },
+          "rust128": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 32769,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.00011541560327111708,
+                "groups": 10,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "retained_groups": [
+              {
+                "leader": 6432,
+                "mass": 3749.1486778497724,
+                "particles": 115
+              },
+              {
+                "leader": 20204,
+                "mass": 3618.743506446302,
+                "particles": 111
+              },
+              {
+                "leader": 1,
+                "mass": 3586.1422135954344,
+                "particles": 110
+              },
+              {
+                "leader": 10103,
+                "mass": 3162.3254065341557,
+                "particles": 97
+              },
+              {
+                "leader": 12613,
+                "mass": 3064.521527981553,
+                "particles": 94
+              },
+              {
+                "leader": 6570,
+                "mass": 2771.1098923237446,
+                "particles": 85
+              },
+              {
+                "leader": 18334,
+                "mass": 2216.8879138589955,
+                "particles": 68
+              },
+              {
+                "leader": 21999,
+                "mass": 2216.8879138589955,
+                "particles": 68
+              },
+              {
+                "leader": 5125,
+                "mass": 2151.6853281572603,
+                "particles": 66
+              },
+              {
+                "leader": 13964,
+                "mass": 2086.482742455525,
+                "particles": 64
+              }
+            ],
+            "total_groups": 23998
+          },
+          "rust128-half": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 32769,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.00011541560327111708,
+                "groups": 10,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "retained_groups": [
+              {
+                "leader": 6432,
+                "mass": 3749.1486778497724,
+                "particles": 115
+              },
+              {
+                "leader": 20204,
+                "mass": 3618.743506446302,
+                "particles": 111
+              },
+              {
+                "leader": 1,
+                "mass": 3586.1422135954344,
+                "particles": 110
+              },
+              {
+                "leader": 10103,
+                "mass": 3162.3254065341557,
+                "particles": 97
+              },
+              {
+                "leader": 12613,
+                "mass": 3064.521527981553,
+                "particles": 94
+              },
+              {
+                "leader": 6570,
+                "mass": 2771.1098923237446,
+                "particles": 85
+              },
+              {
+                "leader": 21999,
+                "mass": 2510.299549516804,
+                "particles": 77
+              },
+              {
+                "leader": 18334,
+                "mass": 2216.8879138589955,
+                "particles": 68
+              },
+              {
+                "leader": 5125,
+                "mass": 2119.0840353063927,
+                "particles": 65
+              },
+              {
+                "leader": 13964,
+                "mass": 2086.482742455525,
+                "particles": 64
+              }
+            ],
+            "total_groups": 23999
+          },
+          "rust32": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 32769,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 2.3083120654223414e-05,
+                "groups": 2,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "retained_groups": [
+              {
+                "leader": 7424,
+                "mass": 2966.71764942895,
+                "particles": 91
+              },
+              {
+                "leader": 11094,
+                "mass": 2119.0840353063927,
+                "particles": 65
+              }
+            ],
+            "total_groups": 30995
+          },
+          "rust64": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 32769,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 9.233248261689366e-05,
+                "groups": 8,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "retained_groups": [
+              {
+                "leader": 6431,
+                "mass": 3944.756434954978,
+                "particles": 121
+              },
+              {
+                "leader": 20204,
+                "mass": 3357.9331636393613,
+                "particles": 103
+              },
+              {
+                "leader": 1,
+                "mass": 3162.3254065341557,
+                "particles": 97
+              },
+              {
+                "leader": 10103,
+                "mass": 3129.724113683288,
+                "particles": 96
+              },
+              {
+                "leader": 6599,
+                "mass": 2542.9008423676714,
+                "particles": 78
+              },
+              {
+                "leader": 1765,
+                "mass": 2119.0840353063927,
+                "particles": 65
+              },
+              {
+                "leader": 12582,
+                "mass": 2119.0840353063927,
+                "particles": 65
+              },
+              {
+                "leader": 22000,
+                "mass": 2119.0840353063927,
+                "particles": 65
+              }
+            ],
+            "total_groups": 26297
+          }
+        },
+        "haloes_passed": null,
+        "input": {
+          "epoch_index": 1,
+          "inputs": {
+            "gadget-base.gz": "64b2cad33df5fdded944430d690f7748300d140fbce08a615cebeb4bcca11faa",
+            "gadget-base.json": "2937e230d7ceffbebf20b14e2f957c969a786451932e2afaa33f7464f93ba9ec",
+            "gadget-force.gz": "853bd3818adfaec5c832285b6784c5aaec618182e57bdb6d5c22464faaf6fcf5",
+            "gadget-force.json": "cc57094e1f92ef1b1806e2d0a5ac82b3df18b513b4e33fcdc27b175b17899b90",
+            "gadget-time.gz": "bf1a67a42db41fd33e07b3eab4db228486345028fbc4aafbb8068cecb28d3926",
+            "gadget-time.json": "2d058ffd8f24129194c88ae533633c5447e2469a5a6fc9a4268d5a434bd2c804",
+            "particles.csv.gz": "8533e02baab85c9fa474025fb460c93d60982daa9bfa05e289089038c45dcdd0",
+            "review_matched_box.py": "a169ee56d371ff40328d9a2be6186a977f3923f44f9ab60bf11765140306fdbb",
+            "rust128-half.gz": "3c0508ef311d6b49bdcf3622fb6ac86aa05605ec9f21e377a04bcb2de91ac7e4",
+            "rust128-half.json": "33c52bf5ed5862c300059a528b2042fe998cd9756a625a1ace1b9bf95b91e3a8",
+            "rust128.gz": "8345f8e1e97df94502b640e4fc0cb3060aa551e1491399a5adfc77ed72566d57",
+            "rust128.json": "15bbd40078a81d2ba9aad50a454e9b1d5ed2cd8a3936eb203dac5f56f5c3e010",
+            "rust32.gz": "f145ffcb25e7d605bc665af7c8942b4a4bba05991479b7aba259c7a2e9e04a85",
+            "rust32.json": "905f5ad0dba77ae11d04373a484aabdcb4814f3fbaa8930328fff49aadbed365",
+            "rust64.gz": "3ee4b30e8600ca951123db4a48cea8f8af09920703192216fb0eb773a41087b9",
+            "rust64.json": "99c332f10d63d40c17516e7e8c9acd3387953d1effa2237eb91888661271e3fa",
+            "validation.json": "b879a1896c849d5482aebc86c1d906ff975367a945b3411ad67ebf01ce8b445a"
+          },
+          "native_source": "f0d4c8f9973a205399cbc7182f2f5b8af7a06f8e",
+          "source": "3ebd0720999496bec70e77f0242c407ee75014e2"
+        },
+        "poisson_power": 3.814697265625,
+        "power_passed": false,
+        "powers": {
+          "gadget_force": [
+            {
+              "candidate_power": 644.2798563886671,
+              "coherence": 0.9999999996387181,
+              "cross_power": 644.2905992678305,
+              "modes": 13,
+              "passed": true,
+              "reference_power": 644.3013427916721,
+              "relative_difference": 3.334837532997792e-05,
+              "resolved": true
+            },
+            {
+              "candidate_power": 149.89388730760186,
+              "coherence": 0.9999999591820469,
+              "cross_power": 149.89931193943335,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 149.90474900519104,
+              "relative_difference": 7.245732814509243e-05,
+              "resolved": true
+            },
+            {
+              "candidate_power": 69.78595092555273,
+              "coherence": 0.9999994558334715,
+              "cross_power": 69.78336093361061,
+              "modes": 322,
+              "passed": true,
+              "reference_power": 69.78084698257368,
+              "relative_difference": 7.314246243428357e-05,
+              "resolved": true
+            },
+            {
+              "candidate_power": 46.87942290698129,
+              "coherence": 0.9999972496585872,
+              "cross_power": 46.88147770643255,
+              "modes": 607,
+              "passed": true,
+              "reference_power": 46.883790488455425,
+              "relative_difference": 9.315760156403119e-05,
+              "resolved": true
+            }
+          ],
+          "gadget_time": [
+            {
+              "candidate_power": 644.2628561503905,
+              "coherence": 0.9999999974681812,
+              "cross_power": 644.2713545822778,
+              "modes": 13,
+              "passed": true,
+              "reference_power": 644.2798563886671,
+              "relative_difference": 2.6386419050727916e-05,
+              "resolved": true
+            },
+            {
+              "candidate_power": 149.89784705252725,
+              "coherence": 0.9999998859755309,
+              "cross_power": 149.89585007519247,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 149.89388730760186,
+              "relative_difference": 2.641698735361686e-05,
+              "resolved": true
+            },
+            {
+              "candidate_power": 69.80364668361294,
+              "coherence": 0.9999990194052926,
+              "cross_power": 69.79472980335073,
+              "modes": 322,
+              "passed": true,
+              "reference_power": 69.78595092555273,
+              "relative_difference": 0.00025357192709307697,
+              "resolved": true
+            },
+            {
+              "candidate_power": 46.90017629068749,
+              "coherence": 0.9999951269119672,
+              "cross_power": 46.889569952540036,
+              "modes": 607,
+              "passed": true,
+              "reference_power": 46.87942290698129,
+              "relative_difference": 0.0004426970815614162,
+              "resolved": true
+            }
+          ],
+          "matched": [
+            {
+              "candidate_power": 682.9908849396409,
+              "coherence": 0.9944634386297653,
+              "cross_power": 659.6913552771067,
+              "modes": 13,
+              "passed": false,
+              "reference_power": 644.3013427916721,
+              "relative_difference": 0.0600488305368605,
+              "resolved": true
+            },
+            {
+              "candidate_power": 155.37725273223,
+              "coherence": 0.9167696993479592,
+              "cross_power": 139.9141587915454,
+              "modes": 112,
+              "passed": false,
+              "reference_power": 149.90474900519104,
+              "relative_difference": 0.03650654007532128,
+              "resolved": true
+            },
+            {
+              "candidate_power": 80.50381248432082,
+              "coherence": 0.8929803338911083,
+              "cross_power": 66.92960113126293,
+              "modes": 322,
+              "passed": false,
+              "reference_power": 69.78084698257368,
+              "relative_difference": 0.1536663134000793,
+              "resolved": true
+            },
+            {
+              "candidate_power": 54.837200531729884,
+              "coherence": 0.8364074435061775,
+              "cross_power": 42.40986453422834,
+              "modes": 607,
+              "passed": false,
+              "reference_power": 46.883790488455425,
+              "relative_difference": 0.16964093475404662,
+              "resolved": true
+            }
+          ],
+          "rust_coarse": [
+            {
+              "candidate_power": 621.088545325678,
+              "coherence": 0.9958593998407879,
+              "cross_power": 650.7862152338555,
+              "modes": 13,
+              "passed": null,
+              "reference_power": 687.5861448157196,
+              "relative_difference": 0.09671166295513967,
+              "resolved": true
+            },
+            {
+              "candidate_power": 139.4685437509622,
+              "coherence": 0.9074454359659089,
+              "cross_power": 135.51469192463256,
+              "modes": 112,
+              "passed": null,
+              "reference_power": 159.90257467087181,
+              "relative_difference": 0.12779050595007035,
+              "resolved": true
+            },
+            {
+              "candidate_power": 56.70555514070262,
+              "coherence": 0.8693420423784946,
+              "cross_power": 59.16408997641198,
+              "modes": 322,
+              "passed": null,
+              "reference_power": 81.67881061033837,
+              "relative_difference": 0.30574949957063646,
+              "resolved": true
+            },
+            {
+              "candidate_power": 35.008480690412284,
+              "coherence": 0.7714813227820114,
+              "cross_power": 33.83440658821259,
+              "modes": 607,
+              "passed": null,
+              "reference_power": 54.94055362720932,
+              "relative_difference": 0.36279344893469856,
+              "resolved": true
+            }
+          ],
+          "rust_mesh": [
+            {
+              "candidate_power": 687.5861448157196,
+              "coherence": 0.9996327084093953,
+              "cross_power": 685.0197484484034,
+              "modes": 13,
+              "passed": true,
+              "reference_power": 682.9645332103341,
+              "relative_difference": 0.006766986249873375,
+              "resolved": true
+            },
+            {
+              "candidate_power": 159.90257467087181,
+              "coherence": 0.9933919628293664,
+              "cross_power": 156.5784713351929,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 155.37006843151622,
+              "relative_difference": 0.029172325693821888,
+              "resolved": true
+            },
+            {
+              "candidate_power": 81.67881061033837,
+              "coherence": 0.9847564283427434,
+              "cross_power": 79.85036584512012,
+              "modes": 322,
+              "passed": false,
+              "reference_power": 80.49831068752115,
+              "relative_difference": 0.014664903061129886,
+              "resolved": true
+            },
+            {
+              "candidate_power": 54.94055362720932,
+              "coherence": 0.9765720341225546,
+              "cross_power": 53.60014593455661,
+              "modes": 607,
+              "passed": false,
+              "reference_power": 54.83152769132786,
+              "relative_difference": 0.001988380416741542,
+              "resolved": true
+            }
+          ],
+          "rust_time": [
+            {
+              "candidate_power": 682.9645332103341,
+              "coherence": 0.9999999999935169,
+              "cross_power": 682.9777089434666,
+              "modes": 13,
+              "passed": true,
+              "reference_power": 682.9908849396409,
+              "relative_difference": 3.858284186186722e-05,
+              "resolved": true
+            },
+            {
+              "candidate_power": 155.37006843151622,
+              "coherence": 0.9999999997633422,
+              "cross_power": 155.3736605035785,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 155.37725273223,
+              "relative_difference": 4.623778955703539e-05,
+              "resolved": true
+            },
+            {
+              "candidate_power": 80.49831068752115,
+              "coherence": 0.9999999993531186,
+              "cross_power": 80.50106148684422,
+              "modes": 322,
+              "passed": true,
+              "reference_power": 80.50381248432082,
+              "relative_difference": 6.83420651752531e-05,
+              "resolved": true
+            },
+            {
+              "candidate_power": 54.83152769132786,
+              "coherence": 0.9999999986064574,
+              "cross_power": 54.83436396175501,
+              "modes": 607,
+              "passed": true,
+              "reference_power": 54.837200531729884,
+              "relative_difference": 0.00010344876009393822,
+              "resolved": true
+            }
+          ]
+        },
+        "receipts": {
+          "gadget-base": {
+            "raw": {
+              "bytes": 1717104,
+              "sha256": "82bd8f5f4f7a83ae97e300aa18de8a85ab401abd27fd7c46a4cb9cc5f52cc4fc"
+            },
+            "scale_factor": 0.35355339059327356,
+            "uuid": "b06e304b-ef1d-46fc-bd61-7c2e43a4a4b5"
+          },
+          "gadget-force": {
+            "raw": {
+              "bytes": 1717104,
+              "sha256": "2561ff389ddd3a28379b7d46bf6ded79f500127570f41085b6dffa5911973859"
+            },
+            "scale_factor": 0.35355339059327356,
+            "uuid": "0449bc2c-74d5-443f-9253-c5086dd0a8ad"
+          },
+          "gadget-time": {
+            "raw": {
+              "bytes": 1717104,
+              "sha256": "499a40af2bcfd09500d94804e5a795fbe59578a597117d29dc0cce109ade8d93"
+            },
+            "scale_factor": 0.35355339059327356,
+            "uuid": "140a69e7-dc8c-4580-b258-3dd697a0ddb9"
+          },
+          "rust128": {
+            "raw": {
+              "bytes": 7495940,
+              "sha256": "a02b5747739c1ecb6add47424e011b3cd576e869ce847743b6321ed0e32470e2"
+            },
+            "scale_factor": 0.3535533905932738,
+            "uuid": "a082ad17-0ad7-48a1-b2ef-c850fd6cdc13"
+          },
+          "rust128-half": {
+            "raw": {
+              "bytes": 7495938,
+              "sha256": "00535156ad105578e0e649af04ed7150ba8df782d15108ef4532d6eb0a24bd09"
+            },
+            "scale_factor": 0.3535533905932738,
+            "uuid": "79cff1aa-2150-41d8-b80c-1470c0553837"
+          },
+          "rust32": {
+            "raw": {
+              "bytes": 7497557,
+              "sha256": "2990e156730f447ec92753f303acd13ede2363371c445a26eaef5e8e7922a637"
+            },
+            "scale_factor": 0.3535533905932738,
+            "uuid": "eca62647-f6b4-4d93-a4f0-8172632d5781"
+          },
+          "rust64": {
+            "raw": {
+              "bytes": 7496402,
+              "sha256": "84ffed3194b95be8f3d9311b0ace45aad01ae077a10bf97b09beaa0ba8cb0e25"
+            },
+            "scale_factor": 0.3535533905932738,
+            "uuid": "a24a3326-5317-408d-be4a-eb647294f378"
+          }
+        },
+        "scale_factor": 0.3535533905932738,
+        "schema": "openmhd-c1-matched-epoch-review-v1"
+      },
+      "workflow": {
+        "inputs": "68013497cea775c6b3cce59f32bf345dda6b9a4cebd350ed8cb00f1e40d1cf8b",
+        "outputs": {
+          "review.json": {
+            "bytes": 24644,
+            "sha256": "a8a2b9c27f7aea1b61ec320b342cfe50ea91adb087334cf5319267edbb1dd76d"
+          }
+        },
+        "spec": "36ac533e84827f215bdf2a1e86d2d9b356c87ff23da355edd38336f9fdcba865",
+        "uuid": "3db84edc-a643-4f4d-b275-f5a6d4c05b7b",
+        "workflow": "openmhd-c1-box32-review-a1-3ebd072099.1"
+      }
+    },
+    {
+      "verdict": {
+        "halo_tests": null,
+        "haloes": {
+          "gadget-base": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 0.0001384987239253405,
+                "groups": 12,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 32769,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.0002539143271964576,
+                "groups": 22,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "retained_groups": [
+              {
+                "leader": 17200,
+                "mass": 5640.0236632000715,
+                "particles": 173
+              },
+              {
+                "leader": 3786,
+                "mass": 5281.409441840533,
+                "particles": 162
+              },
+              {
+                "leader": 18993,
+                "mass": 5216.206856138799,
+                "particles": 160
+              },
+              {
+                "leader": 1029,
+                "mass": 5183.605563287932,
+                "particles": 159
+              },
+              {
+                "leader": 7533,
+                "mass": 5183.605563287932,
+                "particles": 159
+              },
+              {
+                "leader": 6400,
+                "mass": 4955.396513331862,
+                "particles": 152
+              },
+              {
+                "leader": 20141,
+                "mass": 4890.193927630127,
+                "particles": 150
+              },
+              {
+                "leader": 1,
+                "mass": 4824.991341928393,
+                "particles": 148
+              },
+              {
+                "leader": 16286,
+                "mass": 4433.775827717987,
+                "particles": 136
+              },
+              {
+                "leader": 4785,
+                "mass": 4172.96548491105,
+                "particles": 128
+              },
+              {
+                "leader": 14513,
+                "mass": 4172.96548491105,
+                "particles": 128
+              },
+              {
+                "leader": 17974,
+                "mass": 4172.96548491105,
+                "particles": 128
+              },
+              {
+                "leader": 10070,
+                "mass": 3912.1551421041104,
+                "particles": 120
+              },
+              {
+                "leader": 417,
+                "mass": 3749.1486778497724,
+                "particles": 115
+              },
+              {
+                "leader": 6538,
+                "mass": 3749.1486778497724,
+                "particles": 115
+              },
+              {
+                "leader": 7964,
+                "mass": 3520.9396278936993,
+                "particles": 108
+              },
+              {
+                "leader": 646,
+                "mass": 3455.737042191964,
+                "particles": 106
+              },
+              {
+                "leader": 11529,
+                "mass": 3325.3318707884937,
+                "particles": 102
+              },
+              {
+                "leader": 10135,
+                "mass": 3064.521527981553,
+                "particles": 94
+              },
+              {
+                "leader": 6603,
+                "mass": 2836.31247802548,
+                "particles": 87
+              },
+              {
+                "leader": 19722,
+                "mass": 2803.711185174612,
+                "particles": 86
+              },
+              {
+                "leader": 4786,
+                "mass": 2705.9073066220094,
+                "particles": 83
+              },
+              {
+                "leader": 12909,
+                "mass": 2673.306013771142,
+                "particles": 82
+              },
+              {
+                "leader": 14995,
+                "mass": 2673.306013771142,
+                "particles": 82
+              },
+              {
+                "leader": 380,
+                "mass": 2640.704720920274,
+                "particles": 81
+              },
+              {
+                "leader": 25844,
+                "mass": 2640.704720920274,
+                "particles": 81
+              },
+              {
+                "leader": 2537,
+                "mass": 2608.1034280694066,
+                "particles": 80
+              },
+              {
+                "leader": 16754,
+                "mass": 2608.1034280694066,
+                "particles": 80
+              },
+              {
+                "leader": 24123,
+                "mass": 2510.299549516804,
+                "particles": 77
+              },
+              {
+                "leader": 3952,
+                "mass": 2445.0969638150686,
+                "particles": 75
+              },
+              {
+                "leader": 10478,
+                "mass": 2314.6917924115983,
+                "particles": 71
+              },
+              {
+                "leader": 19378,
+                "mass": 2314.6917924115983,
+                "particles": 71
+              },
+              {
+                "leader": 10644,
+                "mass": 2151.6853281572603,
+                "particles": 66
+              },
+              {
+                "leader": 11533,
+                "mass": 2119.0840353063927,
+                "particles": 65
+              }
+            ],
+            "total_groups": 20514
+          },
+          "gadget-force": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 0.0001500402842524522,
+                "groups": 13,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 32769,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.00020774808588801074,
+                "groups": 18,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "retained_groups": [
+              {
+                "leader": 10070,
+                "mass": 7237.487012892561,
+                "particles": 222
+              },
+              {
+                "leader": 6538,
+                "mass": 6944.075377234757,
+                "particles": 213
+              },
+              {
+                "leader": 7533,
+                "mass": 6422.454691620883,
+                "particles": 197
+              },
+              {
+                "leader": 17109,
+                "mass": 5705.226248901806,
+                "particles": 175
+              },
+              {
+                "leader": 3786,
+                "mass": 5346.612027542267,
+                "particles": 164
+              },
+              {
+                "leader": 6400,
+                "mass": 5314.0107346914,
+                "particles": 163
+              },
+              {
+                "leader": 20142,
+                "mass": 5248.808148989666,
+                "particles": 161
+              },
+              {
+                "leader": 18993,
+                "mass": 5216.206856138799,
+                "particles": 160
+              },
+              {
+                "leader": 1029,
+                "mass": 4987.997806182729,
+                "particles": 153
+              },
+              {
+                "leader": 1,
+                "mass": 4824.991341928393,
+                "particles": 148
+              },
+              {
+                "leader": 16286,
+                "mass": 4759.788756226659,
+                "particles": 146
+              },
+              {
+                "leader": 4785,
+                "mass": 4270.769363463652,
+                "particles": 131
+              },
+              {
+                "leader": 13520,
+                "mass": 4205.566777761917,
+                "particles": 129
+              },
+              {
+                "leader": 17974,
+                "mass": 4140.364192060183,
+                "particles": 127
+              },
+              {
+                "leader": 10479,
+                "mass": 4009.959020656713,
+                "particles": 123
+              },
+              {
+                "leader": 417,
+                "mass": 3814.3512635515076,
+                "particles": 117
+              },
+              {
+                "leader": 646,
+                "mass": 3553.540920744567,
+                "particles": 109
+              },
+              {
+                "leader": 2537,
+                "mass": 3325.3318707884937,
+                "particles": 102
+              },
+              {
+                "leader": 8925,
+                "mass": 3129.724113683288,
+                "particles": 96
+              },
+              {
+                "leader": 11529,
+                "mass": 3031.9202351306853,
+                "particles": 93
+              },
+              {
+                "leader": 3952,
+                "mass": 2836.31247802548,
+                "particles": 87
+              },
+              {
+                "leader": 23897,
+                "mass": 2738.508599472877,
+                "particles": 84
+              },
+              {
+                "leader": 14995,
+                "mass": 2640.704720920274,
+                "particles": 81
+              },
+              {
+                "leader": 19722,
+                "mass": 2640.704720920274,
+                "particles": 81
+              },
+              {
+                "leader": 16754,
+                "mass": 2575.502135218539,
+                "particles": 79
+              },
+              {
+                "leader": 24123,
+                "mass": 2510.299549516804,
+                "particles": 77
+              },
+              {
+                "leader": 19378,
+                "mass": 2477.6982566659362,
+                "particles": 76
+              },
+              {
+                "leader": 12909,
+                "mass": 2412.495670964201,
+                "particles": 74
+              },
+              {
+                "leader": 10644,
+                "mass": 2314.6917924115983,
+                "particles": 71
+              },
+              {
+                "leader": 181,
+                "mass": 2119.0840353063927,
+                "particles": 65
+              },
+              {
+                "leader": 4847,
+                "mass": 2086.482742455525,
+                "particles": 64
+              }
+            ],
+            "total_groups": 20514
+          },
+          "gadget-time": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 0.0001500402842524522,
+                "groups": 13,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 32769,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.00023083120654223416,
+                "groups": 20,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "retained_groups": [
+              {
+                "leader": 6399,
+                "mass": 5966.036591708743,
+                "particles": 183
+              },
+              {
+                "leader": 16147,
+                "mass": 5737.827541752673,
+                "particles": 176
+              },
+              {
+                "leader": 7533,
+                "mass": 5379.213320393134,
+                "particles": 165
+              },
+              {
+                "leader": 18993,
+                "mass": 5346.612027542267,
+                "particles": 164
+              },
+              {
+                "leader": 20140,
+                "mass": 5346.612027542267,
+                "particles": 164
+              },
+              {
+                "leader": 1029,
+                "mass": 5216.206856138799,
+                "particles": 160
+              },
+              {
+                "leader": 3786,
+                "mass": 5183.605563287932,
+                "particles": 159
+              },
+              {
+                "leader": 16286,
+                "mass": 5053.200391884463,
+                "particles": 155
+              },
+              {
+                "leader": 7964,
+                "mass": 4531.579706270589,
+                "particles": 139
+              },
+              {
+                "leader": 10070,
+                "mass": 4270.769363463652,
+                "particles": 131
+              },
+              {
+                "leader": 4785,
+                "mass": 4238.1680706127845,
+                "particles": 130
+              },
+              {
+                "leader": 13520,
+                "mass": 4205.566777761917,
+                "particles": 129
+              },
+              {
+                "leader": 1,
+                "mass": 4172.96548491105,
+                "particles": 128
+              },
+              {
+                "leader": 17975,
+                "mass": 4140.364192060183,
+                "particles": 127
+              },
+              {
+                "leader": 6538,
+                "mass": 3781.74997070064,
+                "particles": 116
+              },
+              {
+                "leader": 1409,
+                "mass": 3423.1357493410965,
+                "particles": 105
+              },
+              {
+                "leader": 11529,
+                "mass": 3390.534456490229,
+                "particles": 104
+              },
+              {
+                "leader": 646,
+                "mass": 3129.724113683288,
+                "particles": 96
+              },
+              {
+                "leader": 10102,
+                "mass": 3129.724113683288,
+                "particles": 96
+              },
+              {
+                "leader": 6540,
+                "mass": 2901.515063727215,
+                "particles": 89
+              },
+              {
+                "leader": 19722,
+                "mass": 2803.711185174612,
+                "particles": 86
+              },
+              {
+                "leader": 23897,
+                "mass": 2771.1098923237446,
+                "particles": 85
+              },
+              {
+                "leader": 2537,
+                "mass": 2673.306013771142,
+                "particles": 82
+              },
+              {
+                "leader": 3952,
+                "mass": 2673.306013771142,
+                "particles": 82
+              },
+              {
+                "leader": 14995,
+                "mass": 2673.306013771142,
+                "particles": 82
+              },
+              {
+                "leader": 12909,
+                "mass": 2640.704720920274,
+                "particles": 81
+              },
+              {
+                "leader": 16754,
+                "mass": 2575.502135218539,
+                "particles": 79
+              },
+              {
+                "leader": 24123,
+                "mass": 2542.9008423676714,
+                "particles": 78
+              },
+              {
+                "leader": 4847,
+                "mass": 2314.6917924115983,
+                "particles": 71
+              },
+              {
+                "leader": 10644,
+                "mass": 2282.0904995607307,
+                "particles": 70
+              },
+              {
+                "leader": 19378,
+                "mass": 2282.0904995607307,
+                "particles": 70
+              },
+              {
+                "leader": 10479,
+                "mass": 2119.0840353063927,
+                "particles": 65
+              },
+              {
+                "leader": 379,
+                "mass": 2086.482742455525,
+                "particles": 64
+              }
+            ],
+            "total_groups": 20584
+          },
+          "rust128": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 0.00010387404294400537,
+                "groups": 9,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 2.3083120654223414e-05,
+                "groups": 2,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 32769,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.0002539143271964576,
+                "groups": 22,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "retained_groups": [
+              {
+                "leader": 7531,
+                "mass": 15290.006347056942,
+                "particles": 469
+              },
+              {
+                "leader": 17231,
+                "mass": 8476.33614122552,
+                "particles": 260
+              },
+              {
+                "leader": 6365,
+                "mass": 7759.107698506436,
+                "particles": 238
+              },
+              {
+                "leader": 19180,
+                "mass": 6683.26503442782,
+                "particles": 205
+              },
+              {
+                "leader": 3793,
+                "mass": 6585.4611558752185,
+                "particles": 202
+              },
+              {
+                "leader": 612,
+                "mass": 6194.245641664813,
+                "particles": 190
+              },
+              {
+                "leader": 1,
+                "mass": 5933.435298857876,
+                "particles": 182
+              },
+              {
+                "leader": 3888,
+                "mass": 4987.997806182729,
+                "particles": 153
+              },
+              {
+                "leader": 417,
+                "mass": 4922.795220480994,
+                "particles": 151
+              },
+              {
+                "leader": 16288,
+                "mass": 4857.59263477926,
+                "particles": 149
+              },
+              {
+                "leader": 2506,
+                "mass": 4368.573242016253,
+                "particles": 134
+              },
+              {
+                "leader": 181,
+                "mass": 4107.762899209316,
+                "particles": 126
+              },
+              {
+                "leader": 10071,
+                "mass": 4107.762899209316,
+                "particles": 126
+              },
+              {
+                "leader": 5575,
+                "mass": 3944.756434954978,
+                "particles": 121
+              },
+              {
+                "leader": 13490,
+                "mass": 3749.1486778497724,
+                "particles": 115
+              },
+              {
+                "leader": 20975,
+                "mass": 3749.1486778497724,
+                "particles": 115
+              },
+              {
+                "leader": 3140,
+                "mass": 3651.3447992971696,
+                "particles": 112
+              },
+              {
+                "leader": 10102,
+                "mass": 3586.1422135954344,
+                "particles": 110
+              },
+              {
+                "leader": 380,
+                "mass": 3325.3318707884937,
+                "particles": 102
+              },
+              {
+                "leader": 10446,
+                "mass": 3064.521527981553,
+                "particles": 94
+              },
+              {
+                "leader": 24888,
+                "mass": 3064.521527981553,
+                "particles": 94
+              },
+              {
+                "leader": 6973,
+                "mass": 2966.71764942895,
+                "particles": 91
+              },
+              {
+                "leader": 776,
+                "mass": 2771.1098923237446,
+                "particles": 85
+              },
+              {
+                "leader": 841,
+                "mass": 2575.502135218539,
+                "particles": 79
+              },
+              {
+                "leader": 16950,
+                "mass": 2575.502135218539,
+                "particles": 79
+              },
+              {
+                "leader": 15699,
+                "mass": 2477.6982566659362,
+                "particles": 76
+              },
+              {
+                "leader": 23069,
+                "mass": 2477.6982566659362,
+                "particles": 76
+              },
+              {
+                "leader": 10612,
+                "mass": 2445.0969638150686,
+                "particles": 75
+              },
+              {
+                "leader": 19723,
+                "mass": 2445.0969638150686,
+                "particles": 75
+              },
+              {
+                "leader": 5863,
+                "mass": 2412.495670964201,
+                "particles": 74
+              },
+              {
+                "leader": 15857,
+                "mass": 2412.495670964201,
+                "particles": 74
+              },
+              {
+                "leader": 12971,
+                "mass": 2347.293085262466,
+                "particles": 72
+              },
+              {
+                "leader": 10477,
+                "mass": 2314.6917924115983,
+                "particles": 71
+              }
+            ],
+            "total_groups": 19335
+          },
+          "rust128-half": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 0.00011541560327111708,
+                "groups": 10,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 2.3083120654223414e-05,
+                "groups": 2,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 32769,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.00024237276686934586,
+                "groups": 21,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "retained_groups": [
+              {
+                "leader": 7531,
+                "mass": 15290.006347056942,
+                "particles": 469
+              },
+              {
+                "leader": 17231,
+                "mass": 8476.33614122552,
+                "particles": 260
+              },
+              {
+                "leader": 6365,
+                "mass": 7759.107698506436,
+                "particles": 238
+              },
+              {
+                "leader": 19180,
+                "mass": 6715.866327278687,
+                "particles": 206
+              },
+              {
+                "leader": 3793,
+                "mass": 6585.4611558752185,
+                "particles": 202
+              },
+              {
+                "leader": 612,
+                "mass": 6194.245641664813,
+                "particles": 190
+              },
+              {
+                "leader": 1,
+                "mass": 5933.435298857876,
+                "particles": 182
+              },
+              {
+                "leader": 3888,
+                "mass": 4987.997806182729,
+                "particles": 153
+              },
+              {
+                "leader": 417,
+                "mass": 4922.795220480994,
+                "particles": 151
+              },
+              {
+                "leader": 16288,
+                "mass": 4857.59263477926,
+                "particles": 149
+              },
+              {
+                "leader": 2506,
+                "mass": 4335.971949165386,
+                "particles": 133
+              },
+              {
+                "leader": 10071,
+                "mass": 4172.96548491105,
+                "particles": 128
+              },
+              {
+                "leader": 181,
+                "mass": 4107.762899209316,
+                "particles": 126
+              },
+              {
+                "leader": 5575,
+                "mass": 3944.756434954978,
+                "particles": 121
+              },
+              {
+                "leader": 13490,
+                "mass": 3749.1486778497724,
+                "particles": 115
+              },
+              {
+                "leader": 20975,
+                "mass": 3749.1486778497724,
+                "particles": 115
+              },
+              {
+                "leader": 3140,
+                "mass": 3651.3447992971696,
+                "particles": 112
+              },
+              {
+                "leader": 10102,
+                "mass": 3586.1422135954344,
+                "particles": 110
+              },
+              {
+                "leader": 380,
+                "mass": 3325.3318707884937,
+                "particles": 102
+              },
+              {
+                "leader": 10446,
+                "mass": 3064.521527981553,
+                "particles": 94
+              },
+              {
+                "leader": 24888,
+                "mass": 3064.521527981553,
+                "particles": 94
+              },
+              {
+                "leader": 6973,
+                "mass": 2966.71764942895,
+                "particles": 91
+              },
+              {
+                "leader": 776,
+                "mass": 2771.1098923237446,
+                "particles": 85
+              },
+              {
+                "leader": 10477,
+                "mass": 2738.508599472877,
+                "particles": 84
+              },
+              {
+                "leader": 841,
+                "mass": 2608.1034280694066,
+                "particles": 80
+              },
+              {
+                "leader": 16950,
+                "mass": 2575.502135218539,
+                "particles": 79
+              },
+              {
+                "leader": 15699,
+                "mass": 2477.6982566659362,
+                "particles": 76
+              },
+              {
+                "leader": 23069,
+                "mass": 2477.6982566659362,
+                "particles": 76
+              },
+              {
+                "leader": 10612,
+                "mass": 2445.0969638150686,
+                "particles": 75
+              },
+              {
+                "leader": 19723,
+                "mass": 2445.0969638150686,
+                "particles": 75
+              },
+              {
+                "leader": 5863,
+                "mass": 2412.495670964201,
+                "particles": 74
+              },
+              {
+                "leader": 15857,
+                "mass": 2412.495670964201,
+                "particles": 74
+              },
+              {
+                "leader": 12971,
+                "mass": 2347.293085262466,
+                "particles": 72
+              }
+            ],
+            "total_groups": 19331
+          },
+          "rust32": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 0.00010387404294400537,
+                "groups": 9,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 32769,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.00010387404294400537,
+                "groups": 9,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "retained_groups": [
+              {
+                "leader": 14995,
+                "mass": 6911.47408438389,
+                "particles": 212
+              },
+              {
+                "leader": 11062,
+                "mass": 5770.42883460354,
+                "particles": 177
+              },
+              {
+                "leader": 2762,
+                "mass": 5444.415906094869,
+                "particles": 167
+              },
+              {
+                "leader": 7532,
+                "mass": 5151.004270437064,
+                "particles": 158
+              },
+              {
+                "leader": 13555,
+                "mass": 5118.402977586197,
+                "particles": 157
+              },
+              {
+                "leader": 6399,
+                "mass": 4564.180999121456,
+                "particles": 140
+              },
+              {
+                "leader": 19024,
+                "mass": 4531.579706270589,
+                "particles": 139
+              },
+              {
+                "leader": 23861,
+                "mass": 4303.370656314519,
+                "particles": 132
+              },
+              {
+                "leader": 16286,
+                "mass": 4238.1680706127845,
+                "particles": 130
+              },
+              {
+                "leader": 4784,
+                "mass": 3912.1551421041104,
+                "particles": 120
+              },
+              {
+                "leader": 1409,
+                "mass": 3879.553849253243,
+                "particles": 119
+              },
+              {
+                "leader": 6568,
+                "mass": 3749.1486778497724,
+                "particles": 115
+              },
+              {
+                "leader": 8924,
+                "mass": 3357.9331636393613,
+                "particles": 103
+              },
+              {
+                "leader": 20203,
+                "mass": 3292.730577937626,
+                "particles": 101
+              },
+              {
+                "leader": 1,
+                "mass": 3227.527992235891,
+                "particles": 99
+              },
+              {
+                "leader": 2116,
+                "mass": 3227.527992235891,
+                "particles": 99
+              },
+              {
+                "leader": 17975,
+                "mass": 3194.9266993850233,
+                "particles": 98
+              },
+              {
+                "leader": 11534,
+                "mass": 2119.0840353063927,
+                "particles": 65
+              }
+            ],
+            "total_groups": 27112
+          },
+          "rust64": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 0.0001384987239253405,
+                "groups": 12,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 1.1541560327111707e-05,
+                "groups": 1,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 32769,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.00023083120654223416,
+                "groups": 20,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "retained_groups": [
+              {
+                "leader": 17168,
+                "mass": 8345.930969822048,
+                "particles": 256
+              },
+              {
+                "leader": 6398,
+                "mass": 7628.702527102967,
+                "particles": 234
+              },
+              {
+                "leader": 3793,
+                "mass": 6618.062448726086,
+                "particles": 203
+              },
+              {
+                "leader": 1,
+                "mass": 6357.252105919149,
+                "particles": 195
+              },
+              {
+                "leader": 612,
+                "mass": 6357.252105919149,
+                "particles": 195
+              },
+              {
+                "leader": 9512,
+                "mass": 6324.650813068281,
+                "particles": 194
+              },
+              {
+                "leader": 19181,
+                "mass": 5868.2327131561415,
+                "particles": 180
+              },
+              {
+                "leader": 7532,
+                "mass": 5574.821077498337,
+                "particles": 171
+              },
+              {
+                "leader": 16287,
+                "mass": 5281.409441840533,
+                "particles": 162
+              },
+              {
+                "leader": 14513,
+                "mass": 4661.984877674057,
+                "particles": 143
+              },
+              {
+                "leader": 3953,
+                "mass": 4433.775827717987,
+                "particles": 136
+              },
+              {
+                "leader": 10038,
+                "mass": 4335.971949165386,
+                "particles": 133
+              },
+              {
+                "leader": 2148,
+                "mass": 4303.370656314519,
+                "particles": 132
+              },
+              {
+                "leader": 2506,
+                "mass": 3879.553849253243,
+                "particles": 119
+              },
+              {
+                "leader": 21006,
+                "mass": 3423.1357493410965,
+                "particles": 105
+              },
+              {
+                "leader": 5575,
+                "mass": 3357.9331636393613,
+                "particles": 103
+              },
+              {
+                "leader": 19722,
+                "mass": 3194.9266993850233,
+                "particles": 98
+              },
+              {
+                "leader": 181,
+                "mass": 3064.521527981553,
+                "particles": 94
+              },
+              {
+                "leader": 349,
+                "mass": 3064.521527981553,
+                "particles": 94
+              },
+              {
+                "leader": 10614,
+                "mass": 2999.3189422798177,
+                "particles": 92
+              },
+              {
+                "leader": 10102,
+                "mass": 2966.71764942895,
+                "particles": 91
+              },
+              {
+                "leader": 12973,
+                "mass": 2934.1163565780826,
+                "particles": 90
+              },
+              {
+                "leader": 23069,
+                "mass": 2738.508599472877,
+                "particles": 84
+              },
+              {
+                "leader": 810,
+                "mass": 2640.704720920274,
+                "particles": 81
+              },
+              {
+                "leader": 10446,
+                "mass": 2608.1034280694066,
+                "particles": 80
+              },
+              {
+                "leader": 1408,
+                "mass": 2542.9008423676714,
+                "particles": 78
+              },
+              {
+                "leader": 25814,
+                "mass": 2510.299549516804,
+                "particles": 77
+              },
+              {
+                "leader": 6973,
+                "mass": 2477.6982566659362,
+                "particles": 76
+              },
+              {
+                "leader": 13971,
+                "mass": 2347.293085262466,
+                "particles": 72
+              },
+              {
+                "leader": 15701,
+                "mass": 2347.293085262466,
+                "particles": 72
+              },
+              {
+                "leader": 27976,
+                "mass": 2282.0904995607307,
+                "particles": 70
+              },
+              {
+                "leader": 17944,
+                "mass": 2249.489206709863,
+                "particles": 69
+              },
+              {
+                "leader": 806,
+                "mass": 2184.286621008128,
+                "particles": 67
+              }
+            ],
+            "total_groups": 21751
+          }
+        },
+        "haloes_passed": null,
+        "input": {
+          "epoch_index": 2,
+          "inputs": {
+            "gadget-base.gz": "54d902039fec6ca16451793158bc653a4d678d89544f2ac753a3ffbb9559519e",
+            "gadget-base.json": "2937e230d7ceffbebf20b14e2f957c969a786451932e2afaa33f7464f93ba9ec",
+            "gadget-force.gz": "bfe5c20760b9fb1a162343b7e9aeb152f72b208ca0adf0ccbe4322929a1b0248",
+            "gadget-force.json": "cc57094e1f92ef1b1806e2d0a5ac82b3df18b513b4e33fcdc27b175b17899b90",
+            "gadget-time.gz": "08e9594aa33f09b7c254bd107c6cd599d19ba926ee41c8df4299f2d1aa98b0bb",
+            "gadget-time.json": "2d058ffd8f24129194c88ae533633c5447e2469a5a6fc9a4268d5a434bd2c804",
+            "particles.csv.gz": "8533e02baab85c9fa474025fb460c93d60982daa9bfa05e289089038c45dcdd0",
+            "review_matched_box.py": "a169ee56d371ff40328d9a2be6186a977f3923f44f9ab60bf11765140306fdbb",
+            "rust128-half.gz": "bcbd7213c7397353fa726bfd04736cb27738427fe30f30b83cd246384f02b92c",
+            "rust128-half.json": "33c52bf5ed5862c300059a528b2042fe998cd9756a625a1ace1b9bf95b91e3a8",
+            "rust128.gz": "3f3a655998905dbc09b05404d2a5c01f2c5c644a92180e532ac689e31defb4fd",
+            "rust128.json": "15bbd40078a81d2ba9aad50a454e9b1d5ed2cd8a3936eb203dac5f56f5c3e010",
+            "rust32.gz": "3544ecaff2192917a460f78ef05f2bdb4b061cf338fad42e4fd5c1c06be96ab6",
+            "rust32.json": "905f5ad0dba77ae11d04373a484aabdcb4814f3fbaa8930328fff49aadbed365",
+            "rust64.gz": "ff6bc6ac90a88ec106d2f41b0a47f070bdc7b91eb741b20cec94d57eff2464e6",
+            "rust64.json": "99c332f10d63d40c17516e7e8c9acd3387953d1effa2237eb91888661271e3fa",
+            "validation.json": "b879a1896c849d5482aebc86c1d906ff975367a945b3411ad67ebf01ce8b445a"
+          },
+          "native_source": "f0d4c8f9973a205399cbc7182f2f5b8af7a06f8e",
+          "source": "3ebd0720999496bec70e77f0242c407ee75014e2"
+        },
+        "poisson_power": 3.814697265625,
+        "power_passed": false,
+        "powers": {
+          "gadget_force": [
+            {
+              "candidate_power": 1502.2216692920645,
+              "coherence": 0.9999999953388583,
+              "cross_power": 1502.2384061109913,
+              "modes": 13,
+              "passed": true,
+              "reference_power": 1502.255157120837,
+              "relative_difference": 2.229170498357913e-05,
+              "resolved": true
+            },
+            {
+              "candidate_power": 400.4755554094484,
+              "coherence": 0.9999995175766272,
+              "cross_power": 400.5212020666911,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 400.56724041269655,
+              "relative_difference": 0.00022888792192210516,
+              "resolved": true
+            },
+            {
+              "candidate_power": 191.77378795143605,
+              "coherence": 0.999994437765554,
+              "cross_power": 191.84899926881562,
+              "modes": 322,
+              "passed": true,
+              "reference_power": 191.9263751561995,
+              "relative_difference": 0.00079502988913982,
+              "resolved": true
+            },
+            {
+              "candidate_power": 142.36456619670363,
+              "coherence": 0.9999725678122051,
+              "cross_power": 142.3624865015559,
+              "modes": 607,
+              "passed": true,
+              "reference_power": 142.36821767301967,
+              "relative_difference": 2.564811427518965e-05,
+              "resolved": true
+            }
+          ],
+          "gadget_time": [
+            {
+              "candidate_power": 1502.1722223516538,
+              "coherence": 0.9999999899687275,
+              "cross_power": 1502.1969305494601,
+              "modes": 13,
+              "passed": true,
+              "reference_power": 1502.2216692920645,
+              "relative_difference": 3.291587481490943e-05,
+              "resolved": true
+            },
+            {
+              "candidate_power": 400.47005570309346,
+              "coherence": 0.9999992992687078,
+              "cross_power": 400.47252492300345,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 400.4755554094484,
+              "relative_difference": 1.3732938953903151e-05,
+              "resolved": true
+            },
+            {
+              "candidate_power": 191.94014850255974,
+              "coherence": 0.9999923021816399,
+              "cross_power": 191.85547331549017,
+              "modes": 322,
+              "passed": true,
+              "reference_power": 191.77378795143605,
+              "relative_difference": 0.0008674832619242068,
+              "resolved": true
+            },
+            {
+              "candidate_power": 142.5101525479791,
+              "coherence": 0.9999589079114535,
+              "cross_power": 142.43148772390072,
+              "modes": 607,
+              "passed": true,
+              "reference_power": 142.36456619670363,
+              "relative_difference": 0.001022630526435142,
+              "resolved": true
+            }
+          ],
+          "matched": [
+            {
+              "candidate_power": 1639.4078452107337,
+              "coherence": 0.9939964934881023,
+              "cross_power": 1559.9123938396274,
+              "modes": 13,
+              "passed": false,
+              "reference_power": 1502.255157120837,
+              "relative_difference": 0.09129786470679058,
+              "resolved": true
+            },
+            {
+              "candidate_power": 393.82296613170865,
+              "coherence": 0.916984162546729,
+              "cross_power": 364.2084927235221,
+              "modes": 112,
+              "passed": false,
+              "reference_power": 400.56724041269655,
+              "relative_difference": 0.01683680940568033,
+              "resolved": true
+            },
+            {
+              "candidate_power": 212.52482244156798,
+              "coherence": 0.863898830442688,
+              "cross_power": 174.4757394376488,
+              "modes": 322,
+              "passed": false,
+              "reference_power": 191.9263751561995,
+              "relative_difference": 0.10732473464683734,
+              "resolved": true
+            },
+            {
+              "candidate_power": 158.98357727227923,
+              "coherence": 0.7945254768134069,
+              "cross_power": 119.5337333978092,
+              "modes": 607,
+              "passed": false,
+              "reference_power": 142.36821767301967,
+              "relative_difference": 0.11670694394320824,
+              "resolved": true
+            }
+          ],
+          "rust_coarse": [
+            {
+              "candidate_power": 1441.3212203645671,
+              "coherence": 0.995403089362922,
+              "cross_power": 1534.3285402050474,
+              "modes": 13,
+              "passed": null,
+              "reference_power": 1648.4583457952199,
+              "relative_difference": 0.12565505580350556,
+              "resolved": true
+            },
+            {
+              "candidate_power": 380.51499882151666,
+              "coherence": 0.9096962666690528,
+              "cross_power": 360.25629789096826,
+              "modes": 112,
+              "passed": null,
+              "reference_power": 412.15308850288477,
+              "relative_difference": 0.07676295668750444,
+              "resolved": true
+            },
+            {
+              "candidate_power": 163.96119008312593,
+              "coherence": 0.8397956475871072,
+              "cross_power": 158.30402414251958,
+              "modes": 322,
+              "passed": null,
+              "reference_power": 216.71831179907286,
+              "relative_difference": 0.24343638190048245,
+              "resolved": true
+            },
+            {
+              "candidate_power": 112.22924475917206,
+              "coherence": 0.757456832094948,
+              "cross_power": 100.94540162932336,
+              "modes": 607,
+              "passed": null,
+              "reference_power": 158.25275008953986,
+              "relative_difference": 0.29082278383363047,
+              "resolved": true
+            }
+          ],
+          "rust_mesh": [
+            {
+              "candidate_power": 1648.4583457952199,
+              "coherence": 0.9995844662698369,
+              "cross_power": 1643.2109097675161,
+              "modes": 13,
+              "passed": true,
+              "reference_power": 1639.342298558313,
+              "relative_difference": 0.005560795475675784,
+              "resolved": true
+            },
+            {
+              "candidate_power": 412.15308850288477,
+              "coherence": 0.9933957007240156,
+              "cross_power": 400.20915373084694,
+              "modes": 112,
+              "passed": false,
+              "reference_power": 393.7956592843729,
+              "relative_difference": 0.046616636790441035,
+              "resolved": true
+            },
+            {
+              "candidate_power": 216.71831179907286,
+              "coherence": 0.9868759479125603,
+              "cross_power": 211.78223508628477,
+              "modes": 322,
+              "passed": false,
+              "reference_power": 212.49969784472265,
+              "relative_difference": 0.019852329189817608,
+              "resolved": true
+            },
+            {
+              "candidate_power": 158.25275008953986,
+              "coherence": 0.9762663666171527,
+              "cross_power": 154.8385646356269,
+              "modes": 607,
+              "passed": false,
+              "reference_power": 158.95359411907242,
+              "relative_difference": 0.00440911093213503,
+              "resolved": true
+            }
+          ],
+          "rust_time": [
+            {
+              "candidate_power": 1639.342298558313,
+              "coherence": 0.9999999999837053,
+              "cross_power": 1639.3750715302185,
+              "modes": 13,
+              "passed": true,
+              "reference_power": 1639.4078452107337,
+              "relative_difference": 3.998190725529316e-05,
+              "resolved": true
+            },
+            {
+              "candidate_power": 393.7956592843729,
+              "coherence": 0.9999999995039123,
+              "cross_power": 393.8093122759938,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 393.82296613170865,
+              "relative_difference": 6.933787433471839e-05,
+              "resolved": true
+            },
+            {
+              "candidate_power": 212.49969784472265,
+              "coherence": 0.9999999983462254,
+              "cross_power": 212.51225942039855,
+              "modes": 322,
+              "passed": true,
+              "reference_power": 212.52482244156798,
+              "relative_difference": 0.00011821958751312422,
+              "resolved": true
+            },
+            {
+              "candidate_power": 158.95359411907242,
+              "coherence": 0.9999999958751399,
+              "cross_power": 158.96858433306025,
+              "modes": 607,
+              "passed": true,
+              "reference_power": 158.98357727227923,
+              "relative_difference": 0.0001885927699026846,
+              "resolved": true
+            }
+          ]
+        },
+        "receipts": {
+          "gadget-base": {
+            "raw": {
+              "bytes": 1717104,
+              "sha256": "35592dae6cce5799a9397bd3d5ba13abe67622c73c56281a06b67b5a7f812fe7"
+            },
+            "scale_factor": 0.5946035575013603,
+            "uuid": "b06e304b-ef1d-46fc-bd61-7c2e43a4a4b5"
+          },
+          "gadget-force": {
+            "raw": {
+              "bytes": 1717104,
+              "sha256": "c39d3276a32ecede3f3027ca83bcc0e2a3e11705a0c581b837c441a5fdc4ce90"
+            },
+            "scale_factor": 0.5946035575013603,
+            "uuid": "0449bc2c-74d5-443f-9253-c5086dd0a8ad"
+          },
+          "gadget-time": {
+            "raw": {
+              "bytes": 1717104,
+              "sha256": "e4e801e0ddffafd77390e6e0f495d1df8fba5cbdb0c944a1cb6fcd60f6640ae4"
+            },
+            "scale_factor": 0.5946035575013603,
+            "uuid": "140a69e7-dc8c-4580-b258-3dd697a0ddb9"
+          },
+          "rust128": {
+            "raw": {
+              "bytes": 7496336,
+              "sha256": "7ac41446d1217ca28e42e3529e2dd7cd301bffab79b823740b6b5f4ec140113e"
+            },
+            "scale_factor": 0.5946035575013605,
+            "uuid": "a082ad17-0ad7-48a1-b2ef-c850fd6cdc13"
+          },
+          "rust128-half": {
+            "raw": {
+              "bytes": 7496346,
+              "sha256": "eef21014909d716c5e3b1211e2cd235b8d8478f415760cf9d0cdf1fbf9dce651"
+            },
+            "scale_factor": 0.5946035575013605,
+            "uuid": "79cff1aa-2150-41d8-b80c-1470c0553837"
+          },
+          "rust32": {
+            "raw": {
+              "bytes": 7496804,
+              "sha256": "37ee2dd4a8d27641e847d83b2b8fd56c2aa5625e2023ed96455e95aa6a8cae04"
+            },
+            "scale_factor": 0.5946035575013605,
+            "uuid": "eca62647-f6b4-4d93-a4f0-8172632d5781"
+          },
+          "rust64": {
+            "raw": {
+              "bytes": 7496551,
+              "sha256": "c2f3c3a9df5a4630d5b3ca3e23be86060247dca81098265da91f0b03a0c340eb"
+            },
+            "scale_factor": 0.5946035575013605,
+            "uuid": "a24a3326-5317-408d-be4a-eb647294f378"
+          }
+        },
+        "scale_factor": 0.5946035575013605,
+        "schema": "openmhd-c1-matched-epoch-review-v1"
+      },
+      "workflow": {
+        "inputs": "7d3b925573d0824637d259497dcb2a364dd65dfd631d8dbc216218014e009a69",
+        "outputs": {
+          "review.json": {
+            "bytes": 43542,
+            "sha256": "90b9637de45e34cd25bbe86beceb030ca3d4c28f791356d27f37d6ac11504b4b"
+          }
+        },
+        "spec": "36ac533e84827f215bdf2a1e86d2d9b356c87ff23da355edd38336f9fdcba865",
+        "uuid": "e23bdebf-a9e7-4e3e-985b-40e9a05637b6",
+        "workflow": "openmhd-c1-box32-review-a2-3ebd072099.1"
+      }
+    },
+    {
+      "verdict": {
+        "halo_tests": {
+          "gadget_time": {
+            "128": {
+              "candidate": 19,
+              "count_limit": 4.242640687119285,
+              "passed": false,
+              "radius_in_fine_mesh_cells": 2.1384073881151617,
+              "reference": 18,
+              "resolved": false
+            },
+            "256": {
+              "candidate": 3,
+              "count_limit": 2.449489742783178,
+              "passed": false,
+              "radius_in_fine_mesh_cells": 2.694224481537008,
+              "reference": 6,
+              "resolved": false
+            }
+          },
+          "matched": {
+            "128": {
+              "candidate": 18,
+              "count_limit": 4.123105625617661,
+              "passed": false,
+              "radius_in_fine_mesh_cells": 2.1384073881151617,
+              "reference": 17,
+              "resolved": false
+            },
+            "256": {
+              "candidate": 6,
+              "count_limit": 2.6457513110645907,
+              "passed": false,
+              "radius_in_fine_mesh_cells": 2.694224481537008,
+              "reference": 7,
+              "resolved": false
+            }
+          },
+          "rust_time": {
+            "128": {
+              "candidate": 18,
+              "count_limit": 4.242640687119285,
+              "passed": false,
+              "radius_in_fine_mesh_cells": 2.1384073881151617,
+              "reference": 18,
+              "resolved": false
+            },
+            "256": {
+              "candidate": 6,
+              "count_limit": 2.449489742783178,
+              "passed": false,
+              "radius_in_fine_mesh_cells": 2.694224481537008,
+              "reference": 6,
+              "resolved": false
+            }
+          }
+        },
+        "haloes": {
+          "gadget-base": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 0.00021928964621512244,
+                "groups": 19,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 3.462468098133512e-05,
+                "groups": 3,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 32769,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 3.462468098133512e-05,
+                "groups": 3,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.0001500402842524522,
+                "groups": 13,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "retained_groups": [
+              {
+                "leader": 6503,
+                "mass": 19951.99122473107,
+                "particles": 612
+              },
+              {
+                "leader": 2800,
+                "mass": 17050.476161003815,
+                "particles": 523
+              },
+              {
+                "leader": 13971,
+                "mass": 16822.26711104774,
+                "particles": 516
+              },
+              {
+                "leader": 685,
+                "mass": 13268.726190303123,
+                "particles": 407
+              },
+              {
+                "leader": 10038,
+                "mass": 9975.99561236545,
+                "particles": 306
+              },
+              {
+                "leader": 12463,
+                "mass": 9063.159412541145,
+                "particles": 278
+              },
+              {
+                "leader": 15700,
+                "mass": 8117.721919865974,
+                "particles": 249
+              },
+              {
+                "leader": 6365,
+                "mass": 8052.51933416424,
+                "particles": 247
+              },
+              {
+                "leader": 613,
+                "mass": 6748.467620129554,
+                "particles": 207
+              },
+              {
+                "leader": 22904,
+                "mass": 6683.26503442782,
+                "particles": 205
+              },
+              {
+                "leader": 16979,
+                "mass": 6618.062448726086,
+                "particles": 203
+              },
+              {
+                "leader": 6973,
+                "mass": 6455.05598447175,
+                "particles": 198
+              },
+              {
+                "leader": 19148,
+                "mass": 6455.05598447175,
+                "particles": 198
+              },
+              {
+                "leader": 37,
+                "mass": 6194.245641664813,
+                "particles": 190
+              },
+              {
+                "leader": 181,
+                "mass": 6031.239177410477,
+                "particles": 185
+              },
+              {
+                "leader": 385,
+                "mass": 5737.827541752673,
+                "particles": 176
+              },
+              {
+                "leader": 16286,
+                "mass": 5444.415906094869,
+                "particles": 167
+              },
+              {
+                "leader": 1,
+                "mass": 5379.213320393134,
+                "particles": 165
+              },
+              {
+                "leader": 9513,
+                "mass": 5346.612027542267,
+                "particles": 164
+              },
+              {
+                "leader": 10477,
+                "mass": 4955.396513331862,
+                "particles": 152
+              },
+              {
+                "leader": 2506,
+                "mass": 4824.991341928393,
+                "particles": 148
+              },
+              {
+                "leader": 349,
+                "mass": 4759.788756226659,
+                "particles": 146
+              },
+              {
+                "leader": 16950,
+                "mass": 4759.788756226659,
+                "particles": 146
+              },
+              {
+                "leader": 138,
+                "mass": 4335.971949165386,
+                "particles": 133
+              },
+              {
+                "leader": 748,
+                "mass": 4172.96548491105,
+                "particles": 128
+              },
+              {
+                "leader": 11887,
+                "mass": 3912.1551421041104,
+                "particles": 120
+              },
+              {
+                "leader": 19659,
+                "mass": 3846.952556402375,
+                "particles": 118
+              },
+              {
+                "leader": 390,
+                "mass": 3814.3512635515076,
+                "particles": 117
+              },
+              {
+                "leader": 10612,
+                "mass": 3586.1422135954344,
+                "particles": 110
+              },
+              {
+                "leader": 9487,
+                "mass": 3423.1357493410965,
+                "particles": 105
+              },
+              {
+                "leader": 22172,
+                "mass": 3194.9266993850233,
+                "particles": 98
+              },
+              {
+                "leader": 19234,
+                "mass": 2771.1098923237446,
+                "particles": 85
+              },
+              {
+                "leader": 22378,
+                "mass": 2608.1034280694066,
+                "particles": 80
+              },
+              {
+                "leader": 11023,
+                "mass": 2477.6982566659362,
+                "particles": 76
+              },
+              {
+                "leader": 21977,
+                "mass": 2445.0969638150686,
+                "particles": 75
+              },
+              {
+                "leader": 24229,
+                "mass": 2445.0969638150686,
+                "particles": 75
+              },
+              {
+                "leader": 15857,
+                "mass": 2249.489206709863,
+                "particles": 69
+              },
+              {
+                "leader": 27977,
+                "mass": 2151.6853281572603,
+                "particles": 66
+              }
+            ],
+            "total_groups": 16639
+          },
+          "gadget-force": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 0.00019620652556089904,
+                "groups": 17,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 8.079092228978196e-05,
+                "groups": 7,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 32769,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 1.1541560327111707e-05,
+                "groups": 1,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.00017312340490667561,
+                "groups": 15,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "retained_groups": [
+              {
+                "leader": 13971,
+                "mass": 16887.469696749475,
+                "particles": 518
+              },
+              {
+                "leader": 2800,
+                "mass": 16659.2606467934,
+                "particles": 511
+              },
+              {
+                "leader": 714,
+                "mass": 11899.471890566665,
+                "particles": 365
+              },
+              {
+                "leader": 6503,
+                "mass": 10367.211126575867,
+                "particles": 318
+              },
+              {
+                "leader": 10038,
+                "mass": 10073.799490918054,
+                "particles": 309
+              },
+              {
+                "leader": 6508,
+                "mass": 9519.577512453297,
+                "particles": 292
+              },
+              {
+                "leader": 12463,
+                "mass": 8997.956826839409,
+                "particles": 276
+              },
+              {
+                "leader": 15534,
+                "mass": 8965.35553398854,
+                "particles": 275
+              },
+              {
+                "leader": 6365,
+                "mass": 7693.905112804701,
+                "particles": 236
+              },
+              {
+                "leader": 22776,
+                "mass": 7172.284427190827,
+                "particles": 220
+              },
+              {
+                "leader": 16979,
+                "mass": 6944.075377234757,
+                "particles": 213
+              },
+              {
+                "leader": 19148,
+                "mass": 6911.47408438389,
+                "particles": 212
+              },
+              {
+                "leader": 613,
+                "mass": 6781.068912980421,
+                "particles": 208
+              },
+              {
+                "leader": 6973,
+                "mass": 6552.859863024351,
+                "particles": 201
+              },
+              {
+                "leader": 37,
+                "mass": 6324.650813068281,
+                "particles": 194
+              },
+              {
+                "leader": 1,
+                "mass": 5933.435298857876,
+                "particles": 182
+              },
+              {
+                "leader": 348,
+                "mass": 5411.8146132440015,
+                "particles": 166
+              },
+              {
+                "leader": 8459,
+                "mass": 5346.612027542267,
+                "particles": 164
+              },
+              {
+                "leader": 385,
+                "mass": 5314.0107346914,
+                "particles": 163
+              },
+              {
+                "leader": 16286,
+                "mass": 5314.0107346914,
+                "particles": 163
+              },
+              {
+                "leader": 181,
+                "mass": 5248.808148989666,
+                "particles": 161
+              },
+              {
+                "leader": 16950,
+                "mass": 5118.402977586197,
+                "particles": 157
+              },
+              {
+                "leader": 10477,
+                "mass": 4890.193927630127,
+                "particles": 150
+              },
+              {
+                "leader": 2507,
+                "mass": 4694.5861705249245,
+                "particles": 144
+              },
+              {
+                "leader": 138,
+                "mass": 4401.17453486712,
+                "particles": 135
+              },
+              {
+                "leader": 11887,
+                "mass": 4140.364192060183,
+                "particles": 127
+              },
+              {
+                "leader": 390,
+                "mass": 3879.553849253243,
+                "particles": 119
+              },
+              {
+                "leader": 18776,
+                "mass": 3879.553849253243,
+                "particles": 119
+              },
+              {
+                "leader": 10612,
+                "mass": 3390.534456490229,
+                "particles": 104
+              },
+              {
+                "leader": 809,
+                "mass": 3325.3318707884937,
+                "particles": 102
+              },
+              {
+                "leader": 23036,
+                "mass": 2934.1163565780826,
+                "particles": 90
+              },
+              {
+                "leader": 19234,
+                "mass": 2705.9073066220094,
+                "particles": 83
+              },
+              {
+                "leader": 11565,
+                "mass": 2608.1034280694066,
+                "particles": 80
+              },
+              {
+                "leader": 24229,
+                "mass": 2542.9008423676714,
+                "particles": 78
+              },
+              {
+                "leader": 24361,
+                "mass": 2510.299549516804,
+                "particles": 77
+              },
+              {
+                "leader": 21977,
+                "mass": 2412.495670964201,
+                "particles": 74
+              },
+              {
+                "leader": 27977,
+                "mass": 2347.293085262466,
+                "particles": 72
+              },
+              {
+                "leader": 15857,
+                "mass": 2249.489206709863,
+                "particles": 69
+              },
+              {
+                "leader": 7902,
+                "mass": 2119.0840353063927,
+                "particles": 65
+              },
+              {
+                "leader": 17980,
+                "mass": 2086.482742455525,
+                "particles": 64
+              }
+            ],
+            "total_groups": 16650
+          },
+          "gadget-time": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 0.00020774808588801074,
+                "groups": 18,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 6.924936196267025e-05,
+                "groups": 6,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 32769,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 2.3083120654223414e-05,
+                "groups": 2,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.0001846649652337873,
+                "groups": 16,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "retained_groups": [
+              {
+                "leader": 2800,
+                "mass": 17278.68521095989,
+                "particles": 530
+              },
+              {
+                "leader": 13971,
+                "mass": 16920.070989600343,
+                "particles": 519
+              },
+              {
+                "leader": 713,
+                "mass": 12160.28223337361,
+                "particles": 373
+              },
+              {
+                "leader": 6503,
+                "mass": 10888.831812189756,
+                "particles": 334
+              },
+              {
+                "leader": 10038,
+                "mass": 10041.198198067186,
+                "particles": 308
+              },
+              {
+                "leader": 6509,
+                "mass": 9160.963291093749,
+                "particles": 281
+              },
+              {
+                "leader": 15700,
+                "mass": 9095.760705392013,
+                "particles": 279
+              },
+              {
+                "leader": 12464,
+                "mass": 8997.956826839409,
+                "particles": 276
+              },
+              {
+                "leader": 6369,
+                "mass": 7954.715455611638,
+                "particles": 244
+              },
+              {
+                "leader": 19148,
+                "mass": 7172.284427190827,
+                "particles": 220
+              },
+              {
+                "leader": 17008,
+                "mass": 7139.68313433996,
+                "particles": 219
+              },
+              {
+                "leader": 613,
+                "mass": 6813.6702058312885,
+                "particles": 209
+              },
+              {
+                "leader": 6973,
+                "mass": 6618.062448726086,
+                "particles": 203
+              },
+              {
+                "leader": 181,
+                "mass": 6487.657277322617,
+                "particles": 199
+              },
+              {
+                "leader": 385,
+                "mass": 6031.239177410477,
+                "particles": 185
+              },
+              {
+                "leader": 16254,
+                "mass": 5933.435298857876,
+                "particles": 182
+              },
+              {
+                "leader": 23829,
+                "mass": 5835.631420305274,
+                "particles": 179
+              },
+              {
+                "leader": 37,
+                "mass": 5672.624956050939,
+                "particles": 174
+              },
+              {
+                "leader": 8459,
+                "mass": 5411.8146132440015,
+                "particles": 166
+              },
+              {
+                "leader": 1,
+                "mass": 5379.213320393134,
+                "particles": 165
+              },
+              {
+                "leader": 16950,
+                "mass": 5379.213320393134,
+                "particles": 165
+              },
+              {
+                "leader": 2506,
+                "mass": 4955.396513331862,
+                "particles": 152
+              },
+              {
+                "leader": 10479,
+                "mass": 4596.782291972323,
+                "particles": 141
+              },
+              {
+                "leader": 138,
+                "mass": 4564.180999121456,
+                "particles": 140
+              },
+              {
+                "leader": 11887,
+                "mass": 4172.96548491105,
+                "particles": 128
+              },
+              {
+                "leader": 17749,
+                "mass": 4172.96548491105,
+                "particles": 128
+              },
+              {
+                "leader": 390,
+                "mass": 3944.756434954978,
+                "particles": 121
+              },
+              {
+                "leader": 378,
+                "mass": 3651.3447992971696,
+                "particles": 112
+              },
+              {
+                "leader": 747,
+                "mass": 3455.737042191964,
+                "particles": 106
+              },
+              {
+                "leader": 10643,
+                "mass": 3357.9331636393613,
+                "particles": 103
+              },
+              {
+                "leader": 9486,
+                "mass": 3162.3254065341557,
+                "particles": 97
+              },
+              {
+                "leader": 23036,
+                "mass": 2836.31247802548,
+                "particles": 87
+              },
+              {
+                "leader": 19234,
+                "mass": 2640.704720920274,
+                "particles": 81
+              },
+              {
+                "leader": 24361,
+                "mass": 2510.299549516804,
+                "particles": 77
+              },
+              {
+                "leader": 11023,
+                "mass": 2477.6982566659362,
+                "particles": 76
+              },
+              {
+                "leader": 24229,
+                "mass": 2477.6982566659362,
+                "particles": 76
+              },
+              {
+                "leader": 21977,
+                "mass": 2412.495670964201,
+                "particles": 74
+              },
+              {
+                "leader": 22422,
+                "mass": 2347.293085262466,
+                "particles": 72
+              },
+              {
+                "leader": 15857,
+                "mass": 2314.6917924115983,
+                "particles": 71
+              },
+              {
+                "leader": 27977,
+                "mass": 2282.0904995607307,
+                "particles": 70
+              },
+              {
+                "leader": 7902,
+                "mass": 2249.489206709863,
+                "particles": 69
+              },
+              {
+                "leader": 17980,
+                "mass": 2184.286621008128,
+                "particles": 67
+              }
+            ],
+            "total_groups": 16561
+          },
+          "rust128": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 0.00020774808588801074,
+                "groups": 18,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 6.924936196267025e-05,
+                "groups": 6,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 32769,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 2.3083120654223414e-05,
+                "groups": 2,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.0003000805685049044,
+                "groups": 26,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "retained_groups": [
+              {
+                "leader": 6476,
+                "mass": 21288.64423161666,
+                "particles": 653
+              },
+              {
+                "leader": 2673,
+                "mass": 19756.383467625863,
+                "particles": 606
+              },
+              {
+                "leader": 17201,
+                "mass": 15322.60763990781,
+                "particles": 470
+              },
+              {
+                "leader": 10038,
+                "mass": 12290.687404777082,
+                "particles": 377
+              },
+              {
+                "leader": 1,
+                "mass": 10367.211126575867,
+                "particles": 318
+              },
+              {
+                "leader": 5375,
+                "mass": 9584.780098155034,
+                "particles": 294
+              },
+              {
+                "leader": 22045,
+                "mass": 9226.165876795485,
+                "particles": 283
+              },
+              {
+                "leader": 11441,
+                "mass": 8932.754241137673,
+                "particles": 274
+              },
+              {
+                "leader": 5,
+                "mass": 8052.51933416424,
+                "particles": 247
+              },
+              {
+                "leader": 19182,
+                "mass": 7987.3167484625055,
+                "particles": 245
+              },
+              {
+                "leader": 612,
+                "mass": 7824.31028420817,
+                "particles": 240
+              },
+              {
+                "leader": 686,
+                "mass": 7628.702527102967,
+                "particles": 234
+              },
+              {
+                "leader": 15295,
+                "mass": 6487.657277322617,
+                "particles": 199
+              },
+              {
+                "leader": 22808,
+                "mass": 6422.454691620883,
+                "particles": 197
+              },
+              {
+                "leader": 5575,
+                "mass": 6389.853398770016,
+                "particles": 196
+              },
+              {
+                "leader": 181,
+                "mass": 5314.0107346914,
+                "particles": 163
+              },
+              {
+                "leader": 19690,
+                "mass": 5053.200391884463,
+                "particles": 155
+              },
+              {
+                "leader": 353,
+                "mass": 5020.599099033596,
+                "particles": 154
+              },
+              {
+                "leader": 15698,
+                "mass": 4922.795220480994,
+                "particles": 151
+              },
+              {
+                "leader": 777,
+                "mass": 4727.187463375792,
+                "particles": 145
+              },
+              {
+                "leader": 20975,
+                "mass": 4629.38358482319,
+                "particles": 142
+              },
+              {
+                "leader": 2506,
+                "mass": 4531.579706270589,
+                "particles": 139
+              },
+              {
+                "leader": 12909,
+                "mass": 4531.579706270589,
+                "particles": 139
+              },
+              {
+                "leader": 390,
+                "mass": 4498.978413419722,
+                "particles": 138
+              },
+              {
+                "leader": 347,
+                "mass": 4466.3771205688545,
+                "particles": 137
+              },
+              {
+                "leader": 20362,
+                "mass": 4205.566777761917,
+                "particles": 129
+              },
+              {
+                "leader": 15928,
+                "mass": 3977.3577278058456,
+                "particles": 122
+              },
+              {
+                "leader": 10446,
+                "mass": 3944.756434954978,
+                "particles": 121
+              },
+              {
+                "leader": 9588,
+                "mass": 3781.74997070064,
+                "particles": 116
+              },
+              {
+                "leader": 13940,
+                "mass": 3749.1486778497724,
+                "particles": 115
+              },
+              {
+                "leader": 7901,
+                "mass": 3651.3447992971696,
+                "particles": 112
+              },
+              {
+                "leader": 11468,
+                "mass": 3618.743506446302,
+                "particles": 111
+              },
+              {
+                "leader": 24018,
+                "mass": 3618.743506446302,
+                "particles": 111
+              },
+              {
+                "leader": 14864,
+                "mass": 3455.737042191964,
+                "particles": 106
+              },
+              {
+                "leader": 6973,
+                "mass": 3260.1292850867585,
+                "particles": 100
+              },
+              {
+                "leader": 14,
+                "mass": 2901.515063727215,
+                "particles": 89
+              },
+              {
+                "leader": 807,
+                "mass": 2738.508599472877,
+                "particles": 84
+              },
+              {
+                "leader": 24648,
+                "mass": 2640.704720920274,
+                "particles": 81
+              },
+              {
+                "leader": 15700,
+                "mass": 2608.1034280694066,
+                "particles": 80
+              },
+              {
+                "leader": 25673,
+                "mass": 2542.9008423676714,
+                "particles": 78
+              },
+              {
+                "leader": 27944,
+                "mass": 2542.9008423676714,
+                "particles": 78
+              },
+              {
+                "leader": 6168,
+                "mass": 2445.0969638150686,
+                "particles": 75
+              },
+              {
+                "leader": 22041,
+                "mass": 2412.495670964201,
+                "particles": 74
+              },
+              {
+                "leader": 21780,
+                "mass": 2347.293085262466,
+                "particles": 72
+              },
+              {
+                "leader": 22645,
+                "mass": 2347.293085262466,
+                "particles": 72
+              },
+              {
+                "leader": 24056,
+                "mass": 2347.293085262466,
+                "particles": 72
+              },
+              {
+                "leader": 25185,
+                "mass": 2347.293085262466,
+                "particles": 72
+              },
+              {
+                "leader": 227,
+                "mass": 2314.6917924115983,
+                "particles": 71
+              },
+              {
+                "leader": 21661,
+                "mass": 2282.0904995607307,
+                "particles": 70
+              },
+              {
+                "leader": 297,
+                "mass": 2151.6853281572603,
+                "particles": 66
+              },
+              {
+                "leader": 9858,
+                "mass": 2119.0840353063927,
+                "particles": 65
+              },
+              {
+                "leader": 24952,
+                "mass": 2086.482742455525,
+                "particles": 64
+              }
+            ],
+            "total_groups": 15522
+          },
+          "rust128-half": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 0.00020774808588801074,
+                "groups": 18,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 6.924936196267025e-05,
+                "groups": 6,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 32769,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 2.3083120654223414e-05,
+                "groups": 2,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.0003000805685049044,
+                "groups": 26,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "retained_groups": [
+              {
+                "leader": 6476,
+                "mass": 21419.049403020133,
+                "particles": 657
+              },
+              {
+                "leader": 2673,
+                "mass": 19756.383467625863,
+                "particles": 606
+              },
+              {
+                "leader": 17201,
+                "mass": 15355.208932758678,
+                "particles": 471
+              },
+              {
+                "leader": 10038,
+                "mass": 12323.28869762795,
+                "particles": 378
+              },
+              {
+                "leader": 1,
+                "mass": 10334.609833724999,
+                "particles": 317
+              },
+              {
+                "leader": 5375,
+                "mass": 9584.780098155034,
+                "particles": 294
+              },
+              {
+                "leader": 22045,
+                "mass": 9193.564583944617,
+                "particles": 282
+              },
+              {
+                "leader": 11441,
+                "mass": 9030.558119690277,
+                "particles": 277
+              },
+              {
+                "leader": 5,
+                "mass": 8052.51933416424,
+                "particles": 247
+              },
+              {
+                "leader": 612,
+                "mass": 7824.31028420817,
+                "particles": 240
+              },
+              {
+                "leader": 19182,
+                "mass": 7791.708991357303,
+                "particles": 239
+              },
+              {
+                "leader": 686,
+                "mass": 7628.702527102967,
+                "particles": 234
+              },
+              {
+                "leader": 22808,
+                "mass": 6422.454691620883,
+                "particles": 197
+              },
+              {
+                "leader": 5575,
+                "mass": 6389.853398770016,
+                "particles": 196
+              },
+              {
+                "leader": 15295,
+                "mass": 6389.853398770016,
+                "particles": 196
+              },
+              {
+                "leader": 181,
+                "mass": 5314.0107346914,
+                "particles": 163
+              },
+              {
+                "leader": 353,
+                "mass": 5053.200391884463,
+                "particles": 155
+              },
+              {
+                "leader": 19690,
+                "mass": 5053.200391884463,
+                "particles": 155
+              },
+              {
+                "leader": 15698,
+                "mass": 4922.795220480994,
+                "particles": 151
+              },
+              {
+                "leader": 777,
+                "mass": 4727.187463375792,
+                "particles": 145
+              },
+              {
+                "leader": 20975,
+                "mass": 4629.38358482319,
+                "particles": 142
+              },
+              {
+                "leader": 12909,
+                "mass": 4596.782291972323,
+                "particles": 141
+              },
+              {
+                "leader": 2506,
+                "mass": 4531.579706270589,
+                "particles": 139
+              },
+              {
+                "leader": 390,
+                "mass": 4498.978413419722,
+                "particles": 138
+              },
+              {
+                "leader": 347,
+                "mass": 4466.3771205688545,
+                "particles": 137
+              },
+              {
+                "leader": 20362,
+                "mass": 4205.566777761917,
+                "particles": 129
+              },
+              {
+                "leader": 15928,
+                "mass": 3977.3577278058456,
+                "particles": 122
+              },
+              {
+                "leader": 10446,
+                "mass": 3944.756434954978,
+                "particles": 121
+              },
+              {
+                "leader": 9588,
+                "mass": 3781.74997070064,
+                "particles": 116
+              },
+              {
+                "leader": 13940,
+                "mass": 3749.1486778497724,
+                "particles": 115
+              },
+              {
+                "leader": 7901,
+                "mass": 3651.3447992971696,
+                "particles": 112
+              },
+              {
+                "leader": 24018,
+                "mass": 3651.3447992971696,
+                "particles": 112
+              },
+              {
+                "leader": 11468,
+                "mass": 3618.743506446302,
+                "particles": 111
+              },
+              {
+                "leader": 14864,
+                "mass": 3455.737042191964,
+                "particles": 106
+              },
+              {
+                "leader": 6973,
+                "mass": 3260.1292850867585,
+                "particles": 100
+              },
+              {
+                "leader": 14,
+                "mass": 2901.515063727215,
+                "particles": 89
+              },
+              {
+                "leader": 807,
+                "mass": 2738.508599472877,
+                "particles": 84
+              },
+              {
+                "leader": 24648,
+                "mass": 2640.704720920274,
+                "particles": 81
+              },
+              {
+                "leader": 15700,
+                "mass": 2608.1034280694066,
+                "particles": 80
+              },
+              {
+                "leader": 25673,
+                "mass": 2542.9008423676714,
+                "particles": 78
+              },
+              {
+                "leader": 27944,
+                "mass": 2542.9008423676714,
+                "particles": 78
+              },
+              {
+                "leader": 6168,
+                "mass": 2445.0969638150686,
+                "particles": 75
+              },
+              {
+                "leader": 22041,
+                "mass": 2412.495670964201,
+                "particles": 74
+              },
+              {
+                "leader": 227,
+                "mass": 2347.293085262466,
+                "particles": 72
+              },
+              {
+                "leader": 21780,
+                "mass": 2347.293085262466,
+                "particles": 72
+              },
+              {
+                "leader": 22645,
+                "mass": 2347.293085262466,
+                "particles": 72
+              },
+              {
+                "leader": 24056,
+                "mass": 2347.293085262466,
+                "particles": 72
+              },
+              {
+                "leader": 25185,
+                "mass": 2347.293085262466,
+                "particles": 72
+              },
+              {
+                "leader": 21661,
+                "mass": 2249.489206709863,
+                "particles": 69
+              },
+              {
+                "leader": 297,
+                "mass": 2151.6853281572603,
+                "particles": 66
+              },
+              {
+                "leader": 9858,
+                "mass": 2151.6853281572603,
+                "particles": 66
+              },
+              {
+                "leader": 24952,
+                "mass": 2086.482742455525,
+                "particles": 64
+              }
+            ],
+            "total_groups": 15519
+          },
+          "rust32": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 0.00011541560327111708,
+                "groups": 10,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 6.924936196267025e-05,
+                "groups": 6,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 32769,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.00011541560327111708,
+                "groups": 10,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "retained_groups": [
+              {
+                "leader": 2800,
+                "mass": 16333.24771828472,
+                "particles": 501
+              },
+              {
+                "leader": 14963,
+                "mass": 15779.025739819963,
+                "particles": 484
+              },
+              {
+                "leader": 5607,
+                "mass": 15518.215397013018,
+                "particles": 476
+              },
+              {
+                "leader": 685,
+                "mass": 13855.549461618748,
+                "particles": 425
+              },
+              {
+                "leader": 15700,
+                "mass": 12714.504211838366,
+                "particles": 390
+              },
+              {
+                "leader": 12530,
+                "mass": 8802.3490697342,
+                "particles": 270
+              },
+              {
+                "leader": 10101,
+                "mass": 8280.728384120312,
+                "particles": 254
+              },
+              {
+                "leader": 7933,
+                "mass": 7302.689598594296,
+                "particles": 224
+              },
+              {
+                "leader": 22837,
+                "mass": 6618.062448726086,
+                "particles": 203
+              },
+              {
+                "leader": 16947,
+                "mass": 6389.853398770016,
+                "particles": 196
+              },
+              {
+                "leader": 16980,
+                "mass": 5509.618491796603,
+                "particles": 169
+              },
+              {
+                "leader": 181,
+                "mass": 5281.409441840533,
+                "particles": 162
+              },
+              {
+                "leader": 6429,
+                "mass": 5053.200391884463,
+                "particles": 155
+              },
+              {
+                "leader": 20174,
+                "mass": 4792.390049077526,
+                "particles": 147
+              },
+              {
+                "leader": 1028,
+                "mass": 4759.788756226659,
+                "particles": 146
+              },
+              {
+                "leader": 1,
+                "mass": 4629.38358482319,
+                "particles": 142
+              },
+              {
+                "leader": 16285,
+                "mass": 4140.364192060183,
+                "particles": 127
+              },
+              {
+                "leader": 386,
+                "mass": 3944.756434954978,
+                "particles": 121
+              },
+              {
+                "leader": 138,
+                "mass": 3846.952556402375,
+                "particles": 118
+              },
+              {
+                "leader": 8459,
+                "mass": 3325.3318707884937,
+                "particles": 102
+              },
+              {
+                "leader": 379,
+                "mass": 3227.527992235891,
+                "particles": 99
+              },
+              {
+                "leader": 10833,
+                "mass": 2966.71764942895,
+                "particles": 91
+              },
+              {
+                "leader": 648,
+                "mass": 2803.711185174612,
+                "particles": 86
+              },
+              {
+                "leader": 810,
+                "mass": 2445.0969638150686,
+                "particles": 75
+              },
+              {
+                "leader": 10611,
+                "mass": 2412.495670964201,
+                "particles": 74
+              },
+              {
+                "leader": 22378,
+                "mass": 2347.293085262466,
+                "particles": 72
+              }
+            ],
+            "total_groups": 23834
+          },
+          "rust64": {
+            "bins": {
+              "1024": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 2048,
+                "low": 1024
+              },
+              "128": {
+                "density_per_log_mass": 0.0001846649652337873,
+                "groups": 16,
+                "high": 256,
+                "low": 128
+              },
+              "2048": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 4096,
+                "low": 2048
+              },
+              "256": {
+                "density_per_log_mass": 8.079092228978196e-05,
+                "groups": 7,
+                "high": 512,
+                "low": 256
+              },
+              "4096": {
+                "density_per_log_mass": 0.0,
+                "groups": 0,
+                "high": 32769,
+                "low": 4096
+              },
+              "512": {
+                "density_per_log_mass": 3.462468098133512e-05,
+                "groups": 3,
+                "high": 1024,
+                "low": 512
+              },
+              "64": {
+                "density_per_log_mass": 0.00024237276686934586,
+                "groups": 21,
+                "high": 128,
+                "low": 64
+              }
+            },
+            "linking_length": 0.31250000000000006,
+            "retained_groups": [
+              {
+                "leader": 6444,
+                "mass": 21549.454574423606,
+                "particles": 661
+              },
+              {
+                "leader": 2673,
+                "mass": 20180.200274687148,
+                "particles": 619
+              },
+              {
+                "leader": 17168,
+                "mass": 17800.30589657378,
+                "particles": 546
+              },
+              {
+                "leader": 10006,
+                "mass": 11834.269304864929,
+                "particles": 363
+              },
+              {
+                "leader": 19180,
+                "mass": 10204.204662321526,
+                "particles": 313
+              },
+              {
+                "leader": 5375,
+                "mass": 9878.191733812846,
+                "particles": 303
+              },
+              {
+                "leader": 5514,
+                "mass": 8965.35553398854,
+                "particles": 275
+              },
+              {
+                "leader": 5,
+                "mass": 8737.146484032464,
+                "particles": 268
+              },
+              {
+                "leader": 11475,
+                "mass": 8671.943898330728,
+                "particles": 266
+              },
+              {
+                "leader": 612,
+                "mass": 8411.133555523784,
+                "particles": 258
+              },
+              {
+                "leader": 22140,
+                "mass": 7856.911577059037,
+                "particles": 241
+              },
+              {
+                "leader": 1,
+                "mass": 7693.905112804701,
+                "particles": 236
+              },
+              {
+                "leader": 6973,
+                "mass": 7367.89218429603,
+                "particles": 226
+              },
+              {
+                "leader": 685,
+                "mass": 7009.277962936491,
+                "particles": 215
+              },
+              {
+                "leader": 18995,
+                "mass": 6422.454691620883,
+                "particles": 197
+              },
+              {
+                "leader": 22743,
+                "mass": 6096.441763112211,
+                "particles": 187
+              },
+              {
+                "leader": 384,
+                "mass": 5705.226248901806,
+                "particles": 175
+              },
+              {
+                "leader": 149,
+                "mass": 5314.0107346914,
+                "particles": 163
+              },
+              {
+                "leader": 15928,
+                "mass": 5314.0107346914,
+                "particles": 163
+              },
+              {
+                "leader": 15699,
+                "mass": 5281.409441840533,
+                "particles": 162
+              },
+              {
+                "leader": 16254,
+                "mass": 4987.997806182729,
+                "particles": 153
+              },
+              {
+                "leader": 19658,
+                "mass": 4824.991341928393,
+                "particles": 148
+              },
+              {
+                "leader": 9454,
+                "mass": 4531.579706270589,
+                "particles": 139
+              },
+              {
+                "leader": 841,
+                "mass": 4498.978413419722,
+                "particles": 138
+              },
+              {
+                "leader": 1575,
+                "mass": 4433.775827717987,
+                "particles": 136
+              },
+              {
+                "leader": 390,
+                "mass": 4270.769363463652,
+                "particles": 131
+              },
+              {
+                "leader": 9588,
+                "mass": 3716.547384998905,
+                "particles": 114
+              },
+              {
+                "leader": 11979,
+                "mass": 3553.540920744567,
+                "particles": 109
+              },
+              {
+                "leader": 348,
+                "mass": 3455.737042191964,
+                "particles": 106
+              },
+              {
+                "leader": 14482,
+                "mass": 3162.3254065341557,
+                "particles": 97
+              },
+              {
+                "leader": 26983,
+                "mass": 3097.1228208324205,
+                "particles": 95
+              },
+              {
+                "leader": 806,
+                "mass": 3031.9202351306853,
+                "particles": 93
+              },
+              {
+                "leader": 12981,
+                "mass": 3031.9202351306853,
+                "particles": 93
+              },
+              {
+                "leader": 24051,
+                "mass": 2934.1163565780826,
+                "particles": 90
+              },
+              {
+                "leader": 21780,
+                "mass": 2771.1098923237446,
+                "particles": 85
+              },
+              {
+                "leader": 18307,
+                "mass": 2640.704720920274,
+                "particles": 81
+              },
+              {
+                "leader": 25673,
+                "mass": 2640.704720920274,
+                "particles": 81
+              },
+              {
+                "leader": 9486,
+                "mass": 2412.495670964201,
+                "particles": 74
+              },
+              {
+                "leader": 15,
+                "mass": 2347.293085262466,
+                "particles": 72
+              },
+              {
+                "leader": 24057,
+                "mass": 2282.0904995607307,
+                "particles": 70
+              },
+              {
+                "leader": 14897,
+                "mass": 2249.489206709863,
+                "particles": 69
+              },
+              {
+                "leader": 25606,
+                "mass": 2249.489206709863,
+                "particles": 69
+              },
+              {
+                "leader": 22645,
+                "mass": 2184.286621008128,
+                "particles": 67
+              },
+              {
+                "leader": 24426,
+                "mass": 2184.286621008128,
+                "particles": 67
+              },
+              {
+                "leader": 22201,
+                "mass": 2151.6853281572603,
+                "particles": 66
+              },
+              {
+                "leader": 227,
+                "mass": 2119.0840353063927,
+                "particles": 65
+              },
+              {
+                "leader": 23268,
+                "mass": 2086.482742455525,
+                "particles": 64
+              }
+            ],
+            "total_groups": 17617
+          }
+        },
+        "haloes_passed": false,
+        "input": {
+          "epoch_index": 3,
+          "inputs": {
+            "gadget-base.gz": "245a013defdf6d59fab824dfc12d5fbad5f10dd2cfb262d5852ad70fde00682c",
+            "gadget-base.json": "2937e230d7ceffbebf20b14e2f957c969a786451932e2afaa33f7464f93ba9ec",
+            "gadget-force.gz": "25ed879426cbb4362b8f25b3a1b022d4e2b8e49ee8fb4945c0d4001154c35174",
+            "gadget-force.json": "cc57094e1f92ef1b1806e2d0a5ac82b3df18b513b4e33fcdc27b175b17899b90",
+            "gadget-time.gz": "b76516f96434c9788269505630f68a0e440bdfff080ecaa3e18d58c2d2f28382",
+            "gadget-time.json": "2d058ffd8f24129194c88ae533633c5447e2469a5a6fc9a4268d5a434bd2c804",
+            "particles.csv.gz": "8533e02baab85c9fa474025fb460c93d60982daa9bfa05e289089038c45dcdd0",
+            "review_matched_box.py": "a169ee56d371ff40328d9a2be6186a977f3923f44f9ab60bf11765140306fdbb",
+            "rust128-half.gz": "c3068faac42d7e3fdec92dccf589d2c8f810f09a5db44f6c0a812b243c6e34ef",
+            "rust128-half.json": "33c52bf5ed5862c300059a528b2042fe998cd9756a625a1ace1b9bf95b91e3a8",
+            "rust128.gz": "a2357ca18a2ce7c846c63078e7b458f5f43346e4ad22699b10fd6e19b29cff92",
+            "rust128.json": "15bbd40078a81d2ba9aad50a454e9b1d5ed2cd8a3936eb203dac5f56f5c3e010",
+            "rust32.gz": "5f589b2a8241e4938147db376c39b7dda3e1d2b9e6a95fd2d3d5f6088990c5f9",
+            "rust32.json": "905f5ad0dba77ae11d04373a484aabdcb4814f3fbaa8930328fff49aadbed365",
+            "rust64.gz": "319405963e1e6df7215431a74dc0af178e60b672ddcee885da38edd7232d1826",
+            "rust64.json": "99c332f10d63d40c17516e7e8c9acd3387953d1effa2237eb91888661271e3fa",
+            "validation.json": "b879a1896c849d5482aebc86c1d906ff975367a945b3411ad67ebf01ce8b445a"
+          },
+          "native_source": "f0d4c8f9973a205399cbc7182f2f5b8af7a06f8e",
+          "source": "3ebd0720999496bec70e77f0242c407ee75014e2"
+        },
+        "poisson_power": 3.814697265625,
+        "power_passed": false,
+        "powers": {
+          "gadget_force": [
+            {
+              "candidate_power": 2744.382590898029,
+              "coherence": 0.999999980885454,
+              "cross_power": 2744.321802422322,
+              "modes": 13,
+              "passed": true,
+              "reference_power": 2744.2611202036983,
+              "relative_difference": 4.42635336106445e-05,
+              "resolved": true
+            },
+            {
+              "candidate_power": 897.1808688029588,
+              "coherence": 0.9999989726609528,
+              "cross_power": 897.0626230715856,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 896.9462358594789,
+              "relative_difference": 0.0002615908669878486,
+              "resolved": true
+            },
+            {
+              "candidate_power": 475.7243692602071,
+              "coherence": 0.9999871802507333,
+              "cross_power": 475.54379613199603,
+              "modes": 322,
+              "passed": true,
+              "reference_power": 475.37547985564186,
+              "relative_difference": 0.0007339238546153481,
+              "resolved": true
+            },
+            {
+              "candidate_power": 335.76497935475896,
+              "coherence": 0.9999526320838658,
+              "cross_power": 335.5370319647915,
+              "modes": 607,
+              "passed": true,
+              "reference_power": 335.3410073829789,
+              "relative_difference": 0.0012643010023998258,
+              "resolved": true
+            }
+          ],
+          "gadget_time": [
+            {
+              "candidate_power": 2743.972136339605,
+              "coherence": 0.9999999664382399,
+              "cross_power": 2744.1772638452853,
+              "modes": 13,
+              "passed": true,
+              "reference_power": 2744.382590898029,
+              "relative_difference": 0.00014956171190738665,
+              "resolved": true
+            },
+            {
+              "candidate_power": 896.5104581041919,
+              "coherence": 0.9999981530565614,
+              "cross_power": 896.8439443872409,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 897.1808688029588,
+              "relative_difference": 0.000747241411490851,
+              "resolved": true
+            },
+            {
+              "candidate_power": 475.55767081775,
+              "coherence": 0.9999784124462601,
+              "cross_power": 475.63074481018134,
+              "modes": 322,
+              "passed": true,
+              "reference_power": 475.7243692602071,
+              "relative_difference": 0.00035040971879640725,
+              "resolved": true
+            },
+            {
+              "candidate_power": 335.12923032332935,
+              "coherence": 0.9999342128302395,
+              "cross_power": 335.4248861220486,
+              "modes": 607,
+              "passed": true,
+              "reference_power": 335.76497935475896,
+              "relative_difference": 0.0018934346061084684,
+              "resolved": true
+            }
+          ],
+          "matched": [
+            {
+              "candidate_power": 3071.977183822863,
+              "coherence": 0.9934805260757843,
+              "cross_power": 2884.5699029791535,
+              "modes": 13,
+              "passed": false,
+              "reference_power": 2744.2611202036983,
+              "relative_difference": 0.11941868840631287,
+              "resolved": true
+            },
+            {
+              "candidate_power": 849.3065667868175,
+              "coherence": 0.924692026450072,
+              "cross_power": 807.0725187362877,
+              "modes": 112,
+              "passed": false,
+              "reference_power": 896.9462358594789,
+              "relative_difference": 0.05311318244957208,
+              "resolved": true
+            },
+            {
+              "candidate_power": 493.4485296281756,
+              "coherence": 0.8520546925134052,
+              "cross_power": 412.6736987957874,
+              "modes": 322,
+              "passed": false,
+              "reference_power": 475.37547985564186,
+              "relative_difference": 0.03801847284597426,
+              "resolved": true
+            },
+            {
+              "candidate_power": 363.3436118472489,
+              "coherence": 0.7442616521767083,
+              "cross_power": 259.7931761640819,
+              "modes": 607,
+              "passed": false,
+              "reference_power": 335.3410073829789,
+              "relative_difference": 0.08350486176088046,
+              "resolved": true
+            }
+          ],
+          "rust_coarse": [
+            {
+              "candidate_power": 2615.0914532046136,
+              "coherence": 0.9948849463566236,
+              "cross_power": 2824.6708355107125,
+              "modes": 13,
+              "passed": null,
+              "reference_power": 3082.500042938428,
+              "relative_difference": 0.1516329548168479,
+              "resolved": true
+            },
+            {
+              "candidate_power": 851.4720882365823,
+              "coherence": 0.9207585206679363,
+              "cross_power": 808.3069118746498,
+              "modes": 112,
+              "passed": null,
+              "reference_power": 905.0877269975141,
+              "relative_difference": 0.05923805744089938,
+              "resolved": true
+            },
+            {
+              "candidate_power": 415.63113018284866,
+              "coherence": 0.8197864598122074,
+              "cross_power": 375.86888869195155,
+              "modes": 322,
+              "passed": null,
+              "reference_power": 505.7818141550391,
+              "relative_difference": 0.1782402637840914,
+              "resolved": true
+            },
+            {
+              "candidate_power": 266.02827686815783,
+              "coherence": 0.691373139429237,
+              "cross_power": 214.62624630321434,
+              "modes": 607,
+              "passed": null,
+              "reference_power": 362.2537193859276,
+              "relative_difference": 0.26562996421647733,
+              "resolved": true
+            }
+          ],
+          "rust_mesh": [
+            {
+              "candidate_power": 3082.500042938428,
+              "coherence": 0.9995271321501777,
+              "cross_power": 3075.7249892560744,
+              "modes": 13,
+              "passed": true,
+              "reference_power": 3071.869316117815,
+              "relative_difference": 0.0034606702716273308,
+              "resolved": true
+            },
+            {
+              "candidate_power": 905.0877269975141,
+              "coherence": 0.9932960734446233,
+              "cross_power": 870.8457692727267,
+              "modes": 112,
+              "passed": false,
+              "reference_power": 849.2476999643943,
+              "relative_difference": 0.06575234414583742,
+              "resolved": true
+            },
+            {
+              "candidate_power": 505.7818141550391,
+              "coherence": 0.9878150398638881,
+              "cross_power": 493.46183690590334,
+              "modes": 322,
+              "passed": false,
+              "reference_power": 493.3926367769207,
+              "relative_difference": 0.02511017890143341,
+              "resolved": true
+            },
+            {
+              "candidate_power": 362.2537193859276,
+              "coherence": 0.9756508312929246,
+              "cross_power": 353.9353363241482,
+              "modes": 607,
+              "passed": false,
+              "reference_power": 363.28390484641216,
+              "relative_difference": 0.0028357586084638564,
+              "resolved": true
+            }
+          ],
+          "rust_time": [
+            {
+              "candidate_power": 3071.869316117815,
+              "coherence": 0.9999999999693987,
+              "cross_power": 3071.9232494028747,
+              "modes": 13,
+              "passed": true,
+              "reference_power": 3071.977183822863,
+              "relative_difference": 3.5113446029577666e-05,
+              "resolved": true
+            },
+            {
+              "candidate_power": 849.2476999643943,
+              "coherence": 0.9999999994133386,
+              "cross_power": 849.2771323673306,
+              "modes": 112,
+              "passed": true,
+              "reference_power": 849.3065667868175,
+              "relative_difference": 6.931162989343154e-05,
+              "resolved": true
+            },
+            {
+              "candidate_power": 493.3926367769207,
+              "coherence": 0.9999999974929678,
+              "cross_power": 493.42058117411,
+              "modes": 322,
+              "passed": true,
+              "reference_power": 493.4485296281756,
+              "relative_difference": 0.00011326987091642149,
+              "resolved": true
+            },
+            {
+              "candidate_power": 363.28390484641216,
+              "coherence": 0.999999992413205,
+              "cross_power": 363.3137543639121,
+              "modes": 607,
+              "passed": true,
+              "reference_power": 363.3436118472489,
+              "relative_difference": 0.00016432654624964904,
+              "resolved": true
+            }
+          ]
+        },
+        "receipts": {
+          "gadget-base": {
+            "raw": {
+              "bytes": 1717104,
+              "sha256": "a7b528d9a75681c35e266633732efe9c6ff64e7ed3f932513a2074af5e5a3139"
+            },
+            "scale_factor": 0.9999999999999997,
+            "uuid": "b06e304b-ef1d-46fc-bd61-7c2e43a4a4b5"
+          },
+          "gadget-force": {
+            "raw": {
+              "bytes": 1717104,
+              "sha256": "5ce594aa6128318af006455258716f2be174a4acbfb93f59333c6e394ab13357"
+            },
+            "scale_factor": 0.9999999999999997,
+            "uuid": "0449bc2c-74d5-443f-9253-c5086dd0a8ad"
+          },
+          "gadget-time": {
+            "raw": {
+              "bytes": 1717104,
+              "sha256": "df80a79c462305b62164b89a1263b3c21ad4b1a886953be388810f27de4fdcfd"
+            },
+            "scale_factor": 0.9999999999999997,
+            "uuid": "140a69e7-dc8c-4580-b258-3dd697a0ddb9"
+          },
+          "rust128": {
+            "raw": {
+              "bytes": 7495739,
+              "sha256": "7e36c6a907dcd70ed660464eb529e7253622747acdacf6f12b9f70357f7962ca"
+            },
+            "scale_factor": 1.0,
+            "uuid": "a082ad17-0ad7-48a1-b2ef-c850fd6cdc13"
+          },
+          "rust128-half": {
+            "raw": {
+              "bytes": 7495758,
+              "sha256": "7bf0ca65238127aea48fc7a6a291785ac44b85cc6280121d9e30b384d4ad2e9b"
+            },
+            "scale_factor": 1.0,
+            "uuid": "79cff1aa-2150-41d8-b80c-1470c0553837"
+          },
+          "rust32": {
+            "raw": {
+              "bytes": 7496640,
+              "sha256": "a68501a72be59acbf4fc735db84fbd4730c8d72ddc2c317e52474fc37b28bd48"
+            },
+            "scale_factor": 1.0,
+            "uuid": "eca62647-f6b4-4d93-a4f0-8172632d5781"
+          },
+          "rust64": {
+            "raw": {
+              "bytes": 7496187,
+              "sha256": "c10cfdf587023e469cbe4c8e29d778dd7c7e18a0eb043e19cb6a0154d225cadb"
+            },
+            "scale_factor": 1.0,
+            "uuid": "a24a3326-5317-408d-be4a-eb647294f378"
+          }
+        },
+        "scale_factor": 1.0,
+        "schema": "openmhd-c1-matched-epoch-review-v1"
+      },
+      "workflow": {
+        "inputs": "2d19608e91f06059f6d26b3ecd1f987b03e9fe828ea002e100996effca440d2c",
+        "outputs": {
+          "review.json": {
+            "bytes": 54130,
+            "sha256": "8754dd856cad6f86e57a119eb48e7a352b8cf93a8f0ea63845ce981429d7f1f3"
+          }
+        },
+        "spec": "ad81a3305a8b32bc44fb48613f1440c70086f079f45f3f0408e252d811042cb0",
+        "uuid": "bd540bdc-55f1-44c4-94e7-4770c1057c19",
+        "workflow": "openmhd-c1-box32-review-a3-3ebd072099.1"
+      }
+    }
+  ],
+  "evidence": {
+    "bytes": 44873,
+    "members": {
+      "epoch-1/inputs.json": {
+        "bytes": 5068,
+        "sha256": "68013497cea775c6b3cce59f32bf345dda6b9a4cebd350ed8cb00f1e40d1cf8b"
+      },
+      "epoch-1/job.json": {
+        "bytes": 1812,
+        "sha256": "b659921d83f754ec8ab0a363d0f36a2dd239936b1998d0113cedd60b3c3279dd"
+      },
+      "epoch-1/outputs/review.json": {
+        "bytes": 24644,
+        "sha256": "a8a2b9c27f7aea1b61ec320b342cfe50ea91adb087334cf5319267edbb1dd76d"
+      },
+      "epoch-1/parts.json": {
+        "bytes": 4403,
+        "sha256": "22afd3c49b2f640ae81340a7f116812b1066dc1077e97be1f3adf630e5911d96"
+      },
+      "epoch-1/reana.yaml": {
+        "bytes": 1745,
+        "sha256": "36ac533e84827f215bdf2a1e86d2d9b356c87ff23da355edd38336f9fdcba865"
+      },
+      "epoch-1/result.json": {
+        "bytes": 420,
+        "sha256": "6331590d043be36fe6d0f3aae5594baa086fed605920879e66a0e4a6a06a5737"
+      },
+      "epoch-1/terminal.json": {
+        "bytes": 199,
+        "sha256": "d1d19507cab3332728f094a32f31557d549f5da5e30ae8368c380c6466f8ebda"
+      },
+      "epoch-1/verified-start.json": {
+        "bytes": 330,
+        "sha256": "866b909b19147999ba49874b6e3e29fc10378fcc2b66a9a52b27cda5a3fec18b"
+      },
+      "epoch-2/inputs.json": {
+        "bytes": 5068,
+        "sha256": "7d3b925573d0824637d259497dcb2a364dd65dfd631d8dbc216218014e009a69"
+      },
+      "epoch-2/job.json": {
+        "bytes": 1812,
+        "sha256": "6d4c3530f8416125409fec6b1c52ae4ed3a92b9cae1b6ef6d2fe3e4e5248e43b"
+      },
+      "epoch-2/outputs/review.json": {
+        "bytes": 43542,
+        "sha256": "90b9637de45e34cd25bbe86beceb030ca3d4c28f791356d27f37d6ac11504b4b"
+      },
+      "epoch-2/parts.json": {
+        "bytes": 4403,
+        "sha256": "5d0a3c917e01ca321910235a6c23e8b94186b74ccfccdd3bf4bd89fec0c1663d"
+      },
+      "epoch-2/reana.yaml": {
+        "bytes": 1745,
+        "sha256": "36ac533e84827f215bdf2a1e86d2d9b356c87ff23da355edd38336f9fdcba865"
+      },
+      "epoch-2/result.json": {
+        "bytes": 420,
+        "sha256": "1075a0c283b2d2f6274120e3cffd7d70655b8637149b6303fd4062d5930916e3"
+      },
+      "epoch-2/terminal.json": {
+        "bytes": 199,
+        "sha256": "d85f110b7bb8fb6c9cb2df234321895e22560c5e0580b919454f32bec23d5162"
+      },
+      "epoch-2/verified-start.json": {
+        "bytes": 330,
+        "sha256": "d218f61ee239481fa76dc575565222460b2ec6c9c40482263f379cf9344c5740"
+      },
+      "epoch-3/inputs.json": {
+        "bytes": 4228,
+        "sha256": "2d19608e91f06059f6d26b3ecd1f987b03e9fe828ea002e100996effca440d2c"
+      },
+      "epoch-3/job.json": {
+        "bytes": 1812,
+        "sha256": "76a20c21234f9f973cc516f5eff9d7f14d024d32ecdd4c7fad955f8fe3edcccd"
+      },
+      "epoch-3/outputs/review.json": {
+        "bytes": 54130,
+        "sha256": "8754dd856cad6f86e57a119eb48e7a352b8cf93a8f0ea63845ce981429d7f1f3"
+      },
+      "epoch-3/parts.json": {
+        "bytes": 3581,
+        "sha256": "bfd9ff46e4443e7402605350b9eb9355f60afbd39299e201f66f12bdcd79a122"
+      },
+      "epoch-3/reana.yaml": {
+        "bytes": 1583,
+        "sha256": "ad81a3305a8b32bc44fb48613f1440c70086f079f45f3f0408e252d811042cb0"
+      },
+      "epoch-3/result.json": {
+        "bytes": 420,
+        "sha256": "3504a7cee192cb25a8f8d1b5cccc3258e8f4209664815f4044b67462d9ee4a7f"
+      },
+      "epoch-3/terminal.json": {
+        "bytes": 199,
+        "sha256": "6e70c692a2d77a9ea966c1e7216a1399e23ea00e76ec0d0140e35b349108a8bb"
+      },
+      "epoch-3/verified-start.json": {
+        "bytes": 329,
+        "sha256": "756e548ddae0c56962aafe5e77591780463f4585e38e38190445960bd11f708a"
+      },
+      "native-summary.json": {
+        "bytes": 51918,
+        "sha256": "4df48e352e9319472c88339c19ea4f2f9996d26bb3f92061b9659dbf63ffaf87"
+      },
+      "review_matched_box.py": {
+        "bytes": 11226,
+        "sha256": "a169ee56d371ff40328d9a2be6186a977f3923f44f9ab60bf11765140306fdbb"
+      },
+      "test_review_matched_box.py": {
+        "bytes": 4144,
+        "sha256": "3a47fdde1e7e40d3997f9037307793ac44f4077c0ee58b84d5b47eddde8931c9"
+      },
+      "validation.json": {
+        "bytes": 3714,
+        "sha256": "b879a1896c849d5482aebc86c1d906ff975367a945b3411ad67ebf01ce8b445a"
+      }
+    },
+    "name": "independent-epoch-results.tar.gz",
+    "sha256": "57a12b39407fb27156c79701e035a260793e0c717ae3a4787641cd7ff4091722"
+  },
+  "matched_gate_passed": false,
+  "original_native": {
+    "gadget-base": {
+      "bytes": 4497723,
+      "members": {
+        "job.json": {
+          "bytes": 1936,
+          "sha256": "915f071001f234974ac2e729b85963fdd67c39fccab1def411bcce741ea3f9f1"
+        },
+        "native/inputs.json": {
+          "bytes": 2828,
+          "sha256": "b27d5c9a6d8a171c31750e5215195f00d807d441b47a1e7ba0d35891e649cc99"
+        },
+        "native/outputs/epochs.txt": {
+          "bytes": 48,
+          "sha256": "97853b1692509c6839b2120bdb744e7f0dec8afec2ca3ddc622704c4fbbf8516"
+        },
+        "native/outputs/native.log": {
+          "bytes": 11514781,
+          "sha256": "fe5f98cda6be855abf53fb83b677de272da43eec265c5b60eb38d27d74430d33"
+        },
+        "native/outputs/resolved-parameters.txt": {
+          "bytes": 2155,
+          "sha256": "55c0eba1b4a76d69a0590c179de46d96ff23bdb0a6db92105b044bc78e7a2e28"
+        },
+        "native/outputs/run.json": {
+          "bytes": 4920,
+          "sha256": "cb0ff396b7d16f3813033ea6a1094676b3006f5e3d9250668cca8d017fc48395"
+        },
+        "native/outputs/snapshot-01.gz": {
+          "bytes": 1244045,
+          "sha256": "64b2cad33df5fdded944430d690f7748300d140fbce08a615cebeb4bcca11faa"
+        },
+        "native/outputs/snapshot-02.gz": {
+          "bytes": 1247190,
+          "sha256": "54d902039fec6ca16451793158bc653a4d678d89544f2ac753a3ffbb9559519e"
+        },
+        "native/outputs/snapshot-03.gz": {
+          "bytes": 1249033,
+          "sha256": "245a013defdf6d59fab824dfc12d5fbad5f10dd2cfb262d5852ad70fde00682c"
+        },
+        "native/reana.yaml": {
+          "bytes": 1446,
+          "sha256": "c73636bfceae9dbf46b244de8b350be1e14826327d3c92f5c928fd37a076ffab"
+        },
+        "native/result.json": {
+          "bytes": 1240,
+          "sha256": "73410b9c9e6d8a6cac0ae4063b013fbecb51ea6d367404522aca054cc7da16f6"
+        },
+        "native/terminal.json": {
+          "bytes": 203,
+          "sha256": "a86da774aa29f109306f2a3452246610f957512010548e1fb9762a170ba6e229"
+        },
+        "native/verified-start.json": {
+          "bytes": 332,
+          "sha256": "78a504cfa65c109bbfad68bcb96082a8e06315d6204a34fc85b0b53dc37c3706"
+        },
+        "parts.json": {
+          "bytes": 2210,
+          "sha256": "e3601113983d0c937811cac8fca9c289479babd6884455dbda0b117c1dc8a36c"
+        }
+      },
+      "name": "gadget-base-original.tar.gz",
+      "sha256": "5bfdc48f250056f87d612b7bd2f7446db71a4c2f8a9b90540b419c75c9518c80"
+    },
+    "gadget-force": {
+      "bytes": 5171591,
+      "members": {
+        "job.json": {
+          "bytes": 1936,
+          "sha256": "447ff95d1c04faf899db2d64cb854e9350e5ab6881cb7366bca34b0ae7b9d1fa"
+        },
+        "native/inputs.json": {
+          "bytes": 2828,
+          "sha256": "a5e7908611d94715495620b34c8b6e5ceb66b07affbd256c39a27cc4dbbf2cd7"
+        },
+        "native/outputs/epochs.txt": {
+          "bytes": 48,
+          "sha256": "97853b1692509c6839b2120bdb744e7f0dec8afec2ca3ddc622704c4fbbf8516"
+        },
+        "native/outputs/native.log": {
+          "bytes": 22641093,
+          "sha256": "c3740c6dabb615c824777a2df18a7af174469ac0d9a002c828cb769d91f5f110"
+        },
+        "native/outputs/resolved-parameters.txt": {
+          "bytes": 2158,
+          "sha256": "0208369b7991554d2b1432622e3d4791763a1be7173d41032cbbe321a8afb61e"
+        },
+        "native/outputs/run.json": {
+          "bytes": 4924,
+          "sha256": "63f3f638acc4def7f89a0157365b4dbc0fd0709c71aa93ba21b392f545367d3f"
+        },
+        "native/outputs/snapshot-01.gz": {
+          "bytes": 1243735,
+          "sha256": "853bd3818adfaec5c832285b6784c5aaec618182e57bdb6d5c22464faaf6fcf5"
+        },
+        "native/outputs/snapshot-02.gz": {
+          "bytes": 1246913,
+          "sha256": "bfe5c20760b9fb1a162343b7e9aeb152f72b208ca0adf0ccbe4322929a1b0248"
+        },
+        "native/outputs/snapshot-03.gz": {
+          "bytes": 1248975,
+          "sha256": "25ed879426cbb4362b8f25b3a1b022d4e2b8e49ee8fb4945c0d4001154c35174"
+        },
+        "native/reana.yaml": {
+          "bytes": 1446,
+          "sha256": "c73636bfceae9dbf46b244de8b350be1e14826327d3c92f5c928fd37a076ffab"
+        },
+        "native/result.json": {
+          "bytes": 1241,
+          "sha256": "847653d0b791147d569a86bd9629f8d71f5bf23e144772952f7d6b5a166f3b21"
+        },
+        "native/terminal.json": {
+          "bytes": 205,
+          "sha256": "9090cfd33235149911885365fe0f47848e5b9e76b5dbb19add60640d87a25979"
+        },
+        "native/verified-start.json": {
+          "bytes": 332,
+          "sha256": "bd352420ab6bec1f6810c503e54a1b3adb77639823ccdc8f02f33911d3fdff93"
+        },
+        "parts.json": {
+          "bytes": 2210,
+          "sha256": "bb5cf83d4bd2e76d5ea1a106069cf67b1717ed967def851680992dd56cf05b9f"
+        }
+      },
+      "name": "gadget-force-original.tar.gz",
+      "sha256": "c2893265d96aec360c470c9e939ffe8187b474d5a1fb48b63a94fa899edb28d7"
+    },
+    "gadget-time": {
+      "bytes": 5229204,
+      "members": {
+        "job.json": {
+          "bytes": 1936,
+          "sha256": "d1df24ae8a92633d2a7b35fd779b297401e0c78b79b98ffee177f7e5d2a74789"
+        },
+        "native/inputs.json": {
+          "bytes": 2828,
+          "sha256": "2016dcdff0a566da26703dd221bc6f5be143a4ebb080e3ed36079e7d018459b4"
+        },
+        "native/outputs/epochs.txt": {
+          "bytes": 48,
+          "sha256": "97853b1692509c6839b2120bdb744e7f0dec8afec2ca3ddc622704c4fbbf8516"
+        },
+        "native/outputs/native.log": {
+          "bytes": 23194775,
+          "sha256": "7a69c56b294aa8a523e7e3683c33ad31bada51931c69ebebb53a944c581e5d35"
+        },
+        "native/outputs/resolved-parameters.txt": {
+          "bytes": 2158,
+          "sha256": "3293f3ff44070c37cfa93af53a66f69e6b1872eb0913db80a7827f3bdd55d8ca"
+        },
+        "native/outputs/run.json": {
+          "bytes": 4923,
+          "sha256": "a4ffa396532d958ce25f62f01c764ddb55be9c3cc727cbf9dd76e03f1903eaf0"
+        },
+        "native/outputs/snapshot-01.gz": {
+          "bytes": 1243920,
+          "sha256": "bf1a67a42db41fd33e07b3eab4db228486345028fbc4aafbb8068cecb28d3926"
+        },
+        "native/outputs/snapshot-02.gz": {
+          "bytes": 1247545,
+          "sha256": "08e9594aa33f09b7c254bd107c6cd599d19ba926ee41c8df4299f2d1aa98b0bb"
+        },
+        "native/outputs/snapshot-03.gz": {
+          "bytes": 1248639,
+          "sha256": "b76516f96434c9788269505630f68a0e440bdfff080ecaa3e18d58c2d2f28382"
+        },
+        "native/reana.yaml": {
+          "bytes": 1446,
+          "sha256": "c73636bfceae9dbf46b244de8b350be1e14826327d3c92f5c928fd37a076ffab"
+        },
+        "native/result.json": {
+          "bytes": 1240,
+          "sha256": "5d140c0813c1472c07c2b2542d4152afb729ad0329deeb7407cce74087eaa815"
+        },
+        "native/terminal.json": {
+          "bytes": 203,
+          "sha256": "a505bcee2e5427c4bc5db4e177614de61e3f5f4ede8cff6c5d5daf1a74b35316"
+        },
+        "native/verified-start.json": {
+          "bytes": 331,
+          "sha256": "2e5eed7f36fa1dae742cb7eac6034c8acb731c937371dbcd816fdbc281dcd1f7"
+        },
+        "parts.json": {
+          "bytes": 2210,
+          "sha256": "10b94ed4cb8f24c25c1957ff7362d417367c78380411fce83b2b822640c98032"
+        }
+      },
+      "name": "gadget-time-original.tar.gz",
+      "sha256": "83f931050b92d9d65c4378e89aab738cdc6b7f4c89e9ace8bc04363f1dd0b46d"
+    },
+    "rust128": {
+      "bytes": 8696177,
+      "members": {
+        "job.json": {
+          "bytes": 1205,
+          "sha256": "f30c061ca8e45c5821cdb030e468a80290fdda1e0ab671ff4114fa0d703bb06f"
+        },
+        "native/inputs.json": {
+          "bytes": 1287,
+          "sha256": "34441a25a05ff724ff91db0c98e4cf89daf7ea258c0561120855efe956aa6f02"
+        },
+        "native/outputs/epochs.txt": {
+          "bytes": 42,
+          "sha256": "4f1879a8ae3743ae26aaff40bcdd2aa9e545f038608ff370550f4f21765eeacf"
+        },
+        "native/outputs/native.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "native/outputs/resolved-parameters.txt": {
+          "bytes": 217,
+          "sha256": "04d077db7e5784de751c3ad3ca455474fde045b24ff181148b1e47f861747e48"
+        },
+        "native/outputs/run.json": {
+          "bytes": 3976,
+          "sha256": "e8b021fe599a65fc65e8ab9ebcd5daa6c6b27184c99cecebd25c4168786440e9"
+        },
+        "native/outputs/snapshot-01.gz": {
+          "bytes": 3188338,
+          "sha256": "8345f8e1e97df94502b640e4fc0cb3060aa551e1491399a5adfc77ed72566d57"
+        },
+        "native/outputs/snapshot-02.gz": {
+          "bytes": 3187886,
+          "sha256": "3f3a655998905dbc09b05404d2a5c01f2c5c644a92180e532ac689e31defb4fd"
+        },
+        "native/outputs/snapshot-03.gz": {
+          "bytes": 2339298,
+          "sha256": "a2357ca18a2ce7c846c63078e7b458f5f43346e4ad22699b10fd6e19b29cff92"
+        },
+        "native/reana.yaml": {
+          "bytes": 1149,
+          "sha256": "1d9930b239e0859ed1b7574803d5747ca9ee846fda58a23ea05f48a3c9507908"
+        },
+        "native/result.json": {
+          "bytes": 1228,
+          "sha256": "388b4aec6676045c7dd5d3a1503910238814ed2d6aa8b9c7ee9b3d965b3cb450"
+        },
+        "native/terminal.json": {
+          "bytes": 195,
+          "sha256": "34412eb4443e6603eda9badf2377d1394bcc0177e5935ed34bceba31201f23d4"
+        },
+        "native/verified-start.json": {
+          "bytes": 328,
+          "sha256": "709fdb1d61e4b6046491b2a62d16d13305f625538a2eeb0b70100a1e78db78a2"
+        },
+        "parts.json": {
+          "bytes": 703,
+          "sha256": "5485a9e57a081e32f0f13ed57aefd168cb2816691b2a5ebd450cebdc5dcd9d04"
+        }
+      },
+      "name": "rust128-original.tar.gz",
+      "sha256": "e67a7993cc82f35f24d81a54c5d86672d6c7e4a34c9ba41d7f6e86cdf6974dca"
+    },
+    "rust128-half": {
+      "bytes": 8696187,
+      "members": {
+        "job.json": {
+          "bytes": 1205,
+          "sha256": "9e043be80c89c08fdbde85db1edf9d81607222cba833b7c6f062ed155622c762"
+        },
+        "native/inputs.json": {
+          "bytes": 1287,
+          "sha256": "f8964bfe6e5fd409912de4364d28864017edea1f5d04510e1abc6a2464dde535"
+        },
+        "native/outputs/epochs.txt": {
+          "bytes": 42,
+          "sha256": "4f1879a8ae3743ae26aaff40bcdd2aa9e545f038608ff370550f4f21765eeacf"
+        },
+        "native/outputs/native.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "native/outputs/resolved-parameters.txt": {
+          "bytes": 217,
+          "sha256": "198da13312dbbdb6f3bbc6634a207c55a2a8b211501d4eae257eb587b1bbb9b8"
+        },
+        "native/outputs/run.json": {
+          "bytes": 3983,
+          "sha256": "53d90e97aaf16e17a4088d657b016cde29b0fd3b340f488f3d73163fa888d9b1"
+        },
+        "native/outputs/snapshot-01.gz": {
+          "bytes": 3188123,
+          "sha256": "3c0508ef311d6b49bdcf3622fb6ac86aa05605ec9f21e377a04bcb2de91ac7e4"
+        },
+        "native/outputs/snapshot-02.gz": {
+          "bytes": 3187831,
+          "sha256": "bcbd7213c7397353fa726bfd04736cb27738427fe30f30b83cd246384f02b92c"
+        },
+        "native/outputs/snapshot-03.gz": {
+          "bytes": 2339056,
+          "sha256": "c3068faac42d7e3fdec92dccf589d2c8f810f09a5db44f6c0a812b243c6e34ef"
+        },
+        "native/reana.yaml": {
+          "bytes": 1149,
+          "sha256": "325acefc14b53511add697dd7192489bd406e5edcc184a1052b486148c5b3b43"
+        },
+        "native/result.json": {
+          "bytes": 1233,
+          "sha256": "02407354faccb54b4779e4693a6d7e61237db1cfd19516f19706f625cac6997d"
+        },
+        "native/terminal.json": {
+          "bytes": 205,
+          "sha256": "8fcd67949e4fe3368ef5f74621b2515cfad35828d7e8dfcf83d4020e66bbff92"
+        },
+        "native/verified-start.json": {
+          "bytes": 332,
+          "sha256": "abd3f80eadf95dd97ab1923428842e00167abf783301d410e485335e66ebb9ec"
+        },
+        "parts.json": {
+          "bytes": 703,
+          "sha256": "99dd2d5fc7347daa8ca2dbd17132bfb647130812ca4db631dff6870b86d6fc8d"
+        }
+      },
+      "name": "rust128-half-original.tar.gz",
+      "sha256": "80dc00b82ead3e5ea0f0485ff6f8287ba92a14486aa52a344500d1807c68942b"
+    },
+    "rust32": {
+      "bytes": 8689189,
+      "members": {
+        "job.json": {
+          "bytes": 1205,
+          "sha256": "d7e37f5cb23eb3c18c688037946e184da9d6de33ef9ea335fa9aa21554a2f8f3"
+        },
+        "native/inputs.json": {
+          "bytes": 1287,
+          "sha256": "ce6d036aaf4bcc94c30c6e91b95bd24521005dcc8169dc3d0efa9ab71af57b33"
+        },
+        "native/outputs/epochs.txt": {
+          "bytes": 42,
+          "sha256": "4f1879a8ae3743ae26aaff40bcdd2aa9e545f038608ff370550f4f21765eeacf"
+        },
+        "native/outputs/native.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "native/outputs/resolved-parameters.txt": {
+          "bytes": 216,
+          "sha256": "5327e9ecdb984c80b7f1d7fe7adfb8751f975ba604fb7f8b29f0f7ab7101c982"
+        },
+        "native/outputs/run.json": {
+          "bytes": 3973,
+          "sha256": "6dc8c02fcd1533b7908e740c8a181932939ea7f531f3973658b2090a8a0c85b7"
+        },
+        "native/outputs/snapshot-01.gz": {
+          "bytes": 3185197,
+          "sha256": "f145ffcb25e7d605bc665af7c8942b4a4bba05991479b7aba259c7a2e9e04a85"
+        },
+        "native/outputs/snapshot-02.gz": {
+          "bytes": 3186248,
+          "sha256": "3544ecaff2192917a460f78ef05f2bdb4b061cf338fad42e4fd5c1c06be96ab6"
+        },
+        "native/outputs/snapshot-03.gz": {
+          "bytes": 2336624,
+          "sha256": "5f589b2a8241e4938147db376c39b7dda3e1d2b9e6a95fd2d3d5f6088990c5f9"
+        },
+        "native/reana.yaml": {
+          "bytes": 1149,
+          "sha256": "be769b992cc0276295fa528c4db197bf5499170bf16663b0f2dfb6ec6763dbd4"
+        },
+        "native/result.json": {
+          "bytes": 1227,
+          "sha256": "b48d3c87ee699c7039570230dc897d92717205be4421c5e3f54c4a675d38ee0c"
+        },
+        "native/terminal.json": {
+          "bytes": 193,
+          "sha256": "657272a63375050dd118d273b2f217ffed19558099d93f9e064114db36c5904d"
+        },
+        "native/verified-start.json": {
+          "bytes": 326,
+          "sha256": "22e919567b3e5719cf425dbec8642d83d5973ff52ce272f902f8060146f15d2c"
+        },
+        "parts.json": {
+          "bytes": 703,
+          "sha256": "69b118988a38e1dd75f4644cbb0e21ef653fa6fd50be00a07e8d6f63b181eefa"
+        }
+      },
+      "name": "rust32-original.tar.gz",
+      "sha256": "d3e8efa753c2e06ae61f7387774a578ea330b605552026e1feb35014bb3a9c63"
+    },
+    "rust64": {
+      "bytes": 8696069,
+      "members": {
+        "job.json": {
+          "bytes": 1205,
+          "sha256": "36a7c17167b368342f14b9b4454bbce762bc0a3eacf1789e84ed126707964af2"
+        },
+        "native/inputs.json": {
+          "bytes": 1287,
+          "sha256": "19d1be6032809b445900a44c8bbe8aed4da9407768633c14a7b30642fbd61c59"
+        },
+        "native/outputs/epochs.txt": {
+          "bytes": 42,
+          "sha256": "4f1879a8ae3743ae26aaff40bcdd2aa9e545f038608ff370550f4f21765eeacf"
+        },
+        "native/outputs/native.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "native/outputs/resolved-parameters.txt": {
+          "bytes": 216,
+          "sha256": "934a8b1b1c02463f98bba0f0d0dc92b753ad542961f47a667faf4a8f5fa30d09"
+        },
+        "native/outputs/run.json": {
+          "bytes": 3973,
+          "sha256": "da7e9bde82328d768603fcdcf6f73dbeb9159014bc23458303bad28254a6985a"
+        },
+        "native/outputs/snapshot-01.gz": {
+          "bytes": 3188245,
+          "sha256": "3ee4b30e8600ca951123db4a48cea8f8af09920703192216fb0eb773a41087b9"
+        },
+        "native/outputs/snapshot-02.gz": {
+          "bytes": 3186479,
+          "sha256": "ff6bc6ac90a88ec106d2f41b0a47f070bdc7b91eb741b20cec94d57eff2464e6"
+        },
+        "native/outputs/snapshot-03.gz": {
+          "bytes": 2339595,
+          "sha256": "319405963e1e6df7215431a74dc0af178e60b672ddcee885da38edd7232d1826"
+        },
+        "native/reana.yaml": {
+          "bytes": 1149,
+          "sha256": "ce2431a334e3fc79e45f8ae0302b530b3492282d9c3458161b88bfa0d4bb9f42"
+        },
+        "native/result.json": {
+          "bytes": 1227,
+          "sha256": "8b01cabdd540e92a4cd576b3177950275c0bf2e07af47e06c73de544db2db827"
+        },
+        "native/terminal.json": {
+          "bytes": 193,
+          "sha256": "ae64576162e0053f5058ee184f80a4b2946304e5a2c4d494646d48af5300276a"
+        },
+        "native/verified-start.json": {
+          "bytes": 327,
+          "sha256": "acc3c88269c507089b37521907922cc6de8ce8b3df343241405ac2cbe4aae4bb"
+        },
+        "parts.json": {
+          "bytes": 703,
+          "sha256": "536ccf26bfeec4f47551014903a89dfe36e57f23d29124c0ebdaa17d8811a2cb"
+        }
+      },
+      "name": "rust64-original.tar.gz",
+      "sha256": "76866fb97c6d0164e47f4906691e4400a10d7682e1de29c9d72976bb5fb34dec"
+    }
+  },
+  "physical_source": "f0d4c8f9973a205399cbc7182f2f5b8af7a06f8e",
+  "prerequisite": {
+    "imported": {
+      "inputs": "c4ad30edb82ac2fe7a0fa92574526da1f56c9cda3fb3e75119cd63a7bfe1767c",
+      "outputs": {
+        "import.json": {
+          "bytes": 692,
+          "sha256": "e52a9701ffcb22df2fc2e98ecd254881f31f25119f719e7acbe42b6d172ede18"
+        }
+      },
+      "spec": "10496357df125a5ec8ea2fadcffa9ff3c98f1526fdd9b37a78cca0f2a5f573d8",
+      "uuid": "5dac5b8d-de82-4773-b555-0c90c1260bc7",
+      "workflow": "openmhd-c1-review-import-3ebd072099.1"
+    },
+    "tests": {
+      "test_equal_but_low_signal_power_is_unresolved": {
+        "inputs": "fc5d9fadc0cdfe43bd6235a5dc113378d6f51c6d55efa625dd14311c6bd4fafd",
+        "outputs": {
+          "test.json": {
+            "bytes": 135,
+            "sha256": "f806880492c2138ad05e325f9ad8af84ffd540ce8c8e49c502ebaa18cbfcbb56"
+          },
+          "test.txt": {
+            "bytes": 244,
+            "sha256": "b40a555a87b61301238c73e2236cf5588869356f4b6da7bcde448ecdb06bb01a"
+          }
+        },
+        "spec": "36364802fc80e38e86157a6a4497639de916998d5d6a7fa4c281b4d1773f6239",
+        "uuid": "936a5d89-5e7f-4aae-87b6-57d7ed6694e2",
+        "workflow": "openmhd-c1-review-control-3ebd072099-1.1"
+      },
+      "test_exact_weighted_modes_and_translation_phase": {
+        "inputs": "c923fe07643cbc3b7f4f2ff8d7acbe6b452be82643ac28b65d561fdb20c5cced",
+        "outputs": {
+          "test.json": {
+            "bytes": 137,
+            "sha256": "b4b05b51aa7b1ebc689f6052b13a117d651c8a2817b982360031dfcb601a89c0"
+          },
+          "test.txt": {
+            "bytes": 248,
+            "sha256": "7bbca2f3e07d4ae24de114460083b0be16e5258a7ba512b365a7d3fe01fc0c20"
+          }
+        },
+        "spec": "44dadee8ba2d4f65580c3f65acbff3fc26436b75e00a9dd697986559b8cd1642",
+        "uuid": "ffc069fd-a0ac-4c9c-a259-dea4f15e1daa",
+        "workflow": "openmhd-c1-review-control-3ebd072099-2.1"
+      },
+      "test_halo_comparison_requires_resolved_counts_and_count_agreement": {
+        "inputs": "af8003c8a81abffaa9cedbd8857a8a216e4f9a29ce53946894df56e8eb1dec28",
+        "outputs": {
+          "test.json": {
+            "bytes": 155,
+            "sha256": "ce5f45d57ae7763f53830efc6a84c6f93a1e9fd49e348ccb08b53127cf1683c9"
+          },
+          "test.txt": {
+            "bytes": 284,
+            "sha256": "a36533e6155e0d684a29e5a130b7310b2f2165ab86bc875fa2db899b1b37ad98"
+          }
+        },
+        "spec": "f361a15c21f3eb43874b7dc8da3300e6b2ed2297259c3d529580940984559f9e",
+        "uuid": "d4ad224d-a6b7-44cb-a946-a17102742dd1",
+        "workflow": "openmhd-c1-review-control-3ebd072099-3.1"
+      },
+      "test_periodic_fof_counts_transitive_groups_and_mass": {
+        "inputs": "cf6f703179f807385695602117a83dc55da9e40ea8cf3ceca9c5a719139d2fb4",
+        "outputs": {
+          "test.json": {
+            "bytes": 141,
+            "sha256": "abc5a7dc05eeb00749a092d919d95a280adf7bb248111d20808f5e212d81fab7"
+          },
+          "test.txt": {
+            "bytes": 256,
+            "sha256": "93c321c9de5aa906c6d91856004e188f94c8347f8755c284945d131f33405a1a"
+          }
+        },
+        "spec": "bbf3ae7435194475541f052613b32967ebc1c9f51fb0637e8deebdeb9fdc6441",
+        "uuid": "e7a3e5d6-a6fc-4818-861c-69065b340b3d",
+        "workflow": "openmhd-c1-review-control-3ebd072099-4.1"
+      },
+      "test_power_match_still_detects_a_phase_reversal": {
+        "inputs": "ed3e53006097037c73afc770d6e760fce05cd92e44d4109595ee5d06a5951d88",
+        "outputs": {
+          "test.json": {
+            "bytes": 137,
+            "sha256": "0e817e276d9714a05218b52dd432c9bd5b1f1af3b991648fd2a6bfe4d0ce7f1a"
+          },
+          "test.txt": {
+            "bytes": 248,
+            "sha256": "b656982e77c525f23cae0d5b7e99160277f90c1a218528e4335663bda05c1791"
+          }
+        },
+        "spec": "711f8148ccd504a9e3226e7a8008189fac8e6efe403f921379fd0ae190866017",
+        "uuid": "730a46cc-5178-4e03-8c4f-659c259882d1",
+        "workflow": "openmhd-c1-review-control-3ebd072099-5.1"
+      },
+      "test_registered_mode_shell_counts_and_conjugate_exclusion": {
+        "inputs": "a172903dbef33a1aefe98d03c73fa4f80ce482ed8d728eb44616b9928ff9bed3",
+        "outputs": {
+          "test.json": {
+            "bytes": 147,
+            "sha256": "f2147e352f86e658116d0a82ae14eea54d2cd95646b64cba8fe62735d5e6f3e2"
+          },
+          "test.txt": {
+            "bytes": 268,
+            "sha256": "96428e7af47b2d17968b368bef15cd75b5ecbb70acfb1b6d6d534acf456fa05e"
+          }
+        },
+        "spec": "ee6a140d85b0e127a2f70b369e526c8375c57ba438aa14881e0f299b0cc48512",
+        "uuid": "0883822a-72fe-43b3-9d91-a79c769219a1",
+        "workflow": "openmhd-c1-review-control-3ebd072099-6.1"
+      }
+    }
+  },
+  "registered_haloes_passed": false,
+  "source": "3ebd0720999496bec70e77f0242c407ee75014e2"
+}
