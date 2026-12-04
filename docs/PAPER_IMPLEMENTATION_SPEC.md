@@ -415,6 +415,9 @@ area and canonical units.
 [Registered inputs and exact targets](../benchmarks/cosmology/c2_comoving_analytic.json) ·
 [Independent reference calculation](../benchmarks/cosmology/verify_c2_formalism.py).
 
+All three exact reference calculations passed on separate REANA workflows.
+[Terminal receipts and exact rational outputs](../tests/reference/c2_comoving_analytic/ea52c27b3c/verification.json).
+
 These fixtures establish analytic targets for the first C2 validations.
 The C1 matched-box and moving MHD prerequisites lead to live uniform
 expansion, periodic divergence and conservation checks, followed by

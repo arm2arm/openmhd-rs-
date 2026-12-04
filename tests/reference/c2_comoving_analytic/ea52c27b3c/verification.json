@@ -1,0 +1,229 @@
+{
+  "evidence": {
+    "bytes": 5675,
+    "members": {
+      "c2_comoving_analytic.json": {
+        "bytes": 2623,
+        "sha256": "dfc999ec249e35a018b2fdd507d8825206e0bd57b44e2bcd0a1e35183943fb8a"
+      },
+      "coordinator.py": {
+        "bytes": 3329,
+        "sha256": "e09eb4ff28bff0d252064bab62a19b29eaaf05f3be55fea52ad9391c8348c8ab"
+      },
+      "monatomic-expansion/inputs.json": {
+        "bytes": 489,
+        "sha256": "aaed09d35e2b8a1d9d9b28284b6bb844b4218eb6436f298f5dd5c7f5eb1bfca6"
+      },
+      "monatomic-expansion/outputs/reference.json": {
+        "bytes": 735,
+        "sha256": "a76c46c37c60a0907caa62a65904553910f4e85afa596512c7126d9e4364744e"
+      },
+      "monatomic-expansion/reana.yaml": {
+        "bytes": 886,
+        "sha256": "f4b9b84c27ad280c062b3c9d64dfcfb0bc8150d3d65bbdaa063143bb5593019b"
+      },
+      "monatomic-expansion/result.json": {
+        "bytes": 434,
+        "sha256": "2cf6361cf99a38c66beeef6caf84a5e5bb09ab3203caaef5782870a841bf8751"
+      },
+      "monatomic-expansion/terminal.json": {
+        "bytes": 225,
+        "sha256": "f178082e7b575fbc63d285ebd29793c922486d0baa5e0abab59dc1c754052b61"
+      },
+      "monatomic-expansion/verified-start.json": {
+        "bytes": 343,
+        "sha256": "8da0248534adf8c4a260554e557261e684c9b69a6bf5994b83980c454046c424"
+      },
+      "moving-face-flux/inputs.json": {
+        "bytes": 489,
+        "sha256": "9446045985bccce10784950b2fc5a22c04f50ad9b2ec9fe1e69b7f6d96f1c523"
+      },
+      "moving-face-flux/outputs/reference.json": {
+        "bytes": 700,
+        "sha256": "9f361bb6e22de667a1fc8ab4877c6f58cc15395b40a5fe4189ab6e3ea412ee77"
+      },
+      "moving-face-flux/reana.yaml": {
+        "bytes": 883,
+        "sha256": "d9c45835bebe60967307bc08f052dd5f0b4607698708ca61caa2322423aa95ea"
+      },
+      "moving-face-flux/result.json": {
+        "bytes": 431,
+        "sha256": "416e2b8066a6f243aedd0bc2ac6c4e2138147ff26d03c5f5bb975778335729f7"
+      },
+      "moving-face-flux/terminal.json": {
+        "bytes": 219,
+        "sha256": "3a9ead9f698601fcd5eb299658717f6be17767574566089285d4855a3fd1ca0f"
+      },
+      "moving-face-flux/verified-start.json": {
+        "bytes": 339,
+        "sha256": "b5d969e7abd0731379f36ddab2f2f871ad32c94f1805d6124012b5a5be9b917f"
+      },
+      "nonmonatomic-expansion/inputs.json": {
+        "bytes": 489,
+        "sha256": "ecc4a1fd84e945b21678a882fdd2f1a1865a2e44ab15c2abb7b391e1b2367922"
+      },
+      "nonmonatomic-expansion/outputs/reference.json": {
+        "bytes": 737,
+        "sha256": "b04915f15aa7350deab74fd870c60f3eddaf8d0d90c65847b70bfe02067bd4e5"
+      },
+      "nonmonatomic-expansion/reana.yaml": {
+        "bytes": 889,
+        "sha256": "944522806705ae6ab47edacf7992ddadd2fe6ed6c209fbe989940c195ae61e80"
+      },
+      "nonmonatomic-expansion/result.json": {
+        "bytes": 437,
+        "sha256": "2a8ef47806a805c8888825310f163e187253394c20bb8a0304d3a6dd877da75a"
+      },
+      "nonmonatomic-expansion/terminal.json": {
+        "bytes": 231,
+        "sha256": "98933266870830c5ba1c1f640dfeaac744f65b76840173c8c42069049b7b2931"
+      },
+      "nonmonatomic-expansion/verified-start.json": {
+        "bytes": 345,
+        "sha256": "d9553998ecb8b5d6d8045dfc3b0a6b47d709f00e4b8ddf5655bfbf30de050805"
+      },
+      "verify_c2_formalism.py": {
+        "bytes": 5463,
+        "sha256": "a69d730b43979868442efffa5d95d63c1b1e286e4fda764ee25d7c92b17ae874"
+      }
+    },
+    "name": "evidence.tar.gz",
+    "sha256": "5fd7bcf16ebbbe46a79fec21ddd4515b974040df336071ea14ae674318fdb611"
+  },
+  "passed": true,
+  "results": {
+    "monatomic-expansion": {
+      "report": {
+        "case": "monatomic-expansion",
+        "observed": {
+          "canonical_momentum": [
+            "1",
+            "-1/2",
+            "0"
+          ],
+          "comoving_density": "2",
+          "final_peculiar_velocity": [
+            "1",
+            "-1/2",
+            "0"
+          ],
+          "final_physical_density": "16",
+          "final_physical_field": [
+            "4",
+            "-2",
+            "0"
+          ],
+          "final_physical_pressure": "1",
+          "final_scaled_energy": "43/64",
+          "final_specific_thermal_energy": "3/32",
+          "initial_scaled_energy": "7/16"
+        },
+        "passed": true,
+        "registration_sha256": "dfc999ec249e35a018b2fdd507d8825206e0bd57b44e2bcd0a1e35183943fb8a",
+        "schema": "openmhd-c2-comoving-analytic-v1",
+        "source_sha256": "a69d730b43979868442efffa5d95d63c1b1e286e4fda764ee25d7c92b17ae874"
+      },
+      "workflow": {
+        "inputs": "aaed09d35e2b8a1d9d9b28284b6bb844b4218eb6436f298f5dd5c7f5eb1bfca6",
+        "outputs": {
+          "reference.json": {
+            "bytes": 735,
+            "sha256": "a76c46c37c60a0907caa62a65904553910f4e85afa596512c7126d9e4364744e"
+          }
+        },
+        "spec": "f4b9b84c27ad280c062b3c9d64dfcfb0bc8150d3d65bbdaa063143bb5593019b",
+        "uuid": "3b5fee49-61f8-4051-94d1-aa86167f506e",
+        "workflow": "openmhd-c2-analytic-monatomic-expansion-26b9722552.1"
+      }
+    },
+    "moving-face-flux": {
+      "report": {
+        "case": "moving-face-flux",
+        "observed": {
+          "canonical_momentum_flux": [
+            "3/4",
+            "-1/2",
+            "9/4"
+          ],
+          "canonical_momentum_source": [
+            "-4",
+            "4",
+            "-4"
+          ],
+          "comoving_field_flux": [
+            "-1/2",
+            "-25/4",
+            "9/4"
+          ],
+          "comoving_total_pressure": "7",
+          "mass_flux": "7/2",
+          "scaled_energy_flux": "-19/32",
+          "scaled_expansion_source": "6",
+          "scaled_gravitational_work": "4"
+        },
+        "passed": true,
+        "registration_sha256": "dfc999ec249e35a018b2fdd507d8825206e0bd57b44e2bcd0a1e35183943fb8a",
+        "schema": "openmhd-c2-comoving-analytic-v1",
+        "source_sha256": "a69d730b43979868442efffa5d95d63c1b1e286e4fda764ee25d7c92b17ae874"
+      },
+      "workflow": {
+        "inputs": "9446045985bccce10784950b2fc5a22c04f50ad9b2ec9fe1e69b7f6d96f1c523",
+        "outputs": {
+          "reference.json": {
+            "bytes": 700,
+            "sha256": "9f361bb6e22de667a1fc8ab4877c6f58cc15395b40a5fe4189ab6e3ea412ee77"
+          }
+        },
+        "spec": "d9c45835bebe60967307bc08f052dd5f0b4607698708ca61caa2322423aa95ea",
+        "uuid": "667e9ab1-c1ce-45a1-bdd9-e3bd34a6d8f6",
+        "workflow": "openmhd-c2-analytic-moving-face-flux-e59c3207ac.1"
+      }
+    },
+    "nonmonatomic-expansion": {
+      "report": {
+        "case": "nonmonatomic-expansion",
+        "observed": {
+          "canonical_momentum": [
+            "1",
+            "-1/2",
+            "0"
+          ],
+          "comoving_density": "2",
+          "final_peculiar_velocity": [
+            "1",
+            "-1/2",
+            "0"
+          ],
+          "final_physical_density": "16",
+          "final_physical_field": [
+            "4",
+            "-2",
+            "0"
+          ],
+          "final_physical_pressure": "2",
+          "final_scaled_energy": "13/16",
+          "final_specific_thermal_energy": "3/8",
+          "initial_scaled_energy": "7/16"
+        },
+        "passed": true,
+        "registration_sha256": "dfc999ec249e35a018b2fdd507d8825206e0bd57b44e2bcd0a1e35183943fb8a",
+        "schema": "openmhd-c2-comoving-analytic-v1",
+        "source_sha256": "a69d730b43979868442efffa5d95d63c1b1e286e4fda764ee25d7c92b17ae874"
+      },
+      "workflow": {
+        "inputs": "ecc4a1fd84e945b21678a882fdd2f1a1865a2e44ab15c2abb7b391e1b2367922",
+        "outputs": {
+          "reference.json": {
+            "bytes": 737,
+            "sha256": "b04915f15aa7350deab74fd870c60f3eddaf8d0d90c65847b70bfe02067bd4e5"
+          }
+        },
+        "spec": "944522806705ae6ab47edacf7992ddadd2fe6ed6c209fbe989940c195ae61e80",
+        "uuid": "260801d4-9725-47fc-86cb-d42462e6ef88",
+        "workflow": "openmhd-c2-analytic-nonmonatomic-expansion-ef06308b6c.1"
+      }
+    }
+  },
+  "solver_executed": false,
+  "source": "ea52c27b3cce8b9ffe232544a91f35c4c69bbd85"
+}
