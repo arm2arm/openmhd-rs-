@@ -1,0 +1,132 @@
+{
+  "all_exact": true,
+  "original": "8aa6f605b0f78c9a1510751027aa143c2df1b0ca",
+  "original_cases": {
+    "bytes": 22339,
+    "sha256": "853e2cd6045798b3499b7ba8dc88f7e40e7ebdee8f2d7e77064dcf83c88389dc"
+  },
+  "repaired": "f16e8b317749785ba08d92f1e5e8c6416478c922",
+  "repaired_cases": {
+    "bytes": 22469,
+    "sha256": "1256384634206b7f8518e32b9d341f23d2f2b86415ffe9ba7656242b5e2efe8b"
+  },
+  "rows": {
+    "boost-1": {
+      "original": "a81e1508-9aa3-4b1f-a8e0-4cfc1f322356",
+      "original_raw": {
+        "bytes": 203289,
+        "sha256": "b92f54da4f586603ccd2c1a70444b673582b02ab656b34acb58eda94cb5eaaf9"
+      },
+      "repaired": "24cdb74c-275a-4525-9207-24fc06d1857e",
+      "repaired_raw": {
+        "bytes": 419086,
+        "sha256": "c816224d909dbff65732e8765dd57e470e88307df4d5d710f4399f12307b3b21"
+      },
+      "same_prefix": true
+    },
+    "boost-2": {
+      "original": "03d6d27a-c171-41ac-8769-8315f6026802",
+      "original_raw": {
+        "bytes": 203289,
+        "sha256": "a67822ab4cc5464e96291c8f9d175ae953bd70cb95dde404005d76df8d4a81a5"
+      },
+      "repaired": "4eda427d-d840-4afd-951a-a7821d800895",
+      "repaired_raw": {
+        "bytes": 419086,
+        "sha256": "911d83b831ec2c2ab86ed11dcfd714683d278c25f12573f4bbcfe0dfc37b3ac9"
+      },
+      "same_prefix": true
+    },
+    "heun-1": {
+      "original": "e72968e5-546d-456c-aeb3-9b1032e4aa50",
+      "original_raw": {
+        "bytes": 176645,
+        "sha256": "15dd2fbd0c7689b38ac2cd52de570483e0cd5c2bd95a38d4990fdcafa4f64d7c"
+      },
+      "repaired": "e31594ca-0277-43a6-9577-e57f762f1135",
+      "repaired_raw": {
+        "bytes": 369670,
+        "sha256": "2613eaad5c641ceba51fa9dae907c93a6a1dd5b17bc43228a92551ed094a1919"
+      },
+      "same_prefix": true
+    },
+    "heun-16": {
+      "original": "7378067d-48a2-4cb9-b726-706a53c48368",
+      "original_raw": {
+        "bytes": 252706,
+        "sha256": "8ec8fd34e76e66e097ae0693064be1cd127ed56bb8a17929a58c24911783cb46"
+      },
+      "repaired": "86c639b4-61ba-4e15-83d2-5c71a5e62190",
+      "repaired_raw": {
+        "bytes": 617159,
+        "sha256": "dbc93d69b37c73a312e64f5137cf59cdca3742ac387746e15879f3284e5486d5"
+      },
+      "same_prefix": true
+    },
+    "heun-2": {
+      "original": "51cc54d0-7ba2-489b-894b-c970ddbbacd2",
+      "original_raw": {
+        "bytes": 176645,
+        "sha256": "813788fab72e8f008c21e5a136a98bd840779cc6382bbf3447503fc5c9dec3a6"
+      },
+      "repaired": "92d7cae9-2a3a-465b-a5aa-ad3032268158",
+      "repaired_raw": {
+        "bytes": 386142,
+        "sha256": "dc1e23064c75d0ea116fa04500e296767c8d4f09021011aa5762ca84a4ca5f6d"
+      },
+      "same_prefix": true
+    },
+    "heun-4": {
+      "original": "d8dd6c1c-0f71-4e74-bc65-25b8dcf4fe81",
+      "original_raw": {
+        "bytes": 203289,
+        "sha256": "d7f7e4fa7db41b7d7c98a27673ac0742ae648fd04c507b5ab59b8142eaf8013c"
+      },
+      "repaired": "ecd95820-b7cf-4cad-bc17-4e48e7016ab5",
+      "repaired_raw": {
+        "bytes": 419086,
+        "sha256": "2a65f249cd45fb3a8e9d2b2617a9566b3464ca847351160697a3567b7c7e54d4"
+      },
+      "same_prefix": true
+    },
+    "heun-8": {
+      "original": "bedf8152-a084-4d6c-a9d4-e11faa3393bd",
+      "original_raw": {
+        "bytes": 219761,
+        "sha256": "52b988f68e7e57d0156b0b8ae3874e0c1f2456d4f578fc488865ee2221b07603"
+      },
+      "repaired": "b4a560d8-54d8-4011-86e6-131e9b6935e4",
+      "repaired_raw": {
+        "bytes": 484974,
+        "sha256": "d571cf5ec9f9e184d24b958c6505469f8608efa453dd42fbe8aaf56e691857c5"
+      },
+      "same_prefix": true
+    },
+    "rk4-32": {
+      "original": "e6ad850c-abde-49c6-bd20-34bb42f8f778",
+      "original_raw": {
+        "bytes": 207945,
+        "sha256": "f4a1d7823240df62680a1d6126b924c64017c1004f3399b63ff45401b23ecb45"
+      },
+      "repaired": "462d89c7-d4a1-4556-ae31-8848f19f1486",
+      "repaired_raw": {
+        "bytes": 397051,
+        "sha256": "ca6f54400d483fa04977b1a5de28e2803f9326a3f231c7635395ab5413286e25"
+      },
+      "same_prefix": true
+    },
+    "rk4-64": {
+      "original": "c6d8f355-a686-47f6-8307-92ced9fd4343",
+      "original_raw": {
+        "bytes": 208837,
+        "sha256": "3b28dc587291b00ae97279d32e53cd65943663ca81719549de1dc7682e5196b3"
+      },
+      "repaired": "848516ab-1c5a-42ee-b548-94a9ad8e7712",
+      "repaired_raw": {
+        "bytes": 400221,
+        "sha256": "0fc19472436dfc526bbd2b55201005d86ec51e7e84aa0c1433898c0998cbbfb4"
+      },
+      "same_prefix": true
+    }
+  }
+}
