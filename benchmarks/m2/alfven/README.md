@@ -1743,6 +1743,13 @@ exports the actual rounded owner cloud, oriented face rates and
 shared-face magnetic curl and geometry derivative. Validate the
 rounding and the two boost cases at the original first-node time.
 
+All three split-translation controls passed on REANA. Both 512-cell
+diagnostics passed the independent position and winding check at the
+original first-node time. They exported 3,107 and 3,115 oriented faces,
+with maximum cell volume-rate residual $9.40\times10^{-17}$ and maximum
+volume-weighted mean curl derivative $1.10\times10^{-19}$. Both measured
+unit total volume. [Two geometry diagnostics and three native controls](../../../tests/reference/m2c_oblique_wave/c02-b01-split-geometry-d699d0c3b3/verification.json)
+
 The `geometry-split-boost-clock WAVE CATALOG THREADS CAP_COUNT BOOST`
 diagnostic certifies the relative affine path using the deformation
 velocities. Each candidate knot checks both oriented face incidences
