@@ -16,6 +16,7 @@ const WIDE_CENTER_COMPACT_JUMP_FORMAT: u64 = 0x4d32_4333_0000_0007;
 const REFINED_CORRECTION_FORMAT: u64 = 0x4d32_4333_0000_0008;
 const PERIODIC_CUBIC_FORMAT: u64 = 0x4d32_4333_0000_0009;
 const DIRECTIONAL_UPWIND_FORMAT: u64 = 0x4d32_4333_0000_000a;
+const SPLIT_TRANSLATED_METRIC_FORMAT: u64 = 0x4d32_4333_0000_000c;
 const RECORD_BYTES: usize = 20 * 8;
 
 const CELL_AVERAGE_FORMATS: [(u64, FaceReconstruction3); 4] = [
@@ -158,7 +159,10 @@ impl PeriodicMhd3 {
         let low_dissipation = self.methods.induction == InductionTransport3::LowDissipationPoint;
         let face_format = cell_average_format(self.methods.face);
         let refine = self.methods.correction == InductionCorrection3::RefineResidual;
-        let format = if self.methods.induction == InductionTransport3::DirectionalUpwind {
+        let format = if let Some(translation) = self.epoch.translation {
+            w.floats(&translation);
+            SPLIT_TRANSLATED_METRIC_FORMAT
+        } else if self.methods.induction == InductionTransport3::DirectionalUpwind {
             w.u64(face_format.unwrap_or(FORMAT));
             w.u64(match self.methods.magnetic {
                 MagneticReconstruction3::Topological => FORMAT,
@@ -228,8 +232,13 @@ impl PeriodicMhd3 {
                 .ok()
                 .map(|payload| (payload, face))
         });
-        let (mut r, methods) = if let Ok(payload) = mhd_io::unseal(bytes, DIRECTIONAL_UPWIND_FORMAT)
-        {
+        let mut translation = None;
+        let translated = mhd_io::unseal(bytes, SPLIT_TRANSLATED_METRIC_FORMAT);
+        let (mut r, methods) = if let Ok(payload) = translated {
+            let mut reader = Decoder::new(payload);
+            translation = Some(reader.floats()?);
+            (reader, SPLIT_TRANSLATED_METRIC)
+        } else if let Ok(payload) = mhd_io::unseal(bytes, DIRECTIONAL_UPWIND_FORMAT) {
             let mut reader = Decoder::new(payload);
             let face = get_face(&mut reader)?;
             let magnetic = match reader.u64()? {
@@ -364,14 +373,14 @@ impl PeriodicMhd3 {
             .try_into()
             .map_err(|_| "invalid 3D restart witness length")?;
         r.finish()?;
-        let restored = Self::assemble(
+        let restored = Self::assemble_integrals(
             domain,
             &sites,
-            velocity,
+            (velocity, translation),
             model,
             methods,
-            |c| Ok(states[&c.generator.id]),
             Some(saved),
+            |geometry, owner| Ok(states[&geometry.cell(owner)?.generator.id]),
         )?;
         if restored.derived_witness() != expected {
             return Err("3D restart derived-state mismatch".into());

@@ -94,6 +94,18 @@ pub struct EventStep3 {
     pub predictor: PredictorState3,
 }
 
+fn event_cloud(
+    base: &ValidatedGeometry3,
+    velocity: &BTreeMap<CellId, Vec3>,
+    elapsed: f64,
+    translation: Option<Vec3>,
+) -> std::result::Result<Vec<Generator3>, GeometryError3> {
+    match translation {
+        Some(shift) => frozen_translated_periodic_cloud3(base, velocity, shift, elapsed),
+        None => frozen_periodic_cloud3(base, velocity, elapsed),
+    }
+}
+
 impl PeriodicMhd3 {
     /// Find a compulsory physical node for every paired positive face component.
     /// Search uses geometry and the immutable clock before any fluid trial.
@@ -106,7 +118,7 @@ impl PeriodicMhd3 {
         Self::plan_event_geometry_using(
             self.geometry(),
             &self.velocity,
-            None,
+            self.epoch.translation,
             clock,
             limits,
             |domain, sites| {
@@ -130,7 +142,18 @@ impl PeriodicMhd3 {
         limits: CertifiedEventLimits3,
     ) -> Result<CertifiedEventPlan3> {
         self.check_event_start(clock)?;
-        Self::plan_indexed_event_geometry(self.geometry(), &self.velocity, clock, limits)
+        match self.epoch.translation {
+            Some(shift) => Self::plan_translated_indexed_event_geometry(
+                self.geometry(),
+                &self.velocity,
+                shift,
+                clock,
+                limits,
+            ),
+            None => {
+                Self::plan_indexed_event_geometry(self.geometry(), &self.velocity, clock, limits)
+            }
+        }
     }
 
     fn check_event_start(&self, clock: DyadicClock3) -> Result<()> {
@@ -205,12 +228,7 @@ impl PeriodicMhd3 {
                     if !below_limit {
                         return Err(GeometryError3::ResourceLimit("materialized event clouds"));
                     }
-                    let catalog = match translation {
-                        Some(shift) => {
-                            frozen_translated_periodic_cloud3(base, velocity, shift, t.elapsed_arg)?
-                        }
-                        None => frozen_periodic_cloud3(base, velocity, t.elapsed_arg)?,
-                    };
+                    let catalog = event_cloud(base, velocity, t.elapsed_arg, translation)?;
                     entry.insert(build(base.domain(), &catalog)?)
                 }
             };
@@ -244,10 +262,10 @@ impl PeriodicMhd3 {
         if self.geometry().epoch() != plan.epoch {
             return Err("event plan belongs to a different geometry epoch".into());
         }
-        if plan.translation.is_some() {
-            return Err(
-                "translated event plan requires a matching translated fluid trajectory".into(),
-            );
+        if plan.translation.map(|v| v.map(f64::to_bits))
+            != self.epoch.translation.map(|v| v.map(f64::to_bits))
+        {
+            return Err("event plan belongs to a different translation".into());
         }
         if !self
             .velocity
@@ -258,7 +276,7 @@ impl PeriodicMhd3 {
             return Err("event plan belongs to a different prescribed velocity".into());
         }
         let ticks = plan.refinement_ticks(level)?;
-        let mut branch = self.event_branch(plan.clock, level, &ticks)?;
+        let mut branch = self.start_event_branch(plan.clock, level, &ticks)?;
         branch.required = Some(&plan.required);
         Ok(branch)
     }
@@ -266,6 +284,18 @@ impl PeriodicMhd3 {
     /// Start a private dyadic trial from this accepted state. The finest-branch
     /// decision needs separate coverage, physical exchange and convergence checks.
     pub fn event_branch(
+        &self,
+        clock: DyadicClock3,
+        level: u8,
+        witnesses: &[u32],
+    ) -> Result<FrozenEventBranch3<'_>> {
+        if self.epoch.translation.is_some() {
+            return Err("split translation requires a certified event plan".into());
+        }
+        self.start_event_branch(clock, level, witnesses)
+    }
+
+    fn start_event_branch(
         &self,
         clock: DyadicClock3,
         level: u8,
@@ -281,7 +311,7 @@ impl PeriodicMhd3 {
         }
         self.check_event_start(clock)?;
         let knots = clock.branch(level, witnesses)?;
-        let sites = frozen_periodic_cloud3(original, &self.velocity, 0.)?;
+        let sites = event_cloud(original, &self.velocity, 0., self.epoch.translation)?;
         if !original.cells().iter().zip(&sites).all(|(c, s)| {
             c.generator.id == s.id
                 && c.generator.winding == s.winding
@@ -339,16 +369,18 @@ impl FrozenEventBranch3<'_> {
         let end = if let Some(parent) = shared {
             Arc::clone(&parent.trial.epoch)
         } else {
-            let sites = frozen_periodic_cloud3(
+            let sites = event_cloud(
                 self.base.geometry(),
                 &self.base.velocity,
                 interval.end.elapsed_arg,
+                self.base.epoch.translation,
             )?;
-            Arc::new(Epoch::new(
+            Arc::new(Epoch::new_with_translation(
                 self.base.geometry().domain(),
                 &sites,
                 &self.base.velocity,
                 self.trial.methods,
+                self.base.epoch.translation,
             )?)
         };
         let parent_epoch = self.base.geometry().epoch();
@@ -399,8 +431,22 @@ impl FrozenEventBranch3<'_> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::benchmarks::oblique3::ObliqueWave3;
     use moving_mesh::parallel::partition::EntityId;
     use moving_mesh::three_d::{Boundary3, Image3};
+
+    fn limits() -> CertifiedEventLimits3 {
+        CertifiedEventLimits3 {
+            max_owner_images: 100_000,
+            topology: FaceTopologyLimits3 {
+                fraction_bits: 60,
+                max_minors: 120_000,
+                max_root_occurrences: 100_000,
+                max_basis_checks: 50_000_000,
+            },
+            max_candidate_clouds: 64,
+        }
+    }
 
     #[test]
     fn split_translation_keeps_lifted_face_witnesses_across_a_seam() {
@@ -419,16 +465,7 @@ mod tests {
         let geometry = HalfSpaceOracle3::build_indexed_periodic(domain, &sites).unwrap();
         let velocities = sites.iter().map(|site| (site.id, [0.; 3])).collect();
         let clock = DyadicClock3::new(0., 0.25, 1.).unwrap();
-        let limits = CertifiedEventLimits3 {
-            max_owner_images: 100_000,
-            topology: FaceTopologyLimits3 {
-                fraction_bits: 60,
-                max_minors: 120_000,
-                max_root_occurrences: 100_000,
-                max_basis_checks: 50_000_000,
-            },
-            max_candidate_clouds: 8,
-        };
+        let limits = limits();
         let fixed =
             PeriodicMhd3::plan_indexed_event_geometry(&geometry, &velocities, clock, limits)
                 .unwrap();
@@ -458,5 +495,61 @@ mod tests {
                     && a.root_bounds == b.root_bounds
                     && a.stage == b.stage)
         );
+    }
+
+    #[test]
+    fn split_metric_event_restarts_its_accepted_first_step() {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites: Vec<_> = (0..64)
+            .map(|i| Generator3 {
+                id: CellId::new(EntityId::new(1, i + 1)),
+                position: [i % 4, i / 4 % 4, i / 16].map(|x| (x as f64 + 0.5) / 4.),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        let velocity = sites
+            .iter()
+            .map(|site| (site.id, [0.125 * site.position[1], 0., 0.]))
+            .collect();
+        let translation = [2., -1., 0.5];
+        let wave = ObliqueWave3::Travelling;
+        let mut model = wave.model().unwrap();
+        model.reference_velocity = translation;
+        let sim = PeriodicMhd3::from_conserved_integrals_with_split_translation(
+            domain,
+            &sites,
+            velocity,
+            translation,
+            model,
+            |geometry, owner| Ok(wave.sample_boosted(geometry, owner, 0., translation)?.state),
+        )
+        .unwrap();
+        let clock = DyadicClock3::new(0., 1. / 1024., 1.).unwrap();
+        assert!(sim.event_branch(clock, 8, &[]).is_err());
+        let plan = sim
+            .plan_certified_event_indexed_witnesses(clock, limits())
+            .unwrap();
+        assert_eq!(plan.translation(), Some(translation));
+        let mut branch = sim.certified_event_branch(8, &plan).unwrap();
+        let step = branch.advance().unwrap().unwrap();
+        assert!(step.report.predictor.max_gcl_residual <= 1e-12);
+        assert!(step.report.corrector.max_gcl_residual <= 1e-12);
+        assert!(step.report.corrector.min_pressure > 0.);
+        let accepted = branch.state();
+        assert_eq!(
+            accepted.time().to_bits(),
+            step.interval.end.time_arg.to_bits()
+        );
+        let metadata = b"split metric first step";
+        let bytes = accepted.checkpoint_bytes(metadata).unwrap();
+        let (restored, got) = PeriodicMhd3::from_checkpoint(&bytes).unwrap();
+        assert_eq!(got, metadata);
+        assert_eq!(restored.prescribed_translation(), Some(translation));
+        assert_eq!(accepted.velocity, restored.velocity);
+        assert_eq!(bytes, restored.checkpoint_bytes(metadata).unwrap());
     }
 }

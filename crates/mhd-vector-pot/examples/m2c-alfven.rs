@@ -27,6 +27,7 @@ mod cubic_affine;
 
 const PATH_IMAGE_BUDGET: usize = 100_000;
 const METRIC_WINDOW_CHECKPOINT: &str = "m2c-oblique-metric-window-v1";
+const SPLIT_METRIC_WINDOW_CHECKPOINT: &str = "m2c-oblique-metric-split-boost-window-v1";
 const RESIDUAL_SEGMENT_CHECKPOINT: &str = "m2c-oblique-residual-segment-v1";
 
 fn words(out: &mut impl Write, values: impl IntoIterator<Item = f64>) -> io::Result<()> {
@@ -148,11 +149,13 @@ enum Selection<'a> {
         translation: Vec3,
     },
     MetricEvent(u32, u8, bool, MagneticReconstruction3),
+    MetricSplitBoostStep(u32, u8, Vec3),
     CubicAffine(cubic_affine::AffineCase),
     MetricCheckpoint {
         cap: u32,
         level: u8,
         boost: Vec3,
+        split: bool,
         from: Option<&'a str>,
         output: &'a str,
     },
@@ -202,10 +205,15 @@ fn checkpoint_identity(profile: &str, wave: ObliqueWave3, cap: u32, catalog: &st
     ])
 }
 
-fn restore_window(state: &[u8], case: &[u8; 32]) -> Result<(PeriodicMhd3, u64)> {
+fn restore_window(
+    state: &[u8],
+    case: &[u8; 32],
+    tag: &str,
+    translation: Option<Vec3>,
+) -> Result<(PeriodicMhd3, u64)> {
     let (sim, metadata) = PeriodicMhd3::from_checkpoint(state)?;
     let mut r = mhd_io::Decoder::new(&metadata);
-    if r.string()? != METRIC_WINDOW_CHECKPOINT || r.bytes()? != case {
+    if r.string()? != tag || r.bytes()? != case {
         return Err("checkpoint belongs to a different metric wave case".into());
     }
     let window = r.u64()?;
@@ -219,6 +227,8 @@ fn restore_window(state: &[u8], case: &[u8; 32]) -> Result<(PeriodicMhd3, u64)> 
         || sim.magnetic_reconstruction() != MagneticReconstruction3::PeriodicMetric
         || sim.face_reconstruction() != FaceReconstruction3::LimitedLinear
         || sim.induction_transport() != InductionTransport3::LinearUpwind
+        || sim.prescribed_translation().map(|v| v.map(f64::to_bits))
+            != translation.map(|v| v.map(f64::to_bits))
     {
         return Err("checkpoint is not a complete finest metric window before the end time".into());
     }
@@ -538,6 +548,7 @@ fn metric_event(
     full_window: bool,
     checkpoint: Option<WindowCheckpoint<'_>>,
 ) -> Result<()> {
+    let translation = sim.prescribed_translation();
     let cfl = sim.timestep_limit();
     let cap = ObliqueWave3::end_time() / f64::from(cap_count);
     let limit = cap.min(cfl);
@@ -553,6 +564,12 @@ fn metric_event(
         } else {
             "m2c-oblique-shared-face-cubic-event-step-v1"
         }
+    } else if translation.is_some() {
+        if checkpoint.is_some() {
+            "m2c-oblique-metric-split-boost-checkpoint-v1"
+        } else {
+            "m2c-oblique-metric-split-boost-step-v1"
+        }
     } else if checkpoint.is_some() {
         "m2c-oblique-metric-event-checkpoint-v1"
     } else if full_window {
@@ -566,7 +583,12 @@ fn metric_event(
         sim.cells().len(),
         moving_mesh::parallel::team_size()
     )?;
-    let boost = checkpoint.as_ref().map_or([0.; 3], |record| record.boost);
+    if let Some(shift) = translation {
+        write!(out, "SPLIT_TRANSLATION")?;
+        words(out, shift)?;
+    }
+    let boost =
+        translation.unwrap_or_else(|| checkpoint.as_ref().map_or([0.; 3], |record| record.boost));
     snapshot(out, sim, wave, 0, boost)?;
     let plan = sim.plan_certified_event_indexed_witnesses(clock, EVENT_LIMITS)?;
     if let Some(record) = &checkpoint {
@@ -577,6 +599,8 @@ fn metric_event(
             write!(out, "-")?;
         }
         writeln!(out)?;
+    }
+    if checkpoint.is_some() || translation.is_some() {
         write!(out, "CLOCK {} {}", clock.fraction_bits(), clock.ticks())?;
         words(out, [sim.time(), cfl, cap, duration])?;
         record_event_plan(out, &plan)?;
@@ -603,7 +627,11 @@ fn metric_event(
     if let Some(record) = checkpoint {
         out.flush()?;
         let mut metadata = mhd_io::Encoder::new();
-        metadata.string(METRIC_WINDOW_CHECKPOINT);
+        metadata.string(if translation.is_some() {
+            SPLIT_METRIC_WINDOW_CHECKPOINT
+        } else {
+            METRIC_WINDOW_CHECKPOINT
+        });
         metadata.bytes(&record.case);
         metadata.u64(record.window);
         metadata.u64(u64::from(level));
@@ -917,15 +945,21 @@ fn run(
         );
     }
     let boost = match selection {
-        Selection::Boost(_, boost) | Selection::MetricCheckpoint { boost, .. } => boost,
+        Selection::Boost(_, boost)
+        | Selection::MetricSplitBoostStep(_, _, boost)
+        | Selection::MetricCheckpoint { boost, .. } => boost,
         Selection::CubicAffine(case) => case.boost(),
         _ => [0.; 3],
     };
+    let split = matches!(
+        selection,
+        Selection::MetricSplitBoostStep(..) | Selection::MetricCheckpoint { split: true, .. }
+    );
     let velocity = catalog
         .flow
         .iter()
         .map(|(&id, p)| {
-            let velocity = if boost == [0.; 3] {
+            let velocity = if split || boost == [0.; 3] {
                 p.velocity
             } else {
                 std::array::from_fn(|k| p.velocity[k] + boost[k])
@@ -1038,6 +1072,16 @@ fn run(
     };
     let start = Instant::now();
     let initialize = || {
+        if split {
+            return PeriodicMhd3::from_conserved_integrals_with_split_translation(
+                catalog.domain,
+                &catalog.generators,
+                velocity,
+                boost,
+                model,
+                |g, owner| Ok(wave.sample_boosted(g, owner, 0., boost)?.state),
+            );
+        }
         if matches!(selection, Selection::CubicAffine(case) if case.project_initial_field()) {
             return PeriodicMhd3::from_conserved_integrals_with_projected_field(
                 catalog.domain,
@@ -1064,18 +1108,24 @@ fn run(
         cap,
         level,
         boost,
+        split,
         from,
         output,
     } = selection
     {
-        let mut case = checkpoint_identity(METRIC_WINDOW_CHECKPOINT, wave, cap, &catalog_text);
-        if boost != [0.; 3] {
+        let tag = if split {
+            SPLIT_METRIC_WINDOW_CHECKPOINT
+        } else {
+            METRIC_WINDOW_CHECKPOINT
+        };
+        let mut case = checkpoint_identity(tag, wave, cap, &catalog_text);
+        if split || boost != [0.; 3] {
             let [x, y, z] = boost.map(f64::to_le_bytes);
             case = mhd_io::digest(&[&case, &x, &y, &z]);
         }
         let (sim, window, parent) = if let Some(parent) = from {
             let data = fs::read(parent)?;
-            let (sim, window) = restore_window(&data, &case)?;
+            let (sim, window) = restore_window(&data, &case, tag, split.then_some(boost))?;
             (sim, window, Some(mhd_io::digest(&[&data])))
         } else {
             (initialize()?, 1, None)
@@ -1153,6 +1203,9 @@ fn run(
         }
         Selection::MetricEvent(cap, level, full_window, _) => {
             return metric_event(&mut out, &sim, wave, cap, level, full_window, None);
+        }
+        Selection::MetricSplitBoostStep(cap, level, _) => {
+            return metric_event(&mut out, &sim, wave, cap, level, false, None);
         }
         Selection::CubicAffine(case) => return cubic_affine::run(&mut out, sim, wave, case),
         Selection::GeometryClock(_)
@@ -1337,6 +1390,14 @@ fn b01_boost(selection: &str) -> Result<Vec3> {
     }
 }
 
+fn split_boost(selection: &str) -> Result<Vec3> {
+    if selection == "0" {
+        Ok([0.; 3])
+    } else {
+        b01_boost(selection)
+    }
+}
+
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let sample_phase = args.first().is_some_and(|arg| arg == "--sample-phase");
@@ -1422,20 +1483,36 @@ fn main() -> Result<()> {
                 if mode == "metric-event-checkpoint" =>
             {
                 let (cap, level) = metric_window_args(count, level)?;
-                (wave, catalog, threads, Selection::MetricCheckpoint { cap, level, boost: [0.; 3], from: None, output })
+                (wave, catalog, threads, Selection::MetricCheckpoint { cap, level, boost: [0.; 3], split: false, from: None, output })
             }
-            [mode, wave, catalog, threads, count, level, boost, output]
-                if mode == "metric-event-boost-checkpoint" =>
+            [mode, wave, catalog, threads, count, level, boost]
+                if mode == "metric-event-split-boost-step" =>
             {
                 let (cap, level) = metric_window_args(count, level)?;
-                let boost = b01_boost(boost)?;
-                (wave, catalog, threads, Selection::MetricCheckpoint { cap, level, boost, from: None, output })
+                (wave, catalog, threads, Selection::MetricSplitBoostStep(cap, level, split_boost(boost)?))
+            }
+            [mode, wave, catalog, threads, count, level, boost, output]
+                if matches!(mode.as_str(), "metric-event-boost-checkpoint" | "metric-event-split-boost-checkpoint") =>
+            {
+                let (cap, level) = metric_window_args(count, level)?;
+                let split = mode == "metric-event-split-boost-checkpoint";
+                let boost = if split { split_boost(boost)? } else { b01_boost(boost)? };
+                (wave, catalog, threads, Selection::MetricCheckpoint { cap, level, boost, split, from: None, output })
             }
             [mode, wave, catalog, threads, count, level, input, output]
                 if mode == "metric-event-resume" =>
             {
                 let (cap, level) = metric_window_args(count, level)?;
-                let checkpoint = Selection::MetricCheckpoint { cap, level, boost: [0.; 3], from: Some(input), output };
+                let checkpoint = Selection::MetricCheckpoint { cap, level, boost: [0.; 3], split: false, from: Some(input), output };
+                (wave, catalog, threads, checkpoint)
+            }
+            [mode, wave, catalog, threads, count, level, boost, input, output]
+                if mode == "metric-event-split-boost-resume" =>
+            {
+                let (cap, level) = metric_window_args(count, level)?;
+                let checkpoint = Selection::MetricCheckpoint {
+                    cap, level, boost: split_boost(boost)?, split: true, from: Some(input), output,
+                };
                 (wave, catalog, threads, checkpoint)
             }
             [mode, wave, catalog, threads, cap, steps, output] if mode == "evolve-residual-segment-v1" => {

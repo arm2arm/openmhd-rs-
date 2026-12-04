@@ -858,6 +858,10 @@ impl StageGeometry<'_> {
                 0.5,
                 add(velocity[&mesh.cells()[l].id], velocity[&mesh.cells()[r].id]),
             );
+            let w = match self.epoch.translation {
+                Some(translation) => add(w, translation),
+                None => w,
+            };
             let wn = motion.face(g.face_ref(j)?)?.normal_speed;
             let face_velocity = axpy(w, wn - dot(w, f.normal), f.normal);
             let flux = riemann_with_pressure_blend(

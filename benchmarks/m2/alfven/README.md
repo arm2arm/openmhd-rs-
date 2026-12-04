@@ -1758,6 +1758,24 @@ translation. A coupled candidate requires the same split path through
 positive weighted Heun stages, a matching checkpoint and a fresh B01
 comparison against the same physical gates.
 
+The candidate command
+`metric-event-split-boost-step WAVE CATALOG THREADS CAP_COUNT LEVEL BOOST`
+uses the split path in the first coupled Heun interval. Boost zero
+selects the same representation with zero common translation. Each
+predictor and corrector builds the physical face velocity from the
+separate translation and the deformation rates. The auxiliary
+origin and conservative gas evolve in the represented world chart.
+Both Riemann stages retain the oriented exchange ledger.
+
+`metric-event-split-boost-checkpoint` adds an output checkpoint to the
+same arguments and runs the full selected window.
+`metric-event-split-boost-resume` takes the same arguments followed by
+the preceding finest checkpoint and output path. Its binary envelope
+binds the split translation, and each owner record retains its
+deformation velocity. Review the first accepted step, its exact
+checkpoint reconstruction and the matched translated clocks before
+releasing full pressure, conservation and B01 comparisons.
+
 ### Geometry rebuild for rigid jittered meshes
 
 A uniform periodic translation has constant face area vectors and
