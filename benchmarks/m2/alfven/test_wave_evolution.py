@@ -20,7 +20,8 @@ from evolution_inputs import (BLENDED_CELL_AVERAGES, COMPACT_CELL_AVERAGES, COMP
                               QUADRATIC_CELL_AVERAGES, WIDE_CENTER_COMPACT_JUMP)
 from jitter_geometry import FixedCartesianCover, PeriodicCover, cycle
 from oblique_wave import AMPLITUDE, END, E1, E2, GAMMA, GUIDE, point
-from review_evolution import check_motion, header, initial_scales, ladder, measure, phase_rotation, rotated_mean, verify_uploads
+from review_evolution import (check_motion, header, initial_scales, ladder, measure, newton_period,
+                              phase_rotation, rotated_mean, verify_uploads)
 
 
 OWNER = f"{73:016x}{0:016x}"
@@ -115,6 +116,18 @@ def linked_reports():
         segments=[dict(first=0, last=middle, time=END/2, parent="-", finished=False, size=4001, digest="a"*64),
                   dict(first=middle, last=steps, time=END, parent="a"*64, finished=True, size=4002, digest="b"*64)])
     return rows, ids
+
+
+def newton_report(row, *, slurm):
+    science = {key: copy.deepcopy(value) for key, value in row.items()
+               if key not in {"case", "schema", "workflow"}}
+    n = row["case"]["n"]
+    origin = dict(kind="slurm" if slurm else "login",
+                  input_manifest_sha256="a"*64, native_stdout_sha256=f"{n:064x}",
+                  review_sha256="b"*64)
+    if slurm:
+        origin.update(native_job_id=str(n), review_job_id=str(100+n))
+    return newton_period(copy.deepcopy(row["case"]), science, origin)
 
 
 class WaveEvolutionTests(unittest.TestCase):
@@ -313,6 +326,36 @@ class WaveEvolutionTests(unittest.TestCase):
         rows=reports()
         rows[1]["extrema"]["mean_field"]=1.
         with self.assertRaisesRegex(ValueError,"contradicts"):
+            ladder(rows)
+
+    def test_newton_period_origins_preserve_the_scientific_ladder_gates(self):
+        old = reports()
+        prior = ladder(old)
+        rows = [newton_report(row, slurm=(i >= 2)) for i, row in enumerate(old)]
+        fit = ladder(rows[::-1])
+        self.assertEqual(fit["schema"], "m2c-full-period-wave-ladder-v3")
+        self.assertEqual(fit["checks"], prior["checks"])
+        self.assertEqual(fit["B_L1_over_amplitude"], prior["B_L1_over_amplitude"])
+        self.assertEqual(fit["finest_three_order"], prior["finest_three_order"])
+        self.assertEqual(fit["native_runs"][2:], [["newton-slurm:32"], ["newton-slurm:64"]])
+        rows[-1]["final"]["B_L1_over_amplitude"] = 0.03
+        self.assertFalse(ladder(rows)["checks"]["finest_relative_error"])
+
+    def test_newton_ladder_rejects_repeated_allocations_and_same_job_reviews(self):
+        rows = [newton_report(row, slurm=True) for row in reports()]
+        rows[-1]["origin"]["native_job_id"] = rows[-2]["origin"]["native_job_id"]
+        with self.assertRaisesRegex(ValueError, "four distinct"):
+            ladder(rows)
+        rows = [newton_report(row, slurm=True) for row in reports()]
+        rows[-1]["origin"]["review_job_id"] = rows[-1]["origin"]["native_job_id"]
+        with self.assertRaisesRegex(ValueError, "share a job"):
+            ladder(rows)
+        rows[-1]["origin"]["review_job_id"] = "0164"
+        with self.assertRaisesRegex(ValueError, "invalid Newton Slurm job identity"):
+            ladder(rows)
+        rows = [newton_report(row, slurm=False) for row in reports()]
+        rows[-1]["origin"]["native_stdout_sha256"] = rows[-2]["origin"]["native_stdout_sha256"]
+        with self.assertRaisesRegex(ValueError, "four distinct"):
             ladder(rows)
 
     def test_checkpointed_and_ordinary_periods_use_the_same_ladder_gates(self):

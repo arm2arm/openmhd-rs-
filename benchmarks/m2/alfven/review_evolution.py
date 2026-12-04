@@ -492,7 +492,57 @@ def review(inputs, outputs, workers, *, observe_cell=None):
                 native_result_sha256=service["outputs"]["result.json"]["sha256"],**science)
 
 
+NEWTON_PERIOD_SCHEMA = "m2c-newton-full-period-wave-v1"
+
+
+def newton_period_id(origin):
+    digests = ("input_manifest_sha256", "native_stdout_sha256", "review_sha256")
+    for field in digests:
+        digest = origin[field]
+        require(type(digest) is str and len(digest) == 64
+                and all(c in "0123456789abcdef" for c in digest),
+                "invalid Newton period " + field)
+    if origin["kind"] == "login":
+        return "newton-login:" + origin["native_stdout_sha256"]
+    require(origin["kind"] == "slurm", "unknown Newton period execution kind")
+    native, reviewer = origin["native_job_id"], origin["review_job_id"]
+    for job in (native, reviewer):
+        require(type(job) is str and job.isascii() and job.isdecimal()
+                and job[0] != "0", "invalid Newton Slurm job identity")
+    require(native != reviewer, "Newton native period and independent review share a job")
+    return "newton-slurm:" + native
+
+
+def newton_period(case, science, origin):
+    newton_period_id(origin)
+    return dict(schema=NEWTON_PERIOD_SCHEMA, case=case, origin=origin, **science)
+
+
+def read_newton_period(case_file, review_file, input_manifest, origin_file):
+    case, origin = read(case_file), read(origin_file)
+    reviewed_bytes = review_file.read_bytes()
+    require(sha(reviewed_bytes) == origin["review_sha256"]
+            and sha(input_manifest.read_bytes()) == origin["input_manifest_sha256"],
+            "Newton period review or inputs differ from the captured receipts")
+    reviewed = json.loads(reviewed_bytes)
+    require(reviewed["native"]["stdout_sha256"] == origin["native_stdout_sha256"],
+            "Newton period review names a different native trace")
+    if "case" in reviewed:
+        require(reviewed["case"] == case, "Newton period review names a different case")
+        science = reviewed["physical"]
+    else:
+        require(origin["kind"] == "login" and reviewed["executable"]["sha256"] == case["binary"]
+                and case["build"] == "newton-login-" + reviewed["source_manifest"]["sha256"],
+                "Newton login review names a different executable or build")
+        science = reviewed["measurement"]
+    require(science["initial"]["cells"] == science["final"]["cells"] == case["n"]**3,
+            "Newton period resolution differs from the case")
+    return newton_period(case, science, origin)
+
+
 def period_workflows(report):
+    if report["schema"] == NEWTON_PERIOD_SCHEMA:
+        return [newton_period_id(report["origin"])]
     if report["schema"] == "m2c-full-period-wave-v1":
         return [str(UUID(report["workflow"]))]
     require(report["schema"] == "m2c-segmented-full-period-wave-v1"
@@ -568,9 +618,16 @@ def ladder(rows):
         profile = {"face_reconstruction": expected[6]}
     else:
         profile = {} if expected[6] is None else {"induction_transport": expected[6]}
-    segmented = any(row["schema"] == "m2c-segmented-full-period-wave-v1" for row in rows)
-    schema = "m2c-full-period-wave-ladder-v2" if segmented else "m2c-full-period-wave-ladder-v1"
-    provenance = {"native_workflows": origins} if segmented else {"workflows": [r["workflow"] for r in rows]}
+    if any(row["schema"] == NEWTON_PERIOD_SCHEMA for row in rows):
+        schema = "m2c-full-period-wave-ladder-v3"
+        provenance = dict(
+            native_runs=origins,
+            newton_period_origins=[row.get("origin") for row in rows],
+        )
+    else:
+        segmented = any(row["schema"] == "m2c-segmented-full-period-wave-v1" for row in rows)
+        schema = "m2c-full-period-wave-ladder-v2" if segmented else "m2c-full-period-wave-ladder-v1"
+        provenance = {"native_workflows": origins} if segmented else {"workflows": [r["workflow"] for r in rows]}
     return dict(schema=schema,wave=expected[0],mesh=expected[1],motion=expected[2],cap_per_axis=expected[3],
                 **provenance,
                 native_builds=[r["case"]["build"] for r in rows], source=rows[0]["case"]["source"],binary=rows[0]["case"]["binary"],
@@ -586,11 +643,22 @@ if __name__ == "__main__":
     one.add_argument("outputs",type=Path)
     one.add_argument("result",type=Path)
     one.add_argument("--workers",type=int,default=1)
+    newton = sub.add_parser("newton-period")
+    newton.add_argument("case_file", type=Path)
+    newton.add_argument("review_file", type=Path)
+    newton.add_argument("input_manifest", type=Path)
+    newton.add_argument("origin_file", type=Path)
+    newton.add_argument("result", type=Path)
     four=sub.add_parser("ladder")
     four.add_argument("reports",nargs=4,type=Path)
     four.add_argument("result",type=Path)
     args=parser.parse_args()
-    data=review(args.inputs,args.outputs,args.workers) if args.command=="case" else ladder(list(map(read,args.reports)))
+    if args.command == "case":
+        data = review(args.inputs, args.outputs, args.workers)
+    elif args.command == "newton-period":
+        data = read_newton_period(args.case_file, args.review_file, args.input_manifest, args.origin_file)
+    else:
+        data = ladder(list(map(read, args.reports)))
     with args.result.open("x") as dest:
         json.dump(data,dest,sort_keys=True,indent=2,allow_nan=False)
         dest.write("\n")

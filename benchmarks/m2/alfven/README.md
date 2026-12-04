@@ -909,6 +909,25 @@ conjugate-gradient iterations. Slurm job 496 runs the full $32^3$
 period, and job 497 reviews its completed output separately.
 [Standing-wave review and job receipts](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-fourier-standing16-32-3aa56f2d/verification.json).
 
+Use the same convergence reducer for Newton login controls and Slurm
+periods. Attach each independently measured period to its exact digest
+receipts before evaluating the four resolutions.
+
+```sh
+python3 -B benchmarks/m2/alfven/review_evolution.py newton-period \
+  case.json review.json inputs.sha256 origin.json period.json
+python3 -B benchmarks/m2/alfven/review_evolution.py ladder \
+  n8/period.json n16/period.json n32/period.json n64/period.json ladder.json
+```
+
+The origin records the digests of the input manifest, native stdout and
+review as `input_manifest_sha256`, `native_stdout_sha256` and
+`review_sha256`. Set `kind` to `login` for the Newton controls or to
+`slurm` with the distinct decimal `native_job_id` and
+`review_job_id` strings. The reducer checks four complete endpoints on
+the same binary, then applies the registered 2% error and 1.8 order
+thresholds. [Verified Newton 8³ and 16³ inputs to the ladder](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-fourier-newton-ladder-3aa56f2d/verification.json).
+
 ### Fixed jittered continuation
 
 On the fixed jittered $64^3$ mesh, both waves reached the first checkpoint
