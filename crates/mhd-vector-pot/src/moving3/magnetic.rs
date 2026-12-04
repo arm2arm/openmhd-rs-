@@ -118,6 +118,13 @@ impl MagneticStage {
         }
     }
 
+    pub(super) fn has_smooth_sample_cutoff(&self) -> bool {
+        // The cubic profile constructs its raw fits only on the fixed metric
+        // radius. A leaving row has zero extension for (1 - |d/hR|²)^4.
+        // Every represented stage still builds and conditions its own fit.
+        matches!(&self.curl, Curl::Cubic { .. })
+    }
+
     pub(super) fn field(&self, support: &SupportedGeometry3, a: &[Vec3]) -> Result<Vec<Vec3>> {
         Ok(match &self.curl {
             Curl::Quadratic(op) => op.field().apply(a)?,

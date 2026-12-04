@@ -281,6 +281,12 @@ impl Epoch {
         }
         let a = &self.magnetic.samples().fits;
         let b = &next.magnetic.samples().fits;
+        if self.magnetic.has_smooth_sample_cutoff() && next.magnetic.has_smooth_sample_cutoff() {
+            if a.len() != b.len() || a.iter().chain(b).any(|fit| fit.rings != 0) {
+                return Err("metric reconstruction changed on smooth path".into());
+            }
+            return Ok(());
+        }
         if a.len() != b.len()
             || !a.iter().zip(b).all(|(a, b)| {
                 a.rings == b.rings
@@ -1376,6 +1382,115 @@ mod tests {
     use super::*;
     use crate::benchmarks::oblique3::ObliqueWave3;
     use moving_mesh::parallel::partition::EntityId;
+
+    #[test]
+    fn cubic_affine_metric_cutoff_has_a_continuous_quadratic_jet() {
+        use moving_mesh::three_d::operator_mesh::{MetricSupport3, OperatorMesh3};
+        use std::collections::BTreeSet;
+
+        let sites: Vec<_> = include_str!("../tests/fixtures/m2c_shared_jitter.bits")
+            .lines()
+            .enumerate()
+            .map(|(i, row)| {
+                let position: Vec<_> = row
+                    .split_whitespace()
+                    .map(|w| f64::from_bits(u64::from_str_radix(w, 16).unwrap()))
+                    .collect();
+                Generator3 {
+                    id: CellId::new(EntityId::new(0x49, i as u64)),
+                    position: position.try_into().unwrap(),
+                    winding: Image3::ZERO,
+                }
+            })
+            .collect();
+        let velocity = BTreeMap::from_iter(sites.iter().enumerate().map(|(i, g)| {
+            let speed = [
+                ((7 * i + 3) % 13) as f64 - 6.,
+                ((5 * i + 1) % 11) as f64 - 5.,
+                ((3 * i + 2) % 17) as f64 - 8.,
+            ]
+            .map(|x| x / 128.);
+            (g.id, speed)
+        }));
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let at = |t| {
+            let moved: Vec<_> = sites
+                .iter()
+                .map(|g| Generator3 {
+                    position: axpy(g.position, t, velocity[&g.id]),
+                    ..*g
+                })
+                .collect();
+            Epoch::support_at(domain, &moved).unwrap()
+        };
+        // The original finest RK4 history stopped between these stage times.
+        let (mut lo, mut hi) = (16. / 32_768., 18. / 32_768.);
+        let before = at(lo);
+        let after = at(hi);
+        assert!(before.same_periodic_vertex_supports(&after).unwrap());
+        let fits0 = SharedFaceCurl3::from_validated_metric(before.geometry()).unwrap();
+        let fits1 = SharedFaceCurl3::from_validated_metric(after.geometry()).unwrap();
+        let (owner, key) = fits0
+            .fits
+            .iter()
+            .zip(&fits1.fits)
+            .enumerate()
+            .find_map(|(i, (a, b))| {
+                let u: BTreeSet<_> = a.fit.samples().iter().map(|s| s.key).collect();
+                let v: BTreeSet<_> = b.fit.samples().iter().map(|s| s.key).collect();
+                u.symmetric_difference(&v).next().map(|k| (i, *k))
+            })
+            .expect("an observed metric cutoff crosses this affine interval");
+        let evaluate = |t| {
+            let support = at(t);
+            assert!(before.same_periodic_vertex_supports(&support).unwrap());
+            let mesh = OperatorMesh3::from_validated(support.geometry()).unwrap();
+            let fit = MetricSupport3::new(&mesh).unwrap().fit(owner).unwrap();
+            let present = fit.fit.samples().iter().any(|s| s.key == key);
+            let y: Vec<_> = fit
+                .owners
+                .iter()
+                .map(|&k| ((13 * k * k + 7 * k + 3) % 31) as f64 / 16.)
+                .collect();
+            let jet = fit.fit.apply(&y).unwrap();
+            let terms: Vec<_> = [jet.value]
+                .into_iter()
+                .chain(jet.gradient)
+                .chain(jet.hessian.unwrap().into_iter().flatten())
+                .collect();
+            (present, terms)
+        };
+        let (mut lower, mut upper) = (evaluate(lo), evaluate(hi));
+        assert_ne!(lower.0, upper.0);
+        let difference = |a: &[f64], b: &[f64]| {
+            a.iter()
+                .zip(b)
+                .map(|(&x, &y)| (x - y).abs() / (1. + x.abs().max(y.abs())))
+                .fold(0., f64::max)
+        };
+        let initial = difference(&lower.1, &upper.1);
+        for _ in 0..14 {
+            let mid = lo.midpoint(hi);
+            let sample = evaluate(mid);
+            if sample.0 == lower.0 {
+                lo = mid;
+                lower = sample;
+            } else {
+                hi = mid;
+                upper = sample;
+            }
+        }
+        let finest = difference(&lower.1, &upper.1);
+        println!(
+            "CUBIC_AFFINE_CUTOFF {owner} {initial:.17e} {finest:.17e} {:.17e}",
+            hi - lo
+        );
+        assert!(initial > 0. && finest < initial / 1000. && finest < 1e-8);
+    }
 
     #[test]
     fn parallel_coupled_stages_preserve_checkpoint_and_exchange_words() {
