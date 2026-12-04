@@ -5,11 +5,12 @@ from pathlib import Path
 import re
 from uuid import UUID
 
-from evolution_inputs import COMPACT_RESIDUAL_CORRECTION, require, sha, verify_selection
+from evolution_inputs import COMPACT_MESH_SCALED_RESIDUAL, RESIDUAL_PROFILES, require, sha, verify_selection
 
 
 def invocation(case, request):
-    require(case["face_reconstruction"] == COMPACT_RESIDUAL_CORRECTION and "boost" not in case,
+    profile = case["face_reconstruction"]
+    require(profile in RESIDUAL_PROFILES and "boost" not in case,
             "registered unboosted residual wave")
     require(set(request) == {"steps", "seconds", "previous"}
             and type(request["steps"]) is int and request["steps"] > 0
@@ -17,14 +18,16 @@ def invocation(case, request):
             "positive segment length and bounded wait")
     previous = request["previous"]
     args = [*case["args"][1:], str(request["steps"])]
+    segment = ("mesh-scaled-residual-segment-v1" if profile == COMPACT_MESH_SCALED_RESIDUAL
+               else "residual-segment-v1")
     if previous is None:
-        return ["evolve-residual-segment-v1", *args, "checkpoint.bin"]
+        return [f"evolve-{segment}", *args, "checkpoint.bin"]
     require(set(previous) == {"workflow", "step", "bytes", "sha256"}
             and str(UUID(previous["workflow"])) == previous["workflow"]
             and type(previous["step"]) is int and previous["step"] > 0
             and type(previous["bytes"]) is int and previous["bytes"] > 0
             and re.fullmatch(r"[0-9a-f]{64}", previous["sha256"]), "previous accepted checkpoint identity")
-    return ["resume-residual-segment-v1", *args, "previous.bin", "checkpoint.bin"]
+    return [f"resume-{segment}", *args, "previous.bin", "checkpoint.bin"]
 
 
 def verify_previous(directory, previous):

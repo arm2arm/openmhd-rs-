@@ -16,8 +16,10 @@ from unittest.mock import patch
 from uuid import UUID
 
 import galaxy_geometry3_general_reference as exact
-from evolution_inputs import (BLENDED_CELL_AVERAGES, COMPACT_CELL_AVERAGES, COMPACT_RESIDUAL_CORRECTION, LOW_DISSIPATION_POINT,
-                              QUADRATIC_CELL_AVERAGES, WIDE_CENTER_COMPACT_JUMP)
+from evolution_inputs import (BLENDED_CELL_AVERAGES, COMPACT_CELL_AVERAGES, COMPACT_MESH_SCALED_RESIDUAL,
+                              COMPACT_RESIDUAL_CORRECTION, LOW_DISSIPATION_POINT, QUADRATIC_CELL_AVERAGES,
+                              WIDE_CENTER_COMPACT_JUMP)
+from evolution_segments import invocation
 from jitter_geometry import FixedCartesianCover, PeriodicCover, cycle
 from oblique_wave import AMPLITUDE, END, E1, E2, GAMMA, GUIDE, point
 from review_evolution import (check_motion, header, initial_scales, ladder, measure, newton_period,
@@ -357,6 +359,24 @@ class WaveEvolutionTests(unittest.TestCase):
         rows[-1]["origin"]["native_stdout_sha256"] = rows[-2]["origin"]["native_stdout_sha256"]
         with self.assertRaisesRegex(ValueError, "four distinct"):
             ladder(rows)
+
+    def test_residual_segment_commands_distinguish_the_mesh_scaled_profile(self):
+        previous = dict(workflow=str(UUID(int=47)), step=47, bytes=123, sha256="a"*64)
+        for profile, stem in (
+            (COMPACT_RESIDUAL_CORRECTION, "residual-segment-v1"),
+            (COMPACT_MESH_SCALED_RESIDUAL, "mesh-scaled-residual-segment-v1"),
+        ):
+            case = dict(args=["evolve-"+profile,"standing","catalog.txt","4","128"],
+                        face_reconstruction=profile, seconds=100)
+            args = ["standing","catalog.txt","4","128","81"]
+            self.assertEqual(invocation(case, dict(steps=81, seconds=90, previous=None)),
+                             ["evolve-"+stem, *args, "checkpoint.bin"])
+            self.assertEqual(invocation(case, dict(steps=81, seconds=90, previous=previous)),
+                             ["resume-"+stem, *args, "previous.bin", "checkpoint.bin"])
+        rows, _ = linked_reports()
+        for row in rows:
+            row["case"]["face_reconstruction"] = COMPACT_MESH_SCALED_RESIDUAL
+        self.assertTrue(ladder(rows)["passed"])
 
     def test_checkpointed_and_ordinary_periods_use_the_same_ladder_gates(self):
         rows, ids = linked_reports()

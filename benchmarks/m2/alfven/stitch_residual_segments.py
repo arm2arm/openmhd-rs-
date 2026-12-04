@@ -8,13 +8,13 @@ import os
 from pathlib import Path
 import re
 
+from evolution_inputs import RESIDUAL_PROFILES
 from oblique_wave import END
 from review_evolution import RawLines, header, read_stage, snapshot_header
 from review_initial import number, require
 
 
 HEX_SHA256 = re.compile(rb"[0-9a-f]{64}")
-PROFILE = "compact-cell-averages-residual-correction-v1"
 
 
 def receipt(stderr):
@@ -50,7 +50,7 @@ def copy_snapshot(take, step, cells, time):
 
 
 def stitch(case, parts, output):
-    require(case["face_reconstruction"] == PROFILE and case.get("boost") is None
+    require(case["face_reconstruction"] in RESIDUAL_PROFILES and case.get("boost") is None
             and case["wave"] in ("standing", "travelling") and case["cap_count"] > 0,
             "registered compact residual wave profile")
     require(parts and len({path for triple in parts for path in triple}) == 3 * len(parts),

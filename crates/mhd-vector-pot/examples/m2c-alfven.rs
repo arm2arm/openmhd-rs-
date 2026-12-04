@@ -25,6 +25,7 @@ mod cubic_affine;
 const PATH_IMAGE_BUDGET: usize = 100_000;
 const METRIC_WINDOW_CHECKPOINT: &str = "m2c-oblique-metric-window-v1";
 const RESIDUAL_SEGMENT_CHECKPOINT: &str = "m2c-oblique-residual-segment-v1";
+const MESH_SCALED_SEGMENT_CHECKPOINT: &str = "m2c-oblique-mesh-scaled-residual-segment-v1";
 
 fn words(out: &mut impl Write, values: impl IntoIterator<Item = f64>) -> io::Result<()> {
     for v in values {
@@ -149,7 +150,30 @@ enum Selection<'a> {
 }
 
 #[derive(Clone, Copy)]
+enum ResidualSegmentProfile {
+    Compact,
+    MeshScaled,
+}
+
+impl ResidualSegmentProfile {
+    fn checkpoint_tag(self) -> &'static str {
+        match self {
+            Self::Compact => RESIDUAL_SEGMENT_CHECKPOINT,
+            Self::MeshScaled => MESH_SCALED_SEGMENT_CHECKPOINT,
+        }
+    }
+
+    fn correction(self) -> InductionCorrection3 {
+        match self {
+            Self::Compact => InductionCorrection3::RefineResidual,
+            Self::MeshScaled => InductionCorrection3::MeshScaledResidual,
+        }
+    }
+}
+
+#[derive(Clone, Copy)]
 struct ResidualSegment<'a> {
+    profile: ResidualSegmentProfile,
     cap: u32,
     steps: usize,
     from: Option<&'a str>,
@@ -157,7 +181,13 @@ struct ResidualSegment<'a> {
 }
 
 impl<'a> ResidualSegment<'a> {
-    fn new(cap: &str, steps: &str, from: Option<&'a str>, output: &'a str) -> Result<Self> {
+    fn new(
+        profile: ResidualSegmentProfile,
+        cap: &str,
+        steps: &str,
+        from: Option<&'a str>,
+        output: &'a str,
+    ) -> Result<Self> {
         let cap = cap.parse()?;
         let steps = steps.parse()?;
         if cap == 0 || steps == 0 {
@@ -166,6 +196,7 @@ impl<'a> ResidualSegment<'a> {
             );
         }
         Ok(Self {
+            profile,
             cap,
             steps,
             from,
@@ -216,10 +247,14 @@ fn restore_window(state: &[u8], case: &[u8; 32]) -> Result<(PeriodicMhd3, u64)> 
     Ok((sim, next))
 }
 
-fn restore_residual_segment(state: &[u8], case: &[u8; 32]) -> Result<(PeriodicMhd3, usize)> {
+fn restore_residual_segment(
+    state: &[u8],
+    case: &[u8; 32],
+    profile: ResidualSegmentProfile,
+) -> Result<(PeriodicMhd3, usize)> {
     let (sim, metadata) = PeriodicMhd3::from_checkpoint(state)?;
     let mut r = mhd_io::Decoder::new(&metadata);
-    if r.string()? != RESIDUAL_SEGMENT_CHECKPOINT || r.bytes()? != case {
+    if r.string()? != profile.checkpoint_tag() || r.bytes()? != case {
         return Err("checkpoint belongs to a different residual wave case".into());
     }
     let step = r.usize()?;
@@ -229,7 +264,7 @@ fn restore_residual_segment(state: &[u8], case: &[u8; 32]) -> Result<(PeriodicMh
         || !(0. < time && time < ObliqueWave3::end_time())
         || sim.time().to_bits() != time.to_bits()
         || sim.face_reconstruction() != FaceReconstruction3::CompactCellAverages
-        || sim.induction_correction() != InductionCorrection3::RefineResidual
+        || sim.induction_correction() != profile.correction()
         || sim.induction_transport() != InductionTransport3::LinearUpwind
         || sim.magnetic_reconstruction() != MagneticReconstruction3::Topological
     {
@@ -893,9 +928,9 @@ fn run(
             correction,
             ..CoupledMethods3::default()
         },
-        Selection::ResidualSegment(_) => CoupledMethods3 {
+        Selection::ResidualSegment(request) => CoupledMethods3 {
             face: FaceReconstruction3::CompactCellAverages,
-            correction: InductionCorrection3::RefineResidual,
+            correction: request.profile.correction(),
             ..CoupledMethods3::default()
         },
         Selection::Boost(_, _) => CoupledMethods3 {
@@ -968,7 +1003,7 @@ fn run(
         Selection::ResidualSegment(request) => Some((
             request,
             checkpoint_identity(
-                RESIDUAL_SEGMENT_CHECKPOINT,
+                request.profile.checkpoint_tag(),
                 wave,
                 request.cap,
                 &catalog_text,
@@ -979,12 +1014,14 @@ fn run(
     let (mut sim, start_step, parent_digest) = match segment {
         Some((
             ResidualSegment {
-                from: Some(path), ..
+                from: Some(path),
+                profile,
+                ..
             },
             case,
         )) => {
             let state = fs::read(path)?;
-            let (sim, step) = restore_residual_segment(&state, &case)?;
+            let (sim, step) = restore_residual_segment(&state, &case, profile)?;
             (sim, step, Some(mhd_io::digest(&[&state])))
         }
         _ => (initialize()?, 0, None),
@@ -1172,7 +1209,7 @@ fn run(
         out.flush()?;
         drop(timings);
         let mut metadata = mhd_io::Encoder::new();
-        metadata.string(RESIDUAL_SEGMENT_CHECKPOINT);
+        metadata.string(request.profile.checkpoint_tag());
         metadata.bytes(&case);
         metadata.usize(step);
         metadata.float(sim.time());
@@ -1290,12 +1327,28 @@ fn main() -> Result<()> {
                 let checkpoint = Selection::MetricCheckpoint { cap, level, from: Some(input), output };
                 (wave, catalog, threads, checkpoint)
             }
-            [mode, wave, catalog, threads, cap, steps, output] if mode == "evolve-residual-segment-v1" => {
-                let request = ResidualSegment::new(cap, steps, None, output)?;
+            [mode, wave, catalog, threads, cap, steps, output]
+                if matches!(mode.as_str(), "evolve-residual-segment-v1" |
+                    "evolve-mesh-scaled-residual-segment-v1") =>
+            {
+                let profile = if mode == "evolve-residual-segment-v1" {
+                    ResidualSegmentProfile::Compact
+                } else {
+                    ResidualSegmentProfile::MeshScaled
+                };
+                let request = ResidualSegment::new(profile, cap, steps, None, output)?;
                 (wave, catalog, threads, Selection::ResidualSegment(request))
             }
-            [mode, wave, catalog, threads, cap, steps, input, output] if mode == "resume-residual-segment-v1" => {
-                let request = ResidualSegment::new(cap, steps, Some(input), output)?;
+            [mode, wave, catalog, threads, cap, steps, input, output]
+                if matches!(mode.as_str(), "resume-residual-segment-v1" |
+                    "resume-mesh-scaled-residual-segment-v1") =>
+            {
+                let profile = if mode == "resume-residual-segment-v1" {
+                    ResidualSegmentProfile::Compact
+                } else {
+                    ResidualSegmentProfile::MeshScaled
+                };
+                let request = ResidualSegment::new(profile, cap, steps, Some(input), output)?;
                 (wave, catalog, threads, Selection::ResidualSegment(request))
             }
             [mode, wave, catalog, threads, count, steps]
@@ -1398,7 +1451,7 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, selection)
             }
             _ => return Err(
-                    "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1, induction-blended-cell-averages-v1, induction-wide-center-compact-jump-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Prefix the matched fixed travelling comparison with --sample-phase to record accepted-time mode data. The metric-event and shared-face-cubic-event step and window modes take CAP_COUNT LEVEL. Metric-event-checkpoint takes CAP_COUNT LEVEL OUTPUT, and metric-event-resume takes CAP_COUNT LEVEL INPUT OUTPUT. Evolve-residual-segment-v1 takes CAP_COUNT STEPS OUTPUT, and resume-residual-segment-v1 takes CAP_COUNT STEPS INPUT OUTPUT. Calibrate-compact-cell-averages-v1 and calibrate-compact-cell-averages-residual-correction-v1 take CAP_COUNT STEPS. Prefix ordinary evolution, residual segments or compact calibration with --time-stages for wall-clock phases on stderr. Evolve-compact-cell-averages-boost-v1 takes CAP_COUNT BOOST"
+                    "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1, induction-blended-cell-averages-v1, induction-wide-center-compact-jump-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Prefix the matched fixed travelling comparison with --sample-phase to record accepted-time mode data. The metric-event and shared-face-cubic-event step and window modes take CAP_COUNT LEVEL. Metric-event-checkpoint takes CAP_COUNT LEVEL OUTPUT, and metric-event-resume takes CAP_COUNT LEVEL INPUT OUTPUT. Evolve-residual-segment-v1 takes CAP_COUNT STEPS OUTPUT, and resume-residual-segment-v1 takes CAP_COUNT STEPS INPUT OUTPUT. Use evolve-mesh-scaled-residual-segment-v1 or resume-mesh-scaled-residual-segment-v1 for the mesh-scaled profile. Calibrate-compact-cell-averages-v1 and calibrate-compact-cell-averages-residual-correction-v1 take CAP_COUNT STEPS. Prefix ordinary evolution, residual segments or compact calibration with --time-stages for wall-clock phases on stderr. Evolve-compact-cell-averages-boost-v1 takes CAP_COUNT BOOST"
                     .into(),
             ),
         };

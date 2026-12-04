@@ -11,7 +11,7 @@ from pathlib import Path
 from tempfile import TemporaryFile
 from uuid import UUID
 
-from evolution_inputs import (COMPACT_RESIDUAL_CORRECTION, FACE_RECONSTRUCTIONS, boost_velocity, catalog_rows,
+from evolution_inputs import (FACE_RECONSTRUCTIONS, RESIDUAL_PROFILES, boost_velocity, catalog_rows,
                               evolution_profile, sha, verify_selection)
 from fourier_cell import tau_interval
 from initial_geometry import harmonic, require
@@ -546,7 +546,7 @@ def period_workflows(report):
     if report["schema"] == "m2c-full-period-wave-v1":
         return [str(UUID(report["workflow"]))]
     require(report["schema"] == "m2c-segmented-full-period-wave-v1"
-            and evolution_profile(report["case"]) == COMPACT_RESIDUAL_CORRECTION, "full-period measurement schema")
+            and evolution_profile(report["case"]) in RESIDUAL_PROFILES, "full-period measurement schema")
     assembled = report["assembled"]
     segments, receipts = report["segments"], assembled["segments"]
     require(segments and len(segments) == len(receipts) == assembled["part_count"],

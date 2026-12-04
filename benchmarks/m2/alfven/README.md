@@ -928,6 +928,30 @@ review as `input_manifest_sha256`, `native_stdout_sha256` and
 the same binary, then applies the registered 2% error and 1.8 order
 thresholds. [Verified Newton 8³ and 16³ inputs to the ladder](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-fourier-newton-ladder-3aa56f2d/verification.json).
 
+### Mesh-scaled checkpoint segments
+
+The mesh-scaled profile can advance a bounded number of accepted steps per
+allocation. Keep the wave, catalog, timestep cap and executable pinned
+throughout the chain.
+
+```sh
+m2c-alfven evolve-mesh-scaled-residual-segment-v1 standing catalog.txt 8 1024 128 first.bin
+m2c-alfven resume-mesh-scaled-residual-segment-v1 standing catalog.txt 8 1024 128 first.bin next.bin
+```
+
+Record stdout and stderr separately for each segment. Use
+`stitch_residual_segments.py CASE period.raw STDOUT STDERR CHECKPOINT ...`
+in allocation order to verify the parent hashes and reconstruct the
+complete raw period. A segmented spatial qualification uses one binary
+for all four grid sizes.
+
+On Newton the $8^3$ standing period split after 47 steps and finished
+after 81 more. The verified combined trace matched the uninterrupted
+2,592,398-byte output. The original residual commands reproduced their
+scientific trace, and four rejection checks covered wrong profiles, a
+changed timestep cap and a checkpoint from another executable.
+[Restart, replay and compatibility evidence](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-segment-control/verification.json).
+
 ### Fixed jittered continuation
 
 On the fixed jittered $64^3$ mesh, both waves reached the first checkpoint
