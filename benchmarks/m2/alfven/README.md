@@ -1709,6 +1709,13 @@ The same word limit still applies. Before releasing new boosted
 evolutions, run both exact arithmetic controls and reconstruct the clock
 with the two actual boosted velocity sets and the original $T/128$ cap.
 
+The rebuilt executable passed the four exact controls. Both boosted
+geometry-only replays passed the original word bound. They certified
+3,068 and 3,120 face witnesses in 8 and 18 represented clouds. Their
+level-eight schedules contain 263 and 265 intervals respectively.
+This clock-only verdict releases the rebuilt standing and travelling
+windows for their physical boost comparisons. [Exact controls, clock records and receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-primitive-clock-51b3bba74c/verification.json).
+
 ### Geometry rebuild for rigid jittered meshes
 
 A uniform periodic translation has constant face area vectors and
