@@ -7,10 +7,13 @@ import json
 import math
 import os
 import re
+import shutil
 import statistics
 import struct
 import subprocess
+import sys
 import tarfile
+import tempfile
 import time
 from pathlib import Path
 
@@ -27,7 +30,12 @@ def sha(body):
 
 
 def table(path):
-    return list(csv.DictReader(io.StringIO(path.read_text())))
+    return list(rows_from(path))
+
+
+def rows_from(path):
+    with path.open(newline="") as stream:
+        yield from csv.DictReader(stream)
 
 
 def make_inputs(c):
@@ -113,11 +121,10 @@ def point_diagnostics(directory, cells):
 def scientific_checks(c, directory):
     family, n = c["family"], c["n"]
     if family in ("mesh", "lloyd"):
-        rows = table(directory / "mesh.csv")
         epochs, faces = {}, {}
         indexed = c.get("indexed", False)
         winding = False
-        for row in rows:
+        for row in rows_from(directory / "mesh.csv"):
             st, ix = int(row["step"]), int(row["face"])
             owner, sign = row["owner"], int(row["sign"])
             epoch = epochs.setdefault(st, {})
@@ -296,6 +303,15 @@ def archive(directory):
 
 def main():
     c = json.loads(Path("case.json").read_bytes())
+    if "slurm_nodes" in c:
+        scratch = os.environ.get("SLURM_TMPDIR") or "/tmp"
+        with tempfile.TemporaryDirectory(prefix="openmhd-", dir=scratch) as root:
+            run_case(c, Path(root).resolve())
+    else:
+        run_case(c, Path("."))
+
+
+def run_case(c, output_root):
     exe = Path("openmhd-mpi").resolve()
     require(sha(exe.read_bytes()) == c["binary_sha256"], "executable identity")
     exe.chmod(0o755)
@@ -305,7 +321,7 @@ def main():
     inputs = {p:sha(Path(p).read_bytes()) for p in ("input.txt","fields.txt","flip.txt","jitter.bits","restart.bin") if Path(p).exists()}
     samples, repetitions = [], []
     for rep in range(c["repeats"]):
-        out = "epoch-"+str(rep)
+        out = str(output_root / f"epoch-{rep}")
         args = launch.copy()
         rank_paths = []
         if c.get("indexed") or c.get("rank_stderr"):
@@ -315,6 +331,9 @@ def main():
             else:
                 args.extend(["-errfile-pattern", f"stderr-{rep}-%r"])
             rank_paths = [Path(f"stderr-{rep}-{rank}") for rank in range(c["ranks"])]
+        if "slurm_nodes" in c:
+            args.extend([sys.executable, "-B", str(Path(__file__).with_name("slurm_layout.py")),
+                         str(rep), c["writer_node"], str(output_root)])
         args.extend([str(exe), str(c["threads"]), *(["--halo", c["halo"]] if "halo" in c else []),
                      *arguments(c, out)])
         begin=time.monotonic()
@@ -355,6 +374,14 @@ def main():
         if rep==0:
             Path("output.tar.gz").write_bytes(archive(directory))
         sample = dict(wall_seconds=sec,ranks=sorted(stats,key=lambda x:x["rank"]))
+        if "slurm_nodes" in c:
+            from slurm_layout import placements
+
+            sample["rank_placements"] = placements(stderr.decode(), c, (rep,))[rep]
+            for rank, path in enumerate(rank_paths):
+                local = rank_stderr[path.name].decode()
+                require(re.findall(r"openmhd-mpi rank=(\d+) ", local) == [str(rank)],
+                        "Slurm process ID and MPI rank differ")
         if c.get("rank_stderr"):
             sample["rank_stderr_sha256"] = {name: sha(raw) for name, raw in rank_stderr.items()}
             if c["family"] == "field3" and not c["reference"]:
@@ -409,6 +436,8 @@ def main():
             sample["tessellation_seconds"] = [max(timings[rank, epoch] for rank in ranks) for epoch in epochs]
             sample["rank_stderr_sha256"] = {name: sha(raw) for name, raw in rank_stderr.items()}
         samples.append(sample)
+        if "slurm_nodes" in c:
+            shutil.rmtree(directory)
     require(all(h==repetitions[0] for h in repetitions), "nondeterministic repeated scientific output")
     result=dict(case=c,inputs=inputs,scientific=repetitions[0],diagnostics=diagnostics,samples=samples,
                 median_seconds=statistics.median(s["wall_seconds"] for s in samples),

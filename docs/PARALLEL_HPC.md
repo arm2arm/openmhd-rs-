@@ -140,6 +140,25 @@ including a reversed point-sampled input.
 
 The manually dispatched GitHub workflow requires a protected default branch, a site-approved self-hosted submit runner in the `newton-slurm` group, and the `newton-benchmarks` environment. Restrict the runner group to the default-branch workflow and configure its site variables in that environment. The workflow waits for the numerical verdict and uploads the result and scheduler IDs. [GitHub workflow](../.github/workflows/slurm-benchmarks.yml) · [Slurm job arrays](https://slurm.schedmd.com/job_array.html).
 
+### Inter-node comparison
+
+Select `inter-node` with two distinct compute nodes in the same partition.
+Supply the primary node with `--node` and the second with `--peer-node`.
+The GitHub workflow takes the second node from `NEWTON_PEER_NODE`.
+The suite runs the 9³ and 16³ indexed meshes and the moving magnetic
+operator fixture. Each measured pair uses eight MPI ranks with one
+thread per rank. One case places all ranks on the primary node and the
+other places four ranks on each node. A one-rank run provides the
+scientific file comparison for each fixture.
+
+Each MPI launch records the host and CPU affinity of every rank. The
+reducer checks the records against the declared allocation and reports
+the median two-node to one-node wall-time ratio for each matched mode.
+The paired mesh runs must also reproduce the ownership files. Rank zero
+writes the raw scientific outputs to scratch on its batch host. The
+completed case archives the scientific files with the rank logs and
+checksums. [Slurm task placement](https://slurm.schedmd.com/srun.html)
+
 ### Newton validation on Rocky Linux 9.9
 
 The pinned Rust 1.85.1 build linked against Open MPI 5.0.10 with the site UCX libraries on the loader path. The native face-flip outputs reproduced the archived scientific files at one and two MPI ranks. The two-particle OpenMP and Rayon cases produced identical force files with disjoint rank CPU masks. The separate Slurm analysis job reproduced six archived mesh layouts and verified the archived 48-case gravity study. The recorded attempts retain the initial linker error and archive-selection failure. [Newton evidence](../tests/reference/m3_parallel/newton-slurm-validation/verification.json)

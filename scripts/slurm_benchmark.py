@@ -106,6 +106,18 @@ def cases_for(suite):
         mesh.extend(fixed("point-curl3", 8, 1, rank_stderr=True, **options)
                     for options in ({}, {"halo": "full"}, {"reverse": True}))
         gravity = {}
+    elif suite == "inter-node":
+        fixtures = [dict(fixed("jitter-mesh", 1, 1), label=f"indexed-n{side}", n=side,
+                         problem="deform", indexed=True, expect_periodic_crossing=True,
+                         times=["0.75"], timeout=1800) for side in (9, 16)]
+        fixtures.append(fixed("point-curl3", 1, 1))
+        mesh = []
+        for case in fixtures:
+            mesh.append(dict(case, nodes=1, reference=True, rank_stderr=True))
+            modes = ("sparse", "full") if case["family"] == "field3" else ("sparse",)
+            mesh.extend(dict(case, nodes=nodes, ranks=8, halo=mode, repeats=3, rank_stderr=True)
+                        for mode in modes for nodes in (1, 2))
+        gravity = {}
     elif suite == "hybrid":
         mesh, gravity = strong(), {}
     else:
@@ -123,10 +135,11 @@ def groups_for(tasks):
     groups = defaultdict(list)
     for index, row in enumerate(tasks):
         case = row["case"]
-        group = (case["ranks"], case["threads"], row["memory"], row["minutes"])
+        group = (case.get("nodes", 1), case["ranks"], case["threads"], row["memory"], row["minutes"])
         groups[group].append(index)
-    return [dict(ranks=ranks, threads=threads, memory=memory, minutes=minutes, tasks=indices)
-            for (ranks, threads, memory, minutes), indices in groups.items()]
+    return [dict(ranks=ranks, threads=threads, memory=memory, minutes=minutes, tasks=indices,
+                 **({"nodes": nodes} if nodes > 1 else {}))
+            for (nodes, ranks, threads, memory, minutes), indices in groups.items()]
 
 
 def prepare(run, suite):
@@ -158,7 +171,7 @@ def check_source(run, plan, names=None):
 
 
 def build_features(plan, name):
-    if plan["suite"] == "indexed-geometry" and name == "openmhd-mpi":
+    if plan["suite"] in ("indexed-geometry", "inter-node") and name == "openmhd-mpi":
         return ["moving-mesh/large-geometry-budget"]
     return []
 
@@ -195,6 +208,14 @@ def submit(args):
     run = args.run.resolve()
     plan = load(run)
     check_source(run, plan)
+    if plan["suite"] == "inter-node":
+        require(args.node and args.peer_node and args.node != args.peer_node,
+                "the inter-node suite needs two distinct nodes in the selected partition")
+        listed = subprocess.check_output(["sinfo", "-Nh", "-p", args.partition, "-o", "%N"], text=True)
+        require({args.node, args.peer_node}.issubset(listed.split()),
+                "both inter-node benchmark hosts must belong to the requested Slurm partition")
+    else:
+        require(not args.peer_node, "--peer-node applies to the inter-node suite")
     if plan["tasks"]:
         require(args.mpi and args.mpi_prefix and args.rust_bin
                 and (args.mpi_prefix / "bin/mpicc").is_file() and (args.rust_bin / "cargo").is_file(),
@@ -206,17 +227,23 @@ def submit(args):
                          mpi=args.mpi, mpi_prefix=str(args.mpi_prefix.resolve()) if args.mpi_prefix else None,
                          rust_bin=str(args.rust_bin.resolve()) if args.rust_bin else None,
                          libraries=os.environ.get("LD_LIBRARY_PATH", ""))
+    if args.peer_node:
+        configuration["peer_node"] = args.peer_node
     write(state / "configuration.json", configuration)
     jobs = {}
 
-    def send(label, stage, *, ranks=1, threads=1, memory=2048, minutes=10, parent=None, array=None):
-        command = ["sbatch", "--parsable", "--nodes=1", "--partition=" + args.partition,
+    def send(label, stage, *, nodes=1, ranks=1, threads=1, memory=2048, minutes=10, parent=None, array=None):
+        command = ["sbatch", "--parsable", "--nodes=" + str(nodes), "--partition=" + args.partition,
                    "--job-name=openmhd-" + label, "--ntasks=" + str(ranks),
                    "--cpus-per-task=" + str(threads), "--mem=" + str(memory) + "M",
                    "--time=" + str(minutes), "--output=" + str(run / "logs/%x-%j.log"),
                    "--kill-on-invalid-dep=yes"]
-        if args.node:
+        if nodes == 2:
+            command.extend([f"--nodelist={args.node},{args.peer_node}", f"--ntasks-per-node={ranks // nodes}"])
+        elif args.node:
             command.append("--nodelist=" + args.node)
+        if plan["suite"] == "inter-node":
+            command.append("--threads-per-core=1")
         if args.account:
             command.append("--account=" + args.account)
         if parent:
@@ -242,12 +269,13 @@ def submit(args):
             dependency = send("build", ["build"], threads=8, memory=8192, minutes=45)
         for index, group in enumerate(plan["groups"]):
             dependency = send("cases-" + str(index), ["case", str(index)], parent=dependency,
-                              ranks=group["ranks"], threads=group["threads"],
+                              nodes=group.get("nodes", 1), ranks=group["ranks"], threads=group["threads"],
                               memory=group["memory"], minutes=group["minutes"],
                               array="0-" + str(len(group["tasks"]) - 1) + "%1")
     else:
         dependency = None
-    send("review", ["review"], parent=dependency, minutes=20)
+    send("review", ["review"], parent=dependency, minutes=20,
+         memory=4096 if plan["suite"] == "inter-node" else 2048)
     write(state / "jobs.json", jobs)
 
 
@@ -325,11 +353,22 @@ def execute_case(run, plan, group_index, env):
     index = group["tasks"][int(os.environ["SLURM_ARRAY_TASK_ID"])]
     row = plan["tasks"][index]
     case = dict(row["case"])
+    if plan["suite"] == "inter-node":
+        configuration = read(run / "submission/configuration.json")
+        nodes = [configuration["node"]]
+        if case["nodes"] == 2:
+            nodes.append(configuration["peer_node"])
+        actual = subprocess.check_output(["scontrol", "show", "hostnames", os.environ["SLURM_JOB_NODELIST"]],
+                                         text=True).split()
+        require(sorted(actual) == sorted(nodes), "Slurm job reserved the registered nodes")
+        case.update(slurm_nodes=nodes, writer_node=os.environ["SLURMD_NODENAME"])
     folder = run / "cases" / str(index)
     folder.mkdir(parents=True, exist_ok=False)
     source = run / "source"
     check_source(run, plan, [M3 / "mpi_runtime.py", M3 / "mpi_case.py", GRAVITY / "case.py",
                              GRAVITY / "fixtures.py", FLIP, JITTER])
+    if "slurm_nodes" in case:
+        check_source(run, plan, [M3 / "slurm_layout.py"])
     build_dir = run / "build"
     built = read(build_dir / "receipt.json")
     require(built["source"] == plan["source"] and built["archive"] == plan["source_archive"], "case build source")
@@ -375,8 +414,13 @@ def compare(run, label, rows, env, archive=False, kind="strong"):
     for i, (identifier, result, raw) in enumerate(rows):
         result_path = folder / f"case-{i}.json"
         archive_path = folder / f"case-{i}.tar.gz"
-        result_path.write_bytes(result.pop("_archived") if "_archived" in result else
-                               (run / "cases" / result.pop("_index") / "result.json").read_bytes())
+        if archive:
+            result_path.write_bytes(result.pop("_archived"))
+        else:
+            case_dir = run / "cases" / result.pop("_index")
+            result_path.write_bytes((case_dir / "result.json").read_bytes())
+            if kind == "topology":
+                shutil.copyfile(case_dir / "process.log", folder / f"case-{i}.log")
         archive_path.write_bytes(raw)
         identities.append({("uuid" if archive else "job_id"): identifier,
                            "result_sha256": pin(result_path)["sha256"],
@@ -465,7 +509,10 @@ def review(run, plan, env):
                     {name: hashlib.sha256(body).hexdigest() for name, body in reference.items()
                      if name != "ownership.csv"}, "native flip reproduces archived scientific files")
     for label, rows in by_family.items():
-        kind = "layout" if plan["suite"] in ("mesh", "mesh-calibration") else "strong"
+        if plan["suite"] == "inter-node":
+            kind = "topology"
+        else:
+            kind = "layout" if plan["suite"] in ("mesh", "mesh-calibration") else "strong"
         verified[label] = pin(compare(run, label, rows, env, kind=kind))
     write(run / "verified.json", dict(schema="openmhd.slurm.benchmark-result.v1",
                                       source=plan["source"], suite=plan["suite"], cases=len(jobs),
@@ -478,7 +525,10 @@ def worker(run, stage, index):
     configuration = read(run / "submission/configuration.json")
     require(configuration["plan"] == pin(run / "plan.json"), "submitted plan identity")
     if configuration["node"]:
-        require(os.environ["SLURMD_NODENAME"] == configuration["node"], "requested Slurm node")
+        allowed = {configuration["node"]}
+        if stage == "case" and plan["groups"][index].get("nodes") == 2:
+            allowed.add(configuration["peer_node"])
+        require(os.environ["SLURMD_NODENAME"] in allowed, "requested Slurm node")
     env = dict(os.environ, OPENMHD_JOB_SCHEDULER="slurm", OMP_NUM_THREADS="1",
                MKL_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
     if plan["tasks"]:
@@ -524,13 +574,14 @@ def main():
     stage = cli.add_parser("prepare")
     stage.add_argument("run", type=Path)
     stage.add_argument("suite", choices=("canary", "mesh", "mesh-calibration", "indexed-geometry",
-                                         "field-operators", "hybrid", "gravity", "analysis"))
+                                         "field-operators", "inter-node", "hybrid", "gravity", "analysis"))
     check = cli.add_parser("check")
     check.add_argument("run", type=Path)
     start = cli.add_parser("submit")
     start.add_argument("run", type=Path)
     start.add_argument("--partition", required=True)
     start.add_argument("--node")
+    start.add_argument("--peer-node", help="second Slurm node for the inter-node campaign")
     start.add_argument("--account")
     start.add_argument("--mpi")
     start.add_argument("--mpi-prefix", type=Path)

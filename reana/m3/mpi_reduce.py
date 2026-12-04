@@ -26,11 +26,43 @@ def end_rows(body):
     rows = list(csv.reader(io.StringIO(body.decode())))
     return [rows[0], *[r for r in rows[1:] if r[0]==rows[-1][0]]]
 
+
+def compare_topologies(rows, science, identity):
+    groups = {}
+    for row in rows:
+        case = row["case"]
+        if case["reference"]:
+            continue
+        mode = case.get("halo", "sparse")
+        node_count = case["nodes"]
+        layouts = groups.setdefault(mode, {})
+        require(node_count not in layouts, "one case per topology and halo mode")
+        layouts[node_count] = row
+    require(groups, "measured inter-node layouts")
+    comparisons = {}
+    for mode, layouts in groups.items():
+        require(set(layouts) == {1, 2}, "one- and two-node pair for each halo mode")
+        one, two = layouts[1], layouts[2]
+        placement = {"nodes", "slurm_nodes", "writer_node"}
+        require({k: v for k, v in one["case"].items() if k not in placement}
+                == {k: v for k, v in two["case"].items() if k not in placement}
+                and set(one["case"]["slurm_nodes"]) < set(two["case"]["slurm_nodes"]),
+                "the paired layout changes only the node placement")
+        require(science[one[identity]] == science[two[identity]], "inter-node output or ownership mismatch")
+        require(all(math.isfinite(row["seconds"]) and row["seconds"] > 0 for row in (one, two)),
+                "positive topology timings")
+        comparisons[mode] = dict(one_node_job_id=one[identity], two_node_job_id=two[identity],
+                                 one_node_median_seconds=one["seconds"], two_node_median_seconds=two["seconds"],
+                                 two_node_time_ratio=two["seconds"] / one["seconds"])
+    return comparisons
+
+
 def main():
     plan=json.loads(Path("comparison.json").read_bytes())
     rows=[]
     science={}
     scheduler = plan.get("scheduler", "reana")
+    flavor = plan["kind"]
     require(scheduler in ("reana", "slurm"), "known scheduler")
     identity = "job_id" if scheduler == "slurm" else "uuid"
     require(len({k[identity] for k in plan["cases"]})==len(plan["cases"]), "unique case executions")
@@ -54,9 +86,19 @@ def main():
                          median_rank_compute_wall=statistics.median(max(r["elapsed"] for r in s["ranks"]) for s in result["samples"]),
                          halo_bytes=sum(r["halo"] for r in result["samples"][0]["ranks"]),
                          work=[r["work"] for r in result["samples"][0]["ranks"]]))
-    flavor=plan["kind"]
+        if flavor == "topology":
+            from slurm_layout import placements
+
+            log = Path(f"case-{i}.log").read_bytes()
+            require(sha(log) == result["stdout_stderr_sha256"], "original Slurm rank log")
+            observed = placements(log.decode(), c)
+            require(len(observed) == len(result["samples"])
+                    and all(observed[j] == sample["rank_placements"]
+                            for j, sample in enumerate(result["samples"])), "verified Slurm rank placement")
+            rows[-1]["rank_placements"] = [observed[j] for j in range(len(observed))]
+            rows[-1]["inputs"] = result["inputs"]
     require(flavor in ("strong", "weak", "restart") or
-            (flavor == "layout" and scheduler == "slurm"), "known comparison kind")
+            (flavor in ("layout", "topology") and scheduler == "slurm"), "known comparison kind")
     if flavor == "layout":
         require(all(not row["case"]["reference"] for row in rows), "one solver across timed layouts")
         baselines = [row for row in rows if (row["case"]["ranks"], row["case"]["threads"]) == (1, 1)]
@@ -90,6 +132,9 @@ def main():
              comparison_sha256=sha(Path("comparison.json").read_bytes()))
     if scheduler == "slurm":
         out["scheduler"] = scheduler
+    if flavor == "topology":
+        require(all(row["inputs"] == ref["inputs"] for row in rows), "identical inter-node fixture bytes")
+        out["topology_comparisons"] = compare_topologies(rows, science, identity)
     Path("verified.json").write_text(json.dumps(out,indent=2,allow_nan=False)+"\n")
 
 if __name__=="__main__":

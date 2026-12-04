@@ -13,6 +13,8 @@ on:
           - mesh
           - mesh-calibration
           - indexed-geometry
+          - field-operators
+          - inter-node
           - hybrid
           - gravity
           - analysis
@@ -33,6 +35,7 @@ jobs:
       NEWTON_RUN_ROOT: ${{ vars.NEWTON_RUN_ROOT }}
       NEWTON_PARTITION: ${{ vars.NEWTON_PARTITION }}
       NEWTON_NODE: ${{ vars.NEWTON_NODE }}
+      NEWTON_PEER_NODE: ${{ vars.NEWTON_PEER_NODE }}
       NEWTON_MPI: ${{ vars.NEWTON_MPI }}
       NEWTON_MPI_PREFIX: ${{ vars.NEWTON_MPI_PREFIX }}
       NEWTON_RUST_BIN: ${{ vars.NEWTON_RUST_BIN }}
@@ -49,6 +52,11 @@ jobs:
           python3 -B scripts/slurm_benchmark.py prepare "$run" "$SUITE"
           options=()
           if [[ -n "$NEWTON_NODE" ]]; then options+=(--node "$NEWTON_NODE"); fi
+          if [[ "$SUITE" == inter-node ]]; then
+            : "${NEWTON_NODE:?configure the primary Slurm node}"
+            : "${NEWTON_PEER_NODE:?configure the second Slurm node}"
+            options+=(--peer-node "$NEWTON_PEER_NODE")
+          fi
           if [[ "$SUITE" != analysis ]]; then
             : "${NEWTON_MPI:?configure the site MPI launcher}"
             : "${NEWTON_MPI_PREFIX:?configure the installed site MPI}"

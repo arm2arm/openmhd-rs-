@@ -76,8 +76,13 @@ def layout_launch(case, env, reana_options=()):
                 or not os.environ.get("SLURM_JOB_ID")):
             raise ValueError("Slurm allocation does not match the registered ranks and threads")
         mpi = os.environ["OPENMHD_SLURM_MPI"]
-        argv = ["srun", "--mpi=" + mpi, "--cpu-bind=cores", "--kill-on-bad-exit=1",
+        binding = "threads" if "slurm_nodes" in case else "cores"
+        argv = ["srun", "--mpi=" + mpi, "--cpu-bind=" + binding, "--kill-on-bad-exit=1",
                 "--ntasks=" + str(ranks), "--cpus-per-task=" + str(threads)]
+        if "slurm_nodes" in case:
+            nodes = len(case["slurm_nodes"])
+            argv.extend(["--exact", f"--nodes={nodes}", f"--ntasks-per-node={ranks // nodes}",
+                         "--distribution=block:block", "--threads-per-core=1"])
         return argv, env
     if scheduler != "reana":
         raise ValueError("unknown MPI scheduler " + scheduler)
