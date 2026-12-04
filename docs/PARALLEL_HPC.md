@@ -200,4 +200,12 @@ the conservative cover included the full catalogue on each computing
 rank. In the single-cell case, the two nonroot ranks with no cells received
 zero coordinates at both epochs. [Replay, traffic and file hashes](../tests/reference/m3_parallel/newton-slurm-validation/scattered-catalogue-replay-0804226.json)
 
+The 27-cell moving-field control ran on the Newton login host with eight
+MPI ranks and one thread per rank. Sparse and full exchange both reproduced
+all three serial field, operator and rate CSVs byte for byte. For the
+shared-face adjoint, Gram and moving forward and adjoint collections, the
+sum of recorded receives fell from 1,653,757 to 197,381 bytes. In sparse
+mode only the writer received those contributions. The login-host control
+used Open MPI shared-memory transport. [Control, checksums and Slurm job identities](../tests/reference/m3_parallel/newton-slurm-validation/field-output-login-aaa3abc.json)
+
 At 2,048 particles on one MPI rank, the seven-sample median force-kernel time fell from 87.77 ms on one thread to 5.50 ms on sixteen OpenMP threads. Rayon went from 87.89 ms to 5.57 ms. These are single-node direct-force measurements. [Timings and execution identities](../tests/reference/m3_parallel/newton-slurm-validation/native-gravity-15fd804.json)

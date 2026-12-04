@@ -1,0 +1,355 @@
+{
+  "binary_sha256": "15babf2ced04a54e0c2d74749a22b73ad1c13ddd0c544face20435ff3facc240",
+  "body_manifest": {
+    "evidence.tar": {
+      "bytes": 133120,
+      "sha256": "ecf4c6435c5e7d98dc584fbd44864e2b68922be9991c0a729f4a61c01f7248f1"
+    },
+    "login-preflight-retry/full.log": {
+      "bytes": 9126,
+      "sha256": "d5731d642c298d66f79c3cf8e00bc3af5bac16fcab0349f9d285dd6116ab2e1b"
+    },
+    "login-preflight-retry/serial.log": {
+      "bytes": 127,
+      "sha256": "c780a3e5146c2863c3426087a99bcf68ade99788b2048aecbd828f3a71f510b3"
+    },
+    "login-preflight-retry/sparse.log": {
+      "bytes": 13051,
+      "sha256": "0726afc3bab59b9002c8745e9c5adaa11bbf25a1970d849b46e5f7769e661ed6"
+    },
+    "login-preflight-retry/verified.json": {
+      "bytes": 8841,
+      "sha256": "405245ac5ba48394dfac02e0df72d995bbbad3293275b2e153ff3a8cc118ae17"
+    },
+    "login-preflight/build.log": {
+      "bytes": 2792,
+      "sha256": "07f25dd55ee50c0a9a6c8aae507b2392acab988cb84e1a7aa33fa4ac4eeb15d9"
+    },
+    "login-preflight/clippy.log": {
+      "bytes": 3926,
+      "sha256": "72afc2f4844ef549fa93ae50cd28659eae88543d392501f686b112f33db128cd"
+    },
+    "login-preflight/exit-code": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "login-preflight/serial.log": {
+      "bytes": 25590,
+      "sha256": "eeaf3d66158f7af6b3a5de7992561c4c869617b11f001f5e0dcb5340efdaadb1"
+    },
+    "login-preflight/sparse.log": {
+      "bytes": 1378,
+      "sha256": "42508fa774dfe24b233bbb7755cbdb11583133b6c1394479910dbca21bc835e8"
+    },
+    "plan.json": {
+      "bytes": 56374,
+      "sha256": "ab76638ad5fc0a41f649f3d1dd9afa9e056eb86ff0ec1dd42753773af5144d9e"
+    },
+    "submission/jobs.json": {
+      "bytes": 120,
+      "sha256": "5d2ff5c5b6f5bce0ce62bbabb743c2f2044eb30e4279285579dde82dc3cfacce"
+    }
+  },
+  "cases": [
+    {
+      "diagnostics": {
+        "adjoint_residual": 6.938893903907228e-17,
+        "cells": 27,
+        "derivative_adjoint_residual": 3.903127820947816e-18,
+        "global_extensive_rates": {
+          "de": 4.4885969940899884e-17,
+          "dm": -1.951563910473908e-18,
+          "dpx": -5.328853677766254e-17,
+          "dpy": -2.225324959026498e-17,
+          "dpz": -9.974659986866641e-18
+        },
+        "intensive_mean": [
+          0.5,
+          -0.25,
+          0.125
+        ],
+        "mean_derivative": [
+          -2.973085644862594e-19,
+          -3.3457801416544863e-20,
+          1.2006692027329707e-19
+        ],
+        "point_adjoint_residuals": {
+          "ca": 1.734723475976807e-18,
+          "cda": 1.5178830414797062e-18
+        },
+        "point_divergence_budgets": {
+          "corrected_face_limited": 3.327145416814892e-17,
+          "corrected_face_mean": 3.131989025767501e-17,
+          "corrected_skew": 9.107298248878237e-18,
+          "linear_face_limited": 1.8512752095189988e-17,
+          "linear_face_mean": 7.724940478959219e-19,
+          "linear_skew": 8.470329472543003e-18,
+          "quadratic_face_limited": 4.0982828885062267e-17,
+          "quadratic_face_mean": 5.1116744300902517e-17,
+          "quadratic_skew": 6.360539807521992e-17
+        },
+        "point_same_fit_div_b": 1.734723475976807e-18
+      },
+      "files": {
+        "field-operators.csv": "3df43a829c47c564bb9323deee08f06bc96e06afd6052bf344a8990a46f7daf1",
+        "point-operators.csv": "add795165c809ef764984236598fcb7d03155cccd527ffd6cd9791c11908c288",
+        "rates.csv": "809f74c48fbcf52af520b6548348a084a25663699e9d3d2aadfcdc4f4ee047e1"
+      },
+      "inputs": {
+        "fields.txt": "247de1944e08b981a3ea3e9b9df330383661ccf01ee3e378b9cf4d24b01963e2",
+        "input.txt": "0addeb7e406a04c945f401f65beca0f76b7295c757fb9874929492b5ba5dbaf7",
+        "jitter.bits": "9af26a8993642cda7477c62bb1862609767fbe9fc24bd95f1b82a0fd5f4fdb70"
+      },
+      "layout": "serial",
+      "log_sha256": "c780a3e5146c2863c3426087a99bcf68ade99788b2048aecbd828f3a71f510b3",
+      "operator_gathers": {},
+      "ranks": 1,
+      "received": {}
+    },
+    {
+      "diagnostics": {
+        "adjoint_residual": 6.938893903907228e-17,
+        "cells": 27,
+        "derivative_adjoint_residual": 3.903127820947816e-18,
+        "global_extensive_rates": {
+          "de": 4.4885969940899884e-17,
+          "dm": -1.951563910473908e-18,
+          "dpx": -5.328853677766254e-17,
+          "dpy": -2.225324959026498e-17,
+          "dpz": -9.974659986866641e-18
+        },
+        "intensive_mean": [
+          0.5,
+          -0.25,
+          0.125
+        ],
+        "mean_derivative": [
+          -2.973085644862594e-19,
+          -3.3457801416544863e-20,
+          1.2006692027329707e-19
+        ],
+        "point_adjoint_residuals": {
+          "ca": 1.734723475976807e-18,
+          "cda": 1.5178830414797062e-18
+        },
+        "point_divergence_budgets": {
+          "corrected_face_limited": 3.327145416814892e-17,
+          "corrected_face_mean": 3.131989025767501e-17,
+          "corrected_skew": 9.107298248878237e-18,
+          "linear_face_limited": 1.8512752095189988e-17,
+          "linear_face_mean": 7.724940478959219e-19,
+          "linear_skew": 8.470329472543003e-18,
+          "quadratic_face_limited": 4.0982828885062267e-17,
+          "quadratic_face_mean": 5.1116744300902517e-17,
+          "quadratic_skew": 6.360539807521992e-17
+        },
+        "point_same_fit_div_b": 1.734723475976807e-18
+      },
+      "files": {
+        "field-operators.csv": "3df43a829c47c564bb9323deee08f06bc96e06afd6052bf344a8990a46f7daf1",
+        "point-operators.csv": "add795165c809ef764984236598fcb7d03155cccd527ffd6cd9791c11908c288",
+        "rates.csv": "809f74c48fbcf52af520b6548348a084a25663699e9d3d2aadfcdc4f4ee047e1"
+      },
+      "inputs": {
+        "fields.txt": "247de1944e08b981a3ea3e9b9df330383661ccf01ee3e378b9cf4d24b01963e2",
+        "input.txt": "0addeb7e406a04c945f401f65beca0f76b7295c757fb9874929492b5ba5dbaf7",
+        "jitter.bits": "9af26a8993642cda7477c62bb1862609767fbe9fc24bd95f1b82a0fd5f4fdb70"
+      },
+      "layout": "sparse",
+      "log_sha256": "0726afc3bab59b9002c8745e9c5adaa11bbf25a1970d849b46e5f7769e661ed6",
+      "operator_gathers": {
+        "moving-forward-adjoint": {
+          "0": 21968,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0
+        },
+        "static-adjoint-gram": {
+          "0": 175413,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0
+        }
+      },
+      "ranks": 8,
+      "received": {
+        "ale-output-rates": {
+          "0": 960,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0
+        },
+        "auxiliary-interpolation": {
+          "0": 2304,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0
+        },
+        "curl-output-field": {
+          "0": 576,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0
+        },
+        "curl-owned-field": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0
+        },
+        "moving-curl-output": {
+          "0": 576,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0
+        },
+        "point3-reconstruction": {
+          "0": 2304,
+          "1": 2208,
+          "2": 2304,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0
+        }
+      }
+    },
+    {
+      "diagnostics": {
+        "adjoint_residual": 6.938893903907228e-17,
+        "cells": 27,
+        "derivative_adjoint_residual": 3.903127820947816e-18,
+        "global_extensive_rates": {
+          "de": 4.4885969940899884e-17,
+          "dm": -1.951563910473908e-18,
+          "dpx": -5.328853677766254e-17,
+          "dpy": -2.225324959026498e-17,
+          "dpz": -9.974659986866641e-18
+        },
+        "intensive_mean": [
+          0.5,
+          -0.25,
+          0.125
+        ],
+        "mean_derivative": [
+          -2.973085644862594e-19,
+          -3.3457801416544863e-20,
+          1.2006692027329707e-19
+        ],
+        "point_adjoint_residuals": {
+          "ca": 1.734723475976807e-18,
+          "cda": 1.5178830414797062e-18
+        },
+        "point_divergence_budgets": {
+          "corrected_face_limited": 3.327145416814892e-17,
+          "corrected_face_mean": 3.131989025767501e-17,
+          "corrected_skew": 9.107298248878237e-18,
+          "linear_face_limited": 1.8512752095189988e-17,
+          "linear_face_mean": 7.724940478959219e-19,
+          "linear_skew": 8.470329472543003e-18,
+          "quadratic_face_limited": 4.0982828885062267e-17,
+          "quadratic_face_mean": 5.1116744300902517e-17,
+          "quadratic_skew": 6.360539807521992e-17
+        },
+        "point_same_fit_div_b": 1.734723475976807e-18
+      },
+      "files": {
+        "field-operators.csv": "3df43a829c47c564bb9323deee08f06bc96e06afd6052bf344a8990a46f7daf1",
+        "point-operators.csv": "add795165c809ef764984236598fcb7d03155cccd527ffd6cd9791c11908c288",
+        "rates.csv": "809f74c48fbcf52af520b6548348a084a25663699e9d3d2aadfcdc4f4ee047e1"
+      },
+      "inputs": {
+        "fields.txt": "247de1944e08b981a3ea3e9b9df330383661ccf01ee3e378b9cf4d24b01963e2",
+        "input.txt": "0addeb7e406a04c945f401f65beca0f76b7295c757fb9874929492b5ba5dbaf7",
+        "jitter.bits": "9af26a8993642cda7477c62bb1862609767fbe9fc24bd95f1b82a0fd5f4fdb70"
+      },
+      "layout": "full",
+      "log_sha256": "d5731d642c298d66f79c3cf8e00bc3af5bac16fcab0349f9d285dd6116ab2e1b",
+      "operator_gathers": {
+        "moving-forward-adjoint": {
+          "0": 22432,
+          "1": 21502,
+          "2": 22432,
+          "3": 22432,
+          "4": 21502,
+          "5": 22432,
+          "6": 21502,
+          "7": 22432
+        },
+        "static-adjoint-gram": {
+          "0": 175413,
+          "1": 175413,
+          "2": 188748,
+          "3": 191415,
+          "4": 178969,
+          "5": 188748,
+          "6": 177191,
+          "7": 201194
+        }
+      },
+      "ranks": 8,
+      "received": {}
+    }
+  ],
+  "execution_host": "Newton login host",
+  "launch_attempt": {
+    "layout": "8 ranks on the login host",
+    "original_log": {
+      "bytes": 1378,
+      "sha256": "42508fa774dfe24b233bbb7755cbdb11583133b6c1394479910dbca21bc835e8"
+    },
+    "outcome": "slot declaration rejected before starting ranks"
+  },
+  "login_transport": "Open MPI ob1 with shared memory",
+  "passed": true,
+  "plan_sha256": "ab76638ad5fc0a41f649f3d1dd9afa9e056eb86ff0ec1dd42753773af5144d9e",
+  "schema": "openmhd-newton-field-login-check-v1",
+  "scientific_payload_bytes": {
+    "full": 1653757,
+    "serial": 0,
+    "sparse": 197381
+  },
+  "slurm_jobs": {
+    "build": "484",
+    "cases-0": "485",
+    "cases-1": "486",
+    "cases-2": "487",
+    "cases-3": "488",
+    "review": "489"
+  },
+  "source": "aaa3abc0b8bfa3e21217d7066c2c127c21e805a0",
+  "source_plan": {
+    "bytes": 56374,
+    "sha256": "ab76638ad5fc0a41f649f3d1dd9afa9e056eb86ff0ec1dd42753773af5144d9e"
+  },
+  "strict_clippy": true
+}
