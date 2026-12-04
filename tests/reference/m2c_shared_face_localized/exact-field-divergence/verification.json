@@ -1,0 +1,1544 @@
+{
+  "archive": {
+    "bytes": 1189242,
+    "members": {
+      "coordinator.py": {
+        "bytes": 7597,
+        "sha256": "cbad42484320fe68ff768871afa4cf167692c2a7d7c518843a8d21c0bbff799a"
+      },
+      "m2c_localized_reference_divergence.py": {
+        "bytes": 2301,
+        "sha256": "4ce9a9c4dc2fc545ddf7b3452f941d2adb13343f243e9cd33281c4913ed36fb7"
+      },
+      "preflight/inputs.json": {
+        "bytes": 1782,
+        "sha256": "539d1834b0b3682f64f6ee33ae1cb4a0c562e7f8282c8996423c2054e720716f"
+      },
+      "preflight/outputs/result.json": {
+        "bytes": 1126,
+        "sha256": "f60c06bc67788ac0f1c7280babf81072b015bbe8c78526b9f779ae352b9371c0"
+      },
+      "preflight/preflight.json": {
+        "bytes": 1113,
+        "sha256": "4a44121d7a47484796da9ed8d4534b2648664bfcf33e52345ef27b2eaf4d0376"
+      },
+      "preflight/reana.yaml": {
+        "bytes": 1105,
+        "sha256": "53985488cd019b233af9eb92c083a8780e36970d6a5af79a7ffc814b754d9b17"
+      },
+      "preflight/result.json": {
+        "bytes": 423,
+        "sha256": "f6e6b4474c62a228b04b65f051359425a19b9335022d41780c5a39409f1ac20e"
+      },
+      "preflight/terminal.json": {
+        "bytes": 207,
+        "sha256": "c0be699c3a577c749b605098a54a9dec4e1f4148ac509c4e919c85e363d2edc1"
+      },
+      "preflight/verified-start.json": {
+        "bytes": 334,
+        "sha256": "c82be927c9007d61746a92a1fabbd7b5e5f5f9d0713ecbe09e7fffa4e7a161b9"
+      },
+      "xy-n16-average/case.json": {
+        "bytes": 3231,
+        "sha256": "87fc81322ffc01498ee4b5ac56911f88c740012530a9c5eb0b07fa6e747a2294"
+      },
+      "xy-n16-average/inputs.json": {
+        "bytes": 1921,
+        "sha256": "350ffbe5f541680fb195f72b5eb09cece9b6b9677f89c90b1194364938fee63c"
+      },
+      "xy-n16-average/outputs/arithmetic.npy": {
+        "bytes": 32896,
+        "sha256": "2365bba142e990ecc22dcd9f68a33b417cca35dba025f4096863d376af7c7875"
+      },
+      "xy-n16-average/outputs/result.json": {
+        "bytes": 3717,
+        "sha256": "a7e856959aa59cb6326e0019d1a5b213083957df0af53771827aba3d5cd74cda"
+      },
+      "xy-n16-average/reana.yaml": {
+        "bytes": 1178,
+        "sha256": "adb77ec4336df7b41113bcf0470b4327500d7c4733980c60b6693d7bb82e8956"
+      },
+      "xy-n16-average/result.json": {
+        "bytes": 564,
+        "sha256": "840e067056815a5d105ac5dc10272a7e73923326683a40be9035532545229c1a"
+      },
+      "xy-n16-average/terminal.json": {
+        "bytes": 217,
+        "sha256": "c622b5cd182b8d42f1450753d9bf69e6f188a90ae3f89d34bfb79d871b378faf"
+      },
+      "xy-n16-average/verified-start.json": {
+        "bytes": 338,
+        "sha256": "6cfae702ba34c9ba88ac240ba665c24c310d44c1fafea0e849bc87542dc285e0"
+      },
+      "xy-n16-point/case.json": {
+        "bytes": 3229,
+        "sha256": "6b8cbc923864429a506a6898a98a1acfe0af1ecec02ebb7f844042c5dd743573"
+      },
+      "xy-n16-point/inputs.json": {
+        "bytes": 1921,
+        "sha256": "f2f0dd8824f0fec26f53afc7d0cca4f4e78087b944044112fd54448c74b18291"
+      },
+      "xy-n16-point/outputs/arithmetic.npy": {
+        "bytes": 32896,
+        "sha256": "c961d65612e954cca07be151804eaff5a05cd9d60f56c42e83e86fc1c9fcd90d"
+      },
+      "xy-n16-point/outputs/result.json": {
+        "bytes": 3715,
+        "sha256": "cd0d2a01a73e0b3432efa81fdac371c0ab3509c30933be31036e82d4364af8d2"
+      },
+      "xy-n16-point/reana.yaml": {
+        "bytes": 1178,
+        "sha256": "adb77ec4336df7b41113bcf0470b4327500d7c4733980c60b6693d7bb82e8956"
+      },
+      "xy-n16-point/result.json": {
+        "bytes": 562,
+        "sha256": "f329c851d0ddd17bca48f9539c0793abe0d33dfb1cc454f876428971754a6c81"
+      },
+      "xy-n16-point/terminal.json": {
+        "bytes": 213,
+        "sha256": "7c9dc5cc7b466eff2e17fe61f2702c5d053bae84e9474acf106e8aa4a13f08d8"
+      },
+      "xy-n16-point/verified-start.json": {
+        "bytes": 336,
+        "sha256": "7ab86375b45b4804453fbd448d0165effdd4c6c1263b3abf492de85d6ee4a84f"
+      },
+      "xy-n32-average/case.json": {
+        "bytes": 3231,
+        "sha256": "ecd01e1cead3340220953e58837012e75f0ce6b8718e28041046f0a33b06375f"
+      },
+      "xy-n32-average/inputs.json": {
+        "bytes": 1923,
+        "sha256": "aa5091123ed72d5facec3e8fa3c3fe1f0e690e011e365a0aafe99cf3d3443648"
+      },
+      "xy-n32-average/outputs/arithmetic.npy": {
+        "bytes": 262272,
+        "sha256": "c34815b5288c104a611063a71dd67e6ceb5727a8145811cf7316a391394df1af"
+      },
+      "xy-n32-average/outputs/result.json": {
+        "bytes": 3718,
+        "sha256": "79269be7f1779b0408aa85205cf642148db02c79d84b7dc864ef4b63049acdc3"
+      },
+      "xy-n32-average/reana.yaml": {
+        "bytes": 1178,
+        "sha256": "adb77ec4336df7b41113bcf0470b4327500d7c4733980c60b6693d7bb82e8956"
+      },
+      "xy-n32-average/result.json": {
+        "bytes": 565,
+        "sha256": "2367c9b599024f69f16bfc6640610c5ef3cc8444f990ba40114dcd69e46a8664"
+      },
+      "xy-n32-average/terminal.json": {
+        "bytes": 217,
+        "sha256": "60e920074ef200c95fae7093d9e31a7247a092d11fa6e858051343b1d0516622"
+      },
+      "xy-n32-average/verified-start.json": {
+        "bytes": 338,
+        "sha256": "7aaff79247aadd31e39908c77459d0d2282639684b5b7562a75ff9c09b68d118"
+      },
+      "xy-n32-point/case.json": {
+        "bytes": 3229,
+        "sha256": "0d34c6f82f69bfd728791f08d32fbaf774d2b916e9948ba1b0eddd42627ab585"
+      },
+      "xy-n32-point/inputs.json": {
+        "bytes": 1923,
+        "sha256": "9eb6186a06aa9844fa155605d71ed3452f62491269f8f09e1844eac2645eca4a"
+      },
+      "xy-n32-point/outputs/arithmetic.npy": {
+        "bytes": 262272,
+        "sha256": "205f46bd6b847a4262e6431eb60c90ac82e3f1a42e450a09ce9a89a8a7511920"
+      },
+      "xy-n32-point/outputs/result.json": {
+        "bytes": 3717,
+        "sha256": "ff25ae703de4bf57e2a88d5144c078aabe9ae9a99e6061b168d4f9c59a1f3d27"
+      },
+      "xy-n32-point/reana.yaml": {
+        "bytes": 1178,
+        "sha256": "adb77ec4336df7b41113bcf0470b4327500d7c4733980c60b6693d7bb82e8956"
+      },
+      "xy-n32-point/result.json": {
+        "bytes": 563,
+        "sha256": "6d3fa2147e5cc3caab7e9760312d50a2173e8a02b749ad7eb7ea3067fb825f38"
+      },
+      "xy-n32-point/terminal.json": {
+        "bytes": 213,
+        "sha256": "5e5391a834c27efbda99a450357d62066d9ade1a3b2111021705f7e5d929152e"
+      },
+      "xy-n32-point/verified-start.json": {
+        "bytes": 336,
+        "sha256": "70e248c0caca22319c2d242bb1e4d3803afd690823142db30e9bd23c3b3227b4"
+      },
+      "xy-n8-average/case.json": {
+        "bytes": 3230,
+        "sha256": "1a20e25a44a81e71f2aff8bd0a001f9468fd14d3ed7398f79e546865ca850ec0"
+      },
+      "xy-n8-average/inputs.json": {
+        "bytes": 1920,
+        "sha256": "cb7bdcc77ec73383a8795eef1bb58d9fcceba9303e545959e9e27070f21cce4c"
+      },
+      "xy-n8-average/outputs/arithmetic.npy": {
+        "bytes": 4224,
+        "sha256": "03af734a7db198f470f4fe269583f232644beb634d3aee1ab222e4f2e94df01a"
+      },
+      "xy-n8-average/outputs/result.json": {
+        "bytes": 3718,
+        "sha256": "8a21a9a3da2e139623bece2b7addf9688497f28649bd9c1ddbfe77d96a4e9d81"
+      },
+      "xy-n8-average/reana.yaml": {
+        "bytes": 1178,
+        "sha256": "adb77ec4336df7b41113bcf0470b4327500d7c4733980c60b6693d7bb82e8956"
+      },
+      "xy-n8-average/result.json": {
+        "bytes": 562,
+        "sha256": "5a33bf72e473b4bf7a9ad48a688e06717021807cfe1cb72bb6f13fc9e32fc0bf"
+      },
+      "xy-n8-average/terminal.json": {
+        "bytes": 215,
+        "sha256": "74c6f90d5ea4a7d395d0112a33aed2018aa89a623251debe768eade18ea01474"
+      },
+      "xy-n8-average/verified-start.json": {
+        "bytes": 337,
+        "sha256": "0942d96e35578fcf6f76fd8e826734af6c35e43ec1be2712604396a036ef1b94"
+      },
+      "xy-n8-point/case.json": {
+        "bytes": 3228,
+        "sha256": "eb501dca6ab4f51e0411313d29a25a4de9c647fe6901d92b8ed27cc1085ab6d7"
+      },
+      "xy-n8-point/inputs.json": {
+        "bytes": 1920,
+        "sha256": "cb55833498e0810569bc0ec38067beee5fc25fe69f71f6dc516e2ba30372a630"
+      },
+      "xy-n8-point/outputs/arithmetic.npy": {
+        "bytes": 4224,
+        "sha256": "1f591f75983bdcddcfc6bb8b69fbd534e3b1f87667914a3c3f78471e4faee7eb"
+      },
+      "xy-n8-point/outputs/result.json": {
+        "bytes": 3713,
+        "sha256": "bd586a76db911759d240a83717f5d785033c18fd55fc6597eb513635a244465b"
+      },
+      "xy-n8-point/reana.yaml": {
+        "bytes": 1178,
+        "sha256": "adb77ec4336df7b41113bcf0470b4327500d7c4733980c60b6693d7bb82e8956"
+      },
+      "xy-n8-point/result.json": {
+        "bytes": 560,
+        "sha256": "f3e0f6cb95b0ec0deec0f08add5c8ef8f706f123bba761fab24da6bd648631a2"
+      },
+      "xy-n8-point/terminal.json": {
+        "bytes": 211,
+        "sha256": "b16581f43ce360e45679904d5aa22166d7d5aa471d38a2f8b991a0c04c990f03"
+      },
+      "xy-n8-point/verified-start.json": {
+        "bytes": 335,
+        "sha256": "65d925f1a506a96a06513f25b8b1e2cac1d1a7ed4c304b57ddd52a1e68efcc89"
+      },
+      "xyz-n16-average/case.json": {
+        "bytes": 3231,
+        "sha256": "cad5dd4a1a6c2bedecf743ae949b308bb87e8b6e55d06c48612c728032c9a241"
+      },
+      "xyz-n16-average/inputs.json": {
+        "bytes": 1921,
+        "sha256": "523759119cfa11f0d3483e642b16f813e5b37cf4a48bfec984ae7d29dde9dbd7"
+      },
+      "xyz-n16-average/outputs/arithmetic.npy": {
+        "bytes": 32896,
+        "sha256": "30308d078a155302e87fd9f1b788122aa698868d31c687b5fd22c72383f3c60e"
+      },
+      "xyz-n16-average/outputs/result.json": {
+        "bytes": 3717,
+        "sha256": "60c7862f4dc997f97989c4869519b8fc9cb24de3ae49138c736487482cb406f7"
+      },
+      "xyz-n16-average/reana.yaml": {
+        "bytes": 1178,
+        "sha256": "adb77ec4336df7b41113bcf0470b4327500d7c4733980c60b6693d7bb82e8956"
+      },
+      "xyz-n16-average/result.json": {
+        "bytes": 565,
+        "sha256": "001b81b1a7a61664b4f39551d210cd822d45496ea966fe68906822810eea6697"
+      },
+      "xyz-n16-average/terminal.json": {
+        "bytes": 219,
+        "sha256": "2f851244f6b77c02762e40fa63ddb562c6152a42102fa84be45f6b7c40a99585"
+      },
+      "xyz-n16-average/verified-start.json": {
+        "bytes": 339,
+        "sha256": "a5375a36d68ee00c088a6858e5fe1dff1cc8beb00ed15f10966ca0d0e16984d5"
+      },
+      "xyz-n16-point/case.json": {
+        "bytes": 3229,
+        "sha256": "8c979080551baa420b293f3dff7a760a03e3b750a8dc82c417240276fc1c2c96"
+      },
+      "xyz-n16-point/inputs.json": {
+        "bytes": 1921,
+        "sha256": "23b83dd9cf36b8c2e254385366db2dafea5837b607cbcb7458affbc4a2b2dbbd"
+      },
+      "xyz-n16-point/outputs/arithmetic.npy": {
+        "bytes": 32896,
+        "sha256": "20c39d824c4defea060a83c7af5c5253a3163a5b072805a1f84a7aafea4b6bd7"
+      },
+      "xyz-n16-point/outputs/result.json": {
+        "bytes": 3715,
+        "sha256": "e601dc8ec0368c340a8909ccc20becfe5de454d49031b74f1554bd01b7862698"
+      },
+      "xyz-n16-point/reana.yaml": {
+        "bytes": 1178,
+        "sha256": "adb77ec4336df7b41113bcf0470b4327500d7c4733980c60b6693d7bb82e8956"
+      },
+      "xyz-n16-point/result.json": {
+        "bytes": 563,
+        "sha256": "75c5f8925745b8aec02dccb274ef30aa9160eae9207b004c0560ed90191d00b4"
+      },
+      "xyz-n16-point/terminal.json": {
+        "bytes": 215,
+        "sha256": "0ed61c96b5061dd47078a844360e1db1e305300ca96c0cfb97c5a8b383df1440"
+      },
+      "xyz-n16-point/verified-start.json": {
+        "bytes": 337,
+        "sha256": "74568023748fae028ec46949494caf5f8b22ce96f3f1e2d26edb3b200d346899"
+      },
+      "xyz-n32-average/case.json": {
+        "bytes": 3231,
+        "sha256": "e3e3a4ba845e889d0af30d4914c3dcfe3ecd8b1de3b106bfbbf4c15261560d32"
+      },
+      "xyz-n32-average/inputs.json": {
+        "bytes": 1923,
+        "sha256": "a3c30c8b2693fd9959d1bea790c21bc8379855cdf3bc1ab5ccddb45316a94ede"
+      },
+      "xyz-n32-average/outputs/arithmetic.npy": {
+        "bytes": 262272,
+        "sha256": "13ba5b9b33014831bf8fb7dd585489b74be755fb0496a9c1a0e00e7937b562f7"
+      },
+      "xyz-n32-average/outputs/result.json": {
+        "bytes": 3719,
+        "sha256": "7de928ccbec0bf140c23d6187bfb4413faf17f79e1eb1957884c1f4fe2fbd82c"
+      },
+      "xyz-n32-average/reana.yaml": {
+        "bytes": 1178,
+        "sha256": "adb77ec4336df7b41113bcf0470b4327500d7c4733980c60b6693d7bb82e8956"
+      },
+      "xyz-n32-average/result.json": {
+        "bytes": 566,
+        "sha256": "56a93c914e61fdbd7d33860dab04b8ce5697f12aad776a164ef34527bf16306f"
+      },
+      "xyz-n32-average/terminal.json": {
+        "bytes": 219,
+        "sha256": "50677c0a7126a71efb937e02be7e0d71d85311122bec5cc5b166fac0b893ce4b"
+      },
+      "xyz-n32-average/verified-start.json": {
+        "bytes": 339,
+        "sha256": "aef93e5a42aa9e2b8c2af7b6e47692457bc324856d8e984381a83eef3dc6c111"
+      },
+      "xyz-n32-point/case.json": {
+        "bytes": 3229,
+        "sha256": "4a8d19de2c781fb5ae1d9e5011693a3641683d321c74e9860e19011fd962c395"
+      },
+      "xyz-n32-point/inputs.json": {
+        "bytes": 1923,
+        "sha256": "9021124a7df61e4f05c7c5e4fd93a83d153c89b6366001bd19087931ac8ebeb8"
+      },
+      "xyz-n32-point/outputs/arithmetic.npy": {
+        "bytes": 262272,
+        "sha256": "ebece5d8b7ac6a7d380bc978cad246a74c596f6dbd34f3d68ecd9af00c56eb0f"
+      },
+      "xyz-n32-point/outputs/result.json": {
+        "bytes": 3719,
+        "sha256": "cb1b61db8d8200129d89d7b3e925015c6675670873e390979c45954f94d923e2"
+      },
+      "xyz-n32-point/reana.yaml": {
+        "bytes": 1178,
+        "sha256": "adb77ec4336df7b41113bcf0470b4327500d7c4733980c60b6693d7bb82e8956"
+      },
+      "xyz-n32-point/result.json": {
+        "bytes": 564,
+        "sha256": "169d4a5c69963c75f549ba1a3653829ac8c1fd8f7f551b8c7ae2c2b67e8db6e2"
+      },
+      "xyz-n32-point/terminal.json": {
+        "bytes": 215,
+        "sha256": "d4b0beb07ee04de9296f033574bf057e85ecb6c87b843cabf373f94dd9d680df"
+      },
+      "xyz-n32-point/verified-start.json": {
+        "bytes": 337,
+        "sha256": "aaccfceed1545ef9db57407faa74b2ee19ac3d57ac116f538fa8bbd174bbff0a"
+      },
+      "xyz-n8-average/case.json": {
+        "bytes": 3230,
+        "sha256": "8d8ec13456c2290f2c16cde91007dc8c777e59d9969a1687b785f2b669c0fabf"
+      },
+      "xyz-n8-average/inputs.json": {
+        "bytes": 1920,
+        "sha256": "1c5a9ccecc2dc81fd6d756623d12da453c3c7ab6b72e2d1cc2e76ef169745da5"
+      },
+      "xyz-n8-average/outputs/arithmetic.npy": {
+        "bytes": 4224,
+        "sha256": "ed635a384e25a6c54f2e9cf81478565ecbdeb9ce778b2af439d745c72f5885c0"
+      },
+      "xyz-n8-average/outputs/result.json": {
+        "bytes": 3717,
+        "sha256": "a7ff8ded0a9bbce10c991430fce643e1408e0c97a40e6501154867004c28a727"
+      },
+      "xyz-n8-average/reana.yaml": {
+        "bytes": 1178,
+        "sha256": "adb77ec4336df7b41113bcf0470b4327500d7c4733980c60b6693d7bb82e8956"
+      },
+      "xyz-n8-average/result.json": {
+        "bytes": 563,
+        "sha256": "da4c1aa16a9790c68214982dcb9d79ca2288166091415d95c50cc494aa9f0c28"
+      },
+      "xyz-n8-average/terminal.json": {
+        "bytes": 217,
+        "sha256": "4c37f63c424b74552fff86101bc1afe783a0f2fb754bb7093f9bd112bd4bff9b"
+      },
+      "xyz-n8-average/verified-start.json": {
+        "bytes": 339,
+        "sha256": "42a3dd6307aca9bfaef9e6b61e0773d559956cee58bd0a0699f32eff68ce17df"
+      },
+      "xyz-n8-point/case.json": {
+        "bytes": 3228,
+        "sha256": "3838a1b6947d6e08ea0c5fce3c7414e22709f4246d97b46f52421cd5c368e862"
+      },
+      "xyz-n8-point/inputs.json": {
+        "bytes": 1920,
+        "sha256": "26b2b5e8a006028b0b048bf49975d5d6873a0659b2675ad0162640e3301bb240"
+      },
+      "xyz-n8-point/outputs/arithmetic.npy": {
+        "bytes": 4224,
+        "sha256": "13aa70e91b103942cca3fe2b38fe860bc57a4557c88679f60bd8cd554ff310c9"
+      },
+      "xyz-n8-point/outputs/result.json": {
+        "bytes": 3714,
+        "sha256": "beaf6a6054f9ad2e10db4f0b0d6b87f0540b84274bfc1e1867aedda2af9e1f84"
+      },
+      "xyz-n8-point/reana.yaml": {
+        "bytes": 1178,
+        "sha256": "adb77ec4336df7b41113bcf0470b4327500d7c4733980c60b6693d7bb82e8956"
+      },
+      "xyz-n8-point/result.json": {
+        "bytes": 561,
+        "sha256": "94cdddd5ed90d4b5c609f073828e86920ca637d44aea186acdbbb4a3b4878502"
+      },
+      "xyz-n8-point/terminal.json": {
+        "bytes": 213,
+        "sha256": "2c2659a07028cdaa16fbaa0ccf08df7e57385db23e4ac1715b6b63d7c22806cd"
+      },
+      "xyz-n8-point/verified-start.json": {
+        "bytes": 336,
+        "sha256": "4b6723def65baa20d53fc6d448f325c0b7d0eb3184e9681b1d0bca664f8c87a2"
+      }
+    },
+    "name": "original-exact-field-divergence.tar.gz",
+    "sha256": "0f7baea3d358ed233aeb8638afa2bbfce2519f54c492ff8b16953f35d4a71afc"
+  },
+  "changes_cf_space_gate": false,
+  "ladders": {
+    "xy-average": {
+      "adjacent": [
+        0.5790615552825281,
+        -0.11076834985315065
+      ],
+      "rms": [
+        0.6230193046591629,
+        1.202080859941691,
+        1.0913125100885404
+      ],
+      "strict_decrease": false
+    },
+    "xy-point": {
+      "adjacent": [
+        0.8843439511367972,
+        -0.4597020677470802
+      ],
+      "rms": [
+        1.1716373986112085,
+        2.0559813497480057,
+        1.5962792820009255
+      ],
+      "strict_decrease": false
+    },
+    "xyz-average": {
+      "adjacent": [
+        0.08912771962905294,
+        0.0002546225337504704
+      ],
+      "rms": [
+        0.20204239403770305,
+        0.291170113666756,
+        0.29142473620050646
+      ],
+      "strict_decrease": false
+    },
+    "xyz-point": {
+      "adjacent": [
+        0.16958858441006486,
+        -0.10832911472409046
+      ],
+      "rms": [
+        0.3637483221127228,
+        0.5333369065227876,
+        0.4250077917986972
+      ],
+      "strict_decrease": false
+    }
+  },
+  "maximum_signed_budget": 9.714451465470119e-18,
+  "measurements": {
+    "xy-n16-average": {
+      "replayed_rms": 1.202080859941691,
+      "result": {
+        "case": {
+          "inputs": {
+            "generator-words.gz": "35deef27216d3a5f35c5c11eb97dcb729aca39baabe5fd4463ae048046f8d6d8",
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_localized_reference_divergence.py": "4ce9a9c4dc2fc545ddf7b3452f941d2adb13343f243e9cd33281c4913ed36fb7",
+            "m2c_localized_refinement.py": "498ebe8dd6bfbf52d9259462085363515792529d9ea698a13cf6cabcd49b9bbd",
+            "m2c_localized_volume.py": "cb86a29b1ca07534cdcc4883309bf8ae929977f3f9f6936d144d0f8a427f7760",
+            "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+            "m2c_shared_face_localized.py": "1eaf7190b6a5ed8d2116f463a2b22e2829c31c54842245173bf41d9ffe2aa2a5",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "reference.npz": "a0f52ba4ab91ed11bc641bd57c53c1d013fae3a55075a984ebe5bb53f26bfe89"
+          },
+          "metric_input_sha256": "14d0e7bf45b610f0565616d85cda548f5e056705822fc45355d03303975e6214",
+          "preflight": "f646615a-4848-4a41-a9d7-94fd493b652d",
+          "reference_case": {
+            "component": 2,
+            "control_import": "2429081d-ad7f-4bb5-a72d-725c24723f9e",
+            "control_uuid": {
+              "test_all_plateau_tetrahedral_gradients_match_polynomial_moments": "20c1b24b-43e8-45aa-976c-a932e25ca70b",
+              "test_gradient_matches_centered_differences_in_the_published_cutoff": "c6b8d4e9-f73f-4f24-8873-08c86566f1ff",
+              "test_transition_volume_matches_independent_surface_integrals": "c7f05156-53f4-44fe-9e72-a99122e3abac"
+            },
+            "exponents": [
+              1,
+              1,
+              0
+            ],
+            "generator_sha256": "fe2f5084c69b3a88fae037fbe55a8b6cb6b6c51c9b3c02708201b0177a1f22ca",
+            "inputs": {
+              "generator-words.gz": "35deef27216d3a5f35c5c11eb97dcb729aca39baabe5fd4463ae048046f8d6d8",
+              "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+              "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+              "m2c_localized_refinement.py": "498ebe8dd6bfbf52d9259462085363515792529d9ea698a13cf6cabcd49b9bbd",
+              "m2c_localized_volume.py": "cb86a29b1ca07534cdcc4883309bf8ae929977f3f9f6936d144d0f8a427f7760",
+              "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+              "m2c_shared_face_localized.py": "1eaf7190b6a5ed8d2116f463a2b22e2829c31c54842245173bf41d9ffe2aa2a5",
+              "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+              "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+              "protocol.md": "ce76f88f0b7bf27fc7cb7b0ca9e3bcac81481c91e4f0ba5888c683e7899ff2db"
+            },
+            "mean": [
+              0.3,
+              -0.2,
+              0.4
+            ],
+            "mesh": "seed1",
+            "mode": "reference",
+            "n": 16,
+            "source": "b7da52bcf647c9871325d0e9b46a56b07c5c08b6",
+            "threads": 2
+          },
+          "reference_workflow": "a7ed0769-f03e-4d24-9be9-3fcacfd27127",
+          "sampling": "average",
+          "source": "18ab8f5a1adb80b26c3451c666d0fe58cd03398d"
+        },
+        "divergence": {
+          "l1": 0.4059063433996982,
+          "maximum": 11.712324055509198,
+          "rms": 1.2020808599416912,
+          "signed_mean": -9.974659986866641e-18
+        },
+        "raw_sha256": "2365bba142e990ecc22dcd9f68a33b417cca35dba025f4096863d376af7c7875",
+        "schema": "openmhd.m2c.exact-localized-arithmetic-face-divergence.v1",
+        "signed_budget": 3.491130995403324e-18
+      },
+      "workflow": {
+        "inputs": "350ffbe5f541680fb195f72b5eb09cece9b6b9677f89c90b1194364938fee63c",
+        "outputs": {
+          "arithmetic.npy": {
+            "bytes": 32896,
+            "sha256": "2365bba142e990ecc22dcd9f68a33b417cca35dba025f4096863d376af7c7875"
+          },
+          "result.json": {
+            "bytes": 3717,
+            "sha256": "a7e856959aa59cb6326e0019d1a5b213083957df0af53771827aba3d5cd74cda"
+          }
+        },
+        "spec": "adb77ec4336df7b41113bcf0470b4327500d7c4733980c60b6693d7bb82e8956",
+        "uuid": "af423f54-bd2b-46a2-a2a3-00c9a1a7d560",
+        "workflow": "openmhd-cf-exact-div-18ab8f5a1a-xy-n16-average.1"
+      }
+    },
+    "xy-n16-point": {
+      "replayed_rms": 2.0559813497480057,
+      "result": {
+        "case": {
+          "inputs": {
+            "generator-words.gz": "35deef27216d3a5f35c5c11eb97dcb729aca39baabe5fd4463ae048046f8d6d8",
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_localized_reference_divergence.py": "4ce9a9c4dc2fc545ddf7b3452f941d2adb13343f243e9cd33281c4913ed36fb7",
+            "m2c_localized_refinement.py": "498ebe8dd6bfbf52d9259462085363515792529d9ea698a13cf6cabcd49b9bbd",
+            "m2c_localized_volume.py": "cb86a29b1ca07534cdcc4883309bf8ae929977f3f9f6936d144d0f8a427f7760",
+            "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+            "m2c_shared_face_localized.py": "1eaf7190b6a5ed8d2116f463a2b22e2829c31c54842245173bf41d9ffe2aa2a5",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "reference.npz": "a0f52ba4ab91ed11bc641bd57c53c1d013fae3a55075a984ebe5bb53f26bfe89"
+          },
+          "metric_input_sha256": "14d0e7bf45b610f0565616d85cda548f5e056705822fc45355d03303975e6214",
+          "preflight": "f646615a-4848-4a41-a9d7-94fd493b652d",
+          "reference_case": {
+            "component": 2,
+            "control_import": "2429081d-ad7f-4bb5-a72d-725c24723f9e",
+            "control_uuid": {
+              "test_all_plateau_tetrahedral_gradients_match_polynomial_moments": "20c1b24b-43e8-45aa-976c-a932e25ca70b",
+              "test_gradient_matches_centered_differences_in_the_published_cutoff": "c6b8d4e9-f73f-4f24-8873-08c86566f1ff",
+              "test_transition_volume_matches_independent_surface_integrals": "c7f05156-53f4-44fe-9e72-a99122e3abac"
+            },
+            "exponents": [
+              1,
+              1,
+              0
+            ],
+            "generator_sha256": "fe2f5084c69b3a88fae037fbe55a8b6cb6b6c51c9b3c02708201b0177a1f22ca",
+            "inputs": {
+              "generator-words.gz": "35deef27216d3a5f35c5c11eb97dcb729aca39baabe5fd4463ae048046f8d6d8",
+              "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+              "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+              "m2c_localized_refinement.py": "498ebe8dd6bfbf52d9259462085363515792529d9ea698a13cf6cabcd49b9bbd",
+              "m2c_localized_volume.py": "cb86a29b1ca07534cdcc4883309bf8ae929977f3f9f6936d144d0f8a427f7760",
+              "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+              "m2c_shared_face_localized.py": "1eaf7190b6a5ed8d2116f463a2b22e2829c31c54842245173bf41d9ffe2aa2a5",
+              "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+              "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+              "protocol.md": "ce76f88f0b7bf27fc7cb7b0ca9e3bcac81481c91e4f0ba5888c683e7899ff2db"
+            },
+            "mean": [
+              0.3,
+              -0.2,
+              0.4
+            ],
+            "mesh": "seed1",
+            "mode": "reference",
+            "n": 16,
+            "source": "b7da52bcf647c9871325d0e9b46a56b07c5c08b6",
+            "threads": 2
+          },
+          "reference_workflow": "a7ed0769-f03e-4d24-9be9-3fcacfd27127",
+          "sampling": "point",
+          "source": "18ab8f5a1adb80b26c3451c666d0fe58cd03398d"
+        },
+        "divergence": {
+          "l1": 0.6421993481660255,
+          "maximum": 17.926472438045586,
+          "rms": 2.055981349748006,
+          "signed_mean": -1.5178830414797062e-17
+        },
+        "raw_sha256": "c961d65612e954cca07be151804eaff5a05cd9d60f56c42e83e86fc1c9fcd90d",
+        "schema": "openmhd.m2c.exact-localized-arithmetic-face-divergence.v1",
+        "signed_budget": 5.312590645178972e-18
+      },
+      "workflow": {
+        "inputs": "f2f0dd8824f0fec26f53afc7d0cca4f4e78087b944044112fd54448c74b18291",
+        "outputs": {
+          "arithmetic.npy": {
+            "bytes": 32896,
+            "sha256": "c961d65612e954cca07be151804eaff5a05cd9d60f56c42e83e86fc1c9fcd90d"
+          },
+          "result.json": {
+            "bytes": 3715,
+            "sha256": "cd0d2a01a73e0b3432efa81fdac371c0ab3509c30933be31036e82d4364af8d2"
+          }
+        },
+        "spec": "adb77ec4336df7b41113bcf0470b4327500d7c4733980c60b6693d7bb82e8956",
+        "uuid": "46df5c64-6840-413a-b9f1-9ea428b7f7bc",
+        "workflow": "openmhd-cf-exact-div-18ab8f5a1a-xy-n16-point.1"
+      }
+    },
+    "xy-n32-average": {
+      "replayed_rms": 1.0913125100885404,
+      "result": {
+        "case": {
+          "inputs": {
+            "generator-words.gz": "0f841ac913a7cca35b50536468490c72c9bdcc2d76b725a1a83af427791488ab",
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_localized_reference_divergence.py": "4ce9a9c4dc2fc545ddf7b3452f941d2adb13343f243e9cd33281c4913ed36fb7",
+            "m2c_localized_refinement.py": "498ebe8dd6bfbf52d9259462085363515792529d9ea698a13cf6cabcd49b9bbd",
+            "m2c_localized_volume.py": "cb86a29b1ca07534cdcc4883309bf8ae929977f3f9f6936d144d0f8a427f7760",
+            "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+            "m2c_shared_face_localized.py": "1eaf7190b6a5ed8d2116f463a2b22e2829c31c54842245173bf41d9ffe2aa2a5",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "reference.npz": "2e423c891a69588e481434c44b9eb82b465c1fd3bad783c3b70a4283f3163b5e"
+          },
+          "metric_input_sha256": "8cba6a17c35c7b20e00046e3a3929958988d7e8c551738b8f386b48850ca1f2b",
+          "preflight": "f646615a-4848-4a41-a9d7-94fd493b652d",
+          "reference_case": {
+            "component": 2,
+            "control_import": "2429081d-ad7f-4bb5-a72d-725c24723f9e",
+            "control_uuid": {
+              "test_all_plateau_tetrahedral_gradients_match_polynomial_moments": "20c1b24b-43e8-45aa-976c-a932e25ca70b",
+              "test_gradient_matches_centered_differences_in_the_published_cutoff": "c6b8d4e9-f73f-4f24-8873-08c86566f1ff",
+              "test_transition_volume_matches_independent_surface_integrals": "c7f05156-53f4-44fe-9e72-a99122e3abac"
+            },
+            "exponents": [
+              1,
+              1,
+              0
+            ],
+            "generator_sha256": "bf95f331953fd80a53b97a8a31e3c1008e0700c337cd1f768c02431f6c9af879",
+            "inputs": {
+              "generator-words.gz": "0f841ac913a7cca35b50536468490c72c9bdcc2d76b725a1a83af427791488ab",
+              "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+              "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+              "m2c_localized_refinement.py": "498ebe8dd6bfbf52d9259462085363515792529d9ea698a13cf6cabcd49b9bbd",
+              "m2c_localized_volume.py": "cb86a29b1ca07534cdcc4883309bf8ae929977f3f9f6936d144d0f8a427f7760",
+              "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+              "m2c_shared_face_localized.py": "1eaf7190b6a5ed8d2116f463a2b22e2829c31c54842245173bf41d9ffe2aa2a5",
+              "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+              "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+              "protocol.md": "ce76f88f0b7bf27fc7cb7b0ca9e3bcac81481c91e4f0ba5888c683e7899ff2db"
+            },
+            "mean": [
+              0.3,
+              -0.2,
+              0.4
+            ],
+            "mesh": "seed1",
+            "mode": "reference",
+            "n": 32,
+            "source": "b7da52bcf647c9871325d0e9b46a56b07c5c08b6",
+            "threads": 2
+          },
+          "reference_workflow": "ce0b13a7-c766-40e6-b16d-8f6b27c57e21",
+          "sampling": "average",
+          "source": "18ab8f5a1adb80b26c3451c666d0fe58cd03398d"
+        },
+        "divergence": {
+          "l1": 0.30049288405738395,
+          "maximum": 16.81390137838514,
+          "rms": 1.0913125100885406,
+          "signed_mean": -1.620882247865829e-17
+        },
+        "raw_sha256": "c34815b5288c104a611063a71dd67e6ceb5727a8145811cf7316a391394df1af",
+        "schema": "openmhd.m2c.exact-localized-arithmetic-face-divergence.v1",
+        "signed_budget": 5.6730878675304015e-18
+      },
+      "workflow": {
+        "inputs": "aa5091123ed72d5facec3e8fa3c3fe1f0e690e011e365a0aafe99cf3d3443648",
+        "outputs": {
+          "arithmetic.npy": {
+            "bytes": 262272,
+            "sha256": "c34815b5288c104a611063a71dd67e6ceb5727a8145811cf7316a391394df1af"
+          },
+          "result.json": {
+            "bytes": 3718,
+            "sha256": "79269be7f1779b0408aa85205cf642148db02c79d84b7dc864ef4b63049acdc3"
+          }
+        },
+        "spec": "adb77ec4336df7b41113bcf0470b4327500d7c4733980c60b6693d7bb82e8956",
+        "uuid": "5d176696-64e5-4532-b2ea-0850a9cabe9b",
+        "workflow": "openmhd-cf-exact-div-18ab8f5a1a-xy-n32-average.1"
+      }
+    },
+    "xy-n32-point": {
+      "replayed_rms": 1.5962792820009255,
+      "result": {
+        "case": {
+          "inputs": {
+            "generator-words.gz": "0f841ac913a7cca35b50536468490c72c9bdcc2d76b725a1a83af427791488ab",
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_localized_reference_divergence.py": "4ce9a9c4dc2fc545ddf7b3452f941d2adb13343f243e9cd33281c4913ed36fb7",
+            "m2c_localized_refinement.py": "498ebe8dd6bfbf52d9259462085363515792529d9ea698a13cf6cabcd49b9bbd",
+            "m2c_localized_volume.py": "cb86a29b1ca07534cdcc4883309bf8ae929977f3f9f6936d144d0f8a427f7760",
+            "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+            "m2c_shared_face_localized.py": "1eaf7190b6a5ed8d2116f463a2b22e2829c31c54842245173bf41d9ffe2aa2a5",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "reference.npz": "2e423c891a69588e481434c44b9eb82b465c1fd3bad783c3b70a4283f3163b5e"
+          },
+          "metric_input_sha256": "8cba6a17c35c7b20e00046e3a3929958988d7e8c551738b8f386b48850ca1f2b",
+          "preflight": "f646615a-4848-4a41-a9d7-94fd493b652d",
+          "reference_case": {
+            "component": 2,
+            "control_import": "2429081d-ad7f-4bb5-a72d-725c24723f9e",
+            "control_uuid": {
+              "test_all_plateau_tetrahedral_gradients_match_polynomial_moments": "20c1b24b-43e8-45aa-976c-a932e25ca70b",
+              "test_gradient_matches_centered_differences_in_the_published_cutoff": "c6b8d4e9-f73f-4f24-8873-08c86566f1ff",
+              "test_transition_volume_matches_independent_surface_integrals": "c7f05156-53f4-44fe-9e72-a99122e3abac"
+            },
+            "exponents": [
+              1,
+              1,
+              0
+            ],
+            "generator_sha256": "bf95f331953fd80a53b97a8a31e3c1008e0700c337cd1f768c02431f6c9af879",
+            "inputs": {
+              "generator-words.gz": "0f841ac913a7cca35b50536468490c72c9bdcc2d76b725a1a83af427791488ab",
+              "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+              "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+              "m2c_localized_refinement.py": "498ebe8dd6bfbf52d9259462085363515792529d9ea698a13cf6cabcd49b9bbd",
+              "m2c_localized_volume.py": "cb86a29b1ca07534cdcc4883309bf8ae929977f3f9f6936d144d0f8a427f7760",
+              "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+              "m2c_shared_face_localized.py": "1eaf7190b6a5ed8d2116f463a2b22e2829c31c54842245173bf41d9ffe2aa2a5",
+              "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+              "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+              "protocol.md": "ce76f88f0b7bf27fc7cb7b0ca9e3bcac81481c91e4f0ba5888c683e7899ff2db"
+            },
+            "mean": [
+              0.3,
+              -0.2,
+              0.4
+            ],
+            "mesh": "seed1",
+            "mode": "reference",
+            "n": 32,
+            "source": "b7da52bcf647c9871325d0e9b46a56b07c5c08b6",
+            "threads": 2
+          },
+          "reference_workflow": "ce0b13a7-c766-40e6-b16d-8f6b27c57e21",
+          "sampling": "point",
+          "source": "18ab8f5a1adb80b26c3451c666d0fe58cd03398d"
+        },
+        "divergence": {
+          "l1": 0.39583231802431446,
+          "maximum": 25.623244275101662,
+          "rms": 1.5962792820009255,
+          "signed_mean": -1.0516761073109393e-17
+        },
+        "raw_sha256": "205f46bd6b847a4262e6431eb60c90ac82e3f1a42e450a09ce9a89a8a7511920",
+        "schema": "openmhd.m2c.exact-localized-arithmetic-face-divergence.v1",
+        "signed_budget": 3.680866375588287e-18
+      },
+      "workflow": {
+        "inputs": "9eb6186a06aa9844fa155605d71ed3452f62491269f8f09e1844eac2645eca4a",
+        "outputs": {
+          "arithmetic.npy": {
+            "bytes": 262272,
+            "sha256": "205f46bd6b847a4262e6431eb60c90ac82e3f1a42e450a09ce9a89a8a7511920"
+          },
+          "result.json": {
+            "bytes": 3717,
+            "sha256": "ff25ae703de4bf57e2a88d5144c078aabe9ae9a99e6061b168d4f9c59a1f3d27"
+          }
+        },
+        "spec": "adb77ec4336df7b41113bcf0470b4327500d7c4733980c60b6693d7bb82e8956",
+        "uuid": "ec73496b-2758-4040-90d0-6c814292d0cf",
+        "workflow": "openmhd-cf-exact-div-18ab8f5a1a-xy-n32-point.1"
+      }
+    },
+    "xy-n8-average": {
+      "replayed_rms": 0.6230193046591629,
+      "result": {
+        "case": {
+          "inputs": {
+            "generator-words.gz": "85b1241ea524f69d8fa52b3bb3aadd3c0d13579f67262d60a9e84baba8c7dcb3",
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_localized_reference_divergence.py": "4ce9a9c4dc2fc545ddf7b3452f941d2adb13343f243e9cd33281c4913ed36fb7",
+            "m2c_localized_refinement.py": "498ebe8dd6bfbf52d9259462085363515792529d9ea698a13cf6cabcd49b9bbd",
+            "m2c_localized_volume.py": "cb86a29b1ca07534cdcc4883309bf8ae929977f3f9f6936d144d0f8a427f7760",
+            "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+            "m2c_shared_face_localized.py": "1eaf7190b6a5ed8d2116f463a2b22e2829c31c54842245173bf41d9ffe2aa2a5",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "reference.npz": "f0b9e7a4970cd0049a02af22056a682fdaaec9c0c6d38a2685bf4bedd960c74f"
+          },
+          "metric_input_sha256": "ec94b1dcc453975deb20138db8cf94fbdc80c00a6cec9bc875069cda94f96b73",
+          "preflight": "f646615a-4848-4a41-a9d7-94fd493b652d",
+          "reference_case": {
+            "component": 2,
+            "control_import": "2429081d-ad7f-4bb5-a72d-725c24723f9e",
+            "control_uuid": {
+              "test_all_plateau_tetrahedral_gradients_match_polynomial_moments": "20c1b24b-43e8-45aa-976c-a932e25ca70b",
+              "test_gradient_matches_centered_differences_in_the_published_cutoff": "c6b8d4e9-f73f-4f24-8873-08c86566f1ff",
+              "test_transition_volume_matches_independent_surface_integrals": "c7f05156-53f4-44fe-9e72-a99122e3abac"
+            },
+            "exponents": [
+              1,
+              1,
+              0
+            ],
+            "generator_sha256": "f9c983c92b1c7a031e23ffe2f547f0dbdb5a46e984dceffc1f5cc93556758109",
+            "inputs": {
+              "generator-words.gz": "85b1241ea524f69d8fa52b3bb3aadd3c0d13579f67262d60a9e84baba8c7dcb3",
+              "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+              "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+              "m2c_localized_refinement.py": "498ebe8dd6bfbf52d9259462085363515792529d9ea698a13cf6cabcd49b9bbd",
+              "m2c_localized_volume.py": "cb86a29b1ca07534cdcc4883309bf8ae929977f3f9f6936d144d0f8a427f7760",
+              "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+              "m2c_shared_face_localized.py": "1eaf7190b6a5ed8d2116f463a2b22e2829c31c54842245173bf41d9ffe2aa2a5",
+              "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+              "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+              "protocol.md": "ce76f88f0b7bf27fc7cb7b0ca9e3bcac81481c91e4f0ba5888c683e7899ff2db"
+            },
+            "mean": [
+              0.3,
+              -0.2,
+              0.4
+            ],
+            "mesh": "seed1",
+            "mode": "reference",
+            "n": 8,
+            "source": "b7da52bcf647c9871325d0e9b46a56b07c5c08b6",
+            "threads": 2
+          },
+          "reference_workflow": "d971f0ad-1bb9-4c28-a65a-c70bea8a64d0",
+          "sampling": "average",
+          "source": "18ab8f5a1adb80b26c3451c666d0fe58cd03398d"
+        },
+        "divergence": {
+          "l1": 0.30846792524313366,
+          "maximum": 3.1164410604794797,
+          "rms": 0.6230193046591628,
+          "signed_mean": 1.9081958235744878e-17
+        },
+        "raw_sha256": "03af734a7db198f470f4fe269583f232644beb634d3aee1ab222e4f2e94df01a",
+        "schema": "openmhd.m2c.exact-localized-arithmetic-face-divergence.v1",
+        "signed_budget": 6.6786853825107075e-18
+      },
+      "workflow": {
+        "inputs": "cb7bdcc77ec73383a8795eef1bb58d9fcceba9303e545959e9e27070f21cce4c",
+        "outputs": {
+          "arithmetic.npy": {
+            "bytes": 4224,
+            "sha256": "03af734a7db198f470f4fe269583f232644beb634d3aee1ab222e4f2e94df01a"
+          },
+          "result.json": {
+            "bytes": 3718,
+            "sha256": "8a21a9a3da2e139623bece2b7addf9688497f28649bd9c1ddbfe77d96a4e9d81"
+          }
+        },
+        "spec": "adb77ec4336df7b41113bcf0470b4327500d7c4733980c60b6693d7bb82e8956",
+        "uuid": "e9bf7485-28f6-4c90-a9a7-84cfaf8e7fa1",
+        "workflow": "openmhd-cf-exact-div-18ab8f5a1a-xy-n8-average.1"
+      }
+    },
+    "xy-n8-point": {
+      "replayed_rms": 1.1716373986112085,
+      "result": {
+        "case": {
+          "inputs": {
+            "generator-words.gz": "85b1241ea524f69d8fa52b3bb3aadd3c0d13579f67262d60a9e84baba8c7dcb3",
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_localized_reference_divergence.py": "4ce9a9c4dc2fc545ddf7b3452f941d2adb13343f243e9cd33281c4913ed36fb7",
+            "m2c_localized_refinement.py": "498ebe8dd6bfbf52d9259462085363515792529d9ea698a13cf6cabcd49b9bbd",
+            "m2c_localized_volume.py": "cb86a29b1ca07534cdcc4883309bf8ae929977f3f9f6936d144d0f8a427f7760",
+            "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+            "m2c_shared_face_localized.py": "1eaf7190b6a5ed8d2116f463a2b22e2829c31c54842245173bf41d9ffe2aa2a5",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "reference.npz": "f0b9e7a4970cd0049a02af22056a682fdaaec9c0c6d38a2685bf4bedd960c74f"
+          },
+          "metric_input_sha256": "ec94b1dcc453975deb20138db8cf94fbdc80c00a6cec9bc875069cda94f96b73",
+          "preflight": "f646615a-4848-4a41-a9d7-94fd493b652d",
+          "reference_case": {
+            "component": 2,
+            "control_import": "2429081d-ad7f-4bb5-a72d-725c24723f9e",
+            "control_uuid": {
+              "test_all_plateau_tetrahedral_gradients_match_polynomial_moments": "20c1b24b-43e8-45aa-976c-a932e25ca70b",
+              "test_gradient_matches_centered_differences_in_the_published_cutoff": "c6b8d4e9-f73f-4f24-8873-08c86566f1ff",
+              "test_transition_volume_matches_independent_surface_integrals": "c7f05156-53f4-44fe-9e72-a99122e3abac"
+            },
+            "exponents": [
+              1,
+              1,
+              0
+            ],
+            "generator_sha256": "f9c983c92b1c7a031e23ffe2f547f0dbdb5a46e984dceffc1f5cc93556758109",
+            "inputs": {
+              "generator-words.gz": "85b1241ea524f69d8fa52b3bb3aadd3c0d13579f67262d60a9e84baba8c7dcb3",
+              "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+              "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+              "m2c_localized_refinement.py": "498ebe8dd6bfbf52d9259462085363515792529d9ea698a13cf6cabcd49b9bbd",
+              "m2c_localized_volume.py": "cb86a29b1ca07534cdcc4883309bf8ae929977f3f9f6936d144d0f8a427f7760",
+              "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+              "m2c_shared_face_localized.py": "1eaf7190b6a5ed8d2116f463a2b22e2829c31c54842245173bf41d9ffe2aa2a5",
+              "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+              "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+              "protocol.md": "ce76f88f0b7bf27fc7cb7b0ca9e3bcac81481c91e4f0ba5888c683e7899ff2db"
+            },
+            "mean": [
+              0.3,
+              -0.2,
+              0.4
+            ],
+            "mesh": "seed1",
+            "mode": "reference",
+            "n": 8,
+            "source": "b7da52bcf647c9871325d0e9b46a56b07c5c08b6",
+            "threads": 2
+          },
+          "reference_workflow": "d971f0ad-1bb9-4c28-a65a-c70bea8a64d0",
+          "sampling": "point",
+          "source": "18ab8f5a1adb80b26c3451c666d0fe58cd03398d"
+        },
+        "divergence": {
+          "l1": 0.4768904773952354,
+          "maximum": 7.522463250493083,
+          "rms": 1.1716373986112085,
+          "signed_mean": 2.7755575615628914e-17
+        },
+        "raw_sha256": "1f591f75983bdcddcfc6bb8b69fbd534e3b1f87667914a3c3f78471e4faee7eb",
+        "schema": "openmhd.m2c.exact-localized-arithmetic-face-divergence.v1",
+        "signed_budget": 9.714451465470119e-18
+      },
+      "workflow": {
+        "inputs": "cb55833498e0810569bc0ec38067beee5fc25fe69f71f6dc516e2ba30372a630",
+        "outputs": {
+          "arithmetic.npy": {
+            "bytes": 4224,
+            "sha256": "1f591f75983bdcddcfc6bb8b69fbd534e3b1f87667914a3c3f78471e4faee7eb"
+          },
+          "result.json": {
+            "bytes": 3713,
+            "sha256": "bd586a76db911759d240a83717f5d785033c18fd55fc6597eb513635a244465b"
+          }
+        },
+        "spec": "adb77ec4336df7b41113bcf0470b4327500d7c4733980c60b6693d7bb82e8956",
+        "uuid": "b2b4cae6-aa6e-4f2f-a7c0-238d17f683b8",
+        "workflow": "openmhd-cf-exact-div-18ab8f5a1a-xy-n8-point.1"
+      }
+    },
+    "xyz-n16-average": {
+      "replayed_rms": 0.291170113666756,
+      "result": {
+        "case": {
+          "inputs": {
+            "generator-words.gz": "35deef27216d3a5f35c5c11eb97dcb729aca39baabe5fd4463ae048046f8d6d8",
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_localized_reference_divergence.py": "4ce9a9c4dc2fc545ddf7b3452f941d2adb13343f243e9cd33281c4913ed36fb7",
+            "m2c_localized_refinement.py": "498ebe8dd6bfbf52d9259462085363515792529d9ea698a13cf6cabcd49b9bbd",
+            "m2c_localized_volume.py": "cb86a29b1ca07534cdcc4883309bf8ae929977f3f9f6936d144d0f8a427f7760",
+            "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+            "m2c_shared_face_localized.py": "1eaf7190b6a5ed8d2116f463a2b22e2829c31c54842245173bf41d9ffe2aa2a5",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "reference.npz": "fbe96bdd8885e5a4ef9edadf7032d9fa3d966e68ddbe7b69fa3fc296d605ba3e"
+          },
+          "metric_input_sha256": "d7708ba7a31ce97c31185f50d2af93e96ccb4ae8e34d0ff70e76871ec886b38e",
+          "preflight": "f646615a-4848-4a41-a9d7-94fd493b652d",
+          "reference_case": {
+            "component": 2,
+            "control_import": "2429081d-ad7f-4bb5-a72d-725c24723f9e",
+            "control_uuid": {
+              "test_all_plateau_tetrahedral_gradients_match_polynomial_moments": "20c1b24b-43e8-45aa-976c-a932e25ca70b",
+              "test_gradient_matches_centered_differences_in_the_published_cutoff": "c6b8d4e9-f73f-4f24-8873-08c86566f1ff",
+              "test_transition_volume_matches_independent_surface_integrals": "c7f05156-53f4-44fe-9e72-a99122e3abac"
+            },
+            "exponents": [
+              1,
+              1,
+              1
+            ],
+            "generator_sha256": "fe2f5084c69b3a88fae037fbe55a8b6cb6b6c51c9b3c02708201b0177a1f22ca",
+            "inputs": {
+              "generator-words.gz": "35deef27216d3a5f35c5c11eb97dcb729aca39baabe5fd4463ae048046f8d6d8",
+              "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+              "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+              "m2c_localized_refinement.py": "498ebe8dd6bfbf52d9259462085363515792529d9ea698a13cf6cabcd49b9bbd",
+              "m2c_localized_volume.py": "cb86a29b1ca07534cdcc4883309bf8ae929977f3f9f6936d144d0f8a427f7760",
+              "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+              "m2c_shared_face_localized.py": "1eaf7190b6a5ed8d2116f463a2b22e2829c31c54842245173bf41d9ffe2aa2a5",
+              "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+              "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+              "protocol.md": "ce76f88f0b7bf27fc7cb7b0ca9e3bcac81481c91e4f0ba5888c683e7899ff2db"
+            },
+            "mean": [
+              0.3,
+              -0.2,
+              0.4
+            ],
+            "mesh": "seed1",
+            "mode": "reference",
+            "n": 16,
+            "source": "b7da52bcf647c9871325d0e9b46a56b07c5c08b6",
+            "threads": 2
+          },
+          "reference_workflow": "c276c525-4174-4161-8907-4efcc82d569e",
+          "sampling": "average",
+          "source": "18ab8f5a1adb80b26c3451c666d0fe58cd03398d"
+        },
+        "divergence": {
+          "l1": 0.10854090851828346,
+          "maximum": 2.3037150241704056,
+          "rms": 0.291170113666756,
+          "signed_mean": -1.2847795743953228e-17
+        },
+        "raw_sha256": "30308d078a155302e87fd9f1b788122aa698868d31c687b5fd22c72383f3c60e",
+        "schema": "openmhd.m2c.exact-localized-arithmetic-face-divergence.v1",
+        "signed_budget": 4.49672851038363e-18
+      },
+      "workflow": {
+        "inputs": "523759119cfa11f0d3483e642b16f813e5b37cf4a48bfec984ae7d29dde9dbd7",
+        "outputs": {
+          "arithmetic.npy": {
+            "bytes": 32896,
+            "sha256": "30308d078a155302e87fd9f1b788122aa698868d31c687b5fd22c72383f3c60e"
+          },
+          "result.json": {
+            "bytes": 3717,
+            "sha256": "60c7862f4dc997f97989c4869519b8fc9cb24de3ae49138c736487482cb406f7"
+          }
+        },
+        "spec": "adb77ec4336df7b41113bcf0470b4327500d7c4733980c60b6693d7bb82e8956",
+        "uuid": "e73b18bc-e4f9-4d78-af22-b956141571e2",
+        "workflow": "openmhd-cf-exact-div-18ab8f5a1a-xyz-n16-average.1"
+      }
+    },
+    "xyz-n16-point": {
+      "replayed_rms": 0.5333369065227876,
+      "result": {
+        "case": {
+          "inputs": {
+            "generator-words.gz": "35deef27216d3a5f35c5c11eb97dcb729aca39baabe5fd4463ae048046f8d6d8",
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_localized_reference_divergence.py": "4ce9a9c4dc2fc545ddf7b3452f941d2adb13343f243e9cd33281c4913ed36fb7",
+            "m2c_localized_refinement.py": "498ebe8dd6bfbf52d9259462085363515792529d9ea698a13cf6cabcd49b9bbd",
+            "m2c_localized_volume.py": "cb86a29b1ca07534cdcc4883309bf8ae929977f3f9f6936d144d0f8a427f7760",
+            "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+            "m2c_shared_face_localized.py": "1eaf7190b6a5ed8d2116f463a2b22e2829c31c54842245173bf41d9ffe2aa2a5",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "reference.npz": "fbe96bdd8885e5a4ef9edadf7032d9fa3d966e68ddbe7b69fa3fc296d605ba3e"
+          },
+          "metric_input_sha256": "d7708ba7a31ce97c31185f50d2af93e96ccb4ae8e34d0ff70e76871ec886b38e",
+          "preflight": "f646615a-4848-4a41-a9d7-94fd493b652d",
+          "reference_case": {
+            "component": 2,
+            "control_import": "2429081d-ad7f-4bb5-a72d-725c24723f9e",
+            "control_uuid": {
+              "test_all_plateau_tetrahedral_gradients_match_polynomial_moments": "20c1b24b-43e8-45aa-976c-a932e25ca70b",
+              "test_gradient_matches_centered_differences_in_the_published_cutoff": "c6b8d4e9-f73f-4f24-8873-08c86566f1ff",
+              "test_transition_volume_matches_independent_surface_integrals": "c7f05156-53f4-44fe-9e72-a99122e3abac"
+            },
+            "exponents": [
+              1,
+              1,
+              1
+            ],
+            "generator_sha256": "fe2f5084c69b3a88fae037fbe55a8b6cb6b6c51c9b3c02708201b0177a1f22ca",
+            "inputs": {
+              "generator-words.gz": "35deef27216d3a5f35c5c11eb97dcb729aca39baabe5fd4463ae048046f8d6d8",
+              "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+              "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+              "m2c_localized_refinement.py": "498ebe8dd6bfbf52d9259462085363515792529d9ea698a13cf6cabcd49b9bbd",
+              "m2c_localized_volume.py": "cb86a29b1ca07534cdcc4883309bf8ae929977f3f9f6936d144d0f8a427f7760",
+              "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+              "m2c_shared_face_localized.py": "1eaf7190b6a5ed8d2116f463a2b22e2829c31c54842245173bf41d9ffe2aa2a5",
+              "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+              "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+              "protocol.md": "ce76f88f0b7bf27fc7cb7b0ca9e3bcac81481c91e4f0ba5888c683e7899ff2db"
+            },
+            "mean": [
+              0.3,
+              -0.2,
+              0.4
+            ],
+            "mesh": "seed1",
+            "mode": "reference",
+            "n": 16,
+            "source": "b7da52bcf647c9871325d0e9b46a56b07c5c08b6",
+            "threads": 2
+          },
+          "reference_workflow": "c276c525-4174-4161-8907-4efcc82d569e",
+          "sampling": "point",
+          "source": "18ab8f5a1adb80b26c3451c666d0fe58cd03398d"
+        },
+        "divergence": {
+          "l1": 0.17249823718663743,
+          "maximum": 6.241189757978088,
+          "rms": 0.5333369065227876,
+          "signed_mean": 2.0599841277224584e-18
+        },
+        "raw_sha256": "20c39d824c4defea060a83c7af5c5253a3163a5b072805a1f84a7aafea4b6bd7",
+        "schema": "openmhd.m2c.exact-localized-arithmetic-face-divergence.v1",
+        "signed_budget": 7.209944447028604e-19
+      },
+      "workflow": {
+        "inputs": "23b83dd9cf36b8c2e254385366db2dafea5837b607cbcb7458affbc4a2b2dbbd",
+        "outputs": {
+          "arithmetic.npy": {
+            "bytes": 32896,
+            "sha256": "20c39d824c4defea060a83c7af5c5253a3163a5b072805a1f84a7aafea4b6bd7"
+          },
+          "result.json": {
+            "bytes": 3715,
+            "sha256": "e601dc8ec0368c340a8909ccc20becfe5de454d49031b74f1554bd01b7862698"
+          }
+        },
+        "spec": "adb77ec4336df7b41113bcf0470b4327500d7c4733980c60b6693d7bb82e8956",
+        "uuid": "61e73889-8800-4658-8239-e7becea657a1",
+        "workflow": "openmhd-cf-exact-div-18ab8f5a1a-xyz-n16-point.1"
+      }
+    },
+    "xyz-n32-average": {
+      "replayed_rms": 0.29142473620050646,
+      "result": {
+        "case": {
+          "inputs": {
+            "generator-words.gz": "0f841ac913a7cca35b50536468490c72c9bdcc2d76b725a1a83af427791488ab",
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_localized_reference_divergence.py": "4ce9a9c4dc2fc545ddf7b3452f941d2adb13343f243e9cd33281c4913ed36fb7",
+            "m2c_localized_refinement.py": "498ebe8dd6bfbf52d9259462085363515792529d9ea698a13cf6cabcd49b9bbd",
+            "m2c_localized_volume.py": "cb86a29b1ca07534cdcc4883309bf8ae929977f3f9f6936d144d0f8a427f7760",
+            "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+            "m2c_shared_face_localized.py": "1eaf7190b6a5ed8d2116f463a2b22e2829c31c54842245173bf41d9ffe2aa2a5",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "reference.npz": "0aa02993f21299d9ca7acf3238669c04411cc7b8b5959f31307590a65efcb4ed"
+          },
+          "metric_input_sha256": "c3e6f672ba47630d63ccc2cd664aa788356d1c795ecd21539168afa111022bd8",
+          "preflight": "f646615a-4848-4a41-a9d7-94fd493b652d",
+          "reference_case": {
+            "component": 2,
+            "control_import": "2429081d-ad7f-4bb5-a72d-725c24723f9e",
+            "control_uuid": {
+              "test_all_plateau_tetrahedral_gradients_match_polynomial_moments": "20c1b24b-43e8-45aa-976c-a932e25ca70b",
+              "test_gradient_matches_centered_differences_in_the_published_cutoff": "c6b8d4e9-f73f-4f24-8873-08c86566f1ff",
+              "test_transition_volume_matches_independent_surface_integrals": "c7f05156-53f4-44fe-9e72-a99122e3abac"
+            },
+            "exponents": [
+              1,
+              1,
+              1
+            ],
+            "generator_sha256": "bf95f331953fd80a53b97a8a31e3c1008e0700c337cd1f768c02431f6c9af879",
+            "inputs": {
+              "generator-words.gz": "0f841ac913a7cca35b50536468490c72c9bdcc2d76b725a1a83af427791488ab",
+              "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+              "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+              "m2c_localized_refinement.py": "498ebe8dd6bfbf52d9259462085363515792529d9ea698a13cf6cabcd49b9bbd",
+              "m2c_localized_volume.py": "cb86a29b1ca07534cdcc4883309bf8ae929977f3f9f6936d144d0f8a427f7760",
+              "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+              "m2c_shared_face_localized.py": "1eaf7190b6a5ed8d2116f463a2b22e2829c31c54842245173bf41d9ffe2aa2a5",
+              "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+              "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+              "protocol.md": "ce76f88f0b7bf27fc7cb7b0ca9e3bcac81481c91e4f0ba5888c683e7899ff2db"
+            },
+            "mean": [
+              0.3,
+              -0.2,
+              0.4
+            ],
+            "mesh": "seed1",
+            "mode": "reference",
+            "n": 32,
+            "source": "b7da52bcf647c9871325d0e9b46a56b07c5c08b6",
+            "threads": 2
+          },
+          "reference_workflow": "3a51ef52-dfa9-4a22-831b-464b5eb08f1c",
+          "sampling": "average",
+          "source": "18ab8f5a1adb80b26c3451c666d0fe58cd03398d"
+        },
+        "divergence": {
+          "l1": 0.08742039720433796,
+          "maximum": 5.016594343843312,
+          "rms": 0.29142473620050646,
+          "signed_mean": -9.351243737687476e-19
+        },
+        "raw_sha256": "13ba5b9b33014831bf8fb7dd585489b74be755fb0496a9c1a0e00e7937b562f7",
+        "schema": "openmhd.m2c.exact-localized-arithmetic-face-divergence.v1",
+        "signed_budget": 3.2729353081906163e-19
+      },
+      "workflow": {
+        "inputs": "a3c30c8b2693fd9959d1bea790c21bc8379855cdf3bc1ab5ccddb45316a94ede",
+        "outputs": {
+          "arithmetic.npy": {
+            "bytes": 262272,
+            "sha256": "13ba5b9b33014831bf8fb7dd585489b74be755fb0496a9c1a0e00e7937b562f7"
+          },
+          "result.json": {
+            "bytes": 3719,
+            "sha256": "7de928ccbec0bf140c23d6187bfb4413faf17f79e1eb1957884c1f4fe2fbd82c"
+          }
+        },
+        "spec": "adb77ec4336df7b41113bcf0470b4327500d7c4733980c60b6693d7bb82e8956",
+        "uuid": "48926503-9a73-493d-a77c-a8d2b6119f35",
+        "workflow": "openmhd-cf-exact-div-18ab8f5a1a-xyz-n32-average.1"
+      }
+    },
+    "xyz-n32-point": {
+      "replayed_rms": 0.4250077917986972,
+      "result": {
+        "case": {
+          "inputs": {
+            "generator-words.gz": "0f841ac913a7cca35b50536468490c72c9bdcc2d76b725a1a83af427791488ab",
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_localized_reference_divergence.py": "4ce9a9c4dc2fc545ddf7b3452f941d2adb13343f243e9cd33281c4913ed36fb7",
+            "m2c_localized_refinement.py": "498ebe8dd6bfbf52d9259462085363515792529d9ea698a13cf6cabcd49b9bbd",
+            "m2c_localized_volume.py": "cb86a29b1ca07534cdcc4883309bf8ae929977f3f9f6936d144d0f8a427f7760",
+            "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+            "m2c_shared_face_localized.py": "1eaf7190b6a5ed8d2116f463a2b22e2829c31c54842245173bf41d9ffe2aa2a5",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "reference.npz": "0aa02993f21299d9ca7acf3238669c04411cc7b8b5959f31307590a65efcb4ed"
+          },
+          "metric_input_sha256": "c3e6f672ba47630d63ccc2cd664aa788356d1c795ecd21539168afa111022bd8",
+          "preflight": "f646615a-4848-4a41-a9d7-94fd493b652d",
+          "reference_case": {
+            "component": 2,
+            "control_import": "2429081d-ad7f-4bb5-a72d-725c24723f9e",
+            "control_uuid": {
+              "test_all_plateau_tetrahedral_gradients_match_polynomial_moments": "20c1b24b-43e8-45aa-976c-a932e25ca70b",
+              "test_gradient_matches_centered_differences_in_the_published_cutoff": "c6b8d4e9-f73f-4f24-8873-08c86566f1ff",
+              "test_transition_volume_matches_independent_surface_integrals": "c7f05156-53f4-44fe-9e72-a99122e3abac"
+            },
+            "exponents": [
+              1,
+              1,
+              1
+            ],
+            "generator_sha256": "bf95f331953fd80a53b97a8a31e3c1008e0700c337cd1f768c02431f6c9af879",
+            "inputs": {
+              "generator-words.gz": "0f841ac913a7cca35b50536468490c72c9bdcc2d76b725a1a83af427791488ab",
+              "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+              "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+              "m2c_localized_refinement.py": "498ebe8dd6bfbf52d9259462085363515792529d9ea698a13cf6cabcd49b9bbd",
+              "m2c_localized_volume.py": "cb86a29b1ca07534cdcc4883309bf8ae929977f3f9f6936d144d0f8a427f7760",
+              "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+              "m2c_shared_face_localized.py": "1eaf7190b6a5ed8d2116f463a2b22e2829c31c54842245173bf41d9ffe2aa2a5",
+              "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+              "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+              "protocol.md": "ce76f88f0b7bf27fc7cb7b0ca9e3bcac81481c91e4f0ba5888c683e7899ff2db"
+            },
+            "mean": [
+              0.3,
+              -0.2,
+              0.4
+            ],
+            "mesh": "seed1",
+            "mode": "reference",
+            "n": 32,
+            "source": "b7da52bcf647c9871325d0e9b46a56b07c5c08b6",
+            "threads": 2
+          },
+          "reference_workflow": "3a51ef52-dfa9-4a22-831b-464b5eb08f1c",
+          "sampling": "point",
+          "source": "18ab8f5a1adb80b26c3451c666d0fe58cd03398d"
+        },
+        "divergence": {
+          "l1": 0.11386811154425333,
+          "maximum": 7.3125590618165734,
+          "rms": 0.42500779179869713,
+          "signed_mean": -3.3610267347050637e-18
+        },
+        "raw_sha256": "ebece5d8b7ac6a7d380bc978cad246a74c596f6dbd34f3d68ecd9af00c56eb0f",
+        "schema": "openmhd.m2c.exact-localized-arithmetic-face-divergence.v1",
+        "signed_budget": 1.1763593571467723e-18
+      },
+      "workflow": {
+        "inputs": "9021124a7df61e4f05c7c5e4fd93a83d153c89b6366001bd19087931ac8ebeb8",
+        "outputs": {
+          "arithmetic.npy": {
+            "bytes": 262272,
+            "sha256": "ebece5d8b7ac6a7d380bc978cad246a74c596f6dbd34f3d68ecd9af00c56eb0f"
+          },
+          "result.json": {
+            "bytes": 3719,
+            "sha256": "cb1b61db8d8200129d89d7b3e925015c6675670873e390979c45954f94d923e2"
+          }
+        },
+        "spec": "adb77ec4336df7b41113bcf0470b4327500d7c4733980c60b6693d7bb82e8956",
+        "uuid": "1ed5a16f-d114-46ca-a780-6fe90d1e9b7c",
+        "workflow": "openmhd-cf-exact-div-18ab8f5a1a-xyz-n32-point.1"
+      }
+    },
+    "xyz-n8-average": {
+      "replayed_rms": 0.20204239403770305,
+      "result": {
+        "case": {
+          "inputs": {
+            "generator-words.gz": "85b1241ea524f69d8fa52b3bb3aadd3c0d13579f67262d60a9e84baba8c7dcb3",
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_localized_reference_divergence.py": "4ce9a9c4dc2fc545ddf7b3452f941d2adb13343f243e9cd33281c4913ed36fb7",
+            "m2c_localized_refinement.py": "498ebe8dd6bfbf52d9259462085363515792529d9ea698a13cf6cabcd49b9bbd",
+            "m2c_localized_volume.py": "cb86a29b1ca07534cdcc4883309bf8ae929977f3f9f6936d144d0f8a427f7760",
+            "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+            "m2c_shared_face_localized.py": "1eaf7190b6a5ed8d2116f463a2b22e2829c31c54842245173bf41d9ffe2aa2a5",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "reference.npz": "ffa46aabc6102e1d6151e25802f1ecb1a46826d84a1b9cb316d2627b9fc8f260"
+          },
+          "metric_input_sha256": "353f94c1e1adfd35513674f0a8bd07b381aa501040a33c4dd7c42a7483a7a46a",
+          "preflight": "f646615a-4848-4a41-a9d7-94fd493b652d",
+          "reference_case": {
+            "component": 2,
+            "control_import": "2429081d-ad7f-4bb5-a72d-725c24723f9e",
+            "control_uuid": {
+              "test_all_plateau_tetrahedral_gradients_match_polynomial_moments": "20c1b24b-43e8-45aa-976c-a932e25ca70b",
+              "test_gradient_matches_centered_differences_in_the_published_cutoff": "c6b8d4e9-f73f-4f24-8873-08c86566f1ff",
+              "test_transition_volume_matches_independent_surface_integrals": "c7f05156-53f4-44fe-9e72-a99122e3abac"
+            },
+            "exponents": [
+              1,
+              1,
+              1
+            ],
+            "generator_sha256": "f9c983c92b1c7a031e23ffe2f547f0dbdb5a46e984dceffc1f5cc93556758109",
+            "inputs": {
+              "generator-words.gz": "85b1241ea524f69d8fa52b3bb3aadd3c0d13579f67262d60a9e84baba8c7dcb3",
+              "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+              "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+              "m2c_localized_refinement.py": "498ebe8dd6bfbf52d9259462085363515792529d9ea698a13cf6cabcd49b9bbd",
+              "m2c_localized_volume.py": "cb86a29b1ca07534cdcc4883309bf8ae929977f3f9f6936d144d0f8a427f7760",
+              "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+              "m2c_shared_face_localized.py": "1eaf7190b6a5ed8d2116f463a2b22e2829c31c54842245173bf41d9ffe2aa2a5",
+              "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+              "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+              "protocol.md": "ce76f88f0b7bf27fc7cb7b0ca9e3bcac81481c91e4f0ba5888c683e7899ff2db"
+            },
+            "mean": [
+              0.3,
+              -0.2,
+              0.4
+            ],
+            "mesh": "seed1",
+            "mode": "reference",
+            "n": 8,
+            "source": "b7da52bcf647c9871325d0e9b46a56b07c5c08b6",
+            "threads": 2
+          },
+          "reference_workflow": "7994af27-3658-44c3-85c5-b3c0b7fe64f9",
+          "sampling": "average",
+          "source": "18ab8f5a1adb80b26c3451c666d0fe58cd03398d"
+        },
+        "divergence": {
+          "l1": 0.0979325781516309,
+          "maximum": 1.0117081753962132,
+          "rms": 0.20204239403770305,
+          "signed_mean": 1.0083080204115191e-17
+        },
+        "raw_sha256": "ed635a384e25a6c54f2e9cf81478565ecbdeb9ce778b2af439d745c72f5885c0",
+        "schema": "openmhd.m2c.exact-localized-arithmetic-face-divergence.v1",
+        "signed_budget": 3.529078071440317e-18
+      },
+      "workflow": {
+        "inputs": "1c5a9ccecc2dc81fd6d756623d12da453c3c7ab6b72e2d1cc2e76ef169745da5",
+        "outputs": {
+          "arithmetic.npy": {
+            "bytes": 4224,
+            "sha256": "ed635a384e25a6c54f2e9cf81478565ecbdeb9ce778b2af439d745c72f5885c0"
+          },
+          "result.json": {
+            "bytes": 3717,
+            "sha256": "a7ff8ded0a9bbce10c991430fce643e1408e0c97a40e6501154867004c28a727"
+          }
+        },
+        "spec": "adb77ec4336df7b41113bcf0470b4327500d7c4733980c60b6693d7bb82e8956",
+        "uuid": "9b889fb7-223d-4ed9-bf9d-1f97432d773a",
+        "workflow": "openmhd-cf-exact-div-18ab8f5a1a-xyz-n8-average.1"
+      }
+    },
+    "xyz-n8-point": {
+      "replayed_rms": 0.3637483221127228,
+      "result": {
+        "case": {
+          "inputs": {
+            "generator-words.gz": "85b1241ea524f69d8fa52b3bb3aadd3c0d13579f67262d60a9e84baba8c7dcb3",
+            "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+            "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+            "m2c_localized_reference_divergence.py": "4ce9a9c4dc2fc545ddf7b3452f941d2adb13343f243e9cd33281c4913ed36fb7",
+            "m2c_localized_refinement.py": "498ebe8dd6bfbf52d9259462085363515792529d9ea698a13cf6cabcd49b9bbd",
+            "m2c_localized_volume.py": "cb86a29b1ca07534cdcc4883309bf8ae929977f3f9f6936d144d0f8a427f7760",
+            "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+            "m2c_shared_face_localized.py": "1eaf7190b6a5ed8d2116f463a2b22e2829c31c54842245173bf41d9ffe2aa2a5",
+            "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+            "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+            "reference.npz": "ffa46aabc6102e1d6151e25802f1ecb1a46826d84a1b9cb316d2627b9fc8f260"
+          },
+          "metric_input_sha256": "353f94c1e1adfd35513674f0a8bd07b381aa501040a33c4dd7c42a7483a7a46a",
+          "preflight": "f646615a-4848-4a41-a9d7-94fd493b652d",
+          "reference_case": {
+            "component": 2,
+            "control_import": "2429081d-ad7f-4bb5-a72d-725c24723f9e",
+            "control_uuid": {
+              "test_all_plateau_tetrahedral_gradients_match_polynomial_moments": "20c1b24b-43e8-45aa-976c-a932e25ca70b",
+              "test_gradient_matches_centered_differences_in_the_published_cutoff": "c6b8d4e9-f73f-4f24-8873-08c86566f1ff",
+              "test_transition_volume_matches_independent_surface_integrals": "c7f05156-53f4-44fe-9e72-a99122e3abac"
+            },
+            "exponents": [
+              1,
+              1,
+              1
+            ],
+            "generator_sha256": "f9c983c92b1c7a031e23ffe2f547f0dbdb5a46e984dceffc1f5cc93556758109",
+            "inputs": {
+              "generator-words.gz": "85b1241ea524f69d8fa52b3bb3aadd3c0d13579f67262d60a9e84baba8c7dcb3",
+              "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+              "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+              "m2c_localized_refinement.py": "498ebe8dd6bfbf52d9259462085363515792529d9ea698a13cf6cabcd49b9bbd",
+              "m2c_localized_volume.py": "cb86a29b1ca07534cdcc4883309bf8ae929977f3f9f6936d144d0f8a427f7760",
+              "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+              "m2c_shared_face_localized.py": "1eaf7190b6a5ed8d2116f463a2b22e2829c31c54842245173bf41d9ffe2aa2a5",
+              "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+              "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+              "protocol.md": "ce76f88f0b7bf27fc7cb7b0ca9e3bcac81481c91e4f0ba5888c683e7899ff2db"
+            },
+            "mean": [
+              0.3,
+              -0.2,
+              0.4
+            ],
+            "mesh": "seed1",
+            "mode": "reference",
+            "n": 8,
+            "source": "b7da52bcf647c9871325d0e9b46a56b07c5c08b6",
+            "threads": 2
+          },
+          "reference_workflow": "7994af27-3658-44c3-85c5-b3c0b7fe64f9",
+          "sampling": "point",
+          "source": "18ab8f5a1adb80b26c3451c666d0fe58cd03398d"
+        },
+        "divergence": {
+          "l1": 0.15788974329180472,
+          "maximum": 2.358760515719123,
+          "rms": 0.3637483221127228,
+          "signed_mean": -1.734723475976807e-18
+        },
+        "raw_sha256": "13aa70e91b103942cca3fe2b38fe860bc57a4557c88679f60bd8cd554ff310c9",
+        "schema": "openmhd.m2c.exact-localized-arithmetic-face-divergence.v1",
+        "signed_budget": 6.071532165918824e-19
+      },
+      "workflow": {
+        "inputs": "26b2b5e8a006028b0b048bf49975d5d6873a0659b2675ad0162640e3301bb240",
+        "outputs": {
+          "arithmetic.npy": {
+            "bytes": 4224,
+            "sha256": "13aa70e91b103942cca3fe2b38fe860bc57a4557c88679f60bd8cd554ff310c9"
+          },
+          "result.json": {
+            "bytes": 3714,
+            "sha256": "beaf6a6054f9ad2e10db4f0b0d6b87f0540b84274bfc1e1867aedda2af9e1f84"
+          }
+        },
+        "spec": "adb77ec4336df7b41113bcf0470b4327500d7c4733980c60b6693d7bb82e8956",
+        "uuid": "dc07acff-ae3c-48fe-acf4-45e2fb40db63",
+        "workflow": "openmhd-cf-exact-div-18ab8f5a1a-xyz-n8-point.1"
+      }
+    }
+  },
+  "preflight": {
+    "inputs": "539d1834b0b3682f64f6ee33ae1cb4a0c562e7f8282c8996423c2054e720716f",
+    "outputs": {
+      "result.json": {
+        "bytes": 1126,
+        "sha256": "f60c06bc67788ac0f1c7280babf81072b015bbe8c78526b9f779ae352b9371c0"
+      }
+    },
+    "spec": "53985488cd019b233af9eb92c083a8780e36970d6a5af79a7ffc814b754d9b17",
+    "uuid": "f646615a-4848-4a41-a9d7-94fd493b652d",
+    "workflow": "openmhd-cf-exact-div-preflight-18ab8f5a1a.1"
+  },
+  "references": {
+    "bytes": 48695,
+    "sha256": "5c7f9639fa4c2044966c3048c39920bd7d3c65026fc7e5ee0b4034a4961f6f39"
+  },
+  "source": "18ab8f5a1adb80b26c3451c666d0fe58cd03398d"
+}

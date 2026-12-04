@@ -77,3 +77,12 @@ Each ladder fell short of the required order 1.8 and the 10% finest-error limit.
 ### Arithmetic-face diagnostic on the analytic field
 
 Use the same six frozen reference packets and the same metric input words. Apply the independent arithmetic-face divergence to the analytic centroid field and to the independently integrated cell-average field in separate workflows. Add the same imposed mean. Record the signed sum, RMS and adjacent changes at each resolution. This checks how the divergence diagnostic behaves on the prescribed field sampled on these meshes. The original spatial verdict and its thresholds remain in force.
+
+All 12 exact-field cases finished and their arithmetic-face RMS values were independently replayed. Each analytic sequence increased from 8³ to 16³, even though its continuum field is a curl. This establishes that the arithmetic-face diagnostic on these samples can fail strict decrease without magnetic reconstruction. The original reconstructed-field accuracy and divergence verdicts remain failed. The largest scaled signed sum in these controls was $9.72\times10^{-18}$. [Exact-field measurements](../../tests/reference/m2c_shared_face_localized/exact-field-divergence/verification.json) · [Raw diagnostic arrays and workflow receipts](../../tests/reference/m2c_shared_face_localized/exact-field-divergence/original-exact-field-divergence.tar.gz).
+
+| Potential | Analytic sampling | RMS at 8³ | RMS at 16³ | RMS at 32³ |
+| --- | --- | ---: | ---: | ---: |
+| xy | Centroid | 1.17164 | 2.05598 | 1.59628 |
+| xy | Cell average | 0.62302 | 1.20208 | 1.09131 |
+| xyz | Centroid | 0.36375 | 0.53334 | 0.42501 |
+| xyz | Cell average | 0.20204 | 0.29117 | 0.29142 |
