@@ -77,7 +77,10 @@ def native_force(report, packed, selection, plan, initial, ids, masses, position
             or case["particles"] != len(ids) or case["selection"] != selection):
         raise ValueError("different complete native force capture")
     profile = plan.get("force_profile")
-    switches = ["--gaussian-split", str(profile["softening_comoving_mpc_over_h"])] if profile else []
+    switches = []
+    if profile:
+        flag = {"gaussian-split-v1": "--gaussian-split", "gaussian-split-tsc-v1": "--gaussian-split-tsc"}[profile["name"]]
+        switches = [flag, str(profile["softening_comoving_mpc_over_h"])]
     expected_args = [
         "./cosmology-box", "--threads", str(selection["resources"]["cpus"]), *switches,
         "--initial-forces", "initial.csv", str(initial["box_length"]), str(selection["side"]),

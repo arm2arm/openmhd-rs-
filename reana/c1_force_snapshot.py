@@ -33,10 +33,11 @@ def run(inputs):
     switches = []
     if profile is not None:
         candidate = json.loads(bodies["candidate.json"])
+        flag = {"gaussian-split-v1": "--gaussian-split", "gaussian-split-tsc-v1": "--gaussian-split-tsc"}.get(profile["name"])
         if (candidate["schema"] != "openmhd-c1-gaussian-split-validation-v1"
-                or profile != candidate["force_profile"] or profile["name"] != "gaussian-split-v1"):
+                or profile != candidate["force_profile"] or flag is None):
             raise ValueError("different registered Gaussian split")
-        switches = ["--gaussian-split", str(profile["softening_comoving_mpc_over_h"])]
+        switches = [flag, str(profile["softening_comoving_mpc_over_h"])]
 
     initial = json.loads(bodies["initial.json"])["import"]
     particles = gzip.decompress(bodies["particles.csv.gz"])

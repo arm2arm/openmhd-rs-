@@ -19,6 +19,7 @@ impl GaussianSplit {
         cell_width: f64,
         length: f64,
         softening: f64,
+        compensation_power: i32,
     ) -> Result<Self, Error> {
         let smoothing = SPLIT_WIDTH_CELLS * cell_width;
         let spline_radius = positive(2.8 * softening, "comoving spline softening radius")?;
@@ -35,8 +36,8 @@ impl GaussianSplit {
         )?;
         let inv_spline_cube =
             positive(spline_radius.recip().powi(3), "inverse cubed spline radius")?;
-        // CIC contributes sinc² per assignment. Gathering with the same
-        // weights contributes a second factor, so compensate sinc⁴.
+        // CIC contributes sinc² per assignment and TSC contributes sinc³.
+        // Gathering contributes a second copy of the same window.
         let filter = waves
             .iter()
             .map(|&k| {
@@ -44,7 +45,8 @@ impl GaussianSplit {
                     return 1.0;
                 }
                 let half_phase = 0.5 * cell_width * k;
-                (-(smoothing * k).powi(2)).exp() / (half_phase.sin() / half_phase).powi(4)
+                (-(smoothing * k).powi(2)).exp()
+                    / (half_phase.sin() / half_phase).powi(compensation_power)
             })
             .collect();
         Ok(Self {

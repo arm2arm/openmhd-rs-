@@ -9,7 +9,13 @@ use std::{f64::consts::PI, sync::Arc};
 
 const FFT_TILE_COLUMNS: usize = 128;
 
-/// A cubic periodic mesh with matched cloud-in-cell assignment and gather.
+#[derive(Clone, Copy)]
+enum Assignment {
+    Cic,
+    Tsc,
+}
+
+/// A cubic periodic mesh with matched mass assignment and force gather.
 pub struct ParticleMesh {
     side: usize,
     cells: usize,
@@ -19,6 +25,7 @@ pub struct ParticleMesh {
     forward: Arc<dyn Fft<f64>>,
     inverse: Arc<dyn Fft<f64>>,
     split: Option<GaussianSplit>,
+    assignment: Assignment,
 }
 
 impl ParticleMesh {
@@ -60,19 +67,40 @@ impl ParticleMesh {
             forward: planner.plan_fft_forward(side),
             inverse: planner.plan_fft_inverse(side),
             split: None,
+            assignment: Assignment::Cic,
         })
     }
 
     /// Use a Gaussian-filtered, CIC-compensated mesh with a periodic local
     /// correction. Softening is a comoving Plummer-equivalent spline length.
     pub fn gaussian_split(side: usize, box_length: f64, softening: f64) -> Result<Self, Error> {
+        Self::with_split(side, box_length, softening, Assignment::Cic)
+    }
+
+    /// Use the same Gaussian split with matched triangular-shaped-cloud weights.
+    pub fn gaussian_split_tsc(side: usize, box_length: f64, softening: f64) -> Result<Self, Error> {
+        Self::with_split(side, box_length, softening, Assignment::Tsc)
+    }
+
+    fn with_split(
+        side: usize,
+        box_length: f64,
+        softening: f64,
+        assignment: Assignment,
+    ) -> Result<Self, Error> {
         let mut mesh = Self::new(side, box_length)?;
+        let power = match assignment {
+            Assignment::Cic => 4,
+            Assignment::Tsc => 6,
+        };
         mesh.split = Some(GaussianSplit::new(
             &mesh.wave_numbers,
             mesh.cell_width,
             box_length,
             softening,
+            power,
         )?);
+        mesh.assignment = assignment;
         Ok(mesh)
     }
 
@@ -90,13 +118,28 @@ impl ParticleMesh {
         particles: &[ComovingParticle],
         gravitational_constant: f64,
     ) -> Result<Vec<Vec3>, Error> {
+        match self.assignment {
+            Assignment::Cic => {
+                self.forces_with(particles, gravitational_constant, |x| self.stencil(x))
+            }
+            Assignment::Tsc => {
+                self.forces_with(particles, gravitational_constant, |x| self.tsc_stencil(x))
+            }
+        }
+    }
+
+    fn forces_with<const N: usize>(
+        &self,
+        particles: &[ComovingParticle],
+        gravitational_constant: f64,
+        stencil: impl Fn(Vec3) -> [(usize, f64); N] + Sync + Send,
+    ) -> Result<Vec<Vec3>, Error> {
         let volume = self.box_length.powi(3);
         let coefficient = positive(
             4.0 * PI * gravitational_constant / volume,
             "Fourier force scale",
         )?;
-        let stencils =
-            mhd_parallel::map(particles.len(), |i| self.stencil(particles[i].position()));
+        let stencils = mhd_parallel::map(particles.len(), |i| stencil(particles[i].position()));
         let zero = Complex64::new(0.0, 0.0);
         let mut mass = allocate(self.cells, zero)?;
         for (particle, stencil) in particles.iter().zip(&stencils) {
@@ -190,6 +233,30 @@ impl ParticleMesh {
         });
         std::array::from_fn(|corner| {
             let (x, y, z) = (corner & 1, (corner >> 1) & 1, corner >> 2);
+            let index = axes[0].0[x] + self.side * (axes[1].0[y] + self.side * axes[2].0[z]);
+            let weight = axes[0].1[x] * axes[1].1[y] * axes[2].1[z];
+            (index, weight)
+        })
+    }
+
+    fn tsc_stencil(&self, position: Vec3) -> [(usize, f64); 27] {
+        let axes = position.map(|x| {
+            let scaled = wrap(x, self.box_length) / self.cell_width;
+            let center = scaled.round();
+            let d = scaled - center;
+            let node = center as usize % self.side;
+            let left = if node == 0 { self.side - 1 } else { node - 1 };
+            (
+                [left, node, (node + 1) % self.side],
+                [
+                    0.5 * (0.5 - d).powi(2),
+                    0.75 - d * d,
+                    0.5 * (0.5 + d).powi(2),
+                ],
+            )
+        });
+        std::array::from_fn(|point| {
+            let (x, y, z) = (point % 3, point / 3 % 3, point / 9);
             let index = axes[0].0[x] + self.side * (axes[1].0[y] + self.side * axes[2].0[z]);
             let weight = axes[0].1[x] * axes[1].1[y] * axes[2].1[z];
             (index, weight)
@@ -325,6 +392,35 @@ fn transform_line(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn periodic_tsc_stencil_preserves_weight_and_first_moment() {
+        let mesh = ParticleMesh::new(8, 1.0).unwrap();
+        for point in [[1.0 / 64.0, 0.125, 0.5], [63.0 / 64.0, 0.9375, 0.015625]] {
+            let stencil = mesh.tsc_stencil(point);
+            assert_eq!(
+                stencil,
+                mesh.tsc_stencil([point[0] + 1.0, point[1] - 1.0, point[2] + 2.0])
+            );
+            let mut weight = 0.0;
+            let mut moment = [0.0; 3];
+            for (index, w) in stencil {
+                assert!(w >= 0.0);
+                weight += w;
+                let coordinate = [
+                    index % mesh.side,
+                    index / mesh.side % mesh.side,
+                    index / (mesh.side * mesh.side),
+                ];
+                for (value, (node, x)) in moment.iter_mut().zip(coordinate.into_iter().zip(point)) {
+                    let delta = node as f64 * mesh.cell_width - x;
+                    *value += w * (delta - delta.round());
+                }
+            }
+            assert!((weight - 1.0).abs() <= 2e-15);
+            assert!(moment.into_iter().all(|value| value.abs() < 2e-16));
+        }
+    }
 
     #[test]
     fn odd_mesh_transform_round_trips_three_axes() {

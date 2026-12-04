@@ -69,24 +69,39 @@ fn write_snapshot(dir: &Path, snapshot: usize, system: &ComovingSystem) -> Resul
     Ok(())
 }
 
-fn force_mesh(side: usize, length: f64, softening: Option<f64>) -> Result<ParticleMesh> {
-    Ok(match softening {
-        Some(value) => ParticleMesh::gaussian_split(side, length, value)?,
-        None => ParticleMesh::new(side, length)?,
+#[derive(Clone, Copy)]
+enum ForceProfile {
+    ParticleMesh,
+    GaussianCic(f64),
+    GaussianTsc(f64),
+}
+
+fn force_mesh(side: usize, length: f64, profile: ForceProfile) -> Result<ParticleMesh> {
+    Ok(match profile {
+        ForceProfile::ParticleMesh => ParticleMesh::new(side, length)?,
+        ForceProfile::GaussianCic(eps) => ParticleMesh::gaussian_split(side, length, eps)?,
+        ForceProfile::GaussianTsc(eps) => ParticleMesh::gaussian_split_tsc(side, length, eps)?,
     })
 }
 
 fn run(args: &[String]) -> Result<()> {
-    let (softening, args) = if args.first().is_some_and(|arg| arg == "--gaussian-split") {
-        let value = args
-            .get(1)
-            .ok_or("--gaussian-split requires a comoving softening length")?;
-        (Some(value.parse()?), &args[2..])
-    } else {
-        (None, args)
+    let (profile, args) = match args.first().map(String::as_str) {
+        Some(option @ ("--gaussian-split" | "--gaussian-split-tsc")) => {
+            let softening = args
+                .get(1)
+                .ok_or("a Gaussian split requires a comoving softening length")?
+                .parse()?;
+            let profile = if option == "--gaussian-split" {
+                ForceProfile::GaussianCic(softening)
+            } else {
+                ForceProfile::GaussianTsc(softening)
+            };
+            (profile, &args[2..])
+        }
+        _ => (ForceProfile::ParticleMesh, args),
     };
     if args.first().is_some_and(|arg| arg == "--initial-forces") {
-        return initial_forces(&args[1..], softening);
+        return initial_forces(&args[1..], profile);
     }
     let [
         input,
@@ -102,7 +117,7 @@ fn run(args: &[String]) -> Result<()> {
     ] = args
     else {
         return Err(concat!(
-            "usage: cosmology-box [--threads N] [--gaussian-split SOFTENING] ",
+            "usage: cosmology-box [--threads N] [--gaussian-split SOFTENING | --gaussian-split-tsc SOFTENING] ",
             "INPUT BOX_LENGTH MESH_SIDE OMEGA_M H0 G ",
             "INITIAL_A MAX_LOG_STEP OUTPUT_EPOCHS OUTPUT_DIRECTORY"
         )
@@ -120,20 +135,23 @@ fn run(args: &[String]) -> Result<()> {
     let requested = read_epochs(epochs, a)?;
     let mut system = ComovingSystem::new(
         background,
-        force_mesh(side, box_length, softening)?,
+        force_mesh(side, box_length, profile)?,
         a,
         read_particles(input, a)?,
     )?;
     let dir = Path::new(output);
     fs::create_dir(dir)?;
     let mut header = fs::File::create_new(dir.join("configuration.txt"))?;
-    if let Some(value) = softening {
-        writeln!(
+    match profile {
+        ForceProfile::ParticleMesh => writeln!(header, "model=flat-lambda-cdm-pm-v1")?,
+        ForceProfile::GaussianCic(eps) => writeln!(
             header,
-            "model=flat-lambda-cdm-gaussian-split-v1\nsoftening_comoving={value:.17e}"
-        )?;
-    } else {
-        writeln!(header, "model=flat-lambda-cdm-pm-v1")?;
+            "model=flat-lambda-cdm-gaussian-split-v1\nsoftening_comoving={eps:.17e}"
+        )?,
+        ForceProfile::GaussianTsc(eps) => writeln!(
+            header,
+            "model=flat-lambda-cdm-gaussian-split-tsc-v1\nsoftening_comoving={eps:.17e}"
+        )?,
     }
     writeln!(
         header,
@@ -173,7 +191,7 @@ fn run(args: &[String]) -> Result<()> {
     Ok(())
 }
 
-fn initial_forces(args: &[String], softening: Option<f64>) -> Result<()> {
+fn initial_forces(args: &[String], profile: ForceProfile) -> Result<()> {
     let [
         input,
         length,
@@ -188,7 +206,7 @@ fn initial_forces(args: &[String], softening: Option<f64>) -> Result<()> {
     ] = args
     else {
         return Err(concat!(
-            "usage: cosmology-box [--threads N] [--gaussian-split SOFTENING] ",
+            "usage: cosmology-box [--threads N] [--gaussian-split SOFTENING | --gaussian-split-tsc SOFTENING] ",
             "--initial-forces INPUT BOX_LENGTH MESH_SIDE ",
             "OMEGA_M H0 G INITIAL_A SHIFT_X SHIFT_Y SHIFT_Z"
         )
@@ -198,7 +216,7 @@ fn initial_forces(args: &[String], softening: Option<f64>) -> Result<()> {
     let side: usize = side.parse()?;
     let a: f64 = initial.parse()?;
     let background = FlatLambdaCdm::new(hubble.parse()?, matter.parse()?, gravity.parse()?)?;
-    let mesh = force_mesh(side, length, softening)?;
+    let mesh = force_mesh(side, length, profile)?;
     let width = length / side as f64;
     let shift = [
         sx.parse::<f64>()? * width,

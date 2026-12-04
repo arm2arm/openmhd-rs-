@@ -286,6 +286,14 @@ response measured 3.049%, above its 2% limit. The $256^3$ response was
 the early-evolution guard held the physical runs.
 [Measured candidate and original verdict](../tests/reference/c1_periodic_dark_matter/3b56b8a658/gaussian-split-forces/verification.json).
 
+The separately named `--gaussian-split-tsc SOFTENING` profile uses
+triangular-shaped-cloud assignment for both deposition and gather. Its
+one-dimensional quadratic spline has Fourier window $\mathrm{sinc}^3$.
+The combined compensation is $\prod_j \mathrm{sinc}(k_j\Delta x/2)^{-6}$.
+The Gaussian smoothing length, short-range correction, softening, initial
+particles and all force limits carry over from the first split campaign.
+[Registered TSC force comparison](../benchmarks/cosmology/c1_gaussian_tsc_validation.json).
+
 ### Measured Rust refinement
 
 All four Rust runs reached all three registered epochs with the original

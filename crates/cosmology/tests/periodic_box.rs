@@ -167,19 +167,22 @@ fn gaussian_split_resolves_a_softened_pair_across_the_periodic_seam() {
     ];
     // Both the two-bucket and three-bucket periodic neighbourhoods are used.
     for side in [25, 40] {
-        let mesh = ParticleMesh::gaussian_split(side, 1.0, spline_radius / 2.8).unwrap();
-        let forces = mesh.forces(&particles, 1.0).unwrap();
-        assert!((forces[0][0] / (0.75 * unit_force) - 1.0).abs() < 5e-5);
-        assert!((forces[1][0] / (-0.25 * unit_force) - 1.0).abs() < 5e-5);
-        for axis in 0..3 {
-            assert!((0.25 * forces[0][axis] + 0.75 * forces[1][axis]).abs() < 1e-11);
+        for mesh in [
+            ParticleMesh::gaussian_split(side, 1.0, spline_radius / 2.8).unwrap(),
+            ParticleMesh::gaussian_split_tsc(side, 1.0, spline_radius / 2.8).unwrap(),
+        ] {
+            let forces = mesh.forces(&particles, 1.0).unwrap();
+            assert!((forces[0][0] / (0.75 * unit_force) - 1.0).abs() < 5e-5);
+            assert!((forces[1][0] / (-0.25 * unit_force) - 1.0).abs() < 5e-5);
+            for axis in 0..3 {
+                assert!((0.25 * forces[0][axis] + 0.75 * forces[1][axis]).abs() < 1e-11);
+            }
         }
     }
 }
 
 #[test]
 fn gaussian_split_preserves_zero_force_on_coincident_and_uniform_particles() {
-    let mesh = ParticleMesh::gaussian_split(32, 1.0, 0.01).unwrap();
     let same_position = [0.993, 0.15, 0.41];
     let coincident = [
         particle(0, 0.3, same_position, [0.0; 3], 1.0),
@@ -188,9 +191,14 @@ fn gaussian_split_preserves_zero_force_on_coincident_and_uniform_particles() {
     let uniform: Vec<_> = lattice(4, 0.375)
         .map(|(i, x)| particle(i, 1.0 / 64.0, x, [0.0; 3], 1.0))
         .collect();
-    for particles in [&coincident[..], &uniform] {
-        let force = mesh.forces(particles, 1.0).unwrap();
-        assert!(force.into_iter().flatten().all(|g| g.abs() < 1e-11));
+    for mesh in [
+        ParticleMesh::gaussian_split(32, 1.0, 0.01).unwrap(),
+        ParticleMesh::gaussian_split_tsc(32, 1.0, 0.01).unwrap(),
+    ] {
+        for particles in [&coincident[..], &uniform] {
+            let force = mesh.forces(particles, 1.0).unwrap();
+            assert!(force.into_iter().flatten().all(|g| g.abs() < 1e-11));
+        }
     }
     assert!(ParticleMesh::gaussian_split(24, 1.0, 0.01).is_err());
     assert!(ParticleMesh::gaussian_split(32, 1.0, 0.0).is_err());

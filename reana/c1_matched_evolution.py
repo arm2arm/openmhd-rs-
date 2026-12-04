@@ -78,9 +78,10 @@ def run_rust(workspace, inputs, csv_body, header, ids, masses, protocol, selecti
     profile = selection.get("force_profile")
     switches = []
     if profile is not None:
-        if profile != protocol["force_profile"] or profile["name"] != "gaussian-split-v1":
+        flag = {"gaussian-split-v1": "--gaussian-split", "gaussian-split-tsc-v1": "--gaussian-split-tsc"}.get(profile["name"])
+        if profile != protocol["force_profile"] or flag is None:
             raise ValueError("different registered cosmology force profile")
-        switches = ["--gaussian-split", str(profile["softening_comoving_mpc_over_h"])]
+        switches = [flag, str(profile["softening_comoving_mpc_over_h"])]
     command = ["./cosmology-box", "--threads", str(selection["cpus"]), *switches, "initial.csv", str(header["box_length"]),
                str(selection["mesh"]), *(str(header[k]) for k in (
                    "omega_m", "hubble_today", "gravitational_constant", "scale_factor"
