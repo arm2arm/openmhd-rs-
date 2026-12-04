@@ -36,6 +36,26 @@ def strong():
     out.extend(fixed(name,2,2,reverse=True) for name in ("jitter-mesh","lloyd","curl-flux3","kdk","point-curl3"))
     return out
 
+def indexed_mesh():
+    cases = {}
+    for side in (6, 9):
+        common = dict(family="mesh", problem="deform", indexed=True, n=side,
+                      times=["0.75"], expect_periodic_crossing=True,
+                      repeats=2, timeout=600)
+        cases[f"n{side}-reference"] = dict(common, reference=True, ranks=1, threads=1)
+        for ranks, threads in ((1, 4), (2, 2), (4, 1)):
+            cases[f"n{side}-{ranks}x{threads}"] = dict(common, reference=False, ranks=ranks, threads=threads)
+        if side == 6:
+            cases["n6-2x2-reverse"] = dict(cases["n6-2x2"], reverse=True)
+    single = dict(family="mesh", problem="rigid", indexed=True, n=1, times=["8"],
+                  expect_periodic_crossing=True, repeats=1, timeout=180)
+    cases["self-reference"] = dict(single, reference=True, ranks=1, threads=1)
+    cases["self-empty-ranks"] = dict(single, reference=False, ranks=4, threads=1, empty_owner=True)
+    for reference in (True, False):
+        key = "legacy-reference" if reference else "legacy-2x1"
+        cases[key] = fixed("jitter-mesh", 1 if reference else 2, 1, reference)
+    return cases
+
 def weak():
     out=[]
     for r in (1,2,4):

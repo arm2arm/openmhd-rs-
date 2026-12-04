@@ -4,8 +4,38 @@
 use super::*;
 use mhd_io::{Decoder, Encoder, digest};
 use mhd_parallel::{layout::Layout, partition::Partition};
+use std::num::NonZeroUsize;
 
 impl OwnerClipping<'_> {
+    fn clip_plan(
+        &self,
+        partition: &Partition,
+    ) -> std::result::Result<([u8; 32], Vec<usize>), String> {
+        let mut id = Encoder::new();
+        id.string(if self.bins.is_some() {
+            "openmhd-indexed-owner-clip-v1"
+        } else {
+            "openmhd-owner-clip-v1"
+        });
+        id.floats(&self.domain.width);
+        id.floats(&self.domain.anchor);
+        id.boolean(self.domain.boundary == Boundary3::Periodic);
+        id.boolean(self.motion_bounds);
+        id.boolean(self.supported);
+        let mut owners = Vec::with_capacity(self.generators.len());
+        for site in self.generators {
+            let entity = site.id.entity();
+            id.u64(entity.namespace());
+            id.u64(entity.counter());
+            id.floats(&site.position);
+            for wind in site.winding.0 {
+                id.u64(wind as u64);
+            }
+            owners.push(partition.owner(entity)?);
+        }
+        Ok((digest(&[&id.finish()]), owners))
+    }
+
     fn packet(&self, owner: usize, generation: &[u8; 32]) -> std::result::Result<Vec<u8>, String> {
         let planes = self.planes(owner).map_err(|e| e.to_string())?;
         let mut budget = Budget::default();
@@ -85,6 +115,8 @@ impl OwnerClipping<'_> {
             polygons.push(clip::Polygon { plane, vertices });
         }
         d.finish()?;
+        self.check_cover(&polygons)
+            .map_err(|error| error.to_string())?;
         result.budget.append(clipping);
         self.finish_owner(owner, &planes, polygons, result)
             .map_err(|e| e.to_string())?;
@@ -93,6 +125,64 @@ impl OwnerClipping<'_> {
 }
 
 impl HalfSpaceOracle3 {
+    /// Clip rank-owned cells with the certified periodic index. Each rank
+    /// reconstructs the shared geometry in persistent-ID order and returns
+    /// the work weights for the next partition.
+    pub fn build_indexed_layout<L: Layout>(
+        domain: Domain3,
+        sites: &[Generator3],
+        partition: &Partition,
+        layout: &L,
+    ) -> std::result::Result<(ValidatedGeometry3, Vec<u64>), String> {
+        let prepared = (|| -> std::result::Result<_, String> {
+            if layout.ranks() != partition.ranks() {
+                return Err("different layout and partition rank counts".into());
+            }
+            let cloud =
+                IndexedPeriodicFaces3::new(domain, sites).map_err(|error| error.to_string())?;
+            let plan = cloud.clipping(false).clip_plan(partition)?;
+            Ok((cloud, plan))
+        })();
+        // All ranks participate in agreement even if local preparation fails.
+        match &prepared {
+            Ok((_, (generation, _))) => layout.agree(generation)?,
+            Err(_) => layout.agree(b"invalid indexed tessellation input")?,
+        }
+        let (cloud, (generation, owners)) = prepared?;
+        let work = cloud.clipping(false);
+        let packets = layout.packets(&owners, |owner| work.packet(owner, &generation))?;
+        if packets.len() != owners.len() {
+            return Err("incomplete indexed owner clipping exchange".into());
+        }
+        layout.with_local_team(|| {
+            let mut geometry = assembly::PeriodicAssembly::default();
+            let mut weights = Vec::with_capacity(owners.len());
+            let batch = NonZeroUsize::new(crate::parallel::team_size().saturating_mul(4)).unwrap();
+            crate::parallel::visit_ordered(
+                packets.len(),
+                batch,
+                NonZeroUsize::MIN,
+                |owner| -> std::result::Result<_, String> {
+                    let mut piece = OwnerAssembly::default();
+                    let weight = work.receive(owner, &generation, &packets[owner], &mut piece)?;
+                    Ok((piece, weight))
+                },
+                |owner, decoded| -> std::result::Result<(), String> {
+                    let (piece, weight) = decoded?;
+                    geometry
+                        .append(owner, piece, work.generators, work.width, work.length)
+                        .map_err(|error| error.to_string())?;
+                    weights.push(weight);
+                    Ok(())
+                },
+            )?;
+            let mesh = geometry
+                .finish(domain, work.length, None)
+                .map_err(|error| error.to_string())?;
+            Ok((mesh, weights))
+        })?
+    }
+
     /// Exact rank-owned clipping with a conservative, full-generator halo.
     /// Measured work per persistent owner can weight the next Morton partition.
     pub fn build_motion_layout<L: Layout>(
@@ -157,25 +247,7 @@ impl HalfSpaceOracle3 {
             bins: None,
             supported: catalog.is_some(),
         };
-        let mut id = Encoder::new();
-        id.string("openmhd-owner-clip-v1");
-        id.floats(&domain.width);
-        id.floats(&domain.anchor);
-        id.boolean(domain.boundary == Boundary3::Periodic);
-        id.boolean(motion_bounds);
-        id.boolean(work.supported);
-        let mut owners = Vec::with_capacity(generators.len());
-        for site in &generators {
-            let entity = site.id.entity();
-            id.u64(entity.namespace());
-            id.u64(entity.counter());
-            id.floats(&site.position);
-            for wind in site.winding.0 {
-                id.u64(wind as u64);
-            }
-            owners.push(partition.owner(entity)?);
-        }
-        let generation = digest(&[&id.finish()]);
+        let (generation, owners) = work.clip_plan(partition)?;
         let parts = layout.packets(&owners, |i| work.packet(i, &generation))?;
         if parts.len() != owners.len() {
             return Err("incomplete owner clipping exchange".into());

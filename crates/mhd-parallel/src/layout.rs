@@ -11,6 +11,17 @@ pub trait Layout {
     }
     fn rank(&self) -> usize;
     fn ranks(&self) -> NonZeroUsize;
+
+    /// Run local work after the collective has returned. This callback may run
+    /// on a worker and must not capture the communicator.
+    fn with_local_team<T, F>(&self, compute: F) -> Result<T, String>
+    where
+        T: Send,
+        F: FnOnce() -> T + Send,
+    {
+        Ok(compute())
+    }
+
     fn packets<F>(&self, owners: &[usize], compute: F) -> Result<Vec<Vec<u8>>, String>
     where
         F: Fn(usize) -> Result<Vec<u8>, String> + Send + Sync;
@@ -66,6 +77,13 @@ impl Layout for LocalLayout {
     }
     fn ranks(&self) -> NonZeroUsize {
         NonZeroUsize::MIN
+    }
+    fn with_local_team<T, F>(&self, compute: F) -> Result<T, String>
+    where
+        T: Send,
+        F: FnOnce() -> T + Send,
+    {
+        super::with_team(self.0, compute)
     }
     fn packets<F>(&self, owners: &[usize], compute: F) -> Result<Vec<Vec<u8>>, String>
     where

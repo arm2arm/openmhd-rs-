@@ -429,7 +429,7 @@ impl IndexedPeriodicFaces3 {
         })
     }
 
-    fn clipping(&self, supported: bool) -> OwnerClipping<'_> {
+    pub(super) fn clipping(&self, supported: bool) -> OwnerClipping<'_> {
         OwnerClipping {
             generators: &self.sites,
             domain: self.domain,

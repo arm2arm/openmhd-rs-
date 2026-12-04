@@ -534,12 +534,16 @@ impl OwnerClipping<'_> {
     fn append_owner(&self, owner: usize, assembled: &mut OwnerAssembly) -> Result<()> {
         let planes = self.planes(owner)?;
         let polygons = self.clip(&planes, &mut assembled.budget)?;
+        self.check_cover(&polygons)?;
+        self.finish_owner(owner, &planes, polygons, assembled)
+    }
+    fn check_cover(&self, polygons: &[clip::Polygon]) -> Result<()> {
         if let Some(bins) = self.bins {
             for vertex in polygons.iter().flat_map(|p| &p.vertices) {
                 bins.check_radius(&vertex.point)?;
             }
         }
-        self.finish_owner(owner, &planes, polygons, assembled)
+        Ok(())
     }
     fn finish_owner(
         &self,
