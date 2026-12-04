@@ -39,6 +39,15 @@ The four-thread transform distributes the horizontal planes and processes the ve
 
 Alternate executable order for three pairs on the same worker. Report the individual elapsed native-process times and their medians, including initialization and snapshot output. Require byte-identical initial and final particle outputs, snapshot clocks and configurations for all six runs in each pair comparison. Report the full runtime and build identities. This short comparison measures execution cost and reproducibility on larger force grids. [Timing runner](../benchmarks/cosmology/time_particle_mesh.py).
 
+The tiled build passed formatting, strict Clippy, release compilation and all ten independent REANA controls. Its new FFT control reproduced every serial coefficient bit for bit in both transform directions on sides 32 and 33. At each timed resolution all six native runs produced identical particle files, clocks and configurations.
+
+| Force grid | Original median | Tiled median | Speedup |
+|---|---:|---:|---:|
+| $128^3$ | 1.667 s | 1.068 s | 1.56× |
+| $256^3$ | 12.530 s | 7.288 s | 1.72× |
+
+Both timings used AMD EPYC 9335 workers and four declared CPUs. The table measures the four-step evolution, including startup and output. [Raw endpoints, build provenance and timings](../tests/reference/c1_periodic_dark_matter/89b6ccbfb5/fft-timings/verification.json).
+
 ## Controls and use
 
 The controls cover the Einstein–de Sitter limit, periodic free streaming, oblique Fourier forces, Nyquist handling, net force, spatial and temporal refinement of a linear mode in flat ΛCDM, checked state updates and an odd-mesh FFT round trip. The linear comparison integrates an independent displacement equation in $\ln a$. The timestep test holds the mesh fixed and includes its analytic small-amplitude response $\sin(kh)/(kh)$ for particles staggered by half a cell in a fundamental axis-aligned mode. The spatial test uses the continuum growth reference.
