@@ -127,7 +127,7 @@ def snapshot_header(line, step, owners, time):
     return faces
 
 
-def positions(stream, original, velocity, step, elapsed, *, starting_winding=None):
+def positions(stream, original, velocity, step, elapsed, *, starting_winding=None, once_rounded=False):
     points, windings = {}, {}
     mass = [array("d") for _ in range(5)]
     row = stream.line()
@@ -139,6 +139,13 @@ def positions(stream, original, velocity, step, elapsed, *, starting_winding=Non
         anchor = (0, 0, 0) if starting_winding is None else starting_winding[owner]
         if step == 0:
             require(w == anchor and p == start, owner+" different original generator")
+        elif once_rounded:
+            expected = tuple(F(float(x + image + elapsed * v))
+                             for x, image, v in zip(start, anchor, velocity[owner]))
+            require(all(0 <= point < 1 and -(1 << 63) <= image < (1 << 63)
+                        for point, image in zip(p, w))
+                    and tuple(x + image for x, image in zip(p, w)) == expected,
+                    owner+" different rounded split translation")
         elif starting_winding is None:
             check_motion(owner, p, w, start, velocity[owner], elapsed, step)
         else:

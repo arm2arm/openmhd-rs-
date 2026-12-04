@@ -128,10 +128,11 @@ def clock_bits(start, duration):
     return None
 
 
-def read_schedule(stream, case, owners, start, parent_sha):
-    begin = stream.line().split()
-    require(begin == [b"EVENT_WINDOW_BEGIN", str(case["window"]).encode(), (parent_sha or "-").encode()],
-            "native original checkpoint link")
+def read_schedule(stream, case, owners, start, parent_sha, *, begins_window=True):
+    if begins_window:
+        begin = stream.line().split()
+        require(begin == [b"EVENT_WINDOW_BEGIN", str(case["window"]).encode(), (parent_sha or "-").encode()],
+                "native original checkpoint link")
     certificate = hashlib.sha256()
 
     def plan_row():
