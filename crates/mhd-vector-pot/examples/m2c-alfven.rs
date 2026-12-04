@@ -139,6 +139,10 @@ enum Selection<'a> {
     EventClock(u32),
     GeometryClock(u32),
     GeometryDeparture,
+    GeometrySplitBoostClock {
+        cap: u32,
+        translation: Vec3,
+    },
     GeometrySplitBoost {
         elapsed: f64,
         translation: Vec3,
@@ -452,12 +456,15 @@ fn event_clock(
     owners: usize,
     cap_count: u32,
     cfl: Option<f64>,
+    translation: Option<Vec3>,
     plan: impl FnOnce(DyadicClock3, CertifiedEventLimits3) -> Result<CertifiedEventPlan3>,
 ) -> Result<()> {
     let cap = ObliqueWave3::end_time() / f64::from(cap_count);
     let duration = cfl.map_or(cap, |bound| cap.min(bound));
     let clock = DyadicClock3::new(0., duration, 1.)?;
-    let schema = if cfl.is_some() {
+    let schema = if translation.is_some() {
+        "m2c-oblique-indexed-split-boost-clock-v1"
+    } else if cfl.is_some() {
         "m2c-oblique-indexed-event-clock-v1"
     } else {
         "m2c-oblique-indexed-geometry-clock-v1"
@@ -467,6 +474,10 @@ fn event_clock(
         "{schema} {wave:?} {owners} {} {cap_count}",
         moving_mesh::parallel::team_size()
     )?;
+    if let Some(shift) = translation {
+        write!(out, "SPLIT_TRANSLATION")?;
+        words(out, shift)?;
+    }
     write!(out, "CLOCK {} {}", clock.fraction_bits(), clock.ticks())?;
     words(
         out,
@@ -476,6 +487,9 @@ fn event_clock(
     )?;
     out.flush()?;
     let plan = plan(clock, EVENT_LIMITS)?;
+    if plan.translation() != translation {
+        return Err("event plan translation differs from the selected clock".into());
+    }
     record_event_plan(out, &plan)
 }
 
@@ -929,6 +943,7 @@ fn run(
             geometry.cells().len(),
             count,
             None,
+            None,
             |clock, limits| {
                 PeriodicMhd3::plan_indexed_event_geometry(&geometry, &velocity, clock, limits)
             },
@@ -938,6 +953,27 @@ fn run(
         let support = HalfSpaceOracle3::try_supported_product(catalog.domain, &catalog.generators)?
             .ok_or("geometry departure requires a periodic Cartesian product")?;
         return geometry_departure(&mut out, wave, &support, &velocity);
+    }
+    if let Selection::GeometrySplitBoostClock { cap, translation } = selection {
+        let geometry =
+            HalfSpaceOracle3::build_indexed_periodic(catalog.domain, &catalog.generators)?;
+        return event_clock(
+            &mut out,
+            wave,
+            geometry.cells().len(),
+            cap,
+            None,
+            Some(translation),
+            |clock, limits| {
+                PeriodicMhd3::plan_translated_indexed_event_geometry(
+                    &geometry,
+                    &velocity,
+                    translation,
+                    clock,
+                    limits,
+                )
+            },
+        );
     }
     if let Selection::GeometrySplitBoost {
         elapsed,
@@ -1111,6 +1147,7 @@ fn run(
                 sim.cells().len(),
                 count,
                 Some(sim.timestep_limit()),
+                None,
                 |clock, limits| sim.plan_certified_event_indexed_witnesses(clock, limits),
             );
         }
@@ -1120,6 +1157,7 @@ fn run(
         Selection::CubicAffine(case) => return cubic_affine::run(&mut out, sim, wave, case),
         Selection::GeometryClock(_)
         | Selection::GeometryDeparture
+        | Selection::GeometrySplitBoostClock { .. }
         | Selection::GeometrySplitBoost { .. }
         | Selection::MetricCheckpoint { .. } => {
             return Err("selected command must precede direct fluid construction".into());
@@ -1347,6 +1385,14 @@ fn main() -> Result<()> {
                 }
                 let translation = b01_boost(boost)?;
                 (wave, catalog, threads, Selection::GeometrySplitBoost { elapsed, translation })
+            }
+            [mode, wave, catalog, threads, count, boost] if mode == "geometry-split-boost-clock" => {
+                let cap = count.parse()?;
+                if cap == 0 {
+                    return Err("positive timestep cap count required".into());
+                }
+                let translation = b01_boost(boost)?;
+                (wave, catalog, threads, Selection::GeometrySplitBoostClock { cap, translation })
             }
             [mode, wave, catalog, threads, count, level]
                 if matches!(mode.as_str(), "shared-face-cubic-affine-heun" | "shared-face-cubic-affine-rk4"

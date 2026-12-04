@@ -1742,9 +1742,14 @@ The diagnostic takes `WAVE CATALOG THREADS ELAPSED_BITS BOOST` and
 exports the actual rounded owner cloud, oriented face rates and
 shared-face magnetic curl and geometry derivative. Validate the
 rounding and the two boost cases at the original first-node time.
-A coupled candidate also needs the same split path in continuous
-event certification, positive weighted Heun stages, a matching
-checkpoint and a fresh B01 comparison against the same physical gates.
+
+The `geometry-split-boost-clock WAVE CATALOG THREADS CAP_COUNT BOOST`
+diagnostic certifies the relative affine path using the deformation
+velocities. Each candidate knot checks both oriented face incidences
+on the represented translated cloud. The geometry plan identifies its
+translation. A coupled candidate requires the same split path through
+positive weighted Heun stages, a matching checkpoint and a fresh B01
+comparison against the same physical gates.
 
 ### Geometry rebuild for rigid jittered meshes
 

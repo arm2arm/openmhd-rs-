@@ -7,7 +7,7 @@ use moving_mesh::three_d::{
     kinetic::{
         clock::{DyadicClock3, HeunInterval3},
         contact::{KineticPeriodicIndex3, PeriodicFaceWitness3, topology::FaceTopologyLimits3},
-        frozen_periodic_cloud3,
+        frozen_periodic_cloud3, frozen_translated_periodic_cloud3,
     },
     operator_mesh::CellId,
 };
@@ -41,6 +41,7 @@ pub struct CertifiedEventLimits3 {
 pub struct CertifiedEventPlan3 {
     epoch: GeometryEpoch3,
     velocity_words: Vec<[u64; 3]>,
+    translation: Option<Vec3>,
     clock: DyadicClock3,
     witnesses: Vec<PeriodicFaceWitness3>,
     required: BTreeMap<u32, BTreeSet<FaceKey3>>,
@@ -54,6 +55,10 @@ impl CertifiedEventPlan3 {
 
     pub fn candidate_clouds(&self) -> usize {
         self.candidate_clouds
+    }
+
+    pub fn translation(&self) -> Option<Vec3> {
+        self.translation
     }
 
     fn refinement_ticks(&self, level: u8) -> Result<Vec<u32>> {
@@ -101,6 +106,7 @@ impl PeriodicMhd3 {
         Self::plan_event_geometry_using(
             self.geometry(),
             &self.velocity,
+            None,
             clock,
             limits,
             |domain, sites| {
@@ -145,6 +151,31 @@ impl PeriodicMhd3 {
         Self::plan_event_geometry_using(
             base,
             velocity,
+            None,
+            clock,
+            limits,
+            IndexedPeriodicFaces3::new,
+            IndexedPeriodicFaces3::positive_face,
+        )
+    }
+
+    /// Certify the continuous relative path using the deformation velocities.
+    /// Test each witness in the once-rounded translated world cloud, with
+    /// its own exact wrapped positions and lifted face keys.
+    pub fn plan_translated_indexed_event_geometry(
+        base: &ValidatedGeometry3,
+        deformation: &BTreeMap<CellId, Vec3>,
+        translation: Vec3,
+        clock: DyadicClock3,
+        limits: CertifiedEventLimits3,
+    ) -> Result<CertifiedEventPlan3> {
+        if !translation.into_iter().all(f64::is_finite) {
+            return Err(GeometryError3::Unrepresentable("event cloud translation").into());
+        }
+        Self::plan_event_geometry_using(
+            base,
+            deformation,
+            Some(translation),
             clock,
             limits,
             IndexedPeriodicFaces3::new,
@@ -155,6 +186,7 @@ impl PeriodicMhd3 {
     fn plan_event_geometry_using<T>(
         base: &ValidatedGeometry3,
         velocity: &BTreeMap<CellId, Vec3>,
+        translation: Option<Vec3>,
         clock: DyadicClock3,
         limits: CertifiedEventLimits3,
         build: impl Fn(Domain3, &[Generator3]) -> std::result::Result<T, GeometryError3>,
@@ -173,7 +205,12 @@ impl PeriodicMhd3 {
                     if !below_limit {
                         return Err(GeometryError3::ResourceLimit("materialized event clouds"));
                     }
-                    let catalog = frozen_periodic_cloud3(base, velocity, t.elapsed_arg)?;
+                    let catalog = match translation {
+                        Some(shift) => {
+                            frozen_translated_periodic_cloud3(base, velocity, shift, t.elapsed_arg)?
+                        }
+                        None => frozen_periodic_cloud3(base, velocity, t.elapsed_arg)?,
+                    };
                     entry.insert(build(base.domain(), &catalog)?)
                 }
             };
@@ -189,6 +226,7 @@ impl PeriodicMhd3 {
         Ok(CertifiedEventPlan3 {
             epoch: base.epoch(),
             velocity_words: velocity.values().map(|v| v.map(f64::to_bits)).collect(),
+            translation,
             clock,
             witnesses,
             required,
@@ -205,6 +243,11 @@ impl PeriodicMhd3 {
     ) -> Result<FrozenEventBranch3<'a>> {
         if self.geometry().epoch() != plan.epoch {
             return Err("event plan belongs to a different geometry epoch".into());
+        }
+        if plan.translation.is_some() {
+            return Err(
+                "translated event plan requires a matching translated fluid trajectory".into(),
+            );
         }
         if !self
             .velocity
@@ -350,5 +393,70 @@ impl FrozenEventBranch3<'_> {
             ledger,
             predictor,
         }))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use moving_mesh::parallel::partition::EntityId;
+    use moving_mesh::three_d::{Boundary3, Image3};
+
+    #[test]
+    fn split_translation_keeps_lifted_face_witnesses_across_a_seam() {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites: Vec<_> = (0..8)
+            .map(|i| Generator3 {
+                id: CellId::new(EntityId::new(1, i)),
+                position: std::array::from_fn(|k| if i & (1 << k) == 0 { 0.25 } else { 0.75 }),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        let geometry = HalfSpaceOracle3::build_indexed_periodic(domain, &sites).unwrap();
+        let velocities = sites.iter().map(|site| (site.id, [0.; 3])).collect();
+        let clock = DyadicClock3::new(0., 0.25, 1.).unwrap();
+        let limits = CertifiedEventLimits3 {
+            max_owner_images: 2_000,
+            topology: FaceTopologyLimits3 {
+                fraction_bits: 60,
+                max_minors: 120_000,
+                max_root_occurrences: 100_000,
+                max_basis_checks: 50_000_000,
+            },
+            max_candidate_clouds: 8,
+        };
+        let fixed =
+            PeriodicMhd3::plan_indexed_event_geometry(&geometry, &velocities, clock, limits)
+                .unwrap();
+        // The middle clock node translates each high-x owner from 0.75
+        // to the exact periodic seam without changing its lifted faces.
+        let shift = [2., -1., 0.5];
+        let translated = PeriodicMhd3::plan_translated_indexed_event_geometry(
+            &geometry,
+            &velocities,
+            shift,
+            clock,
+            limits,
+        )
+        .unwrap();
+        assert_eq!(fixed.translation(), None);
+        assert_eq!(translated.translation(), Some(shift));
+        assert_eq!(fixed.required, translated.required);
+        assert!(!translated.required.is_empty());
+        assert_eq!(translated.refinement_intervals(8).unwrap(), 256);
+        assert!(
+            fixed
+                .witnesses()
+                .iter()
+                .zip(translated.witnesses())
+                .all(|(a, b)| a.face == b.face
+                    && a.component == b.component
+                    && a.root_bounds == b.root_bounds
+                    && a.stage == b.stage)
+        );
     }
 }
