@@ -285,6 +285,18 @@ The independent temporal, frame and magnetic-energy partition verdicts
 passed. The projected profile is the input to the separate Cartesian-root
 comparison. [Projected low-beta measurements and verdict](../../tests/reference/m2c_shared_face_localized/cubic-projected-low-beta-96abe3a742/verification.json).
 
+The projected profile also passed the registered Cartesian connectivity
+control. The incoming magnetic update agreed with the independently
+assembled one-sided result to $4.34\times10^{-19}$. Substituting the
+outgoing derivative would have changed that result by $6.54\times10^{-10}$.
+The stored field agreed with the curl to $1.11\times10^{-16}$, and the
+magnetic energy partition closed at the recorded precision. Beta ranged
+from 0.02029 to 0.02578, and minimum pressure was 0.01019. All three
+selected REANA controls passed on the same build. This covers the
+registered Cartesian change. Longer deforming trajectories and the
+strict irregular-mesh divergence gate remain open.
+[Cartesian control and original REANA output](../../tests/reference/m2c_shared_face_localized/cubic-projected-low-beta-root-095cdff3a1/verification.json).
+
 ### Cubic reconstruction at 2.25 cell widths
 
 Repeat the two point and two shared-face ladders on the original six frozen references. Set the metric radius to $R=(9/4)V^{1/3}$ to reduce the portion of the cutoff transition seen by each fit. The support test uses $R^3=729V/64$ in exact dyadic arithmetic. The twenty-term QR, weights, face moments and mean tests follow the 2.5-width comparison. No lower-order fallback is allowed. Require exact reproduction of the twenty lifted polynomial coefficients on the one-cell periodic control and verify its image inventory. A separate 2.5-width replay of both operators checks the earlier native output words.

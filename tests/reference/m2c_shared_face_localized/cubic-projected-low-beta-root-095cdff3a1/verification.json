@@ -1,0 +1,199 @@
+{
+  "beta": [
+    0.02028909891345134,
+    0.025782646524303402
+  ],
+  "build": "48336d72-38ee-4a39-9700-f5f16267ce60",
+  "evidence": {
+    "bytes": 63376,
+    "members": {
+      "build/preflight/inputs.json": {
+        "bytes": 3773,
+        "sha256": "2cd564a120a8912d7f4f8529b4e4c95ba6d6c85be8745401547f5e262e9ad0e2"
+      },
+      "build/preflight/outputs/outputs/runtime.json": {
+        "bytes": 2256,
+        "sha256": "00d41ff539723874ca8ad16262a5836957164683f6cf732874e802ca443b82ab"
+      },
+      "build/preflight/outputs/outputs/smooth/build-0.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "build/preflight/outputs/outputs/smooth/build-1.log": {
+        "bytes": 3538,
+        "sha256": "70803a819f07f52f008006fb49271393cd27caa1c016e48cc4879059d0056dba"
+      },
+      "build/preflight/outputs/outputs/smooth/build-2.log": {
+        "bytes": 99361,
+        "sha256": "870ce6356b923ecfac4ed0dae8057d43d30e8910b51959f888e05015826b9f61"
+      },
+      "build/preflight/outputs/outputs/smooth/build-3.log": {
+        "bytes": 99017,
+        "sha256": "48f33e6c468a814f1cd22de9308b015faeeada3e50ab65ca29e410469d948cfb"
+      },
+      "build/preflight/outputs/outputs/smooth/build.json": {
+        "bytes": 22436,
+        "sha256": "28116626a765a7b513707e8146d5002d62fae651f99386bfbcf4fa08067d7f62"
+      },
+      "build/preflight/reana.yaml": {
+        "bytes": 1901,
+        "sha256": "0988b14ce00b7c43a9ac2de985f43707bd3b1b96fca348f3ae6535edcece474c"
+      },
+      "build/preflight/result.json": {
+        "bytes": 1773,
+        "sha256": "dd66ac7ee3615b6a42649e9677475b8d2ff9f9a2f8bc6a92aee29f63fcc76b16"
+      },
+      "build/preflight/terminal.json": {
+        "bytes": 193,
+        "sha256": "fcc8f7c9b7f5c031a82036ce18e7846b1dd440303aa5fdfe28220c97c838bc90"
+      },
+      "build/preflight/verified-start.json": {
+        "bytes": 327,
+        "sha256": "3c96f0519c99d7f667735fe4f106c152cb9582d0228565e8963199ceef7ae6fb"
+      },
+      "build/snapshot.json": {
+        "bytes": 35518,
+        "sha256": "408b5d0f4f64346920c5f14e0af902dfdf9f5d0d76fe29001cc061cb93a8f14c"
+      },
+      "build/verified.json": {
+        "bytes": 24943,
+        "sha256": "d84463581e91c4b60b0500b193da9db4970fdba4dd277324559d4a36b63bd5c7"
+      },
+      "controls/cubic-arrival/inputs.json": {
+        "bytes": 862,
+        "sha256": "bab18091f9faab32e76748954c16b551d84809b2e647b4a6198dcc6825721606"
+      },
+      "controls/cubic-arrival/outputs/result.json": {
+        "bytes": 820,
+        "sha256": "a50b6c7287465cafc7906cd014e053ba4bf785be4e5cd99062b9b8606ece39f0"
+      },
+      "controls/cubic-arrival/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/cubic-arrival/outputs/stdout.gz": {
+        "bytes": 269,
+        "sha256": "320a5d98a9a2a3622699e1bc753c2aeeac78767b68723639af7e284a2a1faea2"
+      },
+      "controls/cubic-arrival/planned.json": {
+        "bytes": 958,
+        "sha256": "1072a4378b828be1e8f5de2cba23e6dc05af153e500f9240bdfe4701881ba03c"
+      },
+      "controls/cubic-arrival/reana.yaml": {
+        "bytes": 885,
+        "sha256": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60"
+      },
+      "controls/cubic-arrival/result.json": {
+        "bytes": 691,
+        "sha256": "97d0652f0fbb7e87f3e30a96795dc2d9704f13cad1de7119d06a6eb1df303c28"
+      },
+      "controls/cubic-arrival/terminal.json": {
+        "bytes": 231,
+        "sha256": "85d99197a4067a4b9e4c4a5fda0254fb6bb1da6428cd169912d2157d7eb75a8a"
+      },
+      "controls/cubic-arrival/verified-start.json": {
+        "bytes": 345,
+        "sha256": "81be854428aed4aa95dbc9e7fb6eeb0ffb39287e527111a6ef7628447d330654"
+      },
+      "controls/low-beta-root/inputs.json": {
+        "bytes": 862,
+        "sha256": "52d0e7c4754b216250791c3caeafd862b15d9f70170796fda201915678faae07"
+      },
+      "controls/low-beta-root/outputs/result.json": {
+        "bytes": 836,
+        "sha256": "9b39687b2c7273ebb29ac39fe0fa7b375253cbdf5ad2279a0d7490617c65c7e3"
+      },
+      "controls/low-beta-root/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/low-beta-root/outputs/stdout.gz": {
+        "bytes": 334,
+        "sha256": "09bb3ef1ddbea2b5237691f427361839b4dad430889378baa09aca7283b0f399"
+      },
+      "controls/low-beta-root/planned.json": {
+        "bytes": 966,
+        "sha256": "c0712cbcb5d776fddd2c5910968cdeeaa2383153462672b90da29d8ae4c952f7"
+      },
+      "controls/low-beta-root/reana.yaml": {
+        "bytes": 885,
+        "sha256": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60"
+      },
+      "controls/low-beta-root/result.json": {
+        "bytes": 691,
+        "sha256": "4cf7633400355b36a367e490c7f83963824d267c196a8ad687f62286ac24e05f"
+      },
+      "controls/low-beta-root/terminal.json": {
+        "bytes": 231,
+        "sha256": "1ed22f2c8dbddbedabf8948d41ae0382ba60aaecca70f73839668220b65fa2b6"
+      },
+      "controls/low-beta-root/verified-start.json": {
+        "bytes": 346,
+        "sha256": "ed4e6f897704eb1c53c7dd122238518fa59561931edc138294162bbf4edcd91b"
+      },
+      "controls/metric-arrival/inputs.json": {
+        "bytes": 862,
+        "sha256": "808cc0715e7dec87af8494e93848a0f7b71eafcc4027aa9966015cdaf101fb76"
+      },
+      "controls/metric-arrival/outputs/result.json": {
+        "bytes": 822,
+        "sha256": "01f00a368b4fb56eedc0a7ae71832e022be0725c801d1b8e7e027fcb90743f92"
+      },
+      "controls/metric-arrival/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/metric-arrival/outputs/stdout.gz": {
+        "bytes": 222,
+        "sha256": "2c558a581cd5e6d1bfdf1dfd074a10669180901c353ea25493be49d58ef88169"
+      },
+      "controls/metric-arrival/planned.json": {
+        "bytes": 960,
+        "sha256": "d861feb59f2cde891bde0df8b219b5148f89068d3bda70920670bebe35321fe9"
+      },
+      "controls/metric-arrival/reana.yaml": {
+        "bytes": 885,
+        "sha256": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60"
+      },
+      "controls/metric-arrival/result.json": {
+        "bytes": 692,
+        "sha256": "701b00c55d9191ca343e7812afa0b3076557ef9dc69fd507931b38d7ec6b377e"
+      },
+      "controls/metric-arrival/terminal.json": {
+        "bytes": 233,
+        "sha256": "e557782e1ae28ec3ca63afd16b0ab1ca6820b2f691ade8feeba492ee6ee5cad3"
+      },
+      "controls/metric-arrival/verified-start.json": {
+        "bytes": 346,
+        "sha256": "67e94bf87f8f05d990794590ff1b14b49cb93101e08267b2455a3efe2718f7cb"
+      },
+      "controls/summary.json": {
+        "bytes": 5904,
+        "sha256": "9683f4cc0997ed15ebad608f93d325c22d07a78aa5670644c6bbef90b5745e5f"
+      },
+      "coordinator.py": {
+        "bytes": 5180,
+        "sha256": "68fede29c4aae7001521b14eeeb7c5bd945e3ebb666e3ff16687ee1bdf043885"
+      },
+      "prerequisite/verification.json": {
+        "bytes": 69297,
+        "sha256": "97469fdf2c43b89b0cbd0276ae05df126a26abbc7a45875e4155314595c8df9f"
+      }
+    },
+    "name": "root-evidence.tar.gz",
+    "sha256": "1455999899fd8b5359c70d9d16c5abb1889e9e17d4cbc959bc38e1af56b321ce"
+  },
+  "field_error": 1.1102230246251565e-16,
+  "incoming_error": 4.336808689942018e-19,
+  "minimum_pressure": 0.010191099701474029,
+  "outgoing_substitution_error": 6.544364001995033e-10,
+  "partition_error": 0.0,
+  "passed": true,
+  "prerequisite": {
+    "bytes": 69297,
+    "sha256": "97469fdf2c43b89b0cbd0276ae05df126a26abbc7a45875e4155314595c8df9f"
+  },
+  "source": "095cdff3a1bc44ee3acc77f85ed20f9a7e0d5285",
+  "whole_cf": false,
+  "workflow": "e37d2e66-35c3-41fc-a9cc-36b35da2d5e5"
+}
