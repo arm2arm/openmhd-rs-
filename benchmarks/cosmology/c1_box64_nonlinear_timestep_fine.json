@@ -1,0 +1,61 @@
+{
+  "schema": "openmhd-c1-nonlinear-timestep-diagnostic-v1",
+  "source_snapshot": {
+    "workflow": "b98013f3-dcdc-4d00-b9b2-a14d73c8f676",
+    "selection": "rust512-half",
+    "name": "snapshot-02.gz",
+    "compressed_sha256": "0b68c0c8dbc066ed3be63b2162e48e876403bd655c02ee78084c6bbb1feba686",
+    "csv_sha256": "82969c49e9f331847f6540ebc8717d0778d3863dedf3d064663d3da6c0dbef15",
+    "particles": 262144
+  },
+  "scale_factor_start": 0.5946035575013605,
+  "scale_factor_end": 0.6060090340080124,
+  "box_length_mpc_over_h": 100.0,
+  "omega_m": 0.308,
+  "hubble_today": 100.0,
+  "gravitational_constant": 43.0187083681447,
+  "force_profile": "gaussian-split-tsc-v1",
+  "force_mesh_side": 512,
+  "softening_comoving_mpc_over_h": 0.01,
+  "max_log_steps": [
+    0.000625,
+    0.0003125
+  ],
+  "expected_step_counts": [
+    31,
+    61
+  ],
+  "resources": {
+    "threads": 8,
+    "memory_gib": 20,
+    "seconds": 3600
+  },
+  "comparisons": [
+    "Require the same initial positions and specific canonical momenta and an exact common final scale factor",
+    "Measure adjacent endpoint RMS and maximum minimum-image position differences in units of the declared comoving softening",
+    "Measure adjacent endpoint RMS and maximum peculiar velocity differences and scale RMS by the finer velocity RMS",
+    "Report the change of adjacent differences with timestep at fixed force-grid resolution"
+  ],
+  "matched_box_acceptance": false,
+  "prior_diagnostic": {
+    "plan": {
+      "bytes": 1403,
+      "sha256": "4b3f68c2262fc7f216fcd22030cd46e28b78292121a0e01562d0787e0ebf1689"
+    },
+    "review": {
+      "bytes": 8708,
+      "sha256": "cc845aee2af9718699d73780bb9fffdedd3b8caa99e659a050aebf9765941b1b"
+    },
+    "summary_sha256": "21ce32cda347111257ea0253ef016d68ce8940b44a6d5407cc2555bc494e33be",
+    "anchor_step_cap": 0.00125,
+    "anchor_end": {
+      "bytes": 60197634,
+      "sha256": "6bc258a3a526b40f6a9d8d3ec160fdb4ca2269848c2e4b94938336db71eb6918"
+    },
+    "solver_revision": "96536cb27ce3b1d3f208e1db9debbfc76671ae5c",
+    "solver_binary": {
+      "bytes": 1308384,
+      "sha256": "ea1bdb44e3b7ff094f9eab1f2ef8438ce246abeb3ae02da22c9d618407a4e48a"
+    }
+  }
+}

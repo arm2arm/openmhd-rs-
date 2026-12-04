@@ -374,13 +374,26 @@ common nonlinear Rust snapshot and refines the timestep at fixed force
 resolution.
 [Three epoch reports and original workflow identities](../tests/reference/c1_periodic_dark_matter/6542b4e3b/matched-box64-slurm/verification.json).
 
-The registered short diagnostic starts all four runs from the same
-finest Rust snapshot at $a=0.5946035575$ and ends at $a=0.6060090340$.
-It holds the $512^3$ force mesh and comoving softening fixed and measures
-periodic position and peculiar velocity differences across three
-successive timestep halvings. Full matched-box qualification requires
-the power and halo checks above.
-[Snapshot digest, timestep ladder and resource declaration](../benchmarks/cosmology/c1_box64_nonlinear_timestep.json).
+All four short diagnostic runs restored byte-identical initial snapshots
+at $a=0.5946035575$ and landed at $a=0.6060090340$ after 2, 4, 8 and
+16 steps. They used the same $512^3$ force mesh and comoving softening.
+The position differences use the periodic minimum image. The velocity
+differences are normalized by the finer run's peculiar velocity RMS.
+
+| Adjacent step caps $\Delta\ln a$ | Position RMS / softening | Maximum position difference / softening | Relative velocity RMS |
+|---|---:|---:|---:|
+| $0.01$ and $0.005$ | 0.4020 | 11.18 | 6.61% |
+| $0.005$ and $0.0025$ | 0.2556 | 9.85 | 4.34% |
+| $0.0025$ and $0.00125$ | 0.0905 | 4.03 | 1.60% |
+
+These are local differences at one nonlinear epoch. The finest pair
+still differs by four softening lengths for individual particles.
+The follow-up holds the same state and force calculation fixed and
+uses caps $0.000625$ and $0.0003125$. The full matched-box qualification
+requires the power and halo checks above.
+[Initial diagnostic plan](../benchmarks/cosmology/c1_box64_nonlinear_timestep.json) ·
+[Four completed runs and their independent endpoint reduction](../tests/reference/c1_periodic_dark_matter/96536cb/timestep-slurm.json) ·
+[Finer diagnostic plan](../benchmarks/cosmology/c1_box64_nonlinear_timestep_fine.json).
 
 ### Measured Rust refinement
 
