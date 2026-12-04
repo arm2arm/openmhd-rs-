@@ -1,19 +1,16 @@
 //! Independently written bounded signed dyadic arithmetic for predicates.
-//! A value is sign * little-endian integer * 2^exponent.
+//! A value is sign * little-endian integer * 2^exponent. No float predicate
+//! tolerance, epsilon snapping, random perturbation or third-party code.
 use super::GeometryError3;
-use smallvec::{SmallVec, smallvec};
 use std::cmp::Ordering;
 
 pub(super) const MAX_WORDS: usize = 1024;
 type Result<T> = std::result::Result<T, GeometryError3>;
-// Short significands fit in the space already needed for a heap allocation.
-// The same canonical words and arithmetic limits apply to both storage paths.
-type Words = SmallVec<[u32; 4]>;
 
 #[derive(Clone, Debug)]
 pub(crate) struct D {
     sign: i8,
-    words: Words,
+    words: Vec<u32>,
     exponent: i32,
 }
 
@@ -21,7 +18,7 @@ impl D {
     pub fn zero() -> Self {
         Self {
             sign: 0,
-            words: Words::new(),
+            words: Vec::new(),
             exponent: 0,
         }
     }
@@ -34,7 +31,7 @@ impl D {
     pub fn dyadic(numerator: u64, fraction_bits: u8) -> Self {
         let mut value = Self {
             sign: 1,
-            words: smallvec![numerator as u32, (numerator >> 32) as u32],
+            words: vec![numerator as u32, (numerator >> 32) as u32],
             exponent: -i32::from(fraction_bits),
         };
         value.normalize();
@@ -56,7 +53,7 @@ impl D {
         }
         let mut result = Self {
             sign: if bits >> 63 == 0 { 1 } else { -1 },
-            words: smallvec![significand as u32, (significand >> 32) as u32],
+            words: vec![significand as u32, (significand >> 32) as u32],
             exponent: if e == 0 { -1074 } else { e - 1023 - 52 },
         };
         result.normalize();
@@ -113,7 +110,7 @@ impl D {
         }
         Ok(Self {
             sign: 1,
-            words: Words::from_vec(words),
+            words,
             exponent,
         })
     }
@@ -184,7 +181,7 @@ impl D {
                 Ordering::Greater => (left, right, self.sign),
             }
         };
-        let mut words = Words::with_capacity(length);
+        let mut words = Vec::with_capacity(length + 1);
         if same_sign {
             let mut carry = 0_u64;
             for (a, b) in left.zip(right) {
@@ -222,7 +219,7 @@ impl D {
         if self.words.len() + other.words.len() > MAX_WORDS {
             return Err(GeometryError3::ResourceLimit("dyadic product words"));
         }
-        let mut words: Words = smallvec![0; self.words.len() + other.words.len()];
+        let mut words = vec![0; self.words.len() + other.words.len()];
         for (i, a) in self.words.iter().enumerate() {
             let mut carry = 0_u64;
             for (j, b) in other.words.iter().enumerate() {
@@ -608,23 +605,6 @@ mod tests {
     }
 
     #[test]
-    fn inline_limbs_preserve_exact_words_across_heap_fallback() {
-        let one = D::one();
-        let small = one.add(&D::dyadic(1, 96)).unwrap();
-        assert_eq!(small.components(), (1, -96, &[1, 0, 0, 1][..]));
-        assert!(!small.words.spilled());
-
-        let tiny = D::dyadic(1, 128);
-        let large = one.add(&tiny).unwrap();
-        assert!(large.words.spilled());
-        assert_eq!(large.components(), (1, -128, &[1, 0, 0, 0, 1][..]));
-        let (_, exponent, words) = large.components();
-        let decoded = D::cover_radius_squared(exponent, words.to_vec()).unwrap();
-        assert_eq!(decoded.components(), large.components());
-        assert_eq!(decoded.sub(&tiny).unwrap().components(), one.components());
-    }
-
-    #[test]
     fn virtual_limb_arithmetic_preserves_alignment_and_carry_limits() {
         let unit = D::one();
         let mut top_word = unit.clone();
@@ -641,7 +621,7 @@ mod tests {
         ));
         let full = D {
             sign: 1,
-            words: smallvec![u32::MAX; MAX_WORDS],
+            words: vec![u32::MAX; MAX_WORDS],
             exponent: 0,
         };
         assert!(matches!(
@@ -773,7 +753,7 @@ mod tests {
         let two64 = b.mul(&b).unwrap();
         let multi = two64.sub(&D::one()).unwrap();
         assert_eq!(multi.exponent, 0);
-        assert_eq!(multi.words.as_slice(), &[u32::MAX; 2]);
+        assert_eq!(multi.words, vec![u32::MAX; 2]);
         let square = multi.mul(&multi).unwrap();
         // Independent power-of-two decodes give the binomial reference
         // (2^64-1)^2 = 2^128-2^65+1, without another multi-limb product.
@@ -782,19 +762,19 @@ mod tests {
         let expected = two128.sub(&two65).unwrap().add(&D::one()).unwrap();
         assert_eq!(square.cmp(&expected).unwrap(), Ordering::Equal);
         assert_eq!(square.exponent, 0);
-        assert_eq!(square.words.as_slice(), &[1, 0, u32::MAX - 1, u32::MAX]);
+        assert_eq!(square.words, vec![1, 0, u32::MAX - 1, u32::MAX]);
 
         // Borrow through four words: 2^128-1 = sum_{k=0}^3 (2^32-1)*2^(32*k).
         let borrowed = two128.sub(&D::one()).unwrap();
         assert_eq!(borrowed.exponent, 0);
-        assert_eq!(borrowed.words.as_slice(), &[u32::MAX; 4]);
+        assert_eq!(borrowed.words, vec![u32::MAX; 4]);
         // A half-bit alignment yields 2^128-1/2 = (2^129-1)*2^-1;
         // adding the remaining half then carries back to the power of two.
         let aligned = borrowed.add(&D::one().half()).unwrap();
         assert_eq!(aligned.exponent, -1);
         assert_eq!(
-            aligned.words.as_slice(),
-            &[u32::MAX, u32::MAX, u32::MAX, u32::MAX, 1]
+            aligned.words,
+            vec![u32::MAX, u32::MAX, u32::MAX, u32::MAX, 1]
         );
         assert_eq!(
             aligned.add(&D::one().half()).unwrap().cmp(&two128).unwrap(),

@@ -234,6 +234,15 @@ the single-cell fixture. Seven geometry tests and ten MPI controls passed,
 including empty, missing and misowned packet checks.
 [Measured traffic, controls and output hashes](../tests/reference/m3_parallel/newton-slurm-validation/rank-owned-catalogue-f7402bb.json)
 
+A short inline-limb experiment raised median tessellation time from
+10.81 to 13.48 seconds on the same 216-cell moving mesh, using four
+threads and two epochs per run. All four runs reproduced the mesh
+and ownership CSVs byte for byte. The two-step Alfvén comparison also
+reproduced the full trace and physical checkpoint payload. Each checkpoint
+verified against its own executable fingerprint. We restored the
+heap-backed significand implementation after this comparison.
+[Measured samples, exact state hashes and test receipts](../tests/reference/m3_parallel/newton-slurm-validation/inline-dyadic-trial-0e76400.json)
+
 The 27-cell moving-field control ran on the Newton login host with eight
 MPI ranks and one thread per rank. Sparse and full exchange both reproduced
 all three serial field, operator and rate CSVs byte for byte. For the

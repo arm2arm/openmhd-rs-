@@ -15,7 +15,6 @@ mhd-parallel = { path = "../mhd-parallel" }
 galaxy-types = { path = "../galaxy-types" }
 mhd-io = { path = "../mhd-io" }
 rayon = "=1.10.0"
-smallvec = { version = "=1.16.6", features = ["union"] }
 
 [lints]
 workspace = true
