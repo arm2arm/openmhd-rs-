@@ -75,8 +75,18 @@ the input and output hashes. [Velocity writer](https://gitlab.mpcdf.mpg.de/vrs/g
 The REANA import used h5py 3.10.0 and NumPy 1.26.4. Six independent
 workflows passed with HDF5 fixtures covering the velocity and code-unit
 conversions, IDs above $2^{63}$, ordering across shards, variable masses
-and rejection of incomplete or inconsistent inputs. The first comparison
-with an actual GADGET-4 snapshot is pending. [Source, workflows and evidence archive](../tests/reference/c1_periodic_dark_matter/47d0072523/gadget-snapshot-import/verification.json)
+and rejection of incomplete or inconsistent inputs.
+[Source, workflows and evidence archive](../tests/reference/c1_periodic_dark_matter/47d0072523/gadget-snapshot-import/verification.json)
+
+REANA built and linked GADGET-4 at `c64a4a2dd3c` and ran its N-GenIC
+2LPT generator in initial-condition mode. The frozen $50\,\mathrm{Mpc}/h$
+box has $32^3$ dark-matter particles at $a=1/64$ ($z=63$). Its imported
+mass sum and the flat-background prediction both equal 1,068,279.1641372277
+in the recorded mass unit at the reported precision. The archive retains
+the native HDF5, converted CSV, upstream source identity, dependency pins
+and actual build and generation records. The matched evolution and
+power-spectrum and halo comparisons remain pending.
+[Parameters](../benchmarks/cosmology/gadget_c1_box32.txt) · [Native initial state and receipts](../tests/reference/c1_periodic_dark_matter/01607391b8/gadget-initial-box32/verification.json)
 
 ## Measured REANA results
 
@@ -103,5 +113,5 @@ preregistered growth error limit was 1% at both output scale factors.
 The reported total particle mass was unchanged across the three
 snapshots. The native executable took 0.433 seconds on the four-CPU REANA
 allocation. The downloads include the generated initial conditions and
-all three snapshots. The matched GADGET-4 initial-condition, nonlinear
-power-spectrum and halo comparisons remain pending. [Pilot result, source and snapshot archive](../tests/reference/c1_periodic_dark_matter/61d6e7080d/linear-box/)
+all three snapshots. The matched nonlinear power-spectrum and halo
+comparisons remain pending. [Pilot result, source and snapshot archive](../tests/reference/c1_periodic_dark_matter/61d6e7080d/linear-box/)

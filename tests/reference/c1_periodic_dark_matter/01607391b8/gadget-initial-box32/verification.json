@@ -1,0 +1,269 @@
+{
+  "evidence": {
+    "bytes": 3010190,
+    "members": {
+      "build.json": {
+        "bytes": 3910,
+        "sha256": "95f16d6b93178d7810a59bbcecda289c320a82e77c2b14d24b956767771f61ea"
+      },
+      "build/build.log": {
+        "bytes": 46609,
+        "sha256": "8d3a46a9f58b3709f74c673c6edcaf8b30bbd77a95ead756fdefba6270be751a"
+      },
+      "build/link.log": {
+        "bytes": 2975,
+        "sha256": "67f63decb93169eb64296f0ec2b2c5258653dfcfcf5221acb135ff5c8ef89ce2"
+      },
+      "build/verified.json": {
+        "bytes": 5005,
+        "sha256": "7aa41555e6914061144120f9ac35479ab65572cc85227cd7f0cfed2e0a3477c3"
+      },
+      "c1_gadget_build.py": {
+        "bytes": 4689,
+        "sha256": "9cbbf0aac79bbfa603e2cecb6b27218f91b389afe36df2da2ff067a523fc2c6c"
+      },
+      "coordinator.py": {
+        "bytes": 6052,
+        "sha256": "f0ebd04de00114a0fd0e26049b49c1953576f981066be3b76bcd971e027538d3"
+      },
+      "driver.py": {
+        "bytes": 3022,
+        "sha256": "1ecdb59e77f42d22ddb788482a6659ff696d0b5595dd9e23afbb08173177cc89"
+      },
+      "gadget_c1_box32.txt": {
+        "bytes": 2209,
+        "sha256": "2a52ecf9c0e67f20ab6148f2bbf1928769d80f75560209e515f64ec6de2af916"
+      },
+      "gadget_snapshot.py": {
+        "bytes": 10097,
+        "sha256": "381d70aa9c8fdd87af26a5842f9e9bcbe2e9e632bfe7a8123fbb821692eee579"
+      },
+      "initial-input.json": {
+        "bytes": 2323,
+        "sha256": "126fa1d33a4a9b585f70fb18a56dd07f2ceca89b3e761cd00b93cc15d72c8e49"
+      },
+      "initial/inputs.json": {
+        "bytes": 2128,
+        "sha256": "7dc442d678e04e2308651723fd88df99319a3dec782e12603b3048c41da486e2"
+      },
+      "initial/outputs/gadget.log": {
+        "bytes": 10252,
+        "sha256": "a367603fe215e5ceab484d82c1c1fc52881a2edb4eb5692302dae756d61bd2f2"
+      },
+      "initial/outputs/initial.hdf5.gz": {
+        "bytes": 1202041,
+        "sha256": "7ea63abb6ce06c23e3442e099d86ec1eb559c72d27594eac966f45ff10a0ec56"
+      },
+      "initial/outputs/initial.json": {
+        "bytes": 4301,
+        "sha256": "70c7c4d111cba1b4403136152a70a322282937bcef0f94b6ce68b16f5b47b115"
+      },
+      "initial/outputs/particles.csv.gz": {
+        "bytes": 1819246,
+        "sha256": "8533e02baab85c9fa474025fb460c93d60982daa9bfa05e289089038c45dcdd0"
+      },
+      "initial/reana.yaml": {
+        "bytes": 1226,
+        "sha256": "80f7ef5681d910833dd11300cad347b94adc514bd956746f9d17c8563ce868e1"
+      },
+      "initial/result.json": {
+        "bytes": 832,
+        "sha256": "8c00cb710d797b13597f7e39d263a09dbd26a20f35a1caaad8ace8e8e673689a"
+      },
+      "initial/terminal.json": {
+        "bytes": 201,
+        "sha256": "36f6f274267960a954a5dabf331811eeeef9748e4d8850120515ff63ac4adcac"
+      },
+      "initial/verified-start.json": {
+        "bytes": 331,
+        "sha256": "7861b3076cb001e5b5644e7405ef09e2afba8cf7a9591642dc1ae22dc1e49688"
+      },
+      "job.json": {
+        "bytes": 1659,
+        "sha256": "c3bd08346cbd2ef9f39902ea63ba427ff8a6461d05e25108f5fd5f38a70ae855"
+      },
+      "mpi_runtime.py": {
+        "bytes": 3088,
+        "sha256": "4ba26c451e1f925156f861ee89945e0fc29e1a33d395199efc99c501d9af3775"
+      },
+      "output_scale_factors.txt": {
+        "bytes": 22,
+        "sha256": "89b492dbe84f933c5e62ad5887e3625bebfaaccb403743714f1de3a7d645f5fb"
+      },
+      "packages.json": {
+        "bytes": 1719,
+        "sha256": "5f7142af462edadac9d3d63a50f2022e5f80a1a4ff96a4f2ae62185fc9bced5c"
+      },
+      "parts.json": {
+        "bytes": 1525,
+        "sha256": "a1855c52db8a89d4e1b5dd2640ef22f87b23104c4da9859c8629dbf58fabd7c4"
+      }
+    },
+    "name": "initial-evidence.tar.gz",
+    "sha256": "b9407068db29ebcfe7e3152b5635b25dbc7c857800271cdbc62f5d96395ef9cd"
+  },
+  "matched_evolution": false,
+  "result": {
+    "command": {
+      "argv": [
+        "mpiexec",
+        "-n",
+        "1",
+        "./Gadget4",
+        "gadget_c1_box32.txt",
+        "6"
+      ],
+      "log": {
+        "bytes": 10252,
+        "sha256": "a367603fe215e5ceab484d82c1c1fc52881a2edb4eb5692302dae756d61bd2f2"
+      },
+      "returncode": 0
+    },
+    "compressed": {
+      "initial.hdf5.gz": {
+        "bytes": 1202041,
+        "sha256": "7ea63abb6ce06c23e3442e099d86ec1eb559c72d27594eac966f45ff10a0ec56"
+      },
+      "particles.csv.gz": {
+        "bytes": 1819246,
+        "sha256": "8533e02baab85c9fa474025fb460c93d60982daa9bfa05e289089038c45dcdd0"
+      }
+    },
+    "import": {
+      "background_mass": 1068279.1641372277,
+      "gadget_commit": "c64a4a2dd3c95fc97f3c1efb4b7287599ea9ea4b",
+      "header": {
+        "box_length": 50.0,
+        "files": 1,
+        "gravitational_constant": 43.0187083681447,
+        "gravity_parameter": 0.0,
+        "hubble_today": 100.0,
+        "mass_table": [
+          0.0,
+          32.601292850867544
+        ],
+        "omega_lambda": 0.692,
+        "omega_m": 0.308,
+        "redshift": 63.0,
+        "scale_factor": 0.015625,
+        "totals": [
+          0,
+          32768
+        ],
+        "units": {
+          "HubbleParam": 0.678,
+          "UnitLength_in_cm": 3.085678e+24,
+          "UnitMass_in_g": 1.989e+43,
+          "UnitVelocity_in_cm_per_s": 100000.0
+        }
+      },
+      "input_velocity": "gadget-u",
+      "observed_mass": 1068279.1641372277,
+      "output": {
+        "bytes": 4476690,
+        "sha256": "6fff5fd5c4f94a5cc1ebcf6109dbe972f2ddcbc92d43109ca11c2f69a9e90647"
+      },
+      "output_velocity": "peculiar=sqrt(a)*u",
+      "particles": 32768,
+      "schema": "openmhd-c1-gadget4-snapshot-v1",
+      "source_shards": {
+        "snapshot_ics_000.hdf5": {
+          "bytes": 1717112,
+          "particles": 32768,
+          "sha256": "a2e37c95f11b0e7f7971df7baa8b43cbf87dd5276ae6777b7bd30f6712eda93b"
+        }
+      }
+    },
+    "input": {
+      "binary": {
+        "bytes": 736176,
+        "sha256": "0623e412aee7f4aa660a01d86ce3d7cd4ed31ee8c9666d85012d89cd370b8c6d"
+      },
+      "build": "aa62e801-6ccc-4aac-9831-c4514bd29d5a",
+      "commit": "c64a4a2dd3c95fc97f3c1efb4b7287599ea9ea4b",
+      "files": {
+        "Gadget4.gz": {
+          "bytes": 318230,
+          "sha256": "c271fe64c7b57da6ee0e099411f287cb103f31aceadf34d1e4a463e9213a8a53"
+        },
+        "build.json": {
+          "bytes": 3910,
+          "sha256": "95f16d6b93178d7810a59bbcecda289c320a82e77c2b14d24b956767771f61ea"
+        },
+        "c1_gadget_build.py": {
+          "bytes": 4689,
+          "sha256": "9cbbf0aac79bbfa603e2cecb6b27218f91b389afe36df2da2ff067a523fc2c6c"
+        },
+        "driver.py": {
+          "bytes": 3022,
+          "sha256": "1ecdb59e77f42d22ddb788482a6659ff696d0b5595dd9e23afbb08173177cc89"
+        },
+        "gadget_c1_box32.txt": {
+          "bytes": 2209,
+          "sha256": "2a52ecf9c0e67f20ab6148f2bbf1928769d80f75560209e515f64ec6de2af916"
+        },
+        "gadget_snapshot.py": {
+          "bytes": 10097,
+          "sha256": "381d70aa9c8fdd87af26a5842f9e9bcbe2e9e632bfe7a8123fbb821692eee579"
+        },
+        "libfftw3-dev_3.3.8-2ubuntu8_amd64.deb": {
+          "bytes": 2100628,
+          "sha256": "176bf4e4544f06659718aa8c007ff8110fad4ae5c61deae5dd14020dc65dbe24"
+        },
+        "libfftw3-double3_3.3.8-2ubuntu8_amd64.deb": {
+          "bytes": 769900,
+          "sha256": "aaea681aa1bff2e6a16b3584d9957e2f6f7ae59a908e981c123a313e52459804"
+        },
+        "libgsl-dev_2.7.1+dfsg-3_amd64.deb": {
+          "bytes": 1256826,
+          "sha256": "fca43426d2e3de4bc0609cefffa2068bac4041de72a6e881b813822ddc30f482"
+        },
+        "libgsl27_2.7.1+dfsg-3_amd64.deb": {
+          "bytes": 1000076,
+          "sha256": "14e07c946852b43131246386676f23b8d8ad1b79222d74abb971fb03cd583d66"
+        },
+        "libgslcblas0_2.7.1+dfsg-3_amd64.deb": {
+          "bytes": 94412,
+          "sha256": "f470e79b49b45149a60204f8b837e0f639b19dcc623d025f65b64811eb95e1ac"
+        },
+        "mpi_runtime.py": {
+          "bytes": 3088,
+          "sha256": "4ba26c451e1f925156f861ee89945e0fc29e1a33d395199efc99c501d9af3775"
+        },
+        "output_scale_factors.txt": {
+          "bytes": 22,
+          "sha256": "89b492dbe84f933c5e62ad5887e3625bebfaaccb403743714f1de3a7d645f5fb"
+        },
+        "packages.json": {
+          "bytes": 1719,
+          "sha256": "5f7142af462edadac9d3d63a50f2022e5f80a1a4ff96a4f2ae62185fc9bced5c"
+        }
+      },
+      "source": "01607391b8d5b48ca598524c37116d29e61b880d"
+    }
+  },
+  "workflow": {
+    "inputs": "7dc442d678e04e2308651723fd88df99319a3dec782e12603b3048c41da486e2",
+    "outputs": {
+      "gadget.log": {
+        "bytes": 10252,
+        "sha256": "a367603fe215e5ceab484d82c1c1fc52881a2edb4eb5692302dae756d61bd2f2"
+      },
+      "initial.hdf5.gz": {
+        "bytes": 1202041,
+        "sha256": "7ea63abb6ce06c23e3442e099d86ec1eb559c72d27594eac966f45ff10a0ec56"
+      },
+      "initial.json": {
+        "bytes": 4301,
+        "sha256": "70c7c4d111cba1b4403136152a70a322282937bcef0f94b6ce68b16f5b47b115"
+      },
+      "particles.csv.gz": {
+        "bytes": 1819246,
+        "sha256": "8533e02baab85c9fa474025fb460c93d60982daa9bfa05e289089038c45dcdd0"
+      }
+    },
+    "spec": "80f7ef5681d910833dd11300cad347b94adc514bd956746f9d17c8563ce868e1",
+    "uuid": "1500bdac-3737-402e-979c-bbee81260b51",
+    "workflow": "openmhd-c1-gadget-initial32-01607391b8.1"
+  }
+}
