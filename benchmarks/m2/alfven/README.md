@@ -880,6 +880,19 @@ checks pass. Reuse the original published catalogs for the four spatial
 levels, all on the new binary. The original 2% error and 1.8 order
 thresholds govern the complete ladder.
 
+The Newton build passed formatting, strict Clippy for the MHD package, and
+locked metadata checks for both the workspace and MPI build. All seven
+screened-solver controls passed. The fixed $8^3$ standing period passed all
+independent physical checks through 256 stages. It used zero conjugate-gradient
+iterations, and its final magnetic error agreed with the original
+mesh-scaled run to $2.22\times10^{-16}$.
+
+Slurm job 494 was submitted for the matched $64^3$ calibration on the
+alternate volume and was pending at submission. The original 16-step
+calibration's 275,433-second forecast was reproduced by the independent
+calibration reader. The new $64^3$ runtime and full standing-wave ladder
+still require measured results. [Build, controls and calibration release](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-fourier-3aa56f2d/verification.json).
+
 ### Fixed jittered continuation
 
 On the fixed jittered $64^3$ mesh, both waves reached the first checkpoint
