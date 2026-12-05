@@ -1762,6 +1762,30 @@ the loader. The controller also rejected an attempted advance while
 either required comparison was unavailable.
 [Historical preflight, exact source pins and verified Slurm release](../../../tests/reference/m2c_oblique_wave/c02-slurm-standing-window5-20261205/verification.json)
 
+Standing job 545 passed the independent fourth-window review through
+`T/32` with 514 accepted intervals and 3,099 required face samples.
+The maximum scaled face-exchange error was $4.15\times10^{-16}$.
+The travelling recovery job 490 independently reviewed the original
+finest third-window run through `3T/128`. It covered 1,026 accepted
+intervals and the same number of required samples, with a maximum
+scaled face-exchange error of $4.15\times10^{-16}$. Job 491 compares
+that replay with the 514-interval third-window endpoint.
+
+The checkpoint launcher now checks the reducer's exact JSON encoding of
+the tolerance, `"1/10000"`. The historical preflight accepted a retained
+passing comparison and rejected a different tolerance and a failed
+comparison. Job 579 supersedes the unstarted fifth standing controller
+562 and retains the prerequisites 547 and 548.
+
+For the fourth travelling window, job 581 requires both passing original
+third-window comparisons, a common level-nine trace and the reviewed
+level-ten checkpoint. Its three dependent refinements use eight review
+workers and the original four-thread native executable. Their adjacent
+pair reductions require successful completion of the relevant runs.
+The launch preflight recreated the three historical standing cases
+and verified their loader. The travelling refinements await job 491.
+[Reviewed checkpoints and scheduler receipts](../../../tests/reference/m2c_oblique_wave/c02-slurm-checkpoint-handoffs-20261205/verification.json)
+
 ### Measuring an evolved wave on its final mesh
 
 The full-period comparison reads both endpoint snapshots and every predictor and corrector from the native run. It checks the accepted timesteps, follows each persistent generator through its periodic crossings, and reconstructs the final Voronoi cells from the exported binary64 positions. The original bins still cover the box when the evolved sites leave some bins empty. The farthest corner of each original bin bounds the distance to its assigned evolved site. A common translation keeps this bound tight for rigid motion. The comparison checks cell volumes, centroids, outward polygon vertices and both incidences of each shared face. [Endpoint geometry](jitter_geometry.py) · [Evolution comparison](review_evolution.py)

@@ -1,0 +1,256 @@
+{
+  "checkpoint_reader_controls": {
+    "errors": 0,
+    "failures": 0,
+    "host": "Newton short checks",
+    "modules": [
+      "test_metric_window_pair",
+      "test_review_checkpoint_capture"
+    ],
+    "tests_run": 5
+  },
+  "full_period_passed": false,
+  "registered_tolerance": "1/10000",
+  "schema": "openmhd-c02-slurm-checkpoint-handoffs-v1",
+  "standing_fifth": {
+    "later_pair_results_pending": true,
+    "launch_preflight": {
+      "batch": {
+        "bytes": 610,
+        "sha256": "c1259dec845adf76a378ccb6995f2778f65d8e845ab98e00022b5d4cde7813f8"
+      },
+      "historical_preflight": {
+        "historical_window": 4,
+        "loader": {
+          "bytes": 420,
+          "sha256": "ff554ba0c4b310aa6076f21a70a3103aa363d6986217e0178d28dcc7deb88ecd"
+        },
+        "native_executed": false,
+        "original_coarse_case_matches": true,
+        "parent": {
+          "bytes": 82460,
+          "sha256": "02b239cc27ba84b1c40fdf09244bec88983af8cd9f7bed8f76366621e043cf3a"
+        },
+        "preflight_returncode": 0,
+        "staged_plan": {
+          "bytes": 5475,
+          "sha256": "f82794d70918f507bf7ee9e5a665800862ca8f0c5e20452509141f592d12ce20"
+        }
+      },
+      "manifest": {
+        "bytes": 540,
+        "sha256": "03b0e500a2bd19435872a05e22efe1edb1e3cd38a48f5b008e8a557056f60d2b"
+      },
+      "old_approved": {
+        "closed_coarse": "slurm/492",
+        "next_window": 5,
+        "original_window_jobs": [
+          "492",
+          "545",
+          "546"
+        ],
+        "prepared": false,
+        "required_comparisons": [
+          "547",
+          "548"
+        ],
+        "wave": "standing",
+        "window": 4
+      },
+      "open_gate_rejected": true,
+      "runner": {
+        "bytes": 9083,
+        "sha256": "a5dcc2d2e5124c297e2d0b4286ba2b4efbe61061648dfd6fc9555d4c6ed0d202"
+      }
+    },
+    "original_allocation_receipt": {
+      "bytes": 502,
+      "sha256": "53a808b7eaa251b208451705f6e7af6b45a63dc1bc3479356cf3bf28f8d1b40d"
+    },
+    "replacement": {
+      "job": "579",
+      "old_state": "CANCELLED",
+      "prerequisites": [
+        "547",
+        "548"
+      ],
+      "previous_allocation_time": "00:00:00",
+      "released": true,
+      "replaced": "562"
+    }
+  },
+  "standing_window_four_level9": {
+    "accepted_intervals": 514,
+    "checkpoint_sha256": "3baf586c68bf60ece4f7264d95dd9c4ec13a4cd5672bbcf40db0014cb3215470",
+    "checkpoint_time": 0.008351913809763262,
+    "job": "545",
+    "max_face_exchange_error": 4.153258451562799e-16,
+    "particular_review_passed": true,
+    "required_face_samples": 3099,
+    "review": {
+      "bytes": 736259,
+      "sha256": "27507c25ce91a8dac0b51d7abd939ee37f98125d4873943d8f152469be80384a"
+    },
+    "verified": {
+      "bytes": 919,
+      "sha256": "8834018d41f162676e0ee9c24a423ab615d88a321ad8f64d0f508082f80435e9"
+    }
+  },
+  "travelling_fourth": {
+    "native_threads": 4,
+    "original_executable": "2c64bf49d0f18d6a6432d11f3e72db36d20e9981153287428cf701e97a91e2bc",
+    "preflight": {
+      "manifest": {
+        "bytes": 5712,
+        "sha256": "122faed8e819f9d4db38914842728ba765ed44553cd346ea38518df0c9282ad7"
+      },
+      "preflight": {
+        "all_physical_runs_unexecuted": true,
+        "bad_level_rejected": true,
+        "changed_threshold_rejected": true,
+        "failed_pair_rejected": true,
+        "levels": [
+          {
+            "level": 8,
+            "loader": {
+              "bytes": 420,
+              "sha256": "9aee0a1b3f46dfa4bee57c2be1ec0993c0e0e74c146571472f7cccf4fad5c595"
+            },
+            "matches_original": true,
+            "native_executed": false
+          },
+          {
+            "level": 9,
+            "loader": {
+              "bytes": 420,
+              "sha256": "9176cc213d5bdcc4b51ada3a65363065b3f2462d5b68ef57e2845b35bb42e875"
+            },
+            "matches_original": true,
+            "native_executed": false
+          },
+          {
+            "level": 10,
+            "loader": {
+              "bytes": 420,
+              "sha256": "952afa0c866b4bb24e4921118994b813797d4e6496d1deaa41fb20b50ff144d8"
+            },
+            "matches_original": true,
+            "native_executed": false
+          }
+        ],
+        "original_json_tolerance_accepted": true
+      },
+      "tools": {
+        "advance_slurm_checkpoint_window.py": {
+          "bytes": 9186,
+          "sha256": "540cf7c4249345bff120e824eb992caead31eec2066c22c0f71ecb76cf093147"
+        },
+        "compare_c02_travelling_fourth.py": {
+          "bytes": 3138,
+          "sha256": "1b84d8bcfb4f0afb42a1c118f5438562d166d3d1ae49cef6aaf73441732bc736"
+        },
+        "stage_slurm_travelling_fourth.py": {
+          "bytes": 8403,
+          "sha256": "5d7008eac17d5058163b373bd5423d113d8b2e081702f5aa2a62a2b5bf5b2a87"
+        },
+        "window.sbatch": {
+          "bytes": 1059,
+          "sha256": "5a69d62134c6ccf50bcadf79488eaebacbeca45db369ce52918484026c5934b2"
+        }
+      }
+    },
+    "prerequisites": {
+      "8-9": "198",
+      "9-10": "491"
+    },
+    "review_workers": 8,
+    "scheduler": {
+      "jobs": {
+        "gate": "581",
+        "pair-8-9": "585",
+        "pair-9-10": "586",
+        "window-10": "584",
+        "window-8": "582",
+        "window-9": "583"
+      },
+      "native_started": false,
+      "released": true,
+      "third_window_gate": "491",
+      "verified": {
+        "gate": {
+          "Dependency": "afterok:491(unfulfilled)",
+          "JobId": "581",
+          "JobName": "openmhd-c02-travelling-window4-gate",
+          "JobState": "PENDING",
+          "MinMemoryNode": "2G",
+          "NumCPUs": "1",
+          "TimeLimit": "00:20:00"
+        },
+        "pair-8-9": {
+          "Dependency": "afterok:582(unfulfilled),afterok:583(unfulfilled)",
+          "JobId": "585",
+          "JobName": "openmhd-c02-travelling-window4-pair-8-9",
+          "JobState": "PENDING",
+          "MinMemoryNode": "16G",
+          "NumCPUs": "1",
+          "TimeLimit": "06:00:00"
+        },
+        "pair-9-10": {
+          "Dependency": "afterok:583(unfulfilled),afterok:584(unfulfilled)",
+          "JobId": "586",
+          "JobName": "openmhd-c02-travelling-window4-pair-9-10",
+          "JobState": "PENDING",
+          "MinMemoryNode": "16G",
+          "NumCPUs": "1",
+          "TimeLimit": "06:00:00"
+        },
+        "window-10": {
+          "Dependency": "afterok:581(unfulfilled)",
+          "JobId": "584",
+          "JobName": "openmhd-c02-travelling-window4-window-10",
+          "JobState": "PENDING",
+          "MinMemoryNode": "16G",
+          "NumCPUs": "8",
+          "TimeLimit": "08:30:00"
+        },
+        "window-8": {
+          "Dependency": "afterok:581(unfulfilled)",
+          "JobId": "582",
+          "JobName": "openmhd-c02-travelling-window4-window-8",
+          "JobState": "PENDING",
+          "MinMemoryNode": "16G",
+          "NumCPUs": "8",
+          "TimeLimit": "08:30:00"
+        },
+        "window-9": {
+          "Dependency": "afterok:581(unfulfilled)",
+          "JobId": "583",
+          "JobName": "openmhd-c02-travelling-window4-window-9",
+          "JobState": "PENDING",
+          "MinMemoryNode": "16G",
+          "NumCPUs": "8",
+          "TimeLimit": "08:30:00"
+        }
+      }
+    }
+  },
+  "travelling_window_three_level10": {
+    "accepted_intervals": 1026,
+    "checkpoint_sha256": "43c5f4e24efa1463c6a0bfed63b6a0204658e54f48477dc1fdf3a379a4e650fc",
+    "checkpoint_time": 0.006263935357322447,
+    "max_face_exchange_error": 4.153826457827842e-16,
+    "native_workflow": "6a0ad4ac-01ee-46cc-b13a-d0f11ac31b3d",
+    "particular_review_passed": true,
+    "receipt": {
+      "bytes": 610,
+      "sha256": "710bdd1d4fa00437b5dbaa1bf9f1fc9e8b678036a0ce7fb2a92da2b106852bee"
+    },
+    "required_face_samples": 3099,
+    "review": {
+      "bytes": 1465715,
+      "sha256": "cb9ddf7447820136c916a404b6751a8ce4f6323495fb1e086e6b1ec467aadb18"
+    },
+    "review_job": "490"
+  },
+  "whole_C02": false
+}

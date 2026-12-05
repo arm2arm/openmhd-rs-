@@ -28,6 +28,16 @@ def verify_inputs(stage):
     subprocess.run(["sha256sum", "--quiet", "--strict", "-c", "inputs.sha256"], cwd=stage, check=True)
 
 
+def verify_pair_report(report, levels, counts, ticks, inputs):
+    require(report["schema"] == "m2c-oblique-wave-refinement-pair-v1"
+            and report["levels"] == levels and report["intervals"] == counts
+            and report["last_tick"] == ticks and report["inputs"] == inputs
+            and report["threshold"] == str(LIMIT) and report["passed"] is True
+            and report["final_state"]["within_pair_tolerance"] is True
+            and report["exchanges"]["within_pair_tolerance"] is True,
+            "a passing adjacent comparison on the exact closed windows")
+
+
 def select(root, comparisons, plan, new_readers):
     require(file_pin(comparisons / "inputs.sha256") == plan["comparison_manifest"],
             "the released convergence comparison inputs")
@@ -75,13 +85,7 @@ def closed_parent(root, comparisons, plan, runs, finest, case):
         inputs = dict(coarse=reviewed[index][3], fine=reviewed[index + 1][3])
         levels = [runs[index]["level"], runs[index + 1]["level"]]
         counts = [runs[index]["intervals"], runs[index + 1]["intervals"]]
-        require(report["schema"] == "m2c-oblique-wave-refinement-pair-v1"
-                and report["levels"] == levels and report["intervals"] == counts
-                and report["last_tick"] == prior["clock"]["ticks"] and report["inputs"] == inputs
-                and report["threshold"] == LIMIT and report["passed"] is True
-                and report["final_state"]["within_pair_tolerance"] is True
-                and report["exchanges"]["within_pair_tolerance"] is True,
-                "a passing adjacent comparison on the exact closed windows")
+        verify_pair_report(report, levels, counts, prior["clock"]["ticks"], inputs)
         pairs.append(dict(levels=levels, job=plan["comparison_jobs"][index], inputs=inputs, comparison=file_pin(path)))
 
     checkpoint = finest / "output/checkpoint.bin"
@@ -91,15 +95,17 @@ def closed_parent(root, comparisons, plan, runs, finest, case):
                 previous_case=case, endpoint=endpoint, checkpoint=file_pin(checkpoint), pairs=pairs, whole_C02=False)
 
 
-def prepare(destination, finest, case, parent, plan, new_readers, *, review_workers=None):
+def prepare(destination, finest, case, parent, plan, new_readers, *, level=8, review_workers=None):
+    require(type(level) is int and level in (8, 9, 10), "registered C02 refinement level")
     destination.mkdir()
     inputs = destination / "input"
     shutil.copytree(finest / "input", inputs)
     worker = "slurm_checkpoint_window.sbatch"
     shutil.copyfile(finest / worker, destination / worker)
     review = read(inputs / "review-plan.json")
-    next_case = dict(case, window=parent["next_window"], event_level=8, parent_sha256=parent["checkpoint"]["sha256"])
-    next_case["args"] = [*case["args"][:5], "8", *case["args"][6:]]
+    next_case = dict(case, window=parent["next_window"], event_level=level,
+                     parent_sha256=parent["checkpoint"]["sha256"])
+    next_case["args"] = [*case["args"][:5], str(level), *case["args"][6:]]
     (inputs / "case.json").unlink()
     write(inputs / "case.json", next_case)
     for old, new in (("checkpoint.bin", "parent.bin"), ("review.json", "parent-review.json")):
@@ -116,7 +122,7 @@ def prepare(destination, finest, case, parent, plan, new_readers, *, review_work
             review["readers"][name] = file_pin(inputs / name)
         review["workers"] = review_workers
 
-    (inputs / "verified-parent.json").unlink()
+    (inputs / "verified-parent.json").unlink(missing_ok=True)
     write(inputs / "verified-parent.json", parent)
     review["case"] = file_pin(inputs / "case.json")
     review["parent"] = dict(checkpoint=parent["checkpoint"], review=file_pin(inputs / "parent-review.json"))
