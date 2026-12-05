@@ -63,6 +63,9 @@ def main():
     case = read(Path("case.json"))
     plan_path = Path("review-plan.json")
     plan = read(plan_path)
+    workers = plan["workers"]
+    require(type(workers) is int and workers in (4, 8) and case["threads"] in (4, 8)
+            and case["threads"] <= workers, "registered native threads and checkpoint review workers")
     require(file_pin(Path("case.json")) == plan["case"]
             and file_pin(Path("catalog.txt")) == plan["catalog"],
             "registered C02 case and generator catalog")
@@ -90,9 +93,8 @@ def main():
               reader=file_pin(plan_path), loader=file_pin(Path("linked.txt")), executed_native=False))
         return
     job = os.environ["SLURM_JOB_ID"]
-    threads = case["threads"]
-    require(job.isdecimal() and len(os.sched_getaffinity(0)) == threads
-            and int(os.environ["SLURM_CPUS_PER_TASK"]) == threads == plan["workers"]
+    require(job.isdecimal() and len(os.sched_getaffinity(0)) == workers
+            and int(os.environ["SLURM_CPUS_PER_TASK"]) == workers
             and int(os.environ["SLURM_NTASKS"]) == 1, "same declared native and review allocation")
     workflow = f"slurm/{job}"
     native = record_native(case, command, workflow)

@@ -1639,6 +1639,26 @@ matching support modules, including a signed rational tetrahedron
 with independently measured volume, centroid and Fourier bounds.
 [Paired replay timings and controls](../../../tests/reference/m2c_oblique_wave/c02-exact-vertex-products-20261205/verification.json)
 
+An $8^3$ review can dispatch all 512 cells in one ordered block. On
+Newton, two matched repeats per arm measured standing interval review
+medians of 13.05 seconds with the original four-worker dispatch,
+12.33 seconds with one block and four workers, and 6.31 seconds with
+one block and eight workers. The corresponding strongest-boost
+travelling samples took 8.09, 7.58 and 4.19 seconds. Total CPU time
+was comparable between the four-worker baseline and the eight-worker
+sample. Every replay reproduced the original state, geometry and
+conservation records.
+
+For a new Slurm continuation, use a sealed plan with eight review
+workers and an allocation of eight CPUs. The checkpoint preparer
+accepts the explicit option \`--review-workers 8\` when its \`readers/\`
+directory also contains the worker pool, checkpoint reader, Slurm
+runner and original-image runtime helper. The native executable uses
+the thread count in its registered arguments. Historical preflights
+checked the original native inputs at four and eight review workers
+without evolving the case.
+[Worker study, prepared launch checks and source identities](../../../tests/reference/m2c_oblique_wave/c02-checkpoint-review-worker-allocations-20261205/verification.json)
+
 Both regular shear waves completed 103 of the 256 level-eight intervals.
 The next interval returned `SingularIntersection`. Two independent
 initialization probes used the same executable and the exact positions

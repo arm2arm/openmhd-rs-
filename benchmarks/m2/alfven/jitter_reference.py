@@ -74,13 +74,16 @@ def worker_cell(owner):
 
 
 def cells(cover, workers):
-    owners = iter(sorted(cover.points))
+    ordered = sorted(cover.points)
+    owners = iter(ordered)
     if workers == 1:
         yield from map(cover.cell, owners)
     else:
         with multiprocessing.get_context("fork").Pool(workers, initializer=init_worker,
                                                        initargs=(cover,)) as pool:
-            while block := list(islice(owners, 8*workers)):
+            # Keep the whole small cover available to the ordered worker pool.
+            block_size = len(ordered) if len(ordered) <= 512 else 8 * workers
+            while block := list(islice(owners, block_size)):
                 yield from pool.imap(worker_cell, block, chunksize=2)
 
 

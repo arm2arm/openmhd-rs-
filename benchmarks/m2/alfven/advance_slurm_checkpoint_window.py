@@ -91,7 +91,7 @@ def closed_parent(root, comparisons, plan, runs, finest, case):
                 previous_case=case, endpoint=endpoint, checkpoint=file_pin(checkpoint), pairs=pairs, whole_C02=False)
 
 
-def prepare(destination, finest, case, parent, plan, new_readers):
+def prepare(destination, finest, case, parent, plan, new_readers, *, review_workers=None):
     destination.mkdir()
     inputs = destination / "input"
     shutil.copytree(finest / "input", inputs)
@@ -108,6 +108,13 @@ def prepare(destination, finest, case, parent, plan, new_readers):
         shutil.copyfile(new_readers / name, inputs / name)
         require(file_pin(inputs / name) == pins["replacement"], "the staged updated reader " + name)
         review["readers"][name] = pins["replacement"]
+    if review_workers is not None:
+        require(review_workers in (4, 8) and case["threads"] <= review_workers, "registered C02 review workers")
+        for name in ("jitter_reference.py", "review_checkpoint_window.py",
+                     "slurm_checkpoint_window.py", "slurm_wave_runtime.py"):
+            shutil.copyfile(new_readers / name, inputs / name)
+            review["readers"][name] = file_pin(inputs / name)
+        review["workers"] = review_workers
 
     (inputs / "verified-parent.json").unlink()
     write(inputs / "verified-parent.json", parent)
@@ -133,6 +140,7 @@ def main():
     parser.add_argument("plan", type=Path)
     parser.add_argument("destination", type=Path)
     parser.add_argument("--preflight", action="store_true")
+    parser.add_argument("--review-workers", type=int, choices=(4, 8))
     args = parser.parse_args()
     plan = read(args.plan)
     new_readers = args.plan.resolve().parent / "readers"
@@ -149,7 +157,7 @@ def main():
             require((args.comparisons / f"{label}-comparison.json").is_file(),
                     "both adjacent C02 refinement reports must be available")
         parent = closed_parent(args.root, args.comparisons, plan, runs, finest, case)
-        prepare(args.destination, finest, case, parent, plan, new_readers)
+        prepare(args.destination, finest, case, parent, plan, new_readers, review_workers=args.review_workers)
 
 
 if __name__ == "__main__":
