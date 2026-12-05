@@ -1651,7 +1651,7 @@ conservation records.
 
 For a new Slurm continuation, use a sealed plan with eight review
 workers and an allocation of eight CPUs. The checkpoint preparer
-accepts the explicit option \`--review-workers 8\` when its \`readers/\`
+accepts the explicit option `--review-workers 8` when its `readers/`
 directory also contains the worker pool, checkpoint reader, Slurm
 runner and original-image runtime helper. The native executable uses
 the thread count in its registered arguments. Historical preflights
