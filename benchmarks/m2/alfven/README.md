@@ -1707,6 +1707,28 @@ bins.
 [Exact controls and matched reduction timing](../../../tests/reference/m2c_oblique_wave/c02-exact-clock-reducer-20261203/verification.json) ·
 [Complete replay and original comparison](../../../tests/reference/m2c_oblique_wave/c02-exact-clock-reducer-full-pair-20261203/verification.json)
 
+For a coarse interval of $L$ ticks and a fine bin of $m$ ticks, let
+$X/(LD)$ and $Y/(LD)$ be the two interpolated face rates using a common
+rate denominator $D$. With the coarse Heun width $h$, the signed exchange
+is $hm(X+Y)/(2L^2D)$. A sign crossing gives absolute exchange
+$hm(X^2+Y^2)/(2L^2D|X-Y|)$.
+The reducer carries the integer ratios through the difference and rounds
+once per face and bin on the original directed grid. The native and exact
+clock widths and their separate bounds use the same formulas.
+
+On the first 12 fine intervals of the fourth standing window, the
+original and updated reductions produced byte-identical reports over
+37,224 face/time bins. In two alternating trials per version, median
+reduction time fell from 29.25 to 4.94 seconds. All 30 focused controls
+passed, including a sign-crossing case with different rounded and exact
+clock widths.
+
+Newton job 587 then replayed the full third travelling comparison at
+258 and 514 intervals. The 1,596,495-bin report matched the original
+byte for byte, including both levels' nonzero clock corrections.
+The complete read and reduction took 472 seconds on one allocated CPU.
+[Timing, controls and full replay receipts](../../../tests/reference/m2c_oblique_wave/c02-integer-exchange-reducer-20261205/verification.json)
+
 ### Replay beside the native C02 trace
 
 The third travelling level-nine run produced 1,399 compressed trace
