@@ -5,11 +5,10 @@ from fractions import Fraction
 import json
 import math
 from pathlib import Path
-from uuid import UUID
 
 from evolution_inputs import BOOSTS, catalog_rows, sha, velocity_words
 from oblique_wave import AMPLITUDE
-from review_boost import compare_snapshot
+from review_boost import checkpoint_workflow_id, compare_snapshot
 from review_checkpoint_window import read_interval, read_schedule, schedule_identity
 from review_evolution import RawLines
 from review_initial import MEAN_LIMIT, number, require
@@ -87,7 +86,7 @@ def compare_steps(base, shifted):
             and old["args"][:-1] == new["args"][:-1]
             and {k: v for k, v in old.items() if k not in ("args", "boost")}
                 == {k: v for k, v in new.items() if k not in ("args", "boost")}
-            and UUID(base["workflow"]) != UUID(shifted["workflow"])
+            and checkpoint_workflow_id(base["workflow"]) != checkpoint_workflow_id(shifted["workflow"])
             and base["first_tick"] == shifted["first_tick"]
             and base["final"]["time"] == shifted["final"]["time"], "same actual first split interval")
     samples = []
