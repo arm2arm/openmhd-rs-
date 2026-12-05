@@ -1965,6 +1965,14 @@ only the two independent Fourier review modules change. The preparer
 matched six staged checkpoint, case and executable inputs and
 rejected a changed original review module.
 
+Both travelling-wave boost comparisons passed the second window
+through `T/64`. The largest normalized state difference was
+$1.014\times10^{-9}$ against the $10^{-8}$ limit. The second-window
+comparison replay reproduced every stored result. Slurm jobs 600–602
+bind the three reviewed checkpoints to their own third-window runs,
+with controller 603 waiting for those results.
+[Second-window comparisons and third-window submissions](../../../tests/reference/m2c_oblique_wave/c02-b01-travelling-second-window-pairs-20261205/verification.json)
+
 A replay of the first accepted interval from the strongest travelling
 boost in job 532 produced byte-identical results with both readers.
 The replay covered 1,024 cell bounds, the face inventories and one
