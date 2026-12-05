@@ -1,0 +1,66 @@
+{
+  "matched_box_acceptance": false,
+  "preparation": {
+    "interrupted_log": {
+      "bytes": 316,
+      "sha256": "e7221cf21c3c2b7bafc51b1f969c83bd741ff626dfe195ee31dbead9e47c8c6e"
+    },
+    "matched_box_acceptance": false,
+    "parameters": {
+      "eta": 0.0025,
+      "hours": 96,
+      "memory_gib": 12,
+      "mesh": 512,
+      "threads": 8
+    },
+    "plan": {
+      "bytes": 1469,
+      "sha256": "298593d3dbf998daebdfedbfa4fc9eefd313d384dbf2ccd45cccaeebceeb8207"
+    },
+    "prior_jobs": [
+      "468",
+      "469",
+      "470"
+    ],
+    "restart_proof": {
+      "bytes": 710,
+      "sha256": "017c45f421a0ae68b83f13b8cb24de2b0345f6c989d47302365b2362d668fda6"
+    },
+    "schema": "openmhd-c1-finest-chain-recovery-v1",
+    "seed": {
+      "bytes": 1244,
+      "sha256": "e459c53fac5148d8d5b3b8619d82bea9a88348b2ef066d5ec7cfd455c1a8e8f7"
+    },
+    "selection": "adaptive512-fine"
+  },
+  "receipts": {
+    "1": {
+      "bytes": 177,
+      "sha256": "0233eb38a76b8f6856511a23c1cbbdd47a3ad72e227b9dc72d8a59d11c1b5f55"
+    },
+    "2": {
+      "bytes": 177,
+      "sha256": "c40b43c3b4b4bfddf3cf860fafb566b76642fe31b47e53b063b0fce9c937d7c6"
+    },
+    "3": {
+      "bytes": 177,
+      "sha256": "626ae08e719cde9f45441a58915287ec3f7324f446f2463a02e1bfdb3839e42e"
+    }
+  },
+  "submission": {
+    "jobs": {
+      "1": "533",
+      "2": "534",
+      "3": "535"
+    },
+    "preparation": {
+      "bytes": 780,
+      "sha256": "57ac8f8d3bc77bb1621ca990789f81d30136f0dbf293fa12b844de7093e1d263"
+    },
+    "prior_jobs": [
+      "468",
+      "469",
+      "470"
+    ]
+  }
+}

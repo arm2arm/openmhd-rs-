@@ -478,6 +478,11 @@ publishing its first checkpoint. The matched-box reducer still needs
 the finest branch and all three reviewed epochs.
 [Completed interval receipts and interrupted job](../tests/reference/c1_periodic_dark_matter/32ab5c1/adaptive-match/first-intervals.json).
 
+The finest branch restarts from the same registered initial catalogue in
+a separate directory. Job 533 is its first interval. Jobs 534 and 535
+each wait for successful completion of the preceding interval.
+[Verified original inputs and replacement jobs](../tests/reference/c1_periodic_dark_matter/32ab5c1/adaptive-match/finest-recovery.json).
+
 ### Measured Rust refinement
 
 All four Rust runs reached all three registered epochs with the original
