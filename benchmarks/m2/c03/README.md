@@ -361,6 +361,16 @@ at the same CFL number and reconstruction as the spatial ladder.
 Each has its own cycle-zero, evolution and independent endpoint checks.
 [Measured differences, original table identities and allocation receipts](../../../tests/reference/m2c_c03_initial/ct-reference-uncertainty-newton-20261205/verification.json) · [Registered reference extension](athena/reference_uncertainty_extension.json)
 
+Reducers 563 and 564 follow the original reference jobs 556 and 557
+independently. They bind each endpoint to its original configuration,
+cycle-zero table and independent review, then restrict each pair to
+the same $8^3$ and $16^3$ comparison cells. They report the absolute
+L1 differences and the resolved magnetic spectra. A replay of the
+archived 32³ to 64³ blast and half-CFL 64³ vortex pairs reproduced
+every published L1 difference on both grids. The preflight also
+rejected a changed native case digest.
+[Reducer preflights and scheduler receipts](../../../tests/reference/m2c_c03_initial/ct-reference-uncertainty-reducers-20261205/verification.json)
+
 C03 physical release follows C02 and B01. It requires a pinned
 independent constrained-transport reference with matched initial data,
 a refinement uncertainty study and frozen tolerances before the
