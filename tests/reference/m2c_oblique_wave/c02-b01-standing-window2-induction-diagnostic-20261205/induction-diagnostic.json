@@ -1,0 +1,657 @@
+{
+  "case_count": 2,
+  "differing_intervals": [
+    {
+      "index": 130,
+      "intervals": [
+        [
+          524288,
+          524289
+        ],
+        [
+          524288,
+          524290
+        ]
+      ]
+    },
+    {
+      "index": 131,
+      "intervals": [
+        [
+          524289,
+          528384
+        ],
+        [
+          524290,
+          528384
+        ]
+      ]
+    }
+  ],
+  "first_state_crossing_index": 119,
+  "interval_count": 258,
+  "normalization": {
+    "magnetic_scale": 0.1,
+    "potential_scale": 0.0042535947747241185,
+    "volumes": "baseline accepted cell volumes"
+  },
+  "origins": [
+    {
+      "boost": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "raw": {
+        "bytes": 1430981139,
+        "sha256": "f4d609a36ee980e221079f0c4c5ce1d6039c70fb8d55ae96e17d5bae46302bdb"
+      },
+      "review": {
+        "bytes": 1035389,
+        "sha256": "a5d37cda8b04e8718ae2e7d249530bf6f949562668ed46bcfd73a0896e85d0fd"
+      },
+      "workflow": "slurm/550"
+    },
+    {
+      "boost": [
+        2.0,
+        -1.0,
+        0.5
+      ],
+      "raw": {
+        "bytes": 1442091448,
+        "sha256": "e67613216407fe2aa498ff3e570a7bf32af7c1e221f3cd6149df0ba8edc0d7fe"
+      },
+      "review": {
+        "bytes": 1035578,
+        "sha256": "9aa0e3d3cd5a374dc2e013974936467e4dee15aadb838f5f61401a3724154098"
+      },
+      "workflow": "slurm/551"
+    }
+  ],
+  "samples": [
+    {
+      "cleaning_L1": 3.089970063062575e-14,
+      "cumulative_actual_difference": 0.0,
+      "cumulative_field_minus_target_difference": 0.0,
+      "cumulative_target_difference": 0.0,
+      "index": 0,
+      "magnetic_L1_over_amplitude": 2.7137972759793275e-09,
+      "maximum_geometry": 1.2212453272763092e-15,
+      "mean_removed_potential_L1_over_wave_scale": 1.0320305738917235e-07,
+      "potential_L1_over_wave_scale": 1.0320306725233591e-07,
+      "pressure_L1_over_reference": 9.72819963961676e-10,
+      "tick": 0,
+      "volume_mean_potential_difference": [
+        1.1733411331298747e-15,
+        4.603234253863189e-17,
+        1.9599782812661741e-16
+      ]
+    },
+    {
+      "actual_increment_difference": 1.1280460635072464e-10,
+      "cleaning_L1": 3.122971301857821e-14,
+      "cumulative_actual_difference": 1.1280460635072464e-10,
+      "cumulative_field_minus_target_difference": 1.1279356440233183e-10,
+      "cumulative_target_difference": 3.254967930026775e-13,
+      "field_minus_target_increment_difference": 1.1279356440233183e-10,
+      "index": 1,
+      "interval": [
+        0,
+        4096
+      ],
+      "magnetic_L1_over_amplitude": 2.7003166110630653e-09,
+      "maximum_geometry": 1.110223024431412e-15,
+      "mean_removed_potential_L1_over_wave_scale": 1.031547792069631e-07,
+      "potential_L1_over_wave_scale": 1.0315478769581248e-07,
+      "pressure_L1_over_reference": 9.691951998988838e-10,
+      "stages": [
+        {
+          "corrector": {
+            "iterations": 25,
+            "relative_residual": 4.063016902654817e-12
+          },
+          "predictor": {
+            "iterations": 25,
+            "relative_residual": 4.0644843319042275e-12
+          }
+        },
+        {
+          "corrector": {
+            "iterations": 25,
+            "relative_residual": 4.063204303632203e-12
+          },
+          "predictor": {
+            "iterations": 25,
+            "relative_residual": 4.064435130917198e-12
+          }
+        }
+      ],
+      "target_increment_difference": 3.254967930026775e-13,
+      "tick": 4096,
+      "volume_mean_potential_difference": [
+        9.944202593973012e-16,
+        -4.7998303102264635e-17,
+        1.711888414601472e-16
+      ]
+    },
+    {
+      "actual_increment_difference": 5.168409203723813e-11,
+      "cleaning_L1": 3.6325874452496206e-14,
+      "cumulative_actual_difference": 1.2178902526611295e-09,
+      "cumulative_field_minus_target_difference": 1.2185340945050638e-09,
+      "cumulative_target_difference": 5.303733756252882e-12,
+      "field_minus_target_increment_difference": 5.172452088344199e-11,
+      "index": 16,
+      "interval": [
+        61440,
+        65536
+      ],
+      "magnetic_L1_over_amplitude": 2.9256401027897624e-09,
+      "maximum_geometry": 1.1102230247145789e-15,
+      "mean_removed_potential_L1_over_wave_scale": 1.2416765888521836e-07,
+      "potential_L1_over_wave_scale": 1.2416765889392208e-07,
+      "pressure_L1_over_reference": 1.0247515439349648e-09,
+      "stages": [
+        {
+          "corrector": {
+            "iterations": 25,
+            "relative_residual": 4.048953174534114e-12
+          },
+          "predictor": {
+            "iterations": 25,
+            "relative_residual": 4.049452658460539e-12
+          }
+        },
+        {
+          "corrector": {
+            "iterations": 25,
+            "relative_residual": 4.049024173827365e-12
+          },
+          "predictor": {
+            "iterations": 25,
+            "relative_residual": 4.049629004111075e-12
+          }
+        }
+      ],
+      "target_increment_difference": 3.4878253145441726e-13,
+      "tick": 65536,
+      "volume_mean_potential_difference": [
+        -7.604354113399939e-16,
+        -1.097940714647356e-15,
+        1.1243397338026204e-16
+      ]
+    },
+    {
+      "actual_increment_difference": 1.0652553210647492e-10,
+      "cleaning_L1": 5.5151429662342256e-14,
+      "cumulative_actual_difference": 5.296696300620058e-09,
+      "cumulative_field_minus_target_difference": 5.305218027787837e-09,
+      "cumulative_target_difference": 2.6891987428772102e-11,
+      "field_minus_target_increment_difference": 1.0672900749591143e-10,
+      "index": 64,
+      "interval": [
+        258048,
+        262144
+      ],
+      "magnetic_L1_over_amplitude": 5.569178369293721e-09,
+      "maximum_geometry": 8.881784198088563e-16,
+      "mean_removed_potential_L1_over_wave_scale": 2.2159670165246423e-07,
+      "potential_L1_over_wave_scale": 2.2159671051250218e-07,
+      "pressure_L1_over_reference": 1.878171636541779e-09,
+      "stages": [
+        {
+          "corrector": {
+            "iterations": 25,
+            "relative_residual": 4.086528116447886e-12
+          },
+          "predictor": {
+            "iterations": 25,
+            "relative_residual": 4.084677810816172e-12
+          }
+        },
+        {
+          "corrector": {
+            "iterations": 25,
+            "relative_residual": 4.086522278761943e-12
+          },
+          "predictor": {
+            "iterations": 25,
+            "relative_residual": 4.085370603975257e-12
+          }
+        }
+      ],
+      "target_increment_difference": 6.501411626012943e-13,
+      "tick": 262144,
+      "volume_mean_potential_difference": [
+        -5.831676544011749e-15,
+        -3.746262428909014e-15,
+        -5.119341707054963e-16
+      ]
+    },
+    {
+      "actual_increment_difference": 1.101018705895865e-10,
+      "cleaning_L1": 7.402435460391294e-14,
+      "cumulative_actual_difference": 8.063557421862491e-09,
+      "cumulative_field_minus_target_difference": 8.083663787786573e-09,
+      "cumulative_target_difference": 5.034861198049317e-11,
+      "field_minus_target_increment_difference": 1.1052024855773687e-10,
+      "index": 96,
+      "interval": [
+        389120,
+        393216
+      ],
+      "magnetic_L1_over_amplitude": 8.052547893180734e-09,
+      "maximum_geometry": 1.9984014434292616e-15,
+      "mean_removed_potential_L1_over_wave_scale": 3.1076364844288103e-07,
+      "potential_L1_over_wave_scale": 3.107636470145501e-07,
+      "pressure_L1_over_reference": 2.713959945530932e-09,
+      "stages": [
+        {
+          "corrector": {
+            "iterations": 25,
+            "relative_residual": 4.1705778606958365e-12
+          },
+          "predictor": {
+            "iterations": 25,
+            "relative_residual": 4.167369896452308e-12
+          }
+        },
+        {
+          "corrector": {
+            "iterations": 25,
+            "relative_residual": 4.171018348858582e-12
+          },
+          "predictor": {
+            "iterations": 25,
+            "relative_residual": 4.16811844331006e-12
+          }
+        }
+      ],
+      "target_increment_difference": 9.474642125484659e-13,
+      "tick": 393216,
+      "volume_mean_potential_difference": [
+        -8.946373738477087e-15,
+        -5.249718909829613e-15,
+        -9.809940457558635e-16
+      ]
+    },
+    {
+      "actual_increment_difference": 6.726355566769896e-11,
+      "cleaning_L1": 9.35565739727605e-14,
+      "cumulative_actual_difference": 1.0116820356048532e-08,
+      "cumulative_field_minus_target_difference": 1.014840803626821e-08,
+      "cumulative_target_difference": 7.339034812539248e-11,
+      "field_minus_target_increment_difference": 6.74548619623902e-11,
+      "index": 119,
+      "interval": [
+        483328,
+        487424
+      ],
+      "magnetic_L1_over_amplitude": 1.001538470807613e-08,
+      "maximum_geometry": 1.1102230245426656e-15,
+      "mean_removed_potential_L1_over_wave_scale": 3.824200792358726e-07,
+      "potential_L1_over_wave_scale": 3.8242008723426163e-07,
+      "pressure_L1_over_reference": 3.3823156285981383e-09,
+      "stages": [
+        {
+          "corrector": {
+            "iterations": 25,
+            "relative_residual": 4.260446759877313e-12
+          },
+          "predictor": {
+            "iterations": 25,
+            "relative_residual": 4.255434284157378e-12
+          }
+        },
+        {
+          "corrector": {
+            "iterations": 25,
+            "relative_residual": 4.25928053624122e-12
+          },
+          "predictor": {
+            "iterations": 25,
+            "relative_residual": 4.2553715767303225e-12
+          }
+        }
+      ],
+      "target_increment_difference": 1.1855683439813299e-12,
+      "tick": 487424,
+      "volume_mean_potential_difference": [
+        -1.2225658804699285e-14,
+        -6.0759482189818906e-15,
+        -1.248148575885536e-15
+      ]
+    },
+    {
+      "actual_increment_difference": 1.1496039944704735e-10,
+      "cleaning_L1": 1.0309757798849189e-13,
+      "cumulative_actual_difference": 1.094246708368219e-08,
+      "cumulative_field_minus_target_difference": 1.0979106997933942e-08,
+      "cumulative_target_difference": 8.395717170845803e-11,
+      "field_minus_target_increment_difference": 1.1553848437145583e-10,
+      "index": 128,
+      "interval": [
+        520192,
+        524287
+      ],
+      "magnetic_L1_over_amplitude": 1.0818501549621113e-08,
+      "maximum_geometry": 1.5543122335704525e-15,
+      "mean_removed_potential_L1_over_wave_scale": 4.108351929884174e-07,
+      "potential_L1_over_wave_scale": 4.1083520580346513e-07,
+      "pressure_L1_over_reference": 3.6519948340715564e-09,
+      "stages": [
+        {
+          "corrector": {
+            "iterations": 25,
+            "relative_residual": 4.301588591280892e-12
+          },
+          "predictor": {
+            "iterations": 25,
+            "relative_residual": 4.296743885460093e-12
+          }
+        },
+        {
+          "corrector": {
+            "iterations": 25,
+            "relative_residual": 4.3019114926138465e-12
+          },
+          "predictor": {
+            "iterations": 25,
+            "relative_residual": 4.296607623101111e-12
+          }
+        }
+      ],
+      "target_increment_difference": 1.2772034181450503e-12,
+      "tick": 524287,
+      "volume_mean_potential_difference": [
+        -1.3056614961167816e-14,
+        -6.886439603350799e-15,
+        -1.4294244932594899e-15
+      ]
+    },
+    {
+      "actual_increment_difference": 2.063250416830507e-14,
+      "cleaning_L1": 1.030978514167776e-13,
+      "cumulative_actual_difference": 1.0942486743508247e-08,
+      "cumulative_field_minus_target_difference": 1.0979126963745184e-08,
+      "cumulative_target_difference": 8.395784454908631e-11,
+      "field_minus_target_increment_difference": 2.111679988027085e-14,
+      "index": 129,
+      "interval": [
+        524287,
+        524288
+      ],
+      "magnetic_L1_over_amplitude": 1.0818520402232594e-08,
+      "maximum_geometry": 1.110223024445146e-15,
+      "mean_removed_potential_L1_over_wave_scale": 4.1083582054479314e-07,
+      "potential_L1_over_wave_scale": 4.1083583335998537e-07,
+      "pressure_L1_over_reference": 3.65200110374167e-09,
+      "stages": [
+        {
+          "corrector": {
+            "iterations": 25,
+            "relative_residual": 4.301476228348265e-12
+          },
+          "predictor": {
+            "iterations": 25,
+            "relative_residual": 4.301567914466974e-12
+          }
+        },
+        {
+          "corrector": {
+            "iterations": 25,
+            "relative_residual": 4.302188393884979e-12
+          },
+          "predictor": {
+            "iterations": 25,
+            "relative_residual": 4.30188769481335e-12
+          }
+        }
+      ],
+      "target_increment_difference": 6.881989889026629e-16,
+      "tick": 524288,
+      "volume_mean_potential_difference": [
+        -1.3056655618748994e-14,
+        -6.886441932736441e-15,
+        -1.4294118010006817e-15
+      ]
+    },
+    {
+      "cleaning_L1": 1.0422034667121443e-13,
+      "index": 131,
+      "magnetic_L1_over_amplitude": 1.0893549583376221e-08,
+      "maximum_geometry": 1.8873791428544053e-15,
+      "mean_removed_potential_L1_over_wave_scale": 4.137847222034494e-07,
+      "potential_L1_over_wave_scale": 4.137847360744899e-07,
+      "pressure_L1_over_reference": 3.6782174865960702e-09,
+      "tick": 528384,
+      "volume_mean_potential_difference": [
+        -1.3192541269964189e-14,
+        -6.8931453664684445e-15,
+        -1.4693701251874914e-15
+      ]
+    },
+    {
+      "actual_increment_difference": 1.2943365483453126e-10,
+      "cleaning_L1": 1.0536222564686963e-13,
+      "field_minus_target_increment_difference": 1.2989988747576348e-10,
+      "index": 132,
+      "interval": [
+        528384,
+        532480
+      ],
+      "magnetic_L1_over_amplitude": 1.10080273279847e-08,
+      "maximum_geometry": 2.4424906527312335e-15,
+      "mean_removed_potential_L1_over_wave_scale": 4.180266411920891e-07,
+      "potential_L1_over_wave_scale": 4.180266559224211e-07,
+      "pressure_L1_over_reference": 3.716924005058631e-09,
+      "stages": [
+        {
+          "corrector": {
+            "iterations": 25,
+            "relative_residual": 4.311238764650107e-12
+          },
+          "predictor": {
+            "iterations": 25,
+            "relative_residual": 4.3065088848159255e-12
+          }
+        },
+        {
+          "corrector": {
+            "iterations": 25,
+            "relative_residual": 4.311591884935736e-12
+          },
+          "predictor": {
+            "iterations": 25,
+            "relative_residual": 4.3057925752605904e-12
+          }
+        }
+      ],
+      "target_increment_difference": 1.2982578843402302e-12,
+      "tick": 532480,
+      "volume_mean_potential_difference": [
+        -1.337172129397164e-14,
+        -7.006522485488154e-15,
+        -1.5204820217506352e-15
+      ]
+    },
+    {
+      "actual_increment_difference": 1.3023751746042425e-10,
+      "cleaning_L1": 1.4208714014882734e-13,
+      "field_minus_target_increment_difference": 1.3097915427455348e-10,
+      "index": 160,
+      "interval": [
+        643072,
+        647168
+      ],
+      "magnetic_L1_over_amplitude": 1.3243549384850314e-08,
+      "maximum_geometry": 1.2212453280499904e-15,
+      "mean_removed_potential_L1_over_wave_scale": 4.96991300345548e-07,
+      "potential_L1_over_wave_scale": 4.969913149738886e-07,
+      "pressure_L1_over_reference": 4.466136962694755e-09,
+      "stages": [
+        {
+          "corrector": {
+            "iterations": 25,
+            "relative_residual": 4.4696943401968546e-12
+          },
+          "predictor": {
+            "iterations": 25,
+            "relative_residual": 4.463368334359895e-12
+          }
+        },
+        {
+          "corrector": {
+            "iterations": 25,
+            "relative_residual": 4.469358439352719e-12
+          },
+          "predictor": {
+            "iterations": 25,
+            "relative_residual": 4.463143869653937e-12
+          }
+        }
+      ],
+      "target_increment_difference": 1.5607432650709013e-12,
+      "tick": 647168,
+      "volume_mean_potential_difference": [
+        -1.558299751019448e-14,
+        -9.085383270580542e-15,
+        -1.864966569381782e-15
+      ]
+    },
+    {
+      "actual_increment_difference": 9.02571260308919e-11,
+      "cleaning_L1": 1.961274908176035e-13,
+      "field_minus_target_increment_difference": 9.081716334012961e-11,
+      "index": 192,
+      "interval": [
+        774144,
+        778240
+      ],
+      "magnetic_L1_over_amplitude": 1.5723746549225372e-08,
+      "maximum_geometry": 1.2212453275212499e-15,
+      "mean_removed_potential_L1_over_wave_scale": 5.906342837098497e-07,
+      "potential_L1_over_wave_scale": 5.906343144371539e-07,
+      "pressure_L1_over_reference": 5.313693379393401e-09,
+      "stages": [
+        {
+          "corrector": {
+            "iterations": 25,
+            "relative_residual": 4.7019992072294934e-12
+          },
+          "predictor": {
+            "iterations": 25,
+            "relative_residual": 4.693978322979379e-12
+          }
+        },
+        {
+          "corrector": {
+            "iterations": 25,
+            "relative_residual": 4.702487653550698e-12
+          },
+          "predictor": {
+            "iterations": 25,
+            "relative_residual": 4.692989254332651e-12
+          }
+        }
+      ],
+      "target_increment_difference": 1.8506571717576783e-12,
+      "tick": 778240,
+      "volume_mean_potential_difference": [
+        -2.0316234783497707e-14,
+        -1.0362104385911074e-14,
+        -2.208715610637152e-15
+      ]
+    },
+    {
+      "actual_increment_difference": 7.315732424977688e-11,
+      "cleaning_L1": 2.668443985958363e-13,
+      "field_minus_target_increment_difference": 7.392049653321718e-11,
+      "index": 226,
+      "interval": [
+        913408,
+        917504
+      ],
+      "magnetic_L1_over_amplitude": 1.847058056152339e-08,
+      "maximum_geometry": 1.3322676305192151e-15,
+      "mean_removed_potential_L1_over_wave_scale": 6.919366499016268e-07,
+      "potential_L1_over_wave_scale": 6.919367027642647e-07,
+      "pressure_L1_over_reference": 6.247418508819807e-09,
+      "stages": [
+        {
+          "corrector": {
+            "iterations": 25,
+            "relative_residual": 5.014634573974532e-12
+          },
+          "predictor": {
+            "iterations": 25,
+            "relative_residual": 5.0041357233231975e-12
+          }
+        },
+        {
+          "corrector": {
+            "iterations": 25,
+            "relative_residual": 5.014237739064077e-12
+          },
+          "predictor": {
+            "iterations": 25,
+            "relative_residual": 5.004311746461699e-12
+          }
+        }
+      ],
+      "target_increment_difference": 2.177190713845286e-12,
+      "tick": 917504,
+      "volume_mean_potential_difference": [
+        -2.674418054734305e-14,
+        -1.221026403670339e-14,
+        -2.492508882550912e-15
+      ]
+    },
+    {
+      "actual_increment_difference": 8.788186229494265e-11,
+      "cleaning_L1": 3.4545734674986193e-13,
+      "field_minus_target_increment_difference": 8.909623103854788e-11,
+      "index": 258,
+      "interval": [
+        1044480,
+        1048576
+      ],
+      "magnetic_L1_over_amplitude": 2.1222618873543396e-08,
+      "maximum_geometry": 2.2204460519942253e-15,
+      "mean_removed_potential_L1_over_wave_scale": 7.941685432314417e-07,
+      "potential_L1_over_wave_scale": 7.94168616617364e-07,
+      "pressure_L1_over_reference": 7.190274675674566e-09,
+      "stages": [
+        {
+          "corrector": {
+            "iterations": 25,
+            "relative_residual": 5.375117656255458e-12
+          },
+          "predictor": {
+            "iterations": 25,
+            "relative_residual": 5.362850410816677e-12
+          }
+        },
+        {
+          "corrector": {
+            "iterations": 25,
+            "relative_residual": 5.3744369591739166e-12
+          },
+          "predictor": {
+            "iterations": 25,
+            "relative_residual": 5.363011152735874e-12
+          }
+        }
+      ],
+      "target_increment_difference": 2.504777189951022e-12,
+      "tick": 1048576,
+      "volume_mean_potential_difference": [
+        -3.045083518330401e-14,
+        -1.4993463323349973e-14,
+        -3.558595144776694e-15
+      ]
+    }
+  ],
+  "schema": "m2c-b01-window2-standing-induction-diagnostic-v1"
+}

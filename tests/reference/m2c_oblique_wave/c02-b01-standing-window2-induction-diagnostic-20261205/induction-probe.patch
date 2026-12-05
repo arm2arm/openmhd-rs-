@@ -1,0 +1,290 @@
+--- /dev/null
++++ b/crates/mhd-vector-pot/examples/m2c-b01-induction-rates.rs
+@@ -0,0 +1,217 @@
++//! Reevaluate two linear potential donors on independently exported B01 cell values.
++use mhd_core::IdealGas;
++use mhd_vector_pot::moving3::{CellState3, FaceReconstruction3, Model3, PeriodicMhd3, Result};
++use moving_mesh::{
++    parallel,
++    three_d::{FaceKey3, motion_io},
++};
++use std::{
++    collections::BTreeMap,
++    env, fs,
++    io::{Write, stdout},
++    path::Path,
++};
++
++fn words(out: &mut impl Write, values: impl IntoIterator<Item = f64>) -> Result<()> {
++    for value in values {
++        write!(out, " {:016x}", value.to_bits())?;
++    }
++    writeln!(out)?;
++    Ok(())
++}
++
++fn values<const N: usize>(parts: &[&str]) -> Result<[f64; N]> {
++    if parts.len() != N {
++        return Err("incorrect observation row length".into());
++    }
++    let mut out = [0.; N];
++    for (slot, word) in out.iter_mut().zip(parts) {
++        *slot = f64::from_bits(u64::from_str_radix(word, 16)?);
++        if word.len() != 16 || !slot.is_finite() {
++            return Err("invalid binary64 observation word".into());
++        }
++    }
++    Ok(out)
++}
++
++fn measure(catalog_path: &Path, observed_path: &Path) -> Result<()> {
++    let text = fs::read_to_string(catalog_path)?;
++    let catalog = motion_io::parse_catalog(&text).map_err(|error| error.to_string())?;
++    let observed = fs::read_to_string(observed_path)?;
++    let mut lines = observed.lines();
++    let header: Vec<_> = lines
++        .next()
++        .ok_or("missing observation header")?
++        .split_whitespace()
++        .collect();
++    if header.first() != Some(&"m2c-b01-induction-observation-v1") {
++        return Err("unrecognized observation header".into());
++    }
++    let [
++        time,
++        gamma,
++        bx,
++        by,
++        bz,
++        rx,
++        ry,
++        rz,
++        field_scale,
++        x,
++        y,
++        z,
++        ox,
++        oy,
++        oz,
++    ] = values(&header[1..])?;
++    let translation = [x, y, z];
++    let model = Model3 {
++        eos: IdealGas::new(gamma)?,
++        mean_field: [bx, by, bz],
++        reference_velocity: [rx, ry, rz],
++        field_scale,
++    };
++    let ids: BTreeMap<_, _> = catalog
++        .generators
++        .iter()
++        .map(|g| (g.id.entity().to_string(), g.id))
++        .collect();
++    let mut states = BTreeMap::new();
++    for line in lines {
++        let parts: Vec<_> = line.split_whitespace().collect();
++        let [tag, id, fields @ ..] = parts.as_slice() else {
++            return Err("missing observation owner".into());
++        };
++        if *tag != "CELL" {
++            return Err("unexpected observation row".into());
++        }
++        let [
++            mass,
++            px,
++            py,
++            pz,
++            energy,
++            ax,
++            ay,
++            az,
++            phi,
++            volume,
++            bx,
++            by,
++            bz,
++        ] = values(fields)?;
++        let state = CellState3 {
++            conserved: [mass, px, py, pz, energy],
++            potential: [ax, ay, az],
++            phi,
++        };
++        if states
++            .insert(
++                *ids.get(*id).ok_or("missing geometry owner")?,
++                (state, [volume, bx, by, bz]),
++            )
++            .is_some()
++        {
++            return Err("duplicate observation owner".into());
++        }
++    }
++    if states.len() != ids.len() {
++        return Err("incomplete observation owners".into());
++    }
++    let deformation = catalog
++        .flow
++        .into_iter()
++        .map(|(owner, gas)| (owner, gas.velocity))
++        .collect();
++    let sim = PeriodicMhd3::from_conserved_integrals_with_split_translation_and_faces(
++        catalog.domain,
++        &catalog.generators,
++        deformation,
++        translation,
++        model,
++        FaceReconstruction3::LimitedLinearResolvedFaces,
++        |geometry, owner| Ok(states[&geometry.cell(owner)?.generator.id].0),
++    )?;
++    for (cell, field) in sim.geometry().cells().iter().zip(sim.field()) {
++        let [bx, by, bz] = *field;
++        if [cell.volume, bx, by, bz].map(f64::to_bits)
++            != states[&cell.generator.id].1.map(f64::to_bits)
++        {
++            return Err(
++                "fresh stage volume or magnetic field differs from the original sample".into(),
++            );
++        }
++    }
++    let compare = sim.compare_linear_induction_rates([ox, oy, oz])?;
++    let original = compare.original;
++    let directional = compare.directional;
++    let mut out = stdout().lock();
++    writeln!(
++        out,
++        "m2c-b01-induction-rates-v1 {} {}",
++        sim.geometry().cells().len(),
++        parallel::team_size()
++    )?;
++    write!(
++        out,
++        "STATE {} {}",
++        original.solve.iterations, directional.solve.iterations
++    )?;
++    words(
++        &mut out,
++        [
++            time,
++            original.solve.true_residual,
++            directional.solve.true_residual,
++        ]
++        .into_iter()
++        .chain(translation),
++    )?;
++    for (i, cell) in sim.geometry().cells().iter().enumerate() {
++        let [x, y, z] = cell.generator.winding.0;
++        write!(out, "RATE {} {x} {y} {z}", cell.generator.id.entity())?;
++        words(
++            &mut out,
++            [cell.volume]
++                .into_iter()
++                .chain(original.geometry[i])
++                .chain(original.raw[i])
++                .chain(original.correction[i])
++                .chain(original.target[i])
++                .chain(directional.raw[i])
++                .chain(directional.correction[i])
++                .chain(directional.target[i]),
++        )?;
++    }
++    for row in compare.donors {
++        let FaceKey3::Interior { lo, hi, hi_image } = row.face else {
++            return Err("wall face in a B01 checkpoint".into());
++        };
++        let [x, y, z] = hi_image.0;
++        write!(
++            out,
++            "DONOR {} {} {} {x} {y} {z} {}",
++            row.owner.entity(),
++            lo.entity(),
++            hi.entity(),
++            u8::from(row.forward)
++        )?;
++        words(
++            &mut out,
++            [row.centroid_contraction, row.rate_weight]
++                .into_iter()
++                .chain(row.neighbour_minus_owner),
++        )?;
++    }
++    writeln!(out, "END")?;
++    Ok(())
++}
++
++fn main() -> Result<()> {
++    let args: Vec<_> = env::args_os().skip(1).collect();
++    let [catalog, observed, threads] = args.as_slice() else {
++        return Err("expected CATALOG OBSERVATION THREADS".into());
++    };
++    let threads = threads.to_str().ok_or("invalid thread count")?.parse()?;
++    parallel::with_threads(threads, || measure(Path::new(catalog), Path::new(observed)))?
++}
+--- a/crates/mhd-vector-pot/src/moving3.rs
++++ b/crates/mhd-vector-pot/src/moving3.rs
+@@ -203,0 +204,6 @@
++}
++
++pub struct LinearInductionComparison3 {
++    pub original: InductionRateDiagnostics3,
++    pub directional: InductionRateDiagnostics3,
++    pub donors: Vec<PotentialDonorObservation3>,
+@@ -968,0 +975,40 @@
++        self.diagnose_induction_rates(&self.staged)
++    }
++
++    /// Compare the two linear potential donors on a frozen stage with the supplied auxiliary origin.
++    /// Both rates use the same cell values, face fluxes and cleaning rate.
++    pub fn compare_linear_induction_rates(
++        &self,
++        origin: Vec3,
++    ) -> Result<LinearInductionComparison3> {
++        let closed = self.epoch.close(&self.model, &self.state, origin)?;
++        let geometry = self.epoch.stage_geometry(DepartureSide3::Future);
++        let rates = |transport| {
++            geometry.rates(&self.state, &closed, &self.model, &self.velocity, transport)
++        };
++        let original = rates(InductionTransport3::LinearUpwind)?;
++        let directional = rates(InductionTransport3::DirectionalUpwind)?;
++        let face_words = |flux: (&FaceKey3, &[f64; 8])| (*flux.0, flux.1.map(f64::to_bits));
++        if !original
++            .face_flux
++            .iter()
++            .map(face_words)
++            .eq(directional.face_flux.iter().map(face_words))
++            || !original
++                .chi
++                .iter()
++                .map(|v| v.to_bits())
++                .eq(directional.chi.iter().map(|v| v.to_bits()))
++        {
++            return Err(
++                "potential transport diagnostic changed the face fluxes or cleaning rate".into(),
++            );
++        }
++        Ok(LinearInductionComparison3 {
++            original: self.diagnose_induction_rates(&original)?,
++            directional: self.diagnose_induction_rates(&directional)?,
++            donors: self.observe_potential_donors(&closed)?,
++        })
++    }
++
++    fn diagnose_induction_rates(&self, rates: &Rates) -> Result<InductionRateDiagnostics3> {
+@@ -972,2 +1018,2 @@
+-        let raw = epoch.magnetic.field(&epoch.support, &self.staged.raw)?;
+-        let (increment, solve) = epoch.screen.correction(&self.staged.defect, 1.)?;
++        let raw = epoch.magnetic.field(&epoch.support, &rates.raw)?;
++        let (increment, solve) = epoch.screen.correction(&rates.defect, 1.)?;
+@@ -975,2 +1021 @@
+-        let target = self
+-            .staged
++        let target = rates
+@@ -992,0 +1038,7 @@
++        self.observe_potential_donors(&self.closure)
++    }
++
++    fn observe_potential_donors(
++        &self,
++        closed: &Closure,
++    ) -> Result<Vec<PotentialDonorObservation3>> {
+@@ -1008 +1060 @@
+-                self.closure.auxiliary.sample(c.centroid)?.value,
++                closed.auxiliary.sample(c.centroid)?.value,

@@ -1,0 +1,8 @@
+complete
+    Finished `release` profile [optimized] target(s) in 3.26s
+    Finished `release` profile [optimized] target(s) in 39.83s
++ timeout 420s nice -n 8 cargo test --locked --release -p mhd-vector-pot --features moving-mesh/large-geometry-budget --lib directional_upwind_is_continuous_at_the_geometric_donor_switch -- --test-threads=1
+    Finished `release` profile [optimized] target(s) in 41.90s
+running 1 test
+test moving3::stage::compact_donor_tests::directional_upwind_is_continuous_at_the_geometric_donor_switch ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 85 filtered out; finished in 2.13s

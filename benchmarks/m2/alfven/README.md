@@ -1999,6 +1999,46 @@ partition differed. These records bound the onset of the error and
 leave the cause of the earlier magnetic growth open.
 [Exact failed comparison, clock and state observations](../../../tests/reference/m2c_oblique_wave/c02-b01-standing-window2-moderate-boost-failure-20261205/verification.json)
 
+A read-only replay of both complete native traces located the first
+standing-wave boost failure at interval 119, tick 487424. The magnetic
+difference there was $1.00154\times10^{-8}$ of the wave amplitude.
+Over the matched intervals through that time, independently summing
+the signed, GCL-corrected corrector exchanges gave a cumulative
+finite-volume target difference of $7.33903\times10^{-11}$. The
+corresponding realized field change differed by $1.01168\times10^{-8}$.
+The frame difference in the realized change minus the target change was
+$1.01484\times10^{-8}$. These norms use the same baseline volumes
+and sum the signed vector contributions before evaluating their magnitude.
+The spatially centered potential difference grew from
+$1.032\times10^{-7}$ to $3.824\times10^{-7}$ of the wave potential
+scale. The archived screen solves at interval 119 all took 25 iterations
+with relative residuals below $4.27\times10^{-12}$.
+[Exact trace identities, measured rates and replay](../../../tests/reference/m2c_oblique_wave/c02-b01-standing-window2-induction-diagnostic-20261205/induction-diagnostic.json)
+
+A fresh stage evaluation reconstructed each saved cell volume and
+magnetic field bit for bit at both ends of the window. Selecting the
+upwind potential donor by the actual directional fit weight produced
+the same frame difference, to the displayed precision, as selecting
+it by the centroid contraction. The L1 differences of the realized
+rates were $1.537\times10^{-5}$ at the start and
+$1.676\times10^{-5}$ at the end, in wave amplitudes per code time.
+The physical face flux and cleaning rows within each stage were
+identical across the two donor selections. The shared incidences had
+no geometric donor sign changes between frames at either saved time.
+[Complete rate and donor observations](../../../tests/reference/m2c_oblique_wave/c02-b01-standing-window2-induction-diagnostic-20261205/donor-probe-diagnostic.json)
+
+A second frozen-stage comparison applies the existing resolved-face
+criterion to the potential limiter as well as the gas limiter. Every
+oriented face still contributes to the transport fit and the flux.
+The largest face area found in just one frame was
+$1.181\times10^{-20}$. With the same cells and physical fluxes, the
+realized rate difference dropped to $3.580\times10^{-8}$ at the
+start and $2.775\times10^{-7}$ at the end, reductions of 429 and 60.
+Both frozen stages reproduced the original volumes and fields exactly,
+and their face exchange and cleaning rows matched between the two
+limiter selections. The evolving B01 comparison remains open.
+[Potential limiter measurements and source identities](../../../tests/reference/m2c_oblique_wave/c02-b01-standing-window2-induction-diagnostic-20261205/verification.json)
+
 A new B01 controller can request eight independent review workers with
 `--review-workers 8`. Its source manifest includes the worker pool, checkpoint
 reader, Slurm wrapper and batch launcher. The native run uses four
