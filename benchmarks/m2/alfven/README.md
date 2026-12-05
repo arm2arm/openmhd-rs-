@@ -2084,6 +2084,18 @@ both comparisons before releasing the three first windows and records
 the second-window results after their independent reviews.
 [Restart controls, staged inputs and scheduler binding](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-limiters-two-windows-20261205/verification.json)
 
+Allocation 573 passed both first-step frame comparisons with maximum
+normalized $L_1$ differences of $4.35\times10^{-15}$ and
+$7.62\times10^{-14}$. Both normalized mean differences were zero.
+Controller 578 stopped before releasing a window because the saved
+JSON boost was a list and the replay returned a tuple. The corrected
+controller compares both complete reports in their JSON representation.
+It reproduced the original values and passed verification on all three
+unchanged window inputs. Slurm accepted recovery controller 604 using
+the archived successful comparison after the original allocation aged
+out of the job table.
+[Original comparison, failed launch and guarded recovery](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-limiters-first-step-result-20261205/verification.json)
+
 A new B01 controller can request eight independent review workers with
 `--review-workers 8`. Its source manifest includes the worker pool, checkpoint
 reader, Slurm wrapper and batch launcher. The native run uses four
