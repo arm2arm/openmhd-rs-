@@ -939,8 +939,9 @@ Job 523 finished the feature-enabled $32^3$ period. Review job 524
 passed the physical checks and then failed when its older reducer
 received the final Newton receipt command. The corrected reducer
 replayed the retained review and reproduced all 1,026 stages and the
-2.2234% magnetic error. Job 536 independently replays the original
-native output to close the missing receipt.
+2.2234% magnetic error. Job 536 independently replayed the original
+native output and closed the missing receipt.
+[Verified feature-enabled $32^3$ period](../../../tests/reference/m2c_oblique_wave/c02-fourier-standing-newton-reducer-recovery-20261205/review536/verification.json).
 
 Jobs 525 and 526 were still unstarted and were canceled. Job 537 runs
 the original $64^3$ input after job 536 succeeds. Job 538 uses the
