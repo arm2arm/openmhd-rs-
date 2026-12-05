@@ -969,6 +969,14 @@ review as `input_manifest_sha256`, `native_stdout_sha256` and
 the same binary, then applies the registered 2% error and 1.8 order
 thresholds. [Verified Newton 8³ and 16³ inputs to the ladder](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-fourier-newton-ladder-3aa56f2d/verification.json).
 
+The feature-enabled $8^3$, $16^3$ and $32^3$ reads reproduced their
+archived period reports byte for byte with the same reducer staged for
+$64^3$. Their relative magnetic errors were 50.356%, 16.994% and
+2.223%. Slurm job 561 waits for the successful $64^3$ review in job
+538, checks the original finest input and review receipts, then
+applies the unchanged full-period convergence gates.
+[Verified inputs and reduction dependency](../../../tests/reference/m2c_oblique_wave/c02-standing-period-ladder-20261205/verification.json)
+
 ### Mesh-scaled checkpoint segments
 
 The mesh-scaled profile can advance a bounded number of accepted steps per
