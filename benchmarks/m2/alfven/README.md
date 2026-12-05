@@ -774,6 +774,16 @@ registered finest-grid limit of 2%. The independent four-grid reducer
 measured a finest-three order of 1.560 (standard error 0.415) against the
 minimum order of 1.8. [Native run and independent endpoint review](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/standing-n64/verification.json) · [Standing-wave ladder decision](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/regular-fixed-standing-ladder/verification.json)
 
+The separately named mesh-scaled residual correction passed the
+regular fixed standing-wave ladder at the same cap $T/(16N)$. The
+four magnetic errors normalized by the wave amplitude were 50.36%,
+16.99%, 2.223% and 0.2318%. The finest-three order was 3.098 against
+1.8, and the finest error was below 2%. All four periods passed the
+positivity, projection, geometric and material checks and recorded
+zero endpoint mean-field drift. Newton jobs 537, 538 and 561 produced
+the finest native result, independent review and ladder reduction.
+[Original ladder, source identities and endpoint measurements](../../../tests/reference/m2c_oblique_wave/c02-slurm-regular-standing-ladder-20261205/verification.json)
+
 A read-only harmonic reduction of the four original standing-wave
 trajectories measured magnetic amplitude ratios of 0.96795 at $32^3$
 and 0.99231 at $64^3$. The phase lag changed from 0.02059 to 0.01975
