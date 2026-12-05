@@ -44,7 +44,34 @@ def native_interval(run, plan, name, epoch):
     return folder, row
 
 
-def review_epoch(run, prior, epoch):
+def verify_recovered_fine(run, recovered, plan):
+    name = plan["finest_rust_selection"]
+    prepared_path = recovered / "prepared.json"
+    submitted_path = recovered / "submissions.json"
+    prepared, submitted = read(prepared_path), read(submitted_path)
+    require(prepared["schema"] == "openmhd-c1-finest-chain-recovery-v1"
+            and prepared["selection"] == name and prepared["parameters"] == plan["selections"][name]
+            and prepared["plan"] == pin(run / "plan.json")
+            and prepared["seed"] == pin(recovered / "seed.sha256")
+            and prepared["restart_proof"] == pin(run / "restart-canary/verified.json")
+            and prepared["interrupted_log"] == pin(recovered / "original/interrupted.log")
+            and submitted["preparation"] == pin(prepared_path), "registered finest chain recovery")
+    for filename in ("plan.json", "original-protocol.json", "revision", "cosmology-box",
+                     "particles.csv.gz", "run_adaptive_interval.py"):
+        require(pin(run / filename) == pin(recovered / filename), "same recovered C1 input " + filename)
+
+    labels = [f"{name}-{epoch}" for epoch in range(1, len(plan["scale_factors"]) + 1)]
+    old_jobs = [(run / "submissions" / label).read_text().strip() for label in labels]
+    jobs = [(recovered / "submissions" / label).read_text().strip() for label in labels]
+    require(prepared["prior_jobs"] == submitted["prior_jobs"] == old_jobs
+            and submitted["jobs"] == {str(epoch): job for epoch, job in enumerate(jobs, 1)}
+            and all(job.isascii() and job.isdecimal() and not job.startswith("0") for job in jobs)
+            and len(set(jobs)) == len(jobs) and not set(jobs).intersection(old_jobs),
+            "distinct submitted recovery allocations for every registered epoch")
+    return dict(selection=name, preparation=pin(prepared_path), submissions=pin(submitted_path), jobs=jobs)
+
+
+def review_epoch(run, prior, epoch, *, recovered_fine=None):
     plan = read(run / "plan.json")
     require(plan["schema"] == "openmhd-c1-box64-adaptive-match-v1"
             and 1 <= epoch <= len(plan["scale_factors"]), "registered adaptive epoch")
@@ -57,17 +84,17 @@ def review_epoch(run, prior, epoch):
     require(old_receipt["review"] == pin(old / "review.json")
             and old_review["scale_factor"] == plan["scale_factors"][epoch-1]
             and old_review["scope"] == "matched", "original reference epoch review")
-    output = run / "review" / str(epoch)
-    output.mkdir(parents=True)
-    save(output / "validation.json", protocol)
-    os.link(run / "particles.csv.gz", output / "particles.csv.gz")
+    recovery = verify_recovered_fine(run, recovered_fine, plan) if recovered_fine is not None else None
+    review_root = recovered_fine if recovery is not None else run
+    files = {"particles.csv.gz": run / "particles.csv.gz"}
     intervals = {}
     for name in protocol["selections"]:
         if name in plan["selections"]:
-            folder, interval = native_interval(run, plan, name, epoch)
+            origin = recovered_fine if recovery is not None and name == recovery["selection"] else run
+            folder, _ = native_interval(origin, plan, name, epoch)
             intervals[name] = pin(folder / "receipt.json")
-            os.link(folder / "receipt.json", output / f"{name}.json")
-            os.link(folder / "endpoint.csv.gz", output / f"{name}.gz")
+            files[f"{name}.json"] = folder / "receipt.json"
+            files[f"{name}.gz"] = folder / "endpoint.csv.gz"
         else:
             row = read(old / f"{name}.json")
             require(row["workflow"]["uuid"] == old_review["receipts"][name]["uuid"]
@@ -75,13 +102,21 @@ def review_epoch(run, prior, epoch):
                     "same original GADGET-4 reference")
             for suffix in ("json", "gz"):
                 filename = f"{name}.{suffix}"
-                os.link(old / filename, output / filename)
-    save(output / "review-input.json", dict(
+                files[filename] = old / filename
+    output = review_root / "review" / str(epoch)
+    output.mkdir(parents=True)
+    save(output / "validation.json", protocol)
+    for filename, path in files.items():
+        os.link(path, output / filename)
+    review_input = dict(
         epoch_index=epoch, scope="matched", plan=pin(run / "plan.json"),
         job_id=os.environ["SLURM_JOB_ID"], clock_receipts=intervals,
         reference_review=old_receipt["review"], source=plan["native_source"],
         inputs={path.name: pin(path)["sha256"] for path in sorted(output.iterdir())},
-    ))
+    )
+    if recovery is not None:
+        review_input["recovered_fine"] = recovery
+    save(output / "review-input.json", review_input)
 
     def particles(root, selection, policy, index, expected):
         if selection not in plan["selections"]:
@@ -106,5 +141,6 @@ if __name__ == "__main__":
     parser.add_argument("run", type=Path)
     parser.add_argument("prior", type=Path)
     parser.add_argument("epoch", type=int)
+    parser.add_argument("--recovered-fine", type=Path, help="directory of the separately submitted finest chain")
     args = parser.parse_args()
-    review_epoch(args.run, args.prior, args.epoch)
+    review_epoch(args.run, args.prior, args.epoch, recovered_fine=args.recovered_fine)

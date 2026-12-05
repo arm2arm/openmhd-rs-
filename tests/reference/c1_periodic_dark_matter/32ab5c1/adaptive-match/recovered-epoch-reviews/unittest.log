@@ -1,0 +1,14 @@
+test_receipt_pins_the_separately_submitted_finest_chain (test_review_adaptive_box.AdaptiveRecoveryTests) ... ok
+test_rejects_a_changed_recovery_input_or_an_original_job (test_review_adaptive_box.AdaptiveRecoveryTests) ... ok
+test_equal_but_low_signal_power_is_unresolved (test_review_matched_box.MatchedBoxReviewTests) ... ok
+test_exact_weighted_modes_and_translation_phase (test_review_matched_box.MatchedBoxReviewTests) ... ok
+test_halo_comparison_requires_resolved_counts_and_count_agreement (test_review_matched_box.MatchedBoxReviewTests) ... ok
+test_periodic_fof_counts_transitive_groups_and_mass (test_review_matched_box.MatchedBoxReviewTests) ... ok
+test_power_match_still_detects_a_phase_reversal (test_review_matched_box.MatchedBoxReviewTests) ... ok
+test_refinement_scope_retains_original_rust_pairs_and_limits (test_review_matched_box.MatchedBoxReviewTests) ... ok
+test_registered_mode_shell_counts_and_conjugate_exclusion (test_review_matched_box.MatchedBoxReviewTests) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.277s
+
+OK

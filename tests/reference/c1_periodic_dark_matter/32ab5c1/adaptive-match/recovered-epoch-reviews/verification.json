@@ -1,0 +1,60 @@
+{
+  "Newton_python_tests": 9,
+  "matched_box_acceptance": false,
+  "output_files": {
+    "checked.json": {
+      "bytes": 2013,
+      "sha256": "1aac31be7c398490c6de373932ee4ef5b2488e0fc0cf40dee8055421284402fc"
+    },
+    "reviews-submitted.json": {
+      "bytes": 1345,
+      "sha256": "3fa388bc2660563eed956afae091f4274d7c826a0cf2db4555385998c96a5884"
+    },
+    "unittest.log": {
+      "bytes": 1087,
+      "sha256": "daad4d86e6941dd44657dd1967fe47bf767c2de33b2d948c924fb862c23f2121"
+    },
+    "verification.json": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "planned_epochs": 3,
+  "receipts": {
+    "1": {
+      "bytes": 178,
+      "sha256": "2efe90f6d035a4656335b5766339517fbf7c7964dc1b4cf8916d74373b6eb474"
+    },
+    "2": {
+      "bytes": 177,
+      "sha256": "f4618b94b62b0065d914b4f4f1002b1dbb3cf169d9eb8a8f2a4095f98ce5dacf"
+    },
+    "3": {
+      "bytes": 177,
+      "sha256": "e75ea477434356ad98055745cc685f90370555ec8f26663f8e7a73a0f7533fa8"
+    }
+  },
+  "schema": "openmhd-c1-recovered-matched-review-release-v1",
+  "tested_source": {
+    "benchmarks/cosmology/review_adaptive_box.py": {
+      "bytes": 8292,
+      "sha256": "6401775ed0ef42413d6c3d460049df72fb881a25db2ed776642950c806e5f2a1"
+    },
+    "benchmarks/cosmology/review_matched_box.py": {
+      "bytes": 12180,
+      "sha256": "02dd8677597c1b18cefb7a3c8c5524d0554094bbdfcab2ed8e101a7bd74db2a3"
+    },
+    "benchmarks/cosmology/run_adaptive_interval.py": {
+      "bytes": 9360,
+      "sha256": "27cd1c5967083daebe06106b7fe230bb2279a984906db268b3a77289d775ecad"
+    },
+    "benchmarks/cosmology/test_review_adaptive_box.py": {
+      "bytes": 3890,
+      "sha256": "91acb45e3bf647739ccea0858ec0d9d24adcb37077e66100bf821da7f0e758ea"
+    },
+    "benchmarks/cosmology/test_review_matched_box.py": {
+      "bytes": 5122,
+      "sha256": "72c1c1432ee67a425874a91105189fea545f85250ed9f1a50511cab2232a2680"
+    }
+  }
+}

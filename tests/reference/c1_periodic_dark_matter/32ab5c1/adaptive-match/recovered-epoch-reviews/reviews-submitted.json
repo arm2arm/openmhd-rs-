@@ -1,0 +1,65 @@
+{
+  "jobs": {
+    "1": {
+      "active": [
+        "533"
+      ],
+      "completed": {
+        "adaptive256-fine": {
+          "job": "462",
+          "receipt": {
+            "bytes": 1496,
+            "sha256": "65dcdbfee74159803112f05ae442726ff16b3e471ee07d789b1b02f88fd97874"
+          }
+        },
+        "adaptive512": {
+          "job": "465",
+          "receipt": {
+            "bytes": 1490,
+            "sha256": "0a2a454f52a5c01fd54ca68193ae21cdf3e3e0fae36ce83222a687ce4e4cc660"
+          }
+        }
+      },
+      "job": "539"
+    },
+    "2": {
+      "active": [
+        "463",
+        "466",
+        "534"
+      ],
+      "completed": {},
+      "job": "540"
+    },
+    "3": {
+      "active": [
+        "464",
+        "467",
+        "535"
+      ],
+      "completed": {},
+      "job": "541"
+    }
+  },
+  "matched_box_acceptance": false,
+  "plan": {
+    "bytes": 1469,
+    "sha256": "298593d3dbf998daebdfedbfa4fc9eefd313d384dbf2ccd45cccaeebceeb8207"
+  },
+  "recovery": {
+    "jobs": [
+      "533",
+      "534",
+      "535"
+    ],
+    "preparation": {
+      "bytes": 780,
+      "sha256": "57ac8f8d3bc77bb1621ca990789f81d30136f0dbf293fa12b844de7093e1d263"
+    },
+    "selection": "adaptive512-fine",
+    "submissions": {
+      "bytes": 245,
+      "sha256": "66dda6c713edb7343ee0bed5eafec93c0fb995c0a9492c917fc9098f190275c8"
+    }
+  }
+}

@@ -483,6 +483,14 @@ a separate directory. Job 533 is its first interval. Jobs 534 and 535
 each wait for successful completion of the preceding interval.
 [Verified original inputs and replacement jobs](../tests/reference/c1_periodic_dark_matter/32ab5c1/adaptive-match/finest-recovery.json).
 
+The matched-box reviewer now verifies the recovered finest chain and
+reads the other two selections from their original directories. It checks
+the shared input and executable identities and binds every snapshot to
+its own submitted job and predecessor. All nine Newton controls passed.
+Jobs 539–541 each wait for the inputs to their registered redshift
+comparison, with the original GADGET-4 references and numerical limits.
+[Reviewer tests and epoch dependencies](../tests/reference/c1_periodic_dark_matter/32ab5c1/adaptive-match/recovered-epoch-reviews/verification.json).
+
 ### Measured Rust refinement
 
 All four Rust runs reached all three registered epochs with the original
