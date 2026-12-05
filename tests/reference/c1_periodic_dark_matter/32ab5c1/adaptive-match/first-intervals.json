@@ -1,0 +1,84 @@
+{
+  "completed": {
+    "adaptive256-fine": {
+      "clock": {
+        "force_limited_steps": 7524,
+        "max_log_step": 0.005000000000000338,
+        "min_log_step": 9.549546374128754e-06,
+        "peak_proper_time_fraction": 0.9999015079609513,
+        "steps": 7741
+      },
+      "command": {
+        "log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "returncode": 0,
+        "seconds": 26528.77744204097
+      },
+      "compressed_snapshot": {
+        "bytes": 27526897,
+        "sha256": "bb34571059806a37d9e34ad2089bbeb20957409e48f9666e4bea5c5285f9c2be"
+      },
+      "count": 262144,
+      "end": 0.3535533905932738,
+      "job_id": "462",
+      "raw_snapshot": {
+        "bytes": 60200639,
+        "sha256": "cd98ec44ca9467c51edf0261a5cad7f35fb0c97851f687dfa95475d6a8ce33c1"
+      },
+      "receipt": {
+        "bytes": 1496,
+        "sha256": "65dcdbfee74159803112f05ae442726ff16b3e471ee07d789b1b02f88fd97874"
+      },
+      "start": 0.015625
+    },
+    "adaptive512": {
+      "clock": {
+        "force_limited_steps": 3714,
+        "max_log_step": 0.005000000000000338,
+        "min_log_step": 1.0042805316324248e-05,
+        "peak_proper_time_fraction": 0.999838308622568,
+        "steps": 4059
+      },
+      "command": {
+        "log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "returncode": 0,
+        "seconds": 51536.39631338901
+      },
+      "compressed_snapshot": {
+        "bytes": 27524522,
+        "sha256": "1ed7bfd96d882337d2699e9ee02a2230b7dd8493cc374f28d6158f029e825c1b"
+      },
+      "count": 262144,
+      "end": 0.3535533905932738,
+      "job_id": "465",
+      "raw_snapshot": {
+        "bytes": 60200714,
+        "sha256": "53be5cf58977924cfe7c1dbaaa657533875deaa2de012abb2b915395b83568aa"
+      },
+      "receipt": {
+        "bytes": 1490,
+        "sha256": "0a2a454f52a5c01fd54ca68193ae21cdf3e3e0fae36ce83222a687ce4e4cc660"
+      },
+      "start": 0.015625
+    }
+  },
+  "interrupted": {
+    "job_id": "468",
+    "reason": "terminated by signal",
+    "terminal_log": {
+      "bytes": 316,
+      "sha256": "e7221cf21c3c2b7bafc51b1f969c83bd741ff626dfe195ee31dbead9e47c8c6e"
+    }
+  },
+  "matched_box_acceptance": false,
+  "plan": {
+    "bytes": 1469,
+    "sha256": "298593d3dbf998daebdfedbfa4fc9eefd313d384dbf2ccd45cccaeebceeb8207"
+  },
+  "schema": "openmhd-c1-adaptive-first-interval-closure-v1"
+}

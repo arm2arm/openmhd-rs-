@@ -469,6 +469,15 @@ controls passed in the same Newton analysis environment. The three
 matched evolutions have separate interval jobs and one independent
 comparison per registered epoch. [Preflight and Slurm job identities](../tests/reference/c1_periodic_dark_matter/32ab5c1/adaptive-match/slurm-release.json).
 
+Jobs 462 and 465 reached the first registered checkpoint at $a=0.353553$.
+The checkpoint audit matched all 262,144 particle IDs and masses and
+reconstructed the adaptive clocks through 7,741 and 4,059 accepted
+steps, respectively. Their second intervals started under jobs 463 and
+466. The finest force-and-time branch's job 468 was interrupted before
+publishing its first checkpoint. The matched-box reducer still needs
+the finest branch and all three reviewed epochs.
+[Completed interval receipts and interrupted job](../tests/reference/c1_periodic_dark_matter/32ab5c1/adaptive-match/first-intervals.json).
+
 ### Measured Rust refinement
 
 All four Rust runs reached all three registered epochs with the original
