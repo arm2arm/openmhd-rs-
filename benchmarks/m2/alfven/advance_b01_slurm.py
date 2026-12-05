@@ -1,0 +1,175 @@
+"""Release one next Slurm window after all three frames pass independent review."""
+import argparse
+from datetime import datetime, timezone
+from pathlib import Path
+import re
+import shutil
+import subprocess
+
+from checkpoint_pair_data import file_pin
+from evolution_inputs import RESOLVED_FACE_RESUME_MODE, require
+from oblique_wave import END
+from review_b01_period import WAVES, review_frame
+from review_boost import checkpoint_workflow_id, deforming_pair
+from slurm_b01_window import read, write
+
+
+def closed_frame(previous, label, job):
+    stage = previous / "cases" / label
+    inputs = stage / "inputs"
+    output = stage / "runs" / job
+    workflow = checkpoint_workflow_id("slurm/" + job)
+    submission = read(stage / "submit.json")
+    intent = stage / "submit-intent.json"
+    manifest = stage / "inputs.sha256"
+    require(submission["job_id"] == job and submission["returncode"] == 0
+            and submission["intent"] == file_pin(intent) and read(intent)["inputs"] == file_pin(manifest)
+            and (output / "job.id").read_text().strip() == job, "original B01 allocation")
+    declared = {line.split("  ", 1)[1] for line in manifest.read_text().splitlines()}
+    require(declared == {"window.sbatch", *(f"inputs/{path.name}" for path in inputs.iterdir()
+                                          if path.is_file() and not path.is_symlink())}
+            and all(path.is_file() and not path.is_symlink() for path in inputs.iterdir()),
+            "closed B01 allocation inputs")
+    subprocess.run(["sha256sum", "--strict", "-c", "inputs.sha256"], cwd=stage,
+                   check=True, stdout=subprocess.DEVNULL)
+    checked = {}
+    for line in (output / "outputs.sha256").read_text().splitlines():
+        digest, name = line.split("  ", 1)
+        require(Path(name).name == name and name not in checked and re.fullmatch(r"[0-9a-f]{64}", digest),
+                "canonical B01 output inventory")
+        checked[name] = digest
+    for name in ("job.id", "result.json", "checkpoint.json", "checkpoint.bin", "review.json", "verified.json"):
+        require(checked[name] == file_pin(output / name)["sha256"], "verified B01 output " + name)
+    native = read(output / "result.json")
+    capture = read(output / "checkpoint.json")
+    review = read(output / "review.json")
+    verified = read(output / "verified.json")
+    checkpoint = file_pin(output / "checkpoint.bin")
+    require(verified["workflow"] == review["workflow"] == native["workflow"] == workflow
+            and verified["passed"] is True and review["passed"] is True and capture["complete"] is True
+            and native["returncode"] == 0 and native["timed_out"] is False
+            and verified["plan"] == file_pin(inputs / "review-plan.json")
+            and verified["native"] == file_pin(output / "result.json")
+            and verified["capture"] == file_pin(output / "checkpoint.json")
+            and verified["review"] == file_pin(output / "review.json")
+            and verified["checkpoint"] == capture["checkpoint"] == checkpoint
+            and all(review["checkpoint"][key] == value for key, value in checkpoint.items())
+            and review["raw_sha256"] == native["stdout_sha256"] == checked["stdout.raw"]
+            and native["native_stdout_bytes"] == (output / "stdout.raw").stat().st_size
+            and review["case"] == native["case"] == read(inputs / "case.json"), "closed independently reviewed B01 window")
+    plan = read(inputs / "review-plan.json")
+    parent = None
+    if plan["parent"] is not None:
+        parent_path = inputs / "parent-review.json"
+        require(plan["parent"]["review"] == file_pin(parent_path), "pinned review of the preceding window")
+        prior = read(parent_path)
+        parent = dict(end=prior["final"]["time"], checkpoint_sha256=prior["checkpoint"]["sha256"],
+                      review_sha256=plan["parent"]["review"]["sha256"], snapshot_sha256=prior["snapshot_sha256"],
+                      initial_gas=prior["initial_gas"])
+    return stage, output, review, verified, parent
+
+
+def prepare(previous, wave, destination):
+    submitted = read(previous / "submissions.json")
+    require(submitted["plan"] == file_pin(previous / "prepared.json"), "original prepared B01 window")
+    jobs = submitted["jobs"]
+    labels = [f"{wave}-{boost}" for boost in range(3)]
+    frames = [closed_frame(previous, label, jobs[label]) for label in labels]
+    window = frames[0][2]["case"]["window"]
+    reports = [frame[2] for frame in frames]
+    require(len({jobs[label] for label in labels}) == 3, "three distinct native B01 jobs")
+    for boost, (_, _, report, verified, parent) in enumerate(frames):
+        review_frame(report, verified["review"], wave, boost, window, parent)
+    comparisons = [deforming_pair(reports[0], reports[boost]) for boost in (1, 2)]
+    end = reports[0]["final"]["time"]
+    passed = all(pair["passed"] is True for pair in comparisons)
+    destination.mkdir(parents=True)
+    origins = {label: frame[3] for label, frame in zip(labels, frames)}
+    decision = dict(wave=wave, window=window, end=end, inputs=origins, pairs=comparisons,
+                    passed=passed, complete=end == END)
+    write(destination / "parent-window.json", decision)
+    if not passed or end == END:
+        return decision
+
+    cases = {}
+    for label, (old, output, report, verified, _) in zip(labels, frames):
+        case = dict(report["case"], parent_sha256=verified["checkpoint"]["sha256"], window=window+1)
+        boost = case["boost"]
+        case["args"] = [RESOLVED_FACE_RESUME_MODE, wave, "catalog.txt", "4", "128", "8",
+                        str(boost), "parent.bin", "checkpoint.bin"]
+        stage = destination / "cases" / label
+        inputs = stage / "inputs"
+        inputs.mkdir(parents=True)
+        (stage / "runs").mkdir()
+        for path in (old / "inputs").iterdir():
+            if path.name not in {"case.json", "review-plan.json", "preflight.json", "parent.bin", "parent-review.json"}:
+                shutil.copyfile(path, inputs / path.name)
+        shutil.copyfile(old / "window.sbatch", stage / "window.sbatch")
+        shutil.copyfile(output / "checkpoint.bin", inputs / "parent.bin")
+        shutil.copyfile(output / "review.json", inputs / "parent-review.json")
+        write(inputs / "case.json", case)
+        plan = dict(read(old / "inputs/review-plan.json"), case=file_pin(inputs / "case.json"),
+                    parent=dict(checkpoint=verified["checkpoint"], review=verified["review"]))
+        write(inputs / "review-plan.json", plan)
+        checked = subprocess.run(["python3", "-B", "slurm_b01_window.py", "--preflight"],
+                                 cwd=inputs, check=True, capture_output=True, text=True)
+        (inputs / "preflight.json").write_text(checked.stdout)
+        require(read(inputs / "preflight.json")["plan"] == file_pin(inputs / "review-plan.json")
+                and read(inputs / "preflight.json")["native_executed"] is False, "checked resumed input and reviewed parent")
+        paths = sorted(path for path in stage.rglob("*") if path.is_file())
+        with (stage / "inputs.sha256").open("x") as stream:
+            for path in paths:
+                stream.write(f"{file_pin(path)['sha256']}  {path.relative_to(stage)}\n")
+        cases[label] = file_pin(stage / "inputs.sha256")
+    write(destination / "prepared.json", dict(wave=wave, window=window+1,
+                                              parent=file_pin(destination / "parent-window.json"), cases=cases))
+    return decision
+
+
+def submit(destination):
+    proof = read(destination / "prepared.json")
+    require(proof["parent"] == file_pin(destination / "parent-window.json"), "original passing window comparison")
+    jobs = {}
+    for name, manifest in proof["cases"].items():
+        stage = destination / "cases" / name
+        require(file_pin(stage / "inputs.sha256") == manifest and not (stage / "submit-intent.json").exists(),
+                "fresh verified continuation")
+        subprocess.run(["sha256sum", "--strict", "-c", "inputs.sha256"], cwd=stage,
+                       check=True, stdout=subprocess.DEVNULL)
+        case = read(stage / "inputs/case.json")
+        label = f"openmhd-m2c-b01-{name}-w{proof['window']}-{case['source'][:7]}"
+        out = subprocess.run(["squeue", "--noheader", f"--name={label}", "--format=%i"],
+                             check=True, capture_output=True, text=True)
+        require(not out.stdout.strip(), "one allocation per next B01 frame")
+        command = ["sbatch", "--parsable", "--nodes=1", "--ntasks=1", "--partition=pilot", "--nodelist=nnew001",
+                   "--cpus-per-task=4", "--mem=16G", "--time=6:00:00", f"--job-name={label}",
+                   "--output=slurm-%j.out", "--error=slurm-%j.err", "window.sbatch", str(stage.resolve())]
+        intent = stage / "submit-intent.json"
+        write(intent, dict(args=command, inputs=manifest, utc=datetime.now(timezone.utc).isoformat()))
+        result = subprocess.run(command, cwd=stage, capture_output=True, text=True)
+        job = result.stdout.strip().split(";", 1)[0]
+        acknowledged = result.returncode == 0 and re.fullmatch(r"[1-9][0-9]*", job) is not None
+        write(stage / "submit.json", dict(intent=file_pin(intent), returncode=result.returncode, stdout=result.stdout,
+                                          stderr=result.stderr, job_id=job if acknowledged else None))
+        require(acknowledged and job not in jobs.values(), "uncertain or duplicate continuation submission")
+        jobs[name] = job
+    write(destination / "submissions.json", dict(plan=file_pin(destination / "prepared.json"), jobs=jobs,
+                                                utc=datetime.now(timezone.utc).isoformat()))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("previous", type=Path)
+    parser.add_argument("wave", choices=WAVES)
+    parser.add_argument("destination", type=Path)
+    args = parser.parse_args()
+    decision = prepare(args.previous.resolve(), args.wave, args.destination.resolve())
+    if not decision["passed"]:
+        return 1
+    if not decision["complete"]:
+        submit(args.destination.resolve())
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

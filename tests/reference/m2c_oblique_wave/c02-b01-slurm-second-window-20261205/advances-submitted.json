@@ -1,0 +1,31 @@
+{
+  "controllers": {
+    "standing": {
+      "job": "543",
+      "parents": {
+        "active": [
+          "527",
+          "528",
+          "529"
+        ],
+        "complete": []
+      }
+    },
+    "travelling": {
+      "job": "544",
+      "parents": {
+        "active": [
+          "530",
+          "531",
+          "532"
+        ],
+        "complete": []
+      }
+    }
+  },
+  "preflight": {
+    "bytes": 615,
+    "sha256": "86cd4a3af6ffd3fd8fbf4e8c08da69bc4bf43d10138b46004da7db5ec3a963e1"
+  },
+  "whole_B01": false
+}

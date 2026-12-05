@@ -1940,6 +1940,14 @@ registered first windows on the restart-capable build, with four CPUs
 and 16 GiB per allocation.
 [First-window inputs, job receipts and launcher pins](../../../tests/reference/m2c_oblique_wave/c02-b01-slurm-first-windows-20261205/verification.json)
 
+Jobs 543 and 544 each wait for the three independently reviewed frames
+of one wave. The continuation controller checks their published
+receipts and applies the registered boost limits. A passing window
+releases the three next runs from their own sealed checkpoints.
+The preflight rejected all six first-window outputs while their
+independent reviews were still open.
+[Controller source, checked inputs and scheduler dependencies](../../../tests/reference/m2c_oblique_wave/c02-b01-slurm-second-window-20261205/verification.json).
+
 ### Geometry rebuild for rigid jittered meshes
 
 A uniform periodic translation has constant face area vectors and

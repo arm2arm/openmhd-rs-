@@ -1,0 +1,24 @@
+{
+  "closed": {},
+  "controller": {
+    "bytes": 2736,
+    "sha256": "704618b09af09f5555224c3ec1012f66ae155f4837fb26d7cc7c3bd9a32a5630"
+  },
+  "native_executed": false,
+  "previous_submissions": {
+    "bytes": 337,
+    "sha256": "22c8667f6d1f1c21ad1a223ab97ee5a98504081d086035b0aeec3eebd67698f3"
+  },
+  "refused_unclosed": {
+    "standing-0": "527",
+    "standing-1": "528",
+    "standing-2": "529",
+    "travelling-0": "530",
+    "travelling-1": "531",
+    "travelling-2": "532"
+  },
+  "workflow_source": {
+    "bytes": 10279,
+    "sha256": "7f77262a67066feef50e52e6afead89c00edcef7b5a5ea3958ce8b798dfcd021"
+  }
+}
