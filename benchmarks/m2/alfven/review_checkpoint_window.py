@@ -274,7 +274,7 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
     arguments.extend(["checkpoint.bin"] if first else ["parent.bin", "checkpoint.bin"])
     require(wave in ("standing", "travelling") and n in SIZES and str(case["threads"]).encode() == threads
             and case["mesh"] in SHAPES and case["motion"] == "deforming"
-            and case["cap_count"] in (16 * n, 32 * n) and level in LEVELS and 1 <= workers <= 4
+            and case["cap_count"] in (16 * n, 32 * n) and level in LEVELS and type(workers) is int and 1 <= workers <= 8
             and type(case["window"]) is int and (case["window"] == 1 if first else case["window"] > 1)
             and case["args"] == arguments
             and native["returncode"] == 0 and native["timed_out"] is False

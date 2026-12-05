@@ -1999,6 +1999,16 @@ partition differed. These records bound the onset of the error and
 leave the cause of the earlier magnetic growth open.
 [Exact failed comparison, clock and state observations](../../../tests/reference/m2c_oblique_wave/c02-b01-standing-window2-moderate-boost-failure-20261205/verification.json)
 
+A new B01 controller can request eight independent review workers with
+`--review-workers 8`. Its source manifest includes the worker pool, checkpoint
+reader, Slurm wrapper and batch launcher. The native run uses four
+threads. The archived strongest-boost replay took 8.09 seconds with the
+original four-worker dispatch and 4.19 seconds with eight workers and one
+ordered block. Both worker counts reproduced the original state and
+conservation records, and historical preflights checked all six frame
+launches at both worker counts.
+[Worker study and exact source receipts](https://github.com/arm2arm/openmhd-rs-/blob/47531444df56dd6782dcbcd56ea1cd78c19d7762/tests/reference/m2c_oblique_wave/c02-checkpoint-review-worker-allocations-20261205/verification.json)
+
 ### Geometry rebuild for rigid jittered meshes
 
 A uniform periodic translation has constant face area vectors and

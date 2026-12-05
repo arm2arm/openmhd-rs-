@@ -30,7 +30,8 @@ def closure(plan, case):
             and plan["case"] == file_pin(Path("case.json"))
             and plan["catalog"] == file_pin(Path("catalog.txt"))
             and plan["program_gzip"] == file_pin(Path("program.gz"))
-            and plan["workers"] == case["threads"] == 4, "closed B01 allocation inputs")
+            and type(plan["workers"]) is int and plan["workers"] in (4, 8)
+            and case["threads"] == 4, "closed B01 allocation inputs")
     for name, pin in plan["readers"].items():
         require(Path(name).name == name and name.endswith(".py")
                 and file_pin(Path(name)) == pin, "original reader " + name)
@@ -61,10 +62,10 @@ def main():
         print(json.dumps(dict(plan=file_pin(plan_path), source=case["source"], binary=case["binary"],
                               native_executed=False), sort_keys=True))
         return
-    threads = case["threads"]
     workflow = checkpoint_workflow_id("slurm/" + os.environ["SLURM_JOB_ID"])
-    require(int(os.environ["SLURM_CPUS_PER_TASK"]) == len(os.sched_getaffinity(0)) == threads
+    require(int(os.environ["SLURM_CPUS_PER_TASK"]) == len(os.sched_getaffinity(0)) == plan["workers"]
             and int(os.environ["SLURM_NTASKS"]) == 1, "one Slurm task with the declared B01 CPUs")
+    os.environ["RAYON_NUM_THREADS"] = str(case["threads"])
     native = run_native(case, case["args"], case["seconds"])
     native["workflow"] = workflow
     write(Path("result.json"), native)

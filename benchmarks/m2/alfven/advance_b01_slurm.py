@@ -83,7 +83,7 @@ def adopt_exact_rounding(inputs, readers):
         readers[name] = pins["replacement"]
 
 
-def prepare(previous, wave, destination, *, exact_rounding=False):
+def prepare(previous, wave, destination, *, exact_rounding=False, review_workers=None):
     submitted = read(previous / "submissions.json")
     require(submitted["plan"] == file_pin(previous / "prepared.json"), "original prepared B01 window")
     jobs = submitted["jobs"]
@@ -126,6 +126,14 @@ def prepare(previous, wave, destination, *, exact_rounding=False):
                     parent=dict(checkpoint=verified["checkpoint"], review=verified["review"]))
         if exact_rounding:
             adopt_exact_rounding(inputs, plan["readers"])
+        if review_workers is not None:
+            require(type(review_workers) is int and review_workers in (4, 8), "registered B01 review workers")
+            source = Path(__file__).resolve().parent
+            for name in ("jitter_reference.py", "review_checkpoint_window.py", "slurm_b01_window.py"):
+                shutil.copyfile(source / name, inputs / name)
+                plan["readers"][name] = file_pin(inputs / name)
+            shutil.copyfile(source / "slurm_b01_window.sbatch", stage / "window.sbatch")
+            plan["workers"] = review_workers
         write(inputs / "review-plan.json", plan)
         checked = subprocess.run(["python3", "-B", "slurm_b01_window.py", "--preflight"],
                                  cwd=inputs, check=True, capture_output=True, text=True)
@@ -158,10 +166,14 @@ def submit(destination):
                              check=True, capture_output=True, text=True)
         require(not out.stdout.strip(), "one allocation per next B01 frame")
         stage = stage.resolve()
+        workers = read(stage / "inputs/review-plan.json")["workers"]
+        require(type(workers) is int and workers in (4, 8), "registered B01 review allocation")
         command = ["sbatch", "--parsable", "--nodes=1", "--ntasks=1", "--partition=pilot", "--nodelist=nnew001",
-                   "--cpus-per-task=4", "--mem=16G", "--time=6:00:00", f"--job-name={label}",
-                   f"--chdir={stage}", f"--output={stage / 'slurm-%j.out'}", f"--error={stage / 'slurm-%j.err'}",
-                   str(stage / "window.sbatch"), str(stage)]
+                   f"--cpus-per-task={workers}", "--mem=16G", "--time=6:00:00", f"--job-name={label}",
+                   f"--chdir={stage}", f"--output={stage / 'slurm-%j.out'}", f"--error={stage / 'slurm-%j.err'}"]
+        if workers == 8:
+            command.append("--threads-per-core=1")
+        command.extend((str(stage / "window.sbatch"), str(stage)))
         intent = stage / "submit-intent.json"
         write(intent, dict(args=command, inputs=manifest, utc=datetime.now(timezone.utc).isoformat()))
         result = subprocess.run(command, cwd=stage, capture_output=True, text=True)
@@ -181,9 +193,10 @@ def main():
     parser.add_argument("wave", choices=WAVES)
     parser.add_argument("destination", type=Path)
     parser.add_argument("--exact-rounding", action="store_true")
+    parser.add_argument("--review-workers", type=int, choices=(4, 8))
     args = parser.parse_args()
     decision = prepare(args.previous.resolve(), args.wave, args.destination.resolve(),
-                       exact_rounding=args.exact_rounding)
+                       exact_rounding=args.exact_rounding, review_workers=args.review_workers)
     if not decision["passed"]:
         return 1
     if not decision["complete"]:
