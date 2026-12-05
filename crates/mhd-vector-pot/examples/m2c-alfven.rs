@@ -131,6 +131,7 @@ enum Selection<'a> {
     CalibrateCompact(u32, usize, InductionCorrection3),
     Rates(FaceReconstruction3),
     DonorComparison,
+    AnalyticFieldTarget,
     CompactResidualRates {
         correction: InductionCorrection3,
         compare_donor: bool,
@@ -464,6 +465,46 @@ fn induction_rates(
         words(
             out,
             baseline.chain(additional.into_iter().flatten().flatten()),
+        )?;
+    }
+    out.flush()?;
+    Ok(())
+}
+
+fn analytic_field_target(
+    out: &mut impl Write,
+    sim: &PeriodicMhd3,
+    wave: ObliqueWave3,
+) -> Result<()> {
+    let geometry = sim.geometry();
+    let analytic = (0..geometry.cells().len())
+        .map(|i| {
+            Ok(wave
+                .sample(geometry, geometry.cell_ref(i)?, sim.time())?
+                .mean_field)
+        })
+        .collect::<Result<Vec<_>>>()?;
+    let result = sim.induction_target_comparison(&analytic)?;
+    writeln!(
+        out,
+        "m2c-oblique-induction-target-analytic-field-v1 {wave:?} {} {}",
+        geometry.cells().len(),
+        moving_mesh::parallel::team_size(),
+    )?;
+    let [stored, supplied] = result.face_fallbacks;
+    write!(out, "TARGET_CONTROL {stored} {supplied}")?;
+    words(out, [result.max_pressure_difference])?;
+    for (i, cell) in geometry.cells().iter().enumerate() {
+        write!(out, "TARGET_CELL {}", cell.generator.id.entity())?;
+        words(
+            out,
+            [cell.volume]
+                .into_iter()
+                .chain(cell.generator.position)
+                .chain(sim.field()[i])
+                .chain(analytic[i])
+                .chain(result.stored_field_target[i])
+                .chain(result.supplied_field_target[i]),
         )?;
     }
     out.flush()?;
@@ -918,6 +959,11 @@ fn run(
             face,
             ..CoupledMethods3::default()
         },
+        Selection::AnalyticFieldTarget => CoupledMethods3 {
+            face: FaceReconstruction3::CompactCellAverages,
+            correction: InductionCorrection3::RefineResidual,
+            ..CoupledMethods3::default()
+        },
         Selection::CompactResidualRates { correction, .. } => CoupledMethods3 {
             face: FaceReconstruction3::CompactCellAverages,
             correction,
@@ -1049,6 +1095,7 @@ fn run(
         }
         Selection::Rates(_) => return induction_rates(&mut out, &sim, wave, false),
         Selection::DonorComparison => return induction_rates(&mut out, &sim, wave, true),
+        Selection::AnalyticFieldTarget => return analytic_field_target(&mut out, &sim, wave),
         Selection::CompactResidualRates { compare_donor, .. } => {
             return induction_rates(&mut out, &sim, wave, compare_donor);
         }
@@ -1295,6 +1342,9 @@ fn main() -> Result<()> {
                 };
                 (wave, catalog, threads, Selection::CompactResidualRates { correction, compare_donor })
             }
+            [mode, wave, catalog, threads] if mode == "induction-target-analytic-field-v1" => {
+                (wave, catalog, threads, Selection::AnalyticFieldTarget)
+            }
             [mode, wave, catalog, threads] if mode == "geometry-departure" => {
                 (wave, catalog, threads, Selection::GeometryDeparture)
             }
@@ -1459,7 +1509,7 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, selection)
             }
             _ => return Err(
-                    "expected initial, induction-rates, induction-donor, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1, induction-blended-cell-averages-v1, induction-wide-center-compact-jump-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Prefix the matched fixed travelling comparison with --sample-phase to record accepted-time mode data. The metric-event and shared-face-cubic-event step and window modes take CAP_COUNT LEVEL. Metric-event-checkpoint takes CAP_COUNT LEVEL OUTPUT, and metric-event-resume takes CAP_COUNT LEVEL INPUT OUTPUT. Evolve-residual-segment-v1 takes CAP_COUNT STEPS OUTPUT, and resume-residual-segment-v1 takes CAP_COUNT STEPS INPUT OUTPUT. Use evolve-mesh-scaled-residual-segment-v1 or resume-mesh-scaled-residual-segment-v1 for the mesh-scaled profile. Calibrate-compact-cell-averages-v1 and calibrate-compact-cell-averages-residual-correction-v1 take CAP_COUNT STEPS. Prefix ordinary evolution, residual segments or compact calibration with --time-stages for wall-clock phases on stderr. Evolve-compact-cell-averages-boost-v1 takes CAP_COUNT BOOST"
+                    "expected initial, induction-rates, induction-donor, induction-target-analytic-field-v1, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1, induction-blended-cell-averages-v1, induction-wide-center-compact-jump-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Prefix the matched fixed travelling comparison with --sample-phase to record accepted-time mode data. The metric-event and shared-face-cubic-event step and window modes take CAP_COUNT LEVEL. Metric-event-checkpoint takes CAP_COUNT LEVEL OUTPUT, and metric-event-resume takes CAP_COUNT LEVEL INPUT OUTPUT. Evolve-residual-segment-v1 takes CAP_COUNT STEPS OUTPUT, and resume-residual-segment-v1 takes CAP_COUNT STEPS INPUT OUTPUT. Use evolve-mesh-scaled-residual-segment-v1 or resume-mesh-scaled-residual-segment-v1 for the mesh-scaled profile. Calibrate-compact-cell-averages-v1 and calibrate-compact-cell-averages-residual-correction-v1 take CAP_COUNT STEPS. Prefix ordinary evolution, residual segments or compact calibration with --time-stages for wall-clock phases on stderr. Evolve-compact-cell-averages-boost-v1 takes CAP_COUNT BOOST"
                     .into(),
             ),
         };

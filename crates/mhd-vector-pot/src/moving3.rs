@@ -175,6 +175,15 @@ pub struct InductionRateDiagnostics3 {
     pub solve: SolveReport,
 }
 
+/// Finite-volume induction rates on one geometry with two magnetic fields.
+#[derive(Debug)]
+pub struct InductionTargetComparison3 {
+    pub stored_field_target: Vec<Vec3>,
+    pub supplied_field_target: Vec<Vec3>,
+    pub face_fallbacks: [usize; 2],
+    pub max_pressure_difference: f64,
+}
+
 /// Current-stage curl rates on the accepted gas and mesh, with a second
 /// donor evaluated for comparison. Each row has an unchanged physical target.
 #[derive(Debug)]
@@ -871,6 +880,65 @@ impl PeriodicMhd3 {
         })
     }
 
+    /// Reevaluate the physical induction target using supplied cell means.
+    /// Adjust the diagnostic total energies for the substituted magnetic energy
+    /// so density, velocity and gas pressure refer to the same material state.
+    pub fn induction_target_comparison(
+        &self,
+        field: &[Vec3],
+    ) -> Result<InductionTargetComparison3> {
+        if field.len() != self.state.len() || field.iter().flatten().any(|b| !b.is_finite()) {
+            return Err("supply one finite magnetic field per accepted cell".into());
+        }
+        let epoch = &self.epoch;
+        let stage = epoch.stage_geometry(DepartureSide3::Future);
+        let evaluate = |state: &[CellState3], closure: &Closure| -> Result<_> {
+            let mut target = Vec::with_capacity(state.len());
+            let rates = stage.rates_observing(
+                state,
+                closure,
+                &self.model,
+                &self.velocity,
+                self.methods.induction,
+                |_, rate| target.push(rate),
+            )?;
+            Ok((target, rates))
+        };
+        let (stored_field_target, stored) = evaluate(&self.state, &self.closure)?;
+        if stored.raw != self.staged.raw || stored.defect != self.staged.defect {
+            return Err("target comparison did not reproduce the accepted rates".into());
+        }
+
+        let mut state = self.state.clone();
+        let geometry = self.geometry();
+        for (((candidate, cell), &old), &b) in state
+            .iter_mut()
+            .zip(geometry.cells())
+            .zip(self.field())
+            .zip(field)
+        {
+            candidate.conserved[4] += 0.5 * cell.volume * (dot(b, b) - dot(old, old));
+        }
+        let supplied =
+            epoch.close_with_field(&self.model, &state, self.origin.position, field.to_vec())?;
+        let (supplied_field_target, evaluated) = evaluate(&state, &supplied)?;
+        let max_pressure_difference = self
+            .primitives()
+            .iter()
+            .zip(&supplied.gas)
+            .map(|(old, new)| (old.pressure - new.pressure).abs())
+            .fold(0., f64::max);
+        Ok(InductionTargetComparison3 {
+            stored_field_target,
+            supplied_field_target,
+            face_fallbacks: [
+                stored.face_reconstruction_fallbacks,
+                evaluated.face_reconstruction_fallbacks,
+            ],
+            max_pressure_difference,
+        })
+    }
+
     /// Inspect the two linear traces, geometric donor signal and actual rate weight.
     pub fn potential_donor_observations(&self) -> Result<Vec<PotentialDonorObservation3>> {
         let epoch = &self.epoch;
@@ -1481,6 +1549,57 @@ mod tests {
                 }
             })
             .collect()
+    }
+
+    #[test]
+    fn supplied_magnetic_target_preserves_material_pressure_and_the_accepted_state() {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites = cubic_jitter_sites();
+        let velocity = sites.iter().map(|g| (g.id, [0.; 3])).collect();
+        let wave = ObliqueWave3::Standing;
+        let methods = CoupledMethods3 {
+            face: FaceReconstruction3::CompactCellAverages,
+            correction: InductionCorrection3::RefineResidual,
+            ..CoupledMethods3::default()
+        };
+        let sim = PeriodicMhd3::from_conserved_integrals_with_methods(
+            domain,
+            &sites,
+            velocity,
+            wave.model().unwrap(),
+            methods,
+            |g, owner| Ok(wave.sample(g, owner, 0.)?.state),
+        )
+        .unwrap();
+        let before = sim
+            .checkpoint_bytes(b"induction target comparison")
+            .unwrap();
+        let same = sim.induction_target_comparison(sim.field()).unwrap();
+        assert_eq!(same.stored_field_target, same.supplied_field_target);
+        assert_eq!(same.max_pressure_difference, 0.);
+
+        let geometry = sim.geometry();
+        let analytic: Vec<_> = (0..sites.len())
+            .map(|i| {
+                wave.sample(geometry, geometry.cell_ref(i).unwrap(), 0.)
+                    .unwrap()
+                    .mean_field
+            })
+            .collect();
+        let replaced = sim.induction_target_comparison(&analytic).unwrap();
+        assert_eq!(same.stored_field_target, replaced.stored_field_target);
+        assert_ne!(replaced.stored_field_target, replaced.supplied_field_target);
+        assert!(replaced.max_pressure_difference < 1e-12);
+        assert!(sim.induction_target_comparison(&analytic[..1]).is_err());
+        assert_eq!(
+            sim.checkpoint_bytes(b"induction target comparison")
+                .unwrap(),
+            before
+        );
     }
 
     #[test]
