@@ -1,0 +1,86 @@
+{
+  "binary_sha256": "af052c64a980db7c383beabba6944568439d581cb928e89a123cfe9e0b78e7c6",
+  "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+  "comparison": {
+    "cpus": 1,
+    "dependency": [
+      "570",
+      "571",
+      "572"
+    ],
+    "job": "573",
+    "mem": "2G",
+    "walltime": "00:10:00"
+  },
+  "files": {
+    "candidate-extra-source-receipt.json": {
+      "bytes": 172,
+      "sha256": "80b29fda0eb25d5c4c6bde551d61ecc7d973f1d69a0f52d8b2c47c05c05703f8"
+    },
+    "candidate-source.json": {
+      "bytes": 259,
+      "sha256": "abc09b6173df91612ee0185ebd4129e61e5ee56e0195b9e43c4bdfc91bdffce6"
+    },
+    "resolved_limiters_first_step.sbatch": {
+      "bytes": 946,
+      "sha256": "16633d2bac818696e499a8c9fe8be952f42ec2477eb25f1fd52ef37adcabbbf0"
+    },
+    "run_resolved_limiters_slurm.py": {
+      "bytes": 3911,
+      "sha256": "63b4c47b9583f2be525ad00440236711aa9e24b31d3238b9e17d6fb880743629"
+    }
+  },
+  "full_evolution_accepted": false,
+  "native": [
+    {
+      "boost": 0,
+      "cpus": 4,
+      "job": "570",
+      "mem": "8G",
+      "walltime": "00:30:00"
+    },
+    {
+      "boost": 1,
+      "cpus": 4,
+      "job": "571",
+      "mem": "8G",
+      "walltime": "00:30:00"
+    },
+    {
+      "boost": 2,
+      "cpus": 4,
+      "job": "572",
+      "mem": "8G",
+      "walltime": "00:30:00"
+    }
+  ],
+  "original_B01_failed_pair_preserved": true,
+  "previous_attempts": [
+    {
+      "actual_steps": 0,
+      "error": "missing project reviewer import",
+      "returncode": 1,
+      "selection": "Newton login"
+    },
+    {
+      "actual_steps": 0,
+      "native_timed_out": true,
+      "selection": "Newton login after the corrected import",
+      "stdout_sha256": "d2a72425e1287647fc2c6857e85e9047c87ca76731b579fe98b088862f8dfa6f",
+      "wall_seconds": 100
+    }
+  ],
+  "reader_source": "4518558797af72cad294497292d39e517820f9be",
+  "schema": "m2c-b01-resolved-limiters-first-step-release-v1",
+  "solver_source": "78ef5bd2047b8fe2474b3e1319747c24365e0d89",
+  "staged_manifest_sha256": "8e2e11fbfc1935640b771a15f87b493810efafcd1a4a5cc711327666bf4335c7",
+  "verification": {
+    "fmt": 0,
+    "release_build": 0,
+    "restart_tests": {
+      "failed": 0,
+      "passed": 3
+    },
+    "strict_clippy": 0
+  }
+}

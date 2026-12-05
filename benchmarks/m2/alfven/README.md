@@ -2049,6 +2049,14 @@ mean-field limits. The checkpoint round-trip control uses a distinct
 format word for this policy. The second-window failure remains part of
 the original profile's record.
 
+On Newton, formatting, strict Clippy and the release build passed.
+All three split-metric restart controls passed. The login-node native
+attempt reached its 100-second limit before the first physical step.
+Slurm allocations 570–572 run the three original standing-wave frames.
+Allocation 573 compares the independent reports after all three
+allocations succeed.
+[Build, failed attempt and Slurm release receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-limiters-first-step-20261205/verification.json)
+
 A new B01 controller can request eight independent review workers with
 `--review-workers 8`. Its source manifest includes the worker pool, checkpoint
 reader, Slurm wrapper and batch launcher. The native run uses four
