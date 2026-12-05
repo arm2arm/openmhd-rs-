@@ -35,10 +35,10 @@ def review_cycle_zero(workspace, inputs):
     native_bytes = (workspace / "result.json").read_bytes()
     native = json.loads(native_bytes)
     n, fixture = case["n"], case["fixture"]
-    require(n == 64 and fixture in FIXTURES and case["target_time"] == FIXTURES[fixture]
+    require(n in (64, 128) and fixture in FIXTURES and case["target_time"] == FIXTURES[fixture]
             and native["schema"] == RUN and native["case"] == case
             and pin((inputs / "athinput.initial").read_bytes()) == case["input"],
-            "the exact selected 64-cubed cycle-zero reference")
+            "the exact selected fine cycle-zero reference")
     argv = ["./athena", "-i", "athinput.initial", f"problem/fixture={fixture}",
             f"time/tlim={FIXTURES[fixture]}", "time/nlim=0",
             *(f"mesh/nx{axis}={n}" for axis in (1, 2, 3))]
@@ -71,7 +71,7 @@ def compare_coarser(inputs, case, native_data):
                                           restrict(native_data["endpoint"], 8)))
 
 
-def review(workspace, inputs):
+def review(workspace, inputs, *, slurm_job_id=None):
     case = json.loads((inputs / "case.json").read_bytes())
     original = json.loads((inputs / "cycle-zero-origin.json").read_bytes())
     plan = json.loads((inputs / "review-plan.json").read_bytes())
@@ -82,7 +82,14 @@ def review(workspace, inputs):
             and case["n"] in plan["levels"] and case["fixture"] == plan["fixture"] and case["target_time"] == plan["end_time"]
             and case["flux"] == plan["flux"] and plan["full_C03"] is False,
             "original scoped reference invocation and immutable physical input")
-    require(original["selection"] == case and str(UUID(original["workflow"])) == original["workflow"],
+    workflow = original["workflow"]
+    if slurm_job_id is None:
+        valid_origin = str(UUID(workflow)) == workflow
+    else:
+        require(slurm_job_id.isdecimal() and "cycle_zero_review" in original,
+                "Slurm allocation and separate cycle-zero review")
+        valid_origin = workflow == f"slurm/{slurm_job_id}/cycle-zero"
+    require(original["selection"] == case and valid_origin,
             "the independently retained original cycle-zero selection")
     execution = native["command"]
     log = verified(workspace / "run.log", native["log"])
@@ -109,7 +116,10 @@ def review(workspace, inputs):
         native_data[label] = grid
         diagnostics[label] = facts
         totals[label] = grid[..., :5].mean(axis=(0, 1, 2)).tolist()
-        tables[label] = export_parts(workspace, label, compressed)
+        if slurm_job_id is None:
+            tables[label] = export_parts(workspace, label, compressed)
+        else:
+            tables[label] = dict(compressed_table=pin(compressed))
     computed = difference(native_data["endpoint"], native_data["initial"])
     residual = [abs(a - b) / s
                 for a, b, s in zip(totals["initial"], totals["endpoint"], initial_scales(totals["initial"]))]

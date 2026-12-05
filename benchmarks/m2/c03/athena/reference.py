@@ -131,7 +131,7 @@ def prepare_run(inputs, selected, directory):
 def initial(inputs):
     selected = json.loads((inputs / "case.json").read_bytes())
     name, n = selected["fixture"], selected["n"]
-    if name not in FIXTURES or type(n) is not int or n not in (8, 16, 32, 64):
+    if name not in FIXTURES or type(n) is not int or n not in (8, 16, 32, 64, 128):
         raise ValueError("expected one registered C03 Cartesian initialization")
     target = prepare_run(inputs, selected, "initial")
     argv = ["./athena", "-i", "athinput.initial", f"problem/fixture={name}",
@@ -145,7 +145,7 @@ def initial(inputs):
         raise RuntimeError("CT reference initialization did not produce its table")
     tables = {file.name: file.read_bytes() for file in snapshots}
     table = next(iter(tables.values()))
-    if table.splitlines()[0].split()[4:6] != [b"time=0.000000e+00", b"cycle=0"] or any(
+    if table_time_cycle(table) != (0., 0) or any(
         not filename.startswith("c03.block0.") or content != table for filename, content in tables.items()
     ):
         raise ValueError("expected the single-block cycle-zero table")
@@ -162,7 +162,10 @@ def initial(inputs):
 
 
 def table_time_cycle(body):
-    header = body.split(b"\n", 1)[0].split()
+    line_end = body.find(b"\n")
+    if line_end < 0:
+        raise ValueError("incomplete Athena++ endpoint header")
+    header = body[:line_end].split()
     if (len(header) != 7 or header[:4] != [b"#", b"Athena++", b"data", b"at"]
             or not header[4].startswith(b"time=") or not header[5].startswith(b"cycle=")
             or header[6] != b"variables=cons,p,uov"):
