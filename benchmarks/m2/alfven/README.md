@@ -820,6 +820,15 @@ parent checkpoint and dynamic library selections before native execution.
 Array 542 queues the same two continuations from steps 589 and 583.
 [Original failures, scratch preflights and replacement array](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-scratch-recovery-20261205/verification.json).
 
+Both tasks in array 542 exited at scratch input verification. The
+submission reused the original working directory, which made Slurm
+resolve the relative worker filename to the original script. Array 558
+specifies the corrected worker, its working directory and its log
+destination explicitly. The submitter verified the script stored by
+Slurm byte for byte before releasing the held array. Both cases retain
+the same scientific inputs and checkpoints.
+[Failed launch evidence and verified replacement](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-batch-binding-20261205/verification.json) · [Bound submission](submit_slurm_residual_array.py)
+
 ![Measured magnetic error and phase lag for oblique Alfvén waves on fixed 3D meshes](../../../docs/images/m2c_moving/fixed-wave-residual-correction.png)
 
 The figure uses the archived numerical reports and harmonic fits.

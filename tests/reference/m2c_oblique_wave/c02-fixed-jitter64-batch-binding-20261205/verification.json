@@ -1,0 +1,97 @@
+{
+  "first_replacement": {
+    "bytes": 1630,
+    "sha256": "bea233e43f1ddede9d8c2608aa166725026f2e3e48c0389e6b3c4a5982823a00"
+  },
+  "original_failure": {
+    "array": "542",
+    "cause": "relative batch script resolved from the legacy --chdir",
+    "completed_native_tasks": 0,
+    "corrected_batch_script": {
+      "bytes": 2160,
+      "sha256": "d9646b5c0b82aa38215af6365513845a990e654a61870f24011c861e571f1629"
+    },
+    "legacy_batch_script": {
+      "bytes": 2010,
+      "sha256": "ffd0269805af2afd3931d232e95c2c9a41b14dc96a10eccf69ad4924e3ca86c5"
+    },
+    "logs": {
+      "evolve-542_0.log": {
+        "bytes": 2857,
+        "sha256": "cec169a125892a943b724251c87f75091195dc2cf80ed09c44179fb1a6f921dd"
+      },
+      "evolve-542_1.log": {
+        "bytes": 2857,
+        "sha256": "5eb1bca5f23af1591753538ae83c17d9ecec911ef4a7829334b2775f796e1092"
+      }
+    },
+    "previous_intent": {
+      "bytes": 1073,
+      "sha256": "3dd880069c15fe3abea7582bc9f1f11e904cb26c306f95b5d424bc92ee09c426"
+    },
+    "previous_receipt": {
+      "bytes": 178,
+      "sha256": "bb70c71f63492f388e8842a88c5c420c817c9bf1d0b4b77f3ebd6c9baec4bc4a"
+    },
+    "unchanged_inputs": {
+      "bytes": 4584,
+      "sha256": "742303c2323b5e8c49a1c398ea8b77851e9591410d0864e0f6c0b1c480f077aa"
+    }
+  },
+  "recorded_utc": "2026-12-05T18:40:53.058392+00:00",
+  "replacement": {
+    "array_job": "558",
+    "records": {
+      "intent.json": {
+        "bytes": 1184,
+        "sha256": "3a18f2a14799bea26e8673b47f0dd55362493a62a5cc074f574d5c8f9d8acd94"
+      },
+      "job-id.txt": {
+        "bytes": 4,
+        "sha256": "01a8c3f9990790c6ec892ee0c49021caa35f4ae62aa8a6ad051eaa02b85bd6ad"
+      },
+      "receipt.json": {
+        "bytes": 178,
+        "sha256": "2541addc989b4e44b8211af3c4cd0f9a84cd9b324ad92fa56d347bf9775301b1"
+      },
+      "release.json": {
+        "bytes": 89,
+        "sha256": "68f6ad18b6bb26648e028dd9ca7c058dcae515398496c66f20d0cebcdeea84c6"
+      },
+      "scheduler-batch-script.sh": {
+        "bytes": 2160,
+        "sha256": "d9646b5c0b82aa38215af6365513845a990e654a61870f24011c861e571f1629"
+      },
+      "scheduler-verification.json": {
+        "bytes": 379,
+        "sha256": "09bc872a8e24b91c25bfab09615152d21f763a4ab3d1a8debc243fc43b412404"
+      }
+    },
+    "release": {
+      "array_job": "558",
+      "returncode": 0,
+      "utc": "2026-12-05T18:37:42.071781+00:00"
+    },
+    "scheduler_verification": {
+      "array_job": "558",
+      "held": true,
+      "inputs": {
+        "bytes": 4584,
+        "sha256": "742303c2323b5e8c49a1c398ea8b77851e9591410d0864e0f6c0b1c480f077aa"
+      },
+      "stage": "c02-jitter64-fixed-next-lnnew26-recovery542",
+      "stored_batch_script": {
+        "bytes": 2160,
+        "sha256": "d9646b5c0b82aa38215af6365513845a990e654a61870f24011c861e571f1629"
+      },
+      "worker": "replay.sbatch"
+    }
+  },
+  "schema": "openmhd-c02-fixed-jitter64-bound-array-recovery-v1",
+  "source": {
+    "bytes": 4778,
+    "sha256": "933d6c8b1e50d2289b30363e42567660f2d31355af61c5abc54ca113bcbd8120"
+  },
+  "stage_manifest_verified": true,
+  "whole_C02": false
+}
