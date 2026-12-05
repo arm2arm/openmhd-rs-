@@ -336,6 +336,31 @@ transverse momentum. Its failure is retained, and the corrected fixture
 sets those components to zero before checking the intended symmetry.
 [Passing checks and original failed fixture](../../../tests/reference/m2c_c03_initial/common-grid-d9508030f4/verification.json)
 
+### Reference uncertainty on a fixed comparison grid
+
+The verified 16³, 32³ and 64³ Athena++ endpoints were all restricted to
+the same 16³ Cartesian cells before taking volume-weighted differences.
+The values are absolute L1 differences in the benchmark's code units.
+
+| CT levels | Blast pressure | Blast magnetic vector | Vortex pressure | Vortex magnetic vector |
+|---|---:|---:|---:|---:|
+| 16³ and 32³ | 0.24461 | 0.07552 | 0.02941 | 0.13603 |
+| 32³ and 64³ | 0.12978 | 0.02902 | 0.02913 | 0.11133 |
+
+On this grid, halving the CFL number of the 64³ vortex changed pressure
+by 0.000455 and the magnetic vector by 0.000858. The vortex pressure
+difference between spatial refinements decreased by less than 1%.
+A finer CT grid is needed to characterize its resolution sensitivity
+before freezing the moving-mesh tolerances.
+
+On Newton, the original CT binaries reproduced both 64³ cycle-zero
+tables byte for byte. The independent initialization reader checked all
+262,144 cells in each table. Slurm job 556 stages the same 64³ blast at
+half the published passing CFL number. Job 557 stages the 128³ vortex
+at the same CFL number and reconstruction as the spatial ladder.
+Each has its own cycle-zero, evolution and independent endpoint checks.
+[Measured differences, original table identities and allocation receipts](../../../tests/reference/m2c_c03_initial/ct-reference-uncertainty-newton-20261205/verification.json) · [Registered reference extension](athena/reference_uncertainty_extension.json)
+
 C03 physical release follows C02 and B01. It requires a pinned
 independent constrained-transport reference with matched initial data,
 a refinement uncertainty study and frozen tolerances before the
