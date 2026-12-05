@@ -1973,6 +1973,16 @@ physical ledger. It took 25.81 seconds with the original reader and
 timing covers one interval. Full-period B01 validation remains open.
 [Reader replay, preflights and third-window dependencies](../../../tests/reference/m2c_oblique_wave/c02-b01-slurm-third-window-20261205/verification.json)
 
+Handoffs 565 and 566 wait for the corresponding third-window
+controllers. Each reads the three actual third-window allocations
+from their sealed submissions. It then queues the fourth-window
+controller behind those frames. The fourth-window controller applies
+the same two boost limits before releasing any evolution. It uses
+the exact vertex products from the independently replayed C02
+reader. The handoff preflight checked all six original second-window
+allocations and exercised the exact reader substitution.
+[Frame checks, reader identities and Slurm handoffs](../../../tests/reference/m2c_oblique_wave/c02-b01-slurm-fourth-window-handoff-20261205/verification.json)
+
 ### Geometry rebuild for rigid jittered meshes
 
 A uniform periodic translation has constant face area vectors and

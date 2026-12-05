@@ -1,0 +1,29 @@
+{
+  "files": {
+    "fourier_cell.py": {
+      "previous": {
+        "bytes": 6438,
+        "sha256": "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8"
+      },
+      "replacement": {
+        "bytes": 6438,
+        "sha256": "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8"
+      }
+    },
+    "initial_geometry.py": {
+      "previous": {
+        "bytes": 10400,
+        "sha256": "4d47bd3d1001abedaa5ac3cc7bf31152d1a74dcf884b62e28a60d190d2ed6aa5"
+      },
+      "replacement": {
+        "bytes": 11668,
+        "sha256": "b1669fa884ddf9cc993fd4377619a5535824b625e3b06ee1678787ed83501235"
+      }
+    }
+  },
+  "replay_proof": {
+    "bytes": 8490,
+    "sha256": "cce7553861f4c1801464cc655a1ac3989f91e0f52a514ff76691a52ea754e6ef"
+  },
+  "verified_commit": "43f6df6bcd062d01493f9a739c913273f1616325"
+}
