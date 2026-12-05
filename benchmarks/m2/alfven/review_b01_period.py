@@ -4,12 +4,11 @@ import argparse
 import json
 from pathlib import Path
 import re
-from uuid import UUID
 
 from evolution_inputs import RESOLVED_FACE_CHECKPOINT_MODE, RESOLVED_FACE_RESUME_MODE, sha
 from initial_geometry import require
 from oblique_wave import END
-from review_boost import deforming_pair
+from review_boost import checkpoint_workflow_id, deforming_pair
 
 
 MANIFEST = "m2c-b01-resolved-face-period-input-v1"
@@ -58,7 +57,7 @@ def review_frame(report, entry, wave, boost, window, previous):
                 and report["initial_gas"] == previous["initial_gas"],
                 "contiguous window, pinned parent review and identical handoff")
     frame = dict(boost=boost, start=start, end=stop, intervals=intervals,
-                 workflow=str(UUID(report["workflow"])), review_sha256=entry["sha256"],
+                 workflow=checkpoint_workflow_id(report["workflow"]), review_sha256=entry["sha256"],
                  raw_sha256=report["raw_sha256"], snapshot_sha256=report["snapshot_sha256"],
                  checkpoint_sha256=checkpoint["sha256"], initial_gas=report["initial_gas"])
     require(all(re.fullmatch(r"[0-9a-f]{64}", frame[name]) for name in

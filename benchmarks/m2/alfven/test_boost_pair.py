@@ -112,5 +112,14 @@ class BoostPairTests(unittest.TestCase):
         self.assertTrue(paired["passed"])
         self.assertEqual([row["time"] for row in paired["snapshots"]], [stop, 2 * stop])
         self.assertEqual(paired["parent_sha256"], ["a" * 64, "c" * 64])
+        slurm_base = dict(resumed_base, workflow="slurm/910001")
+        slurm_boost = dict(resumed_boost, workflow="slurm/910009")
+        slurm_pair = deforming_pair(slurm_base, slurm_boost)
+        self.assertEqual(slurm_pair, dict(paired, native_workflows=["slurm/910001", "slurm/910009"]))
+        with self.assertRaisesRegex(ValueError, "same deforming wave"):
+            deforming_pair(slurm_base, dict(slurm_boost, workflow=slurm_base["workflow"]))
+        for invalid in ("slurm/0", "slurm/0910009", "slurm/+910009", "slurm/５２９", "slurm/910009.1"):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                deforming_pair(slurm_base, dict(slurm_boost, workflow=invalid))
         with self.assertRaisesRegex(ValueError, "same reviewed parent, clock"):
             deforming_pair(resumed_base, dict(resumed_boost, parent_sha256="a" * 64))

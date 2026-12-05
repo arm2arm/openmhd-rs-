@@ -96,6 +96,13 @@ def pair(base, shifted, workers):
                        and all(row["geometry_passed"] and row["state_passed"] for row in checks))
 
 
+def checkpoint_workflow_id(value):
+    require(type(value) is str, "checkpoint workflow identity")
+    if re.fullmatch(r"slurm/[1-9][0-9]*", value) is not None:
+        return value
+    return str(UUID(value))
+
+
 def deforming_pair(baseline, boosted):
     """Compare two independently reconstructed reports for one complete wave window."""
     old, new = baseline["case"], boosted["case"]
@@ -118,7 +125,7 @@ def deforming_pair(baseline, boosted):
                                          if continuing else window == 1)
             and {k: v for k, v in old.items() if k not in frame_fields}
                 == {k: v for k, v in new.items() if k not in frame_fields}
-            and UUID(baseline["workflow"]) != UUID(boosted["workflow"]),
+            and checkpoint_workflow_id(baseline["workflow"]) != checkpoint_workflow_id(boosted["workflow"]),
             "same deforming wave, build, catalog, clock cap and resources")
     start, stop = 0., END / old["cap_count"]
     if continuing:

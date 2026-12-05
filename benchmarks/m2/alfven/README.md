@@ -1926,6 +1926,12 @@ report covers the registered regular deforming wave matrix. The
 remaining B01 cases have separate gates.
 [Chain controls and original first-window prefix](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-face-period-reducer-2d73a6d/verification.json)
 
+The same comparison accepts native Slurm identities in the form
+`slurm/<job-id>`. Each window must have a distinct allocation identity
+throughout the matrix. The Newton controls passed all 16 tests and
+reproduced the four archived REANA comparisons.
+[B01 Slurm identity and historical replay controls](../../../tests/reference/m2c_oblique_wave/c02-b01-slurm-workflow-identities-20261205/verification.json)
+
 ### Geometry rebuild for rigid jittered meshes
 
 A uniform periodic translation has constant face area vectors and

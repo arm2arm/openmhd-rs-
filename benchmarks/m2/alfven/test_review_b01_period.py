@@ -16,9 +16,9 @@ def store(root, path, report):
     return dict(path=path, bytes=len(raw), sha256=sha(raw))
 
 
-def campaign(root, windows=None):
+def campaign(root, windows=None, *, slurm=False):
     manifest = dict(schema=MANIFEST, waves={})
-    for wave in WAVES:
+    for wave_index, wave in enumerate(WAVES):
         rows = manifest["waves"][wave] = []
         previous = [None] * 3
         start = 0.
@@ -38,9 +38,11 @@ def campaign(root, windows=None):
                             source="1" * 40, binary="2" * 64, catalog_sha256="3" * 64, parent_sha256=digest)
                 state = sha((name + "-checkpoint").encode())
                 snapshot = sha((name + "-snapshot").encode())
+                workflow = (f"slurm/{1 + 1000 * wave_index + 3 * index + boost}"
+                            if slurm else str(uuid5(NAMESPACE_URL, name)))
                 report = dict(
                     schema="m2c-oblique-metric-checkpoint-review-v1", passed=True, case=case,
-                    workflow=str(uuid5(NAMESPACE_URL, name)), raw_sha256=sha((name + "-raw").encode()),
+                    workflow=workflow, raw_sha256=sha((name + "-raw").encode()),
                     parent_sha256=digest, initial_gas=totals, snapshot_sha256=snapshot,
                     initial=dict(time=start), final=dict(time=stop), intervals=256, ledgers=[None] * 256,
                     compulsory_face_samples=3036 if parent is None else 0,
@@ -94,6 +96,23 @@ class B01PeriodTests(unittest.TestCase):
             self.assertFalse(partial["complete"])
             self.assertFalse(partial["passed"])
             self.assertLess(partial["waves"]["travelling"]["last_time"], END)
+
+    @patch("review_b01_period.deforming_pair", side_effect=measured_pair)
+    def test_slurm_windows_keep_native_identity_and_pinned_handoffs(self, _compare):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            manifest = campaign(root, windows=2, slurm=True)
+            partial = measure(root, manifest)
+            self.assertFalse(partial["complete"])
+            self.assertEqual(partial["native_windows"], 12)
+            frames = partial["waves"]["standing"]["windows"][1]["frames"]
+            self.assertEqual([frame["workflow"] for frame in frames], ["slurm/7", "slurm/8", "slurm/9"])
+            entry = manifest["waves"]["standing"][1][1]
+            report = json.loads((root / entry["path"]).read_bytes())
+            report["workflow"] = "slurm/4"
+            manifest["waves"]["standing"][1][1] = store(root, entry["path"], report)
+            with self.assertRaisesRegex(ValueError, "distinct native windows and independent reviews"):
+                measure(root, manifest)
 
     @patch("review_b01_period.deforming_pair", side_effect=measured_pair)
     def test_rejects_resealed_report_that_substitutes_a_parent_or_handoff(self, _compare):
