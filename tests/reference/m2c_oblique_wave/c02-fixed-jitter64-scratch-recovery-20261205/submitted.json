@@ -1,0 +1,25 @@
+{
+  "array_job": "542",
+  "inputs": {
+    "bytes": 4584,
+    "sha256": "742303c2323b5e8c49a1c398ea8b77851e9591410d0864e0f6c0b1c480f077aa"
+  },
+  "intent": {
+    "bytes": 1073,
+    "sha256": "3dd880069c15fe3abea7582bc9f1f11e904cb26c306f95b5d424bc92ee09c426"
+  },
+  "original": "493",
+  "scratch_preflight": {
+    "bytes": 939,
+    "sha256": "7c8694ba13f0efaf09e1874ac6a4d42c8271253930a863fa7bb880b6a0e2ce55"
+  },
+  "submission": {
+    "bytes": 178,
+    "sha256": "bb70c71f63492f388e8842a88c5c420c817c9bf1d0b4b77f3ebd6c9baec4bc4a"
+  },
+  "tasks": [
+    0,
+    1
+  ],
+  "whole_C02": false
+}

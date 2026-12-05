@@ -20,12 +20,19 @@ esac
 df -PB1 "$scratch" | awk 'NR == 2 && $4 >= 16106127360 { ready = 1 } END { exit !ready }'
 work=$(mktemp -d "${scratch%/}/openmhd-c02-residual.XXXXXXXX")
 trap 'rc=$?; printf "scratch=%s returncode=%s\n" "$work" "$rc"' EXIT
-cp -- inputs.sha256 replay.py replay.sbatch runtime-proof.json "$work/"
-cp -R -- runtime source "$work/"
-mkdir "$work/cases"
-cp -R -- "$case_dir" "$work/cases/$task"
-(cd "$work"; awk -v prefix="cases/$task/" '$2 !~ /^cases\// || index($2,prefix)==1' inputs.sha256 |
-    sha256sum --strict -c -)
+cp -- inputs.sha256 "$work/"
+awk -v prefix="cases/$task/" '{
+    name = substr($0, 67)
+    if (name !~ /^cases\// || index(name, prefix) == 1) print
+}' inputs.sha256 > "$work/task-inputs.sha256"
+while IFS= read -r entry; do
+    name=${entry:66}
+    case "$name" in
+        ""|/*|..|../*|*/..|*/../*) exit 2 ;;
+    esac
+    cp --parents -- "$name" "$work/"
+done < "$work/task-inputs.sha256"
+(cd "$work"; sha256sum --strict -c task-inputs.sha256)
 printf 'scratch=%s\n' "$work"
 export PYTHONPATH="$work/source" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 cd "$work/cases/$task"

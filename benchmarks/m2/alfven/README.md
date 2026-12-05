@@ -812,6 +812,14 @@ archived 128-step period. The two native continuations write to node-local
 scratch and publish their checked outputs to the staged volume.
 [Continuation cases, preflights and Slurm submission](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-next-residual-lnnew26-20261204/verification.json)
 
+Both array 493 tasks exited before evolution because the scratch copy
+omitted three files listed in the input manifest. The launcher now copies
+every shared manifest member and the selected case, then checks the
+copied bytes. Both scratch preflights reproduced their original case,
+parent checkpoint and dynamic library selections before native execution.
+Array 542 queues the same two continuations from steps 589 and 583.
+[Original failures, scratch preflights and replacement array](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-scratch-recovery-20261205/verification.json).
+
 ![Measured magnetic error and phase lag for oblique Alfvén waves on fixed 3D meshes](../../../docs/images/m2c_moving/fixed-wave-residual-correction.png)
 
 The figure uses the archived numerical reports and harmonic fits.

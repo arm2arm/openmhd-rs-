@@ -1,0 +1,36 @@
+{
+  "original_parent_and_loader_bytes_match": true,
+  "preflight": {
+    "0": {
+      "bytes": 1525,
+      "case": "standing",
+      "parent": {
+        "bytes": 41943591,
+        "sha256": "d0b09eed76b6aa0833c6fdbfdb657f2290973e2df7fa09cfba2dc79fec834bab",
+        "slurm": {
+          "array_id": "365",
+          "job_id": "412",
+          "task": 0
+        },
+        "step": 589
+      },
+      "sha256": "aff158a86892be464c4a181256c64ed02bf2527317d8859072b4fa4d799d668a"
+    },
+    "1": {
+      "bytes": 1531,
+      "case": "travelling",
+      "parent": {
+        "bytes": 41943591,
+        "sha256": "96be6fb1573c801b8ac91a1bef1a303689383e4b76d310fc830cb3e86e868693",
+        "slurm": {
+          "array_id": "365",
+          "job_id": "365",
+          "task": 1
+        },
+        "step": 583
+      },
+      "sha256": "236ccb6540932561d135e5f1513ea5a82974892400bb8c8dea821eaa22063561"
+    }
+  },
+  "stage_zero_native_controls": 2
+}
