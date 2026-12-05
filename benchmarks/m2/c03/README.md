@@ -380,6 +380,37 @@ conservation residual of $2.32\times10^{-18}$. Full-duration evolution
 and reference-accuracy evaluation remain gated by C02 and B01.
 [Commands, data and independent checks](../../../tests/reference/m2c_c03_initial/native-cartesian-pilot-0d7626a/verification.json)
 
+### Checkpointed native evolutions
+
+A segment advances at most the requested number of accepted steps.
+The checkpoint binds the fixture, grid resolution, prescribed motion,
+final time, timestep cap and audit mode. It stores the accepted step
+ordinal and the exact simulation state. A resumed trace continues the
+same clock and only the terminal segment writes the endpoint snapshot.
+
+```sh
+"$driver" segment periodic-orszag-tang-v1 8 2 separable 0.001953125 4 1 part1.bin \
+  > part1.txt 2> part1.log
+"$driver" resume periodic-orszag-tang-v1 8 2 separable 0.001953125 4 4 part1.bin final.bin \
+  > part2.txt 2> part2.log
+cat part1.txt part2.txt > trace.txt
+```
+
+Use `audit-segment` and `audit-resume` to retain the per-stage face
+audit. Each segment reports its step range, final time, checkpoint
+digest and parent digest on stderr. It publishes the sealed checkpoint
+after flushing the trace and preserves an existing destination.
+
+The Newton release build with the large-geometry feature passed
+formatting and strict Clippy. All 12 short controls reproduced their
+uninterrupted traces and terminal checkpoints. They covered both
+fixtures, all three prescribed motion modes and both output modes,
+starting on two threads and resuming on one. Eight traces also matched
+the archived controls. Ten invalid or conflicting requests were
+rejected before emitting a trace. The full-duration C03 benchmarks
+still depend on C02 and B01.
+[Build, checkpoint identities and test results](../../../tests/reference/m2c_c03_initial/segmented-cartesian-restart-20261205/verification.json)
+
 ### Face exchange on a deforming product mesh
 
 The `separable` profile freezes each axial generator speed to
