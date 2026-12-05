@@ -1245,6 +1245,14 @@ fn metric_window_args(count: &str, level: &str) -> Result<(u32, u8)> {
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if args.as_slice() == ["geometry-limits"] {
+        println!(
+            "openmhd-c02-geometry-limits-v1 {} {}",
+            HalfSpaceOracle3::MAX_PRODUCT_GENERATORS,
+            HalfSpaceOracle3::MAX_INDEXED_GENERATORS
+        );
+        return Ok(());
+    }
     let sample_phase = args.first().is_some_and(|arg| arg == "--sample-phase");
     let time_stages = args.first().is_some_and(|arg| arg == "--time-stages");
     let args = &args[usize::from(sample_phase || time_stages)..];

@@ -901,7 +901,24 @@ completed four $16^3$ steps with eight checked stages and no
 conjugate-gradient iterations. The new $64^3$ timing remains pending.
 [Corrected launch and timing checks](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-fourier-3aa56f2d-portable-timing/verification.json).
 
-The new binary completed the $16^3$ fixed standing period in 37.46
+Job 495 reached the compute node and exited before its first accepted
+step. The default executable admitted 32,768 generators, and the
+$64^3$ catalog contains 262,144. Build the large-mesh executable with
+the existing geometry budget feature and check both reported capacities
+before staging the calibration.
+
+```sh
+cargo build --locked --release -p mhd-vector-pot --example m2c-alfven \
+  --features moving-mesh/large-geometry-budget
+target/release/examples/m2c-alfven geometry-limits
+```
+
+The two limits are the product-mesh and indexed-mesh generator counts.
+The $64^3$ continuation pins the feature-enabled binary throughout
+calibration, the four resolution runs and any checkpoint restarts.
+[Original failure and verified feature build](../../../tests/reference/m2c_oblique_wave/c02-large-geometry-budget-20261205/verification.json)
+
+The original Fourier build completed the $16^3$ fixed standing period in 37.46
 seconds on the Newton login host. Independent review passed all 514
 stages and reproduced the published magnetic error and phase to within
 $2.3\times10^{-16}$. The four-step $32^3$ test also used zero
