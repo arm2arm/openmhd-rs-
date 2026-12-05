@@ -10,7 +10,7 @@ import unittest
 
 from fixed_mesh import build_catalog
 from fourier_cell import UNIT, outward_ratio, simplex_average
-from initial_geometry import JitterGeometry, catalog_points, harmonic, regular_cell
+from initial_geometry import JitterGeometry, catalog_points, cell_row, harmonic, regular_cell
 from native_case import verify_catalog
 from oblique_wave import K, point, primitive
 from review_initial import LOCAL_LIMIT, cycle_error, field_values, opposed_faces
@@ -63,6 +63,29 @@ class InitialWaveTests(unittest.TestCase):
         bounds = list(map(F, cell["harmonic_bounds"]))
         for i, analytic in ((0, attenuation*math.cos(theta)), (2, attenuation*math.sin(theta))):
             self.assertAlmostEqual(float((bounds[i]+bounds[i+1])/2), analytic, places=14)
+
+    def test_signed_rational_tetrahedral_moments_and_phase_bounds(self):
+        a = [F(-1, 7), F(-1, 11), F(-1, 13)]
+        b = [F(2, 7), a[1], a[2]]
+        c = [a[0], F(4, 11), a[2]]
+        d = [a[0], a[1], F(5, 13)]
+        cycles = {(str(index), (0, 0, 0)): cycle for index, cycle in
+                  enumerate(([a, c, b], [a, b, d], [a, d, c], [b, c, d]))}
+        position = (F(15, 16), F(1, 16), F(3, 16))
+        row, volume, centroid = cell_row("owner", position, cycles)
+        self.assertEqual(volume, F(15, 1001))
+        self.assertEqual(centroid, (F(-1, 28), F(1, 44), F(1, 26)))
+
+        turns = tuple(sum(k * (x + y) for k, x, y in zip(K, position, vertex))
+                      for vertex in (a, b, c, d))
+        expected = simplex_average(turns)
+        bounds = tuple(map(F, row["harmonic_bounds"]))
+        for index, (lower, upper) in enumerate(expected):
+            self.assertLessEqual(max(bounds[2 * index], lower), min(bounds[2 * index + 1], upper))
+
+        cycles["0", (0, 0, 0)] = [a, b, c]
+        with self.assertRaisesRegex(ValueError, "inward reference face"):
+            cell_row("owner", position, cycles)
 
     def test_archived_jitter_cell_replays_and_rejects_a_singular_support(self):
         original, measured = g02_buffers()

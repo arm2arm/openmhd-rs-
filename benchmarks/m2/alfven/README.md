@@ -1621,6 +1621,24 @@ area inventories and the conserved-update ledger. The coherent source
 bundle passed 46 controls.
 [Timings, replay code and exact comparison](../../../tests/reference/m2c_oblique_wave/c02-exact-outward-rounding-20261205/verification.json)
 
+
+The reviewer also represents each rational vertex $v_i$ by an integer
+vector $p_i$ and a positive common denominator $d_i$. A face triangle
+contributes the exact signed tetrahedral volume
+$\det(p_a,p_b,p_c)/(6d_a d_b d_c)$. Its first moment uses the same
+common denominator for the vertex sum. The Taylor accumulator applies
+integer shifts for the powers of two. This preserves the signed-face
+checks and the original outward Fourier bounds.
+
+The standing replay from job 492 fell from 28.44 to 24.74 seconds
+by the median of two trials per arm. The strongest travelling boost
+from job 532 took 17.35 and 15.17 seconds in a separate matched pair.
+All cell records, face inventories and physical ledgers matched the
+archived results across both replays. The 47 controls passed with the
+matching support modules, including a signed rational tetrahedron
+with independently measured volume, centroid and Fourier bounds.
+[Paired replay timings and controls](../../../tests/reference/m2c_oblique_wave/c02-exact-vertex-products-20261205/verification.json)
+
 Both regular shear waves completed 103 of the 256 level-eight intervals.
 The next interval returned `SingularIntersection`. Two independent
 initialization probes used the same executable and the exact positions
