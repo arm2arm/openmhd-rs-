@@ -1,0 +1,122 @@
+{
+  "checks": {
+    "material_budget": true,
+    "pressure_response": true,
+    "strictly_above_default_pressure_floor": true
+  },
+  "component_l1_change": {
+    "Bcc1": 0.13306860851926197,
+    "Bcc2": 0.16235992986220132,
+    "Bcc3": 0.04014661030599829,
+    "Etot": 0.0897151503960921,
+    "dens": 0.04587793001745995,
+    "gas_energy": 0.09097099224555957,
+    "magnetic_energy": 0.032906250786353855,
+    "magnetic_vector": 0.23666515411785363,
+    "mom1": 0.13601156530654468,
+    "mom2": 0.14995918066092725,
+    "mom3": 0.04354581107759943,
+    "press": 0.06293401793463768
+  },
+  "cycle": 1467,
+  "diagnostics": {
+    "endpoint": {
+      "cycle": 1467,
+      "max_abs_staggered_divergence": 1.5005635622955538e-12,
+      "min_density": 0.05994771544314948,
+      "min_pressure": 0.02094983594116066,
+      "n": 128,
+      "staggered_divergence_rms": 1.5566416628760774e-13
+    },
+    "initial": {
+      "cycle": 0,
+      "max_abs_staggered_divergence": 0.0,
+      "min_density": 0.2210485320720769,
+      "min_pressure": 0.13262913254999004,
+      "n": 128,
+      "staggered_divergence_rms": 0.0
+    }
+  },
+  "material_totals": {
+    "endpoint": [
+      0.22104853207206374,
+      -1.4033452528467035e-16,
+      4.593139421714115e-16,
+      5.415879033907243e-18,
+      0.3536576830607575
+    ],
+    "initial": [
+      0.22104853206694325,
+      -4.164314938368018e-17,
+      -1.6385595525054242e-17,
+      1.734726164313798e-18,
+      0.3536576830607745
+    ]
+  },
+  "native_receipt": {
+    "bytes": 2482,
+    "sha256": "6896905c0a7ad41b85477bd21356115725fd50333d9e1d0c61e24a96d0489dd7"
+  },
+  "normalized_material_drift": [
+    2.316453911532238e-11,
+    2.495909531710269e-16,
+    1.2030463650217132e-15,
+    9.309652896235189e-18,
+    4.803066097632567e-14
+  ],
+  "origin": {
+    "cycle_zero_review": {
+      "bytes": 1811,
+      "sha256": "5c0b5a0a0c3c2b1c5892cf495824de38d4f3370f9016a7e4038dbb9af9681b8c"
+    },
+    "selection": {
+      "build": {
+        "bytes": 1702,
+        "sha256": "c2e3cee3bf3bc98b44931b59b89ed52b0f1ebb28fd7d1f28190700a689a975bc"
+      },
+      "build_workflow": "7ddfa843-1f55-4dc0-aa9c-5efd3a1224fa",
+      "calibration": false,
+      "cfl_number": "0.25",
+      "comparison_workflow": "3d417967-e013-4dd1-9f47-fa150a48da72",
+      "extension": {
+        "bytes": 1434,
+        "sha256": "504e774b96706dc0903f48e94bd80da4bc35c4208e7796367bd4d02259ad702e"
+      },
+      "fixture": "periodic-orszag-tang-v1",
+      "flux": "hlld",
+      "input": {
+        "bytes": 462,
+        "sha256": "a71ad8713dee9b2bc98ea4e653697e7538e71a6bd3ffdf6dc1e09ede6736e5bf"
+      },
+      "n": 128,
+      "profile": "vortex128-spatial",
+      "seconds": 5400,
+      "source": "d8f140088deee19394a97c0f863e91ce1319f1c3",
+      "target_time": "1",
+      "xorder": 2
+    },
+    "table": {
+      "bytes": 691011850,
+      "sha256": "fde951b3ad0d5c0c1b174c52e4e1bc299367d26fde6c00536bc0bcea4f60a1b6"
+    },
+    "workflow": "slurm/575/cycle-zero"
+  },
+  "passed": true,
+  "physical_C03": false,
+  "schema": "openmhd-c03-ct-workspace-review-v1",
+  "tables": {
+    "endpoint": {
+      "compressed_table": {
+        "bytes": 236834132,
+        "sha256": "c960f3a67b4b7b695e56ee662b92e02a9d629c95c34ee9e7dddee1bb38703485"
+      }
+    },
+    "initial": {
+      "compressed_table": {
+        "bytes": 54353546,
+        "sha256": "4072cc31bd1374a8ede5ab2b8a2adce11f874d8edafb4e02c77a0f92c72f6932"
+      }
+    }
+  },
+  "time": 1.0
+}

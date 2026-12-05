@@ -387,6 +387,19 @@ for the magnetic vector. The independently recovered maximum
 normalized material drift of the half-CFL run was `6.79e-14`.
 [Endpoint diagnostics and common-grid comparison](../../../tests/reference/m2c_c03_initial/ct-blast64-half-cfl-wheel-20261205/verification.json)
 
+The $128^3$ vortex reference, job 575, reached `t=1` in 1,467
+cycles. Its comparison with the $64^3$ reference at the same CFL
+number completed under job 577. The maximum normalized material drift
+of the $128^3$ run was $2.32\times10^{-11}$. The absolute L1 changes
+on the two common grids were:
+
+| Comparison grid | Density | Pressure | Magnetic vector |
+| --- | ---: | ---: | ---: |
+| $8^3$ | 0.00890 | 0.01063 | 0.03408 |
+| $16^3$ | 0.01192 | 0.01398 | 0.05302 |
+
+[Endpoint diagnostics, spectra and common-grid comparison](../../../tests/reference/m2c_c03_initial/ct-vortex128-spatial-wheel-20261205/verification.json)
+
 C03 physical release follows C02 and B01. It requires a pinned
 independent constrained-transport reference with matched initial data,
 a refinement uncertainty study and frozen tolerances before the
