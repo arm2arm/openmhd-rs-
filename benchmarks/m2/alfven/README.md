@@ -1681,6 +1681,15 @@ artifacts on the shared volume. The job was queued at the recorded
 submission check.
 [Staged input, preflight and job receipt](../../../tests/reference/m2c_oblique_wave/c02-slurm-standing-window4-lnnew26-20261204/verification.json)
 
+Job 492 completed the fourth standing window at event level eight.
+The independent replay covered 258 accepted intervals through `T/32`
+and all 3,099 required face samples. The maximum replayed face-exchange
+error was $4.15\times10^{-16}$. The 514- and 1,026-interval runs use the
+same reviewed third-window checkpoint and original executable.
+The adjacent comparisons are scheduled after their respective runs
+complete, using the reviewed compact face records.
+[Results and Slurm dependencies](../../../tests/reference/m2c_oblique_wave/c02-slurm-standing-window4-lnnew26-20261204/follow-up.json) · [Pair reader](slurm_checkpoint_window_pair.py)
+
 ### Measuring an evolved wave on its final mesh
 
 The full-period comparison reads both endpoint snapshots and every predictor and corrector from the native run. It checks the accepted timesteps, follows each persistent generator through its periodic crossings, and reconstructs the final Voronoi cells from the exported binary64 positions. The original bins still cover the box when the evolved sites leave some bins empty. The farthest corner of each original bin bounds the distance to its assigned evolved site. A common translation keeps this bound tight for rigid motion. The comparison checks cell volumes, centroids, outward polygon vertices and both incidences of each shared face. [Endpoint geometry](jitter_geometry.py) · [Evolution comparison](review_evolution.py)
