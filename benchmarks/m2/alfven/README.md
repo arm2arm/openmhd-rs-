@@ -1999,6 +1999,14 @@ partition differed. These records bound the onset of the error and
 leave the cause of the earlier magnetic growth open.
 [Exact failed comparison, clock and state observations](../../../tests/reference/m2c_oblique_wave/c02-b01-standing-window2-moderate-boost-failure-20261205/verification.json)
 
+The original larger boost `(10, 7, -3)` completed independent review
+over 261 intervals. Its matching-time magnetic L1 difference reached
+$2.18592\times10^{-8}$ against the same $10^{-8}$ limit. The geometry
+difference was $2.00\times10^{-15}$ and the measured scaled mean-field
+difference was zero. Controller 559 recorded both failed second-window
+boost comparisons and ended before releasing the third window.
+[Both original second-window boost comparisons](../../../tests/reference/m2c_oblique_wave/c02-b01-original-standing-second-window-pairs-20261205/verification.json)
+
 A read-only replay of both complete native traces located the first
 standing-wave boost failure at interval 119, tick 487424. The magnetic
 difference there was $1.00154\times10^{-8}$ of the wave amplitude.

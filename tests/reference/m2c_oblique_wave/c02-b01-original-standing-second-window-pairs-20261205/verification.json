@@ -1,0 +1,41 @@
+{
+  "accepted": false,
+  "comparison_file": {
+    "bytes": 16486,
+    "sha256": "404151013e127ba3dc330a0b80b0c5667a3c5341d0deba75886feb5349753a36"
+  },
+  "comparisons": [
+    {
+      "boost": [
+        2.0,
+        -1.0,
+        0.5
+      ],
+      "geometry": 2.2204460519942253e-15,
+      "intervals": [
+        258,
+        258
+      ],
+      "magnetic": 2.1222618873543396e-08,
+      "max_normalized_L1": 2.1222618873543396e-08
+    },
+    {
+      "boost": [
+        10.0,
+        7.0,
+        -3.0
+      ],
+      "geometry": 1.998401446794808e-15,
+      "intervals": [
+        258,
+        261
+      ],
+      "magnetic": 2.1859170679132394e-08,
+      "max_normalized_L1": 2.1859170679132394e-08
+    }
+  ],
+  "controller": "559",
+  "controller_returncode": 1,
+  "phase": "standing through T/64",
+  "schema": "m2c-b01-original-standing-second-window-both-pairs-v1"
+}
