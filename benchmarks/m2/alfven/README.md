@@ -1879,6 +1879,26 @@ the corresponding reviewed native runs. The superseded allocations had
 zero runtime.
 [Passing lower comparison and verified Slurm release](../../../tests/reference/m2c_oblique_wave/c02-slurm-accelerated-ladders-20261205/verification.json)
 
+### Constant gauge and harmonic field under rigid boosts
+
+The guide-field contribution to the spatially constant gauge offset
+evolves as
+$g_{k+1}=g_k+\Delta t_k(u_{\mathrm{ref}}\times B_0)$.
+The independent audit takes the header velocity and guide field, then
+reproduces each binary64 multiply and add by rounding the exact
+rational result. Both Heun samples must contain the same once-advanced
+offset. The reader also rechecks the mean field and the timestep
+sequence through the complete authenticated trace.
+
+The archived jittered rigid standing wave and its two boosts passed
+all 768 stage checks at $8^3$. The maximum difference from the
+exact-time constant-gauge expression was $4.87\times10^{-15}$.
+The maximum normalized mean drift was $2.32\times10^{-15}$ against
+$10^{-9}$. Altering one gauge word or one mean-field word separately
+caused the corresponding stage check to fail before the final trace
+hash check.
+[Three original runs, exact replay and two rejection controls](../../../tests/reference/m2c_oblique_wave/c02-rigid-standing-gauge-audit-20261206/verification.json)
+
 ### Sharing geometry across checkpoint reviews
 
 The fourth standing-wave refinements had identical generator and winding

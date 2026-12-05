@@ -1,0 +1,193 @@
+{
+  "checked_stage_count": 768,
+  "controls": {
+    "rejected_mean": true,
+    "rejected_offset": true
+  },
+  "inputs": {
+    "bytes": 2564,
+    "sha256": "6d51d48b932edaedbc6f97891b1c11f90cc43788110f105d7043da760355b531"
+  },
+  "original_verification": {
+    "bytes": 5357,
+    "sha256": "6bd70cd21da047da64736c5d745d13a62ece8b5fcadc5e2959cac68725c34cf7"
+  },
+  "reports": {
+    "base": {
+      "accepted_steps": 128,
+      "case": {
+        "args": [
+          "evolve-compact-cell-averages-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128"
+        ],
+        "binary": "82ea9fb1e34e256554d57cf9270362b20bf7f6708f8d62f9c8c7dbac7f735075",
+        "build": "b6fb6e63-fb41-4225-bc76-1d45e5bd9fef",
+        "cap_count": 128,
+        "catalog_receipt_sha256": "3430f77c3467b9b1110758646c3f663bdd607b72c2adfd11e8231dc5920829d5",
+        "catalog_sha256": "7a916a07e55bb0ed15c0473c299dc97f327ca9d0d5da3aad7df04a0e66c2630e",
+        "face_reconstruction": "compact-cell-averages-v1",
+        "memory": "16Gi",
+        "mesh": "jitter",
+        "motion": "rigid",
+        "n": 8,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "3398813e4ec8d98241373a8208bdba098710d50e",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "checked_stages": 256,
+      "final_offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guide_field": [
+        0.2672612419124244,
+        0.5345224838248488,
+        0.8017837257372732
+      ],
+      "max_absolute_offset_roundoff": 0.0,
+      "max_normalized_mean_drift": 2.1314094949484923e-15,
+      "native_sha256": "e03e690bc75fd48aa5c1e53a96631d486ea2a4f96f1f426cc5729f5518a75534",
+      "offset_rate": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "passed": true,
+      "reference_velocity": [
+        0.2672612419124244,
+        0.5345224838248488,
+        0.8017837257372732
+      ],
+      "schema": "m2c-c02-constant-gauge-audit-v1"
+    },
+    "boost-1": {
+      "accepted_steps": 128,
+      "case": {
+        "args": [
+          "evolve-compact-cell-averages-boost-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128",
+          "1"
+        ],
+        "binary": "82ea9fb1e34e256554d57cf9270362b20bf7f6708f8d62f9c8c7dbac7f735075",
+        "boost": 1,
+        "build": "b6fb6e63-fb41-4225-bc76-1d45e5bd9fef",
+        "cap_count": 128,
+        "catalog_receipt_sha256": "3430f77c3467b9b1110758646c3f663bdd607b72c2adfd11e8231dc5920829d5",
+        "catalog_sha256": "7a916a07e55bb0ed15c0473c299dc97f327ca9d0d5da3aad7df04a0e66c2630e",
+        "face_reconstruction": "compact-cell-averages-v1",
+        "memory": "16Gi",
+        "mesh": "jitter",
+        "motion": "rigid",
+        "n": 8,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "3398813e4ec8d98241373a8208bdba098710d50e",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "checked_stages": 256,
+      "final_offset": [
+        -0.2857142857142849,
+        -0.3928571428571432,
+        0.357142857142856
+      ],
+      "guide_field": [
+        0.2672612419124244,
+        0.5345224838248488,
+        0.8017837257372732
+      ],
+      "max_absolute_offset_roundoff": 8.533538036539346e-16,
+      "max_normalized_mean_drift": 1.842753010682924e-15,
+      "native_sha256": "e84bf9f2648ebfe3abe3ea6952a0adb58b08555f778cd93011fdfa8963de8aa9",
+      "offset_rate": [
+        -1.0690449676496976,
+        -1.469936830518334,
+        1.3363062095621219
+      ],
+      "passed": true,
+      "reference_velocity": [
+        2.2672612419124243,
+        -0.4654775161751512,
+        1.3017837257372733
+      ],
+      "schema": "m2c-c02-constant-gauge-audit-v1"
+    },
+    "boost-2": {
+      "accepted_steps": 128,
+      "case": {
+        "args": [
+          "evolve-compact-cell-averages-boost-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128",
+          "2"
+        ],
+        "binary": "82ea9fb1e34e256554d57cf9270362b20bf7f6708f8d62f9c8c7dbac7f735075",
+        "boost": 2,
+        "build": "b6fb6e63-fb41-4225-bc76-1d45e5bd9fef",
+        "cap_count": 128,
+        "catalog_receipt_sha256": "3430f77c3467b9b1110758646c3f663bdd607b72c2adfd11e8231dc5920829d5",
+        "catalog_sha256": "7a916a07e55bb0ed15c0473c299dc97f327ca9d0d5da3aad7df04a0e66c2630e",
+        "face_reconstruction": "compact-cell-averages-v1",
+        "memory": "16Gi",
+        "mesh": "jitter",
+        "motion": "rigid",
+        "n": 8,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "3398813e4ec8d98241373a8208bdba098710d50e",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "checked_stages": 256,
+      "final_offset": [
+        1.9285714285714213,
+        -2.357142857142853,
+        0.9285714285714286
+      ],
+      "guide_field": [
+        0.2672612419124244,
+        0.5345224838248488,
+        0.8017837257372732
+      ],
+      "max_absolute_offset_roundoff": 4.8685210395264826e-15,
+      "max_normalized_mean_drift": 2.3172659554551233e-15,
+      "native_sha256": "c9d4fd0862af4db834597973edea8dcd143f782e1d400abaa6a748fc706b49d0",
+      "offset_rate": [
+        7.216053531635459,
+        -8.819620983110006,
+        3.474396144861517
+      ],
+      "passed": true,
+      "reference_velocity": [
+        10.267261241912424,
+        7.534522483824849,
+        -2.1982162742627267
+      ],
+      "schema": "m2c-c02-constant-gauge-audit-v1"
+    }
+  },
+  "reviewer": {
+    "bytes": 4133,
+    "sha256": "8b770e3c78e152593d9af6cceb0f6668c7afe337457beed7baabd29b09217f2d"
+  },
+  "runner": {
+    "bytes": 2081,
+    "sha256": "c48175b8335d1488c21100dfcbbb4d72d9f0feb6c96d4110e7b9100c77ff7678"
+  },
+  "seconds": 0.37118848803220317,
+  "whole_M2c": false
+}
