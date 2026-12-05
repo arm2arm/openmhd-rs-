@@ -1790,8 +1790,11 @@ The maximum scaled face-exchange error was $4.15\times10^{-16}$.
 The travelling recovery job 490 independently reviewed the original
 finest third-window run through `3T/128`. It covered 1,026 accepted
 intervals and the same number of required samples, with a maximum
-scaled face-exchange error of $4.15\times10^{-16}$. Job 491 compares
-that replay with the 514-interval third-window endpoint.
+scaled face-exchange error of $4.15\times10^{-16}$. Job 491 passed the
+comparison with the 514-interval third-window endpoint. Across 3,189,555
+face/time bins, the largest normalized physical exchange difference
+including the clock bound was $6.03\times10^{-7}$, with the final state
+comparison also passing.
 
 The checkpoint launcher now checks the reducer's exact JSON encoding of
 the tolerance, `"1/10000"`. The historical preflight accepted a retained
@@ -1805,7 +1808,8 @@ level-ten checkpoint. Its three dependent refinements use eight review
 workers and the original four-thread native executable. Their adjacent
 pair reductions require successful completion of the relevant runs.
 The launch preflight recreated the three historical standing cases
-and verified their loader. The travelling refinements await job 491.
+and verified their loader. Job 581 completed and prepared all three
+travelling refinements from the certified third-window checkpoint.
 [Reviewed checkpoints and scheduler receipts](../../../tests/reference/m2c_oblique_wave/c02-slurm-checkpoint-handoffs-20261205/verification.json)
 
 Standing job 547 passed the fourth-window comparison from 258 to 514
@@ -1824,6 +1828,23 @@ certified event schedule. The historical control recovered the original
 the corresponding reviewed native runs. The superseded allocations had
 zero runtime.
 [Passing lower comparison and verified Slurm release](../../../tests/reference/m2c_oblique_wave/c02-slurm-accelerated-ladders-20261205/verification.json)
+
+### Sharing geometry across checkpoint reviews
+
+The fourth standing-wave refinements had identical generator and winding
+words for all 512 cells at the nine common timestamps sampled. The grouped
+reader checks each trace's prescribed motion, then builds a single exact
+reference for snapshots with the same original catalog, positions and
+periodic winding. Each solution has its own field, gas, oriented-face,
+exchange and raw-trace checks.
+
+At common tick 4,096 the cell states differed in both retained solutions.
+Both grouped reports matched the separate reports byte for byte. Flipping
+a native polygon sign in one solution still failed that solution's
+orientation check. Median review time for the two snapshots fell from
+10.34 to 5.25 seconds with four workers. Job 599 is queued to compare the
+entire two archived windows with their previous reports and compact records.
+[Grouped snapshot measurements and travelling gate receipt](../../../tests/reference/m2c_oblique_wave/c02-grouped-checkpoint-review-20261205/verification.json)
 
 ### Measuring an evolved wave on its final mesh
 

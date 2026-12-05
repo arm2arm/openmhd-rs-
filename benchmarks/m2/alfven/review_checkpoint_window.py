@@ -19,7 +19,7 @@ from oblique_wave import AMPLITUDE, END, GAMMA, GUIDE
 from review_evolution import RawLines, initial_scales
 from review_initial import BUDGET_LIMIT, LOCAL_LIMIT, maximum, number, require
 from review_metric_event_step import event_stage_pair
-from review_metric_event_window import face_key, measure_snapshot, snapshot_bytes, verify_ledger
+from review_metric_event_window import SnapshotRequest, face_key, measure_snapshot_group, snapshot_bytes, verify_ledger
 
 
 SCHEMA = "m2c-oblique-metric-checkpoint-review-v1"
@@ -227,7 +227,7 @@ def previous_state(checkpoint, review, case):
     return baseline
 
 
-def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=None, *, pair_writer=None):
+def checkpoint_snapshots(stream, native, catalog, checkpoint, parent=None, prior=None, *, pair_writer=None):
     case = native["case"]
     wave, n, level = case["wave"], case["n"], case["event_level"]
     first = parent is None
@@ -235,7 +235,7 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
     threads = str(8 if n == 64 else 4).encode()
     require(wave in ("standing", "travelling") and n in SIZES and str(case["threads"]).encode() == threads
             and case["mesh"] in SHAPES and case["motion"] == "deforming"
-            and case["cap_count"] in (16 * n, 32 * n) and level in LEVELS and type(workers) is int and 1 <= workers <= 8
+            and case["cap_count"] in (16 * n, 32 * n) and level in LEVELS
             and type(case["window"]) is int and (case["window"] == 1 if first else case["window"] > 1)
             and case["args"] == [mode, wave, "catalog.txt", threads.decode(), str(case["cap_count"]), str(level)]
                 + ([] if first else ["parent.bin"]) + ["checkpoint.bin"]
@@ -279,9 +279,8 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
     schedule = read_schedule(stream, case, origin, start, parent_sha)
     scales = None if baseline is None else initial_scales(baseline)
     parallel = int(wave == "standing")
-    args = (origin, velocity)
-    initial, areas, baseline, scales = measure_snapshot(
-        before, *args, 0, start, parallel, workers, baseline, scales, n=n, anchor=(points, winding, Fraction(0)),
+    initial, areas, baseline, scales = yield SnapshotRequest(
+        before, origin, velocity, 0, start, parallel, baseline, scales, n, (points, winding, Fraction(0)),
     )
     for state in states:
         require(all(abs(a - b) <= BUDGET_LIMIT * scale for a, b, scale in zip(state["initial_gas"], baseline, scales)),
@@ -294,8 +293,8 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
         stages = event_stage_pair([stream.line().split(), stream.line().split()])
         rows = [stream.line().split() for _ in range(stages["corrector"]["faces"])]
         after = snapshot_bytes(stream, index, len(origin), time)
-        current, new_areas, _, _ = measure_snapshot(
-            after, *args, index, time, parallel, workers, baseline, scales, n=n, anchor=(points, winding, elapsed),
+        current, new_areas, _, _ = yield SnapshotRequest(
+            after, origin, velocity, index, time, parallel, baseline, scales, n, (points, winding, elapsed),
         )
         required = tuple(schedule["required"].get(t, set()) for t in (tick, last))
         physical = verify_ledger(rows, before, after, (areas, new_areas), dt, scales, stages, current, required)
@@ -327,6 +326,29 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
                 max_face_exchange_error=max(p["ledger"]["exchange_error"] for p in ledgers),
                 max_relative_volume_error=max(max(p["ledger"]["relative_volume_error"]) for p in ledgers),
                 max_normalized_cell_gas_error=max(p["ledger"]["normalized_cell_gas_error"] for p in ledgers))
+
+
+def measure_checkpoint_group(streams, workers):
+    """Measure checkpoint streams in time order while keeping each ledger independent."""
+    require(type(workers) is int and 1 <= workers <= 8, "registered checkpoint review workers")
+    pending = {index: next(stream) for index, stream in enumerate(streams)}
+    reports = [None] * len(streams)
+    while pending:
+        time = min(request.time for request in pending.values())
+        ready = [index for index, request in pending.items() if request.time == time]
+        measured = measure_snapshot_group([pending[index] for index in ready], workers)
+        for index, result in zip(ready, measured):
+            try:
+                pending[index] = streams[index].send(result)
+            except StopIteration as finished:
+                reports[index] = finished.value
+                del pending[index]
+    return reports
+
+
+def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=None, *, pair_writer=None):
+    requests = checkpoint_snapshots(stream, native, catalog, checkpoint, parent, prior, pair_writer=pair_writer)
+    return measure_checkpoint_group([requests], workers)[0]
 
 
 def main():

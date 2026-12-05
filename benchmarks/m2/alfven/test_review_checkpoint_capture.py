@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from evolution_inputs import sha
-from review_checkpoint_capture import PART_BYTES, main, split_pair_records
+from review_checkpoint_capture import PART_BYTES, main, main_group, split_pair_records
 
 
 def write(path, body):
@@ -15,6 +15,21 @@ def write(path, body):
 
 
 class CheckpointCaptureReviewTests(unittest.TestCase):
+    def test_group_rejects_mismatched_review_allocations_before_creating_records(self):
+        with TemporaryDirectory() as directory:
+            roots = [Path(directory) / level for level in ("coarse", "fine")]
+            for root, workers in zip(roots, (4, 8)):
+                root.mkdir()
+                write(root / "review-plan.json", dict(workers=workers, readers={}))
+            self.assertEqual(main_group(roots), 1)
+            for root in roots:
+                report = json.loads((root / "review.json").read_bytes())
+                self.assertIs(report["passed"], False)
+                self.assertEqual(report["error"], "same pinned reviewer and review allocation")
+                self.assertEqual(json.loads((root / "pair-parts.json").read_bytes()),
+                                 dict(pair_records=None, parts=[]))
+                self.assertFalse((root / "pair-records.gz").exists())
+
     def test_exact_compact_parts_preserve_record_inventory(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
