@@ -136,6 +136,25 @@ class WindowReviewTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "checkpoint wave, catalog and cap"):
             read_checkpoint(wrong_scope, resolved_case)
 
+        limiters_domain = b"m2c-oblique-metric-split-resolved-limiters-window-v1"
+        begin = "metric-event-split-resolved-limiters-checkpoint"
+        resume = "metric-event-split-resolved-limiters-resume"
+        limiters_case = dict(case, args=[begin, *case["args"][1:]])
+        limiters = envelope(translation, case_identity(limiters_domain), limiters_domain, 0x4D3243330000000E)
+        next_case = dict(limiters_case, window=2, args=[resume, *case["args"][1:]])
+        first = read_checkpoint(limiters, limiters_case)
+        self.assertEqual(read_checkpoint(limiters, next_case), first)
+        with self.assertRaisesRegex(ValueError, "sealed metric checkpoint"):
+            read_checkpoint(limiters, resolved_case)
+        with self.assertRaisesRegex(ValueError, "sealed metric checkpoint"):
+            read_checkpoint(resolved, next_case)
+        review = dict(schema="m2c-oblique-metric-checkpoint-review-v1", passed=True,
+                      case=limiters_case, checkpoint=first, final=dict(time=time),
+                      initial_gas=first["initial_gas"])
+        self.assertEqual(previous_state(first, review, next_case), first["initial_gas"])
+        with self.assertRaisesRegex(ValueError, "same resolved-face parent profile"):
+            previous_state(first, dict(review, case=resolved_case), next_case)
+
     def test_midperiod_clock_checks_absolute_time_and_compulsory_face(self):
         start, cap = .125, END / 128
         case = dict(window=2, cap_count=128)

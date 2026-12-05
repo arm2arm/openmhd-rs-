@@ -93,8 +93,8 @@ class BoostPairTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "same split B01 profile"):
             deforming_pair(split(base, 0), split(boost, 2, resolved))
 
-        def resume(report, index, parent, endpoint_sha):
-            args = ["metric-event-split-resolved-face-resume", "standing", "catalog.txt",
+        def resume(report, index, parent, endpoint_sha, mode="metric-event-split-resolved-face-resume"):
+            args = [mode, "standing", "catalog.txt",
                     "4", "128", "8", str(index), "parent.bin", "checkpoint.bin"]
             return dict(
                 report,
@@ -112,6 +112,12 @@ class BoostPairTests(unittest.TestCase):
         self.assertTrue(paired["passed"])
         self.assertEqual([row["time"] for row in paired["snapshots"]], [stop, 2 * stop])
         self.assertEqual(paired["parent_sha256"], ["a" * 64, "c" * 64])
+        limiters_mode = "metric-event-split-resolved-limiters-resume"
+        limiters_base = resume(base, 0, "a" * 64, "b" * 64, limiters_mode)
+        limiters_boost = resume(boost, 2, "c" * 64, "d" * 64, limiters_mode)
+        self.assertEqual(deforming_pair(limiters_base, limiters_boost), paired)
+        with self.assertRaisesRegex(ValueError, "same split B01 profile"):
+            deforming_pair(limiters_base, resumed_boost)
         slurm_base = dict(resumed_base, workflow="slurm/910001")
         slurm_boost = dict(resumed_boost, workflow="slurm/910009")
         slurm_pair = deforming_pair(slurm_base, slurm_boost)

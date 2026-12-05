@@ -5,9 +5,10 @@ import unittest
 from unittest.mock import patch
 from uuid import NAMESPACE_URL, uuid5
 
-from evolution_inputs import RESOLVED_FACE_CHECKPOINT_MODE, RESOLVED_FACE_RESUME_MODE, sha
+from evolution_inputs import (RESOLVED_FACE_CHECKPOINT_MODE, RESOLVED_LIMITERS_CHECKPOINT_MODE,
+                              RESOLVED_WINDOW_MODES, sha)
 from oblique_wave import END
-from review_b01_period import CAP, MANIFEST, WAVES, measure
+from review_b01_period import CAP, LIMITERS_MANIFEST, LIMITERS_SCHEMA, MANIFEST, WAVES, measure
 
 
 def store(root, path, report):
@@ -16,8 +17,9 @@ def store(root, path, report):
     return dict(path=path, bytes=len(raw), sha256=sha(raw))
 
 
-def campaign(root, windows=None, *, slurm=False):
-    manifest = dict(schema=MANIFEST, waves={})
+def campaign(root, windows=None, *, slurm=False, profile=MANIFEST):
+    manifest = dict(schema=profile, waves={})
+    first_mode = RESOLVED_LIMITERS_CHECKPOINT_MODE if profile == LIMITERS_MANIFEST else RESOLVED_FACE_CHECKPOINT_MODE
     for wave_index, wave in enumerate(WAVES):
         rows = manifest["waves"][wave] = []
         previous = [None] * 3
@@ -31,7 +33,7 @@ def campaign(root, windows=None, *, slurm=False):
             for boost, parent in enumerate(previous):
                 name = f"{wave}-{index}-{boost}"
                 totals = [1., float(boost), 0., 0., 1.]
-                mode = RESOLVED_FACE_CHECKPOINT_MODE if parent is None else RESOLVED_FACE_RESUME_MODE
+                mode = first_mode if parent is None else RESOLVED_WINDOW_MODES[first_mode]
                 digest = None if parent is None else parent["state"]
                 case = dict(wave=wave, mesh="regular", motion="deforming", n=8, threads=4,
                             cap_count=CAP, event_level=8, window=index, boost=boost, args=[mode],
@@ -68,6 +70,18 @@ def measured_pair(_base, boosted):
 
 
 class B01PeriodTests(unittest.TestCase):
+    @patch("review_b01_period.deforming_pair", side_effect=measured_pair)
+    def test_limiters_period_keeps_its_own_checkpoint_chain(self, _compare):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            manifest = campaign(root, windows=2, slurm=True, profile=LIMITERS_MANIFEST)
+            result = measure(root, manifest)
+            self.assertEqual(result["schema"], LIMITERS_SCHEMA)
+            self.assertEqual(result["native_windows"], 12)
+            self.assertFalse(result["passed"])
+            with self.assertRaisesRegex(ValueError, "registered resolved-face wave"):
+                measure(root, dict(manifest, schema=MANIFEST))
+
     @patch("review_b01_period.deforming_pair", side_effect=measured_pair)
     def test_exact_period_requires_all_windows_and_both_boosts(self, compare):
         with tempfile.TemporaryDirectory() as temp:

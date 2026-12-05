@@ -2057,6 +2057,16 @@ Allocation 573 compares the independent reports after all three
 allocations succeed.
 [Build, failed attempt and Slurm release receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-limiters-first-step-20261205/verification.json)
 
+The corresponding `metric-event-split-resolved-limiters-checkpoint`
+and `metric-event-split-resolved-limiters-resume` commands write and
+read level-eight windows. Their metadata binds the limiter profile,
+wave, catalog, cap and frame to the checkpoint. The two-window
+standing comparison uses the same three frames and the original
+thresholds from the failed run. It starts fresh and releases the
+second window only after all three independently reviewed endpoints
+and both boost comparisons pass through `T/128`. The next gate
+repeats those checks through `T/64`.
+
 A new B01 controller can request eight independent review workers with
 `--review-workers 8`. Its source manifest includes the worker pool, checkpoint
 reader, Slurm wrapper and batch launcher. The native run uses four

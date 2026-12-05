@@ -14,7 +14,8 @@ import struct
 from uuid import UUID
 
 from checkpoint_pair_data import PairWriter
-from evolution_inputs import (RESOLVED_FACE_CHECKPOINT_MODE, RESOLVED_FACE_RESUME_MODE, SHAPES, SIZES, SPLIT_CHECKPOINT_PROFILES,
+from evolution_inputs import (RESOLVED_FACE_CHECKPOINT_MODE, RESOLVED_LIMITERS_CHECKPOINT_MODE,
+                              RESOLVED_RESUME_PARENTS, SHAPES, SIZES, SPLIT_CHECKPOINT_PROFILES,
                               boost_velocity, catalog_rows, sha, split_checkpoint_translation, velocity_words)
 from oblique_wave import AMPLITUDE, END, GAMMA, GUIDE
 from review_evolution import RawLines, initial_scales
@@ -31,6 +32,12 @@ SPLIT_FORMAT = 0x4D3243330000000C
 SPLIT_CHECKPOINT_DOMAIN = b"m2c-oblique-metric-split-boost-window-v1"
 RESOLVED_FACE_FORMAT = 0x4D3243330000000D
 RESOLVED_FACE_CHECKPOINT_DOMAIN = b"m2c-oblique-metric-split-resolved-face-window-v1"
+RESOLVED_LIMITERS_FORMAT = 0x4D3243330000000E
+RESOLVED_LIMITERS_CHECKPOINT_DOMAIN = b"m2c-oblique-metric-split-resolved-limiters-window-v1"
+RESOLVED_FORMATS = {
+    RESOLVED_FACE_CHECKPOINT_MODE: (RESOLVED_FACE_FORMAT, RESOLVED_FACE_CHECKPOINT_DOMAIN),
+    RESOLVED_LIMITERS_CHECKPOINT_MODE: (RESOLVED_LIMITERS_FORMAT, RESOLVED_LIMITERS_CHECKPOINT_DOMAIN),
+}
 LEVELS = (8, 9, 10)
 
 
@@ -55,10 +62,11 @@ def read_checkpoint(body, case):
     split = split_checkpoint_translation(case)
     if split is None:
         format_word, domain = FORMAT, CHECKPOINT_DOMAIN
-    elif case["args"][0] in (RESOLVED_FACE_CHECKPOINT_MODE, RESOLVED_FACE_RESUME_MODE):
-        format_word, domain = RESOLVED_FACE_FORMAT, RESOLVED_FACE_CHECKPOINT_DOMAIN
     else:
-        format_word, domain = SPLIT_FORMAT, SPLIT_CHECKPOINT_DOMAIN
+        mode = case["args"][0]
+        format_word, domain = RESOLVED_FORMATS.get(
+            RESOLVED_RESUME_PARENTS.get(mode, mode), (SPLIT_FORMAT, SPLIT_CHECKPOINT_DOMAIN)
+        )
     boost = boost_velocity(case) if split is None else split
     require(len(body) >= 64 and body[:16] == b"OPENMHD-RESTART\0"
             and struct.unpack("<QQ", body[16:32]) == (format_word, len(body) - 64)
@@ -234,9 +242,10 @@ def read_interval(row, schedule, level, first):
 def previous_state(checkpoint, review, case):
     old = review["case"]
     parent_level = 10
-    if (case.get("args") or [""])[0] == RESOLVED_FACE_RESUME_MODE:
+    mode = (case.get("args") or [""])[0]
+    if mode in RESOLVED_RESUME_PARENTS:
         parent_level = 8
-        parent_mode = RESOLVED_FACE_CHECKPOINT_MODE if case["window"] == 2 else RESOLVED_FACE_RESUME_MODE
+        parent_mode = RESOLVED_RESUME_PARENTS[mode] if case["window"] == 2 else mode
         require((old.get("args") or [""])[0] == parent_mode and old.get("boost") == case["boost"]
                 and old.get("source") == case["source"], "same resolved-face parent profile, source and boost")
     require(review["schema"] == SCHEMA and review["passed"] is True
@@ -263,7 +272,7 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
     boost = boost_velocity(case) if split is None else split
     if split is not None:
         mode = case["args"][0]
-        require(first == (mode != RESOLVED_FACE_RESUME_MODE), "same split B01 checkpoint lineage")
+        require(first == (mode not in RESOLVED_RESUME_PARENTS), "same split B01 checkpoint lineage")
     elif "boost" in case:
         require(first, "original B01 profile requires a fresh boosted initial state")
         mode = "metric-event-boost-checkpoint"
@@ -391,7 +400,7 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
             [row.decode("ascii") for row in body.splitlines() if row.startswith(b"CELL ")]
             for body in (initial_snapshot, before)
         ]
-    if mode == RESOLVED_FACE_RESUME_MODE:
+    if mode in RESOLVED_RESUME_PARENTS:
         report["initial_snapshot_sha256"] = resumed_snapshot_sha256
     return report
 
@@ -427,7 +436,7 @@ def main():
                          capture_boost_endpoints=args.boost_endpoints)
     if writer is not None:
         report["pair_records"] = writer.identity(args.pair_records, native)
-    if native["case"]["args"][0] == RESOLVED_FACE_RESUME_MODE:
+    if native["case"]["args"][0] in RESOLVED_RESUME_PARENTS:
         report["parent_review_sha256"] = job["parent"]["review"]
     with args.output.open("x") as stream:
         json.dump(dict(schema=SCHEMA, passed=True, whole_C02=False, case=native["case"],

@@ -30,6 +30,8 @@ const METRIC_WINDOW_CHECKPOINT: &str = "m2c-oblique-metric-window-v1";
 const SPLIT_METRIC_WINDOW_CHECKPOINT: &str = "m2c-oblique-metric-split-boost-window-v1";
 const RESOLVED_FACE_METRIC_WINDOW_CHECKPOINT: &str =
     "m2c-oblique-metric-split-resolved-face-window-v1";
+const RESOLVED_LIMITERS_METRIC_WINDOW_CHECKPOINT: &str =
+    "m2c-oblique-metric-split-resolved-limiters-window-v1";
 const RESIDUAL_SEGMENT_CHECKPOINT: &str = "m2c-oblique-residual-segment-v1";
 
 fn words(out: &mut impl Write, values: impl IntoIterator<Item = f64>) -> io::Result<()> {
@@ -224,10 +226,14 @@ fn restore_window(
     let level = r.u64()?;
     let time = r.float()?;
     r.finish()?;
-    let (parent_level, face) = if tag == RESOLVED_FACE_METRIC_WINDOW_CHECKPOINT {
-        (8, FaceReconstruction3::LimitedLinearResolvedFaces)
-    } else {
-        (10, FaceReconstruction3::LimitedLinear)
+    let (parent_level, face) = match tag {
+        RESOLVED_FACE_METRIC_WINDOW_CHECKPOINT => {
+            (8, FaceReconstruction3::LimitedLinearResolvedFaces)
+        }
+        RESOLVED_LIMITERS_METRIC_WINDOW_CHECKPOINT => {
+            (8, FaceReconstruction3::LimitedLinearResolvedLimiters)
+        }
+        _ => (10, FaceReconstruction3::LimitedLinear),
     };
     if window == 0
         || level != parent_level
@@ -581,18 +587,21 @@ fn metric_event(
             "m2c-oblique-shared-face-cubic-event-step-v1"
         }
     } else if translation.is_some() {
-        if sim.face_reconstruction() == FaceReconstruction3::LimitedLinearResolvedLimiters {
-            "m2c-oblique-metric-split-resolved-limiters-step-v1"
-        } else if sim.face_reconstruction() == FaceReconstruction3::LimitedLinearResolvedFaces {
-            if checkpoint.is_some() {
+        match (sim.face_reconstruction(), checkpoint.is_some()) {
+            (FaceReconstruction3::LimitedLinearResolvedLimiters, true) => {
+                "m2c-oblique-metric-split-resolved-limiters-checkpoint-v1"
+            }
+            (FaceReconstruction3::LimitedLinearResolvedLimiters, false) => {
+                "m2c-oblique-metric-split-resolved-limiters-step-v1"
+            }
+            (FaceReconstruction3::LimitedLinearResolvedFaces, true) => {
                 "m2c-oblique-metric-split-resolved-face-checkpoint-v1"
-            } else {
+            }
+            (FaceReconstruction3::LimitedLinearResolvedFaces, false) => {
                 "m2c-oblique-metric-split-resolved-face-step-v1"
             }
-        } else if checkpoint.is_some() {
-            "m2c-oblique-metric-split-boost-checkpoint-v1"
-        } else {
-            "m2c-oblique-metric-split-boost-step-v1"
+            (_, true) => "m2c-oblique-metric-split-boost-checkpoint-v1",
+            (_, false) => "m2c-oblique-metric-split-boost-step-v1",
         }
     } else if checkpoint.is_some() {
         "m2c-oblique-metric-event-checkpoint-v1"
@@ -1140,12 +1149,15 @@ fn run(
         output,
     } = selection
     {
-        let tag = if face == FaceReconstruction3::LimitedLinearResolvedFaces {
-            RESOLVED_FACE_METRIC_WINDOW_CHECKPOINT
-        } else if split {
-            SPLIT_METRIC_WINDOW_CHECKPOINT
-        } else {
-            METRIC_WINDOW_CHECKPOINT
+        let tag = match face {
+            FaceReconstruction3::LimitedLinearResolvedFaces => {
+                RESOLVED_FACE_METRIC_WINDOW_CHECKPOINT
+            }
+            FaceReconstruction3::LimitedLinearResolvedLimiters => {
+                RESOLVED_LIMITERS_METRIC_WINDOW_CHECKPOINT
+            }
+            _ if split => SPLIT_METRIC_WINDOW_CHECKPOINT,
+            _ => METRIC_WINDOW_CHECKPOINT,
         };
         let mut case = checkpoint_identity(tag, wave, cap, &catalog_text);
         if split || boost != [0.; 3] {
@@ -1532,15 +1544,25 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, Selection::MetricSplitBoostStep(cap, level, split_boost(boost)?, face))
             }
             [mode, wave, catalog, threads, count, level, boost, output]
-                if matches!(mode.as_str(), "metric-event-boost-checkpoint" | "metric-event-split-boost-checkpoint" | "metric-event-split-resolved-face-checkpoint") =>
+                if matches!(
+                    mode.as_str(),
+                    "metric-event-boost-checkpoint" | "metric-event-split-boost-checkpoint"
+                        | "metric-event-split-resolved-face-checkpoint"
+                        | "metric-event-split-resolved-limiters-checkpoint"
+                ) =>
             {
                 let (cap, level) = metric_window_args(count, level)?;
                 let split = mode != "metric-event-boost-checkpoint";
                 let boost = if split { split_boost(boost)? } else { b01_boost(boost)? };
-                let face = if mode == "metric-event-split-resolved-face-checkpoint" {
-                    FaceReconstruction3::LimitedLinearResolvedFaces
-                } else {
-                    FaceReconstruction3::LimitedLinear
+                let face = match mode.as_str() {
+                    "metric-event-split-resolved-face-checkpoint" => FaceReconstruction3::LimitedLinearResolvedFaces,
+                    "metric-event-split-resolved-limiters-checkpoint" => {
+                        if level != 8 {
+                            return Err("resolved-limiters B01 checkpoint requires level 8".into());
+                        }
+                        FaceReconstruction3::LimitedLinearResolvedLimiters
+                    }
+                    _ => FaceReconstruction3::LimitedLinear,
                 };
                 (wave, catalog, threads, Selection::MetricCheckpoint { cap, level, boost, split, face, from: None, output })
             }
@@ -1552,17 +1574,22 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, checkpoint)
             }
             [mode, wave, catalog, threads, count, level, boost, input, output]
-                if matches!(mode.as_str(), "metric-event-split-boost-resume" | "metric-event-split-resolved-face-resume") =>
+                if matches!(
+                    mode.as_str(),
+                    "metric-event-split-boost-resume"
+                        | "metric-event-split-resolved-face-resume"
+                        | "metric-event-split-resolved-limiters-resume"
+                ) =>
             {
                 let (cap, level) = metric_window_args(count, level)?;
-                let face = if mode == "metric-event-split-resolved-face-resume" {
-                    if level != 8 {
-                        return Err("resolved-face B01 continuation requires level 8".into());
-                    }
-                    FaceReconstruction3::LimitedLinearResolvedFaces
-                } else {
-                    FaceReconstruction3::LimitedLinear
+                let face = match mode.as_str() {
+                    "metric-event-split-resolved-face-resume" => FaceReconstruction3::LimitedLinearResolvedFaces,
+                    "metric-event-split-resolved-limiters-resume" => FaceReconstruction3::LimitedLinearResolvedLimiters,
+                    _ => FaceReconstruction3::LimitedLinear,
                 };
+                if face != FaceReconstruction3::LimitedLinear && level != 8 {
+                    return Err("resolved-face B01 continuation requires level 8".into());
+                }
                 let checkpoint = Selection::MetricCheckpoint {
                     cap, level, boost: split_boost(boost)?, split: true, face, from: Some(input), output,
                 };

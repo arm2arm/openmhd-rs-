@@ -1,11 +1,11 @@
-"""Verify the complete resolved-face deforming B01 Alfvén boost chains."""
+"""Verify the complete deforming B01 Alfvén boost chains by limiter profile."""
 
 import argparse
 import json
 from pathlib import Path
 import re
 
-from evolution_inputs import RESOLVED_FACE_CHECKPOINT_MODE, RESOLVED_FACE_RESUME_MODE, sha
+from evolution_inputs import RESOLVED_FACE_CHECKPOINT_MODE, RESOLVED_LIMITERS_CHECKPOINT_MODE, RESOLVED_WINDOW_MODES, sha
 from initial_geometry import require
 from oblique_wave import END
 from review_boost import checkpoint_workflow_id, deforming_pair
@@ -13,6 +13,8 @@ from review_boost import checkpoint_workflow_id, deforming_pair
 
 MANIFEST = "m2c-b01-resolved-face-period-input-v1"
 SCHEMA = "m2c-b01-resolved-face-deforming-period-v1"
+LIMITERS_MANIFEST = "m2c-b01-resolved-limiters-period-input-v1"
+LIMITERS_SCHEMA = "m2c-b01-resolved-limiters-deforming-period-v1"
 WAVES = ("standing", "travelling")
 CAP = 128
 
@@ -25,9 +27,9 @@ def pinned_review(root, entry):
     return json.loads(raw)
 
 
-def review_frame(report, entry, wave, boost, window, previous):
+def review_frame(report, entry, wave, boost, window, previous, first_mode=RESOLVED_FACE_CHECKPOINT_MODE):
     case = report["case"]
-    mode = RESOLVED_FACE_CHECKPOINT_MODE if window == 1 else RESOLVED_FACE_RESUME_MODE
+    mode = first_mode if window == 1 else RESOLVED_WINDOW_MODES[first_mode]
     require((case["wave"], case["mesh"], case["motion"], case["n"], case["threads"],
              case["cap_count"], case["event_level"], case["window"], case["boost"], case["args"][0])
             == (wave, "regular", "deforming", 8, 4, CAP, 8, window, boost, mode)
@@ -67,8 +69,13 @@ def review_frame(report, entry, wave, boost, window, previous):
 
 
 def measure(root, manifest):
-    require(manifest["schema"] == MANIFEST and set(manifest["waves"]) == set(WAVES),
+    profile = manifest["schema"]
+    require(profile in (MANIFEST, LIMITERS_MANIFEST) and set(manifest["waves"]) == set(WAVES),
             "both registered wave chains")
+    first_mode, schema = (
+        (RESOLVED_LIMITERS_CHECKPOINT_MODE, LIMITERS_SCHEMA) if profile == LIMITERS_MANIFEST
+        else (RESOLVED_FACE_CHECKPOINT_MODE, SCHEMA)
+    )
     family = None
     used = {key: set() for key in ("workflow", "review_sha256", "raw_sha256", "checkpoint_sha256")}
     reduced = {}
@@ -81,7 +88,7 @@ def measure(root, manifest):
             require(isinstance(entries, list) and len(entries) == 3, "base frame and both registered boosts")
             reports = [pinned_review(root, entry) for entry in entries]
             frames = [
-                review_frame(report, entry, wave, boost, window, parent)
+                review_frame(report, entry, wave, boost, window, parent, first_mode)
                 for boost, (report, entry, parent) in enumerate(zip(reports, entries, previous))
             ]
             for report, frame in zip(reports, frames):
@@ -110,7 +117,7 @@ def measure(root, manifest):
         reduced[wave] = dict(last_time=summaries[-1]["end"], windows=summaries)
     complete = all(row["last_time"] == END for row in reduced.values())
     comparisons = [pair for row in reduced.values() for window in row["windows"] for pair in window["comparisons"]]
-    return dict(schema=SCHEMA, **family, waves=reduced, native_windows=len(used["workflow"]),
+    return dict(schema=schema, **family, waves=reduced, native_windows=len(used["workflow"]),
                 pair_comparisons=len(comparisons), complete=complete,
                 passed=complete and all(row["passed"] for row in comparisons),
                 whole_B01=False, whole_C02=False,

@@ -7,7 +7,7 @@ import shutil
 import subprocess
 
 from checkpoint_pair_data import file_pin
-from evolution_inputs import RESOLVED_FACE_RESUME_MODE, require
+from evolution_inputs import RESOLVED_RESUME_PARENTS, RESOLVED_WINDOW_MODES, require
 from oblique_wave import END
 from review_b01_period import WAVES, review_frame
 from review_boost import checkpoint_workflow_id, deforming_pair
@@ -91,9 +91,12 @@ def prepare(previous, wave, destination, *, exact_rounding=False, review_workers
     frames = [closed_frame(previous, label, jobs[label]) for label in labels]
     window = frames[0][2]["case"]["window"]
     reports = [frame[2] for frame in frames]
+    parent_mode = reports[0]["case"]["args"][0]
+    first_mode = RESOLVED_RESUME_PARENTS.get(parent_mode, parent_mode)
+    require(first_mode in RESOLVED_WINDOW_MODES, "registered resolved B01 limiter profile")
     require(len({jobs[label] for label in labels}) == 3, "three distinct native B01 jobs")
     for boost, (_, _, report, verified, parent) in enumerate(frames):
-        review_frame(report, verified["review"], wave, boost, window, parent)
+        review_frame(report, verified["review"], wave, boost, window, parent, first_mode)
     comparisons = [deforming_pair(reports[0], reports[boost]) for boost in (1, 2)]
     end = reports[0]["final"]["time"]
     passed = all(pair["passed"] is True for pair in comparisons)
@@ -109,7 +112,7 @@ def prepare(previous, wave, destination, *, exact_rounding=False, review_workers
     for label, (old, output, report, verified, _) in zip(labels, frames):
         case = dict(report["case"], parent_sha256=verified["checkpoint"]["sha256"], window=window+1)
         boost = case["boost"]
-        case["args"] = [RESOLVED_FACE_RESUME_MODE, wave, "catalog.txt", "4", "128", "8",
+        case["args"] = [RESOLVED_WINDOW_MODES[first_mode], wave, "catalog.txt", "4", "128", "8",
                         str(boost), "parent.bin", "checkpoint.bin"]
         stage = destination / "cases" / label
         inputs = stage / "inputs"

@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 from uuid import UUID
 
-from evolution_inputs import COMPACT_CELL_AVERAGES, RESOLVED_FACE_RESUME_MODE, boost_velocity, split_checkpoint_translation
+from evolution_inputs import COMPACT_CELL_AVERAGES, RESOLVED_RESUME_PARENTS, boost_velocity, split_checkpoint_translation
 from initial_geometry import require
 from oblique_wave import AMPLITUDE, END, PRESSURE, primitive
 from review_evolution import review
@@ -121,7 +121,7 @@ def deforming_pair(baseline, boosted):
     require(old["wave"] in ("standing", "travelling")
             and (old["mesh"], old["motion"], old["n"], old["event_level"], old["cap_count"])
                 == ("regular", "deforming", 8, 8, 128)
-            and type(window) is int and (old_split is not None and old["args"][0] == RESOLVED_FACE_RESUME_MODE
+            and type(window) is int and (old_split is not None and old["args"][0] in RESOLVED_RESUME_PARENTS
                                          if continuing else window == 1)
             and {k: v for k, v in old.items() if k not in frame_fields}
                 == {k: v for k, v in new.items() if k not in frame_fields}
