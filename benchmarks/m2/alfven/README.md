@@ -2101,8 +2101,10 @@ controller compares both complete reports in their JSON representation.
 It reproduced the original values and passed verification on all three
 unchanged window inputs. Slurm accepted recovery controller 604 using
 the archived successful comparison after the original allocation aged
-out of the job table.
-[Original comparison, failed launch and guarded recovery](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-limiters-first-step-result-20261205/verification.json)
+out of the job table. Controller 604 completed and released jobs
+605–607 from the verified inputs. Controller 608 depends on all three
+first-window reviews.
+[First-window launch receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-limiters-first-step-result-20261205/first-window-dispatch.json) · [Original comparison, failed launch and guarded recovery](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-limiters-first-step-result-20261205/verification.json)
 
 A new B01 controller can request eight independent review workers with
 `--review-workers 8`. Its source manifest includes the worker pool, checkpoint
