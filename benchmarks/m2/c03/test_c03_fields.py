@@ -10,7 +10,7 @@ import numpy as np
 
 from reference import pin
 from review_athena_initial import COLUMNS
-from review_c03_fields import analyze, difference, statistics
+from review_c03_fields import analyze, ct_endpoint, difference, statistics
 from review_c03_initial import BLAST
 from voronoi_cartesian_remap import CHANNELS, SCHEMA
 
@@ -68,6 +68,30 @@ class C03FieldTests(unittest.TestCase):
                 analyze(path, case)
             (path/"remap.json").write_text("{}")
             with self.assertRaisesRegex(ValueError, "original file bytes: remap.json"):
+                analyze(path, case)
+
+    def test_explicit_finer_ct_ladder_keeps_the_same_comparison_grid(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)
+            case = self.write_case(path)
+            extra = "ct-n16.tab.gz"
+            body = artificial_table(16, 0.02, 11, 3)
+            (path/extra).write_bytes(body)
+            case["ct_levels"] = [2, 4, 8, 16]
+            case["ct_cycles"]["16"] = 11
+            case["files"][extra] = pin(body)
+            measured = analyze(path, case)
+            with gzip.open(path/extra, "rb") as compressed:
+                grid, streamed = ct_endpoint(compressed, 16, 0.02, 11)
+            original_grid, original = ct_endpoint(gzip.decompress(body), 16, 0.02, 11)
+            np.testing.assert_array_equal(grid, original_grid)
+            self.assertEqual(streamed, original)
+            self.assertEqual(measured["coverage"]["target_n"], 2)
+            self.assertEqual([x["n"] for x in measured["native_ct"]], [2, 4, 8, 16])
+            self.assertEqual(measured["observed_ct_adjacent_l1"]["8_to_16"]["magnetic_energy"], 2.5)
+            self.assertEqual(measured["voronoi_to_finest_ct_l1"]["magnetic_energy"], 4.5)
+            case["ct_levels"] = [2, 4, 16]
+            with self.assertRaisesRegex(ValueError, "consecutive dyadic CT levels"):
                 analyze(path, case)
 
     def test_blast_central_inversion_uses_polar_momentum_and_axial_field(self):

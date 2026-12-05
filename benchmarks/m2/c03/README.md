@@ -317,11 +317,13 @@ inconsistent source volume.
 
 ## Measuring common-grid errors
 
-The common-grid reader accepts a covered remap and three Cartesian CT
-tables at the selected time. It averages each CT mesh onto the remap
-grid and measures the differences between adjacent CT resolutions on
-those same cells. The candidate comparison uses the finest restricted
-reference. Preserve the native magnetic energy through the averages
+The common-grid reader accepts a covered remap and at least three
+consecutive dyadic Cartesian CT levels at the selected time. The
+default resolutions are the remap grid size, twice that size and four
+times that size. The optional `ct_levels` list supplies a finer sequence
+without changing the remap grid. The reader averages each CT mesh onto
+that same grid, measures differences between adjacent CT resolutions
+and uses the finest restricted reference for the candidate comparison. Preserve the native magnetic energy through the averages
 when subtracting it from total energy to recover gas energy. The
 spectrum instead measures the resolved magnetic cell means. The reader
 records native staggered CT divergence on each original mesh and also
@@ -335,6 +337,13 @@ of the blast. The original symmetry control had nonzero uniform
 transverse momentum. Its failure is retained, and the corrected fixture
 sets those components to zero before checking the intended symmetry.
 [Passing checks and original failed fixture](../../../tests/reference/m2c_c03_initial/common-grid-d9508030f4/verification.json)
+
+The reader checks the compressed table hash before streaming the rows.
+On Newton, all four reader controls passed. The retained $128^3$ vortex
+endpoint reproduced its native diagnostics and the published $8^3$ and
+$16^3$ summaries exactly. The replay took 35 seconds and used 490 MiB
+peak resident memory.
+[Streaming replay and exact source identities](../../../tests/reference/m2c_c03_initial/ct-streaming-reader-20261205/verification.json)
 
 ### Reference uncertainty on a fixed comparison grid
 

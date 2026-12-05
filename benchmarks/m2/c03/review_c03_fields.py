@@ -1,4 +1,4 @@
-"""Measure C03 fields on the same Cartesian cells with two finer CT references."""
+"""Measure C03 fields on the same Cartesian cells across the selected CT ladder."""
 
 import argparse
 import gzip
@@ -71,11 +71,15 @@ def analyze(inputs, case):
             "registered C03 fixture and dyadic comparison grid")
     require(type(time) in (float, int) and time in (0, float(FIXTURES[fixture])),
             "cycle zero or the registered fixture comparison time")
-    levels = (n, 2 * n, 4 * n)
+    levels = case.get("ct_levels", (n, 2 * n, 4 * n))
+    require(isinstance(levels, (list, tuple)) and len(levels) >= 3
+            and all(type(size) is int and size >= n and size & (size - 1) == 0 for size in levels)
+            and all(fine == 2 * coarse for coarse, fine in zip(levels, levels[1:])),
+            "at least three consecutive dyadic CT levels on or above the comparison grid")
     tables = [f"ct-n{size}.tab.gz" for size in levels]
     require(set(case["ct_cycles"]) == {str(size) for size in levels}
             and set(case["files"]) == {"remap.json", "grid.npz", *tables},
-            "complete remap and three matching CT snapshots")
+            "complete remap and matching CT snapshots")
 
     def read(name):
         body = (inputs / name).read_bytes()
@@ -97,7 +101,10 @@ def analyze(inputs, case):
         cycle = case["ct_cycles"][str(size)]
         require(type(cycle) is int and ((cycle == 0) if time == 0 else (cycle > 0)),
                 "cycle-zero or evolved CT snapshot as requested")
-        grid, facts = ct_endpoint(gzip.decompress(read(name)), size, time, cycle)
+        # Authenticate the compressed bytes and consume the raw rows as a
+        # stream. A large CT table need not occupy a second raw-text buffer.
+        with gzip.GzipFile(fileobj=io.BytesIO(read(name)), mode="rb") as table:
+            grid, facts = ct_endpoint(table, size, time, cycle)
         common.append(restrict(grid, n))
         reference_native.append(facts)
     labels = ["voronoi", *(f"ct_n{size}" for size in levels)]

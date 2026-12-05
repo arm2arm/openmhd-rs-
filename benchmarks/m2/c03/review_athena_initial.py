@@ -20,10 +20,10 @@ COLUMNS = ("i", "x1v", "j", "x2v", "k", "x3v", "dens", "Etot", "press", "mom1",
 
 
 def ct_rows(table, n, *, time=0.0, cycle=0):
-    """Read one complete cell-centred Athena++ table on a dyadic unit grid."""
+    """Read one complete Athena++ table from binary data or an open binary stream."""
     require(type(n) is int and n > 0 and n & (n - 1) == 0, "dyadic CT resolution")
     require(math.isfinite(time) and time >= 0 and type(cycle) is int and cycle >= 0, "valid CT endpoint")
-    row_source = io.BytesIO(table)
+    row_source = table if hasattr(table, "readline") else io.BytesIO(table)
     header = row_source.readline().split()
     require(header == [b"#", b"Athena++", b"data", b"at", f"time={time:.6e}".encode(),
                        f"cycle={cycle}".encode(), b"variables=cons,p,uov"],
