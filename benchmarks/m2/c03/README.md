@@ -409,6 +409,27 @@ on the two common grids were:
 
 [Endpoint diagnostics, spectra and common-grid comparison](../../../tests/reference/m2c_c03_initial/ct-vortex128-spatial-wheel-20261205/verification.json)
 
+### Central slab comparisons
+
+The common-grid reader accepts `--midplanes` to include density, gas
+pressure and total energy density for the blast, or magnetic energy
+density for the vortex. It averages both layers adjacent to $z=1/2$
+after conservative restriction to the comparison cells. For the
+$16^3$ grid this gives the slab $7/16\le z\le9/16$. The plotted
+magnetic energy is the average of native magnetic energies. Rows
+increase along $y$ and columns along $x$.
+
+All five controls passed on Newton. The four original Athena++ tables
+reproduced the registered common-grid statistics and field differences
+exactly. The blast compares the two $64^3$ time step sizes, and the
+vortex compares $64^3$ and $128^3$ at the same CFL. Each row uses a
+common field scale for the two runs and a zero-centred scale for the
+signed difference.
+
+![Magnetic energy density in the 64³ and 128³ Athena++ vortex and their signed difference](../../../docs/images/c03_ct_midplanes_20261205/ct-vortex-midplane.png)
+
+[Blast density, pressure and energy panels](../../../docs/images/c03_ct_midplanes_20261205/ct-blast-midplane.png) · [Measured arrays, source identities and tests](../../../tests/reference/m2c_c03_initial/ct-midplanes-20261205/verification.json)
+
 C03 physical release follows C02 and B01. It requires a pinned
 independent constrained-transport reference with matched initial data,
 a refinement uncertainty study and frozen tolerances before the

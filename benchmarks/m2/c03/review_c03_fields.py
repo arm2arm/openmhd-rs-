@@ -65,7 +65,21 @@ def statistics(field, name):
     return result
 
 
-def analyze(inputs, case):
+def midplane(field, fixture):
+    """Export a z-centred slab on the shared Cartesian comparison grid."""
+    n = field.shape[0]
+    require(n >= 2 and n % 2 == 0 and field.shape == (n, n, n, len(CHANNELS)) and fixture in FIXTURES,
+            "a registered fixture and even common-grid field for the central slice")
+    middle = n // 2
+    slab = field[:, :, middle - 1:middle + 1, :].mean(axis=2)
+    channels = ("dens", "press", "Etot") if fixture == BLAST else ("magnetic_energy",)
+    # Array rows increase along y in the physical plane, columns along x.
+    values = {name: slab[..., CHANNELS.index(name)].T.tolist() for name in channels}
+    return dict(z_interval=[(middle - 1) / n, (middle + 1) / n], row_axis="y", column_axis="x",
+                grid_size=n, fields=values)
+
+
+def analyze(inputs, case, *, include_midplanes=False):
     fixture, time, n = (case[k] for k in ("fixture", "time", "comparison_n"))
     require(fixture in FIXTURES and type(n) is int and n >= 2 and n & (n - 1) == 0,
             "registered C03 fixture and dyadic comparison grid")
@@ -109,20 +123,25 @@ def analyze(inputs, case):
         reference_native.append(facts)
     labels = ["voronoi", *(f"ct_n{size}" for size in levels)]
     statistics_by_source = {label: statistics(grid, fixture) for label, grid in zip(labels, common)}
-    return dict(schema=SCHEMA, origin=case, coverage=remap, physical_gate_evaluated=False,
-                native_ct=reference_native, common_grid=statistics_by_source,
-                voronoi_to_finest_ct_l1=difference(common[0], common[-1]),
-                observed_ct_adjacent_l1={f"{a}_to_{b}": difference(left, right) for a, b, left, right in
-                                        zip(levels, levels[1:], common[1:], common[2:])})
+    report = dict(schema=SCHEMA, origin=case, coverage=remap, physical_gate_evaluated=False,
+                  native_ct=reference_native, common_grid=statistics_by_source,
+                  voronoi_to_finest_ct_l1=difference(common[0], common[-1]),
+                  observed_ct_adjacent_l1={f"{a}_to_{b}": difference(left, right) for a, b, left, right in
+                                          zip(levels, levels[1:], common[1:], common[2:])})
+    if include_midplanes:
+        report["midplanes"] = {label: midplane(grid, fixture) for label, grid in zip(labels, common)}
+    return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--midplanes", action="store_true", help="include common-grid central slab fields")
     args = parser.parse_args()
     case = json.loads((args.inputs / "case.json").read_bytes())
-    report = json.dumps(analyze(args.inputs, case), sort_keys=True, indent=2, allow_nan=False)
+    measurement = analyze(args.inputs, case, include_midplanes=args.midplanes)
+    report = json.dumps(measurement, sort_keys=True, indent=2, allow_nan=False)
     with args.output.open("x") as stream:
         stream.write(report + "\n")
 
