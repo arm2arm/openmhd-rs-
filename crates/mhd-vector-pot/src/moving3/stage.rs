@@ -609,7 +609,7 @@ pub(super) fn limited<const N: usize>(
     limited_on_faces(mesh, i, values, grad, smooth, None)
 }
 
-fn limited_on_faces<const N: usize>(
+pub(super) fn limited_on_faces<const N: usize>(
     mesh: &OperatorMesh3,
     i: usize,
     values: &[[f64; N]],
@@ -853,7 +853,10 @@ impl StageGeometry<'_> {
         }
         let donor = match induction_transport {
             InductionTransport3::LinearUpwind | InductionTransport3::DirectionalUpwind => {
-                Donor::Linear(parallel::map(n, |i| limited(mesh, i, &a, &a_grad, true)))
+                let resolved = self.epoch.potential_limiter_faces();
+                Donor::Linear(parallel::map(n, |i| {
+                    limited_on_faces(mesh, i, &a, &a_grad, true, resolved)
+                }))
             }
             InductionTransport3::LowDissipationPoint => {
                 Donor::CompactPoint(PotentialJet::limited_face_jets(

@@ -69,13 +69,15 @@ pub enum MagneticReconstruction3 {
     PeriodicMetricCubic,
 }
 
-/// Spatial traces used by the shared gas and completed-induction flux.
+/// Spatial traces and limiter policies for the coupled update.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum FaceReconstruction3 {
     #[default]
     LimitedLinear,
     /// Use owner-cell states on roundoff-area faces and keep those faces out of gas limiting.
     LimitedLinearResolvedFaces,
+    /// Also keep roundoff-area faces out of the potential limiter.
+    LimitedLinearResolvedLimiters,
     /// Smooth-flow comparator constrained to the conserved owner-cell mean.
     QuadraticCellAverages,
     /// Refit the gradient on the face neighbours using the wide quadratic curvature.
@@ -258,6 +260,7 @@ struct Epoch {
     fits: Vec<CellFits>,
     face_fits: Option<CellAverageFaceFits>,
     gas_limiter_faces: Option<Vec<bool>>,
+    limit_potential_on_resolved_faces: bool,
 }
 
 struct StageGeometry<'a> {
@@ -360,14 +363,19 @@ impl Epoch {
         methods: CoupledMethods3,
         translation: Option<Vec3>,
     ) -> Result<Self> {
+        let use_resolved_faces = matches!(
+            methods.face,
+            FaceReconstruction3::LimitedLinearResolvedFaces
+                | FaceReconstruction3::LimitedLinearResolvedLimiters
+        );
         if translation.is_some()
             && methods != SPLIT_TRANSLATED_METRIC
             && methods != SPLIT_RESOLVED_FACES_METRIC
+            && methods != SPLIT_RESOLVED_LIMITERS_METRIC
         {
             return Err("split translation requires the registered periodic metric methods".into());
         }
-        if translation.is_none() && methods.face == FaceReconstruction3::LimitedLinearResolvedFaces
-        {
+        if translation.is_none() && use_resolved_faces {
             return Err("the resolved-face comparator requires split translation".into());
         }
         let (magnetic, incoming) =
@@ -378,15 +386,12 @@ impl Epoch {
         let fits = parallel::map(mesh.cells().len(), |i| CellFits::build(mesh, i))
             .into_iter()
             .collect::<Result<_>>()?;
-        let uses_cell_averages = !matches!(
-            methods.face,
-            FaceReconstruction3::LimitedLinear | FaceReconstruction3::LimitedLinearResolvedFaces
-        );
+        let uses_cell_averages =
+            methods.face != FaceReconstruction3::LimitedLinear && !use_resolved_faces;
         let face_fits = uses_cell_averages
             .then(|| CellAverageFaceFits::build(support.geometry(), &sampler.fits, methods.face))
             .transpose()?;
-        let gas_limiter_faces = (methods.face == FaceReconstruction3::LimitedLinearResolvedFaces)
-            .then(|| stage::resolved_gas_faces(mesh));
+        let gas_limiter_faces = use_resolved_faces.then(|| stage::resolved_gas_faces(mesh));
         Ok(Self {
             support,
             translation,
@@ -396,7 +401,15 @@ impl Epoch {
             fits,
             face_fits,
             gas_limiter_faces,
+            limit_potential_on_resolved_faces: methods.face
+                == FaceReconstruction3::LimitedLinearResolvedLimiters,
         })
+    }
+
+    fn potential_limiter_faces(&self) -> Option<&[bool]> {
+        self.gas_limiter_faces
+            .as_deref()
+            .filter(|_| self.limit_potential_on_resolved_faces)
     }
 }
 fn totals(state: &[CellState3]) -> Conservative {
@@ -530,6 +543,10 @@ const SPLIT_TRANSLATED_METRIC: CoupledMethods3 = CoupledMethods3 {
 
 const SPLIT_RESOLVED_FACES_METRIC: CoupledMethods3 = CoupledMethods3 {
     face: FaceReconstruction3::LimitedLinearResolvedFaces,
+    ..SPLIT_TRANSLATED_METRIC
+};
+const SPLIT_RESOLVED_LIMITERS_METRIC: CoupledMethods3 = CoupledMethods3 {
+    face: FaceReconstruction3::LimitedLinearResolvedLimiters,
     ..SPLIT_TRANSLATED_METRIC
 };
 
@@ -999,7 +1016,16 @@ impl PeriodicMhd3 {
         let gradient = parallel::map(a.len(), |i| stage::gradients(&op.fits[i], &a))
             .into_iter()
             .collect::<Result<Vec<_>>>()?;
-        let limited = parallel::map(a.len(), |i| stage::limited(mesh, i, &a, &gradient, true));
+        let limited = parallel::map(a.len(), |i| {
+            stage::limited_on_faces(
+                mesh,
+                i,
+                &a,
+                &gradient,
+                true,
+                epoch.potential_limiter_faces(),
+            )
+        });
         let mut observations = Vec::new();
         for (i, c) in mesh.cells().iter().enumerate() {
             let centroid_velocity = rates.cell(geometry.cell_ref(i)?)?.centroid_velocity;

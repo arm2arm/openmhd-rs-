@@ -18,6 +18,7 @@ const PERIODIC_CUBIC_FORMAT: u64 = 0x4d32_4333_0000_0009;
 const DIRECTIONAL_UPWIND_FORMAT: u64 = 0x4d32_4333_0000_000a;
 const SPLIT_TRANSLATED_METRIC_FORMAT: u64 = 0x4d32_4333_0000_000c;
 const SPLIT_RESOLVED_FACES_METRIC_FORMAT: u64 = 0x4d32_4333_0000_000d;
+const SPLIT_RESOLVED_LIMITERS_METRIC_FORMAT: u64 = 0x4d32_4333_0000_000e;
 const RECORD_BYTES: usize = 20 * 8;
 
 const CELL_AVERAGE_FORMATS: [(u64, FaceReconstruction3); 4] = [
@@ -96,8 +97,14 @@ impl PeriodicMhd3 {
     // comparing them. Transient epoch numbers are intentionally absent.
     fn derived_witness(&self) -> [u8; 32] {
         let mut w = Encoder::new();
-        if self.methods.face == FaceReconstruction3::LimitedLinearResolvedFaces {
-            w.u64(SPLIT_RESOLVED_FACES_METRIC_FORMAT);
+        match self.methods.face {
+            FaceReconstruction3::LimitedLinearResolvedFaces => {
+                w.u64(SPLIT_RESOLVED_FACES_METRIC_FORMAT)
+            }
+            FaceReconstruction3::LimitedLinearResolvedLimiters => {
+                w.u64(SPLIT_RESOLVED_LIMITERS_METRIC_FORMAT)
+            }
+            _ => {}
         }
         match self.methods.induction {
             InductionTransport3::LinearUpwind => {}
@@ -165,10 +172,14 @@ impl PeriodicMhd3 {
         let refine = self.methods.correction == InductionCorrection3::RefineResidual;
         let format = if let Some(translation) = self.epoch.translation {
             w.floats(&translation);
-            if self.methods.face == FaceReconstruction3::LimitedLinearResolvedFaces {
-                SPLIT_RESOLVED_FACES_METRIC_FORMAT
-            } else {
-                SPLIT_TRANSLATED_METRIC_FORMAT
+            match self.methods.face {
+                FaceReconstruction3::LimitedLinearResolvedFaces => {
+                    SPLIT_RESOLVED_FACES_METRIC_FORMAT
+                }
+                FaceReconstruction3::LimitedLinearResolvedLimiters => {
+                    SPLIT_RESOLVED_LIMITERS_METRIC_FORMAT
+                }
+                _ => SPLIT_TRANSLATED_METRIC_FORMAT,
             }
         } else if self.methods.induction == InductionTransport3::DirectionalUpwind {
             w.u64(face_format.unwrap_or(FORMAT));
@@ -246,6 +257,10 @@ impl PeriodicMhd3 {
             .or_else(|_| {
                 mhd_io::unseal(bytes, SPLIT_RESOLVED_FACES_METRIC_FORMAT)
                     .map(|payload| (payload, SPLIT_RESOLVED_FACES_METRIC))
+            })
+            .or_else(|_| {
+                mhd_io::unseal(bytes, SPLIT_RESOLVED_LIMITERS_METRIC_FORMAT)
+                    .map(|payload| (payload, SPLIT_RESOLVED_LIMITERS_METRIC))
             });
         let (mut r, methods) = if let Ok((payload, methods)) = translated {
             let mut reader = Decoder::new(payload);

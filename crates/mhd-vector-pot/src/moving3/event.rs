@@ -507,6 +507,11 @@ mod tests {
         check_split_first_step_restart(FaceReconstruction3::LimitedLinearResolvedFaces);
     }
 
+    #[test]
+    fn split_metric_resolved_limiters_restart_their_accepted_first_step() {
+        check_split_first_step_restart(FaceReconstruction3::LimitedLinearResolvedLimiters);
+    }
+
     fn check_split_first_step_restart(face: FaceReconstruction3) {
         let domain = Domain3 {
             anchor: [0.; 3],

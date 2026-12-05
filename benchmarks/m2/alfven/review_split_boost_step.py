@@ -21,6 +21,7 @@ SCHEMA = "m2c-oblique-metric-split-boost-first-step-review-v1"
 PROFILES = {
     "metric-event-split-boost-step": b"m2c-oblique-metric-split-boost-step-v1",
     "metric-event-split-resolved-face-step": b"m2c-oblique-metric-split-resolved-face-step-v1",
+    "metric-event-split-resolved-limiters-step": b"m2c-oblique-metric-split-resolved-limiters-step-v1",
 }
 
 

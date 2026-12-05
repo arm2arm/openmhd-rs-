@@ -385,6 +385,9 @@ fn induction_rates(
                 FaceReconstruction3::LimitedLinearResolvedFaces => {
                     "m2c-oblique-induction-resolved-face-rates-v1"
                 }
+                FaceReconstruction3::LimitedLinearResolvedLimiters => {
+                    "m2c-oblique-induction-resolved-limiters-rates-v1"
+                }
                 FaceReconstruction3::QuadraticCellAverages => {
                     "m2c-oblique-induction-quadratic-cell-averages-v1"
                 }
@@ -578,7 +581,9 @@ fn metric_event(
             "m2c-oblique-shared-face-cubic-event-step-v1"
         }
     } else if translation.is_some() {
-        if sim.face_reconstruction() == FaceReconstruction3::LimitedLinearResolvedFaces {
+        if sim.face_reconstruction() == FaceReconstruction3::LimitedLinearResolvedLimiters {
+            "m2c-oblique-metric-split-resolved-limiters-step-v1"
+        } else if sim.face_reconstruction() == FaceReconstruction3::LimitedLinearResolvedFaces {
             if checkpoint.is_some() {
                 "m2c-oblique-metric-split-resolved-face-checkpoint-v1"
             } else {
@@ -1511,13 +1516,18 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, Selection::MetricCheckpoint { cap, level, boost: [0.; 3], split: false, face: FaceReconstruction3::LimitedLinear, from: None, output })
             }
             [mode, wave, catalog, threads, count, level, boost]
-                if matches!(mode.as_str(), "metric-event-split-boost-step" | "metric-event-split-resolved-face-step") =>
+                if matches!(
+                    mode.as_str(),
+                    "metric-event-split-boost-step"
+                        | "metric-event-split-resolved-face-step"
+                        | "metric-event-split-resolved-limiters-step"
+                ) =>
             {
                 let (cap, level) = metric_window_args(count, level)?;
-                let face = if mode == "metric-event-split-resolved-face-step" {
-                    FaceReconstruction3::LimitedLinearResolvedFaces
-                } else {
-                    FaceReconstruction3::LimitedLinear
+                let face = match mode.as_str() {
+                    "metric-event-split-resolved-face-step" => FaceReconstruction3::LimitedLinearResolvedFaces,
+                    "metric-event-split-resolved-limiters-step" => FaceReconstruction3::LimitedLinearResolvedLimiters,
+                    _ => FaceReconstruction3::LimitedLinear,
                 };
                 (wave, catalog, threads, Selection::MetricSplitBoostStep(cap, level, split_boost(boost)?, face))
             }

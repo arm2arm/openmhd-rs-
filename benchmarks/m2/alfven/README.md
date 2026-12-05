@@ -2039,6 +2039,16 @@ and their face exchange and cleaning rows matched between the two
 limiter selections. The evolving B01 comparison remains open.
 [Potential limiter measurements and source identities](../../../tests/reference/m2c_oblique_wave/c02-b01-standing-window2-induction-diagnostic-20261205/verification.json)
 
+The opt-in `metric-event-split-resolved-limiters-step` selects this
+potential limiter for the first physical Heun interval. Its gate uses
+the original 512-generator standing wave, cap `T/128`, level 8 and
+translations zero, `(2,-1,.5)` and `(10,7,-3)`. The independent
+review checks the original clock and face exchanges, positive density
+and pressure, the conserved budgets and the original frame and
+mean-field limits. The checkpoint round-trip control uses a distinct
+format word for this policy. The second-window failure remains part of
+the original profile's record.
+
 A new B01 controller can request eight independent review workers with
 `--review-workers 8`. Its source manifest includes the worker pool, checkpoint
 reader, Slurm wrapper and batch launcher. The native run uses four
