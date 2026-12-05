@@ -1,0 +1,98 @@
+"""Capture and independently review one resolved-face B01 window on Slurm."""
+import argparse
+import gzip
+import json
+import os
+from pathlib import Path
+import time
+
+from checkpoint_pair_data import file_pin
+from checkpoint_window_case import capture, verify_inputs
+from review_boost import checkpoint_workflow_id
+from review_checkpoint_window import SCHEMA, measure, previous_state, read_checkpoint
+from review_evolution import RawLines
+from review_initial import require
+from run import capture as run_native, digest
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def write(path, value):
+    with path.open("x") as stream:
+        json.dump(value, stream, sort_keys=True, indent=2, allow_nan=False)
+        stream.write("\n")
+
+
+def closure(plan, case):
+    require(plan["schema"] == "m2c-b01-slurm-window-plan-v1"
+            and plan["case"] == file_pin(Path("case.json"))
+            and plan["catalog"] == file_pin(Path("catalog.txt"))
+            and plan["program_gzip"] == file_pin(Path("program.gz"))
+            and plan["workers"] == case["threads"] == 4, "closed B01 allocation inputs")
+    for name, pin in plan["readers"].items():
+        require(Path(name).name == name and name.endswith(".py")
+                and file_pin(Path(name)) == pin, "original reader " + name)
+    require(digest(gzip.decompress(Path("program.gz").read_bytes())) == case["binary"],
+            "same checkpoint-capable executable")
+    verify_inputs(case)
+    if plan["parent"] is None:
+        require(case["window"] == 1, "original first B01 window")
+        return None, None
+    parent_file, prior_file = Path("parent.bin"), Path("parent-review.json")
+    require(case["window"] > 1 and plan["parent"]["checkpoint"] == file_pin(parent_file)
+            and plan["parent"]["review"] == file_pin(prior_file), "sealed B01 parent inputs")
+    parent, prior = parent_file.read_bytes(), read(prior_file)
+    require(prior["case"]["source"] == case["source"]
+            and prior["case"]["boost"] == case["boost"], "same source and frame through B01 restart")
+    previous_state(read_checkpoint(parent, case), prior, case)
+    return parent, prior
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--preflight", action="store_true")
+    args = parser.parse_args()
+    plan_path = Path("review-plan.json")
+    plan, case = read(plan_path), read(Path("case.json"))
+    parent, prior = closure(plan, case)
+    if args.preflight:
+        print(json.dumps(dict(plan=file_pin(plan_path), source=case["source"], binary=case["binary"],
+                              native_executed=False), sort_keys=True))
+        return
+    threads = case["threads"]
+    workflow = checkpoint_workflow_id("slurm/" + os.environ["SLURM_JOB_ID"])
+    require(int(os.environ["SLURM_CPUS_PER_TASK"]) == len(os.sched_getaffinity(0)) == threads
+            and int(os.environ["SLURM_NTASKS"]) == 1, "one Slurm task with the declared B01 CPUs")
+    native = run_native(case, case["args"], case["seconds"])
+    native["workflow"] = workflow
+    write(Path("result.json"), native)
+    captured = capture(case, native)
+    write(Path("checkpoint.json"), captured)
+    require(captured["complete"] is True, "complete physical B01 checkpoint")
+    checkpoint = Path("checkpoint.bin")
+    state = checkpoint.read_bytes()
+    require(file_pin(checkpoint) == captured["checkpoint"], "original completed B01 checkpoint")
+
+    start = time.monotonic()
+    with Path("stdout.raw").open("rb") as stream:
+        data = measure(RawLines(stream), native, Path("catalog.txt").read_bytes(), state, plan["workers"],
+                       parent, prior, capture_boost_endpoints=True)
+    require((data["intervals"], data["checkpoint"]["sha256"])
+            == (captured["intervals"], captured["checkpoint"]["sha256"]),
+            "independent B01 replay of the captured endpoint")
+    review = dict(schema=SCHEMA, passed=True, whole_C02=False, case=case, workflow=workflow,
+                  raw_sha256=native["stdout_sha256"], review_seconds=time.monotonic()-start,
+                  input_plan_sha256=file_pin(plan_path)["sha256"], **data)
+    if prior is not None:
+        review["parent_review_sha256"] = plan["parent"]["review"]["sha256"]
+    write(Path("review.json"), review)
+    write(Path("verified.json"), dict(workflow=workflow, plan=file_pin(plan_path),
+          native=file_pin(Path("result.json")), capture=file_pin(Path("checkpoint.json")),
+          review=file_pin(Path("review.json")), checkpoint=file_pin(checkpoint), passed=True,
+          whole_B01=False, whole_C02=False))
+
+
+if __name__ == "__main__":
+    main()

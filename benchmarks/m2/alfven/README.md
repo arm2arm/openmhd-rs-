@@ -1932,6 +1932,14 @@ throughout the matrix. The Newton controls passed all 16 tests and
 reproduced the four archived REANA comparisons.
 [B01 Slurm identity and historical replay controls](../../../tests/reference/m2c_oblique_wave/c02-b01-slurm-workflow-identities-20261205/verification.json)
 
+The Newton driver verifies the frozen executable and catalogue, captures
+the complete native trajectory and replays the geometry, gas, and
+magnetic checks from the published reader. It accepts a sealed checkpoint
+and its reviewed parent for continuation. Jobs 527–532 start the six
+registered first windows on the restart-capable build, with four CPUs
+and 16 GiB per allocation.
+[First-window inputs, job receipts and launcher pins](../../../tests/reference/m2c_oblique_wave/c02-b01-slurm-first-windows-20261205/verification.json)
+
 ### Geometry rebuild for rigid jittered meshes
 
 A uniform periodic translation has constant face area vectors and

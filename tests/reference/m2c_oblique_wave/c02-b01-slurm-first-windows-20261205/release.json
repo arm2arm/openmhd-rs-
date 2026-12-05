@@ -1,0 +1,17 @@
+{
+  "binary": "4af4f79061aecc513b58c58f641a5f24afdf7eab20f47bbda5ce8e3a21c3abaa",
+  "native_manifest": {
+    "bytes": 219,
+    "sha256": "7d390dbb7d9a259e5e153a6d3517fd602a693c3854cc416fce280d0db73c5159"
+  },
+  "restart_controls": {
+    "bytes": 4310,
+    "sha256": "eb7b0fae1bfa52aadb4165f47337c411b5d7bac3ba8254e1443304dad9ef16fe"
+  },
+  "reviewer_receipt": {
+    "bytes": 1665,
+    "sha256": "b70bc85a91c45cb93f9cf9d619e46ed5fad2ccc82b53b260913cdc8680a275a9"
+  },
+  "reviewer_source": "88df976cb9e8843290c79db512faec5860277be6",
+  "source": "d3a7559bde35dba9f5163ea2790e70d5ba00f9ae"
+}
