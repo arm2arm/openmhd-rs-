@@ -848,6 +848,39 @@ all independent physical checks. Its relative magnetic error was
 50.356%. [Original input rejection, corrected release and reviewed
 period](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-screen-standing8-b19fec8c63/verification.json).
 
+### Initial induction target with analytic magnetic cell means
+
+On the registered fixed and rigid periodic $16^3$ jittered standing-wave
+catalogs, evaluate the compact face-flux kernel at $t=0$ twice. Supply the
+stored magnetic field for the first evaluation and the analytic magnetic cell
+means for the second. Keep geometry, density, momentum and potential fixed,
+and adjust each diagnostic total energy by
+$\tfrac12 V_i (|B_{i,\mathrm{analytic}}|^2-|B_{i,\mathrm{stored}}|^2)$
+to preserve gas pressure. Use the analytic transverse cell means as the
+common reference for both fits.
+
+| Mesh motion | Exact phase rate | Stored-field phase error | Analytic-field phase error | Stored-field residual RMS | Analytic-field residual RMS |
+|---|---:|---:|---:|---:|---:|
+| Fixed | 0 | 8.5317 | 0.000329 | 2.1824 | 0.6568 |
+| Rigid | $3\pi$ | 4.8898 | 0.2531 | 4.1230 | 1.7144 |
+
+Phase errors are absolute, and all rates use inverse code time. All 4,096
+owner, position, volume and magnetic records matched the earlier diagnostic
+for each motion. The directly observed stored-field targets agreed with the
+earlier reconstructed targets to $2.23\times10^{-16}$ in maximum component
+error. Pressure changed by at most $3.06\times10^{-16}$ and both
+evaluations used zero face-reconstruction fallbacks.
+[Earlier native targets](https://github.com/arm2arm/openmhd-rs-/blob/1b24f9a1dd843f6307caa5be2a7a38327c289cf8/tests/reference/m2c_oblique_wave/c02-mesh-scaled-jitter-rate-screen-20261206/verification.json)
+
+The initial magnetic field error is 34.55% of the transverse amplitude.
+Substituting the analytic means removes over 99.99% of the fixed phase error
+and 94.8% of the rigid phase error in this initial target. The fitted rigid
+amplitude rate changes from $-0.9446$ to $-2.2710$, so accurate initial
+magnetic means alone leave a measurable damping error. The comparison covers
+only $t=0$. A self-consistent initializer and evolved wave still require
+their own validation.
+[Native observations and matched review](../../../tests/reference/m2c_oblique_wave/c02-analytic-field-target-20261206/verification.json)
+
 ### Fourier solve for the mesh-scaled screen
 
 The original eight-thread $64^3$ calibration completed 16 accepted steps.
