@@ -922,9 +922,24 @@ The original Fourier build completed the $16^3$ fixed standing period in 37.46
 seconds on the Newton login host. Independent review passed all 514
 stages and reproduced the published magnetic error and phase to within
 $2.3\times10^{-16}$. The four-step $32^3$ test also used zero
-conjugate-gradient iterations. Slurm job 496 runs the full $32^3$
-period, and job 497 reviews its completed output separately.
-[Standing-wave review and job receipts](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-fourier-standing16-32-3aa56f2d/verification.json).
+conjugate-gradient iterations. Slurm job 496 completed that build's full
+$32^3$ period in 822 seconds. Its separate review, job 497, passed all
+1,026 stages and measured 2.2234% relative magnetic L1 error.
+[Standing-wave review and original submission receipts](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-fourier-standing16-32-3aa56f2d/verification.json).
+
+The feature-enabled $8^3$ and $16^3$ periods passed their independent
+reviews and matched the previous magnetic error and phase within
+$2.3\times10^{-16}$. The feature-enabled $64^3$ calibration, Slurm
+job 522, completed its 16 accepted steps in 243 seconds with zero
+conjugate-gradient iterations and 8.37 GiB peak RSS. The same 16-step
+forecast rule gave 3.68 hours for a full period, compared with 76.51 hours
+from the previous calibration.
+
+Jobs 523 and 524 run and review the feature-enabled $32^3$ period.
+The $64^3$ run, job 525, depends on that review. Job 526 independently
+reviews the $64^3$ output after successful native exit. The four-resolution
+verdict requires both of these full-period reviews.
+[Measured periods, calibration and dependency receipts](../../../tests/reference/m2c_oblique_wave/c02-fourier-standing-newton-20261205/verification.json).
 
 Use the same convergence reducer for Newton login controls and Slurm
 periods. Attach each independently measured period to its exact digest

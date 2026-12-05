@@ -1,0 +1,21 @@
+{
+  "cases": {
+    "32": {
+      "native_dependency": null,
+      "native_job_id": "523",
+      "review_dependency": "523",
+      "review_job_id": "524"
+    },
+    "64": {
+      "native_dependency": "524",
+      "native_job_id": "525",
+      "review_dependency": "525",
+      "review_job_id": "526"
+    }
+  },
+  "plan": {
+    "bytes": 1382,
+    "sha256": "968eb0ed72b68a53f794fe0463f17ee594366aeb709a2f208c105b0a97f23769"
+  },
+  "utc": "2026-12-05T16:46:57.255496+00:00"
+}
