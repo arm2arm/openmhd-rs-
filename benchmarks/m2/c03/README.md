@@ -371,6 +371,14 @@ every published L1 difference on both grids. The preflight also
 rejected a changed native case digest.
 [Reducer preflights and scheduler receipts](../../../tests/reference/m2c_c03_initial/ct-reference-uncertainty-reducers-20261205/verification.json)
 
+Both original Newton reference jobs stopped before evolution because
+NumPy was unavailable on the compute node. A preflight using Newton's
+system NumPy also exposed a missing FlexiBLAS library there. Compute-node
+preflight 569 passed with the pinned NumPy 1.23.5 wheel and its bundled
+OpenBLAS. Jobs 574 and 575 run the original blast and vortex inputs,
+with reducers 576 and 577 gated on their corresponding results.
+[Original failures, runtime identity and replacement allocations](../../../tests/reference/m2c_c03_initial/ct-numpy-wheel-recovery-newton-20261205/verification.json)
+
 C03 physical release follows C02 and B01. It requires a pinned
 independent constrained-transport reference with matched initial data,
 a refinement uncertainty study and frozen tolerances before the
