@@ -9,7 +9,7 @@ import tarfile
 import unittest
 
 from fixed_mesh import build_catalog
-from fourier_cell import simplex_average
+from fourier_cell import UNIT, outward_ratio, simplex_average
 from initial_geometry import JitterGeometry, catalog_points, harmonic, regular_cell
 from native_case import verify_catalog
 from oblique_wave import K, point, primitive
@@ -31,6 +31,16 @@ def g02_buffers():
 
 
 class InitialWaveTests(unittest.TestCase):
+    def test_outward_rounding_of_unreduced_ratios_at_grid_boundaries(self):
+        scale = 1 << 8192
+        for grid_point in (-UNIT, -1, 0, 1, UNIT):
+            for offset in (-1, 0, 1):
+                numerator = grid_point * scale + offset
+                denominator = UNIT * scale
+                units = F(numerator, denominator) * UNIT
+                self.assertEqual(outward_ratio(numerator, denominator, False), F(math.floor(units), UNIT))
+                self.assertEqual(outward_ratio(numerator, denominator, True), F(math.ceil(units), UNIT))
+
     def test_fixed_point_simplex_agrees_with_the_independent_rational_series(self):
         for values in ((F(0),) * 4, (F(1, 8),) * 4, (F(-3, 8), F(0), F(1, 13), F(1, 4)),
                        (F(91, 587), F(-131, 263), F(433, 439), F(17, 113))):

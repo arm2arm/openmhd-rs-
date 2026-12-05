@@ -1957,6 +1957,22 @@ scaled mean-field differences were zero. The controllers released
 second-window jobs 550–555 from the six verified checkpoints.
 [First-window results and second-window submissions](../../../tests/reference/m2c_oblique_wave/c02-b01-slurm-window1-results-20261205/verification.json)
 
+
+Slurm controllers 559 and 560 wait on the three second-window cases
+for each wave. Each controller checks the sealed reviews and both
+boost comparisons before it releases the third window. For that window
+only the two independent Fourier review modules change. The preparer
+matched six staged checkpoint, case and executable inputs and
+rejected a changed original review module.
+
+A replay of the first accepted interval from the strongest travelling
+boost in job 532 produced byte-identical results with both readers.
+The replay covered 1,024 cell bounds, the face inventories and one
+physical ledger. It took 25.81 seconds with the original reader and
+17.16 seconds with the updated reader on the same two cores. This
+timing covers one interval. Full-period B01 validation remains open.
+[Reader replay, preflights and third-window dependencies](../../../tests/reference/m2c_oblique_wave/c02-b01-slurm-third-window-20261205/verification.json)
+
 ### Geometry rebuild for rigid jittered meshes
 
 A uniform periodic translation has constant face area vectors and

@@ -69,7 +69,21 @@ def closed_frame(previous, label, job):
     return stage, output, review, verified, parent
 
 
-def prepare(previous, wave, destination):
+def adopt_exact_rounding(inputs, readers):
+    source = Path(__file__).resolve().parent
+    change = read(source / "exact_rounding_sources.json")["files"]
+    require(set(change) == {"fourier_cell.py", "initial_geometry.py"}, "exact Fourier rounding source pair")
+    for name, pins in change.items():
+        target = inputs / name
+        candidate = source / name
+        require(file_pin(target) == readers[name] == pins["previous"]
+                and file_pin(candidate) == pins["replacement"], "reviewed original and replacement " + name)
+        shutil.copyfile(candidate, target)
+        require(file_pin(target) == pins["replacement"], "staged exact rounding source " + name)
+        readers[name] = pins["replacement"]
+
+
+def prepare(previous, wave, destination, *, exact_rounding=False):
     submitted = read(previous / "submissions.json")
     require(submitted["plan"] == file_pin(previous / "prepared.json"), "original prepared B01 window")
     jobs = submitted["jobs"]
@@ -110,6 +124,8 @@ def prepare(previous, wave, destination):
         write(inputs / "case.json", case)
         plan = dict(read(old / "inputs/review-plan.json"), case=file_pin(inputs / "case.json"),
                     parent=dict(checkpoint=verified["checkpoint"], review=verified["review"]))
+        if exact_rounding:
+            adopt_exact_rounding(inputs, plan["readers"])
         write(inputs / "review-plan.json", plan)
         checked = subprocess.run(["python3", "-B", "slurm_b01_window.py", "--preflight"],
                                  cwd=inputs, check=True, capture_output=True, text=True)
@@ -141,9 +157,11 @@ def submit(destination):
         out = subprocess.run(["squeue", "--noheader", f"--name={label}", "--format=%i"],
                              check=True, capture_output=True, text=True)
         require(not out.stdout.strip(), "one allocation per next B01 frame")
+        stage = stage.resolve()
         command = ["sbatch", "--parsable", "--nodes=1", "--ntasks=1", "--partition=pilot", "--nodelist=nnew001",
                    "--cpus-per-task=4", "--mem=16G", "--time=6:00:00", f"--job-name={label}",
-                   "--output=slurm-%j.out", "--error=slurm-%j.err", "window.sbatch", str(stage.resolve())]
+                   f"--chdir={stage}", f"--output={stage / 'slurm-%j.out'}", f"--error={stage / 'slurm-%j.err'}",
+                   str(stage / "window.sbatch"), str(stage)]
         intent = stage / "submit-intent.json"
         write(intent, dict(args=command, inputs=manifest, utc=datetime.now(timezone.utc).isoformat()))
         result = subprocess.run(command, cwd=stage, capture_output=True, text=True)
@@ -162,8 +180,10 @@ def main():
     parser.add_argument("previous", type=Path)
     parser.add_argument("wave", choices=WAVES)
     parser.add_argument("destination", type=Path)
+    parser.add_argument("--exact-rounding", action="store_true")
     args = parser.parse_args()
-    decision = prepare(args.previous.resolve(), args.wave, args.destination.resolve())
+    decision = prepare(args.previous.resolve(), args.wave, args.destination.resolve(),
+                       exact_rounding=args.exact_rounding)
     if not decision["passed"]:
         return 1
     if not decision["complete"]:
