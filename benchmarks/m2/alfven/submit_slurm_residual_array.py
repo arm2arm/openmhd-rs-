@@ -17,11 +17,20 @@ def write(path, data):
         stream.write("\n")
 
 
-def rebound(original, stage, name):
+def rebound(original, stage, name, task=None):
     require(original[0] == "sbatch" and Path(original[-2]).name == "replay.sbatch"
-            and "--parsable" in original and "--hold" not in original, "original residual array invocation")
+            and "--parsable" in original and original[1:-2].count("--hold") <= 1,
+            "original residual array invocation")
     changes = {"--job-name": name, "--chdir": str(stage), "--output": str(stage / "evolve-%A_%a.log")}
-    options = original[1:-2]
+    options = [arg for arg in original[1:-2] if arg != "--hold"]
+    if task is not None:
+        selectors = [arg.split("=", 1)[1] for arg in options if arg.startswith("--array=")]
+        require(len(selectors) == 1, "one registered Slurm array")
+        bounds = selectors[0].split("%", 1)[0].split("-")
+        require(len(bounds) in (1, 2) and all(bound.isdecimal() for bound in bounds)
+                and type(task) is int and int(bounds[0]) <= task <= int(bounds[-1]),
+                "the selected task must belong to the registered array")
+        changes["--array"] = str(task)
     require(all(sum(arg.startswith(key + "=") for arg in options) == 1 for key in changes),
             "one original job name, working directory and output argument")
     rebound_options = [f"{key}={changes[key]}" if (key := arg.split("=", 1)[0]) in changes else arg
@@ -29,7 +38,7 @@ def rebound(original, stage, name):
     return ["sbatch", *rebound_options, "--hold", str(stage / "replay.sbatch"), str(stage)]
 
 
-def submit(stage, previous, name, expected_manifest):
+def submit(stage, previous, name, expected_manifest, *, task=None):
     manifest = file_pin(stage / "inputs.sha256")
     require(manifest["sha256"] == expected_manifest, "the frozen residual-wave input manifest")
     subprocess.run(["sha256sum", "--quiet", "--strict", "-c", "inputs.sha256"], cwd=stage, check=True)
@@ -40,7 +49,10 @@ def submit(stage, previous, name, expected_manifest):
     require(not found.stdout.strip(), "one active submission per selected recovery")
 
     original = json.loads(previous.read_bytes())["argv"]
-    command = rebound(original, stage, name)
+    if task is not None:
+        require({item.name for item in (stage / "cases").iterdir()} == {str(task)},
+                "one prepared task in the resumed allocation")
+    command = rebound(original, stage, name, task)
     record = stage / "submission"
     record.mkdir()
     script = stage / "replay.sbatch"
@@ -67,7 +79,8 @@ def submit(stage, previous, name, expected_manifest):
     require(file_pin(stored) == script_identity and fields
             and all(row.get("JobState") == "PENDING" and row.get("Reason") == "JobHeldUser"
                     and row.get("WorkDir") == str(stage) and Path(row["StdOut"]).parent == stage
-                    and row.get("Command") == str(script) for row in fields),
+                    and row.get("Command") == str(script)
+                    and (task is None or row.get("ArrayTaskId") == str(task)) for row in fields),
             "held scheduler script, command, working directory and log location match the checked stage")
     write(record / "scheduler-verification.json",
           dict(array_job=job, stored_batch_script=file_pin(stored), inputs=manifest,

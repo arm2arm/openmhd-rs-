@@ -839,6 +839,23 @@ Slurm byte for byte before releasing the held array. Both cases retain
 the same scientific inputs and checkpoints.
 [Failed launch evidence and verified replacement](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-batch-binding-20261205/verification.json) · [Bound submission](submit_slurm_residual_array.py)
 
+Each task now has a dependent continuation controller. Standing
+controller 609 depends on successful task `558_0`, and travelling
+controller 610 depends on `558_1`. The controller checks the original
+worker's exit receipt and file hashes, replays its accepted stage
+clock and links the sealed checkpoint. If the wave still has time
+remaining, it runs the original program and loader preflight and
+releases one new allocation for that task. The allocation retains
+eight CPUs, 32 GiB and the original 12-hour limit.
+
+Both archived parents at steps 589 and 583 passed the preparation and
+loader preflights. The checks reproduced the original resume requests,
+rejected a changed parent digest and rejected an out-of-array task.
+The first check exposed a duplicate hold-flag constraint in the
+submitter. The final controller accepts the original held receipt and
+places one hold flag in the submitted successor command.
+[Preflight and original dependency receipts](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-after558-20261206/verification.json) · [Continuation controller](advance_slurm_residual_segment.py)
+
 ![Measured magnetic error and phase lag for oblique Alfvén waves on fixed 3D meshes](../../../docs/images/m2c_moving/fixed-wave-residual-correction.png)
 
 The figure uses the archived numerical reports and harmonic fits.
