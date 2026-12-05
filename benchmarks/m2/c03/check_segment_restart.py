@@ -7,6 +7,8 @@ import struct
 import subprocess
 import tempfile
 
+from stitch_segments import stitch
+
 
 FIXTURES = (("periodic-blast-v1", "0.0001220703125"), ("periodic-orszag-tang-v1", "0.001953125"))
 MOTIONS = ("fixed", "rigid", "separable")
@@ -40,7 +42,68 @@ def segment_record(result, state, first, last, finished, parent):
     return dict(first=first, last=last, finished=finished, time=time, checkpoint=identity, parent=parent)
 
 
-def replay(driver, fixture, end, motion, audit, folder):
+def stitch_rejections(case, parts, folder):
+    def altered(name, body):
+        path = folder / name
+        path.write_bytes(body)
+        return path
+
+    middle_trace, middle_log, middle_state = parts[1]
+    changed = bytearray(middle_state.read_bytes())
+    changed[len(changed) // 2] ^= 1
+    damaged = altered("damaged-state.bin", changed)
+    fields = middle_log.read_bytes().split()
+    fields[6] = pin(changed)["sha256"].encode("ascii")
+    damaged_log = altered("damaged-state.log", b" ".join(fields) + b"\n")
+    fields[6] = pin(middle_state.read_bytes())["sha256"].encode("ascii")
+    fields[-1] = b"f" * 64
+    wrong_parent = altered("wrong-parent.log", b" ".join(fields) + b"\n")
+
+    lines = middle_trace.read_bytes().splitlines()
+    fields = lines[0].split()
+    fields[9] = b"0" * 16
+    lines[0] = b" ".join(fields)
+    wrong_cfl = altered("wrong-cfl.txt", b"\n".join(lines) + b"\n")
+    last_trace, last_log, last_state = parts[-1]
+    no_end = altered("unclosed-snapshot.txt", last_trace.read_bytes().rsplit(b"\n", 2)[0] + b"\n")
+
+    order_error = "continuous C03 segment order, completion and parent identity"
+    candidates = (
+        ("lost-middle", case, [parts[0], parts[2]], order_error),
+        ("reordered", case, parts[::-1], order_error),
+        ("unfinished", case, parts[:-1], order_error),
+        ("wrong-parent", case, [parts[0], (middle_trace, wrong_parent, middle_state), parts[2]], order_error),
+        ("damaged-seal", case, [parts[0], (middle_trace, damaged_log, damaged), parts[2]], "C03 checkpoint seal"),
+        ("wrong-case", dict(case, motion="fixed"), parts, "checkpoint case, ordinal and actual time"),
+        ("wrong-program", dict(case, program_sha256="0" * 64), parts, "checkpoint uses the registered executable"),
+        ("wrong-clock", case, [parts[0], (wrong_cfl, middle_log, middle_state), parts[2]],
+         "contiguous C03 stage clock and CFL limit"),
+        ("unclosed-snapshot", case, [*parts[:-1], (no_end, last_log, last_state)], "missing C03 native trace record"),
+    )
+    output = folder / "rejected.txt"
+    outcomes = {}
+    for label, selection, pieces, message in candidates:
+        try:
+            stitch(selection, pieces, output)
+        except ValueError as error:
+            require(str(error) == message, f"{label} reached the intended stitch check: {error}")
+        else:
+            raise ValueError(f"{label} was accepted by stitch")
+        require(not output.exists() and not list(folder.glob(".rejected.txt.*.partial")), "no partial C03 trace")
+        outcomes[label] = message
+    output.write_bytes(b"existing C03 trace\n")
+    try:
+        stitch(case, parts, output)
+    except ValueError as error:
+        require(str(error) == "C03 trace destination already exists", "no replacement")
+        outcomes["existing"] = str(error)
+    else:
+        raise ValueError("stitch accepted an existing destination")
+    require(output.read_bytes() == b"existing C03 trace\n", "preserved existing C03 trace")
+    return outcomes
+
+
+def replay(driver, program, fixture, end, motion, audit, folder):
     name = "audit" if audit else "evolve"
     prefix = "audit-" if audit else ""
     common = [fixture, "8", "2", motion, end, "4"]
@@ -70,8 +133,27 @@ def replay(driver, fixture, end, motion, audit, folder):
     single = segment_record(result, one_shot, 0, 4, True, "-")
     require(result.stdout == direct.stdout and single["checkpoint"] == receipts[-1]["checkpoint"],
             "restarted and uninterrupted checkpoint bytes and trace")
+
+    parts = []
+    for index, (log, state) in enumerate(zip(logs, paths)):
+        trace = folder / f"part{index}.txt"
+        stderr = folder / f"part{index}.log"
+        trace.write_bytes(log.stdout)
+        stderr.write_bytes(log.stderr)
+        parts.append((trace, stderr, state))
+    case = dict(fixture=fixture, n=8, threads=2, motion=motion, end=float(end),
+                cap_count=4, audit=audit, program_sha256=program["sha256"])
+    combined = folder / "combined.txt"
+    stitched = stitch(case, parts, combined)
+    require(combined.read_bytes() == direct.stdout and stitched["sha256"] == pin(joined)["sha256"]
+            and stitched["bytes"] == len(joined) and stitched["accepted_steps"] == 4
+            and stitched["final_time"] == float(end)
+            and stitched["final_checkpoint_sha256"] == single["checkpoint"]["sha256"]
+            and len(stitched["segments"]) == len(parts), "checked stitch matches the original native trace")
+    rejects = stitch_rejections(case, parts, folder) if audit and motion == "separable" and fixture == FIXTURES[1][0] else {}
     return dict(trace=pin(joined), terminal=single["checkpoint"], segments=receipts,
-                stage_records=sum(line.startswith(b"STAGE ") for line in joined.splitlines()))
+                stage_records=sum(line.startswith(b"STAGE ") for line in joined.splitlines()),
+                stitched=stitched, stitch_rejected=rejects)
 
 
 def invalid_inputs(driver, directory):
@@ -114,12 +196,13 @@ def main():
     parser.add_argument("prior_separable", type=Path)
     args = parser.parse_args()
     driver = args.driver.resolve(strict=True)
+    program = pin(driver.read_bytes())
     records = []
     for fixture, end in FIXTURES:
         for motion in MOTIONS:
             for audit in (False, True):
                 with tempfile.TemporaryDirectory() as work:
-                    record = replay(driver, fixture, end, motion, audit, Path(work))
+                    record = replay(driver, program, fixture, end, motion, audit, Path(work))
                 prior = None
                 if motion == "separable":
                     suffix = "audit" if audit else "evolution"
@@ -132,7 +215,7 @@ def main():
                                     previously_archived=prior is not None, **record))
     with tempfile.TemporaryDirectory() as work:
         negatives = invalid_inputs(driver, Path(work))
-    print(json.dumps(dict(schema="openmhd-c03-cartesian-segment-controls-v1", driver=pin(driver.read_bytes()),
+    print(json.dumps(dict(schema="openmhd-c03-cartesian-segment-controls-v1", driver=program,
                           records=records, rejected=negatives, whole_C03=False),
                      sort_keys=True, indent=2, allow_nan=False))
 

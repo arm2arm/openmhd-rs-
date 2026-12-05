@@ -1,0 +1,1659 @@
+{
+  "driver": {
+    "bytes": 5135536,
+    "sha256": "dedcee0a20208119d3dce7f8276706875b094e87c9f0011b7fd8083b86448660"
+  },
+  "records": [
+    {
+      "audit": false,
+      "fixture": "periodic-blast-v1",
+      "motion": "fixed",
+      "previously_archived": true,
+      "segments": [
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "e0d1ed9a3d6e2577ec4099d4a9d70a28b9bf066e2d3e4b5175cbbafa7c3d0d92"
+          },
+          "finished": false,
+          "first": 0,
+          "last": 1,
+          "parent": "-",
+          "time": 3.0517578125e-05
+        },
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "4231cf01e0a16293f51b0649179ed6200fd814e2d0c00448a32878e08c6b6cdd"
+          },
+          "finished": false,
+          "first": 1,
+          "last": 3,
+          "parent": "e0d1ed9a3d6e2577ec4099d4a9d70a28b9bf066e2d3e4b5175cbbafa7c3d0d92",
+          "time": 9.1552734375e-05
+        },
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "5248fef00d7165b0f86264d4fbc85ca638eb2b3a0748121af8d120a6532fbc0f"
+          },
+          "finished": true,
+          "first": 3,
+          "last": 4,
+          "parent": "4231cf01e0a16293f51b0649179ed6200fd814e2d0c00448a32878e08c6b6cdd",
+          "time": 0.0001220703125
+        }
+      ],
+      "stage_records": 8,
+      "stitch_rejected": {},
+      "stitched": {
+        "accepted_steps": 4,
+        "build_sha256": "f910877f99dfe8abb9efbf2cd9db86a4a40acec147b9e2d0a1c6f39871b10ae2",
+        "bytes": 1133950,
+        "case": {
+          "audit": false,
+          "cap_count": 4,
+          "end": 0.0001220703125,
+          "fixture": "periodic-blast-v1",
+          "motion": "fixed",
+          "n": 8,
+          "program_sha256": "dedcee0a20208119d3dce7f8276706875b094e87c9f0011b7fd8083b86448660",
+          "threads": 2
+        },
+        "counts": {
+          "C03_SNAPSHOT": 1,
+          "CELL": 512,
+          "END_SNAPSHOT": 1,
+          "EVOLUTION": 1,
+          "POLYGON": 3072,
+          "STAGE": 8,
+          "openmhd-c03-cartesian-evolution-v1": 1
+        },
+        "final_checkpoint_sha256": "5248fef00d7165b0f86264d4fbc85ca638eb2b3a0748121af8d120a6532fbc0f",
+        "final_time": 0.0001220703125,
+        "schema": "openmhd-c03-stitched-cartesian-v1",
+        "segments": [
+          {
+            "counts": {
+              "EVOLUTION": 1,
+              "STAGE": 2,
+              "openmhd-c03-cartesian-evolution-v1": 1
+            },
+            "digest": "e0d1ed9a3d6e2577ec4099d4a9d70a28b9bf066e2d3e4b5175cbbafa7c3d0d92",
+            "finished": false,
+            "first": 0,
+            "last": 1,
+            "parent": "-",
+            "size": 82448,
+            "stdout_bytes": 964,
+            "stdout_sha256": "1f2e6614c49210674b7d1978dce75365fd0f6f70c690248d9da771bcdf95f294",
+            "time": 3.0517578125e-05
+          },
+          {
+            "counts": {
+              "STAGE": 4
+            },
+            "digest": "4231cf01e0a16293f51b0649179ed6200fd814e2d0c00448a32878e08c6b6cdd",
+            "finished": false,
+            "first": 1,
+            "last": 3,
+            "parent": "e0d1ed9a3d6e2577ec4099d4a9d70a28b9bf066e2d3e4b5175cbbafa7c3d0d92",
+            "size": 82448,
+            "stdout_bytes": 1268,
+            "stdout_sha256": "080482239b26833a52d28ee1ee052ae6f7644d24780376dfde4d6b338cdfb7bd",
+            "time": 9.1552734375e-05
+          },
+          {
+            "counts": {
+              "C03_SNAPSHOT": 1,
+              "CELL": 512,
+              "END_SNAPSHOT": 1,
+              "POLYGON": 3072,
+              "STAGE": 2
+            },
+            "digest": "5248fef00d7165b0f86264d4fbc85ca638eb2b3a0748121af8d120a6532fbc0f",
+            "finished": true,
+            "first": 3,
+            "last": 4,
+            "parent": "4231cf01e0a16293f51b0649179ed6200fd814e2d0c00448a32878e08c6b6cdd",
+            "size": 82448,
+            "stdout_bytes": 1131718,
+            "stdout_sha256": "569a47f5e66907b84764994dd87f2bd00fc6f570ae7ccf3b85c4668312fd9c4b",
+            "time": 0.0001220703125
+          }
+        ],
+        "sha256": "97f239a8a0487ab2a9098e1f1928aa6f562bb4de62d55ecf95064fa37bd1f907"
+      },
+      "terminal": {
+        "bytes": 82448,
+        "sha256": "5248fef00d7165b0f86264d4fbc85ca638eb2b3a0748121af8d120a6532fbc0f"
+      },
+      "trace": {
+        "bytes": 1133950,
+        "sha256": "97f239a8a0487ab2a9098e1f1928aa6f562bb4de62d55ecf95064fa37bd1f907"
+      }
+    },
+    {
+      "audit": true,
+      "fixture": "periodic-blast-v1",
+      "motion": "fixed",
+      "previously_archived": false,
+      "segments": [
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "aa59f8b8e32c651a906805be4e6a1bf92e437667cff488bec00a810ceb3a6320"
+          },
+          "finished": false,
+          "first": 0,
+          "last": 1,
+          "parent": "-",
+          "time": 3.0517578125e-05
+        },
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "11f82c0bf6fd4ac33bf22b91ab8f79b09a4f54058c22a40f15e38b19e35f0cbc"
+          },
+          "finished": false,
+          "first": 1,
+          "last": 3,
+          "parent": "aa59f8b8e32c651a906805be4e6a1bf92e437667cff488bec00a810ceb3a6320",
+          "time": 9.1552734375e-05
+        },
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "f1a50f4bc5b4dd9cafa487f69b49f1194da71d5290d703b708602e2ae4115bbf"
+          },
+          "finished": true,
+          "first": 3,
+          "last": 4,
+          "parent": "11f82c0bf6fd4ac33bf22b91ab8f79b09a4f54058c22a40f15e38b19e35f0cbc",
+          "time": 0.0001220703125
+        }
+      ],
+      "stage_records": 8,
+      "stitch_rejected": {},
+      "stitched": {
+        "accepted_steps": 4,
+        "build_sha256": "f910877f99dfe8abb9efbf2cd9db86a4a40acec147b9e2d0a1c6f39871b10ae2",
+        "bytes": 4817791,
+        "case": {
+          "audit": true,
+          "cap_count": 4,
+          "end": 0.0001220703125,
+          "fixture": "periodic-blast-v1",
+          "motion": "fixed",
+          "n": 8,
+          "program_sha256": "dedcee0a20208119d3dce7f8276706875b094e87c9f0011b7fd8083b86448660",
+          "threads": 2
+        },
+        "counts": {
+          "C03_SNAPSHOT": 1,
+          "CELL": 512,
+          "END_SNAPSHOT": 1,
+          "EVOLUTION": 1,
+          "EXCHANGE": 12288,
+          "POLYGON": 3072,
+          "STAGE": 8,
+          "STAGE_CELL": 4096,
+          "openmhd-c03-cartesian-face-audit-v1": 1
+        },
+        "final_checkpoint_sha256": "f1a50f4bc5b4dd9cafa487f69b49f1194da71d5290d703b708602e2ae4115bbf",
+        "final_time": 0.0001220703125,
+        "schema": "openmhd-c03-stitched-cartesian-v1",
+        "segments": [
+          {
+            "counts": {
+              "EVOLUTION": 1,
+              "EXCHANGE": 3072,
+              "STAGE": 2,
+              "STAGE_CELL": 1024,
+              "openmhd-c03-cartesian-face-audit-v1": 1
+            },
+            "digest": "aa59f8b8e32c651a906805be4e6a1bf92e437667cff488bec00a810ceb3a6320",
+            "finished": false,
+            "first": 0,
+            "last": 1,
+            "parent": "-",
+            "size": 82448,
+            "stdout_bytes": 921925,
+            "stdout_sha256": "ff650e305a910864fed0279ac14b7077dd5f3092034ab4a900d1fe5c271e390f",
+            "time": 3.0517578125e-05
+          },
+          {
+            "counts": {
+              "EXCHANGE": 6144,
+              "STAGE": 4,
+              "STAGE_CELL": 2048
+            },
+            "digest": "11f82c0bf6fd4ac33bf22b91ab8f79b09a4f54058c22a40f15e38b19e35f0cbc",
+            "finished": false,
+            "first": 1,
+            "last": 3,
+            "parent": "aa59f8b8e32c651a906805be4e6a1bf92e437667cff488bec00a810ceb3a6320",
+            "size": 82448,
+            "stdout_bytes": 1843188,
+            "stdout_sha256": "1a466bfa3feb3bd1292b3abf1ce3b0c9578a91f1a7eef8cf448dc6a0f86663cd",
+            "time": 9.1552734375e-05
+          },
+          {
+            "counts": {
+              "C03_SNAPSHOT": 1,
+              "CELL": 512,
+              "END_SNAPSHOT": 1,
+              "EXCHANGE": 3072,
+              "POLYGON": 3072,
+              "STAGE": 2,
+              "STAGE_CELL": 1024
+            },
+            "digest": "f1a50f4bc5b4dd9cafa487f69b49f1194da71d5290d703b708602e2ae4115bbf",
+            "finished": true,
+            "first": 3,
+            "last": 4,
+            "parent": "11f82c0bf6fd4ac33bf22b91ab8f79b09a4f54058c22a40f15e38b19e35f0cbc",
+            "size": 82448,
+            "stdout_bytes": 2052678,
+            "stdout_sha256": "0187a319631f942985674d7dfd6ff1c830c370299b8095a48a94a567f2336fb3",
+            "time": 0.0001220703125
+          }
+        ],
+        "sha256": "f9cd04166bb73503dc4a6ee694342e193dbd9490a0791e956262e83facf2850b"
+      },
+      "terminal": {
+        "bytes": 82448,
+        "sha256": "f1a50f4bc5b4dd9cafa487f69b49f1194da71d5290d703b708602e2ae4115bbf"
+      },
+      "trace": {
+        "bytes": 4817791,
+        "sha256": "f9cd04166bb73503dc4a6ee694342e193dbd9490a0791e956262e83facf2850b"
+      }
+    },
+    {
+      "audit": false,
+      "fixture": "periodic-blast-v1",
+      "motion": "rigid",
+      "previously_archived": true,
+      "segments": [
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "ba5e9cbc857cf44e47fc1f971d9ebdfc1f34e7de766c7d925ed3762699e40782"
+          },
+          "finished": false,
+          "first": 0,
+          "last": 1,
+          "parent": "-",
+          "time": 3.0517578125e-05
+        },
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "e183584d2daaff61b60572758c312253bb96b75556f9911415679f1c982f1772"
+          },
+          "finished": false,
+          "first": 1,
+          "last": 3,
+          "parent": "ba5e9cbc857cf44e47fc1f971d9ebdfc1f34e7de766c7d925ed3762699e40782",
+          "time": 9.1552734375e-05
+        },
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "c8a751f3e321ffca66e05a592e4ea25fc074c5c08a484e6571e5a316e978048f"
+          },
+          "finished": true,
+          "first": 3,
+          "last": 4,
+          "parent": "e183584d2daaff61b60572758c312253bb96b75556f9911415679f1c982f1772",
+          "time": 0.0001220703125
+        }
+      ],
+      "stage_records": 8,
+      "stitch_rejected": {},
+      "stitched": {
+        "accepted_steps": 4,
+        "build_sha256": "f910877f99dfe8abb9efbf2cd9db86a4a40acec147b9e2d0a1c6f39871b10ae2",
+        "bytes": 1133950,
+        "case": {
+          "audit": false,
+          "cap_count": 4,
+          "end": 0.0001220703125,
+          "fixture": "periodic-blast-v1",
+          "motion": "rigid",
+          "n": 8,
+          "program_sha256": "dedcee0a20208119d3dce7f8276706875b094e87c9f0011b7fd8083b86448660",
+          "threads": 2
+        },
+        "counts": {
+          "C03_SNAPSHOT": 1,
+          "CELL": 512,
+          "END_SNAPSHOT": 1,
+          "EVOLUTION": 1,
+          "POLYGON": 3072,
+          "STAGE": 8,
+          "openmhd-c03-cartesian-evolution-v1": 1
+        },
+        "final_checkpoint_sha256": "c8a751f3e321ffca66e05a592e4ea25fc074c5c08a484e6571e5a316e978048f",
+        "final_time": 0.0001220703125,
+        "schema": "openmhd-c03-stitched-cartesian-v1",
+        "segments": [
+          {
+            "counts": {
+              "EVOLUTION": 1,
+              "STAGE": 2,
+              "openmhd-c03-cartesian-evolution-v1": 1
+            },
+            "digest": "ba5e9cbc857cf44e47fc1f971d9ebdfc1f34e7de766c7d925ed3762699e40782",
+            "finished": false,
+            "first": 0,
+            "last": 1,
+            "parent": "-",
+            "size": 82448,
+            "stdout_bytes": 964,
+            "stdout_sha256": "f89a90cb4f6f3f0949437c312141aa502cb16273120698092a40a03b4408ca46",
+            "time": 3.0517578125e-05
+          },
+          {
+            "counts": {
+              "STAGE": 4
+            },
+            "digest": "e183584d2daaff61b60572758c312253bb96b75556f9911415679f1c982f1772",
+            "finished": false,
+            "first": 1,
+            "last": 3,
+            "parent": "ba5e9cbc857cf44e47fc1f971d9ebdfc1f34e7de766c7d925ed3762699e40782",
+            "size": 82448,
+            "stdout_bytes": 1268,
+            "stdout_sha256": "96d052db88690e5bfe13f340ac5dacf68c9734bf8a61cacec0e59db92661574b",
+            "time": 9.1552734375e-05
+          },
+          {
+            "counts": {
+              "C03_SNAPSHOT": 1,
+              "CELL": 512,
+              "END_SNAPSHOT": 1,
+              "POLYGON": 3072,
+              "STAGE": 2
+            },
+            "digest": "c8a751f3e321ffca66e05a592e4ea25fc074c5c08a484e6571e5a316e978048f",
+            "finished": true,
+            "first": 3,
+            "last": 4,
+            "parent": "e183584d2daaff61b60572758c312253bb96b75556f9911415679f1c982f1772",
+            "size": 82448,
+            "stdout_bytes": 1131718,
+            "stdout_sha256": "49264c7d265cf86d80c302f232ca9b8214756838b99c6085bcb6b9c980a8f51e",
+            "time": 0.0001220703125
+          }
+        ],
+        "sha256": "7bf8cd2528b9a222a4d04cc086bceb02071ce36f5c04e71e14ea6986ddb95730"
+      },
+      "terminal": {
+        "bytes": 82448,
+        "sha256": "c8a751f3e321ffca66e05a592e4ea25fc074c5c08a484e6571e5a316e978048f"
+      },
+      "trace": {
+        "bytes": 1133950,
+        "sha256": "7bf8cd2528b9a222a4d04cc086bceb02071ce36f5c04e71e14ea6986ddb95730"
+      }
+    },
+    {
+      "audit": true,
+      "fixture": "periodic-blast-v1",
+      "motion": "rigid",
+      "previously_archived": false,
+      "segments": [
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "af919a5e5df79804cd5986439bb381d15651f0847e0f52fae0bb72f94f924378"
+          },
+          "finished": false,
+          "first": 0,
+          "last": 1,
+          "parent": "-",
+          "time": 3.0517578125e-05
+        },
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "c96276e758ee51510e0282d916aa2c728485a991bcb36ab3f4b2259ba7dc57a9"
+          },
+          "finished": false,
+          "first": 1,
+          "last": 3,
+          "parent": "af919a5e5df79804cd5986439bb381d15651f0847e0f52fae0bb72f94f924378",
+          "time": 9.1552734375e-05
+        },
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "3992ff7c1c639628fa9d7099ffae4b137d02d1ac4f2540b173b99fbcbdd977a2"
+          },
+          "finished": true,
+          "first": 3,
+          "last": 4,
+          "parent": "c96276e758ee51510e0282d916aa2c728485a991bcb36ab3f4b2259ba7dc57a9",
+          "time": 0.0001220703125
+        }
+      ],
+      "stage_records": 8,
+      "stitch_rejected": {},
+      "stitched": {
+        "accepted_steps": 4,
+        "build_sha256": "f910877f99dfe8abb9efbf2cd9db86a4a40acec147b9e2d0a1c6f39871b10ae2",
+        "bytes": 4817791,
+        "case": {
+          "audit": true,
+          "cap_count": 4,
+          "end": 0.0001220703125,
+          "fixture": "periodic-blast-v1",
+          "motion": "rigid",
+          "n": 8,
+          "program_sha256": "dedcee0a20208119d3dce7f8276706875b094e87c9f0011b7fd8083b86448660",
+          "threads": 2
+        },
+        "counts": {
+          "C03_SNAPSHOT": 1,
+          "CELL": 512,
+          "END_SNAPSHOT": 1,
+          "EVOLUTION": 1,
+          "EXCHANGE": 12288,
+          "POLYGON": 3072,
+          "STAGE": 8,
+          "STAGE_CELL": 4096,
+          "openmhd-c03-cartesian-face-audit-v1": 1
+        },
+        "final_checkpoint_sha256": "3992ff7c1c639628fa9d7099ffae4b137d02d1ac4f2540b173b99fbcbdd977a2",
+        "final_time": 0.0001220703125,
+        "schema": "openmhd-c03-stitched-cartesian-v1",
+        "segments": [
+          {
+            "counts": {
+              "EVOLUTION": 1,
+              "EXCHANGE": 3072,
+              "STAGE": 2,
+              "STAGE_CELL": 1024,
+              "openmhd-c03-cartesian-face-audit-v1": 1
+            },
+            "digest": "af919a5e5df79804cd5986439bb381d15651f0847e0f52fae0bb72f94f924378",
+            "finished": false,
+            "first": 0,
+            "last": 1,
+            "parent": "-",
+            "size": 82448,
+            "stdout_bytes": 921925,
+            "stdout_sha256": "aad3bb9f686c97c9f1771efb6f04fa567565bbdd02b993050c7f267b0a4fcadd",
+            "time": 3.0517578125e-05
+          },
+          {
+            "counts": {
+              "EXCHANGE": 6144,
+              "STAGE": 4,
+              "STAGE_CELL": 2048
+            },
+            "digest": "c96276e758ee51510e0282d916aa2c728485a991bcb36ab3f4b2259ba7dc57a9",
+            "finished": false,
+            "first": 1,
+            "last": 3,
+            "parent": "af919a5e5df79804cd5986439bb381d15651f0847e0f52fae0bb72f94f924378",
+            "size": 82448,
+            "stdout_bytes": 1843188,
+            "stdout_sha256": "eb60ee34fd64d583f14e901f84af333c66f0bc0cc2905a64217af020f7545d65",
+            "time": 9.1552734375e-05
+          },
+          {
+            "counts": {
+              "C03_SNAPSHOT": 1,
+              "CELL": 512,
+              "END_SNAPSHOT": 1,
+              "EXCHANGE": 3072,
+              "POLYGON": 3072,
+              "STAGE": 2,
+              "STAGE_CELL": 1024
+            },
+            "digest": "3992ff7c1c639628fa9d7099ffae4b137d02d1ac4f2540b173b99fbcbdd977a2",
+            "finished": true,
+            "first": 3,
+            "last": 4,
+            "parent": "c96276e758ee51510e0282d916aa2c728485a991bcb36ab3f4b2259ba7dc57a9",
+            "size": 82448,
+            "stdout_bytes": 2052678,
+            "stdout_sha256": "dfe1236820e7c2db4d30826e2d5ed798eb5bae931360086f358d1a70db907150",
+            "time": 0.0001220703125
+          }
+        ],
+        "sha256": "1e89b93e24c62a70f56f3437cb081b949d407e20b48b161b20155f722af942d4"
+      },
+      "terminal": {
+        "bytes": 82448,
+        "sha256": "3992ff7c1c639628fa9d7099ffae4b137d02d1ac4f2540b173b99fbcbdd977a2"
+      },
+      "trace": {
+        "bytes": 4817791,
+        "sha256": "1e89b93e24c62a70f56f3437cb081b949d407e20b48b161b20155f722af942d4"
+      }
+    },
+    {
+      "audit": false,
+      "fixture": "periodic-blast-v1",
+      "motion": "separable",
+      "previously_archived": true,
+      "segments": [
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "166fb53a052bddafa606e7d51aaea0a97fd247709350154f2aee54ddf1559a01"
+          },
+          "finished": false,
+          "first": 0,
+          "last": 1,
+          "parent": "-",
+          "time": 3.0517578125e-05
+        },
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "f8e010be4aaec12a0842dff118a187a4987f45fe8bc06b20a1e510095a72bf69"
+          },
+          "finished": false,
+          "first": 1,
+          "last": 3,
+          "parent": "166fb53a052bddafa606e7d51aaea0a97fd247709350154f2aee54ddf1559a01",
+          "time": 9.1552734375e-05
+        },
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "6d598c0496e9b0328c3331c24290105add7e9c1c1590489fee8e96ead9dd3119"
+          },
+          "finished": true,
+          "first": 3,
+          "last": 4,
+          "parent": "f8e010be4aaec12a0842dff118a187a4987f45fe8bc06b20a1e510095a72bf69",
+          "time": 0.0001220703125
+        }
+      ],
+      "stage_records": 8,
+      "stitch_rejected": {},
+      "stitched": {
+        "accepted_steps": 4,
+        "build_sha256": "f910877f99dfe8abb9efbf2cd9db86a4a40acec147b9e2d0a1c6f39871b10ae2",
+        "bytes": 1133954,
+        "case": {
+          "audit": false,
+          "cap_count": 4,
+          "end": 0.0001220703125,
+          "fixture": "periodic-blast-v1",
+          "motion": "separable",
+          "n": 8,
+          "program_sha256": "dedcee0a20208119d3dce7f8276706875b094e87c9f0011b7fd8083b86448660",
+          "threads": 2
+        },
+        "counts": {
+          "C03_SNAPSHOT": 1,
+          "CELL": 512,
+          "END_SNAPSHOT": 1,
+          "EVOLUTION": 1,
+          "POLYGON": 3072,
+          "STAGE": 8,
+          "openmhd-c03-cartesian-evolution-v1": 1
+        },
+        "final_checkpoint_sha256": "6d598c0496e9b0328c3331c24290105add7e9c1c1590489fee8e96ead9dd3119",
+        "final_time": 0.0001220703125,
+        "schema": "openmhd-c03-stitched-cartesian-v1",
+        "segments": [
+          {
+            "counts": {
+              "EVOLUTION": 1,
+              "STAGE": 2,
+              "openmhd-c03-cartesian-evolution-v1": 1
+            },
+            "digest": "166fb53a052bddafa606e7d51aaea0a97fd247709350154f2aee54ddf1559a01",
+            "finished": false,
+            "first": 0,
+            "last": 1,
+            "parent": "-",
+            "size": 82448,
+            "stdout_bytes": 968,
+            "stdout_sha256": "e7ea672f785f5282b353ef727ee1e89844343a6605bd12e04842695c174b0a65",
+            "time": 3.0517578125e-05
+          },
+          {
+            "counts": {
+              "STAGE": 4
+            },
+            "digest": "f8e010be4aaec12a0842dff118a187a4987f45fe8bc06b20a1e510095a72bf69",
+            "finished": false,
+            "first": 1,
+            "last": 3,
+            "parent": "166fb53a052bddafa606e7d51aaea0a97fd247709350154f2aee54ddf1559a01",
+            "size": 82448,
+            "stdout_bytes": 1268,
+            "stdout_sha256": "c82999ac7b54548f966d533f2a54bb889d0a93333a8e8359863c9f602a91a7ff",
+            "time": 9.1552734375e-05
+          },
+          {
+            "counts": {
+              "C03_SNAPSHOT": 1,
+              "CELL": 512,
+              "END_SNAPSHOT": 1,
+              "POLYGON": 3072,
+              "STAGE": 2
+            },
+            "digest": "6d598c0496e9b0328c3331c24290105add7e9c1c1590489fee8e96ead9dd3119",
+            "finished": true,
+            "first": 3,
+            "last": 4,
+            "parent": "f8e010be4aaec12a0842dff118a187a4987f45fe8bc06b20a1e510095a72bf69",
+            "size": 82448,
+            "stdout_bytes": 1131718,
+            "stdout_sha256": "8c0d521b00bcd71fdfadcd96c2f9d18a3a232e8d3ac87b582bf21e6775565b8c",
+            "time": 0.0001220703125
+          }
+        ],
+        "sha256": "00da0e2cc5f170ff6de0293a09bc96092ec400aa704a229dac07c181b655d739"
+      },
+      "terminal": {
+        "bytes": 82448,
+        "sha256": "6d598c0496e9b0328c3331c24290105add7e9c1c1590489fee8e96ead9dd3119"
+      },
+      "trace": {
+        "bytes": 1133954,
+        "sha256": "00da0e2cc5f170ff6de0293a09bc96092ec400aa704a229dac07c181b655d739"
+      }
+    },
+    {
+      "audit": true,
+      "fixture": "periodic-blast-v1",
+      "motion": "separable",
+      "previously_archived": true,
+      "segments": [
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "af1db51c245a323d2bb08216d0c04ebc09af6c7b4cebc4f315f973451a248c2b"
+          },
+          "finished": false,
+          "first": 0,
+          "last": 1,
+          "parent": "-",
+          "time": 3.0517578125e-05
+        },
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "fa6a2204448a259d5b027fba73502a349c60ae29f5ac8ebe048e445c863d5f63"
+          },
+          "finished": false,
+          "first": 1,
+          "last": 3,
+          "parent": "af1db51c245a323d2bb08216d0c04ebc09af6c7b4cebc4f315f973451a248c2b",
+          "time": 9.1552734375e-05
+        },
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "515c5a765c9ed7a3fe9b476305decd9548c03c15278356e3f3e79f86060b669a"
+          },
+          "finished": true,
+          "first": 3,
+          "last": 4,
+          "parent": "fa6a2204448a259d5b027fba73502a349c60ae29f5ac8ebe048e445c863d5f63",
+          "time": 0.0001220703125
+        }
+      ],
+      "stage_records": 8,
+      "stitch_rejected": {},
+      "stitched": {
+        "accepted_steps": 4,
+        "build_sha256": "f910877f99dfe8abb9efbf2cd9db86a4a40acec147b9e2d0a1c6f39871b10ae2",
+        "bytes": 4817795,
+        "case": {
+          "audit": true,
+          "cap_count": 4,
+          "end": 0.0001220703125,
+          "fixture": "periodic-blast-v1",
+          "motion": "separable",
+          "n": 8,
+          "program_sha256": "dedcee0a20208119d3dce7f8276706875b094e87c9f0011b7fd8083b86448660",
+          "threads": 2
+        },
+        "counts": {
+          "C03_SNAPSHOT": 1,
+          "CELL": 512,
+          "END_SNAPSHOT": 1,
+          "EVOLUTION": 1,
+          "EXCHANGE": 12288,
+          "POLYGON": 3072,
+          "STAGE": 8,
+          "STAGE_CELL": 4096,
+          "openmhd-c03-cartesian-face-audit-v1": 1
+        },
+        "final_checkpoint_sha256": "515c5a765c9ed7a3fe9b476305decd9548c03c15278356e3f3e79f86060b669a",
+        "final_time": 0.0001220703125,
+        "schema": "openmhd-c03-stitched-cartesian-v1",
+        "segments": [
+          {
+            "counts": {
+              "EVOLUTION": 1,
+              "EXCHANGE": 3072,
+              "STAGE": 2,
+              "STAGE_CELL": 1024,
+              "openmhd-c03-cartesian-face-audit-v1": 1
+            },
+            "digest": "af1db51c245a323d2bb08216d0c04ebc09af6c7b4cebc4f315f973451a248c2b",
+            "finished": false,
+            "first": 0,
+            "last": 1,
+            "parent": "-",
+            "size": 82448,
+            "stdout_bytes": 921929,
+            "stdout_sha256": "65d40c24752ab7dd50f0a0ac7b0cb77f403882ac2c865821fa2bfe066f35ff3e",
+            "time": 3.0517578125e-05
+          },
+          {
+            "counts": {
+              "EXCHANGE": 6144,
+              "STAGE": 4,
+              "STAGE_CELL": 2048
+            },
+            "digest": "fa6a2204448a259d5b027fba73502a349c60ae29f5ac8ebe048e445c863d5f63",
+            "finished": false,
+            "first": 1,
+            "last": 3,
+            "parent": "af1db51c245a323d2bb08216d0c04ebc09af6c7b4cebc4f315f973451a248c2b",
+            "size": 82448,
+            "stdout_bytes": 1843188,
+            "stdout_sha256": "74740e8d608d3e185001faa490c29c30134fdeb0813824f4e0a5902b681de7f2",
+            "time": 9.1552734375e-05
+          },
+          {
+            "counts": {
+              "C03_SNAPSHOT": 1,
+              "CELL": 512,
+              "END_SNAPSHOT": 1,
+              "EXCHANGE": 3072,
+              "POLYGON": 3072,
+              "STAGE": 2,
+              "STAGE_CELL": 1024
+            },
+            "digest": "515c5a765c9ed7a3fe9b476305decd9548c03c15278356e3f3e79f86060b669a",
+            "finished": true,
+            "first": 3,
+            "last": 4,
+            "parent": "fa6a2204448a259d5b027fba73502a349c60ae29f5ac8ebe048e445c863d5f63",
+            "size": 82448,
+            "stdout_bytes": 2052678,
+            "stdout_sha256": "c3bbeaf0e2e5028e4a5ec38c84800b4ee94b9002b0f63613ff6988be63f64615",
+            "time": 0.0001220703125
+          }
+        ],
+        "sha256": "f198dc2df0ca4252e0e36d04b2f11c80dc0071276cae1005f3a48497a459f035"
+      },
+      "terminal": {
+        "bytes": 82448,
+        "sha256": "515c5a765c9ed7a3fe9b476305decd9548c03c15278356e3f3e79f86060b669a"
+      },
+      "trace": {
+        "bytes": 4817795,
+        "sha256": "f198dc2df0ca4252e0e36d04b2f11c80dc0071276cae1005f3a48497a459f035"
+      }
+    },
+    {
+      "audit": false,
+      "fixture": "periodic-orszag-tang-v1",
+      "motion": "fixed",
+      "previously_archived": true,
+      "segments": [
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "367e565ba33aff1b713cf81707c1107d34550a0d34a3424bbff69d30b53d802a"
+          },
+          "finished": false,
+          "first": 0,
+          "last": 1,
+          "parent": "-",
+          "time": 0.00048828125
+        },
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "6ec56d0b6829f337a5821a9aa63a3fcd9580d6bfcbb68798461ed6ef264aaefc"
+          },
+          "finished": false,
+          "first": 1,
+          "last": 3,
+          "parent": "367e565ba33aff1b713cf81707c1107d34550a0d34a3424bbff69d30b53d802a",
+          "time": 0.00146484375
+        },
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "ddb6ef9a295a6edd6f159082fe360e79444d3498847aef1dc5c8d9fabff812e8"
+          },
+          "finished": true,
+          "first": 3,
+          "last": 4,
+          "parent": "6ec56d0b6829f337a5821a9aa63a3fcd9580d6bfcbb68798461ed6ef264aaefc",
+          "time": 0.001953125
+        }
+      ],
+      "stage_records": 8,
+      "stitch_rejected": {},
+      "stitched": {
+        "accepted_steps": 4,
+        "build_sha256": "f910877f99dfe8abb9efbf2cd9db86a4a40acec147b9e2d0a1c6f39871b10ae2",
+        "bytes": 1133956,
+        "case": {
+          "audit": false,
+          "cap_count": 4,
+          "end": 0.001953125,
+          "fixture": "periodic-orszag-tang-v1",
+          "motion": "fixed",
+          "n": 8,
+          "program_sha256": "dedcee0a20208119d3dce7f8276706875b094e87c9f0011b7fd8083b86448660",
+          "threads": 2
+        },
+        "counts": {
+          "C03_SNAPSHOT": 1,
+          "CELL": 512,
+          "END_SNAPSHOT": 1,
+          "EVOLUTION": 1,
+          "POLYGON": 3072,
+          "STAGE": 8,
+          "openmhd-c03-cartesian-evolution-v1": 1
+        },
+        "final_checkpoint_sha256": "ddb6ef9a295a6edd6f159082fe360e79444d3498847aef1dc5c8d9fabff812e8",
+        "final_time": 0.001953125,
+        "schema": "openmhd-c03-stitched-cartesian-v1",
+        "segments": [
+          {
+            "counts": {
+              "EVOLUTION": 1,
+              "STAGE": 2,
+              "openmhd-c03-cartesian-evolution-v1": 1
+            },
+            "digest": "367e565ba33aff1b713cf81707c1107d34550a0d34a3424bbff69d30b53d802a",
+            "finished": false,
+            "first": 0,
+            "last": 1,
+            "parent": "-",
+            "size": 82448,
+            "stdout_bytes": 970,
+            "stdout_sha256": "53a3870ff698159d7a140b571375e2d81c385479b87bc21abc165bd1ae1cf0e7",
+            "time": 0.00048828125
+          },
+          {
+            "counts": {
+              "STAGE": 4
+            },
+            "digest": "6ec56d0b6829f337a5821a9aa63a3fcd9580d6bfcbb68798461ed6ef264aaefc",
+            "finished": false,
+            "first": 1,
+            "last": 3,
+            "parent": "367e565ba33aff1b713cf81707c1107d34550a0d34a3424bbff69d30b53d802a",
+            "size": 82448,
+            "stdout_bytes": 1268,
+            "stdout_sha256": "e891046d1ff8c78798658d6a86d702e493dcce2f7bb1fe2a7e14a55fa7f3ecfe",
+            "time": 0.00146484375
+          },
+          {
+            "counts": {
+              "C03_SNAPSHOT": 1,
+              "CELL": 512,
+              "END_SNAPSHOT": 1,
+              "POLYGON": 3072,
+              "STAGE": 2
+            },
+            "digest": "ddb6ef9a295a6edd6f159082fe360e79444d3498847aef1dc5c8d9fabff812e8",
+            "finished": true,
+            "first": 3,
+            "last": 4,
+            "parent": "6ec56d0b6829f337a5821a9aa63a3fcd9580d6bfcbb68798461ed6ef264aaefc",
+            "size": 82448,
+            "stdout_bytes": 1131718,
+            "stdout_sha256": "4015282e0417cda453731da802e14d730b8783783a934b00e1b8275e2692a744",
+            "time": 0.001953125
+          }
+        ],
+        "sha256": "4f6d9099de2ecdc6563e9fb203adfce3b6baf957e0229350e072a19481c42787"
+      },
+      "terminal": {
+        "bytes": 82448,
+        "sha256": "ddb6ef9a295a6edd6f159082fe360e79444d3498847aef1dc5c8d9fabff812e8"
+      },
+      "trace": {
+        "bytes": 1133956,
+        "sha256": "4f6d9099de2ecdc6563e9fb203adfce3b6baf957e0229350e072a19481c42787"
+      }
+    },
+    {
+      "audit": true,
+      "fixture": "periodic-orszag-tang-v1",
+      "motion": "fixed",
+      "previously_archived": false,
+      "segments": [
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "731311c4a364993b19ee50450e5ee5dd44ac1833f6250af252bb62db7cfac88c"
+          },
+          "finished": false,
+          "first": 0,
+          "last": 1,
+          "parent": "-",
+          "time": 0.00048828125
+        },
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "b9823c3fcf7c25b948511e062368c024a505be96cd0d992cfa4d814966325820"
+          },
+          "finished": false,
+          "first": 1,
+          "last": 3,
+          "parent": "731311c4a364993b19ee50450e5ee5dd44ac1833f6250af252bb62db7cfac88c",
+          "time": 0.00146484375
+        },
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "f42e846461ca2adc3ada9224a80255754365047c77a3f939be298a81c06c70f1"
+          },
+          "finished": true,
+          "first": 3,
+          "last": 4,
+          "parent": "b9823c3fcf7c25b948511e062368c024a505be96cd0d992cfa4d814966325820",
+          "time": 0.001953125
+        }
+      ],
+      "stage_records": 8,
+      "stitch_rejected": {},
+      "stitched": {
+        "accepted_steps": 4,
+        "build_sha256": "f910877f99dfe8abb9efbf2cd9db86a4a40acec147b9e2d0a1c6f39871b10ae2",
+        "bytes": 4817797,
+        "case": {
+          "audit": true,
+          "cap_count": 4,
+          "end": 0.001953125,
+          "fixture": "periodic-orszag-tang-v1",
+          "motion": "fixed",
+          "n": 8,
+          "program_sha256": "dedcee0a20208119d3dce7f8276706875b094e87c9f0011b7fd8083b86448660",
+          "threads": 2
+        },
+        "counts": {
+          "C03_SNAPSHOT": 1,
+          "CELL": 512,
+          "END_SNAPSHOT": 1,
+          "EVOLUTION": 1,
+          "EXCHANGE": 12288,
+          "POLYGON": 3072,
+          "STAGE": 8,
+          "STAGE_CELL": 4096,
+          "openmhd-c03-cartesian-face-audit-v1": 1
+        },
+        "final_checkpoint_sha256": "f42e846461ca2adc3ada9224a80255754365047c77a3f939be298a81c06c70f1",
+        "final_time": 0.001953125,
+        "schema": "openmhd-c03-stitched-cartesian-v1",
+        "segments": [
+          {
+            "counts": {
+              "EVOLUTION": 1,
+              "EXCHANGE": 3072,
+              "STAGE": 2,
+              "STAGE_CELL": 1024,
+              "openmhd-c03-cartesian-face-audit-v1": 1
+            },
+            "digest": "731311c4a364993b19ee50450e5ee5dd44ac1833f6250af252bb62db7cfac88c",
+            "finished": false,
+            "first": 0,
+            "last": 1,
+            "parent": "-",
+            "size": 82448,
+            "stdout_bytes": 921931,
+            "stdout_sha256": "1b01e2707368f6424a6e5acc99c0ea7668f9190f6c9c1ba5562fc676d49b39d5",
+            "time": 0.00048828125
+          },
+          {
+            "counts": {
+              "EXCHANGE": 6144,
+              "STAGE": 4,
+              "STAGE_CELL": 2048
+            },
+            "digest": "b9823c3fcf7c25b948511e062368c024a505be96cd0d992cfa4d814966325820",
+            "finished": false,
+            "first": 1,
+            "last": 3,
+            "parent": "731311c4a364993b19ee50450e5ee5dd44ac1833f6250af252bb62db7cfac88c",
+            "size": 82448,
+            "stdout_bytes": 1843188,
+            "stdout_sha256": "4a1b836581352f274328958a2f8833643d6e8613bf963990f1971331643cc229",
+            "time": 0.00146484375
+          },
+          {
+            "counts": {
+              "C03_SNAPSHOT": 1,
+              "CELL": 512,
+              "END_SNAPSHOT": 1,
+              "EXCHANGE": 3072,
+              "POLYGON": 3072,
+              "STAGE": 2,
+              "STAGE_CELL": 1024
+            },
+            "digest": "f42e846461ca2adc3ada9224a80255754365047c77a3f939be298a81c06c70f1",
+            "finished": true,
+            "first": 3,
+            "last": 4,
+            "parent": "b9823c3fcf7c25b948511e062368c024a505be96cd0d992cfa4d814966325820",
+            "size": 82448,
+            "stdout_bytes": 2052678,
+            "stdout_sha256": "58bb1edaaba9330dac8d1fb65cbbac17afb03f9fd30e1f1160ea7dd3161d1082",
+            "time": 0.001953125
+          }
+        ],
+        "sha256": "e71f83c86636d41117a8819018a435e07d9d13e0c171da9e4d4ff51a54290db2"
+      },
+      "terminal": {
+        "bytes": 82448,
+        "sha256": "f42e846461ca2adc3ada9224a80255754365047c77a3f939be298a81c06c70f1"
+      },
+      "trace": {
+        "bytes": 4817797,
+        "sha256": "e71f83c86636d41117a8819018a435e07d9d13e0c171da9e4d4ff51a54290db2"
+      }
+    },
+    {
+      "audit": false,
+      "fixture": "periodic-orszag-tang-v1",
+      "motion": "rigid",
+      "previously_archived": true,
+      "segments": [
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "3850ec07ee379ed8611f635953240bbb4b319104469d13c2d3d5aa2b499eb3a0"
+          },
+          "finished": false,
+          "first": 0,
+          "last": 1,
+          "parent": "-",
+          "time": 0.00048828125
+        },
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "f1f64df87d2adc398ac4163805f20d25307445fbd00c30225c56589ca59f88c4"
+          },
+          "finished": false,
+          "first": 1,
+          "last": 3,
+          "parent": "3850ec07ee379ed8611f635953240bbb4b319104469d13c2d3d5aa2b499eb3a0",
+          "time": 0.00146484375
+        },
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "5a8f95fe06fee966962544603b4a706650e592b2440b78118a38381abae51b2b"
+          },
+          "finished": true,
+          "first": 3,
+          "last": 4,
+          "parent": "f1f64df87d2adc398ac4163805f20d25307445fbd00c30225c56589ca59f88c4",
+          "time": 0.001953125
+        }
+      ],
+      "stage_records": 8,
+      "stitch_rejected": {},
+      "stitched": {
+        "accepted_steps": 4,
+        "build_sha256": "f910877f99dfe8abb9efbf2cd9db86a4a40acec147b9e2d0a1c6f39871b10ae2",
+        "bytes": 1133956,
+        "case": {
+          "audit": false,
+          "cap_count": 4,
+          "end": 0.001953125,
+          "fixture": "periodic-orszag-tang-v1",
+          "motion": "rigid",
+          "n": 8,
+          "program_sha256": "dedcee0a20208119d3dce7f8276706875b094e87c9f0011b7fd8083b86448660",
+          "threads": 2
+        },
+        "counts": {
+          "C03_SNAPSHOT": 1,
+          "CELL": 512,
+          "END_SNAPSHOT": 1,
+          "EVOLUTION": 1,
+          "POLYGON": 3072,
+          "STAGE": 8,
+          "openmhd-c03-cartesian-evolution-v1": 1
+        },
+        "final_checkpoint_sha256": "5a8f95fe06fee966962544603b4a706650e592b2440b78118a38381abae51b2b",
+        "final_time": 0.001953125,
+        "schema": "openmhd-c03-stitched-cartesian-v1",
+        "segments": [
+          {
+            "counts": {
+              "EVOLUTION": 1,
+              "STAGE": 2,
+              "openmhd-c03-cartesian-evolution-v1": 1
+            },
+            "digest": "3850ec07ee379ed8611f635953240bbb4b319104469d13c2d3d5aa2b499eb3a0",
+            "finished": false,
+            "first": 0,
+            "last": 1,
+            "parent": "-",
+            "size": 82448,
+            "stdout_bytes": 970,
+            "stdout_sha256": "f6509cab84bcab8ec44a78002a8fbafae06d5a5f70e4939b6ef6b56efdf033fb",
+            "time": 0.00048828125
+          },
+          {
+            "counts": {
+              "STAGE": 4
+            },
+            "digest": "f1f64df87d2adc398ac4163805f20d25307445fbd00c30225c56589ca59f88c4",
+            "finished": false,
+            "first": 1,
+            "last": 3,
+            "parent": "3850ec07ee379ed8611f635953240bbb4b319104469d13c2d3d5aa2b499eb3a0",
+            "size": 82448,
+            "stdout_bytes": 1268,
+            "stdout_sha256": "eb8f1f92518ad6b9c6a94ef1d2287d0b1293169807765b694603e6545eaaceae",
+            "time": 0.00146484375
+          },
+          {
+            "counts": {
+              "C03_SNAPSHOT": 1,
+              "CELL": 512,
+              "END_SNAPSHOT": 1,
+              "POLYGON": 3072,
+              "STAGE": 2
+            },
+            "digest": "5a8f95fe06fee966962544603b4a706650e592b2440b78118a38381abae51b2b",
+            "finished": true,
+            "first": 3,
+            "last": 4,
+            "parent": "f1f64df87d2adc398ac4163805f20d25307445fbd00c30225c56589ca59f88c4",
+            "size": 82448,
+            "stdout_bytes": 1131718,
+            "stdout_sha256": "f9c1481840835d861bb14a7f23e2e8015f71f9ae88906c536349b5dade4981b4",
+            "time": 0.001953125
+          }
+        ],
+        "sha256": "f7a8b5bdce75f96d0e3d45202845be57ea3d3798d3788d278a5892471e6ff011"
+      },
+      "terminal": {
+        "bytes": 82448,
+        "sha256": "5a8f95fe06fee966962544603b4a706650e592b2440b78118a38381abae51b2b"
+      },
+      "trace": {
+        "bytes": 1133956,
+        "sha256": "f7a8b5bdce75f96d0e3d45202845be57ea3d3798d3788d278a5892471e6ff011"
+      }
+    },
+    {
+      "audit": true,
+      "fixture": "periodic-orszag-tang-v1",
+      "motion": "rigid",
+      "previously_archived": false,
+      "segments": [
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "53e803380bc6bd6d77ffd28f63814671c505c6dc3ee404cdc193fc4a46fa3bf3"
+          },
+          "finished": false,
+          "first": 0,
+          "last": 1,
+          "parent": "-",
+          "time": 0.00048828125
+        },
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "a30080b432194aaf4d24cb836858a35ec05c0150ae6615eb358e870e9c80af68"
+          },
+          "finished": false,
+          "first": 1,
+          "last": 3,
+          "parent": "53e803380bc6bd6d77ffd28f63814671c505c6dc3ee404cdc193fc4a46fa3bf3",
+          "time": 0.00146484375
+        },
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "ac4d64016aaf62b49bf1b11e74fd4280f3f685f1c5013605fd05fa85522cff4e"
+          },
+          "finished": true,
+          "first": 3,
+          "last": 4,
+          "parent": "a30080b432194aaf4d24cb836858a35ec05c0150ae6615eb358e870e9c80af68",
+          "time": 0.001953125
+        }
+      ],
+      "stage_records": 8,
+      "stitch_rejected": {},
+      "stitched": {
+        "accepted_steps": 4,
+        "build_sha256": "f910877f99dfe8abb9efbf2cd9db86a4a40acec147b9e2d0a1c6f39871b10ae2",
+        "bytes": 4817797,
+        "case": {
+          "audit": true,
+          "cap_count": 4,
+          "end": 0.001953125,
+          "fixture": "periodic-orszag-tang-v1",
+          "motion": "rigid",
+          "n": 8,
+          "program_sha256": "dedcee0a20208119d3dce7f8276706875b094e87c9f0011b7fd8083b86448660",
+          "threads": 2
+        },
+        "counts": {
+          "C03_SNAPSHOT": 1,
+          "CELL": 512,
+          "END_SNAPSHOT": 1,
+          "EVOLUTION": 1,
+          "EXCHANGE": 12288,
+          "POLYGON": 3072,
+          "STAGE": 8,
+          "STAGE_CELL": 4096,
+          "openmhd-c03-cartesian-face-audit-v1": 1
+        },
+        "final_checkpoint_sha256": "ac4d64016aaf62b49bf1b11e74fd4280f3f685f1c5013605fd05fa85522cff4e",
+        "final_time": 0.001953125,
+        "schema": "openmhd-c03-stitched-cartesian-v1",
+        "segments": [
+          {
+            "counts": {
+              "EVOLUTION": 1,
+              "EXCHANGE": 3072,
+              "STAGE": 2,
+              "STAGE_CELL": 1024,
+              "openmhd-c03-cartesian-face-audit-v1": 1
+            },
+            "digest": "53e803380bc6bd6d77ffd28f63814671c505c6dc3ee404cdc193fc4a46fa3bf3",
+            "finished": false,
+            "first": 0,
+            "last": 1,
+            "parent": "-",
+            "size": 82448,
+            "stdout_bytes": 921931,
+            "stdout_sha256": "823c2dcc2977d5f8b21094af11d0a546b70a0ac2b5dabbbd473d287c973c9df5",
+            "time": 0.00048828125
+          },
+          {
+            "counts": {
+              "EXCHANGE": 6144,
+              "STAGE": 4,
+              "STAGE_CELL": 2048
+            },
+            "digest": "a30080b432194aaf4d24cb836858a35ec05c0150ae6615eb358e870e9c80af68",
+            "finished": false,
+            "first": 1,
+            "last": 3,
+            "parent": "53e803380bc6bd6d77ffd28f63814671c505c6dc3ee404cdc193fc4a46fa3bf3",
+            "size": 82448,
+            "stdout_bytes": 1843188,
+            "stdout_sha256": "3b21b58c48742468f01939cf919d405d86ee82dfd6431e04f2a7d09c9097ccc3",
+            "time": 0.00146484375
+          },
+          {
+            "counts": {
+              "C03_SNAPSHOT": 1,
+              "CELL": 512,
+              "END_SNAPSHOT": 1,
+              "EXCHANGE": 3072,
+              "POLYGON": 3072,
+              "STAGE": 2,
+              "STAGE_CELL": 1024
+            },
+            "digest": "ac4d64016aaf62b49bf1b11e74fd4280f3f685f1c5013605fd05fa85522cff4e",
+            "finished": true,
+            "first": 3,
+            "last": 4,
+            "parent": "a30080b432194aaf4d24cb836858a35ec05c0150ae6615eb358e870e9c80af68",
+            "size": 82448,
+            "stdout_bytes": 2052678,
+            "stdout_sha256": "c102b97bc86efa2b8115a93ee9ab53518523b8b68cb68a72f6fa00bf28aa3c2d",
+            "time": 0.001953125
+          }
+        ],
+        "sha256": "a9817ebb3a5564fe481fa300c9889a48818a1b0a7bc787bbf75722425d72dbcf"
+      },
+      "terminal": {
+        "bytes": 82448,
+        "sha256": "ac4d64016aaf62b49bf1b11e74fd4280f3f685f1c5013605fd05fa85522cff4e"
+      },
+      "trace": {
+        "bytes": 4817797,
+        "sha256": "a9817ebb3a5564fe481fa300c9889a48818a1b0a7bc787bbf75722425d72dbcf"
+      }
+    },
+    {
+      "audit": false,
+      "fixture": "periodic-orszag-tang-v1",
+      "motion": "separable",
+      "previously_archived": true,
+      "segments": [
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "163cd17c78af3fe33401d7f280f0b9c93672be814a5f74f434a980cc69cbac66"
+          },
+          "finished": false,
+          "first": 0,
+          "last": 1,
+          "parent": "-",
+          "time": 0.00048828125
+        },
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "fc7974187440526df7dfe16c0c8935e0b8ac6b36948746e048c127bcdee2bb6a"
+          },
+          "finished": false,
+          "first": 1,
+          "last": 3,
+          "parent": "163cd17c78af3fe33401d7f280f0b9c93672be814a5f74f434a980cc69cbac66",
+          "time": 0.00146484375
+        },
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "ae32ff0a8b2d10ca16d7165773ec99dfc8b5841904e3e6fbc9fdb924890c6ff6"
+          },
+          "finished": true,
+          "first": 3,
+          "last": 4,
+          "parent": "fc7974187440526df7dfe16c0c8935e0b8ac6b36948746e048c127bcdee2bb6a",
+          "time": 0.001953125
+        }
+      ],
+      "stage_records": 8,
+      "stitch_rejected": {},
+      "stitched": {
+        "accepted_steps": 4,
+        "build_sha256": "f910877f99dfe8abb9efbf2cd9db86a4a40acec147b9e2d0a1c6f39871b10ae2",
+        "bytes": 1133960,
+        "case": {
+          "audit": false,
+          "cap_count": 4,
+          "end": 0.001953125,
+          "fixture": "periodic-orszag-tang-v1",
+          "motion": "separable",
+          "n": 8,
+          "program_sha256": "dedcee0a20208119d3dce7f8276706875b094e87c9f0011b7fd8083b86448660",
+          "threads": 2
+        },
+        "counts": {
+          "C03_SNAPSHOT": 1,
+          "CELL": 512,
+          "END_SNAPSHOT": 1,
+          "EVOLUTION": 1,
+          "POLYGON": 3072,
+          "STAGE": 8,
+          "openmhd-c03-cartesian-evolution-v1": 1
+        },
+        "final_checkpoint_sha256": "ae32ff0a8b2d10ca16d7165773ec99dfc8b5841904e3e6fbc9fdb924890c6ff6",
+        "final_time": 0.001953125,
+        "schema": "openmhd-c03-stitched-cartesian-v1",
+        "segments": [
+          {
+            "counts": {
+              "EVOLUTION": 1,
+              "STAGE": 2,
+              "openmhd-c03-cartesian-evolution-v1": 1
+            },
+            "digest": "163cd17c78af3fe33401d7f280f0b9c93672be814a5f74f434a980cc69cbac66",
+            "finished": false,
+            "first": 0,
+            "last": 1,
+            "parent": "-",
+            "size": 82448,
+            "stdout_bytes": 974,
+            "stdout_sha256": "15f2b7c599eeb419171f9b04d9b0f0dc8e85627aa905263c3978198923ccb63e",
+            "time": 0.00048828125
+          },
+          {
+            "counts": {
+              "STAGE": 4
+            },
+            "digest": "fc7974187440526df7dfe16c0c8935e0b8ac6b36948746e048c127bcdee2bb6a",
+            "finished": false,
+            "first": 1,
+            "last": 3,
+            "parent": "163cd17c78af3fe33401d7f280f0b9c93672be814a5f74f434a980cc69cbac66",
+            "size": 82448,
+            "stdout_bytes": 1268,
+            "stdout_sha256": "8c80a97596a302843da49762882d17a6226f019a5745540f70f784d3e59d1291",
+            "time": 0.00146484375
+          },
+          {
+            "counts": {
+              "C03_SNAPSHOT": 1,
+              "CELL": 512,
+              "END_SNAPSHOT": 1,
+              "POLYGON": 3072,
+              "STAGE": 2
+            },
+            "digest": "ae32ff0a8b2d10ca16d7165773ec99dfc8b5841904e3e6fbc9fdb924890c6ff6",
+            "finished": true,
+            "first": 3,
+            "last": 4,
+            "parent": "fc7974187440526df7dfe16c0c8935e0b8ac6b36948746e048c127bcdee2bb6a",
+            "size": 82448,
+            "stdout_bytes": 1131718,
+            "stdout_sha256": "d9401dcb7fc17d582eafa9aaedcf5189ef2d83885b6bd63c3599734d8c2e1e41",
+            "time": 0.001953125
+          }
+        ],
+        "sha256": "6074a02c20c5d16297dfe62aa35039ae2b6e5b1141eb4c1b376dcf5eabd9cbcf"
+      },
+      "terminal": {
+        "bytes": 82448,
+        "sha256": "ae32ff0a8b2d10ca16d7165773ec99dfc8b5841904e3e6fbc9fdb924890c6ff6"
+      },
+      "trace": {
+        "bytes": 1133960,
+        "sha256": "6074a02c20c5d16297dfe62aa35039ae2b6e5b1141eb4c1b376dcf5eabd9cbcf"
+      }
+    },
+    {
+      "audit": true,
+      "fixture": "periodic-orszag-tang-v1",
+      "motion": "separable",
+      "previously_archived": true,
+      "segments": [
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "243d8695bf7e96adc923653205258bace91c5f68044513f89dd816cf4dd8a39d"
+          },
+          "finished": false,
+          "first": 0,
+          "last": 1,
+          "parent": "-",
+          "time": 0.00048828125
+        },
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "73edf7e955cccee2d65f93d14ecb69958b48f51229936895d4e7ced28f8c5fd6"
+          },
+          "finished": false,
+          "first": 1,
+          "last": 3,
+          "parent": "243d8695bf7e96adc923653205258bace91c5f68044513f89dd816cf4dd8a39d",
+          "time": 0.00146484375
+        },
+        {
+          "checkpoint": {
+            "bytes": 82448,
+            "sha256": "731080cae372b2820718ddff13ea2bae4c9880be67053a3b3a3abc5365060bf9"
+          },
+          "finished": true,
+          "first": 3,
+          "last": 4,
+          "parent": "73edf7e955cccee2d65f93d14ecb69958b48f51229936895d4e7ced28f8c5fd6",
+          "time": 0.001953125
+        }
+      ],
+      "stage_records": 8,
+      "stitch_rejected": {
+        "damaged-seal": "C03 checkpoint seal",
+        "existing": "C03 trace destination already exists",
+        "lost-middle": "continuous C03 segment order, completion and parent identity",
+        "reordered": "continuous C03 segment order, completion and parent identity",
+        "unclosed-snapshot": "missing C03 native trace record",
+        "unfinished": "continuous C03 segment order, completion and parent identity",
+        "wrong-case": "checkpoint case, ordinal and actual time",
+        "wrong-clock": "contiguous C03 stage clock and CFL limit",
+        "wrong-parent": "continuous C03 segment order, completion and parent identity",
+        "wrong-program": "checkpoint uses the registered executable"
+      },
+      "stitched": {
+        "accepted_steps": 4,
+        "build_sha256": "f910877f99dfe8abb9efbf2cd9db86a4a40acec147b9e2d0a1c6f39871b10ae2",
+        "bytes": 4817801,
+        "case": {
+          "audit": true,
+          "cap_count": 4,
+          "end": 0.001953125,
+          "fixture": "periodic-orszag-tang-v1",
+          "motion": "separable",
+          "n": 8,
+          "program_sha256": "dedcee0a20208119d3dce7f8276706875b094e87c9f0011b7fd8083b86448660",
+          "threads": 2
+        },
+        "counts": {
+          "C03_SNAPSHOT": 1,
+          "CELL": 512,
+          "END_SNAPSHOT": 1,
+          "EVOLUTION": 1,
+          "EXCHANGE": 12288,
+          "POLYGON": 3072,
+          "STAGE": 8,
+          "STAGE_CELL": 4096,
+          "openmhd-c03-cartesian-face-audit-v1": 1
+        },
+        "final_checkpoint_sha256": "731080cae372b2820718ddff13ea2bae4c9880be67053a3b3a3abc5365060bf9",
+        "final_time": 0.001953125,
+        "schema": "openmhd-c03-stitched-cartesian-v1",
+        "segments": [
+          {
+            "counts": {
+              "EVOLUTION": 1,
+              "EXCHANGE": 3072,
+              "STAGE": 2,
+              "STAGE_CELL": 1024,
+              "openmhd-c03-cartesian-face-audit-v1": 1
+            },
+            "digest": "243d8695bf7e96adc923653205258bace91c5f68044513f89dd816cf4dd8a39d",
+            "finished": false,
+            "first": 0,
+            "last": 1,
+            "parent": "-",
+            "size": 82448,
+            "stdout_bytes": 921935,
+            "stdout_sha256": "82833aa040c644987aa030b10be00f8888aff42da32e7d174530bee06b2956a8",
+            "time": 0.00048828125
+          },
+          {
+            "counts": {
+              "EXCHANGE": 6144,
+              "STAGE": 4,
+              "STAGE_CELL": 2048
+            },
+            "digest": "73edf7e955cccee2d65f93d14ecb69958b48f51229936895d4e7ced28f8c5fd6",
+            "finished": false,
+            "first": 1,
+            "last": 3,
+            "parent": "243d8695bf7e96adc923653205258bace91c5f68044513f89dd816cf4dd8a39d",
+            "size": 82448,
+            "stdout_bytes": 1843188,
+            "stdout_sha256": "047a2bbf8ae985f3b02ac466b69778711ea6c7dc1ae532faed994381f0c57023",
+            "time": 0.00146484375
+          },
+          {
+            "counts": {
+              "C03_SNAPSHOT": 1,
+              "CELL": 512,
+              "END_SNAPSHOT": 1,
+              "EXCHANGE": 3072,
+              "POLYGON": 3072,
+              "STAGE": 2,
+              "STAGE_CELL": 1024
+            },
+            "digest": "731080cae372b2820718ddff13ea2bae4c9880be67053a3b3a3abc5365060bf9",
+            "finished": true,
+            "first": 3,
+            "last": 4,
+            "parent": "73edf7e955cccee2d65f93d14ecb69958b48f51229936895d4e7ced28f8c5fd6",
+            "size": 82448,
+            "stdout_bytes": 2052678,
+            "stdout_sha256": "8efe4493ece8567950db9bb8c59cb6dfcfa9193b6afa51d57da3d2f8da84cd47",
+            "time": 0.001953125
+          }
+        ],
+        "sha256": "72c124f5cbb0de05da9f32d115e9aa2f84028f0f5e4b7360cd525d894078d403"
+      },
+      "terminal": {
+        "bytes": 82448,
+        "sha256": "731080cae372b2820718ddff13ea2bae4c9880be67053a3b3a3abc5365060bf9"
+      },
+      "trace": {
+        "bytes": 4817801,
+        "sha256": "72c124f5cbb0de05da9f32d115e9aa2f84028f0f5e4b7360cd525d894078d403"
+      }
+    }
+  ],
+  "rejected": {
+    "audit": {
+      "rejection": "different C03 evolution case",
+      "returncode": 1
+    },
+    "cap": {
+      "rejection": "different C03 evolution case",
+      "returncode": 1
+    },
+    "corrupt": {
+      "rejection": "restart SHA-256 mismatch",
+      "returncode": 1
+    },
+    "endpoint": {
+      "rejection": "different C03 evolution case",
+      "returncode": 1
+    },
+    "existing": {
+      "rejection": "checkpoint destination already exists",
+      "returncode": 1
+    },
+    "fixture": {
+      "rejection": "different C03 evolution case",
+      "returncode": 1
+    },
+    "motion": {
+      "rejection": "different C03 evolution case",
+      "returncode": 1
+    },
+    "resolution": {
+      "rejection": "different C03 evolution case",
+      "returncode": 1
+    },
+    "terminal": {
+      "rejection": "before the requested endpoint",
+      "returncode": 1
+    },
+    "zero": {
+      "rejection": "positive step count",
+      "returncode": 1
+    }
+  },
+  "schema": "openmhd-c03-cartesian-segment-controls-v1",
+  "whole_C03": false
+}

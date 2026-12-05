@@ -393,8 +393,18 @@ same clock and only the terminal segment writes the endpoint snapshot.
   > part1.txt 2> part1.log
 "$driver" resume periodic-orszag-tang-v1 8 2 separable 0.001953125 4 4 part1.bin final.bin \
   > part2.txt 2> part2.log
-cat part1.txt part2.txt > trace.txt
+PYTHONPATH=benchmarks/m2/alfven:scripts python3 -B benchmarks/m2/c03/stitch_segments.py \
+  case.json trace.txt part1.txt part1.log part1.bin part2.txt part2.log final.bin > trace-proof.json
 ```
+
+The case JSON supplies `fixture`, `n`, the initial `threads`, `motion`,
+`end`, `cap_count`, `audit` and the executable's `program_sha256`.
+Supply each successful segment as its native stdout, stderr and
+checkpoint, in order from initialization. The stitcher checks the
+checkpoint seals, executable, case, parent digests, Heun clocks and
+terminal snapshot inventory. It publishes the original trace bytes
+for the endpoint readers and reports the digest of each incoming
+trace and the combined output.
 
 Use `audit-segment` and `audit-resume` to retain the per-stage face
 audit. Each segment reports its step range, final time, checkpoint
@@ -410,6 +420,13 @@ the archived controls. Ten invalid or conflicting requests were
 rejected before emitting a trace. The full-duration C03 benchmarks
 still depend on C02 and B01.
 [Build, checkpoint identities and test results](../../../tests/reference/m2c_c03_initial/segmented-cartesian-restart-20261205/verification.json)
+
+All 12 checked assemblies on Newton matched the uninterrupted traces
+byte for byte. Ten rejection controls covered missing and reordered
+segments, incorrect parents, damaged checkpoints, a wrong case or
+executable, a changed stage clock, an unclosed snapshot and an
+existing destination.
+[Checked assembly controls](../../../tests/reference/m2c_c03_initial/checked-segment-stitch-20261205/verification.json)
 
 ### Face exchange on a deforming product mesh
 
