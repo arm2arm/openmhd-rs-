@@ -1,0 +1,55 @@
+{
+  "cancellation": {
+    "bytes": 217,
+    "sha256": "ae2dfad0c00dda6c982a7f8aa7646204fdaa077980093bf28a7d3b7938d15ce5"
+  },
+  "incomplete_review": "524",
+  "native_job": "523",
+  "newton_period_gate_passed": false,
+  "recoverable_failure": "The staged reducer did not implement the final Newton period receipt command.",
+  "replacement_jobs": {
+    "native64": "537",
+    "review32": "536",
+    "review64": "538"
+  },
+  "replay_report_passed": true,
+  "resolution": 32,
+  "retained_files": {
+    "disposition.json": {
+      "bytes": 639,
+      "sha256": "d5b9c948ca7b7c32d37166027dc6c3f09f99fb5d19938cc29fd85bd6cfa58149"
+    },
+    "native523-timing.json": {
+      "bytes": 89,
+      "sha256": "7e1970674f96a7398ef35c2b0d0965c8b8c03d7bcd95ddb34e0592657c9e78ac"
+    },
+    "original-review-524.err": {
+      "bytes": 159,
+      "sha256": "84d144745151801321a200b0326b12824f2ad682cf012205653c4a4e55521506"
+    },
+    "reducer-recovery-launchers.tar.gz": {
+      "bytes": 18531,
+      "sha256": "87af5c3035ef6f927af0fca6ce0498f9698779a367fc700af81c4adcbb3f495d"
+    },
+    "review524-replayed-period.json": {
+      "bytes": 3302,
+      "sha256": "ad74222c6f0eec8e46630ed54d24e565fe0c75c011ec1dea2523d4efdd6074a6"
+    }
+  },
+  "schema": "m2c-newton-standing-period-review-recovery-v1",
+  "submission_receipts": {
+    "native64": {
+      "bytes": 264,
+      "sha256": "5e7ee07370782e579f8ae409d6bb92fa387acc042560c948d3626883e1a77c40"
+    },
+    "review32": {
+      "bytes": 264,
+      "sha256": "5bdbf092c4aab9a270ce4e91ed54d632017132ab0dda1eae7cbcb4f9e647ed99"
+    },
+    "review64": {
+      "bytes": 264,
+      "sha256": "08c8eafb57d73371e4bd6e0740dc68045a4997314f709a2a8aca145a888757c0"
+    }
+  },
+  "whole_C02": false
+}

@@ -1,0 +1,25 @@
+{
+  "early_period": {
+    "bytes": 3302,
+    "sha256": "ad74222c6f0eec8e46630ed54d24e565fe0c75c011ec1dea2523d4efdd6074a6"
+  },
+  "incomplete_review32": "524",
+  "native64": "537",
+  "native64_inputs": {
+    "bytes": 38266,
+    "sha256": "a3d6d7b526afade9fb94fe1cc917a6358317e1ff121f0b7e3bb560486949f8a9"
+  },
+  "original_source": "d5bb608ecdf5932a59c6d321d28a10a6a6b28da5",
+  "reducer": {
+    "bytes": 35782,
+    "sha256": "47a45c025650a45bec5b4c8f0e573b1c64af793b3d9c05fe777b66efe90c16e0"
+  },
+  "retired_unstarted": [
+    "525",
+    "526"
+  ],
+  "reused_native32": "523",
+  "review32": "536",
+  "review64": "538",
+  "whole_C02": false
+}

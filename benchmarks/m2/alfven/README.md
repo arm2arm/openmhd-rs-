@@ -935,11 +935,19 @@ conjugate-gradient iterations and 8.37 GiB peak RSS. The same 16-step
 forecast rule gave 3.68 hours for a full period, compared with 76.51 hours
 from the previous calibration.
 
-Jobs 523 and 524 run and review the feature-enabled $32^3$ period.
-The $64^3$ run, job 525, depends on that review. Job 526 independently
-reviews the $64^3$ output after successful native exit. The four-resolution
-verdict requires both of these full-period reviews.
-[Measured periods, calibration and dependency receipts](../../../tests/reference/m2c_oblique_wave/c02-fourier-standing-newton-20261205/verification.json).
+Job 523 finished the feature-enabled $32^3$ period. Review job 524
+passed the physical checks and then failed when its older reducer
+received the final Newton receipt command. The corrected reducer
+replayed the retained review and reproduced all 1,026 stages and the
+2.2234% magnetic error. Job 536 independently replays the original
+native output to close the missing receipt.
+
+Jobs 525 and 526 were still unstarted and were canceled. Job 537 runs
+the original $64^3$ input after job 536 succeeds. Job 538 uses the
+verified reducer and its matching input module to review the $64^3$
+output after successful native exit.
+[Measured calibration and original submissions](../../../tests/reference/m2c_oblique_wave/c02-fourier-standing-newton-20261205/verification.json) ·
+[Retained failure, receipt replay and new scheduler identities](../../../tests/reference/m2c_oblique_wave/c02-fourier-standing-newton-reducer-recovery-20261205/verification.json).
 
 Use the same convergence reducer for Newton login controls and Slurm
 periods. Attach each independently measured period to its exact digest
