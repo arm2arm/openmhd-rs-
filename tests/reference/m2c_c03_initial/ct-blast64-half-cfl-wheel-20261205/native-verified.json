@@ -1,0 +1,39 @@
+{
+  "cycle_zero": {
+    "bytes": 1723,
+    "sha256": "55d6bbf877b506ac5ecef80651831d155a7cf1b6811c519c9e4aed6c8f3fde21"
+  },
+  "passed": true,
+  "physical_C03": false,
+  "review": {
+    "bytes": 3322,
+    "sha256": "d362152086aa9a0384b04679cea678605adebc3df3321b047f61e4b0dcdbd6f1"
+  },
+  "selection": {
+    "build": {
+      "bytes": 1702,
+      "sha256": "5b2c755fbdc365e4bf334b10018febc5011e0e0c2647d333608a4ac0ae0abac2"
+    },
+    "build_workflow": "5a561057-5824-42a7-a19b-3950b3bf28c1",
+    "calibration": false,
+    "cfl_number": "0.015625",
+    "comparison_workflow": "f20718aa-f555-4231-af4f-25c734869823",
+    "extension": {
+      "bytes": 1434,
+      "sha256": "504e774b96706dc0903f48e94bd80da4bc35c4208e7796367bd4d02259ad702e"
+    },
+    "fixture": "periodic-blast-v1",
+    "flux": "hlle",
+    "input": {
+      "bytes": 466,
+      "sha256": "c5b43a71c20fba914def53484714436776948f197fbad8f2f80c4b9648ae036b"
+    },
+    "n": 64,
+    "profile": "blast64-timestep",
+    "seconds": 900,
+    "source": "d8f140088deee19394a97c0f863e91ce1319f1c3",
+    "target_time": "0.02",
+    "xorder": 2
+  },
+  "workflow": "slurm/574"
+}

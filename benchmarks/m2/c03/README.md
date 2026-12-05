@@ -379,6 +379,14 @@ OpenBLAS. Jobs 574 and 575 run the original blast and vortex inputs,
 with reducers 576 and 577 gated on their corresponding results.
 [Original failures, runtime identity and replacement allocations](../../../tests/reference/m2c_c03_initial/ct-numpy-wheel-recovery-newton-20261205/verification.json)
 
+The half-CFL blast reference, job 574, reached `t=0.02` in 1,464
+cycles. Its comparison with the 732-cycle reference completed under
+job 576. On common `16³` cells, the absolute L1 changes were
+`3.90e-5` for density, `8.16e-4` for pressure and `2.75e-4`
+for the magnetic vector. The independently recovered maximum
+normalized material drift of the half-CFL run was `6.79e-14`.
+[Endpoint diagnostics and common-grid comparison](../../../tests/reference/m2c_c03_initial/ct-blast64-half-cfl-wheel-20261205/verification.json)
+
 C03 physical release follows C02 and B01. It requires a pinned
 independent constrained-transport reference with matched initial data,
 a refinement uncertainty study and frozen tolerances before the
