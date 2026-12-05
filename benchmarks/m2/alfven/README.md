@@ -1983,6 +1983,22 @@ reader. The handoff preflight checked all six original second-window
 allocations and exercised the exact reader substitution.
 [Frame checks, reader identities and Slurm handoffs](../../../tests/reference/m2c_oblique_wave/c02-b01-slurm-fourth-window-handoff-20261205/verification.json)
 
+The second standing window's baseline and moderate-boost runs, 550 and
+551, each passed independent review over 258 intervals. Their paired
+magnetic L1 difference reached $2.1223\times10^{-8}$ relative to the
+wave amplitude at $T/64$, exceeding the registered $10^{-8}$ limit.
+The paired geometry passed and the scaled mean-field difference was
+zero. This is a failed B01 boost comparison.
+
+The rounded restart positions had a relative spread of $2^{-53}$
+after subtracting the common translation. The two event plans
+contained 3,099 and 3,110 compulsory face samples and first differed
+in their accepted tick partitions at interval 130. The magnetic
+difference already exceeded the limit at a matched time before that
+partition differed. These records bound the onset of the error and
+leave the cause of the earlier magnetic growth open.
+[Exact failed comparison, clock and state observations](../../../tests/reference/m2c_oblique_wave/c02-b01-standing-window2-moderate-boost-failure-20261205/verification.json)
+
 ### Geometry rebuild for rigid jittered meshes
 
 A uniform periodic translation has constant face area vectors and

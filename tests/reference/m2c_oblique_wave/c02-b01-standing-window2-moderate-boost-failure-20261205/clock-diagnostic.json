@@ -1,0 +1,111 @@
+{
+  "differing_interval_records": 2,
+  "exact_position_residual_range": [
+    "1/9007199254740992",
+    "1/9007199254740992",
+    "1/9007199254740992"
+  ],
+  "face_sample_intersection": 3049,
+  "face_sample_only_baseline": 50,
+  "face_sample_only_boosted": 61,
+  "first_differing_intervals": [
+    {
+      "baseline": [
+        524288,
+        524289
+      ],
+      "boosted": [
+        524288,
+        524290
+      ],
+      "index": 130
+    },
+    {
+      "baseline": [
+        524289,
+        528384
+      ],
+      "boosted": [
+        524290,
+        528384
+      ],
+      "index": 131
+    }
+  ],
+  "frames": [
+    {
+      "cert_prefix_bytes": 2956200,
+      "cert_prefix_sha256": "d04fadbf4b33a261863fb5e9fa451ad6fe4c37ec8814b185510c006f3f955150",
+      "cfl": 0.0037365904406332436,
+      "clock": {
+        "bits": 20,
+        "counts": {
+          "10": 1026,
+          "8": 258,
+          "9": 514
+        },
+        "duration": 0.0020879784524408156,
+        "end": 0.004175956904881631,
+        "plan_sha256": "f7940a3df3ca792602ddea4bee5253ae632eb143ef09f6b8ff5411dc681e0da5",
+        "start": 0.0020879784524408156,
+        "ticks": 1048576
+      },
+      "clouds": 3,
+      "components": 3099,
+      "parent_pin": {
+        "bytes": 82496,
+        "sha256": "e4c9e4c2ff149421ef2d9ea1a67cc580a3ca0f4647723db6467fb5b795224b13"
+      },
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "workflow": "slurm/550"
+    },
+    {
+      "cert_prefix_bytes": 2970094,
+      "cert_prefix_sha256": "cb4a0475e829157af5abe7c030699a3ee46eb41cd41b0f1c4244bb7010f246e8",
+      "cfl": 0.0037365904404804418,
+      "clock": {
+        "bits": 20,
+        "counts": {
+          "10": 1026,
+          "8": 258,
+          "9": 514
+        },
+        "duration": 0.0020879784524408156,
+        "end": 0.004175956904881631,
+        "plan_sha256": "995481005df3e2e9043dba6aab26c05c746993c0af04f8e3ac9d2256eaddd2a7",
+        "start": 0.0020879784524408156,
+        "ticks": 1048576
+      },
+      "clouds": 5,
+      "components": 3110,
+      "parent_pin": {
+        "bytes": 82496,
+        "sha256": "1c8e478251cc04bb02af7db6c629585b8b41c02044901eff788b7ea7c7068d45"
+      },
+      "translation": [
+        2.0,
+        -1.0,
+        0.5
+      ],
+      "workflow": "slurm/551"
+    }
+  ],
+  "geometric_face_keys_only_baseline": 37,
+  "geometric_face_keys_only_boosted": 48,
+  "native_executed": false,
+  "nonzero_relative_residual": true,
+  "owner_count": 512,
+  "position_residual_range": [
+    1.1102230246251565e-16,
+    1.1102230246251565e-16,
+    1.1102230246251565e-16
+  ],
+  "same_clock_extent": true,
+  "same_relative_velocity_words": true,
+  "schema": "m2c-b01-window2-standing-clock-diagnostic-v1",
+  "whole_B01": false
+}
