@@ -1948,6 +1948,15 @@ The preflight rejected all six first-window outputs while their
 independent reviews were still open.
 [Controller source, checked inputs and scheduler dependencies](../../../tests/reference/m2c_oblique_wave/c02-b01-slurm-second-window-20261205/verification.json).
 
+All six first-window reviews passed 256 intervals and 3,036
+compulsory face samples per run. Replaying both frame comparisons
+for each wave reproduced the original controller results. Through
+`T/128`, the largest normalized state difference was
+$2.714\times10^{-9}$ against the $10^{-8}$ limit, and the reported
+scaled mean-field differences were zero. The controllers released
+second-window jobs 550–555 from the six verified checkpoints.
+[First-window results and second-window submissions](../../../tests/reference/m2c_oblique_wave/c02-b01-slurm-window1-results-20261205/verification.json)
+
 ### Geometry rebuild for rigid jittered meshes
 
 A uniform periodic translation has constant face area vectors and
