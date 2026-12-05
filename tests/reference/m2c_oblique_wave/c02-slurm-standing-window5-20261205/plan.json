@@ -1,0 +1,44 @@
+{
+  "comparison_jobs": [
+    "547",
+    "548"
+  ],
+  "comparison_manifest": {
+    "bytes": 330,
+    "sha256": "cc4134fa1cbeb1c2d5123375b09a07f4c314548492e038781dbfdfa207b9b841"
+  },
+  "reader_evidence": {
+    "bytes": 8490,
+    "sha256": "cce7553861f4c1801464cc655a1ac3989f91e0f52a514ff76691a52ea754e6ef"
+  },
+  "reader_release": "43f6df6bcd062d01493f9a739c913273f1616325",
+  "readers": {
+    "fourier_cell.py": {
+      "previous": {
+        "bytes": 6256,
+        "sha256": "a792bd1b04bdc8ef1d268793356be439e883bc068179633bd0278bee779a35b7"
+      },
+      "replacement": {
+        "bytes": 6438,
+        "sha256": "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8"
+      }
+    },
+    "initial_geometry.py": {
+      "previous": {
+        "bytes": 10090,
+        "sha256": "d7e856e954b7d4a814e700fd2acf38c382d7688a2e461597280f23fabe12ba7d"
+      },
+      "replacement": {
+        "bytes": 11668,
+        "sha256": "b1669fa884ddf9cc993fd4377619a5535824b625e3b06ee1678787ed83501235"
+      }
+    }
+  },
+  "wave": "standing",
+  "window": 4,
+  "window_jobs": [
+    "492",
+    "545",
+    "546"
+  ]
+}

@@ -1731,6 +1731,17 @@ The adjacent comparisons are scheduled after their respective runs
 complete, using the reviewed compact face records.
 [Results and Slurm dependencies](../../../tests/reference/m2c_oblique_wave/c02-slurm-standing-window4-lnnew26-20261204/follow-up.json) · [Pair reader](slurm_checkpoint_window_pair.py)
 
+Job 562 queues the fifth standing window at event level eight behind
+both fourth-window comparisons, jobs 547 and 548. When both pass, it
+checks their exact three reviewed runs and uses the level-ten
+checkpoint from job 546. It pins the unchanged native executable,
+catalog, clock and resource declaration, and uses the two independently
+replayed review modules. A historical preflight recreated the actual
+fourth-window case from its approved third-window parent and verified
+the loader. The controller also rejected an attempted advance while
+either required comparison was unavailable.
+[Historical preflight, exact source pins and verified Slurm release](../../../tests/reference/m2c_oblique_wave/c02-slurm-standing-window5-20261205/verification.json)
+
 ### Measuring an evolved wave on its final mesh
 
 The full-period comparison reads both endpoint snapshots and every predictor and corrector from the native run. It checks the accepted timesteps, follows each persistent generator through its periodic crossings, and reconstructs the final Voronoi cells from the exported binary64 positions. The original bins still cover the box when the evolved sites leave some bins empty. The farthest corner of each original bin bounds the distance to its assigned evolved site. A common translation keeps this bound tight for rigid motion. The comparison checks cell volumes, centroids, outward polygon vertices and both incidences of each shared face. [Endpoint geometry](jitter_geometry.py) · [Evolution comparison](review_evolution.py)
