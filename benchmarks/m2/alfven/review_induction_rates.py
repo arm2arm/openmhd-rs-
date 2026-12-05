@@ -41,7 +41,7 @@ def initial_cells(stream, prior):
             "closed original initial snapshot")
 
 
-def measure_rates(stream, original, case, prior, parallel):
+def measure_rates(stream, original, case, prior, parallel, *, check_initial=None):
     owners = prior["initial"]["cells"]
     profile = evolution_profile(case)
     quadratic = profile in FACE_RECONSTRUCTIONS
@@ -66,9 +66,13 @@ def measure_rates(stream, original, case, prior, parallel):
     details = {term: [] for term in (*TERMS, "total")}
     for owner, expected in initial_cells(original, prior):
         row = stream.line().split()
-        require(len(row) == 24 and row[:2] == [b"RATE_CELL", owner] and row[2:12] == expected,
+        require(len(row) == 24 and row[:2] == [b"RATE_CELL", owner],
                 "bit-identical initial owner, geometry and magnetic values")
-        volume, _, _, _, x, y, z, _, _, _ = map(number, expected)
+        if check_initial is None:
+            require(row[2:12] == expected, "bit-identical initial owner, geometry and magnetic values")
+        else:
+            check_initial(row[2:12], expected)
+        volume, _, _, _, x, y, z, _, _, _ = map(number, row[2:12])
         baseline = transverse([a - b for a, b in zip((x, y, z), GUIDE)])
         values = list(map(number, row[12:]))
         rates = [tuple(values[i:i+3]) for i in range(0, len(values), 3)]

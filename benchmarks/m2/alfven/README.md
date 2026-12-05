@@ -1102,6 +1102,29 @@ manifest. Both independent reviews passed after receiving that manifest
 with the same probe outputs.
 [Measured terms, input identities and review receipts](../../../tests/reference/m2c_oblique_wave/c02-compact-residual-donor-20261203/verification.json)
 
+The regular standing ladder's mesh-scaled screen was also checked at
+$t=0$ on the same fixed and rigid jittered $16^3$ catalogs. Both screens
+used one binary and reproduced all 4,096 initial records, geometry
+rates, raw transport rates and finite-volume target words within each
+pair. Comparison with the earlier executable found identical initial
+geometry and a maximum magnetic word difference of $1.11\times10^{-16}$.
+
+| Motion | Residual screen | Amplitude rate | Phase-rate error | Off-mode RMS rate |
+| --- | --- | ---: | ---: | ---: |
+| Fixed | Original | 0.9491 | 13.3685 | 1.8774 |
+| Fixed | Mesh-scaled | 1.0661 | 13.4897 | 3.5115 |
+| Rigid | Original | −1.9464 | 13.0773 | 3.3605 |
+| Rigid | Mesh-scaled | −1.7923 | 13.2246 | 6.3613 |
+
+The analytic phase rates are zero in the fixed case and $3\pi$ in the
+rigid case. The finite-volume target's phase-rate errors were 13.4966
+and 13.2190. The mesh-scaled solve moved the initial result closer to
+the finite-volume target and increased the off-mode rate on both
+meshes. This separates the target's spatial error from the effect of
+tighter screening. The screen covers the initial rates. Each
+full-period candidate has its own accuracy and convergence gates.
+[Four native probes, matched input identities and measured rates](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-jitter-rate-screen-20261206/verification.json)
+
 The original $32^3$ regular rigid travelling wave at cap $T/1024$ also
 reached the four-hour native limit. Its trace contains 788 complete
 intervals through $0.76953125T$.
