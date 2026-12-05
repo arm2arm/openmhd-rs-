@@ -83,6 +83,7 @@ class WindowReviewTests(unittest.TestCase):
     def test_split_checkpoint_binds_translation_and_wave_case(self):
         case = dict(wave="travelling", n=8, mesh="regular", motion="deforming", window=1, event_level=8,
                     cap_count=128, threads=4, boost=1, binary="11" * 32, catalog_sha256="23" * 32,
+                    source="34" * 20,
                     args=["metric-event-split-boost-checkpoint", "travelling", "catalog.txt", "4", "128", "8",
                           "1", "checkpoint.bin"])
         translation = (2., -1., .5)

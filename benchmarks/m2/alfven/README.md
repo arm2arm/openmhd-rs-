@@ -2067,6 +2067,15 @@ second window only after all three independently reviewed endpoints
 and both boost comparisons pass through `T/128`. The next gate
 repeats those checks through `T/64`.
 
+The Newton restart control used 27 generators and 256 intervals in
+each of two windows. The second window reproduced all saved cell and
+polygon rows at the handoff. The executable refused both a different
+limiter profile and a different boost. All 12 reader controls passed.
+Slurm controller 578 waits for first-step comparison 573. It verifies
+both comparisons before releasing the three first windows and records
+the second-window results after their independent reviews.
+[Restart controls, staged inputs and scheduler binding](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-limiters-two-windows-20261205/verification.json)
+
 A new B01 controller can request eight independent review workers with
 `--review-workers 8`. Its source manifest includes the worker pool, checkpoint
 reader, Slurm wrapper and batch launcher. The native run uses four
