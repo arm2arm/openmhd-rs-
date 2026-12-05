@@ -1598,6 +1598,20 @@ review byte for byte. Median review time fell from 92.51 to 82.90 seconds
 in that allocation.
 [Paired review timings and exact report identities](../../../tests/reference/m2c_oblique_wave/c02-exact-dual-deforming-reviewer-20261203/verification.json)
 
+The Fourier enclosure can round the Taylor ratio directly. For a centre
+$N/D$ and an error radius $e/f$, the lower and upper grid numerators come
+from rounding $2^{128}(Nf-De)/(Df)$ down and $2^{128}(Nf+De)/(Df)$ up.
+This keeps the same Taylor series, error radius and rounding grid while
+avoiding reduction of the large rational intermediate.
+
+Two paired Newton replays of the first accepted interval from standing
+window four reduced median independent review time from 44.74 to 28.73
+seconds with two workers. All four replays produced byte-identical
+reports, including all 1,024 cell Fourier enclosures, both shared-face
+area inventories and the conserved-update ledger. The coherent source
+bundle passed 46 controls.
+[Timings, replay code and exact comparison](../../../tests/reference/m2c_oblique_wave/c02-exact-outward-rounding-20261205/verification.json)
+
 Both regular shear waves completed 103 of the 256 level-eight intervals.
 The next interval returned `SingularIntersection`. Two independent
 initialization probes used the same executable and the exact positions

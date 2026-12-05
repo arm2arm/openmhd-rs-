@@ -10,7 +10,7 @@ import multiprocessing
 import struct
 
 import galaxy_geometry3_general_reference as geometry
-from fourier_cell import cross, dot, outward, tau_interval
+from fourier_cell import cross, dot, outward, outward_ratio, tau_interval
 from oblique_wave import K
 
 
@@ -74,10 +74,15 @@ def harmonic(turns):
     # exp(i x) is one-Lipschitz on the real line. Its barycentric phase
     # moves by at most the largest change to any one vertex phase.
     error = F(1, 1 << 98) + F(1, 2 * scale) + max(map(abs, phases)) * (high - low) / 2
+    # Enclose the unreduced Taylor ratio directly. Reducing the large common
+    # denominator before rounding would give the same grid endpoints.
+    common = denominator * error.denominator
+    offset = denominator * error.numerator
     bounds = []
     for numerator in (real, imag):
-        value = F(numerator, denominator)
-        bounds.extend((outward(value - error, False), outward(value + error, True)))
+        center = numerator * error.denominator
+        bounds.extend((outward_ratio(center - offset, common, False),
+                       outward_ratio(center + offset, common, True)))
     return tuple(bounds)
 
 
