@@ -1808,6 +1808,23 @@ The launch preflight recreated the three historical standing cases
 and verified their loader. The travelling refinements await job 491.
 [Reviewed checkpoints and scheduler receipts](../../../tests/reference/m2c_oblique_wave/c02-slurm-checkpoint-handoffs-20261205/verification.json)
 
+Standing job 547 passed the fourth-window comparison from 258 to 514
+intervals. Across 1,594,179 face/time bins, the largest normalized physical
+exchange difference including the clock bound was $7.72\times10^{-9}$
+against the registered limit of $10^{-4}$. It also passed the final state
+comparison. Job 588 uses the verified integer-ratio reducer for the finer
+comparison after standing job 546 finishes successfully.
+
+Job 589 checks both standing comparisons and prepares the fifth window from
+the certified level-ten checkpoint. Its three dependent refinements use
+eight review workers with the original four native threads. The next
+standing and travelling comparisons read each interval count from its
+certified event schedule. The historical control recovered the original
+258 and 514 counts and rejected a foreign workflow. Jobs 595–598 wait for
+the corresponding reviewed native runs. The superseded allocations had
+zero runtime.
+[Passing lower comparison and verified Slurm release](../../../tests/reference/m2c_oblique_wave/c02-slurm-accelerated-ladders-20261205/verification.json)
+
 ### Measuring an evolved wave on its final mesh
 
 The full-period comparison reads both endpoint snapshots and every predictor and corrector from the native run. It checks the accepted timesteps, follows each persistent generator through its periodic crossings, and reconstructs the final Voronoi cells from the exported binary64 positions. The original bins still cover the box when the evolved sites leave some bins empty. The farthest corner of each original bin bounds the distance to its assigned evolved site. A common translation keeps this bound tight for rigid motion. The comparison checks cell volumes, centroids, outward polygon vertices and both incidences of each shared face. [Endpoint geometry](jitter_geometry.py) · [Evolution comparison](review_evolution.py)
