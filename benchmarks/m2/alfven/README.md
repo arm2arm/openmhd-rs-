@@ -1862,6 +1862,12 @@ and verified their loader. Job 581 completed and prepared all three
 travelling refinements from the certified third-window checkpoint.
 [Reviewed checkpoints and scheduler receipts](../../../tests/reference/m2c_oblique_wave/c02-slurm-checkpoint-handoffs-20261205/verification.json)
 
+The first fourth-window travelling refinement, job 582, reached
+$T/32$ and passed independent review of 258 intervals and 3,099
+compulsory face samples. The finest two refinements are required for
+the adjacent exchange and endpoint comparisons.
+[Original coarse window, checked output inventory and comparison records](../../../tests/reference/m2c_oblique_wave/c02-slurm-travelling-fourth-coarse-20261206/verification.json)
+
 Standing job 547 passed the fourth-window comparison from 258 to 514
 intervals. Across 1,594,179 face/time bins, the largest normalized physical
 exchange difference including the clock bound was $7.72\times10^{-9}$

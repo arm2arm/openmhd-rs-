@@ -1,0 +1,92 @@
+{
+  "case": {
+    "args": [
+      "metric-event-resume",
+      "travelling",
+      "catalog.txt",
+      "4",
+      "128",
+      "8",
+      "parent.bin",
+      "checkpoint.bin"
+    ],
+    "binary": "2c64bf49d0f18d6a6432d11f3e72db36d20e9981153287428cf701e97a91e2bc",
+    "build": "14adc5a2-beee-449f-a8d0-dec6406583f2",
+    "cap_count": 128,
+    "capture_source": "25a04b64afc2033996b45b4f9a2980e305d9a44a",
+    "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+    "event_level": 8,
+    "matched_origin": "bb5d2d97-7cc5-4f3c-9a52-c4338cd2b2d6",
+    "memory": "16Gi",
+    "mesh": "regular",
+    "motion": "deforming",
+    "n": 8,
+    "parent_sha256": "43c5f4e24efa1463c6a0bfed63b6a0204658e54f48477dc1fdf3a379a4e650fc",
+    "program": "m2c-alfven",
+    "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+    "seconds": 14220,
+    "source": "089d7e504817de92b679e7216acf8c47eaf5d260",
+    "threads": 4,
+    "wave": "travelling",
+    "window": 4,
+    "wrapper": "a52a1993ce310a1f06422108cbf967315b13b00c194491923d63d1fdc3f25d25"
+  },
+  "completed_native_seconds": 1206.651039837001,
+  "compulsory_face_samples": 3099,
+  "endpoint": 0.008351913809763262,
+  "input_manifest": {
+    "bytes": 3873,
+    "sha256": "080394ee246c652bc41ccae14c021af1261fcfeaca14262994717065e25f0139"
+  },
+  "inspection_correction": {
+    "previous_stderr_sha256": "3d4646f349e5409f6beea85693c20861f5b76489f198d090ffe6f73171cb4c0d",
+    "reason": "Compared the pair-record content identity inside its extended receipt."
+  },
+  "intervals": 258,
+  "max_face_exchange_error": 4.1481504054156416e-16,
+  "max_normalized_cell_gas_error": 0.0,
+  "max_relative_volume_error": 4.674038891243704e-14,
+  "original_stage": {
+    "bytes": 5712,
+    "sha256": "122faed8e819f9d4db38914842728ba765ed44553cd346ea38518df0c9282ad7"
+  },
+  "output_manifest": {
+    "bytes": 792,
+    "sha256": "ba547150e840559ec94624418a9014fc07faad168c4685b70f75440ab8cb8e30"
+  },
+  "parent_sha256": "43c5f4e24efa1463c6a0bfed63b6a0204658e54f48477dc1fdf3a379a4e650fc",
+  "passed": true,
+  "result": {
+    "capture": {
+      "bytes": 425,
+      "sha256": "59a16fe500898b64f5fff491a3b8ba7d789473211fd0a10231e25c0e3950f97c"
+    },
+    "checkpoint": {
+      "bytes": 82460,
+      "sha256": "1e26dc2784ef5e01321a3fcff46539bc95b2c4cdc88f08c50240494c32288d9f"
+    },
+    "native": {
+      "bytes": 2000,
+      "sha256": "bb41179b86957b98a1f425337fa0bd2e30ff508e34997cc919ca9788a89e0bd8"
+    },
+    "pair_records": {
+      "bytes": 160959233,
+      "initial_snapshot_sha256": "80dc855f2b9f33f7590aae0286c78a462ef7d1b68fe1c3aa2a303b521a090db4",
+      "native_sha256": "e9733665eae4b270d5c23e40e9f117ba3a66a9963b08b3d27c4e6e15521bdde1",
+      "schema": "m2c-checkpoint-pair-records-v1",
+      "sha256": "265d95d0476737ccd7f84f599b14a95cd6c4953966ed7a7c255a1214606ebd19"
+    },
+    "passed": true,
+    "review": {
+      "bytes": 371784,
+      "sha256": "c43657af35f9f6426ac0ea3858dd98b95423e6f7740030df9eef657eef5970aa"
+    },
+    "whole_C02": false,
+    "workflow": "slurm/582"
+  },
+  "review_seconds": 1146.4214329450006,
+  "schema": "m2c-c02-travelling-fourth-coarse-window-v1",
+  "start": 0.006263935357322447,
+  "whole_C02": false,
+  "workflow": "slurm/582"
+}
