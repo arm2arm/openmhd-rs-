@@ -1276,6 +1276,22 @@ allocations and the completed measurement are archived.
 [Coarse periods, released continuation and original review receipts](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter-averaged-common-ladder-20261206/verification.json)
 [Recovered original travelling period](../../../tests/reference/m2c_oblique_wave/c02-rigid-jittered-fine-measurements-20261206/original-travelling-period.json)
 
+A harmonic fit on both completed $32^3$ rigid jittered periods found
+99.998% of the analytic amplitude at initialization. At one period,
+attenuation of the fitted mode dominates the volume-weighted field
+error on both traces.
+
+| Wave | Final amplitude / analytic amplitude | Phase shift (rad) | Squared field error in fitted mode |
+| --- | ---: | ---: | ---: |
+| Standing | 90.53% | −0.00280 | 98.93% |
+| Travelling | 85.10% | −0.00360 | 99.69% |
+
+The first reader rejected the rigid-rest-frame headers. The corrected
+replay matched both full native trace hashes, all 1,026 Heun stage records
+per trace and the independently measured magnetic L1 errors. The finest
+endpoints still determine the registered convergence decision.
+[Harmonic fits and replay source](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter32-period-harmonics-20261206/verification.json)
+
 Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
 same build and registered rigid catalog. Both use projected initial
 cell averages. Each runs in a separate four-CPU, 16 GiB allocation on

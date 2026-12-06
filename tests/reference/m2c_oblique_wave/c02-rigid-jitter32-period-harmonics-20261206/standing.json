@@ -1,0 +1,113 @@
+{
+  "case": {
+    "args": [
+      "--rigid-rest-frame",
+      "evolve-compact-cell-averages-projected-initial-v1",
+      "standing",
+      "catalog.txt",
+      "4",
+      "512"
+    ],
+    "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+    "cap_count": 512,
+    "catalog_receipt_sha256": "7b000979dba7c4be9b0d21014adc9f4508a7005c0f96ad062242e6aa82dc528a",
+    "catalog_sha256": "35e8891c368709477f04d13a3adf1a245b344b0e2cd3401fa0e98f88bd61caf5",
+    "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+    "frame": "rigid-mesh-rest-v1",
+    "memory": "16Gi",
+    "mesh": "jitter",
+    "motion": "rigid",
+    "n": 32,
+    "program": "m2c-alfven",
+    "seconds": 14400,
+    "source": "63e37d09949c5c2dc9911b7e813c93063db74adc",
+    "threads": 16,
+    "wave": "standing"
+  },
+  "checked_stages": 1026,
+  "fits": {
+    "final": {
+      "magnetic": {
+        "amplitude_ratio": 0.9053401009203785,
+        "in_phase": 0.905336549842407,
+        "phase_radians": -0.002800846869084556,
+        "quadrature": -0.0025357156717767983,
+        "relative_residual_rms": 0.009842727732982134
+      },
+      "potential": {
+        "amplitude_ratio": 0.9430445399707571,
+        "in_phase": 0.9430390217684693,
+        "phase_radians": -0.003420959365301607,
+        "quadrature": -0.0032261107583917872,
+        "relative_residual_rms": 0.6501752115476329
+      },
+      "velocity": {
+        "amplitude_ratio": 0.9053214179410444,
+        "in_phase": 0.9053185353102909,
+        "phase_radians": -0.0025235285551886448,
+        "quadrature": -0.002284602024997244,
+        "relative_residual_rms": 0.012266632311574223
+      }
+    },
+    "initial": {
+      "magnetic": {
+        "amplitude_ratio": 0.9999787293098131,
+        "in_phase": 0.9999787293098129,
+        "phase_radians": -2.2366557601145267e-08,
+        "quadrature": -2.2366081849027984e-08,
+        "relative_residual_rms": 0.0038300600685120196
+      },
+      "potential": {
+        "amplitude_ratio": 1.042148299514287,
+        "in_phase": 1.0421482968883338,
+        "phase_radians": -7.098943729879817e-05,
+        "quadrature": -7.398152130228031e-05,
+        "relative_residual_rms": 0.78890120822429
+      },
+      "velocity": {
+        "amplitude_ratio": 1.0,
+        "in_phase": 1.0,
+        "phase_radians": 5.341171807621891e-19,
+        "quadrature": 5.341171807621891e-19,
+        "relative_residual_rms": 4.99856437123756e-20
+      }
+    }
+  },
+  "job": "1196",
+  "magnetic_error_breakdown": {
+    "final": {
+      "fitted_mode_error_rms": 0.09469740571793503,
+      "fitted_mode_squared_error_fraction": 0.9893122042021294,
+      "magnetic_relative_L1": 0.09289255811948484,
+      "remaining_field_error_rms": 0.009842727732982134,
+      "total_field_error_rms": 0.09520755190074373
+    },
+    "initial": {
+      "fitted_mode_error_rms": 2.1270701946030403e-05,
+      "fitted_mode_squared_error_fraction": 3.08417547314804e-05,
+      "magnetic_relative_L1": 0.0034450423343796257,
+      "remaining_field_error_rms": 0.0038300600685120196,
+      "total_field_error_rms": 0.003830119132764877
+    }
+  },
+  "physical_review": {
+    "bytes": 7570,
+    "sha256": "96be6b04aeacc2bafa0dff75a85da53fd9088c2eef363da1f9df92c1ce27671b"
+  },
+  "physical_review_job": "922",
+  "raw_trace": {
+    "counts": {
+      "CELL": 65536,
+      "END_SNAPSHOT": 2,
+      "FACE_RECONSTRUCTION": 513,
+      "POLYGON": 1035400,
+      "SNAPSHOT": 2,
+      "STAGE": 1026,
+      "m2c-oblique-alfven-compact-cell-averages-projected-initial-v1-rigid-mesh-rest-v1": 1
+    },
+    "native_stdout_bytes": 413496489,
+    "stdout_sha256": "fcfcd0f668b9d737c4f3134f404c75f0022863719fbf40845775fa44628dcb67"
+  },
+  "schema": "m2c-c02-rigid-jittered-harmonic-diagnostic-v1",
+  "spatial_ladder_measured": false
+}
