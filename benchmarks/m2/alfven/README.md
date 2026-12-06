@@ -1024,9 +1024,18 @@ Both the sampled and projected rest-frame profiles reproduced all 128
 accepted steps and the final checkpoint byte for byte after the split.
 The projected trace also matched the earlier unsegmented run. Resuming
 its step-47 checkpoint on the other Newton node reproduced the original
-Heun stages, final checkpoint and complete trace. A two-step projected
-$32^3$ calibration is running in job 769, with its review in job 770.
-[Restart, rejection, cross-node and calibration receipts](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/verification.json)
+Heun stages, final checkpoint and complete trace.
+[Restart, rejection and cross-node receipts](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/verification.json)
+
+The projected $32^3$ standing wave reached its second accepted step in
+job 769. Initialization took 349.59 seconds and the two Heun advances
+took about 135 seconds each. The independent review passed all six
+pertinent checks through the checkpoint. The initial magnetic L1 error
+was 0.3445% of the transverse amplitude. Controller 771 uses this
+checkpoint after the complete $16^3$ review succeeds. The ladder
+reader passed five controls covering the chain and the existing
+ordinary period formats.
+[Calibration, continuation and reader controls](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/calibration.json)
 
 Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
 same build and registered rigid catalog. Both use projected initial
