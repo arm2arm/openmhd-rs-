@@ -692,12 +692,14 @@ ordinal and the exact simulation state. A resumed trace continues the
 same clock and only the terminal segment writes the endpoint snapshot.
 
 ```sh
+"$driver" periodic-orszag-tang-v1 8 2 > initial.txt
 "$driver" segment periodic-orszag-tang-v1 8 2 separable 0.001953125 4 1 part1.bin \
   > part1.txt 2> part1.log
 "$driver" resume periodic-orszag-tang-v1 8 2 separable 0.001953125 4 4 part1.bin final.bin \
   > part2.txt 2> part2.log
 PYTHONPATH=benchmarks/m2/alfven:scripts python3 -B benchmarks/m2/c03/stitch_segments.py \
-  case.json trace.txt part1.txt part1.log part1.bin part2.txt part2.log final.bin > trace-proof.json
+  case.json trace.txt --initial initial.txt \
+  part1.txt part1.log part1.bin part2.txt part2.log final.bin > trace-proof.json
 ```
 
 The case JSON supplies `fixture`, `n`, the initial `threads`, `motion`,
@@ -730,6 +732,24 @@ segments, incorrect parents, damaged checkpoints, a wrong case or
 executable, a changed stage clock, an unclosed snapshot and an
 existing destination.
 [Checked assembly controls](../../../tests/reference/m2c_c03_initial/checked-segment-stitch-20261205/verification.json)
+
+With `--initial`, the stitcher verifies the initial cell integrals against
+analytic box averages. It checks every predictor and corrector against the
+registered positivity, normalized conservation, mean field, geometric
+conservation and projection limits. The terminal checks independently sum
+the cell integrals, volumes and magnetic field. The report also tabulates
+the volume-weighted RMS of the three named divergence columns from the
+native endpoint.
+
+Newton jobs 1091 and 1092 each passed all 12 short blast and vortex
+controls, covering 96 Heun stages. The maximum normalized budget error
+was $5.28\times10^{-15}$, mean-field error $1.18\times10^{-15}$,
+geometric conservation residual $5.33\times10^{-15}$ and projection
+residual $8.58\times10^{-12}$. Job 1092 verified the two-thread
+rigid vortex with a separately generated one-thread initial export.
+Eight deliberately altered traces were rejected before publication.
+C02 and B01 remain the prerequisites for full-duration C03 runs.
+[Physical trace measurements and rejection receipts](../../../tests/reference/m2c_c03_initial/stage-budget-stitch-20261206/verification.json)
 
 ### Face exchange on a deforming product mesh
 
