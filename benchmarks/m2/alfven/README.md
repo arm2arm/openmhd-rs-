@@ -1906,9 +1906,17 @@ checkpoint and preflighted all three sixth-window loaders. Jobs 888 and
 889 passed their 257- and 513-interval reviews through $6T/128$.
 Job 891 passed the lower comparison over 1,590,348 face/time bins.
 Its largest normalized exchange difference with the clock bound was
-$3.31\times10^{-9}$. The finest sixth-window run and its adjacent comparison are
-jobs 890 and 892.
-[Fifth-window closure and sixth-window continuation](../../../tests/reference/m2c_oblique_wave/c02-standing-fifth-and-sixth-20261206/verification.json)
+$3.31\times10^{-9}$.
+[Fifth-window closure and lower sixth-window comparison](../../../tests/reference/m2c_oblique_wave/c02-standing-fifth-and-sixth-20261206/verification.json)
+
+The finest sixth-window run, job 890, independently passed all 3,099
+required face samples in 1,025 intervals. Job 892 passed the adjacent
+513-to-1,025-interval comparison over 3,179,760 face/time bins. The
+largest normalized exchange difference including the clock bound was
+$1.03\times10^{-8}$ against $10^{-4}$. It also passed the final state
+comparison. Gate 940 preflighted the three seventh-window refinements
+from the certified sixth-window checkpoint.
+[Sixth-window closure and seventh-window release](../../../tests/reference/m2c_oblique_wave/c02-standing-sixth-complete-20261206/verification.json)
 
 
 ### Recovery after the Slurm node reboot
