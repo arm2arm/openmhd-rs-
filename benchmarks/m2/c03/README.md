@@ -462,6 +462,17 @@ recorded 976 corrector floor events. The linear SSPRK2 control recorded
 failed the same budget limit at the common prefix end time.
 [Complete linear controls and coarse donor endpoint](../../../tests/reference/m2c_c03_initial/ct-blast128-spatial-release-20261206/donor64-and-prefix-controls.json)
 
+Independent job 809 compared the two passing $64^3$ blast endpoints at
+the same CFL and with identical cycle-zero tables. The only input-deck
+change was the reconstruction order. On the common $16^3$ grid the
+volume-averaged absolute differences were 0.01277 in density, 0.32281
+in gas pressure and 0.07980 in the magnetic vector norm. The pressure
+and field differences were 396 and 290 times their respective values
+in the linear timestep comparison. Use the matched donor-cell pair to
+measure spatial uncertainty and retain this measurement of
+reconstruction sensitivity when setting benchmark tolerances.
+[Reconstruction-order comparison and original endpoint identities](../../../tests/reference/m2c_c03_initial/ct-blast128-spatial-release-20261206/reconstruction-sensitivity.json)
+
 ### Central slab comparisons
 
 The common-grid reader accepts `--midplanes` to include density, gas
