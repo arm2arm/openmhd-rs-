@@ -28,6 +28,15 @@ def cross_rates(velocity, field):
     return tuple(exact), tuple(rounded)
 
 
+def accumulate_offset(offset, rate, dt):
+    return tuple(float(Fraction(value) + Fraction(float(dt * Fraction(component))))
+                 for value, component in zip(offset, rate))
+
+
+def mean_error(stages):
+    return max(math.dist(stage["mean"], GUIDE) / math.hypot(1., AMPLITUDE) for stage in stages.values())
+
+
 def replay_window(trace, native, clock, ledgers, offset, rate):
     """Re-read every accepted interval and both archived magnetic means."""
     stream = RawLines(trace)
@@ -55,10 +64,8 @@ def replay_window(trace, native, clock, ledgers, offset, rate):
                 "same accepted dyadic clock as the independent review")
         stages = event_stage_pair([stream.line().split(), stream.line().split()])
         require(stages == interval["stages"], "both independently reviewed magnetic means")
-        mean_drift = max(mean_drift, *(math.dist(stage["mean"], GUIDE) / math.hypot(1., AMPLITUDE)
-                                       for stage in stages.values()))
-        offset = tuple(float(Fraction(value) + Fraction(float(dt * Fraction(component))))
-                       for value, component in zip(offset, rate))
+        mean_drift = max(mean_drift, mean_error(stages))
+        offset = accumulate_offset(offset, rate, dt)
         elapsed += dt
         tick = after
     stream.finish(native)
@@ -66,7 +73,37 @@ def replay_window(trace, native, clock, ledgers, offset, rate):
     return offset, elapsed, mean_drift
 
 
-def audit_chain(plan):
+def replay_reviewed_ledger(clock, ledgers, offset, rate):
+    """Reconstruct previously audited clock and gauge words from the sealed ledger."""
+    duration, ticks = Fraction(clock["duration"]), clock["ticks"]
+    elapsed, mean_drift, tick = Fraction(0), 0., 0
+    for interval in ledgers:
+        before, after = interval["first"], interval["last"]
+        require(before == tick < after <= ticks, "continuous previously audited clock")
+        dt = Fraction(float(duration * Fraction(after - before, ticks)))
+        offset = accumulate_offset(offset, rate, dt)
+        elapsed += dt
+        mean_drift = max(mean_drift, mean_error(interval["stages"]))
+        tick = after
+    require(tick == ticks, "complete previously audited clock")
+    return offset, elapsed, mean_drift
+
+
+def reviewed_prefix(plan, prefix):
+    plan_path, report_path, expected = prefix
+    require(file_pin(report_path) == expected, "the exact accepted prefix review bytes")
+    report, original = read(report_path), read(plan_path)
+    count = len(report["windows"])
+    schema = ("m2c-b01-rounded-chart-gauge-replay-v1" if "rounded_family" in plan
+              else "m2c-b01-deforming-gauge-replay-v1")
+    require(0 < count <= len(plan["windows"]) and report["passed"] is True and report["schema"] == schema
+            and report["plan"] == file_pin(plan_path) and original == dict(plan, windows=plan["windows"][:count])
+            and all(report[key] == plan[key] for key in ("wave", "boost", "family"))
+            and report.get("rounded_family") == plan.get("rounded_family"), "the same accepted prefix and frame")
+    return report["windows"]
+
+
+def audit_chain(plan, *, prefix=None):
     wave, boost = plan["wave"], plan["boost"]
     family = plan["family"]
     rounded = plan.get("rounded_family")
@@ -78,6 +115,7 @@ def audit_chain(plan):
                 and all(rounded[key] != family[key] for key in ("source", "binary"))
                 and len(plan["windows"]) >= ROUNDED_CHART_FIRST_WINDOW,
                 "one rounded-chart build and the original catalog after the checkpoint transition")
+    reviewed = [] if prefix is None else reviewed_prefix(plan, prefix)
     label = f"{wave}-{boost}"
     offset = (0., 0., 0.)
     elapsed = Fraction(0)
@@ -119,10 +157,13 @@ def audit_chain(plan):
         require(all(checkpoint["gauge"][key] == gauge[key] for key in ("guide", "velocity")),
                 "the stored guide field and reference velocity stay fixed")
         last_offset = offset
-        with (output / "stdout.raw").open("rb") as trace:
-            offset, duration, drift = replay_window(
-                trace, read(output / "result.json"), report["clock"], report["ledgers"], offset, rate,
-            )
+        if window <= len(reviewed):
+            offset, duration, drift = replay_reviewed_ledger(report["clock"], report["ledgers"], offset, rate)
+        else:
+            with (output / "stdout.raw").open("rb") as trace:
+                offset, duration, drift = replay_window(
+                    trace, read(output / "result.json"), report["clock"], report["ledgers"], offset, rate,
+                )
         elapsed += duration
         require(struct.pack("<3d", *offset) == struct.pack("<3d", *checkpoint["gauge"]["offset"]),
                 "checkpoint constant gauge differs from sequential binary64 replay")
@@ -135,12 +176,19 @@ def audit_chain(plan):
                             max_stage_normalized_mean_drift=drift, absolute_offset_roundoff=float(roundoff)))
         if "parent_migration" in report:
             windows[-1]["parent_migration"] = report["parent_migration"]
+        if window <= len(reviewed):
+            archived = reviewed[window - 1]
+            expected = dict(archived, entering_offset=tuple(archived["entering_offset"]),
+                            accepted_offset=tuple(archived["accepted_offset"]))
+            require(windows[-1] == expected, "the protected previously audited window")
         prior = verified
     result = dict(schema="m2c-b01-deforming-gauge-replay-v1", wave=wave, boost=boost, family=family,
                   guide=gauge["guide"], reference_velocity=gauge["velocity"], rounded_rate=rate,
                   windows=windows, passed=True)
     if rounded is not None:
         result.update(schema="m2c-b01-rounded-chart-gauge-replay-v1", rounded_family=rounded)
+    if prefix is not None:
+        result["reviewed_prefix"] = dict(plan=file_pin(prefix[0]), report=prefix[2], windows=len(reviewed))
     return result
 
 

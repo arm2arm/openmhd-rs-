@@ -2486,6 +2486,18 @@ roundoff was $4.54\times10^{-15}$ and the largest normalized stage
 magnetic-mean drift was $6.11\times10^{-15}$.
 [First replay and audit release](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-replay-20261206/verification.json) · [Ten-window results](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-replay-20261206/ten-window-results.json)
 
+Jobs 1185–1190 extended all six gauge audits through window twelve.
+The audits recomputed the first ten windows from the sealed independent
+ledgers and replayed the native traces for windows eleven and twelve.
+Across the 6,168 new Heun stages, the largest normalized magnetic-mean
+drift was $6.20\times10^{-15}$. The largest absolute gauge-offset
+roundoff was $6.56\times10^{-15}$, with each checkpoint's gauge words
+reproduced exactly. The first attempt compared tuples directly with
+archived JSON arrays and rejected the valid prefix. The corrected
+audit passed for all six frames and rejected a substituted gauge word
+even after the changed report was given a new digest.
+[Window-twelve gauge results and both attempts](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-incremental-w12-20261206/verification.json)
+
 ### Geometry rebuild for rigid jittered meshes
 
 A uniform periodic translation has constant face area vectors and
