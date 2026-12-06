@@ -1508,10 +1508,12 @@ reviews will determine the finest verdict against the registered 2% limit.
 
 The earlier coarse replays used a different binary. The new $8^3$ replays
 use the exact finest executable and both passed all six independent
-physical checks. The matching $16^3$ and $32^3$ standing and travelling
-replays use the same timestep caps and released mesh inputs. The spatial
+physical checks. Both matching $16^3$ replays also passed those checks
+through 257 accepted steps. Their relative magnetic errors were 35.49%
+for standing and 67.94% for travelling. The matching $32^3$ runs use the
+same $T/(16N)$ timestep cap rule and released mesh inputs. The spatial
 reduction depends on all six coarse reviews and the joined finest review.
-[Native endpoints, read-only recovery, and matched-binary evidence](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-period-recovery-20261206/verification.json)
+[Native endpoints and read-only recovery](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-period-recovery-20261206/verification.json) · [Independent 16³ reviews](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-period-recovery-20261206/coarse16.json)
 
 ![Measured magnetic error and phase lag for oblique Alfvén waves on fixed 3D meshes](../../../docs/images/m2c_moving/fixed-wave-residual-correction.png)
 
