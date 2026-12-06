@@ -1065,6 +1065,26 @@ $64^3$. Their relative magnetic errors were 50.356%, 16.994% and
 applies the unchanged full-period convergence gates.
 [Verified inputs and reduction dependency](../../../tests/reference/m2c_oblique_wave/c02-standing-period-ladder-20261205/verification.json)
 
+### Experimental FFT preconditioner for jittered cells
+
+The Cargo feature `mhd-vector-pot/jittered-fft-preconditioner` fits a
+periodic lattice phase to the actual cell centroids. It uses the lattice
+when rounding assigns each owner to a distinct slot. Average the curl
+rows by periodic displacement, the volume over owners and the screened
+diagonal component by component. The resulting Fourier mode inverse is
+a positive definite preconditioner for the sparse screened solve on the
+actual mesh. The solve and its true residual check use the original
+sparse curl and transpose. If a valid model cannot be built, the solver
+uses its diagonal preconditioner.
+
+First compare both corrected fields and true residuals on a shuffled
+jittered mesh. Then time the first two accepted steps of the same fixed
+$16^3$ jittered standing wave at cap $T/256$ on four CPUs, with the
+projected initial field and the original physical stage checks. Record
+initialization, Heun phase timing and normal-solve iterations. The
+full-period accuracy and convergence gates still use their registered
+resolutions and thresholds.
+
 ### Mesh-scaled checkpoint segments
 
 The mesh-scaled profile can advance a bounded number of accepted steps per
