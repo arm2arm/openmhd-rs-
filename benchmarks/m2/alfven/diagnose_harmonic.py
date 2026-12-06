@@ -87,6 +87,20 @@ def consume_stages(stream, case, steps):
     return fallbacks
 
 
+def fit_period(native, case, prior, observed):
+    parallel = {"travelling": 0, "standing": 1}[case["wave"]]
+    stream = RawLines(native)
+    header(stream.line(), case, parallel)
+    initial = measure_snapshot(stream, prior["initial"], parallel)
+    steps = prior["final"]["step"]
+    require(type(steps) is int and steps > 0 and prior["heun_stages"] == 2 * steps, "complete original stage inventory")
+    fallbacks = consume_stages(stream, case, steps)
+    require(fallbacks == prior["extrema"].get("quadratic_face_fallbacks", 0), "independently reviewed fallback count")
+    final = measure_snapshot(stream, prior["final"], parallel)
+    stream.finish(observed)
+    return dict(initial=initial, final=final)
+
+
 def measure(packet):
     origins = json.loads((packet / "origins.json").read_bytes())
     reviewed = (packet / "review.json").read_bytes()
@@ -101,19 +115,10 @@ def measure(packet):
             and prior["native_result_sha256"] == origins["native_result_sha256"]
             and observed["case"] == case and observed["returncode"] == 0 and observed["timed_out"] is False,
             "same independently reviewed full-period run")
-    parallel = {"travelling": 0, "standing": 1}[case["wave"]]
     with gzip.open(packet / "native.gz", "rb") as native:
-        stream = RawLines(native)
-        header(stream.line(), case, parallel)
-        initial = measure_snapshot(stream, prior["initial"], parallel)
-        steps = prior["final"]["step"]
-        require(type(steps) is int and steps > 0 and prior["heun_stages"] == 2 * steps, "complete original stage inventory")
-        fallbacks = consume_stages(stream, case, steps)
-        require(fallbacks == prior["extrema"].get("quadratic_face_fallbacks", 0), "independently reviewed fallback count")
-        final = measure_snapshot(stream, prior["final"], parallel)
-        stream.finish(observed)
+        fitted = fit_period(native, case, prior, observed)
     return dict(schema="m2c-alfven-harmonic-diagnostic-v1", origins=origins, case=case,
-                initial=initial, final=final)
+                **fitted)
 
 
 def control():
