@@ -1050,6 +1050,13 @@ normalized material and mean-field errors were $1.34\times10^{-14}$
 and $1.01\times10^{-14}$. Job 820 loaded the exact step-34 checkpoint.
 [First continuation, stage records and checkpoint link](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/standing-continuation-and-travelling-admission.json)
 
+Independent job 825 verified the chain through step 34 using the
+calibration's `native.json` and the continuation's `result.json`.
+The full-period entry point rejected that prefix and produced no
+terminal result. The full physical review requires the period endpoint.
+[Chain reader](review_slurm_rigid_chain.py) ·
+[Prefix and terminal guard receipts](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/rigid-chain-review-preflight.json)
+
 The rigid spatial ladder uses one binary at every resolution. Standing
 reviews 783 and 785 passed the six physical checks on the calibrated
 binary. The new $16^3$ standing wave reproduced job 759's scientific
@@ -1062,16 +1069,19 @@ catalog and cap $T/(16N)$, with only the wave selection changed.
 | Standing | $8^3$ | 128 | 67.31% |
 | Standing | $16^3$ | 257 | 48.48% |
 | Travelling | $8^3$ | 128 | 69.43% |
+| Travelling | $16^3$ | 257 | 64.70% |
 
-Jobs 807 and 808 run and independently review the $16^3$ travelling
-wave. Jobs 822 and 823 calibrate and review the first two steps at
-$32^3$ after the $16^3$ review passes, using the same rigid catalog
-and executable as the standing calibration. Job 824 advances that
+Job 807 reached the full $16^3$ travelling period. Independent job 808
+passed all six physical checks across 514 stages and released job 822,
+the $32^3$ travelling calibration. Job 823 reviews its first two steps
+on the same rigid catalog and executable as the standing calibration.
+Job 824 advances that
 travelling checkpoint through two further steps with four and eight
 workers to test whether the trace and checkpoint bytes match.
 The $32^3$ and $64^3$ full-period endpoints are required for the
 spatial tests.
 [Coarse same-build results and native trace hashes](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/coarse-periods.json)
+[Completed $16^3$ travelling period and independent review](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/travelling16-period.json)
 [Complete coarse review, recovery and allocation receipts](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/period-admission.json)
 
 Job 788 timed the next two $32^3$ steps from the same accepted
@@ -1099,6 +1109,18 @@ median Heun times were 8.47 and 9.49 seconds. The tuned build's
 12.08% slowdown missed the prospectively registered speed gate
 for a larger trial.
 [Compiler target, measured phase times and original controls](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/compiler-target-timing.json)
+
+An experimental spatial block Jacobi preconditioner used principal
+blocks of the screened normal operator for periodic $4\times4\times4$
+groups of cells. Job 819 passed the algebraic control. Job 821 compared
+two matched four-core runs per preconditioner on the $16^3$ rigid
+standing wave over two steps. The bounded physical checks passed.
+Median Heun time increased from 7.21 to 12.13 seconds and the four
+stage solves took 14,604 iterations versus 11,280 with the diagonal
+preconditioner. The trial missed its speed gate for $32^3$. The
+ongoing runs use the diagonal preconditioner.
+[Trial and verification records](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/spatial-block-trial.json) ·
+[Tested experimental patch](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/spatial-block4.patch)
 
 Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
 same build and registered rigid catalog. Both use projected initial

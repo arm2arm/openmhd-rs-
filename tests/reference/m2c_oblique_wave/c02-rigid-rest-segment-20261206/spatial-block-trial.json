@@ -1,0 +1,649 @@
+{
+  "bounded_physical_checks_passed": true,
+  "build_archive": {
+    "bytes": 57292,
+    "sha256": "122ebbcf29689282f43ba3229e974c27c02adfb8a763d8f979098163c68b7328"
+  },
+  "builds": {
+    "diagonal": {
+      "bytes": 6558600,
+      "sha256": "74a9b51c7f4f7de2350d619c5666864b980dc4ee0ab9168f42d84e23a3e0aff9"
+    },
+    "spatial-block4": {
+      "bytes": 6639224,
+      "sha256": "97f3144967cbb4295d7b7409ae9651d41614b7396f6486e3470a0820ca059a60"
+    }
+  },
+  "captured_artifacts": {
+    "build": {
+      "build-dispatch.json": {
+        "bytes": 342,
+        "sha256": "3f6bfcf9b2f735617029c66f9c12bf9f9db93461e51a0948b9ee907b92f507d1"
+      },
+      "build.returncode": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "build.sbatch": {
+        "bytes": 3379,
+        "sha256": "70333de989d163cc9910b7a39240d65898d43c46f0de3c994e7659b098b9827d"
+      },
+      "build.stderr": {
+        "bytes": 2462,
+        "sha256": "ad6d4220895e76d37e3716ba74e1632a1d35a8c790129e7ff349fba3bcca8e8b"
+      },
+      "build.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "candidate.sha256": {
+        "bytes": 184,
+        "sha256": "4046f009b50f80fd739227cc40ad8ffc1386cc9cbeac0b9377a18efb68c1308b"
+      },
+      "cargo.txt": {
+        "bytes": 36,
+        "sha256": "c8cd2e547fb0745a8738926a5c1318d17af1507f07b382d13dc704cc38684566"
+      },
+      "clippy.returncode": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "clippy.stderr": {
+        "bytes": 2960,
+        "sha256": "c2b4e29a6cef6b4fbd165304657d29abd5b69e8a48fec866e31b92b9fab5227c"
+      },
+      "clippy.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "format-source.returncode": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "format-source.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "format-source.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "format.returncode": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "format.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "format.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "principal-block.returncode": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "principal-block.stderr": {
+        "bytes": 383,
+        "sha256": "c55e0360577edf1eca44ecb67a44c15c70856fd6aaedd3149a94891380d30f00"
+      },
+      "principal-block.stdout": {
+        "bytes": 223,
+        "sha256": "3cce4a69d26de0f137bc599888082205eb09c2df7731f7170b8d16856b49d1b2"
+      },
+      "projection-controls.returncode": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "projection-controls.stderr": {
+        "bytes": 233,
+        "sha256": "6163192aa7e696044c1c917a7cbf5a8649f72a7418b7a09f3135e2ef11ce4914"
+      },
+      "projection-controls.stdout": {
+        "bytes": 685,
+        "sha256": "7e3375aaeeefa4ae5dc4d657d3cdca21f2873b745871c4e9729700422b8b15b7"
+      },
+      "receipts/819.stored.sbatch": {
+        "bytes": 3379,
+        "sha256": "70333de989d163cc9910b7a39240d65898d43c46f0de3c994e7659b098b9827d"
+      },
+      "receipts/openmhd-c02-spatial-block-build.held.json": {
+        "bytes": 2396,
+        "sha256": "bd19662ad0ba0a17243fc236d57eff1d8c6af0c34e2c0d50b8b0a0d8ebbd8928"
+      },
+      "receipts/openmhd-c02-spatial-block-build.intent.json": {
+        "bytes": 924,
+        "sha256": "2594fb3d13182eb746a1182f94840e3116b161f452fdcb054a9927ca27902811"
+      },
+      "receipts/openmhd-c02-spatial-block-build.release-intent.json": {
+        "bytes": 19,
+        "sha256": "c78f9d5253bef5426c9063d034857a498d4d5ef1108282530ce97c1cf870d7ae"
+      },
+      "receipts/openmhd-c02-spatial-block-build.released.json": {
+        "bytes": 70,
+        "sha256": "e5c7cdb93c9fbc5ae107f4cc73347e6f8005616ab92899cb2bdef30c82564f30"
+      },
+      "receipts/openmhd-c02-spatial-block-build.submit.json": {
+        "bytes": 75,
+        "sha256": "0cb3ec1899c0d0331d32c96f84d8cae226c8c3ef9912350bd56217131647bd90"
+      },
+      "rustc.txt": {
+        "bytes": 196,
+        "sha256": "e569d7e196207e57f20aae13320a6b747b909de88c603c401bdb14ee3eeb121c"
+      },
+      "slurm-819.err": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "slurm-819.out": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source.formatted.sha256": {
+        "bytes": 96996,
+        "sha256": "8f9e1c893ffd7da8085a6b402af8317c01e5818d57f836b94dd60bf313b1a961"
+      },
+      "source/crates/mhd-vector-pot/src/moving3/projection.rs": {
+        "bytes": 28741,
+        "sha256": "d38c7305e160c6c6c66d383fddf8a671060e8ba8f330c745bf6b41a30b21d9a2"
+      },
+      "source/crates/mhd-vector-pot/src/moving3/projection/spatial_blocks.rs": {
+        "bytes": 9496,
+        "sha256": "769e423a379f8a4537909e9840e4b01e3b6740bbe418aebcf752d0fb29a8cdd7"
+      },
+      "stage.sha256": {
+        "bytes": 411,
+        "sha256": "449fd5bf20f8cea6431665b0f149b8db1077669fd94432d8b22649631e0754bb"
+      },
+      "submit_build.py": {
+        "bytes": 1774,
+        "sha256": "e108a0c611af33ef3da15cf5bbf5e9e68b12edc820615d0b2e2f9df13ce42040"
+      }
+    },
+    "comparison": {
+      "compare.py": {
+        "bytes": 11448,
+        "sha256": "a999e1ed72c8e8770e0a0b8204d7b00597960cc7fe11d0a55031f778b63aae66"
+      },
+      "compare.sbatch": {
+        "bytes": 514,
+        "sha256": "82b657eb4b96637eac0138980c74a492bf2dde0ba141bd0ac711fd99af5971ae"
+      },
+      "dispatch.json": {
+        "bytes": 457,
+        "sha256": "f957a0c875692c8e9c0e11360b5a09c1a02562906c680b1ac37153f04572366f"
+      },
+      "phase_support.py": {
+        "bytes": 9375,
+        "sha256": "e471c2e3c694a9727221010e22c0e8e781ada47072ea9944e1e70461f30f313f"
+      },
+      "receipts/821.stored.sbatch": {
+        "bytes": 514,
+        "sha256": "82b657eb4b96637eac0138980c74a492bf2dde0ba141bd0ac711fd99af5971ae"
+      },
+      "receipts/openmhd-c02-spatial-block-n16-pair.held.json": {
+        "bytes": 2608,
+        "sha256": "f85fcdbbe323bf50bff7c366fe2f4b153a7f1f96aa8c6d9c87151975b07c7dcd"
+      },
+      "receipts/openmhd-c02-spatial-block-n16-pair.intent.json": {
+        "bytes": 1201,
+        "sha256": "41cb0eedb88620f6c0aacdbe2b31b8471ee5fb30a3ba2ea9f0c801d03d28dae1"
+      },
+      "receipts/openmhd-c02-spatial-block-n16-pair.release-intent.json": {
+        "bytes": 19,
+        "sha256": "fae359ea57189a4832221809ce6973184d5f338b273d2d401f20312f3a4c8aaf"
+      },
+      "receipts/openmhd-c02-spatial-block-n16-pair.released.json": {
+        "bytes": 70,
+        "sha256": "2858f949518ad9b8b9f01c123482703dc79c0ef83c6364a5793954c299331306"
+      },
+      "receipts/openmhd-c02-spatial-block-n16-pair.submit.json": {
+        "bytes": 75,
+        "sha256": "6b94524b532ebea302e350252161a25f96820fe1ac24f45bd1688a71a34b1089"
+      },
+      "run01/checkpoint.bin": {
+        "bytes": 655936,
+        "sha256": "1b4ec870ac8397244d6dd57d07610417eaaa2c0f195a9a00b5e55124d6bf86d5"
+      },
+      "run01/native.json": {
+        "bytes": 508,
+        "sha256": "82b8052b5c7e715eac6643d9c2bf4c681011af1c1bfd618d86c7c3058c92284e"
+      },
+      "run01/stderr.txt": {
+        "bytes": 476,
+        "sha256": "b0eb37717bdf4a2900c7cf0cb27d65c0cca146bc668e24b24db8aa732f0b5389"
+      },
+      "run02/checkpoint.bin": {
+        "bytes": 655936,
+        "sha256": "162ca9178edbbb9bb1bdba3a772261be60e7cac54f9a7c7cfb5b24273a88fb12"
+      },
+      "run02/native.json": {
+        "bytes": 508,
+        "sha256": "7b4566a6a557d719cfd80955c398a84ed09956102d6fc0f599bfeb117f793d13"
+      },
+      "run02/stderr.txt": {
+        "bytes": 502,
+        "sha256": "2e1b4314b20858a39d4ae8a69cfad115a047d129d2f8c757ba27e66324d4a52f"
+      },
+      "run03/checkpoint.bin": {
+        "bytes": 655936,
+        "sha256": "162ca9178edbbb9bb1bdba3a772261be60e7cac54f9a7c7cfb5b24273a88fb12"
+      },
+      "run03/native.json": {
+        "bytes": 508,
+        "sha256": "f268092a825366cddfb7d413359dbcb5cdd773c8fa3c9a6069c7c8a8ecf2ab96"
+      },
+      "run03/stderr.txt": {
+        "bytes": 502,
+        "sha256": "6606fd5b235314d91acf778e297ec23abff5e2e0c704422c028478ab37113fe3"
+      },
+      "run04/checkpoint.bin": {
+        "bytes": 655936,
+        "sha256": "1b4ec870ac8397244d6dd57d07610417eaaa2c0f195a9a00b5e55124d6bf86d5"
+      },
+      "run04/native.json": {
+        "bytes": 508,
+        "sha256": "ae56338563edbea66d4da4a6fa8f797c89bbefb445aa402afadff05aea0d937b"
+      },
+      "run04/stderr.txt": {
+        "bytes": 476,
+        "sha256": "bc7bf9f992fa9bad2ba6d546380d802c7b60ad711ce8ddb89e6517081724ba63"
+      },
+      "slurm-821.err": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "slurm-821.out": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stage.sha256": {
+        "bytes": 411,
+        "sha256": "4504a8eb417e59665fca9c35f17e6a68dbc4a41cf4ceee1a9796106ae58a11dd"
+      },
+      "verification.json": {
+        "bytes": 12243,
+        "sha256": "a74c7d544af67228514cde33433c4264b36d6c499a7faccab409fb77b2f0e6bd"
+      }
+    }
+  },
+  "captured_raw_hashes": {
+    "bytes": 332,
+    "sha256": "1e501b7202f965bf8c1ec2c41406eefd37dcc07a209bcf78e29d5ef74ec3d631"
+  },
+  "captured_stage_rows": {
+    "bytes": 8520,
+    "sha256": "9c3b1303eb6a59f2c075d00f8f4c99db4545e4e959908bf6dd6780325be28e4f"
+  },
+  "case": {
+    "args": [
+      "--rigid-rest-frame",
+      "evolve-compact-cell-averages-projected-initial-v1",
+      "standing",
+      "catalog.txt",
+      "4",
+      "256"
+    ],
+    "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+    "cap_count": 256,
+    "catalog_receipt_sha256": "afa5100ae78238b44f68c555c76f1f0a35d91ea8d189df2a7e77631da7a13c29",
+    "catalog_sha256": "f60e2403dcb1d96c8e6b06e486fdc817050575ce39c787d58c398da55b12f805",
+    "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+    "frame": "rigid-mesh-rest-v1",
+    "memory": "16Gi",
+    "mesh": "jitter",
+    "motion": "rigid",
+    "n": 16,
+    "program": "m2c-alfven",
+    "seconds": 14400,
+    "source": "63e37d09949c5c2dc9911b7e813c93063db74adc",
+    "threads": 4,
+    "wave": "standing"
+  },
+  "comparison_archive": {
+    "bytes": 1624648,
+    "sha256": "01bbd6aba5a3d0481901b003253fc9a82914f93a036b3ecfeae7d46a6a1b1d2b"
+  },
+  "eligible_for_n32": false,
+  "estimated_setup_break_even_steps": null,
+  "full_period": false,
+  "initial_seconds": {
+    "diagonal": 33.0336160535,
+    "spatial-block4": 39.0647791705
+  },
+  "job": "821",
+  "median_heun_seconds": {
+    "diagonal": 7.2114665040000006,
+    "spatial-block4": 12.1327932035
+  },
+  "node": "nnew002",
+  "observed_fractional_time_reduction": -0.6824307783680721,
+  "observed_state_differences": [
+    {
+      "accepted_material_density": 1.335894976179414e-13,
+      "accepted_potential_and_phi": 2.765324719157438e-11,
+      "initial_magnetic_vector_over_amplitude": 1.6448504003873216e-11
+    },
+    {
+      "accepted_material_density": 1.335894976179414e-13,
+      "accepted_potential_and_phi": 2.765324719157438e-11,
+      "initial_magnetic_vector_over_amplitude": 1.6448504003873216e-11
+    }
+  ],
+  "plan": {
+    "candidate_build": "819",
+    "diagonal_binary": {
+      "bytes": 6558600,
+      "sha256": "74a9b51c7f4f7de2350d619c5666864b980dc4ee0ab9168f42d84e23a3e0aff9"
+    },
+    "inputs": {
+      "bytes": 560,
+      "sha256": "693d7bd828c3fe540cc7ec48a975629e05de3c718f36b965cf70ad9e1d158609"
+    },
+    "job": "821",
+    "minimum_time_reduction": 0.1,
+    "order": [
+      "diagonal",
+      "spatial-block4",
+      "spatial-block4",
+      "diagonal"
+    ],
+    "state_comparison_limit": 1e-08
+  },
+  "runs": {
+    "1": {
+      "geometry": "079084a9c29ad94bdc1624ae75aa6a0ae9028fb9b8e36e96e3e855d9fb947a08",
+      "initial_seconds": 33.033060011,
+      "marker": {
+        "digest": "1b4ec870ac8397244d6dd57d07610417eaaa2c0f195a9a00b5e55124d6bf86d5",
+        "finished": false,
+        "first": 0,
+        "last": 2,
+        "parent": "-",
+        "size": 655936,
+        "time": 0.0020879784524408156
+      },
+      "method": "diagonal",
+      "norms": {
+        "fallbacks": 0,
+        "initial_B_L1_over_amplitude": 0.01908874724310592,
+        "iterations": 5640,
+        "max_budget": 3.018240379047011e-15,
+        "max_gcl": 0.0,
+        "max_mean": 3.240125884032073e-15,
+        "max_residual": 9.685738625830577e-12,
+        "min_density": 0.9993721660662908,
+        "min_pressure": 0.09776617153341328
+      },
+      "passed_physical": true,
+      "state": {
+        "checkpoint": {
+          "bytes": 655936,
+          "sha256": "1b4ec870ac8397244d6dd57d07610417eaaa2c0f195a9a00b5e55124d6bf86d5"
+        },
+        "payload_sha256": "795c89005397bfa5ce8c72a88f004fc369937f45c868760fef6891274d1e719f",
+        "source_fingerprint": "3b3fe29bc132967a9639562371600efbf6b8725556116966f92f26ade363c297"
+      },
+      "stdout": {
+        "bytes": 25791492,
+        "inventory": {
+          "CELL": 4096,
+          "END_SNAPSHOT": 1,
+          "FACE_RECONSTRUCTION": 2,
+          "POLYGON": 64808,
+          "SNAPSHOT": 1,
+          "STAGE": 4,
+          "m2c-oblique-alfven-compact-cell-averages-projected-initial-v1-rigid-mesh-rest-v1": 1
+        },
+        "sha256": "34d9bf513c850c663b4b1b02198b0e0f4f319dc7bd9f1bcb5838dfbe6eb81f72"
+      },
+      "timing": [
+        {
+          "heun_seconds": 7.193127819,
+          "phases_seconds": {
+            "accepted_rates": 0.083481756,
+            "corrector_projection": 3.382447045,
+            "predictor_projection": 3.386241164,
+            "predictor_rates": 0.084443529
+          },
+          "projection_fraction": 0.9409937344810028,
+          "step": 1
+        },
+        {
+          "heun_seconds": 7.167729963,
+          "phases_seconds": {
+            "accepted_rates": 0.079501325,
+            "corrector_projection": 3.383721934,
+            "predictor_projection": 3.379230121,
+            "predictor_rates": 0.079507071
+          },
+          "projection_fraction": 0.9435277402902349,
+          "step": 2
+        }
+      ]
+    },
+    "2": {
+      "geometry": "079084a9c29ad94bdc1624ae75aa6a0ae9028fb9b8e36e96e3e855d9fb947a08",
+      "initial_seconds": 38.818690834,
+      "marker": {
+        "digest": "162ca9178edbbb9bb1bdba3a772261be60e7cac54f9a7c7cfb5b24273a88fb12",
+        "finished": false,
+        "first": 0,
+        "last": 2,
+        "parent": "-",
+        "size": 655936,
+        "time": 0.0020879784524408156
+      },
+      "method": "spatial-block4",
+      "norms": {
+        "fallbacks": 0,
+        "initial_B_L1_over_amplitude": 0.01908874724305022,
+        "iterations": 7302,
+        "max_budget": 2.6245568513452267e-15,
+        "max_gcl": 0.0,
+        "max_mean": 4.655877963572211e-15,
+        "max_residual": 9.937385074839674e-12,
+        "min_density": 0.9993721660662899,
+        "min_pressure": 0.09776617153335673
+      },
+      "passed_physical": true,
+      "state": {
+        "checkpoint": {
+          "bytes": 655936,
+          "sha256": "162ca9178edbbb9bb1bdba3a772261be60e7cac54f9a7c7cfb5b24273a88fb12"
+        },
+        "payload_sha256": "2fb02545f1e393d2a3ef4909bfb3741b2f6cac38f098261b65a8c45e9bba3721",
+        "source_fingerprint": "2cf210f902d8499a630bd8c7c787787f296e28f092aebc5e0f12efaec7b246a0"
+      },
+      "stdout": {
+        "bytes": 25791492,
+        "inventory": {
+          "CELL": 4096,
+          "END_SNAPSHOT": 1,
+          "FACE_RECONSTRUCTION": 2,
+          "POLYGON": 64808,
+          "SNAPSHOT": 1,
+          "STAGE": 4,
+          "m2c-oblique-alfven-compact-cell-averages-projected-initial-v1-rigid-mesh-rest-v1": 1
+        },
+        "sha256": "881d3cd6ad0014bc3bec5c80b396355c610cc083b583797b2e608af5a849dde5"
+      },
+      "timing": [
+        {
+          "heun_seconds": 12.053038416,
+          "phases_seconds": {
+            "accepted_rates": 0.086446885,
+            "corrector_projection": 5.811518754,
+            "predictor_projection": 5.810430266,
+            "predictor_rates": 0.086458865
+          },
+          "projection_fraction": 0.964233964821041,
+          "step": 1
+        },
+        {
+          "heun_seconds": 12.175795157,
+          "phases_seconds": {
+            "accepted_rates": 0.080392475,
+            "corrector_projection": 5.901173296,
+            "predictor_projection": 5.861556742,
+            "predictor_rates": 0.081500356
+          },
+          "projection_fraction": 0.9660748958344192,
+          "step": 2
+        }
+      ]
+    },
+    "3": {
+      "geometry": "079084a9c29ad94bdc1624ae75aa6a0ae9028fb9b8e36e96e3e855d9fb947a08",
+      "initial_seconds": 39.310867507,
+      "marker": {
+        "digest": "162ca9178edbbb9bb1bdba3a772261be60e7cac54f9a7c7cfb5b24273a88fb12",
+        "finished": false,
+        "first": 0,
+        "last": 2,
+        "parent": "-",
+        "size": 655936,
+        "time": 0.0020879784524408156
+      },
+      "method": "spatial-block4",
+      "norms": {
+        "fallbacks": 0,
+        "initial_B_L1_over_amplitude": 0.01908874724305022,
+        "iterations": 7302,
+        "max_budget": 2.6245568513452267e-15,
+        "max_gcl": 0.0,
+        "max_mean": 4.655877963572211e-15,
+        "max_residual": 9.937385074839674e-12,
+        "min_density": 0.9993721660662899,
+        "min_pressure": 0.09776617153335673
+      },
+      "passed_physical": true,
+      "state": {
+        "checkpoint": {
+          "bytes": 655936,
+          "sha256": "162ca9178edbbb9bb1bdba3a772261be60e7cac54f9a7c7cfb5b24273a88fb12"
+        },
+        "payload_sha256": "2fb02545f1e393d2a3ef4909bfb3741b2f6cac38f098261b65a8c45e9bba3721",
+        "source_fingerprint": "2cf210f902d8499a630bd8c7c787787f296e28f092aebc5e0f12efaec7b246a0"
+      },
+      "stdout": {
+        "bytes": 25791492,
+        "inventory": {
+          "CELL": 4096,
+          "END_SNAPSHOT": 1,
+          "FACE_RECONSTRUCTION": 2,
+          "POLYGON": 64808,
+          "SNAPSHOT": 1,
+          "STAGE": 4,
+          "m2c-oblique-alfven-compact-cell-averages-projected-initial-v1-rigid-mesh-rest-v1": 1
+        },
+        "sha256": "881d3cd6ad0014bc3bec5c80b396355c610cc083b583797b2e608af5a849dde5"
+      },
+      "timing": [
+        {
+          "heun_seconds": 12.155331177,
+          "phases_seconds": {
+            "accepted_rates": 0.084342655,
+            "corrector_projection": 5.860750738,
+            "predictor_projection": 5.868883949,
+            "predictor_rates": 0.08383199
+          },
+          "projection_fraction": 0.9649786185336117,
+          "step": 1
+        },
+        {
+          "heun_seconds": 12.11025523,
+          "phases_seconds": {
+            "accepted_rates": 0.079965374,
+            "corrector_projection": 5.861274137,
+            "predictor_projection": 5.8434167949999996,
+            "predictor_rates": 0.079705384
+          },
+          "projection_fraction": 0.9665106729546606,
+          "step": 2
+        }
+      ]
+    },
+    "4": {
+      "geometry": "079084a9c29ad94bdc1624ae75aa6a0ae9028fb9b8e36e96e3e855d9fb947a08",
+      "initial_seconds": 33.034172096,
+      "marker": {
+        "digest": "1b4ec870ac8397244d6dd57d07610417eaaa2c0f195a9a00b5e55124d6bf86d5",
+        "finished": false,
+        "first": 0,
+        "last": 2,
+        "parent": "-",
+        "size": 655936,
+        "time": 0.0020879784524408156
+      },
+      "method": "diagonal",
+      "norms": {
+        "fallbacks": 0,
+        "initial_B_L1_over_amplitude": 0.01908874724310592,
+        "iterations": 5640,
+        "max_budget": 3.018240379047011e-15,
+        "max_gcl": 0.0,
+        "max_mean": 3.240125884032073e-15,
+        "max_residual": 9.685738625830577e-12,
+        "min_density": 0.9993721660662908,
+        "min_pressure": 0.09776617153341328
+      },
+      "passed_physical": true,
+      "state": {
+        "checkpoint": {
+          "bytes": 655936,
+          "sha256": "1b4ec870ac8397244d6dd57d07610417eaaa2c0f195a9a00b5e55124d6bf86d5"
+        },
+        "payload_sha256": "795c89005397bfa5ce8c72a88f004fc369937f45c868760fef6891274d1e719f",
+        "source_fingerprint": "3b3fe29bc132967a9639562371600efbf6b8725556116966f92f26ade363c297"
+      },
+      "stdout": {
+        "bytes": 25791492,
+        "inventory": {
+          "CELL": 4096,
+          "END_SNAPSHOT": 1,
+          "FACE_RECONSTRUCTION": 2,
+          "POLYGON": 64808,
+          "SNAPSHOT": 1,
+          "STAGE": 4,
+          "m2c-oblique-alfven-compact-cell-averages-projected-initial-v1-rigid-mesh-rest-v1": 1
+        },
+        "sha256": "34d9bf513c850c663b4b1b02198b0e0f4f319dc7bd9f1bcb5838dfbe6eb81f72"
+      },
+      "timing": [
+        {
+          "heun_seconds": 7.230381262,
+          "phases_seconds": {
+            "accepted_rates": 0.083923454,
+            "corrector_projection": 3.403185574,
+            "predictor_projection": 3.405018647,
+            "predictor_rates": 0.084479796
+          },
+          "projection_fraction": 0.9416106805848824,
+          "step": 1
+        },
+        {
+          "heun_seconds": 7.229805189,
+          "phases_seconds": {
+            "accepted_rates": 0.080386425,
+            "corrector_projection": 3.412835661,
+            "predictor_projection": 3.409623212,
+            "predictor_rates": 0.079353664
+          },
+          "projection_fraction": 0.9436573593131156,
+          "step": 2
+        }
+      ]
+    }
+  },
+  "schema": "m2c-c02-spatial-block-screen-trial-v1",
+  "source_sha256": {
+    "source/crates/mhd-vector-pot/src/moving3/projection.rs": "d38c7305e160c6c6c66d383fddf8a671060e8ba8f330c745bf6b41a30b21d9a2",
+    "source/crates/mhd-vector-pot/src/moving3/projection/spatial_blocks.rs": "769e423a379f8a4537909e9840e4b01e3b6740bbe418aebcf752d0fb29a8cdd7"
+  },
+  "total_stage_iterations": {
+    "diagonal": 11280,
+    "spatial-block4": 14604
+  }
+}
