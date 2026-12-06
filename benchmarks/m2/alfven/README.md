@@ -2116,6 +2116,17 @@ conservation records, and historical preflights checked all six frame
 launches at both worker counts.
 [Worker study and exact source receipts](https://github.com/arm2arm/openmhd-rs-/blob/47531444df56dd6782dcbcd56ea1cd78c19d7762/tests/reference/m2c_oblique_wave/c02-checkpoint-review-worker-allocations-20261205/verification.json)
 
+In the strict-residual campaign, independent review took a median 75%
+of the measured native-plus-review time in the 12 completed frame
+windows. On Newton's second node, job 913 replayed the same six
+accepted intervals of the strongest travelling boost at four and
+eight workers. Median review time fell from 103.76 to 53.88 seconds
+(48.1%). All four replays matched the archived flux ledgers and
+produced identical geometry and harmonic records. Use the existing
+eight-worker allocation for new B01 reviews when CPU capacity allows.
+[Matched review measurements and resource receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-review-scaling-20261206/verification.json)
+
+
 The resolved-limiters standing wave passed both third-window boost
 comparisons through $3T/128$. The largest normalized $L_1$ difference
 was $1.15\times10^{-12}$ against $10^{-8}$. Jobs 692–694 continue
