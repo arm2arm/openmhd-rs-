@@ -90,90 +90,31 @@ impl PeriodicScreen {
             return None;
         }
         let origin = mesh.cells()[0].centroid;
-        let (owners, slots) = lattice_owners(mesh, side, origin, 32. * f64::EPSILON * side as f64)?;
-        let stencil: Vec<_> = first_curl_row
-            .iter()
-            .map(|&(owner, weight)| (slots[owner], weight))
-            .collect();
-        Self::from_stencil(side, owners, slots, &stencil, volume, screen)
-    }
-
-    #[cfg(feature = "jittered-fft-preconditioner")]
-    pub(super) fn build_jittered_preconditioner(
-        mesh: &OperatorMesh3,
-        rows: &[Vec<(usize, Vec3)>],
-        volumes: &[f64],
-        diagonal: &[Vec3],
-        scales: &[f64],
-    ) -> Option<Self> {
-        let domain = mesh.domain();
-        let count = mesh.cells().len();
-        let side = (count as f64).cbrt().round() as usize;
-        if domain.boundary != Boundary3::Periodic || side < 2 || side.checked_pow(3)? != count {
-            return None;
-        }
-        // Recover the common lattice phase modulo one spacing. Centroid
-        // perturbations may cross the domain seam without changing this fit.
         let spacing = domain.width.map(|width| width / side as f64);
-        let mut origin = domain.anchor;
-        for (axis, coordinate) in origin.iter_mut().enumerate() {
-            let phase = mesh.cells().iter().fold(Complex64::default(), |sum, cell| {
-                let fraction = (cell.centroid[axis] - domain.anchor[axis]) / spacing[axis];
-                sum + Complex64::from_polar(1., std::f64::consts::TAU * fraction)
-            });
-            if !phase.re.is_finite() || !phase.im.is_finite() || phase.norm_sqr() == 0. {
+        let mut owners = vec![usize::MAX; count];
+        let mut owner_slots = Vec::with_capacity(count);
+        for (i, cell) in mesh.cells().iter().enumerate() {
+            let mut xyz = [0; 3];
+            for (axis, coordinate) in xyz.iter_mut().enumerate() {
+                let fraction = (cell.centroid[axis] - origin[axis]) / spacing[axis];
+                let nearest = fraction.round();
+                if !nearest.is_finite()
+                    || nearest.abs() > side as f64
+                    || (nearest - fraction).abs() > 32. * f64::EPSILON * side as f64
+                {
+                    return None;
+                }
+                *coordinate = (nearest as isize).rem_euclid(side as isize) as usize;
+            }
+            let [x, y, z] = xyz;
+            let slot = x + side * (y + side * z);
+            if owners[slot] != usize::MAX {
                 return None;
             }
-            *coordinate += spacing[axis] * (phase.arg() / std::f64::consts::TAU);
+            owners[slot] = i;
+            owner_slots.push(slot);
         }
-        let (owners, slots) = lattice_owners(mesh, side, origin, 0.5)?;
-        let coordinates: Vec<_> = slots
-            .iter()
-            .map(|&slot| [slot % side, slot / side % side, slot / (side * side)])
-            .collect();
-        let mut averaged = vec![[0.; 3]; count];
-        for (row, &origin) in rows.iter().zip(&coordinates) {
-            for &(owner, weight) in row {
-                let peer = coordinates[owner];
-                let [x, y, z] = std::array::from_fn(|k| (peer[k] + side - origin[k]) % side);
-                let coefficient = &mut averaged[x + side * (y + side * z)];
-                *coefficient = add(*coefficient, weight);
-            }
-        }
-        let inverse_count = (count as f64).recip();
-        let stencil: Vec<_> = averaged
-            .into_iter()
-            .enumerate()
-            .filter(|&(_, coefficient)| coefficient != [0.; 3])
-            .map(|(slot, coefficient)| (slot, coefficient.map(|v| v * inverse_count)))
-            .collect();
-        let representative_volume = volumes.iter().sum::<f64>() * inverse_count;
-        let screen = std::array::from_fn(|k| {
-            diagonal
-                .iter()
-                .zip(scales)
-                .map(|(d, s)| d[k] * s)
-                .sum::<f64>()
-                * inverse_count
-        });
-        // The inverse of the periodic normal model is the preconditioner.
-        // CG still evaluates both actions of the real sparse curl.
-        Self::from_stencil(side, owners, slots, &stencil, representative_volume, screen)
-    }
 
-    fn from_stencil(
-        side: usize,
-        owners: Vec<usize>,
-        owner_slots: Vec<usize>,
-        stencil: &[(usize, Vec3)],
-        volume: f64,
-        screen: Vec3,
-    ) -> Option<Self> {
-        if !volume.is_finite() || volume <= 0. || screen.iter().any(|s| !s.is_finite() || *s <= 0.)
-        {
-            return None;
-        }
-        let count = owners.len();
         let mut planner = FftPlanner::new();
         let forward = planner.plan_fft_forward(side);
         let inverse = planner.plan_fft_inverse(side);
@@ -181,8 +122,8 @@ impl PeriodicScreen {
         // unnormalized inverse FFT of the real stencil.
         let symbol: [Vec<Complex64>; 3] = std::array::from_fn(|axis| {
             let mut grid = vec![Complex64::default(); count];
-            for &(slot, weight) in stencil {
-                grid[slot].re = weight[axis];
+            for &(owner, weight) in first_curl_row {
+                grid[owner_slots[owner]].re = weight[axis];
             }
             transform(side, inverse.as_ref(), &mut grid);
             grid
@@ -224,40 +165,6 @@ impl PeriodicScreen {
                 .map(|grid| scale * grid[self.owner_slots[i]].re)
         });
     }
-}
-
-fn lattice_owners(
-    mesh: &OperatorMesh3,
-    side: usize,
-    origin: Vec3,
-    tolerance: f64,
-) -> Option<(Vec<usize>, Vec<usize>)> {
-    let count = mesh.cells().len();
-    let spacing = mesh.domain().width.map(|width| width / side as f64);
-    let mut owners = vec![usize::MAX; count];
-    let mut owner_slots = Vec::with_capacity(count);
-    for (i, cell) in mesh.cells().iter().enumerate() {
-        let mut xyz = [0; 3];
-        for (axis, coordinate) in xyz.iter_mut().enumerate() {
-            let fraction = (cell.centroid[axis] - origin[axis]) / spacing[axis];
-            let nearest = fraction.round();
-            if !nearest.is_finite()
-                || nearest.abs() > side as f64
-                || (nearest - fraction).abs() > tolerance
-            {
-                return None;
-            }
-            *coordinate = (nearest as isize).rem_euclid(side as isize) as usize;
-        }
-        let [x, y, z] = xyz;
-        let slot = x + side * (y + side * z);
-        if owners[slot] != usize::MAX {
-            return None;
-        }
-        owners[slot] = i;
-        owner_slots.push(slot);
-    }
-    Some((owners, owner_slots))
 }
 
 // Use the same plane and bounded-column layout as the particle-mesh FFT.

@@ -14,8 +14,6 @@ pub(super) struct ScreenedCurl {
     diagonal: Vec<Vec3>,
     screen_scales: Option<Vec<f64>>,
     periodic: Option<PeriodicScreen>,
-    #[cfg(feature = "jittered-fft-preconditioner")]
-    jittered_preconditioner: Option<PeriodicScreen>,
     method: InductionCorrection3,
 }
 
@@ -70,16 +68,6 @@ impl ScreenedCurl {
                 &operator.volumes,
                 operator.diagonal[0].map(|d| d * scales[0]),
             );
-            #[cfg(feature = "jittered-fft-preconditioner")]
-            if operator.periodic.is_none() {
-                operator.jittered_preconditioner = PeriodicScreen::build_jittered_preconditioner(
-                    mesh,
-                    &operator.rows,
-                    &operator.volumes,
-                    &operator.diagonal,
-                    scales,
-                );
-            }
         }
         Ok(operator)
     }
@@ -155,8 +143,6 @@ impl ScreenedCurl {
             diagonal,
             screen_scales,
             periodic: None,
-            #[cfg(feature = "jittered-fft-preconditioner")]
-            jittered_preconditioner: None,
             method,
         })
     }
@@ -206,11 +192,6 @@ impl ScreenedCurl {
         inner(work, work).sqrt()
     }
     fn precondition_into(&self, x: &[Vec3], output: &mut [Vec3]) {
-        #[cfg(feature = "jittered-fft-preconditioner")]
-        if let Some(preconditioner) = &self.jittered_preconditioner {
-            preconditioner.solve(x, output);
-            return;
-        }
         for (i, ((slot, r), &column)) in output.iter_mut().zip(x).zip(&self.diagonal).enumerate() {
             let d = self.screen_scales.as_ref().map_or(column, |scales| {
                 column.map(|value| value + scales[i] * value)
@@ -440,59 +421,6 @@ mod tests {
             .map(|(&actual, &expected)| sub(actual, expected))
             .collect::<Vec<_>>();
         assert!(inner(&error, &error).sqrt() <= 1e-9 * inner(&cg, &cg).sqrt());
-    }
-
-    #[cfg(feature = "jittered-fft-preconditioner")]
-    #[test]
-    fn jittered_fft_preserves_the_sparse_screen_solution() {
-        let n = 4_usize;
-        let count = n.pow(3);
-        let sites: Vec<_> = (0..count)
-            .map(|owner| {
-                let slot = (29 * owner + 7) % count;
-                let coordinates = [slot % n, slot / n % n, slot / n / n];
-                Generator3 {
-                    id: SampleKey3::from_words(7, owner as u64, Image3::ZERO).owner,
-                    position: std::array::from_fn(|axis| {
-                        let offset = ((slot * (7 + 4 * axis) + 3 * axis) % 11) as f64 - 5.;
-                        (coordinates[axis] as f64 + 0.5 + 0.012 * offset) / n as f64
-                    }),
-                    winding: Image3::ZERO,
-                }
-            })
-            .collect();
-        let geometry = HalfSpaceOracle3::build_supported_periodic(
-            Domain3 {
-                anchor: [0.; 3],
-                width: [1.; 3],
-                boundary: Boundary3::Periodic,
-            },
-            &sites,
-        )
-        .unwrap();
-        let operator = SharedFaceCurl3::from_validated(geometry.geometry()).unwrap();
-        let mut screen =
-            ScreenedCurl::new(&operator, InductionCorrection3::MeshScaledResidual).unwrap();
-        assert!(screen.periodic.is_none() && screen.jittered_preconditioner.is_some());
-        let defect: Vec<Vec3> = (0..count)
-            .map(|i| std::array::from_fn(|k| ((13 * i * (k + 1) + 37 * k) % 97) as f64 / 64.))
-            .collect();
-        let (actual, report) = screen.correction(&defect, 1. / 32.).unwrap();
-        screen.jittered_preconditioner = None;
-        let (reference, diagonal_report) = screen.correction(&defect, 1. / 32.).unwrap();
-        assert!(report.iterations > 0 && diagonal_report.iterations > 0);
-        assert!(report.true_residual <= 1e-9 && diagonal_report.true_residual <= 1e-9);
-        let field = screen.curl(&actual);
-        let reference_field = screen.curl(&reference);
-        let differences: Vec<_> = field
-            .iter()
-            .zip(&reference_field)
-            .map(|(&a, &b)| sub(a, b))
-            .collect();
-        assert!(
-            inner(&differences, &differences).sqrt()
-                <= 1e-8 * inner(&reference_field, &reference_field).sqrt()
-        );
     }
 
     #[test]

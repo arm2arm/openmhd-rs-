@@ -920,8 +920,7 @@ from 34.55% to 1.91% of the transverse amplitude. The four measured Heun
 stages per case passed conservation, mean-field, geometry, projection and
 positivity checks. The fixed $8^3$ pair passed both independent full-period
 reviews, with a final magnetic error of 41.81% for the projected profile
-and 54.65% for the sampled-potential profile. The matched fixed $16^3$
-full periods run as jobs 643 and 644.
+and 54.65% for the sampled-potential profile.
 [Measured pilots and full-period dispatch](../../../tests/reference/m2c_oblique_wave/c02-projected-initial-20261206/verification.json)
 
 Both rigid $8^3$ periods passed the same six physical checks. Projection
@@ -935,6 +934,22 @@ All six recorded stage and reconstruction lines matched steps 3 and 4
 from the uninterrupted run byte for byte. The sampled-potential command
 rejected the same checkpoint before advancing a stage.
 [Rigid periods and checkpoint controls](../../../tests/reference/m2c_oblique_wave/c02-projected-initial-20261206/rigid-periods-restart.json)
+
+The matched fixed $16^3$ runs finished a full period in 257 accepted steps.
+Both passed all six checks in the independent review. Projection reduced
+the final magnetic L1 error from 32.33% to 14.14% of the transverse
+amplitude. The four-step fixed $32^3$ comparison passed the same six
+checks and reduced the initial error from 4.55% to 0.34%. The early timing
+with four CPUs projects about 40 hours for a full projected period.
+Job 678 continues accepted steps 5 through 36 from the verified step-four
+checkpoint. Full-period spatial convergence remains open.
+
+The matched $16^3$ FFT preconditioner trial passed the physical checks and
+agreed with the diagonal preconditioner to a relative initial field
+difference of $4.31\times10^{-12}$. Its four-step Heun time increased
+from 26.48 to 32.52 seconds, so the working solver retains the diagonal
+preconditioner for this case.
+[Fixed-mesh results, continuation and FFT timing](../../../tests/reference/m2c_oblique_wave/c02-projected-scale-20261206/verification.json)
 
 ### Fourier solve for the mesh-scaled screen
 
@@ -1064,26 +1079,6 @@ $64^3$. Their relative magnetic errors were 50.356%, 16.994% and
 538, checks the original finest input and review receipts, then
 applies the unchanged full-period convergence gates.
 [Verified inputs and reduction dependency](../../../tests/reference/m2c_oblique_wave/c02-standing-period-ladder-20261205/verification.json)
-
-### Experimental FFT preconditioner for jittered cells
-
-The Cargo feature `mhd-vector-pot/jittered-fft-preconditioner` fits a
-periodic lattice phase to the actual cell centroids. It uses the lattice
-when rounding assigns each owner to a distinct slot. Average the curl
-rows by periodic displacement, the volume over owners and the screened
-diagonal component by component. The resulting Fourier mode inverse is
-a positive definite preconditioner for the sparse screened solve on the
-actual mesh. The solve and its true residual check use the original
-sparse curl and transpose. If a valid model cannot be built, the solver
-uses its diagonal preconditioner.
-
-First compare both corrected fields and true residuals on a shuffled
-jittered mesh. Then time the first two accepted steps of the same fixed
-$16^3$ jittered standing wave at cap $T/256$ on four CPUs, with the
-projected initial field and the original physical stage checks. Record
-initialization, Heun phase timing and normal-solve iterations. The
-full-period accuracy and convergence gates still use their registered
-resolutions and thresholds.
 
 ### Mesh-scaled checkpoint segments
 
