@@ -2149,10 +2149,15 @@ All four trials matched the archived geometry, harmonics and fluxes.
 Median review time fell from 103.30 to 79.09 seconds (23.43%). The first
 allocation stopped when the reused sub-ulp control imported SciPy. Its
 corrected control calls the exact edge routine, and all seven controls
-passed. Job 964 is scheduled to replay the complete 257-interval window
-with eight review workers and compare its full scientific report with the
-original.
+passed.
 [Matched timings, exact controls and prototype source](../../../tests/reference/m2c_oblique_wave/c02-b01-exact-support-continuity-replay-20261206/verification.json)
+
+Job 964 replayed the strongest travelling boost's complete 257-interval
+window in 26.15 minutes with eight physical cores. Its full scientific
+report matched the original, including every flux ledger, both boost
+endpoints and the complete accepted clock. After the first snapshot,
+118,477 cells passed with the previous supports and 13,107 used the
+exact edge walk. [Full-window provenance and geometry counts](../../../tests/reference/m2c_oblique_wave/c02-b01-exact-support-continuity-replay-20261206/full-window-verification.json)
 
 
 The resolved-limiters standing wave passed both third-window boost
