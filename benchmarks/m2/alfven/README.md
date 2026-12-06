@@ -2366,6 +2366,18 @@ after the same physical checks and submits the whole-period review when
 both wave clocks reach the represented end time.
 [Rehearsal, continuation sources and exact scheduler dependencies](../../../tests/reference/m2c_oblique_wave/c02-b01-integer-moment-handoff-20261206/handoff.json)
 
+### Lossless trace packaging
+
+Job 1127 measured packaging of the original 1.44 GB strongest travelling
+window-ten trace on one physical core. Each of the six trials reproduced
+every raw scientific byte and verified the complete transport-part order.
+The original gzip level 9 reproduced the archived compressed bytes.
+Median packaging took 184.31 seconds at level 9, 49.36 seconds at level 3
+and 38.24 seconds at level 1. Level 1 increased the compressed size from
+503.75 MB to 572.22 MB. These timings cover packaging the same completed
+native trace.
+[Exact trace identity, part verification and timing samples](../../../tests/reference/m2c_oblique_wave/c02-b01-trace-compression-20261206/verification.json)
+
 ### Travelling window ten at the negative periodic seam
 
 The large-boost run, job 1045, recorded 213 accepted intervals and
