@@ -2351,9 +2351,32 @@ Its translated-cloud path rounds the primary coordinate in the unit
 chart and canonicalizes an upper-seam rounding to the lower face and
 next winding. The independent checkpoint reader selects those exact
 coordinate words with the `periodic_chart: rounded-unit-v1` case
-field. A checked restart across source revisions and the original
-physical and boost comparisons precede release.
+field. The resumed windows retain the original independent physical and
+boost comparisons.
 [Original failure, coordinate words and exact replay](../../../tests/reference/m2c_oblique_wave/c02-b01-travelling-w10-seam-20261206/verification.json)
+
+### Rounded-chart restart from the nine-window record
+
+The recovered standing comparison, job 1078, passed both frame checks on
+the three original outputs after the first comparison stopped on a launcher
+argument error. The standing and travelling windows both reached
+`0.018791806071967336`.
+
+Newton job 1081 passed formatting, strict Clippy and the release build.
+It rebuilt all six reviewed endpoints under the opt-in rounded-chart
+executable. The restarts preserved every byte outside the two build
+fingerprints and the enclosing checksum. The native reader rejected
+substituted checkpoint, source and executable digests and an existing
+destination. Job 1082 passed 11 reader controls and checked all six
+staged inputs against the original independent reports.
+
+Jobs 1083–1088 started both waves and all three frames for window ten.
+Jobs 1089 and 1090 will compare the physical and boost results and release
+window eleven after the corresponding comparisons pass. The complete
+rounded-chart period uses a separate manifest that requires the original
+build through window nine and a single verified transition to the rounded
+build for the remaining windows.
+[Restart, control and Slurm release receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-chart-restart-20261206/verification.json)
 
 ### Geometry rebuild for rigid jittered meshes
 
