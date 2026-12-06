@@ -160,3 +160,38 @@ with different volume-weighted velocities. An S9 qualification
 requires evidence of both origin updates on the actual old and
 predictor states, including winding at the periodic seam.
 [Periodic auxiliary stage rules](MOVING_MHD_STAGE_SPEC.md#5-auxiliary-stages-origins-and-caches).
+
+## Registered S9 auxiliary-origin replay
+
+Repeat the same eight quarter-timestep cases with the benchmark-only
+`--origin-audit` argument. The run emits the wrapped origin and winding
+before the interval, after the predictor and after the committed
+corrector. It computes the two volume-weighted velocity means directly
+from the cell masses and momenta on the old and predictor geometries,
+using compensated sums independent of the stage closure's primitive
+velocity reduction.
+
+The replay requires byte identity with each original solver output
+after removal of the new origin records. This binds the physical and
+field gates to the same numerical results. The reducer checks every
+origin increment on the lift, matching one full interval of the old
+mean in the predictor and the trapezoidal mean in the corrector. The
+terminal origin must equal the original gauge receipt. The constant
+offset must match exactly between the paired runs.
+
+For each coordinate let $M$ be the volume-weighted absolute speed
+for the predictor and the average of those absolute speeds for the
+corrector. Let $u=2^{-53}$ be binary64 unit roundoff and
+$\gamma=(N+16)u/[1-(N+16)u]$ with $N$ cells. The absolute bound on the
+lifted increment error is
+
+$$
+4\gamma\,\Delta t M + 8u\max(1,|\Delta o_{\rm expected}|).
+$$
+
+The first term covers the numerator, denominator and division errors
+in the two mean reductions. The second covers the lifted translation,
+including unit-box wrapping and the comparison arithmetic. The
+negative controls double a predictor shift and remove a winding. Both
+must fail the same bound. The exact-origin result remains recorded
+independently of the S9 replay.
