@@ -1344,8 +1344,11 @@ label. The replacement reviews reassembled the same trace bytes.
 | Travelling | 64.70% | 43.84% | 32.24% | 53.96% | −0.18130 |
 
 The magnetic errors are volume-weighted $L_1$ divided by the imposed
-wave amplitude. The $32^3$ and $64^3$ accuracy and convergence
-measurements for this candidate remain open.
+wave amplitude. A read-only fit on the original full-period traces
+measured reductions in harmonic amplitude deficit of 38.87% for standing
+and 34.33% for travelling. Absolute phase error also fell, by 0.00777 and
+0.00645 radians respectively. The $32^3$ and $64^3$ accuracy and
+convergence measurements for this candidate remain open.
 [Full-period measurements and original execution receipts](../../../tests/reference/m2c_oblique_wave/c02-projected-half-jump-full16-20261206/verification.json)
 
 Compare two full $8^3$ jittered standing periods at cap $T/128$ on the

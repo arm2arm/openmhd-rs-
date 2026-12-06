@@ -5,6 +5,40 @@
   },
   "both_physical_passed": true,
   "full_spatial_ladder": false,
+  "harmonics": {
+    "archive": {
+      "bytes": 6374,
+      "sha256": "54f3d9b2ec1ffb14e11933e1dd8363e016f556501c7480ba9134bb228adfac5c"
+    },
+    "terminal": [
+      {
+        "ExitCode": "0:0",
+        "JobId": "1234",
+        "JobState": "COMPLETED",
+        "NodeList": "nnew002",
+        "NumCPUs": "1",
+        "RunTime": "00:00:02"
+      },
+      {
+        "ExitCode": "0:0",
+        "JobId": "1235",
+        "JobState": "COMPLETED",
+        "NodeList": "nnew002",
+        "NumCPUs": "1",
+        "RunTime": "00:00:03"
+      }
+    ],
+    "waves": {
+      "standing": {
+        "bytes": 1475,
+        "sha256": "a0c190c28054b9b142c0528341802d4cf1dde1036f365990d2d2677a60c9bc9d"
+      },
+      "travelling": {
+        "bytes": 1471,
+        "sha256": "c03212b3b8f0949ecb2901ae53984e90c1a9e62e17d8e8ab1d7cfbb907e3e204"
+      }
+    }
+  },
   "original_periods_reused": true,
   "retained_members": {
     "original/native-terminal.tar": {
