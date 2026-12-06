@@ -419,11 +419,29 @@ solutions on the same $8^3$ and $16^3$ cells to estimate spatial
 uncertainty independently of the measured $64^3$ timestep sensitivity.
 [Registered 128³ blast comparison](athena/blast_spatial_refinement_128.json)
 
-Job 700 runs the registered case on Newton. Job 701 waits for its
-independent cycle-zero and endpoint checks to pass before measuring the
-spatial differences. The comparison preflight bound the original
-source, executable, input deck and 64³ reference.
+The comparison preflight bound the original source, executable, input
+deck and $64^3$ reference. Job 700 reached $t=0.02$ in 3,098 cycles.
+The cycle-zero and endpoint pressure checks passed. The endpoint energy
+increased by $8.03\times10^{-8}$ relative to the initial integral,
+above the registered $10^{-10}$ limit. The budget failure prevented
+the spatial comparison in job 701.
 [Native allocation and comparison preflight](../../../tests/reference/m2c_c03_initial/ct-blast128-spatial-release-20261206/verification.json)
+
+A passive audit counted active-cell changes made by the Athena++
+conserved-to-primitive floors. The $16^3$ control reproduced both
+native tables and the full time and timestep history byte for byte.
+In the $128^3$ diagnostics at CFL 0.015625 and 0.0078125, the first
+pressure floors occurred in the corrector at zero-based cycles 62 and
+127. The sum of the corrector's cell-energy increases, weighted by
+$128^{-3}$, explained the measured prefix energy drift at each CFL
+to within $2.2\times10^{-14}$ of the initial energy.
+[Audited endpoint, original failure and prefix measurements](../../../tests/reference/m2c_c03_initial/ct-blast128-spatial-release-20261206/floor-attribution.json) · [Pinned Athena++ pressure-floor implementation](https://github.com/PrincetonUniversity/athena/blob/209a9258ee158d1965557f1a5c4193101b704dd9/src/eos/adiabatic_mhd.cpp#L58-L76)
+
+Jobs 786 and 787 test two separate changes at the original CFL and
+the same prefix end time. Job 786 keeps linear reconstruction and
+uses SSPRK2. Job 787 keeps VL2 and uses donor-cell reconstruction.
+Each candidate must clear the same material budget and floor checks
+before a full reference comparison.
 
 ### Central slab comparisons
 
