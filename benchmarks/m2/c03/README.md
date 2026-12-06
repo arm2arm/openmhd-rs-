@@ -537,6 +537,34 @@ of that sum, showing less cancellation between component changes.
 The half-CFL total-energy change was 0.001383 on this grid.
 [Energy partition and immutable comparison receipts](../../../tests/reference/m2c_c03_initial/ct-blast-energy-uncertainty-20261206/energy-audit.json)
 
+### Three matched vortex reference resolutions
+
+Job 948 reduced the original $32^3$, $64^3$ and $128^3$ Athena++ vortex
+endpoints at $t=1$ onto the same $8^3$ and $16^3$ comparison cells. The
+three runs used the same compiled CT reference, HLLD fluxes, linear
+reconstruction and CFL number 0.25. The separate $64^3$ timestep control
+used CFL 0.125 and reproduced the original cycle-zero table byte for byte.
+The new reduction reproduced every previously published $64^3$ to $128^3$
+mean absolute difference on both common grids.
+
+On the common $16^3$ grid the absolute $L_1$ differences were:
+
+| Comparison | Density | Gas pressure | Magnetic vector | Total energy density |
+| --- | ---: | ---: | ---: | ---: |
+| 32³ to 64³ | 0.025509 | 0.029134 | 0.111334 | 0.032646 |
+| 64³ to 128³ | 0.011920 | 0.013983 | 0.053016 | 0.017270 |
+| 64³, halved CFL | 0.000338 | 0.000455 | 0.000858 | 0.000771 |
+
+The change from halving the timestep was 1.6% to 4.5% of the finest
+spatial difference across these four quantities. The figure averages
+the two common-grid layers adjacent to $z=1/2$. These measurements
+supply the reference uncertainty study for freezing the vortex
+tolerances before the moving-mesh campaign.
+
+![Magnetic energy density and consecutive refinement differences for three constrained-transport vortex references on the common 16³ grid](../../../docs/images/c03_ct_vortex_common_grid_20261206/ct-vortex-common-grid.png)
+
+[Common-grid differences, slabs and native source pins](../../../tests/reference/m2c_c03_initial/ct-vortex-common-grid-ladder-20261206/verification.json) · [Measured allocation](../../../tests/reference/m2c_c03_initial/ct-vortex-common-grid-ladder-20261206/receipt.json) · [Renderer](../../../tests/reference/m2c_c03_initial/ct-vortex-common-grid-ladder-20261206/render.py)
+
 ### Central slab comparisons
 
 The common-grid reader accepts `--midplanes` to include density, gas
