@@ -2152,7 +2152,9 @@ checks. Slurm cancelled its dependent comparison 699. For the
 resolved-limiters profile the repair restarts conjugate gradients from
 the recomputed residual when the recursive stopping check fires above
 the required true-residual tolerance. The original failed review remains
-in the record. The repaired build needs its own validation.
+in the record. The corrected build passed strict Clippy and all 17
+selected Rust tests. Job 736 repeats the original strongest-boost
+selection on the repaired executable with the same independent review.
 [Third-window results and common-profile launches](../../../tests/reference/m2c_oblique_wave/c02-b01-common-resolved-limiters-20261206/verification.json)
 
 ### Geometry rebuild for rigid jittered meshes

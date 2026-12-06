@@ -1145,7 +1145,159 @@
         "bytes": 239,
         "sha256": "93115281177cc8ae3b165bccfc2559552650b09f72140c9c0e6a8fc12d6248c6"
       },
-      "validation_passed": null
+      "validation_passed": null,
+      "verified_release": {
+        "archive": {
+          "bytes": 5580,
+          "sha256": "d8e88e6559dd51b57b14a78f6f5da9950239bab831e88de89ceea8a48d4d8290"
+        },
+        "build": {
+          "feature": "moving-mesh/large-geometry-budget",
+          "inputs": {
+            "bytes": 404,
+            "sha256": "ab877bd662721d9503d8e281b2eeeade852743d3ce422f10d66dfac9d906aebc"
+          },
+          "job": "734",
+          "script": {
+            "bytes": 2324,
+            "sha256": "a34cce285f7b3bb44738bb9e749035e3596d2c6ad6a9c3bb5f0ab5bdf0bdc680"
+          },
+          "source": "2e09bd5504d8521c7f0f2134516a3ca90de949fa"
+        },
+        "files": {
+          "b01-resolved-limiters-period-20261206-a02/travelling/window1/cases/travelling-2/inputs/case.json": {
+            "bytes": 892,
+            "sha256": "f7c1a08a5b13b09dc166a45073783a4dbbb4ec06b98bb104019a11abedd9a5eb"
+          },
+          "b01-resolved-limiters-period-20261206-a02/travelling/window1/cases/travelling-2/runs/698/native-review.log": {
+            "bytes": 1465,
+            "sha256": "26fabf698ee788e580e41b8a62a361bdb49ffb36e5bbd94a186908829eeeae57"
+          },
+          "b01-true-residual-build-2e09bd55-a02/binary.sha256": {
+            "bytes": 187,
+            "sha256": "e2680d3547cdd6880dc525fa81c057330a413d798b0b172122fb957ff11f6329"
+          },
+          "b01-true-residual-build-2e09bd55-a02/build.returncode": {
+            "bytes": 2,
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "b01-true-residual-build-2e09bd55-a02/clippy.returncode": {
+            "bytes": 2,
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "b01-true-residual-build-2e09bd55-a02/discovery.returncode": {
+            "bytes": 2,
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "b01-true-residual-build-2e09bd55-a02/dispatch.json": {
+            "bytes": 362,
+            "sha256": "e74e4f8f1474178c95843cbcb8efaa72875278a587f16fb2bcecfc16a5f52610"
+          },
+          "b01-true-residual-build-2e09bd55-a02/format.returncode": {
+            "bytes": 2,
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "b01-true-residual-build-2e09bd55-a02/inputs.sha256": {
+            "bytes": 404,
+            "sha256": "ab877bd662721d9503d8e281b2eeeade852743d3ce422f10d66dfac9d906aebc"
+          },
+          "b01-true-residual-build-2e09bd55-a02/projection-tests.returncode": {
+            "bytes": 2,
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "b01-true-residual-build-2e09bd55-a02/projection-tests.stdout": {
+            "bytes": 417,
+            "sha256": "b9caa90a66f38b0878ee38ae6da1c7e88a7e357b7fdabbe71652729ff31274f1"
+          },
+          "b01-true-residual-build-2e09bd55-a02/slurm-734.err": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "b01-true-residual-build-2e09bd55-a02/slurm-734.out": {
+            "bytes": 575,
+            "sha256": "0901465c17a87aeaae0f201fb7da83ac4b5e585f152eb348c69920f673452472"
+          },
+          "b01-true-residual-build-2e09bd55-a02/wave-tests.returncode": {
+            "bytes": 2,
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "b01-true-residual-build-2e09bd55-a02/wave-tests.stdout": {
+            "bytes": 1443,
+            "sha256": "e5a65f08304860482595067218949c3db8beb96488804931c56c136175c75412"
+          },
+          "b01-true-residual-build-2e09bd55/slurm-733.err": {
+            "bytes": 1175,
+            "sha256": "5f0ad626ade878aac3317168bdc3808f3b9a9cb7f6b22084c82cc19731dc53a5"
+          },
+          "b01-true-residual-build-2e09bd55/slurm-733.out": {
+            "bytes": 379,
+            "sha256": "1c9a603d52b69ba4bbff2ed76122db0531e741ada75142a339e70d1435a67130"
+          },
+          "b01-true-residual-travelling-frame2-20261206-a02/case/inputs.sha256": {
+            "bytes": 3021,
+            "sha256": "be3833c8eb4ac1bfe7bc8ec27076f9a374cb2a8db8c3164d1418c11877aca4d5"
+          },
+          "b01-true-residual-travelling-frame2-20261206-a02/case/inputs/case.json": {
+            "bytes": 892,
+            "sha256": "4012abe3e905ad16c9bcc6c443ff53aeefab14e1b4a41c58b57dc49176b768f5"
+          },
+          "b01-true-residual-travelling-frame2-20261206-a02/case/inputs/preflight.json": {
+            "bytes": 262,
+            "sha256": "df76d52fd7c908b53292f6397859657af46708507e6299183e7b403020039858"
+          },
+          "b01-true-residual-travelling-frame2-20261206-a02/case/submit.json": {
+            "bytes": 197,
+            "sha256": "a82169bfd3bab436d1c96e66501a91651c7a60b1aa9dd7a2a417cb0fd2ec55d6"
+          },
+          "b01-true-residual-travelling-frame2-20261206-a02/dispatch.json": {
+            "bytes": 292,
+            "sha256": "d36ab3e4d3d8763371a6d8aa46bf95bfbff1efe09f6fe37b94499c80ad117ec9"
+          },
+          "b01-true-residual-travelling-frame2-20261206-a02/pilot-dispatch.json": {
+            "bytes": 313,
+            "sha256": "60561795b8ec754e645f455ff54e0b9d6c3a2210a1902c6edc7dc249e4786648"
+          },
+          "b01-true-residual-travelling-frame2-20261206-a02/slurm-735.err": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "b01-true-residual-travelling-frame2-20261206-a02/slurm-735.out": {
+            "bytes": 69,
+            "sha256": "9545c561c4309d983e358695fa0ece74268cc02f24329be0275c8d89a95cc09a"
+          }
+        },
+        "phase_returncodes": {
+          "build": 0,
+          "clippy": 0,
+          "discovery": 0,
+          "format": 0,
+          "projection-tests": 0,
+          "wave-tests": 0
+        },
+        "pilot": {
+          "binary": "2f128c8e82e20cbf88b63c7695e37e3282e5bdfe1cc5aa0eea0d060a02ed4df7",
+          "build": "734",
+          "inputs": {
+            "bytes": 3021,
+            "sha256": "be3833c8eb4ac1bfe7bc8ec27076f9a374cb2a8db8c3164d1418c11877aca4d5"
+          },
+          "job": "736",
+          "original": "698",
+          "source": "2e09bd5504d8521c7f0f2134516a3ca90de949fa"
+        },
+        "preflight": {
+          "binary": "2f128c8e82e20cbf88b63c7695e37e3282e5bdfe1cc5aa0eea0d060a02ed4df7",
+          "native_executed": false,
+          "plan": {
+            "bytes": 4276,
+            "sha256": "9e107f856290ab6840d1b1de8f4a284b266786f2a587d1930a54840172975dff"
+          },
+          "source": "2e09bd5504d8521c7f0f2134516a3ca90de949fa"
+        },
+        "projection_tests": 3,
+        "results_path": "results/newton_slurm_20261204/b01-true-residual-travelling-frame2-20261206-a02",
+        "wave_tests": 14
+      }
     },
     "first_failures": [
       {
