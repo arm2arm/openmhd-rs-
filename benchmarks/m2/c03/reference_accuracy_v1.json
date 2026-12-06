@@ -1,0 +1,228 @@
+{
+  "candidate_n": 64,
+  "comparison_n": 16,
+  "ct_levels": [
+    32,
+    64,
+    128
+  ],
+  "fixtures": {
+    "periodic-blast-v1": {
+      "finest_inversion_l1": {
+        "Bcc1": 6.251076045682424e-15,
+        "Bcc2": 5.762028002055053e-17,
+        "Bcc3": 6.0212251851154974e-15,
+        "Etot": 3.4094255196848167e-14,
+        "dens": 6.03710874694241e-16,
+        "gas_energy": 4.396830122210815e-14,
+        "magnetic_energy": 3.141931159689193e-14,
+        "magnetic_vector": 9.358293599571994e-15,
+        "mom1": 2.0076543295241416e-16,
+        "mom2": 7.435565369545355e-17,
+        "mom3": 2.0349888918064975e-16,
+        "press": 1.2870563989575423e-15
+      },
+      "half_cfl": {
+        "compressed_table": {
+          "bytes": 27878640,
+          "sha256": "0ab27c81c4c7459706fad804dfc903d1761bcf0ac42249fd453d248d1835ae16"
+        },
+        "cycle": 2579,
+        "material_budget": 5.6323126818529717e-14,
+        "n": 64,
+        "workflow": "slurm/846"
+      },
+      "half_cfl_l1": {
+        "Bcc1": 0.0001524674801177768,
+        "Bcc2": 8.896008820323718e-05,
+        "Bcc3": 0.00015246748011774145,
+        "Etot": 0.0013826411002255054,
+        "dens": 1.4459733441639662e-05,
+        "gas_energy": 0.0026297445143460326,
+        "magnetic_energy": 0.0018916631764409938,
+        "magnetic_vector": 0.0002693574151172058,
+        "mom1": 0.00012405320970646392,
+        "mom2": 0.00011778024518939066,
+        "mom3": 0.00012405320970647218,
+        "press": 0.001699907724182419
+      },
+      "half_cfl_spectral_l1": 0.00018875753060600765,
+      "reference": {
+        "tests/reference/m2c_c03_initial/ct-blast-donor-ladder-20261206/comparison.json": {
+          "bytes": 21920,
+          "sha256": "2c47072ac0ee6564a206e64457f61925665f507f5034531ba8cb23e1d3fdd7ec"
+        },
+        "tests/reference/m2c_c03_initial/ct-blast-donor-ladder-20261206/verification.json": {
+          "bytes": 7855,
+          "sha256": "791d5e539128eba50bd4d56218648abcf0d892cac7d8487c8bc8c7bee546b450"
+        },
+        "tests/reference/m2c_c03_initial/ct-blast-donor-timestep-20261206/verification.json": {
+          "bytes": 19484,
+          "sha256": "0bfc4a2b678e2aa4da00af8feb23ad535adaf626c4b491183f69ed9d3b932cf1"
+        }
+      },
+      "spatial": [
+        {
+          "compressed_table": {
+            "bytes": 3455287,
+            "sha256": "fa06cbb40da40201ca9bb7bf3d5b4f937b60083edf955a7d2670693990ac4b3a"
+          },
+          "cycle": 597,
+          "material_budget": 6.8833827526759706e-15,
+          "n": 32,
+          "workflow": "slurm/862"
+        },
+        {
+          "compressed_table": {
+            "bytes": 27892117,
+            "sha256": "8cfbd62240651d42c8e71ca8bdeacd274eadd0b924812ef472c8dea3a9d5949a"
+          },
+          "cycle": 1290,
+          "material_budget": 6.023071217196838e-14,
+          "n": 64,
+          "workflow": "slurm/791"
+        },
+        {
+          "compressed_table": {
+            "bytes": 218395413,
+            "sha256": "274614015e4b7a1f13f6caad3853d8c85465333a7fc81789a63f7c94a60f6bfe"
+          },
+          "cycle": 2744,
+          "material_budget": 7.156384203003151e-13,
+          "n": 128,
+          "workflow": "slurm/792"
+        }
+      ],
+      "spatial_l1": {
+        "32_to_64": {
+          "Bcc1": 0.033361923530019745,
+          "Bcc2": 0.01510576262938623,
+          "Bcc3": 0.03336192353001958,
+          "Etot": 0.3502739705061987,
+          "dens": 0.008265324067238214,
+          "gas_energy": 0.3033224728978854,
+          "magnetic_energy": 0.4409391854584782,
+          "magnetic_vector": 0.05444758111222186,
+          "mom1": 0.03080575421579617,
+          "mom2": 0.028484209630822398,
+          "mom3": 0.0308057542157962,
+          "press": 0.1903034892434348
+        },
+        "64_to_128": {
+          "Bcc1": 0.02375445973135087,
+          "Bcc2": 0.012017381056946474,
+          "Bcc3": 0.02375445973135076,
+          "Etot": 0.34819026911497436,
+          "dens": 0.0061364151667983756,
+          "gas_energy": 0.23323010925364324,
+          "magnetic_energy": 0.3174228233105963,
+          "magnetic_vector": 0.039445548929711804,
+          "mom1": 0.02429122478365927,
+          "mom2": 0.02262370148757431,
+          "mom3": 0.02429122478365928,
+          "press": 0.147588023068614
+        }
+      },
+      "spatial_spectral_l1": 0.02450498719225863,
+      "time": 0.02
+    },
+    "periodic-orszag-tang-v1": {
+      "half_cfl": {
+        "compressed_table": {
+          "bytes": 28936278,
+          "sha256": "f601114057df1e783e85f2b7887c3b46dadeec9c7cecff64f36a53fb1e1a104f"
+        },
+        "cycle": 1405,
+        "material_budget": 6.90660744233913e-12,
+        "n": 64,
+        "workflow": "389b7fa7-7ddd-4c17-9c2e-b99372c95cf5"
+      },
+      "half_cfl_l1": {
+        "Bcc1": 0.0005081664920620469,
+        "Bcc2": 0.0005069967932982605,
+        "Bcc3": 0.00024552586372542356,
+        "Etot": 0.0007709622980259819,
+        "dens": 0.0003383145533905975,
+        "gas_energy": 0.0007299158610053787,
+        "magnetic_energy": 0.00015215838198402127,
+        "magnetic_vector": 0.0008583251164329745,
+        "mom1": 0.0003438610242406659,
+        "mom2": 0.0003446539085075421,
+        "mom3": 0.00019296809143999461,
+        "press": 0.000455434258698844
+      },
+      "half_cfl_spectral_l1": 3.503375103157255e-05,
+      "reference": {
+        "tests/reference/m2c_c03_initial/ct-vortex-common-grid-ladder-20261206/verification.json": {
+          "bytes": 53778,
+          "sha256": "e781eefae8a317147572ad5f8b30b1bd77c6ad12c873a72cdc63554b79e9f320"
+        }
+      },
+      "spatial": [
+        {
+          "compressed_table": {
+            "bytes": 3534778,
+            "sha256": "13cfb4554244908b678a3549e39e490b753dd6d09b67f36ad1f9f948ac0c5bb7"
+          },
+          "cycle": 333,
+          "material_budget": 2.130808622803883e-13,
+          "n": 32,
+          "workflow": "2f54a828-2146-4bd2-b747-4692579020f4"
+        },
+        {
+          "compressed_table": {
+            "bytes": 28815073,
+            "sha256": "12ba920bceb83971aad324d4f7bedca3edc736560561e050e8b15200927accfe"
+          },
+          "cycle": 702,
+          "material_budget": 6.891539850427837e-12,
+          "n": 64,
+          "workflow": "3d417967-e013-4dd1-9f47-fa150a48da72"
+        },
+        {
+          "compressed_table": {
+            "bytes": 236834132,
+            "sha256": "c960f3a67b4b7b695e56ee662b92e02a9d629c95c34ee9e7dddee1bb38703485"
+          },
+          "cycle": 1467,
+          "material_budget": 2.316453911532238e-11,
+          "n": 128,
+          "workflow": "slurm/575"
+        }
+      ],
+      "spatial_l1": {
+        "32_to_64": {
+          "Bcc1": 0.06309420895691437,
+          "Bcc2": 0.07499092768730134,
+          "Bcc3": 0.021538154913925106,
+          "Etot": 0.03264592770700415,
+          "dens": 0.025508586891607326,
+          "gas_energy": 0.03952885296740029,
+          "magnetic_energy": 0.018168669930723618,
+          "magnetic_vector": 0.11133404766476257,
+          "mom1": 0.033286238290680926,
+          "mom2": 0.036600467939731166,
+          "mom3": 0.012073008727521968,
+          "press": 0.029134490939085326
+        },
+        "64_to_128": {
+          "Bcc1": 0.03177706547212191,
+          "Bcc2": 0.031734997540228585,
+          "Bcc3": 0.013254936150214568,
+          "Etot": 0.017270469692757917,
+          "dens": 0.011919784876576873,
+          "gas_energy": 0.0192210856705872,
+          "magnetic_energy": 0.00950912789947552,
+          "magnetic_vector": 0.053016250196362184,
+          "mom1": 0.014625045637751416,
+          "mom2": 0.01656174057151601,
+          "mom3": 0.007482607811516394,
+          "press": 0.01398292318585136
+        }
+      },
+      "spatial_spectral_l1": 0.003298917342453387,
+      "time": 1.0
+    }
+  },
+  "schema": "openmhd-c03-ct-comparison-envelope-v1"
+}

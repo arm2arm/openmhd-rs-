@@ -594,6 +594,38 @@ pressure and energy maps and the vortex's midplane magnetic energy,
 volume spectra and cleaning diagnostics.
 [C03 roadmap gates](../../../docs/galaxy/MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies)
 
+### Registered endpoint accuracy on the common grid
+
+The opt-in `--reference-accuracy` mode selects the named $64^3$
+Voronoi endpoint and the original $32^3$, $64^3$ and $128^3$ CT
+endpoints at the fixture time. It checks the exact CT cycles and table
+digests, the conservative remap and the measured CT refinement
+differences. The comparison grid is $16^3$ for both fixtures.
+[Reference identities and measured allowances](reference_accuracy_v1.json)
+
+For each field, use the sum of the $64^3$ to $128^3$ spatial difference
+and the $64^3$ half-CFL difference on that grid. The Voronoi-to-$128^3$
+difference must be at most that allowance. This measures agreement at
+the accuracy of the matched CT pair. It is an empirical resolution
+comparison. Magnetic spectra use the L1 difference of the energy in
+every resolved shell, including the mean mode. The blast inversion
+test uses the CT $128^3$ inversion residual plus one field allowance,
+with odd momentum and even magnetic field under central inversion.
+
+| Fixture | Density L1 | Pressure L1 | Magnetic vector L1 | Total-energy L1 | Magnetic spectrum L1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Blast | 0.006151 | 0.14929 | 0.03971 | 0.34957 | 0.02469 |
+| Vortex | 0.01226 | 0.01444 | 0.05387 | 0.01804 | 0.003334 |
+
+The tabulated values are rounded for display. The reviewer evaluates
+the full binary64 limits recorded by the reference measurements.
+The original measurement mode is also available for smaller grids
+and cycle zero. A threshold failure writes the measured decision
+and exits nonzero. Candidate positivity, conservation, divergence,
+GCL and boost still require their own physical evidence. C02 and B01
+remain the release prerequisites for the long C03 evolutions.
+[Accuracy reducer](review_c03_accuracy.py) · [Retained C03 release dependencies](../../../docs/galaxy/MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies)
+
 ### Short native evolution controls
 
 The Cartesian driver advances either named fixture on a fixed mesh or a

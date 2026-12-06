@@ -79,7 +79,7 @@ def midplane(field, fixture):
                 grid_size=n, fields=values)
 
 
-def analyze(inputs, case, *, include_midplanes=False):
+def analyze(inputs, case, *, include_midplanes=False, accuracy_registration=None):
     fixture, time, n = (case[k] for k in ("fixture", "time", "comparison_n"))
     require(fixture in FIXTURES and type(n) is int and n >= 2 and n & (n - 1) == 0,
             "registered C03 fixture and dyadic comparison grid")
@@ -90,6 +90,10 @@ def analyze(inputs, case, *, include_midplanes=False):
             and all(type(size) is int and size >= n and size & (size - 1) == 0 for size in levels)
             and all(fine == 2 * coarse for coarse, fine in zip(levels, levels[1:])),
             "at least three consecutive dyadic CT levels on or above the comparison grid")
+    if accuracy_registration is not None:
+        from review_c03_accuracy import apply_accuracy, read_reference
+
+        reference = read_reference(case, accuracy_registration)
     tables = [f"ct-n{size}.tab.gz" for size in levels]
     require(set(case["ct_cycles"]) == {str(size) for size in levels}
             and set(case["files"]) == {"remap.json", "grid.npz", *tables},
@@ -130,6 +134,8 @@ def analyze(inputs, case, *, include_midplanes=False):
                                           zip(levels, levels[1:], common[1:], common[2:])})
     if include_midplanes:
         report["midplanes"] = {label: midplane(grid, fixture) for label, grid in zip(labels, common)}
+    if accuracy_registration is not None:
+        report["reference_accuracy"] = apply_accuracy(report, accuracy_registration, reference)
     return report
 
 
@@ -138,12 +144,19 @@ def main():
     parser.add_argument("inputs", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--midplanes", action="store_true", help="include common-grid central slab fields")
+    parser.add_argument("--reference-accuracy", action="store_true", help="apply the registered CT accuracy gates")
     args = parser.parse_args()
     case = json.loads((args.inputs / "case.json").read_bytes())
-    measurement = analyze(args.inputs, case, include_midplanes=args.midplanes)
+    registration = Path(__file__).with_name("reference_accuracy_v1.json").read_bytes() if args.reference_accuracy else None
+    measurement = analyze(args.inputs, case, include_midplanes=args.midplanes,
+                          accuracy_registration=json.loads(registration) if registration is not None else None)
+    if registration is not None:
+        measurement["reference_accuracy"]["registration"] = pin(registration)
     report = json.dumps(measurement, sort_keys=True, indent=2, allow_nan=False)
     with args.output.open("x") as stream:
         stream.write(report + "\n")
+    if registration is not None and not measurement["reference_accuracy"]["passed"]:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

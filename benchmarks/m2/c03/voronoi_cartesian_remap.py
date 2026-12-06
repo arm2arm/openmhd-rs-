@@ -217,7 +217,8 @@ def main():
     cells, time = unpack_snapshot(snapshot, args.source_n)
     if snapshot.startswith(b"C03_SNAPSHOT "):
         original = c03_origin_points(catalog, args.source_n)
-        origin = {"c03_initial_sha256": sha(catalog)}
+        fixture = catalog.split(b"\n", 1)[0].split()[1].decode("ascii")
+        origin = {"c03_initial_sha256": sha(catalog), "fixture": fixture}
     else:
         original = {line.split()[1].decode("ascii"): tuple(map(Fraction, point))
                     for line, point, _ in catalog_rows(catalog, args.source_n)}
