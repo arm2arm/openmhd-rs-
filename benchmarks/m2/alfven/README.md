@@ -1244,6 +1244,16 @@ an initial setup, memory and per-step cost measurement before committing
 to either complete period.
 [Registered inputs and Slurm release receipts](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter64-averaged-calibration-20261206/release.json)
 
+Both $64^3$ calibrations passed all six independent physical checks.
+The standing steps took 460–477 seconds and the travelling steps took
+378–392 seconds. The screened projections accounted for 92.4–93.7% of
+step time. Each projection took 1,603 or 1,604 iterations. Geometry and
+operator reuse made their measured per-step costs negligible. At the
+measured step rates, a cap-limited 1,025-step period would take about
+134 hours for standing and 110 hours for travelling, above the 12-hour
+registered budget. These estimates use the two-step calibrations.
+[Fine timing, stage iterations and physical reviews](../../../tests/reference/m2c_oblique_wave/c02-rigid-jittered-fine-measurements-20261206/verification.json)
+
 Four coarse registrations now use the same averaged-screen binary as
 those fine calibrations. Both $8^3$ periods passed their independent
 checks through all 128 steps. Their magnetic errors agreed with the
@@ -1255,10 +1265,13 @@ gives an estimated native period time of 4 hours 35 minutes.
 
 The original $32^3$ travelling simulation reached the full period at
 step 513. Its first independent reviewer passed a raw trace to a gzip
-reader. The replacement review verifies the same stitched bytes and
-supplies them in gzip format. The original failure and both allocations
-are archived.
+reader. The replacement verified the same stitched bytes and passed
+all six physical checks. Its archived exporter lacked the segmented
+Slurm provenance reader. The current reader published the unchanged
+measurement with a final magnetic error of 14.58%. Both failed
+allocations and the completed measurement are archived.
 [Coarse periods, released continuation and original review receipts](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter-averaged-common-ladder-20261206/verification.json)
+[Recovered original travelling period](../../../tests/reference/m2c_oblique_wave/c02-rigid-jittered-fine-measurements-20261206/original-travelling-period.json)
 
 Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
 same build and registered rigid catalog. Both use projected initial
