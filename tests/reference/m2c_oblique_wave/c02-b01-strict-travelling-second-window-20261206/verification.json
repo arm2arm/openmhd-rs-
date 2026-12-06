@@ -1,0 +1,125 @@
+{
+  "archive": {
+    "bytes": 1114460,
+    "sha256": "b695fa75ea46fd1a02500141d922edcea578dfedb76c49f5cf030189428365ab"
+  },
+  "binary": "2f128c8e82e20cbf88b63c7695e37e3282e5bdfe1cc5aa0eea0d060a02ed4df7",
+  "end": 0.004175956904881631,
+  "files": {
+    "travelling/window2/cases/travelling-0/runs/765/checkpoint.bin": {
+      "bytes": 82500,
+      "sha256": "172f614faed2df1b7a4293bfe741c8c6216aed1dac0307dfb2c908c0410dadaf"
+    },
+    "travelling/window2/cases/travelling-0/runs/765/review.json": {
+      "bytes": 1035285,
+      "sha256": "2e74b85b6e035b21175760b0f8bc7899a43207383f0159c90ed31e0cc78f9119"
+    },
+    "travelling/window2/cases/travelling-0/runs/765/verified.json": {
+      "bytes": 694,
+      "sha256": "859cab041fc74d79fce29f2f76603081aaa83e83274e446f96b2618ff411522b"
+    },
+    "travelling/window2/cases/travelling-1/runs/766/checkpoint.bin": {
+      "bytes": 82500,
+      "sha256": "fa9f6fecdb907a6ebf37819198335622268e6d4179b6a2a3166965cf3436ccb8"
+    },
+    "travelling/window2/cases/travelling-1/runs/766/review.json": {
+      "bytes": 1035119,
+      "sha256": "cfef7fd32b3222a19f13a898703f86845ae01bc70e17d897278cf90fb2a29433"
+    },
+    "travelling/window2/cases/travelling-1/runs/766/verified.json": {
+      "bytes": 695,
+      "sha256": "5a822e3bc92ff480b260c5029ddc6701240ba5c2960607455b987e04cea1f7c8"
+    },
+    "travelling/window2/cases/travelling-2/runs/767/checkpoint.bin": {
+      "bytes": 82500,
+      "sha256": "cd4ba03d58805f5870207f4a9cc471f65df85943ebd25c011cf4d45a62352072"
+    },
+    "travelling/window2/cases/travelling-2/runs/767/review.json": {
+      "bytes": 1039441,
+      "sha256": "6f3dac705add8ab45de18bf29d504d57c7beaaca61258567d416732800c993f8"
+    },
+    "travelling/window2/cases/travelling-2/runs/767/verified.json": {
+      "bytes": 695,
+      "sha256": "110edac1ff74d0dc190e2500c0c10e36d2e4ae96ba24b12775dff56e0f8bf26b"
+    },
+    "travelling/window2/comparison/slurm-768.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "travelling/window2/comparison/slurm-768.out": {
+      "bytes": 411,
+      "sha256": "738c70cfddd7ecbb248ed9d648b303a4fa8a6ed24b54b55c91061beff31ef3e6"
+    },
+    "travelling/window2/comparison/verified-period-step.json": {
+      "bytes": 328,
+      "sha256": "5480e5a9338b55798cc9cef3a5dc5abd91b4a006b8cf35735569a40b783e9564"
+    },
+    "travelling/window2/dispatch.json": {
+      "bytes": 254,
+      "sha256": "9f9e1e2cfcba62b97037b944996c9aa1a4fffffb086a41d3d4b4caa02107e137"
+    },
+    "travelling/window2/submissions.json": {
+      "bytes": 216,
+      "sha256": "437abf083a421b53367b73824239580eed0ad6a9a04f0a4c21dbd0e36a245360"
+    },
+    "travelling/window3/dispatch.json": {
+      "bytes": 254,
+      "sha256": "dc18c8624fd63ef61220d2055407eb3ea5558e60d6c69749490228ccfafbdada"
+    },
+    "travelling/window3/parent-window.json": {
+      "bytes": 16478,
+      "sha256": "d060842a673961117fe5112abbdc130cdc092802afac3be0412ea7f82ee3894d"
+    },
+    "travelling/window3/prepared.json": {
+      "bytes": 578,
+      "sha256": "db6ac2c580118b462742cb17d5fbf70de1df1a5ec43ad77feb8125eec57b20d1"
+    },
+    "travelling/window3/submissions.json": {
+      "bytes": 216,
+      "sha256": "9133876e2cc16ba6926cc709a1b9740831f8494af8e039d513250f3516180241"
+    }
+  },
+  "full_period": false,
+  "intervals": [
+    [
+      258,
+      258
+    ],
+    [
+      258,
+      261
+    ]
+  ],
+  "passed": true,
+  "peak_normalized_L1": 9.429338820186161e-13,
+  "schema": "m2c-b01-strict-travelling-second-window-v1",
+  "second": {
+    "end": 0.004175956904881631,
+    "gate": "768",
+    "native_jobs": {
+      "travelling-0": "765",
+      "travelling-1": "766",
+      "travelling-2": "767"
+    },
+    "next_decision": {
+      "bytes": 16478,
+      "sha256": "d060842a673961117fe5112abbdc130cdc092802afac3be0412ea7f82ee3894d"
+    },
+    "passed": true,
+    "period_complete": false
+  },
+  "source": "2e09bd5504d8521c7f0f2134516a3ca90de949fa",
+  "third": {
+    "gate": "800",
+    "jobs": {
+      "travelling-0": "797",
+      "travelling-1": "798",
+      "travelling-2": "799"
+    },
+    "submission": {
+      "bytes": 216,
+      "sha256": "9133876e2cc16ba6926cc709a1b9740831f8494af8e039d513250f3516180241"
+    },
+    "window": 3
+  }
+}
