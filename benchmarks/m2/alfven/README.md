@@ -2506,6 +2506,13 @@ audit passed for all six frames and rejected a substituted gauge word
 even after the changed report was given a new digest.
 [Window-twelve gauge results and both attempts](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-incremental-w12-20261206/verification.json)
 
+Jobs 1217–1222 reused the six verified twelve-window prefixes and
+replayed each original window-thirteen trace. Across 3,084 new Heun
+stages, the largest normalized magnetic-mean drift was
+$4.58\times10^{-15}$. The largest gauge-offset roundoff was
+$8.01\times10^{-15}$, with every saved gauge word reproduced exactly.
+[Window-thirteen gauge replays and source receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-incremental-w13-20261206/verification.json)
+
 ### Geometry rebuild for rigid jittered meshes
 
 A uniform periodic translation has constant face area vectors and
