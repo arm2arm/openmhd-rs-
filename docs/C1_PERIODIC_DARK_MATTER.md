@@ -2,6 +2,31 @@
 
 This reference advances collisionless particles in a cubic periodic box with a flat matter-plus-Λ background. The first validation covers analytic force and growth controls. The matched $32^3$ particle box and the resolved-scale comparisons are the next C1 gates. [Tracking issue](https://github.com/arm2arm/openmhd-rs-/issues/66)
 
+## The 128³ dark-matter movie run
+
+The campaign starts $2{,}097{,}152$ equal-mass dark-matter particles at
+$z=63$ in a periodic $50\,h^{-1}\,\mathrm{Mpc}$ box with $h=0.678$,
+$\Omega_m=0.308$ and $\Omega_\Lambda=0.692$. GADGET-4 generates the
+2LPT initial snapshot with the `DM-L50-N128` seed and $256^3$ LPT mesh.
+It uses the example's comoving $h^{-1}\,\mathrm{Mpc}$ length unit,
+$10^{10}\,h^{-1}M_\odot$ mass unit and $\mathrm{km}\,\mathrm{s}^{-1}$
+velocity unit. The importer converts the snapshot velocity to peculiar
+velocity and preserves the length and mass units. The Rust integrator
+then stores the specific canonical momentum $q=a v_{\mathrm{pec}}$.
+[GADGET-4 example](https://wwwmpa.mpa-garching.mpg.de/gadget4/10_examples/#cosmological-dm-only-simulation-with-ic-creation).
+
+The evolution uses 16 Rayon threads on one Newton node, the periodic
+$256^3$ cloud-in-cell particle-mesh force and $\Delta\ln a\le0.005$.
+The 16 outputs are $a_i=2^{-6+6i/15}$ for $i=0,\ldots,15$, from the
+initial state through $a=1$. The runner checks each synchronized restart
+against the preceding bytes and verifies the IDs, masses, box bounds and
+momentum convention at every output. The movie renders the mass
+projection along the full box depth with one fixed colour scale and a
+fixed comoving zoom.
+[Frozen settings](../benchmarks/cosmology/c1_box128_log16.json) ·
+[Slurm evolution](../benchmarks/cosmology/c1_box128_evolve.sbatch) ·
+[Movie renderer](../benchmarks/cosmology/render_box128_log16.py).
+
 ## Background and integration
 
 Use a comoving length unit, a mass unit and a time unit consistently for the box length $L$, masses, $G$ and $H_0$. With $a=1/(1+z)$, the background is

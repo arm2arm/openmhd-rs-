@@ -1,0 +1,74 @@
+{
+  "schema": "openmhd-c1-box128-log16-v1",
+  "gadget": {
+    "commit": "c64a4a2dd3c95fc97f3c1efb4b7287599ea9ea4b",
+    "tree": "1fa5c7210ea3744cba999181c9400ac76530873c",
+    "example": "DM-L50-N128",
+    "example_parameters": {
+      "bytes": 3031,
+      "sha256": "a9c74d5e3f26279d1b6cfd90ae4eab7e5063a4c7820b8c9c9625265bc483902b"
+    },
+    "parameters": {
+      "sha256": "20039cfa5f73f57cc6c8e27bf82192fa3ff951b4b341f7418840cbb69caa800d",
+      "bytes": 2225
+    },
+    "config": {
+      "bytes": 321,
+      "sha256": "21d57d51d9e0859318868eadee9a04855fd1132b252c0b0d6f79b6ce0f150a8f"
+    },
+    "lpt_mesh": 256,
+    "seed": 181170,
+    "mode": "2LPT initial snapshot",
+    "ranks": 8,
+    "memory_gib": 20
+  },
+  "initial": {
+    "particles": 2097152,
+    "box_length": 50.0,
+    "scale_factor": 0.015625,
+    "omega_m": 0.308,
+    "omega_lambda": 0.692,
+    "hubble_today": 100.0
+  },
+  "units": {
+    "HubbleParam": 0.678,
+    "UnitLength_in_cm": 3.085678e+24,
+    "UnitMass_in_g": 1.989e+43,
+    "UnitVelocity_in_cm_per_s": 100000.0
+  },
+  "evolution": {
+    "source": "32ab5c118e2605b5f68e82cde3526a945f8f2df8",
+    "binary": {
+      "bytes": 1350256,
+      "sha256": "0681f7cbdfac3f9c7c030d1b76dfd051bebce9a7cf29fa307d4092447d9b62d4"
+    },
+    "scheme": "flat-lambda-cdm-pm-v1",
+    "force_mesh": 256,
+    "max_log_step": 0.005,
+    "threads": 16,
+    "memory_gib": 12,
+    "scale_factors": [
+      0.015625,
+      0.02061731110582648,
+      0.027204705103003875,
+      0.03589682359365735,
+      0.04736614270344993,
+      0.0625,
+      0.08246924442330589,
+      0.1088188204120155,
+      0.1435872943746294,
+      0.18946457081379978,
+      0.25,
+      0.32987697769322366,
+      0.435275281648062,
+      0.5743491774985175,
+      0.7578582832551989,
+      1.0
+    ]
+  },
+  "projection": {
+    "grid": 1024,
+    "axis": "z",
+    "assignment": "periodic CIC"
+  }
+}
