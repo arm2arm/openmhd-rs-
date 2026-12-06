@@ -1331,6 +1331,23 @@ passing step-32 checkpoints. Independent reviews 1224 and 1226 follow
 those exact runs.
 [Matched windows, restart controls and full-period release](../../../tests/reference/m2c_oblique_wave/c02-projected-half-jump-window-20261206/verification.json)
 
+Both $16^3$ rigid jittered continuations reached $T$ at step 257.
+The independent reader binds the measured catalog to the registered
+original case and the evolved trace to the actual half-jump arguments.
+Jobs 1230 and 1231 passed all six physical checks on the two original
+runs. The first review attempts refused the short-window invocation
+label. The replacement reviews reassembled the same trace bytes.
+
+| Wave | Original normalized magnetic error | Half-jump error | Error reduction | Half-jump amplitude / reference | Half-jump phase (rad) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Standing | 48.48% | 30.08% | 37.96% | 67.73% | −0.06691 |
+| Travelling | 64.70% | 43.84% | 32.24% | 53.96% | −0.18130 |
+
+The magnetic errors are volume-weighted $L_1$ divided by the imposed
+wave amplitude. The $32^3$ and $64^3$ accuracy and convergence
+measurements for this candidate remain open.
+[Full-period measurements and original execution receipts](../../../tests/reference/m2c_oblique_wave/c02-projected-half-jump-full16-20261206/verification.json)
+
 Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
 same build and registered rigid catalog. Both use projected initial
 cell averages. Each runs in a separate four-CPU, 16 GiB allocation on
