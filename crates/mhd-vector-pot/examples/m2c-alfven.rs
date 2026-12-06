@@ -1440,8 +1440,59 @@ fn split_boost(selection: &str) -> Result<Vec3> {
     }
 }
 
+#[cfg(feature = "rounded-unit-periodic-chart")]
+fn checkpoint_digest_argument(value: &str) -> Result<[u8; 32]> {
+    let input = value.as_bytes();
+    if input.len() != 64 || !input.iter().all(u8::is_ascii_hexdigit) {
+        return Err("expected a 64-digit checkpoint identity".into());
+    }
+    let mut digest = [0; 32];
+    for (byte, pair) in digest.iter_mut().zip(input.chunks_exact(2)) {
+        *byte = u8::from_str_radix(std::str::from_utf8(pair)?, 16)?;
+    }
+    Ok(digest)
+}
+
+#[cfg(feature = "rounded-unit-periodic-chart")]
+fn migrate_rounded_chart(
+    input: &str,
+    checkpoint: &str,
+    source: &str,
+    executable: &str,
+    output: &str,
+) -> Result<()> {
+    let parent = fs::read(input)?;
+    let candidate = PeriodicMhd3::migrate_rounded_unit_checkpoint(
+        &parent,
+        checkpoint_digest_argument(checkpoint)?,
+        checkpoint_digest_argument(source)?,
+        checkpoint_digest_argument(executable)?,
+    )?;
+    let mut file = fs::File::create_new(output)?;
+    file.write_all(&candidate)?;
+    file.sync_all()?;
+    let mut stdout = io::stdout().lock();
+    write!(
+        &mut stdout,
+        "B01_ROUNDED_UNIT_CHART_MIGRATION {} ",
+        candidate.len()
+    )?;
+    hexadecimal(&mut stdout, &mhd_io::digest(&[&candidate]))?;
+    writeln!(stdout)?;
+    Ok(())
+}
+
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    #[cfg(feature = "rounded-unit-periodic-chart")]
+    match args.as_slice() {
+        [mode, input, checkpoint, source, executable, output]
+            if mode == "migrate-rounded-chart-checkpoint" =>
+        {
+            return migrate_rounded_chart(input, checkpoint, source, executable, output);
+        }
+        _ => {}
+    }
     let sample_phase = args.first().is_some_and(|arg| arg == "--sample-phase");
     let time_stages = args.first().is_some_and(|arg| arg == "--time-stages");
     let args = &args[usize::from(sample_phase || time_stages)..];

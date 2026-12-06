@@ -416,6 +416,48 @@ impl PeriodicMhd3 {
         Ok((restored, metadata))
     }
 
+    /// Rebind one reviewed resolved-limiter checkpoint to the opt-in unit
+    /// chart build. The rebuild verifies the stored derived-state witness and
+    /// must reproduce every byte of the rebound file on serialization.
+    #[cfg(feature = "rounded-unit-periodic-chart")]
+    pub fn migrate_rounded_unit_checkpoint(
+        bytes: &[u8],
+        expected_checkpoint: [u8; 32],
+        previous_source: [u8; 32],
+        previous_executable: [u8; 32],
+    ) -> Result<Vec<u8>> {
+        if mhd_io::digest(&[bytes]) != expected_checkpoint {
+            return Err("rounded-chart migration input digest differs".into());
+        }
+        let payload = mhd_io::unseal(bytes, SPLIT_RESOLVED_LIMITERS_METRIC_FORMAT)?;
+        let translation: [f64; 3] = Decoder::new(payload).floats()?;
+        let mut old = Encoder::new();
+        old.floats(&translation);
+        old.bytes(&previous_source);
+        old.bytes(&previous_executable);
+        let old = old.finish();
+        let data = payload
+            .strip_prefix(old.as_slice())
+            .ok_or("rounded-chart migration source or executable fingerprint differs")?;
+
+        let mut current = Encoder::new();
+        current.floats(&translation);
+        current.bytes(&Simulation::restart_fingerprint());
+        current.bytes(&executable_fingerprint()?);
+        let mut rebound = current.finish();
+        rebound.extend_from_slice(data);
+        let candidate = mhd_io::seal(SPLIT_RESOLVED_LIMITERS_METRIC_FORMAT, &rebound);
+        let (restored, metadata) = Self::from_checkpoint(&candidate)?;
+        let domain = restored.geometry().domain();
+        if domain.anchor != [0.; 3] || domain.width != [1.; 3] {
+            return Err("rounded-chart migration requires a periodic unit cube".into());
+        }
+        if restored.checkpoint_bytes(&metadata)? != candidate {
+            return Err("rounded-chart migration changed restored checkpoint data".into());
+        }
+        Ok(candidate)
+    }
+
     fn get_correction(reader: &mut Decoder<'_>) -> Result<InductionCorrection3> {
         match reader.u64()? {
             0 => Ok(InductionCorrection3::Screened),
