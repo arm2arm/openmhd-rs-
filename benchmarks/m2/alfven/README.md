@@ -1979,6 +1979,24 @@ orientation check. Median review time for the two snapshots fell from
 entire two archived windows with their previous reports and compact records.
 [Grouped snapshot measurements and travelling gate receipt](../../../tests/reference/m2c_oblique_wave/c02-grouped-checkpoint-review-20261205/verification.json)
 
+### Reusing exact halfspace calculations
+
+The independent Python edge walk calculates each halfspace slack
+$h_jd-\boldsymbol n_j\mathbin{\cdot}\boldsymbol u$ once per homogeneous
+vertex $(\boldsymbol u,d)$. Each outgoing direction reuses those
+integers to select the next exact intersection. The surface certificate
+checks each vertex against every halfspace and matches both orientations
+of each shared face.
+
+On one Newton core, the matched comparison reduced median time from
+66.59 to 63.09 seconds across all 512 cells of the fixed jittered $8^3$
+reference. It reduced the median from 31.83 to 30.03 seconds across
+264 sampled owners of the original $64^3$ catalog. The exact serialized
+cell records matched in both repeats per implementation. Nine geometry
+controls passed for each implementation, including a non-simple
+vertex, periodic self incidences and an unbounded-cell rejection.
+[Timing, exact record hashes and controls](../../../tests/reference/m2c_oblique_wave/c02-exact-reference-edge-reuse-20261206/verification.json)
+
 ### Measuring an evolved wave on its final mesh
 
 The full-period comparison reads both endpoint snapshots and every predictor and corrector from the native run. It checks the accepted timesteps, follows each persistent generator through its periodic crossings, and reconstructs the final Voronoi cells from the exported binary64 positions. The original bins still cover the box when the evolved sites leave some bins empty. The farthest corner of each original bin bounds the distance to its assigned evolved site. A common translation keeps this bound tight for rigid motion. The comparison checks cell volumes, centroids, outward polygon vertices and both incidences of each shared face. [Endpoint geometry](jitter_geometry.py) · [Evolution comparison](review_evolution.py)

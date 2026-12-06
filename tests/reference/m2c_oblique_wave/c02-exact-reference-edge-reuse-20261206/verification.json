@@ -1,0 +1,195 @@
+{
+  "cases": {
+    "64": {
+      "bytes": 10756774,
+      "catalogue": {
+        "bytes": 29360944,
+        "sha256": "c55bf3ab5e1a267a7695cdbbf6e58f65e198e101f5d8c2a74a15ec78986a6cfa"
+      },
+      "incidences": 4153,
+      "medians": {
+        "baseline": 31.83452245499211,
+        "candidate": 30.026664525496017
+      },
+      "n": 64,
+      "owners": 264,
+      "relative_saving": 0.05678922723128821,
+      "sha256": "fb0f046933e9206233359f328bb3e5e7f5fbce4dfc086dedf420fed2b537cc22"
+    },
+    "8": {
+      "bytes": 21867574,
+      "catalogue": {
+        "bytes": 57418,
+        "sha256": "77290e26248cafbef2f0a670401f44debf5dd32b422b22ca64bb778b272de274"
+      },
+      "incidences": 8126,
+      "medians": {
+        "baseline": 66.59030110549793,
+        "candidate": 63.088476447002904
+      },
+      "n": 8,
+      "owners": 512,
+      "relative_saving": 0.052587608110483575,
+      "sha256": "3ab3740168485464b0009f20710698b293168b4dcf96682195ef361f239ae741"
+    }
+  },
+  "controls": {
+    "controls-baseline.log": {
+      "bytes": 1090,
+      "sha256": "5b2754d92beada49c9a94288d6577820cddf6504dc02e8286d54d1e378fa2082"
+    },
+    "controls-candidate.log": {
+      "bytes": 1090,
+      "sha256": "3fd5a70b148ced050ab1a4b1a6a4d6a4ef1535c41353c61e2056c6892ed75e0b"
+    }
+  },
+  "exact_records_identical": true,
+  "job": "947",
+  "schema": "c02-exact-reference-edge-reuse-benchmark-v1",
+  "source": {
+    "bytes": 2212,
+    "sha256": "ce814f9a438780cd62ee08f736683c977612615e85c2c0abc0983808abcedc26"
+  },
+  "timed_runs": [
+    {
+      "cases": [
+        {
+          "bytes": 21867574,
+          "catalogue": {
+            "bytes": 57418,
+            "sha256": "77290e26248cafbef2f0a670401f44debf5dd32b422b22ca64bb778b272de274"
+          },
+          "cpu_seconds": 66.303704372,
+          "incidences": 8126,
+          "n": 8,
+          "owners": 512,
+          "sha256": "3ab3740168485464b0009f20710698b293168b4dcf96682195ef361f239ae741",
+          "wall_seconds": 66.5646631159907
+        },
+        {
+          "bytes": 10756774,
+          "catalogue": {
+            "bytes": 29360944,
+            "sha256": "c55bf3ab5e1a267a7695cdbbf6e58f65e198e101f5d8c2a74a15ec78986a6cfa"
+          },
+          "cpu_seconds": 31.68444171899999,
+          "incidences": 4153,
+          "n": 64,
+          "owners": 264,
+          "sha256": "fb0f046933e9206233359f328bb3e5e7f5fbce4dfc086dedf420fed2b537cc22",
+          "wall_seconds": 31.81281496299198
+        }
+      ],
+      "mode": "baseline",
+      "source": {
+        "bytes": 16074,
+        "sha256": "06fe8035a84056bb3bcea4fdfff368c1e133607727e2904a3e0d71b209fc2ce7"
+      }
+    },
+    {
+      "cases": [
+        {
+          "bytes": 21867574,
+          "catalogue": {
+            "bytes": 57418,
+            "sha256": "77290e26248cafbef2f0a670401f44debf5dd32b422b22ca64bb778b272de274"
+          },
+          "cpu_seconds": 62.74340155,
+          "incidences": 8126,
+          "n": 8,
+          "owners": 512,
+          "sha256": "3ab3740168485464b0009f20710698b293168b4dcf96682195ef361f239ae741",
+          "wall_seconds": 63.08089324001048
+        },
+        {
+          "bytes": 10756774,
+          "catalogue": {
+            "bytes": 29360944,
+            "sha256": "c55bf3ab5e1a267a7695cdbbf6e58f65e198e101f5d8c2a74a15ec78986a6cfa"
+          },
+          "cpu_seconds": 29.856068361,
+          "incidences": 4153,
+          "n": 64,
+          "owners": 264,
+          "sha256": "fb0f046933e9206233359f328bb3e5e7f5fbce4dfc086dedf420fed2b537cc22",
+          "wall_seconds": 30.018588719001855
+        }
+      ],
+      "mode": "candidate",
+      "source": {
+        "bytes": 16665,
+        "sha256": "8d7e72cbdf48754769ce29de44a12fcf114749fb2a87a8d232751d4e9ed4c501"
+      }
+    },
+    {
+      "cases": [
+        {
+          "bytes": 21867574,
+          "catalogue": {
+            "bytes": 57418,
+            "sha256": "77290e26248cafbef2f0a670401f44debf5dd32b422b22ca64bb778b272de274"
+          },
+          "cpu_seconds": 62.758788503,
+          "incidences": 8126,
+          "n": 8,
+          "owners": 512,
+          "sha256": "3ab3740168485464b0009f20710698b293168b4dcf96682195ef361f239ae741",
+          "wall_seconds": 63.096059653995326
+        },
+        {
+          "bytes": 10756774,
+          "catalogue": {
+            "bytes": 29360944,
+            "sha256": "c55bf3ab5e1a267a7695cdbbf6e58f65e198e101f5d8c2a74a15ec78986a6cfa"
+          },
+          "cpu_seconds": 29.876128402999996,
+          "incidences": 4153,
+          "n": 64,
+          "owners": 264,
+          "sha256": "fb0f046933e9206233359f328bb3e5e7f5fbce4dfc086dedf420fed2b537cc22",
+          "wall_seconds": 30.03474033199018
+        }
+      ],
+      "mode": "candidate",
+      "source": {
+        "bytes": 16665,
+        "sha256": "8d7e72cbdf48754769ce29de44a12fcf114749fb2a87a8d232751d4e9ed4c501"
+      }
+    },
+    {
+      "cases": [
+        {
+          "bytes": 21867574,
+          "catalogue": {
+            "bytes": 57418,
+            "sha256": "77290e26248cafbef2f0a670401f44debf5dd32b422b22ca64bb778b272de274"
+          },
+          "cpu_seconds": 66.27253244100001,
+          "incidences": 8126,
+          "n": 8,
+          "owners": 512,
+          "sha256": "3ab3740168485464b0009f20710698b293168b4dcf96682195ef361f239ae741",
+          "wall_seconds": 66.61593909500516
+        },
+        {
+          "bytes": 10756774,
+          "catalogue": {
+            "bytes": 29360944,
+            "sha256": "c55bf3ab5e1a267a7695cdbbf6e58f65e198e101f5d8c2a74a15ec78986a6cfa"
+          },
+          "cpu_seconds": 31.688415836999994,
+          "incidences": 4153,
+          "n": 64,
+          "owners": 264,
+          "sha256": "fb0f046933e9206233359f328bb3e5e7f5fbce4dfc086dedf420fed2b537cc22",
+          "wall_seconds": 31.856229946992244
+        }
+      ],
+      "mode": "baseline",
+      "source": {
+        "bytes": 16074,
+        "sha256": "06fe8035a84056bb3bcea4fdfff368c1e133607727e2904a3e0d71b209fc2ce7"
+      }
+    }
+  ]
+}

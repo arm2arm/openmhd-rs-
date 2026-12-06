@@ -1,0 +1,27 @@
+{
+  "archive": {
+    "bytes": 3252,
+    "sha256": "5bfb62b697591971ba070ac2bd7dd5b3b6185e469a9dcbb896c8bf2073ac94f2"
+  },
+  "exit_code": 0,
+  "job": "947",
+  "same_reference_words": true,
+  "source_after": {
+    "bytes": 16665,
+    "sha256": "8d7e72cbdf48754769ce29de44a12fcf114749fb2a87a8d232751d4e9ed4c501"
+  },
+  "source_before": {
+    "bytes": 16074,
+    "sha256": "06fe8035a84056bb3bcea4fdfff368c1e133607727e2904a3e0d71b209fc2ce7"
+  },
+  "status": "COMPLETED",
+  "tests_per_build": 9,
+  "verification": {
+    "bytes": 5969,
+    "sha256": "348fbcaeb080a94b26bc1756ef50ca8071b343dfdd61458c3e11be7df7a14e47"
+  },
+  "verified_exact_cells": {
+    "n64_sample": 264,
+    "n8": 512
+  }
+}

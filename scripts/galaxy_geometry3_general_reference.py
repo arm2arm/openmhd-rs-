@@ -104,15 +104,26 @@ def polygon(indices, vertices, n):
     return loop
 
 
-def active_supports(planes, point):
-    numerator, denominator = point
+def _plane_slacks(planes, point):
+    (x, y, z), denominator = point
+    slacks = []
+    for plane in planes:
+        nx, ny, nz = plane['n']
+        slacks.append(plane['h'] * denominator - (nx*x + ny*y + nz*z))
+    return slacks
+
+
+def _zero_slack_supports(slacks):
     active = []
-    for k, plane in enumerate(planes):
-        slack = plane['h'] * denominator - dot(plane['n'], numerator)
+    for k, slack in enumerate(slacks):
         need(slack >= 0, 'Proposed reference vertex violates an exact input halfspace')
         if slack == 0:
             active.append(k)
     return active
+
+
+def active_supports(planes, point):
+    return _zero_slack_supports(_plane_slacks(planes, point))
 
 
 def support_basis(planes, active):
@@ -128,13 +139,18 @@ def support_basis(planes, active):
 
 def edge_endpoint(planes, point, direction):
     """Next exact support from a feasible point along a feasible, nonzero direction."""
+    return _edge_endpoint_with_slacks(planes, point, direction, _plane_slacks(planes, point))
+
+
+def _edge_endpoint_with_slacks(planes, point, direction, slacks):
     numerator, denominator = point
+    x, y, z = direction
     best = None
-    for plane in planes:
-        slope = dot(plane['n'], direction)
+    for plane, slack in zip(planes, slacks):
+        nx, ny, nz = plane['n']
+        slope = nx*x + ny*y + nz*z
         if slope <= 0:
             continue
-        slack = plane['h'] * denominator - dot(plane['n'], numerator)
         need(slack > 0, 'Edge direction leaves an active halfspace')
         if best is None or slack * best[1] < best[0] * slope:
             best = (slack, slope)
@@ -152,7 +168,8 @@ def exact_vertices(planes):
     # supports adds an independent support. Three steps suffice in 3D.
     point = ((0, 0, 0), 1)
     for _ in range(3):
-        basis = support_basis(planes, active_supports(planes, point))
+        slacks = _plane_slacks(planes, point)
+        basis = support_basis(planes, _zero_slack_supports(slacks))
         if len(basis) == 3:
             break
         if len(basis) == 0:
@@ -163,13 +180,15 @@ def exact_vertices(planes):
             direction = cross(normal, axis)
         else:
             direction = cross(planes[basis[0]]['n'], planes[basis[1]]['n'])
-        point = edge_endpoint(planes, point, direction)
+        point = _edge_endpoint_with_slacks(planes, point, direction, slacks)
 
     pending = [point]
     seen = {point}
     while pending:
         point = pending.pop()
-        active = active_supports(planes, point)
+        # All of this vertex's outgoing edges share the same exact slacks.
+        slacks = _plane_slacks(planes, point)
+        active = _zero_slack_supports(slacks)
         basis = support_basis(planes, active)
         need(len(basis) == 3 and intersection(planes, basis) == point, 'Exact rank-three vertex certificate')
         yield point, basis
@@ -186,7 +205,7 @@ def exact_vertices(planes):
         for v in sorted(directions):
             if any(dot(planes[i]['n'], v) > 0 for i in active):
                 continue
-            neighbour = edge_endpoint(planes, point, v)
+            neighbour = _edge_endpoint_with_slacks(planes, point, v, slacks)
             if neighbour not in seen:
                 seen.add(neighbour)
                 # Euler's identity and degree >= 3 imply V <= 2F - 4.
