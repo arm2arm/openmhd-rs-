@@ -509,7 +509,7 @@ def review(inputs, outputs, workers, *, observe_cell=None):
 NEWTON_PERIOD_SCHEMA = "m2c-newton-full-period-wave-v1"
 
 
-def newton_period_id(origin):
+def newton_period_ids(origin):
     digests = ("input_manifest_sha256", "native_stdout_sha256", "review_sha256")
     for field in digests:
         digest = origin[field]
@@ -517,18 +517,24 @@ def newton_period_id(origin):
                 and all(c in "0123456789abcdef" for c in digest),
                 "invalid Newton period " + field)
     if origin["kind"] == "login":
-        return "newton-login:" + origin["native_stdout_sha256"]
-    require(origin["kind"] == "slurm", "unknown Newton period execution kind")
-    native, reviewer = origin["native_job_id"], origin["review_job_id"]
-    for job in (native, reviewer):
+        return ["newton-login:" + origin["native_stdout_sha256"]]
+    if origin["kind"] == "slurm":
+        native = [origin["native_job_id"]]
+    else:
+        require(origin["kind"] == "slurm-chain", "unknown Newton period execution kind")
+        native = origin["native_job_ids"]
+        require(type(native) is list and len(native) >= 2, "ordered Newton Slurm segment jobs")
+    reviewer = origin["review_job_id"]
+    for job in (*native, reviewer):
         require(type(job) is str and job.isascii() and job.isdecimal()
                 and job[0] != "0", "invalid Newton Slurm job identity")
-    require(native != reviewer, "Newton native period and independent review share a job")
-    return "newton-slurm:" + native
+    require(reviewer not in native, "Newton native period and independent review share a job")
+    require(len(native) == len(set(native)), "duplicate Newton Slurm segment jobs")
+    return ["newton-slurm:" + job for job in native]
 
 
 def newton_period(case, science, origin):
-    newton_period_id(origin)
+    newton_period_ids(origin)
     return dict(schema=NEWTON_PERIOD_SCHEMA, case=case, origin=origin, **science)
 
 
@@ -539,8 +545,32 @@ def read_newton_period(case_file, review_file, input_manifest, origin_file):
             and sha(input_manifest.read_bytes()) == origin["input_manifest_sha256"],
             "Newton period review or inputs differ from the captured receipts")
     reviewed = json.loads(reviewed_bytes)
-    require(reviewed["native"]["stdout_sha256"] == origin["native_stdout_sha256"],
-            "Newton period review names a different native trace")
+    if origin["kind"] == "slurm-chain":
+        require(reviewed["schema"] == "m2c-slurm-rigid-rest32-period-v1"
+                and reviewed["job"] == origin["review_job_id"] and reviewed["passed"] is True,
+                "original independent Newton segmented-period review")
+        chain, assembled = reviewed["chain"], reviewed["assembled"]
+        require([entry["job"] for entry in chain] == origin["native_job_ids"]
+                and len(chain) == assembled["part_count"] == len(assembled["segments"])
+                and assembled["sha256"] == origin["native_stdout_sha256"],
+                "the complete original Newton segment jobs and trace")
+        first, parent, time = 0, "-", 0.
+        for index, (entry, proof) in enumerate(zip(chain, assembled["segments"])):
+            final = index == len(chain) - 1
+            marker = entry["checkpoint"]
+            require({key: proof[key] for key in marker} == marker
+                    and marker["first"] == first and marker["parent"] == parent
+                    and marker["last"] > first and marker["finished"] is final
+                    and time < marker["time"] <= END and (marker["time"] == END) is final,
+                    "continuous Newton restart checkpoint chain")
+            first, parent, time = marker["last"], marker["digest"], marker["time"]
+        require(assembled["final_checkpoint"] == parent
+                and assembled["accepted_steps"] == first == reviewed["physical"]["final"]["step"]
+                and assembled["final_time"] == time == reviewed["physical"]["final"]["time"] == END,
+                "exact independently reviewed Newton chain endpoint")
+    else:
+        require(reviewed["native"]["stdout_sha256"] == origin["native_stdout_sha256"],
+                "Newton period review names a different native trace")
     if "case" in reviewed:
         require(reviewed["case"] == case, "Newton period review names a different case")
         science = reviewed["physical"]
@@ -556,7 +586,7 @@ def read_newton_period(case_file, review_file, input_manifest, origin_file):
 
 def period_workflows(report):
     if report["schema"] == NEWTON_PERIOD_SCHEMA:
-        return [newton_period_id(report["origin"])]
+        return newton_period_ids(report["origin"])
     if report["schema"] == "m2c-full-period-wave-v1":
         return [str(UUID(report["workflow"]))]
     mixed = report["schema"] == "m2c-segmented-full-period-wave-v2"
@@ -610,7 +640,7 @@ def ladder(rows):
     require(all("boost" not in r["case"] for r in rows), "B01 boost comparisons use their own reduction")
     rows=sorted(rows,key=lambda r:r["case"]["n"])
     origins = [period_workflows(row) for row in rows]
-    ids = [uid for chain in origins for uid in chain]
+    ids = [uid.removeprefix("newton-slurm:").removeprefix("slurm/") for chain in origins for uid in chain]
     require([r["case"]["n"] for r in rows]==[8,16,32,64] and len(set(ids))==len(ids),
             "four distinct original resolutions and native workflows")
     def family(r):
@@ -659,9 +689,11 @@ def ladder(rows):
         schema, provenance = "m2c-full-period-wave-ladder-v2", {"native_workflows": origins}
     else:
         schema, provenance = "m2c-full-period-wave-ladder-v1", {"workflows": [r["workflow"] for r in rows]}
+    builds = [r["case"].get("build") if r["schema"] == NEWTON_PERIOD_SCHEMA and r["origin"]["kind"] != "login"
+              else r["case"]["build"] for r in rows]
     return dict(schema=schema,wave=expected[0],mesh=expected[1],motion=expected[2],cap_per_axis=expected[3],
                 **provenance, **({"frame": expected[7]} if expected[7] is not None else {}),
-                native_builds=[r["case"]["build"] for r in rows], source=rows[0]["case"]["source"],binary=rows[0]["case"]["binary"],
+                native_builds=builds, source=rows[0]["case"]["source"],binary=rows[0]["case"]["binary"],
                 resolutions=[8,16,32,64],B_L1_over_amplitude=errors,finest_three_order=slope,
                 slope_standard_error=uncertainty,checks=checks,passed=all(checks.values()),**profile)
 

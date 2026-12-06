@@ -24,7 +24,7 @@ from evolution_segments import invocation
 from jitter_geometry import FixedCartesianCover, PeriodicCover, cycle
 from oblique_wave import AMPLITUDE, END, E1, E2, GAMMA, GUIDE, point
 from review_evolution import (check_motion, compare_cell, header, initial_scales, ladder, measure, newton_period,
-                              phase_rotation, rotated_mean, verify_uploads)
+                              period_workflows, phase_rotation, read_newton_period, rotated_mean, verify_uploads)
 
 
 OWNER = f"{73:016x}{0:016x}"
@@ -335,7 +335,9 @@ class WaveEvolutionTests(unittest.TestCase):
         old = reports()
         prior = ladder(old)
         rows = [newton_report(row, slurm=(i >= 2)) for i, row in enumerate(old)]
+        del rows[-1]["case"]["build"]
         fit = ladder(rows[::-1])
+        self.assertIsNone(fit["native_builds"][-1])
         self.assertEqual(fit["schema"], "m2c-full-period-wave-ladder-v3")
         self.assertEqual(fit["checks"], prior["checks"])
         self.assertEqual(fit["B_L1_over_amplitude"], prior["B_L1_over_amplitude"])
@@ -360,6 +362,45 @@ class WaveEvolutionTests(unittest.TestCase):
         rows[-1]["origin"]["native_stdout_sha256"] = rows[-2]["origin"]["native_stdout_sha256"]
         with self.assertRaisesRegex(ValueError, "four distinct"):
             ladder(rows)
+
+    def test_newton_segmented_period_binds_all_native_jobs_and_parent_checkpoints(self):
+        rows, _ = linked_reports()
+        linked = rows[1]
+        case = linked["case"].copy()
+        del case["build"]
+        science = {k: linked[k] for k in ("initial", "final", "heun_stages", "extrema", "checks", "passed")}
+        assembled = dict(linked["assembled"], sha256="d"*64)
+        origin = dict(kind="slurm-chain", native_job_ids=["730", "732"], review_job_id="734",
+                      native_stdout_sha256=assembled["sha256"])
+        chain = [dict(job=job, checkpoint=marker.copy())
+                 for job, marker in zip(origin["native_job_ids"], assembled["segments"])]
+        review = dict(schema="m2c-slurm-rigid-rest32-period-v1", case=case, job="734", chain=chain,
+                      physical=science, assembled=assembled, passed=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            case_file, inputs, captured, origin_file = (directory / name for name in
+                                                        ("case.json", "inputs.sha256", "review.json", "origin.json"))
+            case_file.write_text(json.dumps(case))
+            inputs.write_text("original manifest")
+            origin["input_manifest_sha256"] = hashlib.sha256(inputs.read_bytes()).hexdigest()
+
+            def period():
+                captured.write_text(json.dumps(review))
+                origin["review_sha256"] = hashlib.sha256(captured.read_bytes()).hexdigest()
+                origin_file.write_text(json.dumps(origin))
+                return read_newton_period(case_file, captured, inputs, origin_file)
+
+            report = period()
+            self.assertEqual(period_workflows(report), ["newton-slurm:730", "newton-slurm:732"])
+            cohort = list(rows)
+            cohort[1] = report
+            self.assertTrue(ladder(cohort)["passed"])
+            report["origin"]["native_job_ids"][-1] = "730"
+            with self.assertRaisesRegex(ValueError, "duplicate Newton"):
+                period_workflows(report)
+            chain[-1]["checkpoint"]["parent"] = "0"*64
+            with self.assertRaisesRegex(ValueError, "continuous Newton restart checkpoint chain"):
+                period()
 
     def test_residual_segment_commands_distinguish_the_mesh_scaled_profile(self):
         previous = dict(workflow=str(UUID(int=47)), step=47, bytes=123, sha256="a"*64)

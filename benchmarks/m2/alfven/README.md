@@ -1015,6 +1015,10 @@ rest-frame commands reject each other's checkpoints before a step.
 The segment reducer checks continuous stage times and exact parent
 checkpoint hashes. The known $8^3$ jittered case uses a 47-step split
 at cap $T/128$ for comparison with the uninterrupted raw stream.
+The Newton ladder reader retains each native allocation in a completed
+checkpoint chain. It checks the ordered checkpoint links against the
+independent period review and uses the executable digest and source
+revision for the same-build check across resolutions.
 
 Both the sampled and projected rest-frame profiles reproduced all 128
 accepted steps and the final checkpoint byte for byte after the split.
