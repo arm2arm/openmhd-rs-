@@ -984,7 +984,8 @@ finer results.
 ### Evolving a rigid mesh in its rest frame
 
 The opt-in `--rigid-rest-frame` option applies a uniform Galilean
-transformation to a mesh-scaled full-period run. All catalog generators
+transformation to a mesh-scaled full-period run or checkpoint segment.
+All catalog generators
 must have the same nonzero velocity $w$. The run keeps their original
 positions and transforms the gas, generator and reference velocities
 by $-w$. The stored gas mass $m$, momentum $p$ and energy $E$ obey
@@ -1000,6 +1001,20 @@ The stationary generators let the existing stationary geometry path
 reuse its geometry and curl operators at both Heun stages. The output
 identifies the frame, and the reducer requires the same frame at all
 four spatial resolutions.
+
+Use the same frame option on every segment of a checkpointed run.
+
+```sh
+m2c-alfven --rigid-rest-frame evolve-projected-initial-segment-v1 standing catalog.txt 4 128 47 first.bin
+m2c-alfven --rigid-rest-frame resume-projected-initial-segment-v1 standing catalog.txt 4 128 81 first.bin final.bin
+```
+
+The rest-frame checkpoint tag joins the catalog bytes, cap, wave and
+induction profile in the case identity. The laboratory-frame and
+rest-frame commands reject each other's checkpoints before a step.
+The segment reducer checks continuous stage times and exact parent
+checkpoint hashes. The known $8^3$ jittered case uses a 47-step split
+at cap $T/128$ for comparison with the uninterrupted raw stream.
 
 Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
 same build and registered rigid catalog. Both use projected initial

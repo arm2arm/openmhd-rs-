@@ -5,28 +5,40 @@ from pathlib import Path
 import re
 from uuid import UUID
 
-from evolution_inputs import RESIDUAL_SEGMENT_MODES, require, sha, verify_selection
+from evolution_inputs import (
+    RESIDUAL_SEGMENT_MODES, RIGID_REST_OPTION, RIGID_REST_PROFILES,
+    boost_velocity, require, sha, verify_selection,
+)
 
 
 def invocation(case, request):
     profile = case["face_reconstruction"]
-    require(profile in RESIDUAL_SEGMENT_MODES and "boost" not in case and "frame" not in case,
-            "registered unboosted residual wave")
+    require(profile in RESIDUAL_SEGMENT_MODES and "boost" not in case,
+            "registered residual wave without a B01 boost")
+    command = case["args"]
+    prefix = []
+    if "frame" in case:
+        boost_velocity(case)
+        require(profile in RIGID_REST_PROFILES and command[:2] == [RIGID_REST_OPTION, "evolve-" + profile],
+                "registered mesh rest-frame segment command")
+        prefix = [RIGID_REST_OPTION]
+    else:
+        require(command[:1] != [RIGID_REST_OPTION], "mesh rest-frame command requires its case identity")
     require(set(request) == {"steps", "seconds", "previous"}
             and type(request["steps"]) is int and request["steps"] > 0
             and type(request["seconds"]) is int and 0 < request["seconds"] <= case["seconds"],
             "positive segment length and bounded wait")
     previous = request["previous"]
-    args = [*case["args"][1:], str(request["steps"])]
+    args = [*command[len(prefix)+1:], str(request["steps"])]
     segment = RESIDUAL_SEGMENT_MODES[profile]
     if previous is None:
-        return [f"evolve-{segment}", *args, "checkpoint.bin"]
+        return [*prefix, f"evolve-{segment}", *args, "checkpoint.bin"]
     require(set(previous) == {"workflow", "step", "bytes", "sha256"}
             and str(UUID(previous["workflow"])) == previous["workflow"]
             and type(previous["step"]) is int and previous["step"] > 0
             and type(previous["bytes"]) is int and previous["bytes"] > 0
             and re.fullmatch(r"[0-9a-f]{64}", previous["sha256"]), "previous accepted checkpoint identity")
-    return [f"resume-{segment}", *args, "previous.bin", "checkpoint.bin"]
+    return [*prefix, f"resume-{segment}", *args, "previous.bin", "checkpoint.bin"]
 
 
 def verify_previous(directory, previous):

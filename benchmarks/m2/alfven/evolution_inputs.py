@@ -36,6 +36,7 @@ BOOST_MODE = "evolve-compact-cell-averages-boost-v1"
 RIGID_VELOCITY = (2., -1., 0.5)
 RIGID_REST_FRAME = "rigid-mesh-rest-v1"
 RIGID_REST_OPTION = "--rigid-rest-frame"
+RIGID_REST_PROFILES = (COMPACT_MESH_SCALED_RESIDUAL, COMPACT_PROJECTED_INITIAL)
 DOMAIN = b"domain periodic 0 0 0 1 1 1\n"
 ZERO_TAIL = b" 0 0 0 0\n"
 
@@ -193,8 +194,7 @@ def verify_selection(case, catalog, witness, index):
     profile = evolution_profile(case)
     if "frame" in case:
         boost_velocity(case)
-        require(profile in (COMPACT_MESH_SCALED_RESIDUAL, COMPACT_PROJECTED_INITIAL),
-                "mesh rest frame requires a mesh-scaled full period")
+        require(profile in RIGID_REST_PROFILES, "mesh rest frame requires a mesh-scaled full period")
         for selection in allowed:
             selection["args"][0] = "evolve-" + profile
             selection["args"].insert(0, RIGID_REST_OPTION)

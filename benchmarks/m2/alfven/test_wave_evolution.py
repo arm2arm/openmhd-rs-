@@ -18,7 +18,8 @@ from uuid import UUID
 import galaxy_geometry3_general_reference as exact
 from evolution_inputs import (BLENDED_CELL_AVERAGES, COMPACT_CELL_AVERAGES, COMPACT_MESH_SCALED_RESIDUAL,
                               COMPACT_PROJECTED_INITIAL, COMPACT_RESIDUAL_CORRECTION,
-                              LOW_DISSIPATION_POINT, QUADRATIC_CELL_AVERAGES, WIDE_CENTER_COMPACT_JUMP)
+                              LOW_DISSIPATION_POINT, QUADRATIC_CELL_AVERAGES, RIGID_REST_FRAME,
+                              RIGID_REST_OPTION, WIDE_CENTER_COMPACT_JUMP)
 from evolution_segments import invocation
 from jitter_geometry import FixedCartesianCover, PeriodicCover, cycle
 from oblique_wave import AMPLITUDE, END, E1, E2, GAMMA, GUIDE, point
@@ -378,6 +379,37 @@ class WaveEvolutionTests(unittest.TestCase):
         for row in rows:
             row["case"]["face_reconstruction"] = COMPACT_MESH_SCALED_RESIDUAL
         self.assertTrue(ladder(rows)["passed"])
+
+    def test_mesh_rest_frame_is_kept_on_initial_and_resumed_segments(self):
+        from slurm_residual_segments import slurm_invocation
+
+        previous = dict(workflow=str(UUID(int=47)), step=47, bytes=123, sha256="a"*64)
+        slurm = dict(slurm=dict(array_id="228", task=0, job_id="229"),
+                     step=47, bytes=123, sha256="a"*64)
+        for profile, stem in (
+            (COMPACT_MESH_SCALED_RESIDUAL, "mesh-scaled-residual-segment-v1"),
+            (COMPACT_PROJECTED_INITIAL, "projected-initial-segment-v1"),
+        ):
+            with self.subTest(profile=profile):
+                args = ["standing", "catalog.txt", "4", "128"]
+                case = dict(frame=RIGID_REST_FRAME, motion="rigid", seconds=100,
+                            args=[RIGID_REST_OPTION, "evolve-" + profile, *args], face_reconstruction=profile)
+                request = dict(steps=81, seconds=90, previous=None)
+                self.assertEqual(invocation(case, request),
+                                 [RIGID_REST_OPTION, "evolve-" + stem, *args, "81", "checkpoint.bin"])
+                resume = [RIGID_REST_OPTION, "resume-" + stem, *args, "81", "previous.bin", "checkpoint.bin"]
+                self.assertEqual(invocation(case, dict(request, previous=previous)), resume)
+                self.assertEqual(slurm_invocation(case, dict(request, previous=slurm)), resume)
+
+                self.assertRaisesRegex(ValueError, "registered rigid mesh rest frame",
+                                       invocation, dict(case, motion="deforming"), request)
+                self.assertRaisesRegex(ValueError, "registered mesh rest-frame segment command",
+                                       invocation, dict(case, args=case["args"][1:]), request)
+                self.assertRaisesRegex(ValueError, "registered mesh rest-frame segment command",
+                                       invocation, dict(case, face_reconstruction=COMPACT_RESIDUAL_CORRECTION), request)
+                del case["frame"]
+                self.assertRaisesRegex(ValueError, "mesh rest-frame command requires",
+                                       invocation, case, request)
 
     def test_projected_initial_review_checks_the_original_analytic_reference(self):
         rows = cube_stream("fixed")

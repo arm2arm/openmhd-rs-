@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import shlex
 
-from evolution_inputs import require, sha, verify_selection
+from evolution_inputs import RIGID_REST_OPTION, require, sha, verify_selection
 from evolution_segments import invocation, verify_previous
 
 
@@ -30,8 +30,10 @@ def slurm_invocation(case, request):
             and re.fullmatch(r"[0-9a-f]{64}", previous["sha256"]), "previous Slurm checkpoint identity")
     slurm_identity(previous["slurm"])
     args = invocation(case, dict(request, previous=None))
-    mode = args[0].removeprefix("evolve-")
-    return [f"resume-{mode}", *args[1:-1], "previous.bin", args[-1]]
+    mode_index = int(args[0] == RIGID_REST_OPTION)
+    args[mode_index] = "resume-" + args[mode_index].removeprefix("evolve-")
+    args.insert(-1, "previous.bin")
+    return args
 
 
 def file_pin(path):
