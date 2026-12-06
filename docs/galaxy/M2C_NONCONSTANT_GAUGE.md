@@ -125,3 +125,38 @@ and $4.94\times10^{-16}$ in the saved potential and cleaning scalar.
 The corrected reducer applies the registered tolerances to the
 complete retained cohort.
 [Initial-data gate and retained small-run outputs](../../tests/reference/m2c_nonconstant_gauge/quarter-timestep-20261206/initial-and-small-native-evidence.json) · [Independent symbol calculation](../../tests/reference/m2c_nonconstant_gauge/quarter-timestep-20261206/cubic-reference-correction.json).
+
+## Completed product-grid diagnostics
+
+All eight native solvers completed the quarter-timestep campaign. The
+launcher failed after each solver exit when it tried to hash an in-memory
+initial snapshot as a file. Audit 988 verified all eight original raw
+outputs and the independently retained initial bytes. Its reduction
+stopped at the exact auxiliary-origin comparison. Review 989 then found
+the expected absence of that completed reduction. Review 997 measured
+the remaining gates on the same bytes and retained the failed exact
+origin criterion.
+[Complete input and original failure receipts](../../tests/reference/m2c_nonconstant_gauge/quarter-timestep-20261206/complete-frame-input-evidence.json).
+
+| Deforming grid | Initial relative $L_1$ field difference | Final relative $L_1$ field difference | Lifted auxiliary-origin difference |
+| --- | --- | --- | --- |
+| $8^3$ | 1.628% | 1.561% | $7.32\times10^{-11}$ |
+| $16^3$ | 0.271% | 0.291% | $1.66\times10^{-12}$ |
+| $32^3$ | 0.0391% | 0.0603% | $5.97\times10^{-14}$ |
+
+Both spatial ladders passed the 1.8 order and 2% finest-error limits.
+The initial and final fitted orders were 2.689 and 2.348. Every run
+passed conservation, mean field, geometric conservation, projection
+and positivity. The comoving pair passed the quadratic cleaning
+comparison and its maximum magnetic difference was $1.93\times10^{-16}$
+of the guide field. The constant offset matched exactly in all four
+pairs. The three deforming pairs had different final auxiliary
+origins and the original combined verdict remains failed.
+[Independent reduction and complete archive identities](../../tests/reference/m2c_nonconstant_gauge/quarter-timestep-20261206/complete-frame-diagnostics.json) · [Archive receipt](../../tests/reference/m2c_nonconstant_gauge/quarter-timestep-20261206/complete-frame-archive.json).
+
+The periodic S9 origin advances with the volume-weighted gas velocity.
+Equal conserved momentum and prescribed generator motion can coexist
+with different volume-weighted velocities. An S9 qualification
+requires evidence of both origin updates on the actual old and
+predictor states, including winding at the periodic seam.
+[Periodic auxiliary stage rules](MOVING_MHD_STAGE_SPEC.md#5-auxiliary-stages-origins-and-caches).

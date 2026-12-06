@@ -2273,14 +2273,21 @@ recorded mean-field difference in both comparisons. Jobs 949–951
 continue from those three verified checkpoints.
 [Standing-window comparisons and seventh-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-standing-windows5-6-20261206/verification.json)
 
-Slurm controller 956 waits for the three original seventh-window jobs
+Slurm controller 956 used the three original seventh-window jobs
 949–951. The previous controller 952 is held. A rehearsal from the
 sixth window reproduced both accepted boost comparisons and verified the
 original executable, catalog, checkpoints and reader bytes for every
-frame. After the seventh-window comparisons pass, controller 956 can
-release window eight with four Rust solver threads and eight independent
-review workers per frame.
+frame.
 [Successful rehearsal, controller source and Slurm receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-standing-review8-handoff-20261206/verification.json)
+
+Both seventh-window standing boost comparisons passed through $7T/128$.
+Every frame accepted 257 intervals. Across 1,542 predictor and
+corrector stages, the highest true projection residual was
+$5.35\times10^{-12}$ against $10^{-11}$. The largest normalized $L_1$
+difference was $1.55\times10^{-12}$ against $10^{-8}$. Controller 956
+released jobs 992–994 for window eight with four Rust solver threads and
+eight independent review workers per frame.
+[Standing-window comparison and eighth-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-standing-window7-20261206/verification.json)
 
 The seventh and eighth strict travelling windows passed both boost
 comparisons through $8T/128$. Each of the six frame runs accepted

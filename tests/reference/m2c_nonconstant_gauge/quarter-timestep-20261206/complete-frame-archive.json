@@ -1,0 +1,73 @@
+{
+  "archive": {
+    "bytes": 9153,
+    "sha256": "c40eb703d4f0058c820730709f8bd6c445130c897938a25459b2b3787c404ddf"
+  },
+  "field_passed": true,
+  "members": {
+    "dispatch.json": {
+      "bytes": 310,
+      "sha256": "aaf55908169ec1a854273427ae075959eaa0c40e130ee39bc6c57a89800ac3f4"
+    },
+    "input-evidence.json": {
+      "bytes": 5610,
+      "sha256": "9be856de2ef332cd66547d1ae539d63db052f86562a17eaf4c8b96066a1402ce"
+    },
+    "inputs.sha256": {
+      "bytes": 495,
+      "sha256": "4c33604e62ce6e5197f858fe3646bf606128b379e8177d6ac68807246408fc2f"
+    },
+    "read_only_audit.json": {
+      "bytes": 5273,
+      "sha256": "db232cf84d9da5930e7146d8c8d65d8797b4ee4965c4176a8a45dddafea47b6d"
+    },
+    "receipts/openmhd-m2c-gauge-q4-frame-diagnostics.held.json": {
+      "bytes": 2513,
+      "sha256": "205f0cfed5b31b2890c52d00fc57088dc74edb1bfe7054c42f0381d487adfda2"
+    },
+    "receipts/openmhd-m2c-gauge-q4-frame-diagnostics.intent.json": {
+      "bytes": 1168,
+      "sha256": "0ae8385a5d66c1b2cc0fd650dc4518c4c194f2066fecff302bbc72bdd6f8fdf3"
+    },
+    "receipts/openmhd-m2c-gauge-q4-frame-diagnostics.release-intent.json": {
+      "bytes": 19,
+      "sha256": "96bf7cbc2409407104c796e84a6eae1f799a5deabb5d8f92e2c815180b79c0fc"
+    },
+    "receipts/openmhd-m2c-gauge-q4-frame-diagnostics.released.json": {
+      "bytes": 70,
+      "sha256": "4c84754766d802275b8a86226f73434fc581d6dd1c348e611b1d480a55343f4c"
+    },
+    "receipts/openmhd-m2c-gauge-q4-frame-diagnostics.submit.json": {
+      "bytes": 75,
+      "sha256": "0966c234d4c5d82ef6e8aeb1f0468c277796a53176982900446389a0067efbac"
+    },
+    "receipts/review.stored.sbatch": {
+      "bytes": 286,
+      "sha256": "19b0175df0b15cfc9d84f484358a60a611cffc74bdbb362f9678063d6f6fa03f"
+    },
+    "slurm-988.err": {
+      "bytes": 1044,
+      "sha256": "d5b78fe348014dfb560274b2f04a88c90731c889c396656ceec39c15d3bed93e"
+    },
+    "slurm-989.err": {
+      "bytes": 1020,
+      "sha256": "1f06172af8b641b5e7b2755b7a609b4108f82527b95e4e754987728247a3f8a4"
+    },
+    "slurm-997.err": {
+      "bytes": 85,
+      "sha256": "5469d99d84ab88eb0e21055159307f9be8b1f940c7152425b259f35d9c505934"
+    },
+    "slurm-997.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verification.json": {
+      "bytes": 20690,
+      "sha256": "866904c2d2c1a1738450445dc1c26fe8cb4093f9c44be6a59a3ad7ca0d8bfcec"
+    }
+  },
+  "old_origin_rule_passed": false,
+  "original_native_rerun": false,
+  "physical_passed": true,
+  "strict_verdict": false
+}

@@ -1,0 +1,729 @@
+{
+  "cases": {
+    "comoving-n8": {
+      "control": {
+        "divergence_rms": {
+          "final": [
+            0.0,
+            5.768888059150692e-16,
+            5.768888059150692e-16
+          ],
+          "initial": [
+            0.0,
+            5.768888059150692e-16,
+            5.768888059150692e-16
+          ]
+        },
+        "gas_budget": 0.0,
+        "maximum_gcl": 0.0,
+        "maximum_projection_residual": 0.0,
+        "minimum_density": 1.0,
+        "minimum_pressure": 1.0,
+        "minimum_reported_timestep_limit": 0.0027029330100730928,
+        "passed": true,
+        "stage_mean_error": 1.7306664177452074e-15
+      },
+      "gauge": {
+        "auxiliary_frame": {
+          "constant_offset_equal": true,
+          "control": {
+            "constant_offset": [
+              0.006765823467065926,
+              -0.011276372445109874,
+              0.004510548978043954
+            ],
+            "position": [
+              0.03125,
+              0.015625,
+              0.9921875
+            ],
+            "winding": [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          },
+          "gradient": {
+            "constant_offset": [
+              0.006765823467065926,
+              -0.011276372445109874,
+              0.004510548978043954
+            ],
+            "position": [
+              0.03125,
+              0.015625,
+              0.9921875
+            ],
+            "winding": [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          },
+          "lifted_origin_difference": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "lifted_origin_distance": 0.0,
+          "origin_identical": true
+        },
+        "control_field_error": 0.0,
+        "cubic_passed": true,
+        "field_difference": {
+          "final": {
+            "relative_B_L1": 4.51442489703186e-17,
+            "relative_B_max": 1.9229626863835638e-16
+          },
+          "initial": {
+            "relative_B_L1": 6.113303428039306e-17,
+            "relative_B_max": 1.9229626863835638e-16
+          }
+        },
+        "final_phi_amplitude": 0.005287309426676841,
+        "initial_normalized_A_error": 1.9229626863835638e-16,
+        "modal_reference": {
+          "a": 0.014947697004949556,
+          "normalized_A_error": 5.768888059150692e-16,
+          "normalized_phi_error": 4.944856577691647e-16,
+          "phi": -0.005722942483967459
+        }
+      },
+      "gradient": {
+        "divergence_rms": {
+          "final": [
+            1.5944364291470355e-16,
+            6.212538618432903e-16,
+            6.212538618432903e-16
+          ],
+          "initial": [
+            1.7053311162424512e-16,
+            6.353541660708338e-16,
+            6.353541660708338e-16
+          ]
+        },
+        "gas_budget": 0.0,
+        "maximum_gcl": 0.0,
+        "maximum_projection_residual": 9.987581535513344e-12,
+        "minimum_density": 1.0,
+        "minimum_pressure": 1.0,
+        "minimum_reported_timestep_limit": 0.0027029330100730928,
+        "passed": true,
+        "stage_mean_error": 1.7306664177452074e-15
+      },
+      "native": [
+        {
+          "args": [
+            "gauge-control",
+            "comoving",
+            "32",
+            "0",
+            "8",
+            "2"
+          ],
+          "build_job": "965",
+          "case": [
+            "comoving",
+            8,
+            "control"
+          ],
+          "executable": {
+            "bytes": 5193336,
+            "sha256": "c4a0333d96ec8ce46a68f30b59c5c48d5a8a7ac985815b8abcf16b88c3e54b3d"
+          },
+          "job": "978",
+          "purpose": "evolve",
+          "returncode": 0,
+          "revision": "414810fb63356fe01bc5bcf494a17cc8b29663fa",
+          "seconds": 4.097936954000033,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 1074868,
+            "sha256": "14abe6a8b3e278d9ff5954e4a8201d656d172cf8a0082755cc78a31ec50cb9c7"
+          }
+        },
+        {
+          "args": [
+            "gauge-gradient",
+            "comoving",
+            "32",
+            "0",
+            "8",
+            "2"
+          ],
+          "build_job": "965",
+          "case": [
+            "comoving",
+            8,
+            "gradient"
+          ],
+          "executable": {
+            "bytes": 5193336,
+            "sha256": "c4a0333d96ec8ce46a68f30b59c5c48d5a8a7ac985815b8abcf16b88c3e54b3d"
+          },
+          "job": "979",
+          "purpose": "evolve",
+          "returncode": 0,
+          "revision": "414810fb63356fe01bc5bcf494a17cc8b29663fa",
+          "seconds": 4.3925425769994035,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 1083715,
+            "sha256": "df8186db9280173fe8ecbd96e47f4ef8352968c0d1aabf141ceb9bf02a87cc58"
+          }
+        }
+      ]
+    },
+    "deforming-n16": {
+      "control": {
+        "divergence_rms": {
+          "final": [
+            3.356242675844593e-17,
+            7.744966539621206e-16,
+            7.744966539621206e-16
+          ],
+          "initial": [
+            0.0,
+            1.1582155566595958e-15,
+            1.1582155566595958e-15
+          ]
+        },
+        "gas_budget": 0.0,
+        "maximum_gcl": 6.775173951119221e-18,
+        "maximum_projection_residual": 9.980699986684582e-12,
+        "minimum_density": 1.0,
+        "minimum_pressure": 1.0,
+        "minimum_reported_timestep_limit": 0.0010162394617950596,
+        "passed": true,
+        "stage_mean_error": 1.5575997759706868e-14
+      },
+      "gauge": {
+        "auxiliary_frame": {
+          "constant_offset_equal": true,
+          "control": {
+            "constant_offset": [
+              0.0067658234670659335,
+              -0.01127637244510989,
+              0.00451054897804395
+            ],
+            "position": [
+              0.03125,
+              0.015625,
+              0.9921875
+            ],
+            "winding": [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          },
+          "gradient": {
+            "constant_offset": [
+              0.0067658234670659335,
+              -0.01127637244510989,
+              0.00451054897804395
+            ],
+            "position": [
+              0.03125000000140303,
+              0.01562499999918798,
+              0.9921874999996249
+            ],
+            "winding": [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          },
+          "lifted_origin_difference": [
+            1.4030304695822338e-12,
+            -8.120205896577914e-13,
+            -3.751443600208404e-13
+          ],
+          "lifted_origin_distance": 1.6639126261495153e-12,
+          "origin_identical": false
+        },
+        "control_field_error": 1.1102230246251565e-16,
+        "field_difference": {
+          "final": {
+            "relative_B_L1": 0.0029111944620054914,
+            "relative_B_max": 0.009182898874046707
+          },
+          "initial": {
+            "relative_B_L1": 0.0027085689691556426,
+            "relative_B_max": 0.007560470812759158
+          }
+        },
+        "final_phi_amplitude": 0.009157091045658487,
+        "initial_normalized_A_error": 1.3597399555105182e-16
+      },
+      "gradient": {
+        "divergence_rms": {
+          "final": [
+            0.0006851631973952416,
+            0.0006946447780065596,
+            0.0011897199005744057
+          ],
+          "initial": [
+            0.000346108653899815,
+            0.0002895576997537179,
+            0.0008058618310697199
+          ]
+        },
+        "gas_budget": 0.0,
+        "maximum_gcl": 6.775173951119221e-18,
+        "maximum_projection_residual": 9.791114541268535e-12,
+        "minimum_density": 0.999977685550826,
+        "minimum_pressure": 0.9998630156592261,
+        "minimum_reported_timestep_limit": 0.001016238376014531,
+        "passed": true,
+        "stage_mean_error": 4.397660529140337e-15
+      },
+      "native": [
+        {
+          "args": [
+            "gauge-control",
+            "deforming",
+            "64",
+            "0",
+            "16",
+            "2"
+          ],
+          "build_job": "965",
+          "case": [
+            "deforming",
+            16,
+            "control"
+          ],
+          "executable": {
+            "bytes": 5193336,
+            "sha256": "c4a0333d96ec8ce46a68f30b59c5c48d5a8a7ac985815b8abcf16b88c3e54b3d"
+          },
+          "job": "982",
+          "purpose": "evolve",
+          "returncode": 0,
+          "revision": "414810fb63356fe01bc5bcf494a17cc8b29663fa",
+          "seconds": 88.15519259499706,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 8481357,
+            "sha256": "b55c2addb2116d91eadc826e01f0247e70c57c9025aa18da699857d9c7232b59"
+          }
+        },
+        {
+          "args": [
+            "gauge-gradient",
+            "deforming",
+            "64",
+            "0",
+            "16",
+            "2"
+          ],
+          "build_job": "965",
+          "case": [
+            "deforming",
+            16,
+            "gradient"
+          ],
+          "executable": {
+            "bytes": 5193336,
+            "sha256": "c4a0333d96ec8ce46a68f30b59c5c48d5a8a7ac985815b8abcf16b88c3e54b3d"
+          },
+          "job": "983",
+          "purpose": "evolve",
+          "returncode": 0,
+          "revision": "414810fb63356fe01bc5bcf494a17cc8b29663fa",
+          "seconds": 87.91223300099955,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 8535832,
+            "sha256": "6c5c710945b6068775a28e15300927f4509c376c15d40ba84870f0cda2b95d31"
+          }
+        }
+      ]
+    },
+    "deforming-n32": {
+      "control": {
+        "divergence_rms": {
+          "final": [
+            4.941062946581136e-16,
+            1.849050894675417e-15,
+            1.849050894675417e-15
+          ],
+          "initial": [
+            0.0,
+            2.412675324427523e-15,
+            2.412675324427523e-15
+          ]
+        },
+        "gas_budget": 0.0,
+        "maximum_gcl": 1.3543721919762119e-17,
+        "maximum_projection_residual": 8.513265555762765e-12,
+        "minimum_density": 1.0,
+        "minimum_pressure": 1.0,
+        "minimum_reported_timestep_limit": 0.0005074598351431173,
+        "passed": true,
+        "stage_mean_error": 1.6556708729762485e-13
+      },
+      "gauge": {
+        "auxiliary_frame": {
+          "constant_offset_equal": true,
+          "control": {
+            "constant_offset": [
+              0.006765823467065916,
+              -0.011276372445109909,
+              0.004510548978043939
+            ],
+            "position": [
+              0.03125,
+              0.015625,
+              0.9921875
+            ],
+            "winding": [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          },
+          "gradient": {
+            "constant_offset": [
+              0.006765823467065916,
+              -0.011276372445109909,
+              0.004510548978043939
+            ],
+            "position": [
+              0.0312500000000514,
+              0.01562499999997016,
+              0.9921874999999943
+            ],
+            "winding": [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          },
+          "lifted_origin_difference": [
+            5.140332604014475e-14,
+            -2.9840713233753036e-14,
+            -5.662137425588298e-15
+          ],
+          "lifted_origin_distance": 5.970619644990589e-14,
+          "origin_identical": false
+        },
+        "control_field_error": 1.9229626863835638e-16,
+        "field_difference": {
+          "final": {
+            "relative_B_L1": 0.0006025983192385096,
+            "relative_B_max": 0.0020532917498238116
+          },
+          "initial": {
+            "relative_B_L1": 0.0003912019386204049,
+            "relative_B_max": 0.0011101758165542046
+          }
+        },
+        "final_phi_amplitude": 0.009758805235418371,
+        "initial_normalized_A_error": 1.3597399555105182e-16
+      },
+      "gradient": {
+        "divergence_rms": {
+          "final": [
+            0.00018455582345344913,
+            0.00016486297266397236,
+            0.0002458283999467024
+          ],
+          "initial": [
+            6.419979159521032e-05,
+            5.3126560502089836e-05,
+            7.685319245719216e-05
+          ]
+        },
+        "gas_budget": 0.0,
+        "maximum_gcl": 1.3543721919762119e-17,
+        "maximum_projection_residual": 9.984832608439595e-12,
+        "minimum_density": 0.9999886865657484,
+        "minimum_pressure": 0.9999467055154478,
+        "minimum_reported_timestep_limit": 0.0005074570164336809,
+        "passed": true,
+        "stage_mean_error": 1.2619969143905855e-14
+      },
+      "native": [
+        {
+          "args": [
+            "gauge-control",
+            "deforming",
+            "128",
+            "0",
+            "32",
+            "4"
+          ],
+          "build_job": "965",
+          "case": [
+            "deforming",
+            32,
+            "control"
+          ],
+          "executable": {
+            "bytes": 5193336,
+            "sha256": "c4a0333d96ec8ce46a68f30b59c5c48d5a8a7ac985815b8abcf16b88c3e54b3d"
+          },
+          "job": "984",
+          "purpose": "evolve",
+          "returncode": 0,
+          "revision": "414810fb63356fe01bc5bcf494a17cc8b29663fa",
+          "seconds": 1083.0125238120017,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 67592981,
+            "sha256": "9a348e7500188ac1d1c041253ec4736c32b156b431757fae8ac47be310d600ec"
+          }
+        },
+        {
+          "args": [
+            "gauge-gradient",
+            "deforming",
+            "128",
+            "0",
+            "32",
+            "4"
+          ],
+          "build_job": "965",
+          "case": [
+            "deforming",
+            32,
+            "gradient"
+          ],
+          "executable": {
+            "bytes": 5193336,
+            "sha256": "c4a0333d96ec8ce46a68f30b59c5c48d5a8a7ac985815b8abcf16b88c3e54b3d"
+          },
+          "job": "985",
+          "purpose": "evolve",
+          "returncode": 0,
+          "revision": "414810fb63356fe01bc5bcf494a17cc8b29663fa",
+          "seconds": 1070.579007411994,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 67953610,
+            "sha256": "83c8163cbac77d8d339ba21d37e5bf9ce778fe2992676e8f53aa118374c35f02"
+          }
+        }
+      ]
+    },
+    "deforming-n8": {
+      "control": {
+        "divergence_rms": {
+          "final": [
+            0.0,
+            3.3675941361126203e-16,
+            3.3675941361126203e-16
+          ],
+          "initial": [
+            0.0,
+            5.219239996507556e-16,
+            5.219239996507556e-16
+          ]
+        },
+        "gas_budget": 0.0,
+        "maximum_gcl": 3.703289126887141e-18,
+        "maximum_projection_residual": 9.848240784057878e-12,
+        "minimum_density": 1.0,
+        "minimum_pressure": 1.0,
+        "minimum_reported_timestep_limit": 0.00216049869994612,
+        "passed": true,
+        "stage_mean_error": 3.2690365668520586e-15
+      },
+      "gauge": {
+        "auxiliary_frame": {
+          "constant_offset_equal": true,
+          "control": {
+            "constant_offset": [
+              0.006765823467065926,
+              -0.011276372445109874,
+              0.004510548978043954
+            ],
+            "position": [
+              0.03125,
+              0.015625,
+              0.9921875
+            ],
+            "winding": [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          },
+          "gradient": {
+            "constant_offset": [
+              0.006765823467065926,
+              -0.011276372445109874,
+              0.004510548978043954
+            ],
+            "position": [
+              0.031250000056740494,
+              0.015624999954466852,
+              0.9921874999915925
+            ],
+            "winding": [
+              0.0,
+              0.0,
+              -1.0
+            ]
+          },
+          "lifted_origin_difference": [
+            5.674049424753136e-11,
+            -4.553314843225298e-11,
+            -8.407496920881385e-12
+          ],
+          "lifted_origin_distance": 7.323549206554395e-11,
+          "origin_identical": false
+        },
+        "control_field_error": 0.0,
+        "field_difference": {
+          "final": {
+            "relative_B_L1": 0.015613097209981228,
+            "relative_B_max": 0.02919413790146583
+          },
+          "initial": {
+            "relative_B_L1": 0.0162768599577386,
+            "relative_B_max": 0.03100078427321028
+          }
+        },
+        "final_phi_amplitude": 0.0046839034577935085,
+        "initial_normalized_A_error": 1.3597399555105182e-16
+      },
+      "gradient": {
+        "divergence_rms": {
+          "final": [
+            0.0007390882120628095,
+            0.0035864033667203066,
+            0.004419813090603719
+          ],
+          "initial": [
+            0.0004249277990392815,
+            0.002306264188940159,
+            0.004362777457218294
+          ]
+        },
+        "gas_budget": 0.0,
+        "maximum_gcl": 3.703289126887141e-18,
+        "maximum_projection_residual": 9.838996392057715e-12,
+        "minimum_density": 0.9999410664448729,
+        "minimum_pressure": 0.9996600296173326,
+        "minimum_reported_timestep_limit": 0.002160490975187578,
+        "passed": true,
+        "stage_mean_error": 1.3777505409863061e-15
+      },
+      "native": [
+        {
+          "args": [
+            "gauge-control",
+            "deforming",
+            "32",
+            "0",
+            "8",
+            "2"
+          ],
+          "build_job": "965",
+          "case": [
+            "deforming",
+            8,
+            "control"
+          ],
+          "executable": {
+            "bytes": 5193336,
+            "sha256": "c4a0333d96ec8ce46a68f30b59c5c48d5a8a7ac985815b8abcf16b88c3e54b3d"
+          },
+          "job": "980",
+          "purpose": "evolve",
+          "returncode": 0,
+          "revision": "414810fb63356fe01bc5bcf494a17cc8b29663fa",
+          "seconds": 5.0502343050029594,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 1081625,
+            "sha256": "523fa04c2f85d0c734e6115b91bd2d7c4f907c1f9da377b74045d399ec19d0bf"
+          }
+        },
+        {
+          "args": [
+            "gauge-gradient",
+            "deforming",
+            "32",
+            "0",
+            "8",
+            "2"
+          ],
+          "build_job": "965",
+          "case": [
+            "deforming",
+            8,
+            "gradient"
+          ],
+          "executable": {
+            "bytes": 5193336,
+            "sha256": "c4a0333d96ec8ce46a68f30b59c5c48d5a8a7ac985815b8abcf16b88c3e54b3d"
+          },
+          "job": "981",
+          "purpose": "evolve",
+          "returncode": 0,
+          "revision": "414810fb63356fe01bc5bcf494a17cc8b29663fa",
+          "seconds": 5.597672305011656,
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 1088432,
+            "sha256": "bef8aafe303e25852ba6381f8923da7a95b623f051814bd119a619285e253042"
+          }
+        }
+      ]
+    }
+  },
+  "exact_frame_passed": false,
+  "field_passed": true,
+  "intervals_per_plane": 4,
+  "ladders": {
+    "final": {
+      "errors": [
+        0.015613097209981228,
+        0.0029111944620054914,
+        0.0006025983192385096
+      ],
+      "order": 2.3477081487974014,
+      "passed": true
+    },
+    "initial": {
+      "errors": [
+        0.0162768599577386,
+        0.0027085689691556426,
+        0.0003912019386204049
+      ],
+      "order": 2.6893825398890763,
+      "passed": true
+    }
+  },
+  "passed": false,
+  "physical_passed": true,
+  "schema": "m2c-nonconstant-gauge-product-frame-diagnostics-v1"
+}
