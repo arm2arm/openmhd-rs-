@@ -1135,6 +1135,16 @@ ongoing runs use the diagonal preconditioner.
 [Trial and verification records](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/spatial-block-trial.json) ·
 [Tested experimental patch](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/spatial-block4.patch)
 
+A second trial cached the screen diagonals and formed both scalar
+sums as it updated the residual. Job 836 passed
+formatting, strict Clippy, release build and all six screened-curl
+controls. In job 837, the four matched two-step $16^3$ runs each
+used 5,640 iterations and produced the same scientific trace and
+restart payload. Median Heun time fell from 6.78 to 6.72 seconds.
+The 0.88% reduction fell below the 10% trial threshold for $32^3$.
+[Measured trial and native controls](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/fused-cg-trial.json) ·
+[Tested patch](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/fused-cg.patch)
+
 Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
 same build and registered rigid catalog. Both use projected initial
 cell averages. Each runs in a separate four-CPU, 16 GiB allocation on
