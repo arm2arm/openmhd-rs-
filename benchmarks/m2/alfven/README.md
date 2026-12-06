@@ -1626,6 +1626,13 @@ and operator reuse. The four refined endpoints and their independent
 reviews still determine the convergence result.
 [Coarse periods, calibration and exact checkpoint releases](../../../tests/reference/m2c_oblique_wave/c02-regular-rigid-checkpoint-release-20261206/verification.json)
 
+Both $32^3$ waves completed 513 accepted steps with zero face fallbacks.
+Independent reviews 1059 and 1069 passed the full-period physical
+checks. The final magnetic errors were 5.66% for standing and 10.53%
+for travelling, each lower than at $16^3$. The $64^3$ endpoints are
+required for the finest-grid error and spatial order tests.
+[Full-period physical reviews and verified trace identities](../../../tests/reference/m2c_oblique_wave/c02-regular-rigid-checkpoint-release-20261206/n32-periods.json)
+
 The fixed standing wave on the same $32^3$ catalog also passed its physical
 review at cap $T/1024$. Magnetic errors at $T/512$ and $T/1024$ were
 3.76723% and 3.76740% of the wave amplitude, respectively. Both runs used
