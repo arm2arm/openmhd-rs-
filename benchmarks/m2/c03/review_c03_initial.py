@@ -51,19 +51,21 @@ def expected(name, center, width):
     return (rho, *(rho * u for u in v), gas_energy), (0., 0., az), pressure, magnetic
 
 
-def measure(stream, native):
-    case = native["case"]
-    name, n, threads = case["name"], case["n"], case["threads"]
-    require(name in CASES and n in (8, 16, 32, 64) and threads > 0
-            and case["args"] == [name, str(n), str(threads)]
-            and native["returncode"] == 0 and native["timed_out"] is False, "registered completed initial fixture")
+def initial_model(name):
+    if name == BLAST:
+        oblique = 10 / math.sqrt(2)
+        return GAMMA, 0.02, 10., oblique, 0., oblique
+    require(name == VORTEX, "registered C03 initial model")
+    return GAMMA, 1., 1 / math.sqrt(NORMALIZATION), 0., 0., 0.
+
+
+def read_initial(stream, name, n, threads):
     tag = ["openmhd-c03-cartesian-initial-v1", name, str(n), str(threads), str(n**3)]
     require(stream.line().split() == [word.encode() for word in tag], "same native fixture and mesh")
     model = stream.line().split()
-    mean = (10 / math.sqrt(2), 0., 10 / math.sqrt(2)) if name == BLAST else (0., 0., 0.)
-    scale = 10. if name == BLAST else 1 / math.sqrt(NORMALIZATION)
+    gamma, stop, scale, *mean = initial_model(name)
     require(len(model) == 7 and model[0] == b"MODEL" and maximum(list(map(number, model[1:])),
-            [GAMMA, 0.02 if name == BLAST else 1., scale, *mean]) <= LOCAL_LIMIT, "initial EOS, target and mean field")
+            [gamma, stop, scale, *mean]) <= LOCAL_LIMIT, "initial EOS, target and mean field")
     width = 1 / n
     field, totals = [[] for _ in range(3)], [[] for _ in range(5)]
     magnetic_error, aligned, pressures = [], [], []
@@ -99,10 +101,20 @@ def measure(stream, native):
     require(math.dist(mean, measured_mean) <= MEAN_LIMIT * scale and math.fsum(aligned) > 0,
             "reconstructed magnetic mean and orientation")
     require(stream.line().split() == [b"END", str(n**3).encode()], "complete initial field export")
-    stream.finish(native)
     return dict(cells=n**3, mean_field=measured_mean, conserved_totals=list(map(math.fsum, totals)),
                 minimum_pressure=min(pressures), maximum_pressure=max(pressures),
                 max_material_error=maximum_material_error, relative_magnetic_l1=math.fsum(magnetic_error))
+
+
+def measure(stream, native):
+    case = native["case"]
+    name, n, threads = case["name"], case["n"], case["threads"]
+    require(name in CASES and n in (8, 16, 32, 64) and threads > 0
+            and case["args"] == [name, str(n), str(threads)]
+            and native["returncode"] == 0 and native["timed_out"] is False, "registered completed initial fixture")
+    result = read_initial(stream, name, n, threads)
+    stream.finish(native)
+    return result
 
 
 def main():

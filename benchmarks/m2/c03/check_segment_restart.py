@@ -103,7 +103,45 @@ def stitch_rejections(case, parts, folder):
     return outcomes
 
 
-def replay(driver, program, fixture, end, motion, audit, folder):
+def physical_rejections(case, parts, initial, folder):
+    first, last = parts[0][0], parts[-1][0]
+    first_rows, last_rows = first.read_bytes().splitlines(), last.read_bytes().splitlines()
+    endpoint = next(i for i, row in enumerate(last_rows) if row.startswith(b"CELL "))
+    first_stage = next(i for i, row in enumerate(first_rows) if row.startswith(b"STAGE "))
+    changed = folder / "altered-physical-trace.txt"
+    output = folder / "rejected-physical.txt"
+    combinations = (
+        ("wrong-motion-header", 0, first_rows, 1, 5, 0.375, "same C03 model"),
+        ("stage-projection", 0, first_rows, first_stage, 10, 2e-9, "C03 stage projection residual"),
+        ("stage-gcl", 0, first_rows, first_stage, 11, 2e-12, "C03 stage geometric conservation residual"),
+        ("stage-budget", 0, first_rows, first_stage, 15, 0.5, "C03 stage conservation budget"),
+        ("stage-mean", 0, first_rows, first_stage, 20, 0.125, "C03 stage normalized mean field"),
+        ("terminal-budget", len(parts)-1, last_rows, endpoint, 12, 0.25, "C03 terminal conservation budget"),
+        ("terminal-volume", len(parts)-1, last_rows, endpoint, 11, 0.25, "C03 terminal unit-box volume"),
+        ("terminal-mean", len(parts)-1, last_rows, endpoint, 21, 100., "C03 terminal normalized mean field"),
+    )
+    results = {}
+    for label, part, rows, row_index, field, value, message in combinations:
+        body = rows.copy()
+        fields = body[row_index].split()
+        fields[field] = struct.pack(">d", value).hex().encode()
+        body[row_index] = b" ".join(fields)
+        changed.write_bytes(b"\n".join(body) + b"\n")
+        series = parts.copy()
+        series[part] = (changed, *parts[part][1:])
+        try:
+            stitch(case, series, output, initial=initial)
+        except ValueError as error:
+            require(str(error).startswith(message), f"{label} reached the intended physical check: {error}")
+            results[label] = str(error)
+        else:
+            raise ValueError(f"{label} passed the C03 physical review")
+        require(not output.exists() and not list(folder.glob(".rejected-physical.txt.*.partial")),
+                "failed physical checks leave no published trace")
+    return results
+
+
+def replay(driver, program, fixture, end, motion, audit, folder, *, initial=None):
     name = "audit" if audit else "evolve"
     prefix = "audit-" if audit else ""
     common = [fixture, "8", "2", motion, end, "4"]
@@ -144,16 +182,25 @@ def replay(driver, program, fixture, end, motion, audit, folder):
     case = dict(fixture=fixture, n=8, threads=2, motion=motion, end=float(end),
                 cap_count=4, audit=audit, program_sha256=program["sha256"])
     combined = folder / "combined.txt"
-    stitched = stitch(case, parts, combined)
+    stitched = stitch(case, parts, combined, initial=initial)
     require(combined.read_bytes() == direct.stdout and stitched["sha256"] == pin(joined)["sha256"]
             and stitched["bytes"] == len(joined) and stitched["accepted_steps"] == 4
             and stitched["final_time"] == float(end)
             and stitched["final_checkpoint_sha256"] == single["checkpoint"]["sha256"]
             and len(stitched["segments"]) == len(parts), "checked stitch matches the original native trace")
-    rejects = stitch_rejections(case, parts, folder) if audit and motion == "separable" and fixture == FIXTURES[1][0] else {}
-    return dict(trace=pin(joined), terminal=single["checkpoint"], segments=receipts,
-                stage_records=sum(line.startswith(b"STAGE ") for line in joined.splitlines()),
-                stitched=stitched, stitch_rejected=rejects)
+    negative_fixture = audit and motion == "separable" and fixture == FIXTURES[1][0]
+    rejects = stitch_rejections(case, parts, folder) if negative_fixture else {}
+    record = dict(trace=pin(joined), terminal=single["checkpoint"], segments=receipts,
+                  stage_records=sum(line.startswith(b"STAGE ") for line in joined.splitlines()),
+                  stitched=stitched, stitch_rejected=rejects)
+    if initial is not None:
+        physical = stitched["physical"]
+        require(physical["passed"] is True and physical["stages"]["count"] == record["stage_records"]
+                and physical["initial"]["sha256"] == pin(initial.read_bytes())["sha256"],
+                "both physical stages of every step use the original initial export")
+        if negative_fixture:
+            record["physical_rejected"] = physical_rejections(case, parts, initial, folder)
+    return record
 
 
 def invalid_inputs(driver, directory):
@@ -194,6 +241,7 @@ def main():
     parser.add_argument("driver", type=Path)
     parser.add_argument("prior_cartesian", type=Path)
     parser.add_argument("prior_separable", type=Path)
+    parser.add_argument("--physical", action="store_true", help="check the stages and final cell integrals")
     args = parser.parse_args()
     driver = args.driver.resolve(strict=True)
     program = pin(driver.read_bytes())
@@ -202,7 +250,8 @@ def main():
         for motion in MOTIONS:
             for audit in (False, True):
                 with tempfile.TemporaryDirectory() as work:
-                    record = replay(driver, program, fixture, end, motion, audit, Path(work))
+                    initial = args.prior_cartesian / f"{fixture}.initial" if args.physical else None
+                    record = replay(driver, program, fixture, end, motion, audit, Path(work), initial=initial)
                 prior = None
                 if motion == "separable":
                     suffix = "audit" if audit else "evolution"
