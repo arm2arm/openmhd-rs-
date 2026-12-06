@@ -1,0 +1,46 @@
+{
+  "calls": {
+    "event_stage_pair": 8,
+    "measure_snapshot": 9,
+    "read_schedule": 1,
+    "snapshot_bytes": 9,
+    "verify_ledger": 8
+  },
+  "frame": "travelling-0",
+  "full_review_replayed": false,
+  "intervals": 8,
+  "job": "1255",
+  "matched_archived_prefix": true,
+  "measured_seconds": {
+    "event_stage_pair": 0.0003552999987732619,
+    "measure_snapshot": 46.029321181966225,
+    "read_schedule": 0.08594988200638909,
+    "snapshot_bytes": 0.1961182110098889,
+    "verify_ledger": 2.8672759780165507
+  },
+  "native_executed": false,
+  "other_seconds": 0.4290175609930884,
+  "prefix": {
+    "bytes": 47189798,
+    "sha256": "2fd1465cbf4d62822f91747063efc5e4f3510edc1923a376468c8a81745e779c"
+  },
+  "schema": "m2c-b01-qualified-reader-cost-v1",
+  "source": {
+    "inputs": {
+      "bytes": 3197,
+      "sha256": "7a5ae1cf0edaf58a70c4eb315c77e1b16f3ae7866ab86d6598f3db5de9c5ad3e"
+    },
+    "job": "1206",
+    "native": {
+      "bytes": 112941,
+      "sha256": "ebd1812d8f8debacf12336112dcf0e782dda8af99fac5e2dc0fe9c5a919243d4"
+    },
+    "review": {
+      "bytes": 1034240,
+      "sha256": "193639f7323898a621147ccafa70c4affc0ddc4bf6d57cb1b393612c2b73e671"
+    }
+  },
+  "wall_seconds": 49.608038113990915,
+  "whole_trace_sha256": "7be9ebe7789efc3065c05c5aa6423b3d318c7885d3009e1233d99f0e60159504",
+  "workers": 4
+}

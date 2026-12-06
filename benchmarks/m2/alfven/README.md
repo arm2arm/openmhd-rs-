@@ -2488,6 +2488,16 @@ strongest boost. All six window-fifteen runs were released from the
 verified checkpoints.
 [Window fourteen and verified continuation](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-window14-20261206/window14-and-continuation.json)
 
+On the original travelling window-fourteen traces, jobs 1255 and 1256
+each reproduced eight physical ledgers and checked nine snapshots on
+four cores. Snapshot verification took 46.03 of
+49.61 seconds for the unboosted frame and
+164.84 of 168.22 seconds for the strongest
+boost. The eight ledger comparisons took less than three seconds in
+each replay.
+[Matched review phase measurements](../../../tests/reference/m2c_oblique_wave/c02-b01-window14-review-phase-profile-20261206/verification.json)
+
+
 
 ### Advective-gauge replay across the restart
 
