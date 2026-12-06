@@ -6,37 +6,15 @@ mod spectral;
 use spectral::PeriodicScreen;
 
 pub(super) struct ScreenedCurl {
-    rows: CurlRows,
+    rows: Vec<Vec<(usize, Vec3)>>,
     // Keep the copied coefficients next to their source row indices so each
     // transpose action can read a column sequentially in scatter order.
-    transpose: CurlRows,
+    transpose: Vec<Vec<(usize, Vec3)>>,
     volumes: Vec<f64>,
     diagonal: Vec<Vec3>,
     screen_scales: Option<Vec<f64>>,
     periodic: Option<PeriodicScreen>,
     method: InductionCorrection3,
-}
-
-#[derive(Debug, PartialEq)]
-struct CurlRows {
-    offsets: Vec<usize>,
-    entries: Vec<(usize, Vec3)>,
-}
-
-impl CurlRows {
-    fn len(&self) -> usize {
-        self.offsets.len() - 1
-    }
-
-    fn row(&self, index: usize) -> &[(usize, Vec3)] {
-        &self.entries[self.offsets[index]..self.offsets[index + 1]]
-    }
-
-    fn iter(&self) -> impl Iterator<Item = &[(usize, Vec3)]> {
-        self.offsets
-            .windows(2)
-            .map(|ends| &self.entries[ends[0]..ends[1]])
-    }
 }
 
 const CELL_GRAIN: NonZeroUsize = NonZeroUsize::new(64).unwrap();
@@ -86,7 +64,7 @@ impl ScreenedCurl {
         if let Some(scales) = &operator.screen_scales {
             operator.periodic = PeriodicScreen::build(
                 mesh,
-                operator.rows.row(0),
+                &operator.rows[0],
                 &operator.volumes,
                 operator.diagonal[0].map(|d| d * scales[0]),
             );
@@ -101,22 +79,22 @@ impl ScreenedCurl {
     ) -> Result<Self> {
         let mut diagonal = vec![[0.; 3]; volumes.len()];
         let mut incoming = vec![0; volumes.len()];
-        let mut rows = CurlRows {
-            offsets: Vec::with_capacity(volumes.len() + 1),
-            entries: Vec::with_capacity(cell_rows.iter().map(BTreeMap::len).sum()),
-        };
-        rows.offsets.push(0);
-        for (row, &v) in cell_rows.into_iter().zip(&volumes) {
-            for (j, w) in row {
-                let g = w.map(|x| x / v);
-                incoming[j] += 1;
-                for (k, d) in diagonal[j].iter_mut().enumerate() {
-                    *d += v * (g[(k + 1) % 3].powi(2) + g[(k + 2) % 3].powi(2));
-                }
-                rows.entries.push((j, g));
-            }
-            rows.offsets.push(rows.entries.len());
-        }
+        let rows: Vec<Vec<_>> = cell_rows
+            .into_iter()
+            .zip(&volumes)
+            .map(|(row, &v)| {
+                row.into_iter()
+                    .map(|(j, w)| {
+                        let g = w.map(|x| x / v);
+                        incoming[j] += 1;
+                        for (k, d) in diagonal[j].iter_mut().enumerate() {
+                            *d += v * (g[(k + 1) % 3].powi(2) + g[(k + 2) % 3].powi(2));
+                        }
+                        (j, g)
+                    })
+                    .collect()
+            })
+            .collect();
         let peak = diagonal.iter().flatten().copied().fold(0., f64::max);
         if diagonal
             .iter()
@@ -151,24 +129,10 @@ impl ScreenedCurl {
         } else {
             None
         };
-        let mut transpose = CurlRows {
-            offsets: Vec::with_capacity(volumes.len() + 1),
-            entries: vec![(0, [0.; 3]); rows.entries.len()],
-        };
-        transpose.offsets.push(0);
-        let mut end = 0;
-        // Use the incidence counts as write positions, then fill each
-        // column by visiting the original rows in ascending order.
-        for next in &mut incoming {
-            let begin = end;
-            end += *next;
-            *next = begin;
-            transpose.offsets.push(end);
-        }
+        let mut transpose: Vec<_> = incoming.into_iter().map(Vec::with_capacity).collect();
         for (i, row) in rows.iter().enumerate() {
             for &(j, gradient) in row {
-                transpose.entries[incoming[j]] = (i, gradient);
-                incoming[j] += 1;
+                transpose[j].push((i, gradient));
             }
         }
         Ok(Self {
@@ -182,8 +146,7 @@ impl ScreenedCurl {
         })
     }
     fn curl_row(&self, x: &[Vec3], i: usize) -> Vec3 {
-        self.rows
-            .row(i)
+        self.rows[i]
             .iter()
             .fold([0.; 3], |s, &(j, g)| add(s, cross(g, x[j])))
     }
@@ -191,8 +154,7 @@ impl ScreenedCurl {
         parallel::map_indexed(self.rows.len(), CELL_GRAIN, |i| self.curl_row(x, i))
     }
     fn dual_column(&self, weighted: &[Vec3], j: usize) -> Vec3 {
-        self.transpose
-            .row(j)
+        self.transpose[j]
             .iter()
             .fold([0.; 3], |sum, &(i, gradient)| {
                 add(sum, cross(weighted[i], gradient))
@@ -466,8 +428,7 @@ mod tests {
         let (mut screen, defect) = shuffled_uniform_screen();
         // Keep the representative Fourier row but change another row of the
         // actual operator. This simulates a stencil that varies by owner.
-        let first = screen.rows.offsets[1];
-        screen.rows.entries[first].1[0] += 1.;
+        screen.rows[1][0].1[0] += 1.;
         let (fallback, fallback_report) = screen.solve(&defect, 1. / 32.).unwrap();
         assert!(fallback_report.iterations > 0);
 
@@ -597,7 +558,7 @@ mod tests {
                 assert_eq!(team_size(), threads);
                 let threaded = ScreenedCurl::new(&op, InductionCorrection3::Screened).unwrap();
                 assert_eq!(threaded.rows.len(), cached.rows.len());
-                for (actual, expected) in threaded.rows.iter().zip(cached.rows.iter()) {
+                for (actual, expected) in threaded.rows.iter().zip(&cached.rows) {
                     assert!(
                         actual
                             .iter()
