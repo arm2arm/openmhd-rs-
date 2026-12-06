@@ -967,12 +967,18 @@ builds. The separate audit verified identical saved state bytes and
 validated both build fingerprints and the envelope checksum in each
 file. Each executable rejected the other executable's checkpoint before
 a stage. Both resumed their own checkpoint and produced the same
-third-step trace. The matched $32^3$ comparison starts both builds from
-the same initial catalogue in job 690, followed by review 691.
-The period controller, job 702, waits for the measured speed and
-physical checks to pass. It then uses the packed build's own second-step
-checkpoint and continues in segments of up to 32 accepted steps. The
-complete period receives its own physical review.
+third-step trace.
+
+At $32^3$, job 690 repeated the two-step comparison with 32,768 cells
+and 258,850 faces on four CPUs. Heun time fell from 607.17 to 271.74
+seconds (55.25%) and total wall time fell from 1,145.86 to 628.82
+seconds (45.12%). Peak resident memory rose by 6.37%. Independent job
+691 passed the physical and timing checks and verified exact matches
+in the scientific output, solver iteration counts and checkpoint state.
+The period controller, job 702, accepted that review and released job
+709 from the packed build's own second-step checkpoint. The first
+continuation requests up to 32 accepted steps and can run on either
+compute node. The full-period physical review remains pending.
 [Timing, restart audit and larger comparison](../../../tests/reference/m2c_oblique_wave/c02-packed-transpose-20261206/verification.json)
 
 ### Fourier solve for the mesh-scaled screen
@@ -2223,14 +2229,14 @@ against the registered limit of $10^{-4}$. It also passed the final state
 comparison. Job 588 uses the verified integer-ratio reducer for the finer
 comparison after standing job 546 finishes successfully.
 
-Job 589 checks both standing comparisons and prepares the fifth window from
-the certified level-ten checkpoint. Its three dependent refinements use
-eight review workers with the original four native threads. The next
-standing and travelling comparisons read each interval count from its
-certified event schedule. The historical control recovered the original
-258 and 514 counts and rejected a foreign workflow. Jobs 595–598 wait for
-the corresponding reviewed native runs. The superseded allocations had
-zero runtime.
+The original fifth standing window waits behind job 589. That gate
+uses the same successor ordinal check that rejected the travelling
+handoff. Corrected gate 710 requires job 588 to pass and job 589 to fail
+before it can prepare any replacement inputs. Jobs 711–713 can use either
+compute node after the corrected gate verifies the checkpoint and all
+three loaders. Their comparisons, jobs 714 and 715, read the interval
+counts from the certified fifth-window schedules. The original jobs and
+their dependency receipts are retained.
 [Passing lower comparison and verified Slurm release](../../../tests/reference/m2c_oblique_wave/c02-slurm-accelerated-ladders-20261205/verification.json)
 
 ### Recovery after the Slurm node reboot
@@ -2245,9 +2251,17 @@ Job 614 compared the 258-interval and 514-interval fourth travelling
 runs. Its endpoint and exchange checks passed. The largest normalized
 exchange difference, including the clock bound, was $2.86\times10^{-9}$
 across 1,594,179 face/time bins against the $10^{-4}$ limit. The fifth
-travelling gate, job 669, pins all three fourth-window inputs and waits
-for the finest run 613 and its comparison 615. It checks both pairs and
-the common reviewed checkpoint before preparing the next three levels.
+travelling gate waited for the finest run 613 and its comparison 615.
+The finest run passed independent review of 1,026 intervals. Job 615
+passed the endpoint comparison and bounded the exchange difference at
+$9.16\times10^{-9}$ across 3,184,695 face/time bins.
+
+Job 669 stopped before submitting any fifth-window runs because the
+checkpoint check used window four as the successor. Job 703 reproduced
+that error with a focused control, passed it with the corrected
+window-five request and verified all three loaders against the genuine
+checkpoint. It released the three refinements in jobs 704–706 and their
+adjacent comparisons in jobs 707 and 708. Window-five results are pending.
 [Fourth-window comparison and fifth-window preflight](../../../tests/reference/m2c_oblique_wave/c02-slurm-travelling-fourth-finer-20261206/verification.json).
 
 The two fixed $64^3$ jittered runs resume from accepted steps 589

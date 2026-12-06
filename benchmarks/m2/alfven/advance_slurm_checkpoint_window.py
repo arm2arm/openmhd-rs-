@@ -89,9 +89,10 @@ def closed_parent(root, comparisons, plan, runs, finest, case):
         pairs.append(dict(levels=levels, job=plan["comparison_jobs"][index], inputs=inputs, comparison=file_pin(path)))
 
     checkpoint = finest / "output/checkpoint.bin"
-    previous_state(read_checkpoint(checkpoint.read_bytes(), case), prior, case)
+    next_case = dict(case, window=case["window"] + 1)
+    previous_state(read_checkpoint(checkpoint.read_bytes(), case), prior, next_case)
     return dict(schema="openmhd-c02-newton-continuation-parent-v1", wave=case["wave"],
-                window=case["window"], next_window=case["window"] + 1, native_workflow=reviewed[-1][3]["workflow"],
+                window=case["window"], next_window=next_case["window"], native_workflow=reviewed[-1][3]["workflow"],
                 previous_case=case, endpoint=endpoint, checkpoint=file_pin(checkpoint), pairs=pairs, whole_C02=False)
 
 
