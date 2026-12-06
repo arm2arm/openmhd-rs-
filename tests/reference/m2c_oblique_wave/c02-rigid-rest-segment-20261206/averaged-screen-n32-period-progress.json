@@ -1,0 +1,220 @@
+{
+  "accepted_steps_in_segment": 128,
+  "allocation": {
+    "native": "921",
+    "qualification": {
+      "bytes": 2425,
+      "sha256": "e2a600e3eff1e8c22416eae1a10d31ec820fbf8ebd639507012f01c936fd1189"
+    },
+    "review": "922",
+    "stage": {
+      "bytes": 566,
+      "sha256": "7ff382fbd7ec8c7453083033546949d1705b2a2141d3488832ac92cf0e49511c"
+    }
+  },
+  "completed_fraction_of_period": 0.2539062500000003,
+  "first_segment": {
+    "artifacts": {
+      "checkpoint.bin": {
+        "bytes": 5243456,
+        "sha256": "33a041ac0d74fc923c5ddefd4507229bbc3986376c546154bd8df4994d9925d2"
+      },
+      "native-exit.json": {
+        "bytes": 77,
+        "sha256": "3a57c2590c2cac472678f0bc4756fb44ac7191ab485a34d6fe894a77aa159072"
+      },
+      "request.json": {
+        "bytes": 496,
+        "sha256": "2aebf3360369517cd3fda0d8e7074fa9d05d705e7c60302d705fca68bf1fa053"
+      },
+      "stderr.txt": {
+        "bytes": 22040,
+        "sha256": "23a784dba64765dfc7047fc75ac8b7112f3d332b1c53d131519b61526ccf6a87"
+      },
+      "stdout.raw": {
+        "bytes": 139720,
+        "sha256": "e74f99dfe053bd62b4f49e51359607e0300f9eb28139e4896001d134f02c9134"
+      }
+    },
+    "index": 1,
+    "job": "921",
+    "marker": {
+      "digest": "33a041ac0d74fc923c5ddefd4507229bbc3986376c546154bd8df4994d9925d2",
+      "finished": false,
+      "first": 2,
+      "last": 130,
+      "parent": "a2aec10333009f34e10237006030d2db1396d0a545544fd976b2453603d645e4",
+      "size": 5243456,
+      "time": 0.06785929970432658
+    },
+    "measured_extrema": {
+      "fallback_count": 0,
+      "gas": 1.4210854715202004e-14,
+      "gcl": 0.0,
+      "mean": 1.0605965899659187e-14,
+      "minimum_density": 0.9964158679600672,
+      "minimum_pressure": 0.09935094144654767,
+      "solve": 1.0029517966800034e-11
+    },
+    "origin": {
+      "digest": "a2aec10333009f34e10237006030d2db1396d0a545544fd976b2453603d645e4",
+      "finished": false,
+      "first": 0,
+      "last": 2,
+      "parent": "-",
+      "size": 5243456,
+      "time": 0.0010439892262204078
+    },
+    "passed": true
+  },
+  "native_exit": {
+    "returncode": 0,
+    "seconds": 3740.9635398030005,
+    "timed_out": false
+  },
+  "predictor_and_corrector_rows": 256,
+  "qualification": {
+    "initial_gas": [
+      1.0,
+      -1.7327387580875755,
+      1.5345224838248488,
+      0.3017837257372732,
+      3.3841081371313635
+    ],
+    "native_case": {
+      "args": [
+        "--rigid-rest-frame",
+        "evolve-compact-cell-averages-projected-initial-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "512"
+      ],
+      "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+      "cap_count": 512,
+      "catalog_receipt_sha256": "7b000979dba7c4be9b0d21014adc9f4508a7005c0f96ad062242e6aa82dc528a",
+      "catalog_sha256": "35e8891c368709477f04d13a3adf1a245b344b0e2cd3401fa0e98f88bd61caf5",
+      "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+      "frame": "rigid-mesh-rest-v1",
+      "memory": "16Gi",
+      "mesh": "jitter",
+      "motion": "rigid",
+      "n": 32,
+      "program": "m2c-alfven",
+      "seconds": 14400,
+      "source": "63e37d09949c5c2dc9911b7e813c93063db74adc",
+      "threads": 16,
+      "wave": "standing"
+    },
+    "native_executed": false,
+    "prefix": {
+      "bytes": 511,
+      "sha256": "4f6441f2ae9ba528d54f8b2842cf0b96c74636ca45870fe99fd324c243c74f85"
+    },
+    "program": {
+      "bytes": 6566480,
+      "sha256": "2b7edc30140f760c901dafa601d320fe63e6755b7441b8bf0d8377763281971e"
+    },
+    "registered_case": {
+      "args": [
+        "--rigid-rest-frame",
+        "evolve-compact-cell-averages-projected-initial-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "512"
+      ],
+      "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+      "cap_count": 512,
+      "catalog_receipt_sha256": "7b000979dba7c4be9b0d21014adc9f4508a7005c0f96ad062242e6aa82dc528a",
+      "catalog_sha256": "35e8891c368709477f04d13a3adf1a245b344b0e2cd3401fa0e98f88bd61caf5",
+      "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+      "frame": "rigid-mesh-rest-v1",
+      "memory": "16Gi",
+      "mesh": "jitter",
+      "motion": "rigid",
+      "n": 32,
+      "program": "m2c-alfven",
+      "seconds": 14400,
+      "source": "63e37d09949c5c2dc9911b7e813c93063db74adc",
+      "threads": 4,
+      "wave": "standing"
+    },
+    "segment_steps": 128,
+    "start": {
+      "digest": "a2aec10333009f34e10237006030d2db1396d0a545544fd976b2453603d645e4",
+      "finished": false,
+      "first": 0,
+      "last": 2,
+      "parent": "-",
+      "size": 5243456,
+      "time": 0.0010439892262204078
+    },
+    "trial": {
+      "bytes": 13464,
+      "sha256": "c744890ab24dd5620ec48db178fc6679d56822e1c3b2eda877cb8ccce10ecf15"
+    }
+  },
+  "recomputed_trace_extrema": {
+    "fallback_count": 0,
+    "gas": 1.4210854715202004e-14,
+    "gcl": 0.0,
+    "mean": 1.0605965899659187e-14,
+    "minimum_density": 0.9964158679600672,
+    "minimum_pressure": 0.09935094144654767,
+    "solve": 1.0029517966800034e-11
+  },
+  "request": {
+    "argv": [
+      "--rigid-rest-frame",
+      "--time-stages",
+      "resume-projected-initial-segment-v1",
+      "standing",
+      "catalog.txt",
+      "16",
+      "512",
+      "128",
+      "previous.bin",
+      "checkpoint.bin"
+    ],
+    "job": "921",
+    "predecessor": {
+      "digest": "a2aec10333009f34e10237006030d2db1396d0a545544fd976b2453603d645e4",
+      "finished": false,
+      "first": 0,
+      "last": 2,
+      "parent": "-",
+      "size": 5243456,
+      "time": 0.0010439892262204078
+    },
+    "timeout_seconds": 14400
+  },
+  "schema": "m2c-c02-averaged-screen-period-segment-progress-v1",
+  "verified_pins": {
+    "dispatch.json": {
+      "bytes": 284,
+      "sha256": "fe7b386cb21d20dd632b117c8bbd947fd6f001291de2346bb5b4aa1d820b0a4f"
+    },
+    "qualification.json": {
+      "bytes": 2425,
+      "sha256": "e2a600e3eff1e8c22416eae1a10d31ec820fbf8ebd639507012f01c936fd1189"
+    },
+    "segments/001/result.json": {
+      "bytes": 1528,
+      "sha256": "437d722590a58851d6766b84bf84be769717ad22a77770d19d12d6aacc45eebf"
+    },
+    "selection.json": {
+      "bytes": 146,
+      "sha256": "2b050f866292c628315185437be3f5457951d1c2917ba8523342c36fb641c21d"
+    },
+    "stage.sha256": {
+      "bytes": 566,
+      "sha256": "7ff382fbd7ec8c7453083033546949d1705b2a2141d3488832ac92cf0e49511c"
+    },
+    "transfer": {
+      "bytes": 3287311,
+      "sha256": "74929b8261a7b9edae614eaffd379e360a3b98873804f463f60c6af72a5fc08f"
+    }
+  },
+  "whole_period_review_status": "pending"
+}

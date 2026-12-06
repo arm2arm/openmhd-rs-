@@ -1203,6 +1203,18 @@ This two-step result qualifies the candidate for a separate full-period
 calibration.
 [Verified $32^3$ comparison and candidate checkpoint](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/averaged-screen-n32-trial.json)
 
+Job 921 resumed the verified step-two checkpoint on the same candidate
+binary. The first 128-step segment passed through step 130 at $0.253906T$
+in 62.35 minutes on 16 physical cores. The saved trace contains all 256
+predictor and corrector stages. Recomputing its extrema gave a maximum
+normalized gas error of $1.42\times10^{-14}$, normalized mean-field
+error of $1.06\times10^{-14}$ and projection residual of
+$1.00\times10^{-11}$. The recorded geometric conservation residual
+was zero. Minimum density and pressure were 0.99642 and 0.099351,
+and no reconstruction fallback occurred. The checkpoint hash matches
+its trace receipt. Independent full-period review is queued as job 922.
+[First segment, checkpoint lineage and raw artifact identities](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/averaged-screen-n32-period-progress.json)
+
 
 
 
