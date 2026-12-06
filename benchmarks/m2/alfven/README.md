@@ -2253,6 +2253,15 @@ recorded mean-field difference in both comparisons. Jobs 949–951
 continue from those three verified checkpoints.
 [Standing-window comparisons and seventh-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-standing-windows5-6-20261206/verification.json)
 
+Slurm controller 956 waits for the three original seventh-window jobs
+949–951. The previous controller 952 is held. A rehearsal from the
+sixth window reproduced both accepted boost comparisons and verified the
+original executable, catalog, checkpoints and reader bytes for every
+frame. After the seventh-window comparisons pass, controller 956 can
+release window eight with four Rust solver threads and eight independent
+review workers per frame.
+[Successful rehearsal, controller source and Slurm receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-standing-review8-handoff-20261206/verification.json)
+
 [Earlier third-window outcomes and common-profile launches](../../../tests/reference/m2c_oblique_wave/c02-b01-common-resolved-limiters-20261206/verification.json)
 
 ### Geometry rebuild for rigid jittered meshes
