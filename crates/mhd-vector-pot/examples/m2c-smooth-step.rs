@@ -14,6 +14,7 @@ mod temporal;
 
 const END: f64 = 1. / 32.;
 const AMPLITUDE: f64 = 0.05;
+const GAUGE_AMPLITUDE: f64 = 1. / 64.;
 #[derive(Clone, Copy, PartialEq)]
 enum Field {
     Uniform,
@@ -21,6 +22,13 @@ enum Field {
     Alfven,
     LowBeta,
     StationaryHelix,
+    GaugeControl,
+    GaugeGradient,
+}
+impl Field {
+    fn is_gauge(self) -> bool {
+        matches!(self, Self::GaugeControl | Self::GaugeGradient)
+    }
 }
 #[derive(Clone, Copy)]
 enum Motion {
@@ -66,7 +74,7 @@ impl Case {
         }
     }
     fn amplitude(self) -> f64 {
-        if self.field == Field::Uniform {
+        if self.field == Field::Uniform || self.field.is_gauge() {
             0.
         } else {
             AMPLITUDE
@@ -95,9 +103,13 @@ impl Case {
                 w0 + fraction * (w1 - w0),
             );
         }
-        let t = match self.n {
-            3 => [0.125, 0.4375, 0.8125][j],
-            _ => (j as f64 + 0.5 + [-0.125, 0., 0.125, 0.][(j + axis) % 4]) / self.n as f64,
+        let t = if self.field.is_gauge() && matches!(self.motion, Motion::Comoving) {
+            (j as f64 + 0.5) / self.n as f64
+        } else {
+            match self.n {
+                3 => [0.125, 0.4375, 0.8125][j],
+                _ => (j as f64 + 0.5 + [-0.125, 0., 0.125, 0.][(j + axis) % 4]) / self.n as f64,
+            }
         };
         let w = match self.motion {
             Motion::Fixed => 0.,
@@ -128,6 +140,15 @@ impl Case {
             width[k] = right - left;
         }
         (center, width)
+    }
+    fn initial_gauge_gradient(self, center: Vec3) -> Vec3 {
+        let wave = if matches!(self.motion, Motion::Comoving) {
+            [1., 1., 1.]
+        } else {
+            [1., 1., 2.]
+        };
+        let amplitude = GAUGE_AMPLITUDE * (TAU * dot(wave, center)).cos() / dot(wave, wave).sqrt();
+        wave.map(|k| amplitude * k)
     }
     fn analytic(self, id: usize, t: f64) -> (CellState3, Vec3, Vec3, Vec3) {
         let (center, width) = self.center_width(id, t);
@@ -257,9 +278,15 @@ fn initialize(case: Case) -> Result<PeriodicMhd3> {
         motion,
         model,
         |c| {
-            Ok(case
-                .analytic(c.generator.id.entity().counter() as usize, 0.)
-                .0)
+            let id = c.generator.id.entity().counter() as usize;
+            let mut state = case.analytic(id, 0.).0;
+            if case.field == Field::GaugeGradient {
+                let center = std::array::from_fn(|k| {
+                    c.generator.position[k] + c.centroid_offset[k] + c.generator.winding.0[k] as f64
+                });
+                state.potential = case.initial_gauge_gradient(center);
+            }
+            Ok(state)
         },
     )
 }
@@ -389,6 +416,8 @@ fn main() -> Result<()> {
         "stationary" => Field::StationaryHelix,
         "alfven" => Field::Alfven,
         "low-beta" => Field::LowBeta,
+        "gauge-control" => Field::GaugeControl,
+        "gauge-gradient" => Field::GaugeGradient,
         _ => return Err("unknown field".into()),
     };
     let motion = match args[1].as_str() {
