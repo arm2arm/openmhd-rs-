@@ -1011,6 +1011,18 @@ accepted-step count, the established $10^{-8}$ normalized field and
 gas comparison, and at least a factor of two in native wall time before
 using this path at finer resolutions. The registered full-period error
 and convergence thresholds still apply.
+
+The matched runs accepted 128 steps. Native wall time fell from 443.72
+to 38.28 seconds on `nnew002`, a factor of 11.59. The final normalized
+state difference was $1.11\times10^{-14}$, and the maximum transformed
+geometry difference was $2.61\times10^{-14}$. Both endpoints passed the
+six physical checks. The first rest-frame review compared the projected
+potential with the unprojected centroid formula. Job 756 replayed the
+unchanged native trace with the corrected projected-initial check, and
+job 757 passed the pair comparison. Job 759 advances the projected
+$16^3$ rigid standing wave, with its independent review in job 760.
+[Build and original release](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-frame-20261206/release.json) ·
+[Matched result, replay and finer release](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-frame-20261206/verification.json) ·
 [Frame comparison](review_slurm_rigid_frame.py) ·
 [Existing boost norms](#joint-fluid-and-mesh-boosts).
 
@@ -1039,9 +1051,10 @@ seconds (45.12%). Peak resident memory rose by 6.37%. Independent job
 691 passed the physical and timing checks and verified exact matches
 in the scientific output, solver iteration counts and checkpoint state.
 The period controller, job 702, accepted that review and released job
-709 from the packed build's own second-step checkpoint. The first
-continuation requests up to 32 accepted steps and can run on either
-compute node. The full-period physical review remains pending.
+709 from the packed build's own second-step checkpoint. It completed
+accepted steps 3–34 in 4,551 seconds. The partial conservation,
+geometric and positivity checks passed. Job 758 continues from the
+step-34 checkpoint. The full-period physical review remains pending.
 A follow-up trial stored both curl actions in contiguous arrays with
 one offset per row or column. Jobs 717 and 718 reproduced the scientific
 trace, solver iteration counts and checkpoint state exactly on the same

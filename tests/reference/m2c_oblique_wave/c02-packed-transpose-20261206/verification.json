@@ -505,6 +505,163 @@
       "bytes": 8358,
       "sha256": "fa8a3dc0d03ae3bea07dcb7ab8c8dd6705be4a240b99780c54c945cc97245a6e"
     },
+    "first_retained_continuation": {
+      "archive": {
+        "bytes": 1586,
+        "name": "verified-first-segment.tar.gz",
+        "results_path": "results/newton_slurm_20261204/c02-packed-transpose-fixed-period-20261206",
+        "sha256": "7308bf01156745dd92de6ec88e6d74ee8ee99785a6270b2eb754b98bd49033c9"
+      },
+      "files": {
+        "segment001/dispatch.json": {
+          "bytes": 206,
+          "sha256": "fe9a5b81c9b032297bdbfa3e232ded99a304626d8500c4c4de8bde75d2d378ff"
+        },
+        "segment001/native-exit.json": {
+          "bytes": 267,
+          "sha256": "1e3a41a97563b573e99dfef9376eaa3fa6bb7b2ead076833adcadbcc931eeaca"
+        },
+        "segment001/request.json": {
+          "bytes": 1060,
+          "sha256": "b4c97a4ca7e3ab7ca472d279cd1424aeaee6bdcd73a9f42498d1ffdf8cc09be8"
+        },
+        "segment001/result.json": {
+          "bytes": 3195,
+          "sha256": "e7ad79e2625e04b1dadb03f7e152b710957f097c7e5b891834b74145e06b3f4e"
+        },
+        "segment002/dispatch.json": {
+          "bytes": 206,
+          "sha256": "51d0f01f8671506152155e8d3be66a7ab4874c223dff2ceca52cc8bd2ff787d0"
+        },
+        "segment002/request.json": {
+          "bytes": 1123,
+          "sha256": "57501dfec57858d60ea661312bedd149bdd9cfea4b8f6aa29bcd439d3761a578"
+        }
+      },
+      "first_segment": {
+        "arguments": [
+          "--time-stages",
+          "resume-projected-initial-segment-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "512",
+          "32",
+          "previous.bin",
+          "checkpoint.bin"
+        ],
+        "artifacts": {
+          "checkpoint.bin": {
+            "bytes": 5243440,
+            "sha256": "4c952714f3e1018dd1df784ae3e3767b0c8f5dec1036fab397f685348d30c358"
+          },
+          "stderr.txt": {
+            "bytes": 2918,
+            "sha256": "b9fb9abf5b4c8bd04b92fc73c95f907a39dd19d5ec78d6921e05773e83ff9fbd"
+          },
+          "stdout.raw": {
+            "bytes": 34891,
+            "sha256": "2cf21c18c3347e31000fbcd37506bb190ce72a0395a75f4df2ad6a323a42a93e"
+          }
+        },
+        "case": {
+          "args": [
+            "evolve-compact-cell-averages-projected-initial-v1",
+            "standing",
+            "catalog.txt",
+            "4",
+            "512"
+          ],
+          "binary": "56c23f5140f623e2fef31bf871a1f7b235ff0d18b93e9347da5585b7f714940c",
+          "cap_count": 512,
+          "catalog_receipt_sha256": "15f1214844135c4f73ce982b7cc1aace6ec38f6bf401606f2566313d4a9dc19a",
+          "catalog_sha256": "f4a404ddf1912e5861dfdd14302ab1b6608c7467534abaa2770ecec7d550b072",
+          "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+          "memory": "16Gi",
+          "mesh": "jitter",
+          "motion": "fixed",
+          "n": 32,
+          "program": "m2c-alfven",
+          "seconds": 14400,
+          "source": "b96cc659f8a396e76dcd55971053875d165de0f5",
+          "threads": 4,
+          "wave": "standing"
+        },
+        "job": "709",
+        "passed": true,
+        "receipt": {
+          "digest": "4c952714f3e1018dd1df784ae3e3767b0c8f5dec1036fab397f685348d30c358",
+          "finished": false,
+          "first": 2,
+          "last": 34,
+          "parent": "f686ce8c7ff7158c36a0923665f9147ea99ebdb235635f01ffe51acefaf95c63",
+          "size": 5243440,
+          "time": 0.017747816845746934
+        },
+        "request": {
+          "case": {
+            "args": [
+              "evolve-compact-cell-averages-projected-initial-v1",
+              "standing",
+              "catalog.txt",
+              "4",
+              "512"
+            ],
+            "binary": "56c23f5140f623e2fef31bf871a1f7b235ff0d18b93e9347da5585b7f714940c",
+            "cap_count": 512,
+            "catalog_receipt_sha256": "15f1214844135c4f73ce982b7cc1aace6ec38f6bf401606f2566313d4a9dc19a",
+            "catalog_sha256": "f4a404ddf1912e5861dfdd14302ab1b6608c7467534abaa2770ecec7d550b072",
+            "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+            "memory": "16Gi",
+            "mesh": "jitter",
+            "motion": "fixed",
+            "n": 32,
+            "program": "m2c-alfven",
+            "seconds": 14400,
+            "source": "b96cc659f8a396e76dcd55971053875d165de0f5",
+            "threads": 4,
+            "wave": "standing"
+          },
+          "parent": {
+            "digest": "f686ce8c7ff7158c36a0923665f9147ea99ebdb235635f01ffe51acefaf95c63",
+            "finished": false,
+            "first": 0,
+            "last": 2,
+            "parent": "-",
+            "size": 5243440,
+            "time": 0.0010439892262204078
+          },
+          "parent_job": "702",
+          "seconds": 14400,
+          "segment": 1,
+          "steps": 32
+        },
+        "returncode": 0,
+        "stage_extrema": {
+          "gas_budget": 1.2250736823450004e-14,
+          "gcl": 0.0,
+          "mean_field": 1.1059277158309657e-14,
+          "minimum_density": 0.9991075905716588,
+          "minimum_pressure": 0.09963928261897041,
+          "quadratic_face_fallbacks": 0,
+          "solve_residual": 1.013718661921011e-11
+        },
+        "wall_seconds": 4551.451084234999
+      },
+      "successor": {
+        "depends": [
+          "709"
+        ],
+        "job": "758",
+        "launcher": {
+          "bytes": 513,
+          "sha256": "7ba0c29ee02e7b741280c148a11e3c35041a028f439bf89ace3a1f662cf74bff"
+        },
+        "role": "segment",
+        "segment": 2
+      },
+      "whole_period_complete": false
+    },
     "fresh": true,
     "full_period_admission": {
       "begin_at_accepted_step": 2,
