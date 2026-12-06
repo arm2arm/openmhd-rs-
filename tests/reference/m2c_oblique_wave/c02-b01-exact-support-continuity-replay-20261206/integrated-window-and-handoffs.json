@@ -1,0 +1,418 @@
+{
+  "handoffs": {
+    "standing": {
+      "archive": {
+        "bytes": 3917,
+        "sha256": "5e02cd661662ca5800f750caa33252ef9c8e28080a48b68bf3a368e088dbfd45"
+      },
+      "dependencies": [
+        "992",
+        "993",
+        "994"
+      ],
+      "native_jobs": {
+        "standing-0": "992",
+        "standing-1": "993",
+        "standing-2": "994"
+      },
+      "new_gate": "1010",
+      "next_gate_observation": {
+        "Dependency": "afterok:992(unfulfilled),afterok:993(unfulfilled),afterok:994(unfulfilled)",
+        "ExitCode": "0:0",
+        "JobName": "openmhd-m2c-b01-standing-w8-2e09bd5-support-handoff",
+        "JobState": "PENDING",
+        "Priority": "1",
+        "Reason": "Dependency",
+        "RunTime": "00:00:00",
+        "job": "1010"
+      },
+      "old_gate": "995",
+      "old_gate_observation": {
+        "Dependency": "afterok:992(unfulfilled),afterok:993(unfulfilled),afterok:994(unfulfilled)",
+        "ExitCode": "0:0",
+        "JobName": "openmhd-m2c-b01-standing-w8-2e09bd5-review",
+        "JobState": "PENDING",
+        "Priority": "0",
+        "Reason": "JobHeldUser",
+        "RunTime": "00:00:00",
+        "job": "995"
+      },
+      "preparations": {
+        "standing-0": {
+          "candidate": {
+            "bytes": 3197,
+            "sha256": "6fc6ddd976c94a28f90af962507be4cadd0fd8c8994160238e25f583d1a1d9e1"
+          },
+          "changed": [
+            "inputs/jitter_geometry.py",
+            "inputs/preflight.json",
+            "inputs/review-plan.json",
+            "inputs/review_checkpoint_window.py",
+            "inputs/review_evolution.py",
+            "inputs/review_metric_event_window.py",
+            "inputs/slurm_b01_window.py"
+          ],
+          "original": {
+            "bytes": 3197,
+            "sha256": "9269ad03348c21f1daadd1e9591dcddb661c784a739823b91f11812662cb0779"
+          },
+          "preflight": {
+            "bytes": 262,
+            "sha256": "7249a29548d00a0c2513a062c87b791a513f9767c0cceaadb5bf5ab0bb411357"
+          }
+        },
+        "standing-1": {
+          "candidate": {
+            "bytes": 3197,
+            "sha256": "c3695cd3c453a563edad3f9608c05990f324f46dbed1a239699ac284859c2929"
+          },
+          "changed": [
+            "inputs/jitter_geometry.py",
+            "inputs/preflight.json",
+            "inputs/review-plan.json",
+            "inputs/review_checkpoint_window.py",
+            "inputs/review_evolution.py",
+            "inputs/review_metric_event_window.py",
+            "inputs/slurm_b01_window.py"
+          ],
+          "original": {
+            "bytes": 3197,
+            "sha256": "48e27b3a3f519eac54f111b3ada57c51a1b57c1218769f67f19fbeb060bec804"
+          },
+          "preflight": {
+            "bytes": 262,
+            "sha256": "f4c483c85d9258f9fb9b915161aa016bf2964fb1e6a826c6349fd8254fc4dd6c"
+          }
+        },
+        "standing-2": {
+          "candidate": {
+            "bytes": 3197,
+            "sha256": "01f2a9deb404a1d8d00e8d2840789c018623dc21de1cf4406406cc8f3c6c4d86"
+          },
+          "changed": [
+            "inputs/jitter_geometry.py",
+            "inputs/preflight.json",
+            "inputs/review-plan.json",
+            "inputs/review_checkpoint_window.py",
+            "inputs/review_evolution.py",
+            "inputs/review_metric_event_window.py",
+            "inputs/slurm_b01_window.py"
+          ],
+          "original": {
+            "bytes": 3197,
+            "sha256": "f4d8e54ef9df9efae4a910f3ce0e57491d16dfcbda1b93bc81f21bba99b3dc99"
+          },
+          "preflight": {
+            "bytes": 262,
+            "sha256": "8045ff891d91d7466ba685b7428af91cd626f0cb719b52cd323bcd7a82c59bad"
+          }
+        }
+      },
+      "receipts": {
+        "handoff.json": {
+          "bytes": 793,
+          "sha256": "9d3fd715b44d5c28b65fd07a8ba8675ed53d2d4ae28bcde7952635c688543194"
+        },
+        "migration-receipts/handoff.stored.sbatch": {
+          "bytes": 414,
+          "sha256": "a6c6518b252d957a8c4c3c84b52b704b5b7de86719e98e400179505fb98ee09a"
+        },
+        "migration-receipts/hold.intent.json": {
+          "bytes": 63,
+          "sha256": "342d9b782d83114fd96d9eeca7fe89b5cc4017d0279a7279a9a62de295d3ced4"
+        },
+        "migration-receipts/hold.receipt.json": {
+          "bytes": 54,
+          "sha256": "83395cbaf5cbebe654f352914cdd7b569643698a8b687ae84b6ea7e5b6f4dd9e"
+        },
+        "migration-receipts/old-before-hold.json": {
+          "bytes": 2844,
+          "sha256": "b601bdd1f827d3ceca778eddc1f14b720ec9926d40d1e31fe52a284361073238"
+        },
+        "migration-receipts/old-held.json": {
+          "bytes": 2845,
+          "sha256": "cc475897361cdef7d586e18615d4dd73dbf32fbfcf8367559e4b129d5b90379d"
+        },
+        "migration-receipts/openmhd-m2c-b01-standing-w8-2e09bd5-support-handoff.held.json": {
+          "bytes": 2751,
+          "sha256": "11cd08aa6b839b3fc48c9fe5e7484d273b9f6fe3061404deacb1893d39a77aa1"
+        },
+        "migration-receipts/openmhd-m2c-b01-standing-w8-2e09bd5-support-handoff.intent.json": {
+          "bytes": 1048,
+          "sha256": "3c9716140acac18567cf4ca615d3123252d28b18a21f6978e53678a4b292a3cc"
+        },
+        "migration-receipts/openmhd-m2c-b01-standing-w8-2e09bd5-support-handoff.release-intent.json": {
+          "bytes": 20,
+          "sha256": "353582ba49370635c99455fbd0b8b867b205d8a521fb48b41424953a8aa2fd79"
+        },
+        "migration-receipts/openmhd-m2c-b01-standing-w8-2e09bd5-support-handoff.released.json": {
+          "bytes": 71,
+          "sha256": "e29c8d84cdce122e94f9996623233122edc8c09ce45e553b8c70e42f6cbfcc40"
+        },
+        "migration-receipts/openmhd-m2c-b01-standing-w8-2e09bd5-support-handoff.submit.json": {
+          "bytes": 77,
+          "sha256": "64374218b01da4e9f6a70ff29cf6d0437991cd3b71f4bc86e5d687b0e1407ba1"
+        },
+        "rehearsal.json": {
+          "bytes": 2743,
+          "sha256": "9691cebef0af527f892372892c3752c3482e90b3ca1b71779eb880092866bcf1"
+        },
+        "selection.json": {
+          "bytes": 400,
+          "sha256": "3a38e73e671da50aae42d6d2d901aabae9653293b7be0fb37e32d4293df2ddbc"
+        },
+        "stage.sha256": {
+          "bytes": 1296,
+          "sha256": "f8adc9822e1d66ab4c8b284f4f63e6acb873bb95b9ba78bf8e32ba5b1d8c1d8d"
+        }
+      }
+    },
+    "travelling": {
+      "archive": {
+        "bytes": 3882,
+        "sha256": "e08be8eb7fda00bb5b84b1bf6c33d512731f06ec49797d0095f4e31238a8ca4a"
+      },
+      "dependencies": [
+        "961"
+      ],
+      "native_jobs": {
+        "travelling-0": "959",
+        "travelling-1": "960",
+        "travelling-2": "961"
+      },
+      "new_gate": "1011",
+      "next_gate_observation": {
+        "Dependency": "afterok:961(unfulfilled)",
+        "ExitCode": "0:0",
+        "JobName": "openmhd-m2c-b01-travelling-w9-2e09bd5-support-handoff",
+        "JobState": "PENDING",
+        "Priority": "1",
+        "Reason": "Dependency",
+        "RunTime": "00:00:00",
+        "job": "1011"
+      },
+      "old_gate": "962",
+      "old_gate_observation": {
+        "Dependency": "afterok:961(unfulfilled)",
+        "ExitCode": "0:0",
+        "JobName": "openmhd-m2c-b01-travelling-w9-2e09bd5-review",
+        "JobState": "PENDING",
+        "Priority": "0",
+        "Reason": "JobHeldUser",
+        "RunTime": "00:00:00",
+        "job": "962"
+      },
+      "preparations": {
+        "travelling-0": {
+          "candidate": {
+            "bytes": 3197,
+            "sha256": "7a1983150eb232a6027275f27006076b80e956f05487d95e35ee71f258e9b5f9"
+          },
+          "changed": [
+            "inputs/jitter_geometry.py",
+            "inputs/preflight.json",
+            "inputs/review-plan.json",
+            "inputs/review_checkpoint_window.py",
+            "inputs/review_evolution.py",
+            "inputs/review_metric_event_window.py",
+            "inputs/slurm_b01_window.py"
+          ],
+          "original": {
+            "bytes": 3197,
+            "sha256": "0ac24e8ff2250cd2b6ede453f4263e866534316a6028f0e075949836658b638f"
+          },
+          "preflight": {
+            "bytes": 262,
+            "sha256": "a70c7641be9723f7ef891f69342231c16cdef9dfc7ebfb8de746d61b33e0278b"
+          }
+        },
+        "travelling-1": {
+          "candidate": {
+            "bytes": 3197,
+            "sha256": "671ea145023e2a06dbe275d653aa9b064798dda946cf00e918ae4f3ba2bef0a7"
+          },
+          "changed": [
+            "inputs/jitter_geometry.py",
+            "inputs/preflight.json",
+            "inputs/review-plan.json",
+            "inputs/review_checkpoint_window.py",
+            "inputs/review_evolution.py",
+            "inputs/review_metric_event_window.py",
+            "inputs/slurm_b01_window.py"
+          ],
+          "original": {
+            "bytes": 3197,
+            "sha256": "4ed3c0465e672916b821b63b74c0d395a9ce3f32299e775dfc656254c3fbc124"
+          },
+          "preflight": {
+            "bytes": 262,
+            "sha256": "3e47662d032941aca0a05e61ae7e54aa90c17c580ac852858b0fd62480031abc"
+          }
+        },
+        "travelling-2": {
+          "candidate": {
+            "bytes": 3197,
+            "sha256": "26dd9a4ed45ea60fd27d9fe50e518bc7ef4fe5964373759b69dd65f14819fa4a"
+          },
+          "changed": [
+            "inputs/jitter_geometry.py",
+            "inputs/preflight.json",
+            "inputs/review-plan.json",
+            "inputs/review_checkpoint_window.py",
+            "inputs/review_evolution.py",
+            "inputs/review_metric_event_window.py",
+            "inputs/slurm_b01_window.py"
+          ],
+          "original": {
+            "bytes": 3197,
+            "sha256": "74f6351fe784d23bb3474f9ac9dbe4cda0846c8bb6878381bb1bd4452cfe91e5"
+          },
+          "preflight": {
+            "bytes": 262,
+            "sha256": "b950372e44258057b31710a3074710e74d69a44b3b93f1560541ba2d0336431d"
+          }
+        }
+      },
+      "receipts": {
+        "handoff.json": {
+          "bytes": 769,
+          "sha256": "792159f9cf3ece6b87736a7a8f48c1bb427e4462949de8fd4ed6cd7dccb98ecd"
+        },
+        "migration-receipts/handoff.stored.sbatch": {
+          "bytes": 414,
+          "sha256": "a6c6518b252d957a8c4c3c84b52b704b5b7de86719e98e400179505fb98ee09a"
+        },
+        "migration-receipts/hold.intent.json": {
+          "bytes": 63,
+          "sha256": "4b59d0e596a3ae902e49d90abb8a06b43ed5e61ddd142fe503b470ef815426e7"
+        },
+        "migration-receipts/hold.receipt.json": {
+          "bytes": 54,
+          "sha256": "83395cbaf5cbebe654f352914cdd7b569643698a8b687ae84b6ea7e5b6f4dd9e"
+        },
+        "migration-receipts/old-before-hold.json": {
+          "bytes": 2754,
+          "sha256": "1124a2268ad52dd3dd7e086c0b7ec5ba872da4d1176b71ffdbc5ed828376116a"
+        },
+        "migration-receipts/old-held.json": {
+          "bytes": 2755,
+          "sha256": "6290104f83c3208edcfaf283fc94ef22486f90a32166dda6280ceb2d3bbd5820"
+        },
+        "migration-receipts/openmhd-m2c-b01-travelling-w9-2e09bd5-support-handoff.held.json": {
+          "bytes": 2711,
+          "sha256": "c551a7506866e624f266268d29bf386475ab3bb6f45e4636a407a65ef585bc46"
+        },
+        "migration-receipts/openmhd-m2c-b01-travelling-w9-2e09bd5-support-handoff.intent.json": {
+          "bytes": 1052,
+          "sha256": "ccd9efde4bfbfca7b63ce3b3572888d9186508674c8af75f09d2fd1e07127a14"
+        },
+        "migration-receipts/openmhd-m2c-b01-travelling-w9-2e09bd5-support-handoff.release-intent.json": {
+          "bytes": 20,
+          "sha256": "8134a301e3a59d8160035648604c5aa4e84803110983938c7c2f6584d8646314"
+        },
+        "migration-receipts/openmhd-m2c-b01-travelling-w9-2e09bd5-support-handoff.released.json": {
+          "bytes": 71,
+          "sha256": "8084a500af4d777caf1014f899d22443c7785f5c6cb66b27378c3a28aa7d2690"
+        },
+        "migration-receipts/openmhd-m2c-b01-travelling-w9-2e09bd5-support-handoff.submit.json": {
+          "bytes": 77,
+          "sha256": "6dde1cf04e6c4a1928b00e4f69ff92ba10bca8c638dface73af09fea2a89b484"
+        },
+        "rehearsal.json": {
+          "bytes": 2749,
+          "sha256": "87094ffb2e6a84246048680bc9ecc69eecc3c50e606e736b3cb5929fc8d38748"
+        },
+        "selection.json": {
+          "bytes": 394,
+          "sha256": "70e1a29aa45c34e81a57169a14300d3cece9ae77896957f6a7d009c0a90e49c1"
+        },
+        "stage.sha256": {
+          "bytes": 1296,
+          "sha256": "20c212e0b00512f90498074be9e2dfa8abdbee962c5788422a4b299379e4fdd9"
+        }
+      }
+    }
+  },
+  "original_retained_review_seconds": 3927.284853003999,
+  "relative_walltime_reduction": 0.627718990472347,
+  "replay": {
+    "controls": {
+      "bytes": 990,
+      "sha256": "4adf767b28bae9125ea46ae897a03ec11b83a09184e022f9a48d11b33e27544d"
+    },
+    "elapsed_seconds": 1462.0535697789892,
+    "intervals": 257,
+    "job": "996",
+    "native_executed": false,
+    "original_review": {
+      "bytes": 1033606,
+      "sha256": "b5a4f9aff027b5ba981b3f1d3d72624f3e23691dadbb66b17e47302a2dba9513"
+    },
+    "original_workflow": "slurm/879",
+    "plan": {
+      "bytes": 4571,
+      "sha256": "6fbe89134963a791c73763cc65711f56d6980c083103f0bd4fed3daec54437de"
+    },
+    "same_science": true,
+    "scientific": {
+      "bytes": 1032135,
+      "sha256": "f3bdebfcbe27a24c4b79a8a138720ac4a87e43bc90d7f946f161e5ad1d2f6402"
+    },
+    "snapshots": 258,
+    "source": "a732e17b51cfeaec13f3c080bb9aaf25d6b2f9a7",
+    "workers": 8
+  },
+  "replay_archive": {
+    "bytes": 338364,
+    "sha256": "b145300f8877b6b0e7dc879ad641ab64449e8db84da7805e7d360fe8c837e6e8"
+  },
+  "replay_receipts": {
+    "controls.log": {
+      "bytes": 990,
+      "sha256": "4adf767b28bae9125ea46ae897a03ec11b83a09184e022f9a48d11b33e27544d"
+    },
+    "dispatch.json": {
+      "bytes": 436,
+      "sha256": "0d45d67ecefcabf01e3135d313ffe648fdef7203aaf03ea55195ed80311fb370"
+    },
+    "prepared-next-window/parent-window.json": {
+      "bytes": 16475,
+      "sha256": "28e2f7347cf09f1bf8119d3fa5a58c872196aa2cd76f62265c6707849509a545"
+    },
+    "prepared-next-window/prepared.json": {
+      "bytes": 578,
+      "sha256": "024c2ab07a0fe0a8480fabd5e98b89c54761e9b51ee6abac4fb989c5b86423f1"
+    },
+    "receipts/verify.stored.sbatch": {
+      "bytes": 548,
+      "sha256": "33ace145879b024ca6684da9fd269dab019d6f250f88929b0c744522cf4a6318"
+    },
+    "scientific.json": {
+      "bytes": 1032135,
+      "sha256": "f3bdebfcbe27a24c4b79a8a138720ac4a87e43bc90d7f946f161e5ad1d2f6402"
+    },
+    "slurm-996.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "slurm-996.out": {
+      "bytes": 72,
+      "sha256": "3ca13c268e889ffb5a24fbc2dd3d2e6d247ac92a24656b3c0dc1234c36009fc3"
+    },
+    "stage.sha256": {
+      "bytes": 1571,
+      "sha256": "02451b0a0b6885c480659a3ffa91d3c75c5d2999ecf8eeaf7323e8a391756cf1"
+    },
+    "started.json": {
+      "bytes": 4061,
+      "sha256": "ec51512d951d4247f9d8beb01a3035ee9909f62a3d29c5e4802b836bc7878e24"
+    },
+    "verification.json": {
+      "bytes": 754,
+      "sha256": "5648d18a6a66815577ae370b435416300db014028f780879f9a4a846656b3998"
+    }
+  },
+  "schema": "m2c-b01-integrated-support-review-handoffs-v1",
+  "whole_B01": false,
+  "whole_C02": false
+}

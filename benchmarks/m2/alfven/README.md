@@ -2300,6 +2300,28 @@ Jobs 959–961 started window nine from the three verified checkpoints.
 
 [Earlier third-window outcomes and common-profile launches](../../../tests/reference/m2c_oblique_wave/c02-b01-common-resolved-limiters-20261206/verification.json)
 
+### Certified support reuse in the B01 reviewer
+
+The independent checker proposes current vertices using the previous
+snapshot's oriented plane identities. It recomputes every intersection
+on the current planes and certifies the resulting closed surface
+against all current halfspaces. A failed proposal triggers complete
+exact edge enumeration.
+
+On the archived strongest travel boost from window six, eight
+physical cores and certified support reuse reproduced the full
+scientific report byte for byte. The replay checked all 257 intervals,
+258 snapshots and their independent flux ledgers. The integrated
+review took 24.37 minutes, compared with 65.45 minutes for the
+original retained review.
+
+Slurm gates 1010 and 1011 admit the next standing and travelling
+windows after their original prerequisites pass. The rehearsals
+verified the original solver inputs and the exact qualified reader
+sources. The next windows use four Rust threads and eight reviewer
+workers per frame.
+[Full replay, rehearsal and live gate receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-exact-support-continuity-replay-20261206/integrated-window-and-handoffs.json)
+
 ### Geometry rebuild for rigid jittered meshes
 
 A uniform periodic translation has constant face area vectors and
