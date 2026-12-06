@@ -1044,6 +1044,12 @@ physical report from job 760. The recovered admission 781 released
 job 782 on Newton's second node from the original step-two checkpoint
 with a 32-step limit.
 
+Job 782 completed through step 34 in 4,674 native seconds. All 64
+predictor and corrector stages passed the partial checks. The maximum
+normalized material and mean-field errors were $1.34\times10^{-14}$
+and $1.01\times10^{-14}$. Job 820 loaded the exact step-34 checkpoint.
+[First continuation, stage records and checkpoint link](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/standing-continuation-and-travelling-admission.json)
+
 The rigid spatial ladder uses one binary at every resolution. Standing
 reviews 783 and 785 passed the six physical checks on the calibrated
 binary. The new $16^3$ standing wave reproduced job 759's scientific
@@ -1058,8 +1064,13 @@ catalog and cap $T/(16N)$, with only the wave selection changed.
 | Travelling | $8^3$ | 128 | 69.43% |
 
 Jobs 807 and 808 run and independently review the $16^3$ travelling
-wave. The $32^3$ and $64^3$ full-period endpoints are required for
-the spatial tests.
+wave. Jobs 822 and 823 calibrate and review the first two steps at
+$32^3$ after the $16^3$ review passes, using the same rigid catalog
+and executable as the standing calibration. Job 824 advances that
+travelling checkpoint through two further steps with four and eight
+workers to test whether the trace and checkpoint bytes match.
+The $32^3$ and $64^3$ full-period endpoints are required for the
+spatial tests.
 [Coarse same-build results and native trace hashes](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/coarse-periods.json)
 [Complete coarse review, recovery and allocation receipts](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/period-admission.json)
 
