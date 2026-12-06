@@ -440,8 +440,19 @@ to within $2.2\times10^{-14}$ of the initial energy.
 Jobs 786 and 787 test two separate changes at the original CFL and
 the same prefix end time. Job 786 keeps linear reconstruction and
 uses SSPRK2. Job 787 keeps VL2 and uses donor-cell reconstruction.
-Each candidate must clear the same material budget and floor checks
-before a full reference comparison.
+The donor-cell control reached the common time in 368 cycles with
+zero active-cell floor events and a maximum normalized material
+drift of $2.10\times10^{-13}$. This passed both prefix checks.
+The original linear prefix recorded 752 corrector corrections. Their
+integrated energy differs from the original full run's energy gain
+by $1.76\times10^{-13}$ of the initial energy.
+
+Admission job 789 released a separately registered $64^3$ and $128^3$
+donor-cell pair on the original Athena++ executable and CFL number.
+Jobs 791 and 792 use identical input decks and evolve to $t=0.02$.
+Comparison job 793 requires both complete endpoint reviews before
+reducing the spatial differences onto common $8^3$ and $16^3$ cells.
+[Passing prefix and matched full-reference release](../../../tests/reference/m2c_c03_initial/ct-blast128-spatial-release-20261206/donor-prefix-release.json)
 
 ### Central slab comparisons
 
