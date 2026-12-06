@@ -1212,10 +1212,20 @@ error of $1.06\times10^{-14}$ and projection residual of
 $1.00\times10^{-11}$. The recorded geometric conservation residual
 was zero. Minimum density and pressure were 0.99642 and 0.099351,
 and no reconstruction fallback occurred. The checkpoint hash matches
-its trace receipt. Independent full-period review is queued as job 922.
+its trace receipt. Independent job 922 passed all six physical checks
+through step 513 at one period. The final relative magnetic $L_1$ error
+was 9.2893% on this $32^3$ mesh.
 [First segment, checkpoint lineage and raw artifact identities](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/averaged-screen-n32-period-progress.json)
+[Complete standing-period review](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/averaged-screen-n32-standing-period.json)
 
-
+The matched $32^3$ rigid jittered travelling trial used the same two
+executables on eight physical cores. Job 1101 ran each executable twice
+for two steps. The averaged screen reduced median projection time from
+93.33 to 34.04 seconds and median Heun time from 96.50 to 37.16 seconds
+per step, a 61.5% reduction. Stage-solve iterations decreased from
+22,742 to 6,818. The largest compared state difference was
+$2.45\times10^{-12}$, and all four trials passed the physical checks.
+[Measured travelling comparison and checkpoint identities](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/averaged-screen-n32-travelling-trial.json)
 
 
 Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
