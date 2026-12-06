@@ -1597,6 +1597,12 @@ mean field and face coverage for all 32 stages. Retain the timing
 breakdown and checkpoint for the subsequent full-period decisions.
 [Registered regular rigid catalogs and full-period resources](../../../tests/reference/m2c_oblique_wave/6b65d5afa4/motion-n64.json).
 
+The matching regular rigid $8^3$ and $16^3$ waves use the same
+executable and projected initialization for their full periods at
+cap $T/(16N)$. The $32^3$ waves first measure 16 accepted steps to
+set the continuation budget. Each run has a separate original
+catalog binding and independent physical reviewer.
+
 The fixed standing wave on the same $32^3$ catalog also passed its physical
 review at cap $T/1024$. Magnetic errors at $T/512$ and $T/1024$ were
 3.76723% and 3.76740% of the wave amplitude, respectively. Both runs used
