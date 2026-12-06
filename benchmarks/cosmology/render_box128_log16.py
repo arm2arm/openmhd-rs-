@@ -144,7 +144,7 @@ def render(root, output):
     shutil.copyfile(output / "frame-15.png", poster)
     command = ["ffmpeg", "-nostdin", "-v", "error", "-n", "-framerate", "5/4",
                "-i", str(output / "frame-%02d.png"), "-vf", "fps=30,tpad=stop_mode=clone:stop_duration=2",
-               "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "19",
+               "-c:v", "libx264", "-threads", "4", "-pix_fmt", "yuv420p", "-preset", "medium", "-crf", "19",
                "-movflags", "+faststart", str(movie)]
     subprocess.run(command, check=True)
     with (output / "snapshots.csv").open("x", newline="") as stream:
