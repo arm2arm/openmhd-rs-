@@ -1,0 +1,355 @@
+--- a/crates/mhd-vector-pot/src/moving3/projection.rs
++++ b/crates/mhd-vector-pot/src/moving3/projection.rs
+@@ -14,6 +14,7 @@
+     diagonal: Vec<Vec3>,
+     screen_scales: Option<Vec<f64>>,
+     periodic: Option<PeriodicScreen>,
++    averaged_preconditioner: Option<PeriodicScreen>,
+     method: InductionCorrection3,
+ }
+
+@@ -69,7 +70,7 @@
+                 operator.diagonal[0].map(|d| d * scales[0]),
+             );
+         }
+-        Ok(operator)
++        Ok(operator.with_averaged_preconditioner(mesh))
+     }
+
+     pub(super) fn from_rows(
+@@ -142,9 +143,27 @@
+             diagonal,
+             screen_scales,
+             periodic: None,
++            averaged_preconditioner: None,
+             method,
+         })
+     }
++    fn with_averaged_preconditioner(
++        mut self,
++        mesh: &moving_mesh::three_d::operator_mesh::OperatorMesh3,
++    ) -> Self {
++        if self.periodic.is_some() {
++            return self;
++        }
++        if let Some(scales) = &self.screen_scales {
++            self.averaged_preconditioner =
++                PeriodicScreen::averaged(mesh, &self.rows, &self.volumes, &self.diagonal, scales);
++            if self.averaged_preconditioner.is_some() {
++                eprintln!("C02_AVERAGED_SCREEN {}", self.rows.len());
++            }
++        }
++        self
++    }
++
+     fn curl_row(&self, x: &[Vec3], i: usize) -> Vec3 {
+         self.rows[i]
+             .iter()
+@@ -192,6 +211,10 @@
+         inner(work, work).sqrt()
+     }
+     fn precondition_into(&self, x: &[Vec3], output: &mut [Vec3]) {
++        if let Some(averaged) = &self.averaged_preconditioner {
++            averaged.solve(x, output);
++            return;
++        }
+         for (i, ((slot, r), &column)) in output.iter_mut().zip(x).zip(&self.diagonal).enumerate() {
+             let d = self.screen_scales.as_ref().map_or(column, |scales| {
+                 column.map(|value| value + scales[i] * value)
+@@ -372,7 +395,11 @@
+         assert!(scaled < 0.01 * original);
+     }
+
+-    fn shuffled_uniform_screen() -> (ScreenedCurl, Vec<Vec3>) {
++    fn shuffled_uniform_screen() -> (
++        ScreenedCurl,
++        Vec<Vec3>,
++        moving_mesh::three_d::operator_mesh::OperatorMesh3,
++    ) {
+         let n = 8_usize;
+         let cells = n.pow(3);
+         let sites: Vec<_> = (0..cells)
+@@ -402,12 +429,12 @@
+             .collect();
+         let screen = ScreenedCurl::new(&op, InductionCorrection3::MeshScaledResidual).unwrap();
+         assert!(screen.periodic.is_some());
+-        (screen, defect)
++        (screen, defect, op.mesh().clone())
+     }
+
+     #[test]
+     fn periodic_screen_matches_cg_on_shuffled_owners() {
+-        let (mut screen, defect) = shuffled_uniform_screen();
++        let (mut screen, defect, _) = shuffled_uniform_screen();
+         let (direct, direct_report) = screen.correction(&defect, 1. / 32.).unwrap();
+         assert_eq!(direct_report.iterations, 0);
+         assert!(direct_report.rhs_norm > 1e-30 && direct_report.true_residual <= 1e-11);
+@@ -425,7 +452,7 @@
+
+     #[test]
+     fn periodic_screen_rejects_mismatched_sparse_rows() {
+-        let (mut screen, defect) = shuffled_uniform_screen();
++        let (mut screen, defect, _) = shuffled_uniform_screen();
+         // Keep the representative Fourier row but change another row of the
+         // actual operator. This simulates a stencil that varies by owner.
+         screen.rows[1][0].1[0] += 1.;
+@@ -442,6 +469,42 @@
+         for (a, b) in fallback.into_iter().zip(cg) {
+             assert_eq!(a.map(f64::to_bits), b.map(f64::to_bits));
+         }
++    }
++
++    #[test]
++    fn averaged_periodic_preconditioner_solves_the_original_sparse_system() {
++        let (screen, defect, mesh) = shuffled_uniform_screen();
++        let mut rows: Vec<BTreeMap<_, _>> = screen
++            .rows
++            .iter()
++            .zip(&screen.volumes)
++            .map(|(row, &volume)| {
++                row.iter()
++                    .map(|&(owner, g)| (owner, g.map(|v| v * volume)))
++                    .collect()
++            })
++            .collect();
++        // One owner row differs, so the averaged matrix cannot be used as
++        // the governing matrix even though the owner slots form a lattice.
++        rows[1].first_entry().unwrap().get_mut()[0] += 1. / 64.;
++        let sparse = ScreenedCurl::from_rows(
++            screen.volumes,
++            rows,
++            InductionCorrection3::MeshScaledResidual,
++        )
++        .unwrap();
++        let (reference, _) = sparse.solve(&defect, 1. / 32.).unwrap();
++        let accelerated = sparse.with_averaged_preconditioner(&mesh);
++        assert!(accelerated.averaged_preconditioner.is_some());
++        assert!(accelerated.periodic.is_none());
++        let (answer, report) = accelerated.solve(&defect, 1. / 32.).unwrap();
++        assert!(report.iterations > 0 && report.true_residual <= 1e-9);
++        let delta: Vec<_> = answer
++            .iter()
++            .zip(&reference)
++            .map(|(&a, &b)| sub(a, b))
++            .collect();
++        assert!(inner(&delta, &delta).sqrt() <= 1e-8 * inner(&reference, &reference).sqrt());
+     }
+
+     #[test]
+@@ -626,6 +689,7 @@
+         let scaled_screen =
+             ScreenedCurl::new(&op, InductionCorrection3::MeshScaledResidual).unwrap();
+         assert!(scaled_screen.periodic.is_none());
++        assert!(scaled_screen.averaged_preconditioner.is_some());
+         let a: Vec<Vec3> = (0..sites.len())
+             .map(|i| std::array::from_fn(|k| (((7 * i + 11 * k + 1) % 19) as f64 - 9.) / 16.))
+             .collect();
+--- a/crates/mhd-vector-pot/src/moving3/projection/spectral.rs
++++ b/crates/mhd-vector-pot/src/moving3/projection/spectral.rs
+@@ -7,10 +7,14 @@
+ const MODE_GRAIN: NonZeroUsize = NonZeroUsize::new(256).unwrap();
+ const TILE_COLUMNS: usize = 64;
+
+-pub(super) struct PeriodicScreen {
++struct PeriodicLattice {
+     side: usize,
+     owners: Vec<usize>,
+     owner_slots: Vec<usize>,
++}
++
++pub(super) struct PeriodicScreen {
++    lattice: PeriodicLattice,
+     modes: Vec<NormalMode>,
+     forward: Arc<dyn Fft<f64>>,
+     inverse: Arc<dyn Fft<f64>>,
+@@ -65,28 +69,12 @@
+     }
+ }
+
+-impl PeriodicScreen {
+-    pub(super) fn build(
+-        mesh: &OperatorMesh3,
+-        first_curl_row: &[(usize, Vec3)],
+-        volumes: &[f64],
+-        screen: Vec3,
+-    ) -> Option<Self> {
++impl PeriodicLattice {
++    fn build(mesh: &OperatorMesh3, max_displacement: f64) -> Option<Self> {
+         let domain = mesh.domain();
+-        if domain.boundary != Boundary3::Periodic
+-            || screen.iter().any(|s| !s.is_finite() || *s <= 0.)
+-        {
+-            return None;
+-        }
+-        let volume = volumes[0];
+         let count = mesh.cells().len();
+         let side = (count as f64).cbrt().round() as usize;
+-        if side < 2
+-            || side.checked_pow(3)? != count
+-            || volumes
+-                .iter()
+-                .any(|&v| (v / volume - 1.).abs() > 64. * f64::EPSILON)
+-        {
++        if domain.boundary != Boundary3::Periodic || side < 2 || side.checked_pow(3)? != count {
+             return None;
+         }
+         let origin = mesh.cells()[0].centroid;
+@@ -100,7 +88,7 @@
+                 let nearest = fraction.round();
+                 if !nearest.is_finite()
+                     || nearest.abs() > side as f64
+-                    || (nearest - fraction).abs() > 32. * f64::EPSILON * side as f64
++                    || (nearest - fraction).abs() > max_displacement
+                 {
+                     return None;
+                 }
+@@ -114,29 +102,108 @@
+             owners[slot] = i;
+             owner_slots.push(slot);
+         }
+-
++        Some(Self {
++            side,
++            owners,
++            owner_slots,
++        })
++    }
++
++    fn offset(&self, row: usize, source: usize) -> usize {
++        let n = self.side;
++        let from = self.owner_slots[row];
++        let to = self.owner_slots[source];
++        let axis = |stride| (to / stride % n + n - from / stride % n) % n;
++        axis(1) + n * (axis(n) + n * axis(n * n))
++    }
++}
++
++impl PeriodicScreen {
++    pub(super) fn build(
++        mesh: &OperatorMesh3,
++        first_curl_row: &[(usize, Vec3)],
++        volumes: &[f64],
++        screen: Vec3,
++    ) -> Option<Self> {
++        let volume = *volumes.first()?;
++        if volumes
++            .iter()
++            .any(|&v| (v / volume - 1.).abs() > 64. * f64::EPSILON)
++        {
++            return None;
++        }
++        let side = (mesh.cells().len() as f64).cbrt().round();
++        let lattice = PeriodicLattice::build(mesh, 32. * f64::EPSILON * side)?;
++        let mut kernel = vec![[0.; 3]; volumes.len()];
++        for &(owner, weight) in first_curl_row {
++            kernel[lattice.owner_slots[owner]] = weight;
++        }
++        Self::from_kernel(lattice, &kernel, volume, screen)
++    }
++
++    pub(super) fn averaged(
++        mesh: &OperatorMesh3,
++        rows: &[Vec<(usize, Vec3)>],
++        volumes: &[f64],
++        diagonal: &[Vec3],
++        scales: &[f64],
++    ) -> Option<Self> {
++        let lattice = PeriodicLattice::build(mesh, 0.45)?;
++        let cells = lattice.owners.len();
++        if diagonal.iter().flatten().any(|&d| d <= 0.) {
++            return None;
++        }
++        let mut kernel = vec![[0.; 3]; cells];
++        let mut screen = [0.; 3];
++        let average = 1. / cells as f64;
++        for (i, row) in rows.iter().enumerate() {
++            for &(owner, weight) in row {
++                let offset = lattice.offset(i, owner);
++                kernel[offset] = axpy(kernel[offset], average, weight);
++            }
++            // The extra diagonal belongs only to the preconditioner. It
++            // limits amplification of approximate longitudinal modes.
++            screen = axpy(screen, average * (scales[i] + 1. / 16.), diagonal[i]);
++        }
++        Self::from_kernel(
++            lattice,
++            &kernel,
++            volumes.iter().sum::<f64>() * average,
++            screen,
++        )
++    }
++
++    fn from_kernel(
++        lattice: PeriodicLattice,
++        kernel: &[Vec3],
++        volume: f64,
++        screen: Vec3,
++    ) -> Option<Self> {
++        if !volume.is_finite() || volume <= 0. || screen.iter().any(|s| !s.is_finite() || *s <= 0.)
++        {
++            return None;
++        }
++        let side = lattice.side;
+         let mut planner = FftPlanner::new();
+         let forward = planner.plan_fft_forward(side);
+         let inverse = planner.plan_fft_inverse(side);
+         // C applies the row at offsets +delta, so its symbol uses the
+         // unnormalized inverse FFT of the real stencil.
+         let symbol: [Vec<Complex64>; 3] = std::array::from_fn(|axis| {
+-            let mut grid = vec![Complex64::default(); count];
+-            for &(owner, weight) in first_curl_row {
+-                grid[owner_slots[owner]].re = weight[axis];
+-            }
++            let mut grid: Vec<_> = kernel
++                .iter()
++                .map(|weight| Complex64::from(weight[axis]))
++                .collect();
+             transform(side, inverse.as_ref(), &mut grid);
+             grid
+         });
+-        let modes = parallel::map_indexed(count, MODE_GRAIN, |i| {
++        let modes = parallel::map_indexed(kernel.len(), MODE_GRAIN, |i| {
+             NormalMode::new(symbol.each_ref().map(|grid| grid[i]), volume, screen)
+         })
+         .into_iter()
+         .collect::<Option<_>>()?;
+         Some(Self {
+-            side,
+-            owners,
+-            owner_slots,
++            lattice,
+             modes,
+             forward,
+             inverse,
+@@ -145,10 +212,10 @@
+
+     pub(super) fn solve(&self, rhs: &[Vec3], output: &mut [Vec3]) {
+         let mut fields: [Vec<Complex64>; 3] = std::array::from_fn(|k| {
+-            let mut grid = parallel::map_indexed(self.owners.len(), MODE_GRAIN, |i| {
+-                Complex64::from(rhs[self.owners[i]][k])
++            let mut grid = parallel::map_indexed(self.lattice.owners.len(), MODE_GRAIN, |i| {
++                Complex64::from(rhs[self.lattice.owners[i]][k])
+             });
+-            transform(self.side, self.forward.as_ref(), &mut grid);
++            transform(self.lattice.side, self.forward.as_ref(), &mut grid);
+             grid
+         });
+         let [x, y, z] = &mut fields;
+@@ -156,13 +223,13 @@
+             [*x, *y, *z] = mode.solve([*x, *y, *z]);
+         }
+         for grid in &mut fields {
+-            transform(self.side, self.inverse.as_ref(), grid);
+-        }
+-        let scale = (self.owners.len() as f64).recip();
++            transform(self.lattice.side, self.inverse.as_ref(), grid);
++        }
++        let scale = (self.lattice.owners.len() as f64).recip();
+         parallel::fill_indexed(output, MODE_GRAIN, |i| {
+             fields
+                 .each_ref()
+-                .map(|grid| scale * grid[self.owner_slots[i]].re)
++                .map(|grid| scale * grid[self.lattice.owner_slots[i]].re)
+         });
+     }
+ }

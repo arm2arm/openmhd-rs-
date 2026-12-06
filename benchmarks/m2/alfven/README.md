@@ -1171,6 +1171,20 @@ preconditioner on that route after attempting the exact periodic solve.
 The original comparison has no paired timing verdict.
 [Original activation rejection and follow-up job identities](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/averaged-screen-activation-rejection.json)
 
+In the repaired comparison on the $16^3$ jittered standing wave, job 905
+passed all four bounded physical checks and both exact within-build
+repeats. The FFT approximates the inverse using the periodic average
+of the curl rows. Each PCG iteration still uses the original
+screened normal operator. The median Heun time fell from 7.73 to
+3.15 seconds, a 59.3% reduction. The accumulated stage-solve
+iterations fell from 11,280 to 3,632 across the matched samples.
+The largest compared state difference was $1.61\times10^{-11}$
+against $10^{-8}$. Jobs 904 and 905 establish this two-step result.
+Job 911 compares the same executables on the calibrated $32^3$
+jittered standing-wave selection on 16 physical cores.
+[Exact build and timing records](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/averaged-screen-n16-trial.json) · [Tested quadratic-route patch](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/averaged-screen-quadratic.patch)
+
+
 Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
 same build and registered rigid catalog. Both use projected initial
 cell averages. Each runs in a separate four-CPU, 16 GiB allocation on
