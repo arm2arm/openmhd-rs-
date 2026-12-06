@@ -41,7 +41,7 @@ RESOLVED_FORMATS = {
 LEVELS = (8, 9, 10)
 
 
-def read_checkpoint(body, case):
+def read_checkpoint(body, case, *, include_gauge=False):
     def take(stream, count):
         block = stream.read(count)
         require(len(block) == count, "short checkpoint field")
@@ -100,7 +100,7 @@ def read_checkpoint(body, case):
             and reals(stream, 1) == (time,), "checkpoint wave model and time")
     require(all(0 <= v < 1 for v in reals(stream, 3)), "checkpoint auxiliary origin")
     take(stream, 24)  # The three signed auxiliary windings occupy all i64 bit patterns.
-    reals(stream, 3)  # Gauge offset.
+    offset = reals(stream, 3)
     totals = reals(stream, 5)
     require(min(totals[0], totals[4]) > 0, "checkpoint initial budgets")
     count = case["n"] ** 3
@@ -122,8 +122,11 @@ def read_checkpoint(body, case):
         previous = owner
     sized(stream, 32)  # The native reader checks the rebuilt geometry/rates witness.
     require(not stream.read(1), "checkpoint trailing bytes")
-    return dict(sha256=sha(body), bytes=len(body), window=window, level=level,
-                time=time, initial_gas=totals, owners=owners)
+    state = dict(sha256=sha(body), bytes=len(body), window=window, level=level,
+                 time=time, initial_gas=totals, owners=owners)
+    if include_gauge:
+        state["gauge"] = dict(guide=tuple(model[:3]), velocity=tuple(model[3:6]), offset=offset)
+    return state
 
 
 def checkpoint_snapshot(body, state):
