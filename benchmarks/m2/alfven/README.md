@@ -2349,9 +2349,10 @@ $1015/2^{64}$, below $2^{-54}$. This establishes the literal seam
 control for the opt-in `moving-mesh/rounded-unit-periodic-chart` build.
 Its translated-cloud path rounds the primary coordinate in the unit
 chart and canonicalizes an upper-seam rounding to the lower face and
-next winding. The candidate requires an independent coordinate replay,
-a checked restart across source revisions and the original physical
-and boost comparisons before release.
+next winding. The independent checkpoint reader selects those exact
+coordinate words with the `periodic_chart: rounded-unit-v1` case
+field. A checked restart across source revisions and the original
+physical and boost comparisons precede release.
 [Original failure, coordinate words and exact replay](../../../tests/reference/m2c_oblique_wave/c02-b01-travelling-w10-seam-20261206/verification.json)
 
 ### Geometry rebuild for rigid jittered meshes

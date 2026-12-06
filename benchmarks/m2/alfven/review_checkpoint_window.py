@@ -253,6 +253,7 @@ def previous_state(checkpoint, review, case):
                 and old.get("source") == case["source"], "same resolved-face parent profile, source and boost")
     require(review["schema"] == SCHEMA and review["passed"] is True
             and (old["window"], old["event_level"]) == (case["window"] - 1, parent_level)
+            and old.get("periodic_chart") == case.get("periodic_chart")
             and all(old[key] == case[key] for key in ("binary", "wave", "n", "mesh", "motion",
                                                      "cap_count", "catalog_sha256", "threads"))
             and review["checkpoint"]["sha256"] == checkpoint["sha256"]
@@ -272,6 +273,9 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
     first = parent is None
     mode = "metric-event-checkpoint" if first else "metric-event-resume"
     split = split_checkpoint_translation(case)
+    chart = case.get("periodic_chart")
+    require(chart is None or (chart == "rounded-unit-v1" and split is not None),
+            "registered primary chart for the split periodic solver")
     boost = boost_velocity(case) if split is None else split
     if split is not None:
         mode = case["args"][0]
@@ -352,7 +356,7 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
     initial, areas, baseline, scales = measure_snapshot(
         before, *args, 0, start, parallel, workers, baseline, scales,
         n=n, anchor=(points, winding, Fraction(0)), boost=boost, once_rounded=split is not None,
-        vertex_supports=vertex_supports,
+        round_primary=chart is not None, vertex_supports=vertex_supports,
     )
     for state in states:
         require(all(abs(a - b) <= BUDGET_LIMIT * scale for a, b, scale in zip(state["initial_gas"], baseline, scales)),
@@ -369,7 +373,7 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
         current, new_areas, _, _ = measure_snapshot(
             after, *args, index, time, parallel, workers, baseline, scales,
             n=n, anchor=(points, winding, elapsed_arg), boost=boost, once_rounded=split is not None,
-            vertex_supports=vertex_supports,
+            round_primary=chart is not None, vertex_supports=vertex_supports,
         )
         required = tuple(schedule["required"].get(t, set()) for t in (tick, last))
         physical = verify_ledger(rows, before, after, (areas, new_areas), dt, scales, stages, current, required)

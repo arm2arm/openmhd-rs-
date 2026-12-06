@@ -127,7 +127,14 @@ def snapshot_header(line, step, owners, time):
     return faces
 
 
-def positions(stream, original, velocity, step, elapsed, *, starting_winding=None, once_rounded=False):
+def rounded_unit_lift(lifted):
+    winding = math.floor(lifted)
+    return F(float(lifted - winding)) + winding
+
+
+def positions(stream, original, velocity, step, elapsed, *, starting_winding=None,
+              once_rounded=False, round_primary=False):
+    require(not round_primary or once_rounded, "primary rounding requires a split periodic translation")
     points, windings = {}, {}
     mass = [array("d") for _ in range(5)]
     row = stream.line()
@@ -142,6 +149,8 @@ def positions(stream, original, velocity, step, elapsed, *, starting_winding=Non
         elif once_rounded:
             expected = tuple(F(float(x + image + elapsed * v))
                              for x, image, v in zip(start, anchor, velocity[owner]))
+            if round_primary:
+                expected = tuple(map(rounded_unit_lift, expected))
             require(all(0 <= point < 1 and -(1 << 63) <= image < (1 << 63)
                         for point, image in zip(p, w))
                     and tuple(x + image for x, image in zip(p, w)) == expected,
