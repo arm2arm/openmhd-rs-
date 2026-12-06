@@ -1,0 +1,489 @@
+{
+  "actual_acquired_artifact_hashes": {
+    "pilot-evidence-20261206T003257Z.tar.gz": {
+      "bytes": 6306854,
+      "sha256": "aaeb4f198f1e9859b77f46f7b096bd40d6de01b615bed3f6a31a7bc480299c69"
+    },
+    "rigid16-pilot-evidence.tar.gz": {
+      "bytes": 6300651,
+      "sha256": "edbb9b73ced20d1dcb73e90f29e0b68ac4adf2c60b9dca77f8375453602cd427"
+    }
+  },
+  "additional_fixed_16_periods": {
+    "executable": {
+      "bytes": 6535728,
+      "sha256": "bad0578b11df901596fda3d34346393fc89b1a46c49256f4822a2684c0100506"
+    },
+    "jobs": {
+      "openmhd-c02-init-16-fixed-projected-period": "644",
+      "openmhd-c02-init-16-fixed-sampled-period": "643"
+    },
+    "plan": {
+      "bytes": 2073,
+      "sha256": "ac437e3b1ef7737c0db99133909584ea6e209231ad8d92f2748746c0f241ada6"
+    },
+    "source": "4e6609cfb32e060673f8c1d35ad2b65643634995"
+  },
+  "controls": {
+    "build_stdout": {
+      "bytes": 551,
+      "sha256": "528c426d2e472ddf9ff8a73adc7dbf6b0532abd42962fecb50b74aefaffcc645"
+    },
+    "first_reader_attempt": {
+      "errors": 2,
+      "missing_scipy": true
+    },
+    "format_passed": true,
+    "numpy": "1.26.4",
+    "python": "3.9.25",
+    "python_reader_tests_passed": 25,
+    "reader_stdout": {
+      "bytes": 1151,
+      "sha256": "79e42c30810b22e1b72141dc63727c0dd1ce17604f035ecdb8bb44d29852c012"
+    },
+    "release_build_passed": true,
+    "rust_projection_test_passed": 1,
+    "rust_toolchain": "1.85.1",
+    "scipy": "1.13.1",
+    "strict_example_clippy_passed": true
+  },
+  "executable": {
+    "bytes": 6535728,
+    "sha256": "bad0578b11df901596fda3d34346393fc89b1a46c49256f4822a2684c0100506"
+  },
+  "first_pilot_wrapper_failures": {
+    "openmhd-c02-init-16-fixed-projected": {
+      "end": "2026-12-06T01:26:43",
+      "exit_code": "2:0",
+      "job": "635",
+      "no_native_started": true,
+      "start": "2026-12-06T01:26:43",
+      "state": "FAILED",
+      "stderr_sha256": "e21d663769ed1ad4d2a78979a9feb78acab2429de62201c2836008331d34b8b3"
+    },
+    "openmhd-c02-init-16-rigid-projected": {
+      "end": "2026-12-06T01:26:43",
+      "exit_code": "2:0",
+      "job": "636",
+      "no_native_started": true,
+      "start": "2026-12-06T01:26:43",
+      "state": "FAILED",
+      "stderr_sha256": "1a46d4307fbd2185337b19e1ca26d17b47d4ccdbe28f8bbb82a27c79df2b0f73"
+    },
+    "openmhd-c02-init-8-fixed-projected": {
+      "end": "2026-12-06T01:26:43",
+      "exit_code": "2:0",
+      "job": "632",
+      "no_native_started": true,
+      "start": "2026-12-06T01:26:43",
+      "state": "FAILED",
+      "stderr_sha256": "2ffa2e502c6cf5a3be8b064ebc01ee768a1977f7a2db07b64e861ea2870bfc0d"
+    },
+    "openmhd-c02-init-8-fixed-sampled": {
+      "end": "2026-12-06T01:26:43",
+      "exit_code": "2:0",
+      "job": "631",
+      "no_native_started": true,
+      "start": "2026-12-06T01:26:42",
+      "state": "FAILED",
+      "stderr_sha256": "6227c53c5edc8472f6f3942d084fdc8f9fe990a2bfcb21aa876c3d8f4cc11863"
+    },
+    "openmhd-c02-init-8-rigid-projected": {
+      "end": "2026-12-06T01:26:43",
+      "exit_code": "2:0",
+      "job": "634",
+      "no_native_started": true,
+      "start": "2026-12-06T01:26:43",
+      "state": "FAILED",
+      "stderr_sha256": "90225cfb7bf85cc18f91972bd56df8abd031c1395442b49c35dc969f40ad337c"
+    },
+    "openmhd-c02-init-8-rigid-sampled": {
+      "end": "2026-12-06T01:26:43",
+      "exit_code": "2:0",
+      "job": "633",
+      "no_native_started": true,
+      "start": "2026-12-06T01:26:43",
+      "state": "FAILED",
+      "stderr_sha256": "6d13993f703eb0821a328672e36e84a77c04459a0f0c39722b2c9546c746dfd0"
+    }
+  },
+  "fixed_8_full_period": {
+    "projected": {
+      "native_seconds": 50.55889616599961,
+      "review": {
+        "case": {
+          "args": [
+            "evolve-compact-cell-averages-projected-initial-v1",
+            "standing",
+            "catalog.txt",
+            "4",
+            "128"
+          ],
+          "binary": "bad0578b11df901596fda3d34346393fc89b1a46c49256f4822a2684c0100506",
+          "cap_count": 128,
+          "catalog_receipt_sha256": "887da196ce3bafaf0de3333f843deb38d39693b0cb43e4316fc7d2fbbe7af09b",
+          "catalog_sha256": "77290e26248cafbef2f0a670401f44debf5dd32b422b22ca64bb778b272de274",
+          "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+          "memory": "16Gi",
+          "mesh": "jitter",
+          "motion": "fixed",
+          "n": 8,
+          "program": "m2c-alfven",
+          "seconds": 14400,
+          "source": "4e6609cfb32e060673f8c1d35ad2b65643634995",
+          "threads": 4,
+          "wave": "standing"
+        },
+        "checks": {
+          "gas_budgets": true,
+          "gcl": true,
+          "mean_field": true,
+          "positive_stages": true,
+          "projection": true,
+          "quadratic_face_coverage": true
+        },
+        "extrema": {
+          "gas_budget": 2.1055953915304704e-15,
+          "gcl": 0.0,
+          "mean_field": 2.4032273299803364e-15,
+          "minimum_density": 0.9699218164837914,
+          "minimum_pressure": 0.09492784907720446,
+          "quadratic_face_fallbacks": 0,
+          "solve_residual": 9.98201207099814e-12
+        },
+        "final": {
+          "A_L1": 0.028823950856725365,
+          "B_L1_over_amplitude": 0.41812727002155925,
+          "cells": 512,
+          "divergence_rms": {
+            "cell_ls": 0.05220618696902263,
+            "face_limited": 0.06740373714333817,
+            "face_mean": 0.05994132403101004
+          },
+          "faces": 4063,
+          "gas": [
+            1.0,
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732,
+            1.16
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 0.9718992281053676,
+          "minimum_pressure": 0.0998020448918946,
+          "scaled_mean_drift": 0.0,
+          "step": 128,
+          "time": 0.2672612419124244,
+          "volume": 1.0,
+          "volume_mean_B": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ]
+        },
+        "heun_stages": 256,
+        "initial": {
+          "A_L1": 0.07106742832715768,
+          "B_L1_over_amplitude": 0.06059315273281577,
+          "cells": 512,
+          "divergence_rms": {
+            "cell_ls": 0.13932078339242476,
+            "face_limited": 0.17609193359875525,
+            "face_mean": 0.15895232554179023
+          },
+          "faces": 4063,
+          "gas": [
+            1.0,
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732,
+            1.16
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 1.0,
+          "minimum_pressure": 0.09471906769419278,
+          "scaled_mean_drift": 0.0,
+          "step": 0,
+          "time": 0.0,
+          "volume": 1.0,
+          "volume_mean_B": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ]
+        },
+        "native_job": "639",
+        "passed": true
+      },
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "df6823c96c05a3732f85db97717b6bdc0fd721afd9d15dee3909d040c554e21d"
+    },
+    "sampled": {
+      "native_seconds": 50.19902560700211,
+      "review": {
+        "case": {
+          "args": [
+            "evolve-compact-cell-averages-mesh-scaled-residual-v1",
+            "standing",
+            "catalog.txt",
+            "4",
+            "128"
+          ],
+          "binary": "bad0578b11df901596fda3d34346393fc89b1a46c49256f4822a2684c0100506",
+          "cap_count": 128,
+          "catalog_receipt_sha256": "887da196ce3bafaf0de3333f843deb38d39693b0cb43e4316fc7d2fbbe7af09b",
+          "catalog_sha256": "77290e26248cafbef2f0a670401f44debf5dd32b422b22ca64bb778b272de274",
+          "face_reconstruction": "compact-cell-averages-mesh-scaled-residual-v1",
+          "memory": "16Gi",
+          "mesh": "jitter",
+          "motion": "fixed",
+          "n": 8,
+          "program": "m2c-alfven",
+          "seconds": 14400,
+          "source": "4e6609cfb32e060673f8c1d35ad2b65643634995",
+          "threads": 4,
+          "wave": "standing"
+        },
+        "checks": {
+          "gas_budgets": true,
+          "gcl": true,
+          "mean_field": true,
+          "positive_stages": true,
+          "projection": true,
+          "quadratic_face_coverage": true
+        },
+        "extrema": {
+          "gas_budget": 1.7227598657976575e-15,
+          "gcl": 0.0,
+          "mean_field": 2.317265955455123e-15,
+          "minimum_density": 0.9858567981169012,
+          "minimum_pressure": 0.09854287208236764,
+          "quadratic_face_fallbacks": 0,
+          "solve_residual": 9.996918720440925e-12
+        },
+        "final": {
+          "A_L1": 0.016122705894938298,
+          "B_L1_over_amplitude": 0.5464970281540756,
+          "cells": 512,
+          "divergence_rms": {
+            "cell_ls": 0.025022294811468778,
+            "face_limited": 0.03354443326044749,
+            "face_mean": 0.029074444478743827
+          },
+          "faces": 4063,
+          "gas": [
+            0.9999999999999999,
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732,
+            1.16
+          ],
+          "gas_budget": 1.1102230246251578e-16,
+          "minimum_density": 0.987178511901537,
+          "minimum_pressure": 0.10296646945481418,
+          "scaled_mean_drift": 0.0,
+          "step": 128,
+          "time": 0.2672612419124244,
+          "volume": 1.0,
+          "volume_mean_B": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ]
+        },
+        "heun_stages": 256,
+        "initial": {
+          "A_L1": 7.861127954752258e-18,
+          "B_L1_over_amplitude": 0.7463348794147324,
+          "cells": 512,
+          "divergence_rms": {
+            "cell_ls": 0.01029158097533128,
+            "face_limited": 0.015122383862205649,
+            "face_mean": 0.011983515828084637
+          },
+          "faces": 4063,
+          "gas": [
+            1.0,
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732,
+            1.16
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 1.0,
+          "minimum_pressure": 0.10082365079231452,
+          "scaled_mean_drift": 0.0,
+          "step": 0,
+          "time": 0.0,
+          "volume": 1.0,
+          "volume_mean_B": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ]
+        },
+        "native_job": "640",
+        "passed": true
+      },
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "899c50193d751f9fe13e910d9eddc9f07a6833fd1112b3485635e803cd41570b"
+    }
+  },
+  "observed_at": "2026-12-06T01:37:38+0100",
+  "original_rate_archive_commit": "1b24f9a1dd843f6307caa5be2a7a38327c289cf8",
+  "pilot_reviewer": {
+    "bytes": 6132,
+    "sha256": "3371e60410e3bb4fee5ee819d2c56645e558d09315bfbf19aaab9430bdd63ef2"
+  },
+  "projected_16_two_steps": {
+    "fixed": {
+      "cells": 4096,
+      "checkpoint": "ec961e21dcc60d4b390bb0ceace228c56e4d090436e4b088778d96ced517475f",
+      "final_time": 0.0020879784524408156,
+      "gas_budget": 3.1086244689504328e-15,
+      "gcl": 0.0,
+      "initial_B_L1_projected": 0.01908874724310592,
+      "initial_B_L1_sampled": 0.345536857714631,
+      "job": "637",
+      "mean_drift": 2.3284304019052456e-15,
+      "minimum_pressure": 0.09774696141671148,
+      "motion": "fixed",
+      "projected_mode": {
+        "amplitude_ratio": 0.9992840672200469,
+        "in_phase": 0.999284067198086,
+        "phase_radians": -6.629724292295784e-06,
+        "quadrature": -6.6249778553043465e-06,
+        "relative_residual_rms": 0.0226955446278583
+      },
+      "proposed_executable": "bad0578b11df901596fda3d34346393fc89b1a46c49256f4822a2684c0100506",
+      "sampled_mode": {
+        "amplitude_ratio": 0.6272505505564708,
+        "in_phase": 0.6272505503942823,
+        "phase_radians": -2.2740731336997186e-05,
+        "quadrature": -1.4264136249958846e-05,
+        "relative_residual_rms": 0.07686039691144535
+      },
+      "solve_residual": 9.662023456880374e-12,
+      "source": "4e6609cfb32e060673f8c1d35ad2b65643634995",
+      "stage_count": 4
+    },
+    "rigid": {
+      "cells": 4096,
+      "checkpoint": "af18f3549a53fb1040e0fd9aaa2c5257279a008622bc000f087b7ed523d71996",
+      "final_time": 0.0020879784524408156,
+      "gas_budget": 1.9141776286640592e-15,
+      "gcl": 3.3539612592808933e-15,
+      "initial_B_L1_projected": 0.01908874724310592,
+      "initial_B_L1_sampled": 0.345536857714631,
+      "job": "638",
+      "mean_drift": 2.9791433969116568e-15,
+      "minimum_pressure": 0.09781747223048158,
+      "motion": "rigid",
+      "projected_mode": {
+        "amplitude_ratio": 0.9992840672200469,
+        "in_phase": 0.999284067198086,
+        "phase_radians": -6.629724292295784e-06,
+        "quadrature": -6.6249778553043465e-06,
+        "relative_residual_rms": 0.0226955446278583
+      },
+      "proposed_executable": "bad0578b11df901596fda3d34346393fc89b1a46c49256f4822a2684c0100506",
+      "sampled_mode": {
+        "amplitude_ratio": 0.6272505505564708,
+        "in_phase": 0.6272505503942823,
+        "phase_radians": -2.2740731336997186e-05,
+        "quadrature": -1.4264136249958846e-05,
+        "relative_residual_rms": 0.07686039691144535
+      },
+      "solve_residual": 9.617457184453178e-12,
+      "source": "4e6609cfb32e060673f8c1d35ad2b65643634995",
+      "stage_count": 4
+    }
+  },
+  "projected_pilot_replacements": {
+    "executable": {
+      "bytes": 6535728,
+      "sha256": "bad0578b11df901596fda3d34346393fc89b1a46c49256f4822a2684c0100506"
+    },
+    "jobs": {
+      "openmhd-c02-init-16-fixed-projected": "637",
+      "openmhd-c02-init-16-rigid-projected": "638",
+      "openmhd-c02-init-8-fixed-projected": "639",
+      "openmhd-c02-init-8-fixed-sampled": "640",
+      "openmhd-c02-init-8-rigid-projected": "641",
+      "openmhd-c02-init-8-rigid-sampled": "642"
+    },
+    "original_dispatch": {
+      "bytes": 610,
+      "sha256": "6c4eb8c6e37434c51934973579311f73cd28e658e78f142da698c6df17acfe91"
+    },
+    "plan": {
+      "bytes": 7127,
+      "sha256": "fb9be341ef637347e06ca5862ff0e81f5021609b221e5eafedf383aedfe7d6bf"
+    },
+    "source": "4e6609cfb32e060673f8c1d35ad2b65643634995"
+  },
+  "scheduler": {
+    "637": {
+      "EndTime": "2026-12-06T01:32:51",
+      "ExitCode": "0:0",
+      "JobState": "COMPLETED",
+      "NumCPUs": "2",
+      "StartTime": "2026-12-06T01:30:37"
+    },
+    "638": {
+      "EndTime": "2026-12-06T01:34:32",
+      "ExitCode": "0:0",
+      "JobState": "COMPLETED",
+      "NumCPUs": "2",
+      "StartTime": "2026-12-06T01:30:37"
+    },
+    "639": {
+      "EndTime": "2026-12-06T01:31:59",
+      "ExitCode": "0:0",
+      "JobState": "COMPLETED",
+      "NumCPUs": "4",
+      "StartTime": "2026-12-06T01:30:38"
+    },
+    "640": {
+      "EndTime": "2026-12-06T01:31:59",
+      "ExitCode": "0:0",
+      "JobState": "COMPLETED",
+      "NumCPUs": "4",
+      "StartTime": "2026-12-06T01:30:38"
+    },
+    "641": {
+      "EndTime": "2026-12-06T06:00:38",
+      "ExitCode": "0:0",
+      "JobState": "RUNNING",
+      "NumCPUs": "4",
+      "StartTime": "2026-12-06T01:30:38"
+    },
+    "642": {
+      "EndTime": "2026-12-06T06:00:38",
+      "ExitCode": "0:0",
+      "JobState": "RUNNING",
+      "NumCPUs": "4",
+      "StartTime": "2026-12-06T01:30:38"
+    },
+    "643": {
+      "EndTime": "2026-12-06T06:06:03",
+      "ExitCode": "0:0",
+      "JobState": "RUNNING",
+      "NumCPUs": "4",
+      "StartTime": "2026-12-06T01:36:03"
+    },
+    "644": {
+      "EndTime": "2026-12-06T06:06:03",
+      "ExitCode": "0:0",
+      "JobState": "RUNNING",
+      "NumCPUs": "4",
+      "StartTime": "2026-12-06T01:36:03"
+    }
+  },
+  "schema": "m2c-c02-projected-initial-pilots-v1",
+  "source_archive": {
+    "bytes": 1518527,
+    "sha256": "9971a2ef6c9c5645ad76fbaff8abda217bbfcdce8a635cd53c8fa7a7e321777d"
+  },
+  "source_commit": "4e6609cfb32e060673f8c1d35ad2b65643634995"
+}

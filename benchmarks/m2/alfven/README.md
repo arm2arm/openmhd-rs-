@@ -905,6 +905,15 @@ compare the initial field to the retained cell-mean references and check
 the first two accepted Heun steps at cap $T/256$. The C02 endpoint
 thresholds apply to the full spatial ladders.
 
+On both $16^3$ meshes, projection reduced the initial magnetic L1 error
+from 34.55% to 1.91% of the transverse amplitude. The four measured Heun
+stages per case passed conservation, mean-field, geometry, projection and
+positivity checks. The fixed $8^3$ pair passed both independent full-period
+reviews, with a final magnetic error of 41.81% for the projected profile
+and 54.65% for the sampled-potential profile. The matched fixed $16^3$
+full periods run as jobs 643 and 644.
+[Measured pilots and full-period dispatch](../../../tests/reference/m2c_oblique_wave/c02-projected-initial-20261206/verification.json)
+
 ### Fourier solve for the mesh-scaled screen
 
 The original eight-thread $64^3$ calibration completed 16 accepted steps.
