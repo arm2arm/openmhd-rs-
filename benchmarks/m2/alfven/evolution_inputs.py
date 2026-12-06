@@ -33,6 +33,9 @@ FACE_RECONSTRUCTIONS = frozenset((QUADRATIC_CELL_AVERAGES, COMPACT_CELL_AVERAGES
                                  *RESIDUAL_PROFILES))
 BOOSTS = {1: (2., -1., 0.5), 2: (10., 7., -3.)}
 BOOST_MODE = "evolve-compact-cell-averages-boost-v1"
+RIGID_VELOCITY = (2., -1., 0.5)
+RIGID_REST_FRAME = "rigid-mesh-rest-v1"
+RIGID_REST_OPTION = "--rigid-rest-frame"
 DOMAIN = b"domain periodic 0 0 0 1 1 1\n"
 ZERO_TAIL = b" 0 0 0 0\n"
 
@@ -97,7 +100,7 @@ def velocity_words(motion, point):
     if motion == "fixed":
         return b"0 0 0"
     if motion == "rigid":
-        return b"2 -1 0.5"
+        return " ".join(format(v, ".17g") for v in RIGID_VELOCITY).encode("ascii")
     require(motion == "deforming", "registered generator motion")
     velocity = [0.05 * cyclic_sine(point[j]) for j in (1, 2, 0)]
     return " ".join(format(v, ".17g") if v else "0" for v in velocity).encode("ascii")
@@ -170,6 +173,10 @@ def evolution_profile(case):
 
 
 def boost_velocity(case):
+    if "frame" in case:
+        require(case["frame"] == RIGID_REST_FRAME and case["motion"] == "rigid"
+                and "boost" not in case, "registered rigid mesh rest frame")
+        return tuple(-speed for speed in RIGID_VELOCITY)
     if "boost" not in case:
         return (0., 0., 0.)
     index = case["boost"]
@@ -184,7 +191,14 @@ def verify_selection(case, catalog, witness, index):
             and witness == encode(receipt(catalog, n, mesh, motion, origin)), "motion catalog receipt")
     allowed = selections(n, mesh, motion)
     profile = evolution_profile(case)
-    if "boost" in case:
+    if "frame" in case:
+        boost_velocity(case)
+        require(profile in (COMPACT_MESH_SCALED_RESIDUAL, COMPACT_PROJECTED_INITIAL),
+                "mesh rest frame requires a mesh-scaled full period")
+        for selection in allowed:
+            selection["args"][0] = "evolve-" + profile
+            selection["args"].insert(0, RIGID_REST_OPTION)
+    elif "boost" in case:
         boost_velocity(case)
         require(profile == COMPACT_CELL_AVERAGES and motion in ("fixed", "rigid"),
                 "B01 requires fixed or rigid compact wave input")

@@ -955,6 +955,39 @@ from 26.48 to 32.52 seconds, so the working solver retains the diagonal
 preconditioner for this case.
 [Fixed-mesh results, continuation and FFT timing](../../../tests/reference/m2c_oblique_wave/c02-projected-scale-20261206/verification.json)
 
+### Evolving a rigid mesh in its rest frame
+
+The opt-in `--rigid-rest-frame` option applies a uniform Galilean
+transformation to a mesh-scaled full-period run. All catalog generators
+must have the same nonzero velocity $w$. The run keeps their original
+positions and transforms the gas, generator and reference velocities
+by $-w$. The stored gas mass $m$, momentum $p$ and energy $E$ obey
+
+$$
+x'=x-wt,\qquad p'=p-mw,\qquad
+E'=E-w\cdot p+\tfrac12 m|w|^2 .
+$$
+
+The magnetic field and gas pressure are invariant. The analytic
+reference uses the same translated phase and reference velocity.
+The stationary generators let the existing stationary geometry path
+reuse its geometry and curl operators at both Heun stages. The output
+identifies the frame, and the reducer requires the same frame at all
+four spatial resolutions.
+
+Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
+same build and registered rigid catalog. Both use projected initial
+cell averages. Each runs in a separate four-CPU, 16 GiB allocation on
+the same compute node. The independent comparison reconstructs both
+sets of physical checks and transforms positions, winding, conserved
+gas and magnetic fields into the laboratory frame. Require the same
+accepted-step count, the established $10^{-8}$ normalized field and
+gas comparison, and at least a factor of two in native wall time before
+using this path at finer resolutions. The registered full-period error
+and convergence thresholds still apply.
+[Frame comparison](review_slurm_rigid_frame.py) ·
+[Existing boost norms](#joint-fluid-and-mesh-boosts).
+
 ### Contiguous coefficients for the screened curl transpose
 
 Store each column's gradient coefficients next to its source row indices.

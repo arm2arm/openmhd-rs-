@@ -10,7 +10,7 @@ from evolution_inputs import RESIDUAL_SEGMENT_MODES, require, sha, verify_select
 
 def invocation(case, request):
     profile = case["face_reconstruction"]
-    require(profile in RESIDUAL_SEGMENT_MODES and "boost" not in case,
+    require(profile in RESIDUAL_SEGMENT_MODES and "boost" not in case and "frame" not in case,
             "registered unboosted residual wave")
     require(set(request) == {"steps", "seconds", "previous"}
             and type(request["steps"]) is int and request["steps"] > 0

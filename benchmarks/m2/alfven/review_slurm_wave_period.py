@@ -21,7 +21,7 @@ def write(path, report):
         file.write("\n")
 
 
-def review(directory, plan, output):
+def replay(directory, plan, *, observe_cell=None):
     case = read(directory / "case.json")
     native = read(directory / "result.json")
     prior = read(directory / "review.json")
@@ -42,17 +42,22 @@ def review(directory, plan, output):
     points, velocity = reference_positions(directory, case)
     with (directory / "stdout.gz").open("rb") as trace:
         verify_parts(trace, native["parts"], "stdout")
-        science = measure(trace, case, native, points, velocity, 1)
+        science = measure(trace, case, native, points, velocity, 1, observe_cell=observe_cell)
         require(science["passed"] and science == {k: v for k, v in prior.items() if k not in ("case", "native_job")},
                 "reproduced the exact archived physical review")
-        trace.seek(0)
-        with gzip.GzipFile(fileobj=trace) as stream:
-            harmonics = fit_period(stream, case, science, native)
+    return case, native, science
+
+
+def review(directory, plan, output):
+    case, native, science = replay(directory, plan)
+    with gzip.open(directory / "stdout.gz", "rb") as stream:
+        harmonics = fit_period(stream, case, science, native)
     review_file = output / "review.json"
     origin_file = output / "origin.json"
     write(review_file, dict(case=case, native=native, physical=science))
-    origin = dict(kind="slurm", native_job_id=native_job, review_job_id=job,
-                  input_manifest_sha256=file_pin(inputs)["sha256"], native_stdout_sha256=native["stdout_sha256"],
+    origin = dict(kind="slurm", native_job_id=native["slurm_job"], review_job_id=os.environ["SLURM_JOB_ID"],
+                  input_manifest_sha256=file_pin(directory / "inputs.sha256")["sha256"],
+                  native_stdout_sha256=native["stdout_sha256"],
                   review_sha256=file_pin(review_file)["sha256"])
     write(origin_file, origin)
     period = read_newton_period(directory / "case.json", review_file, inputs, origin_file)

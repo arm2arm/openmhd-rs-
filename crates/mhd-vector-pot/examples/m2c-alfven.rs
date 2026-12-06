@@ -892,6 +892,7 @@ fn run(
     selection: Selection<'_>,
     sample_phase: bool,
     time_stages: bool,
+    rigid_rest_frame: bool,
 ) -> Result<()> {
     if time_stages
         && !matches!(
@@ -926,10 +927,35 @@ fn run(
             "phase sampling requires the matched 16-cubed fixed travelling-wave comparison".into(),
         );
     }
-    let boost = match selection {
-        Selection::Boost(_, boost) => boost,
-        Selection::CubicAffine(case) => case.boost(),
-        _ => [0.; 3],
+    let boost = if rigid_rest_frame {
+        let supported = matches!(selection, Selection::ProjectedInitial(_))
+            || matches!(selection, Selection::Evolve(_, methods)
+                if methods.face == FaceReconstruction3::CompactCellAverages
+                    && methods.correction == InductionCorrection3::MeshScaledResidual);
+        if !supported {
+            return Err("the rigid mesh rest frame requires a mesh-scaled full period".into());
+        }
+        let translation = catalog
+            .flow
+            .values()
+            .next()
+            .ok_or("the rigid mesh rest frame requires generator velocities")?
+            .velocity;
+        if translation == [0.; 3]
+            || catalog
+                .flow
+                .values()
+                .any(|point| point.velocity != translation)
+        {
+            return Err("the rigid mesh rest frame requires one nonzero translation".into());
+        }
+        translation.map(|value| -value)
+    } else {
+        match selection {
+            Selection::Boost(_, boost) => boost,
+            Selection::CubicAffine(case) => case.boost(),
+            _ => [0.; 3],
+        }
     };
     let velocity = catalog
         .flow
@@ -1185,10 +1211,15 @@ fn run(
         }
         (_, InductionTransport3::DirectionalUpwind) => "m2c-oblique-alfven-directional-upwind-v1",
     };
+    let frame_suffix = if rigid_rest_frame {
+        "-rigid-mesh-rest-v1"
+    } else {
+        ""
+    };
     if start_step == 0 {
         write!(
             out,
-            "{header} {wave:?} {} {}",
+            "{header}{frame_suffix} {wave:?} {} {}",
             moving_mesh::parallel::team_size(),
             caps.unwrap_or(0)
         )?;
@@ -1336,6 +1367,8 @@ fn main() -> Result<()> {
         );
         return Ok(());
     }
+    let rigid_rest_frame = args.first().is_some_and(|arg| arg == "--rigid-rest-frame");
+    let args = &args[usize::from(rigid_rest_frame)..];
     let sample_phase = args.first().is_some_and(|arg| arg == "--sample-phase");
     let time_stages = args.first().is_some_and(|arg| arg == "--time-stages");
     let args = &args[usize::from(sample_phase || time_stages)..];
@@ -1562,7 +1595,14 @@ fn main() -> Result<()> {
         _ => return Err("expected travelling, standing or travelling-low-beta".into()),
     };
     moving_mesh::parallel::with_threads(threads.parse()?, || {
-        run(wave, catalog, selection, sample_phase, time_stages)
+        run(
+            wave,
+            catalog,
+            selection,
+            sample_phase,
+            time_stages,
+            rigid_rest_frame,
+        )
     })??;
     Ok(())
 }

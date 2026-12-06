@@ -178,6 +178,30 @@ class EvolutionInputTests(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, error):
                         inputs.verify_selection(dict(case, **update), raw, encoded, index)
 
+    def test_rigid_rest_frame_binds_catalog_profile_and_command(self):
+        fixed, metadata, index = original("jitter")
+        catalog, witness = inputs.prepare(fixed, metadata, index, 8, "jitter", "rigid")
+        base = inputs.prepared_selections(witness)[0]
+        profile = inputs.COMPACT_PROJECTED_INITIAL
+        argv = [inputs.RIGID_REST_OPTION, "evolve-" + profile, *base["args"][1:]]
+        case = dict(base, frame=inputs.RIGID_REST_FRAME, face_reconstruction=profile, args=argv)
+        encoded = inputs.encode(witness)
+        inputs.verify_selection(case, catalog, encoded, index)
+        self.assertEqual(inputs.boost_velocity(case), (-2., 1., -.5))
+        for change, message in (
+            (dict(boost=1), "registered rigid mesh rest frame"),
+            (dict(frame="unknown"), "registered rigid mesh rest frame"),
+            (dict(face_reconstruction=inputs.COMPACT_CELL_AVERAGES), "mesh-scaled full period"),
+            (dict(args=argv[1:]), "full-period native selection"),
+        ):
+            with self.assertRaisesRegex(ValueError, message):
+                inputs.verify_selection(dict(case, **change), catalog, encoded, index)
+        del case["frame"]
+        with self.assertRaisesRegex(ValueError, "full-period native selection"):
+            inputs.verify_selection(case, catalog, encoded, index)
+        with self.assertRaisesRegex(ValueError, "registered rigid mesh rest frame"):
+            inputs.boost_velocity(dict(case, frame=inputs.RIGID_REST_FRAME, motion="deforming"))
+
     def test_cli_publishes_four_bound_selections_and_preserves_existing_output(self):
         fixed, meta, index = original("regular")
         with tempfile.TemporaryDirectory() as tmp:
