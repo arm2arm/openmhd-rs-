@@ -1321,6 +1321,16 @@ for a bounded evolution comparison. These measurements cover the
 initial time.
 [Paired probes, face control and replay source](../../../tests/reference/m2c_oblique_wave/c02-projected-half-jump-20261206/verification.json)
 
+Both matched $32$-step evolutions passed every independent physical
+check at the same endpoint, approximately $T/8$. The standing magnetic
+error fell from 7.98% to 5.17% of the analytic amplitude, and the
+travelling error fell from 12.63% to 7.58%. Restarting at step 16
+reproduced the uninterrupted native traces and checkpoints exactly.
+Jobs 1223 and 1225 started the full-period continuations from the
+passing step-32 checkpoints. Independent reviews 1224 and 1226 follow
+those exact runs.
+[Matched windows, restart controls and full-period release](../../../tests/reference/m2c_oblique_wave/c02-projected-half-jump-window-20261206/verification.json)
+
 Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
 same build and registered rigid catalog. Both use projected initial
 cell averages. Each runs in a separate four-CPU, 16 GiB allocation on
