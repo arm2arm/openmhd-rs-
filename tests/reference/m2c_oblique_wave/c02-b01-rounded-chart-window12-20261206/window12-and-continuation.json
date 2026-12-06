@@ -1,0 +1,145 @@
+{
+  "archive": {
+    "bytes": 11784,
+    "sha256": "4e6d7cde4ba00eb9f9094ffddd925d7dfc115aa1a9fb552937b808885b0b95dc"
+  },
+  "both_windows_passed": true,
+  "full_period": false,
+  "schema": "m2c-b01-rounded-chart-window-result-v1",
+  "waves": {
+    "standing": {
+      "comparison_job": "1142",
+      "end": 0.02505574142928978,
+      "follower": "1148",
+      "pairs": [
+        {
+          "boost": [
+            2.0,
+            -1.0,
+            0.5
+          ],
+          "maximum_geometry": 1.3766769181247046e-14,
+          "maximum_normalized_L1": 1.0169220079696017e-13
+        },
+        {
+          "boost": [
+            10.0,
+            7.0,
+            -3.0
+          ],
+          "maximum_geometry": 1.2101432369146693e-14,
+          "maximum_normalized_L1": 1.8167002647613657e-12
+        }
+      ],
+      "window12_frames": {
+        "standing-0": {
+          "checkpoint": {
+            "bytes": 82500,
+            "sha256": "ba3d2953b2c4b50d419b11c734e83c8363a6581ede619ccc96bef05f8d7bcc67"
+          },
+          "review": {
+            "bytes": 1033955,
+            "sha256": "15710e631e34e9dbf1db92bab8c5915b0ce8944c2cad9d0a62b02dc34e0a030d"
+          },
+          "workflow": "slurm/1139"
+        },
+        "standing-1": {
+          "checkpoint": {
+            "bytes": 82500,
+            "sha256": "c91b80f4354c6c5f6312394b724d2db15cd5974c4c75614d42848dd9e64e67a9"
+          },
+          "review": {
+            "bytes": 1033949,
+            "sha256": "557c3652b8e9065dc4c6792ad3694ce830efc83049bf290cef7598d7cb0b5e59"
+          },
+          "workflow": "slurm/1140"
+        },
+        "standing-2": {
+          "checkpoint": {
+            "bytes": 82500,
+            "sha256": "b628c0c1f2258e88cbb68e47fdc997f4ddf4ebe98a444c47c74a59a231f883d8"
+          },
+          "review": {
+            "bytes": 1034005,
+            "sha256": "c9ffab70fb88036e649a024b0a4fa504eb6a9edc5b62b1f89b94938aa21630fc"
+          },
+          "workflow": "slurm/1141"
+        }
+      },
+      "window13_comparison": "1178",
+      "window13_jobs": {
+        "standing-0": "1175",
+        "standing-1": "1176",
+        "standing-2": "1177"
+      }
+    },
+    "travelling": {
+      "comparison_job": "1136",
+      "end": 0.02505574142928978,
+      "follower": "1149",
+      "pairs": [
+        {
+          "boost": [
+            2.0,
+            -1.0,
+            0.5
+          ],
+          "maximum_geometry": 1.3766769181247046e-14,
+          "maximum_normalized_L1": 6.512043479756064e-14
+        },
+        {
+          "boost": [
+            10.0,
+            7.0,
+            -3.0
+          ],
+          "maximum_geometry": 1.2101432369146693e-14,
+          "maximum_normalized_L1": 2.0304062757346615e-12
+        }
+      ],
+      "window12_frames": {
+        "travelling-0": {
+          "checkpoint": {
+            "bytes": 82500,
+            "sha256": "15e9db163053c4d8f31d60be704e107d5cfbfea0ffbfdcef26c41279cb465844"
+          },
+          "review": {
+            "bytes": 1034000,
+            "sha256": "dacbd52f4d8b8aedb19033a15b54c8c1671d5133bef5f0f32ec29e8680438ddb"
+          },
+          "workflow": "slurm/1133"
+        },
+        "travelling-1": {
+          "checkpoint": {
+            "bytes": 82500,
+            "sha256": "87184d23df40528d6b55c7ab88b7c83553ff22c9ce2fa92d38c5c8d5386d4b36"
+          },
+          "review": {
+            "bytes": 1033571,
+            "sha256": "74bb39292b1405be51d5276b86bcbe82bb8e0833dd890f8a4f53853a7570642a"
+          },
+          "workflow": "slurm/1134"
+        },
+        "travelling-2": {
+          "checkpoint": {
+            "bytes": 82500,
+            "sha256": "a34582967425e52db4c7f4e2b00a570c38ce45d5e477b0f14df006adb04d7f75"
+          },
+          "review": {
+            "bytes": 1033832,
+            "sha256": "0a40ec6b29d357ef991a07dae9795e18788af1d00de8696fae9582f08f745a2a"
+          },
+          "workflow": "slurm/1135"
+        }
+      },
+      "window13_comparison": "1174",
+      "window13_jobs": {
+        "travelling-0": "1171",
+        "travelling-1": "1172",
+        "travelling-2": "1173"
+      }
+    }
+  },
+  "whole_B01": false,
+  "window": 12
+}

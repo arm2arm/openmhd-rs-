@@ -2463,6 +2463,13 @@ build.
 [Window-ten results and automatic handoff receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-chart-window10-20261206/window10-and-continuation.json) · [Controller sources](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-chart-window10-20261206/controller-sources.tar.gz)
 [Window-eleven results and window-twelve release](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-chart-window11-20261206/window11-and-continuation.json)
 
+Both waves completed window twelve through $12T/128$. The largest
+normalized $L_1$ boost difference was $2.03\times10^{-12}$. Both
+comparisons passed and released the six window-thirteen runs. The new
+controllers attached to the original window-thirteen frames and wait
+for their passing comparisons before changing the capture and review.
+[Window-twelve reviews and original window-thirteen receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-chart-window12-20261206/window12-and-continuation.json)
+
 ### Advective-gauge replay across the restart
 
 Read-only job 1094 replayed the original strongest-boost travelling
