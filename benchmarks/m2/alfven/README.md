@@ -1497,6 +1497,22 @@ submitter. The final controller accepts the original held receipt and
 places one hold flag in the submitted successor command.
 [Preflight and original dependency receipts](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-after558-20261206/verification.json) · [Continuation controller](advance_slurm_residual_segment.py)
 
+Standing job 796 and travelling job 803 both reached the exact period
+$T=1/\sqrt{14}$ after 1,025 steps. The missing intermediate REANA segments
+were recovered from their original allocations. Their native traces and
+all 120 checkpoint pieces match the recorded hashes and the checkpoints
+used by Slurm. Job 923 compared the two final magnetic fields with their
+native exported references and measured relative errors of 1.164% and
+1.719%, respectively. The separate exact-geometry and full-period stage
+reviews will determine the finest verdict against the registered 2% limit.
+
+The earlier coarse replays used a different binary. The new $8^3$ replays
+use the exact finest executable and both passed all six independent
+physical checks. The matching $16^3$ and $32^3$ standing and travelling
+replays use the same timestep caps and released mesh inputs. The spatial
+reduction depends on all six coarse reviews and the joined finest review.
+[Native endpoints, read-only recovery, and matched-binary evidence](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-period-recovery-20261206/verification.json)
+
 ![Measured magnetic error and phase lag for oblique Alfvén waves on fixed 3D meshes](../../../docs/images/m2c_moving/fixed-wave-residual-correction.png)
 
 The figure uses the archived numerical reports and harmonic fits.
