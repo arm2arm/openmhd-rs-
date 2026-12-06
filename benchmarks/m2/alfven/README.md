@@ -1244,6 +1244,22 @@ an initial setup, memory and per-step cost measurement before committing
 to either complete period.
 [Registered inputs and Slurm release receipts](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter64-averaged-calibration-20261206/release.json)
 
+Four coarse registrations now use the same averaged-screen binary as
+those fine calibrations. Both $8^3$ periods passed their independent
+checks through all 128 steps. Their magnetic errors agreed with the
+preceding build within $1.6\times10^{-14}$. Both $16^3$ cases have their
+own native and review allocations. Job 1169 checked the original
+step-four travelling checkpoint at $32^3$, then released job 1170 for
+the first 128-step segment on 16 physical cores. The measured prefix
+gives an estimated native period time of 4 hours 35 minutes.
+
+The original $32^3$ travelling simulation reached the full period at
+step 513. Its first independent reviewer passed a raw trace to a gzip
+reader. The replacement review verifies the same stitched bytes and
+supplies them in gzip format. The original failure and both allocations
+are archived.
+[Coarse periods, released continuation and original review receipts](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter-averaged-common-ladder-20261206/verification.json)
+
 Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
 same build and registered rigid catalog. Both use projected initial
 cell averages. Each runs in a separate four-CPU, 16 GiB allocation on
