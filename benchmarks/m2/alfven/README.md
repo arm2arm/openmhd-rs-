@@ -969,6 +969,10 @@ file. Each executable rejected the other executable's checkpoint before
 a stage. Both resumed their own checkpoint and produced the same
 third-step trace. The matched $32^3$ comparison starts both builds from
 the same initial catalogue in job 690, followed by review 691.
+The period controller, job 702, waits for the measured speed and
+physical checks to pass. It then uses the packed build's own second-step
+checkpoint and continues in segments of up to 32 accepted steps. The
+complete period receives its own physical review.
 [Timing, restart audit and larger comparison](../../../tests/reference/m2c_oblique_wave/c02-packed-transpose-20261206/verification.json)
 
 ### Fourier solve for the mesh-scaled screen
@@ -2294,11 +2298,10 @@ At common tick 4,096 the cell states differed in both retained solutions.
 Both grouped reports matched the separate reports byte for byte. Flipping
 a native polygon sign in one solution still failed that solution's
 orientation check. Median review time for the two snapshots fell from
-10.34 to 5.25 seconds with four workers. Job 599 is queued to compare the
-entire two archived windows with their previous reports and compact records.
+10.34 to 5.25 seconds with four workers.
 The full replay of the archived 258- and 514-interval standing windows
-also completed on Newton. After the original allocation failed on its
-node, job 628 ran the same review inputs on two CPUs. Both per-case
+also completed on Newton. After allocation 599 failed on its node,
+job 628 ran the same review inputs on two CPUs. Both per-case
 reports, both paired state records and the final comparison matched
 their archived identities. The actual elapsed review time was 2 hours
 18 minutes.

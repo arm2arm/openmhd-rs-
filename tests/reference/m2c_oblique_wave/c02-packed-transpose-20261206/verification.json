@@ -35,6 +35,69 @@
       "sha256": "fa8a3dc0d03ae3bea07dcb7ab8c8dd6705be4a240b99780c54c945cc97245a6e"
     },
     "fresh": true,
+    "full_period_admission": {
+      "begin_at_accepted_step": 2,
+      "dispatch": {
+        "depends": [
+          "691"
+        ],
+        "job": "702",
+        "launcher": {
+          "bytes": 513,
+          "sha256": "7ba0c29ee02e7b741280c148a11e3c35041a028f439bf89ace3a1f662cf74bff"
+        },
+        "role": "seed",
+        "segment": 0
+      },
+      "pins": {
+        "admission/dispatch.json": {
+          "bytes": 203,
+          "sha256": "fcd340bdbacccdb11f37565475ae10bf9ca044615a978bb22880aca7dc4611ad"
+        },
+        "admission/source.json": {
+          "bytes": 456,
+          "sha256": "794e39e74156707103b67d906f436b3cde799f9a153563e44cd8cf92d5c17049"
+        },
+        "period.py": {
+          "bytes": 13498,
+          "sha256": "e5cab54892685fb5962eb127accc6b6b79f09adb8077ec01c79a00ebc26f24d0"
+        },
+        "period.sbatch": {
+          "bytes": 513,
+          "sha256": "7ba0c29ee02e7b741280c148a11e3c35041a028f439bf89ace3a1f662cf74bff"
+        },
+        "recovery_support.py": {
+          "bytes": 5355,
+          "sha256": "1723ceb002afaa1be7e7176506594f16dbca2421774cd63eac83d01087d9c2f5"
+        },
+        "stage.sha256": {
+          "bytes": 242,
+          "sha256": "9b9a93af7ee09dfd40be0bb1b2f24b0ea9af2ec15644e7cb3451a3d9ad2ff06c"
+        }
+      },
+      "planned_steps_per_segment": 32,
+      "receipt": {
+        "bytes": 1294,
+        "sha256": "55127b3f5a4163660de704e0e92662910b33ddd0ff4d4a7c06596b233f921502"
+      },
+      "requires_passing_performance_and_physical_comparison": true,
+      "source": {
+        "binary": "56c23f5140f623e2fef31bf871a1f7b235ff0d18b93e9347da5585b7f714940c",
+        "case_manifest": {
+          "bytes": 890,
+          "sha256": "24bc98db96671b803e2438d156b703916dc79ec62fb384ac5f04151e30d2b3c0"
+        },
+        "compared": {
+          "admission": {
+            "bytes": 8358,
+            "sha256": "fa8a3dc0d03ae3bea07dcb7ab8c8dd6705be4a240b99780c54c945cc97245a6e"
+          },
+          "native": "690",
+          "review": "691"
+        },
+        "source": "b96cc659f8a396e76dcd55971053875d165de0f5"
+      }
+    },
     "jobs": {
       "native": "690",
       "review": "691"
