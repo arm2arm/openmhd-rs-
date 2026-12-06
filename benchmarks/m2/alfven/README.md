@@ -1587,6 +1587,16 @@ magnetic error. The regular rigid standing and travelling waves measured
 gas budgets, geometric conservation, mean field, projection and zero
 fallback checks. [Fixed standing and rigid travelling reports](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/n32-fixed-standing-rigid-travelling/verification.json) · [Rigid standing report and original workflows](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/n32-regular-rigid-standing/verification.json)
 
+For the regular rigid $64^3$ entries, calibrate the projected-initial
+residual profile in the rigid mesh rest frame. Use the original
+regular rigid catalog, the already reviewed checkpoint-control
+executable and cap $T/1024$. Each wave gets 16 accepted steps on
+eight cores with 32 GiB. The independent reviews check the initial
+catalog and conservation baseline, positivity, projection, GCL,
+mean field and face coverage for all 32 stages. Retain the timing
+breakdown and checkpoint for the subsequent full-period decisions.
+[Registered regular rigid catalogs and full-period resources](../../../tests/reference/m2c_oblique_wave/6b65d5afa4/motion-n64.json).
+
 The fixed standing wave on the same $32^3$ catalog also passed its physical
 review at cap $T/1024$. Magnetic errors at $T/512$ and $T/1024$ were
 3.76723% and 3.76740% of the wave amplitude, respectively. Both runs used
