@@ -45,7 +45,7 @@ def opposed_faces(face_ids, nfaces):
         require(incidents[1] == (peer, owner, tuple(-v for v in image), -sign), "opposed shared native incidences")
 
 
-def field_values(values, cell, parallel):
+def field_values(values, cell, parallel, *, projected_initial=False):
     x, c, volume = values[:3], values[3:6], values[6]
     q, a, phi = values[7:12], values[12:15], values[15]
     magnetic, rho, pressure = values[16:19], values[19], values[20]
@@ -66,12 +66,13 @@ def field_values(values, cell, parallel):
         "conserved_per_volume": maximum(q, expected_q) / ref_volume,
         "reported_analytic_conserved_per_volume": maximum(analytic_q, expected_q) / ref_volume,
         "reported_analytic_mean_B": maximum(analytic_b, state["magnetic"]),
-        "centroid_potential": maximum(a, expected_a),
         "reported_analytic_potential": maximum(analytic_a, expected_a),
         "density": max(abs(rho - 1.), abs(rho - q[0] / volume)),
         "pressure_from_stored_state": abs(recovered_p - pressure),
         "phi": abs(phi),
     }
+    if not projected_initial:
+        errors["centroid_potential"] = maximum(a, expected_a)
     for k, value in errors.items():
         require(value <= LOCAL_LIMIT, f"{cell['id']} {k}={value}")
     return errors, q, magnetic, math.dist(magnetic, state["magnetic"]), divergence, rho, pressure

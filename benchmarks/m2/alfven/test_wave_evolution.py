@@ -17,8 +17,8 @@ from uuid import UUID
 
 import galaxy_geometry3_general_reference as exact
 from evolution_inputs import (BLENDED_CELL_AVERAGES, COMPACT_CELL_AVERAGES, COMPACT_MESH_SCALED_RESIDUAL,
-                              COMPACT_RESIDUAL_CORRECTION, LOW_DISSIPATION_POINT, QUADRATIC_CELL_AVERAGES,
-                              WIDE_CENTER_COMPACT_JUMP)
+                              COMPACT_PROJECTED_INITIAL, COMPACT_RESIDUAL_CORRECTION,
+                              LOW_DISSIPATION_POINT, QUADRATIC_CELL_AVERAGES, WIDE_CENTER_COMPACT_JUMP)
 from evolution_segments import invocation
 from jitter_geometry import FixedCartesianCover, PeriodicCover, cycle
 from oblique_wave import AMPLITUDE, END, E1, E2, GAMMA, GUIDE, point
@@ -365,6 +365,7 @@ class WaveEvolutionTests(unittest.TestCase):
         for profile, stem in (
             (COMPACT_RESIDUAL_CORRECTION, "residual-segment-v1"),
             (COMPACT_MESH_SCALED_RESIDUAL, "mesh-scaled-residual-segment-v1"),
+            (COMPACT_PROJECTED_INITIAL, "projected-initial-segment-v1"),
         ):
             case = dict(args=["evolve-"+profile,"standing","catalog.txt","4","128"],
                         face_reconstruction=profile, seconds=100)
@@ -377,6 +378,28 @@ class WaveEvolutionTests(unittest.TestCase):
         for row in rows:
             row["case"]["face_reconstruction"] = COMPACT_MESH_SCALED_RESIDUAL
         self.assertTrue(ladder(rows)["passed"])
+
+    def test_projected_initial_review_checks_the_original_analytic_reference(self):
+        rows = cube_stream("fixed")
+        initial = next(i for i, row in enumerate(rows) if row.startswith("CELL "))
+        fields = rows[initial].split()
+        fields[17] = words([0.01])
+        rows[initial] = " ".join(fields)
+        i = next(i for i, row in enumerate(rows) if row.startswith("STAGE 1 corrector"))
+        rows.insert(i + 1, "FACE_RECONSTRUCTION 1 0 0")
+        tag = "m2c-oblique-alfven-"
+        rows[0] = rows[0].replace(tag + "v1", tag + COMPACT_MESH_SCALED_RESIDUAL)
+        with self.assertRaisesRegex(ValueError, "centroid_potential"):
+            review_cube(rows, "fixed", face_reconstruction=COMPACT_MESH_SCALED_RESIDUAL)
+
+        rows[0] = rows[0].replace(COMPACT_MESH_SCALED_RESIDUAL, COMPACT_PROJECTED_INITIAL)
+        checked = review_cube(rows, "fixed", face_reconstruction=COMPACT_PROJECTED_INITIAL)
+        self.assertTrue(checked["passed"])
+        self.assertGreater(checked["initial"]["A_L1"], 0.)
+        fields[34] = words([0.01])
+        rows[initial] = " ".join(fields)
+        with self.assertRaisesRegex(ValueError, "analytic references"):
+            review_cube(rows, "fixed", face_reconstruction=COMPACT_PROJECTED_INITIAL)
 
     def test_checkpointed_and_ordinary_periods_use_the_same_ladder_gates(self):
         rows, ids = linked_reports()

@@ -5,12 +5,12 @@ from pathlib import Path
 import re
 from uuid import UUID
 
-from evolution_inputs import COMPACT_MESH_SCALED_RESIDUAL, RESIDUAL_PROFILES, require, sha, verify_selection
+from evolution_inputs import RESIDUAL_SEGMENT_MODES, require, sha, verify_selection
 
 
 def invocation(case, request):
     profile = case["face_reconstruction"]
-    require(profile in RESIDUAL_PROFILES and "boost" not in case,
+    require(profile in RESIDUAL_SEGMENT_MODES and "boost" not in case,
             "registered unboosted residual wave")
     require(set(request) == {"steps", "seconds", "previous"}
             and type(request["steps"]) is int and request["steps"] > 0
@@ -18,8 +18,7 @@ def invocation(case, request):
             "positive segment length and bounded wait")
     previous = request["previous"]
     args = [*case["args"][1:], str(request["steps"])]
-    segment = ("mesh-scaled-residual-segment-v1" if profile == COMPACT_MESH_SCALED_RESIDUAL
-               else "residual-segment-v1")
+    segment = RESIDUAL_SEGMENT_MODES[profile]
     if previous is None:
         return [f"evolve-{segment}", *args, "checkpoint.bin"]
     require(set(previous) == {"workflow", "step", "bytes", "sha256"}

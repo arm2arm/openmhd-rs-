@@ -11,7 +11,7 @@ from pathlib import Path
 from tempfile import TemporaryFile
 from uuid import UUID
 
-from evolution_inputs import (FACE_RECONSTRUCTIONS, RESIDUAL_PROFILES, boost_velocity, catalog_rows,
+from evolution_inputs import (COMPACT_PROJECTED_INITIAL, FACE_RECONSTRUCTIONS, RESIDUAL_PROFILES, boost_velocity, catalog_rows,
                               evolution_profile, sha, verify_selection)
 from fourier_cell import tau_interval
 from initial_geometry import harmonic, require
@@ -198,7 +198,7 @@ def scan(stream, original, velocity, case, native, parallel):
     return steps,elapsed,final,winding,baseline,scales,extrema,last
 
 
-def compare_cell(z, cell, rotation, time, parallel, boost=(0., 0., 0.)):
+def compare_cell(z, cell, rotation, time, parallel, boost=(0., 0., 0.), *, projected_initial=False):
     v = cell["volume"]
     volume = z[6]
     q = z[7:12]
@@ -225,12 +225,13 @@ def compare_cell(z, cell, rotation, time, parallel, boost=(0., 0., 0.)):
             require(maximum(q,reference_q)/v <= LOCAL_LIMIT and abs(rho-1.) <= LOCAL_LIMIT
                     and maximum(z[12:16], [*a,0.]) <= LOCAL_LIMIT, "boosted analytic initialization")
         else:
-            field_values(z,cell,parallel)
+            field_values(z,cell,parallel,projected_initial=projected_initial)
     return math.dist(z[16:19],ref["magnetic"]), math.dist(z[12:15],a)
 
 
 class SnapshotMeasurement:
-    def __init__(self, stream, cover, step, time, parallel, baseline, scales, boost, observe_cell):
+    def __init__(self, stream, cover, step, time, parallel, baseline, scales, boost, observe_cell, *,
+                 projected_initial=False):
         self.stream = stream
         self.step = step
         self.time = time
@@ -239,6 +240,7 @@ class SnapshotMeasurement:
         self.scales = scales
         self.boost = boost
         self.observe_cell = observe_cell
+        self.projected_initial = projected_initial
         self.nfaces = snapshot_header(stream.line(), step, len(cover.points), time)
         self.seen = bytearray(self.nfaces)
         self.pending = {}
@@ -252,7 +254,8 @@ class SnapshotMeasurement:
         require(len(fields)==40 and fields[:2]==[b"CELL",owner.encode()] and tuple(map(int,fields[2:5]))==winding,
                 "different cell identity or winding on measured pass")
         z = list(map(number,fields[5:]))
-        error_b, error_a = compare_cell(z, cell, self.rotation, self.time, self.parallel, self.boost)
+        error_b, error_a = compare_cell(z, cell, self.rotation, self.time, self.parallel, self.boost,
+                                        projected_initial=self.projected_initial)
         if self.observe_cell is not None:
             self.observe_cell(self.step, self.time, owner, winding, z)
         v = z[6]
@@ -323,8 +326,9 @@ def measure_snapshots(cover, workers, measurements, observe_face=None):
 
 
 def snapshot(stream, cover, workers, step, time, parallel, baseline, scales, *,
-             observe_face=None, boost=(0., 0., 0.), observe_cell=None):
-    measurement = SnapshotMeasurement(stream, cover, step, time, parallel, baseline, scales, boost, observe_cell)
+             observe_face=None, boost=(0., 0., 0.), observe_cell=None, projected_initial=False):
+    measurement = SnapshotMeasurement(stream, cover, step, time, parallel, baseline, scales, boost, observe_cell,
+                                      projected_initial=projected_initial)
     return measure_snapshots(cover, workers, [measurement], observe_face)[0]
 
 
@@ -336,7 +340,8 @@ def skip_stage_rows(stream, steps, quadratic):
             require(stream.line().startswith(b"FACE_RECONSTRUCTION "), "missing measured face reconstruction")
 
 
-def stationary_snapshots(stream, cover, workers, steps, parallel, baseline, scales, quadratic, boost):
+def stationary_snapshots(stream, cover, workers, steps, parallel, baseline, scales, quadratic, boost, *,
+                         projected_initial=False):
     # The initial snapshot is replayed from the same raw pass that supplies the
     # final snapshot and checks the native hash. Keep the spool off the heap.
     with TemporaryFile() as first:
@@ -347,7 +352,8 @@ def stationary_snapshots(stream, cover, workers, steps, parallel, baseline, scal
         require(raw.split() == [b"END_SNAPSHOT", b"0"], "end of initial stationary snapshot")
         first.seek(0)
         skip_stage_rows(stream, steps, quadratic)
-        initial = SnapshotMeasurement(RawLines(first), cover, 0, 0., parallel, baseline, scales, boost, None)
+        initial = SnapshotMeasurement(RawLines(first), cover, 0, 0., parallel, baseline, scales, boost, None,
+                                      projected_initial=projected_initial)
         final = SnapshotMeasurement(stream, cover, steps, END, parallel, baseline, scales, boost, None)
         return measure_snapshots(cover, workers, [initial, final])
 
@@ -366,13 +372,17 @@ def measure(file, case, native, original, velocity, workers, *, observe_cell=Non
     with gzip.GzipFile(fileobj=file) as gz:
         stream=RawLines(gz)
         header(stream.line(),case,parallel)
-        quadratic = evolution_profile(case) in FACE_RECONSTRUCTIONS
+        profile = evolution_profile(case)
+        quadratic = profile in FACE_RECONSTRUCTIONS
+        projected = profile == COMPACT_PROJECTED_INITIAL
         starting = cartesian or PeriodicCover(case["n"],original)
         fixed_jitter = case.get("mesh") == "jitter" and case["motion"] == "fixed" and not any(boost)
         if fixed_jitter and observe_cell is None and final == original and winding == starting.winding:
-            a,b = stationary_snapshots(stream, starting, workers, steps, parallel, baseline, scales, quadratic, boost)
+            a,b = stationary_snapshots(stream, starting, workers, steps, parallel, baseline, scales, quadratic, boost,
+                                       projected_initial=projected)
         else:
-            a=snapshot(stream,starting,workers,0,0.,parallel,baseline,scales,boost=boost,observe_cell=observe_cell)
+            a=snapshot(stream,starting,workers,0,0.,parallel,baseline,scales,boost=boost,observe_cell=observe_cell,
+                       projected_initial=projected)
             skip_stage_rows(stream, steps, quadratic)
             rigid = (2,-1,F(1,2)) if case["motion"]=="rigid" else (0,0,0)
             shift=tuple((x+F(b))*elapsed for x,b in zip(rigid,boost))

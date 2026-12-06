@@ -21,10 +21,16 @@ BLENDED_CELL_AVERAGES = "blended-cell-averages-v1"
 WIDE_CENTER_COMPACT_JUMP = "wide-center-compact-jump-v1"
 COMPACT_RESIDUAL_CORRECTION = "compact-cell-averages-residual-correction-v1"
 COMPACT_MESH_SCALED_RESIDUAL = "compact-cell-averages-mesh-scaled-residual-v1"
-RESIDUAL_PROFILES = (COMPACT_RESIDUAL_CORRECTION, COMPACT_MESH_SCALED_RESIDUAL)
+COMPACT_PROJECTED_INITIAL = "compact-cell-averages-projected-initial-v1"
+RESIDUAL_SEGMENT_MODES = {
+    COMPACT_RESIDUAL_CORRECTION: "residual-segment-v1",
+    COMPACT_MESH_SCALED_RESIDUAL: "mesh-scaled-residual-segment-v1",
+    COMPACT_PROJECTED_INITIAL: "projected-initial-segment-v1",
+}
+RESIDUAL_PROFILES = tuple(RESIDUAL_SEGMENT_MODES)
 FACE_RECONSTRUCTIONS = frozenset((QUADRATIC_CELL_AVERAGES, COMPACT_CELL_AVERAGES,
                                  BLENDED_CELL_AVERAGES, WIDE_CENTER_COMPACT_JUMP,
-                                 COMPACT_RESIDUAL_CORRECTION, COMPACT_MESH_SCALED_RESIDUAL))
+                                 *RESIDUAL_PROFILES))
 BOOSTS = {1: (2., -1., 0.5), 2: (10., 7., -3.)}
 BOOST_MODE = "evolve-compact-cell-averages-boost-v1"
 DOMAIN = b"domain periodic 0 0 0 1 1 1\n"

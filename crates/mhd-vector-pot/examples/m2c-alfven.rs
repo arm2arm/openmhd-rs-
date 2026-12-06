@@ -26,6 +26,7 @@ const PATH_IMAGE_BUDGET: usize = 100_000;
 const METRIC_WINDOW_CHECKPOINT: &str = "m2c-oblique-metric-window-v1";
 const RESIDUAL_SEGMENT_CHECKPOINT: &str = "m2c-oblique-residual-segment-v1";
 const MESH_SCALED_SEGMENT_CHECKPOINT: &str = "m2c-oblique-mesh-scaled-residual-segment-v1";
+const PROJECTED_INITIAL_CHECKPOINT: &str = "m2c-oblique-projected-initial-segment-v1";
 
 fn words(out: &mut impl Write, values: impl IntoIterator<Item = f64>) -> io::Result<()> {
     for v in values {
@@ -127,6 +128,7 @@ fn phase_sample(out: &mut impl Write, sim: &PeriodicMhd3, step: usize) -> Result
 enum Selection<'a> {
     Initial,
     Evolve(u32, CoupledMethods3),
+    ProjectedInitial(u32),
     Boost(u32, Vec3),
     CalibrateCompact(u32, usize, InductionCorrection3),
     Rates(FaceReconstruction3),
@@ -154,20 +156,31 @@ enum Selection<'a> {
 enum ResidualSegmentProfile {
     Compact,
     MeshScaled,
+    ProjectedInitial,
 }
 
 impl ResidualSegmentProfile {
+    fn from_mode(mode: &str, prefix: &str) -> Option<Self> {
+        match mode.strip_prefix(prefix)? {
+            "residual-segment-v1" => Some(Self::Compact),
+            "mesh-scaled-residual-segment-v1" => Some(Self::MeshScaled),
+            "projected-initial-segment-v1" => Some(Self::ProjectedInitial),
+            _ => None,
+        }
+    }
+
     fn checkpoint_tag(self) -> &'static str {
         match self {
             Self::Compact => RESIDUAL_SEGMENT_CHECKPOINT,
             Self::MeshScaled => MESH_SCALED_SEGMENT_CHECKPOINT,
+            Self::ProjectedInitial => PROJECTED_INITIAL_CHECKPOINT,
         }
     }
 
     fn correction(self) -> InductionCorrection3 {
         match self {
             Self::Compact => InductionCorrection3::RefineResidual,
-            Self::MeshScaled => InductionCorrection3::MeshScaledResidual,
+            Self::MeshScaled | Self::ProjectedInitial => InductionCorrection3::MeshScaledResidual,
         }
     }
 }
@@ -883,7 +896,10 @@ fn run(
     if time_stages
         && !matches!(
             selection,
-            Selection::Evolve(..) | Selection::CalibrateCompact(..) | Selection::ResidualSegment(_)
+            Selection::Evolve(..)
+                | Selection::ProjectedInitial(_)
+                | Selection::CalibrateCompact(..)
+                | Selection::ResidualSegment(_)
         )
     {
         return Err("stage timing requires ordinary evolution or a compact calibration".into());
@@ -955,6 +971,11 @@ fn run(
     }
     let methods = match selection {
         Selection::Evolve(_, methods) => methods,
+        Selection::ProjectedInitial(_) => CoupledMethods3 {
+            face: FaceReconstruction3::CompactCellAverages,
+            correction: InductionCorrection3::MeshScaledResidual,
+            ..CoupledMethods3::default()
+        },
         Selection::Rates(face) => CoupledMethods3 {
             face,
             ..CoupledMethods3::default()
@@ -998,9 +1019,19 @@ fn run(
         },
         _ => CoupledMethods3::default(),
     };
+    let projected_initial = matches!(
+        selection,
+        Selection::ProjectedInitial(_)
+            | Selection::ResidualSegment(ResidualSegment {
+                profile: ResidualSegmentProfile::ProjectedInitial,
+                ..
+            })
+    );
     let start = Instant::now();
     let initialize = || {
-        if matches!(selection, Selection::CubicAffine(case) if case.project_initial_field()) {
+        if projected_initial
+            || matches!(selection, Selection::CubicAffine(case) if case.project_initial_field())
+        {
             return PeriodicMhd3::from_conserved_integrals_with_projected_field(
                 catalog.domain,
                 &catalog.generators,
@@ -1080,7 +1111,9 @@ fn run(
     }
     let caps = match selection {
         Selection::Initial => None,
-        Selection::Evolve(count, _) | Selection::Boost(count, _) => Some(count),
+        Selection::Evolve(count, _)
+        | Selection::ProjectedInitial(count)
+        | Selection::Boost(count, _) => Some(count),
         Selection::ResidualSegment(request) => Some(request.cap),
         Selection::CalibrateCompact(cap, steps, _) => {
             return calibrate_compact(
@@ -1121,6 +1154,9 @@ fn run(
     };
     let end = ObliqueWave3::end_time();
     let header = match (sim.face_reconstruction(), sim.induction_transport()) {
+        (FaceReconstruction3::CompactCellAverages, _) if projected_initial => {
+            "m2c-oblique-alfven-compact-cell-averages-projected-initial-v1"
+        }
         (FaceReconstruction3::CompactCellAverages, _)
             if sim.induction_correction() == InductionCorrection3::RefineResidual =>
         {
@@ -1386,26 +1422,18 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, checkpoint)
             }
             [mode, wave, catalog, threads, cap, steps, output]
-                if matches!(mode.as_str(), "evolve-residual-segment-v1" |
-                    "evolve-mesh-scaled-residual-segment-v1") =>
+                if ResidualSegmentProfile::from_mode(mode, "evolve-").is_some() =>
             {
-                let profile = if mode == "evolve-residual-segment-v1" {
-                    ResidualSegmentProfile::Compact
-                } else {
-                    ResidualSegmentProfile::MeshScaled
-                };
+                let profile = ResidualSegmentProfile::from_mode(mode, "evolve-")
+                    .ok_or("unknown residual evolution profile")?;
                 let request = ResidualSegment::new(profile, cap, steps, None, output)?;
                 (wave, catalog, threads, Selection::ResidualSegment(request))
             }
             [mode, wave, catalog, threads, cap, steps, input, output]
-                if matches!(mode.as_str(), "resume-residual-segment-v1" |
-                    "resume-mesh-scaled-residual-segment-v1") =>
+                if ResidualSegmentProfile::from_mode(mode, "resume-").is_some() =>
             {
-                let profile = if mode == "resume-residual-segment-v1" {
-                    ResidualSegmentProfile::Compact
-                } else {
-                    ResidualSegmentProfile::MeshScaled
-                };
+                let profile = ResidualSegmentProfile::from_mode(mode, "resume-")
+                    .ok_or("unknown residual restart profile")?;
                 let request = ResidualSegment::new(profile, cap, steps, Some(input), output)?;
                 (wave, catalog, threads, Selection::ResidualSegment(request))
             }
@@ -1451,6 +1479,7 @@ fn main() -> Result<()> {
                         | "evolve-wide-center-compact-jump-v1"
                         | "evolve-compact-cell-averages-residual-correction-v1"
                         | "evolve-compact-cell-averages-mesh-scaled-residual-v1"
+                        | "evolve-compact-cell-averages-projected-initial-v1"
                         | "event-clock" | "geometry-clock"
                 ) => {
                 let n: u32 = count.parse()?;
@@ -1503,13 +1532,16 @@ fn main() -> Result<()> {
                             ..CoupledMethods3::default()
                         })
                     }
+                    "evolve-compact-cell-averages-projected-initial-v1" => {
+                        Selection::ProjectedInitial(n)
+                    }
                     "event-clock" => Selection::EventClock(n),
                     _ => Selection::GeometryClock(n),
                 };
                 (wave, catalog, threads, selection)
             }
             _ => return Err(
-                    "expected initial, induction-rates, induction-donor, induction-target-analytic-field-v1, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1, induction-blended-cell-averages-v1, induction-wide-center-compact-jump-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Prefix the matched fixed travelling comparison with --sample-phase to record accepted-time mode data. The metric-event and shared-face-cubic-event step and window modes take CAP_COUNT LEVEL. Metric-event-checkpoint takes CAP_COUNT LEVEL OUTPUT, and metric-event-resume takes CAP_COUNT LEVEL INPUT OUTPUT. Evolve-residual-segment-v1 takes CAP_COUNT STEPS OUTPUT, and resume-residual-segment-v1 takes CAP_COUNT STEPS INPUT OUTPUT. Use evolve-mesh-scaled-residual-segment-v1 or resume-mesh-scaled-residual-segment-v1 for the mesh-scaled profile. Calibrate-compact-cell-averages-v1 and calibrate-compact-cell-averages-residual-correction-v1 take CAP_COUNT STEPS. Prefix ordinary evolution, residual segments or compact calibration with --time-stages for wall-clock phases on stderr. Evolve-compact-cell-averages-boost-v1 takes CAP_COUNT BOOST"
+                    "expected initial, induction-rates, induction-donor, induction-target-analytic-field-v1, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1, induction-blended-cell-averages-v1, induction-wide-center-compact-jump-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Prefix the matched fixed travelling comparison with --sample-phase to record accepted-time mode data. The metric-event and shared-face-cubic-event step and window modes take CAP_COUNT LEVEL. Metric-event-checkpoint takes CAP_COUNT LEVEL OUTPUT, and metric-event-resume takes CAP_COUNT LEVEL INPUT OUTPUT. Residual-segment evolution takes CAP_COUNT STEPS OUTPUT, and resume takes CAP_COUNT STEPS INPUT OUTPUT. Use the stem residual-segment-v1, mesh-scaled-residual-segment-v1 or projected-initial-segment-v1 with evolve- or resume-. Calibrate-compact-cell-averages-v1 and calibrate-compact-cell-averages-residual-correction-v1 take CAP_COUNT STEPS. Prefix ordinary evolution, residual segments or compact calibration with --time-stages for wall-clock phases on stderr. Evolve-compact-cell-averages-boost-v1 takes CAP_COUNT BOOST"
                     .into(),
             ),
         };
