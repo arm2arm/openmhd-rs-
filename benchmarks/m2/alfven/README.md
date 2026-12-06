@@ -914,6 +914,18 @@ and 54.65% for the sampled-potential profile. The matched fixed $16^3$
 full periods run as jobs 643 and 644.
 [Measured pilots and full-period dispatch](../../../tests/reference/m2c_oblique_wave/c02-projected-initial-20261206/verification.json)
 
+Both rigid $8^3$ periods passed the same six physical checks. Projection
+reduced the initial magnetic L1 error from 74.63% to 6.06% of the transverse
+amplitude. The final error fell from 67.88% to 67.31%, and all three final
+RMS divergence diagnostics increased. Jobs 651 and 652 run the sampled
+and projected rigid $16^3$ periods, respectively.
+
+The fixed $16^3$ projected checkpoint after step 2 resumed for two steps.
+All six recorded stage and reconstruction lines matched steps 3 and 4
+from the uninterrupted run byte for byte. The sampled-potential command
+rejected the same checkpoint before advancing a stage.
+[Rigid periods and checkpoint controls](../../../tests/reference/m2c_oblique_wave/c02-projected-initial-20261206/rigid-periods-restart.json)
+
 ### Fourier solve for the mesh-scaled screen
 
 The original eight-thread $64^3$ calibration completed 16 accepted steps.
