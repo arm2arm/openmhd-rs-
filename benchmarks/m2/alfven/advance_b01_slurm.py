@@ -95,6 +95,23 @@ def adopt_exact_rounding(inputs, readers):
         readers[name] = pins["replacement"]
 
 
+def qualified_integer_moment_reader(root):
+    prefix_path = root / "verification.json"
+    full_path = root / "full-qualification.json"
+    module = root / "initial_geometry.py"
+    prefix, full = read(prefix_path), read(full_path)
+    original, candidate = prefix["original"], file_pin(module)
+    require(prefix["schema"] == "m2c-b01-exact-integer-cell-moments-prefix-v1"
+            and full["schema"] == "m2c-b01-exact-integer-cell-moments-full-qualification-v1"
+            and full["prefix_trial"] == file_pin(prefix_path)
+            and prefix["bounded_pairs_exact"] is True and full["matched_complete_replay"] is True
+            and full["replay"]["scientific_bytes_identical"] is True
+            and full["reader_controls"]["passed"] == 21 and full["native_rerun"] is False
+            and candidate == prefix["candidate"] == full["candidate"] and original != candidate,
+            "qualified exact-integer moment reader and original module")
+    return dict(previous=original, replacement=candidate, prefix=file_pin(prefix_path), qualification=file_pin(full_path))
+
+
 def rounded_chart_candidate(root):
     source = (root / "revision.txt").read_text().strip()
     proof = read(root / "migration.json")
@@ -110,7 +127,8 @@ def rounded_chart_candidate(root):
 
 
 def prepare(previous, wave, destination, *, exact_rounding=False, review_workers=None,
-            case_directories=None, reuse_vertex_supports=False, rounded_chart=None, reviewer_source=None):
+            case_directories=None, reuse_vertex_supports=False, rounded_chart=None, reviewer_source=None,
+            integer_moment_reader=None):
     submitted = read(previous / "submissions.json")
     require(submitted["plan"] == file_pin(previous / "prepared.json"), "original prepared B01 window")
     jobs = submitted["jobs"]
@@ -140,12 +158,28 @@ def prepare(previous, wave, destination, *, exact_rounding=False, review_workers
                 and review_workers in (4, 8) and reuse_vertex_supports,
                 "rounded chart starts from the reviewed limiter window with the qualified independent workers")
         candidate_source, migration, program = rounded_chart_candidate(rounded_chart)
+    reader = None
+    reader_name = "initial_geometry.py"
+    if integer_moment_reader is not None and passed and end != END:
+        require(rounded_chart is None and not exact_rounding and review_workers is None
+                and not reuse_vertex_supports and window >= ROUNDED_CHART_FIRST_WINDOW
+                and first_mode == RESOLVED_LIMITERS_CHECKPOINT_MODE,
+                "separate reader change at a completed rounded-chart window")
+        reader = qualified_integer_moment_reader(integer_moment_reader)
+        for old, _, report, _, _ in frames:
+            inputs = old / "inputs"
+            plan = read(inputs / "review-plan.json")
+            require(report["case"]["periodic_chart"] == ROUNDED_CHART and plan["reuse_vertex_supports"] is True
+                    and plan["readers"][reader_name] == file_pin(inputs / reader_name) == reader["previous"],
+                    "same reviewed prior cell-moment reader in each frame")
     destination.mkdir(parents=True)
     origins = {label: frame[3] for label, frame in zip(labels, frames)}
     decision = dict(wave=wave, window=window, end=end, inputs=origins, pairs=comparisons,
                     passed=passed, complete=end == END)
     if rounded_chart is not None:
         decision["migration"] = file_pin(rounded_chart / "migration.json")
+    if reader is not None:
+        decision["integer_moment_reader"] = reader
     write(destination / "parent-window.json", decision)
     if not passed or end == END:
         return decision
@@ -185,6 +219,12 @@ def prepare(previous, wave, destination, *, exact_rounding=False, review_workers
             require((inputs / "program.gz").is_file(), "original program in the copied staging directory")
             (inputs / "program.gz").write_bytes(program)
             plan.update(program_gzip=file_pin(inputs / "program.gz"), reviewer_source=reviewer_source)
+        if reader is not None:
+            shutil.copyfile(integer_moment_reader / reader_name, inputs / reader_name)
+            require(file_pin(inputs / reader_name) == reader["replacement"], "same qualified reader staged")
+            plan["readers"][reader_name] = reader["replacement"]
+            plan["integer_moment_reader"] = reader
+            case["integer_moment_qualification"] = reader["qualification"]["sha256"]
         write(inputs / "case.json", case)
         plan["case"] = file_pin(inputs / "case.json")
         if exact_rounding:
@@ -267,10 +307,11 @@ def main():
     parser.add_argument("--exact-rounding", action="store_true")
     parser.add_argument("--review-workers", type=int, choices=(4, 8))
     parser.add_argument("--reuse-vertex-supports", action="store_true")
+    parser.add_argument("--integer-moment-reader", type=Path)
     args = parser.parse_args()
     decision = prepare(args.previous.resolve(), args.wave, args.destination.resolve(),
                        exact_rounding=args.exact_rounding, review_workers=args.review_workers,
-                       reuse_vertex_supports=args.reuse_vertex_supports)
+                       reuse_vertex_supports=args.reuse_vertex_supports, integer_moment_reader=args.integer_moment_reader)
     if not decision["passed"]:
         return 1
     if not decision["complete"]:

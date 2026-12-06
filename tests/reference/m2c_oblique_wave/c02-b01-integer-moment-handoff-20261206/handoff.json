@@ -1,0 +1,181 @@
+{
+  "attachment_archive": {
+    "bytes": 15367,
+    "sha256": "add5f2a33b670c4beb1f44dce7cc73979854e89882357f1498b813f262ea836c"
+  },
+  "first_candidate_window": 14,
+  "full_period_complete": false,
+  "full_period_review_prepared": true,
+  "handoff_preflight": {
+    "job": "1120",
+    "modified_reader_rejected": true,
+    "native_executed": false,
+    "prepared_sources": {
+      "bytes": 19894,
+      "sha256": "89cdd5de340f57968a70cf0d93009aeaf1080bcd53a0f383c73845b66da98f62"
+    },
+    "reader": {
+      "prefix": {
+        "bytes": 3097,
+        "sha256": "7a5f06612bc5269e9064bb1d82f2dec44198b3ebc2aa575db5a84f0c763fbb10"
+      },
+      "previous": {
+        "bytes": 10400,
+        "sha256": "4d47bd3d1001abedaa5ac3cc7bf31152d1a74dcf884b62e28a60d190d2ed6aa5"
+      },
+      "qualification": {
+        "bytes": 4709,
+        "sha256": "dec6fd9ffd98daa387186a87d9cba2fe5715fca28a17a47e0ae1b77098b3faf0"
+      },
+      "replacement": {
+        "bytes": 11087,
+        "sha256": "364a06a444dd668021ee5a64fd8f9fcccd72d69069dfaf8127a565cfc34ee5ac"
+      }
+    },
+    "waves": {
+      "standing": {
+        "cases": {
+          "standing-0": {
+            "input_manifest": {
+              "bytes": 3197,
+              "sha256": "73d6a404fb71210e05568b62f2c4d315d53da2fe8a414081049858c63e67b33f"
+            },
+            "preflight": {
+              "bytes": 262,
+              "sha256": "f657da0d10e497aaf75a9464b26e70d5c09724579bcb413660a5b0a9d80e4427"
+            }
+          },
+          "standing-1": {
+            "input_manifest": {
+              "bytes": 3197,
+              "sha256": "83cd786a1bccc277e89026c3939f9dca1f8b410b93da64886e13ca57938460e4"
+            },
+            "preflight": {
+              "bytes": 262,
+              "sha256": "035c2e018a0080d531960e9cd57e682603c3fd16b17a3bbf1d206a063091e44b"
+            }
+          },
+          "standing-2": {
+            "input_manifest": {
+              "bytes": 3197,
+              "sha256": "793c4f2e82e9df6045bfd25d036aa154b5bdbe272aa7bf94ad2d83e34afe00a3"
+            },
+            "preflight": {
+              "bytes": 262,
+              "sha256": "323c2f75bc875f116ad4ce6eaac62b3f9376472c28579ae34066b990e793527c"
+            }
+          }
+        },
+        "original": {
+          "bytes": 571,
+          "sha256": "0de91e9d2febf03a1f6905d988bf8c1f754bbdebeb7fbbd7a4ced26ec3e0ae4b"
+        },
+        "rehearsed": {
+          "bytes": 571,
+          "sha256": "663dda4aafcbde626cdbfc86235f93119acf2f9ac88c6b0c9f0d3ff02bcfd541"
+        },
+        "unchanged_submissions": {
+          "bytes": 258,
+          "sha256": "b8b82f7e442e3fd9342e9b92382844e7b35aae1e9728fb2eb2f2841943632709"
+        }
+      },
+      "travelling": {
+        "cases": {
+          "travelling-0": {
+            "input_manifest": {
+              "bytes": 3197,
+              "sha256": "18b34314dc5de9e41866edf0144c554505d0fc76f823fb560e7ea868e1584309"
+            },
+            "preflight": {
+              "bytes": 262,
+              "sha256": "3f4e01de21b014e115465eae6c10a0802279ac21684bb9aeb71336dc04533407"
+            }
+          },
+          "travelling-1": {
+            "input_manifest": {
+              "bytes": 3197,
+              "sha256": "b85c64cee3b1e3ddb85776f24049dc9a0de4718149e0c4b7267b9641246b5f3a"
+            },
+            "preflight": {
+              "bytes": 262,
+              "sha256": "b3341ba1742f6481080cce73b3a352168ba590e7658906e3b878dd139ee52ef6"
+            }
+          },
+          "travelling-2": {
+            "input_manifest": {
+              "bytes": 3197,
+              "sha256": "46997ad490dc9fab8cef1c67458cd001d8b32e2b80ceae6dff99f0b16ce6e553"
+            },
+            "preflight": {
+              "bytes": 262,
+              "sha256": "23da77d4d42fccc09d7df0cc3c1b03730779bbd2944b9a330bbffe5908d0646b"
+            }
+          }
+        },
+        "original": {
+          "bytes": 579,
+          "sha256": "6484d9391fd081f272fd2fbd25c30ad9a22cbb8bb7e77987aeb659ebb0ab6569"
+        },
+        "rehearsed": {
+          "bytes": 579,
+          "sha256": "2e32429d6fef341b43a43e50280b6266f6a397b8f8b4b24687378c504af3a3f4"
+        },
+        "unchanged_submissions": {
+          "bytes": 264,
+          "sha256": "9e2a504d5919815e8c42bd5481a0fa0589bb9b25faa2306c60d14351d9a2be75"
+        }
+      }
+    }
+  },
+  "observed_attachments": {
+    "history": {
+      "compared_pairs": 40,
+      "history_windows": 60,
+      "job": "1121",
+      "output": {
+        "bytes": 40976,
+        "sha256": "b0572d5a958a9ee048dfb2d63695811288490812467d369a6a6795b046922186"
+      }
+    },
+    "history_maximum_normalized_L1": 1.9039435821474444e-12,
+    "inputs": {
+      "bytes": 781,
+      "sha256": "91a9c719122f842dc8fda4df397e7447ffa251d9c62723524472ac8dee0469af"
+    },
+    "jobs": {
+      "standing": {
+        "dependency": "afterok:1116(unfulfilled)",
+        "dispatch": {
+          "bytes": 396,
+          "sha256": "40e34ed4b5e670d97088298733c56693261b178303f3666d3a8842bba102b6a8"
+        },
+        "job": "1122",
+        "pilot_predecessor": "1116"
+      },
+      "travelling": {
+        "dependency": "afterok:1112(unfulfilled)",
+        "dispatch": {
+          "bytes": 398,
+          "sha256": "4e3ea25ac568c576bad5a5ce7e371ede415d1ed20babb3e5acf17c04f6d6fe7c"
+        },
+        "job": "1123",
+        "pilot_predecessor": "1112"
+      }
+    },
+    "preflight": {
+      "bytes": 3799,
+      "sha256": "7068b87d99e860f9e6bc253f5ddd26b04e04db20e070c28e23fe417df07fd7cd"
+    }
+  },
+  "rehearsal_archive": {
+    "bytes": 1954,
+    "sha256": "87312605deecd00e540d4544a531ee8f3d19a551bc39cef63c5b54db3e3c4e11"
+  },
+  "schema": "m2c-b01-exact-integer-moment-handoff-v1",
+  "sources": {
+    "bytes": 19635,
+    "sha256": "8159c007cf226cae2b110f92e84b7122bd1470147391d79a31946563c9f3a620"
+  },
+  "update_after_window": 13,
+  "whole_B01": false
+}

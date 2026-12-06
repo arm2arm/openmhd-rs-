@@ -2351,6 +2351,21 @@ handoff.
 [Matched timings, exact controls and candidate patch](../../../tests/reference/m2c_oblique_wave/c02-b01-integer-moments-prefix-20261206/verification.json)
 [Complete replay and reader controls](../../../tests/reference/m2c_oblique_wave/c02-b01-integer-moments-prefix-20261206/full-qualification.json)
 
+Job 1120 rehearsed the reader change on all six rounded-chart frames
+from window ten. The native executable, checkpoints, review parents and
+other reader modules matched the released inputs. A modified reader was
+rejected before preparation. Job 1121 then rebuilt the complete ten-window
+prefix from the original reports and reproduced all 40 passing frame
+comparisons.
+
+The follow-on Slurm controllers 1122 and 1123 wait for the corresponding
+pilot comparisons. After the three window-thirteen reviews and both
+boost comparisons for a wave pass, its window fourteen uses the
+qualified integer-moment reader. The controller schedules later windows
+after the same physical checks and submits the whole-period review when
+both wave clocks reach the represented end time.
+[Rehearsal, continuation sources and exact scheduler dependencies](../../../tests/reference/m2c_oblique_wave/c02-b01-integer-moment-handoff-20261206/handoff.json)
+
 ### Travelling window ten at the negative periodic seam
 
 The large-boost run, job 1045, recorded 213 accepted intervals and
