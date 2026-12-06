@@ -955,6 +955,32 @@ from 26.48 to 32.52 seconds, so the working solver retains the diagonal
 preconditioner for this case.
 [Fixed-mesh results, continuation and FFT timing](../../../tests/reference/m2c_oblique_wave/c02-projected-scale-20261206/verification.json)
 
+### Standing-wave amplitude and phase
+
+Eight separate Slurm allocations replayed the native endpoints and all
+accepted stages. Each reproduced its original six physical checks.
+A complex volume-weighted fit gives an amplitude $a$ and phase $\phi$
+relative to the analytic transverse cell-average mode. The squared
+normalized magnetic RMS error is the sum of $(a-1)^2$,
+$4a\sin^2(\phi/2)$ and the squared residual outside the fitted mode.
+
+| Resolution and motion | Sampled initial potential | Projected initial potential |
+| --- | ---: | ---: |
+| $8^3$ fixed | 20.61% | 39.61% |
+| $8^3$ rigid | 2.07% | 4.43% |
+| $16^3$ fixed | 64.81% | 85.16% |
+| $16^3$ rigid | 33.99% | 47.21% |
+
+The table reports the fitted magnetic amplitude after one period. The
+amplitude deficit accounts for 87.3%–99.5% of the squared magnetic error
+across the eight endpoints. At $16^3$ the projected fixed and rigid
+magnetic phase lags are 0.00795 and 0.07468 radians. The projected velocity
+mode retains 85.17% of its analytic amplitude on the fixed mesh and 47.26%
+on the rigid mesh, close to the corresponding magnetic amplitudes. Both
+fields attenuate during rigid evolution. The spatial gate requires the
+finer results.
+[Native and replay identities and measured mode fits](../../../tests/reference/m2c_oblique_wave/c02-standing-period-harmonics-20261206/verification.json)
+
 ### Evolving a rigid mesh in its rest frame
 
 The opt-in `--rigid-rest-frame` option applies a uniform Galilean

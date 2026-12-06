@@ -22,7 +22,7 @@ from evolution_inputs import (BLENDED_CELL_AVERAGES, COMPACT_CELL_AVERAGES, COMP
 from evolution_segments import invocation
 from jitter_geometry import FixedCartesianCover, PeriodicCover, cycle
 from oblique_wave import AMPLITUDE, END, E1, E2, GAMMA, GUIDE, point
-from review_evolution import (check_motion, header, initial_scales, ladder, measure, newton_period,
+from review_evolution import (check_motion, compare_cell, header, initial_scales, ladder, measure, newton_period,
                               phase_rotation, rotated_mean, verify_uploads)
 
 
@@ -400,6 +400,35 @@ class WaveEvolutionTests(unittest.TestCase):
         rows[initial] = " ".join(fields)
         with self.assertRaisesRegex(ValueError, "analytic references"):
             review_cube(rows, "fixed", face_reconstruction=COMPACT_PROJECTED_INITIAL)
+
+    def test_projected_boosted_initial_review_preserves_gas_guide_and_cleaning_checks(self):
+        row = next(line for line in cube_stream("fixed") if line.startswith("CELL "))
+        values = [struct.unpack(">d", bytes.fromhex(word))[0] for word in row.split()[5:]]
+        cell = dict(id=OWNER, position=[.5]*3, centroid_offset=[0.]*3, volume=1.,
+                    harmonic_bounds=[0]*4)
+        boost = (-2., 1., -.5)
+        for start in (7, 21):
+            values[start+1:start+4] = boost
+            values[start+4] += .5 * sum(speed*speed for speed in boost)
+        rotation = phase_rotation(0., 0, boost)
+        values[12] += .001
+        self.assertAlmostEqual(compare_cell(values, cell, rotation, 0., 0, boost,
+                                            projected_initial=True)[1], .001)
+        with self.assertRaisesRegex(ValueError, "boosted centroid potential"):
+            compare_cell(values, cell, rotation, 0., 0, boost)
+        bad_cleaning = values.copy()
+        bad_cleaning[15] = .01
+        with self.assertRaisesRegex(ValueError, "boosted analytic initialization"):
+            compare_cell(bad_cleaning, cell, rotation, 0., 0, boost, projected_initial=True)
+        changed_gas = values.copy()
+        changed_gas[11] += .01
+        changed_gas[20] += (GAMMA - 1.) * .01
+        with self.assertRaisesRegex(ValueError, "boosted analytic initialization"):
+            compare_cell(changed_gas, cell, rotation, 0., 0, boost, projected_initial=True)
+        changed_guide = values.copy()
+        changed_guide[26] += .01
+        with self.assertRaisesRegex(ValueError, "analytic references"):
+            compare_cell(changed_guide, cell, rotation, 0., 0, boost, projected_initial=True)
 
     def test_checkpointed_and_ordinary_periods_use_the_same_ladder_gates(self):
         rows, ids = linked_reports()

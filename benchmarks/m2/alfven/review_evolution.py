@@ -226,7 +226,9 @@ def compare_cell(z, cell, rotation, time, parallel, boost=(0., 0., 0.), *, proje
     if time == 0:
         if any(boost):
             require(maximum(q,reference_q)/v <= LOCAL_LIMIT and abs(rho-1.) <= LOCAL_LIMIT
-                    and maximum(z[12:16], [*a,0.]) <= LOCAL_LIMIT, "boosted analytic initialization")
+                    and abs(z[15]) <= LOCAL_LIMIT, "boosted analytic initialization")
+            if not projected_initial:
+                require(maximum(z[12:15], a) <= LOCAL_LIMIT, "boosted centroid potential")
         else:
             field_values(z,cell,parallel,projected_initial=projected_initial)
     return math.dist(z[16:19],ref["magnetic"]), math.dist(z[12:15],a)
