@@ -70,3 +70,25 @@ and the full potential and cleaning state as separate measurements.
 These cases cover prescribed motion on periodic product grids. The
 general topology-changing gauge qualification uses additional geometry
 and face-exchange gates.
+
+## Quarter-timestep repeat and finer deforming ladder
+
+The original eight runs reached their initial snapshots and stopped at
+the old-stage CFL guard. The initial deforming errors at $4^3$, $8^3$
+and $16^3$ were 2.063%, 1.628% and 0.271% of the guide field. The
+three-grid order was 1.46, below 1.8. The $4^3$ mesh samples the
+second vertical harmonic at its Nyquist frequency. The comoving
+initial magnetic difference was $6.11\times10^{-17}$ in relative
+$L_1$.
+[Original build, CFL refusals and initial field measurements](../../tests/reference/m2c_nonconstant_gauge/quarter-timestep-20261206/original-cfl-failures.json).
+
+The separately registered repeat uses $4n$ intervals over the same
+physical time $1/32$. It uses the original Rust executable and
+prescribed motions. It retains the $8^3$ centered test and uses
+$8^3$, $16^3$ and $32^3$ for the deforming ladder. Before the
+$32^3$ evolution, two initial-snapshot controls request one step of
+size $1/32$ and require the old-stage CFL guard to reject it after
+the complete snapshots. The initial-only reduction applies the
+monotonicity, order and finest-error gates to the finer ladder.
+The $32^3$ evolution requires that initial check to pass. The final
+reduction applies the physical and gauge gates to all completed runs.

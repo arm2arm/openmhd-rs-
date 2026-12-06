@@ -7,7 +7,9 @@ import math
 from pathlib import Path
 
 
-CASES = (("comoving", 8), ("deforming", 4), ("deforming", 8), ("deforming", 16))
+DEFORMING_RESOLUTIONS = (8, 16, 32)
+CASES = (("comoving", 8), *(("deforming", n) for n in DEFORMING_RESOLUTIONS))
+INTERVALS_PER_PLANE = 4
 AMPLITUDE = 1 / 64
 GAMMA = 5 / 3
 END = 1 / 32
@@ -27,13 +29,11 @@ def case_name(motion, n, field):
     return f"{motion}-n{n}-{field}"
 
 
-def read_native(root, motion, n, field):
-    folder = root / case_name(motion, n, field)
-    record = json.loads((folder / "native.json").read_bytes())
-    body = (folder / "stdout.raw").read_bytes()
-    require(record["case"] == [motion, n, field] and record["stdout"] == pin(body)
-            and record["returncode"] == 0, "the submitted complete native case")
-    counts = {"INITIAL": 36, "FINAL": 36, "STAGE": 20, "CELL_LEDGER": 8, "GAUGE": 9}
+def case_threads(n):
+    return 4 if n == 32 else 2
+
+
+def read_rows(body, counts):
     rows = {name: [] for name in counts}
     for line in body.decode("ascii").splitlines():
         name, *words = line.split()
@@ -41,14 +41,31 @@ def read_native(root, motion, n, field):
         values = tuple(map(float, words))
         require(all(math.isfinite(x) for x in values), "finite native record")
         rows[name].append(values)
+    return rows
+
+
+def verify_snapshot(rows, n):
+    require([row[0] for row in rows] == list(range(n**3)), "complete ordered owner inventory")
+    require(all(row[1] > 0 and min(row[17:19]) > 0 for row in rows)
+            and abs(math.fsum(row[1] for row in rows) - 1) <= 1e-12,
+            "positive initial and final cells covering the unit domain")
+
+
+def read_native(root, motion, n, field):
+    folder = root / case_name(motion, n, field)
+    record = json.loads((folder / "native.json").read_bytes())
+    body = (folder / "stdout.raw").read_bytes()
+    steps = INTERVALS_PER_PLANE * n
+    require(record["case"] == [motion, n, field] and record["stdout"] == pin(body)
+            and record["returncode"] == 0
+            and record["args"] == [f"gauge-{field}", motion, str(steps), "0", str(n), str(case_threads(n))],
+            "the submitted complete native case")
+    rows = read_rows(body, {"INITIAL": 36, "FINAL": 36, "STAGE": 20, "CELL_LEDGER": 8, "GAUGE": 9})
     for name in ("INITIAL", "FINAL"):
-        require([row[0] for row in rows[name]] == list(range(n**3)), "complete ordered owner inventory")
-        require(all(row[1] > 0 for row in rows[name])
-                and abs(math.fsum(row[1] for row in rows[name]) - 1) <= 1e-12,
-                "positive cell volumes covering the unit domain")
+        verify_snapshot(rows[name], n)
     stages = rows["STAGE"]
     require([row[:3] for row in stages] ==
-            [(i, s, (i + 1)*END/n) for i in range(n) for s in range(2)],
+            [(i, s, (i + 1)*END/steps) for i in range(steps) for s in range(2)],
             "both Heun stages for each registered time")
     require([row[:2] for row in rows["CELL_LEDGER"]] ==
             [(s, i) for s in range(2) for i in range(n**3)] and len(rows["GAUGE"]) == 1,
@@ -76,6 +93,7 @@ def physical(rows):
                                   for k in range(33, 36)] for name in ("INITIAL", "FINAL")}
     return dict(gas_budget=gas_budget, stage_mean_error=mean, maximum_gcl=gcl,
                 maximum_projection_residual=residual, minimum_density=minima[0], minimum_pressure=minima[1],
+                minimum_reported_timestep_limit=min(row[3] for row in stages),
                 divergence_rms=divergence, passed=gas_budget <= 1e-10 and mean <= 1e-9 and gcl <= 1e-12
                 and all(0 <= row[7] <= 1e-9 for row in stages) and min(minima) > 0)
 
@@ -86,8 +104,9 @@ def amplitude_after_cubic_heun(n):
     radius = (3/(4*math.pi))**(1/3) / n
     damping = 0.15 * sound / radius
     a, phi = AMPLITUDE, 0.0
-    dt = END/n
-    for _ in range(n):
+    steps = INTERVALS_PER_PLANE * n
+    dt = END/steps
+    for _ in range(steps):
         a_dot = wave_number * phi
         phi_dot = -GAMMA * wave_number * a - damping * phi
         a_star, phi_star = a + dt*a_dot, phi + dt*phi_dot
@@ -96,10 +115,20 @@ def amplitude_after_cubic_heun(n):
     return a, phi
 
 
+def magnetic_difference(control, gradient):
+    require(all(a[:5] == b[:5] for a, b in zip(control, gradient)),
+            "identical prescribed endpoint geometry and owner IDs")
+    measured = [(a[1], math.dist(a[14:17], b[14:17])/0.5) for a,b in zip(control, gradient)]
+    return dict(relative_B_L1=math.fsum(v*d for v,d in measured), relative_B_max=max(d for _,d in measured))
+
+
+def refinement(values):
+    order = math.log(values[0]/values[2], 4) if min(values) > 0 else None
+    return dict(errors=values, order=order, passed=values[0] > values[1] > values[2] and values[2] <= 0.02
+                and order is not None and order >= 1.8)
+
+
 def paired(motion, n, control, gradient):
-    for name in ("INITIAL", "FINAL"):
-        require(all(a[:5] == b[:5] for a, b in zip(control[name], gradient[name])),
-                "identical prescribed endpoint geometry and owner IDs")
     require(all(a[5:10] == b[5:10] for a, b in zip(control["INITIAL"], gradient["INITIAL"])),
             "identical physical initial gas integrals")
     require(control["GAUGE"] == gradient["GAUGE"], "the same auxiliary origin and constant gauge offset")
@@ -113,11 +142,8 @@ def paired(motion, n, control, gradient):
     )
     initial_scalar = max(abs(b[13] - a[13]) for a,b in zip(control["INITIAL"], gradient["INITIAL"]))
     require(initial_gauge <= 1e-12 and initial_scalar == 0, "actual pure-gradient injection and zero initial cleaning")
-    differences = {}
-    for name in ("INITIAL", "FINAL"):
-        measured = [(a[1], math.dist(a[14:17], b[14:17])/0.5) for a,b in zip(control[name], gradient[name])]
-        differences[name.lower()] = dict(relative_B_L1=math.fsum(v*d for v,d in measured),
-                                         relative_B_max=max(d for _,d in measured))
+    differences = {name.lower(): magnetic_difference(control[name], gradient[name])
+                   for name in ("INITIAL", "FINAL")}
     control_field_error = max(math.dist(row[14:17], GUIDE)/0.5
                               for name in ("INITIAL", "FINAL") for row in control[name])
     require(control_field_error <= 1e-9, "uniform guide-field control")
@@ -151,16 +177,14 @@ def main(root, output):
     ladders = {}
     for label in ("initial", "final"):
         values = [entries[f"deforming-n{n}"]["gauge"]["field_difference"][label]["relative_B_L1"]
-                  for n in (4, 8, 16)]
-        order = math.log(values[0]/values[2], 4) if min(values) > 0 else None
-        ladders[label] = dict(errors=values, order=order,
-                              passed=values[0] > values[1] > values[2] and values[2] <= 0.02
-                              and order is not None and order >= 1.8)
+                  for n in DEFORMING_RESOLUTIONS]
+        ladders[label] = refinement(values)
     passed = (all(entry[field]["passed"] for entry in entries.values() for field in ("control", "gradient"))
               and entries["comoving-n8"]["gauge"]["cubic_passed"]
               and all(ladder["passed"] for ladder in ladders.values()))
     with output.open("x") as stream:
-        json.dump(dict(schema="m2c-nonconstant-gauge-product-v1", cases=entries, ladders=ladders, passed=passed),
+        json.dump(dict(schema="m2c-nonconstant-gauge-product-cfl-quarter-v1", cases=entries,
+                       intervals_per_plane=INTERVALS_PER_PLANE, ladders=ladders, passed=passed),
                   stream, sort_keys=True, indent=2, allow_nan=False)
         stream.write("\n")
     return 0 if passed else 1
