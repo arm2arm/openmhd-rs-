@@ -1643,6 +1643,14 @@ for travelling, each lower than at $16^3$. The $64^3$ endpoints are
 required for the finest-grid error and spatial order tests.
 [Full-period physical reviews and verified trace identities](../../../tests/reference/m2c_oblique_wave/c02-regular-rigid-checkpoint-release-20261206/n32-periods.json)
 
+Slurm jobs 1125 and 1126 attach to the original $64^3$ checkpoint
+sequences. The preparation rechecked the six independently reviewed
+coarse periods. Each controller releases its spatial fit after the
+original finest-period review succeeds. The reducer uses all four
+registered resolutions and applies the finest-three order cut at 1.8
+and the finest relative field-error limit of 2%.
+[Exact scheduler dependencies and six coarse period identities](../../../tests/reference/m2c_oblique_wave/c02-regular-rigid-ladders-20261206/verification.json)
+
 The fixed standing wave on the same $32^3$ catalog also passed its physical
 review at cap $T/1024$. Magnetic errors at $T/512$ and $T/1024$ were
 3.76723% and 3.76740% of the wave amplitude, respectively. Both runs used

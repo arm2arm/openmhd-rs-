@@ -1,0 +1,142 @@
+{
+  "previous_stage": {
+    "bytes": 5116,
+    "sha256": "38d138a37105e7262da6c5b62cb0f2c78d25ece79e91f59dfae8a38280890e4a"
+  },
+  "regular_rigid_ladders_complete": false,
+  "release": {
+    "corrected_before_any_ladder_allocation": true,
+    "finest_output_pending": true,
+    "inputs": {
+      "bytes": 323,
+      "sha256": "e241d3069bae9f3aa48b40c82bd8f87f5098baf616366ee19118118747a3a9e0"
+    },
+    "original_preflight_error": "single-run Slurm origin uses native_job_id",
+    "waves": {
+      "standing": {
+        "after": "1104",
+        "coarse": {
+          "16": {
+            "original": {
+              "input_manifest_sha256": "5baf67a5b5c0773039de9aae5d1667ff523a7804808d8b9bb895dc35dbded0ab",
+              "kind": "slurm",
+              "native_job_id": "1021",
+              "native_stdout_sha256": "e3f4c5622a30f5f04fd8f60ba25e9394df21fc35ad047773dae4a6724c8b004a",
+              "review_job_id": "1022",
+              "review_sha256": "7de09cf58368f6c2d78ff2a45fbde7cf3c265527b1600fa40c6271779b62e10c"
+            },
+            "period": {
+              "bytes": 3214,
+              "sha256": "61ab4f99abf77f5c915aff2fb07ab1e1e6aa96dc0fff9b5b4498e48abe912123"
+            }
+          },
+          "32": {
+            "original": {
+              "input_manifest_sha256": "6139c0f90a32ce61467e051d3885091d8808de1586756207e9b2b33a3fcd1a5d",
+              "kind": "slurm-chain",
+              "native_job_ids": [
+                "1025",
+                "1039",
+                "1047"
+              ],
+              "native_stdout_sha256": "22a75a8672ccf46b00200212681cf1d5b1f3233e668e025924a1ba6766aafc4c",
+              "review_job_id": "1059",
+              "review_sha256": "67ff069c0721e82138b1c69187dcb0ee82bf5a6fa8174b8edebb12871940f11d"
+            },
+            "period": {
+              "bytes": 3290,
+              "sha256": "bc33fd65bf44fdf1c52effbeabbe340d127dec73825127fb8a4b373e0f61cc3c"
+            }
+          },
+          "8": {
+            "original": {
+              "input_manifest_sha256": "6a34978544ccb09e77727d1726b09be35ad567bdc844d744504c30f449bbd5c9",
+              "kind": "slurm",
+              "native_job_id": "1017",
+              "native_stdout_sha256": "0bcf9910feb32be78f16fd5a87cee425686af43781bb5fc0c8f0af87031e6b8c",
+              "review_job_id": "1018",
+              "review_sha256": "efe431cb5834a0e79c352670d1a630704b332d136bc522e927c6f08ba0785d1b"
+            },
+            "period": {
+              "bytes": 3206,
+              "sha256": "1df91c71fee7e72fa3d575b5e66f37d5513e5930fabf2e3f96a99040adda4881"
+            }
+          }
+        },
+        "dependency": "afterok:1104(unfulfilled)",
+        "dispatch": {
+          "bytes": 221,
+          "sha256": "231355d40293cce3c465537a178f24c67ef14f1eefdd76b8b62a919942407d11"
+        },
+        "job": "1125"
+      },
+      "travelling": {
+        "after": "1105",
+        "coarse": {
+          "16": {
+            "original": {
+              "input_manifest_sha256": "b4cf2b5feb0e14a226239ea917cc34e8c547b39393884342462064294b849e18",
+              "kind": "slurm",
+              "native_job_id": "1023",
+              "native_stdout_sha256": "a3bed504043cb22690bdc09617db48b71a7fba99f50c830cd71892b6c074f520",
+              "review_job_id": "1024",
+              "review_sha256": "3ab22da6f220ccb6c412ec9b21a85cb548edd4ba670f2c1049ff6da4732bcec6"
+            },
+            "period": {
+              "bytes": 3088,
+              "sha256": "33b0865fb7ef121614758116aea9ed7e574d7e597bb8f8bc9525ea436892a331"
+            }
+          },
+          "32": {
+            "original": {
+              "input_manifest_sha256": "16ae523e472574af17a237443dcad086846f52252452fbfdec0fbc6956d52d44",
+              "kind": "slurm-chain",
+              "native_job_ids": [
+                "1027",
+                "1040",
+                "1048"
+              ],
+              "native_stdout_sha256": "04f450be7df14a9160610a713aa1dc7efe6ddb2f9139f1f692f8a4319291c3a6",
+              "review_job_id": "1069",
+              "review_sha256": "e658fe0292139978cc022ee38b3c9bff02ef9fc4f2f08123435c9464f6dd3c53"
+            },
+            "period": {
+              "bytes": 3141,
+              "sha256": "32972bd0e507b1a64c7e1debfceaed5854a4c1f2818636f67d08c2d0ea9206ff"
+            }
+          },
+          "8": {
+            "original": {
+              "input_manifest_sha256": "de7dd961106ebb21aff481c6c23be0e8608a7939cee6b93728ab50ce64cfbfe6",
+              "kind": "slurm",
+              "native_job_id": "1019",
+              "native_stdout_sha256": "95e9646f61e7901a087c8c1e3354352d64ca1c534b53cb4eda04a26184b13db3",
+              "review_job_id": "1020",
+              "review_sha256": "4d0904a2650120b33bf847da5d9c1fe4728bed6afe90aad6a9f8bdca38611322"
+            },
+            "period": {
+              "bytes": 3117,
+              "sha256": "faf5402f84d7622b7ed73a66b49b61f1387da096e53e5e0b9741f2c6b26d6d4b"
+            }
+          }
+        },
+        "dependency": "afterok:1105(unfulfilled)",
+        "dispatch": {
+          "bytes": 221,
+          "sha256": "2fa60e40f713edfe850d358a849f321973e4a6abf4247949d42482d82da69b3e"
+        },
+        "job": "1126"
+      }
+    }
+  },
+  "release_receipts": {
+    "bytes": 2572,
+    "sha256": "af383dd52bf332b52fd96f73c2cc259c98cb8e4da699fb8ac0466e8e923215bd"
+  },
+  "schema": "m2c-c02-regular-rigid-ladder-release-v1",
+  "source_archive": {
+    "bytes": 5128,
+    "sha256": "6e293d4c3869c676eb328545489900f4240209ce26aca114d185e249669dd18e"
+  },
+  "whole_C02": false
+}
