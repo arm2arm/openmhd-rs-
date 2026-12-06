@@ -1193,6 +1193,17 @@ the four Heun stage records. Job 912 repeats the full matched timing
 comparison with the same binaries, scientific inputs and gates.
 [Original prefix, corrected replay and replacement receipt](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/averaged-screen-n32-reader-replay.json)
 
+The repaired $32^3$ comparison in job 912 passed on 16 physical
+cores. Median Heun time fell from 65.76 to 26.76 seconds, a 59.3%
+reduction. Across the two repeats per build, stage-solve iterations
+fell from 22,712 to 6,808. The physical checks and both within-build
+raw and checkpoint repeats passed. The largest compared state
+difference was $2.42\times10^{-12}$ against $10^{-8}$.
+This two-step result qualifies the candidate for a separate full-period
+calibration.
+[Verified $32^3$ comparison and candidate checkpoint](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/averaged-screen-n32-trial.json)
+
+
 
 
 Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
