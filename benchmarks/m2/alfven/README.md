@@ -2478,6 +2478,16 @@ reviewer and gzip level 1 capture. The strongest boost in each wave
 has 12 review workers and retains four native Rust threads.
 [Window-thirteen reviews and window-fourteen release](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-chart-window13-20261206/window13-and-continuation.json)
 
+Both waves also passed window fourteen at $14T/128$ in all three
+frames. The largest geometry difference was 1.6e-14 and the largest
+normalized $L_1$ difference was 2.21e-12. The qualified integer
+moments and gzip level 1 were used in all six runs. The independent
+readers used eight cores for the first two frames and twelve for the
+strongest boost. All six window-fifteen runs were released from the
+verified checkpoints.
+[Window fourteen and verified continuation](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-window14-20261206/window14-and-continuation.json)
+
+
 ### Advective-gauge replay across the restart
 
 Read-only job 1094 replayed the original strongest-boost travelling
