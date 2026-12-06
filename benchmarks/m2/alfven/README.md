@@ -2470,6 +2470,14 @@ controllers attached to the original window-thirteen frames and wait
 for their passing comparisons before changing the capture and review.
 [Window-twelve reviews and original window-thirteen receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-chart-window12-20261206/window12-and-continuation.json)
 
+Both window-thirteen comparisons passed at $13T/128$. The largest
+normalized $L_1$ boost difference was $2.15\times10^{-12}$ against
+the $10^{-8}$ limit. The six window-fourteen jobs started from the
+verified parent checkpoints and use the qualified integer-moment
+reviewer and gzip level 1 capture. The strongest boost in each wave
+has 12 review workers and retains four native Rust threads.
+[Window-thirteen reviews and window-fourteen release](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-chart-window13-20261206/window13-and-continuation.json)
+
 ### Advective-gauge replay across the restart
 
 Read-only job 1094 replayed the original strongest-boost travelling
