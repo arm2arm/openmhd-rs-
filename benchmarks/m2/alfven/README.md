@@ -951,6 +951,26 @@ from 26.48 to 32.52 seconds, so the working solver retains the diagonal
 preconditioner for this case.
 [Fixed-mesh results, continuation and FFT timing](../../../tests/reference/m2c_oblique_wave/c02-projected-scale-20261206/verification.json)
 
+### Contiguous coefficients for the screened curl transpose
+
+Store each column's gradient coefficients next to its source row indices.
+The transpose still sums the original oriented terms in the same order.
+On the fixed jittered $16^3$ standing wave, alternate two measurements per
+build on the same four reserved CPUs. Each measurement starts from the
+original mesh and takes two accepted steps at cap $T/256$. Median Heun
+time fell from 28.18 to 15.00 seconds, a 46.8% reduction. Peak resident
+memory rose by 6.5%. All six physical checks passed in each run, with
+identical scientific traces and iteration counts.
+
+The original whole-file checkpoint comparison failed across the two
+builds. The separate audit verified identical saved state bytes and
+validated both build fingerprints and the envelope checksum in each
+file. Each executable rejected the other executable's checkpoint before
+a stage. Both resumed their own checkpoint and produced the same
+third-step trace. The matched $32^3$ comparison starts both builds from
+the same initial catalogue in job 690, followed by review 691.
+[Timing, restart audit and larger comparison](../../../tests/reference/m2c_oblique_wave/c02-packed-transpose-20261206/verification.json)
+
 ### Fourier solve for the mesh-scaled screen
 
 The original eight-thread $64^3$ calibration completed 16 accepted steps.
