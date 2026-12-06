@@ -92,7 +92,10 @@ def measure_snapshot(body, origin, velocity, step, physical_time, parallel, work
     require(not stream.line(), "exact measured owner and winding inventory")
     if baseline is None:
         baseline, scales = totals, initial_scales(totals)
-    geometry = PeriodicCover(n, points, original=origin, winding=windings,
+    # Translating the original periodic bins preserves their covering proof.
+    # This common frame shift keeps the exact radius tight at later times.
+    translation = tuple(Fraction(value) * Fraction(physical_time) for value in boost)
+    geometry = PeriodicCover(n, points, original=origin, winding=windings, translation=translation,
                              dual_proposal=vertex_supports is None, previous_supports=vertex_supports)
     next_supports = None if vertex_supports is None else {}
     stream = RawLines(io.BytesIO(body))

@@ -2504,6 +2504,17 @@ boost. The eight ledger comparisons took less than three seconds in
 each replay.
 [Matched review phase measurements](../../../tests/reference/m2c_oblique_wave/c02-b01-window14-review-phase-profile-20261206/verification.json)
 
+Translate the periodic bins by the same common frame shift before
+computing the exact covering radius. The translated bins still tile the
+box, so every point retains a certified candidate set on the physical
+mesh. On the strongest travelling boost, the eight-interval comparison
+reduced the largest image-offset count from 2,657 to 125 and the paired
+median time from 170.79 to 50.37 seconds. The complete independent replay
+on twelve cores reproduced every scientific field of the original report
+over 257 intervals and 258 snapshots. Its time fell from 1,610.99 to
+878.02 seconds. The published reader uses the verified translated bins.
+[Paired and complete review records](../../../tests/reference/m2c_oblique_wave/c02-b01-translated-cover-20261207/verification.json)
+
 
 
 ### Advective-gauge replay across the restart
@@ -2546,6 +2557,13 @@ offsets through all 3,084 newly audited Heun stages. The maximum
 normalized stage magnetic-mean drift was 5.05e-15, and the largest
 absolute gauge offset roundoff was 1e-14.
 [Window-fourteen gauge replays](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-incremental-w14-20261206/verification.json)
+
+All six window-fifteen gauge replays passed from the verified prefixes.
+Across the additional 3,084 predictor and corrector stages, the largest
+normalized magnetic-mean drift was $5.28\times10^{-15}$. The largest
+absolute difference from the rounded-frame gauge offset was
+$1.21\times10^{-14}$.
+[Window-fifteen gauge replays](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-incremental-w15-20261207/verification.json)
 
 
 ### Geometry rebuild for rigid jittered meshes
