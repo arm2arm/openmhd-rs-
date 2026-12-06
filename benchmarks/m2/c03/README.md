@@ -454,6 +454,14 @@ Comparison job 793 requires both complete endpoint reviews before
 reducing the spatial differences onto common $8^3$ and $16^3$ cells.
 [Passing prefix and matched full-reference release](../../../tests/reference/m2c_c03_initial/ct-blast128-spatial-release-20261206/donor-prefix-release.json)
 
+The $64^3$ donor-cell run reached $t=0.02$ in 1,290 cycles and
+passed its independent endpoint review. Its maximum normalized material
+drift was $6.02\times10^{-14}$. The closed half-CFL linear control
+recorded 976 corrector floor events. The linear SSPRK2 control recorded
+848 predictor and 748 corrector floor events. Both linear controls
+failed the same budget limit at the common prefix end time.
+[Complete linear controls and coarse donor endpoint](../../../tests/reference/m2c_c03_initial/ct-blast128-spatial-release-20261206/donor64-and-prefix-controls.json)
+
 ### Central slab comparisons
 
 The common-grid reader accepts `--midplanes` to include density, gas
