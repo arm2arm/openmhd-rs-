@@ -1,0 +1,342 @@
+{
+  "archive": {
+    "bytes": 51372340,
+    "sha256": "0c090481b2c71718fe9481eded60c561f5516cd3df082f201942bb1c3ac01120"
+  },
+  "archive_files": {
+    "c02-rigid-rest32-travelling-calibration-20261206/calibrate.py": {
+      "bytes": 7815,
+      "sha256": "795045363cb22c7eae5039241b89a164230a26b9dc0253df213b50bb5b8bc288"
+    },
+    "c02-rigid-rest32-travelling-calibration-20261206/case.json": {
+      "bytes": 762,
+      "sha256": "270311e71b5248ca450971d330ea472cad8cc4c4a5c357d803b620bbb0c9f131"
+    },
+    "c02-rigid-rest32-travelling-calibration-20261206/checkpoint.bin": {
+      "bytes": 5243456,
+      "sha256": "2acfd31cf481ec9b6f4fd5f52289c78a08d54444816334474d210a0f5ab0152b"
+    },
+    "c02-rigid-rest32-travelling-calibration-20261206/coarse-prerequisite.json": {
+      "bytes": 145,
+      "sha256": "7caac91d976a9291b91fa61ff4dcfd1398874cd21103379a4690e628d2ac842d"
+    },
+    "c02-rigid-rest32-travelling-calibration-20261206/dispatch.json": {
+      "bytes": 274,
+      "sha256": "3a57acd4b8a3e6fad81357793ce594490f1d6848aec8f90fda24f6371f775464"
+    },
+    "c02-rigid-rest32-travelling-calibration-20261206/inputs.sha256": {
+      "bytes": 391,
+      "sha256": "7ec0a87185d2527520afe541570a93ec4abb241f7fba71e5fca10230c26025e3"
+    },
+    "c02-rigid-rest32-travelling-calibration-20261206/native.json": {
+      "bytes": 690,
+      "sha256": "49f23fcd09a18c33faeaffc9991dbaa2bd90871928ce6d0a26157d5ea75f601b"
+    },
+    "c02-rigid-rest32-travelling-calibration-20261206/plan.json": {
+      "bytes": 1574,
+      "sha256": "6758358e42738134d04bd90c36c94da64427ee0edf62407cbf8c91d2cb0fb171"
+    },
+    "c02-rigid-rest32-travelling-calibration-20261206/slurm-823.err": {
+      "bytes": 1409,
+      "sha256": "d7d7d3f29300df47b84225d45fc9db46bee78917e05f014185dd9b2c4c12a559"
+    },
+    "c02-rigid-rest32-travelling-calibration-20261206/stage.sha256": {
+      "bytes": 325,
+      "sha256": "34e7dc104e63ca77a5df61f118287158e5906366a9c7f6ab6f611ff7faffac05"
+    },
+    "c02-rigid-rest32-travelling-calibration-20261206/stderr.txt": {
+      "bytes": 309,
+      "sha256": "94174729da84d3664bfc3bbb1fcab08b8b7293d2fe45e5a15a8e094ceeed01da"
+    },
+    "c02-rigid-rest32-travelling-calibration-20261206/stdout.raw": {
+      "bytes": 206470146,
+      "sha256": "ff33056a3231c13a6ea920afb8b965b2e50b23b1c35fa0698159910190f92b59"
+    },
+    "c02-rigid-rest32-travelling-calibration-20261206/travel32.py": {
+      "bytes": 12335,
+      "sha256": "fbf8b6a9e135acf56a2b926cd455f459d172eca0b5c10291bf722ea700be4fb4"
+    },
+    "c02-rigid-rest32-travelling-period-20261206/period.py": {
+      "bytes": 20102,
+      "sha256": "4430a0728ebe5b264237e2ba55745ac931a60c9e6e4e6287c0014e9840d7bcc5"
+    },
+    "c02-rigid-rest32-travelling-period-20261206/period.sbatch": {
+      "bytes": 620,
+      "sha256": "c2c736c88634e37a5d102694417cd5e9d6d1f4a5e1b4d1697e33ca17b6d7f110"
+    },
+    "c02-rigid-rest32-travelling-period-20261206/preflight/dispatch.json": {
+      "bytes": 198,
+      "sha256": "7222902fe8af415c3457e0e31ae4c4529f25a30eb16c7fc25e1f9b742659d8d9"
+    },
+    "c02-rigid-rest32-travelling-period-20261206/preflight/result.json": {
+      "bytes": 858,
+      "sha256": "e2a7efed4e891d626d5e443d686c854a43968bce04ff4627e853188b43b2ac1d"
+    },
+    "c02-rigid-rest32-travelling-period-20261206/preflight/slurm-833.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "c02-rigid-rest32-travelling-period-20261206/seed/dispatch.json": {
+      "bytes": 217,
+      "sha256": "e87a99c8c4bb2ff5fcf2c61500ab3425ae04709c1991ea2f37db9d463a14410c"
+    },
+    "c02-rigid-rest32-travelling-period-20261206/source.json": {
+      "bytes": 2634,
+      "sha256": "58b33281babbd9d583c553a1ae33ea1807fc0b9e39e3f5045565b55b0b210b12"
+    },
+    "c02-rigid-rest32-travelling-period-20261206/stage.sha256": {
+      "bytes": 156,
+      "sha256": "e0ca908c1c9b0f73716aff70f950fc627320c0cd371939101a98f93ec0f46026"
+    },
+    "c02-rigid-rest32-travelling-review-recovery-20261206/compare_layout.py": {
+      "bytes": 6599,
+      "sha256": "c9012bd7d33153c3ea096cd2cbb16b537001a98c85ba5b3d9be11e6cf1ae5009"
+    },
+    "c02-rigid-rest32-travelling-review-recovery-20261206/dispatch.json": {
+      "bytes": 343,
+      "sha256": "a0544b9c6d101ff68c221323cfa9fe3bdb2022cfcde7cd5a3ff0ffbabbd3a112"
+    },
+    "c02-rigid-rest32-travelling-review-recovery-20261206/original-job.json": {
+      "bytes": 2702,
+      "sha256": "f858d265c3581368f16cea9863736b1679775cf31c4d845b16a0677a9434fe95"
+    },
+    "c02-rigid-rest32-travelling-review-recovery-20261206/original-layout_job.json": {
+      "bytes": 2666,
+      "sha256": "5303595759382afc573eccbdd3d490cd317e407d777a62a78b03e8cf73aec2b6"
+    },
+    "c02-rigid-rest32-travelling-review-recovery-20261206/original-review_job.json": {
+      "bytes": 2706,
+      "sha256": "8118220732e9dfe0160e482335d95c4e2fb91cf0a6aa6400a8915ee5697a8d68"
+    },
+    "c02-rigid-rest32-travelling-review-recovery-20261206/original.json": {
+      "bytes": 1460,
+      "sha256": "1db360f7162b6edef52a1cfdd68029ac7e3b3706e8a2332232f0ffdd40dba2b6"
+    },
+    "c02-rigid-rest32-travelling-review-recovery-20261206/recover.py": {
+      "bytes": 7011,
+      "sha256": "9b799288a7e7e556237d65256ea3dc62547a0bd069845b486538dd73abca30b2"
+    },
+    "c02-rigid-rest32-travelling-review-recovery-20261206/review/slurm-831.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "c02-rigid-rest32-travelling-review-recovery-20261206/review/verification.json": {
+      "bytes": 2563,
+      "sha256": "27b46a6e692c097805eeb1588387c1c225cbb249ad4f65ed364352feb0db423f"
+    },
+    "c02-rigid-rest32-travelling-review-recovery-20261206/review_calibration.py": {
+      "bytes": 6077,
+      "sha256": "6ad0a54385bd60a2dce94a9e90f28ad51e08aa198229dd3f9b7f904ee707a058"
+    },
+    "c02-rigid-rest32-travelling-review-recovery-20261206/stage.sha256": {
+      "bytes": 506,
+      "sha256": "7910fdd21b929ab0327502b271b3564b0d99863fe9e86302d3e258a3cd26b1b2"
+    }
+  },
+  "case": {
+    "args": [
+      "--rigid-rest-frame",
+      "evolve-compact-cell-averages-projected-initial-v1",
+      "travelling",
+      "catalog.txt",
+      "4",
+      "512"
+    ],
+    "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+    "cap_count": 512,
+    "catalog_receipt_sha256": "7b000979dba7c4be9b0d21014adc9f4508a7005c0f96ad062242e6aa82dc528a",
+    "catalog_sha256": "35e8891c368709477f04d13a3adf1a245b344b0e2cd3401fa0e98f88bd61caf5",
+    "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+    "frame": "rigid-mesh-rest-v1",
+    "memory": "16Gi",
+    "mesh": "jitter",
+    "motion": "rigid",
+    "n": 32,
+    "program": "m2c-alfven",
+    "seconds": 14400,
+    "source": "63e37d09949c5c2dc9911b7e813c93063db74adc",
+    "threads": 4,
+    "wave": "travelling"
+  },
+  "continuation_preflight": {
+    "arguments": [
+      "--rigid-rest-frame",
+      "--time-stages",
+      "resume-projected-initial-segment-v1",
+      "travelling",
+      "catalog.txt",
+      "8",
+      "512",
+      "2",
+      "previous.bin",
+      "checkpoint.bin"
+    ],
+    "extrema": {
+      "fallback_count": 0,
+      "gas": 1.354472090042691e-14,
+      "gcl": 0.0,
+      "mean": 7.388376052759657e-15,
+      "minimum_density": 0.9999299327086884,
+      "minimum_pressure": 0.09965644215625928,
+      "solve": 1.0103026596317371e-11
+    },
+    "job": "833",
+    "marker": {
+      "digest": "2acfd31cf481ec9b6f4fd5f52289c78a08d54444816334474d210a0f5ab0152b",
+      "finished": false,
+      "first": 0,
+      "last": 2,
+      "parent": "-",
+      "size": 5243456,
+      "time": 0.0010439892262204078
+    },
+    "passed": true,
+    "review": {
+      "bytes": 2563,
+      "sha256": "27b46a6e692c097805eeb1588387c1c225cbb249ad4f65ed364352feb0db423f"
+    }
+  },
+  "corrected_review": {
+    "accepted_steps": 2,
+    "case": {
+      "args": [
+        "--rigid-rest-frame",
+        "evolve-compact-cell-averages-projected-initial-v1",
+        "travelling",
+        "catalog.txt",
+        "4",
+        "512"
+      ],
+      "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+      "cap_count": 512,
+      "catalog_receipt_sha256": "7b000979dba7c4be9b0d21014adc9f4508a7005c0f96ad062242e6aa82dc528a",
+      "catalog_sha256": "35e8891c368709477f04d13a3adf1a245b344b0e2cd3401fa0e98f88bd61caf5",
+      "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+      "frame": "rigid-mesh-rest-v1",
+      "memory": "16Gi",
+      "mesh": "jitter",
+      "motion": "rigid",
+      "n": 32,
+      "program": "m2c-alfven",
+      "seconds": 14400,
+      "source": "63e37d09949c5c2dc9911b7e813c93063db74adc",
+      "threads": 4,
+      "wave": "travelling"
+    },
+    "checks": {
+      "face_coverage": true,
+      "gas_budget": true,
+      "gcl": true,
+      "mean_field": true,
+      "positive": true,
+      "projection": true
+    },
+    "full_period_complete": false,
+    "initial_B_L1_over_amplitude": 0.003445042334372477,
+    "initial_seconds": 351.823627738,
+    "marker": {
+      "digest": "2acfd31cf481ec9b6f4fd5f52289c78a08d54444816334474d210a0f5ab0152b",
+      "finished": false,
+      "first": 0,
+      "last": 2,
+      "parent": "-",
+      "size": 5243456,
+      "time": 0.0010439892262204078
+    },
+    "minimum_density": 0.9999299327086884,
+    "minimum_pressure": 0.0996416627717706,
+    "native": {
+      "bytes": 690,
+      "sha256": "49f23fcd09a18c33faeaffc9991dbaa2bd90871928ce6d0a26157d5ea75f601b"
+    },
+    "native_job": "822",
+    "native_seconds": 632.1527265410041,
+    "passed": true,
+    "review_job": "831",
+    "schema": "m2c-slurm-rigid-rest-calibration-v1",
+    "stage_extrema": {
+      "face_fallbacks": 0,
+      "gas_budget": 1.3544720900426929e-14,
+      "gcl": 0.0,
+      "mean_field": 7.388376052759657e-15,
+      "solve_residual": 1.0103026596317371e-11
+    },
+    "step_seconds": [
+      {
+        "heun": 136.63592167,
+        "operators": 7.9e-08,
+        "path": 0.005092946,
+        "tessellation": 7.1e-07
+      },
+      {
+        "heun": 138.18372936,
+        "operators": 7.4e-08,
+        "path": 0.003664924,
+        "tessellation": 2.35e-07
+      }
+    ],
+    "trace": {
+      "bytes": 206470146,
+      "counts": {
+        "CELL": 32768,
+        "END_SNAPSHOT": 1,
+        "FACE_RECONSTRUCTION": 2,
+        "POLYGON": 517700,
+        "SNAPSHOT": 1,
+        "STAGE": 4,
+        "m2c-oblique-alfven-compact-cell-averages-projected-initial-v1-rigid-mesh-rest-v1": 1
+      },
+      "sha256": "ff33056a3231c13a6ea920afb8b965b2e50b23b1c35fa0698159910190f92b59"
+    }
+  },
+  "full_M2c_accepted": false,
+  "full_period": false,
+  "full_period_admission": {
+    "dependencies": [
+      "832",
+      "833"
+    ],
+    "index": 0,
+    "job": "834",
+    "launcher": {
+      "bytes": 620,
+      "sha256": "c2c736c88634e37a5d102694417cd5e9d6d1f4a5e1b4d1697e33ca17b6d7f110"
+    },
+    "role": "seed"
+  },
+  "header_velocity": [
+    -2.0,
+    1.0,
+    -0.5
+  ],
+  "layout_job": "832",
+  "native_job": "822",
+  "native_record_counts": {
+    "CELL": 32768,
+    "END_SNAPSHOT": 1,
+    "FACE_RECONSTRUCTION": 2,
+    "POLYGON": 517700,
+    "SNAPSHOT": 1,
+    "STAGE": 4,
+    "m2c-oblique-alfven-compact-cell-averages-projected-initial-v1-rigid-mesh-rest-v1": 1
+  },
+  "original_failure": "travelling header checked with standing-wave reference velocity",
+  "original_terminal": {
+    "job": {
+      "exit_code": "0:0",
+      "job": "822",
+      "state": "COMPLETED"
+    },
+    "layout_job": {
+      "exit_code": "0:0",
+      "job": "824",
+      "state": "CANCELLED"
+    },
+    "review_job": {
+      "exit_code": "1:0",
+      "job": "823",
+      "state": "FAILED"
+    }
+  },
+  "schema": "m2c-c02-rest-travelling32-review-recovery-v1"
+}

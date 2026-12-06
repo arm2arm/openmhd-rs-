@@ -1073,15 +1073,24 @@ catalog and cap $T/(16N)$, with only the wave selection changed.
 
 Job 807 reached the full $16^3$ travelling period. Independent job 808
 passed all six physical checks across 514 stages and released job 822,
-the $32^3$ travelling calibration. Job 823 reviews its first two steps
-on the same rigid catalog and executable as the standing calibration.
-Job 824 advances that
-travelling checkpoint through two further steps with four and eight
-workers to test whether the trace and checkpoint bytes match.
+the $32^3$ travelling calibration. Job 822 passed through step two
+using the same rigid catalog and executable as the standing calibration.
+Review 823 used the standing-wave reference velocity and rejected the
+travelling header. Slurm cancelled its dependent comparison 824.
+Review 831 used the travelling-wave reference and passed all six bounds
+on the original four stages and checkpoint. The initial magnetic L1
+error was 0.3445% of the transverse amplitude.
+
+Preflight 833 checked the continuation arguments and reproduced the
+stage diagnostics from the original native trace. Job 832 compares
+steps three and four at four and eight workers from the reviewed
+checkpoint. The full-period continuation 834 requires that comparison
+to pass with identical science and checkpoint bytes.
 The $32^3$ and $64^3$ full-period endpoints are required for the
 spatial tests.
 [Coarse same-build results and native trace hashes](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/coarse-periods.json)
 [Completed $16^3$ travelling period and independent review](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/travelling16-period.json)
+[Original $32^3$ calibration, review correction and continuation preflight](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/travelling32-calibration-recovery.json)
 [Complete coarse review, recovery and allocation receipts](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/period-admission.json)
 
 Job 788 timed the next two $32^3$ steps from the same accepted
