@@ -1050,6 +1050,13 @@ normalized material and mean-field errors were $1.34\times10^{-14}$
 and $1.01\times10^{-14}$. Job 820 loaded the exact step-34 checkpoint.
 [First continuation, stage records and checkpoint link](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/standing-continuation-and-travelling-admission.json)
 
+Job 820 continued to step 66 at $t=0.03445164$ in 4,900 native seconds.
+Independent replay of the retained 64 stage records reproduced the
+maximum normalized gas-budget error of $1.67\times10^{-14}$, the mean-field
+drift of $1.03\times10^{-14}$ and the zero GCL residual. The next allocation,
+852, loaded the exact step-66 checkpoint.
+[Second continuation and next allocation](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/standing-second-continuation.json)
+
 Independent job 825 verified the chain through step 34 using the
 calibration's `native.json` and the continuation's `result.json`.
 The full-period entry point rejected that prefix and produced no
