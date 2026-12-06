@@ -979,6 +979,13 @@ The period controller, job 702, accepted that review and released job
 709 from the packed build's own second-step checkpoint. The first
 continuation requests up to 32 accepted steps and can run on either
 compute node. The full-period physical review remains pending.
+The follow-up sparse layout stores both curl actions in contiguous arrays
+with one offset per row or column. The assembly and summation order for
+each cell are retained. The Newton build passed formatting, strict Clippy,
+the release build, 14 oblique-wave tests and six screened-projection
+tests. Jobs 717 and 718 compare two matched $32^3$ steps with the packed
+build, checking the same scientific state and performance requirements
+as the first timing comparison.
 [Timing, restart audit and larger comparison](../../../tests/reference/m2c_oblique_wave/c02-packed-transpose-20261206/verification.json)
 
 ### Fourier solve for the mesh-scaled screen
