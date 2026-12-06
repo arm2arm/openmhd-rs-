@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -65,6 +66,28 @@ class VoronoiRemapTests(unittest.TestCase):
         self.assertTrue(identity["exact_source_and_target_volume"])
         self.assertEqual(identity["normalized_conserved_error"], [0.] * 5)
         self.assertEqual(identity["positive_intersections"], 16)
+
+    def test_nonuniform_wrapped_product_remap_matches_exact_polygons(self):
+        original, cells = {}, {}
+        axis_x = (Fraction(1, 16), Fraction(5, 16), Fraction(9, 16), Fraction(15, 16))
+        widths_x = (Fraction(3, 16), Fraction(4, 16), Fraction(5, 16), Fraction(4, 16))
+        for ordinal, index in enumerate(product(range(4), repeat=3)):
+            owner = f"{303:016x}{ordinal:016x}"
+            x, y, z = (Fraction(2*i+1, 8) for i in index)
+            original[owner] = x, y, z
+            lifted_x = axis_x[index[0]] + Fraction(3, 8)
+            winding = lifted_x.numerator // lifted_x.denominator
+            volume = float(widths_x[index[0]] / 16)
+            q = tuple(volume * amount for amount in (2.+ordinal, -1.5, 0.25, 0., 3.+ordinal))
+            cells[owner] = CellState((lifted_x-winding, y, z), (winding, 0, 0), volume,
+                                     q, 1.+ordinal/16, (-.25, .75, .125))
+        with patch("voronoi_cartesian_remap.PeriodicCover.polygons", side_effect=AssertionError("exhausted product")):
+            separable, measured = project(cells, original, 4, 3)
+        with patch("voronoi_cartesian_remap.cartesian_overlap_tables", return_value=None):
+            reference, expected = project(cells, original, 4, 3)
+        np.testing.assert_array_equal(separable, reference)
+        self.assertEqual(measured, expected)
+        self.assertTrue(measured["exact_source_and_target_volume"])
 
     def test_rejects_mismatched_native_volume_before_projecting_material(self):
         point = (Fraction(1, 2),) * 3

@@ -4,6 +4,7 @@ import argparse
 from collections import defaultdict
 from dataclasses import dataclass
 from fractions import Fraction
+from itertools import product
 import json
 import math
 from pathlib import Path
@@ -132,11 +133,41 @@ def unpack_snapshot(snapshot, n):
     return records, time
 
 
+def axis_overlap_table(coordinates, target_n):
+    """Fold exact midpoint intervals into periodic Cartesian target bins."""
+    left = [coordinates[-1] - 1, *coordinates[:-1]]
+    right = [*coordinates[1:], coordinates[0] + 1]
+    result = {}
+    for previous, point, following in zip(left, coordinates, right):
+        lower, upper = (previous + point) / 2, (point + following) / 2
+        pieces = defaultdict(Fraction)
+        for index in range(math.floor(lower * target_n), math.ceil(upper * target_n)):
+            a = max(lower, Fraction(index, target_n))
+            b = min(upper, Fraction(index + 1, target_n))
+            pieces[index % target_n] += b - a
+        width = upper - lower
+        require(sum(pieces.values(), Fraction(0)) == width and all(v > 0 for v in pieces.values()),
+                "exact periodic product-axis overlap closure")
+        result[point] = (width, pieces)
+    return result
+
+
+def cartesian_overlap_tables(cover, target_n):
+    # The validated distinct n^3 generators exhaust the product if each
+    # axis has exactly n coordinates. Squared distance separates by axis,
+    # so the Voronoi cells are the products of the midpoint intervals.
+    coordinates = [sorted({p[axis] for p in cover.points.values()}) for axis in range(3)]
+    if not all(len(positions) == cover.n for positions in coordinates):
+        return None
+    return [axis_overlap_table(positions, target_n) for positions in coordinates]
+
+
 def project(cells, original, source_n, target_n):
     require(type(target_n) is int and target_n > 0, "positive Cartesian resolution")
     points = {owner: cell.point for owner, cell in cells.items()}
     windings = {owner: cell.winding for owner, cell in cells.items()}
     cover = PeriodicCover(source_n, points, original=original, winding=windings)
+    axes = cartesian_overlap_tables(cover, target_n)
     shape = (target_n,) * 3 + (len(CHANNELS),)
     result = np.zeros(shape, dtype=np.float64)
     compensation = np.zeros_like(result)
@@ -145,9 +176,14 @@ def project(cells, original, source_n, target_n):
     pieces = 0
     for owner in sorted(cells):
         cell = cells[owner]
-        local, _ = cover.polygons(owner)
-        global_faces = tuple(tuple(tuple(x + o for x, o in zip(p, cell.point)) for p in loop) for loop in local.values())
-        cell_volume = volume(global_faces)
+        if axes is None:
+            local, _ = cover.polygons(owner)
+            global_faces = tuple(tuple(tuple(x + o for x, o in zip(p, cell.point)) for p in loop)
+                                 for loop in local.values())
+            cell_volume = volume(global_faces)
+        else:
+            widths, pieces_by_axis = zip(*(axis[x] for axis, x in zip(axes, cell.point)))
+            cell_volume = math.prod(widths)
         require(cell_volume > 0, "positive independently rebuilt Voronoi volume")
         error = abs(float(cell_volume) - cell.volume) / cell.volume
         require(error <= LOCAL_LIMIT, "native and independently rebuilt source cell volume")
@@ -155,7 +191,11 @@ def project(cells, original, source_n, target_n):
         field = (*cell.magnetic, .5 * math.fsum(b * b for b in cell.magnetic))
         conserved = np.asarray(cell.conserved, dtype=np.float64)
         diagnostics = np.asarray((cell.pressure, *field), dtype=np.float64)
-        weights = overlaps(global_faces, target_n)
+        if axes is None:
+            weights = overlaps(global_faces, target_n)
+        else:
+            weights = {(i, j, k): a * b * c for (i, a), (j, b), (k, c) in
+                       product(*(weights.items() for weights in pieces_by_axis))}
         pieces += len(weights)
         for index, v in weights.items():
             contribution = np.concatenate((float(v / cell_volume) * conserved, float(v) * diagnostics))

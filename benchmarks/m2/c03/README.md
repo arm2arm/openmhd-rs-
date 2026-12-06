@@ -295,7 +295,11 @@ Cartesian box in the lifted chart, then folds the box indices into the
 unit cube. The source overlap volumes must sum exactly to that source
 cell's volume, and each target cell must receive exactly its Cartesian
 volume. The rebuilt source volumes are also checked against the native
-records.
+records. A certified Cartesian product uses the exact midpoint
+intervals on each axis. Their tensor-product overlaps give the same
+source-to-target volumes as polygon clipping, including across periodic
+seams and at nonuniform generator spacings. Other catalogs use the
+independent Voronoi polygons.
 
 A source material integral $Q_i$ contributes
 $Q_i |V_i\cap G_j|/|V_i|$ to target $G_j$. Pressure, magnetic field and
