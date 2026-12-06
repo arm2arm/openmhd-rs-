@@ -1031,11 +1031,26 @@ The projected $32^3$ standing wave reached its second accepted step in
 job 769. Initialization took 349.59 seconds and the two Heun advances
 took about 135 seconds each. The independent review passed all six
 pertinent checks through the checkpoint. The initial magnetic L1 error
-was 0.3445% of the transverse amplitude. Controller 771 uses this
-checkpoint after the complete $16^3$ review succeeds. The ladder
-reader passed five controls covering the chain and the existing
-ordinary period formats.
+was 0.3445% of the transverse amplitude. The ladder reader passed five
+controls covering the chain and the existing ordinary period formats.
 [Calibration, continuation and reader controls](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/calibration.json)
+
+The $16^3$ standing wave reached one period in 257 steps at cap $T/256$.
+The six physical checks passed across all 514 stages. The final relative
+magnetic L1 error was 48.48%. Independent review job 760 calculated and
+saved the physical report, then failed while publishing its manifest
+link. Slurm canceled admission 771. Job 780 passed the new publication
+regression, verified the original raw trace and published the same
+physical report from job 760. The recovered admission 781 released
+job 782 on Newton's second node from the original step-two checkpoint
+with a 32-step limit.
+
+The strict spatial ladder uses one binary at every resolution. Review
+783 reproduced the $8^3$ result on the calibrated binary. Job 784 runs
+the original $16^3$ input on that same binary, with independent review
+785 following it. The $32^3$ and $64^3$ full-period endpoints are required
+for the rigid jittered ladder.
+[Complete coarse review, recovery and allocation receipts](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/period-admission.json)
 
 Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
 same build and registered rigid catalog. Both use projected initial
