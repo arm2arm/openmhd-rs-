@@ -1234,6 +1234,15 @@ and checkpoints. Median Heun step time fell from 41.06 to 30.79 seconds
 on sixteen cores.
 [Same-checkpoint layout comparison](../../../tests/reference/m2c_oblique_wave/c02-averaged-travelling-thread-layout-20261206/verification.json)
 
+The next standing and travelling calibrations use the registered $64^3$
+rigid jittered catalog with all 262,144 original generators. Each native
+job starts the averaged-periodic-screen executable tested in job 1101
+and takes two accepted steps at cap $T/1024$. Each allocation has 16
+physical cores and 48 GiB. Separate jobs check the original cell words,
+four Heun stages, six physical limits and final checkpoint. This gives
+an initial setup, memory and per-step cost measurement before committing
+to either complete period.
+[Registered inputs and Slurm release receipts](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter64-averaged-calibration-20261206/release.json)
 
 Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
 same build and registered rigid catalog. Both use projected initial
