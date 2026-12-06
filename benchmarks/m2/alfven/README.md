@@ -2184,11 +2184,17 @@ window. Review 739 passed both comparisons through $T/128$. The largest
 normalized $L_1$ difference was $6.34\times10^{-13}$ against $10^{-8}$.
 Jobs 765–767 continued all three frames through $T/64$. Review 768
 passed both second-window comparisons with a maximum normalized $L_1$
-difference of $9.43\times10^{-13}$. Jobs 797–799 advance the same frames
-into window three, with review 800 depending on their results.
+difference of $9.43\times10^{-13}$. Jobs 797–799 advanced the same frames
+through $3T/128$. On all 1,550 Heun stages the recomputed residual
+stayed below $7.39\times10^{-12}$, against the $10^{-11}$ bound.
+Review 800 passed both boost comparisons with a maximum normalized
+$L_1$ difference of $1.13\times10^{-12}$ against $10^{-8}$.
+It released jobs 827–829 for the fourth window, with review 830
+depending on their results.
 [Passing strict-residual comparison and second-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-travelling-first-window-20261206/verification.json) ·
 [Second-window comparison and third-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-travelling-second-window-20261206/verification.json) ·
-[Third-window results and common-profile launches](../../../tests/reference/m2c_oblique_wave/c02-b01-common-resolved-limiters-20261206/verification.json)
+[Third-window comparison and fourth-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-travelling-third-window-20261206/verification.json) ·
+[Earlier third-window outcomes and common-profile launches](../../../tests/reference/m2c_oblique_wave/c02-b01-common-resolved-limiters-20261206/verification.json)
 
 ### Geometry rebuild for rigid jittered meshes
 
