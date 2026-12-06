@@ -81,7 +81,7 @@ def snapshot_bytes(stream, step, owners, physical_time):
 
 
 def measure_snapshot(body, origin, velocity, step, physical_time, parallel, workers, baseline=None, scales=None,
-                     *, n=8, anchor=None, boost=(0., 0., 0.), once_rounded=False):
+                     *, n=8, anchor=None, boost=(0., 0., 0.), once_rounded=False, vertex_supports=None):
     stream = RawLines(io.BytesIO(body))
     snapshot_header(stream.line(), step, len(origin), physical_time)
     start, winding, elapsed = (origin, None, Fraction(physical_time)) if anchor is None else anchor
@@ -90,7 +90,9 @@ def measure_snapshot(body, origin, velocity, step, physical_time, parallel, work
     require(not stream.line(), "exact measured owner and winding inventory")
     if baseline is None:
         baseline, scales = totals, initial_scales(totals)
-    geometry = PeriodicCover(n, points, original=origin, winding=windings, dual_proposal=True)
+    geometry = PeriodicCover(n, points, original=origin, winding=windings,
+                             dual_proposal=vertex_supports is None, previous_supports=vertex_supports)
+    next_supports = None if vertex_supports is None else {}
     stream = RawLines(io.BytesIO(body))
     areas = {}
 
@@ -100,10 +102,14 @@ def measure_snapshot(body, origin, velocity, step, physical_time, parallel, work
         areas[key] = weight
 
     report = snapshot(stream, geometry, workers, step, physical_time, parallel, baseline, scales,
-                      observe_face=exact_face, boost=boost)
+                      observe_face=exact_face, boost=boost, next_supports=next_supports)
     require(not stream.line() and len(areas) == report["faces"] and report["gas_budget"] <= BUDGET_LIMIT
             and report["scaled_mean_drift"] <= MEAN_LIMIT
             and min(report["minimum_pressure"], report["minimum_density"]) > 0, "independent window endpoint gates")
+    if vertex_supports is not None:
+        require(next_supports.keys() == origin.keys(), "complete certified support inventory")
+        vertex_supports.clear()
+        vertex_supports.update(next_supports)
     return report, areas, baseline, scales
 
 

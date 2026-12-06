@@ -266,7 +266,7 @@ def previous_state(checkpoint, review, case):
 
 
 def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=None, *,
-            pair_writer=None, capture_boost_endpoints=False):
+            pair_writer=None, capture_boost_endpoints=False, reuse_vertex_supports=False):
     case = native["case"]
     wave, n, level = case["wave"], case["n"], case["event_level"]
     first = parent is None
@@ -348,9 +348,11 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
     scales = None if baseline is None else initial_scales(baseline)
     parallel = int(wave == "standing")
     args = (origin, velocity)
+    vertex_supports = {} if reuse_vertex_supports else None
     initial, areas, baseline, scales = measure_snapshot(
         before, *args, 0, start, parallel, workers, baseline, scales,
         n=n, anchor=(points, winding, Fraction(0)), boost=boost, once_rounded=split is not None,
+        vertex_supports=vertex_supports,
     )
     for state in states:
         require(all(abs(a - b) <= BUDGET_LIMIT * scale for a, b, scale in zip(state["initial_gas"], baseline, scales)),
@@ -367,6 +369,7 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
         current, new_areas, _, _ = measure_snapshot(
             after, *args, index, time, parallel, workers, baseline, scales,
             n=n, anchor=(points, winding, elapsed_arg), boost=boost, once_rounded=split is not None,
+            vertex_supports=vertex_supports,
         )
         required = tuple(schedule["required"].get(t, set()) for t in (tick, last))
         physical = verify_ledger(rows, before, after, (areas, new_areas), dt, scales, stages, current, required)

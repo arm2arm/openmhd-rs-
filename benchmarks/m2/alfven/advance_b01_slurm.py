@@ -11,7 +11,7 @@ from evolution_inputs import RESOLVED_RESUME_PARENTS, RESOLVED_WINDOW_MODES, req
 from oblique_wave import END
 from review_b01_period import WAVES, review_frame
 from review_boost import checkpoint_workflow_id, deforming_pair
-from slurm_b01_window import read, write
+from slurm_b01_window import SUPPORT_REVIEW_READERS, read, write
 
 
 def closed_frame(previous, label, job):
@@ -87,7 +87,7 @@ def adopt_exact_rounding(inputs, readers):
 
 
 def prepare(previous, wave, destination, *, exact_rounding=False, review_workers=None,
-            case_directories=None):
+            case_directories=None, reuse_vertex_supports=False):
     submitted = read(previous / "submissions.json")
     require(submitted["plan"] == file_pin(previous / "prepared.json"), "original prepared B01 window")
     jobs = submitted["jobs"]
@@ -140,14 +140,19 @@ def prepare(previous, wave, destination, *, exact_rounding=False, review_workers
                     parent=dict(checkpoint=verified["checkpoint"], review=verified["review"]))
         if exact_rounding:
             adopt_exact_rounding(inputs, plan["readers"])
+        reader_updates = set()
+        source = Path(__file__).resolve().parent
         if review_workers is not None:
             require(type(review_workers) is int and review_workers in (4, 8), "registered B01 review workers")
-            source = Path(__file__).resolve().parent
-            for name in ("jitter_reference.py", "review_checkpoint_window.py", "slurm_b01_window.py"):
-                shutil.copyfile(source / name, inputs / name)
-                plan["readers"][name] = file_pin(inputs / name)
+            reader_updates.update(("jitter_reference.py", "review_checkpoint_window.py", "slurm_b01_window.py"))
             shutil.copyfile(source / "slurm_b01_window.sbatch", stage / "window.sbatch")
             plan["workers"] = review_workers
+        if reuse_vertex_supports:
+            reader_updates.update(SUPPORT_REVIEW_READERS)
+            plan["reuse_vertex_supports"] = True
+        for name in sorted(reader_updates):
+            shutil.copyfile(source / name, inputs / name)
+            plan["readers"][name] = file_pin(inputs / name)
         write(inputs / "review-plan.json", plan)
         checked = subprocess.run(["python3", "-B", "slurm_b01_window.py", "--preflight"],
                                  cwd=inputs, check=True, capture_output=True, text=True)
@@ -208,9 +213,11 @@ def main():
     parser.add_argument("destination", type=Path)
     parser.add_argument("--exact-rounding", action="store_true")
     parser.add_argument("--review-workers", type=int, choices=(4, 8))
+    parser.add_argument("--reuse-vertex-supports", action="store_true")
     args = parser.parse_args()
     decision = prepare(args.previous.resolve(), args.wave, args.destination.resolve(),
-                       exact_rounding=args.exact_rounding, review_workers=args.review_workers)
+                       exact_rounding=args.exact_rounding, review_workers=args.review_workers,
+                       reuse_vertex_supports=args.reuse_vertex_supports)
     if not decision["passed"]:
         return 1
     if not decision["complete"]:

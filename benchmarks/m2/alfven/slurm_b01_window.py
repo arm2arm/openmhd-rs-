@@ -15,6 +15,15 @@ from review_initial import require
 from run import capture as run_native, digest
 
 
+SUPPORT_REVIEW_READERS = (
+    "jitter_geometry.py",
+    "review_evolution.py",
+    "review_metric_event_window.py",
+    "review_checkpoint_window.py",
+    "slurm_b01_window.py",
+)
+
+
 def read(path):
     return json.loads(path.read_bytes())
 
@@ -26,11 +35,14 @@ def write(path, value):
 
 
 def closure(plan, case):
+    reuse_vertex_supports = plan.get("reuse_vertex_supports", False)
     require(plan["schema"] == "m2c-b01-slurm-window-plan-v1"
             and plan["case"] == file_pin(Path("case.json"))
             and plan["catalog"] == file_pin(Path("catalog.txt"))
             and plan["program_gzip"] == file_pin(Path("program.gz"))
             and type(plan["workers"]) is int and plan["workers"] in (4, 8)
+            and type(reuse_vertex_supports) is bool
+            and (not reuse_vertex_supports or set(SUPPORT_REVIEW_READERS) <= plan["readers"].keys())
             and case["threads"] == 4, "closed B01 allocation inputs")
     for name, pin in plan["readers"].items():
         require(Path(name).name == name and name.endswith(".py")
@@ -79,7 +91,8 @@ def main():
     start = time.monotonic()
     with Path("stdout.raw").open("rb") as stream:
         data = measure(RawLines(stream), native, Path("catalog.txt").read_bytes(), state, plan["workers"],
-                       parent, prior, capture_boost_endpoints=True)
+                       parent, prior, capture_boost_endpoints=True,
+                       reuse_vertex_supports=plan.get("reuse_vertex_supports", False))
     require((data["intervals"], data["checkpoint"]["sha256"])
             == (captured["intervals"], captured["checkpoint"]["sha256"]),
             "independent B01 replay of the captured endpoint")

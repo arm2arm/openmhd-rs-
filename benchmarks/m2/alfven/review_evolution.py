@@ -301,7 +301,7 @@ class SnapshotMeasurement:
                     divergence_rms=dict(zip(("cell_ls","face_mean","face_limited"),(math.sqrt(v/volume) for v in result[11:14]))))
 
 
-def measure_snapshots(cover, workers, measurements, observe_face=None):
+def measure_snapshots(cover, workers, measurements, observe_face=None, *, next_supports=None):
     pairs = FacePairs()
     earlier = measurements[:-1]
     last = measurements[-1]
@@ -309,6 +309,8 @@ def measure_snapshots(cover, workers, measurements, observe_face=None):
     volume_lo = volume_hi = count = 0
     for cell, exact_volume, exact_faces in cells(cover,workers):
         count += 1
+        if next_supports is not None:
+            next_supports[cell["id"]] = cell["support_identities"]
         quotient, remainder = divmod(exact_volume.numerator*quant,exact_volume.denominator)
         volume_lo += quotient
         volume_hi += quotient+bool(remainder)
@@ -330,9 +332,9 @@ def measure_snapshots(cover, workers, measurements, observe_face=None):
 
 
 def snapshot(stream, cover, workers, step, time, parallel, baseline, scales, *,
-             observe_face=None, boost=(0., 0., 0.), observe_cell=None):
+             observe_face=None, boost=(0., 0., 0.), observe_cell=None, next_supports=None):
     measurement = SnapshotMeasurement(stream, cover, step, time, parallel, baseline, scales, boost, observe_cell)
-    return measure_snapshots(cover, workers, [measurement], observe_face)[0]
+    return measure_snapshots(cover, workers, [measurement], observe_face, next_supports=next_supports)[0]
 
 
 def skip_stage_rows(stream, steps, quadratic):
