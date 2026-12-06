@@ -1184,6 +1184,16 @@ Job 911 compares the same executables on the calibrated $32^3$
 jittered standing-wave selection on 16 physical cores.
 [Exact build and timing records](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/averaged-screen-n16-trial.json) · [Tested quadratic-route patch](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/averaged-screen-quadratic.patch)
 
+In job 911 the diagonal baseline reached step two. Its reader rejected
+the header because the saved calibration declared four workers and
+this allocation used 16. The retained baseline output reproduced the
+rejection with the old worker count and passed with the actual worker
+count. The corrected replay checked all 32,768 initial cells and
+the four Heun stage records. Job 912 repeats the full matched timing
+comparison with the same binaries, scientific inputs and gates.
+[Original prefix, corrected replay and replacement receipt](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/averaged-screen-n32-reader-replay.json)
+
+
 
 Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
 same build and registered rigid catalog. Both use projected initial
