@@ -319,6 +319,17 @@ covered an analytic oblique cell, a wrapped grid and rejection of an
 inconsistent source volume.
 [REANA results and measured remap](../../../tests/reference/m2c_c03_initial/voronoi-remap-f39e85f523/verification.json)
 
+A paired one-core Newton replay checked the six original $8^3$ blast
+and vortex endpoints for fixed, rigid and separable motion. Each case
+ran two polygon reductions and two product reductions. The projected
+binary64 arrays matched each other and the original archived arrays
+byte for byte. The conservation and exact coverage reports also matched
+between the two reductions. Median remap time fell from 4.07–15.15
+seconds to 0.054–0.155 seconds across the six cases, a 73–99× speedup
+for this reduction. Three additional controls passed for a nonuniform
+wrapped product, a rigid translation and a volume mismatch.
+[Matched timings, sources and control outputs](../../../tests/reference/m2c_c03_initial/ct-endpoint-accuracy-controls-20261206/verification.json)
+
 ## Measuring common-grid errors
 
 The common-grid reader accepts a covered remap and at least three
@@ -629,6 +640,12 @@ and exits nonzero. Candidate positivity, conservation, divergence,
 GCL and boost still require their own physical evidence. C02 and B01
 remain the release prerequisites for the long C03 evolutions.
 [Accuracy reducer](review_c03_accuracy.py) · [Retained C03 release dependencies](../../../docs/galaxy/MESH_3D_SPEC.md#9-prospective-reana-fixtures-gates-and-dependencies)
+
+All nine common-grid controls passed in separate one-CPU Slurm
+allocations. They tested the exact registered table bindings, an
+inclusive field limit, separate spectrum and inversion checks, and
+the opt-in route through the common-grid reader.
+[Individual control results and original logs](../../../tests/reference/m2c_c03_initial/ct-endpoint-accuracy-controls-20261206/verification.json)
 
 ### Short native evolution controls
 
