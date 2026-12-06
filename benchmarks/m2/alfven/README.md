@@ -1052,6 +1052,14 @@ the original $16^3$ input on that same binary, with independent review
 for the rigid jittered ladder.
 [Complete coarse review, recovery and allocation receipts](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/period-admission.json)
 
+Job 788 timed the next two $32^3$ steps from the same accepted
+checkpoint at four, eight and twelve workers in one allocation on
+Newton's second node. Median Heun times were 180.52, 100.49 and
+77.44 seconds. The twelve-worker run was 2.33 times as fast as the
+four-worker run on these steps. All three reproduced the scientific
+trace and the step-four checkpoint byte for byte.
+[Matched worker counts and original timing records](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/thread-sweep.json)
+
 Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
 same build and registered rigid catalog. Both use projected initial
 cell averages. Each runs in a separate four-CPU, 16 GiB allocation on
