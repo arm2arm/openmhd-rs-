@@ -100,7 +100,12 @@ def physical(rows):
 
 def amplitude_after_cubic_heun(n):
     sound = math.sqrt(GAMMA)
-    wave_number = math.sqrt(3) * math.sin(math.tau/n) * n
+    phase = math.tau/n
+    diagonal = math.sqrt(2)
+    # The odd gradient columns of the two-ring quadratic fit are
+    # orthogonal by cubic symmetry, so each uses its weighted scalar symbol.
+    numerator = 2*math.sin(phase) + (2 + 2*diagonal)*math.sin(2*phase)
+    wave_number = math.sqrt(3) * n * numerator / (6 + 4*diagonal)
     radius = (3/(4*math.pi))**(1/3) / n
     damping = 0.15 * sound / radius
     a, phi = AMPLITUDE, 0.0
@@ -183,7 +188,7 @@ def main(root, output):
               and entries["comoving-n8"]["gauge"]["cubic_passed"]
               and all(ladder["passed"] for ladder in ladders.values()))
     with output.open("x") as stream:
-        json.dump(dict(schema="m2c-nonconstant-gauge-product-cfl-quarter-v1", cases=entries,
+        json.dump(dict(schema="m2c-nonconstant-gauge-product-quadratic-symbol-v1", cases=entries,
                        intervals_per_plane=INTERVALS_PER_PLANE, ladders=ladders, passed=passed),
                   stream, sort_keys=True, indent=2, allow_nan=False)
         stream.write("\n")

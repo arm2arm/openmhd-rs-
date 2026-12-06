@@ -33,9 +33,9 @@ $\gamma=5/3$, cube side is 1 and the final time is $1/32$. The deformation
 uses the prescribed planes in the existing smooth-step fixture.
 [Native fixture](../../crates/mhd-vector-pot/examples/m2c-smooth-step.rs).
 
-On the centered comoving mesh $h=1/n$, the symmetric, equal-weight
-axial fit gives the discrete wavenumber
-$k_h=\sqrt{3}\sin(2\pi/n)/h$. In the comoving chart the longitudinal
+The initial centered-cube comparator used the six-neighbour linear
+symbol $k_h=\sqrt{3}\sin(2\pi/n)/h$ with $h=1/n$.
+In the comoving chart the longitudinal
 potential amplitude $a$ multiplies the cosine and the cleaning amplitude
 $p_\phi$ multiplies the sine. With $c_s^2=5/3$ and
 $r=h(3/(4\pi))^{1/3}$, the independent Heun comparator advances
@@ -92,3 +92,36 @@ the complete snapshots. The initial-only reduction applies the
 monotonicity, order and finest-error gates to the finer ladder.
 The $32^3$ evolution requires that initial check to pass. The final
 reduction applies the physical and gauge gates to all completed runs.
+
+## Quadratic cleaning symbol
+
+The original six-neighbour reference gave normalized errors of 0.0294 in
+the potential and 0.0801 in the cleaning scalar on the completed
+comoving pair. The magnetic difference was below $2\times10^{-16}$
+of the guide field. The default topological curl supplies the
+two-ring quadratic fit to both raw gradients in the cleaning update.
+The fit uses offsets $\mathbf j$ with $0<|\mathbf j|_1\le2$ and weights
+$1/|\mathbf j|_2$ in grid units. [Fit neighbourhood](../../crates/moving-mesh/src/three_d/operator_mesh.rs) · [Fit weights](../../crates/moving-mesh/src/three_d/fit/mod.rs) · [Cleaning update](../../crates/mhd-vector-pot/src/moving3/stage.rs).
+
+Cubic symmetry decouples the three first derivatives from each other
+and from the constant and quadratic terms. For $\theta=2\pi/n$ and
+the equal-wave mode, each derivative has coefficient
+$\sum_{\mathbf j} j_x\sin((j_x+j_y+j_z)\theta)/|\mathbf j|_2$
+divided by $h\sum_{\mathbf j}j_x^2/|\mathbf j|_2$.
+The axial first and second neighbours give $2\sin\theta$ and
+$2\sin(2\theta)$ in the numerator. The two diagonal planes containing
+the differentiated axis add $2\sqrt{2}\sin(2\theta)$. The corrected
+longitudinal symbol is
+
+$$
+k_h=\frac{\sqrt{3}}{h}
+\frac{2\sin\theta+(2+2\sqrt{2})\sin(2\theta)}
+{6+4\sqrt{2}}.
+$$
+
+This gives $k_h=7.420575474010507$ for $n=8$. Substitution in the same
+Heun recurrence gives normalized errors of $5.21\times10^{-16}$
+and $4.94\times10^{-16}$ in the saved potential and cleaning scalar.
+The corrected reducer applies the registered tolerances to the
+complete retained cohort.
+[Initial-data gate and retained small-run outputs](../../tests/reference/m2c_nonconstant_gauge/quarter-timestep-20261206/initial-and-small-native-evidence.json) · [Independent symbol calculation](../../tests/reference/m2c_nonconstant_gauge/quarter-timestep-20261206/cubic-reference-correction.json).
