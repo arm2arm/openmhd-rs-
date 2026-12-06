@@ -1685,8 +1685,18 @@ and the finest relative field-error limit of 2%.
 
 Both finest waves passed the third checkpoint segment through step 784.
 Jobs 1130 and 1129 copied the corresponding checkpoints for the final
-native segment. Their convergence controllers wait on those exact jobs.
+native segment. Their convergence controllers waited on those exact jobs.
 [Passing checkpoints and final segment releases](../../../tests/reference/m2c_oblique_wave/c02-regular-rigid-ladders-20261206/last-native-block-started.json)
+
+Both regular rigid ladders passed. Independent jobs 1166 and 1164
+reviewed the $64^3$ standing and travelling waves at one period after
+1,025 steps. The fitted orders were 2.738 and 2.613 against the 1.8
+minimum. Their respective finest magnetic errors were 0.748% and
+1.423% against the 2% limit. All eight physical reviews used the common
+projected-initial rest-frame executable.
+[Independent reviews and four-resolution reductions](../../../tests/reference/m2c_oblique_wave/c02-regular-rigid-full-period-ladders-20261206/verification.json)
+
+![Standing and travelling Alfvén-wave magnetic error on regular rigid meshes](../../../docs/images/m2c_moving/regular-rigid-full-period-ladders.png)
 
 The fixed standing wave on the same $32^3$ catalog also passed its physical
 review at cap $T/1024$. Magnetic errors at $T/512$ and $T/1024$ were

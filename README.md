@@ -241,6 +241,11 @@ wave benchmark on a fixed Cartesian mesh. Independent reviews measured
 
 ![Measured magnetic error and phase lag for oblique Alfvén waves on fixed 3D meshes](docs/images/m2c_moving/fixed-wave-residual-correction.png)
 
+Both regular rigid Alfvén waves also passed full-period spatial refinement
+from $8^3$ through $64^3$. The standing and travelling magnetic errors at
+$64^3$ were 0.748% and 1.423%, with fitted orders of 2.738 and 2.613.
+[Regular rigid convergence plot](docs/images/m2c_moving/regular-rigid-full-period-ladders.png)
+
 Deforming 3D MHD, cross-node MPI scaling, mesh adaptation, local timesteps,
 general Galilean invariance and the full-duration magnetized merger retain separate
 validation gates. M1 acceptance
