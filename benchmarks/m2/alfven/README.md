@@ -2328,6 +2328,28 @@ sources. The next windows use four Rust threads and eight reviewer
 workers per frame.
 [Full replay, rehearsal and live gate receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-exact-support-continuity-replay-20261206/integrated-window-and-handoffs.json)
 
+### Travelling window ten at the negative periodic seam
+
+The large-boost run, job 1045, recorded 213 accepted intervals and
+214 complete snapshots. At the next endpoint, $t=0.020520913227894885$,
+16 generator coordinates crossed the negative $z$ seam. Their
+binary64 lifted positions require more than 53 significant bits
+after adding the unit period to obtain the primary coordinate.
+The exact recentering guard stopped the run before that stage and
+the window produced no checkpoint. Its dependent comparison was
+cancelled by Slurm.
+
+The exact-coordinate diagnostic matched all 512 macro anchors to
+the parent checkpoint, reconstructed every accepted clock interval
+and reproduced the last snapshot's coordinate words. Rounding the
+primary coordinate at the recorded winding would preserve the
+accepted prefix. Across the already planned knots of this window,
+the greatest additional unit-box coordinate error would be
+$1015/2^{64}$, below $2^{-54}$. This establishes the literal seam
+control for a revised chart rule. The revised native path needs to
+certify its physical stages and pass the same boost comparisons.
+[Original failure, coordinate words and exact replay](../../../tests/reference/m2c_oblique_wave/c02-b01-travelling-w10-seam-20261206/verification.json)
+
 ### Geometry rebuild for rigid jittered meshes
 
 A uniform periodic translation has constant face area vectors and
