@@ -2156,6 +2156,13 @@ the three frames through the second window.
 [Seventh-window results and common-build standing release](../../../tests/reference/m2c_oblique_wave/c02-b01-standing-window7-and-strict-release-20261206/verification.json)
 [Common-build standing comparison and second-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-standing-first-window-20261206/verification.json)
 
+The common-build standing jobs 838–840 completed through $T/64$.
+Review 841 passed both boost comparisons with a maximum normalized
+$L_1$ difference of $9.25\times10^{-13}$. The largest true residual
+across the 1,554 Heun stages was $5.38\times10^{-12}$. Jobs 864–866
+started the third window from those checkpoints.
+[Second common-build standing window](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-standing-second-window-20261206/verification.json)
+
 Three independent gauge audits replayed the accepted timesteps in all
 four standing windows. Each of the 12 packed checkpoint offsets matched
 its sequential binary64 reconstruction. Across 6,190 stages the largest
