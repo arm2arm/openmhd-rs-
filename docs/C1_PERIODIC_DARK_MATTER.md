@@ -27,6 +27,16 @@ fixed comoving zoom.
 [Slurm evolution](../benchmarks/cosmology/c1_box128_evolve.sbatch) ·
 [Movie renderer](../benchmarks/cosmology/render_box128_log16.py).
 
+The Newton evolution finished in 33 minutes 11 seconds. All 16 outputs
+preserved the 2,097,152 particle IDs and masses across 840 synchronized
+steps. The final snapshot reached exactly $a=1$. The 14.8-second movie
+shows how filaments and dense knots emerge in the projected dark matter.
+[Play the 1080p movie](images/c1_box128_log16/cosmic-web-128.mp4) ·
+[Snapshot times and hashes](images/c1_box128_log16/snapshots.csv) ·
+[Execution and media verification](../tests/reference/c1_periodic_dark_matter/32ab5c1/box128-log16/verification.json).
+
+[![Projected dark-matter density at z=0 with a fixed zoom](images/c1_box128_log16/cosmic-web-z0.png)](images/c1_box128_log16/cosmic-web-128.mp4)
+
 ## Background and integration
 
 Use a comoving length unit, a mass unit and a time unit consistently for the box length $L$, masses, $G$ and $H_0$. With $a=1/(1+z)$, the background is

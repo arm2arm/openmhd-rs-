@@ -65,7 +65,7 @@ def aperture(final, length):
     half = round(n * 7 / length)
     broad = periodic_gaussian(final, n * 2 / length)
     section = broad[half:n-half, half:n-half]
-    row, col = np.unravel_index(section.argmax(), section.shape)
+    row, col = map(int, np.unravel_index(section.argmax(), section.shape))
     return col, col + 2 * half, row, row + 2 * half
 
 

@@ -1,0 +1,97 @@
+{
+  "schema": "openmhd-c1-box128-log16-delivery-v1",
+  "acceptance": "illustrative particle-mesh campaign",
+  "plan": {
+    "bytes": 1880,
+    "sha256": "d69c6240d5f1b43a6c907772a98d7c6a693ac95c3289f78902699bf3c53c940b"
+  },
+  "result": {
+    "bytes": 17799,
+    "sha256": "10f56def2e23bed4e7c9d7587f53bdd38cf5815124fa367321e2c118f20e0745"
+  },
+  "retained_inputs": {
+    "bytes": 742,
+    "sha256": "a95bc5a3711d8cf06e07b7b909f25dae8e6c43e009f0aec0b3ad81f24a3b380d"
+  },
+  "initial_outputs": {
+    "bytes": 179,
+    "sha256": "87b19017f58be181c2fc93bbcbbb4a98be544be1018cafad147f36cd7e49d71d"
+  },
+  "evolution_inputs": {
+    "bytes": 717,
+    "sha256": "3ab08ea3605a95b5aeb34cc6e1e5a758d5333a74c8f88c784bbccfbcb7719241"
+  },
+  "renderer_inputs": {
+    "bytes": 2177,
+    "sha256": "36b1314f4ce940e0f6bbb0671193536c8f201179d3e8bd6eadd88ed803ffe8f7"
+  },
+  "raw_snapshots": {
+    "count": 16,
+    "bytes": 7791535056,
+    "initial_a": 0.015625,
+    "final_a": 1.0
+  },
+  "snapshot_table": {
+    "bytes": 2278,
+    "sha256": "208b842304373fd769cd0cf7ef017c9a527d8839ba1de9fe2d7775273e3c593a"
+  },
+  "movie": {
+    "bytes": 2069001,
+    "sha256": "f839316a34f5cb576e5dead7d0f34fa4d4d0f6fe9f82c7efb49bfe2c79c3a2dc"
+  },
+  "poster": {
+    "bytes": 1212678,
+    "sha256": "d8062ea55c8dd6f07a603ab12eb1fae0cf2f0c1ab5d979a58cc5a7430c849194"
+  },
+  "video": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "30/1",
+        "nb_frames": "444"
+      }
+    ],
+    "format": {
+      "duration": "14.800000"
+    }
+  },
+  "jobs": {
+    "initial": "1270",
+    "evolution": "1271",
+    "renderer": "1279"
+  },
+  "evolution_elapsed_seconds": 1991,
+  "preserved_setup_failures": [
+    {
+      "job": "1261",
+      "reason": "module bootstrap"
+    },
+    {
+      "job": "1266",
+      "reason": "missing link flags"
+    },
+    {
+      "job": "1268",
+      "reason": "initial-parameter delimiter"
+    }
+  ],
+  "preserved_render_failure": {
+    "job": "1272",
+    "reason": "NumPy integer in metadata"
+  },
+  "renderer_aperture_pixels": [
+    86,
+    372,
+    574,
+    860
+  ],
+  "published_snapshot_table": {
+    "bytes": 2261,
+    "sha256": "efb10e3005b98d1f63a9b39130347a69307e3ed59c8712e96a9424d02ed14e3a",
+    "line_ending": "LF"
+  }
+}
