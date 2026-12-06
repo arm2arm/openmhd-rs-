@@ -380,7 +380,9 @@ impl Epoch {
         }
         let (magnetic, incoming) =
             MagneticStage::build(&support, velocity, methods.magnetic, translation)?;
-        let screen = magnetic.screen(methods.correction)?;
+        let mut screen = magnetic.screen(methods.correction)?;
+        screen.require_true_residual =
+            methods.face == FaceReconstruction3::LimitedLinearResolvedLimiters;
         let sampler = magnetic.samples();
         let mesh = sampler.mesh();
         let fits = parallel::map(mesh.cells().len(), |i| CellFits::build(mesh, i))

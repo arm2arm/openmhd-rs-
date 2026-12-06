@@ -2125,6 +2125,20 @@ queued review checks all three original frame jobs and both boost
 comparisons before it can release the next window. The common
 full-period reducer requires both chains to reach the original end
 time under this shared source and executable.
+Standing review 695 passed both fourth-window comparisons through
+$T/32$. The largest normalized $L_1$ difference was $1.28\times10^{-12}$,
+and jobs 720–722 continue the three frames into window five.
+
+On the first travelling window, the strongest boost in job 698 reached
+the endpoint and sealed its checkpoint. The independent stage review
+found one of 512 stages above the required $10^{-11}$ true residual.
+The corrector of step 198 reported $1.000001055038233\times10^{-11}$.
+The full trace passed the stage geometry, positivity and magnetic mean
+checks. Slurm cancelled its dependent comparison 699. For the
+resolved-limiters profile the repair restarts conjugate gradients from
+the recomputed residual when the recursive stopping check fires above
+the required true-residual tolerance. The original failed review remains
+in the record. The repaired build needs its own validation.
 [Third-window results and common-profile launches](../../../tests/reference/m2c_oblique_wave/c02-b01-common-resolved-limiters-20261206/verification.json)
 
 ### Geometry rebuild for rigid jittered meshes

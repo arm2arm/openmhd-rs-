@@ -329,6 +329,127 @@
   },
   "schema": "m2c-b01-common-resolved-limiters-period-release-v1",
   "source": "c0977a768a9064653a1d1dae951c88a90dcb2c72",
+  "standing_fourth_completed": {
+    "archive": {
+      "bytes": 1110523,
+      "sha256": "cd4903187e22baca64a2ec7feb0e806257ec939b9a1fb575f2b96941fe3a2083"
+    },
+    "bodies": {
+      "standing/window4/cases/standing-0/runs/692/checkpoint.bin": {
+        "bytes": 82500,
+        "sha256": "20f141db39728fb7d5075da7a6192723b4f7c19eca3f161a1192913174954ade"
+      },
+      "standing/window4/cases/standing-0/runs/692/review.json": {
+        "bytes": 1035340,
+        "sha256": "4dbe64fc876e7733f9b8ab30c86793f37d3932f7c9e9076e5fc8cde067193bee"
+      },
+      "standing/window4/cases/standing-0/runs/692/verified.json": {
+        "bytes": 694,
+        "sha256": "779c7a127365dea066f6a35f5370b81254363a8ea4e4687566008665b0efbdff"
+      },
+      "standing/window4/cases/standing-1/runs/693/checkpoint.bin": {
+        "bytes": 82500,
+        "sha256": "b31f3df4913d08629f66330ca93ff0d2170f44bfb88cc24cde27c0fe9558e14a"
+      },
+      "standing/window4/cases/standing-1/runs/693/review.json": {
+        "bytes": 1034067,
+        "sha256": "c9cd71305784e0f55ce7885275ccda297aec21ed3d07bda1b653dc31c0d4c6ad"
+      },
+      "standing/window4/cases/standing-1/runs/693/verified.json": {
+        "bytes": 694,
+        "sha256": "31af8dc7b1e3e8a88708617011f0f2751d3ef3b592462cdb3293c717bfe0c3e6"
+      },
+      "standing/window4/cases/standing-2/runs/694/checkpoint.bin": {
+        "bytes": 82500,
+        "sha256": "fd3dc928ea8745feac50b59bb04be57eca4f954bec787b8590f0ed86a128934d"
+      },
+      "standing/window4/cases/standing-2/runs/694/review.json": {
+        "bytes": 1038444,
+        "sha256": "2527c3333ed0f86206894f51146e0efe44173b687593996184e4ff77340867d2"
+      },
+      "standing/window4/cases/standing-2/runs/694/verified.json": {
+        "bytes": 695,
+        "sha256": "df99e15234ac286f05626241ec7ca7090043faddd1f15db64142934dbf5f6393"
+      },
+      "standing/window4/comparison/slurm-695.err": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "standing/window4/comparison/slurm-695.out": {
+        "bytes": 353,
+        "sha256": "b9fc4dabfc5c95fc97a1386d357ce0cf503aa91b951c7a0013b259ec419e1fa7"
+      },
+      "standing/window4/comparison/verified-period-step.json": {
+        "bytes": 322,
+        "sha256": "079c0a055898eaaf31fcd0aec78486c4afaa36dc8153424d2841d65833768eac"
+      },
+      "standing/window4/dispatch.json": {
+        "bytes": 248,
+        "sha256": "aaddd821d3d7f765e8c71ff0bbb272090171f54c7b98021317a44a444023cbad"
+      },
+      "standing/window4/submissions.json": {
+        "bytes": 210,
+        "sha256": "fcbe37711c0a27c8a8356cb522973912ecb1fcf61e7511a05b249edb049556bf"
+      },
+      "standing/window5/dispatch.json": {
+        "bytes": 248,
+        "sha256": "e3a9c5bd3ff8dd9ead08b138b5fe1fcaefc258326da7e5b7b2758896530a780f"
+      },
+      "standing/window5/parent-window.json": {
+        "bytes": 16510,
+        "sha256": "36438d7f94e6bf357580736570da05e0a85e711d7d56b6f4c6aa924f937d80ef"
+      },
+      "standing/window5/prepared.json": {
+        "bytes": 570,
+        "sha256": "81b8de38a50d9c5a2d25608309d1b77561230e52c4a3141cc3464723053ef894"
+      },
+      "standing/window5/submissions.json": {
+        "bytes": 210,
+        "sha256": "3b0e66cf87152f069a963a7eaae1652cc20e6f6b176ef99363ee401f8f8cba0d"
+      }
+    },
+    "end": 0.008351913809763262,
+    "fifth": {
+      "gate": "723",
+      "jobs": {
+        "standing-0": "720",
+        "standing-1": "721",
+        "standing-2": "722"
+      },
+      "submission": {
+        "bytes": 210,
+        "sha256": "3b0e66cf87152f069a963a7eaae1652cc20e6f6b176ef99363ee401f8f8cba0d"
+      },
+      "window": 5
+    },
+    "fourth": {
+      "end": 0.008351913809763262,
+      "gate": "695",
+      "native_jobs": {
+        "standing-0": "692",
+        "standing-1": "693",
+        "standing-2": "694"
+      },
+      "next_decision": {
+        "bytes": 16510,
+        "sha256": "36438d7f94e6bf357580736570da05e0a85e711d7d56b6f4c6aa924f937d80ef"
+      },
+      "passed": true,
+      "period_complete": false
+    },
+    "intervals": [
+      [
+        258,
+        257
+      ],
+      [
+        258,
+        260
+      ]
+    ],
+    "maximum_normalized_L1": 1.2731431032805966e-12,
+    "passed": true
+  },
   "standing_third": {
     "both_comparisons_passed": true,
     "end": 0.006263935357322447,
@@ -344,5 +465,59 @@
     },
     "review_job": "677",
     "start": 0.004175956904881631
+  },
+  "travelling_frame2_strict_failure": {
+    "capture_complete": true,
+    "checkpoint": {
+      "bytes": 82500,
+      "sha256": "a88468691a645255f0303c61cbc73539c3fb53832a3ac49a15f32b7b3e50cfd9"
+    },
+    "failed_stages": 1,
+    "failure_fixes": {
+      "algorithm": "restart conjugate gradients from the recomputed residual when it exceeds the strict target",
+      "scope": "resolved potential limiter faces",
+      "validation_passed": null
+    },
+    "first_failures": [
+      {
+        "density": 0.99944779250964,
+        "gate": [
+          "solve"
+        ],
+        "gcl": 6.4393768394843965e-15,
+        "mean": 1.9738538627911256e-15,
+        "pressure": 0.10474130384570421,
+        "solve": 1.000001055038233e-11,
+        "stage": "corrector",
+        "step": 198,
+        "ticks": [
+          806912,
+          811008
+        ],
+        "time": 0.0016149208343096933,
+        "trace": "EVENT_STAGE corrector 3142 24 4 3da5fd8166b6efcb 3cfd001895b7b2ba 3feffb79efdc6cef 3fbad0537a8ec556 3fd11acee560241d 3fe11acee5602421 3fe9a83658103631"
+      }
+    ],
+    "job": 698,
+    "limits": {
+      "MEAN_LIMIT": 1e-09,
+      "SOLVE_LIMIT": 1e-11,
+      "VOLUME_LIMIT": 1e-12
+    },
+    "maxima": {
+      "gcl": 3.652643962990139e-14,
+      "mean": 5.426886021118362e-15,
+      "minimum_density": 0.9992909848413669,
+      "minimum_pressure": 0.10464690226673196,
+      "solve": 1.000001055038233e-11
+    },
+    "native_returncode": 0,
+    "original_gate": "699",
+    "original_gate_state": "CANCELLED",
+    "original_results_directory": "results/newton_slurm_20261204/b01-resolved-limiters-period-20261206-a02",
+    "sha256": "53bd3762f76eb0939c662f2b8e9f9563b05d073659f8994abc7177444de24e48",
+    "stage_review_passed": false,
+    "stages": 512,
+    "steps": 256
   }
 }

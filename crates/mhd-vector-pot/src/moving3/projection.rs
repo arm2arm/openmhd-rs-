@@ -10,10 +10,12 @@ pub(super) struct ScreenedCurl {
     volumes: Vec<f64>,
     diagonal: Vec<Vec3>,
     method: InductionCorrection3,
+    pub(super) require_true_residual: bool,
 }
 
 const CELL_GRAIN: NonZeroUsize = NonZeroUsize::new(64).unwrap();
 const FACE_BATCH: NonZeroUsize = NonZeroUsize::new(1024).unwrap();
+const SOLVE_TOLERANCE: f64 = 1e-11;
 
 fn inner(a: &[Vec3], b: &[Vec3]) -> f64 {
     a.iter().zip(b).map(|(&x, &y)| dot(x, y)).sum()
@@ -101,6 +103,7 @@ impl ScreenedCurl {
             volumes,
             diagonal,
             method,
+            require_true_residual: false,
         })
     }
     fn curl_row(&self, x: &[Vec3], i: usize) -> Vec3 {
@@ -213,7 +216,7 @@ impl ScreenedCurl {
                 x[i] = axpy(x[i], alpha, p[i]);
                 r[i] = axpy(r[i], -alpha, hp[i]);
             }
-            if inner(&r, &r).sqrt() <= 1e-11 * norm {
+            if inner(&r, &r).sqrt() <= SOLVE_TOLERANCE * norm {
                 self.normal_into(&x, &mut weighted, &mut hp);
                 for (value, &rhs) in hp.iter_mut().zip(&b) {
                     *value = sub(rhs, *value);
@@ -221,6 +224,14 @@ impl ScreenedCurl {
                 let true_residual = inner(&hp, &hp).sqrt() / norm;
                 if !true_residual.is_finite() || true_residual > 1e-9 {
                     return Err("screened induction true residual exceeds tolerance".into());
+                }
+                if self.require_true_residual && true_residual > SOLVE_TOLERANCE {
+                    // Recursive CG residuals can round below the target
+                    // before the recomputed residual does. Restart from b-Hx.
+                    r.copy_from_slice(&hp);
+                    self.precondition_into(&r, &mut p);
+                    rz = inner(&r, &p);
+                    continue;
                 }
                 return Ok((
                     x,
