@@ -2315,6 +2315,12 @@ scientific report byte for byte. The replay checked all 257 intervals,
 review took 24.37 minutes, compared with 65.45 minutes for the
 original retained review.
 
+Eight-snapshot blocks in a separate eight-worker replay (1012) produced
+the same scientific bytes on all 257 intervals. Wall time fell from
+24.37 to 23.08 minutes, a further 5.3% on this input. The live review
+keeps the qualified support-reuse implementation.
+[Matched timings and scientific output identity](../../../tests/reference/m2c_oblique_wave/c02-b01-exact-support-continuity-replay-20261206/snapshot-block-timing.json)
+
 Slurm gates 1010 and 1011 admit the next standing and travelling
 windows after their original prerequisites pass. The rehearsals
 verified the original solver inputs and the exact qualified reader
