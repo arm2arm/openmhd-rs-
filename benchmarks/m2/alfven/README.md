@@ -2388,13 +2388,20 @@ substituted checkpoint, source and executable digests and an existing
 destination. Job 1082 passed 11 reader controls and checked all six
 staged inputs against the original independent reports.
 
-Jobs 1083–1088 started both waves and all three frames for window ten.
-Jobs 1089 and 1090 will compare the physical and boost results and release
-window eleven after the corresponding comparisons pass. The complete
-rounded-chart period uses a separate manifest that requires the original
-build through window nine and a single verified transition to the rounded
-build for the remaining windows.
+All six window-ten runs independently passed. Both waves reached
+$10T/128$, and all four boost comparisons passed. The largest normalized
+$L_1$ difference was $1.90\times10^{-12}$ against the $10^{-8}$ limit.
+The strongest boosts took about 16 minutes of native evolution each and
+nearly 33 minutes of independent review.
+Jobs 1089 and 1090 released the three frames per wave for window eleven.
+Slurm jobs 1116 and 1112 wait on their respective three independent
+reviews. The controller checks both frame comparisons before releasing
+each successor and schedules the following comparison through window
+twelve. The complete rounded-chart period uses a separate manifest with
+the original build through window nine and a single verified transition
+to the rounded build.
 [Restart, control and Slurm release receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-chart-restart-20261206/verification.json)
+[Window-ten results and automatic handoff receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-chart-window10-20261206/window10-and-continuation.json) · [Controller sources](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-chart-window10-20261206/controller-sources.tar.gz)
 
 ### Advective-gauge replay across the restart
 
