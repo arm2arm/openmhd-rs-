@@ -1,4 +1,4 @@
-//! E0 stage coordinates from the immutable macro lift, including exact periodic recentering.
+//! E0 stage coordinates from the immutable macro lift and periodic chart.
 use super::{D, GeometryError3, Result, exact_image};
 use crate::three_d::{Boundary3, Generator3, ValidatedGeometry3, Vec3, operator_mesh::CellId};
 use std::{cmp::Ordering, collections::BTreeMap};
@@ -20,7 +20,7 @@ fn lifted_coordinate(site: Generator3, axis: usize, width: f64) -> Result<f64> {
     representable(&D::from_f64(position).add(&D::from_f64(width).mul(&exact_image(image))?)?)
 }
 
-fn recenter(lift: f64, anchor: f64, width: f64) -> Result<(f64, i64)> {
+fn recenter(lift: f64, anchor: f64, width: f64, round_primary: bool) -> Result<(f64, i64)> {
     let hi = anchor + width;
     if (anchor..hi).contains(&lift) {
         return Ok((lift, 0));
@@ -44,7 +44,19 @@ fn recenter(lift: f64, anchor: f64, width: f64) -> Result<(f64, i64)> {
         }
     }
     let winding = lo as i64;
-    let primary = representable(&x.sub(&period.mul(&exact_image(winding))?)?)?;
+    let reduced = x.sub(&period.mul(&exact_image(winding))?)?;
+    let round_primary = round_primary && anchor == 0. && width == 1.;
+    let primary = if round_primary {
+        reduced.rounded_binary64()?
+    } else {
+        representable(&reduced)?
+    };
+    if round_primary && primary == hi {
+        return Ok((
+            anchor,
+            winding.checked_add(1).ok_or(GeometryError3::ImageOverflow)?,
+        ));
+    }
     if !(anchor..hi).contains(&primary) {
         return Err(GeometryError3::Unrepresentable("periodic cloud recenter"));
     }
@@ -59,15 +71,17 @@ pub fn frozen_periodic_cloud3(
     velocity: &BTreeMap<CellId, Vec3>,
     elapsed: f64,
 ) -> Result<Vec<Generator3>> {
-    evaluate_cloud(original, velocity, elapsed, |start, w, _| {
+    evaluate_cloud(original, velocity, elapsed, false, |start, w, _| {
         // The historical path rounds displacement and addition separately.
         Ok(start + w * elapsed)
     })
 }
 
 /// Evaluate each exact sum `r0 + elapsed * (deformation + translation)` with
-/// one binary64 rounding before exact periodic recentering. The affine
-/// separation of two owners depends only on their deformation velocities.
+/// one binary64 rounding before periodic recentering. The affine separation
+/// of two owners depends only on their deformation velocities. The
+/// `rounded-unit-periodic-chart` feature rounds the periodic remainder in a unit
+/// chart, which can require a second rounding for a negative seam crossing.
 pub fn frozen_translated_periodic_cloud3(
     original: &ValidatedGeometry3,
     deformation: &BTreeMap<CellId, Vec3>,
@@ -81,17 +95,24 @@ pub fn frozen_translated_periodic_cloud3(
     }
     let common = translation.map(D::from_f64);
     let time = D::from_f64(elapsed);
-    evaluate_cloud(original, deformation, elapsed, |start, w, axis| {
-        D::from_f64(start)
-            .add(&D::from_f64(w).add(&common[axis])?.mul(&time)?)?
-            .rounded_binary64()
-    })
+    evaluate_cloud(
+        original,
+        deformation,
+        elapsed,
+        cfg!(feature = "rounded-unit-periodic-chart"),
+        |start, w, axis| {
+            D::from_f64(start)
+                .add(&D::from_f64(w).add(&common[axis])?.mul(&time)?)?
+                .rounded_binary64()
+        },
+    )
 }
 
 fn evaluate_cloud(
     original: &ValidatedGeometry3,
     velocity: &BTreeMap<CellId, Vec3>,
     elapsed: f64,
+    round_primary: bool,
     lift_at: impl Fn(f64, f64, usize) -> Result<f64>,
 ) -> Result<Vec<Generator3>> {
     let domain = original.domain();
@@ -123,7 +144,8 @@ fn evaluate_cloud(
                 if !lift.is_finite() {
                     return Err(GeometryError3::Unrepresentable("frozen periodic drift"));
                 }
-                (site.position[k], site.winding.0[k]) = recenter(lift, domain.anchor[k], width)?;
+                (site.position[k], site.winding.0[k]) =
+                    recenter(lift, domain.anchor[k], width, round_primary)?;
             }
             Ok(site)
         })
@@ -254,5 +276,51 @@ mod tests {
                 .iter()
                 .all(|cell| cell.position[0] == 0.0625 && cell.winding == Image3([1, 0, 0]))
         );
+    }
+
+    #[test]
+    fn translated_unit_chart_handles_the_recorded_negative_seam() {
+        let geometry = product(f64::from_bits(0x3f75_87da_9b7d_1764));
+        let deformation = geometry
+            .cells()
+            .iter()
+            .map(|cell| {
+                (
+                    cell.generator.id,
+                    [f64::from_bits(0xbfa7_a6bc_a5c2_0a9f), 0., 0.],
+                )
+            })
+            .collect();
+        let cloud = frozen_translated_periodic_cloud3(
+            &geometry,
+            &deformation,
+            [-3., 0., 0.],
+            f64::from_bits(0x3f5c_5466_abe7_3be6),
+        );
+        if cfg!(feature = "rounded-unit-periodic-chart") {
+            assert!(cloud.unwrap().iter().all(|cell| {
+                cell.position[0].to_bits() == 0x3fef_ffe9_9900_0934
+                    && cell.winding == Image3([-1, 0, 0])
+            }));
+        } else {
+            assert!(matches!(
+                cloud,
+                Err(GeometryError3::Unrepresentable("periodic cloud recenter"))
+            ));
+        }
+    }
+
+    #[test]
+    fn rounded_chart_canonicalizes_a_primary_that_rounds_to_the_upper_seam() {
+        let lift = -2_f64.powi(-55);
+        assert!(matches!(
+            recenter(lift, 0., 1., false),
+            Err(GeometryError3::Unrepresentable("periodic cloud recenter"))
+        ));
+        assert_eq!(recenter(lift, 0., 1., true).unwrap(), (0., 0));
+        assert!(matches!(
+            recenter(lift, 0., 2., true),
+            Err(GeometryError3::Unrepresentable("periodic cloud recenter"))
+        ));
     }
 }

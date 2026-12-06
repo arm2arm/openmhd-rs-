@@ -2346,8 +2346,12 @@ primary coordinate at the recorded winding would preserve the
 accepted prefix. Across the already planned knots of this window,
 the greatest additional unit-box coordinate error would be
 $1015/2^{64}$, below $2^{-54}$. This establishes the literal seam
-control for a revised chart rule. The revised native path needs to
-certify its physical stages and pass the same boost comparisons.
+control for the opt-in `moving-mesh/rounded-unit-periodic-chart` build.
+Its translated-cloud path rounds the primary coordinate in the unit
+chart and canonicalizes an upper-seam rounding to the lower face and
+next winding. The candidate requires an independent coordinate replay,
+a checked restart across source revisions and the original physical
+and boost comparisons before release.
 [Original failure, coordinate words and exact replay](../../../tests/reference/m2c_oblique_wave/c02-b01-travelling-w10-seam-20261206/verification.json)
 
 ### Geometry rebuild for rigid jittered meshes
