@@ -2232,6 +2232,14 @@ The next standing and travelling windows start from the three
 independently reviewed checkpoints for each wave.
 [Four verified windows and next releases](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-continued-windows-20261206/verification.json)
 
+Both boosts also passed on the fifth and sixth strict standing windows.
+Jobs 907–909 closed the sixth window at $6T/128$ after 257 accepted
+intervals in each frame. Review 910 measured a maximum normalized
+$L_1$ difference of $1.44\times10^{-12}$ against $10^{-8}$ and zero
+recorded mean-field difference in both comparisons. Jobs 949–951
+continue from those three verified checkpoints.
+[Standing-window comparisons and seventh-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-standing-windows5-6-20261206/verification.json)
+
 [Earlier third-window outcomes and common-profile launches](../../../tests/reference/m2c_oblique_wave/c02-b01-common-resolved-limiters-20261206/verification.json)
 
 ### Geometry rebuild for rigid jittered meshes
