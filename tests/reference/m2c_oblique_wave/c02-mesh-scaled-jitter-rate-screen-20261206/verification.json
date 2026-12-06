@@ -1,0 +1,451 @@
+{
+  "controls": {
+    "default_still_rejects_nonidentical_archive": true,
+    "known_rate": {
+      "control": {
+        "amplitude_rate": -0.5,
+        "phase_rate": 2.0,
+        "residual_rate_rms": 0.25
+      },
+      "passed": true
+    }
+  },
+  "full_period_evaluated": false,
+  "input_manifest": {
+    "bytes": 2430,
+    "sha256": "cd1dfe86ed524bc46c088a196473a09583e738198b8d83d6392bfcb7a1b6a18a"
+  },
+  "metrics": {
+    "fixed": {
+      "compact-cell-averages-mesh-scaled-residual-v1": {
+        "amplitude_rate": 1.0660674179971423,
+        "combined_rate_error": 13.979948916448544,
+        "off_mode_rate_rms": 3.5114564367799392,
+        "phase_bias": 13.489705173182713,
+        "target_phase_bias": 13.49662698239839
+      },
+      "compact-cell-averages-residual-correction-v1": {
+        "amplitude_rate": 0.9491262073096878,
+        "combined_rate_error": 13.533032203339479,
+        "off_mode_rate_rms": 1.8774028332413375,
+        "phase_bias": 13.368525672674558,
+        "target_phase_bias": 13.49662698239839
+      }
+    },
+    "rigid": {
+      "compact-cell-averages-mesh-scaled-residual-v1": {
+        "amplitude_rate": -1.7922799397821678,
+        "combined_rate_error": 14.784025152104805,
+        "off_mode_rate_rms": 6.36129008937433,
+        "phase_bias": 13.224565048210465,
+        "target_phase_bias": 13.21898279904568
+      },
+      "compact-cell-averages-residual-correction-v1": {
+        "amplitude_rate": -1.9463988887797523,
+        "combined_rate_error": 13.641751518495578,
+        "off_mode_rate_rms": 3.3604995627854195,
+        "phase_bias": 13.077307006668168,
+        "target_phase_bias": 13.21898279904568
+      }
+    }
+  },
+  "native_archive": {
+    "bytes": 3139935,
+    "sha256": "25f8bdf9ec603fa17a872eaaf326fc617e9b3b49126e3f848ab6094a19f104de"
+  },
+  "physical_candidate_promoted": false,
+  "previous_attempts": [
+    {
+      "reason": "The legacy archived field differed at the strict rate reader by at most 1.11e-16. The successful initial native output was reused.",
+      "stderr": {
+        "bytes": 1352,
+        "sha256": "2699c8fd3a27f26d251ca48054033f4c55e60ea65553643a9e2752e54be5a9c5"
+      }
+    },
+    {
+      "reason": "A generated runner newline caused a syntax error before native execution.",
+      "stderr": {
+        "bytes": 316,
+        "sha256": "f03f6e84d0fe7fc70b4687a94f660734aa194b1163405d0e0fdb87852fbd3064"
+      }
+    }
+  ],
+  "result": {
+    "full_period_evaluated": false,
+    "registration": {
+      "case": {
+        "mesh": "jitter",
+        "n": 16,
+        "wave": "standing"
+      },
+      "full_period_evaluated": false,
+      "origins": {
+        "fixed": {
+          "catalog": {
+            "bytes": 458823,
+            "sha256": "dde5d9c5bb4bebb967e1b34d436a5457bd952a2a5bf86b5e9345d1c01f609313"
+          },
+          "initial": {
+            "bytes": 5787866,
+            "sha256": "134edd3af20cc2c4eaa8204e9b5bff23d86d7a568c5a63761705a897e6b7ed8d"
+          },
+          "original_native": {
+            "bytes": 12005985,
+            "sha256": "4740adee235f5ea4bf1c0e6a9281ccba44d8472e0fd1d8995a8734f80ecf3899"
+          },
+          "original_native_workflow": "5f598305-9146-4efa-8fe9-13e291bbfe84",
+          "review": {
+            "bytes": 3085,
+            "sha256": "1b7130c58d8c5cb97cdfcf6e50e114f6503ffc1be29e340ba66d9f879ed40459"
+          },
+          "verification": {
+            "bytes": 19233,
+            "sha256": "345af88c63a2731c6832a608ec9099368efe72540fc840b87e55c28f69d36f84"
+          }
+        },
+        "rigid": {
+          "catalog": {
+            "bytes": 471111,
+            "sha256": "f60e2403dcb1d96c8e6b06e486fdc817050575ce39c787d58c398da55b12f805"
+          },
+          "initial": {
+            "bytes": 5787866,
+            "sha256": "134edd3af20cc2c4eaa8204e9b5bff23d86d7a568c5a63761705a897e6b7ed8d"
+          },
+          "original_native": {
+            "bytes": 5797630,
+            "sha256": "3f3308203de360ff3385b11446f6d2d6917ce8de5b3585d6aae4db7f30eb0a52"
+          },
+          "original_native_workflow": "7bceab24-af12-4904-90d0-2d0a681a41bf",
+          "review": {
+            "bytes": 12971,
+            "sha256": "d6c29ca75f72ae272c8c2625ff24594a7d1ec541a475c7d6b94605a63e223aa7"
+          },
+          "verification": {
+            "bytes": 35658,
+            "sha256": "12285e643b7b60d72d56547f051cd03ddda47db0cb069cec094ca90abdfc2995"
+          }
+        }
+      },
+      "program_sha256": "fb142be2592da37a2ebc2921b1b77c2cb3fd57319da880b584fc34d48894532e",
+      "published_motion": {
+        "bytes": 21231,
+        "sha256": "e3344d61b469d6dbb285697823beb00fb49abb69c02c4f3e0ddc3a991870c284"
+      },
+      "reused_rigid_residual": {
+        "files": {
+          "receipt.json": {
+            "bytes": 375,
+            "sha256": "043d6173ede76cae3780d0fd1c6d2a065415f417941135835c5362bb9f40f9fa"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.raw": {
+            "bytes": 1708198,
+            "sha256": "7681609fc5bb5021e3486fccba4a8e59231efc574cac40e52674456e1ea9a757"
+          }
+        },
+        "previous_inputs": {
+          "bytes": 2044,
+          "sha256": "2b29b003f981b50ac23b196a4ef72cfd93e29c5cb02404cfa09d508197cd8232"
+        }
+      },
+      "schema": "m2c-c02-mesh-scaled-jitter-rate-screen-v1",
+      "seconds_per_run": 88,
+      "source": "d5bb608ecdf5932a59c6d321d28a10a6a6b28da5",
+      "threads": 2
+    },
+    "results": {
+      "fixed": {
+        "measurements": {
+          "compact-cell-averages-mesh-scaled-residual-v1": {
+            "archived_initial_comparison": {
+              "max_field_difference": 1.1102230246251565e-16,
+              "rows_with_different_field_words": 1081
+            },
+            "rates": {
+              "analytic_phase_rate": 0.0,
+              "initial_cells_reproduced": 4096,
+              "period": 0.2672612419124244,
+              "quadratic_face_fallbacks": 0,
+              "solver": {
+                "iterations": 1393,
+                "residual": 9.323066249111995e-12,
+                "rhs_norm": 0.20324921773805218
+              },
+              "terms": {
+                "correction": {
+                  "amplitude_rate": 8.68802680736934,
+                  "phase_rate": 14.158193750816661,
+                  "residual_rate_rms": 3.389725914817128
+                },
+                "geometry": {
+                  "amplitude_rate": 0.0,
+                  "phase_rate": 0.0,
+                  "residual_rate_rms": 0.0
+                },
+                "raw": {
+                  "amplitude_rate": -7.621959389372198,
+                  "phase_rate": -0.6684885776339486,
+                  "residual_rate_rms": 0.6370127972083902
+                },
+                "target": {
+                  "amplitude_rate": 1.074926181199235,
+                  "phase_rate": 13.49662698239839,
+                  "residual_rate_rms": 3.6858106963852797
+                },
+                "total": {
+                  "amplitude_rate": 1.0660674179971423,
+                  "phase_rate": 13.489705173182713,
+                  "residual_rate_rms": 3.5114564367799392
+                }
+              }
+            },
+            "receipt": {
+              "profile": "compact-cell-averages-mesh-scaled-residual-v1",
+              "returncode": 0,
+              "seconds": 49.14266257500276,
+              "stderr": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "stdout": {
+                "bytes": 1708201,
+                "sha256": "db803002f28e210f22e1ed6b72c4030294f65c3869f2bb14ea5134539023ecdb"
+              },
+              "timed_out": false
+            }
+          },
+          "compact-cell-averages-residual-correction-v1": {
+            "archived_initial_comparison": {
+              "max_field_difference": 1.1102230246251565e-16,
+              "rows_with_different_field_words": 1081
+            },
+            "rates": {
+              "analytic_phase_rate": 0.0,
+              "initial_cells_reproduced": 4096,
+              "period": 0.2672612419124244,
+              "quadratic_face_fallbacks": 0,
+              "solver": {
+                "iterations": 89,
+                "residual": 7.776361517498296e-12,
+                "rhs_norm": 0.20324921773805218
+              },
+              "terms": {
+                "correction": {
+                  "amplitude_rate": 8.571085596681884,
+                  "phase_rate": 14.037014250308506,
+                  "residual_rate_rms": 1.8564065860791081
+                },
+                "geometry": {
+                  "amplitude_rate": 0.0,
+                  "phase_rate": 0.0,
+                  "residual_rate_rms": 0.0
+                },
+                "raw": {
+                  "amplitude_rate": -7.621959389372198,
+                  "phase_rate": -0.6684885776339486,
+                  "residual_rate_rms": 0.6370127972083902
+                },
+                "target": {
+                  "amplitude_rate": 1.074926181199235,
+                  "phase_rate": 13.49662698239839,
+                  "residual_rate_rms": 3.6858106963852797
+                },
+                "total": {
+                  "amplitude_rate": 0.9491262073096878,
+                  "phase_rate": 13.368525672674558,
+                  "residual_rate_rms": 1.8774028332413375
+                }
+              }
+            },
+            "receipt": {
+              "profile": "compact-cell-averages-residual-correction-v1",
+              "returncode": 0,
+              "seconds": 37.423302176001016,
+              "stderr": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "stdout": {
+                "bytes": 1708198,
+                "sha256": "fd6cc670d21c47f1ee3108798974f04e82cb7af606899483d9bfee35d8a06915"
+              },
+              "timed_out": false
+            }
+          }
+        },
+        "original": {
+          "catalog": {
+            "bytes": 458823,
+            "sha256": "dde5d9c5bb4bebb967e1b34d436a5457bd952a2a5bf86b5e9345d1c01f609313"
+          },
+          "initial": {
+            "bytes": 5787866,
+            "sha256": "134edd3af20cc2c4eaa8204e9b5bff23d86d7a568c5a63761705a897e6b7ed8d"
+          },
+          "original_native": {
+            "bytes": 12005985,
+            "sha256": "4740adee235f5ea4bf1c0e6a9281ccba44d8472e0fd1d8995a8734f80ecf3899"
+          },
+          "original_native_workflow": "5f598305-9146-4efa-8fe9-13e291bbfe84",
+          "review": {
+            "bytes": 3085,
+            "sha256": "1b7130c58d8c5cb97cdfcf6e50e114f6503ffc1be29e340ba66d9f879ed40459"
+          },
+          "verification": {
+            "bytes": 19233,
+            "sha256": "345af88c63a2731c6832a608ec9099368efe72540fc840b87e55c28f69d36f84"
+          }
+        },
+        "same_nonprojection_words": true
+      },
+      "rigid": {
+        "measurements": {
+          "compact-cell-averages-mesh-scaled-residual-v1": {
+            "archived_initial_comparison": {
+              "max_field_difference": 1.1102230246251565e-16,
+              "rows_with_different_field_words": 1081
+            },
+            "rates": {
+              "analytic_phase_rate": 9.42477796076938,
+              "initial_cells_reproduced": 4096,
+              "period": 0.2672612419124244,
+              "quadratic_face_fallbacks": 0,
+              "solver": {
+                "iterations": 1409,
+                "residual": 9.878323830483747e-12,
+                "rhs_norm": 0.2079227708118683
+              },
+              "terms": {
+                "correction": {
+                  "amplitude_rate": 8.123518356662691,
+                  "phase_rate": 14.945216802687133,
+                  "residual_rate_rms": 6.144701599552776
+                },
+                "geometry": {
+                  "amplitude_rate": 1.1409917490378736e-17,
+                  "phase_rate": -2.8251275735208246e-17,
+                  "residual_rate_rms": 1.102858865329468e-14
+                },
+                "raw": {
+                  "amplitude_rate": -9.915798296444859,
+                  "phase_rate": 7.704126206292711,
+                  "residual_rate_rms": 1.124062742157783
+                },
+                "target": {
+                  "amplitude_rate": -1.7886821332085836,
+                  "phase_rate": 22.64376075981506,
+                  "residual_rate_rms": 6.715248438352129
+                },
+                "total": {
+                  "amplitude_rate": -1.7922799397821678,
+                  "phase_rate": 22.649343008979844,
+                  "residual_rate_rms": 6.36129008937433
+                }
+              }
+            },
+            "receipt": {
+              "profile": "compact-cell-averages-mesh-scaled-residual-v1",
+              "returncode": 0,
+              "seconds": 49.445623983978294,
+              "stderr": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "stdout": {
+                "bytes": 1708201,
+                "sha256": "316a318a93617009b8fece4ec9e95b3ea71c24fd0acf72f05f27164c94ebcf98"
+              },
+              "timed_out": false
+            }
+          },
+          "compact-cell-averages-residual-correction-v1": {
+            "archived_initial_comparison": {
+              "max_field_difference": 1.1102230246251565e-16,
+              "rows_with_different_field_words": 1081
+            },
+            "rates": {
+              "analytic_phase_rate": 9.42477796076938,
+              "initial_cells_reproduced": 4096,
+              "period": 0.2672612419124244,
+              "quadratic_face_fallbacks": 0,
+              "solver": {
+                "iterations": 90,
+                "residual": 9.618977754557488e-12,
+                "rhs_norm": 0.2079227708118683
+              },
+              "terms": {
+                "correction": {
+                  "amplitude_rate": 7.969399407665106,
+                  "phase_rate": 14.797958761144834,
+                  "residual_rate_rms": 3.0999043532418584
+                },
+                "geometry": {
+                  "amplitude_rate": 1.1409917490378736e-17,
+                  "phase_rate": -2.8251275735208246e-17,
+                  "residual_rate_rms": 1.102858865329468e-14
+                },
+                "raw": {
+                  "amplitude_rate": -9.915798296444859,
+                  "phase_rate": 7.704126206292711,
+                  "residual_rate_rms": 1.124062742157783
+                },
+                "target": {
+                  "amplitude_rate": -1.7886821332085836,
+                  "phase_rate": 22.64376075981506,
+                  "residual_rate_rms": 6.715248438352129
+                },
+                "total": {
+                  "amplitude_rate": -1.9463988887797523,
+                  "phase_rate": 22.502084967437547,
+                  "residual_rate_rms": 3.3604995627854195
+                }
+              }
+            },
+            "receipt": {
+              "profile": "compact-cell-averages-residual-correction-v1",
+              "returncode": 0,
+              "seconds": 37.47461682895664,
+              "stderr": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "stdout": {
+                "bytes": 1708198,
+                "sha256": "7681609fc5bb5021e3486fccba4a8e59231efc574cac40e52674456e1ea9a757"
+              },
+              "timed_out": false
+            }
+          }
+        },
+        "original": {
+          "catalog": {
+            "bytes": 471111,
+            "sha256": "f60e2403dcb1d96c8e6b06e486fdc817050575ce39c787d58c398da55b12f805"
+          },
+          "initial": {
+            "bytes": 5787866,
+            "sha256": "134edd3af20cc2c4eaa8204e9b5bff23d86d7a568c5a63761705a897e6b7ed8d"
+          },
+          "original_native": {
+            "bytes": 5797630,
+            "sha256": "3f3308203de360ff3385b11446f6d2d6917ce8de5b3585d6aae4db7f30eb0a52"
+          },
+          "original_native_workflow": "7bceab24-af12-4904-90d0-2d0a681a41bf",
+          "review": {
+            "bytes": 12971,
+            "sha256": "d6c29ca75f72ae272c8c2625ff24594a7d1ec541a475c7d6b94605a63e223aa7"
+          },
+          "verification": {
+            "bytes": 35658,
+            "sha256": "12285e643b7b60d72d56547f051cd03ddda47db0cb069cec094ca90abdfc2995"
+          }
+        },
+        "same_nonprojection_words": true
+      }
+    }
+  }
+}

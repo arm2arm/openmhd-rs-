@@ -5,11 +5,13 @@ import json
 from pathlib import Path
 import struct
 import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
 
 from compare_coupled_branches import Face, Step
 from compare_metric_event_windows import compare
 from oblique_wave import END
-from review_checkpoint_window import checkpoint_snapshot, read_checkpoint, read_interval, read_schedule
+from review_checkpoint_window import checkpoint_snapshot, measure_checkpoint_group, read_checkpoint, read_interval, read_schedule
 from review_evolution import RawLines, positions
 from reuse_first_window_review import OriginalTrace
 
@@ -33,6 +35,31 @@ def schedule_bytes(start, duration, cap, window=2):
 
 
 class WindowReviewTests(unittest.TestCase):
+    def test_grouped_checkpoint_streams_advance_in_physical_time_and_close_separately(self):
+        batches = []
+
+        def replay(name, times):
+            accepted = []
+            for time in times:
+                report = yield SimpleNamespace(time=time, name=name)
+                accepted.append(report)
+            return accepted
+
+        def review(requests, workers):
+            self.assertEqual(workers, 4)
+            rows = [(req.name, req.time) for req in requests]
+            batches.append(rows)
+            return rows
+
+        with patch("review_checkpoint_window.measure_snapshot_group", side_effect=review):
+            reports = measure_checkpoint_group(
+                [replay("coarse", (0., .5, 1.)), replay("fine", (0., .25, .5, .75, 1.))], 4)
+        self.assertEqual(batches, [[("coarse", 0.), ("fine", 0.)], [("fine", .25)],
+                                   [("coarse", .5), ("fine", .5)], [("fine", .75)],
+                                   [("coarse", 1.), ("fine", 1.)]])
+        self.assertEqual(reports, [[("coarse", 0.), ("coarse", .5), ("coarse", 1.)],
+                                   [("fine", 0.), ("fine", .25), ("fine", .5), ("fine", .75), ("fine", 1.)]])
+
     def test_actual_checkpoint_words_and_same_native_handoff(self):
         facts = json.loads(Path("restart.json").read_bytes())
         case = dict(wave="travelling", n=3, cap_count=128,

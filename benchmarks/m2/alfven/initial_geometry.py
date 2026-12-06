@@ -10,7 +10,7 @@ import multiprocessing
 import struct
 
 import galaxy_geometry3_general_reference as geometry
-from fourier_cell import cross, dot, outward, tau_interval
+from fourier_cell import cross, dot, outward_ratio, tau_interval
 from oblique_wave import K
 
 
@@ -53,7 +53,8 @@ def harmonic(turns):
     phases = [F(t) - origin for t in turns]
     low, high = tau_interval()
     midpoint = (low + high) / 2
-    scale = 1 << 120
+    bits = 120
+    scale = 1 << bits
     z = [round(t * midpoint * scale) for t in phases]
     n = degree((max(map(abs, z)) + scale - 1) // scale)
     h = [1] + [0] * n
@@ -62,22 +63,28 @@ def harmonic(turns):
             h[m] += value * h[m - 1]
     real, imag, denominator = 6, 0, 6
     for m in range(1, n + 1):
-        factor = scale * (m + 3)
-        real *= factor
-        imag *= factor
+        factor = m + 3
+        real = (real * factor) << bits
+        imag = (imag * factor) << bits
         denominator *= factor
         term = 6 * h[m] if m % 4 in (0, 1) else -6 * h[m]
         if m % 2:
             imag += term
         else:
             real += term
+    denominator <<= n * bits
     # exp(i x) is one-Lipschitz on the real line. Its barycentric phase
     # moves by at most the largest change to any one vertex phase.
     error = F(1, 1 << 98) + F(1, 2 * scale) + max(map(abs, phases)) * (high - low) / 2
+    # Enclose the unreduced Taylor ratio directly. Reducing the large common
+    # denominator before rounding would give the same grid endpoints.
+    common = denominator * error.denominator
+    offset = denominator * error.numerator
     bounds = []
     for numerator in (real, imag):
-        value = F(numerator, denominator)
-        bounds.extend((outward(value - error, False), outward(value + error, True)))
+        center = numerator * error.denominator
+        bounds.extend((outward_ratio(center - offset, common, False),
+                       outward_ratio(center + offset, common, True)))
     return tuple(bounds)
 
 
@@ -86,24 +93,41 @@ def cell_row(owner, position, polygons):
     first = [F(0)] * 3
     weighted = [F(0)] * 4
     origin = dot(K, position) % 1
+    vertices = {}
+    # Express each rational vertex as integer coordinates over one denominator.
+    for vertex in {tuple(v) for cycle in polygons.values() for v in cycle}:
+        denominator = math.lcm(*(x.denominator for x in vertex))
+        numerators = tuple(x.numerator * (denominator // x.denominator) for x in vertex)
+        vertices[vertex] = (numerators, denominator, origin + F(dot(K, numerators), denominator))
     published = []
-    for (peer, image), vertices in sorted(polygons.items()):
-        a = vertices[0]
-        for b, c in zip(vertices[1:-1], vertices[2:]):
-            weight = F(dot(a, cross(b, c)), 6)
+    for (peer, image), vertices_on_face in sorted(polygons.items()):
+        a = vertices_on_face[0]
+        numerators_a, denominator_a, phase_a = vertices[tuple(a)]
+        for b, c in zip(vertices_on_face[1:-1], vertices_on_face[2:]):
+            numerators_b, denominator_b, phase_b = vertices[tuple(b)]
+            numerators_c, denominator_c, phase_c = vertices[tuple(c)]
+            common = denominator_a * denominator_b * denominator_c
+            determinant = dot(numerators_a, cross(numerators_b, numerators_c))
+            weight = F(determinant, 6 * common)
             require(weight >= 0, "inward reference face")
             if not weight:
                 continue
-            phases = tuple(sorted([origin, *(origin + dot(K, v) for v in (a, b, c))]))
+            phases = tuple(sorted((origin, phase_a, phase_b, phase_c)))
             bounds = harmonic(phases)
             volume += weight
+            scale_a = denominator_b * denominator_c
+            scale_b = denominator_a * denominator_c
+            scale_c = denominator_a * denominator_b
             for k in range(3):
-                first[k] += weight * (a[k] + b[k] + c[k]) / 4
+                vertex_sum = (scale_a * numerators_a[k] + scale_b * numerators_b[k]
+                              + scale_c * numerators_c[k])
+                first[k] += F(weight.numerator * vertex_sum, 4 * common * weight.denominator)
             for k, value in enumerate(bounds):
                 weighted[k] += weight * value
-        published.append([peer, list(image), [list(map(float, v)) for v in vertices]])
+        published.append([peer, list(image), [list(map(float, v)) for v in vertices_on_face]])
     require(volume > 0, "nonpositive independent cell")
-    means = [outward(q / volume, bool(i % 2)) for i, q in enumerate(weighted)]
+    means = [outward_ratio(q.numerator * volume.denominator, q.denominator * volume.numerator, bool(i % 2))
+             for i, q in enumerate(weighted)]
     require(all(0 <= means[i + 1] - means[i] <= F(1, 1 << 94) for i in (0, 2)), "Fourier enclosure width")
     center = tuple(x / volume for x in first)
     row = dict(id=owner, position=list(map(float, position)), centroid_offset=list(map(float, center)),

@@ -15,6 +15,7 @@ static NEXT_EPOCH: AtomicU64 = AtomicU64::new(1);
 /// Hard bounds are rejections, never a change of the geometry problem.
 pub struct HalfSpaceOracle3;
 
+#[derive(Clone)]
 struct RawFace {
     owner: usize,
     plane: Plane,
@@ -465,7 +466,7 @@ fn validate_shared(
 
 const MAX_RAW_VERTICES: usize = 65536;
 
-#[derive(Default)]
+#[derive(Clone, Default)]
 struct OwnerAssembly {
     budget: Budget,
     cells: Vec<CellGeometry3>,

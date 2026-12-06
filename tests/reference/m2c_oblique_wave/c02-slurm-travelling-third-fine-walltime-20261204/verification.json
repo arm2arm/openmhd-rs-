@@ -1,0 +1,341 @@
+{
+  "captured_artifacts": {
+    "c02_fine_review_215_partial.json": {
+      "bytes": 290,
+      "sha256": "3d1957c919c211a117e01645ce1d0eacb3a4e9d97f3c7bcf1a924d36cc4a9acb"
+    },
+    "c02_fine_review_215_terminal.log": {
+      "bytes": 3976,
+      "sha256": "fa239184f5da90ff7f38b9b1ed4e7f6494c1e38408989403843bb5d1431e4479"
+    },
+    "c02_fine_review_recovery.sbatch": {
+      "bytes": 1756,
+      "sha256": "74a25fb2ec3fdd942de9b8465b6b9b6613942518b9390ef85b22470f4cd656e9"
+    },
+    "c02_fine_review_recovery_observation.json": {
+      "bytes": 7829,
+      "sha256": "6c53c473d4a167ff952a1ace7e2499db802360d1fb08284c2b7012bd433d4822"
+    },
+    "c02_fine_review_recovery_submit.log": {
+      "bytes": 44,
+      "sha256": "8009c09cf284f132a1dcccb595d44fa1d83d3e029895e5c5c0a12f28fe0ae472"
+    },
+    "inspect_c02_fine_partial.py": {
+      "bytes": 1995,
+      "sha256": "48417baa07877b8bced8f2913595113c68bdae892861f7e176ec2f3a2cfedb53"
+    },
+    "profile_c02_snapshot_sample.log": {
+      "bytes": 578,
+      "sha256": "d8c778cc6561d88a120122fcb02b22a1512beb3fe31563a12b1730ef82ead96f"
+    },
+    "profile_c02_snapshot_sample.py": {
+      "bytes": 4389,
+      "sha256": "2b34ea5ccff2998e557e476e6d5829f2ed414f1b89ada4e68afa601c26b1e9ef"
+    },
+    "stage_c02_fine_review_recovery_final.py": {
+      "bytes": 5981,
+      "sha256": "279ef2b07af39402c7008590d8390c23f1e4a9b418e93e90e768e0358e43f537"
+    }
+  },
+  "comparison_submission": {
+    "acknowledged": 491,
+    "command": [
+      "sbatch",
+      "--parsable",
+      "--partition=pilot",
+      "--nodelist=nnew001",
+      "--nodes=1",
+      "--ntasks=1",
+      "--no-requeue",
+      "--cpus-per-task=1",
+      "--mem=16G",
+      "--time=06:00:00",
+      "--dependency=afterok:490",
+      "--kill-on-invalid-dep=yes",
+      "--job-name=openmhd-c02-travelling-pair-recovery02",
+      "--output=<campaign>/c02-travelling-third-fine-pair-recovery02-newton/pair-%j.log",
+      "<campaign>/c02-travelling-third-fine-pair-recovery02-newton/compare.sbatch",
+      "<campaign>/c02-travelling-third-fine-pair-recovery02-newton"
+    ],
+    "manifest": {
+      "bytes": 237,
+      "sha256": "89b77b523dfb7952da0d996c05fd9fb5e4bbbd3371fe146d68d44791b6176198"
+    },
+    "receipt": {
+      "command.json": {
+        "bytes": 644,
+        "sha256": "8d9370cde857ddca9ea7ca802e9bb8cd93de563e41bf33a7d6d2fbce1872160f"
+      },
+      "job-id.txt": {
+        "bytes": 4,
+        "sha256": "76b9bf7abc6c828814d919b5d66d18fd2ba7c5821df8c1e9e968ba3ee10f03c7"
+      },
+      "returncode.txt": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout.txt": {
+        "bytes": 4,
+        "sha256": "76b9bf7abc6c828814d919b5d66d18fd2ba7c5821df8c1e9e968ba3ee10f03c7"
+      }
+    },
+    "verified_input_rows": [
+      "compare.py: OK",
+      "compare.sbatch: OK",
+      "release.json: OK"
+    ]
+  },
+  "disposition": "awaiting_complete_independent_review_and_refinement_comparison",
+  "node_scheduler": [
+    "State=MIXED+COMPLETING+DRAIN ThreadsPerCore=1 TmpDisk=0 Weight=1 Owner=N/A MCS_label=N/A",
+    "Reason=Kill task failed (JobId=455 StepId=0) [root@2026-12-04T18:03:13]"
+  ],
+  "observed_utc": "2026-12-04T18:31:19Z",
+  "original_comparison": {
+    "Dependency": "afterok:215(failed)",
+    "EndTime": "2026-12-04T19:29:17",
+    "ExitCode": "0:0",
+    "JobId": "361",
+    "JobName": "openmhd-c02-travelling-fine-pair",
+    "JobState": "CANCELLED",
+    "Partition": "pilot",
+    "Reason": "DependencyNeverSatisfied",
+    "ReqNodeList": "nnew001",
+    "ReqTRES": "cpu=1,mem=16G,node=1,billing=1",
+    "Requeue": "1",
+    "RunTime": "00:00:00",
+    "StartTime": "2026-12-04T19:29:17",
+    "TimeLimit": "06:00:00"
+  },
+  "original_input_manifest": {
+    "bytes": 3250,
+    "sha256": "f32c6e3e548e4e3fc104155ad3c6302b909c36a77f2b8bb6cd56a51a81a84621"
+  },
+  "original_native_gzip": {
+    "bytes": 1948898755,
+    "sha256": "c373cf5b250352d488a74a41be280a465dc74946edc3f5496edb398f2743e718"
+  },
+  "original_native_receipt": "6a0ad4ac-01ee-46cc-b13a-d0f11ac31b3d",
+  "original_review": {
+    "Dependency": "(null)",
+    "EndTime": "2026-12-04T19:29:14",
+    "ExitCode": "0:15",
+    "JobId": "215",
+    "JobName": "openmhd-c02-travelling-review",
+    "JobState": "TIMEOUT",
+    "Partition": "pilot",
+    "Reason": "TimeLimit",
+    "ReqNodeList": "nnew001",
+    "ReqTRES": "cpu=4,mem=16G,node=1,billing=4",
+    "Requeue": "1",
+    "RunTime": "04:00:01",
+    "StartTime": "2026-12-04T15:29:13",
+    "TimeLimit": "04:00:00"
+  },
+  "original_review_job": {
+    "bytes": 4899,
+    "sha256": "81d3e4d5b78b8c048de54d5cf9fd9e488c66b23a2ff35034bba040cda883fe6c"
+  },
+  "original_terminal_pin": {
+    "bytes": 1822,
+    "sha256": "58871986ea7e35e5539253651e0bc65d16659e0afbcdb50132aa0eb585bd0c37"
+  },
+  "recovery_comparison": {
+    "Dependency": "afterok:490(unfulfilled)",
+    "EndTime": "Unknown",
+    "ExitCode": "0:0",
+    "JobId": "491",
+    "JobName": "openmhd-c02-travelling-pair-recovery02",
+    "JobState": "PENDING",
+    "Partition": "pilot",
+    "Reason": "Dependency",
+    "ReqNodeList": "nnew001",
+    "ReqTRES": "cpu=1,mem=16G,node=1,billing=1",
+    "Requeue": "0",
+    "RunTime": "00:00:00",
+    "StartTime": "Unknown",
+    "TimeLimit": "06:00:00"
+  },
+  "recovery_release": {
+    "coarse": {
+      "checkpoint_sha256": "4b6b74dd8bad1336e66aa63a433ce764be6f9455df114584ec3a86404ea8c54b",
+      "native_sha256": "5735407b23b1c0af0b798f1cb2b369534bfb80725da7910dbed0f2ca6488b865",
+      "pair_records": {
+        "bytes": 319888145,
+        "initial_snapshot_sha256": "68da32e4f4d82c24947adea3ef4b69f5dec2e97b6303d241c15ec8f061a09c3b",
+        "native_sha256": "6cd14cb48c0e684a20daddd61068f55b130d387c04b81bde2bccec7b212b732e",
+        "schema": "m2c-checkpoint-pair-records-v1",
+        "sha256": "9d5424bb8316febd2b437db01d8983c23a878468d332aae5b581fa3e31ac4501"
+      },
+      "review_sha256": "aa642fe7ebd08bb69dcbb30272cc0390070a5f8fd1f6098fd4a55014246eaded",
+      "reviewer": "74c92ebb-c2ef-45d9-b247-5c569ec92a20",
+      "stdout_sha256": "6cd14cb48c0e684a20daddd61068f55b130d387c04b81bde2bccec7b212b732e",
+      "workflow": "a8ab395b-07f2-4538-9a5e-dac59ddf0522"
+    },
+    "coarse_manifest": {
+      "bytes": 3148,
+      "sha256": "88a961a3cad1ebe8cc0622466dc407c53ab92e93fc96abd082c6831006f195b3"
+    },
+    "fine_job": {
+      "bytes": 4899,
+      "sha256": "81d3e4d5b78b8c048de54d5cf9fd9e488c66b23a2ff35034bba040cda883fe6c"
+    },
+    "fine_manifest": {
+      "bytes": 3250,
+      "sha256": "f32c6e3e548e4e3fc104155ad3c6302b909c36a77f2b8bb6cd56a51a81a84621"
+    },
+    "fine_native": {
+      "bytes": 386156,
+      "sha256": "bf907e1bc3867861c364f3016e799d527581b444a341f8212eacf9eb344d8e5e"
+    },
+    "fine_review": 490,
+    "intervals": [
+      514,
+      1026
+    ],
+    "levels": [
+      9,
+      10
+    ],
+    "ticks": 1048576
+  },
+  "recovery_review": {
+    "Dependency": "(null)",
+    "EndTime": "Unknown",
+    "ExitCode": "0:0",
+    "JobId": "490",
+    "JobName": "openmhd-c02-travelling-review-recovery02",
+    "JobState": "PENDING",
+    "Partition": "pilot",
+    "Reason": "ReqNodeNotAvail,_May_be_reserved_for_other_job",
+    "ReqNodeList": "nnew001",
+    "ReqTRES": "cpu=4,mem=16G,node=1,billing=4",
+    "Requeue": "0",
+    "RunTime": "00:00:00",
+    "StartTime": "Unknown",
+    "TimeLimit": "06:00:00"
+  },
+  "retained_partial": {
+    "bytes": 584599894,
+    "has_complete_review": false,
+    "last_full_tick": 961536,
+    "observed_intervals": 941,
+    "scheduled_intervals": 1026,
+    "sha256": "348c33d211b51fcdaf0b635d382d05950a894181ff33c86af872e9d91da9394c",
+    "terminal_stream_observation": "gzip_eof",
+    "ticks": 1048576
+  },
+  "review_submission": {
+    "acknowledged": 490,
+    "command": [
+      "sbatch",
+      "--parsable",
+      "--partition=pilot",
+      "--nodelist=nnew001",
+      "--nodes=1",
+      "--ntasks=1",
+      "--no-requeue",
+      "--cpus-per-task=4",
+      "--mem=16G",
+      "--time=06:00:00",
+      "--job-name=openmhd-c02-travelling-review-recovery02",
+      "--output=<campaign>/c02-travelling-third-fine-recovery02-newton/review-%j.log",
+      "<campaign>/c02-travelling-third-fine-recovery02-newton/review.sbatch",
+      "<campaign>/c02-travelling-third-fine-recovery02-newton",
+      "<campaign>/c02-travelling-third-fine-newton"
+    ],
+    "manifest": {
+      "bytes": 575,
+      "sha256": "dcc07eaa487e4c60e96b6bfa0ea24075cd1fbb725e1103e2e8ca794d32a76fc2"
+    },
+    "receipt": {
+      "command.json": {
+        "bytes": 657,
+        "sha256": "6030157964d20d0b73a1f9a20eadd84e3e79e35b10b4df3c8924c7110c193d4a"
+      },
+      "job-id.txt": {
+        "bytes": 4,
+        "sha256": "dcf714b2ca422f1bffe3e1dee5ca3fc2416a7a9aa3abfc58e7aa74692a96f441"
+      },
+      "returncode.txt": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout.txt": {
+        "bytes": 4,
+        "sha256": "dcf714b2ca422f1bffe3e1dee5ca3fc2416a7a9aa3abfc58e7aa74692a96f441"
+      }
+    },
+    "verified_input_rows": [
+      "inputs.sha256: OK",
+      "job.json: OK",
+      "expected.json: OK",
+      "input/native.json: OK",
+      "review.sbatch: OK",
+      "original-terminal.txt: OK",
+      "original-partial.json: OK"
+    ]
+  },
+  "sampled_performance": {
+    "adopted_layout": "four_workers_per_snapshot",
+    "environment": "Newton login node, bounded six-interval replay",
+    "equality": {
+      "exact_sample_equality": true,
+      "intervals": 6
+    },
+    "initial_snapshot": {
+      "initial_seconds": 10.510990152019076
+    },
+    "paired_elapsed_seconds": [
+      {
+        "intervals": 6,
+        "label": "four_workers_per_snapshot",
+        "seconds": 65.83970981399762
+      },
+      {
+        "intervals": 6,
+        "label": "three_snapshots_and_main_validator",
+        "seconds": 82.18186509999214
+      }
+    ],
+    "relative_elapsed_change": 0.2482112289401397,
+    "sample": {
+      "parse_seconds": [
+        0.12688307603821158,
+        0.0740847010165453,
+        0.07282027101609856,
+        0.08945120900170878,
+        0.08218343299813569,
+        0.10124502098187804,
+        0.08120102202519774
+      ],
+      "prefix_last_tick": 6144,
+      "raw_prefix_bytes": 36147330,
+      "raw_prefix_sha256": "27be88dae9533a3e60b8db12801c7062cb77e2e520e72a9fb0a818bb298edd33"
+    }
+  },
+  "scheduler_timestamps_timezone": "Europe/Berlin",
+  "schema": "openmhd-c02-third-window-fine-review-recovery-v1",
+  "scope": {
+    "event_level": 10,
+    "mesh": "regular",
+    "motion": "deforming",
+    "n": 8,
+    "wave": "travelling",
+    "window": 3
+  },
+  "scratch_recovery": {
+    "numerical_reviewer": "original checked source and scientific inputs",
+    "output_publication": "hash-checked directory after independent review",
+    "time_limit_hours": 6,
+    "work_placement": "node-local scratch"
+  }
+}

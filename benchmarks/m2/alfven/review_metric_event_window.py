@@ -1,6 +1,9 @@
 """Reconstruct every step and compulsory face of a full regular-shear wave window."""
+from __future__ import annotations
+
 import argparse
 from collections import defaultdict
+from dataclasses import dataclass
 from fractions import Fraction
 import gzip
 import io
@@ -11,7 +14,7 @@ from pathlib import Path
 from evolution_inputs import catalog_rows, sha
 from jitter_geometry import PeriodicCover
 from oblique_wave import AMPLITUDE, END, GUIDE
-from review_evolution import RawLines, initial_scales, positions, snapshot, snapshot_header
+from review_evolution import RawLines, SnapshotMeasurement, initial_scales, measure_snapshots, positions, snapshot_header
 from review_initial import BUDGET_LIMIT, LOCAL_LIMIT, MEAN_LIMIT, maximum, number, require
 from review_metric_event_step import area, event_stage_pair, measure_ledger
 
@@ -80,29 +83,75 @@ def snapshot_bytes(stream, step, owners, physical_time):
     return header + b"".join(rows)
 
 
+@dataclass(frozen=True)
+class SnapshotRequest:
+    body: bytes
+    origin: dict
+    velocity: dict
+    step: int
+    time: float
+    parallel: int
+    baseline: list | None
+    scales: list | None
+    n: int
+    anchor: tuple | None
+
+
+def measure_snapshot_group(requests, workers):
+    """Rebuild identical exact geometry once and measure each native state separately."""
+    groups = []
+    results = [None] * len(requests)
+    for index, request in enumerate(requests):
+        stream = RawLines(io.BytesIO(request.body))
+        snapshot_header(stream.line(), request.step, len(request.origin), request.time)
+        start, winding, elapsed = (
+            (request.origin, None, Fraction(request.time)) if request.anchor is None else request.anchor
+        )
+        points, windings, totals = positions(stream, start, request.velocity, request.step, elapsed,
+                                            starting_winding=winding)
+        require(not stream.line(), "exact measured owner and winding inventory")
+        baseline, scales = request.baseline, request.scales
+        if baseline is None:
+            baseline, scales = totals, initial_scales(totals)
+        # Compare actual dyadics and the complete periodic chart. Every
+        # native stream still passes its own motion and state checks.
+        key = (request.n, request.origin, points, windings)
+        for geometry, members in groups:
+            if geometry == key:
+                break
+        else:
+            members = []
+            groups.append((key, members))
+        members.append((index, request, baseline, scales))
+
+    for (n, original, points, windings), members in groups:
+        geometry = PeriodicCover(n, points, original=original, winding=windings, dual_proposal=True)
+        areas = {}
+
+        def exact_face(key, vertices):
+            weight = area(vertices)
+            require(key not in areas and weight > 0 and math.isfinite(weight), "positive exact reference face area")
+            areas[key] = weight
+
+        measurements = [
+            SnapshotMeasurement(RawLines(io.BytesIO(request.body)), geometry, request.step, request.time,
+                                request.parallel, baseline, scales, (0., 0., 0.), None)
+            for _, request, baseline, scales in members
+        ]
+        reports = measure_snapshots(geometry, workers, measurements, observe_face=exact_face)
+        for (index, _, baseline, scales), measurement, report in zip(members, measurements, reports):
+            require(not measurement.stream.line() and len(areas) == report["faces"]
+                    and report["gas_budget"] <= BUDGET_LIMIT and report["scaled_mean_drift"] <= MEAN_LIMIT
+                    and min(report["minimum_pressure"], report["minimum_density"]) > 0,
+                    "independent window endpoint gates")
+            results[index] = (report, areas if len(members) == 1 else areas.copy(), baseline, scales)
+    return results
+
+
 def measure_snapshot(body, origin, velocity, step, physical_time, parallel, workers, baseline=None, scales=None,
                      *, n=8, anchor=None):
-    stream = RawLines(io.BytesIO(body))
-    snapshot_header(stream.line(), step, len(origin), physical_time)
-    start, winding, elapsed = (origin, None, Fraction(physical_time)) if anchor is None else anchor
-    points, windings, totals = positions(stream, start, velocity, step, elapsed, starting_winding=winding)
-    require(not stream.line(), "exact measured owner and winding inventory")
-    if baseline is None:
-        baseline, scales = totals, initial_scales(totals)
-    geometry = PeriodicCover(n, points, original=origin, winding=windings, dual_proposal=True)
-    stream = RawLines(io.BytesIO(body))
-    areas = {}
-
-    def exact_face(key, vertices):
-        weight = area(vertices)
-        require(key not in areas and weight > 0 and math.isfinite(weight), "positive exact reference face area")
-        areas[key] = weight
-
-    report = snapshot(stream, geometry, workers, step, physical_time, parallel, baseline, scales, observe_face=exact_face)
-    require(not stream.line() and len(areas) == report["faces"] and report["gas_budget"] <= BUDGET_LIMIT
-            and report["scaled_mean_drift"] <= MEAN_LIMIT
-            and min(report["minimum_pressure"], report["minimum_density"]) > 0, "independent window endpoint gates")
-    return report, areas, baseline, scales
+    request = SnapshotRequest(body, origin, velocity, step, physical_time, parallel, baseline, scales, n, anchor)
+    return measure_snapshot_group([request], workers)[0]
 
 
 def verify_ledger(rows, before, after, areas, dt, scales, stages, accepted, required_faces):

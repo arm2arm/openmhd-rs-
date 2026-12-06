@@ -1,0 +1,160 @@
+{
+  "backend": "Newton login short replay",
+  "baseline_commit": "689ee63731ad459e5e246726ee93015da9ff9c0a",
+  "controls": {
+    "log": {
+      "bytes": 5436,
+      "sha256": "323c2e79e0277eb2573adc7bcbfce11a48076b29c008485b45d67e4ee7365451"
+    },
+    "numpy": "1.23.5",
+    "passed": 46,
+    "python": "3.9.25",
+    "returncode": 0,
+    "scipy": "1.13.1",
+    "scipy_release": "https://pypi.org/project/scipy/1.13.1/",
+    "scipy_wheel": {
+      "bytes": 38612244,
+      "sha256": "637e98dcf185ba7f8e663e122ebf908c4702420477ae52a04f9908707456ba4d"
+    },
+    "source": {
+      "bytes": 6631,
+      "sha256": "7810127f34da80c9b57418ded5c98997c3e7fd6ddcc1e9982c1b79762aabc2db"
+    },
+    "staged_manifest": {
+      "bytes": 6496,
+      "sha256": "47d9f5c3352c40150dd0d0ec7f0e52979ed7b245f5050f90e5ab968c8d206bf9"
+    }
+  },
+  "first_test_bundle": {
+    "causes": [
+      "Two dual-proposal selectors required SciPy.",
+      "Two Slurm selectors used mixed-generation helper modules."
+    ],
+    "errors": 4,
+    "log": {
+      "bytes": 8532,
+      "sha256": "84b17d21ea80c1ae59c7413b5e96b043daaa320bdcf4ac9e3f5cbcbbfe940649"
+    },
+    "passed": 42,
+    "returncode": 1
+  },
+  "harmonic_bound_cells": 1024,
+  "harmonic_bounds_sha256": "23e58347090c123a73983224544e9d5db9f132e5c8e8c443b3b9429ba6c3efc5",
+  "ledger_error": 3.6584521055799755e-16,
+  "matched_replay_source": {
+    "bytes": 4610,
+    "sha256": "cf8fda2fa1f4a0046264f393c5836a60021cdf90ece15ebedfd869db78fa2cbf"
+  },
+  "medians_seconds": {
+    "baseline": 44.73714881751221,
+    "candidate": 28.727285698987544
+  },
+  "parent_sha256": "02b239cc27ba84b1c40fdf09244bec88983af8cd9f7bed8f76366621e043cf3a",
+  "profile": {
+    "bytes": 2712,
+    "sha256": "80da837d3f18dfaf106a788cd8cc9c818839c9eac1ef2b5fe4f05f23fe59a8ee"
+  },
+  "raw_trace_prefix": {
+    "bytes": 8487575,
+    "sha256": "8760a24bb696583312fa6de1e5aed45fd1b805efeff6a7a6cc81762cd0743f72"
+  },
+  "recorded_utc": "2026-12-05T18:18:30.752653+00:00",
+  "replay_inputs": {
+    "bytes": 1234,
+    "sha256": "27ab97d6bbd8a3437b781e8fd84430d1805de1a0b72eebf92369283be412172c"
+  },
+  "replayed_face_counts": [
+    3099,
+    3099
+  ],
+  "schema": "openmhd-c02-exact-outward-rounding-verification-v1",
+  "source_closure": {
+    "bytes": 4291,
+    "sha256": "1f457b14772a80836a6b4f7ad9629f5f28cee9923b5d1312bffa57327b366540"
+  },
+  "source_workflow": "slurm/492",
+  "trials": [
+    {
+      "arm": "baseline",
+      "cpu_affinity": [
+        0,
+        1
+      ],
+      "input": {
+        "bytes": 8487575,
+        "sha256": "8760a24bb696583312fa6de1e5aed45fd1b805efeff6a7a6cc81762cd0743f72"
+      },
+      "result_sha256": "3c6231595e8ec97c0f640be8c862f8681a6e98cf03f936c926d77c2c574e771d",
+      "rounded_bound_cells": 1024,
+      "seconds": 44.91878780903062,
+      "sources": {
+        "fourier_cell.py": "a792bd1b04bdc8ef1d268793356be439e883bc068179633bd0278bee779a35b7",
+        "initial_geometry.py": "d7e856e954b7d4a814e700fd2acf38c382d7688a2e461597280f23fabe12ba7d"
+      },
+      "workers": 2
+    },
+    {
+      "arm": "candidate",
+      "cpu_affinity": [
+        0,
+        1
+      ],
+      "input": {
+        "bytes": 8487575,
+        "sha256": "8760a24bb696583312fa6de1e5aed45fd1b805efeff6a7a6cc81762cd0743f72"
+      },
+      "result_sha256": "3c6231595e8ec97c0f640be8c862f8681a6e98cf03f936c926d77c2c574e771d",
+      "rounded_bound_cells": 1024,
+      "seconds": 28.732786523993127,
+      "sources": {
+        "fourier_cell.py": "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8",
+        "initial_geometry.py": "4d47bd3d1001abedaa5ac3cc7bf31152d1a74dcf884b62e28a60d190d2ed6aa5"
+      },
+      "workers": 2
+    },
+    {
+      "arm": "candidate",
+      "cpu_affinity": [
+        0,
+        1
+      ],
+      "input": {
+        "bytes": 8487575,
+        "sha256": "8760a24bb696583312fa6de1e5aed45fd1b805efeff6a7a6cc81762cd0743f72"
+      },
+      "result_sha256": "3c6231595e8ec97c0f640be8c862f8681a6e98cf03f936c926d77c2c574e771d",
+      "rounded_bound_cells": 1024,
+      "seconds": 28.72178487398196,
+      "sources": {
+        "fourier_cell.py": "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8",
+        "initial_geometry.py": "4d47bd3d1001abedaa5ac3cc7bf31152d1a74dcf884b62e28a60d190d2ed6aa5"
+      },
+      "workers": 2
+    },
+    {
+      "arm": "baseline",
+      "cpu_affinity": [
+        0,
+        1
+      ],
+      "input": {
+        "bytes": 8487575,
+        "sha256": "8760a24bb696583312fa6de1e5aed45fd1b805efeff6a7a6cc81762cd0743f72"
+      },
+      "result_sha256": "3c6231595e8ec97c0f640be8c862f8681a6e98cf03f936c926d77c2c574e771d",
+      "rounded_bound_cells": 1024,
+      "seconds": 44.555509825993795,
+      "sources": {
+        "fourier_cell.py": "a792bd1b04bdc8ef1d268793356be439e883bc068179633bd0278bee779a35b7",
+        "initial_geometry.py": "d7e856e954b7d4a814e700fd2acf38c382d7688a2e461597280f23fabe12ba7d"
+      },
+      "workers": 2
+    }
+  ],
+  "unchanged_result": {
+    "bytes": 1414559,
+    "sha256": "3c6231595e8ec97c0f640be8c862f8681a6e98cf03f936c926d77c2c574e771d"
+  },
+  "wall_reduction": 0.3578650750370944,
+  "whole_C02": false
+}

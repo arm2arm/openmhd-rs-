@@ -427,6 +427,68 @@ class WaveEvolutionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "contiguous reviewed checkpoint chain"):
             ladder(rows)
 
+    def test_slurm_checkpoint_ladder_retains_the_original_physical_gates(self):
+        rows, ids = linked_reports()
+        original = ladder(rows)
+        linked = rows[1]
+        linked["schema"] = "m2c-segmented-full-period-wave-v2"
+        middle, last = linked["segments"]
+        final = linked["assembled"]["segments"][-1]
+        cut = (final["first"] + final["last"]) // 2
+        checkpoint = dict(slurm=dict(array_id="228", task=0, job_id="229"),
+                          step=cut, bytes=4003, sha256="d"*64)
+        intermediate = dict(first=final["first"], last=cut, time=END*.75, parent="a"*64,
+                            finished=False, size=checkpoint["bytes"], digest=checkpoint["sha256"])
+        linked["assembled"]["segments"].insert(1, intermediate)
+        linked["assembled"]["part_count"] = 3
+        middle_slurm = dict(slurm=checkpoint["slurm"], request=dict(last["request"], steps=cut-final["first"]))
+        final["first"], final["parent"] = cut, checkpoint["sha256"]
+        final_slurm = dict(slurm=dict(array_id="231", task=0, job_id="232"),
+                           request=dict(last["request"], steps=final["last"]-cut, previous=checkpoint))
+        linked["segments"] = [middle, middle_slurm, final_slurm]
+        result = ladder(rows)
+        self.assertEqual(result["schema"], "m2c-full-period-wave-ladder-v3")
+        self.assertEqual(result["native_origins"][1], [ids[0], "slurm/229", "slurm/232"])
+        for key in ("checks", "finest_three_order", "B_L1_over_amplitude", "passed"):
+            self.assertEqual(result[key], original[key])
+        for profile in (COMPACT_MESH_SCALED_RESIDUAL, COMPACT_PROJECTED_INITIAL):
+            with self.subTest(profile=profile):
+                for row in rows:
+                    row["case"]["face_reconstruction"] = profile
+                resumed = ladder(rows)
+                self.assertEqual(resumed["face_reconstruction"], profile)
+                self.assertEqual(resumed["native_origins"], result["native_origins"])
+                self.assertEqual(resumed["checks"], original["checks"])
+        wrong = copy.deepcopy(checkpoint)
+        wrong["slurm"]["task"] = 1
+        final_slurm["request"]["previous"] = wrong
+        with self.assertRaisesRegex(ValueError, "contiguous reviewed checkpoint chain"):
+            ladder(rows)
+
+    def test_slurm_resume_uses_the_same_native_argv_as_a_reana_checkpoint(self):
+        from evolution_segments import invocation
+        from slurm_residual_segments import slurm_invocation
+
+        rows, _ = linked_reports()
+        case = dict(rows[1]["case"], seconds=1200, args=["evolve", "travelling", "catalog.txt", "4", "256"])
+        original = rows[1]["segments"][1]["request"]
+        previous = dict(original["previous"])
+        del previous["workflow"]
+        previous["slurm"] = dict(array_id="228", task=0, job_id="229")
+        request = dict(original, previous=previous)
+        for profile, mode in (
+                (COMPACT_RESIDUAL_CORRECTION, "resume-residual-segment-v1"),
+                (COMPACT_MESH_SCALED_RESIDUAL, "resume-mesh-scaled-residual-segment-v1"),
+                (COMPACT_PROJECTED_INITIAL, "resume-projected-initial-segment-v1")):
+            with self.subTest(profile=profile):
+                selected = dict(case, face_reconstruction=profile)
+                argv = slurm_invocation(selected, request)
+                self.assertEqual(argv[0], mode)
+                self.assertEqual(argv, invocation(selected, original))
+        previous["slurm"]["array_id"] = "0228"
+        with self.assertRaisesRegex(ValueError, "native Slurm task identity"):
+            slurm_invocation(case, request)
+
     def test_induction_profile_cannot_change_between_trace_and_case_or_ladder_levels(self):
         original = cube_stream()[0].encode("ascii")
         modified = original.replace(b"m2c-oblique-alfven-v1", b"m2c-oblique-alfven-" + LOW_DISSIPATION_POINT.encode(), 1)

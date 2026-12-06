@@ -7,6 +7,7 @@ mod motion;
 pub use motion::{KineticPeriodicIndex3, PeriodicFaceTopology3, PeriodicFaceWitness3};
 
 const MAX_CANDIDATE_IMAGES: usize = 65_536;
+const MAX_CACHED_OWNER_VERTICES: usize = 1024;
 
 enum CoverPhase {
     Anchored,
@@ -409,6 +410,7 @@ pub struct IndexedPeriodicFaces3 {
     width: [D; 3],
     length: f64,
     bins: PeriodicBins,
+    last_left_owner: Option<(usize, OwnerAssembly)>,
 }
 
 impl IndexedPeriodicFaces3 {
@@ -426,6 +428,7 @@ impl IndexedPeriodicFaces3 {
             width,
             length,
             bins,
+            last_left_owner: None,
         })
     }
 
@@ -442,6 +445,33 @@ impl IndexedPeriodicFaces3 {
     }
 
     pub fn positive_face(&self, key: FaceKey3) -> Result<bool> {
+        let owners = self.face_owners(key)?;
+        let mut piece = OwnerAssembly::default();
+        self.clipping(false).append_owner(owners.0, &mut piece)?;
+        self.finish_query(key, owners, piece)
+    }
+
+    /// Reuse the most recent left owner on this immutable cloud. Each query
+    /// starts with an independent copy of the exact clip and its work budgets.
+    pub fn positive_face_reusing_left(&mut self, key: FaceKey3) -> Result<bool> {
+        let owners = self.face_owners(key)?;
+        let left = owners.0;
+        if let Some((owner, piece)) = &self.last_left_owner {
+            if *owner == left {
+                return self.finish_query(key, owners, piece.clone());
+            }
+        }
+
+        self.last_left_owner = None;
+        let mut piece = OwnerAssembly::default();
+        self.clipping(false).append_owner(left, &mut piece)?;
+        if piece.retained_vertices <= MAX_CACHED_OWNER_VERTICES {
+            self.last_left_owner = Some((left, piece.clone()));
+        }
+        self.finish_query(key, owners, piece)
+    }
+
+    fn face_owners(&self, key: FaceKey3) -> Result<(usize, usize)> {
         let FaceKey3::Interior { lo, hi, .. } = key else {
             return Err(GeometryError3::InvalidDomain);
         };
@@ -450,12 +480,17 @@ impl IndexedPeriodicFaces3 {
                 .binary_search_by_key(&id, |site| site.id)
                 .map_err(|_| GeometryError3::InvalidTopology("indexed face owner is absent"))
         };
-        let (left, right) = (owner(lo)?, owner(hi)?);
-        let work = self.clipping(false);
-        let mut piece = OwnerAssembly::default();
-        work.append_owner(left, &mut piece)?;
+        Ok((owner(lo)?, owner(hi)?))
+    }
+
+    fn finish_query(
+        &self,
+        key: FaceKey3,
+        (left, right): (usize, usize),
+        mut piece: OwnerAssembly,
+    ) -> Result<bool> {
         if left != right {
-            work.append_owner(right, &mut piece)?;
+            self.clipping(false).append_owner(right, &mut piece)?;
         }
         let Some(sides) = piece.raw.remove(&key) else {
             return Ok(false);
@@ -647,18 +682,27 @@ mod tests {
         sites[7].winding = Image3([-2, 1, 0]);
         for cloud in [&sites[..1], &sites[..]] {
             let reference = HalfSpaceOracle3::build(domain, cloud).unwrap();
-            let candidate = IndexedPeriodicFaces3::new(domain, cloud).unwrap();
+            let mut candidate = IndexedPeriodicFaces3::new(domain, cloud).unwrap();
             for face in reference.faces() {
                 assert!(candidate.positive_face(face.key).unwrap());
+                assert!(candidate.positive_face_reusing_left(face.key).unwrap());
+                assert!(candidate.positive_face_reusing_left(face.key).unwrap());
             }
-            assert!(
-                !candidate
-                    .positive_face(FaceKey3::Interior {
-                        lo: cloud[0].id,
-                        hi: cloud[0].id,
-                        hi_image: Image3([7, 0, 0]),
-                    })
-                    .unwrap()
+            let absent = FaceKey3::Interior {
+                lo: cloud[0].id,
+                hi: cloud[0].id,
+                hi_image: Image3([7, 0, 0]),
+            };
+            assert!(!candidate.positive_face(absent).unwrap());
+            assert!(!candidate.positive_face_reusing_left(absent).unwrap());
+            let unknown = FaceKey3::Interior {
+                lo: cloud[0].id,
+                hi: CellId::new(EntityId::new(4, 8)),
+                hi_image: Image3::ZERO,
+            };
+            assert_eq!(
+                candidate.positive_face_reusing_left(unknown),
+                candidate.positive_face(unknown)
             );
         }
     }

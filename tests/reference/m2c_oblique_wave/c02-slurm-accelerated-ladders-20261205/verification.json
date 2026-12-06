@@ -1,0 +1,340 @@
+{
+  "full_period_passed": false,
+  "next_window_pairs": {
+    "count_source": "each sealed native review and its recorded event clock",
+    "proof": {
+      "batch": {
+        "bytes": 446,
+        "sha256": "afea7b0bdd9cab82b484efec31188eef0dd1417b12b23aa2cfa5508519a96edd"
+      },
+      "full_replay": {
+        "bytes": 24277,
+        "sha256": "857c1867368d55c2c8c6e6c27852a7a027b9af9f638786892914cafcfdea63d0"
+      },
+      "manifest": {
+        "bytes": 2642,
+        "sha256": "e5945fc589cbf78900e9637cedf653ef5c14b2aa0fc394e6d3d91bf2f6fe5747"
+      },
+      "preflight": {
+        "foreign_workflow_rejected": true,
+        "known_comparison": "547",
+        "native_executed": false,
+        "original": [
+          "492",
+          "545"
+        ],
+        "passing": true,
+        "schedule_counts": [
+          258,
+          514
+        ]
+      },
+      "source": {
+        "bytes": 4544,
+        "sha256": "74bb66cdcd00fff664f8698c22b80d9690d0071c763474a8d42a10a2639cc150"
+      }
+    },
+    "source_campaigns": {
+      "standing": {
+        "directory": "c02-standing-fifth-fast-ladder-20261205-a02",
+        "manifest": {
+          "bytes": 3557,
+          "sha256": "0d58cb56fd62b4ff4141dd766ae18849ce5016938aaa2a96263e0a0299c79211"
+        },
+        "parent_pairs": [
+          "547",
+          "588"
+        ],
+        "replaced": {
+          "8-9": "593",
+          "9-10": "594"
+        },
+        "wave": "standing",
+        "window": 5,
+        "windows": {
+          "10": "592",
+          "8": "590",
+          "9": "591"
+        }
+      },
+      "travelling": {
+        "directory": "c02-travelling-fourth-controller-20261205",
+        "manifest": {
+          "bytes": 5712,
+          "sha256": "122faed8e819f9d4db38914842728ba765ed44553cd346ea38518df0c9282ad7"
+        },
+        "parent_pairs": [
+          "198",
+          "491"
+        ],
+        "replaced": {
+          "8-9": "585",
+          "9-10": "586"
+        },
+        "wave": "travelling",
+        "window": 4,
+        "windows": {
+          "10": "584",
+          "8": "582",
+          "9": "583"
+        }
+      }
+    },
+    "submission": {
+      "jobs": {
+        "standing-8-9": "595",
+        "standing-9-10": "596",
+        "travelling-8-9": "597",
+        "travelling-9-10": "598"
+      },
+      "native_resubmitted": false,
+      "released": true,
+      "verified": {
+        "standing-8-9": {
+          "dependency": "afterok:590(unfulfilled),afterok:591(unfulfilled)",
+          "job": "595",
+          "native_jobs": [
+            "590",
+            "591"
+          ],
+          "original_runtime": "00:00:00",
+          "original_state": "CANCELLED",
+          "previous": "593"
+        },
+        "standing-9-10": {
+          "dependency": "afterok:591(unfulfilled),afterok:592(unfulfilled)",
+          "job": "596",
+          "native_jobs": [
+            "591",
+            "592"
+          ],
+          "original_runtime": "00:00:00",
+          "original_state": "CANCELLED",
+          "previous": "594"
+        },
+        "travelling-8-9": {
+          "dependency": "afterok:582(unfulfilled),afterok:583(unfulfilled)",
+          "job": "597",
+          "native_jobs": [
+            "582",
+            "583"
+          ],
+          "original_runtime": "00:00:00",
+          "original_state": "CANCELLED",
+          "previous": "585"
+        },
+        "travelling-9-10": {
+          "dependency": "afterok:583(unfulfilled),afterok:584(unfulfilled)",
+          "job": "598",
+          "native_jobs": [
+            "583",
+            "584"
+          ],
+          "original_runtime": "00:00:00",
+          "original_state": "CANCELLED",
+          "previous": "586"
+        }
+      }
+    }
+  },
+  "schema": "openmhd-c02-slurm-accelerated-ladders-v1",
+  "standing_fifth_ladder": {
+    "active_pairs": {
+      "8-9": "595",
+      "9-10": "596"
+    },
+    "native_threads": 4,
+    "preparation_attempt_01": {
+      "log": {
+        "bytes": 1433,
+        "sha256": "e1dbc8fb3dd010d24037252584535b061278a66dae2284f6d39fe85a7926a898"
+      },
+      "passed": false,
+      "reason": "the generated input manifest listed itself",
+      "submitted_jobs": 0
+    },
+    "proof": {
+      "batch": {
+        "bytes": 743,
+        "sha256": "a233b726ea10afc029eac60e88231eb9a3b49a9bffa387c19231573fa25038a9"
+      },
+      "full_replay": {
+        "bytes": 24277,
+        "sha256": "857c1867368d55c2c8c6e6c27852a7a027b9af9f638786892914cafcfdea63d0"
+      },
+      "manifest": {
+        "bytes": 3557,
+        "sha256": "0d58cb56fd62b4ff4141dd766ae18849ce5016938aaa2a96263e0a0299c79211"
+      },
+      "preflight": {
+        "levels": [
+          8,
+          9,
+          10
+        ],
+        "lower_job": "547",
+        "lower_report": {
+          "bytes": 24121,
+          "sha256": "334a426bfa30c75282140a5f7a682dc472fc0b6eb169b4b294176c23fb2ae2f4"
+        },
+        "prepared": false,
+        "upper_ready": false
+      },
+      "prior_plan": {
+        "bytes": 237,
+        "sha256": "2e996cac3a96d01892b98a8ade9d0b99f5035347d524835bb14f446907852024"
+      },
+      "reducer": {
+        "bytes": 19643,
+        "sha256": "380b509fc8f5e487a16bfbe13fdb79f889e6fd3aa6c3945938cfa7c5b4006ec5"
+      },
+      "runner": {
+        "bytes": 6082,
+        "sha256": "16f7d1d6c01d6e63948391c5064c252234f8cda3d0a30324cd97f9b5516972d5"
+      }
+    },
+    "review_workers": 8,
+    "submission": {
+      "active_parent": "546",
+      "completed_comparison": "547",
+      "jobs": {
+        "gate": "589",
+        "pair-8-9": "593",
+        "pair-9-10": "594",
+        "prior-9-10": "588",
+        "window-10": "592",
+        "window-8": "590",
+        "window-9": "591"
+      },
+      "native_started": false,
+      "released": true,
+      "retired": [
+        {
+          "job": "579",
+          "seconds": 0,
+          "state": "CANCELLED"
+        },
+        {
+          "job": "548",
+          "seconds": 0,
+          "state": "CANCELLED"
+        }
+      ],
+      "verified": {
+        "gate": {
+          "Dependency": "afterok:588(unfulfilled)",
+          "JobId": "589",
+          "JobName": "openmhd-c02-standing-fast-gate",
+          "JobState": "PENDING",
+          "MinMemoryNode": "2G",
+          "NumCPUs": "1",
+          "TimeLimit": "00:20:00"
+        },
+        "pair-8-9": {
+          "Dependency": "afterok:590(unfulfilled),afterok:591(unfulfilled)",
+          "JobId": "593",
+          "JobName": "openmhd-c02-standing-fast-pair-8-9",
+          "JobState": "PENDING",
+          "MinMemoryNode": "16G",
+          "NumCPUs": "1",
+          "TimeLimit": "06:00:00"
+        },
+        "pair-9-10": {
+          "Dependency": "afterok:591(unfulfilled),afterok:592(unfulfilled)",
+          "JobId": "594",
+          "JobName": "openmhd-c02-standing-fast-pair-9-10",
+          "JobState": "PENDING",
+          "MinMemoryNode": "16G",
+          "NumCPUs": "1",
+          "TimeLimit": "06:00:00"
+        },
+        "prior-9-10": {
+          "Dependency": "afterok:546(unfulfilled)",
+          "JobId": "588",
+          "JobName": "openmhd-c02-standing-fast-prior-9-10",
+          "JobState": "PENDING",
+          "MinMemoryNode": "16G",
+          "NumCPUs": "1",
+          "TimeLimit": "06:00:00"
+        },
+        "window-10": {
+          "Dependency": "afterok:589(unfulfilled)",
+          "JobId": "592",
+          "JobName": "openmhd-c02-standing-fast-window-10",
+          "JobState": "PENDING",
+          "MinMemoryNode": "16G",
+          "NumCPUs": "8",
+          "TimeLimit": "08:30:00"
+        },
+        "window-8": {
+          "Dependency": "afterok:589(unfulfilled)",
+          "JobId": "590",
+          "JobName": "openmhd-c02-standing-fast-window-8",
+          "JobState": "PENDING",
+          "MinMemoryNode": "16G",
+          "NumCPUs": "8",
+          "TimeLimit": "08:30:00"
+        },
+        "window-9": {
+          "Dependency": "afterok:589(unfulfilled)",
+          "JobId": "591",
+          "JobName": "openmhd-c02-standing-fast-window-9",
+          "JobState": "PENDING",
+          "MinMemoryNode": "16G",
+          "NumCPUs": "8",
+          "TimeLimit": "08:30:00"
+        }
+      }
+    }
+  },
+  "standing_fourth_lower": {
+    "bodies": {
+      "8-9-547.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "8-9-comparison.json": {
+        "bytes": 24121,
+        "sha256": "334a426bfa30c75282140a5f7a682dc472fc0b6eb169b4b294176c23fb2ae2f4"
+      },
+      "8-9.json": {
+        "bytes": 839,
+        "sha256": "60dfd97809c9efb020e9971eabf3fd5445cd70d14bc0950ff27b259b64fa50ea"
+      },
+      "inputs.sha256": {
+        "bytes": 330,
+        "sha256": "cc4134fa1cbeb1c2d5123375b09a07f4c314548492e038781dbfdfa207b9b841"
+      }
+    },
+    "counts": {
+      "coarse_only": 435,
+      "face_bins": 1594179,
+      "fine_only": 408
+    },
+    "intervals": [
+      258,
+      514
+    ],
+    "job": "547",
+    "legacy_manifest": {
+      "bytes": 330,
+      "sha256": "cc4134fa1cbeb1c2d5123375b09a07f4c314548492e038781dbfdfa207b9b841"
+    },
+    "levels": [
+      8,
+      9
+    ],
+    "measured": {
+      "absolute_net_with_clock_upper": 7.7164569590401e-09,
+      "signed_with_clock_upper": 7.716456959133633e-09
+    },
+    "passed": true,
+    "scheduler": {
+      "exit_code": "0:0",
+      "run_seconds": 1846,
+      "state": "COMPLETED"
+    },
+    "whole_C02": false
+  },
+  "whole_C02": false
+}

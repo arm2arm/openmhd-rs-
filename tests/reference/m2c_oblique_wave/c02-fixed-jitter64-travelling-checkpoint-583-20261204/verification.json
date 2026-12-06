@@ -1,0 +1,75 @@
+{
+  "checkpoint_format": 5562582376078376968,
+  "checkpoint_step": 583,
+  "controller_retained": false,
+  "end_time": "0x1.37a06962ef90ap-3",
+  "files": {
+    "allocation.log": {
+      "bytes": 785,
+      "sha256": "ae6b9eabb96d5eede7c3b74f7264ad467d81207296817d7917a1a7bca7e545e0"
+    },
+    "case.json": {
+      "bytes": 928,
+      "sha256": "8c80470ac44b33e84fa05390119e22463dfbc1301a6d18aa3a676b7208f0e01a"
+    },
+    "checkpoint.bin": {
+      "bytes": 41943591,
+      "sha256": "96be6fb1573c801b8ac91a1bef1a303689383e4b76d310fc830cb3e86e868693"
+    },
+    "expected.json": {
+      "bytes": 1764,
+      "sha256": "5a69bcb21bb9efff2c17aaf8ee64cfe02651f8b50964defad0daa2742218c8f1"
+    },
+    "input-manifest.txt": {
+      "bytes": 2707,
+      "sha256": "37941368ffbca97ca35e8a3faf8a61a462865b61fd7f58f15f68075ccfa82982"
+    },
+    "linked.txt": {
+      "bytes": 420,
+      "sha256": "cc71fcba6b64719d78eeb90139f01b69742f8a4387ef72654623656d4d8dfd13"
+    },
+    "segment.json": {
+      "bytes": 237,
+      "sha256": "1e8e8791b6b923869ebb9fe43959cbce619984fb049692a3b193303dd0f6c3ac"
+    },
+    "stderr.txt": {
+      "bytes": 301,
+      "sha256": "c48299b69bc3cbad22c62f5db9e57e378f7f3bc1585f5e6a6b1f59b767cb447c"
+    },
+    "stdout.raw": {
+      "bytes": 158630,
+      "sha256": "5518cd7fc019e8e1063afef3103ce76e753fc51beea0bd84bd1191eb4981daab"
+    },
+    "submission-intent.json": {
+      "bytes": 666,
+      "sha256": "3218ce061b4f0d31ed2d97140800e7a5c258e5f8e41066f74264e30375bddfad"
+    },
+    "submission.json": {
+      "bytes": 59,
+      "sha256": "d347fd364ed0fed850691c51bc0ccd17320da1c88645570862ef68a812901a55"
+    },
+    "verified.json": {
+      "bytes": 2364,
+      "sha256": "b2b28ec7a32e5ecc7ce5a4a6054bd6ff6e25e0fe88b465a066b777f60069dd43"
+    }
+  },
+  "job": 365,
+  "mesh": "jitter",
+  "motion": "fixed",
+  "n": 64,
+  "native_closed": true,
+  "observed_utc": "2026-12-04T19:05:40.416643+00:00",
+  "old_array": 365,
+  "old_task": 1,
+  "previous_step": 438,
+  "scheduler_state": null,
+  "schema": "openmhd-c02-fixed-jitter-travelling-newton-checkpoint-v1",
+  "seconds": 12594.433398914,
+  "seconds_per_step": 86.85816137182069,
+  "steps": 145,
+  "storage_mount": "/lnnew26",
+  "threads": 8,
+  "wave": "travelling",
+  "whole_C02": false,
+  "whole_period_finished": false
+}

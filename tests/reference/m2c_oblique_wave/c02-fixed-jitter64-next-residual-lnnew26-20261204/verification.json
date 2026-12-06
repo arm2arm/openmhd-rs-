@@ -1,0 +1,132 @@
+{
+  "budget_per_task": {
+    "cpus": 8,
+    "maximum_accepted_steps": 256,
+    "memory_gib": 32,
+    "native_seconds": 42000,
+    "slurm_seconds": 43200
+  },
+  "compute_preflight": {
+    "bytes": 2933,
+    "sha256": "87091c5e87f5b9dd5ab230a9bb89ef554174c3f677d83aa86a1ad25f8308fc33"
+  },
+  "full_period_stitch_control": {
+    "accepted_steps": 128,
+    "bytes": 6592415,
+    "counts": {
+      "CELL": 1024,
+      "END_SNAPSHOT": 2,
+      "FACE_RECONSTRUCTION": 128,
+      "POLYGON": 16252,
+      "SNAPSHOT": 2,
+      "STAGE": 256,
+      "m2c-oblique-alfven-compact-cell-averages-residual-correction-v1": 1
+    },
+    "executed_native": false,
+    "final_checkpoint": "956d9548face7613af951e93c60f89241e3995799d63bb58a721cfb5040c1090",
+    "final_time": 0.2672612419124244,
+    "passed": true,
+    "sha256": "b88801358d55ad428d75256bac6ac9752e90ab22c296147882cc98cdda8d8290"
+  },
+  "inputs": {
+    "bytes": 4584,
+    "sha256": "7fc5e3ab5b80f55011895b07f5a61f742af825472b28442b9f01179867ec6e15"
+  },
+  "intent": {
+    "bytes": 2007,
+    "sha256": "a4ff5747878ecf0666e271fb5d0df0055957de971025779425699bbf04bbb3d2"
+  },
+  "job": {
+    "JobId": "493",
+    "JobName": "openmhd-c02-jitter64-fixed-resume-7fc5e3",
+    "JobState": "PENDING",
+    "NumCPUs": "8",
+    "Reason": "ReqNodeNotAvail,_May_be_reserved_for_other_job",
+    "TimeLimit": "12:00:00"
+  },
+  "parent_checks": {
+    "bytes": 854,
+    "sha256": "c8ac531da29473b11b637bd52740ded166d5235e276336543b007801d87c66c2"
+  },
+  "parents": [
+    {
+      "accepted": 145,
+      "previous": {
+        "bytes": 26012256,
+        "sha256": "4f55da7c83ba75c75fa9385f5ecbb4a0e3fb0f7acb2f3de4ba3188a0fde5cbed"
+      },
+      "step": 589,
+      "trace": {
+        "bytes": 158340,
+        "sha256": "25d818b66e8b9e22a6c14d1b5ce6f1385adc24e66eae7ee3ef847a1f1c53d925"
+      },
+      "wave": "standing"
+    },
+    {
+      "accepted": 145,
+      "previous": {
+        "bytes": 26100823,
+        "sha256": "c23b0a5b7eafefbde07584117c411ebb050c5c011024ffcaecd6df2555b40505"
+      },
+      "step": 583,
+      "trace": {
+        "bytes": 158630,
+        "sha256": "5518cd7fc019e8e1063afef3103ce76e753fc51beea0bd84bd1191eb4981daab"
+      },
+      "wave": "travelling"
+    }
+  ],
+  "schema": "openmhd-c02-slurm-residual-continuation-release-v1",
+  "source": "912b43db16c4ff575d50eb6a126cb39b7c59c0d3",
+  "storage_mount": "/lnnew26",
+  "submission": {
+    "bytes": 59,
+    "sha256": "9cfe32319968a1accb6073e39bb82e8b12e84caccab20317c9a84eb98acd0672"
+  },
+  "submitted_utc": "2026-12-04T19:15:54.859572+00:00",
+  "tasks": [
+    {
+      "checkpoint": {
+        "bytes": 41943591,
+        "sha256": "d0b09eed76b6aa0833c6fdbfdb657f2290973e2df7fa09cfba2dc79fec834bab",
+        "slurm": {
+          "array_id": "365",
+          "job_id": "412",
+          "task": 0
+        },
+        "step": 589
+      },
+      "preflight": {
+        "bytes": 1525,
+        "sha256": "53ce443e8c13f1c0c1ad70129cd3fec85c12a71d5d2294655d1b85166a8c9631"
+      },
+      "steps": 256,
+      "task": 0,
+      "wave": "standing"
+    },
+    {
+      "checkpoint": {
+        "bytes": 41943591,
+        "sha256": "96be6fb1573c801b8ac91a1bef1a303689383e4b76d310fc830cb3e86e868693",
+        "slurm": {
+          "array_id": "365",
+          "job_id": "365",
+          "task": 1
+        },
+        "step": 583
+      },
+      "preflight": {
+        "bytes": 1531,
+        "sha256": "68ea92cb82064b8d66d5f3bedd072abb84cce6f7170ced78e1efbf3caa9cd637"
+      },
+      "steps": 256,
+      "task": 1,
+      "wave": "travelling"
+    }
+  ],
+  "upload": {
+    "bytes": 1266,
+    "sha256": "9c085da40910e70ca4e08e8fb45c9811976650b11185fda33a11020f4217ac66"
+  },
+  "whole_C02": false
+}

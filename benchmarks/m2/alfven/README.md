@@ -774,6 +774,16 @@ registered finest-grid limit of 2%. The independent four-grid reducer
 measured a finest-three order of 1.560 (standard error 0.415) against the
 minimum order of 1.8. [Native run and independent endpoint review](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/standing-n64/verification.json) · [Standing-wave ladder decision](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/regular-fixed-standing-ladder/verification.json)
 
+The separately named mesh-scaled residual correction passed the
+regular fixed standing-wave ladder at the same cap $T/(16N)$. The
+four magnetic errors normalized by the wave amplitude were 50.36%,
+16.99%, 2.223% and 0.2318%. The finest-three order was 3.098 against
+1.8, and the finest error was below 2%. All four periods passed the
+positivity, projection, geometric and material checks and recorded
+zero endpoint mean-field drift. Newton jobs 537, 538 and 561 produced
+the finest native result, independent review and ladder reduction.
+[Original ladder, source identities and endpoint measurements](../../../tests/reference/m2c_oblique_wave/c02-slurm-regular-standing-ladder-20261205/verification.json)
+
 A read-only harmonic reduction of the four original standing-wave
 trajectories measured magnetic amplitude ratios of 0.96795 at $32^3$
 and 0.99231 at $64^3$. The phase lag changed from 0.02059 to 0.01975
@@ -1090,6 +1100,62 @@ digests were independently verified against the receipts. Full-period
 integration continues from these checkpoints before the endpoint accuracy review.
 [First checkpoint and timing evidence](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-first-checkpoints-20261204/verification.json)
 
+Newton job 412 continued the fixed jittered standing wave from step 444
+through step 589 with eight threads. Its native run took 3 hours 26 minutes,
+or 85.33 seconds per accepted step across this interval. The acquired
+trace, parent linkage and sealed checkpoint were verified on the alternate
+shared volume. The full-period endpoint comparison remains open.
+[Acquired traces, timing and restart identity](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-standing-checkpoint-589-20261204/verification.json)
+
+The travelling task closed its next checkpoint after 145 steps, from
+step 438 to 583. Its native run averaged 86.86 seconds per step with
+eight threads. The raw trace and sealed checkpoint verified on the
+alternate volume. The controller had aged out the task record by
+collection time. [Travelling restart and native output evidence](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-travelling-checkpoint-583-20261204/verification.json)
+
+Newton array 493 resumes these two fixed jittered waves from steps 589
+and 583. Each task allows up to 256 accepted steps on eight cores with
+32 GiB and a 12-hour Slurm limit. Both parent traces passed the stage-clock
+reader, and the compute-host preflights verified the original executable
+and loader. The shared reader also reproduced all 6,592,415 bytes of an
+archived 128-step period. The two native continuations write to node-local
+scratch and publish their checked outputs to the staged volume.
+[Continuation cases, preflights and Slurm submission](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-next-residual-lnnew26-20261204/verification.json)
+
+Both array 493 tasks exited before evolution because the scratch copy
+omitted three files listed in the input manifest. The launcher now copies
+every shared manifest member and the selected case, then checks the
+copied bytes. Both scratch preflights reproduced their original case,
+parent checkpoint and dynamic library selections before native execution.
+Array 542 queues the same two continuations from steps 589 and 583.
+[Original failures, scratch preflights and replacement array](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-scratch-recovery-20261205/verification.json).
+
+Both tasks in array 542 exited at scratch input verification. The
+submission reused the original working directory, which made Slurm
+resolve the relative worker filename to the original script. Array 558
+specifies the corrected worker, its working directory and its log
+destination explicitly. The submitter verified the script stored by
+Slurm byte for byte before releasing the held array. Both cases retain
+the same scientific inputs and checkpoints.
+[Failed launch evidence and verified replacement](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-batch-binding-20261205/verification.json) · [Bound submission](submit_slurm_residual_array.py)
+
+Each task now has a dependent continuation controller. Standing
+controller 609 depends on successful task `558_0`, and travelling
+controller 610 depends on `558_1`. The controller checks the original
+worker's exit receipt and file hashes, replays its accepted stage
+clock and links the sealed checkpoint. If the wave still has time
+remaining, it runs the original program and loader preflight and
+releases one new allocation for that task. The allocation retains
+eight CPUs, 32 GiB and the original 12-hour limit.
+
+Both archived parents at steps 589 and 583 passed the preparation and
+loader preflights. The checks reproduced the original resume requests,
+rejected a changed parent digest and rejected an out-of-array task.
+The first check exposed a duplicate hold-flag constraint in the
+submitter. The final controller accepts the original held receipt and
+places one hold flag in the submitted successor command.
+[Preflight and original dependency receipts](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-after558-20261206/verification.json) · [Continuation controller](advance_slurm_residual_segment.py)
+
 ![Measured magnetic error and phase lag for oblique Alfvén waves on fixed 3D meshes](../../../docs/images/m2c_moving/fixed-wave-residual-correction.png)
 
 The figure uses the archived numerical reports and harmonic fits.
@@ -1218,6 +1284,34 @@ REANA controls passed, including a replay of the report from the actual
 128-step period across two workflows.
 [Ladder controls and the original chain replay](../../../tests/reference/m2c_oblique_wave/c02-checkpoint-ladder-reader-20261203/verification.json)
 
+A mixed REANA and Slurm review now follows the same checkpoint chain.
+Pass the original workflow directories and the Newton case directories in
+order to `review_residual_segments.py`, with `--slurm-from` set to the
+zero-based index of the first Slurm case. The review verifies the Slurm
+submission, staged inputs, executable, runtime libraries and native output
+receipts. Each accepted checkpoint retains its producer's workflow or job
+identity. The spatial reducer applies the same convergence and error limits
+to the resulting period.
+
+On Newton, the original 47-step REANA segment and the 81-step Slurm
+continuation reproduced all 6,592,415 bytes of the $8^3$ travelling wave.
+Using the same reader and allocation, the mixed and REANA-only chains
+produced identical physical measurements and passed all six checks. One
+stage mean-field diagnostic differed from the archived REANA report by
+one binary64 ULP. The initial import failure, cross-platform comparison
+and five passing reader controls are recorded with the matched result.
+[Mixed-scheduler review and original receipts](../../../tests/reference/m2c_oblique_wave/c02-slurm-mixed-period-20261204/verification.json)
+
+Both fixed jittered $64^3$ two-step restart checks finished on Newton
+with eight threads each. They reproduced the original REANA stage and
+face-reconstruction traces byte for byte and wrote hash-verified Slurm
+checkpoints. The earlier attempts reached the 1,800-second child timeout
+before writing a stage trace. With the child limit increased to 7,200
+seconds, the same checks completed in 1,866 and 1,869 seconds. Slurm
+released the two 145-step continuations after both short checks passed.
+Full-period accuracy requires the independent review.
+[Restart inputs, traces and checkpoint hashes](../../../tests/reference/m2c_oblique_wave/c02-slurm-jitter64-restart-20261204.json)
+
 ### Short runs for thread and resource calibration
 
 The coupled stages compute cell fits, gradients, limited traces and face
@@ -1307,6 +1401,29 @@ initial state. The original review workflows stopped on a missing archive
 manifest. Both independent reviews passed after receiving that manifest
 with the same probe outputs.
 [Measured terms, input identities and review receipts](../../../tests/reference/m2c_oblique_wave/c02-compact-residual-donor-20261203/verification.json)
+
+The regular standing ladder's mesh-scaled screen was also checked at
+$t=0$ on the same fixed and rigid jittered $16^3$ catalogs. Both screens
+used one binary and reproduced all 4,096 initial records, geometry
+rates, raw transport rates and finite-volume target words within each
+pair. Comparison with the earlier executable found identical initial
+geometry and a maximum magnetic word difference of $1.11\times10^{-16}$.
+
+| Motion | Residual screen | Amplitude rate | Phase-rate error | Off-mode RMS rate |
+| --- | --- | ---: | ---: | ---: |
+| Fixed | Original | 0.9491 | 13.3685 | 1.8774 |
+| Fixed | Mesh-scaled | 1.0661 | 13.4897 | 3.5115 |
+| Rigid | Original | −1.9464 | 13.0773 | 3.3605 |
+| Rigid | Mesh-scaled | −1.7923 | 13.2246 | 6.3613 |
+
+The analytic phase rates are zero in the fixed case and $3\pi$ in the
+rigid case. The finite-volume target's phase-rate errors were 13.4966
+and 13.2190. The mesh-scaled solve moved the initial result closer to
+the finite-volume target and increased the off-mode rate on both
+meshes. This separates the target's spatial error from the effect of
+tighter screening. The screen covers the initial rates. Each
+full-period candidate has its own accuracy and convergence gates.
+[Four native probes, matched input identities and measured rates](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-jitter-rate-screen-20261206/verification.json)
 
 The original $32^3$ regular rigid travelling wave at cap $T/1024$ also
 reached the four-hour native limit. Its trace contains 788 complete
@@ -1804,6 +1921,31 @@ qualification remain open.
 [Travelling export recovery](../../../tests/reference/m2c_oblique_wave/c02-deforming-third-window-recovery-20261204/verification.json) ·
 [Standing coarse review](../../../tests/reference/m2c_oblique_wave/c02-deforming-standing-third-window-coarse-20261204/verification.json).
 
+The travelling comparison from 258 to 514 intervals passed on Newton.
+The reducer joined the independently reviewed traces over 1,596,495
+face/time bins and met the registered limits for physical exchange
+and endpoint states. The adjacent 514-to-1,026-interval comparison
+is a separate gate for the next window.
+[Slurm comparison, input identities and exact bounds](../../../tests/reference/m2c_oblique_wave/c02-slurm-travelling-third-8-9-20261204/verification.json)
+
+Both standing comparisons passed on Newton. The 258-to-514 and
+514-to-1,026 refinements met the registered physical exchange and
+endpoint limits in 1,596,495 and 3,189,555 face/time bins, respectively.
+The next deforming window requires the finest travelling comparison as
+well.
+[Standing refinement reports and input identities](../../../tests/reference/m2c_oblique_wave/c02-slurm-standing-third-20261204/verification.json)
+
+The finest travelling review reached its four-hour limit on Newton. Its
+retained gzip prefix contains 941 of the 1,026 interval records. Slurm
+cancelled the dependent comparison. A six-interval replay of the original
+trace reproduced the snapshot measurements, face areas and physical
+ledgers in both layouts. The four workers per snapshot took 65.84 seconds.
+Three concurrent snapshots with the validator on the main process took
+82.18 seconds. The recovery uses the four-worker layout and stages the
+original inputs on node-local scratch. The six-hour review and its
+dependent comparison are queued while the Newton compute node is drained.
+[Timeout, replay measurements and recovery submissions](../../../tests/reference/m2c_oblique_wave/c02-slurm-travelling-third-fine-walltime-20261204/verification.json)
+
 The independent deforming reviewer can now propose vertices with a dual
 halfspace intersection. Exact arithmetic checks every halfspace and the
 closed face surface. If certification fails or the optional library is
@@ -1814,6 +1956,58 @@ jittered $16^3$ deforming interval, every report matched the original
 review byte for byte. Median review time fell from 92.51 to 82.90 seconds
 in that allocation.
 [Paired review timings and exact report identities](../../../tests/reference/m2c_oblique_wave/c02-exact-dual-deforming-reviewer-20261203/verification.json)
+
+The Fourier enclosure can round the Taylor ratio directly. For a centre
+$N/D$ and an error radius $e/f$, the lower and upper grid numerators come
+from rounding $2^{128}(Nf-De)/(Df)$ down and $2^{128}(Nf+De)/(Df)$ up.
+This keeps the same Taylor series, error radius and rounding grid while
+avoiding reduction of the large rational intermediate.
+
+Two paired Newton replays of the first accepted interval from standing
+window four reduced median independent review time from 44.74 to 28.73
+seconds with two workers. All four replays produced byte-identical
+reports, including all 1,024 cell Fourier enclosures, both shared-face
+area inventories and the conserved-update ledger. The coherent source
+bundle passed 46 controls.
+[Timings, replay code and exact comparison](../../../tests/reference/m2c_oblique_wave/c02-exact-outward-rounding-20261205/verification.json)
+
+
+The reviewer also represents each rational vertex $v_i$ by an integer
+vector $p_i$ and a positive common denominator $d_i$. A face triangle
+contributes the exact signed tetrahedral volume
+$\det(p_a,p_b,p_c)/(6d_a d_b d_c)$. Its first moment uses the same
+common denominator for the vertex sum. The Taylor accumulator applies
+integer shifts for the powers of two. This preserves the signed-face
+checks and the original outward Fourier bounds.
+
+The standing replay from job 492 fell from 28.44 to 24.74 seconds
+by the median of two trials per arm. The strongest travelling boost
+from job 532 took 17.35 and 15.17 seconds in a separate matched pair.
+All cell records, face inventories and physical ledgers matched the
+archived results across both replays. The 47 controls passed with the
+matching support modules, including a signed rational tetrahedron
+with independently measured volume, centroid and Fourier bounds.
+[Paired replay timings and controls](../../../tests/reference/m2c_oblique_wave/c02-exact-vertex-products-20261205/verification.json)
+
+An $8^3$ review can dispatch all 512 cells in one ordered block. On
+Newton, two matched repeats per arm measured standing interval review
+medians of 13.05 seconds with the original four-worker dispatch,
+12.33 seconds with one block and four workers, and 6.31 seconds with
+one block and eight workers. The corresponding strongest-boost
+travelling samples took 8.09, 7.58 and 4.19 seconds. Total CPU time
+was comparable between the four-worker baseline and the eight-worker
+sample. Every replay reproduced the original state, geometry and
+conservation records.
+
+For a new Slurm continuation, use a sealed plan with eight review
+workers and an allocation of eight CPUs. The checkpoint preparer
+accepts the explicit option `--review-workers 8` when its `readers/`
+directory also contains the worker pool, checkpoint reader, Slurm
+runner and original-image runtime helper. The native executable uses
+the thread count in its registered arguments. Historical preflights
+checked the original native inputs at four and eight review workers
+without evolving the case.
+[Worker study, prepared launch checks and source identities](../../../tests/reference/m2c_oblique_wave/c02-checkpoint-review-worker-allocations-20261205/verification.json)
 
 Both regular shear waves completed 103 of the 256 level-eight intervals.
 The next interval returned `SingularIntersection`. Two independent
@@ -1863,6 +2057,28 @@ bins.
 [Exact controls and matched reduction timing](../../../tests/reference/m2c_oblique_wave/c02-exact-clock-reducer-20261203/verification.json) ·
 [Complete replay and original comparison](../../../tests/reference/m2c_oblique_wave/c02-exact-clock-reducer-full-pair-20261203/verification.json)
 
+For a coarse interval of $L$ ticks and a fine bin of $m$ ticks, let
+$X/(LD)$ and $Y/(LD)$ be the two interpolated face rates using a common
+rate denominator $D$. With the coarse Heun width $h$, the signed exchange
+is $hm(X+Y)/(2L^2D)$. A sign crossing gives absolute exchange
+$hm(X^2+Y^2)/(2L^2D|X-Y|)$.
+The reducer carries the integer ratios through the difference and rounds
+once per face and bin on the original directed grid. The native and exact
+clock widths and their separate bounds use the same formulas.
+
+On the first 12 fine intervals of the fourth standing window, the
+original and updated reductions produced byte-identical reports over
+37,224 face/time bins. In two alternating trials per version, median
+reduction time fell from 29.25 to 4.94 seconds. All 30 focused controls
+passed, including a sign-crossing case with different rounded and exact
+clock widths.
+
+Newton job 587 then replayed the full third travelling comparison at
+258 and 514 intervals. The 1,596,495-bin report matched the original
+byte for byte, including both levels' nonzero clock corrections.
+The complete read and reduction took 472 seconds on one allocated CPU.
+[Timing, controls and full replay receipts](../../../tests/reference/m2c_oblique_wave/c02-integer-exchange-reducer-20261205/verification.json)
+
 ### Replay beside the native C02 trace
 
 The third travelling level-nine run produced 1,399 compressed trace
@@ -1888,6 +2104,146 @@ occupies 490.1 MB. The new reader passed its frozen REANA import,
 byte-for-byte part reconstruction and changed-parent rejection controls.
 The fourth window is gated by both adjacent comparisons on its own
 third-window parent. [Replay control receipts](../../../tests/reference/m2c_review_transfer/inline/48c4af8439/verification.json).
+
+Newton job 492 stages the level-eight standing continuation on
+`/lnnew26`. It uses the two passing third-window comparisons and their
+verified parent. The compute-host loader preflight passed with the
+original image libraries. The Slurm worker writes its native trace and
+independent replay to node-local scratch, then verifies the copied
+artifacts on the shared volume. The job was queued at the recorded
+submission check.
+[Staged input, preflight and job receipt](../../../tests/reference/m2c_oblique_wave/c02-slurm-standing-window4-lnnew26-20261204/verification.json)
+
+Job 492 completed the fourth standing window at event level eight.
+The independent replay covered 258 accepted intervals through `T/32`
+and all 3,099 required face samples. The maximum replayed face-exchange
+error was $4.15\times10^{-16}$. The 514- and 1,026-interval runs use the
+same reviewed third-window checkpoint and original executable.
+The adjacent comparisons are scheduled after their respective runs
+complete, using the reviewed compact face records.
+[Results and Slurm dependencies](../../../tests/reference/m2c_oblique_wave/c02-slurm-standing-window4-lnnew26-20261204/follow-up.json) · [Pair reader](slurm_checkpoint_window_pair.py)
+
+Job 562 queues the fifth standing window at event level eight behind
+both fourth-window comparisons, jobs 547 and 548. When both pass, it
+checks their exact three reviewed runs and uses the level-ten
+checkpoint from job 546. It pins the unchanged native executable,
+catalog, clock and resource declaration, and uses the two independently
+replayed review modules. A historical preflight recreated the actual
+fourth-window case from its approved third-window parent and verified
+the loader. The controller also rejected an attempted advance while
+either required comparison was unavailable.
+[Historical preflight, exact source pins and verified Slurm release](../../../tests/reference/m2c_oblique_wave/c02-slurm-standing-window5-20261205/verification.json)
+
+Standing job 545 passed the independent fourth-window review through
+`T/32` with 514 accepted intervals and 3,099 required face samples.
+The maximum scaled face-exchange error was $4.15\times10^{-16}$.
+The travelling recovery job 490 independently reviewed the original
+finest third-window run through `3T/128`. It covered 1,026 accepted
+intervals and the same number of required samples, with a maximum
+scaled face-exchange error of $4.15\times10^{-16}$. Job 491 passed the
+comparison with the 514-interval third-window endpoint. Across 3,189,555
+face/time bins, the largest normalized physical exchange difference
+including the clock bound was $6.03\times10^{-7}$, with the final state
+comparison also passing.
+
+The checkpoint launcher now checks the reducer's exact JSON encoding of
+the tolerance, `"1/10000"`. The historical preflight accepted a retained
+passing comparison and rejected a different tolerance and a failed
+comparison. Job 579 supersedes the unstarted fifth standing controller
+562 and retains the prerequisites 547 and 548.
+
+For the fourth travelling window, job 581 requires both passing original
+third-window comparisons, a common level-nine trace and the reviewed
+level-ten checkpoint. Its three dependent refinements use eight review
+workers and the original four-thread native executable. Their adjacent
+pair reductions require successful completion of the relevant runs.
+The launch preflight recreated the three historical standing cases
+and verified their loader. Job 581 completed and prepared all three
+travelling refinements from the certified third-window checkpoint.
+[Reviewed checkpoints and scheduler receipts](../../../tests/reference/m2c_oblique_wave/c02-slurm-checkpoint-handoffs-20261205/verification.json)
+
+The first fourth-window travelling refinement, job 582, reached
+$T/32$ and passed independent review of 258 intervals and 3,099
+compulsory face samples. The finest two refinements are required for
+the adjacent exchange and endpoint comparisons.
+[Original coarse window, checked output inventory and comparison records](../../../tests/reference/m2c_oblique_wave/c02-slurm-travelling-fourth-coarse-20261206/verification.json)
+
+Standing job 547 passed the fourth-window comparison from 258 to 514
+intervals. Across 1,594,179 face/time bins, the largest normalized physical
+exchange difference including the clock bound was $7.72\times10^{-9}$
+against the registered limit of $10^{-4}$. It also passed the final state
+comparison. Job 588 uses the verified integer-ratio reducer for the finer
+comparison after standing job 546 finishes successfully.
+
+Job 589 checks both standing comparisons and prepares the fifth window from
+the certified level-ten checkpoint. Its three dependent refinements use
+eight review workers with the original four native threads. The next
+standing and travelling comparisons read each interval count from its
+certified event schedule. The historical control recovered the original
+258 and 514 counts and rejected a foreign workflow. Jobs 595–598 wait for
+the corresponding reviewed native runs. The superseded allocations had
+zero runtime.
+[Passing lower comparison and verified Slurm release](../../../tests/reference/m2c_oblique_wave/c02-slurm-accelerated-ladders-20261205/verification.json)
+
+### Recovery after the Slurm node reboot
+
+The compute node rebooted on December 6. The fourth travelling window
+kept its independently reviewed coarse endpoint from job 582. Jobs 612
+and 613 restart the other two refinements from the same third-window
+checkpoint, with the original case manifests. Jobs 614 and 615 compare
+the adjacent refinements after their required native runs succeed.
+
+The two fixed $64^3$ jittered runs resume from accepted steps 589
+and 583 in jobs 624 and 626. Each uses its original 256-step segment
+limit and a separate continuation check. Job 628 repeats the interrupted
+grouped archive review of the same original standing-wave windows.
+
+The six recovered B01 jobs use the same scientific case bytes. Their
+standing input plans were rebuilt after removing macOS archive metadata
+that had been listed as reader modules. All six staged input checks
+passed. Jobs 629 and 630 check the three recovered standing and three
+travelling frames, respectively, before releasing the next windows.
+The scheduler snapshot records 12 running allocations and six dependent
+jobs. The wave and boost gates still require their registered native and
+independent review results.
+[Restart inputs, checkpoint identities and scheduler receipts](../../../tests/reference/m2c_oblique_wave/c02-slurm-reboot-recovery-20261206/verification.json)
+
+### Constant gauge and harmonic field under rigid boosts
+
+The guide-field contribution to the spatially constant gauge offset
+evolves as
+$g_{k+1}=g_k+\Delta t_k(u_{\mathrm{ref}}\times B_0)$.
+The independent audit takes the header velocity and guide field, then
+reproduces each binary64 multiply and add by rounding the exact
+rational result. Both Heun samples must contain the same once-advanced
+offset. The reader also rechecks the mean field and the timestep
+sequence through the complete authenticated trace.
+
+The archived jittered rigid standing wave and its two boosts passed
+all 768 stage checks at $8^3$. The maximum difference from the
+exact-time constant-gauge expression was $4.87\times10^{-15}$.
+The maximum normalized mean drift was $2.32\times10^{-15}$ against
+$10^{-9}$. Altering one gauge word or one mean-field word separately
+caused the corresponding stage check to fail before the final trace
+hash check.
+[Three original runs, exact replay and two rejection controls](../../../tests/reference/m2c_oblique_wave/c02-rigid-standing-gauge-audit-20261206/verification.json)
+
+### Sharing geometry across checkpoint reviews
+
+The fourth standing-wave refinements had identical generator and winding
+words for all 512 cells at the nine common timestamps sampled. The grouped
+reader checks each trace's prescribed motion, then builds a single exact
+reference for snapshots with the same original catalog, positions and
+periodic winding. Each solution has its own field, gas, oriented-face,
+exchange and raw-trace checks.
+
+At common tick 4,096 the cell states differed in both retained solutions.
+Both grouped reports matched the separate reports byte for byte. Flipping
+a native polygon sign in one solution still failed that solution's
+orientation check. Median review time for the two snapshots fell from
+10.34 to 5.25 seconds with four workers. Job 599 is queued to compare the
+entire two archived windows with their previous reports and compact records.
+[Grouped snapshot measurements and travelling gate receipt](../../../tests/reference/m2c_oblique_wave/c02-grouped-checkpoint-review-20261205/verification.json)
 
 ### Measuring an evolved wave on its final mesh
 
@@ -2268,6 +2624,30 @@ all five comparisons, while the smaller wall timings varied.
 Each $8^3$ row covers three accepted steps and each $16^3$ row covers
 two. Both give medians of two trials per build. Each $32^3$ row gives
 one first-step trial per build. [Both executable orders and exact validation](../../../tests/reference/m2c_oblique_wave/c02-tessellation-throughput-20261203/verification-shared-edge-reuse.json)
+
+### Reusing exact clips in the event clock
+
+The indexed witness query retains the latest left-owner clip within each
+immutable rounded cloud. A query copies that clip and its predicate and
+vertex budgets, clips the other owner, and checks their complete common
+polygon. The cache holds at most 1,024 vertices per cloud. The original
+uncached query remains the reference in the owner-face control.
+
+Both builds passed the frozen build checks. Three separate REANA
+controls passed for periodic images, left-owner reuse against the
+all-pairs reference, and the complete weighted physical witness.
+
+On the regular deforming $8^3$ standing-wave clock at cap $T/128$, all
+four measurements emitted the same complete clock and 3,036 face
+witnesses. The same worker ran the builds in baseline, candidate,
+candidate, baseline order with four threads and 16 GiB. Baseline times
+were 165.88 and 201.27 seconds, with a median of 183.57 seconds. The
+candidate took 156.08 and 156.04 seconds, with a median of 156.06 seconds.
+The measured median speedup was 1.18× on this clock. The initial local
+header check rejected the multiline capture because it expected the
+first line to contain only its schema word. The corrected checker
+verified the original capture with the full header and face count.
+[Exact clock, raw timings and build and test receipts](../../../tests/reference/m2c_oblique_wave/c02-owner-clip-reuse-6d6788927f/verification.json).
 
 ### Parallel shared-face experiment
 

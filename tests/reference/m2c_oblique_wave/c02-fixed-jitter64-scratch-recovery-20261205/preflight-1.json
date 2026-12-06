@@ -1,0 +1,53 @@
+{
+  "case": {
+    "args": [
+      "evolve-compact-cell-averages-residual-correction-v1",
+      "travelling",
+      "catalog.txt",
+      "8",
+      "1024"
+    ],
+    "binary": "ec0e085336fedf877527ac115f221b9359ebc3c43b7668f3b57eb328dfdcfd81",
+    "build": "1ebe1460-597a-4f2e-a053-95443b5376f9",
+    "cap_count": 1024,
+    "catalog_receipt_sha256": "a5f1423b70773096e994b220c08c89037ce007a7326f690304646d872a16047c",
+    "catalog_sha256": "c55bf3ab5e1a267a7695cdbbf6e58f65e198e101f5d8c2a74a15ec78986a6cfa",
+    "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+    "memory": "32Gi",
+    "mesh": "jitter",
+    "motion": "fixed",
+    "n": 64,
+    "program": "m2c-alfven",
+    "runner": "0a0cd2c4d893aa4a9628ac3a3fa12fe4270f24fe1c62f8cf4fceae30224422ce",
+    "seconds": 43200,
+    "segment_runner": "de0297b47347cfa9a944080990d14e10e48083836690923d561b9409f06510f8",
+    "source": "3e9aef0483bfe04384c9d5b296239eec4a0e06c4",
+    "threads": 8,
+    "wave": "travelling"
+  },
+  "executed_native": false,
+  "invocation": [
+    "resume-residual-segment-v1",
+    "travelling",
+    "catalog.txt",
+    "8",
+    "1024",
+    "256",
+    "previous.bin",
+    "checkpoint.bin"
+  ],
+  "loader": {
+    "bytes": 420,
+    "sha256": "42acfe50964017250f749854563bc6bd8443190eb321c011c69c091c4069c966"
+  },
+  "parent": {
+    "bytes": 41943591,
+    "sha256": "96be6fb1573c801b8ac91a1bef1a303689383e4b76d310fc830cb3e86e868693",
+    "slurm": {
+      "array_id": "365",
+      "job_id": "365",
+      "task": 1
+    },
+    "step": 583
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "artifact": {
+    "bytes": 15775,
+    "sha256": "0b0aef89a63feccd58fa81caedf515db49a6aacdb2056e18f438902f01b4dfa2"
+  },
+  "closure": {
+    "bytes": 3490,
+    "sha256": "611a19603e560aa0ccebc63124fb97e42ef3852ba0f970eaa6d3b58b07115584"
+  },
+  "comparisons": [
+    {
+      "actual_inputs": {
+        "coarse": {
+          "checkpoint_sha256": "59237ca6ca5092458ecc86a0d0fc6f2ddda4f6bf5f9a6cb38e621839ce153ce5",
+          "native_sha256": "65f076e8545a5f7742c4c0749fd928a85fda3ff47b1df6372df099640615aa1f",
+          "pair_records": {
+            "bytes": 160319469,
+            "initial_snapshot_sha256": "a5997da3ee47f55e12ecc82ff3aaa78d5c484476457e5f989ef0123bd1c1e105",
+            "native_sha256": "e12888ebe62ce935129cbfc6a2c8fab1ba4ad2b152fbb4abccfe6a5102994f11",
+            "schema": "m2c-checkpoint-pair-records-v1",
+            "sha256": "94ab907a608de7246b3a24274c2dd8cd04aefc54a707bc4210091851772512c5"
+          },
+          "review_sha256": "28ef63706a3db0c465c076e8dc5f24bb71d02efc49eae28f08534cc42a0ccace",
+          "reviewer": "2e87d08b-3695-4c76-b9b3-c60302ca09c4",
+          "stdout_sha256": "e12888ebe62ce935129cbfc6a2c8fab1ba4ad2b152fbb4abccfe6a5102994f11",
+          "workflow": "0eb270b9-3f6d-4502-9323-acd649c7dab4"
+        },
+        "fine": {
+          "checkpoint_sha256": "13388cfea87f991242d73a09e0d2164f3e4ba57f74c038ffd9bdcb7906489a2b",
+          "native_sha256": "3b8e168d0dc0e8aa328f065ddaf1a04986c2e1ae03ab152311e9a0b2a6118a63",
+          "pair_records": {
+            "bytes": 318594953,
+            "initial_snapshot_sha256": "a5997da3ee47f55e12ecc82ff3aaa78d5c484476457e5f989ef0123bd1c1e105",
+            "native_sha256": "da161590dfc3be471284a5bb5350c605baf40e345406c1bbb7c555a5c9826e39",
+            "schema": "m2c-checkpoint-pair-records-v1",
+            "sha256": "f8f0481ca89495d126090bc85236206c4212d651ee7c3bab4220c1ed7f8b5c46"
+          },
+          "review_sha256": "afeb0862a76ee18aa9684a5f0ef1326415ed2f583f0a5e3e7f2f586f426ae573",
+          "reviewer": "3917d29a-05e2-4524-b4ce-a763b51fb037",
+          "stdout_sha256": "da161590dfc3be471284a5bb5350c605baf40e345406c1bbb7c555a5c9826e39",
+          "workflow": "e961da1f-6eaf-4c87-849e-4a48fe836a42"
+        }
+      },
+      "comparison": {
+        "coarse_only": 1173,
+        "face_bins": 1596495,
+        "fine_only": 1242
+      },
+      "intervals": [
+        258,
+        514
+      ],
+      "levels": [
+        8,
+        9
+      ],
+      "release": {
+        "intervals": [
+          258,
+          514
+        ],
+        "levels": [
+          8,
+          9
+        ],
+        "reviewer": {
+          "controls": {
+            "bytes": 10349,
+            "sha256": "a4d37c348589678dd2c0cc68de6a4f8335c6c8e72a1dc4a075ae77e78d7f05d9"
+          },
+          "imported": "7387eb5a-a5b7-4988-bc8c-1e0683150e6e",
+          "source": "b45b0bc0fea492efb1d0ab4a85a2000ebcae7ede"
+        },
+        "ticks": 1048576,
+        "wave": "standing",
+        "window": 3
+      },
+      "report": {
+        "bytes": 24380,
+        "sha256": "71201f03b676b7716c4c137e46e82be2b486df93b3512c929f481029ea36a1c3"
+      },
+      "scheduler": {
+        "array_id": "179",
+        "array_task": 0,
+        "bytes": 24380,
+        "job_id": "180",
+        "passed": true,
+        "sha256": "71201f03b676b7716c4c137e46e82be2b486df93b3512c929f481029ea36a1c3"
+      }
+    },
+    {
+      "actual_inputs": {
+        "coarse": {
+          "checkpoint_sha256": "13388cfea87f991242d73a09e0d2164f3e4ba57f74c038ffd9bdcb7906489a2b",
+          "native_sha256": "3b8e168d0dc0e8aa328f065ddaf1a04986c2e1ae03ab152311e9a0b2a6118a63",
+          "pair_records": {
+            "bytes": 318594953,
+            "initial_snapshot_sha256": "a5997da3ee47f55e12ecc82ff3aaa78d5c484476457e5f989ef0123bd1c1e105",
+            "native_sha256": "da161590dfc3be471284a5bb5350c605baf40e345406c1bbb7c555a5c9826e39",
+            "schema": "m2c-checkpoint-pair-records-v1",
+            "sha256": "f8f0481ca89495d126090bc85236206c4212d651ee7c3bab4220c1ed7f8b5c46"
+          },
+          "review_sha256": "afeb0862a76ee18aa9684a5f0ef1326415ed2f583f0a5e3e7f2f586f426ae573",
+          "reviewer": "3917d29a-05e2-4524-b4ce-a763b51fb037",
+          "stdout_sha256": "da161590dfc3be471284a5bb5350c605baf40e345406c1bbb7c555a5c9826e39",
+          "workflow": "e961da1f-6eaf-4c87-849e-4a48fe836a42"
+        },
+        "fine": {
+          "checkpoint_sha256": "02b239cc27ba84b1c40fdf09244bec88983af8cd9f7bed8f76366621e043cf3a",
+          "native_sha256": "c347b4b76ad2b5a8574e6f86552706100fb5b2b53fc1cd397b82b2d295f6b245",
+          "pair_records": {
+            "bytes": 634612161,
+            "initial_snapshot_sha256": "a5997da3ee47f55e12ecc82ff3aaa78d5c484476457e5f989ef0123bd1c1e105",
+            "native_sha256": "a91f20f184511d1fd39716bdc1854207aba533f6d5e978adea2ef20b96ef55c0",
+            "schema": "m2c-checkpoint-pair-records-v1",
+            "sha256": "dea7494fedc0de3d08003eb252fe860d70ebdb0c8d7c111911b6a88f283781b5"
+          },
+          "review_sha256": "fbdb32bb8d18e60af25c8a8ae281dfb8aa11c60e3c0b114c3e2985b2e6e579c8",
+          "reviewer": "c71a31bc-0deb-4e22-9827-43b66057d91b",
+          "stdout_sha256": "a91f20f184511d1fd39716bdc1854207aba533f6d5e978adea2ef20b96ef55c0",
+          "workflow": "71729af5-0baf-4957-85f1-5b8e373d30ea"
+        }
+      },
+      "comparison": {
+        "coarse_only": 2394,
+        "face_bins": 3189555,
+        "fine_only": 5124
+      },
+      "intervals": [
+        514,
+        1026
+      ],
+      "levels": [
+        9,
+        10
+      ],
+      "release": {
+        "intervals": [
+          514,
+          1026
+        ],
+        "levels": [
+          9,
+          10
+        ],
+        "reviewer": {
+          "controls": {
+            "bytes": 10349,
+            "sha256": "a4d37c348589678dd2c0cc68de6a4f8335c6c8e72a1dc4a075ae77e78d7f05d9"
+          },
+          "imported": "7387eb5a-a5b7-4988-bc8c-1e0683150e6e",
+          "source": "b45b0bc0fea492efb1d0ab4a85a2000ebcae7ede"
+        },
+        "ticks": 1048576,
+        "wave": "standing",
+        "window": 3
+      },
+      "report": {
+        "bytes": 24359,
+        "sha256": "5378246688610490581588ff9dbd61d0bf9756ff972f22d22330d9b98e32aab4"
+      },
+      "scheduler": {
+        "array_id": "179",
+        "array_task": 1,
+        "bytes": 24359,
+        "job_id": "179",
+        "passed": true,
+        "sha256": "5378246688610490581588ff9dbd61d0bf9756ff972f22d22330d9b98e32aab4"
+      }
+    }
+  ],
+  "passed": true,
+  "schema": "m2c-c02-slurm-third-window-verification-v1",
+  "wave": "standing",
+  "whole_C02": false,
+  "window": 3
+}

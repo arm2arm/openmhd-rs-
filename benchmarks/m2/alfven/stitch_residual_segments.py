@@ -49,6 +49,26 @@ def copy_snapshot(take, step, cells, time):
             and take().split() == [b"END_SNAPSHOT", str(step).encode()], "closed endpoint snapshot")
 
 
+def read_segment(take, case, marker, time):
+    """Validate the native clock and any snapshots in one segment."""
+    cap = END / case["cap_count"]
+    if marker["first"] == 0:
+        header(take(), case, int(case["wave"] == "standing"))
+        copy_snapshot(take, 0, case["n"] ** 3, 0.)
+    for step in range(marker["first"] + 1, marker["last"] + 1):
+        a = read_stage(take().split(), step, b"predictor", time, cap, END)
+        b = read_stage(take().split(), step, b"corrector", time, cap, END)
+        require(a[:4] == b[:4], "both Heun stages describe the same accepted step")
+        fallback = take().split()
+        require(len(fallback) == 4 and fallback[:2] == [b"FACE_RECONSTRUCTION", str(step).encode()]
+                and all(int(v) >= 0 for v in fallback[2:]), "complete face reconstruction counts")
+        time = b[1]
+    require(time == marker["time"] and (time == END) is marker["finished"], "exact accepted segment endpoint")
+    if marker["finished"]:
+        copy_snapshot(take, marker["last"], case["n"] ** 3, time)
+    return time
+
+
 def stitch(case, parts, output):
     require(case["face_reconstruction"] in RESIDUAL_PROFILES and case.get("boost") is None
             and case["wave"] in ("standing", "travelling") and case["cap_count"] > 0,
@@ -56,7 +76,6 @@ def stitch(case, parts, output):
     require(parts and len({path for triple in parts for path in triple}) == 3 * len(parts),
             "distinct trace, stderr and checkpoint for every segment")
     tmp = output.with_name(output.name + ".partial")
-    cap = END / case["cap_count"]
     start, time, parent = 0, 0., "-"
     dig = hashlib.sha256()
     counts = Counter()
@@ -80,20 +99,7 @@ def stitch(case, parts, output):
                     dig.update(line)
                     return line
 
-                if index == 0:
-                    header(take(), case, int(case["wave"] == "standing"))
-                    copy_snapshot(take, 0, case["n"] ** 3, 0.)
-                for step in range(start + 1, marker["last"] + 1):
-                    a = read_stage(take().split(), step, b"predictor", time, cap, END)
-                    b = read_stage(take().split(), step, b"corrector", time, cap, END)
-                    require(a[:4] == b[:4], "both Heun stages describe the same accepted step")
-                    fallback = take().split()
-                    require(len(fallback) == 4 and fallback[:2] == [b"FACE_RECONSTRUCTION", str(step).encode()]
-                            and all(int(v) >= 0 for v in fallback[2:]), "complete face reconstruction counts")
-                    time = b[1]
-                require(time == marker["time"] and (time == END) is complete, "exact accepted segment endpoint")
-                if complete:
-                    copy_snapshot(take, marker["last"], case["n"] ** 3, time)
+                time = read_segment(take, case, marker, time)
                 require(not raw.line(), "unexpected record after segment boundary")
                 proofs.append(dict(**marker, stdout_sha256=raw.hash.hexdigest(), stdout_bytes=raw.size,
                                    counts=dict(raw.counts)))

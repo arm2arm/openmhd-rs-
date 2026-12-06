@@ -1,0 +1,246 @@
+{
+  "backend": "Newton login short replay",
+  "base_release": "d8e7e25c07441883e094260fbdd6710abe99f9f2",
+  "controls": {
+    "executed": 47,
+    "existing_sources": {
+      "bytes": 6496,
+      "sha256": "47d9f5c3352c40150dd0d0ec7f0e52979ed7b245f5050f90e5ab968c8d206bf9"
+    },
+    "integrated_execution": {
+      "log": {
+        "bytes": 5357,
+        "sha256": "8ed2fd4678842c77cf54511c887e88f0133e95cf40e769118138d22556979cac"
+      },
+      "returncode": 0,
+      "tests": 47
+    },
+    "integrated_module": {
+      "bytes": 7791,
+      "sha256": "2a39bdb1cd05e8c477ead46a45446bbd11430ef3d62508a683df638c7bcfd61e"
+    },
+    "log": {
+      "bytes": 5368,
+      "sha256": "c919d592f89485d491d6919b78c6e9243fd6c69795e51d27eb9a602e4ea2da79"
+    },
+    "module": {
+      "bytes": 1407,
+      "sha256": "3a401e53774a382369434ddf8dae55d487e48930c5691352c6c84f9d3535550b"
+    },
+    "returncode": 0
+  },
+  "first_attempt": {
+    "cause": "The control suite loaded older geometry and ladder support modules.",
+    "controls_returncode": 1,
+    "errors": 4,
+    "replay_returncode": 0,
+    "retained_log": {
+      "bytes": 3396,
+      "sha256": "52b2ca4b1450a2d7c7cbc9804c8cc586b540046fa5909df628fe1bfa556ee45c"
+    }
+  },
+  "native_evolution_executed": false,
+  "replayers": {
+    "standing.py": {
+      "bytes": 4789,
+      "sha256": "4535ce46c0e64a13581f3c3e512b8f2f82e8c765b421a4dea9ec0d8356949a01"
+    },
+    "travelling.py": {
+      "bytes": 3330,
+      "sha256": "34c60f1485d42e53353c99ae05ce9a56995f6a97b74b0f7fa6bf7d4fbe8966ce"
+    }
+  },
+  "replays": {
+    "standing": {
+      "baseline_seconds": 28.444007653510198,
+      "candidate_seconds": 24.739052318502218,
+      "reference_row_sha256": "c17b63a1ea69bdeb1977d8032c60eec8b21ddb7fa6324f34dcca41684e9a1302",
+      "result": {
+        "bytes": 1414559,
+        "sha256": "3c6231595e8ec97c0f640be8c862f8681a6e98cf03f936c926d77c2c574e771d"
+      },
+      "reviewed_cells": 1024,
+      "snapshots": 2,
+      "source_trace_prefix": {
+        "bytes": 8487575,
+        "sha256": "8760a24bb696583312fa6de1e5aed45fd1b805efeff6a7a6cc81762cd0743f72"
+      },
+      "trials": [
+        {
+          "arm": "baseline",
+          "cpu_affinity": [
+            0,
+            1
+          ],
+          "input": {
+            "bytes": 8487575,
+            "sha256": "8760a24bb696583312fa6de1e5aed45fd1b805efeff6a7a6cc81762cd0743f72"
+          },
+          "result_sha256": "3c6231595e8ec97c0f640be8c862f8681a6e98cf03f936c926d77c2c574e771d",
+          "rounded_bound_cells": 1024,
+          "rows_sha256": "c17b63a1ea69bdeb1977d8032c60eec8b21ddb7fa6324f34dcca41684e9a1302",
+          "seconds": 28.49157405400183,
+          "sources": {
+            "fourier_cell.py": "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8",
+            "initial_geometry.py": "4d47bd3d1001abedaa5ac3cc7bf31152d1a74dcf884b62e28a60d190d2ed6aa5"
+          },
+          "workers": 2
+        },
+        {
+          "arm": "candidate",
+          "cpu_affinity": [
+            0,
+            1
+          ],
+          "input": {
+            "bytes": 8487575,
+            "sha256": "8760a24bb696583312fa6de1e5aed45fd1b805efeff6a7a6cc81762cd0743f72"
+          },
+          "result_sha256": "3c6231595e8ec97c0f640be8c862f8681a6e98cf03f936c926d77c2c574e771d",
+          "rounded_bound_cells": 1024,
+          "rows_sha256": "c17b63a1ea69bdeb1977d8032c60eec8b21ddb7fa6324f34dcca41684e9a1302",
+          "seconds": 24.738147305964958,
+          "sources": {
+            "fourier_cell.py": "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8",
+            "initial_geometry.py": "b1669fa884ddf9cc993fd4377619a5535824b625e3b06ee1678787ed83501235"
+          },
+          "workers": 2
+        },
+        {
+          "arm": "candidate",
+          "cpu_affinity": [
+            0,
+            1
+          ],
+          "input": {
+            "bytes": 8487575,
+            "sha256": "8760a24bb696583312fa6de1e5aed45fd1b805efeff6a7a6cc81762cd0743f72"
+          },
+          "result_sha256": "3c6231595e8ec97c0f640be8c862f8681a6e98cf03f936c926d77c2c574e771d",
+          "rounded_bound_cells": 1024,
+          "rows_sha256": "c17b63a1ea69bdeb1977d8032c60eec8b21ddb7fa6324f34dcca41684e9a1302",
+          "seconds": 24.739957331039477,
+          "sources": {
+            "fourier_cell.py": "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8",
+            "initial_geometry.py": "b1669fa884ddf9cc993fd4377619a5535824b625e3b06ee1678787ed83501235"
+          },
+          "workers": 2
+        },
+        {
+          "arm": "baseline",
+          "cpu_affinity": [
+            0,
+            1
+          ],
+          "input": {
+            "bytes": 8487575,
+            "sha256": "8760a24bb696583312fa6de1e5aed45fd1b805efeff6a7a6cc81762cd0743f72"
+          },
+          "result_sha256": "3c6231595e8ec97c0f640be8c862f8681a6e98cf03f936c926d77c2c574e771d",
+          "rounded_bound_cells": 1024,
+          "rows_sha256": "c17b63a1ea69bdeb1977d8032c60eec8b21ddb7fa6324f34dcca41684e9a1302",
+          "seconds": 28.396441253018565,
+          "sources": {
+            "fourier_cell.py": "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8",
+            "initial_geometry.py": "4d47bd3d1001abedaa5ac3cc7bf31152d1a74dcf884b62e28a60d190d2ed6aa5"
+          },
+          "workers": 2
+        }
+      ],
+      "wall_reduction": 0.13025433617300974,
+      "workflow": "slurm/492"
+    },
+    "travelling": {
+      "baseline_seconds": 17.34852892300114,
+      "candidate_seconds": 15.173589125974104,
+      "reference_row_sha256": "185be986dce06321e51cd7d466f5ee3daa4c4104f2273217c3c335dfee3c6cd3",
+      "result": {
+        "bytes": 1154039,
+        "sha256": "037347dd68b6a24e034e89c7989abf28127963ad54d2d6eb36635c2cef1ba747"
+      },
+      "reviewed_cells": 1024,
+      "snapshots": 2,
+      "source_trace_prefix": {
+        "bytes": 7320510,
+        "sha256": "8761c430ed4d4002967bd2b75ee6a042bcf7658bb97c0921ffcc82cba5644190"
+      },
+      "trials": [
+        {
+          "arm": "candidate",
+          "cells": 1024,
+          "cpu_affinity": [
+            0,
+            1
+          ],
+          "result": {
+            "bytes": 1154039,
+            "sha256": "037347dd68b6a24e034e89c7989abf28127963ad54d2d6eb36635c2cef1ba747"
+          },
+          "rows_sha256": "185be986dce06321e51cd7d466f5ee3daa4c4104f2273217c3c335dfee3c6cd3",
+          "seconds": 15.173589125974104,
+          "sources": {
+            "fourier_cell.py": {
+              "bytes": 6438,
+              "sha256": "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8"
+            },
+            "initial_geometry.py": {
+              "bytes": 11668,
+              "sha256": "b1669fa884ddf9cc993fd4377619a5535824b625e3b06ee1678787ed83501235"
+            }
+          },
+          "workers": 2
+        },
+        {
+          "arm": "baseline",
+          "cells": 1024,
+          "cpu_affinity": [
+            0,
+            1
+          ],
+          "result": {
+            "bytes": 1154039,
+            "sha256": "037347dd68b6a24e034e89c7989abf28127963ad54d2d6eb36635c2cef1ba747"
+          },
+          "rows_sha256": "185be986dce06321e51cd7d466f5ee3daa4c4104f2273217c3c335dfee3c6cd3",
+          "seconds": 17.34852892300114,
+          "sources": {
+            "fourier_cell.py": {
+              "bytes": 6438,
+              "sha256": "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8"
+            },
+            "initial_geometry.py": {
+              "bytes": 10400,
+              "sha256": "4d47bd3d1001abedaa5ac3cc7bf31152d1a74dcf884b62e28a60d190d2ed6aa5"
+            }
+          },
+          "workers": 2
+        }
+      ],
+      "wall_reduction": 0.1253673903234207,
+      "workflow": "slurm/532"
+    }
+  },
+  "schema": "m2c-c02-exact-vertex-products-verification-v1",
+  "source": {
+    "previous": {
+      "bytes": 10400,
+      "sha256": "4d47bd3d1001abedaa5ac3cc7bf31152d1a74dcf884b62e28a60d190d2ed6aa5"
+    },
+    "replacement": {
+      "bytes": 11668,
+      "sha256": "b1669fa884ddf9cc993fd4377619a5535824b625e3b06ee1678787ed83501235"
+    },
+    "unchanged_fourier_module": {
+      "bytes": 6438,
+      "sha256": "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8"
+    }
+  },
+  "staged_source_manifest": {
+    "bytes": 625,
+    "sha256": "1eff58950e33b0895c60c18a10cb46ea3a7897b92271ec6ba8b7e15682d35357"
+  },
+  "unchanged_C02_gate": true,
+  "utc": "2026-12-05T19:12:36.823508+00:00",
+  "whole_B01": false,
+  "whole_C02": false
+}

@@ -12,7 +12,7 @@ const MAX_PREDICATES: usize = 500_000_000;
 #[cfg(feature = "large-geometry-budget")]
 const MAX_PREDICATES: usize = 2_500_000_000;
 
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub(crate) struct Budget {
     pub predicates: usize,
     pub contacts: usize,

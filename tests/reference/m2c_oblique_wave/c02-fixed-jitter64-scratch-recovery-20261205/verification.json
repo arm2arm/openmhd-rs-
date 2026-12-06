@@ -1,0 +1,53 @@
+{
+  "changed_member": "replay.sbatch",
+  "failed_original_logs": {
+    "0": {
+      "bytes": 2857,
+      "sha256": "ef9fdbb053c8f9940a3cece66fd9914df80d2e87cfc8680b85655360800587a0"
+    },
+    "1": {
+      "bytes": 2857,
+      "sha256": "209de2e64bf25f88b52e298680993deace102899c3eb4c1fcd88d3de8fa8cab7"
+    }
+  },
+  "files": {
+    "493-0-missing-inputs.txt": {
+      "bytes": 165,
+      "sha256": "af5bd042b72f7c2b7d73b7191e9a84d3c1aebd8b17fc15ba45b500e9af69ba65"
+    },
+    "493-1-missing-inputs.txt": {
+      "bytes": 165,
+      "sha256": "af5bd042b72f7c2b7d73b7191e9a84d3c1aebd8b17fc15ba45b500e9af69ba65"
+    },
+    "preflight-0.json": {
+      "bytes": 1525,
+      "sha256": "aff158a86892be464c4a181256c64ed02bf2527317d8859072b4fa4d799d668a"
+    },
+    "preflight-1.json": {
+      "bytes": 1531,
+      "sha256": "236ccb6540932561d135e5f1513ea5a82974892400bb8c8dea821eaa22063561"
+    },
+    "scratch-control.json": {
+      "bytes": 939,
+      "sha256": "7c8694ba13f0efaf09e1874ac6a4d42c8271253930a863fa7bb880b6a0e2ce55"
+    },
+    "submitted.json": {
+      "bytes": 588,
+      "sha256": "526510b8d3531f7d22059041d6f737a9e236e6b35c021c6100895bd693aabf90"
+    },
+    "verification.json": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "launcher": {
+    "bytes": 2160,
+    "sha256": "d9646b5c0b82aa38215af6365513845a990e654a61870f24011c861e571f1629"
+  },
+  "native_mhd_runs_in_controls": 0,
+  "new_allocation": "542",
+  "original_allocation": "493",
+  "schema": "openmhd-c02-jitter64-scratch-copy-recovery-v1",
+  "unchanged_members": 50,
+  "whole_C02": false
+}

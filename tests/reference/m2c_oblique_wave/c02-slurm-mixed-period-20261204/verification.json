@@ -1,0 +1,307 @@
+{
+  "archive": {
+    "bytes": 9243,
+    "sha256": "8daa6d8737ca5c31a6e9a179154d5e09c47c0aa1941962c4d1613d0ea9883196"
+  },
+  "assembly": {
+    "accepted_steps": 128,
+    "bytes": 6592415,
+    "counts": {
+      "CELL": 1024,
+      "END_SNAPSHOT": 2,
+      "FACE_RECONSTRUCTION": 128,
+      "POLYGON": 16252,
+      "SNAPSHOT": 2,
+      "STAGE": 256,
+      "m2c-oblique-alfven-compact-cell-averages-residual-correction-v1": 1
+    },
+    "final_checkpoint": "956d9548face7613af951e93c60f89241e3995799d63bb58a721cfb5040c1090",
+    "final_time": 0.2672612419124244,
+    "part_count": 2,
+    "segments": [
+      {
+        "counts": {
+          "CELL": 512,
+          "END_SNAPSHOT": 1,
+          "FACE_RECONSTRUCTION": 47,
+          "POLYGON": 8126,
+          "SNAPSHOT": 1,
+          "STAGE": 94,
+          "m2c-oblique-alfven-compact-cell-averages-residual-correction-v1": 1
+        },
+        "digest": "d67bfe0b4dc512cfcc14c367850bdbe560ece3773279c10d9976323c962008bb",
+        "finished": false,
+        "first": 0,
+        "last": 47,
+        "parent": "-",
+        "size": 82471,
+        "stdout_bytes": 3277828,
+        "stdout_sha256": "4d35cc4affc5c143fdcf2dd1174b1456ac7fb9e61e626d989c7162f4aab59e9a",
+        "time": 0.09813498726471828
+      },
+      {
+        "counts": {
+          "CELL": 512,
+          "END_SNAPSHOT": 1,
+          "FACE_RECONSTRUCTION": 81,
+          "POLYGON": 8126,
+          "SNAPSHOT": 1,
+          "STAGE": 162
+        },
+        "digest": "956d9548face7613af951e93c60f89241e3995799d63bb58a721cfb5040c1090",
+        "finished": true,
+        "first": 47,
+        "last": 128,
+        "parent": "d67bfe0b4dc512cfcc14c367850bdbe560ece3773279c10d9976323c962008bb",
+        "size": 82471,
+        "stdout_bytes": 3314587,
+        "stdout_sha256": "62acf1b5f08d3f234b0c1540fee1a47d321c5dc09f9d9353573cd422662640bd",
+        "time": 0.2672612419124244
+      }
+    ],
+    "sha256": "b88801358d55ad428d75256bac6ac9752e90ab22c296147882cc98cdda8d8290"
+  },
+  "case": {
+    "args": [
+      "evolve-compact-cell-averages-residual-correction-v1",
+      "travelling",
+      "catalog.txt",
+      "4",
+      "128"
+    ],
+    "binary": "ec0e085336fedf877527ac115f221b9359ebc3c43b7668f3b57eb328dfdcfd81",
+    "build": "1ebe1460-597a-4f2e-a053-95443b5376f9",
+    "cap_count": 128,
+    "catalog_receipt_sha256": "887da196ce3bafaf0de3333f843deb38d39693b0cb43e4316fc7d2fbbe7af09b",
+    "catalog_sha256": "77290e26248cafbef2f0a670401f44debf5dd32b422b22ca64bb778b272de274",
+    "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+    "memory": "16Gi",
+    "mesh": "jitter",
+    "motion": "fixed",
+    "n": 8,
+    "program": "m2c-alfven",
+    "runner": "0a0cd2c4d893aa4a9628ac3a3fa12fe4270f24fe1c62f8cf4fceae30224422ce",
+    "seconds": 14400,
+    "segment_runner": "de0297b47347cfa9a944080990d14e10e48083836690923d561b9409f06510f8",
+    "source": "3e9aef0483bfe04384c9d5b296239eec4a0e06c4",
+    "threads": 4,
+    "wave": "travelling"
+  },
+  "checks": {
+    "gas_budgets": true,
+    "gcl": true,
+    "mean_field": true,
+    "positive_stages": true,
+    "projection": true,
+    "quadratic_face_coverage": true
+  },
+  "controls": [
+    {
+      "result": {
+        "bytes": 210,
+        "sha256": "6ffec55d1d113cf6711f1a0278299c95b13c97ed667a8c24e8697a633c4cd95a"
+      },
+      "selector": "test_wave_evolution.WaveEvolutionTests.test_slurm_checkpoint_ladder_retains_the_original_physical_gates"
+    },
+    {
+      "result": {
+        "bytes": 211,
+        "sha256": "7cfed6825da0539830ab64981cf7a21b97fa77ebb3de05825de08f3077c5044f"
+      },
+      "selector": "test_wave_evolution.WaveEvolutionTests.test_slurm_resume_uses_the_same_native_argv_as_a_reana_checkpoint"
+    },
+    {
+      "result": {
+        "bytes": 210,
+        "sha256": "5bc38f2734dc8ab9d6e84463791849ff8fa00ce1fcebfe81b574fd29a3187252"
+      },
+      "selector": "test_wave_evolution.WaveEvolutionTests.test_checkpointed_and_ordinary_periods_use_the_same_ladder_gates"
+    },
+    {
+      "result": {
+        "bytes": 214,
+        "sha256": "4a32050a9cbc1a7679e56db9a97097e70ce8c83451702a79a2d58d8f3297e87d"
+      },
+      "selector": "test_wave_evolution.WaveEvolutionTests.test_ladder_rejects_broken_duplicate_and_unfinished_checkpoint_links"
+    },
+    {
+      "result": {
+        "bytes": 217,
+        "sha256": "bd732d76abc58a5e614ea6d3b1c4d96a93a2bb4305b4bca9c0371f02a4f1e8eb"
+      },
+      "selector": "test_wave_evolution.WaveEvolutionTests.test_uploaded_generation_binds_executable_workflow_and_restored_catalog"
+    }
+  ],
+  "jobs": {
+    "archive_comparison": "334",
+    "controls": "335",
+    "incomplete_import": "302",
+    "matched_review": "360",
+    "replay": "211"
+  },
+  "matched": {
+    "archived": {
+      "bytes": 5686,
+      "sha256": "433a3eeb9c4798f55884bbd7afac143a456aef7f16e24cbd47caa2af1716904b"
+    },
+    "clocks": 256,
+    "numerical_fields_identical": true,
+    "original": {
+      "bytes": 5687,
+      "sha256": "d9cc3b2ef642a24e90b93277aadef0f12c7c94d7e392b06fcf51f914ec15fb3f"
+    },
+    "origins": [
+      "043554ac-9f98-4318-b12b-0f88debb14df",
+      "slurm/211"
+    ],
+    "report": {
+      "bytes": 6138,
+      "sha256": "c150909e32cdcc51e3e969d3a178174e14b10a3d3df4190198ab7e30f99b8a4a"
+    },
+    "whole_C02": false
+  },
+  "metrics": {
+    "archived_stage_mean_field": 2.692419736263333e-15,
+    "magnetic_final_L1_over_amplitude": 0.6861824602085731,
+    "matched_stage_mean_field": 2.6924197362633325e-15
+  },
+  "origins": [
+    {
+      "request": {
+        "previous": null,
+        "seconds": 600,
+        "steps": 47
+      },
+      "result": {
+        "bytes": 2202,
+        "sha256": "72090cccf1381bfc93af11d18e8b97febe1003fa6e2dfa335903406671061c97"
+      },
+      "workflow": "043554ac-9f98-4318-b12b-0f88debb14df"
+    },
+    {
+      "allocation_log": {
+        "bytes": 439,
+        "sha256": "38985063f954dcccc7dbbda3edc8a1f70f868546227d09d10a69dd805cf86173"
+      },
+      "inputs": {
+        "bytes": 1555,
+        "sha256": "1b10a38bbf52273e5ce7298463acdc18cd3f7bd38196dd6c2c2cd1aee928445d"
+      },
+      "request": {
+        "previous": {
+          "bytes": 82471,
+          "sha256": "d67bfe0b4dc512cfcc14c367850bdbe560ece3773279c10d9976323c962008bb",
+          "step": 47,
+          "workflow": "043554ac-9f98-4318-b12b-0f88debb14df"
+        },
+        "seconds": 600,
+        "steps": 128
+      },
+      "result": {
+        "bytes": 2145,
+        "sha256": "18f5fd24cd3ec8e77e9d935a9bd7b5d14de8012cb3f30b6118a1ce61a7ee91b4"
+      },
+      "runtime": {
+        "bytes": 2176,
+        "sha256": "7f4caeddf0b55c5321247b5988aa3a84fd2845df6e7c7fe283efbecbb1c32878"
+      },
+      "slurm": {
+        "array_id": "211",
+        "job_id": "211",
+        "task": 0
+      }
+    }
+  ],
+  "output_inventory": {
+    "bytes": 3314,
+    "sha256": "e842fe538cce5c8a274e65845c5963876e8a9281daf2636abd14f91a26678c7c"
+  },
+  "passed": true,
+  "platform": "Rocky Linux 9.9",
+  "schema": "m2c-slurm-mixed-period-control-v1",
+  "source_base": "703f4ee5cf103fcbd937b564ac3e2ee5440a446c",
+  "staged_sources": {
+    "source/diagnose_harmonic.py": {
+      "bytes": 7456,
+      "sha256": "2fe79e4677898d7a835e26af1e394efe81cd4fa42b45036a03103f95bd0ea2ff"
+    },
+    "source/evolution_inputs.py": {
+      "bytes": 10095,
+      "sha256": "2fe88309244a175e1e6a5c14137079685006cad248247b05a4ca7bd932f48a5d"
+    },
+    "source/evolution_segments.py": {
+      "bytes": 2712,
+      "sha256": "de0297b47347cfa9a944080990d14e10e48083836690923d561b9409f06510f8"
+    },
+    "source/fourier_cell.py": {
+      "bytes": 6256,
+      "sha256": "a792bd1b04bdc8ef1d268793356be439e883bc068179633bd0278bee779a35b7"
+    },
+    "source/galaxy_geometry3_general_bridge.py": {
+      "bytes": 15422,
+      "sha256": "b9dcc0e58efbe21879d28d47368a613395f58388d3a4d55bba328c5e8179b2a9"
+    },
+    "source/galaxy_geometry3_general_reference.py": {
+      "bytes": 16074,
+      "sha256": "06fe8035a84056bb3bcea4fdfff368c1e133607727e2904a3e0d71b209fc2ce7"
+    },
+    "source/galaxy_geometry3_reference.py": {
+      "bytes": 28394,
+      "sha256": "2b9f55d5ed72a08a90c3445fcd62b7702598174e04603e7ecd0d672c387df2df"
+    },
+    "source/initial_geometry.py": {
+      "bytes": 10090,
+      "sha256": "d7e856e954b7d4a814e700fd2acf38c382d7688a2e461597280f23fabe12ba7d"
+    },
+    "source/jitter_geometry.py": {
+      "bytes": 8235,
+      "sha256": "e44b15c9740124448dfd874dd77726863b85578f86c7086515fe7f3d7379cd27"
+    },
+    "source/jitter_reference.py": {
+      "bytes": 7095,
+      "sha256": "54b397f5d4395e20ca01dee7c87ccc965c48314c4440a13085e09c9e3e33062d"
+    },
+    "source/oblique_wave.py": {
+      "bytes": 3464,
+      "sha256": "be3e5454e0251716e999ce2bbcd5e4e0f2a83cfbd1edf00a671c41c175a14752"
+    },
+    "source/restore.py": {
+      "bytes": 577,
+      "sha256": "78fe94688dd46d450b0752f7167710fef6eb366c4621a869d94334e3becfb538"
+    },
+    "source/review_evolution.py": {
+      "bytes": 33416,
+      "sha256": "d17fdea99d8f04e0604369aab4c03635437ec7c53445742ef0d5db17a63d00d7"
+    },
+    "source/review_induction_rates.py": {
+      "bytes": 7281,
+      "sha256": "44558b1a478e3fae6074ac67b405c7344cdc5b2f0d5ca31fe8cc87b2ff500529"
+    },
+    "source/review_initial.py": {
+      "bytes": 8823,
+      "sha256": "ab353f5bf90dc51ba7b59ba2a09458d2ac196bd36c99936f058b6b0dba599828"
+    },
+    "source/review_residual_segments.py": {
+      "bytes": 5702,
+      "sha256": "b5dac12e1d552a1508f01ae6cc7fc5a722963531cd75c5664e868f73cd445e5a"
+    },
+    "source/slurm_residual_segments.py": {
+      "bytes": 7777,
+      "sha256": "b406a25983d09ea3fea0ec426639a85ecbaebff4c15b59a0d810773468576a04"
+    },
+    "source/stitch_residual_segments.py": {
+      "bytes": 5683,
+      "sha256": "d8d6ba232d961f86fe939344080fa29384a1036ed84bd1a6656686ac9e399c50"
+    },
+    "source/test_wave_evolution.py": {
+      "bytes": 24986,
+      "sha256": "9b8a20e6a8964753cf58f25cbaa22ee8cf6ea14b53bce88daf2447c7c1f862df"
+    },
+    "source/unpack_review.py": {
+      "bytes": 1256,
+      "sha256": "02acfb62a214a6dbb137272e3a533bb10f87aa64d678f13faba505660f7d62c5"
+    }
+  },
+  "stages": 256,
+  "whole_C02": false
+}
