@@ -1016,6 +1016,14 @@ The segment reducer checks continuous stage times and exact parent
 checkpoint hashes. The known $8^3$ jittered case uses a 47-step split
 at cap $T/128$ for comparison with the uninterrupted raw stream.
 
+Both the sampled and projected rest-frame profiles reproduced all 128
+accepted steps and the final checkpoint byte for byte after the split.
+The projected trace also matched the earlier unsegmented run. Resuming
+its step-47 checkpoint on the other Newton node reproduced the original
+Heun stages, final checkpoint and complete trace. A two-step projected
+$32^3$ calibration is running in job 769, with its review in job 770.
+[Restart, rejection, cross-node and calibration receipts](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/verification.json)
+
 Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
 same build and registered rigid catalog. Both use projected initial
 cell averages. Each runs in a separate four-CPU, 16 GiB allocation on
@@ -2361,8 +2369,12 @@ checkpoint. It released the three refinements in jobs 704–706 and their
 adjacent comparisons in jobs 707 and 708. The coarse run in job 704
 reached $5T/128$ and passed independent review of 257 intervals and
 3,099 compulsory face samples. Its maximum normalized per-cell gas
-error was zero. Both finer endpoints and their comparisons are pending.
-[Fourth-window comparison, fifth-window preflight and coarse output](../../../tests/reference/m2c_oblique_wave/c02-slurm-travelling-fourth-finer-20261206/verification.json).
+error was zero. Job 707 passed the comparison of the 257- and
+513-interval refinements. The maximum normalized exchange difference,
+including the clock bound, was $2.77\times10^{-9}$ across 1,590,720
+face and time bins against the $10^{-4}$ limit. The finest endpoint and
+its adjacent comparison are pending.
+[Fourth-window comparison, fifth-window preflight and passing lower pair](../../../tests/reference/m2c_oblique_wave/c02-slurm-travelling-fourth-finer-20261206/verification.json).
 
 The two fixed $64^3$ jittered runs resume from accepted steps 589
 and 583 in jobs 624 and 626. Each uses its original 256-step segment
