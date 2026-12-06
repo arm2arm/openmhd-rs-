@@ -2342,9 +2342,14 @@ same four physical cores. The replays covered six intervals, seven
 snapshots and 3,584 cell averages from the strongest travelling boost
 in window six. The geometry, Fourier enclosures and physical exchange
 diagnostics matched exactly. The median review time fell from 79.48 to
-55.97 seconds, a 29.6% reduction. Job 1103 is checking the whole
-257-interval window before the candidate can enter subsequent reviews.
+55.97 seconds, a 29.6% reduction. Job 1103 reproduced the archived
+scientific report byte for byte across all 257 intervals, 258 snapshots
+and 132,096 cell averages in 18.07 minutes. All 21 reader controls passed
+in job 1119 after restoring the archived geometry fixture module to the
+test bundle. The candidate is eligible for a separately pinned reader
+handoff.
 [Matched timings, exact controls and candidate patch](../../../tests/reference/m2c_oblique_wave/c02-b01-integer-moments-prefix-20261206/verification.json)
+[Complete replay and reader controls](../../../tests/reference/m2c_oblique_wave/c02-b01-integer-moments-prefix-20261206/full-qualification.json)
 
 ### Travelling window ten at the negative periodic seam
 
