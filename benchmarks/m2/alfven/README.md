@@ -1302,6 +1302,25 @@ per trace and the independently measured magnetic L1 errors. The finest
 endpoints still determine the registered convergence decision.
 [Harmonic fits and replay source](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter32-period-harmonics-20261206/verification.json)
 
+On the original $16^3$ rigid jittered catalogs, jobs 1199 and 1200
+measured the response to halving the compact face jump. They evaluated
+the same Riemann flux using
+$Q'_L=(3Q_L+Q_R)/4$ and $Q'_R=(Q_L+3Q_R)/4$. The pair mean and face
+orientation are preserved. Each probe matched the original projected
+and analytic magnetic words for all 4,096 cells.
+
+| Wave | Original amplitude rate | Half-jump amplitude rate | Reduction in initial damping |
+| --- | ---: | ---: | ---: |
+| Standing | −2.230 | −1.127 | 49.46% |
+| Travelling | −3.968 | −1.996 | 49.69% |
+
+Both tangent comparisons passed the residual, volume-integrated field
+and zero-fallback checks. The extra phase-rate error was at most
+0.0055 radians per code time. Both probes meet the registered screen
+for a bounded evolution comparison. These measurements cover the
+initial time.
+[Paired probes, face control and replay source](../../../tests/reference/m2c_oblique_wave/c02-projected-half-jump-20261206/verification.json)
+
 Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
 same build and registered rigid catalog. Both use projected initial
 cell averages. Each runs in a separate four-CPU, 16 GiB allocation on
