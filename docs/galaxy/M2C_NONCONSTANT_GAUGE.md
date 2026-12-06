@@ -195,3 +195,20 @@ including unit-box wrapping and the comparison arithmetic. The
 negative controls double a predictor shift and remove a winding. Both
 must fail the same bound. The exact-origin result remains recorded
 independently of the S9 replay.
+
+## Measured S9 outcome
+
+The corrected Slurm build 999 passed formatting, strict Clippy, the
+release build, the constant-gauge control and all four origin-review
+controls. Jobs 1000–1007 passed the eight instrumented cases, and
+review 1008 verified the complete cohort. Removing the origin rows
+reproduced the exact original native bytes in every case.
+
+The 512 Heun steps supplied 1,024 lifted origin updates. The largest
+predictor and corrector residuals were $5.58\times10^{-17}$ and
+$5.55\times10^{-17}$, respectively. Neither exceeded 5.9% of its
+roundoff bound. This qualifies the nonconstant-gauge field and
+cleaning checks with the S9 stage origin on the registered comoving
+and deforming periodic product grids. The earlier exact-origin
+comparison failed on the three deforming grids.
+[Complete S9 report](../../tests/reference/m2c_nonconstant_gauge/quarter-timestep-20261206/s9-origin-replay.json) · [Executable, Slurm and raw-output receipts](../../tests/reference/m2c_nonconstant_gauge/quarter-timestep-20261206/s9-origin-replay-receipt.json).

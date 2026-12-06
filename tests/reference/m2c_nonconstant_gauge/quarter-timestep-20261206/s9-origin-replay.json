@@ -1,0 +1,391 @@
+{
+  "cases": {
+    "comoving-n8-control": {
+      "interpretation": "S9 volume-weighted origin",
+      "native": {
+        "args": [
+          "gauge-control",
+          "comoving",
+          "32",
+          "0",
+          "8",
+          "2",
+          "--origin-audit"
+        ],
+        "build_job": "999",
+        "case": [
+          "comoving",
+          8,
+          "control"
+        ],
+        "executable": {
+          "bytes": 5197552,
+          "sha256": "99ff626c1ae70fe2e50e0c786d45fece08db2f7039c21d46d60b3dbd6531203a"
+        },
+        "finished_utc": "2026-12-06T15:31:36.918514+00:00",
+        "job": "1000",
+        "returncode": 0,
+        "revision": "ac24a6f701fe42d133f13d62751d4002753f3b91",
+        "started_utc": "2026-12-06T15:31:33.022881+00:00",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 1097616,
+          "sha256": "325bc3be9058ae94db5681d076bb7f8d68ef57f06c217bc5fc7cb078637702f5"
+        }
+      },
+      "origin": {
+        "maximum_budget_fraction": [
+          0.0,
+          0.0
+        ],
+        "maximum_residual": [
+          0.0,
+          0.0
+        ],
+        "steps": 32
+      }
+    },
+    "comoving-n8-gradient": {
+      "interpretation": "S9 volume-weighted origin",
+      "native": {
+        "args": [
+          "gauge-gradient",
+          "comoving",
+          "32",
+          "0",
+          "8",
+          "2",
+          "--origin-audit"
+        ],
+        "build_job": "999",
+        "case": [
+          "comoving",
+          8,
+          "gradient"
+        ],
+        "executable": {
+          "bytes": 5197552,
+          "sha256": "99ff626c1ae70fe2e50e0c786d45fece08db2f7039c21d46d60b3dbd6531203a"
+        },
+        "finished_utc": "2026-12-06T15:31:37.213611+00:00",
+        "job": "1001",
+        "returncode": 0,
+        "revision": "ac24a6f701fe42d133f13d62751d4002753f3b91",
+        "started_utc": "2026-12-06T15:31:33.080303+00:00",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 1106463,
+          "sha256": "931ec534bedc0a7b2f05efbdba7df73d7223e649a4f29330f7dfd08c87efc544"
+        }
+      },
+      "origin": {
+        "maximum_budget_fraction": [
+          0.0,
+          0.0
+        ],
+        "maximum_residual": [
+          0.0,
+          0.0
+        ],
+        "steps": 32
+      }
+    },
+    "deforming-n16-control": {
+      "interpretation": "S9 volume-weighted origin",
+      "native": {
+        "args": [
+          "gauge-control",
+          "deforming",
+          "64",
+          "0",
+          "16",
+          "2",
+          "--origin-audit"
+        ],
+        "build_job": "999",
+        "case": [
+          "deforming",
+          16,
+          "control"
+        ],
+        "executable": {
+          "bytes": 5197552,
+          "sha256": "99ff626c1ae70fe2e50e0c786d45fece08db2f7039c21d46d60b3dbd6531203a"
+        },
+        "finished_utc": "2026-12-06T15:32:56.250914+00:00",
+        "job": "1004",
+        "returncode": 0,
+        "revision": "ac24a6f701fe42d133f13d62751d4002753f3b91",
+        "started_utc": "2026-12-06T15:31:37.906832+00:00",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 8526857,
+          "sha256": "9ad54a42afce71bb178cbc2b49806283cb45b84f463ec1a152aac20317161813"
+        }
+      },
+      "origin": {
+        "maximum_budget_fraction": [
+          0.0,
+          0.0
+        ],
+        "maximum_residual": [
+          0.0,
+          0.0
+        ],
+        "steps": 64
+      }
+    },
+    "deforming-n16-gradient": {
+      "interpretation": "S9 volume-weighted origin",
+      "native": {
+        "args": [
+          "gauge-gradient",
+          "deforming",
+          "64",
+          "0",
+          "16",
+          "2",
+          "--origin-audit"
+        ],
+        "build_job": "999",
+        "case": [
+          "deforming",
+          16,
+          "gradient"
+        ],
+        "executable": {
+          "bytes": 5197552,
+          "sha256": "99ff626c1ae70fe2e50e0c786d45fece08db2f7039c21d46d60b3dbd6531203a"
+        },
+        "finished_utc": "2026-12-06T15:33:00.724895+00:00",
+        "job": "1005",
+        "returncode": 0,
+        "revision": "ac24a6f701fe42d133f13d62751d4002753f3b91",
+        "started_utc": "2026-12-06T15:31:37.826734+00:00",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 8581332,
+          "sha256": "fa5f3232e1bb62064f7bc7748d23da430aba18ffd203ffeb75c7d218d96a0631"
+        }
+      },
+      "origin": {
+        "maximum_budget_fraction": [
+          0.049546252926595806,
+          0.04864363778273338
+        ],
+        "maximum_residual": [
+          5.505036530795149e-17,
+          5.4047478298402396e-17
+        ],
+        "steps": 64
+      }
+    },
+    "deforming-n32-control": {
+      "interpretation": "S9 volume-weighted origin",
+      "native": {
+        "args": [
+          "gauge-control",
+          "deforming",
+          "128",
+          "0",
+          "32",
+          "4",
+          "--origin-audit"
+        ],
+        "build_job": "999",
+        "case": [
+          "deforming",
+          32,
+          "control"
+        ],
+        "executable": {
+          "bytes": 5197552,
+          "sha256": "99ff626c1ae70fe2e50e0c786d45fece08db2f7039c21d46d60b3dbd6531203a"
+        },
+        "finished_utc": "2026-12-06T15:49:05.152209+00:00",
+        "job": "1006",
+        "returncode": 0,
+        "revision": "ac24a6f701fe42d133f13d62751d4002753f3b91",
+        "started_utc": "2026-12-06T15:31:37.680263+00:00",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 67683985,
+          "sha256": "1ac96a326a5adcd17e6f26cb9c3a0856d75f4c693e21557523db67dc68d2d482"
+        }
+      },
+      "origin": {
+        "maximum_budget_fraction": [
+          0.0,
+          0.0
+        ],
+        "maximum_residual": [
+          0.0,
+          0.0
+        ],
+        "steps": 128
+      }
+    },
+    "deforming-n32-gradient": {
+      "interpretation": "S9 volume-weighted origin",
+      "native": {
+        "args": [
+          "gauge-gradient",
+          "deforming",
+          "128",
+          "0",
+          "32",
+          "4",
+          "--origin-audit"
+        ],
+        "build_job": "999",
+        "case": [
+          "deforming",
+          32,
+          "gradient"
+        ],
+        "executable": {
+          "bytes": 5197552,
+          "sha256": "99ff626c1ae70fe2e50e0c786d45fece08db2f7039c21d46d60b3dbd6531203a"
+        },
+        "finished_utc": "2026-12-06T15:49:35.545357+00:00",
+        "job": "1007",
+        "returncode": 0,
+        "revision": "ac24a6f701fe42d133f13d62751d4002753f3b91",
+        "started_utc": "2026-12-06T15:31:37.742400+00:00",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 68044614,
+          "sha256": "b4794ab54e42436a95956e1c1a495c822851994047e811271d0aaff236476b3f"
+        }
+      },
+      "origin": {
+        "maximum_budget_fraction": [
+          0.03138729558206192,
+          0.031219489870566015
+        ],
+        "maximum_residual": [
+          5.576864924722313e-17,
+          5.547049364978962e-17
+        ],
+        "steps": 128
+      }
+    },
+    "deforming-n8-control": {
+      "interpretation": "S9 volume-weighted origin",
+      "native": {
+        "args": [
+          "gauge-control",
+          "deforming",
+          "32",
+          "0",
+          "8",
+          "2",
+          "--origin-audit"
+        ],
+        "build_job": "999",
+        "case": [
+          "deforming",
+          8,
+          "control"
+        ],
+        "executable": {
+          "bytes": 5197552,
+          "sha256": "99ff626c1ae70fe2e50e0c786d45fece08db2f7039c21d46d60b3dbd6531203a"
+        },
+        "finished_utc": "2026-12-06T15:31:42.471655+00:00",
+        "job": "1002",
+        "returncode": 0,
+        "revision": "ac24a6f701fe42d133f13d62751d4002753f3b91",
+        "started_utc": "2026-12-06T15:31:37.607559+00:00",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 1104373,
+          "sha256": "4c8765a3ac8c9c719cc448e465d3555b6ab156e068bdadb1c94083c45b7c1a41"
+        }
+      },
+      "origin": {
+        "maximum_budget_fraction": [
+          0.0,
+          0.0
+        ],
+        "maximum_residual": [
+          0.0,
+          0.0
+        ],
+        "steps": 32
+      }
+    },
+    "deforming-n8-gradient": {
+      "interpretation": "S9 volume-weighted origin",
+      "native": {
+        "args": [
+          "gauge-gradient",
+          "deforming",
+          "32",
+          "0",
+          "8",
+          "2",
+          "--origin-audit"
+        ],
+        "build_job": "999",
+        "case": [
+          "deforming",
+          8,
+          "gradient"
+        ],
+        "executable": {
+          "bytes": 5197552,
+          "sha256": "99ff626c1ae70fe2e50e0c786d45fece08db2f7039c21d46d60b3dbd6531203a"
+        },
+        "finished_utc": "2026-12-06T15:31:42.574739+00:00",
+        "job": "1003",
+        "returncode": 0,
+        "revision": "ac24a6f701fe42d133f13d62751d4002753f3b91",
+        "started_utc": "2026-12-06T15:31:37.734570+00:00",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 1111188,
+          "sha256": "1461892297be8d80c0e4b5223d9cbeaba91195a5498c79555e33d068e04b3b51"
+        }
+      },
+      "origin": {
+        "maximum_budget_fraction": [
+          0.05722477064210628,
+          0.05802752293555833
+        ],
+        "maximum_residual": [
+          5.410168840702667e-17,
+          5.4860629927766524e-17
+        ],
+        "steps": 32
+      }
+    }
+  },
+  "original_exact_frame_passed": false,
+  "passed": true,
+  "schema": "m2c-nonconstant-gauge-product-s9-origins-v1"
+}
