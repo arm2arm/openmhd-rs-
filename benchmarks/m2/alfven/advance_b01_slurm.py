@@ -2,10 +2,12 @@
 import argparse
 from datetime import datetime, timezone
 import gzip
+import json
 from pathlib import Path
 import re
 import shutil
 import subprocess
+import tarfile
 
 from checkpoint_pair_data import file_pin
 from evolution_inputs import (RESOLVED_LIMITERS_CHECKPOINT_MODE, RESOLVED_RESUME_PARENTS, RESOLVED_WINDOW_MODES,
@@ -112,6 +114,31 @@ def qualified_integer_moment_reader(root):
     return dict(previous=original, replacement=candidate, prefix=file_pin(prefix_path), qualification=file_pin(full_path))
 
 
+def qualified_stdout_packer(root, runner):
+    verification = root / "verification.json"
+    proof = read(verification)
+    sources = root / "sources.tar.gz"
+    require(proof["schema"] == "openmhd-newton-matched-compression-evidence-v1"
+            and proof["sources"] == file_pin(sources), "qualified lossless capture sources")
+    with tarfile.open(sources, "r:gz") as archive:
+        selected = json.load(archive.extractfile("selection.json"))
+    result = proof["results"]
+    level = proof["comparison"]["selected_level"]
+    source = runner.read_bytes()
+    require(type(level) is int and level == 1 and result["native_rerun"] is False
+            and result["raw_scientific_bytes_identical"] is True and result["native"] == selected["native"]
+            and [row["level"] for row in result["trials"]] == [9, 3, 1, 1, 3, 9]
+            and all(row["raw_sha256"] == selected["raw"] for row in result["trials"])
+            and dict(bytes=len(source), sha256=sha(source)) == selected["runner"],
+            "exact captured runner and matched lossless compression trials")
+    standard = b'gzip.GzipFile(filename="", fileobj=dest, mode="wb", mtime=0)'
+    fast = b'gzip.GzipFile(filename="", fileobj=dest, mode="wb", mtime=0, compresslevel=1)'
+    require(source.count(standard) == 1, "one native stdout compression setting")
+    body = source.replace(standard, fast, 1)
+    return body, dict(previous=selected["runner"], replacement=dict(bytes=len(body), sha256=sha(body)),
+                      level=level, qualification=file_pin(verification))
+
+
 def rounded_chart_candidate(root):
     source = (root / "revision.txt").read_text().strip()
     proof = read(root / "migration.json")
@@ -128,7 +155,7 @@ def rounded_chart_candidate(root):
 
 def prepare(previous, wave, destination, *, exact_rounding=False, review_workers=None,
             case_directories=None, reuse_vertex_supports=False, rounded_chart=None, reviewer_source=None,
-            integer_moment_reader=None):
+            integer_moment_reader=None, stdout_compression_proof=None):
     submitted = read(previous / "submissions.json")
     require(submitted["plan"] == file_pin(previous / "prepared.json"), "original prepared B01 window")
     jobs = submitted["jobs"]
@@ -172,6 +199,18 @@ def prepare(previous, wave, destination, *, exact_rounding=False, review_workers
             require(report["case"]["periodic_chart"] == ROUNDED_CHART and plan["reuse_vertex_supports"] is True
                     and plan["readers"][reader_name] == file_pin(inputs / reader_name) == reader["previous"],
                     "same reviewed prior cell-moment reader in each frame")
+    packer = None
+    if stdout_compression_proof is not None and passed and end != END:
+        require(rounded_chart is None and window >= ROUNDED_CHART_FIRST_WINDOW
+                and first_mode == RESOLVED_LIMITERS_CHECKPOINT_MODE, "lossless capture on the rounded B01 continuation")
+        runner_bytes, packer = qualified_stdout_packer(stdout_compression_proof, frames[0][0] / "inputs/run.py")
+        for old, _, report, _, _ in frames:
+            inputs = old / "inputs"
+            plan = read(inputs / "review-plan.json")
+            require(report["case"]["periodic_chart"] == ROUNDED_CHART
+                    and report["case"]["runner"] == packer["previous"]["sha256"]
+                    and plan["readers"]["run.py"] == file_pin(inputs / "run.py") == packer["previous"],
+                    "the same verified capture runner in all three frames")
     destination.mkdir(parents=True)
     origins = {label: frame[3] for label, frame in zip(labels, frames)}
     decision = dict(wave=wave, window=window, end=end, inputs=origins, pairs=comparisons,
@@ -180,6 +219,8 @@ def prepare(previous, wave, destination, *, exact_rounding=False, review_workers
         decision["migration"] = file_pin(rounded_chart / "migration.json")
     if reader is not None:
         decision["integer_moment_reader"] = reader
+    if packer is not None:
+        decision["stdout_packer"] = packer
     write(destination / "parent-window.json", decision)
     if not passed or end == END:
         return decision
@@ -225,6 +266,12 @@ def prepare(previous, wave, destination, *, exact_rounding=False, review_workers
             plan["readers"][reader_name] = reader["replacement"]
             plan["integer_moment_reader"] = reader
             case["integer_moment_qualification"] = reader["qualification"]["sha256"]
+        if packer is not None:
+            (inputs / "run.py").write_bytes(runner_bytes)
+            require(file_pin(inputs / "run.py") == packer["replacement"], "same qualified capture runner staged")
+            plan["readers"]["run.py"] = packer["replacement"]
+            plan["stdout_packer"] = packer
+            case["runner"] = packer["replacement"]["sha256"]
         write(inputs / "case.json", case)
         plan["case"] = file_pin(inputs / "case.json")
         if exact_rounding:
@@ -308,10 +355,12 @@ def main():
     parser.add_argument("--review-workers", type=int, choices=(4, 8))
     parser.add_argument("--reuse-vertex-supports", action="store_true")
     parser.add_argument("--integer-moment-reader", type=Path)
+    parser.add_argument("--stdout-compression-proof", type=Path)
     args = parser.parse_args()
     decision = prepare(args.previous.resolve(), args.wave, args.destination.resolve(),
                        exact_rounding=args.exact_rounding, review_workers=args.review_workers,
-                       reuse_vertex_supports=args.reuse_vertex_supports, integer_moment_reader=args.integer_moment_reader)
+                       reuse_vertex_supports=args.reuse_vertex_supports, integer_moment_reader=args.integer_moment_reader,
+                       stdout_compression_proof=args.stdout_compression_proof)
     if not decision["passed"]:
         return 1
     if not decision["complete"]:

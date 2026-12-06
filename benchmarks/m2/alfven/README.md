@@ -2378,6 +2378,13 @@ and 38.24 seconds at level 1. Level 1 increased the compressed size from
 native trace.
 [Exact trace identity, part verification and timing samples](../../../tests/reference/m2c_oblique_wave/c02-b01-trace-compression-20261206/verification.json)
 
+Job 1145 rehearsed the level-1 writer and the qualified integer-moment
+reader together for all six frames. The rehearsal preserved the native
+inputs and rejected altered source or proof. The actual capture function
+replayed the archived trace and reproduced the level-1 compressed digest
+and all 818 parts. The rehearsal ran no new physical evolution.
+[Capture rehearsal and source archive](../../../tests/reference/m2c_oblique_wave/c02-b01-trace-compression-20261206/handoff/)
+
 ### Travelling window ten at the negative periodic seam
 
 The large-boost run, job 1045, recorded 213 accepted intervals and
@@ -2426,14 +2433,16 @@ $L_1$ difference was $1.90\times10^{-12}$ against the $10^{-8}$ limit.
 The strongest boosts took about 16 minutes of native evolution each and
 nearly 33 minutes of independent review.
 Jobs 1089 and 1090 released the three frames per wave for window eleven.
-Slurm jobs 1116 and 1112 wait on their respective three independent
-reviews. The controller checks both frame comparisons before releasing
-each successor and schedules the following comparison through window
-twelve. The complete rounded-chart period uses a separate manifest with
-the original build through window nine and a single verified transition
-to the rounded build.
+All six independent reviews passed. Both waves reached $11T/128$, and
+jobs 1116 and 1112 passed all four boost comparisons before releasing
+window twelve. The largest normalized $L_1$ difference was
+$1.94\times10^{-12}$ against the $10^{-8}$ limit. The complete
+rounded-chart period uses a separate manifest with the original build
+through window nine and a single verified transition to the rounded
+build.
 [Restart, control and Slurm release receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-chart-restart-20261206/verification.json)
 [Window-ten results and automatic handoff receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-chart-window10-20261206/window10-and-continuation.json) · [Controller sources](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-chart-window10-20261206/controller-sources.tar.gz)
+[Window-eleven results and window-twelve release](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-chart-window11-20261206/window11-and-continuation.json)
 
 ### Advective-gauge replay across the restart
 
