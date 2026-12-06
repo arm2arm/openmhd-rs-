@@ -485,12 +485,20 @@ vector norm.
 Job 848 reproduced the comparison statistics and exported the central
 slabs. The right column subtracts the $64^3$ result from the $128^3$
 result after restriction to the same $16^3$ comparison cells. Job 846
-halves the CFL number on the $64^3$ donor case, with a byte check of the
-original cycle-zero table. Independent comparison 847 follows that run.
+halved the CFL number on the $64^3$ donor case, reproduced the original
+cycle-zero table byte for byte and reached $t=0.02$ in 2,579 cycles. Its
+maximum normalized material drift was $5.63\times10^{-14}$.
 [Slab arrays](../../../tests/reference/m2c_c03_initial/ct-blast-donor-spatial-20261206/slabs.json) ·
 [Renderer](../../../tests/reference/m2c_c03_initial/ct-blast-donor-spatial-20261206/render.py)
 
 ![Density, gas pressure and total energy in the 64³ and 128³ Athena++ donor-cell blast, with signed common-grid differences](../../../docs/images/c03_ct_donor_spatial_20261206/ct-blast-donor-midplane.png)
+
+Independent comparison 847 measured the half-CFL differences on the
+common $16^3$ cells. The volume-averaged absolute differences were
+$1.45\times10^{-5}$ in density, 0.001700 in gas pressure and 0.0002694
+in the magnetic vector norm. The corresponding spatial differences
+were 424, 87 and 146 times as large for these matched donor-cell runs.
+[Completed timestep pair and spatial comparison](../../../tests/reference/m2c_c03_initial/ct-blast-donor-timestep-20261206/verification.json)
 
 ### Central slab comparisons
 
