@@ -1259,6 +1259,17 @@ from 37.387 to 37.259 seconds per step, a
 0.344% reduction against the 10% calibration gate.
 [FFT tiling comparison and original checkpoint receipts](../../../tests/reference/m2c_oblique_wave/c02-fft-column-tiles-20261206/verification.json)
 
+A separate comparison tested a smaller averaged Fourier shift, from
+$1/16$ to $1/64$. The first two runs completed on the same eight-core
+allocation. The comparison script then reused the cell-table variable for
+a timing counter and stopped. The independent read-only recovery checked
+the two original traces and checkpoints. Their largest state difference was
+$1.83\times10^{-12}$. The smaller shift increased the solve count from
+3,409 to 5,328 iterations and the median Heun step from 37.745 to 57.062
+seconds. The retained pair covers two steps of each selection, and the
+smaller shift missed the performance threshold for finer calibration.
+[Retained traces and recovered comparison](../../../tests/reference/m2c_oblique_wave/c02-pcg-screen-retained-pair-20261207/verification.json)
+
 
 
 Job 1124 compared eight and sixteen physical cores in alternating
@@ -1383,6 +1394,15 @@ and 34.33% for travelling. Absolute phase error also fell, by 0.00777 and
 0.00645 radians respectively. The $32^3$ and $64^3$ accuracy and
 convergence measurements for this candidate remain open.
 [Full-period measurements and original execution receipts](../../../tests/reference/m2c_oblique_wave/c02-projected-half-jump-full16-20261206/verification.json)
+
+At $32^3$, both eight-step windows passed their bounded physical checks.
+The half-jump change lowered the harmonic amplitude deficit by 48.60% for
+standing and 49.15% for travelling. Total normalized magnetic error fell
+by 3.12% and 8.54%, below the 15% continuation threshold for both waves.
+The initial magnetic error was 0.3445% of the wave amplitude in all four
+runs, and the paired runs used the same projected initial field.
+[Standing review](../../../tests/reference/m2c_oblique_wave/c02-half-jump-window32-20261206/standing.json) ·
+[Travelling review](../../../tests/reference/m2c_oblique_wave/c02-half-jump-window32-20261206/travelling.json)
 
 Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
 same build and registered rigid catalog. Both use projected initial

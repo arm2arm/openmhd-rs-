@@ -1,0 +1,303 @@
+{
+  "binary": {
+    "bytes": 6569184,
+    "sha256": "1668b83a62b37c7a14421d5e9f79449d8b0756fb5b33cae06168dc1608feedad"
+  },
+  "case": {
+    "args": [
+      "--rigid-rest-frame",
+      "evolve-compact-cell-averages-projected-initial-v1",
+      "travelling",
+      "catalog.txt",
+      "4",
+      "512"
+    ],
+    "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+    "cap_count": 512,
+    "catalog_receipt_sha256": "7b000979dba7c4be9b0d21014adc9f4508a7005c0f96ad062242e6aa82dc528a",
+    "catalog_sha256": "35e8891c368709477f04d13a3adf1a245b344b0e2cd3401fa0e98f88bd61caf5",
+    "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+    "frame": "rigid-mesh-rest-v1",
+    "memory": "16Gi",
+    "mesh": "jitter",
+    "motion": "rigid",
+    "n": 32,
+    "program": "m2c-alfven",
+    "seconds": 14400,
+    "source": "63e37d09949c5c2dc9911b7e813c93063db74adc",
+    "threads": 8,
+    "wave": "travelling"
+  },
+  "complete_abba": false,
+  "eligible_for_fine_release": false,
+  "heun_fractional_reduction": -0.5117860473540885,
+  "interrupted_comparison": {
+    "bytes": 789,
+    "sha256": "09f9bf3e6a936dcd3fbf4cd0064163d44c9fbdef1425b95c22e1f9b1f823206e"
+  },
+  "job": "1287",
+  "matched_state": true,
+  "median_heun_seconds": {
+    "original": 37.744685613,
+    "tighter": 57.061889071500005
+  },
+  "native_executed": false,
+  "native_job": "1254",
+  "prior": {
+    "bytes": 13272,
+    "sha256": "cae28ce5f97472dce25eac7a6649b0ed0d2f4d9303ef2705a5ee50e4971e9b52"
+  },
+  "samples": {
+    "original": {
+      "clock": [
+        {
+          "heun_seconds": 37.810937668,
+          "phases_seconds": {
+            "accepted_rates": 0.451426596,
+            "corrector_projection": 17.23420966,
+            "predictor_projection": 17.267745024,
+            "predictor_rates": 0.443856029
+          },
+          "projection_fraction": 0.912486090319827,
+          "step": 1
+        },
+        {
+          "heun_seconds": 37.678433558,
+          "phases_seconds": {
+            "accepted_rates": 0.43017599,
+            "corrector_projection": 17.303473468,
+            "predictor_projection": 17.194351632,
+            "predictor_rates": 0.417065966
+          },
+          "projection_fraction": 0.9155854382028925,
+          "step": 2
+        }
+      ],
+      "costs": [
+        {
+          "iterations": 381,
+          "normal_ns": 5546496430,
+          "preconditioner_ns": 1453736068,
+          "total_ns": 7661151967
+        },
+        {
+          "iterations": 471,
+          "normal_ns": 6981289411,
+          "preconditioner_ns": 1803941089,
+          "total_ns": 9598589116
+        },
+        {
+          "iterations": 381,
+          "normal_ns": 5620805527,
+          "preconditioner_ns": 1433090909,
+          "total_ns": 7718998962
+        },
+        {
+          "iterations": 471,
+          "normal_ns": 6933386458,
+          "preconditioner_ns": 1758766402,
+          "total_ns": 9507251648
+        },
+        {
+          "iterations": 381,
+          "normal_ns": 5599177708,
+          "preconditioner_ns": 1414166120,
+          "total_ns": 7683020198
+        },
+        {
+          "iterations": 471,
+          "normal_ns": 6942156498,
+          "preconditioner_ns": 1735279103,
+          "total_ns": 9503110035
+        },
+        {
+          "iterations": 381,
+          "normal_ns": 5604498281,
+          "preconditioner_ns": 1384748160,
+          "total_ns": 7678807189
+        },
+        {
+          "iterations": 472,
+          "normal_ns": 7038213274,
+          "preconditioner_ns": 1745087305,
+          "total_ns": 9615782011
+        }
+      ],
+      "geometry": "0bf7390239b5cf67c2003996cf36e42262e3078c14f80b7a3aebd5d4a10719a0",
+      "native": {
+        "bytes": 513,
+        "sha256": "0aebf92a004bb0d7f296783c18ce0e0c682ae08350c10469b780f54e848ce914"
+      },
+      "norms": {
+        "fallbacks": 0,
+        "initial_B_L1_over_amplitude": 0.003445042334379629,
+        "iterations": 3409,
+        "max_budget": 1.3655743202889425e-14,
+        "max_gcl": 0.0,
+        "max_mean": 5.444566420605262e-15,
+        "max_residual": 1.0026967488572521e-11,
+        "min_density": 0.9999299327086882,
+        "min_pressure": 0.09964166277180939
+      },
+      "receipt": {
+        "digest": "5ee8b7e93b075ef58698d1b1fbf406b7870055edbc0694ba98f62fb7a5204927",
+        "finished": false,
+        "first": 0,
+        "last": 2,
+        "parent": "-",
+        "size": 5243456,
+        "time": 0.0010439892262204078
+      },
+      "state": {
+        "checkpoint": {
+          "bytes": 5243456,
+          "sha256": "5ee8b7e93b075ef58698d1b1fbf406b7870055edbc0694ba98f62fb7a5204927"
+        },
+        "payload_sha256": "774415228c0d2f425a8f3bdd6b899b0c715d8caf453164df8d82a7e87c26b8ae",
+        "source_fingerprint": "045ce8e68234e3a2ad1e148ec92530a2f5da0a5560f2126c02a79ac1b55588d2"
+      },
+      "stdout": {
+        "bytes": 206470142,
+        "inventory": {
+          "CELL": 32768,
+          "END_SNAPSHOT": 1,
+          "FACE_RECONSTRUCTION": 2,
+          "POLYGON": 517700,
+          "SNAPSHOT": 1,
+          "STAGE": 4,
+          "m2c-oblique-alfven-compact-cell-averages-projected-initial-v1-rigid-mesh-rest-v1": 1
+        },
+        "sha256": "e0ace4a5eae9b308279e48d8adcbd3c93ef4225b07e0cf78423b860de7a4b85d"
+      }
+    },
+    "tighter": {
+      "clock": [
+        {
+          "heun_seconds": 57.044031803,
+          "phases_seconds": {
+            "accepted_rates": 0.447073052,
+            "corrector_projection": 26.877327717,
+            "predictor_projection": 26.832375195,
+            "predictor_rates": 0.440061103
+          },
+          "projection_fraction": 0.9415481552475986,
+          "step": 1
+        },
+        {
+          "heun_seconds": 57.07974634,
+          "phases_seconds": {
+            "accepted_rates": 0.429403648,
+            "corrector_projection": 26.801990461,
+            "predictor_projection": 26.997926124,
+            "predictor_rates": 0.419381669
+          },
+          "projection_fraction": 0.9425395176870016,
+          "step": 2
+        }
+      ],
+      "costs": [
+        {
+          "iterations": 596,
+          "normal_ns": 8788755967,
+          "preconditioner_ns": 2204069130,
+          "total_ns": 12024059712
+        },
+        {
+          "iterations": 736,
+          "normal_ns": 10827376161,
+          "preconditioner_ns": 2692030924,
+          "total_ns": 14800006960
+        },
+        {
+          "iterations": 596,
+          "normal_ns": 8779716717,
+          "preconditioner_ns": 2239739633,
+          "total_ns": 12024489725
+        },
+        {
+          "iterations": 736,
+          "normal_ns": 10834096900,
+          "preconditioner_ns": 2723971366,
+          "total_ns": 14844191065
+        },
+        {
+          "iterations": 596,
+          "normal_ns": 8906145112,
+          "preconditioner_ns": 2121405163,
+          "total_ns": 12093843066
+        },
+        {
+          "iterations": 736,
+          "normal_ns": 10970641237,
+          "preconditioner_ns": 2615635280,
+          "total_ns": 14895656923
+        },
+        {
+          "iterations": 596,
+          "normal_ns": 8836580957,
+          "preconditioner_ns": 2076694697,
+          "total_ns": 11966042690
+        },
+        {
+          "iterations": 736,
+          "normal_ns": 10932437336,
+          "preconditioner_ns": 2571815510,
+          "total_ns": 14827367467
+        }
+      ],
+      "geometry": "0bf7390239b5cf67c2003996cf36e42262e3078c14f80b7a3aebd5d4a10719a0",
+      "native": {
+        "bytes": 514,
+        "sha256": "666b5226631df47c16374db787c613df41d743ace51517641b50e9ee90c3714a"
+      },
+      "norms": {
+        "fallbacks": 0,
+        "initial_B_L1_over_amplitude": 0.0034450423343790064,
+        "iterations": 5328,
+        "max_budget": 1.3655743202889425e-14,
+        "max_gcl": 0.0,
+        "max_mean": 8.300065431617439e-15,
+        "max_residual": 9.9400248554588e-12,
+        "min_density": 0.9999299327086886,
+        "min_pressure": 0.09964166277177593
+      },
+      "receipt": {
+        "digest": "a8e0be909aefecef3fec46691d34a96f92000b34b3a90d6385a89637ce8d95b5",
+        "finished": false,
+        "first": 0,
+        "last": 2,
+        "parent": "-",
+        "size": 5243456,
+        "time": 0.0010439892262204078
+      },
+      "state": {
+        "checkpoint": {
+          "bytes": 5243456,
+          "sha256": "a8e0be909aefecef3fec46691d34a96f92000b34b3a90d6385a89637ce8d95b5"
+        },
+        "payload_sha256": "dc7fce082b6040bd1ee0de342269563887cee766e4adad64e52ca121b9a06a8f",
+        "source_fingerprint": "045ce8e68234e3a2ad1e148ec92530a2f5da0a5560f2126c02a79ac1b55588d2"
+      },
+      "stdout": {
+        "bytes": 206470146,
+        "inventory": {
+          "CELL": 32768,
+          "END_SNAPSHOT": 1,
+          "FACE_RECONSTRUCTION": 2,
+          "POLYGON": 517700,
+          "SNAPSHOT": 1,
+          "STAGE": 4,
+          "m2c-oblique-alfven-compact-cell-averages-projected-initial-v1-rigid-mesh-rest-v1": 1
+        },
+        "sha256": "e24ab192898ad39042a4c00083c4617371454bb7b7165c688b95283159966afe"
+      }
+    }
+  },
+  "schema": "m2c-c02-pcg-retained-pair-review-v1",
+  "state_differences": {
+    "accepted_material_density": 1.2117810055016013e-14,
+    "accepted_potential_and_phi": 1.830839299610254e-12,
+    "initial_magnetic_vector_over_amplitude": 1.4559897728862028e-12
+  },
+  "state_limit": 1e-08
+}
