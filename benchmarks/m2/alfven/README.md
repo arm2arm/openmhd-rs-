@@ -1519,10 +1519,19 @@ native exported references and measured relative errors of 1.164% and
 tessellation and checked all 262,144 cells and 2,070,686 shared faces in
 each final snapshot. Both final magnetic errors pass the registered 2%
 limit, at 1.16366% for standing and 1.71862% for travelling. Both endpoints
-and their final-segment stages passed the six physical checks. The
-full-period review joins these endpoints with the initial-snapshot and
-complete clock review from job 936.
+and their final-segment stages passed the six physical checks.
 [Independent finest endpoint review](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-period-recovery-20261206/finest-endpoint-pair.json)
+
+Job 936 checked the original initial snapshots, all six linked native
+segments per wave and the full predictor and corrector clocks. Job 937
+joined that evidence to the exact final snapshots. Both full periods
+passed all six physical checks across 2,050 stages per wave. The highest
+normalized gas and mean-field errors were $6.95\times10^{-14}$ and
+$4.68\times10^{-14}$, respectively. The largest projection residual was
+$9.04\times10^{-12}$. Both waves maintained positive density and
+pressure with zero geometric-conservation residual and zero face
+fallbacks.
+[Full-period physical checks and all 12 original execution identities](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-period-recovery-20261206/finest-full-periods.json)
 
 The earlier coarse replays used a different binary. The new $8^3$ replays
 use the exact finest executable and both passed all six independent
