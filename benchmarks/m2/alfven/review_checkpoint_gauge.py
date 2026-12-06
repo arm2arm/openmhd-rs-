@@ -6,9 +6,9 @@ import math
 from pathlib import Path
 import struct
 
-from advance_b01_slurm import closed_frame
+from advance_b01_slurm import closed_case, closed_frame
 from checkpoint_pair_data import file_pin
-from evolution_inputs import RESOLVED_WINDOW_MODES
+from evolution_inputs import RESOLVED_WINDOW_MODES, ROUNDED_CHART, ROUNDED_CHART_FIRST_WINDOW
 from oblique_wave import AMPLITUDE, GUIDE
 from review_b01_period import review_frame
 from review_checkpoint_window import read_checkpoint
@@ -68,20 +68,36 @@ def replay_window(trace, native, clock, ledgers, offset, rate):
 
 def audit_chain(plan):
     wave, boost = plan["wave"], plan["boost"]
+    family = plan["family"]
+    rounded = plan.get("rounded_family")
     require(wave in ("standing", "travelling") and type(boost) is int and boost in (0, 1, 2)
-            and bool(plan["windows"]) and set(plan["family"]) == {"source", "binary", "catalog_sha256"},
+            and bool(plan["windows"]) and set(family) == {"source", "binary", "catalog_sha256"},
             "registered deforming B01 frame and window inventory")
+    if rounded is not None:
+        require(set(rounded) == set(family) and rounded["catalog_sha256"] == family["catalog_sha256"]
+                and all(rounded[key] != family[key] for key in ("source", "binary"))
+                and len(plan["windows"]) >= ROUNDED_CHART_FIRST_WINDOW,
+                "one rounded-chart build and the original catalog after the checkpoint transition")
     label = f"{wave}-{boost}"
     offset = (0., 0., 0.)
     elapsed = Fraction(0)
     prior = gauge = None
     windows = []
     for window, entry in enumerate(plan["windows"], 1):
-        stage, output, report, verified, parent = closed_frame(Path(entry["path"]), label, entry["job"])
+        if "case_directory" in entry:
+            require(set(entry) == {"case_directory", "job"}, "exact original external frame locator")
+            source = closed_case(Path(entry["case_directory"]), entry["job"])
+        else:
+            require(set(entry) == {"path", "job"}, "exact original frame locator")
+            source = closed_frame(Path(entry["path"]), label, entry["job"])
+        stage, output, report, verified, parent = source
         case = report["case"]
+        use_rounded = rounded is not None and window >= ROUNDED_CHART_FIRST_WINDOW
+        expected = rounded if use_rounded else family
         require((case["wave"], case["window"], case["boost"]) == (wave, window, boost)
-                and all(case[key] == value for key, value in plan["family"].items()),
-                "same registered executable, case and frame through the chain")
+                and case.get("periodic_chart") == (ROUNDED_CHART if use_rounded else None)
+                and all(case[key] == value for key, value in expected.items()),
+                "same registered executable, chart, case and frame through the chain")
         checkpoint = read_checkpoint((output / "checkpoint.bin").read_bytes(), case, include_gauge=True)
         require(checkpoint["time"] == report["clock"]["end"]
                 and report["intervals"] == len(report["ledgers"]), "original checkpoint clock and ledger")
@@ -91,17 +107,17 @@ def audit_chain(plan):
             require(mode in RESOLVED_WINDOW_MODES, "registered resolved B01 profile")
             gauge = checkpoint["gauge"]
             exact_rate, rate = cross_rates(gauge["velocity"], gauge["guide"])
-        else:
+        review_frame(report, verified["review"], wave, boost, window, parent, mode)
+        if prior is not None:
             require(parent is not None and parent["review_sha256"] == prior["review"]["sha256"]
                     and parent["checkpoint_sha256"] == prior["checkpoint"]["sha256"],
                     "the immediate independently reviewed checkpoint is the parent")
             saved = read_checkpoint((stage / "inputs/parent.bin").read_bytes(), case, include_gauge=True)
-            require(saved["sha256"] == prior["checkpoint"]["sha256"]
-                    and saved["gauge"]["offset"] == offset,
+            require(saved["sha256"] == report["parent_sha256"] and saved["gauge"]["offset"] == offset
+                    and all(saved["gauge"][key] == gauge[key] for key in ("guide", "velocity")),
                     "restart retains the previously replayed gauge words")
         require(all(checkpoint["gauge"][key] == gauge[key] for key in ("guide", "velocity")),
                 "the stored guide field and reference velocity stay fixed")
-        review_frame(report, verified["review"], wave, boost, window, parent, mode)
         last_offset = offset
         with (output / "stdout.raw").open("rb") as trace:
             offset, duration, drift = replay_window(
@@ -117,10 +133,15 @@ def audit_chain(plan):
                             faces_born=sum(step["ledger"]["born"] for step in report["ledgers"]),
                             entering_offset=last_offset, accepted_offset=offset,
                             max_stage_normalized_mean_drift=drift, absolute_offset_roundoff=float(roundoff)))
+        if "parent_migration" in report:
+            windows[-1]["parent_migration"] = report["parent_migration"]
         prior = verified
-    return dict(schema="m2c-b01-deforming-gauge-replay-v1", wave=wave, boost=boost, family=plan["family"],
-                guide=gauge["guide"], reference_velocity=gauge["velocity"], rounded_rate=rate,
-                windows=windows, passed=True)
+    result = dict(schema="m2c-b01-deforming-gauge-replay-v1", wave=wave, boost=boost, family=family,
+                  guide=gauge["guide"], reference_velocity=gauge["velocity"], rounded_rate=rate,
+                  windows=windows, passed=True)
+    if rounded is not None:
+        result.update(schema="m2c-b01-rounded-chart-gauge-replay-v1", rounded_family=rounded)
+    return result
 
 
 def main():
