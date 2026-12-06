@@ -2262,6 +2262,15 @@ release window eight with four Rust solver threads and eight independent
 review workers per frame.
 [Successful rehearsal, controller source and Slurm receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-standing-review8-handoff-20261206/verification.json)
 
+The seventh and eighth strict travelling windows passed both boost
+comparisons through $8T/128$. Each of the six frame runs accepted
+257 intervals. Across 3,084 predictor and corrector stages, the highest
+true projection residual was $7.54\times10^{-12}$ against $10^{-11}$.
+The largest normalized $L_1$ difference across all four boost
+comparisons was $1.65\times10^{-12}$ against $10^{-8}$.
+Jobs 959–961 started window nine from the three verified checkpoints.
+[Both window comparisons and ninth-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-travelling-windows7-8-20261206/verification.json)
+
 [Earlier third-window outcomes and common-profile launches](../../../tests/reference/m2c_oblique_wave/c02-b01-common-resolved-limiters-20261206/verification.json)
 
 ### Geometry rebuild for rigid jittered meshes
