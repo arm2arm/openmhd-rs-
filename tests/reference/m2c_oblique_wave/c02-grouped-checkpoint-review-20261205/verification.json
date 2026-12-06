@@ -312,6 +312,70 @@
     ],
     "workers": 4
   },
+  "recovered_grouped_review": {
+    "closed_allocation": "628",
+    "input_manifest": {
+      "bytes": 2907,
+      "sha256": "2ca4fd09986854f5f8d6139350b5938c814a6f6abad543380c84641f48433cb5"
+    },
+    "observations": {
+      "job": "628",
+      "native_execution": false,
+      "results": [
+        {
+          "identical": true,
+          "original": "492",
+          "pair_records": {
+            "bytes": 160254656,
+            "initial_snapshot_sha256": "d35b6784bbfce1dff2079c6ccc62f6a220cd63891229fa789a18782adff847d0",
+            "native_sha256": "fa05890d1751056ed8a55d37c95a30b7eb8c0be10fbb51a6ac4619efc30bd3cb",
+            "schema": "m2c-checkpoint-pair-records-v1",
+            "sha256": "d1cfb50aafd922465b2cb4a8f72f56ddd2629720728d066d8c95fc8298fb76f5"
+          },
+          "report": {
+            "bytes": 371739,
+            "sha256": "459163bad76e530c528abccb079820e307411f70e256f39bb156775483e9e321"
+          },
+          "states": 259
+        },
+        {
+          "identical": true,
+          "original": "545",
+          "pair_records": {
+            "bytes": 318438830,
+            "initial_snapshot_sha256": "d35b6784bbfce1dff2079c6ccc62f6a220cd63891229fa789a18782adff847d0",
+            "native_sha256": "a12f0322d919b5f89887893e4191bfb7764f91b45c828c13062350ae47f35672",
+            "schema": "m2c-checkpoint-pair-records-v1",
+            "sha256": "69c0cf6417d5151140b5231f6ef4a7b8952c9dad321004eb3b65437699aa5d9d"
+          },
+          "report": {
+            "bytes": 736007,
+            "sha256": "ff686c8fafff347fdecff532734d5000b066886633973c5ed9cc1fc43eb5182b"
+          },
+          "states": 515
+        }
+      ],
+      "same_original_comparison": {
+        "bytes": 24121,
+        "sha256": "334a426bfa30c75282140a5f7a682dc472fc0b6eb169b4b294176c23fb2ae2f4"
+      },
+      "same_pair_records": true,
+      "same_per_case_reports": true,
+      "wall_seconds": 8297.768027066999,
+      "workers": 2
+    },
+    "original_allocation": "599",
+    "original_terminal_state": "NODE_FAIL",
+    "receipt": {
+      "bytes": 1548,
+      "sha256": "db0171b60e99b62eefec4bc3a958f3f6e9c1b1fedcc3c080eee97b52d3923da0"
+    },
+    "retained_archive": {
+      "bytes": 123095,
+      "sha256": "b8e8192045515bf60c9bd3f909bd5e43f7c47a72e95447541e49289408a395ef"
+    },
+    "terminal_exit_code": "0:0"
+  },
   "retained": {
     "archive_replay.py": {
       "bytes": 5178,

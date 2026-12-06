@@ -2296,6 +2296,12 @@ a native polygon sign in one solution still failed that solution's
 orientation check. Median review time for the two snapshots fell from
 10.34 to 5.25 seconds with four workers. Job 599 is queued to compare the
 entire two archived windows with their previous reports and compact records.
+The full replay of the archived 258- and 514-interval standing windows
+also completed on Newton. After the original allocation failed on its
+node, job 628 ran the same review inputs on two CPUs. Both per-case
+reports, both paired state records and the final comparison matched
+their archived identities. The actual elapsed review time was 2 hours
+18 minutes.
 [Grouped snapshot measurements and travelling gate receipt](../../../tests/reference/m2c_oblique_wave/c02-grouped-checkpoint-review-20261205/verification.json)
 
 ### Measuring an evolved wave on its final mesh
