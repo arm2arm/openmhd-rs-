@@ -1227,6 +1227,16 @@ per step, a 61.5% reduction. Stage-solve iterations decreased from
 $2.45\times10^{-12}$, and all four trials passed the physical checks.
 [Measured travelling comparison and checkpoint identities](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/averaged-screen-n32-travelling-trial.json)
 
+A second Fourier preconditioner averaged the normal matrices of 64
+spatially sampled curl rows and retained the exact mean positive screen.
+The same sparse normal system and residual checks governed every solve.
+Job 1193 repeated the two-step $32^3$ travelling comparison on eight
+physical cores. The largest checked state difference was
+$1.26\times10^{-12}$. The sampled preconditioner reduced the iteration
+count from 6,818 to 6,446 and median Heun time from 30.63 to 29.32 seconds.
+The 4.3% time reduction falls below the 10% gate for finer calibration.
+[Matched measurements, eight Rust controls and source replay](../../../tests/reference/m2c_oblique_wave/c02-sampled-normal-20261206/verification.json)
+
 Job 1124 compared eight and sixteen physical cores in alternating
 order from the same travelling-wave step-two checkpoint. The four
 replays of steps three and four produced identical scientific traces
