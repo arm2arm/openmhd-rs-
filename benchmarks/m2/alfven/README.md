@@ -1248,6 +1248,18 @@ from 39.491 to 39.472 seconds per step. The
 0.047% reduction fell below the 10% gate for finer calibration.
 [Corrector-seed comparison and source receipts](../../../tests/reference/m2c_oblique_wave/c02-corrector-seed-20261206/verification.json)
 
+Another trial parallelized the vertical FFT columns by tiles. Its
+controls reproduced the serial FFT binary64 words at sides 16, 17,
+32 and 64. In job 1233 all four physical checks passed and both
+executables produced identical stdout and checkpoint payloads. The
+first comparison included the build fingerprint in the envelope
+equality test. The preserved scientific payload hashes match. Both
+executables used 6,818 iterations. Median Heun time changed
+from 37.387 to 37.259 seconds per step, a
+0.344% reduction against the 10% calibration gate.
+[FFT tiling comparison and original checkpoint receipts](../../../tests/reference/m2c_oblique_wave/c02-fft-column-tiles-20261206/verification.json)
+
+
 
 Job 1124 compared eight and sixteen physical cores in alternating
 order from the same travelling-wave step-two checkpoint. The four
