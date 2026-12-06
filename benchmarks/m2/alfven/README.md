@@ -2213,8 +2213,9 @@ its sequential binary64 reconstruction. Across 6,190 stages the largest
 normalized magnetic-mean drift was $5.62\times10^{-15}$. The maximum
 checkpoint offset difference from the exact integration of the same
 time increments was $1.30\times10^{-15}$. The audits used the original
-deforming traces, which include face births. The nonconstant gauge
-requires separate evidence.
+deforming traces, which include face births. The separate S9 campaign
+qualifies the nonconstant gauge and auxiliary origin on periodic product
+grids. [S9 gauge and origin measurements](../../../docs/galaxy/M2C_NONCONSTANT_GAUGE.md#measured-s9-outcome)
 
 The separate resolved-face travelling comparison passed through
 $5T/128$ in job 719. Its largest normalized $L_1$ difference was
