@@ -5,6 +5,55 @@
     "sha256": "713d56e4d022229928b65eb563e00b10a14f58fba89d4995e7c6a19a9b13ad3e"
   },
   "exact_max_exchange_bound": "2093425746118685545853779894463843249635/730750818665451459101842416358141509827966271488",
+  "fifth_window_coarse_completion": {
+    "B_L1_over_amplitude": 0.6924206554744294,
+    "archive": {
+      "archive": {
+        "bytes": 95043,
+        "sha256": "8727635af9862291bedc6279361d3490a14340cae39020601c546ece7482ac9b"
+      },
+      "archive_name": "closed-native-and-review-release.tar.gz",
+      "inventory": {
+        "bytes": 12660,
+        "sha256": "e06900910849d7f316fe8146054f04afde87c79d73e167115192dfaf21f12f54"
+      },
+      "inventory_name": "verified-native-launch-inputs.json",
+      "results_path": "results/newton_slurm_20261204/c02-period-review-release-20261206"
+    },
+    "compulsory_samples": 3099,
+    "endpoint": 0.010439892262204077,
+    "forms_whole_window_ladder": false,
+    "intervals": 257,
+    "max_normalized_cell_gas_error": 0.0,
+    "receipt": {
+      "capture": {
+        "bytes": 425,
+        "sha256": "4e895fa35c1cc5dcd4a57f56a45ddc9d03e46bbd70856312da5bb0b2fdd55fa5"
+      },
+      "checkpoint": {
+        "bytes": 82460,
+        "sha256": "c0cf4d2f454f11498ed1670262e128b90cea650a3a47cd17840547604fb28e87"
+      },
+      "native": {
+        "bytes": 2001,
+        "sha256": "d6cd384cb1a084f0b0683b2aeacbcb71970f00adcb6d864d6df320cface7b1df"
+      },
+      "pair_records": {
+        "bytes": 160354385,
+        "initial_snapshot_sha256": "a5eb5a82ee31858f1fb255328ad4c79e9be3cdaddf6f202fa093242c7282df36",
+        "native_sha256": "ac0817aba3f517d6ebc77ad83512df614e4f47db4e9e5b8256463ce06ff2840e",
+        "schema": "m2c-checkpoint-pair-records-v1",
+        "sha256": "91b0294dc92dc6ff1de6b58638cc5679a361e1d6f840b30886720e2eee69d240"
+      },
+      "passed": true,
+      "review": {
+        "bytes": 370445,
+        "sha256": "5a49c28190425cc9bdd85952216a91642858dee60f756698ecad2a30d1a2019a"
+      },
+      "whole_C02": false,
+      "workflow": "slurm/704"
+    }
+  },
   "fifth_window_gate": {
     "actual_prerequisites": [
       "613",

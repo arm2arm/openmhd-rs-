@@ -175,6 +175,225 @@
     },
     "state_observed": "both running in Slurm after release"
   },
+  "rigid_16_full_periods": {
+    "all_physical_checks_passed": true,
+    "archive": {
+      "archive": {
+        "bytes": 95043,
+        "sha256": "8727635af9862291bedc6279361d3490a14340cae39020601c546ece7482ac9b"
+      },
+      "archive_name": "closed-native-and-review-release.tar.gz",
+      "inventory": {
+        "bytes": 12660,
+        "sha256": "e06900910849d7f316fe8146054f04afde87c79d73e167115192dfaf21f12f54"
+      },
+      "inventory_name": "verified-native-launch-inputs.json",
+      "results_path": "results/newton_slurm_20261204/c02-period-review-release-20261206"
+    },
+    "cases": {
+      "projected": {
+        "checks": {
+          "gas_budgets": true,
+          "gcl": true,
+          "mean_field": true,
+          "positive_stages": true,
+          "projection": true,
+          "quadratic_face_coverage": true
+        },
+        "extrema": {
+          "gas_budget": 5.359697360259365e-15,
+          "gcl": 1.8047622291425535e-14,
+          "mean_field": 6.534871144997719e-15,
+          "minimum_density": 0.9797636068313671,
+          "minimum_pressure": 0.09781747223048158,
+          "quadratic_face_fallbacks": 0,
+          "solve_residual": 1.0011660311284821e-11
+        },
+        "files": {
+          "case.json": {
+            "bytes": 699,
+            "sha256": "9dedebd984659b06b31a873e465648f3ed7abec2bdf44e7db047e1f7cd930ff6"
+          },
+          "inputs.sha256": {
+            "bytes": 639,
+            "sha256": "7418bc5fb5a0514d8c112556c621d82a3d1f31ed3dfda33c392d8aa4e73c4d4b"
+          },
+          "result.json": {
+            "bytes": 3942,
+            "sha256": "55304c265628aec2206257ff94aa74dec5a2b012847b254076dc766e174e8fc9"
+          },
+          "review.json": {
+            "bytes": 2720,
+            "sha256": "5ce38256d486de7c3846178bf9a557d5853dd7499bb536151910f568e0aef6b0"
+          }
+        },
+        "final": {
+          "A_L1": 0.0065918396222536604,
+          "B_L1_over_amplitude": 0.48483100773040083,
+          "cells": 4096,
+          "divergence_rms": {
+            "cell_ls": 0.038546512109179094,
+            "face_limited": 0.09186975926799401,
+            "face_mean": 0.05405844515891845
+          },
+          "faces": 32404,
+          "gas": [
+            1.0,
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732,
+            1.16
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 0.9797655477706899,
+          "minimum_pressure": 0.10134564434232789,
+          "scaled_mean_drift": 0.0,
+          "step": 257,
+          "time": 0.2672612419124244,
+          "volume": 1.0,
+          "volume_mean_B": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ]
+        },
+        "heun_stages": 514,
+        "initial": {
+          "A_L1": 0.014908873494988454,
+          "B_L1_over_amplitude": 0.01908874724310591,
+          "cells": 4096,
+          "divergence_rms": {
+            "cell_ls": 0.07780833417030951,
+            "face_limited": 0.1949885958753223,
+            "face_mean": 0.11298359019337766
+          },
+          "faces": 32404,
+          "gas": [
+            1.0,
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732,
+            1.16
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 1.0,
+          "minimum_pressure": 0.09776617153341358,
+          "scaled_mean_drift": 0.0,
+          "step": 0,
+          "time": 0.0,
+          "volume": 1.0,
+          "volume_mean_B": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ]
+        },
+        "native_job": "652",
+        "passed": true
+      },
+      "sampled": {
+        "checks": {
+          "gas_budgets": true,
+          "gcl": true,
+          "mean_field": true,
+          "positive_stages": true,
+          "projection": true,
+          "quadratic_face_coverage": true
+        },
+        "extrema": {
+          "gas_budget": 6.125368411724989e-15,
+          "gcl": 1.8047622291425535e-14,
+          "mean_field": 5.46805135960509e-15,
+          "minimum_density": 0.9825962962394643,
+          "minimum_pressure": 0.0933118565093641,
+          "quadratic_face_fallbacks": 0,
+          "solve_residual": 1.0012761994642805e-11
+        },
+        "files": {
+          "case.json": {
+            "bytes": 705,
+            "sha256": "8d8737a3dd78c69898fbd599c371372e75f65cd3831ebe1085889ba0de4ec0ad"
+          },
+          "inputs.sha256": {
+            "bytes": 639,
+            "sha256": "defcf6cfde8057dad74712e3c18b0bb6c2dbe04965a4f38eaf909f28c18026a4"
+          },
+          "result.json": {
+            "bytes": 3954,
+            "sha256": "ca767f6eac88279094e2e54e4c4c8afbffe1581cbded1301d53198250f08ff39"
+          },
+          "review.json": {
+            "bytes": 2720,
+            "sha256": "51053481a074be934dabbeb48a243447787406ccf780b5a0d94dfb39ec6158c2"
+          }
+        },
+        "final": {
+          "A_L1": 0.005326799364327189,
+          "B_L1_over_amplitude": 0.6056508783216044,
+          "cells": 4096,
+          "divergence_rms": {
+            "cell_ls": 0.028457053644014914,
+            "face_limited": 0.0657912416050287,
+            "face_mean": 0.039366928230170635
+          },
+          "faces": 32404,
+          "gas": [
+            1.0,
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732,
+            1.16
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 0.982747175368279,
+          "minimum_pressure": 0.10202868529292435,
+          "scaled_mean_drift": 0.0,
+          "step": 257,
+          "time": 0.2672612419124244,
+          "volume": 1.0,
+          "volume_mean_B": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ]
+        },
+        "heun_stages": 514,
+        "initial": {
+          "A_L1": 7.793329364866335e-18,
+          "B_L1_over_amplitude": 0.345536857714631,
+          "cells": 4096,
+          "divergence_rms": {
+            "cell_ls": 0.06192213255574374,
+            "face_limited": 0.12211256326780857,
+            "face_mean": 0.08300087991535791
+          },
+          "faces": 32404,
+          "gas": [
+            1.0,
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732,
+            1.16
+          ],
+          "gas_budget": 0.0,
+          "minimum_density": 1.0,
+          "minimum_pressure": 0.0926647469195805,
+          "scaled_mean_drift": 0.0,
+          "step": 0,
+          "time": 0.0,
+          "volume": 1.0,
+          "volume_mean_B": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ]
+        },
+        "native_job": "651",
+        "passed": true
+      }
+    },
+    "spatial_convergence_gate_closed": false
+  },
   "rigid_8_full_periods": {
     "projected": {
       "native_report": {

@@ -926,8 +926,12 @@ and 54.65% for the sampled-potential profile.
 Both rigid $8^3$ periods passed the same six physical checks. Projection
 reduced the initial magnetic L1 error from 74.63% to 6.06% of the transverse
 amplitude. The final error fell from 67.88% to 67.31%, and all three final
-RMS divergence diagnostics increased. Jobs 651 and 652 run the sampled
-and projected rigid $16^3$ periods, respectively.
+RMS divergence diagnostics increased. Jobs 651 and 652 completed the
+sampled and projected rigid $16^3$ periods in 257 accepted steps. Each
+passed all six physical checks. The final magnetic error fell from
+60.57% to 48.48%. Final RMS divergence rose from 0.02846 to 0.03855
+for cell least squares, from 0.03937 to 0.05406 for the arithmetic
+face mean, and from 0.06579 to 0.09187 for the limited face field.
 
 The fixed $16^3$ projected checkpoint after step 2 resumed for two steps.
 All six recorded stage and reconstruction lines matched steps 3 and 4
@@ -2267,8 +2271,11 @@ checkpoint check used window four as the successor. Job 703 reproduced
 that error with a focused control, passed it with the corrected
 window-five request and verified all three loaders against the genuine
 checkpoint. It released the three refinements in jobs 704–706 and their
-adjacent comparisons in jobs 707 and 708. Window-five results are pending.
-[Fourth-window comparison and fifth-window preflight](../../../tests/reference/m2c_oblique_wave/c02-slurm-travelling-fourth-finer-20261206/verification.json).
+adjacent comparisons in jobs 707 and 708. The coarse run in job 704
+reached $5T/128$ and passed independent review of 257 intervals and
+3,099 compulsory face samples. Its maximum normalized per-cell gas
+error was zero. Both finer endpoints and their comparisons are pending.
+[Fourth-window comparison, fifth-window preflight and coarse output](../../../tests/reference/m2c_oblique_wave/c02-slurm-travelling-fourth-finer-20261206/verification.json).
 
 The two fixed $64^3$ jittered runs resume from accepted steps 589
 and 583 in jobs 624 and 626. Each uses its original 256-step segment
