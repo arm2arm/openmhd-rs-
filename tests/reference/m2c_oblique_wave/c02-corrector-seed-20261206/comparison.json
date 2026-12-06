@@ -1,0 +1,392 @@
+{
+  "arguments": [
+    "--rigid-rest-frame",
+    "--time-stages",
+    "evolve-projected-initial-segment-v1",
+    "travelling",
+    "catalog.txt",
+    "8",
+    "512",
+    "2",
+    "checkpoint.bin"
+  ],
+  "binaries": {
+    "baseline": {
+      "bytes": 6566480,
+      "sha256": "2b7edc30140f760c901dafa601d320fe63e6755b7441b8bf0d8377763281971e"
+    },
+    "seeded": {
+      "bytes": 6579296,
+      "sha256": "70894aa91289277dbc47cca6b502c8babb503a1f6732815d07ead5bc72641250"
+    }
+  },
+  "case": {
+    "args": [
+      "--rigid-rest-frame",
+      "evolve-compact-cell-averages-projected-initial-v1",
+      "travelling",
+      "catalog.txt",
+      "4",
+      "512"
+    ],
+    "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+    "cap_count": 512,
+    "catalog_receipt_sha256": "7b000979dba7c4be9b0d21014adc9f4508a7005c0f96ad062242e6aa82dc528a",
+    "catalog_sha256": "35e8891c368709477f04d13a3adf1a245b344b0e2cd3401fa0e98f88bd61caf5",
+    "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+    "frame": "rigid-mesh-rest-v1",
+    "memory": "16Gi",
+    "mesh": "jitter",
+    "motion": "rigid",
+    "n": 32,
+    "program": "m2c-alfven",
+    "seconds": 14400,
+    "source": "63e37d09949c5c2dc9911b7e813c93063db74adc",
+    "threads": 4,
+    "wave": "travelling"
+  },
+  "cpus": [
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42
+  ],
+  "eligible_for_fine_calibration": false,
+  "fractional_heun_time_reduction": 0.0004723491564776472,
+  "full_period": false,
+  "job": "1228",
+  "matched_physical": true,
+  "median_heun_seconds": {
+    "baseline": 39.491105772500006,
+    "seeded": 39.472452182
+  },
+  "node": "nnew002",
+  "plan": {
+    "build_inputs": {
+      "bytes": 398,
+      "sha256": "909b8dae4db2b4c4a287b1970a6d795f66e8dab7e6b9c4e394446ee180d7d0a6"
+    },
+    "build_job": "1227",
+    "job": "1228",
+    "prior_tools": {
+      "bytes": 484,
+      "sha256": "52058d8690b6fa13d1e956934ea8ac99dc8af080bb79307901a9e63835b72604"
+    },
+    "prior_trial": {
+      "bytes": 13272,
+      "sha256": "cae28ce5f97472dce25eac7a6649b0ed0d2f4d9303ef2705a5ee50e4971e9b52"
+    },
+    "workers": 8
+  },
+  "samples": [
+    {
+      "geometry": "0bf7390239b5cf67c2003996cf36e42262e3078c14f80b7a3aebd5d4a10719a0",
+      "initialization_seconds": 156.43020324,
+      "label": "baseline",
+      "marker": {
+        "digest": "4e20afe738a817c4b6b426187ee11ded1fc61e6b8236331328722ff6d8f23d09",
+        "finished": false,
+        "first": 0,
+        "last": 2,
+        "parent": "-",
+        "size": 5243456,
+        "time": 0.0010439892262204078
+      },
+      "norms": {
+        "fallbacks": 0,
+        "initial_B_L1_over_amplitude": 0.003445042334379629,
+        "iterations": 3409,
+        "max_budget": 1.3655743202889425e-14,
+        "max_gcl": 0.0,
+        "max_mean": 5.444566420605262e-15,
+        "max_residual": 1.0026967488572521e-11,
+        "min_density": 0.9999299327086882,
+        "min_pressure": 0.09964166277180939
+      },
+      "passed_physical": true,
+      "seeded_correctors": 0,
+      "state": {
+        "checkpoint": {
+          "bytes": 5243456,
+          "sha256": "4e20afe738a817c4b6b426187ee11ded1fc61e6b8236331328722ff6d8f23d09"
+        },
+        "payload_sha256": "774415228c0d2f425a8f3bdd6b899b0c715d8caf453164df8d82a7e87c26b8ae",
+        "source_fingerprint": "afcfc254f6fe4ca43ffefa530d86a17cfcd6418a8a899f4ce9aecbcbd586527c"
+      },
+      "stdout": {
+        "bytes": 206470142,
+        "inventory": {
+          "CELL": 32768,
+          "END_SNAPSHOT": 1,
+          "FACE_RECONSTRUCTION": 2,
+          "POLYGON": 517700,
+          "SNAPSHOT": 1,
+          "STAGE": 4,
+          "m2c-oblique-alfven-compact-cell-averages-projected-initial-v1-rigid-mesh-rest-v1": 1
+        },
+        "sha256": "e0ace4a5eae9b308279e48d8adcbd3c93ef4225b07e0cf78423b860de7a4b85d"
+      },
+      "timing": [
+        {
+          "heun_seconds": 37.74892082,
+          "phases_seconds": {
+            "accepted_rates": 0.44624693,
+            "corrector_projection": 17.106913692,
+            "predictor_projection": 17.207121266,
+            "predictor_rates": 0.457346392
+          },
+          "projection_fraction": 0.909007044774108,
+          "step": 1
+        },
+        {
+          "heun_seconds": 37.359884503,
+          "phases_seconds": {
+            "accepted_rates": 0.439394252,
+            "corrector_projection": 17.184931121,
+            "predictor_projection": 16.888505983,
+            "predictor_rates": 0.429761577
+          },
+          "projection_fraction": 0.9120327205846663,
+          "step": 2
+        }
+      ]
+    },
+    {
+      "geometry": "0bf7390239b5cf67c2003996cf36e42262e3078c14f80b7a3aebd5d4a10719a0",
+      "initialization_seconds": 161.470486612,
+      "label": "seeded",
+      "marker": {
+        "digest": "50940185fd0bd96e508c1c3f045900b0732f0d1bb96dff6891bef29ce47ce4d1",
+        "finished": false,
+        "first": 0,
+        "last": 2,
+        "parent": "-",
+        "size": 5243456,
+        "time": 0.0010439892262204078
+      },
+      "norms": {
+        "fallbacks": 0,
+        "initial_B_L1_over_amplitude": 0.003445042334379629,
+        "iterations": 3151,
+        "max_budget": 1.3655743202889425e-14,
+        "max_gcl": 0.0,
+        "max_mean": 6.115962055997083e-15,
+        "max_residual": 1.0021577749206332e-11,
+        "min_density": 0.9999299327086882,
+        "min_pressure": 0.09964166277180939
+      },
+      "passed_physical": true,
+      "seeded_correctors": 2,
+      "state": {
+        "checkpoint": {
+          "bytes": 5243456,
+          "sha256": "50940185fd0bd96e508c1c3f045900b0732f0d1bb96dff6891bef29ce47ce4d1"
+        },
+        "payload_sha256": "e141b6bc7fad64d1f71140e59c6d779428c1717e31b610c77007d996a4db2470",
+        "source_fingerprint": "b1dc196dc4327d331bcf9ebc95b3dd9cadf70a11025e8221ae12e86934272814"
+      },
+      "stdout": {
+        "bytes": 206470142,
+        "inventory": {
+          "CELL": 32768,
+          "END_SNAPSHOT": 1,
+          "FACE_RECONSTRUCTION": 2,
+          "POLYGON": 517700,
+          "SNAPSHOT": 1,
+          "STAGE": 4,
+          "m2c-oblique-alfven-compact-cell-averages-projected-initial-v1-rigid-mesh-rest-v1": 1
+        },
+        "sha256": "8a35ff15276577ac415598931243fd0695c84853b9b50b271a5498018ad6289a"
+      },
+      "timing": [
+        {
+          "heun_seconds": 39.2715971,
+          "phases_seconds": {
+            "accepted_rates": 0.497416668,
+            "corrector_projection": 17.04815766,
+            "predictor_projection": 18.593776652,
+            "predictor_rates": 0.505333839
+          },
+          "projection_fraction": 0.9075753711070743,
+          "step": 1
+        },
+        {
+          "heun_seconds": 39.673307264,
+          "phases_seconds": {
+            "accepted_rates": 0.491333968,
+            "corrector_projection": 16.822110553,
+            "predictor_projection": 19.297415155,
+            "predictor_rates": 0.481455527
+          },
+          "projection_fraction": 0.910423864278521,
+          "step": 2
+        }
+      ]
+    },
+    {
+      "geometry": "0bf7390239b5cf67c2003996cf36e42262e3078c14f80b7a3aebd5d4a10719a0",
+      "initialization_seconds": 161.731075846,
+      "label": "seeded",
+      "marker": {
+        "digest": "50940185fd0bd96e508c1c3f045900b0732f0d1bb96dff6891bef29ce47ce4d1",
+        "finished": false,
+        "first": 0,
+        "last": 2,
+        "parent": "-",
+        "size": 5243456,
+        "time": 0.0010439892262204078
+      },
+      "norms": {
+        "fallbacks": 0,
+        "initial_B_L1_over_amplitude": 0.003445042334379629,
+        "iterations": 3151,
+        "max_budget": 1.3655743202889425e-14,
+        "max_gcl": 0.0,
+        "max_mean": 6.115962055997083e-15,
+        "max_residual": 1.0021577749206332e-11,
+        "min_density": 0.9999299327086882,
+        "min_pressure": 0.09964166277180939
+      },
+      "passed_physical": true,
+      "seeded_correctors": 2,
+      "state": {
+        "checkpoint": {
+          "bytes": 5243456,
+          "sha256": "50940185fd0bd96e508c1c3f045900b0732f0d1bb96dff6891bef29ce47ce4d1"
+        },
+        "payload_sha256": "e141b6bc7fad64d1f71140e59c6d779428c1717e31b610c77007d996a4db2470",
+        "source_fingerprint": "b1dc196dc4327d331bcf9ebc95b3dd9cadf70a11025e8221ae12e86934272814"
+      },
+      "stdout": {
+        "bytes": 206470142,
+        "inventory": {
+          "CELL": 32768,
+          "END_SNAPSHOT": 1,
+          "FACE_RECONSTRUCTION": 2,
+          "POLYGON": 517700,
+          "SNAPSHOT": 1,
+          "STAGE": 4,
+          "m2c-oblique-alfven-compact-cell-averages-projected-initial-v1-rigid-mesh-rest-v1": 1
+        },
+        "sha256": "8a35ff15276577ac415598931243fd0695c84853b9b50b271a5498018ad6289a"
+      },
+      "timing": [
+        {
+          "heun_seconds": 39.007318932,
+          "phases_seconds": {
+            "accepted_rates": 0.500575485,
+            "corrector_projection": 17.208439443,
+            "predictor_projection": 18.149236025,
+            "predictor_rates": 0.509088851
+          },
+          "projection_fraction": 0.906436956860268,
+          "step": 1
+        },
+        {
+          "heun_seconds": 39.966263439,
+          "phases_seconds": {
+            "accepted_rates": 0.494548704,
+            "corrector_projection": 16.933691821,
+            "predictor_projection": 19.446037159,
+            "predictor_rates": 0.483478149
+          },
+          "projection_fraction": 0.9102609513527806,
+          "step": 2
+        }
+      ]
+    },
+    {
+      "geometry": "0bf7390239b5cf67c2003996cf36e42262e3078c14f80b7a3aebd5d4a10719a0",
+      "initialization_seconds": 157.899524438,
+      "label": "baseline",
+      "marker": {
+        "digest": "4e20afe738a817c4b6b426187ee11ded1fc61e6b8236331328722ff6d8f23d09",
+        "finished": false,
+        "first": 0,
+        "last": 2,
+        "parent": "-",
+        "size": 5243456,
+        "time": 0.0010439892262204078
+      },
+      "norms": {
+        "fallbacks": 0,
+        "initial_B_L1_over_amplitude": 0.003445042334379629,
+        "iterations": 3409,
+        "max_budget": 1.3655743202889425e-14,
+        "max_gcl": 0.0,
+        "max_mean": 5.444566420605262e-15,
+        "max_residual": 1.0026967488572521e-11,
+        "min_density": 0.9999299327086882,
+        "min_pressure": 0.09964166277180939
+      },
+      "passed_physical": true,
+      "seeded_correctors": 0,
+      "state": {
+        "checkpoint": {
+          "bytes": 5243456,
+          "sha256": "4e20afe738a817c4b6b426187ee11ded1fc61e6b8236331328722ff6d8f23d09"
+        },
+        "payload_sha256": "774415228c0d2f425a8f3bdd6b899b0c715d8caf453164df8d82a7e87c26b8ae",
+        "source_fingerprint": "afcfc254f6fe4ca43ffefa530d86a17cfcd6418a8a899f4ce9aecbcbd586527c"
+      },
+      "stdout": {
+        "bytes": 206470142,
+        "inventory": {
+          "CELL": 32768,
+          "END_SNAPSHOT": 1,
+          "FACE_RECONSTRUCTION": 2,
+          "POLYGON": 517700,
+          "SNAPSHOT": 1,
+          "STAGE": 4,
+          "m2c-oblique-alfven-compact-cell-averages-projected-initial-v1-rigid-mesh-rest-v1": 1
+        },
+        "sha256": "e0ace4a5eae9b308279e48d8adcbd3c93ef4225b07e0cf78423b860de7a4b85d"
+      },
+      "timing": [
+        {
+          "heun_seconds": 41.233290725,
+          "phases_seconds": {
+            "accepted_rates": 0.430956882,
+            "corrector_projection": 20.212865267,
+            "predictor_projection": 17.51683163,
+            "predictor_rates": 0.491204044
+          },
+          "projection_fraction": 0.9150299729563968,
+          "step": 1
+        },
+        {
+          "heun_seconds": 42.642166243,
+          "phases_seconds": {
+            "accepted_rates": 0.478265923,
+            "corrector_projection": 19.756488361,
+            "predictor_projection": 19.350674914,
+            "predictor_rates": 0.468096148
+          },
+          "projection_fraction": 0.9171007648191349,
+          "step": 2
+        }
+      ]
+    }
+  ],
+  "schema": "m2c-c02-same-epoch-corrector-seed-comparison-v1",
+  "state_differences": [
+    {
+      "accepted_material_density": 7.744111225334344e-16,
+      "accepted_potential_and_phi": 1.7541241896512627e-13,
+      "initial_magnetic_vector_over_amplitude": 0.0
+    },
+    {
+      "accepted_material_density": 7.744111225334344e-16,
+      "accepted_potential_and_phi": 1.7541241896512627e-13,
+      "initial_magnetic_vector_over_amplitude": 0.0
+    }
+  ],
+  "total_stage_iterations": {
+    "baseline": 6818,
+    "seeded": 6302
+  }
+}

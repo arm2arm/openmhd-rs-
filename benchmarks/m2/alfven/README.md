@@ -1237,6 +1237,18 @@ count from 6,818 to 6,446 and median Heun time from 30.63 to 29.32 seconds.
 The 4.3% time reduction falls below the 10% gate for finer calibration.
 [Matched measurements, eight Rust controls and source replay](../../../tests/reference/m2c_oblique_wave/c02-sampled-normal-20261206/verification.json)
 
+A separate trial seeded the two corrector solves from their matching
+predictor solutions when both stages used the same geometry epoch. The
+actual sparse normal residual certified each seed. The new build passed
+eight Rust controls, including rejection of a deliberately poor seed.
+In job 1228 all four runs passed their physical checks, and the largest
+state difference was 1.75e-13. The iteration count fell from
+6,818 to 6,302, while median Heun time changed
+from 39.491 to 39.472 seconds per step. The
+0.047% reduction fell below the 10% gate for finer calibration.
+[Corrector-seed comparison and source receipts](../../../tests/reference/m2c_oblique_wave/c02-corrector-seed-20261206/verification.json)
+
+
 Job 1124 compared eight and sixteen physical cores in alternating
 order from the same travelling-wave step-two checkpoint. The four
 replays of steps three and four produced identical scientific traces
