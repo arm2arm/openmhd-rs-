@@ -2163,7 +2163,11 @@ selection on the repaired executable with the same independent review.
 Jobs 737 and 738 run the original zero and moderate boosts with that
 executable. Gate 739 binds their independent reviews to job 736 and
 requires both boost comparisons to pass before releasing the next
-window.
+window. Review 739 passed both comparisons through $T/128$. The largest
+normalized $L_1$ difference was $6.34\times10^{-13}$ against $10^{-8}$.
+Jobs 765–767 continue the three frames into window two, with review 768
+depending on their results.
+[Passing strict-residual comparison and second-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-travelling-first-window-20261206/verification.json) ·
 [Third-window results and common-profile launches](../../../tests/reference/m2c_oblique_wave/c02-b01-common-resolved-limiters-20261206/verification.json)
 
 ### Geometry rebuild for rigid jittered meshes
