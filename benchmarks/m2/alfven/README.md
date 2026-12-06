@@ -1515,8 +1515,14 @@ were recovered from their original allocations. Their native traces and
 all 120 checkpoint pieces match the recorded hashes and the checkpoints
 used by Slurm. Job 923 compared the two final magnetic fields with their
 native exported references and measured relative errors of 1.164% and
-1.719%, respectively. The separate exact-geometry and full-period stage
-reviews will determine the finest verdict against the registered 2% limit.
+1.719%, respectively. Job 920 independently certified the shared periodic
+tessellation and checked all 262,144 cells and 2,070,686 shared faces in
+each final snapshot. Both final magnetic errors pass the registered 2%
+limit, at 1.16366% for standing and 1.71862% for travelling. Both endpoints
+and their final-segment stages passed the six physical checks. The
+full-period review joins these endpoints with the initial-snapshot and
+complete clock review from job 936.
+[Independent finest endpoint review](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-period-recovery-20261206/finest-endpoint-pair.json)
 
 The earlier coarse replays used a different binary. The new $8^3$ replays
 use the exact finest executable and both passed all six independent
