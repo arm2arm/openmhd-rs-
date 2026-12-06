@@ -15,7 +15,10 @@ from slurm_b01_window import read, write
 
 
 def closed_frame(previous, label, job):
-    stage = previous / "cases" / label
+    return closed_case(previous / "cases" / label, job)
+
+
+def closed_case(stage, job):
     inputs = stage / "inputs"
     output = stage / "runs" / job
     workflow = checkpoint_workflow_id("slurm/" + job)
@@ -83,12 +86,20 @@ def adopt_exact_rounding(inputs, readers):
         readers[name] = pins["replacement"]
 
 
-def prepare(previous, wave, destination, *, exact_rounding=False, review_workers=None):
+def prepare(previous, wave, destination, *, exact_rounding=False, review_workers=None,
+            case_directories=None):
     submitted = read(previous / "submissions.json")
     require(submitted["plan"] == file_pin(previous / "prepared.json"), "original prepared B01 window")
     jobs = submitted["jobs"]
     labels = [f"{wave}-{boost}" for boost in range(3)]
-    frames = [closed_frame(previous, label, jobs[label]) for label in labels]
+    if case_directories is None:
+        frames = [closed_frame(previous, label, jobs[label]) for label in labels]
+    else:
+        prepared = read(previous / "prepared.json")
+        require(set(case_directories) == set(labels)
+                and all(file_pin(case_directories[label] / "inputs.sha256") == prepared["cases"][label]
+                        for label in labels), "external case directories match the prepared window")
+        frames = [closed_case(case_directories[label], jobs[label]) for label in labels]
     window = frames[0][2]["case"]["window"]
     reports = [frame[2] for frame in frames]
     parent_mode = reports[0]["case"]["args"][0]

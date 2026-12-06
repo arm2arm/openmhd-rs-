@@ -1139,6 +1139,109 @@
         "stopped_at": "unsupported geometry-limits probe from another driver"
       },
       "gate": 735,
+      "matched_travelling_first_window": {
+        "archive": {
+          "bytes": 3849,
+          "sha256": "91a2b38c70f92977e2b6ae9ec41b02f07b3ec3379883d7e808dbdd5cf6979978"
+        },
+        "comparison_passed": null,
+        "dependencies": [
+          "afterok:736",
+          "afterok:737",
+          "afterok:738"
+        ],
+        "files": {
+          "b01-resolved-limiters-period-20261206-a02/travelling/window1/cases/travelling-0/inputs/case.json": {
+            "bytes": 892,
+            "sha256": "f8aeb51aa5bfd687064f4648d3d74ad684cff61e2f9d917a518f104ab362626f"
+          },
+          "b01-resolved-limiters-period-20261206-a02/travelling/window1/cases/travelling-1/inputs/case.json": {
+            "bytes": 892,
+            "sha256": "0f57e38216641884329337213756054da1f3a62ac45be04c80356fb65f813a46"
+          },
+          "b01-strict-travelling-period-20261206/initial-release.json": {
+            "bytes": 470,
+            "sha256": "019345dc8f89117790d2518234b617f57bb795cb5fe3e0fa2bdbb63355c45f8f"
+          },
+          "b01-strict-travelling-period-20261206/stage.sha256": {
+            "bytes": 339,
+            "sha256": "3f7523638aa47d5dd1d12d69b2a663aa9115d67b932a50bf7d7dcbe73aa3a3fb"
+          },
+          "b01-strict-travelling-period-20261206/travelling/window1/case-directories.json": {
+            "bytes": 419,
+            "sha256": "41a548b5c1d2b8ecaba900bbd64df9b0f7eb3c22298573680d37313436b8784b"
+          },
+          "b01-strict-travelling-period-20261206/travelling/window1/cases/travelling-0/inputs.sha256": {
+            "bytes": 3021,
+            "sha256": "2489c486441b24fe91385e04364522b30167b9abcac8df4eb2ad53b74e09213f"
+          },
+          "b01-strict-travelling-period-20261206/travelling/window1/cases/travelling-0/inputs/case.json": {
+            "bytes": 892,
+            "sha256": "d0cc7439a39c8fa783f9b2ec3a45db668eb73aa6c3f3ceba074b12ae16d2345e"
+          },
+          "b01-strict-travelling-period-20261206/travelling/window1/cases/travelling-0/inputs/preflight.json": {
+            "bytes": 262,
+            "sha256": "69555e658d25acaafa59028f408c136d12db907c4f76c06fc3092efea2c2915a"
+          },
+          "b01-strict-travelling-period-20261206/travelling/window1/cases/travelling-1/inputs.sha256": {
+            "bytes": 3021,
+            "sha256": "9b8c07c17c66d4c8e3e7bb1dcf1267c593839e477adbc91b6d996a0e4c4946f2"
+          },
+          "b01-strict-travelling-period-20261206/travelling/window1/cases/travelling-1/inputs/case.json": {
+            "bytes": 892,
+            "sha256": "0d16259f7581837d8f5292de8728353af1164b9dc5f26f18527e4109659e12c1"
+          },
+          "b01-strict-travelling-period-20261206/travelling/window1/cases/travelling-1/inputs/preflight.json": {
+            "bytes": 262,
+            "sha256": "5fcdc69f3aedb53830989c950488d505b3522cac7f2c2864101846d20202cc9a"
+          },
+          "b01-strict-travelling-period-20261206/travelling/window1/dispatch.json": {
+            "bytes": 254,
+            "sha256": "1cfef02b6e18756c79773557dec1c6a3869359ea6098c61a8c8350b3f582bbe9"
+          },
+          "b01-strict-travelling-period-20261206/travelling/window1/prepared.json": {
+            "bytes": 704,
+            "sha256": "c5ae2caaebf352c23264cbad7c30801d61011d33c4242b19ee7f8e2e07dd8bf1"
+          },
+          "b01-strict-travelling-period-20261206/travelling/window1/submissions.json": {
+            "bytes": 216,
+            "sha256": "717d00a8f3edfcc6ef28f609dc55f33bc337f04238cc79f33bbf53b17725f151"
+          },
+          "b01-true-residual-travelling-frame2-20261206-a02/case/inputs.sha256": {
+            "bytes": 3021,
+            "sha256": "be3833c8eb4ac1bfe7bc8ec27076f9a374cb2a8db8c3164d1418c11877aca4d5"
+          },
+          "b01-true-residual-travelling-frame2-20261206-a02/pilot-dispatch.json": {
+            "bytes": 313,
+            "sha256": "60561795b8ec754e645f455ff54e0b9d6c3a2210a1902c6edc7dc249e4786648"
+          }
+        },
+        "launch": {
+          "binary": "2f128c8e82e20cbf88b63c7695e37e3282e5bdfe1cc5aa0eea0d060a02ed4df7",
+          "first": {
+            "gate": "739",
+            "jobs": {
+              "travelling-0": "737",
+              "travelling-1": "738",
+              "travelling-2": "736"
+            },
+            "submission": {
+              "bytes": 216,
+              "sha256": "717d00a8f3edfcc6ef28f609dc55f33bc337f04238cc79f33bbf53b17725f151"
+            },
+            "window": 1
+          },
+          "physical_target": 0.2672612419124244,
+          "source": "2e09bd5504d8521c7f0f2134516a3ca90de949fa"
+        },
+        "results_path": "results/newton_slurm_20261204/b01-strict-travelling-period-20261206",
+        "reuses_exact_existing_pilot": true,
+        "same_physical_inputs": true,
+        "source_stage": {
+          "bytes": 339,
+          "sha256": "3f7523638aa47d5dd1d12d69b2a663aa9115d67b932a50bf7d7dcbe73aa3a3fb"
+        }
+      },
       "scope": "resolved potential limiter faces",
       "source": "2e09bd5504d8521c7f0f2134516a3ca90de949fa",
       "stage_manifest": {

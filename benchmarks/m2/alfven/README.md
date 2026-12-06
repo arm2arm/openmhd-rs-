@@ -2155,6 +2155,10 @@ the required true-residual tolerance. The original failed review remains
 in the record. The corrected build passed strict Clippy and all 17
 selected Rust tests. Job 736 repeats the original strongest-boost
 selection on the repaired executable with the same independent review.
+Jobs 737 and 738 run the original zero and moderate boosts with that
+executable. Gate 739 binds their independent reviews to job 736 and
+requires both boost comparisons to pass before releasing the next
+window.
 [Third-window results and common-profile launches](../../../tests/reference/m2c_oblique_wave/c02-b01-common-resolved-limiters-20261206/verification.json)
 
 ### Geometry rebuild for rigid jittered meshes
