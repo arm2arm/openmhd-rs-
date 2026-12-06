@@ -1089,6 +1089,15 @@ scientific trace, and four rejection checks covered wrong profiles, a
 changed timestep cap and a checkpoint from another executable.
 [Restart, replay and compatibility evidence](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-segment-control/verification.json).
 
+Slurm selects the resume command from the registered reconstruction
+profile. The integrated worker passed 43 Python controls and all 92
+coupled Rust tests. On the fixed jittered $8^3$ mesh, the projected
+standing wave advanced steps 1 through 64 in one Slurm array and steps
+65 through 128 in another. The separate physical review passed all six
+checks. The stitched 6,592,157-byte trace reproduced the earlier complete
+period byte for byte, including the 41.81% final magnetic L1 error.
+[Integrated build, checkpoint receipts and full-period review](../../../tests/reference/m2c_oblique_wave/c02-integrated-projected-slurm-a31a7346/verification.json).
+
 ### Fixed jittered continuation
 
 On the fixed jittered $64^3$ mesh, both waves reached the first checkpoint
