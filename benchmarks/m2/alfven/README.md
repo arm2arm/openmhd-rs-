@@ -2139,6 +2139,21 @@ stopped at that path check before submission. Job 955 used the preserved
 manifest from its original directory.
 [Exact replay measurements, package pins and geometry controls](../../../tests/reference/m2c_oblique_wave/c02-b01-certified-dual-replay-20261206/verification.json)
 
+Job 958 reused the previous snapshot's supporting plane identities as
+vertex proposals in the same four-core replay. It recomputed every
+proposed intersection from the current integer halfspaces and certified
+the complete oriented surface. Cells with missing supports or incomplete
+surfaces used the exact edge walk. The method certified 2,792 of the 3,072
+proposed cells in each repeat and used the edge walk for the other 280.
+All four trials matched the archived geometry, harmonics and fluxes.
+Median review time fell from 103.30 to 79.09 seconds (23.43%). The first
+allocation stopped when the reused sub-ulp control imported SciPy. Its
+corrected control calls the exact edge routine, and all seven controls
+passed. Job 964 is scheduled to replay the complete 257-interval window
+with eight review workers and compare its full scientific report with the
+original.
+[Matched timings, exact controls and prototype source](../../../tests/reference/m2c_oblique_wave/c02-b01-exact-support-continuity-replay-20261206/verification.json)
+
 
 The resolved-limiters standing wave passed both third-window boost
 comparisons through $3T/128$. The largest normalized $L_1$ difference
