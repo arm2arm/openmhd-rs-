@@ -409,6 +409,16 @@ on the two common grids were:
 
 [Endpoint diagnostics, spectra and common-grid comparison](../../../tests/reference/m2c_c03_initial/ct-vortex128-spatial-wheel-20261205/verification.json)
 
+### Finer spatial reference for the blast
+
+The registered $128^3$ blast uses the same Athena++ binary, HLLE solver,
+linear reconstruction and CFL number of 0.015625 as the reviewed
+$64^3$ reference from job 574. The Cartesian driver checks its own
+cycle-zero cells and the target-time evolution. Compare both reference
+solutions on the same $8^3$ and $16^3$ cells to estimate spatial
+uncertainty independently of the measured $64^3$ timestep sensitivity.
+[Registered 128³ blast comparison](athena/blast_spatial_refinement_128.json)
+
 ### Central slab comparisons
 
 The common-grid reader accepts `--midplanes` to include density, gas
