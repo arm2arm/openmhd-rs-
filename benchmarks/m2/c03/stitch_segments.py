@@ -95,7 +95,7 @@ class PhysicalReview:
     def __init__(self, path, case):
         with path.open("rb") as stream:
             raw = RawLines(stream)
-            initial = read_initial(raw, case["fixture"], case["n"], case["threads"])
+            initial = read_initial(raw, case["fixture"], case["n"])
             require(not raw.line(), "unexpected C03 initial state record")
         self.initial_pin = dict(bytes=raw.size, sha256=raw.hash.hexdigest())
         self.totals = initial["conserved_totals"]

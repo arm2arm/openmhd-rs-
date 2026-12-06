@@ -59,9 +59,12 @@ def initial_model(name):
     return GAMMA, 1., 1 / math.sqrt(NORMALIZATION), 0., 0., 0.
 
 
-def read_initial(stream, name, n, threads):
-    tag = ["openmhd-c03-cartesian-initial-v1", name, str(n), str(threads), str(n**3)]
-    require(stream.line().split() == [word.encode() for word in tag], "same native fixture and mesh")
+def read_initial(stream, name, n, threads=None):
+    header = stream.line().split()
+    tag = [b"openmhd-c03-cartesian-initial-v1", name.encode(), str(n).encode()]
+    require(len(header) == 5 and header[:3] == tag and header[4] == str(n**3).encode()
+            and header[3].isdigit() and not header[3].startswith(b"0")
+            and (threads is None or header[3] == str(threads).encode()), "same native fixture and mesh")
     model = stream.line().split()
     gamma, stop, scale, *mean = initial_model(name)
     require(len(model) == 7 and model[0] == b"MODEL" and maximum(list(map(number, model[1:])),

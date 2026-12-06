@@ -250,8 +250,23 @@ def main():
         for motion in MOTIONS:
             for audit in (False, True):
                 with tempfile.TemporaryDirectory() as work:
+                    work = Path(work)
                     initial = args.prior_cartesian / f"{fixture}.initial" if args.physical else None
-                    record = replay(driver, program, fixture, end, motion, audit, Path(work), initial=initial)
+                    initial_threads = 2
+                    if args.physical and fixture == FIXTURES[1][0] and motion == "rigid" and not audit:
+                        different_team = success(subprocess.run([driver, fixture, "8", "1"], capture_output=True,
+                                                 timeout=120), "one-thread initial fixture")
+                        tag, _, body = different_team.stdout.partition(b"\n")
+                        require(not different_team.stderr and tag.split() ==
+                                [b"openmhd-c03-cartesian-initial-v1", fixture.encode(), b"8", b"1", b"512"]
+                                and body == initial.read_bytes().partition(b"\n")[2],
+                                "one-thread initial export has the same material and field records")
+                        initial = work / "one-thread.initial"
+                        initial.write_bytes(different_team.stdout)
+                        initial_threads = 1
+                    record = replay(driver, program, fixture, end, motion, audit, work, initial=initial)
+                    if initial is not None:
+                        record["initial_threads"] = initial_threads
                 prior = None
                 if motion == "separable":
                     suffix = "audit" if audit else "evolution"
