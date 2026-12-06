@@ -2129,6 +2129,20 @@ Standing review 695 passed both fourth-window comparisons through
 $T/32$. The largest normalized $L_1$ difference was $1.28\times10^{-12}$,
 and jobs 720–722 continue the three frames into window five.
 
+Three independent gauge audits replayed the accepted timesteps in all
+four standing windows. Each of the 12 packed checkpoint offsets matched
+its sequential binary64 reconstruction. Across 6,190 stages the largest
+normalized magnetic-mean drift was $5.62\times10^{-15}$. The maximum
+checkpoint offset difference from the exact integration of the same
+time increments was $1.30\times10^{-15}$. The audits used the original
+deforming traces, which include face births. The nonconstant gauge
+requires separate evidence.
+
+The separate resolved-face travelling comparison passed through
+$5T/128$ in job 719. Its largest normalized $L_1$ difference was
+$4.24\times10^{-9}$. This result belongs to the original resolved-face
+executable.
+
 On the first travelling window, the strongest boost in job 698 reached
 the endpoint and sealed its checkpoint. The independent stage review
 found one of 512 stages above the required $10^{-11}$ true residual.
