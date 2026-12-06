@@ -1082,15 +1082,19 @@ on the original four stages and checkpoint. The initial magnetic L1
 error was 0.3445% of the transverse amplitude.
 
 Preflight 833 checked the continuation arguments and reproduced the
-stage diagnostics from the original native trace. Job 832 compares
+stage diagnostics from the original native trace. Job 832 compared
 steps three and four at four and eight workers from the reviewed
-checkpoint. The full-period continuation 834 requires that comparison
-to pass with identical science and checkpoint bytes.
+checkpoint. Both runs produced byte-identical scientific output and
+step-four checkpoints. Median Heun time fell from 138.39 to 86.67
+seconds. Admission job 834 released an eight-worker, 64-step
+continuation from the identical step-four state. Job 835 began the
+first segment of the full period.
 The $32^3$ and $64^3$ full-period endpoints are required for the
 spatial tests.
 [Coarse same-build results and native trace hashes](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/coarse-periods.json)
 [Completed $16^3$ travelling period and independent review](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/travelling16-period.json)
 [Original $32^3$ calibration, review correction and continuation preflight](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/travelling32-calibration-recovery.json)
+[Matched worker counts and first travelling continuation request](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/travelling32-eight-worker-admission.json)
 [Complete coarse review, recovery and allocation receipts](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/period-admission.json)
 
 Job 788 timed the next two $32^3$ steps from the same accepted
