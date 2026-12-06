@@ -1,0 +1,217 @@
+{
+  "closed_archive": {
+    "bytes": 3502551,
+    "sha256": "7e7223b0b9a96e156c8223db910a511c4c472b63c74899cbb11755d3ce9a9c35"
+  },
+  "comparison": {
+    "bytes": 21920,
+    "sha256": "2c47072ac0ee6564a206e64457f61925665f507f5034531ba8cb23e1d3fdd7ec"
+  },
+  "independent_reader": "Material integrals and extrema recomputed by named Athena++ columns. The first fixed-order inspection stopped on the wrong conserved column interleave.",
+  "initial_reproduced": true,
+  "moving_C03_evaluated": false,
+  "native_cycle": 597,
+  "native_job": "862",
+  "native_table_checks": {
+    "endpoint": {
+      "column_count": 16,
+      "cycle": 597,
+      "header": "# i       x1v      j       x2v      k       x3v         dens          Etot          press          mom1         mom2         mom3         Bcc1         Bcc2         Bcc3         ct_divergence",
+      "max_abs_staggered_divergence": 1.965483331645146e-12,
+      "min_density": 0.5213551840846816,
+      "min_pressure": 0.7872660360507809,
+      "n": 32,
+      "row_count": 32768,
+      "staggered_divergence_rms": 5.251522895840558e-13
+    },
+    "initial": {
+      "column_count": 16,
+      "header": "# i       x1v      j       x2v      k       x3v         dens          Etot          press          mom1         mom2         mom3         Bcc1         Bcc2         Bcc3         ct_divergence",
+      "row_count": 32768
+    }
+  },
+  "normalised_material_drift": [
+    6.8833827526759706e-15,
+    1.1373736261412025e-18,
+    7.227028871752832e-20,
+    1.0944666593047997e-18,
+    2.1544279433044525e-15
+  ],
+  "original_failed_archive": {
+    "bytes": 14933,
+    "sha256": "0173c3e682b12135c8e52a4a0673243f374ea0b2c79e3ff12e622cc18ce53f06"
+  },
+  "original_failed_capture_with_digest_prefix": {
+    "bytes": 15032,
+    "sha256": "233918f4679184dd2be10861c468ca42c4d2b16617a8726e69f0220b3e46ff84"
+  },
+  "original_failure": {
+    "dependent_reviewer": "860",
+    "evolution_started": false,
+    "failure": "Cycle-zero reviewer admitted only 64 and 128. Athena++ had already written the 32-cubed initial table.",
+    "native_job": "859",
+    "native_returncode": 1,
+    "original_review_source": {
+      "bytes": 8759,
+      "sha256": "0dbb4caf02f59e939d53bbd9f92b4cbe88b5c9ef7118c27416284ee6f0b72d89"
+    },
+    "preserved_cycle_zero_table": {
+      "bytes": 10715402,
+      "sha256": "08f78247719e47a9680469bed1591f8705f8ad2b57afb581320d78552e6cef43"
+    }
+  },
+  "passed": true,
+  "reader": {
+    "bytes": 8777,
+    "sha256": "0bea06b645b72e0bb090f54c6df058820eef47b1d814ee47b1f9b1622c9ca34b"
+  },
+  "registration": {
+    "bytes": 1521,
+    "sha256": "39e1d3d190d53c7b02f27a15dd90f08dd92f63ef10770aee3b901e594d5f0df4"
+  },
+  "retained_archive_files": {
+    "cycle-zero-repair.json": {
+      "bytes": 620,
+      "sha256": "a43bd94f5f27d80156d06dbea67a4f46effac95b11db5b1a3326d80184e4d047"
+    },
+    "dispatch.json": {
+      "bytes": 424,
+      "sha256": "41e1c59f24c68b112fd41409e1301cf4753a0219aa41d34ae1f2e7d9bb3d6253"
+    },
+    "ladder.py": {
+      "bytes": 11869,
+      "sha256": "fc14fdbc83b9d805fe4e77cedd083e90dea5d76388f2aa3f8e47860926b1c3cb"
+    },
+    "n32/input/athinput.initial": {
+      "bytes": 466,
+      "sha256": "d0f39d8d59d2e7a3e7c4a73a7058953f01023c11a0a5ae6ac777b1e0f57f65b4"
+    },
+    "n32/input/build.json": {
+      "bytes": 1702,
+      "sha256": "5b2c755fbdc365e4bf334b10018febc5011e0e0c2647d333608a4ac0ae0abac2"
+    },
+    "n32/input/case.json": {
+      "bytes": 684,
+      "sha256": "facb1bd93a5d7e2d94bee6a1a5559c24cb49cf4dc498a9173077aa7f4f0a7635"
+    },
+    "n32/input/expected-cycle-zero.json": {
+      "bytes": 104,
+      "sha256": "25d666cee2584a73978c60f58faea8a3f0d5adf2bb15adea56ce05bc82eb964e"
+    },
+    "n32/input/review-plan.json": {
+      "bytes": 318,
+      "sha256": "60c283ef0cd4cf32c93203e8225893f3f92a467d501b65b88d3a04d95c90560b"
+    },
+    "n32/input/review_ct_workspace.py": {
+      "bytes": 8777,
+      "sha256": "0bea06b645b72e0bb090f54c6df058820eef47b1d814ee47b1f9b1622c9ca34b"
+    },
+    "n32/inputs.sha256": {
+      "bytes": 2519,
+      "sha256": "a357340a92b89993fd7db2ce1b1682406b4664a70806339e69d5e6a7e2cd1910"
+    },
+    "n32/output/cycle-zero/result.json": {
+      "bytes": 1657,
+      "sha256": "b80ac3f78dec4f797734a836522d4cba6f20c31e892e017677a3cebf9d3fe72f"
+    },
+    "n32/output/cycle-zero/review.json": {
+      "bytes": 1657,
+      "sha256": "44a1c5d0420f1546139f4e16ea942c20a34484462a7c549542fb58d2aba006b9"
+    },
+    "n32/output/evolution/endpoint.tab.gz": {
+      "bytes": 3455287,
+      "sha256": "fa06cbb40da40201ca9bb7bf3d5b4f937b60083edf955a7d2670693990ac4b3a"
+    },
+    "n32/output/evolution/initial.tab.gz": {
+      "bytes": 123570,
+      "sha256": "2d001e116ceddbd895586b6f45e1c028a4d2840002639019acd4c3081fb6446f"
+    },
+    "n32/output/evolution/result.json": {
+      "bytes": 2402,
+      "sha256": "fce43b16c59bcaa6604d94aff03e5bc83d13a44d78efddd9d23def9e7980f860"
+    },
+    "n32/output/evolution/review.json": {
+      "bytes": 3252,
+      "sha256": "93ff5d60ffc60661d9b980b99aeefdc7eb3f8bf38f6bf3d124e4e36c1f1e253a"
+    },
+    "n32/output/evolution/run.log": {
+      "bytes": 38415,
+      "sha256": "571e79ba70956109a6437930713d00bc7e458d5338f8297c46a56e83dce5869f"
+    },
+    "n32/output/launcher.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "n32/output/launcher.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "n32/output/returncode.txt": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "n32/output/sha256.txt": {
+      "bytes": 1226,
+      "sha256": "7a10328832449dea0b0b6205c073458eef44e789156f2552241edc512b586c28"
+    },
+    "n32/output/verified.json": {
+      "bytes": 1063,
+      "sha256": "4edf717b00733d415e7dc5a9163aac7610a25fbfb0597ed2b63ffa866a06c1ca"
+    },
+    "n32/slurm-862.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "n32/slurm-862.out": {
+      "bytes": 2149,
+      "sha256": "246b72d4fdeb72f96bdbcf660c14871145e3dd356bff8ab9847f1886ffbc0be6"
+    },
+    "receipts/862.stored.sbatch": {
+      "bytes": 295,
+      "sha256": "e8d84de00c41cf5266d731c5a71b142092d238e48ecbe4de08f375b8ace9b2e9"
+    },
+    "receipts/863.stored.sbatch": {
+      "bytes": 542,
+      "sha256": "defb8aadb4cc0411716d4a767fb03f25bb158ad89cf932deeeb79d5ed71ceda4"
+    },
+    "recovery_support.py": {
+      "bytes": 5417,
+      "sha256": "50872de59a96031690647931c4fb61f8c1e03eb6a4aeb38fc49c4fc8fb6441a6"
+    },
+    "registration.json": {
+      "bytes": 1521,
+      "sha256": "39e1d3d190d53c7b02f27a15dd90f08dd92f63ef10770aee3b901e594d5f0df4"
+    },
+    "review.sbatch": {
+      "bytes": 542,
+      "sha256": "defb8aadb4cc0411716d4a767fb03f25bb158ad89cf932deeeb79d5ed71ceda4"
+    },
+    "review/comparison.json": {
+      "bytes": 21920,
+      "sha256": "2c47072ac0ee6564a206e64457f61925665f507f5034531ba8cb23e1d3fdd7ec"
+    },
+    "review/slurm-863.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "review/slurm-863.out": {
+      "bytes": 101,
+      "sha256": "c5a767d6c6dc171aa9b727a9b1b9ec603851d2987d01d635ba846cadb2df231c"
+    },
+    "review_ct_extension.py": {
+      "bytes": 8082,
+      "sha256": "1b56663b0ac197a68a7668a71c95cd0da4df3b0037eb9db113f911519d6bd34b"
+    },
+    "review_ct_workspace.py": {
+      "bytes": 8777,
+      "sha256": "0bea06b645b72e0bb090f54c6df058820eef47b1d814ee47b1f9b1622c9ca34b"
+    },
+    "stage.sha256": {
+      "bytes": 593,
+      "sha256": "ef1a51214bbf6bc44f8654bdd17818ec0f579a7fc4a37ceaa29c5f6fade09df7"
+    }
+  },
+  "reviewer": "863",
+  "schema": "m2c-c03-ct-matched-donor-ladder-verification-v1",
+  "target_time": 0.02
+}

@@ -500,6 +500,33 @@ in the magnetic vector norm. The corresponding spatial differences
 were 424, 87 and 146 times as large for these matched donor-cell runs.
 [Completed timestep pair and spatial comparison](../../../tests/reference/m2c_c03_initial/ct-blast-donor-timestep-20261206/verification.json)
 
+### Three matched donor-cell blast resolutions
+
+The first $32^3$ run, job 859, wrote its cycle-zero table and stopped
+when the independent reader rejected the resolution. That reader
+previously accepted only $64^3$ and $128^3$. With the resolution list
+extended, job 862 reproduced the original $32^3$ table byte for byte
+and reached $t=0.02$ in 597 cycles. Its minimum pressure was 0.7873 and
+its maximum normalized material drift was $6.88\times10^{-15}$. Job 863
+reduced all three reference endpoints and exactly reproduced the
+previous finest-pair statistics.
+
+The absolute L1 changes on the common $16^3$ cells were:
+
+| Reference levels | Density | Gas pressure | Magnetic vector | Total energy density |
+| --- | ---: | ---: | ---: | ---: |
+| 32³ to 64³ | 0.008265 | 0.19030 | 0.05445 | 0.35027 |
+| 64³ to 128³ | 0.006136 | 0.14759 | 0.03945 | 0.34819 |
+
+Pressure and magnetic differences fell by 22% and 28%, respectively.
+The change in total energy density fell by only 0.6%. This three-level
+ladder provides the matched blast reference inputs for the common-grid
+reader. The slow decrease in total-energy differences calls for a
+separate uncertainty check before setting its moving-mesh tolerance.
+[Registered reference](../../../tests/reference/m2c_c03_initial/ct-blast-donor-ladder-20261206/registration.json) ·
+[Common-grid and symmetry measurements](../../../tests/reference/m2c_c03_initial/ct-blast-donor-ladder-20261206/comparison.json) ·
+[Native and reviewer receipts](../../../tests/reference/m2c_c03_initial/ct-blast-donor-ladder-20261206/verification.json)
+
 ### Central slab comparisons
 
 The common-grid reader accepts `--midplanes` to include density, gas

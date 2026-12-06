@@ -35,10 +35,10 @@ def review_cycle_zero(workspace, inputs):
     native_bytes = (workspace / "result.json").read_bytes()
     native = json.loads(native_bytes)
     n, fixture = case["n"], case["fixture"]
-    require(n in (64, 128) and fixture in FIXTURES and case["target_time"] == FIXTURES[fixture]
+    require(type(n) is int and n in (32, 64, 128) and fixture in FIXTURES and case["target_time"] == FIXTURES[fixture]
             and native["schema"] == RUN and native["case"] == case
             and pin((inputs / "athinput.initial").read_bytes()) == case["input"],
-            "the exact selected fine cycle-zero reference")
+            "the exact selected cycle-zero reference")
     argv = ["./athena", "-i", "athinput.initial", f"problem/fixture={fixture}",
             f"time/tlim={FIXTURES[fixture]}", "time/nlim=0",
             *(f"mesh/nx{axis}={n}" for axis in (1, 2, 3))]
