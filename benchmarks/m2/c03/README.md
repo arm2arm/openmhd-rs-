@@ -473,6 +473,25 @@ measure spatial uncertainty and retain this measurement of
 reconstruction sensitivity when setting benchmark tolerances.
 [Reconstruction-order comparison and original endpoint identities](../../../tests/reference/m2c_c03_initial/ct-blast128-spatial-release-20261206/reconstruction-sensitivity.json)
 
+The $128^3$ donor run reached $t=0.02$ in 2,744 cycles and passed the
+independent endpoint review. Its minimum pressure was 0.8235 and its
+maximum normalized material drift was $7.16\times10^{-13}$ against the
+$10^{-10}$ limit. Job 793 compared the matched donor endpoints on the
+common $16^3$ grid. The volume-averaged absolute differences were
+0.00614 in density, 0.14759 in gas pressure and 0.03945 in the magnetic
+vector norm.
+[Matched donor endpoints and spatial comparison](../../../tests/reference/m2c_c03_initial/ct-blast-donor-spatial-20261206/verification.json)
+
+Job 848 reproduced the comparison statistics and exported the central
+slabs. The right column subtracts the $64^3$ result from the $128^3$
+result after restriction to the same $16^3$ comparison cells. Job 846
+halves the CFL number on the $64^3$ donor case, with a byte check of the
+original cycle-zero table. Independent comparison 847 follows that run.
+[Slab arrays](../../../tests/reference/m2c_c03_initial/ct-blast-donor-spatial-20261206/slabs.json) ·
+[Renderer](../../../tests/reference/m2c_c03_initial/ct-blast-donor-spatial-20261206/render.py)
+
+![Density, gas pressure and total energy in the 64³ and 128³ Athena++ donor-cell blast, with signed common-grid differences](../../../docs/images/c03_ct_donor_spatial_20261206/ct-blast-donor-midplane.png)
+
 ### Central slab comparisons
 
 The common-grid reader accepts `--midplanes` to include density, gas
