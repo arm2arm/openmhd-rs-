@@ -2130,9 +2130,14 @@ $T/32$. The largest normalized $L_1$ difference was $1.28\times10^{-12}$,
 and jobs 720–722 continued the three frames into window five. Review
 723 passed both fifth-window comparisons through $5T/128$. The largest
 normalized $L_1$ difference was $1.41\times10^{-12}$. Jobs 752–754
-advance the same three frames through window six, with review 755
-waiting on their results.
+advanced the same three frames through window six.
 [Fifth-window comparisons and sixth-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-common-standing-window5-20261206/verification.json)
+
+Review 755 passed both sixth-window comparisons through $6T/128$.
+The largest normalized $L_1$ difference was $1.44\times10^{-12}$
+against $10^{-8}$. Jobs 776–778 extend the same three frame
+trajectories into window seven before review 779.
+[Sixth-window comparisons and seventh-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-common-standing-window6-20261206/verification.json)
 
 Three independent gauge audits replayed the accepted timesteps in all
 four standing windows. Each of the 12 packed checkpoint offsets matched

@@ -1,0 +1,130 @@
+{
+  "archives": {
+    "standing-window6-verified.tar.gz": {
+      "bytes": 1112232,
+      "sha256": "ce45ff9247530eba79a688ae43196cbbb1f6620196a30584aa4a417712cf21d3"
+    },
+    "standing-window7-parent.tar.gz": {
+      "bytes": 3488,
+      "sha256": "0df757a6e0c3465d597b3125e5308b4dad927d1051297226427cf45789d0f569"
+    }
+  },
+  "binary": "778a90425586d33537a828c2da4c4bdc105e9573c615fcd275aab3793a7a83bf",
+  "bodies": {
+    "standing/window6/cases/standing-0/runs/752/checkpoint.bin": {
+      "bytes": 82500,
+      "sha256": "7f2c2a06c7fbab85bbf8a22ed26e590e7264777cb5871ac2cac3a3757dde8d46"
+    },
+    "standing/window6/cases/standing-0/runs/752/review.json": {
+      "bytes": 1033661,
+      "sha256": "124446273edd6942a99c1b65149f5ef6006dcf2e2a75c65fc1e6ab11745d3082"
+    },
+    "standing/window6/cases/standing-0/runs/752/verified.json": {
+      "bytes": 694,
+      "sha256": "0231d641c13df3106ded380d682320b2767d461bcd22da72ad14c66c84eb6b10"
+    },
+    "standing/window6/cases/standing-1/runs/753/checkpoint.bin": {
+      "bytes": 82500,
+      "sha256": "3455e52fe0f87a9f55d94541ae2cf8c90ac6a416565ef4bb56073667f757526b"
+    },
+    "standing/window6/cases/standing-1/runs/753/review.json": {
+      "bytes": 1033765,
+      "sha256": "91e81b5a5afb22febaee479e45737bb2790f9660e59eb226a373472420d93193"
+    },
+    "standing/window6/cases/standing-1/runs/753/verified.json": {
+      "bytes": 694,
+      "sha256": "643970fb7e9b47717948e994f914e2b44b881a760d7162031e5af9650faec269"
+    },
+    "standing/window6/cases/standing-2/runs/754/checkpoint.bin": {
+      "bytes": 82500,
+      "sha256": "54190cec9a8407ecc68187dee4001a29acb1d691e100d2b7cefee8caa3ed132b"
+    },
+    "standing/window6/cases/standing-2/runs/754/review.json": {
+      "bytes": 1033755,
+      "sha256": "73cdf3af73e50e4921d3f0a9adf4ecab7a6f1c1ce9152e0ec7f95d1b91dfa4dd"
+    },
+    "standing/window6/cases/standing-2/runs/754/verified.json": {
+      "bytes": 695,
+      "sha256": "e9e34786d70c81c4f0f5809d5b3239cc78079c28dec62b18cf34dec48de7a700"
+    },
+    "standing/window6/comparison/slurm-755.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "standing/window6/comparison/slurm-755.out": {
+      "bytes": 353,
+      "sha256": "2866a08d2c4d03dad987c2eff9995b38ebf0297c989785ec09cc325300d9ceff"
+    },
+    "standing/window6/comparison/verified-period-step.json": {
+      "bytes": 322,
+      "sha256": "b02496b40096e0c3f01b8a5d02365c00dde34c8df637a8e47d945d7d5c981a47"
+    },
+    "standing/window6/dispatch.json": {
+      "bytes": 248,
+      "sha256": "dee97b498ccce1b3476fa5760e153af5987a5f72b9a5f9bc90a2e52d6c23ffc9"
+    },
+    "standing/window6/submissions.json": {
+      "bytes": 210,
+      "sha256": "2b6404e5466719e500d0383e07b3d4098046d23f5567abb45d83de1095d2c7c6"
+    },
+    "standing/window7/dispatch.json": {
+      "bytes": 248,
+      "sha256": "b6295e4c33108c23c86de96b7f37146f94674fc6fee3305504d2e0c5ca326547"
+    },
+    "standing/window7/parent-window.json": {
+      "bytes": 16465,
+      "sha256": "e175d98921eb92b9ebb34caabe07e883f9cb1ad015515cce1cb16c32adab06cb"
+    },
+    "standing/window7/prepared.json": {
+      "bytes": 570,
+      "sha256": "f04cff12b17a1f1b23473a14deb634d67fe4e1b024d3021bde6f9404d3cf20aa"
+    },
+    "standing/window7/submissions.json": {
+      "bytes": 210,
+      "sha256": "0402ce2a19cb4611692a42d1842be0ea8e8e39b152e88a652e527914f74790f9"
+    }
+  },
+  "end": 0.012527870714644892,
+  "intervals": [
+    [
+      257,
+      257
+    ],
+    [
+      257,
+      257
+    ]
+  ],
+  "maximum_normalized_L1": 1.4404864560629068e-12,
+  "passed": true,
+  "schema": "m2c-b01-sixth-standing-window-v1",
+  "seventh": {
+    "gate": "779",
+    "jobs": {
+      "standing-0": "776",
+      "standing-1": "777",
+      "standing-2": "778"
+    },
+    "submission": {
+      "bytes": 210,
+      "sha256": "0402ce2a19cb4611692a42d1842be0ea8e8e39b152e88a652e527914f74790f9"
+    },
+    "window": 7
+  },
+  "sixth": {
+    "end": 0.012527870714644892,
+    "gate": "755",
+    "native_jobs": {
+      "standing-0": "752",
+      "standing-1": "753",
+      "standing-2": "754"
+    },
+    "next_decision": {
+      "bytes": 16465,
+      "sha256": "e175d98921eb92b9ebb34caabe07e883f9cb1ad015515cce1cb16c32adab06cb"
+    },
+    "passed": true,
+    "period_complete": false
+  },
+  "source": "c0977a768a9064653a1d1dae951c88a90dcb2c72"
+}
