@@ -1603,6 +1603,29 @@ cap $T/(16N)$. The $32^3$ waves first measure 16 accepted steps to
 set the continuation budget. Each run has a separate original
 catalog binding and independent physical reviewer.
 
+The four same-build coarse periods passed their independent physical
+checks. At $8^3$ the final magnetic errors were 64.93% for standing and
+72.13% for travelling. At $16^3$ they fell to 33.30% and 53.25%.
+
+Both finer resolutions passed the independent review of the first 16
+accepted steps for each wave. The original travelling review used the
+standing-wave header. Reviews 1029 and 1030 consumed the same native
+traces and checkpoint receipts with the travelling-wave header. The
+first continuation allocations start at step 16 and each can accept
+up to 256 additional steps before saving another checkpoint.
+
+| Resolution | Standing first segment | Travelling first segment | Standing estimated native period | Travelling estimated native period |
+| --- | ---: | ---: | ---: | ---: |
+| $32^3$ | 1039 | 1040 | 14 min | 14 min |
+| $64^3$ | 1041 | 1042 | 5 h 05 min | 3 h 44 min |
+
+The estimates use the slowest measured accepted step, initialization
+and the registered timestep cap. On the regular rigid $64^3$ prefixes,
+Heun advances took over 99% of the timed per-step work after geometry
+and operator reuse. The four refined endpoints and their independent
+reviews still determine the convergence result.
+[Coarse periods, calibration and exact checkpoint releases](../../../tests/reference/m2c_oblique_wave/c02-regular-rigid-checkpoint-release-20261206/verification.json)
+
 The fixed standing wave on the same $32^3$ catalog also passed its physical
 review at cap $T/1024$. Magnetic errors at $T/512$ and $T/1024$ were
 3.76723% and 3.76740% of the wave amplitude, respectively. Both runs used
