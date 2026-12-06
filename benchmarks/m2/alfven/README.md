@@ -946,7 +946,7 @@ checkpoint. Full-period spatial convergence remains open.
 
 The matched $16^3$ FFT preconditioner trial passed the physical checks and
 agreed with the diagonal preconditioner to a relative initial field
-difference of $4.31\times10^{-12}$. Its four-step Heun time increased
+difference of $4.31\times10^{-12}$. Its two-step Heun time increased
 from 26.48 to 32.52 seconds, so the working solver retains the diagonal
 preconditioner for this case.
 [Fixed-mesh results, continuation and FFT timing](../../../tests/reference/m2c_oblique_wave/c02-projected-scale-20261206/verification.json)

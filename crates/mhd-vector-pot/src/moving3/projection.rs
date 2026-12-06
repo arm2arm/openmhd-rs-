@@ -7,9 +7,9 @@ use spectral::PeriodicScreen;
 
 pub(super) struct ScreenedCurl {
     rows: Vec<Vec<(usize, Vec3)>>,
-    // Each entry addresses a row and a term in that row. Keep incoming
-    // entries in ascending row order, exactly as in the original scatter.
-    transpose: Vec<Vec<[u32; 2]>>,
+    // Keep the copied coefficients next to their source row indices so each
+    // transpose action can read a column sequentially in scatter order.
+    transpose: Vec<Vec<(usize, Vec3)>>,
     volumes: Vec<f64>,
     diagonal: Vec<Vec3>,
     screen_scales: Option<Vec<f64>>,
@@ -131,9 +131,8 @@ impl ScreenedCurl {
         };
         let mut transpose: Vec<_> = incoming.into_iter().map(Vec::with_capacity).collect();
         for (i, row) in rows.iter().enumerate() {
-            let i = u32::try_from(i)?;
-            for (term, &(j, _)) in row.iter().enumerate() {
-                transpose[j].push([i, u32::try_from(term)?]);
+            for &(j, gradient) in row {
+                transpose[j].push((i, gradient));
             }
         }
         Ok(Self {
@@ -155,10 +154,11 @@ impl ScreenedCurl {
         parallel::map_indexed(self.rows.len(), CELL_GRAIN, |i| self.curl_row(x, i))
     }
     fn dual_column(&self, weighted: &[Vec3], j: usize) -> Vec3 {
-        self.transpose[j].iter().fold([0.; 3], |sum, &[i, term]| {
-            let i = i as usize;
-            add(sum, cross(weighted[i], self.rows[i][term as usize].1))
-        })
+        self.transpose[j]
+            .iter()
+            .fold([0.; 3], |sum, &(i, gradient)| {
+                add(sum, cross(weighted[i], gradient))
+            })
     }
     fn dual(&self, x: &[Vec3]) -> Vec<Vec3> {
         let weighted = parallel::map_indexed(self.rows.len(), CELL_GRAIN, |i| {
