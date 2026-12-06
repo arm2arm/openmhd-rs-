@@ -2523,6 +2523,13 @@ $4.58\times10^{-15}$. The largest gauge-offset roundoff was
 $8.01\times10^{-15}$, with every saved gauge word reproduced exactly.
 [Window-thirteen gauge replays and source receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-incremental-w13-20261206/verification.json)
 
+The six window-fourteen gauge replays matched the stored binary64
+offsets through all 3,084 newly audited Heun stages. The maximum
+normalized stage magnetic-mean drift was 5.05e-15, and the largest
+absolute gauge offset roundoff was 1e-14.
+[Window-fourteen gauge replays](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-incremental-w14-20261206/verification.json)
+
+
 ### Geometry rebuild for rigid jittered meshes
 
 A uniform periodic translation has constant face area vectors and
