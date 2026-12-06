@@ -1894,6 +1894,23 @@ $6.90\times10^{-9}$ against $10^{-4}$. The comparison with the finest
 level remains gated on job 713.
 [Original fifth-window results and lower comparison](../../../tests/reference/m2c_oblique_wave/c02-standing-fifth-lower-pair-20261206/verification.json)
 
+Job 713 completed the finest fifth-window refinement with 1,025
+intervals and passed its independent review of 3,099 required face
+samples. Job 715 passed the 513-to-1,025-interval comparison through
+$5T/128$. Across 3,180,588 face/time bins, the largest normalized
+exchange difference including the clock bound was
+$1.25\times10^{-8}$ against $10^{-4}$.
+
+Gate 887 bound both fifth-window comparisons to the original finest
+checkpoint and preflighted all three sixth-window loaders. Jobs 888 and
+889 passed their 257- and 513-interval reviews through $6T/128$.
+Job 891 passed the lower comparison over 1,590,348 face/time bins.
+Its largest normalized exchange difference with the clock bound was
+$3.31\times10^{-9}$. The finest sixth-window run and its adjacent comparison are
+jobs 890 and 892.
+[Fifth-window closure and sixth-window continuation](../../../tests/reference/m2c_oblique_wave/c02-standing-fifth-and-sixth-20261206/verification.json)
+
+
 ### Recovery after the Slurm node reboot
 
 The compute node rebooted on December 6. The fourth travelling window
