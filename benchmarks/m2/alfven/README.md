@@ -1300,6 +1300,15 @@ step-four travelling checkpoint at $32^3$, then released job 1170 for
 the first 128-step segment on 16 physical cores. The measured prefix
 gives an estimated native period time of 4 hours 35 minutes.
 
+
+Job 1205 advanced the same checkpoint chain through step 260
+(50.78% of the period). The 256 additional Heun stages passed the
+recorded gas, magnetic-mean, GCL and projection checks. Neither face
+reconstruction side used a fallback. The largest true projection
+residual was 1.01e-11. The controller released job 1252 from
+the verified step-260 checkpoint.
+[Second accepted segment and continuation receipts](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter-averaged-common-ladder-20261206/n32-segment002-verification.json)
+
 The original $32^3$ travelling simulation reached the full period at
 step 513. Its first independent reviewer passed a raw trace to a gzip
 reader. The replacement verified the same stitched bytes and passed
