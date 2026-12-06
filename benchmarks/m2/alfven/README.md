@@ -1885,6 +1885,15 @@ the corresponding reviewed native runs. The superseded allocations had
 zero runtime.
 [Passing lower comparison and verified Slurm release](../../../tests/reference/m2c_oblique_wave/c02-slurm-accelerated-ladders-20261205/verification.json)
 
+On the fifth standing window, jobs 711 and 712 independently passed
+257 and 513 intervals through $5T/128$ from job 546's reviewed checkpoint.
+Each review covered 3,099 required face samples. Job 714 passed the
+endpoint and flux comparison over 1,590,720 face/time bins. The largest
+normalized exchange difference including the clock bound was
+$6.90\times10^{-9}$ against $10^{-4}$. The comparison with the finest
+level remains gated on job 713.
+[Original fifth-window results and lower comparison](../../../tests/reference/m2c_oblique_wave/c02-standing-fifth-lower-pair-20261206/verification.json)
+
 ### Recovery after the Slurm node reboot
 
 The compute node rebooted on December 6. The fourth travelling window
