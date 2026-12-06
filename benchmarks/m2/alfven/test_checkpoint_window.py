@@ -9,8 +9,10 @@ import unittest
 
 from compare_coupled_branches import Face, Step
 from compare_metric_event_windows import compare
+from evolution_inputs import ROUNDED_CHART, ROUNDED_CHART_FIRST_WINDOW, sha
 from oblique_wave import AMPLITUDE, END, GAMMA, GUIDE
-from review_checkpoint_window import checkpoint_snapshot, previous_state, read_checkpoint, read_interval, read_schedule
+from review_checkpoint_window import (checkpoint_parent, checkpoint_snapshot, previous_state, read_checkpoint,
+                                      read_interval, read_schedule)
 from review_evolution import RawLines, positions
 from reuse_first_window_review import OriginalTrace
 
@@ -102,12 +104,13 @@ class WindowReviewTests(unittest.TestCase):
         owners = b"".join(struct.pack("<2Q3d3q3d9d", 0, owner, .25, .75, .5, 0, 0, 0, *base_speed,
                                       1., 0., 0., 0., 2., 0., 0., 0., 0.) for owner in range(512))
 
-        def envelope(shift, digest, tag=domain, format_word=0x4D3243330000000C):
-            meta = sized(tag) + sized(digest) + struct.pack("<QQd", 1, 8, time)
+        def envelope(shift, digest, tag=domain, format_word=0x4D3243330000000C, *,
+                     window=1, source=bytes(32), binary=None):
+            meta = sized(tag) + sized(digest) + struct.pack("<QQd", window, 8, time)
             before_owners = struct.pack("<6d8dd3d3q3d5dQ", 0., 0., 0., 1., 1., 1.,
                                         GAMMA, *GUIDE, *translation, math.hypot(1., AMPLITUDE), time,
                                         0., 0., 0., 0, 0, 0, 0., 0., 0., 512., 0., 0., 0., 1024., 512)
-            payload = (struct.pack("<3d", *shift) + sized(bytes(32)) + sized(bytes.fromhex(case["binary"]))
+            payload = (struct.pack("<3d", *shift) + sized(source) + sized(bytes.fromhex(binary or case["binary"]))
                        + sized(meta) + before_owners + owners + sized(bytes(32)))
             message = b"OPENMHD-RESTART\0" + struct.pack("<QQ", format_word, len(payload)) + payload
             return message + hashlib.sha256(message).digest()
@@ -155,6 +158,27 @@ class WindowReviewTests(unittest.TestCase):
         self.assertEqual(previous_state(first, review, next_case), first["initial_gas"])
         with self.assertRaisesRegex(ValueError, "same resolved-face parent profile"):
             previous_state(first, dict(review, case=resolved_case), next_case)
+
+        previous_window = ROUNDED_CHART_FIRST_WINDOW - 1
+        checkpoint_layout = (translation, case_identity(limiters_domain), limiters_domain, 0x4D3243330000000E)
+        original = envelope(*checkpoint_layout, window=previous_window)
+        legacy = dict(next_case, window=previous_window)
+        current = dict(legacy, source="45" * 20, binary="67" * 32,
+                       periodic_chart=ROUNDED_CHART, window=ROUNDED_CHART_FIRST_WINDOW)
+        migrated = envelope(*checkpoint_layout, window=previous_window, source=b"a" * 32, binary=current["binary"])
+        current["parent_sha256"] = sha(migrated)
+        prior = dict(review, case=legacy, checkpoint=read_checkpoint(original, legacy))
+        saved, baseline, migration = checkpoint_parent(migrated, prior, current, original)
+        self.assertEqual((saved["window"], migration["original_checkpoint_sha256"], migration["checkpoint_sha256"]),
+                         (previous_window, sha(original), sha(migrated)))
+        self.assertEqual(migration["binary"], current["binary"])
+        self.assertEqual(baseline, prior["initial_gas"])
+        with self.assertRaisesRegex(ValueError, "same resolved-face parent profile"):
+            checkpoint_parent(migrated, prior, current)
+        changed = migrated[:-33] + bytes([migrated[-33] ^ 1])
+        resealed = changed + hashlib.sha256(changed).digest()
+        with self.assertRaisesRegex(ValueError, "migration preserves every checkpoint byte"):
+            checkpoint_parent(resealed, prior, dict(current, parent_sha256=sha(resealed)), original)
 
     def test_midperiod_clock_checks_absolute_time_and_compulsory_face(self):
         start, cap = .125, END / 128

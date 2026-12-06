@@ -15,7 +15,8 @@ from uuid import UUID
 
 from checkpoint_pair_data import PairWriter
 from evolution_inputs import (RESOLVED_FACE_CHECKPOINT_MODE, RESOLVED_LIMITERS_CHECKPOINT_MODE,
-                              RESOLVED_RESUME_PARENTS, SHAPES, SIZES, SPLIT_CHECKPOINT_PROFILES,
+                              RESOLVED_LIMITERS_RESUME_MODE, RESOLVED_RESUME_PARENTS, ROUNDED_CHART,
+                              ROUNDED_CHART_FIRST_WINDOW, ROUNDED_CHART_MIGRATION, SHAPES, SIZES, SPLIT_CHECKPOINT_PROFILES,
                               boost_velocity, catalog_rows, sha, split_checkpoint_translation, velocity_words)
 from oblique_wave import AMPLITUDE, END, GAMMA, GUIDE
 from review_evolution import RawLines, initial_scales
@@ -266,15 +267,49 @@ def previous_state(checkpoint, review, case):
     return baseline
 
 
+def checkpoint_parent(parent, prior, case, original=None):
+    """Verify the original state and any change to its checkpoint envelope."""
+    saved = read_checkpoint(parent, case)
+    require(saved["sha256"] == case["parent_sha256"] and prior is not None, "pinned parent state")
+    if original is None:
+        return saved, previous_state(saved, prior, case), None
+
+    old = prior["case"]
+    require(case["window"] == ROUNDED_CHART_FIRST_WINDOW
+            and case["args"][0] == RESOLVED_LIMITERS_RESUME_MODE
+            and case.get("periodic_chart") == ROUNDED_CHART and old.get("periodic_chart") is None
+            and old["source"] != case["source"] and old["binary"] != case["binary"],
+            "registered exact-to-rounded B01 checkpoint transition")
+    legacy = dict(case, source=old["source"], binary=old["binary"], periodic_chart=None)
+    previous = read_checkpoint(original, old)
+    baseline = previous_state(previous, prior, legacy)
+
+    # The translated envelope starts with three binary64 coordinates and two sized digests.
+    source_start = 32 + 3 * 8 + 8
+    source_end = source_start + 32
+    executable_start = source_end + 8
+    executable_end = executable_start + 32
+    require(len(original) == len(parent)
+            and original[:source_start] == parent[:source_start]
+            and original[source_start:source_end] != parent[source_start:source_end]
+            and original[source_end:executable_start] == parent[source_end:executable_start]
+            and original[executable_end:-32] == parent[executable_end:-32],
+            "migration preserves every checkpoint byte outside its build fingerprints and seal")
+    migration = dict(schema=ROUNDED_CHART_MIGRATION, original_checkpoint_sha256=previous["sha256"],
+                     checkpoint_sha256=saved["sha256"], original_source=old["source"], original_binary=old["binary"],
+                     source=case["source"], binary=case["binary"])
+    return saved, baseline, migration
+
+
 def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=None, *,
-            pair_writer=None, capture_boost_endpoints=False, reuse_vertex_supports=False):
+            pair_writer=None, capture_boost_endpoints=False, reuse_vertex_supports=False, original_parent=None):
     case = native["case"]
     wave, n, level = case["wave"], case["n"], case["event_level"]
     first = parent is None
     mode = "metric-event-checkpoint" if first else "metric-event-resume"
     split = split_checkpoint_translation(case)
     chart = case.get("periodic_chart")
-    require(chart is None or (chart == "rounded-unit-v1" and split is not None),
+    require(chart is None or (chart == ROUNDED_CHART and split is not None),
             "registered primary chart for the split periodic solver")
     boost = boost_velocity(case) if split is None else split
     if split is not None:
@@ -318,14 +353,14 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
     ending = read_checkpoint(checkpoint, case)
     require((ending["window"], ending["level"]) == (case["window"], level), "new checkpoint ordinal and level")
     states = [ending]
+    migration = None
     if first:
+        require(original_parent is None, "a checkpoint transition requires an original parent")
         start, parent_sha, baseline = 0., None, None
         points, winding = origin, dict.fromkeys(origin, (0, 0, 0))
     else:
-        saved = read_checkpoint(parent, case)
+        saved, baseline, migration = checkpoint_parent(parent, prior, case, original_parent)
         start, parent_sha = saved["time"], saved["sha256"]
-        require(parent_sha == case["parent_sha256"] and prior is not None, "pinned parent state")
-        baseline = previous_state(saved, prior, case)
         points = {k: tuple(map(Fraction, value[0])) for k, value in saved["owners"].items()}
         winding = {k: value[1] for k, value in saved["owners"].items()}
         states.append(saved)
@@ -405,6 +440,8 @@ def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=Non
                 max_face_exchange_error=max(p["ledger"]["exchange_error"] for p in ledgers),
                 max_relative_volume_error=max(max(p["ledger"]["relative_volume_error"]) for p in ledgers),
                 max_normalized_cell_gas_error=max(p["ledger"]["normalized_cell_gas_error"] for p in ledgers))
+    if migration is not None:
+        report["parent_migration"] = migration
     if initial_snapshot is not None:
         report["boost_endpoints"] = [
             [row.decode("ascii") for row in body.splitlines() if row.startswith(b"CELL ")]

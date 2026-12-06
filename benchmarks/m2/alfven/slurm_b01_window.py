@@ -9,7 +9,7 @@ import time
 from checkpoint_pair_data import file_pin
 from checkpoint_window_case import capture, verify_inputs
 from review_boost import checkpoint_workflow_id
-from review_checkpoint_window import SCHEMA, measure, previous_state, read_checkpoint
+from review_checkpoint_window import SCHEMA, checkpoint_parent, measure
 from review_evolution import RawLines
 from review_initial import require
 from run import capture as run_native, digest
@@ -52,15 +52,22 @@ def closure(plan, case):
     verify_inputs(case)
     if plan["parent"] is None:
         require(case["window"] == 1, "original first B01 window")
-        return None, None
+        return None, None, None
     parent_file, prior_file = Path("parent.bin"), Path("parent-review.json")
     require(case["window"] > 1 and plan["parent"]["checkpoint"] == file_pin(parent_file)
             and plan["parent"]["review"] == file_pin(prior_file), "sealed B01 parent inputs")
     parent, prior = parent_file.read_bytes(), read(prior_file)
-    require(prior["case"]["source"] == case["source"]
-            and prior["case"]["boost"] == case["boost"], "same source and frame through B01 restart")
-    previous_state(read_checkpoint(parent, case), prior, case)
-    return parent, prior
+    original = None
+    if "original_checkpoint" in plan["parent"]:
+        original_file = Path("parent-original.bin")
+        require(plan["parent"]["original_checkpoint"] == file_pin(original_file), "sealed original B01 parent")
+        original = original_file.read_bytes()
+    else:
+        require(not Path("parent-original.bin").exists() and prior["case"]["source"] == case["source"],
+                "same source through B01 restart")
+    require(prior["case"]["boost"] == case["boost"], "same frame through B01 restart")
+    checkpoint_parent(parent, prior, case, original)
+    return parent, prior, original
 
 
 def main():
@@ -69,7 +76,7 @@ def main():
     args = parser.parse_args()
     plan_path = Path("review-plan.json")
     plan, case = read(plan_path), read(Path("case.json"))
-    parent, prior = closure(plan, case)
+    parent, prior, original = closure(plan, case)
     if args.preflight:
         print(json.dumps(dict(plan=file_pin(plan_path), source=case["source"], binary=case["binary"],
                               native_executed=False), sort_keys=True))
@@ -92,7 +99,7 @@ def main():
     with Path("stdout.raw").open("rb") as stream:
         data = measure(RawLines(stream), native, Path("catalog.txt").read_bytes(), state, plan["workers"],
                        parent, prior, capture_boost_endpoints=True,
-                       reuse_vertex_supports=plan.get("reuse_vertex_supports", False))
+                       reuse_vertex_supports=plan.get("reuse_vertex_supports", False), original_parent=original)
     require((data["intervals"], data["checkpoint"]["sha256"])
             == (captured["intervals"], captured["checkpoint"]["sha256"]),
             "independent B01 replay of the captured endpoint")

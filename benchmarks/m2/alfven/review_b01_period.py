@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 import re
 
-from evolution_inputs import RESOLVED_FACE_CHECKPOINT_MODE, RESOLVED_LIMITERS_CHECKPOINT_MODE, RESOLVED_WINDOW_MODES, sha
+from evolution_inputs import (RESOLVED_FACE_CHECKPOINT_MODE, RESOLVED_LIMITERS_CHECKPOINT_MODE, RESOLVED_WINDOW_MODES,
+                              ROUNDED_CHART, ROUNDED_CHART_FIRST_WINDOW, ROUNDED_CHART_MIGRATION, sha)
 from initial_geometry import require
 from oblique_wave import END
 from review_boost import checkpoint_workflow_id, deforming_pair
@@ -15,6 +16,8 @@ MANIFEST = "m2c-b01-resolved-face-period-input-v1"
 SCHEMA = "m2c-b01-resolved-face-deforming-period-v1"
 LIMITERS_MANIFEST = "m2c-b01-resolved-limiters-period-input-v1"
 LIMITERS_SCHEMA = "m2c-b01-resolved-limiters-deforming-period-v1"
+ROUNDED_MANIFEST = "m2c-b01-rounded-unit-limiters-period-input-v1"
+ROUNDED_SCHEMA = "m2c-b01-rounded-unit-limiters-deforming-period-v1"
 WAVES = ("standing", "travelling")
 CAP = 128
 
@@ -47,13 +50,35 @@ def review_frame(report, entry, wave, boost, window, previous, first_mode=RESOLV
             and intervals >= 256 and type(checkpoint["bytes"]) is int and checkpoint["bytes"] > 0,
             "complete reviewed level-eight clock and endpoint")
     parent = case.get("parent_sha256")
+    migration = report.get("parent_migration")
+    chart = case.get("periodic_chart")
+    require(chart is None or (chart == ROUNDED_CHART and first_mode == RESOLVED_LIMITERS_CHECKPOINT_MODE
+                              and window >= ROUNDED_CHART_FIRST_WINDOW and previous is not None),
+            "registered B01 periodic chart")
+    require((migration is not None) == (chart == ROUNDED_CHART and window == ROUNDED_CHART_FIRST_WINDOW),
+            "one checkpoint transition at the beginning of the rounded chart")
     if previous is None:
         require(start == 0. and parent is None and report.get("parent_sha256") is None
                 and report.get("parent_review_sha256") is None and report["compulsory_face_samples"] == 3036,
                 "original first window and compulsory face samples")
     else:
+        old_case = previous.get("case", {})
+        expected_parent = previous["checkpoint_sha256"]
+        if migration is not None:
+            require(old_case.get("periodic_chart") is None
+                    and old_case["source"] != case["source"] and old_case["binary"] != case["binary"]
+                    and isinstance(parent, str) and re.fullmatch(r"[0-9a-f]{64}", parent)
+                    and parent != expected_parent
+                    and migration == dict(schema=ROUNDED_CHART_MIGRATION,
+                                          original_checkpoint_sha256=expected_parent, checkpoint_sha256=parent,
+                                          original_source=old_case["source"], original_binary=old_case["binary"],
+                                          source=case["source"], binary=case["binary"]),
+                    "same previous checkpoint, original build and rounded build in the migration receipt")
+            expected_parent = parent
+        else:
+            require(chart == old_case.get("periodic_chart"), "one periodic chart after the registered transition")
         require(start == previous["end"]
-                and parent == report["parent_sha256"] == previous["checkpoint_sha256"]
+                and parent == report["parent_sha256"] == expected_parent
                 and report["parent_review_sha256"] == previous["review_sha256"]
                 and report["initial_snapshot_sha256"] == previous["snapshot_sha256"]
                 and report["initial_gas"] == previous["initial_gas"],
@@ -65,18 +90,21 @@ def review_frame(report, entry, wave, boost, window, previous, first_mode=RESOLV
     require(all(re.fullmatch(r"[0-9a-f]{64}", frame[name]) for name in
                 ("raw_sha256", "snapshot_sha256", "checkpoint_sha256")),
             "original trace, snapshot and checkpoint identities")
+    if migration is not None:
+        frame["parent_migration"] = migration
     return frame
 
 
 def measure(root, manifest):
     profile = manifest["schema"]
-    require(profile in (MANIFEST, LIMITERS_MANIFEST) and set(manifest["waves"]) == set(WAVES),
+    require(profile in (MANIFEST, LIMITERS_MANIFEST, ROUNDED_MANIFEST) and set(manifest["waves"]) == set(WAVES),
             "both registered wave chains")
-    first_mode, schema = (
-        (RESOLVED_LIMITERS_CHECKPOINT_MODE, LIMITERS_SCHEMA) if profile == LIMITERS_MANIFEST
-        else (RESOLVED_FACE_CHECKPOINT_MODE, SCHEMA)
-    )
-    family = None
+    first_mode, schema = {
+        MANIFEST: (RESOLVED_FACE_CHECKPOINT_MODE, SCHEMA),
+        LIMITERS_MANIFEST: (RESOLVED_LIMITERS_CHECKPOINT_MODE, LIMITERS_SCHEMA),
+        ROUNDED_MANIFEST: (RESOLVED_LIMITERS_CHECKPOINT_MODE, ROUNDED_SCHEMA),
+    }[profile]
+    families = {}
     used = {key: set() for key in ("workflow", "review_sha256", "raw_sha256", "checkpoint_sha256")}
     reduced = {}
     for wave in WAVES:
@@ -93,13 +121,18 @@ def measure(root, manifest):
             ]
             for report, frame in zip(reports, frames):
                 case = report["case"]
+                rounded = profile == ROUNDED_MANIFEST and window >= ROUNDED_CHART_FIRST_WINDOW
+                chart = case.get("periodic_chart")
+                require(chart == (ROUNDED_CHART if rounded else None), "selected period chart at this window")
                 source = {key: case[key] for key in ("source", "binary", "catalog_sha256")}
-                if family is None:
+                if chart not in families:
                     require(re.fullmatch(r"[0-9a-f]{40}", source["source"])
                             and all(re.fullmatch(r"[0-9a-f]{64}", source[key])
                                     for key in ("binary", "catalog_sha256")), "frozen source and input identities")
-                    family = source
-                require(source == family, "one executable, source and catalog across the matrix")
+                    families[chart] = source
+                require(source == families[chart]
+                        and source["catalog_sha256"] == families[None]["catalog_sha256"],
+                        "one executable and source per chart and one catalog across the matrix")
                 for key, values in used.items():
                     require(frame[key] not in values, "distinct native windows and independent reviews")
                     values.add(frame[key])
@@ -113,17 +146,20 @@ def measure(root, manifest):
                                   maximum_scaled_mean_difference=max(pair["scaled_mean_difference"]))
                              for pair in pairs],
             ))
-            previous = frames
+            previous = [dict(frame, case=report["case"]) for frame, report in zip(frames, reports)]
         reduced[wave] = dict(last_time=summaries[-1]["end"], windows=summaries)
     complete = all(row["last_time"] == END for row in reduced.values())
     comparisons = [pair for row in reduced.values() for window in row["windows"] for pair in window["comparisons"]]
-    return dict(schema=schema, **family, waves=reduced, native_windows=len(used["workflow"]),
+    result = dict(schema=schema, **families[None], waves=reduced, native_windows=len(used["workflow"]),
                 pair_comparisons=len(comparisons), complete=complete,
                 passed=complete and all(row["passed"] for row in comparisons),
                 whole_B01=False, whole_C02=False,
                 maximum_normalized_L1=max(row["maximum_normalized_L1"] for row in comparisons),
                 maximum_geometry=max(row["maximum_geometry"] for row in comparisons),
                 maximum_scaled_mean_difference=max(row["maximum_scaled_mean_difference"] for row in comparisons))
+    if ROUNDED_CHART in families:
+        result["rounded_chart_family"] = families[ROUNDED_CHART]
+    return result
 
 
 def main():
