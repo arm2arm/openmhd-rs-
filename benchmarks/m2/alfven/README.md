@@ -1071,6 +1071,24 @@ four-worker run on these steps. All three reproduced the scientific
 trace and the step-four checkpoint byte for byte.
 [Matched worker counts and original timing records](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/thread-sweep.json)
 
+Timed replay 804 measured the screened projections and rate
+reconstruction inside the same $32^3$ Heun steps. The projections
+used a median 97.21% of the time on steps three and four, taking
+136.52 and 138.13 seconds. Rate reconstruction took about 1.4 seconds
+per step. The new executable created its own step-two checkpoint
+after job 802 recorded the cross-build restart rejection. Both new
+segments reproduced the original scientific trace and checkpoint
+state bytes.
+[Phase timings, build checks and restart evidence](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/heun-phase-profile.json)
+
+In job 814, two runs per compiler target used the same $16^3$
+catalog, four cores and two steps. The portable and `x86-64-v3`
+builds produced the same scientific bytes and saved state. Their
+median Heun times were 8.47 and 9.49 seconds. The tuned build's
+12.08% slowdown missed the prospectively registered speed gate
+for a larger trial.
+[Compiler target, measured phase times and original controls](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/compiler-target-timing.json)
+
 Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
 same build and registered rigid catalog. Both use projected initial
 cell averages. Each runs in a separate four-CPU, 16 GiB allocation on
