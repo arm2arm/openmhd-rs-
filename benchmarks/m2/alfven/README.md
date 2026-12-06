@@ -2328,6 +2328,24 @@ sources. The next windows use four Rust threads and eight reviewer
 workers per frame.
 [Full replay, rehearsal and live gate receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-exact-support-continuity-replay-20261206/integrated-window-and-handoffs.json)
 
+### Exact integer accumulation of cell moments
+
+The candidate places each cell's rational vertices on their common
+integer grid. With grid denominator $s$, each oriented tetrahedron's
+integer determinant has the common volume factor $1/(6s^3)$.
+The determinant-weighted vertex sums give the centroid after one final
+division. The Fourier enclosure endpoints already share the
+$2^{128}$ denominator, so their volume-weighted sums also use integers.
+
+Job 1102 compared both implementations twice in reverse order on the
+same four physical cores. The replays covered six intervals, seven
+snapshots and 3,584 cell averages from the strongest travelling boost
+in window six. The geometry, Fourier enclosures and physical exchange
+diagnostics matched exactly. The median review time fell from 79.48 to
+55.97 seconds, a 29.6% reduction. Job 1103 is checking the whole
+257-interval window before the candidate can enter subsequent reviews.
+[Matched timings, exact controls and candidate patch](../../../tests/reference/m2c_oblique_wave/c02-b01-integer-moments-prefix-20261206/verification.json)
+
 ### Travelling window ten at the negative periodic seam
 
 The large-boost run, job 1045, recorded 213 accepted intervals and
