@@ -48,21 +48,25 @@ def replay(directory, plan, *, observe_cell=None):
     return case, native, science
 
 
-def review(directory, plan, output):
-    case, native, science = replay(directory, plan)
+def publish(directory, output, case, native, science):
+    inputs = directory / "inputs.sha256"
     with gzip.open(directory / "stdout.gz", "rb") as stream:
         harmonics = fit_period(stream, case, science, native)
     review_file = output / "review.json"
     origin_file = output / "origin.json"
     write(review_file, dict(case=case, native=native, physical=science))
     origin = dict(kind="slurm", native_job_id=native["slurm_job"], review_job_id=os.environ["SLURM_JOB_ID"],
-                  input_manifest_sha256=file_pin(directory / "inputs.sha256")["sha256"],
+                  input_manifest_sha256=file_pin(inputs)["sha256"],
                   native_stdout_sha256=native["stdout_sha256"],
                   review_sha256=file_pin(review_file)["sha256"])
     write(origin_file, origin)
     period = read_newton_period(directory / "case.json", review_file, inputs, origin_file)
     write(output / "period.json", period)
     write(output / "harmonics.json", dict(case=case, origin=origin, **harmonics))
+
+
+def review(directory, plan, output):
+    publish(directory, output, *replay(directory, plan))
 
 
 def main():

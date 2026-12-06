@@ -8,6 +8,7 @@ import io
 from itertools import product
 import json
 import math
+import os
 from pathlib import Path
 import tempfile
 import struct
@@ -362,6 +363,35 @@ class WaveEvolutionTests(unittest.TestCase):
         rows[-1]["origin"]["native_stdout_sha256"] = rows[-2]["origin"]["native_stdout_sha256"]
         with self.assertRaisesRegex(ValueError, "four distinct"):
             ladder(rows)
+
+    def test_slurm_review_publishes_the_original_manifest_with_the_period(self):
+        import review_slurm_wave_period as slurm_review
+
+        row = reports()[0]
+        case = row["case"]
+        science = {k: row[k] for k in ("initial", "final", "heun_stages", "extrema", "checks", "passed")}
+        trace = b"original native trace\n"
+        native = dict(slurm_job="759", stdout_sha256=hashlib.sha256(trace).hexdigest())
+        harmonics = dict(initial={"amplitude_ratio": 1.}, final={"amplitude_ratio": .9})
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            output = directory / "output"
+            output.mkdir()
+            (directory / "case.json").write_text(json.dumps(case))
+            manifest = b"original scientific inputs\n"
+            (directory / "inputs.sha256").write_bytes(manifest)
+            (directory / "stdout.gz").write_bytes(gzip.compress(trace))
+            job = patch.dict(os.environ, {"SLURM_JOB_ID": "760"})
+            replay = patch.object(slurm_review, "replay", return_value=(case, native, science))
+            fit = patch.object(slurm_review, "fit_period", return_value=harmonics)
+            with job, replay, fit:
+                slurm_review.review(directory, {}, output)
+            period = json.loads((output / "period.json").read_bytes())
+            self.assertEqual(period_workflows(period), ["newton-slurm:759"])
+            self.assertEqual(period["origin"]["review_job_id"], "760")
+            self.assertEqual(period["origin"]["input_manifest_sha256"], hashlib.sha256(manifest).hexdigest())
+            self.assertTrue(period["passed"])
+            self.assertEqual(json.loads((output / "harmonics.json").read_bytes())["final"], harmonics["final"])
 
     def test_newton_segmented_period_binds_all_native_jobs_and_parent_checkpoints(self):
         rows, _ = linked_reports()
