@@ -1,0 +1,68 @@
+{
+  "baseline_verification": {
+    "bytes": 2252,
+    "sha256": "0fe97a49588df8c0c75cdb84821f2199f7c1fe47aa55df93877054f73301a0ce"
+  },
+  "case": {
+    "build": {
+      "bytes": 1702,
+      "sha256": "5b2c755fbdc365e4bf334b10018febc5011e0e0c2647d333608a4ac0ae0abac2"
+    },
+    "build_workflow": "5a561057-5824-42a7-a19b-3950b3bf28c1",
+    "calibration": false,
+    "cfl_number": "0.015625",
+    "comparison_workflow": "slurm/574",
+    "extension": {
+      "bytes": 900,
+      "sha256": "75f906053da3dc694f9a7bea84110e8e9ee83a493269fe923e82e8f1c0959a1e"
+    },
+    "fixture": "periodic-blast-v1",
+    "flux": "hlle",
+    "input": {
+      "bytes": 466,
+      "sha256": "c5b43a71c20fba914def53484714436776948f197fbad8f2f80c4b9648ae036b"
+    },
+    "n": 128,
+    "profile": "blast128-spatial",
+    "seconds": 12500,
+    "source": "d8f140088deee19394a97c0f863e91ce1319f1c3",
+    "target_time": "0.02",
+    "xorder": 2
+  },
+  "comparison_preflight": {
+    "candidate_result_read": false,
+    "expected_slurm_job": "700",
+    "profile": "blast128-spatial",
+    "reference": "slurm/574"
+  },
+  "dispatch": {
+    "baseline": "574",
+    "comparison_preflight": {
+      "bytes": 129,
+      "sha256": "020bfd777575eeab3734c2f6ff706ad2a80e9d3f2517947a31f687c84c99bb12"
+    },
+    "inputs": {
+      "bytes": 2422,
+      "sha256": "4a4824db86c6c10e6b3fac222b88683a6313f4334f2695ecd0e2b47d3f06131c"
+    },
+    "native": "700",
+    "profile": "blast128-spatial",
+    "reducer": "701",
+    "reducers": {
+      "bytes": 471,
+      "sha256": "4d0ed0304b436617ee823d7c0c51f321503407cb5c3bc722d63ffca343a08844"
+    },
+    "registered": {
+      "bytes": 900,
+      "sha256": "75f906053da3dc694f9a7bea84110e8e9ee83a493269fe923e82e8f1c0959a1e"
+    }
+  },
+  "physical_C03_accepted": false,
+  "reference_endpoints_verified": false,
+  "registry_commit": "42b5344ef6807bb63814022ce2961f90a5950e29",
+  "retained_archive": {
+    "bytes": 24015,
+    "sha256": "63f28a974c4212c30bb50a8c1a81c75d67a0116b22c6e05d2d3f96d677d852d7"
+  },
+  "schema": "m2c-c03-blast128-reference-release-v1"
+}

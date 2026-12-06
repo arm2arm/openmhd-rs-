@@ -419,6 +419,12 @@ solutions on the same $8^3$ and $16^3$ cells to estimate spatial
 uncertainty independently of the measured $64^3$ timestep sensitivity.
 [Registered 128³ blast comparison](athena/blast_spatial_refinement_128.json)
 
+Job 700 runs the registered case on Newton. Job 701 waits for its
+independent cycle-zero and endpoint checks to pass before measuring the
+spatial differences. The comparison preflight bound the original
+source, executable, input deck and 64³ reference.
+[Native allocation and comparison preflight](../../../tests/reference/m2c_c03_initial/ct-blast128-spatial-release-20261206/verification.json)
+
 ### Central slab comparisons
 
 The common-grid reader accepts `--midplanes` to include density, gas
