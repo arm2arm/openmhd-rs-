@@ -1,0 +1,81 @@
+{
+  "closed_archive": {
+    "bytes": 7066,
+    "sha256": "a1628e5d89da2f6cafbd6dfbebc1e3b623011849a16052b3b8aa390f94b268d9"
+  },
+  "files": {
+    "audit.sbatch": {
+      "bytes": 557,
+      "sha256": "52e36c3fd95deda4f6fbadc7ae94ccada988b6921f36048295b0e4711d9d91e5"
+    },
+    "dispatch.json": {
+      "bytes": 143,
+      "sha256": "32282c38c0e831adde5c00bf8e384ce9f2ac8a39e25fe9a224214acb7b36c8d0"
+    },
+    "energy-audit.json": {
+      "bytes": 5375,
+      "sha256": "82e7ce66b3ad3929fbe50c5dd5f4e44a0919691cfe6324a5370d6bf07d59fe90"
+    },
+    "energy.py": {
+      "bytes": 7911,
+      "sha256": "90ed60f94a2138430fde6512de3e4c170b2ee310ea1afd3daeebfbed5f94ed42"
+    },
+    "receipts/868.stored.sbatch": {
+      "bytes": 557,
+      "sha256": "52e36c3fd95deda4f6fbadc7ae94ccada988b6921f36048295b0e4711d9d91e5"
+    },
+    "recovery_support.py": {
+      "bytes": 5417,
+      "sha256": "50872de59a96031690647931c4fb61f8c1e03eb6a4aeb38fc49c4fc8fb6441a6"
+    },
+    "registration.json": {
+      "bytes": 697,
+      "sha256": "7d5caf155fd8c10a38122e1cd27a79b50440d4f75d181ba7a9b493f9c9caae90"
+    },
+    "slurm-868.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "slurm-868.out": {
+      "bytes": 101,
+      "sha256": "c5a767d6c6dc171aa9b727a9b1b9ec603851d2987d01d635ba846cadb2df231c"
+    },
+    "stage.sha256": {
+      "bytes": 325,
+      "sha256": "90109cb788d1bfbce9ed0d97f79ef1b9e2c4a2bb62675419fdd0303d055664f0"
+    }
+  },
+  "passed": true,
+  "physical_C03": false,
+  "plan": {
+    "candidate_evolved": false,
+    "cpu": 1,
+    "grids": [
+      8,
+      16
+    ],
+    "jobs": [
+      "862",
+      "791",
+      "792",
+      "846"
+    ],
+    "levels": [
+      "32",
+      "64",
+      "128",
+      "64-half-cfl"
+    ],
+    "memory_gib": 12,
+    "native_energy_closure_limit": 1e-10,
+    "pressure_over_gamma_minus_one": 1.5,
+    "reference_comparison_sha256": "2c47072ac0ee6564a206e64457f61925665f507f5034531ba8cb23e1d3fdd7ec",
+    "runtime_sha256": "e6216b4474ebc97d9b9c8b7faec006f18f9aef407b7dfbb64c8746ac3c22fccc",
+    "schema": "m2c-c03-blast-energy-uncertainty-audit-v1",
+    "source": "4f6ed289",
+    "temporal_comparison_sha256": "62f5f29ed550c1e49398844c9e5faaac34d3150277488e7ccb46f4356272fb43",
+    "wall": "00:20:00"
+  },
+  "reviewer": "868",
+  "schema": "m2c-c03-blast-energy-uncertainty-verification-v1"
+}

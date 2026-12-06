@@ -521,11 +521,21 @@ The absolute L1 changes on the common $16^3$ cells were:
 Pressure and magnetic differences fell by 22% and 28%, respectively.
 The change in total energy density fell by only 0.6%. This three-level
 ladder provides the matched blast reference inputs for the common-grid
-reader. The slow decrease in total-energy differences calls for a
-separate uncertainty check before setting its moving-mesh tolerance.
+reader. The total-energy difference still requires its own reference
+allowance when setting the moving-mesh tolerance.
 [Registered reference](../../../tests/reference/m2c_c03_initial/ct-blast-donor-ladder-20261206/registration.json) ·
 [Common-grid and symmetry measurements](../../../tests/reference/m2c_c03_initial/ct-blast-donor-ladder-20261206/comparison.json) ·
 [Native and reviewer receipts](../../../tests/reference/m2c_c03_initial/ct-blast-donor-ladder-20261206/verification.json)
+
+The independent energy audit reproduced all four native datasets with
+$E=p/(\gamma-1)+|\boldsymbol m|^2/(2\rho)+|\boldsymbol B|^2/2$ to within
+$1.42\times10^{-14}$ in code units. It restricted the three component
+energies separately. Across the two spatial differences on the common
+$16^3$ grid, the sum of their L1 differences fell from 0.76958 to
+0.58048. The total-energy L1 difference rose from 45.5% to 60.0%
+of that sum, showing less cancellation between component changes.
+The half-CFL total-energy change was 0.001383 on this grid.
+[Energy partition and immutable comparison receipts](../../../tests/reference/m2c_c03_initial/ct-blast-energy-uncertainty-20261206/energy-audit.json)
 
 ### Central slab comparisons
 
