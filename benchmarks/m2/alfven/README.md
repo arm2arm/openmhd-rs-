@@ -881,6 +881,30 @@ only $t=0$. A self-consistent initializer and evolved wave still require
 their own validation.
 [Native observations and matched review](../../../tests/reference/m2c_oblique_wave/c02-analytic-field-target-20261206/verification.json)
 
+### Projected magnetic initialization
+
+The `compact-cell-averages-projected-initial-v1` profile uses the
+mesh-scaled residual correction and compact face reconstruction. Its
+initializer starts from the analytic centroid potential, then applies
+two screened corrections toward the analytic magnetic cell means. The
+harmonic field is the prescribed mean, the cell field comes from the
+discrete shared-face curl, and the conserved state uses the prescribed
+mass, momentum and total-energy integrals. The solver checks the recovered
+pressure before evolving the state.
+
+The full-period command is
+`m2c-alfven evolve-compact-cell-averages-projected-initial-v1 WAVE CATALOG THREADS CAP_COUNT`.
+The checkpoint commands are `evolve-projected-initial-segment-v1` and
+`resume-projected-initial-segment-v1` with the usual segment arguments.
+The profile has a distinct trace name and checkpoint tag.
+
+The matched standing-wave pilots cover the fixed and rigid periodic
+jittered meshes. Compare complete $8^3$ periods at cap $T/128$ against
+the sampled-potential mesh-scaled profile. On the original $16^3$ meshes,
+compare the initial field to the retained cell-mean references and check
+the first two accepted Heun steps at cap $T/256$. The C02 endpoint
+thresholds apply to the full spatial ladders.
+
 ### Fourier solve for the mesh-scaled screen
 
 The original eight-thread $64^3$ calibration completed 16 accepted steps.
