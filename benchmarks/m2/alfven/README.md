@@ -2116,6 +2116,17 @@ conservation records, and historical preflights checked all six frame
 launches at both worker counts.
 [Worker study and exact source receipts](https://github.com/arm2arm/openmhd-rs-/blob/47531444df56dd6782dcbcd56ea1cd78c19d7762/tests/reference/m2c_oblique_wave/c02-checkpoint-review-worker-allocations-20261205/verification.json)
 
+The resolved-limiters standing wave passed both third-window boost
+comparisons through $3T/128$. The largest normalized $L_1$ difference
+was $1.15\times10^{-12}$ against $10^{-8}$. Jobs 692–694 continue
+the standing wave through window four. Jobs 696–698 start the
+travelling wave from the same binary and original catalogue. Each
+queued review checks all three original frame jobs and both boost
+comparisons before it can release the next window. The common
+full-period reducer requires both chains to reach the original end
+time under this shared source and executable.
+[Third-window results and common-profile launches](../../../tests/reference/m2c_oblique_wave/c02-b01-common-resolved-limiters-20261206/verification.json)
+
 ### Geometry rebuild for rigid jittered meshes
 
 A uniform periodic translation has constant face area vectors and

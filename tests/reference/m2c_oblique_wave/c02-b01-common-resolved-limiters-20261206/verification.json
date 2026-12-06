@@ -1,0 +1,348 @@
+{
+  "binary": "778a90425586d33537a828c2da4c4bdc105e9573c615fcd275aab3793a7a83bf",
+  "catalogue_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+  "controller": {
+    "compare.sbatch": {
+      "bytes": 417,
+      "sha256": "8406757e6dba19f339c1c795686f0f50fc39fc098ba3213ad544d20dea0ae09c"
+    },
+    "recovery_support.py": {
+      "bytes": 5355,
+      "sha256": "1723ceb002afaa1be7e7176506594f16dbca2421774cd63eac83d01087d9c2f5"
+    },
+    "resolved_period.py": {
+      "bytes": 11382,
+      "sha256": "4065d81052ce1893f4f9b4211a8739a8abb77be3a4b8403d6629e67954f494cd"
+    },
+    "stage.sha256": {
+      "bytes": 252,
+      "sha256": "c95a13dd81a3d6bf0f5cf4d1cd317948ca6338af555649bebb14463237270407"
+    }
+  },
+  "original_preparation_failure": "Resolved and verified the historical template directory symlink before copying its checked inputs.",
+  "period_complete": false,
+  "physical_target": 0.2672612419124244,
+  "prospective_next": {
+    "standing": {
+      "allocation": {
+        "gate": "695",
+        "jobs": {
+          "standing-0": "692",
+          "standing-1": "693",
+          "standing-2": "694"
+        },
+        "submission": {
+          "bytes": 210,
+          "sha256": "fcbe37711c0a27c8a8356cb522973912ecb1fcf61e7511a05b249edb049556bf"
+        },
+        "window": 4
+      },
+      "cases": {
+        "standing-0": {
+          "case": {
+            "args": [
+              "metric-event-split-resolved-limiters-resume",
+              "standing",
+              "catalog.txt",
+              "4",
+              "128",
+              "8",
+              "0",
+              "parent.bin",
+              "checkpoint.bin"
+            ],
+            "binary": "778a90425586d33537a828c2da4c4bdc105e9573c615fcd275aab3793a7a83bf",
+            "boost": 0,
+            "build": "newton-limiters-window-c0977a768a",
+            "cap_count": 128,
+            "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+            "event_level": 8,
+            "memory": "16Gi",
+            "mesh": "regular",
+            "motion": "deforming",
+            "n": 8,
+            "parent_sha256": "f38a4e99490410063d2e7e605649468b1dfe68a16c3889f5be6c9c0608cfa293",
+            "reviewer": "c0977a768a9064653a1d1dae951c88a90dcb2c72",
+            "runner": "0a0cd2c4d893aa4a9628ac3a3fa12fe4270f24fe1c62f8cf4fceae30224422ce",
+            "seconds": 14220,
+            "source": "c0977a768a9064653a1d1dae951c88a90dcb2c72",
+            "threads": 4,
+            "wave": "standing",
+            "window": 4,
+            "wrapper": "1bd3d728ba7680137c68482d4bf7d2b50d2a7114e8b2b1812c599e11f853d827"
+          },
+          "input_manifest": {
+            "bytes": 3197,
+            "sha256": "0e1e1fb5361f6400018dfcae00ee64d4f6f446ee7c06c5efe8d4d9c43e80b22d"
+          },
+          "preflight": {
+            "bytes": 262,
+            "sha256": "96e2d494f9a072d25e4a3ff6e581707ea13417803c854fafd600e1315b30c33c"
+          },
+          "review_workers": 8,
+          "slurm_job": "692"
+        },
+        "standing-1": {
+          "case": {
+            "args": [
+              "metric-event-split-resolved-limiters-resume",
+              "standing",
+              "catalog.txt",
+              "4",
+              "128",
+              "8",
+              "1",
+              "parent.bin",
+              "checkpoint.bin"
+            ],
+            "binary": "778a90425586d33537a828c2da4c4bdc105e9573c615fcd275aab3793a7a83bf",
+            "boost": 1,
+            "build": "newton-limiters-window-c0977a768a",
+            "cap_count": 128,
+            "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+            "event_level": 8,
+            "memory": "16Gi",
+            "mesh": "regular",
+            "motion": "deforming",
+            "n": 8,
+            "parent_sha256": "5d165d457aaeee5319900d03222fda2d83818d04d2ab538a0ce2d6316e79ee62",
+            "reviewer": "c0977a768a9064653a1d1dae951c88a90dcb2c72",
+            "runner": "0a0cd2c4d893aa4a9628ac3a3fa12fe4270f24fe1c62f8cf4fceae30224422ce",
+            "seconds": 14220,
+            "source": "c0977a768a9064653a1d1dae951c88a90dcb2c72",
+            "threads": 4,
+            "wave": "standing",
+            "window": 4,
+            "wrapper": "1bd3d728ba7680137c68482d4bf7d2b50d2a7114e8b2b1812c599e11f853d827"
+          },
+          "input_manifest": {
+            "bytes": 3197,
+            "sha256": "0ad99d8afd111409ef573feceffe4a23b2a2dfbc2954f2e5c021d54d452552d2"
+          },
+          "preflight": {
+            "bytes": 262,
+            "sha256": "1b846fb723f404d675381b57d2bc5c4f5f47f16045543246677645a7af4be302"
+          },
+          "review_workers": 8,
+          "slurm_job": "693"
+        },
+        "standing-2": {
+          "case": {
+            "args": [
+              "metric-event-split-resolved-limiters-resume",
+              "standing",
+              "catalog.txt",
+              "4",
+              "128",
+              "8",
+              "2",
+              "parent.bin",
+              "checkpoint.bin"
+            ],
+            "binary": "778a90425586d33537a828c2da4c4bdc105e9573c615fcd275aab3793a7a83bf",
+            "boost": 2,
+            "build": "newton-limiters-window-c0977a768a",
+            "cap_count": 128,
+            "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+            "event_level": 8,
+            "memory": "16Gi",
+            "mesh": "regular",
+            "motion": "deforming",
+            "n": 8,
+            "parent_sha256": "1c1bf1ebc5beaf53aa34d15473d65ff6b614d01cf63e38ba12179daf0b0465eb",
+            "reviewer": "c0977a768a9064653a1d1dae951c88a90dcb2c72",
+            "runner": "0a0cd2c4d893aa4a9628ac3a3fa12fe4270f24fe1c62f8cf4fceae30224422ce",
+            "seconds": 14220,
+            "source": "c0977a768a9064653a1d1dae951c88a90dcb2c72",
+            "threads": 4,
+            "wave": "standing",
+            "window": 4,
+            "wrapper": "1bd3d728ba7680137c68482d4bf7d2b50d2a7114e8b2b1812c599e11f853d827"
+          },
+          "input_manifest": {
+            "bytes": 3197,
+            "sha256": "90c2c29df0ddb4ac8ed5e0468eb039f2b0ea90ed9e85ec016de56c818f57208c"
+          },
+          "preflight": {
+            "bytes": 262,
+            "sha256": "41707a01beb8701ef1e43bd725d4f2ea3a482b730e84778e50bde3899bef7630"
+          },
+          "review_workers": 8,
+          "slurm_job": "694"
+        }
+      }
+    },
+    "travelling": {
+      "allocation": {
+        "gate": "699",
+        "jobs": {
+          "travelling-0": "696",
+          "travelling-1": "697",
+          "travelling-2": "698"
+        },
+        "submission": {
+          "bytes": 216,
+          "sha256": "c167bc321abe8f8338efed8730d2bb45411dbc5ba5f20c859506f20e2c4d0fe8"
+        },
+        "window": 1
+      },
+      "cases": {
+        "travelling-0": {
+          "case": {
+            "args": [
+              "metric-event-split-resolved-limiters-checkpoint",
+              "travelling",
+              "catalog.txt",
+              "4",
+              "128",
+              "8",
+              "0",
+              "checkpoint.bin"
+            ],
+            "binary": "778a90425586d33537a828c2da4c4bdc105e9573c615fcd275aab3793a7a83bf",
+            "boost": 0,
+            "build": "newton-limiters-window-c0977a768a",
+            "cap_count": 128,
+            "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+            "event_level": 8,
+            "memory": "16Gi",
+            "mesh": "regular",
+            "motion": "deforming",
+            "n": 8,
+            "parent_sha256": null,
+            "reviewer": "c0977a768a9064653a1d1dae951c88a90dcb2c72",
+            "runner": "0a0cd2c4d893aa4a9628ac3a3fa12fe4270f24fe1c62f8cf4fceae30224422ce",
+            "seconds": 14220,
+            "source": "c0977a768a9064653a1d1dae951c88a90dcb2c72",
+            "threads": 4,
+            "wave": "travelling",
+            "window": 1,
+            "wrapper": "1bd3d728ba7680137c68482d4bf7d2b50d2a7114e8b2b1812c599e11f853d827"
+          },
+          "input_manifest": {
+            "bytes": 3021,
+            "sha256": "d63178438e53f3f3632b0962bb3d2c639d0fcb9f4a82a84b3318bd432ba0fce7"
+          },
+          "preflight": {
+            "bytes": 262,
+            "sha256": "5bc4acd0b28ca54cd3025cf8c2bbf853dbc0f5d632d285a338d52e88bee81e63"
+          },
+          "review_workers": 4,
+          "slurm_job": "696"
+        },
+        "travelling-1": {
+          "case": {
+            "args": [
+              "metric-event-split-resolved-limiters-checkpoint",
+              "travelling",
+              "catalog.txt",
+              "4",
+              "128",
+              "8",
+              "1",
+              "checkpoint.bin"
+            ],
+            "binary": "778a90425586d33537a828c2da4c4bdc105e9573c615fcd275aab3793a7a83bf",
+            "boost": 1,
+            "build": "newton-limiters-window-c0977a768a",
+            "cap_count": 128,
+            "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+            "event_level": 8,
+            "memory": "16Gi",
+            "mesh": "regular",
+            "motion": "deforming",
+            "n": 8,
+            "parent_sha256": null,
+            "reviewer": "c0977a768a9064653a1d1dae951c88a90dcb2c72",
+            "runner": "0a0cd2c4d893aa4a9628ac3a3fa12fe4270f24fe1c62f8cf4fceae30224422ce",
+            "seconds": 14220,
+            "source": "c0977a768a9064653a1d1dae951c88a90dcb2c72",
+            "threads": 4,
+            "wave": "travelling",
+            "window": 1,
+            "wrapper": "1bd3d728ba7680137c68482d4bf7d2b50d2a7114e8b2b1812c599e11f853d827"
+          },
+          "input_manifest": {
+            "bytes": 3021,
+            "sha256": "dc2ad87da8e659b8314056b792a1ed4b103f6b6cdc5030470ff61895cb7d474d"
+          },
+          "preflight": {
+            "bytes": 262,
+            "sha256": "f392705c07e1ac095b4a047283a3c8e57366e598c0be8d291baf595622640c6b"
+          },
+          "review_workers": 4,
+          "slurm_job": "697"
+        },
+        "travelling-2": {
+          "case": {
+            "args": [
+              "metric-event-split-resolved-limiters-checkpoint",
+              "travelling",
+              "catalog.txt",
+              "4",
+              "128",
+              "8",
+              "2",
+              "checkpoint.bin"
+            ],
+            "binary": "778a90425586d33537a828c2da4c4bdc105e9573c615fcd275aab3793a7a83bf",
+            "boost": 2,
+            "build": "newton-limiters-window-c0977a768a",
+            "cap_count": 128,
+            "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+            "event_level": 8,
+            "memory": "16Gi",
+            "mesh": "regular",
+            "motion": "deforming",
+            "n": 8,
+            "parent_sha256": null,
+            "reviewer": "c0977a768a9064653a1d1dae951c88a90dcb2c72",
+            "runner": "0a0cd2c4d893aa4a9628ac3a3fa12fe4270f24fe1c62f8cf4fceae30224422ce",
+            "seconds": 14220,
+            "source": "c0977a768a9064653a1d1dae951c88a90dcb2c72",
+            "threads": 4,
+            "wave": "travelling",
+            "window": 1,
+            "wrapper": "1bd3d728ba7680137c68482d4bf7d2b50d2a7114e8b2b1812c599e11f853d827"
+          },
+          "input_manifest": {
+            "bytes": 3021,
+            "sha256": "7fc41468309622bc5075655044dce2a8feadebd483939588c6357261c6cd6fb7"
+          },
+          "preflight": {
+            "bytes": 262,
+            "sha256": "c8bc13ae0ad1def9b6475431561943a784c25b613b337e0e04b11fcdcd6c2877"
+          },
+          "review_workers": 4,
+          "slurm_job": "698"
+        }
+      }
+    }
+  },
+  "release": {
+    "bytes": 778,
+    "sha256": "8237b894106b2788e0c9ac35d57f164c8b7e1887cf11c968118e7fcbf5d0c152"
+  },
+  "retained_archive": {
+    "bytes": 24015,
+    "sha256": "63f28a974c4212c30bb50a8c1a81c75d67a0116b22c6e05d2d3f96d677d852d7"
+  },
+  "schema": "m2c-b01-common-resolved-limiters-period-release-v1",
+  "source": "c0977a768a9064653a1d1dae951c88a90dcb2c72",
+  "standing_third": {
+    "both_comparisons_passed": true,
+    "end": 0.006263935357322447,
+    "maximum_normalized_L1": 1.1464510980306288e-12,
+    "native_jobs": {
+      "standing-0": "674",
+      "standing-1": "675",
+      "standing-2": "676"
+    },
+    "receipt": {
+      "bytes": 14089,
+      "sha256": "4086ac8ae747cdf5f606055eeeee4f6735ef0e14966cbbafd840d7a5b715f7e9"
+    },
+    "review_job": "677",
+    "start": 0.004175956904881631
+  }
+}
