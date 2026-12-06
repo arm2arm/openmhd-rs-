@@ -1,0 +1,214 @@
+{
+  "evidence": {
+    "standing": {
+      "coarse": [
+        {
+          "job": "931",
+          "native": "935",
+          "native_result": {
+            "bytes": 2012,
+            "sha256": "3df50ec5fe15e0d7f39144fb181f6aea0531076a4908da6f7520b27e7d901d3c"
+          },
+          "passed": true,
+          "report": {
+            "bytes": 4950,
+            "sha256": "4dc5019390607512b8ba8a17de3b5861ca317b04b5ba0d04ba6fe702acf5a4ee"
+          }
+        },
+        {
+          "job": "928",
+          "native": "934",
+          "native_result": {
+            "bytes": 2017,
+            "sha256": "363457d990105120c7716094f15e308f40804c6bbdae581f770bb2d528020025"
+          },
+          "passed": true,
+          "report": {
+            "bytes": 4959,
+            "sha256": "1bc6ce9bc080ef6910f2234e7b46de296fc6d889d408e35fd3456fca1049448e"
+          }
+        },
+        {
+          "job": "925",
+          "native": "933",
+          "native_result": {
+            "bytes": 2024,
+            "sha256": "02c1dec21d3101bd55c6084d83194418af1f113e0b4075d95c0177c996a66c4c"
+          },
+          "passed": true,
+          "report": {
+            "bytes": 4977,
+            "sha256": "4770a2de92edc357299b865f02f6f70b9a61879a2fefdaab5827e8a10249dfa8"
+          }
+        }
+      ],
+      "fine": {
+        "bytes": 11381,
+        "sha256": "017f273a4072c01b8d30bb8cce555a53d6c9255812720dad4cd2f97f58ce3488"
+      }
+    },
+    "travelling": {
+      "coarse": [
+        {
+          "job": "932",
+          "native": "930",
+          "native_result": {
+            "bytes": 2017,
+            "sha256": "816a3812e92b0c914d219a2dbe6d64bc7ac92fe2031e0579c27b22586c8d63b3"
+          },
+          "passed": true,
+          "report": {
+            "bytes": 5000,
+            "sha256": "ff7fc4d12d92ce4bfca1378cda939becc967218d701d9645d241d3f93555ebf9"
+          }
+        },
+        {
+          "job": "929",
+          "native": "927",
+          "native_result": {
+            "bytes": 2022,
+            "sha256": "ae37771b187f038bec592245ec1a661a26ebd65d32804a0ba08e1d1ef0ad99fe"
+          },
+          "passed": true,
+          "report": {
+            "bytes": 5006,
+            "sha256": "d888a9099f8652c6796f940a7f67325c787d70687251c1619715ab148a0f952f"
+          }
+        },
+        {
+          "job": "926",
+          "native": "924",
+          "native_result": {
+            "bytes": 2030,
+            "sha256": "d6a6bc79ea1b3e715dc2b9ce2db155272b7c3e8660d85a1ab85c0daaa5358b28"
+          },
+          "passed": true,
+          "report": {
+            "bytes": 5023,
+            "sha256": "474db3511f4d503701dbf9dbe91b5af56512193267f2451ba1d8e9d082fb6296"
+          }
+        }
+      ],
+      "fine": {
+        "bytes": 11431,
+        "sha256": "09c2e8aebf8c1afc123da716a3ebff255f023f27728dbf6110ea9d31cdd10210"
+      }
+    }
+  },
+  "job": "938",
+  "ladders": {
+    "standing": {
+      "B_L1_over_amplitude": [
+        0.6535480907061301,
+        0.35490833536341165,
+        0.06160130024520917,
+        0.011636645343226334
+      ],
+      "binary": "ec0e085336fedf877527ac115f221b9359ebc3c43b7668f3b57eb328dfdcfd81",
+      "cap_per_axis": 16,
+      "checks": {
+        "all_cases": true,
+        "finest_relative_error": true,
+        "finest_three_order": true
+      },
+      "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+      "finest_three_order": 2.465349670121183,
+      "mesh": "jitter",
+      "motion": "fixed",
+      "native_builds": [
+        "1ebe1460-597a-4f2e-a053-95443b5376f9",
+        "1ebe1460-597a-4f2e-a053-95443b5376f9",
+        "1ebe1460-597a-4f2e-a053-95443b5376f9",
+        "1ebe1460-597a-4f2e-a053-95443b5376f9"
+      ],
+      "native_origins": [
+        [
+          "slurm/935"
+        ],
+        [
+          "slurm/934"
+        ],
+        [
+          "slurm/933"
+        ],
+        [
+          "bd169dfa-ba42-486f-afee-21597cde04ea",
+          "99bf64a4-1df5-4ec7-9fd2-48b72d6f8268",
+          "19329e31-67e7-4a47-bba5-027491d2ede4",
+          "slurm/412",
+          "slurm/624",
+          "slurm/796"
+        ]
+      ],
+      "passed": true,
+      "resolutions": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "schema": "m2c-full-period-wave-ladder-v3",
+      "slope_standard_error": 0.03525536291890568,
+      "source": "3e9aef0483bfe04384c9d5b296239eec4a0e06c4",
+      "wave": "standing"
+    },
+    "travelling": {
+      "B_L1_over_amplitude": [
+        0.6861824602085731,
+        0.6794088174505689,
+        0.1396325573294288,
+        0.017186238190543445
+      ],
+      "binary": "ec0e085336fedf877527ac115f221b9359ebc3c43b7668f3b57eb328dfdcfd81",
+      "cap_per_axis": 16,
+      "checks": {
+        "all_cases": true,
+        "finest_relative_error": true,
+        "finest_three_order": true
+      },
+      "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+      "finest_three_order": 2.6524771208034377,
+      "mesh": "jitter",
+      "motion": "fixed",
+      "native_builds": [
+        "1ebe1460-597a-4f2e-a053-95443b5376f9",
+        "1ebe1460-597a-4f2e-a053-95443b5376f9",
+        "1ebe1460-597a-4f2e-a053-95443b5376f9",
+        "1ebe1460-597a-4f2e-a053-95443b5376f9"
+      ],
+      "native_origins": [
+        [
+          "slurm/930"
+        ],
+        [
+          "slurm/927"
+        ],
+        [
+          "slurm/924"
+        ],
+        [
+          "690c1fa0-fda5-4047-bb70-85164f749b89",
+          "c063297f-a8c0-419f-a1b3-91e5ae20ee8f",
+          "e546749b-0bba-4ef1-9679-5b95000caf4b",
+          "slurm/365",
+          "slurm/626",
+          "slurm/803"
+        ]
+      ],
+      "passed": true,
+      "resolutions": [
+        8,
+        16,
+        32,
+        64
+      ],
+      "schema": "m2c-full-period-wave-ladder-v3",
+      "slope_standard_error": 0.21352291927343084,
+      "source": "3e9aef0483bfe04384c9d5b296239eec4a0e06c4",
+      "wave": "travelling"
+    }
+  },
+  "schema": "m2c-c02-fixed-jitter-common-binary-ladders-v1",
+  "scientific_pass": true,
+  "whole_C02": false
+}

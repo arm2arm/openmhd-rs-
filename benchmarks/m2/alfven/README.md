@@ -1537,10 +1537,18 @@ The earlier coarse replays used a different binary. The new $8^3$ replays
 use the exact finest executable and both passed all six independent
 physical checks. Both matching $16^3$ replays also passed those checks
 through 257 accepted steps. Their relative magnetic errors were 35.49%
-for standing and 67.94% for travelling. The matching $32^3$ runs use the
-same $T/(16N)$ timestep cap rule and released mesh inputs. The spatial
-reduction depends on all six coarse reviews and the joined finest review.
+for standing and 67.94% for travelling. Both matching $32^3$ runs
+completed 513 accepted steps with the same $T/(16N)$ timestep cap
+and passed all six checks.
 [Native endpoints and read-only recovery](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-period-recovery-20261206/verification.json) · [Independent 16³ reviews](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-period-recovery-20261206/coarse16.json)
+
+The two common-executable fixed jittered wave ladders passed from
+$8^3$ through $64^3$. The orders fitted over the finest three grids
+were 2.465 for standing and 2.652 for travelling, above the 1.8
+threshold. The finest relative magnetic errors were 1.164% and
+1.719%, both below 2%. All eight original full periods passed their
+individual physical checks.
+[Measured ladders](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-period-recovery-20261206/common-binary-ladders.json) · [Coarse and finest evidence receipts](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-period-recovery-20261206/common-binary-ladder-receipt.json)
 
 ![Measured magnetic error and phase lag for oblique Alfvén waves on fixed 3D meshes](../../../docs/images/m2c_moving/fixed-wave-residual-correction.png)
 
