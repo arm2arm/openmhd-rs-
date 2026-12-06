@@ -133,10 +133,23 @@ def refinement(values):
                 and order is not None and order >= 1.8)
 
 
+def compare_gauge_frames(control, gradient):
+    a, b = control["GAUGE"][0], gradient["GAUGE"][0]
+    for row in (a, b):
+        require(all(0 <= coordinate < 1 for coordinate in row[3:6])
+                and all(turns.is_integer() for turns in row[6:9]),
+                "canonical wrapped auxiliary origin and integer winding")
+    difference = [math.fsum((y, -x, wy, -wx)) for x, y, wx, wy in zip(a[3:6], b[3:6], a[6:9], b[6:9])]
+    return dict(control=dict(constant_offset=a[:3], position=a[3:6], winding=a[6:9]),
+                gradient=dict(constant_offset=b[:3], position=b[3:6], winding=b[6:9]),
+                constant_offset_equal=a[:3] == b[:3], origin_identical=a[3:9] == b[3:9],
+                lifted_origin_difference=difference, lifted_origin_distance=math.hypot(*difference))
+
+
 def paired(motion, n, control, gradient):
     require(all(a[5:10] == b[5:10] for a, b in zip(control["INITIAL"], gradient["INITIAL"])),
             "identical physical initial gas integrals")
-    require(control["GAUGE"] == gradient["GAUGE"], "the same auxiliary origin and constant gauge offset")
+    frame = compare_gauge_frames(control, gradient)
     wave = (1, 1, 1) if motion == "comoving" else (1, 1, 2)
     direction = tuple(k / math.sqrt(sum(x*x for x in wave)) for k in wave)
     phases = [math.tau * math.fsum(k*x for k,x in zip(wave, row[2:5])) for row in control["INITIAL"]]
@@ -152,7 +165,7 @@ def paired(motion, n, control, gradient):
     control_field_error = max(math.dist(row[14:17], GUIDE)/0.5
                               for name in ("INITIAL", "FINAL") for row in control[name])
     require(control_field_error <= 1e-9, "uniform guide-field control")
-    details = dict(field_difference=differences, initial_normalized_A_error=initial_gauge,
+    details = dict(field_difference=differences, auxiliary_frame=frame, initial_normalized_A_error=initial_gauge,
                    final_phi_amplitude=max(abs(b[13]-a[13]) for a,b in zip(control["FINAL"], gradient["FINAL"])),
                    control_field_error=control_field_error)
     if motion == "comoving":
@@ -184,12 +197,16 @@ def main(root, output):
         values = [entries[f"deforming-n{n}"]["gauge"]["field_difference"][label]["relative_B_L1"]
                   for n in DEFORMING_RESOLUTIONS]
         ladders[label] = refinement(values)
-    passed = (all(entry[field]["passed"] for entry in entries.values() for field in ("control", "gradient"))
-              and entries["comoving-n8"]["gauge"]["cubic_passed"]
-              and all(ladder["passed"] for ladder in ladders.values()))
+    physical_passed = all(entry[field]["passed"] for entry in entries.values() for field in ("control", "gradient"))
+    frame_passed = all(entry["gauge"]["auxiliary_frame"]["constant_offset_equal"]
+                       and entry["gauge"]["auxiliary_frame"]["origin_identical"] for entry in entries.values())
+    field_passed = entries["comoving-n8"]["gauge"]["cubic_passed"] and all(
+        ladder["passed"] for ladder in ladders.values())
+    passed = physical_passed and frame_passed and field_passed
     with output.open("x") as stream:
-        json.dump(dict(schema="m2c-nonconstant-gauge-product-quadratic-symbol-v1", cases=entries,
-                       intervals_per_plane=INTERVALS_PER_PLANE, ladders=ladders, passed=passed),
+        json.dump(dict(schema="m2c-nonconstant-gauge-product-frame-diagnostics-v1", cases=entries,
+                       intervals_per_plane=INTERVALS_PER_PLANE, ladders=ladders, passed=passed,
+                       physical_passed=physical_passed, exact_frame_passed=frame_passed, field_passed=field_passed),
                   stream, sort_keys=True, indent=2, allow_nan=False)
         stream.write("\n")
     return 0 if passed else 1
