@@ -1885,6 +1885,29 @@ the corresponding reviewed native runs. The superseded allocations had
 zero runtime.
 [Passing lower comparison and verified Slurm release](../../../tests/reference/m2c_oblique_wave/c02-slurm-accelerated-ladders-20261205/verification.json)
 
+### Recovery after the Slurm node reboot
+
+The compute node rebooted on December 6. The fourth travelling window
+kept its independently reviewed coarse endpoint from job 582. Jobs 612
+and 613 restart the other two refinements from the same third-window
+checkpoint, with the original case manifests. Jobs 614 and 615 compare
+the adjacent refinements after their required native runs succeed.
+
+The two fixed $64^3$ jittered runs resume from accepted steps 589
+and 583 in jobs 624 and 626. Each uses its original 256-step segment
+limit and a separate continuation check. Job 628 repeats the interrupted
+grouped archive review of the same original standing-wave windows.
+
+The six recovered B01 jobs use the same scientific case bytes. Their
+standing input plans were rebuilt after removing macOS archive metadata
+that had been listed as reader modules. All six staged input checks
+passed. Jobs 629 and 630 check the three recovered standing and three
+travelling frames, respectively, before releasing the next windows.
+The scheduler snapshot records 12 running allocations and six dependent
+jobs. The wave and boost gates still require their registered native and
+independent review results.
+[Restart inputs, checkpoint identities and scheduler receipts](../../../tests/reference/m2c_oblique_wave/c02-slurm-reboot-recovery-20261206/verification.json)
+
 ### Constant gauge and harmonic field under rigid boosts
 
 The guide-field contribution to the spatially constant gauge offset

@@ -1,0 +1,532 @@
+{
+  "b01": {
+    "jobs": {
+      "standing-0": "618",
+      "standing-1": "619",
+      "standing-2": "620",
+      "travelling-0": "621",
+      "travelling-1": "622",
+      "travelling-2": "623"
+    },
+    "original_jobs": {
+      "standing-0": "605",
+      "standing-1": "606",
+      "standing-2": "607",
+      "travelling-0": "600",
+      "travelling-1": "601",
+      "travelling-2": "602"
+    },
+    "preflight": {
+      "bytes": 14031,
+      "sha256": "76d37a64305d8a3013bdb6be1403fa2c41879aefc96394c9a279f4669f8e451c"
+    },
+    "probe": "616"
+  },
+  "b01_handoffs": {
+    "standing": {
+      "allocation": "629",
+      "controller": {
+        "bytes": 5923,
+        "sha256": "219730173c37816a03dfaea99bc5a2205284b506571636b99695ca3244064085"
+      },
+      "parent": {
+        "bytes": 12456,
+        "sha256": "0926df976e876a1ccd90449dfd00c2016db38bf49482e940271098088076d47b"
+      },
+      "prepared": {
+        "bytes": 570,
+        "sha256": "fdc827ed30e7c14f6408450dc6d4540f5a17bc2ca9d0ab1588caf8b09da54dd0"
+      },
+      "prerequisite_jobs": [
+        "618",
+        "619",
+        "620"
+      ],
+      "submitted": {
+        "bytes": 210,
+        "sha256": "a897442ec482d81c1e72ae52573121dcbcb0de4fdd7d551f8500900ee92cd5d3"
+      }
+    },
+    "travelling": {
+      "allocation": "630",
+      "controller": {
+        "bytes": 2998,
+        "sha256": "21cd1db0ed732bc9ddeba71ac0e0dba1f4050fd1251dcebdfc0a5e05408bbf78"
+      },
+      "parent": {
+        "bytes": 16473,
+        "sha256": "60ee899ce8ef01fa556005284d140be3200281ebb4b56b4f8180aebb5f152d9c"
+      },
+      "prepared": {
+        "bytes": 578,
+        "sha256": "f8e7796a1a9ba152362984431240cd882fbba4a8ed280ccfa1a5baa4472d7c51"
+      },
+      "prerequisite_jobs": [
+        "621",
+        "622",
+        "623"
+      ],
+      "submitted": {
+        "bytes": 216,
+        "sha256": "b29ec22534f6ebf224b855e67c0a63f4061707b2c885d62fc8ea727e5b180786"
+      }
+    }
+  },
+  "b01_input_checks": {
+    "standing-0": {
+      "case": {
+        "bytes": 888,
+        "sha256": "297b17d070719238e051c278e6228949012b0601b67a367e0595e688cb9a7ab0"
+      },
+      "changed_plan_fields": [
+        "readers"
+      ],
+      "manifest": {
+        "bytes": 3021,
+        "sha256": "240cf7af2c7096354724a7be4455c2aaa02b3eb6d3a155e4dad40b9e8b7d8334"
+      },
+      "original_job": "605",
+      "original_manifest": {
+        "bytes": 5671,
+        "sha256": "a4d08ec512c8b86c10af1f143f8122916e0dd0bf519d91eacb0d35140f191cca"
+      },
+      "removed_sidecars": {
+        "inputs/._catalog.txt": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._checkpoint_pair_data.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._checkpoint_window_case.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._clip_exchange_window.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._compare_coupled_branches.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._compare_metric_event_windows.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._evolution_inputs.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._fourier_cell.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._galaxy_geometry3_general_bridge.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._galaxy_geometry3_general_reference.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._galaxy_geometry3_reference.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._initial_geometry.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._jitter_geometry.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._jitter_reference.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._oblique_wave.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_boost.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_checkpoint_window.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_contact_path.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_event_initial.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_evolution.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_exchange_path.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_initial.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_metric_event_step.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_metric_event_window.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_split_boost_step.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._run.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._slurm_b01_window.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c"
+      },
+      "workers": 8
+    },
+    "standing-1": {
+      "case": {
+        "bytes": 888,
+        "sha256": "b756081b0d31b174cc23becf9359a68c09716d0e3192477967035af9ce78e2ab"
+      },
+      "changed_plan_fields": [
+        "readers"
+      ],
+      "manifest": {
+        "bytes": 3021,
+        "sha256": "8de65abff51ddc22e2b8ba746ee4a3cdd8ba6812048ad3e2f29de852b96b6a61"
+      },
+      "original_job": "606",
+      "original_manifest": {
+        "bytes": 5671,
+        "sha256": "ee326993daa5e0d3acec20bbcb71c7d3a112e31db41c1f5d2448858690860436"
+      },
+      "removed_sidecars": {
+        "inputs/._catalog.txt": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._checkpoint_pair_data.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._checkpoint_window_case.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._clip_exchange_window.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._compare_coupled_branches.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._compare_metric_event_windows.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._evolution_inputs.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._fourier_cell.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._galaxy_geometry3_general_bridge.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._galaxy_geometry3_general_reference.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._galaxy_geometry3_reference.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._initial_geometry.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._jitter_geometry.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._jitter_reference.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._oblique_wave.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_boost.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_checkpoint_window.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_contact_path.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_event_initial.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_evolution.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_exchange_path.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_initial.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_metric_event_step.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_metric_event_window.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_split_boost_step.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._run.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._slurm_b01_window.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c"
+      },
+      "workers": 8
+    },
+    "standing-2": {
+      "case": {
+        "bytes": 888,
+        "sha256": "767f8d8a015a5569a10286745408f8f8c945c7c59a85b1f9f64c08e6fdc7c24b"
+      },
+      "changed_plan_fields": [
+        "readers"
+      ],
+      "manifest": {
+        "bytes": 3021,
+        "sha256": "c9fd94da5d57ebf7d8d23a23f64471fb89e9bc16c7ac81024760bd1a60a0fcd2"
+      },
+      "original_job": "607",
+      "original_manifest": {
+        "bytes": 5671,
+        "sha256": "e0195cdd55a0a31169f6817852e5cf349d5d962259d57982735234123cf70799"
+      },
+      "removed_sidecars": {
+        "inputs/._catalog.txt": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._checkpoint_pair_data.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._checkpoint_window_case.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._clip_exchange_window.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._compare_coupled_branches.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._compare_metric_event_windows.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._evolution_inputs.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._fourier_cell.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._galaxy_geometry3_general_bridge.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._galaxy_geometry3_general_reference.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._galaxy_geometry3_reference.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._initial_geometry.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._jitter_geometry.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._jitter_reference.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._oblique_wave.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_boost.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_checkpoint_window.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_contact_path.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_event_initial.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_evolution.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_exchange_path.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_initial.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_metric_event_step.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_metric_event_window.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._review_split_boost_step.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._run.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c",
+        "inputs/._slurm_b01_window.py": "f58cc7e27f28ab334e2f51469d8dcf925a2864a1cc8ba58031e670a73808d46c"
+      },
+      "workers": 8
+    },
+    "travelling-0": {
+      "case": {
+        "bytes": 965,
+        "sha256": "d4e2f3ee7d4699cc2900f077521e897fb795a3b7c71da4272d53576d5ba4a7cb"
+      },
+      "changed_plan_fields": [],
+      "manifest": {
+        "bytes": 3289,
+        "sha256": "b2d40382aa4006d901c247ddf3442c4d31a7fab797bfd2ed08dd2c5e75cc166a"
+      },
+      "original_job": "600",
+      "original_manifest": {
+        "bytes": 3289,
+        "sha256": "b2d40382aa4006d901c247ddf3442c4d31a7fab797bfd2ed08dd2c5e75cc166a"
+      },
+      "removed_sidecars": {},
+      "workers": 4
+    },
+    "travelling-1": {
+      "case": {
+        "bytes": 965,
+        "sha256": "6283f7a7ebb3ef275f861742768b05d9b99b21da6cc8fb2d25e321005416f62d"
+      },
+      "changed_plan_fields": [],
+      "manifest": {
+        "bytes": 3289,
+        "sha256": "f14d8989f52bd62f2d28b56946a6ccdf9b909bfa61b3e5ffbac5240e7c8a9c52"
+      },
+      "original_job": "601",
+      "original_manifest": {
+        "bytes": 3289,
+        "sha256": "f14d8989f52bd62f2d28b56946a6ccdf9b909bfa61b3e5ffbac5240e7c8a9c52"
+      },
+      "removed_sidecars": {},
+      "workers": 4
+    },
+    "travelling-2": {
+      "case": {
+        "bytes": 965,
+        "sha256": "7b4b10c6c4adf246f5f858be5186c1d4212b9f29a1abc322b6b88bb9af5f1898"
+      },
+      "changed_plan_fields": [],
+      "manifest": {
+        "bytes": 3289,
+        "sha256": "98cbfe5c58827415033a60bf780850d0f8188d67108e705e612d3b61f0a067fa"
+      },
+      "original_job": "602",
+      "original_manifest": {
+        "bytes": 3289,
+        "sha256": "98cbfe5c58827415033a60bf780850d0f8188d67108e705e612d3b61f0a067fa"
+      },
+      "removed_sidecars": {},
+      "workers": 4
+    }
+  },
+  "c02_jittered_and_replay": {
+    "archive_inputs": {
+      "bytes": 2907,
+      "sha256": "2ca4fd09986854f5f8d6139350b5938c814a6f6abad543380c84641f48433cb5"
+    },
+    "archive_review": "628",
+    "cases": {
+      "standing": {
+        "input_manifest": {
+          "bytes": 3528,
+          "sha256": "e8851e6fa943112756c5067e650f3bfd311da5f7ae9bc21fae5cfa2d98ab4249"
+        },
+        "original": "558_0",
+        "parent": {
+          "bytes": 41943591,
+          "sha256": "d0b09eed76b6aa0833c6fdbfdb657f2290973e2df7fa09cfba2dc79fec834bab",
+          "slurm": {
+            "array_id": "365",
+            "job_id": "412",
+            "task": 0
+          },
+          "step": 589
+        },
+        "steps": 256
+      },
+      "travelling": {
+        "input_manifest": {
+          "bytes": 3528,
+          "sha256": "17b871d3819f20f496cd57e5a4a49ea0363b0b18211662f1ba538eb15420de49"
+        },
+        "original": "558_1",
+        "parent": {
+          "bytes": 41943591,
+          "sha256": "96be6fb1573c801b8ac91a1bef1a303689383e4b76d310fc830cb3e86e868693",
+          "slurm": {
+            "array_id": "365",
+            "job_id": "365",
+            "task": 1
+          },
+          "step": 583
+        },
+        "steps": 256
+      }
+    },
+    "handoffs": {
+      "standing": "625",
+      "travelling": "627"
+    },
+    "physical": {
+      "standing": "624",
+      "travelling": "626"
+    }
+  },
+  "c02_travelling": {
+    "case_manifests": {
+      "10": {
+        "bytes": 3873,
+        "sha256": "e2a888e22586eecca4fb396f551fbec91c70dc85ef840ee2e81a153205b56604"
+      },
+      "8": {
+        "bytes": 3873,
+        "sha256": "080394ee246c652bc41ccae14c021af1261fcfeaca14262994717065e25f0139"
+      },
+      "9": {
+        "bytes": 3873,
+        "sha256": "5bd0f276e695dd5d211bbc6f28bc48a88117d2287aa4be1e8783cd25359824f0"
+      }
+    },
+    "coarse_reused": true,
+    "comparison_stage": {
+      "bytes": 2642,
+      "sha256": "cfbdfbfc326aefa39f082c8c8bbb3b2100f3524ad3e7f4521b5ec755128eec32"
+    },
+    "native_stage": {
+      "bytes": 5712,
+      "sha256": "122faed8e819f9d4db38914842728ba765ed44553cd346ea38518df0c9282ad7"
+    },
+    "new_jobs": {
+      "travelling-8-9": "614",
+      "travelling-9-10": "615",
+      "window-10": "613",
+      "window-9": "612"
+    },
+    "original_jobs": {
+      "pair-8-9": "597",
+      "pair-9-10": "598",
+      "window-10": "584",
+      "window-8": "582",
+      "window-9": "583"
+    },
+    "parent": {
+      "bytes": 82460,
+      "sha256": "43c5f4e24efa1463c6a0bfed63b6a0204658e54f48477dc1fdf3a379a4e650fc"
+    }
+  },
+  "incident": {
+    "automatically_requeued_standing": "546",
+    "compute_reboot": "2026-12-06T00:39:54+01:00",
+    "node_failed": [
+      "558_0",
+      "558_1",
+      "583",
+      "584",
+      "599"
+    ]
+  },
+  "operational_receipts": {
+    "b01": {
+      "bytes": 4297,
+      "sha256": "789177fd72d2635c42ca62037ddaad2e101db9850409d22628be17fd356fc731"
+    },
+    "b01-handoff": {
+      "bytes": 2823,
+      "sha256": "e85669dd112ba72cf937503ec6f70dd475d078c17a258acf0dd9aa239188199e"
+    },
+    "c02": {
+      "bytes": 2879,
+      "sha256": "71950bf73fe6b5e80ecf907231b5f2b7abf689de90a1147610da22c02cbaa0f4"
+    },
+    "jitter-review": {
+      "bytes": 5015,
+      "sha256": "57b070948fc0842ccd2b8f27f4d8f493bc1d0d5b92e30d54f76cfb01807242fe"
+    }
+  },
+  "scheduler": {
+    "dependent": {
+      "614": {
+        "cpus": 1,
+        "elapsed": "0:00",
+        "name": "openmhd-c02-travelling-w4-reboot-pair-8-9",
+        "state": "PENDING"
+      },
+      "615": {
+        "cpus": 1,
+        "elapsed": "0:00",
+        "name": "openmhd-c02-travelling-w4-reboot-pair-9-10",
+        "state": "PENDING"
+      },
+      "625": {
+        "cpus": 1,
+        "elapsed": "0:00",
+        "name": "openmhd-c02-jitter64-standing-reboot-handoff",
+        "state": "PENDING"
+      },
+      "627": {
+        "cpus": 1,
+        "elapsed": "0:00",
+        "name": "openmhd-c02-jitter64-travelling-reboot-handoff",
+        "state": "PENDING"
+      },
+      "629": {
+        "cpus": 1,
+        "elapsed": "0:00",
+        "name": "openmhd-m2c-b01-standing-reboot-w02-gate",
+        "state": "PENDING"
+      },
+      "630": {
+        "cpus": 1,
+        "elapsed": "0:00",
+        "name": "openmhd-m2c-b01-travelling-reboot-w04-gate",
+        "state": "PENDING"
+      }
+    },
+    "nodes": [
+      {
+        "allocated": 30,
+        "idle": 18,
+        "offline": 0,
+        "state": "mix",
+        "total": 48
+      },
+      {
+        "allocated": 44,
+        "idle": 4,
+        "offline": 0,
+        "state": "mix",
+        "total": 48
+      }
+    ],
+    "observed_at": "2026-12-06T01:11:31+0100",
+    "running": {
+      "546": {
+        "cpus": 4,
+        "elapsed": "24:15",
+        "name": "openmhd-c02-standing-window4-level10-e5f2a0",
+        "state": "RUNNING"
+      },
+      "612": {
+        "cpus": 8,
+        "elapsed": "16:48",
+        "name": "openmhd-c02-travelling-w4-reboot-window-9",
+        "state": "RUNNING"
+      },
+      "613": {
+        "cpus": 8,
+        "elapsed": "16:48",
+        "name": "openmhd-c02-travelling-w4-reboot-window-10",
+        "state": "RUNNING"
+      },
+      "618": {
+        "cpus": 8,
+        "elapsed": "12:15",
+        "name": "openmhd-m2c-b01-reboot-standing-0",
+        "state": "RUNNING"
+      },
+      "619": {
+        "cpus": 8,
+        "elapsed": "12:15",
+        "name": "openmhd-m2c-b01-reboot-standing-1",
+        "state": "RUNNING"
+      },
+      "620": {
+        "cpus": 8,
+        "elapsed": "12:15",
+        "name": "openmhd-m2c-b01-reboot-standing-2",
+        "state": "RUNNING"
+      },
+      "621": {
+        "cpus": 4,
+        "elapsed": "12:15",
+        "name": "openmhd-m2c-b01-reboot-travelling-0",
+        "state": "RUNNING"
+      },
+      "622": {
+        "cpus": 4,
+        "elapsed": "12:15",
+        "name": "openmhd-m2c-b01-reboot-travelling-1",
+        "state": "RUNNING"
+      },
+      "623": {
+        "cpus": 4,
+        "elapsed": "12:15",
+        "name": "openmhd-m2c-b01-reboot-travelling-2",
+        "state": "RUNNING"
+      },
+      "624_0": {
+        "cpus": 8,
+        "elapsed": "5:50",
+        "name": "openmhd-c02-jitter64-standing-reboot558",
+        "state": "RUNNING"
+      },
+      "626_1": {
+        "cpus": 8,
+        "elapsed": "5:50",
+        "name": "openmhd-c02-jitter64-travelling-reboot558",
+        "state": "RUNNING"
+      },
+      "628": {
+        "cpus": 2,
+        "elapsed": "5:49",
+        "name": "openmhd-c02-joint-review-archive-reboot",
+        "state": "RUNNING"
+      }
+    }
+  },
+  "schema": "m2c-newton-reboot-recovery-v1",
+  "scope": "scheduler recovery and checked scientific inputs; outcomes require their registered independent reviews"
+}
