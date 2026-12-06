@@ -821,6 +821,17 @@ fn wave_step(
         ]
         .map(|duration| duration.as_secs_f64()),
     )?;
+    write!(out, "C02_HEUN_WALL {step}")?;
+    words(
+        out,
+        [
+            elapsed.predictor_projection,
+            elapsed.predictor_rates,
+            elapsed.corrector_projection,
+            elapsed.accepted_rates,
+        ]
+        .map(|duration| duration.as_secs_f64()),
+    )?;
     Ok((report, predictor))
 }
 
