@@ -1112,6 +1112,15 @@ four-worker run on these steps. All three reproduced the scientific
 trace and the step-four checkpoint byte for byte.
 [Matched worker counts and original timing records](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/thread-sweep.json)
 
+Job 869 replayed the same two $32^3$ standing-wave steps with 16, 12 and
+24 workers in one 24-CPU allocation. The median Heun step times were
+60.76, 89.11 and 51.85 seconds. All three raw scientific traces and
+step-four checkpoints matched the original run byte for byte.
+The 24-worker run was 1.72 times as fast as the matched 12-worker run.
+The 16-worker layout used the fewest allocated CPU-seconds per measured
+step. These measurements cover steps three and four.
+[Exact inputs, CPU affinity and output checks](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/worker-ceiling.json)
+
 Timed replay 804 measured the screened projections and rate
 reconstruction inside the same $32^3$ Heun steps. The projections
 used a median 97.21% of the time on steps three and four, taking
@@ -1151,6 +1160,16 @@ restart payload. Median Heun time fell from 6.78 to 6.72 seconds.
 The 0.88% reduction fell below the 10% trial threshold for $32^3$.
 [Measured trial and native controls](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/fused-cg-trial.json) ·
 [Tested patch](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/fused-cg.patch)
+
+The periodic averaged-row preconditioner passed the seven screened-curl
+controls in build 870. Comparison 871 stopped on the missing activation
+marker after the first candidate prefix. Its build selected the new
+preconditioner only for cubic magnetic reconstruction. The matched
+jittered standing-wave fixture uses the quadratic shared-face route.
+Build 904 and comparison 905 use a separate stage that selects the
+preconditioner on that route after attempting the exact periodic solve.
+The original comparison has no paired timing verdict.
+[Original activation rejection and follow-up job identities](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/averaged-screen-activation-rejection.json)
 
 Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
 same build and registered rigid catalog. Both use projected initial
