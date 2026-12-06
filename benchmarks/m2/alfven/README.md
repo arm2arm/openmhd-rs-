@@ -2488,6 +2488,13 @@ strongest boost. All six window-fifteen runs were released from the
 verified checkpoints.
 [Window fourteen and verified continuation](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-window14-20261206/window14-and-continuation.json)
 
+Both waves passed window fifteen at $15T/128$ in all three frames.
+The six independently reviewed runs each covered 257 intervals. The
+largest geometry discrepancy was $1.73\times10^{-14}$, and the largest
+normalized $L_1$ boost discrepancy was $2.31\times10^{-12}$.
+All six window-sixteen runs used the verified native checkpoints.
+[Window fifteen and verified continuation](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-window15-20261207/window15-and-continuation.json)
+
 On the original travelling window-fourteen traces, jobs 1255 and 1256
 each reproduced eight physical ledgers and checked nine snapshots on
 four cores. Snapshot verification took 46.03 of
