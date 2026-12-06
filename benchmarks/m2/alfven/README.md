@@ -1036,8 +1036,7 @@ controls covering the chain and the existing ordinary period formats.
 [Calibration, continuation and reader controls](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/calibration.json)
 
 The $16^3$ standing wave reached one period in 257 steps at cap $T/256$.
-The six physical checks passed across all 514 stages. The final relative
-magnetic L1 error was 48.48%. Independent review job 760 calculated and
+The six physical checks passed across all 514 stages. Review job 760 calculated and
 saved the physical report, then failed while publishing its manifest
 link. Slurm canceled admission 771. Job 780 passed the new publication
 regression, verified the original raw trace and published the same
@@ -1045,11 +1044,23 @@ physical report from job 760. The recovered admission 781 released
 job 782 on Newton's second node from the original step-two checkpoint
 with a 32-step limit.
 
-The strict spatial ladder uses one binary at every resolution. Review
-783 reproduced the $8^3$ result on the calibrated binary. Job 784 runs
-the original $16^3$ input on that same binary, with independent review
-785 following it. The $32^3$ and $64^3$ full-period endpoints are required
-for the rigid jittered ladder.
+The rigid spatial ladder uses one binary at every resolution. Standing
+reviews 783 and 785 passed the six physical checks on the calibrated
+binary. The new $16^3$ standing wave reproduced job 759's scientific
+trace byte for byte. Travelling review 806 passed the same checks from
+the $8^3$ native job 805. It used the corresponding rigid jitter
+catalog and cap $T/(16N)$, with only the wave selection changed.
+
+| Wave | Resolution | Accepted steps | Final magnetic L1 error over wave amplitude |
+| --- | ---: | ---: | ---: |
+| Standing | $8^3$ | 128 | 67.31% |
+| Standing | $16^3$ | 257 | 48.48% |
+| Travelling | $8^3$ | 128 | 69.43% |
+
+Jobs 807 and 808 run and independently review the $16^3$ travelling
+wave. The $32^3$ and $64^3$ full-period endpoints are required for
+the spatial tests.
+[Coarse same-build results and native trace hashes](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/coarse-periods.json)
 [Complete coarse review, recovery and allocation receipts](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/period-admission.json)
 
 Job 788 timed the next two $32^3$ steps from the same accepted
