@@ -2412,11 +2412,12 @@ drift over 512 Heun stages was $5.43\times10^{-15}$. The observed offset
 differed from the exact integration of those time increments by
 $3.94\times10^{-17}$.
 
-Jobs 1095–1100 extend this audit to all three frames for both waves
-through window ten. Each depends on the corresponding window-ten
-boost comparison. The audit checks the original and migrated parent
-identities and the stored gauge words at the transition.
-[First replay and ten-window audit receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-replay-20261206/verification.json)
+Jobs 1095–1100 passed the audit for all six frames through window ten.
+They checked the original and migrated parent identities, the stored
+gauge words and 30,892 Heun stages. The maximum absolute gauge-offset
+roundoff was $4.54\times10^{-15}$ and the largest normalized stage
+magnetic-mean drift was $6.11\times10^{-15}$.
+[First replay and audit release](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-replay-20261206/verification.json) · [Ten-window results](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-replay-20261206/ten-window-results.json)
 
 ### Geometry rebuild for rigid jittered meshes
 
