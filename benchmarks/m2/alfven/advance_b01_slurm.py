@@ -16,7 +16,7 @@ from oblique_wave import END
 from review_b01_period import WAVES, review_frame
 from review_boost import checkpoint_workflow_id, deforming_pair
 from review_checkpoint_window import checkpoint_parent
-from slurm_b01_window import SUPPORT_REVIEW_READERS, read, write
+from slurm_b01_window import STRONG_BOOST_REVIEW, SUPPORT_REVIEW_READERS, read, review_worker_count, write
 
 
 def closed_frame(previous, label, job):
@@ -139,6 +139,31 @@ def qualified_stdout_packer(root, runner):
                       level=level, qualification=file_pin(verification))
 
 
+def qualified_strong_boost_review(verification, integer_moment_root, reader):
+    source = Path(__file__).resolve().parent
+    replay = read(verification)
+    previous = integer_moment_root / "full-qualification.json"
+    reference = read(previous)["replay"]
+    module = source / "review_checkpoint_window.py"
+    require(file_pin(previous) == reader["qualification"]
+            and replay["matched"] is True and replay["native_executed"] is False
+            and (replay["workers"], replay["archived_job"], replay["intervals"], replay["snapshots"], replay["cells"])
+                == (12, reference["original"], reference["verified_intervals"],
+                    reference["verified_snapshots"], reference["cell_averages"])
+            and replay["scientific"] == reference["independent_comparison"]
+            and replay["checkpoint_reader"] == file_pin(module)
+            and replay["candidate"] == reader["replacement"], "the complete matched twelve-worker B01 replay")
+    body = module.read_bytes()
+    bound = b"1 <= workers <= 12"
+    require(body.count(bound) == 1, "one qualified worker bound")
+    old = body.replace(bound, b"1 <= workers <= 8", 1)
+    return dict(schema=STRONG_BOOST_REVIEW, qualification=file_pin(verification),
+                previous_checkpoint_reader=dict(bytes=len(old), sha256=sha(old)),
+                checkpoint_reader=replay["checkpoint_reader"], moment_reader=reader["replacement"],
+                wrapper=file_pin(source / "slurm_b01_window.py"),
+                launcher=file_pin(source / "slurm_b01_window.sbatch"))
+
+
 def rounded_chart_candidate(root):
     source = (root / "revision.txt").read_text().strip()
     proof = read(root / "migration.json")
@@ -155,7 +180,7 @@ def rounded_chart_candidate(root):
 
 def prepare(previous, wave, destination, *, exact_rounding=False, review_workers=None,
             case_directories=None, reuse_vertex_supports=False, rounded_chart=None, reviewer_source=None,
-            integer_moment_reader=None, stdout_compression_proof=None):
+            integer_moment_reader=None, stdout_compression_proof=None, strong_boost_review=None):
     submitted = read(previous / "submissions.json")
     require(submitted["plan"] == file_pin(previous / "prepared.json"), "original prepared B01 window")
     jobs = submitted["jobs"]
@@ -211,6 +236,17 @@ def prepare(previous, wave, destination, *, exact_rounding=False, review_workers
                     and report["case"]["runner"] == packer["previous"]["sha256"]
                     and plan["readers"]["run.py"] == file_pin(inputs / "run.py") == packer["previous"],
                     "the same verified capture runner in all three frames")
+    strong = None
+    if strong_boost_review is not None and passed and end != END:
+        require(reader is not None, "twelve-worker review requires the qualified integer moment reader")
+        strong = qualified_strong_boost_review(strong_boost_review, integer_moment_reader, reader)
+        for old, _, _, _, _ in frames:
+            inputs = old / "inputs"
+            plan = read(inputs / "review-plan.json")
+            name = "review_checkpoint_window.py"
+            require(plan["workers"] == 8
+                    and plan["readers"][name] == file_pin(inputs / name) == strong["previous_checkpoint_reader"],
+                    "same reviewed eight-worker checkpoint reader in each frame")
     destination.mkdir(parents=True)
     origins = {label: frame[3] for label, frame in zip(labels, frames)}
     decision = dict(wave=wave, window=window, end=end, inputs=origins, pairs=comparisons,
@@ -221,6 +257,8 @@ def prepare(previous, wave, destination, *, exact_rounding=False, review_workers
         decision["integer_moment_reader"] = reader
     if packer is not None:
         decision["stdout_packer"] = packer
+    if strong is not None:
+        decision["strong_boost_review"] = strong
     write(destination / "parent-window.json", decision)
     if not passed or end == END:
         return decision
@@ -288,6 +326,12 @@ def prepare(previous, wave, destination, *, exact_rounding=False, review_workers
             plan["reuse_vertex_supports"] = True
         if rounded_chart is not None:
             reader_updates.add("evolution_inputs.py")
+        if strong is not None:
+            reader_updates.update(("review_checkpoint_window.py", "slurm_b01_window.py"))
+            shutil.copyfile(source / "slurm_b01_window.sbatch", stage / "window.sbatch")
+            require(file_pin(stage / "window.sbatch") == strong["launcher"], "qualified B01 worker launcher")
+            plan["workers"] = 12 if boost == 2 else 8
+            plan["strong_boost_review"] = strong
         for name in sorted(reader_updates):
             shutil.copyfile(source / name, inputs / name)
             plan["readers"][name] = file_pin(inputs / name)
@@ -323,14 +367,18 @@ def submit(destination, *, node="nnew001"):
                              check=True, capture_output=True, text=True)
         require(not out.stdout.strip(), "one allocation per next B01 frame")
         stage = stage.resolve()
-        workers = read(stage / "inputs/review-plan.json")["workers"]
-        require(type(workers) is int and workers in (4, 8), "registered B01 review allocation")
+        plan = read(stage / "inputs/review-plan.json")
+        workers = review_worker_count(plan, case)
+        if "strong_boost_review" in plan:
+            require(file_pin(stage / "window.sbatch") == plan["strong_boost_review"]["launcher"],
+                    "qualified B01 worker launcher")
+        memory = "24G" if workers == 12 else "16G"
         command = ["sbatch", "--parsable", "--nodes=1", "--ntasks=1", "--partition=pilot",
-                   f"--cpus-per-task={workers}", "--mem=16G", "--time=6:00:00", f"--job-name={label}",
+                   f"--cpus-per-task={workers}", f"--mem={memory}", "--time=6:00:00", f"--job-name={label}",
                    f"--chdir={stage}", f"--output={stage / 'slurm-%j.out'}", f"--error={stage / 'slurm-%j.err'}"]
         if node is not None:
             command.append(f"--nodelist={node}")
-        if workers == 8:
+        if workers >= 8:
             command.append("--threads-per-core=1")
         command.extend((str(stage / "window.sbatch"), str(stage)))
         intent = stage / "submit-intent.json"
@@ -356,11 +404,12 @@ def main():
     parser.add_argument("--reuse-vertex-supports", action="store_true")
     parser.add_argument("--integer-moment-reader", type=Path)
     parser.add_argument("--stdout-compression-proof", type=Path)
+    parser.add_argument("--strong-boost-review", type=Path)
     args = parser.parse_args()
     decision = prepare(args.previous.resolve(), args.wave, args.destination.resolve(),
                        exact_rounding=args.exact_rounding, review_workers=args.review_workers,
                        reuse_vertex_supports=args.reuse_vertex_supports, integer_moment_reader=args.integer_moment_reader,
-                       stdout_compression_proof=args.stdout_compression_proof)
+                       stdout_compression_proof=args.stdout_compression_proof, strong_boost_review=args.strong_boost_review)
     if not decision["passed"]:
         return 1
     if not decision["complete"]:

@@ -1,0 +1,74 @@
+{
+  "archives": {
+    "controller-attachments.tar.gz": {
+      "bytes": 2808,
+      "sha256": "c6231fc82aedf0c45ca8600cd5c62238f304f719f2c398254c931459a218f15e"
+    },
+    "controller-sources.tar.gz": {
+      "bytes": 40404,
+      "sha256": "59d95b5c039303ce090557b653cf226528639e87e11f33989e314933308701cb"
+    },
+    "full-review-sources.tar.gz": {
+      "bytes": 18467,
+      "sha256": "cd7ef46bd68931d39e0035d5a5a06abedc1119527254a2df712c806803e657e3"
+    },
+    "full-review.tar.gz": {
+      "bytes": 353475,
+      "sha256": "07eb19518ccaa0210c2b2298dd22a24910c3af67f1322b867927b97ee44e7eeb"
+    },
+    "matched-layout.tar.gz": {
+      "bytes": 3038,
+      "sha256": "769ded14f136dfac6dfdf52c4520c8647826b71fe49e72a09a7d89ebf31ba80b"
+    },
+    "preflight-sources.tar.gz": {
+      "bytes": 36976,
+      "sha256": "376c2f180f7bc561d51bc06a4b4360cd1c42d2918c252e566fc51cbf9a466927"
+    },
+    "preflight.tar.gz": {
+      "bytes": 3333,
+      "sha256": "dd6335500e84b6c5dc0f1f151bb8567e450e555c416c7ad05ed1373843bb63e5"
+    }
+  },
+  "full_review": {
+    "bytes": 732,
+    "sha256": "ab595f8ede6842b73b7732692de19fa752b465ae7ad5f5f1958a0c59cc23a4c7"
+  },
+  "gzip_level": 1,
+  "handoff_preflight": "1147",
+  "matched_layout": {
+    "bytes": 2013,
+    "sha256": "f68eaf3bbb1018a94ded801180acd4d0ef8bd43e117a548f5c82ce1364f03b00"
+  },
+  "minutes_eight_workers": 18.065274934766542,
+  "minutes_twelve_workers": 15.336122733649972,
+  "native_threads": 4,
+  "new_tools_first_window": 14,
+  "other_review_workers": 8,
+  "production_windows_executed": false,
+  "rehearsal": {
+    "bytes": 5767,
+    "sha256": "9fb354ed498bfaf2506e10ac059e4931bc1930d9bcf9631838e0eb8c60ae4150"
+  },
+  "routes": {
+    "standing": {
+      "previous_follower_held": "1143",
+      "replacement_follower": "1148",
+      "scheduler_receipt": {
+        "bytes": 402,
+        "sha256": "41ed80e226375e7ffea68729324b23543e607550e73fd26b6e56cc9eb1da4c3b"
+      },
+      "unchanged_pilot_afterok": "1142"
+    },
+    "travelling": {
+      "previous_follower_held": "1137",
+      "replacement_follower": "1149",
+      "scheduler_receipt": {
+        "bytes": 404,
+        "sha256": "4643190c969a744df519154e8d0ec1ae3ffa22f2054c3f0806b85068a3bb9540"
+      },
+      "unchanged_pilot_afterok": "1136"
+    }
+  },
+  "schema": "m2c-b01-qualified-fast-review-continuation-v1",
+  "strongest_boost_review_workers": 12
+}

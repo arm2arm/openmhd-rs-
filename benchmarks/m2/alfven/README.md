@@ -2358,12 +2358,9 @@ rejected before preparation. Job 1121 then rebuilt the complete ten-window
 prefix from the original reports and reproduced all 40 passing frame
 comparisons.
 
-The follow-on Slurm controllers 1122 and 1123 wait for the corresponding
-pilot comparisons. After the three window-thirteen reviews and both
-boost comparisons for a wave pass, its window fourteen uses the
-qualified integer-moment reader. The controller schedules later windows
-after the same physical checks and submits the whole-period review when
-both wave clocks reach the represented end time.
+The first follow-on Slurm controllers, 1122 and 1123, attached the
+integer-moment handoff to the current pilot comparisons. The combined
+capture and worker handoff below uses that same continuation point.
 [Rehearsal, continuation sources and exact scheduler dependencies](../../../tests/reference/m2c_oblique_wave/c02-b01-integer-moment-handoff-20261206/handoff.json)
 
 ### Lossless trace packaging
@@ -2384,6 +2381,28 @@ inputs and rejected altered source or proof. The actual capture function
 replayed the archived trace and reproduced the level-1 compressed digest
 and all 818 parts. The rehearsal ran no new physical evolution.
 [Capture rehearsal and source archive](../../../tests/reference/m2c_oblique_wave/c02-b01-trace-compression-20261206/handoff/)
+
+### Review worker count
+
+On the archived strongest travelling boost, job 1138 reproduced all
+six intervals and seven snapshots with 8, 12 and 16 review workers.
+Median times were 29.51, 24.02 and 22.99 seconds, respectively. Job 1146
+replayed the full 257 intervals on 12 physical cores, reproducing the
+entire independent report, including 132,096 cell averages, byte for
+byte. The full review took 15.34 minutes, compared with 18.07 minutes
+in the eight-worker replay.
+
+Job 1147 rehearsed all six frames with the qualified integer-moment
+reader and level-1 trace capture. It rejected oversized unqualified
+allocations, a 12-worker baseline allocation and a substituted replay
+digest. Controllers 1148 and 1149 depend on the original window-twelve
+comparisons. The previous downstream followers were held while still
+unstarted. The pilot runs window thirteen on its original setup. After
+its three reviews and two boost comparisons per wave pass, window
+fourteen uses four native Rust threads per case and 12 Python workers for
+the strongest boost. The other reviews use eight workers. The period
+reducer runs when both wave clocks reach the represented end time.
+[Benchmarks, rehearsal and Slurm dependencies](../../../tests/reference/m2c_oblique_wave/c02-b01-fast-review-handoff-20261206/handoff.json)
 
 ### Travelling window ten at the negative periodic seam
 

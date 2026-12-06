@@ -8,6 +8,7 @@ import time
 
 from checkpoint_pair_data import file_pin
 from checkpoint_window_case import capture, verify_inputs
+from evolution_inputs import ROUNDED_CHART
 from review_boost import checkpoint_workflow_id
 from review_checkpoint_window import SCHEMA, checkpoint_parent, measure
 from review_evolution import RawLines
@@ -22,6 +23,7 @@ SUPPORT_REVIEW_READERS = (
     "review_checkpoint_window.py",
     "slurm_b01_window.py",
 )
+STRONG_BOOST_REVIEW = "m2c-b01-strong-boost-review-v1"
 
 
 def read(path):
@@ -34,13 +36,33 @@ def write(path, value):
         stream.write("\n")
 
 
+def review_worker_count(plan, case):
+    workers = plan["workers"]
+    require(type(workers) is int, "integer B01 review allocation")
+    qualified = plan.get("strong_boost_review")
+    if qualified is None:
+        require(workers in (4, 8), "registered B01 review allocation")
+    else:
+        readers = plan["readers"]
+        require(qualified["schema"] == STRONG_BOOST_REVIEW
+                and case["periodic_chart"] == ROUNDED_CHART
+                and plan["reuse_vertex_supports"] is True
+                and workers == (12 if case["boost"] == 2 else 8)
+                and readers["initial_geometry.py"] == qualified["moment_reader"]
+                    == plan["integer_moment_reader"]["replacement"]
+                and readers["review_checkpoint_window.py"] == qualified["checkpoint_reader"]
+                and readers["slurm_b01_window.py"] == qualified["wrapper"],
+                "qualified twelve-worker review of the strongest B01 boost only")
+    return workers
+
+
 def closure(plan, case):
     reuse_vertex_supports = plan.get("reuse_vertex_supports", False)
+    review_worker_count(plan, case)
     require(plan["schema"] == "m2c-b01-slurm-window-plan-v1"
             and plan["case"] == file_pin(Path("case.json"))
             and plan["catalog"] == file_pin(Path("catalog.txt"))
             and plan["program_gzip"] == file_pin(Path("program.gz"))
-            and type(plan["workers"]) is int and plan["workers"] in (4, 8)
             and type(reuse_vertex_supports) is bool
             and (not reuse_vertex_supports or set(SUPPORT_REVIEW_READERS) <= plan["readers"].keys())
             and case["threads"] == 4, "closed B01 allocation inputs")

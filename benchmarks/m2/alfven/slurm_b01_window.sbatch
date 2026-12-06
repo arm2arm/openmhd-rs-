@@ -2,7 +2,7 @@
 set -euo pipefail
 root=$1
 cd "$root"
-case "$SLURM_CPUS_PER_TASK" in 4|8) ;; *) exit 2 ;; esac
+case "$SLURM_CPUS_PER_TASK" in 4|8|12) ;; *) exit 2 ;; esac
 sha256sum --strict -c inputs.sha256
 out="$root/runs/$SLURM_JOB_ID"
 mkdir "$out"
