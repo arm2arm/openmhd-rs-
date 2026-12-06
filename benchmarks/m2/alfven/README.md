@@ -2211,6 +2211,16 @@ the verified fourth-window checkpoints.
 [Second-window comparison and third-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-travelling-second-window-20261206/verification.json) ·
 [Third-window comparison and fourth-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-travelling-third-window-20261206/verification.json) ·
 [Fourth-window comparison and fifth-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-travelling-fourth-window-20261206/verification.json) ·
+
+The same strict build passed standing windows three and four and
+travelling windows five and six. Independent jobs 867, 884, 858 and 880
+verified both required boosts at each window. Across 6,186 Heun
+stages and eight boost comparisons, the largest normalized state
+difference was $1.49\times10^{-12}$ against $10^{-8}$.
+The next standing and travelling windows start from the three
+independently reviewed checkpoints for each wave.
+[Four verified windows and next releases](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-continued-windows-20261206/verification.json)
+
 [Earlier third-window outcomes and common-profile launches](../../../tests/reference/m2c_oblique_wave/c02-b01-common-resolved-limiters-20261206/verification.json)
 
 ### Geometry rebuild for rigid jittered meshes
