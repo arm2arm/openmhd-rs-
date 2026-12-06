@@ -2139,6 +2139,18 @@ against $10^{-8}$. Jobs 776–778 extend the same three frame
 trajectories into window seven before review 779.
 [Sixth-window comparisons and seventh-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-common-standing-window6-20261206/verification.json)
 
+On the original standing executable, review 779 passed through
+$7T/128$. Both boost comparisons covered 257 intervals in each
+frame, with a maximum normalized $L_1$ difference of
+$1.54\times10^{-12}$. Jobs 810–812 continue those three trajectories
+through window eight before review 813.
+
+The full-period reducer requires both waves on a common binary.
+The three standing runs 815–817 start the original input selections
+from time zero on the strict-residual travelling executable.
+Review 818 checks both boost pairs before releasing the next window.
+[Seventh-window results and common-build standing release](../../../tests/reference/m2c_oblique_wave/c02-b01-standing-window7-and-strict-release-20261206/verification.json)
+
 Three independent gauge audits replayed the accepted timesteps in all
 four standing windows. Each of the 12 packed checkpoint offsets matched
 its sequential binary64 reconstruction. Across 6,190 stages the largest
