@@ -2202,6 +2202,15 @@ and 613 restart the other two refinements from the same third-window
 checkpoint, with the original case manifests. Jobs 614 and 615 compare
 the adjacent refinements after their required native runs succeed.
 
+Job 614 compared the 258-interval and 514-interval fourth travelling
+runs. Its endpoint and exchange checks passed. The largest normalized
+exchange difference, including the clock bound, was $2.86\times10^{-9}$
+across 1,594,179 face/time bins against the $10^{-4}$ limit. The fifth
+travelling gate, job 669, pins all three fourth-window inputs and waits
+for the finest run 613 and its comparison 615. It checks both pairs and
+the common reviewed checkpoint before preparing the next three levels.
+[Fourth-window comparison and fifth-window preflight](../../../tests/reference/m2c_oblique_wave/c02-slurm-travelling-fourth-finer-20261206/verification.json).
+
 The two fixed $64^3$ jittered runs resume from accepted steps 589
 and 583 in jobs 624 and 626. Each uses its original 256-step segment
 limit and a separate continuation check. Job 628 repeats the interrupted
