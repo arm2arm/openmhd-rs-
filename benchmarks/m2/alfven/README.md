@@ -1255,10 +1255,13 @@ registered budget. These estimates use the two-step calibrations.
 [Fine timing, stage iterations and physical reviews](../../../tests/reference/m2c_oblique_wave/c02-rigid-jittered-fine-measurements-20261206/verification.json)
 
 Four coarse registrations now use the same averaged-screen binary as
-those fine calibrations. Both $8^3$ periods passed their independent
-checks through all 128 steps. Their magnetic errors agreed with the
-preceding build within $1.6\times10^{-14}$. Both $16^3$ cases have their
-own native and review allocations. Job 1169 checked the original
+those fine calibrations. Both $8^3$ cases passed their independent checks
+through 128 steps and both $16^3$ cases passed through 257 steps.
+The largest absolute change in normalized magnetic error across the
+four cases was $4.26\times10^{-14}$ relative to the preceding build.
+[All four coarse period reviews](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter-averaged-common-ladder-20261206/coarse-periods-verified.json)
+
+Job 1169 checked the original
 step-four travelling checkpoint at $32^3$, then released job 1170 for
 the first 128-step segment on 16 physical cores. The measured prefix
 gives an estimated native period time of 4 hours 35 minutes.

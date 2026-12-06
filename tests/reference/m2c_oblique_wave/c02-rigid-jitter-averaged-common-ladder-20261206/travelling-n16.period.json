@@ -1,0 +1,120 @@
+{
+  "case": {
+    "args": [
+      "--rigid-rest-frame",
+      "evolve-compact-cell-averages-projected-initial-v1",
+      "travelling",
+      "catalog.txt",
+      "4",
+      "256"
+    ],
+    "binary": "2b7edc30140f760c901dafa601d320fe63e6755b7441b8bf0d8377763281971e",
+    "candidate_sources": {
+      "bytes": 96860,
+      "sha256": "63453229800855281183da2993a2e4f49dcd49bd55ef6dc94e32c294b4ba8004"
+    },
+    "cap_count": 256,
+    "catalog_receipt_sha256": "afa5100ae78238b44f68c555c76f1f0a35d91ea8d189df2a7e77631da7a13c29",
+    "catalog_sha256": "f60e2403dcb1d96c8e6b06e486fdc817050575ce39c787d58c398da55b12f805",
+    "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+    "frame": "rigid-mesh-rest-v1",
+    "memory": "16Gi",
+    "mesh": "jitter",
+    "motion": "rigid",
+    "n": 16,
+    "program": "m2c-alfven",
+    "seconds": 14400,
+    "source": "61f817a0197c2823bda5dc604c65c485338e2bd0",
+    "threads": 4,
+    "variant": "averaged-periodic-screen",
+    "wave": "travelling"
+  },
+  "checks": {
+    "gas_budgets": true,
+    "gcl": true,
+    "mean_field": true,
+    "positive_stages": true,
+    "projection": true,
+    "quadratic_face_coverage": true
+  },
+  "extrema": {
+    "gas_budget": 5.542665937245836e-15,
+    "gcl": 0.0,
+    "mean_field": 5.703198912975947e-15,
+    "minimum_density": 0.9725344702875235,
+    "minimum_pressure": 0.09666724423695547,
+    "quadratic_face_fallbacks": 0,
+    "solve_residual": 1.0001319182230094e-11
+  },
+  "final": {
+    "A_L1": 0.004569222205852271,
+    "B_L1_over_amplitude": 0.6470361439051351,
+    "cells": 4096,
+    "divergence_rms": {
+      "cell_ls": 0.026010374996295965,
+      "face_limited": 0.0606173567059074,
+      "face_mean": 0.036307233460081516
+    },
+    "faces": 32404,
+    "gas": [
+      1.0,
+      -2.0,
+      1.0,
+      -0.5,
+      3.285
+    ],
+    "gas_budget": 0.0,
+    "minimum_density": 0.9725735050364654,
+    "minimum_pressure": 0.10157455999087292,
+    "scaled_mean_drift": 0.0,
+    "step": 257,
+    "time": 0.2672612419124244,
+    "volume": 1.0,
+    "volume_mean_B": [
+      0.2672612419124244,
+      0.5345224838248488,
+      0.8017837257372732
+    ]
+  },
+  "heun_stages": 514,
+  "initial": {
+    "A_L1": 0.014908873494977394,
+    "B_L1_over_amplitude": 0.019088747243123535,
+    "cells": 4096,
+    "divergence_rms": {
+      "cell_ls": 0.07780833417026152,
+      "face_limited": 0.19498859587551248,
+      "face_mean": 0.11298359019336601
+    },
+    "faces": 32404,
+    "gas": [
+      1.0,
+      -2.0,
+      1.0,
+      -0.5,
+      3.285
+    ],
+    "gas_budget": 0.0,
+    "minimum_density": 1.0,
+    "minimum_pressure": 0.09776617153338633,
+    "scaled_mean_drift": 0.0,
+    "step": 0,
+    "time": 0.0,
+    "volume": 1.0,
+    "volume_mean_B": [
+      0.2672612419124244,
+      0.5345224838248488,
+      0.8017837257372732
+    ]
+  },
+  "origin": {
+    "input_manifest_sha256": "a3f8a3ebc519bd590ec679ab5b70926c421dc9129076dc6c301c42e031569bc2",
+    "kind": "slurm",
+    "native_job_id": "1162",
+    "native_stdout_sha256": "524feb21704a753a7b27e2d9fc58ac1da1a7af7622bad80109981ed9e7051dc2",
+    "review_job_id": "1163",
+    "review_sha256": "f1458e6f1ff6adc921548f00148f45014bb0f754228268e1696b0f8fb23b7295"
+  },
+  "passed": true,
+  "schema": "m2c-newton-full-period-wave-v1"
+}
