@@ -54,7 +54,9 @@ fn recenter(lift: f64, anchor: f64, width: f64, round_primary: bool) -> Result<(
     if round_primary && primary == hi {
         return Ok((
             anchor,
-            winding.checked_add(1).ok_or(GeometryError3::ImageOverflow)?,
+            winding
+                .checked_add(1)
+                .ok_or(GeometryError3::ImageOverflow)?,
         ));
     }
     if !(anchor..hi).contains(&primary) {
