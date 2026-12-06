@@ -2378,6 +2378,21 @@ build through window nine and a single verified transition to the rounded
 build for the remaining windows.
 [Restart, control and Slurm release receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-chart-restart-20261206/verification.json)
 
+### Advective-gauge replay across the restart
+
+Read-only job 1094 replayed the original strongest-boost travelling
+window from native job 736. It matched the stored constant-gauge offset
+after all 256 accepted intervals. The largest normalized magnetic-mean
+drift over 512 Heun stages was $5.43\times10^{-15}$. The observed offset
+differed from the exact integration of those time increments by
+$3.94\times10^{-17}$.
+
+Jobs 1095–1100 extend this audit to all three frames for both waves
+through window ten. Each depends on the corresponding window-ten
+boost comparison. The audit checks the original and migrated parent
+identities and the stored gauge words at the transition.
+[First replay and ten-window audit receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-replay-20261206/verification.json)
+
 ### Geometry rebuild for rigid jittered meshes
 
 A uniform periodic translation has constant face area vectors and
