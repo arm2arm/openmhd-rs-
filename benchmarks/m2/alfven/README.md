@@ -2126,6 +2126,19 @@ produced identical geometry and harmonic records. Use the existing
 eight-worker allocation for new B01 reviews when CPU capacity allows.
 [Matched review measurements and resource receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-review-scaling-20261206/verification.json)
 
+Job 955 replayed the same six intervals with four physical cores.
+Two trials used exact edge enumeration and two used SciPy 1.13.1
+intersection proposals followed by exact certification. The certified
+path accepted 2,035 of 3,584 cell proposals in each repeat and used
+exact edge enumeration for the other 1,549 cells. Six geometry controls
+passed, including a forced fallback, and all four trials reproduced
+the archived geometry, harmonic and flux results. Median review time
+fell from 103.86 to 91.13 seconds (12.25%). The frozen NumPy 1.23.5
+manifest uses paths relative to its site directory. The first preparation
+stopped at that path check before submission. Job 955 used the preserved
+manifest from its original directory.
+[Exact replay measurements, package pins and geometry controls](../../../tests/reference/m2c_oblique_wave/c02-b01-certified-dual-replay-20261206/verification.json)
+
 
 The resolved-limiters standing wave passed both third-window boost
 comparisons through $3T/128$. The largest normalized $L_1$ difference
