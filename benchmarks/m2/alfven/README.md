@@ -2146,10 +2146,15 @@ $1.54\times10^{-12}$. Jobs 810–812 continue those three trajectories
 through window eight before review 813.
 
 The full-period reducer requires both waves on a common binary.
-The three standing runs 815–817 start the original input selections
+The three standing runs 815–817 started the original input selections
 from time zero on the strict-residual travelling executable.
-Review 818 checks both boost pairs before releasing the next window.
+Review 818 passed through $T/128$ with both boost pairs below
+$6.86\times10^{-13}$ in normalized $L_1$ against $10^{-8}$.
+The largest true residual across 1,536 Heun stages was
+$9.92\times10^{-12}$ against $10^{-11}$. Jobs 838–840 continue
+the three frames through the second window.
 [Seventh-window results and common-build standing release](../../../tests/reference/m2c_oblique_wave/c02-b01-standing-window7-and-strict-release-20261206/verification.json)
+[Common-build standing comparison and second-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-standing-first-window-20261206/verification.json)
 
 Three independent gauge audits replayed the accepted timesteps in all
 four standing windows. Each of the 12 packed checkpoint offsets matched
