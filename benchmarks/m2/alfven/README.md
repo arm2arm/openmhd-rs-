@@ -1227,6 +1227,13 @@ per step, a 61.5% reduction. Stage-solve iterations decreased from
 $2.45\times10^{-12}$, and all four trials passed the physical checks.
 [Measured travelling comparison and checkpoint identities](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/averaged-screen-n32-travelling-trial.json)
 
+Job 1124 compared eight and sixteen physical cores in alternating
+order from the same travelling-wave step-two checkpoint. The four
+replays of steps three and four produced identical scientific traces
+and checkpoints. Median Heun step time fell from 41.06 to 30.79 seconds
+on sixteen cores.
+[Same-checkpoint layout comparison](../../../tests/reference/m2c_oblique_wave/c02-averaged-travelling-thread-layout-20261206/verification.json)
+
 
 Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
 same build and registered rigid catalog. Both use projected initial
@@ -1650,6 +1657,11 @@ original finest-period review succeeds. The reducer uses all four
 registered resolutions and applies the finest-three order cut at 1.8
 and the finest relative field-error limit of 2%.
 [Exact scheduler dependencies and six coarse period identities](../../../tests/reference/m2c_oblique_wave/c02-regular-rigid-ladders-20261206/verification.json)
+
+Both finest waves passed the third checkpoint segment through step 784.
+Jobs 1130 and 1129 copied the corresponding checkpoints for the final
+native segment. Their convergence controllers wait on those exact jobs.
+[Passing checkpoints and final segment releases](../../../tests/reference/m2c_oblique_wave/c02-regular-rigid-ladders-20261206/last-native-block-started.json)
 
 The fixed standing wave on the same $32^3$ catalog also passed its physical
 review at cap $T/1024$. Magnetic errors at $T/512$ and $T/1024$ were
