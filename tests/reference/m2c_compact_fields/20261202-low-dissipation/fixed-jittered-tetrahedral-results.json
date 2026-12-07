@@ -1,0 +1,319 @@
+{
+  "archive": {
+    "bytes": 230822,
+    "members": {
+      "comparisons/16/characteristic.json": {
+        "bytes": 1155,
+        "sha256": "ab21617a8af7c600da84caf61209131b994cc715d4fb6a4031985b0a8fcf0ea2"
+      },
+      "comparisons/16/field.npz": {
+        "bytes": 152012,
+        "sha256": "01531af8dc991023571622cda2893e605637d756f9dae50a685732867ee7c545"
+      },
+      "comparisons/16/inputs.json": {
+        "bytes": 3550,
+        "sha256": "3b6578ae65dc71dcc7a1b2633f375ae99846389d383a27d610fabe3ad08ea599"
+      },
+      "comparisons/16/job.json": {
+        "bytes": 4898,
+        "sha256": "81e1f1c488630b50d1d06c5ebd9df3eea077ff43a095e026ae2937f19099fdcd"
+      },
+      "comparisons/16/parts.json": {
+        "bytes": 566,
+        "sha256": "3d05091910e65977ab7c43a21da23d9101682ed792f19dce35fd7391306a4801"
+      },
+      "comparisons/16/reana.yaml": {
+        "bytes": 1549,
+        "sha256": "a6f0be4c10f7b730966c65a51fd9de0513b01d53f8e6ea67eb2cf68dd19e1f57"
+      },
+      "comparisons/16/result.json": {
+        "bytes": 568,
+        "sha256": "0a56e104437dfcee5ae283bea2e8d32500bd51f513f95ee8186abe99dd74992a"
+      },
+      "comparisons/16/terminal.json": {
+        "bytes": 217,
+        "sha256": "ab67626e2968964ec2835577424699b1d0afaf7464d2960491122455abb2d3d5"
+      },
+      "comparisons/16/verified-start.json": {
+        "bytes": 339,
+        "sha256": "6bc030ae8b73d0b10f4546ea3718113959a953a23df0f2940a70bc7c17585f61"
+      },
+      "comparisons/8/characteristic.json": {
+        "bytes": 1154,
+        "sha256": "d8f45c057255ea315abb6d1d7d2682d81f05d473bc845842726dc7bac21f9511"
+      },
+      "comparisons/8/field.npz": {
+        "bytes": 19445,
+        "sha256": "2722a8196474622960e224e65877a7e6b3b1775eddd8aaf918c9f9e450a47e59"
+      },
+      "comparisons/8/inputs.json": {
+        "bytes": 3270,
+        "sha256": "419bc6fb015cc23dedb60154d1c4bb370bedb8ec08388b7d65bbb2ec1cea1862"
+      },
+      "comparisons/8/job.json": {
+        "bytes": 4896,
+        "sha256": "726b1b83e92b954fe79c9fdc2bc9bbef8754de2d79d5901efebea6d976294501"
+      },
+      "comparisons/8/parts.json": {
+        "bytes": 291,
+        "sha256": "55439f588a93f11bc14109f313bc52cc42113f25d212e619aeb3120cd964c026"
+      },
+      "comparisons/8/reana.yaml": {
+        "bytes": 1495,
+        "sha256": "d081103c90786a0c4ec8375ec15b02db7f1fe29bbd70d0803662c99725ace98f"
+      },
+      "comparisons/8/result.json": {
+        "bytes": 567,
+        "sha256": "f5f6a9e58a03320e967329fff44adbdba07cb208ae11d3c4767d69bc580ad6c7"
+      },
+      "comparisons/8/terminal.json": {
+        "bytes": 217,
+        "sha256": "2093d6fd171c09476c34e94fdcf071d34d475be2ccdd49137c9c6685502bc403"
+      },
+      "comparisons/8/verified-start.json": {
+        "bytes": 339,
+        "sha256": "79d64bf0b235a5698754feb289042e565454f2b268f94d45ccc6ce28352037f0"
+      },
+      "control/inputs.json": {
+        "bytes": 3001,
+        "sha256": "afcdfbbe474403740993247db7c0b8f54be07734ccfaa86e02564b25b076a9d7"
+      },
+      "control/manufactured.json": {
+        "bytes": 48,
+        "sha256": "007b6f2c627def75d1ae56b5c8feb68a386a5aad52cee604600e1c5eb5daaa96"
+      },
+      "control/result.json": {
+        "bytes": 436,
+        "sha256": "6279af7383fde5aef8a86f8fdcd7556761014bdd54581574d1813b8f23c3ef56"
+      },
+      "control/stage/compact_cell.py": {
+        "bytes": 10517,
+        "sha256": "0f2fe449b0625736f4cca6c82c8cad87dabac4842cb6c99ae22cc3b60edfdd6e"
+      },
+      "control/stage/compact_diagnostics.py": {
+        "bytes": 9594,
+        "sha256": "ebf4f5e3c95ce19819981ea1aa4e1b329e239259e674f0312ad882d467234ce9"
+      },
+      "control/stage/compact_error_split.py": {
+        "bytes": 9750,
+        "sha256": "685397953f6e0d6e130efb318f75d7e079180ee9f4292d11b762af1488811893"
+      },
+      "control/stage/compact_field.py": {
+        "bytes": 3391,
+        "sha256": "03b9d3f98ba8f84f791bb087671157454739573d930a31c2113d382ed73d4834"
+      },
+      "control/stage/compact_tetrahedral_transport.py": {
+        "bytes": 6335,
+        "sha256": "9ca7c9438fa72c37a805802606fe2dd58f6c5376f5666c2be8f6e6a0476514da"
+      },
+      "control/stage/control.py": {
+        "bytes": 174,
+        "sha256": "5d50ceef366a6c2e4f3802f303dfb55f8129418af52f475d982ed9dbbe0e5461"
+      },
+      "control/stage/fourier_cell.py": {
+        "bytes": 6256,
+        "sha256": "a792bd1b04bdc8ef1d268793356be439e883bc068179633bd0278bee779a35b7"
+      },
+      "control/stage/m2b_o02.py": {
+        "bytes": 5639,
+        "sha256": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2"
+      },
+      "control/stage/m2b_periodic_geometry.py": {
+        "bytes": 5473,
+        "sha256": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758"
+      },
+      "control/stage/m2c_compact_mesh.py": {
+        "bytes": 7151,
+        "sha256": "933e18d48d487f27ac253e8352ef69784c77bf0b519254213adb51c6bf8f3aaa"
+      },
+      "control/stage/m2c_compact_mesh_check.py": {
+        "bytes": 4474,
+        "sha256": "b49294db271ff25a036bf783f05ef44641adfc1f6f4d28871ec6628985b9f6eb"
+      },
+      "control/stage/m2c_compact_quadrature.py": {
+        "bytes": 8422,
+        "sha256": "e9f0e67e88a7c9cef74669726728c746fe3aebce60d676ee8dd21e026a1f58d5"
+      },
+      "control/stage/m2c_compact_review.py": {
+        "bytes": 16193,
+        "sha256": "edbb70c733756f14ef89d2fef6789931a0944b5780c17ed6110226d497b2fa31"
+      },
+      "control/stage/m2c_compact_transport.py": {
+        "bytes": 3410,
+        "sha256": "578ad6091cd2cd54a7b3488b40113160660f40cb8e1f924983a9567b98879cdb"
+      },
+      "control/stage/m2c_one_box.py": {
+        "bytes": 16591,
+        "sha256": "98a250803e7dd3be51de9495db5e87e9c65d1e1a92594a1b11a68d3c527fc8f6"
+      },
+      "control/stage/m2c_shared_face_map.py": {
+        "bytes": 6623,
+        "sha256": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9"
+      },
+      "control/stage/m2c_shared_face_spatial.py": {
+        "bytes": 10632,
+        "sha256": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741"
+      },
+      "control/stage/one_box.py": {
+        "bytes": 5840,
+        "sha256": "ab5c8b92238fa5ecfc2a11e367e53a14ec652e5ac53dad267cf2635da88c3982"
+      },
+      "control/stage/reana.yaml": {
+        "bytes": 1327,
+        "sha256": "39da1463911608453e228d5b0168d21df2f767fdece562a9698bd0265aa8a85d"
+      },
+      "control/stage/restore.py": {
+        "bytes": 577,
+        "sha256": "78fe94688dd46d450b0752f7167710fef6eb366c4621a869d94334e3becfb538"
+      },
+      "control/stage/unpack_review.py": {
+        "bytes": 1256,
+        "sha256": "02acfb62a214a6dbb137272e3a533bb10f87aa64d678f13faba505660f7d62c5"
+      },
+      "control/terminal.json": {
+        "bytes": 225,
+        "sha256": "70a5379783b3e9e5c875b1d221c03fa285d36b83c26587265085846c2778d8a2"
+      },
+      "plan.json": {
+        "bytes": 4037,
+        "sha256": "3012f05d4b484d8cd364b306dc54828ba16311cd7acec7dd1bae7ff9b49df22b"
+      },
+      "source/run_tetrahedral_probe.py": {
+        "bytes": 4782,
+        "sha256": "fe0bd0273b3cc26129247b04a312d4c5412ec6708d72e01e75141cb8c25bec2c"
+      },
+      "summary.json": {
+        "bytes": 4512,
+        "sha256": "5da1c645e465d6ab607c25b24a91a40db2f55d7351963fa7f788aafb43a5611e"
+      }
+    },
+    "name": "fixed-jittered-tetrahedral-evidence.tar.gz",
+    "sha256": "170ce3f1ab313d1118531c5b0c8abadf154fd3a28c8f42fe478ed3c73a395a6f"
+  },
+  "control": {
+    "inputs": "afcdfbbe474403740993247db7c0b8f54be07734ccfaa86e02564b25b076a9d7",
+    "outputs": {
+      "manufactured.json": {
+        "bytes": 48,
+        "sha256": "007b6f2c627def75d1ae56b5c8feb68a386a5aad52cee604600e1c5eb5daaa96"
+      }
+    },
+    "spec": "39da1463911608453e228d5b0168d21df2f767fdece562a9698bd0265aa8a85d",
+    "uuid": "390f4481-e9a6-426d-8325-47187b70f9ff",
+    "workflow": "openmhd-f02-fixed-tetrahedral-control-f20bf08e46a6.1"
+  },
+  "execution_utc": "2026-12-02T10:11:21.620583+00:00",
+  "f02_qualified": false,
+  "results": {
+    "16": {
+      "result": {
+        "curl_binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+        "curl_witness": {
+          "input_sha256": "1118bec246c72f108e399ddff64ccb28da27c455b0e0e070b78be93abcc334d1",
+          "output_sha256": "4e2dbd0ba789503bde3156da1564f453e29364f8bda3294bdd7a97e05a76211f",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": [
+            "ready inf",
+            "at 1.00000000000000000e0 inf",
+            "finished 1 1.00000000000000000e0"
+          ]
+        },
+        "geometry_input_sha256": "5770e39e46bd8703fb04f4be9f185e6ce176c42409a6d4782400bce51fef5dd1",
+        "limited_cell_updates": 287770,
+        "magnetic_l1": [
+          0.00014535132143402374,
+          0.0001453514681055407
+        ],
+        "mean_b": [
+          -2.6671404876006686e-22,
+          1.5793204339110104e-20,
+          1.2042948387553672e-20
+        ],
+        "n": 16,
+        "original": "ee1f8b2d-c4a5-4a67-8420-838bb0cba210",
+        "original_magnetic_l1": [
+          0.00013381767364034744,
+          0.0001338178167574582
+        ],
+        "original_potential_l1": 8.525836998214392e-06,
+        "output_sha256": "01531af8dc991023571622cda2893e605637d756f9dae50a685732867ee7c545",
+        "periodic_tetrahedra": 740543,
+        "potential_l1": 9.309468067546573e-06,
+        "schema": "openmhd-f02-fixed-jittered-tetrahedral-diagnostic-v1",
+        "steps": 235,
+        "supports": 4
+      },
+      "workflow": {
+        "inputs": "3b6578ae65dc71dcc7a1b2633f375ae99846389d383a27d610fabe3ad08ea599",
+        "outputs": {
+          "characteristic.json": {
+            "bytes": 1155,
+            "sha256": "ab21617a8af7c600da84caf61209131b994cc715d4fb6a4031985b0a8fcf0ea2"
+          },
+          "field.npz": {
+            "bytes": 152012,
+            "sha256": "01531af8dc991023571622cda2893e605637d756f9dae50a685732867ee7c545"
+          }
+        },
+        "spec": "a6f0be4c10f7b730966c65a51fd9de0513b01d53f8e6ea67eb2cf68dd19e1f57",
+        "uuid": "bcc68a98-53b6-4317-ba62-241f10bc1ec8",
+        "workflow": "openmhd-f02-fixed-tetrahedral-81e1f1c488630b50.1"
+      }
+    },
+    "8": {
+      "result": {
+        "curl_binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+        "curl_witness": {
+          "input_sha256": "ddebdcce9865751f32a9973ce11b2988a6d52f9d770dae93254a3007ab034dcd",
+          "output_sha256": "ef5be703b8c7449b78bc5e39d080887bb6752734e88cdda0f1b779313ce4f940",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": [
+            "ready inf",
+            "at 1.00000000000000000e0 inf",
+            "finished 1 1.00000000000000000e0"
+          ]
+        },
+        "geometry_input_sha256": "bfc920da08f283150be7d91b948b3f1ac8e1b75d19503f9e7369150928a8531f",
+        "limited_cell_updates": 21556,
+        "magnetic_l1": [
+          0.00012413522087822783,
+          0.0001241355631666539
+        ],
+        "mean_b": [
+          -4.566036981292713e-22,
+          1.0918784085699965e-22,
+          1.2200914035157158e-21
+        ],
+        "n": 8,
+        "original": "d2582349-aeec-47a7-99bd-9778453554d3",
+        "original_magnetic_l1": [
+          0.00010913266132457077,
+          0.00010913300299833796
+        ],
+        "original_potential_l1": 1.1251010656929847e-05,
+        "output_sha256": "2722a8196474622960e224e65877a7e6b3b1775eddd8aaf918c9f9e450a47e59",
+        "periodic_tetrahedra": 91901,
+        "potential_l1": 1.2185057929523148e-05,
+        "schema": "openmhd-f02-fixed-jittered-tetrahedral-diagnostic-v1",
+        "steps": 114,
+        "supports": 4
+      },
+      "workflow": {
+        "inputs": "419bc6fb015cc23dedb60154d1c4bb370bedb8ec08388b7d65bbb2ec1cea1862",
+        "outputs": {
+          "characteristic.json": {
+            "bytes": 1154,
+            "sha256": "d8f45c057255ea315abb6d1d7d2682d81f05d473bc845842726dc7bac21f9511"
+          },
+          "field.npz": {
+            "bytes": 19445,
+            "sha256": "2722a8196474622960e224e65877a7e6b3b1775eddd8aaf918c9f9e450a47e59"
+          }
+        },
+        "spec": "d081103c90786a0c4ec8375ec15b02db7f1fe29bbd70d0803662c99725ace98f",
+        "uuid": "39c95b10-a0da-4b7a-96b3-ef086493e8e8",
+        "workflow": "openmhd-f02-fixed-tetrahedral-726b1b83e92b954f.1"
+      }
+    }
+  }
+}

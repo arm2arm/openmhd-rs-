@@ -12,7 +12,7 @@ from m2c_shared_face_map import sha
 SCHEMA = "openmhd-f02-evolution-v1"
 
 
-def execute(selection):
+def execute(selection, advance_case=None):
     kind = selection["field"]
     profile(kind)
     check(
@@ -27,7 +27,7 @@ def execute(selection):
         data.update(initial_point_reference_b=b, initial_point_region=region)
         return a
 
-    crossing = advance(selection, initialize)
+    crossing = (advance if advance_case is None else advance_case)(selection, initialize)
     mesh = crossing.mesh
     rows = crossing.rows
     centroid, volumes = rows[:, :3], rows[:, 3]

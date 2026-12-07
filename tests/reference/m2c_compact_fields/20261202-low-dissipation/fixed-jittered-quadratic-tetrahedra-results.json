@@ -1,0 +1,625 @@
+{
+  "archive": {
+    "bytes": 403381,
+    "members": {
+      "comparisons/compensated-n16/characteristic.json": {
+        "bytes": 1546,
+        "sha256": "87958e00a5c6e33c1e60995370f5ab1c76ed1244ca05148b08a99e7434b517d2"
+      },
+      "comparisons/compensated-n16/field.npz": {
+        "bytes": 152025,
+        "sha256": "55ab36bbf2049922efe39ec5d894f6c3edd3cd47e81d63e1f8f162cce7122ed8"
+      },
+      "comparisons/compensated-n16/inputs.json": {
+        "bytes": 3702,
+        "sha256": "527ed492d28a4554b29f3b3d10183c7e2da4ca0cb855ffca50764a33a83ec140"
+      },
+      "comparisons/compensated-n16/job.json": {
+        "bytes": 5034,
+        "sha256": "d283eab71c72211559cf9f55dc9e147564e8cec06065a1573d2b7d2c3673708c"
+      },
+      "comparisons/compensated-n16/parts.json": {
+        "bytes": 566,
+        "sha256": "3d05091910e65977ab7c43a21da23d9101682ed792f19dce35fd7391306a4801"
+      },
+      "comparisons/compensated-n16/reana.yaml": {
+        "bytes": 1601,
+        "sha256": "9a5be7d8eb9db7ac746cbb2004ea2d677ff11462cec8fc191924c575f2edf935"
+      },
+      "comparisons/compensated-n16/result.json": {
+        "bytes": 561,
+        "sha256": "0be25946f187dfb9cb97f4191280431aa5f02e659c0db156dae95c60c73bcbb4"
+      },
+      "comparisons/compensated-n16/terminal.json": {
+        "bytes": 203,
+        "sha256": "e8674f2c2507aebeb662e8ab91451b3b69462648e355793b74ba13a68f0a54ed"
+      },
+      "comparisons/compensated-n16/verified-start.json": {
+        "bytes": 331,
+        "sha256": "0f957082e3032c0c57b1a72162c4922d0758a722416b9468f311959cf2606e7a"
+      },
+      "comparisons/compensated-n8/characteristic.json": {
+        "bytes": 1549,
+        "sha256": "32ddefcf0cea00485eb32c318f1fad0d39147234bbea024540cb5aae4fb853d7"
+      },
+      "comparisons/compensated-n8/field.npz": {
+        "bytes": 19895,
+        "sha256": "cb3ba5e0f930bc0892d60be6f61fa31d970f7c38bc3b4bfcf74a329c87653ce7"
+      },
+      "comparisons/compensated-n8/inputs.json": {
+        "bytes": 3422,
+        "sha256": "c83b3abb9da37ac5368021f7cdb3bb983a1bce2d12a3a792d15ada9bca2b6925"
+      },
+      "comparisons/compensated-n8/job.json": {
+        "bytes": 5032,
+        "sha256": "f3c879ad0b5450542c4a7833841d30775671f7c0c13d8a3a6dc946c3340b9c94"
+      },
+      "comparisons/compensated-n8/parts.json": {
+        "bytes": 291,
+        "sha256": "55439f588a93f11bc14109f313bc52cc42113f25d212e619aeb3120cd964c026"
+      },
+      "comparisons/compensated-n8/reana.yaml": {
+        "bytes": 1547,
+        "sha256": "901b1c826e304cf4677f00dc36567baee8f1274c2a2ef47c7f5ce6357668ab88"
+      },
+      "comparisons/compensated-n8/result.json": {
+        "bytes": 560,
+        "sha256": "c047d181ecccb77e3c0234ad0ad32e8e93af4ee263e9616316554ed69a96e722"
+      },
+      "comparisons/compensated-n8/terminal.json": {
+        "bytes": 203,
+        "sha256": "6b39725ea0eaf7a0d865d927a5f8726ac53f883725b145539e6ae3893d037db4"
+      },
+      "comparisons/compensated-n8/verified-start.json": {
+        "bytes": 332,
+        "sha256": "804e441971fc33018c70bc39e1b1eb252c3dd43a43cff8f1296bbc2e4a09b649"
+      },
+      "comparisons/quadratic-n16/characteristic.json": {
+        "bytes": 1544,
+        "sha256": "f81a05838371afc36eead6a2d5d3e505be663f800db8cc5cba88a247a959be83"
+      },
+      "comparisons/quadratic-n16/field.npz": {
+        "bytes": 136627,
+        "sha256": "f43c30d2682949108d348d7ea2161d8f0e24755825e38097ab848880f85d2768"
+      },
+      "comparisons/quadratic-n16/inputs.json": {
+        "bytes": 3702,
+        "sha256": "ab6a721ed98187d86cc090fcf8f04651b8d308c969725ce6056067a4ed5c8b0e"
+      },
+      "comparisons/quadratic-n16/job.json": {
+        "bytes": 5032,
+        "sha256": "0fb4cee18f715a6cc53e7152b8aaa8674a0a39254e7a83f9c7cb0f4fb75c8db9"
+      },
+      "comparisons/quadratic-n16/parts.json": {
+        "bytes": 566,
+        "sha256": "3d05091910e65977ab7c43a21da23d9101682ed792f19dce35fd7391306a4801"
+      },
+      "comparisons/quadratic-n16/reana.yaml": {
+        "bytes": 1599,
+        "sha256": "9a13a43aefcab9297a0432344e19109c1531014bd90df8f68cc54f0946aee51b"
+      },
+      "comparisons/quadratic-n16/result.json": {
+        "bytes": 561,
+        "sha256": "282f4a399e3990b24d952fff944851e12df37832a226db3bfd73f90ffd5acd43"
+      },
+      "comparisons/quadratic-n16/terminal.json": {
+        "bytes": 203,
+        "sha256": "d47b726a777f19b150fd3f1f4589454731245dec39f068a1c7e2527571f777f6"
+      },
+      "comparisons/quadratic-n16/verified-start.json": {
+        "bytes": 331,
+        "sha256": "2e31edaba999af4f496953a595cd107a4a9cc90778c269e79a8aa5810b1d5f9a"
+      },
+      "comparisons/quadratic-n8/characteristic.json": {
+        "bytes": 1539,
+        "sha256": "a76920ad088bfcb0d8a4550e3f9cccd5cf51a0c97689064237ca59cbe69ed850"
+      },
+      "comparisons/quadratic-n8/field.npz": {
+        "bytes": 18473,
+        "sha256": "13089180175f584b48c9fe944ba785221f36453c8aa49fe6cef67b4f14212a23"
+      },
+      "comparisons/quadratic-n8/inputs.json": {
+        "bytes": 3422,
+        "sha256": "8c3159e34d3455a2cf246614522f9ed7aeac4579f699fc42fa49153f80cd37f1"
+      },
+      "comparisons/quadratic-n8/job.json": {
+        "bytes": 5030,
+        "sha256": "e5ed871193c2e3b2bbf2d63c08965260fcb422454600d0edd5d8e462e579f0dd"
+      },
+      "comparisons/quadratic-n8/parts.json": {
+        "bytes": 291,
+        "sha256": "55439f588a93f11bc14109f313bc52cc42113f25d212e619aeb3120cd964c026"
+      },
+      "comparisons/quadratic-n8/reana.yaml": {
+        "bytes": 1545,
+        "sha256": "642dcad86d79538ccc4489c4f92c93829b08334ee6010d0a09ab777887e4a7dc"
+      },
+      "comparisons/quadratic-n8/result.json": {
+        "bytes": 560,
+        "sha256": "ce150f0934dc75ffb11670cba9b8a5ea1e4e499b63d4967cbabe771e9253369b"
+      },
+      "comparisons/quadratic-n8/terminal.json": {
+        "bytes": 203,
+        "sha256": "f0f0237c35f98b3c7bb8c059a64a506b90dc6cba58251fa430206d5f565434fa"
+      },
+      "comparisons/quadratic-n8/verified-start.json": {
+        "bytes": 331,
+        "sha256": "352824d51cdc01f5230c124c3a0c66bc6084296d1b272504bd3693f6b9874cd1"
+      },
+      "control/inputs.json": {
+        "bytes": 3153,
+        "sha256": "4a097f54bd2262ea0297493a657650eb9f79d287033e56b7477be74744eae5ba"
+      },
+      "control/manufactured.json": {
+        "bytes": 168,
+        "sha256": "0d31fc24fea87abd66305bb6c118ab71a36913fe56a02a2e6b45d7bbf52e2e13"
+      },
+      "control/result.json": {
+        "bytes": 424,
+        "sha256": "4c50771431cc8eab23d6a13983bc1b60954e9c22f4852a33a493b5a88de11a58"
+      },
+      "control/stage/compact_cell.py": {
+        "bytes": 10517,
+        "sha256": "0f2fe449b0625736f4cca6c82c8cad87dabac4842cb6c99ae22cc3b60edfdd6e"
+      },
+      "control/stage/compact_diagnostics.py": {
+        "bytes": 9594,
+        "sha256": "ebf4f5e3c95ce19819981ea1aa4e1b329e239259e674f0312ad882d467234ce9"
+      },
+      "control/stage/compact_error_split.py": {
+        "bytes": 9750,
+        "sha256": "685397953f6e0d6e130efb318f75d7e079180ee9f4292d11b762af1488811893"
+      },
+      "control/stage/compact_field.py": {
+        "bytes": 3391,
+        "sha256": "03b9d3f98ba8f84f791bb087671157454739573d930a31c2113d382ed73d4834"
+      },
+      "control/stage/compact_quadratic_tetrahedra.py": {
+        "bytes": 9529,
+        "sha256": "23fc174333c5ea1307c2de9d8a27146705cea2267d300ea2d11d776f4e6cb4d6"
+      },
+      "control/stage/compact_tetrahedral_transport.py": {
+        "bytes": 6335,
+        "sha256": "9ca7c9438fa72c37a805802606fe2dd58f6c5376f5666c2be8f6e6a0476514da"
+      },
+      "control/stage/control.py": {
+        "bytes": 190,
+        "sha256": "28758889faf3f65985152b073160d5cec08d02ab43769aa5c4f60f3857500f62"
+      },
+      "control/stage/fourier_cell.py": {
+        "bytes": 6256,
+        "sha256": "a792bd1b04bdc8ef1d268793356be439e883bc068179633bd0278bee779a35b7"
+      },
+      "control/stage/m2b_o02.py": {
+        "bytes": 5639,
+        "sha256": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2"
+      },
+      "control/stage/m2b_periodic_geometry.py": {
+        "bytes": 5473,
+        "sha256": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758"
+      },
+      "control/stage/m2c_compact_mesh.py": {
+        "bytes": 7151,
+        "sha256": "933e18d48d487f27ac253e8352ef69784c77bf0b519254213adb51c6bf8f3aaa"
+      },
+      "control/stage/m2c_compact_mesh_check.py": {
+        "bytes": 4474,
+        "sha256": "b49294db271ff25a036bf783f05ef44641adfc1f6f4d28871ec6628985b9f6eb"
+      },
+      "control/stage/m2c_compact_quadrature.py": {
+        "bytes": 8422,
+        "sha256": "e9f0e67e88a7c9cef74669726728c746fe3aebce60d676ee8dd21e026a1f58d5"
+      },
+      "control/stage/m2c_compact_review.py": {
+        "bytes": 16193,
+        "sha256": "edbb70c733756f14ef89d2fef6789931a0944b5780c17ed6110226d497b2fa31"
+      },
+      "control/stage/m2c_compact_transport.py": {
+        "bytes": 3410,
+        "sha256": "578ad6091cd2cd54a7b3488b40113160660f40cb8e1f924983a9567b98879cdb"
+      },
+      "control/stage/m2c_one_box.py": {
+        "bytes": 16591,
+        "sha256": "98a250803e7dd3be51de9495db5e87e9c65d1e1a92594a1b11a68d3c527fc8f6"
+      },
+      "control/stage/m2c_shared_face_map.py": {
+        "bytes": 6623,
+        "sha256": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9"
+      },
+      "control/stage/m2c_shared_face_spatial.py": {
+        "bytes": 10632,
+        "sha256": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741"
+      },
+      "control/stage/one_box.py": {
+        "bytes": 5840,
+        "sha256": "ab5c8b92238fa5ecfc2a11e367e53a14ec652e5ac53dad267cf2635da88c3982"
+      },
+      "control/stage/reana.yaml": {
+        "bytes": 1368,
+        "sha256": "78ff6eecb9dd2c760bfe8605089cbc41e28cc969fef7c93f1c0106e60d7b8bab"
+      },
+      "control/stage/restore.py": {
+        "bytes": 577,
+        "sha256": "78fe94688dd46d450b0752f7167710fef6eb366c4621a869d94334e3becfb538"
+      },
+      "control/stage/unpack_review.py": {
+        "bytes": 1256,
+        "sha256": "02acfb62a214a6dbb137272e3a533bb10f87aa64d678f13faba505660f7d62c5"
+      },
+      "control/terminal.json": {
+        "bytes": 199,
+        "sha256": "c74189b18878a163c8f067942602fd71d85ba9230394512176677aff61b6b6a9"
+      },
+      "plan.json": {
+        "bytes": 10923,
+        "sha256": "f601db84addaecdf1ace3ac6e25fc0d4406889debb9b694233ca9252396cf255"
+      },
+      "source/run_quadratic_tetrahedra_probe.py": {
+        "bytes": 6089,
+        "sha256": "89cc7d0cb83568853d594c93f59c92b36246b9a3d2e41f6d1889c5b011b30d5a"
+      },
+      "summary.json": {
+        "bytes": 11971,
+        "sha256": "b8b95a4dfbf4255369c18d484848384cbe486e6bc6cf2ae5cf8e172d8746748e"
+      }
+    },
+    "name": "fixed-jittered-quadratic-tetrahedra-evidence.tar.gz",
+    "sha256": "35a1927a6a5942e901cd515612df45b9b05bd88fb443cb03aabe7d43cfa9d315"
+  },
+  "control": {
+    "inputs": "4a097f54bd2262ea0297493a657650eb9f79d287033e56b7477be74744eae5ba",
+    "outputs": {
+      "manufactured.json": {
+        "bytes": 168,
+        "sha256": "0d31fc24fea87abd66305bb6c118ab71a36913fe56a02a2e6b45d7bbf52e2e13"
+      }
+    },
+    "spec": "78ff6eecb9dd2c760bfe8605089cbc41e28cc969fef7c93f1c0106e60d7b8bab",
+    "uuid": "44523c0e-10b4-438a-91b3-1673e9833700",
+    "workflow": "openmhd-f02-tet2-control-ebf720442fae.1"
+  },
+  "execution_utc": "2026-12-02T10:19:42.462824+00:00",
+  "f02_qualified": false,
+  "results": {
+    "compensated-n16": {
+      "result": {
+        "bounds": {
+          "endpoint_bounds": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.00015303003285851082,
+              0.00030606006571702165,
+              0.0004590900985755329
+            ]
+          ],
+          "initial_bounds": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0002170344385812474,
+              0.0004340688771624948,
+              0.0006511033157437422
+            ]
+          ],
+          "limited_cell_updates": 335898,
+          "max_preclip_excursion": 1.912466208631473e-05
+        },
+        "curl_binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+        "curl_witness": {
+          "input_sha256": "a68220eb4d88cd6776f11d5b9669ed8ba1790c3bdb5bf07910e2c2fd14bf4d34",
+          "output_sha256": "9da3c5446b437bda2c981613ac79692cc92f9f5aa14a26b5bdc01ecd97c4db20",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": [
+            "ready inf",
+            "at 1.00000000000000000e0 inf",
+            "finished 1 1.00000000000000000e0"
+          ]
+        },
+        "geometry_input_sha256": "5770e39e46bd8703fb04f4be9f185e6ce176c42409a6d4782400bce51fef5dd1",
+        "gradient_moment_residual": 8.326708858999598e-15,
+        "magnetic_l1": [
+          9.227824133312995e-05,
+          9.22783857886254e-05
+        ],
+        "max_fit_condition": 3.1898881375567356,
+        "mean_b": [
+          -4.534914310745405e-21,
+          -2.3631322254418242e-20,
+          -1.2103332572270043e-20
+        ],
+        "mode": "compensated",
+        "n": 16,
+        "original": "ee1f8b2d-c4a5-4a67-8420-838bb0cba210",
+        "original_magnetic_l1": [
+          0.00013381767364034744,
+          0.0001338178167574582
+        ],
+        "original_potential_l1": 8.525836998214392e-06,
+        "output_sha256": "55ab36bbf2049922efe39ec5d894f6c3edd3cd47e81d63e1f8f162cce7122ed8",
+        "periodic_tetrahedra": 740543,
+        "potential_l1": 4.837089967406615e-06,
+        "schema": "openmhd-f02-fixed-jittered-quadratic-tetrahedra-v1",
+        "steps": 235,
+        "support": 24
+      },
+      "workflow": {
+        "inputs": "527ed492d28a4554b29f3b3d10183c7e2da4ca0cb855ffca50764a33a83ec140",
+        "outputs": {
+          "characteristic.json": {
+            "bytes": 1546,
+            "sha256": "87958e00a5c6e33c1e60995370f5ab1c76ed1244ca05148b08a99e7434b517d2"
+          },
+          "field.npz": {
+            "bytes": 152025,
+            "sha256": "55ab36bbf2049922efe39ec5d894f6c3edd3cd47e81d63e1f8f162cce7122ed8"
+          }
+        },
+        "spec": "9a5be7d8eb9db7ac746cbb2004ea2d677ff11462cec8fc191924c575f2edf935",
+        "uuid": "eca0c5b8-a135-4003-83cd-9a5b6eedbfd8",
+        "workflow": "openmhd-f02-fixed-tet2-d283eab71c722115.1"
+      }
+    },
+    "compensated-n8": {
+      "result": {
+        "bounds": {
+          "endpoint_bounds": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              5.0656994880427414e-05,
+              0.00010131398976085483,
+              0.00015197098464128224
+            ]
+          ],
+          "initial_bounds": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              9.21181772000286e-05,
+              0.0001842363544000572,
+              0.0002763545316000858
+            ]
+          ],
+          "limited_cell_updates": 18116,
+          "max_preclip_excursion": 1.4672904072404258e-05
+        },
+        "curl_binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+        "curl_witness": {
+          "input_sha256": "b3a4d0f8ff40468bcfa99b2dab8512f4e20b847c459aed29a9d42ae01eaf866d",
+          "output_sha256": "91a905c4a968f2155348e91761ba69a23a796f841adde0b7294dd4cbc06e0122",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": [
+            "ready inf",
+            "at 1.00000000000000000e0 inf",
+            "finished 1 1.00000000000000000e0"
+          ]
+        },
+        "geometry_input_sha256": "bfc920da08f283150be7d91b948b3f1ac8e1b75d19503f9e7369150928a8531f",
+        "gradient_moment_residual": 7.923943617560283e-15,
+        "magnetic_l1": [
+          0.00011554714726763257,
+          0.00011554749193948227
+        ],
+        "max_fit_condition": 3.161963482868227,
+        "mean_b": [
+          -1.6014216659026616e-21,
+          -1.0720260738687239e-21,
+          -4.493245087388046e-21
+        ],
+        "mode": "compensated",
+        "n": 8,
+        "original": "d2582349-aeec-47a7-99bd-9778453554d3",
+        "original_magnetic_l1": [
+          0.00010913266132457077,
+          0.00010913300299833796
+        ],
+        "original_potential_l1": 1.1251010656929847e-05,
+        "output_sha256": "cb3ba5e0f930bc0892d60be6f61fa31d970f7c38bc3b4bfcf74a329c87653ce7",
+        "periodic_tetrahedra": 91901,
+        "potential_l1": 1.0039641800694372e-05,
+        "schema": "openmhd-f02-fixed-jittered-quadratic-tetrahedra-v1",
+        "steps": 114,
+        "support": 24
+      },
+      "workflow": {
+        "inputs": "c83b3abb9da37ac5368021f7cdb3bb983a1bce2d12a3a792d15ada9bca2b6925",
+        "outputs": {
+          "characteristic.json": {
+            "bytes": 1549,
+            "sha256": "32ddefcf0cea00485eb32c318f1fad0d39147234bbea024540cb5aae4fb853d7"
+          },
+          "field.npz": {
+            "bytes": 19895,
+            "sha256": "cb3ba5e0f930bc0892d60be6f61fa31d970f7c38bc3b4bfcf74a329c87653ce7"
+          }
+        },
+        "spec": "901b1c826e304cf4677f00dc36567baee8f1274c2a2ef47c7f5ce6357668ab88",
+        "uuid": "63a12e78-4231-498d-9687-df8a3c6bf0c1",
+        "workflow": "openmhd-f02-fixed-tet2-f3c879ad0b545054.1"
+      }
+    },
+    "quadratic-n16": {
+      "result": {
+        "bounds": {
+          "endpoint_bounds": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              5.644458938621407e-05,
+              0.00011288917877242815,
+              0.00016933376815864227
+            ]
+          ],
+          "initial_bounds": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0002170344385812474,
+              0.0004340688771624948,
+              0.0006511033157437422
+            ]
+          ],
+          "limited_cell_updates": 549175,
+          "max_preclip_excursion": 1.630941273832189e-06
+        },
+        "curl_binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+        "curl_witness": {
+          "input_sha256": "f0bd0ea04e2e7b12372966dd04a8a9ef836778d3c4784ba105cdd6c96ca5ed7f",
+          "output_sha256": "0b081d344696664b01e3bd073bfff88e488cec6557fd081d52e538345d32a47f",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": [
+            "ready inf",
+            "at 1.00000000000000000e0 inf",
+            "finished 1 1.00000000000000000e0"
+          ]
+        },
+        "geometry_input_sha256": "5770e39e46bd8703fb04f4be9f185e6ce176c42409a6d4782400bce51fef5dd1",
+        "gradient_moment_residual": 8.326708858999598e-15,
+        "magnetic_l1": [
+          9.729762035911781e-05,
+          9.729776572180905e-05
+        ],
+        "max_fit_condition": 3.1898881375567356,
+        "mean_b": [
+          -5.7595552076301626e-21,
+          -1.959880384352516e-20,
+          2.9739314370389297e-20
+        ],
+        "mode": "quadratic",
+        "n": 16,
+        "original": "ee1f8b2d-c4a5-4a67-8420-838bb0cba210",
+        "original_magnetic_l1": [
+          0.00013381767364034744,
+          0.0001338178167574582
+        ],
+        "original_potential_l1": 8.525836998214392e-06,
+        "output_sha256": "f43c30d2682949108d348d7ea2161d8f0e24755825e38097ab848880f85d2768",
+        "periodic_tetrahedra": 740543,
+        "potential_l1": 5.130156707309128e-06,
+        "schema": "openmhd-f02-fixed-jittered-quadratic-tetrahedra-v1",
+        "steps": 235,
+        "support": 24
+      },
+      "workflow": {
+        "inputs": "ab6a721ed98187d86cc090fcf8f04651b8d308c969725ce6056067a4ed5c8b0e",
+        "outputs": {
+          "characteristic.json": {
+            "bytes": 1544,
+            "sha256": "f81a05838371afc36eead6a2d5d3e505be663f800db8cc5cba88a247a959be83"
+          },
+          "field.npz": {
+            "bytes": 136627,
+            "sha256": "f43c30d2682949108d348d7ea2161d8f0e24755825e38097ab848880f85d2768"
+          }
+        },
+        "spec": "9a13a43aefcab9297a0432344e19109c1531014bd90df8f68cc54f0946aee51b",
+        "uuid": "f9778fc9-ea60-4cc4-bdc3-1d30eeeb857f",
+        "workflow": "openmhd-f02-fixed-tet2-0fb4cee18f715a6c.1"
+      }
+    },
+    "quadratic-n8": {
+      "result": {
+        "bounds": {
+          "endpoint_bounds": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.7121188851371316e-05,
+              3.424237770274263e-05,
+              5.1363566554113976e-05
+            ]
+          ],
+          "initial_bounds": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              9.21181772000286e-05,
+              0.0001842363544000572,
+              0.0002763545316000858
+            ]
+          ],
+          "limited_cell_updates": 31509,
+          "max_preclip_excursion": 3.4761426453612672e-06
+        },
+        "curl_binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+        "curl_witness": {
+          "input_sha256": "f85a647fa52e320bb2bd63b970c36ed8e1f5c384f1a869ca0cac716ed05221ef",
+          "output_sha256": "77b87012157b5c19f408cc2034290859bb86f13b1fc1cb0bcb32290612987a09",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": [
+            "ready inf",
+            "at 1.00000000000000000e0 inf",
+            "finished 1 1.00000000000000000e0"
+          ]
+        },
+        "geometry_input_sha256": "bfc920da08f283150be7d91b948b3f1ac8e1b75d19503f9e7369150928a8531f",
+        "gradient_moment_residual": 7.923943617560283e-15,
+        "magnetic_l1": [
+          9.65660336876939e-05,
+          9.65663644724388e-05
+        ],
+        "max_fit_condition": 3.161963482868227,
+        "mean_b": [
+          4.189669802581085e-22,
+          -4.096198393362593e-21,
+          -4.6189765404961065e-21
+        ],
+        "mode": "quadratic",
+        "n": 8,
+        "original": "d2582349-aeec-47a7-99bd-9778453554d3",
+        "original_magnetic_l1": [
+          0.00010913266132457077,
+          0.00010913300299833796
+        ],
+        "original_potential_l1": 1.1251010656929847e-05,
+        "output_sha256": "13089180175f584b48c9fe944ba785221f36453c8aa49fe6cef67b4f14212a23",
+        "periodic_tetrahedra": 91901,
+        "potential_l1": 8.458277600098793e-06,
+        "schema": "openmhd-f02-fixed-jittered-quadratic-tetrahedra-v1",
+        "steps": 114,
+        "support": 24
+      },
+      "workflow": {
+        "inputs": "8c3159e34d3455a2cf246614522f9ed7aeac4579f699fc42fa49153f80cd37f1",
+        "outputs": {
+          "characteristic.json": {
+            "bytes": 1539,
+            "sha256": "a76920ad088bfcb0d8a4550e3f9cccd5cf51a0c97689064237ca59cbe69ed850"
+          },
+          "field.npz": {
+            "bytes": 18473,
+            "sha256": "13089180175f584b48c9fe944ba785221f36453c8aa49fe6cef67b4f14212a23"
+          }
+        },
+        "spec": "642dcad86d79538ccc4489c4f92c93829b08334ee6010d0a09ab777887e4a7dc",
+        "uuid": "03cb64ce-322d-43dd-9d2c-2393f3e9f5e0",
+        "workflow": "openmhd-f02-fixed-tet2-e5ed871193c2e3b2.1"
+      }
+    }
+  }
+}

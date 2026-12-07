@@ -1,0 +1,271 @@
+{
+  "archive": {
+    "bytes": 1275512,
+    "members": {
+      "comparisons/compensated-n32/characteristic.json": {
+        "bytes": 1544,
+        "sha256": "f78c5942a33b3f1449535b65b045a9fb206ff7592ef3739acb4691ad6b176f52"
+      },
+      "comparisons/compensated-n32/field.npz": {
+        "bytes": 1214986,
+        "sha256": "80ff06b071d52b32b1959f86f657e12b558019937587cea1b3a521278fc7dea9"
+      },
+      "comparisons/compensated-n32/inputs.json": {
+        "bytes": 5662,
+        "sha256": "31a90a0bf31fa820f5da11bb3a776113d342d0431aeeb95cebf511ed062cef75"
+      },
+      "comparisons/compensated-n32/job.json": {
+        "bytes": 5128,
+        "sha256": "64a930d3c92a03f980fac2424d8cab6bb8f57e0c1491eb5ff2fe65ec427aac20"
+      },
+      "comparisons/compensated-n32/parts.json": {
+        "bytes": 2483,
+        "sha256": "0aa4a4b8a8e9c405257d6ae03bab2867cbebbaeffee4e84a0ce717f744dbe3ed"
+      },
+      "comparisons/compensated-n32/reana.yaml": {
+        "bytes": 1980,
+        "sha256": "10c95b4553361cae0a48ac8fab64d9872b4c45e057bb1f715b245d0c87351fc5"
+      },
+      "comparisons/compensated-n32/result.json": {
+        "bytes": 563,
+        "sha256": "5a166826f0f6069a4476645a0e77002169d2d4d59a3232af14a76acb55ccab11"
+      },
+      "comparisons/compensated-n32/terminal.json": {
+        "bytes": 205,
+        "sha256": "c423e9f57f317fffc36a57c488ad123bc444c83478c10beadea9d4bafac300a3"
+      },
+      "comparisons/compensated-n32/verified-start.json": {
+        "bytes": 333,
+        "sha256": "f95cf777a0384be7a2a13a53f1548077de9ac5b2de6850c30512c163081d9a69"
+      },
+      "control/inputs.json": {
+        "bytes": 3153,
+        "sha256": "4a097f54bd2262ea0297493a657650eb9f79d287033e56b7477be74744eae5ba"
+      },
+      "control/manufactured.json": {
+        "bytes": 168,
+        "sha256": "0d31fc24fea87abd66305bb6c118ab71a36913fe56a02a2e6b45d7bbf52e2e13"
+      },
+      "control/result.json": {
+        "bytes": 424,
+        "sha256": "4c50771431cc8eab23d6a13983bc1b60954e9c22f4852a33a493b5a88de11a58"
+      },
+      "control/stage/compact_cell.py": {
+        "bytes": 10517,
+        "sha256": "0f2fe449b0625736f4cca6c82c8cad87dabac4842cb6c99ae22cc3b60edfdd6e"
+      },
+      "control/stage/compact_diagnostics.py": {
+        "bytes": 9594,
+        "sha256": "ebf4f5e3c95ce19819981ea1aa4e1b329e239259e674f0312ad882d467234ce9"
+      },
+      "control/stage/compact_error_split.py": {
+        "bytes": 9750,
+        "sha256": "685397953f6e0d6e130efb318f75d7e079180ee9f4292d11b762af1488811893"
+      },
+      "control/stage/compact_field.py": {
+        "bytes": 3391,
+        "sha256": "03b9d3f98ba8f84f791bb087671157454739573d930a31c2113d382ed73d4834"
+      },
+      "control/stage/compact_quadratic_tetrahedra.py": {
+        "bytes": 9529,
+        "sha256": "23fc174333c5ea1307c2de9d8a27146705cea2267d300ea2d11d776f4e6cb4d6"
+      },
+      "control/stage/compact_tetrahedral_transport.py": {
+        "bytes": 6335,
+        "sha256": "9ca7c9438fa72c37a805802606fe2dd58f6c5376f5666c2be8f6e6a0476514da"
+      },
+      "control/stage/control.py": {
+        "bytes": 190,
+        "sha256": "28758889faf3f65985152b073160d5cec08d02ab43769aa5c4f60f3857500f62"
+      },
+      "control/stage/fourier_cell.py": {
+        "bytes": 6256,
+        "sha256": "a792bd1b04bdc8ef1d268793356be439e883bc068179633bd0278bee779a35b7"
+      },
+      "control/stage/m2b_o02.py": {
+        "bytes": 5639,
+        "sha256": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2"
+      },
+      "control/stage/m2b_periodic_geometry.py": {
+        "bytes": 5473,
+        "sha256": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758"
+      },
+      "control/stage/m2c_compact_mesh.py": {
+        "bytes": 7151,
+        "sha256": "933e18d48d487f27ac253e8352ef69784c77bf0b519254213adb51c6bf8f3aaa"
+      },
+      "control/stage/m2c_compact_mesh_check.py": {
+        "bytes": 4474,
+        "sha256": "b49294db271ff25a036bf783f05ef44641adfc1f6f4d28871ec6628985b9f6eb"
+      },
+      "control/stage/m2c_compact_quadrature.py": {
+        "bytes": 8422,
+        "sha256": "e9f0e67e88a7c9cef74669726728c746fe3aebce60d676ee8dd21e026a1f58d5"
+      },
+      "control/stage/m2c_compact_review.py": {
+        "bytes": 16193,
+        "sha256": "edbb70c733756f14ef89d2fef6789931a0944b5780c17ed6110226d497b2fa31"
+      },
+      "control/stage/m2c_compact_transport.py": {
+        "bytes": 3410,
+        "sha256": "578ad6091cd2cd54a7b3488b40113160660f40cb8e1f924983a9567b98879cdb"
+      },
+      "control/stage/m2c_one_box.py": {
+        "bytes": 16591,
+        "sha256": "98a250803e7dd3be51de9495db5e87e9c65d1e1a92594a1b11a68d3c527fc8f6"
+      },
+      "control/stage/m2c_shared_face_map.py": {
+        "bytes": 6623,
+        "sha256": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9"
+      },
+      "control/stage/m2c_shared_face_spatial.py": {
+        "bytes": 10632,
+        "sha256": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741"
+      },
+      "control/stage/one_box.py": {
+        "bytes": 5840,
+        "sha256": "ab5c8b92238fa5ecfc2a11e367e53a14ec652e5ac53dad267cf2635da88c3982"
+      },
+      "control/stage/reana.yaml": {
+        "bytes": 1368,
+        "sha256": "78ff6eecb9dd2c760bfe8605089cbc41e28cc969fef7c93f1c0106e60d7b8bab"
+      },
+      "control/stage/restore.py": {
+        "bytes": 577,
+        "sha256": "78fe94688dd46d450b0752f7167710fef6eb366c4621a869d94334e3becfb538"
+      },
+      "control/stage/unpack_review.py": {
+        "bytes": 1256,
+        "sha256": "02acfb62a214a6dbb137272e3a533bb10f87aa64d678f13faba505660f7d62c5"
+      },
+      "control/terminal.json": {
+        "bytes": 199,
+        "sha256": "c74189b18878a163c8f067942602fd71d85ba9230394512176677aff61b6b6a9"
+      },
+      "planned.json": {
+        "bytes": 6382,
+        "sha256": "65197441b846ec821eda64bc117419aa6507096e67d370f2c924afd1078a5891"
+      },
+      "source/run_quadratic_fine_probe.py": {
+        "bytes": 4374,
+        "sha256": "0329102b9e3abf11bee2342215e09980dc013d1157fcfcf9d0b55c8c05260c57"
+      },
+      "source/run_quadratic_tetrahedra_probe.py": {
+        "bytes": 6089,
+        "sha256": "89cc7d0cb83568853d594c93f59c92b36246b9a3d2e41f6d1889c5b011b30d5a"
+      },
+      "summary.json": {
+        "bytes": 2749,
+        "sha256": "8f4a903b407545806d387533f7729ccedfe4f1b4881594114852f533cfe79858"
+      }
+    },
+    "name": "fixed-jittered-quadratic-fine-evidence.tar.gz",
+    "sha256": "4af0b243063b0b95567e075210c5effa623c68467f4a0eae7d06376138f66592"
+  },
+  "coarse_pair": {
+    "bytes": 23275,
+    "sha256": "c25cdaac5bd29d80c9175e8ed5646677cf2e53aef3d0410363ffc2eaa1de1f12"
+  },
+  "conservative_order": 0.7548124661130817,
+  "control": {
+    "inputs": "4a097f54bd2262ea0297493a657650eb9f79d287033e56b7477be74744eae5ba",
+    "outputs": {
+      "manufactured.json": {
+        "bytes": 168,
+        "sha256": "0d31fc24fea87abd66305bb6c118ab71a36913fe56a02a2e6b45d7bbf52e2e13"
+      }
+    },
+    "spec": "78ff6eecb9dd2c760bfe8605089cbc41e28cc969fef7c93f1c0106e60d7b8bab",
+    "uuid": "44523c0e-10b4-438a-91b3-1673e9833700",
+    "workflow": "openmhd-f02-tet2-control-ebf720442fae.1"
+  },
+  "diagnostic_order_gate": false,
+  "f02_qualified": false,
+  "results": {
+    "compensated-n32": {
+      "result": {
+        "bounds": {
+          "endpoint_bounds": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.00025196569501860657,
+              0.0005039313900372131,
+              0.0007558970850558198
+            ]
+          ],
+          "initial_bounds": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0002521967350882765,
+              0.000504393470176553,
+              0.0007565902052648295
+            ]
+          ],
+          "limited_cell_updates": 5799908,
+          "max_preclip_excursion": 6.4834210815908726e-06
+        },
+        "curl_binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+        "curl_witness": {
+          "input_sha256": "e04e6e5dc9ee78212fb8a052424255af0d724f5d648a8cd1c2dfbfbbffe95865",
+          "output_sha256": "a042cc42e0af3c3ef1e520c72fae9c02ab390ccb7944cf19d2531ab627e1ced0",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": [
+            "ready inf",
+            "at 1.00000000000000000e0 inf",
+            "finished 1 1.00000000000000000e0"
+          ]
+        },
+        "geometry_input_sha256": "d32882a24aff95da8741f5aef8dbf169c73c555295966d816415a958129b8626",
+        "gradient_moment_residual": 9.330253120159755e-15,
+        "magnetic_l1": [
+          4.0580383736594964e-05,
+          4.05804483403981e-05
+        ],
+        "max_fit_condition": 3.239415831546631,
+        "mean_b": [
+          4.088466395288175e-21,
+          -9.761526440307868e-20,
+          8.773954436654332e-21
+        ],
+        "mode": "compensated",
+        "n": 32,
+        "original": "b62aea75-ec33-4cc7-a194-b477b0218314",
+        "original_magnetic_l1": [
+          3.943040145140085e-05,
+          3.943046518105621e-05
+        ],
+        "original_potential_l1": 1.3305573463800271e-06,
+        "output_sha256": "80ff06b071d52b32b1959f86f657e12b558019937587cea1b3a521278fc7dea9",
+        "periodic_tetrahedra": 5952139,
+        "potential_l1": 1.7381629671724425e-06,
+        "schema": "openmhd-f02-fixed-jittered-quadratic-tetrahedra-v1",
+        "steps": 497,
+        "support": 24
+      },
+      "workflow": {
+        "inputs": "31a90a0bf31fa820f5da11bb3a776113d342d0431aeeb95cebf511ed062cef75",
+        "outputs": {
+          "characteristic.json": {
+            "bytes": 1544,
+            "sha256": "f78c5942a33b3f1449535b65b045a9fb206ff7592ef3739acb4691ad6b176f52"
+          },
+          "field.npz": {
+            "bytes": 1214986,
+            "sha256": "80ff06b071d52b32b1959f86f657e12b558019937587cea1b3a521278fc7dea9"
+          }
+        },
+        "spec": "10c95b4553361cae0a48ac8fab64d9872b4c45e057bb1f715b245d0c87351fc5",
+        "uuid": "f0657bfa-fdcc-4025-9f25-3e35e5be8917",
+        "workflow": "openmhd-f02-fixed-tet2-fine-64a930d3c92a.1"
+      }
+    }
+  }
+}

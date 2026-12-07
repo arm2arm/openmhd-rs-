@@ -1,0 +1,1270 @@
+{
+  "archive": {
+    "bytes": 10926742,
+    "members": {
+      "control/inputs.json": {
+        "bytes": 3294,
+        "sha256": "36922205ba287fe392888ff283709f2b0f6da3fc04ee538f881d6901a83f0a00"
+      },
+      "control/outputs/manufactured.json": {
+        "bytes": 285,
+        "sha256": "e2164d4e99429c9aa239a0c0e5b2cc4c95c3cbccc9f123fcdb1e1e9ef2624f21"
+      },
+      "control/result.json": {
+        "bytes": 428,
+        "sha256": "43cb755bbc2758af5ca502d41428ceb5c04d3003a09099f7578e729291927967"
+      },
+      "control/stage/compact_cell.py": {
+        "bytes": 10517,
+        "sha256": "0f2fe449b0625736f4cca6c82c8cad87dabac4842cb6c99ae22cc3b60edfdd6e"
+      },
+      "control/stage/compact_cubic_face_seeds.py": {
+        "bytes": 6342,
+        "sha256": "a41f38e8ccf71223cd006ce88d04e2f86691b2c1d288ac595e0bb25b2b604fc2"
+      },
+      "control/stage/compact_diagnostics.py": {
+        "bytes": 9594,
+        "sha256": "ebf4f5e3c95ce19819981ea1aa4e1b329e239259e674f0312ad882d467234ce9"
+      },
+      "control/stage/compact_error_split.py": {
+        "bytes": 9750,
+        "sha256": "685397953f6e0d6e130efb318f75d7e079180ee9f4292d11b762af1488811893"
+      },
+      "control/stage/compact_field.py": {
+        "bytes": 3391,
+        "sha256": "03b9d3f98ba8f84f791bb087671157454739573d930a31c2113d382ed73d4834"
+      },
+      "control/stage/compact_fractional_pullback.py": {
+        "bytes": 8209,
+        "sha256": "40d3bb733083f691d2fe3bf52cb5c721c4243786a038c761b29cb5f7ec764824"
+      },
+      "control/stage/compact_spline_pullback.py": {
+        "bytes": 6959,
+        "sha256": "4c0881536d09428d5709785fbec10c6ea04e3df18edf4a80f36df99ad09cf87b"
+      },
+      "control/stage/control.py": {
+        "bytes": 189,
+        "sha256": "c981fdbde7cf08ad0a9af8431d9ab50753753d9f97eb05ebb69f52636a5e4349"
+      },
+      "control/stage/fourier_cell.py": {
+        "bytes": 6256,
+        "sha256": "a792bd1b04bdc8ef1d268793356be439e883bc068179633bd0278bee779a35b7"
+      },
+      "control/stage/m2b_o02.py": {
+        "bytes": 5639,
+        "sha256": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2"
+      },
+      "control/stage/m2b_periodic_geometry.py": {
+        "bytes": 5473,
+        "sha256": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758"
+      },
+      "control/stage/m2c_compact_mesh.py": {
+        "bytes": 7151,
+        "sha256": "933e18d48d487f27ac253e8352ef69784c77bf0b519254213adb51c6bf8f3aaa"
+      },
+      "control/stage/m2c_compact_mesh_check.py": {
+        "bytes": 4474,
+        "sha256": "b49294db271ff25a036bf783f05ef44641adfc1f6f4d28871ec6628985b9f6eb"
+      },
+      "control/stage/m2c_compact_quadrature.py": {
+        "bytes": 8422,
+        "sha256": "e9f0e67e88a7c9cef74669726728c746fe3aebce60d676ee8dd21e026a1f58d5"
+      },
+      "control/stage/m2c_compact_review.py": {
+        "bytes": 16193,
+        "sha256": "edbb70c733756f14ef89d2fef6789931a0944b5780c17ed6110226d497b2fa31"
+      },
+      "control/stage/m2c_compact_transport.py": {
+        "bytes": 3410,
+        "sha256": "578ad6091cd2cd54a7b3488b40113160660f40cb8e1f924983a9567b98879cdb"
+      },
+      "control/stage/m2c_one_box.py": {
+        "bytes": 16591,
+        "sha256": "98a250803e7dd3be51de9495db5e87e9c65d1e1a92594a1b11a68d3c527fc8f6"
+      },
+      "control/stage/m2c_shared_face_map.py": {
+        "bytes": 6623,
+        "sha256": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9"
+      },
+      "control/stage/m2c_shared_face_spatial.py": {
+        "bytes": 10632,
+        "sha256": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741"
+      },
+      "control/stage/one_box.py": {
+        "bytes": 5840,
+        "sha256": "ab5c8b92238fa5ecfc2a11e367e53a14ec652e5ac53dad267cf2635da88c3982"
+      },
+      "control/stage/reana.yaml": {
+        "bytes": 1398,
+        "sha256": "bd4ef2951f92796033f81c2608de9b662dc181ae6fae00144d95462da2f74982"
+      },
+      "control/stage/restore.py": {
+        "bytes": 577,
+        "sha256": "78fe94688dd46d450b0752f7167710fef6eb366c4621a869d94334e3becfb538"
+      },
+      "control/stage/unpack_review.py": {
+        "bytes": 1256,
+        "sha256": "02acfb62a214a6dbb137272e3a533bb10f87aa64d678f13faba505660f7d62c5"
+      },
+      "control/terminal.json": {
+        "bytes": 207,
+        "sha256": "35504ecfa689959398e9b162039b5b3099d30a6f6ab620d54be8cefa1be3d367"
+      },
+      "control/verified-start.json": {
+        "bytes": 334,
+        "sha256": "52de8656749158e115dde6e4e85e3cc9edece37b8f3d4721c450f3731b3b3d4d"
+      },
+      "f02-deforming-original-sphere-n16/inputs.json": {
+        "bytes": 3843,
+        "sha256": "1639df660c68236634da53a515726ebf889274104d691e4f0452bfb3d7d19666"
+      },
+      "f02-deforming-original-sphere-n16/outputs/comparison.json": {
+        "bytes": 3014,
+        "sha256": "e1e4f59b1b2603121e79364bed4d14f9ebf918a2a8897d9f7406cd7f2fa9c96c"
+      },
+      "f02-deforming-original-sphere-n16/outputs/fields.npz": {
+        "bytes": 609865,
+        "sha256": "2b55dbc07bb6cef2c363c74fa531570e00a4b9fde1e4d65008fe091812a0e1a8"
+      },
+      "f02-deforming-original-sphere-n16/planned.json": {
+        "bytes": 4369,
+        "sha256": "1331300bf42df94e09527732fbf46f2d9a71e00087f2c605b49988b23edd07a3"
+      },
+      "f02-deforming-original-sphere-n16/result.json": {
+        "bytes": 556,
+        "sha256": "6788d731b2c1dcfb22457048a399120c6e4cb984b3888e454ab7ef377c7ffdcb"
+      },
+      "f02-deforming-original-sphere-n16/stage/job.json": {
+        "bytes": 5151,
+        "sha256": "da2a6536c75630708dc011e797770bc2701a2b653922a16898846b7ad8f2b4c0"
+      },
+      "f02-deforming-original-sphere-n16/stage/parts.json": {
+        "bytes": 566,
+        "sha256": "fd6bacee8e3453ef053a6237a79a7d3f2b9894a2c6328a2a1c33d8cebf1ed59b"
+      },
+      "f02-deforming-original-sphere-n16/stage/reana.yaml": {
+        "bytes": 1626,
+        "sha256": "7b3f8392e3f28a561e1813b2547227126cb6af744dab64c7d815263a1dcb4d96"
+      },
+      "f02-deforming-original-sphere-n16/terminal.json": {
+        "bytes": 199,
+        "sha256": "b6b1bf40939a8f645e6f9c4f3bae65737c17eaf0f1b4df8448396dc976ff8c1b"
+      },
+      "f02-deforming-original-sphere-n16/verified-start.json": {
+        "bytes": 329,
+        "sha256": "5daa993f38da0b1618c6ca4a28b3091a55b9d35407330d26d83b8c3782a4c88b"
+      },
+      "f02-deforming-original-sphere-n32/inputs.json": {
+        "bytes": 5803,
+        "sha256": "a7711c89624f92b0cf49653e5ab4e2f1bcd9728ac74f4365ed2e51cbec8b18eb"
+      },
+      "f02-deforming-original-sphere-n32/outputs/comparison.json": {
+        "bytes": 3011,
+        "sha256": "4148554710f208bd1c6d20abbade7d49b11be642b8766b4db9fd61f9984d82ac"
+      },
+      "f02-deforming-original-sphere-n32/outputs/fields.npz": {
+        "bytes": 4754460,
+        "sha256": "af2d7e1b94a422a539656754b4b1dcf163dbed985304fd5093930f0b14a7767d"
+      },
+      "f02-deforming-original-sphere-n32/planned.json": {
+        "bytes": 5699,
+        "sha256": "62777f4730d1a415553bdad7325411350d77050a619504b83875131c7a63c8f5"
+      },
+      "f02-deforming-original-sphere-n32/result.json": {
+        "bytes": 557,
+        "sha256": "f2d8e89648e835114c1e6cb3c3d1910018d42d4764be83659f25ace8422db586"
+      },
+      "f02-deforming-original-sphere-n32/stage/job.json": {
+        "bytes": 5151,
+        "sha256": "212d21269e4b54950448d3349758fdc4d42ddaa9ac74d6a21b1a354d2058ee4f"
+      },
+      "f02-deforming-original-sphere-n32/stage/parts.json": {
+        "bytes": 2483,
+        "sha256": "b1cfdeee663cd26fd35a48f1a65039026f486ca59e25beea40cd777718536558"
+      },
+      "f02-deforming-original-sphere-n32/stage/reana.yaml": {
+        "bytes": 2004,
+        "sha256": "6feeef59b185a95948958ab5b0699436d7cc0a3be1379d80f1c761dc08a1639d"
+      },
+      "f02-deforming-original-sphere-n32/terminal.json": {
+        "bytes": 199,
+        "sha256": "c4824760c7a88257b57158946da4a6f0228f21165f40ab2b272fe265944a56d2"
+      },
+      "f02-deforming-original-sphere-n32/verified-start.json": {
+        "bytes": 329,
+        "sha256": "03a07d85207be3e54f82569210359c2a9f2b00d74f18ddf365b4a19fc4e3d6aa"
+      },
+      "f02-deforming-original-sphere-n8/inputs.json": {
+        "bytes": 3563,
+        "sha256": "05c10de59fa99d1e2db82cf3af215106902f00596d41ce31c0ab4671c7138712"
+      },
+      "f02-deforming-original-sphere-n8/outputs/comparison.json": {
+        "bytes": 2882,
+        "sha256": "58854430608dd813eda0fc1577652bad924029c986377e11568882fe2660cf9f"
+      },
+      "f02-deforming-original-sphere-n8/outputs/fields.npz": {
+        "bytes": 84886,
+        "sha256": "3ac583fdcb1d593a5d20f0e9708449a8d504e4742b4620bbc3fe990b1d58da5d"
+      },
+      "f02-deforming-original-sphere-n8/planned.json": {
+        "bytes": 4177,
+        "sha256": "1305c2a08b62cf396a1d82f1924563e1f0446658ac2b19941d35b9ccd3b0977a"
+      },
+      "f02-deforming-original-sphere-n8/result.json": {
+        "bytes": 555,
+        "sha256": "902a2c5551a4c7933ba63841dc66c72535ab22ac75c337ca25757da3c09db7d3"
+      },
+      "f02-deforming-original-sphere-n8/stage/job.json": {
+        "bytes": 5149,
+        "sha256": "3304deca3565783044bb1611cbf0055d0efadf5dcf2d4835ff82ba7f63f954ab"
+      },
+      "f02-deforming-original-sphere-n8/stage/parts.json": {
+        "bytes": 291,
+        "sha256": "9e3cfae26c23619c9a541d4742f7d9549ea52986c80807d7067e771f4262d2dd"
+      },
+      "f02-deforming-original-sphere-n8/stage/reana.yaml": {
+        "bytes": 1572,
+        "sha256": "7b47efadaad2a00f1f11e321aff90cd186d4e16f3f3cbfcf800db54a1fe92459"
+      },
+      "f02-deforming-original-sphere-n8/terminal.json": {
+        "bytes": 199,
+        "sha256": "fbdc936338284a09dc74ad533d3c77b3a82ae39cae92f939b598b0ef5c38bb6f"
+      },
+      "f02-deforming-original-sphere-n8/verified-start.json": {
+        "bytes": 330,
+        "sha256": "4a3eaf6f20e25fd3f8bb920d7585b649c4ab7918a2b2915d8b57a5a12dea960c"
+      },
+      "f02-fixed-original-sphere-n16/inputs.json": {
+        "bytes": 3843,
+        "sha256": "de34ae7a7dbebef2ab63241ddde727ce370f78b61e79ba6fb4abbf78325ac06c"
+      },
+      "f02-fixed-original-sphere-n16/outputs/comparison.json": {
+        "bytes": 2986,
+        "sha256": "4554d066488264f0a817536fe4990b084de7cb073341f1da90e2b015f5e1e688"
+      },
+      "f02-fixed-original-sphere-n16/outputs/fields.npz": {
+        "bytes": 609289,
+        "sha256": "5abb3a2fac1d0fd6b2323c3d8e71f190d9d08354696b0bd6dc9efd74e104e10b"
+      },
+      "f02-fixed-original-sphere-n16/planned.json": {
+        "bytes": 4361,
+        "sha256": "8f0c69a1d8732fb0e5f96e8b1bd1b213eac37ce0d04eb418e1638a3476cb7bed"
+      },
+      "f02-fixed-original-sphere-n16/result.json": {
+        "bytes": 556,
+        "sha256": "f02692493ec490f4c177929ccbd4058114624ea0717dd12ad09b47cbdd49cc0a"
+      },
+      "f02-fixed-original-sphere-n16/stage/job.json": {
+        "bytes": 5139,
+        "sha256": "7614e6b4701874f2161c424feddb875683cb3eccba387395083f2c11405e1826"
+      },
+      "f02-fixed-original-sphere-n16/stage/parts.json": {
+        "bytes": 566,
+        "sha256": "3d05091910e65977ab7c43a21da23d9101682ed792f19dce35fd7391306a4801"
+      },
+      "f02-fixed-original-sphere-n16/stage/reana.yaml": {
+        "bytes": 1622,
+        "sha256": "71dedf807396c26b94cabf51338b5d3370c3641e9b198d3167a04c83d183de40"
+      },
+      "f02-fixed-original-sphere-n16/terminal.json": {
+        "bytes": 199,
+        "sha256": "9d892c29a0e933cf2a2bd82b07950f00d257cae7f5255872c720d0fd7589e0f3"
+      },
+      "f02-fixed-original-sphere-n16/verified-start.json": {
+        "bytes": 329,
+        "sha256": "441b3676c6bc23f543d5ef46b17e8bc3c2f8c5a7b9ec7a9fddd068cbebcee38d"
+      },
+      "f02-fixed-original-sphere-n32/inputs.json": {
+        "bytes": 5803,
+        "sha256": "9d8483bfc80b8ff664d662155840700a5d0c11c3f7c15a8f7844d2350e4cc2e5"
+      },
+      "f02-fixed-original-sphere-n32/outputs/comparison.json": {
+        "bytes": 2991,
+        "sha256": "19c4a687ab3581c98f9901808d64dc3269b818fddffe8df68ae81a9a0cb3993d"
+      },
+      "f02-fixed-original-sphere-n32/outputs/fields.npz": {
+        "bytes": 4758570,
+        "sha256": "be38461a3eaf2a84f17345582fb8c0a1000d358f6db1b7ac815e76696855a7c4"
+      },
+      "f02-fixed-original-sphere-n32/planned.json": {
+        "bytes": 5691,
+        "sha256": "897584ded56e80509778512b516be2483f2950ad137c6b36160a43a0494beb36"
+      },
+      "f02-fixed-original-sphere-n32/result.json": {
+        "bytes": 557,
+        "sha256": "afff8a84962742812c1a5bd6f0ee3397089480863b40e3c8bc0768f79a13c7e7"
+      },
+      "f02-fixed-original-sphere-n32/stage/job.json": {
+        "bytes": 5139,
+        "sha256": "fbe81fb5bf6bef4f3aefed7273aea5bead7d5c16c98ac98ac4a63493e0a31a19"
+      },
+      "f02-fixed-original-sphere-n32/stage/parts.json": {
+        "bytes": 2483,
+        "sha256": "0aa4a4b8a8e9c405257d6ae03bab2867cbebbaeffee4e84a0ce717f744dbe3ed"
+      },
+      "f02-fixed-original-sphere-n32/stage/reana.yaml": {
+        "bytes": 2000,
+        "sha256": "c40e97f936ca88b7b4e3a3d6119a9a7f7cac4891418d93354359a5763c93ebfb"
+      },
+      "f02-fixed-original-sphere-n32/terminal.json": {
+        "bytes": 199,
+        "sha256": "d98f8e33d62a42651ddfed21ba359343fdce982e6965665028acd710109a8808"
+      },
+      "f02-fixed-original-sphere-n32/verified-start.json": {
+        "bytes": 329,
+        "sha256": "3bdd8028808f97c2aa5c7da0abe488d4e0be4fa2d66f8bd25973e3da71152ebc"
+      },
+      "f02-fixed-original-sphere-n8/inputs.json": {
+        "bytes": 3563,
+        "sha256": "37d9e7144e1703f36fec52713298fe40c40abafcb6304fc97235b651a4fbcfbf"
+      },
+      "f02-fixed-original-sphere-n8/outputs/comparison.json": {
+        "bytes": 2866,
+        "sha256": "6c9b290d78f57690d2e97229500321e70cbe62f2f76fdffd4442c55a937d4bae"
+      },
+      "f02-fixed-original-sphere-n8/outputs/fields.npz": {
+        "bytes": 85018,
+        "sha256": "2ba699e04f46c191b226b909b0110f7af254be9d07df0cc7772cc95d6d4d9924"
+      },
+      "f02-fixed-original-sphere-n8/planned.json": {
+        "bytes": 4169,
+        "sha256": "7bf89ed19520076dcdaf8b39015cf2f6ad4d13febd0bb59d5f9331eff9808e56"
+      },
+      "f02-fixed-original-sphere-n8/result.json": {
+        "bytes": 555,
+        "sha256": "e5cf00742c71aff84a9c5a740f447723ec36d3537c6469814dcb1932e92b3071"
+      },
+      "f02-fixed-original-sphere-n8/stage/job.json": {
+        "bytes": 5137,
+        "sha256": "2626dcd13a64bf065a42e5d5f373d36fa525618f7ae568113f6a78a63d5d1906"
+      },
+      "f02-fixed-original-sphere-n8/stage/parts.json": {
+        "bytes": 291,
+        "sha256": "55439f588a93f11bc14109f313bc52cc42113f25d212e619aeb3120cd964c026"
+      },
+      "f02-fixed-original-sphere-n8/stage/reana.yaml": {
+        "bytes": 1568,
+        "sha256": "5930f60cd724fafacb8159c90a4dc97eefe946d2efff2a79e00e0a1cf237a553"
+      },
+      "f02-fixed-original-sphere-n8/terminal.json": {
+        "bytes": 199,
+        "sha256": "e2f5c73fd7abf71fdf39ad0885f43d443ff3e3dd98cdd4a2c73199908e7ca888"
+      },
+      "f02-fixed-original-sphere-n8/verified-start.json": {
+        "bytes": 329,
+        "sha256": "7b1369acba0bf7a76fd40c2940c62a4cfb73ca2e277a981196adc4790b655cfc"
+      },
+      "plan.json": {
+        "bytes": 13824,
+        "sha256": "cbf60d8109c09363156d5573643478eb3a34d6cfdab0e05961e9f8140827854a"
+      },
+      "source/run_fractional_pullback_probe.py": {
+        "bytes": 6814,
+        "sha256": "e70ff7431314e69e53cf5c37ad7ae3ee37c3cd63a393c72499be07f186178bf5"
+      },
+      "source/run_quadratic_tetrahedra_probe.py": {
+        "bytes": 6089,
+        "sha256": "89cc7d0cb83568853d594c93f59c92b36246b9a3d2e41f6d1889c5b011b30d5a"
+      },
+      "source/run_sphere_error_attribution.py": {
+        "bytes": 8598,
+        "sha256": "53f898a39619341cf1f1f59a3d74a5bb0724e365c8f61ad783fee5848617ff0e"
+      },
+      "summary.json": {
+        "bytes": 31032,
+        "sha256": "27cded27d84bdd77ecad88afee16e1ba799ab186cb664aed827ef9a78b7ddebf"
+      }
+    },
+    "name": "sphere-fractional-spline-cubic-evidence.tar.gz",
+    "sha256": "be66518e6bdeda911638c7a329dea74be14a080cce67957a1fa425be30169b24"
+  },
+  "baseline": {
+    "bytes": 209763,
+    "sha256": "aa7b070253b2ee0fbf3241363156254a11c3ea8131b8694ebfb84560b7a855c9"
+  },
+  "control": {
+    "inputs": "36922205ba287fe392888ff283709f2b0f6da3fc04ee538f881d6901a83f0a00",
+    "outputs": {
+      "manufactured.json": {
+        "bytes": 285,
+        "sha256": "e2164d4e99429c9aa239a0c0e5b2cc4c95c3cbccc9f123fcdb1e1e9ef2624f21"
+      }
+    },
+    "spec": "bd4ef2951f92796033f81c2608de9b662dc181ae6fae00144d95462da2f74982",
+    "uuid": "4b54fe1e-64f0-4120-87f1-6009be2ef1fe",
+    "workflow": "openmhd-f02-fraction-control-1a996fb00a60.1"
+  },
+  "f02_qualified": false,
+  "original_order_gate": 1.8,
+  "results": {
+    "f02-deforming-original-sphere-n16": {
+      "result": {
+        "cubic_condition": 10.192222869164375,
+        "cubic_magnetic_l1": [
+          1.6387973991053487e-05,
+          1.6388102778474594e-05
+        ],
+        "exact_potential_cubic_l1": [
+          1.4863741955558473e-05,
+          1.4863872240127578e-05
+        ],
+        "face_mean_divergence_rms": 0.0007640543331416522,
+        "final": {
+          "level_set": {
+            "cells": 9,
+            "components": [
+              {
+                "cells": 9,
+                "first_cell": 437,
+                "volume": 0.002174792385489347,
+                "winding_axes": [
+                  false,
+                  false,
+                  false
+                ],
+                "winding_rank": 0
+              }
+            ]
+          },
+          "magnetic_component_max": [
+            0.005586055124610661,
+            0.005655642382888057,
+            0.0033247607308272637
+          ],
+          "magnetic_component_min": [
+            -0.006018602223138047,
+            -0.0050367986722142846,
+            -0.003406606831130184
+          ],
+          "magnetic_energy": 1.3998552981104684e-07,
+          "maximum_magnetic_magnitude": 0.006813802759437359,
+          "maximum_transverse_potential": 1.7355703022298208e-19,
+          "potential_projection_max": 0.0008898215278852987,
+          "potential_projection_min": -1.1771144679439176e-05,
+          "threshold": 0.0005
+        },
+        "initial_arrays": {
+          "centroids": "8515df6d74728c3ccbcbd08905fe221485a48ec96fcd1e18601794e3cce8b0a3",
+          "potential": "7f2ffb5f25e4be3b3dae2df58a637de81b3713560b26d7f977ee03791223fbb0",
+          "sites": "77fd100c1c4fd9f21a5b0f635853a27944a865a4137f79e4ad1114232170ad6f"
+        },
+        "initial_observations_sha256": "f66dfc6d3c2c14358f4f9a4653e4e5896bae4ca825966f6f0d604b1f01af45e7",
+        "lattice_displacement": [
+          "48/5",
+          "24/5",
+          "-12/5"
+        ],
+        "maximum_centroid_displacement": 0.051728290057597506,
+        "mean_b": [
+          9.013613797069472e-22,
+          5.013029836633792e-22,
+          -1.5602750801703626e-23
+        ],
+        "mesh": "original",
+        "motion": "deforming",
+        "n": 16,
+        "original": "bfdec0b7-8496-4ed9-9754-5b1f2542686c",
+        "output_sha256": "2b55dbc07bb6cef2c363c74fa531570e00a4b9fde1e4d65008fe091812a0e1a8",
+        "potential_l1": 1.796868354952571e-07,
+        "pullback_partition_residual": 4.440892098500626e-16,
+        "reference": {
+          "face_fan_sha256": "1bba4ccb711cbfb9762616aec878105bee88d1d7c465a3bd2392346eb23c7ed8",
+          "faces": 31208,
+          "max_evaluations_per_triangle": 105,
+          "maximum_component_width": 6.113661896914015e-09,
+          "maximum_relative_oriented_closure": 7.424944490177953e-16,
+          "maximum_relative_volume_discrepancy": 6.661338147750939e-16,
+          "triangle_evaluations": 46605,
+          "triangles": 162672
+        },
+        "reference_midpoint": {
+          "level_set": {
+            "cells": 10,
+            "components": [
+              {
+                "cells": 10,
+                "first_cell": 437,
+                "volume": 0.002430350397985533,
+                "winding_axes": [
+                  false,
+                  false,
+                  false
+                ],
+                "winding_rank": 0
+              }
+            ]
+          },
+          "magnetic_component_max": [
+            0.006644803655389173,
+            0.006469436628655198,
+            0.003923455658525718
+          ],
+          "magnetic_component_min": [
+            -0.0071592430002420165,
+            -0.0059472560423881,
+            -0.004095341523394616
+          ],
+          "magnetic_energy": 1.7441567711370767e-07,
+          "maximum_magnetic_magnitude": 0.008157914142908331,
+          "maximum_transverse_potential": 1.242109631012598e-19,
+          "potential_projection_max": 0.0008967786277183767,
+          "potential_projection_min": 0.0,
+          "threshold": 0.0005
+        },
+        "schema": "openmhd-f02-fractional-spline-cubic-v1",
+        "solve": {
+          "iterations": 16,
+          "maximum_partition_residual": 4.440892098500626e-16,
+          "residual": 1.1453376224865308e-15,
+          "residual_limit": 3.255516578718711e-15
+        },
+        "time": "3/5",
+        "transported_potential_curl_l1": 2.5765737656457847e-06
+      },
+      "workflow": {
+        "inputs": "1639df660c68236634da53a515726ebf889274104d691e4f0452bfb3d7d19666",
+        "outputs": {
+          "comparison.json": {
+            "bytes": 3014,
+            "sha256": "e1e4f59b1b2603121e79364bed4d14f9ebf918a2a8897d9f7406cd7f2fa9c96c"
+          },
+          "fields.npz": {
+            "bytes": 609865,
+            "sha256": "2b55dbc07bb6cef2c363c74fa531570e00a4b9fde1e4d65008fe091812a0e1a8"
+          }
+        },
+        "spec": "7b3f8392e3f28a561e1813b2547227126cb6af744dab64c7d815263a1dcb4d96",
+        "uuid": "64af4c23-a40f-4bc6-82b5-969ed17e5174",
+        "workflow": "openmhd-f02-fraction-da2a6536c7563070.1"
+      }
+    },
+    "f02-deforming-original-sphere-n32": {
+      "result": {
+        "cubic_condition": 9.985491701352627,
+        "cubic_magnetic_l1": [
+          2.224831554276645e-06,
+          2.224897705710222e-06
+        ],
+        "exact_potential_cubic_l1": [
+          2.1199415185978704e-06,
+          2.1200074888114975e-06
+        ],
+        "face_mean_divergence_rms": 0.0006869540381248554,
+        "final": {
+          "level_set": {
+            "cells": 72,
+            "components": [
+              {
+                "cells": 72,
+                "first_cell": 2793,
+                "volume": 0.002198260935551394,
+                "winding_axes": [
+                  false,
+                  false,
+                  false
+                ],
+                "winding_rank": 0
+              }
+            ]
+          },
+          "magnetic_component_max": [
+            0.00844562428383467,
+            0.007623641254336293,
+            0.005254856502432438
+          ],
+          "magnetic_component_min": [
+            -0.00825879152072934,
+            -0.0074835963901232015,
+            -0.005358174683913067
+          ],
+          "magnetic_energy": 1.999937001987315e-07,
+          "maximum_magnetic_magnitude": 0.009063477774015805,
+          "maximum_transverse_potential": 3.7947076036992655e-19,
+          "potential_projection_max": 0.0009818770260730026,
+          "potential_projection_min": -7.507244911889828e-07,
+          "threshold": 0.0005
+        },
+        "initial_arrays": {
+          "centroids": "7b7b0524e4fb2f644156e2d864639b21374369b15ca3e4df8ebe604523f86156",
+          "potential": "9db2cdb66b1ac9452bf9f89301b94bb4a4f3f3d3036a49faadea9fa96a20499f",
+          "sites": "0cefffbafa8ec01c0249221f1f7ca567af2df83f526ed937c662de6a9fbe8e4f"
+        },
+        "initial_observations_sha256": "1d0e0caf613000de64bf65b73dce05e9f21b34b75c04bde1169de3cb2a485f33",
+        "lattice_displacement": [
+          "96/5",
+          "48/5",
+          "-24/5"
+        ],
+        "maximum_centroid_displacement": 0.051898130482790704,
+        "mean_b": [
+          4.430991732383034e-22,
+          -4.608797202315872e-22,
+          -9.76838233712271e-23
+        ],
+        "mesh": "original",
+        "motion": "deforming",
+        "n": 32,
+        "original": "138eea54-e67d-41ff-893e-1ffd3e50f903",
+        "output_sha256": "af2d7e1b94a422a539656754b4b1dcf163dbed985304fd5093930f0b14a7767d",
+        "potential_l1": 6.415700272818299e-09,
+        "pullback_partition_residual": 4.440892098500626e-16,
+        "reference": {
+          "face_fan_sha256": "51c6182225809d7db41d82b7fa2d62b17659fcd6856a944e87a171666c23b991",
+          "faces": 249587,
+          "max_evaluations_per_triangle": 61,
+          "maximum_component_width": 7.308980814826091e-09,
+          "maximum_relative_oriented_closure": 1.55058690753007e-15,
+          "maximum_relative_volume_discrepancy": 6.661338147750939e-16,
+          "triangle_evaluations": 167851,
+          "triangles": 1300914
+        },
+        "reference_midpoint": {
+          "level_set": {
+            "cells": 72,
+            "components": [
+              {
+                "cells": 72,
+                "first_cell": 2793,
+                "volume": 0.002198260935551394,
+                "winding_axes": [
+                  false,
+                  false,
+                  false
+                ],
+                "winding_rank": 0
+              }
+            ]
+          },
+          "magnetic_component_max": [
+            0.008559461106499676,
+            0.007743016718591403,
+            0.005313417767035317
+          ],
+          "magnetic_component_min": [
+            -0.008397581469567919,
+            -0.00758307047973056,
+            -0.005450420621870921
+          ],
+          "magnetic_energy": 2.0423864509921735e-07,
+          "maximum_magnetic_magnitude": 0.009207921957282022,
+          "maximum_transverse_potential": 1.6263032587282567e-19,
+          "potential_projection_max": 0.0009822798488639066,
+          "potential_projection_min": 0.0,
+          "threshold": 0.0005
+        },
+        "schema": "openmhd-f02-fractional-spline-cubic-v1",
+        "solve": {
+          "iterations": 18,
+          "maximum_partition_residual": 4.440892098500626e-16,
+          "residual": 1.8655595731414953e-15,
+          "residual_limit": 3.782951026324147e-15
+        },
+        "time": "3/5",
+        "transported_potential_curl_l1": 1.7474523801000175e-07
+      },
+      "workflow": {
+        "inputs": "a7711c89624f92b0cf49653e5ab4e2f1bcd9728ac74f4365ed2e51cbec8b18eb",
+        "outputs": {
+          "comparison.json": {
+            "bytes": 3011,
+            "sha256": "4148554710f208bd1c6d20abbade7d49b11be642b8766b4db9fd61f9984d82ac"
+          },
+          "fields.npz": {
+            "bytes": 4754460,
+            "sha256": "af2d7e1b94a422a539656754b4b1dcf163dbed985304fd5093930f0b14a7767d"
+          }
+        },
+        "spec": "6feeef59b185a95948958ab5b0699436d7cc0a3be1379d80f1c761dc08a1639d",
+        "uuid": "69808443-3a8c-437c-9d72-0fa040433210",
+        "workflow": "openmhd-f02-fraction-212d21269e4b5495.1"
+      }
+    },
+    "f02-deforming-original-sphere-n8": {
+      "result": {
+        "cubic_condition": 9.266062632345783,
+        "cubic_magnetic_l1": [
+          7.310701951761615e-05,
+          7.31072654700091e-05
+        ],
+        "exact_potential_cubic_l1": [
+          6.14890361916839e-05,
+          6.148928548072223e-05
+        ],
+        "face_mean_divergence_rms": 0.00025383992189067313,
+        "final": {
+          "level_set": {
+            "cells": 0,
+            "components": []
+          },
+          "magnetic_component_max": [
+            0.0012111534304408455,
+            0.000839998946816777,
+            0.0008720983203562765
+          ],
+          "magnetic_component_min": [
+            -0.0011029214109844836,
+            -0.0009297554842127155,
+            -0.0009064238783822475
+          ],
+          "magnetic_energy": 2.60319725016622e-08,
+          "maximum_magnetic_magnitude": 0.0016228042290601403,
+          "maximum_transverse_potential": 8.046367179751605e-20,
+          "potential_projection_max": 0.0003881979191420801,
+          "potential_projection_min": -4.140464599675228e-05,
+          "threshold": 0.0005
+        },
+        "initial_arrays": {
+          "centroids": "864e8cfd519e821ee27cfd3da61c2f476258517b0f8eb71e467848ca1e53e823",
+          "potential": "f51389b167d265d8900d180a68f3d051b5f9ef74bf67417dbc543cf2d3b4529e",
+          "sites": "d1b1d3ee567a1ad06eed5b29446f4d649b46eb0d346ba3d8fb532857a96a9013"
+        },
+        "initial_observations_sha256": "d294d42d0ad4dc4806a1e857dd64bc8f6320a95465df16c589a39886c6c75ac4",
+        "lattice_displacement": [
+          "24/5",
+          "12/5",
+          "-6/5"
+        ],
+        "maximum_centroid_displacement": 0.05113646622228204,
+        "mean_b": [
+          -4.392353286463585e-22,
+          4.736739917859808e-23,
+          7.057361199047516e-22
+        ],
+        "mesh": "original",
+        "motion": "deforming",
+        "n": 8,
+        "original": "88248bcc-bc0f-4f08-86c5-39ceb6373ea5",
+        "output_sha256": "3ac583fdcb1d593a5d20f0e9708449a8d504e4742b4620bbc3fe990b1d58da5d",
+        "potential_l1": 3.6955473351017095e-06,
+        "pullback_partition_residual": 4.440892098500626e-16,
+        "reference": {
+          "face_fan_sha256": "3f762d3e3442b51745971dfb811fc44728ca87c924ab11730a48b7cbc6ce9dec",
+          "faces": 3896,
+          "max_evaluations_per_triangle": 137,
+          "maximum_component_width": 4.9773381587556935e-09,
+          "maximum_relative_oriented_closure": 4.938585544016495e-16,
+          "maximum_relative_volume_discrepancy": 6.661338147750939e-16,
+          "triangle_evaluations": 16722,
+          "triangles": 20304
+        },
+        "reference_midpoint": {
+          "level_set": {
+            "cells": 1,
+            "components": [
+              {
+                "cells": 1,
+                "first_cell": 114,
+                "volume": 0.0019411900846515828,
+                "winding_axes": [
+                  false,
+                  false,
+                  false
+                ],
+                "winding_rank": 0
+              }
+            ]
+          },
+          "magnetic_component_max": [
+            0.0030330931601239906,
+            0.003835576937368593,
+            0.003146550284283699
+          ],
+          "magnetic_component_min": [
+            -0.003118247215889494,
+            -0.003160701818480801,
+            -0.0027996458316339305
+          ],
+          "magnetic_energy": 1.1144033626184973e-07,
+          "maximum_magnetic_magnitude": 0.005441900437923892,
+          "maximum_transverse_potential": 6.21054815506299e-20,
+          "potential_projection_max": 0.0006685582767745863,
+          "potential_projection_min": 0.0,
+          "threshold": 0.0005
+        },
+        "schema": "openmhd-f02-fractional-spline-cubic-v1",
+        "solve": {
+          "iterations": 15,
+          "maximum_partition_residual": 4.440892098500626e-16,
+          "residual": 6.538491146851131e-16,
+          "residual_limit": 1.381772658000429e-15
+        },
+        "time": "3/5",
+        "transported_potential_curl_l1": 2.643017063619764e-05
+      },
+      "workflow": {
+        "inputs": "05c10de59fa99d1e2db82cf3af215106902f00596d41ce31c0ab4671c7138712",
+        "outputs": {
+          "comparison.json": {
+            "bytes": 2882,
+            "sha256": "58854430608dd813eda0fc1577652bad924029c986377e11568882fe2660cf9f"
+          },
+          "fields.npz": {
+            "bytes": 84886,
+            "sha256": "3ac583fdcb1d593a5d20f0e9708449a8d504e4742b4620bbc3fe990b1d58da5d"
+          }
+        },
+        "spec": "7b47efadaad2a00f1f11e321aff90cd186d4e16f3f3cbfcf800db54a1fe92459",
+        "uuid": "50dd2ea6-2b57-4355-a4f9-e6a0b44ed77a",
+        "workflow": "openmhd-f02-fraction-3304deca35657830.1"
+      }
+    },
+    "f02-fixed-original-sphere-n16": {
+      "result": {
+        "cubic_condition": 9.607400072775867,
+        "cubic_magnetic_l1": [
+          1.6657671458156566e-05,
+          1.6657813464771353e-05
+        ],
+        "exact_potential_cubic_l1": [
+          1.4572021998987183e-05,
+          1.4572168333857979e-05
+        ],
+        "face_mean_divergence_rms": 0.000804401976946744,
+        "final": {
+          "level_set": {
+            "cells": 9,
+            "components": [
+              {
+                "cells": 9,
+                "first_cell": 197,
+                "volume": 0.002183012114791181,
+                "winding_axes": [
+                  false,
+                  false,
+                  false
+                ],
+                "winding_rank": 0
+              }
+            ]
+          },
+          "magnetic_component_max": [
+            0.006115289242822979,
+            0.005229003984464246,
+            0.00391342941368386
+          ],
+          "magnetic_component_min": [
+            -0.006383484951394078,
+            -0.005197530322241198,
+            -0.00395807049611469
+          ],
+          "magnetic_energy": 1.3950754623403346e-07,
+          "maximum_magnetic_magnitude": 0.006709279926352873,
+          "maximum_transverse_potential": 2.655742100606481e-19,
+          "potential_projection_max": 0.0009438457691973382,
+          "potential_projection_min": -9.82685805788655e-06,
+          "threshold": 0.0005
+        },
+        "initial_arrays": {
+          "centroids": "8515df6d74728c3ccbcbd08905fe221485a48ec96fcd1e18601794e3cce8b0a3",
+          "potential": "7f2ffb5f25e4be3b3dae2df58a637de81b3713560b26d7f977ee03791223fbb0",
+          "sites": "77fd100c1c4fd9f21a5b0f635853a27944a865a4137f79e4ad1114232170ad6f"
+        },
+        "initial_observations_sha256": "9df2443c62608a2da7b3d24e1b93cbaca7d18f228b0790c7fe4c19b73664ae94",
+        "lattice_displacement": [
+          "48/5",
+          "24/5",
+          "-12/5"
+        ],
+        "maximum_centroid_displacement": 0.0,
+        "mean_b": [
+          -1.1755060647693435e-21,
+          -2.588519729848806e-22,
+          -8.74357939683621e-22
+        ],
+        "mesh": "original",
+        "motion": "fixed",
+        "n": 16,
+        "original": "ee1f8b2d-c4a5-4a67-8420-838bb0cba210",
+        "output_sha256": "5abb3a2fac1d0fd6b2323c3d8e71f190d9d08354696b0bd6dc9efd74e104e10b",
+        "potential_l1": 2.2892097019753376e-07,
+        "pullback_partition_residual": 4.440892098500626e-16,
+        "reference": {
+          "face_fan_sha256": "df801bf3b7eca4ed5f59c31e4ef5b3ae4631d0593aae82f01ff9792b99be0d72",
+          "faces": 32404,
+          "max_evaluations_per_triangle": 109,
+          "maximum_component_width": 6.694242445716729e-09,
+          "maximum_relative_oriented_closure": 8.128000275521523e-16,
+          "maximum_relative_volume_discrepancy": 6.661338147750939e-16,
+          "triangle_evaluations": 49028,
+          "triangles": 169848
+        },
+        "reference_midpoint": {
+          "level_set": {
+            "cells": 9,
+            "components": [
+              {
+                "cells": 9,
+                "first_cell": 197,
+                "volume": 0.002183012114791181,
+                "winding_axes": [
+                  false,
+                  false,
+                  false
+                ],
+                "winding_rank": 0
+              }
+            ]
+          },
+          "magnetic_component_max": [
+            0.0071443198432594845,
+            0.006051987373795164,
+            0.004791090043830747
+          ],
+          "magnetic_component_min": [
+            -0.007623493200832683,
+            -0.006500583549286414,
+            -0.004645878350323374
+          ],
+          "magnetic_energy": 1.746663055756883e-07,
+          "maximum_magnetic_magnitude": 0.008106079957941882,
+          "maximum_transverse_potential": 1.6263032587282567e-19,
+          "potential_projection_max": 0.0009539470006631955,
+          "potential_projection_min": 0.0,
+          "threshold": 0.0005
+        },
+        "schema": "openmhd-f02-fractional-spline-cubic-v1",
+        "solve": {
+          "iterations": 16,
+          "maximum_partition_residual": 4.440892098500626e-16,
+          "residual": 1.1453376224865308e-15,
+          "residual_limit": 3.255516578718711e-15
+        },
+        "time": "3/5",
+        "transported_potential_curl_l1": 3.2871052338654577e-06
+      },
+      "workflow": {
+        "inputs": "de34ae7a7dbebef2ab63241ddde727ce370f78b61e79ba6fb4abbf78325ac06c",
+        "outputs": {
+          "comparison.json": {
+            "bytes": 2986,
+            "sha256": "4554d066488264f0a817536fe4990b084de7cb073341f1da90e2b015f5e1e688"
+          },
+          "fields.npz": {
+            "bytes": 609289,
+            "sha256": "5abb3a2fac1d0fd6b2323c3d8e71f190d9d08354696b0bd6dc9efd74e104e10b"
+          }
+        },
+        "spec": "71dedf807396c26b94cabf51338b5d3370c3641e9b198d3167a04c83d183de40",
+        "uuid": "38230c96-3225-4780-b344-ff88ef98f86c",
+        "workflow": "openmhd-f02-fraction-7614e6b4701874f2.1"
+      }
+    },
+    "f02-fixed-original-sphere-n32": {
+      "result": {
+        "cubic_condition": 9.74400234777313,
+        "cubic_magnetic_l1": [
+          2.2592654605899836e-06,
+          2.2593323251394766e-06
+        ],
+        "exact_potential_cubic_l1": [
+          2.119677344461363e-06,
+          2.1197438325515273e-06
+        ],
+        "face_mean_divergence_rms": 0.0006912764783879636,
+        "final": {
+          "level_set": {
+            "cells": 69,
+            "components": [
+              {
+                "cells": 69,
+                "first_cell": 1802,
+                "volume": 0.00211581266779965,
+                "winding_axes": [
+                  false,
+                  false,
+                  false
+                ],
+                "winding_rank": 0
+              }
+            ]
+          },
+          "magnetic_component_max": [
+            0.008706116377386854,
+            0.007737737801247571,
+            0.005188054168627698
+          ],
+          "magnetic_component_min": [
+            -0.008577474319133482,
+            -0.007314898678824329,
+            -0.005401962968537052
+          ],
+          "magnetic_energy": 1.9989326246996294e-07,
+          "maximum_magnetic_magnitude": 0.009155614304091808,
+          "maximum_transverse_potential": 4.0567130674367425e-19,
+          "potential_projection_max": 0.0009750522652974615,
+          "potential_projection_min": -7.813786189481762e-07,
+          "threshold": 0.0005
+        },
+        "initial_arrays": {
+          "centroids": "7b7b0524e4fb2f644156e2d864639b21374369b15ca3e4df8ebe604523f86156",
+          "potential": "9db2cdb66b1ac9452bf9f89301b94bb4a4f3f3d3036a49faadea9fa96a20499f",
+          "sites": "0cefffbafa8ec01c0249221f1f7ca567af2df83f526ed937c662de6a9fbe8e4f"
+        },
+        "initial_observations_sha256": "f348173c4343e1510e53cbc5fb479da3afbd7468150f8ff50dec22202c84a0a2",
+        "lattice_displacement": [
+          "96/5",
+          "48/5",
+          "-24/5"
+        ],
+        "maximum_centroid_displacement": 0.0,
+        "mean_b": [
+          -1.2006678342741532e-22,
+          -3.108466072354312e-23,
+          1.9802663837927473e-22
+        ],
+        "mesh": "original",
+        "motion": "fixed",
+        "n": 32,
+        "original": "b62aea75-ec33-4cc7-a194-b477b0218314",
+        "output_sha256": "be38461a3eaf2a84f17345582fb8c0a1000d358f6db1b7ac815e76696855a7c4",
+        "potential_l1": 7.50927507570584e-09,
+        "pullback_partition_residual": 4.440892098500626e-16,
+        "reference": {
+          "face_fan_sha256": "81c65bf01260d870daa176829e8553c0712e0de6411af973fa515df5d7b8b9c3",
+          "faces": 258850,
+          "max_evaluations_per_triangle": 57,
+          "maximum_component_width": 7.645388980815493e-09,
+          "maximum_relative_oriented_closure": 1.7238923169008218e-15,
+          "maximum_relative_volume_discrepancy": 7.771561172376096e-16,
+          "triangle_evaluations": 179703,
+          "triangles": 1356492
+        },
+        "reference_midpoint": {
+          "level_set": {
+            "cells": 69,
+            "components": [
+              {
+                "cells": 69,
+                "first_cell": 1802,
+                "volume": 0.00211581266779965,
+                "winding_axes": [
+                  false,
+                  false,
+                  false
+                ],
+                "winding_rank": 0
+              }
+            ]
+          },
+          "magnetic_component_max": [
+            0.008831966494791005,
+            0.007828202813608028,
+            0.0052601803671128
+          ],
+          "magnetic_component_min": [
+            -0.008710769434438543,
+            -0.0074102609370361805,
+            -0.005467722932949456
+          ],
+          "magnetic_energy": 2.0418831691748445e-07,
+          "maximum_magnetic_magnitude": 0.00926258725443353,
+          "maximum_transverse_potential": 1.6263032587282567e-19,
+          "potential_projection_max": 0.000975355886944038,
+          "potential_projection_min": 0.0,
+          "threshold": 0.0005
+        },
+        "schema": "openmhd-f02-fractional-spline-cubic-v1",
+        "solve": {
+          "iterations": 18,
+          "maximum_partition_residual": 4.440892098500626e-16,
+          "residual": 1.8655595731414953e-15,
+          "residual_limit": 3.782951026324147e-15
+        },
+        "time": "3/5",
+        "transported_potential_curl_l1": 2.090840545851038e-07
+      },
+      "workflow": {
+        "inputs": "9d8483bfc80b8ff664d662155840700a5d0c11c3f7c15a8f7844d2350e4cc2e5",
+        "outputs": {
+          "comparison.json": {
+            "bytes": 2991,
+            "sha256": "19c4a687ab3581c98f9901808d64dc3269b818fddffe8df68ae81a9a0cb3993d"
+          },
+          "fields.npz": {
+            "bytes": 4758570,
+            "sha256": "be38461a3eaf2a84f17345582fb8c0a1000d358f6db1b7ac815e76696855a7c4"
+          }
+        },
+        "spec": "c40e97f936ca88b7b4e3a3d6119a9a7f7cac4891418d93354359a5763c93ebfb",
+        "uuid": "62191c4d-385e-4152-8aa3-3e593c560d9d",
+        "workflow": "openmhd-f02-fraction-fbe81fb5bf6bef4f.1"
+      }
+    },
+    "f02-fixed-original-sphere-n8": {
+      "result": {
+        "cubic_condition": 8.858446612677069,
+        "cubic_magnetic_l1": [
+          6.81407739566298e-05,
+          6.814104256990956e-05
+        ],
+        "exact_potential_cubic_l1": [
+          5.373798251785667e-05,
+          5.373825625860262e-05
+        ],
+        "face_mean_divergence_rms": 0.00023960787120998236,
+        "final": {
+          "level_set": {
+            "cells": 0,
+            "components": []
+          },
+          "magnetic_component_max": [
+            0.0013104198067790962,
+            0.001178035880567635,
+            0.0006410872169293879
+          ],
+          "magnetic_component_min": [
+            -0.0012083133390628725,
+            -0.00104627301424734,
+            -0.0007503574534385327
+          ],
+          "magnetic_energy": 2.4596545481133804e-08,
+          "maximum_magnetic_magnitude": 0.001397991927875382,
+          "maximum_transverse_potential": 1.242109631012598e-19,
+          "potential_projection_max": 0.00037284456123840026,
+          "potential_projection_min": -4.623433224550106e-05,
+          "threshold": 0.0005
+        },
+        "initial_arrays": {
+          "centroids": "864e8cfd519e821ee27cfd3da61c2f476258517b0f8eb71e467848ca1e53e823",
+          "potential": "f51389b167d265d8900d180a68f3d051b5f9ef74bf67417dbc543cf2d3b4529e",
+          "sites": "d1b1d3ee567a1ad06eed5b29446f4d649b46eb0d346ba3d8fb532857a96a9013"
+        },
+        "initial_observations_sha256": "9959377619e3508b0c743a18cf2ca1dba2f503e3f2910c69a3935c02293116c6",
+        "lattice_displacement": [
+          "24/5",
+          "12/5",
+          "-6/5"
+        ],
+        "maximum_centroid_displacement": 0.0,
+        "mean_b": [
+          -2.882643655390607e-22,
+          -8.410484086135786e-23,
+          2.7355606027210216e-22
+        ],
+        "mesh": "original",
+        "motion": "fixed",
+        "n": 8,
+        "original": "d2582349-aeec-47a7-99bd-9778453554d3",
+        "output_sha256": "2ba699e04f46c191b226b909b0110f7af254be9d07df0cc7772cc95d6d4d9924",
+        "potential_l1": 4.222996597828311e-06,
+        "pullback_partition_residual": 4.440892098500626e-16,
+        "reference": {
+          "face_fan_sha256": "d935de6d96981283897a649aa1cc62407ce0f0e30c679ecfd081911c2710025b",
+          "faces": 4063,
+          "max_evaluations_per_triangle": 109,
+          "maximum_component_width": 6.107138723985411e-09,
+          "maximum_relative_oriented_closure": 3.8653115794407034e-16,
+          "maximum_relative_volume_discrepancy": 6.661338147750939e-16,
+          "triangle_evaluations": 17281,
+          "triangles": 21306
+        },
+        "reference_midpoint": {
+          "level_set": {
+            "cells": 1,
+            "components": [
+              {
+                "cells": 1,
+                "first_cell": 50,
+                "volume": 0.0021108324603015876,
+                "winding_axes": [
+                  false,
+                  false,
+                  false
+                ],
+                "winding_rank": 0
+              }
+            ]
+          },
+          "magnetic_component_max": [
+            0.0030181227827995897,
+            0.004555472078608137,
+            0.002803513764451171
+          ],
+          "magnetic_component_min": [
+            -0.0031526739153634833,
+            -0.0026289336889950147,
+            -0.0027970241789762344
+          ],
+          "magnetic_energy": 1.0262271899982345e-07,
+          "maximum_magnetic_magnitude": 0.005393874791506703,
+          "maximum_transverse_potential": 6.21054815506299e-20,
+          "potential_projection_max": 0.0006769926172241124,
+          "potential_projection_min": 0.0,
+          "threshold": 0.0005
+        },
+        "schema": "openmhd-f02-fractional-spline-cubic-v1",
+        "solve": {
+          "iterations": 15,
+          "maximum_partition_residual": 4.440892098500626e-16,
+          "residual": 6.538491146851131e-16,
+          "residual_limit": 1.381772658000429e-15
+        },
+        "time": "3/5",
+        "transported_potential_curl_l1": 2.9596299864710546e-05
+      },
+      "workflow": {
+        "inputs": "37d9e7144e1703f36fec52713298fe40c40abafcb6304fc97235b651a4fbcfbf",
+        "outputs": {
+          "comparison.json": {
+            "bytes": 2866,
+            "sha256": "6c9b290d78f57690d2e97229500321e70cbe62f2f76fdffd4442c55a937d4bae"
+          },
+          "fields.npz": {
+            "bytes": 85018,
+            "sha256": "2ba699e04f46c191b226b909b0110f7af254be9d07df0cc7772cc95d6d4d9924"
+          }
+        },
+        "spec": "5930f60cd724fafacb8159c90a4dc97eefe946d2efff2a79e00e0a1cf237a553",
+        "uuid": "1e9c6a1c-e242-4199-baa5-215a5bca2898",
+        "workflow": "openmhd-f02-fraction-2626dcd13a64bf06.1"
+      }
+    }
+  },
+  "time": "3/5",
+  "verdicts": {
+    "deforming": {
+      "adjacent_decrease": [
+        true,
+        true
+      ],
+      "conservative_order": 2.5190995121393605,
+      "diagnostic_order_gate": true,
+      "magnetic_l1": [
+        [
+          7.310701951761615e-05,
+          7.31072654700091e-05
+        ],
+        [
+          1.6387973991053487e-05,
+          1.6388102778474594e-05
+        ],
+        [
+          2.224831554276645e-06,
+          2.224897705710222e-06
+        ]
+      ]
+    },
+    "fixed": {
+      "adjacent_decrease": [
+        true,
+        true
+      ],
+      "conservative_order": 2.4572749682579973,
+      "diagnostic_order_gate": true,
+      "magnetic_l1": [
+        [
+          6.81407739566298e-05,
+          6.814104256990956e-05
+        ],
+        [
+          1.6657671458156566e-05,
+          1.6657813464771353e-05
+        ],
+        [
+          2.2592654605899836e-06,
+          2.2593323251394766e-06
+        ]
+      ]
+    }
+  }
+}

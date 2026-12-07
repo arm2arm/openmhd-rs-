@@ -1,8 +1,11 @@
 //! Three-dimensional point fits and reconstructions from region averages.
 mod average;
 mod bounds;
+mod cubic;
 mod qr;
 mod rate;
+
+pub use cubic::{CUBIC_TERMS, cubic_basis, cubic_weights};
 
 use super::{Image3, Tensor3, Vec3};
 pub use average::{CellAverageFit3, CellAveragePolynomial3};

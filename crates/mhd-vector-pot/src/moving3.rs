@@ -1,6 +1,7 @@
 //! Coupled ideal MHD on smooth prescribed periodic 3D Voronoi trajectories.
 //! The finite-step reference supports a rigid translation or a non-crossing
 //! product of moving planes. General deforming topology needs an event controller.
+pub mod characteristic;
 mod checkpoint;
 pub mod event;
 pub mod kinematic;
@@ -1136,6 +1137,25 @@ impl PeriodicMhd3 {
             PredictorState3::capture,
         )?;
         Ok((report, predictor, times))
+    }
+
+    /// Retain the predictor and oriented face ledger from the same accepted step.
+    pub fn step_with_face_ledger_and_predictor(
+        &mut self,
+        dt: f64,
+    ) -> Result<(StepReport3, PredictorState3, ledger::HeunFaceLedger3)> {
+        let (report, (predictor, faces)) = self.step_observing::<false, _>(
+            dt,
+            None,
+            |_| {},
+            |stages| {
+                Ok((
+                    PredictorState3::capture(stages)?,
+                    ledger::HeunFaceLedger3::capture(stages)?,
+                ))
+            },
+        )?;
+        Ok((report, predictor, faces))
     }
 
     /// Historical finite-endpoint projection as a measurement control. Each

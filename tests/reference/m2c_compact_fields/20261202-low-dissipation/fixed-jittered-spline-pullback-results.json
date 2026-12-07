@@ -1,0 +1,436 @@
+{
+  "archive": {
+    "bytes": 1629407,
+    "members": {
+      "comparisons/16/characteristic.json": {
+        "bytes": 1318,
+        "sha256": "1c1eae23c9d075b010edd33f6d1b215081f7a5ee6842bc1fcee27e3ac4a1618c"
+      },
+      "comparisons/16/field.npz": {
+        "bytes": 170121,
+        "sha256": "fd0ad5ee0818bf5422addfcf14cef775bb31044843d81833e0ac332bdbd27430"
+      },
+      "comparisons/16/inputs.json": {
+        "bytes": 3544,
+        "sha256": "76822b81f80dd855e7c9e61cdb169af5982a06d27f1529d82830fc2f00be916c"
+      },
+      "comparisons/16/job.json": {
+        "bytes": 4892,
+        "sha256": "fc5eb00620d17ac60cec6b9a0fc5c4894a730a79794914486b4e5b3e2fdb6e4d"
+      },
+      "comparisons/16/parts.json": {
+        "bytes": 566,
+        "sha256": "3d05091910e65977ab7c43a21da23d9101682ed792f19dce35fd7391306a4801"
+      },
+      "comparisons/16/reana.yaml": {
+        "bytes": 1536,
+        "sha256": "eefba8675131432c479a929788cea943fa1961fad19d9089c76a3428e23cbc5c"
+      },
+      "comparisons/16/result.json": {
+        "bytes": 559,
+        "sha256": "5819a9f31b81aa4288108a591742d3bccd56262384c68f38c77e0915cc806b48"
+      },
+      "comparisons/16/terminal.json": {
+        "bytes": 199,
+        "sha256": "930ac43768b7b45271e32f522c471a8d80cfe9d6ef2ef2320ff030f7ae128b66"
+      },
+      "comparisons/16/verified-start.json": {
+        "bytes": 330,
+        "sha256": "f3eab3248e595fb99f9deb85c8c02c6e60b82abc4b62eff495a2e6b0a40fc95a"
+      },
+      "comparisons/32/characteristic.json": {
+        "bytes": 1321,
+        "sha256": "9116bb2e112d3e8e286fa93de6f383fdc1f2c631a09e2d6ab7e6f13f7b80c21a"
+      },
+      "comparisons/32/field.npz": {
+        "bytes": 1366334,
+        "sha256": "ff0bc19a6b03640c1e14b72da3a702c01c2abb63c5d34a52f32d660cd892e928"
+      },
+      "comparisons/32/inputs.json": {
+        "bytes": 5504,
+        "sha256": "1d225c0da8f271db345b9c9e6da0a94a8e9ee70530a265314ef4c372566fcd2f"
+      },
+      "comparisons/32/job.json": {
+        "bytes": 4892,
+        "sha256": "f44446f9119ee5177592ac20320cb400876549fc2d13e9264ac5d22538bf540e"
+      },
+      "comparisons/32/parts.json": {
+        "bytes": 2483,
+        "sha256": "0aa4a4b8a8e9c405257d6ae03bab2867cbebbaeffee4e84a0ce717f744dbe3ed"
+      },
+      "comparisons/32/reana.yaml": {
+        "bytes": 1914,
+        "sha256": "b79e2287758d50d1840927f3573017ec1614cce911cb502e3cf2b12e1da13be5"
+      },
+      "comparisons/32/result.json": {
+        "bytes": 565,
+        "sha256": "cde78587315149e6a43d260bed036f61d86b4b0ed773e7b045b90d0de1334f86"
+      },
+      "comparisons/32/terminal.json": {
+        "bytes": 209,
+        "sha256": "e4b328d1d67e8c4d0ec9c12a62288396ae7bd0146ca96dda8d8ee6cf1ccb09ea"
+      },
+      "comparisons/32/verified-start.json": {
+        "bytes": 335,
+        "sha256": "c9bb4e27a0d5b0b72455d7737dbc2efa0b2f9830baf977f6a97fa120b62b1c7b"
+      },
+      "comparisons/8/characteristic.json": {
+        "bytes": 1318,
+        "sha256": "d0ba36615173cfb91a78063eb96080f2c1abd840defebddd7e28354a7d2a299d"
+      },
+      "comparisons/8/field.npz": {
+        "bytes": 21538,
+        "sha256": "5abcb7ab05b1cc265f3c41848a4dfd621bc49e7241bbc27b77591e59649f1987"
+      },
+      "comparisons/8/inputs.json": {
+        "bytes": 3264,
+        "sha256": "8283c1abf5030f28a6973f3d5a0c40669c67def055768908e72bc59ab72beb02"
+      },
+      "comparisons/8/job.json": {
+        "bytes": 4890,
+        "sha256": "01dd05e08bfc9b769b706493241d459ebbdc8e2aeb6381ae83cc2fdde8904ea3"
+      },
+      "comparisons/8/parts.json": {
+        "bytes": 291,
+        "sha256": "55439f588a93f11bc14109f313bc52cc42113f25d212e619aeb3120cd964c026"
+      },
+      "comparisons/8/reana.yaml": {
+        "bytes": 1482,
+        "sha256": "f82f55f6339bc526bdbda48622dd34ccecda405df88865d31161cc93968417aa"
+      },
+      "comparisons/8/result.json": {
+        "bytes": 558,
+        "sha256": "1805d4963b8adbcbe22e067128725a7725bc6505706560fd066a39f6c473c785"
+      },
+      "comparisons/8/terminal.json": {
+        "bytes": 199,
+        "sha256": "da420d5fd6432105e6fe5606559ff859ce2974d8ce354f0e1cb7ad1de9c95ea9"
+      },
+      "comparisons/8/verified-start.json": {
+        "bytes": 330,
+        "sha256": "3c77f1f241da9295ea036d0ae6eac3110a0e32a5b6cc77bfee2526ef1c5aca85"
+      },
+      "control/inputs.json": {
+        "bytes": 2995,
+        "sha256": "01d5d2ee9cd6259b991ca1bf6be9cd8b52cf519281a9e73e580de37c5da6fb5f"
+      },
+      "control/manufactured.json": {
+        "bytes": 281,
+        "sha256": "ddc6c0b246e668ef52cf60e278071c62a6c726fbe47b41794cefe9eecd465a67"
+      },
+      "control/result.json": {
+        "bytes": 426,
+        "sha256": "f26bca3fd1f647937201d2d6e5c992aa25fa15ac0e4eb9198969a5cb0b4d0071"
+      },
+      "control/stage/compact_cell.py": {
+        "bytes": 10517,
+        "sha256": "0f2fe449b0625736f4cca6c82c8cad87dabac4842cb6c99ae22cc3b60edfdd6e"
+      },
+      "control/stage/compact_diagnostics.py": {
+        "bytes": 9594,
+        "sha256": "ebf4f5e3c95ce19819981ea1aa4e1b329e239259e674f0312ad882d467234ce9"
+      },
+      "control/stage/compact_error_split.py": {
+        "bytes": 9750,
+        "sha256": "685397953f6e0d6e130efb318f75d7e079180ee9f4292d11b762af1488811893"
+      },
+      "control/stage/compact_field.py": {
+        "bytes": 3391,
+        "sha256": "03b9d3f98ba8f84f791bb087671157454739573d930a31c2113d382ed73d4834"
+      },
+      "control/stage/compact_spline_pullback.py": {
+        "bytes": 6959,
+        "sha256": "4c0881536d09428d5709785fbec10c6ea04e3df18edf4a80f36df99ad09cf87b"
+      },
+      "control/stage/control.py": {
+        "bytes": 185,
+        "sha256": "cc0a5de833fa560c336febc0e4d6dbc7230f03dd5c327cf046a919cdaeeea1f4"
+      },
+      "control/stage/fourier_cell.py": {
+        "bytes": 6256,
+        "sha256": "a792bd1b04bdc8ef1d268793356be439e883bc068179633bd0278bee779a35b7"
+      },
+      "control/stage/m2b_o02.py": {
+        "bytes": 5639,
+        "sha256": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2"
+      },
+      "control/stage/m2b_periodic_geometry.py": {
+        "bytes": 5473,
+        "sha256": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758"
+      },
+      "control/stage/m2c_compact_mesh.py": {
+        "bytes": 7151,
+        "sha256": "933e18d48d487f27ac253e8352ef69784c77bf0b519254213adb51c6bf8f3aaa"
+      },
+      "control/stage/m2c_compact_mesh_check.py": {
+        "bytes": 4474,
+        "sha256": "b49294db271ff25a036bf783f05ef44641adfc1f6f4d28871ec6628985b9f6eb"
+      },
+      "control/stage/m2c_compact_quadrature.py": {
+        "bytes": 8422,
+        "sha256": "e9f0e67e88a7c9cef74669726728c746fe3aebce60d676ee8dd21e026a1f58d5"
+      },
+      "control/stage/m2c_compact_review.py": {
+        "bytes": 16193,
+        "sha256": "edbb70c733756f14ef89d2fef6789931a0944b5780c17ed6110226d497b2fa31"
+      },
+      "control/stage/m2c_compact_transport.py": {
+        "bytes": 3410,
+        "sha256": "578ad6091cd2cd54a7b3488b40113160660f40cb8e1f924983a9567b98879cdb"
+      },
+      "control/stage/m2c_one_box.py": {
+        "bytes": 16591,
+        "sha256": "98a250803e7dd3be51de9495db5e87e9c65d1e1a92594a1b11a68d3c527fc8f6"
+      },
+      "control/stage/m2c_shared_face_map.py": {
+        "bytes": 6623,
+        "sha256": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9"
+      },
+      "control/stage/m2c_shared_face_spatial.py": {
+        "bytes": 10632,
+        "sha256": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741"
+      },
+      "control/stage/one_box.py": {
+        "bytes": 5840,
+        "sha256": "ab5c8b92238fa5ecfc2a11e367e53a14ec652e5ac53dad267cf2635da88c3982"
+      },
+      "control/stage/reana.yaml": {
+        "bytes": 1321,
+        "sha256": "d1dcf48080aa30b02904a2c55c1812d556bdd8d2b1775391a1ebc89bfb5c7a60"
+      },
+      "control/stage/restore.py": {
+        "bytes": 577,
+        "sha256": "78fe94688dd46d450b0752f7167710fef6eb366c4621a869d94334e3becfb538"
+      },
+      "control/stage/unpack_review.py": {
+        "bytes": 1256,
+        "sha256": "02acfb62a214a6dbb137272e3a533bb10f87aa64d678f13faba505660f7d62c5"
+      },
+      "control/terminal.json": {
+        "bytes": 203,
+        "sha256": "b70669f3d5481434b5132742d1f5ef84812cd841054f762d65e58c14f547a8a1"
+      },
+      "extension/planned.json": {
+        "bytes": 6127,
+        "sha256": "c6fac9c56e952eeb8fa4b1572cfc2e855d6730590c4085df94dc9f3c2bc0c358"
+      },
+      "extension/summary.json": {
+        "bytes": 2304,
+        "sha256": "9aef9e9d9fc2de11b13aba0ecaef2d342b55479248dd08ea440fbe56b086ea3d"
+      },
+      "plan.json": {
+        "bytes": 3971,
+        "sha256": "9d38c63696889e8e0eae0096994cffccb026dc71c99b4ffd9f1e52a5d0edf782"
+      },
+      "source/run_spline_fine_probe.py": {
+        "bytes": 3476,
+        "sha256": "9daa712e8c3dfdc39f11be8db91e158d6b22164ce573d05f5b870146a0fc3ad7"
+      },
+      "source/run_spline_pullback_probe.py": {
+        "bytes": 4850,
+        "sha256": "f4345182c842cd4fd049025a20654aa4725c596620cb96f0a828a0db0da37688"
+      },
+      "summary.json": {
+        "bytes": 4905,
+        "sha256": "32bfad42fd9d40f5be40eaaef3216c542e19427ca603b05fe028432dc8198780"
+      }
+    },
+    "name": "fixed-jittered-spline-pullback-evidence.tar.gz",
+    "sha256": "ddf0467ae9f2031d4520b65d91133a94a6b9ff65eb7ba36bb13b53a406fc8216"
+  },
+  "conservative_order": 1.6411479483757268,
+  "control": {
+    "inputs": "01d5d2ee9cd6259b991ca1bf6be9cd8b52cf519281a9e73e580de37c5da6fb5f",
+    "outputs": {
+      "manufactured.json": {
+        "bytes": 281,
+        "sha256": "ddc6c0b246e668ef52cf60e278071c62a6c726fbe47b41794cefe9eecd465a67"
+      }
+    },
+    "spec": "d1dcf48080aa30b02904a2c55c1812d556bdd8d2b1775391a1ebc89bfb5c7a60",
+    "uuid": "ec0b1c8b-e4bd-41a8-b480-57c4c7e49ea9",
+    "workflow": "openmhd-f02-spline-control-7f86e4788b77.1"
+  },
+  "diagnostic_order_gate": false,
+  "execution_utc": "2026-12-02T10:31:03.223206+00:00",
+  "f02_qualified": false,
+  "results": {
+    "16": {
+      "result": {
+        "curl_binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+        "curl_witness": {
+          "input_sha256": "fbc3ab42bbb013a49fcc76f52dc253a177b37533208e517687b8bce3122596be",
+          "output_sha256": "d75cb0b49103c2679bef842efd155dc0f34f1f32e163ebe8ed98cabcee9d589b",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": [
+            "ready inf",
+            "at 1.00000000000000000e0 inf",
+            "finished 1 1.00000000000000000e0"
+          ]
+        },
+        "geometry_input_sha256": "5770e39e46bd8703fb04f4be9f185e6ce176c42409a6d4782400bce51fef5dd1",
+        "magnetic_l1": [
+          5.215226261483547e-05,
+          5.215240682772337e-05
+        ],
+        "maximum_range_excursion": 3.150707785104346e-06,
+        "mean_b": [
+          -1.2205737572493786e-20,
+          -4.077888540477404e-21,
+          1.0354384476003739e-20
+        ],
+        "n": 16,
+        "original": "ee1f8b2d-c4a5-4a67-8420-838bb0cba210",
+        "original_magnetic_l1": [
+          0.00013381767364034744,
+          0.0001338178167574582
+        ],
+        "original_potential_l1": 8.525836998214392e-06,
+        "output_sha256": "fd0ad5ee0818bf5422addfcf14cef775bb31044843d81833e0ac332bdbd27430",
+        "potential_l1": 7.295559364626228e-08,
+        "pullback_partition_residual": 4.440892098500626e-16,
+        "schema": "openmhd-f02-fixed-jittered-spline-pullback-v1",
+        "solve": {
+          "iterations": 16,
+          "maximum_partition_residual": 4.440892098500626e-16,
+          "residual": 1.1453376224865308e-15,
+          "residual_limit": 3.255516578718711e-15
+        }
+      },
+      "workflow": {
+        "inputs": "76822b81f80dd855e7c9e61cdb169af5982a06d27f1529d82830fc2f00be916c",
+        "outputs": {
+          "characteristic.json": {
+            "bytes": 1318,
+            "sha256": "1c1eae23c9d075b010edd33f6d1b215081f7a5ee6842bc1fcee27e3ac4a1618c"
+          },
+          "field.npz": {
+            "bytes": 170121,
+            "sha256": "fd0ad5ee0818bf5422addfcf14cef775bb31044843d81833e0ac332bdbd27430"
+          }
+        },
+        "spec": "eefba8675131432c479a929788cea943fa1961fad19d9089c76a3428e23cbc5c",
+        "uuid": "01575a70-0675-4697-a8c0-39010274a393",
+        "workflow": "openmhd-f02-fixed-spline-fc5eb00620d1.1"
+      }
+    },
+    "32": {
+      "result": {
+        "curl_binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+        "curl_witness": {
+          "input_sha256": "b1fe181791190748f7b2f04536b0f54f899ae5c0d7562c043c2d57785db76c05",
+          "output_sha256": "1c0a82ccfe765f9796feeb906cf296656fac8f067af86937952f512821037126",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": [
+            "ready inf",
+            "at 1.00000000000000000e0 inf",
+            "finished 1 1.00000000000000000e0"
+          ]
+        },
+        "geometry_input_sha256": "d32882a24aff95da8741f5aef8dbf169c73c555295966d816415a958129b8626",
+        "magnetic_l1": [
+          1.0101193512670393e-05,
+          1.0101258752282223e-05
+        ],
+        "maximum_range_excursion": 3.3685873981159457e-06,
+        "mean_b": [
+          -3.426249182996693e-22,
+          -6.964904058412559e-20,
+          -3.990114487800069e-20
+        ],
+        "n": 32,
+        "original": "b62aea75-ec33-4cc7-a194-b477b0218314",
+        "original_magnetic_l1": [
+          3.943040145140085e-05,
+          3.943046518105621e-05
+        ],
+        "original_potential_l1": 1.3305573463800271e-06,
+        "output_sha256": "ff0bc19a6b03640c1e14b72da3a702c01c2abb63c5d34a52f32d660cd892e928",
+        "potential_l1": 2.4133545477886153e-09,
+        "pullback_partition_residual": 4.440892098500626e-16,
+        "schema": "openmhd-f02-fixed-jittered-spline-pullback-v1",
+        "solve": {
+          "iterations": 18,
+          "maximum_partition_residual": 4.440892098500626e-16,
+          "residual": 1.8655595731414953e-15,
+          "residual_limit": 3.782951026324147e-15
+        }
+      },
+      "workflow": {
+        "inputs": "1d225c0da8f271db345b9c9e6da0a94a8e9ee70530a265314ef4c372566fcd2f",
+        "outputs": {
+          "characteristic.json": {
+            "bytes": 1321,
+            "sha256": "9116bb2e112d3e8e286fa93de6f383fdc1f2c631a09e2d6ab7e6f13f7b80c21a"
+          },
+          "field.npz": {
+            "bytes": 1366334,
+            "sha256": "ff0bc19a6b03640c1e14b72da3a702c01c2abb63c5d34a52f32d660cd892e928"
+          }
+        },
+        "spec": "b79e2287758d50d1840927f3573017ec1614cce911cb502e3cf2b12e1da13be5",
+        "uuid": "deaa863a-d994-472c-86b2-483f218b25a0",
+        "workflow": "openmhd-f02-fixed-spline-fine-f44446f9119e.1"
+      }
+    },
+    "8": {
+      "result": {
+        "curl_binary": "6010de0ab3c6448d7f19b1203465a2df2803f673d8bb393ea1fdee810fd6a279",
+        "curl_witness": {
+          "input_sha256": "f4830ce0b268031cacf83e6db47a7f4d18ce64eb7961913b8e622e48162df5a6",
+          "output_sha256": "457cc035c0d037930dcc915026a70ccbd631cf7b5a9288f530e1cd360f16893f",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": [
+            "ready inf",
+            "at 1.00000000000000000e0 inf",
+            "finished 1 1.00000000000000000e0"
+          ]
+        },
+        "geometry_input_sha256": "bfc920da08f283150be7d91b948b3f1ac8e1b75d19503f9e7369150928a8531f",
+        "magnetic_l1": [
+          9.827544423440348e-05,
+          9.827577279453793e-05
+        ],
+        "maximum_range_excursion": 3.719100086133422e-05,
+        "mean_b": [
+          -5.194694246833014e-22,
+          1.1315830779725419e-21,
+          -6.002022524684769e-21
+        ],
+        "n": 8,
+        "original": "d2582349-aeec-47a7-99bd-9778453554d3",
+        "original_magnetic_l1": [
+          0.00010913266132457077,
+          0.00010913300299833796
+        ],
+        "original_potential_l1": 1.1251010656929847e-05,
+        "output_sha256": "5abcb7ab05b1cc265f3c41848a4dfd621bc49e7241bbc27b77591e59649f1987",
+        "potential_l1": 1.2223838203924605e-06,
+        "pullback_partition_residual": 4.440892098500626e-16,
+        "schema": "openmhd-f02-fixed-jittered-spline-pullback-v1",
+        "solve": {
+          "iterations": 15,
+          "maximum_partition_residual": 4.440892098500626e-16,
+          "residual": 6.538491146851131e-16,
+          "residual_limit": 1.381772658000429e-15
+        }
+      },
+      "workflow": {
+        "inputs": "8283c1abf5030f28a6973f3d5a0c40669c67def055768908e72bc59ab72beb02",
+        "outputs": {
+          "characteristic.json": {
+            "bytes": 1318,
+            "sha256": "d0ba36615173cfb91a78063eb96080f2c1abd840defebddd7e28354a7d2a299d"
+          },
+          "field.npz": {
+            "bytes": 21538,
+            "sha256": "5abcb7ab05b1cc265f3c41848a4dfd621bc49e7241bbc27b77591e59649f1987"
+          }
+        },
+        "spec": "f82f55f6339bc526bdbda48622dd34ccecda405df88865d31161cc93968417aa",
+        "uuid": "e686df45-2f3c-4e04-8756-b4e19618a7e6",
+        "workflow": "openmhd-f02-fixed-spline-01dd05e08bfc.1"
+      }
+    }
+  }
+}

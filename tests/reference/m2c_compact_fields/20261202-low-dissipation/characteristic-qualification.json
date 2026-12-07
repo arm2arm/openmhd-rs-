@@ -1,0 +1,61 @@
+{
+  "campaign": "characteristic-campaign-c3887037aa-c3887037aa",
+  "carried_same_identity_cases": 14,
+  "closed_cases": 144,
+  "f01": {
+    "bytes": 49655,
+    "sha256": "6b068bb801c9af1ca881673bd50a7d8b20eb2707a23e1902963d02f924ba4b07"
+  },
+  "f02_qualified": true,
+  "lower_sphere_order": [
+    3.0077881648598117,
+    3.183146350830444
+  ],
+  "m2c_qualified": false,
+  "newly_executed_cases": 130,
+  "observed": {
+    "ladders/summary.json": {
+      "bytes": 410402,
+      "sha256": "6b6cb16b7f6b445e5319ebe8f62c3e86ea2cfc03e3db68b483f53020dceecce7"
+    },
+    "physical.json": {
+      "bytes": 1336857,
+      "sha256": "567cfdc5d55f2fc2374de7b28db88a3b654f2e99d3d5bb75abd690803e1602ad"
+    },
+    "plan.json": {
+      "bytes": 546847,
+      "sha256": "64e020b780dc0d0362b57f887ba27a2675acbfe8201e0ba4a03f3f200540612c"
+    },
+    "reviews/summary.json": {
+      "bytes": 1070182,
+      "sha256": "916648f1d46b6555d3602fcf570f579fa6fcba8872090882f1fe351affb2de5c"
+    }
+  },
+  "passing_ladders": 48,
+  "qualification": "openmhd-f02-periodic-kinematic-characteristic-v1",
+  "schema": "openmhd-f02-characteristic-qualification-v1",
+  "scope": "periodic prescribed kinematic characteristic transport",
+  "source": {
+    "benchmark": "F02",
+    "binary_sha256": "103c3fd4820f47e189d487f49f2156b3bfee54081560e7dcb20ce57b0a0b40ac",
+    "build_uuid": "e7bf909d-7b47-47dc-a785-2b2b6b2eccca",
+    "driver_source": "c3887037aa0369abea82a084f0c7e14d19ca580c",
+    "review_source": "c3887037aa0369abea82a084f0c7e14d19ca580c",
+    "source": "c3887037aa0369abea82a084f0c7e14d19ca580c",
+    "threads": 2,
+    "transport": "openmhd-f02-characteristic-cellwise-v1"
+  },
+  "sphere_families": 12,
+  "strict_tube_decreases": 72,
+  "tube_families": 36,
+  "verified_archive": {
+    "bytes": 850624,
+    "name": "characteristic-campaign-evidence.tar.gz",
+    "sha256": "973195a2e2d10b7eb10256d984259bd862711488a5791b280151e0a2d0ae66bf"
+  },
+  "verified_report": {
+    "bytes": 652506,
+    "name": "characteristic-campaign-results.json",
+    "sha256": "1349a267c3879f81b0e8240f3613799381eea5733f9e2df395bdc92bef14d413"
+  }
+}

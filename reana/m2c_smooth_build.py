@@ -7,7 +7,8 @@ from remote import OUTPUT, RUNTIME, SOURCE, WORK, environment, extract, sha, ver
 
 
 def main(package="mhd-vector-pot", example="m2c-smooth-step", integration="m2c_coupled",
-         unit_prefix="moving3::", output_dir="smooth", related_packages=(), additional_suites=(), features=()):
+         unit_prefix="moving3::", output_dir="smooth", related_packages=(), additional_suites=(), features=(),
+         example_tests=False):
     snapshot = json.loads((WORK / "snapshot.json").read_bytes())
     verify_source(snapshot)
     vendor = RUNTIME / "vendor"
@@ -26,6 +27,7 @@ def main(package="mhd-vector-pot", example="m2c-smooth-step", integration="m2c_c
     packages = (package, *related_packages)
     suites = (integration, *additional_suites)
     feature_args = ["--features", ",".join(features)] if features else []
+    example_test_args = ["--example", example] if example_tests else []
     commands = [
         ["cargo", "fmt", "--all", "--", "--check"],
         ["cargo", "clippy", "--workspace", "--all-targets", "--all-features", "--locked",
@@ -34,10 +36,13 @@ def main(package="mhd-vector-pot", example="m2c-smooth-step", integration="m2c_c
          *feature_args, "--example", example, "--message-format=json"],
         ["cargo", "test", "--release", "--locked", "--offline",
          *[arg for name in packages for arg in ("-p", name)], "--lib",
-         *[arg for suite in suites for arg in ("--test", suite)], *feature_args,
+         *[arg for suite in suites for arg in ("--test", suite)], *example_test_args, *feature_args,
          "--no-run", "--message-format=json"],
     ]
     expected = {example, *suites, *(name.replace("-", "_") for name in packages)}
+    example_test_program = example + "-tests"
+    if example_tests:
+        expected.add(example_test_program)
     def save():
         (out / "build.json").write_text(json.dumps(report, indent=2) + "\n")
     for i, cmd in enumerate(commands):
@@ -56,6 +61,10 @@ def main(package="mhd-vector-pot", example="m2c-smooth-step", integration="m2c_c
                 if msg.get("reason") != "compiler-artifact" or not msg.get("executable"):
                     continue
                 program = msg["target"]["name"]
+                if i == 3 and program == example and example_tests:
+                    if msg["profile"]["test"] is not True:
+                        continue
+                    program = example_test_program
                 if program not in expected:
                     continue
                 binary = Path(msg["executable"])
@@ -63,7 +72,7 @@ def main(package="mhd-vector-pot", example="m2c-smooth-step", integration="m2c_c
                 if i == 3:
                     listing = subprocess.check_output([binary, "--list", "--format", "terse"], text=True)
                     selectors = [s[:-6] for s in listing.splitlines() if s.endswith(": test")
-                                 and (program in suites or s.startswith(unit_prefix))]
+                                 and (program in suites or program == example_test_program or s.startswith(unit_prefix))]
                     if not selectors:
                         raise ValueError("missing test selectors")
                 stripped = out / program
@@ -87,6 +96,9 @@ if __name__ == "__main__":
     kind.add_argument("--curl-profiles", action="store_true")
     kind.add_argument("--compact-curl-profiles", action="store_true")
     kind.add_argument("--cubic-curl-profiles", action="store_true")
+    kind.add_argument("--characteristic-transport", action="store_true")
+    kind.add_argument("--c01-smooth", action="store_true")
+    kind.add_argument("--c01-smooth-cfl", action="store_true")
     kind.add_argument("--kinetic-circuit", action="store_true")
     kind.add_argument("--kinetic-planes", action="store_true")
     kind.add_argument("--kinetic-vertex", action="store_true")
@@ -110,6 +122,13 @@ if __name__ == "__main__":
         main(example="m2c-curl-profiles", integration="m2c_shared_motion", related_packages=("moving-mesh",),
              unit_prefix=("moving3::", "operators3::cubic_face::", "three_d::operator_mesh::metric::",
                           "three_d::fit::rate::"))
+    elif args.characteristic_transport:
+        main(example="m2c-characteristic-box",
+             unit_prefix=("moving3::characteristic::", "operators3::cubic_face_curl::"))
+    elif args.c01_smooth:
+        main(example="m2c-c01-smooth")
+    elif args.c01_smooth_cfl:
+        main(example="m2c-c01-smooth", example_tests=True)
     elif args.oblique_wave_indexed_geometry:
         main(example="m2c-alfven", features=("moving-mesh/large-geometry-budget",),
              related_packages=("moving-mesh",), unit_prefix=("moving3::", "three_d::"),

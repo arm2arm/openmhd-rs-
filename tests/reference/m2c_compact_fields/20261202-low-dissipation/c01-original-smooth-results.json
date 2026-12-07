@@ -1,0 +1,482 @@
+{
+  "archive": {
+    "bytes": 3284555,
+    "members": {
+      "physical.json": {
+        "bytes": 13087,
+        "sha256": "b5643d41416906dc9cabbb8b5aa9b1e43b0a037841fda190181bae78ed8e6eef"
+      },
+      "plan.json": {
+        "bytes": 6788,
+        "sha256": "8f37c037b4300f7ceaf35ecbb9cf9bd8482a98e2ce13189f19f6c3d78a7d093f"
+      },
+      "release-prerequisites.json": {
+        "bytes": 1426,
+        "sha256": "2dedf8aae0d61d51f281f7e1ca357954323a3eddc10fd4dc830d65b5ed279e72"
+      },
+      "reviews/smooth-n4-s40/planned.json": {
+        "bytes": 1768,
+        "sha256": "f9cfe8b2ca60243f7601d7025ba64f05a0ae39f6e3d9b62e8717a9339108b14f"
+      },
+      "reviews/smooth-n4-s40/stage/job.json": {
+        "bytes": 1380,
+        "sha256": "319fe35c84eea62e236c146738fc880c17e6e966ca4d52cdcb819ecfa8cc6759"
+      },
+      "reviews/smooth-n4-s40/state/inputs.json": {
+        "bytes": 2422,
+        "sha256": "a5ddd7144df08247d947b5885f0635b34a8cf0dfa89420ad4f5f122254083594"
+      },
+      "reviews/smooth-n4-s40/state/outputs/review.json": {
+        "bytes": 3557,
+        "sha256": "29edc71e2ff0b3246a2a7c2e3e353061a0569f7b751d1df47f4babb8bb8be261"
+      },
+      "reviews/smooth-n4-s40/state/result.json": {
+        "bytes": 425,
+        "sha256": "48e8502c988f2d13fd7215bdbb0cdba254346bfeec6bb233ae8763a122ab0adc"
+      },
+      "reviews/smooth-n4-s40/state/terminal.json": {
+        "bytes": 211,
+        "sha256": "23cc385640237619811d51956c6ee529534d46f4c45a6400b7de5f3abfcbd0a8"
+      },
+      "reviews/summary.json": {
+        "bytes": 6651,
+        "sha256": "6fb9292ad619a8b865b0c27f2f30e1c6718ed245d5d8616a07978776912e9acb"
+      },
+      "smooth-n4-s10/planned.json": {
+        "bytes": 876,
+        "sha256": "f33a3afa18ddb528ce393f882a09340c80e880efe4a7aa987cf514151f5a1a1a"
+      },
+      "smooth-n4-s10/stage/case.json": {
+        "bytes": 390,
+        "sha256": "959bb8f02b4ec76014db2446ade1b4843c781f96ac24cb5856caf54184f22366"
+      },
+      "smooth-n4-s10/stage/reana.yaml": {
+        "bytes": 815,
+        "sha256": "27efa063a9a1deb08769c461eb2fa7647cd68c474c203477aa2841c71b633190"
+      },
+      "smooth-n4-s10/state/inputs.json": {
+        "bytes": 589,
+        "sha256": "c19f2b73d38ced0e621d743653818e4942a97765d319fc8f5bac6e2d0b05f56c"
+      },
+      "smooth-n4-s10/state/native.gz": {
+        "bytes": 1186,
+        "sha256": "ae14d93528f862bc3b0172fc10b0770af18094230edd867071771b0f6949ab4a"
+      },
+      "smooth-n4-s10/state/outputs/result.json": {
+        "bytes": 971,
+        "sha256": "a7aa099d256c25ee2bc80e34d80fb73a628732e3a752f77c59e65b615d1e46b8"
+      },
+      "smooth-n4-s10/state/outputs/stderr.txt": {
+        "bytes": 32,
+        "sha256": "0b46884c492e51e06e01a36fbf1d2973adeb0e8c735411787bbe8843a64778b6"
+      },
+      "smooth-n4-s10/state/result.json": {
+        "bytes": 546,
+        "sha256": "31e9c5ff240aebe34cbdd15c44342127a0416f3337fdab53297060ba60fdc85d"
+      },
+      "smooth-n4-s10/state/terminal.json": {
+        "bytes": 197,
+        "sha256": "ec153b2ac3000145914f50b0c425b8785e5ba529835469302c5cbf3c6d63182e"
+      },
+      "smooth-n4-s20/planned.json": {
+        "bytes": 876,
+        "sha256": "5bfc7f9a497d7874cea10b25cc9c87adb61d6d274a54596d06d949b4dfe498c3"
+      },
+      "smooth-n4-s20/stage/case.json": {
+        "bytes": 390,
+        "sha256": "8d3c0a4368791b2fe546a64a3e77524b053a0198876411d150e59ca6bb691902"
+      },
+      "smooth-n4-s20/stage/reana.yaml": {
+        "bytes": 815,
+        "sha256": "27efa063a9a1deb08769c461eb2fa7647cd68c474c203477aa2841c71b633190"
+      },
+      "smooth-n4-s20/state/inputs.json": {
+        "bytes": 589,
+        "sha256": "594fec12a0311fab8e6b68d8c28978bf7cd79731369536ac4646cdd6eb024343"
+      },
+      "smooth-n4-s20/state/native.gz": {
+        "bytes": 1186,
+        "sha256": "2ea15ff19339e83f1ffa84105f8ee10d8b449c2b3d941628732923829e1fb1ac"
+      },
+      "smooth-n4-s20/state/outputs/result.json": {
+        "bytes": 971,
+        "sha256": "5987f99d58da2ebf9ffd64781fe85fcee4860b76957fafe51facfbd176a33cee"
+      },
+      "smooth-n4-s20/state/outputs/stderr.txt": {
+        "bytes": 32,
+        "sha256": "0b46884c492e51e06e01a36fbf1d2973adeb0e8c735411787bbe8843a64778b6"
+      },
+      "smooth-n4-s20/state/result.json": {
+        "bytes": 546,
+        "sha256": "0664befe33ee4a74a2fe35df4c6aa0bfec022d45740f812e12efd5c479323674"
+      },
+      "smooth-n4-s20/state/terminal.json": {
+        "bytes": 197,
+        "sha256": "cf8e4c7e8caeb694917ac672aa7f1f78ec3c78474cfd3cc61a2d992c51520e7c"
+      },
+      "smooth-n4-s40/planned.json": {
+        "bytes": 876,
+        "sha256": "caba19ff648ad732603ee3782184630044b8106abcd7c5eb8ec3ba3544c71ded"
+      },
+      "smooth-n4-s40/stage/case.json": {
+        "bytes": 390,
+        "sha256": "4299da899e8c4905285914f3282287847518bdca8eb074b79b50f8d398db4d85"
+      },
+      "smooth-n4-s40/stage/reana.yaml": {
+        "bytes": 815,
+        "sha256": "27efa063a9a1deb08769c461eb2fa7647cd68c474c203477aa2841c71b633190"
+      },
+      "smooth-n4-s40/state/inputs.json": {
+        "bytes": 589,
+        "sha256": "e73419c3b5b9d6236c2e84cec4b64494633e6dc5104df84fab42125a62c4cfdd"
+      },
+      "smooth-n4-s40/state/native.gz": {
+        "bytes": 3276000,
+        "sha256": "fa48a1fbf69c102419437cf0781bf910ba3b88cab2011611f1d34da14fbe50d4"
+      },
+      "smooth-n4-s40/state/outputs/result.json": {
+        "bytes": 1638,
+        "sha256": "24d9d73c329c185880c2c1fe28a2b916727dfd63cb3b7974d8c72330c3af89c9"
+      },
+      "smooth-n4-s40/state/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "smooth-n4-s40/state/result.json": {
+        "bytes": 546,
+        "sha256": "feda972fc94d6b720377bf8432db3fa19ff7e3e5bc9263f91174e521068dbb35"
+      },
+      "smooth-n4-s40/state/terminal.json": {
+        "bytes": 197,
+        "sha256": "a82c4e51bed55b0bf68744f7a216fa87a28272ae0797d70bd7f31fcf2c0e8e02"
+      },
+      "smooth-n8-s10/planned.json": {
+        "bytes": 876,
+        "sha256": "b88d35b22ecabfc3f8c9506d42f69dc96b9fd0e3e7b906675df8f43e788f997b"
+      },
+      "smooth-n8-s10/stage/case.json": {
+        "bytes": 390,
+        "sha256": "4b688d377e616e5e32f2cbbb066b46272ff99b8f631603d886b16f20062dfe0b"
+      },
+      "smooth-n8-s10/stage/reana.yaml": {
+        "bytes": 815,
+        "sha256": "27efa063a9a1deb08769c461eb2fa7647cd68c474c203477aa2841c71b633190"
+      },
+      "smooth-n8-s10/state/inputs.json": {
+        "bytes": 589,
+        "sha256": "494db4c0b5d256110f9d861153e755f48f75fcb0e51f11cf113d8baee209be0b"
+      },
+      "smooth-n8-s10/state/native.gz": {
+        "bytes": 4880,
+        "sha256": "fde13cd151ae2625f973a703de629756808ff0ee01735682251eb7ebe574d564"
+      },
+      "smooth-n8-s10/state/outputs/result.json": {
+        "bytes": 973,
+        "sha256": "b4c65f5b52251b377f072c0d36f1af4b8f37e94cd796ad874c7401479998f244"
+      },
+      "smooth-n8-s10/state/outputs/stderr.txt": {
+        "bytes": 32,
+        "sha256": "0b46884c492e51e06e01a36fbf1d2973adeb0e8c735411787bbe8843a64778b6"
+      },
+      "smooth-n8-s10/state/result.json": {
+        "bytes": 546,
+        "sha256": "1044b346a17fa9b1ca3047b9fde4b03321eb80a55101fd7f4dfb72b56e1ffa6c"
+      },
+      "smooth-n8-s10/state/terminal.json": {
+        "bytes": 197,
+        "sha256": "4e7d9a9b2af9f7ec831fa5522062d5ee443b542e173fcb3fa621f5ac7defaea4"
+      },
+      "smooth-n8-s20/planned.json": {
+        "bytes": 876,
+        "sha256": "1df6af3be3577d5a152e45420e84dfc597ed834257201b84342804b3d47c3f1d"
+      },
+      "smooth-n8-s20/stage/case.json": {
+        "bytes": 390,
+        "sha256": "8f49faf5e19a20104a1878fd922e329b36822bc15ade731e5f6f4308497778e9"
+      },
+      "smooth-n8-s20/stage/reana.yaml": {
+        "bytes": 815,
+        "sha256": "27efa063a9a1deb08769c461eb2fa7647cd68c474c203477aa2841c71b633190"
+      },
+      "smooth-n8-s20/state/inputs.json": {
+        "bytes": 589,
+        "sha256": "cec6e31d897fb9cb850b6c7abe06276b6992f3d974fdaa9f778219cc86cb8619"
+      },
+      "smooth-n8-s20/state/native.gz": {
+        "bytes": 4881,
+        "sha256": "28f9952c6cea75cd276e94373ac0a402058d57265db87eaab8329fa7a225a0af"
+      },
+      "smooth-n8-s20/state/outputs/result.json": {
+        "bytes": 973,
+        "sha256": "883d583ce69b355fefce6c947ad73e237aca5f63f498fc59d495072690f57470"
+      },
+      "smooth-n8-s20/state/outputs/stderr.txt": {
+        "bytes": 32,
+        "sha256": "0b46884c492e51e06e01a36fbf1d2973adeb0e8c735411787bbe8843a64778b6"
+      },
+      "smooth-n8-s20/state/result.json": {
+        "bytes": 546,
+        "sha256": "0f57d3d6f39bc9e8344dd58913d0cc134f944824eb1a67a50cb40dcfd37df765"
+      },
+      "smooth-n8-s20/state/terminal.json": {
+        "bytes": 197,
+        "sha256": "22eb9663449c7751fd3be50b8270ba47594ec4e1ebf287f62925ecba963f0603"
+      },
+      "smooth-n8-s40/planned.json": {
+        "bytes": 876,
+        "sha256": "f1ed7d4a9f7f46c62c4a8ce244d5c760b6f29d7705d01ac12c36b6b50bede032"
+      },
+      "smooth-n8-s40/stage/case.json": {
+        "bytes": 390,
+        "sha256": "10df5b731285ef77db39295978e352b55912ba399a0f6ba566e9528f2fd2bc1b"
+      },
+      "smooth-n8-s40/stage/reana.yaml": {
+        "bytes": 815,
+        "sha256": "27efa063a9a1deb08769c461eb2fa7647cd68c474c203477aa2841c71b633190"
+      },
+      "smooth-n8-s40/state/inputs.json": {
+        "bytes": 589,
+        "sha256": "1fdcbf88022990a43d453a030ae3667b6cab4c582153ad291f2640a29069cf64"
+      },
+      "smooth-n8-s40/state/native.gz": {
+        "bytes": 4880,
+        "sha256": "6815361f337f6b78308c425ac654199a99624b2fc81996d920a2a25a46391495"
+      },
+      "smooth-n8-s40/state/outputs/result.json": {
+        "bytes": 973,
+        "sha256": "c843eed4cdf02880112c33393612570c81094352e7abf50a7657a7c47ea85f30"
+      },
+      "smooth-n8-s40/state/outputs/stderr.txt": {
+        "bytes": 32,
+        "sha256": "0b46884c492e51e06e01a36fbf1d2973adeb0e8c735411787bbe8843a64778b6"
+      },
+      "smooth-n8-s40/state/result.json": {
+        "bytes": 546,
+        "sha256": "b6868f8d5a9f0a4a75d1946f3760ffb1ab0c797d7983be87d4cccf2185821bf3"
+      },
+      "smooth-n8-s40/state/terminal.json": {
+        "bytes": 197,
+        "sha256": "c76d6b225a1c02cfe0379c3e8920d39d4a88ba3159eec076337e65c7207718a5"
+      }
+    },
+    "name": "c01-original-smooth-evidence.tar.gz",
+    "sha256": "70c0c8a1ff88ab9539a66a744d0ac97520ca3695a94a71e36df01fb3c6e42bad"
+  },
+  "build": "bcf11b14-ebbe-44fd-91f9-e0e11168337c",
+  "c01_qualified": false,
+  "first_step_cfl_refusals": 5,
+  "original_completed_review": {
+    "build": "bcf11b14-ebbe-44fd-91f9-e0e11168337c",
+    "end": 0.1,
+    "final_divergence": {
+      "cell_ls": {
+        "max_abs": 1.5891589348431848e-16,
+        "rms": 4.992594430523544e-17
+      },
+      "face_limited": {
+        "max_abs": 6.123151820868471e-16,
+        "rms": 1.5779903551838345e-16
+      },
+      "face_mean": {
+        "max_abs": 3.385221261594763e-16,
+        "rms": 1.380669382600567e-16
+      }
+    },
+    "max_gauge_error": 5.204170427930421e-18,
+    "max_origin_error": 1.3149203947904198e-15,
+    "max_relative_volume_error": 1.6116675938183106e-14,
+    "max_scaled_analytic_face_flux_error": 1.609823385706477e-14,
+    "max_scaled_cell_reconstruction_error": 1.9467373562636383e-16,
+    "max_scaled_face_exchange_error": 2.6986488988867445e-28,
+    "min_volume": 0.00938558578491212,
+    "n": 4,
+    "native": "479af7aa-6d3b-4bf6-9764-b255a67f2b4f",
+    "passed": true,
+    "raw": "8fc9a51e1d103d22483b259f5cabf28110c203ade8c011fb3a2a5cd303cab4bf",
+    "scaled_face_mean_divergence_replay_error": 1.4896838656968653e-16,
+    "schema": "m2c-c01-smooth-review-v1",
+    "source": "6cc1ee1285104e26a2aa37a117058488e199de96",
+    "stages": {
+      "corrector": {
+        "gas_budget": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.2947207284258386e-16
+        ],
+        "maxima": {
+          "density": {
+            "owner": "00000000004330310000000000000000",
+            "scaled": 9.992007221626409e-15,
+            "tick": 7
+          },
+          "field": {
+            "owner": "00000000004330310000000000000000",
+            "scaled": 2.9671958436108745e-16,
+            "tick": 26
+          },
+          "induction_target": {
+            "owner": "00000000004330310000000000000000",
+            "scaled": 1.275894212752676e-14,
+            "tick": 7
+          },
+          "phi": {
+            "owner": "00000000004330310000000000000006",
+            "scaled": 4.7467684582714275e-19,
+            "tick": 40
+          },
+          "potential": {
+            "owner": "00000000004330310000000000000011",
+            "scaled": 6.1628270434582e-17,
+            "tick": 40
+          },
+          "pressure": {
+            "owner": "00000000004330310000000000000000",
+            "scaled": 1.021405182655144e-14,
+            "tick": 7
+          },
+          "velocity": {
+            "owner": "00000000004330310000000000000010",
+            "scaled": 3.5967845179299223e-16,
+            "tick": 29
+          }
+        },
+        "min_density": 0.9999999999999938,
+        "min_pressure": 0.9999999999999927,
+        "owners_checked": 2560,
+        "visits": 40
+      },
+      "initial": {
+        "gas_budget": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "maxima": {
+          "density": {
+            "owner": "00000000004330310000000000000000",
+            "scaled": 0.0,
+            "tick": 0
+          },
+          "field": {
+            "owner": "00000000004330310000000000000000",
+            "scaled": 0.0,
+            "tick": 0
+          },
+          "phi": {
+            "owner": "00000000004330310000000000000000",
+            "scaled": 0.0,
+            "tick": 0
+          },
+          "potential": {
+            "owner": "00000000004330310000000000000000",
+            "scaled": 0.0,
+            "tick": 0
+          },
+          "pressure": {
+            "owner": "00000000004330310000000000000001",
+            "scaled": 2.220446049250313e-16,
+            "tick": 0
+          },
+          "velocity": {
+            "owner": "00000000004330310000000000000001",
+            "scaled": 2.9973204316082684e-17,
+            "tick": 0
+          }
+        },
+        "min_density": 1.0,
+        "min_pressure": 0.9999999999999998,
+        "owners_checked": 64,
+        "visits": 1
+      },
+      "predictor": {
+        "gas_budget": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.2947207284258386e-16
+        ],
+        "maxima": {
+          "density": {
+            "owner": "00000000004330310000000000000000",
+            "scaled": 1.021405182655144e-14,
+            "tick": 7
+          },
+          "field": {
+            "owner": "00000000004330310000000000000000",
+            "scaled": 2.9671958436108745e-16,
+            "tick": 26
+          },
+          "induction_target": {
+            "owner": "00000000004330310000000000000000",
+            "scaled": 1.2907301919707303e-14,
+            "tick": 7
+          },
+          "phi": {
+            "owner": "00000000004330310000000000000006",
+            "scaled": 4.743127680315279e-19,
+            "tick": 40
+          },
+          "potential": {
+            "owner": "00000000004330310000000000000011",
+            "scaled": 6.373357424976804e-17,
+            "tick": 38
+          },
+          "pressure": {
+            "owner": "00000000004330310000000000000000",
+            "scaled": 1.0436096431476471e-14,
+            "tick": 7
+          },
+          "velocity": {
+            "owner": "00000000004330310000000000000010",
+            "scaled": 4.196248604251576e-16,
+            "tick": 32
+          }
+        },
+        "min_density": 0.9999999999999936,
+        "min_pressure": 0.9999999999999926,
+        "owners_checked": 2560,
+        "visits": 40
+      }
+    },
+    "steps": 40
+  },
+  "schema": "openmhd-c01-original-smooth-disposition-v1",
+  "source": "6cc1ee1285104e26a2aa37a117058488e199de96",
+  "workflows": {
+    "smooth-n4-s10": {
+      "accepted_intervals": 0,
+      "returncode": 1,
+      "workflow": "aeced32e-2903-4866-a072-09f65ddb6655"
+    },
+    "smooth-n4-s20": {
+      "accepted_intervals": 0,
+      "returncode": 1,
+      "workflow": "db9dcb30-7ce1-44da-b6de-df8a5fd6a1e6"
+    },
+    "smooth-n4-s40": {
+      "accepted_intervals": 40,
+      "returncode": 0,
+      "workflow": "479af7aa-6d3b-4bf6-9764-b255a67f2b4f"
+    },
+    "smooth-n8-s10": {
+      "accepted_intervals": 0,
+      "returncode": 1,
+      "workflow": "61b5c686-0e40-4576-b758-76519bf4bd62"
+    },
+    "smooth-n8-s20": {
+      "accepted_intervals": 0,
+      "returncode": 1,
+      "workflow": "3650c44b-54b2-4c91-bd33-e20dae7c5cfc"
+    },
+    "smooth-n8-s40": {
+      "accepted_intervals": 0,
+      "returncode": 1,
+      "workflow": "39333208-fc25-4de2-aa7c-d6652c62131a"
+    }
+  }
+}
