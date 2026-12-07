@@ -71,9 +71,9 @@ has not yet been run on the four fixed families at all four resolutions.
 
 | Purpose | Location | Jobs | Expected native time |
 | --- | --- | --- | --- |
-| C02 jittered rigid travelling, 64³ full period | Newton, `/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-rigid-jitter64-averaged-period-20261207/travelling` | seed 1427 passed; segment 1 is job 1428 and each segment submits the next | 119.6 h estimate, 38 steps per segment |
+| C02 jittered rigid travelling, 64³ full period | Newton, `c02-rigid-jitter64-averaged-period-20261207/travelling` in the project scratch root | seed 1427 passed; segment 1 is job 1428 and each segment submits the next | 119.6 h estimate, 38 steps per segment |
 | C02 jittered rigid standing, 64³ full period | same root, `standing` | seed 1430 passed; segment 1 is job 1431 | 146.5 h estimate, 31 steps per segment |
-| B01 deforming 8³, windows 29–30 of 128 | Newton, `/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/b01-rounded-chart-window10-20261206` | 1413, 1419–1421, with dependent comparisons 1414 and 1422 | about 1–2.5 h per window |
+| B01 deforming 8³, windows 29–30 of 128 | Newton, `b01-rounded-chart-window10-20261206` in the same root | 1413, 1419–1421, with dependent comparisons 1414 and 1422 | about 1–2.5 h per window |
 
 The two 64³ chains reuse the averaged-screen executable, case and checkpoints of
 the independently reviewed two-step calibrations (jobs 1150 and 1152). Each
