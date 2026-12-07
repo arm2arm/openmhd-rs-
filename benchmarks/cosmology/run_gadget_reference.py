@@ -23,6 +23,9 @@ EXCLUDED_PARAMETERS = {
 
 
 def build_parameters(folder, settings, epochs, wall_seconds):
+    require(len(epochs) >= 2 and all(math.log(b / a) >= settings["MaxSizeTimestep"]
+                                   for a, b in zip(epochs, epochs[1:])),
+            "output spacing covers the native maximum timestep")
     source = Path("gadget_c1_box128.txt")
     values = {}
     for line in source.read_text().splitlines():

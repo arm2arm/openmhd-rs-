@@ -35,7 +35,7 @@
     "gadget-force": {"ErrTolForceAcc": 0.001, "ErrTolIntAccuracy": 0.0025, "MaxSizeTimestep": 0.0025}
   },
   "canary": {
-    "end": 0.01565,
+    "end": 0.0157,
     "ranks": 12,
     "memory_gib": 48,
     "minutes": 45,
