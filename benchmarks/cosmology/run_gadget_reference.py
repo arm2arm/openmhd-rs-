@@ -33,7 +33,7 @@ def build_parameters(folder, settings, epochs, wall_seconds):
         if parts and not line.startswith("%") and parts[0] not in EXCLUDED_PARAMETERS:
             require(len(parts) == 2 and parts[0] not in values, "unique original GADGET parameter")
             values[parts[0]] = parts[1]
-    values.update(settings, InitCondFile="../initial.hdf5", OutputDir="output",
+    values.update(settings, InitCondFile="../initial", OutputDir="output",
                   TimeMax=epochs[-1], TimeLimitCPU=wall_seconds, CpuTimeBetRestartFile=1200)
     parameters = folder / "parameters.txt"
     parameters.write_text("".join(f"{key} {value}\n" for key, value in values.items()))
