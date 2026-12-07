@@ -4,6 +4,7 @@ import argparse
 from collections import defaultdict
 from dataclasses import dataclass
 from fractions import Fraction
+from itertools import product
 import json
 import math
 from pathlib import Path
@@ -103,7 +104,8 @@ def unpack_snapshot(snapshot, n):
     lines = snapshot.splitlines()
     require(bool(lines), "nonempty Voronoi endpoint")
     header = lines[0].split()
-    require(len(header) == 5 and header[0] == b"SNAPSHOT", "same native snapshot grammar")
+    cell_words = {b"SNAPSHOT": 40, b"C03_SNAPSHOT": 29}
+    require(len(header) == 5 and header[0] in cell_words, "same native snapshot grammar")
     step, owners, faces = map(int, header[1:4])
     time = number(header[4])
     require(step >= 0 and time >= 0 and owners == n**3 and faces > 0
@@ -117,7 +119,7 @@ def unpack_snapshot(snapshot, n):
             require(owner is not None, "polygon without preceding owner")
             polygons += 1
             continue
-        require(len(fields) == 40 and fields[0] == b"CELL", "complete native cell record")
+        require(len(fields) == cell_words[header[0]] and fields[0] == b"CELL", "complete native cell record")
         owner = fields[1].decode("ascii")
         require(owner not in records, "unique persistent endpoint owner")
         point = tuple(Fraction(number(word)) for word in fields[5:8])
@@ -131,11 +133,41 @@ def unpack_snapshot(snapshot, n):
     return records, time
 
 
+def axis_overlap_table(coordinates, target_n):
+    """Fold exact midpoint intervals into periodic Cartesian target bins."""
+    left = [coordinates[-1] - 1, *coordinates[:-1]]
+    right = [*coordinates[1:], coordinates[0] + 1]
+    result = {}
+    for previous, point, following in zip(left, coordinates, right):
+        lower, upper = (previous + point) / 2, (point + following) / 2
+        pieces = defaultdict(Fraction)
+        for index in range(math.floor(lower * target_n), math.ceil(upper * target_n)):
+            a = max(lower, Fraction(index, target_n))
+            b = min(upper, Fraction(index + 1, target_n))
+            pieces[index % target_n] += b - a
+        width = upper - lower
+        require(sum(pieces.values(), Fraction(0)) == width and all(v > 0 for v in pieces.values()),
+                "exact periodic product-axis overlap closure")
+        result[point] = (width, pieces)
+    return result
+
+
+def cartesian_overlap_tables(cover, target_n):
+    # The validated distinct n^3 generators exhaust the product if each
+    # axis has exactly n coordinates. Squared distance separates by axis,
+    # so the Voronoi cells are the products of the midpoint intervals.
+    coordinates = [sorted({p[axis] for p in cover.points.values()}) for axis in range(3)]
+    if not all(len(positions) == cover.n for positions in coordinates):
+        return None
+    return [axis_overlap_table(positions, target_n) for positions in coordinates]
+
+
 def project(cells, original, source_n, target_n):
     require(type(target_n) is int and target_n > 0, "positive Cartesian resolution")
     points = {owner: cell.point for owner, cell in cells.items()}
     windings = {owner: cell.winding for owner, cell in cells.items()}
     cover = PeriodicCover(source_n, points, original=original, winding=windings)
+    axes = cartesian_overlap_tables(cover, target_n)
     shape = (target_n,) * 3 + (len(CHANNELS),)
     result = np.zeros(shape, dtype=np.float64)
     compensation = np.zeros_like(result)
@@ -144,9 +176,14 @@ def project(cells, original, source_n, target_n):
     pieces = 0
     for owner in sorted(cells):
         cell = cells[owner]
-        local, _ = cover.polygons(owner)
-        global_faces = tuple(tuple(tuple(x + o for x, o in zip(p, cell.point)) for p in loop) for loop in local.values())
-        cell_volume = volume(global_faces)
+        if axes is None:
+            local, _ = cover.polygons(owner)
+            global_faces = tuple(tuple(tuple(x + o for x, o in zip(p, cell.point)) for p in loop)
+                                 for loop in local.values())
+            cell_volume = volume(global_faces)
+        else:
+            widths, pieces_by_axis = zip(*(axis[x] for axis, x in zip(axes, cell.point)))
+            cell_volume = math.prod(widths)
         require(cell_volume > 0, "positive independently rebuilt Voronoi volume")
         error = abs(float(cell_volume) - cell.volume) / cell.volume
         require(error <= LOCAL_LIMIT, "native and independently rebuilt source cell volume")
@@ -154,7 +191,11 @@ def project(cells, original, source_n, target_n):
         field = (*cell.magnetic, .5 * math.fsum(b * b for b in cell.magnetic))
         conserved = np.asarray(cell.conserved, dtype=np.float64)
         diagnostics = np.asarray((cell.pressure, *field), dtype=np.float64)
-        weights = overlaps(global_faces, target_n)
+        if axes is None:
+            weights = overlaps(global_faces, target_n)
+        else:
+            weights = {(i, j, k): a * b * c for (i, a), (j, b), (k, c) in
+                       product(*(weights.items() for weights in pieces_by_axis))}
         pieces += len(weights)
         for index, v in weights.items():
             contribution = np.concatenate((float(v / cell_volume) * conserved, float(v) * diagnostics))
@@ -183,26 +224,53 @@ def project(cells, original, source_n, target_n):
     )
 
 
+def c03_origin_points(initial, n):
+    lines = initial.splitlines()
+    require(len(lines) == n**3 + 3, "complete C03 initial inventory")
+    tag = lines[0].split()
+    require(len(tag) == 5 and tag[0] == b"openmhd-c03-cartesian-initial-v1"
+            and tag[1] in (b"periodic-blast-v1", b"periodic-orszag-tang-v1")
+            and int(tag[2]) == n and int(tag[3]) > 0 and int(tag[4]) == n**3
+            and lines[-1] == f"END {n**3}".encode(), "same C03 initial mesh")
+    points = {}
+    for i, line in enumerate(lines[2:-1]):
+        words = line.split()
+        owner = f"{303:016x}{i:016x}"
+        require(len(words) == 20 and words[:2] == [b"CELL", owner.encode()],
+                "canonical C03 initial owner")
+        point = tuple(Fraction(number(word)) for word in words[2:5])
+        center = tuple(Fraction(2 * j + 1, 2 * n) for j in (i % n, i // n % n, i // n**2))
+        require(point == center, "registered C03 initial generator")
+        points[owner] = point
+    return points
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot", type=Path)
-    parser.add_argument("catalog", type=Path)
+    parser.add_argument("catalog", type=Path, help="generator catalog or C03 native initial output")
     parser.add_argument("source_n", type=int)
     parser.add_argument("target_n", type=int)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
     snapshot, catalog = args.snapshot.read_bytes(), args.catalog.read_bytes()
     cells, time = unpack_snapshot(snapshot, args.source_n)
-    original = {line.split()[1].decode("ascii"): tuple(map(Fraction, point))
-                for line, point, _ in catalog_rows(catalog, args.source_n)}
+    if snapshot.startswith(b"C03_SNAPSHOT "):
+        original = c03_origin_points(catalog, args.source_n)
+        fixture = catalog.split(b"\n", 1)[0].split()[1].decode("ascii")
+        origin = {"c03_initial_sha256": sha(catalog), "fixture": fixture}
+    else:
+        original = {line.split()[1].decode("ascii"): tuple(map(Fraction, point))
+                    for line, point, _ in catalog_rows(catalog, args.source_n)}
+        origin = {"catalog_sha256": sha(catalog)}
     grid, report = project(cells, original, args.source_n, args.target_n)
     args.output.mkdir()
     with (args.output / "grid.npz").open("xb") as stream:
         np.savez_compressed(stream, fields=grid)
     with (args.output / "remap.json").open("x") as stream:
         json.dump(dict(schema=SCHEMA, time=time, channels=CHANNELS, source_n=args.source_n,
-                       target_n=args.target_n, snapshot_sha256=sha(snapshot), catalog_sha256=sha(catalog),
-                       grid_sha256=sha((args.output / "grid.npz").read_bytes()), **report),
+                       target_n=args.target_n, snapshot_sha256=sha(snapshot),
+                       grid_sha256=sha((args.output / "grid.npz").read_bytes()), **origin, **report),
                   stream, sort_keys=True, indent=2, allow_nan=False)
         stream.write("\n")
 

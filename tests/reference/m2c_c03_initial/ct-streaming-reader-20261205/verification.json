@@ -1,0 +1,120 @@
+{
+  "elapsed_seconds": 35.17129714303883,
+  "endpoint": {
+    "compressed_table": {
+      "bytes": 236834132,
+      "sha256": "c960f3a67b4b7b695e56ee662b92e02a9d629c95c34ee9e7dddee1bb38703485"
+    },
+    "cycle": 1467,
+    "table": {
+      "bytes": 693152770,
+      "sha256": "a07e7718d28c07e58758224d410d215b8e628440af6f42f5c52ef240acbcc6ce"
+    },
+    "time": 1.0
+  },
+  "exact_replay": true,
+  "native": {
+    "cycle": 1467,
+    "max_abs_staggered_divergence": 1.5005635622955538e-12,
+    "min_density": 0.05994771544314948,
+    "min_pressure": 0.02094983594116066,
+    "n": 128,
+    "staggered_divergence_rms": 1.5566416628760774e-13
+  },
+  "numpy": "1.23.5",
+  "peak_rss_kib": 501472,
+  "physical_C03": false,
+  "prior_uncertainty": {
+    "bytes": 9884,
+    "sha256": "e17e4a631fe21959543156f3a0ce6f6a081833ec4a42fac7184db6200098db61"
+  },
+  "prior_workflow": "slurm/575",
+  "python": "3.9.25",
+  "replayed_common_grids": [
+    8,
+    16
+  ],
+  "schema": "openmhd-c03-ct-streaming-reader-verification-v1",
+  "sources": {
+    "evolution_inputs.py": {
+      "bytes": 10095,
+      "sha256": "2fe88309244a175e1e6a5c14137079685006cad248247b05a4ca7bd932f48a5d"
+    },
+    "fourier_cell.py": {
+      "bytes": 6256,
+      "sha256": "a792bd1b04bdc8ef1d268793356be439e883bc068179633bd0278bee779a35b7"
+    },
+    "galaxy_geometry3_general_bridge.py": {
+      "bytes": 15422,
+      "sha256": "b9dcc0e58efbe21879d28d47368a613395f58388d3a4d55bba328c5e8179b2a9"
+    },
+    "galaxy_geometry3_general_reference.py": {
+      "bytes": 16074,
+      "sha256": "06fe8035a84056bb3bcea4fdfff368c1e133607727e2904a3e0d71b209fc2ce7"
+    },
+    "galaxy_geometry3_reference.py": {
+      "bytes": 28394,
+      "sha256": "2b9f55d5ed72a08a90c3445fcd62b7702598174e04603e7ecd0d672c387df2df"
+    },
+    "initial_geometry.py": {
+      "bytes": 10090,
+      "sha256": "d7e856e954b7d4a814e700fd2acf38c382d7688a2e461597280f23fabe12ba7d"
+    },
+    "jitter_geometry.py": {
+      "bytes": 8235,
+      "sha256": "e44b15c9740124448dfd874dd77726863b85578f86c7086515fe7f3d7379cd27"
+    },
+    "jitter_reference.py": {
+      "bytes": 7095,
+      "sha256": "54b397f5d4395e20ca01dee7c87ccc965c48314c4440a13085e09c9e3e33062d"
+    },
+    "oblique_wave.py": {
+      "bytes": 3464,
+      "sha256": "be3e5454e0251716e999ce2bbcd5e4e0f2a83cfbd1edf00a671c41c175a14752"
+    },
+    "reference.py": {
+      "bytes": 11943,
+      "sha256": "3c3acf0e1bacfff2f26b4dc4836690f822a67ca25fcad0fd851409055bbb5729"
+    },
+    "replay_archive.py": {
+      "bytes": 2088,
+      "sha256": "4744c9bce3501562e1f0fbbe3e1138195602de0f1e0304b83f3b1ec1ba51badf"
+    },
+    "review_athena_initial.py": {
+      "bytes": 8233,
+      "sha256": "4d5c6f521edd89c4ea6111f9f6109d3847503aaa84c86a7ddb27567b22e09b53"
+    },
+    "review_athena_refinement.py": {
+      "bytes": 6885,
+      "sha256": "c1d6a775e4fd73311ce89d2dec828421c50984b5fea8523e2edc527bc05e049d"
+    },
+    "review_c03_fields.py": {
+      "bytes": 6458,
+      "sha256": "e2e56bd9db1624acfae16a8ca9316be51870b3f2fdb12a5a3ea1ee2959b21fe3"
+    },
+    "review_c03_initial.py": {
+      "bytes": 6669,
+      "sha256": "1de2ada6095f1d2ae13bf3bea64adaeb5b873372ffef7be6035568b39989658a"
+    },
+    "review_evolution.py": {
+      "bytes": 33416,
+      "sha256": "d17fdea99d8f04e0604369aab4c03635437ec7c53445742ef0d5db17a63d00d7"
+    },
+    "review_initial.py": {
+      "bytes": 8823,
+      "sha256": "ab353f5bf90dc51ba7b59ba2a09458d2ac196bd36c99936f058b6b0dba599828"
+    },
+    "test_c03_fields.py": {
+      "bytes": 5596,
+      "sha256": "3257b6fddaea7fb84ade85ad1e27086701e7cdc19bcdfeba146b0acb00749674"
+    },
+    "voronoi_cartesian_remap.py": {
+      "bytes": 10752,
+      "sha256": "d26a71795fb6cdb14c0651a0e84eea01bbd2bf18f2413b969126f8c18dfba340"
+    }
+  },
+  "tests": {
+    "log": "test_blast_central_inversion_uses_polar_momentum_and_axial_field (test_c03_fields.C03FieldTests) ... ok\ntest_ct_restriction_keeps_unresolved_magnetic_energy_out_of_gas (test_c03_fields.C03FieldTests) ... ok\ntest_explicit_finer_ct_ladder_keeps_the_same_comparison_grid (test_c03_fields.C03FieldTests) ... ok\ntest_rejects_pinned_ct_table_from_another_cycle_and_unpinned_remap (test_c03_fields.C03FieldTests) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.312s\n\nOK\n",
+    "total": 4
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "common_grids": {
+    "16": {
+      "extension": {
+        "integrals": {
+          "Bcc1": -9.58841296291868e-19,
+          "Bcc2": 3.943107776058219e-17,
+          "Bcc3": 1.5585406229479126e-18,
+          "Etot": 0.35365768306076606,
+          "dens": 0.2210485320720769,
+          "gas_energy": 0.30261448321348206,
+          "magnetic_energy": 0.051043199847284,
+          "mom1": -3.435565634063442e-18,
+          "mom2": 1.480613591800517e-17,
+          "mom3": -3.7608262858090935e-19,
+          "press": 0.17644787309935583
+        },
+        "resolved_spectrum": {
+          "magnetic_energy_by_shell": [
+            3.4236272967699124e-36,
+            0.018517453707427918,
+            0.01444503382615512,
+            0.004568870383551665,
+            0.00212974040481342,
+            0.0014697778874987527,
+            0.000980393066970759,
+            0.0005807484890966524,
+            0.00046398529953700423,
+            0.00026163064983333406,
+            7.35117847095232e-05,
+            3.419197606148718e-05,
+            4.182600460196361e-06,
+            5.777123534516883e-07,
+            4.300637523446606e-09
+          ],
+          "magnetic_energy_real_space": 0.043530102089106806,
+          "magnetic_energy_spectrum": 0.043530102089106806
+        }
+      },
+      "observed_l1": {
+        "Bcc1": 0.03177706547212191,
+        "Bcc2": 0.031734997540228585,
+        "Bcc3": 0.013254936150214568,
+        "Etot": 0.017270469692757917,
+        "dens": 0.011919784876576873,
+        "gas_energy": 0.0192210856705872,
+        "magnetic_energy": 0.00950912789947552,
+        "magnetic_vector": 0.053016250196362184,
+        "mom1": 0.014625045637751416,
+        "mom2": 0.01656174057151601,
+        "mom3": 0.007482607811516394,
+        "press": 0.01398292318585136
+      },
+      "reference": {
+        "integrals": {
+          "Bcc1": -6.2832904027324e-18,
+          "Bcc2": -1.0638733817514012e-17,
+          "Bcc3": 3.748120791600279e-19,
+          "Etot": 0.35359784369745695,
+          "dens": 0.22104853207207717,
+          "gas_energy": 0.30809077569822907,
+          "magnetic_energy": 0.04550706799922789,
+          "mom1": -3.2185134413295277e-18,
+          "mom2": -1.378969638130001e-17,
+          "mom3": -6.606856988583543e-20,
+          "press": 0.18201980571561305
+        },
+        "resolved_spectrum": {
+          "magnetic_energy_by_shell": [
+            6.032122729641495e-36,
+            0.018563114312149617,
+            0.012967672422855521,
+            0.00498658940068422,
+            0.0019650367749816486,
+            0.0012713420640867387,
+            0.0005946207488618881,
+            0.0003688018153626745,
+            0.00026747226223466924,
+            0.00011951944825275787,
+            3.708000232740657e-05,
+            1.5448501482923853e-05,
+            1.1582095396076027e-06,
+            8.66194677682949e-08,
+            1.4080744858515753e-09
+          ],
+          "magnetic_energy_real_space": 0.04115794399036192,
+          "magnetic_energy_spectrum": 0.04115794399036193
+        }
+      },
+      "resolved_magnetic_spectral_l1": 0.003298917342453387
+    },
+    "8": {
+      "extension": {
+        "integrals": {
+          "Bcc1": -2.1589175759617607e-17,
+          "Bcc2": -6.873841773558098e-17,
+          "Bcc3": -7.318364664277155e-19,
+          "Etot": 0.3536576830607649,
+          "dens": 0.2210485320720767,
+          "gas_energy": 0.30261448321348094,
+          "magnetic_energy": 0.051043199847283977,
+          "mom1": -4.9398961483870796e-18,
+          "mom2": -1.6263032587282567e-19,
+          "mom3": -7.928228386300251e-19,
+          "press": 0.1764478730993558
+        },
+        "resolved_spectrum": {
+          "magnetic_energy_by_shell": [
+            2.0110357353867695e-34,
+            0.017555014691596645,
+            0.012211500704590842,
+            0.0034561184771669967,
+            0.0013875824935268184,
+            0.00042821070181128264,
+            1.3526231606346603e-05,
+            3.563661646329378e-07
+          ],
+          "magnetic_energy_real_space": 0.03505230966646356,
+          "magnetic_energy_spectrum": 0.03505230966646357
+        }
+      },
+      "observed_l1": {
+        "Bcc1": 0.021431192294071536,
+        "Bcc2": 0.020464495797611518,
+        "Bcc3": 0.007539342373396852,
+        "Etot": 0.01270609235658892,
+        "dens": 0.008899102248611911,
+        "gas_energy": 0.013836830734366725,
+        "magnetic_energy": 0.007476875111880924,
+        "magnetic_vector": 0.03407986111793425,
+        "mom1": 0.010729736438782276,
+        "mom2": 0.0119469847611292,
+        "mom3": 0.005144611887419368,
+        "press": 0.01062677499975438
+      },
+      "reference": {
+        "integrals": {
+          "Bcc1": 3.211948935988307e-18,
+          "Bcc2": -2.8731357570865868e-18,
+          "Bcc3": -6.166399856011306e-19,
+          "Etot": 0.3535978436974572,
+          "dens": 0.22104853207207686,
+          "gas_energy": 0.30809077569822935,
+          "magnetic_energy": 0.045507067999227865,
+          "mom1": -4.157237705124106e-18,
+          "mom2": -6.396792817664476e-18,
+          "mom3": 6.437450399132683e-19,
+          "press": 0.18201980571561352
+        },
+        "resolved_spectrum": {
+          "magnetic_energy_by_shell": [
+            5.296777544805228e-35,
+            0.017627408225864564,
+            0.011103703099710285,
+            0.003744488357611976,
+            0.0012849291915833646,
+            0.000359751279543837,
+            1.0646528047377572e-05,
+            7.716150097530726e-08
+          ],
+          "magnetic_energy_real_space": 0.034131003843862376,
+          "magnetic_energy_spectrum": 0.034131003843862376
+        }
+      },
+      "resolved_magnetic_spectral_l1": 0.0016428326520269816
+    }
+  },
+  "extension": {
+    "budget": 2.316453911532238e-11,
+    "case": {
+      "build": {
+        "bytes": 1702,
+        "sha256": "c2e3cee3bf3bc98b44931b59b89ed52b0f1ebb28fd7d1f28190700a689a975bc"
+      },
+      "build_workflow": "7ddfa843-1f55-4dc0-aa9c-5efd3a1224fa",
+      "calibration": false,
+      "cfl_number": "0.25",
+      "comparison_workflow": "3d417967-e013-4dd1-9f47-fa150a48da72",
+      "extension": {
+        "bytes": 1434,
+        "sha256": "504e774b96706dc0903f48e94bd80da4bc35c4208e7796367bd4d02259ad702e"
+      },
+      "fixture": "periodic-orszag-tang-v1",
+      "flux": "hlld",
+      "input": {
+        "bytes": 462,
+        "sha256": "a71ad8713dee9b2bc98ea4e653697e7538e71a6bd3ffdf6dc1e09ede6736e5bf"
+      },
+      "n": 128,
+      "profile": "vortex128-spatial",
+      "seconds": 5400,
+      "source": "d8f140088deee19394a97c0f863e91ce1319f1c3",
+      "target_time": "1",
+      "xorder": 2
+    },
+    "cycle_zero": {
+      "bytes": 1811,
+      "sha256": "5c0b5a0a0c3c2b1c5892cf495824de38d4f3370f9016a7e4038dbb9af9681b8c"
+    },
+    "diagnostics": {
+      "cycle": 1467,
+      "max_abs_staggered_divergence": 1.5005635622955538e-12,
+      "min_density": 0.05994771544314948,
+      "min_pressure": 0.02094983594116066,
+      "n": 128,
+      "staggered_divergence_rms": 1.5566416628760774e-13
+    },
+    "endpoint": {
+      "compressed_table": {
+        "bytes": 236834132,
+        "sha256": "c960f3a67b4b7b695e56ee662b92e02a9d629c95c34ee9e7dddee1bb38703485"
+      },
+      "cycle": 1467,
+      "table": {
+        "bytes": 693152770,
+        "sha256": "a07e7718d28c07e58758224d410d215b8e628440af6f42f5c52ef240acbcc6ce"
+      },
+      "time": 1.0
+    },
+    "initial_table": {
+      "bytes": 691011850,
+      "sha256": "fde951b3ad0d5c0c1b174c52e4e1bc299367d26fde6c00536bc0bcea4f60a1b6"
+    },
+    "reviewer": {
+      "bytes": 3442,
+      "sha256": "45c588bc297e5edfbc87ac187f8fd95cce130eb98f39a87ddba9988635887d45"
+    },
+    "workflow": "slurm/575"
+  },
+  "physical_C03": false,
+  "profile": "vortex128-spatial",
+  "reference": {
+    "budget": 6.891539850427837e-12,
+    "case": {
+      "build": {
+        "bytes": 1702,
+        "sha256": "c2e3cee3bf3bc98b44931b59b89ed52b0f1ebb28fd7d1f28190700a689a975bc"
+      },
+      "build_workflow": "7ddfa843-1f55-4dc0-aa9c-5efd3a1224fa",
+      "calibration": false,
+      "calibration_plan": "d8f140088deee19394a97c0f863e91ce1319f1c3",
+      "coarse_origin": {
+        "bytes": 1094,
+        "sha256": "6fce7115d91c4cd8510b42740b1ddc80014a2a0348ae744c8eb8ee40364c9480"
+      },
+      "fixture": "periodic-orszag-tang-v1",
+      "flux": "hlld",
+      "input": {
+        "bytes": 462,
+        "sha256": "a71ad8713dee9b2bc98ea4e653697e7538e71a6bd3ffdf6dc1e09ede6736e5bf"
+      },
+      "n": 64,
+      "profile": "vortex-reference",
+      "seconds": 420,
+      "source": "d8f140088deee19394a97c0f863e91ce1319f1c3",
+      "target_time": "1"
+    },
+    "diagnostics": {
+      "cycle": 702,
+      "max_abs_staggered_divergence": 4.4297898682543746e-13,
+      "min_density": 0.06757440196225359,
+      "min_pressure": 0.02583633660578139,
+      "n": 64,
+      "staggered_divergence_rms": 5.20606854206611e-14
+    },
+    "endpoint": {
+      "compressed_table": {
+        "bytes": 28815073,
+        "sha256": "12ba920bceb83971aad324d4f7bedca3edc736560561e050e8b15200927accfe"
+      },
+      "cycle": 702,
+      "table": {
+        "bytes": 86645411,
+        "sha256": "e1fe994bfd51996331b4f2868b444fcb04d4602b020af8db2f21bdc5ebb6bf0a"
+      },
+      "time": 1.0
+    },
+    "file": "vortex64.tab.gz",
+    "initial_table": {
+      "bytes": 86376714,
+      "sha256": "5b3f7271aa5d1eeec7f413e099378d8dcf9b111f59ad6ea0c88464b6b9974be4"
+    },
+    "reference": "ct-refinement64-d8f140088d/vortex",
+    "reviewer": {
+      "bytes": 16162,
+      "sha256": "bcfa44267766574bd6e5457391c0f54b976d9ede5fe8b632e60b55e388141b74"
+    },
+    "verification": {
+      "bytes": 31126,
+      "sha256": "dd9959d713557dc9842b31e22ab33e6eb5a7d1307b80ef340666a28fbd4247c2"
+    },
+    "workflow": "3d417967-e013-4dd1-9f47-fa150a48da72"
+  },
+  "schema": "openmhd-c03-ct-extension-uncertainty-v1"
+}

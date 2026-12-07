@@ -1,4 +1,4 @@
-"""Measure C03 fields on the same Cartesian cells with two finer CT references."""
+"""Measure C03 fields on the same Cartesian cells across the selected CT ladder."""
 
 import argparse
 import gzip
@@ -65,17 +65,39 @@ def statistics(field, name):
     return result
 
 
-def analyze(inputs, case):
+def midplane(field, fixture):
+    """Export a z-centred slab on the shared Cartesian comparison grid."""
+    n = field.shape[0]
+    require(n >= 2 and n % 2 == 0 and field.shape == (n, n, n, len(CHANNELS)) and fixture in FIXTURES,
+            "a registered fixture and even common-grid field for the central slice")
+    middle = n // 2
+    slab = field[:, :, middle - 1:middle + 1, :].mean(axis=2)
+    channels = ("dens", "press", "Etot") if fixture == BLAST else ("magnetic_energy",)
+    # Array rows increase along y in the physical plane, columns along x.
+    values = {name: slab[..., CHANNELS.index(name)].T.tolist() for name in channels}
+    return dict(z_interval=[(middle - 1) / n, (middle + 1) / n], row_axis="y", column_axis="x",
+                grid_size=n, fields=values)
+
+
+def analyze(inputs, case, *, include_midplanes=False, accuracy_registration=None):
     fixture, time, n = (case[k] for k in ("fixture", "time", "comparison_n"))
     require(fixture in FIXTURES and type(n) is int and n >= 2 and n & (n - 1) == 0,
             "registered C03 fixture and dyadic comparison grid")
     require(type(time) in (float, int) and time in (0, float(FIXTURES[fixture])),
             "cycle zero or the registered fixture comparison time")
-    levels = (n, 2 * n, 4 * n)
+    levels = case.get("ct_levels", (n, 2 * n, 4 * n))
+    require(isinstance(levels, (list, tuple)) and len(levels) >= 3
+            and all(type(size) is int and size >= n and size & (size - 1) == 0 for size in levels)
+            and all(fine == 2 * coarse for coarse, fine in zip(levels, levels[1:])),
+            "at least three consecutive dyadic CT levels on or above the comparison grid")
+    if accuracy_registration is not None:
+        from review_c03_accuracy import apply_accuracy, read_reference
+
+        reference = read_reference(case, accuracy_registration)
     tables = [f"ct-n{size}.tab.gz" for size in levels]
     require(set(case["ct_cycles"]) == {str(size) for size in levels}
             and set(case["files"]) == {"remap.json", "grid.npz", *tables},
-            "complete remap and three matching CT snapshots")
+            "complete remap and matching CT snapshots")
 
     def read(name):
         body = (inputs / name).read_bytes()
@@ -97,27 +119,44 @@ def analyze(inputs, case):
         cycle = case["ct_cycles"][str(size)]
         require(type(cycle) is int and ((cycle == 0) if time == 0 else (cycle > 0)),
                 "cycle-zero or evolved CT snapshot as requested")
-        grid, facts = ct_endpoint(gzip.decompress(read(name)), size, time, cycle)
+        # Authenticate the compressed bytes and consume the raw rows as a
+        # stream. A large CT table need not occupy a second raw-text buffer.
+        with gzip.GzipFile(fileobj=io.BytesIO(read(name)), mode="rb") as table:
+            grid, facts = ct_endpoint(table, size, time, cycle)
         common.append(restrict(grid, n))
         reference_native.append(facts)
     labels = ["voronoi", *(f"ct_n{size}" for size in levels)]
     statistics_by_source = {label: statistics(grid, fixture) for label, grid in zip(labels, common)}
-    return dict(schema=SCHEMA, origin=case, coverage=remap, physical_gate_evaluated=False,
-                native_ct=reference_native, common_grid=statistics_by_source,
-                voronoi_to_finest_ct_l1=difference(common[0], common[-1]),
-                observed_ct_adjacent_l1={f"{a}_to_{b}": difference(left, right) for a, b, left, right in
-                                        zip(levels, levels[1:], common[1:], common[2:])})
+    report = dict(schema=SCHEMA, origin=case, coverage=remap, physical_gate_evaluated=False,
+                  native_ct=reference_native, common_grid=statistics_by_source,
+                  voronoi_to_finest_ct_l1=difference(common[0], common[-1]),
+                  observed_ct_adjacent_l1={f"{a}_to_{b}": difference(left, right) for a, b, left, right in
+                                          zip(levels, levels[1:], common[1:], common[2:])})
+    if include_midplanes:
+        report["midplanes"] = {label: midplane(grid, fixture) for label, grid in zip(labels, common)}
+    if accuracy_registration is not None:
+        report["reference_accuracy"] = apply_accuracy(report, accuracy_registration, reference)
+    return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--midplanes", action="store_true", help="include common-grid central slab fields")
+    parser.add_argument("--reference-accuracy", action="store_true", help="apply the registered CT accuracy gates")
     args = parser.parse_args()
     case = json.loads((args.inputs / "case.json").read_bytes())
-    report = json.dumps(analyze(args.inputs, case), sort_keys=True, indent=2, allow_nan=False)
+    registration = Path(__file__).with_name("reference_accuracy_v1.json").read_bytes() if args.reference_accuracy else None
+    measurement = analyze(args.inputs, case, include_midplanes=args.midplanes,
+                          accuracy_registration=json.loads(registration) if registration is not None else None)
+    if registration is not None:
+        measurement["reference_accuracy"]["registration"] = pin(registration)
+    report = json.dumps(measurement, sort_keys=True, indent=2, allow_nan=False)
     with args.output.open("x") as stream:
         stream.write(report + "\n")
+    if registration is not None and not measurement["reference_accuracy"]["passed"]:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

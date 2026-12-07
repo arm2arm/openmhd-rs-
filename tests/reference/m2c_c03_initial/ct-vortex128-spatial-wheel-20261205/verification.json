@@ -1,0 +1,74 @@
+{
+  "candidate_C03_evolved": false,
+  "comparison_job": 577,
+  "cycles": [
+    702,
+    1467
+  ],
+  "files": {
+    "comparison-output.sha256": {
+      "bytes": 164,
+      "sha256": "e8c9737aef25c75f6518d929a09cd3944c476b624cf6722b463f5feabe2815c6"
+    },
+    "endpoint-review.json": {
+      "bytes": 3442,
+      "sha256": "45c588bc297e5edfbc87ac187f8fd95cce130eb98f39a87ddba9988635887d45"
+    },
+    "native-output.sha256": {
+      "bytes": 1226,
+      "sha256": "00ef2c0420ae7e22c00e1203f0f1e17c0480713a22b9dae24077c2d967bffa87"
+    },
+    "native-result.json": {
+      "bytes": 2482,
+      "sha256": "6896905c0a7ad41b85477bd21356115725fd50333d9e1d0c61e24a96d0489dd7"
+    },
+    "native-verified.json": {
+      "bytes": 1130,
+      "sha256": "a6750d6b67dad63bc1a9b2fd06d46b6615038b8c11e40135883d470495ef5a97"
+    },
+    "uncertainty.json": {
+      "bytes": 9884,
+      "sha256": "e17e4a631fe21959543156f3a0ce6f6a081833ec4a42fac7184db6200098db61"
+    }
+  },
+  "levels": [
+    64,
+    128
+  ],
+  "maximum_normalized_material_drift": 2.316453911532238e-11,
+  "native_job": 575,
+  "observed_l1": {
+    "16": {
+      "Bcc1": 0.03177706547212191,
+      "Bcc2": 0.031734997540228585,
+      "Bcc3": 0.013254936150214568,
+      "Etot": 0.017270469692757917,
+      "dens": 0.011919784876576873,
+      "gas_energy": 0.0192210856705872,
+      "magnetic_energy": 0.00950912789947552,
+      "magnetic_vector": 0.053016250196362184,
+      "mom1": 0.014625045637751416,
+      "mom2": 0.01656174057151601,
+      "mom3": 0.007482607811516394,
+      "press": 0.01398292318585136
+    },
+    "8": {
+      "Bcc1": 0.021431192294071536,
+      "Bcc2": 0.020464495797611518,
+      "Bcc3": 0.007539342373396852,
+      "Etot": 0.01270609235658892,
+      "dens": 0.008899102248611911,
+      "gas_energy": 0.013836830734366725,
+      "magnetic_energy": 0.007476875111880924,
+      "magnetic_vector": 0.03407986111793425,
+      "mom1": 0.010729736438782276,
+      "mom2": 0.0119469847611292,
+      "mom3": 0.005144611887419368,
+      "press": 0.01062677499975438
+    }
+  },
+  "physical_C03_accepted": false,
+  "reference": "3d417967-e013-4dd1-9f47-fa150a48da72",
+  "schema": "m2c-c03-vortex128-spatial-verified-extension-v1",
+  "time": 1.0
+}

@@ -1,0 +1,76 @@
+{
+  "files": {
+    "numpy-wheel-source.json": {
+      "bytes": 484,
+      "sha256": "1025a5c5cda8803a2987976d921ec31a966d74140f4ddf6b38714bf77a89ad37"
+    },
+    "numpy_preflight.sbatch": {
+      "bytes": 1425,
+      "sha256": "b8fd50249765f26a0541753701a41ed85d4623a814fa54a95794c98730813904"
+    },
+    "retry_ct_with_numpy.py": {
+      "bytes": 7517,
+      "sha256": "e35c8bc2e8496e1e1df3ed7ce3118e00af27e2917f6b0d12f0478b9985d073cd"
+    }
+  },
+  "original": [
+    {
+      "job": "556",
+      "native_steps": 0,
+      "reason": "ModuleNotFoundError: No module named 'numpy'",
+      "returncode": 1
+    },
+    {
+      "job": "557",
+      "native_steps": 0,
+      "reason": "ModuleNotFoundError: No module named 'numpy'",
+      "returncode": 1
+    }
+  ],
+  "original_reducers": [
+    {
+      "job": "563",
+      "reason": "DependencyNeverSatisfied",
+      "state": "CANCELLED"
+    },
+    {
+      "job": "564",
+      "reason": "DependencyNeverSatisfied",
+      "state": "CANCELLED"
+    }
+  ],
+  "physical_C03_accepted": false,
+  "preflights": [
+    {
+      "job": "568",
+      "reason": "libflexiblas.so.3 unavailable on the compute node",
+      "returncode": 1
+    },
+    {
+      "blas_norm_control": true,
+      "job": "569",
+      "numpy": "1.23.5",
+      "python": "3.9.25",
+      "input_bundles": 2,
+      "returncode": 0
+    }
+  ],
+  "reducers_manifest_sha256": "de0f0c926292c2a5ecf9dde0c572083dd9b92439c10ecacd12839fe7cb873614",
+  "reference_results_pending": true,
+  "replacements": [
+    {
+      "native": "574",
+      "original": "556",
+      "original_native_manifest": "e0c90ae4aa4afb4ca2e917ee137b623dfac942b64337c00fdd419e283a6a53bc",
+      "review": "576"
+    },
+    {
+      "native": "575",
+      "original": "557",
+      "original_native_manifest": "71f20d4516839060b6e696bc4ad64a6691c4cc29742c4afb539b819bb32258eb",
+      "review": "577"
+    }
+  ],
+  "schema": "m2c-c03-ct-wheel-runtime-recovery-v1",
+  "source_inputs_unchanged": true
+}

@@ -1,0 +1,173 @@
+{
+  "archive_replays": {
+    "blast": {
+      "exact_published_l1": {
+        "16": {
+          "Bcc1": 0.0170537161178725,
+          "Bcc2": 0.009490406764557287,
+          "Bcc3": 0.01705371611787259,
+          "Etot": 0.33300544872562443,
+          "dens": 0.006896716972626118,
+          "gas_energy": 0.22682981682157927,
+          "magnetic_energy": 0.22294336960197841,
+          "magnetic_vector": 0.029015477237245624,
+          "mom1": 0.0262535544975429,
+          "mom2": 0.016720014622526348,
+          "mom3": 0.02625355449754285,
+          "press": 0.12977796523185392
+        },
+        "8": {
+          "Bcc1": 0.008289028692130433,
+          "Bcc2": 0.005734521549127024,
+          "Bcc3": 0.00828902869213012,
+          "Etot": 0.18700277963473477,
+          "dens": 0.003410864330971883,
+          "gas_energy": 0.1722042910577402,
+          "magnetic_energy": 0.10762500387248672,
+          "magnetic_vector": 0.014974045737034307,
+          "mom1": 0.013412654932864797,
+          "mom2": 0.009302093818218542,
+          "mom3": 0.013412654932864757,
+          "press": 0.1011206622956526
+        }
+      },
+      "original_workflows": [
+        "d803606b-3f55-4a47-8e9d-3d43b0bb4c48",
+        "f20718aa-f555-4231-af4f-25c734869823"
+      ]
+    },
+    "vortex": {
+      "exact_published_l1": {
+        "16": {
+          "Bcc1": 0.0005081664920620469,
+          "Bcc2": 0.0005069967932982605,
+          "Bcc3": 0.00024552586372542356,
+          "Etot": 0.0007709622980259819,
+          "dens": 0.0003383145533905975,
+          "gas_energy": 0.0007299158610053787,
+          "magnetic_energy": 0.00015215838198402127,
+          "magnetic_vector": 0.0008583251164329745,
+          "mom1": 0.0003438610242406659,
+          "mom2": 0.0003446539085075421,
+          "mom3": 0.00019296809143999461,
+          "press": 0.000455434258698844
+        },
+        "8": {
+          "Bcc1": 0.0002787351477346975,
+          "Bcc2": 0.00032217904951093313,
+          "Bcc3": 0.0001098888653355332,
+          "Etot": 0.0004390115809130839,
+          "dens": 0.00020199056744492897,
+          "gas_energy": 0.0004155592449882352,
+          "magnetic_energy": 8.97118974600188e-05,
+          "magnetic_vector": 0.0004956267962279047,
+          "mom1": 0.0002127746936750123,
+          "mom2": 0.0002015738560583634,
+          "mom3": 0.00011508317076986939,
+          "press": 0.00027344675946226375
+        }
+      },
+      "original_workflows": [
+        "3d417967-e013-4dd1-9f47-fa150a48da72",
+        "389b7fa7-7ddd-4c17-9c2e-b99372c95cf5"
+      ]
+    }
+  },
+  "batch": {
+    "bytes": 997,
+    "sha256": "11b61d01d4b6985fc393ffab88b4f951f87f89288417277579822b53110f3b17"
+  },
+  "candidate_plans": {
+    "blast64-timestep": {
+      "extension_registration": {
+        "bytes": 1434,
+        "sha256": "504e774b96706dc0903f48e94bd80da4bc35c4208e7796367bd4d02259ad702e"
+      },
+      "original_config": {
+        "bytes": 465,
+        "sha256": "ba5e53ef0216b1aec81f6961f91afb6f7a8dc512af3b7edcd7fc4539ed3f76d3"
+      },
+      "plan": {
+        "bytes": 442,
+        "sha256": "cf555d4c4ee2f21e59942f040291d71ccdbccd006b53c8b17c57b0228260808c"
+      }
+    },
+    "vortex128-spatial": {
+      "extension_registration": {
+        "bytes": 1434,
+        "sha256": "504e774b96706dc0903f48e94bd80da4bc35c4208e7796367bd4d02259ad702e"
+      },
+      "original_config": {
+        "bytes": 462,
+        "sha256": "a71ad8713dee9b2bc98ea4e653697e7538e71a6bd3ffdf6dc1e09ede6736e5bf"
+      },
+      "plan": {
+        "bytes": 443,
+        "sha256": "cd31b8bd150009a3b19c6bf7992da3c500a31dc7fb923240afab84c60c465848"
+      }
+    }
+  },
+  "changed_native_case_rejected": true,
+  "native_executed": false,
+  "new_reducers_executed": false,
+  "original_reference_measurements": {
+    "bytes": 26573,
+    "sha256": "e80c6a30f4d73e1ef500a9c16386f0618a5663326d86bce9d7780a51f4316342"
+  },
+  "physical_C03": false,
+  "preflight_sha256": {
+    "bytes": 16329,
+    "sha256": "482b7177fa756f61603e8ab0ff2d3da196be6468a3f4aaae637fa9d1fa04b683"
+  },
+  "reducer": {
+    "bytes": 8082,
+    "sha256": "1b56663b0ac197a68a7668a71c95cd0da4df3b0037eb9db113f911519d6bd34b"
+  },
+  "schema": "m2c-c03-ct-reference-uncertainty-reducer-release-v1",
+  "slurm_jobs": [
+    {
+      "cpus": 1,
+      "dependency": "afterok:556(unfulfilled)",
+      "held_binding_verified": true,
+      "job": "563",
+      "memory": "8G",
+      "parent": "556",
+      "profile": "blast64-timestep",
+      "released": true,
+      "released_utc": "2026-12-05T19:27:44.763289+00:00",
+      "stored_script_matches": true,
+      "walltime": "00:25:00"
+    },
+    {
+      "cpus": 1,
+      "dependency": "afterok:557(unfulfilled)",
+      "held_binding_verified": true,
+      "job": "564",
+      "memory": "12G",
+      "parent": "557",
+      "profile": "vortex128-spatial",
+      "released": true,
+      "released_utc": "2026-12-05T19:27:44.798869+00:00",
+      "stored_script_matches": true,
+      "walltime": "00:25:00"
+    }
+  ],
+  "stage_manifest": {
+    "bytes": 775,
+    "sha256": "5f978848685ab8c0e294ef952201699d4ad2cab57ca637a9c2da6ec7bb237c11"
+  },
+  "static_preflights": [
+    {
+      "candidate_result_read": false,
+      "expected_slurm_job": "556",
+      "profile": "blast64-timestep",
+      "reference": "f20718aa-f555-4231-af4f-25c734869823"
+    },
+    {
+      "candidate_result_read": false,
+      "expected_slurm_job": "557",
+      "profile": "vortex128-spatial",
+      "reference": "3d417967-e013-4dd1-9f47-fa150a48da72"
+    }
+  ]
+}

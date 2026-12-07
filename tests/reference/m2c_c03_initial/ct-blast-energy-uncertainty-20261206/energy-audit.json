@@ -1,0 +1,166 @@
+{
+  "comparison_grids": {
+    "16": {
+      "32_to_64": {
+        "l1": {
+          "internal": 0.285455233865152,
+          "kinetic": 0.04318234781405628,
+          "magnetic": 0.4409391854584782,
+          "stored_total": 0.3502739705061987
+        },
+        "signed_contribution_to_total_l1": {
+          "internal": 0.014261284282112876,
+          "kinetic": 0.023255501705388593,
+          "magnetic": 0.31275718451869794
+        },
+        "signed_initial_total_difference": -0.0362548828125,
+        "total_over_sum_component_l1": 0.4551514357807146
+      },
+      "64_to_128": {
+        "l1": {
+          "internal": 0.22138203460292066,
+          "kinetic": 0.041671656194734584,
+          "magnetic": 0.3174228233105963,
+          "stored_total": 0.34819026911497436
+        },
+        "signed_contribution_to_total_l1": {
+          "internal": 0.12194349672474163,
+          "kinetic": 0.026411968750746473,
+          "magnetic": 0.19983480363948397
+        },
+        "signed_initial_total_difference": -0.010763168334960938,
+        "total_over_sum_component_l1": 0.5998352399319317
+      },
+      "64_to_64-half-cfl": {
+        "l1": {
+          "internal": 0.002549861586273649,
+          "kinetic": 0.0001444345873119484,
+          "magnetic": 0.0018916631764409938,
+          "stored_total": 0.0013826411002255054
+        },
+        "signed_contribution_to_total_l1": {
+          "internal": 0.002016429387984315,
+          "kinetic": 0.00010277733415374483,
+          "magnetic": -0.0007365656219124102
+        },
+        "signed_initial_total_difference": 0.0,
+        "total_over_sum_component_l1": 0.3014944081912737
+      }
+    },
+    "8": {
+      "32_to_64": {
+        "l1": {
+          "internal": 0.26965862878309704,
+          "kinetic": 0.04204213426177718,
+          "magnetic": 0.3916652441222511,
+          "stored_total": 0.2707483899173108
+        },
+        "signed_contribution_to_total_l1": {
+          "internal": -0.0312320724279847,
+          "kinetic": 0.03287068276392134,
+          "magnetic": 0.26910977958137683
+        },
+        "signed_initial_total_difference": -0.0362548828125,
+        "total_over_sum_component_l1": 0.38493243511692604
+      },
+      "64_to_128": {
+        "l1": {
+          "internal": 0.19579410884904114,
+          "kinetic": 0.03893230007351998,
+          "magnetic": 0.2539571328592472,
+          "stored_total": 0.24109887937925611
+        },
+        "signed_contribution_to_total_l1": {
+          "internal": 0.046358561299078074,
+          "kinetic": 0.029957832945153237,
+          "magnetic": 0.16478248513501226
+        },
+        "signed_initial_total_difference": -0.010763168334960938,
+        "total_over_sum_component_l1": 0.4933640255208432
+      },
+      "64_to_64-half-cfl": {
+        "l1": {
+          "internal": 0.002359633111979256,
+          "kinetic": 0.00010333655650558512,
+          "magnetic": 0.0018269304501497066,
+          "stored_total": 0.001014894155794005
+        },
+        "signed_contribution_to_total_l1": {
+          "internal": 0.0017993487677383448,
+          "kinetic": 7.597292487898083e-05,
+          "magnetic": -0.0008604275368262818
+        },
+        "signed_initial_total_difference": 0.0,
+        "total_over_sum_component_l1": 0.23657757237411867
+      }
+    }
+  },
+  "endpoints": {
+    "128": {
+      "energy_closure": 1.4210854715202004e-14,
+      "fraction_hot_cells_initial": 0.008228302001953125,
+      "integrated_components": {
+        "internal": 2.443782882840085,
+        "kinetic": 0.1566714348431371,
+        "magnetic": 50.12144852957091,
+        "stored_total": 52.7219028472523
+      },
+      "integrated_initial_total": 52.72190284729003,
+      "resolution": 128,
+      "workflow": "slurm/792"
+    },
+    "32": {
+      "energy_closure": 7.105427357601002e-15,
+      "fraction_hot_cells_initial": 0.008544921875,
+      "integrated_components": {
+        "internal": 2.631420938990468,
+        "kinetic": 0.07765172898641971,
+        "magnetic": 50.059848230461185,
+        "stored_total": 52.76892089843738
+      },
+      "integrated_initial_total": 52.76892089843749,
+      "resolution": 32,
+      "workflow": "slurm/862"
+    },
+    "64": {
+      "energy_closure": 1.4210854715202004e-14,
+      "fraction_hot_cells_initial": 0.00830078125,
+      "integrated_components": {
+        "internal": 2.521018100715329,
+        "kinetic": 0.11843899154669901,
+        "magnetic": 50.093208923361836,
+        "stored_total": 52.73266601562182
+      },
+      "integrated_initial_total": 52.73266601562499,
+      "resolution": 64,
+      "workflow": "slurm/791"
+    },
+    "64-half-cfl": {
+      "energy_closure": 1.4210854715202004e-14,
+      "fraction_hot_cells_initial": 0.00830078125,
+      "integrated_components": {
+        "internal": 2.520779579052066,
+        "kinetic": 0.11847668699610199,
+        "magnetic": 50.09340974957344,
+        "stored_total": 52.73266601562202
+      },
+      "integrated_initial_total": 52.73266601562499,
+      "resolution": 64,
+      "workflow": "slurm/846"
+    }
+  },
+  "exact_archived_comparison_replay": true,
+  "original_jobs": [
+    "862",
+    "791",
+    "792",
+    "846"
+  ],
+  "physical_C03": false,
+  "registered": {
+    "bytes": 697,
+    "sha256": "7d5caf155fd8c10a38122e1cd27a79b50440d4f75d181ba7a9b493f9c9caae90"
+  },
+  "reviewer": "868",
+  "schema": "m2c-c03-blast-energy-uncertainty-audit-v1"
+}

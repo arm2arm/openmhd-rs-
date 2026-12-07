@@ -1,0 +1,16 @@
+{
+  "anchor": "blast64",
+  "candidate_case": {
+    "bytes": 747,
+    "sha256": "5b16aff605ef6ea66ace5e1d9301c111a7a98b3bcd1d2ff2b35fb156be8139c8"
+  },
+  "candidate_job": "556",
+  "candidate_manifest": {
+    "bytes": 2519,
+    "sha256": "e0c90ae4aa4afb4ca2e917ee137b623dfac942b64337c00fdd419e283a6a53bc"
+  },
+  "reference_inventory": {
+    "bytes": 13572,
+    "sha256": "2ac50001e8fa1faa874eab91a1422a6d3e7c81a43be63e5288ce75d34aa7285c"
+  }
+}

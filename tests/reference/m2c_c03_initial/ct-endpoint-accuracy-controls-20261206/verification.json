@@ -1,0 +1,1334 @@
+{
+  "accuracy": {
+    "results": [
+      {
+        "dispatch": {
+          "bytes": 250,
+          "sha256": "3530e21c6d2c985333109532dd71ebc5bf9aca076dcef8a93b51c5a79201a3ae"
+        },
+        "expected_source": {
+          "bytes": 2713,
+          "sha256": "d6bf3b0e511cb8ed789770b2cfca3e34685614bb5739c84bf3541ddb7b408b27"
+        },
+        "job": "1050",
+        "logs": {
+          "err": {
+            "bytes": 200,
+            "sha256": "4b559ab33960b3ff826c054afcd4a04e5cd97ae6a7216afa2fed005ec6926e6e"
+          },
+          "out": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "result": {
+          "counts": {
+            "errors": 0,
+            "expected_failures": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1,
+            "unexpected_successes": 0
+          },
+          "inputs": {
+            "bytes": 2713,
+            "sha256": "d6bf3b0e511cb8ed789770b2cfca3e34685614bb5739c84bf3541ddb7b408b27"
+          },
+          "job": "1050",
+          "passed": true,
+          "physical_C03": false,
+          "selector": "test_c03_fields.C03FieldTests.test_ct_restriction_keeps_unresolved_magnetic_energy_out_of_gas"
+        },
+        "result_pin": {
+          "bytes": 440,
+          "sha256": "fbde6c4b5333c7a66ec35d0e0f39757a98996ec227ef913eb2f82b0223adf1d6"
+        },
+        "scheduler": {
+          "ExitCode": "0:0",
+          "JobId": "1050",
+          "JobState": "COMPLETED",
+          "MinMemoryNode": "2G",
+          "NodeList": "nnew001",
+          "NumCPUs": "1",
+          "RunTime": "00:00:01"
+        },
+        "selector": "test_c03_fields.C03FieldTests.test_ct_restriction_keeps_unresolved_magnetic_energy_out_of_gas"
+      },
+      {
+        "dispatch": {
+          "bytes": 253,
+          "sha256": "ee61e9762a1bfbe73a3a02ccaa5f929de195ae7e0b7dd4f4200eed14dbc12b2a"
+        },
+        "expected_source": {
+          "bytes": 2713,
+          "sha256": "d6bf3b0e511cb8ed789770b2cfca3e34685614bb5739c84bf3541ddb7b408b27"
+        },
+        "job": "1051",
+        "logs": {
+          "err": {
+            "bytes": 203,
+            "sha256": "4bec47890e2168e96e06f2d2c74041a3a5f9cf3e4278c92c7342ec4bb2746e37"
+          },
+          "out": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "result": {
+          "counts": {
+            "errors": 0,
+            "expected_failures": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1,
+            "unexpected_successes": 0
+          },
+          "inputs": {
+            "bytes": 2713,
+            "sha256": "d6bf3b0e511cb8ed789770b2cfca3e34685614bb5739c84bf3541ddb7b408b27"
+          },
+          "job": "1051",
+          "passed": true,
+          "physical_C03": false,
+          "selector": "test_c03_fields.C03FieldTests.test_rejects_pinned_ct_table_from_another_cycle_and_unpinned_remap"
+        },
+        "result_pin": {
+          "bytes": 443,
+          "sha256": "96bdafff8b225ba682fd34a1e0ab07c08d6ca2a828af9588be8f1c22e46bbeb5"
+        },
+        "scheduler": {
+          "ExitCode": "0:0",
+          "JobId": "1051",
+          "JobState": "COMPLETED",
+          "MinMemoryNode": "2G",
+          "NodeList": "nnew001",
+          "NumCPUs": "1",
+          "RunTime": "00:00:02"
+        },
+        "selector": "test_c03_fields.C03FieldTests.test_rejects_pinned_ct_table_from_another_cycle_and_unpinned_remap"
+      },
+      {
+        "dispatch": {
+          "bytes": 247,
+          "sha256": "1f863a777cd661fddc2666d916735831d740412c5c5d4e95a76646f78d0ee134"
+        },
+        "expected_source": {
+          "bytes": 2713,
+          "sha256": "d6bf3b0e511cb8ed789770b2cfca3e34685614bb5739c84bf3541ddb7b408b27"
+        },
+        "job": "1052",
+        "logs": {
+          "err": {
+            "bytes": 197,
+            "sha256": "2b56bca72f067241a3b22c8c73542c7b84d7af7c2d4ef7e56cadeaca16b51c8b"
+          },
+          "out": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "result": {
+          "counts": {
+            "errors": 0,
+            "expected_failures": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1,
+            "unexpected_successes": 0
+          },
+          "inputs": {
+            "bytes": 2713,
+            "sha256": "d6bf3b0e511cb8ed789770b2cfca3e34685614bb5739c84bf3541ddb7b408b27"
+          },
+          "job": "1052",
+          "passed": true,
+          "physical_C03": false,
+          "selector": "test_c03_fields.C03FieldTests.test_explicit_finer_ct_ladder_keeps_the_same_comparison_grid"
+        },
+        "result_pin": {
+          "bytes": 437,
+          "sha256": "c1a939ac88f4b9a087c5d8115e34bc3dc9c27b70939a7ac60a18e4f5dd7b0a57"
+        },
+        "scheduler": {
+          "ExitCode": "0:0",
+          "JobId": "1052",
+          "JobState": "COMPLETED",
+          "MinMemoryNode": "2G",
+          "NodeList": "nnew001",
+          "NumCPUs": "1",
+          "RunTime": "00:00:02"
+        },
+        "selector": "test_c03_fields.C03FieldTests.test_explicit_finer_ct_ladder_keeps_the_same_comparison_grid"
+      },
+      {
+        "dispatch": {
+          "bytes": 253,
+          "sha256": "2bc3583132a047f5e3f1d4c4871761acdce9d4e20a605859844312b7da77ef5f"
+        },
+        "expected_source": {
+          "bytes": 2713,
+          "sha256": "d6bf3b0e511cb8ed789770b2cfca3e34685614bb5739c84bf3541ddb7b408b27"
+        },
+        "job": "1053",
+        "logs": {
+          "err": {
+            "bytes": 203,
+            "sha256": "5a82a167ea1994ffa267a8560104ff20a68a68ca730dccb2f0606e1b54c3f35e"
+          },
+          "out": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "result": {
+          "counts": {
+            "errors": 0,
+            "expected_failures": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1,
+            "unexpected_successes": 0
+          },
+          "inputs": {
+            "bytes": 2713,
+            "sha256": "d6bf3b0e511cb8ed789770b2cfca3e34685614bb5739c84bf3541ddb7b408b27"
+          },
+          "job": "1053",
+          "passed": true,
+          "physical_C03": false,
+          "selector": "test_c03_fields.C03FieldTests.test_midplane_averages_both_central_layers_and_keeps_physical_axes"
+        },
+        "result_pin": {
+          "bytes": 443,
+          "sha256": "4bd8100a25dd917aa3f200d4a5cab56122f891061bd3cd7f134390d7472f99f5"
+        },
+        "scheduler": {
+          "ExitCode": "0:0",
+          "JobId": "1053",
+          "JobState": "COMPLETED",
+          "MinMemoryNode": "2G",
+          "NodeList": "nnew001",
+          "NumCPUs": "1",
+          "RunTime": "00:00:02"
+        },
+        "selector": "test_c03_fields.C03FieldTests.test_midplane_averages_both_central_layers_and_keeps_physical_axes"
+      },
+      {
+        "dispatch": {
+          "bytes": 251,
+          "sha256": "5c91142e49e3935352b5f58d6f325cdf7e60baf4d6e1d3c1395cb36539fe70ef"
+        },
+        "expected_source": {
+          "bytes": 2713,
+          "sha256": "d6bf3b0e511cb8ed789770b2cfca3e34685614bb5739c84bf3541ddb7b408b27"
+        },
+        "job": "1054",
+        "logs": {
+          "err": {
+            "bytes": 201,
+            "sha256": "62586143f32ed35c22237d8adb27da897a5be44e0df66eb4934661cde46337c9"
+          },
+          "out": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "result": {
+          "counts": {
+            "errors": 0,
+            "expected_failures": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1,
+            "unexpected_successes": 0
+          },
+          "inputs": {
+            "bytes": 2713,
+            "sha256": "d6bf3b0e511cb8ed789770b2cfca3e34685614bb5739c84bf3541ddb7b408b27"
+          },
+          "job": "1054",
+          "passed": true,
+          "physical_C03": false,
+          "selector": "test_c03_fields.C03FieldTests.test_blast_central_inversion_uses_polar_momentum_and_axial_field"
+        },
+        "result_pin": {
+          "bytes": 441,
+          "sha256": "63d882446dbf09051d59ca4aedbb96884d780d5e39081717cfd7800f145aadce"
+        },
+        "scheduler": {
+          "ExitCode": "0:0",
+          "JobId": "1054",
+          "JobState": "COMPLETED",
+          "MinMemoryNode": "2G",
+          "NodeList": "nnew001",
+          "NumCPUs": "1",
+          "RunTime": "00:00:01"
+        },
+        "selector": "test_c03_fields.C03FieldTests.test_blast_central_inversion_uses_polar_momentum_and_axial_field"
+      },
+      {
+        "dispatch": {
+          "bytes": 241,
+          "sha256": "5ceb1fb6603a9e304297fdc694886718c14612e8aee80c98a7e3d7fb7974535f"
+        },
+        "expected_source": {
+          "bytes": 2713,
+          "sha256": "d6bf3b0e511cb8ed789770b2cfca3e34685614bb5739c84bf3541ddb7b408b27"
+        },
+        "job": "1055",
+        "logs": {
+          "err": {
+            "bytes": 191,
+            "sha256": "39d0a1687bf6955d8d6f151fede1dd9d8ed6f8784c38bef920030f5f74087ac9"
+          },
+          "out": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "result": {
+          "counts": {
+            "errors": 0,
+            "expected_failures": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1,
+            "unexpected_successes": 0
+          },
+          "inputs": {
+            "bytes": 2713,
+            "sha256": "d6bf3b0e511cb8ed789770b2cfca3e34685614bb5739c84bf3541ddb7b408b27"
+          },
+          "job": "1055",
+          "passed": true,
+          "physical_C03": false,
+          "selector": "test_c03_fields.C03FieldTests.test_accuracy_binds_case_to_frozen_ct_cycles_and_files"
+        },
+        "result_pin": {
+          "bytes": 431,
+          "sha256": "e92b2d852fa9162f9977180d298fbd52dcbae4fcd6d304bd058f9498221af0e0"
+        },
+        "scheduler": {
+          "ExitCode": "0:0",
+          "JobId": "1055",
+          "JobState": "COMPLETED",
+          "MinMemoryNode": "2G",
+          "NodeList": "nnew001",
+          "NumCPUs": "1",
+          "RunTime": "00:00:01"
+        },
+        "selector": "test_c03_fields.C03FieldTests.test_accuracy_binds_case_to_frozen_ct_cycles_and_files"
+      },
+      {
+        "dispatch": {
+          "bytes": 267,
+          "sha256": "f938c362a97d1d9173ba12f2473796319b2c97dbdc8541ec5a66294e7426eeb9"
+        },
+        "expected_source": {
+          "bytes": 2713,
+          "sha256": "d6bf3b0e511cb8ed789770b2cfca3e34685614bb5739c84bf3541ddb7b408b27"
+        },
+        "job": "1056",
+        "logs": {
+          "err": {
+            "bytes": 217,
+            "sha256": "d667b42425d8d98d5891efa86186f0723fff2f28ba2a8cd3ea3a20470f4425e3"
+          },
+          "out": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "result": {
+          "counts": {
+            "errors": 0,
+            "expected_failures": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1,
+            "unexpected_successes": 0
+          },
+          "inputs": {
+            "bytes": 2713,
+            "sha256": "d6bf3b0e511cb8ed789770b2cfca3e34685614bb5739c84bf3541ddb7b408b27"
+          },
+          "job": "1056",
+          "passed": true,
+          "physical_C03": false,
+          "selector": "test_c03_fields.C03FieldTests.test_reference_accuracy_limits_are_inclusive_and_use_the_measured_ct_differences"
+        },
+        "result_pin": {
+          "bytes": 457,
+          "sha256": "cd766899a818e1521e9eee4c2418222e1985370039503fb046aac35ecde739d8"
+        },
+        "scheduler": {
+          "ExitCode": "0:0",
+          "JobId": "1056",
+          "JobState": "COMPLETED",
+          "MinMemoryNode": "2G",
+          "NodeList": "nnew001",
+          "NumCPUs": "1",
+          "RunTime": "00:00:01"
+        },
+        "selector": "test_c03_fields.C03FieldTests.test_reference_accuracy_limits_are_inclusive_and_use_the_measured_ct_differences"
+      },
+      {
+        "dispatch": {
+          "bytes": 247,
+          "sha256": "1c48e7562cf0c6c0a9c22e74712da30bc9d7f0a02349430d11e9ae4a65cc7ff7"
+        },
+        "expected_source": {
+          "bytes": 2713,
+          "sha256": "d6bf3b0e511cb8ed789770b2cfca3e34685614bb5739c84bf3541ddb7b408b27"
+        },
+        "job": "1057",
+        "logs": {
+          "err": {
+            "bytes": 197,
+            "sha256": "756de4bf09eea01c33b240914792d915664ae7446eedcc5b015b9d8f8c220875"
+          },
+          "out": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "result": {
+          "counts": {
+            "errors": 0,
+            "expected_failures": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1,
+            "unexpected_successes": 0
+          },
+          "inputs": {
+            "bytes": 2713,
+            "sha256": "d6bf3b0e511cb8ed789770b2cfca3e34685614bb5739c84bf3541ddb7b408b27"
+          },
+          "job": "1057",
+          "passed": true,
+          "physical_C03": false,
+          "selector": "test_c03_fields.C03FieldTests.test_spectral_and_blast_inversion_checks_use_distinct_limits"
+        },
+        "result_pin": {
+          "bytes": 437,
+          "sha256": "b421f67b1345c92654df74c0ce7b52813b08745b0f96655e6fd4dc06373ad930"
+        },
+        "scheduler": {
+          "ExitCode": "0:0",
+          "JobId": "1057",
+          "JobState": "COMPLETED",
+          "MinMemoryNode": "2G",
+          "NodeList": "nnew001",
+          "NumCPUs": "1",
+          "RunTime": "00:00:02"
+        },
+        "selector": "test_c03_fields.C03FieldTests.test_spectral_and_blast_inversion_checks_use_distinct_limits"
+      },
+      {
+        "dispatch": {
+          "bytes": 266,
+          "sha256": "2f6251c85ae1e0be808797393cdee4d80f6efe7ae04c6ed2a84ceb7f715284e7"
+        },
+        "expected_source": {
+          "bytes": 2713,
+          "sha256": "d6bf3b0e511cb8ed789770b2cfca3e34685614bb5739c84bf3541ddb7b408b27"
+        },
+        "job": "1058",
+        "logs": {
+          "err": {
+            "bytes": 216,
+            "sha256": "bfa58fb26c2f507c102afffa8d7ee0233056e24a5eb7267697ac48cadb89c6b0"
+          },
+          "out": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "result": {
+          "counts": {
+            "errors": 0,
+            "expected_failures": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1,
+            "unexpected_successes": 0
+          },
+          "inputs": {
+            "bytes": 2713,
+            "sha256": "d6bf3b0e511cb8ed789770b2cfca3e34685614bb5739c84bf3541ddb7b408b27"
+          },
+          "job": "1058",
+          "passed": true,
+          "physical_C03": false,
+          "selector": "test_c03_fields.C03FieldTests.test_optional_accuracy_uses_projected_cells_keeps_full_physical_status_separate"
+        },
+        "result_pin": {
+          "bytes": 456,
+          "sha256": "a23ad3bd3f870377ae5b85404a5d5a01bf808c4204cd77480ea73717ce3193bd"
+        },
+        "scheduler": {
+          "ExitCode": "0:0",
+          "JobId": "1058",
+          "JobState": "COMPLETED",
+          "MinMemoryNode": "2G",
+          "NodeList": "nnew001",
+          "NumCPUs": "1",
+          "RunTime": "00:00:02"
+        },
+        "selector": "test_c03_fields.C03FieldTests.test_optional_accuracy_uses_projected_cells_keeps_full_physical_status_separate"
+      }
+    ],
+    "source": {
+      "commit": "f4dc16fbff9fc8315f1d7ba47b5c4c57c18fc5be",
+      "controls": [
+        "test_c03_fields.C03FieldTests.test_ct_restriction_keeps_unresolved_magnetic_energy_out_of_gas",
+        "test_c03_fields.C03FieldTests.test_rejects_pinned_ct_table_from_another_cycle_and_unpinned_remap",
+        "test_c03_fields.C03FieldTests.test_explicit_finer_ct_ladder_keeps_the_same_comparison_grid",
+        "test_c03_fields.C03FieldTests.test_midplane_averages_both_central_layers_and_keeps_physical_axes",
+        "test_c03_fields.C03FieldTests.test_blast_central_inversion_uses_polar_momentum_and_axial_field",
+        "test_c03_fields.C03FieldTests.test_accuracy_binds_case_to_frozen_ct_cycles_and_files",
+        "test_c03_fields.C03FieldTests.test_reference_accuracy_limits_are_inclusive_and_use_the_measured_ct_differences",
+        "test_c03_fields.C03FieldTests.test_spectral_and_blast_inversion_checks_use_distinct_limits",
+        "test_c03_fields.C03FieldTests.test_optional_accuracy_uses_projected_cells_keeps_full_physical_status_separate"
+      ],
+      "from_reference": "3c3acf0e1bacfff2f26b4dc4836690f822a67ca25fcad0fd851409055bbb5729",
+      "git_files": {
+        "reference_accuracy_v1.json": {
+          "bytes": 7859,
+          "path": "benchmarks/m2/c03/reference_accuracy_v1.json",
+          "sha256": "4639fffc682d0820a60d9fdf04ac27a49d1907129b0552ae79d9d6dcba2ac7f5"
+        },
+        "review_c03_accuracy.py": {
+          "bytes": 4775,
+          "path": "benchmarks/m2/c03/review_c03_accuracy.py",
+          "sha256": "d40d75da2d594413e9245021ea5b396b2aeac01d249811451f96488c36b71665"
+        },
+        "review_c03_fields.py": {
+          "bytes": 8520,
+          "path": "benchmarks/m2/c03/review_c03_fields.py",
+          "sha256": "68fa4fefcb5c8a4232bbd527bfe4f52016620db5be340650a228a342c994bdd4"
+        },
+        "test_c03_fields.py": {
+          "bytes": 13312,
+          "path": "benchmarks/m2/c03/test_c03_fields.py",
+          "sha256": "f58a5b27576fe5bf2b64a048c1a68e4cd64a10d79408571454d5c813d9b493d5"
+        },
+        "voronoi_cartesian_remap.py": {
+          "bytes": 10844,
+          "path": "benchmarks/m2/c03/voronoi_cartesian_remap.py",
+          "sha256": "2bd592112cfceba19672e8e7e59a4f379e33d869b5e1696f708e5682d7f5420c"
+        }
+      },
+      "staging_correction": "AST found five existing and four new tests. The first expected count was eight."
+    },
+    "stage": {
+      "bytes": 2713,
+      "sha256": "d6bf3b0e511cb8ed789770b2cfca3e34685614bb5739c84bf3541ddb7b408b27"
+    }
+  },
+  "archive": {
+    "bytes": 12968,
+    "sha256": "6ddb609637e3a1ba21dc6a024ebdff4c065649091a048c1c6542087f63f0b821"
+  },
+  "full_C03": false,
+  "product": {
+    "results": [
+      {
+        "dispatch": {
+          "bytes": 264,
+          "sha256": "66c4056d866afc00e583a2dd49c5fba9b022675bd54bf747cc4fb8bead02ae68"
+        },
+        "expected_source": {
+          "bytes": 4876,
+          "sha256": "611fab6517088fd712069fff6f8a7f36018fb5e205063354c513a8bac8664e5e"
+        },
+        "job": "1060",
+        "logs": {
+          "err": {
+            "bytes": 214,
+            "sha256": "628840f647f26f5e80a02fa7d1a0b4a297e2798aed4948f40d6715b35f568ebc"
+          },
+          "out": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "result": {
+          "counts": {
+            "errors": 0,
+            "expected_failures": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1,
+            "unexpected_successes": 0
+          },
+          "inputs": {
+            "bytes": 4876,
+            "sha256": "611fab6517088fd712069fff6f8a7f36018fb5e205063354c513a8bac8664e5e"
+          },
+          "job": "1060",
+          "passed": true,
+          "physical_C03": false,
+          "selector": "test_voronoi_cartesian_remap.VoronoiRemapTests.test_nonuniform_wrapped_product_remap_matches_exact_polygons"
+        },
+        "result_pin": {
+          "bytes": 454,
+          "sha256": "b7fed8a7ad8a9db3dea8c2ec2daa15e8f974b8c23adcb5e9b7a250261826fdeb"
+        },
+        "scheduler": {
+          "ExitCode": "0:0",
+          "JobId": "1060",
+          "JobState": "COMPLETED",
+          "MinMemoryNode": "2G",
+          "NodeList": "nnew002",
+          "NumCPUs": "1",
+          "RunTime": "00:00:05"
+        },
+        "selector": "test_voronoi_cartesian_remap.VoronoiRemapTests.test_nonuniform_wrapped_product_remap_matches_exact_polygons"
+      },
+      {
+        "dispatch": {
+          "bytes": 283,
+          "sha256": "99c9fd11866f480d86735dcbd2a46fb7958f1f4f4ed7c05633ce8c726028c076"
+        },
+        "expected_source": {
+          "bytes": 4876,
+          "sha256": "611fab6517088fd712069fff6f8a7f36018fb5e205063354c513a8bac8664e5e"
+        },
+        "job": "1061",
+        "logs": {
+          "err": {
+            "bytes": 233,
+            "sha256": "5512a35c180dc0e2529ba70767b232e681b1a688dd2cab14f80d9892f647c592"
+          },
+          "out": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "result": {
+          "counts": {
+            "errors": 0,
+            "expected_failures": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1,
+            "unexpected_successes": 0
+          },
+          "inputs": {
+            "bytes": 4876,
+            "sha256": "611fab6517088fd712069fff6f8a7f36018fb5e205063354c513a8bac8664e5e"
+          },
+          "job": "1061",
+          "passed": true,
+          "physical_C03": false,
+          "selector": "test_voronoi_cartesian_remap.VoronoiRemapTests.test_wrapped_cartesian_mesh_preserves_mass_momentum_energy_and_field_statistics"
+        },
+        "result_pin": {
+          "bytes": 473,
+          "sha256": "26014c67e52e0c9b3724bc4b75097c5ad12a45494020955768d04969d949b9b4"
+        },
+        "scheduler": {
+          "ExitCode": "0:0",
+          "JobId": "1061",
+          "JobState": "COMPLETED",
+          "MinMemoryNode": "2G",
+          "NodeList": "nnew002",
+          "NumCPUs": "1",
+          "RunTime": "00:00:02"
+        },
+        "selector": "test_voronoi_cartesian_remap.VoronoiRemapTests.test_wrapped_cartesian_mesh_preserves_mass_momentum_energy_and_field_statistics"
+      },
+      {
+        "dispatch": {
+          "bytes": 268,
+          "sha256": "6f5d6fb647b4a575fecb4c6d47b578e99acda93479c049b9d42fde07baffa061"
+        },
+        "expected_source": {
+          "bytes": 4876,
+          "sha256": "611fab6517088fd712069fff6f8a7f36018fb5e205063354c513a8bac8664e5e"
+        },
+        "job": "1062",
+        "logs": {
+          "err": {
+            "bytes": 218,
+            "sha256": "ae4eeda60e1c9769ed3cf5fdd0159a4c4157980de63d8d08659a45c8210935a1"
+          },
+          "out": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "result": {
+          "counts": {
+            "errors": 0,
+            "expected_failures": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1,
+            "unexpected_successes": 0
+          },
+          "inputs": {
+            "bytes": 4876,
+            "sha256": "611fab6517088fd712069fff6f8a7f36018fb5e205063354c513a8bac8664e5e"
+          },
+          "job": "1062",
+          "passed": true,
+          "physical_C03": false,
+          "selector": "test_voronoi_cartesian_remap.VoronoiRemapTests.test_rejects_mismatched_native_volume_before_projecting_material"
+        },
+        "result_pin": {
+          "bytes": 458,
+          "sha256": "3929a817d63a587389af89de60cb53837bd90ca9b55ec16d19e97d7f011dd7c8"
+        },
+        "scheduler": {
+          "ExitCode": "0:0",
+          "JobId": "1062",
+          "JobState": "COMPLETED",
+          "MinMemoryNode": "2G",
+          "NodeList": "nnew002",
+          "NumCPUs": "1",
+          "RunTime": "00:00:02"
+        },
+        "selector": "test_voronoi_cartesian_remap.VoronoiRemapTests.test_rejects_mismatched_native_volume_before_projecting_material"
+      },
+      {
+        "dispatch": {
+          "bytes": 212,
+          "sha256": "1ae184cebc757f0b65a889e5a3ab0d2cc4592814f36d860dfaf86d200fba7cdf"
+        },
+        "expected_source": {
+          "bytes": 4876,
+          "sha256": "611fab6517088fd712069fff6f8a7f36018fb5e205063354c513a8bac8664e5e"
+        },
+        "job": "1063",
+        "logs": {
+          "err": {
+            "bytes": 162,
+            "sha256": "a42f38223e3fff648e787aeb32e1b1d5e04e67acb523759b1c24c6a5da924fb9"
+          },
+          "out": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "result": {
+          "counts": {
+            "errors": 0,
+            "expected_failures": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1,
+            "unexpected_successes": 0
+          },
+          "inputs": {
+            "bytes": 4876,
+            "sha256": "611fab6517088fd712069fff6f8a7f36018fb5e205063354c513a8bac8664e5e"
+          },
+          "job": "1063",
+          "passed": true,
+          "physical_C03": false,
+          "selector": "test_product_replay.ArchivedRemapTests.test_blast_fixed"
+        },
+        "result_pin": {
+          "bytes": 402,
+          "sha256": "19f91326efa461f45ff53cb38febc48549a44f40ca471cfc592301daaadcf655"
+        },
+        "scheduler": {
+          "ExitCode": "0:0",
+          "JobId": "1063",
+          "JobState": "COMPLETED",
+          "MinMemoryNode": "2G",
+          "NodeList": "nnew002",
+          "NumCPUs": "1",
+          "RunTime": "00:00:10"
+        },
+        "selector": "test_product_replay.ArchivedRemapTests.test_blast_fixed",
+        "timing": {
+          "case": {
+            "end_time": 0.0001220703125,
+            "files": {
+              "endpoint": {
+                "bytes": 1131084,
+                "sha256": "25f97aa8ac96a63bafc66a7a8abf9878416873eb2160c837e5dc23dfe34c9f96"
+              },
+              "grid.npz": {
+                "bytes": 15783,
+                "sha256": "8272e7b8e324d76b551f5eadb8d0ce040ecd00a82ad53cf81aa7d3963d212d7c"
+              },
+              "initial": {
+                "bytes": 176303,
+                "sha256": "e6918047bba96615ea9df5cb74a83a3d96b66c3d9079669ec7fef57434f8b9ae"
+              }
+            },
+            "fixture": "periodic-blast-v1",
+            "motion": "fixed",
+            "n": 8,
+            "original_receipt": {
+              "bytes": 8661,
+              "sha256": "1fb3dd44199217fda494c98db411b2c86ee034858d8075456b712c961943cb3d"
+            }
+          },
+          "grid_sha256": "5ca073cefa10841c3b29561567f68eaae91293bb7f7de040dc246d32d7ef781c",
+          "native_evolution_executed": false,
+          "observed_seconds": {
+            "polygon": [
+              4.103772836999269,
+              4.098171496996656
+            ],
+            "product": [
+              0.05355737599893473,
+              0.05398178799805464
+            ]
+          },
+          "physical_C03": false,
+          "same_grid_as_original": true,
+          "scientific_remap": {
+            "bytes": 438,
+            "sha256": "56e94a6f95efc62719347874a40e2ea815498e20a8fcfe45d5013e1a58561ec2"
+          },
+          "speedup": 76.26937042420698
+        },
+        "timing_pin": {
+          "bytes": 1216,
+          "sha256": "a65f3971f789c3e11d6614499e983019fa12782c7b4234cd5c5630c80deb59c3"
+        }
+      },
+      {
+        "dispatch": {
+          "bytes": 212,
+          "sha256": "fbbbcca70a58e1aff13a6e2dfe8dac15b5515e0ee5fd4b08f390fa722fa94718"
+        },
+        "expected_source": {
+          "bytes": 4876,
+          "sha256": "611fab6517088fd712069fff6f8a7f36018fb5e205063354c513a8bac8664e5e"
+        },
+        "job": "1064",
+        "logs": {
+          "err": {
+            "bytes": 163,
+            "sha256": "3ff98d875c9ce17d4644cc5be7bfbce2a0482960a4aaf61f6dac31210915f582"
+          },
+          "out": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "result": {
+          "counts": {
+            "errors": 0,
+            "expected_failures": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1,
+            "unexpected_successes": 0
+          },
+          "inputs": {
+            "bytes": 4876,
+            "sha256": "611fab6517088fd712069fff6f8a7f36018fb5e205063354c513a8bac8664e5e"
+          },
+          "job": "1064",
+          "passed": true,
+          "physical_C03": false,
+          "selector": "test_product_replay.ArchivedRemapTests.test_blast_rigid"
+        },
+        "result_pin": {
+          "bytes": 402,
+          "sha256": "5f5cdf9d17098924f74b14559ee57315b77a7d3630452716faa57341cf66d10c"
+        },
+        "scheduler": {
+          "ExitCode": "0:0",
+          "JobId": "1064",
+          "JobState": "COMPLETED",
+          "MinMemoryNode": "2G",
+          "NodeList": "nnew002",
+          "NumCPUs": "1",
+          "RunTime": "00:00:33"
+        },
+        "selector": "test_product_replay.ArchivedRemapTests.test_blast_rigid",
+        "timing": {
+          "case": {
+            "end_time": 0.0001220703125,
+            "files": {
+              "endpoint": {
+                "bytes": 1131084,
+                "sha256": "6d850611be2ff5d3c1e699165a2a6c1dfdb35e6d65bf73df79aee02b27e4c530"
+              },
+              "grid.npz": {
+                "bytes": 34588,
+                "sha256": "d8fd8125909056f608c89444d039f518852c4d0684b7b1d4570a4297d1dbe80a"
+              },
+              "initial": {
+                "bytes": 176303,
+                "sha256": "e6918047bba96615ea9df5cb74a83a3d96b66c3d9079669ec7fef57434f8b9ae"
+              }
+            },
+            "fixture": "periodic-blast-v1",
+            "motion": "rigid",
+            "n": 8,
+            "original_receipt": {
+              "bytes": 8661,
+              "sha256": "1fb3dd44199217fda494c98db411b2c86ee034858d8075456b712c961943cb3d"
+            }
+          },
+          "grid_sha256": "af07a8111a75bf8b4ffde214f51b8f04c3003097bb13dcf9f7c0f46e15831f5b",
+          "native_evolution_executed": false,
+          "observed_seconds": {
+            "polygon": [
+              15.1269980559955,
+              15.171203572004742
+            ],
+            "product": [
+              0.15523487300379202,
+              0.15486649299418787
+            ]
+          },
+          "physical_C03": false,
+          "same_grid_as_original": true,
+          "scientific_remap": {
+            "bytes": 497,
+            "sha256": "bb3df0bff70aea6cacdb0a19af110036a46eafd1c039b640dad6b7d6c98c268a"
+          },
+          "speedup": 97.70418627629527
+        },
+        "timing_pin": {
+          "bytes": 1216,
+          "sha256": "4bdefb41a2df5a1dbd9d4367f97568cd5b978dd0f41d01041e316f81cdf27797"
+        }
+      },
+      {
+        "dispatch": {
+          "bytes": 216,
+          "sha256": "966e870fcbee8981df51a79005f7a41158d8a8e2684008dc672c5dd1b092ff87"
+        },
+        "expected_source": {
+          "bytes": 4876,
+          "sha256": "611fab6517088fd712069fff6f8a7f36018fb5e205063354c513a8bac8664e5e"
+        },
+        "job": "1065",
+        "logs": {
+          "err": {
+            "bytes": 167,
+            "sha256": "42acdf60d574ce2d2db44414a235937f48fbe28c640bf8fb5e77e766944eff8f"
+          },
+          "out": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "result": {
+          "counts": {
+            "errors": 0,
+            "expected_failures": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1,
+            "unexpected_successes": 0
+          },
+          "inputs": {
+            "bytes": 4876,
+            "sha256": "611fab6517088fd712069fff6f8a7f36018fb5e205063354c513a8bac8664e5e"
+          },
+          "job": "1065",
+          "passed": true,
+          "physical_C03": false,
+          "selector": "test_product_replay.ArchivedRemapTests.test_blast_separable"
+        },
+        "result_pin": {
+          "bytes": 406,
+          "sha256": "f894941cf1dcffcc368357e4da3a87235cd005b037204b598f5e7c5d8c116ffc"
+        },
+        "scheduler": {
+          "ExitCode": "0:0",
+          "JobId": "1065",
+          "JobState": "COMPLETED",
+          "MinMemoryNode": "2G",
+          "NodeList": "nnew002",
+          "NumCPUs": "1",
+          "RunTime": "00:00:25"
+        },
+        "selector": "test_product_replay.ArchivedRemapTests.test_blast_separable",
+        "timing": {
+          "case": {
+            "end_time": 0.0001220703125,
+            "files": {
+              "endpoint": {
+                "bytes": 1131084,
+                "sha256": "002311b81cb9686266c8d118c84be12bba939cae3d1e62b8a694844ea471631e"
+              },
+              "grid.npz": {
+                "bytes": 34072,
+                "sha256": "97576bc1e810249d7aadce0c4c109e335ea59e8c1d6cb5b8889300f5300fdc3a"
+              },
+              "initial": {
+                "bytes": 176303,
+                "sha256": "e6918047bba96615ea9df5cb74a83a3d96b66c3d9079669ec7fef57434f8b9ae"
+              }
+            },
+            "fixture": "periodic-blast-v1",
+            "motion": "separable",
+            "n": 8,
+            "original_receipt": {
+              "bytes": 5637,
+              "sha256": "a4dbbb154f7e02a933fe2f553c873f5040ffed5bd982e8e3cb01f67c2c4e78d7"
+            }
+          },
+          "grid_sha256": "849b06beb01d198976d0d19e6f19777eafafeb2f0aab6444c329620635c9fa96",
+          "native_evolution_executed": false,
+          "observed_seconds": {
+            "polygon": [
+              11.448464449000312,
+              11.462149687999045
+            ],
+            "product": [
+              0.12435273399751168,
+              0.12364518800313817
+            ]
+          },
+          "physical_C03": false,
+          "same_grid_as_original": true,
+          "scientific_remap": {
+            "bytes": 489,
+            "sha256": "ea93b56b20e2fd435b485e4589bac88daf032d6677bbb24b45d19475927ef966"
+          },
+          "speedup": 92.38228269081755
+        },
+        "timing_pin": {
+          "bytes": 1222,
+          "sha256": "9143050af8daf6d67e1df107a648ddc1206d3f7c3c9fe1aa78df9534603c4743"
+        }
+      },
+      {
+        "dispatch": {
+          "bytes": 213,
+          "sha256": "db93a3192e8ee78183f7fc8a1d5ffc50e2a8848be3dc698ceb3464b1e20c65e1"
+        },
+        "expected_source": {
+          "bytes": 4876,
+          "sha256": "611fab6517088fd712069fff6f8a7f36018fb5e205063354c513a8bac8664e5e"
+        },
+        "job": "1066",
+        "logs": {
+          "err": {
+            "bytes": 163,
+            "sha256": "5751738e47f146ec8a966adbfd836432fd1a621a31eb78cab4a6cdd8f14bd26a"
+          },
+          "out": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "result": {
+          "counts": {
+            "errors": 0,
+            "expected_failures": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1,
+            "unexpected_successes": 0
+          },
+          "inputs": {
+            "bytes": 4876,
+            "sha256": "611fab6517088fd712069fff6f8a7f36018fb5e205063354c513a8bac8664e5e"
+          },
+          "job": "1066",
+          "passed": true,
+          "physical_C03": false,
+          "selector": "test_product_replay.ArchivedRemapTests.test_vortex_fixed"
+        },
+        "result_pin": {
+          "bytes": 403,
+          "sha256": "d82f877035c94a325ce188efbdb3b1425b97a5057b1751fee91e088a44b1800a"
+        },
+        "scheduler": {
+          "ExitCode": "0:0",
+          "JobId": "1066",
+          "JobState": "COMPLETED",
+          "MinMemoryNode": "2G",
+          "NodeList": "nnew002",
+          "NumCPUs": "1",
+          "RunTime": "00:00:10"
+        },
+        "selector": "test_product_replay.ArchivedRemapTests.test_vortex_fixed",
+        "timing": {
+          "case": {
+            "end_time": 0.001953125,
+            "files": {
+              "endpoint": {
+                "bytes": 1131084,
+                "sha256": "350bbe0745d30d4af20798b933c870ebc34dd29c580aeaf96470ab6cedb36503"
+              },
+              "grid.npz": {
+                "bytes": 30226,
+                "sha256": "da2d22a259fc79a278480198fc18c151fe87ea65a0a5764aa41647c9cd90ab06"
+              },
+              "initial": {
+                "bytes": 176309,
+                "sha256": "b89aa93c3e106c79dd95a449f9d536cee75920e80489c87576f756d16d0ca9ca"
+              }
+            },
+            "fixture": "periodic-orszag-tang-v1",
+            "motion": "fixed",
+            "n": 8,
+            "original_receipt": {
+              "bytes": 8661,
+              "sha256": "1fb3dd44199217fda494c98db411b2c86ee034858d8075456b712c961943cb3d"
+            }
+          },
+          "grid_sha256": "6e100a6fc384a754635f155e1a3669e002ce7ed9f5f74d56e967f7d227e52609",
+          "native_evolution_executed": false,
+          "observed_seconds": {
+            "polygon": [
+              4.078040650994808,
+              4.063996848999523
+            ],
+            "product": [
+              0.05584555600216845,
+              0.055444471996452194
+            ]
+          },
+          "physical_C03": false,
+          "same_grid_as_original": true,
+          "scientific_remap": {
+            "bytes": 476,
+            "sha256": "ac67696df3ffda495aafdc563bd803d8ac2217178c7da29304d39fcf408d14b8"
+          },
+          "speedup": 73.1605306101212
+        },
+        "timing_pin": {
+          "bytes": 1218,
+          "sha256": "68ca8f8e6374516b6860f59fd5b1435dd0f646a629394cbaab21702b002c324c"
+        }
+      },
+      {
+        "dispatch": {
+          "bytes": 213,
+          "sha256": "8b8d100f91b82f62c459c02c6fcad4206a6da13bed8827353d4263e83e6ac764"
+        },
+        "expected_source": {
+          "bytes": 4876,
+          "sha256": "611fab6517088fd712069fff6f8a7f36018fb5e205063354c513a8bac8664e5e"
+        },
+        "job": "1067",
+        "logs": {
+          "err": {
+            "bytes": 164,
+            "sha256": "e26719e044a0c16e8adddea338f13f09ece01d5bfa99fdf4af1ca65e8d5c4870"
+          },
+          "out": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "result": {
+          "counts": {
+            "errors": 0,
+            "expected_failures": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1,
+            "unexpected_successes": 0
+          },
+          "inputs": {
+            "bytes": 4876,
+            "sha256": "611fab6517088fd712069fff6f8a7f36018fb5e205063354c513a8bac8664e5e"
+          },
+          "job": "1067",
+          "passed": true,
+          "physical_C03": false,
+          "selector": "test_product_replay.ArchivedRemapTests.test_vortex_rigid"
+        },
+        "result_pin": {
+          "bytes": 403,
+          "sha256": "1d23e3570d8491cda25f914b88b2aa7cdcf6005ba664c346d9af8baffd2c65a7"
+        },
+        "scheduler": {
+          "ExitCode": "0:0",
+          "JobId": "1067",
+          "JobState": "COMPLETED",
+          "MinMemoryNode": "2G",
+          "NodeList": "nnew002",
+          "NumCPUs": "1",
+          "RunTime": "00:00:32"
+        },
+        "selector": "test_product_replay.ArchivedRemapTests.test_vortex_rigid",
+        "timing": {
+          "case": {
+            "end_time": 0.001953125,
+            "files": {
+              "endpoint": {
+                "bytes": 1131084,
+                "sha256": "18125891a2b558060d03f469e89e10ca5f76fb98d51d1b1d60ecd1c4674b02df"
+              },
+              "grid.npz": {
+                "bytes": 39069,
+                "sha256": "76b68bf2ad80171716f15f5d6c596b5e6c8740a02faa571c85b274acd8ae1595"
+              },
+              "initial": {
+                "bytes": 176309,
+                "sha256": "b89aa93c3e106c79dd95a449f9d536cee75920e80489c87576f756d16d0ca9ca"
+              }
+            },
+            "fixture": "periodic-orszag-tang-v1",
+            "motion": "rigid",
+            "n": 8,
+            "original_receipt": {
+              "bytes": 8661,
+              "sha256": "1fb3dd44199217fda494c98db411b2c86ee034858d8075456b712c961943cb3d"
+            }
+          },
+          "grid_sha256": "9f93fa7f7971faf2df6c74019403406368de0c472973668fe1b6e99a6c7994ae",
+          "native_evolution_executed": false,
+          "observed_seconds": {
+            "polygon": [
+              14.914520924001408,
+              14.946292158994765
+            ],
+            "product": [
+              0.15042057599930558,
+              0.15138918400043622
+            ]
+          },
+          "physical_C03": false,
+          "same_grid_as_original": true,
+          "scientific_remap": {
+            "bytes": 531,
+            "sha256": "df14b755913721803281c014c76b70a26b351f9e42ab469b335eb76c2089aaa4"
+          },
+          "speedup": 98.93918965053257
+        },
+        "timing_pin": {
+          "bytes": 1220,
+          "sha256": "6ed036fc7d03fa1272e6f52e06c8007af8c87af21b0391afe4199a6b6d1f1cfa"
+        }
+      },
+      {
+        "dispatch": {
+          "bytes": 217,
+          "sha256": "78ed24d88625a136b4e6dbc7e283ee566c7c96c65d445d340b0bf294e660c15e"
+        },
+        "expected_source": {
+          "bytes": 4876,
+          "sha256": "611fab6517088fd712069fff6f8a7f36018fb5e205063354c513a8bac8664e5e"
+        },
+        "job": "1068",
+        "logs": {
+          "err": {
+            "bytes": 168,
+            "sha256": "94533bc7379a8650ad411a4808297e0d0f2998b149313068c997205c395bea8f"
+          },
+          "out": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "result": {
+          "counts": {
+            "errors": 0,
+            "expected_failures": 0,
+            "failures": 0,
+            "skipped": 0,
+            "tests": 1,
+            "unexpected_successes": 0
+          },
+          "inputs": {
+            "bytes": 4876,
+            "sha256": "611fab6517088fd712069fff6f8a7f36018fb5e205063354c513a8bac8664e5e"
+          },
+          "job": "1068",
+          "passed": true,
+          "physical_C03": false,
+          "selector": "test_product_replay.ArchivedRemapTests.test_vortex_separable"
+        },
+        "result_pin": {
+          "bytes": 407,
+          "sha256": "427185c41840a1be64d1a46cd1e3937c19c5fc67dd7ed0d16829b158f71abf78"
+        },
+        "scheduler": {
+          "ExitCode": "0:0",
+          "JobId": "1068",
+          "JobState": "COMPLETED",
+          "MinMemoryNode": "2G",
+          "NodeList": "nnew002",
+          "NumCPUs": "1",
+          "RunTime": "00:00:24"
+        },
+        "selector": "test_product_replay.ArchivedRemapTests.test_vortex_separable",
+        "timing": {
+          "case": {
+            "end_time": 0.001953125,
+            "files": {
+              "endpoint": {
+                "bytes": 1131084,
+                "sha256": "8c95178603d4ae07340073cdd7c0134a7c4e9dbac7f29a41b70ee01bc8d8b4ec"
+              },
+              "grid.npz": {
+                "bytes": 39076,
+                "sha256": "e27b98dc38a212baca95d21dc272e07b7e3b4da35cfaa3596b51b14e4589bf36"
+              },
+              "initial": {
+                "bytes": 176309,
+                "sha256": "b89aa93c3e106c79dd95a449f9d536cee75920e80489c87576f756d16d0ca9ca"
+              }
+            },
+            "fixture": "periodic-orszag-tang-v1",
+            "motion": "separable",
+            "n": 8,
+            "original_receipt": {
+              "bytes": 5637,
+              "sha256": "a4dbbb154f7e02a933fe2f553c873f5040ffed5bd982e8e3cb01f67c2c4e78d7"
+            }
+          },
+          "grid_sha256": "6e4e6c36d47dd1c96bda2b963d72ba6c2cf753f5fa82cdf9bcddc3e0915bfa7c",
+          "native_evolution_executed": false,
+          "observed_seconds": {
+            "polygon": [
+              11.220324169000378,
+              11.240276511998673
+            ],
+            "product": [
+              0.13346401099988725,
+              0.13417098199715838
+            ]
+          },
+          "physical_C03": false,
+          "same_grid_as_original": true,
+          "scientific_remap": {
+            "bytes": 531,
+            "sha256": "68a5e501382ded6f0c4380f81bba2017c09495593de17f17e2835f915ac10a1b"
+          },
+          "speedup": 83.92251113906838
+        },
+        "timing_pin": {
+          "bytes": 1224,
+          "sha256": "1d956e0caee3c6d5d2c0530da5558413f92a0fe57353e0201405abcde4dcbb41"
+        }
+      }
+    ],
+    "source": {
+      "baseline": "f4dc16fb",
+      "commit": "dc6aa1ab65d82e0c1174d42172f5ef35f7aed15b",
+      "selectors": [
+        "test_voronoi_cartesian_remap.VoronoiRemapTests.test_nonuniform_wrapped_product_remap_matches_exact_polygons",
+        "test_voronoi_cartesian_remap.VoronoiRemapTests.test_wrapped_cartesian_mesh_preserves_mass_momentum_energy_and_field_statistics",
+        "test_voronoi_cartesian_remap.VoronoiRemapTests.test_rejects_mismatched_native_volume_before_projecting_material",
+        "test_product_replay.ArchivedRemapTests.test_blast_fixed",
+        "test_product_replay.ArchivedRemapTests.test_blast_rigid",
+        "test_product_replay.ArchivedRemapTests.test_blast_separable",
+        "test_product_replay.ArchivedRemapTests.test_vortex_fixed",
+        "test_product_replay.ArchivedRemapTests.test_vortex_rigid",
+        "test_product_replay.ArchivedRemapTests.test_vortex_separable"
+      ]
+    },
+    "stage": {
+      "bytes": 4876,
+      "sha256": "611fab6517088fd712069fff6f8a7f36018fb5e205063354c513a8bac8664e5e"
+    }
+  },
+  "runtime_inventory": {
+    "bytes": 78,
+    "sha256": "f0101d266cdd5b57b81e00736c1d36ea128f934299968c0d093e30630892b4fb"
+  },
+  "schema": "openmhd-c03-endpoint-review-controls-v1"
+}

@@ -1,0 +1,219 @@
+{
+  "archived_inputs": {
+    "evidence.tar.gz": {
+      "bytes": 1072538,
+      "sha256": "27fd8e7b8db097a9bbfb48a7a9a5a979a9fbac2596af89bcbae9b561c8187cac"
+    },
+    "reviewer.tar.gz": {
+      "bytes": 8935,
+      "sha256": "3e1ca4e1b7f91ddb01f70fd0fb41218bbfdb962c7786aee74af28beef1a2e527"
+    }
+  },
+  "base": "0d7626a419a7e13ddabaa66d821e229c58c48172",
+  "baseline_executable_sha256": "e9a9a77d597e39da5c0da5003b348ac10121adfedd988afc474cc770da1f93af",
+  "cases": [
+    {
+      "accepted_steps": 4,
+      "end_time": 0.0001220703125,
+      "endpoint_budget_error": 3.169846190884595e-23,
+      "endpoint_divergence_rms": [
+        2.9817892300661988e-05,
+        2.9817892300005893e-05,
+        7.424494601462101e-05
+      ],
+      "endpoint_mean_error": 5.438712527536157e-24,
+      "endpoint_sha256": "25f97aa8ac96a63bafc66a7a8abf9878416873eb2160c837e5dc23dfe34c9f96",
+      "fixture": "periodic-blast-v1",
+      "initial_sha256": "e6918047bba96615ea9df5cb74a83a3d96b66c3d9079669ec7fef57434f8b9ae",
+      "max_endpoint_material_change": 0.006494121302067224,
+      "maximum_eos_error": 2.842170943040401e-14,
+      "maximum_projection_residual": 8.581885793452535e-12,
+      "maximum_stage_budget_error": 1.4522342458270013e-15,
+      "maximum_stage_gcl_error": 0.0,
+      "maximum_stage_mean_error": 7.105427357601002e-16,
+      "minimum_stage_density": 0.9999301686445066,
+      "minimum_stage_pressure": 0.9997397447263932,
+      "motion": "fixed",
+      "n": 8,
+      "oriented_incidences": 3072,
+      "remap": {
+        "exact_volume_coverage": true,
+        "grid": {
+          "bytes": 15783,
+          "sha256": "8272e7b8e324d76b551f5eadb8d0ce040ecd00a82ad53cf81aa7d3963d212d7c"
+        },
+        "identity": {
+          "bytes": 1062,
+          "sha256": "c0e38b2541cc9003aeb2901ff2f816fcef44b5ede0bc12c5dfbbaa2268a24c1b"
+        },
+        "maximum_normalized_conserved_error": 0.0,
+        "positive_intersections": 512
+      },
+      "threads": 2,
+      "trace_sha256": "97f239a8a0487ab2a9098e1f1928aa6f562bb4de62d55ecf95064fa37bd1f907"
+    },
+    {
+      "accepted_steps": 4,
+      "end_time": 0.0001220703125,
+      "endpoint_budget_error": 2.0931057948293626e-21,
+      "endpoint_divergence_rms": [
+        3.0112536282782026e-05,
+        3.0112536282867522e-05,
+        7.256085066511402e-05
+      ],
+      "endpoint_mean_error": 1.0440570294067746e-23,
+      "endpoint_sha256": "6d850611be2ff5d3c1e699165a2a6c1dfdb35e6d65bf73df79aee02b27e4c530",
+      "fixture": "periodic-blast-v1",
+      "initial_sha256": "e6918047bba96615ea9df5cb74a83a3d96b66c3d9079669ec7fef57434f8b9ae",
+      "max_endpoint_material_change": 0.0066096065847036645,
+      "maximum_eos_error": 2.842170943040401e-14,
+      "maximum_projection_residual": 3.4426693697275128e-12,
+      "maximum_stage_budget_error": 1.1102230246251565e-15,
+      "maximum_stage_gcl_error": 0.0,
+      "maximum_stage_mean_error": 1.1546319456101628e-15,
+      "minimum_stage_density": 0.9999244061215129,
+      "minimum_stage_pressure": 0.9997161157563237,
+      "motion": "rigid",
+      "n": 8,
+      "oriented_incidences": 3072,
+      "remap": {
+        "exact_volume_coverage": true,
+        "grid": {
+          "bytes": 34588,
+          "sha256": "d8fd8125909056f608c89444d039f518852c4d0684b7b1d4570a4297d1dbe80a"
+        },
+        "identity": {
+          "bytes": 1121,
+          "sha256": "6dc5bdb6745c55dccadc8870f1d4f98a3e8a09b5c531f55cdadabba453e9967f"
+        },
+        "maximum_normalized_conserved_error": 2.0576584493518358e-21,
+        "positive_intersections": 4096
+      },
+      "threads": 2,
+      "trace_sha256": "7bf8cd2528b9a222a4d04cc086bceb02071ce36f5c04e71e14ea6986ddb95730"
+    },
+    {
+      "accepted_steps": 4,
+      "end_time": 0.001953125,
+      "endpoint_budget_error": 1.2627204742444948e-18,
+      "endpoint_divergence_rms": [
+        0.0012256528143440057,
+        0.0012256528143440094,
+        0.0022601116216868053
+      ],
+      "endpoint_mean_error": 9.608491578910295e-19,
+      "endpoint_sha256": "350bbe0745d30d4af20798b933c870ebc34dd29c580aeaf96470ab6cedb36503",
+      "fixture": "periodic-orszag-tang-v1",
+      "initial_sha256": "b89aa93c3e106c79dd95a449f9d536cee75920e80489c87576f756d16d0ca9ca",
+      "max_endpoint_material_change": 8.281884347850576e-06,
+      "maximum_eos_error": 5.551115123125783e-17,
+      "maximum_projection_residual": 1.9404464092756425e-12,
+      "maximum_stage_budget_error": 2.301414110365578e-15,
+      "maximum_stage_gcl_error": 0.0,
+      "maximum_stage_mean_error": 5.918830812608741e-17,
+      "minimum_stage_density": 0.22044432051839347,
+      "minimum_stage_pressure": 0.1332335688981488,
+      "motion": "fixed",
+      "n": 8,
+      "oriented_incidences": 3072,
+      "remap": {
+        "exact_volume_coverage": true,
+        "grid": {
+          "bytes": 30226,
+          "sha256": "da2d22a259fc79a278480198fc18c151fe87ea65a0a5764aa41647c9cd90ab06"
+        },
+        "identity": {
+          "bytes": 1096,
+          "sha256": "53a2acbfe371c220d1773779ba5aa598991d91bdf865241cb2e10f1a718fe3ee"
+        },
+        "maximum_normalized_conserved_error": 0.0,
+        "positive_intersections": 512
+      },
+      "threads": 2,
+      "trace_sha256": "4f6d9099de2ecdc6563e9fb203adfce3b6baf957e0229350e072a19481c42787"
+    },
+    {
+      "accepted_steps": 4,
+      "end_time": 0.001953125,
+      "endpoint_budget_error": 2.455289811030962e-18,
+      "endpoint_divergence_rms": [
+        0.0012954680829702942,
+        0.0012954680829703191,
+        0.002316889375558775
+      ],
+      "endpoint_mean_error": 4.515991042087838e-18,
+      "endpoint_sha256": "18125891a2b558060d03f469e89e10ca5f76fb98d51d1b1d60ecd1c4674b02df",
+      "fixture": "periodic-orszag-tang-v1",
+      "initial_sha256": "b89aa93c3e106c79dd95a449f9d536cee75920e80489c87576f756d16d0ca9ca",
+      "max_endpoint_material_change": 1.1270169565416225e-05,
+      "maximum_eos_error": 5.551115123125783e-17,
+      "maximum_projection_residual": 2.5329512614474526e-12,
+      "maximum_stage_budget_error": 1.0045061274264858e-15,
+      "maximum_stage_gcl_error": 0.0,
+      "maximum_stage_mean_error": 4.458340092614377e-17,
+      "minimum_stage_density": 0.22042409909146382,
+      "minimum_stage_pressure": 0.13321746026797784,
+      "motion": "rigid",
+      "n": 8,
+      "oriented_incidences": 3072,
+      "remap": {
+        "exact_volume_coverage": true,
+        "grid": {
+          "bytes": 39069,
+          "sha256": "76b68bf2ad80171716f15f5d6c596b5e6c8740a02faa571c85b274acd8ae1595"
+        },
+        "identity": {
+          "bytes": 1151,
+          "sha256": "8a620f2862b0bdb7bfa3fac12bd67032feb44298877d0222ef7550b1d1a6c856"
+        },
+        "maximum_normalized_conserved_error": 2.314987536114907e-18,
+        "positive_intersections": 4096
+      },
+      "threads": 2,
+      "trace_sha256": "f7a8b5bdce75f96d0e3d45202845be57ea3d3798d3788d278a5892471e6ff011"
+    }
+  ],
+  "command_outcomes": {
+    "baseline_release_build": 0,
+    "candidate_release_build": 0,
+    "engineering_controls": 0,
+    "example_strict_clippy": 0,
+    "independent_trajectory_inspection": 0,
+    "selected_remap_unittests": 0,
+    "workspace_format": 0
+  },
+  "compile_log": {
+    "bytes": 6451,
+    "sha256": "d503a052ed83d53cb00e4a186c137afa4bae70ca51132427a828a44ae8740858"
+  },
+  "compiler": "Rust 1.85.1",
+  "executable_sha256": "4d20bfd8103e6c9058352f5b88f178d9ce92460767ff7ccd64e65c35cb6513f6",
+  "executed_on": "Newton Rocky Linux 9 login node, two Rayon threads per evolution",
+  "execution_log": {
+    "bytes": 534,
+    "sha256": "be68efbf51468305d26dd15b58e4b0c63ff9e0b0ddfa772d442764fe053d326b"
+  },
+  "initial_stdout_byte_identical_to_baseline": true,
+  "invalid_selection_returncodes": {
+    "nan": 1,
+    "out-of-range": 1,
+    "unknown-motion": 1,
+    "zero-count": 1
+  },
+  "physical_c03_acceptance": false,
+  "schema": "openmhd-c03-native-cartesian-pilot-review-v1",
+  "scope": "Four short engineering evolutions on fixed and rigid periodic Cartesian meshes",
+  "staged_build_inputs": {
+    "bytes": 1614500,
+    "sha256": "230763121b13e496075b28ecac37fd6f765a96a952c62743cc94aedbbd48c266"
+  },
+  "tested_source_sha256": {
+    "benchmarks/m2/c03/test_voronoi_cartesian_remap.py": "f97b73b1d45d732b913f08a16aeed15946f13b01efc16d14435dd961c114c287",
+    "benchmarks/m2/c03/voronoi_cartesian_remap.py": "d26a71795fb6cdb14c0651a0e84eea01bbd2bf18f2413b969126f8c18dfba340",
+    "crates/mhd-vector-pot/examples/m2c-c03-initial.rs": "6a4dce1962d173ca4b6d23d8ea7264040cc8a63b556e484e2f136e911e6bd5df"
+  },
+  "verified_output_manifest": {
+    "bytes": 3014,
+    "sha256": "7eebcfd73f7a91505713cd8592750a53e190f85035954427e24f6c3f4d21973a"
+  }
+}

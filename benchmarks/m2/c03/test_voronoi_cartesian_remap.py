@@ -5,19 +5,39 @@ import gzip
 from itertools import product
 import json
 from pathlib import Path
+import struct
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
 from evolution_inputs import sha
 from review_evolution import RawLines
-from voronoi_cartesian_remap import CellState, overlaps, project
+from voronoi_cartesian_remap import CellState, overlaps, project, unpack_snapshot
 
 
 class VoronoiRemapTests(unittest.TestCase):
+    def test_selects_native_c03_cell_words_by_snapshot_tag(self):
+        def hex_words(values):
+            return b" ".join(struct.pack(">d", value).hex().encode() for value in values)
+
+        owner = f"{303:016x}{0:016x}".encode()
+        payload = hex_words((.75, .5, .25, 0., 0., 0., 1., 1., .2, -.3, .4, 2.,
+                             0., 0., 0., 0., .5, -.6, .7, 1., 1., 0., 0., 0.))
+        record = b"CELL " + owner + b" 1 -1 0 " + payload
+        end = b"\nPOLYGON left\nPOLYGON right\nEND_SNAPSHOT 4\n"
+        header = b"C03_SNAPSHOT 4 1 1 " + hex_words((.125,))
+        cells, time = unpack_snapshot(header + b"\n" + record + end, 1)
+        self.assertEqual(time, .125)
+        self.assertEqual(cells[owner.decode()], CellState(
+            (Fraction(3, 4), Fraction(1, 2), Fraction(1, 4)), (1, -1, 0), 1.,
+            (1., .2, -.3, .4, 2.), 1., (.5, -.6, .7)))
+        with self.assertRaisesRegex(ValueError, "complete native cell record"):
+            unpack_snapshot(header.replace(b"C03_SNAPSHOT", b"SNAPSHOT") + b"\n" + record + end, 1)
+
     def test_exact_oblique_tetrahedron_and_lifted_periodic_images(self):
         o, x, y, z = (0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1)
         faces = ((o, y, x), (o, x, z), (o, z, y), (x, y, z))
@@ -46,6 +66,28 @@ class VoronoiRemapTests(unittest.TestCase):
         self.assertTrue(identity["exact_source_and_target_volume"])
         self.assertEqual(identity["normalized_conserved_error"], [0.] * 5)
         self.assertEqual(identity["positive_intersections"], 16)
+
+    def test_nonuniform_wrapped_product_remap_matches_exact_polygons(self):
+        original, cells = {}, {}
+        axis_x = (Fraction(1, 16), Fraction(5, 16), Fraction(9, 16), Fraction(15, 16))
+        widths_x = (Fraction(3, 16), Fraction(4, 16), Fraction(5, 16), Fraction(4, 16))
+        for ordinal, index in enumerate(product(range(4), repeat=3)):
+            owner = f"{303:016x}{ordinal:016x}"
+            x, y, z = (Fraction(2*i+1, 8) for i in index)
+            original[owner] = x, y, z
+            lifted_x = axis_x[index[0]] + Fraction(3, 8)
+            winding = lifted_x.numerator // lifted_x.denominator
+            volume = float(widths_x[index[0]] / 16)
+            q = tuple(volume * amount for amount in (2.+ordinal, -1.5, 0.25, 0., 3.+ordinal))
+            cells[owner] = CellState((lifted_x-winding, y, z), (winding, 0, 0), volume,
+                                     q, 1.+ordinal/16, (-.25, .75, .125))
+        with patch("voronoi_cartesian_remap.PeriodicCover.polygons", side_effect=AssertionError("exhausted product")):
+            separable, measured = project(cells, original, 4, 3)
+        with patch("voronoi_cartesian_remap.cartesian_overlap_tables", return_value=None):
+            reference, expected = project(cells, original, 4, 3)
+        np.testing.assert_array_equal(separable, reference)
+        self.assertEqual(measured, expected)
+        self.assertTrue(measured["exact_source_and_target_volume"])
 
     def test_rejects_mismatched_native_volume_before_projecting_material(self):
         point = (Fraction(1, 2),) * 3
