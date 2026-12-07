@@ -14,10 +14,11 @@ from gadget_snapshot import snapshot_header
 from run_adaptive_interval import pin, read, require, save
 
 
-IC_GENERATOR_PARAMETERS = {
+EXCLUDED_PARAMETERS = {
     "NSample", "GridSize", "Seed", "SphereMode", "PowerSpectrumType",
     "ReNormalizeInputSpectrum", "PrimordialIndex", "ShapeGamma", "Sigma8",
     "PowerSpectrumFile", "InputSpectrum_UnitLength_in_cm",
+    "ActivePartFracForPMinsteadOfEwald",
 }
 
 
@@ -26,7 +27,7 @@ def build_parameters(folder, settings, epochs, wall_seconds):
     values = {}
     for line in source.read_text().splitlines():
         parts = line.split()
-        if parts and not line.startswith("%") and parts[0] not in IC_GENERATOR_PARAMETERS:
+        if parts and not line.startswith("%") and parts[0] not in EXCLUDED_PARAMETERS:
             require(len(parts) == 2 and parts[0] not in values, "unique original GADGET parameter")
             values[parts[0]] = parts[1]
     values.update(settings, InitCondFile="../initial.hdf5", OutputDir="output",
