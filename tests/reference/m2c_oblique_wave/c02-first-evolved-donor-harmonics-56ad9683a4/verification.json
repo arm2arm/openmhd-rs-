@@ -1,0 +1,261 @@
+{
+  "archive": {
+    "bytes": 9835,
+    "sha256": "2bc381ec98d4b111f29e51e719df6e07e9dfce8623775334c1cff6900b3df126"
+  },
+  "full_C02_qualified": false,
+  "members": {
+    "baseline/n16-regular-fixed-standing-256/plan.json": {
+      "bytes": 1817,
+      "sha256": "42e8c47c9b667671c01d60f51aa72b437431ec6b7d2f18b82591f67a113dd052"
+    },
+    "baseline/n16-regular-fixed-standing-256/stage/job.json": {
+      "bytes": 1840,
+      "sha256": "1b43b9d3920ebaab1c0ceefc84993a75756489c019d234c8ab93718c33d75f99"
+    },
+    "baseline/n16-regular-fixed-standing-256/state/outputs/harmonic.json": {
+      "bytes": 2717,
+      "sha256": "33004e2fe790539eb55f07ceb74c23dd85dfe2c839e21f2594c507b4ba34c545"
+    },
+    "baseline/n16-regular-fixed-standing-256/state/result.json": {
+      "bytes": 417,
+      "sha256": "c702a9957cb41b57df22c12b44b6283bf75dd1ec9bcbf8be2e1c4c312d3ed176"
+    },
+    "baseline/n16-regular-fixed-standing-256/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "ef64856ffaf6f61fb8bcef51bfabb08a81ba1468aeb39b376b3b762787f167ed"
+    },
+    "baseline/n16-regular-fixed-standing-256/verified.json": {
+      "bytes": 3349,
+      "sha256": "a9b4a5f0388484292e8c8deab5b6dab96361e5088699ccafad237402c7f5b662"
+    },
+    "baseline/n16-regular-fixed-travelling-256/plan.json": {
+      "bytes": 1910,
+      "sha256": "e138c42e2a9a250904a17b39500d60295bdd126c39773e96ee6b0a5adafad3e8"
+    },
+    "baseline/n16-regular-fixed-travelling-256/stage/job.json": {
+      "bytes": 1840,
+      "sha256": "57ec1b95a5414ba726a6d4392dbda93f659a36df4a5c5fdaac332fb8b0bafaf8"
+    },
+    "baseline/n16-regular-fixed-travelling-256/state/outputs/harmonic.json": {
+      "bytes": 2729,
+      "sha256": "ce2ae1bdd65a3840103fc3f5943031b639f277283b0270b77e640525d085407a"
+    },
+    "baseline/n16-regular-fixed-travelling-256/state/result.json": {
+      "bytes": 417,
+      "sha256": "499528546e10c87cf7eb4b94976caf0fdc27dfcff27ba60c49a927a131c7a4dd"
+    },
+    "baseline/n16-regular-fixed-travelling-256/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "a2b4877f9cf75c604a1230d2adf7582d7be64d5cf0cce58f69185d4629e905aa"
+    },
+    "baseline/n16-regular-fixed-travelling-256/verified.json": {
+      "bytes": 3361,
+      "sha256": "b52bcb22ff15a3c780262048cce8cc05f0e2e86d73e3c0a516a66dc275136715"
+    },
+    "baseline/n8-regular-rigid-travelling-128/plan.json": {
+      "bytes": 1724,
+      "sha256": "ef8888820d096d892c0778d79181940c95430918099cacd5c895807e33e17829"
+    },
+    "baseline/n8-regular-rigid-travelling-128/stage/job.json": {
+      "bytes": 1840,
+      "sha256": "768248f0fd0f965502fff551f19b4f2a2d07904a2f352118e115a28995892930"
+    },
+    "baseline/n8-regular-rigid-travelling-128/state/outputs/harmonic.json": {
+      "bytes": 2731,
+      "sha256": "41b1d13f2dac573f0ca13f0bde237dbbdc53fa9de1c45dfe886ce1697a50df70"
+    },
+    "baseline/n8-regular-rigid-travelling-128/state/result.json": {
+      "bytes": 417,
+      "sha256": "d57ed6df218e33565b9e327e4d9912c6ece862b9345a3c5fea36368ace31b1eb"
+    },
+    "baseline/n8-regular-rigid-travelling-128/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "b5723c98d56847731a75a684e0849b4d4847a5641480bf1ace6caaf049dee825"
+    },
+    "baseline/n8-regular-rigid-travelling-128/verified.json": {
+      "bytes": 3363,
+      "sha256": "c1f517af59b0e3112f04aedd721771ed9403d8a34bc9c2dd93f3b1736fde676f"
+    },
+    "candidate/n16-regular-fixed-standing-256/plan.json": {
+      "bytes": 1817,
+      "sha256": "6fa620fb37ad362f95efa3404d31470b88b909908c6541a56f830b2a41f34ced"
+    },
+    "candidate/n16-regular-fixed-standing-256/stage/job.json": {
+      "bytes": 1840,
+      "sha256": "3a15ea57eaf4c546168c79820d894ece291995b3dedbcc86152baaa08760ab0a"
+    },
+    "candidate/n16-regular-fixed-standing-256/state/outputs/harmonic.json": {
+      "bytes": 2798,
+      "sha256": "f70edfcb9ea74504352ad0e1d16f4e5a78972c73ea1a48142f3eaeef17cc9c50"
+    },
+    "candidate/n16-regular-fixed-standing-256/state/result.json": {
+      "bytes": 417,
+      "sha256": "7a91e603e5d150552e7434b44f2bf2dfd54556795aa4124bf56e954b0ff747f0"
+    },
+    "candidate/n16-regular-fixed-standing-256/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "4c9b55fca1ef79f57b02404007670b39c7457fec87768e20673ab06f23b09c34"
+    },
+    "candidate/n16-regular-fixed-standing-256/verified.json": {
+      "bytes": 3432,
+      "sha256": "f465391ea0cdf891ad5d0db44e2777275f831b5e20870fc6d00fa1f206ed9ae8"
+    },
+    "candidate/n16-regular-fixed-travelling-256/plan.json": {
+      "bytes": 1910,
+      "sha256": "97d9325e9281cee8d416bb7adcc704643c77b9ffce1babb2913d107d60092412"
+    },
+    "candidate/n16-regular-fixed-travelling-256/stage/job.json": {
+      "bytes": 1840,
+      "sha256": "b72927e25cecb68c31dc2536cd248b142355dd9413aafd89e69719ede10e2bff"
+    },
+    "candidate/n16-regular-fixed-travelling-256/state/outputs/harmonic.json": {
+      "bytes": 2809,
+      "sha256": "acf31d3f59acc9a145a434c8b8af3a58953df6e9b6de1cefb4b2b38f207a803c"
+    },
+    "candidate/n16-regular-fixed-travelling-256/state/result.json": {
+      "bytes": 417,
+      "sha256": "ed089bc8823acc0f406fe5317f66a6d4310e732029c8f452c5f0424b638c70ff"
+    },
+    "candidate/n16-regular-fixed-travelling-256/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "2b379a4b99cc0815e8b06a4e1ec2c05e45f40dd605797556b5c8375f4c356f62"
+    },
+    "candidate/n16-regular-fixed-travelling-256/verified.json": {
+      "bytes": 3443,
+      "sha256": "99ad83ad4f981416320c70bf8563fb86c28dc91338dbeb12d2e85966ecb89ba1"
+    },
+    "candidate/n8-regular-rigid-travelling-128/plan.json": {
+      "bytes": 1724,
+      "sha256": "819540f876a7e79f31dad66f68fef3605d89ab6a315c1a416da077220fff7f28"
+    },
+    "candidate/n8-regular-rigid-travelling-128/stage/job.json": {
+      "bytes": 1840,
+      "sha256": "ab64ba3b61b0ba7af796300bbc57b5ea75c182fb3630070c8f93be6b73362e72"
+    },
+    "candidate/n8-regular-rigid-travelling-128/state/outputs/harmonic.json": {
+      "bytes": 2802,
+      "sha256": "9f1ad22a454c22e1b564de6efe7a3723563480b7fc065ac9c539d5f8c2f34cc4"
+    },
+    "candidate/n8-regular-rigid-travelling-128/state/result.json": {
+      "bytes": 417,
+      "sha256": "26c22ba57336d906b09384f990c8adf1a0310acc268c0c4eeb63e71b139cf4b7"
+    },
+    "candidate/n8-regular-rigid-travelling-128/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "f30d8f635d319d5798dfe85adf2eaa100f58bedc748a17a59c10ff2791033736"
+    },
+    "candidate/n8-regular-rigid-travelling-128/verified.json": {
+      "bytes": 3436,
+      "sha256": "2a6e86911d97b375f45d28105dae2e4eedf077e6a720c7a42ed232db24f51c9b"
+    },
+    "control/plan.json": {
+      "bytes": 1283,
+      "sha256": "c9e330e20ee1f934f8faacdb362efce20a7f64727be219ed238b2c5613e46b52"
+    },
+    "control/state/outputs/harmonic.json": {
+      "bytes": 188,
+      "sha256": "fb3b4c04379ff8f2f30ecbdc1a225f7a0ffd950ed39ed13df5ea71673c3ae3bb"
+    },
+    "control/state/result.json": {
+      "bytes": 430,
+      "sha256": "a3231432264454be49a2d7b351841617ff281a9f12d44aaa7ec9286cc7d159e4"
+    },
+    "control/state/terminal.json": {
+      "bytes": 219,
+      "sha256": "f145665fa5505b0335101d1888ea1249ee1d46a6d7287e7ae86e82759074e329"
+    },
+    "control/verified.json": {
+      "bytes": 1661,
+      "sha256": "c89e88ea7270868afb418a0ad9cb1bfdc9b6eaf880d32e5d913cdbf0803274bd"
+    }
+  },
+  "paired_endpoint_packet": {
+    "bytes": 23413,
+    "sha256": "db1b96823cdbfb6f252ce5c60d8e6334c5bc9a06b792d83f3ed33ca9bfe28a95"
+  },
+  "results": {
+    "n16-regular-fixed-standing-256": {
+      "baseline": {
+        "magnetic": {
+          "amplitude_ratio": 0.6903013659043324,
+          "in_phase": 0.6847944501675285,
+          "phase_radians": -0.12639764650369634,
+          "quadrature": -0.0870203240004278,
+          "relative_residual_rms": 0.0821236121619278
+        },
+        "native": "9df4c14d-ebd7-4355-8d46-95cbe822c9c7",
+        "reviewer": "c76b3451-ab17-4503-96ec-fd0cf359980f",
+        "workflow": "81cef18a-bddc-47a3-8be0-0176e40e9212"
+      },
+      "candidate": {
+        "magnetic": {
+          "amplitude_ratio": 0.7777003827079483,
+          "in_phase": 0.7716177614006565,
+          "phase_radians": -0.12515197274663023,
+          "quadrature": -0.09707685385883003,
+          "relative_residual_rms": 0.09869301755280196
+        },
+        "native": "f3d639c7-07f2-4be8-ba3f-03b8267712f9",
+        "reviewer": "c582c596-f216-48c7-81ea-65e94f490309",
+        "workflow": "4b68419e-4e90-4370-9a38-318137ef1bc9"
+      },
+      "initial_snapshot_sha256": "aa6634da003011599b9e27ba2e77c7430a637747d014ba1b79b158ec38c34ab1"
+    },
+    "n16-regular-fixed-travelling-256": {
+      "baseline": {
+        "magnetic": {
+          "amplitude_ratio": 0.31300224302363816,
+          "in_phase": 0.3098868265369742,
+          "phase_radians": -0.14120829597905932,
+          "quadrature": -0.044051774954840646,
+          "relative_residual_rms": 0.013444475003176538
+        },
+        "native": "6199e5c2-1bf4-4403-9732-07e0b120c71d",
+        "reviewer": "1f85dfd9-ca7d-4cd8-9a04-ee14757e66f1",
+        "workflow": "1c65eb42-7aa7-47c0-bf9c-eb8c3e0db585"
+      },
+      "candidate": {
+        "magnetic": {
+          "amplitude_ratio": 0.31300422127710215,
+          "in_phase": 0.3098888173124525,
+          "phase_radians": -0.14120756474598226,
+          "quadrature": -0.044051826772275676,
+          "relative_residual_rms": 0.013444746651443738
+        },
+        "native": "72428956-ec99-43e0-9d0c-411d6639b87c",
+        "reviewer": "50b46eba-4234-4bba-ab04-51ebf397bf7a",
+        "workflow": "58a9c2e3-3828-42af-a2a9-7e68964cd7ac"
+      },
+      "initial_snapshot_sha256": "7c37d1fc31e39f6ccd40d33471e9cfe55b7efc2b7f31b00087b8b9a2f3405246"
+    },
+    "n8-regular-rigid-travelling-128": {
+      "baseline": {
+        "magnetic": {
+          "amplitude_ratio": 0.003237352319288418,
+          "in_phase": 0.0018912908737520261,
+          "phase_radians": 0.9468910303118101,
+          "quadrature": 0.002627445312478339,
+          "relative_residual_rms": 0.002134589467691862
+        },
+        "native": "085c727e-db54-454c-b4c2-0d1ae125d18c",
+        "reviewer": "a44c53ed-4193-4a4f-9088-7814ebfbffcb",
+        "workflow": "98036cd6-ee3f-40a0-803a-5da0c79962c7"
+      },
+      "candidate": {
+        "magnetic": {
+          "amplitude_ratio": 0.07074744538565947,
+          "in_phase": 0.06814293995425211,
+          "phase_radians": 0.2721846834489061,
+          "quadrature": 0.019019483772911957,
+          "relative_residual_rms": 0.01802884625015594
+        },
+        "native": "27357649-8bc5-41af-8d0f-5c60f2c9c090",
+        "reviewer": "ce685667-63cf-4255-8ecb-9af275225188",
+        "workflow": "d018ae1f-c180-4d87-92f3-9e587454315b"
+      },
+      "initial_snapshot_sha256": "9b363d284d25b35e5fd5a31d8d3fc488e8770fb13dbd430238dd35782721f995"
+    }
+  },
+  "schema": "openmhd-c02-evolved-donor-harmonic-pairs-v1"
+}

@@ -1,0 +1,135 @@
+{
+  "cases": {
+    "n8-regular-fixed-standing-128": {
+      "binary": [
+        "c3e17534598828d242ab12349ae1bdd7ff489ecb6101e9e54c72522a1e91b874",
+        "76ae4e6f742da44aef1ca0220842c32bfb8b08454f4f654a8a086e86500dca68"
+      ],
+      "builds": [
+        "b6c5e66e-036f-4448-b8be-d8f02685beb8",
+        "fa22bef2-3b7e-49e6-9d55-1b2c052d2123"
+      ],
+      "identical": true,
+      "record_counts": {
+        "CELL": 1024,
+        "END_SNAPSHOT": 2,
+        "FACE_RECONSTRUCTION": 128,
+        "POLYGON": 6144,
+        "SNAPSHOT": 2,
+        "STAGE": 256,
+        "m2c-oblique-alfven-compact-cell-averages-v1": 1
+      },
+      "sources": [
+        "f2e74fad2851ff2af93f693e3d51915f197f8651",
+        "1ffe723419a351fa24d46df1e9e9849077636e1e"
+      ],
+      "stdout": {
+        "bytes": 2592377,
+        "sha256": "b395ed2c3512f831a142a16bf1cc1c543c9870aaf514ee22d9f18f4c459bc93c"
+      },
+      "workflows": [
+        "7b2cd485-9fa5-484f-924e-a59e385c6455",
+        "7651e0ec-e5b5-4f6c-a728-69946065159c"
+      ]
+    },
+    "n8-regular-fixed-travelling-128": {
+      "binary": [
+        "c3e17534598828d242ab12349ae1bdd7ff489ecb6101e9e54c72522a1e91b874",
+        "76ae4e6f742da44aef1ca0220842c32bfb8b08454f4f654a8a086e86500dca68"
+      ],
+      "builds": [
+        "b6c5e66e-036f-4448-b8be-d8f02685beb8",
+        "fa22bef2-3b7e-49e6-9d55-1b2c052d2123"
+      ],
+      "identical": true,
+      "record_counts": {
+        "CELL": 1024,
+        "END_SNAPSHOT": 2,
+        "FACE_RECONSTRUCTION": 128,
+        "POLYGON": 6144,
+        "SNAPSHOT": 2,
+        "STAGE": 256,
+        "m2c-oblique-alfven-compact-cell-averages-v1": 1
+      },
+      "sources": [
+        "f2e74fad2851ff2af93f693e3d51915f197f8651",
+        "1ffe723419a351fa24d46df1e9e9849077636e1e"
+      ],
+      "stdout": {
+        "bytes": 2592889,
+        "sha256": "1d17fc031af651b4347674c52ea5a76b0e876d663c1bf37a08ddefc30994dfba"
+      },
+      "workflows": [
+        "b52e6cee-1662-4e1e-a3e5-e291f44d2add",
+        "25837e91-3023-49b2-88ca-03c9f03f3fc2"
+      ]
+    },
+    "n8-regular-rigid-standing-128": {
+      "binary": [
+        "c3e17534598828d242ab12349ae1bdd7ff489ecb6101e9e54c72522a1e91b874",
+        "76ae4e6f742da44aef1ca0220842c32bfb8b08454f4f654a8a086e86500dca68"
+      ],
+      "builds": [
+        "b6c5e66e-036f-4448-b8be-d8f02685beb8",
+        "fa22bef2-3b7e-49e6-9d55-1b2c052d2123"
+      ],
+      "identical": true,
+      "record_counts": {
+        "CELL": 1024,
+        "END_SNAPSHOT": 2,
+        "FACE_RECONSTRUCTION": 128,
+        "POLYGON": 6144,
+        "SNAPSHOT": 2,
+        "STAGE": 256,
+        "m2c-oblique-alfven-compact-cell-averages-v1": 1
+      },
+      "sources": [
+        "f2e74fad2851ff2af93f693e3d51915f197f8651",
+        "1ffe723419a351fa24d46df1e9e9849077636e1e"
+      ],
+      "stdout": {
+        "bytes": 2592505,
+        "sha256": "56e53cf9351be34278b22b6c9b49c59d8ed8f3343e576198ed3ae13a859df2ee"
+      },
+      "workflows": [
+        "8532b08f-eb3e-4bbc-9528-6fc20dede52a",
+        "a5b7aaf2-4e0a-4dc2-be75-20e163d6050b"
+      ]
+    },
+    "n8-regular-rigid-travelling-128": {
+      "binary": [
+        "c3e17534598828d242ab12349ae1bdd7ff489ecb6101e9e54c72522a1e91b874",
+        "76ae4e6f742da44aef1ca0220842c32bfb8b08454f4f654a8a086e86500dca68"
+      ],
+      "builds": [
+        "b6c5e66e-036f-4448-b8be-d8f02685beb8",
+        "fa22bef2-3b7e-49e6-9d55-1b2c052d2123"
+      ],
+      "identical": true,
+      "record_counts": {
+        "CELL": 1024,
+        "END_SNAPSHOT": 2,
+        "FACE_RECONSTRUCTION": 128,
+        "POLYGON": 6144,
+        "SNAPSHOT": 2,
+        "STAGE": 256,
+        "m2c-oblique-alfven-compact-cell-averages-v1": 1
+      },
+      "sources": [
+        "f2e74fad2851ff2af93f693e3d51915f197f8651",
+        "1ffe723419a351fa24d46df1e9e9849077636e1e"
+      ],
+      "stdout": {
+        "bytes": 2593017,
+        "sha256": "ce8f48eedb6345dfa542249c9acfd48af15002c21e1f6fa6708d24e2e7689faa"
+      },
+      "workflows": [
+        "312ee89a-1c2f-4c03-91a8-393493e8ec62",
+        "06c8b4b3-c18f-4578-8bc4-1f9982e7f938"
+      ]
+    }
+  },
+  "full_C02": false,
+  "schema": "m2c-oblique-complete-native-word-replay-v1",
+  "scope": "regular fixed and rigid 8 cubed at T/128"
+}

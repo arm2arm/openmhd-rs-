@@ -1,0 +1,79 @@
+{
+  "archive": {
+    "bytes": 3940,
+    "members": {
+      "baseline/outputs/result.json": {
+        "bytes": 1797,
+        "sha256": "192f699b1664c05696af8b6c5096f6e6b2e988b544dcd37ccac5e446962e130c"
+      },
+      "baseline/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "baseline/result.json": {
+        "bytes": 545,
+        "sha256": "c094013852a5cc5b39602ccf9117e939930c8ac66e31cba184e6cda3b694ba14"
+      },
+      "baseline/terminal.json": {
+        "bytes": 195,
+        "sha256": "9c911129ae2df32b29513a0a7893026bb08cac24552e70c8c9dda89f93cb2550"
+      },
+      "baseline/verified-start.json": {
+        "bytes": 327,
+        "sha256": "b340c6ec2b061c1e457466069126717255779912f0daac2103852ee5238d3a4e"
+      },
+      "boosted/outputs/result.json": {
+        "bytes": 1829,
+        "sha256": "1bede0648b0e1994a6caedbbeca772db9e077cb20d26deedb1996ccba0d2e5d0"
+      },
+      "boosted/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "boosted/result.json": {
+        "bytes": 545,
+        "sha256": "edd630237b2ccdb8a170f8678828aa223cf65854f2ccdfe7746eea0e785a93d1"
+      },
+      "boosted/terminal.json": {
+        "bytes": 195,
+        "sha256": "fbe7cb4fa9806131896e2f75ce74dcf39b90f15902a4bc69b04a66740fdd92bb"
+      },
+      "boosted/verified-start.json": {
+        "bytes": 328,
+        "sha256": "2dc674297f60122cc56dc938c5ecaeba09c1cfb792d95e642317d5544b3ce7c5"
+      },
+      "review/outputs/review.json": {
+        "bytes": 11600,
+        "sha256": "24970cd3182b07e022a5676c377feb9569e7a293451c70bfd7d6567e081ada11"
+      },
+      "review/result.json": {
+        "bytes": 418,
+        "sha256": "e9c904b5e41505d433409d84502ae3875023c39202c69017347f5f8d467a32ad"
+      },
+      "review/terminal.json": {
+        "bytes": 195,
+        "sha256": "7bfc7dda025ac9b06bbfe6d05b7ceeb03c8f8e53eec8d939609275802c1a7b07"
+      },
+      "review/verified-start.json": {
+        "bytes": 328,
+        "sha256": "d9d6af220020e354deec060fa86b0b3e0ad0fd253f6170ecf630ffe208a418c9"
+      }
+    },
+    "sha256": "caa49de35e2345dc764ab5ad7caa3694b6079818a64a6451a57db9b075ae527c"
+  },
+  "baseline": "a67255a5-4103-44f5-aba2-3c5eda466309",
+  "boost": [
+    2.0,
+    -1.0,
+    0.5
+  ],
+  "boost_index": 1,
+  "boosted": "782c578b-1038-4c44-b74d-b22c153c8292",
+  "maximum_normalized_L1": 1.8304290357832982e-14,
+  "passed": true,
+  "reviewer": "cc33ed2f-295a-4cd3-8c2d-22f349c76e6e",
+  "schema": "openmhd-c02-b01-fixed-jittered-standing-v1",
+  "scope": "fixed jittered standing Alfv\u00e9n wave at 8 cubed with cap T/128",
+  "whole_B01": false,
+  "whole_C02": false
+}

@@ -1046,8 +1046,10 @@ use nearest periodic displacements; its compact support avoids seam ambiguity.
 The transient topology input is now formula-defined in moving stages S20.
 Its literal serialization, independent event-resolved geometry/physical
 reference packets and alias assessment remain unimplemented/unexecuted. The
-3D blast/vortex reference packets are still fixture-preparation tasks; none
-is silently claimed execution-ready. All other formula-defined fixture families still need
+3D blast and vortex have named Cartesian initializers and independent
+initial-state checks. The independent refinement references and physical
+release remain separate gates. [C03 initialization](../../benchmarks/m2/c03/README.md)
+All other formula-defined fixture families still need
 immutable serialized cases and reducers. Proposed resource envelopes are
 planning caps, not measured costs or an aggregate limit. If calibration
 exceeds one, revise resources prospectively while retaining the physical case

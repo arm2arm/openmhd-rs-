@@ -1,0 +1,166 @@
+{
+  "archive": {
+    "bytes": 12527,
+    "members": {
+      "control/outputs/harmonic.json": {
+        "bytes": 188,
+        "sha256": "fb3b4c04379ff8f2f30ecbdc1a225f7a0ffd950ed39ed13df5ea71673c3ae3bb"
+      },
+      "control/result.json": {
+        "bytes": 429,
+        "sha256": "1eca8eb0ec40f40913bf72f79c00c67f940201d61ee665f63d64a33d8013280b"
+      },
+      "control/terminal.json": {
+        "bytes": 217,
+        "sha256": "d52d4415525503b289409c80e0497744d7487d2dcdcdb01ff4475a513dd56f9e"
+      },
+      "control/verified-start.json": {
+        "bytes": 339,
+        "sha256": "b495839496d98322ff4da1ae6bb416d623a1a2a8de7f0df5866dbb1d88c1b120"
+      },
+      "harmonic/job.json": {
+        "bytes": 2039,
+        "sha256": "af149b2a113a8bcc9b662c8aeaa9efb8432763e9514102220b270629972b79b4"
+      },
+      "harmonic/outputs/harmonic.json": {
+        "bytes": 2817,
+        "sha256": "d6c501d69900b64a99ec8ce2ab01ed6dbc8d394075969f741213ae5fa7a569e9"
+      },
+      "harmonic/plan.json": {
+        "bytes": 19686,
+        "sha256": "af57c094623a89bf61440894485340e028370ba6ebd41241f11760726ac8a76f"
+      },
+      "harmonic/result.json": {
+        "bytes": 417,
+        "sha256": "67e0d59352c14fc8cfd855401d1141aa22ca93ef6053b518bd82d285cad7d3b1"
+      },
+      "harmonic/terminal.json": {
+        "bytes": 191,
+        "sha256": "6e500a18c2ba28a415b38bf073ad07bd67f568e85b80ed07df65820c09d5e76a"
+      },
+      "harmonic/verified-start.json": {
+        "bytes": 326,
+        "sha256": "4535d311584a3df0aa2e0406476d6367bec2d7fea6c207a213f90aec89480903"
+      },
+      "harmonic/verified.json": {
+        "bytes": 3451,
+        "sha256": "42542715d594f5fe3735d608691aa7a803eae3e68a69a0d5e478860242f0c1da"
+      },
+      "summary.json": {
+        "bytes": 4615,
+        "sha256": "567e802b0465778a8b66fb6e095cb93bf4ad239ba6674b5fec1330cca0d8afae"
+      }
+    },
+    "sha256": "eb93567c088bac26c5355731a20dee12ba6e37f86b7ba292a85fcf31a26d399c"
+  },
+  "harmonic_workflow": {
+    "inputs": "5c75994ed2c3f532cf36cf46071fa335f078f544375dddf0c3a57d226e564546",
+    "outputs": {
+      "harmonic.json": {
+        "bytes": 2817,
+        "sha256": "d6c501d69900b64a99ec8ce2ab01ed6dbc8d394075969f741213ae5fa7a569e9"
+      }
+    },
+    "spec": "19de3923f1af3b60d5edbf278624e3c3b5d08d74d8c2cef11ec62162d5bf96c7",
+    "uuid": "f751b67a-c45a-478d-9015-2fef72a666ee",
+    "workflow": "openmhd-c02-harmonic-af149b2a113a.1"
+  },
+  "phase_only_unit_mode_difference": 0.020834588362114364,
+  "previous_failed_ladder": {
+    "inputs": "e66ab259e7f1a45ec6a614b83b6aa2752ccf63eebeeb39effb86b9bf080a3281",
+    "outputs": {
+      "ladder.json": {
+        "bytes": 1126,
+        "sha256": "4bad1ebd04dfedda9bfd7455fcc8088681d7270fc902822aa2932d2010627b33"
+      }
+    },
+    "spec": "cdcaad547f5700109dec5ef30536b192a213cb901ed5564446f44f98c5878793",
+    "uuid": "f4c1534a-345a-4349-9a72-16beb26ba75a",
+    "workflow": "openmhd-c02-calibrated-ladder-4be6ab731eb5.1"
+  },
+  "result": {
+    "case": {
+      "args": [
+        "evolve-compact-cell-averages-v1",
+        "travelling",
+        "catalog.txt",
+        "8",
+        "1024"
+      ],
+      "binary": "d503310efc16b98dc25896a25996796b204ad3d15ff5634986ff1d7eac55c1df",
+      "build": "3714e009-b1c9-46ee-afc5-da81e1761b6f",
+      "cap_count": 1024,
+      "catalog_receipt_sha256": "d5c32f9d7d6c1f5bdb98c5e24077526a6273007e2459be92ac5f9b5cb2728082",
+      "catalog_sha256": "fbf54e6445e95b2b4b25b12e4923706fb2c10ceae421ac9a7f47c07ff98255ae",
+      "face_reconstruction": "compact-cell-averages-v1",
+      "memory": "32Gi",
+      "mesh": "regular",
+      "motion": "fixed",
+      "n": 64,
+      "program": "m2c-alfven",
+      "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+      "seconds": 43200,
+      "source": "e2c7f5f8c6b14b4ae2867b6533b73898ac03268a",
+      "threads": 8,
+      "wave": "travelling"
+    },
+    "final": {
+      "magnetic": {
+        "amplitude_ratio": 0.9908644367824666,
+        "in_phase": 0.9906493795293279,
+        "phase_radians": -0.020834965208835127,
+        "quadrature": -0.0206431324752936,
+        "relative_residual_rms": 0.0007876127204906231
+      },
+      "potential": {
+        "amplitude_ratio": 0.9915966809861964,
+        "in_phase": 0.991381464458841,
+        "phase_radians": -0.020834982049838895,
+        "quadrature": -0.020658404349904323,
+        "relative_residual_rms": 0.0013441986065774421
+      },
+      "velocity": {
+        "amplitude_ratio": 0.9916161029537917,
+        "in_phase": 0.9913987266651532,
+        "phase_radians": -0.020939062403841184,
+        "quadrature": -0.020761994219671398,
+        "relative_residual_rms": 0.0015025764494048931
+      }
+    },
+    "initial": {
+      "magnetic": {
+        "amplitude_ratio": 0.9992616687239412,
+        "in_phase": 0.9992616687239412,
+        "phase_radians": -5.482785693568088e-17,
+        "quadrature": -5.478737581410599e-17,
+        "relative_residual_rms": 0.00011799375477605616
+      },
+      "potential": {
+        "amplitude_ratio": 1.0,
+        "in_phase": 1.0,
+        "phase_radians": 0.0,
+        "quadrature": 0.0,
+        "relative_residual_rms": 0.0
+      },
+      "velocity": {
+        "amplitude_ratio": 1.0,
+        "in_phase": 1.0,
+        "phase_radians": 0.0,
+        "quadrature": 0.0,
+        "relative_residual_rms": 0.0
+      }
+    },
+    "origins": {
+      "diagnostic_source": "8ab802de2c4f8ced7bac1b18dedd1074873e892f",
+      "fit_control": "00fd06fe-b375-49d4-b3d7-93d0429bf405",
+      "native": "aebe9234-437b-4d85-a414-3194ac1fa5ec",
+      "native_result_sha256": "01b0c6080ea8f3c25bdce0997b33d8c60f38cef9451c70ce1e83482f7f024334",
+      "raw_stdout_sha256": "5b9858ab3006a08ba37d8c179653923df85646353e8e2b572f2bf31351422221",
+      "review_sha256": "bc85e1b7bcccf61fb49aeaf6d0c023535c51debe94b62d17cb0bb3001ec9dcdc",
+      "reviewer": "0711f76c-ef1c-4278-b926-ae911c37932b"
+    },
+    "schema": "m2c-alfven-harmonic-diagnostic-v1"
+  },
+  "scope": "fixed_regular_travelling_cap16_harmonic_attribution",
+  "whole_C02": false
+}

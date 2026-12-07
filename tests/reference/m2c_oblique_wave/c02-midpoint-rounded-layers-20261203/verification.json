@@ -1,0 +1,201 @@
+{
+  "archive": {
+    "bytes": 12019,
+    "members": {
+      "motion-diagnosis.json": {
+        "bytes": 2988,
+        "sha256": "43069d65817b881e1699d9f0ea70baf1769df6f6b945c414c759d47583799c94"
+      },
+      "motion/outputs/result.json": {
+        "bytes": 1053,
+        "sha256": "b8f83aa097694e74f8472fb7e06b479569f77b92c271811ea62eb4a6d93e116b"
+      },
+      "motion/outputs/stderr.txt": {
+        "bytes": 50,
+        "sha256": "93503411df370532d0b4d53adb07577c3b06afd77e0b0505b4362128b71e982e"
+      },
+      "motion/result.json": {
+        "bytes": 551,
+        "sha256": "3850560e199c3f8194ed3454f34bf5329fbca101aa5df9a49b0af94a77dc71a6"
+      },
+      "motion/terminal.json": {
+        "bytes": 205,
+        "sha256": "fd8d3946847758ab9d4521fd8c1c36052da7df7429bf0eddd1b112f9e396b6a0"
+      },
+      "motion/trace.txt": {
+        "bytes": 28735,
+        "sha256": "827bc6609939cd9931e23ff0ec38b1fb1df9626aa09b6b9c58f263ca5f2b99ac"
+      },
+      "motion/verified-start.json": {
+        "bytes": 333,
+        "sha256": "087730f38b2db0a8c76cf57700052e64493d3eae587575fd52d8091ef674bcf5"
+      },
+      "rounded-layer-review/outputs/review.json": {
+        "bytes": 2159,
+        "sha256": "3dc16774c28c5bb95c9fa38176bfcdc5232cdca9ca35322c0322e3c3a368cc0c"
+      },
+      "rounded-layer-review/replay_layers.py": {
+        "bytes": 2712,
+        "sha256": "531d9d4abaff950d4ca26dda530f2c9470a363c008819d941059790f3a99940c"
+      },
+      "rounded-layer-review/result.json": {
+        "bytes": 430,
+        "sha256": "bbc3dabd9b1b26959b0752454fe938b4cee24e83c8ebf1eadda40cd9e00402c7"
+      },
+      "rounded-layer-review/terminal.json": {
+        "bytes": 221,
+        "sha256": "95c735ec801813b2ffb38cff0945eac21474db2c54287ffceb053f8a1a34a46d"
+      },
+      "rounded-layer-review/verified-start.json": {
+        "bytes": 341,
+        "sha256": "32b5299bceeb0240e45dfa619c0613548ee3c0ccf15a9ec49bdce912524e32a1"
+      },
+      "summary.json": {
+        "bytes": 2795,
+        "sha256": "1b0720b268de3436efb28259212f6bce45312914cd6aebfd463eb61ec63ac5ec"
+      },
+      "verified.json": {
+        "bytes": 22184,
+        "sha256": "2a2fd9fc2e2f36f2850ebfd9ddf14e02ccf6e4e079044265d512f8c1dfca7149"
+      }
+    },
+    "sha256": "fd0fadb43df2846ccd22ca79256c0eb7ce8f67295293239c0d0f02ada81bad86"
+  },
+  "diagnosis": {
+    "at_finest_regular_grid": 0,
+    "clock_ticks": 1048576,
+    "endpoints_split": [
+      false,
+      false
+    ],
+    "layers": [
+      {
+        "axis": 0,
+        "first": null,
+        "last": null,
+        "speed_spread": 0.0,
+        "split_ticks": 0,
+        "start_hex": "0x1.ff14419cc6265p-5"
+      },
+      {
+        "axis": 0,
+        "first": 114283,
+        "last": 1044755,
+        "speed_spread": 6.938893903907228e-18,
+        "split_ticks": 124,
+        "start_hex": "0x1.401d77cc673b3p-2"
+      },
+      {
+        "axis": 0,
+        "first": null,
+        "last": null,
+        "speed_spread": 4.102612726396479e-18,
+        "split_ticks": 0,
+        "start_hex": "0x1.6000000000000p-1"
+      },
+      {
+        "axis": 1,
+        "first": null,
+        "last": null,
+        "speed_spread": 1.7545791183071495e-18,
+        "split_ticks": 0,
+        "start_hex": "0x1.0000000000000p-3"
+      },
+      {
+        "axis": 1,
+        "first": null,
+        "last": null,
+        "speed_spread": 6.2704186560042386e-18,
+        "split_ticks": 0,
+        "start_hex": "0x1.8000000000000p-2"
+      },
+      {
+        "axis": 1,
+        "first": null,
+        "last": null,
+        "speed_spread": 6.2704186560042386e-18,
+        "split_ticks": 0,
+        "start_hex": "0x1.4000000000000p-1"
+      },
+      {
+        "axis": 2,
+        "first": null,
+        "last": null,
+        "speed_spread": 1.7545791183071495e-18,
+        "split_ticks": 0,
+        "start_hex": "0x1.0000000000000p-3"
+      },
+      {
+        "axis": 2,
+        "first": null,
+        "last": null,
+        "speed_spread": 6.2704186560042386e-18,
+        "split_ticks": 0,
+        "start_hex": "0x1.8000000000000p-2"
+      },
+      {
+        "axis": 2,
+        "first": null,
+        "last": null,
+        "speed_spread": 6.2704186560042386e-18,
+        "split_ticks": 0,
+        "start_hex": "0x1.4000000000000p-1"
+      }
+    ],
+    "origin": {
+      "native": "d308f689-4417-4b9e-b56a-b95d7c34133a",
+      "reader_sha256": "531d9d4abaff950d4ca26dda530f2c9470a363c008819d941059790f3a99940c",
+      "source": "557ba76113473ab5caa24c44e565e62d8a1a30a7",
+      "trace_sha256": "827bc6609939cd9931e23ff0ec38b1fb1df9626aa09b6b9c58f263ca5f2b99ac"
+    },
+    "schema": "m2c-slab-rounded-layer-replay-v1",
+    "split_ticks": 124,
+    "whole_M2c": false
+  },
+  "native": {
+    "inputs": "653b377b5c62153493fd9b5b7cc2bcaf66ea4855ca2993de987b2b6c070451b8",
+    "outputs": {
+      "result.json": {
+        "bytes": 1053,
+        "sha256": "b8f83aa097694e74f8472fb7e06b479569f77b92c271811ea62eb4a6d93e116b"
+      },
+      "stderr.txt": {
+        "bytes": 50,
+        "sha256": "93503411df370532d0b4d53adb07577c3b06afd77e0b0505b4362128b71e982e"
+      }
+    },
+    "spec": "fd11243f566db29ee20aef4310f978352d8380e21828bba12f0da94d017d5ba3",
+    "uuid": "d308f689-4417-4b9e-b56a-b95d7c34133a",
+    "workflow": "openmhd-c02-midpoint-motion-cf0bfbf85aef.1"
+  },
+  "original": {
+    "inputs": "48f53bc5cf1dfc4f2aafba1167a28ae4a6f2d620e35345736ff8b3954c7e1fff",
+    "outputs": {
+      "result.json": {
+        "bytes": 984,
+        "sha256": "c3c68e939b8fa110b03d5830d3244f47f531ce30dba8e5700b3321759f4da7ab"
+      },
+      "stderr.txt": {
+        "bytes": 50,
+        "sha256": "93503411df370532d0b4d53adb07577c3b06afd77e0b0505b4362128b71e982e"
+      }
+    },
+    "spec": "fd11243f566db29ee20aef4310f978352d8380e21828bba12f0da94d017d5ba3",
+    "uuid": "7425f28f-6ed0-4c68-9297-392833827935",
+    "workflow": "openmhd-c02-midpoint-order-2-6fa3373459bf.1"
+  },
+  "replay": {
+    "inputs": "a1936b46e895dda1521b7b044d17e804aa31ed20bcb24c9abc37ad2320afdb88",
+    "outputs": {
+      "review.json": {
+        "bytes": 2159,
+        "sha256": "3dc16774c28c5bb95c9fa38176bfcdc5232cdca9ca35322c0322e3c3a368cc0c"
+      }
+    },
+    "spec": "474723b73bbbf725b83bd2afbc855c349fe71825eeffbdd9a3cb6d053fa0fa88",
+    "uuid": "b9953549-7b3d-48e8-a7a9-9af9a5921f61",
+    "workflow": "openmhd-c02-midpoint-rounded-layers-6c9dbdb96e46.1"
+  },
+  "scope": "manufactured_second_macrostep_rounded_layer_diagnosis",
+  "whole_M2c": false
+}

@@ -1,0 +1,97 @@
+{
+  "files": {
+    "diagnose_harmonic.py": {
+      "bytes": 7456,
+      "sha256": "2fe79e4677898d7a835e26af1e394efe81cd4fa42b45036a03103f95bd0ea2ff"
+    },
+    "evolution_inputs.py": {
+      "bytes": 10095,
+      "sha256": "2fe88309244a175e1e6a5c14137079685006cad248247b05a4ca7bd932f48a5d"
+    },
+    "fourier_cell.py": {
+      "bytes": 6256,
+      "sha256": "a792bd1b04bdc8ef1d268793356be439e883bc068179633bd0278bee779a35b7"
+    },
+    "galaxy_geometry3_general_bridge.py": {
+      "bytes": 15422,
+      "sha256": "b9dcc0e58efbe21879d28d47368a613395f58388d3a4d55bba328c5e8179b2a9"
+    },
+    "galaxy_geometry3_general_reference.py": {
+      "bytes": 16074,
+      "sha256": "06fe8035a84056bb3bcea4fdfff368c1e133607727e2904a3e0d71b209fc2ce7"
+    },
+    "galaxy_geometry3_reference.py": {
+      "bytes": 28394,
+      "sha256": "2b9f55d5ed72a08a90c3445fcd62b7702598174e04603e7ecd0d672c387df2df"
+    },
+    "initial_geometry.py": {
+      "bytes": 9982,
+      "sha256": "d67c56f08585b7d4537fa3636b7371a5acddf1e3f36210f9e1151de28c3a6a9e"
+    },
+    "jitter_geometry.py": {
+      "bytes": 6554,
+      "sha256": "010acb4e269bf1ce8183220c962c0dba467ed488010d3c3af532954ed735af91"
+    },
+    "jitter_reference.py": {
+      "bytes": 7095,
+      "sha256": "54b397f5d4395e20ca01dee7c87ccc965c48314c4440a13085e09c9e3e33062d"
+    },
+    "n16.json": {
+      "bytes": 3089,
+      "sha256": "214cc1e7ec844165c793e639f0f0e1aa444a5e5162772969cf387f800086d250"
+    },
+    "n32.json": {
+      "bytes": 3098,
+      "sha256": "3272b7be78a820c5929e22f4258fc81282f272a1c804797973557fcc9b94ee33"
+    },
+    "n64.json": {
+      "bytes": 3110,
+      "sha256": "6b1d62149783d3190a284cb7c589b408019c39a8635ecbc7443c7b3d776ddfd8"
+    },
+    "n8.json": {
+      "bytes": 3124,
+      "sha256": "1ff156778ff5c99c442d9c1ede5f70dbf79fad694660a4fef304c6257db19c24"
+    },
+    "oblique_wave.py": {
+      "bytes": 3464,
+      "sha256": "be3e5454e0251716e999ce2bbcd5e4e0f2a83cfbd1edf00a671c41c175a14752"
+    },
+    "reana.yaml": {
+      "bytes": 1368,
+      "sha256": "cdcaad547f5700109dec5ef30536b192a213cb901ed5564446f44f98c5878793"
+    },
+    "reduce_ladder.py": {
+      "bytes": 297,
+      "sha256": "3be203e84d366881623d080e685611d675ea0661c00294596021a1f6fa01ada4"
+    },
+    "restore.py": {
+      "bytes": 577,
+      "sha256": "78fe94688dd46d450b0752f7167710fef6eb366c4621a869d94334e3becfb538"
+    },
+    "review_evolution.py": {
+      "bytes": 26697,
+      "sha256": "0503e4de767002c9f7f00a617139e7146063c0da7cbfabe0f5e3736e6334cf25"
+    },
+    "review_induction_rates.py": {
+      "bytes": 7281,
+      "sha256": "44558b1a478e3fae6074ac67b405c7344cdc5b2f0d5ca31fe8cc87b2ff500529"
+    },
+    "review_initial.py": {
+      "bytes": 8823,
+      "sha256": "ab353f5bf90dc51ba7b59ba2a09458d2ac196bd36c99936f058b6b0dba599828"
+    },
+    "run_wave_review.py": {
+      "bytes": 351,
+      "sha256": "fd58b8243ed1fe3f14a0631a11f5e2d287e3b63b72c47ca614a420e627a6ef52"
+    },
+    "test_wave_evolution.py": {
+      "bytes": 15302,
+      "sha256": "9b2be84223747cb36792b2d4f6d66b951f1ed29baa729591a84576774836d217"
+    },
+    "unpack_review.py": {
+      "bytes": 1256,
+      "sha256": "02acfb62a214a6dbb137272e3a533bb10f87aa64d678f13faba505660f7d62c5"
+    }
+  },
+  "uuid": "f11fbfd6-b1ba-4d13-88ef-92a33fd66bdf"
+}

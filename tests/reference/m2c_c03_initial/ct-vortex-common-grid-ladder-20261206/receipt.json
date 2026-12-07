@@ -1,0 +1,34 @@
+{
+  "exit_code": 0,
+  "exported_report": {
+    "bytes": 53778,
+    "sha256": "e781eefae8a317147572ad5f8b30b1bd77c6ad12c873a72cdc63554b79e9f320"
+  },
+  "figure": {
+    "bytes": 114207,
+    "sha256": "28073d38767fcc287249e88025b03856c0ab31d051d7acd4b09dc180236ebd96"
+  },
+  "job": "948",
+  "measurement_source": {
+    "bytes": 8348,
+    "sha256": "202e96587864a1ca8d0ff5b70058fc1eebd375bd7cbdf061a00c7e0461ebbc99"
+  },
+  "operational_receipts": {
+    "bytes": 15259,
+    "sha256": "e7aa19170bcc3cf0eaf976e6ded2c3630c4c6654d52bcb6f93a9e45151b1fe68"
+  },
+  "rendering_source": {
+    "bytes": 3883,
+    "sha256": "5b2972f3a8a4012199d8b4618d80e97f44e54ce2e2e3eaa8f9b43fc0c1e7dc4e"
+  },
+  "staged_archive": {
+    "bytes": 61412864,
+    "sha256": "7f665fb7bf4567a6a71e783aaa654da7c29ac3e4159ec5bbf8c6a245e3336869"
+  },
+  "staged_manifest": {
+    "bytes": 3827,
+    "sha256": "4ec8e1bdae4e30eebb8ebec9324167606c733c61d9f1c65f930c85ba6266e5e5"
+  },
+  "state": "COMPLETED",
+  "whole_C03": false
+}

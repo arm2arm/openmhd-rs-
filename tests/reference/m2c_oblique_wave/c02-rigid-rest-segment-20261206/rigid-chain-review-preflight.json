@@ -1,0 +1,139 @@
+{
+  "accepted_prefix": {
+    "accepted_steps": 34,
+    "case": {
+      "args": [
+        "--rigid-rest-frame",
+        "evolve-compact-cell-averages-projected-initial-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "512"
+      ],
+      "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+      "cap_count": 512,
+      "catalog_receipt_sha256": "7b000979dba7c4be9b0d21014adc9f4508a7005c0f96ad062242e6aa82dc528a",
+      "catalog_sha256": "35e8891c368709477f04d13a3adf1a245b344b0e2cd3401fa0e98f88bd61caf5",
+      "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+      "frame": "rigid-mesh-rest-v1",
+      "memory": "16Gi",
+      "mesh": "jitter",
+      "motion": "rigid",
+      "n": 32,
+      "program": "m2c-alfven",
+      "seconds": 14400,
+      "source": "63e37d09949c5c2dc9911b7e813c93063db74adc",
+      "threads": 4,
+      "wave": "standing"
+    },
+    "chain": [
+      {
+        "checkpoint": {
+          "digest": "8ce9493694dde69f2693ce98634d05252ea0c98a4ac260668caf9769a27da063",
+          "finished": false,
+          "first": 0,
+          "last": 2,
+          "parent": "-",
+          "size": 5243456,
+          "time": 0.0010439892262204078
+        },
+        "job": "769",
+        "receipt": {
+          "bytes": 688,
+          "sha256": "ea40c170e08fa8c7ef95a7d69258240d66a36427c769cda4f9157a0759669430"
+        },
+        "receipt_name": "native.json"
+      },
+      {
+        "checkpoint": {
+          "digest": "0f888be7404a8e5c935e5139fd8e2233a9a54450b7b0e8617889ac2102fabe4b",
+          "finished": false,
+          "first": 2,
+          "last": 34,
+          "parent": "8ce9493694dde69f2693ce98634d05252ea0c98a4ac260668caf9769a27da063",
+          "size": 5243456,
+          "time": 0.017747816845746934
+        },
+        "job": "782",
+        "receipt": {
+          "bytes": 3350,
+          "sha256": "23209f1a2077149a2a040465becc8191f713da10b4789005bb99721e7d7c9960"
+        },
+        "receipt_name": "result.json"
+      }
+    ],
+    "full_period_evaluated": false,
+    "job": "825",
+    "time": 0.017747816845746934
+  },
+  "archive": {
+    "bytes": 5153,
+    "sha256": "42608fba78efcd9c0362acdc12a137c70680d0979da1d790198e4b64bff9ee4a"
+  },
+  "archive_files": {
+    "dispatch.json": {
+      "bytes": 609,
+      "sha256": "ad4c4891fc55dd7da1e45f738898ef2cda16f2b9b78eaa78cb579ba41b6b5d96"
+    },
+    "prefix/prefix.json": {
+      "bytes": 1953,
+      "sha256": "cbf2b3b919f7b1a6b00eb5b9c9a64130eb833162679600f7d2de2a0c4bfa08cf"
+    },
+    "preflight.sbatch": {
+      "bytes": 994,
+      "sha256": "69b6593072300a6ce28f73d2b2429017cfe79ea82331f43b924c28839b9512f7"
+    },
+    "review_slurm_rigid_chain.py": {
+      "bytes": 9612,
+      "sha256": "6a6e8da61e6eb3cef82b93c1c047d9002e6a8f5cb09a6873efa851740a42fcda"
+    },
+    "slurm-825.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "slurm-825.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stage.sha256": {
+      "bytes": 339,
+      "sha256": "3a4ea0e534347e6cad12d1e401ef701b93b22f7065798d4cd5a540e9cf137fb4"
+    },
+    "terminal-rejection.returncode": {
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "terminal-rejection.stderr": {
+      "bytes": 963,
+      "sha256": "c0d4804364ca4c97dbf6834c3766d4b9fc91a60ef1403a806aa6f3ab0e157b48"
+    },
+    "terminal-rejection.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "job": "825",
+  "preregistered": {
+    "accepted_segment": {
+      "bytes": 3350,
+      "sha256": "23209f1a2077149a2a040465becc8191f713da10b4789005bb99721e7d7c9960"
+    },
+    "calibration_review": {
+      "bytes": 2561,
+      "sha256": "69e14a22575050ea14be028b83e2507b43fdd7ab73a0eb1ada43eae981a67ccd"
+    },
+    "checkpoint": {
+      "digest": "0f888be7404a8e5c935e5139fd8e2233a9a54450b7b0e8617889ac2102fabe4b",
+      "finished": false,
+      "first": 2,
+      "last": 34,
+      "parent": "8ce9493694dde69f2693ce98634d05252ea0c98a4ac260668caf9769a27da063",
+      "size": 5243456,
+      "time": 0.017747816845746934
+    },
+    "first_receipt": "native.json",
+    "job": "825"
+  },
+  "schema": "m2c-c02-rigid-chain-recovery-preflight-v1",
+  "terminal_guard_rejected": true
+}

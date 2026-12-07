@@ -1,0 +1,216 @@
+{
+  "archive": {
+    "bytes": 7882768,
+    "members": {
+      "calibration.json": {
+        "bytes": 8792,
+        "sha256": "f84a333d70c638540d9d5a0d3fbf9661d08651543fc78f1bec694f8103d013cf"
+      },
+      "m2c-alfven.rs": {
+        "bytes": 41335,
+        "sha256": "5db09a4caa009bc63a7f98bb893021bf227b72d864a58d72538d8c5cafad1769"
+      },
+      "n32/calibration.gz": {
+        "bytes": 671,
+        "sha256": "626526b9671e165eb3e60c68a118a5e6d8486a27ccab8e399c6850405c40d917"
+      },
+      "n32/case.json": {
+        "bytes": 846,
+        "sha256": "2ce72ae6ba8cca5417e8ee0a5d1f18ee47709a7dd6dbae16e52c6f783fa120cf"
+      },
+      "n32/outputs/result.json": {
+        "bytes": 1530,
+        "sha256": "ea2e9f9f8a5a390530ec39a5945747a0091dd8356c271a5341dea027cc39efb8"
+      },
+      "n32/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "n32/plan.json": {
+        "bytes": 542,
+        "sha256": "0269f78514fa04fde44a6dec316b3d79414297818c98bad46c74105e2d67c3f6"
+      },
+      "n32/result.json": {
+        "bytes": 548,
+        "sha256": "28a8409bc529033bbf145fbbd211b624ca115fe6ca4b30a6af85479244c19fba"
+      },
+      "n32/terminal.json": {
+        "bytes": 201,
+        "sha256": "ed25a71d5d706bf5b256404444282bb976ffc9fb65c6809441a8891cb05d27e1"
+      },
+      "n32/verified-start.json": {
+        "bytes": 330,
+        "sha256": "9eaf89ddc12ba43aaf65eaecf9cd7222e1d85e0fe26dc2364aa6b687640a9e65"
+      },
+      "n32/verified.json": {
+        "bytes": 3895,
+        "sha256": "3aa4a20949c3f7c1892a5e72c8197a2dffc222ab17fb39348568b946d2891e3a"
+      },
+      "n64/calibration.gz": {
+        "bytes": 660,
+        "sha256": "157eb5f6bc9ea86581e8d79a609879a83316ff385eeb142da593e61d17c84681"
+      },
+      "n64/case.json": {
+        "bytes": 848,
+        "sha256": "7a3efb46f710713c4fbfc0c8019b97bdc6fa0a49fa18c17222a47c01c4460297"
+      },
+      "n64/outputs/result.json": {
+        "bytes": 1532,
+        "sha256": "caad636cd5b15993cf58a030765b9ef639a0ac80792d01ccc7bd93a599752a86"
+      },
+      "n64/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "n64/plan.json": {
+        "bytes": 542,
+        "sha256": "a6febe4d98eb8d78fe27fdd08da4d349d23e3b2707e73be0c0fcb8366f533494"
+      },
+      "n64/result.json": {
+        "bytes": 548,
+        "sha256": "ccf861b0a47fca16010ee2263272c9ec51444b35068ddee590d4496e9e0427a3"
+      },
+      "n64/terminal.json": {
+        "bytes": 201,
+        "sha256": "a411cecf1c91108ce9fc0418d7149259d54f350fd24026f4297dbffa6fde7cf6"
+      },
+      "n64/verified-start.json": {
+        "bytes": 330,
+        "sha256": "d22d13354f5ab2ddb8fc69d1c0698a641a311d5ebc2b7202a7541fefd4cc28be"
+      },
+      "n64/verified.json": {
+        "bytes": 3748,
+        "sha256": "f61016b12c0d0c5c741b1689bf137fb5cefa0ab72d219f585a1210f4fc1394a3"
+      },
+      "period/plan.json": {
+        "bytes": 724,
+        "sha256": "be213ede9fd9f2ca3458e38b57d414c04541c1691cb2395b015c0207ce95d668"
+      },
+      "period/stage/case.json": {
+        "bytes": 837,
+        "sha256": "f69450cd5eec888a8631459ee45143f197a365b7223c0b5811773e446ef39d5c"
+      },
+      "period/state/id.json": {
+        "bytes": 111,
+        "sha256": "986ef652cefc32601835d56a41c55f679ee7e89b86e2c60499eb5028d691be8a"
+      },
+      "period/state/verified-start.json": {
+        "bytes": 337,
+        "sha256": "00634dd24d042edf33a855999f1d90432972500904b7c96b03013e9435d808a4"
+      },
+      "preflight/outputs/outputs/runtime.json": {
+        "bytes": 2257,
+        "sha256": "11e773370080b5dadcbd8bb18d9b24e84eef9b1f5fea0236d2b2f7eff0379100"
+      },
+      "preflight/outputs/outputs/smooth/build-0.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "preflight/outputs/outputs/smooth/build-1.log": {
+        "bytes": 3538,
+        "sha256": "c3d19a878a6bc3dbec6b8a97b0b64c8214395ca8ac1c09148c7d2fdf0ec4ebe9"
+      },
+      "preflight/outputs/outputs/smooth/build-2.log": {
+        "bytes": 99361,
+        "sha256": "2a0ec5d81ec407d9ec8201e8a1296db082cc9961c5bfb1bbb85395aaf2ebb592"
+      },
+      "preflight/outputs/outputs/smooth/build-3.log": {
+        "bytes": 99017,
+        "sha256": "44a08e39f298b388dce42f361f1bf804eff3ee9ffbdbf93c0595b653389b5082"
+      },
+      "preflight/outputs/outputs/smooth/build.json": {
+        "bytes": 20109,
+        "sha256": "88c73cf5828c035ba4cdd6fd8b9e730ac22cf759866176b70c84d00d832a8c1e"
+      },
+      "preflight/outputs/outputs/smooth/m2c-alfven.gz": {
+        "bytes": 1595665,
+        "sha256": "5b7b17dd8a8505b1d112893c2e6fcb76181590d684525c4adcc742ea86dcc710"
+      },
+      "preflight/outputs/outputs/smooth/m2c_coupled.gz": {
+        "bytes": 2036616,
+        "sha256": "c24df046504db9b13a91c8cc8858857f10d1ff7a0ac0c67f8e01a5f0b8820fa1"
+      },
+      "preflight/outputs/outputs/smooth/mhd_vector_pot.gz": {
+        "bytes": 2823778,
+        "sha256": "a4ae702b3fc132252e85df600e6da05edcea61f09f169c1685f6e93e7a20d49d"
+      },
+      "preflight/outputs/outputs/smooth/moving_mesh.gz": {
+        "bytes": 1397487,
+        "sha256": "2ab126f4e90c653d60c8d24a63a31c74910052056d2b18689f397d37f3fc5cb6"
+      },
+      "preflight/plan.json": {
+        "bytes": 2418,
+        "sha256": "ee8ca1676fbbddc4b723ee8ff6ea4d35d193aeb6cc02d382874a503b6db4c996"
+      },
+      "preflight/result.json": {
+        "bytes": 1773,
+        "sha256": "5a88115877fd77e6f4d25faf720833f2ad19dd9ccd38c7ad24b0ce1c92cfae1e"
+      },
+      "preflight/terminal.json": {
+        "bytes": 193,
+        "sha256": "93a9a5fb5c50b1eaab4ff0acfb4f7f436996d0ab6ebd432ed7c4a1395de009f4"
+      },
+      "preflight/verified-start.json": {
+        "bytes": 327,
+        "sha256": "97b60d776e829e3771240377caaa4436479b2590f46287a2901587466448c4de"
+      },
+      "preflight/verified.json": {
+        "bytes": 22568,
+        "sha256": "3be24959a24f67d285adf1ddc23826d382f224c6e179fc6e07d736ef1ac16db7"
+      },
+      "release.json": {
+        "bytes": 2974,
+        "sha256": "1bf28708feea01fc857f9807a1ba32a64d8089e7b3b350a6dbd2af9e0fc11d9a"
+      },
+      "run_c02_residual_standing_calibration.py": {
+        "bytes": 12211,
+        "sha256": "20179dc2b7cd12f7c488ab6992f9ef1f3333074aabe45f0877fe5d55348ee9c3"
+      }
+    },
+    "sha256": "0e9eaf9c452bc178e21cda69a5c51f7c94c97a4d0334c2c14b88fe9d5dcde91f"
+  },
+  "build": "2d2bea34-0262-457b-9296-d66a2b224768",
+  "calibration_source": "e5c3d22bf16e23ef544065b178f958f9db645ce3",
+  "declared_seconds": 43200,
+  "measurements": {
+    "32": {
+      "calibration": "ca39f065-a462-4766-9928-19a1326fe3e4",
+      "result": {
+        "initial_seconds": 9.36003795,
+        "original": "9f8ac712-bd64-4781-9fef-3eff5077e4d1",
+        "original_review": "96286ad7-21aa-4b9e-ab42-2dfb55eb7b86",
+        "original_stage_words_equal": true,
+        "peak_rss_kib": 1106948,
+        "projected_seconds": 2284.182859164,
+        "stage_sha256": "a174c79d6ff85bfb9ff6b5b0c95b2cf2123182e788aa10e1cbd0a7ba7b5e4af9",
+        "step_seconds": [
+          4.434352478,
+          3.94866793,
+          3.149310232,
+          3.240721474
+        ]
+      }
+    },
+    "64": {
+      "calibration": "323ff907-d69c-4733-b7fe-c6acd74ce31b",
+      "result": {
+        "initial_seconds": 48.079054131,
+        "peak_rss_kib": 8744236,
+        "projected_seconds": 29222.628345081,
+        "stage_sha256": "1aee4fab6a2a8a4a12938ab89bf3cb3eb8e1de803d0cdbce867aeb51ae2e4199",
+        "step_seconds": [
+          28.462974918,
+          27.595901526,
+          27.249342767,
+          26.115924761
+        ]
+      }
+    }
+  },
+  "native_workflow": "1f6eaa33-9de2-4fb9-af21-1ce97dbf9e09",
+  "original_physical_binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+  "physical_source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+  "projected_seconds": 29222.628345081,
+  "schema": "m2c-residual-correction-standing-calibration-v1",
+  "whole_C02": false
+}

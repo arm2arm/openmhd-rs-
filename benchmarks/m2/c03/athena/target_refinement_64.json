@@ -1,0 +1,47 @@
+{
+  "baseline_evidence_path": "tests/reference/m2c_c03_initial/ct-workspace-refinement-20261203/verification.json",
+  "baseline_evidence_revision": "2d1de25117d8a2d0421274815458da8b229eec30",
+  "baseline_sources": {
+    "blast": {
+      "path": "athena/blast_refinement.json",
+      "revision": "fce4dba184b757c36cee659fc9fe6cdef4141def"
+    },
+    "vortex": {
+      "path": "athena/vortex_refinement.json",
+      "revision": "bd52849878209f2e6cafaa318068124a97eed1b5"
+    }
+  },
+  "full_C03": false,
+  "levels": [
+    32,
+    64
+  ],
+  "native_seconds": 420,
+  "schema": "openmhd-c03-ct-finest-reference-v1",
+  "workflow": {
+    "cycle_zero": {
+      "native": {
+        "cpu_threads": 1,
+        "memory": "6Gi",
+        "timeout_seconds": 300
+      },
+      "review": {
+        "cpu_threads": 1,
+        "memory": "6Gi",
+        "timeout_seconds": 300
+      }
+    },
+    "evolution": {
+      "native": {
+        "cpu_threads": 1,
+        "memory": "8Gi",
+        "timeout_seconds": 540
+      },
+      "review": {
+        "cpu_threads": 1,
+        "memory": "8Gi",
+        "timeout_seconds": 480
+      }
+    }
+  }
+}

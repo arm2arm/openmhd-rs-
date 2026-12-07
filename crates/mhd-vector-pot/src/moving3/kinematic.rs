@@ -184,12 +184,9 @@ impl KinematicStage3 {
                     downstream_weight: 7. / 16.,
                 },
             )?,
-            KinematicDonor3::LowDissipationPoint => self.quadratic_transport(
-                potential,
-                FacePotential::CompactPoint {
-                    downstream_weight: 31. / 64.,
-                },
-            )?,
+            KinematicDonor3::LowDissipationPoint => {
+                self.quadratic_transport(potential, FacePotential::LOW_DISSIPATION_POINT)?
+            }
         };
         transport
             .into_iter()
@@ -231,20 +228,13 @@ impl KinematicStage3 {
     ) -> Result<Vec<Vec3>> {
         let mesh = self.mesh();
         let n = mesh.cells().len();
-        let fits = parallel::map(n, |i| {
-            let fit = &self.curl.fits[i];
-            match sampling {
-                FacePotential::Quadratic => PotentialJet::fit(fit, potential),
-                FacePotential::CompactPoint { .. } => {
-                    self.faces[i].compact_donor_jet(fit, potential)
-                }
-            }
-        })
-        .into_iter()
-        .collect::<Result<Vec<_>>>()?;
-        let jets = parallel::map(n, |i| {
-            PotentialJet::limited(mesh, i, potential, &fits, sampling)
-        });
+        let jets = PotentialJet::limited_face_jets(
+            mesh,
+            &self.faces,
+            &self.curl.fits,
+            potential,
+            sampling,
+        )?;
         parallel::map(n, |i| {
             self.faces[i].quadratic_potential_transport(
                 mesh,

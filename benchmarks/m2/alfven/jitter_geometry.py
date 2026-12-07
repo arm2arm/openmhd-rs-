@@ -1,10 +1,11 @@
 """Exact periodic Voronoi reference for the fixed and moving C02 catalogs."""
 from fractions import Fraction
+from importlib import import_module
 from itertools import product
 from math import isqrt
 
 import galaxy_geometry3_general_reference as geometry
-from initial_geometry import cell_row, require
+from initial_geometry import cell_row, regular_polygons, require
 
 
 def cycle(vertices):
@@ -13,15 +14,61 @@ def cycle(vertices):
     return vertices[start:] + vertices[:start]
 
 
+def oriented_cell(owner, points, winding, polygons):
+    row, volume, _ = cell_row(owner, points[owner], polygons)
+    faces = []
+    for (peer, image), vertices in polygons.items():
+        key, sign = geometry.plane_key(owner, peer, image, winding)
+        if sign < 0:
+            # Translate the right owner's polygon to the left chart and reverse its orientation.
+            to_left = tuple(b + w - a for a, b, w in zip(points[owner], points[peer], image))
+            vertices = [geometry.sub(v, to_left) for v in reversed(vertices)]
+        canonical = cycle(vertices)
+        exact = ";".join(",".join(map(str, v)) for v in canonical).encode("ascii")
+        faces.append((key, sign, exact))
+    return row, volume, faces
+
+
+class FixedCartesianCover:
+    """Oriented periodic cubic cells on the exact centered C02 catalog.
+
+    The six axial neighbours bound the cube of half-width h/2. Every
+    lattice displacement is h*m for an integer vector m. The whole cube
+    satisfies its bisector because sum(abs(m)) is at most sum(m*m).
+    """
+
+    def __init__(self, n, points):
+        require(type(n) is int and 1 <= n <= 64 and n & (n - 1) == 0, "power-of-two Cartesian resolution")
+        require(len(points) == n**3, "complete stationary Cartesian owner inventory")
+        coordinates = [Fraction(2*i+1, 2*n) for i in range(n)]
+        for i, position in enumerate(product(coordinates, repeat=3)):
+            actual = points.get(f"{73:016x}{i:016x}")
+            require(actual == position and all(type(x) is Fraction for x in actual),
+                    "exact centered Cartesian generator")
+        self.n = n
+        self.points = points
+        self.winding = dict.fromkeys(points, (0, 0, 0))
+
+    def cell(self, owner):
+        polygons = regular_polygons(self.points[owner], self.n)
+        return oriented_cell(owner, self.points, self.winding, polygons)
+
+
 class PeriodicCover:
     """A finite set of candidate planes, certified from the actual dyadic sites in a unit cube."""
 
-    def __init__(self, n, points, *, original=None, winding=None, translation=(0, 0, 0)):
+    def __init__(self, n, points, *, original=None, winding=None, translation=(0, 0, 0), dual_proposal=False):
         require(type(n) is int and 1 <= n <= 64 and n & (n - 1) == 0, "power-of-two bin count")
         require(len(points) == n**3, "one generator per bin in the original catalog")
         original = points if original is None else original
         self.winding = dict.fromkeys(points, (0, 0, 0)) if winding is None else winding
         require(points.keys() == original.keys() == self.winding.keys(), "persistent endpoint owner inventory")
+        self.dual_proposal = dual_proposal
+        if self.dual_proposal:
+            try:
+                import_module("scipy.spatial")
+            except ImportError:
+                self.dual_proposal = False
 
         def dyadic(x):
             return type(x) in (int, Fraction) and x.denominator & (x.denominator - 1) == 0
@@ -96,8 +143,11 @@ class PeriodicCover:
 
     def polygons(self, owner):
         planes = self.planes(owner)
-        vertices, faces, certificate = geometry.certified_surface(
-            planes, self.width, geometry.exact_vertices(planes))
+        if self.dual_proposal:
+            vertices, faces, certificate = geometry.certify_cell(planes, self.width)
+        else:
+            vertices, faces, certificate = geometry.certified_surface(
+                planes, self.width, geometry.exact_vertices(planes))
         require(all(geometry.dot(v, v) <= self.radius_squared for v in vertices),
                 "a reference vertex exceeds the generator covering radius")
         polygons = {(plane["other"], plane["image"]): [vertices[k] for k in loop]
@@ -107,17 +157,7 @@ class PeriodicCover:
 
     def cell(self, owner):
         polygons, certificate = self.polygons(owner)
-        row, volume, _ = cell_row(owner, self.points[owner], polygons)
+        row, volume, faces = oriented_cell(owner, self.points, self.winding, polygons)
         row["exact_halfspaces"] = certificate["exact_halfspaces"]
         row["vertex_support_triples"] = certificate["vertex_support_triples"]
-        faces = []
-        for (peer, image), vertices in polygons.items():
-            key, sign = geometry.plane_key(owner, peer, image, self.winding)
-            if sign < 0:
-                # Translate the right owner's polygon to the left chart and reverse its orientation.
-                to_left = tuple(b + w - a for a, b, w in zip(self.points[owner], self.points[peer], image))
-                vertices = [geometry.sub(v, to_left) for v in reversed(vertices)]
-            canonical = cycle(vertices)
-            exact = ";".join(",".join(map(str, v)) for v in canonical).encode("ascii")
-            faces.append((key, sign, exact))
         return row, volume, faces

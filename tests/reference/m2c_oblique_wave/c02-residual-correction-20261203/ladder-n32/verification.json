@@ -1,0 +1,137 @@
+{
+  "archive": {
+    "bytes": 12047439,
+    "members": {
+      "comparison.json": {
+        "bytes": 1116,
+        "sha256": "8fb0f14ad9a57d9e49f7d23f4423de620cd3b2faceff8b27922b79dbfaf3fc84"
+      },
+      "harmonic/job.json": {
+        "bytes": 2039,
+        "sha256": "b9b7df2fedd609b964bf05ce318797457228442c2c86033996226dfd4c8ed539"
+      },
+      "harmonic/outputs/harmonic.json": {
+        "bytes": 2852,
+        "sha256": "03bd70a164f7a857411583c58603e949ec6c611c07e691ec02bb53c792fe23a8"
+      },
+      "harmonic/result.json": {
+        "bytes": 417,
+        "sha256": "59340d5d3e266d4757039ddaa4a0462dd9dd1db93daf97df700b37652b8f4543"
+      },
+      "harmonic/terminal.json": {
+        "bytes": 191,
+        "sha256": "74ad452591b4d6961cf0f59a4a37a07b00ba7098dff2c59dac7f3ec54365f5fa"
+      },
+      "harmonic/verified-start.json": {
+        "bytes": 325,
+        "sha256": "1de652d458d07331213d7ac790be78a1402aeff13961cf0b0bf4063839df6ec8"
+      },
+      "harmonic/verified.json": {
+        "bytes": 3486,
+        "sha256": "daca129c58cee44ba46dc6b0a162b288c1fecd19077a29c7f05552d76638f468"
+      },
+      "native/captured.json": {
+        "bytes": 5369,
+        "sha256": "8f39324e0a719468e4f7013d2afb9d0179b08a5e31fada10769a378fc97134b6"
+      },
+      "native/case.json": {
+        "bytes": 839,
+        "sha256": "9a8455fd4dd9d769a3010c1db0e107321393836019dca8965b88c4111cbce300"
+      },
+      "native/outputs/result.json": {
+        "bytes": 4353,
+        "sha256": "9c9eb79f6d93feb8426e2ce952f866e956dd5b3d9ec9f0522375b65c01e368c0"
+      },
+      "native/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/plan.json": {
+        "bytes": 724,
+        "sha256": "7723964359f5b66b46f8995e95897baf7ceaa8b58cd4ee16fb36ab51f7a5ffd0"
+      },
+      "native/release.json": {
+        "bytes": 6727,
+        "sha256": "757a5759b11de19b215ce59530d73db599e9975ae2a466e60affe9e2dca41b34"
+      },
+      "native/result.json": {
+        "bytes": 550,
+        "sha256": "2bdb262a290e5312ceb8d4de17939d03030506d50399a128b4b9b0a8981b1f7a"
+      },
+      "native/terminal.json": {
+        "bytes": 205,
+        "sha256": "c890bc258c11c9409dadd98ef1031d990a34c1e0c217f90fc519f3c0d1fb7452"
+      },
+      "native/trace.gz": {
+        "bytes": 14413917,
+        "sha256": "280dc578ea6d9c8973134fb499ed13062b96c31db43ede704cb3ec8f42cdc079"
+      },
+      "native/verified-start.json": {
+        "bytes": 333,
+        "sha256": "f80375cfca5ee0e1e5dc00a00a7ab64f0886dc74a8ee50310bf520b282060a96"
+      },
+      "review/job.json": {
+        "bytes": 3290,
+        "sha256": "a2543b79ec6ff50a16db75677bb1ae1979ca10b7841718233a0572d64e286dc5"
+      },
+      "review/outputs/review.json": {
+        "bytes": 3147,
+        "sha256": "0171940e9b860205753d23ca7187807fec1e03320687526f63f9a5d85b2c292f"
+      },
+      "review/result.json": {
+        "bytes": 418,
+        "sha256": "277531e1e7a7488059023b74bb1eb4aaa0de55c8e14cffb1ba4104bcd4119bf1"
+      },
+      "review/terminal.json": {
+        "bytes": 197,
+        "sha256": "406308b97d8019bd5e700b8360af5c99720acd08fe69401cb7495443eedef24c"
+      },
+      "review/verified-start.json": {
+        "bytes": 328,
+        "sha256": "437c03ca5a760991ba45869ee75d79813d24980df2b2173618d3fcacc0654745"
+      },
+      "review/verified.json": {
+        "bytes": 3836,
+        "sha256": "e2e1ed9597d474c6fbd275fb3f2486a46d4e574ca090abff33873a89d21abc08"
+      },
+      "run_c02_residual_harmonic_n32.py": {
+        "bytes": 3982,
+        "sha256": "3f88c09739b132565b87d888b97c9268d247a265ab20fc652e42c38a1a1050cc"
+      }
+    },
+    "sha256": "45c7c00c3cf743185a82773db20fcc67a59765319c8c267a282ecc61293759f9"
+  },
+  "baseline": {
+    "harmonic": "02fb71a3-5edd-4284-b571-76253dcd69ae",
+    "magnetic_error": 0.09522689289469057,
+    "n32_native": "59cc25a9-c75c-4033-b927-c8d564834863",
+    "record": {
+      "bytes": 3443,
+      "sha256": "cd40412cb98a7eb214aaedfc12ed581f0407a4697ecc3ad51f3cf7f714e2b02e"
+    },
+    "result": {
+      "amplitude_ratio": 0.9197493673403925,
+      "in_phase": 0.9182309368669715,
+      "phase_radians": -0.05746950695902795,
+      "quadrature": -0.05282845164734547,
+      "relative_residual_rms": 0.004036271808437662
+    }
+  },
+  "candidate": {
+    "harmonic": "a8973fe2-040d-430f-ab22-7863543c4939",
+    "independent_review": "ef14ad7f-dffe-4656-b002-834ec6993472",
+    "magnetic_error": 0.08552223634070565,
+    "native": "27b11f07-00c9-413b-89b4-a8e0b6099bd9",
+    "result": {
+      "amplitude_ratio": 0.9158647609171481,
+      "in_phase": 0.9155816775730383,
+      "phase_radians": -0.024863809448530307,
+      "quadrature": -0.02276954067094375,
+      "relative_residual_rms": 0.003221762346226485
+    }
+  },
+  "native_seconds": 2973.302241839934,
+  "scope": "Regular fixed travelling N32 residual-correction endpoint and independent mode fit",
+  "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+  "whole_C02": false
+}

@@ -1,0 +1,8 @@
+{
+  "inputs": "24fbf2ddb345f63b63def04751fd2243fb9510a0c398713830cf4f883210d70b",
+  "observed_status": "queued",
+  "spec": "cdcaad547f5700109dec5ef30536b192a213cb901ed5564446f44f98c5878793",
+  "start_acknowledged": true,
+  "uuid": "f11fbfd6-b1ba-4d13-88ef-92a33fd66bdf",
+  "workflow": "openmhd-c02-residual-standing-order-2631b68a4c0b.1"
+}

@@ -1,0 +1,705 @@
+{
+  "archive": {
+    "bytes": 675502,
+    "sha256": "ed4ae44e68920afbbf9b74699ab7e0077e15ed7c364689e0784040d4de2756a7"
+  },
+  "controls": {
+    "inputs": "fd0ce7dd660eef1677271b2ae1a31265c7428803a358f8b1cd23f2a99784090e",
+    "outputs": {
+      "review.json": {
+        "bytes": 122,
+        "sha256": "e797902dc020df76940a339cc436d204471e519e44c09f6dd99df3f055734218"
+      }
+    },
+    "spec": "4c83e1d38d7a02f6fc06d2e63c85cd6440de95def92d921f6b15d4052ad191cf",
+    "uuid": "61c936e3-a596-416c-a1a7-397a9c283918",
+    "workflow": "openmhd-c02-induction-reader-2a85ba160e2249.1"
+  },
+  "full_period_qualified": false,
+  "members": {
+    "n16-regular-fixed-standing-256/native.json": {
+      "bytes": 2191,
+      "sha256": "804b3e432269dfe7b094ad05a3a48dcfccedef2b87ca7e9b50d69e0897259c75"
+    },
+    "n16-regular-fixed-standing-256/plan.json": {
+      "bytes": 450,
+      "sha256": "1652f2a4980a59ffa1ce9bdbcdadc4d99111acf3e4d40f82aac2eea9a846f4ad"
+    },
+    "n16-regular-fixed-standing-256/review/stage/job.json": {
+      "bytes": 2141,
+      "sha256": "ddf1015ea3bf18725950778a78fae6691272e2e00c2c6b91b84027b90de985bf"
+    },
+    "n16-regular-fixed-standing-256/review/state/outputs/review.json": {
+      "bytes": 2404,
+      "sha256": "3544dd7e289d3476dbcc62b60093bc265bef739c776255db9ad631e61c5d7817"
+    },
+    "n16-regular-fixed-standing-256/review/state/result.json": {
+      "bytes": 425,
+      "sha256": "9ba63af69c90f64fd48e70cf30513ded3dc8d954a78b30db48ca2ec9ce20476f"
+    },
+    "n16-regular-fixed-standing-256/review/state/terminal.json": {
+      "bytes": 211,
+      "sha256": "19cd8a8fd4d1de9e943ab8338522fefad5353950584f26fa03b06a87caaae73b"
+    },
+    "n16-regular-fixed-standing-256/state/native.gz": {
+      "bytes": 190533,
+      "sha256": "a17945515d7de0d65411670705700918157dbb46531ea5f9a1201feb22f1aee9"
+    },
+    "n16-regular-fixed-standing-256/state/outputs/result.json": {
+      "bytes": 1326,
+      "sha256": "ce8571c8b7eee7a84c8d4f32fd903331760c4675e6904ebc4bcf25c66eaa0bd2"
+    },
+    "n16-regular-fixed-standing-256/state/result.json": {
+      "bytes": 573,
+      "sha256": "59413f7d2ce9d766797d04c9a413f11eb93de260ab3a43d4187dc0d3ae800dc5"
+    },
+    "n16-regular-fixed-standing-256/state/terminal.json": {
+      "bytes": 251,
+      "sha256": "e78fc6a5d90d4e2191359d85686f2ce1efce26e3074e0bb4a814f7e15c452014"
+    },
+    "n16-regular-fixed-standing-256/state/verified-start.json": {
+      "bytes": 355,
+      "sha256": "cf4839fd5ae3ec0def8b2d6e8788cefe9ae8454e3dfcea36d9ecc8b669afe841"
+    },
+    "n16-regular-fixed-standing-256/verified.json": {
+      "bytes": 3026,
+      "sha256": "3c139f11d07e05df69dcd4d923b19016d49aa5f04ab700391304892de61df674"
+    },
+    "n16-regular-fixed-standing-256/workflow.json": {
+      "bytes": 565,
+      "sha256": "dc9c83faf18cc502db80ddf6554709566cd2ac836e7ce45eb78824e95314193a"
+    },
+    "n16-regular-rigid-standing-256/native.json": {
+      "bytes": 2191,
+      "sha256": "216966c38165513b83359853dc13b1825ad8da41deab662ad3f5992b53558bc6"
+    },
+    "n16-regular-rigid-standing-256/plan.json": {
+      "bytes": 450,
+      "sha256": "c579d71ffffaeb809270230b8ebde67578afb20c8161c8b6c001d8b73da447eb"
+    },
+    "n16-regular-rigid-standing-256/review/stage/job.json": {
+      "bytes": 2141,
+      "sha256": "377c71ddc9166570a8648dd5e6199d8ec3ad2c6b408ed7e7ef9f5f76e5b6c00a"
+    },
+    "n16-regular-rigid-standing-256/review/state/outputs/review.json": {
+      "bytes": 2417,
+      "sha256": "7f0530df632c6d823b02ccfb2574ca19301c4ebbf9716bb72b8740fe013429a4"
+    },
+    "n16-regular-rigid-standing-256/review/state/result.json": {
+      "bytes": 425,
+      "sha256": "7c00e7f2373fe433c3284a8fbec6205befaba13516746f79e57798f395e1d3c0"
+    },
+    "n16-regular-rigid-standing-256/review/state/terminal.json": {
+      "bytes": 211,
+      "sha256": "4192c0c3b5c3c12ba6d8a1e65df6d1fa4ea535b8ac1ebc0e145ffdc92605c780"
+    },
+    "n16-regular-rigid-standing-256/state/native.gz": {
+      "bytes": 184109,
+      "sha256": "93dce2c0a379bbe5ccc8a742e146a8e451acc66571f7167110b1dfe09c4a36f4"
+    },
+    "n16-regular-rigid-standing-256/state/outputs/result.json": {
+      "bytes": 1326,
+      "sha256": "c9e248185014c30f5ad333a254ec1ec4a487150045518177bc2d3c3252f75aea"
+    },
+    "n16-regular-rigid-standing-256/state/result.json": {
+      "bytes": 573,
+      "sha256": "6de83c8d1e853bae9ddbd9cabd78af11ec2737e90ee96fecbb5a842e5447db96"
+    },
+    "n16-regular-rigid-standing-256/state/terminal.json": {
+      "bytes": 251,
+      "sha256": "3dfaa5ce1a74bd1f30940988c00d79adbd2765835dec6897770912e76a5f7d6c"
+    },
+    "n16-regular-rigid-standing-256/state/verified-start.json": {
+      "bytes": 355,
+      "sha256": "6ad0a4335e99a5a6c46e14fe88a912409ebe6ede6e6787328620e4023b1b7a63"
+    },
+    "n16-regular-rigid-standing-256/verified.json": {
+      "bytes": 3039,
+      "sha256": "1d416aee61f369ae03a2c8ca96dd6dc019dfbf271f6f8b6045c320008c0c3c30"
+    },
+    "n16-regular-rigid-standing-256/workflow.json": {
+      "bytes": 565,
+      "sha256": "0abbce0a459296af7aa0f8257820b9f5e6b6f6f7db227d79429fd9f1eb4a7049"
+    },
+    "release.json": {
+      "bytes": 714,
+      "sha256": "6914e77278544cab88345f5fe8e94e86f1911ab6e8f40a745e62878d6dd57141"
+    },
+    "replay-control/state/outputs/review.json": {
+      "bytes": 122,
+      "sha256": "e797902dc020df76940a339cc436d204471e519e44c09f6dd99df3f055734218"
+    },
+    "replay-control/verified.json": {
+      "bytes": 613,
+      "sha256": "0f1749b2a9ba9c50b2dd7005e046b56a97cfc420c1c6fa82f16ef01e2c9b5850"
+    },
+    "short-names/n16-regular-fixed-travelling-256/native.json": {
+      "bytes": 2172,
+      "sha256": "32b7efd8bbacda9dcde464370ca815c4b52e32d044ea907f57f233097677bcc9"
+    },
+    "short-names/n16-regular-fixed-travelling-256/plan.json": {
+      "bytes": 450,
+      "sha256": "96129e208781594a1a68387cf0cd6b56182f59763068f7565b711af4bdc7bb43"
+    },
+    "short-names/n16-regular-fixed-travelling-256/review/stage/job.json": {
+      "bytes": 2141,
+      "sha256": "a44407e406e07c5c421917d5a01f1cddcfa9e3a56c98f2f5a846f3df7c49a0fe"
+    },
+    "short-names/n16-regular-fixed-travelling-256/review/state/outputs/review.json": {
+      "bytes": 2425,
+      "sha256": "2f9d566727e3379780897144b0759660c64175e5e198aa2cdb25a014629b8db9"
+    },
+    "short-names/n16-regular-fixed-travelling-256/review/state/result.json": {
+      "bytes": 425,
+      "sha256": "83511c3310221bbe90f8e44f564f9948588806242884c68a55552ad36493c7b5"
+    },
+    "short-names/n16-regular-fixed-travelling-256/review/state/terminal.json": {
+      "bytes": 211,
+      "sha256": "48d5871ff009a04dcc58f40040d27bc5a82ee9680773bde2617d5ab3e3e21314"
+    },
+    "short-names/n16-regular-fixed-travelling-256/state/native.gz": {
+      "bytes": 175905,
+      "sha256": "d610e5d70960371de02ce3f1aa6cee91e192eb58e068567302edd67d6bf7c44f"
+    },
+    "short-names/n16-regular-fixed-travelling-256/state/outputs/result.json": {
+      "bytes": 1330,
+      "sha256": "00cffc7d3baa0c361eff0df3f5f51afe5a6e826f83ffb55f15a8be276b64a2be"
+    },
+    "short-names/n16-regular-fixed-travelling-256/state/result.json": {
+      "bytes": 550,
+      "sha256": "90e49af2d5caeefdb31aa34b4ef6ee8a1811f96a0164d4fa4ed35fa328fa4e74"
+    },
+    "short-names/n16-regular-fixed-travelling-256/state/terminal.json": {
+      "bytes": 205,
+      "sha256": "93d07ebf2d7fbc8e9e367fe89dea7c33c4fcf2778a2a6d5a7e6eb50ff01390f6"
+    },
+    "short-names/n16-regular-fixed-travelling-256/state/verified-start.json": {
+      "bytes": 333,
+      "sha256": "9a4b532cbe6fe66bffc4e0dc6bbc8a8fb20719c16aba208a0750bdfb0beb9cfe"
+    },
+    "short-names/n16-regular-fixed-travelling-256/verified.json": {
+      "bytes": 3047,
+      "sha256": "75ad543afce09b019f8c271d9a5a53f86d42b9e6099591a138e63b8ffb135524"
+    },
+    "short-names/n16-regular-fixed-travelling-256/workflow.json": {
+      "bytes": 542,
+      "sha256": "b064d4ab54a51b3420073355529a49f0bf7c076a82262666dca39bd0549aecad"
+    },
+    "short-names/n16-regular-rigid-travelling-256/native.json": {
+      "bytes": 2173,
+      "sha256": "e85b08abee6156e7bcca8b3dab540ecfe59f114ff10385af6d0292dab832a945"
+    },
+    "short-names/n16-regular-rigid-travelling-256/plan.json": {
+      "bytes": 450,
+      "sha256": "3ab4d732a57767ca9c94afa7e438cb8fe9106f485a5d337201dcbfb9e5799ef5"
+    },
+    "short-names/n16-regular-rigid-travelling-256/review/stage/job.json": {
+      "bytes": 2141,
+      "sha256": "8cae8ccfe5db484085e0ebfeed2f5591fe5fe9cc6a55537bb95678a33bda19ce"
+    },
+    "short-names/n16-regular-rigid-travelling-256/review/state/outputs/review.json": {
+      "bytes": 2418,
+      "sha256": "2191ae0e1346fb374d6f3f24dee60c5ebc507fbebb543f16d5a6ee102d2e02c1"
+    },
+    "short-names/n16-regular-rigid-travelling-256/review/state/result.json": {
+      "bytes": 425,
+      "sha256": "347e6d71ddf0b235691bcac6a09ee44ba709c3ae77af6960de55403b8016c93d"
+    },
+    "short-names/n16-regular-rigid-travelling-256/review/state/terminal.json": {
+      "bytes": 211,
+      "sha256": "a672fe56e937546b13d8f8404b760fffabbfdb2538748bf49a9103cde7710338"
+    },
+    "short-names/n16-regular-rigid-travelling-256/state/native.gz": {
+      "bytes": 177431,
+      "sha256": "17a9ec46bf8eac21662485861e17435205b731786c9330bed7ebd774d0a5646c"
+    },
+    "short-names/n16-regular-rigid-travelling-256/state/outputs/result.json": {
+      "bytes": 1331,
+      "sha256": "37daa4c2648bde981ab6d495c046583accac830ad3de0d0dac881bbd5f58c11d"
+    },
+    "short-names/n16-regular-rigid-travelling-256/state/result.json": {
+      "bytes": 550,
+      "sha256": "58718f42171eac88a8fa96d3a38390a90f931e4552407012505f57212abac36a"
+    },
+    "short-names/n16-regular-rigid-travelling-256/state/terminal.json": {
+      "bytes": 205,
+      "sha256": "115bc39492e9faa4a1101351f66bba61e04c881ed486475c79b6d3544d6e8a08"
+    },
+    "short-names/n16-regular-rigid-travelling-256/state/verified-start.json": {
+      "bytes": 332,
+      "sha256": "e5ed54971dd9ffc41c7c59204419627271bbddf0e193a34a67eb8e608d2dffb1"
+    },
+    "short-names/n16-regular-rigid-travelling-256/verified.json": {
+      "bytes": 3040,
+      "sha256": "5ac22c027f471f1d9f289ac78458a845aba299ca7965cffafe5fe378630ff75d"
+    },
+    "short-names/n16-regular-rigid-travelling-256/workflow.json": {
+      "bytes": 542,
+      "sha256": "246f91f2c30789cfcee63a7071b071ae204888799819039168e65963de669ebf"
+    },
+    "short-names/original-unstarted.json": {
+      "bytes": 2973,
+      "sha256": "3ac042ce10905370e9dafff75b66220bd65ff7d25db1ed93110779eb4308ba10"
+    },
+    "short-names/summary.json": {
+      "bytes": 11010,
+      "sha256": "8c92954185121ed52fd53d81719427a15faae6a5a895e96f42191a4a2eec761a"
+    },
+    "summary.json": {
+      "bytes": 7942,
+      "sha256": "fa910afd7dd16faf6c720b8edabebdf96b5903fbaebc0b0b7bd0f1aae77e1b82"
+    }
+  },
+  "native": {
+    "binary": "c5d3b6c8b63b9d0c6e19d3d6e78d905ae20a7ee4823b71f3701e65a427e9e9ab",
+    "build": "792660b3-0346-4a0d-8d4c-6884f09f39b3",
+    "native_control": "dce0ce4d-eba9-4243-b199-88d0eeab99c9",
+    "native_summary": {
+      "bytes": 2070,
+      "sha256": "d0d9d368ea5a7c93e654c63a64ba6a55701081bf25e884b190c441c4d1cca1a8"
+    },
+    "source": "d42c25ec3b23543a2a5c1dd32aec0fd2c7196876"
+  },
+  "original_names_unstarted": {
+    "n16-regular-fixed-travelling-256": {
+      "document": {
+        "inputs": {
+          "case.json": "30856a909a6f477c69e74737048dd0b98b6a2019734eff21a83de615c6e443a1",
+          "catalog.txt": "3cbf02419492ad39cf1205b2ec8dfb5e74c608a246c5fbbea56beef90ba69b69",
+          "program.gz": "e0ee918cecc21b967e385f108befc0fd4dff500f7c7f272577f54e2302513811",
+          "run.py": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+        },
+        "workflow_sha256": "d5df28ef366aee8841480a68da337668770dab17dd681e12c2db36b62614c6a7"
+      },
+      "status": {
+        "created": "2026-12-02T16:32:10",
+        "id": "9cc43706-5e72-4c38-9e39-e411bc66f0bf",
+        "logs": "{}",
+        "name": "openmhd-c02-induction-n16-regular-fixed-travelling-256-30856a909a.1",
+        "progress": {
+          "current_command": null,
+          "current_step_name": null,
+          "failed": {
+            "job_ids": [],
+            "total": 0
+          },
+          "finished": {
+            "job_ids": [],
+            "total": 0
+          },
+          "run_finished_at": null,
+          "run_started_at": null,
+          "run_stopped_at": null,
+          "running": {
+            "job_ids": [],
+            "total": 0
+          },
+          "total": {
+            "job_ids": [],
+            "total": 0
+          }
+        },
+        "status": "created",
+        "user": "d94d6259-190f-4665-bb05-96e420944ff2"
+      },
+      "uuid": "9cc43706-5e72-4c38-9e39-e411bc66f0bf",
+      "workflow": "openmhd-c02-induction-n16-regular-fixed-travelling-256-30856a909a.1"
+    },
+    "n16-regular-rigid-travelling-256": {
+      "document": {
+        "inputs": {
+          "case.json": "e95facfba8978baa8666ff418bcba927d5e8551649bbf02f671cc9ec3252964e",
+          "catalog.txt": "32c6495bb698a6b4d70e85dbacd7e0dc3d3b028fb466c390e35ab2935d24971c",
+          "program.gz": "e0ee918cecc21b967e385f108befc0fd4dff500f7c7f272577f54e2302513811",
+          "run.py": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+        },
+        "workflow_sha256": "d5df28ef366aee8841480a68da337668770dab17dd681e12c2db36b62614c6a7"
+      },
+      "status": {
+        "created": "2026-12-02T16:32:10",
+        "id": "86bc8c94-6959-402a-8caf-91606b0e8c00",
+        "logs": "{}",
+        "name": "openmhd-c02-induction-n16-regular-rigid-travelling-256-e95facfba8.1",
+        "progress": {
+          "current_command": null,
+          "current_step_name": null,
+          "failed": {
+            "job_ids": [],
+            "total": 0
+          },
+          "finished": {
+            "job_ids": [],
+            "total": 0
+          },
+          "run_finished_at": null,
+          "run_started_at": null,
+          "run_stopped_at": null,
+          "running": {
+            "job_ids": [],
+            "total": 0
+          },
+          "total": {
+            "job_ids": [],
+            "total": 0
+          }
+        },
+        "status": "created",
+        "user": "d94d6259-190f-4665-bb05-96e420944ff2"
+      },
+      "uuid": "86bc8c94-6959-402a-8caf-91606b0e8c00",
+      "workflow": "openmhd-c02-induction-n16-regular-rigid-travelling-256-e95facfba8.1"
+    }
+  },
+  "results": {
+    "n16-regular-fixed-standing-256": {
+      "result": {
+        "analytic_phase_rate": 0.0,
+        "case": {
+          "args": [
+            "induction-rates",
+            "standing",
+            "catalog.txt",
+            "4"
+          ],
+          "binary": "c5d3b6c8b63b9d0c6e19d3d6e78d905ae20a7ee4823b71f3701e65a427e9e9ab",
+          "build": "792660b3-0346-4a0d-8d4c-6884f09f39b3",
+          "catalog_sha256": "3cbf02419492ad39cf1205b2ec8dfb5e74c608a246c5fbbea56beef90ba69b69",
+          "key": "n16-regular-fixed-standing-256",
+          "mesh": "regular",
+          "motion": "fixed",
+          "n": 16,
+          "original": "9df4c14d-ebd7-4355-8d46-95cbe822c9c7",
+          "probe": "initial_induction",
+          "program": "m2c-alfven",
+          "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+          "seconds": 600,
+          "source": "d42c25ec3b23543a2a5c1dd32aec0fd2c7196876",
+          "threads": 4,
+          "wave": "standing"
+        },
+        "initial_cells_reproduced": 4096,
+        "origins": {
+          "controls": "61c936e3-a596-416c-a1a7-397a9c283918",
+          "diagnostic": "8b563f3a-ed83-45e5-860d-1193a60595c6",
+          "original": "9df4c14d-ebd7-4355-8d46-95cbe822c9c7",
+          "original_reviewer": "c76b3451-ab17-4503-96ec-fd0cf359980f",
+          "records": {
+            "diagnostic-result.json": "ce8571c8b7eee7a84c8d4f32fd903331760c4675e6904ebc4bcf25c66eaa0bd2",
+            "original-result.json": "2c1af330e94fb4ba5db0fae780a0e2ae3df17de2c3901b946085200c26e8cba8",
+            "original-review.json": "73b227af3ed79112512eaf0657198333506677ac79365dec1965fe365f019a45"
+          },
+          "source": "d42c25ec3b23543a2a5c1dd32aec0fd2c7196876"
+        },
+        "period": 0.2672612419124244,
+        "schema": "m2c-c02-initial-induction-rate-review-v1",
+        "solver": {
+          "iterations": 13,
+          "residual": 4.016692624593742e-12,
+          "rhs_norm": 0.17641778677129044
+        },
+        "terms": {
+          "correction": {
+            "amplitude_rate": 3.860070398732925,
+            "phase_rate": 5.351152133779403,
+            "residual_rate_rms": 0.9201291020431724
+          },
+          "geometry": {
+            "amplitude_rate": 0.0,
+            "phase_rate": 0.0,
+            "residual_rate_rms": 0.0
+          },
+          "raw": {
+            "amplitude_rate": -4.155795389007049,
+            "phase_rate": -2.3531072829860373,
+            "residual_rate_rms": 0.2028135355639282
+          },
+          "target": {
+            "amplitude_rate": 0.4162863333854055,
+            "phase_rate": 3.9892248252970646,
+            "residual_rate_rms": 1.6839220657166343
+          },
+          "total": {
+            "amplitude_rate": -0.29572499027412524,
+            "phase_rate": 2.998044850793366,
+            "residual_rate_rms": 0.8609132481589304
+          }
+        }
+      },
+      "workflow": {
+        "inputs": "e1ca04ad6c871d6dc3afc6fc819ea7dc7517df446a6699245e5a2aa242766e61",
+        "outputs": {
+          "review.json": {
+            "bytes": 2404,
+            "sha256": "3544dd7e289d3476dbcc62b60093bc265bef739c776255db9ad631e61c5d7817"
+          }
+        },
+        "spec": "82eef8ae5239117b350643a9533527615a7d79062b2bf5428b894795c4a90301",
+        "uuid": "035adddc-02c6-438b-87bd-f6254fa4b33b",
+        "workflow": "openmhd-c02-induction-review-ddf1015ea3bf18.1"
+      }
+    },
+    "n16-regular-fixed-travelling-256": {
+      "result": {
+        "analytic_phase_rate": 23.509526717077993,
+        "case": {
+          "args": [
+            "induction-rates",
+            "travelling",
+            "catalog.txt",
+            "4"
+          ],
+          "binary": "c5d3b6c8b63b9d0c6e19d3d6e78d905ae20a7ee4823b71f3701e65a427e9e9ab",
+          "build": "792660b3-0346-4a0d-8d4c-6884f09f39b3",
+          "catalog_sha256": "3cbf02419492ad39cf1205b2ec8dfb5e74c608a246c5fbbea56beef90ba69b69",
+          "key": "n16-regular-fixed-travelling-256",
+          "mesh": "regular",
+          "motion": "fixed",
+          "n": 16,
+          "original": "6199e5c2-1bf4-4403-9732-07e0b120c71d",
+          "probe": "initial_induction",
+          "program": "m2c-alfven",
+          "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+          "seconds": 600,
+          "source": "d42c25ec3b23543a2a5c1dd32aec0fd2c7196876",
+          "threads": 4,
+          "wave": "travelling"
+        },
+        "initial_cells_reproduced": 4096,
+        "origins": {
+          "controls": "61c936e3-a596-416c-a1a7-397a9c283918",
+          "diagnostic": "c9b71097-3f2a-4ad9-8f0a-37533d250c08",
+          "original": "6199e5c2-1bf4-4403-9732-07e0b120c71d",
+          "original_reviewer": "1f85dfd9-ca7d-4cd8-9a04-ee14757e66f1",
+          "records": {
+            "diagnostic-result.json": "00cffc7d3baa0c361eff0df3f5f51afe5a6e826f83ffb55f15a8be276b64a2be",
+            "original-result.json": "591a497f23c41e2626a73eef05c54ea9455d14bd23e9b860e674d683396728b8",
+            "original-review.json": "8d2fbfb5ef096d7773c69bbff1a93087115d232fa57886bdcbb1d414215ca97f"
+          },
+          "source": "d42c25ec3b23543a2a5c1dd32aec0fd2c7196876"
+        },
+        "period": 0.2672612419124244,
+        "schema": "m2c-c02-initial-induction-rate-review-v1",
+        "solver": {
+          "iterations": 14,
+          "residual": 3.16600150215454e-12,
+          "rhs_norm": 0.17257309641915802
+        },
+        "terms": {
+          "correction": {
+            "amplitude_rate": -1.725211317291455,
+            "phase_rate": 6.219037467384956,
+            "residual_rate_rms": 0.8350665975284537
+          },
+          "geometry": {
+            "amplitude_rate": 0.0,
+            "phase_rate": 0.0,
+            "residual_rate_rms": 0.0
+          },
+          "raw": {
+            "amplitude_rate": -0.9365782846655206,
+            "phase_rate": 20.431747072419178,
+            "residual_rate_rms": 0.46202459352487374
+          },
+          "target": {
+            "amplitude_rate": -2.9975273821184665,
+            "phase_rate": 27.79974354353184,
+            "residual_rate_rms": 2.2335288604794936
+          },
+          "total": {
+            "amplitude_rate": -2.661789601956975,
+            "phase_rate": 26.650784539804135,
+            "residual_rate_rms": 0.9711172456405733
+          }
+        }
+      },
+      "workflow": {
+        "inputs": "e4e3011e988c0eecb335a2738fb042dbfb9bc9f49da2383cf4d268538044c5bd",
+        "outputs": {
+          "review.json": {
+            "bytes": 2425,
+            "sha256": "2f9d566727e3379780897144b0759660c64175e5e198aa2cdb25a014629b8db9"
+          }
+        },
+        "spec": "82eef8ae5239117b350643a9533527615a7d79062b2bf5428b894795c4a90301",
+        "uuid": "755c8424-0c9c-4ffd-9ce7-ddb710744e2b",
+        "workflow": "openmhd-c02-induction-review-a44407e406e07c.1"
+      }
+    },
+    "n16-regular-rigid-standing-256": {
+      "result": {
+        "analytic_phase_rate": 9.42477796076938,
+        "case": {
+          "args": [
+            "induction-rates",
+            "standing",
+            "catalog.txt",
+            "4"
+          ],
+          "binary": "c5d3b6c8b63b9d0c6e19d3d6e78d905ae20a7ee4823b71f3701e65a427e9e9ab",
+          "build": "792660b3-0346-4a0d-8d4c-6884f09f39b3",
+          "catalog_sha256": "32c6495bb698a6b4d70e85dbacd7e0dc3d3b028fb466c390e35ab2935d24971c",
+          "key": "n16-regular-rigid-standing-256",
+          "mesh": "regular",
+          "motion": "rigid",
+          "n": 16,
+          "original": "0bc56fa4-6fb9-4074-a18d-77554ce90b43",
+          "probe": "initial_induction",
+          "program": "m2c-alfven",
+          "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+          "seconds": 600,
+          "source": "d42c25ec3b23543a2a5c1dd32aec0fd2c7196876",
+          "threads": 4,
+          "wave": "standing"
+        },
+        "initial_cells_reproduced": 4096,
+        "origins": {
+          "controls": "61c936e3-a596-416c-a1a7-397a9c283918",
+          "diagnostic": "a4b1c6b0-fbdc-40c1-ba17-c50050ba066b",
+          "original": "0bc56fa4-6fb9-4074-a18d-77554ce90b43",
+          "original_reviewer": "90d56f16-68a9-4b5a-a1c8-67b76076f072",
+          "records": {
+            "diagnostic-result.json": "c9e248185014c30f5ad333a254ec1ec4a487150045518177bc2d3c3252f75aea",
+            "original-result.json": "ae291317c7040f9ff27a2ae295435f14fdf9e0b28e4fcbaa3d98794e483b49ad",
+            "original-review.json": "714fe6b5bf06ea3757edd0dbee4a38a4c91ffea8e80452764ee8a2a603161606"
+          },
+          "source": "d42c25ec3b23543a2a5c1dd32aec0fd2c7196876"
+        },
+        "period": 0.2672612419124244,
+        "schema": "m2c-c02-initial-induction-rate-review-v1",
+        "solver": {
+          "iterations": 13,
+          "residual": 5.553425508028042e-12,
+          "rhs_norm": 0.16289706742273077
+        },
+        "terms": {
+          "correction": {
+            "amplitude_rate": 2.344041985919434,
+            "phase_rate": 5.598087122097106,
+            "residual_rate_rms": 1.0269159816334337
+          },
+          "geometry": {
+            "amplitude_rate": 0.0,
+            "phase_rate": 0.0,
+            "residual_rate_rms": 0.0
+          },
+          "raw": {
+            "amplitude_rate": -4.725200797443516,
+            "phase_rate": 6.699461820810728,
+            "residual_rate_rms": 0.21006548764914998
+          },
+          "target": {
+            "amplitude_rate": -1.9673183218040133,
+            "phase_rate": 13.325467630090566,
+            "residual_rate_rms": 1.8594819328512893
+          },
+          "total": {
+            "amplitude_rate": -2.3811588115240823,
+            "phase_rate": 12.297548942907834,
+            "residual_rate_rms": 1.0164557773596945
+          }
+        }
+      },
+      "workflow": {
+        "inputs": "40de0a299ffbd2dae3fc23f64c325559c031f0584f86999895f0c1d1c46a8187",
+        "outputs": {
+          "review.json": {
+            "bytes": 2417,
+            "sha256": "7f0530df632c6d823b02ccfb2574ca19301c4ebbf9716bb72b8740fe013429a4"
+          }
+        },
+        "spec": "82eef8ae5239117b350643a9533527615a7d79062b2bf5428b894795c4a90301",
+        "uuid": "617b360f-68bc-4416-8582-4c20f3fdeaed",
+        "workflow": "openmhd-c02-induction-review-377c71ddc91665.1"
+      }
+    },
+    "n16-regular-rigid-travelling-256": {
+      "result": {
+        "analytic_phase_rate": 32.93430467784737,
+        "case": {
+          "args": [
+            "induction-rates",
+            "travelling",
+            "catalog.txt",
+            "4"
+          ],
+          "binary": "c5d3b6c8b63b9d0c6e19d3d6e78d905ae20a7ee4823b71f3701e65a427e9e9ab",
+          "build": "792660b3-0346-4a0d-8d4c-6884f09f39b3",
+          "catalog_sha256": "32c6495bb698a6b4d70e85dbacd7e0dc3d3b028fb466c390e35ab2935d24971c",
+          "key": "n16-regular-rigid-travelling-256",
+          "mesh": "regular",
+          "motion": "rigid",
+          "n": 16,
+          "original": "3b97db89-8fc6-4cf4-a36a-c4714afd92fc",
+          "probe": "initial_induction",
+          "program": "m2c-alfven",
+          "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+          "seconds": 600,
+          "source": "d42c25ec3b23543a2a5c1dd32aec0fd2c7196876",
+          "threads": 4,
+          "wave": "travelling"
+        },
+        "initial_cells_reproduced": 4096,
+        "origins": {
+          "controls": "61c936e3-a596-416c-a1a7-397a9c283918",
+          "diagnostic": "996d6d05-2903-42bb-885c-1020c8457f10",
+          "original": "3b97db89-8fc6-4cf4-a36a-c4714afd92fc",
+          "original_reviewer": "5d017aa3-eb41-40c2-bb70-d664d4ca1735",
+          "records": {
+            "diagnostic-result.json": "37daa4c2648bde981ab6d495c046583accac830ad3de0d0dac881bbd5f58c11d",
+            "original-result.json": "4596257a48523e7f7aaa25d1b61b2e4cd3171e6d090fc49a18c2af9c4f7896ec",
+            "original-review.json": "36ed79f7822b6a6f87514efe3479393cedddd3390f379f2dd508727c43ac486f"
+          },
+          "source": "d42c25ec3b23543a2a5c1dd32aec0fd2c7196876"
+        },
+        "period": 0.2672612419124244,
+        "schema": "m2c-c02-initial-induction-rate-review-v1",
+        "solver": {
+          "iterations": 13,
+          "residual": 4.93939953481623e-12,
+          "rhs_norm": 0.17572866652619826
+        },
+        "terms": {
+          "correction": {
+            "amplitude_rate": 1.0453221644373498,
+            "phase_rate": 6.468631154125244,
+            "residual_rate_rms": 1.0338025737499679
+          },
+          "geometry": {
+            "amplitude_rate": 0.0,
+            "phase_rate": 0.0,
+            "residual_rate_rms": 0.0
+          },
+          "raw": {
+            "amplitude_rate": -5.826523127175675,
+            "phase_rate": 29.486381055679093,
+            "residual_rate_rms": 0.6657522872169352
+          },
+          "target": {
+            "amplitude_rate": -4.638025020114584,
+            "phase_rate": 37.13468660680192,
+            "residual_rate_rms": 3.2096452155347026
+          },
+          "total": {
+            "amplitude_rate": -4.781200962738326,
+            "phase_rate": 35.95501220980433,
+            "residual_rate_rms": 1.27854643471129
+          }
+        }
+      },
+      "workflow": {
+        "inputs": "a1c753eb2c54ad047b388c35c5bb1ae82e9a15b6146d0bfe6636dc20a1adcf13",
+        "outputs": {
+          "review.json": {
+            "bytes": 2418,
+            "sha256": "2191ae0e1346fb374d6f3f24dee60c5ebc507fbebb543f16d5a6ee102d2e02c1"
+          }
+        },
+        "spec": "82eef8ae5239117b350643a9533527615a7d79062b2bf5428b894795c4a90301",
+        "uuid": "9fc4dfd2-59ad-42f0-84d4-862acea2f3e9",
+        "workflow": "openmhd-c02-induction-review-8cae8ccfe5db48.1"
+      }
+    }
+  },
+  "schema": "m2c-c02-initial-induction-rates-archive-v1",
+  "source": "40f065e3fe6dcbc408160e5230eeae58f687d759"
+}

@@ -109,58 +109,63 @@ impl D {
         r
     }
 
-    fn shifted(&self, exponent: i32) -> Result<Vec<u32>> {
-        if self.sign == 0 {
-            return Ok(Vec::new());
-        }
-        let bits = usize::try_from(self.exponent - exponent)
-            .map_err(|_| GeometryError3::ResourceLimit("dyadic exponent alignment"))?;
+    fn shifted_layout(&self, exponent: i32) -> Result<(usize, usize, usize)> {
+        let bits = self
+            .exponent
+            .checked_sub(exponent)
+            .and_then(|bits| usize::try_from(bits).ok())
+            .ok_or(GeometryError3::ResourceLimit("dyadic exponent alignment"))?;
         let whole = bits / 32;
         let shift = bits % 32;
         let length = self.words.len() + whole + usize::from(shift != 0);
         if length > MAX_WORDS {
             return Err(GeometryError3::ResourceLimit("dyadic words"));
         }
-        let mut result = vec![0; length];
-        for (i, value) in self.words.iter().enumerate() {
-            result[i + whole] |= *value << shift;
-            if shift != 0 {
-                result[i + whole + 1] |= *value >> (32 - shift);
-            }
-        }
-        while result.last() == Some(&0) {
-            result.pop();
-        }
-        Ok(result)
+        Ok((whole, shift, length))
     }
 
     pub fn add(&self, other: &Self) -> Result<Self> {
+        self.add_signed(other, other.sign)
+    }
+
+    pub fn sub(&self, other: &Self) -> Result<Self> {
+        self.add_signed(other, -other.sign)
+    }
+
+    fn add_signed(&self, other: &Self, other_sign: i8) -> Result<Self> {
         if self.sign == 0 {
-            return Ok(other.clone());
+            let mut result = other.clone();
+            result.sign = other_sign;
+            return Ok(result);
         }
-        if other.sign == 0 {
+        if other_sign == 0 {
             return Ok(self.clone());
         }
         let exponent = self.exponent.min(other.exponent);
-        let a = self.shifted(exponent)?;
-        let b = other.shifted(exponent)?;
-        let magnitude = a
-            .len()
-            .cmp(&b.len())
-            .then_with(|| a.iter().rev().cmp(b.iter().rev()));
-        if self.sign != other.sign && magnitude == Ordering::Equal {
-            return Ok(Self::zero());
-        }
-        let (large, small, sign) = if magnitude == Ordering::Less {
-            (&b, &a, other.sign)
+        let (left_whole, left_bits, left_len) = self.shifted_layout(exponent)?;
+        let (right_whole, right_bits, right_len) = other.shifted_layout(exponent)?;
+        let length = left_len.max(right_len);
+        let left = self.aligned_words(left_whole, left_bits, length);
+        let right = other.aligned_words(right_whole, right_bits, length);
+        let same_sign = self.sign == other_sign;
+        let (left, right, sign) = if same_sign {
+            (left, right, self.sign)
         } else {
-            (&a, &b, self.sign)
+            let magnitude = self
+                .leading_exponent()
+                .cmp(&other.leading_exponent())
+                .then_with(|| left.clone().rev().cmp(right.clone().rev()));
+            match magnitude {
+                Ordering::Less => (right, left, other_sign),
+                Ordering::Equal => return Ok(Self::zero()),
+                Ordering::Greater => (left, right, self.sign),
+            }
         };
-        let mut words = Vec::with_capacity(large.len() + 1);
-        if self.sign == other.sign {
+        let mut words = Vec::with_capacity(length + 1);
+        if same_sign {
             let mut carry = 0_u64;
-            for (i, &word) in large.iter().enumerate() {
-                let sum = u64::from(word) + u64::from(small.get(i).copied().unwrap_or(0)) + carry;
+            for (a, b) in left.zip(right) {
+                let sum = u64::from(a) + u64::from(b) + carry;
                 words.push(sum as u32);
                 carry = sum >> 32;
             }
@@ -169,9 +174,8 @@ impl D {
             }
         } else {
             let mut borrow = 0_i64;
-            for (i, &word) in large.iter().enumerate() {
-                let difference =
-                    i64::from(word) - i64::from(small.get(i).copied().unwrap_or(0)) - borrow;
+            for (a, b) in left.zip(right) {
+                let difference = i64::from(a) - i64::from(b) - borrow;
                 words.push(difference as u32);
                 borrow = i64::from(difference < 0);
             }
@@ -186,10 +190,6 @@ impl D {
         };
         result.normalize();
         Ok(result)
-    }
-
-    pub fn sub(&self, other: &Self) -> Result<Self> {
-        self.add(&other.neg())
     }
 
     pub fn mul(&self, other: &Self) -> Result<Self> {
@@ -219,19 +219,121 @@ impl D {
     }
 
     pub fn cmp(&self, other: &Self) -> Result<Ordering> {
-        Ok(self.sub(other)?.sign.cmp(&0))
+        if self.sign == 0 || other.sign == 0 {
+            return Ok(self.sign.cmp(&other.sign));
+        }
+        // Opposite signs previously formed a magnitude sum. Keep its exact
+        // limb-budget check, including a possible carry into another word.
+        if self.sign != other.sign {
+            return Ok(self.sub(other)?.sign.cmp(&0));
+        }
+        let magnitude = if self.exponent == other.exponent {
+            self.words
+                .len()
+                .cmp(&other.words.len())
+                .then_with(|| self.words.iter().rev().cmp(other.words.iter().rev()))
+        } else {
+            let exponent = self.exponent.min(other.exponent);
+            let (left_words, left_bits, left_len) = self.shifted_layout(exponent)?;
+            let (right_words, right_bits, right_len) = other.shifted_layout(exponent)?;
+            self.leading_exponent()
+                .cmp(&other.leading_exponent())
+                .then_with(|| {
+                    let length = left_len.max(right_len);
+                    self.aligned_words(left_words, left_bits, length)
+                        .rev()
+                        .cmp(other.aligned_words(right_words, right_bits, length).rev())
+                })
+        };
+        Ok(if self.sign < 0 {
+            magnitude.reverse()
+        } else {
+            magnitude
+        })
+    }
+
+    // Visit virtual shifted limbs. The significand stays in its original allocation,
+    // and both operands can use the same zero-padded length.
+    fn aligned_words(
+        &self,
+        whole: usize,
+        bits: usize,
+        length: usize,
+    ) -> impl DoubleEndedIterator<Item = u32> + Clone + '_ {
+        (0..length).map(move |index| {
+            let Some(index) = index.checked_sub(whole) else {
+                return 0;
+            };
+            let current = self.words.get(index).copied().unwrap_or(0);
+            if bits == 0 {
+                return current;
+            }
+            let lower = index
+                .checked_sub(1)
+                .and_then(|index| self.words.get(index).copied())
+                .unwrap_or(0);
+            (current << bits) | (lower >> (32 - bits))
+        })
+    }
+
+    fn leading_exponent(&self) -> i64 {
+        i64::from(self.exponent) + self.significant_bits() as i64
+    }
+
+    fn significant_bits(&self) -> usize {
+        32 * (self.words.len() - 1) + (32 - self.words.last().unwrap().leading_zeros()) as usize
+    }
+
+    fn bit(&self, index: usize) -> bool {
+        self.words
+            .get(index / 32)
+            .is_some_and(|word| *word & (1_u32 << (index % 32)) != 0)
     }
 
     fn leading(&self) -> (f64, i32) {
-        let bits = 32 * (self.words.len() - 1)
-            + (32 - self.words.last().unwrap().leading_zeros()) as usize;
+        let bits = self.significant_bits();
         let keep = bits.min(53);
         let shift = bits - keep;
         let mut value = 0_u64;
         for k in (shift..bits).rev() {
-            value = (value << 1) | u64::from((self.words[k / 32] >> (k % 32)) & 1);
+            value = (value << 1) | u64::from(self.bit(k));
         }
         (value as f64, self.exponent + shift as i32)
+    }
+
+    /// Round an exact dyadic once to binary64, choosing even at a tie.
+    /// A nonzero value outside the finite representable range rejects.
+    pub fn rounded_binary64(&self) -> Result<f64> {
+        if self.sign == 0 {
+            return Ok(0.);
+        }
+        let length = self.significant_bits();
+        let exponent = i64::from(self.exponent);
+        let mut quantum = (exponent + length as i64 - 53).max(-1074);
+        let dropped = (quantum - exponent).max(0) as usize;
+        let retained = (dropped..length)
+            .rev()
+            .fold(0_u64, |acc, k| (acc << 1) | u64::from(self.bit(k)));
+        let mut significand = retained << (exponent - quantum).max(0);
+        // The normalized nonzero integer has bit zero set. If at least
+        // two bits are discarded, a set guard bit has a sticky bit too.
+        if dropped > 0 && self.bit(dropped - 1) && (dropped > 1 || significand & 1 != 0) {
+            significand += 1;
+        }
+        if significand == 1_u64 << 53 {
+            significand >>= 1;
+            quantum += 1;
+        }
+        let biased = quantum + 1075;
+        if significand == 0 || biased >= 2047 {
+            return Err(GeometryError3::Unrepresentable("rounded dyadic output"));
+        }
+        let magnitude = if significand < 1_u64 << 52 {
+            significand
+        } else {
+            ((biased as u64) << 52) | (significand - (1_u64 << 52))
+        };
+        Ok(f64::from_bits(magnitude | (u64::from(self.sign < 0) << 63)))
     }
 
     /// Floating output only: top-53-bit truncation on each operand, ordinary
@@ -251,6 +353,30 @@ impl D {
             return Err(GeometryError3::Unrepresentable("exact rational output"));
         }
         Ok(result)
+    }
+
+    /// Return the exact quotient if it has a finite binary64 representation.
+    pub(super) fn exact_quotient_f64(&self, denominator: f64) -> Result<Option<f64>> {
+        if !denominator.is_finite() || denominator <= 0. {
+            return Err(GeometryError3::InvalidTopology("positive dyadic divisor"));
+        }
+        let scale = Self::from_f64(denominator);
+        let divisor = u128::from(scale.words[0])
+            + (u128::from(scale.words.get(1).copied().unwrap_or(0)) << 32);
+        let mut quotient = self.clone();
+        quotient.exponent -= scale.exponent;
+        let mut remainder = 0;
+        for word in quotient.words.iter_mut().rev() {
+            let dividend = (remainder << 32) + u128::from(*word);
+            *word = (dividend / divisor) as u32;
+            remainder = dividend % divisor;
+        }
+        if remainder != 0 {
+            return Ok(None);
+        }
+        quotient.normalize();
+        let value = quotient.rounded_binary64()?;
+        Ok((Self::from_f64(value).cmp(&quotient)? == Ordering::Equal).then_some(value))
     }
 }
 
@@ -276,6 +402,44 @@ pub(crate) fn det(rows: &[[D; 3]; 3]) -> Result<D> {
 pub(crate) struct Point {
     pub numerator: [D; 3],
     pub denominator: D,
+}
+
+/// Solve three plane equations in homogeneous coordinates. Cramer's four
+/// determinants share the six two-column minors of the last two rows.
+pub(super) fn plane_intersection([a, b, c]: [&[D; 3]; 3], [ha, hb, hc]: [&D; 3]) -> Result<Point> {
+    let minor = |u: [&D; 2], v: [&D; 2]| u[0].mul(v[1])?.sub(&u[1].mul(v[0])?);
+    let yz = minor([&b[1], &b[2]], [&c[1], &c[2]])?;
+    let leading = a[0].mul(&yz)?;
+    let xz = minor([&b[0], &b[2]], [&c[0], &c[2]])?;
+    let partial = leading.sub(&a[1].mul(&xz)?)?;
+    let xy = minor([&b[0], &b[1]], [&c[0], &c[1]])?;
+    let mut denominator = partial.add(&a[2].mul(&xy)?)?;
+    if denominator.sign == 0 {
+        return Err(GeometryError3::SingularIntersection);
+    }
+
+    let leading = ha.mul(&yz)?;
+    let hz = minor([hb, &b[2]], [hc, &c[2]])?;
+    let partial = leading.sub(&a[1].mul(&hz)?)?;
+    let yh = minor([&b[1], hb], [&c[1], hc])?;
+    let x = partial.sub(&a[2].mul(&yh)?)?;
+
+    let partial = a[0].mul(&hz)?.sub(&ha.mul(&xz)?)?;
+    let xh = minor([&b[0], hb], [&c[0], hc])?;
+    let y = partial.add(&a[2].mul(&xh)?)?;
+    let z = a[0].mul(&yh)?.sub(&a[1].mul(&xh)?)?.add(&ha.mul(&xy)?)?;
+
+    let mut numerator = [x, y, z];
+    if denominator.sign < 0 {
+        denominator.sign = -denominator.sign;
+        for component in &mut numerator {
+            component.sign = -component.sign;
+        }
+    }
+    Ok(Point {
+        numerator,
+        denominator,
+    })
 }
 
 impl Point {
@@ -334,6 +498,189 @@ impl Point {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn shared_plane_minors_match_four_direct_determinants() {
+        let next = f64::from_bits(1_f64.to_bits() + 1);
+        let tiny = f64::from_bits(1);
+        let matrices = [
+            [[1., 0., 0.], [0., 1., 0.], [0., 0., 1.]],
+            [[4., 1., 0.5], [-2., 3., 1.], [1., -4., 2.]],
+            [[1., 1., 1.], [1., next, 1.], [1., 1., next]],
+            [[tiny, 0., 0.], [0., f64::MAX, 0.], [0., 0., -1.]],
+            [[1., 2., 3.], [2., 4., 6.], [1., 1., 1.]],
+        ];
+        for matrix in matrices {
+            let rows = matrix.map(|row| row.map(D::from_f64));
+            for order in [
+                [0, 1, 2],
+                [1, 2, 0],
+                [2, 0, 1],
+                [1, 0, 2],
+                [0, 2, 1],
+                [2, 1, 0],
+            ] {
+                let selected = order.map(|index| rows[index].clone());
+                let denominator = det(&selected).unwrap();
+                for values in [[-2.5, 1.25, 3.], [0., 0., 0.], [tiny, -1., next]] {
+                    let offsets = order.map(|index| D::from_f64(values[index]));
+                    let point = plane_intersection(selected.each_ref(), offsets.each_ref());
+                    if denominator.sign() == 0 {
+                        assert!(matches!(point, Err(GeometryError3::SingularIntersection)));
+                        continue;
+                    }
+                    let point = point.unwrap();
+                    let positive = |value: D| {
+                        if denominator.sign() < 0 {
+                            value.neg()
+                        } else {
+                            value
+                        }
+                    };
+                    assert_eq!(
+                        point.denominator.components(),
+                        positive(denominator.clone()).components()
+                    );
+                    for (axis, coordinate) in point.numerator.iter().enumerate() {
+                        let replaced = std::array::from_fn(|row| {
+                            let mut replaced = selected[row].clone();
+                            replaced[axis] = offsets[row].clone();
+                            replaced
+                        });
+                        let expected = positive(det(&replaced).unwrap());
+                        assert_eq!(coordinate.components(), expected.components());
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn virtual_limb_arithmetic_matches_signed_integer_reference() {
+        // Express both operands in units of 2^-65. Their sums and differences
+        // fit in i128 even across several alignment boundaries.
+        let scaled_integer = |value: &D| {
+            let (sign, exponent, limbs) = value.components();
+            let integer = limbs
+                .iter()
+                .rev()
+                .fold(0_i128, |prefix, &limb| (prefix << 32) + i128::from(limb));
+            i128::from(sign) * (integer << (65 + exponent))
+        };
+        let mut values = vec![(0, D::zero())];
+        for offset in [0, 1, 31, 32, 33, 63, 64, 65] {
+            for magnitude in [1, (1 << 32) - 1, (1 << 32) + 1, (1 << 54) + 3] {
+                let dyadic = D::dyadic(magnitude, 65 - offset);
+                let integer = i128::from(magnitude) << offset;
+                values.push((integer, dyadic.clone()));
+                values.push((-integer, dyadic.neg()));
+            }
+        }
+        for (a, left) in &values {
+            for (b, right) in &values {
+                assert_eq!(scaled_integer(&left.add(right).unwrap()), a + b);
+                assert_eq!(scaled_integer(&left.sub(right).unwrap()), a - b);
+            }
+        }
+    }
+
+    #[test]
+    fn virtual_limb_arithmetic_preserves_alignment_and_carry_limits() {
+        let unit = D::one();
+        let mut top_word = unit.clone();
+        top_word.exponent = (32 * (MAX_WORDS - 1)) as i32;
+        let exact = top_word.add(&unit).unwrap();
+        assert_eq!(exact.words.len(), MAX_WORDS);
+        assert_eq!(exact.words.first(), Some(&1));
+        assert_eq!(exact.words.last(), Some(&1));
+
+        top_word.exponent += 1;
+        assert!(matches!(
+            top_word.sub(&unit),
+            Err(GeometryError3::ResourceLimit("dyadic words"))
+        ));
+        let full = D {
+            sign: 1,
+            words: vec![u32::MAX; MAX_WORDS],
+            exponent: 0,
+        };
+        assert!(matches!(
+            full.add(&unit),
+            Err(GeometryError3::ResourceLimit("dyadic words"))
+        ));
+        assert_eq!(full.sub(&full).unwrap().components(), (0, 0, &[][..]));
+    }
+
+    #[test]
+    fn aligned_comparison_matches_subtraction_at_limb_boundaries() {
+        let unit = D::one();
+        let mut values = vec![D::zero(), unit.clone(), unit.neg()];
+        for exponent in [-1, -31, -32, -33, -63, -64, -1074] {
+            let epsilon = D::from_f64(if exponent == -1074 {
+                f64::from_bits(1)
+            } else {
+                2_f64.powi(exponent)
+            });
+            let difference = unit.sub(&epsilon).unwrap();
+            let sum = unit.add(&epsilon).unwrap();
+            values.extend([
+                epsilon.clone(),
+                epsilon.neg(),
+                difference.clone(),
+                difference.neg(),
+                sum.clone(),
+                sum.neg(),
+            ]);
+        }
+        for exponent in [32 * MAX_WORDS - 32, 32 * MAX_WORDS - 31, 32 * MAX_WORDS] {
+            let mut large = unit.clone();
+            large.exponent = exponent as i32;
+            values.push(large.neg());
+            values.push(large);
+        }
+        for left in &values {
+            for right in &values {
+                assert_eq!(
+                    left.cmp(right),
+                    left.sub(right).map(|difference| difference.sign().cmp(&0)),
+                    "{left:?} versus {right:?}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn dyadic_binary64_rounding_keeps_ties_sticky_bits_and_subnormals() {
+        let even = D::one();
+        let odd = D::from_f64(f64::from_bits(1_f64.to_bits() + 1));
+        let half_ulp = D::dyadic(1, 53);
+        let rounded = |x: D| x.rounded_binary64().unwrap().to_bits();
+        assert_eq!(rounded(even.add(&half_ulp).unwrap()), 1_f64.to_bits());
+        assert_eq!(rounded(odd.add(&half_ulp).unwrap()), 1_f64.to_bits() + 2);
+        assert_eq!(
+            rounded(even.add(&D::dyadic(3, 54)).unwrap()),
+            1_f64.to_bits() + 1
+        );
+        assert_eq!(
+            rounded(even.sub(&D::dyadic(1, 54)).unwrap()),
+            1_f64.to_bits()
+        );
+        let tiny = D::from_f64(f64::from_bits(1));
+        assert!(tiny.half().rounded_binary64().is_err());
+        assert_eq!(rounded(tiny.add(&tiny.half()).unwrap()), 2);
+        assert_eq!(
+            rounded(tiny.add(&tiny.half()).unwrap().neg()),
+            (1_u64 << 63) | 2
+        );
+        let normal = D::from_f64(f64::MIN_POSITIVE);
+        assert_eq!(
+            rounded(normal.sub(&tiny.half()).unwrap()),
+            f64::MIN_POSITIVE.to_bits()
+        );
+        let largest = D::from_f64(f64::MAX);
+        let carry = D::from_f64(f64::from_bits(1993_u64 << 52));
+        assert!(largest.add(&carry).unwrap().rounded_binary64().is_err());
+    }
 
     #[test]
     fn exact_cancellation_retains_below_binary64_ulp_terms() {

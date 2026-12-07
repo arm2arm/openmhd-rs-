@@ -1,0 +1,113 @@
+{
+  "case": {
+    "args": [
+      "evolve-compact-cell-averages-mesh-scaled-residual-v1",
+      "standing",
+      "catalog.txt",
+      "4",
+      "128"
+    ],
+    "binary": "fb142be2592da37a2ebc2921b1b77c2cb3fd57319da880b584fc34d48894532e",
+    "build": "newton-large-geometry-04e49c3d5e09869640c4698bec0bab8a70d8168ae3f62e95bb9c7e4d08bdcc5f",
+    "cap_count": 128,
+    "catalog_receipt_sha256": "7fc519eb2ceb50454fc70e4006e368d321ba54eaa05aa1f87881196993edfc28",
+    "catalog_sha256": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5",
+    "face_reconstruction": "compact-cell-averages-mesh-scaled-residual-v1",
+    "memory": "16Gi",
+    "mesh": "regular",
+    "motion": "fixed",
+    "n": 8,
+    "program": "m2c-alfven",
+    "runner": "dda4ef5436b6173f00875b7400e3d4e6ae8514ad970f6a864d1a4391f2c45bc2",
+    "seconds": 14400,
+    "source": "d5bb608ecdf5932a59c6d321d28a10a6a6b28da5",
+    "threads": 4,
+    "wave": "standing"
+  },
+  "checks": {
+    "gas_budgets": true,
+    "gcl": true,
+    "mean_field": true,
+    "positive_stages": true,
+    "projection": true,
+    "quadratic_face_coverage": true
+  },
+  "extrema": {
+    "gas_budget": 4.218847493575595e-15,
+    "gcl": 0.0,
+    "mean_field": 3.537239221482112e-15,
+    "minimum_density": 0.9918385935086789,
+    "minimum_pressure": 0.09906405806215683,
+    "quadratic_face_fallbacks": 0,
+    "solve_residual": 9.480105842573402e-15
+  },
+  "final": {
+    "A_L1": 0.011910876437715826,
+    "B_L1_over_amplitude": 0.5035633858758645,
+    "cells": 512,
+    "divergence_rms": {
+      "cell_ls": 0.01627263670962875,
+      "face_limited": 0.026275027558069656,
+      "face_mean": 0.016272636709628807
+    },
+    "faces": 1536,
+    "gas": [
+      1.0,
+      0.2672612419124244,
+      0.5345224838248489,
+      0.8017837257372732,
+      1.1599999999999997
+    ],
+    "gas_budget": 1.9141776286640543e-16,
+    "minimum_density": 0.995102772812959,
+    "minimum_pressure": 0.10430271560622612,
+    "scaled_mean_drift": 0.0,
+    "step": 128,
+    "time": 0.2672612419124244,
+    "volume": 1.0,
+    "volume_mean_B": [
+      0.2672612419124244,
+      0.5345224838248488,
+      0.8017837257372732
+    ]
+  },
+  "heun_stages": 256,
+  "initial": {
+    "A_L1": 4.037827387914785e-18,
+    "B_L1_over_amplitude": 0.6392850442015781,
+    "cells": 512,
+    "divergence_rms": {
+      "cell_ls": 0.003745941465051088,
+      "face_limited": 0.006701987886505748,
+      "face_mean": 0.0037459414650507874
+    },
+    "faces": 1536,
+    "gas": [
+      1.0,
+      0.2672612419124244,
+      0.5345224838248488,
+      0.8017837257372732,
+      1.16
+    ],
+    "gas_budget": 0.0,
+    "minimum_density": 1.0,
+    "minimum_pressure": 0.10390866223008423,
+    "scaled_mean_drift": 0.0,
+    "step": 0,
+    "time": 0.0,
+    "volume": 1.0,
+    "volume_mean_B": [
+      0.2672612419124244,
+      0.5345224838248488,
+      0.8017837257372732
+    ]
+  },
+  "origin": {
+    "input_manifest_sha256": "31d98c8e5dfe7e3e9ec9c88c71d6a10f460804ced5d33752a07c302797d67896",
+    "kind": "login",
+    "native_stdout_sha256": "c3230b5ac69e2196b966fd28c76705bba9a6d4c8169d6892135622d49404a3b3",
+    "review_sha256": "7b341fddd331faa84021062ccf66f441fb5979da26a8cf45aa89622c6bf32bc9"
+  },
+  "passed": true,
+  "schema": "m2c-newton-full-period-wave-v1"
+}

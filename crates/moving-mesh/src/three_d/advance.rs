@@ -38,7 +38,7 @@ fn whole_widths(displacement: f64, width: f64) -> Result<i128, GeometryError3> {
     })
 }
 
-fn drift(
+pub(super) fn drift(
     domain: Domain3,
     mut site: Generator3,
     velocity: Vec3,

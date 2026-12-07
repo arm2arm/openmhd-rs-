@@ -1,0 +1,29 @@
+{
+  "files": {
+    "case.json": {
+      "bytes": 777,
+      "sha256": "55269be99df54652e481139f25ee2541c8967899d7dee7024f835cea953b98f5"
+    },
+    "catalog.gz": {
+      "bytes": 1528208,
+      "sha256": "7ac35edeebf7e1ed4ffba70eee64bd20ffde7c30f98017604f782700e0f40efe"
+    },
+    "program.gz": {
+      "bytes": 1767804,
+      "sha256": "649021bf04000847d99d742dddf8d4a2460ca4d00a280232f3d455face5d5e0a"
+    },
+    "reana.yaml": {
+      "bytes": 874,
+      "sha256": "a1dbfd4de36d22fae64abef80f2b26d5c2524e5eb10f40fbbc7bbad8bcc2ca2e"
+    },
+    "run.py": {
+      "bytes": 2434,
+      "sha256": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+    },
+    "unpack_catalog.py": {
+      "bytes": 382,
+      "sha256": "ec8747dbea30ef7957117da6c07acaca4533269624840c6d3587b24e1d49e002"
+    }
+  },
+  "uuid": "1beddd28-b878-4a3f-a2cf-683a189646a5"
+}

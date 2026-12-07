@@ -39,6 +39,8 @@ fn options(layout: &MpiLayout<'_>, args: &[String]) -> Result<()> {
         | "field3-tangent-points-reference" => field3::run(layout, parts, mode),
         "mesh"
         | "mesh-reference"
+        | "mesh-indexed"
+        | "mesh-indexed-reference"
         | "mesh-sweeps"
         | "mesh-sweeps-reference"
         | "mesh-sweeps-tracer"

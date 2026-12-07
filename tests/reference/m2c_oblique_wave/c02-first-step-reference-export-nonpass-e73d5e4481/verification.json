@@ -1,0 +1,221 @@
+{
+  "archive": {
+    "bytes": 2367748,
+    "sha256": "3e936d5cd961ebbfe9390c88f8680c30926ad3a14ae13ee7eef08976d110d72d"
+  },
+  "cases": {
+    "standing": {
+      "case": {
+        "args": [
+          "metric-event-step",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128",
+          "8"
+        ],
+        "binary": "c003e9bea16eb60bcf20e78ea6d5fd4b0eb737cc41f4524bfc93cc81f3732f10",
+        "build": "52be1dca-b31e-45b6-9a45-c9f1832db552",
+        "cap_count": 128,
+        "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+        "event_level": 8,
+        "memory": "16Gi",
+        "mesh": "regular",
+        "motion": "deforming",
+        "n": 8,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 1200,
+        "source": "e73d5e4481b2555b882f1a954460ae83e9b2fcf9",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "complete": false,
+      "counts": {
+        "CELL": 519,
+        "END_SNAPSHOT": 1,
+        "EVENT_EXCHANGE": 3087,
+        "EVENT_STAGE": 2,
+        "EVENT_STEP": 1,
+        "POLYGON": 3166,
+        "SNAPSHOT": 2,
+        "m2c-oblique-metric-event-step-v1": 1
+      },
+      "seconds": 995.5778715941124,
+      "workflow": {
+        "inputs": "9f70f150d37e51c0e1012d690df1ac76ea8befca7bab675a2835fcf88ad07c7a",
+        "outputs": {
+          "result.json": {
+            "bytes": 1538,
+            "sha256": "640f98d99f4971287ba36e7dc812605a01e2789685337ea15e1a165f1b8e2c90"
+          },
+          "stderr.txt": {
+            "bytes": 45,
+            "sha256": "e7a3c1814f4358c25688e47ea95839a523d95bedcc87f313c01d91ce9f23179b"
+          }
+        },
+        "spec": "709bbfa404721c495fb8c7026dee864f8234777132a29cbc96c08d4bbc188868",
+        "uuid": "ff1c825b-e786-4aee-9ea3-47fd9fb3acfe",
+        "workflow": "openmhd-c02-metric-first-9748b0cb33315c.1"
+      }
+    },
+    "travelling": {
+      "case": {
+        "args": [
+          "metric-event-step",
+          "travelling",
+          "catalog.txt",
+          "4",
+          "128",
+          "8"
+        ],
+        "binary": "c003e9bea16eb60bcf20e78ea6d5fd4b0eb737cc41f4524bfc93cc81f3732f10",
+        "build": "52be1dca-b31e-45b6-9a45-c9f1832db552",
+        "cap_count": 128,
+        "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+        "event_level": 8,
+        "memory": "16Gi",
+        "mesh": "regular",
+        "motion": "deforming",
+        "n": 8,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 1200,
+        "source": "e73d5e4481b2555b882f1a954460ae83e9b2fcf9",
+        "threads": 4,
+        "wave": "travelling"
+      },
+      "complete": false,
+      "counts": {
+        "CELL": 519,
+        "END_SNAPSHOT": 1,
+        "EVENT_EXCHANGE": 3087,
+        "EVENT_STAGE": 2,
+        "EVENT_STEP": 1,
+        "POLYGON": 3166,
+        "SNAPSHOT": 2,
+        "m2c-oblique-metric-event-step-v1": 1
+      },
+      "seconds": 994.3813032088801,
+      "workflow": {
+        "inputs": "c722b27e55d1884d3cf984b363ce7ebe6a61b3fecdf9f486281180f1f2125b0e",
+        "outputs": {
+          "result.json": {
+            "bytes": 1542,
+            "sha256": "c51a59cd4e622453134f5f0eb641b21249e3a5beb7416bdca82b4205fd281cad"
+          },
+          "stderr.txt": {
+            "bytes": 45,
+            "sha256": "e7a3c1814f4358c25688e47ea95839a523d95bedcc87f313c01d91ce9f23179b"
+          }
+        },
+        "spec": "709bbfa404721c495fb8c7026dee864f8234777132a29cbc96c08d4bbc188868",
+        "uuid": "1db1ea9c-b139-43b9-bf9e-9269709fd97e",
+        "workflow": "openmhd-c02-metric-first-c3dbb2bf50d0cc.1"
+      }
+    }
+  },
+  "checked_native_step_ledgers": 2,
+  "full_C02_qualified": false,
+  "members": {
+    "standing/native.json": {
+      "bytes": 2616,
+      "sha256": "31d494f62e7ec6c449e7fcf2ced66251e953bc26691ca6ba09978e4bc91e323a"
+    },
+    "standing/plan.json": {
+      "bytes": 450,
+      "sha256": "9513d47ba782782621fdd34a4d9a79b5d323071da58bcb695285b3aa857297b4"
+    },
+    "standing/stage/case.json": {
+      "bytes": 663,
+      "sha256": "9748b0cb33315c3548dd9730fb1afd261956256378ad267aa1f8f172b5bc1400"
+    },
+    "standing/stage/catalog.txt": {
+      "bytes": 67356,
+      "sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3"
+    },
+    "standing/stage/reana.yaml": {
+      "bytes": 837,
+      "sha256": "709bbfa404721c495fb8c7026dee864f8234777132a29cbc96c08d4bbc188868"
+    },
+    "standing/state/inputs.json": {
+      "bytes": 723,
+      "sha256": "9f70f150d37e51c0e1012d690df1ac76ea8befca7bab675a2835fcf88ad07c7a"
+    },
+    "standing/state/native.gz": {
+      "bytes": 1178567,
+      "sha256": "39fdc185e74a7a11235e26d0f0577f8a7ec81adf64770fe31394ad171c4967cc"
+    },
+    "standing/state/outputs/result.json": {
+      "bytes": 1538,
+      "sha256": "640f98d99f4971287ba36e7dc812605a01e2789685337ea15e1a165f1b8e2c90"
+    },
+    "standing/state/outputs/stderr.txt": {
+      "bytes": 45,
+      "sha256": "e7a3c1814f4358c25688e47ea95839a523d95bedcc87f313c01d91ce9f23179b"
+    },
+    "standing/state/result.json": {
+      "bytes": 550,
+      "sha256": "edd0e3b1a33a982b9e432f45a3a696df6d32e16fd04487fe252f793de731931b"
+    },
+    "standing/state/terminal.json": {
+      "bytes": 203,
+      "sha256": "f9a92e359578c07d642601908436a6bd36211f84197f2b792f95ceee36179ec3"
+    },
+    "standing/state/verified-start.json": {
+      "bytes": 331,
+      "sha256": "3c6177399a9f266b605d55fd7379cd919a33e443ddcce3b8a66668bfe026322e"
+    },
+    "travelling/native.json": {
+      "bytes": 2620,
+      "sha256": "bf315c9cf9c25a90b3112935d45b6d1830ddf87d626b4b7797d3b9b6dc59b74b"
+    },
+    "travelling/plan.json": {
+      "bytes": 450,
+      "sha256": "547c8e63952d4f302cdd1917d5322438d7446577362abc5891000ebdb96bcba9"
+    },
+    "travelling/stage/case.json": {
+      "bytes": 667,
+      "sha256": "c3dbb2bf50d0cccf01e87607a900a2cff2a787c7ac6f14f4007f309be47e35da"
+    },
+    "travelling/stage/catalog.txt": {
+      "bytes": 67356,
+      "sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3"
+    },
+    "travelling/stage/reana.yaml": {
+      "bytes": 837,
+      "sha256": "709bbfa404721c495fb8c7026dee864f8234777132a29cbc96c08d4bbc188868"
+    },
+    "travelling/state/inputs.json": {
+      "bytes": 723,
+      "sha256": "c722b27e55d1884d3cf984b363ce7ebe6a61b3fecdf9f486281180f1f2125b0e"
+    },
+    "travelling/state/native.gz": {
+      "bytes": 1190457,
+      "sha256": "93ec754ca7bf9c10a56b1aaeba433e16c42abcf42a17a4173bb2c3d0dbbc05a8"
+    },
+    "travelling/state/outputs/result.json": {
+      "bytes": 1542,
+      "sha256": "c51a59cd4e622453134f5f0eb641b21249e3a5beb7416bdca82b4205fd281cad"
+    },
+    "travelling/state/outputs/stderr.txt": {
+      "bytes": 45,
+      "sha256": "e7a3c1814f4358c25688e47ea95839a523d95bedcc87f313c01d91ce9f23179b"
+    },
+    "travelling/state/result.json": {
+      "bytes": 550,
+      "sha256": "9344e0ec64f64d16936e7a07b546392adaf51b6db73908983af0e97a591cfe15"
+    },
+    "travelling/state/terminal.json": {
+      "bytes": 203,
+      "sha256": "985d12164388570f06de7868c79bd6ec42e020fb2f7fbe1930c640b9c3bb9a6a"
+    },
+    "travelling/state/verified-start.json": {
+      "bytes": 332,
+      "sha256": "b1bd51dd3ff0c102f38038e04074d41dc44154faaf70003994e8f7f9c6eda7fd"
+    }
+  },
+  "reason": "invalid oriented volume in C02 cell",
+  "schema": "openmhd-c02-first-step-reference-export-nonpass-v1",
+  "source": "e73d5e4481b2555b882f1a954460ae83e9b2fcf9"
+}

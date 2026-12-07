@@ -1,0 +1,140 @@
+{
+  "accepted_stages": 256,
+  "archive": {
+    "bytes": 56580,
+    "sha256": "b1133d5ad1c8b83b1fe156c8552e85bc7c1acdcef2d79d677007bd64b38d8546"
+  },
+  "fraction_of_period": 0.5078124999999981,
+  "full_period": false,
+  "measured": {
+    "extrema": {
+      "fallback_count": 0,
+      "gas": 1.4870567148708336e-14,
+      "gcl": 0.0,
+      "mean": 1.32036336404213e-14,
+      "minimum_density": 0.9951827752439452,
+      "minimum_pressure": 0.09898687765254563,
+      "solve": 1.0051689451158473e-11
+    },
+    "job": "1205",
+    "marker": {
+      "digest": "6f4a599ffb301f0f605e329a1760a7145bcf707aa320e8c48f02629055feefb2",
+      "finished": false,
+      "first": 132,
+      "last": 260,
+      "parent": "e59ae3166a46586b0daa74975c9998e54330d29dae53c62901a762b91dbececb",
+      "size": 5243456,
+      "time": 0.1357185994086525
+    },
+    "native": {
+      "bytes": 722,
+      "sha256": "dd80e0a7c2c8d5f52720aae73275feb6a022c27a122371322d3fe2d52799de9a"
+    },
+    "passed": true,
+    "request": {
+      "parent": {
+        "digest": "e59ae3166a46586b0daa74975c9998e54330d29dae53c62901a762b91dbececb",
+        "finished": false,
+        "first": 4,
+        "last": 132,
+        "parent": "b9ab3fdf7555504b79c830ba2e13e50bf5ae540c11314e003b3b80f2bfba5077",
+        "size": 5243456,
+        "time": 0.06890328893054698
+      },
+      "predecessor": "1170",
+      "previous": 1
+    },
+    "total_seconds": 8274.72234886499
+  },
+  "members": {
+    "inputs.sha256": {
+      "bytes": 489,
+      "sha256": "a757a6086e070c05d2c0553f25fb39d6ddfc35f8fdf44d65bf07d30940e4c8cb"
+    },
+    "partial_trace.py": {
+      "bytes": 1905,
+      "sha256": "2b1ac9c6ce3933d758947b7a820eb2dfa4f8dad8164ce1c36829a90bb639eff9"
+    },
+    "period.py": {
+      "bytes": 18434,
+      "sha256": "11e54984f5331c2ca6c3020cfe867eebbf95172f59789ba6b6961d4e987187a5"
+    },
+    "period.sbatch": {
+      "bytes": 490,
+      "sha256": "57e3db1be5ce18f1bec4b7934b14d663625849420b1ddfe4796db6e674e80cbe"
+    },
+    "qualification.json": {
+      "bytes": 989,
+      "sha256": "c568c4f5e15cb7235df2811ad7c9108d2154b507e0109183a1983c162ecbde22"
+    },
+    "segment001/result.json": {
+      "bytes": 1120,
+      "sha256": "01fe527ba331f90d81b4ca4995025b9436469e71621ed1f556a75913a223651e"
+    },
+    "segment002/dispatch.json": {
+      "bytes": 336,
+      "sha256": "97234a63d75b9df656df4251c7b3512cd4d63fec8fc7e85d55081b1805c78901"
+    },
+    "segment002/native-exit.json": {
+      "bytes": 722,
+      "sha256": "dd80e0a7c2c8d5f52720aae73275feb6a022c27a122371322d3fe2d52799de9a"
+    },
+    "segment002/request.json": {
+      "bytes": 337,
+      "sha256": "a26915caf8369c83eca7dec896f9c6d99794d7b6d044cd55a1a05036751fd96e"
+    },
+    "segment002/result.json": {
+      "bytes": 1115,
+      "sha256": "e1e6fb60e636905130766f5df78aef332e99a8010d63021f3cac9635487f4fd4"
+    },
+    "segment002/stderr.txt": {
+      "bytes": 22250,
+      "sha256": "73a19785a4b919380eeef18a0d8a375cba6f22fff9ce14197bafdb3976aace3d"
+    },
+    "segment002/stdout.raw": {
+      "bytes": 140288,
+      "sha256": "84777818a18007c24f6607d43828d09288e764a0448430a8d1cbd7c9a03a45f0"
+    },
+    "segment003/dispatch.json": {
+      "bytes": 336,
+      "sha256": "e48a1155a9b91f01660958b24f27fe0e1db7d93e99d000f843bb4db5d0636e34"
+    },
+    "segment003/request.json": {
+      "bytes": 338,
+      "sha256": "614e5457f022e2049a99304b6f8ba111a66642c2ec994b66bb5095d1521f4d25"
+    },
+    "selection.json": {
+      "bytes": 241,
+      "sha256": "5b633363ecb7b22e6c1528fad7b5d4ebde2e4d933c0aedb1be0fb50173ff190d"
+    }
+  },
+  "next_job": "1252",
+  "parent": {
+    "digest": "e59ae3166a46586b0daa74975c9998e54330d29dae53c62901a762b91dbececb",
+    "finished": false,
+    "first": 4,
+    "last": 132,
+    "parent": "b9ab3fdf7555504b79c830ba2e13e50bf5ae540c11314e003b3b80f2bfba5077",
+    "size": 5243456,
+    "time": 0.06890328893054698
+  },
+  "schema": "m2c-c02-rigid-jitter32-travelling-second-segment-v1",
+  "terminal": [
+    {
+      "ExitCode": "0:0",
+      "JobId": "1205",
+      "JobState": "COMPLETED",
+      "NodeList": "nnew002",
+      "NumCPUs": "16",
+      "RunTime": "01:07:22"
+    },
+    {
+      "ExitCode": "0:0",
+      "JobId": "1252",
+      "JobState": "PENDING",
+      "NodeList": "",
+      "NumCPUs": "16",
+      "RunTime": "00:00:00"
+    }
+  ]
+}

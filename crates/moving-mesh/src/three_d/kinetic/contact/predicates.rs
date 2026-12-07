@@ -10,7 +10,7 @@ use crate::three_d::{
         polynomial::{self, Polynomial},
     },
 };
-use std::collections::BTreeMap;
+use std::{cmp::Ordering, collections::BTreeMap};
 pub use triangle::TransientTriangle3;
 
 /// Components of the augmented row [a_x, a_y, a_z, b] for a·y <= b.
@@ -61,10 +61,20 @@ impl KineticPredicate3 {
     }
 
     /// Exact sign at the indexed distinct root of another polynomial on
-    /// [0,1]. Shared roots require an exact gcd proof. Ambiguous intervals
-    /// can be refined up to 60 fractional bits, after which the query fails.
+    /// [0,1]. The defining root must have its own isolator. A signed
+    /// remainder sequence distinguishes overlap from exact coincidence.
     pub fn sign_at_root(&self, defining: &Self, index: usize, fraction_bits: u8) -> Result<i8> {
         polynomial::sign_at_root(&self.0, &defining.0, index, fraction_bits)
+    }
+
+    pub(super) fn compare_roots_in_bin(
+        &self,
+        other: &Self,
+        bounds: [u64; 2],
+        bits: u8,
+    ) -> Result<Ordering> {
+        let [lo, hi] = bounds.map(|tag| D::dyadic(tag, bits));
+        polynomial::compare_to_isolated_root(&self.0, &lo, &hi, &other.0, &lo)
     }
 }
 
@@ -86,11 +96,14 @@ impl KineticCellPath3 {
     /// `false` leaves the interval uncertified, including a possible change
     /// of defining basis with unchanged geometry.
     pub fn certifies_fixed_vertex_supports(&self) -> Result<bool> {
-        let initial = self.at(0, 0)?;
+        self.fixed_vertex_supports(&self.at(0, 0)?)
+    }
+
+    pub(super) fn fixed_vertex_supports(&self, initial: &super::KineticCell3<'_>) -> Result<bool> {
         let halfspaces = self.predicate_rows(1.0)?;
         let mut keys: Vec<_> = self.indices.iter().map(|(&key, &row)| (row, key)).collect();
         keys.sort_unstable_by_key(|&(row, _)| row);
-        for vertex in initial.vertices {
+        for vertex in &initial.vertices {
             let basis = halfspaces.vertex_basis(vertex.defining.map(|row| keys[row].1))?;
             let orientation = basis.determinant.strict_sign(0, 1, 0)?;
             if orientation == 0 {

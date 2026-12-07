@@ -1,0 +1,87 @@
+{
+  "archives": {
+    "stage-sources.tar.gz": {
+      "bytes": 11547,
+      "sha256": "1acfba964462f37964053108615df35d8b4cf7ee0c4b1a90a349caa631bb099c"
+    },
+    "submissions.tar.gz": {
+      "bytes": 4148,
+      "sha256": "fa45ed9854562134c90cd308465b0fac03f4ca499798836677eb1b271e209c98"
+    }
+  },
+  "candidate_sources": {
+    "bytes": 96860,
+    "sha256": "63453229800855281183da2993a2e4f49dcd49bd55ef6dc94e32c294b4ba8004"
+  },
+  "catalogue": {
+    "bytes": 30147376,
+    "sha256": "ff43d52a655b3df4c895cda051e2fbf56bc79a9a79979211bdd3b454090cd3ea"
+  },
+  "executable": {
+    "bytes": 6566480,
+    "sha256": "2b7edc30140f760c901dafa601d320fe63e6755b7441b8bf0d8377763281971e"
+  },
+  "full_period_complete": false,
+  "independent_review_cores": 1,
+  "initial_steps": 2,
+  "mesh": "jitter",
+  "motion": "rigid",
+  "n": 64,
+  "native_cores": 16,
+  "native_memory": "48Gi",
+  "original_catalogue_job": "75e746fc-08f0-4eb8-ad65-94b8a76f1296",
+  "original_registration": {
+    "bytes": 21671,
+    "sha256": "62634b7e827f5f857f48bf17be66195195a5f951b3cb973844022cc1e3069821"
+  },
+  "owners": 262144,
+  "physical_results_pending": true,
+  "precursor": {
+    "bytes": 13272,
+    "sha256": "cae28ce5f97472dce25eac7a6649b0ed0d2f4d9303ef2705a5ee50e4971e9b52"
+  },
+  "precursor_job": "1101",
+  "schema": "m2c-c02-rigid-jitter64-averaged-screen-calibration-release-v1",
+  "submissions": {
+    "standing": {
+      "arguments": [
+        "--rigid-rest-frame",
+        "--time-stages",
+        "evolve-projected-initial-segment-v1",
+        "standing",
+        "catalog.txt",
+        "16",
+        "1024",
+        "2",
+        "checkpoint.bin"
+      ],
+      "inputs": {
+        "bytes": 391,
+        "sha256": "09e5895aeaa9f9e9982724f6d7d903a648eb6b686dcb6ed37a327ed1d62b4ac6"
+      },
+      "native_job": "1150",
+      "review_job": "1151",
+      "review_requires": "1150"
+    },
+    "travelling": {
+      "arguments": [
+        "--rigid-rest-frame",
+        "--time-stages",
+        "evolve-projected-initial-segment-v1",
+        "travelling",
+        "catalog.txt",
+        "16",
+        "1024",
+        "2",
+        "checkpoint.bin"
+      ],
+      "inputs": {
+        "bytes": 391,
+        "sha256": "2d8701d912f82f15a88a37602bb931df25661d2c6fc28036bda909467875e0f4"
+      },
+      "native_job": "1152",
+      "review_job": "1153",
+      "review_requires": "1152"
+    }
+  }
+}

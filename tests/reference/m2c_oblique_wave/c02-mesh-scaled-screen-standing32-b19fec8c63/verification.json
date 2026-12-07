@@ -1,0 +1,211 @@
+{
+  "baseline": {
+    "error": 0.03767226288744313,
+    "harmonic": {
+      "bytes": 3065,
+      "sha256": "54ad18326c671c9bee547c47152e7777ebba3dafb97a90854d701b5d88ee534c"
+    },
+    "magnetic": {
+      "amplitude_ratio": 0.967949927179091,
+      "in_phase": 0.9677446927723107,
+      "phase_radians": -0.020593080215974967,
+      "quadrature": -0.019931661672663945,
+      "relative_residual_rms": 0.00965641177077581
+    },
+    "native": "9f8ac712-bd64-4781-9fef-3eff5077e4d1",
+    "review": {
+      "bytes": 3098,
+      "sha256": "3272b7be78a820c5929e22f4258fc81282f272a1c804797973557fcc9b94ee33"
+    },
+    "reviewer": "96286ad7-21aa-4b9e-ab42-2dfb55eb7b86",
+    "source": "d277c182aa9af87cba4aaecde161486fdabbaf29"
+  },
+  "declared_seconds": 28800,
+  "evidence": {
+    "bytes": 10983063,
+    "members": {
+      "allocation-control/inputs.json": {
+        "bytes": 1006,
+        "sha256": "3588559a6af757d81d989f8d1ff05c1bd32cee69ddc3dbd4210888ab67bc3a18"
+      },
+      "allocation-control/outputs/control.json": {
+        "bytes": 817,
+        "sha256": "316baea428148eaee2d0c669a20eb0951f923d7e91c1538d2a4e99e31704c4f2"
+      },
+      "allocation-control/reana.yaml": {
+        "bytes": 886,
+        "sha256": "5cafaa8ff31df54fd5af68e90740b6a393a0dca549c69100f83fdda98cb52511"
+      },
+      "allocation-control/result.json": {
+        "bytes": 429,
+        "sha256": "d213ca098456af800a0d77b544233635e0a32679f0e119ff988815df3871db13"
+      },
+      "allocation-control/terminal.json": {
+        "bytes": 219,
+        "sha256": "877df3b1a86e4e66e697f416f262a835e700e9d093b3e312dc7e036cea6a5e7a"
+      },
+      "allocation-control/verified-start.json": {
+        "bytes": 339,
+        "sha256": "657cd7b2d28fc6a14240fb9ccd0b8a1290c74948f59e787cb7f718b1d32f0eb6"
+      },
+      "coordinator.py": {
+        "bytes": 8056,
+        "sha256": "b9556ebc73db76fd24d9cae5cbe94ee89cf84a9c6ea01cb3b5e13b833494f625"
+      },
+      "harmonic/inputs.json": {
+        "bytes": 5535,
+        "sha256": "36c9cc8dffb7379f3849808ed99a80aeb2c27a5488e6389fa47a887162732056"
+      },
+      "harmonic/outputs/harmonic.json": {
+        "bytes": 2861,
+        "sha256": "140f4d7e4eb90ea3982ef4f70b36a138f32b6219ca0c0a9ec50e886b246b9e76"
+      },
+      "harmonic/reana.yaml": {
+        "bytes": 1892,
+        "sha256": "21caec4d084692a0761558f0aec48b6eeb641617312e0f9782607aa8011b43e8"
+      },
+      "harmonic/result.json": {
+        "bytes": 417,
+        "sha256": "6d5905e806785b850ecca5c6e0fce49b4a7f4c638acb3bc4922d447c6d8ffe5e"
+      },
+      "harmonic/terminal.json": {
+        "bytes": 191,
+        "sha256": "968f4ed72ca4cf25e5e010728c4e6dad096a775b89d8dafd0e4c3d6960bb1ee3"
+      },
+      "harmonic/verified-start.json": {
+        "bytes": 326,
+        "sha256": "6a226bb51a94429f239ea3d700d36cc6edfb501053eaf2114865378df205d0cb"
+      },
+      "import/inputs.json": {
+        "bytes": 2478,
+        "sha256": "8a97b4094f6c9c9e1b494dbe6bd071607ba722aa8fb4976182f55beb1ff647c5"
+      },
+      "import/outputs/verified-import.json": {
+        "bytes": 1404,
+        "sha256": "fe8941de34cb7d09a2595839c6ba78f0171bdd35129453c0e3c85d2a4974904b"
+      },
+      "import/reana.yaml": {
+        "bytes": 1251,
+        "sha256": "0e344d36d9e5830ae73f5284956497e71b27941eb6b31776b49d8dfcd8a32493"
+      },
+      "import/result.json": {
+        "bytes": 435,
+        "sha256": "b15a22441212c7685f2bb2b7e346c538ae9a2c0b3a549b7645f9eb8a89a63429"
+      },
+      "import/terminal.json": {
+        "bytes": 213,
+        "sha256": "848dee6f0be67c38f8d592eca7d50d3a71fd3158f92ec4a085311c5f98b3762f"
+      },
+      "import/verified-start.json": {
+        "bytes": 337,
+        "sha256": "f59549c78a9034b24ff6f65b39783f3fdce312bbbff84c97087f4de3181f819e"
+      },
+      "period/input-case.json": {
+        "bytes": 837,
+        "sha256": "492eab57c59ce807975716976da1bae94c9e18b447d87af91046a716a09a6982"
+      },
+      "period/inputs.json": {
+        "bytes": 1134,
+        "sha256": "915903a392a33681f50c01e2dc2e45117b0930f7f83afe40f512318f4bc4e0f5"
+      },
+      "period/native.gz": {
+        "bytes": 13478663,
+        "sha256": "c39db1e916bdf03d6f4c1f510b0ce69a674d9f7634e67d1cf8a7eb6431d51037"
+      },
+      "period/outputs/result.json": {
+        "bytes": 4215,
+        "sha256": "fc94ff2a02019057d433ca185f973b03502888a2a6fcf91207738ce861693d7d"
+      },
+      "period/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "period/reana.yaml": {
+        "bytes": 931,
+        "sha256": "389916be4f18221802f5507f1771f8870f23c3f9b78950b04140a21fa932c652"
+      },
+      "period/release.json": {
+        "bytes": 3929,
+        "sha256": "0144e077f4267cfcf3a782dd1d061f39b8dea2879c16cee716055052cf25c12d"
+      },
+      "period/result.json": {
+        "bytes": 554,
+        "sha256": "062da392c4536c310390b1c845a2f47081763fa123e18cfdb781e3856a04da88"
+      },
+      "period/terminal.json": {
+        "bytes": 213,
+        "sha256": "1d4ac280d7ba0d89faa834d7fcaf6eb3e869383ee877acfad7c43dc5473e1013"
+      },
+      "period/verified-start.json": {
+        "bytes": 337,
+        "sha256": "8d54d5d5358104da7c03796671595a51bd3d78e0c69e36b47a5ced1943966e04"
+      },
+      "review/inputs.json": {
+        "bytes": 5955,
+        "sha256": "ece4c39421ea9f951a965177af99a006086bf8068609e8d02a0c764424733f0c"
+      },
+      "review/outputs/review.json": {
+        "bytes": 3101,
+        "sha256": "f418a6a6862db6addcbe8ef27185ff4a783a9a2f3e40266e917888d16e7d0055"
+      },
+      "review/reana.yaml": {
+        "bytes": 1946,
+        "sha256": "962baf34e438b7ce10cd1212e55fff36397ce56ebc94a732c094e7e4e5c0ff09"
+      },
+      "review/result.json": {
+        "bytes": 418,
+        "sha256": "107fa7cd1f2a88d487791ebf5e6f18009bbcb8b8fab363b723c43d263fb1ed1e"
+      },
+      "review/terminal.json": {
+        "bytes": 197,
+        "sha256": "05769d7eb2a837508ef18043bec74433cf14fd8fd43c2dc053ce4b8f8de83055"
+      },
+      "review/verified-start.json": {
+        "bytes": 329,
+        "sha256": "f011d4ecec9202e7a00d8cf947fd66b37f0b6b3f9b9cfa2c218fbc6a0a813f7f"
+      },
+      "summary.json": {
+        "bytes": 689,
+        "sha256": "b9374c64f4d86550ee03e1e6e0fea46daa0aa60a69c7a00b26f3e75c62f2a4d5"
+      }
+    },
+    "name": "evidence.tar.gz",
+    "sha256": "4c54110b2e8812b881133c26a1ff895670fbe1c3837f2d2dc8dc8eebbd8398c8"
+  },
+  "native": "6bd66e10-4481-41f1-a41b-6659e536a673",
+  "native_seconds": 2792.8381419430953,
+  "peak_rss_kib": 1130868,
+  "physical_checks": {
+    "gas_budgets": true,
+    "gcl": true,
+    "mean_field": true,
+    "positive_stages": true,
+    "projection": true,
+    "quadratic_face_coverage": true
+  },
+  "source": "b19fec8c63391db0877afd8eb05305efd4ce92fe",
+  "stages": 1026,
+  "summary": {
+    "endpoint": {
+      "complete": true,
+      "native": "6bd66e10-4481-41f1-a41b-6659e536a673",
+      "passed": true,
+      "reviewer": "a8dcdcd1-8348-4d2c-8340-318c6a2e306a"
+    },
+    "field": 0.022234145243068583,
+    "harmonic": "438affe2-42ad-4859-899b-e3513a8fd9f8",
+    "magnetic": {
+      "amplitude_ratio": 0.9783646729066073,
+      "in_phase": 0.9783646508276747,
+      "phase_radians": -0.00021244849285337455,
+      "quadrature": -0.00020785209865644815,
+      "relative_residual_rms": 0.009501604623489318
+    },
+    "passed": true,
+    "schema": "openmhd-c02-mesh-scaled-extended-n32-v1",
+    "source": "b19fec8c63391db0877afd8eb05305efd4ce92fe",
+    "validator": "eb7d1e3d6a7cf8758dd657b32896e2cc5ec2409d"
+  },
+  "validator": "eb7d1e3d6a7cf8758dd657b32896e2cc5ec2409d",
+  "whole_C02": false
+}

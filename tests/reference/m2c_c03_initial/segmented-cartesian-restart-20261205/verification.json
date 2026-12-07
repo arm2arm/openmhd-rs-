@@ -1,0 +1,42 @@
+{
+  "archived_traces": 8,
+  "build_script": {
+    "bytes": 795,
+    "sha256": "47fa90eb64d911fb26c0f43d5663fd07631ebdc81989e4c2255696d6e64e28d3"
+  },
+  "commands": {
+    "controls": 0,
+    "example_release_build": 0,
+    "strict_example_clippy": 0,
+    "workspace_format": 0
+  },
+  "compile_log": {
+    "bytes": 3315,
+    "sha256": "6c684637c0b6b6380820cff38e603bdb6c0b25a7da3ed1cc8069a20b99de0f40"
+  },
+  "compiler": "Rust 1.85.1",
+  "controls": {
+    "bytes": 19340,
+    "sha256": "277f94953b1aa42f8f1241cf1b7ebf4f9b37871c8bf65197db75ee8887347742"
+  },
+  "feature": "moving-mesh/large-geometry-budget",
+  "native_source_base": "d60ab8dc78712525147b734cacf6085ae1511e65",
+  "program": {
+    "bytes": 5135536,
+    "sha256": "dedcee0a20208119d3dce7f8276706875b094e87c9f0011b7fd8083b86448660"
+  },
+  "rejection_controls": 10,
+  "restart_controls": 12,
+  "schema": "openmhd-c03-cartesian-segment-preflight-v1",
+  "source": {
+    "benchmarks/m2/c03/check_segment_restart.py": {
+      "bytes": 6774,
+      "sha256": "0790c436f1ef3870ed5608a839797ebc9b1fd34a123c6fb320b601d4b6a99ade"
+    },
+    "crates/mhd-vector-pot/examples/m2c-c03-initial.rs": {
+      "bytes": 20144,
+      "sha256": "a6ddbade7ce8dda612bca3d8d619099e45a9a211ff2713d585aab2681b08d944"
+    }
+  },
+  "whole_C03": false
+}

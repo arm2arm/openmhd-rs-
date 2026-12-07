@@ -1,0 +1,451 @@
+{
+  "archive": {
+    "bytes": 27441,
+    "sha256": "07de8db1058902884b3270756adee5fd26142c69b016a6f1771c31323bbcff6e"
+  },
+  "build": "85baa7bd-8c62-410f-b76b-7e43229a980e",
+  "controls": {
+    "donor-parts": {
+      "result": {
+        "case": {
+          "args": [
+            "--exact",
+            "oblique_wave::donor_comparison_replays_the_raw_rates_and_keeps_the_accepted_wave",
+            "--nocapture"
+          ],
+          "kind": "test",
+          "program_sha256": "60900e4c563a0a268fc0b94b2b41dadcb2c562c969842e9a5441415780dbfd17",
+          "timeout": 600
+        },
+        "complete": true,
+        "passed": true,
+        "returncode": 0,
+        "schema": "openmhd-c02-induction-donor-control-v1",
+        "seconds": 0.024202845990657806,
+        "selection": {
+          "build": "85baa7bd-8c62-410f-b76b-7e43229a980e",
+          "program": "60900e4c563a0a268fc0b94b2b41dadcb2c562c969842e9a5441415780dbfd17",
+          "selector": "oblique_wave::donor_comparison_replays_the_raw_rates_and_keeps_the_accepted_wave",
+          "source": "56adcfcd56584fa8dd71018b87dbb75ea18b2c99"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "87f125782ace86e56b1c51aace5cd7dfbe126897bc7392eeffb0c323968b8c4d"
+      },
+      "workflow": {
+        "inputs": "15874d991fd3cb21ecf511478ec541659db16e322a769752c984479080fca95f",
+        "outputs": {
+          "result.json": {
+            "bytes": 847,
+            "sha256": "96c0e277516d2e790028533b19c96dfec80edbf2740378b2f669d8dac767a51d"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.gz": {
+            "bytes": 164,
+            "sha256": "66f139856445f4259ba87d695f2b6b52589766156f170f04f31e383523695f4d"
+          }
+        },
+        "spec": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60",
+        "uuid": "96c6795d-e009-4bb7-8444-9ed4e770babd",
+        "workflow": "openmhd-c02-induction-donor-donor-parts-56adcfcd56.1"
+      }
+    },
+    "kinematic-boost": {
+      "result": {
+        "case": {
+          "args": [
+            "--exact",
+            "kinematic_transport::low_dissipation_point_retains_boost_covariance_and_separates_rigid_gauge_motion",
+            "--nocapture"
+          ],
+          "kind": "test",
+          "program_sha256": "60900e4c563a0a268fc0b94b2b41dadcb2c562c969842e9a5441415780dbfd17",
+          "timeout": 600
+        },
+        "complete": true,
+        "passed": true,
+        "returncode": 0,
+        "schema": "openmhd-c02-induction-donor-control-v1",
+        "seconds": 0.019336943980306387,
+        "selection": {
+          "build": "85baa7bd-8c62-410f-b76b-7e43229a980e",
+          "program": "60900e4c563a0a268fc0b94b2b41dadcb2c562c969842e9a5441415780dbfd17",
+          "selector": "kinematic_transport::low_dissipation_point_retains_boost_covariance_and_separates_rigid_gauge_motion",
+          "source": "56adcfcd56584fa8dd71018b87dbb75ea18b2c99"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "12e35ea3f4a4e9e92bec7a55ac3d9b9eb2815389e9eb3ddb952f9e32240697e6"
+      },
+      "workflow": {
+        "inputs": "684b8255952a1d40d7d63f59eb3eee659b1c1483bc27a7e0a020f525b9fea85b",
+        "outputs": {
+          "result.json": {
+            "bytes": 887,
+            "sha256": "35d3ab923b6c9e10d730e9bb2614ba906fc8d581660c357577ade7f6b35d7293"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.gz": {
+            "bytes": 176,
+            "sha256": "dfb6891e4e47bc0e9b275ed4dd3507909f4f66bbf9c4abd4c3ad7ea37eb9a8cb"
+          }
+        },
+        "spec": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60",
+        "uuid": "5542dc50-cbf2-4eab-bc5e-a478064ef1f4",
+        "workflow": "openmhd-c02-induction-donor-kinematic-boost-56adcfcd56.1"
+      }
+    },
+    "kinematic-donor": {
+      "result": {
+        "case": {
+          "args": [
+            "--exact",
+            "kinematic_transport::low_dissipation_point_has_one_thirty_second_upwind_damping_for_both_flow_signs",
+            "--nocapture"
+          ],
+          "kind": "test",
+          "program_sha256": "60900e4c563a0a268fc0b94b2b41dadcb2c562c969842e9a5441415780dbfd17",
+          "timeout": 600
+        },
+        "complete": true,
+        "passed": true,
+        "returncode": 0,
+        "schema": "openmhd-c02-induction-donor-control-v1",
+        "seconds": 0.14944538101553917,
+        "selection": {
+          "build": "85baa7bd-8c62-410f-b76b-7e43229a980e",
+          "program": "60900e4c563a0a268fc0b94b2b41dadcb2c562c969842e9a5441415780dbfd17",
+          "selector": "kinematic_transport::low_dissipation_point_has_one_thirty_second_upwind_damping_for_both_flow_signs",
+          "source": "56adcfcd56584fa8dd71018b87dbb75ea18b2c99"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "79fd5cb5ed5048a83c1bd51952cf0c947e9117660a1ce0bad27e2406d15fc29f"
+      },
+      "workflow": {
+        "inputs": "a40fe3b417a94994861a84fbb4d3839da48753605965714ebeff1470dddb2a10",
+        "outputs": {
+          "result.json": {
+            "bytes": 884,
+            "sha256": "88f18d0ee60d4f614728ba10a24520d29a17ea9b8cbef8eda2e5258257b37eb9"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.gz": {
+            "bytes": 176,
+            "sha256": "3609f77be335559bf18b959e9250aceee7f9dfaa3910278d2b9b1eadbbd79047"
+          }
+        },
+        "spec": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60",
+        "uuid": "0961b141-0890-42f4-9738-6865647737b3",
+        "workflow": "openmhd-c02-induction-donor-kinematic-donor-56adcfcd56.1"
+      }
+    },
+    "original-predictor": {
+      "result": {
+        "case": {
+          "args": [
+            "--exact",
+            "oblique_wave::diagnosed_induction_rate_matches_the_stationary_wave_predictor",
+            "--nocapture"
+          ],
+          "kind": "test",
+          "program_sha256": "60900e4c563a0a268fc0b94b2b41dadcb2c562c969842e9a5441415780dbfd17",
+          "timeout": 600
+        },
+        "complete": true,
+        "passed": true,
+        "returncode": 0,
+        "schema": "openmhd-c02-induction-donor-control-v1",
+        "seconds": 0.05334032000973821,
+        "selection": {
+          "build": "85baa7bd-8c62-410f-b76b-7e43229a980e",
+          "program": "60900e4c563a0a268fc0b94b2b41dadcb2c562c969842e9a5441415780dbfd17",
+          "selector": "oblique_wave::diagnosed_induction_rate_matches_the_stationary_wave_predictor",
+          "source": "56adcfcd56584fa8dd71018b87dbb75ea18b2c99"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "df31e6d65fc4954d8a0fc0e5a1ea3b030ac5adb6308fd00aedbd904f15b80aeb"
+      },
+      "workflow": {
+        "inputs": "89a0304b9ab564680d635ff2654a366f6278be006e7e989c68b3829247490dec",
+        "outputs": {
+          "result.json": {
+            "bytes": 838,
+            "sha256": "dad9219626db2639f1378812b212e0a55bb6d0f1b67c519fa1d46958ebf84ac0"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.gz": {
+            "bytes": 162,
+            "sha256": "f0d46aa78938b8ed1e7430f2b7825ad885415aee616d3419c958044552611649"
+          }
+        },
+        "spec": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60",
+        "uuid": "ef8d4bba-d72b-40ad-b360-6a04f6f07022",
+        "workflow": "openmhd-c02-induction-donor-original-predictor-56adcfcd56.1"
+      }
+    }
+  },
+  "full_period_qualified": false,
+  "launcher_correction": {
+    "corrected_compiled_path": "kinematic_transport",
+    "earlier_error": "same compiled test and exactly one selector kinematic-donor",
+    "earlier_log": {
+      "bytes": 714,
+      "sha256": "ef96be25d169cf647c956c87269c2e570daef298806a01ecf646f3ed396d974d"
+    },
+    "earlier_returncode": 1,
+    "original_build_reused": true,
+    "workflows_submitted": 0
+  },
+  "members": {
+    "controls/donor-parts/planned.json": {
+      "bytes": 966,
+      "sha256": "021bd8a7e30ff4327a403e4a0eada796c9c07f18c7351a0f273fad8a119dfa3b"
+    },
+    "controls/donor-parts/stage/reana.yaml": {
+      "bytes": 885,
+      "sha256": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60"
+    },
+    "controls/donor-parts/stage/selection.json": {
+      "bytes": 289,
+      "sha256": "3526b0ea80996df585889d13091fd18492b3c56587aec04851286e3f3fe01107"
+    },
+    "controls/donor-parts/state/outputs/result.json": {
+      "bytes": 847,
+      "sha256": "96c0e277516d2e790028533b19c96dfec80edbf2740378b2f669d8dac767a51d"
+    },
+    "controls/donor-parts/state/outputs/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controls/donor-parts/state/outputs/stdout.gz": {
+      "bytes": 164,
+      "sha256": "66f139856445f4259ba87d695f2b6b52589766156f170f04f31e383523695f4d"
+    },
+    "controls/donor-parts/state/result.json": {
+      "bytes": 688,
+      "sha256": "8b35a3ca98b17daba8f15f0cccb4c883cf78462095b074687f698ea8e18b80a7"
+    },
+    "controls/donor-parts/state/terminal.json": {
+      "bytes": 225,
+      "sha256": "9581289e0b11803931177b17b823bfff805711ed26eb5b3f79ba0f6e5f41c255"
+    },
+    "controls/donor-parts/state/verified-start.json": {
+      "bytes": 343,
+      "sha256": "868aab3ace93180c5f8a9f0ba3cf4fc6cf5a064d137259794829a89158b85824"
+    },
+    "controls/kinematic-boost/planned.json": {
+      "bytes": 990,
+      "sha256": "dcad6f2c3aa7e99513fb483efcb627c331e71dab819548eb836215fbe20a2b33"
+    },
+    "controls/kinematic-boost/stage/reana.yaml": {
+      "bytes": 885,
+      "sha256": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60"
+    },
+    "controls/kinematic-boost/stage/selection.json": {
+      "bytes": 309,
+      "sha256": "de3bed7be49591dfbfa8a025ea35b153d73e1d4ca1a8dcd0b5195c85d24820d0"
+    },
+    "controls/kinematic-boost/state/outputs/result.json": {
+      "bytes": 887,
+      "sha256": "35d3ab923b6c9e10d730e9bb2614ba906fc8d581660c357577ade7f6b35d7293"
+    },
+    "controls/kinematic-boost/state/outputs/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controls/kinematic-boost/state/outputs/stdout.gz": {
+      "bytes": 176,
+      "sha256": "dfb6891e4e47bc0e9b275ed4dd3507909f4f66bbf9c4abd4c3ad7ea37eb9a8cb"
+    },
+    "controls/kinematic-boost/state/result.json": {
+      "bytes": 692,
+      "sha256": "76b09857cf7fb8d42e3873f0976fc3a7e13e90aa92bdc60c0fbc1b051d1e23e6"
+    },
+    "controls/kinematic-boost/state/terminal.json": {
+      "bytes": 233,
+      "sha256": "d583ecdf285ad94aa7017e7956405e43314a628d5ad4cc4b4725cbe030371794"
+    },
+    "controls/kinematic-boost/state/verified-start.json": {
+      "bytes": 346,
+      "sha256": "9e8e5a866ee75083716979bfc2c2f9855232b3652e4e50c2cda21d521950e661"
+    },
+    "controls/kinematic-donor/planned.json": {
+      "bytes": 989,
+      "sha256": "1804f173ce49d8a76300640fe4e4ad8d1cd5e40dd0c0cdafa52b2274e8eeb7d1"
+    },
+    "controls/kinematic-donor/stage/reana.yaml": {
+      "bytes": 885,
+      "sha256": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60"
+    },
+    "controls/kinematic-donor/stage/selection.json": {
+      "bytes": 308,
+      "sha256": "4725c04bceef966f6a7eb011fb292b7ff2fef61d8e6ac22070ddb45f1fe03a4d"
+    },
+    "controls/kinematic-donor/state/outputs/result.json": {
+      "bytes": 884,
+      "sha256": "88f18d0ee60d4f614728ba10a24520d29a17ea9b8cbef8eda2e5258257b37eb9"
+    },
+    "controls/kinematic-donor/state/outputs/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controls/kinematic-donor/state/outputs/stdout.gz": {
+      "bytes": 176,
+      "sha256": "3609f77be335559bf18b959e9250aceee7f9dfaa3910278d2b9b1eadbbd79047"
+    },
+    "controls/kinematic-donor/state/result.json": {
+      "bytes": 692,
+      "sha256": "33e7e47744e9615623b765b7424f74d81ef731a2879ef1dc83c13f5bfb734128"
+    },
+    "controls/kinematic-donor/state/terminal.json": {
+      "bytes": 233,
+      "sha256": "4bf7d7072a56cb71657c3582f9dcbd9e92417e046d73b922e4b609953ce336d4"
+    },
+    "controls/kinematic-donor/state/verified-start.json": {
+      "bytes": 346,
+      "sha256": "0275a701dd7e8fd8b0ebe3e8b28d822b30bb4ec19f41a23e9f17cda22b40fb19"
+    },
+    "controls/original-predictor/planned.json": {
+      "bytes": 969,
+      "sha256": "08792157ce7744810ff6ae2c957a45eb59311e9de91b60c3e38addea90bd1965"
+    },
+    "controls/original-predictor/stage/reana.yaml": {
+      "bytes": 885,
+      "sha256": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60"
+    },
+    "controls/original-predictor/stage/selection.json": {
+      "bytes": 285,
+      "sha256": "b752d2128bb4a18eefbaef38019785800455fd7e4daff3a41d70ea429ae1dc37"
+    },
+    "controls/original-predictor/state/outputs/result.json": {
+      "bytes": 838,
+      "sha256": "dad9219626db2639f1378812b212e0a55bb6d0f1b67c519fa1d46958ebf84ac0"
+    },
+    "controls/original-predictor/state/outputs/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controls/original-predictor/state/outputs/stdout.gz": {
+      "bytes": 162,
+      "sha256": "f0d46aa78938b8ed1e7430f2b7825ad885415aee616d3419c958044552611649"
+    },
+    "controls/original-predictor/state/result.json": {
+      "bytes": 695,
+      "sha256": "0d5bcf61f7e8a37c8c0225476722c67a9ff2278094bfce0af0237270a0bf17c7"
+    },
+    "controls/original-predictor/state/terminal.json": {
+      "bytes": 239,
+      "sha256": "dc4435fbc454b854ce0afcaae50582b113b40b708f98f1bae718c1b3c4b720e7"
+    },
+    "controls/original-predictor/state/verified-start.json": {
+      "bytes": 349,
+      "sha256": "337b21c4fc8cf5946ee78cc505b24876c1bbae979746ed113fa268482a8a26c7"
+    },
+    "controls/summary.json": {
+      "bytes": 7989,
+      "sha256": "18974a2eafac86a170f44c69aa0b898d74f00a7e252a5995926ee99e093806bc"
+    },
+    "plan.json": {
+      "bytes": 2418,
+      "sha256": "0079d37eeac5f474a3289a963b53892504ffcfeb6b2c9935ee04aa6d5dfbad78"
+    },
+    "reader-control/plan.json": {
+      "bytes": 1485,
+      "sha256": "954b297358229fcc579f8263f75e2297d85d3b54d47dc387e3687860bdcb636a"
+    },
+    "reader-control/stage/reana.yaml": {
+      "bytes": 1233,
+      "sha256": "095364286dd6c8c3cd28e6652661ad0ee1806c552d789adcdf1ab6c8affbd1fb"
+    },
+    "reader-control/state/outputs/review.json": {
+      "bytes": 21,
+      "sha256": "0f9732071aabc96662979198c067859ad0bf8058fe95745ce8da23df1428a44c"
+    },
+    "reader-control/state/result.json": {
+      "bytes": 419,
+      "sha256": "cd99cfc39e134fc5cddc62a7dcf34b1a22d3fe1c714bea3871b5068c7a247581"
+    },
+    "reader-control/state/terminal.json": {
+      "bytes": 203,
+      "sha256": "838dd1e5b53eeef9b704fc9189c70b2701e3b9d8faa7caed00353945eea970b6"
+    },
+    "reader-control/verified.json": {
+      "bytes": 497,
+      "sha256": "551ea84c3ee24a8258abd485336e4d5ef529831455e4ba0cfd636285b0f8df3b"
+    },
+    "stage/build_event_controls.py": {
+      "bytes": 194,
+      "sha256": "f6c8200aa059153c38e70a505c22e5982e3552981414b033e2a327471e3148dc"
+    },
+    "stage/reana.yaml": {
+      "bytes": 1870,
+      "sha256": "9007db17ad6409f3d5ff9e57409198491cb7d289e8888478be4063d1ff1663a3"
+    },
+    "state/outputs/outputs/runtime.json": {
+      "bytes": 2256,
+      "sha256": "4cfee37eb5eb31d1a3002c966e4ce1ed72188327a497a02a74103bc2cec880ae"
+    },
+    "state/outputs/outputs/smooth/build-0.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "state/outputs/outputs/smooth/build-1.log": {
+      "bytes": 3538,
+      "sha256": "9b866b9c31285be3f9cd2942deedecf59728d3169f352a05fb3d8d595dbc8790"
+    },
+    "state/outputs/outputs/smooth/build-2.log": {
+      "bytes": 99361,
+      "sha256": "10513a56b6b5bb5231c3c825108539a00213da4d443187a18630b0a89224888e"
+    },
+    "state/outputs/outputs/smooth/build-3.log": {
+      "bytes": 99017,
+      "sha256": "fe21b346130123ba6e38aad5f0d7b8b75dedff396990a33fc51683159dde55c8"
+    },
+    "state/outputs/outputs/smooth/build.json": {
+      "bytes": 17368,
+      "sha256": "5acb6a9598bea3c831558dfd0fd8a92738f08ef8476e52b23c7f54d903dc9990"
+    },
+    "state/terminal.json": {
+      "bytes": 193,
+      "sha256": "b0edd0e9a4500f585264377ccb21d1a5d5bdf9e23ea9248de53c8a11aa3381c6"
+    },
+    "state/verified-start.json": {
+      "bytes": 326,
+      "sha256": "1afbd46be909dd0ea6b263b7cd972fd2a303b71d2f60786e5d2c6deeaf0f9075"
+    },
+    "verified.json": {
+      "bytes": 19772,
+      "sha256": "260ea862f4df216c1824674442fbc1bc940367c9706e14cd6a8201f4c32d6f7f"
+    }
+  },
+  "reader": {
+    "report": {
+      "passed": true
+    },
+    "workflow": {
+      "inputs": "8e68bedf896d078123ccd07665399aba086abce6af6e99eb20511d491297e2ca",
+      "outputs": {
+        "review.json": {
+          "bytes": 21,
+          "sha256": "0f9732071aabc96662979198c067859ad0bf8058fe95745ce8da23df1428a44c"
+        }
+      },
+      "spec": "095364286dd6c8c3cd28e6652661ad0ee1806c552d789adcdf1ab6c8affbd1fb",
+      "uuid": "8451d380-1053-4a9e-9a3d-bb2c5ff61d61",
+      "workflow": "openmhd-c02-donor-reader-36cb3fd94ac098.1"
+    }
+  },
+  "reviewer_source": "4aa505c3bb6f14ed859c049782549b1f2d4d64e5",
+  "schema": "m2c-c02-induction-donor-controls-v1",
+  "source": "56adcfcd56584fa8dd71018b87dbb75ea18b2c99"
+}

@@ -1,0 +1,263 @@
+{
+  "archive": {
+    "bytes": 4337,
+    "members": {
+      "import/outputs/verified-import.json": {
+        "bytes": 2395,
+        "sha256": "82a163f6214da68571f667577986c138af550cafc68ba4623366941c875786e8"
+      },
+      "import/result.json": {
+        "bytes": 439,
+        "sha256": "16d6e2119cec6945a463d363c74601805cb282dd7a6f6f6b0b0b9081006b1d06"
+      },
+      "import/terminal.json": {
+        "bytes": 221,
+        "sha256": "3207e673056168217dfcf1c2ed16ff8c400a1d54f5ab954d4c1d297338e23e73"
+      },
+      "import/verified-start.json": {
+        "bytes": 341,
+        "sha256": "5a9b7ea1f5ff1f8b199c08e99c4bc86d5bb8ab680ac357074fd467f2e30a199e"
+      },
+      "test_exact_oblique_tetrahedron_and_lifted_periodic_images/outputs/test.json": {
+        "bytes": 148,
+        "sha256": "62a1df409f7c6cfcfd1468cd4dca5677565ba26de5827740ea9fec4b6f318d69"
+      },
+      "test_exact_oblique_tetrahedron_and_lifted_periodic_images/outputs/test.txt": {
+        "bytes": 269,
+        "sha256": "cc155b83c72eea3319419194a6d1eec03f4c5324507c37a74a3b4d141a2f06ad"
+      },
+      "test_exact_oblique_tetrahedron_and_lifted_periodic_images/result.json": {
+        "bytes": 556,
+        "sha256": "b338b0f039284f72e3b148b06f1353600e581c16473a778001059702723bede4"
+      },
+      "test_exact_oblique_tetrahedron_and_lifted_periodic_images/terminal.json": {
+        "bytes": 223,
+        "sha256": "86ea40a1a38255962210abaa2a8655c544d6c3c75494d90a76c7cad1f00c43fd"
+      },
+      "test_exact_oblique_tetrahedron_and_lifted_periodic_images/verified-start.json": {
+        "bytes": 341,
+        "sha256": "44154cece5461db4fab5755f7650f24368565bf1aab067b100febc83f4a13cc0"
+      },
+      "test_project_real_independently_reviewed_moving_endpoint/outputs/remap-control.json": {
+        "bytes": 1451,
+        "sha256": "63d4ec4ba4bc30b03c58c7666f82d365daf962a07d7c4cb5014df67c678b7b6b"
+      },
+      "test_project_real_independently_reviewed_moving_endpoint/outputs/test.json": {
+        "bytes": 147,
+        "sha256": "a21ba2aab0644feb8dfae063bddc54c84854147610350644115899c60531d89e"
+      },
+      "test_project_real_independently_reviewed_moving_endpoint/outputs/test.txt": {
+        "bytes": 268,
+        "sha256": "2a58343b34d4d9cbba54b4fe4a0cc06387a45596eecd88bcac5440779b7fca00"
+      },
+      "test_project_real_independently_reviewed_moving_endpoint/result.json": {
+        "bytes": 695,
+        "sha256": "17b5b748bbe7b83973a440e7dd0118351fa45ef9292d0099c556f88fed4bb990"
+      },
+      "test_project_real_independently_reviewed_moving_endpoint/terminal.json": {
+        "bytes": 223,
+        "sha256": "c8857b5695f3fb7b5c521c46d79a0a1e52e8e1afc1a477b4a066432f913ee4fd"
+      },
+      "test_project_real_independently_reviewed_moving_endpoint/verified-start.json": {
+        "bytes": 342,
+        "sha256": "599869f113e04f8cd7d8a43122990ebcc127933f471e5b781a034a2a45bdbb80"
+      },
+      "test_rejects_mismatched_native_volume_before_projecting_material/outputs/test.json": {
+        "bytes": 155,
+        "sha256": "3204a1c2f45fd226c85537d83636de05e659f4f7ce1574d94fff1dc63f8ec087"
+      },
+      "test_rejects_mismatched_native_volume_before_projecting_material/outputs/test.txt": {
+        "bytes": 283,
+        "sha256": "981ad73c8509aa411ab2f6c5a55755aca75b649f1e91cdce5463d5bbf96675d5"
+      },
+      "test_rejects_mismatched_native_volume_before_projecting_material/result.json": {
+        "bytes": 556,
+        "sha256": "e61f94799aba632fcf1c82aff4f7071996a2141b8172eafb00676ab65eeedcf1"
+      },
+      "test_rejects_mismatched_native_volume_before_projecting_material/terminal.json": {
+        "bytes": 223,
+        "sha256": "f8e26d956bc0e66a3bc8e5f4d928765f686e014a96d75e739576db4f90676bf3"
+      },
+      "test_rejects_mismatched_native_volume_before_projecting_material/verified-start.json": {
+        "bytes": 341,
+        "sha256": "5d02c880e7a0619c2f51e1152c785689ed31cf2ea3b1f76a80a6554d53d8188d"
+      },
+      "test_wrapped_cartesian_mesh_preserves_mass_momentum_energy_and_field_statistics/outputs/test.json": {
+        "bytes": 170,
+        "sha256": "52f3bc807fc2ece7c5cbf063005b2864649acf5932e5985826d8b533c8b9cbc0"
+      },
+      "test_wrapped_cartesian_mesh_preserves_mass_momentum_energy_and_field_statistics/outputs/test.txt": {
+        "bytes": 313,
+        "sha256": "7fe8c09302cca992b3e3be47f82f4ff7ad98236c901736117a3d92f00b6e0ffb"
+      },
+      "test_wrapped_cartesian_mesh_preserves_mass_momentum_energy_and_field_statistics/result.json": {
+        "bytes": 556,
+        "sha256": "59c7162bbf60f9f535f5bfdff95f2a8ad2349659195dfa8ce03b462e8d2d338c"
+      },
+      "test_wrapped_cartesian_mesh_preserves_mass_momentum_energy_and_field_statistics/terminal.json": {
+        "bytes": 223,
+        "sha256": "92bef3cec48c2b8802de7a280616f096ceb83e6506d19b4ea0f37d9b7866f88d"
+      },
+      "test_wrapped_cartesian_mesh_preserves_mass_momentum_energy_and_field_statistics/verified-start.json": {
+        "bytes": 342,
+        "sha256": "656f70dbb3f442d837201555b8fc3df77b258b9cc0e910d95c2137befd6f0af3"
+      }
+    },
+    "sha256": "1a5cba473f7d0cab208a8866b111f6f88fe5c020a7cc7338a595d44c9b51e46f"
+  },
+  "controls": {
+    "test_exact_oblique_tetrahedron_and_lifted_periodic_images": {
+      "workflow": {
+        "inputs": "bf2c531432a4b5deb3b738d672f9e73c0b68b69ada51423aae7c8bc5a9537441",
+        "outputs": {
+          "test.json": {
+            "bytes": 148,
+            "sha256": "62a1df409f7c6cfcfd1468cd4dca5677565ba26de5827740ea9fec4b6f318d69"
+          },
+          "test.txt": {
+            "bytes": 269,
+            "sha256": "cc155b83c72eea3319419194a6d1eec03f4c5324507c37a74a3b4d141a2f06ad"
+          }
+        },
+        "spec": "4d5af973820e8cab0f289187a6b5140c2761fe9373e2b5c6ef5f45059bc464b3",
+        "uuid": "453bd209-876c-47fe-9440-2e4f95f45e62",
+        "workflow": "openmhd-c03-ct-voronoi-remap-control-e5a6bdec55dc.1"
+      }
+    },
+    "test_project_real_independently_reviewed_moving_endpoint": {
+      "measured": {
+        "case": "verified moving geometry control",
+        "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+        "channels": [
+          "dens",
+          "mom1",
+          "mom2",
+          "mom3",
+          "Etot",
+          "press",
+          "Bcc1",
+          "Bcc2",
+          "Bcc3",
+          "magnetic_energy"
+        ],
+        "exact_source_and_target_volume": true,
+        "grid_sha256": "59568e5141872cadaeffbc705858c160da3b6c2588609ba26d81e084bb73429c",
+        "input_conserved": [
+          1.0,
+          -2.9341221292888964e-18,
+          -4.45539330255762e-18,
+          3.0766814040917985e-18,
+          0.66
+        ],
+        "max_native_volume_error": 3.33066907387547e-16,
+        "normalized_conserved_error": [
+          0.0,
+          9.43676863841759e-20,
+          2.6540911795549474e-20,
+          6.605209365865458e-20,
+          0.0
+        ],
+        "origin": {
+          "native": "fe5449b8-6ad0-4d1e-b851-a50c79b9edb4",
+          "native_receipt": {
+            "bytes": 1680,
+            "sha256": "17e05257d66bce69871cf0b4d6884267f85176b5d6cde6749e5ee2a6bbe60c5e"
+          },
+          "native_stdout_sha256": "8dd2916a5c5f484e4b60e7036bacf4ad36132c2fb5894ea9437b60132c055bb5",
+          "raw": {
+            "bytes": 1493315,
+            "sha256": "b1acbbff0184d96190f802162d038544db7611f78e02390c2e770e404ef1ebef"
+          },
+          "reviewer": "a3c820b7-b86c-46bc-8475-f4d48dd00913"
+        },
+        "physical_C03": false,
+        "positive_intersections": 4100,
+        "projected_conserved": [
+          1.0,
+          -2.825701912040346e-18,
+          -4.424900116456465e-18,
+          3.000793326100371e-18,
+          0.66
+        ],
+        "schema": "openmhd-c03-voronoi-cartesian-remap-v1",
+        "snapshot_sha256": "5ae7d8be79b6d541d3463a564e7157f06173bc1de9af0db47c2e38b0a24d97fa",
+        "source_cells": 512,
+        "source_n": 8,
+        "target_cells": 512,
+        "target_n": 8,
+        "time": 8.156165829846936e-06
+      },
+      "workflow": {
+        "inputs": "b7e04c4ec6991d0f3ae715dd099a1a1c76181dad998552201dc9e88c1b53cd3a",
+        "outputs": {
+          "remap-control.json": {
+            "bytes": 1451,
+            "sha256": "63d4ec4ba4bc30b03c58c7666f82d365daf962a07d7c4cb5014df67c678b7b6b"
+          },
+          "test.json": {
+            "bytes": 147,
+            "sha256": "a21ba2aab0644feb8dfae063bddc54c84854147610350644115899c60531d89e"
+          },
+          "test.txt": {
+            "bytes": 268,
+            "sha256": "2a58343b34d4d9cbba54b4fe4a0cc06387a45596eecd88bcac5440779b7fca00"
+          }
+        },
+        "spec": "f7a9b16ce80c2d033ab50bb46b63bc17b1746f615f1e70fbec3557464ef70167",
+        "uuid": "827e841c-e8af-4510-9ea5-01ddec16fbd4",
+        "workflow": "openmhd-c03-ct-voronoi-remap-control-efa1c67336cc.1"
+      }
+    },
+    "test_rejects_mismatched_native_volume_before_projecting_material": {
+      "workflow": {
+        "inputs": "5dc9bd4906b4cc6b7ad55f0390841ad05c9fdcf131ac824b1a1ad23ea7c5e2f8",
+        "outputs": {
+          "test.json": {
+            "bytes": 155,
+            "sha256": "3204a1c2f45fd226c85537d83636de05e659f4f7ce1574d94fff1dc63f8ec087"
+          },
+          "test.txt": {
+            "bytes": 283,
+            "sha256": "981ad73c8509aa411ab2f6c5a55755aca75b649f1e91cdce5463d5bbf96675d5"
+          }
+        },
+        "spec": "4d5af973820e8cab0f289187a6b5140c2761fe9373e2b5c6ef5f45059bc464b3",
+        "uuid": "dde2196e-7a79-4a1d-875f-ca20e7454241",
+        "workflow": "openmhd-c03-ct-voronoi-remap-control-146647f05db7.1"
+      }
+    },
+    "test_wrapped_cartesian_mesh_preserves_mass_momentum_energy_and_field_statistics": {
+      "workflow": {
+        "inputs": "11aaf273dab50af2b8ea83b683f828f9cf7cf3000f9541136167c7d87e4bf0cf",
+        "outputs": {
+          "test.json": {
+            "bytes": 170,
+            "sha256": "52f3bc807fc2ece7c5cbf063005b2864649acf5932e5985826d8b533c8b9cbc0"
+          },
+          "test.txt": {
+            "bytes": 313,
+            "sha256": "7fe8c09302cca992b3e3be47f82f4ff7ad98236c901736117a3d92f00b6e0ffb"
+          }
+        },
+        "spec": "4d5af973820e8cab0f289187a6b5140c2761fe9373e2b5c6ef5f45059bc464b3",
+        "uuid": "ade8b8d1-0439-431a-95d6-b57aa1bae8fd",
+        "workflow": "openmhd-c03-ct-voronoi-remap-control-61ba5c69dcd1.1"
+      }
+    }
+  },
+  "import_workflow": {
+    "inputs": "c163b57408d540c99c2c1a082c37ca162406260017fc3aca961da20e19ce9371",
+    "outputs": {
+      "verified-import.json": {
+        "bytes": 2395,
+        "sha256": "82a163f6214da68571f667577986c138af550cafc68ba4623366941c875786e8"
+      }
+    },
+    "spec": "beff492ab5ae28b36aacd289665aeceb5bbe0bab907e575e4bf90e57d3a80214",
+    "uuid": "68c22fff-fe76-43bd-afd4-3c19cf83da0f",
+    "workflow": "openmhd-c03-ct-voronoi-remap-import-3ebc1ebfbc2a.1"
+  },
+  "passed": true,
+  "physical_C03": false,
+  "source": "f39e85f523917181363ef9d68f22bd74207b2d9c"
+}

@@ -1,0 +1,101 @@
+{
+  "completed_physical_windows": 0,
+  "controls": {
+    "parent": "f217d7cf-658e-446b-8058-f2459618f6a6",
+    "parts": "01760df8-40e6-44e0-9754-3d0e958853a5"
+  },
+  "evidence": {
+    "bytes": 4334,
+    "members": {
+      "controls/parent/inputs.json": {
+        "bytes": 3831,
+        "sha256": "14e0c7942cdecfae81cf3771af112407c25e08626eea9c5f04ab7c086f5ea77d"
+      },
+      "controls/parent/outputs/test.json": {
+        "bytes": 166,
+        "sha256": "01a6753559bbcb9b54d0fee316f311813ec11f2fb7c036bc9ce3cd728d7d25f5"
+      },
+      "controls/parent/outputs/test.txt": {
+        "bytes": 292,
+        "sha256": "38a0765b42b1c51bb6f4d64374f6a0c66bb1ae8f17aeb15a0960a010b5051051"
+      },
+      "controls/parent/reana.yaml": {
+        "bytes": 1727,
+        "sha256": "0299edc3db7bcbf3f130e2040dfbcb391e5e93f14da5ac6fc06c86c3f9188bd6"
+      },
+      "controls/parent/result.json": {
+        "bytes": 543,
+        "sha256": "e0aab7cc4f4de87f4cb55272b697851849daee3567a0a8b5410bb755e818cd73"
+      },
+      "controls/parent/terminal.json": {
+        "bytes": 197,
+        "sha256": "27a22d91e1992945f9615f78d8e50b2a323dcdbb209b300fa59f79e155aa84ef"
+      },
+      "controls/parent/verified-start.json": {
+        "bytes": 328,
+        "sha256": "ea665220707ddef1bd1a2311e54d58af6a76970e458e556d7c4b892cd0884dce"
+      },
+      "controls/parts/inputs.json": {
+        "bytes": 3831,
+        "sha256": "53d337a01defbb1f2639a873d7735b133b63b3e118e021a7eeab29492db3c7e7"
+      },
+      "controls/parts/outputs/test.json": {
+        "bytes": 154,
+        "sha256": "d88fd409b32a06d355f234f6004fb8ad405698545479b85e01fd1df53a26c44c"
+      },
+      "controls/parts/outputs/test.txt": {
+        "bytes": 268,
+        "sha256": "122bfa1c9a4bc3050a82b77c3c5078c86fdee9962872e884d3e4b1c59d499cab"
+      },
+      "controls/parts/reana.yaml": {
+        "bytes": 1715,
+        "sha256": "2c835a658e78d2e16ddd91c3239fb3ac379a05eccaa00613109b1e421d60fb7f"
+      },
+      "controls/parts/result.json": {
+        "bytes": 542,
+        "sha256": "e90f68bd4f98680395de13d0b1e9de4784a7ab0da5507d329afac79fb71885a7"
+      },
+      "controls/parts/terminal.json": {
+        "bytes": 195,
+        "sha256": "c1a15d4de9be62f8140d224e2eda1b98495ef8dc3ecfc4679545677fd1432ab5"
+      },
+      "controls/parts/verified-start.json": {
+        "bytes": 327,
+        "sha256": "eb3b8679854157d3f1e97e48107b7994167cbc7ca4c6d6f334dbe367826f6644"
+      },
+      "import/inputs.json": {
+        "bytes": 3968,
+        "sha256": "5b1fcf7bc7fe756375d99ed59d75c3f56ecceeaf80f994d9eada1a31f0bf7f7b"
+      },
+      "import/outputs/verified-import.json": {
+        "bytes": 2399,
+        "sha256": "4327f2ccf85683b697dffe93f8a97977cb1680b59ef5fc5841a77f491e418390"
+      },
+      "import/reana.yaml": {
+        "bytes": 1626,
+        "sha256": "e95b5cca406dcd7c6b7301445fb9aee933c92235400e7149a7cefb691ae8ffbd"
+      },
+      "import/result.json": {
+        "bytes": 434,
+        "sha256": "eeb4d67f71121deb9aeffb4ca4dcab448907712a73acd2d6dffb33bb8720ecc5"
+      },
+      "import/terminal.json": {
+        "bytes": 211,
+        "sha256": "580cf5bd364968ef376c4753cec68673289d15e39e29d2b890f851c7df786c4f"
+      },
+      "import/verified-start.json": {
+        "bytes": 336,
+        "sha256": "fc5a514c64345739c3db9d023e81d5b1b16dac58832d7e28437952459e91d635"
+      },
+      "verification.json": {
+        "bytes": 5327,
+        "sha256": "b65bdeb7a55cd79a5d25fa48f88329cb6594f4a6e12b212aa41b8d22758020ba"
+      }
+    },
+    "name": "replay-controls.tar.gz",
+    "sha256": "ddc96d1cf35cf51030782fef502c62736aaf2fcdffba3cfb4d6e41d2983a377c"
+  },
+  "passed": true,
+  "preflight": "6d99fb45-a8d4-4f74-bdef-6112769bb9a4",
+  "source": "48c4af8439729e32b366cd3cc1e005acba29b82c"
+}

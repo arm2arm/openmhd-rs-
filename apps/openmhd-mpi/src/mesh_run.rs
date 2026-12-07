@@ -6,7 +6,7 @@ use mhd_parallel::{
     partition::{Partition, Site},
 };
 use moving_mesh::three_d::{self, Domain3, Generator3, HalfSpaceOracle3, motion_io};
-use std::{collections::BTreeMap, io::Write, path::Path};
+use std::{collections::BTreeMap, io::Write, path::Path, time::Instant};
 
 pub fn partition(
     domain: Domain3,
@@ -34,6 +34,7 @@ pub fn partition(
 struct Builder<'a, 'world> {
     layout: &'a MpiLayout<'world>,
     reference: bool,
+    indexed: bool,
     lloyd: bool,
     tracer: bool,
     weights: BTreeMap<CellId, u64>,
@@ -46,14 +47,18 @@ impl Builder<'_, '_> {
         sites: &[Generator3],
     ) -> Result<three_d::ValidatedGeometry3> {
         if self.reference {
-            return Ok(if self.lloyd {
+            return Ok(if self.indexed {
+                HalfSpaceOracle3::build_indexed_periodic(domain, sites)?
+            } else if self.lloyd {
                 HalfSpaceOracle3::build(domain, sites)?
             } else {
                 HalfSpaceOracle3::build_motion_epoch(domain, sites)?
             });
         }
         let assign = partition(domain, sites, &self.weights, self.layout)?;
-        let (g, work) = if self.lloyd {
+        let (g, work) = if self.indexed {
+            HalfSpaceOracle3::build_indexed_layout(domain, sites, &assign, self.layout)?
+        } else if self.lloyd {
             HalfSpaceOracle3::build_layout(domain, sites, &assign, self.layout)?
         } else {
             HalfSpaceOracle3::build_motion_layout(domain, sites, &assign, self.layout)?
@@ -83,12 +88,25 @@ pub fn run(layout: &MpiLayout<'_>, args: &[String], mode: &str) -> Result<()> {
     let mut builder = Builder {
         layout,
         reference,
+        indexed: mode.starts_with("mesh-indexed"),
         lloyd,
         tracer: mode.contains("-tracer"),
         weights: BTreeMap::new(),
         receipt: Vec::new(),
     };
-    let mut g = builder.build(catalog.domain, &catalog.generators)?;
+    let build_epoch = |builder: &mut Builder<'_, '_>, sites: &[Generator3], epoch| {
+        let start = builder.indexed.then(Instant::now);
+        let geometry = builder.build(catalog.domain, sites)?;
+        if let Some(start) = start {
+            let seconds = start.elapsed().as_secs_f64();
+            eprintln!(
+                "openmhd-indexed-mesh rank={} epoch={epoch} tessellation_seconds={seconds:.9}",
+                layout.rank()
+            );
+        }
+        Ok::<_, Box<dyn std::error::Error>>(geometry)
+    };
+    let mut g = build_epoch(&mut builder, &catalog.generators, 0)?;
     let dt = steps
         .iter()
         .map(|v| v.parse::<f64>())
@@ -146,7 +164,7 @@ pub fn run(layout: &MpiLayout<'_>, args: &[String], mode: &str) -> Result<()> {
                 .geometry
             } else {
                 let sites = three_d::generator_endpoints3(&g, &prescribed, h)?;
-                builder.build(catalog.domain, &sites)?
+                build_epoch(&mut builder, &sites, step + 1)?
             };
             if sweeps {
                 builder.sweeps(&g, &next, &prescribed, h, step + 1, &mut sweep_output)?;

@@ -1,0 +1,68 @@
+{
+  "archive": {
+    "bytes": 165573,
+    "members": {
+      "original-summary.json": {
+        "bytes": 323,
+        "sha256": "f5cf1d23afe2c0116192bfceaadc9f5af65514b4154cd3adf879c4c0cc4b8710"
+      },
+      "standing/checkpoint-native.json": {
+        "bytes": 96683,
+        "sha256": "d317e37b64520f058835ad7c0291a6869abcf9278b4bc57b853ab005c3fd61da"
+      },
+      "standing/original-native.json": {
+        "bytes": 96258,
+        "sha256": "b338d98d337cc2602bfeafe51bb55800fb32cb54409b4a4f158e018230e9758d"
+      },
+      "standing/physical-byte-observation.json": {
+        "bytes": 360,
+        "sha256": "6e264e5cc4abb81b7031b78f33426cb3bb10a48108f2be6a010e928fbbb93d9c"
+      },
+      "travelling/checkpoint-native.json": {
+        "bytes": 97378,
+        "sha256": "f8db3134a0667a9a6fe4fea82eed7a0404571062147805f7248bde554196af39"
+      },
+      "travelling/original-native.json": {
+        "bytes": 96952,
+        "sha256": "d2e8e5933bc37da8b4b410fa815b64ae3a3996bd40024344784813316723fef2"
+      },
+      "travelling/physical-byte-observation.json": {
+        "bytes": 360,
+        "sha256": "d1892bb0ad2309381a1295dcb110d565c885f8795d845fa30db10472547a4b82"
+      },
+      "travelling/review.json": {
+        "bytes": 367234,
+        "sha256": "489f49be50603ae81a2fe7fa36516e473979e258316dda8cac514628549ecdb1"
+      }
+    },
+    "sha256": "fa5cf34ae710c2580e1fa646c11c44376ed527641554a11981b6e6aba0b2c6bb"
+  },
+  "exact_physical_projections": {
+    "standing": {
+      "bytes": 1421644963,
+      "checkpoint": "f114efd7-607b-4b6e-9d6a-d39b4f2824cb",
+      "original": "b690c005-3255-40bb-ba5d-29c54e07b9d1",
+      "original_and_checkpoint_physical_sha256": "961b86a314610ef789777b6ad429a6416d7fa1ef2cd283c565a1c9585fa48954"
+    },
+    "travelling": {
+      "bytes": 1421644965,
+      "checkpoint": "a456d940-5e52-445f-ad32-94ddf10f3bd8",
+      "original": "bb5d2d97-7cc5-4f3c-9a52-c4338cd2b2d6",
+      "original_and_checkpoint_physical_sha256": "e318494e1cf5713a0ddcb2db2a82124e1223776a852416ffb6c9e6f8c199dfd2"
+    }
+  },
+  "physical_evidence": {
+    "compulsory_face_samples": 3036,
+    "duration": 0.0020879784524408156,
+    "gas_budget": 1.1133741681801938e-18,
+    "intervals": 256,
+    "maximum_face_exchange_error": 4.1495988563114978e-16,
+    "maximum_relative_volume_error": 5.739853026147892e-14,
+    "native": "bb5d2d97-7cc5-4f3c-9a52-c4338cd2b2d6",
+    "scaled_mean_drift": 0.0,
+    "uuid": "da3d8acb-195d-4137-9ca5-7a6dbbe2e1bd"
+  },
+  "schema": "openmhd-c02-travelling-window-review-v1",
+  "standing_original_review": "transport_nonterminal_in_original_attempt",
+  "whole_C02": false
+}

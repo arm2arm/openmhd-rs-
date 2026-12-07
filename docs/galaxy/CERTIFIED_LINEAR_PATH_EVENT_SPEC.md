@@ -349,6 +349,78 @@ A persistent relation has exact identity evidence instead of a finite-width
 root neighborhood. There is no probabilistic confidence attached to exact
 rational certificates; errors in an implementation remain a separate risk.
 
+### Owner-local face-presence implementation
+
+`KineticCellPath3::face_topology` enumerates the square minors from the checked
+owner inventory. It isolates the roots of nonzero predicates and retains
+their multiplicities. Across predicates, several distinct roots can occupy
+one open dyadic bracket. The implementation determines the sign of a
+query $Q$ at one isolated root of $P$ by the signed remainder sequence for
+$P$ and $P'Q \bmod P$. The one-sided variation difference is the
+Sturm–Tarski query on that bracket. Exact equality makes one simultaneous
+batch. Otherwise the Sturm sequence of the second predicate evaluated at
+the first root counts whether the second root precedes it. This keeps the
+distinct sign cells of the complete inventory even when their rational
+enclosures coincide. The physical clock and the CL5 width requirements
+are unchanged. [Sturm–Tarski theorem and its formal proof](https://doi.org/10.1007/s10817-017-9424-6)
+
+A sign sweep applies each odd-multiplicity flip and sets the corresponding
+predicates to zero at the root itself. Feasible triples and their full active
+sets determine the vertices at each phase. A constraint supporting three
+distinct extreme vertices has a positive-area face, since three extreme
+vertices on a line would include a nonextreme middle vertex. The returned
+components retain whether each endpoint has positive area.
+
+The sweep initializes every normal triple at the first event. A subsequent
+event changes a basis only through its normal determinant or an augmented
+minor involving that triple. A root of a normal determinant rechecks one
+basis. A root of an augmented minor rechecks the four triples of its row
+set. The point and following open cell are both evaluated. A counted map
+of complete active sets preserves shared vertices when several feasible
+bases describe the same vertex. The sweep charges the full owner row count
+before each basis evaluation, against the same per-owner limit. It retains
+every predicate and algebraic event.
+
+This owner-local reference has explicit minor, root-occurrence and basis-check
+limits. `choose_component_stage` checks the CL5 bracket widths and compares
+clock candidates to the two algebraic endpoints. Reflection of one defining
+polynomial gives an exact order and equality test for a midpoint decision.
+Selection checks
+strict interior membership for the nominal tick, the rounded elapsed argument
+and the rounded absolute argument. The supplied geometry query must confirm
+positive area on the materialized cloud.
+
+The periodic planner pairs the complete positive time components in the
+continuous image chart, including the two self-image incidences. It checks
+exact equality of algebraic endpoints across the pair. A fixed-support
+certificate allows a positive facet to use the whole macro interval directly.
+For a changing cell, the candidate can also bound the complete cell by its
+initial facets and the enclosing planes. If this outer polyhedron keeps
+its supports, a plane with strictly positive slack at every outer vertex
+throughout the interval is inactive on the full cell. The exhaustive
+classifier then uses the retained planes, including all possible contacts.
+
+When this inventory exceeds the minor budget, the planner also tries static
+outer cells on 1, 4 and 16 equal dyadic slabs. For a row with affine normal
+$a(s)$ and offset $b(s)$, write $a_m=(a_l+a_r)/2$ on the slab. The enclosing
+box gives a coordinate bound $|x_j|\le B_j$. The original row implies
+$a_m\cdot x\le\max(b_l,b_r)+\sum_j |a_{r,j}-a_{l,j}|B_j/2$ throughout the
+slab. This uses convexity of the bisector offset $b=|a|^2/2$ and linearity
+of the wall offset. Clip these static halfspaces exactly. At every vertex
+of the clipped outer cell, require all quadratic Bernstein coefficients of
+the original slack to be strictly positive before excluding its row.
+The middle coefficient uses $a_m$ and bisector offset $a_l\cdot a_r/2$.
+The test encloses the cell even as its active facets change. A row is
+discarded only when excluded on every slab. The six enclosing rows and
+every possible zero contact remain in the subsequent exact classification.
+
+The planner uses the same rounded geometry builder as the physical branch
+and binds the resulting witnesses to the accepted geometry epoch. Before a
+private Heun step advances, its own old or predictor ledger must supply a
+positive-area sample and finite fluxes at each compulsory node it touches.
+Full polygon certificate replay, the independent checker, scalable
+enumeration and the coupled refinement and commit gates remain open.
+
 ## 5. Candidate clock and compulsory physical interior stages
 
 The certificate's exact algebraic root times are **not** new floating
@@ -390,6 +462,17 @@ quantum>=hmin. Additional state/CFL restrictions refine the declared
 uniform grid; failure at ell_max or a budget limit rejects, not accepts
 the last branch. Strict stage-time/backend-key validation is repeated
 when each actual state-dependent physical rate is evaluated.
+
+The coupled candidate also inserts event-local knots around every certified
+positive component's outward bounds. Project the birth lower bound down
+and the death upper bound up to the nearest clock ticks. Between these
+guards use a power-of-two stride anchored at macro time zero. Limit it by
+both the uniform stride and the guard width divided by $32\,2^{\ell-8}$,
+saturating at one tick. Include both guards and the original witness.
+Halving a level keeps all earlier knots. A component whose guards span the
+macro interval uses the original uniform nodes and witness. The same
+geometry and Heun operators evaluate every added node. The solver retains
+the independent time-integrated area and exchange gates.
 
 An interior node becomes the old or predicted-endpoint stage of an actual
 accepted microstep, with Heun weight h_arg/2>0. Thus a face absent at both
@@ -559,6 +642,23 @@ geometry/conditioning/field/boost thresholds, not a relaxed CLH1 table.
 Accept **only the finest complete**
 passing branch with verified actual-stage coverage for every positive
 component. No valid source transaction is committed on a discarded branch.
+
+`PeriodicMhd3::review_event_refinements` evaluates all three registered
+levels on one plan. It supplies the real accepted states and Heun ledgers
+to a caller's recorder as the branches advance. The native comparison uses
+each finer time bin and all canonical faces in either branch. It reports
+signed and absolute-net differences, a separate tag-duration estimate,
+clock bounds, area and GCL diagnostics, and endpoint gas and magnetic
+norms. The caller reviews the private candidates against the independent
+reference before committing a macro state.
+
+`PeriodicMhd3::review_and_commit_event_refinements` holds the same three
+branches privately through the native pair and stage checks. It also
+measures the finest corrector's largest face correction against the
+minimum adjacent volume across the two endpoints. The caller reviews
+the recorded histories and the proposed finest endpoint before that
+state replaces the accepted macro state. A recording, native gate or
+review error leaves the accepted checkpoint intact.
 
 Preserve the separate E2/E2a/E3/E4 quantities, channel by channel:
 

@@ -1,0 +1,43 @@
+{
+  "catalog": {
+    "bytes": 21495836,
+    "sha256": "fbf54e6445e95b2b4b25b12e4923706fb2c10ceae421ac9a7f47c07ff98255ae"
+  },
+  "compressed": {
+    "bytes": 1528208,
+    "sha256": "7ac35edeebf7e1ed4ffba70eee64bd20ffde7c30f98017604f782700e0f40efe"
+  },
+  "original_case": {
+    "bytes": 777,
+    "sha256": "55269be99df54652e481139f25ee2541c8967899d7dee7024f835cea953b98f5"
+  },
+  "original_transport_unstarted": true,
+  "run": {
+    "id": "9f488d94-373f-4eaa-95f0-122b69fdde09",
+    "name": "openmhd-c02-mesh-scaled-64-cost-55269be99df5.1",
+    "progress": {
+      "current_command": null,
+      "current_step_name": null,
+      "failed": {
+        "job_ids": [],
+        "total": 0
+      },
+      "finished": {
+        "job_ids": [],
+        "total": 0
+      },
+      "run_finished_at": null,
+      "run_started_at": null,
+      "run_stopped_at": null,
+      "running": {
+        "job_ids": [],
+        "total": 0
+      },
+      "total": {
+        "job_ids": [],
+        "total": 0
+      }
+    },
+    "status": "created"
+  }
+}

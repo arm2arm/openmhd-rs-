@@ -58,6 +58,7 @@ fn run(
                     constructed = mesh.fit(i, order)?;
                     &constructed
                 }
+                FitOrder3::Cubic => return Err(FitError3::InvalidSample),
             };
             let v: Vec<_> = fit.owners.iter().map(|&j| a[j]).collect();
             let j = recover(&fit.fit, &v, mean)?;

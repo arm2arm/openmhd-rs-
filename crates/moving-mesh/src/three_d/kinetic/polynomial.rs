@@ -1,6 +1,7 @@
 //! Exact polynomials for oriented circuit predicates of degree at most five.
 use super::{CircuitRoots3, DyadicRoot3};
 use crate::three_d::{GeometryError3, exact::D};
+use std::cmp::Ordering;
 
 type Result<T> = std::result::Result<T, GeometryError3>;
 
@@ -128,8 +129,12 @@ impl Polynomial {
 struct Sturm(Vec<Polynomial>);
 impl Sturm {
     fn new(p: Polynomial) -> Result<Self> {
+        let next = p.derivative()?;
+        Self::with_second(p, next)
+    }
+
+    fn with_second(p: Polynomial, mut next: Polynomial) -> Result<Self> {
         let mut rows = vec![p];
-        let mut next = rows[0].derivative()?;
         while !next.0.is_empty() {
             let rem = rows.last().unwrap().remainder(&next)?.neg();
             rows.push(next);
@@ -138,10 +143,14 @@ impl Sturm {
         Ok(Self(rows))
     }
     fn variations(&self, x: &D, right: bool) -> Result<usize> {
+        self.variations_by(|p| p.side(x, right))
+    }
+
+    fn variations_by(&self, mut sign_of: impl FnMut(&Polynomial) -> Result<i8>) -> Result<usize> {
         let mut last = 0;
         let mut changes = 0;
         for p in &self.0 {
-            let sign = p.side(x, right)?;
+            let sign = sign_of(p)?;
             if sign != 0 {
                 changes += usize::from(last != 0 && sign != last);
                 last = sign;
@@ -290,8 +299,7 @@ pub(super) fn strict_sign(p: &Polynomial, lo: &D, hi: &D) -> Result<i8> {
     }
 }
 
-/// Determine the queried sign at one distinct algebraic root. Overlapping
-/// isolators alone are insufficient to call two roots equal.
+/// Determine the queried sign at one indexed algebraic root.
 pub(super) fn sign_at_root(
     query: &Polynomial,
     defining: &Polynomial,
@@ -306,49 +314,69 @@ pub(super) fn sign_at_root(
     let root = roots.get(index).ok_or(GeometryError3::InvalidTopology(
         "kinetic root index outside interval",
     ))?;
-    if query.0.is_empty() || root.lower == root.upper {
-        return query.sign_at(&D::dyadic(root.lower, bits));
-    }
-    let mut tag = root.lower;
-    let mut lo = D::dyadic(tag, bits);
-    let mut hi = D::dyadic(root.upper, bits);
-    let queried = Sturm::new(query.clone())?;
-    if queried.count_open(&lo, &hi)? == 0 {
-        return query.side(&lo, true);
-    }
+    sign_in_isolator(
+        query,
+        defining,
+        &D::dyadic(root.lower, bits),
+        &D::dyadic(root.upper, bits),
+    )
+}
 
-    let mut a = defining.clone();
-    let mut b = query.clone();
-    while !b.0.is_empty() {
-        let remainder = a.remainder(&b)?;
-        a = b;
-        b = remainder;
+/// Sign at the single distinct root in the open isolator, or at its exact
+/// dyadic point. A Sturm–Tarski query settles signs within a shared bracket
+/// without changing the root enclosure or the physical clock.
+pub(super) fn sign_in_isolator(
+    query: &Polynomial,
+    defining: &Polynomial,
+    lower: &D,
+    upper: &D,
+) -> Result<i8> {
+    if query.0.is_empty() || lower.cmp(upper)?.is_eq() {
+        return query.sign_at(lower);
     }
-    if a.0.len() > 1 && Sturm::new(a)?.count_open(&lo, &hi)? == 1 {
-        return Ok(0);
+    if Sturm::new(query.clone())?.count_open(lower, upper)? == 0 {
+        return query.side(lower, true);
     }
+    // The Cauchy index of defining' * query / defining is the sum of
+    // query signs at distinct defining roots. A polynomial quotient has
+    // no poles. The positive pseudo-remainder keeps the numerator sign.
+    let numerator = defining.derivative()?.mul(query)?.remainder(defining)?;
+    let chain = Sturm::with_second(defining.clone(), numerator)?;
+    let before = chain.variations(lower, true)? as i32;
+    let after = chain.variations(upper, false)? as i32;
+    let sign = before - after;
+    if !(-1..=1).contains(&sign) {
+        return Err(GeometryError3::InvalidTopology(
+            "Tarski query did not isolate one root",
+        ));
+    }
+    Ok(sign as i8)
+}
 
-    let authority = Sturm::new(defining.clone())?;
-    for next_bits in bits + 1..=60 {
-        let mid_tag = 2 * tag + 1;
-        let mid = D::dyadic(mid_tag, next_bits);
-        if defining.sign_at(&mid)? == 0 {
-            return query.sign_at(&mid);
-        }
-        if authority.count_open(&lo, &mid)? == 1 {
-            hi = mid;
-            tag *= 2;
-        } else {
-            lo = mid;
-            tag = mid_tag;
-        }
-        if queried.count_open(&lo, &hi)? == 0 {
-            return query.side(&lo, true);
-        }
+/// Compare the isolated defining root with the unique root of other above
+/// other_lower in a bracket already known to contain the defining root.
+/// The sign of other at the defining root decides exact coincidence.
+/// Otherwise the Sturm count up to that algebraic argument decides order.
+pub(super) fn compare_to_isolated_root(
+    defining: &Polynomial,
+    lower: &D,
+    upper: &D,
+    other: &Polynomial,
+    other_lower: &D,
+) -> Result<Ordering> {
+    if sign_in_isolator(other, defining, lower, upper)? == 0 {
+        return Ok(Ordering::Equal);
     }
-    Err(GeometryError3::ResourceLimit(
-        "distinct kinetic roots unresolved at 60 fractional bits",
-    ))
+    let chain = Sturm::new(other.clone())?;
+    let before = chain.variations(other_lower, true)?;
+    let at = chain.variations_by(|p| sign_in_isolator(p, defining, lower, upper))?;
+    match before.checked_sub(at) {
+        Some(0) => Ok(Ordering::Less),
+        Some(1) => Ok(Ordering::Greater),
+        _ => Err(GeometryError3::InvalidTopology(
+            "root order requires one target in the bracket",
+        )),
+    }
 }
 
 #[cfg(test)]
@@ -411,7 +439,7 @@ mod tests {
         assert!(roots(p(&[-2.]), 12).is_empty());
     }
     #[test]
-    fn common_irrational_roots_use_gcd_even_at_tangencies() {
+    fn shared_irrational_roots_are_exact_even_at_tangencies() {
         let q = p(&[1., -8., 8.]);
         let defining = q.mul(&q).unwrap().mul(&p(&[-1., 2.])).unwrap();
         let query = q.mul(&p(&[-1., 4.])).unwrap();
@@ -440,13 +468,34 @@ mod tests {
     }
 
     #[test]
-    fn unresolved_close_distinct_roots_and_missing_root_indices_reject() {
+    fn resolves_sub_bracket_signs_at_distinct_and_repeated_roots() {
         let a = p(&[-1., 3.]);
         let b = a.add(&Polynomial::new(vec![D::dyadic(1, 66)])).unwrap();
-        assert!(matches!(
-            sign_at_root(&b, &a, 0, 3),
-            Err(GeometryError3::ResourceLimit(_))
-        ));
+        assert_eq!(roots(a.clone(), 60), roots(b.clone(), 60));
+        assert_eq!(sign_at_root(&b, &a, 0, 60).unwrap(), 1);
+        assert_eq!(sign_at_root(&a, &b, 0, 60).unwrap(), -1);
+        let repeated = a.mul(&a).unwrap();
+        assert_eq!(sign_at_root(&b.neg(), &repeated, 0, 60).unwrap(), -1);
+        assert_eq!(sign_at_root(&a, &repeated, 0, 60).unwrap(), 0);
+    }
+
+    #[test]
+    fn orders_distinct_sub_bracket_roots_and_preserves_a_common_tangency() {
+        let a = p(&[-1., 3.]);
+        let b = a.add(&Polynomial::new(vec![D::dyadic(1, 66)])).unwrap();
+        let repeated = b.mul(&b).unwrap();
+        let (lo, hi, _) = roots(a.clone(), 60)[0];
+        let lo = D::dyadic(lo, 60);
+        let hi = D::dyadic(hi, 60);
+        let compare = |p, q| compare_to_isolated_root(p, &lo, &hi, q, &lo).unwrap();
+        assert_eq!(compare(&a, &repeated), Ordering::Greater);
+        assert_eq!(compare(&repeated, &a), Ordering::Less);
+        assert_eq!(compare(&b, &repeated.neg()), Ordering::Equal);
+    }
+
+    #[test]
+    fn missing_root_indices_and_persistent_defining_polynomials_reject() {
+        let a = p(&[-1., 3.]);
         assert!(sign_at_root(&a, &a, 1, 4).is_err());
         assert!(sign_at_root(&a, &Polynomial::zero(), 0, 4).is_err());
         assert!(sign_at_root(&a, &p(&[4.]), 0, 4).is_err());

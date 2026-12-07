@@ -2,6 +2,8 @@ use super::clip::{self, Budget, Halfspace, Plane};
 use super::exact::{D, Point, dot as exact_dot};
 use super::moments::{self, FaceIntegral, Sum};
 use super::*;
+use galaxy_types::CellId;
+use rayon::prelude::*;
 use std::cmp::Ordering;
 use std::collections::BTreeMap;
 use std::sync::atomic::{AtomicU64, Ordering as AtomicOrdering};
@@ -13,6 +15,7 @@ static NEXT_EPOCH: AtomicU64 = AtomicU64::new(1);
 /// Hard bounds are rejections, never a change of the geometry problem.
 pub struct HalfSpaceOracle3;
 
+#[derive(Clone)]
 struct RawFace {
     owner: usize,
     plane: Plane,
@@ -46,17 +49,24 @@ pub(super) fn separation(
 }
 
 fn key(left: Generator3, right: Generator3, wrapped: Image3) -> Result<(FaceKey3, i8)> {
-    let image = wrapped.trajectory(left.winding, right.winding)?;
+    lifted_face_key(
+        left.id,
+        right.id,
+        wrapped.trajectory(left.winding, right.winding)?,
+    )
+}
+
+fn lifted_face_key(left: CellId, right: CellId, image: Image3) -> Result<(FaceKey3, i8)> {
     let positive = image.0.iter().find(|v| **v != 0).is_some_and(|v| *v > 0);
-    if left.id == right.id && image == Image3::ZERO {
+    if left == right && image == Image3::ZERO {
         return Err(GeometryError3::InvalidTopology("zero self-image"));
     }
-    let forward = left.id < right.id || (left.id == right.id && positive);
+    let forward = left < right || (left == right && positive);
     Ok(if forward {
         (
             FaceKey3::Interior {
-                lo: left.id,
-                hi: right.id,
+                lo: left,
+                hi: right,
                 hi_image: image,
             },
             1,
@@ -64,8 +74,8 @@ fn key(left: Generator3, right: Generator3, wrapped: Image3) -> Result<(FaceKey3
     } else {
         (
             FaceKey3::Interior {
-                lo: right.id,
-                hi: left.id,
+                lo: right,
+                hi: left,
                 hi_image: image.checked_neg()?,
             },
             -1,
@@ -352,91 +362,111 @@ fn paired(left: &RawFace, right: &RawFace, displacement: &[D; 3], length: f64) -
     Ok(())
 }
 
-/// Validate the actually exported single shared metrics, not just the two
-/// independently integrated owner-side precursors. No pair averaging/repair.
+fn shared_cell_closure(
+    cell: &mut CellGeometry3,
+    faces: &[SharedFace3],
+    length: f64,
+) -> Result<[f64; 3]> {
+    let mut surface = Sum::default();
+    let mut normal = [Sum::default(); 3];
+    let mut affine = [[Sum::default(); 3]; 3];
+    let mut centred = [Sum::default(); 3];
+    let mut divergence_volume = Sum::default();
+    let centroid = moments::scale(cell.centroid_offset, 1.0 / length);
+    let volume = cell.volume / (length * length * length);
+    let mut radius = 0.0_f64;
+    let mut minimum_distance = f64::INFINITY;
+    for incidence in &cell.incidences {
+        let face = &faces[incidence.face as usize];
+        let area = face.area / (length * length);
+        let n = moments::scale(face.normal, f64::from(incidence.sign));
+        let f = moments::scale(
+            moments::add(face.centroid_offset, incidence.chart_translation),
+            1.0 / length,
+        );
+        let y = moments::sub(f, centroid);
+        let distance = moments::dot(f, n);
+        if !distance.is_finite() || distance <= 0.0 || moments::dot(y, n) < -1e-12 {
+            return Err(GeometryError3::InvalidTopology(
+                "shared chart/centroid containment",
+            ));
+        }
+        minimum_distance = minimum_distance.min(distance);
+        for p in &face.polygon {
+            radius = radius.max(moments::norm(moments::scale(
+                moments::add(*p, incidence.chart_translation),
+                1.0 / length,
+            )));
+        }
+        surface.add(area);
+        divergence_volume.add(area * distance / 3.0);
+        for a in 0..3 {
+            normal[a].add(area * n[a]);
+            centred[a].add(area * moments::dot(y, n) * y[a]);
+            for (b, &normal_component) in n.iter().enumerate() {
+                affine[a][b].add(area * y[a] * normal_component);
+            }
+        }
+    }
+    let normal_residual = moments::norm(normal.map(Sum::get)) / surface.get();
+    let centroid_residual = moments::norm(centred.map(Sum::get)) / volume;
+    let mut affine_residual = 0.0_f64;
+    for (a, row) in affine.iter().enumerate() {
+        for (b, value) in row.iter().enumerate() {
+            affine_residual =
+                affine_residual.max((value.get() / volume - if a == b { 1.0 } else { 0.0 }).abs());
+        }
+    }
+    for (quantity, residual) in [
+        ("shared normal closure", normal_residual),
+        ("shared affine closure", affine_residual),
+        ("shared centroid closure", centroid_residual),
+        (
+            "shared divergence volume",
+            (divergence_volume.get() / volume - 1.0).abs(),
+        ),
+    ] {
+        if !residual.is_finite() || residual > 1e-10 {
+            return Err(GeometryError3::NumericalValidation { quantity, residual });
+        }
+    }
+    cell.surface_area = surface.get() * length * length;
+    cell.bounding_radius = radius * length;
+    cell.minimum_generator_face_distance = minimum_distance * length;
+    Ok([normal_residual, affine_residual, centroid_residual])
+}
+
+/// Validate the exported shared metrics with the original incidence order
+/// inside each cell and the original owner order for the final verdict.
 fn validate_shared(
     cells: &mut [CellGeometry3],
     faces: &[SharedFace3],
     length: f64,
     quality: &mut GeometryQuality3,
 ) -> Result<()> {
-    for cell in cells {
-        let mut surface = Sum::default();
-        let mut normal = [Sum::default(); 3];
-        let mut affine = [[Sum::default(); 3]; 3];
-        let mut centred = [Sum::default(); 3];
-        let mut divergence_volume = Sum::default();
-        let centroid = moments::scale(cell.centroid_offset, 1.0 / length);
-        let volume = cell.volume / (length * length * length);
-        let mut radius = 0.0_f64;
-        let mut minimum_distance = f64::INFINITY;
-        for incidence in &cell.incidences {
-            let face = &faces[incidence.face as usize];
-            let area = face.area / (length * length);
-            let n = moments::scale(face.normal, f64::from(incidence.sign));
-            let f = moments::scale(
-                moments::add(face.centroid_offset, incidence.chart_translation),
-                1.0 / length,
-            );
-            let y = moments::sub(f, centroid);
-            let distance = moments::dot(f, n);
-            if !distance.is_finite() || distance <= 0.0 || moments::dot(y, n) < -1e-12 {
-                return Err(GeometryError3::InvalidTopology(
-                    "shared chart/centroid containment",
-                ));
-            }
-            minimum_distance = minimum_distance.min(distance);
-            for p in &face.polygon {
-                radius = radius.max(moments::norm(moments::scale(
-                    moments::add(*p, incidence.chart_translation),
-                    1.0 / length,
-                )));
-            }
-            surface.add(area);
-            divergence_volume.add(area * distance / 3.0);
-            for a in 0..3 {
-                normal[a].add(area * n[a]);
-                centred[a].add(area * moments::dot(y, n) * y[a]);
-                for (b, &normal_component) in n.iter().enumerate() {
-                    affine[a][b].add(area * y[a] * normal_component);
-                }
-            }
-        }
-        let normal_residual = moments::norm(normal.map(Sum::get)) / surface.get();
-        let centroid_residual = moments::norm(centred.map(Sum::get)) / volume;
-        let mut affine_residual = 0.0_f64;
-        for (a, row) in affine.iter().enumerate() {
-            for (b, value) in row.iter().enumerate() {
-                affine_residual = affine_residual
-                    .max((value.get() / volume - if a == b { 1.0 } else { 0.0 }).abs());
-            }
-        }
-        for (quantity, residual) in [
-            ("shared normal closure", normal_residual),
-            ("shared affine closure", affine_residual),
-            ("shared centroid closure", centroid_residual),
-            (
-                "shared divergence volume",
-                (divergence_volume.get() / volume - 1.0).abs(),
-            ),
-        ] {
-            if !residual.is_finite() || residual > 1e-10 {
-                return Err(GeometryError3::NumericalValidation { quantity, residual });
-            }
-        }
-        quality.maximum_normal_closure = quality.maximum_normal_closure.max(normal_residual);
-        quality.maximum_affine_closure = quality.maximum_affine_closure.max(affine_residual);
-        quality.maximum_centroid_closure = quality.maximum_centroid_closure.max(centroid_residual);
-        cell.surface_area = surface.get() * length * length;
-        cell.bounding_radius = radius * length;
-        cell.minimum_generator_face_distance = minimum_distance * length;
+    let check = |cell: &mut CellGeometry3| shared_cell_closure(cell, faces, length);
+    let mut merge = |entry: Result<[f64; 3]>| {
+        let [normal, affine, centroid] = entry?;
+        quality.maximum_normal_closure = quality.maximum_normal_closure.max(normal);
+        quality.maximum_affine_closure = quality.maximum_affine_closure.max(affine);
+        quality.maximum_centroid_closure = quality.maximum_centroid_closure.max(centroid);
+        Ok(())
+    };
+    if crate::parallel::team_size() == 1 {
+        return cells.iter_mut().map(check).try_for_each(merge);
+    }
+    // Working storage is bounded independently of the total mesh size. Cells
+    // write only to their own geometry, and the shared faces remain immutable.
+    for batch in cells.chunks_mut(1024) {
+        let residuals: Vec<_> = batch.par_iter_mut().with_min_len(16).map(check).collect();
+        residuals.into_iter().try_for_each(&mut merge)?;
     }
     Ok(())
 }
 
 const MAX_RAW_VERTICES: usize = 65536;
 
-#[derive(Default)]
+#[derive(Clone, Default)]
 struct OwnerAssembly {
     budget: Budget,
     cells: Vec<CellGeometry3>,
@@ -505,12 +535,16 @@ impl OwnerClipping<'_> {
     fn append_owner(&self, owner: usize, assembled: &mut OwnerAssembly) -> Result<()> {
         let planes = self.planes(owner)?;
         let polygons = self.clip(&planes, &mut assembled.budget)?;
+        self.check_cover(&polygons)?;
+        self.finish_owner(owner, &planes, polygons, assembled)
+    }
+    fn check_cover(&self, polygons: &[clip::Polygon]) -> Result<()> {
         if let Some(bins) = self.bins {
             for vertex in polygons.iter().flat_map(|p| &p.vertices) {
                 bins.check_radius(&vertex.point)?;
             }
         }
-        self.finish_owner(owner, &planes, polygons, assembled)
+        Ok(())
     }
     fn finish_owner(
         &self,
@@ -761,4 +795,8 @@ fn publish_geometry(
 mod assembly;
 mod distributed;
 pub(super) mod indexed;
+pub use indexed::IndexedPeriodicFaces3;
 mod product;
+pub use product::{
+    CartesianDeparture3, CubicCartesianDeparture3, DepartureSide3, OrientedFaceMomentRate3,
+};

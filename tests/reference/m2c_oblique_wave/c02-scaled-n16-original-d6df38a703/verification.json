@@ -1,0 +1,148 @@
+{
+  "archive": {
+    "bytes": 3894,
+    "members": {
+      "jitter/basis/plan.json": {
+        "bytes": 538,
+        "sha256": "3855bf770f1bdfaafa89afa29996abdf1d0e2bd7e7a15e8939e2d85398ae8b78"
+      },
+      "jitter/basis/stage/case.json": {
+        "bytes": 727,
+        "sha256": "80c52fdca67187e6b1cfed0bf26d82af2b7afe6dc8e422b1cb6441f88f616b19"
+      },
+      "jitter/basis/state/inputs.json": {
+        "bytes": 856,
+        "sha256": "fc3dae2c1ddea5ad014beac25d6e944e04a529837778dbed5450a2046630484c"
+      },
+      "jitter/basis/state/verified-start.json": {
+        "bytes": 333,
+        "sha256": "924a692c3036e20906eea6ef76ed1e421ef23a0c9399800a2f166b7c9c0b9ade"
+      },
+      "jitter/basis/timeout-origin.json": {
+        "bytes": 907,
+        "sha256": "52d087a46576bca9a1fdb97ea470f86fe372a6d55926b7918e69e3d85e532a12"
+      },
+      "jitter/original/geometry-clock.json": {
+        "bytes": 2212,
+        "sha256": "bc6c0c2a65fe8632907406ae1a173f4f67b7d0c99c8de3165c8f49c9282eb879"
+      },
+      "jitter/original/plan.json": {
+        "bytes": 538,
+        "sha256": "5ba5c8f45861656d7b264279ddf6ea1a4b7b5ba11d92cf298c9fe4438c6cfd5e"
+      },
+      "jitter/original/stage/case.json": {
+        "bytes": 727,
+        "sha256": "2c74ad2774bed060dd6ef64eb68ef6aa2e63b26b67f605b591c750b5f2ecabec"
+      },
+      "jitter/original/stage/reana.yaml": {
+        "bytes": 859,
+        "sha256": "36d724cebe4a21fb73c6e855ea693b6e65bf085c47ef50a85ee3a56f28c83c95"
+      },
+      "jitter/original/state/inputs.json": {
+        "bytes": 856,
+        "sha256": "28c0a6d1e17939b906ab8d168223ceccbfbf9715896a8984df1a45b55c2a5ec3"
+      },
+      "jitter/original/state/native.gz": {
+        "bytes": 117,
+        "sha256": "3eb6ac2c633b5bb4bd1200eef3c07fff8eb5bcda4a63ef12f9c91b084b8b0426"
+      },
+      "jitter/original/state/outputs/result.json": {
+        "bytes": 1326,
+        "sha256": "c5d4661a4b0df55b94d2a6b2aaf6347e0f2ea83980db9e3e75c5786eb3ab6746"
+      },
+      "jitter/original/state/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "jitter/original/state/terminal.json": {
+        "bytes": 207,
+        "sha256": "7d8bd4510c1c267b24e467477284b0fef5889695b1e5f3a9cf315dbfa488ca6e"
+      },
+      "regular/basis/plan.json": {
+        "bytes": 538,
+        "sha256": "448043fb8d194b538ba76bf72f0851a7022a0ec473e48011a47b6ee1d6701044"
+      },
+      "regular/basis/stage/case.json": {
+        "bytes": 728,
+        "sha256": "a34a5a64b0ac92952ad5c7db345213f223f09439e6f6254c9a4db5ff03630fcd"
+      },
+      "regular/basis/state/inputs.json": {
+        "bytes": 856,
+        "sha256": "4f855337a1d12561a5be01b35377da34c93d1ca1521ee7451504c0132302047b"
+      },
+      "regular/basis/state/verified-start.json": {
+        "bytes": 335,
+        "sha256": "f9d148bf21919cf894244dd5867800804ec36ae1ae319e9f661c0b165c822475"
+      },
+      "regular/basis/timeout-origin.json": {
+        "bytes": 908,
+        "sha256": "c6294ab4cce65c5898cd22fb57ef6a57a00df416b02e806f55c37517f3c60ffa"
+      },
+      "regular/original/geometry-clock.json": {
+        "bytes": 2214,
+        "sha256": "90f7364c8b72044b4d96a0ea2518d2bff9a1872ca45d01ab2b56c7cadde50887"
+      },
+      "regular/original/plan.json": {
+        "bytes": 538,
+        "sha256": "4d24b783f21b7d00a12f8f87fa816eee1cc2c4a0e41365bc19c1c1e70c6b7c58"
+      },
+      "regular/original/stage/case.json": {
+        "bytes": 728,
+        "sha256": "0c6d52f1a8d88ec4e0b4b068ecb91115679cff8f9643babaeab11ebcd7c37c00"
+      },
+      "regular/original/stage/reana.yaml": {
+        "bytes": 859,
+        "sha256": "36d724cebe4a21fb73c6e855ea693b6e65bf085c47ef50a85ee3a56f28c83c95"
+      },
+      "regular/original/state/inputs.json": {
+        "bytes": 856,
+        "sha256": "bee527843ec46c462a7f46f59fb8e96b4fd8e9e8505955668d13236b81ed17c3"
+      },
+      "regular/original/state/native.gz": {
+        "bytes": 117,
+        "sha256": "3eb6ac2c633b5bb4bd1200eef3c07fff8eb5bcda4a63ef12f9c91b084b8b0426"
+      },
+      "regular/original/state/outputs/result.json": {
+        "bytes": 1327,
+        "sha256": "ddae070e9db2703d6248d4e49dbe8e337fb7946221155d35dfdee0210bbcc0d9"
+      },
+      "regular/original/state/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "regular/original/state/terminal.json": {
+        "bytes": 209,
+        "sha256": "c05eb99f63bd4fd0c8090f3f52dc694c4dee090c0fdffec5e722fc6d9e080e65"
+      }
+    },
+    "sha256": "64304d4c7eccef0cd8e5a4bf86f09540171a1b2345b051b60223cd87260749ee"
+  },
+  "basis_build": "3398813e4ec8d98241373a8208bdba098710d50e",
+  "c02_qualified": false,
+  "cases": {
+    "jitter": {
+      "basis_status_at_release": "queued",
+      "basis_workflow": "acce23b4-c416-4732-863b-d5b851a5b138",
+      "face_plan_complete": false,
+      "native_returncode": null,
+      "native_seconds": 3420.0514369481243,
+      "native_timeout": true,
+      "original_workflow": "5d34e962-6455-41b0-b81a-e9306e5e87fc",
+      "peak_child_rss_kib": 87540
+    },
+    "regular": {
+      "basis_status_at_release": "pending",
+      "basis_workflow": "023de7a9-2d19-42b6-aa4f-628e07c009dd",
+      "face_plan_complete": false,
+      "native_returncode": null,
+      "native_seconds": 3422.0483201588504,
+      "native_timeout": true,
+      "original_workflow": "2814366f-c010-4ac4-bd11-c8b7d7ae7892",
+      "peak_child_rss_kib": 80056
+    }
+  },
+  "native_child_limit_seconds": 3420,
+  "original_build": "d6df38a7038a650f9c4eefd181b7113ce8611a73",
+  "physical_evolution": false,
+  "schema": "openmhd-c02-scaled-clock-timeouts-v1"
+}

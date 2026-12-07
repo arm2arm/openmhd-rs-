@@ -6,9 +6,9 @@ import json
 from dataclasses import dataclass
 from fractions import Fraction as F
 from functools import lru_cache
+from math import lcm
 from pathlib import Path
 
-from clip_exchange_window import integrate
 from review_contact_path import require, sampling_code, sqrt_bounds
 from review_event_initial import number
 
@@ -40,13 +40,51 @@ class Bounds:
     def __init__(self):
         self.lo = self.hi = 0
 
-    def add(self, value):
-        floor, remainder = divmod(value.numerator * self.grid, value.denominator)
+    def add(self, value, scale=1, *, shared=None):
+        self.add_ratio(value.numerator * scale.denominator, value.denominator * scale.numerator, shared=shared)
+
+    def add_ratio(self, numerator, denominator, *, shared=None):
+        if not numerator:
+            return
+        floor, remainder = divmod(numerator * self.grid, denominator)
+        ceiling = floor + bool(remainder)
         self.lo += floor
-        self.hi += floor + bool(remainder)
+        self.hi += ceiling
+        if shared is not None:
+            shared.lo += floor
+            shared.hi += ceiling
 
     def interval(self):
         return F(self.lo, self.grid), F(self.hi, self.grid)
+
+    def add_weighted(self, ratio, weight):
+        self.add_ratio(ratio[0] * weight.numerator, ratio[1] * weight.denominator)
+
+    def add_difference(self, coarse, fine, weights, *, shared=None):
+        coarse_weight, fine_weight = weights
+        coarse_den = coarse[1] * coarse_weight.denominator
+        fine_den = fine[1] * fine_weight.denominator
+        coarse_num = coarse[0] * coarse_weight.numerator
+        fine_num = fine[0] * fine_weight.numerator
+        self.add_ratio(abs(coarse_num * fine_den - fine_num * coarse_den), coarse_den * fine_den, shared=shared)
+
+
+def linear_rate_ratios(left, right, start, end):
+    """Signed and absolute trapezoid sums before applying the common time weight.
+
+    Start and end are the integer interpolation coefficients with the
+    same implicit denominator. The caller includes that denominator,
+    the clipped duration and the factor of two in its time weight.
+    """
+    denominator = lcm(left.denominator, right.denominator)
+    left_num = left.numerator * (denominator // left.denominator)
+    right_num = right.numerator * (denominator // right.denominator)
+    x = start[0] * left_num + start[1] * right_num
+    y = end[0] * left_num + end[1] * right_num
+    signed = (x + y, denominator)
+    if x < 0 < y or y < 0 < x:
+        return signed, (x * x + y * y, denominator * abs(x - y))
+    return signed, (abs(signed[0]), denominator)
 
 
 @dataclass(frozen=True)
@@ -210,35 +248,49 @@ class ExchangeDifference:
 
     def add_bin(self, coarse, fine):
         require(coarse.left <= fine.left < fine.right <= coarse.right, "nested fine time bin")
-        a = F(fine.left - coarse.left, coarse.right - coarse.left)
-        b = F(fine.right - coarse.left, coarse.right - coarse.left)
-        coarse_tag = self.tick * (coarse.right - coarse.left)
-        fine_tag = self.tick * (fine.right - fine.left)
+        coarse_ticks, fine_ticks = coarse.right - coarse.left, fine.right - fine.left
+        start = (coarse.right - fine.left, fine.left - coarse.left)
+        end = (coarse.right - fine.right, fine.right - coarse.left)
+        span = F(fine_ticks, coarse_ticks)
+        coarse_unit, fine_unit = span / (2 * coarse_ticks), F(1, 2)
+        coarse_tag, fine_tag = self.tick * coarse_ticks, self.tick * fine_ticks
+        coarse_clock, fine_clock = coarse.h - coarse_tag, fine.h - fine_tag
+        matched_clock = coarse_clock == fine_clock == 0
+        native_weights = [(coarse_unit * coarse.h / scale, fine_unit * fine.h / scale) for scale in self.scales]
+        if not matched_clock:
+            tag_weights = [(coarse_unit * coarse_tag / scale, fine_unit * fine_tag / scale)
+                           for scale in self.scales]
+            clock_weights = [(coarse_unit * coarse_clock / scale, fine_unit * fine_clock / scale)
+                             for scale in self.scales]
+            clock_bounds = [(abs(c), abs(f)) for c, f in clock_weights]
+        totals = self.totals
         for key in coarse.faces.keys() | fine.faces.keys():
             c, f = coarse.faces.get(key, ABSENT), fine.faces.get(key, ABSENT)
             self.counts["face_bins"] += 1
             self.counts["coarse_only"] += key not in fine.faces
             self.counts["fine_only"] += key not in coarse.faces
             for i, scale in enumerate(self.scales):
-                # Integrate over normalized tag time, then apply the native rounded Heun width.
-                cs, cj = integrate(c.old[i], c.predicted[i], F(1), a, b)
-                fs, fj = integrate(f.old[i], f.predicted[i], F(1))
-                cclock, fclock = coarse.h - coarse_tag, fine.h - fine_tag
-                terms = (
-                    abs(coarse.h * cs - fine.h * fs),
-                    abs(coarse.h * cj - fine.h * fj),
-                    abs(coarse_tag * cs - fine_tag * fs),
-                    abs(coarse_tag * cj - fine_tag * fj),
-                    abs(cclock) * cj,
-                    abs(fclock) * fj,
-                    cclock * cs,
-                    fclock * fs,
+                cs, cj = linear_rate_ratios(c.old[i], c.predicted[i], start, end)
+                fs, fj = linear_rate_ratios(f.old[i], f.predicted[i], (1, 0), (0, 1))
+                # Round each physical face and bin on the original directed grid.
+                totals["signed"][i].add_difference(
+                    cs, fs, native_weights[i],
+                    shared=totals["exact_tag_signed"][i] if matched_clock else None,
                 )
-                for accumulators, term in zip(self.totals.values(), terms):
-                    accumulators[i].add(term / scale)
+                totals["absolute_net"][i].add_difference(
+                    cj, fj, native_weights[i],
+                    shared=totals["exact_tag_absolute_net"][i] if matched_clock else None,
+                )
+                if not matched_clock:
+                    totals["exact_tag_signed"][i].add_difference(cs, fs, tag_weights[i])
+                    totals["exact_tag_absolute_net"][i].add_difference(cj, fj, tag_weights[i])
+                    totals["coarse_clock_bound"][i].add_weighted(cj, clock_bounds[i][0])
+                    totals["fine_clock_bound"][i].add_weighted(fj, clock_bounds[i][1])
+                    totals["coarse_signed_clock_bias"][i].add_weighted(cs, clock_weights[i][0])
+                    totals["fine_signed_clock_bias"][i].add_weighted(fs, clock_weights[i][1])
                 if i < len(self.gcl):
                     # Allocate the separately recorded full-step correction uniformly on its own interval.
-                    self.gcl[i].add(abs((b - a) * c.gcl[i] - f.gcl[i]) / scale)
+                    self.gcl[i].add(abs(span * c.gcl[i] - f.gcl[i]), scale)
 
     def finish(self):
         result = {name: [a.interval() for a in group] for name, group in self.totals.items()}

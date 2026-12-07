@@ -5,6 +5,9 @@ use super::{Boundary3, Domain3, Image3, ValidatedGeometry3, Vec3};
 pub use galaxy_types::CellId;
 use std::collections::{BTreeMap, BTreeSet};
 
+mod metric;
+pub use metric::{MetricRadius3, MetricSupport3};
+
 #[derive(Debug, Clone, Copy)]
 pub struct OperatorCell3 {
     pub id: CellId,
@@ -234,7 +237,7 @@ impl OperatorMesh3 {
                         | FitError3::IllConditioned
                         | FitError3::InsufficientSamples
                         | FitError3::PeriodicFitDecisionUnresolved),
-                    ) if order == FitOrder3::Quadratic && ring < 3 => rejected.push((ring, e)),
+                    ) if order != FitOrder3::Linear && ring < 3 => rejected.push((ring, e)),
                     Err(e) => return Err(e),
                 }
             }

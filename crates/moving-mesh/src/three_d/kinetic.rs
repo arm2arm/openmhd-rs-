@@ -4,7 +4,7 @@
 use super::{Generator3, GeometryError3, Vec3, exact::D};
 pub use contact::predicates::clock;
 mod cloud;
-pub use cloud::frozen_periodic_cloud3;
+pub use cloud::{frozen_periodic_cloud3, rounded_endpoint_velocities3};
 pub mod contact;
 pub mod inventory;
 mod polynomial;

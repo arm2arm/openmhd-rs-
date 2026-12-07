@@ -1,0 +1,89 @@
+{
+  "applied_input": {
+    "bytes": 462,
+    "sha256": "a71ad8713dee9b2bc98ea4e653697e7538e71a6bd3ffdf6dc1e09ede6736e5bf"
+  },
+  "case": {
+    "build": {
+      "bytes": 1702,
+      "sha256": "c2e3cee3bf3bc98b44931b59b89ed52b0f1ebb28fd7d1f28190700a689a975bc"
+    },
+    "build_workflow": "7ddfa843-1f55-4dc0-aa9c-5efd3a1224fa",
+    "calibration": false,
+    "cfl_number": "0.25",
+    "comparison_workflow": "3d417967-e013-4dd1-9f47-fa150a48da72",
+    "extension": {
+      "bytes": 1434,
+      "sha256": "504e774b96706dc0903f48e94bd80da4bc35c4208e7796367bd4d02259ad702e"
+    },
+    "fixture": "periodic-orszag-tang-v1",
+    "flux": "hlld",
+    "input": {
+      "bytes": 462,
+      "sha256": "a71ad8713dee9b2bc98ea4e653697e7538e71a6bd3ffdf6dc1e09ede6736e5bf"
+    },
+    "n": 128,
+    "profile": "vortex128-spatial",
+    "seconds": 5400,
+    "source": "d8f140088deee19394a97c0f863e91ce1319f1c3",
+    "target_time": "1",
+    "xorder": 2
+  },
+  "command": {
+    "argv": [
+      "./athena",
+      "-i",
+      "athinput.initial",
+      "problem/fixture=periodic-orszag-tang-v1",
+      "time/tlim=1",
+      "time/nlim=-1",
+      "mesh/nx1=128",
+      "mesh/nx2=128",
+      "mesh/nx3=128"
+    ],
+    "returncode": 0,
+    "seconds": 4336.800745739998,
+    "timed_out": false
+  },
+  "log": {
+    "bytes": 94566,
+    "sha256": "fc1a8720f96017195db5b2f7a223723959f12e1d382ae1930818566b50851d04"
+  },
+  "schema": "openmhd-c03-athena-endpoints-v1",
+  "snapshots": {
+    "endpoint": {
+      "compressed_table": {
+        "bytes": 236834132,
+        "sha256": "c960f3a67b4b7b695e56ee662b92e02a9d629c95c34ee9e7dddee1bb38703485"
+      },
+      "cycle": 1467,
+      "table": {
+        "bytes": 693152770,
+        "sha256": "a07e7718d28c07e58758224d410d215b8e628440af6f42f5c52ef240acbcc6ce"
+      },
+      "time": 1.0
+    },
+    "initial": {
+      "compressed_table": {
+        "bytes": 54353546,
+        "sha256": "4072cc31bd1374a8ede5ab2b8a2adce11f874d8edafb4e02c77a0f92c72f6932"
+      },
+      "cycle": 0,
+      "table": {
+        "bytes": 691011850,
+        "sha256": "fde951b3ad0d5c0c1b174c52e4e1bc299367d26fde6c00536bc0bcea4f60a1b6"
+      },
+      "time": 0.0
+    }
+  },
+  "tables": {
+    "c03.block0.initial.00000.tab": {
+      "bytes": 691011850,
+      "sha256": "fde951b3ad0d5c0c1b174c52e4e1bc299367d26fde6c00536bc0bcea4f60a1b6"
+    },
+    "c03.block0.initial.00001.tab": {
+      "bytes": 693152770,
+      "sha256": "a07e7718d28c07e58758224d410d215b8e628440af6f42f5c52ef240acbcc6ce"
+    }
+  }
+}

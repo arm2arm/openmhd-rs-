@@ -1,0 +1,168 @@
+{
+  "archive": {
+    "bytes": 45936,
+    "members": {
+      "basis/case.json": {
+        "bytes": 718,
+        "sha256": "ca85ae594d42bbf4d4c1396168440163b23c2abcc546972c105baf1c6d7a2c06"
+      },
+      "basis/comparison.json": {
+        "bytes": 2587,
+        "sha256": "1851aadf2483c0889df7f104a3cad25405b5380bc48ce96cbac35d24c2a0bb8a"
+      },
+      "basis/native.gz": {
+        "bytes": 10898,
+        "sha256": "b39f612935c543c30c1bc661ade85148cf0551cd795984fc2f0e4e5cc3502372"
+      },
+      "basis/result.json": {
+        "bytes": 1387,
+        "sha256": "c5640c0d281871346a23b47d0e21dc2a46e849a77b4637de1d5e67f1786c98b7"
+      },
+      "basis/terminal.json": {
+        "bytes": 207,
+        "sha256": "07a3b6cf44f68238fdda24c5d64d0422f35bde48da58e3672d6b23c499911c88"
+      },
+      "build/build-0.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "build/build-1.log": {
+        "bytes": 3538,
+        "sha256": "d5044da29274b127a709a50c7355495990199818e0750ef37c67dc4805947810"
+      },
+      "build/build-2.log": {
+        "bytes": 99361,
+        "sha256": "67feef36fec90c0c4bf8adfceaf7ef97a52cf7d9a4f9e0d41058020ec94e9707"
+      },
+      "build/build-3.log": {
+        "bytes": 99017,
+        "sha256": "c20ad191aa6a754941f939fa98a3d03a4063de01b2ab078e763197922cb23601"
+      },
+      "build/build.json": {
+        "bytes": 19402,
+        "sha256": "3ac6eab9ed2159ab00a8405f8bc452c0c0a65d66ed4d40610f2307c5e254d1af"
+      },
+      "build/runtime.json": {
+        "bytes": 2257,
+        "sha256": "5be5a1fb1be907a8872f95765fd1d5251cd4d8ec26a593afc81b4d2c965397c4"
+      },
+      "build/terminal.json": {
+        "bytes": 193,
+        "sha256": "8b3077a8c38f7d6ea1995448dfec1b7c6aa648f879853ddb7d64d403b547bbbb"
+      },
+      "cached/case.json": {
+        "bytes": 718,
+        "sha256": "3cdf8ca15017ebf9d348e8c957603fda6cfdd80e0df6e52015ac6c22acf189e4"
+      },
+      "cached/comparison.json": {
+        "bytes": 2585,
+        "sha256": "5d5f3def31d8785e48ccc4d46b20c32572b8a92a93fe70365d05f45abcb3349e"
+      },
+      "cached/native.gz": {
+        "bytes": 10898,
+        "sha256": "b39f612935c543c30c1bc661ade85148cf0551cd795984fc2f0e4e5cc3502372"
+      },
+      "cached/result.json": {
+        "bytes": 1385,
+        "sha256": "a0c6da527c347dd6f2b34a7913097bcb589bdab92a4bccf1e38f8076cd045870"
+      },
+      "cached/terminal.json": {
+        "bytes": 207,
+        "sha256": "581778691724688855e2625d929a11f5139e1d46e2d8256e1183ab1aeeaa0ed2"
+      },
+      "controls/coefficient-identity/result.json": {
+        "bytes": 874,
+        "sha256": "2631af1c3a3793970af1df74fd82346382a3c440787a02d2768b5cb1951094ad"
+      },
+      "controls/coefficient-identity/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/coefficient-identity/stdout.gz": {
+        "bytes": 167,
+        "sha256": "c8acfba483284bdaa33cd2b95ecc1e956b419fca8c887eb18bbc5160a62e7fb3"
+      },
+      "controls/coefficient-identity/terminal.json": {
+        "bytes": 241,
+        "sha256": "f79205328fb7912cdbff50b9da959a70324b7e3cf57d364e088e8dc30ae6b611"
+      },
+      "controls/components-and-stages/result.json": {
+        "bytes": 863,
+        "sha256": "cc54ff43f38a73488dd32f0fc42f30119e1a815dd42f75f04d5f5029b1833a5a"
+      },
+      "controls/components-and-stages/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/components-and-stages/stdout.gz": {
+        "bytes": 170,
+        "sha256": "a318bcfe92e00fcfffb616bc1b8a12b1f38dc2e2ff1b871ef4115eafc2dc787f"
+      },
+      "controls/components-and-stages/terminal.json": {
+        "bytes": 243,
+        "sha256": "0e7868e5f838a481a6d9327e5df0d4606e5123f7105e11dc58c5a19892d590aa"
+      },
+      "controls/outer-pruning/result.json": {
+        "bytes": 902,
+        "sha256": "db930d23f1d94b68f5c652bddb4b5d7f936c4402ef86eb058fedaf37637c757b"
+      },
+      "controls/outer-pruning/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/outer-pruning/stdout.gz": {
+        "bytes": 176,
+        "sha256": "07a9711c860399ca26f4be4564e7f597eab816f85c66701ed03f58a8c536867f"
+      },
+      "controls/outer-pruning/terminal.json": {
+        "bytes": 227,
+        "sha256": "0ca4e62d88db60e8ca5c259286d65873119a83fb19de1d6267f8a8f30c44d3ba"
+      },
+      "controls/summary.json": {
+        "bytes": 8025,
+        "sha256": "1e65991c83f93ce59405bfa3ca88afab56cbb758a90249761ea30660c85e885e"
+      },
+      "controls/weighted-flux-stage/result.json": {
+        "bytes": 829,
+        "sha256": "6405899cd3893bd2eb00374278ae2e3f3e76ba27ca7024fb5f01e569221adf0f"
+      },
+      "controls/weighted-flux-stage/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/weighted-flux-stage/stdout.gz": {
+        "bytes": 159,
+        "sha256": "dc7ece205803cd702022a069baed54166bbb076452b336bfdee419dfd075e7dd"
+      },
+      "controls/weighted-flux-stage/terminal.json": {
+        "bytes": 239,
+        "sha256": "10f27af3f0fb6e6b9a99757fe6a43172c41c52e8d04e6d26d4066051b083fd7e"
+      }
+    },
+    "sha256": "3b30ba141dd93fb1155518db89ea9c2a0048aec1bc1a1ac181772a60e6567cd5"
+  },
+  "baseline": "8f6aa4b0-dd22-4971-88f0-62ca12d5cc92",
+  "build": "2070e52a-bd0a-4628-bb9f-6e01e69ac562",
+  "controls": {
+    "coefficient-identity": "0557cc7a-4968-4664-8fbf-655cd3984fab",
+    "components-and-stages": "33df25a2-095f-4d08-bebd-79b903ddade7",
+    "outer-pruning": "70f44da8-dc56-49d9-8b6a-de6e8344fbbf",
+    "weighted-flux-stage": "7c7b8806-7056-48ca-a8d3-a04b159c97f8"
+  },
+  "exact_clock": {
+    "bytes": 532090,
+    "sha256": "ce04172f1999265e7ad19f44ccd7aea777fd4e68f925307b1bf8294407a535ac"
+  },
+  "face_witnesses": 3036,
+  "faster_in_paired_observation": false,
+  "native_seconds": {
+    "cached_normals": 337.661681687925,
+    "original_basis": 213.23139205412008
+  },
+  "physical_evolution": false,
+  "same_clock": true,
+  "schema": "openmhd-c02-cached-normal-clock-review-v1",
+  "source": "26ff01b128443579cc8637343bf94dda3c423a03",
+  "trial": "7cd6cd77-e37c-42e4-b838-23cc8b9b35bc",
+  "whole_C02": false
+}

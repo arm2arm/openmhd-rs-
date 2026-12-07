@@ -1,0 +1,147 @@
+{
+  "archive": {
+    "bytes": 290406,
+    "members": {
+      "fixture16/catalog-receipt.json": {
+        "bytes": 908,
+        "sha256": "518eb817c8e3f19ec1750a5001d1498d3a5126774db18a7aaebf605fc957f99a"
+      },
+      "fixture16/catalog.txt": {
+        "bytes": 471363,
+        "sha256": "22bdfebbbf1ccb33f27e24a0f59194c74c03f4f0160ef310898b52d12939d51a"
+      },
+      "previous/verification-parallel-face-pairing-late8.json": {
+        "bytes": 67690,
+        "sha256": "4932e214da4da58926aed4a5d856f47a3c5e2cc86d62e1e3961e873076e7129c"
+      },
+      "timing/pairedfaces16/input/case.json": {
+        "bytes": 1123,
+        "sha256": "09990842349dfbc09ac9c51c6b057bbc8794db2ae27543c8150bedfc5a266d90"
+      },
+      "timing/pairedfaces16/input/catalog.txt.gz": {
+        "bytes": 131937,
+        "sha256": "1729f1c4e04d69f8d074e0658c2af8c9f2dad7b6e4d5098b2a7850c91f9e34c0"
+      },
+      "timing/pairedfaces16/input/run.py": {
+        "bytes": 2553,
+        "sha256": "cf95d0ded3786c988822d2d7723bf2ebc83c29fc379d0448c3aceec33412bf32"
+      },
+      "timing/pairedfaces16/inputs.json": {
+        "bytes": 865,
+        "sha256": "47a881edd56bdd3fdbb0e960c6c348de11f592e2579e86979a03d3bd7f2a6690"
+      },
+      "timing/pairedfaces16/outputs/paired.json": {
+        "bytes": 8624,
+        "sha256": "5e8b56c8ac19ce94f8377c0de686944b71e64dec5651be8441e5b0da661f8de2"
+      },
+      "timing/pairedfaces16/reana.yaml": {
+        "bytes": 843,
+        "sha256": "83f6898de394baa5091ff04c96f33d702a934c4a4f453da8c2a36030c77ec79f"
+      },
+      "timing/pairedfaces16/result.json": {
+        "bytes": 436,
+        "sha256": "0f93344eece0425570bc8af5f388d248f0dc2b66333c9fff9f3a714bed6ac2ff"
+      },
+      "timing/pairedfaces16/terminal.json": {
+        "bytes": 233,
+        "sha256": "24938ee1b08a19dd47b25b9ca4e568af3acfaeb9c55e8b5a3bf09b04b3243424"
+      },
+      "timing/pairedfaces16/verified-start.json": {
+        "bytes": 346,
+        "sha256": "21a544199d987a22dad40776229876f69bda62c704a597509e17c913254cc799"
+      },
+      "timing/pairedfaces16/verified.json": {
+        "bytes": 6466,
+        "sha256": "87198ac46ca736945c6f81bd3dc00a42068d28f6d7692fa050cf211e7c719eb8"
+      }
+    },
+    "name": "evidence-parallel-face-pairing-late16.tar.gz",
+    "sha256": "d337467e7f01cd606683c7a5027e6d72ab0ac3beb8097902f2283d46c9fe7884"
+  },
+  "builds": [],
+  "controls": {},
+  "previous_late8": {
+    "bytes": 75674,
+    "sha256": "068c92536c7b060bdc5f3066e07386872927ec23058ac0116784b182a65d65ad"
+  },
+  "saved_state": null,
+  "scope": "parallel-face-pairing-late16",
+  "timing": {
+    "pairedfaces16": {
+      "case": {
+        "cap_count": 256,
+        "catalog_sha256": "22bdfebbbf1ccb33f27e24a0f59194c74c03f4f0160ef310898b52d12939d51a",
+        "child_timeout": 480,
+        "command": "calibrate-compact-cell-averages-residual-correction-v1",
+        "fixture": "bbf38c5c-9e45-4dae-90c8-255dcf8ce0fd",
+        "fixture_receipt": {
+          "bytes": 908,
+          "sha256": "518eb817c8e3f19ec1750a5001d1498d3a5126774db18a7aaebf605fc957f99a"
+        },
+        "fixture_step": 128,
+        "programs": {
+          "baseline": {
+            "binary": "cfa61b00a92621075655b0f7ec5212ec547998c11443295dd09203297612938b",
+            "build": "9f0c0563-4d6c-49d7-a995-6469d14ea49e",
+            "source": "31f56b434b85278e9d0c7e2dc4ae327cf0d0bfd1"
+          },
+          "candidate": {
+            "binary": "737981e6ec63cf3df5f87660b595ab8aa92b57f91bd90969a985e68023bcd84a",
+            "build": "5d7be75c-acc2-47d5-960c-e4197a83598f",
+            "source": "092626d9aa0aab7d3b31359e6eadc7405876ffa5"
+          }
+        },
+        "sequence": [
+          [
+            "baseline",
+            8
+          ],
+          [
+            "candidate",
+            8
+          ],
+          [
+            "candidate",
+            8
+          ],
+          [
+            "baseline",
+            8
+          ]
+        ],
+        "side": 16,
+        "start_step": 0,
+        "steps": 2,
+        "wave": "standing"
+      },
+      "checkpoint_sha256_by_build": {
+        "baseline": "76848b01c4b4c66007000d0d753af3b02ef20955e24654fbe1848fb79e14aac1",
+        "candidate": "192fe7bfafd36fee11ed772645b3c6b3cabc5655aaaa026a29742f34228eaf6a"
+      },
+      "medians": {
+        "baseline-8": {
+          "tessellation_seconds": 61.227706622499994,
+          "wall_seconds": 116.00574683141895
+        },
+        "candidate-8": {
+          "tessellation_seconds": 68.77494713050001,
+          "wall_seconds": 131.59095373982564
+        }
+      },
+      "scientific_sha256": "21f8182b915319c770ee40c97da34f9ba4f35fa097835ae744f044fd1eb44296",
+      "workflow": {
+        "inputs": "47a881edd56bdd3fdbb0e960c6c348de11f592e2579e86979a03d3bd7f2a6690",
+        "outputs": {
+          "paired.json": {
+            "bytes": 8624,
+            "sha256": "5e8b56c8ac19ce94f8377c0de686944b71e64dec5651be8441e5b0da661f8de2"
+          }
+        },
+        "spec": "83f6898de394baa5091ff04c96f33d702a934c4a4f453da8c2a36030c77ec79f",
+        "uuid": "7aca1cd8-6367-4b8b-a997-5eaf196ee82e",
+        "workflow": "openmhd-c02-tess-throughput-pairedfaces16-09990842349d.1"
+      }
+    }
+  },
+  "whole_C02": false
+}

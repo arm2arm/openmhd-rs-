@@ -1,11 +1,12 @@
 //! Fixed-sample derivative of the shared-face cell-average curl (F5–F9).
 use super::{SharedFaceCurl3, cross, sub};
 use moving_mesh::three_d::{
-    GeometryEpoch3, PrescribedPolygonRates3, SupportedGeometry3, Tensor3, Vec3, fit::FitError3,
+    CartesianDeparture3, DepartureSide3, GeometryEpoch3, PrescribedPolygonRates3,
+    SupportedGeometry3, Tensor3, ValidatedGeometry3, Vec3, fit::FitError3,
 };
 use std::collections::BTreeMap;
 
-fn basis_rate(d: Vec3, v: Vec3, c: &Tensor3) -> [f64; 10] {
+pub(super) fn basis_rate(d: Vec3, v: Vec3, c: &Tensor3) -> [f64; 10] {
     let [x, y, z] = d;
     let [u, v, w] = v;
     [
@@ -22,23 +23,145 @@ fn basis_rate(d: Vec3, v: Vec3, c: &Tensor3) -> [f64; 10] {
     ]
 }
 
+fn centered_moment_rates(raw: &[Vec3; 10], c: Vec3) -> [Vec3; 10] {
+    let first = |a: usize| std::array::from_fn(|k| raw[a + 1][k] - c[a] * raw[0][k]);
+    let second = |a: usize, b: usize, j: usize, factor: f64| {
+        std::array::from_fn(|k| {
+            factor
+                * (raw[j][k] - c[a] * raw[b + 1][k] - c[b] * raw[a + 1][k]
+                    + c[a] * c[b] * raw[0][k])
+        })
+    };
+    [
+        raw[0],
+        first(0),
+        first(1),
+        first(2),
+        second(0, 0, 4, 0.5),
+        second(1, 1, 7, 0.5),
+        second(2, 2, 9, 0.5),
+        second(0, 1, 5, 1.),
+        second(0, 2, 6, 1.),
+        second(1, 2, 8, 1.),
+    ]
+}
+
 pub struct MovingSharedFaceCurl3 {
     epoch: GeometryEpoch3,
     trajectory: [u8; 32],
     field: SharedFaceCurl3,
     rows: Vec<BTreeMap<usize, Vec3>>,
+    departure_side: Option<DepartureSide3>,
 }
 impl MovingSharedFaceCurl3 {
     pub fn assemble(
         s: &SupportedGeometry3,
         motion: &PrescribedPolygonRates3,
     ) -> Result<Self, FitError3> {
-        let g = s.geometry();
-        let rates = motion.cells_and_faces();
-        if motion.epoch() != g.epoch() {
+        Self::assemble_with(s, motion, None, SharedFaceCurl3::from_validated)
+    }
+
+    /// Differentiate the metric-supported face map through its smooth weight.
+    pub fn assemble_metric(
+        s: &SupportedGeometry3,
+        motion: &PrescribedPolygonRates3,
+    ) -> Result<Self, FitError3> {
+        Self::assemble_with(s, motion, None, SharedFaceCurl3::from_validated_metric)
+    }
+
+    /// Full metric-supported derivative at the specified Cartesian side.
+    /// The new line contacts enter via their unnormalized oriented moments.
+    pub fn assemble_cartesian_departure(
+        support: &SupportedGeometry3,
+        motion: &PrescribedPolygonRates3,
+        departure: &CartesianDeparture3,
+    ) -> Result<Self, FitError3> {
+        let g = support.geometry();
+        if departure.motion().epoch() != g.epoch()
+            || departure.motion().trajectory_digest()
+                != motion.cells_and_faces().trajectory_digest()
+        {
             return Err(FitError3::MotionMismatch);
         }
-        let field = SharedFaceCurl3::from_validated(g)?;
+        let mut map = Self::assemble_with(
+            support,
+            motion,
+            Some(departure.side()),
+            SharedFaceCurl3::from_validated_metric,
+        )?;
+        for birth in departure
+            .faces()
+            .values()
+            .filter(|f| !f.positive_at_epoch && f.left != f.right)
+        {
+            let l = birth.left;
+            let r = birth.right;
+            let c_left = g.cells()[l].centroid_offset;
+            let c_right = std::array::from_fn(|k| {
+                birth.generator_displacement[k] + g.cells()[r].centroid_offset[k]
+            });
+            let mut weights = BTreeMap::<usize, Vec3>::new();
+            for (i, center) in [(l, c_left), (r, c_right)] {
+                let fit = &map.field.fits[i];
+                let base = fit.owners[0];
+                let basis = centered_moment_rates(&birth.rates, center);
+                let coefficients = fit.fit.coefficients();
+                let constant = weights.entry(base).or_default();
+                for (value, raw) in constant.iter_mut().zip(basis[0]) {
+                    *value += 0.5 * raw;
+                }
+                for (j, &owner) in fit
+                    .owners
+                    .iter()
+                    .enumerate()
+                    .filter(|(_, owner)| **owner != base)
+                {
+                    let delta: Vec3 = std::array::from_fn(|k| {
+                        0.5 * basis
+                            .iter()
+                            .zip(coefficients)
+                            .map(|(moment, row)| moment[k] * row[j])
+                            .sum::<f64>()
+                    });
+                    for (o, sign) in [(owner, 1.), (base, -1.)] {
+                        for (v, d) in weights.entry(o).or_default().iter_mut().zip(delta) {
+                            *v += sign * d;
+                        }
+                    }
+                }
+            }
+            for (i, sign) in [(l, 1.), (r, -1.)] {
+                let inverse = sign / g.cells()[i].volume;
+                for (&owner, weight) in &weights {
+                    for (v, w) in map.rows[i].entry(owner).or_default().iter_mut().zip(weight) {
+                        *v += inverse * w;
+                    }
+                }
+            }
+        }
+        if map
+            .rows
+            .iter()
+            .flat_map(|r| r.values().flatten())
+            .any(|x| !x.is_finite())
+        {
+            return Err(FitError3::NonFinite);
+        }
+        Ok(map)
+    }
+
+    fn assemble_with(
+        s: &SupportedGeometry3,
+        motion: &PrescribedPolygonRates3,
+        departure_side: Option<DepartureSide3>,
+        field_at: impl FnOnce(&ValidatedGeometry3) -> Result<SharedFaceCurl3, FitError3>,
+    ) -> Result<Self, FitError3> {
+        let g = s.geometry();
+        let rates = motion.cells_and_faces();
+        if motion.epoch() != g.epoch() || motion.departure_side() != departure_side {
+            return Err(FitError3::MotionMismatch);
+        }
+        let field = field_at(g)?;
         let mesh = field.mesh();
         let cells = (0..mesh.cells().len())
             .map(|i| {
@@ -141,12 +264,14 @@ impl MovingSharedFaceCurl3 {
             trajectory: rates.trajectory_digest(),
             field,
             rows,
+            departure_side,
         })
     }
     fn check(&self, g: &SupportedGeometry3, m: &PrescribedPolygonRates3) -> Result<(), FitError3> {
         if self.epoch != g.geometry().epoch()
             || m.epoch() != self.epoch
             || self.trajectory != m.cells_and_faces().trajectory_digest()
+            || m.departure_side() != self.departure_side
         {
             return Err(FitError3::MotionMismatch);
         }

@@ -1,0 +1,326 @@
+{
+  "archive": {
+    "bytes": 7026,
+    "members": {
+      "pilot/verified.json": {
+        "bytes": 1508,
+        "sha256": "d3da1ab495462b1fb1a7452e34c4985aed37b496a4838d9e2a7dfb60580cafcd"
+      },
+      "slab-16/captured.json": {
+        "bytes": 1793,
+        "sha256": "b0f1bc6ccb86c6958280f53eb12f806efe61d27abb148ff4e2f4870bc202555c"
+      },
+      "slab-16/native.gz": {
+        "bytes": 752,
+        "sha256": "8d28b72e245a02c20b88ce084a704782c3eac35c83a309162aaecf22fccc5f90"
+      },
+      "slab-16/outputs/result.json": {
+        "bytes": 988,
+        "sha256": "15311821c46a84071b70f0d8ae8e8858467d218568b61d5f435e42117a69b7af"
+      },
+      "slab-16/outputs/stderr.txt": {
+        "bytes": 50,
+        "sha256": "93503411df370532d0b4d53adb07577c3b06afd77e0b0505b4362128b71e982e"
+      },
+      "slab-16/result.json": {
+        "bytes": 552,
+        "sha256": "6e0dc7862078edbe3abd4b273df78387732dee8b7f2c2d671c4582095ba4028a"
+      },
+      "slab-16/staged/case.json": {
+        "bytes": 408,
+        "sha256": "0775b166aafb075144f967876674787c32bfcfd64206a3f6f4dbc993141c99af"
+      },
+      "slab-16/terminal.json": {
+        "bytes": 209,
+        "sha256": "b19449e6cde91cff3163555e60095cea33184287906d94d2a4104e9fefe35257"
+      },
+      "slab-16/verified-start.json": {
+        "bytes": 334,
+        "sha256": "16197c108263429ddef5ef9e096b1724997116a163d5558a70225e987f026958"
+      },
+      "slab-2/captured.json": {
+        "bytes": 1788,
+        "sha256": "9c6b449d279f2cb7ccac9eac8f8db3cd14618e5231a93200dd67c6d139943855"
+      },
+      "slab-2/native.gz": {
+        "bytes": 717,
+        "sha256": "ab8cc6d453f98b934b754b7f5a01932bb2e5d9aa7f98da780dbd49f61734b385"
+      },
+      "slab-2/outputs/result.json": {
+        "bytes": 984,
+        "sha256": "c3c68e939b8fa110b03d5830d3244f47f531ce30dba8e5700b3321759f4da7ab"
+      },
+      "slab-2/outputs/stderr.txt": {
+        "bytes": 50,
+        "sha256": "93503411df370532d0b4d53adb07577c3b06afd77e0b0505b4362128b71e982e"
+      },
+      "slab-2/result.json": {
+        "bytes": 551,
+        "sha256": "b4cb7f15d68bd4afd82b1d95f9b59261839225abf61c09fb122160c5a42f91ee"
+      },
+      "slab-2/staged/case.json": {
+        "bytes": 405,
+        "sha256": "6fa3373459bfddae54f347d36724c602564333539498082a174ece14021a0a81"
+      },
+      "slab-2/terminal.json": {
+        "bytes": 207,
+        "sha256": "13303a12176c898b9e1f03ee0277f1bab47edbb519df0adb5dfa5368f9656050"
+      },
+      "slab-2/verified-start.json": {
+        "bytes": 333,
+        "sha256": "4089d49f29d1f3787164bffbd21264ea29bfe46bed023c7069c68cb78019c554"
+      },
+      "slab-4/captured.json": {
+        "bytes": 1790,
+        "sha256": "fcca6f99ff8fbed67e6c81ffeee4e8e8c33622b1cba63950006e328d893bffa9"
+      },
+      "slab-4/native.gz": {
+        "bytes": 708,
+        "sha256": "e702eb399627961695448db02e2743a8d0a448dd019de90346823d51f75f91d9"
+      },
+      "slab-4/outputs/result.json": {
+        "bytes": 986,
+        "sha256": "44b99c7f60e50559469270366a34477ff6c696c1d38d49fe4de50d26b4dc81cb"
+      },
+      "slab-4/outputs/stderr.txt": {
+        "bytes": 50,
+        "sha256": "93503411df370532d0b4d53adb07577c3b06afd77e0b0505b4362128b71e982e"
+      },
+      "slab-4/result.json": {
+        "bytes": 551,
+        "sha256": "709d8aa90de60d28e3239afd3f7bc9984a13249dac5cba496ec88f5a147bf174"
+      },
+      "slab-4/staged/case.json": {
+        "bytes": 406,
+        "sha256": "cc14c1ddc49a827a96aebd48dcc6f50083bf6a1b3ba0181ce824fc2493f22c98"
+      },
+      "slab-4/terminal.json": {
+        "bytes": 207,
+        "sha256": "032f7bd0a314ac08c0556fb7740b507d639105111008ba5bf8156aa149d83dca"
+      },
+      "slab-4/verified-start.json": {
+        "bytes": 333,
+        "sha256": "794c3c0bd0f616790d4a13e8b0d29361589b7a6970c60123fa1f0dbc4a10c3f5"
+      },
+      "slab-8/captured.json": {
+        "bytes": 1790,
+        "sha256": "cde962ab3ef6b9ad42d3f9cf5941c322df43d45ba4a17503a069d6ff6cb42964"
+      },
+      "slab-8/native.gz": {
+        "bytes": 757,
+        "sha256": "b50985bd519c23fd382f7901dbe6e96e752ca6eecea6efc55d869e50cc2a97f4"
+      },
+      "slab-8/outputs/result.json": {
+        "bytes": 986,
+        "sha256": "4a073193f8192a0e0651930fc6fdf11669e019c0f02a2e6e8c757c054ebdb42c"
+      },
+      "slab-8/outputs/stderr.txt": {
+        "bytes": 50,
+        "sha256": "93503411df370532d0b4d53adb07577c3b06afd77e0b0505b4362128b71e982e"
+      },
+      "slab-8/result.json": {
+        "bytes": 551,
+        "sha256": "505d69c4c5927673db781362e3e2a31792e4f2ba07ce5d999fa817559abe4d72"
+      },
+      "slab-8/staged/case.json": {
+        "bytes": 406,
+        "sha256": "133c9ce7ad38f4eaccb2848f4e4a6646f22e45959f54d20e44062f7264235c19"
+      },
+      "slab-8/terminal.json": {
+        "bytes": 207,
+        "sha256": "c4909c6d3f9103664be8cded6b04114c75bd90f7693cdaaff80b045234447c69"
+      },
+      "slab-8/verified-start.json": {
+        "bytes": 334,
+        "sha256": "86cb002c641e6afe77e0d3759dcd988f17728bbbbd1e7f00c416fa2e843768f5"
+      }
+    },
+    "sha256": "2f99b9a1786a5fa3797b30ff6d85c91f556511bc55e0c2e2d7ad07333785f587"
+  },
+  "cases": {
+    "slab-16": {
+      "accepted_macro_steps": 1,
+      "case": {
+        "args": [
+          "16",
+          "2"
+        ],
+        "binary": "15998ef74715c0ed4ae6ea84eea63b178e8dbb9a2a7cec2104dfb9912ef2fac4",
+        "build": "9f2e83a8-986f-414f-848d-e28ad0ab97cb",
+        "memory": "4Gi",
+        "program": "m2c-midpoint-slab",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 4020,
+        "source": "363d7a0280466aaf0be2e973db9a16afa782d2b1",
+        "steps": 16,
+        "threads": 2
+      },
+      "failure": "ResourceLimit: materialized event clouds",
+      "native_seconds": 95.76251854002476,
+      "raw_trace": {
+        "bytes": 14515,
+        "sha256": "4c59d4dd4340de338593180a4488505d62bf381975baa60b3a3f5eaec62ccca4"
+      },
+      "returncode": 1,
+      "workflow": {
+        "inputs": "a3b469be82501361039da1d0bec41dc3a13e581505a2467761aed7a187695fa3",
+        "outputs": {
+          "result.json": {
+            "bytes": 988,
+            "sha256": "15311821c46a84071b70f0d8ae8e8858467d218568b61d5f435e42117a69b7af"
+          },
+          "stderr.txt": {
+            "bytes": 50,
+            "sha256": "93503411df370532d0b4d53adb07577c3b06afd77e0b0505b4362128b71e982e"
+          }
+        },
+        "spec": "ff921086fbf54d3c7525c85dfc7bcd5481b24c881de9768572cdac4ec8ff5caa",
+        "uuid": "c3000341-69c8-40fa-805f-58ae502aa5d4",
+        "workflow": "openmhd-c02-midpoint-order-16-0775b166aafb.1"
+      }
+    },
+    "slab-2": {
+      "accepted_macro_steps": 1,
+      "case": {
+        "args": [
+          "2",
+          "2"
+        ],
+        "binary": "15998ef74715c0ed4ae6ea84eea63b178e8dbb9a2a7cec2104dfb9912ef2fac4",
+        "build": "9f2e83a8-986f-414f-848d-e28ad0ab97cb",
+        "memory": "4Gi",
+        "program": "m2c-midpoint-slab",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 660,
+        "source": "363d7a0280466aaf0be2e973db9a16afa782d2b1",
+        "steps": 2,
+        "threads": 2
+      },
+      "failure": "ResourceLimit: materialized event clouds",
+      "native_seconds": 98.7836989001371,
+      "raw_trace": {
+        "bytes": 14514,
+        "sha256": "f4b127a20239c060d372c5445ba52f0ddb9bdfc2701951023ea9771d480706da"
+      },
+      "returncode": 1,
+      "workflow": {
+        "inputs": "48f53bc5cf1dfc4f2aafba1167a28ae4a6f2d620e35345736ff8b3954c7e1fff",
+        "outputs": {
+          "result.json": {
+            "bytes": 984,
+            "sha256": "c3c68e939b8fa110b03d5830d3244f47f531ce30dba8e5700b3321759f4da7ab"
+          },
+          "stderr.txt": {
+            "bytes": 50,
+            "sha256": "93503411df370532d0b4d53adb07577c3b06afd77e0b0505b4362128b71e982e"
+          }
+        },
+        "spec": "fd11243f566db29ee20aef4310f978352d8380e21828bba12f0da94d017d5ba3",
+        "uuid": "7425f28f-6ed0-4c68-9297-392833827935",
+        "workflow": "openmhd-c02-midpoint-order-2-6fa3373459bf.1"
+      }
+    },
+    "slab-4": {
+      "accepted_macro_steps": 1,
+      "case": {
+        "args": [
+          "4",
+          "2"
+        ],
+        "binary": "15998ef74715c0ed4ae6ea84eea63b178e8dbb9a2a7cec2104dfb9912ef2fac4",
+        "build": "9f2e83a8-986f-414f-848d-e28ad0ab97cb",
+        "memory": "4Gi",
+        "program": "m2c-midpoint-slab",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 1140,
+        "source": "363d7a0280466aaf0be2e973db9a16afa782d2b1",
+        "steps": 4,
+        "threads": 2
+      },
+      "failure": "ResourceLimit: materialized event clouds",
+      "native_seconds": 100.2985524898395,
+      "raw_trace": {
+        "bytes": 14514,
+        "sha256": "a2bf74a1edafbd38259455ef3d782bcae22ead433fba098fcf50e589d7114dd8"
+      },
+      "returncode": 1,
+      "workflow": {
+        "inputs": "c7953e4dbb9fc4f1eb8c3e063f7ba937e6282e2501c06264e66f92a3ac142865",
+        "outputs": {
+          "result.json": {
+            "bytes": 986,
+            "sha256": "44b99c7f60e50559469270366a34477ff6c696c1d38d49fe4de50d26b4dc81cb"
+          },
+          "stderr.txt": {
+            "bytes": 50,
+            "sha256": "93503411df370532d0b4d53adb07577c3b06afd77e0b0505b4362128b71e982e"
+          }
+        },
+        "spec": "dd459e7993e0937e74196596f24f54c367120b2233ad0228870cda55c576bd98",
+        "uuid": "49c4194a-33ec-4801-b77d-ae762f3624a1",
+        "workflow": "openmhd-c02-midpoint-order-4-cc14c1ddc49a.1"
+      }
+    },
+    "slab-8": {
+      "accepted_macro_steps": 1,
+      "case": {
+        "args": [
+          "8",
+          "2"
+        ],
+        "binary": "15998ef74715c0ed4ae6ea84eea63b178e8dbb9a2a7cec2104dfb9912ef2fac4",
+        "build": "9f2e83a8-986f-414f-848d-e28ad0ab97cb",
+        "memory": "4Gi",
+        "program": "m2c-midpoint-slab",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 2100,
+        "source": "363d7a0280466aaf0be2e973db9a16afa782d2b1",
+        "steps": 8,
+        "threads": 2
+      },
+      "failure": "ResourceLimit: materialized event clouds",
+      "native_seconds": 103.6241819919087,
+      "raw_trace": {
+        "bytes": 14514,
+        "sha256": "013c3128809bbb3b4433bb2259aaae494790e3eb3dc26d2a9a267e20cb2b880e"
+      },
+      "returncode": 1,
+      "workflow": {
+        "inputs": "42518b1b2f68d177d508f5f8c548458eb65e715c7a52dbfce45ecbf4204de23a",
+        "outputs": {
+          "result.json": {
+            "bytes": 986,
+            "sha256": "4a073193f8192a0e0651930fc6fdf11669e019c0f02a2e6e8c757c054ebdb42c"
+          },
+          "stderr.txt": {
+            "bytes": 50,
+            "sha256": "93503411df370532d0b4d53adb07577c3b06afd77e0b0505b4362128b71e982e"
+          }
+        },
+        "spec": "3ed7bfd1d726049fd6bade8f8620710974a179fcc4692887406f73e100645c4e",
+        "uuid": "1f82ff3f-d8ca-4151-9f21-0cac235d748d",
+        "workflow": "openmhd-c02-midpoint-order-8-133c9ce7ad38.1"
+      }
+    }
+  },
+  "passed": false,
+  "pilot": {
+    "inputs": "61e42504ec75af6fe51cab56616b671b403857ce00b51ba94a0bf34d27ec56a2",
+    "outputs": {
+      "review-exit.txt": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "review.json": {
+        "bytes": 820,
+        "sha256": "d46bb195b6c5532f53e288eac58ff566514e3ad01fbf6055a2ced33eeefd856b"
+      }
+    },
+    "spec": "5d01545623a41ddaa0d3940361ade1765fa61d112f7053cec90c938ff613e77a",
+    "uuid": "956b8d8b-ea3d-4f90-887c-ef5a26195c6c",
+    "workflow": "openmhd-c02-midpoint-order-pilot-af22ecff303b.1"
+  },
+  "scope": "manufactured_slab_temporal_ladder",
+  "temporal_order_measured": false,
+  "whole_M2c": false
+}

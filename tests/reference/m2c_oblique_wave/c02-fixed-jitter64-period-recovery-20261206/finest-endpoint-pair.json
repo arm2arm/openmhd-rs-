@@ -1,0 +1,383 @@
+{
+  "archive": {
+    "bytes": 7225,
+    "sha256": "0de81bd730f61550f760ff09950f27c57d3e01f6c210cff110c6688acc23f98c"
+  },
+  "files": {
+    "dispatch.json": {
+      "bytes": 260,
+      "sha256": "91b5f2ece7d8cd0627e78c99e2d9534cfa5747ad12523bacb0ac4a12d5ca3fe3"
+    },
+    "preflight.json": {
+      "bytes": 3694,
+      "sha256": "92714e5d3a0e67382fc5abd4a55bf21e0a50f3be96466269778b0320acc7a7d0"
+    },
+    "receipts/review.stored.sbatch": {
+      "bytes": 326,
+      "sha256": "ceea77010818c3657b1751b2d977e9af0dba87946e9ff0bb00f0c479a89c3ecc"
+    },
+    "review.py": {
+      "bytes": 10511,
+      "sha256": "d092a6b14a34d5926b4863694b13c8d5fa49c4b106ac711137a7e7a86f05c3d6"
+    },
+    "review.sbatch": {
+      "bytes": 326,
+      "sha256": "ceea77010818c3657b1751b2d977e9af0dba87946e9ff0bb00f0c479a89c3ecc"
+    },
+    "selection.json": {
+      "bytes": 537,
+      "sha256": "5ad80632acc25d22a469a0a5b17e1e9488d809126a4de755b543df2d39cf7e56"
+    },
+    "slurm-920.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "slurm-920.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stage.sha256": {
+      "bytes": 1555,
+      "sha256": "fa6f4067566141aa754f95ba5a4cfb63c60179da7d1bb539c93b264d31cb4993"
+    },
+    "verification.json": {
+      "bytes": 5655,
+      "sha256": "396b842bf2eb16756848b0b601597cf067004c7837c06a69ea58072f3c206a98"
+    }
+  },
+  "job": "920",
+  "metadata_preflight": {
+    "science_executed": false,
+    "source": {
+      "bytes": 1555,
+      "sha256": "fa6f4067566141aa754f95ba5a4cfb63c60179da7d1bb539c93b264d31cb4993"
+    },
+    "verification": {
+      "standing": {
+        "case": {
+          "args": [
+            "evolve-compact-cell-averages-residual-correction-v1",
+            "standing",
+            "catalog.txt",
+            "8",
+            "1024"
+          ],
+          "binary": "ec0e085336fedf877527ac115f221b9359ebc3c43b7668f3b57eb328dfdcfd81",
+          "build": "1ebe1460-597a-4f2e-a053-95443b5376f9",
+          "cap_count": 1024,
+          "catalog_receipt_sha256": "a5f1423b70773096e994b220c08c89037ce007a7326f690304646d872a16047c",
+          "catalog_sha256": "c55bf3ab5e1a267a7695cdbbf6e58f65e198e101f5d8c2a74a15ec78986a6cfa",
+          "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+          "memory": "32Gi",
+          "mesh": "jitter",
+          "motion": "fixed",
+          "n": 64,
+          "program": "m2c-alfven",
+          "runner": "0a0cd2c4d893aa4a9628ac3a3fa12fe4270f24fe1c62f8cf4fceae30224422ce",
+          "seconds": 43200,
+          "segment_runner": "de0297b47347cfa9a944080990d14e10e48083836690923d561b9409f06510f8",
+          "source": "3e9aef0483bfe04384c9d5b296239eec4a0e06c4",
+          "threads": 8,
+          "wave": "standing"
+        },
+        "initial_gas": [
+          0.9999999999999913,
+          0.2672612419124315,
+          0.5345224838248446,
+          0.8017837257372723,
+          1.1599999999999908
+        ],
+        "marker": {
+          "digest": "87d75527457c61f00b5dda9c3bb4d96f8eac89ee45262fb7f706b0d8aa3332a4",
+          "finished": true,
+          "first": 845,
+          "last": 1025,
+          "parent": "6f68a26064493ef91a03a9e0f696ddaec8311dd99b62afb494ba440e26291a70",
+          "size": 41943591,
+          "time": 0.2672612419124244
+        },
+        "verified": {
+          "bytes": 2327,
+          "sha256": "ec3e2ecfccbf65480821f6fcc49796fccaf779d83e26e145c29d63d671b420b4"
+        }
+      },
+      "travelling": {
+        "case": {
+          "args": [
+            "evolve-compact-cell-averages-residual-correction-v1",
+            "travelling",
+            "catalog.txt",
+            "8",
+            "1024"
+          ],
+          "binary": "ec0e085336fedf877527ac115f221b9359ebc3c43b7668f3b57eb328dfdcfd81",
+          "build": "1ebe1460-597a-4f2e-a053-95443b5376f9",
+          "cap_count": 1024,
+          "catalog_receipt_sha256": "a5f1423b70773096e994b220c08c89037ce007a7326f690304646d872a16047c",
+          "catalog_sha256": "c55bf3ab5e1a267a7695cdbbf6e58f65e198e101f5d8c2a74a15ec78986a6cfa",
+          "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+          "memory": "32Gi",
+          "mesh": "jitter",
+          "motion": "fixed",
+          "n": 64,
+          "program": "m2c-alfven",
+          "runner": "0a0cd2c4d893aa4a9628ac3a3fa12fe4270f24fe1c62f8cf4fceae30224422ce",
+          "seconds": 43200,
+          "segment_runner": "de0297b47347cfa9a944080990d14e10e48083836690923d561b9409f06510f8",
+          "source": "3e9aef0483bfe04384c9d5b296239eec4a0e06c4",
+          "threads": 8,
+          "wave": "travelling"
+        },
+        "initial_gas": [
+          0.9999999999999913,
+          -1.591617921282683e-18,
+          -2.890764630301317e-18,
+          2.449063418087801e-18,
+          0.6600000000000221
+        ],
+        "marker": {
+          "digest": "7b44dd5351bac412f845e845e219e3fc8c6875928deb26ffbd69be26262dbe03",
+          "finished": true,
+          "first": 839,
+          "last": 1025,
+          "parent": "e2e22aa9dd4ee93f722ce50351f3267442ac60d1567da4300ae758c4147ea095",
+          "size": 41943591,
+          "time": 0.2672612419124244
+        },
+        "verified": {
+          "bytes": 2330,
+          "sha256": "becc0554cddbd13262904e3661c7988d7b7c89aaef625fabb1bd414a090dacad"
+        }
+      }
+    }
+  },
+  "plan": {
+    "job": "920",
+    "preflight": {
+      "bytes": 3694,
+      "sha256": "92714e5d3a0e67382fc5abd4a55bf21e0a50f3be96466269778b0320acc7a7d0"
+    },
+    "source": {
+      "bytes": 1555,
+      "sha256": "fa6f4067566141aa754f95ba5a4cfb63c60179da7d1bb539c93b264d31cb4993"
+    }
+  },
+  "related": {
+    "finest_endpoints": "920",
+    "finest_initial_and_clocks": "936",
+    "finest_period_join": "937",
+    "spatial_ladders_reduction": "938"
+  },
+  "result": {
+    "full_period_reviewed": false,
+    "job": "920",
+    "native_executed": false,
+    "schema": "m2c-c02-jitter64-independent-endpoint-pair-v1",
+    "seconds": 4719.586809508997,
+    "shared_geometry": true,
+    "waves": {
+      "standing": {
+        "case": {
+          "args": [
+            "evolve-compact-cell-averages-residual-correction-v1",
+            "standing",
+            "catalog.txt",
+            "8",
+            "1024"
+          ],
+          "binary": "ec0e085336fedf877527ac115f221b9359ebc3c43b7668f3b57eb328dfdcfd81",
+          "build": "1ebe1460-597a-4f2e-a053-95443b5376f9",
+          "cap_count": 1024,
+          "catalog_receipt_sha256": "a5f1423b70773096e994b220c08c89037ce007a7326f690304646d872a16047c",
+          "catalog_sha256": "c55bf3ab5e1a267a7695cdbbf6e58f65e198e101f5d8c2a74a15ec78986a6cfa",
+          "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+          "memory": "32Gi",
+          "mesh": "jitter",
+          "motion": "fixed",
+          "n": 64,
+          "program": "m2c-alfven",
+          "runner": "0a0cd2c4d893aa4a9628ac3a3fa12fe4270f24fe1c62f8cf4fceae30224422ce",
+          "seconds": 43200,
+          "segment_runner": "de0297b47347cfa9a944080990d14e10e48083836690923d561b9409f06510f8",
+          "source": "3e9aef0483bfe04384c9d5b296239eec4a0e06c4",
+          "threads": 8,
+          "wave": "standing"
+        },
+        "endpoint": {
+          "A_L1": 4.1757658740435464e-05,
+          "B_L1_over_amplitude": 0.011636645343226334,
+          "cells": 262144,
+          "divergence_rms": {
+            "cell_ls": 0.030917459297430658,
+            "face_limited": 0.05166348218162505,
+            "face_mean": 0.08577886387299548
+          },
+          "faces": 2070686,
+          "gas": [
+            1.0,
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732,
+            1.16
+          ],
+          "gas_budget": 8.659739592076297e-15,
+          "minimum_density": 0.9972632475815968,
+          "minimum_pressure": 0.09895151832652291,
+          "scaled_mean_drift": 0.0,
+          "step": 1025,
+          "time": 0.2672612419124244,
+          "volume": 1.0,
+          "volume_mean_B": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ]
+        },
+        "l1_within_two_percent": true,
+        "native": {
+          "bytes": 2327,
+          "sha256": "ec3e2ecfccbf65480821f6fcc49796fccaf779d83e26e145c29d63d671b420b4"
+        },
+        "native_job": "796",
+        "physical_checks": {
+          "budget": true,
+          "gcl": true,
+          "mean_field": true,
+          "positive": true,
+          "projection": true,
+          "reconstruction": true
+        },
+        "segment_extrema": {
+          "gas_budget": 6.163651964298331e-14,
+          "gcl": 0.0,
+          "mean_field": 3.901127731481905e-14,
+          "minimum_density": 0.9966145245563801,
+          "minimum_pressure": 0.09890634298023823,
+          "quadratic_face_fallbacks": 0,
+          "solve_residual": 8.32164477058001e-12
+        }
+      },
+      "travelling": {
+        "case": {
+          "args": [
+            "evolve-compact-cell-averages-residual-correction-v1",
+            "travelling",
+            "catalog.txt",
+            "8",
+            "1024"
+          ],
+          "binary": "ec0e085336fedf877527ac115f221b9359ebc3c43b7668f3b57eb328dfdcfd81",
+          "build": "1ebe1460-597a-4f2e-a053-95443b5376f9",
+          "cap_count": 1024,
+          "catalog_receipt_sha256": "a5f1423b70773096e994b220c08c89037ce007a7326f690304646d872a16047c",
+          "catalog_sha256": "c55bf3ab5e1a267a7695cdbbf6e58f65e198e101f5d8c2a74a15ec78986a6cfa",
+          "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+          "memory": "32Gi",
+          "mesh": "jitter",
+          "motion": "fixed",
+          "n": 64,
+          "program": "m2c-alfven",
+          "runner": "0a0cd2c4d893aa4a9628ac3a3fa12fe4270f24fe1c62f8cf4fceae30224422ce",
+          "seconds": 43200,
+          "segment_runner": "de0297b47347cfa9a944080990d14e10e48083836690923d561b9409f06510f8",
+          "source": "3e9aef0483bfe04384c9d5b296239eec4a0e06c4",
+          "threads": 8,
+          "wave": "travelling"
+        },
+        "endpoint": {
+          "A_L1": 8.426198340417146e-05,
+          "B_L1_over_amplitude": 0.017186238190543445,
+          "cells": 262144,
+          "divergence_rms": {
+            "cell_ls": 0.030033142148152864,
+            "face_limited": 0.051887034942216394,
+            "face_mean": 0.08482528168711409
+          },
+          "faces": 2070686,
+          "gas": [
+            1.0,
+            -1.816235289592796e-18,
+            -2.6993955817351552e-18,
+            2.4435271866761356e-18,
+            0.66
+          ],
+          "gas_budget": 3.347490634854526e-14,
+          "minimum_density": 0.9916221041442344,
+          "minimum_pressure": 0.09861799349722386,
+          "scaled_mean_drift": 0.0,
+          "step": 1025,
+          "time": 0.2672612419124244,
+          "volume": 1.0,
+          "volume_mean_B": [
+            0.2672612419124244,
+            0.5345224838248488,
+            0.8017837257372732
+          ]
+        },
+        "l1_within_two_percent": true,
+        "native": {
+          "bytes": 2330,
+          "sha256": "becc0554cddbd13262904e3661c7988d7b7c89aaef625fabb1bd414a090dacad"
+        },
+        "native_job": "803",
+        "physical_checks": {
+          "budget": true,
+          "gcl": true,
+          "mean_field": true,
+          "positive": true,
+          "projection": true,
+          "reconstruction": true
+        },
+        "segment_extrema": {
+          "gas_budget": 7.250092782021613e-14,
+          "gcl": 0.0,
+          "mean_field": 3.730039209751698e-14,
+          "minimum_density": 0.9914268435441794,
+          "minimum_pressure": 0.09851198298071619,
+          "quadratic_face_fallbacks": 0,
+          "solve_residual": 8.158310021061758e-12
+        }
+      }
+    }
+  },
+  "schema": "m2c-c02-fixed-jitter64-endpoint-pair-evidence-v1",
+  "source_members": [
+    "50872de59a96031690647931c4fb61f8c1e03eb6a4aeb38fc49c4fc8fb6441a6  recovery_support.py",
+    "d092a6b14a34d5926b4863694b13c8d5fa49c4b106ac711137a7e7a86f05c3d6  review.py",
+    "ceea77010818c3657b1751b2d977e9af0dba87946e9ff0bb00f0c479a89c3ecc  review.sbatch",
+    "5ad80632acc25d22a469a0a5b17e1e9488d809126a4de755b543df2d39cf7e56  selection.json",
+    "65035c22ce058bed65fe2606dc4c1c0da101611e9454110b19be787064efa1ad  source/evolution_inputs.py",
+    "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8  source/fourier_cell.py",
+    "b9dcc0e58efbe21879d28d47368a613395f58388d3a4d55bba328c5e8179b2a9  source/galaxy_geometry3_general_bridge.py",
+    "06fe8035a84056bb3bcea4fdfff368c1e133607727e2904a3e0d71b209fc2ce7  source/galaxy_geometry3_general_reference.py",
+    "2b9f55d5ed72a08a90c3445fcd62b7702598174e04603e7ecd0d672c387df2df  source/galaxy_geometry3_reference.py",
+    "b1669fa884ddf9cc993fd4377619a5535824b625e3b06ee1678787ed83501235  source/initial_geometry.py",
+    "e44b15c9740124448dfd874dd77726863b85578f86c7086515fe7f3d7379cd27  source/jitter_geometry.py",
+    "16a2858704a62ce3c62be089b111cf52bd7974bdf52251e7623229d4239a67d2  source/jitter_reference.py",
+    "be3e5454e0251716e999ce2bbcd5e4e0f2a83cfbd1edf00a671c41c175a14752  source/oblique_wave.py",
+    "b7b1bd231d51e3a87fb51cdced4b12ca260c3bbf72a19119a7e06a8202e61e14  source/review_evolution.py",
+    "60e87486acca21a65bf7bf2b7faee7762134c3c17fd84a445bf8e066d81a548d  source/review_initial.py",
+    "f0e71c72273afc08bdc3ba0998ab09bc153bcbd3d0a5c2a3f8f74d13313ea341  source/stitch_residual_segments.py",
+    "b90901ea10fd9ef8ffc518f987629e4744429c9859860a4124093fc9e089ec23  submit.py"
+  ],
+  "source_selection": {
+    "binary": "ec0e085336fedf877527ac115f221b9359ebc3c43b7668f3b57eb328dfdcfd81",
+    "checkpoint_sha256": {
+      "standing": "87d75527457c61f00b5dda9c3bb4d96f8eac89ee45262fb7f706b0d8aa3332a4",
+      "travelling": "7b44dd5351bac412f845e845e219e3fc8c6875928deb26ffbd69be26262dbe03"
+    },
+    "reader_git": "4b6941ab55fe0ae0c273046a32c2ccf2888be258",
+    "stdout_sha256": {
+      "standing": "61d86e5b9cc807c07426ad3c3373f97f031f78df676e6672cc57b5490fbcec6d",
+      "travelling": "fce44e391ef1b4d325c4a2e36dd9683bb24c94094b1204cf2b1b79eb5da26b83"
+    }
+  },
+  "terminal": {
+    "ExitCode": "0:0",
+    "JobId": "920",
+    "JobState": "COMPLETED",
+    "NodeList": "nnew002",
+    "NumCPUs": "8",
+    "RunTime": "01:19:17"
+  }
+}

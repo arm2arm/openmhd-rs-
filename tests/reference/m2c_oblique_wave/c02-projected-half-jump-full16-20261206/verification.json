@@ -1,0 +1,120 @@
+{
+  "archive": {
+    "bytes": 57923,
+    "sha256": "045e20b45a61b6f27cf045136d0e11eafaf916159369e8ef38251b2b245bbea3"
+  },
+  "both_physical_passed": true,
+  "full_spatial_ladder": false,
+  "harmonics": {
+    "archive": {
+      "bytes": 6374,
+      "sha256": "54f3d9b2ec1ffb14e11933e1dd8363e016f556501c7480ba9134bb228adfac5c"
+    },
+    "terminal": [
+      {
+        "ExitCode": "0:0",
+        "JobId": "1234",
+        "JobState": "COMPLETED",
+        "NodeList": "nnew002",
+        "NumCPUs": "1",
+        "RunTime": "00:00:02"
+      },
+      {
+        "ExitCode": "0:0",
+        "JobId": "1235",
+        "JobState": "COMPLETED",
+        "NodeList": "nnew002",
+        "NumCPUs": "1",
+        "RunTime": "00:00:03"
+      }
+    ],
+    "waves": {
+      "standing": {
+        "bytes": 1475,
+        "sha256": "a0c190c28054b9b142c0528341802d4cf1dde1036f365990d2d2677a60c9bc9d"
+      },
+      "travelling": {
+        "bytes": 1471,
+        "sha256": "c03212b3b8f0949ecb2901ae53984e90c1a9e62e17d8e8ab1d7cfbb907e3e204"
+      }
+    }
+  },
+  "original_periods_reused": true,
+  "retained_members": {
+    "original/native-terminal.tar": {
+      "bytes": 102400,
+      "sha256": "1750c189088fa479d28b30d27ce88e8e812f546f62e405c6bf75a7b0454e1811"
+    },
+    "original/original-review-failures.tar": {
+      "bytes": 10240,
+      "sha256": "dfd15d8543c5e02a585db50c6572ebabfaa046558c9abf5d28262d3f23d53682"
+    },
+    "original/original-terminal.txt": {
+      "bytes": 342,
+      "sha256": "8220e9046df12ea16696c15a551d9a31d59e9edf46b86388a4525b9e68023f9a"
+    },
+    "original/release-evidence.tar": {
+      "bytes": 30720,
+      "sha256": "765c0f27dd59c17eea49b86fdb0085995183c4f9da640157a75226e7103b61fb"
+    },
+    "recovered/check_receipts.py": {
+      "bytes": 6505,
+      "sha256": "ad99be85cdf6e90bc0b8590edf0b7861f3528a28101816d63889b56363cbd033"
+    },
+    "recovered/first-recovery-guard.stderr": {
+      "bytes": 898,
+      "sha256": "111526d4ac07871f0d276b2cb05f155b92a1b28a9db010007db5e565a1eeb306"
+    },
+    "recovered/review-evidence.tar": {
+      "bytes": 81920,
+      "sha256": "a64cd60d5ed92b6a1bad2683300905efe50d605226c25c97532201903e141a73"
+    },
+    "recovered/review-terminal.txt": {
+      "bytes": 174,
+      "sha256": "7b96b7f99df8ef7fdfd1764d72b0aba79959a97ab794b26827345a4b7b799f1f"
+    },
+    "recovered/submit.stdout": {
+      "bytes": 277,
+      "sha256": "51edca6933abdb869f4a020e7460098b82043377cac3d6bd35a7605b6e53f736"
+    }
+  },
+  "schema": "m2c-c02-projected-half-jump-full16-v1",
+  "waves": {
+    "standing": {
+      "accepted_steps": 257,
+      "error_reduction": 0.37957496145831404,
+      "first_review": "1224",
+      "half_jump_error": 0.30080129665731226,
+      "magnetic_amplitude_ratio": 0.6772846662874249,
+      "magnetic_phase_radians": -0.06690921987919535,
+      "merged_native_sha256": "408db8b6cc815e618f1eb13d83ec770e06f1cc198d9255159fb83ed22d3d465e",
+      "native_jobs": [
+        "1211",
+        "1223"
+      ],
+      "original_error": 0.48483100773035875,
+      "period_sha256": "6f48d73c9ca89ed17cdeeeff40e66ba3b06e9a05bd91fdaa15f4eec05244cdec",
+      "physical_passed": true,
+      "review": "1230",
+      "review_sha256": "ff6022aa2a7e8a7ba63f73acac3d0a8fd4187c85756fedc141bc30b9c88b6a9b"
+    },
+    "travelling": {
+      "accepted_steps": 257,
+      "error_reduction": 0.3223880788730096,
+      "first_review": "1226",
+      "half_jump_error": 0.4384394045101584,
+      "magnetic_amplitude_ratio": 0.5396020656196875,
+      "magnetic_phase_radians": -0.1813036783196769,
+      "merged_native_sha256": "77b1ac77a2334f59afb0a5b5577f684203ac575810b2e646d1fe9fe28a057b5b",
+      "native_jobs": [
+        "1212",
+        "1225"
+      ],
+      "original_error": 0.6470361439051351,
+      "period_sha256": "83914f57409fc6e4411c4ce3754f6b28509c26272a841642afd90b687b22efe7",
+      "physical_passed": true,
+      "review": "1231",
+      "review_sha256": "e8bbecaa0feef1184a9cf72faaa1e7e966b4566c34946d24c35ccc36dcfdebe4"
+    }
+  }
+}

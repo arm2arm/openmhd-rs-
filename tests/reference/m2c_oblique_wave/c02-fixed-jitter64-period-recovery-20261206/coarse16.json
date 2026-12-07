@@ -1,0 +1,93 @@
+{
+  "archive": {
+    "bytes": 5109,
+    "sha256": "d53207e43a2df8dfc4ecdbb222bf6f2e97ef09789b3b5d9fdf4f25950f65eec4"
+  },
+  "inputs": {
+    "bytes": 4175,
+    "sha256": "652801d41f8dfe4303e7a1d562253b3940e0b42d1c2deed698d3bcd6dbe578b8"
+  },
+  "native_array": "927",
+  "native_binary": "ec0e085336fedf877527ac115f221b9359ebc3c43b7668f3b57eb328dfdcfd81",
+  "original_campaign": {
+    "bytes": 6343,
+    "sha256": "50a17c289f1554c61e2455a74fd2f42a7ee2e24dd502a3707bc33b729f10c601"
+  },
+  "recorded_utc": "2026-12-06T13:22:49.627792+00:00",
+  "schema": "m2c-c02-fixed-jitter-common-binary-16-cubed-v1",
+  "waves": {
+    "standing": {
+      "B_L1_over_amplitude": 0.35490833536341165,
+      "accepted_steps": 257,
+      "checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "native": "934",
+      "native_checkpoint": {
+        "bytes": 655911,
+        "sha256": "5a624c0546ea9e5f4ee6d7f00c00a4ad48c2f909b5f476b16907ba401816309f"
+      },
+      "native_seconds": 417.08123687400075,
+      "native_stdout": {
+        "bytes": 51857577,
+        "sha256": "3982e276e05dfa999afeff83d6bd9f2c881d4b2b6d8a229bf05aab46ff4e12a4"
+      },
+      "physical_extrema": {
+        "gas_budget": 6.508203937457801e-15,
+        "gcl": 0.0,
+        "mean_field": 5.482817479376307e-15,
+        "minimum_density": 0.9786549542210629,
+        "minimum_pressure": 0.09200947006146355,
+        "quadratic_face_fallbacks": 0,
+        "solve_residual": 8.945534077947009e-12
+      },
+      "report": {
+        "bytes": 4959,
+        "sha256": "1bc6ce9bc080ef6910f2234e7b46de296fc6d889d408e35fd3456fca1049448e"
+      },
+      "review": "928"
+    },
+    "travelling": {
+      "B_L1_over_amplitude": 0.6794088174505689,
+      "accepted_steps": 257,
+      "checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "native": "927",
+      "native_checkpoint": {
+        "bytes": 655911,
+        "sha256": "3618d3fa4a59b01f8f2563071f9da3b0a734bfaf41e65b90f9e2b4a97f94f3df"
+      },
+      "native_seconds": 513.4455047099982,
+      "native_stdout": {
+        "bytes": 51858385,
+        "sha256": "2e487ddf032efb41ad08b7bf84650defc5276316cf23b1ee7fa34d1461c4fcd6"
+      },
+      "physical_extrema": {
+        "gas_budget": 6.896840001459303e-15,
+        "gcl": 0.0,
+        "mean_field": 5.35529592267226e-15,
+        "minimum_density": 0.9777414934501464,
+        "minimum_pressure": 0.09273504204968694,
+        "quadratic_face_fallbacks": 0,
+        "solve_residual": 9.97028890412794e-12
+      },
+      "report": {
+        "bytes": 5006,
+        "sha256": "d888a9099f8652c6796f940a7f67325c787d70687251c1619715ab148a0f952f"
+      },
+      "review": "929"
+    }
+  },
+  "whole_C02": false
+}

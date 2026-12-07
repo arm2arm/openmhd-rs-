@@ -1,0 +1,265 @@
+{
+  "baseline_archive": {
+    "bytes": 3139935,
+    "commit": "1b24f9a1dd843f6307caa5be2a7a38327c289cf8",
+    "path": "tests/reference/m2c_oblique_wave/c02-mesh-scaled-jitter-rate-screen-20261206/native-rates.tar.gz",
+    "sha256": "25f8bdf9ec603fa17a872eaaf326fc617e9b3b49126e3f848ab6094a19f104de"
+  },
+  "baseline_binary_sha256": "fb142be2592da37a2ebc2921b1b77c2cb3fd57319da880b584fc34d48894532e",
+  "baseline_source_commit": "d5bb608ecdf5932a59c6d321d28a10a6a6b28da5",
+  "case": {
+    "mesh": "jitter",
+    "n": 16,
+    "wave": "standing"
+  },
+  "checks": {
+    "earlier_setup_attempt": {
+      "reason": "system Rust selected without its offline crate cache",
+      "returncode": 101
+    },
+    "example_release_build": 0,
+    "example_strict_clippy": 0,
+    "final_build_stdout": {
+      "bytes": 575,
+      "sha256": "a295e923de70120f4f6573699318da3a356a26510931a3aa4e17fcf58a12cf9d"
+    },
+    "unit_test": "moving3::tests::supplied_magnetic_target_preserves_material_pressure_and_the_accepted_state",
+    "unit_test_passed": 1,
+    "workspace_fmt": 0
+  },
+  "executable_sha256": "91db43bb3402ebf79be1610ca888a952f72202b58098b81c0e4596f381c8fd26",
+  "full_period_evaluated": false,
+  "observations": {
+    "run_targets.py": {
+      "bytes": 3112,
+      "sha256": "38f5c879424090879bd9c679dbac594a089b8504cfdf25323135e565868c5719"
+    },
+    "target-observations.tar.gz": {
+      "bytes": 1218760,
+      "sha256": "1cc2e6e71fd4574d263e3d26cc2a5f429934d031eaffffbca34dc6a6abba3c83"
+    }
+  },
+  "results": {
+    "fixed": {
+      "baseline_receipt": {
+        "profile": "compact-cell-averages-residual-correction-v1",
+        "returncode": 0,
+        "seconds": 37.423302176001016,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 1708198,
+          "sha256": "fd6cc670d21c47f1ee3108798974f04e82cb7af606899483d9bfee35d8a06915"
+        },
+        "timed_out": false
+      },
+      "catalog_origin": {
+        "catalog": {
+          "bytes": 458823,
+          "sha256": "dde5d9c5bb4bebb967e1b34d436a5457bd952a2a5bf86b5e9345d1c01f609313"
+        },
+        "initial": {
+          "bytes": 5787866,
+          "sha256": "134edd3af20cc2c4eaa8204e9b5bff23d86d7a568c5a63761705a897e6b7ed8d"
+        },
+        "original_native": {
+          "bytes": 12005985,
+          "sha256": "4740adee235f5ea4bf1c0e6a9281ccba44d8472e0fd1d8995a8734f80ecf3899"
+        },
+        "original_native_workflow": "5f598305-9146-4efa-8fe9-13e291bbfe84",
+        "review": {
+          "bytes": 3085,
+          "sha256": "1b7130c58d8c5cb97cdfcf6e50e114f6503ffc1be29e340ba66d9f879ed40459"
+        },
+        "verification": {
+          "bytes": 19233,
+          "sha256": "345af88c63a2731c6832a608ec9099368efe72540fc840b87e55c28f69d36f84"
+        }
+      },
+      "measurement": {
+        "cells": 4096,
+        "comparison_sha256": "3afcb25df3dc98411325ec05c8226bc4b3f1fbfd2ad074749512a74046a59146",
+        "face_fallbacks": {
+          "analytic": 0,
+          "stored": 0
+        },
+        "full_period_evaluated": false,
+        "ideal_phase_rate": 0.0,
+        "initial_field_l1_over_amplitude": 0.345536857714631,
+        "max_pressure_difference": 3.0531133177191805e-16,
+        "motion": "fixed",
+        "previous_sha256": "fd6cc670d21c47f1ee3108798974f04e82cb7af606899483d9bfee35d8a06915",
+        "rates": {
+          "analytic": {
+            "amplitude_rate": -0.2547309460674275,
+            "phase_rate": -0.0003287091912186441,
+            "phase_rate_error": -0.0003287091912186441,
+            "residual_rate_rms": 0.6567523003203526
+          },
+          "stored": {
+            "amplitude_rate": 0.79964027400679,
+            "phase_rate": 8.531716451262207,
+            "phase_rate_error": 8.531716451262207,
+            "residual_rate_rms": 2.1824479829309724
+          }
+        },
+        "reference": "analytic-cell-mean-transverse-field",
+        "stored_target_max_baseline_difference": 1.1102230246251565e-16,
+        "stored_target_words_differing_from_baseline": 3478
+      },
+      "receipt": {
+        "arguments": [
+          "target/release/examples/m2c-alfven",
+          "induction-target-analytic-field-v1",
+          "standing",
+          "matched-inputs/fixed/catalog.txt",
+          "2"
+        ],
+        "catalog": {
+          "bytes": 458823,
+          "sha256": "dde5d9c5bb4bebb967e1b34d436a5457bd952a2a5bf86b5e9345d1c01f609313"
+        },
+        "motion": "fixed",
+        "program": {
+          "bytes": 6535736,
+          "sha256": "91db43bb3402ebf79be1610ca888a952f72202b58098b81c0e4596f381c8fd26"
+        },
+        "returncode": 0,
+        "seconds": 36.671094620018266,
+        "source_commit": "39f658d7483a69d6a9390a639aa24838a83e5d5e",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 1298531,
+          "sha256": "3afcb25df3dc98411325ec05c8226bc4b3f1fbfd2ad074749512a74046a59146"
+        },
+        "threads": 2,
+        "timed_out": false,
+        "timeout_seconds": 115
+      }
+    },
+    "rigid": {
+      "baseline_receipt": {
+        "profile": "compact-cell-averages-residual-correction-v1",
+        "returncode": 0,
+        "seconds": 37.47461682895664,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 1708198,
+          "sha256": "7681609fc5bb5021e3486fccba4a8e59231efc574cac40e52674456e1ea9a757"
+        },
+        "timed_out": false
+      },
+      "catalog_origin": {
+        "catalog": {
+          "bytes": 471111,
+          "sha256": "f60e2403dcb1d96c8e6b06e486fdc817050575ce39c787d58c398da55b12f805"
+        },
+        "initial": {
+          "bytes": 5787866,
+          "sha256": "134edd3af20cc2c4eaa8204e9b5bff23d86d7a568c5a63761705a897e6b7ed8d"
+        },
+        "original_native": {
+          "bytes": 5797630,
+          "sha256": "3f3308203de360ff3385b11446f6d2d6917ce8de5b3585d6aae4db7f30eb0a52"
+        },
+        "original_native_workflow": "7bceab24-af12-4904-90d0-2d0a681a41bf",
+        "review": {
+          "bytes": 12971,
+          "sha256": "d6c29ca75f72ae272c8c2625ff24594a7d1ec541a475c7d6b94605a63e223aa7"
+        },
+        "verification": {
+          "bytes": 35658,
+          "sha256": "12285e643b7b60d72d56547f051cd03ddda47db0cb069cec094ca90abdfc2995"
+        }
+      },
+      "measurement": {
+        "cells": 4096,
+        "comparison_sha256": "e1e1de70f0d4f03c08f4332388959af03563ea05c90ecd430315574b571754bd",
+        "face_fallbacks": {
+          "analytic": 0,
+          "stored": 0
+        },
+        "full_period_evaluated": false,
+        "ideal_phase_rate": 9.42477796076938,
+        "initial_field_l1_over_amplitude": 0.345536857714631,
+        "max_pressure_difference": 3.0531133177191805e-16,
+        "motion": "rigid",
+        "previous_sha256": "7681609fc5bb5021e3486fccba4a8e59231efc574cac40e52674456e1ea9a757",
+        "rates": {
+          "analytic": {
+            "amplitude_rate": -2.271041209605128,
+            "phase_rate": 9.171628812379309,
+            "phase_rate_error": -0.2531491483900705,
+            "residual_rate_rms": 1.714437267448961
+          },
+          "stored": {
+            "amplitude_rate": -0.9445907255120125,
+            "phase_rate": 14.314542455382087,
+            "phase_rate_error": 4.889764494612708,
+            "residual_rate_rms": 4.123002421768723
+          }
+        },
+        "reference": "analytic-cell-mean-transverse-field",
+        "stored_target_max_baseline_difference": 2.220446049250313e-16,
+        "stored_target_words_differing_from_baseline": 2136
+      },
+      "receipt": {
+        "arguments": [
+          "target/release/examples/m2c-alfven",
+          "induction-target-analytic-field-v1",
+          "standing",
+          "matched-inputs/rigid/catalog.txt",
+          "2"
+        ],
+        "catalog": {
+          "bytes": 471111,
+          "sha256": "f60e2403dcb1d96c8e6b06e486fdc817050575ce39c787d58c398da55b12f805"
+        },
+        "motion": "rigid",
+        "program": {
+          "bytes": 6535736,
+          "sha256": "91db43bb3402ebf79be1610ca888a952f72202b58098b81c0e4596f381c8fd26"
+        },
+        "returncode": 0,
+        "seconds": 36.7201385020162,
+        "source_commit": "39f658d7483a69d6a9390a639aa24838a83e5d5e",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 1298531,
+          "sha256": "e1e1de70f0d4f03c08f4332388959af03563ea05c90ecd430315574b571754bd"
+        },
+        "threads": 2,
+        "timed_out": false,
+        "timeout_seconds": 115
+      }
+    }
+  },
+  "reviewer": {
+    "bytes": 4519,
+    "sha256": "723c7f5025f0d59db66836c2c19765b2da6f61b6ea4c1e8866b4e3eb2b4c8d79"
+  },
+  "runtime": {
+    "feature": "moving-mesh/large-geometry-budget",
+    "platform": "Newton RL9 x86_64 login node",
+    "release": true,
+    "threads": 2,
+    "toolchain": "Rust 1.85.1"
+  },
+  "schema": "m2c-c02-analytic-field-target-comparison-v1",
+  "source_archive": {
+    "bytes": 649378,
+    "sha256": "14f5a17d2f2acda905efdea2181c7afaccadb8cc040d25d282e0bdaa818ddc90"
+  },
+  "source_commit": "39f658d7483a69d6a9390a639aa24838a83e5d5e"
+}

@@ -75,7 +75,7 @@ fn image_box(lower: Image3, upper: Image3) -> impl Iterator<Item = Image3> {
 
 /// Exact comparison with integer multiples; ceil(x) = -floor(-x).
 /// i128 supplies both sentinel endpoints just beyond the i64 image range.
-fn image_bound(value: &D, width: &D, ceiling: bool) -> Result<i64> {
+pub(crate) fn image_bound(value: &D, width: &D, ceiling: bool) -> Result<i64> {
     let (num, mut lo, mut hi) = if ceiling {
         (value.neg(), -i128::from(i64::MAX), 1 - i128::from(i64::MIN))
     } else {

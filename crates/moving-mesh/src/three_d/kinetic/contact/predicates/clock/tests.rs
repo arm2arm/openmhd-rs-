@@ -378,3 +378,57 @@ fn component_grid_saturates_at_one_tick_and_rejects_unusable_witnesses() {
     assert!("contact".parse::<FaceSampling3>().is_err());
     assert_eq!("contact-refined".parse::<FaceSampling3>().unwrap() as u8, 2);
 }
+
+#[test]
+fn certified_component_adds_nested_guards_and_keeps_a_full_path_witness() {
+    let clock = DyadicClock3::new(0., 1., 1.).unwrap();
+    let left = 100_001;
+    let right = 101_301;
+    let witness = 100_653;
+    let bounds = [
+        [16 * left + 2, 16 * left + 3],
+        [16 * right - 7, 16 * right - 6],
+    ];
+    let mut previous = Vec::new();
+    for (level, gap) in [(8, 32), (9, 16), (10, 8)] {
+        let added = clock.component_knots(level, bounds, 24, witness).unwrap();
+        assert_eq!(added.first().copied(), Some(left as u32));
+        assert_eq!(added.last().copied(), Some(right as u32));
+        assert!(added.binary_search(&witness).is_ok());
+        assert!(added.windows(2).all(|p| p[1] - p[0] <= gap));
+        assert!(previous.iter().all(|k| added.binary_search(k).is_ok()));
+        previous = added;
+    }
+    assert_eq!(
+        clock
+            .component_knots(8, [[0; 2], [1 << 24; 2]], 24, witness)
+            .unwrap(),
+        [witness]
+    );
+    assert!(clock.component_knots(8, bounds, 24, left as u32).is_err());
+}
+
+#[test]
+fn capped_window_resolves_a_roundoff_sized_terminal_tail() {
+    let end = 1.;
+    let start = 0.75;
+    let limit = 0.25 - 2_f64.powi(-40);
+    let short_start = start + limit;
+    assert!(DyadicClock3::new(short_start, end - short_start, 1.).is_err());
+
+    let first = DyadicClock3::capped(start, limit, end, 1.).unwrap();
+    let middle = first.stage(first.ticks()).unwrap();
+    assert_eq!(middle.time_arg, 0.875);
+    assert_eq!(middle.elapsed_arg, 0.125);
+    let second = DyadicClock3::capped(middle.time_arg, limit, end, 1.).unwrap();
+    assert_eq!(second.stage(second.ticks()).unwrap().time_arg, end);
+    assert_eq!(second.stage(second.ticks()).unwrap().elapsed_arg, 0.125);
+    for level in [8, 9, 10] {
+        assert_eq!(first.branch(level, &[]).unwrap().len(), (1 << level) + 1);
+        assert_eq!(second.branch(level, &[]).unwrap().len(), (1 << level) + 1);
+    }
+
+    let ordinary = DyadicClock3::capped(0., limit, end, 1.).unwrap();
+    assert_eq!(ordinary.stage(ordinary.ticks()).unwrap().elapsed_arg, limit);
+    assert!(DyadicClock3::capped(end, limit, end, 1.).is_err());
+}

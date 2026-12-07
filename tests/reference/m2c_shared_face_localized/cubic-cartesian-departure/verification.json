@@ -1,0 +1,1072 @@
+{
+  "build": {
+    "build": {
+      "commands": [
+        {
+          "argv": [
+            "cargo",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "returncode": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "cargo",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--all-features",
+            "--locked",
+            "--offline",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "returncode": 0,
+          "sha256": "e89f21607f92b45ca98d908a1da19be23c999e2f767c184fa165bfe3ae46dd53"
+        },
+        {
+          "argv": [
+            "cargo",
+            "build",
+            "--release",
+            "--locked",
+            "--offline",
+            "-p",
+            "mhd-vector-pot",
+            "--example",
+            "m2c-curl-profiles",
+            "--message-format=json"
+          ],
+          "returncode": 0,
+          "sha256": "75d0781c77c0a56c51211d432ccd6449543f2878748f500b257e5b66979c9434"
+        },
+        {
+          "argv": [
+            "cargo",
+            "test",
+            "--release",
+            "--locked",
+            "--offline",
+            "-p",
+            "mhd-vector-pot",
+            "-p",
+            "moving-mesh",
+            "--lib",
+            "--test",
+            "m2c_shared_motion",
+            "--no-run",
+            "--message-format=json"
+          ],
+          "returncode": 0,
+          "sha256": "b7fda063d9d602b7effcae2535abab82ddc0eb8b3668846a2cc5048197884542"
+        }
+      ],
+      "lock": "e7d0dedfd8348f15bf8e6d182a3fa2b7c857e8377d80900a986047d4de498c26",
+      "programs": {
+        "m2c-curl-profiles": {
+          "bytes": 809464,
+          "compressed_sha256": "b9ab10d089c395cefac1184f7948a76f077ed683dbb9bd1644e5364f00dd0135",
+          "selectors": [],
+          "sha256": "da61c5c15e0955aa0affdd97179d87bf8e25f515570beef2882222c11338342c"
+        },
+        "m2c_shared_motion": {
+          "bytes": 2324992,
+          "compressed_sha256": "853bfb415fb6d0f70e1478c85e14723d44cf608825ffb4b30b7aeddf1bd2403b",
+          "selectors": [
+            "compact_metric_shared_curl_preserves_the_periodic_mean_and_constant_potential",
+            "cubic_cartesian_future_moments_match_rebuilt_faces",
+            "cubic_cartesian_future_stokes_matches_rebuilt_endpoints",
+            "cubic_cartesian_past_moments_match_rebuilt_faces",
+            "cubic_cartesian_past_stokes_matches_rebuilt_endpoints",
+            "cubic_polygon_rate_matches_independent_third_moments",
+            "cubic_stokes_preserves_mean_adjoint_and_epoch",
+            "cubic_stokes_rate_matches_rebuilt_endpoints",
+            "cubic_stokes_rigid_self_images_cancel",
+            "h1024",
+            "h128",
+            "h2048",
+            "h256",
+            "h4096",
+            "h512",
+            "h8192",
+            "metric_curl_from_imported_face_moments_matches_native_metric_geometry",
+            "periodic_mean_adjoint_and_constants",
+            "rigid_self_faces_and_degenerate_nonrigid_vertex"
+          ],
+          "sha256": "b96539828a0f3470f718ecfbe6e7a7e67668fa1e7cb5b3fc2164e51f64119738"
+        },
+        "mhd_vector_pot": {
+          "bytes": 9484872,
+          "compressed_sha256": "6dd968c38fa9ef770c58e288ece7a177ec85c6033d0b073974532b80fcb9177e",
+          "selectors": [
+            "moving3::event::refinement::tests::sums_opposite_face_bin_errors_and_clock_bounds_before_applying_the_gate",
+            "moving3::ledger::tests::large_finite_rates_do_not_overflow_the_zero_crossing_formula",
+            "moving3::ledger::tests::predictor_and_corrector_integrate_the_actual_face_key_union",
+            "moving3::ledger::tests::signed_cancellation_keeps_both_absolute_triangles",
+            "moving3::midpoint::tests::centroid_quarter_law_matches_scalar_reference_and_joint_boost",
+            "moving3::midpoint::tests::midpoint_frozen_path_commits_nonuniform_motion_and_preserves_uniform_mhd",
+            "moving3::midpoint::tests::physical_observer_rejection_preserves_the_accepted_state",
+            "moving3::midpoint::tests::pressure_gradient_changes_midpoint_velocity_without_moving_the_private_cloud",
+            "moving3::projection::tests::moving_screen_matches_independent_face_actions_and_normal_residual",
+            "moving3::projection::tests::screened_curl_parallel_solve_preserves_scatter_and_serial_words",
+            "moving3::stage::compact_donor_tests::one_ring_recovers_all_quadratic_slopes_on_an_asymmetric_product",
+            "moving3::stage::compact_donor_tests::wide_center_keeps_the_compact_jump_in_either_face_orientation",
+            "moving3::tests::low_dissipation_evolution_reuses_the_measured_donor_and_preserves_its_restart",
+            "moving3::tests::metric_cartesian_root_uses_incoming_then_outgoing_curl",
+            "moving3::tests::parallel_coupled_stages_preserve_checkpoint_and_exchange_words",
+            "moving3::tests::quadratic_cell_average_faces_change_the_shared_flux_and_restart_exactly",
+            "moving3::tests::refined_induction_defect_preserves_the_compact_wave_restart",
+            "moving3::tests::stationary_irregular_steps_reuse_geometry_and_match_rebuilt_wave_bytes",
+            "operators3::cubic_face::tests::cubic_metric_curl_preserves_periodic_mean_and_constants",
+            "operators3::cubic_face::tests::shifted_cubic_moments_match_unit_triangle_integrals"
+          ],
+          "sha256": "043b1407bd3c99856950ecc82dba554af273e80a8976e163129c440f0335031b"
+        },
+        "moving_mesh": {
+          "bytes": 3357216,
+          "compressed_sha256": "d528a2df31175cc60211b59bf222d7be160fbc3a71280d5fb70e195a4a10d0c9",
+          "selectors": [
+            "three_d::fit::rate::tests::cubic_evaluation_tangent_matches_moving_metric_rebuild_at_finer_offsets",
+            "three_d::operator_mesh::metric::tests::compact_metric_support_matches_literal_periodic_images_at_exact_cutoff",
+            "three_d::operator_mesh::metric::tests::compact_metric_weight_tangent_matches_rebuild_with_changing_volume",
+            "three_d::operator_mesh::metric::tests::compact_periodic_cubic_fit_reproduces_twenty_lifted_coefficients",
+            "three_d::operator_mesh::metric::tests::metric_support_matches_literal_periodic_images_including_exact_cutoff",
+            "three_d::operator_mesh::metric::tests::metric_weight_tangent_matches_an_independent_rebuild_at_a_row_cutoff",
+            "three_d::operator_mesh::metric::tests::two_and_a_quarter_widths_preserve_cubic_reproduction_and_image_order"
+          ],
+          "sha256": "7b90baa2222a3b829c64ae68755355595f4861f2812ab733d31ed7e124c8f55b"
+        }
+      },
+      "runtime": "30510eeb7cab1fa575f7b98e40665061f3274138b7f20d3b64f62ede87c6401c",
+      "source": "e5238f515bab57acfd2a685f287f02975aef619a",
+      "vendor": "a92a8b20d770bbcbaf025e84c70beea43032fb8752e0e622c572aad940f0b5de"
+    },
+    "imported": {
+      "numpy": "1.26.4",
+      "preflight": {
+        "files": {
+          "m2b_o02.py": "31039b0794ab7098ca640d4c288bf73582e200d0223333df7fee029c3164bbb2",
+          "m2b_periodic_geometry.py": "a3271adf8431aa5185e2cb755dce9f3e220301f75cd6f8b47748684b5e6c0758",
+          "m2c_localized_refinement.py": "156b37750af8948f8997e7928afcdc8964dc3c47f1b964d397d326a5bbe3b986",
+          "m2c_localized_volume.py": "cb86a29b1ca07534cdcc4883309bf8ae929977f3f9f6936d144d0f8a427f7760",
+          "m2c_polynomial_reference.py": "8f4ee3070c7a5295fa9aa769ef0b85b1027b089e51250242a5869af63b344cac",
+          "m2c_shared_face_localized.py": "1eaf7190b6a5ed8d2116f463a2b22e2829c31c54842245173bf41d9ffe2aa2a5",
+          "m2c_shared_face_map.py": "a1c84d090e88db65238ba81beb610f9b76231c3d4654912fe2717bae0d24edf9",
+          "m2c_shared_face_spatial.py": "1c006668702b0946a0105c2ad649344f9c74a6fc1703ac8c521576b2dd051741",
+          "test_m2c_cubic_face_moments.py": "be25f18a2bfff55a971e76f555cd525f5946fd005245e4fa849dc024bc4a0d0e"
+        },
+        "source": "e5238f515bab57acfd2a685f287f02975aef619a"
+      },
+      "scipy": "1.11.3",
+      "tests_executed": 0
+    },
+    "selectors": {
+      "future-cubic-moments": [
+        "m2c_shared_motion",
+        "cubic_cartesian_future_moments_match_rebuilt_faces"
+      ],
+      "future-cubic-stokes": [
+        "m2c_shared_motion",
+        "cubic_cartesian_future_stokes_matches_rebuilt_endpoints"
+      ],
+      "past-cubic-moments": [
+        "m2c_shared_motion",
+        "cubic_cartesian_past_moments_match_rebuilt_faces"
+      ],
+      "past-cubic-stokes": [
+        "m2c_shared_motion",
+        "cubic_cartesian_past_stokes_matches_rebuilt_endpoints"
+      ],
+      "smooth-cubic-adjoint": [
+        "m2c_shared_motion",
+        "cubic_stokes_preserves_mean_adjoint_and_epoch"
+      ],
+      "smooth-cubic-rate": [
+        "m2c_shared_motion",
+        "cubic_stokes_rate_matches_rebuilt_endpoints"
+      ]
+    },
+    "snapshot": {
+      "bytes": 35263,
+      "sha256": "262fb8fe1f53114aac7762911277112db3114e6332a0ec29369e58ecd64310db"
+    },
+    "tests_executed": 0,
+    "workflow": {
+      "inputs": "7efbb3274bbd97d3cebfdaf806af8be4abb393805da5893ecc9feefb06832b17",
+      "outputs": {
+        "import-result.json": {
+          "bytes": 1004,
+          "sha256": "6fe9191b0b7054654588a426768c2cc7c4035cbb9b02addc471cae36e026db4f"
+        },
+        "outputs/runtime.json": {
+          "bytes": 2256,
+          "sha256": "30510eeb7cab1fa575f7b98e40665061f3274138b7f20d3b64f62ede87c6401c"
+        },
+        "outputs/smooth/build-0.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "outputs/smooth/build-1.log": {
+          "bytes": 3538,
+          "sha256": "e89f21607f92b45ca98d908a1da19be23c999e2f767c184fa165bfe3ae46dd53"
+        },
+        "outputs/smooth/build-2.log": {
+          "bytes": 99366,
+          "sha256": "75d0781c77c0a56c51211d432ccd6449543f2878748f500b257e5b66979c9434"
+        },
+        "outputs/smooth/build-3.log": {
+          "bytes": 98995,
+          "sha256": "b7fda063d9d602b7effcae2535abab82ddc0eb8b3668846a2cc5048197884542"
+        },
+        "outputs/smooth/build.json": {
+          "bytes": 6429,
+          "sha256": "e9678c276ca99fa3e2cbb7c282df608d16086839de65edaa4511fd4b79e7d767"
+        },
+        "outputs/smooth/m2c-curl-profiles.gz": {
+          "bytes": 351238,
+          "sha256": "b9ab10d089c395cefac1184f7948a76f077ed683dbb9bd1644e5364f00dd0135"
+        },
+        "outputs/smooth/m2c_shared_motion.gz": {
+          "bytes": 953795,
+          "sha256": "853bfb415fb6d0f70e1478c85e14723d44cf608825ffb4b30b7aeddf1bd2403b"
+        },
+        "outputs/smooth/mhd_vector_pot.gz": {
+          "bytes": 2879358,
+          "sha256": "6dd968c38fa9ef770c58e288ece7a177ec85c6033d0b073974532b80fcb9177e"
+        },
+        "outputs/smooth/moving_mesh.gz": {
+          "bytes": 1359479,
+          "sha256": "d528a2df31175cc60211b59bf222d7be160fbc3a71280d5fb70e195a4a10d0c9"
+        }
+      },
+      "spec": "ad31cf688c1d96ec903e9ea1fab826fbf368291f03d694fe35303d23dbb6eeac",
+      "uuid": "8c1ef291-10a9-46e7-b5c0-75398576bd83",
+      "workflow": "openmhd-cf-cubic-build-e5238f515b.1"
+    }
+  },
+  "cartesian_departure_passed": true,
+  "controls": {
+    "future-cubic-moments": {
+      "measurements": {
+        "CUBIC_BORN_COUNT": [
+          [
+            27.0,
+            81.0
+          ]
+        ],
+        "CUBIC_DEPARTURE_MOMENTS": [
+          [
+            0.001953125,
+            6.546384795466827e-10,
+            2.220446049250313e-16
+          ],
+          [
+            0.0009765625,
+            1.6375386116540547e-10,
+            4.440892098500626e-16
+          ],
+          [
+            0.00048828125,
+            4.095024834635183e-11,
+            8.881784197001252e-16
+          ],
+          [
+            0.000244140625,
+            1.0239035286947404e-11,
+            1.7763568394002505e-15
+          ],
+          [
+            0.0001220703125,
+            2.559942790516731e-12,
+            3.552713678800501e-15
+          ]
+        ]
+      },
+      "test": {
+        "case": {
+          "args": [
+            "--exact",
+            "cubic_cartesian_future_moments_match_rebuilt_faces",
+            "--nocapture"
+          ],
+          "kind": "test",
+          "program_sha256": "b96539828a0f3470f718ecfbe6e7a7e67668fa1e7cb5b3fc2164e51f64119738",
+          "timeout": 600
+        },
+        "complete": true,
+        "passed": true,
+        "returncode": 0,
+        "schema": "openmhd-cf-cubic-native-control-v1",
+        "seconds": 3.5772681240923703,
+        "selection": {
+          "build": "8c1ef291-10a9-46e7-b5c0-75398576bd83",
+          "program": "b96539828a0f3470f718ecfbe6e7a7e67668fa1e7cb5b3fc2164e51f64119738",
+          "selector": "cubic_cartesian_future_moments_match_rebuilt_faces",
+          "source": "e5238f515bab57acfd2a685f287f02975aef619a"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "812465982ee889fe9e18815e2f234e556a69b346e218bf1b669cbfcac7a70e0c"
+      },
+      "workflow": {
+        "inputs": "c0ad26b79b31ec5dba1fa208e66b855cf25fd436ec6ad9641fabebb824f7aa1d",
+        "outputs": {
+          "result.json": {
+            "bytes": 781,
+            "sha256": "f26da0680ab455bad9f835b4752d2fb78a71000e0c6849921ab78999f18609f5"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.gz": {
+            "bytes": 393,
+            "sha256": "1af757523bde9281f80deae98ea3aefe11798acb50c6abfdfa58d47d4ecdf2e6"
+          }
+        },
+        "spec": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60",
+        "uuid": "ebf029a2-a2e4-4269-8084-4b68688b4b77",
+        "workflow": "openmhd-c02-cf-cubic-future-cubic-moments-e5238f515b.1"
+      }
+    },
+    "future-cubic-stokes": {
+      "measurements": {
+        "CUBIC_DEPARTURE_CURL": [
+          [
+            0.001953125,
+            6.242853801394464e-06,
+            1.201453094697504e-12,
+            5.583724854072112e-06,
+            8.514127589475741e-13
+          ],
+          [
+            0.0009765625,
+            1.5630094994068316e-06,
+            2.402906189395008e-12,
+            1.396612067343426e-06,
+            1.7028255178951482e-12
+          ],
+          [
+            0.00048828125,
+            3.910381112919256e-07,
+            4.805812378790016e-12,
+            3.4923750923690907e-07,
+            3.4056510357902964e-12
+          ],
+          [
+            0.000244140625,
+            9.778954248107457e-08,
+            9.611624757580032e-12,
+            8.731569937634895e-08,
+            6.811302071580593e-12
+          ],
+          [
+            0.0001220703125,
+            2.4474471736443494e-08,
+            1.9223249515160063e-11,
+            2.1813110179476286e-08,
+            1.3622604143161185e-11
+          ]
+        ],
+        "CUBIC_DEPARTURE_IDENTITIES": [
+          [
+            6.106226635438361e-16,
+            4.224140408480235e-15,
+            2.2551405187698492e-17
+          ]
+        ]
+      },
+      "test": {
+        "case": {
+          "args": [
+            "--exact",
+            "cubic_cartesian_future_stokes_matches_rebuilt_endpoints",
+            "--nocapture"
+          ],
+          "kind": "test",
+          "program_sha256": "b96539828a0f3470f718ecfbe6e7a7e67668fa1e7cb5b3fc2164e51f64119738",
+          "timeout": 600
+        },
+        "complete": true,
+        "passed": true,
+        "returncode": 0,
+        "schema": "openmhd-cf-cubic-native-control-v1",
+        "seconds": 3.6720199370756745,
+        "selection": {
+          "build": "8c1ef291-10a9-46e7-b5c0-75398576bd83",
+          "program": "b96539828a0f3470f718ecfbe6e7a7e67668fa1e7cb5b3fc2164e51f64119738",
+          "selector": "cubic_cartesian_future_stokes_matches_rebuilt_endpoints",
+          "source": "e5238f515bab57acfd2a685f287f02975aef619a"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e280067fcd6794589b3aa386f19e89725a517e4ffcf0dc87bfd35720cd46e99f"
+      },
+      "workflow": {
+        "inputs": "3bbd9e7e4dc3f703f4589a5170006f5bbef75b25c832c94033ed5223c50e8ae3",
+        "outputs": {
+          "result.json": {
+            "bytes": 791,
+            "sha256": "9acb50ed9e8b4ec7c8af7ef31dbfca5098cce1c84922e54c1e2ec7d3b2a95cd6"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.gz": {
+            "bytes": 556,
+            "sha256": "2480ca9a4406d28fa1ce68fdb69572c4a4142fb09124f960018b76b5e5ab7f5b"
+          }
+        },
+        "spec": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60",
+        "uuid": "17f92905-d3a7-4077-be9b-1632cf34e904",
+        "workflow": "openmhd-c02-cf-cubic-future-cubic-stokes-e5238f515b.1"
+      }
+    },
+    "past-cubic-moments": {
+      "measurements": {
+        "CUBIC_BORN_COUNT": [
+          [
+            27.0,
+            81.0
+          ]
+        ],
+        "CUBIC_DEPARTURE_MOMENTS": [
+          [
+            0.001953125,
+            6.546384795466827e-10,
+            2.220446049250313e-16
+          ],
+          [
+            0.0009765625,
+            1.6375386116540547e-10,
+            4.440892098500626e-16
+          ],
+          [
+            0.00048828125,
+            4.095024834635183e-11,
+            8.881784197001252e-16
+          ],
+          [
+            0.000244140625,
+            1.0239035286947404e-11,
+            1.7763568394002505e-15
+          ],
+          [
+            0.0001220703125,
+            2.559942790516731e-12,
+            3.552713678800501e-15
+          ]
+        ]
+      },
+      "test": {
+        "case": {
+          "args": [
+            "--exact",
+            "cubic_cartesian_past_moments_match_rebuilt_faces",
+            "--nocapture"
+          ],
+          "kind": "test",
+          "program_sha256": "b96539828a0f3470f718ecfbe6e7a7e67668fa1e7cb5b3fc2164e51f64119738",
+          "timeout": 600
+        },
+        "complete": true,
+        "passed": true,
+        "returncode": 0,
+        "schema": "openmhd-cf-cubic-native-control-v1",
+        "seconds": 3.3614646929781884,
+        "selection": {
+          "build": "8c1ef291-10a9-46e7-b5c0-75398576bd83",
+          "program": "b96539828a0f3470f718ecfbe6e7a7e67668fa1e7cb5b3fc2164e51f64119738",
+          "selector": "cubic_cartesian_past_moments_match_rebuilt_faces",
+          "source": "e5238f515bab57acfd2a685f287f02975aef619a"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "c7119ef8404f9bdded9c65bc5d8906c65192f1a77c4fe4652ed2daafeb27b4cd"
+      },
+      "workflow": {
+        "inputs": "21d603c217f48bc9a461f5941ec0b012e22e52098488ca40312b3b06de8d5966",
+        "outputs": {
+          "result.json": {
+            "bytes": 777,
+            "sha256": "1c2883c7d07d74d09d89e4ef74972b3244f42b3e7fe8b18bc7b80bf1006d0bc3"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.gz": {
+            "bytes": 389,
+            "sha256": "b9067d2b11c97582334fda79410d44eaa31ed96ed2d51f1c326a92845a06e3ee"
+          }
+        },
+        "spec": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60",
+        "uuid": "00c8f474-7580-461b-838f-68475997ffa0",
+        "workflow": "openmhd-c02-cf-cubic-past-cubic-moments-e5238f515b.1"
+      }
+    },
+    "past-cubic-stokes": {
+      "measurements": {
+        "CUBIC_DEPARTURE_CURL": [
+          [
+            0.001953125,
+            6.285529304566556e-06,
+            1.1866957677642537e-12,
+            4.973245961431527e-06,
+            8.002652046807936e-13
+          ],
+          [
+            0.0009765625,
+            1.5731351934896394e-06,
+            2.3733915355285074e-12,
+            1.2459323946572476e-06,
+            1.6005304093615872e-12
+          ],
+          [
+            0.00048828125,
+            3.934891402707602e-07,
+            4.746783071057015e-12,
+            3.118069292226483e-07,
+            3.2010608187231743e-12
+          ],
+          [
+            0.000244140625,
+            9.840626068032669e-08,
+            9.49356614211403e-12,
+            7.799744569708423e-08,
+            6.402121637446349e-12
+          ],
+          [
+            0.0001220703125,
+            2.4605650883067744e-08,
+            1.898713228422806e-11,
+            1.9536872097345245e-08,
+            1.2804243274892697e-11
+          ]
+        ],
+        "CUBIC_DEPARTURE_IDENTITIES": [
+          [
+            0.0,
+            7.275957614183426e-15,
+            2.5261910618912253e-17
+          ]
+        ]
+      },
+      "test": {
+        "case": {
+          "args": [
+            "--exact",
+            "cubic_cartesian_past_stokes_matches_rebuilt_endpoints",
+            "--nocapture"
+          ],
+          "kind": "test",
+          "program_sha256": "b96539828a0f3470f718ecfbe6e7a7e67668fa1e7cb5b3fc2164e51f64119738",
+          "timeout": 600
+        },
+        "complete": true,
+        "passed": true,
+        "returncode": 0,
+        "schema": "openmhd-cf-cubic-native-control-v1",
+        "seconds": 7.735616820398718,
+        "selection": {
+          "build": "8c1ef291-10a9-46e7-b5c0-75398576bd83",
+          "program": "b96539828a0f3470f718ecfbe6e7a7e67668fa1e7cb5b3fc2164e51f64119738",
+          "selector": "cubic_cartesian_past_stokes_matches_rebuilt_endpoints",
+          "source": "e5238f515bab57acfd2a685f287f02975aef619a"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "55adca86b0faf648609e087e7f24e7af41f8c075fa68b6742f685bc5890fe18e"
+      },
+      "workflow": {
+        "inputs": "0193be35ed69798dd4e7e50f8445abf8e9c950f86750ed4d552d2ec632250f8d",
+        "outputs": {
+          "result.json": {
+            "bytes": 786,
+            "sha256": "afe00c1fbad6770f5cc523e426f1881e24a488536b213c11993f1bcdc791df49"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.gz": {
+            "bytes": 541,
+            "sha256": "6e676b7a803afeda35aba9e1026ba0ae50b63471567368ea25aa3c4d845b1ce5"
+          }
+        },
+        "spec": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60",
+        "uuid": "d4d90f70-3ef4-419e-b554-97fc9f474b04",
+        "workflow": "openmhd-c02-cf-cubic-past-cubic-stokes-e5238f515b.1"
+      }
+    },
+    "smooth-cubic-adjoint": {
+      "measurements": {
+        "CUBIC_IDENTITIES": [
+          [
+            3.438754408207226e-16,
+            4.3577953739321346e-16,
+            5.551115123125783e-17,
+            1.7530063166176926e-14
+          ]
+        ]
+      },
+      "test": {
+        "case": {
+          "args": [
+            "--exact",
+            "cubic_stokes_preserves_mean_adjoint_and_epoch",
+            "--nocapture"
+          ],
+          "kind": "test",
+          "program_sha256": "b96539828a0f3470f718ecfbe6e7a7e67668fa1e7cb5b3fc2164e51f64119738",
+          "timeout": 600
+        },
+        "complete": true,
+        "passed": true,
+        "returncode": 0,
+        "schema": "openmhd-cf-cubic-native-control-v1",
+        "seconds": 2.406023884890601,
+        "selection": {
+          "build": "8c1ef291-10a9-46e7-b5c0-75398576bd83",
+          "program": "b96539828a0f3470f718ecfbe6e7a7e67668fa1e7cb5b3fc2164e51f64119738",
+          "selector": "cubic_stokes_preserves_mean_adjoint_and_epoch",
+          "source": "e5238f515bab57acfd2a685f287f02975aef619a"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "396b196c2ea16f9cb6c9ce651b7607b905cd78b0c09c1a51545b50636caaaaf8"
+      },
+      "workflow": {
+        "inputs": "2fa1df7f0a330633d80daaa27739cb4553f6f10e732594c2a725c04ce5d9597a",
+        "outputs": {
+          "result.json": {
+            "bytes": 770,
+            "sha256": "0fd987794796394336ca6a896fae960e3381d638e270e65913652edf9f74ff00"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.gz": {
+            "bytes": 231,
+            "sha256": "31324cfd81f64f8c89677db294182c0e55c2aae104ea5e4b4f7b69efbfc17587"
+          }
+        },
+        "spec": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60",
+        "uuid": "c4385b7c-534e-48c8-91dd-f61a5e60d1f4",
+        "workflow": "openmhd-c02-cf-cubic-smooth-cubic-adjoint-e5238f515b.1"
+      }
+    },
+    "smooth-cubic-rate": {
+      "measurements": {
+        "CUBIC_STOKES_FIELD": [
+          [
+            3.1086244689504383e-15
+          ]
+        ],
+        "CUBIC_STOKES_RATE": [
+          [
+            0.001953125,
+            4.2088945086253446e-06,
+            2.844741564753516e-13,
+            3.1177731243792124e-06,
+            4.1874214438383544e-13
+          ],
+          [
+            0.0009765625,
+            1.0522255733665535e-06,
+            5.689483129507032e-13,
+            7.79445489918722e-07,
+            8.374842887676709e-13
+          ],
+          [
+            0.00048828125,
+            2.6305521922595175e-07,
+            1.1378966259014064e-12,
+            1.9485884428309099e-07,
+            1.6749685775353418e-12
+          ],
+          [
+            0.000244140625,
+            6.576812459794827e-08,
+            2.275793251802813e-12,
+            4.87132297295442e-08,
+            3.3499371550706835e-12
+          ],
+          [
+            0.0001220703125,
+            1.6436892175244597e-08,
+            4.551586503605626e-12,
+            1.2178815116343329e-08,
+            6.699874310141367e-12
+          ]
+        ]
+      },
+      "test": {
+        "case": {
+          "args": [
+            "--exact",
+            "cubic_stokes_rate_matches_rebuilt_endpoints",
+            "--nocapture"
+          ],
+          "kind": "test",
+          "program_sha256": "b96539828a0f3470f718ecfbe6e7a7e67668fa1e7cb5b3fc2164e51f64119738",
+          "timeout": 600
+        },
+        "complete": true,
+        "passed": true,
+        "returncode": 0,
+        "schema": "openmhd-cf-cubic-native-control-v1",
+        "seconds": 28.143885236699134,
+        "selection": {
+          "build": "8c1ef291-10a9-46e7-b5c0-75398576bd83",
+          "program": "b96539828a0f3470f718ecfbe6e7a7e67668fa1e7cb5b3fc2164e51f64119738",
+          "selector": "cubic_stokes_rate_matches_rebuilt_endpoints",
+          "source": "e5238f515bab57acfd2a685f287f02975aef619a"
+        },
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "866eb4556d057214a940bdc599878d6111896154dcbb53960abd94dfc3e34f11"
+      },
+      "workflow": {
+        "inputs": "60ab5189b8d99329378b56127e99fd0eb8af3f2808bb9cdf165a44da12ba32d6",
+        "outputs": {
+          "result.json": {
+            "bytes": 767,
+            "sha256": "6ec1363c30fcb6f2744d781072af494ddb932141aff9824453a5ddbbd9d20a57"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout.gz": {
+            "bytes": 500,
+            "sha256": "f3c0ac6091f045239259c44cdecf0db674a2d45aa509e285229d66e573f25cd2"
+          }
+        },
+        "spec": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60",
+        "uuid": "de08c68d-e65f-461f-aed2-98328046f853",
+        "workflow": "openmhd-c02-cf-cubic-smooth-cubic-rate-e5238f515b.1"
+      }
+    }
+  },
+  "coupled_events_passed": false,
+  "evidence": {
+    "bytes": 94828,
+    "members": {
+      "build/preflight/inputs.json": {
+        "bytes": 5210,
+        "sha256": "7efbb3274bbd97d3cebfdaf806af8be4abb393805da5893ecc9feefb06832b17"
+      },
+      "build/preflight/outputs/import-result.json": {
+        "bytes": 1004,
+        "sha256": "6fe9191b0b7054654588a426768c2cc7c4035cbb9b02addc471cae36e026db4f"
+      },
+      "build/preflight/outputs/outputs/runtime.json": {
+        "bytes": 2256,
+        "sha256": "30510eeb7cab1fa575f7b98e40665061f3274138b7f20d3b64f62ede87c6401c"
+      },
+      "build/preflight/outputs/outputs/smooth/build-0.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "build/preflight/outputs/outputs/smooth/build-1.log": {
+        "bytes": 3538,
+        "sha256": "e89f21607f92b45ca98d908a1da19be23c999e2f767c184fa165bfe3ae46dd53"
+      },
+      "build/preflight/outputs/outputs/smooth/build-2.log": {
+        "bytes": 99366,
+        "sha256": "75d0781c77c0a56c51211d432ccd6449543f2878748f500b257e5b66979c9434"
+      },
+      "build/preflight/outputs/outputs/smooth/build-3.log": {
+        "bytes": 98995,
+        "sha256": "b7fda063d9d602b7effcae2535abab82ddc0eb8b3668846a2cc5048197884542"
+      },
+      "build/preflight/outputs/outputs/smooth/build.json": {
+        "bytes": 6429,
+        "sha256": "e9678c276ca99fa3e2cbb7c282df608d16086839de65edaa4511fd4b79e7d767"
+      },
+      "build/preflight/reana.yaml": {
+        "bytes": 2315,
+        "sha256": "ad31cf688c1d96ec903e9ea1fab826fbf368291f03d694fe35303d23dbb6eeac"
+      },
+      "build/preflight/result.json": {
+        "bytes": 1921,
+        "sha256": "f97b7c5d0ccb4401f9b1336bf4672d10f96528a7a7e2882367a257267bf53ac6"
+      },
+      "build/preflight/terminal.json": {
+        "bytes": 191,
+        "sha256": "80bbe61b7bb707a7e02ce5b6a1de6a174d286548738d340087d9da2f5b87d2b4"
+      },
+      "build/preflight/verified-start.json": {
+        "bytes": 326,
+        "sha256": "6d56977fe625fe4bba448cfb1e7ce7b619ae5d268a760c00ffa60f58f19cc911"
+      },
+      "build/previous-smooth-scope.json": {
+        "bytes": 40973,
+        "sha256": "20c3f26bb6abe214f6b8c1154474d9e95ec8634ac690df6ac4b60731e1bf731c"
+      },
+      "build/snapshot.json": {
+        "bytes": 35263,
+        "sha256": "262fb8fe1f53114aac7762911277112db3114e6332a0ec29369e58ecd64310db"
+      },
+      "build/verified.json": {
+        "bytes": 10799,
+        "sha256": "0dde6a6e0e3aa152b030b4713350d98b672c70d68d43d67537fd08e5103a5da3"
+      },
+      "controls/future-cubic-moments/inputs.json": {
+        "bytes": 861,
+        "sha256": "c0ad26b79b31ec5dba1fa208e66b855cf25fd436ec6ad9641fabebb824f7aa1d"
+      },
+      "controls/future-cubic-moments/outputs/result.json": {
+        "bytes": 781,
+        "sha256": "f26da0680ab455bad9f835b4752d2fb78a71000e0c6849921ab78999f18609f5"
+      },
+      "controls/future-cubic-moments/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/future-cubic-moments/outputs/stdout.gz": {
+        "bytes": 393,
+        "sha256": "1af757523bde9281f80deae98ea3aefe11798acb50c6abfdfa58d47d4ecdf2e6"
+      },
+      "controls/future-cubic-moments/planned.json": {
+        "bytes": 938,
+        "sha256": "db5bd5a9a44d023bad48b36a8b94bda7e7eb3c4506ebbc5923ae31c3030bda18"
+      },
+      "controls/future-cubic-moments/reana.yaml": {
+        "bytes": 885,
+        "sha256": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60"
+      },
+      "controls/future-cubic-moments/result.json": {
+        "bytes": 690,
+        "sha256": "c6c98a640fa9683ed27eb2e6bf4282749207472039a3322d4a0f8608708fb363"
+      },
+      "controls/future-cubic-moments/terminal.json": {
+        "bytes": 229,
+        "sha256": "f8c39b3c3611c0dde01cc7b3696483cace5f6e3a2313af2e12550aa832f39310"
+      },
+      "controls/future-cubic-moments/verified-start.json": {
+        "bytes": 344,
+        "sha256": "5dcc849d4cd306600460b2102e89f7fae4be6c4c23c6b687c2a1ee87dc576cf6"
+      },
+      "controls/future-cubic-stokes/inputs.json": {
+        "bytes": 861,
+        "sha256": "3bbd9e7e4dc3f703f4589a5170006f5bbef75b25c832c94033ed5223c50e8ae3"
+      },
+      "controls/future-cubic-stokes/outputs/result.json": {
+        "bytes": 791,
+        "sha256": "9acb50ed9e8b4ec7c8af7ef31dbfca5098cce1c84922e54c1e2ec7d3b2a95cd6"
+      },
+      "controls/future-cubic-stokes/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/future-cubic-stokes/outputs/stdout.gz": {
+        "bytes": 556,
+        "sha256": "2480ca9a4406d28fa1ce68fdb69572c4a4142fb09124f960018b76b5e5ab7f5b"
+      },
+      "controls/future-cubic-stokes/planned.json": {
+        "bytes": 942,
+        "sha256": "534930ac42ccb4fbce71406b3d1685e34b6b1dd4ad9971055cd07645bb516501"
+      },
+      "controls/future-cubic-stokes/reana.yaml": {
+        "bytes": 885,
+        "sha256": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60"
+      },
+      "controls/future-cubic-stokes/result.json": {
+        "bytes": 689,
+        "sha256": "84037425307b62b50e97b7bfeb01c6edc774b23084a087e2f111007870e25a2a"
+      },
+      "controls/future-cubic-stokes/terminal.json": {
+        "bytes": 227,
+        "sha256": "24001e2c092e3fc268cdb963148edd9d5a284e15e887574c3eeca2d7cc382e06"
+      },
+      "controls/future-cubic-stokes/verified-start.json": {
+        "bytes": 343,
+        "sha256": "73d688dae0446d2b908131438943200242dd2dc04d62de79ecb54f6d3aa93c13"
+      },
+      "controls/past-cubic-moments/inputs.json": {
+        "bytes": 861,
+        "sha256": "21d603c217f48bc9a461f5941ec0b012e22e52098488ca40312b3b06de8d5966"
+      },
+      "controls/past-cubic-moments/outputs/result.json": {
+        "bytes": 777,
+        "sha256": "1c2883c7d07d74d09d89e4ef74972b3244f42b3e7fe8b18bc7b80bf1006d0bc3"
+      },
+      "controls/past-cubic-moments/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/past-cubic-moments/outputs/stdout.gz": {
+        "bytes": 389,
+        "sha256": "b9067d2b11c97582334fda79410d44eaa31ed96ed2d51f1c326a92845a06e3ee"
+      },
+      "controls/past-cubic-moments/planned.json": {
+        "bytes": 934,
+        "sha256": "d31eee3d9054c4342a2e9424faabb385a87bbc81e5eab6f93c44765d4da585dd"
+      },
+      "controls/past-cubic-moments/reana.yaml": {
+        "bytes": 885,
+        "sha256": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60"
+      },
+      "controls/past-cubic-moments/result.json": {
+        "bytes": 688,
+        "sha256": "83103c538538ecf5de791610be0499edd2af1e17c833d7900684b1e29232126c"
+      },
+      "controls/past-cubic-moments/terminal.json": {
+        "bytes": 225,
+        "sha256": "45eb9ce26d97e2ad4a3898b9a89b2afa030a03d3e43df59cab757d91b8b02059"
+      },
+      "controls/past-cubic-moments/verified-start.json": {
+        "bytes": 342,
+        "sha256": "2359f3dc7799d5ec7f564a706ac7bc872f7416311a816114cc74ff387442f7cc"
+      },
+      "controls/past-cubic-stokes/inputs.json": {
+        "bytes": 861,
+        "sha256": "0193be35ed69798dd4e7e50f8445abf8e9c950f86750ed4d552d2ec632250f8d"
+      },
+      "controls/past-cubic-stokes/outputs/result.json": {
+        "bytes": 786,
+        "sha256": "afe00c1fbad6770f5cc523e426f1881e24a488536b213c11993f1bcdc791df49"
+      },
+      "controls/past-cubic-stokes/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/past-cubic-stokes/outputs/stdout.gz": {
+        "bytes": 541,
+        "sha256": "6e676b7a803afeda35aba9e1026ba0ae50b63471567368ea25aa3c4d845b1ce5"
+      },
+      "controls/past-cubic-stokes/planned.json": {
+        "bytes": 938,
+        "sha256": "058cba0c5c21da1ed82358a343246feb44070d7ea7621315728baf1aab3429dd"
+      },
+      "controls/past-cubic-stokes/reana.yaml": {
+        "bytes": 885,
+        "sha256": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60"
+      },
+      "controls/past-cubic-stokes/result.json": {
+        "bytes": 687,
+        "sha256": "a3bc22008852fe19ee88b4cb9f336c6b4dc9e744d905db7859e41ad86fe9ad38"
+      },
+      "controls/past-cubic-stokes/terminal.json": {
+        "bytes": 223,
+        "sha256": "73a925755d4855a772e4bc80fa9303c69611220944a3b8c6b8af64c31a7e2f82"
+      },
+      "controls/past-cubic-stokes/verified-start.json": {
+        "bytes": 341,
+        "sha256": "6d0e43494866399dce35ca32777636cb50cab33f8ed459b5f4cda41cdde934e3"
+      },
+      "controls/smooth-cubic-adjoint/inputs.json": {
+        "bytes": 861,
+        "sha256": "2fa1df7f0a330633d80daaa27739cb4553f6f10e732594c2a725c04ce5d9597a"
+      },
+      "controls/smooth-cubic-adjoint/outputs/result.json": {
+        "bytes": 770,
+        "sha256": "0fd987794796394336ca6a896fae960e3381d638e270e65913652edf9f74ff00"
+      },
+      "controls/smooth-cubic-adjoint/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/smooth-cubic-adjoint/outputs/stdout.gz": {
+        "bytes": 231,
+        "sha256": "31324cfd81f64f8c89677db294182c0e55c2aae104ea5e4b4f7b69efbfc17587"
+      },
+      "controls/smooth-cubic-adjoint/planned.json": {
+        "bytes": 933,
+        "sha256": "ac14fe63a05cf81b290974cc031c7c12da398390e8f7e3e3a904004bc5ce3528"
+      },
+      "controls/smooth-cubic-adjoint/reana.yaml": {
+        "bytes": 885,
+        "sha256": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60"
+      },
+      "controls/smooth-cubic-adjoint/result.json": {
+        "bytes": 690,
+        "sha256": "a78b4ca3aff39cb3ab7b342ae61546da65a5ad0be9e2a7c809b03d974d999956"
+      },
+      "controls/smooth-cubic-adjoint/terminal.json": {
+        "bytes": 229,
+        "sha256": "2589d0c403ca84c4f8c973ded4f81c742ca79be1e6595be60129e7f2135fbf97"
+      },
+      "controls/smooth-cubic-adjoint/verified-start.json": {
+        "bytes": 345,
+        "sha256": "abe93db0a1e9d88f61f4469cb6b7337dcd0712d4c382c5db1bf3ce516df08d7c"
+      },
+      "controls/smooth-cubic-rate/inputs.json": {
+        "bytes": 861,
+        "sha256": "60ab5189b8d99329378b56127e99fd0eb8af3f2808bb9cdf165a44da12ba32d6"
+      },
+      "controls/smooth-cubic-rate/outputs/result.json": {
+        "bytes": 767,
+        "sha256": "6ec1363c30fcb6f2744d781072af494ddb932141aff9824453a5ddbbd9d20a57"
+      },
+      "controls/smooth-cubic-rate/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controls/smooth-cubic-rate/outputs/stdout.gz": {
+        "bytes": 500,
+        "sha256": "f3c0ac6091f045239259c44cdecf0db674a2d45aa509e285229d66e573f25cd2"
+      },
+      "controls/smooth-cubic-rate/planned.json": {
+        "bytes": 928,
+        "sha256": "c61da16e87da67f89d3cb9b8b1726906109bdbff36746788a796df76189c5682"
+      },
+      "controls/smooth-cubic-rate/reana.yaml": {
+        "bytes": 885,
+        "sha256": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60"
+      },
+      "controls/smooth-cubic-rate/result.json": {
+        "bytes": 687,
+        "sha256": "ae2676a140680e9b08e982d3ba3b3df7fe173ef6b0025ea9fb731b4503e0d162"
+      },
+      "controls/smooth-cubic-rate/terminal.json": {
+        "bytes": 223,
+        "sha256": "ee194035df953256b6244f824289a65f4be9325eb65983a7711999c1384b1538"
+      },
+      "controls/smooth-cubic-rate/verified-start.json": {
+        "bytes": 341,
+        "sha256": "83dd4bbfac20164f7134962470c66cea003d142b46be9b0660439acdcb48508e"
+      },
+      "controls/summary.json": {
+        "bytes": 11411,
+        "sha256": "ccc8bacb610917b40ad7177c1d86dad0ab108758077775815702f46ced9342db"
+      },
+      "coordinator.py": {
+        "bytes": 6228,
+        "sha256": "147761b94225fba7e78d4b1494a13c7ba05d4d39adc97efe12174105ecaa0c4e"
+      },
+      "crates/mhd-vector-pot/src/operators3/cubic_face_motion.rs": {
+        "bytes": 14432,
+        "sha256": "bb6312de99f61a2374e3ae9fe4c98f46aeccc7dc8744b1d2205cda9319f60f44"
+      },
+      "crates/mhd-vector-pot/tests/m2c_shared_motion.rs": {
+        "bytes": 35475,
+        "sha256": "2346387ff2f05ce7d66e91ccc54c553a06b650c387655306863255128cd77540"
+      },
+      "crates/moving-mesh/src/three_d/oracle/product/departure.rs": {
+        "bytes": 19730,
+        "sha256": "63087b2e5bbe4170de835e2513344412d8435b3e123e0d06422bd09c421b0c05"
+      },
+      "crates/moving-mesh/src/three_d/polygon_motion.rs": {
+        "bytes": 31894,
+        "sha256": "ff93646fd63c7f011eb4cb67df815acf2b3a3dd951c5f713853228da12ce9f48"
+      },
+      "docs/galaxy/M2C_SHARED_FACE_VALIDATION.md": {
+        "bytes": 45505,
+        "sha256": "50fbc98c5ddbe148793015a7820db46e077ed793f008c039c6006cef4e0bf198"
+      }
+    },
+    "name": "cubic-cartesian-departure-evidence.tar.gz",
+    "sha256": "8a9b089095ef5196a66f751d0a7d96e55c35a4f457928ce25707d12c78852faa"
+  },
+  "smooth_prerequisite": {
+    "bytes": 40973,
+    "sha256": "20c3f26bb6abe214f6b8c1154474d9e95ec8634ac690df6ac4b60731e1bf731c"
+  },
+  "smooth_replays_passed": true,
+  "source": "e5238f515bab57acfd2a685f287f02975aef619a",
+  "whole_cf_space": false
+}

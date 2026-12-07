@@ -1,0 +1,57 @@
+{
+  "baseline": {
+    "binary": "c439c352c30f9c4aebc0214d46746309f3eee79409a0e302ac6fd2ea2dc5a986",
+    "projected_seconds": 275432.988123136,
+    "source": "b19fec8c63391db0877afd8eb05305efd4ce92fe",
+    "workflow": "1beddd28-b878-4a3f-a2cf-683a189646a5"
+  },
+  "cg_iterations": {
+    "count": 32,
+    "maximum": 0,
+    "sum": 0
+  },
+  "checkpoint_sha256": "2100ae69829235becbdd1b6a8da9102fbcf5c35981c6a928b0654434ae71a1f5",
+  "completed_steps": 16,
+  "inputs": {
+    "bytes": 1218,
+    "sha256": "16a08371cc9c84c4f3b909a825a58fc7c784d2f353bc1a71399db46261d61971"
+  },
+  "job_id": "522",
+  "last_time": 0.00417595690488163,
+  "maximum_solve_residual": 1.1974359635269736e-15,
+  "native": {
+    "bytes": 7874,
+    "sha256": "adab33b1b4a237b610471879dfbcdcddff286cc81a153ed0fb9820d78df788e7"
+  },
+  "native_elapsed_seconds": 242.72791593800002,
+  "peak_rss_kib": 8779180,
+  "program": {
+    "bytes": 6431456,
+    "sha256": "fb142be2592da37a2ebc2921b1b77c2cb3fd57319da880b584fc34d48894532e"
+  },
+  "projected_seconds": 13247.982604495,
+  "resource_fit": true,
+  "schema": "openmhd-c02-mesh-scaled-fourier-calibration-v1",
+  "seconds_by_step": [
+    32.732015367,
+    13.421432149,
+    12.698013347,
+    12.635307163,
+    12.696370759,
+    12.675200438,
+    12.721346791,
+    12.695597881,
+    12.678368777,
+    12.78909259,
+    12.89304551,
+    12.696320061,
+    12.650141077,
+    12.717377661,
+    12.796415111,
+    12.737864335,
+    12.664822432
+  ],
+  "source": "d5bb608ecdf5932a59c6d321d28a10a6a6b28da5",
+  "stage_sha256": "c8f1ace3df5a603e0f3e9fe031d6cf1a0f6969c1ced265a6f2bff8903e59f94c",
+  "whole_C02": false
+}

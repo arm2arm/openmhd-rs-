@@ -1,0 +1,1134 @@
+{
+  "archive": {
+    "bytes": 7569738,
+    "members": {
+      "n8-jitter-fixed-standing-128/native/captured.json": {
+        "bytes": 2728,
+        "sha256": "91539da4d874fe382dd91fdfccd87d490081aa41605d5cf2988d105ac4244245"
+      },
+      "n8-jitter-fixed-standing-128/native/case.json": {
+        "bytes": 833,
+        "sha256": "bb4a88b43b90ffcf55bd12c2ed1211f556a5f26a5c457c5d0e7d50aadb368075"
+      },
+      "n8-jitter-fixed-standing-128/native/outputs/result.json": {
+        "bytes": 1857,
+        "sha256": "b692616104a02b562aae0f5daf6225e8f305c82cee6d2409bb5b826a3cb70d87"
+      },
+      "n8-jitter-fixed-standing-128/native/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "n8-jitter-fixed-standing-128/native/result.json": {
+        "bytes": 550,
+        "sha256": "e5a0251cc0dd3cdcce4cb4ea02242b35950658d74c2962434c2c25cb7ecdb15d"
+      },
+      "n8-jitter-fixed-standing-128/native/terminal.json": {
+        "bytes": 205,
+        "sha256": "b11671241d57194995e5cb6edc351f3b50e63bf3345891671dcddd0246c54f7d"
+      },
+      "n8-jitter-fixed-standing-128/native/trace.gz": {
+        "bytes": 1534610,
+        "sha256": "5726b4843ed91f800321fdab9a2c3dfc28e4a855e3e6bdd02abc7d97717cbb74"
+      },
+      "n8-jitter-fixed-standing-128/native/verified-start.json": {
+        "bytes": 332,
+        "sha256": "80c81aa22378cc9ea431231b12246f089cb5a018fc829e61a737d0fe4463a887"
+      },
+      "n8-jitter-fixed-standing-128/review/job.json": {
+        "bytes": 3290,
+        "sha256": "df7dd11c6b38965ae14ccc79f67f6658ec2e641dc874069073f397341642d012"
+      },
+      "n8-jitter-fixed-standing-128/review/outputs/review.json": {
+        "bytes": 3081,
+        "sha256": "40eb1432efde05d54598a32d3afdb20de9aa5108224878c6e269642b1811b883"
+      },
+      "n8-jitter-fixed-standing-128/review/result.json": {
+        "bytes": 418,
+        "sha256": "59670a2d1720a1e4c3b9c6faac2aa5efb825f5864fe6d7537cb873ea0443fb85"
+      },
+      "n8-jitter-fixed-standing-128/review/terminal.json": {
+        "bytes": 197,
+        "sha256": "d64051a881a074b09858622bd978555100f763b15f041326bfcaa68d6a44549b"
+      },
+      "n8-jitter-fixed-standing-128/review/verified-start.json": {
+        "bytes": 328,
+        "sha256": "1c4a2969f91dd4a4cf6f938d02393236926a01084d81826dfe4fa2466096a31b"
+      },
+      "n8-jitter-fixed-standing-128/review/verified.json": {
+        "bytes": 3770,
+        "sha256": "2beafa4dcd5e9eb92b88ffc8e60055c4204a0bdf610e8bd9b6a23e2546dac88c"
+      },
+      "n8-jitter-fixed-standing-256/native/captured.json": {
+        "bytes": 2728,
+        "sha256": "c632883e1f9564c757b631da9d15bfe59541baafb72a7fa09bfc837b17a608bc"
+      },
+      "n8-jitter-fixed-standing-256/native/case.json": {
+        "bytes": 833,
+        "sha256": "2ff4bb0d268c3f875f1a4c00f2ba0ebe094d6b6156c2710b07f1350edd799f5e"
+      },
+      "n8-jitter-fixed-standing-256/native/outputs/result.json": {
+        "bytes": 1857,
+        "sha256": "1b88486b9edb282bdcbe68aa7bd9166ddf33d2488219c0bd59e1d66fd1b8e1cf"
+      },
+      "n8-jitter-fixed-standing-256/native/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "n8-jitter-fixed-standing-256/native/result.json": {
+        "bytes": 550,
+        "sha256": "8d77f154a68e89dfad30a7c14f67c705316acc0c33fd84ec094869d6727ef0d6"
+      },
+      "n8-jitter-fixed-standing-256/native/terminal.json": {
+        "bytes": 205,
+        "sha256": "2f85472c872d88d2bbe4bc265ae64eebc2fa2ffa63186b829004ac577f33f7d6"
+      },
+      "n8-jitter-fixed-standing-256/native/trace.gz": {
+        "bytes": 1567621,
+        "sha256": "fdfb7b5bbe0e2e1a6fead983ec5aa78091bfafd47b6406f732fdb0ecdaaaba44"
+      },
+      "n8-jitter-fixed-standing-256/native/verified-start.json": {
+        "bytes": 332,
+        "sha256": "217b8daffd0c0dc1de51c8cd185f19c8347020c88cb0d7d579d56ee3dbc2ae93"
+      },
+      "n8-jitter-fixed-standing-256/review/job.json": {
+        "bytes": 3290,
+        "sha256": "a246df46e580aaba7f55221aa2ab795e75a172c3d921d8a68f1a33db6385a83a"
+      },
+      "n8-jitter-fixed-standing-256/review/outputs/review.json": {
+        "bytes": 3084,
+        "sha256": "ac36f3e5fe36e8c21f723a63530a4050c1af51e88322a5544efb148541cc584a"
+      },
+      "n8-jitter-fixed-standing-256/review/result.json": {
+        "bytes": 418,
+        "sha256": "1ebb4b620bf735d681b1ca358a1853e03e282c708bbb3f3530b54b568f9ce978"
+      },
+      "n8-jitter-fixed-standing-256/review/terminal.json": {
+        "bytes": 197,
+        "sha256": "d483de2d336a8fd60e355be98c1944dcb4c10c8f23c55c72e97f12e0a3658453"
+      },
+      "n8-jitter-fixed-standing-256/review/verified-start.json": {
+        "bytes": 329,
+        "sha256": "c634e89b0cdc228e6e8d5abc18a06991c3b5301597d41c0ce5c13654fac07eeb"
+      },
+      "n8-jitter-fixed-standing-256/review/verified.json": {
+        "bytes": 3773,
+        "sha256": "e2f5eabb72dca95c565d0fa23cbd229212d1634a0af32ff3c75b7ea74c5bcd63"
+      },
+      "n8-jitter-fixed-travelling-128/native/captured.json": {
+        "bytes": 2731,
+        "sha256": "67050a3a02c360e5a5e1f8913472b2847601043ff832409bfc6b4016c7b10ac1"
+      },
+      "n8-jitter-fixed-travelling-128/native/case.json": {
+        "bytes": 837,
+        "sha256": "363d93102e047de5041eced136be0481b726de06d5e33fbde35ced77a6c95804"
+      },
+      "n8-jitter-fixed-travelling-128/native/outputs/result.json": {
+        "bytes": 1860,
+        "sha256": "58f139d23234120f180ae49286d9d86a3cd1e0522f5d39cfc81505dba9259f76"
+      },
+      "n8-jitter-fixed-travelling-128/native/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "n8-jitter-fixed-travelling-128/native/result.json": {
+        "bytes": 550,
+        "sha256": "36901ffd8301451f53e6d0bb07979ee2de8609822861e37d0a18e2e26cac66dd"
+      },
+      "n8-jitter-fixed-travelling-128/native/terminal.json": {
+        "bytes": 205,
+        "sha256": "8450a670a4d72f1a538365a68aaab6ac60db456083587dd65f8bd23f865ad432"
+      },
+      "n8-jitter-fixed-travelling-128/native/trace.gz": {
+        "bytes": 1537114,
+        "sha256": "7eee63c4e4c0d6221414013f5a0def988c79e4578a7426aaa2e577e32f6c3b5c"
+      },
+      "n8-jitter-fixed-travelling-128/native/verified-start.json": {
+        "bytes": 332,
+        "sha256": "33709a181bd0b1ae5dc7e13347a5945e839c4ff83f55341511efd0e2398aba97"
+      },
+      "n8-jitter-fixed-travelling-128/review/job.json": {
+        "bytes": 3290,
+        "sha256": "379b4d9961e500425acfa82ca34f88901795845f45973db293e518246803aa74"
+      },
+      "n8-jitter-fixed-travelling-128/review/outputs/review.json": {
+        "bytes": 3130,
+        "sha256": "4bce9095c1cfe444c12edb2b4fe963c9fabf59906c9b28ccec1a2f99e2f85b6e"
+      },
+      "n8-jitter-fixed-travelling-128/review/result.json": {
+        "bytes": 418,
+        "sha256": "85b3db2e1d6d61afea0ed8b2bb8a578bb6c59f2070c9d6131077a602ac09beff"
+      },
+      "n8-jitter-fixed-travelling-128/review/terminal.json": {
+        "bytes": 197,
+        "sha256": "9c4dcc1d56cef626994a689824ff5f02878ca6191a25a8acf18abe4035e98481"
+      },
+      "n8-jitter-fixed-travelling-128/review/verified-start.json": {
+        "bytes": 329,
+        "sha256": "d28336e8b20c8b500c98bc92bcf3f88e347c7bfd1aa769bf50c92a962fe7ed23"
+      },
+      "n8-jitter-fixed-travelling-128/review/verified.json": {
+        "bytes": 3819,
+        "sha256": "26bc99c99518283827a2e6ddef210d99dfd14bbbb0df7e55d7d89a30082917bf"
+      },
+      "n8-jitter-fixed-travelling-256/native/captured.json": {
+        "bytes": 2730,
+        "sha256": "c4bc4dd119d3e39db8547608adb7915cc28f09d78c0886bb78a55017eb38a9ec"
+      },
+      "n8-jitter-fixed-travelling-256/native/case.json": {
+        "bytes": 837,
+        "sha256": "ed57da07042c9b9817be20764fe9b74495b9bf6bbd1edc0be5e768028a4e3c38"
+      },
+      "n8-jitter-fixed-travelling-256/native/outputs/result.json": {
+        "bytes": 1859,
+        "sha256": "f5b7de97674917d5f36132f13e96a065007cc832a481913f2b67d944ebdd29d2"
+      },
+      "n8-jitter-fixed-travelling-256/native/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "n8-jitter-fixed-travelling-256/native/result.json": {
+        "bytes": 550,
+        "sha256": "7ab8a0074dcc1673d44d14810a84c1cdd43e530c9991f6b595e4575eca064425"
+      },
+      "n8-jitter-fixed-travelling-256/native/terminal.json": {
+        "bytes": 205,
+        "sha256": "a047b9019dd88e3b858e58e0ac71acc7df889c3707d342deefff2ec88f80b05c"
+      },
+      "n8-jitter-fixed-travelling-256/native/trace.gz": {
+        "bytes": 1570733,
+        "sha256": "2134b253500907d36b8b3d62b4e3768d67bfd99b3515b24c30c7f98ca9a85b62"
+      },
+      "n8-jitter-fixed-travelling-256/native/verified-start.json": {
+        "bytes": 332,
+        "sha256": "d8b1ffb3c3770f3adf8a76d0e70ca64db4b90d4a5494a3518901edbedd7b86bd"
+      },
+      "n8-jitter-fixed-travelling-256/review/job.json": {
+        "bytes": 3290,
+        "sha256": "e7fad51fb4fa200afa891351e20d42692909141b3560301eac3c0677a59bc2f4"
+      },
+      "n8-jitter-fixed-travelling-256/review/outputs/review.json": {
+        "bytes": 3134,
+        "sha256": "e41f2bf09ff09bc3f2705065e98a1af94db992aa248ce18284bbbb83382fa3c3"
+      },
+      "n8-jitter-fixed-travelling-256/review/result.json": {
+        "bytes": 418,
+        "sha256": "3056e08fae702ccb4f4a31ff0a666c9e6299d76956367f0c48dd337ef8464338"
+      },
+      "n8-jitter-fixed-travelling-256/review/terminal.json": {
+        "bytes": 197,
+        "sha256": "cfeeb6c3baaf5290727699730ef9df9fc8dc58b2bafe34daa768ef9a93460f91"
+      },
+      "n8-jitter-fixed-travelling-256/review/verified-start.json": {
+        "bytes": 329,
+        "sha256": "818c0ae5356ddda55177229055ac7d94e05d9d27a52ceb8aff51b91f09793cb5"
+      },
+      "n8-jitter-fixed-travelling-256/review/verified.json": {
+        "bytes": 3823,
+        "sha256": "694625d79bdce2143b7113acf6fc7fd0b22ddeeb5305ea1b027d7821a8ffbe59"
+      },
+      "n8-regular-fixed-standing-128/native/captured.json": {
+        "bytes": 2435,
+        "sha256": "759821eda3ab3d0a14007d0892c294f7a36d8ece9adef559a57d466ba89b612f"
+      },
+      "n8-regular-fixed-standing-128/native/case.json": {
+        "bytes": 834,
+        "sha256": "b95717a9a6265002aa698ec38d7cc63596be1b523ff1fe5d6d09f6bd61664e77"
+      },
+      "n8-regular-fixed-standing-128/native/outputs/result.json": {
+        "bytes": 1581,
+        "sha256": "cd24b3b0e5aa672ec0ae798a34e1d320d04ec30c86a6e60c3d5a36a46e5a9f64"
+      },
+      "n8-regular-fixed-standing-128/native/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "n8-regular-fixed-standing-128/native/result.json": {
+        "bytes": 550,
+        "sha256": "9ce52f1539a0a8c8cc7e624d9ec20619659c9cfdaddfb4be348e062a355f835a"
+      },
+      "n8-regular-fixed-standing-128/native/terminal.json": {
+        "bytes": 205,
+        "sha256": "b6382ac06ea4c2d46f2c28b34615835fe44a4660f605d272563b340f4cbc8a0a"
+      },
+      "n8-regular-fixed-standing-128/native/trace.gz": {
+        "bytes": 156919,
+        "sha256": "6c1c4b3e35ff3fdecc80d463f212836d5fe91ec98a90b93e774bbebef0afafee"
+      },
+      "n8-regular-fixed-standing-128/native/verified-start.json": {
+        "bytes": 332,
+        "sha256": "696d8c07f769fd741a87263a6c83c11221c12ac8ec8048bf305d00070756688d"
+      },
+      "n8-regular-fixed-standing-128/review/job.json": {
+        "bytes": 3290,
+        "sha256": "a84f02450cf72cfc6987affa83ee9ad557e4bc0f911d8c45b98308e3da5f43a4"
+      },
+      "n8-regular-fixed-standing-128/review/outputs/review.json": {
+        "bytes": 3124,
+        "sha256": "1ff156778ff5c99c442d9c1ede5f70dbf79fad694660a4fef304c6257db19c24"
+      },
+      "n8-regular-fixed-standing-128/review/result.json": {
+        "bytes": 418,
+        "sha256": "fb8f8650c85824805ec57a004694ebfbf3d4f671d61448df19291958c1383ff3"
+      },
+      "n8-regular-fixed-standing-128/review/terminal.json": {
+        "bytes": 197,
+        "sha256": "c8f6643cec3c8ad86e9e2f50f2d7f61c438191f820d6cc5458087df319ee7041"
+      },
+      "n8-regular-fixed-standing-128/review/verified-start.json": {
+        "bytes": 329,
+        "sha256": "232ad26fe90e1987e25ed9655467c83848c85dd2d6832418787d93e362b80d47"
+      },
+      "n8-regular-fixed-standing-128/review/verified.json": {
+        "bytes": 3813,
+        "sha256": "9882f9849b956a7d2cee267abae7adbf28a298c216679d36decdfd7ac8cd0fb4"
+      },
+      "n8-regular-fixed-standing-256/native/captured.json": {
+        "bytes": 2435,
+        "sha256": "341a87c9d8f206ff2b7288df56f99310b58d61603b14bd37e2717aa4d49450eb"
+      },
+      "n8-regular-fixed-standing-256/native/case.json": {
+        "bytes": 834,
+        "sha256": "09fbe9f21d7c9d2c5842440ff39b74518d4e50a431b0a540104c419493177464"
+      },
+      "n8-regular-fixed-standing-256/native/outputs/result.json": {
+        "bytes": 1581,
+        "sha256": "67c0a20cf8821922287ff5cb8c3f0920662d5c2d7f61d5f04eaa74cd8aad88b7"
+      },
+      "n8-regular-fixed-standing-256/native/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "n8-regular-fixed-standing-256/native/result.json": {
+        "bytes": 550,
+        "sha256": "1be62d4ddc44a6563a7d21929bccd12a78d80cb495209084aed23147eecb0e01"
+      },
+      "n8-regular-fixed-standing-256/native/terminal.json": {
+        "bytes": 205,
+        "sha256": "8ffcf37e281b807dc6243f702b76907fe5be296d3c756f1fb616eefb5f90642d"
+      },
+      "n8-regular-fixed-standing-256/native/trace.gz": {
+        "bytes": 189615,
+        "sha256": "ace0cd601c4047fc1844759d99253173b9fd37da44ef0a1ebacbc6c4fb184d1e"
+      },
+      "n8-regular-fixed-standing-256/native/verified-start.json": {
+        "bytes": 332,
+        "sha256": "5c61f7ecf2da2aac04b31d08ba70a2fced0ec97cd8e371ebfa99788ecc6b6eec"
+      },
+      "n8-regular-fixed-standing-256/review/job.json": {
+        "bytes": 3290,
+        "sha256": "fba5ffc567b8c02b01bb62f9b0b7de3b7e5d7fb4f9251003252c2d29124b8fa5"
+      },
+      "n8-regular-fixed-standing-256/review/outputs/review.json": {
+        "bytes": 3125,
+        "sha256": "773a057e99c27cc8ab8e1ae5b85b7a7b99e9b2cf990bd2fa31505fee91c8e492"
+      },
+      "n8-regular-fixed-standing-256/review/result.json": {
+        "bytes": 418,
+        "sha256": "8a339daf6f9aff9f8cc35302aef8475e0d1232f43d027445a7ee876d589bb62e"
+      },
+      "n8-regular-fixed-standing-256/review/terminal.json": {
+        "bytes": 197,
+        "sha256": "69d5c7117278ba456e36c1d38f22f2017f33ba8d9eda610947ca6538b84c3bae"
+      },
+      "n8-regular-fixed-standing-256/review/verified-start.json": {
+        "bytes": 329,
+        "sha256": "12900793ce08a99bcf0990f991b941aae05065d5adc6f96b38dd9c0e07b402b0"
+      },
+      "n8-regular-fixed-standing-256/review/verified.json": {
+        "bytes": 3814,
+        "sha256": "ee892f5ed42fb7669a16d64b18bd8db8bbdbbff7d0020905879b856fff7c30b3"
+      },
+      "n8-regular-fixed-travelling-128/reuse/verification.json": {
+        "bytes": 3133,
+        "sha256": "a2ae240ca2cfc5f8af5241694289425310cb67b5be8c192ef8cf30d0ddca0868"
+      },
+      "n8-regular-fixed-travelling-256/native/captured.json": {
+        "bytes": 2439,
+        "sha256": "0eb7bfef507cd56085a6d648cb1c6922e3b78672b7b22ec48ecb742a45ca2bf4"
+      },
+      "n8-regular-fixed-travelling-256/native/case.json": {
+        "bytes": 838,
+        "sha256": "0801690f38ff6fcae264635301afe9b4a4be511f95d324fb467b248387dfc5a1"
+      },
+      "n8-regular-fixed-travelling-256/native/outputs/result.json": {
+        "bytes": 1585,
+        "sha256": "b5585856995e70857d44559ad72456b4cbd173e60c02ae1225a9272699dcdbaa"
+      },
+      "n8-regular-fixed-travelling-256/native/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "n8-regular-fixed-travelling-256/native/result.json": {
+        "bytes": 550,
+        "sha256": "5bda523580d83998e097126fef9f9426baacd50664fad9d63983e70b3f8fe105"
+      },
+      "n8-regular-fixed-travelling-256/native/terminal.json": {
+        "bytes": 205,
+        "sha256": "54152fefb667693dfa46046b29817988766c5146027de18d1b4e05f8cf81bf59"
+      },
+      "n8-regular-fixed-travelling-256/native/trace.gz": {
+        "bytes": 198431,
+        "sha256": "17fa335c0c0e2f2e6b3c9b01f4171bd070e78bc9eb6d3ff875caf73c09025de2"
+      },
+      "n8-regular-fixed-travelling-256/native/verified-start.json": {
+        "bytes": 332,
+        "sha256": "082babe8d3010acfe9709e9a164e156d8e4fb7f3a4dc51d36f312915b6e3a56c"
+      },
+      "n8-regular-fixed-travelling-256/review/job.json": {
+        "bytes": 3290,
+        "sha256": "ab0644cffffcf409fd0ddbf820700825b3c56fcbeda961bb3d00d0c531a5e559"
+      },
+      "n8-regular-fixed-travelling-256/review/outputs/review.json": {
+        "bytes": 3134,
+        "sha256": "381d89763f3775cfb23ac701cdd45adbbfca8874936311adec1ad4a9457745aa"
+      },
+      "n8-regular-fixed-travelling-256/review/result.json": {
+        "bytes": 418,
+        "sha256": "2a44c694c1dc355b1fe4d922977590dd5b756818379bfdd7fa3bf240fd80cf9c"
+      },
+      "n8-regular-fixed-travelling-256/review/terminal.json": {
+        "bytes": 197,
+        "sha256": "c8addb3226cf85b377bbc9b61fbebcdf8d8aaf8f5c308e2aa38f362229ec054c"
+      },
+      "n8-regular-fixed-travelling-256/review/verified-start.json": {
+        "bytes": 328,
+        "sha256": "03d3a11a6c75d622bfa8ab4b5f4e8676b0449593e2511c31c9eefeba6eaf1051"
+      },
+      "n8-regular-fixed-travelling-256/review/verified.json": {
+        "bytes": 3823,
+        "sha256": "811e8eeae07992b71e8d73b375db6cb28d84ad65a895a1ca4ad4cc2913374ce9"
+      },
+      "n8-regular-rigid-standing-128/native/captured.json": {
+        "bytes": 2433,
+        "sha256": "9703c8e4a9947aed7cdd79a9fb7ce9dfda36a1b054693bca162c26a7f1cd9839"
+      },
+      "n8-regular-rigid-standing-128/native/case.json": {
+        "bytes": 834,
+        "sha256": "054a28efe77e84a03803b95ae1eba72b417a12853384fd7be61249894812b74b"
+      },
+      "n8-regular-rigid-standing-128/native/outputs/result.json": {
+        "bytes": 1579,
+        "sha256": "c751d5f6da08485cb1d42d847f404897c4f4891e38ca33176c38b5b69dbaf293"
+      },
+      "n8-regular-rigid-standing-128/native/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "n8-regular-rigid-standing-128/native/result.json": {
+        "bytes": 550,
+        "sha256": "f36f3a165a33e40ca3e537210315f48d972a9f43e764f7961884c3bad64a59a0"
+      },
+      "n8-regular-rigid-standing-128/native/terminal.json": {
+        "bytes": 205,
+        "sha256": "93a77e5d14424ecf85963e65a99043e6464c3941435e8097acbca6df74608fca"
+      },
+      "n8-regular-rigid-standing-128/native/trace.gz": {
+        "bytes": 201927,
+        "sha256": "31a8fa773c1f0636dfea0dc77f5c5c95ece36a084a7eb884534ab0ebad574e2d"
+      },
+      "n8-regular-rigid-standing-128/native/verified-start.json": {
+        "bytes": 332,
+        "sha256": "629a0e51d012204aaedc3e47d100dcafa45bad91d8af6c66fe687e48bd41ba4f"
+      },
+      "n8-regular-rigid-standing-128/review/job.json": {
+        "bytes": 3290,
+        "sha256": "ba694e650bfdf17f4845a5fd147eaf74d849a73f8b62ef81cd6db71254456b3e"
+      },
+      "n8-regular-rigid-standing-128/review/outputs/review.json": {
+        "bytes": 3149,
+        "sha256": "1065613f8594fa6f92e590a33d17fe6f773a2f3390cb8b06a3c4b62225792b34"
+      },
+      "n8-regular-rigid-standing-128/review/result.json": {
+        "bytes": 418,
+        "sha256": "615e8e6251445e3216ca4b62339d5c2bc4c0de2d7307a40e73aed9ce9e79b319"
+      },
+      "n8-regular-rigid-standing-128/review/terminal.json": {
+        "bytes": 197,
+        "sha256": "b0149b08ea9cb563b033d4843cdded78cda93bfaede1c8e7d2e9b892bcc8ed75"
+      },
+      "n8-regular-rigid-standing-128/review/verified-start.json": {
+        "bytes": 329,
+        "sha256": "d703143b6c6e1b39a6a6610f6ca68cf03a6b13afb0e8eea4ec3dc2022b8524ff"
+      },
+      "n8-regular-rigid-standing-128/review/verified.json": {
+        "bytes": 3838,
+        "sha256": "ccdfdeec8286ee9771ce4bd0bf2d3541ef3ccd4e706aa7cf231ce57304de487b"
+      },
+      "n8-regular-rigid-standing-256/native/captured.json": {
+        "bytes": 2434,
+        "sha256": "3ddd2da0f88bf23875c7ff52b601eae211281075bc302778006d83048b416b34"
+      },
+      "n8-regular-rigid-standing-256/native/case.json": {
+        "bytes": 834,
+        "sha256": "9666be5b9a618646e8403f83650839f6f58beed668a76ddc41ef17f4524b2d90"
+      },
+      "n8-regular-rigid-standing-256/native/outputs/result.json": {
+        "bytes": 1580,
+        "sha256": "03df3f32b5d5303c96576cf69deb09db195d8bb1ce119c05897d8c8c994e518a"
+      },
+      "n8-regular-rigid-standing-256/native/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "n8-regular-rigid-standing-256/native/result.json": {
+        "bytes": 550,
+        "sha256": "d037495e3159d3f57f52cd1ab2a0cd7fe3048f6c6ef3393c137427eb41bf494d"
+      },
+      "n8-regular-rigid-standing-256/native/terminal.json": {
+        "bytes": 205,
+        "sha256": "74c01183245794ab1c1e1064d02d7714649db9e25e0eab398616f1aef4fc3806"
+      },
+      "n8-regular-rigid-standing-256/native/trace.gz": {
+        "bytes": 229495,
+        "sha256": "20e37c3fbd96b9045ca09571c49fef4971c89ffd15e516be7f4895561dd42390"
+      },
+      "n8-regular-rigid-standing-256/native/verified-start.json": {
+        "bytes": 332,
+        "sha256": "4c33b4ada2f15a095f2ee14d28aec4d9db76f2d22b4a9f3d0621d6fc0a79ac73"
+      },
+      "n8-regular-rigid-standing-256/review/job.json": {
+        "bytes": 3290,
+        "sha256": "5048bec4f380e97eb668ac87729308700652f72faad2035e9122a9609fb95a40"
+      },
+      "n8-regular-rigid-standing-256/review/outputs/review.json": {
+        "bytes": 3131,
+        "sha256": "c03baba2efe0822478246f0c6cfa1d594c72449f24de0150ca7e1e91143d165d"
+      },
+      "n8-regular-rigid-standing-256/review/result.json": {
+        "bytes": 418,
+        "sha256": "5ad9ab2b2ce4b5192b48c23f4abd777c18b816eb1f02a44f6326bc3136ab833f"
+      },
+      "n8-regular-rigid-standing-256/review/terminal.json": {
+        "bytes": 197,
+        "sha256": "eb15df62d50ed2db2006cdd514b3af85331b9f8ec3c4f3c1081808fc37b6595e"
+      },
+      "n8-regular-rigid-standing-256/review/verified-start.json": {
+        "bytes": 329,
+        "sha256": "0c5cbb401c1e556bdaca7375ad4c638c9cba0cc84a235e75336af375ad1e11a3"
+      },
+      "n8-regular-rigid-standing-256/review/verified.json": {
+        "bytes": 3820,
+        "sha256": "6ee42d6ed43f323e3a71bd431e11dd3ce9c76d869d90be853d1449281a83ecaa"
+      },
+      "n8-regular-rigid-travelling-128/native/captured.json": {
+        "bytes": 2438,
+        "sha256": "74f39513e608a047cdff882c2260e843cfcc28366b778e497618e3c9237b519b"
+      },
+      "n8-regular-rigid-travelling-128/native/case.json": {
+        "bytes": 838,
+        "sha256": "8e49faa0f4e5e0fa39568a31f786ef1bb5492bca93428b70bb0719d985ca1a86"
+      },
+      "n8-regular-rigid-travelling-128/native/outputs/result.json": {
+        "bytes": 1584,
+        "sha256": "c5204c111952c93917f070b3bd8524ed3eeb21be6412b1ef5556d46882fed0da"
+      },
+      "n8-regular-rigid-travelling-128/native/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "n8-regular-rigid-travelling-128/native/result.json": {
+        "bytes": 550,
+        "sha256": "98544afc38453a7f7a708a9d7b1c68dde4a2764bfaaeddb66edc7027a4925f0e"
+      },
+      "n8-regular-rigid-travelling-128/native/terminal.json": {
+        "bytes": 205,
+        "sha256": "937718e71e69c793b7e13b2d94b547c450c65071aeb54ac80217b3fcc1c7237d"
+      },
+      "n8-regular-rigid-travelling-128/native/trace.gz": {
+        "bytes": 206148,
+        "sha256": "3d10a894432d57e3caaad4c2602789774f390428f61edf30a70fa75dcbc1ac73"
+      },
+      "n8-regular-rigid-travelling-128/native/verified-start.json": {
+        "bytes": 332,
+        "sha256": "ecf273cf691d1c750e854b7cb70ea6c64cc2ad6c489886e388dd4758f50c0d66"
+      },
+      "n8-regular-rigid-travelling-128/review/job.json": {
+        "bytes": 3290,
+        "sha256": "7592f5793b99bf1b846c9d13668137f7db6f26c732395a28228a0e15dd2a3702"
+      },
+      "n8-regular-rigid-travelling-128/review/outputs/review.json": {
+        "bytes": 3161,
+        "sha256": "07e7b9b495138e017c854399e78d939b2a491b3134bb867df7e9230ee497ad26"
+      },
+      "n8-regular-rigid-travelling-128/review/result.json": {
+        "bytes": 418,
+        "sha256": "2c1e1c608a16dfa09473246230cf61c6bba2afc7a3559fe48d79f48d31d7c1c2"
+      },
+      "n8-regular-rigid-travelling-128/review/terminal.json": {
+        "bytes": 197,
+        "sha256": "ea76af9342628d7f6cbef6ea4c26a8b35b598eb9008c294ad6593663da9a4722"
+      },
+      "n8-regular-rigid-travelling-128/review/verified-start.json": {
+        "bytes": 328,
+        "sha256": "9b61e7e151f654bc664cfbd64ba6c93dd0e498dd876ffa7fb1f1dc8b0a6f5690"
+      },
+      "n8-regular-rigid-travelling-128/review/verified.json": {
+        "bytes": 3850,
+        "sha256": "73fb22b62827a934b2d61a7d772f27acee02177bd7702f52e3a185860af54f6b"
+      },
+      "n8-regular-rigid-travelling-256/native/captured.json": {
+        "bytes": 2437,
+        "sha256": "c5806cbe8fe9b505600cfe32b6f1fb82ff2ce9ad188a82881a44cf3a9f47a6ed"
+      },
+      "n8-regular-rigid-travelling-256/native/case.json": {
+        "bytes": 838,
+        "sha256": "21031dabef40a53447577bf10703b51f77355e44a2366db35f64e1d6a24850df"
+      },
+      "n8-regular-rigid-travelling-256/native/outputs/result.json": {
+        "bytes": 1583,
+        "sha256": "f7c1c2c50c0f2e612ba174e49f4fa1dcdf92fcc840ae9c702847cfe36900acae"
+      },
+      "n8-regular-rigid-travelling-256/native/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "n8-regular-rigid-travelling-256/native/result.json": {
+        "bytes": 550,
+        "sha256": "bff255a184438ac11c0ca0af0a2c410fe2c6c3ebc536e4465eaa3230de064190"
+      },
+      "n8-regular-rigid-travelling-256/native/terminal.json": {
+        "bytes": 205,
+        "sha256": "221378b952fd279d3224b58edac0c20b7d8beee0066b10ef3f2ddbcd4e48cd96"
+      },
+      "n8-regular-rigid-travelling-256/native/trace.gz": {
+        "bytes": 233563,
+        "sha256": "464f9fbd6e853a81b7eb4ed7fa132feb7b908d9bfe07bcac1427d8629c9c686e"
+      },
+      "n8-regular-rigid-travelling-256/native/verified-start.json": {
+        "bytes": 333,
+        "sha256": "69f9022916f26b794ed907335dcba39b8da220d3aae394aa5558163d305ae792"
+      },
+      "n8-regular-rigid-travelling-256/review/job.json": {
+        "bytes": 3290,
+        "sha256": "772121c4e72c8d89018ddc94b1fcadec54b7e150105dd41147dda3bf0f644586"
+      },
+      "n8-regular-rigid-travelling-256/review/outputs/review.json": {
+        "bytes": 3190,
+        "sha256": "d2543f9d1a0942c6bc1b1f82f5d6ff3d3acf9439b7c2c5852ae7aff6d25a7356"
+      },
+      "n8-regular-rigid-travelling-256/review/result.json": {
+        "bytes": 418,
+        "sha256": "2406e129e5125e3b33150c0d57d0afc672907fb24d6d8077cd1fa5bf2765a7d0"
+      },
+      "n8-regular-rigid-travelling-256/review/terminal.json": {
+        "bytes": 197,
+        "sha256": "570af40b0f0ce5ca0f19986f4d4b95078ba9cc15de6675fcefdbaf066ce065ca"
+      },
+      "n8-regular-rigid-travelling-256/review/verified-start.json": {
+        "bytes": 329,
+        "sha256": "3724fb561de927fcfc13aa004875e32246022a4ba05018f9165a608e9f50325a"
+      },
+      "n8-regular-rigid-travelling-256/review/verified.json": {
+        "bytes": 3879,
+        "sha256": "afe5958870589b2a99546db0fb8aa7f387415370bb0c3897204106e21aeb66b3"
+      },
+      "release.json": {
+        "bytes": 72810,
+        "sha256": "9c682748254b428c8b03833416dbbb9e8f890b741746372303a68a728969da10"
+      },
+      "run_c02_residual_correction_matrix.py": {
+        "bytes": 7872,
+        "sha256": "56055c0eb411ecc799d2eb04b0a9026b59c27e8b9b8c29274d582e4aa28eb73b"
+      }
+    },
+    "sha256": "0ff46be9ec6ef330293f2c2f49cd7c83d2271d541e8136f073e548ef088f373e"
+  },
+  "n": 8,
+  "reviewed": {
+    "n8-jitter-fixed-standing-128": {
+      "B_L1_over_amplitude": 0.6535480907061301,
+      "cases": {
+        "args": [
+          "evolve-compact-cell-averages-residual-correction-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128"
+        ],
+        "binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+        "build": "60a2b574-5eb3-4c89-9afb-6106b0ec87d8",
+        "cap_count": 128,
+        "catalog_receipt_sha256": "887da196ce3bafaf0de3333f843deb38d39693b0cb43e4316fc7d2fbbe7af09b",
+        "catalog_sha256": "77290e26248cafbef2f0a670401f44debf5dd32b422b22ca64bb778b272de274",
+        "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+        "memory": "16Gi",
+        "mesh": "jitter",
+        "motion": "fixed",
+        "n": 8,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "face_fallbacks": 0,
+      "reuse": false,
+      "reviewer": "a36af71e-2241-4824-b6a4-992b62d752f0",
+      "runtime_seconds": 61.096588348038495,
+      "workflow": "a75e6b74-97d4-4a96-bd5b-d756231f31f0"
+    },
+    "n8-jitter-fixed-standing-256": {
+      "B_L1_over_amplitude": 0.6535528386674702,
+      "cases": {
+        "args": [
+          "evolve-compact-cell-averages-residual-correction-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "256"
+        ],
+        "binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+        "build": "60a2b574-5eb3-4c89-9afb-6106b0ec87d8",
+        "cap_count": 256,
+        "catalog_receipt_sha256": "887da196ce3bafaf0de3333f843deb38d39693b0cb43e4316fc7d2fbbe7af09b",
+        "catalog_sha256": "77290e26248cafbef2f0a670401f44debf5dd32b422b22ca64bb778b272de274",
+        "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+        "memory": "16Gi",
+        "mesh": "jitter",
+        "motion": "fixed",
+        "n": 8,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "face_fallbacks": 0,
+      "reuse": false,
+      "reviewer": "39bcf9c3-b18b-4352-b881-6465031b6f01",
+      "runtime_seconds": 119.18233998073265,
+      "workflow": "763e9209-38c8-4d22-85fa-9eb1e89a9733"
+    },
+    "n8-jitter-fixed-travelling-128": {
+      "B_L1_over_amplitude": 0.6861824602085731,
+      "cases": {
+        "args": [
+          "evolve-compact-cell-averages-residual-correction-v1",
+          "travelling",
+          "catalog.txt",
+          "4",
+          "128"
+        ],
+        "binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+        "build": "60a2b574-5eb3-4c89-9afb-6106b0ec87d8",
+        "cap_count": 128,
+        "catalog_receipt_sha256": "887da196ce3bafaf0de3333f843deb38d39693b0cb43e4316fc7d2fbbe7af09b",
+        "catalog_sha256": "77290e26248cafbef2f0a670401f44debf5dd32b422b22ca64bb778b272de274",
+        "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+        "memory": "16Gi",
+        "mesh": "jitter",
+        "motion": "fixed",
+        "n": 8,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+        "threads": 4,
+        "wave": "travelling"
+      },
+      "checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "face_fallbacks": 0,
+      "reuse": false,
+      "reviewer": "62e13bbc-b653-4775-a9a2-f6b1ea05801e",
+      "runtime_seconds": 60.92835304513574,
+      "workflow": "61599a3b-2a9b-4b20-a2e6-e989e7236dfb"
+    },
+    "n8-jitter-fixed-travelling-256": {
+      "B_L1_over_amplitude": 0.6861807088682123,
+      "cases": {
+        "args": [
+          "evolve-compact-cell-averages-residual-correction-v1",
+          "travelling",
+          "catalog.txt",
+          "4",
+          "256"
+        ],
+        "binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+        "build": "60a2b574-5eb3-4c89-9afb-6106b0ec87d8",
+        "cap_count": 256,
+        "catalog_receipt_sha256": "887da196ce3bafaf0de3333f843deb38d39693b0cb43e4316fc7d2fbbe7af09b",
+        "catalog_sha256": "77290e26248cafbef2f0a670401f44debf5dd32b422b22ca64bb778b272de274",
+        "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+        "memory": "16Gi",
+        "mesh": "jitter",
+        "motion": "fixed",
+        "n": 8,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+        "threads": 4,
+        "wave": "travelling"
+      },
+      "checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "face_fallbacks": 0,
+      "reuse": false,
+      "reviewer": "c2f035ae-60fa-456e-9c4b-64c2afbbef95",
+      "runtime_seconds": 28.2002846240066,
+      "workflow": "af8cf7bd-5a22-4fa4-afbb-789910780b31"
+    },
+    "n8-regular-fixed-standing-128": {
+      "B_L1_over_amplitude": 0.6908734243460192,
+      "cases": {
+        "args": [
+          "evolve-compact-cell-averages-residual-correction-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128"
+        ],
+        "binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+        "build": "60a2b574-5eb3-4c89-9afb-6106b0ec87d8",
+        "cap_count": 128,
+        "catalog_receipt_sha256": "7fc519eb2ceb50454fc70e4006e368d321ba54eaa05aa1f87881196993edfc28",
+        "catalog_sha256": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5",
+        "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+        "memory": "16Gi",
+        "mesh": "regular",
+        "motion": "fixed",
+        "n": 8,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "face_fallbacks": 0,
+      "reuse": false,
+      "reviewer": "a7d1a1f5-af63-43d8-8af0-1aa7fc5f2b1f",
+      "runtime_seconds": 2.1124578539747745,
+      "workflow": "43bbe0bf-861f-4418-bdd0-5e9694154fad"
+    },
+    "n8-regular-fixed-standing-256": {
+      "B_L1_over_amplitude": 0.6908820425729469,
+      "cases": {
+        "args": [
+          "evolve-compact-cell-averages-residual-correction-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "256"
+        ],
+        "binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+        "build": "60a2b574-5eb3-4c89-9afb-6106b0ec87d8",
+        "cap_count": 256,
+        "catalog_receipt_sha256": "7fc519eb2ceb50454fc70e4006e368d321ba54eaa05aa1f87881196993edfc28",
+        "catalog_sha256": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5",
+        "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+        "memory": "16Gi",
+        "mesh": "regular",
+        "motion": "fixed",
+        "n": 8,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "face_fallbacks": 0,
+      "reuse": false,
+      "reviewer": "db756f58-1a17-45b2-a728-d8eb8661fcdb",
+      "runtime_seconds": 3.6539106729906052,
+      "workflow": "776993e2-93d7-4508-9570-efc95fe3eb77"
+    },
+    "n8-regular-fixed-travelling-128": {
+      "B_L1_over_amplitude": 0.6795248665468384,
+      "cases": {
+        "args": [
+          "evolve-compact-cell-averages-residual-correction-v1",
+          "travelling",
+          "catalog.txt",
+          "4",
+          "128"
+        ],
+        "binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+        "build": "60a2b574-5eb3-4c89-9afb-6106b0ec87d8",
+        "cap_count": 128,
+        "catalog_receipt_sha256": "7fc519eb2ceb50454fc70e4006e368d321ba54eaa05aa1f87881196993edfc28",
+        "catalog_sha256": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5",
+        "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+        "memory": "16Gi",
+        "mesh": "regular",
+        "motion": "fixed",
+        "n": 8,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+        "threads": 4,
+        "wave": "travelling"
+      },
+      "checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "face_fallbacks": 0,
+      "reuse": true,
+      "reviewer": "c2ce55ae-8f96-4adc-9ca7-4752985e5a41",
+      "runtime_seconds": 2.949957998935133,
+      "workflow": "3b39889f-e1d2-4760-b3a1-7e3809aa2dfc"
+    },
+    "n8-regular-fixed-travelling-256": {
+      "B_L1_over_amplitude": 0.6795253374999629,
+      "cases": {
+        "args": [
+          "evolve-compact-cell-averages-residual-correction-v1",
+          "travelling",
+          "catalog.txt",
+          "4",
+          "256"
+        ],
+        "binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+        "build": "60a2b574-5eb3-4c89-9afb-6106b0ec87d8",
+        "cap_count": 256,
+        "catalog_receipt_sha256": "7fc519eb2ceb50454fc70e4006e368d321ba54eaa05aa1f87881196993edfc28",
+        "catalog_sha256": "039dc1373f386902d5ff9b3f3bd5ecb0d7634e3a12684f79dec69ab56bead3b5",
+        "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+        "memory": "16Gi",
+        "mesh": "regular",
+        "motion": "fixed",
+        "n": 8,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+        "threads": 4,
+        "wave": "travelling"
+      },
+      "checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "face_fallbacks": 0,
+      "reuse": false,
+      "reviewer": "813598bf-95a9-4067-abcd-ab7be379d1ec",
+      "runtime_seconds": 19.442009604070336,
+      "workflow": "715aca14-7674-431f-9ed2-252fd5c47288"
+    },
+    "n8-regular-rigid-standing-128": {
+      "B_L1_over_amplitude": 0.6917465716198925,
+      "cases": {
+        "args": [
+          "evolve-compact-cell-averages-residual-correction-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128"
+        ],
+        "binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+        "build": "60a2b574-5eb3-4c89-9afb-6106b0ec87d8",
+        "cap_count": 128,
+        "catalog_receipt_sha256": "3c8e561e9b4061aa2d956a5708c0dad871a1c02694a6f26e0736173b92e796e2",
+        "catalog_sha256": "c1cf1aac80cd5e1f484979f87798ea40985c8cffe27a0f0eb4163b998de52466",
+        "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+        "memory": "16Gi",
+        "mesh": "regular",
+        "motion": "rigid",
+        "n": 8,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "face_fallbacks": 0,
+      "reuse": false,
+      "reviewer": "b0ff21a4-f3b1-4441-824f-5d6ae4abd65f",
+      "runtime_seconds": 8.12501075793989,
+      "workflow": "bd4f7805-b155-498a-b1ed-06b5060bae19"
+    },
+    "n8-regular-rigid-standing-256": {
+      "B_L1_over_amplitude": 0.6917455252094058,
+      "cases": {
+        "args": [
+          "evolve-compact-cell-averages-residual-correction-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "256"
+        ],
+        "binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+        "build": "60a2b574-5eb3-4c89-9afb-6106b0ec87d8",
+        "cap_count": 256,
+        "catalog_receipt_sha256": "3c8e561e9b4061aa2d956a5708c0dad871a1c02694a6f26e0736173b92e796e2",
+        "catalog_sha256": "c1cf1aac80cd5e1f484979f87798ea40985c8cffe27a0f0eb4163b998de52466",
+        "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+        "memory": "16Gi",
+        "mesh": "regular",
+        "motion": "rigid",
+        "n": 8,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "face_fallbacks": 0,
+      "reuse": false,
+      "reviewer": "0c1e375d-fd33-4ade-8125-eb2090e6b51a",
+      "runtime_seconds": 90.39107245206833,
+      "workflow": "7452d5dc-e623-4415-9868-6ca267335498"
+    },
+    "n8-regular-rigid-travelling-128": {
+      "B_L1_over_amplitude": 0.6853669292551063,
+      "cases": {
+        "args": [
+          "evolve-compact-cell-averages-residual-correction-v1",
+          "travelling",
+          "catalog.txt",
+          "4",
+          "128"
+        ],
+        "binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+        "build": "60a2b574-5eb3-4c89-9afb-6106b0ec87d8",
+        "cap_count": 128,
+        "catalog_receipt_sha256": "3c8e561e9b4061aa2d956a5708c0dad871a1c02694a6f26e0736173b92e796e2",
+        "catalog_sha256": "c1cf1aac80cd5e1f484979f87798ea40985c8cffe27a0f0eb4163b998de52466",
+        "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+        "memory": "16Gi",
+        "mesh": "regular",
+        "motion": "rigid",
+        "n": 8,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+        "threads": 4,
+        "wave": "travelling"
+      },
+      "checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "face_fallbacks": 0,
+      "reuse": false,
+      "reviewer": "b243579a-146c-4be7-ab18-60b89f12235c",
+      "runtime_seconds": 10.13612578716129,
+      "workflow": "8a392ada-e9ce-4cab-968f-233d96060e4b"
+    },
+    "n8-regular-rigid-travelling-256": {
+      "B_L1_over_amplitude": 0.6853698487460744,
+      "cases": {
+        "args": [
+          "evolve-compact-cell-averages-residual-correction-v1",
+          "travelling",
+          "catalog.txt",
+          "4",
+          "256"
+        ],
+        "binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+        "build": "60a2b574-5eb3-4c89-9afb-6106b0ec87d8",
+        "cap_count": 256,
+        "catalog_receipt_sha256": "3c8e561e9b4061aa2d956a5708c0dad871a1c02694a6f26e0736173b92e796e2",
+        "catalog_sha256": "c1cf1aac80cd5e1f484979f87798ea40985c8cffe27a0f0eb4163b998de52466",
+        "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+        "memory": "16Gi",
+        "mesh": "regular",
+        "motion": "rigid",
+        "n": 8,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+        "threads": 4,
+        "wave": "travelling"
+      },
+      "checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "face_fallbacks": 0,
+      "reuse": false,
+      "reviewer": "18eca042-86c4-422d-bf07-24e24949ee08",
+      "runtime_seconds": 98.1902144132182,
+      "workflow": "e433a08c-e3d2-43ef-8814-8d6e7d171e19"
+    }
+  },
+  "scope": "coarse-n8-fixed-regular-rigid",
+  "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+  "whole_C02": false
+}

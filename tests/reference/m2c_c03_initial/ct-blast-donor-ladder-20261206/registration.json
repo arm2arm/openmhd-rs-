@@ -1,0 +1,57 @@
+{
+  "schema": "m2c-c03-ct-matched-donor-ladder-v1",
+  "fixture": "periodic-blast-v1",
+  "flux": "hlle",
+  "integrator": "vl2",
+  "xorder": 1,
+  "cfl_number": "0.015625",
+  "target_time": "0.02",
+  "levels": [
+    32,
+    64,
+    128
+  ],
+  "common_grids": [
+    8,
+    16
+  ],
+  "approved_comparisons": {
+    "spatial": {
+      "job": "793",
+      "sha256": "317f4ba4e7b82f3ebd43bd7bff325fbf1255394f60e72273bf1e97895fc91f49",
+      "native": [
+        "791",
+        "792"
+      ]
+    },
+    "temporal": {
+      "job": "847",
+      "sha256": "62f5f29ed550c1e49398844c9e5faaac34d3150277488e7ccb46f4356272fb43",
+      "native": [
+        "791",
+        "846"
+      ]
+    }
+  },
+  "native_template": {
+    "input_sha256": "d0f39d8d59d2e7a3e7c4a73a7058953f01023c11a0a5ae6ac777b1e0f57f65b4",
+    "wrapper_sha256": "e8d84de00c41cf5266d731c5a71b142092d238e48ecbe4de08f375b8ace9b2e9",
+    "execution_sha256": "8963a1895c6b4e8fe0f65bfd50246bf71de003cf8a64ff1e038fb2c25a3d9684",
+    "runtime_sha256": "e6216b4474ebc97d9b9c8b7faec006f18f9aef407b7dfbb64c8746ac3c22fccc"
+  },
+  "allocations": {
+    "native": {
+      "cpu": 1,
+      "memory_gib": 12,
+      "wall": "00:20:00",
+      "budget_seconds": 900
+    },
+    "review": {
+      "cpu": 1,
+      "memory_gib": 12,
+      "wall": "00:35:00"
+    }
+  },
+  "source_interpretation": "Report absolute L1 changes and spectral uncertainty on the fixed common grids. Record the reference convergence observations without a shock-order gate or moving-mesh tolerance.",
+  "full_C03": false
+}

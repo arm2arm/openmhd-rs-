@@ -1,0 +1,149 @@
+{
+  "accepted_through_step": 66,
+  "archive": {
+    "bytes": 7530324,
+    "sha256": "aedf958f007975e81bc4126e8b0c7333db1ed4afa6bd4675b2cf8c7441e64197"
+  },
+  "case": {
+    "args": [
+      "--rigid-rest-frame",
+      "evolve-compact-cell-averages-projected-initial-v1",
+      "standing",
+      "catalog.txt",
+      "4",
+      "512"
+    ],
+    "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+    "cap_count": 512,
+    "catalog_receipt_sha256": "7b000979dba7c4be9b0d21014adc9f4508a7005c0f96ad062242e6aa82dc528a",
+    "catalog_sha256": "35e8891c368709477f04d13a3adf1a245b344b0e2cd3401fa0e98f88bd61caf5",
+    "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+    "frame": "rigid-mesh-rest-v1",
+    "memory": "16Gi",
+    "mesh": "jitter",
+    "motion": "rigid",
+    "n": 32,
+    "program": "m2c-alfven",
+    "seconds": 14400,
+    "source": "63e37d09949c5c2dc9911b7e813c93063db74adc",
+    "threads": 4,
+    "wave": "standing"
+  },
+  "checkpoint": {
+    "digest": "336e8a8e21bca601b34c8db75e1d8478164f6c010976cd953d075544d51b0110",
+    "finished": false,
+    "first": 34,
+    "last": 66,
+    "parent": "0f888be7404a8e5c935e5139fd8e2233a9a54450b7b0e8617889ac2102fabe4b",
+    "size": 5243456,
+    "time": 0.03445164446527345
+  },
+  "files": {
+    "qualification.json": {
+      "bytes": 1822,
+      "sha256": "92a3199e407ea5fa72695ffb35495d8129b60b45b78b5f5491d7c0c26855f2b1"
+    },
+    "segment002/catalog.txt": {
+      "bytes": 3766618,
+      "sha256": "35e8891c368709477f04d13a3adf1a245b344b0e2cd3401fa0e98f88bd61caf5"
+    },
+    "segment002/checkpoint.bin": {
+      "bytes": 5243456,
+      "sha256": "336e8a8e21bca601b34c8db75e1d8478164f6c010976cd953d075544d51b0110"
+    },
+    "segment002/dispatch.json": {
+      "bytes": 206,
+      "sha256": "2d5ef8361e478ee2c5496e8db4541ac4cdddfd709f1e62e0294f952a902b4113"
+    },
+    "segment002/native-exit.json": {
+      "bytes": 293,
+      "sha256": "2f1d922eff91e3ed7775b247c52f49bba1250637d5dc3319c7af08b177c3f3d9"
+    },
+    "segment002/previous.bin": {
+      "bytes": 5243456,
+      "sha256": "0f888be7404a8e5c935e5139fd8e2233a9a54450b7b0e8617889ac2102fabe4b"
+    },
+    "segment002/request.json": {
+      "bytes": 1186,
+      "sha256": "9fceb0e8fd77f3d96112389d9443eca9501b9c43f46bbecb380560a9cf056f46"
+    },
+    "segment002/result.json": {
+      "bytes": 3415,
+      "sha256": "3adc2891c612aaf0f3dc2f65436bd477f8f094b54295433f27360504c53c45b7"
+    },
+    "segment002/slurm-820.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "segment002/slurm-820.out": {
+      "bytes": 126,
+      "sha256": "1b14a7263565510d7396e5ea37c079ea73ab4c88a593c0bdcf07320e57f277ce"
+    },
+    "segment002/stderr.txt": {
+      "bytes": 2926,
+      "sha256": "a756f168b509a880e2f0f82eee94837c32801979ee5cb2d2aabc639a0e120750"
+    },
+    "segment002/stdout.raw": {
+      "bytes": 34976,
+      "sha256": "4c68f52f1478a75d21a5a53a3e7e273ad652a9a6016fa0df0901f979757b530f"
+    },
+    "segment003/dispatch.json": {
+      "bytes": 206,
+      "sha256": "bbe808ad30a2fcfe626e6a9da57cd68a4b1c6d84c7e681248bfdd3b7ed72c11f"
+    },
+    "segment003/request.json": {
+      "bytes": 1186,
+      "sha256": "820cc2e401bf5d1b5acc949f93d06b59bc376af13643645f75e5cc9839e57bb5"
+    },
+    "stage.sha256": {
+      "bytes": 242,
+      "sha256": "50c2955eb49718f46cc41ef4561afff44cbfbcf8df1b02e7b59acb2835da7760"
+    }
+  },
+  "full_M2c_accepted": false,
+  "full_period_evaluated": false,
+  "full_spatial_gate_evaluated": false,
+  "independently_recomputed_stage_extrema": {
+    "gas_budget": 1.6653345369377348e-14,
+    "gcl": 0.0,
+    "mean_field": 1.0285704527462004e-14,
+    "minimum_density": 0.9982659929522789,
+    "minimum_pressure": 0.09951656848419878,
+    "quadratic_face_fallbacks": 0,
+    "solve_residual": 1.0138907929608025e-11
+  },
+  "job": "820",
+  "native_stage_extrema": {
+    "gas_budget": 1.6653345369377348e-14,
+    "gcl": 0.0,
+    "mean_field": 1.0285704527462004e-14,
+    "minimum_density": 0.9982659929522789,
+    "minimum_pressure": 0.09951656848419878,
+    "quadratic_face_fallbacks": 0,
+    "solve_residual": 1.0138907929608025e-11
+  },
+  "native_wall_seconds": 4900.112596433999,
+  "next_job": "852",
+  "original_checkpoint": {
+    "digest": "0f888be7404a8e5c935e5139fd8e2233a9a54450b7b0e8617889ac2102fabe4b",
+    "finished": false,
+    "first": 2,
+    "last": 34,
+    "parent": "8ce9493694dde69f2693ce98634d05252ea0c98a4ac260668caf9769a27da063",
+    "size": 5243456,
+    "time": 0.017747816845746934
+  },
+  "parent_job": "782",
+  "prefix_only": true,
+  "represented_period": 0.2672612419124244,
+  "schema": "m2c-c02-rest32-standing-segment2-v1",
+  "stage_count": 64,
+  "stage_limits": {
+    "gas_budget": 1e-10,
+    "gcl": 1e-12,
+    "mean_field": 1e-09,
+    "quadratic_face_fallbacks": 0,
+    "solve_residual": 1e-09
+  },
+  "time": 0.03445164446527345
+}

@@ -25,12 +25,15 @@ def cross(a, b):
     )
 
 
-def outward(value, upper):
-    n = value * UNIT
-    whole = (
-        -((-n.numerator) // n.denominator) if upper else n.numerator // n.denominator
-    )
+def outward_ratio(numerator, denominator, upper):
+    """Round an integer ratio with a positive denominator to the enclosing grid."""
+    scaled = numerator << BITS
+    whole = -(-scaled // denominator) if upper else scaled // denominator
     return F(whole, UNIT)
+
+
+def outward(value, upper):
+    return outward_ratio(value.numerator, value.denominator, upper)
 
 
 def arctangent_reciprocal(den):

@@ -1,0 +1,132 @@
+{
+  "archive": {
+    "bytes": 116939,
+    "members": {
+      "checkpoint.bin": {
+        "bytes": 82460,
+        "sha256": "6dcf5ccb7885c4c85b73f58d45facc6573d23a83e42293aba0be4603dfbaf782"
+      },
+      "native-checkpoint.json": {
+        "bytes": 363,
+        "sha256": "3b664bddbe034eeb7e6a856160aa03b9196117ed0840579a02134f337575143f"
+      },
+      "native.json": {
+        "bytes": 96683,
+        "sha256": "d317e37b64520f058835ad7c0291a6869abcf9278b4bc57b853ab005c3fd61da"
+      },
+      "physical-byte-observation.json": {
+        "bytes": 360,
+        "sha256": "6e264e5cc4abb81b7031b78f33426cb3bb10a48108f2be6a010e928fbbb93d9c"
+      },
+      "refinement-release.json": {
+        "bytes": 4096,
+        "sha256": "b2cca83180376416329cc98f8922a359be9bb64c010461dc36908b1353316bc3"
+      },
+      "review.json": {
+        "bytes": 368979,
+        "sha256": "d1be6a5aa28b671366e78db5cec927e7b237d95028c02399bd7f527e5b8a2eed"
+      },
+      "standing-10/plan.json": {
+        "bytes": 551,
+        "sha256": "0192cab1eb29379d9762d594c1bc9fc11e9278f15b20be31fbde4108d18a3014"
+      },
+      "standing-10/stage/case.json": {
+        "bytes": 939,
+        "sha256": "7d0acf6e7180bcbd90a212b73869d578de9ba01fc717b9283c50aef8481998cd"
+      },
+      "standing-10/state/inputs.json": {
+        "bytes": 869,
+        "sha256": "f054947a9a136a6c3add87fd106a716d55ba63b8c442be88115d5c1955683304"
+      },
+      "standing-10/state/verified-start.json": {
+        "bytes": 335,
+        "sha256": "005b5e4605f50185d0a0529190ab2f5b8870994f7b551302013c1ecdf118b50d"
+      },
+      "standing-9/plan.json": {
+        "bytes": 551,
+        "sha256": "375147357c61e5ac7608f86fcb70482fb7d9996194b304d9f94f713632dc9548"
+      },
+      "standing-9/stage/case.json": {
+        "bytes": 937,
+        "sha256": "16f19d35e3e937ff1629af542366e23a9cde0dfbbfa163c404dc52312311b11e"
+      },
+      "standing-9/state/inputs.json": {
+        "bytes": 869,
+        "sha256": "ba3dc89ccaa3ae1f8e8c2f09d3fe8b3550f8358af57be0392d6d238b98fc4393"
+      },
+      "standing-9/state/verified-start.json": {
+        "bytes": 336,
+        "sha256": "39e5aae4a11ec176cbab933bebd66d7869fd568b42cf3cbe592407f925b2bcd5"
+      }
+    },
+    "sha256": "363a96e33b0f5ca00af4f09cf416b48ad803f9095f5b8cf39ab4dfd631ec3c0b"
+  },
+  "case": {
+    "args": [
+      "metric-event-checkpoint",
+      "standing",
+      "catalog.txt",
+      "4",
+      "128",
+      "8",
+      "checkpoint.bin"
+    ],
+    "binary": "2c64bf49d0f18d6a6432d11f3e72db36d20e9981153287428cf701e97a91e2bc",
+    "build": "14adc5a2-beee-449f-a8d0-dec6406583f2",
+    "cap_count": 128,
+    "capture_source": "25a04b64afc2033996b45b4f9a2980e305d9a44a",
+    "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+    "event_level": 8,
+    "matched_origin": "b690c005-3255-40bb-ba5d-29c54e07b9d1",
+    "memory": "16Gi",
+    "mesh": "regular",
+    "motion": "deforming",
+    "n": 8,
+    "parent_sha256": null,
+    "program": "m2c-alfven",
+    "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+    "seconds": 14220,
+    "source": "089d7e504817de92b679e7216acf8c47eaf5d260",
+    "threads": 4,
+    "wave": "standing",
+    "window": 1,
+    "wrapper": "a52a1993ce310a1f06422108cbf967315b13b00c194491923d63d1fdc3f25d25"
+  },
+  "checkpoint": {
+    "bytes": 82460,
+    "initial_gas": [
+      1.0,
+      0.2672612419124261,
+      0.5345224838248482,
+      0.8017837257372715,
+      1.1600000000000052
+    ],
+    "level": 8,
+    "sha256": "6dcf5ccb7885c4c85b73f58d45facc6573d23a83e42293aba0be4603dfbaf782",
+    "time": 0.0020879784524408156,
+    "window": 1
+  },
+  "face_witnesses": 3036,
+  "intervals": 256,
+  "native": "f114efd7-607b-4b6e-9d6a-d39b4f2824cb",
+  "original_review": "78c38a73-136d-4c9a-990f-50ddcdc7efe6",
+  "raw": {
+    "bytes": 1421644963,
+    "sha256": "961b86a314610ef789777b6ad429a6416d7fa1ef2cd283c565a1c9585fa48954"
+  },
+  "refinements": {
+    "10": {
+      "intervals": 1024,
+      "result": "pending",
+      "workflow": "0723f2dd-00be-4b16-926a-da863d5382da"
+    },
+    "9": {
+      "intervals": 512,
+      "result": "pending",
+      "workflow": "dac9b68b-be56-463c-b19e-dbdea804243b"
+    }
+  },
+  "review": "2a13c8f8-64ef-4081-9fd1-49734e1cac8a",
+  "schema": "openmhd-c02-first-standing-checkpoint-review-v1",
+  "whole_C02": false
+}

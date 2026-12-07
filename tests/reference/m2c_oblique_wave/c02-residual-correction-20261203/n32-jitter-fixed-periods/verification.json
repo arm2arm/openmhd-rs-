@@ -1,0 +1,188 @@
+{
+  "archive": {
+    "bytes": 58536,
+    "members": {
+      "standing/native.json": {
+        "bytes": 22305,
+        "sha256": "de1c3713fb6788802635e5a50080419187ec12071130801d9adbcf3891e38079"
+      },
+      "standing/plan.json": {
+        "bytes": 724,
+        "sha256": "5000d8d2bda613281ee7fd587486b5542ec921087158774fc1368e71df692b8c"
+      },
+      "standing/review/plan.json": {
+        "bytes": 17176,
+        "sha256": "a618e302d2a436c3d978058f784ba433b59275aa511afc26fce0a00baedbbca9"
+      },
+      "standing/review/stage/job.json": {
+        "bytes": 3290,
+        "sha256": "ac98a3b5360ae2ce46193dcca3723b62dc4f9cd8c58b71aaf4733c649c7b31cd"
+      },
+      "standing/review/stage/parts.json": {
+        "bytes": 22624,
+        "sha256": "f21b2bb7e7991c5b2658c9d18455b24153fdda4302a902bc296dd520e7db0b93"
+      },
+      "standing/review/state/inputs.json": {
+        "bytes": 25835,
+        "sha256": "03e631d048e5d9619291a34a4063d23795b8d1886678134a5ca9f0a0d297fb00"
+      },
+      "standing/review/state/outputs/review.json": {
+        "bytes": 3092,
+        "sha256": "ace1957c6d7e276dfb4b4e09d6a888b3cd3aa8d871b86900218c514f7e7f835d"
+      },
+      "standing/review/state/result.json": {
+        "bytes": 418,
+        "sha256": "2e4b0c7abdf29c1fafba3a0b6d6cb27263ea0b436120a1ed127c603d6910ae59"
+      },
+      "standing/review/state/terminal.json": {
+        "bytes": 197,
+        "sha256": "41e87ed30e2ae1ea6954d9d97baf74a6ed605e7cdb795e909a70d2ed13840e79"
+      },
+      "standing/review/state/verified-start.json": {
+        "bytes": 329,
+        "sha256": "242c8a134e29af5a5d2ee1df6530f3177139989b3e416422b7b7258985b2b650"
+      },
+      "standing/stage/case.json": {
+        "bytes": 834,
+        "sha256": "35b28573d96884df452c1b713d5d4736fe020dbd235523f5e553ac33ca2e3ede"
+      },
+      "standing/state/inputs.json": {
+        "bytes": 1134,
+        "sha256": "a21fc92e477fe1ca8cc15f7bd18ed38841bf4c9fd629a63cac52899f9fad3e87"
+      },
+      "standing/state/outputs/result.json": {
+        "bytes": 20358,
+        "sha256": "48346fae1223ad3d371794397e57b2fbd6c319e17e6a85830fa3062260088dd9"
+      },
+      "standing/state/result.json": {
+        "bytes": 553,
+        "sha256": "ff2051481167e50697db8bb91e51343f63e34b4a308b3febe711a638f8041029"
+      },
+      "standing/state/terminal.json": {
+        "bytes": 209,
+        "sha256": "ed9c7c13f4003c0114c04cfcfd05ddb239948f8a0f542b01f4e34049584bd39a"
+      },
+      "standing/state/verified-start.json": {
+        "bytes": 334,
+        "sha256": "4716ca4c6bf6982ca585d97874c0067a0d205d3b446c5e2786279c1b407c5838"
+      },
+      "standing/verified.json": {
+        "bytes": 3781,
+        "sha256": "8d36c2c628abd2167f995262d59becf658ebb1d1655f855d32ce0733e1c91431"
+      },
+      "travelling/native.json": {
+        "bytes": 22309,
+        "sha256": "deeb973d230e8f4e69acd44903a25c3bacb6a610962bac91248f3029bd7a5186"
+      },
+      "travelling/plan.json": {
+        "bytes": 724,
+        "sha256": "030afeda12e0bfa9e37e188a027a03cdff9de20cc5d632e5dac0d39a790f79fd"
+      },
+      "travelling/review/plan.json": {
+        "bytes": 17176,
+        "sha256": "3fdb20385418981ce053d01b668f0fef9e09402bc87e7b9ed9bb1c170a4d7b15"
+      },
+      "travelling/review/stage/job.json": {
+        "bytes": 3290,
+        "sha256": "a2639a6a1a818f90b8004d297a3b1f000d943c6d0834128143d02184e7bc1b20"
+      },
+      "travelling/review/stage/parts.json": {
+        "bytes": 22624,
+        "sha256": "264f1671f6d7c43f7e2c249c0ccb3148b0923b2c1a29abe469241024b0c6a0d5"
+      },
+      "travelling/review/state/inputs.json": {
+        "bytes": 25835,
+        "sha256": "ce273ac7fa943c089a7aa7eaee61335b33f6b1f5eb6893df076cd236b520b2b4"
+      },
+      "travelling/review/state/outputs/review.json": {
+        "bytes": 3138,
+        "sha256": "06044a4ec87b87b3266cb4eacb7523b592636f1f7426aa765683501e4df2fd00"
+      },
+      "travelling/review/state/result.json": {
+        "bytes": 418,
+        "sha256": "90baa1e1742a78a44e371f2b47f0182f2dbed0edeb03ae6aa59555901930e3bf"
+      },
+      "travelling/review/state/terminal.json": {
+        "bytes": 197,
+        "sha256": "97594d3c7e040bbeeeb8e9e71c0994f9e9c9db342bb01a28ec876e4a582597c8"
+      },
+      "travelling/review/state/verified-start.json": {
+        "bytes": 329,
+        "sha256": "0e7e32ad36a309e6df409e7801b2640b96358b7be2d928196d5fcee5a823adef"
+      },
+      "travelling/stage/case.json": {
+        "bytes": 838,
+        "sha256": "353bbb0722f5217c822a2dea9dc1af0252a20bc51e063f505c036551a40a49ae"
+      },
+      "travelling/state/inputs.json": {
+        "bytes": 1134,
+        "sha256": "80ff7e2ae50f4828b5d39ab8fd7ef8ba47413408ed6aa47036ef1209ab7e3813"
+      },
+      "travelling/state/outputs/result.json": {
+        "bytes": 20362,
+        "sha256": "f240462753a1fe51c6e986e80ce66538f799f963abc60ee84914a6a67cdc50ce"
+      },
+      "travelling/state/result.json": {
+        "bytes": 553,
+        "sha256": "6959f06b3713a07ad7c469169e50d50e3e38cdbbb5391f2ce06a57e155e70cfb"
+      },
+      "travelling/state/terminal.json": {
+        "bytes": 209,
+        "sha256": "4443c98702cc6008bbdbed4dd272a5cc2895674353d50ff4718e67acd019c663"
+      },
+      "travelling/state/verified-start.json": {
+        "bytes": 334,
+        "sha256": "bd50015b1ec6c00c51910a23873504f710b4232ebdbad4d9f4f8ba74c2401271"
+      },
+      "travelling/verified.json": {
+        "bytes": 3827,
+        "sha256": "2db69cf339b367b0ed574cc37111fa2b5eadbbc0442b643a62b70d2871f045e4"
+      }
+    },
+    "sha256": "0cbe72eeeef7378616afbf55e4055693de6d133fe53e6a1ede0de9bc9a9197d5"
+  },
+  "cap_count": 512,
+  "full_ladders_reduced": false,
+  "n": 32,
+  "results": {
+    "standing": {
+      "binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+      "checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "final_B_L1_over_amplitude": 0.06160130024520917,
+      "initial_B_L1_over_amplitude": 0.0454906294468627,
+      "native": "bcc0fd60-8133-44b2-8f59-38cf95826b3a",
+      "raw_sha256": "6883b1a8ec6ff1a0d41d708adfa8c4e20a79d203a710d8d1fbf8b4e9dd57a09a",
+      "review": "d34f52fa-9c1b-47bf-aae1-01ba52a89d8b",
+      "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+      "stages": 1026,
+      "steps": 513
+    },
+    "travelling": {
+      "binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+      "checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "final_B_L1_over_amplitude": 0.1396325573294288,
+      "initial_B_L1_over_amplitude": 0.0454906294468627,
+      "native": "8ba808fe-2226-4b54-bf65-6aed379f763f",
+      "raw_sha256": "e1867e16d008ca447de83af7548ec0047c23ad85d1d40068e625d61e2a4df8a3",
+      "review": "22335e64-7cec-4ba0-b611-48a0277b5097",
+      "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+      "stages": 1026,
+      "steps": 513
+    }
+  },
+  "whole_C02": false
+}

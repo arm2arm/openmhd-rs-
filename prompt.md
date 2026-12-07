@@ -1350,3 +1350,38 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **01:44:58 · Claude Code**
 
 > continue
+
+## 2026-12-03
+
+**20:40:26 · Orca (logged)**
+
+> is parallelization done by specific load balancing  like peano-hilbert curve chopping, and making parallel.
+
+**20:42:31 · Orca (logged)**
+
+> what stage are we? review and show what left to run 32^3 DM only  cosmological box?
+
+**21:21:53 · Orca (logged)**
+
+> can u parallize and prioritize speed up: Speed up Voronoi tessellation first.
+
+## 2026-12-04
+
+**00:11:17 · Orca (logged)**
+
+> is connction ok?
+
+**00:13:27 · Orca (logged)**
+
+> can u report what milesstones are arrived.
+
+**00:20:52 · Orca (logged)**
+
+> why this is in milestone still open:
+> Validate the separately named shared-face cell-average curl for periodic moving MHD. Candidate and gates.
+
+## 2026-12-07
+
+**21:15:00 · Orca (dispatched to Claude Code)**
+
+> Work on M2c to finalize, then report what is left.

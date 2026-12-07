@@ -1,0 +1,85 @@
+{
+  "checkpoint_format": 5562582376078376968,
+  "checkpoint_step": 589,
+  "controller_retained": false,
+  "end_time": "0x1.3ad5702df1976p-3",
+  "files": {
+    "allocation.log": {
+      "bytes": 785,
+      "sha256": "ae6b9eabb96d5eede7c3b74f7264ad467d81207296817d7917a1a7bca7e545e0"
+    },
+    "case.json": {
+      "bytes": 924,
+      "sha256": "fb2bd3d328fb97739275595dee4226e189692cc7d6cffb6c04351eb58c71aabf"
+    },
+    "checkpoint.bin": {
+      "bytes": 41943591,
+      "sha256": "d0b09eed76b6aa0833c6fdbfdb657f2290973e2df7fa09cfba2dc79fec834bab"
+    },
+    "expected.json": {
+      "bytes": 1765,
+      "sha256": "b043ded386ba7a3947f2e70515c3505e993ecfdedbe7e802a1e96fb39bdccd09"
+    },
+    "input-manifest.txt": {
+      "bytes": 2707,
+      "sha256": "37941368ffbca97ca35e8a3faf8a61a462865b61fd7f58f15f68075ccfa82982"
+    },
+    "linked.txt": {
+      "bytes": 420,
+      "sha256": "97b0c5651f370be8d22dcfa1ccb08054795ce867396c781257a846ba8a29050f"
+    },
+    "segment.json": {
+      "bytes": 237,
+      "sha256": "779172e1aa7427477c5b92d454e87724276a743dc5ffea9424dbdee705c57dbf"
+    },
+    "stderr.txt": {
+      "bytes": 301,
+      "sha256": "bf46a49cb67994dd2ea026c59fed69cbdb46f6e29443ab1f21f60ee54cf1a588"
+    },
+    "stdout.raw": {
+      "bytes": 158340,
+      "sha256": "25d818b66e8b9e22a6c14d1b5ce6f1385adc24e66eae7ee3ef847a1f1c53d925"
+    },
+    "submission-intent.json": {
+      "bytes": 666,
+      "sha256": "3218ce061b4f0d31ed2d97140800e7a5c258e5f8e41066f74264e30375bddfad"
+    },
+    "submission.json": {
+      "bytes": 59,
+      "sha256": "d347fd364ed0fed850691c51bc0ccd17320da1c88645570862ef68a812901a55"
+    },
+    "verified.json": {
+      "bytes": 2361,
+      "sha256": "bde4626de8fd3bdd705a599a4f636c636d1bb0e350ed17dc3e3be644ff979cd7"
+    }
+  },
+  "job": 412,
+  "mesh": "jitter",
+  "motion": "fixed",
+  "n": 64,
+  "observed_terminal": {
+    "array_id": 365,
+    "array_task": 0,
+    "elapsed": "03:26:17",
+    "exit": "0:0",
+    "job_id": 412,
+    "launcher": "c02-jitter64-fixed-next-newton-walltime/replay.sbatch",
+    "observed_utc": "2026-12-04T18:56:07Z",
+    "state": "COMPLETED",
+    "timelimit": "12:00:00"
+  },
+  "observed_utc": "2026-12-04T19:02:29.247922+00:00",
+  "old_array": 365,
+  "old_task": 0,
+  "previous_step": 444,
+  "scheduler_state": "COMPLETED",
+  "schema": "openmhd-c02-fixed-jitter-standing-newton-checkpoint-v1",
+  "seconds": 12373.196248430002,
+  "seconds_per_step": 85.33238792020691,
+  "steps": 145,
+  "storage_mount": "/lnnew26",
+  "threads": 8,
+  "wave": "standing",
+  "whole_C02": false,
+  "whole_period_finished": false
+}

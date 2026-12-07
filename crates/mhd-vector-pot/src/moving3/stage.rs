@@ -2,8 +2,190 @@
 use super::*;
 use crate::auxiliary3::{SmoothVelocity3, VelocitySample3};
 use mhd_core::{FaceCompletion, Primitive, cross, riemann_with_pressure_blend};
-use moving_mesh::three_d::fit::{FitOrder3, PointFit3, SampleKey3, StencilSample3};
+use moving_mesh::parallel;
+use moving_mesh::three_d::fit::{
+    CellAverageFit3, CellAveragePolynomial3, FitOrder3, PointFit3, SampleKey3, StencilSample3,
+};
 use moving_mesh::three_d::operator_mesh::{MeshFit3, OperatorMesh3};
+
+const STAGE_BATCH: NonZeroUsize = NonZeroUsize::new(4096).unwrap();
+const STAGE_GRAIN: NonZeroUsize = NonZeroUsize::new(32).unwrap();
+
+struct FaceRateSample {
+    electromotive: Vec3,
+    magnetic: Vec3,
+    max_speed: f64,
+}
+
+struct CellAverageFaceFit {
+    fit: CellAverageFit3,
+    owners: Vec<usize>,
+}
+
+pub(super) struct CellAverageFaceFits {
+    fits: Vec<CellAverageFaceFit>,
+    compact_covariances: Option<Vec<Tensor3>>,
+    reconstruction: FaceReconstruction3,
+}
+
+struct CompactFaceTrace {
+    polynomial: CellAveragePolynomial3<8>,
+    wide_minus_compact: [[f64; 8]; 3],
+}
+
+enum CellAverageFaceTraces {
+    Independent(Vec<CellAveragePolynomial3<8>>),
+    WideCenter(Vec<CompactFaceTrace>),
+}
+
+/// Apply the same difference of face means to both compact traces.
+fn with_wide_center(
+    compact: [[f64; 8]; 2],
+    offsets: [Vec3; 2],
+    gradient_differences: [&[[f64; 8]; 3]; 2],
+) -> [[f64; 8]; 2] {
+    let change: [f64; 8] = std::array::from_fn(|k| {
+        let [left, right] =
+            std::array::from_fn(|i| dot(offsets[i], gradient_differences[i].map(|row| row[k])));
+        0.5 * left + 0.5 * right
+    });
+    compact.map(|state| std::array::from_fn(|k| state[k] + change[k]))
+}
+
+impl CellAverageFaceTraces {
+    fn pair(
+        &self,
+        [left, right]: [usize; 2],
+        offsets: [Vec3; 2],
+        covariance: Tensor3,
+    ) -> Result<[[f64; 8]; 2]> {
+        match self {
+            Self::Independent(poly) => Ok([
+                poly[left].average(offsets[0], covariance)?,
+                poly[right].average(offsets[1], covariance)?,
+            ]),
+            Self::WideCenter(trace) => Ok(with_wide_center(
+                [
+                    trace[left].polynomial.average(offsets[0], covariance)?,
+                    trace[right].polynomial.average(offsets[1], covariance)?,
+                ],
+                offsets,
+                [
+                    &trace[left].wide_minus_compact,
+                    &trace[right].wide_minus_compact,
+                ],
+            )),
+        }
+    }
+}
+
+impl CellAverageFaceFits {
+    pub(super) fn build(
+        g: &ValidatedGeometry3,
+        stencils: &[MeshFit3],
+        reconstruction: FaceReconstruction3,
+    ) -> Result<Self> {
+        let covariance: Vec<_> = g
+            .cells()
+            .iter()
+            .map(|cell| {
+                cell.central_second_moment
+                    .map(|row| row.map(|v| v / cell.volume))
+            })
+            .collect();
+        let fits = parallel::map(stencils.len(), |i| -> Result<_> {
+            let stencil = &stencils[i];
+            let (owners, rows): (Vec<_>, Vec<_>) = stencil
+                .owners
+                .iter()
+                .copied()
+                .zip(stencil.fit.samples())
+                // The metric fit includes the central row. Periodic self
+                // images have nonzero displacement and remain in the fit.
+                .filter(|&(owner, row)| owner != i || row.displacement != [0.; 3])
+                .map(|(owner, row)| (owner, (row.displacement, covariance[owner])))
+                .unzip();
+            let cell = &g.cells()[i];
+            let fit =
+                CellAverageFit3::build(cell.volume, covariance[i], &rows).map_err(|error| {
+                    format!(
+                        "cell {} average reconstruction: {error}",
+                        cell.generator.id.entity()
+                    )
+                })?;
+            Ok(CellAverageFaceFit { fit, owners })
+        })
+        .into_iter()
+        .collect::<Result<_>>()?;
+        let compact_covariances = matches!(
+            reconstruction,
+            FaceReconstruction3::CompactCellAverages
+                | FaceReconstruction3::BlendedCellAverages
+                | FaceReconstruction3::WideCenterCompactJump
+        )
+        .then_some(covariance);
+        Ok(Self {
+            fits,
+            compact_covariances,
+            reconstruction,
+        })
+    }
+
+    fn reconstruct(
+        &self,
+        owner_fits: &[CellFits],
+        averages: &[[f64; 8]],
+    ) -> Result<CellAverageFaceTraces> {
+        let wide_polynomial = |i: usize| {
+            let wide = &self.fits[i];
+            let values = wide.owners.iter().map(|&j| averages[j]).collect::<Vec<_>>();
+            wide.fit.reconstruct(averages[i], &values)
+        };
+        let refit_samples = |linear: &MeshFit3, covariance: &[Tensor3]| {
+            linear
+                .owners
+                .iter()
+                .map(|&j| (averages[j], covariance[j]))
+                .collect::<Vec<_>>()
+        };
+        if self.reconstruction == FaceReconstruction3::WideCenterCompactJump {
+            let covariance = self
+                .compact_covariances
+                .as_deref()
+                .ok_or("missing compact face covariance")?;
+            let traces = parallel::map(averages.len(), |i| -> Result<_> {
+                let mut polynomial = wide_polynomial(i)?;
+                let linear = &owner_fits[i].linear;
+                let samples = refit_samples(linear, covariance);
+                let wide_minus_compact =
+                    polynomial.refit_gradient_with_difference(&linear.fit, &samples)?;
+                Ok(CompactFaceTrace {
+                    polynomial,
+                    wide_minus_compact,
+                })
+            })
+            .into_iter()
+            .collect::<Result<_>>()?;
+            return Ok(CellAverageFaceTraces::WideCenter(traces));
+        }
+        let independent = parallel::map(averages.len(), |i| -> Result<_> {
+            let mut poly = wide_polynomial(i)?;
+            if let Some(covariance) = &self.compact_covariances {
+                let linear = &owner_fits[i].linear;
+                let samples = refit_samples(linear, covariance);
+                if self.reconstruction == FaceReconstruction3::BlendedCellAverages {
+                    poly.average_refitted_gradient(&linear.fit, &samples)?;
+                } else {
+                    poly.refit_gradient(&linear.fit, &samples)?;
+                }
+            }
+            Ok(poly)
+        })
+        .into_iter()
+        .collect::<Result<_>>()?;
+        Ok(CellAverageFaceTraces::Independent(independent))
+    }
+}
 
 pub(super) struct CellFits {
     linear: MeshFit3,
@@ -110,6 +292,59 @@ impl CellFits {
         })
     }
 
+    pub(super) fn directional_potential_transport(
+        &self,
+        mesh: &OperatorMesh3,
+        i: usize,
+        relative: Vec3,
+        a: &[Vec3],
+        limited: &[[Vec3; 3]],
+    ) -> Result<Vec3> {
+        let weights = self.directional_weights(relative);
+        let mut transport = [0.; 3];
+        for (&(j, forward), w) in self.samples.iter().zip(weights) {
+            let (other, d, d_other) = side(mesh, i, j, forward);
+            let (owner, offset) = if w < 0. { (i, d) } else { (other, d_other) };
+            for (k, rate) in transport.iter_mut().enumerate() {
+                let trace = (a[owner][k] - a[i][k]) + dot(limited[owner][k], offset);
+                *rate += w * trace;
+            }
+        }
+        if transport.iter().any(|x| !x.is_finite()) {
+            return Err("nonfinite directional potential transport".into());
+        }
+        Ok(transport)
+    }
+
+    pub(super) fn linear_donor_observations(
+        &self,
+        mesh: &OperatorMesh3,
+        geometry: &ValidatedGeometry3,
+        i: usize,
+        relative: Vec3,
+        a: &[Vec3],
+        limited: &[[Vec3; 3]],
+    ) -> Vec<PotentialDonorObservation3> {
+        self.samples
+            .iter()
+            .zip(self.directional_weights(relative))
+            .map(|(&(j, forward), w)| {
+                let (other, d, d_other) = side(mesh, i, j, forward);
+                PotentialDonorObservation3 {
+                    owner: mesh.cells()[i].id,
+                    face: geometry.faces()[j].key,
+                    forward,
+                    centroid_contraction: dot(relative, d),
+                    rate_weight: w,
+                    neighbour_minus_owner: std::array::from_fn(|k| {
+                        (a[other][k] - a[i][k])
+                            + (dot(limited[other][k], d_other) - dot(limited[i][k], d))
+                    }),
+                }
+            })
+            .collect()
+    }
+
     /// Evaluate a quadratic donor at the face centroid and remove the
     /// receiver's Taylor curvature before the linear face fit.
     pub(super) fn quadratic_potential_transport(
@@ -190,13 +425,20 @@ impl CellFits {
         Ok(transport)
     }
 
-    pub(super) fn transport_time(&self, relative: Vec3) -> f64 {
+    fn directional_weights(&self, relative: Vec3) -> Vec<f64> {
         let coeff = self.faces.coefficients();
-        let raw_weights: Vec<_> = (0..self.samples.len())
+        let mut weights: Vec<_> = (0..self.samples.len())
             .map(|j| dot(relative, [coeff[1][j], coeff[2][j], coeff[3][j]]))
             .collect();
-        let others = &raw_weights[1..];
-        1. / (others.iter().sum::<f64>().abs() + others.iter().map(|v| v.abs()).sum::<f64>())
+        // The fit acts on sample differences from row zero. Use its actual
+        // rate coefficient after multiplying out those differences.
+        weights[0] = -weights[1..].iter().sum::<f64>();
+        weights
+    }
+
+    pub(super) fn transport_time(&self, relative: Vec3) -> f64 {
+        let weights = self.directional_weights(relative);
+        1. / (weights[0].abs() + weights[1..].iter().map(|v| v.abs()).sum::<f64>())
     }
 }
 
@@ -214,6 +456,10 @@ pub(super) enum FacePotential {
 }
 
 impl FacePotential {
+    pub(super) const LOW_DISSIPATION_POINT: Self = Self::CompactPoint {
+        downstream_weight: 31. / 64.,
+    };
+
     fn increment(self, jet: &PotentialJet, k: usize, offset: Vec3, chord: Vec3, jump: f64) -> f64 {
         let point = jet.increment(k, offset);
         match self {
@@ -291,6 +537,41 @@ impl PotentialJet {
         }
         result.jump_scale = scale;
         result
+    }
+
+    pub(super) fn limited_face_jets(
+        mesh: &OperatorMesh3,
+        faces: &[CellFits],
+        wide: &[MeshFit3],
+        potential: &[Vec3],
+        sampling: FacePotential,
+    ) -> Result<Vec<Self>> {
+        let fits = parallel::map(potential.len(), |i| match sampling {
+            FacePotential::Quadratic => Self::fit(&wide[i], potential),
+            FacePotential::CompactPoint { .. } => faces[i].compact_donor_jet(&wide[i], potential),
+        })
+        .into_iter()
+        .collect::<Result<Vec<_>>>()?;
+        Ok(parallel::map(potential.len(), |i| {
+            Self::limited(mesh, i, potential, &fits, sampling)
+        }))
+    }
+}
+
+#[derive(Clone, Copy)]
+pub(super) struct RawPotentialRate3 {
+    pub guide_cleaning: Vec3,
+    pub electromotive: Vec3,
+    pub distortion: Vec3,
+    pub relative_velocity: Vec3,
+    pub transport: Vec3,
+}
+
+impl RawPotentialRate3 {
+    pub(super) fn combine(self, transport: Vec3) -> Vec3 {
+        std::array::from_fn(|k| {
+            self.guide_cleaning[k] + (self.electromotive[k] - self.distortion[k] + transport[k])
+        })
     }
 }
 
@@ -392,9 +673,8 @@ impl Epoch {
         potentials: impl Iterator<Item = Vec3>,
     ) -> Result<Vec<Vec3>> {
         Ok(self
-            .op
-            .field()
-            .apply(&potentials.collect::<Vec<_>>())?
+            .magnetic
+            .field(&self.support, &potentials.collect::<Vec<_>>())?
             .into_iter()
             .map(|curl| add(curl, mean))
             .collect())
@@ -417,7 +697,7 @@ impl Epoch {
         origin: Vec3,
         b: Vec<Vec3>,
     ) -> Result<Closure> {
-        let mesh = self.op.field().mesh();
+        let mesh = self.magnetic.samples().mesh();
         let mut gas = Vec::with_capacity(b.len());
         let mut samples = Vec::with_capacity(b.len());
         let mut bulk = [0.; 3];
@@ -460,42 +740,92 @@ impl Epoch {
             bulk: bulk.map(|x| x / total),
         })
     }
+}
+
+impl StageGeometry<'_> {
     pub(super) fn rates(
         &self,
         state: &[CellState3],
         closed: &Closure,
         model: &Model3,
         velocity: &BTreeMap<CellId, Vec3>,
+        induction_transport: InductionTransport3,
     ) -> Result<Rates> {
-        let g = self.support.geometry();
-        let motion = self.rates.cells_and_faces();
-        let op = self.op.field();
+        self.rates_observing(
+            state,
+            closed,
+            model,
+            velocity,
+            induction_transport,
+            |_, _| {},
+        )
+    }
+
+    pub(super) fn rates_observing(
+        &self,
+        state: &[CellState3],
+        closed: &Closure,
+        model: &Model3,
+        velocity: &BTreeMap<CellId, Vec3>,
+        induction_transport: InductionTransport3,
+        mut observe: impl FnMut(RawPotentialRate3, Vec3),
+    ) -> Result<Rates> {
+        let g = self.epoch.support.geometry();
+        let motion = self.magnetic.rates.cells_and_faces();
+        let op = self.magnetic.samples();
         let mesh = op.mesh();
         let n = state.len();
         let q: Vec<_> = closed.gas.iter().copied().map(pack).collect();
+        let averages: Vec<[f64; 8]> = mesh
+            .cells()
+            .iter()
+            .enumerate()
+            .map(|(i, c)| {
+                std::array::from_fn(|k| {
+                    if k < 5 {
+                        state[i].conserved[k] / c.volume
+                    } else {
+                        closed.b[i][k - 5]
+                    }
+                })
+            })
+            .collect();
+        let face_traces = self
+            .epoch
+            .face_fits
+            .as_ref()
+            .map(|fits| fits.reconstruct(&self.epoch.fits, &averages))
+            .transpose()?;
         let a: Vec<_> = state.iter().map(|s| s.potential).collect();
         let phi: Vec<_> = state.iter().map(|s| [s.phi]).collect();
-        let q_grad: Vec<_> = self
-            .fits
-            .iter()
-            .map(|f| gradients(&f.linear, &q))
+        let q_grad: Vec<_> = parallel::map(n, |i| gradients(&self.epoch.fits[i].linear, &q))
+            .into_iter()
             .collect::<Result<_>>()?;
-        let a_grad: Vec<_> = op
-            .fits
-            .iter()
-            .map(|f| gradients(f, &a))
+        let a_grad: Vec<_> = parallel::map(n, |i| gradients(&op.fits[i], &a))
+            .into_iter()
             .collect::<Result<_>>()?;
-        let phi_grad: Vec<_> = op
-            .fits
-            .iter()
-            .map(|f| gradients(f, &phi).map(|v| v[0]))
+        let phi_grad: Vec<_> = parallel::map(n, |i| gradients(&op.fits[i], &phi).map(|v| v[0]))
+            .into_iter()
             .collect::<Result<_>>()?;
-        let q_lim: Vec<_> = (0..n)
-            .map(|i| limited(mesh, i, &q, &q_grad, false))
-            .collect();
-        let a_lim: Vec<_> = (0..n)
-            .map(|i| limited(mesh, i, &a, &a_grad, true))
-            .collect();
+        let q_lim = parallel::map(n, |i| limited(mesh, i, &q, &q_grad, false));
+        enum Donor {
+            Linear(Vec<[Vec3; 3]>),
+            CompactPoint(Vec<PotentialJet>),
+        }
+        let donor = match induction_transport {
+            InductionTransport3::LinearUpwind | InductionTransport3::DirectionalUpwind => {
+                Donor::Linear(parallel::map(n, |i| limited(mesh, i, &a, &a_grad, true)))
+            }
+            InductionTransport3::LowDissipationPoint => {
+                Donor::CompactPoint(PotentialJet::limited_face_jets(
+                    mesh,
+                    &self.epoch.fits,
+                    &op.fits,
+                    &a,
+                    FacePotential::LOW_DISSIPATION_POINT,
+                )?)
+            }
+        };
         let mut ratios = vec![1.0_f64; n];
         for f in mesh.faces() {
             let l = f.left;
@@ -504,14 +834,24 @@ impl Epoch {
             ratios[l] = ratios[l].min(ratio);
             ratios[r] = ratios[r].min(ratio);
         }
-        let mut face_flux = BTreeMap::new();
-        let mut solutions = Vec::new();
-        let mut db = vec![[0.; 3]; n];
-        for (j, f) in mesh.faces().iter().enumerate() {
+        let solve_face = |j: usize| -> Result<_> {
+            let f = &mesh.faces()[j];
             let l = f.left;
             let (r, dl, dr) = side(mesh, l, j, true);
-            let reconstruct = |i: usize, d: Vec3| {
+            let linear = |i: usize, d: Vec3| {
                 primitive(std::array::from_fn(|k| q[i][k] + dot(q_lim[i][k], d)))
+            };
+            let (left, right, fallback) = if let Some(traces) = &face_traces {
+                let [left, right] = traces.pair([l, r], [dl, dr], g.faces()[j].covariance)?;
+                let recover = |[rho, x, y, z, energy, bx, by, bz]: [f64; 8]| {
+                    model.eos.recover([rho, x, y, z, energy], [bx, by, bz])
+                };
+                match (recover(left), recover(right)) {
+                    (Ok(left), Ok(right)) => (left, right, 0),
+                    _ => (linear(l, dl), linear(r, dr), 1),
+                }
+            } else {
+                (linear(l, dl), linear(r, dr), 0)
             };
             let w = axpy(
                 [0.; 3],
@@ -522,8 +862,8 @@ impl Epoch {
             let face_velocity = axpy(w, wn - dot(w, f.normal), f.normal);
             let flux = riemann_with_pressure_blend(
                 model.eos,
-                reconstruct(l, dl),
-                reconstruct(r, dr),
+                left,
+                right,
                 f.normal,
                 face_velocity,
                 FaceCompletion::SignalWeighted,
@@ -535,10 +875,6 @@ impl Epoch {
                 model.reference_velocity,
             )
             .map(|x| f.area * x);
-            if l != r {
-                db[l] = sub(db[l], target);
-                db[r] = add(db[r], target);
-            }
             let entry = std::array::from_fn(|k| {
                 if k < 5 {
                     f.area * flux.fluid[k]
@@ -546,20 +882,64 @@ impl Epoch {
                     target[k - 5]
                 }
             });
-            face_flux.insert(g.faces()[j].key, entry);
-            solutions.push(flux);
-        }
-        let geom_rate = self.op.apply(&self.support, &self.rates, &a)?;
-        let mut raw = Vec::with_capacity(n);
-        let mut chi = Vec::with_capacity(n);
-        let mut target = Vec::with_capacity(n);
-        let mut timestep_limit = f64::INFINITY;
-        for (i, c) in mesh.cells().iter().enumerate() {
+            let sample = FaceRateSample {
+                electromotive: flux.electromotive,
+                magnetic: flux.magnetic,
+                max_speed: flux.max_speed,
+            };
+            Ok((entry, target, sample, fallback))
+        };
+        let mut face_flux = BTreeMap::new();
+        let mut solutions = Vec::with_capacity(mesh.faces().len());
+        let mut db = vec![[0.; 3]; n];
+        let mut face_reconstruction_fallbacks = 0;
+        // One solve per canonical face. Scatter the two incidences in
+        // their original order to preserve each cell's floating-point sum.
+        parallel::visit_ordered(
+            mesh.faces().len(),
+            STAGE_BATCH,
+            STAGE_GRAIN,
+            solve_face,
+            |j, result| -> Result<()> {
+                let (entry, target, sample, fallback) = result?;
+                let f = &mesh.faces()[j];
+                let l = f.left;
+                let r = f.right.expect("periodic operator");
+                if l != r {
+                    db[l] = sub(db[l], target);
+                    db[r] = add(db[r], target);
+                }
+                face_flux.insert(g.faces()[j].key, entry);
+                solutions.push(sample);
+                face_reconstruction_fallbacks += fallback;
+                Ok(())
+            },
+        )?;
+        let geom_rate = self.magnetic.rate(&self.epoch.support, &a)?;
+        let cell_rate = |i: usize| -> Result<_> {
+            let c = &mesh.cells()[i];
             let kinematics = motion.cell(g.cell_ref(i)?)?;
             let u = closed.auxiliary.sample(c.centroid)?;
             let relative = sub(kinematics.centroid_velocity, u.value);
-            let fit = &self.fits[i];
-            let transport = fit.potential_transport(mesh, i, relative, &a, &a_lim)?;
+            let fit = &self.epoch.fits[i];
+            let transport = match &donor {
+                Donor::Linear(limited)
+                    if induction_transport == InductionTransport3::DirectionalUpwind =>
+                {
+                    fit.directional_potential_transport(mesh, i, relative, &a, limited)?
+                }
+                Donor::Linear(limited) => {
+                    fit.potential_transport(mesh, i, relative, &a, limited)?
+                }
+                Donor::CompactPoint(jets) => fit.quadratic_potential_transport(
+                    mesh,
+                    i,
+                    relative,
+                    &a,
+                    jets,
+                    FacePotential::LOW_DISSIPATION_POINT,
+                )?,
+            };
             let mut emf = [0.; 3];
             let mut area = 0.;
             for &(j, _) in &fit.samples {
@@ -573,11 +953,15 @@ impl Epoch {
                 area += f.area;
             }
             let mean_source = cross(sub(u.value, model.reference_velocity), model.mean_field);
-            let mut rate = add(phi_grad[i], mean_source);
-            for (k, v) in rate.iter_mut().enumerate() {
-                let distortion: f64 = (0..3).map(|j| u.jacobian[j][k] * a[i][j]).sum();
-                *v += emf[k] / area - distortion + transport[k];
-            }
+            let rate = RawPotentialRate3 {
+                guide_cleaning: add(phi_grad[i], mean_source),
+                electromotive: emf.map(|x| x / area),
+                distortion: std::array::from_fn(|k| {
+                    (0..3).map(|j| u.jacobian[j][k] * a[i][j]).sum()
+                }),
+                relative_velocity: relative,
+                transport,
+            };
             let cs2 = model.eos.gamma() * q[i][4] / q[i][0];
             let radius = (3. * c.volume / (4. * std::f64::consts::PI)).cbrt();
             let cleaning = crate::gauge::Cleaning::default().bounds(cs2.sqrt(), radius)?;
@@ -599,39 +983,42 @@ impl Epoch {
                 let dw = sub(velocity[&c.id], velocity[&mesh.cells()[peer].id]);
                 bound = bound.min(radius / dot(dw, dw).sqrt());
             }
-            timestep_limit = timestep_limit.min(0.3 * bound);
             let div_a: f64 = (0..3).map(|k| a_grad[i][k][k]).sum();
-            chi.push(crate::gauge::Cleaning::default().rate(
-                state[i].phi,
-                div_a,
-                cs2.sqrt(),
-                radius,
-            )?);
-            raw.push(rate);
-            target.push(std::array::from_fn(|k| {
+            let cleaning_rate =
+                crate::gauge::Cleaning::default().rate(state[i].phi, div_a, cs2.sqrt(), radius)?;
+            let physical = std::array::from_fn(|k| {
                 (db[i][k] - kinematics.volume_rate * closed.b[i][k]) / c.volume
-            }));
-        }
-        let raw_curl = op.apply(&raw)?;
+            });
+            Ok((rate, cleaning_rate, physical, 0.3 * bound))
+        };
+        let mut raw = Vec::with_capacity(n);
+        let mut chi = Vec::with_capacity(n);
+        let mut target = Vec::with_capacity(n);
+        let mut timestep_limit = f64::INFINITY;
+        parallel::visit_ordered(
+            n,
+            STAGE_BATCH,
+            STAGE_GRAIN,
+            cell_rate,
+            |_, result| -> Result<()> {
+                let (rate, cleaning_rate, physical, bound) = result?;
+                timestep_limit = timestep_limit.min(bound);
+                chi.push(cleaning_rate);
+                raw.push(rate.combine(rate.transport));
+                target.push(physical);
+                observe(rate, physical);
+                Ok(())
+            },
+        )?;
+        let raw_curl = self.magnetic.field(&self.epoch.support, &raw)?;
         let defect = (0..n)
             .map(|i| sub(sub(target[i], geom_rate[i]), raw_curl[i]))
             .collect();
         let averages = mesh
             .cells()
             .iter()
-            .enumerate()
-            .map(|(i, c)| {
-                (
-                    c.id,
-                    std::array::from_fn(|k| {
-                        if k < 5 {
-                            state[i].conserved[k] / c.volume
-                        } else {
-                            closed.b[i][k - 5]
-                        }
-                    }),
-                )
-            })
+            .zip(averages)
+            .map(|(cell, average)| (cell.id, average))
             .collect();
         if !timestep_limit.is_finite() || timestep_limit <= 0. {
             return Err("invalid MHD timestep limit".into());
@@ -643,6 +1030,7 @@ impl Epoch {
             defect,
             face_flux,
             averages,
+            face_reconstruction_fallbacks,
         })
     }
 }
@@ -650,6 +1038,104 @@ impl Epoch {
 #[cfg(test)]
 mod compact_donor_tests {
     use super::*;
+
+    #[test]
+    fn directional_upwind_is_continuous_at_the_geometric_donor_switch() {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites = super::super::tests::cubic_jitter_sites();
+        let g = HalfSpaceOracle3::build_supported_periodic(domain, &sites).unwrap();
+        let mesh = OperatorMesh3::from_validated(g.geometry()).unwrap();
+        let eps = 2.0_f64.powi(-30);
+        let (i, fit, toward_owner, toward_peer) = (0..sites.len())
+            .find_map(|i| {
+                let fit = CellFits::build(&mesh, i).unwrap();
+                let (j, forward) = fit.samples[0];
+                let (other, offset, _) = side(&mesh, i, j, forward);
+                if other == i {
+                    return None;
+                }
+                let coefficient = std::array::from_fn(|k| {
+                    -fit.faces.coefficients()[k + 1][1..].iter().sum::<f64>()
+                });
+                let tangential = axpy(
+                    coefficient,
+                    -dot(offset, coefficient) / dot(offset, offset),
+                    offset,
+                );
+                let toward_owner = axpy(tangential, -eps, offset);
+                let toward_peer = axpy(tangential, eps, offset);
+                let isolated = fit.samples[1..].iter().all(|&(j, forward)| {
+                    let (_, d, _) = side(&mesh, i, j, forward);
+                    (dot(toward_owner, d) < 0.) == (dot(toward_peer, d) < 0.)
+                });
+                (isolated
+                    && dot(toward_owner, offset) < 0.
+                    && dot(toward_peer, offset) > 0.
+                    && fit.directional_weights(tangential)[0] > 1e-3)
+                    .then_some((i, fit, toward_owner, toward_peer))
+            })
+            .expect("a geometric switch of the reference sample on the unstructured fixture");
+        let (j, forward) = fit.samples[0];
+        let (other, d, _) = side(&mesh, i, j, forward);
+        let mut a = vec![[0.; 3]; sites.len()];
+        a[other] = [1., -2., 4.];
+        let limited = vec![[[0.; 3]; 3]; sites.len()];
+        let measure = |direction| {
+            (
+                fit.potential_transport(&mesh, i, direction, &a, &limited)
+                    .unwrap(),
+                fit.directional_potential_transport(&mesh, i, direction, &a, &limited)
+                    .unwrap(),
+            )
+        };
+        let lo = measure(toward_owner);
+        let hi = measure(toward_peer);
+        let scale = fit.directional_weights(axpy(toward_owner, eps, d))[0];
+        let expected = a[other].map(|x| scale * x);
+        let old_jump = sub(hi.0, lo.0);
+        let error = sub(old_jump, expected);
+        let continuous_jump = sub(hi.1, lo.1);
+        assert!(dot(old_jump, old_jump).sqrt() > 1e-3);
+        assert!(dot(error, error).sqrt() < 1e-6);
+        assert!(dot(continuous_jump, continuous_jump).sqrt() < 1e-6);
+        let constant = vec![[2., -3., 6.]; sites.len()];
+        assert_eq!(
+            fit.directional_potential_transport(&mesh, i, toward_peer, &constant, &limited)
+                .unwrap(),
+            [0.; 3]
+        );
+        println!(
+            "DIRECTIONAL_UPWIND_SWITCH {scale:.17e} {:.17e} {:.17e}",
+            dot(old_jump, old_jump).sqrt(),
+            dot(continuous_jump, continuous_jump).sqrt()
+        );
+    }
+
+    #[test]
+    fn wide_center_keeps_the_compact_jump_in_either_face_orientation() {
+        let compact = [[3.; 8], [5.; 8]];
+        let offsets = [[0.25, 0.125, 0.], [-0.5, 0.25, 0.]];
+        let left = [[4.; 8], [8.; 8], [0.; 8]];
+        let right = [[2.; 8], [0.; 8], [0.; 8]];
+        let traces = with_wide_center(compact, offsets, [&left, &right]);
+        assert_eq!(traces, [[3.5; 8], [5.5; 8]]);
+        assert_eq!(
+            with_wide_center(
+                [compact[1], compact[0]],
+                [offsets[1], offsets[0]],
+                [&right, &left]
+            ),
+            [traces[1], traces[0]]
+        );
+        assert_eq!(
+            with_wide_center(compact, offsets, [&[[0.; 8]; 3]; 2]),
+            compact
+        );
+    }
 
     #[test]
     fn one_ring_recovers_all_quadratic_slopes_on_an_asymmetric_product() {

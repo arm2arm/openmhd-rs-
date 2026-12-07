@@ -1,0 +1,136 @@
+{
+  "archive": {
+    "bytes": 9804,
+    "sha256": "f1146c5f75ee2e56fd74400bdcd54725f577b2b8bc813740979939d8c29f8a9d"
+  },
+  "cases": {
+    "compact": {
+      "diagnostic": "02fb71a3-5edd-4284-b571-76253dcd69ae",
+      "native": "0bdb069a-2a6a-45f6-892e-c6d750131ef1",
+      "result": {
+        "amplitude_ratio": 0.9197493673403925,
+        "in_phase": 0.9182309368669715,
+        "phase_radians": -0.05746950695902795,
+        "quadrature": -0.05282845164734547,
+        "relative_residual_rms": 0.004036271808437662
+      }
+    },
+    "limited": {
+      "diagnostic": "10efa8ff-c03a-404f-8678-8af073583ec5",
+      "native": "7a18d183-f8b2-4cb8-a166-cc317d7982f5",
+      "result": {
+        "amplitude_ratio": 0.8509464359104907,
+        "in_phase": 0.8505156343125614,
+        "phase_radians": 0.03182151576477152,
+        "quadrature": 0.027073835684442778,
+        "relative_residual_rms": 0.03379996615432706
+      }
+    }
+  },
+  "failed_original": {
+    "diagnostic": "ValueError: all original stage rows",
+    "log": {
+      "bytes": 2487,
+      "sha256": "d16606dacc059785b7f39534f633fa2eb4a8b38e855f6c79bfbaa247ccedc1e3"
+    },
+    "terminal": {
+      "id": "b45e8b2d-b552-401a-b20e-6d2f746b989d",
+      "name": "openmhd-c02-harmonic-f7aaed5dc0fc",
+      "status": "failed",
+      "version": 1,
+      "workflow": "openmhd-c02-harmonic-f7aaed5dc0fc.1"
+    }
+  },
+  "full_C02_qualified": false,
+  "members": {
+    "compact/plan.json": {
+      "bytes": 3783,
+      "sha256": "038a9e87986390676331f95f0a7248390994317a664700f506d288733c8370ff"
+    },
+    "compact/state/id.json": {
+      "bytes": 100,
+      "sha256": "33f669357b43e38a8797e20dde4042c69dc13ec4c09e63fd15bb4663e18f35da"
+    },
+    "compact/state/inputs.json": {
+      "bytes": 5674,
+      "sha256": "d41033e7ffbf4b67d25ae175d54c65de7622437ba9dc09307406b009cf5e9186"
+    },
+    "compact/state/outputs/harmonic.json": {
+      "bytes": 2809,
+      "sha256": "99ea7ba4ed506b14d5804bf85d1d9a737a45d2e931a024ac2781a5484886ea9a"
+    },
+    "compact/state/result.json": {
+      "bytes": 417,
+      "sha256": "98a89efe80fa6c464be3b5e371233258518e8c4bafd3a7981c43265a8219a38d"
+    },
+    "compact/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "9aad33a19965c3ee1e16543fc40fd70f71674bac4a0de8bb343c155f23c43cbb"
+    },
+    "compact/verified.json": {
+      "bytes": 3443,
+      "sha256": "cd40412cb98a7eb214aaedfc12ed581f0407a4697ecc3ad51f3cf7f714e2b02e"
+    },
+    "compact/workflow.json": {
+      "bytes": 3938,
+      "sha256": "405849920b20c3f93127ea76a3410fd03e0935c91c5750ec89582bb4a9348504"
+    },
+    "control/plan.json": {
+      "bytes": 1482,
+      "sha256": "b416e0a967be88f1d9b30c4dbe75b1740f3c8dc5bdeecb2b225a025091765c3b"
+    },
+    "control/state/outputs/harmonic.json": {
+      "bytes": 188,
+      "sha256": "fb3b4c04379ff8f2f30ecbdc1a225f7a0ffd950ed39ed13df5ea71673c3ae3bb"
+    },
+    "control/state/terminal.json": {
+      "bytes": 217,
+      "sha256": "d52d4415525503b289409c80e0497744d7487d2dcdcdb01ff4475a513dd56f9e"
+    },
+    "control/verified.json": {
+      "bytes": 1978,
+      "sha256": "70181fc320874fa79e62c00ba97a209b79047aea2628565984ad3faed9605485"
+    },
+    "limited/plan.json": {
+      "bytes": 3783,
+      "sha256": "814e2907e6fe43742f538569174a9dc39b2af20f859daf64c615c626b73674be"
+    },
+    "limited/state/id.json": {
+      "bytes": 100,
+      "sha256": "c5a302eff236fb0df276efdf2d5a1297521e4f5a26008ffe23bb355b4179c548"
+    },
+    "limited/state/inputs.json": {
+      "bytes": 5674,
+      "sha256": "bf4a1ddb6519986ffe9e9808080be223c22163392b51901ce396ba39f4dcfdec"
+    },
+    "limited/state/outputs/harmonic.json": {
+      "bytes": 2722,
+      "sha256": "3627605f9aac18fb4c8c2bd4ca283c5ec36f2f764a30bc9349aad74fe8862555"
+    },
+    "limited/state/result.json": {
+      "bytes": 417,
+      "sha256": "75522237bb66ba63ff06ac4e13c7a7c5bc938dc7083532a20022b6d6c7c954a3"
+    },
+    "limited/state/terminal.json": {
+      "bytes": 191,
+      "sha256": "db9cce86e90f304e64c5b8c9cfc7d67729e7875ec4ad9b3497a9c811bbccd2a1"
+    },
+    "limited/verified.json": {
+      "bytes": 3354,
+      "sha256": "efd1843388ef132fbf11fc4cd72775d5678cccc8ac9a75b1ad7c522da3e3b91f"
+    },
+    "limited/workflow.json": {
+      "bytes": 3938,
+      "sha256": "2826fd0e9292b15f303e0405fbe1d0e229ee0b2904d3e6c8f084952759c963ac"
+    },
+    "original-compact-failure.json": {
+      "bytes": 390,
+      "sha256": "2ed4fda5799daed83606efef1e8043135f59bd475cb3f7ed8348441f42ba5772"
+    },
+    "summary.json": {
+      "bytes": 8112,
+      "sha256": "bdf22e18dc6929dafb086005990f17a6a14d99df44e1c55691e6e55f41023dfe"
+    }
+  },
+  "schema": "openmhd-c02-compact-harmonic-pair-v1"
+}

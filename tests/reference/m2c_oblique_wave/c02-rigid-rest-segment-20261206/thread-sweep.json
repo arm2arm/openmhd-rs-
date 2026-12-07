@@ -1,0 +1,393 @@
+{
+  "archive": {
+    "bytes": 3241902,
+    "sha256": "344850baba17b9066bf0d50be216a3cdfe768a865fd47dac1cf688e4646bf726"
+  },
+  "dispatch": {
+    "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+    "catalog": {
+      "bytes": 3766618,
+      "sha256": "35e8891c368709477f04d13a3adf1a245b344b0e2cd3401fa0e98f88bd61caf5"
+    },
+    "checkpoint": {
+      "bytes": 5243456,
+      "sha256": "8ce9493694dde69f2693ce98634d05252ea0c98a4ac260668caf9769a27da063"
+    },
+    "checkpoint_job": "769",
+    "job": "788",
+    "order": [
+      8,
+      4,
+      12
+    ],
+    "physical_assessment": "two steps from the same restart state",
+    "source": "63e37d09949c5c2dc9911b7e813c93063db74adc"
+  },
+  "files": {
+    "dispatch.json": {
+      "bytes": 536,
+      "sha256": "ff24b179abc6745bc3ca9ecccb2d9a61c6d14181cb24a25a8e0371cdee384381"
+    },
+    "slurm-788.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "slurm-788.out": {
+      "bytes": 102,
+      "sha256": "005c3c708ba2cd3db6ff4f5f7b4ce447c5e9755438876549952b0dda763a15db"
+    },
+    "stage.sha256": {
+      "bytes": 323,
+      "sha256": "bfda91956221c6530836794f6ecc11b193eb9b10dd312f6a69389870f2582f79"
+    },
+    "thread_sweep.py": {
+      "bytes": 7593,
+      "sha256": "35aa2691154ba811e5347f305ba64e54829c07dacf01aaccb09a859ba13640fe"
+    },
+    "threads04/checkpoint.bin": {
+      "bytes": 5243456,
+      "sha256": "e29063aa0cbccac70bf0f52779e3235f0af6506d35de292be55fa391704bc42e"
+    },
+    "threads04/exit.json": {
+      "bytes": 318,
+      "sha256": "bdac5fbfea237985bd7a520c18f21136616f7e7e78e98fdef8fad0347273fa07"
+    },
+    "threads04/stderr.txt": {
+      "bytes": 372,
+      "sha256": "de69ab9a28b1e6a180f4ddc87b6b48c6469cb1390bcae3c1652a3ff17319f335"
+    },
+    "threads04/stdout.raw": {
+      "bytes": 2180,
+      "sha256": "2c3d78e803bd47326cad0640ad274aad565093a07f30184624b2fdf7b63c1eaa"
+    },
+    "threads04/verification.json": {
+      "bytes": 1475,
+      "sha256": "0f68b4041b6be366f9a486b85064070c08c0e45a3bf25d1a3a2721ed2346c2c1"
+    },
+    "threads08/exit.json": {
+      "bytes": 350,
+      "sha256": "1cfefef2c8a3ee2b322ae2c319b6dad922ac77e49b3a4ee17f0fb9331de53ff3"
+    },
+    "threads08/stderr.txt": {
+      "bytes": 372,
+      "sha256": "ef8246aa5d3c5da2881663391c946e9788a8842f3969f7cf772ed519587250de"
+    },
+    "threads08/verification.json": {
+      "bytes": 1505,
+      "sha256": "29940c98cd97335218b11a31773ee4c2e2bc03916303784b3e331d4cf07302af"
+    },
+    "threads12/exit.json": {
+      "bytes": 384,
+      "sha256": "0fff7bf6a16b02c805c35540785b82eea08160c2e1433299f08d910a707194c6"
+    },
+    "threads12/stderr.txt": {
+      "bytes": 372,
+      "sha256": "6cb33c16049cbb9a4e4b0ffc00b807ba7ea007c30df68cf4d333f5b4ed2db43a"
+    },
+    "threads12/verification.json": {
+      "bytes": 1543,
+      "sha256": "f63be229ced9cd5392cd94a76b4c3fb6127db77cbdf75309c1c1bc0282e55ed3"
+    },
+    "verification.json": {
+      "bytes": 6851,
+      "sha256": "9a4dcad7db0eec53d23b0e0e7d1a454febe9f34a0b4fad5f1a43dec5d3a20f86"
+    }
+  },
+  "measurement": {
+    "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+    "checkpoint_job": "769",
+    "full_period": false,
+    "job": "788",
+    "order": [
+      8,
+      4,
+      12
+    ],
+    "parent": {
+      "digest": "8ce9493694dde69f2693ce98634d05252ea0c98a4ac260668caf9769a27da063",
+      "finished": false,
+      "first": 0,
+      "last": 2,
+      "parent": "-",
+      "size": 5243456,
+      "time": 0.0010439892262204078
+    },
+    "records": {
+      "12": {
+        "arguments": [
+          "--rigid-rest-frame",
+          "--time-stages",
+          "resume-projected-initial-segment-v1",
+          "standing",
+          "catalog.txt",
+          "12",
+          "512",
+          "2",
+          "previous.bin",
+          "checkpoint.bin"
+        ],
+        "checkpoint": {
+          "bytes": 5243456,
+          "sha256": "e29063aa0cbccac70bf0f52779e3235f0af6506d35de292be55fa391704bc42e"
+        },
+        "cpus": [
+          4,
+          19,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          44,
+          45
+        ],
+        "extrema": {
+          "gas_budget": 7.993605777301127e-15,
+          "gcl": 0.0,
+          "mean_field": 5.435593087072584e-15,
+          "min_density": 0.9998531278483618,
+          "min_pressure": 0.09966574061950519,
+          "quadratic_face_fallbacks": 0,
+          "solve_residual": 1.011154276625284e-11
+        },
+        "initial_seconds": 87.081099338,
+        "marker": {
+          "digest": "e29063aa0cbccac70bf0f52779e3235f0af6506d35de292be55fa391704bc42e",
+          "finished": false,
+          "first": 2,
+          "last": 4,
+          "parent": "8ce9493694dde69f2693ce98634d05252ea0c98a4ac260668caf9769a27da063",
+          "size": 5243456,
+          "time": 0.0020879784524408156
+        },
+        "median_heun_seconds": 77.44154799750001,
+        "stdout": {
+          "bytes": 2180,
+          "sha256": "2c3d78e803bd47326cad0640ad274aad565093a07f30184624b2fdf7b63c1eaa"
+        },
+        "steps": [
+          {
+            "geometry": 3.84e-07,
+            "heun": 79.516435958,
+            "operators": 8.1e-08,
+            "path": 0.005794155
+          },
+          {
+            "geometry": 4.46e-07,
+            "heun": 75.366660037,
+            "operators": 7.7e-08,
+            "path": 0.008105067
+          }
+        ],
+        "threads": 12,
+        "wall_seconds": 244.04553923099957
+      },
+      "4": {
+        "arguments": [
+          "--rigid-rest-frame",
+          "--time-stages",
+          "resume-projected-initial-segment-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "512",
+          "2",
+          "previous.bin",
+          "checkpoint.bin"
+        ],
+        "checkpoint": {
+          "bytes": 5243456,
+          "sha256": "e29063aa0cbccac70bf0f52779e3235f0af6506d35de292be55fa391704bc42e"
+        },
+        "cpus": [
+          4,
+          19,
+          28,
+          29
+        ],
+        "extrema": {
+          "gas_budget": 7.993605777301127e-15,
+          "gcl": 0.0,
+          "mean_field": 5.435593087072584e-15,
+          "min_density": 0.9998531278483618,
+          "min_pressure": 0.09966574061950519,
+          "quadratic_face_fallbacks": 0,
+          "solve_residual": 1.011154276625284e-11
+        },
+        "initial_seconds": 219.932183464,
+        "marker": {
+          "digest": "e29063aa0cbccac70bf0f52779e3235f0af6506d35de292be55fa391704bc42e",
+          "finished": false,
+          "first": 2,
+          "last": 4,
+          "parent": "8ce9493694dde69f2693ce98634d05252ea0c98a4ac260668caf9769a27da063",
+          "size": 5243456,
+          "time": 0.0020879784524408156
+        },
+        "median_heun_seconds": 180.516102362,
+        "stdout": {
+          "bytes": 2180,
+          "sha256": "2c3d78e803bd47326cad0640ad274aad565093a07f30184624b2fdf7b63c1eaa"
+        },
+        "steps": [
+          {
+            "geometry": 2.99e-07,
+            "heun": 181.921506457,
+            "operators": 8.8e-08,
+            "path": 0.007338575
+          },
+          {
+            "geometry": 3.39e-07,
+            "heun": 179.110698267,
+            "operators": 7.6e-08,
+            "path": 0.007336509
+          }
+        ],
+        "threads": 4,
+        "wall_seconds": 583.2515059590005
+      },
+      "8": {
+        "arguments": [
+          "--rigid-rest-frame",
+          "--time-stages",
+          "resume-projected-initial-segment-v1",
+          "standing",
+          "catalog.txt",
+          "8",
+          "512",
+          "2",
+          "previous.bin",
+          "checkpoint.bin"
+        ],
+        "checkpoint": {
+          "bytes": 5243456,
+          "sha256": "e29063aa0cbccac70bf0f52779e3235f0af6506d35de292be55fa391704bc42e"
+        },
+        "cpus": [
+          4,
+          19,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ],
+        "extrema": {
+          "gas_budget": 7.993605777301127e-15,
+          "gcl": 0.0,
+          "mean_field": 5.435593087072584e-15,
+          "min_density": 0.9998531278483618,
+          "min_pressure": 0.09966574061950519,
+          "quadratic_face_fallbacks": 0,
+          "solve_residual": 1.011154276625284e-11
+        },
+        "initial_seconds": 119.472930316,
+        "marker": {
+          "digest": "e29063aa0cbccac70bf0f52779e3235f0af6506d35de292be55fa391704bc42e",
+          "finished": false,
+          "first": 2,
+          "last": 4,
+          "parent": "8ce9493694dde69f2693ce98634d05252ea0c98a4ac260668caf9769a27da063",
+          "size": 5243456,
+          "time": 0.0020879784524408156
+        },
+        "median_heun_seconds": 100.49464347,
+        "stdout": {
+          "bytes": 2180,
+          "sha256": "2c3d78e803bd47326cad0640ad274aad565093a07f30184624b2fdf7b63c1eaa"
+        },
+        "steps": [
+          {
+            "geometry": 2.9e-07,
+            "heun": 100.985053342,
+            "operators": 8.8e-08,
+            "path": 0.006179489
+          },
+          {
+            "geometry": 2.39e-07,
+            "heun": 100.004233598,
+            "operators": 8.1e-08,
+            "path": 0.005305046
+          }
+        ],
+        "threads": 8,
+        "wall_seconds": 322.5355529260014
+      }
+    },
+    "relative_heun_speed": {
+      "12": 2.3309981144466208,
+      "4": 1.0,
+      "8": 1.7962758623636321
+    },
+    "schema": "m2c-c02-rest32-resume-thread-sweep-v1",
+    "scientific_bytes_identical": true,
+    "source": "63e37d09949c5c2dc9911b7e813c93063db74adc",
+    "topology": [
+      {
+        "core": 4,
+        "cpu": 4,
+        "socket": 0
+      },
+      {
+        "core": 25,
+        "cpu": 19,
+        "socket": 0
+      },
+      {
+        "core": 4,
+        "cpu": 28,
+        "socket": 1
+      },
+      {
+        "core": 5,
+        "cpu": 29,
+        "socket": 1
+      },
+      {
+        "core": 6,
+        "cpu": 30,
+        "socket": 1
+      },
+      {
+        "core": 8,
+        "cpu": 31,
+        "socket": 1
+      },
+      {
+        "core": 9,
+        "cpu": 32,
+        "socket": 1
+      },
+      {
+        "core": 10,
+        "cpu": 33,
+        "socket": 1
+      },
+      {
+        "core": 11,
+        "cpu": 34,
+        "socket": 1
+      },
+      {
+        "core": 12,
+        "cpu": 35,
+        "socket": 1
+      },
+      {
+        "core": 26,
+        "cpu": 44,
+        "socket": 1
+      },
+      {
+        "core": 27,
+        "cpu": 45,
+        "socket": 1
+      }
+    ]
+  },
+  "schema": "m2c-c02-rest32-verified-worker-sweep-v1"
+}

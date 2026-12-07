@@ -1,0 +1,61 @@
+{
+  "accepted_steps": 1025,
+  "finest_error_limit": 0.02,
+  "finest_error_within_limit": false,
+  "native": "1f6eaa33-9de2-4fb9-af21-1ce97dbf9e09",
+  "physical_checks": {
+    "gas_budgets": true,
+    "gcl": true,
+    "mean_field": true,
+    "positive_stages": true,
+    "projection": true,
+    "quadratic_face_coverage": true
+  },
+  "physical_review": {
+    "inputs": "fad2684125b51b48226b8aadefe7c43f8e806ae0fff44970acf5a4642054e530",
+    "outputs": {
+      "review.json": {
+        "bytes": 3110,
+        "sha256": "6b1d62149783d3190a284cb7c589b408019c39a8635ecbc7443c7b3d776ddfd8"
+      }
+    },
+    "spec": "35ad5d76a21d41d004fb7bd75f88a7756b816f0957e1db28a5b68e3e7a5fa6d1",
+    "uuid": "11c375be-cbf4-449e-9921-c7a85ed7cb40",
+    "workflow": "openmhd-c02-wave64-review-88a7cddc1fa7.1"
+  },
+  "relative_magnetic_error": 0.021022838730207227,
+  "retained_files": {
+    "native-result.json": {
+      "bytes": 26160,
+      "sha256": "f196ca385e880a34780dc40cccce3d77d0151d7ddbd4d2d0c0fce35c62deea0c"
+    },
+    "native-terminal.json": {
+      "bytes": 213,
+      "sha256": "0e84c8bda879f6b9610d11740be3b3b007304f44e0188b6b1791739502a3729c"
+    },
+    "native-workflow.json": {
+      "bytes": 555,
+      "sha256": "c94e2e3e6a41cf5d7adb6861d6de06d355e9c2e08875c52696568e84e3dbf96e"
+    },
+    "review-inputs.json": {
+      "bytes": 27655,
+      "sha256": "fad2684125b51b48226b8aadefe7c43f8e806ae0fff44970acf5a4642054e530"
+    },
+    "review-terminal.json": {
+      "bytes": 201,
+      "sha256": "8ddd0624bd95855956b3bbb93f40da1429d3585f55c76ac06567c82652bdfe1a"
+    },
+    "review-workflow.json": {
+      "bytes": 420,
+      "sha256": "978148b6343a66ee9c7c8e80088f5f86d4a24a3cb57955c32088c2e410d2e1dd"
+    },
+    "review.json": {
+      "bytes": 3110,
+      "sha256": "6b1d62149783d3190a284cb7c589b408019c39a8635ecbc7443c7b3d776ddfd8"
+    }
+  },
+  "scope": "fixed regular standing wave at N64 and cap T/1024, finest endpoint",
+  "seconds": 23979.982601546217,
+  "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+  "whole_C02": false
+}

@@ -1,0 +1,89 @@
+{
+  "applied_input": {
+    "bytes": 466,
+    "sha256": "c5b43a71c20fba914def53484714436776948f197fbad8f2f80c4b9648ae036b"
+  },
+  "case": {
+    "build": {
+      "bytes": 1702,
+      "sha256": "5b2c755fbdc365e4bf334b10018febc5011e0e0c2647d333608a4ac0ae0abac2"
+    },
+    "build_workflow": "5a561057-5824-42a7-a19b-3950b3bf28c1",
+    "calibration": false,
+    "cfl_number": "0.015625",
+    "comparison_workflow": "f20718aa-f555-4231-af4f-25c734869823",
+    "extension": {
+      "bytes": 1434,
+      "sha256": "504e774b96706dc0903f48e94bd80da4bc35c4208e7796367bd4d02259ad702e"
+    },
+    "fixture": "periodic-blast-v1",
+    "flux": "hlle",
+    "input": {
+      "bytes": 466,
+      "sha256": "c5b43a71c20fba914def53484714436776948f197fbad8f2f80c4b9648ae036b"
+    },
+    "n": 64,
+    "profile": "blast64-timestep",
+    "seconds": 900,
+    "source": "d8f140088deee19394a97c0f863e91ce1319f1c3",
+    "target_time": "0.02",
+    "xorder": 2
+  },
+  "command": {
+    "argv": [
+      "./athena",
+      "-i",
+      "athinput.initial",
+      "problem/fixture=periodic-blast-v1",
+      "time/tlim=0.02",
+      "time/nlim=-1",
+      "mesh/nx1=64",
+      "mesh/nx2=64",
+      "mesh/nx3=64"
+    ],
+    "returncode": 0,
+    "seconds": 492.8774521189989,
+    "timed_out": false
+  },
+  "log": {
+    "bytes": 94370,
+    "sha256": "f46914c90c072e63fe5b8747cc94a8afd6aa811bd42e3c18b65632709b9f88b8"
+  },
+  "schema": "openmhd-c03-athena-endpoints-v1",
+  "snapshots": {
+    "endpoint": {
+      "compressed_table": {
+        "bytes": 24574389,
+        "sha256": "0f28761b18a08e9da0c356d89d0690bc42fae9e087e69572f2dc45eac3ed25ac"
+      },
+      "cycle": 1464,
+      "table": {
+        "bytes": 86376615,
+        "sha256": "2f1d5fa3cd356f59a37d45d2f54ca4bcbd60f39ef2a514ddbcf1778d93841846"
+      },
+      "time": 0.02
+    },
+    "initial": {
+      "compressed_table": {
+        "bytes": 1002406,
+        "sha256": "b4ba7eec9008913d81002394eca7ab55469ad86f4b9d08640509ce3d3b1bc825"
+      },
+      "cycle": 0,
+      "table": {
+        "bytes": 85721354,
+        "sha256": "96f455f266aa1fe201f3999a1d5ef0be9789a56092395ca491a0636321336c47"
+      },
+      "time": 0.0
+    }
+  },
+  "tables": {
+    "c03.block0.initial.00000.tab": {
+      "bytes": 85721354,
+      "sha256": "96f455f266aa1fe201f3999a1d5ef0be9789a56092395ca491a0636321336c47"
+    },
+    "c03.block0.initial.00001.tab": {
+      "bytes": 86376615,
+      "sha256": "2f1d5fa3cd356f59a37d45d2f54ca4bcbd60f39ef2a514ddbcf1778d93841846"
+    }
+  }
+}

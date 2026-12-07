@@ -1,0 +1,10 @@
+standing
+STAGE 1 predictor 1603 4 2070686 -1 0 0 3da749f1195cfefa
+STAGE 1 corrector 1603 4 2070686 -1 0 0 3da767dfd3211ec2
+STAGE 2 predictor 1604 4 2070686 -1 0 0 3da789bb3794b22f
+STAGE 2 corrector 1604 4 2070686 -1 0 0 3da7997b788b8f82
+travelling
+STAGE 1 predictor 1603 4 2070686 -1 0 -1 3da78990d87c06df
+STAGE 1 corrector 1604 4 2070686 -1 0 -1 3da78da4a3e31a0e
+STAGE 2 predictor 1604 4 2070686 -1 0 -1 3da7a6096d723471
+STAGE 2 corrector 1604 4 2070686 -1 0 -1 3da794eb5502e415

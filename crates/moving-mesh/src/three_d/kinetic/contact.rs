@@ -1,11 +1,14 @@
 //! Exact intersection of a moving Voronoi cell and one of its supporting
 //! planes at a specified dyadic time. Coordinates are relative to the owner.
 pub mod predicates;
+pub mod topology;
 use super::{
     D, Result, exact_image,
     inventory::{PlaneDecision3, owner_plane_inventory3},
 };
-pub use crate::three_d::oracle::indexed::KineticPeriodicIndex3;
+pub use crate::three_d::oracle::indexed::{
+    KineticPeriodicIndex3, PeriodicFaceTopology3, PeriodicFaceWitness3,
+};
 use crate::three_d::{
     Boundary3, BoundaryPatch3, Domain3, Generator3, GeometryError3, Image3, Vec3,
     clip::{self, Budget, Halfspace, Vertex},
@@ -86,6 +89,7 @@ impl Halfspace for Equation {
     }
 }
 
+#[derive(Clone)]
 enum MovingPlane {
     Box {
         axis: usize,
@@ -257,29 +261,12 @@ impl KineticCellPath3 {
             .iter()
             .map(|row| row.at(&s))
             .collect::<Result<Vec<_>>>()?;
-        let mut budget = Budget::default();
-        let mut faces = clip::initial_box(&planes, &mut budget)?;
-        for new in 6..planes.len() {
-            clip::clip(&mut faces, new, &planes, &mut budget)?;
-        }
-        clip::validate(&faces, &planes, &mut budget)?;
-        let mut vertices: Vec<Vertex> = Vec::new();
-        for v in faces.into_iter().flat_map(|face| face.vertices) {
-            let mut known = false;
-            for prior in &vertices {
-                if v.point.same(&prior.point)? {
-                    known = true;
-                    break;
-                }
-            }
-            if !known {
-                vertices.push(v);
-            }
-        }
+        let (vertices, facets) = clip_equations(&planes)?;
         Ok(KineticCell3 {
             path: self,
             planes,
             vertices,
+            facets,
         })
     }
 }
@@ -327,10 +314,35 @@ impl FaceContact3 {
     }
 }
 
+fn clip_equations(planes: &[Equation]) -> Result<(Vec<Vertex>, Vec<usize>)> {
+    let mut budget = Budget::default();
+    let mut faces = clip::initial_box(planes, &mut budget)?;
+    for new in 6..planes.len() {
+        clip::clip(&mut faces, new, planes, &mut budget)?;
+    }
+    clip::validate(&faces, planes, &mut budget)?;
+    let facets = faces.iter().map(|face| face.plane).collect();
+    let mut vertices: Vec<Vertex> = Vec::new();
+    for v in faces.into_iter().flat_map(|face| face.vertices) {
+        let mut known = false;
+        for prior in &vertices {
+            if v.point.same(&prior.point)? {
+                known = true;
+                break;
+            }
+        }
+        if !known {
+            vertices.push(v);
+        }
+    }
+    Ok((vertices, facets))
+}
+
 pub struct KineticCell3<'a> {
     path: &'a KineticCellPath3,
     planes: Vec<Equation>,
     vertices: Vec<Vertex>,
+    facets: Vec<usize>,
 }
 
 impl KineticCell3<'_> {
@@ -539,6 +551,469 @@ mod tests {
             assert_eq!(cell.contact(face).unwrap().dimension(), dimension);
         }
         assert!(!path.certifies_fixed_vertex_supports().unwrap());
+    }
+
+    const TOPOLOGY_LIMITS: topology::FaceTopologyLimits3 = topology::FaceTopologyLimits3 {
+        fraction_bits: 52,
+        max_minors: 80_000,
+        max_root_occurrences: 16_000,
+        max_basis_checks: 20_000_000,
+    };
+
+    #[test]
+    fn topology_captures_birth_and_death_between_matching_absent_endpoints() {
+        let peer = generator(8, [0.625, 0.625, 0.125]);
+        let key = OwnerConstraint3::Neighbour(peer.id, Image3::ZERO);
+        let path = clipped_box_path([0.125; 3], peer, [0., 0., 0.75]);
+        let result = path.face_topology(TOPOLOGY_LIMITS).unwrap();
+        let [component] = result.components[&key].as_slice() else {
+            panic!("expected exactly one positive component");
+        };
+        let open = &result.events[component.start];
+        let close = &result.events[component.end];
+        let unit = 1u64 << result.fraction_bits;
+        assert!(open.bounds[1] < unit / 8 && close.bounds[0] > 7 * unit / 8);
+        assert_eq!(open.bounds[1] - open.bounds[0], 1);
+        assert_eq!(close.bounds[1] - close.bounds[0], 1);
+        assert_eq!(open.bounds[0] + close.bounds[1], unit);
+        assert!(!component.start_positive && !component.end_positive);
+        assert!(!open.positive_faces.contains(&key) && !close.positive_faces.contains(&key));
+        assert!(!open.members.is_empty() && !close.members.is_empty());
+        for (tick, positive) in [
+            (0, false),
+            (open.bounds[0], false),
+            (open.bounds[1], true),
+            (unit / 2, true),
+            (close.bounds[0], true),
+            (close.bounds[1], false),
+            (unit, false),
+        ] {
+            let at = path.at(tick, result.fraction_bits).unwrap();
+            assert_eq!(at.contact(key).unwrap().dimension() == Some(2), positive);
+        }
+    }
+
+    #[test]
+    fn topology_retains_a_repeat_root_and_excludes_its_zero_area_contact() {
+        let peer = generator(8, [0.75, 0.625, 0.5625]);
+        let key = OwnerConstraint3::Neighbour(peer.id, Image3::ZERO);
+        let path = clipped_box_path([0.09375, 0.0625, 0.125], peer, [0., 0., 0.125]);
+        let result = path.face_topology(TOPOLOGY_LIMITS).unwrap();
+        let midpoint = 1 << (result.fraction_bits - 1);
+        let contact = result
+            .events
+            .iter()
+            .find(|e| e.bounds == [midpoint; 2])
+            .unwrap();
+        assert!(
+            contact
+                .members
+                .iter()
+                .any(|m| m.rows.contains(&key) && m.root.multiplicity == 2)
+        );
+        assert!(!contact.positive_faces.contains(&key) && !result.components.contains_key(&key));
+        assert_eq!(
+            path.at(1, 1).unwrap().contact(key).unwrap().dimension(),
+            Some(0)
+        );
+    }
+
+    #[test]
+    fn topology_distinguishes_open_and_closed_macro_endpoints() {
+        let peer = generator(8, [0.75, 0.75, 0.5]);
+        let key = OwnerConstraint3::Neighbour(peer.id, Image3::ZERO);
+        let path = clipped_box_path([0.125; 3], peer, [-0.125, 0., 0.]);
+        let result = path.face_topology(TOPOLOGY_LIMITS).unwrap();
+        assert_eq!(
+            result.components[&key],
+            [topology::FacePresenceComponent3 {
+                start: 0,
+                end: result.events.len() - 1,
+                start_positive: false,
+                end_positive: true,
+            }]
+        );
+        assert!(
+            result.events[0]
+                .members
+                .iter()
+                .filter(|p| p.rows.contains(&key))
+                .count()
+                > 1
+        );
+        assert!(!result.events[0].positive_faces.contains(&key));
+        assert!(result.events.last().unwrap().positive_faces.contains(&key));
+    }
+
+    #[test]
+    fn topology_keeps_periodic_self_faces_and_persistent_corner_identities() {
+        let site = generator(1, [0.25, 0.5, 0.75]);
+        let path = KineticCellPath3::new(
+            unit_box(Boundary3::Periodic),
+            [0.; 3],
+            &[site],
+            &[[2., -1., 0.5]],
+            site.id,
+            1.,
+            512,
+        )
+        .unwrap();
+        let result = path.face_topology(TOPOLOGY_LIMITS).unwrap();
+        assert_eq!(result.events.len(), 2);
+        assert!(
+            result
+                .events
+                .iter()
+                .all(|e| e.members.is_empty() && e.positive_faces.len() == 6)
+        );
+        assert_eq!(result.components.len(), 6);
+        assert!(result.persistent_minors > 0);
+        for axis in 0..3 {
+            for sign in [-1, 1] {
+                let mut image = [0; 3];
+                image[axis] = sign;
+                let key = OwnerConstraint3::Neighbour(site.id, Image3(image));
+                assert_eq!(
+                    result.components[&key],
+                    [topology::FacePresenceComponent3 {
+                        start: 0,
+                        end: 1,
+                        start_positive: true,
+                        end_positive: true,
+                    }]
+                );
+            }
+        }
+        let corner = OwnerConstraint3::Neighbour(site.id, Image3([1, 1, 1]));
+        assert!(!result.components.contains_key(&corner));
+    }
+
+    #[test]
+    fn topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie() {
+        use super::predicates::clock::{DyadicClock3, MissedStage3};
+        let peer = generator(8, [0.625, 0.625, 0.125]);
+        let key = OwnerConstraint3::Neighbour(peer.id, Image3::ZERO);
+        let path = clipped_box_path([0.125; 3], peer, [0., 0., 0.75]);
+        let topology = path.face_topology(TOPOLOGY_LIMITS).unwrap();
+        let clock = DyadicClock3::new(0.125, 1., 1.).unwrap();
+        let center = clock.ticks() / 2;
+        let selection = topology
+            .choose_component_stage(key, 0, clock, |time| {
+                let frame = path.at(u64::from(time.tick), time.fraction_bits)?;
+                let positive = frame.contact(key)?.dimension() == Some(2);
+                Ok((time.tick != center && positive).then_some(time.tick))
+            })
+            .unwrap();
+        assert_eq!(
+            selection.rejected,
+            [(clock.stage(center).unwrap(), MissedStage3::CloudFaceAbsent)]
+        );
+        assert_eq!(
+            selection.chosen,
+            Some((clock.stage(center - 1).unwrap(), center - 1))
+        );
+        assert!(
+            clock
+                .branch(8, &[center - 1])
+                .unwrap()
+                .contains(&(center - 1))
+        );
+
+        let compact = topology.retain_component_endpoints();
+        let reselected = compact
+            .choose_component_stage(key, 0, clock, |time| {
+                let frame = path.at(u64::from(time.tick), time.fraction_bits)?;
+                let positive = frame.contact(key)?.dimension() == Some(2);
+                Ok((time.tick != center && positive).then_some(time.tick))
+            })
+            .unwrap();
+        assert_eq!(reselected.chosen, selection.chosen);
+        assert_eq!(reselected.rejected, selection.rejected);
+        assert!(
+            compact
+                .events()
+                .iter()
+                .all(|event| event.members.len() <= 1)
+        );
+    }
+
+    #[test]
+    fn face_basis_path_matches_exhaustive_components_and_stages() {
+        use super::predicates::clock::{DyadicClock3, StageTime3};
+        let clock = DyadicClock3::new(0.125, 1., 1.).unwrap();
+        let paths = [
+            clipped_box_path(
+                [0.125; 3],
+                generator(8, [0.625, 0.625, 0.125]),
+                [0., 0., 0.75],
+            ),
+            clipped_box_path(
+                [0.09375, 0.0625, 0.125],
+                generator(8, [0.75, 0.625, 0.5625]),
+                [0., 0., 0.125],
+            ),
+            clipped_box_path(
+                [0.125; 3],
+                generator(8, [0.75, 0.75, 0.5]),
+                [-0.125, 0., 0.],
+            ),
+        ];
+        for path in paths {
+            let exhaustive = path
+                .face_topology(TOPOLOGY_LIMITS)
+                .unwrap()
+                .retain_component_endpoints();
+            let bases = path
+                .face_components(TOPOLOGY_LIMITS)
+                .unwrap()
+                .retain_component_endpoints();
+            assert!(0 < bases.minor_count && bases.minor_count < exhaustive.minor_count);
+            assert_eq!(bases.components(), exhaustive.components());
+            assert_eq!(
+                bases
+                    .events()
+                    .iter()
+                    .map(|event| event.bounds)
+                    .collect::<Vec<_>>(),
+                exhaustive
+                    .events()
+                    .iter()
+                    .map(|event| event.bounds)
+                    .collect::<Vec<_>>()
+            );
+            for (&key, spans) in exhaustive.components() {
+                for component in 0..spans.len() {
+                    let witness = |time: StageTime3| {
+                        let cell = path.at(u64::from(time.tick), time.fraction_bits)?;
+                        let has_face = cell.contact(key)?.dimension() == Some(2);
+                        Ok((has_face && time.tick != clock.ticks() / 2).then_some(time.tick))
+                    };
+                    let all = exhaustive
+                        .choose_component_stage(key, component, clock, witness)
+                        .unwrap();
+                    let reduced = bases
+                        .choose_component_stage(key, component, clock, witness)
+                        .unwrap();
+                    assert_eq!(all.chosen, reduced.chosen);
+                    assert_eq!(all.rejected, reduced.rejected);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn topology_clock_reports_a_positive_component_between_all_physical_ticks() {
+        use super::predicates::clock::DyadicClock3;
+        let peer = generator(8, [0.75, 0.625, 0.5625]);
+        let key = OwnerConstraint3::Neighbour(peer.id, Image3::ZERO);
+        let path = clipped_box_path(
+            [0.09375 + 2.0_f64.powi(-52), 0.0625, 0.125],
+            peer,
+            [0., 0., 0.1875],
+        );
+        let topology = path
+            .face_topology(topology::FaceTopologyLimits3 {
+                fraction_bits: 60,
+                ..TOPOLOGY_LIMITS
+            })
+            .unwrap();
+        assert_eq!(topology.components()[&key].len(), 1);
+        let clock = DyadicClock3::new(0., 1., 1.).unwrap();
+        let selection = topology
+            .choose_component_stage::<()>(key, 0, clock, |_| {
+                panic!("there is no eligible clock tick inside this positive component")
+            })
+            .unwrap();
+        assert!(selection.chosen.is_none() && selection.rejected.is_empty());
+    }
+
+    fn outer_contact_path(
+        initial_height: f64,
+        vertical_motion: f64,
+    ) -> (KineticCellPath3, OwnerConstraint3, OwnerConstraint3) {
+        let mut sites = vec![generator(1, [0.5; 3])];
+        for axis in 0..3 {
+            for shift in [-0.25, 0.25] {
+                let mut x = [0.5; 3];
+                x[axis] += shift;
+                sites.push(generator(sites.len() as u64 + 1, x));
+            }
+        }
+        let moving = generator(8, [0.625, 0.625, initial_height]);
+        let distant = generator(9, [0.875; 3]);
+        sites.extend([moving, distant]);
+        let mut velocities = [[0.; 3]; 9];
+        velocities[7] = [0., 0., vertical_motion];
+        let path = KineticCellPath3::new(
+            unit_box(Boundary3::Bounded),
+            [0.; 3],
+            &sites,
+            &velocities,
+            sites[0].id,
+            1.,
+            32,
+        )
+        .unwrap();
+        (
+            path,
+            OwnerConstraint3::Neighbour(moving.id, Image3::ZERO),
+            OwnerConstraint3::Neighbour(distant.id, Image3::ZERO),
+        )
+    }
+
+    fn assert_outer_contact_reduction(
+        path: &KineticCellPath3,
+        distant: OwnerConstraint3,
+    ) -> topology::OwnerFaceTopology3 {
+        let full = path.face_topology(TOPOLOGY_LIMITS).unwrap();
+        let tight = topology::FaceTopologyLimits3 {
+            max_minors: 2400,
+            ..TOPOLOGY_LIMITS
+        };
+        assert_eq!(
+            path.face_topology(tight).unwrap_err(),
+            GeometryError3::ResourceLimit("owner topology minor inventory")
+        );
+        let reduced = path.face_components(tight).unwrap();
+        let partition = |proof: &topology::OwnerFaceTopology3, key| {
+            proof.components()[&key]
+                .iter()
+                .map(|p| {
+                    (
+                        proof.events()[p.start].bounds,
+                        proof.events()[p.end].bounds,
+                        p.start_positive,
+                        p.end_positive,
+                    )
+                })
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(
+            full.components().keys().collect::<Vec<_>>(),
+            reduced.components().keys().collect::<Vec<_>>()
+        );
+        for key in full.components().keys() {
+            assert_eq!(partition(&full, *key), partition(&reduced, *key));
+        }
+        assert!(reduced.minor_count < full.minor_count);
+        assert!(!reduced.components().contains_key(&distant));
+        reduced
+    }
+
+    #[test]
+    fn certified_outer_cell_prunes_a_distant_plane_but_retains_a_transient_contact() {
+        let (path, moving, distant) = outer_contact_path(0.125, 0.75);
+        let reduced = assert_outer_contact_reduction(&path, distant);
+        let faces = &reduced.components()[&moving];
+        assert_eq!(faces.len(), 1);
+        assert!(!faces[0].start_positive && !faces[0].end_positive);
+    }
+
+    #[test]
+    fn swept_enclosure_preserves_a_disappearing_initial_facet_under_the_exact_budget() {
+        let (path, moving, distant) = outer_contact_path(0.5, 0.375);
+        assert!(!path.certifies_fixed_vertex_supports().unwrap());
+        let reduced = assert_outer_contact_reduction(&path, distant);
+        let faces = &reduced.components()[&moving];
+        assert_eq!(faces.len(), 1);
+        assert!(faces[0].start_positive && !faces[0].end_positive);
+    }
+
+    #[test]
+    fn topology_replays_only_changed_bases_with_the_same_exact_faces() {
+        let path = clipped_box_path(
+            [0.125; 3],
+            generator(8, [0.625, 0.625, 0.125]),
+            [0., 0., 0.75],
+        );
+        let report = path.face_topology(TOPOLOGY_LIMITS).unwrap();
+        let n = path.indices.len();
+        let full_sweep = (2 * report.events().len() - 1) * n * (n - 1) * (n - 2) / 6 * n;
+        assert!(report.basis_checks < full_sweep);
+        let budget = topology::FaceTopologyLimits3 {
+            max_basis_checks: report.basis_checks,
+            ..TOPOLOGY_LIMITS
+        };
+        let tight = path.face_topology(budget).unwrap();
+        assert_eq!(report.components(), tight.components());
+        assert_eq!(
+            path.face_topology(topology::FaceTopologyLimits3 {
+                max_basis_checks: report.basis_checks - 1,
+                ..budget
+            })
+            .unwrap_err(),
+            GeometryError3::ResourceLimit("owner topology basis checks")
+        );
+
+        let bits = tight.fraction_bits();
+        let exact_faces = |tick| {
+            let frame = path.at(tick, bits).unwrap();
+            path.indices
+                .iter()
+                .filter(|(_, row)| frame.facets.contains(row))
+                .map(|(&key, _)| key)
+                .collect::<BTreeSet<_>>()
+        };
+        for event in tight.events() {
+            if event.bounds[0] == event.bounds[1] {
+                assert_eq!(event.positive_faces, exact_faces(event.bounds[0]));
+            }
+        }
+        let mut measured_cells = 0;
+        for (i, pair) in tight.events().windows(2).enumerate() {
+            let a = pair[0].bounds[1];
+            let b = pair[1].bounds[0];
+            if b > a + 1 {
+                let representative = a + (b - a) / 2;
+                let advertised = tight
+                    .components()
+                    .iter()
+                    .filter(|(_, spans)| spans.iter().any(|span| span.start <= i && i < span.end))
+                    .map(|(&key, _)| key)
+                    .collect::<BTreeSet<_>>();
+                assert_eq!(advertised, exact_faces(representative));
+                measured_cells += 1;
+            }
+        }
+        assert!(measured_cells >= 3);
+    }
+
+    #[test]
+    fn topology_rejects_exhausted_minor_root_and_basis_budgets() {
+        let path = clipped_box_path(
+            [0.125; 3],
+            generator(8, [0.625, 0.625, 0.125]),
+            [0., 0., 0.75],
+        );
+        let cases = [
+            (
+                topology::FaceTopologyLimits3 {
+                    max_minors: 1,
+                    ..TOPOLOGY_LIMITS
+                },
+                "owner topology minor inventory",
+            ),
+            (
+                topology::FaceTopologyLimits3 {
+                    max_root_occurrences: 1,
+                    ..TOPOLOGY_LIMITS
+                },
+                "owner topology root occurrences",
+            ),
+            (
+                topology::FaceTopologyLimits3 {
+                    max_basis_checks: 1,
+                    ..TOPOLOGY_LIMITS
+                },
+                "owner topology basis checks",
+            ),
+        ];
+        for (limits, label) in cases {
+            assert_eq!(
+                path.face_topology(limits).unwrap_err(),
+                GeometryError3::ResourceLimit(label)
+            );
+        }
     }
 
     #[test]

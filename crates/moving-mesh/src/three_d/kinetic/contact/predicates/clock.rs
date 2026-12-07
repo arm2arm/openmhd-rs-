@@ -1,4 +1,5 @@
-//! Physical timestep placement for a certified transient triangle (CL6).
+//! Physical timestep placement inside a certified positive face component (CL6).
+mod face_presence;
 mod partition;
 pub use partition::MacroPartition3;
 #[cfg(test)]
@@ -66,6 +67,29 @@ pub struct DyadicClock3 {
 }
 
 impl DyadicClock3 {
+    /// Cap a macro interval at the requested terminal time. Split the final
+    /// pair when a full-sized step would leave a tail shorter than this clock
+    /// can resolve at all three refinement levels.
+    pub fn capped(start: f64, maximum: f64, end: f64, time_unit: f64) -> Result<Self> {
+        if !maximum.is_finite() || maximum <= 0. || !end.is_finite() || end <= start {
+            return Err(GeometryError3::InvalidTopology(
+                "invalid capped event clock",
+            ));
+        }
+        let remaining = end - start;
+        let limited = maximum.min(remaining);
+        let stop = start + limited;
+        let half = 0.5 * remaining;
+        let duration = if limited > half
+            && (stop > end || (stop < end && Self::new(stop, end - stop, time_unit).is_err()))
+        {
+            half
+        } else {
+            limited
+        };
+        Self::new(start, duration, time_unit)
+    }
+
     /// Use the finest clock whose exact quantum is at least
     /// max(H/2^20, 128 ε max(|t0|, H, T_unit)). Levels 8, 9 and 10 are required.
     pub fn new(start: f64, duration: f64, time_unit: f64) -> Result<Self> {
@@ -175,6 +199,27 @@ impl DyadicClock3 {
     }
 
     /// Uniform nodes and compulsory interior stages on one common grid.
+    /// Supplement the uniform grid using the certified outer bounds of one
+    /// face component. The component's original witness is always retained.
+    pub(crate) fn component_knots(
+        &self,
+        level: u8,
+        bounds: [[u64; 2]; 2],
+        root_bits: u8,
+        witness: u32,
+    ) -> Result<Vec<u32>> {
+        if !(8..=self.bits).contains(&level) {
+            return Err(GeometryError3::InvalidTopology(
+                "invalid contact refinement level",
+            ));
+        }
+        let (left, right) = component_guards(self.ticks(), bounds, root_bits, witness)?;
+        if left == 0 && right == self.ticks() {
+            return Ok(vec![witness]);
+        }
+        Ok(refine_guarded_interval(*self, level, witness, left, right))
+    }
+
     pub fn branch(&self, level: u8, witnesses: &[u32]) -> Result<Vec<u32>> {
         if !(8..=self.bits).contains(&level)
             || witnesses.iter().any(|&k| k == 0 || k >= self.ticks())
@@ -348,69 +393,87 @@ impl<'a> Window<'a> {
         let stride = 1u64 << (self.bits - clock.bits);
         let first = (a.lower / stride + 1) as u32;
         let last = (b.upper.div_ceil(stride) - 1) as u32;
-        let mut report = FaceClockSelection3 {
-            chosen: None,
-            rejected: Vec::new(),
-        };
-        if first > last {
-            return Ok(report);
-        }
-        let mut lo = first;
-        let mut hi = last + 1;
-        while lo < hi {
-            let mid = lo + (hi - lo) / 2;
-            if self.sum_cmp(&D::dyadic(u64::from(2 * mid), clock.bits))? == Ordering::Less {
-                hi = mid;
-            } else {
-                lo = mid + 1;
-            }
-        }
-        let (mut left, mut right) = (
-            lo.checked_sub(1).filter(|&k| k >= first),
-            (lo <= last).then_some(lo),
-        );
         let start = D::from_f64(clock.start);
         let duration = D::from_f64(clock.duration);
-        while left.is_some() || right.is_some() {
-            let take_left = match (left, right) {
-                (Some(l), Some(r)) => {
-                    self.sum_cmp(&D::dyadic(u64::from(l + r), clock.bits))? != Ordering::Greater
+        nearest_stage(
+            clock,
+            first,
+            last,
+            |q| self.sum_cmp(q),
+            |t| {
+                if !allowed(t.tick) {
+                    return Ok(Err(MissedStage3::OutsideLocalGrid));
                 }
-                (Some(_), None) => true,
-                _ => false,
-            };
-            let tick = if take_left {
-                let k = left.unwrap();
-                left = k.checked_sub(1).filter(|&v| v >= first);
-                k
-            } else {
-                let k = right.unwrap();
-                right = (k < last).then_some(k + 1);
-                k
-            };
-            let t = clock.stage(tick)?;
-            if !allowed(tick) {
-                report.rejected.push((t, MissedStage3::OutsideLocalGrid));
-                continue;
+                let elapsed = D::from_f64(t.elapsed_arg);
+                let absolute = D::from_f64(t.time_arg).sub(&start)?;
+                if !self.contains_elapsed(&elapsed, &duration)?
+                    || !self.contains_elapsed(&absolute, &duration)?
+                {
+                    return Ok(Err(MissedStage3::TimeOutsideComponent));
+                }
+                Ok(cloud(t)?.ok_or(MissedStage3::CloudFaceAbsent))
+            },
+        )
+    }
+}
+
+/// Search by exact distance to the component midpoint, breaking ties
+/// toward the smaller clock word. The caller tests its own time and cloud.
+fn nearest_stage<T>(
+    clock: DyadicClock3,
+    first: u32,
+    last: u32,
+    sum_cmp: impl Fn(&D) -> Result<Ordering>,
+    mut inspect: impl FnMut(StageTime3) -> Result<std::result::Result<T, MissedStage3>>,
+) -> Result<FaceClockSelection3<T>> {
+    let mut report = FaceClockSelection3 {
+        chosen: None,
+        rejected: Vec::new(),
+    };
+    if first > last {
+        return Ok(report);
+    }
+    let mut lo = first;
+    let mut hi = last + 1;
+    while lo < hi {
+        let mid = lo + (hi - lo) / 2;
+        if sum_cmp(&D::dyadic(u64::from(2 * mid), clock.bits))? == Ordering::Less {
+            hi = mid;
+        } else {
+            lo = mid + 1;
+        }
+    }
+    let (mut left, mut right) = (
+        lo.checked_sub(1).filter(|&k| k >= first),
+        (lo <= last).then_some(lo),
+    );
+    while left.is_some() || right.is_some() {
+        let take_left = match (left, right) {
+            (Some(l), Some(r)) => {
+                sum_cmp(&D::dyadic(u64::from(l + r), clock.bits))? != Ordering::Greater
             }
-            let elapsed = D::from_f64(t.elapsed_arg);
-            let absolute = D::from_f64(t.time_arg).sub(&start)?;
-            if !self.contains_elapsed(&elapsed, &duration)?
-                || !self.contains_elapsed(&absolute, &duration)?
-            {
-                report
-                    .rejected
-                    .push((t, MissedStage3::TimeOutsideComponent));
-                continue;
-            }
-            if let Some(evidence) = cloud(t)? {
+            (Some(_), None) => true,
+            _ => false,
+        };
+        let tick = if take_left {
+            let k = left.unwrap();
+            left = k.checked_sub(1).filter(|&v| v >= first);
+            k
+        } else {
+            let k = right.unwrap();
+            right = (k < last).then_some(k + 1);
+            k
+        };
+        let t = clock.stage(tick)?;
+        match inspect(t)? {
+            Ok(evidence) => {
                 report.chosen = Some((t, evidence));
                 break;
             }
-            report.rejected.push((t, MissedStage3::CloudFaceAbsent));
+            Err(reason) => report.rejected.push((t, reason)),
         }
-        Ok(report)
     }
+    Ok(report)
 }
 
 impl TransientTriangle3<'_> {
@@ -474,11 +537,21 @@ fn contact_ticks(
     root_bits: u8,
     witness: u32,
 ) -> Result<Vec<u32>> {
-    let grid = clock.ticks();
     if !(8..=clock.bits).contains(&level) {
         return Err(GeometryError3::InvalidTopology("invalid contact window"));
     }
-    let (left, right) = contact_guards(grid, [birth, death], root_bits, witness)?;
+    let (left, right) = contact_guards(clock.ticks(), [birth, death], root_bits, witness)?;
+    Ok(refine_guarded_interval(clock, level, witness, left, right))
+}
+
+fn refine_guarded_interval(
+    clock: DyadicClock3,
+    level: u8,
+    witness: u32,
+    left: u32,
+    right: u32,
+) -> Vec<u32> {
+    let grid = clock.ticks();
     // Anchor the fine grid at macro time zero. The event guards, witness
     // and earlier knots then survive level doubling, including saturation.
     let intervals = 32u32 << (level - 8);
@@ -489,7 +562,7 @@ fn contact_ticks(
     knots.retain(|&k| k != 0 && k != grid);
     knots.sort_unstable();
     knots.dedup();
-    Ok(knots)
+    knots
 }
 
 fn contact_guards(
@@ -498,19 +571,29 @@ fn contact_guards(
     root_bits: u8,
     witness: u32,
 ) -> Result<(u32, u32)> {
-    if !(1..=60).contains(&root_bits)
-        || birth.multiplicity != 1
-        || death.multiplicity != 1
-        || birth.lower > birth.upper
-        || birth.upper >= death.lower
-        || death.lower > death.upper
-        || death.upper > 1u64 << root_bits
-    {
+    if birth.multiplicity != 1 || death.multiplicity != 1 {
+        return Err(GeometryError3::InvalidTopology("invalid contact window"));
+    }
+    component_guards(
+        grid,
+        [[birth.lower, birth.upper], [death.lower, death.upper]],
+        root_bits,
+        witness,
+    )
+}
+
+fn component_guards(
+    grid: u32,
+    [[a, b], [c, d]]: [[u64; 2]; 2],
+    root_bits: u8,
+    witness: u32,
+) -> Result<(u32, u32)> {
+    if !(1..=60).contains(&root_bits) || a > b || b >= c || c > d || d > 1u64 << root_bits {
         return Err(GeometryError3::InvalidTopology("invalid contact window"));
     }
     let denominator = 1u128 << root_bits;
-    let left = (u128::from(birth.lower) * u128::from(grid) / denominator) as u32;
-    let right = (u128::from(death.upper) * u128::from(grid)).div_ceil(denominator) as u32;
+    let left = (u128::from(a) * u128::from(grid) / denominator) as u32;
+    let right = (u128::from(d) * u128::from(grid)).div_ceil(denominator) as u32;
     if witness <= left || witness >= right {
         return Err(GeometryError3::Unrepresentable(
             "no interior contact witness",

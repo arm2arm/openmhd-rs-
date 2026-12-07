@@ -1,0 +1,153 @@
+{
+  "archive": {
+    "bytes": 98197,
+    "sha256": "fb32c4663c3344a53f28fc7fef6ffd588da0bca73d5a570003e418a884e249f3"
+  },
+  "archived_members_note": "Original receipts and exact complete accepted stage excerpts. Full original native stdout remains in the retained service acquisitions.",
+  "c02_qualified": false,
+  "members": {
+    "n32-regular-rigid-standing-512/native.json": {
+      "bytes": 3288,
+      "sha256": "10669579af1d98d5f9cf049f9255894a603866d241f16084819767c147953da7"
+    },
+    "n32-regular-rigid-standing-512/stage/case.json": {
+      "bytes": 717,
+      "sha256": "1c91d5f3ecdb92e31c1b86e146db2ff343910acd73ce451f46fc66312dc5316c"
+    },
+    "n32-regular-rigid-standing-512/stage/catalog.json": {
+      "bytes": 625,
+      "sha256": "4b33d822e67477861e72f2f1789739da3884cc53cdf2ed3384c07335e2482885"
+    },
+    "n32-regular-rigid-standing-512/stage/reana.yaml": {
+      "bytes": 931,
+      "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+    },
+    "n32-regular-rigid-standing-512/stages.raw": {
+      "bytes": 163024,
+      "sha256": "d534ab01499ee268a19da846c044c5a0d788aa283d6e12ea8b1dcf625919a8f0"
+    },
+    "n32-regular-rigid-standing-512/state/inputs.json": {
+      "bytes": 1132,
+      "sha256": "1eba33c8b0a6cf58c950e7c04652d36e324dc33088d50b9ee55a6fff014df99a"
+    },
+    "n32-regular-rigid-standing-512/state/outputs/result.json": {
+      "bytes": 2360,
+      "sha256": "3c5949f476737498458cf04f6454e6d2b21f481b483507436ed73ef57782fdac"
+    },
+    "n32-regular-rigid-standing-512/state/outputs/stderr.txt": {
+      "bytes": 112,
+      "sha256": "736f2e033051057c066345d65f850b4222d82004c96851c6e47682093f9029e1"
+    },
+    "n32-regular-rigid-standing-512/state/result.json": {
+      "bytes": 570,
+      "sha256": "93e9ce97d2d8963a0c600578012cb59d04166c9c69f49e9909d3172becea909f"
+    },
+    "n32-regular-rigid-standing-512/state/terminal.json": {
+      "bytes": 241,
+      "sha256": "a78da6da9bc64a64cf0db8555776856e187a2385a1fd877e3c475e2cada4e358"
+    },
+    "n32-regular-rigid-standing-512/state/verified-start.json": {
+      "bytes": 350,
+      "sha256": "b5f9bcef03c0b28c6f35e5fd640c0f676f2ef8c0a72a4813cbfd6b44a156d14e"
+    },
+    "n32-regular-rigid-travelling-512/native.json": {
+      "bytes": 3438,
+      "sha256": "3d948dbeb65963bf21a3656bdf095865e2dc1d9cc5b1c7ce843a18c74e327aa6"
+    },
+    "n32-regular-rigid-travelling-512/stage/case.json": {
+      "bytes": 721,
+      "sha256": "fc2ed730816b187f56ebebecb85de9a4bcf8db62471174227826ba326d5e6165"
+    },
+    "n32-regular-rigid-travelling-512/stage/catalog.json": {
+      "bytes": 625,
+      "sha256": "4b33d822e67477861e72f2f1789739da3884cc53cdf2ed3384c07335e2482885"
+    },
+    "n32-regular-rigid-travelling-512/stage/reana.yaml": {
+      "bytes": 931,
+      "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+    },
+    "n32-regular-rigid-travelling-512/stages.raw": {
+      "bytes": 163331,
+      "sha256": "ac0b1ea446463204fde4011a8f794b27c9072d97f79ecfdcf1ac98b7d6dd5468"
+    },
+    "n32-regular-rigid-travelling-512/state/inputs.json": {
+      "bytes": 1132,
+      "sha256": "d388dd8f92f879d935807a6cfb9ad0e8ab71bcdf65a176a96a9389bb6bb4bf01"
+    },
+    "n32-regular-rigid-travelling-512/state/outputs/result.json": {
+      "bytes": 2500,
+      "sha256": "fda06b2f68d3e8a08453bd3c25b751f4ac7258a2998745e6fd4b7ca39767cb31"
+    },
+    "n32-regular-rigid-travelling-512/state/outputs/stderr.txt": {
+      "bytes": 112,
+      "sha256": "736f2e033051057c066345d65f850b4222d82004c96851c6e47682093f9029e1"
+    },
+    "n32-regular-rigid-travelling-512/state/result.json": {
+      "bytes": 572,
+      "sha256": "11eb14feacefaefeaff10cd223ed349fa0f0d0f8646ef426d401c52676354cbf"
+    },
+    "n32-regular-rigid-travelling-512/state/terminal.json": {
+      "bytes": 245,
+      "sha256": "4dfbb1e3fc6bd810b1c0c7a532ea8a9e188ba03287803335233b7cf724704538"
+    },
+    "n32-regular-rigid-travelling-512/state/verified-start.json": {
+      "bytes": 352,
+      "sha256": "cfaf0a88fdd3c1e59d6c03b20c6a5593be3945989a7259f618a511a4a27fd1b9"
+    }
+  },
+  "normalized_gcl_limit": 1e-12,
+  "normalized_gcl_residual": 1.1368649077692875e-12,
+  "runs": {
+    "standing": {
+      "accepted_steps": 154,
+      "c02_qualified": false,
+      "compressed": {
+        "bytes": 5304333,
+        "sha256": "ebab2dd329962c09b8fbe1d7dcf33fe85215d5b6ea37c0042825ca14afac3c34"
+      },
+      "end_words": {
+        "dt": "3f411acee560242a",
+        "time_after": "3fb49440ebf7ab80",
+        "time_before": "3fb4720b4e2ceb38"
+      },
+      "exact_stage_excerpt": {
+        "bytes": 163024,
+        "sha256": "d534ab01499ee268a19da846c044c5a0d788aa283d6e12ea8b1dcf625919a8f0"
+      },
+      "peak_rss_kib": 1984716,
+      "raw": {
+        "bytes": 78984014,
+        "sha256": "71a7298fe058bf748c024949cfd5d73a372e86c1e55a5d2b33acf08c73ee615e"
+      },
+      "seconds": 2195.2604844807647,
+      "workflow": "4bb61f50-f887-40d9-8798-b20f20f986f6"
+    },
+    "travelling": {
+      "accepted_steps": 154,
+      "c02_qualified": false,
+      "compressed": {
+        "bytes": 5602186,
+        "sha256": "2ecdd10bbcf530217d727df6b8e152ae214831c45d5664b968f2a763477ce431"
+      },
+      "end_words": {
+        "dt": "3f411acee560242a",
+        "time_after": "3fb49440ebf7ab80",
+        "time_before": "3fb4720b4e2ceb38"
+      },
+      "exact_stage_excerpt": {
+        "bytes": 163331,
+        "sha256": "ac0b1ea446463204fde4011a8f794b27c9072d97f79ecfdcf1ac98b7d6dd5468"
+      },
+      "peak_rss_kib": 2034328,
+      "raw": {
+        "bytes": 78984323,
+        "sha256": "8850f26bd72a78f75a5ca847e2f9fd11b3507aee9ae1e3a3d1155bf00e439c31"
+      },
+      "seconds": 2195.7223792988807,
+      "workflow": "32feb5f3-b61f-43f6-9588-652715160e50"
+    }
+  },
+  "schema": "m2c-c02-original-rigid-gcl-stops-v1",
+  "source": "06821edea976bdc3493ccb1409607a69058906be",
+  "verified_utc": "2026-12-02T16:45:03.487808+00:00"
+}

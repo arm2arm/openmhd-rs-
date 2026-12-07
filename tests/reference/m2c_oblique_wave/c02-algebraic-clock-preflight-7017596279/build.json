@@ -1,0 +1,36 @@
+{
+  "source": "7017596279be993e672591688aca0ec2ace59c03",
+  "lock": "e7d0dedfd8348f15bf8e6d182a3fa2b7c857e8377d80900a986047d4de498c26",
+  "vendor": "a92a8b20d770bbcbaf025e84c70beea43032fb8752e0e622c572aad940f0b5de",
+  "runtime": "f3f7ef4c875d3205eb8c9ec0396095685a611a2b0627d154bf3ff91c19649a85",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "returncode": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "returncode": 101,
+      "sha256": "e35c5442e24f95f7e621cd5bbff69074457e326840e05c1fdbce19b0391b6fe9"
+    }
+  ],
+  "programs": {}
+}

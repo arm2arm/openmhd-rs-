@@ -1,0 +1,830 @@
+{
+  "archive": {
+    "bytes": 1393556,
+    "members": {
+      "hlld-donor/outputs/endpoint.tab.gz": {
+        "bytes": 38911,
+        "sha256": "32b7bef10a88fec5708cca88d1d42dce9d9ac2fb759a2010604bf2a5a7f5a14c"
+      },
+      "hlld-donor/outputs/initial.tab.gz": {
+        "bytes": 2472,
+        "sha256": "c942a9457cb76f84ad62091dc1d4dafdd115f03c43c6a56d964669c4e204d5f6"
+      },
+      "hlld-donor/outputs/probe-review.json": {
+        "bytes": 2539,
+        "sha256": "1fedff2222e2211934cb21ae1339a76f5ffef2476dec52e360460b3d3ef114bf"
+      },
+      "hlld-donor/outputs/result.json": {
+        "bytes": 2313,
+        "sha256": "543c347a82d50560ef683ff4f5e83b3afa9757582b052fff9dd46136e6971a6a"
+      },
+      "hlld-donor/outputs/run.log": {
+        "bytes": 2948,
+        "sha256": "5e78fd085d264e1f0f6f505b7785222f18e599e2349cb421cd6483ff01ddd1bc"
+      },
+      "hlld-donor/result.json": {
+        "bytes": 970,
+        "sha256": "a01236714f8591303cdf7e9f59f8928bdc9237d5ca3aba04aed9c686cbd144d2"
+      },
+      "hlld-donor/terminal.json": {
+        "bytes": 225,
+        "sha256": "25ac9380f591bf284fabc2f831d21bf6e4667064a24f4d0158ac5276bf873649"
+      },
+      "hlld-donor/verified-start.json": {
+        "bytes": 343,
+        "sha256": "79e8402881fb5ca4869844016055721caadd69a4a1ad5bc06d4fa141c7e817fa"
+      },
+      "hlle-build/outputs/build.json": {
+        "bytes": 1702,
+        "sha256": "5b2c755fbdc365e4bf334b10018febc5011e0e0c2647d333608a4ac0ae0abac2"
+      },
+      "hlle-build/outputs/build.log.gz": {
+        "bytes": 3239,
+        "sha256": "78cf347593e4e0c26e43b1c1028698fe648e5c07f3caaed9f963089a6557be55"
+      },
+      "hlle-build/outputs/license.txt": {
+        "bytes": 1519,
+        "sha256": "31194975612df51ccb646ed5d43d3eeb5f7996e8a1725b409fb3e34f93059d32"
+      },
+      "hlle-build/outputs/program.gz": {
+        "bytes": 1327282,
+        "sha256": "d61a541e121adb9b6e9db92281a96c804ae41fadb043a045e872572cab68bbd3"
+      },
+      "hlle-build/result.json": {
+        "bytes": 818,
+        "sha256": "db7ffa89aab2ab1a9f21cfb7ff77363b4dc93a6851a15bb462e7f810e1417279"
+      },
+      "hlle-build/terminal.json": {
+        "bytes": 201,
+        "sha256": "e37e522394ac14e96b009b89d7e5a9e8efb0d9adae3445bbfb4fe4664c38688e"
+      },
+      "hlle-build/verified-start.json": {
+        "bytes": 330,
+        "sha256": "bce3b0b86fdfc30b1aef6a31e50a28e00587651dca37925d8b912439817f6786"
+      },
+      "hlle-donor/outputs/endpoint.tab.gz": {
+        "bytes": 35145,
+        "sha256": "97874515f9f00368a4e5f0fb1a529cea2f0259799551c82024abf843584bf5b0"
+      },
+      "hlle-donor/outputs/initial.tab.gz": {
+        "bytes": 2472,
+        "sha256": "c942a9457cb76f84ad62091dc1d4dafdd115f03c43c6a56d964669c4e204d5f6"
+      },
+      "hlle-donor/outputs/probe-review.json": {
+        "bytes": 2538,
+        "sha256": "c98d2e2c90df353a0ab661fc2c45601b0a62efa0edaab86190a2a55ae1d6ea27"
+      },
+      "hlle-donor/outputs/result.json": {
+        "bytes": 2313,
+        "sha256": "d0e848dccc88e2e339d51639742f5d39811da30d1de7c29530ae6afd12f854a3"
+      },
+      "hlle-donor/outputs/run.log": {
+        "bytes": 2444,
+        "sha256": "f94a30e9cc9369dd41621950077d0249445b508135db1fbe6b380d115978f163"
+      },
+      "hlle-donor/result.json": {
+        "bytes": 970,
+        "sha256": "19ccf0c6c3d8718c9930f6b7d4702b409b8d3b10f6a1d921a4813867d9baa561"
+      },
+      "hlle-donor/terminal.json": {
+        "bytes": 225,
+        "sha256": "5e96299e464b3eba13aa52aeed01d04f53e9c39128779d7eb00dc3cb04cdcf7a"
+      },
+      "hlle-donor/verified-start.json": {
+        "bytes": 342,
+        "sha256": "1c4ff8f2205bb6efeabfdcfdcf996f92a5c0bb3756bc9574705cbb29a9872d60"
+      },
+      "hlle-linear/outputs/endpoint.tab.gz": {
+        "bytes": 36562,
+        "sha256": "d4c28566b787068f28455faa959bb434b1d6bfce2ba38ee942d9e127fb3a9476"
+      },
+      "hlle-linear/outputs/initial.tab.gz": {
+        "bytes": 2472,
+        "sha256": "c942a9457cb76f84ad62091dc1d4dafdd115f03c43c6a56d964669c4e204d5f6"
+      },
+      "hlle-linear/outputs/probe-review.json": {
+        "bytes": 2537,
+        "sha256": "46c126ad0400641ae0b823d82360195f60a7e2a064c4cd14e0583a23e0425e20"
+      },
+      "hlle-linear/outputs/result.json": {
+        "bytes": 2313,
+        "sha256": "65cdee51be57bb1d5175c0c98ae8a0ff71fa8fc42e9e85562b2a569f8f428565"
+      },
+      "hlle-linear/outputs/run.log": {
+        "bytes": 2507,
+        "sha256": "cf5f54db116a6abd9d48bf51376bd9fd9b85d780abc0ec04f13b071f956caf1f"
+      },
+      "hlle-linear/result.json": {
+        "bytes": 971,
+        "sha256": "b4b6fd5d9c956d4f656ae9198679f090f39da7f4fd7fc1a9c19af34a7b1b850b"
+      },
+      "hlle-linear/terminal.json": {
+        "bytes": 227,
+        "sha256": "f91802245751ed2fff2c3daa68524634213ff7fbee516070b04d670fa6293b9f"
+      },
+      "hlle-linear/verified-start.json": {
+        "bytes": 344,
+        "sha256": "61b269a97a8461878f8be56718c78996b968cf7ff3f40ffb6ec31ff79e3b0044"
+      },
+      "import/outputs/verified-import.json": {
+        "bytes": 2756,
+        "sha256": "bd3b952bcf3886c18207344859e0257b62fc1713e200d58e9799373b63908d99"
+      },
+      "import/result.json": {
+        "bytes": 436,
+        "sha256": "c1e470af47de26ad460523bf2b24b1d91bdb51fae212749967db9ea10208fd19"
+      },
+      "import/terminal.json": {
+        "bytes": 215,
+        "sha256": "e6085f3283c3cdc183b1f22c42a4be0b92aa43aec62f1637947c2573bd5c1fc6"
+      },
+      "import/verified-start.json": {
+        "bytes": 337,
+        "sha256": "b8829c9209eec8808685882dc437820c77b089356b935d1c78486ceb04837205"
+      },
+      "plan.json": {
+        "bytes": 1782,
+        "sha256": "674e010b6c278ae19b90653a68c369de4db03dba272d9d8c0e1e304e0ff556ad"
+      }
+    },
+    "sha256": "de8283f17781ed4745e7c0d253330ad7026b9339029b8ed0886d43666b2d8d03"
+  },
+  "builds": {
+    "hlld": {
+      "inputs": "cc1330d85480788c67e403bff94bfc523469715f84c507e679bad8f6c5eb5e64",
+      "outputs": {
+        "build.json": {
+          "bytes": 1702,
+          "sha256": "c2e3cee3bf3bc98b44931b59b89ed52b0f1ebb28fd7d1f28190700a689a975bc"
+        },
+        "build.log.gz": {
+          "bytes": 3239,
+          "sha256": "2aca6ddc572e5679e2d890b994cd11ed316c1f716d6ab5abdb112613b7c1c44d"
+        },
+        "license.txt": {
+          "bytes": 1519,
+          "sha256": "31194975612df51ccb646ed5d43d3eeb5f7996e8a1725b409fb3e34f93059d32"
+        },
+        "program.gz": {
+          "bytes": 1327990,
+          "sha256": "b3c0ded02caa2d42e3f93c9744a545e7cb1254f0e0baea36e364746a0ec90c84"
+        }
+      },
+      "spec": "8523a3940de9a0000700b70a30f0f3bc02f5b585274bfc5020969686b9ee7260",
+      "uuid": "7ddfa843-1f55-4dc0-aa9c-5efd3a1224fa",
+      "workflow": "openmhd-c03-athena-build-5d32688e02.1"
+    },
+    "hlle": {
+      "inputs": "8862025bbf85f4ee328bb8e2785806370d1c7f1beb4acb912fdf3a6bd6eb4ce2",
+      "outputs": {
+        "build.json": {
+          "bytes": 1702,
+          "sha256": "5b2c755fbdc365e4bf334b10018febc5011e0e0c2647d333608a4ac0ae0abac2"
+        },
+        "build.log.gz": {
+          "bytes": 3239,
+          "sha256": "78cf347593e4e0c26e43b1c1028698fe648e5c07f3caaed9f963089a6557be55"
+        },
+        "license.txt": {
+          "bytes": 1519,
+          "sha256": "31194975612df51ccb646ed5d43d3eeb5f7996e8a1725b409fb3e34f93059d32"
+        },
+        "program.gz": {
+          "bytes": 1327282,
+          "sha256": "d61a541e121adb9b6e9db92281a96c804ae41fadb043a045e872572cab68bbd3"
+        }
+      },
+      "spec": "ad223fef7ee459cee6dfc1e6d69964b3b58b7526bc5eafc96419470d8d090bb6",
+      "uuid": "5a561057-5824-42a7-a19b-3950b3bf28c1",
+      "workflow": "openmhd-c03-ct-hlle-build-11983df46fa6.1"
+    }
+  },
+  "full_C03": false,
+  "import_workflow": {
+    "inputs": "c073f4c0879a8bbf91966f5af77fac07d5576fb127b15e99f1fa56c665390220",
+    "outputs": {
+      "verified-import.json": {
+        "bytes": 2756,
+        "sha256": "bd3b952bcf3886c18207344859e0257b62fc1713e200d58e9799373b63908d99"
+      }
+    },
+    "spec": "beff492ab5ae28b36aacd289665aeceb5bbe0bab907e575e4bf90e57d3a80214",
+    "uuid": "9abc92e0-a50a-4260-ab7a-d45629727526",
+    "workflow": "openmhd-c03-ct-blast-flux-import-cdf9bc60b6ab.1"
+  },
+  "measurements": {
+    "hlld-donor": {
+      "native": {
+        "applied_input": {
+          "bytes": 464,
+          "sha256": "26ea151f80e3d026a4de2f93c8203a67dfc5d4eb61d999c8ebea10b2d426e2e7"
+        },
+        "case": {
+          "build": {
+            "bytes": 1702,
+            "sha256": "c2e3cee3bf3bc98b44931b59b89ed52b0f1ebb28fd7d1f28190700a689a975bc"
+          },
+          "build_workflow": "7ddfa843-1f55-4dc0-aa9c-5efd3a1224fa",
+          "calibration": false,
+          "calibration_plan": "34ab65234c506debe79253e5fe7f27c9595ff3fd",
+          "cfl_number": "0.0625",
+          "fixture": "periodic-blast-v1",
+          "flux": "hlld",
+          "input": {
+            "bytes": 464,
+            "sha256": "26ea151f80e3d026a4de2f93c8203a67dfc5d4eb61d999c8ebea10b2d426e2e7"
+          },
+          "n": 8,
+          "profile": "hlld-donor",
+          "seconds": 120,
+          "source": "34ab65234c506debe79253e5fe7f27c9595ff3fd",
+          "target_time": "0.02",
+          "xorder": 1
+        },
+        "command": {
+          "argv": [
+            "./athena",
+            "-i",
+            "athinput.initial",
+            "problem/fixture=periodic-blast-v1",
+            "time/tlim=0.02",
+            "time/nlim=-1",
+            "mesh/nx1=8",
+            "mesh/nx2=8",
+            "mesh/nx3=8"
+          ],
+          "returncode": 0,
+          "seconds": 0.16493657510727644,
+          "timed_out": false
+        },
+        "log": {
+          "bytes": 2948,
+          "sha256": "5e78fd085d264e1f0f6f505b7785222f18e599e2349cb421cd6483ff01ddd1bc"
+        },
+        "schema": "openmhd-c03-athena-endpoints-v1",
+        "snapshots": {
+          "endpoint": {
+            "compressed_table": {
+              "bytes": 38911,
+              "sha256": "32b7bef10a88fec5708cca88d1d42dce9d9ac2fb759a2010604bf2a5a7f5a14c"
+            },
+            "cycle": 42,
+            "table": {
+              "bytes": 168980,
+              "sha256": "941ff86e17e9d34e4ba89fe2f4ba6ba707619b0a4b5f6dd573a198ae046cad42"
+            },
+            "time": 0.02
+          },
+          "initial": {
+            "compressed_table": {
+              "bytes": 2472,
+              "sha256": "c942a9457cb76f84ad62091dc1d4dafdd115f03c43c6a56d964669c4e204d5f6"
+            },
+            "cycle": 0,
+            "table": {
+              "bytes": 167690,
+              "sha256": "5d4d1e4f08f994fa8f49f91f50fca2220efb192497e0c1b722d53f84973090f8"
+            },
+            "time": 0.0
+          }
+        },
+        "tables": {
+          "c03.block0.initial.00000.tab": {
+            "bytes": 167690,
+            "sha256": "5d4d1e4f08f994fa8f49f91f50fca2220efb192497e0c1b722d53f84973090f8"
+          },
+          "c03.block0.initial.00001.tab": {
+            "bytes": 168980,
+            "sha256": "941ff86e17e9d34e4ba89fe2f4ba6ba707619b0a4b5f6dd573a198ae046cad42"
+          }
+        }
+      },
+      "review": {
+        "checks": {
+          "material_budget": false,
+          "pressure_response": true,
+          "strictly_above_default_pressure_floor": true
+        },
+        "component_l1_change": {
+          "Bcc1": 0.1494282573031828,
+          "Bcc2": 0.07251781213380402,
+          "Bcc3": 0.1494282573031829,
+          "Etot": 4.226029112853222,
+          "dens": 0.033504340293236234,
+          "gas_energy": 3.631568461711591,
+          "magnetic_energy": 1.8110899866657677,
+          "magnetic_vector": 0.2482446151307765,
+          "mom1": 0.13146440630874337,
+          "mom2": 0.09593586889315434,
+          "mom3": 0.13146440630874356,
+          "press": 2.365607972999974
+        },
+        "cycle": 42,
+        "diagnostics": {
+          "endpoint": {
+            "cycle": 42,
+            "max_abs_staggered_divergence": 8.633371795241374e-14,
+            "min_density": 0.4176447119021679,
+            "min_pressure": 0.032201573884937794,
+            "n": 8,
+            "staggered_divergence_rms": 3.243801029696775e-14
+          },
+          "initial": {
+            "cycle": 0,
+            "max_abs_staggered_divergence": 0.0,
+            "min_density": 1.0,
+            "min_pressure": 1.0,
+            "n": 8,
+            "staggered_divergence_rms": 0.0
+          }
+        },
+        "normalized_material_drift": [
+          2.220446049250313e-16,
+          1.7247325692856992e-18,
+          3.0460529409212477e-19,
+          7.31581336021916e-19,
+          0.0004037139121762834
+        ],
+        "origin": {
+          "problem_generator": {
+            "bytes": 4333,
+            "sha256": "0c4ce5aedcbf29fdd53719481b1bbd15a2f0bd8c166ef1aa0a8acd72485520f0"
+          },
+          "receipt": {
+            "bytes": 1151,
+            "sha256": "f8982b6bcb08c82b4f606c4e2fe3807057f8d47a182a554d1121cfd48107eec2"
+          },
+          "selection": {
+            "build": {
+              "bytes": 1702,
+              "sha256": "c2e3cee3bf3bc98b44931b59b89ed52b0f1ebb28fd7d1f28190700a689a975bc"
+            },
+            "build_workflow": "7ddfa843-1f55-4dc0-aa9c-5efd3a1224fa",
+            "calibration": false,
+            "calibration_plan": "34ab65234c506debe79253e5fe7f27c9595ff3fd",
+            "cfl_number": "0.0625",
+            "fixture": "periodic-blast-v1",
+            "flux": "hlld",
+            "input": {
+              "bytes": 464,
+              "sha256": "26ea151f80e3d026a4de2f93c8203a67dfc5d4eb61d999c8ebea10b2d426e2e7"
+            },
+            "n": 8,
+            "profile": "hlld-donor",
+            "seconds": 120,
+            "source": "34ab65234c506debe79253e5fe7f27c9595ff3fd",
+            "target_time": "0.02",
+            "xorder": 1
+          },
+          "table": {
+            "bytes": 167690,
+            "sha256": "5d4d1e4f08f994fa8f49f91f50fca2220efb192497e0c1b722d53f84973090f8"
+          },
+          "workflow": "d3f6524f-696a-423c-8a85-3db4ed24c8b4"
+        },
+        "passed": false,
+        "physical_C03": false,
+        "schema": "openmhd-c03-ct-blast-flux-review-v1",
+        "time": 0.02
+      },
+      "workflow": {
+        "inputs": "a7b486b127cec667768adf4922c0c7f02635477cd3a64f54f9a793c11abe5b28",
+        "outputs": {
+          "endpoint.tab.gz": {
+            "bytes": 38911,
+            "sha256": "32b7bef10a88fec5708cca88d1d42dce9d9ac2fb759a2010604bf2a5a7f5a14c"
+          },
+          "initial.tab.gz": {
+            "bytes": 2472,
+            "sha256": "c942a9457cb76f84ad62091dc1d4dafdd115f03c43c6a56d964669c4e204d5f6"
+          },
+          "probe-review.json": {
+            "bytes": 2539,
+            "sha256": "1fedff2222e2211934cb21ae1339a76f5ffef2476dec52e360460b3d3ef114bf"
+          },
+          "result.json": {
+            "bytes": 2313,
+            "sha256": "543c347a82d50560ef683ff4f5e83b3afa9757582b052fff9dd46136e6971a6a"
+          },
+          "run.log": {
+            "bytes": 2948,
+            "sha256": "5e78fd085d264e1f0f6f505b7785222f18e599e2349cb421cd6483ff01ddd1bc"
+          }
+        },
+        "spec": "1be07c17614f47271c82d836c19769d7659da2265c57244cfa8827386f87cdad",
+        "uuid": "62291d93-243b-4ae1-8bc0-4779fca43bcf",
+        "workflow": "openmhd-c03-ct-target-time-hlld-donor-47841bcec645.1"
+      }
+    },
+    "hlle-donor": {
+      "native": {
+        "applied_input": {
+          "bytes": 464,
+          "sha256": "26ea151f80e3d026a4de2f93c8203a67dfc5d4eb61d999c8ebea10b2d426e2e7"
+        },
+        "case": {
+          "build": {
+            "bytes": 1702,
+            "sha256": "5b2c755fbdc365e4bf334b10018febc5011e0e0c2647d333608a4ac0ae0abac2"
+          },
+          "build_workflow": "5a561057-5824-42a7-a19b-3950b3bf28c1",
+          "calibration": false,
+          "calibration_plan": "34ab65234c506debe79253e5fe7f27c9595ff3fd",
+          "cfl_number": "0.0625",
+          "fixture": "periodic-blast-v1",
+          "flux": "hlle",
+          "input": {
+            "bytes": 464,
+            "sha256": "26ea151f80e3d026a4de2f93c8203a67dfc5d4eb61d999c8ebea10b2d426e2e7"
+          },
+          "n": 8,
+          "profile": "hlle-donor",
+          "seconds": 120,
+          "source": "34ab65234c506debe79253e5fe7f27c9595ff3fd",
+          "target_time": "0.02",
+          "xorder": 1
+        },
+        "command": {
+          "argv": [
+            "./athena",
+            "-i",
+            "athinput.initial",
+            "problem/fixture=periodic-blast-v1",
+            "time/tlim=0.02",
+            "time/nlim=-1",
+            "mesh/nx1=8",
+            "mesh/nx2=8",
+            "mesh/nx3=8"
+          ],
+          "returncode": 0,
+          "seconds": 0.11527201603166759,
+          "timed_out": false
+        },
+        "log": {
+          "bytes": 2444,
+          "sha256": "f94a30e9cc9369dd41621950077d0249445b508135db1fbe6b380d115978f163"
+        },
+        "schema": "openmhd-c03-athena-endpoints-v1",
+        "snapshots": {
+          "endpoint": {
+            "compressed_table": {
+              "bytes": 35145,
+              "sha256": "97874515f9f00368a4e5f0fb1a529cea2f0259799551c82024abf843584bf5b0"
+            },
+            "cycle": 34,
+            "table": {
+              "bytes": 168976,
+              "sha256": "f6df6b1060f20269c5cfd64da3ed019aab86f0ff6a7cbc348f6b9fc764db107e"
+            },
+            "time": 0.02
+          },
+          "initial": {
+            "compressed_table": {
+              "bytes": 2472,
+              "sha256": "c942a9457cb76f84ad62091dc1d4dafdd115f03c43c6a56d964669c4e204d5f6"
+            },
+            "cycle": 0,
+            "table": {
+              "bytes": 167690,
+              "sha256": "5d4d1e4f08f994fa8f49f91f50fca2220efb192497e0c1b722d53f84973090f8"
+            },
+            "time": 0.0
+          }
+        },
+        "tables": {
+          "c03.block0.initial.00000.tab": {
+            "bytes": 167690,
+            "sha256": "5d4d1e4f08f994fa8f49f91f50fca2220efb192497e0c1b722d53f84973090f8"
+          },
+          "c03.block0.initial.00001.tab": {
+            "bytes": 168976,
+            "sha256": "f6df6b1060f20269c5cfd64da3ed019aab86f0ff6a7cbc348f6b9fc764db107e"
+          }
+        }
+      },
+      "review": {
+        "checks": {
+          "material_budget": true,
+          "pressure_response": true,
+          "strictly_above_default_pressure_floor": true
+        },
+        "component_l1_change": {
+          "Bcc1": 0.07380226321876263,
+          "Bcc2": 0.03191413757535032,
+          "Bcc3": 0.0738022632187627,
+          "Etot": 4.343484281920542,
+          "dens": 0.013183447765785738,
+          "gas_energy": 4.091586080319432,
+          "magnetic_energy": 0.8978154886442041,
+          "magnetic_vector": 0.12078495455099664,
+          "mom1": 0.10958427111397825,
+          "mom2": 0.09550583878236786,
+          "mom3": 0.10958427111397818,
+          "press": 2.7032029187287887
+        },
+        "cycle": 34,
+        "diagnostics": {
+          "endpoint": {
+            "cycle": 34,
+            "max_abs_staggered_divergence": 7.405187574249794e-14,
+            "min_density": 0.8595772200835802,
+            "min_pressure": 0.951464014218909,
+            "n": 8,
+            "staggered_divergence_rms": 2.824520190144908e-14
+          },
+          "initial": {
+            "cycle": 0,
+            "max_abs_staggered_divergence": 0.0,
+            "min_density": 1.0,
+            "min_pressure": 1.0,
+            "n": 8,
+            "staggered_divergence_rms": 0.0
+          }
+        },
+        "normalized_material_drift": [
+          2.220446049250313e-16,
+          1.3036551423379921e-18,
+          4.547444352970075e-20,
+          6.039855174734761e-19,
+          1.3202129507518194e-15
+        ],
+        "origin": {
+          "problem_generator": {
+            "bytes": 4333,
+            "sha256": "0c4ce5aedcbf29fdd53719481b1bbd15a2f0bd8c166ef1aa0a8acd72485520f0"
+          },
+          "receipt": {
+            "bytes": 1151,
+            "sha256": "f8982b6bcb08c82b4f606c4e2fe3807057f8d47a182a554d1121cfd48107eec2"
+          },
+          "selection": {
+            "build": {
+              "bytes": 1702,
+              "sha256": "5b2c755fbdc365e4bf334b10018febc5011e0e0c2647d333608a4ac0ae0abac2"
+            },
+            "build_workflow": "5a561057-5824-42a7-a19b-3950b3bf28c1",
+            "calibration": false,
+            "calibration_plan": "34ab65234c506debe79253e5fe7f27c9595ff3fd",
+            "cfl_number": "0.0625",
+            "fixture": "periodic-blast-v1",
+            "flux": "hlle",
+            "input": {
+              "bytes": 464,
+              "sha256": "26ea151f80e3d026a4de2f93c8203a67dfc5d4eb61d999c8ebea10b2d426e2e7"
+            },
+            "n": 8,
+            "profile": "hlle-donor",
+            "seconds": 120,
+            "source": "34ab65234c506debe79253e5fe7f27c9595ff3fd",
+            "target_time": "0.02",
+            "xorder": 1
+          },
+          "table": {
+            "bytes": 167690,
+            "sha256": "5d4d1e4f08f994fa8f49f91f50fca2220efb192497e0c1b722d53f84973090f8"
+          },
+          "workflow": "d3f6524f-696a-423c-8a85-3db4ed24c8b4"
+        },
+        "passed": true,
+        "physical_C03": false,
+        "schema": "openmhd-c03-ct-blast-flux-review-v1",
+        "time": 0.02
+      },
+      "workflow": {
+        "inputs": "5ef56794617a069f5c2c97185decae0b7fcf10393f65276a1e59104448a831c4",
+        "outputs": {
+          "endpoint.tab.gz": {
+            "bytes": 35145,
+            "sha256": "97874515f9f00368a4e5f0fb1a529cea2f0259799551c82024abf843584bf5b0"
+          },
+          "initial.tab.gz": {
+            "bytes": 2472,
+            "sha256": "c942a9457cb76f84ad62091dc1d4dafdd115f03c43c6a56d964669c4e204d5f6"
+          },
+          "probe-review.json": {
+            "bytes": 2538,
+            "sha256": "c98d2e2c90df353a0ab661fc2c45601b0a62efa0edaab86190a2a55ae1d6ea27"
+          },
+          "result.json": {
+            "bytes": 2313,
+            "sha256": "d0e848dccc88e2e339d51639742f5d39811da30d1de7c29530ae6afd12f854a3"
+          },
+          "run.log": {
+            "bytes": 2444,
+            "sha256": "f94a30e9cc9369dd41621950077d0249445b508135db1fbe6b380d115978f163"
+          }
+        },
+        "spec": "1be07c17614f47271c82d836c19769d7659da2265c57244cfa8827386f87cdad",
+        "uuid": "5780c821-dfe6-405d-a7b8-54f09c69f1e4",
+        "workflow": "openmhd-c03-ct-target-time-hlle-donor-992a6e81f2eb.1"
+      }
+    },
+    "hlle-linear": {
+      "native": {
+        "applied_input": {
+          "bytes": 464,
+          "sha256": "a127699b14cb7a1a38d4874ae57e4e9bbf45b634778e9bb9732b388d62ba122a"
+        },
+        "case": {
+          "build": {
+            "bytes": 1702,
+            "sha256": "5b2c755fbdc365e4bf334b10018febc5011e0e0c2647d333608a4ac0ae0abac2"
+          },
+          "build_workflow": "5a561057-5824-42a7-a19b-3950b3bf28c1",
+          "calibration": false,
+          "calibration_plan": "34ab65234c506debe79253e5fe7f27c9595ff3fd",
+          "cfl_number": "0.0625",
+          "fixture": "periodic-blast-v1",
+          "flux": "hlle",
+          "input": {
+            "bytes": 464,
+            "sha256": "a127699b14cb7a1a38d4874ae57e4e9bbf45b634778e9bb9732b388d62ba122a"
+          },
+          "n": 8,
+          "profile": "hlle-linear",
+          "seconds": 120,
+          "source": "34ab65234c506debe79253e5fe7f27c9595ff3fd",
+          "target_time": "0.02",
+          "xorder": 2
+        },
+        "command": {
+          "argv": [
+            "./athena",
+            "-i",
+            "athinput.initial",
+            "problem/fixture=periodic-blast-v1",
+            "time/tlim=0.02",
+            "time/nlim=-1",
+            "mesh/nx1=8",
+            "mesh/nx2=8",
+            "mesh/nx3=8"
+          ],
+          "returncode": 0,
+          "seconds": 0.0648504791315645,
+          "timed_out": false
+        },
+        "log": {
+          "bytes": 2507,
+          "sha256": "cf5f54db116a6abd9d48bf51376bd9fd9b85d780abc0ec04f13b071f956caf1f"
+        },
+        "schema": "openmhd-c03-athena-endpoints-v1",
+        "snapshots": {
+          "endpoint": {
+            "compressed_table": {
+              "bytes": 36562,
+              "sha256": "d4c28566b787068f28455faa959bb434b1d6bfce2ba38ee942d9e127fb3a9476"
+            },
+            "cycle": 35,
+            "table": {
+              "bytes": 168967,
+              "sha256": "33fc2f60c9c02cd8598b323da9189eee1394635b7f0f38ce05e5d18b95a0ddb9"
+            },
+            "time": 0.02
+          },
+          "initial": {
+            "compressed_table": {
+              "bytes": 2472,
+              "sha256": "c942a9457cb76f84ad62091dc1d4dafdd115f03c43c6a56d964669c4e204d5f6"
+            },
+            "cycle": 0,
+            "table": {
+              "bytes": 167690,
+              "sha256": "5d4d1e4f08f994fa8f49f91f50fca2220efb192497e0c1b722d53f84973090f8"
+            },
+            "time": 0.0
+          }
+        },
+        "tables": {
+          "c03.block0.initial.00000.tab": {
+            "bytes": 167690,
+            "sha256": "5d4d1e4f08f994fa8f49f91f50fca2220efb192497e0c1b722d53f84973090f8"
+          },
+          "c03.block0.initial.00001.tab": {
+            "bytes": 168967,
+            "sha256": "33fc2f60c9c02cd8598b323da9189eee1394635b7f0f38ce05e5d18b95a0ddb9"
+          }
+        }
+      },
+      "review": {
+        "checks": {
+          "material_budget": true,
+          "pressure_response": true,
+          "strictly_above_default_pressure_floor": true
+        },
+        "component_l1_change": {
+          "Bcc1": 0.13792653427584,
+          "Bcc2": 0.06500504110754239,
+          "Bcc3": 0.13792653427584015,
+          "Etot": 4.482980456710152,
+          "dens": 0.025092315868582835,
+          "gas_energy": 3.9288125586319778,
+          "magnetic_energy": 1.6983082956178517,
+          "magnetic_vector": 0.22619196267945876,
+          "mom1": 0.14844662620541899,
+          "mom2": 0.12373424949963285,
+          "mom3": 0.14844662620541874,
+          "press": 2.5533058712113847
+        },
+        "cycle": 35,
+        "diagnostics": {
+          "endpoint": {
+            "cycle": 35,
+            "max_abs_staggered_divergence": 1.2145839889399213e-13,
+            "min_density": 0.7032489099400145,
+            "min_pressure": 0.8532613009224312,
+            "n": 8,
+            "staggered_divergence_rms": 3.40516334332529e-14
+          },
+          "initial": {
+            "cycle": 0,
+            "max_abs_staggered_divergence": 0.0,
+            "min_density": 1.0,
+            "min_pressure": 1.0,
+            "n": 8,
+            "staggered_divergence_rms": 0.0
+          }
+        },
+        "normalized_material_drift": [
+          1.5543122344752192e-15,
+          6.70776106407724e-19,
+          6.511030008165255e-19,
+          5.604220006832134e-19,
+          3.960638852255458e-16
+        ],
+        "origin": {
+          "problem_generator": {
+            "bytes": 4333,
+            "sha256": "0c4ce5aedcbf29fdd53719481b1bbd15a2f0bd8c166ef1aa0a8acd72485520f0"
+          },
+          "receipt": {
+            "bytes": 1151,
+            "sha256": "f8982b6bcb08c82b4f606c4e2fe3807057f8d47a182a554d1121cfd48107eec2"
+          },
+          "selection": {
+            "build": {
+              "bytes": 1702,
+              "sha256": "5b2c755fbdc365e4bf334b10018febc5011e0e0c2647d333608a4ac0ae0abac2"
+            },
+            "build_workflow": "5a561057-5824-42a7-a19b-3950b3bf28c1",
+            "calibration": false,
+            "calibration_plan": "34ab65234c506debe79253e5fe7f27c9595ff3fd",
+            "cfl_number": "0.0625",
+            "fixture": "periodic-blast-v1",
+            "flux": "hlle",
+            "input": {
+              "bytes": 464,
+              "sha256": "a127699b14cb7a1a38d4874ae57e4e9bbf45b634778e9bb9732b388d62ba122a"
+            },
+            "n": 8,
+            "profile": "hlle-linear",
+            "seconds": 120,
+            "source": "34ab65234c506debe79253e5fe7f27c9595ff3fd",
+            "target_time": "0.02",
+            "xorder": 2
+          },
+          "table": {
+            "bytes": 167690,
+            "sha256": "5d4d1e4f08f994fa8f49f91f50fca2220efb192497e0c1b722d53f84973090f8"
+          },
+          "workflow": "d3f6524f-696a-423c-8a85-3db4ed24c8b4"
+        },
+        "passed": true,
+        "physical_C03": false,
+        "schema": "openmhd-c03-ct-blast-flux-review-v1",
+        "time": 0.02
+      },
+      "workflow": {
+        "inputs": "6aee0e5698885db8446b5122d7086b2b196e17595930b5d9a418fd6158b3ccc1",
+        "outputs": {
+          "endpoint.tab.gz": {
+            "bytes": 36562,
+            "sha256": "d4c28566b787068f28455faa959bb434b1d6bfce2ba38ee942d9e127fb3a9476"
+          },
+          "initial.tab.gz": {
+            "bytes": 2472,
+            "sha256": "c942a9457cb76f84ad62091dc1d4dafdd115f03c43c6a56d964669c4e204d5f6"
+          },
+          "probe-review.json": {
+            "bytes": 2537,
+            "sha256": "46c126ad0400641ae0b823d82360195f60a7e2a064c4cd14e0583a23e0425e20"
+          },
+          "result.json": {
+            "bytes": 2313,
+            "sha256": "65cdee51be57bb1d5175c0c98ae8a0ff71fa8fc42e9e85562b2a569f8f428565"
+          },
+          "run.log": {
+            "bytes": 2507,
+            "sha256": "cf5f54db116a6abd9d48bf51376bd9fd9b85d780abc0ec04f13b071f956caf1f"
+          }
+        },
+        "spec": "1be07c17614f47271c82d836c19769d7659da2265c57244cfa8827386f87cdad",
+        "uuid": "18fd859a-de8f-48ed-96bc-984cd63c8fca",
+        "workflow": "openmhd-c03-ct-target-time-hlle-linear-cf2b32612a13.1"
+      }
+    }
+  },
+  "plan_revision": "34ab65234c506debe79253e5fe7f27c9595ff3fd",
+  "previous_quarter_cfl": "25319a8e-d7de-46c9-ae00-33182ee7d45d",
+  "refinement_candidate": "hlle-linear",
+  "schema": "openmhd-c03-ct-blast-flux-calibration-verification-v1"
+}

@@ -293,6 +293,15 @@ HTTP request; every part and the reassembled archive are checksum-verified.
 Use a fresh output directory for every source snapshot. Submission does not
 commit or push the development worktree.
 
+For measured C02 review transfers, two separate REANA workflows verified the
+same deterministic 8 MiB payload. Uploading two 4 MiB parts took 46.9 seconds
+through the verified start intent. Uploading fourteen 600,000-byte parts took
+72.8 seconds and included one retry. The measurement covered one upload per
+layout with both clients active. It supports the larger parts for new C02
+review packets under the same transfer setup. Existing staged packets keep
+their original part boundaries. [Transfer receipts and exact fixture](../tests/reference/m2c_review_transfer/verification.json).
+
+
 `--minimal` omits the existing `m1_completion`, `m1_heun`, `m1_auxiliary`, `m1_physics_probe`, `m1_shock_diagnosis`,
 `threading_scaling` and `threading_completion` result directories under
 `tests/reference/`; these are not inputs to the simulations or unit tests.

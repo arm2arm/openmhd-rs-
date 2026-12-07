@@ -1,0 +1,245 @@
+{
+  "assembled": {
+    "accepted_steps": 513,
+    "bytes": 413496489,
+    "counts": {
+      "CELL": 65536,
+      "END_SNAPSHOT": 2,
+      "FACE_RECONSTRUCTION": 513,
+      "POLYGON": 1035400,
+      "SNAPSHOT": 2,
+      "STAGE": 1026,
+      "m2c-oblique-alfven-compact-cell-averages-projected-initial-v1-rigid-mesh-rest-v1": 1
+    },
+    "final_checkpoint": "cc692a5e32587658981c26e21197d509131eb41958407079b473b42861a9dfb1",
+    "final_time": 0.2672612419124244,
+    "part_count": 5,
+    "segments": [
+      {
+        "counts": {
+          "CELL": 32768,
+          "END_SNAPSHOT": 1,
+          "FACE_RECONSTRUCTION": 2,
+          "POLYGON": 517700,
+          "SNAPSHOT": 1,
+          "STAGE": 4,
+          "m2c-oblique-alfven-compact-cell-averages-projected-initial-v1-rigid-mesh-rest-v1": 1
+        },
+        "digest": "a2aec10333009f34e10237006030d2db1396d0a545544fd976b2453603d645e4",
+        "finished": false,
+        "first": 0,
+        "last": 2,
+        "parent": "-",
+        "size": 5243456,
+        "stdout_bytes": 206470137,
+        "stdout_sha256": "aa9c0b6ab17a7f9975b97ee7a945b36c296c26327e63f43ac2d760db3408217e",
+        "time": 0.0010439892262204078
+      },
+      {
+        "counts": {
+          "FACE_RECONSTRUCTION": 128,
+          "STAGE": 256
+        },
+        "digest": "33a041ac0d74fc923c5ddefd4507229bbc3986376c546154bd8df4994d9925d2",
+        "finished": false,
+        "first": 2,
+        "last": 130,
+        "parent": "a2aec10333009f34e10237006030d2db1396d0a545544fd976b2453603d645e4",
+        "size": 5243456,
+        "stdout_bytes": 139720,
+        "stdout_sha256": "e74f99dfe053bd62b4f49e51359607e0300f9eb28139e4896001d134f02c9134",
+        "time": 0.06785929970432658
+      },
+      {
+        "counts": {
+          "FACE_RECONSTRUCTION": 128,
+          "STAGE": 256
+        },
+        "digest": "8945e379df81d10d5a206ffd080c861a55c5f501ed4d541dd741348cbb48c1aa",
+        "finished": false,
+        "first": 130,
+        "last": 258,
+        "parent": "33a041ac0d74fc923c5ddefd4507229bbc3986376c546154bd8df4994d9925d2",
+        "size": 5243456,
+        "stdout_bytes": 140032,
+        "stdout_sha256": "9330e0ca7141a34864a1882263d83d2fbfa25b61eb86010162ec64154d8e1ed2",
+        "time": 0.1346746101824321
+      },
+      {
+        "counts": {
+          "FACE_RECONSTRUCTION": 128,
+          "STAGE": 256
+        },
+        "digest": "bcecb76c0beddb9febb82aedddd776949202439ab6864c9ff8d7898295557ceb",
+        "finished": false,
+        "first": 258,
+        "last": 386,
+        "parent": "8945e379df81d10d5a206ffd080c861a55c5f501ed4d541dd741348cbb48c1aa",
+        "size": 5243456,
+        "stdout_bytes": 140032,
+        "stdout_sha256": "d3374b7ebc6016c70479e1b2c3a722d8c22219e3dd889276d6d78d95733615d1",
+        "time": 0.2014899206605376
+      },
+      {
+        "counts": {
+          "CELL": 32768,
+          "END_SNAPSHOT": 1,
+          "FACE_RECONSTRUCTION": 127,
+          "POLYGON": 517700,
+          "SNAPSHOT": 1,
+          "STAGE": 254
+        },
+        "digest": "cc692a5e32587658981c26e21197d509131eb41958407079b473b42861a9dfb1",
+        "finished": true,
+        "first": 386,
+        "last": 513,
+        "parent": "bcecb76c0beddb9febb82aedddd776949202439ab6864c9ff8d7898295557ceb",
+        "size": 5243456,
+        "stdout_bytes": 206606568,
+        "stdout_sha256": "57ad089be0a54896c832fc42d5439f28958a0730e3e2ac5fa710944982729542",
+        "time": 0.2672612419124244
+      }
+    ],
+    "sha256": "fcfcd0f668b9d737c4f3134f404c75f0022863719fbf40845775fa44628dcb67"
+  },
+  "native": {
+    "args": [
+      "--rigid-rest-frame",
+      "evolve-compact-cell-averages-projected-initial-v1",
+      "standing",
+      "catalog.txt",
+      "4",
+      "512"
+    ],
+    "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+    "cap_count": 512,
+    "catalog_receipt_sha256": "7b000979dba7c4be9b0d21014adc9f4508a7005c0f96ad062242e6aa82dc528a",
+    "catalog_sha256": "35e8891c368709477f04d13a3adf1a245b344b0e2cd3401fa0e98f88bd61caf5",
+    "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+    "frame": "rigid-mesh-rest-v1",
+    "memory": "16Gi",
+    "mesh": "jitter",
+    "motion": "rigid",
+    "n": 32,
+    "program": "m2c-alfven",
+    "seconds": 14400,
+    "source": "63e37d09949c5c2dc9911b7e813c93063db74adc",
+    "threads": 16,
+    "wave": "standing"
+  },
+  "native_job": "921",
+  "passed": true,
+  "physical": {
+    "checks": {
+      "gas_budgets": true,
+      "gcl": true,
+      "mean_field": true,
+      "positive_stages": true,
+      "projection": true,
+      "quadratic_face_coverage": true
+    },
+    "extrema": {
+      "gas_budget": 1.83718979594165e-14,
+      "gcl": 0.0,
+      "mean_field": 1.3542202346718977e-14,
+      "minimum_density": 0.9924696343677805,
+      "minimum_pressure": 0.09935094144654767,
+      "quadratic_face_fallbacks": 0,
+      "solve_residual": 1.006401447053152e-11
+    },
+    "final": {
+      "A_L1": 0.002556945964229169,
+      "B_L1_over_amplitude": 0.09289255811948484,
+      "cells": 32768,
+      "divergence_rms": {
+        "cell_ls": 0.03788856400109681,
+        "face_limited": 0.10564848658487629,
+        "face_mean": 0.08120361344884929
+      },
+      "faces": 258850,
+      "gas": [
+        1.0,
+        -1.7327387580875755,
+        1.5345224838248488,
+        0.3017837257372732,
+        3.3841081371313635
+      ],
+      "gas_budget": 0.0,
+      "minimum_density": 0.9924698307636518,
+      "minimum_pressure": 0.09999039596859187,
+      "scaled_mean_drift": 0.0,
+      "step": 513,
+      "time": 0.2672612419124244,
+      "volume": 1.0,
+      "volume_mean_B": [
+        0.2672612419124244,
+        0.5345224838248488,
+        0.8017837257372732
+      ]
+    },
+    "heun_stages": 1026,
+    "initial": {
+      "A_L1": 0.0030941080570282536,
+      "B_L1_over_amplitude": 0.0034450423343796257,
+      "cells": 32768,
+      "divergence_rms": {
+        "cell_ls": 0.03804202780396299,
+        "face_limited": 0.1157293948509791,
+        "face_mean": 0.08904360703523297
+      },
+      "faces": 258850,
+      "gas": [
+        1.0,
+        -1.7327387580875755,
+        1.5345224838248488,
+        0.3017837257372732,
+        3.3841081371313635
+      ],
+      "gas_budget": 0.0,
+      "minimum_density": 1.0,
+      "minimum_pressure": 0.0996416627718091,
+      "scaled_mean_drift": 0.0,
+      "step": 0,
+      "time": 0.0,
+      "volume": 1.0,
+      "volume_mean_B": [
+        0.2672612419124244,
+        0.5345224838248488,
+        0.8017837257372732
+      ]
+    },
+    "passed": true
+  },
+  "qualification": {
+    "bytes": 2425,
+    "sha256": "e2a600e3eff1e8c22416eae1a10d31ec820fbf8ebd639507012f01c936fd1189"
+  },
+  "registered_case": {
+    "args": [
+      "--rigid-rest-frame",
+      "evolve-compact-cell-averages-projected-initial-v1",
+      "standing",
+      "catalog.txt",
+      "4",
+      "512"
+    ],
+    "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+    "cap_count": 512,
+    "catalog_receipt_sha256": "7b000979dba7c4be9b0d21014adc9f4508a7005c0f96ad062242e6aa82dc528a",
+    "catalog_sha256": "35e8891c368709477f04d13a3adf1a245b344b0e2cd3401fa0e98f88bd61caf5",
+    "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+    "frame": "rigid-mesh-rest-v1",
+    "memory": "16Gi",
+    "mesh": "jitter",
+    "motion": "rigid",
+    "n": 32,
+    "program": "m2c-alfven",
+    "seconds": 14400,
+    "source": "63e37d09949c5c2dc9911b7e813c93063db74adc",
+    "threads": 4,
+    "wave": "standing"
+  },
+  "review_job": "922",
+  "schema": "m2c-c02-averaged-standalone-period-v1",
+  "whole_C02": false
+}

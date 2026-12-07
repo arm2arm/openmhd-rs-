@@ -1,0 +1,287 @@
+{
+  "archive": {
+    "bytes": 26709,
+    "sha256": "0c235e726b41814284c346e7a8383c41dcdf950d5700e642f94f18caa6ebcfe1"
+  },
+  "comparisons": {
+    "n32-fixed": {
+      "equal_checkpoint": true,
+      "equal_stage_words": true,
+      "step_seconds": [
+        24.604750391,
+        14.562336136
+      ],
+      "threads": [
+        "n32-fixed-1t",
+        "n32-fixed-4t"
+      ]
+    },
+    "n64-fixed": {
+      "equal_checkpoint": true,
+      "equal_stage_words": true,
+      "step_seconds": [
+        117.944501061,
+        93.684241582
+      ],
+      "threads": [
+        "n64-fixed-4t",
+        "n64-fixed-8t"
+      ]
+    },
+    "n64-rigid": {
+      "equal_checkpoint": true,
+      "equal_stage_words": true,
+      "step_seconds": [
+        369.593867307,
+        287.246002828
+      ],
+      "threads": [
+        "n64-rigid-4t",
+        "n64-rigid-8t"
+      ]
+    }
+  },
+  "fixed_travelling_conservative_projection_seconds": 30470.936763202,
+  "full_C02_qualified": false,
+  "full_period_start": {
+    "inputs": "9540d73bd31d51c6c60265845a229ac9fbbb4b17271f88df2b95ff57f5d66b0b",
+    "observed_status": "queued",
+    "spec": "6075a85dd1802a2a42d4841732ae1ee6b205424df8f05ee99c6d2fcf7420662e",
+    "start_acknowledged": true,
+    "uuid": "aebe9234-437b-4d85-a414-3194ac1fa5ec",
+    "workflow": "openmhd-c02-calibrated-period-932110ae5395.1"
+  },
+  "members": {
+    "calibration.json": {
+      "bytes": 22297,
+      "sha256": "185a33b349f48bec31c36ca65d4ca856527dc7cd3162e23a00b2f31254fce8a9"
+    },
+    "controls/summary.json": {
+      "bytes": 5936,
+      "sha256": "01b10ddcc11877387cd7a0947e3094c5d53db234f6607f31a506cb291f0408d1"
+    },
+    "full-period-n64-start.json": {
+      "bytes": 334,
+      "sha256": "006a7bc4173afaddd4ca6306d4df37a1a2b9a7893f608b73072db518b40bc7d4"
+    },
+    "full-period-release.json": {
+      "bytes": 7354,
+      "sha256": "a10ad8d247e1526f79745f0c61a97052d2bc8ef30dca8d34cd91d09370a4db4e"
+    },
+    "n32-fixed-1t/plan.json": {
+      "bytes": 542,
+      "sha256": "311f74b823a1bca0ee3a1eacf93c5212086d2c9204567ff2889431e39e91ed9c"
+    },
+    "n32-fixed-1t/state/native.gz": {
+      "bytes": 671,
+      "sha256": "04817fde7588211f6a624268b74a68951bf87e18111a5f93af256087b7df9292"
+    },
+    "n32-fixed-1t/state/outputs/result.json": {
+      "bytes": 1442,
+      "sha256": "1dd3efb789f34fb96e9069fb01683bf50b8bbecdb2a4239068e2c67ed1702208"
+    },
+    "n32-fixed-1t/state/terminal.json": {
+      "bytes": 203,
+      "sha256": "19305198527149c1d3e7163edc60ccafd2cf78640c8d5318730701651ff41bc6"
+    },
+    "n32-fixed-1t/state/verified-start.json": {
+      "bytes": 332,
+      "sha256": "5166ee5d7e0499661d6287553163859dfac088024f03d95cf5c91af78030e7f0"
+    },
+    "n32-fixed-1t/verified-run.json": {
+      "bytes": 2693,
+      "sha256": "701dce5489f30d5892f0f965ac1ede03cd39282c17d18447920e4eb34f4bfa4a"
+    },
+    "n32-fixed-1t/workflow.json": {
+      "bytes": 635,
+      "sha256": "57d04749e938a8caa38a6cc2b29a13c14e9a353b7149c49e50d9cd0419bd9164"
+    },
+    "n32-fixed-4t/plan.json": {
+      "bytes": 542,
+      "sha256": "a6e7f9d3f89d174a1a5f40ac336867c1567647ea063da0370dce678faadeaa6a"
+    },
+    "n32-fixed-4t/state/native.gz": {
+      "bytes": 672,
+      "sha256": "be358cad6d5b4b04eeb3cda1df86961c8e70a450b266939828745b7ebe69c205"
+    },
+    "n32-fixed-4t/state/outputs/result.json": {
+      "bytes": 1442,
+      "sha256": "679c656ff459e7774b37f3b55e8e0e8cb36532d0083bbcf7a47d1283ef66e95a"
+    },
+    "n32-fixed-4t/state/terminal.json": {
+      "bytes": 203,
+      "sha256": "df60193dc93bf2dfd190ef39e7bfc2bc404bfa06e7fee91c661357c3cb60b69c"
+    },
+    "n32-fixed-4t/state/verified-start.json": {
+      "bytes": 331,
+      "sha256": "51ccc7a2795bf31f3fdce8a1de5bac260d512cc34988b5343be8da7321dd8e16"
+    },
+    "n32-fixed-4t/verified-run.json": {
+      "bytes": 2699,
+      "sha256": "86b91c9e002e25101c0e776dcfdead0c6b138db2abc04c0205f20140cb10fbf1"
+    },
+    "n32-fixed-4t/workflow.json": {
+      "bytes": 635,
+      "sha256": "4cc3aa29ebbd3962cb0ac4117731ca300dc77d91dadfdbcf5bbad5037a2abc4b"
+    },
+    "n64-fixed-4t/plan.json": {
+      "bytes": 542,
+      "sha256": "4b4fa20d9645f98331c5c99686997e1b422bdda7549e24ff48869a73efa8ee03"
+    },
+    "n64-fixed-4t/state/native.gz": {
+      "bytes": 668,
+      "sha256": "a8f9c6979ae74472ba5668fec11943347b6aa7ed4d2d679da38bdd5a767ed556"
+    },
+    "n64-fixed-4t/state/outputs/result.json": {
+      "bytes": 1444,
+      "sha256": "be1b0a1e727bc0442c8b0ad79e071d079800c87cf1f5cf862e2f227827057973"
+    },
+    "n64-fixed-4t/state/terminal.json": {
+      "bytes": 203,
+      "sha256": "67dadc26d0183449bb0c5bbdb6d61667e77f5826fb031cbc126efb0e711d3375"
+    },
+    "n64-fixed-4t/state/verified-start.json": {
+      "bytes": 331,
+      "sha256": "361b56a5d250ccb696eefddfa30ac6e68e2f1dfa11c4809966d2dc526a5090ee"
+    },
+    "n64-fixed-4t/verified-run.json": {
+      "bytes": 2699,
+      "sha256": "a41cf14c5cdb6e2f04c9893dcd9b5335aa26304c849841436c1e071426d34cd7"
+    },
+    "n64-fixed-4t/workflow.json": {
+      "bytes": 635,
+      "sha256": "dfbccb0d8ff9fd3aa27f3aba07eb44861d4441aac113e60b7137a076323996ef"
+    },
+    "n64-fixed-8t/plan.json": {
+      "bytes": 542,
+      "sha256": "b279d05821a3c12e03d3658b2304c8052996a0ee971a6f2ae81382440b5a42d5"
+    },
+    "n64-fixed-8t/state/native.gz": {
+      "bytes": 665,
+      "sha256": "bd405a188529f32411e36aeb1fbf2cecaa9af7d7d11972b352a392ac9d1db67e"
+    },
+    "n64-fixed-8t/state/outputs/result.json": {
+      "bytes": 1443,
+      "sha256": "1e337d30ec99afd8d9e6568b27f68861aee5266fe4125108e14439eae2ecbb9e"
+    },
+    "n64-fixed-8t/state/terminal.json": {
+      "bytes": 203,
+      "sha256": "b71a0cb47159279542913790f9607cb52f41fc138dbb22b159975e60d4ab0a20"
+    },
+    "n64-fixed-8t/state/verified-start.json": {
+      "bytes": 331,
+      "sha256": "3512121993d8ca589ca5b351fedb8ca3e50fe5e76422999c92da6e5d0b6163c2"
+    },
+    "n64-fixed-8t/verified-run.json": {
+      "bytes": 2700,
+      "sha256": "0d223caab9cb77fb58f0dc5ccdbe5bf1534aaa6992c136b9a3f25660101b6389"
+    },
+    "n64-fixed-8t/workflow.json": {
+      "bytes": 635,
+      "sha256": "a29bf0c4f5c7f0fb3e671a0dfa416149ee8b7c08c0ad28006c03edb4e84bb587"
+    },
+    "n64-rigid-4t/plan.json": {
+      "bytes": 542,
+      "sha256": "3b6028070640865712bb33cdb84a6987d8beb672c306c4f6a1f219f240ce5ad3"
+    },
+    "n64-rigid-4t/state/native.gz": {
+      "bytes": 677,
+      "sha256": "15a113cd34a96dbe4c0b5fc8f3031aa78639f04331c5d69588754876f889c08f"
+    },
+    "n64-rigid-4t/state/outputs/result.json": {
+      "bytes": 1444,
+      "sha256": "e28215eebe22bbdad4347faf8c43902162c662ad54a2e085c13badac20dd00ca"
+    },
+    "n64-rigid-4t/state/terminal.json": {
+      "bytes": 203,
+      "sha256": "1ed8ba1a9db40f5b79ee5b71f3624b395d791fb136a24e4a055968538ac6f531"
+    },
+    "n64-rigid-4t/state/verified-start.json": {
+      "bytes": 331,
+      "sha256": "11b5ee11036d24339a64e9ab3971f70b5e40b0a624b97ff9fef4622f8fc8fda3"
+    },
+    "n64-rigid-4t/verified-run.json": {
+      "bytes": 2702,
+      "sha256": "5a56c47ec0c0812da30ce869747feebe9bc6b2a41acdc9951bd4c47d344086dd"
+    },
+    "n64-rigid-4t/workflow.json": {
+      "bytes": 635,
+      "sha256": "e6c490c99b31efc99f7b0ecc7debd8150de3664d9343bc5262eaf8b222a51ff8"
+    },
+    "n64-rigid-8t/plan.json": {
+      "bytes": 542,
+      "sha256": "3b7c049e42afd9a75e6379fbb3f33227078f2d16ee6dddcbc8eb9b24722251f1"
+    },
+    "n64-rigid-8t/state/native.gz": {
+      "bytes": 680,
+      "sha256": "f5ea884f8c24a62c7aa6ee169b4865024e582844c76200d666ee965bbb7efb0f"
+    },
+    "n64-rigid-8t/state/outputs/result.json": {
+      "bytes": 1444,
+      "sha256": "d6a32d889d629795159aefd0a512b5f106242552c619324a9a6fb11b60921ebb"
+    },
+    "n64-rigid-8t/state/terminal.json": {
+      "bytes": 203,
+      "sha256": "74fb5b58c87df378a9bb4c83a3d23775d1052d37452dc4cd9ee67b6be4258340"
+    },
+    "n64-rigid-8t/state/verified-start.json": {
+      "bytes": 331,
+      "sha256": "4987e52e9697eaa2939da169153e4041ec97daa2051c58ca7c6762ffee962095"
+    },
+    "n64-rigid-8t/verified-run.json": {
+      "bytes": 2701,
+      "sha256": "869d7b9cc9db3d3e8465c2c1572a193f67ea42fbc8bb5540127797971fd8ec8e"
+    },
+    "n64-rigid-8t/workflow.json": {
+      "bytes": 635,
+      "sha256": "1c8dc0e960566c16fa7c4ce5e9b2831c58c07ee2d30a501c01c06d19da57e954"
+    },
+    "release.json": {
+      "bytes": 11966,
+      "sha256": "51ab3bc80c2c38bb322b833c0f59c54ee367fc83800bfb8749e650b73c767308"
+    },
+    "replay/plan.json": {
+      "bytes": 724,
+      "sha256": "7650cff9b9f034ace9ceddacb3015d91453155093920a8f2ad8885ef1a4b3731"
+    },
+    "replay/state/outputs/result.json": {
+      "bytes": 1805,
+      "sha256": "4891b88fec5dfa69726373a97bb5fa5ce3bc4116a2a7210c309baa78d5080ae7"
+    },
+    "replay/state/terminal.json": {
+      "bytes": 205,
+      "sha256": "ca5194b5b6079afbfcfb4b4ebe3590b0fa86239527c1709324b7ad0d6b7edf34"
+    },
+    "replay/state/verified-start.json": {
+      "bytes": 332,
+      "sha256": "f8baa32848e0ea5c057e8e9183be5d47ad145db643f519fa2b280ea517687666"
+    },
+    "replay/verified-run.json": {
+      "bytes": 2780,
+      "sha256": "3f73d49c3be54079f416725f8c254511cda8ff05eb6e22c999ed649dfc5fc264"
+    },
+    "replay/workflow.json": {
+      "bytes": 822,
+      "sha256": "4129654c8c7334038c8cbbb9cdb6ea45af374876e73787b90b44db29c86f8e94"
+    },
+    "state/outputs/outputs/smooth/build.json": {
+      "bytes": 18675,
+      "sha256": "b8200e5d61fac7f149116fda5fcc246e36fc46e01653d71c004ab821d171341d"
+    },
+    "state/terminal.json": {
+      "bytes": 193,
+      "sha256": "111c5b444f2918fca657f05250519828a1d0206a34b433fa6eefc866c7c7f68a"
+    },
+    "verified.json": {
+      "bytes": 21106,
+      "sha256": "514dac767078892e81b0e91df48a4ab2872e13cd23e73f0e509fc2ab200cab26"
+    }
+  },
+  "replay": {
+    "baseline_seconds": 74.00964971911162,
+    "byte_identical": true,
+    "seconds": 35.868369261035696
+  },
+  "schema": "openmhd-c02-parallel-stage-calibration-v1",
+  "source": "e2c7f5f8c6b14b4ae2867b6533b73898ac03268a"
+}

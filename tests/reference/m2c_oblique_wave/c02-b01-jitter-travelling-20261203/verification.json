@@ -1,0 +1,71 @@
+{
+  "archive": {
+    "bytes": 4003,
+    "members": {
+      "baseline/outputs/result.json": {
+        "bytes": 1800,
+        "sha256": "5024e4555414b49c8f91b518062a7590044e016bfee078c7486cf85df1a77030"
+      },
+      "baseline/result.json": {
+        "bytes": 545,
+        "sha256": "6df27216a95d8fab6ae0032e9554450e5c4667cc87c6f280ef4cd7277dfefae8"
+      },
+      "baseline/terminal.json": {
+        "bytes": 195,
+        "sha256": "1cb619c3752c449f6f76d7b061dc481a57559742c61a301c6bacc992dbdbf61a"
+      },
+      "baseline/verified-start.json": {
+        "bytes": 328,
+        "sha256": "806999c34d7af648474ff7c1dcaa1f29ad7ec56815b06c0c98c7e59c2290f173"
+      },
+      "boosted/outputs/result.json": {
+        "bytes": 1833,
+        "sha256": "4cb7828211d6ad47d84907e22b398baa2106ce61d4c44e18995e2202ec45b632"
+      },
+      "boosted/result.json": {
+        "bytes": 545,
+        "sha256": "817c0b769377134fe5fc2c05d070038e0eb3eead5c8744ceee2e380e8652d981"
+      },
+      "boosted/terminal.json": {
+        "bytes": 195,
+        "sha256": "dcf594f05915961f9636ea24a1d64bb50088e4266b230c3e26e39a7b1efe29ae"
+      },
+      "boosted/verified-start.json": {
+        "bytes": 328,
+        "sha256": "f7d9dec7b51961d43cdd3f06bf5e8bb7c498ba726bfc47021068cd413d167c76"
+      },
+      "review/outputs/review.json": {
+        "bytes": 11549,
+        "sha256": "46af382490ec77d5205a44ace234f5948d8715ce38160e0b37d92663732895a6"
+      },
+      "review/result.json": {
+        "bytes": 418,
+        "sha256": "acabca7d942bc11fab5bdbae506b1bd2e78d56bfb12181883721d39b6ee5c4ca"
+      },
+      "review/terminal.json": {
+        "bytes": 195,
+        "sha256": "795057e0459ca3e7d12cf3027790378e946eb0a241f0db852d0ef777758645ca"
+      },
+      "review/verified-start.json": {
+        "bytes": 327,
+        "sha256": "29df2cc7074f01f9ecdc46c792df3a7e5950b3ca3129ac75cecc7560aacde71a"
+      }
+    },
+    "sha256": "2366441d0da8d012f3e68ffef8d91db3f1334fdb246a9e35f15a7b1ee61c5d3d"
+  },
+  "baseline": "68e6f225-98e0-469e-9722-74a4c3e3f136",
+  "boost": [
+    2.0,
+    -1.0,
+    0.5
+  ],
+  "boost_index": 1,
+  "boosted": "96498791-4f2e-4e9a-8424-7db1a9340957",
+  "maximum_normalized_L1": 1.0150745743944643e-14,
+  "passed": true,
+  "reviewer": "d5274a68-15ee-4783-9f60-0befa05b8448",
+  "schema": "openmhd-c02-b01-jitter-pair-evidence-v1",
+  "scope": "n8-jitter-fixed-travelling-128",
+  "whole_B01": false,
+  "whole_C02": false
+}

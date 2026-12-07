@@ -60,6 +60,10 @@ def make_inputs(c):
                     ((i * (19+axis*12) + axis*17) % 31 - 15) / 256)) / dimensions[axis]
                    for axis, j in enumerate(ijk)]
             velocity = [0.125, -0.0625, 0.25]
+            if c.get("indexed") and c["problem"] == "deform":
+                drift = (0.5, -0.125, 0.25)
+                velocity = [base + ((i * (7+axis*4) + axis*3) % 13 - 6) / 256
+                            for axis, base in enumerate(drift)]
             if exact:
                 pos = exact[i]
                 velocity = [((7*i+3)%13-6)/128, ((5*i+1)%11-5)/128, ((3*i+2)%17-8)/128]
@@ -111,6 +115,8 @@ def scientific_checks(c, directory):
     if family in ("mesh", "lloyd"):
         rows = table(directory / "mesh.csv")
         epochs, faces = {}, {}
+        indexed = c.get("indexed", False)
+        winding = False
         for row in rows:
             st, ix = int(row["step"]), int(row["face"])
             owner, sign = row["owner"], int(row["sign"])
@@ -123,7 +129,11 @@ def scientific_checks(c, directory):
             if int(row["vertex"]) == 0:
                 key = st, ix
                 normals = tuple(float(row[k]) for k in ("nx","ny","nz"))
-                faces.setdefault(key, []).append((sign, row["neighbour"], float(row["area"]), normals))
+                incidence = (sign, row["neighbour"], float(row["area"]), normals)
+                if indexed:
+                    incidence += owner, tuple(int(row[k]) for k in ("jx", "jy", "jz"))
+                    winding |= any(int(row[k]) for k in ("ix", "iy", "iz"))
+                faces.setdefault(key, []).append(incidence)
         expected_n = 5 if c["problem"] == "flip" else n * n * c.get("nz", n)
         vol = 8 if c["problem"] == "flip" else 1
         require(len(epochs) == len(c["times"]) + 1, "missing mesh epoch")
@@ -138,10 +148,26 @@ def scientific_checks(c, directory):
             a, b = incidences
             require(a[0] == -b[0] and a[2] == b[2]
                     and all(x == -y for x,y in zip(a[3], b[3])), "face metric/orientation mismatch")
+            if indexed:
+                require(a[1] == b[4] and b[1] == a[4] and all(x == -y for x, y in zip(a[5], b[5]))
+                        and a[0] in (-1, 1) and math.isfinite(a[2]) and a[2] > 0, "indexed face owner/image mismatch")
             interior += 1
         require(interior > 0, "no shared polygons")
+        if indexed:
+            require(set(epochs) == set(range(len(c["times"]) + 1)) and interior == len(faces)
+                    and (not c.get("expect_periodic_crossing") or winding),
+                    "periodic indexed faces and registered winding change")
         result = dict(epochs=len(epochs), cells=expected_n, reciprocal_faces=interior,
                       max_volume_residual=max(abs(math.fsum(x.values())-vol) for x in epochs.values()))
+        if indexed:
+            result["periodic_crossing"] = winding
+            if not c["reference"]:
+                ownership = table(directory / "ownership.csv")
+                require(len(ownership) == len(epochs) * expected_n
+                        and {(int(r["step"]), r["id"]) for r in ownership}
+                        == {(step, owner) for step, cells in epochs.items() for owner in cells}
+                        and all(0 <= int(r["owner"]) < c["ranks"] and int(r["clipping_predicates"]) > 0
+                                for r in ownership), "one indexed clipping weight per owner and epoch")
         if c.get("sweeps"):
             cells=table(directory/"sweep-cells.csv")
             fluxes=table(directory/"sweep-faces.csv")
@@ -232,6 +258,9 @@ def scientific_checks(c, directory):
 
 def arguments(c, out):
     variant = "-tangent" if c.get("tangent") else "-deform" if c.get("deform") else "-sweeps" if c.get("sweeps") else ""
+    if c.get("indexed"):
+        require(c["family"] == "mesh" and not variant and c["problem"] != "flip", "indexed periodic mesh variant")
+        variant = "-indexed"
     if c.get("tracer"):
         require(variant == "-sweeps", "tracer requires a sweep")
         variant += "-tracer"
@@ -278,15 +307,26 @@ def main():
     samples, repetitions = [], []
     for rep in range(c["repeats"]):
         out = "epoch-"+str(rep)
-        args = ["mpiexec","-launcher","fork","-n",str(c["ranks"]),str(exe),str(c["threads"]),*(["--halo", c["halo"]] if "halo" in c else []),*arguments(c,out)]
+        args = ["mpiexec", "-launcher", "fork", "-n", str(c["ranks"])]
+        rank_paths = []
+        if c.get("indexed"):
+            # Hydra may interleave partial writes from different ranks. A
+            # dedicated stderr file keeps each rank's timing rows intact.
+            args.extend(["-errfile-pattern", f"stderr-{rep}-%r"])
+            rank_paths = [Path(f"stderr-{rep}-{rank}") for rank in range(c["ranks"])]
+        args.extend([str(exe), str(c["threads"]), *(["--halo", c["halo"]] if "halo" in c else []),
+                     *arguments(c, out)])
         begin=time.monotonic()
         run=subprocess.run(args,env=env,capture_output=True,timeout=c["timeout"])
         sec=time.monotonic()-begin
+        rank_stderr = {path.name: path.read_bytes() for path in rank_paths if path.is_file()}
+        stderr = run.stderr + b"".join(rank_stderr.values())
         with Path("process.log").open("ab") as log:
-            log.write(run.stdout+run.stderr)
-        require(run.returncode==0,"driver exited "+str(run.returncode)+" "+run.stderr[-1200:].decode(errors="replace"))
+            log.write(run.stdout + stderr)
+        require(run.returncode == 0, "driver exited " + str(run.returncode) + " " + stderr[-1200:].decode(errors="replace"))
+        require(len(rank_stderr) == len(rank_paths), "missing original per-rank stderr")
         stats = []
-        for match in re.finditer(r"openmhd-mpi rank=(\d+) ranks=(\d+) threads=(\d+) work_items=(\d+) halo_bytes_received=(\d+) exchange_seconds=([\d.]+) total_seconds=([\d.]+)",run.stderr.decode()):
+        for match in re.finditer(r"openmhd-mpi rank=(\d+) ranks=(\d+) threads=(\d+) work_items=(\d+) halo_bytes_received=(\d+) exchange_seconds=([\d.]+) total_seconds=([\d.]+)",stderr.decode()):
             idx,r,t,work,halo,exchange,elapsed=match.groups()
             require((int(r),int(t))==(c["ranks"],c["threads"]),"MPI layout report")
             stats.append(dict(rank=int(idx),work=int(work),halo=int(halo),exchange=float(exchange),elapsed=float(elapsed)))
@@ -305,7 +345,23 @@ def main():
         repetitions.append(hashes)
         if rep==0:
             Path("output.tar.gz").write_bytes(archive(directory))
-        samples.append(dict(wall_seconds=sec,ranks=sorted(stats,key=lambda x:x["rank"])))
+        sample = dict(wall_seconds=sec,ranks=sorted(stats,key=lambda x:x["rank"]))
+        if c.get("indexed"):
+            timings = {}
+            for match in re.finditer(r"openmhd-indexed-mesh rank=(\d+) epoch=(\d+) tessellation_seconds=([\d.]+)",
+                                     stderr.decode()):
+                rank, epoch, elapsed = match.groups()
+                key = (int(rank), int(epoch))
+                value = float(elapsed)
+                require(key not in timings and 0 < value <= sec, "indexed tessellation time")
+                timings[key] = value
+            epochs = range(len(c["times"]) + 1)
+            ranks = range(c["ranks"])
+            require(set(timings) == {(rank, epoch) for rank in ranks for epoch in epochs},
+                    "all rank and epoch timings")
+            sample["tessellation_seconds"] = [max(timings[rank, epoch] for rank in ranks) for epoch in epochs]
+            sample["rank_stderr_sha256"] = {name: sha(raw) for name, raw in rank_stderr.items()}
+        samples.append(sample)
     require(all(h==repetitions[0] for h in repetitions), "nondeterministic repeated scientific output")
     result=dict(case=c,inputs=inputs,scientific=repetitions[0],diagnostics=diagnostics,samples=samples,
                 median_seconds=statistics.median(s["wall_seconds"] for s in samples),

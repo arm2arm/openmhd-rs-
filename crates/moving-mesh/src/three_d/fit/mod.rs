@@ -1,4 +1,5 @@
-//! Free-intercept, point-sampled scalar fits at three-dimensional centroids.
+//! Three-dimensional point fits and reconstructions from region averages.
+mod average;
 mod bounds;
 mod cubic;
 mod qr;
@@ -7,20 +8,24 @@ mod rate;
 pub use cubic::{CUBIC_TERMS, cubic_basis, cubic_weights};
 
 use super::{Image3, Tensor3, Vec3};
+pub use average::{CellAverageFit3, CellAveragePolynomial3};
 use bounds::Bound as B;
 use galaxy_types::CellId;
 use qr::{Qr, length};
+use std::collections::BTreeMap;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum FitOrder3 {
     Linear,
     Quadratic,
+    Cubic,
 }
 impl FitOrder3 {
     pub fn columns(self) -> usize {
         match self {
             Self::Linear => 4,
             Self::Quadratic => 10,
+            Self::Cubic => 20,
         }
     }
 }
@@ -56,7 +61,7 @@ pub struct SampleKey3 {
 pub struct StencilSample3 {
     pub key: SampleKey3,
     pub displacement: Vec3,
-    /// Required for the one-ring linear fit. The quadratic fit uses 1/r.
+    /// Required for the one-ring linear fit. Higher-degree ring fits use 1/r.
     pub face_area: Option<f64>,
 }
 #[derive(Clone, Debug)]
@@ -89,7 +94,23 @@ pub struct PointFit3 {
     weights: Vec<f64>,
     triangular: Vec<Vec<f64>>,
     map: Vec<Vec<f64>>,
+    metric_radius_factor: Option<f64>,
 }
+
+/// Coordinate indices of the ten unscaled degree-three monomials appended
+/// to the quadratic Taylor basis.
+pub const CUBIC_TERMS3: [[usize; 3]; 10] = [
+    [0, 0, 0],
+    [0, 0, 1],
+    [0, 0, 2],
+    [0, 1, 1],
+    [0, 1, 2],
+    [0, 2, 2],
+    [1, 1, 1],
+    [1, 1, 2],
+    [1, 2, 2],
+    [2, 2, 2],
+];
 
 fn basis(d: Vec3) -> [f64; 10] {
     let [x, y, z] = d;
@@ -127,7 +148,26 @@ impl PointFit3 {
     pub fn build(
         order: FitOrder3,
         volume: f64,
+        samples: Vec<StencilSample3>,
+    ) -> Result<Self, FitError3> {
+        Self::build_on_support(order, volume, samples, None)
+    }
+
+    pub(super) fn metric_polynomial(
+        order: FitOrder3,
+        volume: f64,
+        samples: Vec<StencilSample3>,
+        gaps: &BTreeMap<SampleKey3, f64>,
+        radius_factor: f64,
+    ) -> Result<Self, FitError3> {
+        Self::build_on_support(order, volume, samples, Some((gaps, radius_factor)))
+    }
+
+    fn build_on_support(
+        order: FitOrder3,
+        volume: f64,
         mut samples: Vec<StencilSample3>,
+        metric: Option<(&BTreeMap<SampleKey3, f64>, f64)>,
     ) -> Result<Self, FitError3> {
         let p = order.columns();
         let n = samples.len();
@@ -137,7 +177,7 @@ impl PointFit3 {
         if n <= p {
             return Err(FitError3::InsufficientSamples);
         }
-        if n > 256 {
+        if n > if metric.is_some() { 4096 } else { 256 } {
             return Err(FitError3::SampleLimit);
         }
         samples.sort_by_key(|s| s.key);
@@ -151,28 +191,61 @@ impl PointFit3 {
         let mut weights = Vec::with_capacity(n);
         for sample in &samples {
             let d = sample.displacement;
-            let db = d.map(B::point);
-            if d.iter().any(|a| !a.is_finite()) || d == [0.; 3] {
+            if d.iter().any(|a| !a.is_finite()) || (metric.is_none() && d == [0.; 3]) {
                 return Err(FitError3::InvalidSample);
             }
-            let (w, wb) = match order {
-                FitOrder3::Linear => {
-                    let a = sample.face_area.ok_or(FitError3::InvalidSample)?;
-                    (a, B::point(a))
-                }
-                FitOrder3::Quadratic => (1. / length(&d), B::point(1.).div(B::norm(&db))),
+            let db = if metric.is_some() {
+                d.map(|v| {
+                    if v == 0. {
+                        B::point(0.)
+                    } else {
+                        B(bounds::next(v, false), bounds::next(v, true))
+                    }
+                })
+            } else {
+                d.map(B::point)
             };
-            if !w.is_finite() || w <= 0. {
+            let (sw, sb) = if let Some((gaps, radius_factor)) = metric {
+                let gap = *gaps.get(&sample.key).ok_or(FitError3::InvalidSample)?;
+                let scaled_r = B::norm(&db).div(hb.mul(B::point(radius_factor)));
+                let possible = B::point(1.).sub(scaled_r.mul(scaled_r));
+                let nonnegative = B(possible.0.max(0.), possible.1.min(1.));
+                if !(0. < gap && gap <= 1.) || nonnegative.0 > nonnegative.1 {
+                    return Err(FitError3::InvalidSample);
+                }
+                (gap * gap, nonnegative.mul(nonnegative))
+            } else {
+                let (w, wb) = match order {
+                    FitOrder3::Linear => {
+                        let a = sample.face_area.ok_or(FitError3::InvalidSample)?;
+                        (a, B::point(a))
+                    }
+                    FitOrder3::Quadratic | FitOrder3::Cubic => {
+                        (1. / length(&d), B::point(1.).div(B::norm(&db)))
+                    }
+                };
+                if !w.is_finite() || w <= 0. {
+                    return Err(FitError3::InvalidSample);
+                }
+                (w.sqrt(), wb.sqrt())
+            };
+            if sw <= 0. || !sw.is_finite() {
                 return Err(FitError3::InvalidSample);
             }
-            let sw = w.sqrt();
-            let sb = wb.sqrt();
             weights.push(sw);
-            let x = basis(d.map(|v| v / h));
-            let xb = basis_bounds(db.map(|v| v.div(hb)));
-            for j in 0..p {
+            let u = d.map(|v| v / h);
+            let ub = db.map(|v| v.div(hb));
+            let x = basis(u);
+            let xb = basis_bounds(ub);
+            for j in 0..p.min(10) {
                 a[j].push(sw * x[j]);
                 ab[j].push(sb.mul(xb[j]));
+            }
+            if order == FitOrder3::Cubic {
+                for (j, [i, k, l]) in CUBIC_TERMS3.into_iter().enumerate() {
+                    a[10 + j].push(sw * (u[i] * u[k] * u[l]));
+                    ab[10 + j].push(sb.mul(ub[i].mul(ub[k]).mul(ub[l])));
+                }
             }
         }
         let qr = Qr::build(a, ab, &weights)?;
@@ -181,7 +254,8 @@ impl PointFit3 {
             let scale = match i {
                 0 => 1.,
                 1..=3 => h,
-                _ => h * h,
+                4..=9 => h * h,
+                _ => h * h * h,
             };
             for x in row.iter_mut() {
                 *x /= scale;
@@ -213,6 +287,7 @@ impl PointFit3 {
             weights,
             triangular: qr.triangular,
             map,
+            metric_radius_factor: metric.map(|(_, factor)| factor),
         })
     }
 
@@ -223,32 +298,69 @@ impl PointFit3 {
     pub fn coefficients(&self) -> &[Vec<f64>] {
         &self.map
     }
-    pub fn apply(&self, y: &[f64]) -> Result<ScalarJet3, FitError3> {
+    fn relative_coefficients(&self, y: &[f64]) -> Result<[f64; 20], FitError3> {
         if y.len() != self.samples.len() || y.iter().any(|x| !x.is_finite()) {
             return Err(FitError3::InvalidSample);
         }
         let base = y[0];
-        let mut c = [0.; 10];
+        let mut c = [0.; 20];
         for (v, row) in c.iter_mut().zip(&self.map) {
             *v = row.iter().zip(y).map(|(a, q)| a * (q - base)).sum();
         }
+        if c.iter().all(|v| v.is_finite()) {
+            Ok(c)
+        } else {
+            Err(FitError3::NonFinite)
+        }
+    }
+
+    /// Full physical coefficients of a cubic fit, including its restored
+    /// intercept. The last ten rows follow `CUBIC_TERMS3`.
+    pub fn apply_cubic(&self, y: &[f64]) -> Result<[f64; 20], FitError3> {
+        if self.order != FitOrder3::Cubic {
+            return Err(FitError3::InvalidSample);
+        }
+        let mut c = self.relative_coefficients(y)?;
+        c[0] += y[0];
+        if c[0].is_finite() {
+            Ok(c)
+        } else {
+            Err(FitError3::NonFinite)
+        }
+    }
+
+    pub fn apply(&self, y: &[f64]) -> Result<ScalarJet3, FitError3> {
+        let c = self.relative_coefficients(y)?;
+        let base = y[0];
         let mut residual = 0.;
         let mut sum_w = 0.;
         for ((sample, &q), &sw) in self.samples.iter().zip(y).zip(&self.weights) {
-            let x = basis(sample.displacement);
-            let r = (q - base) - x.iter().zip(c).map(|(x, v)| x * v).sum::<f64>();
+            let d = sample.displacement;
+            let mut prediction = basis(d)
+                .iter()
+                .zip(&c[..10])
+                .map(|(x, v)| x * v)
+                .sum::<f64>();
+            if self.order == FitOrder3::Cubic {
+                prediction += CUBIC_TERMS3
+                    .iter()
+                    .zip(&c[10..])
+                    .map(|(&[i, j, k], v)| (d[i] * d[j] * d[k]) * v)
+                    .sum::<f64>();
+            }
+            let r = (q - base) - prediction;
             residual += (sw * r).powi(2);
             sum_w += sw * sw;
         }
         let value = base + c[0];
         let rms = (residual / sum_w).sqrt();
-        if !value.is_finite() || !rms.is_finite() || c.iter().any(|x| !x.is_finite()) {
+        if !value.is_finite() || !rms.is_finite() {
             return Err(FitError3::NonFinite);
         }
         Ok(ScalarJet3 {
             value,
             gradient: [c[1], c[2], c[3]],
-            hessian: (self.order == FitOrder3::Quadratic).then_some([
+            hessian: (self.order != FitOrder3::Linear).then_some([
                 [c[4], c[7], c[8]],
                 [c[7], c[5], c[9]],
                 [c[8], c[9], c[6]],

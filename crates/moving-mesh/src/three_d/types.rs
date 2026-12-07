@@ -1,3 +1,4 @@
+use super::moments::LocalFaceFan;
 use galaxy_types::CellId;
 
 pub type Vec3 = [f64; 3];
@@ -150,6 +151,9 @@ pub struct SharedFace3 {
     pub polygon: Vec<Vec3>,
     /// Surface-average central second moment, units length squared.
     pub covariance: Tensor3,
+    /// Physical offsets and checked triangle areas when rounded vertices
+    /// cannot certify the fan weights.
+    pub(crate) local_fan: Option<LocalFaceFan>,
 }
 
 /// All bisectors incident to one periodic vertex in the canonical left
@@ -164,8 +168,6 @@ pub(crate) type FaceVertexSupports3 = Vec<Vec<VertexPlane3>>;
 
 pub(crate) struct FaceSupport3 {
     pub planes: FaceVertexSupports3,
-    /// Physical offsets from the face centroid when the fan required exact weights.
-    pub centered_vertices: Option<Box<[Vec3]>>,
 }
 
 /// Opt-in retention of exact supporting planes for derivatives on smooth
@@ -176,6 +178,11 @@ pub struct SupportedGeometry3 {
     pub(crate) cartesian_product: bool,
 }
 impl SupportedGeometry3 {
+    /// Whether this geometry was built using the exact periodic product inventory.
+    pub fn is_cartesian_product(&self) -> bool {
+        self.cartesian_product
+    }
+
     pub fn geometry(&self) -> &ValidatedGeometry3 {
         &self.geometry
     }
@@ -183,7 +190,62 @@ impl SupportedGeometry3 {
         self.geometry.face(face)?;
         Ok(&self.support[face.index() as usize].planes)
     }
+
+    /// Compare complete per-vertex supports in each face's continuous lift.
+    /// A periodic recenter can change the stored wrapped image and which
+    /// polygon corner is first, while the supporting planes keep their IDs.
+    pub fn same_periodic_vertex_supports(&self, next: &Self) -> Result<bool, GeometryError3> {
+        let old = &self.geometry;
+        let new = &next.geometry;
+        if old.domain.boundary != Boundary3::Periodic || old.domain != new.domain {
+            return Err(GeometryError3::InvalidDomain);
+        }
+        if old
+            .cells
+            .iter()
+            .map(|c| c.generator.id)
+            .ne(new.cells.iter().map(|c| c.generator.id))
+            || old
+                .faces
+                .iter()
+                .map(|f| f.key)
+                .ne(new.faces.iter().map(|f| f.key))
+        {
+            return Ok(false);
+        }
+        for (i, face) in old.faces.iter().enumerate() {
+            if self.lifted_vertex_supports(i, face)?
+                != next.lifted_vertex_supports(i, &new.faces[i])?
+            {
+                return Ok(false);
+            }
+        }
+        Ok(true)
+    }
+
+    fn lifted_vertex_supports(
+        &self,
+        index: usize,
+        face: &SharedFace3,
+    ) -> Result<Vec<LiftedVertexSupport3>, GeometryError3> {
+        let sites = &self.geometry.cells;
+        let left = sites[face.left as usize].generator.winding;
+        let mut vertices = Vec::with_capacity(face.polygon.len());
+        for support in &self.support[index].planes {
+            let mut keys = Vec::with_capacity(support.len());
+            for plane in support {
+                let other = sites[plane.neighbour as usize].generator;
+                keys.push((other.id, plane.image.trajectory(left, other.winding)?));
+            }
+            keys.sort_unstable();
+            vertices.push(keys);
+        }
+        vertices.sort_unstable();
+        Ok(vertices)
+    }
 }
+
+type LiftedVertexSupport3 = Vec<(CellId, Image3)>;
 
 #[derive(Clone, Debug, Default)]
 pub struct GeometryQuality3 {

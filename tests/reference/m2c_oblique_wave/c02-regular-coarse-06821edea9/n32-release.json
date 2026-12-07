@@ -1,0 +1,1017 @@
+{
+  "coarse_report": {
+    "bytes": 59356,
+    "sha256": "106496db1f7a99195624e5565b7e46f471278d9989fe33ff869528906b275c0c"
+  },
+  "full_C02_qualified": false,
+  "predecessors": {
+    "c01": {
+      "bytes": 28552,
+      "sha256": "f7801665c73304824ae7e10db463be6584534511a9303b22b4f4ffedbb2ec28b"
+    },
+    "f02": {
+      "bytes": 2103,
+      "sha256": "441517379106698ef2bfb3039f277cca71be4f43d2536b71757e06447844525b"
+    },
+    "predecessors": {
+      "n16-regular-fixed-standing-256": {
+        "native": "9df4c14d-ebd7-4355-8d46-95cbe822c9c7",
+        "report": {
+          "bytes": 3595,
+          "sha256": "f568cb548404f83f1e7cd9bd6250ceb1ede93df87ee59acb6e33399d89554710"
+        },
+        "review": "c76b3451-ab17-4503-96ec-fd0cf359980f",
+        "seconds": 472.60302278911695
+      },
+      "n16-regular-fixed-standing-512": {
+        "native": "15e3019b-9f2d-4261-a4fb-d1352df6bb48",
+        "report": {
+          "bytes": 3599,
+          "sha256": "88eb17c1396818c65e6a61dda88aa6fc565faf4a25200cc8088609f3bf6c70ba"
+        },
+        "review": "b000b3f9-882b-42ef-bf52-18f44e6b5960",
+        "seconds": 881.4001766317524
+      },
+      "n16-regular-fixed-travelling-256": {
+        "native": "6199e5c2-1bf4-4403-9732-07e0b120c71d",
+        "report": {
+          "bytes": 3629,
+          "sha256": "3aa0f4b1ef659914982d9effff6dfc237cf1e448f7c10edd0d09c70090f9223d"
+        },
+        "review": "1f85dfd9-ca7d-4cd8-9a04-ee14757e66f1",
+        "seconds": 468.61511382693425
+      },
+      "n16-regular-fixed-travelling-512": {
+        "native": "79bafd7c-a97f-4933-8f68-bc0df4c87bfa",
+        "report": {
+          "bytes": 3625,
+          "sha256": "d582a28b10acf27c72d9cc7799a55622aa628659a8d8b5828ec03c43625a23cc"
+        },
+        "review": "c7c19f6d-1103-4183-8966-8e5f43ac469f",
+        "seconds": 874.4032050580718
+      },
+      "n16-regular-rigid-standing-256": {
+        "native": "0bc56fa4-6fb9-4074-a18d-77554ce90b43",
+        "report": {
+          "bytes": 3595,
+          "sha256": "18a4269801585d9ffe558787baa0172323347fed8e9ec74647fc3cc6064797cb"
+        },
+        "review": "90d56f16-68a9-4b5a-a1c8-67b76076f072",
+        "seconds": 152.0231845609378
+      },
+      "n16-regular-rigid-standing-512": {
+        "native": "bc65c022-1006-454a-8579-f68a2f5c2900",
+        "report": {
+          "bytes": 3597,
+          "sha256": "4e562fb9ec0adf818c98df0b8d213cc972b27aab345e068d069963de07b46572"
+        },
+        "review": "3b46eba0-6fdd-4388-9b78-3db4bf0519ba",
+        "seconds": 899.3055147295818
+      },
+      "n16-regular-rigid-travelling-256": {
+        "native": "3b97db89-8fc6-4cf4-a36a-c4714afd92fc",
+        "report": {
+          "bytes": 3643,
+          "sha256": "a51ce5ffff0e3c31bd975549541c68b25fc091572d2f5764578d7c8abeb2d20b"
+        },
+        "review": "5d017aa3-eb41-40c2-bb70-d664d4ca1735",
+        "seconds": 480.82511771516874
+      },
+      "n16-regular-rigid-travelling-512": {
+        "native": "374e0034-129a-413f-9ec4-14abccf979d2",
+        "report": {
+          "bytes": 3647,
+          "sha256": "f48c49988787082cdafae4ad9237fae75afc07fec89d881af216d92b90dfff0b"
+        },
+        "review": "b2759786-27c2-40d7-8847-0f9fb3d0e367",
+        "seconds": 896.3396230377257
+      }
+    },
+    "review_import": "de7d307d-b2b9-40a0-913b-314f3d9ee8da",
+    "whole_C02": false
+  },
+  "schema": "m2c-c02-regular-n32-release-v1",
+  "source": "06821edea976bdc3493ccb1409607a69058906be",
+  "starts": {
+    "n32-regular-fixed-standing-1024": {
+      "selection": {
+        "case": {
+          "args": [
+            "evolve",
+            "standing",
+            "catalog.txt",
+            "4",
+            "1024"
+          ],
+          "binary": "2286a44417f7a66dd2366b02ee41719aba59f88c520b84b6b9fdbb3322b34669",
+          "build": "0244ffa5-2001-403f-a7e4-cc4a4dd623c6",
+          "cap_count": 1024,
+          "catalog_receipt_sha256": "221c69e25268ae1f6616ead3e0d1e52a81782e37b9cbb6b1644e4cbe6aa227b9",
+          "catalog_sha256": "63343a77a3ace05a80a915a5a88d27e21b0431c76f26fe535106cfcf77693162",
+          "memory": "16Gi",
+          "mesh": "regular",
+          "motion": "fixed",
+          "n": 32,
+          "program": "m2c-alfven",
+          "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+          "seconds": 14400,
+          "source": "06821edea976bdc3493ccb1409607a69058906be",
+          "threads": 4,
+          "wave": "standing"
+        },
+        "inputs": {
+          "inputs": {
+            "case.json": "bf35495e03b9b036f5a78b2ed9fddcd12cb4eb0db633f47f36b8f57d4b86373e",
+            "catalog.json": "221c69e25268ae1f6616ead3e0d1e52a81782e37b9cbb6b1644e4cbe6aa227b9",
+            "catalog.txt": "63343a77a3ace05a80a915a5a88d27e21b0431c76f26fe535106cfcf77693162",
+            "evolution_inputs.py": "5494cc908a8787a6a288c537d2ea07a766fe7628d8cd443500b13a99bcfadb37",
+            "mesh-index.json": "419aa62982bcd432ee4791ca38169a735480e9c757d48d74fbcba84bf254cc66",
+            "program.gz": "309c6126beda1f9533a3783e921607e99f0e2bffa089a0280f2b0220ad73c5bd",
+            "run.py": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+          },
+          "workflow_sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+        },
+        "prepared": {
+          "packet": {
+            "bytes": 5417945,
+            "sha256": "beb1bff7f77bc57f43bd0887cd2c7afd0e53f82df3d6a2817ab57c012da15ec9"
+          },
+          "parent": {
+            "bytes": 21262,
+            "sha256": "458fa428c724379bf81f3e6cffcd95ad0bbe856b3f103c4f800412aa20383e5e"
+          },
+          "prepared_by": "52c71b11-2d58-4dfa-928e-1bd84f977fed",
+          "selection": {
+            "args": [
+              "evolve",
+              "standing",
+              "catalog.txt",
+              "4",
+              "1024"
+            ],
+            "cap_count": 1024,
+            "catalog_receipt_sha256": "221c69e25268ae1f6616ead3e0d1e52a81782e37b9cbb6b1644e4cbe6aa227b9",
+            "catalog_sha256": "63343a77a3ace05a80a915a5a88d27e21b0431c76f26fe535106cfcf77693162",
+            "memory": "16Gi",
+            "mesh": "regular",
+            "motion": "fixed",
+            "n": 32,
+            "program": "m2c-alfven",
+            "seconds": 14400,
+            "threads": 4,
+            "wave": "standing"
+          },
+          "source": "6b65d5afa4c1fb5477e9d5fccb84a775c885c1b8"
+        },
+        "workflow": "openmhd-c02-wave-n32-regular-fixed-standing-1024-bf35495e03.1"
+      },
+      "start": {
+        "inputs": "8df31071b832845ab045cd202057616f11c151d77e547706ddc13b0b3c1c834c",
+        "observed_status": "queued",
+        "spec": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0",
+        "start_acknowledged": true,
+        "uuid": "e14e1171-dffb-4ad6-8798-2cbd42f19f73",
+        "workflow": "openmhd-c02-wave-n32-regular-fixed-standing-1024-bf35495e03.1"
+      },
+      "uploaded": {
+        "case.json": {
+          "bytes": 719,
+          "sha256": "bf35495e03b9b036f5a78b2ed9fddcd12cb4eb0db633f47f36b8f57d4b86373e"
+        },
+        "catalog.json": {
+          "bytes": 625,
+          "sha256": "221c69e25268ae1f6616ead3e0d1e52a81782e37b9cbb6b1644e4cbe6aa227b9"
+        },
+        "catalog.txt": {
+          "bytes": 2588700,
+          "sha256": "63343a77a3ace05a80a915a5a88d27e21b0431c76f26fe535106cfcf77693162"
+        },
+        "evolution_inputs.py": {
+          "bytes": 8180,
+          "sha256": "5494cc908a8787a6a288c537d2ea07a766fe7628d8cd443500b13a99bcfadb37"
+        },
+        "mesh-index.json": {
+          "bytes": 5235,
+          "sha256": "419aa62982bcd432ee4791ca38169a735480e9c757d48d74fbcba84bf254cc66"
+        },
+        "program.gz": {
+          "bytes": 861593,
+          "sha256": "309c6126beda1f9533a3783e921607e99f0e2bffa089a0280f2b0220ad73c5bd"
+        },
+        "reana.yaml": {
+          "bytes": 931,
+          "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+        },
+        "run.py": {
+          "bytes": 2434,
+          "sha256": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+        }
+      }
+    },
+    "n32-regular-fixed-standing-512": {
+      "selection": {
+        "case": {
+          "args": [
+            "evolve",
+            "standing",
+            "catalog.txt",
+            "4",
+            "512"
+          ],
+          "binary": "2286a44417f7a66dd2366b02ee41719aba59f88c520b84b6b9fdbb3322b34669",
+          "build": "0244ffa5-2001-403f-a7e4-cc4a4dd623c6",
+          "cap_count": 512,
+          "catalog_receipt_sha256": "221c69e25268ae1f6616ead3e0d1e52a81782e37b9cbb6b1644e4cbe6aa227b9",
+          "catalog_sha256": "63343a77a3ace05a80a915a5a88d27e21b0431c76f26fe535106cfcf77693162",
+          "memory": "16Gi",
+          "mesh": "regular",
+          "motion": "fixed",
+          "n": 32,
+          "program": "m2c-alfven",
+          "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+          "seconds": 14400,
+          "source": "06821edea976bdc3493ccb1409607a69058906be",
+          "threads": 4,
+          "wave": "standing"
+        },
+        "inputs": {
+          "inputs": {
+            "case.json": "a3938dec6d3f063529de245c7d21c07501a043452c62dd54dbd69809e9a1beb8",
+            "catalog.json": "221c69e25268ae1f6616ead3e0d1e52a81782e37b9cbb6b1644e4cbe6aa227b9",
+            "catalog.txt": "63343a77a3ace05a80a915a5a88d27e21b0431c76f26fe535106cfcf77693162",
+            "evolution_inputs.py": "5494cc908a8787a6a288c537d2ea07a766fe7628d8cd443500b13a99bcfadb37",
+            "mesh-index.json": "419aa62982bcd432ee4791ca38169a735480e9c757d48d74fbcba84bf254cc66",
+            "program.gz": "309c6126beda1f9533a3783e921607e99f0e2bffa089a0280f2b0220ad73c5bd",
+            "run.py": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+          },
+          "workflow_sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+        },
+        "prepared": {
+          "packet": {
+            "bytes": 5417945,
+            "sha256": "beb1bff7f77bc57f43bd0887cd2c7afd0e53f82df3d6a2817ab57c012da15ec9"
+          },
+          "parent": {
+            "bytes": 21262,
+            "sha256": "458fa428c724379bf81f3e6cffcd95ad0bbe856b3f103c4f800412aa20383e5e"
+          },
+          "prepared_by": "52c71b11-2d58-4dfa-928e-1bd84f977fed",
+          "selection": {
+            "args": [
+              "evolve",
+              "standing",
+              "catalog.txt",
+              "4",
+              "512"
+            ],
+            "cap_count": 512,
+            "catalog_receipt_sha256": "221c69e25268ae1f6616ead3e0d1e52a81782e37b9cbb6b1644e4cbe6aa227b9",
+            "catalog_sha256": "63343a77a3ace05a80a915a5a88d27e21b0431c76f26fe535106cfcf77693162",
+            "memory": "16Gi",
+            "mesh": "regular",
+            "motion": "fixed",
+            "n": 32,
+            "program": "m2c-alfven",
+            "seconds": 14400,
+            "threads": 4,
+            "wave": "standing"
+          },
+          "source": "6b65d5afa4c1fb5477e9d5fccb84a775c885c1b8"
+        },
+        "workflow": "openmhd-c02-wave-n32-regular-fixed-standing-512-a3938dec6d.1"
+      },
+      "start": {
+        "inputs": "b28bcc22b7dd310726ff08777f2474e00340d1a2c0e42ed421f4bdba3c849c26",
+        "observed_status": "pending",
+        "spec": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0",
+        "start_acknowledged": true,
+        "uuid": "3ceae9f3-1afb-4d66-ac20-b942e31b5cb3",
+        "workflow": "openmhd-c02-wave-n32-regular-fixed-standing-512-a3938dec6d.1"
+      },
+      "uploaded": {
+        "case.json": {
+          "bytes": 717,
+          "sha256": "a3938dec6d3f063529de245c7d21c07501a043452c62dd54dbd69809e9a1beb8"
+        },
+        "catalog.json": {
+          "bytes": 625,
+          "sha256": "221c69e25268ae1f6616ead3e0d1e52a81782e37b9cbb6b1644e4cbe6aa227b9"
+        },
+        "catalog.txt": {
+          "bytes": 2588700,
+          "sha256": "63343a77a3ace05a80a915a5a88d27e21b0431c76f26fe535106cfcf77693162"
+        },
+        "evolution_inputs.py": {
+          "bytes": 8180,
+          "sha256": "5494cc908a8787a6a288c537d2ea07a766fe7628d8cd443500b13a99bcfadb37"
+        },
+        "mesh-index.json": {
+          "bytes": 5235,
+          "sha256": "419aa62982bcd432ee4791ca38169a735480e9c757d48d74fbcba84bf254cc66"
+        },
+        "program.gz": {
+          "bytes": 861593,
+          "sha256": "309c6126beda1f9533a3783e921607e99f0e2bffa089a0280f2b0220ad73c5bd"
+        },
+        "reana.yaml": {
+          "bytes": 931,
+          "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+        },
+        "run.py": {
+          "bytes": 2434,
+          "sha256": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+        }
+      }
+    },
+    "n32-regular-fixed-travelling-1024": {
+      "selection": {
+        "case": {
+          "args": [
+            "evolve",
+            "travelling",
+            "catalog.txt",
+            "4",
+            "1024"
+          ],
+          "binary": "2286a44417f7a66dd2366b02ee41719aba59f88c520b84b6b9fdbb3322b34669",
+          "build": "0244ffa5-2001-403f-a7e4-cc4a4dd623c6",
+          "cap_count": 1024,
+          "catalog_receipt_sha256": "221c69e25268ae1f6616ead3e0d1e52a81782e37b9cbb6b1644e4cbe6aa227b9",
+          "catalog_sha256": "63343a77a3ace05a80a915a5a88d27e21b0431c76f26fe535106cfcf77693162",
+          "memory": "16Gi",
+          "mesh": "regular",
+          "motion": "fixed",
+          "n": 32,
+          "program": "m2c-alfven",
+          "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+          "seconds": 14400,
+          "source": "06821edea976bdc3493ccb1409607a69058906be",
+          "threads": 4,
+          "wave": "travelling"
+        },
+        "inputs": {
+          "inputs": {
+            "case.json": "355931824f080caae656e6cb6821fd0753655b6c662ea61419dd2991afe8f4a5",
+            "catalog.json": "221c69e25268ae1f6616ead3e0d1e52a81782e37b9cbb6b1644e4cbe6aa227b9",
+            "catalog.txt": "63343a77a3ace05a80a915a5a88d27e21b0431c76f26fe535106cfcf77693162",
+            "evolution_inputs.py": "5494cc908a8787a6a288c537d2ea07a766fe7628d8cd443500b13a99bcfadb37",
+            "mesh-index.json": "419aa62982bcd432ee4791ca38169a735480e9c757d48d74fbcba84bf254cc66",
+            "program.gz": "309c6126beda1f9533a3783e921607e99f0e2bffa089a0280f2b0220ad73c5bd",
+            "run.py": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+          },
+          "workflow_sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+        },
+        "prepared": {
+          "packet": {
+            "bytes": 5417945,
+            "sha256": "beb1bff7f77bc57f43bd0887cd2c7afd0e53f82df3d6a2817ab57c012da15ec9"
+          },
+          "parent": {
+            "bytes": 21262,
+            "sha256": "458fa428c724379bf81f3e6cffcd95ad0bbe856b3f103c4f800412aa20383e5e"
+          },
+          "prepared_by": "52c71b11-2d58-4dfa-928e-1bd84f977fed",
+          "selection": {
+            "args": [
+              "evolve",
+              "travelling",
+              "catalog.txt",
+              "4",
+              "1024"
+            ],
+            "cap_count": 1024,
+            "catalog_receipt_sha256": "221c69e25268ae1f6616ead3e0d1e52a81782e37b9cbb6b1644e4cbe6aa227b9",
+            "catalog_sha256": "63343a77a3ace05a80a915a5a88d27e21b0431c76f26fe535106cfcf77693162",
+            "memory": "16Gi",
+            "mesh": "regular",
+            "motion": "fixed",
+            "n": 32,
+            "program": "m2c-alfven",
+            "seconds": 14400,
+            "threads": 4,
+            "wave": "travelling"
+          },
+          "source": "6b65d5afa4c1fb5477e9d5fccb84a775c885c1b8"
+        },
+        "workflow": "openmhd-c02-wave-n32-regular-fixed-travelling-1024-355931824f.1"
+      },
+      "start": {
+        "inputs": "c7e4dc7cd207a40c9bced4c30481f176dcd9921f13636dc05d127bafb55583a4",
+        "observed_status": "queued",
+        "spec": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0",
+        "start_acknowledged": true,
+        "uuid": "a5d66f6e-1c9b-49a1-b015-9768ef678e9c",
+        "workflow": "openmhd-c02-wave-n32-regular-fixed-travelling-1024-355931824f.1"
+      },
+      "uploaded": {
+        "case.json": {
+          "bytes": 723,
+          "sha256": "355931824f080caae656e6cb6821fd0753655b6c662ea61419dd2991afe8f4a5"
+        },
+        "catalog.json": {
+          "bytes": 625,
+          "sha256": "221c69e25268ae1f6616ead3e0d1e52a81782e37b9cbb6b1644e4cbe6aa227b9"
+        },
+        "catalog.txt": {
+          "bytes": 2588700,
+          "sha256": "63343a77a3ace05a80a915a5a88d27e21b0431c76f26fe535106cfcf77693162"
+        },
+        "evolution_inputs.py": {
+          "bytes": 8180,
+          "sha256": "5494cc908a8787a6a288c537d2ea07a766fe7628d8cd443500b13a99bcfadb37"
+        },
+        "mesh-index.json": {
+          "bytes": 5235,
+          "sha256": "419aa62982bcd432ee4791ca38169a735480e9c757d48d74fbcba84bf254cc66"
+        },
+        "program.gz": {
+          "bytes": 861593,
+          "sha256": "309c6126beda1f9533a3783e921607e99f0e2bffa089a0280f2b0220ad73c5bd"
+        },
+        "reana.yaml": {
+          "bytes": 931,
+          "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+        },
+        "run.py": {
+          "bytes": 2434,
+          "sha256": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+        }
+      }
+    },
+    "n32-regular-fixed-travelling-512": {
+      "selection": {
+        "case": {
+          "args": [
+            "evolve",
+            "travelling",
+            "catalog.txt",
+            "4",
+            "512"
+          ],
+          "binary": "2286a44417f7a66dd2366b02ee41719aba59f88c520b84b6b9fdbb3322b34669",
+          "build": "0244ffa5-2001-403f-a7e4-cc4a4dd623c6",
+          "cap_count": 512,
+          "catalog_receipt_sha256": "221c69e25268ae1f6616ead3e0d1e52a81782e37b9cbb6b1644e4cbe6aa227b9",
+          "catalog_sha256": "63343a77a3ace05a80a915a5a88d27e21b0431c76f26fe535106cfcf77693162",
+          "memory": "16Gi",
+          "mesh": "regular",
+          "motion": "fixed",
+          "n": 32,
+          "program": "m2c-alfven",
+          "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+          "seconds": 14400,
+          "source": "06821edea976bdc3493ccb1409607a69058906be",
+          "threads": 4,
+          "wave": "travelling"
+        },
+        "inputs": {
+          "inputs": {
+            "case.json": "8459471732535ef906d5e4f6543d7723d7f78838551de8a394fab36b4aec9b8e",
+            "catalog.json": "221c69e25268ae1f6616ead3e0d1e52a81782e37b9cbb6b1644e4cbe6aa227b9",
+            "catalog.txt": "63343a77a3ace05a80a915a5a88d27e21b0431c76f26fe535106cfcf77693162",
+            "evolution_inputs.py": "5494cc908a8787a6a288c537d2ea07a766fe7628d8cd443500b13a99bcfadb37",
+            "mesh-index.json": "419aa62982bcd432ee4791ca38169a735480e9c757d48d74fbcba84bf254cc66",
+            "program.gz": "309c6126beda1f9533a3783e921607e99f0e2bffa089a0280f2b0220ad73c5bd",
+            "run.py": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+          },
+          "workflow_sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+        },
+        "prepared": {
+          "packet": {
+            "bytes": 5417945,
+            "sha256": "beb1bff7f77bc57f43bd0887cd2c7afd0e53f82df3d6a2817ab57c012da15ec9"
+          },
+          "parent": {
+            "bytes": 21262,
+            "sha256": "458fa428c724379bf81f3e6cffcd95ad0bbe856b3f103c4f800412aa20383e5e"
+          },
+          "prepared_by": "52c71b11-2d58-4dfa-928e-1bd84f977fed",
+          "selection": {
+            "args": [
+              "evolve",
+              "travelling",
+              "catalog.txt",
+              "4",
+              "512"
+            ],
+            "cap_count": 512,
+            "catalog_receipt_sha256": "221c69e25268ae1f6616ead3e0d1e52a81782e37b9cbb6b1644e4cbe6aa227b9",
+            "catalog_sha256": "63343a77a3ace05a80a915a5a88d27e21b0431c76f26fe535106cfcf77693162",
+            "memory": "16Gi",
+            "mesh": "regular",
+            "motion": "fixed",
+            "n": 32,
+            "program": "m2c-alfven",
+            "seconds": 14400,
+            "threads": 4,
+            "wave": "travelling"
+          },
+          "source": "6b65d5afa4c1fb5477e9d5fccb84a775c885c1b8"
+        },
+        "workflow": "openmhd-c02-wave-n32-regular-fixed-travelling-512-8459471732.1"
+      },
+      "start": {
+        "inputs": "79359f3d8d389a24382268a669ad393c28d47b27bfdb86f50b5e517bbf7e325f",
+        "observed_status": "queued",
+        "spec": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0",
+        "start_acknowledged": true,
+        "uuid": "7a18d183-f8b2-4cb8-a166-cc317d7982f5",
+        "workflow": "openmhd-c02-wave-n32-regular-fixed-travelling-512-8459471732.1"
+      },
+      "uploaded": {
+        "case.json": {
+          "bytes": 721,
+          "sha256": "8459471732535ef906d5e4f6543d7723d7f78838551de8a394fab36b4aec9b8e"
+        },
+        "catalog.json": {
+          "bytes": 625,
+          "sha256": "221c69e25268ae1f6616ead3e0d1e52a81782e37b9cbb6b1644e4cbe6aa227b9"
+        },
+        "catalog.txt": {
+          "bytes": 2588700,
+          "sha256": "63343a77a3ace05a80a915a5a88d27e21b0431c76f26fe535106cfcf77693162"
+        },
+        "evolution_inputs.py": {
+          "bytes": 8180,
+          "sha256": "5494cc908a8787a6a288c537d2ea07a766fe7628d8cd443500b13a99bcfadb37"
+        },
+        "mesh-index.json": {
+          "bytes": 5235,
+          "sha256": "419aa62982bcd432ee4791ca38169a735480e9c757d48d74fbcba84bf254cc66"
+        },
+        "program.gz": {
+          "bytes": 861593,
+          "sha256": "309c6126beda1f9533a3783e921607e99f0e2bffa089a0280f2b0220ad73c5bd"
+        },
+        "reana.yaml": {
+          "bytes": 931,
+          "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+        },
+        "run.py": {
+          "bytes": 2434,
+          "sha256": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+        }
+      }
+    },
+    "n32-regular-rigid-standing-1024": {
+      "selection": {
+        "case": {
+          "args": [
+            "evolve",
+            "standing",
+            "catalog.txt",
+            "4",
+            "1024"
+          ],
+          "binary": "2286a44417f7a66dd2366b02ee41719aba59f88c520b84b6b9fdbb3322b34669",
+          "build": "0244ffa5-2001-403f-a7e4-cc4a4dd623c6",
+          "cap_count": 1024,
+          "catalog_receipt_sha256": "4b33d822e67477861e72f2f1789739da3884cc53cdf2ed3384c07335e2482885",
+          "catalog_sha256": "502761fa7c7a9f66e46051aa712cf1fe340b97c4760aaf60f6f7820e397ebb20",
+          "memory": "16Gi",
+          "mesh": "regular",
+          "motion": "rigid",
+          "n": 32,
+          "program": "m2c-alfven",
+          "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+          "seconds": 14400,
+          "source": "06821edea976bdc3493ccb1409607a69058906be",
+          "threads": 4,
+          "wave": "standing"
+        },
+        "inputs": {
+          "inputs": {
+            "case.json": "d2e1ee161797deeaaa9ffbba27267dcbd5be81121b02bf3e10c6a0eed780d969",
+            "catalog.json": "4b33d822e67477861e72f2f1789739da3884cc53cdf2ed3384c07335e2482885",
+            "catalog.txt": "502761fa7c7a9f66e46051aa712cf1fe340b97c4760aaf60f6f7820e397ebb20",
+            "evolution_inputs.py": "5494cc908a8787a6a288c537d2ea07a766fe7628d8cd443500b13a99bcfadb37",
+            "mesh-index.json": "419aa62982bcd432ee4791ca38169a735480e9c757d48d74fbcba84bf254cc66",
+            "program.gz": "309c6126beda1f9533a3783e921607e99f0e2bffa089a0280f2b0220ad73c5bd",
+            "run.py": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+          },
+          "workflow_sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+        },
+        "prepared": {
+          "packet": {
+            "bytes": 5417945,
+            "sha256": "beb1bff7f77bc57f43bd0887cd2c7afd0e53f82df3d6a2817ab57c012da15ec9"
+          },
+          "parent": {
+            "bytes": 21262,
+            "sha256": "458fa428c724379bf81f3e6cffcd95ad0bbe856b3f103c4f800412aa20383e5e"
+          },
+          "prepared_by": "89ae2c8e-6bc2-4a1f-b394-97b927cc86e5",
+          "selection": {
+            "args": [
+              "evolve",
+              "standing",
+              "catalog.txt",
+              "4",
+              "1024"
+            ],
+            "cap_count": 1024,
+            "catalog_receipt_sha256": "4b33d822e67477861e72f2f1789739da3884cc53cdf2ed3384c07335e2482885",
+            "catalog_sha256": "502761fa7c7a9f66e46051aa712cf1fe340b97c4760aaf60f6f7820e397ebb20",
+            "memory": "16Gi",
+            "mesh": "regular",
+            "motion": "rigid",
+            "n": 32,
+            "program": "m2c-alfven",
+            "seconds": 14400,
+            "threads": 4,
+            "wave": "standing"
+          },
+          "source": "6b65d5afa4c1fb5477e9d5fccb84a775c885c1b8"
+        },
+        "workflow": "openmhd-c02-wave-n32-regular-rigid-standing-1024-d2e1ee1617.1"
+      },
+      "start": {
+        "inputs": "7326baa37d7d277037c7fe19950f031e737d350d8ac204dc3563cf36c115806e",
+        "observed_status": "queued",
+        "spec": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0",
+        "start_acknowledged": true,
+        "uuid": "fd899ce7-7bf9-45bd-a35c-d87de0b22015",
+        "workflow": "openmhd-c02-wave-n32-regular-rigid-standing-1024-d2e1ee1617.1"
+      },
+      "uploaded": {
+        "case.json": {
+          "bytes": 719,
+          "sha256": "d2e1ee161797deeaaa9ffbba27267dcbd5be81121b02bf3e10c6a0eed780d969"
+        },
+        "catalog.json": {
+          "bytes": 625,
+          "sha256": "4b33d822e67477861e72f2f1789739da3884cc53cdf2ed3384c07335e2482885"
+        },
+        "catalog.txt": {
+          "bytes": 2687004,
+          "sha256": "502761fa7c7a9f66e46051aa712cf1fe340b97c4760aaf60f6f7820e397ebb20"
+        },
+        "evolution_inputs.py": {
+          "bytes": 8180,
+          "sha256": "5494cc908a8787a6a288c537d2ea07a766fe7628d8cd443500b13a99bcfadb37"
+        },
+        "mesh-index.json": {
+          "bytes": 5235,
+          "sha256": "419aa62982bcd432ee4791ca38169a735480e9c757d48d74fbcba84bf254cc66"
+        },
+        "program.gz": {
+          "bytes": 861593,
+          "sha256": "309c6126beda1f9533a3783e921607e99f0e2bffa089a0280f2b0220ad73c5bd"
+        },
+        "reana.yaml": {
+          "bytes": 931,
+          "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+        },
+        "run.py": {
+          "bytes": 2434,
+          "sha256": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+        }
+      }
+    },
+    "n32-regular-rigid-standing-512": {
+      "selection": {
+        "case": {
+          "args": [
+            "evolve",
+            "standing",
+            "catalog.txt",
+            "4",
+            "512"
+          ],
+          "binary": "2286a44417f7a66dd2366b02ee41719aba59f88c520b84b6b9fdbb3322b34669",
+          "build": "0244ffa5-2001-403f-a7e4-cc4a4dd623c6",
+          "cap_count": 512,
+          "catalog_receipt_sha256": "4b33d822e67477861e72f2f1789739da3884cc53cdf2ed3384c07335e2482885",
+          "catalog_sha256": "502761fa7c7a9f66e46051aa712cf1fe340b97c4760aaf60f6f7820e397ebb20",
+          "memory": "16Gi",
+          "mesh": "regular",
+          "motion": "rigid",
+          "n": 32,
+          "program": "m2c-alfven",
+          "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+          "seconds": 14400,
+          "source": "06821edea976bdc3493ccb1409607a69058906be",
+          "threads": 4,
+          "wave": "standing"
+        },
+        "inputs": {
+          "inputs": {
+            "case.json": "1c91d5f3ecdb92e31c1b86e146db2ff343910acd73ce451f46fc66312dc5316c",
+            "catalog.json": "4b33d822e67477861e72f2f1789739da3884cc53cdf2ed3384c07335e2482885",
+            "catalog.txt": "502761fa7c7a9f66e46051aa712cf1fe340b97c4760aaf60f6f7820e397ebb20",
+            "evolution_inputs.py": "5494cc908a8787a6a288c537d2ea07a766fe7628d8cd443500b13a99bcfadb37",
+            "mesh-index.json": "419aa62982bcd432ee4791ca38169a735480e9c757d48d74fbcba84bf254cc66",
+            "program.gz": "309c6126beda1f9533a3783e921607e99f0e2bffa089a0280f2b0220ad73c5bd",
+            "run.py": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+          },
+          "workflow_sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+        },
+        "prepared": {
+          "packet": {
+            "bytes": 5417945,
+            "sha256": "beb1bff7f77bc57f43bd0887cd2c7afd0e53f82df3d6a2817ab57c012da15ec9"
+          },
+          "parent": {
+            "bytes": 21262,
+            "sha256": "458fa428c724379bf81f3e6cffcd95ad0bbe856b3f103c4f800412aa20383e5e"
+          },
+          "prepared_by": "89ae2c8e-6bc2-4a1f-b394-97b927cc86e5",
+          "selection": {
+            "args": [
+              "evolve",
+              "standing",
+              "catalog.txt",
+              "4",
+              "512"
+            ],
+            "cap_count": 512,
+            "catalog_receipt_sha256": "4b33d822e67477861e72f2f1789739da3884cc53cdf2ed3384c07335e2482885",
+            "catalog_sha256": "502761fa7c7a9f66e46051aa712cf1fe340b97c4760aaf60f6f7820e397ebb20",
+            "memory": "16Gi",
+            "mesh": "regular",
+            "motion": "rigid",
+            "n": 32,
+            "program": "m2c-alfven",
+            "seconds": 14400,
+            "threads": 4,
+            "wave": "standing"
+          },
+          "source": "6b65d5afa4c1fb5477e9d5fccb84a775c885c1b8"
+        },
+        "workflow": "openmhd-c02-wave-n32-regular-rigid-standing-512-1c91d5f3ec.1"
+      },
+      "start": {
+        "inputs": "1eba33c8b0a6cf58c950e7c04652d36e324dc33088d50b9ee55a6fff014df99a",
+        "observed_status": "queued",
+        "spec": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0",
+        "start_acknowledged": true,
+        "uuid": "4bb61f50-f887-40d9-8798-b20f20f986f6",
+        "workflow": "openmhd-c02-wave-n32-regular-rigid-standing-512-1c91d5f3ec.1"
+      },
+      "uploaded": {
+        "case.json": {
+          "bytes": 717,
+          "sha256": "1c91d5f3ecdb92e31c1b86e146db2ff343910acd73ce451f46fc66312dc5316c"
+        },
+        "catalog.json": {
+          "bytes": 625,
+          "sha256": "4b33d822e67477861e72f2f1789739da3884cc53cdf2ed3384c07335e2482885"
+        },
+        "catalog.txt": {
+          "bytes": 2687004,
+          "sha256": "502761fa7c7a9f66e46051aa712cf1fe340b97c4760aaf60f6f7820e397ebb20"
+        },
+        "evolution_inputs.py": {
+          "bytes": 8180,
+          "sha256": "5494cc908a8787a6a288c537d2ea07a766fe7628d8cd443500b13a99bcfadb37"
+        },
+        "mesh-index.json": {
+          "bytes": 5235,
+          "sha256": "419aa62982bcd432ee4791ca38169a735480e9c757d48d74fbcba84bf254cc66"
+        },
+        "program.gz": {
+          "bytes": 861593,
+          "sha256": "309c6126beda1f9533a3783e921607e99f0e2bffa089a0280f2b0220ad73c5bd"
+        },
+        "reana.yaml": {
+          "bytes": 931,
+          "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+        },
+        "run.py": {
+          "bytes": 2434,
+          "sha256": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+        }
+      }
+    },
+    "n32-regular-rigid-travelling-1024": {
+      "selection": {
+        "case": {
+          "args": [
+            "evolve",
+            "travelling",
+            "catalog.txt",
+            "4",
+            "1024"
+          ],
+          "binary": "2286a44417f7a66dd2366b02ee41719aba59f88c520b84b6b9fdbb3322b34669",
+          "build": "0244ffa5-2001-403f-a7e4-cc4a4dd623c6",
+          "cap_count": 1024,
+          "catalog_receipt_sha256": "4b33d822e67477861e72f2f1789739da3884cc53cdf2ed3384c07335e2482885",
+          "catalog_sha256": "502761fa7c7a9f66e46051aa712cf1fe340b97c4760aaf60f6f7820e397ebb20",
+          "memory": "16Gi",
+          "mesh": "regular",
+          "motion": "rigid",
+          "n": 32,
+          "program": "m2c-alfven",
+          "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+          "seconds": 14400,
+          "source": "06821edea976bdc3493ccb1409607a69058906be",
+          "threads": 4,
+          "wave": "travelling"
+        },
+        "inputs": {
+          "inputs": {
+            "case.json": "2250688da759634448fd452ecce802311992930bda3642067e6c8622959b92b2",
+            "catalog.json": "4b33d822e67477861e72f2f1789739da3884cc53cdf2ed3384c07335e2482885",
+            "catalog.txt": "502761fa7c7a9f66e46051aa712cf1fe340b97c4760aaf60f6f7820e397ebb20",
+            "evolution_inputs.py": "5494cc908a8787a6a288c537d2ea07a766fe7628d8cd443500b13a99bcfadb37",
+            "mesh-index.json": "419aa62982bcd432ee4791ca38169a735480e9c757d48d74fbcba84bf254cc66",
+            "program.gz": "309c6126beda1f9533a3783e921607e99f0e2bffa089a0280f2b0220ad73c5bd",
+            "run.py": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+          },
+          "workflow_sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+        },
+        "prepared": {
+          "packet": {
+            "bytes": 5417945,
+            "sha256": "beb1bff7f77bc57f43bd0887cd2c7afd0e53f82df3d6a2817ab57c012da15ec9"
+          },
+          "parent": {
+            "bytes": 21262,
+            "sha256": "458fa428c724379bf81f3e6cffcd95ad0bbe856b3f103c4f800412aa20383e5e"
+          },
+          "prepared_by": "89ae2c8e-6bc2-4a1f-b394-97b927cc86e5",
+          "selection": {
+            "args": [
+              "evolve",
+              "travelling",
+              "catalog.txt",
+              "4",
+              "1024"
+            ],
+            "cap_count": 1024,
+            "catalog_receipt_sha256": "4b33d822e67477861e72f2f1789739da3884cc53cdf2ed3384c07335e2482885",
+            "catalog_sha256": "502761fa7c7a9f66e46051aa712cf1fe340b97c4760aaf60f6f7820e397ebb20",
+            "memory": "16Gi",
+            "mesh": "regular",
+            "motion": "rigid",
+            "n": 32,
+            "program": "m2c-alfven",
+            "seconds": 14400,
+            "threads": 4,
+            "wave": "travelling"
+          },
+          "source": "6b65d5afa4c1fb5477e9d5fccb84a775c885c1b8"
+        },
+        "workflow": "openmhd-c02-wave-n32-regular-rigid-travelling-1024-2250688da7.1"
+      },
+      "start": {
+        "inputs": "0fd5238156003ffee6d15cac88f71a7949efed0a485919b4317f35d3f71449f7",
+        "observed_status": "queued",
+        "spec": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0",
+        "start_acknowledged": true,
+        "uuid": "4e58cfb7-1e2d-4012-b5ae-ebd6093f5eb6",
+        "workflow": "openmhd-c02-wave-n32-regular-rigid-travelling-1024-2250688da7.1"
+      },
+      "uploaded": {
+        "case.json": {
+          "bytes": 723,
+          "sha256": "2250688da759634448fd452ecce802311992930bda3642067e6c8622959b92b2"
+        },
+        "catalog.json": {
+          "bytes": 625,
+          "sha256": "4b33d822e67477861e72f2f1789739da3884cc53cdf2ed3384c07335e2482885"
+        },
+        "catalog.txt": {
+          "bytes": 2687004,
+          "sha256": "502761fa7c7a9f66e46051aa712cf1fe340b97c4760aaf60f6f7820e397ebb20"
+        },
+        "evolution_inputs.py": {
+          "bytes": 8180,
+          "sha256": "5494cc908a8787a6a288c537d2ea07a766fe7628d8cd443500b13a99bcfadb37"
+        },
+        "mesh-index.json": {
+          "bytes": 5235,
+          "sha256": "419aa62982bcd432ee4791ca38169a735480e9c757d48d74fbcba84bf254cc66"
+        },
+        "program.gz": {
+          "bytes": 861593,
+          "sha256": "309c6126beda1f9533a3783e921607e99f0e2bffa089a0280f2b0220ad73c5bd"
+        },
+        "reana.yaml": {
+          "bytes": 931,
+          "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+        },
+        "run.py": {
+          "bytes": 2434,
+          "sha256": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+        }
+      }
+    },
+    "n32-regular-rigid-travelling-512": {
+      "selection": {
+        "case": {
+          "args": [
+            "evolve",
+            "travelling",
+            "catalog.txt",
+            "4",
+            "512"
+          ],
+          "binary": "2286a44417f7a66dd2366b02ee41719aba59f88c520b84b6b9fdbb3322b34669",
+          "build": "0244ffa5-2001-403f-a7e4-cc4a4dd623c6",
+          "cap_count": 512,
+          "catalog_receipt_sha256": "4b33d822e67477861e72f2f1789739da3884cc53cdf2ed3384c07335e2482885",
+          "catalog_sha256": "502761fa7c7a9f66e46051aa712cf1fe340b97c4760aaf60f6f7820e397ebb20",
+          "memory": "16Gi",
+          "mesh": "regular",
+          "motion": "rigid",
+          "n": 32,
+          "program": "m2c-alfven",
+          "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+          "seconds": 14400,
+          "source": "06821edea976bdc3493ccb1409607a69058906be",
+          "threads": 4,
+          "wave": "travelling"
+        },
+        "inputs": {
+          "inputs": {
+            "case.json": "fc2ed730816b187f56ebebecb85de9a4bcf8db62471174227826ba326d5e6165",
+            "catalog.json": "4b33d822e67477861e72f2f1789739da3884cc53cdf2ed3384c07335e2482885",
+            "catalog.txt": "502761fa7c7a9f66e46051aa712cf1fe340b97c4760aaf60f6f7820e397ebb20",
+            "evolution_inputs.py": "5494cc908a8787a6a288c537d2ea07a766fe7628d8cd443500b13a99bcfadb37",
+            "mesh-index.json": "419aa62982bcd432ee4791ca38169a735480e9c757d48d74fbcba84bf254cc66",
+            "program.gz": "309c6126beda1f9533a3783e921607e99f0e2bffa089a0280f2b0220ad73c5bd",
+            "run.py": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+          },
+          "workflow_sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+        },
+        "prepared": {
+          "packet": {
+            "bytes": 5417945,
+            "sha256": "beb1bff7f77bc57f43bd0887cd2c7afd0e53f82df3d6a2817ab57c012da15ec9"
+          },
+          "parent": {
+            "bytes": 21262,
+            "sha256": "458fa428c724379bf81f3e6cffcd95ad0bbe856b3f103c4f800412aa20383e5e"
+          },
+          "prepared_by": "89ae2c8e-6bc2-4a1f-b394-97b927cc86e5",
+          "selection": {
+            "args": [
+              "evolve",
+              "travelling",
+              "catalog.txt",
+              "4",
+              "512"
+            ],
+            "cap_count": 512,
+            "catalog_receipt_sha256": "4b33d822e67477861e72f2f1789739da3884cc53cdf2ed3384c07335e2482885",
+            "catalog_sha256": "502761fa7c7a9f66e46051aa712cf1fe340b97c4760aaf60f6f7820e397ebb20",
+            "memory": "16Gi",
+            "mesh": "regular",
+            "motion": "rigid",
+            "n": 32,
+            "program": "m2c-alfven",
+            "seconds": 14400,
+            "threads": 4,
+            "wave": "travelling"
+          },
+          "source": "6b65d5afa4c1fb5477e9d5fccb84a775c885c1b8"
+        },
+        "workflow": "openmhd-c02-wave-n32-regular-rigid-travelling-512-fc2ed73081.1"
+      },
+      "start": {
+        "inputs": "d388dd8f92f879d935807a6cfb9ad0e8ab71bcdf65a176a96a9389bb6bb4bf01",
+        "observed_status": "queued",
+        "spec": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0",
+        "start_acknowledged": true,
+        "uuid": "32feb5f3-b61f-43f6-9588-652715160e50",
+        "workflow": "openmhd-c02-wave-n32-regular-rigid-travelling-512-fc2ed73081.1"
+      },
+      "uploaded": {
+        "case.json": {
+          "bytes": 721,
+          "sha256": "fc2ed730816b187f56ebebecb85de9a4bcf8db62471174227826ba326d5e6165"
+        },
+        "catalog.json": {
+          "bytes": 625,
+          "sha256": "4b33d822e67477861e72f2f1789739da3884cc53cdf2ed3384c07335e2482885"
+        },
+        "catalog.txt": {
+          "bytes": 2687004,
+          "sha256": "502761fa7c7a9f66e46051aa712cf1fe340b97c4760aaf60f6f7820e397ebb20"
+        },
+        "evolution_inputs.py": {
+          "bytes": 8180,
+          "sha256": "5494cc908a8787a6a288c537d2ea07a766fe7628d8cd443500b13a99bcfadb37"
+        },
+        "mesh-index.json": {
+          "bytes": 5235,
+          "sha256": "419aa62982bcd432ee4791ca38169a735480e9c757d48d74fbcba84bf254cc66"
+        },
+        "program.gz": {
+          "bytes": 861593,
+          "sha256": "309c6126beda1f9533a3783e921607e99f0e2bffa089a0280f2b0220ad73c5bd"
+        },
+        "reana.yaml": {
+          "bytes": 931,
+          "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+        },
+        "run.py": {
+          "bytes": 2434,
+          "sha256": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e"
+        }
+      }
+    }
+  }
+}

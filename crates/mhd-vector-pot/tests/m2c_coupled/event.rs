@@ -1,4 +1,6 @@
 use super::*;
+use mhd_vector_pot::moving3::event::{CertifiedEventLimits3, CertifiedEventPlan3, EventStep3};
+use moving_mesh::three_d::kinetic::contact::topology::FaceTopologyLimits3;
 use moving_mesh::three_d::kinetic::{clock::DyadicClock3, frozen_periodic_cloud3};
 
 #[test]
@@ -153,4 +155,310 @@ fn private_irregular_trial_rebuilds_geometry_and_closes_uniform_material_budgets
             && first.report.corrector.max_gcl_residual < 1e-12
     );
     assert_eq!(base.time(), 0.);
+}
+
+#[test]
+fn candidate_event_plan_reaches_a_weighted_stage_on_the_actual_branch() {
+    let sites = sites();
+    let base = PeriodicMhd3::new(domain(), &sites, flow(&sites), model(), init).unwrap();
+    let epoch = base.geometry().epoch();
+    let clock = DyadicClock3::new(0., 1. / 16., 1.).unwrap();
+    let limits = CertifiedEventLimits3 {
+        max_owner_images: 100_000,
+        topology: FaceTopologyLimits3 {
+            fraction_bits: 52,
+            max_minors: 80_000,
+            max_root_occurrences: 16_000,
+            max_basis_checks: 20_000_000,
+        },
+        max_candidate_clouds: 1,
+    };
+    let full = base.plan_certified_event(clock, limits).unwrap();
+    let plan = base
+        .plan_certified_event_indexed_witnesses(clock, limits)
+        .unwrap();
+    assert_eq!(plan.candidate_clouds(), full.candidate_clouds());
+    assert_eq!(plan.witnesses().len(), full.witnesses().len());
+    for (local, complete) in plan.witnesses().iter().zip(full.witnesses()) {
+        assert_eq!(local.face, complete.face);
+        assert_eq!(local.component, complete.component);
+        assert_eq!(local.stage, complete.stage);
+        assert_eq!(local.root_bounds, complete.root_bounds);
+        assert_eq!(local.root_fraction_bits, complete.root_fraction_bits);
+        assert_eq!(local.rejected, complete.rejected);
+    }
+    for level in [8, 9, 10] {
+        assert_eq!(
+            plan.refinement_intervals(level).unwrap(),
+            full.refinement_intervals(level).unwrap()
+        );
+    }
+    let rest = sites.iter().map(|g| (g.id, [0.; 3])).collect();
+    let other_path =
+        PeriodicMhd3::plan_indexed_event_geometry(base.geometry(), &rest, clock, limits).unwrap();
+    assert!(matches!(
+        base.certified_event_branch(8, &other_path),
+        Err(error) if error.to_string() == "event plan belongs to a different prescribed velocity"
+    ));
+    let middle = clock.ticks() / 2;
+    assert_eq!(plan.witnesses().len(), base.geometry().faces().len());
+    assert!(
+        plan.witnesses()
+            .iter()
+            .all(|w| w.stage.tick == middle && w.component == 0 && w.rejected.is_empty())
+    );
+    let mut branch = base.certified_event_branch(8, &plan).unwrap();
+    loop {
+        let step = branch.advance().unwrap().unwrap();
+        if step.interval.end.tick == middle {
+            assert!(step.interval.endpoint_weight > 0.);
+            assert_eq!(
+                step.ledger.interval()[1],
+                clock.stage(middle).unwrap().time_arg
+            );
+            for w in plan.witnesses() {
+                let integrated = step.ledger.faces()[&w.face];
+                assert!(integrated.predictor.area > 0.);
+                assert!(integrated.predictor.rate.into_iter().all(f64::is_finite));
+            }
+            assert!(
+                step.report.predictor.max_gcl_residual <= 1e-12
+                    && step.report.corrector.max_gcl_residual <= 1e-12
+            );
+            break;
+        }
+    }
+    assert_eq!(base.geometry().epoch(), epoch);
+    assert_eq!(base.time(), 0.);
+    let other = PeriodicMhd3::new(domain(), &sites, flow(&sites), model(), init).unwrap();
+    assert!(other.certified_event_branch(8, &plan).is_err());
+}
+
+fn refinement_plan(base: &PeriodicMhd3, clock: DyadicClock3) -> CertifiedEventPlan3 {
+    base.plan_certified_event(
+        clock,
+        CertifiedEventLimits3 {
+            max_owner_images: 100_000,
+            topology: FaceTopologyLimits3 {
+                fraction_bits: 52,
+                max_minors: 80_000,
+                max_root_occurrences: 16_000,
+                max_basis_checks: 20_000_000,
+            },
+            max_candidate_clouds: 1,
+        },
+    )
+    .unwrap()
+}
+
+#[test]
+fn certified_refinements_compare_three_complete_private_branches() {
+    let sites = sites();
+    let base = PeriodicMhd3::new(domain(), &sites, flow(&sites), model(), init).unwrap();
+    let epoch = base.geometry().epoch();
+    let clock = DyadicClock3::new(0., 1. / 16., 1.).unwrap();
+    let plan = refinement_plan(&base, clock);
+
+    let mut previous = [0; 3];
+    let mut recorded = [0; 3];
+    let mut geometry_at_tick = BTreeMap::new();
+    let mut middle_frames = Vec::new();
+    let flux_words = |step: &EventStep3| {
+        step.ledger
+            .faces()
+            .iter()
+            .map(|(&face, row)| {
+                let words = [
+                    row.old.area,
+                    row.predictor.area,
+                    row.predictor_raw_swept_volume,
+                    row.predictor_swept_volume_correction,
+                    row.raw_swept_volume,
+                    row.swept_volume_correction,
+                ]
+                .into_iter()
+                .chain(row.old.rate)
+                .chain(row.predictor.rate)
+                .chain(row.predictor_gcl_exchange)
+                .chain(row.gcl_exchange)
+                .map(f64::to_bits)
+                .collect::<Vec<_>>();
+                (face, words)
+            })
+            .collect::<Vec<_>>()
+    };
+    let report = base
+        .review_event_refinements(&plan, |level, step, trial| {
+            let i = usize::from(level - 8);
+            assert_eq!(step.interval.begin.tick, previous[i]);
+            assert_eq!(trial.time().to_bits(), step.interval.end.time_arg.to_bits());
+            assert_eq!(
+                step.ledger.interval(),
+                [step.interval.begin.time_arg, trial.time()]
+            );
+            assert_eq!(step.predictor.cells.len(), sites.len());
+            previous[i] = step.interval.end.tick;
+            recorded[i] += 1;
+            let current = trial.geometry().epoch();
+            assert_eq!(step.ledger.geometry_epochs()[1], current);
+            if let Some(shared) = geometry_at_tick.insert(previous[i], current) {
+                assert_eq!(current, shared);
+            }
+            if level == 9 {
+                middle_frames.push((
+                    previous[i],
+                    flux_words(step),
+                    trial.checkpoint_bytes(b"certified level 9")?,
+                ));
+            }
+            Ok(())
+        })
+        .unwrap();
+    assert_eq!(recorded, [256, 512, 1024]);
+    assert_eq!(geometry_at_tick.len(), recorded[2]);
+    println!(
+        "physical intervals={} distinct_endpoint_geometries={}",
+        recorded.into_iter().sum::<usize>(),
+        geometry_at_tick.len()
+    );
+    assert_eq!(previous, [clock.ticks(); 3]);
+    assert!(report.within_candidate_tolerance, "{report:?}");
+    assert_eq!(report.branches.map(|branch| branch.intervals), recorded);
+    let faces = base.geometry().faces().len();
+    assert_eq!(
+        report.pairs.map(|pair| pair.exchange.face_bins),
+        [faces * 512, faces * 1024]
+    );
+    let mut separate_intervals = 0;
+    let separate = base
+        .review_event_refinement(9, &plan, |step, trial| {
+            let (tick, words, checkpoint) = &middle_frames[separate_intervals];
+            assert_eq!(step.interval.end.tick, *tick);
+            assert_eq!(&flux_words(step), words);
+            assert_eq!(&trial.checkpoint_bytes(b"certified level 9")?, checkpoint);
+            separate_intervals += 1;
+            Ok(())
+        })
+        .unwrap();
+    assert_eq!(separate_intervals, recorded[1]);
+    assert_eq!(separate.intervals, separate_intervals);
+    assert_eq!(separate.end_tick, clock.ticks());
+    assert!(
+        base.review_event_refinement(7, &plan, |_, _| unreachable!())
+            .is_err()
+    );
+    assert_eq!(base.geometry().epoch(), epoch);
+    assert_eq!(base.time().to_bits(), 0_f64.to_bits());
+}
+
+#[test]
+fn event_commit_preserves_the_original_on_failure_and_selects_only_the_reviewed_fine_state() {
+    let sites = sites();
+    let expected = model();
+    let mut base = PeriodicMhd3::new(domain(), &sites, flow(&sites), expected, init).unwrap();
+    let clock = DyadicClock3::new(0., 1. / 16., 1.).unwrap();
+    let plan = refinement_plan(&base, clock);
+    let initial_epoch = base.geometry().epoch();
+    let initial = base.checkpoint_bytes(b"atomic event control").unwrap();
+
+    let record_failure = base
+        .review_and_commit_event_refinements(
+            &plan,
+            |_, _, _| Err("could not record the first interval".into()),
+            |_, _| unreachable!(),
+        )
+        .unwrap_err();
+    assert_eq!(
+        record_failure.to_string(),
+        "could not record the first interval"
+    );
+    let review_failure = base
+        .review_and_commit_event_refinements(
+            &plan,
+            |_, _, _| Ok(()),
+            |report, fine| {
+                assert_eq!(fine.time(), 1. / 16.);
+                assert!(report.within_candidate_tolerance);
+                Err("independent review withheld".into())
+            },
+        )
+        .unwrap_err();
+    assert_eq!(review_failure.to_string(), "independent review withheld");
+    assert_eq!(base.geometry().epoch(), initial_epoch);
+    assert_eq!(
+        base.checkpoint_bytes(b"atomic event control").unwrap(),
+        initial
+    );
+
+    let volumes = |sim: &PeriodicMhd3| {
+        sim.geometry()
+            .cells()
+            .iter()
+            .map(|cell| (cell.generator.id, cell.volume))
+            .collect::<BTreeMap<_, _>>()
+    };
+    let mut old_volumes = volumes(&base);
+    let mut reviewed_checkpoint = None;
+    let report = base
+        .review_and_commit_event_refinements(
+            &plan,
+            |level, step, trial| {
+                if level == 10 {
+                    let new_volumes = volumes(trial);
+                    let largest =
+                        step.ledger
+                            .faces()
+                            .iter()
+                            .fold(0.0_f64, |largest, (face, row)| {
+                                let FaceKey3::Interior { lo, hi, .. } = face else {
+                                    unreachable!("periodic face");
+                                };
+                                let min_volume = old_volumes[lo]
+                                    .min(old_volumes[hi])
+                                    .min(new_volumes[lo])
+                                    .min(new_volumes[hi]);
+                                largest.max(row.swept_volume_correction.abs() / min_volume)
+                            });
+                    assert_eq!(step.report.corrector.max_relative_sweep_correction, largest);
+                    old_volumes = new_volumes;
+                }
+                Ok(())
+            },
+            |report, fine| {
+                assert!(report.within_candidate_tolerance);
+                assert_eq!(report.branches[2].end_tick, clock.ticks());
+                assert!(report.branches[2].max_relative_corrector_sweep <= 1e-4);
+                for gas in fine.primitives() {
+                    assert!((gas.density - 1.).abs() <= 1e-10);
+                    assert!((gas.pressure - 1.).abs() <= 1e-10);
+                    assert!(
+                        gas.velocity
+                            .into_iter()
+                            .zip(expected.reference_velocity)
+                            .chain(gas.magnetic.into_iter().zip(expected.mean_field))
+                            .all(|(value, reference)| (value - reference).abs() <= 1e-10)
+                    );
+                }
+                reviewed_checkpoint = Some(fine.checkpoint_bytes(b"atomic event control")?);
+                Ok(())
+            },
+        )
+        .unwrap();
+    assert!(report.within_candidate_tolerance);
+    assert_ne!(base.geometry().epoch(), initial_epoch);
+    assert_eq!(base.time(), 1. / 16.);
+    let accepted = base.checkpoint_bytes(b"atomic event control").unwrap();
+    assert_eq!(Some(&accepted), reviewed_checkpoint.as_ref());
+    assert!(
+        base.review_and_commit_event_refinements(
+            &plan,
+            |_, _, _| unreachable!(),
+            |_, _| unreachable!()
+        )
+        .is_err()
+    );
+    assert_eq!(
+        base.checkpoint_bytes(b"atomic event control").unwrap(),
+        accepted
+    );
 }

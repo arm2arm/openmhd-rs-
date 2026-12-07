@@ -1,0 +1,208 @@
+{
+  "adapted_from": "tests/reference/m2c_oblique_wave/c02-rigid-jitter-averaged-common-ladder-20261206/n32-continuation-sources.tar.gz (period.py)",
+  "archive": {
+    "bytes": 39293,
+    "sha256": "4a5fbd8238384eb8ced29ce18c5eb5bf90f115ed02ff555f3383b4b966a79e51"
+  },
+  "build": "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-averaged-screen-20261206-a02/build",
+  "build_job": "904",
+  "complete": false,
+  "executable_sha256": "2b7edc30140f760c901dafa601d320fe63e6755b7441b8bf0d8377763281971e",
+  "failed_attempt": {
+    "job": "1429",
+    "reason": "the first standing seed checked the initial header with the travelling reference velocity flag (parallel=0) copied from the travelling-only 32-cubed driver; it stopped before any native step. The corrected standing driver uses int(wave == 'standing'), as stitch_residual_segments.read_segment does. Its directories are archived as failed-standing-seed-1429.",
+    "travelling_driver_note": "the travelling driver keeps parallel=0, which is correct for the travelling wave",
+    "wave": "standing"
+  },
+  "physical_results_pending": true,
+  "purpose": "Full-period continuation of the two reviewed 64-cubed rigid jittered calibrations (jobs 1150, 1152) for the C02 finest-grid verdict",
+  "remote_root": "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-rigid-jitter64-averaged-period-20261207",
+  "resource_revision": "Registered planning envelope 8 threads, 32 GiB, 12 h. The calibrations projected 111 h (travelling) and 134 h (standing). Native budget revised prospectively to 160 h on 16 cores and 48 GiB per segment allocation; final time, cap and thresholds unchanged (MESH_3D_SPEC section 9).",
+  "schema": "m2c-c02-rigid-jitter64-averaged-period-release-v1",
+  "segment_checks": [
+    "gas budget",
+    "mean field",
+    "GCL <= 1e-12",
+    "projection residual <= 1e-9",
+    "zero reconstruction fallbacks",
+    "positive density and pressure",
+    "averaged-screen activation on 262144 cells",
+    "continuous checkpoint digests"
+  ],
+  "source": "61f817a0197c2823bda5dc604c65c485338e2bd0",
+  "terminal_review": "independent stitched full-period review with the archived reviewer (measure, read_newton_period); 32 cores, 160 GiB, 48 h",
+  "waves": {
+    "standing": {
+      "calibrated_startup_seconds": 1122.447683667002,
+      "case": {
+        "args": [
+          "--rigid-rest-frame",
+          "evolve-compact-cell-averages-projected-initial-v1",
+          "standing",
+          "catalog.txt",
+          "8",
+          "1024"
+        ],
+        "binary": "2b7edc30140f760c901dafa601d320fe63e6755b7441b8bf0d8377763281971e",
+        "candidate_sources": {
+          "bytes": 96860,
+          "sha256": "63453229800855281183da2993a2e4f49dcd49bd55ef6dc94e32c294b4ba8004"
+        },
+        "cap_count": 1024,
+        "catalog_receipt_sha256": "b74234a41b5d8d199b02bc2617c5413a36a073582760a5c8f67957bd40c06c14",
+        "catalog_sha256": "ff43d52a655b3df4c895cda051e2fbf56bc79a9a79979211bdd3b454090cd3ea",
+        "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+        "frame": "rigid-mesh-rest-v1",
+        "memory": "32Gi",
+        "mesh": "jitter",
+        "motion": "rigid",
+        "n": 64,
+        "program": "m2c-alfven",
+        "seconds": 43200,
+        "source": "61f817a0197c2823bda5dc604c65c485338e2bd0",
+        "threads": 8,
+        "variant": "averaged-periodic-screen",
+        "wave": "standing"
+      },
+      "driver": {
+        "bytes": 17371,
+        "sha256": "b62dbf8ef99c88c5ad68b004d00a6e67ad68492964018a61ba88e625dbf2e689"
+      },
+      "estimate_native_seconds": 527335.811417693,
+      "first_segment_job": "1431",
+      "initial_gas": [
+        1.0,
+        -1.7327387580875757,
+        1.5345224838248488,
+        0.3017837257372732,
+        3.3841081371313635
+      ],
+      "inputs": {
+        "bytes": 493,
+        "sha256": "ec0ca0e7adc88f38278c8a6a5bb263578e5381c4cb6f9db9a135c7640ea9f310"
+      },
+      "launcher": {
+        "bytes": 492,
+        "sha256": "2a8d3a3ab702d26a263120c8efa1d597cb5e2617eac45b309bb4608834136bb3"
+      },
+      "max_calibrated_step_seconds": 477.25844887799997,
+      "registered_native_seconds": 43200,
+      "revised_native_budget_seconds": 576000,
+      "seed_job": "1430",
+      "selection": {
+        "build": "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-averaged-screen-20261206-a02/build",
+        "calibration_case": {
+          "bytes": 932,
+          "sha256": "13f239fd705885d02070a1554fa7f8efa77a0260c4a1010ef8cda4688c3ed487"
+        },
+        "calibration_directory": "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-rigid-jitter64-averaged-calibration-20261206/standing",
+        "calibration_native": {
+          "bytes": 749,
+          "sha256": "34529b6d097d1e49b33eaceaa37fa3545b50eb964cc8f95c000f7e4d599853a7"
+        },
+        "calibration_plan": {
+          "bytes": 810,
+          "sha256": "7bf17dca6699d720599772ff1905a1e65783f396f2f66b02a384d16d7fa0bbd1"
+        },
+        "executable": "2b7edc30140f760c901dafa601d320fe63e6755b7441b8bf0d8377763281971e",
+        "wave": "standing"
+      },
+      "start_checkpoint": {
+        "digest": "ed54fa99ca6fb7be8fa3105059881f0d5c4e1f4f06bb894a9c994a75b51d99bc",
+        "finished": false,
+        "first": 0,
+        "last": 2,
+        "parent": "-",
+        "size": 41943616,
+        "time": 0.0005219946131102039
+      },
+      "steps_per_segment": 31
+    },
+    "travelling": {
+      "calibrated_startup_seconds": 1031.3863883510032,
+      "case": {
+        "args": [
+          "--rigid-rest-frame",
+          "evolve-compact-cell-averages-projected-initial-v1",
+          "travelling",
+          "catalog.txt",
+          "8",
+          "1024"
+        ],
+        "binary": "2b7edc30140f760c901dafa601d320fe63e6755b7441b8bf0d8377763281971e",
+        "candidate_sources": {
+          "bytes": 96860,
+          "sha256": "63453229800855281183da2993a2e4f49dcd49bd55ef6dc94e32c294b4ba8004"
+        },
+        "cap_count": 1024,
+        "catalog_receipt_sha256": "b74234a41b5d8d199b02bc2617c5413a36a073582760a5c8f67957bd40c06c14",
+        "catalog_sha256": "ff43d52a655b3df4c895cda051e2fbf56bc79a9a79979211bdd3b454090cd3ea",
+        "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+        "frame": "rigid-mesh-rest-v1",
+        "memory": "32Gi",
+        "mesh": "jitter",
+        "motion": "rigid",
+        "n": 64,
+        "program": "m2c-alfven",
+        "seconds": 43200,
+        "source": "61f817a0197c2823bda5dc604c65c485338e2bd0",
+        "threads": 8,
+        "variant": "averaged-periodic-screen",
+        "wave": "travelling"
+      },
+      "driver": {
+        "bytes": 17341,
+        "sha256": "6d203c583f1587d2a3814334c09f5d5b904277b1cfd9c02486a4f3782fc1d63c"
+      },
+      "estimate_native_seconds": 430659.9768218781,
+      "first_segment_job": "1428",
+      "initial_gas": [
+        1.0,
+        -2.0,
+        1.0,
+        -0.5,
+        3.285
+      ],
+      "inputs": {
+        "bytes": 493,
+        "sha256": "bbd4ffa6f1acf565d42655e1234608eaa02a6635f515ec52a31e5229e9c97f90"
+      },
+      "launcher": {
+        "bytes": 492,
+        "sha256": "2a8d3a3ab702d26a263120c8efa1d597cb5e2617eac45b309bb4608834136bb3"
+      },
+      "max_calibrated_step_seconds": 391.99512809000004,
+      "registered_native_seconds": 43200,
+      "revised_native_budget_seconds": 576000,
+      "seed_job": "1427",
+      "selection": {
+        "build": "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-averaged-screen-20261206-a02/build",
+        "calibration_case": {
+          "bytes": 936,
+          "sha256": "bb3a30bcc5673bd5003c6499b66c6a528a895a29ae7a324c52587ee808bcce53"
+        },
+        "calibration_directory": "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-rigid-jitter64-averaged-calibration-20261206/travelling",
+        "calibration_native": {
+          "bytes": 752,
+          "sha256": "50564a980c47d0739e23d899e95f420a4ae734c5fe7765ff801526974b2decbd"
+        },
+        "calibration_plan": {
+          "bytes": 812,
+          "sha256": "af1e121934cc18d3b34005903aa3dfd65b1a9c556ce7a9e12344555cf8d985e2"
+        },
+        "executable": "2b7edc30140f760c901dafa601d320fe63e6755b7441b8bf0d8377763281971e",
+        "wave": "travelling"
+      },
+      "start_checkpoint": {
+        "digest": "72d0653e3dedd66c60006ab840651c31f06cb9f754928a9aa09b4e1ac1b1b1e4",
+        "finished": false,
+        "first": 0,
+        "last": 2,
+        "parent": "-",
+        "size": 41943616,
+        "time": 0.0005219946131102039
+      },
+      "steps_per_segment": 38
+    }
+  }
+}

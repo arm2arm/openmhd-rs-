@@ -1,0 +1,81 @@
+{
+  "operational_receipt_archive": {
+    "bytes": 164948,
+    "sha256": "7f155b1530685d406eee346eb3fb52bffc43d8b8f01e30f62864355d7f7f74bd"
+  },
+  "recorded_utc": "2026-12-06T13:04:46.742235+00:00",
+  "schema": "m2c-c02-standing-sixth-window-closure-v1",
+  "seventh_window": {
+    "controller": "939",
+    "inputs": {
+      "10": {
+        "bytes": 3977,
+        "sha256": "210f28ece4c508aa625022db2608454f47d38f022d43955303c3c7fa14d266ae"
+      },
+      "8": {
+        "bytes": 3977,
+        "sha256": "cc225ebedc47181ef1d1c4ea5ba5b13bf223f4e9a957fc42b3fbbeb6d2436f99"
+      },
+      "9": {
+        "bytes": 3977,
+        "sha256": "3287e942d2418c5ca3e0e91fe10e53410b1b245f59baaf6129132d4212376311"
+      }
+    },
+    "jobs": {
+      "gate": "940",
+      "pair-8-9": "944",
+      "pair-9-10": "945",
+      "window-10": "943",
+      "window-8": "941",
+      "window-9": "942"
+    },
+    "parent_checkpoint": {
+      "bytes": 82460,
+      "sha256": "1fd29b17e0be9df0d0271cd9c02210bfa93a2b4e577b2fca6dca18f88a2d742d"
+    },
+    "prepared": {
+      "bytes": 6224,
+      "sha256": "1b7108052a7964227acef2dab61ffcb7cb15cbf96e7ac1a9bfdf19a7e246e43b"
+    }
+  },
+  "sixth_window": {
+    "end_time": 0.012527870714644892,
+    "fine": {
+      "checkpoint": {
+        "bytes": 82460,
+        "sha256": "1fd29b17e0be9df0d0271cd9c02210bfa93a2b4e577b2fca6dca18f88a2d742d"
+      },
+      "compulsory_face_samples": 3099,
+      "intervals": 1025,
+      "job": "890",
+      "review": {
+        "bytes": 1464501,
+        "sha256": "a3345e9dcce9e5b4634d22515e4c01840306ab8c89fda8bcd96557e87defa720"
+      }
+    },
+    "upper_pair": {
+      "face_time_bins": 3179760,
+      "intervals": [
+        513,
+        1025
+      ],
+      "job": "892",
+      "levels": [
+        9,
+        10
+      ],
+      "maximum_scaled_absolute_net_with_clock": "15102620586453886075005256403268300414799/1461501637330902918203684832716283019655932542976",
+      "passed": true,
+      "receipt": {
+        "bytes": 273,
+        "sha256": "7aed68379057fbc6aee6c9157441d74a3cf7548a3fb9cf48d706a5ec63102664"
+      },
+      "report": {
+        "bytes": 24006,
+        "sha256": "ee747fa7e193caa46ef7a06d2799d9593a3db8853a10143ffa3fbcabdb846281"
+      },
+      "threshold": "1/10000"
+    }
+  },
+  "whole_C02": false
+}

@@ -1,0 +1,54 @@
+{
+  "counts": {
+    "CLOCK": 1,
+    "EVENT_FACE": 3036,
+    "EVENT_LEVEL": 3,
+    "EVENT_PLAN": 1,
+    "m2c-oblique-indexed-geometry-clock-v1": 1
+  },
+  "exact_native_stdout": true,
+  "native_gzip": {
+    "bytes": 10898,
+    "sha256": "b39f612935c543c30c1bc661ade85148cf0551cd795984fc2f0e4e5cc3502372"
+  },
+  "native_trace": {
+    "bytes": 532090,
+    "sha256": "ce04172f1999265e7ad19f44ccd7aea777fd4e68f925307b1bf8294407a535ac"
+  },
+  "original": {
+    "binary": "de9db98a275fc7125451ef9c6db1870c76a2fb6e95f9f6e06d28ee0ef9f9c538",
+    "build": "070873d7-250a-4d36-b100-726c87366e41",
+    "peak_child_rss_kib": 2216200,
+    "result_sha256": "cbec7d0e6d1648a09ec7ac5548f34c3bd251348fb5a13a0b6a7b783bed478ad3",
+    "seconds": 284.75940337893553,
+    "source": "dc7795d3fb3d8af95d0ed8b20acf8b8e5743c00a",
+    "uuid": "b3f96d28-33d0-425c-8703-91f2aa32e58e"
+  },
+  "physical_evolution": false,
+  "replay": {
+    "binary": "754470d42b3c9a9f0fff243e7dce3602e19ea0df71f98ae9338ecc50640ea2d8",
+    "build": "0862e755-efec-41aa-98c8-8bd51c478afa",
+    "peak_child_rss_kib": 50508,
+    "result_sha256": "c03fc65fbe59aacc123beaac07bc318dfd300bc37247bc8cbd1a2f68f8a89f66",
+    "seconds": 475.6264415238984,
+    "source": "d6df38a7038a650f9c4eefd181b7113ce8611a73",
+    "uuid": "321a43c4-4969-450e-bf61-3b066a969561"
+  },
+  "schema": "openmhd-c02-scaled-clock-replay-v1",
+  "selection": {
+    "args": [
+      "geometry-clock",
+      "standing",
+      "catalog.txt",
+      "4",
+      "128"
+    ],
+    "cap_count": 128,
+    "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+    "mesh": "regular",
+    "motion": "deforming",
+    "n": 8,
+    "threads": 4,
+    "wave": "standing"
+  }
+}

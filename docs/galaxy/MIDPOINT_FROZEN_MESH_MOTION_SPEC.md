@@ -247,3 +247,164 @@ geometry/operators, literal independent fixture review and actual preflight:
 Each independent ready control runs in its own REANA workflow with explicit
 CPU/memory after the relevant source preflight. Local source/hash/manual
 checks of this note supply no numerical validation or M1 acceptance.
+
+## 6. Uniform slab temporal control
+
+The periodic box has sides $(1,3/4,3/4)$. Each transverse axis has
+three evenly spaced generators, and the initial longitudinal positions
+are $(1/16,5/16,11/16)$. The gas starts at rest with $\rho=1$,
+$p=1/2$, $\gamma=2$ and $B=(1,1,1)$. Uniform MHD leaves the signal
+speed in the centroid law at 2. Symmetry fixes the third column and
+the centre $x=3/16$ of the other two columns. If $d$ is their
+half-separation, their volume is $V=(1/2+d)/32$. The centroid offset
+of each moving column points away from the centre with magnitude
+$c=(1/2-3d)/4$.
+The exact scalar motion and inverse-speed quadrature are
+
+\[
+\dot d=\frac{c}{2\sqrt{V^{2/3}+c^2}},
+\qquad t(d)=\int_{1/8}^{d}\frac{2\sqrt{V(s)^{2/3}+c(s)^2}}{c(s)}\,ds.
+\]
+
+During the registered time $T=1/256$, $d$ stays in
+$[1/8,1/8+T/16]$. The speed is below $1/16$ there, since
+$V^{1/3}>0.26$ and $c\le 1/32$. For $g=V^{2/3}+c^2$ on the larger
+interval $[0.125,0.126]$ the bounds
+$0.26<\sqrt g<0.29$, $|g'|<0.128$, $|g''|<1.18$ and $c\ge0.0305$
+give
+
+\[
+\left|\left(2\sqrt g/c\right)''\right|
+\le \frac{|g''|}{c\sqrt g}
+ + \frac{|g'|^2}{2c g^{3/2}}
+ + \frac{2|g'||c'|}{c^2\sqrt g}
+ + \frac{4\sqrt g(c')^2}{c^3}
+ <32768.
+\]
+
+Use the composite midpoint rule with 1,024 subintervals for this time
+integral, with the corresponding second-derivative error bound and
+60-decimal-digit arithmetic. The independent reader bisects the
+enclosed travel time and converts any remaining time uncertainty to
+a position interval using the speed bound.
+
+Run the coupled midpoint solver with 1, 2, 4, 8 and 16 equal macro
+steps to $T$, each in its own REANA workflow. Require all nested
+intervals, stable cell identities and zero windings. The history
+generator error must stay within $10^{-5}$ of the smallest box side.
+The reference interval width must stay below $10^{-13}$ in code
+units to resolve the finest error. Uniform primitives and volumes
+from the observed columns must agree within $10^{-10}$. Require
+terminal generator convergence order at least 1.8 on each halving,
+using the lower coarse error and the upper fine error. Acquire and
+read the first case before the remaining four start. This is the
+smooth uniform slab slice of SM-STAGE. The full three-dimensional
+trajectory and topology controls remain separate.
+[Native slab driver](../../crates/mhd-vector-pot/examples/m2c-midpoint-slab.rs) ·
+[Independent scalar reference](../../benchmarks/m2/motion/review_midpoint_slab.py)
+
+The original one-step pilot completed in 70.12 native seconds. Its
+independent review enclosed the generator endpoint error near
+$1.11417\times10^{-9}$ with a maximum reference interval width of
+$2.70\times10^{-15}$. The largest primitive and geometry-volume errors
+were $6.44\times10^{-15}$ and $2.60\times10^{-18}$. The first reviewer
+submission stopped before job creation because REANA interpreted a
+shell placeholder. A direct Python launch reviewed the same native
+trace. The host corrected its exit-receipt check before releasing
+the four finer cases. The full temporal order requires their outputs.
+[Actual pilot, failed launch and four independent refinement starts](../../tests/reference/m2c_oblique_wave/c02-midpoint-order-pilot-20261203/verification.json)
+
+All four finer cases finished one macro step and returned the
+`materialized event clouds` resource limit while certifying the next
+path. No temporal order was measured. Their last accepted positions
+still form a Cartesian product. Some cells in a column have different
+fluid-velocity words. The `--diagnose-motion` selection records
+the initial and frozen velocity words, private midpoint coordinates,
+volumes and centroid offsets before checking the next path.
+[Original four failures and accepted prefixes](../../tests/reference/m2c_oblique_wave/c02-midpoint-order-second-step-failures-20261203/verification.json)
+
+The instrumented two-step replay reproduced every original physical
+record. Within a second-step starting layer, the largest spread in
+the recorded frozen velocity was $6.94\times10^{-18}$. The separate
+REANA reader replayed the multiply and add rounding on all 20-bit
+clock nodes. It found 124 interior nodes where a starting layer
+split into different coordinate words. Both endpoints and all
+nodes of the finest regular 1,024-step grid kept each layer
+intact. The endpoint geometry and regular sample grid alone
+therefore miss these changes. The accepted-path coverage gate and
+the failed temporal verdict still apply.
+[Native velocity words and independent clock replay](../../tests/reference/m2c_oblique_wave/c02-midpoint-rounded-layers-20261203/verification.json)
+
+A separate audit used the original second-step position and velocity words.
+It verified that the rounded coordinate layers stay ordered without a seam
+crossing over the interval. At every unsplit clock node the point set is
+therefore the same Cartesian product topology with its original 81 face
+keys. The audit rebuilt the 124 split clouds with the all-pairs supported
+geometry used by the physical stage. All 124 rebuilt successfully.
+The continuous certificate requires 157 keys, including 76 additional
+ones. The rounded clouds expose only 16 of those 76, even when every key
+is allowed to use the whole clock instead of its certified component.
+The independent reader reproduced the exact list of split nodes. A
+separate moving product control retained all 81 continuous keys.
+Increasing the number of clouds searched cannot supply a witness for any
+of the 60 absent keys on this registered path and clock.
+[Native audit and independent tick comparison](../../tests/reference/m2c_oblique_wave/c02-midpoint-clock-coverage-20261203/verification.json)
+
+### Rounded endpoint motion comparator
+
+The opt-in `midpoint-rounded-endpoint-frozen-path-v1` evaluates the same
+MF1 predictor and centroid regularization. For each lifted coordinate it
+selects the original rounded macro endpoint and constructs a new chord
+to that endpoint:
+
+```text
+x1 = RN(x0 + RN(H ν))
+ν_chord H = x1 - x0              (exact dyadic equality)
+x_chord(s) = x0 + s H ν_chord    (0 ≤ s ≤ 1)
+```
+
+The new path differs from the predictor's line at fraction $s$ by
+$s[x_1-(x_0+H\nu)]$. The endpoint difference is bounded coordinatewise by
+the sum of the half-ulp bounds of the two rounding operations. A chord
+speed outside binary64, or a drift that fails to replay the rounded
+endpoint words and winding, rejects the step. The trial starts from the
+accepted geometry and rebuilds all rates and the kinetic certificate with
+the chord speed. Each continuous component still needs its
+own admissible clock witness and physical exchange. The original profile
+and its failed verdict retain their original definitions.
+
+First run the two-macro-step manufactured slab, which reaches the interval
+that exhausted the original witness search. The independent reader must
+verify the recorded predicted and chord velocities, exact endpoint and
+rounding bounds, all 81 product faces, the three physical schedules and
+the original positivity, uniform-state, volume and history limits. After
+that pilot, run the remaining 1, 4, 8 and 16 counts in separate REANA
+workflows. The original lower order bound of 1.8 on each adjacent halving
+applies to the full new ladder. This experiment targets the uniform slab
+with dyadic macro intervals. General coupled and moving-target validation
+are separate.
+
+The two-step pilot completed in 136.32 native seconds with 81 certified
+faces per macro step. Both steps integrated all 256, 512 and 1,024
+interval branches. The independent scalar reference bounded the final
+generator error near $2.77975\times10^{-10}$. The largest endpoint rounding
+perturbation was $2.40\times10^{-17}$, and the maximum uniform-primitive
+and geometry-volume errors were $3.11\times10^{-15}$ and
+$1.73\times10^{-18}$. The corrected review checked the original native
+trace after a reader variable error. The four remaining counts were
+released after the pilot review passed.
+[Two-step pilot, three controls and release evidence](../../tests/reference/m2c_oblique_wave/c02-midpoint-rounded-pilot-20261203/verification.json)
+
+All five registered refinements passed the independent uniform-slab
+review. All 31 macro steps kept 81 certified product faces and completed
+their three physical schedules. The lower convergence orders were
+2.00294, 2.00143, 2.00054 and 1.99958. The endpoint error bound fell
+from $1.11418\times10^{-9}$ to $4.33783\times10^{-12}$. Across the ladder
+the maximum primitive error was $6.44\times10^{-15}$, the maximum
+volume error was $2.61\times10^{-18}$ and the largest chord endpoint
+rounding perturbation was $2.66\times10^{-17}$. A separate REANA control
+changed one bit in a recorded chord speed and reached the exact endpoint
+rejection. This passes the registered uniform-slab temporal check for
+the rounded-endpoint profile. General state-dependent motion and the
+coupled moving-MHD gates remain open.
+[Complete refinement ladder and independent reader control](../../tests/reference/m2c_oblique_wave/c02-midpoint-rounded-ladder-20261203/verification.json)

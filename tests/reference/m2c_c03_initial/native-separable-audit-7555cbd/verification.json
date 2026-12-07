@@ -1,0 +1,153 @@
+{
+  "archive_inputs": {
+    "bytes": 1608783,
+    "sha256": "51869e27a5161d90dd221f634819383121ff355b9676ccee6d9310a55fad450a"
+  },
+  "base": "7555cbdca0d58a1525c616b2007f8d028e743d69",
+  "cases": [
+    {
+      "audit_sha256": "f198dc2df0ca4252e0e36d04b2f11c80dc0071276cae1005f3a48497a459f035",
+      "audited_exchanges": 12288,
+      "end_time": 0.0001220703125,
+      "endpoint_divergence_rms": [
+        2.9820634370044033e-05,
+        2.982063407570567e-05,
+        7.403970704978328e-05
+      ],
+      "endpoint_sha256": "002311b81cb9686266c8d118c84be12bba939cae3d1e62b8a694844ea471631e",
+      "fixture": "periodic-blast-v1",
+      "gas_exchange_error": 0.0,
+      "induction_exchange_error": 7.52318536937811e-38,
+      "initial_sha256": "e6918047bba96615ea9df5cb74a83a3d96b66c3d9079669ec7fef57434f8b9ae",
+      "initial_unchanged": true,
+      "maximum_relative_volume_change": 6.866606419109189e-05,
+      "minimum_stage_density": 0.9999296011321993,
+      "minimum_stage_pressure": 0.9997386084415752,
+      "n": 8,
+      "previous_two_motion_traces_unchanged": true,
+      "remap": {
+        "exact_volume_coverage": true,
+        "grid": {
+          "bytes": 34072,
+          "sha256": "97576bc1e810249d7aadce0c4c109e335ea59e8c1d6cb5b8889300f5300fdc3a"
+        },
+        "max_normalized_error": 2.4347020031062085e-21,
+        "summary": {
+          "bytes": 1113,
+          "sha256": "895d4196aad95be2ddd237eecdc843d9f83e6384919eeba886826741ab495c3d"
+        }
+      },
+      "same_ordinary_endpoint": true,
+      "same_serial_and_parallel_body": true,
+      "shared_faces_per_stage": 1536,
+      "stage_budget_error": 4.909374543105797e-21,
+      "stage_gcl_error": 5.329040025383002e-15,
+      "stage_mean_error": 1.6155871338926322e-23,
+      "stage_primitive_summary_error": 8.870180762863786e-17,
+      "steps": 4,
+      "threads": 2,
+      "volume_relative_error": 0.0
+    },
+    {
+      "audit_sha256": "72c124f5cbb0de05da9f32d115e9aa2f84028f0f5e4b7360cd525d894078d403",
+      "audited_exchanges": 12288,
+      "end_time": 0.001953125,
+      "endpoint_divergence_rms": [
+        0.001226832334217028,
+        0.001226203166960388,
+        0.0022602521583943154
+      ],
+      "endpoint_sha256": "8c95178603d4ae07340073cdd7c0134a7c4e9dbac7f29a41b70ee01bc8d8b4ec",
+      "fixture": "periodic-orszag-tang-v1",
+      "gas_exchange_error": 0.0,
+      "induction_exchange_error": 2.1335788441193613e-35,
+      "initial_sha256": "b89aa93c3e106c79dd95a449f9d536cee75920e80489c87576f756d16d0ca9ca",
+      "initial_unchanged": true,
+      "maximum_relative_volume_change": 0.0010990202863467857,
+      "minimum_stage_density": 0.22044248058368165,
+      "minimum_stage_pressure": 0.13323019573754155,
+      "n": 8,
+      "previous_two_motion_traces_unchanged": true,
+      "remap": {
+        "exact_volume_coverage": true,
+        "grid": {
+          "bytes": 39076,
+          "sha256": "e27b98dc38a212baca95d21dc272e07b7e3b4da35cfaa3596b51b14e4589bf36"
+        },
+        "max_normalized_error": 1.3328716117025223e-18,
+        "summary": {
+          "bytes": 1151,
+          "sha256": "b9ab7c40bb71de563c8a437cb5144d4eb3557faa04ac56d6c7ec305414e36a95"
+        }
+      },
+      "same_ordinary_endpoint": true,
+      "same_serial_and_parallel_body": true,
+      "shared_faces_per_stage": 1536,
+      "stage_budget_error": 2.034382986282797e-18,
+      "stage_gcl_error": 5.419522214960061e-20,
+      "stage_mean_error": 7.206368684182721e-18,
+      "stage_primitive_summary_error": 8.219336108448494e-17,
+      "steps": 4,
+      "threads": 2,
+      "volume_relative_error": 0.0
+    }
+  ],
+  "command_outcomes": {
+    "conservative_remaps": 0,
+    "corruption_controls": 0,
+    "example_release_build": 0,
+    "example_strict_clippy": 0,
+    "native_runs_and_audits": 0,
+    "workspace_format": 0
+  },
+  "compile_log": {
+    "bytes": 5839,
+    "sha256": "513b0c3efc555cfd4c35c41598f135652660e57d44b6846a4307d4189d2b146b"
+  },
+  "compiler": "Rust 1.85.1",
+  "corruption_controls": {
+    "changed_induction": {
+      "rejection": "geometry, exchange and conservation gates",
+      "returncode": 1
+    },
+    "changed_mass": {
+      "rejection": "geometry, exchange and conservation gates",
+      "returncode": 1
+    },
+    "duplicate_face": {
+      "rejection": "unique face with canonical owners and image",
+      "returncode": 1
+    }
+  },
+  "executable_sha256": "dd8e1b357a37da4f4f82ca0d403a3a1e94fef79fcd4c8edbd7a31399ada6a847",
+  "executed_on": "Newton Rocky Linux 9 login node",
+  "execution_log": {
+    "bytes": 192,
+    "sha256": "b022d84f9c6179727d412926620fc96c528bf6b85422ee40b0bc7ec49200dce1"
+  },
+  "physical_c03_acceptance": false,
+  "prior_evidence": {
+    "bytes": 1072538,
+    "sha256": "27fd8e7b8db097a9bbfb48a7a9a5a979a9fbac2596af89bcbae9b561c8187cac"
+  },
+  "retained": {
+    "evidence.tar.xz": {
+      "bytes": 4134544,
+      "sha256": "aa425df1ee37d43c2ec0b9526c4bdd1fc5dfc07c4654d85c5e5eb01d518a1489"
+    },
+    "runner.tar.gz": {
+      "bytes": 5720,
+      "sha256": "8f2c94fab1cbadba4fdca665ad895e3a82c30b001237952fbf1c0f41c1397d03"
+    }
+  },
+  "schema": "openmhd-c03-native-separable-face-audit-v1",
+  "scope": "Two short engineering evolutions on a certified deforming Cartesian product",
+  "tested_source_sha256": {
+    "benchmarks/m2/c03/review_c03_face_audit.py": "87acec46f9b1a056d3b77d956684a3bc7608aa70756ce2f026da025cde14ff22",
+    "crates/mhd-vector-pot/examples/m2c-c03-initial.rs": "e77dbcb2a5c0c4d4844dd19591047ca3cce03060b16d339f1d67645cdfc67912"
+  },
+  "verified_output_manifest": {
+    "bytes": 2380,
+    "sha256": "c50da6110d039cdd2a3bcae2e62811f91c0ca824009fbca3a14c991fc392cf6f"
+  }
+}

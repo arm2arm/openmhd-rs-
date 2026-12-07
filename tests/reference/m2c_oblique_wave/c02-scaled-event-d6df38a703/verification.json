@@ -1,0 +1,177 @@
+{
+  "archive": {
+    "bytes": 19929,
+    "members": {
+      "16-cubed-paired-faces/result.json": {
+        "bytes": 873,
+        "sha256": "fd9b778909ca8ddb9fe2d09d5710f1efdbaf42f61fd910c3b2c82c8039d5c7fb"
+      },
+      "16-cubed-paired-faces/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "16-cubed-paired-faces/stdout.gz": {
+        "bytes": 204,
+        "sha256": "38e57183055d72ab3716c876184f92e3269bcfdef4021d0f0be44d85b35c162c"
+      },
+      "algebraic-endpoints/result.json": {
+        "bytes": 879,
+        "sha256": "ccbc17ea42ddfcf65a846a5db9a3a4420b5c5ff61989533e9dc69ea5d68a6e03"
+      },
+      "algebraic-endpoints/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "algebraic-endpoints/stdout.gz": {
+        "bytes": 177,
+        "sha256": "d16753fe0764ff03b79df0eb16a5ae3525d9481bd9f336b63ef2691c84badddf"
+      },
+      "build/build-0.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "build/build-1.log": {
+        "bytes": 3538,
+        "sha256": "4406dfd3a3cbb25cf554b72da96032b1efbc8af2dcaf899d427c70876d8c9125"
+      },
+      "build/build-2.log": {
+        "bytes": 99361,
+        "sha256": "b36659fe36077f8909c0f7ec71c2f85003ef1293c61ae7c9458bfd89869486fe"
+      },
+      "build/build-3.log": {
+        "bytes": 99017,
+        "sha256": "db2d63c6641b94632479d33661338432541303d5e228f6ff4266f2d658a19d08"
+      },
+      "build/build.json": {
+        "bytes": 19193,
+        "sha256": "36b440b7e79617235cafb7ff91936fc76957b408d16bfba75902438470c73d91"
+      },
+      "periodic-self-images/result.json": {
+        "bytes": 902,
+        "sha256": "80bad0c3dd6a5261e162ccbc14e56efe3fec62889935654372bcc0bf28b853d3"
+      },
+      "periodic-self-images/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "periodic-self-images/stdout.gz": {
+        "bytes": 180,
+        "sha256": "58ce85ae3c0987b9481054683c288f5528485857d07a8c35199a3d94f0b2a452"
+      },
+      "weighted-flux-stage/result.json": {
+        "bytes": 828,
+        "sha256": "1a2be40ea80a630f4af39ddc4f2a8cf741b95b2e7d1c6eee358a4d9bc5062e80"
+      },
+      "weighted-flux-stage/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "weighted-flux-stage/stdout.gz": {
+        "bytes": 160,
+        "sha256": "9d53cc82a0e0de08028ed0bd5bf21d72237c0f1fc109f4f5f85f5f385986d980"
+      }
+    },
+    "sha256": "04dc12b2247affa12c9505d1a9de7cf3e69e6006ccc30cd67f86cbc3f4298879"
+  },
+  "build": "0862e755-efec-41aa-98c8-8bd51c478afa",
+  "commands": [
+    {
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "returncode": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "returncode": 0,
+      "sha256": "4406dfd3a3cbb25cf554b72da96032b1efbc8af2dcaf899d427c70876d8c9125"
+    },
+    {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "mhd-vector-pot",
+        "--features",
+        "moving-mesh/large-geometry-budget",
+        "--example",
+        "m2c-alfven",
+        "--message-format=json"
+      ],
+      "returncode": 0,
+      "sha256": "b36659fe36077f8909c0f7ec71c2f85003ef1293c61ae7c9458bfd89869486fe"
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "mhd-vector-pot",
+        "-p",
+        "moving-mesh",
+        "--lib",
+        "--test",
+        "m2c_coupled",
+        "--features",
+        "moving-mesh/large-geometry-budget",
+        "--no-run",
+        "--message-format=json"
+      ],
+      "returncode": 0,
+      "sha256": "db2d63c6641b94632479d33661338432541303d5e228f6ff4266f2d658a19d08"
+    }
+  ],
+  "schema": "openmhd-c02-scaled-event-evidence-v1",
+  "scope": "scaled indexed geometry and focused event controls",
+  "source": "d6df38a7038a650f9c4eefd181b7113ce8611a73",
+  "tests": {
+    "16-cubed-paired-faces": {
+      "binary": "8cf29995fb80de6e11b9ba1eb49ae5db3e13d5db1f1273bf354a84fb1c281b94",
+      "seconds": 114.87621338618919,
+      "selector": "three_d::oracle::indexed::motion::topology::tests::pairs_every_face_on_a_16_cubed_periodic_path",
+      "uuid": "e96f32de-7eb9-44cb-9ab0-9c10f6408e90"
+    },
+    "algebraic-endpoints": {
+      "binary": "8cf29995fb80de6e11b9ba1eb49ae5db3e13d5db1f1273bf354a84fb1c281b94",
+      "seconds": 0.08473754394799471,
+      "selector": "three_d::kinetic::contact::tests::topology_clock_places_a_compulsory_stage_and_breaks_an_exact_tie",
+      "uuid": "90ab843e-5242-490a-a723-6d3c1d6e9c77"
+    },
+    "periodic-self-images": {
+      "binary": "8cf29995fb80de6e11b9ba1eb49ae5db3e13d5db1f1273bf354a84fb1c281b94",
+      "seconds": 0.012177225900813937,
+      "selector": "three_d::oracle::indexed::motion::topology::tests::pairs_self_images_and_witnesses_the_rounded_wrapping_cloud",
+      "uuid": "9eb2aef6-3945-4238-84fd-ef3b09de4463"
+    },
+    "weighted-flux-stage": {
+      "binary": "e209db68d06b2f4c3f638b697bf4979f86e692e7af643477ba35541d5c5cea2a",
+      "seconds": 25.698439367930405,
+      "selector": "event::candidate_event_plan_reaches_a_weighted_stage_on_the_actual_branch",
+      "uuid": "c9868e48-9db8-4c23-8381-31f652c92f40"
+    }
+  },
+  "wave_binary": "754470d42b3c9a9f0fff243e7dce3602e19ea0df71f98ae9338ecc50640ea2d8",
+  "whole_C02": false
+}

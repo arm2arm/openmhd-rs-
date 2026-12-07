@@ -1,0 +1,62 @@
+{
+  "cfl_number": "0.125",
+  "comparison_resolution": [
+    8,
+    64
+  ],
+  "end_time": "1",
+  "fixture": "periodic-orszag-tang-v1",
+  "flux": "hlld",
+  "full_C03": false,
+  "initial_table": {
+    "bytes": 86376714,
+    "sha256": "5b3f7271aa5d1eeec7f413e099378d8dcf9b111f59ad6ea0c88464b6b9974be4"
+  },
+  "levels": [
+    64
+  ],
+  "native_seconds": 600,
+  "original_cfl_number": "0.25",
+  "original_input": {
+    "bytes": 462,
+    "sha256": "a71ad8713dee9b2bc98ea4e653697e7538e71a6bd3ffdf6dc1e09ede6736e5bf"
+  },
+  "original_receipt": {
+    "bytes": 16162,
+    "sha256": "bcfa44267766574bd6e5457391c0f54b976d9ede5fe8b632e60b55e388141b74"
+  },
+  "original_workflow": "3d417967-e013-4dd1-9f47-fa150a48da72",
+  "pass_conditions": {
+    "all_material_budget_residuals_at_most": 1e-10,
+    "native_minimum_pressure_strictly_above": 3.469446951953614e-18,
+    "pressure_l1_change_strictly_above": 0.0
+  },
+  "review_source": "d8f140088deee19394a97c0f863e91ce1319f1c3",
+  "schema": "openmhd-c03-ct-vortex-timestep-64-v1",
+  "workflow": {
+    "cycle_zero": {
+      "native": {
+        "cpu_threads": 1,
+        "memory": "6Gi",
+        "timeout_seconds": 300
+      },
+      "review": {
+        "cpu_threads": 1,
+        "memory": "6Gi",
+        "timeout_seconds": 300
+      }
+    },
+    "evolution": {
+      "native": {
+        "cpu_threads": 1,
+        "memory": "8Gi",
+        "timeout_seconds": 720
+      },
+      "review": {
+        "cpu_threads": 1,
+        "memory": "8Gi",
+        "timeout_seconds": 480
+      }
+    }
+  }
+}

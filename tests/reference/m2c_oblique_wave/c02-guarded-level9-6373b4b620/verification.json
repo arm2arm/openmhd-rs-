@@ -1,0 +1,74 @@
+{
+  "archive": {
+    "bytes": 12581,
+    "sha256": "3a3bcde38f348e8ad0403554eb7d63c85655d441e7bc28711294f2d0ac83f17d"
+  },
+  "full_C02": false,
+  "measured": {
+    "de_area_clock_bound": "0",
+    "de_area_time": "7475686655934886509344208495735679902551/26328072917139296674479506920917608079723773850137277813577744384",
+    "end_tick": 1048576,
+    "intervals": 701,
+    "max_relative_corrector_sweep": "6121807395465841/811590537012233111601152",
+    "max_relative_volume_error": 3.495657649575037e-15,
+    "max_scaled_cell_reconstruction_error": 1.5590791118007316e-16,
+    "max_scaled_face_exchange_error": 9.147096043726401e-22
+  },
+  "members": {
+    "independent/level9/plan.json": {
+      "bytes": 8987,
+      "sha256": "5483783af851856923f411e2649e4e5f2598dafa6e61bb241b6539d0c03559f0"
+    },
+    "independent/level9/stage/job.json": {
+      "bytes": 1388,
+      "sha256": "7cbbbe0b3ed2fad5424f45d63e3163624ea330921aa741f27ac5df9124b8f4fa"
+    },
+    "independent/level9/state/outputs/report.json": {
+      "bytes": 2754,
+      "sha256": "ae096c69872f595e5609bc2ccaa3547da5615b5a925a1d2439f6c5963cbd7d14"
+    },
+    "independent/level9/state/result.json": {
+      "bytes": 420,
+      "sha256": "8f75259f948d1c1e723893e67233646dc0b8a45369d8841fc850bc847439e132"
+    },
+    "independent/level9/state/terminal.json": {
+      "bytes": 201,
+      "sha256": "b7f134b416bcef3209ce9fcf163ef566abeded5e05b67eccc9d8ad2bdaff7a70"
+    },
+    "independent/verified.json": {
+      "bytes": 3398,
+      "sha256": "60017c47060f768f10a8ab72b0e227dc91d23aba75e990bb43466b978eccd106"
+    },
+    "physical/native.json": {
+      "bytes": 18319,
+      "sha256": "56cace837cb72210b77400f301db07a0618394d3770641469498bec40e2a2cab"
+    },
+    "physical/planned.json": {
+      "bytes": 7806,
+      "sha256": "a63327d606a978dbdb622df80ecc6575d67ab6dee88e98c24a009fe212949ab0"
+    },
+    "physical/state/outputs/result.json": {
+      "bytes": 16813,
+      "sha256": "2d093a71aa3d31c2643a102b1a2b6e237fb01cd8cf5f5cb3c2e698f8f4646044"
+    },
+    "physical/state/outputs/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "physical/state/result.json": {
+      "bytes": 548,
+      "sha256": "d3893822602b44c18390c15238c44cba13bc764ccbff5f512b970e54462f5fb1"
+    },
+    "physical/state/terminal.json": {
+      "bytes": 199,
+      "sha256": "c679e5f2ea35b766caf08c723c21c010ace0f36acb58372937d7ddd85fc5770f"
+    }
+  },
+  "native": "f1caaddc-0cfa-40da-9cb5-3d1e54127685",
+  "native_trace": {
+    "bytes": 49803551,
+    "sha256": "128f9e169d6bde87c075baaa883128ba5ef3f6b70a8cf0375147c83241c6e65f"
+  },
+  "reviewer": "7ab46047-3398-4dfa-9f91-13c65a26ed87",
+  "schema": "openmhd-c02-guarded-level9-measured-summary-v1"
+}

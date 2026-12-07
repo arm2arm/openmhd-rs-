@@ -1,0 +1,36 @@
+{
+  "files": {
+    "origin.json": {
+      "bytes": 350,
+      "sha256": "75c830eae91d3b865266a8bb016204972df7119c5c284be4f96dfdf8a28d35d2"
+    },
+    "period.json": {
+      "bytes": 3302,
+      "sha256": "80ecc8075740a035a1fb1b6d54524e16e9267545842ecf027cc87692b8637dd9"
+    },
+    "review.json": {
+      "bytes": 5746,
+      "sha256": "6752635383a0774c5e164e92597ad491ba2a0d06789e9001cb2d18b55eec3d52"
+    }
+  },
+  "matched_physical_review_from_524": true,
+  "native_job": "523",
+  "native_timing": {
+    "elapsed_seconds": 817.5748015900001,
+    "peak_rss_kib": 1133840,
+    "returncode": 0
+  },
+  "original_receipt_job": "524",
+  "resolution": 32,
+  "review_job": "536",
+  "schema": "m2c-c02-fourier-standing-32-independent-review-v1",
+  "transfer": {
+    "bytes": 10974377,
+    "sha256": "2477b9e42c6332b342362f09195b45401bfd9a22350b227ecddbf1bc74198b99"
+  },
+  "verified": {
+    "bytes": 470,
+    "sha256": "a97a4c1d59f9157d20b12ba0b0a7e50e55ede95ee38b0a0333604ba1d1b7ed33"
+  },
+  "whole_C02": false
+}

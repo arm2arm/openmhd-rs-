@@ -1,0 +1,173 @@
+{
+  "archive": {
+    "bytes": 805722,
+    "members": {
+      "standing/comparison/inputs.json": {
+        "bytes": 190545,
+        "sha256": "5fa3f9d750a64e601cba4f61536b7f8263c3fb584bee75d2c5fb21a5da395304"
+      },
+      "standing/comparison/job.json": {
+        "bytes": 3569,
+        "sha256": "3451ad2ef5cafb2d70317f52fe8282df0bd7083fc37526003988efe9cd619f39"
+      },
+      "standing/comparison/observed.json": {
+        "bytes": 19917,
+        "sha256": "7948ed2ed7199ce3d7aed789d550039e2449273a1cdf216a6a7acc292d80fea3"
+      },
+      "standing/comparison/outputs/comparison.json": {
+        "bytes": 18507,
+        "sha256": "85183c33daa66a0b3dea2152f6eefd64647d89ca7cd4449d34e449b882dded26"
+      },
+      "standing/comparison/plan.json": {
+        "bytes": 126621,
+        "sha256": "34c4c9ee14aa9c03ce1452762c669d47581ee0747ff5e0cd7e9ef04178885a26"
+      },
+      "standing/comparison/recovery-selection.json": {
+        "bytes": 562,
+        "sha256": "be5113abc387acd92e788feb9995900514ca66e8cd2f85a295c27a3b86b4b6cf"
+      },
+      "standing/comparison/result.json": {
+        "bytes": 427,
+        "sha256": "77b2d911240ec8386322553e5c422acfcc9c48f3daa33c1f8beb94891f157b29"
+      },
+      "standing/comparison/start.json": {
+        "bytes": 250,
+        "sha256": "e4f748401788f830077c485b375c85956ae81e700a4316eb605464aadaa4191d"
+      },
+      "standing/comparison/terminal.json": {
+        "bytes": 205,
+        "sha256": "f37d2df02af647e55312d3b77b68251d1438150e1934cf97a7d01d6fa1998453"
+      },
+      "standing/comparison/verified-start.json": {
+        "bytes": 333,
+        "sha256": "8fda2af503e6323c6a6395da48c72b189bd5157ba76dde03aa52e7969c6f70f3"
+      },
+      "standing/comparison/workflow.json": {
+        "bytes": 129423,
+        "sha256": "9b36516cf63cc142407be73c2f16cf2c269e55f377edce9fffe48dde30aadcbc"
+      },
+      "standing/inputs/coarse-captured.json": {
+        "bytes": 109303,
+        "sha256": "7f688cb45ed5bbe66fd0bb4a7c29eac7c0e7d964019c13b665b9c7f91ab839c6"
+      },
+      "standing/inputs/coarse-reviewed.json": {
+        "bytes": 395355,
+        "sha256": "a57cd25149e6b3b3d29fc1d20660a36feff86d30ef89360f2f8bce45464f4835"
+      },
+      "standing/inputs/fine-captured.json": {
+        "bytes": 214645,
+        "sha256": "a26ee13fd307a44d1b89c88e1a8fbf16fb1684fbe36cff15be9e166d3d817778"
+      },
+      "standing/inputs/fine-reviewed.json": {
+        "bytes": 786253,
+        "sha256": "579ca1cff1aebb613fb129ee512c059722fe787556ebed9372a62acfdca94d69"
+      },
+      "standing/inputs/first-window-release.json": {
+        "bytes": 4096,
+        "sha256": "b2cca83180376416329cc98f8922a359be9bb64c010461dc36908b1353316bc3"
+      },
+      "travelling/comparison/inputs.json": {
+        "bytes": 191804,
+        "sha256": "e19c8d18de222d1e01fdaa25a609c7e9fc6859db90bdefcf3fdd0edef84d324f"
+      },
+      "travelling/comparison/job.json": {
+        "bytes": 3571,
+        "sha256": "50181cd7ceb7f91f1871a7daf488dffcf49749aa28951a7c0f81dcba2b1424b1"
+      },
+      "travelling/comparison/observed.json": {
+        "bytes": 19919,
+        "sha256": "5159d3616aad769e3b48f69a360cd1c4c40d208a7e63db34be82a714e93f0702"
+      },
+      "travelling/comparison/outputs/comparison.json": {
+        "bytes": 18509,
+        "sha256": "d43501e2f1d197ed1334cf37a9ca841c0a0b32b878046287a4593dc48a52ad28"
+      },
+      "travelling/comparison/plan.json": {
+        "bytes": 127458,
+        "sha256": "af6fe3f19db9169a849eb3ea69fbdbf0da7f64614da9608583c57418a70b19c6"
+      },
+      "travelling/comparison/recovery-selection.json": {
+        "bytes": 562,
+        "sha256": "81204aac3c4e3cd9feb0f971d2bdae80e3e987e9124448468252fc51161071fb"
+      },
+      "travelling/comparison/result.json": {
+        "bytes": 427,
+        "sha256": "b384e6d9a8ac9c332878db8ed9362e700c11ddb33a66849d7b9b33eeb47f2467"
+      },
+      "travelling/comparison/start.json": {
+        "bytes": 250,
+        "sha256": "e0e847ea5a6318a755d504c015da455f433ab727a93cd52447bc6274a908e53e"
+      },
+      "travelling/comparison/terminal.json": {
+        "bytes": 205,
+        "sha256": "df2a829fe05e1ccb9e458eeb1f50a355fc15cc38ce3d5105e7e4b0cba3afff28"
+      },
+      "travelling/comparison/verified-start.json": {
+        "bytes": 333,
+        "sha256": "a448b89457fc8b6f8f7cf796b69a9eb9c9d159e7183608d520dfe708da544ea3"
+      },
+      "travelling/comparison/workflow.json": {
+        "bytes": 130278,
+        "sha256": "d88f2fe7078e894481b56d6f69f3bcaa3f5dec4b8b179f50f30ca71686bfb5e2"
+      },
+      "travelling/inputs/coarse-captured.json": {
+        "bytes": 110078,
+        "sha256": "ede2db0c1c74a19e91a1cc86f68f40a329cadd2a74f28e838bc9803e31af7a9f"
+      },
+      "travelling/inputs/coarse-reviewed.json": {
+        "bytes": 395166,
+        "sha256": "e51321328a3845d2e9dd41185402afe20e9388e2969d3012648b4f9ca1b1f785"
+      },
+      "travelling/inputs/fine-captured.json": {
+        "bytes": 216343,
+        "sha256": "661423894510869242c65a9ee22eea2505547c782df1862344e6544f19f1ab0a"
+      },
+      "travelling/inputs/fine-reviewed.json": {
+        "bytes": 786281,
+        "sha256": "a4c5fc970ff637945220ea3ec96b86215067136c3219a04b7a91542ddfbda09d"
+      },
+      "travelling/inputs/first-window-release.json": {
+        "bytes": 4108,
+        "sha256": "ecfad825fc941db6f803c3695c1c12101b9fa7b11f927d8f3cb86bd01b5fc799"
+      }
+    },
+    "sha256": "cb23b21d04ac99f145f06ef2372d1aa043dd1652484466ed83df46eebcb2d00a"
+  },
+  "comparisons": {
+    "standing": {
+      "face_bins": 1611726,
+      "intervals": [
+        256,
+        512
+      ],
+      "levels": [
+        8,
+        9
+      ],
+      "max_scaled_absolute_net_with_clock_upper": 2.552695704769453e-06,
+      "max_scaled_field_vector_difference": 1.5651319452479354e-07,
+      "max_scaled_gas_cell_difference": 2.0467825042245756e-06,
+      "passed": true,
+      "workflow": "eceae97f-d91d-4bea-9a4f-b2cd00f12b13"
+    },
+    "travelling": {
+      "face_bins": 1611726,
+      "intervals": [
+        256,
+        512
+      ],
+      "levels": [
+        8,
+        9
+      ],
+      "max_scaled_absolute_net_with_clock_upper": 3.434158627408924e-06,
+      "max_scaled_field_vector_difference": 1.4353092068466151e-07,
+      "max_scaled_gas_cell_difference": 1.7020300047572675e-06,
+      "passed": true,
+      "workflow": "d404e27a-48fa-422b-8ec9-5140479a667c"
+    }
+  },
+  "scope": "The first standing and travelling deforming checkpoint windows",
+  "threshold": "1/10000",
+  "whole_C02": false
+}

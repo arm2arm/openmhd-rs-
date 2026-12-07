@@ -1,0 +1,79 @@
+{
+  "result": {
+    "B_L1_over_amplitude": [
+      0.6908734243460192,
+      0.1826753903641573,
+      0.03767226288744313,
+      0.021022838730207227
+    ],
+    "binary": "21f0ae1e47320da06bd50ed41f56be7c265a9d2cb82764ab44710ddfabd65fb2",
+    "cap_per_axis": 16,
+    "checks": {
+      "all_cases": true,
+      "finest_relative_error": false,
+      "finest_three_order": false
+    },
+    "face_reconstruction": "compact-cell-averages-residual-correction-v1",
+    "finest_three_order": 1.559626447242878,
+    "mesh": "regular",
+    "motion": "fixed",
+    "native_builds": [
+      "60a2b574-5eb3-4c89-9afb-6106b0ec87d8",
+      "60a2b574-5eb3-4c89-9afb-6106b0ec87d8",
+      "60a2b574-5eb3-4c89-9afb-6106b0ec87d8",
+      "60a2b574-5eb3-4c89-9afb-6106b0ec87d8"
+    ],
+    "passed": false,
+    "resolutions": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "schema": "m2c-full-period-wave-ladder-v1",
+    "slope_standard_error": 0.4145843987249582,
+    "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+    "wave": "standing",
+    "workflows": [
+      "43bbe0bf-861f-4418-bdd0-5e9694154fad",
+      "0795e458-340a-4826-bb98-1859eb3a1e72",
+      "9f8ac712-bd64-4781-9fef-3eff5077e4d1",
+      "1f6eaa33-9de2-4fb9-af21-1ce97dbf9e09"
+    ]
+  },
+  "retained_files": {
+    "inputs.json": {
+      "bytes": 3265,
+      "sha256": "24fbf2ddb345f63b63def04751fd2243fb9510a0c398713830cf4f883210d70b"
+    },
+    "ladder.json": {
+      "bytes": 1144,
+      "sha256": "89798f30ff3a6f5a48a773612306b20837c37122d2f386f20d68a63282982f62"
+    },
+    "terminal.json": {
+      "bytes": 221,
+      "sha256": "c924778c62aa3490abb930f0f2811698601d99af5ae03dd3c92acf2bc4baa2be"
+    },
+    "verified-start.json": {
+      "bytes": 340,
+      "sha256": "7935d35e3ce4ff5222d2aff31a9d0e46bfe88ba46e85bf769fda0e87ae2c07cb"
+    },
+    "workflow.json": {
+      "bytes": 430,
+      "sha256": "522da5d15642e728ea956a326ffb122516b36adfca4a5288acd92f57348168e4"
+    }
+  },
+  "whole_C02": false,
+  "workflow": {
+    "inputs": "24fbf2ddb345f63b63def04751fd2243fb9510a0c398713830cf4f883210d70b",
+    "outputs": {
+      "ladder.json": {
+        "bytes": 1144,
+        "sha256": "89798f30ff3a6f5a48a773612306b20837c37122d2f386f20d68a63282982f62"
+      }
+    },
+    "spec": "cdcaad547f5700109dec5ef30536b192a213cb901ed5564446f44f98c5878793",
+    "uuid": "f11fbfd6-b1ba-4d13-88ef-92a33fd66bdf",
+    "workflow": "openmhd-c02-residual-standing-order-2631b68a4c0b.1"
+  }
+}

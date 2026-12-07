@@ -1,0 +1,53 @@
+{
+  "base": "737c68cb116f9a4a5b0de5356b3825aa481d6831",
+  "build_archive": {
+    "bytes": 651165,
+    "sha256": "96ade0dfdfaf7ea0938f459a7e8fccdb942779ab45f5154869ebab062d384def"
+  },
+  "build_features": [
+    "moving-mesh/large-geometry-budget"
+  ],
+  "capacity": {
+    "indexed": 262144,
+    "product": 262144
+  },
+  "command_outcomes": {
+    "example_release_build": 0,
+    "example_strict_clippy": 0,
+    "geometry_limits": 0,
+    "workspace_format": 0
+  },
+  "compile_log": {
+    "bytes": 6278,
+    "sha256": "ef0d032e2f84dc2f6c141637d8c85199c4accf94b1fad6d98289e9ec1a75872b"
+  },
+  "compiler": "Rust 1.85.1",
+  "original": {
+    "accepted_steps": 0,
+    "evidence": {
+      "bytes": 2389,
+      "sha256": "56e7126ac952f434f0bdda60fb351b1ca3b95706142d2fd2d3561b3c0d2a183c"
+    },
+    "job_id": "495",
+    "limit": 32768,
+    "requested_cells": 262144,
+    "returncode": 1,
+    "stderr": {
+      "bytes": 142,
+      "sha256": "a24cacf41dbbbf0690c51cf7d0171185665afa378c464443611f26c3dd7571ec"
+    },
+    "timing": {
+      "bytes": 89,
+      "sha256": "461eb4059bada328a5d3bbe4255c07224428e9f4029051b72df5a083b4306607"
+    }
+  },
+  "program": {
+    "bytes": 6431456,
+    "sha256": "fb142be2592da37a2ebc2921b1b77c2cb3fd57319da880b584fc34d48894532e"
+  },
+  "schema": "openmhd-c02-fourier-large-geometry-build-v1",
+  "tested_source": {
+    "crates/mhd-vector-pot/examples/m2c-alfven.rs": "04e49c3d5e09869640c4698bec0bab8a70d8168ae3f62e95bb9c7e4d08bdcc5f"
+  },
+  "whole_C02": false
+}

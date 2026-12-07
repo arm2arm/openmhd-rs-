@@ -1,0 +1,13 @@
+{
+  "archive": {
+    "bytes": 4316233,
+    "sha256": "613b7b23a6a190ba424998e71d15d1ecc3c1b4cb04daa97788ab64081983bef6"
+  },
+  "license": {
+    "bytes": 1519,
+    "sha256": "31194975612df51ccb646ed5d43d3eeb5f7996e8a1725b409fb3e34f93059d32"
+  },
+  "members": 764,
+  "revision": "209a9258ee158d1965557f1a5c4193101b704dd9",
+  "url": "https://codeload.github.com/PrincetonUniversity/athena/tar.gz/209a9258ee158d1965557f1a5c4193101b704dd9"
+}

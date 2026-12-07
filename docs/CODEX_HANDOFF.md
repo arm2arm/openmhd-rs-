@@ -2,6 +2,20 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## M2c checkpoint (2026-12-07, consolidated C02 branch and gate status)
+
+The C02 branch `arm2arm/m2c-c02-certified-advance` now contains the
+averaged-screen work from `arm2arm/m2c-scaled-screen`, the C03 pilot from
+`arm2arm/m2c-c03-coupled-pilot` and current `main`. The B01 branch
+`arm2arm/m2c-b01-deforming` stays separate because its solver files conflict
+with the C02 branch. Six of the twelve C02 families have passing ladders with
+three different named reconstructions, so C02 has no qualified configuration
+yet. The rigid jittered $64^3$ full periods run on Newton as self-submitting
+segment chains (jobs 1428 and 1431 onward). The B01 deforming controller has
+reached windows 29 and 30. Choosing one C02 configuration and the deforming
+resolution set need owner decisions.
+[Gate status and what is left](galaxy/M2C_GATE_STATUS.md)
+
 ## M2c checkpoint (2026-12-04, scoped C01 qualification)
 
 The registered periodic uniform-state suite passed six smooth trajectories,
@@ -12,6 +26,97 @@ measured a maximum normalized uniform-state drift of $2.97\times10^{-15}$
 and a maximum relative swept-volume residual of $3.57\times10^{-15}$.
 The C02 full-period wave and deforming-mesh convergence gates remain open.
 [C01 scope and evidence](galaxy/M2C_C01_STAGE_REVIEW.md#scoped-c01-qualification).
+
+## M2c checkpoint (2026-12-03, coupled 3D waves)
+
+The regular and jittered 16³ first intervals passed independent geometry,
+positivity, mean-field and conservation checks. The fixed and rigid 8³
+wave comparison completed all 16 registered boost pairs. At 8³, the
+standing and travelling deforming waves completed the 512- and
+1,024-step refinements of their first checkpointed window. Both
+256-to-512-step comparisons passed. Both original 1,024-step reviews
+passed all 3,036 compulsory witnesses. The read-only collector recovered
+each compact record on its original workflow. Both 512-to-1,024-step
+comparisons passed. The largest scaled signed flux difference, including
+the clock bound, was $2.714\times10^{-6}$ against the $10^{-4}$ limit.
+Both coarse second windows independently passed all 258 intervals and
+3,099 compulsory face samples. Both 514-interval refinements also passed
+their independent reviews, and both 1,026-interval runs completed from the
+reviewed starting checkpoints. The 1,026-interval reviews and the adjacent
+refinement comparisons must pass before the third window can start.
+[First refinement and provenance](../tests/reference/m2c_oblique_wave/c02-deforming-first-window-256-512-20261203/verification.json) · [Second refinement and continuation inputs](../tests/reference/m2c_oblique_wave/c02-deforming-first-window-512-1024-20261203/verification.json) · [Second-window reviews and refined releases](../tests/reference/m2c_oblique_wave/c02-deforming-second-window-coarse-20261203/verification.json) · [Both independently reviewed 514-interval trajectories](../tests/reference/m2c_oblique_wave/c02-deforming-second-window-514-20261203/verification.json)
+
+The original compact regular fixed travelling ladder at cap $T/(16N)$ passed its
+finest-three order at 2.243 and missed the 2% finest-field error gate.
+The 64³ endpoint error was 2.254% with zero recorded mean-field drift.
+[Retained ladder decision](../tests/reference/m2c_oblique_wave/c02-fixed-travelling-four-resolutions-20261203/verification.json)
+
+The finest harmonic fit measured a phase lag of 0.020835 radians.
+The blended face-gradient trial reduced the initial phase-rate
+error on 16³, then increased the full-period error from 50.51% to
+64.62% from the same initial conditions.
+[Measured initial rates and complete periods](../benchmarks/m2/alfven/README.md#blended-gradients-for-the-fixed-travelling-wave)
+
+The wide-mean and compact-jump reconstruction reduced the initial phase
+rate error from 2.20483 to 0.75649 on the same initial cells. Its initial
+amplitude rate stayed near −1.65. The complete period increased the
+magnetic error from 50.51% to 62.94% and therefore missed its screen for
+finer runs. Both the magnetic and velocity harmonics lagged further.
+[Face-pair comparison and archived results](../benchmarks/m2/alfven/README.md#wide-face-mean-with-a-compact-jump)
+
+Both fixed-wave phase replays reproduce the ordinary trajectories byte for
+byte. On the compact trajectory the sampled realized phase error is
+−0.31506 radians and the finite-volume target contributes −0.06631 radians.
+The remaining −0.24875 radians motivates a separate residual-correction
+comparison. [Complete replays and phase budget](../benchmarks/m2/alfven/README.md#phase-through-the-fixed-travelling-period)
+
+A second application of the screened solve to the remaining target defect
+passed the fixed $16^3$ full-period screen. Magnetic error fell from 50.51%
+to 49.12%, and phase lag fell from 0.319 to 0.203 radians. The same build
+passed the three native controls, including checkpoint replay. The
+independently reviewed fixed travelling $32^3$ error fell from 9.52% to
+8.55%, and phase lag fell from 0.05747 to 0.02486 radians. The independent
+$64^3$ review measured 1.658% magnetic error after 1,025 steps. The regular
+fixed travelling ladder passed at cap $T/(16N)$ with order 2.444. Broader
+C02 accuracy and conservation gates still precede the long coupled C03
+blast and vortex. [Four-resolution measurement and decision](../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/regular-fixed-travelling-ladder/verification.json) · [Independent $32^3$ harmonic fit](../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/ladder-n32/verification.json)
+
+The same binary passed independent physical reviews for 14 $8^3$ and
+12 $16^3$ endpoints, including fixed jittered standing and travelling waves
+at both caps and both $8^3$ rigid jittered waves at the lower cap. On regular
+$32^3$ meshes the fixed standing and rigid
+travelling waves passed independent physical review and measured 3.77%
+and 12.32% magnetic errors. The residual-correction standing-wave
+calibration projected 8 hours 7 minutes for $64^3$ and released the
+registered 12-hour case on the same binary as its three coarser runs.
+[Wave matrix and provenance](../benchmarks/m2/alfven/README.md#coarse-fixed-and-rigid-wave-matrix) · [Standing-wave timing and release](../tests/reference/m2c_oblique_wave/c02-residual-standing-calibration-20261203/verification.json)
+
+The midpoint-frozen trajectory uses a private predictor and a shared
+affine path for the three physical refinements. Six REANA controls
+passed for the law, private prediction, rollback, stationary output,
+restart and certified event trial. State-dependent convergence and the
+full moving C03 benchmarks have separate physical gates. A manufactured
+27-cell slab committed the reviewed finest branch and preserved the
+uniform MHD state to $6.44\times10^{-15}$. Sharing immutable endpoint
+geometries removed 768 duplicate builds on the nested 1,792-step control
+without changing the checkpoint or flux words in the independent replay.
+[Midpoint controls and C03 reference](../benchmarks/m2/c03/README.md#state-dependent-mesh-motion)
+
+The four finer slab cases reached the limit on materialized clouds on
+their second macro step. The motion replay kept the original accepted
+prefix. The independent clock reader found 124 interior nodes where
+binary64 rounding splits a starting layer even though both endpoints
+and the regular grid keep the layers intact.
+[Midpoint temporal control and failure evidence](galaxy/MIDPOINT_FROZEN_MESH_MOTION_SPEC.md#6-uniform-slab-temporal-control)
+
+An exhaustive clock audit found 60 continuous face keys with no rounded
+geometry witness. The distinct rounded-endpoint midpoint path passed all
+five independently reviewed uniform-slab refinements. The minimum lower
+order was 1.99958 and the finest generator error was bounded by
+$4.33783\times10^{-12}$. This closes the uniform slab slice of the
+temporal validation. General state-dependent motion and coupled wave
+accuracy remain open, and the original slab verdict is recorded.
+[Audit, comparator and results](galaxy/MIDPOINT_FROZEN_MESH_MOTION_SPEC.md#rounded-endpoint-motion-comparator)
 
 ## M2c checkpoint (2026-12-02, scoped F02 qualification)
 

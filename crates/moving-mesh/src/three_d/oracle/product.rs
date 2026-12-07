@@ -4,6 +4,11 @@
 use super::*;
 use std::array;
 
+mod departure;
+pub use departure::{
+    CartesianDeparture3, CubicCartesianDeparture3, DepartureSide3, OrientedFaceMomentRate3,
+};
+
 #[derive(Clone, Copy)]
 struct Interval {
     lo: f64,
@@ -33,7 +38,7 @@ fn intervals(planes: &[f64], width: f64) -> Result<Vec<Interval>> {
         if gap.sign() <= 0 {
             return Err(GeometryError3::InvalidTopology("nonpositive periodic gap"));
         }
-        forward.push(gap.half().ratio(&D::one())?);
+        forward.push(gap.half().rounded_binary64()?);
     }
     Ok((0..planes.len())
         .map(|i| Interval {
@@ -202,6 +207,7 @@ impl Product {
                 plane_distance: center[axis].abs(),
                 polygon,
                 covariance,
+                local_fan: None,
             },
             support,
         ))
@@ -266,10 +272,7 @@ impl HalfSpaceOracle3 {
                     chart_translation: f.normal.map(|n| -n * (2. * f.plane_distance)),
                 });
             faces.push(f);
-            support.push(FaceSupport3 {
-                planes: active,
-                centered_vertices: None,
-            });
+            support.push(FaceSupport3 { planes: active });
         }
         let length = domain.width.into_iter().fold(0.0, f64::max);
         let geometry = publish_geometry(domain, cells, faces, length, GeometryQuality3::default())?;
@@ -278,5 +281,75 @@ impl HalfSpaceOracle3 {
             support,
             cartesian_product: true,
         }))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::three_d::{advance::drift, sweeps::SharedSweeps3};
+    use galaxy_types::EntityId;
+    use std::collections::BTreeMap;
+
+    #[test]
+    fn rounded_product_gaps_close_the_original_32_cubed_rigid_stop() {
+        crate::parallel::with_threads(2, || {
+            let domain = Domain3 {
+                anchor: [0.; 3],
+                width: [1.; 3],
+                boundary: Boundary3::Periodic,
+            };
+            const N: usize = 32;
+            // Both retained failures have this same cap word at each of
+            // their first 154 accepted intervals.
+            let dt = f64::from_bits(0x3f41_1ace_e560_242a);
+            let speed = [2., -1., 0.5];
+            let site = |id, position, winding| Generator3 {
+                id: CellId::new(EntityId::new(73, id as u64)),
+                position,
+                winding,
+            };
+            let mut planes: Vec<_> = (0..N)
+                .map(|i| site(i, [(i as f64 + 0.5) / N as f64; 3], Image3::ZERO))
+                .collect();
+            // Drift one representative of each original plane with the
+            // production operation before expanding the product addresses.
+            for _ in 0..154 {
+                for plane in &mut planes {
+                    *plane = drift(domain, *plane, speed, dt).unwrap();
+                }
+            }
+            let old_sites: Vec<_> = (0..N.pow(3))
+                .map(|i| {
+                    let index = [i / (N * N), (i / N) % N, i % N];
+                    site(
+                        i,
+                        array::from_fn(|a| planes[index[a]].position[a]),
+                        Image3(array::from_fn(|a| planes[index[a]].winding.0[a])),
+                    )
+                })
+                .collect();
+            let velocity = BTreeMap::from_iter(old_sites.iter().map(|g| (g.id, speed)));
+            let old = HalfSpaceOracle3::try_supported_product(domain, &old_sites)
+                .unwrap()
+                .unwrap();
+            let start = old.geometry();
+            let new_sites = generator_endpoints3(start, &velocity, dt).unwrap();
+            let new = HalfSpaceOracle3::try_supported_product(domain, &new_sites)
+                .unwrap()
+                .unwrap();
+            let end = new.geometry();
+            let before = prescribed_motion_rates3(start, &velocity, [0.; 3]).unwrap();
+            let after = prescribed_motion_rates3(end, &velocity, [0.; 3]).unwrap();
+            let euler = SharedSweeps3::euler(start, &before, end, dt).unwrap();
+            let heun = SharedSweeps3::heun(start, &before, end, &after, dt).unwrap();
+            assert!(euler.max_corrected_relative_defect <= 1e-12);
+            assert!(heun.max_corrected_relative_defect <= 1e-12);
+            println!(
+                "rigid product GCL Euler {:.17e}, Heun {:.17e}",
+                euler.max_corrected_relative_defect, heun.max_corrected_relative_defect
+            );
+        })
+        .unwrap();
     }
 }

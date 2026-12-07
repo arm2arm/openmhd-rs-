@@ -1,0 +1,260 @@
+{
+  "archive": {
+    "bytes": 3239287,
+    "manifest": {
+      "bytes": 8166,
+      "sha256": "de1f8c609738d0b9367895efb72da4cc36c6900dc7c096b5bf93562b46543a47"
+    },
+    "name": "verified-calibration-and-gates.tar.gz",
+    "results_path": "results/newton_slurm_20261204/c02-rigid-rest32-checkpoint-calibration-20261206",
+    "sha256": "2b72594ff211bf68e19c07ec542fec047996aa7e3d3533c8b260ef583b9daebd"
+  },
+  "calibration": {
+    "accepted_steps": 2,
+    "case": {
+      "args": [
+        "--rigid-rest-frame",
+        "evolve-compact-cell-averages-projected-initial-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "512"
+      ],
+      "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+      "cap_count": 512,
+      "catalog_receipt_sha256": "7b000979dba7c4be9b0d21014adc9f4508a7005c0f96ad062242e6aa82dc528a",
+      "catalog_sha256": "35e8891c368709477f04d13a3adf1a245b344b0e2cd3401fa0e98f88bd61caf5",
+      "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+      "frame": "rigid-mesh-rest-v1",
+      "memory": "16Gi",
+      "mesh": "jitter",
+      "motion": "rigid",
+      "n": 32,
+      "program": "m2c-alfven",
+      "seconds": 14400,
+      "source": "63e37d09949c5c2dc9911b7e813c93063db74adc",
+      "threads": 4,
+      "wave": "standing"
+    },
+    "checks": {
+      "face_coverage": true,
+      "gas_budget": true,
+      "gcl": true,
+      "mean_field": true,
+      "positive": true,
+      "projection": true
+    },
+    "full_period_complete": false,
+    "initial_B_L1_over_amplitude": 0.003445042334372477,
+    "initial_seconds": 349.585002318,
+    "marker": {
+      "digest": "8ce9493694dde69f2693ce98634d05252ea0c98a4ac260668caf9769a27da063",
+      "finished": false,
+      "first": 0,
+      "last": 2,
+      "parent": "-",
+      "size": 5243456,
+      "time": 0.0010439892262204078
+    },
+    "minimum_density": 0.9999230512950782,
+    "minimum_pressure": 0.0996416627717706,
+    "native": {
+      "bytes": 688,
+      "sha256": "ea40c170e08fa8c7ef95a7d69258240d66a36427c769cda4f9157a0759669430"
+    },
+    "native_job": "769",
+    "native_seconds": 625.5847863719973,
+    "passed": true,
+    "review_job": "770",
+    "schema": "m2c-slurm-rigid-rest-calibration-v1",
+    "stage_extrema": {
+      "face_fallbacks": 0,
+      "gas_budget": 1.1023138775649899e-14,
+      "gcl": 0.0,
+      "mean_field": 3.665584221280047e-15,
+      "solve_residual": 1.011430046706689e-11
+    },
+    "step_seconds": [
+      {
+        "heun": 135.204813812,
+        "operators": 7.8e-08,
+        "path": 0.005414493,
+        "tessellation": 3.14e-07
+      },
+      {
+        "heun": 135.283931671,
+        "operators": 7.9e-08,
+        "path": 0.003568877,
+        "tessellation": 2.69e-07
+      }
+    ],
+    "trace": {
+      "bytes": 206470140,
+      "counts": {
+        "CELL": 32768,
+        "END_SNAPSHOT": 1,
+        "FACE_RECONSTRUCTION": 2,
+        "POLYGON": 517700,
+        "SNAPSHOT": 1,
+        "STAGE": 4,
+        "m2c-oblique-alfven-compact-cell-averages-projected-initial-v1-rigid-mesh-rest-v1": 1
+      },
+      "sha256": "3ccd863fd7900292f6d82fab547648dbb8a954b9cdc3f8cd8d4af55d53eb52d4"
+    }
+  },
+  "continuation_inputs": {
+    "manifest": {
+      "bytes": 242,
+      "sha256": "b3140999d1c80087ec8a6cff7ad72bf61a9216728b5d959e22f1f5a8fdd7ade6"
+    },
+    "results_path": "results/newton_slurm_20261204/c02-rigid-rest32-checkpoint-period-20261206"
+  },
+  "controller": {
+    "depends": [
+      "760",
+      "770"
+    ],
+    "job": "771",
+    "launcher": {
+      "bytes": 531,
+      "sha256": "05d4d0f4d6d78cd2f1f39e175386a1f292db7682ccde917c4a6be082fae91536"
+    },
+    "role": "seed",
+    "segment": 0
+  },
+  "controller_inputs": {
+    "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+    "calibration": {
+      "controls": {
+        "projected": {
+          "job": "762",
+          "review": {
+            "bytes": 11315,
+            "sha256": "c3230a7ecfa553f4f8f68de33022c4cc3af4e6a2ab639d43f07f99545504acc4"
+          }
+        },
+        "sampled": {
+          "job": "763",
+          "review": {
+            "bytes": 11349,
+            "sha256": "0f7f8e65a6dbb41bfa159f307794a6e47d851a795a5f9ee7294fc783958a64de"
+          }
+        }
+      },
+      "inputs": {
+        "bytes": 391,
+        "sha256": "7b249245fcbf97b552efdd4ef2592c6e9eedae6cf780d37111f2c9ef3c5516a9"
+      },
+      "job": "769",
+      "review_job": "770",
+      "source": "63e37d09949c5c2dc9911b7e813c93063db74adc"
+    },
+    "case_manifest": {
+      "bytes": 391,
+      "sha256": "7b249245fcbf97b552efdd4ef2592c6e9eedae6cf780d37111f2c9ef3c5516a9"
+    },
+    "finer_dispatch": {
+      "bytes": 678,
+      "sha256": "46399ecd099cf017021a6b789b41a40ed9515acb9c632cb907956644b685ec94"
+    },
+    "source": "63e37d09949c5c2dc9911b7e813c93063db74adc"
+  },
+  "files": {
+    "c02-newton-chain-reader-controls-20261206/dispatch.json": {
+      "bytes": 193,
+      "sha256": "5a2e9924b5188562192d61f2e1f049c92440080bb6797ac094a6307f89285697"
+    },
+    "c02-newton-chain-reader-controls-20261206/slurm-772.err": {
+      "bytes": 103,
+      "sha256": "533131dad8973c589ae697ab1dd346cc55caa134cd1e536cedf26f1b057c0f1f"
+    },
+    "c02-newton-chain-reader-controls-20261206/slurm-772.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "c02-newton-chain-reader-controls-20261206/source.txt": {
+      "bytes": 41,
+      "sha256": "7a826b3302831d0bd196299c63fda69a7fc25381fcab291d2eb48d40e09f554f"
+    },
+    "c02-newton-chain-reader-controls-20261206/stage.sha256": {
+      "bytes": 508,
+      "sha256": "65e6d6f5a52ca126c7bd934a82df6cdeb9bb4debc733b6f95ec4aacce57463b6"
+    },
+    "c02-rigid-rest32-checkpoint-calibration-20261206/case.json": {
+      "bytes": 758,
+      "sha256": "59c084161d03eea69ee3f2868615f742e9e1b49251578210555832a8eda7b555"
+    },
+    "c02-rigid-rest32-checkpoint-calibration-20261206/checkpoint.bin": {
+      "bytes": 5243456,
+      "sha256": "8ce9493694dde69f2693ce98634d05252ea0c98a4ac260668caf9769a27da063"
+    },
+    "c02-rigid-rest32-checkpoint-calibration-20261206/dispatch.json": {
+      "bytes": 596,
+      "sha256": "cf221b4f654915eba5f72c39a2cd59c141198e4f43bdd8d858ab85086fb86d11"
+    },
+    "c02-rigid-rest32-checkpoint-calibration-20261206/inputs.sha256": {
+      "bytes": 391,
+      "sha256": "7b249245fcbf97b552efdd4ef2592c6e9eedae6cf780d37111f2c9ef3c5516a9"
+    },
+    "c02-rigid-rest32-checkpoint-calibration-20261206/native.json": {
+      "bytes": 688,
+      "sha256": "ea40c170e08fa8c7ef95a7d69258240d66a36427c769cda4f9157a0759669430"
+    },
+    "c02-rigid-rest32-checkpoint-calibration-20261206/plan.json": {
+      "bytes": 784,
+      "sha256": "492f3d2de3b33dd1491bdbb94f8b07907a3fc167180cf068aba0c7f378683744"
+    },
+    "c02-rigid-rest32-checkpoint-calibration-20261206/slurm-769.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "c02-rigid-rest32-checkpoint-calibration-20261206/slurm-769.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "c02-rigid-rest32-checkpoint-calibration-20261206/slurm-770.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "c02-rigid-rest32-checkpoint-calibration-20261206/slurm-770.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "c02-rigid-rest32-checkpoint-calibration-20261206/stderr.txt": {
+      "bytes": 309,
+      "sha256": "cc5887fe78349df7bcbaee2458555f72995bd25da6a62131375945af3a6622e5"
+    },
+    "c02-rigid-rest32-checkpoint-calibration-20261206/verification.json": {
+      "bytes": 2561,
+      "sha256": "69e14a22575050ea14be028b83e2507b43fdd7ab73a0eb1ada43eae981a67ccd"
+    },
+    "c02-rigid-rest32-checkpoint-period-20261206/admission/dispatch.json": {
+      "bytes": 214,
+      "sha256": "a72252a475586fe63ff154d56c5a840e2a64c615a3cbd5d0af2c82d1a849c279"
+    },
+    "c02-rigid-rest32-checkpoint-period-20261206/admission/source.json": {
+      "bytes": 1052,
+      "sha256": "f1fd6933e5381a1ed8cfb274602e5a72112acd2f437be43b51e76eda64f39aed"
+    },
+    "c02-rigid-rest32-checkpoint-period-20261206/stage.sha256": {
+      "bytes": 242,
+      "sha256": "b3140999d1c80087ec8a6cff7ad72bf61a9216728b5d959e22f1f5a8fdd7ade6"
+    }
+  },
+  "reader_control_inputs": {
+    "manifest": {
+      "bytes": 508,
+      "sha256": "65e6d6f5a52ca126c7bd934a82df6cdeb9bb4debc733b6f95ec4aacce57463b6"
+    },
+    "results_path": "results/newton_slurm_20261204/c02-newton-chain-reader-controls-20261206"
+  },
+  "reader_control_results_passed": 5,
+  "reader_controls": {
+    "inputs": {
+      "bytes": 508,
+      "sha256": "65e6d6f5a52ca126c7bd934a82df6cdeb9bb4debc733b6f95ec4aacce57463b6"
+    },
+    "job": "772",
+    "source": "b5c04999e8c1f066efee2396591df446c04235f3"
+  }
+}

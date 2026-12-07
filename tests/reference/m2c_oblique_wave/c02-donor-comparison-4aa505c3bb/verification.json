@@ -1,0 +1,836 @@
+{
+  "archive": {
+    "bytes": 3979008,
+    "sha256": "3b2ec2cedd0c7236481832eb9b3822e6fc76dde1c28316b377bae6e85cb7cfbd"
+  },
+  "first_resume_nonzero": {
+    "bytes": 910,
+    "sha256": "92e8d1cba63b582b331e6385e9bde1686f606bf6d4b5df9839760a380b58bd4c"
+  },
+  "full_period_qualified": false,
+  "host_recovery": {
+    "mode_after": "case",
+    "mode_before": "donor",
+    "original_host_pid": 16816,
+    "original_natives": {
+      "n16-regular-fixed-standing-256": {
+        "status": "running",
+        "uuid": "81745ac9-b2c2-42cd-8e12-7fad70073db9",
+        "workflow": "openmhd-c02-donor-52fa6134cc3af30b68.1"
+      },
+      "n16-regular-fixed-travelling-256": {
+        "status": "running",
+        "uuid": "c51ed416-261a-4337-9a88-f047a9a78683",
+        "workflow": "openmhd-c02-donor-dc3c2bfd81a4fd7baa.1"
+      },
+      "n16-regular-rigid-standing-256": {
+        "status": "running",
+        "uuid": "d9d5a2bf-0b41-47cb-b876-ba8eb0bad943",
+        "workflow": "openmhd-c02-donor-377577586e9c30224f.1"
+      },
+      "n16-regular-rigid-travelling-256": {
+        "status": "running",
+        "uuid": "a6651137-5eaf-46c1-9703-5b5347c86515",
+        "workflow": "openmhd-c02-donor-3f454716a2fd701419.1"
+      }
+    },
+    "original_review_count": 0,
+    "scope": "host supervisor only; no workflow stop, restart, or additional native launch"
+  },
+  "members": {
+    "host-review-envelope-recovery.json": {
+      "bytes": 984,
+      "sha256": "81dfd6b8fa13c9d3cdc80e62c4536a01730135a250075f95e30f11a98607f767"
+    },
+    "n16-regular-fixed-standing-256/native.json": {
+      "bytes": 2400,
+      "sha256": "98dce70f41f5591f688ddb2f99aed85f4feb2fffcb1f7a71f2488a485d1caad8"
+    },
+    "n16-regular-fixed-standing-256/plan.json": {
+      "bytes": 450,
+      "sha256": "9d6536f5c671bbb79d4def4908e79bbc8e61fde5a249272840aeddf26ea11bfc"
+    },
+    "n16-regular-fixed-standing-256/review/stage/job.json": {
+      "bytes": 2232,
+      "sha256": "142bf3d1484a03a9329351e19ac18bd61e64a0e63073316c629eef1c26d3fb6c"
+    },
+    "n16-regular-fixed-standing-256/review/state/outputs/review.json": {
+      "bytes": 4113,
+      "sha256": "3b0e2ad801d8e266b3db5b2671db4f9656e1148359f787e54dcb02c5ce2a4dbe"
+    },
+    "n16-regular-fixed-standing-256/review/state/result.json": {
+      "bytes": 419,
+      "sha256": "42a9c56a94bd86109f5abac701710d4d14711806dc5de8bad126a9777b488186"
+    },
+    "n16-regular-fixed-standing-256/review/state/terminal.json": {
+      "bytes": 199,
+      "sha256": "14cb5e0581d2aba2885cb852253bb003f8e9d44d748a7e07f30d44710829aec2"
+    },
+    "n16-regular-fixed-standing-256/stage/case.json": {
+      "bytes": 756,
+      "sha256": "52fa6134cc3af30b689394ddd61b82548ece7d5ac2bdbdb6c25137fa6058b4a9"
+    },
+    "n16-regular-fixed-standing-256/state/native.gz": {
+      "bytes": 1022175,
+      "sha256": "a72f2a09663a7df2782a499e21088238bb90cb29c7bb5cd816806921ebec88ff"
+    },
+    "n16-regular-fixed-standing-256/state/outputs/result.json": {
+      "bytes": 1549,
+      "sha256": "efeaa817f3f45f50d758b3e4db01e6accec2f9995b29868e53e1507a7042ee69"
+    },
+    "n16-regular-fixed-standing-256/state/result.json": {
+      "bytes": 546,
+      "sha256": "04759b20439a2b25cceb06857beac3dc37376b234bed8093a66759b9452a9b14"
+    },
+    "n16-regular-fixed-standing-256/state/terminal.json": {
+      "bytes": 197,
+      "sha256": "90d3601b5f3146494cbc15c91b7bae6c666e0a321230e0bd976cbe608fba1b5a"
+    },
+    "n16-regular-fixed-standing-256/state/verified-start.json": {
+      "bytes": 329,
+      "sha256": "33c3e4dec2aa4f133893c5034961eb844bc61fe3ba770c3428344b67c9f9a45b"
+    },
+    "n16-regular-fixed-standing-256/verified.json": {
+      "bytes": 4829,
+      "sha256": "7a91fe2d54635d6b7dd1e737131241ec8a36e01561d92ab5936caffd238f5a8e"
+    },
+    "n16-regular-fixed-travelling-256/native.json": {
+      "bytes": 2405,
+      "sha256": "993aec71c0af9899b6c8dac3629259092e862f6128c6dcded18fd2d53c7db20d"
+    },
+    "n16-regular-fixed-travelling-256/plan.json": {
+      "bytes": 450,
+      "sha256": "30a816b89b0694243578b3f1a5b4a029d4e972d92f31d3c5de2afe8fcd6bd85d"
+    },
+    "n16-regular-fixed-travelling-256/review/stage/job.json": {
+      "bytes": 2232,
+      "sha256": "6769cd37b5e1adc97d89172c658d8556af484d13fc5459c550457df72e76c5f8"
+    },
+    "n16-regular-fixed-travelling-256/review/state/outputs/review.json": {
+      "bytes": 4140,
+      "sha256": "503226c18d5014d611f593419f949f4a6224a2e56d9a90b52d8fd93f998fbc3b"
+    },
+    "n16-regular-fixed-travelling-256/review/state/result.json": {
+      "bytes": 419,
+      "sha256": "d7209db72159c8ff30ad3a60b046393053aafd5ba5dfaa0ee855aa5fd07233b4"
+    },
+    "n16-regular-fixed-travelling-256/review/state/terminal.json": {
+      "bytes": 199,
+      "sha256": "5de2c6a96c24fb80c2d1f3f12b6fdec62c05566707b22363bda3c0711d11c61b"
+    },
+    "n16-regular-fixed-travelling-256/stage/case.json": {
+      "bytes": 762,
+      "sha256": "dc3c2bfd81a4fd7baaab0c480f3d3db68f3ad64754b31dd63115977a9c819176"
+    },
+    "n16-regular-fixed-travelling-256/state/native.gz": {
+      "bytes": 1003397,
+      "sha256": "5663cb625ce23f29f34f06fc4df2556e57601712ec176873ae1997dfe540fe08"
+    },
+    "n16-regular-fixed-travelling-256/state/outputs/result.json": {
+      "bytes": 1554,
+      "sha256": "2e2dda01e24ce74233210457a5021b3fbe17e01c2b34b58a3780e3924e3cef81"
+    },
+    "n16-regular-fixed-travelling-256/state/result.json": {
+      "bytes": 546,
+      "sha256": "a55233ba9d7e40a0796916b11247d35cbe656dc4ceee991a555559eab383d92b"
+    },
+    "n16-regular-fixed-travelling-256/state/terminal.json": {
+      "bytes": 197,
+      "sha256": "e87c94a6d8a07e2f87707c4dbd4a6c5b0105c0c32de695be49161373d3fcb93d"
+    },
+    "n16-regular-fixed-travelling-256/state/verified-start.json": {
+      "bytes": 328,
+      "sha256": "59a158c4c65356006d748434814c9d1092a38220581192383face9c2936859a0"
+    },
+    "n16-regular-fixed-travelling-256/verified.json": {
+      "bytes": 4856,
+      "sha256": "d85cc8a19d2ed962de52d341c1e8f52b5ffc10173fa135f2142da9d3f4200936"
+    },
+    "n16-regular-rigid-standing-256/native.json": {
+      "bytes": 2399,
+      "sha256": "65c15c4907a5d4f792e7c934746342c2f70e41da7a08a6fab7c143bf0fbf3411"
+    },
+    "n16-regular-rigid-standing-256/plan.json": {
+      "bytes": 450,
+      "sha256": "7eeb0c669617a98070edf57cb7ac3ec17e0f4dcb8ed61304c09360fde1378349"
+    },
+    "n16-regular-rigid-standing-256/review/stage/job.json": {
+      "bytes": 2232,
+      "sha256": "37ebfcc6d5b8c77a8bba17d2733dbefb71f058829851eead9f1b69ad4540ce16"
+    },
+    "n16-regular-rigid-standing-256/review/state/outputs/review.json": {
+      "bytes": 4128,
+      "sha256": "e1651644c5355c81d9ff6c56342a1088b4c7fea729a560d483933dfc76a3f9a3"
+    },
+    "n16-regular-rigid-standing-256/review/state/result.json": {
+      "bytes": 419,
+      "sha256": "73f8a78382d9b663fba62fbfd564ca27eb8066bf6846f960d623bd1cd7121f2b"
+    },
+    "n16-regular-rigid-standing-256/review/state/terminal.json": {
+      "bytes": 199,
+      "sha256": "381f07ecc70fac42af8b0c4be1d53854aba341bbd9f6b9f51006cca3b9930f94"
+    },
+    "n16-regular-rigid-standing-256/stage/case.json": {
+      "bytes": 756,
+      "sha256": "377577586e9c30224fdd0d1771ea4e4adeac14320724a1e4b6e7e35376ef9eb3"
+    },
+    "n16-regular-rigid-standing-256/state/native.gz": {
+      "bytes": 1011777,
+      "sha256": "b1279fb29c525de1a7ce018b27d5473224089840701f4b6f3fe3b45ea0bf85b2"
+    },
+    "n16-regular-rigid-standing-256/state/outputs/result.json": {
+      "bytes": 1548,
+      "sha256": "8e5038c9f1559c9c4c39803173017615fd87697afd7fc0b50ff0e34a915e567a"
+    },
+    "n16-regular-rigid-standing-256/state/result.json": {
+      "bytes": 546,
+      "sha256": "61135d9e68289191cbf7ca5002ed4f31c16a21ba9738d1eb01b3e4a3a24a5847"
+    },
+    "n16-regular-rigid-standing-256/state/terminal.json": {
+      "bytes": 197,
+      "sha256": "c3d39bbc60c3297a89a5b37f07a009cf28cdc170ad6a144518c87ca1456bde34"
+    },
+    "n16-regular-rigid-standing-256/state/verified-start.json": {
+      "bytes": 328,
+      "sha256": "294538892996e2b7e2652275e70a289a8a4468bace6ddd144d4d87c70ce7bc74"
+    },
+    "n16-regular-rigid-standing-256/verified.json": {
+      "bytes": 4844,
+      "sha256": "a66a7e223b0a9eeb832209140fee608b12a459b2de8c436a12f8922ad4725361"
+    },
+    "n16-regular-rigid-travelling-256/native.json": {
+      "bytes": 2405,
+      "sha256": "f8c16a193aec84655a39bd4b26ea57a641ed51a5ba6df4e12df7e083c19065a5"
+    },
+    "n16-regular-rigid-travelling-256/plan.json": {
+      "bytes": 450,
+      "sha256": "4e6decdf569d75d984e54a462efa1f7d07159bfc7f02fc2c7d85872306513064"
+    },
+    "n16-regular-rigid-travelling-256/review/stage/job.json": {
+      "bytes": 2232,
+      "sha256": "338ecac73520d7cf62eb2cf6804c72114304ace6b22615ceae63850983aded97"
+    },
+    "n16-regular-rigid-travelling-256/review/state/outputs/review.json": {
+      "bytes": 4104,
+      "sha256": "d3f1ab73da147659f9a2dc431d9bd3839bf1def5ec1aae970ff365ae3cba9df0"
+    },
+    "n16-regular-rigid-travelling-256/review/state/result.json": {
+      "bytes": 419,
+      "sha256": "a5e3968f71c227d2c5fc3c8539df6a6a6295f899c5b2ebe58b085303642d72e0"
+    },
+    "n16-regular-rigid-travelling-256/review/state/terminal.json": {
+      "bytes": 199,
+      "sha256": "2b3d50b3048a8a9fad12e7d8d142ee44bb7a26772514d09301340042106de44c"
+    },
+    "n16-regular-rigid-travelling-256/stage/case.json": {
+      "bytes": 762,
+      "sha256": "3f454716a2fd7014196d623551f455f48f81fb0e4fe8c78015098c3108c13ebc"
+    },
+    "n16-regular-rigid-travelling-256/state/native.gz": {
+      "bytes": 986075,
+      "sha256": "de97a8fe06cf178a9f27346b3ea443ac38ce16d1ecc3c309fdc3065ee5e3e67c"
+    },
+    "n16-regular-rigid-travelling-256/state/outputs/result.json": {
+      "bytes": 1555,
+      "sha256": "739d924e09c9de30322a415bb84f79623362930210a739a6125822d7d9226865"
+    },
+    "n16-regular-rigid-travelling-256/state/result.json": {
+      "bytes": 546,
+      "sha256": "c687e270ce299f4d6239e4ea84fb421750e729ac0e74b73ae7c49b5debdd7395"
+    },
+    "n16-regular-rigid-travelling-256/state/terminal.json": {
+      "bytes": 197,
+      "sha256": "198f2c9c4ab0519993d4097ba836497599fbd75018f614e1901acc99307a5fdd"
+    },
+    "n16-regular-rigid-travelling-256/state/verified-start.json": {
+      "bytes": 329,
+      "sha256": "a04267ca7597b1eb53bf00a4f6b00f8b8e8572b05827e84b66ce16784808c78c"
+    },
+    "n16-regular-rigid-travelling-256/verified.json": {
+      "bytes": 4820,
+      "sha256": "aca135724d5f81519ddc941b3a99209c588f1ef015ed0f9e29858d6d2cf78593"
+    },
+    "release.json": {
+      "bytes": 665,
+      "sha256": "448c63a2179e5582e3d54533a97a5a44a3a882bd8785c51d1fc878ef0ce2beb0"
+    },
+    "review-control/state/outputs/review.json": {
+      "bytes": 21,
+      "sha256": "0f9732071aabc96662979198c067859ad0bf8058fe95745ce8da23df1428a44c"
+    },
+    "review-control/verified.json": {
+      "bytes": 497,
+      "sha256": "551ea84c3ee24a8258abd485336e4d5ef529831455e4ba0cfd636285b0f8df3b"
+    },
+    "summary.json": {
+      "bytes": 22212,
+      "sha256": "a25f8cba7848260ad2ab99e1b239aa04d323d862c0b4d8885988fe54525cd74e"
+    }
+  },
+  "schema": "m2c-c02-donor-comparison-archive-v1",
+  "summary": {
+    "errors": {},
+    "full_C02_qualified": false,
+    "native": {
+      "binary": "fbc456c17ba84bc5c914362822ffcc95ed2ce80047e7b45561949f79a1a02e30",
+      "build": "85baa7bd-8c62-410f-b76b-7e43229a980e",
+      "controls": {
+        "bytes": 7989,
+        "sha256": "18974a2eafac86a170f44c69aa0b898d74f00a7e252a5995926ee99e093806bc"
+      },
+      "source": "56adcfcd56584fa8dd71018b87dbb75ea18b2c99"
+    },
+    "reader_control": "8451d380-1053-4a9e-9a3d-bb2c5ff61d61",
+    "results": {
+      "n16-regular-fixed-standing-256": {
+        "result": {
+          "analytic_phase_rate": 0.0,
+          "case": {
+            "args": [
+              "induction-donor",
+              "standing",
+              "catalog.txt",
+              "4"
+            ],
+            "baseline": "8b563f3a-ed83-45e5-860d-1193a60595c6",
+            "binary": "fbc456c17ba84bc5c914362822ffcc95ed2ce80047e7b45561949f79a1a02e30",
+            "build": "85baa7bd-8c62-410f-b76b-7e43229a980e",
+            "catalog_sha256": "3cbf02419492ad39cf1205b2ec8dfb5e74c608a246c5fbbea56beef90ba69b69",
+            "key": "n16-regular-fixed-standing-256",
+            "mesh": "regular",
+            "motion": "fixed",
+            "n": 16,
+            "original": "9df4c14d-ebd7-4355-8d46-95cbe822c9c7",
+            "probe": "initial_donor",
+            "program": "m2c-alfven",
+            "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+            "seconds": 600,
+            "source": "56adcfcd56584fa8dd71018b87dbb75ea18b2c99",
+            "threads": 4,
+            "wave": "standing"
+          },
+          "initial_cells_reproduced": 4096,
+          "low_dissipation_solve": {
+            "iterations": 13,
+            "residual": 5.049455873619866e-12,
+            "rhs_norm": 0.13990710189265773
+          },
+          "max_recomposition_error": {
+            "baseline_raw": 1.3183898417423734e-15,
+            "low_dissipation_raw": 1.1934897514720433e-15,
+            "physical_target": 5.551115123125783e-17
+          },
+          "origins": {
+            "baseline": "8b563f3a-ed83-45e5-860d-1193a60595c6",
+            "baseline_review": "035adddc-02c6-438b-87bd-f6254fa4b33b",
+            "candidate": "81745ac9-b2c2-42cd-8e12-7fad70073db9",
+            "reader_control": "8451d380-1053-4a9e-9a3d-bb2c5ff61d61",
+            "records": {
+              "baseline-result.json": "ce8571c8b7eee7a84c8d4f32fd903331760c4675e6904ebc4bcf25c66eaa0bd2",
+              "baseline-review.json": "3544dd7e289d3476dbcc62b60093bc265bef739c776255db9ad631e61c5d7817",
+              "donor-result.json": "efeaa817f3f45f50d758b3e4db01e6accec2f9995b29868e53e1507a7042ee69"
+            },
+            "source": "56adcfcd56584fa8dd71018b87dbb75ea18b2c99"
+          },
+          "schema": "m2c-c02-induction-donor-review-v1",
+          "terms": {
+            "correction": {
+              "amplitude_rate": 3.860070398732925,
+              "phase_rate": 5.351152133779403,
+              "residual_rate_rms": 0.9201291020431724
+            },
+            "distortion": {
+              "amplitude_rate": 1.0760367374464459e-18,
+              "phase_rate": -3.1675655736410267e-18,
+              "residual_rate_rms": 0.0002987392618604974
+            },
+            "electromotive": {
+              "amplitude_rate": 0.9697093040612842,
+              "phase_rate": 20.432489864966165,
+              "residual_rate_rms": 0.47981590043465466
+            },
+            "finite_volume": {
+              "amplitude_rate": 0.4162863333854055,
+              "phase_rate": 3.9892248252970646,
+              "residual_rate_rms": 1.6839220657166343
+            },
+            "geometry": {
+              "amplitude_rate": 0.0,
+              "phase_rate": 0.0,
+              "residual_rate_rms": 0.0
+            },
+            "guide_cleaning": {
+              "amplitude_rate": -6.493621333131849e-17,
+              "phase_rate": 0.0005434581381538215,
+              "residual_rate_rms": 0.0070899301324099445
+            },
+            "low_dissipation_correction": {
+              "amplitude_rate": -0.4226803127968616,
+              "phase_rate": 5.199421019509303,
+              "residual_rate_rms": 0.9155723466145332
+            },
+            "low_dissipation_raw": {
+              "amplitude_rate": 0.9108848180851729,
+              "phase_rate": -2.1736027810305907,
+              "residual_rate_rms": 0.17926485688373142
+            },
+            "low_dissipation_total": {
+              "amplitude_rate": 0.4882045052883113,
+              "phase_rate": 3.025818238478712,
+              "residual_rate_rms": 0.8609939862803555
+            },
+            "low_dissipation_transport": {
+              "amplitude_rate": -0.05882448597611124,
+              "phase_rate": -22.60663610413491,
+              "residual_rate_rms": 0.498119994901912
+            },
+            "raw": {
+              "amplitude_rate": -4.155795389007049,
+              "phase_rate": -2.3531072829860373,
+              "residual_rate_rms": 0.2028135355639282
+            },
+            "standard_transport": {
+              "amplitude_rate": -5.125504693068335,
+              "phase_rate": -22.786140606090356,
+              "residual_rate_rms": 0.514618721583223
+            },
+            "target": {
+              "amplitude_rate": 0.4162863333854055,
+              "phase_rate": 3.9892248252970646,
+              "residual_rate_rms": 1.6839220657166343
+            },
+            "total": {
+              "amplitude_rate": -0.29572499027412524,
+              "phase_rate": 2.998044850793366,
+              "residual_rate_rms": 0.8609132481589304
+            }
+          }
+        },
+        "workflow": {
+          "inputs": "e08e15294b4830d50eb0adb420bc5e4943627c5492c565a07e138bd4419ac8cd",
+          "outputs": {
+            "review.json": {
+              "bytes": 4113,
+              "sha256": "3b0e2ad801d8e266b3db5b2671db4f9656e1148359f787e54dcb02c5ce2a4dbe"
+            }
+          },
+          "spec": "35306fd0b318a48ef7e1fbdaf0c97989c3d340d97d494b9773bc44425b8e7044",
+          "uuid": "bafa6295-6247-4409-90b2-3cbf783ec05f",
+          "workflow": "openmhd-c02-donor-review-142bf3d1484a.1"
+        }
+      },
+      "n16-regular-fixed-travelling-256": {
+        "result": {
+          "analytic_phase_rate": 23.509526717077993,
+          "case": {
+            "args": [
+              "induction-donor",
+              "travelling",
+              "catalog.txt",
+              "4"
+            ],
+            "baseline": "c9b71097-3f2a-4ad9-8f0a-37533d250c08",
+            "binary": "fbc456c17ba84bc5c914362822ffcc95ed2ce80047e7b45561949f79a1a02e30",
+            "build": "85baa7bd-8c62-410f-b76b-7e43229a980e",
+            "catalog_sha256": "3cbf02419492ad39cf1205b2ec8dfb5e74c608a246c5fbbea56beef90ba69b69",
+            "key": "n16-regular-fixed-travelling-256",
+            "mesh": "regular",
+            "motion": "fixed",
+            "n": 16,
+            "original": "6199e5c2-1bf4-4403-9732-07e0b120c71d",
+            "probe": "initial_donor",
+            "program": "m2c-alfven",
+            "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+            "seconds": 600,
+            "source": "56adcfcd56584fa8dd71018b87dbb75ea18b2c99",
+            "threads": 4,
+            "wave": "travelling"
+          },
+          "initial_cells_reproduced": 4096,
+          "low_dissipation_solve": {
+            "iterations": 13,
+            "residual": 3.7658603222733115e-12,
+            "rhs_norm": 0.17257391465687014
+          },
+          "max_recomposition_error": {
+            "baseline_raw": 1.1102230246251565e-15,
+            "low_dissipation_raw": 1.2212453270876722e-15,
+            "physical_target": 0.0
+          },
+          "origins": {
+            "baseline": "c9b71097-3f2a-4ad9-8f0a-37533d250c08",
+            "baseline_review": "755c8424-0c9c-4ffd-9ce7-ddb710744e2b",
+            "candidate": "c51ed416-261a-4337-9a88-f047a9a78683",
+            "reader_control": "8451d380-1053-4a9e-9a3d-bb2c5ff61d61",
+            "records": {
+              "baseline-result.json": "00cffc7d3baa0c361eff0df3f5f51afe5a6e826f83ffb55f15a8be276b64a2be",
+              "baseline-review.json": "2f9d566727e3379780897144b0759660c64175e5e198aa2cdb25a014629b8db9",
+              "donor-result.json": "2e2dda01e24ce74233210457a5021b3fbe17e01c2b34b58a3780e3924e3cef81"
+            },
+            "source": "56adcfcd56584fa8dd71018b87dbb75ea18b2c99"
+          },
+          "schema": "m2c-c02-induction-donor-review-v1",
+          "terms": {
+            "correction": {
+              "amplitude_rate": -1.725211317291455,
+              "phase_rate": 6.219037467384956,
+              "residual_rate_rms": 0.8350665975284537
+            },
+            "distortion": {
+              "amplitude_rate": -2.2557745902506027e-21,
+              "phase_rate": 2.3266627219417087e-21,
+              "residual_rate_rms": 0.00029873926186005205
+            },
+            "electromotive": {
+              "amplitude_rate": -0.9364399999915933,
+              "phase_rate": 20.431203614281024,
+              "residual_rate_rms": 0.4620672878072228
+            },
+            "finite_volume": {
+              "amplitude_rate": -2.9975273821184665,
+              "phase_rate": 27.79974354353184,
+              "residual_rate_rms": 2.2335288604794936
+            },
+            "geometry": {
+              "amplitude_rate": 0.0,
+              "phase_rate": 0.0,
+              "residual_rate_rms": 0.0
+            },
+            "guide_cleaning": {
+              "amplitude_rate": -6.746389485229018e-19,
+              "phase_rate": 0.0005434581381509075,
+              "residual_rate_rms": 0.007089930132398252
+            },
+            "low_dissipation_correction": {
+              "amplitude_rate": -1.72532698384411,
+              "phase_rate": 6.219037467384946,
+              "residual_rate_rms": 0.8350667257500627
+            },
+            "low_dissipation_raw": {
+              "amplitude_rate": -0.9364414461072087,
+              "phase_rate": 20.431747072419178,
+              "residual_rate_rms": 0.4620244699824775
+            },
+            "low_dissipation_total": {
+              "amplitude_rate": -2.661768429951319,
+              "phase_rate": 26.650784539804125,
+              "residual_rate_rms": 0.9711172266427064
+            },
+            "low_dissipation_transport": {
+              "amplitude_rate": -1.4461156153196093e-06,
+              "phase_rate": -1.575903287859745e-18,
+              "residual_rate_rms": 1.3669318591174684e-05
+            },
+            "raw": {
+              "amplitude_rate": -0.9365782846655206,
+              "phase_rate": 20.431747072419178,
+              "residual_rate_rms": 0.46202459352487374
+            },
+            "standard_transport": {
+              "amplitude_rate": -0.00013828467392717727,
+              "phase_rate": -1.640945530058714e-18,
+              "residual_rate_rms": 5.320545335753707e-05
+            },
+            "target": {
+              "amplitude_rate": -2.9975273821184665,
+              "phase_rate": 27.79974354353184,
+              "residual_rate_rms": 2.2335288604794936
+            },
+            "total": {
+              "amplitude_rate": -2.661789601956975,
+              "phase_rate": 26.650784539804135,
+              "residual_rate_rms": 0.9711172456405733
+            }
+          }
+        },
+        "workflow": {
+          "inputs": "f93029b170519a7da8e7dbef8a5c5ffde96eeda76febb717872c57898a5b42f9",
+          "outputs": {
+            "review.json": {
+              "bytes": 4140,
+              "sha256": "503226c18d5014d611f593419f949f4a6224a2e56d9a90b52d8fd93f998fbc3b"
+            }
+          },
+          "spec": "35306fd0b318a48ef7e1fbdaf0c97989c3d340d97d494b9773bc44425b8e7044",
+          "uuid": "6496a29c-8e1b-4240-afe8-862968aef48a",
+          "workflow": "openmhd-c02-donor-review-6769cd37b5e1.1"
+        }
+      },
+      "n16-regular-rigid-standing-256": {
+        "result": {
+          "analytic_phase_rate": 9.42477796076938,
+          "case": {
+            "args": [
+              "induction-donor",
+              "standing",
+              "catalog.txt",
+              "4"
+            ],
+            "baseline": "a4b1c6b0-fbdc-40c1-ba17-c50050ba066b",
+            "binary": "fbc456c17ba84bc5c914362822ffcc95ed2ce80047e7b45561949f79a1a02e30",
+            "build": "85baa7bd-8c62-410f-b76b-7e43229a980e",
+            "catalog_sha256": "32c6495bb698a6b4d70e85dbacd7e0dc3d3b028fb466c390e35ab2935d24971c",
+            "key": "n16-regular-rigid-standing-256",
+            "mesh": "regular",
+            "motion": "rigid",
+            "n": 16,
+            "original": "0bc56fa4-6fb9-4074-a18d-77554ce90b43",
+            "probe": "initial_donor",
+            "program": "m2c-alfven",
+            "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+            "seconds": 600,
+            "source": "56adcfcd56584fa8dd71018b87dbb75ea18b2c99",
+            "threads": 4,
+            "wave": "standing"
+          },
+          "initial_cells_reproduced": 4096,
+          "low_dissipation_solve": {
+            "iterations": 13,
+            "residual": 5.817196762877524e-12,
+            "rhs_norm": 0.15343875526858738
+          },
+          "max_recomposition_error": {
+            "baseline_raw": 1.0547118733938987e-15,
+            "low_dissipation_raw": 9.992007221626409e-16,
+            "physical_target": 2.7755575615628914e-17
+          },
+          "origins": {
+            "baseline": "a4b1c6b0-fbdc-40c1-ba17-c50050ba066b",
+            "baseline_review": "617b360f-68bc-4416-8582-4c20f3fdeaed",
+            "candidate": "d9d5a2bf-0b41-47cb-b876-ba8eb0bad943",
+            "reader_control": "8451d380-1053-4a9e-9a3d-bb2c5ff61d61",
+            "records": {
+              "baseline-result.json": "c9e248185014c30f5ad333a254ec1ec4a487150045518177bc2d3c3252f75aea",
+              "baseline-review.json": "7f0530df632c6d823b02ccfb2574ca19301c4ebbf9716bb72b8740fe013429a4",
+              "donor-result.json": "8e5038c9f1559c9c4c39803173017615fd87697afd7fc0b50ff0e34a915e567a"
+            },
+            "source": "56adcfcd56584fa8dd71018b87dbb75ea18b2c99"
+          },
+          "schema": "m2c-c02-induction-donor-review-v1",
+          "terms": {
+            "correction": {
+              "amplitude_rate": 2.344041985919434,
+              "phase_rate": 5.598087122097106,
+              "residual_rate_rms": 1.0269159816334337
+            },
+            "distortion": {
+              "amplitude_rate": 1.0760367374464459e-18,
+              "phase_rate": -3.1675655736410267e-18,
+              "residual_rate_rms": 0.0002987392618604974
+            },
+            "electromotive": {
+              "amplitude_rate": 0.1003537984856076,
+              "phase_rate": 20.42865295641545,
+              "residual_rate_rms": 0.4617732626004343
+            },
+            "finite_volume": {
+              "amplitude_rate": -1.9673183218040133,
+              "phase_rate": 13.325467630090566,
+              "residual_rate_rms": 1.8594819328512893
+            },
+            "geometry": {
+              "amplitude_rate": 0.0,
+              "phase_rate": 0.0,
+              "residual_rate_rms": 0.0
+            },
+            "guide_cleaning": {
+              "amplitude_rate": -6.493621333131849e-17,
+              "phase_rate": 0.0005434581381538215,
+              "residual_rate_rms": 0.0070899301324099445
+            },
+            "low_dissipation_correction": {
+              "amplitude_rate": -1.6987290088976823,
+              "phase_rate": 5.451586380250612,
+              "residual_rate_rms": 1.0254181007836427
+            },
+            "low_dissipation_raw": {
+              "amplitude_rate": 0.05757297598718122,
+              "phase_rate": 6.872778564892915,
+              "residual_rate_rms": 0.1844475750494642
+            },
+            "low_dissipation_total": {
+              "amplitude_rate": -1.641156032910501,
+              "phase_rate": 12.324364945143525,
+              "residual_rate_rms": 1.0159632549708404
+            },
+            "low_dissipation_transport": {
+              "amplitude_rate": -0.04278082249842634,
+              "phase_rate": -13.556417849660692,
+              "residual_rate_rms": 0.2987058104194174
+            },
+            "raw": {
+              "amplitude_rate": -4.725200797443516,
+              "phase_rate": 6.699461820810728,
+              "residual_rate_rms": 0.21006548764914998
+            },
+            "standard_transport": {
+              "amplitude_rate": -4.825554595929123,
+              "phase_rate": -13.729734593742878,
+              "residual_rate_rms": 0.32066452997810074
+            },
+            "target": {
+              "amplitude_rate": -1.9673183218040133,
+              "phase_rate": 13.325467630090566,
+              "residual_rate_rms": 1.8594819328512893
+            },
+            "total": {
+              "amplitude_rate": -2.3811588115240823,
+              "phase_rate": 12.297548942907834,
+              "residual_rate_rms": 1.0164557773596945
+            }
+          }
+        },
+        "workflow": {
+          "inputs": "158cfc32d181a4bbb409240afa416fbc5747876ad6ac793cfd7182a825d63879",
+          "outputs": {
+            "review.json": {
+              "bytes": 4128,
+              "sha256": "e1651644c5355c81d9ff6c56342a1088b4c7fea729a560d483933dfc76a3f9a3"
+            }
+          },
+          "spec": "35306fd0b318a48ef7e1fbdaf0c97989c3d340d97d494b9773bc44425b8e7044",
+          "uuid": "01d70b94-2d20-4bed-ab66-f5306fd62320",
+          "workflow": "openmhd-c02-donor-review-37ebfcc6d5b8.1"
+        }
+      },
+      "n16-regular-rigid-travelling-256": {
+        "result": {
+          "analytic_phase_rate": 32.93430467784737,
+          "case": {
+            "args": [
+              "induction-donor",
+              "travelling",
+              "catalog.txt",
+              "4"
+            ],
+            "baseline": "996d6d05-2903-42bb-885c-1020c8457f10",
+            "binary": "fbc456c17ba84bc5c914362822ffcc95ed2ce80047e7b45561949f79a1a02e30",
+            "build": "85baa7bd-8c62-410f-b76b-7e43229a980e",
+            "catalog_sha256": "32c6495bb698a6b4d70e85dbacd7e0dc3d3b028fb466c390e35ab2935d24971c",
+            "key": "n16-regular-rigid-travelling-256",
+            "mesh": "regular",
+            "motion": "rigid",
+            "n": 16,
+            "original": "3b97db89-8fc6-4cf4-a36a-c4714afd92fc",
+            "probe": "initial_donor",
+            "program": "m2c-alfven",
+            "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+            "seconds": 600,
+            "source": "56adcfcd56584fa8dd71018b87dbb75ea18b2c99",
+            "threads": 4,
+            "wave": "travelling"
+          },
+          "initial_cells_reproduced": 4096,
+          "low_dissipation_solve": {
+            "iterations": 13,
+            "residual": 4.459984014804559e-12,
+            "rhs_norm": 0.19256142961699285
+          },
+          "max_recomposition_error": {
+            "baseline_raw": 1.3322676295501878e-15,
+            "low_dissipation_raw": 1.4016565685892601e-15,
+            "physical_target": 0.0
+          },
+          "origins": {
+            "baseline": "996d6d05-2903-42bb-885c-1020c8457f10",
+            "baseline_review": "9fc4dfd2-59ad-42f0-84d4-862acea2f3e9",
+            "candidate": "a6651137-5eaf-46c1-9703-5b5347c86515",
+            "reader_control": "8451d380-1053-4a9e-9a3d-bb2c5ff61d61",
+            "records": {
+              "baseline-result.json": "37daa4c2648bde981ab6d495c046583accac830ad3de0d0dac881bbd5f58c11d",
+              "baseline-review.json": "2191ae0e1346fb374d6f3f24dee60c5ebc507fbebb543f16d5a6ee102d2e02c1",
+              "donor-result.json": "739d924e09c9de30322a415bb84f79623362930210a739a6125822d7d9226865"
+            },
+            "source": "56adcfcd56584fa8dd71018b87dbb75ea18b2c99"
+          },
+          "schema": "m2c-c02-induction-donor-review-v1",
+          "terms": {
+            "correction": {
+              "amplitude_rate": 1.0453221644373498,
+              "phase_rate": 6.468631154125244,
+              "residual_rate_rms": 1.0338025737499679
+            },
+            "distortion": {
+              "amplitude_rate": -2.2557745902506027e-21,
+              "phase_rate": 2.3266627219417087e-21,
+              "residual_rate_rms": 0.00029873926186005205
+            },
+            "electromotive": {
+              "amplitude_rate": -0.8405298546709082,
+              "phase_rate": 20.42943158519346,
+              "residual_rate_rms": 0.45586268781019124
+            },
+            "finite_volume": {
+              "amplitude_rate": -4.638025020114584,
+              "phase_rate": 37.13468660680192,
+              "residual_rate_rms": 3.2096452155347026
+            },
+            "geometry": {
+              "amplitude_rate": 0.0,
+              "phase_rate": 0.0,
+              "residual_rate_rms": 0.0
+            },
+            "guide_cleaning": {
+              "amplitude_rate": -6.746389485229018e-19,
+              "phase_rate": 0.0005434581381509075,
+              "residual_rate_rms": 0.007089930132398252
+            },
+            "low_dissipation_correction": {
+              "amplitude_rate": -3.128664358692705,
+              "phase_rate": 6.473861526548877,
+              "residual_rate_rms": 1.0349489891226045
+            },
+            "low_dissipation_raw": {
+              "amplitude_rate": -0.8885156815220044,
+              "phase_rate": 29.48019329780583,
+              "residual_rate_rms": 0.653304550273454
+            },
+            "low_dissipation_total": {
+              "amplitude_rate": -4.0171800402147095,
+              "phase_rate": 35.95405482435471,
+              "residual_rate_rms": 1.27738264630526
+            },
+            "low_dissipation_transport": {
+              "amplitude_rate": -0.04798582685109618,
+              "phase_rate": 9.050218254474217,
+              "residual_rate_rms": 0.19941678915716848
+            },
+            "raw": {
+              "amplitude_rate": -5.826523127175675,
+              "phase_rate": 29.486381055679093,
+              "residual_rate_rms": 0.6657522872169352
+            },
+            "standard_transport": {
+              "amplitude_rate": -4.985993272504767,
+              "phase_rate": 9.056406012347477,
+              "residual_rate_rms": 0.2277938712714594
+            },
+            "target": {
+              "amplitude_rate": -4.638025020114584,
+              "phase_rate": 37.13468660680192,
+              "residual_rate_rms": 3.2096452155347026
+            },
+            "total": {
+              "amplitude_rate": -4.781200962738326,
+              "phase_rate": 35.95501220980433,
+              "residual_rate_rms": 1.27854643471129
+            }
+          }
+        },
+        "workflow": {
+          "inputs": "3ea45118d5c6895ba5383e302d54abb88573544ea8f0065642ac2235d14dcbcd",
+          "outputs": {
+            "review.json": {
+              "bytes": 4104,
+              "sha256": "d3f1ab73da147659f9a2dc431d9bd3839bf1def5ec1aae970ff365ae3cba9df0"
+            }
+          },
+          "spec": "35306fd0b318a48ef7e1fbdaf0c97989c3d340d97d494b9773bc44425b8e7044",
+          "uuid": "faa09420-6898-46a4-96c5-8c005dd5c7a4",
+          "workflow": "openmhd-c02-donor-review-338ecac73520.1"
+        }
+      }
+    },
+    "reviewer": "4aa505c3bb6f14ed859c049782549b1f2d4d64e5"
+  }
+}

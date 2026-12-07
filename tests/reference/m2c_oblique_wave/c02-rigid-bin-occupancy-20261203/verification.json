@@ -1,0 +1,128 @@
+{
+  "anchored": {
+    "4": 92,
+    "8": 36
+  },
+  "archive": {
+    "bytes": 54575,
+    "members": {
+      "fixture/outputs/bins.json": {
+        "bytes": 42709,
+        "sha256": "3146478639beb098fa48089def4dd6fa630ce1601cb6512b128ee1e438f400a3"
+      },
+      "fixture/outputs/snapshot.json": {
+        "bytes": 594,
+        "sha256": "9dea8fce82cb75aa79c6ed9e67c148589bba81f70dc7923b9927ec5ab5e0e12e"
+      },
+      "fixture/outputs/snapshot.txt": {
+        "bytes": 58885,
+        "sha256": "e730ba8ab231159591dabf99621bff4e27aeea723f11aa592f091d2f76c2d763"
+      },
+      "fixture/plan.json": {
+        "bytes": 1913,
+        "sha256": "a192b45200e7c8643e30e6fec4a597d4851852c2510b649f7d4e972c6e1ca147"
+      },
+      "fixture/result.json": {
+        "bytes": 697,
+        "sha256": "13e8db936b2e597bfe75b880dbac0451bcf43f8797b7d8ec89fdeffa21a8fb11"
+      },
+      "fixture/run_bins.py": {
+        "bytes": 5637,
+        "sha256": "3a4660c1f0c3f130fe36194d433b34e06930d7f845257222873bd7375a3df12a"
+      },
+      "fixture/terminal.json": {
+        "bytes": 223,
+        "sha256": "5534b70d867340e38ba19049841da09b61cc867d4ba97155801f029b9676d728"
+      },
+      "fixture/verified-start.json": {
+        "bytes": 341,
+        "sha256": "3787384cee8228b15d4d8d6fc96164d633ab3e424ab1fc525eb865be8659b45b"
+      },
+      "fixture/verified.json": {
+        "bytes": 1871,
+        "sha256": "6353a3b866463516801f980bb6b3c73e566e9a0f6016834971353556f6fd6e1a"
+      },
+      "original/captured.json": {
+        "bytes": 2731,
+        "sha256": "1c98a4aa7edea8dae14ec81a0109e644a536eb655033030f35e65d734522889b"
+      },
+      "original/case.json": {
+        "bytes": 837,
+        "sha256": "59b48f7450446cbfdd13adea8f7b89f2777fdad50d832010097bfc1e87ae2e6e"
+      },
+      "original/verified.json": {
+        "bytes": 3838,
+        "sha256": "4edfabf4eb28d909fc7b5a7ac8bb01b1d1499f82c861f10b382b0b8c9118fff8"
+      },
+      "replay/outputs/bins.json": {
+        "bytes": 42709,
+        "sha256": "3146478639beb098fa48089def4dd6fa630ce1601cb6512b128ee1e438f400a3"
+      },
+      "replay/plan.json": {
+        "bytes": 1913,
+        "sha256": "36dc1e1ed2acb0b848738a70f7fb419bfdb4f3f69f76c2212bddf822a65eff56"
+      },
+      "replay/result.json": {
+        "bytes": 425,
+        "sha256": "e8618639ebc7b81100053cef3f83321d9b8561d421ffa2159baa8ba09aea00bb"
+      },
+      "replay/run_bins.py": {
+        "bytes": 4240,
+        "sha256": "0f6a98603f5460669b935afe13950f7ac6bf0782777e945ec65a33d0ecdc56a4"
+      },
+      "replay/terminal.json": {
+        "bytes": 213,
+        "sha256": "b01d124ebdf33adb027bdefdca541b613ceb0ef663976232cb902136c1988d37"
+      },
+      "replay/verified-start.json": {
+        "bytes": 336,
+        "sha256": "b4922fa8d830ab40e4d77778683bc75d1b16797723cbf2af5bb0ecc39a0d3757"
+      },
+      "replay/verified.json": {
+        "bytes": 60061,
+        "sha256": "9387340f057c4a9cfbeb1f393f8b9e0049e0d365812df05f87dfe4592d2333ee"
+      },
+      "run_c02_late_rigid_cover_fixture_20261203.py": {
+        "bytes": 4449,
+        "sha256": "dafb353c9d4cbbfa081527980e092607f3e6011def6e6308797db99ee3898c08"
+      },
+      "run_c02_rigid_bin_occupancy_20261203.py": {
+        "bytes": 6794,
+        "sha256": "84b25abceac07d6fc3a9e897517fe429a441642158df3373283534b73f3794c3"
+      }
+    },
+    "sha256": "7ed13390888fd5cfe71cb9dc06f4d21b3dd3d74683f674f5dfc90db625a65cf7"
+  },
+  "diagnostic_workflows": [
+    "e6e66250-88be-494a-8b0c-e227517d987d",
+    "21f0ed43-0f0c-4dab-a375-16fbf26ea643"
+  ],
+  "fixture": {
+    "anchor": {
+      "finest_occupied": 490,
+      "radius_squared": "392558645623252894535315900772369/5192296858534827628530496329220096",
+      "size": 4
+    },
+    "bytes": 58885,
+    "endpoint_replay_equal": true,
+    "first_owner_shift": {
+      "finest_occupied": 512,
+      "radius_squared": "16566441911381057739871237230193/649037107316853453566312041152512",
+      "size": 8
+    },
+    "native_stdout_sha256": "9b55bcbe1c44170e56a4dabd9c5e5dca92ce312ae9fc35bc7be3136040a11a88",
+    "original": "caf27b45-3508-42a8-bc92-eeae112fc3a7",
+    "sha256": "e730ba8ab231159591dabf99621bff4e27aeea723f11aa592f091d2f76c2d763",
+    "step": 41,
+    "time": 0.08560711655007341
+  },
+  "original": "caf27b45-3508-42a8-bc92-eeae112fc3a7",
+  "original_review": "1ebd0050-01bd-4748-9645-eb03f15f35ab",
+  "proven_accepted_steps": 128,
+  "schema": "m2c-c02-rigid-bin-occupancy-evidence-v1",
+  "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+  "translated": {
+    "8": 128
+  },
+  "whole_C02": false
+}

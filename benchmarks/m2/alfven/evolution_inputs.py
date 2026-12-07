@@ -14,6 +14,29 @@ SHAPES = ("regular", "jitter")
 MOTIONS = ("fixed", "rigid", "deforming")
 WAVES = ("travelling", "standing")
 CAPS_PER_AXIS = (16, 32)
+LOW_DISSIPATION_POINT = "low-dissipation-point-v1"
+QUADRATIC_CELL_AVERAGES = "quadratic-cell-averages-v1"
+COMPACT_CELL_AVERAGES = "compact-cell-averages-v1"
+BLENDED_CELL_AVERAGES = "blended-cell-averages-v1"
+WIDE_CENTER_COMPACT_JUMP = "wide-center-compact-jump-v1"
+COMPACT_RESIDUAL_CORRECTION = "compact-cell-averages-residual-correction-v1"
+COMPACT_MESH_SCALED_RESIDUAL = "compact-cell-averages-mesh-scaled-residual-v1"
+COMPACT_PROJECTED_INITIAL = "compact-cell-averages-projected-initial-v1"
+RESIDUAL_SEGMENT_MODES = {
+    COMPACT_RESIDUAL_CORRECTION: "residual-segment-v1",
+    COMPACT_MESH_SCALED_RESIDUAL: "mesh-scaled-residual-segment-v1",
+    COMPACT_PROJECTED_INITIAL: "projected-initial-segment-v1",
+}
+RESIDUAL_PROFILES = tuple(RESIDUAL_SEGMENT_MODES)
+FACE_RECONSTRUCTIONS = frozenset((QUADRATIC_CELL_AVERAGES, COMPACT_CELL_AVERAGES,
+                                 BLENDED_CELL_AVERAGES, WIDE_CENTER_COMPACT_JUMP,
+                                 *RESIDUAL_PROFILES))
+BOOSTS = {1: (2., -1., 0.5), 2: (10., 7., -3.)}
+BOOST_MODE = "evolve-compact-cell-averages-boost-v1"
+RIGID_VELOCITY = (2., -1., 0.5)
+RIGID_REST_FRAME = "rigid-mesh-rest-v1"
+RIGID_REST_OPTION = "--rigid-rest-frame"
+RIGID_REST_PROFILES = (COMPACT_MESH_SCALED_RESIDUAL, COMPACT_PROJECTED_INITIAL)
 DOMAIN = b"domain periodic 0 0 0 1 1 1\n"
 ZERO_TAIL = b" 0 0 0 0\n"
 
@@ -78,7 +101,7 @@ def velocity_words(motion, point):
     if motion == "fixed":
         return b"0 0 0"
     if motion == "rigid":
-        return b"2 -1 0.5"
+        return " ".join(format(v, ".17g") for v in RIGID_VELOCITY).encode("ascii")
     require(motion == "deforming", "registered generator motion")
     velocity = [0.05 * cyclic_sine(point[j]) for j in (1, 2, 0)]
     return " ".join(format(v, ".17g") if v else "0" for v in velocity).encode("ascii")
@@ -137,12 +160,57 @@ def prepared_selections(witness):
             for selection in selections(witness["n"], witness["mesh"], witness["motion"])]
 
 
+def evolution_profile(case):
+    if "face_reconstruction" in case:
+        profile = case["face_reconstruction"]
+        require("induction_transport" not in case
+                and type(profile) is str and profile in FACE_RECONSTRUCTIONS,
+                "unsupported or mixed face reconstruction profile")
+        return profile
+    if "induction_transport" in case:
+        require(case["induction_transport"] == LOW_DISSIPATION_POINT, "unsupported induction transport profile")
+        return LOW_DISSIPATION_POINT
+    return None
+
+
+def boost_velocity(case):
+    if "frame" in case:
+        require(case["frame"] == RIGID_REST_FRAME and case["motion"] == "rigid"
+                and "boost" not in case, "registered rigid mesh rest frame")
+        return tuple(-speed for speed in RIGID_VELOCITY)
+    if "boost" not in case:
+        return (0., 0., 0.)
+    index = case["boost"]
+    require(type(index) is int and index in BOOSTS, "registered B01 boost")
+    return BOOSTS[index]
+
+
 def verify_selection(case, catalog, witness, index):
     n, mesh, motion = case["n"], case["mesh"], case["motion"]
     origin = parent(index, n, mesh)
     require(sha(witness) == case["catalog_receipt_sha256"] and sha(catalog) == case["catalog_sha256"]
             and witness == encode(receipt(catalog, n, mesh, motion, origin)), "motion catalog receipt")
     allowed = selections(n, mesh, motion)
+    profile = evolution_profile(case)
+    if "frame" in case:
+        boost_velocity(case)
+        require(profile in RIGID_REST_PROFILES, "mesh rest frame requires a mesh-scaled full period")
+        for selection in allowed:
+            selection["args"][0] = "evolve-" + profile
+            selection["args"].insert(0, RIGID_REST_OPTION)
+    elif "boost" in case:
+        boost_velocity(case)
+        require(profile == COMPACT_CELL_AVERAGES and motion in ("fixed", "rigid"),
+                "B01 requires fixed or rigid compact wave input")
+        for selection in allowed:
+            selection["args"][0] = BOOST_MODE
+            selection["args"].append(str(case["boost"]))
+    elif profile is not None:
+        for selection in allowed:
+            selection["args"][0] = "evolve-" + profile
+        if profile == COMPACT_MESH_SCALED_RESIDUAL and (n, mesh, motion) == (32, "regular", "fixed"):
+            allowed += [dict(selection, seconds=28800) for selection in allowed
+                        if selection["wave"] == "standing" and selection["cap_count"] == 16 * n]
     require(case["program"] == "m2c-alfven" and any(all(type(case.get(k)) is type(v) and case[k] == v
                 for k, v in selection.items()) for selection in allowed), "full-period native selection or resources")
     fixed_hash = hashlib.sha256(DOMAIN)

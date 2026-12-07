@@ -3,7 +3,9 @@
 import struct
 import unittest
 from fractions import Fraction as F
+from math import ceil, floor
 
+from clip_exchange_window import integrate
 from review_contact_path import extra_ticks, sampling_code
 from compare_coupled_branches import (
     Bounds,
@@ -157,6 +159,58 @@ class CoupledRefinementTests(unittest.TestCase):
         self.assertLessEqual(lo, sum(terms))
         self.assertGreaterEqual(hi, sum(terms))
         self.assertLessEqual(hi - lo, F(len(terms), Bounds.grid))
+
+    def test_matched_and_rounded_bins_retain_per_bin_outward_bounds(self):
+        acc = ExchangeDifference((F(3),) * 9, F(1, 2))
+        coarse = step(0, 2, 1, 2, 2, 2)
+        acc.add_bin(coarse, step(0, 1, F(1, 2), 1, 1, 0))
+        acc.add_bin(coarse, step(1, 2, F(7, 16), 2, 2, 3))
+
+        def intervals(*terms):
+            low = sum(floor(x * Bounds.grid) for x in terms)
+            high = sum(ceil(x * Bounds.grid) for x in terms)
+            return F(low, Bounds.grid), F(high, Bounds.grid)
+
+        values = acc.finish()["scaled"]
+        native = intervals(F(1, 6), F(1, 24))
+        self.assertEqual(values["signed"], [native] * 9)
+        self.assertEqual(values["absolute_net"], [native] * 9)
+        self.assertEqual(values["exact_tag_signed"], [intervals(F(1, 6))] * 9)
+        self.assertEqual(values["exact_tag_absolute_net"], [intervals(F(1, 6))] * 9)
+        self.assertEqual(values["coarse_clock_bound"], [(0, 0)] * 9)
+        self.assertEqual(values["coarse_signed_clock_bias"], [(0, 0)] * 9)
+        self.assertEqual(values["fine_clock_bound"], [intervals(F(1, 24))] * 9)
+        self.assertEqual(values["fine_signed_clock_bias"], [intervals(-F(1, 24))] * 9)
+        self.assertEqual(values["gcl"], [intervals(F(1, 3), F(2, 3))] * 8)
+
+    def test_clipped_integer_ratios_match_rational_integrals_and_directed_rounding(self):
+        scales = tuple(F(i + 2, i + 1) for i in range(9))
+        tick = F(1, 6)
+        coarse = step(0, 7, F(9, 8), -F(1, 3), F(5, 7), -F(2, 5))
+        fine = step(1, 5, F(11, 14), F(11, 13), -F(17, 19), F(5, 13))
+        acc = ExchangeDifference(scales, tick)
+        acc.add_bin(coarse, fine)
+
+        cs, cj = integrate(-F(1, 3), F(5, 7), F(1), F(1, 7), F(5, 7))
+        fs, fj = integrate(F(11, 13), -F(17, 19), F(1))
+        coarse_tag, fine_tag = 7 * tick, 4 * tick
+        coarse_clock, fine_clock = coarse.h - coarse_tag, fine.h - fine_tag
+        expected = dict(
+            signed=abs(coarse.h * cs - fine.h * fs),
+            absolute_net=abs(coarse.h * cj - fine.h * fj),
+            exact_tag_signed=abs(coarse_tag * cs - fine_tag * fs),
+            exact_tag_absolute_net=abs(coarse_tag * cj - fine_tag * fj),
+            coarse_clock_bound=abs(coarse_clock) * cj,
+            fine_clock_bound=abs(fine_clock) * fj,
+            coarse_signed_clock_bias=coarse_clock * cs,
+            fine_signed_clock_bias=fine_clock * fs,
+            gcl=abs(F(4, 7) * -F(2, 5) - F(5, 13)),
+        )
+        actual = acc.finish()["scaled"]
+        for name, value in expected.items():
+            with self.subTest(field=name):
+                grids = [value * Bounds.grid / scale for scale in scales[:len(actual[name])]]
+                self.assertEqual(actual[name], [(F(floor(v), Bounds.grid), F(ceil(v), Bounds.grid)) for v in grids])
 
     def test_cell_volume_weighting_and_vector_norm_use_fixed_initial_scales(self):
         eps = F(1, 1 << 15)

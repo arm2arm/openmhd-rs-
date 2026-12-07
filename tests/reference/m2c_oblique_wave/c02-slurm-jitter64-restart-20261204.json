@@ -1,0 +1,87 @@
+{
+  "arrays": {
+    "earlier_timeout": "212",
+    "next": "365",
+    "replay": "363"
+  },
+  "body_manifest": {
+    "bytes": 2601,
+    "sha256": "479b601ea74c387fad7de98e7a0198f024d68c28b35825958a60e21ca6257ae2"
+  },
+  "cases": [
+    {
+      "binary_sha256": "ec0e085336fedf877527ac115f221b9359ebc3c43b7668f3b57eb328dfdcfd81",
+      "checkpoint": {
+        "bytes": 41943591,
+        "sha256": "a4a0fe2af70f1c4091939f4a6f45c63592edbe49defd098e1699f931956ab387"
+      },
+      "counts": {
+        "FACE_RECONSTRUCTION": 2,
+        "STAGE": 4
+      },
+      "job_id": "364",
+      "last": 288,
+      "original_checkpoint_compared": false,
+      "original_trace_matches": true,
+      "original_workflow": "19329e31-67e7-4a47-bba5-027491d2ede4",
+      "parent": {
+        "bytes": 41943591,
+        "sha256": "59fdab0af9afd8ab4e2f02a9025d36839a2e7d3b492c9acd56d706166489f044",
+        "step": 286,
+        "workflow": "99bf64a4-1df5-4ec7-9fd2-48b72d6f8268"
+      },
+      "runner_sha256": "0a0cd2c4d893aa4a9628ac3a3fa12fe4270f24fe1c62f8cf4fceae30224422ce",
+      "seconds": 1866.2894156189868,
+      "segment_runner_sha256": "de0297b47347cfa9a944080990d14e10e48083836690923d561b9409f06510f8",
+      "stdout": {
+        "bytes": 2184,
+        "sha256": "392e9960d6a8ba2d92d5db003f2a052f7fc4d7043c4b24117cee0030f5a37b7c"
+      },
+      "task": 0
+    },
+    {
+      "binary_sha256": "ec0e085336fedf877527ac115f221b9359ebc3c43b7668f3b57eb328dfdcfd81",
+      "checkpoint": {
+        "bytes": 41943591,
+        "sha256": "1f9af1371753be26d9a5fa1ea0054432e8f19bc913e32c885cc52918619862b8"
+      },
+      "counts": {
+        "FACE_RECONSTRUCTION": 2,
+        "STAGE": 4
+      },
+      "job_id": "363",
+      "last": 285,
+      "original_checkpoint_compared": false,
+      "original_trace_matches": true,
+      "original_workflow": "e546749b-0bba-4ef1-9679-5b95000caf4b",
+      "parent": {
+        "bytes": 41943591,
+        "sha256": "0b2374297937dabe8b42d7819bfbb84d3d4f5909b7f653a3857f86f2d57bb8cb",
+        "step": 283,
+        "workflow": "c063297f-a8c0-419f-a1b3-91e5ae20ee8f"
+      },
+      "runner_sha256": "0a0cd2c4d893aa4a9628ac3a3fa12fe4270f24fe1c62f8cf4fceae30224422ce",
+      "seconds": 1869.4683505439898,
+      "segment_runner_sha256": "de0297b47347cfa9a944080990d14e10e48083836690923d561b9409f06510f8",
+      "stdout": {
+        "bytes": 2188,
+        "sha256": "e1a5056d62e78cbb51e5a435e1efdc62a3e8a2672abbefce6b339871c9417777"
+      },
+      "task": 1
+    }
+  ],
+  "full_period_accepted": false,
+  "matched_original_stage_traces": true,
+  "resource": {
+    "child_seconds": 7200,
+    "earlier_child_seconds": 1800,
+    "memory_gib": 32,
+    "slurm_seconds": 7500,
+    "threads": 8
+  },
+  "runtime_proof": {
+    "bytes": 2176,
+    "sha256": "7f4caeddf0b55c5321247b5988aa3a84fd2845df6e7c7fe283efbecbb1c32878"
+  },
+  "schema": "openmhd.slurm.c02-jitter64-restart.v1"
+}

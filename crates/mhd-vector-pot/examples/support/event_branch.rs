@@ -1,6 +1,9 @@
 //! One coupled S20 branch; the candidate selects its physical clock without oracle times.
 use super::coupled_trace::{words, write_stages};
-use mhd_vector_pot::moving3::{PeriodicMhd3, Result};
+use mhd_vector_pot::moving3::{
+    PeriodicMhd3, Result,
+    event::{CertifiedEventPlan3, EventBranchSummary3, EventStep3},
+};
 use moving_mesh::three_d::{
     FaceKey3, Image3, Vec3,
     kinetic::{
@@ -136,39 +139,13 @@ pub fn run(
     let mut selected = 0usize;
     let mut last = 0;
     for _ in 0..count {
-        let old_epoch = branch.state().geometry().epoch();
         let step = branch
             .advance()?
             .ok_or("trial ended before requested interval")?;
         let span = step.interval;
         let (left, right) = (span.begin.tick, span.end.tick);
         last = right;
-        let state = branch.state();
-        write!(
-            out,
-            "INTERVAL {left} {right} {} {}",
-            old_epoch.value(),
-            state.geometry().epoch().value()
-        )?;
-        words(
-            out,
-            [
-                span.begin.elapsed_arg,
-                span.end.elapsed_arg,
-                span.begin.time_arg,
-                span.end.time_arg,
-                span.step_arg,
-                span.endpoint_weight,
-            ],
-        )?;
-        write_stages(
-            out,
-            [left, right],
-            state,
-            &step.report,
-            &step.predictor,
-            &step.ledger,
-        )?;
+        record_physical_step(out, &step, branch.state())?;
         if let Some(row) = step.ledger.faces().get(&de) {
             for (k, sample) in [(left, row.old), (right, row.predictor)] {
                 if sample.area > 0. {
@@ -211,5 +188,185 @@ pub fn run(
         u8::from(count == total)
     )?;
     out.flush()?;
+    Ok(())
+}
+
+fn record_physical_step(
+    out: &mut impl Write,
+    step: &EventStep3,
+    state: &PeriodicMhd3,
+) -> Result<()> {
+    let span = step.interval;
+    let (left, right) = (span.begin.tick, span.end.tick);
+    let [old_epoch, new_epoch] = step.ledger.geometry_epochs();
+    write!(
+        out,
+        "INTERVAL {left} {right} {} {}",
+        old_epoch.value(),
+        new_epoch.value()
+    )?;
+    words(
+        out,
+        [
+            span.begin.elapsed_arg,
+            span.end.elapsed_arg,
+            span.begin.time_arg,
+            span.end.time_arg,
+            span.step_arg,
+            span.endpoint_weight,
+        ],
+    )?;
+    write_stages(
+        out,
+        [left, right],
+        state,
+        &step.report,
+        &step.predictor,
+        &step.ledger,
+    )
+}
+
+fn record_refinement_windows(out: &mut impl Write, plan: &CertifiedEventPlan3) -> Result<()> {
+    for witness in plan.witnesses() {
+        let FaceKey3::Interior { lo, hi, hi_image } = witness.face else {
+            return Err("unexpected physical boundary in refinement window".into());
+        };
+        let [[a, b], [c, d]] = witness.root_bounds;
+        let [x, y, z] = hi_image.0;
+        writeln!(
+            out,
+            "REFINEMENT_WINDOW {} {} {x} {y} {z} {} {} {a} {b} {c} {d}",
+            lo.entity(),
+            hi.entity(),
+            witness.component,
+            witness.root_fraction_bits,
+        )?;
+    }
+    Ok(())
+}
+
+pub fn inspect_certified_clock(
+    out: &mut impl Write,
+    sim: &PeriodicMhd3,
+    plan: &CertifiedEventPlan3,
+) -> Result<()> {
+    record_refinement_windows(out, plan)?;
+    for level in [8, 9, 10] {
+        let branch = sim.certified_event_branch(level, plan)?;
+        let knots = branch.knots();
+        writeln!(
+            out,
+            "REFINEMENT_SCHEDULE {level} {} {}",
+            knots.len() - 1,
+            knots.last().ok_or("empty certified clock")?,
+        )?;
+    }
+    out.flush()?;
+    Ok(())
+}
+
+pub fn refine_certified(
+    out: &mut impl Write,
+    sim: &PeriodicMhd3,
+    plan: &CertifiedEventPlan3,
+) -> Result<()> {
+    record_refinement_windows(out, plan)?;
+    let result = sim.review_event_refinements(plan, |level, step, state| {
+        writeln!(out, "REFINEMENT_STEP {level}")?;
+        record_physical_step(out, step, state)?;
+        out.flush()?;
+        Ok(())
+    })?;
+    for branch in &result.branches {
+        record_refinement_summary(out, branch)?;
+    }
+    for (pair, levels) in result.pairs.iter().zip(result.branches.windows(2)) {
+        let lower = levels[0].level;
+        let upper = levels[1].level;
+        let exchanges = &pair.exchange;
+        let endpoint = &pair.endpoint;
+        write!(
+            out,
+            "REFINEMENT_EXCHANGE {lower} {upper} {}",
+            exchanges.face_bins
+        )?;
+        words(
+            out,
+            exchanges
+                .signed
+                .into_iter()
+                .chain(exchanges.absolute_net)
+                .chain(exchanges.flux_clock_bound)
+                .chain(exchanges.tag_weighted_signed)
+                .chain(exchanges.tag_weighted_absolute_net)
+                .chain(exchanges.gcl)
+                .chain([
+                    exchanges.area_time,
+                    exchanges.tag_weighted_area_time,
+                    exchanges.area_clock_bound,
+                ]),
+        )?;
+        write!(
+            out,
+            "REFINEMENT_ENDPOINT {lower} {upper} {}",
+            u8::from(pair.within_tolerance)
+        )?;
+        words(
+            out,
+            endpoint
+                .gas_l1
+                .into_iter()
+                .chain(endpoint.gas_max)
+                .chain(endpoint.field_l1)
+                .chain(endpoint.field_max)
+                .chain([endpoint.field_vector_l1, endpoint.field_vector_max]),
+        )?;
+    }
+    writeln!(
+        out,
+        "REFINEMENT_VERDICT {}",
+        u8::from(result.within_candidate_tolerance)
+    )?;
+    out.flush()?;
+    if !result.within_candidate_tolerance {
+        return Err("adjacent event refinements exceeded the candidate tolerance".into());
+    }
+    Ok(())
+}
+
+pub fn refine_certified_level(
+    out: &mut impl Write,
+    sim: &PeriodicMhd3,
+    plan: &CertifiedEventPlan3,
+    level: u8,
+) -> Result<()> {
+    record_refinement_windows(out, plan)?;
+    let summary = sim.review_event_refinement(level, plan, |step, state| {
+        writeln!(out, "REFINEMENT_STEP {level}")?;
+        record_physical_step(out, step, state)?;
+        out.flush()?;
+        Ok(())
+    })?;
+    record_refinement_summary(out, &summary)?;
+    out.flush()?;
+    Ok(())
+}
+
+fn record_refinement_summary(out: &mut impl Write, branch: &EventBranchSummary3) -> Result<()> {
+    write!(
+        out,
+        "REFINEMENT_LEVEL {} {} {}",
+        branch.level, branch.intervals, branch.end_tick
+    )?;
+    words(
+        out,
+        [
+            branch.min_density,
+            branch.min_pressure,
+            branch.max_gcl_residual,
+            branch.max_solve_residual,
+            branch.max_mean_error,
+        ],
+    )?;
     Ok(())
 }

@@ -1,0 +1,177 @@
+{
+  "archive": {
+    "bytes": 397365,
+    "members": {
+      "refined/standing-10/release.json": {
+        "bytes": 3601,
+        "sha256": "4bf48f748cf1520fb38db7610e4e7352f3eb94b2a263493628ae7e6702d8cb68"
+      },
+      "refined/standing-10/state/verified-start.json": {
+        "bytes": 339,
+        "sha256": "9a823066825d5d879fe9b245e2084e0215801d6ca224ac5d418541a175652522"
+      },
+      "refined/standing-9/release.json": {
+        "bytes": 3599,
+        "sha256": "d40ca2b63dd407803cc74f910c6e1105d1960f692d34c49387da1622a3665bd1"
+      },
+      "refined/standing-9/state/verified-start.json": {
+        "bytes": 338,
+        "sha256": "5e777a3bfc579e659c1eecffceee93de28103d37345727fba95dc32b39e4c732"
+      },
+      "refined/travelling-10/release.json": {
+        "bytes": 3605,
+        "sha256": "4dc0f5fbf7e90709d4274e9c9a32749f9470270f6e12b82f9aeca2db60450e69"
+      },
+      "refined/travelling-10/state/verified-start.json": {
+        "bytes": 339,
+        "sha256": "1c66cd10379a0fa9157063d1cf0a86ab53eece843c8c64de360084992522c41c"
+      },
+      "refined/travelling-9/release.json": {
+        "bytes": 3602,
+        "sha256": "33bd03dd0a43756467bd267410fdb7e893be37d946eef64d0457f092318e36cd"
+      },
+      "refined/travelling-9/state/verified-start.json": {
+        "bytes": 338,
+        "sha256": "5503677c4139fca5101a34b36cf7efc4440722c9def1e52c014c8b71461aedd7"
+      },
+      "standing/captured.json": {
+        "bytes": 110985,
+        "sha256": "c63a4290d9a7633a3723b6320856bb74b4004c4ae66148d26bfcaf8e581a8ffd"
+      },
+      "standing/release.json": {
+        "bytes": 2922,
+        "sha256": "d3d0f1024ab737913fe35fc7c4f9e1abebe4716ab17e3413194aac7fafbe4883"
+      },
+      "standing/review/state/outputs/review.json": {
+        "bytes": 371595,
+        "sha256": "bde50252f38cfd5a3287604b7a8ba6ce4b5df40173458ded2447fd23d6b814ef"
+      },
+      "standing/review/state/result.json": {
+        "bytes": 431,
+        "sha256": "18ad84094ac4f10fd97cacc158d14a6eb2bc5db53fbe1c76adac053a42d18a96"
+      },
+      "standing/review/state/terminal.json": {
+        "bytes": 219,
+        "sha256": "160705ecd33c0cc853ecd9fe4f1b93a40e0f231ed4ecff3810d3682a12eba32c"
+      },
+      "standing/state/checkpoint.bin": {
+        "bytes": 82460,
+        "sha256": "4d9f2952607d6662b3359ad888fc0bd96ebba8cf4022c23485b7c2304ad5b229"
+      },
+      "standing/state/outputs/checkpoint.json": {
+        "bytes": 425,
+        "sha256": "12190d79f400f457f3fed16901e02c4f9a26cdf7e2a90e756989ea1b32bb68da"
+      },
+      "standing/state/outputs/result.json": {
+        "bytes": 98140,
+        "sha256": "30fb2ef9de3e31dcf97bd2ed0215b98aa4c5fe227d6295fbd3040db668bdd62d"
+      },
+      "standing/state/result.json": {
+        "bytes": 686,
+        "sha256": "b516663fa18c6f9c012529cd1234e0018a81b97a41aa64366f334f8f0144d8ca"
+      },
+      "standing/state/terminal.json": {
+        "bytes": 205,
+        "sha256": "c5ed8c092383224708ebd65ee2d03e3505d2a81179b784045644bd0ab2f6901e"
+      },
+      "standing/verified.json": {
+        "bytes": 398161,
+        "sha256": "d5e5b3428e9ca5880c807788c2f03cc8c7bb7b3b1fac16de2d8f7179391eb8d8"
+      },
+      "travelling/captured.json": {
+        "bytes": 111605,
+        "sha256": "91c0355f6f767bd5618315e7a5e36b9036fd50c981335e88cfbb9d2e61089d20"
+      },
+      "travelling/release.json": {
+        "bytes": 2926,
+        "sha256": "ccd72709786f92b87804741923386cb7b1f42707074a5cbf5c3c937cfd75b8e0"
+      },
+      "travelling/review/state/outputs/review.json": {
+        "bytes": 371490,
+        "sha256": "c3b9c33105a2f6c9196a19166d95162be4680729f4542a809b6343bf994b4628"
+      },
+      "travelling/review/state/result.json": {
+        "bytes": 431,
+        "sha256": "d8fa58e59329274fe8255afe938842f6c61a5897c4d34cf1bdcc511eea2effbc"
+      },
+      "travelling/review/state/terminal.json": {
+        "bytes": 219,
+        "sha256": "a822fb0b342463771ecaed3005a540cffb6835292f18972b527347e059021dbe"
+      },
+      "travelling/state/checkpoint.bin": {
+        "bytes": 82460,
+        "sha256": "f00eeb7c2eeb58ec8dcf93cddaaf428684f756c9f65609bb197c70d839f8ba2a"
+      },
+      "travelling/state/outputs/checkpoint.json": {
+        "bytes": 425,
+        "sha256": "a36359f9c314510ce9b8f841c1657084f045efec0692e7618475625490aad977"
+      },
+      "travelling/state/outputs/result.json": {
+        "bytes": 98696,
+        "sha256": "57b910574841b5a07ca34372f1d11cedf42c7a2622043da88c346fd6db72639f"
+      },
+      "travelling/state/result.json": {
+        "bytes": 686,
+        "sha256": "9ca6f2423a26a21da38eb6a21f17ec93251a2700f9fa7931ad0fa09716aeeb81"
+      },
+      "travelling/state/terminal.json": {
+        "bytes": 205,
+        "sha256": "198d478d5ba54c7a72c2b46c2ad306bd38f3452c4b3828f751b96cf7332b077b"
+      },
+      "travelling/verified.json": {
+        "bytes": 398056,
+        "sha256": "780347c16be35da906684424e71646912df722d28bc018e9f565acf73d1d908e"
+      },
+      "window/refinements/summary.json": {
+        "bytes": 381,
+        "sha256": "f788458de45798dfa0195669e881f79062c43135d27963f2583e62aa1a0d0e60"
+      },
+      "window/summary.json": {
+        "bytes": 432,
+        "sha256": "dc4bc49fbb81b34bac1dc4a04de023f730b9c885d2f07f6f7bfe970a93d9e17f"
+      }
+    },
+    "sha256": "db42d418912f94573d9ff7a778d01180d814af965679e7275fe7c2f83b2386f0"
+  },
+  "coarse_cases": {
+    "standing": {
+      "checked_checkpoint": {
+        "bytes": 82460,
+        "sha256": "4d9f2952607d6662b3359ad888fc0bd96ebba8cf4022c23485b7c2304ad5b229"
+      },
+      "compulsory_face_samples": 3099,
+      "intervals": 258,
+      "review": "4fecfce3-290e-4813-aeb5-869d012bc454",
+      "time": 0.004175956904881631,
+      "verified_clocks": {
+        "10": 1026,
+        "8": 258,
+        "9": 514
+      },
+      "workflow": "1cd1e3e9-1c05-4ea2-819f-10fbcc9dc096"
+    },
+    "travelling": {
+      "checked_checkpoint": {
+        "bytes": 82460,
+        "sha256": "f00eeb7c2eeb58ec8dcf93cddaaf428684f756c9f65609bb197c70d839f8ba2a"
+      },
+      "compulsory_face_samples": 3099,
+      "intervals": 258,
+      "review": "b0f55eac-54e6-49a1-9410-925dac5e677b",
+      "time": 0.004175956904881631,
+      "verified_clocks": {
+        "10": 1026,
+        "8": 258,
+        "9": 514
+      },
+      "workflow": "9d7c76ae-0ecc-4db2-892a-60e5ed7ce9b0"
+    }
+  },
+  "coarse_passed": true,
+  "refinement_release": {
+    "child_seconds": 14220,
+    "workflow_seconds": 14400
+  },
+  "whole_C02": false,
+  "window": 2
+}

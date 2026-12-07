@@ -1,0 +1,92 @@
+{
+  "B_L1_over_amplitude": 0.6795248665468384,
+  "archive": {
+    "bytes": 154118,
+    "members": {
+      "native/captured.json": {
+        "bytes": 2438,
+        "sha256": "d326c1ea005dd701fe3366c6eb0d319b0692cfbe5904c4c6515a6f568c999407"
+      },
+      "native/case.json": {
+        "bytes": 838,
+        "sha256": "115edc4632966e39b49f8d3d5d66de1665b54adba37c71d2c03ae6e797289f5c"
+      },
+      "native/outputs/result.json": {
+        "bytes": 1584,
+        "sha256": "ae602c8c35a59b1777abed092badbf485d7e69ce20b729555fb46f5d84b6fcaa"
+      },
+      "native/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "native/plan.json": {
+        "bytes": 724,
+        "sha256": "1dd818deef1edbbac77fef8b2624a8917d70a2899b59e472c6f6dd5d9af0157b"
+      },
+      "native/result.json": {
+        "bytes": 550,
+        "sha256": "8f9de5d77b6d1d97f504563839ff0cdf241a8e239b9883b3bc905513178e4b32"
+      },
+      "native/terminal.json": {
+        "bytes": 205,
+        "sha256": "0b25042c7a395d90b3070f4fd027ca97e378d1d2b17ee5b8ab7f9efa1636ba40"
+      },
+      "native/trace.gz": {
+        "bytes": 165620,
+        "sha256": "43ae5cec87c78108e05e2bed9eaedf686b1f54cd73376a7cb38353c73d760d10"
+      },
+      "native/verified-start.json": {
+        "bytes": 333,
+        "sha256": "72030fb96b8b3db9fd6979f0664e651b231a43ebd313a4c394526ef578c4dfb9"
+      },
+      "release.json": {
+        "bytes": 6727,
+        "sha256": "757a5759b11de19b215ce59530d73db599e9975ae2a466e60affe9e2dca41b34"
+      },
+      "review/job.json": {
+        "bytes": 3290,
+        "sha256": "0f4972ac5b30e799c8ab8e3cc9a70c80cf48bc9b6b21c97a034d27abfb68b6f6"
+      },
+      "review/outputs/review.json": {
+        "bytes": 3137,
+        "sha256": "3dac12448d189b232165589c12334101950685fec98c53caa49bcf668ce6c896"
+      },
+      "review/result.json": {
+        "bytes": 418,
+        "sha256": "7cea6da07aa8dc802c457e4ba5c867b86443e23b0478991b8303f26a6e188f17"
+      },
+      "review/terminal.json": {
+        "bytes": 197,
+        "sha256": "42cf514621929f27daf9848dea72f0134b35ce260103d0a061ba30b6a1105278"
+      },
+      "review/verified-start.json": {
+        "bytes": 329,
+        "sha256": "94917f4ef488712f9e971946d860246d8f9e4fd0bdb55a26f3cb03231a232217"
+      },
+      "review/verified.json": {
+        "bytes": 3826,
+        "sha256": "4e64da82e09cb2633c2119603203323b68d64c1bc7ed2acf2989876c6a98da09"
+      }
+    },
+    "sha256": "5a14bada51647fde02c97aa66d0ec2abfa82d59591fcef7be5ffa837d80da1d9"
+  },
+  "fit_resolutions": [
+    16,
+    32,
+    64
+  ],
+  "independent_review": "c2ce55ae-8f96-4adc-9ca7-4752985e5a41",
+  "native": "3b39889f-e1d2-4760-b3a1-7e3809aa2dfc",
+  "original_B_L1_over_amplitude": 0.6686936939008248,
+  "physical_checks": {
+    "gas_budgets": true,
+    "gcl": true,
+    "mean_field": true,
+    "positive_stages": true,
+    "projection": true,
+    "quadratic_face_coverage": true
+  },
+  "scope": "Coarsest fixed travelling result for the screened residual correction",
+  "source": "d277c182aa9af87cba4aaecde161486fdabbaf29",
+  "whole_C02": false
+}

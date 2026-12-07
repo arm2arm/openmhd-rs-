@@ -1,0 +1,144 @@
+{
+  "binary": {
+    "bytes": 6582216,
+    "sha256": "46939833189b58b35c0ecf9559fcbac353c65ab0175ac03ffb33c34a0a7aeaab"
+  },
+  "case": {
+    "args": [
+      "--rigid-rest-frame",
+      "evolve-compact-cell-averages-projected-initial-v1",
+      "standing",
+      "catalog.txt",
+      "4",
+      "256"
+    ],
+    "binary": "2b7edc30140f760c901dafa601d320fe63e6755b7441b8bf0d8377763281971e",
+    "candidate_sources": {
+      "bytes": 96860,
+      "sha256": "63453229800855281183da2993a2e4f49dcd49bd55ef6dc94e32c294b4ba8004"
+    },
+    "cap_count": 256,
+    "catalog_receipt_sha256": "afa5100ae78238b44f68c555c76f1f0a35d91ea8d189df2a7e77631da7a13c29",
+    "catalog_sha256": "f60e2403dcb1d96c8e6b06e486fdc817050575ce39c787d58c398da55b12f805",
+    "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+    "frame": "rigid-mesh-rest-v1",
+    "memory": "16Gi",
+    "mesh": "jitter",
+    "motion": "rigid",
+    "n": 16,
+    "program": "m2c-alfven",
+    "seconds": 14400,
+    "source": "61f817a0197c2823bda5dc604c65c485338e2bd0",
+    "threads": 4,
+    "variant": "averaged-periodic-screen",
+    "wave": "standing"
+  },
+  "cells": 4096,
+  "damping_reduction": 0.49456167512997684,
+  "eligible_for_bounded_evolution": true,
+  "evolution_performed": false,
+  "ideal_phase_rate": 9.42477796076938,
+  "initial_B_L1_over_amplitude": 0.019088747243123545,
+  "initial_mode": {
+    "amplitude_ratio": 0.9992840672200484,
+    "in_phase": 0.9992840671980875,
+    "phase_radians": -6.629724288125022e-06,
+    "quadrature": -6.624977851136581e-06,
+    "relative_residual_rms": 0.0226955446278605
+  },
+  "job": "1199",
+  "max_initial_field_word_error": 0.0,
+  "prior": {
+    "inputs_sha256": "428bfbb1fd85774f2f16a43f2fae22abe3aa5fd0cd79d509fb36f882024c527f",
+    "native_job": "1158",
+    "review_job": "1159",
+    "review_sha256": "fb0f3ef612bef590063bfc56c756867f4db2a357aa10e79bcad0e3f877e03d7d"
+  },
+  "reports": {
+    "baseline": {
+      "mean_target": [
+        2.474412202523366e-17,
+        -1.336604755877485e-18,
+        -2.2304495083573864e-18
+      ],
+      "modes": {
+        "correction": {
+          "amplitude_rate": 9.15016286001322,
+          "off_mode_rate_rms": 10.844172493514776,
+          "phase_rate": 8.94547592990739
+        },
+        "geometry": {
+          "amplitude_rate": 0.0,
+          "off_mode_rate_rms": 0.0,
+          "phase_rate": 0.0
+        },
+        "raw": {
+          "amplitude_rate": -11.379793696643501,
+          "off_mode_rate_rms": 10.80676260158434,
+          "phase_rate": 0.2433702218974473
+        },
+        "realized": {
+          "amplitude_rate": -2.2296308366302826,
+          "off_mode_rate_rms": 1.6877657119564,
+          "phase_rate": 9.188846151804837
+        },
+        "target": {
+          "amplitude_rate": -2.2008815031691267,
+          "off_mode_rate_rms": 1.902025581099483,
+          "phase_rate": 9.188655882664786
+        }
+      },
+      "solve": {
+        "fallbacks": 0,
+        "iterations": 454,
+        "rhs_norm": 0.26538552603353255,
+        "true_residual": 9.801718461282165e-12
+      }
+    },
+    "half-jump": {
+      "mean_target": [
+        5.016552630113594e-19,
+        3.928177496873882e-17,
+        1.2545451303897745e-17
+      ],
+      "modes": {
+        "correction": {
+          "amplitude_rate": 10.272587137667884,
+          "off_mode_rate_rms": 10.823143447836584,
+          "phase_rate": 8.94028297856867
+        },
+        "geometry": {
+          "amplitude_rate": 0.0,
+          "off_mode_rate_rms": 0.0,
+          "phase_rate": 0.0
+        },
+        "raw": {
+          "amplitude_rate": -11.399528012812842,
+          "off_mode_rate_rms": 10.80691223068966,
+          "phase_rate": 0.24306909730167456
+        },
+        "realized": {
+          "amplitude_rate": -1.1269408751449583,
+          "off_mode_rate_rms": 1.4562588536733914,
+          "phase_rate": 9.183352075870344
+        },
+        "target": {
+          "amplitude_rate": -1.1000002735644223,
+          "off_mode_rate_rms": 1.5249766117960577,
+          "phase_rate": 9.18659556648446
+        }
+      },
+      "solve": {
+        "fallbacks": 0,
+        "iterations": 454,
+        "rhs_norm": 0.27925226306945666,
+        "true_residual": 9.449485273181748e-12
+      }
+    }
+  },
+  "schema": "m2c-c02-projected-half-jump-probe-v1",
+  "thresholds": {
+    "maximum_added_phase_rate_error": 0.05,
+    "minimum_damping_reduction": 0.2
+  }
+}

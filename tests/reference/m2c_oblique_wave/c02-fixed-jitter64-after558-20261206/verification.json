@@ -1,0 +1,156 @@
+{
+  "continuation_array_forms": {
+    "standing": "0",
+    "travelling": "1"
+  },
+  "files": {
+    "advance_slurm_residual_segment.py": {
+      "bytes": 8076,
+      "sha256": "0e03514041cdd3647fe5749b2c2b1305029e7600be3fbaa2e42f53e3e8b6b40f"
+    },
+    "advance_slurm_residual_segment.sbatch": {
+      "bytes": 626,
+      "sha256": "55ce2a0a0f8f07ec395e2243da19faa94970b381875a8f5ae6d382e3fe38ac2b"
+    },
+    "preflight.py": {
+      "bytes": 3044,
+      "sha256": "0cf6fba156e28367f3f1e92c4e09812e79540404ca22494ea9ff8151885354ad"
+    },
+    "submit_slurm_residual_array.py": {
+      "bytes": 5642,
+      "sha256": "9ef3a6b1648e8ff15866f037551f39cc9c9594ddb4f54b72e75201eab6df45f7"
+    }
+  },
+  "native_resources": {
+    "cpus": 8,
+    "memory": "32GiB",
+    "walltime": "12:00:00"
+  },
+  "original_array_form": "0-1",
+  "original_preflight_failure": {
+    "detail": "The launcher rejected the already verified held-array submission while preparing its successor.",
+    "error": "original residual array invocation",
+    "returncode": 1,
+    "stderr": {
+      "bytes": 526,
+      "sha256": "b4e3fe1c05a3c4e8dfef2b61ba9bbe5d9ef39478fce3d9ffe4393b662d037ee2"
+    }
+  },
+  "preflight": {
+    "bad_receipt_rejected": true,
+    "cases": {
+      "0": {
+        "checkpoint": {
+          "bytes": 41943591,
+          "sha256": "d0b09eed76b6aa0833c6fdbfdb657f2290973e2df7fa09cfba2dc79fec834bab",
+          "slurm": {
+            "array_id": "365",
+            "job_id": "412",
+            "task": 0
+          },
+          "step": 589
+        },
+        "inputs": {
+          "bytes": 3528,
+          "sha256": "e8851e6fa943112756c5067e650f3bfd311da5f7ae9bc21fae5cfa2d98ab4249"
+        },
+        "native_executed": false,
+        "parent": {
+          "bytes": 2361,
+          "sha256": "bde4626de8fd3bdd705a599a4f636c636d1bb0e350ed17dc3e3be644ff979cd7"
+        },
+        "seconds_per_step": 85.33238792020691,
+        "time": 0.15372741356095404
+      },
+      "1": {
+        "checkpoint": {
+          "bytes": 41943591,
+          "sha256": "96be6fb1573c801b8ac91a1bef1a303689383e4b76d310fc830cb3e86e868693",
+          "slurm": {
+            "array_id": "365",
+            "job_id": "365",
+            "task": 1
+          },
+          "step": 583
+        },
+        "inputs": {
+          "bytes": 3528,
+          "sha256": "17b871d3819f20f496cd57e5a4a49ea0363b0b18211662f1ba538eb15420de49"
+        },
+        "native_executed": false,
+        "parent": {
+          "bytes": 2364,
+          "sha256": "b2b28ec7a32e5ecc7ce5a4a6054bd6ff6e25e0fe88b465a066b777f60069dd43"
+        },
+        "seconds_per_step": 86.85816137182069,
+        "time": 0.15216142972162344
+      }
+    },
+    "live_native_started": false,
+    "source": {
+      "bytes": 380,
+      "sha256": "ee5b70dcad22b1e03944dc7c652de330621339e75d14d0a035d40bce26597e22"
+    },
+    "template": {
+      "bytes": 4584,
+      "sha256": "742303c2323b5e8c49a1c398ea8b77851e9591410d0864e0f6c0b1c480f077aa"
+    },
+    "wrong_task_rejected": true
+  },
+  "release": {
+    "controllers": {
+      "standing": {
+        "dependency": "afterok:558_0",
+        "job": "609",
+        "original_task": {
+          "ArrayJobId": "558",
+          "ArrayTaskId": "0",
+          "JobId": "580",
+          "JobState": "RUNNING",
+          "NumCPUs": "8"
+        },
+        "physical_continuation_started": false,
+        "preflight": {
+          "bytes": 1692,
+          "sha256": "53b3449f30f6cf45074ca0a4287d96e809f6f164ec26eab4136bdde367b7b903"
+        },
+        "script": {
+          "bytes": 626,
+          "sha256": "55ce2a0a0f8f07ec395e2243da19faa94970b381875a8f5ae6d382e3fe38ac2b"
+        },
+        "source": {
+          "bytes": 380,
+          "sha256": "ee5b70dcad22b1e03944dc7c652de330621339e75d14d0a035d40bce26597e22"
+        }
+      },
+      "travelling": {
+        "dependency": "afterok:558_1",
+        "job": "610",
+        "original_task": {
+          "ArrayJobId": "558",
+          "ArrayTaskId": "1",
+          "JobId": "558",
+          "JobState": "RUNNING",
+          "NumCPUs": "8"
+        },
+        "physical_continuation_started": false,
+        "preflight": {
+          "bytes": 1692,
+          "sha256": "53b3449f30f6cf45074ca0a4287d96e809f6f164ec26eab4136bdde367b7b903"
+        },
+        "script": {
+          "bytes": 626,
+          "sha256": "55ce2a0a0f8f07ec395e2243da19faa94970b381875a8f5ae6d382e3fe38ac2b"
+        },
+        "source": {
+          "bytes": 380,
+          "sha256": "ee5b70dcad22b1e03944dc7c652de330621339e75d14d0a035d40bce26597e22"
+        }
+      }
+    },
+    "original_array": "558",
+    "whole_C02": false
+  },
+  "schema": "m2c-c02-fixed-jitter64-conditional-continuations-v1",
+  "whole_C02": false
+}

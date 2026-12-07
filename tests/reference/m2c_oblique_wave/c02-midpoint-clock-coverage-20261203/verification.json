@@ -1,0 +1,306 @@
+{
+  "archive": {
+    "bytes": 45473,
+    "members": {
+      "build/build-0.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "build/build-1.log": {
+        "bytes": 3538,
+        "sha256": "bdf566862ae35f78a712beadd8626592419fc89aead8466439d845fc2b1cf547"
+      },
+      "build/build-2.log": {
+        "bytes": 99417,
+        "sha256": "1fcdaba2620638945bf6de65c6786bbf10b0d2ef4726f969419a3b79215fd0d0"
+      },
+      "build/build-3.log": {
+        "bytes": 99017,
+        "sha256": "1cd9c96a6d83b5d8b17b81566fabbb98063cd6df4648b5dd1885ade5be06328a"
+      },
+      "build/verified.json": {
+        "bytes": 22204,
+        "sha256": "523d9f9417063ce7c631e521c1dde55b4078ef4e777e28c97b2848e71b049896"
+      },
+      "independent/outputs/review.json": {
+        "bytes": 3883,
+        "sha256": "6e29b4cc1d271984d66f50b98f4eed074e8bcb745811a25e91822744678419e5"
+      },
+      "independent/result.json": {
+        "bytes": 426,
+        "sha256": "181216ed17119065a4a69cf69359108698eb2c07df68fc2717d5febacb7e0082"
+      },
+      "independent/review.py": {
+        "bytes": 6273,
+        "sha256": "91793aa0737003a21a43b70ec2c37f7ee7edc0758e8e2ea5fa48ed6a1d77c5ab"
+      },
+      "independent/selection.json": {
+        "bytes": 1041,
+        "sha256": "9057276f75c6996b91484cb8db7d06521ee76b7f54cdfd508cb0c0f9b34171e1"
+      },
+      "independent/terminal.json": {
+        "bytes": 213,
+        "sha256": "e8b1656e1d36bdb91e8a841bb7df83c2f53e5015053bfd72c4372ad95a2a7f39"
+      },
+      "independent/verified-start.json": {
+        "bytes": 337,
+        "sha256": "f1bc4998854c7e742ee53719da1331b67715e9bd20c7cddf3a567077362bdb53"
+      },
+      "independent/verified.json": {
+        "bytes": 4734,
+        "sha256": "aae4811849be5a303e997168d31b99fffac7e1ebf3ac209fcdd8af35687c22ea"
+      },
+      "launcher/run_c02_midpoint_clock_audit.py": {
+        "bytes": 8113,
+        "sha256": "59e4a31c86003ca52db736387a5e131fc87fa9ebae55660eb4372c5694082e6c"
+      },
+      "launcher/run_c02_midpoint_clock_audit_review.py": {
+        "bytes": 2432,
+        "sha256": "9eff5d9608516101a6cc91eeb1a099ef5b0470dd796abc3238f6798c86f7b923"
+      },
+      "measured-path/case.json": {
+        "bytes": 737,
+        "sha256": "455bcb5485831d9bec9ccdf4c6f6f97f4c2f304e9638c135190763d219ec7029"
+      },
+      "measured-path/catalog.txt": {
+        "bytes": 2866,
+        "sha256": "3409cf646f725f1aca0ed149f996ad314ac2f5dcaf00b2b6c1285bee5c837567"
+      },
+      "measured-path/outputs/result.json": {
+        "bytes": 1407,
+        "sha256": "3de845d7c8ef84fa8920d86646b07f6fef0de00215e994db26f5f581afa01684"
+      },
+      "measured-path/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "measured-path/result.json": {
+        "bytes": 561,
+        "sha256": "d862b19f2597cdde419b62f0763b0b88c05ee81ed1d1b52651233efc0ad18652"
+      },
+      "measured-path/terminal.json": {
+        "bytes": 227,
+        "sha256": "a0461c94c040f0f775481797b4cdb9a540266a5a476df40734385ad1dea749ad"
+      },
+      "measured-path/trace.txt": {
+        "bytes": 187359,
+        "sha256": "57637cfbe9df59efc93dd8154128199538e07babffbd6cfdcb9069f4bfd0fbfd"
+      },
+      "measured-path/verified-start.json": {
+        "bytes": 343,
+        "sha256": "3300bc5a7e1ad5b11dd4658d5c3e82de1896bb8d8a5ae3596aae58a91cd0a2b3"
+      },
+      "measured-path/verified.json": {
+        "bytes": 13220,
+        "sha256": "f8aec37c235d40772c74b3bcb1edd38e9238786baa2a1abb63bc49a120fe89f4"
+      },
+      "original/rounded-layer-review.json": {
+        "bytes": 2159,
+        "sha256": "3dc16774c28c5bb95c9fa38176bfcdc5232cdca9ca35322c0322e3c3a368cc0c"
+      },
+      "original/trace.txt": {
+        "bytes": 28735,
+        "sha256": "827bc6609939cd9931e23ff0ec38b1fb1df9626aa09b6b9c58f263ca5f2b99ac"
+      },
+      "product-control/case.json": {
+        "bytes": 739,
+        "sha256": "68e473b90d1a99ab0e54521565d10c8737c9670feec3af9e8c122811e2f4c4bf"
+      },
+      "product-control/catalog.txt": {
+        "bytes": 3886,
+        "sha256": "f2c8abbbded457329e8ec09d3d7f072df7444d49d13e0279d103016edc5b58ff"
+      },
+      "product-control/outputs/result.json": {
+        "bytes": 1328,
+        "sha256": "e0985c43ce6b8f7cc01cc3cea429270b6feab7ed40820b4722acbead86af4a76"
+      },
+      "product-control/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "product-control/result.json": {
+        "bytes": 563,
+        "sha256": "c797a90afea90111fe42a05b70980c0150a17f35dcc3e716758fdbdbc5a67c4b"
+      },
+      "product-control/terminal.json": {
+        "bytes": 231,
+        "sha256": "efa156f82a359257ff92a135721e0f93174b15c9022f7198c034ff8a1742ed30"
+      },
+      "product-control/trace.txt": {
+        "bytes": 63,
+        "sha256": "94da8dd711221bd692018bdd8ba1bf2924852569e8bf8672f7d2f5460a3eb3f7"
+      },
+      "product-control/verified-start.json": {
+        "bytes": 346,
+        "sha256": "94c8b1639bf5f46cc9da3dc6263ffd3ad838dbe421ca186dfe70be9c0d4d2c5d"
+      },
+      "product-control/verified.json": {
+        "bytes": 2741,
+        "sha256": "54b3ae5876c97dba8fae9ec8c186840353f0019032d0d30c148a8f243c8eb792"
+      },
+      "summary.json": {
+        "bytes": 20987,
+        "sha256": "517ed523317ba1fd525f6396ef4cf69d02c675b19a27ed55a7ac412889980be9"
+      }
+    },
+    "sha256": "0ae6cbcf723fef7a6c07e5764c0be9815cbc07d86c61140c41209d9b655f811c"
+  },
+  "build": "0239b747-d82b-4375-9ba0-e10f5eedc8fc",
+  "geometry_only": true,
+  "independent": "6772760e-380c-4a0e-b477-d93e3e1098bb",
+  "original": "9e6da57a5499d144ddd0e25b3667069bbe7578d2",
+  "results": {
+    "measured-path": {
+      "additional_keys": 76,
+      "available_additional_keys": 16,
+      "clipping_errors": {},
+      "continuous_keys": 157,
+      "missing_additional_keys": 60,
+      "rejected_split_nodes": 0,
+      "split_ticks": [
+        114283,
+        167932,
+        170726,
+        191403,
+        224375,
+        227169,
+        245052,
+        247846,
+        280818,
+        283612,
+        304289,
+        316584,
+        324966,
+        337261,
+        360732,
+        373027,
+        381409,
+        393704,
+        414381,
+        417175,
+        429470,
+        437852,
+        450147,
+        458529,
+        470824,
+        473618,
+        485913,
+        494295,
+        506590,
+        514972,
+        527267,
+        530061,
+        542356,
+        550738,
+        563033,
+        571415,
+        578122,
+        592092,
+        598799,
+        607181,
+        612769,
+        613888,
+        619476,
+        627858,
+        634565,
+        648535,
+        655242,
+        663624,
+        669212,
+        670331,
+        675919,
+        684301,
+        689889,
+        691008,
+        704978,
+        711685,
+        720067,
+        725655,
+        726774,
+        732362,
+        740744,
+        746332,
+        747451,
+        753039,
+        761421,
+        768128,
+        776510,
+        782098,
+        783217,
+        788805,
+        797187,
+        802775,
+        803894,
+        809482,
+        817864,
+        824571,
+        832953,
+        838541,
+        839660,
+        845248,
+        853630,
+        859218,
+        860337,
+        865925,
+        874307,
+        875426,
+        879895,
+        881014,
+        889396,
+        894984,
+        896103,
+        901691,
+        910073,
+        915661,
+        916780,
+        922368,
+        930750,
+        931869,
+        936338,
+        937457,
+        943045,
+        945839,
+        951427,
+        952546,
+        958134,
+        966516,
+        972104,
+        973223,
+        978811,
+        987193,
+        988312,
+        992781,
+        993900,
+        999488,
+        1002282,
+        1007870,
+        1008989,
+        1014577,
+        1022959,
+        1028547,
+        1029666,
+        1035254,
+        1043636,
+        1044755
+      ],
+      "validated_split_nodes": 124
+    },
+    "product-control": {
+      "additional_keys": 0,
+      "available_additional_keys": 0,
+      "clipping_errors": {},
+      "continuous_keys": 81,
+      "missing_additional_keys": 0,
+      "rejected_split_nodes": 0,
+      "split_ticks": [],
+      "validated_split_nodes": 0
+    }
+  },
+  "source": "88edbceea3a68cb5657f3e296d7977eb86816e8f",
+  "temporal_gate_closed": false,
+  "whole_M2c": false,
+  "workflows": {
+    "measured-path": "0cf0fbaa-87d7-4191-9681-9b1f468ca000",
+    "product-control": "5ee2a799-9411-4849-acd1-5fba40b7e6ba"
+  }
+}

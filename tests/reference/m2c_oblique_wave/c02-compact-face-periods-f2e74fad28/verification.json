@@ -1,0 +1,497 @@
+{
+  "archive": {
+    "bytes": 5251052,
+    "sha256": "6fbcb055034746a61bac31124dfbc0fbef4a43a3f6f1932ad9cb8032cf7fda4f"
+  },
+  "cases": {
+    "n16-regular-fixed-standing-256": {
+      "baseline_error": 0.3038165298875574,
+      "candidate_error": 0.26140137596528945,
+      "case": {
+        "args": [
+          "evolve-compact-cell-averages-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "256"
+        ],
+        "binary": "c3e17534598828d242ab12349ae1bdd7ff489ecb6101e9e54c72522a1e91b874",
+        "build": "b6c5e66e-036f-4448-b8be-d8f02685beb8",
+        "cap_count": 256,
+        "catalog_receipt_sha256": "89d8cd91ece4b4c1c7869d9724f7902ef63d0bc2be170339d0cbbc6593161ec1",
+        "catalog_sha256": "3cbf02419492ad39cf1205b2ec8dfb5e74c608a246c5fbbea56beef90ba69b69",
+        "face_reconstruction": "compact-cell-averages-v1",
+        "memory": "16Gi",
+        "mesh": "regular",
+        "motion": "fixed",
+        "n": 16,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "f2e74fad2851ff2af93f693e3d51915f197f8651",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "complete": true,
+      "extrema": {
+        "gas_budget": 2.0872192862952943e-14,
+        "gcl": 0.0,
+        "mean_field": 1.2038966569122968e-14,
+        "minimum_density": 0.9908649408734619,
+        "minimum_pressure": 0.10006904968163048,
+        "quadratic_face_fallbacks": 0,
+        "solve_residual": 9.997868349641976e-12
+      },
+      "fallbacks": 0,
+      "independent_checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "native": "142ccd4b-0380-44ff-b0b1-094b76cdc479",
+      "passed": true,
+      "reviewer": "148450de-7282-4a5b-8932-9da238f84cec",
+      "same_initial": true,
+      "seconds": 73.91707408428192,
+      "steps": 257
+    },
+    "n16-regular-fixed-travelling-256": {
+      "baseline_error": 0.6315708188984868,
+      "candidate_error": 0.5050960684619819,
+      "case": {
+        "args": [
+          "evolve-compact-cell-averages-v1",
+          "travelling",
+          "catalog.txt",
+          "4",
+          "256"
+        ],
+        "binary": "c3e17534598828d242ab12349ae1bdd7ff489ecb6101e9e54c72522a1e91b874",
+        "build": "b6c5e66e-036f-4448-b8be-d8f02685beb8",
+        "cap_count": 256,
+        "catalog_receipt_sha256": "89d8cd91ece4b4c1c7869d9724f7902ef63d0bc2be170339d0cbbc6593161ec1",
+        "catalog_sha256": "3cbf02419492ad39cf1205b2ec8dfb5e74c608a246c5fbbea56beef90ba69b69",
+        "face_reconstruction": "compact-cell-averages-v1",
+        "memory": "16Gi",
+        "mesh": "regular",
+        "motion": "fixed",
+        "n": 16,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "f2e74fad2851ff2af93f693e3d51915f197f8651",
+        "threads": 4,
+        "wave": "travelling"
+      },
+      "complete": true,
+      "extrema": {
+        "gas_budget": 1.2616170734376935e-14,
+        "gcl": 0.0,
+        "mean_field": 1.085222589082132e-14,
+        "minimum_density": 0.9775109186295587,
+        "minimum_pressure": 0.09945455630571462,
+        "quadratic_face_fallbacks": 0,
+        "solve_residual": 9.95212550915893e-12
+      },
+      "fallbacks": 0,
+      "independent_checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "native": "f34b3580-9588-4cf4-8338-91747cae1f7c",
+      "passed": true,
+      "reviewer": "fe334762-f4e9-4273-9485-0dcacbdc5a0c",
+      "same_initial": true,
+      "seconds": 74.00964971911162,
+      "steps": 257
+    },
+    "n16-regular-rigid-standing-256": {
+      "baseline_error": 0.5765402963079624,
+      "candidate_error": 0.4560279666803323,
+      "case": {
+        "args": [
+          "evolve-compact-cell-averages-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "256"
+        ],
+        "binary": "c3e17534598828d242ab12349ae1bdd7ff489ecb6101e9e54c72522a1e91b874",
+        "build": "b6c5e66e-036f-4448-b8be-d8f02685beb8",
+        "cap_count": 256,
+        "catalog_receipt_sha256": "a9b35c2f10bec078169d7305583c1fd92780b9447d8ac4c707f72054a6be9837",
+        "catalog_sha256": "32c6495bb698a6b4d70e85dbacd7e0dc3d3b028fb466c390e35ab2935d24971c",
+        "face_reconstruction": "compact-cell-averages-v1",
+        "memory": "16Gi",
+        "mesh": "regular",
+        "motion": "rigid",
+        "n": 16,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "f2e74fad2851ff2af93f693e3d51915f197f8651",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "complete": true,
+      "extrema": {
+        "gas_budget": 1.4876988529977098e-14,
+        "gcl": 2.0849988402460829e-13,
+        "mean_field": 9.98971689514215e-15,
+        "minimum_density": 0.9832865794676232,
+        "minimum_pressure": 0.10030556689387297,
+        "quadratic_face_fallbacks": 0,
+        "solve_residual": 9.938266370536647e-12
+      },
+      "fallbacks": 0,
+      "independent_checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "native": "a79390d3-f532-46bd-9fe2-ff66b2372b6a",
+      "passed": true,
+      "reviewer": "74369d41-2824-4271-bf5f-1903dac762e4",
+      "same_initial": true,
+      "seconds": 135.2301785419695,
+      "steps": 257
+    },
+    "n16-regular-rigid-travelling-256": {
+      "baseline_error": 0.7450375592401739,
+      "candidate_error": 0.6341663209016075,
+      "case": {
+        "args": [
+          "evolve-compact-cell-averages-v1",
+          "travelling",
+          "catalog.txt",
+          "4",
+          "256"
+        ],
+        "binary": "c3e17534598828d242ab12349ae1bdd7ff489ecb6101e9e54c72522a1e91b874",
+        "build": "b6c5e66e-036f-4448-b8be-d8f02685beb8",
+        "cap_count": 256,
+        "catalog_receipt_sha256": "a9b35c2f10bec078169d7305583c1fd92780b9447d8ac4c707f72054a6be9837",
+        "catalog_sha256": "32c6495bb698a6b4d70e85dbacd7e0dc3d3b028fb466c390e35ab2935d24971c",
+        "face_reconstruction": "compact-cell-averages-v1",
+        "memory": "16Gi",
+        "mesh": "regular",
+        "motion": "rigid",
+        "n": 16,
+        "program": "m2c-alfven",
+        "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+        "seconds": 14400,
+        "source": "f2e74fad2851ff2af93f693e3d51915f197f8651",
+        "threads": 4,
+        "wave": "travelling"
+      },
+      "complete": true,
+      "extrema": {
+        "gas_budget": 1.5139404881252322e-14,
+        "gcl": 2.0849988402460829e-13,
+        "mean_field": 1.0215610942432818e-14,
+        "minimum_density": 0.9637715476807357,
+        "minimum_pressure": 0.09742890340924105,
+        "quadratic_face_fallbacks": 0,
+        "solve_residual": 9.844897501488041e-12
+      },
+      "fallbacks": 0,
+      "independent_checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "native": "84a520de-161f-4522-a350-87b58fc704da",
+      "passed": true,
+      "reviewer": "fd6d4345-06c0-4a9f-a26a-9735520cf255",
+      "same_initial": true,
+      "seconds": 357.60169320506975,
+      "steps": 257
+    }
+  },
+  "full_C02_qualified": false,
+  "initial_rate_evidence": {
+    "bytes": 31587,
+    "sha256": "25c7c355b4c94d74af3dad0d4c471e99d408b5f6112666c54641a7ea6399b668"
+  },
+  "members": {
+    "n16-regular-fixed-standing-256/native/native.json": {
+      "bytes": 2669,
+      "sha256": "ac54cd0ccde823bcd6090fee4151f39a8580d39adb0e8c228e1a821bc1383acc"
+    },
+    "n16-regular-fixed-standing-256/native/plan.json": {
+      "bytes": 724,
+      "sha256": "fbfe7afab03901b82e6c7244f2511fcc0564082f01e524e3123f14211f953076"
+    },
+    "n16-regular-fixed-standing-256/native/stage/case.json": {
+      "bytes": 795,
+      "sha256": "94683074ce35b736286e86372a64ea9030c8b05aa06872b38e323c0e728c6303"
+    },
+    "n16-regular-fixed-standing-256/native/stage/reana.yaml": {
+      "bytes": 931,
+      "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+    },
+    "n16-regular-fixed-standing-256/native/state/inputs.json": {
+      "bytes": 1132,
+      "sha256": "1017f756688226ac96a3590007eb09a52e2628a59975f78bda6fbee0e0257bff"
+    },
+    "n16-regular-fixed-standing-256/native/state/native.gz": {
+      "bytes": 1458300,
+      "sha256": "315059f47f60ca555f005fdc41c12db2c426fb9b1a33c62219b20ea7daa60dfd"
+    },
+    "n16-regular-fixed-standing-256/native/state/outputs/result.json": {
+      "bytes": 1799,
+      "sha256": "22769963352bb2d5b7c15d1681674e34844021a57997bf25b31d889e4bd9e974"
+    },
+    "n16-regular-fixed-standing-256/native/state/outputs/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "n16-regular-fixed-standing-256/native/state/result.json": {
+      "bytes": 549,
+      "sha256": "516d4f58b94d8f7b73f8602b932ff1c2ce648fabd3ed032f3bc5d57d848de927"
+    },
+    "n16-regular-fixed-standing-256/native/state/terminal.json": {
+      "bytes": 203,
+      "sha256": "478ff01baabd22f2a48890a499be493b85a74875558af3ae66ba806bb64e8000"
+    },
+    "n16-regular-fixed-standing-256/native/state/verified-start.json": {
+      "bytes": 331,
+      "sha256": "9446feb5d85993b08b02b0cbc914eb91874ad8cc23b8cadd7fce1a362b5db37b"
+    },
+    "n16-regular-fixed-standing-256/review/plan.json": {
+      "bytes": 2296,
+      "sha256": "e9a309ef4835bbf5a2cf5c6d717dcafd15d06fc45ae664e54c66bff093a094b0"
+    },
+    "n16-regular-fixed-standing-256/review/stage/job.json": {
+      "bytes": 3290,
+      "sha256": "3d7a4d26198c44d3491367737669ed1575397458f4c733f21f51e448f00800f8"
+    },
+    "n16-regular-fixed-standing-256/review/state/outputs/review.json": {
+      "bytes": 3049,
+      "sha256": "7071d59c242c568857ea51ae6985cdab110b0bf3ed9dd37477d7c315d94f1ffa"
+    },
+    "n16-regular-fixed-standing-256/review/state/result.json": {
+      "bytes": 418,
+      "sha256": "f88a7336c0100d77374a493b6941bceb6cb545811c1eec5ae479b2687b959b39"
+    },
+    "n16-regular-fixed-standing-256/review/state/terminal.json": {
+      "bytes": 197,
+      "sha256": "e2d3c395e7532afc25914865afde0d75899580c9afc82d51d9bee084eda6683d"
+    },
+    "n16-regular-fixed-travelling-256/native/native.json": {
+      "bytes": 2674,
+      "sha256": "6260236329c5d68364eedf541fc0817af0b4df88d2deb9ee22a16ea36309c360"
+    },
+    "n16-regular-fixed-travelling-256/native/plan.json": {
+      "bytes": 724,
+      "sha256": "f8f80eb9e5aca8216d6ac2e17736cb37e84f5c5c54aedba11f70b0236dc0ae44"
+    },
+    "n16-regular-fixed-travelling-256/native/stage/case.json": {
+      "bytes": 799,
+      "sha256": "336168adec7737a9fc7054ec646fae1e944fbdb53d1127090a0c95923830b5dd"
+    },
+    "n16-regular-fixed-travelling-256/native/stage/reana.yaml": {
+      "bytes": 931,
+      "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+    },
+    "n16-regular-fixed-travelling-256/native/state/inputs.json": {
+      "bytes": 1132,
+      "sha256": "a4f126e1d5f411e9e766ec652cfed9b6e59502484e3e6ba4b8686fbf72ff635d"
+    },
+    "n16-regular-fixed-travelling-256/native/state/native.gz": {
+      "bytes": 1507288,
+      "sha256": "901d94a27591758fc73da1b0bb4b033a9cc92e6c5ac88952c60f4765ce4a1d5e"
+    },
+    "n16-regular-fixed-travelling-256/native/state/outputs/result.json": {
+      "bytes": 1804,
+      "sha256": "f2e4650fc632bdbdf614cf7ffdb46cf15192a42573fbaddcc7ec9e26af0d101a"
+    },
+    "n16-regular-fixed-travelling-256/native/state/outputs/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "n16-regular-fixed-travelling-256/native/state/result.json": {
+      "bytes": 549,
+      "sha256": "469a0db549c83ca09fce018241548f784fe1acfd39f39ad326d82ae0e4229296"
+    },
+    "n16-regular-fixed-travelling-256/native/state/terminal.json": {
+      "bytes": 203,
+      "sha256": "06c0374bd91716825657c95a5b0d92e4f3f835ef754dd7aa3f0cef8a0ac7d228"
+    },
+    "n16-regular-fixed-travelling-256/native/state/verified-start.json": {
+      "bytes": 332,
+      "sha256": "631b39c097b47a7c5f72c7d7a73bf7588d8abffcdb44fd0e942bd935660974e6"
+    },
+    "n16-regular-fixed-travelling-256/review/plan.json": {
+      "bytes": 2389,
+      "sha256": "0974ed82c35bfa8810b071ac344163e56d2d9d200daaf86a1a262dfaaefa08db"
+    },
+    "n16-regular-fixed-travelling-256/review/stage/job.json": {
+      "bytes": 3290,
+      "sha256": "be61283c2ecc156c720ddfcc3162578b85d39cac8e061e766705cbaed450eb1c"
+    },
+    "n16-regular-fixed-travelling-256/review/state/outputs/review.json": {
+      "bytes": 3111,
+      "sha256": "3f533c206a93f17e70b406bb02c44ecb08dad7d858e4921bc197dd0590fc9c52"
+    },
+    "n16-regular-fixed-travelling-256/review/state/result.json": {
+      "bytes": 418,
+      "sha256": "1f597b963a8aecd32018333c768fbef432f6e742534637ae153b62198ca50ed6"
+    },
+    "n16-regular-fixed-travelling-256/review/state/terminal.json": {
+      "bytes": 197,
+      "sha256": "62d351689ad715be171e5833134f8dc403fc26ef9b8181c95a8d42fe2a3c84c4"
+    },
+    "n16-regular-rigid-standing-256/native/native.json": {
+      "bytes": 2670,
+      "sha256": "13df329f3180376a6b7cf6929162e6c41493bd6f32f6b1538e8182b685862c94"
+    },
+    "n16-regular-rigid-standing-256/native/plan.json": {
+      "bytes": 724,
+      "sha256": "4c936c639190d707e393a5e4bbae781d1aa55c02c0d24274bc304ece4df6485c"
+    },
+    "n16-regular-rigid-standing-256/native/stage/case.json": {
+      "bytes": 795,
+      "sha256": "ba068dff04bd60e762bcddd3cd453c09d6360c42980700a14c59658f523b1e72"
+    },
+    "n16-regular-rigid-standing-256/native/stage/reana.yaml": {
+      "bytes": 931,
+      "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+    },
+    "n16-regular-rigid-standing-256/native/state/inputs.json": {
+      "bytes": 1132,
+      "sha256": "3511a9e1a982cd7a7f6154d1e88e0671265d50fc5f70ba43c7a07929106c24fd"
+    },
+    "n16-regular-rigid-standing-256/native/state/native.gz": {
+      "bytes": 1707814,
+      "sha256": "cbd6d716887e53e65edf2ebf82c2302195b406facd0771b312ea14582b18a980"
+    },
+    "n16-regular-rigid-standing-256/native/state/outputs/result.json": {
+      "bytes": 1800,
+      "sha256": "faa076e0184c7c48d811c3da6de03abaae0727189ac12c6db2a923d7b41168c0"
+    },
+    "n16-regular-rigid-standing-256/native/state/outputs/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "n16-regular-rigid-standing-256/native/state/result.json": {
+      "bytes": 549,
+      "sha256": "400dee1eb2ea7cb4ba919b293408d44cdb6c24746ccd4a33d4c1acc9cfba0dc1"
+    },
+    "n16-regular-rigid-standing-256/native/state/terminal.json": {
+      "bytes": 203,
+      "sha256": "cc6b40e5eb20ccf20d265b5ab9f6e891c9cf877ccd21512f5874636f4d26401f"
+    },
+    "n16-regular-rigid-standing-256/native/state/verified-start.json": {
+      "bytes": 332,
+      "sha256": "ca3659980042ef03b971ef0be876f5e5bda554a4eb5a80a987f39b1baa1d4703"
+    },
+    "n16-regular-rigid-standing-256/review/plan.json": {
+      "bytes": 2389,
+      "sha256": "902ad58113f92fa4ff25815664636bc7c7379ad398c1fb7b07448c3b8a0fd4ad"
+    },
+    "n16-regular-rigid-standing-256/review/stage/job.json": {
+      "bytes": 3290,
+      "sha256": "419dc2d50fb2e80fd26c91f553a974586d0da50a5e55494c4f513e1096d1d33c"
+    },
+    "n16-regular-rigid-standing-256/review/state/outputs/review.json": {
+      "bytes": 3066,
+      "sha256": "46a04f06cd034d7b903869df0bf3f0562c9beaa4d89bab0faeb53a15b14a5a5d"
+    },
+    "n16-regular-rigid-standing-256/review/state/result.json": {
+      "bytes": 418,
+      "sha256": "3ebde27c85702a5c9171b397ea01839a9d71bd7dd4bc7741c4bd75b7684a916f"
+    },
+    "n16-regular-rigid-standing-256/review/state/terminal.json": {
+      "bytes": 197,
+      "sha256": "bcebb300b2bc66253e633ffb3b0db742ad111f8a5c124f20487952033b82485e"
+    },
+    "n16-regular-rigid-travelling-256/native/native.json": {
+      "bytes": 2675,
+      "sha256": "68e43ba31253387021faac27135fd58720bf6e724a81546b81fdf9eaf1e20d95"
+    },
+    "n16-regular-rigid-travelling-256/native/plan.json": {
+      "bytes": 724,
+      "sha256": "c4b1948e1254ee7d0576e4106f3222c01c029d8252fb5d8f66f0020a9c56c1ce"
+    },
+    "n16-regular-rigid-travelling-256/native/stage/case.json": {
+      "bytes": 799,
+      "sha256": "d36592e6ded0c91044c2cb8f285ba77f24d3d7b2c0be91aff947d1236c9e09d5"
+    },
+    "n16-regular-rigid-travelling-256/native/stage/reana.yaml": {
+      "bytes": 931,
+      "sha256": "6477fa2e5ca2808d99c767973d89e255027177cb5648297df666e15d47cb4ba0"
+    },
+    "n16-regular-rigid-travelling-256/native/state/inputs.json": {
+      "bytes": 1132,
+      "sha256": "d70ce4e53cda3450438ad274c3ec462e66e519be9973c85f62ab974474899b06"
+    },
+    "n16-regular-rigid-travelling-256/native/state/native.gz": {
+      "bytes": 1734906,
+      "sha256": "1945825f086f9737528f11eb89e469491700c1d6c01b4a83595990d263e48d03"
+    },
+    "n16-regular-rigid-travelling-256/native/state/outputs/result.json": {
+      "bytes": 1805,
+      "sha256": "5dcecfe290421184953cd1ef85199f5a0def1abce35ad56842aeed6f72e33af7"
+    },
+    "n16-regular-rigid-travelling-256/native/state/outputs/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "n16-regular-rigid-travelling-256/native/state/result.json": {
+      "bytes": 549,
+      "sha256": "763dfecebeda2f23255bf95624eaf0a9b9a67bb2bd7f7aa04c9d3141598caa74"
+    },
+    "n16-regular-rigid-travelling-256/native/state/terminal.json": {
+      "bytes": 203,
+      "sha256": "d4867339b1aeee83a340210b43b6f8bd70114ad7f971e62abbde7ab7d3778957"
+    },
+    "n16-regular-rigid-travelling-256/native/state/verified-start.json": {
+      "bytes": 332,
+      "sha256": "68234ec7006c772221a0d35c24a011fd5b709ccd8ddda69cdffed7088592e15d"
+    },
+    "n16-regular-rigid-travelling-256/review/plan.json": {
+      "bytes": 2389,
+      "sha256": "f1d8785ccc36347e8b4e40c17ff44915abb0d999daca8e0e86b465dd43825712"
+    },
+    "n16-regular-rigid-travelling-256/review/stage/job.json": {
+      "bytes": 3290,
+      "sha256": "085481980f336b869cfdc560e67da44c8d2e5c6029224189c4d98757535a1180"
+    },
+    "n16-regular-rigid-travelling-256/review/state/outputs/review.json": {
+      "bytes": 3131,
+      "sha256": "73bf3156189c1b2ee0fec6f387fc5bf6a88c818ea6ed06166f6c4e3b5a237f3a"
+    },
+    "n16-regular-rigid-travelling-256/review/state/result.json": {
+      "bytes": 418,
+      "sha256": "d786be7965f7a4828cbe175d5f3a099a01c1792c7f539f60c86b51fc96327a45"
+    },
+    "n16-regular-rigid-travelling-256/review/state/terminal.json": {
+      "bytes": 197,
+      "sha256": "311d816d92eb221bb4de7595b00c265a792e2e6bcd58faf73e613bccc91c583f"
+    },
+    "release/release.json": {
+      "bytes": 17802,
+      "sha256": "a48b44a2187644f586d32e4df6400e40765991332dcfd67ece79c8947149f731"
+    },
+    "release/summary.json": {
+      "bytes": 1445,
+      "sha256": "f28b63914613a051bba409a3b22fbb3dda80321a766a8f6cb9b21220d98691c1"
+    }
+  },
+  "schema": "openmhd-c02-compact-face-periods-v1",
+  "source": "f2e74fad2851ff2af93f693e3d51915f197f8651"
+}

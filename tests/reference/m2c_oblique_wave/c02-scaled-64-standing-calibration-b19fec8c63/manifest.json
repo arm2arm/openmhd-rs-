@@ -1,0 +1,50 @@
+{
+  "hold.json": {
+    "bytes": 3232,
+    "sha256": "9e15519e6046c35fb82d0a4f2daede174db00fa582e387ebc2b2cb7c32d11df6"
+  },
+  "plan.json": {
+    "bytes": 542,
+    "sha256": "c25fbf43465a6167e3afaced1f98c4353699bdf4f541c5ff6e43e1ee37b630f0"
+  },
+  "stage/case.json": {
+    "bytes": 777,
+    "sha256": "55269be99df54652e481139f25ee2541c8967899d7dee7024f835cea953b98f5"
+  },
+  "state/inputs.json": {
+    "bytes": 861,
+    "sha256": "c8a5e558ba4170890b612fed4f54ac35fa4e1f10c4d15a32317c84bfc3578cd1"
+  },
+  "state/native.gz": {
+    "bytes": 2034,
+    "sha256": "6419329d359e984560ddcad5a857e5cbba982cc1d78c0dd4ba1e5f14c087a9ba"
+  },
+  "state/outputs/result.json": {
+    "bytes": 1475,
+    "sha256": "97828daa7df417dd02643a2e22f04a623e607a44dbc615620f2245177249507e"
+  },
+  "state/outputs/stderr.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "state/result.json": {
+    "bytes": 565,
+    "sha256": "13ff1e725084b9ba6ff39e24dc808c160b7e3c122fc3764d82380ea39b5cbaa6"
+  },
+  "state/terminal.json": {
+    "bytes": 235,
+    "sha256": "49b0395e2502bb67ddc0ed77c28f082cd619976a9ac6dced5a57deebc4623fa8"
+  },
+  "state/verified-start.json": {
+    "bytes": 348,
+    "sha256": "7d7f4cd86b0718f60e966c225b9049fa760e2b31a35c011fb15fb6305c1adc78"
+  },
+  "transfer.json": {
+    "bytes": 1027,
+    "sha256": "6ef7f13969b289e5dcc5ad31f1012abeb833f418452937faee839ffd708e78ef"
+  },
+  "verified.json": {
+    "bytes": 2982,
+    "sha256": "3e99764dbf4c318a788ecd2388ab1e89af31f2ff7f1eb00d6a13eb6840d018cc"
+  }
+}

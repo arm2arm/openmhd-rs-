@@ -6,6 +6,7 @@
 
 mod advance;
 mod clip;
+mod cubic_moments;
 mod exact;
 pub mod fit;
 pub mod kinetic;
@@ -30,7 +31,12 @@ pub use lloyd::{
 pub use motion::{
     CellMotionRate3, FaceMotionRate3, MotionRateError3, MotionRates3, prescribed_motion_rates3,
 };
-pub use oracle::HalfSpaceOracle3;
+pub use oracle::{
+    CartesianDeparture3, CubicCartesianDeparture3, DepartureSide3, HalfSpaceOracle3,
+    IndexedPeriodicFaces3, OrientedFaceMomentRate3,
+};
 pub use oriented::OrientedFace3;
-pub use polygon_motion::{PolygonMotion3, PrescribedPolygonRates3};
+pub use polygon_motion::{
+    CubicPolygonMotion3, PolygonMotion3, PrescribedCubicPolygonRates3, PrescribedPolygonRates3,
+};
 pub use types::*;

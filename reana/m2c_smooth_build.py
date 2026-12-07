@@ -93,6 +93,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     kind = parser.add_mutually_exclusive_group()
     kind.add_argument("--one-box-transport", action="store_true")
+    kind.add_argument("--curl-profiles", action="store_true")
+    kind.add_argument("--compact-curl-profiles", action="store_true")
+    kind.add_argument("--cubic-curl-profiles", action="store_true")
     kind.add_argument("--characteristic-transport", action="store_true")
     kind.add_argument("--c01-smooth", action="store_true")
     kind.add_argument("--c01-smooth-cfl", action="store_true")
@@ -110,9 +113,18 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.one_box_transport:
         main(example="m2c-one-box")
+    elif args.curl_profiles:
+        main(example="m2c-curl-profiles", integration="m2c_shared_motion")
+    elif args.compact_curl_profiles:
+        main(example="m2c-curl-profiles", integration="m2c_shared_motion",
+             related_packages=("moving-mesh",), unit_prefix=("moving3::", "three_d::operator_mesh::metric::"))
+    elif args.cubic_curl_profiles:
+        main(example="m2c-curl-profiles", integration="m2c_shared_motion", related_packages=("moving-mesh",),
+             unit_prefix=("moving3::", "operators3::cubic_face::", "three_d::operator_mesh::metric::",
+                          "three_d::fit::rate::"))
     elif args.characteristic_transport:
         main(example="m2c-characteristic-box",
-             unit_prefix=("moving3::characteristic::", "operators3::cubic_face::"))
+             unit_prefix=("moving3::characteristic::", "operators3::cubic_face_curl::"))
     elif args.c01_smooth:
         main(example="m2c-c01-smooth")
     elif args.c01_smooth_cfl:

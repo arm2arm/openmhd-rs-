@@ -81,6 +81,13 @@ impl Layout for MpiLayout<'_> {
     fn ranks(&self) -> NonZeroUsize {
         NonZeroUsize::new(self.world.size() as usize).unwrap()
     }
+    fn with_local_team<T, F>(&self, compute: F) -> Result<T, String>
+    where
+        T: Send,
+        F: FnOnce() -> T + Send,
+    {
+        Ok(self.team.install(compute))
+    }
     fn halo_rows<const N: usize, F>(
         &self,
         stage: &str,

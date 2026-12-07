@@ -1,0 +1,98 @@
+{
+  "measured": {
+    "fits": false,
+    "native": {
+      "compressed": {
+        "bytes": 2034,
+        "sha256": "6419329d359e984560ddcad5a857e5cbba982cc1d78c0dd4ba1e5f14c087a9ba"
+      },
+      "observed": {
+        "case": {
+          "args": [
+            "calibrate-compact-cell-averages-mesh-scaled-residual-v1",
+            "standing",
+            "catalog.txt",
+            "8",
+            "1024",
+            "16"
+          ],
+          "binary": "c439c352c30f9c4aebc0214d46746309f3eee79409a0e302ac6fd2ea2dc5a986",
+          "build": "948b2a09-2dc3-49a9-8135-3e7bbd8e5925",
+          "cap_count": 1024,
+          "catalog_receipt_sha256": "d5c32f9d7d6c1f5bdb98c5e24077526a6273007e2459be92ac5f9b5cb2728082",
+          "catalog_sha256": "fbf54e6445e95b2b4b25b12e4923706fb2c10ceae421ac9a7f47c07ff98255ae",
+          "memory": "32Gi",
+          "mesh": "regular",
+          "motion": "fixed",
+          "n": 64,
+          "program": "m2c-alfven",
+          "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+          "seconds": 3600,
+          "source": "b19fec8c63391db0877afd8eb05305efd4ce92fe",
+          "threads": 8,
+          "wave": "standing"
+        },
+        "counts": {
+          "CHECKPOINT_SHA256": 1,
+          "FACE_RECONSTRUCTION": 16,
+          "STEP": 32,
+          "TIMING": 17,
+          "m2c-oblique-compact-mesh-scaled-residual-calibration-v1": 1
+        },
+        "native_stdout_bytes": 7938,
+        "parts": {
+          "stdout.part0000": {
+            "bytes": 2034,
+            "sha256": "6419329d359e984560ddcad5a857e5cbba982cc1d78c0dd4ba1e5f14c087a9ba"
+          }
+        },
+        "peak_rss_kib": 8776820,
+        "returncode": 0,
+        "seconds": 2868.8992239600047,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "97a296f4b472da305c6b610b2ce0b3093e265c15c0ad5981e7498924f9440afe",
+        "timed_out": false
+      },
+      "workflow": {
+        "inputs": "c8a5e558ba4170890b612fed4f54ac35fa4e1f10c4d15a32317c84bfc3578cd1",
+        "outputs": {
+          "result.json": {
+            "bytes": 1475,
+            "sha256": "97828daa7df417dd02643a2e22f04a623e607a44dbc615620f2245177249507e"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "spec": "a1dbfd4de36d22fae64abef80f2b26d5c2524e5eb10f40fbbc7bbad8bcc2ca2e",
+        "uuid": "1beddd28-b878-4a3f-a2cf-683a189646a5",
+        "workflow": "openmhd-c02-mesh-scaled-64-cost-compressed-55269be99df5.1"
+      }
+    },
+    "projected_seconds": 275432.988123136,
+    "stage_sha256": "e6c3776c2fe33ed0a7eade842fce4c344f3722f36e71212679dcca0d6f6d4aab",
+    "startup_steps": 4,
+    "step_seconds": [
+      47.715766411,
+      135.331736013,
+      138.885613984,
+      189.367264686,
+      255.391190347,
+      199.666512198,
+      140.880438734,
+      134.016186449,
+      139.423126876,
+      133.881450979,
+      136.888579073,
+      141.011177983,
+      156.822202422,
+      162.809435828,
+      269.016940795,
+      261.755301262,
+      214.439514769
+    ]
+  },
+  "resourceFit": false,
+  "whole_C02": false
+}

@@ -1,5 +1,6 @@
 //! The static occupied-bin cover, enlarged by exact relative motion bounds.
-use super::{MAX_CANDIDATE_IMAGES, PeriodicBins, candidate_offsets};
+mod topology;
+use super::{CoverPhase, MAX_CANDIDATE_IMAGES, PeriodicBins, candidate_offsets};
 use crate::three_d::kinetic::contact::KineticCellPath3;
 use crate::three_d::oracle::{Result, checked_inputs, vector_sub};
 use crate::three_d::{
@@ -9,6 +10,7 @@ use crate::three_d::{
 use galaxy_types::CellId;
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, BTreeSet};
+pub use topology::{PeriodicFaceTopology3, PeriodicFaceWitness3};
 
 /// Spatial index shared by owner-cell certificates for a frozen affine path
 /// on the periodic torus. All exclusion tests use exact input dyadics.
@@ -53,7 +55,7 @@ impl KineticPeriodicIndex3 {
                 })
                 .collect::<Result<Vec<_>>>()?;
         let width = domain.width.map(D::from_f64);
-        let bins = PeriodicBins::new(&sites, domain, &width)?;
+        let bins = PeriodicBins::new(&sites, domain, &width, CoverPhase::Anchored)?;
         let step = D::from_f64(duration);
         let step_squared = step.mul(&step)?;
         let frame = velocities[0].map(D::from_f64);
@@ -131,21 +133,25 @@ impl KineticPeriodicIndex3 {
             .sites
             .binary_search_by_key(&owner, |site| site.id)
             .map_err(|_| GeometryError3::InvalidTopology("unknown indexed path owner"))?;
+        self.owner_path(index, max_planes)?
+            .certifies_fixed_vertex_supports()
+    }
+
+    fn owner_path(&self, index: usize, max_planes: usize) -> Result<KineticCellPath3> {
         let (sites, velocities): (Vec<_>, Vec<_>) = self
             .nearby_sites(index)?
             .into_iter()
             .map(|peer| (self.sites[peer], self.velocities[peer]))
             .unzip();
-        let path = KineticCellPath3::new(
+        KineticCellPath3::new(
             self.domain,
             [0.; 3],
             &sites,
             &velocities,
-            owner,
+            self.sites[index].id,
             self.duration,
             max_planes,
-        )?;
-        path.certifies_fixed_vertex_supports()
+        )
     }
 }
 

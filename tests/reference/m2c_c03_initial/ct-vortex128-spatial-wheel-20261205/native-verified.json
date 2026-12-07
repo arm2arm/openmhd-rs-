@@ -1,0 +1,39 @@
+{
+  "cycle_zero": {
+    "bytes": 1811,
+    "sha256": "5c0b5a0a0c3c2b1c5892cf495824de38d4f3370f9016a7e4038dbb9af9681b8c"
+  },
+  "passed": true,
+  "physical_C03": false,
+  "review": {
+    "bytes": 3442,
+    "sha256": "45c588bc297e5edfbc87ac187f8fd95cce130eb98f39a87ddba9988635887d45"
+  },
+  "selection": {
+    "build": {
+      "bytes": 1702,
+      "sha256": "c2e3cee3bf3bc98b44931b59b89ed52b0f1ebb28fd7d1f28190700a689a975bc"
+    },
+    "build_workflow": "7ddfa843-1f55-4dc0-aa9c-5efd3a1224fa",
+    "calibration": false,
+    "cfl_number": "0.25",
+    "comparison_workflow": "3d417967-e013-4dd1-9f47-fa150a48da72",
+    "extension": {
+      "bytes": 1434,
+      "sha256": "504e774b96706dc0903f48e94bd80da4bc35c4208e7796367bd4d02259ad702e"
+    },
+    "fixture": "periodic-orszag-tang-v1",
+    "flux": "hlld",
+    "input": {
+      "bytes": 462,
+      "sha256": "a71ad8713dee9b2bc98ea4e653697e7538e71a6bd3ffdf6dc1e09ede6736e5bf"
+    },
+    "n": 128,
+    "profile": "vortex128-spatial",
+    "seconds": 5400,
+    "source": "d8f140088deee19394a97c0f863e91ce1319f1c3",
+    "target_time": "1",
+    "xorder": 2
+  },
+  "workflow": "slurm/575"
+}

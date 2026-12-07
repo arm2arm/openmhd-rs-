@@ -1,0 +1,29 @@
+{
+  "steps": 8,
+  "cap_count": 512,
+  "screen": {
+    "total_error_reduction": 0.15,
+    "amplitude_error_reduction": 0.2,
+    "added_phase_error_radians": 0.02
+  },
+  "cases": {
+    "standing": {
+      "core_count": 16,
+      "comparison": "c02-averaged-screen-n32-20261206-a03",
+      "comparison_job": "912",
+      "comparison_sha256": "c744890ab24dd5620ec48db178fc6679d56822e1c3b2eda877cb8ccce10ecf15",
+      "catalog": "c02-rigid-rest32-checkpoint-calibration-20261206",
+      "inputs_sha256": "7b249245fcbf97b552efdd4ef2592c6e9eedae6cf780d37111f2c9ef3c5516a9",
+      "full16_phase_job": "1234"
+    },
+    "travelling": {
+      "core_count": 8,
+      "comparison": "c02-averaged-screen-n32-travelling-20261206",
+      "comparison_job": "1101",
+      "comparison_sha256": "cae28ce5f97472dce25eac7a6649b0ed0d2f4d9303ef2705a5ee50e4971e9b52",
+      "catalog": "c02-rigid-rest32-travelling-calibration-20261206",
+      "inputs_sha256": "7ec0a87185d2527520afe541570a93ec4abb241f7fba71e5fca10230c26025e3",
+      "full16_phase_job": "1235"
+    }
+  }
+}

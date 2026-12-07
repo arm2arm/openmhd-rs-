@@ -1,0 +1,145 @@
+{
+  "actual_controls": {
+    "bytes": 27128,
+    "members": {
+      "c03-stitched-stage-budget-controls-20261206-a02/controls.returncode": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "c03-stitched-stage-budget-controls-20261206-a02/controls.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "c03-stitched-stage-budget-controls-20261206-a02/controls.stdout": {
+        "bytes": 438,
+        "sha256": "95b23e5fd04c16f59b81bda4979b95343cc51d8f978094edb85be107bdabbff6"
+      },
+      "c03-stitched-stage-budget-controls-20261206-a02/dispatch.json": {
+        "bytes": 138,
+        "sha256": "3c2a7ab469742430873ca792cac6136642885caf8818600f7e19cbb623786123"
+      },
+      "c03-stitched-stage-budget-controls-20261206-a02/inputs.sha256": {
+        "bytes": 563,
+        "sha256": "e15cef4bb326dc0b56be169689a071957b87af74bf538a3256280af57540df04"
+      },
+      "c03-stitched-stage-budget-controls-20261206-a02/native-controls.json": {
+        "bytes": 80828,
+        "sha256": "56a734df74310550ced8c556453bd532b2b9309d09bf0388d89d0edbed9cb135"
+      },
+      "c03-stitched-stage-budget-controls-20261206-a02/native-controls.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "c03-stitched-stage-budget-controls-20261206-a02/source.sha256": {
+        "bytes": 11438,
+        "sha256": "662a4bca9e605c41795510d49f84a4dca868f167c58d30286f2aa0847ce09b21"
+      },
+      "c03-stitched-stage-budget-controls-20261206/controls.returncode": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "c03-stitched-stage-budget-controls-20261206/controls.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "c03-stitched-stage-budget-controls-20261206/controls.stdout": {
+        "bytes": 438,
+        "sha256": "d22f556e141c893de84b6470544eb9a16524f1568bbfbd2c56b3d5de5fa01d89"
+      },
+      "c03-stitched-stage-budget-controls-20261206/dispatch.json": {
+        "bytes": 138,
+        "sha256": "9f5271873b1e8854f7159bd6b578f2b000b900567f7a387bfa594bb2a98dabfb"
+      },
+      "c03-stitched-stage-budget-controls-20261206/inputs.sha256": {
+        "bytes": 563,
+        "sha256": "12f0c0c9c22be9699de89a09f20c892a42a5c0adacce43fbceb74bab21dcd134"
+      },
+      "c03-stitched-stage-budget-controls-20261206/native-controls.json": {
+        "bytes": 80492,
+        "sha256": "d759ec482fb1e5fb33153210136a4016e1992d94d3f222853274975577d44cb8"
+      },
+      "c03-stitched-stage-budget-controls-20261206/native-controls.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "c03-stitched-stage-budget-controls-20261206/source.sha256": {
+        "bytes": 11438,
+        "sha256": "fd90e11cab467524036f7a99ec338269a69c7e6b04770e803a102c7f617e2f37"
+      }
+    },
+    "sha256": "575dcd76dfd90afa4b9501c67ab04d34a049a9045a8f387e5812aecc6df44911"
+  },
+  "runs": [
+    {
+      "controls": 12,
+      "controls_output": {
+        "bytes": 80492,
+        "sha256": "d759ec482fb1e5fb33153210136a4016e1992d94d3f222853274975577d44cb8"
+      },
+      "driver": {
+        "bytes": 5135536,
+        "sha256": "dedcee0a20208119d3dce7f8276706875b094e87c9f0011b7fd8083b86448660"
+      },
+      "job": "1091",
+      "maxima": {
+        "maximum_budget_error": 5.280851803007278e-15,
+        "maximum_gcl_error": 5.329040025383002e-15,
+        "maximum_mean_error": 1.1849778104645679e-15,
+        "maximum_projection_residual": 8.581885793452535e-12
+      },
+      "native_rejections": 10,
+      "physical_rejections": {
+        "stage-budget": "C03 stage conservation budget 1.26195",
+        "stage-gcl": "C03 stage geometric conservation residual 2e-12",
+        "stage-mean": "C03 stage normalized mean field 0.443113",
+        "stage-projection": "C03 stage projection residual 2e-09",
+        "terminal-budget": "C03 terminal conservation budget 1.12902",
+        "terminal-mean": "C03 terminal normalized mean field 0.693192",
+        "terminal-volume": "C03 terminal unit-box volume 1.2480465174449016",
+        "wrong-motion-header": "same C03 model, motion and independently measured conservation scales"
+      },
+      "reviewer_source": "20be1e2b007a078150f8f89db7f67896fcd28838",
+      "stages": 96
+    },
+    {
+      "controls": 12,
+      "controls_output": {
+        "bytes": 80828,
+        "sha256": "56a734df74310550ced8c556453bd532b2b9309d09bf0388d89d0edbed9cb135"
+      },
+      "driver": {
+        "bytes": 5135536,
+        "sha256": "dedcee0a20208119d3dce7f8276706875b094e87c9f0011b7fd8083b86448660"
+      },
+      "independent_initial_team": {
+        "evolution_threads": 2,
+        "fixture": "periodic-orszag-tang-v1",
+        "initial_sha256": "d6d40d02df181d68d7988d635ac18ef0f03c678369412edf26194aaa0eec3293",
+        "initial_threads": 1,
+        "motion": "rigid"
+      },
+      "job": "1092",
+      "maxima": {
+        "maximum_budget_error": 5.280851803007278e-15,
+        "maximum_gcl_error": 5.329040025383002e-15,
+        "maximum_mean_error": 1.1849778104645679e-15,
+        "maximum_projection_residual": 8.581885793452535e-12
+      },
+      "native_rejections": 10,
+      "physical_rejections": {
+        "stage-budget": "C03 stage conservation budget 1.26195",
+        "stage-gcl": "C03 stage geometric conservation residual 2e-12",
+        "stage-mean": "C03 stage normalized mean field 0.443113",
+        "stage-projection": "C03 stage projection residual 2e-09",
+        "terminal-budget": "C03 terminal conservation budget 1.12902",
+        "terminal-mean": "C03 terminal normalized mean field 0.693192",
+        "terminal-volume": "C03 terminal unit-box volume 1.2480465174449016",
+        "wrong-motion-header": "same C03 model, motion and independently measured conservation scales"
+      },
+      "reviewer_source": "cb934a2d384bc3af1a97829478ce16a6b6176767",
+      "stages": 96
+    }
+  ],
+  "schema": "openmhd-c03-stage-budget-stitch-controls-v1",
+  "whole_C03": false
+}

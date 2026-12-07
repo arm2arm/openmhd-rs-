@@ -1,0 +1,38 @@
+{
+  "all_four_coarse_periods_passed": true,
+  "archive": {
+    "bytes": 5644,
+    "sha256": "d557b18c7be02e10cbe1aea78a33d199e9282deb6d528af17fbb30940f7e8b97"
+  },
+  "full_spatial_ladder": false,
+  "original_release": {
+    "bytes": 4846,
+    "sha256": "f9d0127db4a3153e9b61809d036c0f4dd03ab9527662c9d3a127fd1bcf87e062"
+  },
+  "peak_absolute_error_change": 4.2577052994374753e-14,
+  "schema": "m2c-c02-rigid-jitter-averaged-coarse-closure-v1",
+  "sixteen_cubed": {
+    "standing": {
+      "absolute_error_delta": 4.2577052994374753e-14,
+      "native_job": "1158",
+      "period": {
+        "bytes": 3394,
+        "sha256": "7755acc3dfb802d30d16023b0e4f3ce89c87e6bb869033848290d1d4241f010b"
+      },
+      "previous_relative_B_L1": 0.48483100773040133,
+      "relative_B_L1": 0.48483100773035875,
+      "review_job": "1159"
+    },
+    "travelling": {
+      "absolute_error_delta": 5.88418203051333e-15,
+      "native_job": "1162",
+      "period": {
+        "bytes": 3268,
+        "sha256": "27376e3d4fdf65b3b35e9f05c92696ced85b243af25d6e8c5549bc3d25f8a6fe"
+      },
+      "previous_relative_B_L1": 0.6470361439051292,
+      "relative_B_L1": 0.6470361439051351,
+      "review_job": "1163"
+    }
+  }
+}

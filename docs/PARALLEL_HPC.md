@@ -50,6 +50,29 @@ MPI calls run on the initializing thread with `MPI_THREAD_FUNNELED`. Worker thre
 
 Use `field3-tangent-points` to evaluate both magnetic representations at the same smooth periodic mesh epoch. Its arguments are the generator catalog, the field sample file, the adiabatic index, the three components of the mean magnetic field, and a new output directory. Each field row contains the persistent ID, density, three velocity components, pressure, three vector-potential components, cleaning scalar and local step size. The extra `point-operators.csv` contains the three point reconstructions, their independent divergences and the static and moving point operators. [Point-sampled driver](../apps/openmhd-mpi/src/point3.rs) · [Reproducible jittered example inputs](../reana/m3/mpi_case.py).
 
+## Indexed periodic tessellation
+
+The opt-in `mesh-indexed` mode uses the certified periodic search on the cells owned by each MPI rank. Ranks exchange the defining planes of the clipped vertices and reconstruct and validate the oriented shared geometry in persistent-ID order. `mesh-indexed-reference` uses the corresponding one-rank serial builder. The result is a complete geometry catalogue on every rank. [Rank-owned clipping and reconstruction](../crates/moving-mesh/src/three_d/oracle/distributed.rs).
+
+```bash
+cat > periodic-site.txt <<'EOF'
+domain periodic 0 0 0 1 1 1
+cell 00000000000000000000000000000001 0.5 0.5 0.5 0 0 0 0.125 -0.0625 0.25 1
+EOF
+mpiexec -n 4 "$exe" 1 mesh-indexed periodic-site.txt indexed-output 8
+```
+
+All nine hybrid comparisons produced byte-identical mesh files to the four serial references. The indexed cases cover two epochs of jittered `6³` and `9³` meshes, periodic crossings, reversed generator order and a one-cell torus with three empty ranks. The legacy mesh path also matched its serial reference. The remote build passed formatting, strict Clippy and release compilation. Both separately selected Rust geometry tests passed. [Case identities, exact geometry comparisons and measurements](../tests/reference/m3_indexed_geometry/verification.json) · [Raw outputs and build logs](../tests/reference/m3_indexed_geometry/indexed-periodic-geometry.tar.gz).
+
+| Layout | `6³` tessellation (s) | `9³` tessellation (s) |
+| --- | ---: | ---: |
+| Serial reference, one thread | 20.85 | 155.03 |
+| One rank × four threads | 6.25 | 50.27 |
+| Two ranks × two threads | 16.51 | 61.73 |
+| Four ranks × one thread | 15.63 | 130.79 |
+
+Each table entry is the median of two runs of the sum of the slowest-rank tessellation time at each of the two epochs. Each layout ran in its own one-node REANA workflow. One rank with four threads was fastest on both meshes, about 3.34× and 3.08× faster than the serial tessellation. The original empty-rank attempt reconstructed the identical geometry and failed the timing reader when stderr messages interleaved. The repeated workflow used the same executable and scientific inputs with Hydra's per-rank stderr files. The archive retains both attempts. [Hydra output settings](https://github.com/pmodels/mpich/blob/main/doc/wiki/how_to/Using_the_Hydra_Process_Manager.md#managing-output).
+
 ## Scope and performance
 
 The 3D shared-face curl, ALE flux and conservative swept-mesh update route numerical rows to their consumer ranks by default. Use `--halo full` after the thread count for the complete-row comparison. The geometry catalogue, grounded mesh solve and several other operators still use replicated data. The REANA measurements use distinct MPICH processes in one Kubernetes pod. Inter-node scaling, distributed geometry and parallel HDF5 remain open. [Sparse exchange and timings](M3_SPARSE_HALOS.md) · [M2 and M3 roadmap](ROADMAP.md#m3--hybrid-mpi--rayon-36-weeks).

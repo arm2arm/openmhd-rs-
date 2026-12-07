@@ -1,0 +1,148 @@
+{
+  "checked": {
+    "batch": {
+      "bytes": 610,
+      "sha256": "c1259dec845adf76a378ccb6995f2778f65d8e845ab98e00022b5d4cde7813f8"
+    },
+    "historical_preflight": {
+      "historical_window": 4,
+      "loader": {
+        "bytes": 420,
+        "sha256": "1f5fa166442c795b9222e0f4ed9fc7b85986a394a55d85ab0f1de7024802ea24"
+      },
+      "native_executed": false,
+      "original_coarse_case_matches": true,
+      "parent": {
+        "bytes": 82460,
+        "sha256": "02b239cc27ba84b1c40fdf09244bec88983af8cd9f7bed8f76366621e043cf3a"
+      },
+      "preflight_returncode": 0,
+      "staged_plan": {
+        "bytes": 5475,
+        "sha256": "763725c964edddd861b0c13115ee8a8c11fcca8711e83bf8e89e6850577fcebd"
+      }
+    },
+    "manifest": {
+      "bytes": 540,
+      "sha256": "96fe44bd736f1a1959cf861f1c6689e7ac6644a3a031ceef624be2ef2d8aad39"
+    },
+    "old_approved": {
+      "closed_coarse": "slurm/492",
+      "next_window": 5,
+      "original_window_jobs": [
+        "492",
+        "545",
+        "546"
+      ],
+      "prepared": false,
+      "required_comparisons": [
+        "547",
+        "548"
+      ],
+      "wave": "standing",
+      "window": 4
+    },
+    "open_gate_rejected": true,
+    "runner": {
+      "bytes": 8333,
+      "sha256": "d0f211dad3b48ad9a92b91172e016a17da5d69f227b204bc9e610f1dc52e5417"
+    }
+  },
+  "first_submission_report": {
+    "reason": "The post-release reporter encountered a literal newline escape after the held JSON record.",
+    "returncode": 1,
+    "stderr": {
+      "bytes": 363,
+      "sha256": "36b4c299d15164d14d121e8d1c9bfc003289911be4f5715473d1abd501741a3d"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "native_window_executed": false,
+  "plan": {
+    "comparison_jobs": [
+      "547",
+      "548"
+    ],
+    "comparison_manifest": {
+      "bytes": 330,
+      "sha256": "cc4134fa1cbeb1c2d5123375b09a07f4c314548492e038781dbfdfa207b9b841"
+    },
+    "reader_evidence": {
+      "bytes": 8490,
+      "sha256": "cce7553861f4c1801464cc655a1ac3989f91e0f52a514ff76691a52ea754e6ef"
+    },
+    "reader_release": "43f6df6bcd062d01493f9a739c913273f1616325",
+    "readers": {
+      "fourier_cell.py": {
+        "previous": {
+          "bytes": 6256,
+          "sha256": "a792bd1b04bdc8ef1d268793356be439e883bc068179633bd0278bee779a35b7"
+        },
+        "replacement": {
+          "bytes": 6438,
+          "sha256": "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8"
+        }
+      },
+      "initial_geometry.py": {
+        "previous": {
+          "bytes": 10090,
+          "sha256": "d7e856e954b7d4a814e700fd2acf38c382d7688a2e461597280f23fabe12ba7d"
+        },
+        "replacement": {
+          "bytes": 11668,
+          "sha256": "b1669fa884ddf9cc993fd4377619a5535824b625e3b06ee1678787ed83501235"
+        }
+      }
+    },
+    "wave": "standing",
+    "window": 4,
+    "window_jobs": [
+      "492",
+      "545",
+      "546"
+    ]
+  },
+  "preparation_history": [
+    {
+      "failure": "missing sealed pair helper",
+      "stderr": {
+        "bytes": 336,
+        "sha256": "bf689a51fef8ec6beb1685a65f9acd790d6f6396ff9224e1fe8ca08a0b9b4180"
+      }
+    },
+    {
+      "failure": "self-reference in the output input manifest",
+      "stderr": {
+        "bytes": 844,
+        "sha256": "c0f8406166be433ec3401cbaf66fafc7606a076b207e4eef4c8a6f4f6a6efb10"
+      }
+    }
+  ],
+  "scheduler": {
+    "cpus": 4,
+    "current_reason": "Dependency",
+    "current_state": "PENDING",
+    "dependency": "afterok:547(unfulfilled),afterok:548(unfulfilled)",
+    "first_receipt_literal_newline": true,
+    "job_id": "562",
+    "memory": "16G",
+    "name": "openmhd-c02-standing-window5-level8-43f6df6",
+    "released": true,
+    "released_utc": "2026-12-05T19:19:33Z",
+    "retrieved_batch_script_matches": true,
+    "state": "PENDING",
+    "supplementary_observation": true,
+    "verified_binding": true,
+    "walltime": "08:30:00"
+  },
+  "schema": "m2c-c02-slurm-standing-window5-submission-v1",
+  "selected_parent_job": "546",
+  "supplementary_scheduler_receipt": {
+    "bytes": 502,
+    "sha256": "53a808b7eaa251b208451705f6e7af6b45a63dc1bc3479356cf3bf28f8d1b40d"
+  },
+  "whole_C02": false
+}

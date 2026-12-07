@@ -1,0 +1,193 @@
+{
+  "agreement_with_prior": true,
+  "case": {
+    "args": [
+      "evolve-compact-cell-averages-mesh-scaled-residual-v1",
+      "standing",
+      "catalog.txt",
+      "4",
+      "512"
+    ],
+    "binary": "fb142be2592da37a2ebc2921b1b77c2cb3fd57319da880b584fc34d48894532e",
+    "build": "newton-large-geometry-04e49c3d5e09869640c4698bec0bab8a70d8168ae3f62e95bb9c7e4d08bdcc5f",
+    "cap_count": 512,
+    "catalog_receipt_sha256": "221c69e25268ae1f6616ead3e0d1e52a81782e37b9cbb6b1644e4cbe6aa227b9",
+    "catalog_sha256": "63343a77a3ace05a80a915a5a88d27e21b0431c76f26fe535106cfcf77693162",
+    "face_reconstruction": "compact-cell-averages-mesh-scaled-residual-v1",
+    "memory": "16Gi",
+    "mesh": "regular",
+    "motion": "fixed",
+    "n": 32,
+    "program": "m2c-alfven",
+    "runner": "dda4ef5436b6173f00875b7400e3d4e6ae8514ad970f6a864d1a4391f2c45bc2",
+    "seconds": 14400,
+    "source": "d5bb608ecdf5932a59c6d321d28a10a6a6b28da5",
+    "threads": 4,
+    "wave": "standing"
+  },
+  "cg_iterations": {
+    "maximum": 0,
+    "total": 0
+  },
+  "compressed": {
+    "bytes": 13478921,
+    "sha256": "3c9d1a0c8f27ed1012e24ff9f2e82880b8c4ca32be00cdb1295bcccb536c6fc2"
+  },
+  "difference": {
+    "magnetic_L1_relative": 6.938893903907228e-17,
+    "magnetic_phase_radians": -1.6488004538073309e-16
+  },
+  "final_mode": {
+    "magnetic": {
+      "amplitude_ratio": 0.978364672906607,
+      "in_phase": 0.9783646508276744,
+      "phase_radians": -0.00021244849285353943,
+      "quadrature": -0.00020785209865660943,
+      "relative_residual_rms": 0.009501604623489326
+    },
+    "potential": {
+      "amplitude_ratio": 0.9894287575845336,
+      "in_phase": 0.9894287376358216,
+      "phase_radians": -0.0002008076089880419,
+      "quadrature": -0.00019868482173927477,
+      "relative_residual_rms": 0.011773229776819242
+    },
+    "velocity": {
+      "amplitude_ratio": 0.9880502540453263,
+      "in_phase": 0.988050240463722,
+      "phase_radians": 0.0001658062960220646,
+      "quadrature": 0.00016382495215627702,
+      "relative_residual_rms": 0.009834508209426319
+    }
+  },
+  "initial_mode": {
+    "magnetic": {
+      "amplitude_ratio": 0.9888141144252582,
+      "in_phase": 0.9888141144252582,
+      "phase_radians": -1.9234742092805098e-16,
+      "quadrature": -1.9019584468695312e-16,
+      "relative_residual_rms": 0.0017266632092148653
+    },
+    "potential": {
+      "amplitude_ratio": 1.0000000000000002,
+      "in_phase": 1.0000000000000002,
+      "phase_radians": 0.0,
+      "quadrature": 0.0,
+      "relative_residual_rms": 2.2940171946685775e-16
+    },
+    "velocity": {
+      "amplitude_ratio": 1.0,
+      "in_phase": 1.0,
+      "phase_radians": 0.0,
+      "quadrature": 0.0,
+      "relative_residual_rms": 0.0
+    }
+  },
+  "native": {
+    "counts": {
+      "CELL": 65536,
+      "END_SNAPSHOT": 2,
+      "FACE_RECONSTRUCTION": 513,
+      "POLYGON": 393216,
+      "SNAPSHOT": 2,
+      "STAGE": 1026,
+      "m2c-oblique-alfven-compact-cell-averages-mesh-scaled-residual-v1": 1
+    },
+    "native_stdout_bytes": 158198546,
+    "stdout_sha256": "5609fe1b794b93cba37d6556c36253cbb74350b5867538dfa11da47825378888"
+  },
+  "physical": {
+    "checks": {
+      "gas_budgets": true,
+      "gcl": true,
+      "mean_field": true,
+      "positive_stages": true,
+      "projection": true,
+      "quadratic_face_coverage": true
+    },
+    "extrema": {
+      "gas_budget": 2.476907567938724e-13,
+      "gcl": 0.0,
+      "mean_field": 2.028055465706913e-13,
+      "minimum_density": 0.9985043474930752,
+      "minimum_pressure": 0.10015130003637031,
+      "quadratic_face_fallbacks": 0,
+      "solve_residual": 5.854134057745358e-16
+    },
+    "final": {
+      "A_L1": 6.104375409568096e-05,
+      "B_L1_over_amplitude": 0.022234145243068652,
+      "cells": 32768,
+      "divergence_rms": {
+        "cell_ls": 0.023870007400509943,
+        "face_limited": 0.08161798119554309,
+        "face_mean": 0.023870007400509815
+      },
+      "faces": 98304,
+      "gas": [
+        1.0,
+        0.2672612419124244,
+        0.5345224838248488,
+        0.8017837257372732,
+        1.16
+      ],
+      "gas_budget": 0.0,
+      "minimum_density": 0.9988283808665015,
+      "minimum_pressure": 0.10028928006427082,
+      "scaled_mean_drift": 0.0,
+      "step": 513,
+      "time": 0.2672612419124244,
+      "volume": 1.0,
+      "volume_mean_B": [
+        0.2672612419124244,
+        0.5345224838248488,
+        0.8017837257372732
+      ]
+    },
+    "heun_stages": 1026,
+    "initial": {
+      "A_L1": 3.896818733969602e-18,
+      "B_L1_over_amplitude": 0.011065726959348963,
+      "cells": 32768,
+      "divergence_rms": {
+        "cell_ls": 0.024270416817591164,
+        "face_limited": 0.08348348969947329,
+        "face_mean": 0.024270416817590814
+      },
+      "faces": 98304,
+      "gas": [
+        1.0,
+        0.2672612419124244,
+        0.5345224838248488,
+        0.8017837257372732,
+        1.16
+      ],
+      "gas_budget": 0.0,
+      "minimum_density": 1.0,
+      "minimum_pressure": 0.10020563125691774,
+      "scaled_mean_drift": 0.0,
+      "step": 0,
+      "time": 0.0,
+      "volume": 1.0,
+      "volume_mean_B": [
+        0.2672612419124244,
+        0.5345224838248488,
+        0.8017837257372732
+      ]
+    },
+    "passed": true
+  },
+  "prior": {
+    "independent_review_workflow": "a8dcdcd1-8348-4d2c-8340-318c6a2e306a",
+    "magnetic_L1_relative": 0.022234145243068583,
+    "magnetic_phase_radians": -0.00021244849285337455,
+    "native_workflow": "6bd66e10-4481-41f1-a41b-6659e536a673",
+    "record_sha256": "2ad09082adbb5d59c0e7006af679ced4c2d6ad0aa9b7ba4843d1cfdc38079885"
+  },
+  "schema": "openmhd-c02-fourier-full-period-review-v1",
+  "timing": {
+    "elapsed_seconds": 817.5748015900001,
+    "peak_rss_kib": 1133840,
+    "returncode": 0
+  }
+}

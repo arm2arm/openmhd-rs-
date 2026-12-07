@@ -1,0 +1,52 @@
+{
+  "args": [
+    "calibrate-compact-cell-averages-mesh-scaled-residual-v1",
+    "standing",
+    "catalog.txt",
+    "8",
+    "1024",
+    "16"
+  ],
+  "baseline": {
+    "binary": "c439c352c30f9c4aebc0214d46746309f3eee79409a0e302ac6fd2ea2dc5a986",
+    "projected_seconds": 275432.988123136,
+    "source": "b19fec8c63391db0877afd8eb05305efd4ce92fe",
+    "workflow": "1beddd28-b878-4a3f-a2cf-683a189646a5"
+  },
+  "build_features": [
+    "moving-mesh/large-geometry-budget"
+  ],
+  "capacity": {
+    "bytes": 45,
+    "sha256": "3d4c7680afb165e02d9c11c30a1c196d896222b8b27c859ae9eb685b80652ca4"
+  },
+  "catalog": {
+    "bytes": 21495836,
+    "sha256": "fbf54e6445e95b2b4b25b12e4923706fb2c10ceae421ac9a7f47c07ff98255ae"
+  },
+  "compiled_sources": {
+    "bytes": 219,
+    "sha256": "3c3e94c2cdd84357cf5693e5e57ca38c9656328719f7c05e37a844f7f5285201"
+  },
+  "full_period_seconds": 43200,
+  "memory_mib": 32768,
+  "n8_period": {
+    "bytes": 3267,
+    "sha256": "e397bf9593d132b91095a51772057822f07ecac3eb0df44934723b422f7b8ea0"
+  },
+  "n8_review": {
+    "bytes": 5656,
+    "sha256": "7b341fddd331faa84021062ccf66f441fb5979da26a8cf45aa89622c6bf32bc9"
+  },
+  "original_plan_sha256": "fe309489bbd93e97d3e1afca47e6489d50d3415fcf9d9571a810359aada03cf1",
+  "previous_failed_slurm_job": "495",
+  "program": {
+    "bytes": 6431456,
+    "sha256": "fb142be2592da37a2ebc2921b1b77c2cb3fd57319da880b584fc34d48894532e"
+  },
+  "schema": "openmhd-c02-mesh-scaled-fourier-calibration-plan-v1",
+  "source": "d5bb608ecdf5932a59c6d321d28a10a6a6b28da5",
+  "threads": 8,
+  "timing_script_sha256": "dda4ef5436b6173f00875b7400e3d4e6ae8514ad970f6a864d1a4391f2c45bc2",
+  "wall_seconds": 3600
+}

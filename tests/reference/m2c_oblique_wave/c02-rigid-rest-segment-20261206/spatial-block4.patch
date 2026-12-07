@@ -1,0 +1,277 @@
+--- a/crates/mhd-vector-pot/src/moving3/projection.rs
++++ b/crates/mhd-vector-pot/src/moving3/projection.rs
+@@ -4,0 +5 @@
++mod spatial_blocks;
+@@ -5,0 +7 @@
++use spatial_blocks::SpatialBlocks;
+@@ -16,0 +19 @@
++    spatial_blocks: Option<SpatialBlocks>,
+@@ -71,0 +75,7 @@
++        if operator.screen_scales.is_some() && operator.periodic.is_none() {
++            operator.spatial_blocks = SpatialBlocks::build(&operator, mesh)?;
++            if let Some(blocks) = &operator.spatial_blocks {
++                let (count, width) = blocks.counts();
++                eprintln!("C02_SPATIAL_BLOCKS {count} {width}");
++            }
++        }
+@@ -144,0 +155 @@
++            spatial_blocks: None,
+@@ -280 +291,9 @@
+-        self.precondition_into(&r, &mut p);
++        let mut block_work = self.spatial_blocks.as_ref().map(SpatialBlocks::work);
++        let mut precondition = |input: &[Vec3], output: &mut [Vec3]| {
++            if let (Some(blocks), Some(work)) = (&self.spatial_blocks, &mut block_work) {
++                blocks.apply(input, output, work);
++            } else {
++                self.precondition_into(input, output);
++            }
++        };
++        precondition(&r, &mut p);
+@@ -307 +326 @@
+-            self.precondition_into(&r, &mut z);
++            precondition(&r, &mut z);
+--- /dev/null
++++ b/crates/mhd-vector-pot/src/moving3/projection/spatial_blocks.rs
+@@ -0,0 +1,242 @@
++//! Experimental block Jacobi for the original mesh-scaled normal system.
++use super::{Boundary3, NonZeroUsize, Result, ScreenedCurl, Vec3, dot, parallel};
++use moving_mesh::three_d::operator_mesh::OperatorMesh3;
++use rayon::prelude::*;
++
++const SIDE: usize = 4;
++const CELLS: usize = SIDE * SIDE * SIDE;
++const WIDTH: usize = 3 * CELLS;
++const LOWER_SIZE: usize = WIDTH * (WIDTH + 1) / 2;
++
++pub(super) struct SpatialBlocks {
++    owners: Vec<[usize; CELLS]>,
++    lower: Vec<Vec<f64>>,
++}
++
++fn lower_offset(row: usize) -> usize {
++    row * (row + 1) / 2
++}
++
++fn layout(mesh: &OperatorMesh3) -> Option<Vec<[usize; CELLS]>> {
++    let count = mesh.cells().len();
++    let side = (count as f64).cbrt().round() as usize;
++    let domain = mesh.domain();
++    if domain.boundary != Boundary3::Periodic
++        || !(8..=32).contains(&side)
++        || side % SIDE != 0
++        || side.pow(3) != count
++    {
++        return None;
++    }
++    let blocks_per_axis = side / SIDE;
++    let mut owners = vec![[usize::MAX; CELLS]; blocks_per_axis.pow(3)];
++    for (owner, cell) in mesh.cells().iter().enumerate() {
++        let grid: [usize; 3] = std::array::from_fn(|axis| {
++            let unit = (cell.centroid[axis] - domain.anchor[axis]) / domain.width[axis];
++            ((unit.rem_euclid(1.) * side as f64).floor() as usize).min(side - 1)
++        });
++        let [bx, by, bz] = grid.map(|i| i / SIDE);
++        let [x, y, z] = grid.map(|i| i % SIDE);
++        let block = bx + blocks_per_axis * (by + blocks_per_axis * bz);
++        let slot = &mut owners[block][x + SIDE * (y + SIDE * z)];
++        if *slot != usize::MAX {
++            return None;
++        }
++        *slot = owner;
++    }
++    Some(owners)
++}
++
++fn cholesky(lower: &mut [f64]) -> Result<()> {
++    for index in 0..WIDTH {
++        let start = lower_offset(index);
++        let (previous, current) = lower.split_at_mut(start);
++        let row = &mut current[..=index];
++        let mut squared_norm = 0.;
++        for col in 0..index {
++            let base = lower_offset(col);
++            let product: f64 = row[..col]
++                .iter()
++                .zip(&previous[base..base + col])
++                .map(|(a, b)| a * b)
++                .sum();
++            row[col] = (row[col] - product) / previous[base + col];
++            squared_norm += row[col] * row[col];
++        }
++        let pivot = row[index] - squared_norm;
++        if !pivot.is_finite() || pivot <= 0. {
++            return Err("invalid positive pivot in the C02 spatial block".into());
++        }
++        row[index] = pivot.sqrt();
++    }
++    Ok(())
++}
++
++impl SpatialBlocks {
++    pub(super) fn build(screen: &ScreenedCurl, mesh: &OperatorMesh3) -> Result<Option<Self>> {
++        layout(mesh)
++            .map(|owners| Self::assemble(screen, owners))
++            .transpose()
++    }
++
++    fn assemble(screen: &ScreenedCurl, owners: Vec<[usize; CELLS]>) -> Result<Self> {
++        let scales = screen
++            .screen_scales
++            .as_ref()
++            .ok_or("C02 spatial blocks require mesh-scaled screening")?;
++        let mut slots = vec![(usize::MAX, usize::MAX); screen.rows.len()];
++        let mut lower = vec![vec![0.; LOWER_SIZE]; owners.len()];
++        for (block, cells) in owners.iter().enumerate() {
++            for (local, &owner) in cells.iter().enumerate() {
++                slots[owner] = (block, local);
++                for (axis, &diag) in screen.diagonal[owner].iter().enumerate() {
++                    let i = 3 * local + axis;
++                    lower[block][lower_offset(i) + i] = diag + scales[owner] * diag;
++                }
++            }
++        }
++
++        // If C accumulates g_j cross x_j in one row, the (j,k) block of
++        // C^T V C sums V [(g_j dot g_k) I - g_k g_j^T] over support rows.
++        // Extract the principal blocks, retaining the original diagonal words.
++        let mut terms = Vec::new();
++        for (row, &volume) in screen.rows.iter().zip(&screen.volumes) {
++            terms.clear();
++            terms.extend(
++                row.iter()
++                    .map(|&(owner, gradient)| (slots[owner], gradient)),
++            );
++            terms.sort_unstable_by_key(|&(slot, _)| slot);
++            for group in terms.chunk_by(|&((a, _), _), &((b, _), _)| a == b) {
++                let ((block, _), _) = group[0];
++                let matrix = &mut lower[block];
++                for (ordinal, &((_, target), g)) in group.iter().enumerate() {
++                    for &((_, source), h) in &group[..=ordinal] {
++                        let same_owner = target == source;
++                        let product = dot(g, h);
++                        for (row_axis, &component) in h.iter().enumerate() {
++                            let row_index = 3 * target + row_axis;
++                            let start = lower_offset(row_index) + 3 * source;
++                            let cols = if same_owner { row_axis } else { 3 };
++                            for (col_axis, &other) in g.iter().take(cols).enumerate() {
++                                let diagonal_axis = if row_axis == col_axis { product } else { 0. };
++                                matrix[start + col_axis] +=
++                                    volume * (diagonal_axis - component * other);
++                            }
++                        }
++                    }
++                }
++            }
++        }
++        // Each factor is independent and uses a deterministic local ordering.
++        let status: Vec<_> = if parallel::team_size() > 1 {
++            lower
++                .par_iter_mut()
++                .map(|factor| cholesky(factor))
++                .collect()
++        } else {
++            lower.iter_mut().map(|factor| cholesky(factor)).collect()
++        };
++        status.into_iter().collect::<Result<()>>()?;
++        Ok(Self { owners, lower })
++    }
++
++    pub(super) fn work(&self) -> Vec<[f64; WIDTH]> {
++        vec![[0.; WIDTH]; self.owners.len()]
++    }
++
++    pub(super) fn apply(&self, rhs: &[Vec3], out: &mut [Vec3], work: &mut [[f64; WIDTH]]) {
++        parallel::fill_indexed(work, NonZeroUsize::MIN, |block| {
++            let matrix = &self.lower[block];
++            let mut solved = std::array::from_fn(|i| rhs[self.owners[block][i / 3]][i % 3]);
++            for i in 0..WIDTH {
++                let start = lower_offset(i);
++                let terms: f64 = matrix[start..start + i]
++                    .iter()
++                    .zip(&solved[..i])
++                    .map(|(coefficient, previous)| coefficient * previous)
++                    .sum();
++                solved[i] = (solved[i] - terms) / matrix[start + i];
++            }
++            for i in (0..WIDTH).rev() {
++                let start = lower_offset(i);
++                let current = solved[i] / matrix[start + i];
++                solved[i] = current;
++                for (previous, coefficient) in solved[..i].iter_mut().zip(&matrix[start..start + i])
++                {
++                    *previous -= coefficient * current;
++                }
++            }
++            solved
++        });
++        for (owners, solved) in self.owners.iter().zip(work) {
++            for (local, &owner) in owners.iter().enumerate() {
++                out[owner].copy_from_slice(&solved[3 * local..3 * local + 3]);
++            }
++        }
++    }
++
++    pub(super) fn counts(&self) -> (usize, usize) {
++        (self.owners.len(), WIDTH)
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::moving3::InductionCorrection3;
++    use std::collections::BTreeMap;
++
++    #[test]
++    fn spatial_blocks_reproduce_the_restricted_normal_action() {
++        let n = 2 * CELLS;
++        let volumes = vec![1. / n as f64; n];
++        let rows: Vec<_> = (0..n)
++            .map(|i| {
++                let val = 0.125 + (i % 7) as f64 * 0.0625;
++                BTreeMap::from([
++                    (i, [0.75, val, -0.5]),
++                    ((i + 1) % n, [-val, 0.4375, 0.5625]),
++                    ((i + 17) % n, [0.3125, -0.6875, val]),
++                ])
++            })
++            .collect();
++        let screen =
++            ScreenedCurl::from_rows(volumes, rows, InductionCorrection3::MeshScaledResidual)
++                .unwrap();
++        let owners: Vec<_> = (0..2)
++            .map(|block| std::array::from_fn(|i| block * CELLS + i))
++            .collect();
++        let blocks = SpatialBlocks::assemble(&screen, owners).unwrap();
++        let rhs: Vec<_> = (0..n).map(|i| [1., (i % 9) as f64 * 0.125, -0.5]).collect();
++        let mut answer = vec![[0.; 3]; n];
++        blocks.apply(&rhs, &mut answer, &mut blocks.work());
++        let again = parallel::with_threads(2, || {
++            let mut values = vec![[0.; 3]; n];
++            blocks.apply(&rhs, &mut values, &mut blocks.work());
++            values
++        })
++        .unwrap();
++        assert_eq!(answer, again);
++        for block in &blocks.owners {
++            let mut input = vec![[0.; 3]; n];
++            for &i in block {
++                input[i] = answer[i];
++            }
++            let mut output = vec![[0.; 3]; n];
++            screen.normal_into(&input, &mut vec![[0.; 3]; n], &mut output);
++            assert!(block.iter().all(|&i| {
++                output[i]
++                    .iter()
++                    .zip(&rhs[i])
++                    .all(|(value, expected)| (value - expected).abs() <= 1e-10)
++            }));
++            assert!(
++                output
++                    .iter()
++                    .enumerate()
++                    .any(|(i, value)| !block.contains(&i) && value.iter().any(|&v| v.abs() > 0.01))
++            );
++        }
++    }
++}

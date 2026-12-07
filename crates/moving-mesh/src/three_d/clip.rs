@@ -1,6 +1,7 @@
-use super::exact::{D, Point, det, dot};
+use super::exact::{D, Point, det, dot, plane_intersection};
 use super::{FaceKey3, GeometryError3, Image3};
 use std::cmp::Ordering;
+use std::collections::{BTreeMap, btree_map::Entry};
 
 type Result<T> = std::result::Result<T, GeometryError3>;
 pub(crate) const MAX_FACES: usize = 256;
@@ -11,7 +12,7 @@ const MAX_PREDICATES: usize = 500_000_000;
 #[cfg(feature = "large-geometry-budget")]
 const MAX_PREDICATES: usize = 2_500_000_000;
 
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub(crate) struct Budget {
     pub predicates: usize,
     pub contacts: usize,
@@ -100,31 +101,15 @@ pub(super) fn intersection(
     budget: &mut Budget,
 ) -> Result<Vertex> {
     budget.tick()?;
-    let rows = indices.map(|i| planes[i].normal().clone());
-    let mut denominator = det(&rows)?;
-    if denominator.sign() == 0 {
-        return Err(GeometryError3::SingularIntersection);
-    }
-    let mut numerator = [D::zero(), D::zero(), D::zero()];
-    for (a, value) in numerator.iter_mut().enumerate() {
-        let mut replaced = rows.clone();
-        for k in 0..3 {
-            replaced[k][a] = planes[indices[k]].offset().clone();
-        }
-        *value = det(&replaced)?;
-    }
-    if denominator.sign() < 0 {
-        denominator = denominator.neg();
-        numerator = numerator.map(|v| v.neg());
-    }
+    let point = plane_intersection(
+        indices.map(|i| planes[i].normal()),
+        indices.map(|i| planes[i].offset()),
+    )?;
     let mut support = indices.to_vec();
     support.sort_unstable();
     Ok(Vertex {
         defining: indices,
-        point: Point {
-            numerator,
-            denominator,
-        },
+        point,
         support,
     })
 }
@@ -135,6 +120,7 @@ fn crossing(
     new: usize,
     planes: &[impl Halfspace],
     budget: &mut Budget,
+    intersections: &mut BTreeMap<[usize; 2], Vertex>,
 ) -> Result<Vertex> {
     let common: Vec<_> = a
         .support
@@ -144,16 +130,29 @@ fn crossing(
         .collect();
     for i in 0..common.len() {
         for j in i + 1..common.len() {
-            match intersection([common[i], common[j], new], planes, budget) {
-                Ok(mut vertex) => {
-                    for k in &common {
-                        vertex.add_support(*k)?;
-                    }
-                    return Ok(vertex);
+            let edge = [common[i], common[j]];
+            let mut vertex = match intersections.entry(edge) {
+                Entry::Occupied(entry) => {
+                    budget.tick()?;
+                    entry.get().clone()
                 }
-                Err(GeometryError3::SingularIntersection) => {}
-                Err(error) => return Err(error),
+                Entry::Vacant(entry) => {
+                    match intersection([edge[0], edge[1], new], planes, budget) {
+                        Ok(vertex) => {
+                            entry.insert(vertex.clone());
+                            vertex
+                        }
+                        Err(GeometryError3::SingularIntersection) => continue,
+                        Err(error) => return Err(error),
+                    }
+                }
+            };
+            // Copies on distinct face loops can carry different certificates.
+            // Only the three defining planes are stored in the shared vertex.
+            for k in &common {
+                vertex.add_support(*k)?;
             }
+            return Ok(vertex);
         }
     }
     Err(GeometryError3::InvalidTopology(
@@ -300,11 +299,23 @@ pub(super) fn clip(
 ) -> Result<()> {
     budget.planes += 1;
     let plane = &planes[new];
+    // Every copy with the same defining triple represents the intersection
+    // of the same three immutable planes. Different triples can share an
+    // exact point, but they do not have to share a cache entry.
+    let mut signs = BTreeMap::new();
     let mut outside = false;
     let mut contact = false;
     for face in faces.iter_mut() {
         for vertex in &mut face.vertices {
-            match plane.side(&vertex.point, budget)? {
+            let sign = match signs.entry(vertex.defining) {
+                Entry::Vacant(entry) => *entry.insert(plane.side(&vertex.point, budget)?),
+                Entry::Occupied(entry) => {
+                    // Retain the logical predicate accounting for cached queries.
+                    budget.tick()?;
+                    *entry.get()
+                }
+            };
+            match sign {
                 1 => outside = true,
                 0 => {
                     vertex.add_support(new)?;
@@ -322,13 +333,17 @@ pub(super) fn clip(
     }
     let mut result = Vec::new();
     let mut cap = Vec::new();
+    // Both face loops use the same cutting plane for a shared edge.
+    let mut intersections = BTreeMap::new();
     for face in faces.iter() {
         let mut kept = Vec::new();
         for a in 0..face.vertices.len() {
             let left = &face.vertices[a];
             let right = &face.vertices[(a + 1) % face.vertices.len()];
-            let sl = plane.side(&left.point, budget)?;
-            let sr = plane.side(&right.point, budget)?;
+            budget.tick()?;
+            budget.tick()?;
+            let sl = signs[&left.defining];
+            let sr = signs[&right.defining];
             if sl <= 0 {
                 kept.push(left.clone());
                 if sl == 0 {
@@ -336,7 +351,7 @@ pub(super) fn clip(
                 }
             }
             if sl * sr < 0 {
-                let vertex = crossing(left, right, new, planes, budget)?;
+                let vertex = crossing(left, right, new, planes, budget, &mut intersections)?;
                 cap.push(vertex.clone());
                 kept.push(vertex);
             }
@@ -434,4 +449,103 @@ pub(super) fn validate(
         }
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::cell::Cell;
+
+    struct CountedPlane {
+        normal: [D; 3],
+        offset: D,
+        calls: Cell<usize>,
+        normal_reads: Cell<usize>,
+    }
+
+    impl CountedPlane {
+        fn new(normal: [f64; 3], offset: f64) -> Self {
+            Self {
+                normal: normal.map(D::from_f64),
+                offset: D::from_f64(offset),
+                calls: Cell::new(0),
+                normal_reads: Cell::new(0),
+            }
+        }
+    }
+
+    impl Halfspace for CountedPlane {
+        fn normal(&self) -> &[D; 3] {
+            self.normal_reads.set(self.normal_reads.get() + 1);
+            &self.normal
+        }
+
+        fn offset(&self) -> &D {
+            &self.offset
+        }
+
+        fn side(&self, point: &Point, budget: &mut Budget) -> Result<i8> {
+            self.calls.set(self.calls.get() + 1);
+            budget.tick()?;
+            Ok(dot(&self.normal, &point.numerator)?
+                .sub(&self.offset.mul(&point.denominator)?)?
+                .sign())
+        }
+    }
+
+    #[test]
+    fn shared_edge_intersection_keeps_face_supports_and_budget() {
+        let planes = [
+            CountedPlane::new([1., 0., 0.], 0.5),
+            CountedPlane::new([0., 1., 0.], 0.5),
+            CountedPlane::new([0., 0., -1.], 0.5),
+            CountedPlane::new([0., 0., 1.], 0.5),
+            CountedPlane::new([1., 1., 0.], 1.),
+            CountedPlane::new([1., 1., 1.], 0.75),
+        ];
+        let mut budget = Budget::default();
+        let a = intersection([0, 1, 2], &planes, &mut budget).unwrap();
+        let b = intersection([0, 1, 3], &planes, &mut budget).unwrap();
+        let mut with_contact_a = a.clone();
+        let mut with_contact_b = b.clone();
+        with_contact_a.add_support(4).unwrap();
+        with_contact_b.add_support(4).unwrap();
+        let mut reuse = BTreeMap::new();
+        let with_contact = crossing(
+            &with_contact_a,
+            &with_contact_b,
+            5,
+            &planes,
+            &mut budget,
+            &mut reuse,
+        )
+        .unwrap();
+        let other_side = crossing(&b, &a, 5, &planes, &mut budget, &mut reuse).unwrap();
+        assert_eq!(with_contact.support, [0, 1, 4, 5]);
+        assert_eq!(other_side.support, [0, 1, 5]);
+        assert!(with_contact.point.same(&other_side.point).unwrap());
+        assert_eq!(planes[5].normal_reads.get(), 1);
+        assert_eq!(budget.predicates, 4);
+    }
+
+    #[test]
+    fn shared_vertex_signs_are_reused_for_a_cut_and_a_contact() {
+        for (height, expected_faces, contact) in [(0.75, 7, 0), (1.5, 6, 1)] {
+            let mut planes: Vec<_> = (0..6)
+                .map(|index| {
+                    let mut normal = [0.0; 3];
+                    normal[index / 2] = if index % 2 == 0 { -1.0 } else { 1.0 };
+                    CountedPlane::new(normal, 0.5)
+                })
+                .collect();
+            planes.push(CountedPlane::new([1.0; 3], height));
+            let mut budget = Budget::default();
+            let mut faces = initial_box(&planes, &mut budget).unwrap();
+            clip(&mut faces, 6, &planes, &mut budget).unwrap();
+            assert_eq!(planes[6].calls.get(), 8);
+            assert_eq!(budget.contacts, contact);
+            assert_eq!(faces.len(), expected_faces);
+            validate(&faces, &planes, &mut budget).unwrap();
+        }
+    }
 }

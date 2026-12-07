@@ -114,6 +114,30 @@ Both refinement pairs passed the registered $10^{-4}$ limit on the eight conserv
 
 Each comparison used the two original trajectories and their independent stage reviews. The finer comparison verified all 365 compressed input parts. [319–635 comparison](../../../tests/reference/m2_event_stage_moments/60a562b249/full-contact/levels-8-9.json) · [319–635 workflow evidence](../../../tests/reference/m2_event_stage_moments/60a562b249/full-contact/levels-8-9-evidence.tar.gz) · [635–1,147 comparison](../../../tests/reference/m2_event_stage_moments/60a562b249/full-contact/levels-9-10.json) · [635–1,147 workflow evidence](../../../tests/reference/m2_event_stage_moments/60a562b249/full-contact/levels-9-10-evidence.tar.gz)
 
+### Guarded D–E area exposure
+
+The guarded-clock comparison joins the independent all-face census, the
+replay of the three coupled trajectories, and the published positive D–E
+area enclosure. The literal geometry and clock words must agree. The
+coupled gas parameters may differ from the prescribed reference because
+the area integral depends only on the generator paths. Use the absolute
+error at the farther endpoint of the reference enclosure and add the
+clock-rounding bound from the actual physical intervals. Divide by the
+certified positive lower bound. The finest area limit is 1%, with the
+reference width and root contribution checked separately. The signed
+physical exchange and energy budgets retain their own gates.
+[Guarded area comparison](review_guarded_area.py) · [Integrated area reference](AREA.md)
+
+The first guarded run completed 353 intervals at level 8 with the
+original certified clock. A separate workflow replayed every cell and
+face record. Its maximum relative volume discrepancy was
+$3.83\times10^{-15}$ and its largest scaled face-exchange discrepancy
+was $1.83\times10^{-21}$. The first replay attempt stopped at its
+package label. The corrected replay used the same trace and source
+bytes. The two adjacent-level comparisons and the independent area
+gate still require the complete refinement set.
+[Complete level-8 trace and replay](../../../tests/reference/m2c_oblique_wave/c02-guarded-level8-6373b4b620/verification.json)
+
 ### Auxiliary origin and mean field on moving cells
 
 The nonuniform S20 trajectory records both stages of every accepted timestep. For the auxiliary origin, form the volume-weighted gas velocity from each cell's volume $V_i$, integrated momentum $\mathbf P_i$ and mass $M_i$.
@@ -220,3 +244,139 @@ The prospective check uses the original 69-cell, 148-step contact-refined trajec
 REANA passed all 37 native controls covering the integer clock, event stages, flux accounting and oblique faces. The independent rational replay passed its four controls, which exercise sign reversal, an absent face, swept-volume correction and the step-duration bound. Each method ran in its own workflow after the native build or Python import completed. The archive includes the 41 original test outputs and the identities and digests of their inputs. [Control results](../../../tests/reference/m2_event_bin_comparison/63c0d54eb6/controls.json) · [Original outputs](../../../tests/reference/m2_event_bin_comparison/63c0d54eb6/control-evidence.tar.gz)
 
 The independent replay recovered all 148 accepted intervals and all 296 stage records byte for byte. The solver added 294 time bins for the transient face, 122 with positive area. Against exact rational integration, the largest errors relative to the registered scales were $2.14\times10^{-16}$ for both signed and absolute flux, $1.66\times10^{-16}$ for area, and zero for the swept-volume correction. The evidence archive stores the inserted records and a script that reproduces the complete original compressed output from the earlier trajectory. [Measured result](../../../tests/reference/m2_event_bin_comparison/63c0d54eb6/native-148.json) · [Native and independent replay evidence](../../../tests/reference/m2_event_bin_comparison/63c0d54eb6/native-148-evidence.tar.gz)
+
+### Automatic clock calibration on the 69-generator path
+
+Use the original uniform P28 initial arguments with
+`m2c-event-initial --certify-events 120000 100000 50000000 64`. The four limits
+bound the exact minors per owner, root occurrences per owner, basis checks per
+owner and materialized clouds. The clock uses up to 60 fractional bits for
+root isolation. This selection initializes the same state and plans all
+paired face witnesses before evolving any state. Retain the completed
+`CERTIFIED_CLOCK` and every `CLOCK_WITNESS`, or the exact typed rejection and
+available output. A completed plan requires later independent coverage and
+coupled-reduction checks. [Certificate and stage requirements](../../../docs/galaxy/CERTIFIED_LINEAR_PATH_EVENT_SPEC.md)
+
+The first calibration on source `f14ea4332e` reproduced the 69-cell
+initialization byte for byte and stopped before choosing a witness. REANA
+workflow `fbb71d9c-467d-4b69-8340-8f66c922c415` recorded the minor-inventory
+resource limit after 26.93 seconds, with a peak RSS of 24,836 KiB. The
+subsequent swept outer-cell proof keeps the same budget and input path.
+[Original planning outcome](../../../tests/reference/m2c_oblique_wave/c02-refinement-clock-20261202/verification.json)
+
+Both swept-cell controls passed on `3aaa3731ac`. At the original budgets,
+REANA workflow `21081de9-a9d4-4fb3-bee4-ded6756b5608` reached the algebraic
+root comparison and rejected two distinct roots unresolved by 60-bit
+brackets. It retained the same initialized bytes and no witness. The
+subsequent signed-remainder comparison preserves the original rational
+brackets and orders the events exactly within each shared bracket.
+
+The exact-root revision passed 15 independently run REANA controls. Its
+69-cell census reached the later basis-check budget in workflow
+`2f6a4b43-8af0-4973-ab05-06a79044717a`. The revised sweep reuses the active
+sets of bases whose defining signs stay fixed and charges each evaluated
+basis against the existing limit.
+
+The corresponding `--refine-events` selection uses the same four limits
+and clock. It records every private Heun step of levels 8, 9 and 10. Each
+`REFINEMENT_STEP` tag gives the level for the following interval, stage, cell
+and face records. The terminal level rows give interval counts and end ticks.
+The pair rows give the native binned exchange and endpoint differences for
+both adjacent pairs. Independent reductions of the complete streams are
+required to decide the full event gates.
+
+Three independent REANA controls passed on `06821edea9`. They checked
+that signed cancellation cannot hide an exposure discrepancy, reproduced
+the clock-bin regression, and compared the complete three-level coupled
+branches on the moving 27-cell fixture. [Measured controls and build receipts](../../../tests/reference/m2c_oblique_wave/c02-refinement-clock-20261202/verification.json)
+
+### Independent replay of the certified clock
+
+The three-level replay binds the raw evolving run to the earlier clock
+census and independently reviewed initial bytes. It reconstructs the
+nested partitions from the shared clock, checks actual Heun weights and
+replays the predictor and corrector ledgers on every accepted interval.
+Each declared witness must have positive area in the actual old and
+predictor face records on its two incident intervals. The D–E witness
+also has to lie inside the independently bracketed circumsphere contact.
+
+The reducer streams both adjacent comparisons on the finer time bins.
+It accumulates signed and absolute-net differences per canonical face
+and bin, keeps exact-tag and swept-volume terms separate, and checks the
+common endpoint geometry and final state. The independent physical
+surface and area references, complete root-coverage review and coupled
+wave gates still apply. [Replay source](review_certified_refinements.py) ·
+[Analytic controls](test_certified_refinements.py)
+
+Every coupled refinement exports a `REFINEMENT_WINDOW` for each face
+component. Its two endpoint brackets determine the outer guards and
+nested local knots. The independent replay reconstructs the guards and
+checks the entire accepted time partition against those windows. The
+original `--certify-events` clock census still supplies the common clock
+and chosen witness identities. `--certify-event-windows` takes the same
+inputs and prints the guarded schedule sizes before any evolution.
+
+On the original 69-cell S20 selection, the guarded census completed in
+110.0 seconds within the original limits. The independent replay matched
+246 declared components, the D–E witness and the nested schedules of
+353, 701 and 1,277 intervals. Three components required local guards.
+The result qualifies the clock on this selection before the three
+physical branches. [Verified census and original replay](../../../tests/reference/m2c_oblique_wave/c02-guarded-clock-6e33c7c9c1/verification.json)
+
+`--refine-event-level 8`, `9` or `10` runs one complete physical
+branch with the same four limits and guarded clock. Each workflow
+records every accepted interval and ends with its level summary. The
+independent `--separate-levels` review checks all three original traces
+against the reviewed clock prefix and one pinned executable, then
+reconstructs the paired exchange and endpoint comparisons.
+
+The frozen `6373b4b620` build and its native equivalence control passed
+on REANA. The control reproduced the level-8 checkpoint byte for byte
+in the standalone and interleaved runs. The independent replay passed
+all eight controls, including mixed-level record order. The three
+full 69-cell trajectories started as distinct REANA workflows with the
+original literal input and the registered 4-CPU, 16-GiB, 12-hour envelope.
+The paired physical comparison follows acquisition of all three histories.
+[Build, test and verified start records](../../../tests/reference/m2c_oblique_wave/c02-p28-physical-release-6373b4b620/verification.json)
+
+The original level-8 and level-9 histories completed and passed separate
+independent replays. Level 9 advanced 701 accepted intervals. Its largest
+relative volume defect was $3.50\times10^{-15}$ and its largest scaled
+face-exchange reconstruction error was $9.15\times10^{-22}$. The
+compact level-9 packet records the hash of the full trace held for the
+three-level replay. [Level 8](../../../tests/reference/m2c_oblique_wave/c02-guarded-level8-6373b4b620/verification.json) ·
+[Level 9](../../../tests/reference/m2c_oblique_wave/c02-guarded-level9-6373b4b620/verification.json).
+
+The finest trajectory completed 1,277 physical intervals. Its largest
+relative volume defect was $4.15\times10^{-15}$ and its largest scaled
+face-exchange reconstruction error was $2.83\times10^{-22}$.
+The independent reduction passed both paired comparisons and checked
+all 246 declared face components. The maximum scaled signed or absolute
+exchange difference including the clock bound fell from
+$3.80\times10^{-7}$ to $9.51\times10^{-8}$ against the $10^{-4}$
+limit. The separate exact face census is pending.
+[Three complete branch receipts and independent paired decisions](../../../tests/reference/m2c_oblique_wave/c02-p28-three-level-review-6373b4b620/verification.json)
+
+The independent P28 face census uses its single moving site and the
+64 stationary quarter-grid centers. Those centers bound the stationary
+Voronoi covering radius by $\sqrt{3}/8$. A moving image can affect a
+stationary cell only when it approaches within twice that radius.
+Four radii plus the site's full displacement are below one period,
+so at most one moving image can clip any stationary cell along the path.
+
+The reviewer reconstructs the stationary-only polyhedra with exact
+rational arithmetic. At every vertex the slack of the moving bisector
+is a quadratic in normalized time. The reviewer isolates its roots,
+checks the sign on each intervening interval and at each root, and
+derives the positive time components for every static and moving face.
+It then checks the complete clock inventory and the positive-area
+witnesses on the rounded generator clouds. [Independent census](review_single_moving_site.py)
+
+The event commit interface passed three independent REANA controls on
+`9e600aa8c8`. They reproduced the private refinement and stage
+ledger results. The commit control checked the correction directly
+against the face and both endpoint volumes. It also checked that a
+failed recorder, a declined review and a stale plan preserve the
+accepted state, and that successful review commits the finest
+checkpoint byte for byte.
+[Build and control results](../../../tests/reference/m2c_oblique_wave/c02-atomic-event-9e600aa8c8/verification.json)

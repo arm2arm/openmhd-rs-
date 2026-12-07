@@ -4,9 +4,15 @@
 use super::*;
 use std::num::NonZeroUsize;
 mod motion;
-pub use motion::KineticPeriodicIndex3;
+pub use motion::{KineticPeriodicIndex3, PeriodicFaceTopology3, PeriodicFaceWitness3};
 
 const MAX_CANDIDATE_IMAGES: usize = 65_536;
+const MAX_CACHED_OWNER_VERTICES: usize = 1024;
+
+enum CoverPhase {
+    Anchored,
+    Shifted,
+}
 
 pub(super) struct PeriodicBins {
     size: i64,
@@ -58,6 +64,127 @@ fn corner_radius(point: &[D; 3], address: [i64; 3], edges: &[Vec<D>; 3]) -> Resu
     Ok(squared)
 }
 
+fn centered_edges(edges: &[D], point: &D, index: usize) -> Result<Vec<D>> {
+    let half_width = edges[index + 1].sub(&edges[index])?.half();
+    let shift = point.sub(&edges[index])?.sub(&half_width)?;
+    edges.iter().map(|edge| edge.add(&shift)).collect()
+}
+
+fn wrap_to_cover(point: &D, edges: &[D], width: &D) -> Result<D> {
+    if point.cmp(&edges[0])? == Ordering::Less {
+        point.add(width)
+    } else if point.cmp(edges.last().expect("nonempty box edges"))? != Ordering::Less {
+        point.sub(width)
+    } else {
+        Ok(point.clone())
+    }
+}
+
+fn shifted_cover_radius(
+    points: &[[D; 3]],
+    shifted: &[Vec<D>; 3],
+    width: &[D; 3],
+    size: i64,
+) -> Result<Option<D>> {
+    let mut witnesses: Vec<Option<D>> = vec![None; size.pow(3) as usize];
+    for point in points {
+        let p = [
+            wrap_to_cover(&point[0], &shifted[0], &width[0])?,
+            wrap_to_cover(&point[1], &shifted[1], &width[1])?,
+            wrap_to_cover(&point[2], &shifted[2], &width[2])?,
+        ];
+        let address = [
+            interval(&shifted[0], &p[0])? as i64,
+            interval(&shifted[1], &p[1])? as i64,
+            interval(&shifted[2], &p[2])? as i64,
+        ];
+        let radius = corner_radius(&p, address, shifted)?;
+        let witness = &mut witnesses[flatten(address, size)];
+        let better = match witness.as_ref() {
+            Some(previous) => radius.cmp(previous)? == Ordering::Less,
+            None => true,
+        };
+        if better {
+            *witness = Some(radius);
+        }
+    }
+    let mut radius = D::zero();
+    for witness in witnesses {
+        let Some(witness) = witness else {
+            return Ok(None);
+        };
+        if witness.cmp(&radius)? == Ordering::Greater {
+            radius = witness;
+        }
+    }
+    Ok(Some(radius))
+}
+
+fn first_site_cover_radius(
+    points: &[[D; 3]],
+    edges: &[Vec<D>; 3],
+    width: &[D; 3],
+    reference_bin: [i64; 3],
+    size: i64,
+) -> Result<Option<D>> {
+    let shifted = [
+        centered_edges(&edges[0], &points[0][0], reference_bin[0] as usize)?,
+        centered_edges(&edges[1], &points[0][1], reference_bin[1] as usize)?,
+        centered_edges(&edges[2], &points[0][2], reference_bin[2] as usize)?,
+    ];
+    shifted_cover_radius(points, &shifted, width, size)
+}
+
+/// Propose a grid phase by putting its edges in the widest gap between site
+/// residues. The proposal only chooses the dyadic translation. Acceptance
+/// still requires an actual site in every shifted box and an exact radius.
+fn gap_centered_edges(
+    sites: &[Generator3],
+    domain: Domain3,
+    edges: &[D],
+    size: i64,
+    axis: usize,
+) -> Result<Vec<D>> {
+    let step = domain.width[axis] / size as f64;
+    let mut phases = Vec::with_capacity(sites.len());
+    for site in sites {
+        let phase = ((site.position[axis] - domain.anchor[axis]) / step).rem_euclid(1.);
+        if !phase.is_finite() {
+            return Err(GeometryError3::Unrepresentable("periodic cover phase"));
+        }
+        phases.push(phase);
+    }
+    phases.sort_unstable_by(f64::total_cmp);
+    let last = *phases.last().expect("checked nonempty generator list");
+    let mut left = last;
+    let mut largest_gap = 1. - last + phases[0];
+    for pair in phases.windows(2) {
+        let gap = pair[1] - pair[0];
+        if gap > largest_gap {
+            left = pair[0];
+            largest_gap = gap;
+        }
+    }
+    let shift = D::from_f64((left + largest_gap * 0.5).rem_euclid(1.) * step);
+    edges.iter().map(|edge| edge.add(&shift)).collect()
+}
+
+fn gap_centered_cover_radius(
+    sites: &[Generator3],
+    domain: Domain3,
+    points: &[[D; 3]],
+    edges: &[Vec<D>; 3],
+    width: &[D; 3],
+    size: i64,
+) -> Result<Option<D>> {
+    let shifted = [
+        gap_centered_edges(sites, domain, &edges[0], size, 0)?,
+        gap_centered_edges(sites, domain, &edges[1], size, 1)?,
+        gap_centered_edges(sites, domain, &edges[2], size, 2)?,
+    ];
+    shifted_cover_radius(points, &shifted, width, size)
+}
+
 // A periodic owner/peer pair in the original +/-1 image inventory has an
 // unwrapped bin-index difference of at most 2*n-1 in each coordinate.
 fn candidate_offsets(
@@ -102,7 +229,12 @@ fn candidate_offsets(
 }
 
 impl PeriodicBins {
-    fn new(sites: &[Generator3], domain: Domain3, width: &[D; 3]) -> Result<Self> {
+    fn new(
+        sites: &[Generator3],
+        domain: Domain3,
+        width: &[D; 3],
+        phase: CoverPhase,
+    ) -> Result<Self> {
         let points: Vec<_> = sites.iter().map(|s| s.position.map(D::from_f64)).collect();
         let mut size = 1_i64;
         while (2 * size).pow(3) <= sites.len() as i64 {
@@ -125,25 +257,51 @@ impl PeriodicBins {
                 owners[flatten(address, size)].push(owner);
                 addresses.push(address);
             }
-            if owners.iter().any(Vec::is_empty) {
-                size /= 2;
-                continue;
-            }
-            let mut radius_squared = D::zero();
-            for occupants in &owners {
-                let witness = occupants[0];
-                let address = addresses[witness];
-                let mut best = corner_radius(&points[witness], address, &edges)?;
-                for &other in &occupants[1..] {
-                    let squared = corner_radius(&points[other], address, &edges)?;
-                    if squared.cmp(&best)? == Ordering::Less {
-                        best = squared;
+            let mut radius_squared = if owners.iter().any(Vec::is_empty) {
+                match phase {
+                    CoverPhase::Anchored => None,
+                    CoverPhase::Shifted => {
+                        // An unavailable shifted certificate leaves the
+                        // original coarser-cover fallback in effect.
+                        first_site_cover_radius(&points, &edges, width, addresses[0], size)
+                            .ok()
+                            .flatten()
                     }
                 }
-                if best.cmp(&radius_squared)? == Ordering::Greater {
-                    radius_squared = best;
+            } else {
+                let mut radius = D::zero();
+                for occupants in &owners {
+                    let witness = occupants[0];
+                    let address = addresses[witness];
+                    let mut best = corner_radius(&points[witness], address, &edges)?;
+                    for &other in &occupants[1..] {
+                        let squared = corner_radius(&points[other], address, &edges)?;
+                        if squared.cmp(&best)? == Ordering::Less {
+                            best = squared;
+                        }
+                    }
+                    if best.cmp(&radius)? == Ordering::Greater {
+                        radius = best;
+                    }
                 }
+                Some(radius)
+            };
+            if matches!(phase, CoverPhase::Shifted) {
+                let tighter =
+                    gap_centered_cover_radius(sites, domain, &points, &edges, width, size)
+                        .ok()
+                        .flatten()
+                        .filter(|shifted| {
+                            radius_squared
+                                .as_ref()
+                                .is_none_or(|old| shifted.cmp(old) == Ok(Ordering::Less))
+                        });
+                radius_squared = tighter.or(radius_squared);
             }
+            let Some(radius_squared) = radius_squared else {
+                size /= 2;
+                continue;
+            };
             let twice_radius_squared = radius_squared.add(&radius_squared)?;
             let limit = twice_radius_squared.add(&twice_radius_squared)?;
             return Ok(Self {
@@ -244,6 +402,104 @@ impl PeriodicBins {
     }
 }
 
+/// Exact indexed face queries on one represented periodic cloud. A positive
+/// query validates both clips, including their common lifted polygon.
+pub struct IndexedPeriodicFaces3 {
+    sites: Vec<Generator3>,
+    domain: Domain3,
+    width: [D; 3],
+    length: f64,
+    bins: PeriodicBins,
+    last_left_owner: Option<(usize, OwnerAssembly)>,
+}
+
+impl IndexedPeriodicFaces3 {
+    pub fn new(domain: Domain3, sites: &[Generator3]) -> Result<Self> {
+        if domain.boundary != Boundary3::Periodic {
+            return Err(GeometryError3::InvalidDomain);
+        }
+        let sites = checked_inputs(domain, sites, HalfSpaceOracle3::MAX_INDEXED_GENERATORS)?;
+        let width = domain.width.map(D::from_f64);
+        let length = domain.width.into_iter().fold(0.0_f64, f64::max);
+        let bins = PeriodicBins::new(&sites, domain, &width, CoverPhase::Shifted)?;
+        Ok(Self {
+            sites,
+            domain,
+            width,
+            length,
+            bins,
+            last_left_owner: None,
+        })
+    }
+
+    pub(super) fn clipping(&self, supported: bool) -> OwnerClipping<'_> {
+        OwnerClipping {
+            generators: &self.sites,
+            domain: self.domain,
+            width: &self.width,
+            length: self.length,
+            motion_bounds: false,
+            bins: Some(&self.bins),
+            supported,
+        }
+    }
+
+    pub fn positive_face(&self, key: FaceKey3) -> Result<bool> {
+        let owners = self.face_owners(key)?;
+        let mut piece = OwnerAssembly::default();
+        self.clipping(false).append_owner(owners.0, &mut piece)?;
+        self.finish_query(key, owners, piece)
+    }
+
+    /// Reuse the most recent left owner on this immutable cloud. Each query
+    /// starts with an independent copy of the exact clip and its work budgets.
+    pub fn positive_face_reusing_left(&mut self, key: FaceKey3) -> Result<bool> {
+        let owners = self.face_owners(key)?;
+        let left = owners.0;
+        if let Some((owner, piece)) = &self.last_left_owner {
+            if *owner == left {
+                return self.finish_query(key, owners, piece.clone());
+            }
+        }
+
+        self.last_left_owner = None;
+        let mut piece = OwnerAssembly::default();
+        self.clipping(false).append_owner(left, &mut piece)?;
+        if piece.retained_vertices <= MAX_CACHED_OWNER_VERTICES {
+            self.last_left_owner = Some((left, piece.clone()));
+        }
+        self.finish_query(key, owners, piece)
+    }
+
+    fn face_owners(&self, key: FaceKey3) -> Result<(usize, usize)> {
+        let FaceKey3::Interior { lo, hi, .. } = key else {
+            return Err(GeometryError3::InvalidDomain);
+        };
+        let owner = |id| {
+            self.sites
+                .binary_search_by_key(&id, |site| site.id)
+                .map_err(|_| GeometryError3::InvalidTopology("indexed face owner is absent"))
+        };
+        Ok((owner(lo)?, owner(hi)?))
+    }
+
+    fn finish_query(
+        &self,
+        key: FaceKey3,
+        (left, right): (usize, usize),
+        mut piece: OwnerAssembly,
+    ) -> Result<bool> {
+        if left != right {
+            self.clipping(false).append_owner(right, &mut piece)?;
+        }
+        let Some(sides) = piece.raw.remove(&key) else {
+            return Ok(false);
+        };
+        assembly::ClosedFace::from_owners(key, sides, &self.sites, &self.width, self.length)?;
+        Ok(true)
+    }
+}
+
 impl HalfSpaceOracle3 {
     pub const MAX_INDEXED_GENERATORS: usize = if cfg!(feature = "large-geometry-budget") {
         64 * 64 * 64
@@ -280,33 +536,174 @@ impl HalfSpaceOracle3 {
         sites: &[Generator3],
         support: Option<&mut Vec<FaceSupport3>>,
     ) -> Result<ValidatedGeometry3> {
-        if domain.boundary != Boundary3::Periodic {
-            return Err(GeometryError3::InvalidDomain);
-        }
-        let sites = checked_inputs(domain, sites, Self::MAX_INDEXED_GENERATORS)?;
-        let width = domain.width.map(D::from_f64);
-        let length = domain.width.into_iter().fold(0.0_f64, f64::max);
-        let bins = PeriodicBins::new(&sites, domain, &width)?;
-        let work = OwnerClipping {
-            generators: &sites,
-            domain,
-            width: &width,
-            length,
-            motion_bounds: false,
-            bins: Some(&bins),
-            supported: support.is_some(),
-        };
+        let cloud = IndexedPeriodicFaces3::new(domain, sites)?;
+        let work = cloud.clipping(support.is_some());
         let mut assembly = assembly::PeriodicAssembly::default();
+        // Give each worker several independent owners before the ordered
+        // assembly barrier. Clipping budgets vary substantially by owner.
+        let batch = NonZeroUsize::new(crate::parallel::team_size().saturating_mul(4)).unwrap();
         crate::parallel::visit_ordered(
-            sites.len(),
-            NonZeroUsize::new(crate::parallel::team_size()).unwrap(),
+            cloud.sites.len(),
+            batch,
             NonZeroUsize::MIN,
             |owner| {
                 let mut piece = OwnerAssembly::default();
                 work.append_owner(owner, &mut piece).map(|()| piece)
             },
-            |owner, piece| assembly.append(owner, piece?, &sites, &width, length),
+            |owner, piece| assembly.append(owner, piece?, &cloud.sites, &cloud.width, cloud.length),
         )?;
-        assembly.finish(domain, length, support)
+        assembly.finish(domain, cloud.length, support)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use galaxy_types::EntityId;
+
+    #[test]
+    fn shifted_cover_keeps_fine_search_bins_through_a_rigid_translation() {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites: Vec<_> = (0..64)
+            .map(|i| {
+                let x = i / 16;
+                let y = (i / 4) % 4;
+                let z = i % 4;
+                let jitter = (1 + y % 2) as f64 / 128.;
+                let offset = if x % 2 == 0 { jitter } else { -jitter };
+                Generator3 {
+                    id: CellId::new(EntityId::new(4, i)),
+                    position: [
+                        ((x + 1) as f64 / 4. + offset).rem_euclid(1.),
+                        (y as f64 + 0.5) / 4.,
+                        (z as f64 + 0.5) / 4.,
+                    ],
+                    winding: Image3::ZERO,
+                }
+            })
+            .collect();
+        let cloud = IndexedPeriodicFaces3::new(domain, &sites).unwrap();
+        let original =
+            PeriodicBins::new(&cloud.sites, domain, &cloud.width, CoverPhase::Anchored).unwrap();
+        assert_eq!(original.size, 2);
+        assert_eq!(cloud.bins.size, 4);
+        assert!(cloud.bins.owners.iter().any(Vec::is_empty));
+        assert_eq!(
+            cloud
+                .bins
+                .radius_squared
+                .cmp(&original.radius_squared)
+                .unwrap(),
+            Ordering::Less
+        );
+        let independent = HalfSpaceOracle3::build(domain, &sites).unwrap();
+        let rebuilt = HalfSpaceOracle3::build_indexed_periodic(domain, &sites).unwrap();
+        assert_eq!(
+            rebuilt
+                .faces()
+                .iter()
+                .map(|face| face.key)
+                .collect::<Vec<_>>(),
+            independent
+                .faces()
+                .iter()
+                .map(|face| face.key)
+                .collect::<Vec<_>>()
+        );
+    }
+
+    #[test]
+    fn gap_centered_cover_tightens_an_already_full_index() {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites: Vec<_> = (0..64)
+            .map(|i| Generator3 {
+                id: CellId::new(EntityId::new(4, i)),
+                position: std::array::from_fn(|axis| {
+                    let cell = (i >> (2 * axis)) % 4;
+                    let jitter = ((3 * i + 5 * axis as u64) % 7) as f64 / 256.;
+                    (cell as f64 + 0.125 + jitter) / 4.
+                }),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        let cloud = IndexedPeriodicFaces3::new(domain, &sites).unwrap();
+        let anchored =
+            PeriodicBins::new(&cloud.sites, domain, &cloud.width, CoverPhase::Anchored).unwrap();
+        assert_eq!(anchored.size, 4);
+        assert_eq!(cloud.bins.size, anchored.size);
+        assert!(anchored.owners.iter().all(|bin| bin.len() == 1));
+        assert_eq!(cloud.bins.addresses, anchored.addresses);
+        assert_eq!(
+            cloud
+                .bins
+                .radius_squared
+                .cmp(&anchored.radius_squared)
+                .unwrap(),
+            Ordering::Less
+        );
+        assert!(cloud.bins.offsets.len() < anchored.offsets.len());
+        let independent = HalfSpaceOracle3::build(domain, &sites).unwrap();
+        let rebuilt = HalfSpaceOracle3::build_indexed_periodic(domain, &sites).unwrap();
+        assert!(
+            rebuilt
+                .faces()
+                .iter()
+                .map(|face| face.key)
+                .eq(independent.faces().iter().map(|face| face.key))
+        );
+        for (candidate, original) in rebuilt.cells().iter().zip(independent.cells()) {
+            assert!((candidate.volume - original.volume).abs() < 1e-12);
+        }
+    }
+
+    #[test]
+    fn local_face_queries_match_the_all_pairs_polygons_and_self_images() {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let mut sites: Vec<_> = (0..8)
+            .map(|i| Generator3 {
+                id: CellId::new(EntityId::new(4, i)),
+                position: [i / 4, (i / 2) % 2, i % 2].map(|j| 0.25 + 0.5 * j as f64),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        sites[0].position[0] += 1. / 64.;
+        sites[7].winding = Image3([-2, 1, 0]);
+        for cloud in [&sites[..1], &sites[..]] {
+            let reference = HalfSpaceOracle3::build(domain, cloud).unwrap();
+            let mut candidate = IndexedPeriodicFaces3::new(domain, cloud).unwrap();
+            for face in reference.faces() {
+                assert!(candidate.positive_face(face.key).unwrap());
+                assert!(candidate.positive_face_reusing_left(face.key).unwrap());
+                assert!(candidate.positive_face_reusing_left(face.key).unwrap());
+            }
+            let absent = FaceKey3::Interior {
+                lo: cloud[0].id,
+                hi: cloud[0].id,
+                hi_image: Image3([7, 0, 0]),
+            };
+            assert!(!candidate.positive_face(absent).unwrap());
+            assert!(!candidate.positive_face_reusing_left(absent).unwrap());
+            let unknown = FaceKey3::Interior {
+                lo: cloud[0].id,
+                hi: CellId::new(EntityId::new(4, 8)),
+                hi_image: Image3::ZERO,
+            };
+            assert_eq!(
+                candidate.positive_face_reusing_left(unknown),
+                candidate.positive_face(unknown)
+            );
+        }
     }
 }

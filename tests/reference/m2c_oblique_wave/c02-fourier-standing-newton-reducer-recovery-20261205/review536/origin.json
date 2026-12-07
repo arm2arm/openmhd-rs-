@@ -1,0 +1,8 @@
+{
+  "input_manifest_sha256": "b772f5880d21c689724dc80ef14e417b59e35d7e7689dbd851070e8054a30be6",
+  "kind": "slurm",
+  "native_job_id": "523",
+  "native_stdout_sha256": "5609fe1b794b93cba37d6556c36253cbb74350b5867538dfa11da47825378888",
+  "review_job_id": "536",
+  "review_sha256": "6752635383a0774c5e164e92597ad491ba2a0d06789e9001cb2d18b55eec3d52"
+}

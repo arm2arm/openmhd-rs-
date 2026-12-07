@@ -1,0 +1,132 @@
+{
+  "archive": {
+    "bytes": 117581,
+    "members": {
+      "checkpoint.bin": {
+        "bytes": 82460,
+        "sha256": "47056a0ea14296e34bfea4fece6f437c66d352b32fb28624c6c95ae5990055bb"
+      },
+      "native-checkpoint.json": {
+        "bytes": 363,
+        "sha256": "8d30baa4778698afd7af350f3c44507521bc2bee63e4b72205b100d08726945b"
+      },
+      "native.json": {
+        "bytes": 97378,
+        "sha256": "f8db3134a0667a9a6fe4fea82eed7a0404571062147805f7248bde554196af39"
+      },
+      "physical-byte-observation.json": {
+        "bytes": 360,
+        "sha256": "d1892bb0ad2309381a1295dcb110d565c885f8795d845fa30db10472547a4b82"
+      },
+      "refinement-release.json": {
+        "bytes": 4108,
+        "sha256": "ecfad825fc941db6f803c3695c1c12101b9fa7b11f927d8f3cb86bd01b5fc799"
+      },
+      "review.json": {
+        "bytes": 368790,
+        "sha256": "5fa1e82874bfef47d116dd5d2c9931dd07d14317c8cdb1d83d13f4de24b521f0"
+      },
+      "travelling-10/plan.json": {
+        "bytes": 551,
+        "sha256": "23e974c998b0cc9e82adb77d1c20c84ce09aa5156c4944ca21f19c10c1726541"
+      },
+      "travelling-10/stage/case.json": {
+        "bytes": 943,
+        "sha256": "3fc61931ab446025ad59301287e758de906cec5a5b8405a6cd6015273642167a"
+      },
+      "travelling-10/state/inputs.json": {
+        "bytes": 869,
+        "sha256": "43a05fb774f5bdb3dd9d62798a4000daca3969683988d1737c615b62e272de00"
+      },
+      "travelling-10/state/verified-start.json": {
+        "bytes": 336,
+        "sha256": "8eb17b7f2f87a5ccd2dc2401f900b63d917e718a24033f1eb4da7e82a725ec93"
+      },
+      "travelling-9/plan.json": {
+        "bytes": 551,
+        "sha256": "a1fb9c36403feae99c6cec7c6d065eef5694a7a8674518f2bfce5ab040a1de93"
+      },
+      "travelling-9/stage/case.json": {
+        "bytes": 941,
+        "sha256": "91a52a3032558c5aff7cf58b5bb21c38a548a3fa8ee0475c64c52d59509df98e"
+      },
+      "travelling-9/state/inputs.json": {
+        "bytes": 869,
+        "sha256": "675edb4c8cc8590811fd7b51b7fd63f2553017c30438e3445393270ee950a266"
+      },
+      "travelling-9/state/verified-start.json": {
+        "bytes": 335,
+        "sha256": "6b903bb56decc85c10510abe25faf1c21c0fad0d4f5702abfc4d921521962a02"
+      }
+    },
+    "sha256": "ee618937d3068ab1aa2e8e3483be68683762fcc64b1e5d425de93de839c0209d"
+  },
+  "case": {
+    "args": [
+      "metric-event-checkpoint",
+      "travelling",
+      "catalog.txt",
+      "4",
+      "128",
+      "8",
+      "checkpoint.bin"
+    ],
+    "binary": "2c64bf49d0f18d6a6432d11f3e72db36d20e9981153287428cf701e97a91e2bc",
+    "build": "14adc5a2-beee-449f-a8d0-dec6406583f2",
+    "cap_count": 128,
+    "capture_source": "25a04b64afc2033996b45b4f9a2980e305d9a44a",
+    "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+    "event_level": 8,
+    "matched_origin": "bb5d2d97-7cc5-4f3c-9a52-c4338cd2b2d6",
+    "memory": "16Gi",
+    "mesh": "regular",
+    "motion": "deforming",
+    "n": 8,
+    "parent_sha256": null,
+    "program": "m2c-alfven",
+    "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+    "seconds": 14220,
+    "source": "089d7e504817de92b679e7216acf8c47eaf5d260",
+    "threads": 4,
+    "wave": "travelling",
+    "window": 1,
+    "wrapper": "a52a1993ce310a1f06422108cbf967315b13b00c194491923d63d1fdc3f25d25"
+  },
+  "checkpoint": {
+    "bytes": 82460,
+    "initial_gas": [
+      1.0,
+      -2.72405795836983e-18,
+      -4.557037256228136e-18,
+      3.0560948736935156e-18,
+      0.6600000000000038
+    ],
+    "level": 8,
+    "sha256": "47056a0ea14296e34bfea4fece6f437c66d352b32fb28624c6c95ae5990055bb",
+    "time": 0.0020879784524408156,
+    "window": 1
+  },
+  "face_witnesses": 3036,
+  "intervals": 256,
+  "native": "a456d940-5e52-445f-ad32-94ddf10f3bd8",
+  "original_review": "da3d8acb-195d-4137-9ca5-7a6dbbe2e1bd",
+  "raw": {
+    "bytes": 1421644965,
+    "sha256": "e318494e1cf5713a0ddcb2db2a82124e1223776a852416ffb6c9e6f8c199dfd2"
+  },
+  "refinements": {
+    "10": {
+      "intervals": 1024,
+      "result": "pending",
+      "workflow": "3f809bff-99c4-49b0-8daa-dc5391c8d3af"
+    },
+    "9": {
+      "intervals": 512,
+      "result": "pending",
+      "workflow": "a6fe0650-59d4-4f51-a3ec-c2b293f5d1da"
+    }
+  },
+  "review": "de77da4d-4fd8-4d82-85fe-0dd79b6646fc",
+  "schema": "openmhd-c02-first-travelling-checkpoint-review-v1",
+  "whole_C02": false
+}

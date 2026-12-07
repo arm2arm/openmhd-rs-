@@ -1,0 +1,187 @@
+{
+  "binary": "ec0e085336fedf877527ac115f221b9359ebc3c43b7668f3b57eb328dfdcfd81",
+  "cases": {
+    "standing": {
+      "eight_cubed": {
+        "magnetic_L1_over_amplitude": 0.6535480907061301,
+        "native_job": "935",
+        "native_seconds": 19.30410540199955,
+        "physical_checks": {
+          "gas_budgets": true,
+          "gcl": true,
+          "mean_field": true,
+          "positive_stages": true,
+          "projection": true,
+          "quadratic_face_coverage": true
+        },
+        "review": {
+          "bytes": 4950,
+          "sha256": "4dc5019390607512b8ba8a17de3b5861ca317b04b5ba0d04ba6fe702acf5a4ee"
+        },
+        "review_job": "931"
+      },
+      "finest_native": {
+        "checkpoint": {
+          "bytes": 41943591,
+          "sha256": "87d75527457c61f00b5dda9c3bb4d96f8eac89ee45262fb7f706b0d8aa3332a4"
+        },
+        "job": "796",
+        "receipt": {
+          "bytes": 2327,
+          "sha256": "ec3e2ecfccbf65480821f6fcc49796fccaf779d83e26e145c29d63d671b420b4"
+        },
+        "stdout": {
+          "bytes": 1655486384,
+          "sha256": "61d86e5b9cc807c07426ad3c3373f97f031f78df676e6672cc57b5490fbcec6d"
+        },
+        "step": 1025,
+        "task": 0,
+        "time_binary64": "0x1.11acee560242ap-2"
+      },
+      "middle_REANA_segment_recovered_read_only": {
+        "checkpoint": {
+          "bytes": 41943591,
+          "sha256": "13cef131d2e1c9e062d23aff3efbca8edbef60ff823a2185a6f59fc48ec912d1",
+          "step": 444,
+          "workflow": "19329e31-67e7-4a47-bba5-027491d2ede4"
+        },
+        "checkpoint_parts_matched_to_retained_seed": 60,
+        "finished": "2026-12-06T12:41:29.485529+00:00",
+        "native_executed": false,
+        "original_inputs": 130,
+        "previous": {
+          "bytes": 41943591,
+          "sha256": "59fdab0af9afd8ab4e2f02a9025d36839a2e7d3b492c9acd56d706166489f044",
+          "step": 286,
+          "workflow": "99bf64a4-1df5-4ec7-9fd2-48b72d6f8268"
+        },
+        "source": "GET-only original outputs",
+        "stdout": {
+          "bytes": 172536,
+          "sha256": "b9f36f07ff894f6901079d1ccccfa89662b881116245343dadae60c642e88078"
+        },
+        "workflow": "19329e31-67e7-4a47-bba5-027491d2ede4"
+      },
+      "native_reference_error_preview": 0.011636645343226275
+    },
+    "travelling": {
+      "eight_cubed": {
+        "magnetic_L1_over_amplitude": 0.6861824602085731,
+        "native_job": "930",
+        "native_seconds": 19.2531109929987,
+        "physical_checks": {
+          "gas_budgets": true,
+          "gcl": true,
+          "mean_field": true,
+          "positive_stages": true,
+          "projection": true,
+          "quadratic_face_coverage": true
+        },
+        "review": {
+          "bytes": 5000,
+          "sha256": "ff7fc4d12d92ce4bfca1378cda939becc967218d701d9645d241d3f93555ebf9"
+        },
+        "review_job": "932"
+      },
+      "finest_native": {
+        "checkpoint": {
+          "bytes": 41943591,
+          "sha256": "7b44dd5351bac412f845e845e219e3fc8c6875928deb26ffbd69be26262dbe03"
+        },
+        "job": "803",
+        "receipt": {
+          "bytes": 2330,
+          "sha256": "becc0554cddbd13262904e3661c7988d7b7c89aaef625fabb1bd414a090dacad"
+        },
+        "stdout": {
+          "bytes": 1655493504,
+          "sha256": "fce44e391ef1b4d325c4a2e36dd9683bb24c94094b1204cf2b1b79eb5da26b83"
+        },
+        "step": 1025,
+        "task": 1,
+        "time_binary64": "0x1.11acee560242ap-2"
+      },
+      "middle_REANA_segment_recovered_read_only": {
+        "checkpoint": {
+          "bytes": 41943591,
+          "sha256": "42267c6283da93c9bb95a79305f0d3173aade5602ada6ea7d1553017baa622bc",
+          "step": 438,
+          "workflow": "e546749b-0bba-4ef1-9679-5b95000caf4b"
+        },
+        "checkpoint_parts_matched_to_retained_seed": 60,
+        "finished": "2026-12-06T12:41:29.427504+00:00",
+        "native_executed": false,
+        "original_inputs": 130,
+        "previous": {
+          "bytes": 41943591,
+          "sha256": "0b2374297937dabe8b42d7819bfbb84d3d4f5909b7f653a3857f86f2d57bb8cb",
+          "step": 283,
+          "workflow": "c063297f-a8c0-419f-a1b3-91e5ae20ee8f"
+        },
+        "source": "GET-only original outputs",
+        "stdout": {
+          "bytes": 169570,
+          "sha256": "1eca58a1ea0144c4373caa5d4bfa3a633d615ce544c87360088d95e76a86fb75"
+        },
+        "workflow": "e546749b-0bba-4ef1-9679-5b95000caf4b"
+      },
+      "native_reference_error_preview": 0.017186238190543365
+    }
+  },
+  "coarse_allocations": {
+    "16": {
+      "native_array": "927",
+      "reviews": {
+        "openmhd-c02-jitter-common-n16-standing-review": "928",
+        "openmhd-c02-jitter-common-n16-travelling-review": "929"
+      }
+    },
+    "32": {
+      "native_array": "924",
+      "reviews": {
+        "openmhd-c02-jitter-common-n32-standing-review": "925",
+        "openmhd-c02-jitter-common-n32-travelling-review": "926"
+      }
+    },
+    "8": {
+      "native_array": "930",
+      "reviews": {
+        "openmhd-c02-jitter-common-n8-standing-review": "931",
+        "openmhd-c02-jitter-common-n8-travelling-review": "932"
+      }
+    }
+  },
+  "finest_full_period_reviewed": false,
+  "finest_preview": {
+    "diagnostic_only": true,
+    "job": "923",
+    "reference": "Native exported analytic field"
+  },
+  "independent_review_jobs": {
+    "finest_endpoints": "920",
+    "finest_initial_and_clocks": "936",
+    "finest_period_join": "937",
+    "spatial_ladders_reduction": "938"
+  },
+  "native_source": "3e9aef0483bfe04384c9d5b296239eec4a0e06c4",
+  "recorded_utc": "2026-12-06T13:02:08.709777+00:00",
+  "recovered_REANA_archive": {
+    "bodies": 722,
+    "manifest": {
+      "bytes": 77838,
+      "sha256": "dc0583791c3491ead4c38612a2ebc3ff47f3a657eee81c0ca41d843a42a45aaf"
+    },
+    "packet": {
+      "bytes": 1019317310,
+      "sha256": "02928e045d32acfbea625a909b5d3da314d2a87d8c5d5835f3e086963973ff8f"
+    }
+  },
+  "schema": "m2c-c02-fixed-jitter64-period-recovery-evidence-v1",
+  "scope": "Fixed jitter with cap T/(16N). Finest native endpoints, retrieved original segments and independently reviewed eight-cubed periods.",
+  "selected_launcher_and_review_receipts": {
+    "bytes": 27826,
+    "sha256": "dfcb728f5f29bbad14e6830b234cb5781a08efb9dd1efb8e3f3cd89eddce8ff2"
+  },
+  "spatial_ladders_verified": false,
+  "whole_C02": false
+}

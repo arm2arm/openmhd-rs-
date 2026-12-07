@@ -1,0 +1,49 @@
+{
+  "binary": {
+    "bytes": 6431456,
+    "sha256": "fb142be2592da37a2ebc2921b1b77c2cb3fd57319da880b584fc34d48894532e"
+  },
+  "calibration": {
+    "bytes": 1616,
+    "sha256": "c537e0ce92cb6431f294c04e899e9d7f515814a82618b0e9d4ce809e21f164bb"
+  },
+  "cases": {
+    "32": {
+      "case": {
+        "bytes": 887,
+        "sha256": "9c19d5f7876a9607af1d58933ae70a3f7b9a7151b50f9a10c612a5237f545bcb"
+      },
+      "manifest": {
+        "bytes": 38350,
+        "sha256": "b772f5880d21c689724dc80ef14e417b59e35d7e7689dbd851070e8054a30be6"
+      },
+      "members": 340,
+      "memory_mib": 16384,
+      "native_seconds": 14400,
+      "review_memory_mib": 16384,
+      "review_seconds": 3600,
+      "review_threads": 4,
+      "threads": 4
+    },
+    "64": {
+      "case": {
+        "bytes": 889,
+        "sha256": "b6a6671215a7b9ec598811b65c5d256a16b8c7a40dbb1208d7f45e209b730791"
+      },
+      "manifest": {
+        "bytes": 38266,
+        "sha256": "624b4d5dfd5207173762311ae434f312c1f646fed195c48595f80c6c81e56734"
+      },
+      "members": 339,
+      "memory_mib": 32768,
+      "native_seconds": 43200,
+      "review_memory_mib": 32768,
+      "review_seconds": 43200,
+      "review_threads": 4,
+      "threads": 8
+    }
+  },
+  "four_resolution_gate_passed": false,
+  "schema": "openmhd-c02-slurm-fourier-standing-periods-v1",
+  "source": "d5bb608ecdf5932a59c6d321d28a10a6a6b28da5"
+}

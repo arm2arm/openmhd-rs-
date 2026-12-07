@@ -1,0 +1,53 @@
+{
+  "cases": {
+    "blast-half-cfl": {
+      "cfl_number": "0.125",
+      "end_time": "0.02",
+      "fixture": "periodic-blast-v1",
+      "input": {
+        "bytes": 463,
+        "sha256": "ef9f26480fc74267154ef4bfad8cf6a534487b5b94a2af6500a5bf2275a15d2c"
+      }
+    },
+    "blast-quarter-cfl": {
+      "cfl_number": "0.0625",
+      "end_time": "0.02",
+      "fixture": "periodic-blast-v1",
+      "input": {
+        "bytes": 464,
+        "sha256": "a127699b14cb7a1a38d4874ae57e4e9bbf45b634778e9bb9732b388d62ba122a"
+      }
+    },
+    "vortex-original-cfl": {
+      "cfl_number": "0.25",
+      "end_time": "1",
+      "fixture": "periodic-orszag-tang-v1",
+      "input": {
+        "bytes": 462,
+        "sha256": "a71ad8713dee9b2bc98ea4e653697e7538e71a6bd3ffdf6dc1e09ede6736e5bf"
+      }
+    }
+  },
+  "cfl_probe_plan": {
+    "bytes": 1163,
+    "sha256": "720ae0d89386afee0b51ecd900ff641a4ddcafc244594ba7b749893e0dae54dd"
+  },
+  "cfl_probe_revision": "6c33f6f283e4eae46274471b4b3173b740f827ec",
+  "full_C03": false,
+  "n": 8,
+  "native_seconds": 120,
+  "pass_conditions": {
+    "all_material_budget_residuals_at_most": 1e-10,
+    "initial_table_matches": true,
+    "native_minimum_pressure_strictly_above": 3.469446951953614e-18,
+    "pressure_l1_change_strictly_above": 0.0
+  },
+  "purpose": "Reference-only endpoint and budget calibration on 8 cubed cells",
+  "reference_source": "b9efaade7d5e9c5d23756d09c6088ab70fc70952",
+  "schema": "openmhd-c03-ct-target-time-calibration-v1",
+  "workflow": {
+    "cpu_threads": 1,
+    "memory": "4Gi",
+    "timeout_seconds": 300
+  }
+}

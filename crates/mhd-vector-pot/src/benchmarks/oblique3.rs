@@ -8,12 +8,14 @@ use std::f64::consts::TAU;
 const WAVE: Vec3 = [1., 2., 3.];
 const AMPLITUDE: f64 = 0.1;
 const PRESSURE: f64 = 0.1;
+const LOW_BETA_PRESSURE: f64 = 0.01 * (1. + AMPLITUDE * AMPLITUDE) / 2.;
 const GAMMA: f64 = 5. / 3.;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ObliqueWave3 {
     Travelling,
     Standing,
+    TravellingLowBeta,
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -30,7 +32,7 @@ impl ObliqueWave3 {
 
     fn parallel_speed(self) -> f64 {
         match self {
-            Self::Travelling => 0.,
+            Self::Travelling | Self::TravellingLowBeta => 0.,
             Self::Standing => 1.,
         }
     }
@@ -54,6 +56,17 @@ impl ObliqueWave3 {
         owner: CellRef3,
         time: f64,
     ) -> Result<WaveCell3> {
+        self.sample_boosted(geometry, owner, time, [0.; 3])
+    }
+
+    /// Sample the same wave in a jointly boosted fluid and mesh frame.
+    pub fn sample_boosted(
+        self,
+        geometry: &ValidatedGeometry3,
+        owner: CellRef3,
+        time: f64,
+        boost: Vec3,
+    ) -> Result<WaveCell3> {
         let domain = geometry.domain();
         if domain.boundary != Boundary3::Periodic
             || domain.anchor != [0.; 3]
@@ -64,7 +77,11 @@ impl ObliqueWave3 {
         let cell = geometry.cell(owner)?;
         let parallel = self.parallel_speed();
         let wavenumber = 14_f64.sqrt();
-        let turns = dot(WAVE, cell.generator.position) + wavenumber * (1. - parallel) * time;
+        let mut turns = dot(WAVE, cell.generator.position) + wavenumber * (1. - parallel) * time;
+        let boosted = boost != [0.; 3];
+        if boosted {
+            turns -= dot(WAVE, boost) * time;
+        }
         if !turns.is_finite() {
             return Err("nonfinite C02 phase".into());
         }
@@ -77,8 +94,10 @@ impl ObliqueWave3 {
             let mut b = vertices.next().ok_or("missing wave-cell face edge")?;
             let ka = dot(WAVE, a);
             let mut kb = dot(WAVE, b);
-            for c in vertices {
-                let dv = dot(a, cross(b, c)) / 6.;
+            for (i, c) in vertices.enumerate() {
+                let dv = face
+                    .retained_tetrahedron_volume(i)
+                    .unwrap_or_else(|| dot(a, cross(b, c)) / 6.);
                 let kc = dot(WAVE, c);
                 if !dv.is_finite() || dv < 0. {
                     return Err("invalid oriented volume in C02 cell".into());
@@ -108,12 +127,27 @@ impl ObliqueWave3 {
         let (point_s, point_c) = (TAU * centroid_turns.rem_euclid(1.)).sin_cos();
         let potential = transverse(point_s, point_c).map(|x| x / (TAU * wavenumber));
         let velocity: Vec3 = std::array::from_fn(|k| parallel * guide[k] + mean[k]);
+        let pressure = match self {
+            Self::TravellingLowBeta => LOW_BETA_PRESSURE,
+            Self::Travelling | Self::Standing => PRESSURE,
+        };
         let energy =
-            PRESSURE / (GAMMA - 1.) + (parallel * parallel + 1.) / 2. + AMPLITUDE * AMPLITUDE;
+            pressure / (GAMMA - 1.) + (parallel * parallel + 1.) / 2. + AMPLITUDE * AMPLITUDE;
+        let mut conserved =
+            [1., velocity[0], velocity[1], velocity[2], energy].map(|q| cell.volume * q);
+        if boosted {
+            let momentum = [conserved[1], conserved[2], conserved[3]];
+            conserved[4] += dot(boost, momentum) + 0.5 * conserved[0] * dot(boost, boost);
+            for (p, b) in conserved[1..4].iter_mut().zip(boost) {
+                *p += cell.volume * b;
+            }
+            if !conserved.iter().all(|q| q.is_finite()) {
+                return Err("unrepresentable boosted C02 conserved integrals".into());
+            }
+        }
         Ok(WaveCell3 {
             state: CellState3 {
-                conserved: [1., velocity[0], velocity[1], velocity[2], energy]
-                    .map(|q| cell.volume * q),
+                conserved,
                 potential,
                 phi: 0.,
             },

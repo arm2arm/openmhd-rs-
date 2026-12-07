@@ -1,0 +1,83 @@
+{
+  "artifacts": {
+    "replay-source.tar.gz": {
+      "bytes": 4992,
+      "sha256": "6ae8572700e1968bf6df5dc31f332dc2e9d36d2f2770e7281087afb25b4c7624"
+    },
+    "standing.json": {
+      "bytes": 3785,
+      "sha256": "c14af5cc4b1a5744e3264b864bb0662a02a042584e63bd403d1b1a71b4cf5a48"
+    },
+    "travelling.json": {
+      "bytes": 3794,
+      "sha256": "1e3c6747b866315d20306a9fc70be929c2c9bac6c6e418de26b192276bdf6549"
+    }
+  },
+  "candidate_or_acceptance_changed": false,
+  "cases": {
+    "standing": {
+      "file": "standing.json",
+      "final_error": {
+        "fitted_mode_error_rms": 0.09469740571793503,
+        "fitted_mode_squared_error_fraction": 0.9893122042021294,
+        "magnetic_relative_L1": 0.09289255811948484,
+        "remaining_field_error_rms": 0.009842727732982134,
+        "total_field_error_rms": 0.09520755190074373
+      },
+      "magnetic_final": {
+        "amplitude_ratio": 0.9053401009203785,
+        "in_phase": 0.905336549842407,
+        "phase_radians": -0.002800846869084556,
+        "quadrature": -0.0025357156717767983,
+        "relative_residual_rms": 0.009842727732982134
+      },
+      "physical_review_job": "922",
+      "terminal": {
+        "ExitCode": "0:0",
+        "JobId": "1196",
+        "JobState": "COMPLETED",
+        "NumCPUs": "1",
+        "RunTime": "00:00:15"
+      }
+    },
+    "travelling": {
+      "file": "travelling.json",
+      "final_error": {
+        "fitted_mode_error_rms": 0.14899551688069543,
+        "fitted_mode_squared_error_fraction": 0.9969190508310962,
+        "magnetic_relative_L1": 0.14580807367490403,
+        "remaining_field_error_rms": 0.008282959160642095,
+        "total_field_error_rms": 0.14922557241640072
+      },
+      "magnetic_final": {
+        "amplitude_ratio": 0.8510415429055471,
+        "in_phase": 0.8510360218502543,
+        "phase_radians": -0.003602059652432342,
+        "quadrature": -0.0030654957751841357,
+        "relative_residual_rms": 0.008282959160642095
+      },
+      "physical_review_job": "1155",
+      "terminal": {
+        "ExitCode": "0:0",
+        "JobId": "1197",
+        "JobState": "COMPLETED",
+        "NumCPUs": "1",
+        "RunTime": "00:00:11"
+      }
+    }
+  },
+  "original_failed_reader": {
+    "cause": "The earlier reader did not recognize the registered rigid-rest-frame header.",
+    "standing_job": "1194",
+    "standing_stderr_sha256": "d585cda9e1de3fd903db3df34f67f80ee21f95cf1778d108880f9301b97696d5",
+    "travelling_job": "1195",
+    "travelling_stderr_sha256": "224156c15a39c438819637cde24680ed28485b16fc613badfcd4b1fe80fe5c02"
+  },
+  "readers": {
+    "harmonic_sha256": "febf2e4d121e635666d43b2654f63a9c4aff501620acc56b6d31e33eae76079c",
+    "review_evolution_sha256": "b7b1bd231d51e3a87fb51cdced4b12ca260c3bbf72a19119a7e06a8202e61e14",
+    "source_manifest_sha256": "4b20ef14adead7a4d30398f2e1c975e70846620cd4c05fee725851be4afb1c25"
+  },
+  "schema": "m2c-c02-rigid-jitter32-period-harmonics-publication-v1",
+  "whole_C02": false
+}

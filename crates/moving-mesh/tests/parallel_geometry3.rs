@@ -92,6 +92,62 @@ fn periodic_active_supports_match_by_persistent_owner() {
 }
 
 #[test]
+fn indexed_owner_packets_match_serial_geometry_through_a_periodic_crossing() {
+    use mhd_parallel::{
+        layout::LocalLayout,
+        partition::{Partition, Site},
+    };
+
+    let domain = Domain3 {
+        anchor: [0.; 3],
+        width: [1.; 3],
+        boundary: Boundary3::Periodic,
+    };
+    let starts = sites();
+    let initial = HalfSpaceOracle3::build_indexed_periodic(domain, &starts).unwrap();
+    let velocities = starts
+        .iter()
+        .enumerate()
+        .map(|(i, site)| (site.id, [0.75, (i as f64 - 13.) / 256., -0.5]))
+        .collect();
+    let moved = generator_endpoints3(&initial, &velocities, 0.5).unwrap();
+    assert!(moved.iter().any(|site| site.winding != Image3::ZERO));
+
+    for mut generators in [starts, moved] {
+        let serial = HalfSpaceOracle3::build_indexed_periodic(domain, &generators).unwrap();
+        let work: Vec<_> = generators
+            .iter()
+            .map(|site| Site {
+                id: site.id.entity(),
+                position: site.position,
+                weight: site.id.entity().counter() + 1,
+            })
+            .collect();
+        let partition =
+            Partition::new(&work, domain.anchor, domain.width, NonZeroUsize::MIN).unwrap();
+        let (_, expected) = HalfSpaceOracle3::build_indexed_layout(
+            domain,
+            &generators,
+            &partition,
+            &LocalLayout(NonZeroUsize::MIN),
+        )
+        .unwrap();
+        generators.reverse();
+        let (geometry, weights) = HalfSpaceOracle3::build_indexed_layout(
+            domain,
+            &generators,
+            &partition,
+            &LocalLayout(team()),
+        )
+        .unwrap();
+        assert_eq!(data(&geometry), data(&serial));
+        assert_eq!(weights, expected);
+        assert_eq!(weights.len(), generators.len());
+        assert!(weights.iter().all(|weight| *weight > 0));
+    }
+}
+
+#[test]
 fn morton_owner_handles_reordering_heavy_cells_empty_ranks_and_self_images() {
     use mhd_parallel::partition::{Partition, Site};
     let sites: Vec<_> = (0..8)

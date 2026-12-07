@@ -1,0 +1,33 @@
+{
+  "cases": {
+    "blast128-spatial": {
+      "allocation": {
+        "cpus": 1,
+        "memory": "12G",
+        "walltime": "04:00:00"
+      },
+      "cfl_number": "0.015625",
+      "comparison_cfl_number": "0.015625",
+      "comparison_resolutions": [
+        8,
+        16,
+        64
+      ],
+      "comparison_workflow": "slurm/574",
+      "end_time": "0.02",
+      "fixture": "periodic-blast-v1",
+      "flux": "hlle",
+      "n": 128,
+      "native_seconds": 12500,
+      "reference_evidence": "tests/reference/m2c_c03_initial/ct-blast64-half-cfl-wheel-20261205/verification.json",
+      "xorder": 2
+    }
+  },
+  "full_C03": false,
+  "pass_conditions": {
+    "all_material_budget_residuals_at_most": 1e-10,
+    "native_minimum_pressure_strictly_above": 3.469446951953614e-18,
+    "pressure_l1_change_strictly_above": 0.0
+  },
+  "schema": "openmhd-c03-ct-reference-uncertainty-extension-v1"
+}

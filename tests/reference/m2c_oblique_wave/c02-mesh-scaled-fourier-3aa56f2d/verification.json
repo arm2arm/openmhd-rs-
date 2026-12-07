@@ -1,0 +1,186 @@
+{
+  "archived_calibration_review": {
+    "actual_original_workflow": "1beddd28-b878-4a3f-a2cf-683a189646a5",
+    "archived_raw_match": true,
+    "archived_stage_match": true,
+    "projection_seconds": 275432.988123136,
+    "replay_passed": true
+  },
+  "build": {
+    "architecture": "x86_64-unknown-linux-gnu",
+    "archived_appledouble_entries": 324,
+    "compiler_input_manifest": {
+      "bytes": 63898,
+      "sha256": "cea218ce83ebf39b42b1b522847ecf071036160ad2d6f833210f4f1461354b6e"
+    },
+    "executable": {
+      "bytes": 6430600,
+      "sha256": "f327029907173b108f8c49b7955717b1b76cefeb0ad0ba3bd6f841c59f7bdc42"
+    },
+    "format_returncode": 0,
+    "host_kind": "Newton login",
+    "mpi_locked_metadata_returncode": 0,
+    "original_lock_rejection_corrected": true,
+    "release_example_returncode": 0,
+    "rustc": "1.85.1",
+    "strict_package_clippy_returncode": 0,
+    "test_compile_returncode": 0,
+    "validated_workspace_files": 261,
+    "workspace_locked_metadata_returncode": 0
+  },
+  "calibration": {
+    "alternate_shared_volume": "/lnnew26",
+    "cpus": 8,
+    "input_packet": {
+      "bytes": 1535629,
+      "sha256": "943fce75c1ceb3b00f9a298c86d9ed18652a6bbeccd0b81f333de6bd090950c4"
+    },
+    "memory_mib": 32768,
+    "native_output_acquired": false,
+    "number_of_steps": 16,
+    "observed_reason": "(ReqNodeNotAvail, May be reserved for other job)",
+    "observed_state": "PENDING",
+    "only_calibration": true,
+    "slurm_job_id": "494",
+    "submission_utc": "2026-12-04 19:45:15 UTC",
+    "verified_input_manifest_sha256": "adfe8782f550e7512860a2808fd97327e0a292d25122de78c9221081b7c278bc",
+    "wall_seconds": 3600
+  },
+  "controls": {
+    "moving3::projection::spectral::tests::periodic_fft_matches_one_and_four_threads": {
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 205,
+        "sha256": "fcfcb1af00d679a09c29a7de2237e06cb022e17fada1bb8b3a27ce793bc38301"
+      }
+    },
+    "moving3::projection::tests::cubic_screened_normal_residual_matches_face_actions": {
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 205,
+        "sha256": "9274c56fe1a955bdcf8b95ba4d987e4250a2c15f053a4e42a03b4016931107c2"
+      }
+    },
+    "moving3::projection::tests::mesh_scaled_screen_matches_the_periodic_fourier_defect": {
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 208,
+        "sha256": "e07cf63707647cb2c14da9cda0da48042c9b590eb0fb04502129245e3407aed0"
+      }
+    },
+    "moving3::projection::tests::moving_screen_matches_independent_face_actions_and_normal_residual": {
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 220,
+        "sha256": "b10cc1a977f66dc595e1818562c7fac9140795f46f8a046ac74c0526fa1a7299"
+      }
+    },
+    "moving3::projection::tests::periodic_screen_matches_cg_on_shuffled_owners": {
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 199,
+        "sha256": "9f49d012b6c9094c99dd508895e5c05072d8dfcc75a3874447d78ba600ea14f0"
+      }
+    },
+    "moving3::projection::tests::periodic_screen_rejects_mismatched_sparse_rows": {
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 200,
+        "sha256": "6e0b11392916763aafe4a8f41ac723cb26388499662e65cf891b53b8eeb4d8ea"
+      }
+    },
+    "moving3::projection::tests::screened_curl_parallel_solve_preserves_scatter_and_serial_words": {
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 217,
+        "sha256": "e74ad5445224a6226b4a455fe5ad56845de8b8a7a26af838b05dccb46f422f59"
+      }
+    }
+  },
+  "full_standing_ladder_passed": false,
+  "retained_sources": {
+    "calibration.sbatch": {
+      "bytes": 1321,
+      "sha256": "ec485e03ea07d5260622ad04b19a778edd13c124d85a94df2cb6f79710946ff7"
+    },
+    "plan.json": {
+      "bytes": 1124,
+      "sha256": "fe309489bbd93e97d3e1afca47e6489d50d3415fcf9d9571a810359aada03cf1"
+    },
+    "review_calibration.py": {
+      "bytes": 4296,
+      "sha256": "f299e7e630190dd40bb9ebcff2807ad212bc6fe05e9476db54e04628a9691f1f"
+    }
+  },
+  "schema": "openmhd-c02-mesh-scaled-fourier-release-v1",
+  "standing8": {
+    "checks": {
+      "gas_budgets": true,
+      "gcl": true,
+      "mean_field": true,
+      "positive_stages": true,
+      "projection": true,
+      "quadratic_face_coverage": true
+    },
+    "cumulative_cg_iterations": {
+      "count": 256,
+      "maximum": 0,
+      "sum": 0
+    },
+    "difference": 2.220446049250313e-16,
+    "heun_stages": 256,
+    "magnetic_L1_relative": 0.5035633858758645,
+    "native": {
+      "counts": {
+        "CELL": 1024,
+        "END_SNAPSHOT": 2,
+        "FACE_RECONSTRUCTION": 128,
+        "POLYGON": 6144,
+        "SNAPSHOT": 2,
+        "STAGE": 256,
+        "m2c-oblique-alfven-compact-cell-averages-mesh-scaled-residual-v1": 1
+      },
+      "native_stdout_bytes": 2592398,
+      "stdout_sha256": "c3230b5ac69e2196b966fd28c76705bba9a6d4c8169d6892135622d49404a3b3"
+    },
+    "prior_L1_relative": 0.5035633858758642,
+    "raw_archive": {
+      "bytes": 153333,
+      "sha256": "1e947d1604a9721a17b2c3c8b26146208d39280d5c92d639fafe4708f5424b8c"
+    },
+    "review": {
+      "bytes": 2966,
+      "sha256": "f132abb8dc3c9041c64761ce0e5582e6b1beab7a3b125344c908f83359960d2e"
+    }
+  },
+  "tested_source": "3aa56f2d821b0a2bed656237b90f38c1c6e2e3f8",
+  "whole_C02": false
+}

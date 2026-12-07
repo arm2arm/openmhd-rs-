@@ -1,12 +1,22 @@
 //! Coupled physical trials on a single immutable, prescribed periodic trajectory.
-use super::{
-    Continuation, Epoch, PeriodicMhd3, PredictorState3, Result, StepReport3,
-    ledger::HeunFaceLedger3,
+mod refinement;
+use super::{Epoch, PeriodicMhd3, PredictorState3, Result, StepReport3, ledger::HeunFaceLedger3};
+use moving_mesh::three_d::{
+    Domain3, FaceKey3, Generator3, GeometryEpoch3, GeometryError3, HalfSpaceOracle3,
+    IndexedPeriodicFaces3, ValidatedGeometry3, Vec3,
+    kinetic::{
+        clock::{DyadicClock3, HeunInterval3},
+        contact::{KineticPeriodicIndex3, PeriodicFaceWitness3, topology::FaceTopologyLimits3},
+        frozen_periodic_cloud3,
+    },
+    operator_mesh::CellId,
 };
-use moving_mesh::three_d::kinetic::{
-    clock::{DyadicClock3, HeunInterval3},
-    frozen_periodic_cloud3,
+pub use refinement::{
+    EventBranchSummary3, EventEndpointDifference3, EventExchangeDifference3, EventRefinementPair3,
+    EventRefinementRejection3, EventRefinementReport3,
 };
+use std::collections::{BTreeMap, BTreeSet, btree_map::Entry};
+use std::sync::Arc;
 
 /// An isolated branch of the S-EVENT experiment. Each returned ledger comes
 /// from the two Riemann stages that actually advance the branch state.
@@ -16,6 +26,60 @@ pub struct FrozenEventBranch3<'a> {
     clock: DyadicClock3,
     knots: Vec<u32>,
     cursor: usize,
+    required: Option<&'a BTreeMap<u32, BTreeSet<FaceKey3>>>,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct CertifiedEventLimits3 {
+    pub max_owner_images: usize,
+    pub topology: FaceTopologyLimits3,
+    pub max_candidate_clouds: usize,
+}
+
+/// The exact phase proof and rounded geometry determine these knots before
+/// the first physical stage. The accepted geometry epoch binds the lift.
+pub struct CertifiedEventPlan3 {
+    epoch: GeometryEpoch3,
+    velocity_words: Vec<[u64; 3]>,
+    clock: DyadicClock3,
+    witnesses: Vec<PeriodicFaceWitness3>,
+    required: BTreeMap<u32, BTreeSet<FaceKey3>>,
+    candidate_clouds: usize,
+}
+
+impl CertifiedEventPlan3 {
+    pub fn witnesses(&self) -> &[PeriodicFaceWitness3] {
+        &self.witnesses
+    }
+
+    pub fn candidate_clouds(&self) -> usize {
+        self.candidate_clouds
+    }
+
+    fn refinement_ticks(&self, level: u8) -> Result<Vec<u32>> {
+        let mut components = BTreeSet::new();
+        let mut ticks = BTreeSet::new();
+        for witness in &self.witnesses {
+            // Every face retains its compulsory sample. Components with
+            // identical brackets and sample ticks generate identical guards.
+            if components.insert((
+                witness.root_bounds,
+                witness.root_fraction_bits,
+                witness.stage.tick,
+            )) {
+                ticks.extend(witness.refinement_knots(self.clock, level)?);
+            }
+        }
+        Ok(ticks.into_iter().collect())
+    }
+
+    pub fn refinement_intervals(&self, level: u8) -> Result<usize> {
+        Ok(self
+            .clock
+            .branch(level, &self.refinement_ticks(level)?)?
+            .len()
+            - 1)
+    }
 }
 
 pub struct EventStep3 {
@@ -26,6 +90,136 @@ pub struct EventStep3 {
 }
 
 impl PeriodicMhd3 {
+    /// Find a compulsory physical node for every paired positive face component.
+    /// Search uses geometry and the immutable clock before any fluid trial.
+    pub fn plan_certified_event(
+        &self,
+        clock: DyadicClock3,
+        limits: CertifiedEventLimits3,
+    ) -> Result<CertifiedEventPlan3> {
+        self.check_event_start(clock)?;
+        Self::plan_event_geometry_using(
+            self.geometry(),
+            &self.velocity,
+            clock,
+            limits,
+            |domain, sites| {
+                let support = Epoch::support_at(domain, sites)?;
+                Ok(support
+                    .geometry()
+                    .faces()
+                    .iter()
+                    .map(|face| face.key)
+                    .collect::<BTreeSet<_>>())
+            },
+            |faces, key| Ok(faces.contains(&key)),
+        )
+    }
+
+    /// Certify the same continuous components, then check each rounded
+    /// witness on its exact two owner polygons.
+    pub fn plan_certified_event_indexed_witnesses(
+        &self,
+        clock: DyadicClock3,
+        limits: CertifiedEventLimits3,
+    ) -> Result<CertifiedEventPlan3> {
+        self.check_event_start(clock)?;
+        Self::plan_indexed_event_geometry(self.geometry(), &self.velocity, clock, limits)
+    }
+
+    fn check_event_start(&self, clock: DyadicClock3) -> Result<()> {
+        if clock.stage(0)?.time_arg.to_bits() != self.time.to_bits() {
+            return Err("initial event clock differs from accepted state".into());
+        }
+        Ok(())
+    }
+
+    /// Certify an affine geometry clock before constructing any fluid state.
+    /// This also supports geometric inspection when a coupled stage is unresolved.
+    pub fn plan_indexed_event_geometry(
+        base: &ValidatedGeometry3,
+        velocity: &BTreeMap<CellId, Vec3>,
+        clock: DyadicClock3,
+        limits: CertifiedEventLimits3,
+    ) -> Result<CertifiedEventPlan3> {
+        Self::plan_event_geometry_using(
+            base,
+            velocity,
+            clock,
+            limits,
+            IndexedPeriodicFaces3::new,
+            IndexedPeriodicFaces3::positive_face_reusing_left,
+        )
+    }
+
+    fn plan_event_geometry_using<T>(
+        base: &ValidatedGeometry3,
+        velocity: &BTreeMap<CellId, Vec3>,
+        clock: DyadicClock3,
+        limits: CertifiedEventLimits3,
+        build: impl Fn(Domain3, &[Generator3]) -> std::result::Result<T, GeometryError3>,
+        positive: impl Fn(&mut T, FaceKey3) -> std::result::Result<bool, GeometryError3>,
+    ) -> Result<CertifiedEventPlan3> {
+        let cloud: Vec<_> = base.cells().iter().map(|cell| cell.generator).collect();
+        let duration = clock.stage(clock.ticks())?.elapsed_arg;
+        let index = KineticPeriodicIndex3::new(base.domain(), &cloud, velocity, duration)?;
+        let topology = index.paired_face_topology(limits.max_owner_images, limits.topology)?;
+        let mut candidate_clouds = BTreeMap::<u32, T>::new();
+        let witnesses = topology.witnesses(clock, |t, key| {
+            let below_limit = candidate_clouds.len() < limits.max_candidate_clouds;
+            let faces = match candidate_clouds.entry(t.tick) {
+                Entry::Occupied(entry) => entry.into_mut(),
+                Entry::Vacant(entry) => {
+                    if !below_limit {
+                        return Err(GeometryError3::ResourceLimit("materialized event clouds"));
+                    }
+                    let catalog = frozen_periodic_cloud3(base, velocity, t.elapsed_arg)?;
+                    entry.insert(build(base.domain(), &catalog)?)
+                }
+            };
+            positive(faces, key)
+        })?;
+        let mut required = BTreeMap::<_, BTreeSet<_>>::new();
+        for witness in &witnesses {
+            required
+                .entry(witness.stage.tick)
+                .or_default()
+                .insert(witness.face);
+        }
+        Ok(CertifiedEventPlan3 {
+            epoch: base.epoch(),
+            velocity_words: velocity.values().map(|v| v.map(f64::to_bits)).collect(),
+            clock,
+            witnesses,
+            required,
+            candidate_clouds: candidate_clouds.len(),
+        })
+    }
+
+    /// The branch validates the actual positive-area weighted Riemann rates
+    /// at every compulsory stage before publishing each private microstep.
+    pub fn certified_event_branch<'a>(
+        &'a self,
+        level: u8,
+        plan: &'a CertifiedEventPlan3,
+    ) -> Result<FrozenEventBranch3<'a>> {
+        if self.geometry().epoch() != plan.epoch {
+            return Err("event plan belongs to a different geometry epoch".into());
+        }
+        if !self
+            .velocity
+            .values()
+            .map(|v| v.map(f64::to_bits))
+            .eq(plan.velocity_words.iter().copied())
+        {
+            return Err("event plan belongs to a different prescribed velocity".into());
+        }
+        let ticks = plan.refinement_ticks(level)?;
+        let mut branch = self.event_branch(plan.clock, level, &ticks)?;
+        branch.required = Some(&plan.required);
+        Ok(branch)
+    }
+
     /// Start a private dyadic trial from this accepted state. The finest-branch
     /// decision needs separate coverage, physical exchange and convergence checks.
     pub fn event_branch(
@@ -35,10 +229,14 @@ impl PeriodicMhd3 {
         witnesses: &[u32],
     ) -> Result<FrozenEventBranch3<'_>> {
         let original = self.geometry();
-        if original.cells().len() > 512 || clock.stage(0)?.time_arg.to_bits() != self.time.to_bits()
-        {
-            return Err("event branch owner limit or initial clock mismatch".into());
+        if original.cells().len() > HalfSpaceOracle3::MAX_INDEXED_GENERATORS {
+            return Err(GeometryError3::TooManyGenerators {
+                count: original.cells().len(),
+                limit: HalfSpaceOracle3::MAX_INDEXED_GENERATORS,
+            }
+            .into());
         }
+        self.check_event_start(clock)?;
         let knots = clock.branch(level, witnesses)?;
         let sites = frozen_periodic_cloud3(original, &self.velocity, 0.)?;
         if !original.cells().iter().zip(&sites).all(|(c, s)| {
@@ -48,32 +246,14 @@ impl PeriodicMhd3 {
         }) {
             return Err("materialized initial cloud differs from accepted owners".into());
         }
-        let saved = Continuation {
-            time: self.time,
-            origin: self.origin,
-            gauge_offset: self.gauge_offset,
-            initial_totals: self.initial_totals,
-        };
-        let trial = Self::assemble(
-            original.domain(),
-            &sites,
-            self.velocity.clone(),
-            self.model,
-            |c| {
-                let i = original
-                    .cells()
-                    .binary_search_by_key(&c.generator.id, |v| v.generator.id)
-                    .map_err(|_| "event branch lost its original owner")?;
-                Ok(self.state[i])
-            },
-            Some(saved),
-        )?;
+        let trial = self.rebuild_for_velocity(&sites, self.velocity.clone())?;
         Ok(FrozenEventBranch3 {
             base: self,
             trial,
             clock,
             knots,
             cursor: 0,
+            required: None,
         })
     }
 }
@@ -89,6 +269,13 @@ impl FrozenEventBranch3<'_> {
     /// Advance one exact clock interval. A rejection preserves the trial at its
     /// previous knot. Each endpoint cloud is evaluated from the macro origin.
     pub fn advance(&mut self) -> Result<Option<EventStep3>> {
+        self.advance_with_parent_endpoint(None)
+    }
+
+    fn advance_with_parent_endpoint(
+        &mut self,
+        parent: Option<&Self>,
+    ) -> Result<Option<EventStep3>> {
         let Some(&next) = self.knots.get(self.cursor + 1) else {
             return Ok(None);
         };
@@ -98,21 +285,62 @@ impl FrozenEventBranch3<'_> {
         }
         self.trial
             .check_interval(interval.step_arg, interval.end.time_arg)?;
-        let sites = frozen_periodic_cloud3(
-            self.base.geometry(),
-            &self.base.velocity,
-            interval.end.elapsed_arg,
-        )?;
-        let end = Epoch::new(self.base.geometry().domain(), &sites, &self.base.velocity)?;
+        // A completed parent at the same tick used the same immutable
+        // path, geometry and reconstruction. The child still evaluates
+        // both physical stages from its own state.
+        let shared = parent.filter(|parent| {
+            std::ptr::eq(self.base, parent.base)
+                && self.clock == parent.clock
+                && parent.knots[parent.cursor] == next
+        });
+        let end = if let Some(parent) = shared {
+            Arc::clone(&parent.trial.epoch)
+        } else {
+            let sites = frozen_periodic_cloud3(
+                self.base.geometry(),
+                &self.base.velocity,
+                interval.end.elapsed_arg,
+            )?;
+            Arc::new(Epoch::new(
+                self.base.geometry().domain(),
+                &sites,
+                &self.base.velocity,
+                self.trial.methods,
+            )?)
+        };
         let parent_epoch = self.base.geometry().epoch();
         let clock = self.clock;
+        let required = self.required;
         let (report, (ledger, predictor)) = self.trial.advance_to::<false, _>(
             interval.step_arg,
             interval.end.time_arg,
-            end,
+            Some(end),
+            |_| {},
             |s| {
                 let ledger =
                     HeunFaceLedger3::capture(s)?.on_clock(clock, interval, parent_epoch)?;
+                if let Some(required) = required {
+                    for (tick, predicted) in
+                        [(interval.begin.tick, false), (interval.end.tick, true)]
+                    {
+                        if let Some(faces) = required.get(&tick) {
+                            for face in faces {
+                                let row = ledger
+                                    .faces()
+                                    .get(face)
+                                    .ok_or("missing compulsory face rate")?;
+                                let sample = if predicted { row.predictor } else { row.old };
+                                if !sample.area.is_finite()
+                                    || sample.area <= 0.
+                                    || !sample.rate.into_iter().all(f64::is_finite)
+                                    || interval.endpoint_weight <= 0.
+                                {
+                                    return Err("invalid compulsory physical face sample".into());
+                                }
+                            }
+                        }
+                    }
+                }
                 Ok((ledger, PredictorState3::capture(s)?))
             },
         )?;

@@ -1,0 +1,113 @@
+{
+  "archive": {
+    "bytes": 84110,
+    "sha256": "4c1bee6049a69ec76379fb01748494af79d67a7460d7a768e8b8de0191f3c388"
+  },
+  "cases": {
+    "standing": {
+      "complete": false,
+      "error": "moving face fan area",
+      "raw_stdout": "1527637ef58114a0e9851cdfb1d9e751aa81fe8c0ee104962316c6208becabb0",
+      "seconds": 531.0776427879464,
+      "source": "180081c92cb52d187d90214fb8565178083e1117",
+      "workflow": "dff84a0a-7c0c-428a-8a5e-c0329c8ffb1d"
+    },
+    "travelling": {
+      "complete": false,
+      "error": "moving face fan area",
+      "raw_stdout": "50193b3d2ea4266220cc3163824ae60b515acd9173890b265c0de68a74be9e17",
+      "seconds": 1017.6021559988149,
+      "source": "180081c92cb52d187d90214fb8565178083e1117",
+      "workflow": "0b38bcf4-e543-4580-9ae8-5ed880e98fe5"
+    }
+  },
+  "members": {
+    "original/native-summary.json": {
+      "bytes": 5465,
+      "sha256": "555dbf7dc9a45f66392caf823d9c461c90ae6232e88190389e651ffdac4f8e1d"
+    },
+    "standing/native.json": {
+      "bytes": 2390,
+      "sha256": "7d4ea8aca049e33e5669b1b51eb3e138577ac9cf103a574a199bd2a4b4717705"
+    },
+    "standing/plan.json": {
+      "bytes": 450,
+      "sha256": "79f0626e31e0c8e5ab43420e3ca9593d36ff0999875f84485c4ad306890f28e2"
+    },
+    "standing/stage/case.json": {
+      "bytes": 663,
+      "sha256": "0d1636ad555eb14fd870f3ce25a610bb845b8c37ee4b9c60c5cf55024f6ec86f"
+    },
+    "standing/stage/catalog.txt": {
+      "bytes": 67356,
+      "sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3"
+    },
+    "standing/state/inputs.json": {
+      "bytes": 723,
+      "sha256": "f168555fd7e4bf9a47e5f3fb55f2d37c6879188cf5d3b0ce182e7d38e099e878"
+    },
+    "standing/state/native.gz": {
+      "bytes": 42061,
+      "sha256": "9f4e280de5bc3fe8814570d8a8295e4cd529fcc0dd0c2f7b0acb724cc036c412"
+    },
+    "standing/state/outputs/result.json": {
+      "bytes": 1328,
+      "sha256": "c2db129d5aff6b60476cf05fde3a53448a8652047416635ffc22d90099f1fce9"
+    },
+    "standing/state/outputs/stderr.txt": {
+      "bytes": 47,
+      "sha256": "ed58e01bbefe66679784fb919ced128cdc6569d0edfc2e828d973737a5b525e9"
+    },
+    "standing/state/result.json": {
+      "bytes": 550,
+      "sha256": "1489f095f36d1e445b2fd4b97cf0fa0d0b76ecdb4893144aa65080742f3f38a8"
+    },
+    "standing/state/terminal.json": {
+      "bytes": 203,
+      "sha256": "695d31b74de04269b1a4573f4663c70efdb2f7c214379389091f38d81d7dcb95"
+    },
+    "travelling/native.json": {
+      "bytes": 2395,
+      "sha256": "fdf3c91c1329c14e9eb10aca767cc71c505038c8cc4727cac994a4ccded91f20"
+    },
+    "travelling/plan.json": {
+      "bytes": 450,
+      "sha256": "869b27d51f97df9bbb5ee921de21f08a994f8c4e5fe89f1d0428498bb5df2860"
+    },
+    "travelling/stage/case.json": {
+      "bytes": 667,
+      "sha256": "2385228d3032505fbbb8f73ea479787460183e94677d7922bea6df584c7f9e3f"
+    },
+    "travelling/stage/catalog.txt": {
+      "bytes": 67356,
+      "sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3"
+    },
+    "travelling/state/inputs.json": {
+      "bytes": 723,
+      "sha256": "d13d9dfea6e9cd27cccef34121706bfb63a167f63f4650f6be7c4e36f081ffe2"
+    },
+    "travelling/state/native.gz": {
+      "bytes": 44537,
+      "sha256": "1f37dca18c511bb15bfadbc7daed36f06ec431eb7a2e9bf2c6e2284975840c85"
+    },
+    "travelling/state/outputs/result.json": {
+      "bytes": 1333,
+      "sha256": "047fa591d3ac889b5f95681548dc26cc85d800460cbce6f1e036212121f90f1c"
+    },
+    "travelling/state/outputs/stderr.txt": {
+      "bytes": 47,
+      "sha256": "ed58e01bbefe66679784fb919ced128cdc6569d0edfc2e828d973737a5b525e9"
+    },
+    "travelling/state/result.json": {
+      "bytes": 550,
+      "sha256": "eddf586875dc63ca6f64f4a6f449a3764752e06e282e8c2f8d30f4d52eee31d6"
+    },
+    "travelling/state/terminal.json": {
+      "bytes": 203,
+      "sha256": "e0f302e8f27729a56571e8fa013ecc06d09e66adae654046b0305fda61fd6ea8"
+    }
+  },
+  "schema": "openmhd-c02-metric-event-step-original-nonpass-v1",
+  "verified_coupled_steps": 0,
+  "whole_C02": false
+}

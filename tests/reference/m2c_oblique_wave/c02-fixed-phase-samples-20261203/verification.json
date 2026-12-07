@@ -1,0 +1,355 @@
+{
+  "archive": {
+    "bytes": 14149315,
+    "members": {
+      "build/build-0.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "build/build-1.log": {
+        "bytes": 3538,
+        "sha256": "2de6424e9cfe14831a722bdfcb3166fc9915567cf4e694af79c2ebf35ae2f180"
+      },
+      "build/build-2.log": {
+        "bytes": 99361,
+        "sha256": "a4bffb53d9a249f915f2bfc621ec9f423dcd0986d67737aa1bbfc7e9d993c64d"
+      },
+      "build/build-3.log": {
+        "bytes": 99017,
+        "sha256": "f8650e4cdd217d0cacccb04b974fbaee63e3300dc1552a2c4dd46cda51f93f46"
+      },
+      "build/verified.json": {
+        "bytes": 22479,
+        "sha256": "0e02e171db2ea6d846ed483f7df78364227c2ef87cf2f7b210f2da68ccfa50ab"
+      },
+      "compact-cell-averages-v1/native/captured.json": {
+        "bytes": 4124,
+        "sha256": "681901458bbd3adb909fc76e70d2b3335ffba0c8e8fd0c8323cbf8dee5bc38f2"
+      },
+      "compact-cell-averages-v1/native/case.json": {
+        "bytes": 862,
+        "sha256": "7bd7b9f8090f9ae6245c0bf6d3bc9f5551c601ea53feae552a81f1db627a2fae"
+      },
+      "compact-cell-averages-v1/native/outputs/result.json": {
+        "bytes": 3190,
+        "sha256": "d6f20d2a35091fb3e922866c83091030be4dba274d1bac55eb99025e433329b1"
+      },
+      "compact-cell-averages-v1/native/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compact-cell-averages-v1/native/result.json": {
+        "bytes": 551,
+        "sha256": "a6fafd9503c28941d1cee4589153144588eb1b3c8c270b751a586754334863ae"
+      },
+      "compact-cell-averages-v1/native/sampled.gz": {
+        "bytes": 7892739,
+        "sha256": "cc8b580d953880069667b5d9cd87c6f31c7ea410af1e5af8d5704d3a38e1a7d7"
+      },
+      "compact-cell-averages-v1/native/terminal.json": {
+        "bytes": 207,
+        "sha256": "cc7eea06ebff696809adeed7415b6f67a906ba52b3594717bba89d381402aa28"
+      },
+      "compact-cell-averages-v1/native/verified-start.json": {
+        "bytes": 334,
+        "sha256": "500def6a5d84ff0d53402132e50cf9947810389c3b30159eb706df9722c534c8"
+      },
+      "compact-cell-averages-v1/review/outputs/review.json": {
+        "bytes": 22648,
+        "sha256": "aeea765b55b51077c68e3b77356cc59df7fbab327bfbe8045a409d050579ec26"
+      },
+      "compact-cell-averages-v1/review/result.json": {
+        "bytes": 431,
+        "sha256": "e33168638fe064d515fff2e9132e54fbfa27e6737418cbf6b94ff70ad92ae7d0"
+      },
+      "compact-cell-averages-v1/review/terminal.json": {
+        "bytes": 221,
+        "sha256": "648f224de96313390db15c389097baddfe8de455019ad915e04515f7a5da6a50"
+      },
+      "compact-cell-averages-v1/review/verified-start.json": {
+        "bytes": 341,
+        "sha256": "058a994381817d9bc9f844b6c5a1af50d860516924a33359567ef04038409c60"
+      },
+      "compact-cell-averages-v1/verified.json": {
+        "bytes": 25282,
+        "sha256": "2fbd9caee1e3c7b1db439664f4ff79bf7a6042016c5feea5ce47ba2e2e350172"
+      },
+      "launcher/run_c02_fixed_phase_samples.py": {
+        "bytes": 8982,
+        "sha256": "4dfe22561a742518dad663e213d077f7797e148c7e7c67f1e196a2d4c2530fa3"
+      },
+      "reader/control/outputs/control.json": {
+        "bytes": 140,
+        "sha256": "9a058bb3256570f429b4cb1de2701dfcd80b7c60f5207461a93f521fd95df746"
+      },
+      "reader/control/result.json": {
+        "bytes": 428,
+        "sha256": "67d3579d244cf31dd15aa4719850a8168e9f80cb5182c9f6fb73fb00a02f658d"
+      },
+      "reader/control/terminal.json": {
+        "bytes": 217,
+        "sha256": "2574663fc27ffce37c24d1566f64d09be05038435fbf9475515472b0d041ba32"
+      },
+      "reader/control/verified-start.json": {
+        "bytes": 339,
+        "sha256": "8445d8e8aba3b1385f490f289df8d9a8586f743b850e9f1ccd44e908c174f110"
+      },
+      "reader/import/outputs/verified-import.json": {
+        "bytes": 1499,
+        "sha256": "ff79bf1f50680559c9dcea736ebcfbc26b74c835d5c6c2b3497f1f005d23b507"
+      },
+      "reader/import/result.json": {
+        "bytes": 437,
+        "sha256": "3ce7c00b40c386f6b7db9feb19b9519cdc12ec638b4d59519586a165f6e9d1c4"
+      },
+      "reader/import/terminal.json": {
+        "bytes": 217,
+        "sha256": "5a1f91c5520df73c69e0c4e96c9feed505a2c55652755560f73c626036255509"
+      },
+      "reader/import/verified-start.json": {
+        "bytes": 339,
+        "sha256": "5a34ba95ed93fd7b88c6e15c4ca6f9e32743416ce18b1527e7bc3d701f07da26"
+      },
+      "reader/verified.json": {
+        "bytes": 2543,
+        "sha256": "255aef18acf8459f02971d17381c0ea4f97e536bfb67f3387c880fe6b1b9489c"
+      },
+      "summary.json": {
+        "bytes": 59867,
+        "sha256": "650a6439efd426dd92df966b1cc31a9fc2cb350c3c96efdb978117ebce17b309"
+      },
+      "wide-center-compact-jump-v1/native/captured.json": {
+        "bytes": 4134,
+        "sha256": "4e0e761ab19075e08aa231433ce0eeea50ebbafe69878c8a453f468e650e8c8d"
+      },
+      "wide-center-compact-jump-v1/native/case.json": {
+        "bytes": 868,
+        "sha256": "74feaaf53520e8e7165586bd0557d1828f6c6b0242e898fced1b62ffff3c8fde"
+      },
+      "wide-center-compact-jump-v1/native/outputs/result.json": {
+        "bytes": 3200,
+        "sha256": "64a2766a1d42d962482f241b189c666ac6220db7333ae97a380236dc13155df4"
+      },
+      "wide-center-compact-jump-v1/native/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "wide-center-compact-jump-v1/native/result.json": {
+        "bytes": 551,
+        "sha256": "f3e4d1138eb5b8475ef59d133acad071489d64ee28dd975a8f0bd54651e0a04f"
+      },
+      "wide-center-compact-jump-v1/native/sampled.gz": {
+        "bytes": 7815205,
+        "sha256": "0a3e4c72f205df7803f8686d9b85206490e9f57bb862d0005699fc46ac60a293"
+      },
+      "wide-center-compact-jump-v1/native/terminal.json": {
+        "bytes": 207,
+        "sha256": "eba0f76e4b77853129f2d61c7707fee6ae52adeedfb6bcfb9045a7ffb9265a68"
+      },
+      "wide-center-compact-jump-v1/native/verified-start.json": {
+        "bytes": 333,
+        "sha256": "93eacdec7f1a67499839660dae964c940c2becbffee3626ecc8e22698921600a"
+      },
+      "wide-center-compact-jump-v1/review/outputs/review.json": {
+        "bytes": 22663,
+        "sha256": "e4a57d21c85c1def2103699a5532121adae087b2c0ba6ea3a0ebdde351a79fd2"
+      },
+      "wide-center-compact-jump-v1/review/result.json": {
+        "bytes": 431,
+        "sha256": "a74993a452190b7229bf8822548bafb0dcd8957765b3135c67dfc6c20b8edab9"
+      },
+      "wide-center-compact-jump-v1/review/terminal.json": {
+        "bytes": 221,
+        "sha256": "666137d0dfb9ceb1641d0668a6c039991f4e4d3d808ad199e0abae14a216739d"
+      },
+      "wide-center-compact-jump-v1/review/verified-start.json": {
+        "bytes": 341,
+        "sha256": "c6c36063192802d015ce166fda4b024f4e283d06dc4b01c6cb828e46257d1d0c"
+      },
+      "wide-center-compact-jump-v1/verified.json": {
+        "bytes": 25297,
+        "sha256": "f33f5328d14c7241e9796f203f244de92573578956d59f4d3dbd8c80212649b6"
+      }
+    },
+    "sha256": "cb1aa1fc0dc27b7ca7bd08bfa2fde7ea48232e5dc4f294a2e7d9a6163567f5ad"
+  },
+  "build": "cfaa6e82-a328-4259-b2d8-d38ccd7543f0",
+  "cases": {
+    "compact-cell-averages-v1": {
+      "final": {
+        "magnetic_amplitude": 0.49412063401297984,
+        "magnetic_phase": -0.31896255268558793,
+        "phase_rate_error": 1.849629697098326,
+        "rates": {
+          "correction": {
+            "amplitude": -1.5343616527721735,
+            "phase": 5.73612065029211
+          },
+          "geometry": {
+            "amplitude": 0.0,
+            "phase": 0.0
+          },
+          "raw": {
+            "amplitude": -2.0611661639368473,
+            "phase": 19.62303576388421
+          },
+          "target": {
+            "amplitude": -3.8906404286450424,
+            "phase": 26.415005982246765
+          },
+          "total": {
+            "amplitude": -3.595527816709021,
+            "phase": 25.35915641417632
+          }
+        },
+        "step": 257,
+        "target_phase_rate_error": 2.905479265168772,
+        "time": 0.2672612419124244,
+        "velocity_amplitude": 0.5710001999209585,
+        "velocity_phase": -0.24324435272448794
+      },
+      "initial": {
+        "magnetic_amplitude": 0.8563987451744464,
+        "magnetic_phase": -1.1252865386213702e-16,
+        "phase_rate_error": 2.204832226777416,
+        "rates": {
+          "correction": {
+            "amplitude": -1.083122812748697,
+            "phase": 5.835926638268779
+          },
+          "geometry": {
+            "amplitude": 0.0,
+            "phase": 0.0
+          },
+          "raw": {
+            "amplitude": -0.5669138488664152,
+            "phase": 19.878432305586628
+          },
+          "target": {
+            "amplitude": -1.8622525260214815,
+            "phase": 26.78899446575597
+          },
+          "total": {
+            "amplitude": -1.650036661615112,
+            "phase": 25.71435894385541
+          }
+        },
+        "step": 0,
+        "target_phase_rate_error": 3.279467748677977,
+        "time": 0.0,
+        "velocity_amplitude": 1.0,
+        "velocity_phase": -7.184526967063537e-17
+      },
+      "native": "e16495ea-3ebe-48d0-a19c-7f752161a9da",
+      "ordinary_sha256": "041c490e657c39400bb118886d5338a9a2900e11dca88d167759573077088f16",
+      "phase": {
+        "cumulative_phase_change": -0.3189625526855878,
+        "first_negative_rate_time": 0.033407655239053057,
+        "initial_phase_rate_error": 2.204832226777416,
+        "trapezoidal_phase_change": -0.3150640056014828
+      },
+      "review": "2aaccfa9-c147-4f57-9463-1c10602a8816",
+      "sampled_sha256": "b90240966a95790a58fe9e29153b0a1a33a40c1d51d19e4b0890dd4e5a6326c9"
+    },
+    "wide-center-compact-jump-v1": {
+      "final": {
+        "magnetic_amplitude": 0.5126718719286646,
+        "magnetic_phase": -0.6944197362725089,
+        "phase_rate_error": -1.1997332926650088,
+        "rates": {
+          "correction": {
+            "amplitude": -1.7753451803147897,
+            "phase": 4.717732769574795
+          },
+          "geometry": {
+            "amplitude": 0.0,
+            "phase": 0.0
+          },
+          "raw": {
+            "amplitude": -3.1067045543975076,
+            "phase": 17.59206065483819
+          },
+          "target": {
+            "amplitude": -5.220976883208203,
+            "phase": 23.169521786681184
+          },
+          "total": {
+            "amplitude": -4.8820497347122975,
+            "phase": 22.309793424412984
+          }
+        },
+        "step": 257,
+        "target_phase_rate_error": -0.3400049303968089,
+        "time": 0.2672612419124244,
+        "velocity_amplitude": 0.5564862245656943,
+        "velocity_phase": -0.5515322718415109
+      },
+      "initial": {
+        "magnetic_amplitude": 0.8563987451744464,
+        "magnetic_phase": -1.1252865386213702e-16,
+        "phase_rate_error": 0.7564850493585027,
+        "rates": {
+          "correction": {
+            "amplitude": -1.0821946900904158,
+            "phase": 5.152926686515619
+          },
+          "geometry": {
+            "amplitude": 0.0,
+            "phase": 0.0
+          },
+          "raw": {
+            "amplitude": -0.5669247481259374,
+            "phase": 19.113085079920875
+          },
+          "target": {
+            "amplitude": -1.862293609111284,
+            "phase": 25.205772218835218
+          },
+          "total": {
+            "amplitude": -1.6491194382163532,
+            "phase": 24.266011766436495
+          }
+        },
+        "step": 0,
+        "target_phase_rate_error": 1.6962455017572253,
+        "time": 0.0,
+        "velocity_amplitude": 1.0,
+        "velocity_phase": -7.184526967063537e-17
+      },
+      "native": "8589230b-2742-4d03-840c-8775f6a01b21",
+      "ordinary_sha256": "661ebb0a2f1c5fef97eb21234148ef1b157ca7aa95fd61902912d2de39fa2ae1",
+      "phase": {
+        "cumulative_phase_change": -0.6944197362725087,
+        "first_negative_rate_time": 0.01670382761952652,
+        "initial_phase_rate_error": 0.7564850493585027,
+        "trapezoidal_phase_change": -0.6896158939003799
+      },
+      "review": "8a6e5ad4-de1b-4ed3-86a7-de9cc497082a",
+      "sampled_sha256": "a533305a882d319c9c52af100b2ddd6ed53b92a83218538413cff38a2a32775a"
+    }
+  },
+  "figure": {
+    "phase-comparison.png": {
+      "bytes": 236878,
+      "sha256": "f0a7339b43944a54d947b3b95ce301b919fecc50a942ad68a2058882d00279c8"
+    },
+    "plot_phase.py": {
+      "bytes": 4036,
+      "sha256": "16a38d883b0126b37ec3bce27663a2c06330c92a5aa63edb57a57d6807460c07"
+    }
+  },
+  "phase_budget": {
+    "method": "Read-only reduction of the two immutable independent REANA phase reviews",
+    "phase-budget.json": {
+      "bytes": 2838,
+      "sha256": "fb8a846d5122f2adb79c3f29340ab06aebb15792b8b09b25c4863e0e92c0e17d"
+    },
+    "phase_budget.py": {
+      "bytes": 5578,
+      "sha256": "318c0442aeba57a128e1f0218a3b824044744c102c0312538609ee413de37c0c"
+    }
+  },
+  "scope": "regular_n16_fixed_travelling_time_resolved_comparison",
+  "source": "de8a5065abf6402262c72ef9aea6acfc49609845",
+  "whole_C02": false
+}
