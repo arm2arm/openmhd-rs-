@@ -1826,6 +1826,7 @@ mod tests {
         check_compact_wave_correction_restart(
             InductionCorrection3::RefineResidual,
             ObliqueWave3::Travelling,
+            [0.; 3],
         );
     }
 
@@ -1834,20 +1835,35 @@ mod tests {
         check_compact_wave_correction_restart(
             InductionCorrection3::MeshScaledResidual,
             ObliqueWave3::Standing,
+            [1. / 256., -1. / 512., 1. / 1024.],
         );
     }
 
-    fn check_compact_wave_correction_restart(correction: InductionCorrection3, wave: ObliqueWave3) {
+    fn check_compact_wave_correction_restart(
+        correction: InductionCorrection3,
+        wave: ObliqueWave3,
+        first_generator_offset: Vec3,
+    ) {
         let domain = Domain3 {
             anchor: [0.; 3],
             width: [1.; 3],
             boundary: Boundary3::Periodic,
         };
         let sites: Vec<_> = (0..64)
-            .map(|i| Generator3 {
-                id: CellId::new(EntityId::new(1, i + 1)),
-                position: [i % 4, (i / 4) % 4, i / 16].map(|x| (x as f64 + 0.5) / 4.),
-                winding: Image3::ZERO,
+            .map(|i| {
+                let center = [i % 4, (i / 4) % 4, i / 16].map(|x| (x as f64 + 0.5) / 4.);
+                // Break the standing mode's exact lattice symmetry so the
+                // restart test exercises an iterative correction.
+                let position = if i == 0 {
+                    add(center, first_generator_offset)
+                } else {
+                    center
+                };
+                Generator3 {
+                    id: CellId::new(EntityId::new(1, i + 1)),
+                    position,
+                    winding: Image3::ZERO,
+                }
             })
             .collect();
         let velocity = BTreeMap::from_iter(sites.iter().map(|g| (g.id, [0.; 3])));
@@ -1872,6 +1888,7 @@ mod tests {
         let report = sim.step(dt).unwrap();
         assert_eq!(report.face_reconstruction_fallbacks, [0; 2]);
         assert!(report.corrector.solve.iterations > 0);
+        assert!(report.corrector.solve.true_residual <= 1e-9);
         let checkpoint = sim.checkpoint_bytes(b"refined correction").unwrap();
         let (mut resumed, metadata) = PeriodicMhd3::from_checkpoint(&checkpoint).unwrap();
         assert_eq!(resumed.methods, methods);
@@ -2081,7 +2098,8 @@ mod tests {
             },
             ObliqueWave3::Travelling,
             false,
-        );
+        )
+        .unwrap();
     }
 
     #[test]
@@ -2093,12 +2111,13 @@ mod tests {
             },
             ObliqueWave3::Travelling,
             false,
-        );
+        )
+        .unwrap();
     }
 
     #[test]
-    fn low_beta_directional_curl_preserves_the_cartesian_root_exchange() {
-        check_cartesian_root(
+    fn unprojected_low_beta_cartesian_root_rejects_nonpositive_pressure() {
+        let error = check_cartesian_root(
             CoupledMethods3 {
                 magnetic: MagneticReconstruction3::PeriodicMetricCubic,
                 induction: InductionTransport3::DirectionalUpwind,
@@ -2106,6 +2125,11 @@ mod tests {
             },
             ObliqueWave3::TravellingLowBeta,
             false,
+        )
+        .expect_err("the unprojected cell field exhausts the supplied thermal energy");
+        assert_eq!(
+            error.to_string(),
+            "primitive state requires finite values, positive density and pressure"
         );
     }
 
@@ -2119,10 +2143,15 @@ mod tests {
             },
             ObliqueWave3::TravellingLowBeta,
             true,
-        );
+        )
+        .unwrap();
     }
 
-    fn check_cartesian_root(methods: CoupledMethods3, wave: ObliqueWave3, project_initial: bool) {
+    fn check_cartesian_root(
+        methods: CoupledMethods3,
+        wave: ObliqueWave3,
+        project_initial: bool,
+    ) -> Result<()> {
         use moving_mesh::three_d::kinetic::clock::DyadicClock3;
 
         let domain = Domain3 {
@@ -2176,8 +2205,7 @@ mod tests {
                 methods,
                 initial,
             )
-        }
-        .unwrap();
+        }?;
         let clock = DyadicClock3::new(0., 256. * dt, 1.).unwrap();
         let mut branch = sim.event_branch(clock, 8, &[]).unwrap();
         let (old_update, _) = branch
@@ -2324,6 +2352,7 @@ mod tests {
             );
         }
         assert_eq!(sim.time(), 0.);
+        Ok(())
     }
 
     fn check_cubic_stage_field(sim: &PeriodicMhd3) -> f64 {

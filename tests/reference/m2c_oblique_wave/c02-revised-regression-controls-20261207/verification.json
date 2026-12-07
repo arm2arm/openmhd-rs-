@@ -1,0 +1,21 @@
+{
+  "archive": {
+    "bytes": 22837,
+    "sha256": "79f6bd0a4d797056c253a668c537492e5f378986be7b532658c598864af47ca0"
+  },
+  "job": "1366",
+  "original_parent_test_job": "1281",
+  "passed": true,
+  "returned": {
+    "clippy.returncode": 0,
+    "controls.returncode": 0,
+    "format-source.returncode": 0,
+    "format.returncode": 0
+  },
+  "schema": "m2c-c02-regression-controls-v1",
+  "scoped_tests": 31,
+  "source": {
+    "bytes": 92113,
+    "sha256": "e93096680b516263b87fbbe76ffe7bbc37f3e05902bfc160e0ba2385c87461ec"
+  }
+}

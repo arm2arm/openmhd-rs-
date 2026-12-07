@@ -1414,6 +1414,16 @@ This diagnostic measures the starting field for the next paired
 evolution comparison.
 [Initial fit and regression controls](../../../tests/reference/m2c_oblique_wave/c02-rigid-initial-eight-fits-20261207/verification.json)
 
+Two controls failed on both the original and the diagnostic builds. The
+unprojected low-beta split had nonpositive recovered thermal pressure,
+and the exact standing lattice gave a zero residual in the restart test.
+The revised controls require the pressure rejection on that same input
+and exercise an iterative restart with a dyadically displaced generator.
+The projected low-beta event still checks the full incoming and outgoing
+exchange. All 31 moving-3D controls passed on the updated branch after
+formatting and strict Clippy.
+[Branch control results](../../../tests/reference/m2c_oblique_wave/c02-revised-regression-controls-20261207/verification.json)
+
 Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
 same build and registered rigid catalog. Both use projected initial
 cell averages. Each runs in a separate four-CPU, 16 GiB allocation on
