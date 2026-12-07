@@ -1,0 +1,84 @@
+{
+  "advance": {
+    "dependency": "afterok:605(unfulfilled),afterok:606(unfulfilled),afterok:607(unfulfilled)",
+    "job": "608",
+    "prerequisites": [
+      "605",
+      "606",
+      "607"
+    ],
+    "script": {
+      "bytes": 415,
+      "sha256": "d825cba5ad9f2e4e25d9b86afc17cd60841636ebb041509d3602927531fb9c0b"
+    },
+    "state": "PENDING"
+  },
+  "cases": {
+    "standing-0": {
+      "inputs": {
+        "bytes": 5671,
+        "sha256": "a4d08ec512c8b86c10af1f143f8122916e0dd0bf519d91eacb0d35140f191cca"
+      },
+      "job": "605",
+      "submission": {
+        "bytes": 197,
+        "sha256": "7d95c3516d36c5bd03f58b7aeef72c4ce2e835adf7a083e8c1ed145e87689d15"
+      }
+    },
+    "standing-1": {
+      "inputs": {
+        "bytes": 5671,
+        "sha256": "ee326993daa5e0d3acec20bbcb71c7d3a112e31db41c1f5d2448858690860436"
+      },
+      "job": "606",
+      "submission": {
+        "bytes": 197,
+        "sha256": "d6f8bf7b37fb10ebb0e722eafa815087f353109d5c62b805daa2b0c9675b206a"
+      }
+    },
+    "standing-2": {
+      "inputs": {
+        "bytes": 5671,
+        "sha256": "e0195cdd55a0a31169f6817852e5cf349d5d962259d57982735234123cf70799"
+      },
+      "job": "607",
+      "submission": {
+        "bytes": 197,
+        "sha256": "76630c85f20887b31f0f47693dce95cac222bc4bdabb47f222dd1cc573c9febf"
+      }
+    }
+  },
+  "controller_log": {
+    "bytes": 22,
+    "sha256": "0a56f707d4a934e169bf2f0562a02483b5cc3272adf735892213685e9e3ab9ff"
+  },
+  "full_evolution_accepted": false,
+  "observations": {
+    "605": {
+      "reason": "(Priority)",
+      "state": "PENDING"
+    },
+    "606": {
+      "reason": "(Priority)",
+      "state": "PENDING"
+    },
+    "607": {
+      "reason": "(Priority)",
+      "state": "PENDING"
+    },
+    "608": {
+      "reason": "(Dependency)",
+      "state": "PENDING"
+    }
+  },
+  "parent": {
+    "bytes": 12456,
+    "sha256": "0926df976e876a1ccd90449dfd00c2016db38bf49482e940271098088076d47b"
+  },
+  "previous_comparison": "573",
+  "recovery_controller": "604",
+  "submissions": {
+    "bytes": 255,
+    "sha256": "98107e1f83b5f87d7e36f121bfec0fc43b4e7d282439b52354ba6f402607c77a"
+  }
+}

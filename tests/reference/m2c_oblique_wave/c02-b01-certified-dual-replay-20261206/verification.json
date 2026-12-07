@@ -1,0 +1,297 @@
+{
+  "archive": {
+    "bytes": 71023,
+    "sha256": "593719a73ebca44e8bc8e4b7ec2d44f2a475bcd749f3af5665c4a634bb165011"
+  },
+  "control_output": "test_infeasible_proposal_uses_exact_edge_walk (test_geometry3_reference_edges.ExactEdgeTests) ... ok\ntest_non_simple_pyramid_with_point_and_edge_contacts (test_geometry3_reference_edges.ExactEdgeTests) ... ok\ntest_sub_ulp_corner_cut_volume_and_area (test_geometry3_reference_edges.ExactEdgeTests) ... ok\ntest_unbounded_direction_rejects (test_geometry3_reference_edges.ExactEdgeTests) ... ok\ntest_dual_proposal_matches_exact_periodic_cells_after_deformation (test_wave_evolution.WaveEvolutionTests) ... ok\ntest_unclosed_dual_proposal_falls_back_to_complete_exact_cells (test_wave_evolution.WaveEvolutionTests) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 1.312s\n\nOK\n",
+  "dispatch": {
+    "earlier": {
+      "bytes": 587,
+      "sha256": "fd664371406ace7851b2bdd85f475099e0b6b3644721925db17869eaefd89989"
+    },
+    "job": "955",
+    "numpy": {
+      "bytes": 90108,
+      "sha256": "e6216b4474ebc97d9b9c8b7faec006f18f9aef407b7dfbb64c8746ac3c22fccc"
+    },
+    "scipy": {
+      "bytes": 146401,
+      "sha256": "44e03c0287a8b4e33c347c943c8ddfcb7bdad642e7d985c2123977f6b1d577fd"
+    },
+    "selection": {
+      "bytes": 541,
+      "sha256": "48f249e9b77914a6baebe6f960898709a940aa5851ea26e13878884e981934a6"
+    },
+    "source": {
+      "bytes": 1072,
+      "sha256": "93358da690d45fb2fb2c727f873bf9a63b4caeb1948a6635f371c73c5ae11e38"
+    }
+  },
+  "files": {
+    "bench.sbatch": {
+      "bytes": 1014,
+      "sha256": "d402377edfc4c657e24a0ee01feee7fc6046730eefff41eec0402fb6702907bb"
+    },
+    "controls.log": {
+      "bytes": 715,
+      "sha256": "de6115f7ed8b1e8e78fd6672995067efdcdef6da40a1cd07d6efd8b11b8c2fc1"
+    },
+    "dispatch.json": {
+      "bytes": 617,
+      "sha256": "9201f06bce67fbd33362414ee3a3c824f4eb7a946fd515de8a4e1b4d88f7f62d"
+    },
+    "dual_benchmark.py": {
+      "bytes": 5109,
+      "sha256": "cf722ea27594c7f4e46494d427bd1c940c2b80125f675621c0d19aa7ea14f71f"
+    },
+    "earlier-reference.json": {
+      "bytes": 587,
+      "sha256": "fd664371406ace7851b2bdd85f475099e0b6b3644721925db17869eaefd89989"
+    },
+    "receipts/bench.stored.sbatch": {
+      "bytes": 1014,
+      "sha256": "d402377edfc4c657e24a0ee01feee7fc6046730eefff41eec0402fb6702907bb"
+    },
+    "replay.py": {
+      "bytes": 7560,
+      "sha256": "5265415f64fc87da531da5058b5032d8f11bba19f57a0ddd72e11eb2f64c0af8"
+    },
+    "run01-geometry.json": {
+      "bytes": 68,
+      "sha256": "0a7acfbb3c19ba5cd242839993de0607b5aa16d26caf5fa4c7d1f121ab7de02d"
+    },
+    "run01.json": {
+      "bytes": 4404,
+      "sha256": "e6d64fd474730ae89f9f6294ffd6959a0ffa6bd74754f360863ad6de387e2877"
+    },
+    "run02-geometry.json": {
+      "bytes": 71,
+      "sha256": "11bec4ba2cef0ca68002afc5fc339918e54ec73f2541b410d3d149ca7eaef25d"
+    },
+    "run02.json": {
+      "bytes": 4403,
+      "sha256": "14ad6cc43f6953ceffe10a5f3c8c62fec395c497b3d1ab69ce4e1eb636ecccaf"
+    },
+    "run03-geometry.json": {
+      "bytes": 71,
+      "sha256": "11bec4ba2cef0ca68002afc5fc339918e54ec73f2541b410d3d149ca7eaef25d"
+    },
+    "run03.json": {
+      "bytes": 4394,
+      "sha256": "04e1d33048d7caf1f82e85c1e7ddcb3179311664be1f9d8b1a760e30b7500807"
+    },
+    "run04-geometry.json": {
+      "bytes": 68,
+      "sha256": "0a7acfbb3c19ba5cd242839993de0607b5aa16d26caf5fa4c7d1f121ab7de02d"
+    },
+    "run04.json": {
+      "bytes": 4396,
+      "sha256": "d9bb31e25395eea2c3aceed021877475be509d8a39055e0ad621a47e45a95728"
+    },
+    "runtime/lock.json": {
+      "bytes": 570,
+      "sha256": "eba37c32addab0273a59045eecfb147fc53fd915258b5ef5b9603a6273ef9cbd"
+    },
+    "runtime/site.sha256": {
+      "bytes": 146401,
+      "sha256": "44e03c0287a8b4e33c347c943c8ddfcb7bdad642e7d985c2123977f6b1d577fd"
+    },
+    "selection.json": {
+      "bytes": 541,
+      "sha256": "48f249e9b77914a6baebe6f960898709a940aa5851ea26e13878884e981934a6"
+    },
+    "slurm-955.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "slurm-955.out": {
+      "bytes": 339,
+      "sha256": "b492f9f56bc06d2bd60e6a775ce56f976374a3b9904d29a6df2612ca608e1391"
+    },
+    "stage.sha256": {
+      "bytes": 1072,
+      "sha256": "93358da690d45fb2fb2c727f873bf9a63b4caeb1948a6635f371c73c5ae11e38"
+    },
+    "verification.json": {
+      "bytes": 2570,
+      "sha256": "7023ed5869e0daffdad13272b516a9343b4d1c78da776ad0701ee7a1c1c33362"
+    }
+  },
+  "job": "955",
+  "measured_against": {
+    "bytes": 23326,
+    "sha256": "d60bc9a6a8f741c5134cdc82a72ebeea630609e2a1d0ab4486a9ad2b98f5fe90"
+  },
+  "repetitions": [
+    {
+      "certified_dual": 0,
+      "exact_edge": 3584,
+      "method": "edge",
+      "timing": {
+        "cpu_seconds": 400.08117799999997,
+        "cpus": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seconds": 103.95650202599063
+      }
+    },
+    {
+      "certified_dual": 2035,
+      "exact_edge": 1549,
+      "method": "dual",
+      "timing": {
+        "cpu_seconds": 349.15561099999996,
+        "cpus": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seconds": 91.16327553600422
+      }
+    },
+    {
+      "certified_dual": 2035,
+      "exact_edge": 1549,
+      "method": "dual",
+      "timing": {
+        "cpu_seconds": 348.895113,
+        "cpus": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seconds": 91.1049156299996
+      }
+    },
+    {
+      "certified_dual": 0,
+      "exact_edge": 3584,
+      "method": "edge",
+      "timing": {
+        "cpu_seconds": 400.735472,
+        "cpus": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seconds": 103.75914718599233
+      }
+    }
+  ],
+  "result": {
+    "candidate_proposal_cells": [
+      {
+        "certified_dual": 0,
+        "exact_edge": 3584,
+        "method": "edge"
+      },
+      {
+        "certified_dual": 2035,
+        "exact_edge": 1549,
+        "method": "dual"
+      },
+      {
+        "certified_dual": 2035,
+        "exact_edge": 1549,
+        "method": "dual"
+      },
+      {
+        "certified_dual": 0,
+        "exact_edge": 3584,
+        "method": "edge"
+      }
+    ],
+    "fractional_reduction": 0.12251102958549309,
+    "independent_outputs_identical": true,
+    "job": "955",
+    "median_seconds": {
+      "dual": 91.13409558300191,
+      "edge": 103.85782460599148
+    },
+    "native_executed": false,
+    "original_prefix_matched": true,
+    "result_pins": {
+      "1": {
+        "bytes": 4404,
+        "sha256": "e6d64fd474730ae89f9f6294ffd6959a0ffa6bd74754f360863ad6de387e2877"
+      },
+      "2": {
+        "bytes": 4403,
+        "sha256": "14ad6cc43f6953ceffe10a5f3c8c62fec395c497b3d1ab69ce4e1eb636ecccaf"
+      },
+      "3": {
+        "bytes": 4394,
+        "sha256": "04e1d33048d7caf1f82e85c1e7ddcb3179311664be1f9d8b1a760e30b7500807"
+      },
+      "4": {
+        "bytes": 4396,
+        "sha256": "d9bb31e25395eea2c3aceed021877475be509d8a39055e0ad621a47e45a95728"
+      }
+    },
+    "runtime_manifest": {
+      "bytes": 146401,
+      "sha256": "44e03c0287a8b4e33c347c943c8ddfcb7bdad642e7d985c2123977f6b1d577fd"
+    },
+    "schema": "m2c-b01-certified-dual-review-calibration-v1",
+    "selection": {
+      "inputs": {
+        "bytes": 3197,
+        "sha256": "8a316549117970db573453bfd49524ed21d2fc6a56d4fa612d84adcf879d2bb9"
+      },
+      "intervals": 6,
+      "minimum_fractional_time_reduction": 0.25,
+      "native_job": "879",
+      "native_stdout_sha256": "1633a808440f7a163823e16dced1e1b375dcd855c6810bce9d9e733c9d87d171",
+      "outputs": {
+        "bytes": 786,
+        "sha256": "0519a94cbdf69371e5e40b64e4d7925f3049a2ee982d16621637e55227375f16"
+      },
+      "verified": {
+        "bytes": 695,
+        "sha256": "31ddf6153cac079d7a6de425bbb38a339211f128c57343b5f096875597885346"
+      }
+    },
+    "wheel": {
+      "bytes": 38612244,
+      "file": "scipy-1.13.1-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "index": "https://pypi.org/pypi/scipy/1.13.1/json",
+      "metadata": [
+        "Requires-Python: >=3.9",
+        "Requires-Dist: numpy<2.3,>=1.22.4",
+        "Requires-Dist: numpydoc; extra == \"doc\""
+      ],
+      "sha256": "637e98dcf185ba7f8e663e122ebf908c4702420477ae52a04f9908707456ba4d",
+      "url": "https://files.pythonhosted.org/packages/35/f5/d0ad1a96f80962ba65e2ce1de6a1e59edecd1f0a7b55990ed208848012e0/scipy-1.13.1-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+    },
+    "workers": 4
+  },
+  "schema": "m2c-b01-certified-dual-replay-evidence-v1",
+  "source_members": [
+    "d402377edfc4c657e24a0ee01feee7fc6046730eefff41eec0402fb6702907bb  bench.sbatch",
+    "cf722ea27594c7f4e46494d427bd1c940c2b80125f675621c0d19aa7ea14f71f  dual_benchmark.py",
+    "fd664371406ace7851b2bdd85f475099e0b6b3644721925db17869eaefd89989  earlier-reference.json",
+    "50872de59a96031690647931c4fb61f8c1e03eb6a4aeb38fc49c4fc8fb6441a6  recovery_support.py",
+    "5265415f64fc87da531da5058b5032d8f11bba19f57a0ddd72e11eb2f64c0af8  replay.py",
+    "eba37c32addab0273a59045eecfb147fc53fd915258b5ef5b9603a6273ef9cbd  runtime/lock.json",
+    "637e98dcf185ba7f8e663e122ebf908c4702420477ae52a04f9908707456ba4d  runtime/scipy-1.13.1-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "c68c425cef2ecf6f475f5698d2cb7215d95b2cadd44af8f073935c8b7aad8a61  runtime/unpack.py",
+    "48f249e9b77914a6baebe6f960898709a940aa5851ea26e13878884e981934a6  selection.json",
+    "ce51094278110288e185047ea03dbf7dbb3adf980aebe6efaef6645794b741e1  submit.py",
+    "c4c9abc5b8eb36d6b96786002df8ce2f5612ce81a95acaa13b39638be12c7e2c  test_geometry3_reference_edges.py",
+    "68ef78cc86c4d9c307686b3904a1b000e8c1b9285e1b14e5fe97de9878af7024  test_wave_evolution.py"
+  ],
+  "terminal": {
+    "ExitCode": "0:0",
+    "JobId": "955",
+    "JobState": "COMPLETED",
+    "NodeList": "nnew001",
+    "NumCPUs": "4",
+    "RunTime": "00:06:44"
+  }
+}

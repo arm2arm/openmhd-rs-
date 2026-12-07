@@ -70,11 +70,15 @@ pub enum MagneticReconstruction3 {
     PeriodicMetricCubic,
 }
 
-/// Spatial traces used by the shared gas and completed-induction flux.
+/// Spatial traces and limiter policies for the coupled update.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum FaceReconstruction3 {
     #[default]
     LimitedLinear,
+    /// Use owner-cell states on roundoff-area faces and keep those faces out of gas limiting.
+    LimitedLinearResolvedFaces,
+    /// Also keep roundoff-area faces out of the potential limiter.
+    LimitedLinearResolvedLimiters,
     /// Smooth-flow comparator constrained to the conserved owner-cell mean.
     QuadraticCellAverages,
     /// Refit the gradient on the face neighbours using the wide quadratic curvature.
@@ -274,11 +278,14 @@ enum StepPhase {
 
 struct Epoch {
     support: SupportedGeometry3,
+    translation: Option<Vec3>,
     magnetic: MagneticStage,
     incoming: Option<MagneticStage>,
     screen: ScreenedCurl,
     fits: Vec<CellFits>,
     face_fits: Option<CellAverageFaceFits>,
+    gas_limiter_faces: Option<Vec<bool>>,
+    limit_potential_on_resolved_faces: bool,
 }
 
 struct StageGeometry<'a> {
@@ -361,33 +368,75 @@ impl Epoch {
         velocity: &BTreeMap<CellId, Vec3>,
         methods: CoupledMethods3,
     ) -> Result<Self> {
+        Self::new_with_translation(domain, sites, velocity, methods, None)
+    }
+
+    fn new_with_translation(
+        domain: Domain3,
+        sites: &[Generator3],
+        velocity: &BTreeMap<CellId, Vec3>,
+        methods: CoupledMethods3,
+        translation: Option<Vec3>,
+    ) -> Result<Self> {
         let support = Self::support_at(domain, sites)?;
-        Self::from_support(support, velocity, methods)
+        Self::from_support(support, velocity, methods, translation)
     }
 
     fn from_support(
         support: SupportedGeometry3,
         velocity: &BTreeMap<CellId, Vec3>,
         methods: CoupledMethods3,
+        translation: Option<Vec3>,
     ) -> Result<Self> {
-        let (magnetic, incoming) = MagneticStage::build(&support, velocity, methods.magnetic)?;
-        let screen = magnetic.screen(methods.correction)?;
+        let use_resolved_faces = matches!(
+            methods.face,
+            FaceReconstruction3::LimitedLinearResolvedFaces
+                | FaceReconstruction3::LimitedLinearResolvedLimiters
+        );
+        if translation.is_some()
+            && methods != SPLIT_TRANSLATED_METRIC
+            && methods != SPLIT_RESOLVED_FACES_METRIC
+            && methods != SPLIT_RESOLVED_LIMITERS_METRIC
+        {
+            return Err("split translation requires the registered periodic metric methods".into());
+        }
+        if translation.is_none() && use_resolved_faces {
+            return Err("the resolved-face comparator requires split translation".into());
+        }
+        let (magnetic, incoming) =
+            MagneticStage::build(&support, velocity, methods.magnetic, translation)?;
+        let mut screen = magnetic.screen(methods.correction)?;
+        screen.require_true_residual =
+            methods.face == FaceReconstruction3::LimitedLinearResolvedLimiters;
         let sampler = magnetic.samples();
         let mesh = sampler.mesh();
         let fits = parallel::map(mesh.cells().len(), |i| CellFits::build(mesh, i))
             .into_iter()
             .collect::<Result<_>>()?;
-        let face_fits = (methods.face != FaceReconstruction3::LimitedLinear)
+        let uses_cell_averages =
+            methods.face != FaceReconstruction3::LimitedLinear && !use_resolved_faces;
+        let face_fits = uses_cell_averages
             .then(|| CellAverageFaceFits::build(support.geometry(), &sampler.fits, methods.face))
             .transpose()?;
+        let gas_limiter_faces = use_resolved_faces.then(|| stage::resolved_gas_faces(mesh));
         Ok(Self {
             support,
+            translation,
             magnetic,
             incoming,
             screen,
             fits,
             face_fits,
+            gas_limiter_faces,
+            limit_potential_on_resolved_faces: methods.face
+                == FaceReconstruction3::LimitedLinearResolvedLimiters,
         })
+    }
+
+    fn potential_limiter_faces(&self) -> Option<&[bool]> {
+        self.gas_limiter_faces
+            .as_deref()
+            .filter(|_| self.limit_potential_on_resolved_faces)
     }
 }
 fn totals(state: &[CellState3]) -> Conservative {
@@ -512,6 +561,22 @@ pub struct PeriodicMhd3 {
     gauge_offset: Vec3,
 }
 
+const SPLIT_TRANSLATED_METRIC: CoupledMethods3 = CoupledMethods3 {
+    induction: InductionTransport3::LinearUpwind,
+    magnetic: MagneticReconstruction3::PeriodicMetric,
+    face: FaceReconstruction3::LimitedLinear,
+    correction: InductionCorrection3::Screened,
+};
+
+const SPLIT_RESOLVED_FACES_METRIC: CoupledMethods3 = CoupledMethods3 {
+    face: FaceReconstruction3::LimitedLinearResolvedFaces,
+    ..SPLIT_TRANSLATED_METRIC
+};
+const SPLIT_RESOLVED_LIMITERS_METRIC: CoupledMethods3 = CoupledMethods3 {
+    face: FaceReconstruction3::LimitedLinearResolvedLimiters,
+    ..SPLIT_TRANSLATED_METRIC
+};
+
 #[derive(Clone, Copy)]
 struct Continuation {
     time: f64,
@@ -591,7 +656,60 @@ impl PeriodicMhd3 {
         methods: CoupledMethods3,
         initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<CellState3>,
     ) -> Result<Self> {
-        Self::assemble_integrals(domain, sites, velocity, model, methods, None, initial)
+        Self::assemble_integrals(
+            domain,
+            sites,
+            (velocity, None),
+            model,
+            methods,
+            None,
+            initial,
+        )
+    }
+
+    /// Initialize the certified periodic metric candidate with separate
+    /// deformation and uniform translation velocities for its affine path.
+    pub fn from_conserved_integrals_with_split_translation(
+        domain: Domain3,
+        sites: &[Generator3],
+        deformation: BTreeMap<CellId, Vec3>,
+        translation: Vec3,
+        model: Model3,
+        initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<CellState3>,
+    ) -> Result<Self> {
+        Self::from_conserved_integrals_with_split_translation_and_faces(
+            domain,
+            sites,
+            deformation,
+            translation,
+            model,
+            FaceReconstruction3::LimitedLinear,
+            initial,
+        )
+    }
+
+    /// Initialize a split trajectory and select its gas face reconstruction.
+    pub fn from_conserved_integrals_with_split_translation_and_faces(
+        domain: Domain3,
+        sites: &[Generator3],
+        deformation: BTreeMap<CellId, Vec3>,
+        translation: Vec3,
+        model: Model3,
+        face: FaceReconstruction3,
+        initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<CellState3>,
+    ) -> Result<Self> {
+        Self::assemble_integrals(
+            domain,
+            sites,
+            (deformation, Some(translation)),
+            model,
+            CoupledMethods3 {
+                face,
+                ..SPLIT_TRANSLATED_METRIC
+            },
+            None,
+            initial,
+        )
     }
 
     /// Fit an independently prescribed cell-average field on the initial curl
@@ -606,33 +724,41 @@ impl PeriodicMhd3 {
         methods: CoupledMethods3,
         initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<(CellState3, Vec3)>,
     ) -> Result<Self> {
-        Self::assemble_catalog(domain, sites, velocity, model, methods, None, |epoch| {
-            let geometry = epoch.support.geometry();
-            let (mut state, target): (Vec<_>, Vec<_>) = (0..geometry.cells().len())
-                .map(|i| initial(geometry, geometry.cell_ref(i)?))
-                .collect::<Result<Vec<_>>>()?
-                .into_iter()
-                .unzip();
-            if target.iter().flatten().any(|b| !b.is_finite()) {
-                return Err("nonfinite initial cell-average magnetic target".into());
-            }
-            let mut field =
-                epoch.magnetic_field(model.mean_field, state.iter().map(|s| s.potential))?;
-            for _ in 0..2 {
-                let defect: Vec<_> = target
-                    .iter()
-                    .zip(&field)
-                    .map(|(&want, &actual)| sub(want, actual))
-                    .collect();
-                let (increment, _) = epoch.screen.correction(&defect, 1.)?;
-                for (cell, z) in state.iter_mut().zip(increment) {
-                    cell.potential = add(cell.potential, z);
+        Self::assemble_catalog(
+            domain,
+            sites,
+            (velocity, None),
+            model,
+            methods,
+            None,
+            |epoch| {
+                let geometry = epoch.support.geometry();
+                let (mut state, target): (Vec<_>, Vec<_>) = (0..geometry.cells().len())
+                    .map(|i| initial(geometry, geometry.cell_ref(i)?))
+                    .collect::<Result<Vec<_>>>()?
+                    .into_iter()
+                    .unzip();
+                if target.iter().flatten().any(|b| !b.is_finite()) {
+                    return Err("nonfinite initial cell-average magnetic target".into());
                 }
-                field =
+                let mut field =
                     epoch.magnetic_field(model.mean_field, state.iter().map(|s| s.potential))?;
-            }
-            Ok((state, field))
-        })
+                for _ in 0..2 {
+                    let defect: Vec<_> = target
+                        .iter()
+                        .zip(&field)
+                        .map(|(&want, &actual)| sub(want, actual))
+                        .collect();
+                    let (increment, _) = epoch.screen.correction(&defect, 1.)?;
+                    for (cell, z) in state.iter_mut().zip(increment) {
+                        cell.potential = add(cell.potential, z);
+                    }
+                    field = epoch
+                        .magnetic_field(model.mean_field, state.iter().map(|s| s.potential))?;
+                }
+                Ok((state, field))
+            },
+        )
     }
 
     /// Sample the material and potential on the same tessellation used by the
@@ -648,7 +774,7 @@ impl PeriodicMhd3 {
         Self::assemble_catalog(
             domain,
             sites,
-            velocity,
+            (velocity, None),
             model,
             CoupledMethods3::default(),
             None,
@@ -690,7 +816,7 @@ impl PeriodicMhd3 {
         Self::assemble_integrals(
             domain,
             sites,
-            velocity,
+            (velocity, None),
             model,
             methods,
             saved,
@@ -701,13 +827,13 @@ impl PeriodicMhd3 {
     fn assemble_integrals(
         domain: Domain3,
         sites: &[Generator3],
-        velocity: BTreeMap<CellId, Vec3>,
+        motion: (BTreeMap<CellId, Vec3>, Option<Vec3>),
         model: Model3,
         methods: CoupledMethods3,
         saved: Option<Continuation>,
         initial: impl Fn(&ValidatedGeometry3, CellRef3) -> Result<CellState3>,
     ) -> Result<Self> {
-        Self::assemble_catalog(domain, sites, velocity, model, methods, saved, |epoch| {
+        Self::assemble_catalog(domain, sites, motion, model, methods, saved, |epoch| {
             let geometry = epoch.support.geometry();
             let state = (0..geometry.cells().len())
                 .map(|i| initial(geometry, geometry.cell_ref(i)?))
@@ -721,7 +847,7 @@ impl PeriodicMhd3 {
     fn assemble_catalog(
         domain: Domain3,
         sites: &[Generator3],
-        velocity: BTreeMap<CellId, Vec3>,
+        motion: (BTreeMap<CellId, Vec3>, Option<Vec3>),
         model: Model3,
         methods: CoupledMethods3,
         saved: Option<Continuation>,
@@ -738,7 +864,14 @@ impl PeriodicMhd3 {
         {
             return Err("periodic geometry and finite frame/mean are required".into());
         }
-        let epoch = Arc::new(Epoch::new(domain, sites, &velocity, methods)?);
+        let (velocity, translation) = motion;
+        let epoch = Arc::new(Epoch::new_with_translation(
+            domain,
+            sites,
+            &velocity,
+            methods,
+            translation,
+        )?);
         let (state, field) = initial(&epoch)?;
         Self::finish_assembly(epoch, velocity, model, methods, saved, state, field)
     }
@@ -836,6 +969,11 @@ impl PeriodicMhd3 {
     pub fn magnetic_reconstruction(&self) -> MagneticReconstruction3 {
         self.methods.magnetic
     }
+
+    pub fn prescribed_translation(&self) -> Option<Vec3> {
+        self.epoch.translation
+    }
+
     pub fn face_reconstruction(&self) -> FaceReconstruction3 {
         self.methods.face
     }
@@ -964,7 +1102,16 @@ impl PeriodicMhd3 {
         let gradient = parallel::map(a.len(), |i| stage::gradients(&op.fits[i], &a))
             .into_iter()
             .collect::<Result<Vec<_>>>()?;
-        let limited = parallel::map(a.len(), |i| stage::limited(mesh, i, &a, &gradient, true));
+        let limited = parallel::map(a.len(), |i| {
+            stage::limited_on_faces(
+                mesh,
+                i,
+                &a,
+                &gradient,
+                true,
+                epoch.potential_limiter_faces(),
+            )
+        });
         let mut observations = Vec::new();
         for (i, c) in mesh.cells().iter().enumerate() {
             let centroid_velocity = rates.cell(geometry.cell_ref(i)?)?.centroid_velocity;
@@ -1173,6 +1320,9 @@ impl PeriodicMhd3 {
     /// Certify the general affine path before any new stage uses its geometry.
     /// The separable and translation paths already have a direct certificate.
     fn check_smooth_interval(&self, dt: f64, path_image_budget: Option<usize>) -> Result<bool> {
+        if self.epoch.translation.is_some() {
+            return Err("split translation requires the certified event trajectory".into());
+        }
         let g = self.geometry();
         let max_planes = match (smooth_path(g, &self.velocity, dt), path_image_budget) {
             (Ok(()), _) => return Ok(false),
@@ -1242,7 +1392,7 @@ impl PeriodicMhd3 {
         };
         observe(StepPhase::Tessellation);
         let rebuilt = if let Some(support) = support {
-            let end = Epoch::from_support(support, &self.velocity, self.methods)?;
+            let end = Epoch::from_support(support, &self.velocity, self.methods, None)?;
             self.check_smooth_epoch(&end, indexed)?;
             Some(Arc::new(end))
         } else {
@@ -1277,20 +1427,21 @@ impl PeriodicMhd3 {
             gauge_offset: self.gauge_offset,
             initial_totals: self.initial_totals,
         };
-        Self::assemble(
+        Self::assemble_integrals(
             original.domain(),
             sites,
-            velocity,
+            (velocity, self.epoch.translation),
             self.model,
             self.methods,
-            |c| {
+            Some(saved),
+            |geometry, owner| {
+                let c = geometry.cell(owner)?;
                 let i = original
                     .cells()
                     .binary_search_by_key(&c.generator.id, |v| v.generator.id)
                     .map_err(|_| "event branch lost its original owner")?;
                 Ok(self.state[i])
             },
-            Some(saved),
         )
     }
 

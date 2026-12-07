@@ -1,0 +1,152 @@
+{
+  "coarse_comparator": {
+    "centered_comparator_passed": false,
+    "final_relative_B_L1": 4.51442489703186e-17,
+    "final_relative_B_max": 1.9229626863835638e-16,
+    "maximum_cleaning_scalar": 0.005287309426676841,
+    "normalized_modal_errors": [
+      0.02938740349807861,
+      0.08012542236198954
+    ]
+  },
+  "corrected_errors": {
+    "normalized_A_error": 5.20740757162067e-16,
+    "normalized_phi_error": 4.944856577691647e-16
+  },
+  "corrected_reference": {
+    "a": 0.014947697004949556,
+    "intervals": 32,
+    "offsets": [
+      [
+        -2,
+        0,
+        0
+      ],
+      [
+        -1,
+        -1,
+        0
+      ],
+      [
+        -1,
+        0,
+        -1
+      ],
+      [
+        -1,
+        0,
+        0
+      ],
+      [
+        -1,
+        0,
+        1
+      ],
+      [
+        -1,
+        1,
+        0
+      ],
+      [
+        0,
+        -2,
+        0
+      ],
+      [
+        0,
+        -1,
+        -1
+      ],
+      [
+        0,
+        -1,
+        0
+      ],
+      [
+        0,
+        -1,
+        1
+      ],
+      [
+        0,
+        0,
+        -2
+      ],
+      [
+        0,
+        0,
+        -1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        -1
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        -1,
+        0
+      ],
+      [
+        1,
+        0,
+        -1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        2,
+        0,
+        0
+      ]
+    ],
+    "phi": -0.005722942483967459,
+    "wave_number": 7.420575474010507,
+    "weighted_gradient_denominator": 11.65685424949238,
+    "weighted_gradient_numerator": 6.242640687119285
+  },
+  "original_archive": {
+    "bytes": 4278780,
+    "sha256": "c14a5da9d7cc5a3cd52bbf38c83d1dba31ada35ea1423a6359b23374d497a319"
+  },
+  "passed": true,
+  "schema": "m2c-gauge-cubic-quadratic-symbol-audit-v1"
+}

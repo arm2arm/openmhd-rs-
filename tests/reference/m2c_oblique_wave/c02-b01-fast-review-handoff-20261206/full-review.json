@@ -1,0 +1,28 @@
+{
+  "archived_job": "879",
+  "candidate": {
+    "bytes": 11087,
+    "sha256": "364a06a444dd668021ee5a64fd8f9fcccd72d69069dfaf8127a565cfc34ee5ac"
+  },
+  "cells": 132096,
+  "checkpoint_reader": {
+    "bytes": 27425,
+    "sha256": "d27fc5a67d8e5119110c961fab5a58fcf626c5a84f2ceeec6f5bf086a7fd9002"
+  },
+  "cpu_seconds": 7091.1003,
+  "intervals": 257,
+  "job": "1146",
+  "layout": {
+    "bytes": 2013,
+    "sha256": "f68eaf3bbb1018a94ded801180acd4d0ef8bd43e117a548f5c82ce1364f03b00"
+  },
+  "matched": true,
+  "native_executed": false,
+  "scientific": {
+    "bytes": 1032135,
+    "sha256": "f3bdebfcbe27a24c4b79a8a138720ac4a87e43bc90d7f946f161e5ad1d2f6402"
+  },
+  "snapshots": 258,
+  "wall_seconds": 920.1673640189983,
+  "workers": 12
+}

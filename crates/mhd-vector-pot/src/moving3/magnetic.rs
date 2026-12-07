@@ -23,6 +23,7 @@ impl MagneticStage {
         support: &SupportedGeometry3,
         velocity: &BTreeMap<CellId, Vec3>,
         method: MagneticReconstruction3,
+        translation: Option<Vec3>,
     ) -> Result<(Self, Option<Self>)> {
         if method == MagneticReconstruction3::PeriodicMetricCubic {
             return Self::build_cubic(support, velocity);
@@ -30,6 +31,10 @@ impl MagneticStage {
         let metric = method == MagneticReconstruction3::PeriodicMetric;
         match PrescribedPolygonRates3::build(support, velocity) {
             Ok(rates) => {
+                let rates = match translation {
+                    Some(shift) => rates.with_periodic_translation(support, shift)?,
+                    None => rates,
+                };
                 let op = if metric {
                     MovingSharedFaceCurl3::assemble_metric(support, &rates)?
                 } else {
@@ -51,6 +56,13 @@ impl MagneticStage {
                     let rates = PrescribedPolygonRates3::from_cartesian_departure(
                         support, velocity, &departure,
                     )?;
+                    let (rates, departure) = match translation {
+                        Some(shift) => (
+                            rates.with_periodic_translation(support, shift)?,
+                            departure.with_periodic_translation(support, shift)?,
+                        ),
+                        None => (rates, departure),
+                    };
                     let op = MovingSharedFaceCurl3::assemble_cartesian_departure(
                         support, &rates, &departure,
                     )?;

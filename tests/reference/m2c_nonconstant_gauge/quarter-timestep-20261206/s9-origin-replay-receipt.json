@@ -1,0 +1,172 @@
+{
+  "archive": {
+    "bytes": 5921,
+    "sha256": "61822894589f336ce1509363c5d2c021e26085888b23c435c8c44decb2df8e47"
+  },
+  "binary": "99ff626c1ae70fe2e50e0c786d45fece08db2f7039c21d46d60b3dbd6531203a",
+  "build": "999",
+  "exact_original_science": true,
+  "jobs": {
+    "comoving-n8-control": "1000",
+    "comoving-n8-gradient": "1001",
+    "deforming-n16-control": "1004",
+    "deforming-n16-gradient": "1005",
+    "deforming-n32-control": "1006",
+    "deforming-n32-gradient": "1007",
+    "deforming-n8-control": "1002",
+    "deforming-n8-gradient": "1003"
+  },
+  "maximum_absolute_residual": [
+    5.576864924722313e-17,
+    5.547049364978962e-17
+  ],
+  "maximum_fraction_of_roundoff_bound": [
+    0.05722477064210628,
+    0.05802752293555833
+  ],
+  "original": {
+    "bytes": 20690,
+    "sha256": "866904c2d2c1a1738450445dc1c26fe8cb4093f9c44be6a59a3ad7ca0d8bfcec"
+  },
+  "original_exact_frame_passed": false,
+  "receipts": {
+    "build/binary.sha256": {
+      "bytes": 194,
+      "sha256": "1bd2a5a0b7620f654fe3b8801598e88f61c760a0f1dabec4c6f8ca4faa8e253f"
+    },
+    "build/build.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "build/clippy.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "build/control.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "build/dispatch.json": {
+      "bytes": 436,
+      "sha256": "f4b7d34cb9725985e4930354a0191ff81c4cc2e7ac4a5fea13b82101077fbee5"
+    },
+    "build/format.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "build/inputs.sha256": {
+      "bytes": 683,
+      "sha256": "bcf9dd441cea7e149da4865ebe84468a845079d09c5e3c7fb32960aa93f08f2a"
+    },
+    "build/origin_controls.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "build/origin_controls.stderr": {
+      "bytes": 530,
+      "sha256": "fdc9a67eff878d83eeddfcb0a69ce4a19b612b79ed49a6b16a6899800252eca3"
+    },
+    "build/slurm-999.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/slurm-999.out": {
+      "bytes": 232,
+      "sha256": "a4a62023504505413d12566e727835bcf453c0e90a791efe4a1307f45a89c42b"
+    },
+    "campaign/cases/comoving-n8-control/native.json": {
+      "bytes": 756,
+      "sha256": "673e46bacc3c4f20adabe2104ce7aa387735c9bdf8292631f11cbb17a18f0793"
+    },
+    "campaign/cases/comoving-n8-control/verified.json": {
+      "bytes": 337,
+      "sha256": "91797cd50b188c8f777268b8a890ad95d395691e4b89b5c7e47486a87f15acc5"
+    },
+    "campaign/cases/comoving-n8-gradient/native.json": {
+      "bytes": 758,
+      "sha256": "8590c82a827f5a780aa9264e60bfaa691c615103597e0fc681c3cb6f55a1913a"
+    },
+    "campaign/cases/comoving-n8-gradient/verified.json": {
+      "bytes": 337,
+      "sha256": "83d44af980ed32b8946080a0a11cbeec902a085654b6ed9cbc934cb5663a6dd5"
+    },
+    "campaign/cases/deforming-n16-control/native.json": {
+      "bytes": 760,
+      "sha256": "e69256d7cd9a22734ee8faf46b25fa5e3cf4247292cd6e6722efc9dc3461b014"
+    },
+    "campaign/cases/deforming-n16-control/verified.json": {
+      "bytes": 337,
+      "sha256": "30e0c126a5e4a512fc43e6f2f1f94b8a0f8c902d443853f48efd8d47af777d5e"
+    },
+    "campaign/cases/deforming-n16-gradient/native.json": {
+      "bytes": 762,
+      "sha256": "2736de18cbb4b0f545f09101cca1611b2f830539519dc5056f36e3809de9015e"
+    },
+    "campaign/cases/deforming-n16-gradient/verified.json": {
+      "bytes": 407,
+      "sha256": "9d82259bae3cca32fa2acd4b0fb216c7b4fa27cf9e316565b43fb39ade155271"
+    },
+    "campaign/cases/deforming-n32-control/native.json": {
+      "bytes": 762,
+      "sha256": "6dfd42b6d87b550c00246582bcd192f6fef1ea68b9bfc48eec128974047c26f9"
+    },
+    "campaign/cases/deforming-n32-control/verified.json": {
+      "bytes": 338,
+      "sha256": "8c646acfa8d29a6c3d965ec16e2c8eeb491e61005cb37250b6fa9fe783f32ee3"
+    },
+    "campaign/cases/deforming-n32-gradient/native.json": {
+      "bytes": 764,
+      "sha256": "8c9154f690bb46929edd416705e8dbaf93815410b473d12831f256af706384b9"
+    },
+    "campaign/cases/deforming-n32-gradient/verified.json": {
+      "bytes": 407,
+      "sha256": "19f9210e3a3da7bcc5626db2d7757231bd1b3d869cc7ba857ab9420789364783"
+    },
+    "campaign/cases/deforming-n8-control/native.json": {
+      "bytes": 758,
+      "sha256": "bf185b1c59184b09708bf662030fe7d901277ab91c2d6ccbd6d1d836a28de355"
+    },
+    "campaign/cases/deforming-n8-control/verified.json": {
+      "bytes": 337,
+      "sha256": "e67e1fac550fe6f28c9330ffec1f77bb9cb05f5ff5d3833b23a606837eae914f"
+    },
+    "campaign/cases/deforming-n8-gradient/native.json": {
+      "bytes": 760,
+      "sha256": "c93562bc4eaf2b4da8d9760a38202acd4ebd65c76ba355115f11bc2700396a14"
+    },
+    "campaign/cases/deforming-n8-gradient/verified.json": {
+      "bytes": 406,
+      "sha256": "75b63e1e7fbf8dd0354983a266843f8c5e53ea39695c6c7562c577d174620025"
+    },
+    "campaign/dispatch.json": {
+      "bytes": 749,
+      "sha256": "6030afae7d22f16123fd42ec61c1ba7f9f1abd42e040e63a959ceb5edff5be02"
+    },
+    "campaign/inputs.sha256": {
+      "bytes": 842,
+      "sha256": "b88f9c8c765b311b4014c5637ce2b04d325afe76e9cf5797d31c9fdaf9335bdb"
+    },
+    "campaign/slurm-1008.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "campaign/slurm-1008.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "campaign/verification.json": {
+      "bytes": 10417,
+      "sha256": "ad5425ad3daacebe3796dd71f8ded31ffa5986d7496da270a9396b69f486e6be"
+    },
+    "campaign/verified-inputs.json": {
+      "bytes": 1262,
+      "sha256": "63de045eee669aa7eeb920d2942a4919c892802347fa8a4afc8561c35430b0b6"
+    }
+  },
+  "recorded_heun_steps": 512,
+  "recorded_origin_updates": 1024,
+  "reduction": "1008",
+  "schema": "m2c-nonconstant-gauge-s9-acquisition-v1",
+  "scope": "periodic product grids",
+  "whole_M2c": false
+}

@@ -1,0 +1,52 @@
+{
+  "backend": "Newton Rocky Linux 9",
+  "base": "27585f6f7e2b37dfcb59072eec831d392aa9b0e6",
+  "captured_outputs": {
+    "control.json": {
+      "bytes": 191,
+      "sha256": "ec084fc2ff58cb772bbb5893002e5b04b6480774fc09adb1a343a46a2d169cc9"
+    },
+    "review.json": {
+      "bytes": 6290,
+      "sha256": "b87701a98b07f6086d18ab7bc6825a880cec77e66d0ed4857331d35c11f0c81f"
+    },
+    "unit.log": {
+      "bytes": 1808,
+      "sha256": "0ff4ba8e5cf6bd4e2ca9674c67e7069360b865d99ad1d408f25273901170b07f"
+    }
+  },
+  "checks": {
+    "maximum_normalized_L1": 2.7137972678788962e-09,
+    "prefix_complete": false,
+    "prefix_passed": false,
+    "reducer_returncode": 1,
+    "verified_native_windows": 6,
+    "verified_original_comparisons": 4
+  },
+  "schema": "openmhd-c02-b01-slurm-reviewer-controls-v1",
+  "source_manifest": {
+    "bytes": 43231,
+    "sha256": "f70b128473ef777e17370fb36f5a48a830a3c147dbcc5fe9814d059b6a1422d0"
+  },
+  "tested_source": {
+    "benchmarks/m2/alfven/review_b01_period.py": {
+      "bytes": 7725,
+      "sha256": "07187f065a8f59efc01506a008ea581aa6d59cd6622732424b7a97c9872976e2"
+    },
+    "benchmarks/m2/alfven/review_boost.py": {
+      "bytes": 10668,
+      "sha256": "bfe196a5f6036194f89f02dbdd9fe739e337ed8f7f41dc131261840b2e35e59c"
+    },
+    "benchmarks/m2/alfven/test_boost_pair.py": {
+      "bytes": 6894,
+      "sha256": "4aea9d7eb90e1fe0b0079dbfadbf29d8d0b467d791041aec19da5b417505b168"
+    },
+    "benchmarks/m2/alfven/test_review_b01_period.py": {
+      "bytes": 7548,
+      "sha256": "f8c0a93eeef9a87ab7b5d88e422fee7121e12cbdc1949cba2972b6dcc4d1372e"
+    }
+  },
+  "tests": 16,
+  "whole_B01": false,
+  "whole_C02": false
+}

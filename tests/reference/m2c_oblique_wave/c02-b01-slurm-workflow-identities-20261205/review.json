@@ -1,0 +1,156 @@
+{
+  "binary": "d464d6a0f027797714848ded2f3a219fb8f7b5d22650b02c126a6c859b9dbeee",
+  "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+  "complete": false,
+  "manifest_sha256": "4394648b6fdef00945c3ffce975cb679f421a0e3e052133bdab180332d12167a",
+  "maximum_geometry": 1.2212453272763092e-15,
+  "maximum_normalized_L1": 2.7137972678788962e-09,
+  "maximum_scaled_mean_difference": 0.0,
+  "native_windows": 6,
+  "pair_comparisons": 4,
+  "passed": false,
+  "schema": "m2c-b01-resolved-face-deforming-period-v1",
+  "source": "39e1acbc1e2c088f195da9d1b433db9db211f8d4",
+  "waves": {
+    "standing": {
+      "last_time": 0.0020879784524408156,
+      "windows": [
+        {
+          "comparisons": [
+            {
+              "boost": [
+                2.0,
+                -1.0,
+                0.5
+              ],
+              "maximum_geometry": 1.2212453272763092e-15,
+              "maximum_normalized_L1": 2.7137972678788962e-09,
+              "maximum_scaled_mean_difference": 0.0,
+              "passed": true
+            },
+            {
+              "boost": [
+                10.0,
+                7.0,
+                -3.0
+              ],
+              "maximum_geometry": 8.88178419837317e-16,
+              "maximum_normalized_L1": 2.337030914702356e-09,
+              "maximum_scaled_mean_difference": 0.0,
+              "passed": true
+            }
+          ],
+          "end": 0.0020879784524408156,
+          "frames": [
+            {
+              "boost": 0,
+              "checkpoint_sha256": "3e0ae635af0be31113feadb03dd3b80b23eeed2e676906df8611c0d6c73a29f0",
+              "end": 0.0020879784524408156,
+              "intervals": 256,
+              "raw_sha256": "537e2b2056187a9ca4132eae37a26b777b1e7d0c0a54ec8940424bf068139930",
+              "review_sha256": "d75c1d448a6d83858d63f785eca0c07f3db8a15188e11772949365039edfdc45",
+              "snapshot_sha256": "0b78f91d774e9ee219788d5fdb864864166b69d34e5275b9b88acc596a818fdf",
+              "start": 0.0,
+              "workflow": "ba1d62ce-72bc-46dc-8c40-14fc7642e597"
+            },
+            {
+              "boost": 1,
+              "checkpoint_sha256": "b573041075c46fed35733db184d4d64cf5cc8dc75cfdde30c9db942bd12e0525",
+              "end": 0.0020879784524408156,
+              "intervals": 256,
+              "raw_sha256": "de16d9d133dedb59308153d6922f767401a366e38467a5101949c8acb963b188",
+              "review_sha256": "120b7c75c28552c3236654a83facbaa643741ed2b9898c190d8b6ef4a00a3d55",
+              "snapshot_sha256": "f1fbe6511e401589539deeb20ff7b852a7a253b9270ef0f91ed844f1e669c6c2",
+              "start": 0.0,
+              "workflow": "eb11b97d-2019-4505-8cfa-f0af0ba4c242"
+            },
+            {
+              "boost": 2,
+              "checkpoint_sha256": "5ff88a4183b9e1a4108d2fcece4bb2e958acba67e48e293e4e66289bf8356794",
+              "end": 0.0020879784524408156,
+              "intervals": 256,
+              "raw_sha256": "bc2754509e1ca192479c3e0ddaf09d233069d9d076ed355b769ed51e32b812ef",
+              "review_sha256": "3d6a14accfb895e595f5b428f0b54ac6786366940a2df09fa4b262eb79a08779",
+              "snapshot_sha256": "605663ad06f3d1194d9a1d1d88d7b0f989a5f90a429d3ec094f0abd52528feb1",
+              "start": 0.0,
+              "workflow": "b630953d-4264-44dc-90dc-15c688b5cfa6"
+            }
+          ],
+          "start": 0.0,
+          "window": 1
+        }
+      ]
+    },
+    "travelling": {
+      "last_time": 0.0020879784524408156,
+      "windows": [
+        {
+          "comparisons": [
+            {
+              "boost": [
+                2.0,
+                -1.0,
+                0.5
+              ],
+              "maximum_geometry": 1.2212453272763092e-15,
+              "maximum_normalized_L1": 1.8747651311666858e-10,
+              "maximum_scaled_mean_difference": 0.0,
+              "passed": true
+            },
+            {
+              "boost": [
+                10.0,
+                7.0,
+                -3.0
+              ],
+              "maximum_geometry": 8.88178419837317e-16,
+              "maximum_normalized_L1": 1.770989771424032e-10,
+              "maximum_scaled_mean_difference": 0.0,
+              "passed": true
+            }
+          ],
+          "end": 0.0020879784524408156,
+          "frames": [
+            {
+              "boost": 0,
+              "checkpoint_sha256": "e09146edb59f4337e4f12c2f7171b50870d389d003f3e5f3783c85d6980f2a1b",
+              "end": 0.0020879784524408156,
+              "intervals": 256,
+              "raw_sha256": "ffe044df08aeaee11a237edf014884143f400d350637afdc49de9145310a907f",
+              "review_sha256": "3c3298502f721457217167f7faca9e247ae842cb1fc99d0ddf77dfcca5e6935d",
+              "snapshot_sha256": "9d1a0782be98de2c204b019d0309e1e575633b63de281448456469e8fa72136e",
+              "start": 0.0,
+              "workflow": "1b6bcb89-58fc-4109-b0b4-da00de22b986"
+            },
+            {
+              "boost": 1,
+              "checkpoint_sha256": "0a6d66d5410de287b76467119f6e2c556409bc3f369bd8ba7063594405d509a7",
+              "end": 0.0020879784524408156,
+              "intervals": 256,
+              "raw_sha256": "c7820886cfa913ae29ef615fb57d0153bfaf90436b414f2023588c6c531562d6",
+              "review_sha256": "9c32ec04ca9fce10b46726532b73d31db47186f6880b49c0903d6012f2ede730",
+              "snapshot_sha256": "af315420e1f91cbc32b4bc0f28898bbc09ce2849319af931769afdac215d1066",
+              "start": 0.0,
+              "workflow": "d57c920e-a0e1-4297-adc1-798d911ce901"
+            },
+            {
+              "boost": 2,
+              "checkpoint_sha256": "ee58c9990e7e365cf4907ed38df16277c563219e31863d35c29580b86eccb0f9",
+              "end": 0.0020879784524408156,
+              "intervals": 256,
+              "raw_sha256": "ca13710aebd5180b6b8c927cdb505f6de8d5b6dfc016b7b96c00d6035c585beb",
+              "review_sha256": "ee9c362eabbdad8036baec10b18e308f024da34dbe1a5b929b95ef5796425305",
+              "snapshot_sha256": "65da40e84198afeea64f248270440fc17b8d66514243881bc8a0bddda97a9da6",
+              "start": 0.0,
+              "workflow": "2b07587c-a478-418b-b1b3-2efe45a10490"
+            }
+          ],
+          "start": 0.0,
+          "window": 1
+        }
+      ]
+    }
+  },
+  "whole_B01": false,
+  "whole_C02": false
+}

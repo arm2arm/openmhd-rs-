@@ -1,0 +1,384 @@
+{
+  "added_heun_stages": 3084,
+  "archive": {
+    "bytes": 34390,
+    "sha256": "3a0592c1dc2c7673a4c0e2988a4798810d254e05e713f661bbf6eb60f3c27ecf"
+  },
+  "full_period": false,
+  "greatest_added_gauge_roundoff": 1.0038514400607254e-14,
+  "greatest_added_mean_drift": 5.050364062568053e-15,
+  "members": {
+    "continuation.json": {
+      "bytes": 9783,
+      "sha256": "2c6e043b18ffdc0d56e6f7cc24871aa4268c54cb792f4bae1d259aa33c5b1a03"
+    },
+    "dispatch.json": {
+      "bytes": 1340,
+      "sha256": "5553934dfa861a0c16b54d5d7fa9314fb2efa4b4d7480046b27b5e83d4f12b94"
+    },
+    "extend.py": {
+      "bytes": 6328,
+      "sha256": "c74c3336a823150e7c6123beda7b5c65303af87c0f356d5a3495085d55785acc"
+    },
+    "gauge.sbatch": {
+      "bytes": 495,
+      "sha256": "5c4cb4a50cd1a88a22139089852d6e1c0339bd8de1c346bedb192ef30ab034fe"
+    },
+    "inputs.sha256": {
+      "bytes": 496,
+      "sha256": "0fec5d156b0cb3d3a1155ac89bfd3e3198ba4631d6049302f820a8062d872985"
+    },
+    "plan.sha256": {
+      "bytes": 528,
+      "sha256": "331cd11b80a9596816a07c06ec70ca4362f753dc28caee56c8f2e7207502eae8"
+    },
+    "prefix.json": {
+      "bytes": 11923,
+      "sha256": "28f547c4a1f649413040b5725b6766c671b81b124842185900c0dba55505a94f"
+    },
+    "recovery_support.py": {
+      "bytes": 5417,
+      "sha256": "50872de59a96031690647931c4fb61f8c1e03eb6a4aeb38fc49c4fc8fb6441a6"
+    },
+    "review_checkpoint_gauge.py": {
+      "bytes": 10919,
+      "sha256": "5e45b82290c721b1f108f4cf88f4782914d6ff04a67d07a42ace43e62f492cb9"
+    },
+    "standing-0/outputs.sha256": {
+      "bytes": 78,
+      "sha256": "8aa820271db39bd211b677a7b6eae62454b7e6747f18285feedb21878b42b9fd"
+    },
+    "standing-0/plan.json": {
+      "bytes": 2726,
+      "sha256": "263a7de289e3f765996d1ac28fafcab26fbb24b9d1b828422818030374d8b761"
+    },
+    "standing-0/review.json": {
+      "bytes": 12575,
+      "sha256": "a89a3cac2d67857c6c305458476a584c22313be9352e72399da16e4a5220b1f7"
+    },
+    "standing-1/outputs.sha256": {
+      "bytes": 78,
+      "sha256": "8f8a1f8c58579d0186bbcaef2e0f1d0583fb486eb6ada3495f6fe9327992e3d4"
+    },
+    "standing-1/plan.json": {
+      "bytes": 2726,
+      "sha256": "d774873811b9b2031a02ada1dcda4eb8797bf0460b32aee990ba7da020c3e4ba"
+    },
+    "standing-1/review.json": {
+      "bytes": 14308,
+      "sha256": "90d4994b75aa79f83fb21c6f20009af3ceeb2fb50f99b0656d573e7f656168f6"
+    },
+    "standing-2/outputs.sha256": {
+      "bytes": 78,
+      "sha256": "6ae693f0ccec82be7f5582e4202cb003a4b9bd5697e1cfb1e5af925f0f1b38cb"
+    },
+    "standing-2/plan.json": {
+      "bytes": 2726,
+      "sha256": "2f5f2fadf613f4b936df914aa90f4ca05f64e3c0ff8d6392a5ff61840d0ea679"
+    },
+    "standing-2/review.json": {
+      "bytes": 14205,
+      "sha256": "31083386b32a0683ad388d233c24124adc9d57db988c860ddf6bb875be7a6ed8"
+    },
+    "travelling-0/outputs.sha256": {
+      "bytes": 78,
+      "sha256": "7f58ac007eb5898c273ff9dffcf39b55f1149cd742efa80a1523f334cd5f8c55"
+    },
+    "travelling-0/plan.json": {
+      "bytes": 2734,
+      "sha256": "b0fe662badbfaa983b1df9763196a09cab14eb112a5949f8a8110f2a1c557879"
+    },
+    "travelling-0/review.json": {
+      "bytes": 12532,
+      "sha256": "b74b937a33f63557fc25730ae61eebd09036c1e0c7c041a3efe5173a15cada9c"
+    },
+    "travelling-1/outputs.sha256": {
+      "bytes": 78,
+      "sha256": "614c76b93cba63ae48210ba6bbbef167771faaac25653fa38ae6e7011ff3dba4"
+    },
+    "travelling-1/plan.json": {
+      "bytes": 2734,
+      "sha256": "ce17c9598bbb09415bde0546a98d4ab6258aab421fbd9056aa4dbef6b79da4b4"
+    },
+    "travelling-1/review.json": {
+      "bytes": 14257,
+      "sha256": "4f25752360d2cc51d896e266751a85f8f5bff966ea031f53ce50bd67a6fcadeb"
+    },
+    "travelling-2/outputs.sha256": {
+      "bytes": 78,
+      "sha256": "9596e4fbee9b75bf4c8661f22e079c70c03d17647fd32a9175396dcf86c3eb9d"
+    },
+    "travelling-2/plan.json": {
+      "bytes": 2741,
+      "sha256": "866e0901939d078dcba39bced353eb1a4aa566cd6f34468e42c3e54d3b900c73"
+    },
+    "travelling-2/review.json": {
+      "bytes": 14165,
+      "sha256": "a22556243b3ce995d18c5291451403488659df568fe8fe16c93b0cb0b481b70f"
+    }
+  },
+  "newly_replayed_windows_per_frame": 1,
+  "passed": true,
+  "records": {
+    "standing-0": {
+      "added_window": {
+        "absolute_offset_roundoff": 0.0,
+        "accepted_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_steps": 257,
+        "checkpoint": {
+          "bytes": 82500,
+          "sha256": "c6e5c0d7952673753f877300a44ebfc52e119a1a17b36c2898ade398e6233edb"
+        },
+        "end": 0.02923169833417141,
+        "entering_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "faces_born": 174,
+        "job": "1213",
+        "max_stage_normalized_mean_drift": 4.96629713173462e-15,
+        "native_sha256": "f34721373cd29937c4ea52c622f0a4e5569446a236a3d326d9dc4e9044ae12f1",
+        "review": {
+          "bytes": 1034063,
+          "sha256": "35a7dae37f66fc39bf8bedc7d95db8fd782c74746bc8e2ec2bedafc4802d09b9"
+        },
+        "window": 14
+      },
+      "report": {
+        "bytes": 12575,
+        "sha256": "a89a3cac2d67857c6c305458476a584c22313be9352e72399da16e4a5220b1f7"
+      },
+      "review_job": "1246",
+      "terminal": {
+        "ExitCode": "0:0",
+        "JobId": "1246",
+        "JobState": "COMPLETED",
+        "NodeList": "nnew001",
+        "NumCPUs": "1",
+        "RunTime": "00:00:10"
+      }
+    },
+    "standing-1": {
+      "added_window": {
+        "absolute_offset_roundoff": 2.3616507548116503e-15,
+        "accepted_offset": [
+          -0.031250000000002366,
+          -0.042968749999998175,
+          0.03906250000000166
+        ],
+        "accepted_steps": 257,
+        "checkpoint": {
+          "bytes": 82500,
+          "sha256": "abbfdaee98107f07fd991725d60eb8b1fbd3b21759fad50ef540c29ec868bb63"
+        },
+        "end": 0.02923169833417141,
+        "entering_offset": [
+          -0.02901785714285913,
+          -0.039899553571427,
+          0.03627232142857283
+        ],
+        "faces_born": 1939,
+        "job": "1214",
+        "max_stage_normalized_mean_drift": 4.099364284680093e-15,
+        "native_sha256": "bb917a57feb72434c3cdf971f3b09078f33c556557899da6ddead167b33a4c2e",
+        "review": {
+          "bytes": 1034033,
+          "sha256": "4a81583d00d4c84f6398ce69b8adb087d5d8d7bc9338ad1e430cbc58e3c2d80d"
+        },
+        "window": 14
+      },
+      "report": {
+        "bytes": 14308,
+        "sha256": "90d4994b75aa79f83fb21c6f20009af3ceeb2fb50f99b0656d573e7f656168f6"
+      },
+      "review_job": "1247",
+      "terminal": {
+        "ExitCode": "0:0",
+        "JobId": "1247",
+        "JobState": "COMPLETED",
+        "NodeList": "nnew001",
+        "NumCPUs": "1",
+        "RunTime": "00:00:11"
+      }
+    },
+    "standing-2": {
+      "added_window": {
+        "absolute_offset_roundoff": 1.0038514400607254e-14,
+        "accepted_offset": [
+          0.2109375000000086,
+          -0.25781250000001005,
+          0.10156250000000255
+        ],
+        "accepted_steps": 257,
+        "checkpoint": {
+          "bytes": 82500,
+          "sha256": "11a3815514e3f0b20caa6010b2fb2277999d32b2d9928f4af0aae2b9956f4bea"
+        },
+        "end": 0.02923169833417141,
+        "entering_offset": [
+          0.1958705357142933,
+          -0.23939732142857945,
+          0.09430803571428725
+        ],
+        "faces_born": 1011,
+        "job": "1215",
+        "max_stage_normalized_mean_drift": 3.749927759289548e-15,
+        "native_sha256": "51e3ce6854e5ffb24392ca0a134c9e3098ac6f618f855162328624a7ead73144",
+        "review": {
+          "bytes": 1034176,
+          "sha256": "bee7a1ef5bb92ab64d34b9e8bdfde4f92053cce680fa909e1a8264623e15f624"
+        },
+        "window": 14
+      },
+      "report": {
+        "bytes": 14205,
+        "sha256": "31083386b32a0683ad388d233c24124adc9d57db988c860ddf6bb875be7a6ed8"
+      },
+      "review_job": "1248",
+      "terminal": {
+        "ExitCode": "0:0",
+        "JobId": "1248",
+        "JobState": "COMPLETED",
+        "NodeList": "nnew001",
+        "NumCPUs": "1",
+        "RunTime": "00:00:11"
+      }
+    },
+    "travelling-0": {
+      "added_window": {
+        "absolute_offset_roundoff": 0.0,
+        "accepted_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_steps": 257,
+        "checkpoint": {
+          "bytes": 82500,
+          "sha256": "54c2d842c1fc590883ff8bed6bc651faf14ec10b8503774397dffff6e4d94627"
+        },
+        "end": 0.02923169833417141,
+        "entering_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "faces_born": 174,
+        "job": "1206",
+        "max_stage_normalized_mean_drift": 5.050364062568053e-15,
+        "native_sha256": "7be9ebe7789efc3065c05c5aa6423b3d318c7885d3009e1233d99f0e60159504",
+        "review": {
+          "bytes": 1034240,
+          "sha256": "193639f7323898a621147ccafa70c4affc0ddc4bf6d57cb1b393612c2b73e671"
+        },
+        "window": 14
+      },
+      "report": {
+        "bytes": 12532,
+        "sha256": "b74b937a33f63557fc25730ae61eebd09036c1e0c7c041a3efe5173a15cada9c"
+      },
+      "review_job": "1249",
+      "terminal": {
+        "ExitCode": "0:0",
+        "JobId": "1249",
+        "JobState": "COMPLETED",
+        "NodeList": "nnew001",
+        "NumCPUs": "1",
+        "RunTime": "00:00:11"
+      }
+    },
+    "travelling-1": {
+      "added_window": {
+        "absolute_offset_roundoff": 2.363385478287627e-15,
+        "accepted_offset": [
+          -0.031250000000002366,
+          -0.042968749999998175,
+          0.03906250000000166
+        ],
+        "accepted_steps": 257,
+        "checkpoint": {
+          "bytes": 82500,
+          "sha256": "ef1a18736eca8b411b4b15d6e5d868f2f44b1088394ea33f482d069e95bbd9e9"
+        },
+        "end": 0.02923169833417141,
+        "entering_offset": [
+          -0.02901785714285913,
+          -0.039899553571427,
+          0.03627232142857283
+        ],
+        "faces_born": 1939,
+        "job": "1207",
+        "max_stage_normalized_mean_drift": 4.607130869475972e-15,
+        "native_sha256": "7c7cacfc7867a90fff23e6aa699e5fb6d9b5cbd073d69ee978ed557cb0d9c257",
+        "review": {
+          "bytes": 1034003,
+          "sha256": "78f744c8a8199e0284240ad8e5fe8dc31751333384c3a841e4c1955662a7921e"
+        },
+        "window": 14
+      },
+      "report": {
+        "bytes": 14257,
+        "sha256": "4f25752360d2cc51d896e266751a85f8f5bff966ea031f53ce50bd67a6fcadeb"
+      },
+      "review_job": "1250",
+      "terminal": {
+        "ExitCode": "0:0",
+        "JobId": "1250",
+        "JobState": "COMPLETED",
+        "NodeList": "nnew001",
+        "NumCPUs": "1",
+        "RunTime": "00:00:10"
+      }
+    },
+    "travelling-2": {
+      "added_window": {
+        "absolute_offset_roundoff": 1.002463661279944e-14,
+        "accepted_offset": [
+          0.2109375000000086,
+          -0.25781250000001005,
+          0.10156250000000255
+        ],
+        "accepted_steps": 257,
+        "checkpoint": {
+          "bytes": 82500,
+          "sha256": "a1fc6cb339250f581a7cebf4ccefd3cbe499fe81d0ec7350139f742dd09b598b"
+        },
+        "end": 0.02923169833417141,
+        "entering_offset": [
+          0.1958705357142933,
+          -0.23939732142857945,
+          0.09430803571428725
+        ],
+        "faces_born": 1011,
+        "job": "1208",
+        "max_stage_normalized_mean_drift": 4.1559099114824725e-15,
+        "native_sha256": "32521220a6a01de0ce927a687b57f343895012125d505328507a794cd8003c46",
+        "review": {
+          "bytes": 1034119,
+          "sha256": "2d1d7a738f3b64a1c77d18edefa19d32a41e94e8183c281b2a8bd44de80d9dc4"
+        },
+        "window": 14
+      },
+      "report": {
+        "bytes": 14165,
+        "sha256": "a22556243b3ce995d18c5291451403488659df568fe8fe16c93b0cb0b481b70f"
+      },
+      "review_job": "1251",
+      "terminal": {
+        "ExitCode": "0:0",
+        "JobId": "1251",
+        "JobState": "COMPLETED",
+        "NodeList": "nnew001",
+        "NumCPUs": "1",
+        "RunTime": "00:00:10"
+      }
+    }
+  },
+  "reused_windows_per_frame": 13,
+  "schema": "m2c-b01-rounded-gauge-incremental-w14-v1"
+}

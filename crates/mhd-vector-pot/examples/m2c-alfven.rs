@@ -7,10 +7,13 @@ use mhd_vector_pot::moving3::{
 };
 use mhd_vector_pot::operators3::{MovingSharedFaceCurl3, independent_divergence};
 use moving_mesh::three_d::{
-    CartesianDeparture3, DepartureSide3, FaceKey3, HalfSpaceOracle3, PrescribedPolygonRates3,
-    SupportedGeometry3, Vec3,
+    CartesianDeparture3, DepartureSide3, Domain3, FaceKey3, Generator3, HalfSpaceOracle3,
+    PrescribedPolygonRates3, SupportedGeometry3, Vec3,
     fit::FitOrder3,
-    kinetic::{clock::DyadicClock3, contact::topology::FaceTopologyLimits3},
+    kinetic::{
+        clock::DyadicClock3, contact::topology::FaceTopologyLimits3,
+        frozen_translated_periodic_cloud3,
+    },
     motion_io,
     operator_mesh::{CellId, OperatorMesh3},
 };
@@ -24,6 +27,11 @@ mod cubic_affine;
 
 const PATH_IMAGE_BUDGET: usize = 100_000;
 const METRIC_WINDOW_CHECKPOINT: &str = "m2c-oblique-metric-window-v1";
+const SPLIT_METRIC_WINDOW_CHECKPOINT: &str = "m2c-oblique-metric-split-boost-window-v1";
+const RESOLVED_FACE_METRIC_WINDOW_CHECKPOINT: &str =
+    "m2c-oblique-metric-split-resolved-face-window-v1";
+const RESOLVED_LIMITERS_METRIC_WINDOW_CHECKPOINT: &str =
+    "m2c-oblique-metric-split-resolved-limiters-window-v1";
 const RESIDUAL_SEGMENT_CHECKPOINT: &str = "m2c-oblique-residual-segment-v1";
 const MESH_SCALED_SEGMENT_CHECKPOINT: &str = "m2c-oblique-mesh-scaled-residual-segment-v1";
 const PROJECTED_INITIAL_CHECKPOINT: &str = "m2c-oblique-projected-initial-segment-v1";
@@ -145,11 +153,23 @@ enum Selection<'a> {
     EventClock(u32),
     GeometryClock(u32),
     GeometryDeparture,
+    GeometrySplitBoostClock {
+        cap: u32,
+        translation: Vec3,
+    },
+    GeometrySplitBoost {
+        elapsed: f64,
+        translation: Vec3,
+    },
     MetricEvent(u32, u8, bool, MagneticReconstruction3),
+    MetricSplitBoostStep(u32, u8, Vec3, FaceReconstruction3),
     CubicAffine(cubic_affine::AffineCase),
     MetricCheckpoint {
         cap: u32,
         level: u8,
+        boost: Vec3,
+        split: bool,
+        face: FaceReconstruction3,
         from: Option<&'a str>,
         output: &'a str,
     },
@@ -230,9 +250,11 @@ impl<'a> ResidualSegment<'a> {
 
 struct WindowCheckpoint<'a> {
     case: [u8; 32],
+    domain: &'static str,
     from: Option<[u8; 32]>,
     output: &'a str,
     window: u64,
+    boost: Vec3,
 }
 
 fn checkpoint_identity(profile: &str, wave: ObliqueWave3, cap: u32, catalog: &str) -> [u8; 32] {
@@ -244,25 +266,42 @@ fn checkpoint_identity(profile: &str, wave: ObliqueWave3, cap: u32, catalog: &st
     ])
 }
 
-fn restore_window(state: &[u8], case: &[u8; 32]) -> Result<(PeriodicMhd3, u64)> {
+fn restore_window(
+    state: &[u8],
+    case: &[u8; 32],
+    tag: &str,
+    translation: Option<Vec3>,
+) -> Result<(PeriodicMhd3, u64)> {
     let (sim, metadata) = PeriodicMhd3::from_checkpoint(state)?;
     let mut r = mhd_io::Decoder::new(&metadata);
-    if r.string()? != METRIC_WINDOW_CHECKPOINT || r.bytes()? != case {
+    if r.string()? != tag || r.bytes()? != case {
         return Err("checkpoint belongs to a different metric wave case".into());
     }
     let window = r.u64()?;
     let level = r.u64()?;
     let time = r.float()?;
     r.finish()?;
+    let (parent_level, face) = match tag {
+        RESOLVED_FACE_METRIC_WINDOW_CHECKPOINT => {
+            (8, FaceReconstruction3::LimitedLinearResolvedFaces)
+        }
+        RESOLVED_LIMITERS_METRIC_WINDOW_CHECKPOINT => {
+            (8, FaceReconstruction3::LimitedLinearResolvedLimiters)
+        }
+        _ => (10, FaceReconstruction3::LimitedLinear),
+    };
     if window == 0
-        || level != 10
+        || level != parent_level
         || !(0. < time && time < ObliqueWave3::end_time())
         || sim.time().to_bits() != time.to_bits()
         || sim.magnetic_reconstruction() != MagneticReconstruction3::PeriodicMetric
-        || sim.face_reconstruction() != FaceReconstruction3::LimitedLinear
+        || sim.face_reconstruction() != face
+        || sim.induction_correction() != InductionCorrection3::Screened
         || sim.induction_transport() != InductionTransport3::LinearUpwind
+        || sim.prescribed_translation().map(|v| v.map(f64::to_bits))
+            != translation.map(|v| v.map(f64::to_bits))
     {
-        return Err("checkpoint is not a complete finest metric window before the end time".into());
+        return Err("checkpoint is not a complete metric window at the required parent level before the end time".into());
     }
     let next = window
         .checked_add(1)
@@ -416,6 +455,12 @@ fn induction_rates(
             baseline = sim.induction_rate_diagnostics()?;
             let schema = match sim.face_reconstruction() {
                 FaceReconstruction3::LimitedLinear => "m2c-oblique-induction-rates-v1",
+                FaceReconstruction3::LimitedLinearResolvedFaces => {
+                    "m2c-oblique-induction-resolved-face-rates-v1"
+                }
+                FaceReconstruction3::LimitedLinearResolvedLimiters => {
+                    "m2c-oblique-induction-resolved-limiters-rates-v1"
+                }
                 FaceReconstruction3::QuadraticCellAverages => {
                     "m2c-oblique-induction-quadratic-cell-averages-v1"
                 }
@@ -553,12 +598,15 @@ fn event_clock(
     owners: usize,
     cap_count: u32,
     cfl: Option<f64>,
+    translation: Option<Vec3>,
     plan: impl FnOnce(DyadicClock3, CertifiedEventLimits3) -> Result<CertifiedEventPlan3>,
 ) -> Result<()> {
     let cap = ObliqueWave3::end_time() / f64::from(cap_count);
     let duration = cfl.map_or(cap, |bound| cap.min(bound));
     let clock = DyadicClock3::new(0., duration, 1.)?;
-    let schema = if cfl.is_some() {
+    let schema = if translation.is_some() {
+        "m2c-oblique-indexed-split-boost-clock-v1"
+    } else if cfl.is_some() {
         "m2c-oblique-indexed-event-clock-v1"
     } else {
         "m2c-oblique-indexed-geometry-clock-v1"
@@ -568,6 +616,10 @@ fn event_clock(
         "{schema} {wave:?} {owners} {} {cap_count}",
         moving_mesh::parallel::team_size()
     )?;
+    if let Some(shift) = translation {
+        write!(out, "SPLIT_TRANSLATION")?;
+        words(out, shift)?;
+    }
     write!(out, "CLOCK {} {}", clock.fraction_bits(), clock.ticks())?;
     words(
         out,
@@ -577,6 +629,9 @@ fn event_clock(
     )?;
     out.flush()?;
     let plan = plan(clock, EVENT_LIMITS)?;
+    if plan.translation() != translation {
+        return Err("event plan translation differs from the selected clock".into());
+    }
     record_event_plan(out, &plan)
 }
 
@@ -625,6 +680,7 @@ fn metric_event(
     full_window: bool,
     checkpoint: Option<WindowCheckpoint<'_>>,
 ) -> Result<()> {
+    let translation = sim.prescribed_translation();
     let cfl = sim.timestep_limit();
     let cap = ObliqueWave3::end_time() / f64::from(cap_count);
     let limit = cap.min(cfl);
@@ -640,6 +696,23 @@ fn metric_event(
         } else {
             "m2c-oblique-shared-face-cubic-event-step-v1"
         }
+    } else if translation.is_some() {
+        match (sim.face_reconstruction(), checkpoint.is_some()) {
+            (FaceReconstruction3::LimitedLinearResolvedLimiters, true) => {
+                "m2c-oblique-metric-split-resolved-limiters-checkpoint-v1"
+            }
+            (FaceReconstruction3::LimitedLinearResolvedLimiters, false) => {
+                "m2c-oblique-metric-split-resolved-limiters-step-v1"
+            }
+            (FaceReconstruction3::LimitedLinearResolvedFaces, true) => {
+                "m2c-oblique-metric-split-resolved-face-checkpoint-v1"
+            }
+            (FaceReconstruction3::LimitedLinearResolvedFaces, false) => {
+                "m2c-oblique-metric-split-resolved-face-step-v1"
+            }
+            (_, true) => "m2c-oblique-metric-split-boost-checkpoint-v1",
+            (_, false) => "m2c-oblique-metric-split-boost-step-v1",
+        }
     } else if checkpoint.is_some() {
         "m2c-oblique-metric-event-checkpoint-v1"
     } else if full_window {
@@ -653,7 +726,13 @@ fn metric_event(
         sim.cells().len(),
         moving_mesh::parallel::team_size()
     )?;
-    snapshot(out, sim, wave, 0, [0.; 3])?;
+    if let Some(shift) = translation {
+        write!(out, "SPLIT_TRANSLATION")?;
+        words(out, shift)?;
+    }
+    let boost =
+        translation.unwrap_or_else(|| checkpoint.as_ref().map_or([0.; 3], |record| record.boost));
+    snapshot(out, sim, wave, 0, boost)?;
     let plan = sim.plan_certified_event_indexed_witnesses(clock, EVENT_LIMITS)?;
     if let Some(record) = &checkpoint {
         write!(out, "EVENT_WINDOW_BEGIN {} ", record.window)?;
@@ -663,6 +742,8 @@ fn metric_event(
             write!(out, "-")?;
         }
         writeln!(out)?;
+    }
+    if checkpoint.is_some() || translation.is_some() {
         write!(out, "CLOCK {} {}", clock.fraction_bits(), clock.ticks())?;
         words(out, [sim.time(), cfl, cap, duration])?;
         record_event_plan(out, &plan)?;
@@ -677,7 +758,7 @@ fn metric_event(
             .ok_or("certified branch ended before its declared interval count")?;
         record_metric_event_step(out, &plan, clock, intervals, [cap, cfl], &step)?;
         last_tick = step.interval.end.tick;
-        snapshot(out, branch.state(), wave, index, [0.; 3])?;
+        snapshot(out, branch.state(), wave, index, boost)?;
     }
     if full_window {
         if last_tick != clock.ticks() || branch.advance()?.is_some() {
@@ -689,7 +770,7 @@ fn metric_event(
     if let Some(record) = checkpoint {
         out.flush()?;
         let mut metadata = mhd_io::Encoder::new();
-        metadata.string(METRIC_WINDOW_CHECKPOINT);
+        metadata.string(record.domain);
         metadata.bytes(&record.case);
         metadata.u64(record.window);
         metadata.u64(u64::from(level));
@@ -701,6 +782,76 @@ fn metric_event(
         write!(out, "EVENT_CHECKPOINT {} {} ", record.window, state.len())?;
         hexadecimal(out, &mhd_io::digest(&[&state]))?;
         writeln!(out)?;
+    }
+    out.flush()?;
+    Ok(())
+}
+
+fn geometry_split_boost(
+    out: &mut impl Write,
+    wave: ObliqueWave3,
+    domain: Domain3,
+    sites: &[Generator3],
+    deformation: &BTreeMap<CellId, Vec3>,
+    elapsed: f64,
+    translation: Vec3,
+) -> Result<()> {
+    let initial = HalfSpaceOracle3::build_indexed_periodic(domain, sites)?;
+    let cloud = frozen_translated_periodic_cloud3(&initial, deformation, translation, elapsed)?;
+    let support = HalfSpaceOracle3::build_supported_indexed_periodic(domain, &cloud)?;
+    let rates = PrescribedPolygonRates3::build(&support, deformation)?
+        .with_periodic_translation(&support, translation)?;
+    let curl = MovingSharedFaceCurl3::assemble_metric(&support, &rates)?;
+    let mesh = support.geometry();
+    let potential = (0..mesh.cells().len())
+        .map(|i| -> Result<_> {
+            let sample = wave.sample_boosted(mesh, mesh.cell_ref(i)?, elapsed, translation)?;
+            Ok(sample.state.potential)
+        })
+        .collect::<Result<Vec<_>>>()?;
+    let field = curl.field().apply(&potential)?;
+    let derivative = curl.apply(&support, &rates, &potential)?;
+    writeln!(
+        out,
+        "m2c-oblique-split-boost-geometry-v1 {wave:?} {} {} {}",
+        mesh.cells().len(),
+        mesh.faces().len(),
+        moving_mesh::parallel::team_size()
+    )?;
+    write!(out, "SPLIT_TRANSLATION")?;
+    words(out, [elapsed].into_iter().chain(translation))?;
+    for (i, cell) in mesh.cells().iter().enumerate() {
+        let id = cell.generator.id.entity();
+        let [ix, iy, iz] = cell.generator.winding.0;
+        let rate = rates.cells_and_faces().cell(mesh.cell_ref(i)?)?;
+        write!(out, "CELL {id} {ix} {iy} {iz}")?;
+        words(
+            out,
+            cell.generator
+                .position
+                .into_iter()
+                .chain([cell.volume, rate.volume_rate])
+                .chain(rate.centroid_velocity)
+                .chain(field[i])
+                .chain(derivative[i]),
+        )?;
+    }
+    for (i, face) in mesh.faces().iter().enumerate() {
+        let FaceKey3::Interior { lo, hi, hi_image } = face.key else {
+            return Err("wall face in periodic split translation".into());
+        };
+        let [x, y, z] = hi_image.0;
+        let handle = mesh.face_ref(i)?;
+        let rate = rates.cells_and_faces().face(handle)?;
+        let polygon = rates.face(handle)?;
+        write!(out, "FACE {} {} {x} {y} {z}", lo.entity(), hi.entity())?;
+        words(
+            out,
+            [face.area, rate.normal_speed, rate.volume_flux]
+                .into_iter()
+                .chain(face.normal)
+                .chain(polygon.area_vector_rate),
+        )?;
     }
     out.flush()?;
     Ok(())
@@ -977,16 +1128,22 @@ fn run(
         translation.map(|value| -value)
     } else {
         match selection {
-            Selection::Boost(_, boost) => boost,
+            Selection::Boost(_, boost)
+            | Selection::MetricSplitBoostStep(_, _, boost, _)
+            | Selection::MetricCheckpoint { boost, .. } => boost,
             Selection::CubicAffine(case) => case.boost(),
             _ => [0.; 3],
         }
     };
+    let split = matches!(
+        selection,
+        Selection::MetricSplitBoostStep(..) | Selection::MetricCheckpoint { split: true, .. }
+    );
     let velocity = catalog
         .flow
         .iter()
         .map(|(&id, p)| {
-            let velocity = if boost == [0.; 3] {
+            let velocity = if split || boost == [0.; 3] {
                 p.velocity
             } else {
                 std::array::from_fn(|k| p.velocity[k] + boost[k])
@@ -1004,6 +1161,7 @@ fn run(
             geometry.cells().len(),
             count,
             None,
+            None,
             |clock, limits| {
                 PeriodicMhd3::plan_indexed_event_geometry(&geometry, &velocity, clock, limits)
             },
@@ -1013,6 +1171,42 @@ fn run(
         let support = HalfSpaceOracle3::try_supported_product(catalog.domain, &catalog.generators)?
             .ok_or("geometry departure requires a periodic Cartesian product")?;
         return geometry_departure(&mut out, wave, &support, &velocity);
+    }
+    if let Selection::GeometrySplitBoostClock { cap, translation } = selection {
+        let geometry =
+            HalfSpaceOracle3::build_indexed_periodic(catalog.domain, &catalog.generators)?;
+        return event_clock(
+            &mut out,
+            wave,
+            geometry.cells().len(),
+            cap,
+            None,
+            Some(translation),
+            |clock, limits| {
+                PeriodicMhd3::plan_translated_indexed_event_geometry(
+                    &geometry,
+                    &velocity,
+                    translation,
+                    clock,
+                    limits,
+                )
+            },
+        );
+    }
+    if let Selection::GeometrySplitBoost {
+        elapsed,
+        translation,
+    } = selection
+    {
+        return geometry_split_boost(
+            &mut out,
+            wave,
+            catalog.domain,
+            &catalog.generators,
+            &velocity,
+            elapsed,
+            translation,
+        );
     }
     let mut model = wave.model()?;
     if boost != [0.; 3] {
@@ -1080,6 +1274,22 @@ fn run(
     );
     let start = Instant::now();
     let initialize = || {
+        if split {
+            let face = match selection {
+                Selection::MetricSplitBoostStep(_, _, _, face)
+                | Selection::MetricCheckpoint { face, .. } => face,
+                _ => FaceReconstruction3::LimitedLinear,
+            };
+            return PeriodicMhd3::from_conserved_integrals_with_split_translation_and_faces(
+                catalog.domain,
+                &catalog.generators,
+                velocity,
+                boost,
+                model,
+                face,
+                |g, owner| Ok(wave.sample_boosted(g, owner, 0., boost)?.state),
+            );
+        }
         if projected_initial
             || matches!(selection, Selection::CubicAffine(case) if case.project_initial_field())
         {
@@ -1107,23 +1317,42 @@ fn run(
     if let Selection::MetricCheckpoint {
         cap,
         level,
+        boost,
+        split,
+        face,
         from,
         output,
     } = selection
     {
-        let case = checkpoint_identity(METRIC_WINDOW_CHECKPOINT, wave, cap, &catalog_text);
+        let tag = match face {
+            FaceReconstruction3::LimitedLinearResolvedFaces => {
+                RESOLVED_FACE_METRIC_WINDOW_CHECKPOINT
+            }
+            FaceReconstruction3::LimitedLinearResolvedLimiters => {
+                RESOLVED_LIMITERS_METRIC_WINDOW_CHECKPOINT
+            }
+            _ if split => SPLIT_METRIC_WINDOW_CHECKPOINT,
+            _ => METRIC_WINDOW_CHECKPOINT,
+        };
+        let mut case = checkpoint_identity(tag, wave, cap, &catalog_text);
+        if split || boost != [0.; 3] {
+            let [x, y, z] = boost.map(f64::to_le_bytes);
+            case = mhd_io::digest(&[&case, &x, &y, &z]);
+        }
         let (sim, window, parent) = if let Some(parent) = from {
             let data = fs::read(parent)?;
-            let (sim, window) = restore_window(&data, &case)?;
+            let (sim, window) = restore_window(&data, &case, tag, split.then_some(boost))?;
             (sim, window, Some(mhd_io::digest(&[&data])))
         } else {
             (initialize()?, 1, None)
         };
         let checkpoint = WindowCheckpoint {
             case,
+            domain: tag,
             from: parent,
             output,
             window,
+            boost,
         };
         return metric_event(&mut out, &sim, wave, cap, level, true, Some(checkpoint));
     }
@@ -1187,15 +1416,21 @@ fn run(
                 sim.cells().len(),
                 count,
                 Some(sim.timestep_limit()),
+                None,
                 |clock, limits| sim.plan_certified_event_indexed_witnesses(clock, limits),
             );
         }
         Selection::MetricEvent(cap, level, full_window, _) => {
             return metric_event(&mut out, &sim, wave, cap, level, full_window, None);
         }
+        Selection::MetricSplitBoostStep(cap, level, _, _) => {
+            return metric_event(&mut out, &sim, wave, cap, level, false, None);
+        }
         Selection::CubicAffine(case) => return cubic_affine::run(&mut out, sim, wave, case),
         Selection::GeometryClock(_)
         | Selection::GeometryDeparture
+        | Selection::GeometrySplitBoostClock { .. }
+        | Selection::GeometrySplitBoost { .. }
         | Selection::MetricCheckpoint { .. } => {
             return Err("selected command must precede direct fluid construction".into());
         }
@@ -1379,6 +1614,64 @@ fn metric_window_args(count: &str, level: &str) -> Result<(u32, u8)> {
     Ok((count, level))
 }
 
+fn b01_boost(selection: &str) -> Result<Vec3> {
+    match selection {
+        "1" => Ok([2., -1., 0.5]),
+        "2" => Ok([10., 7., -3.]),
+        _ => Err("select B01 boost 1 or 2".into()),
+    }
+}
+
+fn split_boost(selection: &str) -> Result<Vec3> {
+    if selection == "0" {
+        Ok([0.; 3])
+    } else {
+        b01_boost(selection)
+    }
+}
+
+#[cfg(feature = "rounded-unit-periodic-chart")]
+fn checkpoint_digest_argument(value: &str) -> Result<[u8; 32]> {
+    let input = value.as_bytes();
+    if input.len() != 64 || !input.iter().all(u8::is_ascii_hexdigit) {
+        return Err("expected a 64-digit checkpoint identity".into());
+    }
+    let mut digest = [0; 32];
+    for (byte, pair) in digest.iter_mut().zip(input.chunks_exact(2)) {
+        *byte = u8::from_str_radix(std::str::from_utf8(pair)?, 16)?;
+    }
+    Ok(digest)
+}
+
+#[cfg(feature = "rounded-unit-periodic-chart")]
+fn migrate_rounded_chart(
+    input: &str,
+    checkpoint: &str,
+    source: &str,
+    executable: &str,
+    output: &str,
+) -> Result<()> {
+    let parent = fs::read(input)?;
+    let candidate = PeriodicMhd3::migrate_rounded_unit_checkpoint(
+        &parent,
+        checkpoint_digest_argument(checkpoint)?,
+        checkpoint_digest_argument(source)?,
+        checkpoint_digest_argument(executable)?,
+    )?;
+    let mut file = fs::File::create_new(output)?;
+    file.write_all(&candidate)?;
+    file.sync_all()?;
+    let mut stdout = io::stdout().lock();
+    write!(
+        &mut stdout,
+        "B01_ROUNDED_UNIT_CHART_MIGRATION {} ",
+        candidate.len()
+    )?;
+    hexadecimal(&mut stdout, &mhd_io::digest(&[&candidate]))?;
+    writeln!(stdout)?;
+    Ok(())
+}
+
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     if args.as_slice() == ["geometry-limits"] {
@@ -1388,6 +1681,15 @@ fn main() -> Result<()> {
             HalfSpaceOracle3::MAX_INDEXED_GENERATORS
         );
         return Ok(());
+    }
+    #[cfg(feature = "rounded-unit-periodic-chart")]
+    match args.as_slice() {
+        [mode, input, checkpoint, source, executable, output]
+            if mode == "migrate-rounded-chart-checkpoint" =>
+        {
+            return migrate_rounded_chart(input, checkpoint, source, executable, output);
+        }
+        _ => {}
     }
     let rigid_rest_frame = args.first().is_some_and(|arg| arg == "--rigid-rest-frame");
     let args = &args[usize::from(rigid_rest_frame)..];
@@ -1439,6 +1741,22 @@ fn main() -> Result<()> {
             [mode, wave, catalog, threads] if mode == "geometry-departure" => {
                 (wave, catalog, threads, Selection::GeometryDeparture)
             }
+            [mode, wave, catalog, threads, elapsed, boost] if mode == "geometry-split-boost" => {
+                let elapsed = f64::from_bits(u64::from_str_radix(elapsed, 16)?);
+                if !elapsed.is_finite() || elapsed <= 0. {
+                    return Err("a positive represented elapsed time is required".into());
+                }
+                let translation = b01_boost(boost)?;
+                (wave, catalog, threads, Selection::GeometrySplitBoost { elapsed, translation })
+            }
+            [mode, wave, catalog, threads, count, boost] if mode == "geometry-split-boost-clock" => {
+                let cap = count.parse()?;
+                if cap == 0 {
+                    return Err("positive timestep cap count required".into());
+                }
+                let translation = b01_boost(boost)?;
+                (wave, catalog, threads, Selection::GeometrySplitBoostClock { cap, translation })
+            }
             [mode, wave, catalog, threads, count, level]
                 if matches!(mode.as_str(), "shared-face-cubic-affine-heun" | "shared-face-cubic-affine-rk4"
                             | "shared-face-cubic-affine-donor-trace"
@@ -1467,13 +1785,74 @@ fn main() -> Result<()> {
                 if mode == "metric-event-checkpoint" =>
             {
                 let (cap, level) = metric_window_args(count, level)?;
-                (wave, catalog, threads, Selection::MetricCheckpoint { cap, level, from: None, output })
+                (wave, catalog, threads, Selection::MetricCheckpoint { cap, level, boost: [0.; 3], split: false, face: FaceReconstruction3::LimitedLinear, from: None, output })
+            }
+            [mode, wave, catalog, threads, count, level, boost]
+                if matches!(
+                    mode.as_str(),
+                    "metric-event-split-boost-step"
+                        | "metric-event-split-resolved-face-step"
+                        | "metric-event-split-resolved-limiters-step"
+                ) =>
+            {
+                let (cap, level) = metric_window_args(count, level)?;
+                let face = match mode.as_str() {
+                    "metric-event-split-resolved-face-step" => FaceReconstruction3::LimitedLinearResolvedFaces,
+                    "metric-event-split-resolved-limiters-step" => FaceReconstruction3::LimitedLinearResolvedLimiters,
+                    _ => FaceReconstruction3::LimitedLinear,
+                };
+                (wave, catalog, threads, Selection::MetricSplitBoostStep(cap, level, split_boost(boost)?, face))
+            }
+            [mode, wave, catalog, threads, count, level, boost, output]
+                if matches!(
+                    mode.as_str(),
+                    "metric-event-boost-checkpoint" | "metric-event-split-boost-checkpoint"
+                        | "metric-event-split-resolved-face-checkpoint"
+                        | "metric-event-split-resolved-limiters-checkpoint"
+                ) =>
+            {
+                let (cap, level) = metric_window_args(count, level)?;
+                let split = mode != "metric-event-boost-checkpoint";
+                let boost = if split { split_boost(boost)? } else { b01_boost(boost)? };
+                let face = match mode.as_str() {
+                    "metric-event-split-resolved-face-checkpoint" => FaceReconstruction3::LimitedLinearResolvedFaces,
+                    "metric-event-split-resolved-limiters-checkpoint" => {
+                        if level != 8 {
+                            return Err("resolved-limiters B01 checkpoint requires level 8".into());
+                        }
+                        FaceReconstruction3::LimitedLinearResolvedLimiters
+                    }
+                    _ => FaceReconstruction3::LimitedLinear,
+                };
+                (wave, catalog, threads, Selection::MetricCheckpoint { cap, level, boost, split, face, from: None, output })
             }
             [mode, wave, catalog, threads, count, level, input, output]
                 if mode == "metric-event-resume" =>
             {
                 let (cap, level) = metric_window_args(count, level)?;
-                let checkpoint = Selection::MetricCheckpoint { cap, level, from: Some(input), output };
+                let checkpoint = Selection::MetricCheckpoint { cap, level, boost: [0.; 3], split: false, face: FaceReconstruction3::LimitedLinear, from: Some(input), output };
+                (wave, catalog, threads, checkpoint)
+            }
+            [mode, wave, catalog, threads, count, level, boost, input, output]
+                if matches!(
+                    mode.as_str(),
+                    "metric-event-split-boost-resume"
+                        | "metric-event-split-resolved-face-resume"
+                        | "metric-event-split-resolved-limiters-resume"
+                ) =>
+            {
+                let (cap, level) = metric_window_args(count, level)?;
+                let face = match mode.as_str() {
+                    "metric-event-split-resolved-face-resume" => FaceReconstruction3::LimitedLinearResolvedFaces,
+                    "metric-event-split-resolved-limiters-resume" => FaceReconstruction3::LimitedLinearResolvedLimiters,
+                    _ => FaceReconstruction3::LimitedLinear,
+                };
+                if face != FaceReconstruction3::LimitedLinear && level != 8 {
+                    return Err("resolved-face B01 continuation requires level 8".into());
+                }
+                let checkpoint = Selection::MetricCheckpoint {
+                    cap, level, boost: split_boost(boost)?, split: true, face, from: Some(input), output,
+                };
                 (wave, catalog, threads, checkpoint)
             }
             [mode, wave, catalog, threads, cap, steps, output]
@@ -1516,11 +1895,7 @@ fn main() -> Result<()> {
                 if mode == "evolve-compact-cell-averages-boost-v1" =>
             {
                 let cap: u32 = count.parse()?;
-                let speed = match boost.as_str() {
-                    "1" => [2., -1., 0.5],
-                    "2" => [10., 7., -3.],
-                    _ => return Err("select B01 boost 1 or 2".into()),
-                };
+                let speed = b01_boost(boost)?;
                 if cap == 0 {
                     return Err("positive timestep cap count required".into());
                 }
@@ -1596,7 +1971,7 @@ fn main() -> Result<()> {
                 (wave, catalog, threads, selection)
             }
             _ => return Err(
-                    "expected initial, induction-rates, induction-donor, induction-target-analytic-field-v1, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1, induction-blended-cell-averages-v1, induction-wide-center-compact-jump-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Prefix the matched fixed travelling comparison with --sample-phase to record accepted-time mode data. The metric-event and shared-face-cubic-event step and window modes take CAP_COUNT LEVEL. Metric-event-checkpoint takes CAP_COUNT LEVEL OUTPUT, and metric-event-resume takes CAP_COUNT LEVEL INPUT OUTPUT. Residual-segment evolution takes CAP_COUNT STEPS OUTPUT, and resume takes CAP_COUNT STEPS INPUT OUTPUT. Use the stem residual-segment-v1, mesh-scaled-residual-segment-v1 or projected-initial-segment-v1 with evolve- or resume-. Calibrate-compact-cell-averages-v1 and calibrate-compact-cell-averages-residual-correction-v1 take CAP_COUNT STEPS. Prefix ordinary evolution, residual segments or compact calibration with --time-stages for wall-clock phases on stderr. Prefix mesh-scaled and projected-initial periods or segments with --rigid-rest-frame to use the rigid mesh rest frame. Evolve-compact-cell-averages-boost-v1 takes CAP_COUNT BOOST"
+                    "expected initial, induction-rates, induction-donor, induction-target-analytic-field-v1, induction-quadratic-cell-averages-v1, induction-compact-cell-averages-v1, induction-blended-cell-averages-v1, induction-wide-center-compact-jump-v1 or geometry-departure with WAVE CATALOG THREADS. Evolution or clocks also take CAP_COUNT. Prefix the matched fixed travelling comparison with --sample-phase to record accepted-time mode data. The metric-event and shared-face-cubic-event step and window modes take CAP_COUNT LEVEL. Metric-event-checkpoint takes CAP_COUNT LEVEL OUTPUT, metric-event-boost-checkpoint takes CAP_COUNT LEVEL BOOST OUTPUT, and metric-event-resume takes CAP_COUNT LEVEL INPUT OUTPUT. Residual-segment evolution takes CAP_COUNT STEPS OUTPUT, and resume takes CAP_COUNT STEPS INPUT OUTPUT. Use the stem residual-segment-v1, mesh-scaled-residual-segment-v1 or projected-initial-segment-v1 with evolve- or resume-. Calibrate-compact-cell-averages-v1 and calibrate-compact-cell-averages-residual-correction-v1 take CAP_COUNT STEPS. Prefix ordinary evolution, residual segments or compact calibration with --time-stages for wall-clock phases on stderr. Prefix mesh-scaled and projected-initial periods or segments with --rigid-rest-frame to use the rigid mesh rest frame. Evolve-compact-cell-averages-boost-v1 takes CAP_COUNT BOOST"
                     .into(),
             ),
         };

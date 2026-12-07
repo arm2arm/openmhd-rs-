@@ -1,0 +1,18 @@
+{
+  "cells": 3584,
+  "geometry_sha256": "ff869fdf3c363d7db6b7b4f8770b29a75cbb0571ffc422fb0fe4c65901387d9a",
+  "harmonic_sha256": "071a0c807d0859b7541904bfb16647c272fc4c00241dc659b28859e1a3132dee",
+  "original_job": "913",
+  "prefix": {
+    "bytes": 36441403,
+    "sha256": "9392e406bc2947c181b981ff9253e7520f32da28dbb343f5b49c70d2a2b2b410"
+  },
+  "run": {
+    "bytes": 4404,
+    "sha256": "f855110bd2fa5d404f14a5433bc59710196dc9ed75b3c5eff241ca5a3dc5e079"
+  },
+  "verification": {
+    "bytes": 1365,
+    "sha256": "5328094b1b738f4bb084d68128e235489bd81e14b5f41c8d7371a68ca7c2cfbd"
+  }
+}

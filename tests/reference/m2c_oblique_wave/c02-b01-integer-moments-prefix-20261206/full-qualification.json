@@ -1,0 +1,104 @@
+{
+  "candidate": {
+    "bytes": 11087,
+    "sha256": "364a06a444dd668021ee5a64fd8f9fcccd72d69069dfaf8127a565cfc34ee5ac"
+  },
+  "decision": {
+    "elapsed_seconds": 1083.9164960859925,
+    "evolved": false,
+    "full_replay": {
+      "bytes": 164594,
+      "sha256": "ca7194dca2a406d12051b656296b62078c1289794dcee7a158898d17632720d6"
+    },
+    "job": "1103",
+    "launched": true,
+    "matched": true,
+    "prefix": {
+      "bytes": 5287,
+      "sha256": "f55151119061610032cb05e6c7f7eaef199a0eb41fca044504c3bcdacd8b7092"
+    },
+    "scientific": {
+      "bytes": 1032135,
+      "sha256": "f3bdebfcbe27a24c4b79a8a138720ac4a87e43bc90d7f946f161e5ad1d2f6402"
+    }
+  },
+  "earlier_control_job": {
+    "error": "missing staged geometry fixture module",
+    "id": "1118",
+    "unittest": {
+      "bytes": 2703,
+      "sha256": "89c9b251a01f03438707cfa32bf3ebc5d562d7bd0d30d7ff0bac5cc9497f0ef1"
+    }
+  },
+  "full_archive": {
+    "bytes": 361965,
+    "sha256": "b07b9d40ae9608ea7a0f12de7f90544e6ddae9b8a29bcc680b9408b74d814d59"
+  },
+  "matched_complete_replay": true,
+  "native_rerun": false,
+  "prefix_trial": {
+    "bytes": 3097,
+    "sha256": "7a5f06612bc5269e9064bb1d82f2dec44198b3ebc2aa575db5a84f0c763fbb10"
+  },
+  "reader_controls": {
+    "added_frozen_fixture_source": {
+      "bytes": 4667,
+      "sha256": "11ba3248858146ae805d29618d3d2a0533699e33775e832e10d15a9cdc39d56a"
+    },
+    "job": "1119",
+    "launch": {
+      "bytes": 1002,
+      "sha256": "5afda6c6c90e91f01c68d63ab1d436e405e029f43609194c21a514c35b275ae6"
+    },
+    "passed": 21,
+    "selectors": [
+      "test_archived_jitter_cell_replays_and_rejects_a_singular_support (test_initial_wave.InitialWaveTests)",
+      "test_catalog_receipt_rejects_changed_bytes_and_a_different_role (test_initial_wave.InitialWaveTests)",
+      "test_fixed_point_simplex_agrees_with_the_independent_rational_series (test_initial_wave.InitialWaveTests)",
+      "test_outward_rounding_of_unreduced_ratios_at_grid_boundaries (test_initial_wave.InitialWaveTests)",
+      "test_point_momentum_fails_volume_average_check (test_initial_wave.InitialWaveTests)",
+      "test_polygon_rotation_is_allowed_with_opposed_reciprocal_incidences (test_initial_wave.InitialWaveTests)",
+      "test_regular_cell_averages_match_the_separable_sinc_factors (test_initial_wave.InitialWaveTests)",
+      "test_actual_checkpoint_words_and_same_native_handoff (test_checkpoint_window.WindowReviewTests)",
+      "test_exact_native_digest_rejects_changed_physical_word_in_projected_trace (test_checkpoint_window.WindowReviewTests)",
+      "test_midperiod_clock_checks_absolute_time_and_compulsory_face (test_checkpoint_window.WindowReviewTests)",
+      "test_pair_counts_nonuniform_bins_and_rejects_a_different_plan (test_checkpoint_window.WindowReviewTests)",
+      "test_periodic_winding_is_measured_relative_to_the_checkpoint (test_checkpoint_window.WindowReviewTests)",
+      "test_resolved_face_continuation_keeps_parent_profile_boost_and_level (test_checkpoint_window.WindowReviewTests)",
+      "test_split_checkpoint_binds_translation_and_wave_case (test_checkpoint_window.WindowReviewTests)",
+      "test_terminal_clock_stays_on_the_exact_period (test_checkpoint_window.WindowReviewTests)",
+      "test_exact_period_requires_all_windows_and_both_boosts (test_review_b01_period.B01PeriodTests)",
+      "test_limiters_period_keeps_its_own_checkpoint_chain (test_review_b01_period.B01PeriodTests)",
+      "test_rejects_changed_report_bytes_or_reused_workflow (test_review_b01_period.B01PeriodTests)",
+      "test_rejects_resealed_report_that_substitutes_a_parent_or_handoff (test_review_b01_period.B01PeriodTests)",
+      "test_rounded_period_binds_the_original_handoff_and_the_new_executable (test_review_b01_period.B01PeriodTests)",
+      "test_slurm_windows_keep_native_identity_and_pinned_handoffs (test_review_b01_period.B01PeriodTests)"
+    ],
+    "unittest": {
+      "bytes": 2360,
+      "sha256": "a3c942c92fe01a0ba820ed058bc891966da6a485d2eb67cdcf21f74ac8999f5f"
+    }
+  },
+  "replay": {
+    "cell_averages": 132096,
+    "full_proof": {
+      "bytes": 491,
+      "sha256": "586669efb49c4d2571142f212c1a5f53904672e023aae53b34d50e18fa9dd900"
+    },
+    "independent_comparison": {
+      "bytes": 1032135,
+      "sha256": "f3bdebfcbe27a24c4b79a8a138720ac4a87e43bc90d7f946f161e5ad1d2f6402"
+    },
+    "job": "1103",
+    "original": "879",
+    "original_review": {
+      "bytes": 1033606,
+      "sha256": "b5a4f9aff027b5ba981b3f1d3d72624f3e23691dadbb66b17e47302a2dba9513"
+    },
+    "scientific_bytes_identical": true,
+    "verified_intervals": 257,
+    "verified_snapshots": 258
+  },
+  "schema": "m2c-b01-exact-integer-cell-moments-full-qualification-v1",
+  "whole_B01": false
+}

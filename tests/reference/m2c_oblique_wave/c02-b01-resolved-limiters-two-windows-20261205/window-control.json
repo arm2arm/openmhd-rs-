@@ -1,0 +1,37 @@
+{
+  "cap_count": 4096,
+  "event_level": 8,
+  "geometry_cells": 27,
+  "handoff": {
+    "bytes": 64483,
+    "sha256": "e360ae776fdd99e05e803ab409787552ec345ed0ee5247235798b8a1ca53fc6a"
+  },
+  "identical_checkpoint_snapshot": true,
+  "profile": "resolved-limiters",
+  "rejects_different_boost": true,
+  "rejects_legacy_profile": true,
+  "windows": [
+    {
+      "checkpoint": {
+        "bytes": 4900,
+        "sha256": "397885bdeeeaaa9c81c572dff18201a3776ba736df287137d81e0deec9613ded"
+      },
+      "steps": 256,
+      "trace": {
+        "bytes": 37564260,
+        "sha256": "6ce65fa42af9cbceeebf7671e55dd3decbd0a86a4fd6b3bfc9467f5304dc205d"
+      }
+    },
+    {
+      "checkpoint": {
+        "bytes": 4900,
+        "sha256": "f9fc1e6507552d30bf49d3d06918a3b8c5f1528fa927f5c25f577ad90dac747b"
+      },
+      "steps": 256,
+      "trace": {
+        "bytes": 37564323,
+        "sha256": "a9769f638847f36cf5484dd43943cb1d635d56951ecf651f7b3452c6d77aedba"
+      }
+    }
+  ]
+}

@@ -1385,3 +1385,12 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **21:15:00 · Orca (dispatched to Claude Code)**
 
 > Work on M2c to finalize, then report what is left.
+
+**22:20:00 · Orca (dispatched to Claude Code; owner decisions on the M2c report)**
+
+> (a) C02 commits to projected-initial-v1 as the single configuration. Rerun the four fixed families (regular and jitter, standing and travelling) at 8³–64³ with it. Keep the running jitter rigid 64³ jobs (1428, 1431) and the B01 windows going.
+> (b) Deforming C02 at 16³–64³: build the faster event path. Keep the certified checks (GCL, budgets, projection, positivity, fallbacks) intact; do not weaken certification to gain speed.
+> (c) Reconcile the B01 branch with the C02 work now.
+> (d) Make the resolution-independent preconditioner (multigrid or auxiliary-space) for the screened projection the next engineering priority.
+>
+> Suggested order: B01 reconciliation; preconditioner (decide whether to wait for it before committing the projected-initial-v1 reruns; don't run the same certified ladder twice if a solver change would invalidate the first run); projected-initial-v1 fixed-family reruns; faster event path for deforming C02. No threshold or gate changes. One PR per coherent piece; do not merge.

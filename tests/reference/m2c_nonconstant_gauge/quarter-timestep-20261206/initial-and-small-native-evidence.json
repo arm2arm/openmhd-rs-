@@ -1,0 +1,522 @@
+{
+  "archive": {
+    "bytes": 4278780,
+    "sha256": "c14a5da9d7cc5a3cd52bbf38c83d1dba31ada35ea1423a6359b23374d497a319"
+  },
+  "files": {
+    "cases/comoving-n8-control/native.json": {
+      "bytes": 681,
+      "sha256": "8c510dd10c4236cfe6d6b482a0ab4ff21738dbcf102edff9de1fc7c2d6dc9fcd"
+    },
+    "cases/comoving-n8-control/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cases/comoving-n8-control/stdout.raw": {
+      "bytes": 1074868,
+      "sha256": "14abe6a8b3e278d9ff5954e4a8201d656d172cf8a0082755cc78a31ec50cb9c7"
+    },
+    "cases/comoving-n8-gradient/native.json": {
+      "bytes": 684,
+      "sha256": "aa27ccc9b99c5f10ba7242539906629a6f722b6867a9531be79e170d59942979"
+    },
+    "cases/comoving-n8-gradient/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cases/comoving-n8-gradient/stdout.raw": {
+      "bytes": 1083715,
+      "sha256": "df8186db9280173fe8ecbd96e47f4ef8352968c0d1aabf141ceb9bf02a87cc58"
+    },
+    "cases/deforming-n8-control/native.json": {
+      "bytes": 684,
+      "sha256": "2d3ea915c98060216387a8e7de50e2aed19389a05544705848f09354218ac1b8"
+    },
+    "cases/deforming-n8-control/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cases/deforming-n8-control/stdout.raw": {
+      "bytes": 1081625,
+      "sha256": "523fa04c2f85d0c734e6115b91bd2d7c4f907c1f9da377b74045d399ec19d0bf"
+    },
+    "cases/deforming-n8-gradient/native.json": {
+      "bytes": 685,
+      "sha256": "618a269cf4ee921aaaa681f271f73fa044d5644355e42f2c7a70740c51e449ac"
+    },
+    "cases/deforming-n8-gradient/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cases/deforming-n8-gradient/stdout.raw": {
+      "bytes": 1088432,
+      "sha256": "bef8aafe303e25852ba6381f8923da7a95b623f051814bd119a619285e253042"
+    },
+    "dispatch.json": {
+      "bytes": 846,
+      "sha256": "ea7a1b5dde93c4848260420f750ec853af29cac3d29869dbc3f6d40b44c1e0e6"
+    },
+    "initial-gate.json": {
+      "bytes": 2072,
+      "sha256": "538722d7893b950b655a4cf9e6def5c84f628f49e90423d2e633751d52d121c0"
+    },
+    "initial/deforming-n32-control/native.json": {
+      "bytes": 687,
+      "sha256": "2ca594e429ea6fc0d4c61757e60e7d43e81284ce97cc4639300bf0061942c413"
+    },
+    "initial/deforming-n32-control/stderr.txt": {
+      "bytes": 32,
+      "sha256": "0b46884c492e51e06e01a36fbf1d2973adeb0e8c735411787bbe8843a64778b6"
+    },
+    "initial/deforming-n32-control/stdout.raw": {
+      "bytes": 27294040,
+      "sha256": "9a6dac4181b8c70d54ad7937cd79440a53feabdd6fd9b4ba6b0cdc85081363d6"
+    },
+    "initial/deforming-n32-gradient/native.json": {
+      "bytes": 687,
+      "sha256": "4ebd79ba26f415e45431f351c8734bce1ba1d37f61319c087f74d1378274394c"
+    },
+    "initial/deforming-n32-gradient/stderr.txt": {
+      "bytes": 32,
+      "sha256": "0b46884c492e51e06e01a36fbf1d2973adeb0e8c735411787bbe8843a64778b6"
+    },
+    "initial/deforming-n32-gradient/stdout.raw": {
+      "bytes": 27440984,
+      "sha256": "8add2f7f7e9d7dc7a0ca8396374e0a23e8848fc1b11373dbb3061cc1ca85cab9"
+    },
+    "inputs.sha256": {
+      "bytes": 844,
+      "sha256": "926ea96a43d1bf633e51af60091dea9462fd885e0eaab4bf8be1012ac4c5f4e9"
+    },
+    "slurm-975.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "slurm-975.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "slurm-976.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "slurm-976.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "slurm-977.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "slurm-977.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "slurm-978.err": {
+      "bytes": 564,
+      "sha256": "c8e0a84b98f95a7abf99baa4de23bf3ad403ce48825313171e925f73eba0fba5"
+    },
+    "slurm-978.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "slurm-979.err": {
+      "bytes": 564,
+      "sha256": "15b96098ab8f059d4a455faf9d6593551bde091fb569be4b5ff33b9160b3a4b8"
+    },
+    "slurm-979.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "slurm-980.err": {
+      "bytes": 564,
+      "sha256": "95fc18ff347b0f3f6e96024f8f7c40644f88b37d3f14ae11aa747e1241e2acbd"
+    },
+    "slurm-980.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "slurm-981.err": {
+      "bytes": 564,
+      "sha256": "574993b6819c4cbd1d7b4bb6e183270cca5c2e9743c8ab2e23a68e3ca88f3e0f"
+    },
+    "slurm-981.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "initial_gate": {
+    "accepted_steps": 0,
+    "finest_difference": {
+      "relative_B_L1": 0.0003912019386204049,
+      "relative_B_max": 0.0011101758165542046
+    },
+    "ladder": {
+      "errors": [
+        0.0162768599577386,
+        0.0027085689691556426,
+        0.0003912019386204049
+      ],
+      "order": 2.6893825398890763,
+      "passed": true
+    },
+    "native": {
+      "control": {
+        "args": [
+          "gauge-control",
+          "deforming",
+          "1",
+          "0",
+          "32",
+          "2"
+        ],
+        "build_job": "965",
+        "case": [
+          "deforming",
+          32,
+          "control"
+        ],
+        "executable": {
+          "bytes": 5193336,
+          "sha256": "c4a0333d96ec8ce46a68f30b59c5c48d5a8a7ac985815b8abcf16b88c3e54b3d"
+        },
+        "job": "975",
+        "purpose": "initial",
+        "returncode": 1,
+        "revision": "414810fb63356fe01bc5bcf494a17cc8b29663fa",
+        "seconds": 8.999063627008582,
+        "stderr": {
+          "bytes": 32,
+          "sha256": "0b46884c492e51e06e01a36fbf1d2973adeb0e8c735411787bbe8843a64778b6"
+        },
+        "stdout": {
+          "bytes": 27294040,
+          "sha256": "9a6dac4181b8c70d54ad7937cd79440a53feabdd6fd9b4ba6b0cdc85081363d6"
+        }
+      },
+      "gradient": {
+        "args": [
+          "gauge-gradient",
+          "deforming",
+          "1",
+          "0",
+          "32",
+          "2"
+        ],
+        "build_job": "965",
+        "case": [
+          "deforming",
+          32,
+          "gradient"
+        ],
+        "executable": {
+          "bytes": 5193336,
+          "sha256": "c4a0333d96ec8ce46a68f30b59c5c48d5a8a7ac985815b8abcf16b88c3e54b3d"
+        },
+        "job": "976",
+        "purpose": "initial",
+        "returncode": 1,
+        "revision": "414810fb63356fe01bc5bcf494a17cc8b29663fa",
+        "seconds": 9.0063666109927,
+        "stderr": {
+          "bytes": 32,
+          "sha256": "0b46884c492e51e06e01a36fbf1d2973adeb0e8c735411787bbe8843a64778b6"
+        },
+        "stdout": {
+          "bytes": 27440984,
+          "sha256": "8add2f7f7e9d7dc7a0ca8396374e0a23e8848fc1b11373dbb3061cc1ca85cab9"
+        }
+      }
+    },
+    "review_job": "977",
+    "schema": "m2c-gauge-finer-initial-gate-v1"
+  },
+  "scheduler": {
+    "975": {
+      "ExitCode": "0:0",
+      "JobId": "975",
+      "JobState": "COMPLETED",
+      "NumCPUs": "2",
+      "RunTime": "00:00:11"
+    },
+    "976": {
+      "ExitCode": "0:0",
+      "JobId": "976",
+      "JobState": "COMPLETED",
+      "NumCPUs": "2",
+      "RunTime": "00:00:11"
+    },
+    "977": {
+      "ExitCode": "0:0",
+      "JobId": "977",
+      "JobState": "COMPLETED",
+      "NumCPUs": "1",
+      "RunTime": "00:00:02"
+    },
+    "978": {
+      "ExitCode": "1:0",
+      "JobId": "978",
+      "JobState": "FAILED",
+      "NumCPUs": "2",
+      "RunTime": "00:00:05"
+    },
+    "979": {
+      "ExitCode": "1:0",
+      "JobId": "979",
+      "JobState": "FAILED",
+      "NumCPUs": "2",
+      "RunTime": "00:00:04"
+    },
+    "980": {
+      "ExitCode": "1:0",
+      "JobId": "980",
+      "JobState": "FAILED",
+      "NumCPUs": "2",
+      "RunTime": "00:00:05"
+    },
+    "981": {
+      "ExitCode": "1:0",
+      "JobId": "981",
+      "JobState": "FAILED",
+      "NumCPUs": "2",
+      "RunTime": "00:00:06"
+    }
+  },
+  "scheduler_receipt": {
+    "bytes": 16670,
+    "sha256": "461a05f132c77a408d3ac8f85403432a62155a8e58a7e595cfef3bc6b72f395c"
+  },
+  "schema": "m2c-gauge-quarter-initial-and-small-native-evidence-v1",
+  "small_pair_comparisons": {
+    "comoving": {
+      "centered_comparator_passed": false,
+      "final_relative_B_L1": 4.51442489703186e-17,
+      "final_relative_B_max": 1.9229626863835638e-16,
+      "maximum_cleaning_scalar": 0.005287309426676841,
+      "normalized_modal_errors": [
+        0.02938740349807861,
+        0.08012542236198954
+      ]
+    },
+    "deforming": {
+      "final_relative_B_L1": 0.015613097209981228,
+      "final_relative_B_max": 0.02919413790146583,
+      "maximum_cleaning_scalar": 0.0046839034577935085
+    }
+  },
+  "source": {
+    "build": {
+      "bytes": 436,
+      "sha256": "45a4b196c688b623af8aba6f86c259fc05c39fa9ccdc4d581eb955f05baafcb2"
+    },
+    "build_job": "965",
+    "evolve": {
+      "comoving-n8-control": "978",
+      "comoving-n8-gradient": "979",
+      "deforming-n16-control": "982",
+      "deforming-n16-gradient": "983",
+      "deforming-n32-control": "984",
+      "deforming-n32-gradient": "985",
+      "deforming-n8-control": "980",
+      "deforming-n8-gradient": "981"
+    },
+    "initial": {
+      "deforming-n32-control": "975",
+      "deforming-n32-gradient": "976"
+    },
+    "initial_gate": "977",
+    "native_revision": "414810fb63356fe01bc5bcf494a17cc8b29663fa",
+    "prior_attempt": {
+      "bytes": 17735,
+      "sha256": "a85b73107c13874e1b71a7604359250e5f5e9f8fb3d24d772141182362a2ddf0"
+    },
+    "reduction_job": "986",
+    "review_revision": "b16bbed0647b74588286dfa3e173bf4e3593c7ac"
+  },
+  "verified_small_runs": {
+    "comoving-n8-control": {
+      "accepted_steps": 32,
+      "args": [
+        "gauge-control",
+        "comoving",
+        "32",
+        "0",
+        "8",
+        "2"
+      ],
+      "build_job": "965",
+      "case": [
+        "comoving",
+        8,
+        "control"
+      ],
+      "executable": {
+        "bytes": 5193336,
+        "sha256": "c4a0333d96ec8ce46a68f30b59c5c48d5a8a7ac985815b8abcf16b88c3e54b3d"
+      },
+      "heun_stages": 64,
+      "job": "978",
+      "observed_wrapper_state": {
+        "ExitCode": "1:0",
+        "JobId": "978",
+        "JobState": "FAILED",
+        "NumCPUs": "2",
+        "RunTime": "00:00:05"
+      },
+      "purpose": "evolve",
+      "returncode": 0,
+      "revision": "414810fb63356fe01bc5bcf494a17cc8b29663fa",
+      "seconds": 4.097936954000033,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1074868,
+        "sha256": "14abe6a8b3e278d9ff5954e4a8201d656d172cf8a0082755cc78a31ec50cb9c7"
+      },
+      "wrapper_log": {
+        "bytes": 564,
+        "sha256": "c8e0a84b98f95a7abf99baa4de23bf3ad403ce48825313171e925f73eba0fba5"
+      }
+    },
+    "comoving-n8-gradient": {
+      "accepted_steps": 32,
+      "args": [
+        "gauge-gradient",
+        "comoving",
+        "32",
+        "0",
+        "8",
+        "2"
+      ],
+      "build_job": "965",
+      "case": [
+        "comoving",
+        8,
+        "gradient"
+      ],
+      "executable": {
+        "bytes": 5193336,
+        "sha256": "c4a0333d96ec8ce46a68f30b59c5c48d5a8a7ac985815b8abcf16b88c3e54b3d"
+      },
+      "heun_stages": 64,
+      "job": "979",
+      "observed_wrapper_state": {
+        "ExitCode": "1:0",
+        "JobId": "979",
+        "JobState": "FAILED",
+        "NumCPUs": "2",
+        "RunTime": "00:00:04"
+      },
+      "purpose": "evolve",
+      "returncode": 0,
+      "revision": "414810fb63356fe01bc5bcf494a17cc8b29663fa",
+      "seconds": 4.3925425769994035,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1083715,
+        "sha256": "df8186db9280173fe8ecbd96e47f4ef8352968c0d1aabf141ceb9bf02a87cc58"
+      },
+      "wrapper_log": {
+        "bytes": 564,
+        "sha256": "15b96098ab8f059d4a455faf9d6593551bde091fb569be4b5ff33b9160b3a4b8"
+      }
+    },
+    "deforming-n8-control": {
+      "accepted_steps": 32,
+      "args": [
+        "gauge-control",
+        "deforming",
+        "32",
+        "0",
+        "8",
+        "2"
+      ],
+      "build_job": "965",
+      "case": [
+        "deforming",
+        8,
+        "control"
+      ],
+      "executable": {
+        "bytes": 5193336,
+        "sha256": "c4a0333d96ec8ce46a68f30b59c5c48d5a8a7ac985815b8abcf16b88c3e54b3d"
+      },
+      "heun_stages": 64,
+      "job": "980",
+      "observed_wrapper_state": {
+        "ExitCode": "1:0",
+        "JobId": "980",
+        "JobState": "FAILED",
+        "NumCPUs": "2",
+        "RunTime": "00:00:05"
+      },
+      "purpose": "evolve",
+      "returncode": 0,
+      "revision": "414810fb63356fe01bc5bcf494a17cc8b29663fa",
+      "seconds": 5.0502343050029594,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1081625,
+        "sha256": "523fa04c2f85d0c734e6115b91bd2d7c4f907c1f9da377b74045d399ec19d0bf"
+      },
+      "wrapper_log": {
+        "bytes": 564,
+        "sha256": "95fc18ff347b0f3f6e96024f8f7c40644f88b37d3f14ae11aa747e1241e2acbd"
+      }
+    },
+    "deforming-n8-gradient": {
+      "accepted_steps": 32,
+      "args": [
+        "gauge-gradient",
+        "deforming",
+        "32",
+        "0",
+        "8",
+        "2"
+      ],
+      "build_job": "965",
+      "case": [
+        "deforming",
+        8,
+        "gradient"
+      ],
+      "executable": {
+        "bytes": 5193336,
+        "sha256": "c4a0333d96ec8ce46a68f30b59c5c48d5a8a7ac985815b8abcf16b88c3e54b3d"
+      },
+      "heun_stages": 64,
+      "job": "981",
+      "observed_wrapper_state": {
+        "ExitCode": "1:0",
+        "JobId": "981",
+        "JobState": "FAILED",
+        "NumCPUs": "2",
+        "RunTime": "00:00:06"
+      },
+      "purpose": "evolve",
+      "returncode": 0,
+      "revision": "414810fb63356fe01bc5bcf494a17cc8b29663fa",
+      "seconds": 5.597672305011656,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1088432,
+        "sha256": "bef8aafe303e25852ba6381f8923da7a95b623f051814bd119a619285e253042"
+      },
+      "wrapper_log": {
+        "bytes": 564,
+        "sha256": "574993b6819c4cbd1d7b4bb6e183270cca5c2e9743c8ab2e23a68e3ca88f3e0f"
+      }
+    }
+  }
+}

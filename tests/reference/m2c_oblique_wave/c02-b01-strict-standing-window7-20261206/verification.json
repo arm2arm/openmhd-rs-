@@ -1,0 +1,816 @@
+{
+  "archive": {
+    "bytes": 2317876,
+    "sha256": "dbd16583978ef33d368c00b925dd350e7163a4de0919aef3f0873829ece97ddd"
+  },
+  "following": {
+    "gate": "995",
+    "jobs": {
+      "standing-0": "992",
+      "standing-1": "993",
+      "standing-2": "994"
+    },
+    "native_threads": 4,
+    "review_workers": 8
+  },
+  "frames": {
+    "standing-0": {
+      "checkpoint": {
+        "bytes": 82500,
+        "sha256": "7edb9cbdbed865c263746ec4c3ffadecffd146fc47c47c6d2c845f8ca3ce6c79"
+      },
+      "endpoint_gas_budget": 7.288971252113062e-17,
+      "intervals": 257,
+      "job": "949",
+      "raw_sha256": "fe161e7e0eee27ef6626e47937dcfe3f859bc25f9efc2290a93ec430258a3ffb",
+      "review": {
+        "bytes": 1033665,
+        "sha256": "dcbbac93c332461dca5ee31ff9039a32eaa35c91f079a13b88fea4a8f71b32c1"
+      }
+    },
+    "standing-1": {
+      "checkpoint": {
+        "bytes": 82500,
+        "sha256": "87c43b4f97a0890841890eec79ec95e379801b23dda6e8e7e817d642069de6c9"
+      },
+      "endpoint_gas_budget": 4.243675894156745e-16,
+      "intervals": 257,
+      "job": "950",
+      "raw_sha256": "b00bfa110906764870ff1a9bb631e2df17b10acb5434b314b09a107dfe88d894",
+      "review": {
+        "bytes": 1033702,
+        "sha256": "0c179881412b0c6112234a4b0e4186601fc36114ca8d5264a55410931d54b894"
+      }
+    },
+    "standing-2": {
+      "checkpoint": {
+        "bytes": 82500,
+        "sha256": "eb66ae067fa6901514c4e1116222cb2315d0ea3f3c6c0e2f2d5f96d4dba29bb4"
+      },
+      "endpoint_gas_budget": 1.688373207916999e-16,
+      "intervals": 257,
+      "job": "951",
+      "raw_sha256": "2bb94c87d8c67a1558f8434b592d20714edd8064fe04cf3d7165844bb452a278",
+      "review": {
+        "bytes": 1033771,
+        "sha256": "a64c8752fb933e233565c29a404fa73cdc3339e9dfc5b47954025e3f2c7bd642"
+      }
+    }
+  },
+  "full_B01": false,
+  "full_C02": false,
+  "gate": {
+    "end": 0.014615849167085707,
+    "gate": "956",
+    "native_jobs": {
+      "standing-0": "949",
+      "standing-1": "950",
+      "standing-2": "951"
+    },
+    "next_decision": {
+      "bytes": 16480,
+      "sha256": "b8fde19e6d52f4068afc652aef5252b6eaabb04de6f9abca1ab152711eac6437"
+    },
+    "passed": true,
+    "period_complete": false
+  },
+  "max_gcl": 4.052313863903692e-14,
+  "max_normalized_boost_L1": 1.5426627521616126e-12,
+  "max_true_projection": 5.349699441602406e-12,
+  "members": {
+    "completed/cases/standing-0/inputs.sha256": {
+      "bytes": 3197,
+      "sha256": "a4aeec0d27395f273ea43ecfff34a48dec8455978708f44b68f4f02315d0078d"
+    },
+    "completed/cases/standing-0/inputs/case.json": {
+      "bytes": 964,
+      "sha256": "fb562232840641148d8fbaa164b268fc787b10ef1fba6c919df6ca5a86260bf9"
+    },
+    "completed/cases/standing-0/inputs/preflight.json": {
+      "bytes": 262,
+      "sha256": "bdf2ef14d872521e04f2853f5aed1408b53e2760390a275bf1368683b957fcbc"
+    },
+    "completed/cases/standing-0/inputs/review-plan.json": {
+      "bytes": 4538,
+      "sha256": "aa29516896ca110d1d09fef48a896ef1f229a912f1be177709d94dc4892c9504"
+    },
+    "completed/cases/standing-0/runs/949/checkpoint.bin": {
+      "bytes": 82500,
+      "sha256": "7edb9cbdbed865c263746ec4c3ffadecffd146fc47c47c6d2c845f8ca3ce6c79"
+    },
+    "completed/cases/standing-0/runs/949/checkpoint.json": {
+      "bytes": 425,
+      "sha256": "42458519f063d7673906304d01babb0bd8e47b3c94c44556149b8e6dd4027898"
+    },
+    "completed/cases/standing-0/runs/949/job.id": {
+      "bytes": 4,
+      "sha256": "ca1144ed9f3aa0bf799043d185aa306dfc74e468d61ae6e12465a48c966bb4bf"
+    },
+    "completed/cases/standing-0/runs/949/outputs.sha256": {
+      "bytes": 786,
+      "sha256": "063030ab8897f3c20e3a49a3e1a5bd803761027f5d7460743f1447fec233a7f6"
+    },
+    "completed/cases/standing-0/runs/949/result.json": {
+      "bytes": 98577,
+      "sha256": "61f37b249692420d9fcd241c91feac3d1b647cd7b8df273d70045c9c502472e6"
+    },
+    "completed/cases/standing-0/runs/949/review.json": {
+      "bytes": 1033665,
+      "sha256": "dcbbac93c332461dca5ee31ff9039a32eaa35c91f079a13b88fea4a8f71b32c1"
+    },
+    "completed/cases/standing-0/runs/949/verified.json": {
+      "bytes": 694,
+      "sha256": "f9c1954d0def96d5bcea053bf1c9f8ed730bda45b3c635cbda89aeacafebb8a2"
+    },
+    "completed/cases/standing-0/submit-intent.json": {
+      "bytes": 1100,
+      "sha256": "daa403d3e499c5a0539744bf30de8cc631b423a67d4d461ccda3fcba8b864550"
+    },
+    "completed/cases/standing-0/submit.json": {
+      "bytes": 197,
+      "sha256": "94de6677a72a8ed052c0f640050d41c082610d2186a491e169464476ce9e5c5f"
+    },
+    "completed/cases/standing-1/inputs.sha256": {
+      "bytes": 3197,
+      "sha256": "4cde3a0c4edd3c7ddf1eaea478b3590aed1c34d9a5444525a0bb51b37e1f321a"
+    },
+    "completed/cases/standing-1/inputs/case.json": {
+      "bytes": 964,
+      "sha256": "aaed7d8c605bbe2b1b28406242d8246937f005f14bdc0a9ba0147d0264c2d0e8"
+    },
+    "completed/cases/standing-1/inputs/preflight.json": {
+      "bytes": 262,
+      "sha256": "e9f915b54484a0e9a0d4bbfad2c3f26ad115b46691b9788a1cbf1483a11006ee"
+    },
+    "completed/cases/standing-1/inputs/review-plan.json": {
+      "bytes": 4538,
+      "sha256": "817f7a10034e92c0569bf1995fff5e05a127b355da2b031523761a6878b5de3e"
+    },
+    "completed/cases/standing-1/runs/950/checkpoint.bin": {
+      "bytes": 82500,
+      "sha256": "87c43b4f97a0890841890eec79ec95e379801b23dda6e8e7e817d642069de6c9"
+    },
+    "completed/cases/standing-1/runs/950/checkpoint.json": {
+      "bytes": 425,
+      "sha256": "201d7845d26565a9eea3325054f56053897ed8eb3846f0690cca91d42b8d3a22"
+    },
+    "completed/cases/standing-1/runs/950/job.id": {
+      "bytes": 4,
+      "sha256": "e0e7b6512af2974d05be2f74f9542c7be20123d9344bb954fdf9479f8c95fc26"
+    },
+    "completed/cases/standing-1/runs/950/outputs.sha256": {
+      "bytes": 786,
+      "sha256": "b56f70e9d48d05d77c5e7364a8e2345ca8e70e9557b68034fa166a5f828bc6bf"
+    },
+    "completed/cases/standing-1/runs/950/result.json": {
+      "bytes": 99958,
+      "sha256": "0b1faf9491adc19149fe2503a73074bdd46d88820759aab377e0264d05538554"
+    },
+    "completed/cases/standing-1/runs/950/review.json": {
+      "bytes": 1033702,
+      "sha256": "0c179881412b0c6112234a4b0e4186601fc36114ca8d5264a55410931d54b894"
+    },
+    "completed/cases/standing-1/runs/950/verified.json": {
+      "bytes": 694,
+      "sha256": "13ae6aa5ab43ae319b5933ce1204df97f560e59f15c5dda5b23156397fab154f"
+    },
+    "completed/cases/standing-1/submit-intent.json": {
+      "bytes": 1100,
+      "sha256": "a22b370fb67356d4f9d159e6618d42febd9699a85a475c76ecae90c65b700707"
+    },
+    "completed/cases/standing-1/submit.json": {
+      "bytes": 197,
+      "sha256": "cd23cefaec230fe56722fa22a089b019319896eea6954560657f1d0307d06c3e"
+    },
+    "completed/cases/standing-2/inputs.sha256": {
+      "bytes": 3197,
+      "sha256": "c02a1b989fe8fbbcc7d4b38a1535f0f6407915bf69e783dfc9a2c4de99ed3e90"
+    },
+    "completed/cases/standing-2/inputs/case.json": {
+      "bytes": 964,
+      "sha256": "f3227177753f223aecfc8a6a7e07ba7adc19eacb03dec6e5f7b859ac00e39aa4"
+    },
+    "completed/cases/standing-2/inputs/preflight.json": {
+      "bytes": 262,
+      "sha256": "f963e2e3d3490368c86c5e5fc01d16fa4299e1a55f8d2d2d38bc05f9428462b6"
+    },
+    "completed/cases/standing-2/inputs/review-plan.json": {
+      "bytes": 4538,
+      "sha256": "01dbad0d66f1b3e0a82d38307acfe8f684cce35ce8bc7888139616e9fa8e2cae"
+    },
+    "completed/cases/standing-2/runs/951/checkpoint.bin": {
+      "bytes": 82500,
+      "sha256": "eb66ae067fa6901514c4e1116222cb2315d0ea3f3c6c0e2f2d5f96d4dba29bb4"
+    },
+    "completed/cases/standing-2/runs/951/checkpoint.json": {
+      "bytes": 425,
+      "sha256": "bda505e40f51705f90f69be4e87609baae212ec9705ad2833f074aa0b11b75b5"
+    },
+    "completed/cases/standing-2/runs/951/job.id": {
+      "bytes": 4,
+      "sha256": "bf8828eeab5f5c01d2f917abb47ad29aee68a63de513897e4f609f0348e962dc"
+    },
+    "completed/cases/standing-2/runs/951/outputs.sha256": {
+      "bytes": 786,
+      "sha256": "b86ddc2d59b971792555e4b571aff758d90211f5392ff8be3774b42526967833"
+    },
+    "completed/cases/standing-2/runs/951/result.json": {
+      "bytes": 100233,
+      "sha256": "875abc2f69da37bbf117f26514d5cf72592e820ea8a6ba21eba26873644afacb"
+    },
+    "completed/cases/standing-2/runs/951/review.json": {
+      "bytes": 1033771,
+      "sha256": "a64c8752fb933e233565c29a404fa73cdc3339e9dfc5b47954025e3f2c7bd642"
+    },
+    "completed/cases/standing-2/runs/951/verified.json": {
+      "bytes": 695,
+      "sha256": "7f21bbd6d58c93098bd217b1d414772ebcf450e9479a16b405ac972188723d7a"
+    },
+    "completed/cases/standing-2/submit-intent.json": {
+      "bytes": 1100,
+      "sha256": "4b2cccc035f007652dc41e5f3bbf600a2a651fd2200dcb25f47038155cae0450"
+    },
+    "completed/cases/standing-2/submit.json": {
+      "bytes": 197,
+      "sha256": "5a921b80a4407ed7c629f9b629b3f0c780547f8782326e85d6e811463b56c316"
+    },
+    "completed/dispatch.json": {
+      "bytes": 248,
+      "sha256": "a642a0708e8c6230775756fa027c8c53f3307aa2711b295c33436b046505468d"
+    },
+    "completed/parent-window.json": {
+      "bytes": 16465,
+      "sha256": "32fedf9df872a19c7fd59e3424807b07db95b3fc23ede89b451c5848095aa105"
+    },
+    "completed/prepared.json": {
+      "bytes": 570,
+      "sha256": "e42f006bac0c98b2d53fe690081532fb717a2103c6fe1196948da0e4592df845"
+    },
+    "completed/submissions.json": {
+      "bytes": 210,
+      "sha256": "5a9d2e7af261e80bb68c89f2457460f4debbce959d0a7128efb57af1e686a849"
+    },
+    "following/cases/standing-0/inputs.sha256": {
+      "bytes": 3197,
+      "sha256": "9269ad03348c21f1daadd1e9591dcddb661c784a739823b91f11812662cb0779"
+    },
+    "following/cases/standing-0/inputs/case.json": {
+      "bytes": 964,
+      "sha256": "08d42a9b3516450298edce960f78162b9d265d713ec209a03db60cfbef93d172"
+    },
+    "following/cases/standing-0/inputs/parent-review.json": {
+      "bytes": 1033665,
+      "sha256": "dcbbac93c332461dca5ee31ff9039a32eaa35c91f079a13b88fea4a8f71b32c1"
+    },
+    "following/cases/standing-0/inputs/parent.bin": {
+      "bytes": 82500,
+      "sha256": "7edb9cbdbed865c263746ec4c3ffadecffd146fc47c47c6d2c845f8ca3ce6c79"
+    },
+    "following/cases/standing-0/inputs/preflight.json": {
+      "bytes": 262,
+      "sha256": "f94d35cf1d48e11c126f292067ec17d7b669f11643d8278b218a5e99fdaf5732"
+    },
+    "following/cases/standing-0/inputs/review-plan.json": {
+      "bytes": 4538,
+      "sha256": "e31b71a0e7551b0250467d74e0465505022197719f1f79c1a0672315c6af9275"
+    },
+    "following/cases/standing-0/submit-intent.json": {
+      "bytes": 1158,
+      "sha256": "da0854a62571f1765fc90ba657c21f1e306140e5812a2e8b401418e3f7f474fb"
+    },
+    "following/cases/standing-0/submit.json": {
+      "bytes": 197,
+      "sha256": "265fae5974d2bef33263ad56479b99a3c2480532e7fc2a6d1e4f0fc1efb93dd0"
+    },
+    "following/cases/standing-1/inputs.sha256": {
+      "bytes": 3197,
+      "sha256": "48e27b3a3f519eac54f111b3ada57c51a1b57c1218769f67f19fbeb060bec804"
+    },
+    "following/cases/standing-1/inputs/case.json": {
+      "bytes": 964,
+      "sha256": "3dbda38c854791e14eb0e9a2f8f2b5e5dc4fa1197f2508904a4bc0d25e9e57cb"
+    },
+    "following/cases/standing-1/inputs/parent-review.json": {
+      "bytes": 1033702,
+      "sha256": "0c179881412b0c6112234a4b0e4186601fc36114ca8d5264a55410931d54b894"
+    },
+    "following/cases/standing-1/inputs/parent.bin": {
+      "bytes": 82500,
+      "sha256": "87c43b4f97a0890841890eec79ec95e379801b23dda6e8e7e817d642069de6c9"
+    },
+    "following/cases/standing-1/inputs/preflight.json": {
+      "bytes": 262,
+      "sha256": "78ffd3bf1943a83a9df41435ac42d1c124d9ba3658d4e3fb282b2ac9cb31ce2f"
+    },
+    "following/cases/standing-1/inputs/review-plan.json": {
+      "bytes": 4538,
+      "sha256": "4d669b3e867b75ed6e8a076ff5ffc5edfc6c91362c4d5285f81deb0f23f8fbc4"
+    },
+    "following/cases/standing-1/submit-intent.json": {
+      "bytes": 1158,
+      "sha256": "1f200f227826b68e05c106d7dd26776f14966fc5fc5ce88b72f63f04e90494df"
+    },
+    "following/cases/standing-1/submit.json": {
+      "bytes": 197,
+      "sha256": "d6e6372dccc745328bbbedbcb6d0bbf20555ff5b98665b272610b39adc27a25a"
+    },
+    "following/cases/standing-2/inputs.sha256": {
+      "bytes": 3197,
+      "sha256": "f4d8e54ef9df9efae4a910f3ce0e57491d16dfcbda1b93bc81f21bba99b3dc99"
+    },
+    "following/cases/standing-2/inputs/case.json": {
+      "bytes": 964,
+      "sha256": "760583d350a64a9c3ea85d0faca4d2b43041e7aed8e8506537025fd76eb34735"
+    },
+    "following/cases/standing-2/inputs/parent-review.json": {
+      "bytes": 1033771,
+      "sha256": "a64c8752fb933e233565c29a404fa73cdc3339e9dfc5b47954025e3f2c7bd642"
+    },
+    "following/cases/standing-2/inputs/parent.bin": {
+      "bytes": 82500,
+      "sha256": "eb66ae067fa6901514c4e1116222cb2315d0ea3f3c6c0e2f2d5f96d4dba29bb4"
+    },
+    "following/cases/standing-2/inputs/preflight.json": {
+      "bytes": 262,
+      "sha256": "d06e02ccb5a281051403dd31117412a628f359a7563f29052e4dff203b973675"
+    },
+    "following/cases/standing-2/inputs/review-plan.json": {
+      "bytes": 4538,
+      "sha256": "e3acfe7fc2994d45bc74c9c434b839d9c672a1f1130493b5ea6ad9b3d8af64e4"
+    },
+    "following/cases/standing-2/submit-intent.json": {
+      "bytes": 1158,
+      "sha256": "7dc69a1ec02d8d0e8c1fb7d51e4af3035e3ec8555dcbe77f0d81d710bd2d7b38"
+    },
+    "following/cases/standing-2/submit.json": {
+      "bytes": 197,
+      "sha256": "7fe4647af939e8f87d92fee9d63469bbe7a7ff8af4d608726c97349f3bce913d"
+    },
+    "following/dispatch.json": {
+      "bytes": 248,
+      "sha256": "fdc2cb668862388be358f6de7b6b5f01e395860a60766e712baa6c1c9a04cc7b"
+    },
+    "following/parent-window.json": {
+      "bytes": 16480,
+      "sha256": "b8fde19e6d52f4068afc652aef5252b6eaabb04de6f9abca1ab152711eac6437"
+    },
+    "following/prepared.json": {
+      "bytes": 570,
+      "sha256": "6b7991f6d676b71f0791786eebc1071a157ad4948b287a83ee78d82e4b5338ff"
+    },
+    "following/submissions.json": {
+      "bytes": 210,
+      "sha256": "95eed3c15ecff3af5113f20bc0b65a01e2d30bd3a182f287b1960e014752e4f9"
+    },
+    "gate/handoff.json": {
+      "bytes": 785,
+      "sha256": "cd02d262200936f35adfd4871adddff7e403b6c5034fa5c84f638978dcef9a5b"
+    },
+    "gate/slurm-956.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "gate/slurm-956.out": {
+      "bytes": 221,
+      "sha256": "a783d7ee907a4d08c288c26d3a7422c948857cd91a01f4f5f2a05c02791367c0"
+    },
+    "gate/verified-period-step.json": {
+      "bytes": 322,
+      "sha256": "0f8a7c1380d1d574df7cc7d856b8404c9cebe0139dbe23ba78a45a872d32417c"
+    }
+  },
+  "pairs": [
+    {
+      "binary": "2f128c8e82e20cbf88b63c7695e37e3282e5bdfe1cc5aa0eea0d060a02ed4df7",
+      "boost": [
+        2.0,
+        -1.0,
+        0.5
+      ],
+      "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+      "checkpoint_sha256": [
+        "7edb9cbdbed865c263746ec4c3ffadecffd146fc47c47c6d2c845f8ca3ce6c79",
+        "87c43b4f97a0890841890eec79ec95e379801b23dda6e8e7e817d642069de6c9"
+      ],
+      "intervals": [
+        257,
+        257
+      ],
+      "native_workflows": [
+        "slurm/949",
+        "slurm/950"
+      ],
+      "parent_sha256": [
+        "721f455db9eabd60106f573772e3891a7a49903cf10b8a783448c4068cfc2f03",
+        "fbd72e946bada8d3cb1620c7a5a72cb9a1af9e912750622f0cd1147dd0e8e678"
+      ],
+      "passed": true,
+      "raw_sha256": [
+        "fe161e7e0eee27ef6626e47937dcfe3f859bc25f9efc2290a93ec430258a3ffb",
+        "b00bfa110906764870ff1a9bb631e2df17b10acb5434b314b09a107dfe88d894"
+      ],
+      "scaled_mean_difference": [
+        0.0,
+        0.0
+      ],
+      "schema": "m2c-b01-deforming-window-boost-v1",
+      "snapshots": [
+        {
+          "geometry_passed": true,
+          "maximum_geometry": 6.883382982372633e-15,
+          "maximum_normalized_L1": 8.058603705008677e-14,
+          "measures": {
+            "energy_density": {
+              "amplitude_scale": 1.16,
+              "component_L1_over_amplitude": [
+                8.946163384508109e-15
+              ],
+              "component_L1_over_state": [
+                8.946163384508109e-15
+              ],
+              "state_scale": 1.16,
+              "vector_L1_over_amplitude": 8.946163384508109e-15,
+              "vector_L1_over_state": 8.946163384508109e-15
+            },
+            "magnetic": {
+              "amplitude_scale": 0.1,
+              "component_L1_over_amplitude": [
+                1.4322310698138829e-15,
+                8.304988638937108e-16,
+                1.1492543030847352e-15
+              ],
+              "component_L1_over_state": [
+                1.425123179439053e-16,
+                8.263772560013863e-17,
+                1.1435507725781743e-16
+              ],
+              "state_scale": 1.004987562112089,
+              "vector_L1_over_amplitude": 2.380010546662071e-15,
+              "vector_L1_over_state": 2.3681990070207673e-16
+            },
+            "mass_density": {
+              "amplitude_scale": 1.0,
+              "component_L1_over_amplitude": [
+                1.004838569217542e-15
+              ],
+              "component_L1_over_state": [
+                1.004838569217542e-15
+              ],
+              "state_scale": 1.0,
+              "vector_L1_over_amplitude": 1.004838569217542e-15,
+              "vector_L1_over_state": 1.004838569217542e-15
+            },
+            "momentum_density": {
+              "amplitude_scale": 0.1,
+              "component_L1_over_amplitude": [
+                4.920922612626764e-14,
+                1.7915356712863605e-14,
+                2.530311032100368e-14
+              ],
+              "component_L1_over_state": [
+                3.2307439732138337e-15,
+                1.1762007916878025e-15,
+                1.6612305782535113e-15
+              ],
+              "state_scale": 1.5231546211727816,
+              "vector_L1_over_amplitude": 6.45612832260793e-14,
+              "vector_L1_over_state": 4.238655900631358e-15
+            },
+            "pressure": {
+              "amplitude_scale": 0.1,
+              "component_L1_over_amplitude": [
+                8.058603705008677e-14
+              ],
+              "component_L1_over_state": [
+                8.058603705008677e-14
+              ],
+              "state_scale": 0.1,
+              "vector_L1_over_amplitude": 8.058603705008677e-14,
+              "vector_L1_over_state": 8.058603705008677e-14
+            }
+          },
+          "owners": 512,
+          "state_passed": true,
+          "time": 0.012527870714644892
+        },
+        {
+          "geometry_passed": true,
+          "maximum_geometry": 8.104628509241653e-15,
+          "maximum_normalized_L1": 8.546386260717216e-14,
+          "measures": {
+            "energy_density": {
+              "amplitude_scale": 1.16,
+              "component_L1_over_amplitude": [
+                9.383209015117099e-15
+              ],
+              "component_L1_over_state": [
+                9.383209015117099e-15
+              ],
+              "state_scale": 1.16,
+              "vector_L1_over_amplitude": 9.383209015117099e-15,
+              "vector_L1_over_state": 9.383209015117099e-15
+            },
+            "magnetic": {
+              "amplitude_scale": 0.1,
+              "component_L1_over_amplitude": [
+                1.756407519707993e-15,
+                1.008308020431766e-15,
+                1.4311468660238586e-15
+              ],
+              "component_L1_over_state": [
+                1.7476908032739376e-16,
+                1.003303979516621e-16,
+                1.4240443563462122e-16
+              ],
+              "state_scale": 1.004987562112089,
+              "vector_L1_over_amplitude": 2.883585484208334e-15,
+              "vector_L1_over_state": 2.869274797936972e-16
+            },
+            "mass_density": {
+              "amplitude_scale": 1.0,
+              "component_L1_over_amplitude": [
+                1.1254018484935407e-15
+              ],
+              "component_L1_over_state": [
+                1.1254018484935407e-15
+              ],
+              "state_scale": 1.0,
+              "vector_L1_over_amplitude": 1.1254018484935407e-15,
+              "vector_L1_over_state": 1.1254018484935407e-15
+            },
+            "momentum_density": {
+              "amplitude_scale": 0.1,
+              "component_L1_over_amplitude": [
+                5.512409110924772e-14,
+                1.975307941412988e-14,
+                2.754524040596444e-14
+              ],
+              "component_L1_over_state": [
+                3.6190738840948325e-15,
+                1.2968531979321066e-15,
+                1.8084336299853436e-15
+              ],
+              "state_scale": 1.5231546211727816,
+              "vector_L1_over_amplitude": 7.131764688866044e-14,
+              "vector_L1_over_state": 4.682232906449648e-15
+            },
+            "pressure": {
+              "amplitude_scale": 0.1,
+              "component_L1_over_amplitude": [
+                8.546386260717216e-14
+              ],
+              "component_L1_over_state": [
+                8.546386260717216e-14
+              ],
+              "state_scale": 0.1,
+              "vector_L1_over_amplitude": 8.546386260717216e-14,
+              "vector_L1_over_state": 8.546386260717216e-14
+            }
+          },
+          "owners": 512,
+          "state_passed": true,
+          "time": 0.014615849167085707
+        }
+      ],
+      "source": "2e09bd5504d8521c7f0f2134516a3ca90de949fa",
+      "wave": "standing",
+      "window": 7
+    },
+    {
+      "binary": "2f128c8e82e20cbf88b63c7695e37e3282e5bdfe1cc5aa0eea0d060a02ed4df7",
+      "boost": [
+        10.0,
+        7.0,
+        -3.0
+      ],
+      "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+      "checkpoint_sha256": [
+        "7edb9cbdbed865c263746ec4c3ffadecffd146fc47c47c6d2c845f8ca3ce6c79",
+        "eb66ae067fa6901514c4e1116222cb2315d0ea3f3c6c0e2f2d5f96d4dba29bb4"
+      ],
+      "intervals": [
+        257,
+        257
+      ],
+      "native_workflows": [
+        "slurm/949",
+        "slurm/951"
+      ],
+      "parent_sha256": [
+        "721f455db9eabd60106f573772e3891a7a49903cf10b8a783448c4068cfc2f03",
+        "99b8b82e6470eaa70a61c32ef20fa8ba8c2e5c4a4f2f8b2c88947e4e816b7db5"
+      ],
+      "passed": true,
+      "raw_sha256": [
+        "fe161e7e0eee27ef6626e47937dcfe3f859bc25f9efc2290a93ec430258a3ffb",
+        "2bb94c87d8c67a1558f8434b592d20714edd8064fe04cf3d7165844bb452a278"
+      ],
+      "scaled_mean_difference": [
+        0.0,
+        0.0
+      ],
+      "schema": "m2c-b01-deforming-window-boost-v1",
+      "snapshots": [
+        {
+          "geometry_passed": true,
+          "maximum_geometry": 5.7731598116932025e-15,
+          "maximum_normalized_L1": 1.4404864560629068e-12,
+          "measures": {
+            "energy_density": {
+              "amplitude_scale": 1.16,
+              "component_L1_over_amplitude": [
+                1.7035433166911564e-13
+              ],
+              "component_L1_over_state": [
+                1.7035433166911564e-13
+              ],
+              "state_scale": 1.16,
+              "vector_L1_over_amplitude": 1.7035433166911564e-13,
+              "vector_L1_over_state": 1.7035433166911564e-13
+            },
+            "magnetic": {
+              "amplitude_scale": 0.1,
+              "component_L1_over_amplitude": [
+                1.1548921540374058e-14,
+                8.593386427701419e-15,
+                1.2433630506193726e-14
+              ],
+              "component_L1_over_state": [
+                1.1491606439489422e-15,
+                8.550739085408677e-16,
+                1.237192476299221e-15
+              ],
+              "state_scale": 1.004987562112089,
+              "vector_L1_over_amplitude": 2.163794692240685e-14,
+              "vector_L1_over_state": 2.1530561907584596e-15
+            },
+            "mass_density": {
+              "amplitude_scale": 1.0,
+              "component_L1_over_amplitude": [
+                9.451424009302419e-15
+              ],
+              "component_L1_over_state": [
+                9.451424009302419e-15
+              ],
+              "state_scale": 1.0,
+              "vector_L1_over_amplitude": 9.451424009302419e-15,
+              "vector_L1_over_state": 9.451424009302419e-15
+            },
+            "momentum_density": {
+              "amplitude_scale": 0.1,
+              "component_L1_over_amplitude": [
+                2.8933181780017586e-13,
+                2.2156755589882678e-13,
+                1.7486012632645113e-13
+              ],
+              "component_L1_over_state": [
+                1.899556445408014e-14,
+                1.4546622701261064e-14,
+                1.1480129718663382e-14
+              ],
+              "state_scale": 1.5231546211727816,
+              "vector_L1_over_amplitude": 4.4716461592954946e-13,
+              "vector_L1_over_state": 2.9357795309398505e-14
+            },
+            "pressure": {
+              "amplitude_scale": 0.1,
+              "component_L1_over_amplitude": [
+                1.4404864560629068e-12
+              ],
+              "component_L1_over_state": [
+                1.4404864560629068e-12
+              ],
+              "state_scale": 0.1,
+              "vector_L1_over_amplitude": 1.4404864560629068e-12,
+              "vector_L1_over_state": 1.4404864560629068e-12
+            }
+          },
+          "owners": 512,
+          "state_passed": true,
+          "time": 0.012527870714644892
+        },
+        {
+          "geometry_passed": true,
+          "maximum_geometry": 6.883382911003768e-15,
+          "maximum_normalized_L1": 1.5426627521616126e-12,
+          "measures": {
+            "energy_density": {
+              "amplitude_scale": 1.16,
+              "component_L1_over_amplitude": [
+                1.811548545784814e-13
+              ],
+              "component_L1_over_state": [
+                1.811548545784814e-13
+              ],
+              "state_scale": 1.16,
+              "vector_L1_over_amplitude": 1.811548545784814e-13,
+              "vector_L1_over_state": 1.811548545784814e-13
+            },
+            "magnetic": {
+              "amplitude_scale": 0.1,
+              "component_L1_over_amplitude": [
+                1.4131491111662731e-14,
+                1.088972664353818e-14,
+                1.5436870519580815e-14
+              ],
+              "component_L1_over_state": [
+                1.4061359209226321e-15,
+                1.0835683001541088e-15,
+                1.536026026743911e-15
+              ],
+              "state_scale": 1.004987562112089,
+              "vector_L1_over_amplitude": 2.6843930961198735e-14,
+              "vector_L1_over_state": 2.6710709637822126e-15
+            },
+            "mass_density": {
+              "amplitude_scale": 1.0,
+              "component_L1_over_amplitude": [
+                1.1315601220211108e-14
+              ],
+              "component_L1_over_state": [
+                1.1315601220211108e-14
+              ],
+              "state_scale": 1.0,
+              "vector_L1_over_amplitude": 1.1315601220211108e-14,
+              "vector_L1_over_state": 1.1315601220211108e-14
+            },
+            "momentum_density": {
+              "amplitude_scale": 0.1,
+              "component_L1_over_amplitude": [
+                3.2608301875440317e-13,
+                2.517755968526068e-13,
+                2.0850725648142863e-13
+              ],
+              "component_L1_over_state": [
+                2.1408399004385346e-14,
+                1.6529877751921695e-14,
+                1.3689172036971832e-14
+              ],
+              "state_scale": 1.5231546211727816,
+              "vector_L1_over_amplitude": 5.101303293520263e-13,
+              "vector_L1_over_state": 3.3491696920385e-14
+            },
+            "pressure": {
+              "amplitude_scale": 0.1,
+              "component_L1_over_amplitude": [
+                1.5426627521616126e-12
+              ],
+              "component_L1_over_state": [
+                1.5426627521616126e-12
+              ],
+              "state_scale": 0.1,
+              "vector_L1_over_amplitude": 1.5426627521616126e-12,
+              "vector_L1_over_state": 1.5426627521616126e-12
+            }
+          },
+          "owners": 512,
+          "state_passed": true,
+          "time": 0.014615849167085707
+        }
+      ],
+      "source": "2e09bd5504d8521c7f0f2134516a3ca90de949fa",
+      "wave": "standing",
+      "window": 7
+    }
+  ],
+  "scheduler": {
+    "956": {
+      "ExitCode": "0:0",
+      "JobState": "COMPLETED",
+      "NumCPUs": "1",
+      "ReqB:S:C:T": "0:0:*:*"
+    },
+    "992": {
+      "ExitCode": "0:0",
+      "JobState": "RUNNING",
+      "NumCPUs": "8",
+      "ReqB:S:C:T": "0:0:*:1"
+    },
+    "993": {
+      "ExitCode": "0:0",
+      "JobState": "RUNNING",
+      "NumCPUs": "8",
+      "ReqB:S:C:T": "0:0:*:1"
+    },
+    "994": {
+      "ExitCode": "0:0",
+      "JobState": "RUNNING",
+      "NumCPUs": "8",
+      "ReqB:S:C:T": "0:0:*:1"
+    },
+    "995": {
+      "ExitCode": "0:0",
+      "JobState": "PENDING",
+      "NumCPUs": "1",
+      "ReqB:S:C:T": "0:0:*:*"
+    }
+  },
+  "scheduler_observation": {
+    "bytes": 12803,
+    "sha256": "fbc23881345221e67c6f947640398d7b80e2d321779b14c5c38e9235bc23cfce"
+  },
+  "schema": "m2c-b01-standing-window-verified-v1",
+  "stage_count": 1542,
+  "wave": "standing",
+  "window": 7
+}

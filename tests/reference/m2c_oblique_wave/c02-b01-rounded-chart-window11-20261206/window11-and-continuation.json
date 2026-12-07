@@ -1,0 +1,235 @@
+{
+  "both_windows_passed": true,
+  "full_period": false,
+  "schema": "m2c-b01-rounded-chart-window-result-v1",
+  "waves": {
+    "standing": {
+      "comparison": {
+        "comparison": {
+          "bytes": 16531,
+          "sha256": "e70ee0e9ef0d55e9043c495eeb07adaa329d7f2969feb2d1ae8b9b207c1a3af2"
+        },
+        "end": 0.022967762976848966,
+        "job": "1116",
+        "passed": true,
+        "period_complete": false,
+        "previous": {
+          "active": [],
+          "completed": [
+            "1113",
+            "1114",
+            "1115"
+          ],
+          "jobs": {
+            "standing-0": "1113",
+            "standing-1": "1114",
+            "standing-2": "1115"
+          },
+          "prepared": {
+            "bytes": 571,
+            "sha256": "0de91e9d2febf03a1f6905d988bf8c1f754bbdebeb7fbbd7a4ced26ec3e0ae4b"
+          },
+          "submitted": {
+            "bytes": 258,
+            "sha256": "b8b82f7e442e3fd9342e9b92382844e7b35aae1e9728fb2eb2f2841943632709"
+          },
+          "wave": "standing",
+          "window": 11
+        }
+      },
+      "follow": "1143",
+      "next_comparison": "1142",
+      "old_follow_pin": {
+        "bytes": 396,
+        "sha256": "8e797c51599da3ac8dd761fb868eb3d538a59d85b31bca2ea40723c75efa8701"
+      },
+      "pairs": [
+        {
+          "boost": [
+            2.0,
+            -1.0,
+            0.5
+          ],
+          "maximum_geometry": 1.2767567408972136e-14,
+          "maximum_normalized_L1": 9.830379791467791e-14,
+          "passed": true
+        },
+        {
+          "boost": [
+            10.0,
+            7.0,
+            -3.0
+          ],
+          "maximum_geometry": 1.110223123630775e-14,
+          "maximum_normalized_L1": 1.7934774699458345e-12,
+          "passed": true
+        }
+      ],
+      "pilot_pin": {
+        "bytes": 762,
+        "sha256": "e13d7d37d1f139088abbf819827d8685183760e62606458a266a3f312445ecb6"
+      },
+      "verified": [
+        {
+          "checkpoint": {
+            "bytes": 82500,
+            "sha256": "3b8bc30c61ca57da1c7335aa4b2af8dafcecd0d68a838a64810c773aa90b8388"
+          },
+          "intervals": 257,
+          "job": "1113",
+          "raw_sha256": "a3f2c6f7d2dcde3cfc95e7d476310082b134345b2f51322b805935df0e7bc031",
+          "review": {
+            "bytes": 1034014,
+            "sha256": "277231f032b6709f258b9bd3b28621a9fe2932384cac6b83b7c51bb692ecefed"
+          }
+        },
+        {
+          "checkpoint": {
+            "bytes": 82500,
+            "sha256": "912b0e81e855787ff3a304f0ecfa3b4af243300fc42ab823f198d4ff71b45071"
+          },
+          "intervals": 257,
+          "job": "1114",
+          "raw_sha256": "1eb1bb96cd8cf06eed3b952cf2bbbcbb5d8f2c267701d2c36a0defb25792e2f0",
+          "review": {
+            "bytes": 1034027,
+            "sha256": "e8d497b2e526b6dda1a0e9e74aa161635e924e3ddfc2a80a10f82a32a60f2618"
+          }
+        },
+        {
+          "checkpoint": {
+            "bytes": 82500,
+            "sha256": "5aafc5bab520617a77f75dc10902f8754a4aa32492ea8aefe692b814a2c0b1c9"
+          },
+          "intervals": 257,
+          "job": "1115",
+          "raw_sha256": "ceb19c932f17685cd83904635f50327aff98c9752cdd7d3c383388fae0be1f43",
+          "review": {
+            "bytes": 1034105,
+            "sha256": "d6892c4501e6422aefb1b5e29ae9a5bd0a652732f22a61daa6d7cf6627171312"
+          }
+        }
+      ],
+      "window12": {
+        "standing-0": "1139",
+        "standing-1": "1140",
+        "standing-2": "1141"
+      }
+    },
+    "travelling": {
+      "comparison": {
+        "comparison": {
+          "bytes": 16538,
+          "sha256": "aa75422dbb28bdc7821e4453245ba82e069ea57c01f5d2a7022b57271d803523"
+        },
+        "end": 0.022967762976848966,
+        "job": "1112",
+        "passed": true,
+        "period_complete": false,
+        "previous": {
+          "active": [],
+          "completed": [
+            "1109",
+            "1110",
+            "1111"
+          ],
+          "jobs": {
+            "travelling-0": "1109",
+            "travelling-1": "1110",
+            "travelling-2": "1111"
+          },
+          "prepared": {
+            "bytes": 579,
+            "sha256": "6484d9391fd081f272fd2fbd25c30ad9a22cbb8bb7e77987aeb659ebb0ab6569"
+          },
+          "submitted": {
+            "bytes": 264,
+            "sha256": "9e2a504d5919815e8c42bd5481a0fa0589bb9b25faa2306c60d14351d9a2be75"
+          },
+          "wave": "travelling",
+          "window": 11
+        }
+      },
+      "follow": "1137",
+      "next_comparison": "1136",
+      "old_follow_pin": {
+        "bytes": 398,
+        "sha256": "592b3e6a99c9b79ce2993ba0c97b043ea9a87d14aac99503d9018e7a4f499d7a"
+      },
+      "pairs": [
+        {
+          "boost": [
+            2.0,
+            -1.0,
+            0.5
+          ],
+          "maximum_geometry": 1.2767567408972136e-14,
+          "maximum_normalized_L1": 6.343314520366244e-14,
+          "passed": true
+        },
+        {
+          "boost": [
+            10.0,
+            7.0,
+            -3.0
+          ],
+          "maximum_geometry": 1.110223123630775e-14,
+          "maximum_normalized_L1": 1.941869513362134e-12,
+          "passed": true
+        }
+      ],
+      "pilot_pin": {
+        "bytes": 772,
+        "sha256": "16d3735a4e2f21081665cc6e793d9b38f49635a0013c7db882c137c7bb7b8d1c"
+      },
+      "verified": [
+        {
+          "checkpoint": {
+            "bytes": 82500,
+            "sha256": "a9a94d3d47b5267e24830c3a552b2b853ff0eed938d8b6ab702f65b77f9df11e"
+          },
+          "intervals": 257,
+          "job": "1109",
+          "raw_sha256": "cc29ae5d905486aea9281b4d9e5c9b60aa64fa0a314b28da388a7e2f38f57792",
+          "review": {
+            "bytes": 1033983,
+            "sha256": "4706059d7ccc6cbbf1d6238376dfe9f4baece7d16c2751a759cef8ec4b0608cb"
+          }
+        },
+        {
+          "checkpoint": {
+            "bytes": 82500,
+            "sha256": "895a89a6754d7f373201a3086a617bc772dd9c41ef0c773fbd996b7946aedfe3"
+          },
+          "intervals": 257,
+          "job": "1110",
+          "raw_sha256": "c9906fd369371301d31f10921d2eb8fc413283f439dee369190c0ddd75b35dbc",
+          "review": {
+            "bytes": 1033749,
+            "sha256": "a3e7002aa035398f67dbe13e1c39a50a92eb1e5d26d117ed42ee219ec978527e"
+          }
+        },
+        {
+          "checkpoint": {
+            "bytes": 82500,
+            "sha256": "4257d2994ba5f966052720b3eeb487384bd0903c1d18cd9bb2fcf9294fb83dda"
+          },
+          "intervals": 257,
+          "job": "1111",
+          "raw_sha256": "53f20f2345b58f099c4d338ef3a17e67c8c7f6e21b0a077065202fbd99433529",
+          "review": {
+            "bytes": 1033881,
+            "sha256": "db2fbb8894167d40661f31219de50feafa721ac46e0d4510565cfe821add5555"
+          }
+        }
+      ],
+      "window12": {
+        "travelling-0": "1133",
+        "travelling-1": "1134",
+        "travelling-2": "1135"
+      }
+    }
+  },
+  "whole_B01": false,
+  "window": 11
+}

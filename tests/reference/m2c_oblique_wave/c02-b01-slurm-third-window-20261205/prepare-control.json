@@ -1,0 +1,148 @@
+{
+  "changed_baseline_rejected": true,
+  "native_executed": false,
+  "prepared": {
+    "standing": {
+      "parent": {
+        "bytes": 15183,
+        "sha256": "32fd628690a397ce535765dc912a93db91f65055bd3c625eb9b8d422f293c977"
+      },
+      "prepared": {
+        "standing-0": {
+          "case": {
+            "bytes": 961,
+            "sha256": "c59bd18e18862f15652eb4ae0694fe9e2ff390f992ca3aa78044416aebe5715a"
+          },
+          "preflight": {
+            "bytes": 262,
+            "sha256": "a0f04e44e943942d2b2b4aa551b3853ed42b65fb9610af36e202a03f6e6563c3"
+          },
+          "readers": {
+            "fourier_cell.py": {
+              "bytes": 6438,
+              "sha256": "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8"
+            },
+            "initial_geometry.py": {
+              "bytes": 10400,
+              "sha256": "4d47bd3d1001abedaa5ac3cc7bf31152d1a74dcf884b62e28a60d190d2ed6aa5"
+            }
+          },
+          "same_checkpoint": true
+        },
+        "standing-1": {
+          "case": {
+            "bytes": 961,
+            "sha256": "64256248d4e2b3c934faa803ed49918925cc1e2ea22d394ea8fb19ea6a72e736"
+          },
+          "preflight": {
+            "bytes": 262,
+            "sha256": "49dd195e25be71fd95104cd209b152f123cdcd576a11809e59557ae7289b0f19"
+          },
+          "readers": {
+            "fourier_cell.py": {
+              "bytes": 6438,
+              "sha256": "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8"
+            },
+            "initial_geometry.py": {
+              "bytes": 10400,
+              "sha256": "4d47bd3d1001abedaa5ac3cc7bf31152d1a74dcf884b62e28a60d190d2ed6aa5"
+            }
+          },
+          "same_checkpoint": true
+        },
+        "standing-2": {
+          "case": {
+            "bytes": 961,
+            "sha256": "d5727c3c06e57305b6bfca06453e3d259ba1456a67b9a95c142ce28ad492a2f1"
+          },
+          "preflight": {
+            "bytes": 262,
+            "sha256": "08f621271f46f96e74cf41ed66cd0a6efbcdf7b61c867acd1a90d4dee80cb2ca"
+          },
+          "readers": {
+            "fourier_cell.py": {
+              "bytes": 6438,
+              "sha256": "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8"
+            },
+            "initial_geometry.py": {
+              "bytes": 10400,
+              "sha256": "4d47bd3d1001abedaa5ac3cc7bf31152d1a74dcf884b62e28a60d190d2ed6aa5"
+            }
+          },
+          "same_checkpoint": true
+        }
+      }
+    },
+    "travelling": {
+      "parent": {
+        "bytes": 15168,
+        "sha256": "4f99182bf7ac266a30babf7dbab60b0e082b6b86a723d12da1c3490868f0d353"
+      },
+      "prepared": {
+        "travelling-0": {
+          "case": {
+            "bytes": 965,
+            "sha256": "ef46b2c162c76e78a179a47c966290f4f0817c10bfa34b4e032b29de747350e4"
+          },
+          "preflight": {
+            "bytes": 262,
+            "sha256": "872992859915d5a7ff5d29b118b52a411118a0d846e051ac2602af2f0ff4197f"
+          },
+          "readers": {
+            "fourier_cell.py": {
+              "bytes": 6438,
+              "sha256": "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8"
+            },
+            "initial_geometry.py": {
+              "bytes": 10400,
+              "sha256": "4d47bd3d1001abedaa5ac3cc7bf31152d1a74dcf884b62e28a60d190d2ed6aa5"
+            }
+          },
+          "same_checkpoint": true
+        },
+        "travelling-1": {
+          "case": {
+            "bytes": 965,
+            "sha256": "35d05645ff15515d565d74697e8074d832a859c957e389de24db9edc5bed4c20"
+          },
+          "preflight": {
+            "bytes": 262,
+            "sha256": "0cccb56249d7b7d6c29b08aa48e9f5d9f7b0eafc592144426b00e12a6b331ef3"
+          },
+          "readers": {
+            "fourier_cell.py": {
+              "bytes": 6438,
+              "sha256": "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8"
+            },
+            "initial_geometry.py": {
+              "bytes": 10400,
+              "sha256": "4d47bd3d1001abedaa5ac3cc7bf31152d1a74dcf884b62e28a60d190d2ed6aa5"
+            }
+          },
+          "same_checkpoint": true
+        },
+        "travelling-2": {
+          "case": {
+            "bytes": 965,
+            "sha256": "98cb26f85d671c07d2d35d6d1b8cb37d53a271babc8aba9d2032032d1542f38c"
+          },
+          "preflight": {
+            "bytes": 262,
+            "sha256": "23805c49b92e43906b90e6791fb6dfd94965669bf432ffdf018b52036ac4f7d0"
+          },
+          "readers": {
+            "fourier_cell.py": {
+              "bytes": 6438,
+              "sha256": "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8"
+            },
+            "initial_geometry.py": {
+              "bytes": 10400,
+              "sha256": "4d47bd3d1001abedaa5ac3cc7bf31152d1a74dcf884b62e28a60d190d2ed6aa5"
+            }
+          },
+          "same_checkpoint": true
+        }
+      }
+    }
+  }
+}

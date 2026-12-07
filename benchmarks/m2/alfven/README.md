@@ -3143,6 +3143,901 @@ reviewed fixed and rigid wave pairs now pass on regular and jittered
 in the roadmap.
 [Rigid standing boosts and complete jittered result inventory](../../../tests/reference/m2c_oblique_wave/c02-b01-jitter-rigid-standing-20261203/verification.json)
 
+### Deforming-wave boost through the first certified window
+
+Use the two previously reviewed $8^3$ regular-shear wave catalogs and
+the level-eight certified Heun window with cap $T/128$. For each wave,
+run the same metric magnetic reconstruction and executable once in the
+original frame and once for each B01 boost. The
+`metric-event-boost-checkpoint WAVE CATALOG THREADS CAP_COUNT LEVEL BOOST OUTPUT`
+selection adds the boost to the fluid, generator and reference velocities.
+Its first-window checkpoint identity binds that boost. Each selection is
+a separate four-CPU, 16 GiB REANA workflow with a four-hour child limit.
+
+The independent checkpoint reader reconstructs the wrapped geometry and
+the analytic fields in each frame, verifies every mandatory positive face
+sample and both physical stage ledgers, and retains the native initial and
+final cell rows. Test the actual joint coordinate and conserved-state
+transformation at the two shared times, $0$ and $T/128$. Use the same
+geometry, $10^{-8}$ normalized L1, $10^{-9}$ mean-field and $10^{-10}$
+budget limits as the other B01 cases. Require each trajectory to complete
+the window and resolve a face birth. This measures the registered first
+topology-changing window. Full-period comparisons and the other B01
+fixtures have their own acceptance gates.
+
+All four original boosted executions reached their 512-cell initial
+snapshot and stopped before the first physical step with the exact
+arithmetic error `dyadic product words`.
+[Original native traces and receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-deforming-b87442d608-first-failures/verification.json).
+
+Both original unboosted windows passed independent review. The standing
+and travelling runs each completed 256 intervals and all 3,036 compulsory
+face samples. The campaign verdict remains open pending a passing boost
+comparison. [Complete original campaign evidence](../../../tests/reference/m2c_oblique_wave/c02-b01-deforming-b87442d608/verification.json).
+
+The coefficient-reduction revision removes positive common content from
+large exact pseudo-remainders at each elimination. With coefficients
+$s_i m_i 2^{e_i}$ and odd $m_i$, the integer content after alignment is
+$\gcd(m_i)$ and the common binary scale is $2^{\min_i e_i}$. Both factors
+are positive. Dividing by them preserves all signs, zeros and
+multiplicities. Each following pseudo-division therefore has the same
+remainder sign as before while carrying fewer redundant integer limbs.
+The same word limit still applies. Before releasing new boosted
+evolutions, run both exact arithmetic controls and reconstruct the clock
+with the two actual boosted velocity sets and the original $T/128$ cap.
+
+The rebuilt executable passed the four exact controls. Both boosted
+geometry-only replays passed the original word bound. They certified
+3,068 and 3,120 face witnesses in 8 and 18 represented clouds. Their
+level-eight schedules contain 263 and 265 intervals respectively.
+This clock-only verdict releases the rebuilt standing and travelling
+windows for their physical boost comparisons. [Exact controls, clock records and receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-primitive-clock-51b3bba74c/verification.json).
+
+The two rebuilt unboosted runs each passed 256 intervals and all 3,036
+compulsory face samples. [Rebuilt campaign results](../../../tests/reference/m2c_oblique_wave/c02-b01-deforming-51b3bba74c/verification.json).
+
+All four rebuilt boosted runs constructed the complete geometry clock.
+They stopped before the first physical step with
+`non-simple moving periodic vertex`. Six short diagnostics reproduced
+the error at the first scheduled tick, 4096, and at ticks 4095 and 4097,
+for both boosts. At tick 4096, initialization passed on the boosted
+coordinates when polygon differentiation used the original shear speeds.
+It failed on the unboosted coordinates when differentiation used the
+rounded sums of shear and boost. The boost can change the relative
+velocity words before the exact tangent test. [Four original rejections
+and twelve independent diagnostics](../../../tests/reference/m2c_oblique_wave/c02-b01-first-node-51b3bba74c/verification.json).
+
+The separately named `geometry-split-boost` diagnostic retains the
+deformation velocity $\boldsymbol w_i$ and uniform translation
+$\boldsymbol b$ separately. It rounds the exact lifted position
+$\boldsymbol r_i(0)+t(\boldsymbol w_i+\boldsymbol b)$ once before exact
+periodic recentering. The shape derivative uses
+$\boldsymbol w_j-\boldsymbol w_i$. Translation then adds
+$\boldsymbol b\cdot\boldsymbol n_f$ to face normal speed and
+$\boldsymbol b$ to each face and cell centroid velocity. The area
+vector, covariance and volume derivatives retain their deformation
+values. The rate digest binds the deformation and translation.
+
+The diagnostic takes `WAVE CATALOG THREADS ELAPSED_BITS BOOST` and
+exports the actual rounded owner cloud, oriented face rates and
+shared-face magnetic curl and geometry derivative. Validate the
+rounding and the two boost cases at the original first-node time.
+
+All three split-translation controls passed on REANA. Both 512-cell
+diagnostics passed the independent position and winding check at the
+original first-node time. They exported 3,107 and 3,115 oriented faces,
+with maximum cell volume-rate residual $9.40\times10^{-17}$ and maximum
+volume-weighted mean curl derivative $1.10\times10^{-19}$. Both measured
+unit total volume. [Two geometry diagnostics and three native controls](../../../tests/reference/m2c_oblique_wave/c02-b01-split-geometry-d699d0c3b3/verification.json)
+
+The `geometry-split-boost-clock WAVE CATALOG THREADS CAP_COUNT BOOST`
+diagnostic certifies the relative affine path using the deformation
+velocities. Each candidate knot checks both oriented face incidences
+on the represented translated cloud. The geometry plan identifies its
+translation. A coupled candidate requires the same split path through
+positive weighted Heun stages, a matching checkpoint and a fresh B01
+comparison against the same physical gates.
+
+Both split clocks reproduced the original 3,036 continuous face witnesses
+and root brackets. Each clock certified 256, 512 and 1,024 intervals
+with zero fluid steps. The first translated-seam control reached its
+fixture image limit. The same geometry code passed after the fixture
+used the registered image budget.
+
+The candidate command
+`metric-event-split-boost-step WAVE CATALOG THREADS CAP_COUNT LEVEL BOOST`
+uses the split path in the first coupled Heun interval. Boost zero
+selects the same representation with zero common translation. Each
+predictor and corrector builds the physical face velocity from the
+separate translation and the deformation rates. The auxiliary
+origin and conservative gas evolve in the represented world chart.
+Both Riemann stages retain the oriented exchange ledger.
+
+`metric-event-split-boost-checkpoint` adds an output checkpoint to the
+same arguments and runs the full selected window.
+`metric-event-split-boost-resume` takes the same arguments followed by
+the preceding finest checkpoint and output path. Its binary envelope
+binds the split translation, and each owner record retains its
+deformation velocity. Review the first accepted step, its exact
+checkpoint reconstruction and the matched translated clocks before
+releasing full pressure, conservation and B01 comparisons.
+
+For the first full window, the checkpoint reader verifies the split
+translation, executable hash, wave metadata and stored deformation
+velocities. Each saved cloud is reconstructed from the initial positions
+and the exact sum of the translation and deformation speeds at the
+represented step time. The same geometry, positivity, conservation and
+mean-field limits apply to all three frames. The independent boost
+comparison uses the two reviewed endpoints through $T/128$.
+
+All six split first steps passed individual geometry, positivity and
+conservation reviews. The four frame comparisons passed at the initial
+state. At the end of the first Heun step, the worst geometry difference
+was $6.67\times10^{-16}$ and the measured mean-field differences were
+zero. The maximum state differences ranged from $1.11\times10^{-7}$ to
+$2.94\times10^{-7}$, above the $10^{-8}$ limit in every pair. The first
+full-window workflows remain held. The full-window reader passed all
+four independently executed controls. [Measured steps, boost verdicts
+and reader receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-split-first-step-0019ab3b06/verification.json).
+
+Four ledger assemblies from the original traces reproduced the final
+frame-dependent gas update to $4.69\times10^{-14}$ per unit cell volume.
+The weighted corrector face-rate differences accounted for normalized
+momentum L1 differences of $1.11\times10^{-7}$ to $2.94\times10^{-7}$.
+The predictor and geometric-conservation contributions stayed below
+$2.26\times10^{-15}$. Each pair had 54 or 70 unmatched corrector faces.
+Their maximum area was $1.76\times10^{-23}$ and their direct momentum
+contribution stayed below $1.25\times10^{-26}$. These measurements
+localize the discrepancy to the fluxes on faces shared by both frames.
+[Gas flux decomposition and read-only workflow receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-split-flux-9ebf2979ac/verification.json).
+
+`metric-event-split-resolved-face-step` tests whether roundoff-area
+faces alter gas reconstruction on their resolved neighbours. The
+limiter and pressure stencil use faces with
+$A_f>64\epsilon\min(V_i,V_j)^{2/3}$, where $\epsilon$ is binary64
+machine epsilon. The other faces use first-order owner-cell gas traces.
+Their oriented flux, geometry and magnetic reconstruction still enter
+the physical step. Run all six matched first steps and both boosts for
+each wave through the same independent review and state limits. A
+passing first-step result would release a separate full-window test.
+
+The first build passed formatting and failed strict Clippy because the
+restart test module needed the face-reconstruction enum import. The
+test import was corrected for a fresh build. [Original build and passing
+Python reader receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-face-build-334949d749/verification.json).
+
+The second build reached the example and exposed an omitted dispatch
+arm for the induction-rate label. The resolved-face profile now has
+its own diagnostic label. [Second build receipt](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-face-build-8896d45ef3/verification.json).
+
+The corrected resolved-face build passed all four targeted controls.
+All six first steps on the $8^3$ regular deforming mesh passed independent
+geometry, positivity and conservation review. All four joint boost
+comparisons met the original $10^{-8}$ state limit. At the first accepted
+endpoint the largest normalized state difference was
+$1.480\times10^{-13}$, the largest geometry difference was
+$6.662\times10^{-16}$ and the measured mean-field differences were zero.
+[Native results, reader and boost receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-face-first-step-ed018898f3/verification.json).
+
+The full-window command is `metric-event-split-resolved-face-checkpoint
+WAVE CATALOG THREADS CAP LEVEL BOOST OUTPUT`. The registered comparison
+starts fresh at level 8 with both wave types and three frames per wave.
+The independent reader binds the resolved-face checkpoint's distinct
+format word and case digest, and rejects mixed-profile boost pairs.
+Full-window numerical acceptance requires all 256 intervals, the
+3,036 compulsory face samples and the existing endpoint limits.
+
+The coupled build passed the three exact controls, including first-step
+restart and the original Cartesian root. The independent physical reader
+passed its import and rejects a trajectory that loses the deformation
+velocity in the rounded boost. The first-step and full-window wave
+comparisons retain separate physical gates. [Split clocks, restart and
+reader receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-split-clock-and-restart-0019ab3b06/verification.json).
+
+#### Continuing the resolved-face comparison
+
+The four independent first-window boost comparisons passed at $8^3$,
+with a largest normalized L1 difference of $2.72\times10^{-9}$.
+[Registered first-window evidence](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-face-window-newton-39e1acbc1e/verification.json)
+
+Use the same executable and catalog for every window of each frame.
+The resume command takes the reviewed checkpoint from the preceding
+level-eight window.
+
+```sh
+m2c-alfven metric-event-split-resolved-face-resume \
+  travelling catalog.txt 4 128 8 2 parent.bin checkpoint.bin
+```
+
+The capture and independent review bind the parent digest, source, wave,
+mesh, cap and boost. The reviewer checks that the resumed physical
+snapshot matches the previous endpoint exactly. The pair comparison
+checks the actual start and end times in both frames and removes the
+common boost at those absolute times. The first window retains the
+registered 3,036 compulsory face samples and face-birth check. Later
+windows verify every witness in their own certified event plan, including
+windows with no face birth.
+
+The Newton restart control used a 27-cell deforming product with cap
+$T/4096$. Both the base frame and $(10,7,-3)$ completed two consecutive
+256-step windows with byte-identical physical handoffs. The second
+endpoint's largest normalized L1 difference was $6.55\times10^{-13}$.
+The native path rejected a different boost, cap, refinement level or
+executable. The updated reader reproduced all four archived first-window
+comparisons byte for byte.
+
+The checkpoint pins the executable. The registered continuation under the
+new build starts with a fresh first window for each frame. Full-period
+B01 acceptance requires the corresponding independently reviewed window
+and pair chains.
+[Native restarts, capture controls and replay evidence](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-face-resume-d3a7559/verification.json)
+
+To reduce the full period, prepare a JSON manifest with schema
+`m2c-b01-resolved-face-period-input-v1` and a `waves` object containing
+`standing` and `travelling`. Each wave contains its windows in order.
+Every window lists the three independently reviewed JSON reports in boost
+order 0, 1 and 2. Each report entry gives its `path`, byte count
+(`bytes`) and `sha256`. Paths can be relative to the manifest.
+
+```sh
+PYTHONPATH=scripts python3 -B benchmarks/m2/alfven/review_b01_period.py manifest.json period-review.json
+```
+
+The reducer checks each reviewed parent checkpoint, parent report and
+resumed physical snapshot before comparing each pair in the common
+frame. It requires one source, executable and catalog across the matrix.
+Both chains must start at zero and reach the exact represented period
+for a passing verdict. An incomplete chain writes a partial report
+and exits with status 1.
+
+The Newton regression reproduced the four comparisons from the six
+archived first windows at $T/128$. It kept the period verdict incomplete.
+The controls also exercised exact terminal coverage, missing windows,
+duplicate workflows and altered parent lineage. A passing period
+report covers the registered regular deforming wave matrix. The
+remaining B01 cases have separate gates.
+[Chain controls and original first-window prefix](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-face-period-reducer-2d73a6d/verification.json)
+
+The same comparison accepts native Slurm identities in the form
+`slurm/<job-id>`. Each window must have a distinct allocation identity
+throughout the matrix. The Newton controls passed all 16 tests and
+reproduced the four archived REANA comparisons.
+[B01 Slurm identity and historical replay controls](../../../tests/reference/m2c_oblique_wave/c02-b01-slurm-workflow-identities-20261205/verification.json)
+
+The Newton driver verifies the frozen executable and catalogue, captures
+the complete native trajectory and replays the geometry, gas, and
+magnetic checks from the published reader. It accepts a sealed checkpoint
+and its reviewed parent for continuation. Jobs 527–532 start the six
+registered first windows on the restart-capable build, with four CPUs
+and 16 GiB per allocation.
+[First-window inputs, job receipts and launcher pins](../../../tests/reference/m2c_oblique_wave/c02-b01-slurm-first-windows-20261205/verification.json)
+
+Jobs 543 and 544 each wait for the three independently reviewed frames
+of one wave. The continuation controller checks their published
+receipts and applies the registered boost limits. A passing window
+releases the three next runs from their own sealed checkpoints.
+The preflight rejected all six first-window outputs while their
+independent reviews were still open.
+[Controller source, checked inputs and scheduler dependencies](../../../tests/reference/m2c_oblique_wave/c02-b01-slurm-second-window-20261205/verification.json).
+
+All six first-window reviews passed 256 intervals and 3,036
+compulsory face samples per run. Replaying both frame comparisons
+for each wave reproduced the original controller results. Through
+`T/128`, the largest normalized state difference was
+$2.714\times10^{-9}$ against the $10^{-8}$ limit, and the reported
+scaled mean-field differences were zero. The controllers released
+second-window jobs 550–555 from the six verified checkpoints.
+[First-window results and second-window submissions](../../../tests/reference/m2c_oblique_wave/c02-b01-slurm-window1-results-20261205/verification.json)
+
+
+Slurm controllers 559 and 560 wait on the three second-window cases
+for each wave. Each controller checks the sealed reviews and both
+boost comparisons before it releases the third window. For that window
+only the two independent Fourier review modules change. The preparer
+matched six staged checkpoint, case and executable inputs and
+rejected a changed original review module.
+
+Both travelling-wave boost comparisons passed the second window
+through `T/64`. The largest normalized state difference was
+$1.014\times10^{-9}$ against the $10^{-8}$ limit. The second-window
+comparison replay reproduced every stored result. Slurm jobs 600–602
+bind the three reviewed checkpoints to their own third-window runs,
+with controller 603 waiting for those results.
+[Second-window comparisons and third-window submissions](../../../tests/reference/m2c_oblique_wave/c02-b01-travelling-second-window-pairs-20261205/verification.json)
+
+A replay of the first accepted interval from the strongest travelling
+boost in job 532 produced byte-identical results with both readers.
+The replay covered 1,024 cell bounds, the face inventories and one
+physical ledger. It took 25.81 seconds with the original reader and
+17.16 seconds with the updated reader on the same two cores. This
+timing covers one interval. Full-period B01 validation remains open.
+[Reader replay, preflights and third-window dependencies](../../../tests/reference/m2c_oblique_wave/c02-b01-slurm-third-window-20261205/verification.json)
+
+Handoffs 565 and 566 wait for the corresponding third-window
+controllers. Each reads the three actual third-window allocations
+from their sealed submissions. It then queues the fourth-window
+controller behind those frames. The fourth-window controller applies
+the same two boost limits before releasing any evolution. It uses
+the exact vertex products from the independently replayed C02
+reader. The handoff preflight checked all six original second-window
+allocations and exercised the exact reader substitution.
+[Frame checks, reader identities and Slurm handoffs](../../../tests/reference/m2c_oblique_wave/c02-b01-slurm-fourth-window-handoff-20261205/verification.json)
+
+The second standing window's baseline and moderate-boost runs, 550 and
+551, each passed independent review over 258 intervals. Their paired
+magnetic L1 difference reached $2.1223\times10^{-8}$ relative to the
+wave amplitude at $T/64$, exceeding the registered $10^{-8}$ limit.
+The paired geometry passed and the scaled mean-field difference was
+zero. This is a failed B01 boost comparison.
+
+The rounded restart positions had a relative spread of $2^{-53}$
+after subtracting the common translation. The two event plans
+contained 3,099 and 3,110 compulsory face samples and first differed
+in their accepted tick partitions at interval 130. The magnetic
+difference already exceeded the limit at a matched time before that
+partition differed. These records bound the onset of the error and
+leave the cause of the earlier magnetic growth open.
+[Exact failed comparison, clock and state observations](../../../tests/reference/m2c_oblique_wave/c02-b01-standing-window2-moderate-boost-failure-20261205/verification.json)
+
+The original larger boost `(10, 7, -3)` completed independent review
+over 261 intervals. Its matching-time magnetic L1 difference reached
+$2.18592\times10^{-8}$ against the same $10^{-8}$ limit. The geometry
+difference was $2.00\times10^{-15}$ and the measured scaled mean-field
+difference was zero. Controller 559 recorded both failed second-window
+boost comparisons and ended before releasing the third window.
+[Both original second-window boost comparisons](../../../tests/reference/m2c_oblique_wave/c02-b01-original-standing-second-window-pairs-20261205/verification.json)
+
+A read-only replay of both complete native traces located the first
+standing-wave boost failure at interval 119, tick 487424. The magnetic
+difference there was $1.00154\times10^{-8}$ of the wave amplitude.
+Over the matched intervals through that time, independently summing
+the signed, GCL-corrected corrector exchanges gave a cumulative
+finite-volume target difference of $7.33903\times10^{-11}$. The
+corresponding realized field change differed by $1.01168\times10^{-8}$.
+The frame difference in the realized change minus the target change was
+$1.01484\times10^{-8}$. These norms use the same baseline volumes
+and sum the signed vector contributions before evaluating their magnitude.
+The spatially centered potential difference grew from
+$1.032\times10^{-7}$ to $3.824\times10^{-7}$ of the wave potential
+scale. The archived screen solves at interval 119 all took 25 iterations
+with relative residuals below $4.27\times10^{-12}$.
+[Exact trace identities, measured rates and replay](../../../tests/reference/m2c_oblique_wave/c02-b01-standing-window2-induction-diagnostic-20261205/induction-diagnostic.json)
+
+A fresh stage evaluation reconstructed each saved cell volume and
+magnetic field bit for bit at both ends of the window. Selecting the
+upwind potential donor by the actual directional fit weight produced
+the same frame difference, to the displayed precision, as selecting
+it by the centroid contraction. The L1 differences of the realized
+rates were $1.537\times10^{-5}$ at the start and
+$1.676\times10^{-5}$ at the end, in wave amplitudes per code time.
+The physical face flux and cleaning rows within each stage were
+identical across the two donor selections. The shared incidences had
+no geometric donor sign changes between frames at either saved time.
+[Complete rate and donor observations](../../../tests/reference/m2c_oblique_wave/c02-b01-standing-window2-induction-diagnostic-20261205/donor-probe-diagnostic.json)
+
+A second frozen-stage comparison applies the existing resolved-face
+criterion to the potential limiter as well as the gas limiter. Every
+oriented face still contributes to the transport fit and the flux.
+The largest face area found in just one frame was
+$1.181\times10^{-20}$. With the same cells and physical fluxes, the
+realized rate difference dropped to $3.580\times10^{-8}$ at the
+start and $2.775\times10^{-7}$ at the end, reductions of 429 and 60.
+Both frozen stages reproduced the original volumes and fields exactly,
+and their face exchange and cleaning rows matched between the two
+limiter selections. The evolving B01 comparison remains open.
+[Potential limiter measurements and source identities](../../../tests/reference/m2c_oblique_wave/c02-b01-standing-window2-induction-diagnostic-20261205/verification.json)
+
+The opt-in `metric-event-split-resolved-limiters-step` selects this
+potential limiter for the first physical Heun interval. Its gate uses
+the original 512-generator standing wave, cap `T/128`, level 8 and
+translations zero, `(2,-1,.5)` and `(10,7,-3)`. The independent
+review checks the original clock and face exchanges, positive density
+and pressure, the conserved budgets and the original frame and
+mean-field limits. The checkpoint round-trip control uses a distinct
+format word for this policy. The second-window failure remains part of
+the original profile's record.
+
+On Newton, formatting, strict Clippy and the release build passed.
+All three split-metric restart controls passed. The login-node native
+attempt reached its 100-second limit before the first physical step.
+Slurm allocations 570–572 run the three original standing-wave frames.
+Allocation 573 compares the independent reports after all three
+allocations succeed.
+[Build, failed attempt and Slurm release receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-limiters-first-step-20261205/verification.json)
+
+The corresponding `metric-event-split-resolved-limiters-checkpoint`
+and `metric-event-split-resolved-limiters-resume` commands write and
+read level-eight windows. Their metadata binds the limiter profile,
+wave, catalog, cap and frame to the checkpoint. The two-window
+standing comparison uses the same three frames and the original
+thresholds from the failed run. It starts fresh and releases the
+second window only after all three independently reviewed endpoints
+and both boost comparisons pass through `T/128`. The next gate
+repeats those checks through `T/64`.
+
+The Newton restart control used 27 generators and 256 intervals in
+each of two windows. The second window reproduced all saved cell and
+polygon rows at the handoff. The executable refused both a different
+limiter profile and a different boost. All 12 reader controls passed.
+Slurm controller 578 waits for first-step comparison 573. It verifies
+both comparisons before releasing the three first windows and records
+the second-window results after their independent reviews.
+[Restart controls, staged inputs and scheduler binding](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-limiters-two-windows-20261205/verification.json)
+
+Allocation 573 passed both first-step frame comparisons with maximum
+normalized $L_1$ differences of $4.35\times10^{-15}$ and
+$7.62\times10^{-14}$. Both normalized mean differences were zero.
+Controller 578 stopped before releasing a window because the saved
+JSON boost was a list and the replay returned a tuple. The corrected
+controller compares both complete reports in their JSON representation.
+It reproduced the original values and passed verification on all three
+unchanged window inputs. Slurm accepted recovery controller 604 using
+the archived successful comparison after the original allocation aged
+out of the job table. Controller 604 completed and released jobs
+605–607 from the verified inputs. Controller 608 depends on all three
+first-window reviews.
+[First-window launch receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-limiters-first-step-result-20261205/first-window-dispatch.json) · [Original comparison, failed launch and guarded recovery](../../../tests/reference/m2c_oblique_wave/c02-b01-resolved-limiters-first-step-result-20261205/verification.json)
+
+A new B01 controller can request eight independent review workers with
+`--review-workers 8`. Its source manifest includes the worker pool, checkpoint
+reader, Slurm wrapper and batch launcher. The native run uses four
+threads. The archived strongest-boost replay took 8.09 seconds with the
+original four-worker dispatch and 4.19 seconds with eight workers and one
+ordered block. Both worker counts reproduced the original state and
+conservation records, and historical preflights checked all six frame
+launches at both worker counts.
+[Worker study and exact source receipts](https://github.com/arm2arm/openmhd-rs-/blob/47531444df56dd6782dcbcd56ea1cd78c19d7762/tests/reference/m2c_oblique_wave/c02-checkpoint-review-worker-allocations-20261205/verification.json)
+
+In the strict-residual campaign, independent review took a median 75%
+of the measured native-plus-review time in the 12 completed frame
+windows. On Newton's second node, job 913 replayed the same six
+accepted intervals of the strongest travelling boost at four and
+eight workers. Median review time fell from 103.76 to 53.88 seconds
+(48.1%). All four replays matched the archived flux ledgers and
+produced identical geometry and harmonic records. Use the existing
+eight-worker allocation for new B01 reviews when CPU capacity allows.
+[Matched review measurements and resource receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-review-scaling-20261206/verification.json)
+
+Job 955 replayed the same six intervals with four physical cores.
+Two trials used exact edge enumeration and two used SciPy 1.13.1
+intersection proposals followed by exact certification. The certified
+path accepted 2,035 of 3,584 cell proposals in each repeat and used
+exact edge enumeration for the other 1,549 cells. Six geometry controls
+passed, including a forced fallback, and all four trials reproduced
+the archived geometry, harmonic and flux results. Median review time
+fell from 103.86 to 91.13 seconds (12.25%). The frozen NumPy 1.23.5
+manifest uses paths relative to its site directory. The first preparation
+stopped at that path check before submission. Job 955 used the preserved
+manifest from its original directory.
+[Exact replay measurements, package pins and geometry controls](../../../tests/reference/m2c_oblique_wave/c02-b01-certified-dual-replay-20261206/verification.json)
+
+Job 958 reused the previous snapshot's supporting plane identities as
+vertex proposals in the same four-core replay. It recomputed every
+proposed intersection from the current integer halfspaces and certified
+the complete oriented surface. Cells with missing supports or incomplete
+surfaces used the exact edge walk. The method certified 2,792 of the 3,072
+proposed cells in each repeat and used the edge walk for the other 280.
+All four trials matched the archived geometry, harmonics and fluxes.
+Median review time fell from 103.30 to 79.09 seconds (23.43%). The first
+allocation stopped when the reused sub-ulp control imported SciPy. Its
+corrected control calls the exact edge routine, and all seven controls
+passed.
+[Matched timings, exact controls and prototype source](../../../tests/reference/m2c_oblique_wave/c02-b01-exact-support-continuity-replay-20261206/verification.json)
+
+Job 964 replayed the strongest travelling boost's complete 257-interval
+window in 26.15 minutes with eight physical cores. Its full scientific
+report matched the original, including every flux ledger, both boost
+endpoints and the complete accepted clock. After the first snapshot,
+118,477 cells passed with the previous supports and 13,107 used the
+exact edge walk. [Full-window provenance and geometry counts](../../../tests/reference/m2c_oblique_wave/c02-b01-exact-support-continuity-replay-20261206/full-window-verification.json)
+
+
+The resolved-limiters standing wave passed both third-window boost
+comparisons through $3T/128$. The largest normalized $L_1$ difference
+was $1.15\times10^{-12}$ against $10^{-8}$. Jobs 692–694 continue
+the standing wave through window four. Jobs 696–698 start the
+travelling wave from the same binary and original catalogue. Each
+queued review checks all three original frame jobs and both boost
+comparisons before it can release the next window. The common
+full-period reducer requires both chains to reach the original end
+time under this shared source and executable.
+Standing review 695 passed both fourth-window comparisons through
+$T/32$. The largest normalized $L_1$ difference was $1.28\times10^{-12}$,
+and jobs 720–722 continued the three frames into window five. Review
+723 passed both fifth-window comparisons through $5T/128$. The largest
+normalized $L_1$ difference was $1.41\times10^{-12}$. Jobs 752–754
+advanced the same three frames through window six.
+[Fifth-window comparisons and sixth-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-common-standing-window5-20261206/verification.json)
+
+Review 755 passed both sixth-window comparisons through $6T/128$.
+The largest normalized $L_1$ difference was $1.44\times10^{-12}$
+against $10^{-8}$. Jobs 776–778 extend the same three frame
+trajectories into window seven before review 779.
+[Sixth-window comparisons and seventh-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-common-standing-window6-20261206/verification.json)
+
+On the original standing executable, review 779 passed through
+$7T/128$. Both boost comparisons covered 257 intervals in each
+frame, with a maximum normalized $L_1$ difference of
+$1.54\times10^{-12}$. Jobs 810–812 continue those three trajectories
+through window eight before review 813.
+
+The full-period reducer requires both waves on a common binary.
+The three standing runs 815–817 started the original input selections
+from time zero on the strict-residual travelling executable.
+Review 818 passed through $T/128$ with both boost pairs below
+$6.86\times10^{-13}$ in normalized $L_1$ against $10^{-8}$.
+The largest true residual across 1,536 Heun stages was
+$9.92\times10^{-12}$ against $10^{-11}$. Jobs 838–840 continue
+the three frames through the second window.
+[Seventh-window results and common-build standing release](../../../tests/reference/m2c_oblique_wave/c02-b01-standing-window7-and-strict-release-20261206/verification.json)
+[Common-build standing comparison and second-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-standing-first-window-20261206/verification.json)
+
+The common-build standing jobs 838–840 completed through $T/64$.
+Review 841 passed both boost comparisons with a maximum normalized
+$L_1$ difference of $9.25\times10^{-13}$. The largest true residual
+across the 1,554 Heun stages was $5.38\times10^{-12}$. Jobs 864–866
+started the third window from those checkpoints.
+[Second common-build standing window](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-standing-second-window-20261206/verification.json)
+
+Three independent gauge audits replayed the accepted timesteps in all
+four standing windows. Each of the 12 packed checkpoint offsets matched
+its sequential binary64 reconstruction. Across 6,190 stages the largest
+normalized magnetic-mean drift was $5.62\times10^{-15}$. The maximum
+checkpoint offset difference from the exact integration of the same
+time increments was $1.30\times10^{-15}$. The audits used the original
+deforming traces, which include face births. The separate S9 campaign
+qualifies the nonconstant gauge and auxiliary origin on periodic product
+grids. [S9 gauge and origin measurements](../../../docs/galaxy/M2C_NONCONSTANT_GAUGE.md#measured-s9-outcome)
+
+The separate resolved-face travelling comparison passed through
+$5T/128$ in job 719. Its largest normalized $L_1$ difference was
+$4.24\times10^{-9}$. This result belongs to the original resolved-face
+executable.
+
+On the first travelling window, the strongest boost in job 698 reached
+the endpoint and sealed its checkpoint. The independent stage review
+found one of 512 stages above the required $10^{-11}$ true residual.
+The corrector of step 198 reported $1.000001055038233\times10^{-11}$.
+The full trace passed the stage geometry, positivity and magnetic mean
+checks. Slurm cancelled its dependent comparison 699. For the
+resolved-limiters profile the repair restarts conjugate gradients from
+the recomputed residual when the recursive stopping check fires above
+the required true-residual tolerance. The original failed review remains
+in the record. The corrected build passed strict Clippy and all 17
+selected Rust tests. Job 736 repeats the original strongest-boost
+selection on the repaired executable with the same independent review.
+Jobs 737 and 738 run the original zero and moderate boosts with that
+executable. Gate 739 binds their independent reviews to job 736 and
+requires both boost comparisons to pass before releasing the next
+window. Review 739 passed both comparisons through $T/128$. The largest
+normalized $L_1$ difference was $6.34\times10^{-13}$ against $10^{-8}$.
+Jobs 765–767 continued all three frames through $T/64$. Review 768
+passed both second-window comparisons with a maximum normalized $L_1$
+difference of $9.43\times10^{-13}$. Jobs 797–799 advanced the same frames
+through $3T/128$. On all 1,550 Heun stages the recomputed residual
+stayed below $7.39\times10^{-12}$, against the $10^{-11}$ bound.
+Review 800 passed both boost comparisons with a maximum normalized
+$L_1$ difference of $1.13\times10^{-12}$ against $10^{-8}$.
+Jobs 827–829 advanced all three frames through $T/32$. Review 830
+passed both boost comparisons with a maximum normalized $L_1$
+difference of $1.26\times10^{-12}$. All 1,550 Heun stages met the
+$10^{-11}$ true residual bound, with a maximum of
+$9.986\times10^{-12}$. Jobs 855–857 started the fifth window from
+the verified fourth-window checkpoints.
+[Passing strict-residual comparison and second-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-travelling-first-window-20261206/verification.json) ·
+[Second-window comparison and third-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-travelling-second-window-20261206/verification.json) ·
+[Third-window comparison and fourth-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-travelling-third-window-20261206/verification.json) ·
+[Fourth-window comparison and fifth-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-travelling-fourth-window-20261206/verification.json) ·
+
+The same strict build passed standing windows three and four and
+travelling windows five and six. Independent jobs 867, 884, 858 and 880
+verified both required boosts at each window. Across 6,186 Heun
+stages and eight boost comparisons, the largest normalized state
+difference was $1.49\times10^{-12}$ against $10^{-8}$.
+The next standing and travelling windows start from the three
+independently reviewed checkpoints for each wave.
+[Four verified windows and next releases](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-continued-windows-20261206/verification.json)
+
+Both boosts also passed on the fifth and sixth strict standing windows.
+Jobs 907–909 closed the sixth window at $6T/128$ after 257 accepted
+intervals in each frame. Review 910 measured a maximum normalized
+$L_1$ difference of $1.44\times10^{-12}$ against $10^{-8}$ and zero
+recorded mean-field difference in both comparisons. Jobs 949–951
+continue from those three verified checkpoints.
+[Standing-window comparisons and seventh-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-standing-windows5-6-20261206/verification.json)
+
+Slurm controller 956 used the three original seventh-window jobs
+949–951. The previous controller 952 is held. A rehearsal from the
+sixth window reproduced both accepted boost comparisons and verified the
+original executable, catalog, checkpoints and reader bytes for every
+frame.
+[Successful rehearsal, controller source and Slurm receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-standing-review8-handoff-20261206/verification.json)
+
+Both seventh-window standing boost comparisons passed through $7T/128$.
+Every frame accepted 257 intervals. Across 1,542 predictor and
+corrector stages, the highest true projection residual was
+$5.35\times10^{-12}$ against $10^{-11}$. The largest normalized $L_1$
+difference was $1.55\times10^{-12}$ against $10^{-8}$. Controller 956
+released jobs 992–994 for window eight with four Rust solver threads and
+eight independent review workers per frame.
+[Standing-window comparison and eighth-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-standing-window7-20261206/verification.json)
+
+The seventh and eighth strict travelling windows passed both boost
+comparisons through $8T/128$. Each of the six frame runs accepted
+257 intervals. Across 3,084 predictor and corrector stages, the highest
+true projection residual was $7.54\times10^{-12}$ against $10^{-11}$.
+The largest normalized $L_1$ difference across all four boost
+comparisons was $1.65\times10^{-12}$ against $10^{-8}$.
+Jobs 959–961 started window nine from the three verified checkpoints.
+[Both window comparisons and ninth-window release](../../../tests/reference/m2c_oblique_wave/c02-b01-strict-travelling-windows7-8-20261206/verification.json)
+
+[Earlier third-window outcomes and common-profile launches](../../../tests/reference/m2c_oblique_wave/c02-b01-common-resolved-limiters-20261206/verification.json)
+
+### Certified support reuse in the B01 reviewer
+
+The independent checker proposes current vertices using the previous
+snapshot's oriented plane identities. It recomputes every intersection
+on the current planes and certifies the resulting closed surface
+against all current halfspaces. A failed proposal triggers complete
+exact edge enumeration.
+
+On the archived strongest travel boost from window six, eight
+physical cores and certified support reuse reproduced the full
+scientific report byte for byte. The replay checked all 257 intervals,
+258 snapshots and their independent flux ledgers. The integrated
+review took 24.37 minutes, compared with 65.45 minutes for the
+original retained review.
+
+Eight-snapshot blocks in a separate eight-worker replay (1012) produced
+the same scientific bytes on all 257 intervals. Wall time fell from
+24.37 to 23.08 minutes, a further 5.3% on this input. The live review
+keeps the qualified support-reuse implementation.
+[Matched timings and scientific output identity](../../../tests/reference/m2c_oblique_wave/c02-b01-exact-support-continuity-replay-20261206/snapshot-block-timing.json)
+
+Slurm gates 1010 and 1011 admit the next standing and travelling
+windows after their original prerequisites pass. The rehearsals
+verified the original solver inputs and the exact qualified reader
+sources. The next windows use four Rust threads and eight reviewer
+workers per frame.
+[Full replay, rehearsal and live gate receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-exact-support-continuity-replay-20261206/integrated-window-and-handoffs.json)
+
+### Exact integer accumulation of cell moments
+
+The candidate places each cell's rational vertices on their common
+integer grid. With grid denominator $s$, each oriented tetrahedron's
+integer determinant has the common volume factor $1/(6s^3)$.
+The determinant-weighted vertex sums give the centroid after one final
+division. The Fourier enclosure endpoints already share the
+$2^{128}$ denominator, so their volume-weighted sums also use integers.
+
+Job 1102 compared both implementations twice in reverse order on the
+same four physical cores. The replays covered six intervals, seven
+snapshots and 3,584 cell averages from the strongest travelling boost
+in window six. The geometry, Fourier enclosures and physical exchange
+diagnostics matched exactly. The median review time fell from 79.48 to
+55.97 seconds, a 29.6% reduction. Job 1103 reproduced the archived
+scientific report byte for byte across all 257 intervals, 258 snapshots
+and 132,096 cell averages in 18.07 minutes. All 21 reader controls passed
+in job 1119 after restoring the archived geometry fixture module to the
+test bundle. The candidate is eligible for a separately pinned reader
+handoff.
+[Matched timings, exact controls and candidate patch](../../../tests/reference/m2c_oblique_wave/c02-b01-integer-moments-prefix-20261206/verification.json)
+[Complete replay and reader controls](../../../tests/reference/m2c_oblique_wave/c02-b01-integer-moments-prefix-20261206/full-qualification.json)
+
+Job 1120 rehearsed the reader change on all six rounded-chart frames
+from window ten. The native executable, checkpoints, review parents and
+other reader modules matched the released inputs. A modified reader was
+rejected before preparation. Job 1121 then rebuilt the complete ten-window
+prefix from the original reports and reproduced all 40 passing frame
+comparisons.
+
+The first follow-on Slurm controllers, 1122 and 1123, attached the
+integer-moment handoff to the current pilot comparisons. The combined
+capture and worker handoff below uses that same continuation point.
+[Rehearsal, continuation sources and exact scheduler dependencies](../../../tests/reference/m2c_oblique_wave/c02-b01-integer-moment-handoff-20261206/handoff.json)
+
+### Lossless trace packaging
+
+Job 1127 measured packaging of the original 1.44 GB strongest travelling
+window-ten trace on one physical core. Each of the six trials reproduced
+every raw scientific byte and verified the complete transport-part order.
+The original gzip level 9 reproduced the archived compressed bytes.
+Median packaging took 184.31 seconds at level 9, 49.36 seconds at level 3
+and 38.24 seconds at level 1. Level 1 increased the compressed size from
+503.75 MB to 572.22 MB. These timings cover packaging the same completed
+native trace.
+[Exact trace identity, part verification and timing samples](../../../tests/reference/m2c_oblique_wave/c02-b01-trace-compression-20261206/verification.json)
+
+Job 1145 rehearsed the level-1 writer and the qualified integer-moment
+reader together for all six frames. The rehearsal preserved the native
+inputs and rejected altered source or proof. The actual capture function
+replayed the archived trace and reproduced the level-1 compressed digest
+and all 818 parts. The rehearsal ran no new physical evolution.
+[Capture rehearsal and source archive](../../../tests/reference/m2c_oblique_wave/c02-b01-trace-compression-20261206/handoff/)
+
+### Review worker count
+
+On the archived strongest travelling boost, job 1138 reproduced all
+six intervals and seven snapshots with 8, 12 and 16 review workers.
+Median times were 29.51, 24.02 and 22.99 seconds, respectively. Job 1146
+replayed the full 257 intervals on 12 physical cores, reproducing the
+entire independent report, including 132,096 cell averages, byte for
+byte. The full review took 15.34 minutes, compared with 18.07 minutes
+in the eight-worker replay.
+
+Job 1147 rehearsed all six frames with the qualified integer-moment
+reader and level-1 trace capture. It rejected oversized unqualified
+allocations, a 12-worker baseline allocation and a substituted replay
+digest. Controllers 1148 and 1149 depend on the original window-twelve
+comparisons. The previous downstream followers were held while still
+unstarted. The pilot runs window thirteen on its original setup. After
+its three reviews and two boost comparisons per wave pass, window
+fourteen uses four native Rust threads per case and 12 Python workers for
+the strongest boost. The other reviews use eight workers. The period
+reducer runs when both wave clocks reach the represented end time.
+[Benchmarks, rehearsal and Slurm dependencies](../../../tests/reference/m2c_oblique_wave/c02-b01-fast-review-handoff-20261206/handoff.json)
+
+### Travelling window ten at the negative periodic seam
+
+The large-boost run, job 1045, recorded 213 accepted intervals and
+214 complete snapshots. At the next endpoint, $t=0.020520913227894885$,
+16 generator coordinates crossed the negative $z$ seam. Their
+binary64 lifted positions require more than 53 significant bits
+after adding the unit period to obtain the primary coordinate.
+The exact recentering guard stopped the run before that stage and
+the window produced no checkpoint. Its dependent comparison was
+cancelled by Slurm.
+
+The exact-coordinate diagnostic matched all 512 macro anchors to
+the parent checkpoint, reconstructed every accepted clock interval
+and reproduced the last snapshot's coordinate words. Rounding the
+primary coordinate at the recorded winding would preserve the
+accepted prefix. Across the already planned knots of this window,
+the greatest additional unit-box coordinate error would be
+$1015/2^{64}$, below $2^{-54}$. This establishes the literal seam
+control for the opt-in `moving-mesh/rounded-unit-periodic-chart` build.
+Its translated-cloud path rounds the primary coordinate in the unit
+chart and canonicalizes an upper-seam rounding to the lower face and
+next winding. The independent checkpoint reader selects those exact
+coordinate words with the `periodic_chart: rounded-unit-v1` case
+field. The resumed windows retain the original independent physical and
+boost comparisons.
+[Original failure, coordinate words and exact replay](../../../tests/reference/m2c_oblique_wave/c02-b01-travelling-w10-seam-20261206/verification.json)
+
+### Rounded-chart restart from the nine-window record
+
+The recovered standing comparison, job 1078, passed both frame checks on
+the three original outputs after the first comparison stopped on a launcher
+argument error. The standing and travelling windows both reached
+`0.018791806071967336`.
+
+Newton job 1081 passed formatting, strict Clippy and the release build.
+It rebuilt all six reviewed endpoints under the opt-in rounded-chart
+executable. The restarts preserved every byte outside the two build
+fingerprints and the enclosing checksum. The native reader rejected
+substituted checkpoint, source and executable digests and an existing
+destination. Job 1082 passed 11 reader controls and checked all six
+staged inputs against the original independent reports.
+
+All six window-ten runs independently passed. Both waves reached
+$10T/128$, and all four boost comparisons passed. The largest normalized
+$L_1$ difference was $1.90\times10^{-12}$ against the $10^{-8}$ limit.
+The strongest boosts took about 16 minutes of native evolution each and
+nearly 33 minutes of independent review.
+Jobs 1089 and 1090 released the three frames per wave for window eleven.
+All six independent reviews passed. Both waves reached $11T/128$, and
+jobs 1116 and 1112 passed all four boost comparisons before releasing
+window twelve. The largest normalized $L_1$ difference was
+$1.94\times10^{-12}$ against the $10^{-8}$ limit. The complete
+rounded-chart period uses a separate manifest with the original build
+through window nine and a single verified transition to the rounded
+build.
+[Restart, control and Slurm release receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-chart-restart-20261206/verification.json)
+[Window-ten results and automatic handoff receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-chart-window10-20261206/window10-and-continuation.json) · [Controller sources](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-chart-window10-20261206/controller-sources.tar.gz)
+[Window-eleven results and window-twelve release](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-chart-window11-20261206/window11-and-continuation.json)
+
+Both waves completed window twelve through $12T/128$. The largest
+normalized $L_1$ boost difference was $2.03\times10^{-12}$. Both
+comparisons passed and released the six window-thirteen runs. The new
+controllers attached to the original window-thirteen frames and wait
+for their passing comparisons before changing the capture and review.
+[Window-twelve reviews and original window-thirteen receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-chart-window12-20261206/window12-and-continuation.json)
+
+Both window-thirteen comparisons passed at $13T/128$. The largest
+normalized $L_1$ boost difference was $2.15\times10^{-12}$ against
+the $10^{-8}$ limit. The six window-fourteen jobs started from the
+verified parent checkpoints and use the qualified integer-moment
+reviewer and gzip level 1 capture. The strongest boost in each wave
+has 12 review workers and retains four native Rust threads.
+[Window-thirteen reviews and window-fourteen release](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-chart-window13-20261206/window13-and-continuation.json)
+
+Both waves also passed window fourteen at $14T/128$ in all three
+frames. The largest geometry difference was 1.6e-14 and the largest
+normalized $L_1$ difference was 2.21e-12. The qualified integer
+moments and gzip level 1 were used in all six runs. The independent
+readers used eight cores for the first two frames and twelve for the
+strongest boost. All six window-fifteen runs were released from the
+verified checkpoints.
+[Window fourteen and verified continuation](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-window14-20261206/window14-and-continuation.json)
+
+Both waves passed window fifteen at $15T/128$ in all three frames.
+The six independently reviewed runs each covered 257 intervals. The
+largest geometry discrepancy was $1.73\times10^{-14}$, and the largest
+normalized $L_1$ boost discrepancy was $2.31\times10^{-12}$.
+All six window-sixteen runs used the verified native checkpoints.
+[Window fifteen and verified continuation](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-window15-20261207/window15-and-continuation.json)
+
+On the original travelling window-fourteen traces, jobs 1255 and 1256
+each reproduced eight physical ledgers and checked nine snapshots on
+four cores. Snapshot verification took 46.03 of
+49.61 seconds for the unboosted frame and
+164.84 of 168.22 seconds for the strongest
+boost. The eight ledger comparisons took less than three seconds in
+each replay.
+[Matched review phase measurements](../../../tests/reference/m2c_oblique_wave/c02-b01-window14-review-phase-profile-20261206/verification.json)
+
+Translate the periodic bins by the same common frame shift before
+computing the exact covering radius. The translated bins still tile the
+box, so every point retains a certified candidate set on the physical
+mesh. On the strongest travelling boost, the eight-interval comparison
+reduced the largest image-offset count from 2,657 to 125 and the paired
+median time from 170.79 to 50.37 seconds. The complete independent replay
+on twelve cores reproduced every scientific field of the original report
+over 257 intervals and 258 snapshots. Its time fell from 1,610.99 to
+878.02 seconds. The published reader uses the verified translated bins.
+[Paired and complete review records](../../../tests/reference/m2c_oblique_wave/c02-b01-translated-cover-20261207/verification.json)
+
+
+
+### Advective-gauge replay across the restart
+
+Read-only job 1094 replayed the original strongest-boost travelling
+window from native job 736. It matched the stored constant-gauge offset
+after all 256 accepted intervals. The largest normalized magnetic-mean
+drift over 512 Heun stages was $5.43\times10^{-15}$. The observed offset
+differed from the exact integration of those time increments by
+$3.94\times10^{-17}$.
+
+Jobs 1095–1100 passed the audit for all six frames through window ten.
+They checked the original and migrated parent identities, the stored
+gauge words and 30,892 Heun stages. The maximum absolute gauge-offset
+roundoff was $4.54\times10^{-15}$ and the largest normalized stage
+magnetic-mean drift was $6.11\times10^{-15}$.
+[First replay and audit release](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-replay-20261206/verification.json) · [Ten-window results](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-replay-20261206/ten-window-results.json)
+
+Jobs 1185–1190 extended all six gauge audits through window twelve.
+The audits recomputed the first ten windows from the sealed independent
+ledgers and replayed the native traces for windows eleven and twelve.
+Across the 6,168 new Heun stages, the largest normalized magnetic-mean
+drift was $6.20\times10^{-15}$. The largest absolute gauge-offset
+roundoff was $6.56\times10^{-15}$, with each checkpoint's gauge words
+reproduced exactly. The first attempt compared tuples directly with
+archived JSON arrays and rejected the valid prefix. The corrected
+audit passed for all six frames and rejected a substituted gauge word
+even after the changed report was given a new digest.
+[Window-twelve gauge results and both attempts](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-incremental-w12-20261206/verification.json)
+
+Jobs 1217–1222 reused the six verified twelve-window prefixes and
+replayed each original window-thirteen trace. Across 3,084 new Heun
+stages, the largest normalized magnetic-mean drift was
+$4.58\times10^{-15}$. The largest gauge-offset roundoff was
+$8.01\times10^{-15}$, with every saved gauge word reproduced exactly.
+[Window-thirteen gauge replays and source receipts](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-incremental-w13-20261206/verification.json)
+
+The six window-fourteen gauge replays matched the stored binary64
+offsets through all 3,084 newly audited Heun stages. The maximum
+normalized stage magnetic-mean drift was 5.05e-15, and the largest
+absolute gauge offset roundoff was 1e-14.
+[Window-fourteen gauge replays](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-incremental-w14-20261206/verification.json)
+
+All six window-fifteen gauge replays passed from the verified prefixes.
+Across the additional 3,084 predictor and corrector stages, the largest
+normalized magnetic-mean drift was $5.28\times10^{-15}$. The largest
+absolute difference from the rounded-frame gauge offset was
+$1.21\times10^{-14}$.
+[Window-fifteen gauge replays](../../../tests/reference/m2c_oblique_wave/c02-b01-rounded-gauge-incremental-w15-20261207/verification.json)
+
+
 ### Geometry rebuild for rigid jittered meshes
 
 A uniform periodic translation has constant face area vectors and

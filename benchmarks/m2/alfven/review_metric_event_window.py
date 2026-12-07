@@ -14,7 +14,8 @@ from pathlib import Path
 from evolution_inputs import catalog_rows, sha
 from jitter_geometry import PeriodicCover
 from oblique_wave import AMPLITUDE, END, GUIDE
-from review_evolution import RawLines, SnapshotMeasurement, initial_scales, measure_snapshots, positions, snapshot_header
+from review_evolution import (RawLines, SnapshotMeasurement, initial_scales, measure_snapshots, positions, snapshot,
+                              snapshot_header)
 from review_initial import BUDGET_LIMIT, LOCAL_LIMIT, MEAN_LIMIT, maximum, number, require
 from review_metric_event_step import area, event_stage_pair, measure_ledger
 
@@ -149,9 +150,45 @@ def measure_snapshot_group(requests, workers):
 
 
 def measure_snapshot(body, origin, velocity, step, physical_time, parallel, workers, baseline=None, scales=None,
-                     *, n=8, anchor=None):
-    request = SnapshotRequest(body, origin, velocity, step, physical_time, parallel, baseline, scales, n, anchor)
-    return measure_snapshot_group([request], workers)[0]
+                     *, n=8, anchor=None, boost=(0., 0., 0.), once_rounded=False, round_primary=False,
+                     vertex_supports=None):
+    if boost == (0., 0., 0.) and not once_rounded and not round_primary and vertex_supports is None:
+        request = SnapshotRequest(body, origin, velocity, step, physical_time, parallel, baseline, scales, n, anchor)
+        return measure_snapshot_group([request], workers)[0]
+    # Boosted and rounded-chart B01 windows keep their reviewed single-snapshot path.
+    stream = RawLines(io.BytesIO(body))
+    snapshot_header(stream.line(), step, len(origin), physical_time)
+    start, winding, elapsed = (origin, None, Fraction(physical_time)) if anchor is None else anchor
+    points, windings, totals = positions(stream, start, velocity, step, elapsed,
+                                        starting_winding=winding, once_rounded=once_rounded,
+                                        round_primary=round_primary)
+    require(not stream.line(), "exact measured owner and winding inventory")
+    if baseline is None:
+        baseline, scales = totals, initial_scales(totals)
+    # Translating the original periodic bins preserves their covering proof.
+    # This common frame shift keeps the exact radius tight at later times.
+    translation = tuple(Fraction(value) * Fraction(physical_time) for value in boost)
+    geometry = PeriodicCover(n, points, original=origin, winding=windings, translation=translation,
+                             dual_proposal=vertex_supports is None, previous_supports=vertex_supports)
+    next_supports = None if vertex_supports is None else {}
+    stream = RawLines(io.BytesIO(body))
+    areas = {}
+
+    def exact_face(key, vertices):
+        weight = area(vertices)
+        require(key not in areas and weight > 0 and math.isfinite(weight), "positive exact reference face area")
+        areas[key] = weight
+
+    report = snapshot(stream, geometry, workers, step, physical_time, parallel, baseline, scales,
+                      observe_face=exact_face, boost=boost, next_supports=next_supports)
+    require(not stream.line() and len(areas) == report["faces"] and report["gas_budget"] <= BUDGET_LIMIT
+            and report["scaled_mean_drift"] <= MEAN_LIMIT
+            and min(report["minimum_pressure"], report["minimum_density"]) > 0, "independent window endpoint gates")
+    if vertex_supports is not None:
+        require(next_supports.keys() == origin.keys(), "complete certified support inventory")
+        vertex_supports.clear()
+        vertex_supports.update(next_supports)
+    return report, areas, baseline, scales
 
 
 def verify_ledger(rows, before, after, areas, dt, scales, stages, accepted, required_faces):

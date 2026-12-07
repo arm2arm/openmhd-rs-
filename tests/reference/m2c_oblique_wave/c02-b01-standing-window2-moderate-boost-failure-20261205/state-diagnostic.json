@@ -1,0 +1,165 @@
+{
+  "native_executed": false,
+  "origins": [
+    {
+      "boost": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "raw_sha": "f4d609a36ee980e221079f0c4c5ce1d6039c70fb8d55ae96e17d5bae46302bdb",
+      "review": {
+        "bytes": 1035389,
+        "sha256": "a5d37cda8b04e8718ae2e7d249530bf6f949562668ed46bcfd73a0896e85d0fd"
+      },
+      "workflow": "slurm/550"
+    },
+    {
+      "boost": [
+        2.0,
+        -1.0,
+        0.5
+      ],
+      "raw_sha": "e67613216407fe2aa498ff3e570a7bf32af7c1e221f3cd6149df0ba8edc0d7fe",
+      "review": {
+        "bytes": 1035578,
+        "sha256": "9aa0e3d3cd5a374dc2e013974936467e4dee15aadb838f5f61401a3724154098"
+      },
+      "workflow": "slurm/551"
+    }
+  ],
+  "replay_seconds": 7.270098768000025,
+  "samples": [
+    {
+      "geometry": 1.2212453272763092e-15,
+      "index": 0,
+      "magnetic": 2.7137972759793275e-09,
+      "max_state": 2.7137972759793275e-09,
+      "passed": true,
+      "pressure": 9.72819963961676e-10,
+      "tick": 0,
+      "time": 0.0020879784524408156
+    },
+    {
+      "geometry": 1.110223024431412e-15,
+      "index": 1,
+      "magnetic": 2.7003166110630653e-09,
+      "max_state": 2.7003166110630653e-09,
+      "passed": true,
+      "pressure": 9.691951998988838e-10,
+      "tick": 4096,
+      "time": 0.0020961346182706625
+    },
+    {
+      "geometry": 1.1102230247145789e-15,
+      "index": 16,
+      "magnetic": 2.9256401027897624e-09,
+      "max_state": 2.9256401027897624e-09,
+      "passed": true,
+      "pressure": 1.0247515439349648e-09,
+      "tick": 65536,
+      "time": 0.0022184771057183667
+    },
+    {
+      "geometry": 8.881784198088563e-16,
+      "index": 64,
+      "magnetic": 5.569178369293721e-09,
+      "max_state": 5.569178369293721e-09,
+      "passed": true,
+      "pressure": 1.878171636541779e-09,
+      "tick": 262144,
+      "time": 0.0026099730655510193
+    },
+    {
+      "geometry": 1.9984014434292616e-15,
+      "index": 96,
+      "magnetic": 8.052547893180734e-09,
+      "max_state": 8.052547893180734e-09,
+      "passed": true,
+      "pressure": 2.713959945530932e-09,
+      "tick": 393216,
+      "time": 0.0028709703721061216
+    },
+    {
+      "geometry": 1.5543122335704525e-15,
+      "index": 128,
+      "magnetic": 1.0818501549621113e-08,
+      "max_state": 1.0818501549621113e-08,
+      "passed": false,
+      "pressure": 3.6519948340715564e-09,
+      "tick": 524287,
+      "time": 0.0031319656874098
+    },
+    {
+      "geometry": 1.110223024445146e-15,
+      "index": 129,
+      "magnetic": 1.0818520402232594e-08,
+      "max_state": 1.0818520402232594e-08,
+      "passed": false,
+      "pressure": 3.65200110374167e-09,
+      "tick": 524288,
+      "time": 0.0031319676786612234
+    },
+    {
+      "geometry": 1.8873791428544053e-15,
+      "index": 131,
+      "magnetic": 1.0893549583376221e-08,
+      "max_state": 1.0893549583376221e-08,
+      "passed": false,
+      "pressure": 3.6782174865960702e-09,
+      "tick": 528384,
+      "time": 0.0031401238444910703
+    },
+    {
+      "geometry": 2.4424906527312335e-15,
+      "index": 132,
+      "magnetic": 1.10080273279847e-08,
+      "max_state": 1.10080273279847e-08,
+      "passed": false,
+      "pressure": 3.716924005058631e-09,
+      "tick": 532480,
+      "time": 0.003148280010320917
+    },
+    {
+      "geometry": 1.2212453280499904e-15,
+      "index": 160,
+      "magnetic": 1.3243549384850314e-08,
+      "max_state": 1.3243549384850314e-08,
+      "passed": false,
+      "pressure": 4.466136962694755e-09,
+      "tick": 647168,
+      "time": 0.0033766526535566315
+    },
+    {
+      "geometry": 1.2212453275212499e-15,
+      "index": 192,
+      "magnetic": 1.5723746549225372e-08,
+      "max_state": 1.5723746549225372e-08,
+      "passed": false,
+      "pressure": 5.313693379393401e-09,
+      "tick": 778240,
+      "time": 0.0036376499601117334
+    },
+    {
+      "geometry": 1.3322676305192151e-15,
+      "index": 226,
+      "magnetic": 1.847058056152339e-08,
+      "max_state": 1.847058056152339e-08,
+      "passed": false,
+      "pressure": 6.247418508819807e-09,
+      "tick": 917504,
+      "time": 0.003914959598326529
+    },
+    {
+      "geometry": 2.2204460519942253e-15,
+      "index": 258,
+      "magnetic": 2.1222618873543396e-08,
+      "max_state": 2.1222618873543396e-08,
+      "passed": false,
+      "pressure": 7.190274675674566e-09,
+      "tick": 1048576,
+      "time": 0.004175956904881631
+    }
+  ],
+  "schema": "m2c-b01-window2-standing-state-prefix-v1"
+}

@@ -1,0 +1,41 @@
+{
+  "controller": {
+    "bytes": 2736,
+    "sha256": "704618b09af09f5555224c3ec1012f66ae155f4837fb26d7cc7c3bd9a32a5630"
+  },
+  "files": {
+    "advances-submitted.json": {
+      "bytes": 523,
+      "sha256": "f0f494765031946647f144bf96947fe5b7b81d9e6b3c9d5e02ba8a86d79ff784"
+    },
+    "preflight.json": {
+      "bytes": 615,
+      "sha256": "86cd4a3af6ffd3fd8fbf4e8c08da69bc4bf43d10138b46004da7db5ec3a963e1"
+    },
+    "verification.json": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "launcher": {
+    "bytes": 319,
+    "sha256": "680108a509221da1456857c715a2dabe18774ece3e91d33d8d2e35bd10e50a9d"
+  },
+  "python_source": {
+    "bytes": 10279,
+    "sha256": "7f77262a67066feef50e52e6afead89c00edcef7b5a5ea3958ce8b798dfcd021"
+  },
+  "receipts": {
+    "standing": {
+      "bytes": 177,
+      "sha256": "a367eb1818ba6b5a6565a11141bca4070c23bf256a6a5547c3dbadbb0439a90b"
+    },
+    "travelling": {
+      "bytes": 177,
+      "sha256": "ffa3a12c1eb313cfc3091f29d001eb4591cf520b253343a95670707ce2452d78"
+    }
+  },
+  "schema": "openmhd-c02-b01-slurm-continuation-controller-v1",
+  "whole_B01": false,
+  "whole_C02": false
+}

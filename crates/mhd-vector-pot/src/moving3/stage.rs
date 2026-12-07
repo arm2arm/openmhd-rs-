@@ -527,6 +527,7 @@ impl PotentialJet {
             values,
             |owner, k| jets[owner].gradient[k],
             true,
+            None,
             |peer, k, d, chord| {
                 sampling.increment(&jets[i], k, d, chord, values[peer][k] - values[i][k])
             },
@@ -605,12 +606,24 @@ pub(super) fn limited<const N: usize>(
     grad: &[[Vec3; N]],
     smooth: bool,
 ) -> [Vec3; N] {
+    limited_on_faces(mesh, i, values, grad, smooth, None)
+}
+
+pub(super) fn limited_on_faces<const N: usize>(
+    mesh: &OperatorMesh3,
+    i: usize,
+    values: &[[f64; N]],
+    grad: &[[Vec3; N]],
+    smooth: bool,
+    resolved: Option<&[bool]>,
+) -> [Vec3; N] {
     let scale = limiter_scale(
         mesh,
         i,
         values,
         |owner, k| grad[owner][k],
         smooth,
+        resolved,
         |_, k, d, _| dot(grad[i][k], d),
     );
     std::array::from_fn(|k| grad[i][k].map(|v| v * scale[k]))
@@ -622,6 +635,7 @@ fn limiter_scale<const N: usize>(
     values: &[[f64; N]],
     gradient: impl Fn(usize, usize) -> Vec3,
     smooth: bool,
+    resolved: Option<&[bool]>,
     extrapolate: impl Fn(usize, usize, Vec3, Vec3) -> f64,
 ) -> [f64; N] {
     let mut low = [0.0_f64; N];
@@ -629,6 +643,9 @@ fn limiter_scale<const N: usize>(
     let mut concave = low;
     let mut convex = low;
     for &(face, forward) in mesh.incidences(i) {
+        if resolved.is_some_and(|faces| !faces[face]) {
+            continue;
+        }
         let (peer, d, other) = side(mesh, i, face, forward);
         let offset = sub(d, other);
         for k in 0..N {
@@ -645,6 +662,9 @@ fn limiter_scale<const N: usize>(
     }
     let mut scale = [1.0_f64; N];
     for &(face, forward) in mesh.incidences(i) {
+        if resolved.is_some_and(|faces| !faces[face]) {
+            continue;
+        }
         let (peer, d, other) = side(mesh, i, face, forward);
         let chord = sub(d, other);
         for (k, ratio) in scale.iter_mut().enumerate() {
@@ -658,6 +678,22 @@ fn limiter_scale<const N: usize>(
         }
     }
     scale
+}
+
+fn is_resolved_face(area: f64, smaller_cell_volume: f64) -> bool {
+    let h = smaller_cell_volume.cbrt();
+    area > 64. * f64::EPSILON * h * h
+}
+
+pub(super) fn resolved_gas_faces(mesh: &OperatorMesh3) -> Vec<bool> {
+    mesh.faces()
+        .iter()
+        .map(|face| {
+            let left = mesh.cells()[face.left].volume;
+            let right = mesh.cells()[face.right.expect("periodic operator")].volume;
+            is_resolved_face(face.area, left.min(right))
+        })
+        .collect()
 }
 
 pub(super) struct Closure {
@@ -807,14 +843,20 @@ impl StageGeometry<'_> {
         let phi_grad: Vec<_> = parallel::map(n, |i| gradients(&op.fits[i], &phi).map(|v| v[0]))
             .into_iter()
             .collect::<Result<_>>()?;
-        let q_lim = parallel::map(n, |i| limited(mesh, i, &q, &q_grad, false));
+        let limiter_faces = self.epoch.gas_limiter_faces.as_deref();
+        let q_lim = parallel::map(n, |i| {
+            limited_on_faces(mesh, i, &q, &q_grad, false, limiter_faces)
+        });
         enum Donor {
             Linear(Vec<[Vec3; 3]>),
             CompactPoint(Vec<PotentialJet>),
         }
         let donor = match induction_transport {
             InductionTransport3::LinearUpwind | InductionTransport3::DirectionalUpwind => {
-                Donor::Linear(parallel::map(n, |i| limited(mesh, i, &a, &a_grad, true)))
+                let resolved = self.epoch.potential_limiter_faces();
+                Donor::Linear(parallel::map(n, |i| {
+                    limited_on_faces(mesh, i, &a, &a_grad, true, resolved)
+                }))
             }
             InductionTransport3::LowDissipationPoint => {
                 Donor::CompactPoint(PotentialJet::limited_face_jets(
@@ -827,7 +869,10 @@ impl StageGeometry<'_> {
             }
         };
         let mut ratios = vec![1.0_f64; n];
-        for f in mesh.faces() {
+        for (face, f) in mesh.faces().iter().enumerate() {
+            if limiter_faces.is_some_and(|faces| !faces[face]) {
+                continue;
+            }
             let l = f.left;
             let r = f.right.unwrap();
             let ratio = q[l][4].min(q[r][4]) / q[l][4].max(q[r][4]);
@@ -839,6 +884,9 @@ impl StageGeometry<'_> {
             let l = f.left;
             let (r, dl, dr) = side(mesh, l, j, true);
             let linear = |i: usize, d: Vec3| {
+                if limiter_faces.is_some_and(|faces| !faces[j]) {
+                    return primitive(q[i]);
+                }
                 primitive(std::array::from_fn(|k| q[i][k] + dot(q_lim[i][k], d)))
             };
             let (left, right, fallback) = if let Some(traces) = &face_traces {
@@ -858,6 +906,10 @@ impl StageGeometry<'_> {
                 0.5,
                 add(velocity[&mesh.cells()[l].id], velocity[&mesh.cells()[r].id]),
             );
+            let w = match self.epoch.translation {
+                Some(translation) => add(w, translation),
+                None => w,
+            };
             let wn = motion.face(g.face_ref(j)?)?.normal_speed;
             let face_velocity = axpy(w, wn - dot(w, f.normal), f.normal);
             let flux = riemann_with_pressure_blend(
@@ -1038,6 +1090,39 @@ impl StageGeometry<'_> {
 #[cfg(test)]
 mod compact_donor_tests {
     use super::*;
+
+    #[test]
+    fn roundoff_area_policy_excludes_only_selected_limiter_constraints() {
+        let at_unit_volume = 64. * f64::EPSILON;
+        assert!(!is_resolved_face(at_unit_volume, 1.));
+        assert!(is_resolved_face(at_unit_volume, 0.125));
+        assert!(!is_resolved_face(0.125 * at_unit_volume, 0.125));
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites = super::super::tests::cubic_jitter_sites();
+        let g = HalfSpaceOracle3::build_supported_periodic(domain, &sites).unwrap();
+        let mesh = OperatorMesh3::from_validated(g.geometry()).unwrap();
+        let values = vec![[1.]; sites.len()];
+        let gradient = [[1., 0.4, -0.23]];
+        let grads = vec![gradient; sites.len()];
+        let resolved = resolved_gas_faces(&mesh);
+        assert_eq!(resolved.len(), mesh.faces().len());
+        assert!(resolved.iter().all(|face| *face));
+        let ordinary = limited(&mesh, 0, &values, &grads, false);
+        assert_eq!(ordinary, [[0.; 3]]);
+        assert_eq!(
+            limited_on_faces(&mesh, 0, &values, &grads, false, Some(&resolved)),
+            ordinary
+        );
+        let muted = vec![false; mesh.faces().len()];
+        assert_eq!(
+            limited_on_faces(&mesh, 0, &values, &grads, false, Some(&muted)),
+            gradient
+        );
+    }
 
     #[test]
     fn directional_upwind_is_continuous_at_the_geometric_donor_switch() {

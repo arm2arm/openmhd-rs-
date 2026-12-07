@@ -3,6 +3,7 @@
 import argparse
 from collections import defaultdict
 from contextlib import ExitStack
+from dataclasses import dataclass
 from fractions import Fraction
 import gzip
 import hashlib
@@ -14,22 +15,36 @@ import struct
 from uuid import UUID
 
 from checkpoint_pair_data import PairWriter
-from evolution_inputs import SHAPES, SIZES, catalog_rows, sha, velocity_words
+from evolution_inputs import (RESOLVED_FACE_CHECKPOINT_MODE, RESOLVED_LIMITERS_CHECKPOINT_MODE,
+                              RESOLVED_LIMITERS_RESUME_MODE, RESOLVED_RESUME_PARENTS, ROUNDED_CHART,
+                              ROUNDED_CHART_FIRST_WINDOW, ROUNDED_CHART_MIGRATION, SHAPES, SIZES, SPLIT_CHECKPOINT_PROFILES,
+                              boost_velocity, catalog_rows, sha, split_checkpoint_translation, velocity_words)
 from oblique_wave import AMPLITUDE, END, GAMMA, GUIDE
 from review_evolution import RawLines, initial_scales
 from review_initial import BUDGET_LIMIT, LOCAL_LIMIT, maximum, number, require
 from review_metric_event_step import event_stage_pair
-from review_metric_event_window import SnapshotRequest, face_key, measure_snapshot_group, snapshot_bytes, verify_ledger
+from review_metric_event_window import (SnapshotRequest, face_key, measure_snapshot, measure_snapshot_group, snapshot_bytes,
+                                        verify_ledger)
 
 
 SCHEMA = "m2c-oblique-metric-checkpoint-review-v1"
 PROFILE = b"m2c-oblique-metric-event-checkpoint-v1"
 CHECKPOINT_DOMAIN = b"m2c-oblique-metric-window-v1"
 FORMAT = 0x4D32433300000003
+SPLIT_FORMAT = 0x4D3243330000000C
+SPLIT_CHECKPOINT_DOMAIN = b"m2c-oblique-metric-split-boost-window-v1"
+RESOLVED_FACE_FORMAT = 0x4D3243330000000D
+RESOLVED_FACE_CHECKPOINT_DOMAIN = b"m2c-oblique-metric-split-resolved-face-window-v1"
+RESOLVED_LIMITERS_FORMAT = 0x4D3243330000000E
+RESOLVED_LIMITERS_CHECKPOINT_DOMAIN = b"m2c-oblique-metric-split-resolved-limiters-window-v1"
+RESOLVED_FORMATS = {
+    RESOLVED_FACE_CHECKPOINT_MODE: (RESOLVED_FACE_FORMAT, RESOLVED_FACE_CHECKPOINT_DOMAIN),
+    RESOLVED_LIMITERS_CHECKPOINT_MODE: (RESOLVED_LIMITERS_FORMAT, RESOLVED_LIMITERS_CHECKPOINT_DOMAIN),
+}
 LEVELS = (8, 9, 10)
 
 
-def read_checkpoint(body, case):
+def read_checkpoint(body, case, *, include_gauge=False):
     def take(stream, count):
         block = stream.read(count)
         require(len(block) == count, "short checkpoint field")
@@ -47,20 +62,35 @@ def read_checkpoint(body, case):
         require(all(map(math.isfinite, values)), "nonfinite checkpoint value")
         return values
 
+    split = split_checkpoint_translation(case)
+    if split is None:
+        format_word, domain = FORMAT, CHECKPOINT_DOMAIN
+    else:
+        mode = case["args"][0]
+        format_word, domain = RESOLVED_FORMATS.get(
+            RESOLVED_RESUME_PARENTS.get(mode, mode), (SPLIT_FORMAT, SPLIT_CHECKPOINT_DOMAIN)
+        )
+    boost = boost_velocity(case) if split is None else split
     require(len(body) >= 64 and body[:16] == b"OPENMHD-RESTART\0"
-            and struct.unpack("<QQ", body[16:32]) == (FORMAT, len(body) - 64)
+            and struct.unpack("<QQ", body[16:32]) == (format_word, len(body) - 64)
             and hashlib.sha256(body[:-32]).digest() == body[-32:],
             "sealed metric checkpoint")
     stream = io.BytesIO(body[32:-32])
-    require(integer(stream) == 0, "registered linear-upwind induction")
+    if split is None:
+        require(integer(stream) == 0, "registered linear-upwind induction")
+    else:
+        require(struct.pack("<3d", *reals(stream, 3)) == struct.pack("<3d", *split),
+                "checkpoint split translation")
     sized(stream, 32)  # Source fingerprint. The native reader checks its build identity.
     require(sized(stream, 32).hex() == case["binary"], "checkpoint executable identity")
-    meta = io.BytesIO(sized(stream, (8 + len(CHECKPOINT_DOMAIN)) + (8 + 32) + 24))
+    meta = io.BytesIO(sized(stream, (8 + len(domain)) + (8 + 32) + 24))
     case_digest = hashlib.sha256(
-        CHECKPOINT_DOMAIN + bytes([case["wave"] == "standing"])
+        domain + bytes([case["wave"] == "standing"])
         + struct.pack("<I", case["cap_count"]) + bytes.fromhex(case["catalog_sha256"])
     ).digest()
-    require(sized(meta, len(CHECKPOINT_DOMAIN)) == CHECKPOINT_DOMAIN
+    if "boost" in case:
+        case_digest = hashlib.sha256(case_digest + struct.pack("<3d", *boost)).digest()
+    require(sized(meta, len(domain)) == domain
             and sized(meta, 32) == case_digest, "checkpoint wave, catalog and cap")
     window, level = integer(meta), integer(meta)
     time = reals(meta, 1)[0]
@@ -68,12 +98,12 @@ def read_checkpoint(body, case):
     require(reals(stream, 6) == (0., 0., 0., 1., 1., 1.), "checkpoint periodic unit box")
     gamma, *model = reals(stream, 8)
     parallel = int(case["wave"] == "standing")
-    expected = (*GUIDE, *(parallel * value for value in GUIDE), math.hypot(1., AMPLITUDE))
+    expected = (*GUIDE, *(parallel * value + b for value, b in zip(GUIDE, boost)), math.hypot(1., AMPLITUDE))
     require(gamma == GAMMA and maximum(model, expected) <= LOCAL_LIMIT
             and reals(stream, 1) == (time,), "checkpoint wave model and time")
     require(all(0 <= v < 1 for v in reals(stream, 3)), "checkpoint auxiliary origin")
     take(stream, 24)  # The three signed auxiliary windings occupy all i64 bit patterns.
-    reals(stream, 3)  # Gauge offset.
+    offset = reals(stream, 3)
     totals = reals(stream, 5)
     require(min(totals[0], totals[4]) > 0, "checkpoint initial budgets")
     count = case["n"] ** 3
@@ -95,8 +125,11 @@ def read_checkpoint(body, case):
         previous = owner
     sized(stream, 32)  # The native reader checks the rebuilt geometry/rates witness.
     require(not stream.read(1), "checkpoint trailing bytes")
-    return dict(sha256=sha(body), bytes=len(body), window=window, level=level,
-                time=time, initial_gas=totals, owners=owners)
+    state = dict(sha256=sha(body), bytes=len(body), window=window, level=level,
+                 time=time, initial_gas=totals, owners=owners)
+    if include_gauge:
+        state["gauge"] = dict(guide=tuple(model[:3]), velocity=tuple(model[3:6]), offset=offset)
+    return state
 
 
 def checkpoint_snapshot(body, state):
@@ -125,10 +158,11 @@ def clock_bits(start, duration):
     return None
 
 
-def read_schedule(stream, case, owners, start, parent_sha):
-    begin = stream.line().split()
-    require(begin == [b"EVENT_WINDOW_BEGIN", str(case["window"]).encode(), (parent_sha or "-").encode()],
-            "native original checkpoint link")
+def read_schedule(stream, case, owners, start, parent_sha, *, begins_window=True):
+    if begins_window:
+        begin = stream.line().split()
+        require(begin == [b"EVENT_WINDOW_BEGIN", str(case["window"]).encode(), (parent_sha or "-").encode()],
+                "native original checkpoint link")
     certificate = hashlib.sha256()
 
     def plan_row():
@@ -213,75 +247,154 @@ def read_interval(row, schedule, level, first):
 
 def previous_state(checkpoint, review, case):
     old = review["case"]
+    parent_level = 10
+    mode = (case.get("args") or [""])[0]
+    if mode in RESOLVED_RESUME_PARENTS:
+        parent_level = 8
+        parent_mode = RESOLVED_RESUME_PARENTS[mode] if case["window"] == 2 else mode
+        require((old.get("args") or [""])[0] == parent_mode and old.get("boost") == case["boost"]
+                and old.get("source") == case["source"], "same resolved-face parent profile, source and boost")
     require(review["schema"] == SCHEMA and review["passed"] is True
-            and (old["window"], old["event_level"]) == (case["window"] - 1, 10)
+            and (old["window"], old["event_level"]) == (case["window"] - 1, parent_level)
+            and old.get("periodic_chart") == case.get("periodic_chart")
             and all(old[key] == case[key] for key in ("binary", "wave", "n", "mesh", "motion",
                                                      "cap_count", "catalog_sha256", "threads"))
             and review["checkpoint"]["sha256"] == checkpoint["sha256"]
             and review["checkpoint"]["time"] == checkpoint["time"] == review["final"]["time"] < END
-            and checkpoint["window"] == old["window"] and checkpoint["level"] == 10,
-            "same previously reviewed finest-window checkpoint")
+            and checkpoint["window"] == old["window"] and checkpoint["level"] == parent_level,
+            "same previously reviewed checkpoint at the required parent level")
     baseline = review["initial_gas"]
     require(len(baseline) == 5 and all(map(math.isfinite, baseline)) and min(baseline[0], baseline[4]) > 0,
             "original independently measured conservation baseline")
     return baseline
 
 
-def checkpoint_snapshots(stream, native, catalog, checkpoint, parent=None, prior=None, *, pair_writer=None):
+def checkpoint_parent(parent, prior, case, original=None):
+    """Verify the original state and any change to its checkpoint envelope."""
+    saved = read_checkpoint(parent, case)
+    require(saved["sha256"] == case["parent_sha256"] and prior is not None, "pinned parent state")
+    if original is None:
+        return saved, previous_state(saved, prior, case), None
+
+    old = prior["case"]
+    require(case["window"] == ROUNDED_CHART_FIRST_WINDOW
+            and case["args"][0] == RESOLVED_LIMITERS_RESUME_MODE
+            and case.get("periodic_chart") == ROUNDED_CHART and old.get("periodic_chart") is None
+            and old["source"] != case["source"] and old["binary"] != case["binary"],
+            "registered exact-to-rounded B01 checkpoint transition")
+    legacy = dict(case, source=old["source"], binary=old["binary"], periodic_chart=None)
+    previous = read_checkpoint(original, old)
+    baseline = previous_state(previous, prior, legacy)
+
+    # The translated envelope starts with three binary64 coordinates and two sized digests.
+    source_start = 32 + 3 * 8 + 8
+    source_end = source_start + 32
+    executable_start = source_end + 8
+    executable_end = executable_start + 32
+    require(len(original) == len(parent)
+            and original[:source_start] == parent[:source_start]
+            and original[source_start:source_end] != parent[source_start:source_end]
+            and original[source_end:executable_start] == parent[source_end:executable_start]
+            and original[executable_end:-32] == parent[executable_end:-32],
+            "migration preserves every checkpoint byte outside its build fingerprints and seal")
+    migration = dict(schema=ROUNDED_CHART_MIGRATION, original_checkpoint_sha256=previous["sha256"],
+                     checkpoint_sha256=saved["sha256"], original_source=old["source"], original_binary=old["binary"],
+                     source=case["source"], binary=case["binary"])
+    return saved, baseline, migration
+
+
+def checkpoint_snapshots(stream, native, catalog, checkpoint, parent=None, prior=None, *, pair_writer=None,
+                         capture_boost_endpoints=False, reuse_vertex_supports=False, original_parent=None):
+    """Yield each endpoint snapshot request and return the independent window report."""
     case = native["case"]
     wave, n, level = case["wave"], case["n"], case["event_level"]
     first = parent is None
     mode = "metric-event-checkpoint" if first else "metric-event-resume"
+    split = split_checkpoint_translation(case)
+    chart = case.get("periodic_chart")
+    require(chart is None or (chart == ROUNDED_CHART and split is not None),
+            "registered primary chart for the split periodic solver")
+    boost = boost_velocity(case) if split is None else split
+    if split is not None:
+        mode = case["args"][0]
+        require(first == (mode not in RESOLVED_RESUME_PARENTS), "same split B01 checkpoint lineage")
+    elif "boost" in case:
+        require(first, "original B01 profile requires a fresh boosted initial state")
+        mode = "metric-event-boost-checkpoint"
     threads = str(8 if n == 64 else 4).encode()
+    arguments = [mode, wave, "catalog.txt", threads.decode(), str(case["cap_count"]), str(level)]
+    if "boost" in case:
+        arguments.append(str(case["boost"]))
+    arguments.extend(["checkpoint.bin"] if first else ["parent.bin", "checkpoint.bin"])
     require(wave in ("standing", "travelling") and n in SIZES and str(case["threads"]).encode() == threads
             and case["mesh"] in SHAPES and case["motion"] == "deforming"
             and case["cap_count"] in (16 * n, 32 * n) and level in LEVELS
             and type(case["window"]) is int and (case["window"] == 1 if first else case["window"] > 1)
-            and case["args"] == [mode, wave, "catalog.txt", threads.decode(), str(case["cap_count"]), str(level)]
-                + ([] if first else ["parent.bin"]) + ["checkpoint.bin"]
+            and case["args"] == arguments
             and native["returncode"] == 0 and native["timed_out"] is False
             and sha(catalog) == case["catalog_sha256"], "completed selected checkpointed C02 branch")
-    tag = [PROFILE, wave.capitalize().encode(), str(n**3).encode(), threads,
+    profile = PROFILE if split is None else SPLIT_CHECKPOINT_PROFILES[mode].encode()
+    tag = [profile, wave.capitalize().encode(), str(n**3).encode(), threads,
            str(case["cap_count"]).encode(), str(level).encode()]
     require(stream.line().split() == tag, "native checkpointed C02 trace")
-    origin, velocity = {}, {}
+    if split is not None:
+        shift = [struct.pack(">d", value).hex().encode() for value in split]
+        require(stream.line().split() == [b"SPLIT_TRANSLATION", *shift], "native split translation words")
+    origin, velocity, checkpoint_velocity = {}, {}, {}
     for row, point, speed in catalog_rows(catalog, n):
         require(speed == velocity_words("deforming", point), "registered generator velocity words")
         owner = row.split()[1].decode("ascii")
         origin[owner] = tuple(map(Fraction, point))
-        velocity[owner] = tuple(Fraction(float(value)) for value in speed.split())
+        values = tuple(map(float, speed.split()))
+        if split is None:
+            velocity[owner] = tuple(Fraction(value + b) for value, b in zip(values, boost))
+            checkpoint_velocity[owner] = velocity[owner]
+        else:
+            # The restart stores deformation speeds. The trajectory combines their exact words.
+            checkpoint_velocity[owner] = tuple(map(Fraction, values))
+            velocity[owner] = tuple(value + Fraction(b) for value, b in zip(checkpoint_velocity[owner], boost))
     ending = read_checkpoint(checkpoint, case)
     require((ending["window"], ending["level"]) == (case["window"], level), "new checkpoint ordinal and level")
     states = [ending]
+    migration = None
     if first:
+        require(original_parent is None, "a checkpoint transition requires an original parent")
         start, parent_sha, baseline = 0., None, None
         points, winding = origin, dict.fromkeys(origin, (0, 0, 0))
     else:
-        saved = read_checkpoint(parent, case)
+        saved, baseline, migration = checkpoint_parent(parent, prior, case, original_parent)
         start, parent_sha = saved["time"], saved["sha256"]
-        require(parent_sha == case["parent_sha256"] and prior is not None, "pinned parent state")
-        baseline = previous_state(saved, prior, case)
         points = {k: tuple(map(Fraction, value[0])) for k, value in saved["owners"].items()}
         winding = {k: value[1] for k, value in saved["owners"].items()}
         states.append(saved)
     for state in states:
         require(state["owners"].keys() == origin.keys()
-                and all(tuple(map(Fraction, value[2])) == velocity[key] for key, value in state["owners"].items()),
+                and all(tuple(map(Fraction, value[2])) == checkpoint_velocity[key]
+                        for key, value in state["owners"].items()),
                 "checkpoint generator identities and prescribed motion")
     before = snapshot_bytes(stream, 0, len(origin), start)
+    initial_snapshot = before if capture_boost_endpoints else None
     if pair_writer is not None:
         pair_writer.start(before)
+    resumed_snapshot_sha256 = None
     if not first:
-        require(checkpoint_snapshot(before, saved) == prior["snapshot_sha256"],
+        resumed_snapshot_sha256 = checkpoint_snapshot(before, saved)
+        require(resumed_snapshot_sha256 == prior["snapshot_sha256"],
                 "bit-identical parent and resumed snapshot")
     else:
         require(case.get("parent_sha256") is None, "first checkpoint has no predecessor")
     schedule = read_schedule(stream, case, origin, start, parent_sha)
+    if split is not None and first:
+        require(schedule["components"] == 3036 and schedule["duration"] == schedule["cap"],
+                "registered first split B01 window and continuous components")
     scales = None if baseline is None else initial_scales(baseline)
     parallel = int(wave == "standing")
-    initial, areas, baseline, scales = yield SnapshotRequest(
+    vertex_supports = {} if reuse_vertex_supports else None
+    options = dict(boost=boost, once_rounded=split is not None, round_primary=chart is not None,
+                   vertex_supports=vertex_supports)
+    initial, areas, baseline, scales = yield snapshot_call(SnapshotRequest(
         before, origin, velocity, 0, start, parallel, baseline, scales, n, (points, winding, Fraction(0)),
-    )
+    ), options)
     for state in states:
         require(all(abs(a - b) <= BUDGET_LIMIT * scale for a, b, scale in zip(state["initial_gas"], baseline, scales)),
                 "checkpoint retains the original conservation scales")
@@ -293,9 +406,10 @@ def checkpoint_snapshots(stream, native, catalog, checkpoint, parent=None, prior
         stages = event_stage_pair([stream.line().split(), stream.line().split()])
         rows = [stream.line().split() for _ in range(stages["corrector"]["faces"])]
         after = snapshot_bytes(stream, index, len(origin), time)
-        current, new_areas, _, _ = yield SnapshotRequest(
-            after, origin, velocity, index, time, parallel, baseline, scales, n, (points, winding, elapsed),
-        )
+        elapsed_arg = elapsed if split is None else Fraction(float(elapsed))
+        current, new_areas, _, _ = yield snapshot_call(SnapshotRequest(
+            after, origin, velocity, index, time, parallel, baseline, scales, n, (points, winding, elapsed_arg),
+        ), options)
         required = tuple(schedule["required"].get(t, set()) for t in (tick, last))
         physical = verify_ledger(rows, before, after, (areas, new_areas), dt, scales, stages, current, required)
         if pair_writer is not None:
@@ -318,7 +432,7 @@ def checkpoint_snapshots(stream, native, catalog, checkpoint, parent=None, prior
     seen_hash = checkpoint_snapshot(before, ending)
     if pair_writer is not None:
         pair_writer.finish(before)
-    return dict(initial=initial, final=current, initial_gas=baseline, snapshot_sha256=seen_hash,
+    report = dict(initial=initial, final=current, initial_gas=baseline, snapshot_sha256=seen_hash,
                 clock=schedule_identity(schedule),
                 checkpoint={k: v for k, v in ending.items() if k != "owners"},
                 parent_sha256=parent_sha, intervals=steps, compulsory_face_samples=len(seen),
@@ -326,29 +440,71 @@ def checkpoint_snapshots(stream, native, catalog, checkpoint, parent=None, prior
                 max_face_exchange_error=max(p["ledger"]["exchange_error"] for p in ledgers),
                 max_relative_volume_error=max(max(p["ledger"]["relative_volume_error"]) for p in ledgers),
                 max_normalized_cell_gas_error=max(p["ledger"]["normalized_cell_gas_error"] for p in ledgers))
+    if migration is not None:
+        report["parent_migration"] = migration
+    if initial_snapshot is not None:
+        report["boost_endpoints"] = [
+            [row.decode("ascii") for row in body.splitlines() if row.startswith(b"CELL ")]
+            for body in (initial_snapshot, before)
+        ]
+    if mode in RESOLVED_RESUME_PARENTS:
+        report["initial_snapshot_sha256"] = resumed_snapshot_sha256
+    return report
 
 
-def measure_checkpoint_group(streams, workers):
-    """Measure checkpoint streams in time order while keeping each ledger independent."""
-    require(type(workers) is int and 1 <= workers <= 8, "registered checkpoint review workers")
+@dataclass(frozen=True)
+class OptionedSnapshot:
+    """A boosted, split or rounded-chart B01 snapshot measured on its reviewed path."""
+    request: SnapshotRequest
+    options: dict
+
+    @property
+    def time(self):
+        return self.request.time
+
+
+def snapshot_call(request, options):
+    plain = (tuple(options["boost"]) == (0., 0., 0.) and not options["once_rounded"]
+             and not options["round_primary"] and options["vertex_supports"] is None)
+    return request if plain else OptionedSnapshot(request, options)
+
+
+def drive_checkpoint_streams(streams, workers):
     pending = {index: next(stream) for index, stream in enumerate(streams)}
     reports = [None] * len(streams)
     while pending:
         time = min(request.time for request in pending.values())
         ready = [index for index, request in pending.items() if request.time == time]
-        measured = measure_snapshot_group([pending[index] for index in ready], workers)
-        for index, result in zip(ready, measured):
+        plain = [index for index in ready if not isinstance(pending[index], OptionedSnapshot)]
+        results = dict(zip(plain, measure_snapshot_group([pending[index] for index in plain], workers)))
+        for index in ready:
+            if index not in results:
+                call = pending[index]
+                r = call.request
+                results[index] = measure_snapshot(r.body, r.origin, r.velocity, r.step, r.time, r.parallel, workers,
+                                                  r.baseline, r.scales, n=r.n, anchor=r.anchor, **call.options)
+        for index in ready:
             try:
-                pending[index] = streams[index].send(result)
+                pending[index] = streams[index].send(results[index])
             except StopIteration as finished:
                 reports[index] = finished.value
                 del pending[index]
     return reports
 
 
-def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=None, *, pair_writer=None):
-    requests = checkpoint_snapshots(stream, native, catalog, checkpoint, parent, prior, pair_writer=pair_writer)
-    return measure_checkpoint_group([requests], workers)[0]
+def measure_checkpoint_group(streams, workers):
+    """Measure checkpoint streams in time order while keeping each ledger independent."""
+    require(type(workers) is int and 1 <= workers <= 8, "registered checkpoint review workers")
+    return drive_checkpoint_streams(streams, workers)
+
+
+def measure(stream, native, catalog, checkpoint, workers, parent=None, prior=None, *,
+            pair_writer=None, capture_boost_endpoints=False, reuse_vertex_supports=False, original_parent=None):
+    require(type(workers) is int and 1 <= workers <= 12, "registered checkpoint review workers")
+    requests = checkpoint_snapshots(stream, native, catalog, checkpoint, parent, prior, pair_writer=pair_writer,
+                                    capture_boost_endpoints=capture_boost_endpoints,
+                                    reuse_vertex_supports=reuse_vertex_supports, original_parent=original_parent)
+    return drive_checkpoint_streams([requests], workers)[0]
 
 
 def main():
@@ -356,6 +512,7 @@ def main():
     parser.add_argument("inputs", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--pair-records", type=Path)
+    parser.add_argument("--boost-endpoints", action="store_true")
     args = parser.parse_args()
     root = args.inputs
     native = json.loads((root / "native.json").read_bytes())
@@ -377,9 +534,12 @@ def main():
             output = stack.enter_context(args.pair_records.open("xb"))
             writer = PairWriter(stack.enter_context(gzip.GzipFile(filename="", fileobj=output, mode="wb", mtime=0)))
         report = measure(RawLines(source), native, (root / "catalog.txt").read_bytes(),
-                         checkpoint, job["workers"], parent, prior, pair_writer=writer)
+                         checkpoint, job["workers"], parent, prior, pair_writer=writer,
+                         capture_boost_endpoints=args.boost_endpoints)
     if writer is not None:
         report["pair_records"] = writer.identity(args.pair_records, native)
+    if native["case"]["args"][0] in RESOLVED_RESUME_PARENTS:
+        report["parent_review_sha256"] = job["parent"]["review"]
     with args.output.open("x") as stream:
         json.dump(dict(schema=SCHEMA, passed=True, whole_C02=False, case=native["case"],
                        workflow=job["native"], raw_sha256=native["stdout_sha256"], **report),

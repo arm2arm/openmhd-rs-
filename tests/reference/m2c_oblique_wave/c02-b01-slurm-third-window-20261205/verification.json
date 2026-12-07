@@ -1,0 +1,171 @@
+{
+  "controllers": {
+    "standing": {
+      "dependency": "afterok:550:551:552",
+      "job": "559",
+      "previous": {
+        "active": [
+          "550",
+          "551",
+          "552"
+        ],
+        "complete": [],
+        "prepared": {
+          "bytes": 570,
+          "sha256": "d7bc5c597d49b93aebd6224008f7349f078a86d5fc0bf09b47fcaa199f2f560f"
+        },
+        "previous_jobs": [
+          "550",
+          "551",
+          "552"
+        ],
+        "submitted": {
+          "bytes": 255,
+          "sha256": "801e2e58814aa76a8205e9d45f1ea330fc0af6585d7ab687c60eaf140f6f09dc"
+        }
+      },
+      "submission": {
+        "bytes": 178,
+        "sha256": "7ea1cb13ddf3e1d072410cde275a0f9645959c888dcb88a55eee9fd52e2dda31"
+      }
+    },
+    "travelling": {
+      "dependency": "afterok:553:554:555",
+      "job": "560",
+      "previous": {
+        "active": [
+          "553",
+          "554",
+          "555"
+        ],
+        "complete": [],
+        "prepared": {
+          "bytes": 578,
+          "sha256": "da14e0f2b9ba909e68464a8c510c140873c8f4eff9a1fcfca7cd244836ff161d"
+        },
+        "previous_jobs": [
+          "553",
+          "554",
+          "555"
+        ],
+        "submitted": {
+          "bytes": 261,
+          "sha256": "20cd2368cf914f6ccc04741ba24e995744cc5964372c08dc22f5c1d78a17fc99"
+        }
+      },
+      "submission": {
+        "bytes": 178,
+        "sha256": "d63c0c2b3e4d3ecac6d5b0e09377dbcb3c703395f32bc886e228d8474ae9a168"
+      }
+    }
+  },
+  "exact_rounding_release": "225760a914c3c3d431717d226acf51af81518e95",
+  "parent_release": "6c92ea743d22f830a1e61a40a55c190a366bc4b3",
+  "preflight": {
+    "changed_original_reader_rejected": true,
+    "receipts": {
+      "controller": {
+        "bytes": 2830,
+        "sha256": "99317f41c3b3aacddf618fc3cb6768b138457624b1ff72ffc82e66dd653c4522"
+      },
+      "numerical_result": {
+        "bytes": 1154039,
+        "sha256": "037347dd68b6a24e034e89c7989abf28127963ad54d2d6eb36635c2cef1ba747"
+      },
+      "original_readers": {
+        "fourier_cell.py": {
+          "bytes": 6256,
+          "sha256": "a792bd1b04bdc8ef1d268793356be439e883bc068179633bd0278bee779a35b7"
+        },
+        "initial_geometry.py": {
+          "bytes": 10090,
+          "sha256": "d7e856e954b7d4a814e700fd2acf38c382d7688a2e461597280f23fabe12ba7d"
+        }
+      },
+      "prepare": {
+        "bytes": 4948,
+        "sha256": "4538f76eb2ded9a6c679a1d32b409e1ea24aa8d145b582b15d1f582f1b47ef1e"
+      },
+      "replacement_readers": {
+        "fourier_cell.py": {
+          "bytes": 6438,
+          "sha256": "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8"
+        },
+        "initial_geometry.py": {
+          "bytes": 10400,
+          "sha256": "4d47bd3d1001abedaa5ac3cc7bf31152d1a74dcf884b62e28a60d190d2ed6aa5"
+        }
+      }
+    },
+    "replaced_only": [
+      "fourier_cell.py",
+      "initial_geometry.py"
+    ],
+    "returncode": 0,
+    "six_frames": true
+  },
+  "replay": {
+    "boost_index": 2,
+    "byte_identical": true,
+    "exact_rounding": {
+      "arm": "exact-rounding",
+      "cells": 1024,
+      "cpu_affinity": [
+        0,
+        1
+      ],
+      "result": {
+        "bytes": 1154039,
+        "sha256": "037347dd68b6a24e034e89c7989abf28127963ad54d2d6eb36635c2cef1ba747"
+      },
+      "seconds": 17.163510804995894,
+      "sources": {
+        "fourier_cell.py": {
+          "bytes": 6438,
+          "sha256": "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8"
+        },
+        "initial_geometry.py": {
+          "bytes": 10400,
+          "sha256": "4d47bd3d1001abedaa5ac3cc7bf31152d1a74dcf884b62e28a60d190d2ed6aa5"
+        }
+      },
+      "workers": 2
+    },
+    "harmonic_bounds_sha256": "e1eaff5bdaf2d5fde8d2915129ab4c6a88a6db3b6c6a5261c01c9418b5448389",
+    "native_executed": false,
+    "native_prefix": {
+      "bytes": 7320510,
+      "sha256": "8761c430ed4d4002967bd2b75ee6a042bcf7658bb97c0921ffcc82cba5644190"
+    },
+    "native_workflow": "slurm/532",
+    "original": {
+      "arm": "original",
+      "cells": 1024,
+      "cpu_affinity": [
+        0,
+        1
+      ],
+      "result": {
+        "bytes": 1154039,
+        "sha256": "037347dd68b6a24e034e89c7989abf28127963ad54d2d6eb36635c2cef1ba747"
+      },
+      "seconds": 25.80894969898509,
+      "sources": {
+        "fourier_cell.py": {
+          "bytes": 6256,
+          "sha256": "a792bd1b04bdc8ef1d268793356be439e883bc068179633bd0278bee779a35b7"
+        },
+        "initial_geometry.py": {
+          "bytes": 10090,
+          "sha256": "d7e856e954b7d4a814e700fd2acf38c382d7688a2e461597280f23fabe12ba7d"
+        }
+      },
+      "workers": 2
+    },
+    "reproduction_of_retained_review": true,
+    "snapshots": 2,
+    "verified_interval_ledgers": 1
+  },
+  "schema": "m2c-b01-window3-certified-review-v1",
+  "whole_B01": false
+}

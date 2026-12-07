@@ -1,0 +1,232 @@
+{
+  "archive_inputs": {
+    "bytes": 1577285,
+    "sha256": "cb1c7c6e9b5f585fcd9a9eebe6802b1215e795e3e7473cd43746500a1f6203f1"
+  },
+  "base": "d3a7559bde35dba9f5163ea2790e70d5ba00f9ae",
+  "capture_selection": {
+    "accepted_matching_selection": true,
+    "rejections": {
+      "wrong_boost": "same declared metric-window invocation",
+      "wrong_first_ordinal": "registered split B01 window",
+      "wrong_operator_mode": "registered split B01 window",
+      "wrong_parent_digest": "same staged parent checkpoint"
+    }
+  },
+  "command_outcomes": {
+    "capture_selection": 0,
+    "example_release_build": 0,
+    "example_strict_clippy": 0,
+    "historical_comparison_replays": 4,
+    "native_restart_and_rejection_controls": 0,
+    "reader_unit_tests": 12,
+    "workspace_format": 0
+  },
+  "compile_log": {
+    "bytes": 5829,
+    "sha256": "b6abe349b9a1942a1e1b2a6938ca1ddca82627bc2d5f57866b07ec5a543b6fb5"
+  },
+  "compiler": "Rust 1.85.1",
+  "corrected_setup_failures": [
+    "The first test staging omitted benchmarks/m2/events from the reader dependency path. The native controls had not started.",
+    "The first capture-only staging looked for run.py in the benchmark tree. Its replay of the four original comparisons had already completed. The corrected copy uses the retained workflow runner."
+  ],
+  "executable_sha256": "4af4f79061aecc513b58c58f641a5f24afdf7eab20f47bbda5ce8e3a21c3abaa",
+  "executed_on": "Newton Rocky Linux 9 login node",
+  "native_control": {
+    "comparison": {
+      "geometry_passed": true,
+      "maximum_geometry": 4.547479072382562e-16,
+      "maximum_normalized_L1": 6.544046984684989e-13,
+      "measures": {
+        "energy_density": {
+          "amplitude_scale": 0.66,
+          "component_L1_over_amplitude": [
+            1.4713190222573776e-13
+          ],
+          "component_L1_over_state": [
+            1.4713190222573776e-13
+          ],
+          "state_scale": 0.66,
+          "vector_L1_over_amplitude": 1.4713190222573776e-13,
+          "vector_L1_over_state": 1.4713190222573776e-13
+        },
+        "magnetic": {
+          "amplitude_scale": 0.1,
+          "component_L1_over_amplitude": [
+            6.505218782830107e-17,
+            8.131519609727075e-17,
+            0.0
+          ],
+          "component_L1_over_state": [
+            6.472934619368517e-18,
+            8.091164424600257e-18,
+            0.0
+          ],
+          "state_scale": 1.004987562112089,
+          "vector_L1_over_amplitude": 1.4636738392557182e-16,
+          "vector_L1_over_state": 1.4564099043968774e-17
+        },
+        "mass_density": {
+          "amplitude_scale": 1.0,
+          "component_L1_over_amplitude": [
+            9.451525756698841e-17
+          ],
+          "component_L1_over_state": [
+            9.451525756698841e-17
+          ],
+          "state_scale": 1.0,
+          "vector_L1_over_amplitude": 9.451525756698841e-17,
+          "vector_L1_over_state": 9.451525756698841e-17
+        },
+        "momentum_density": {
+          "amplitude_scale": 0.1,
+          "component_L1_over_amplitude": [
+            9.208339211663892e-14,
+            7.584829197748781e-14,
+            3.1194573959222335e-14
+          ],
+          "component_L1_over_state": [
+            8.014830526056945e-15,
+            6.60174643784222e-15,
+            2.7151391566790387e-15
+          ],
+          "state_scale": 1.1489125293076057,
+          "vector_L1_over_amplitude": 1.372238305386314e-13,
+          "vector_L1_over_state": 1.1943801380713431e-14
+        },
+        "pressure": {
+          "amplitude_scale": 0.1,
+          "component_L1_over_amplitude": [
+            6.544046984684989e-13
+          ],
+          "component_L1_over_state": [
+            6.544046984684989e-13
+          ],
+          "state_scale": 0.1,
+          "vector_L1_over_amplitude": 6.544046984684989e-13,
+          "vector_L1_over_state": 6.544046984684989e-13
+        }
+      },
+      "owners": 27,
+      "state_passed": true,
+      "time": 0.00013049865327755097
+    },
+    "controls": {
+      "0": {
+        "first": {
+          "checkpoint": {
+            "bytes": 4896,
+            "sha256": "10ca739b13973d882d53c83c0fb53ffe22fd358f3b26f9e900b8adcafc9fec12"
+          },
+          "steps": 256,
+          "trace": {
+            "bytes": 37564256,
+            "sha256": "8965d7071341d20aa6d9eac00821b459b7b49a41652c10cc36a34891dc3384e0"
+          }
+        },
+        "first_start": 0.0,
+        "handoff": 6.524932663877549e-05,
+        "same_raw_handoff": true,
+        "second": {
+          "checkpoint": {
+            "bytes": 4896,
+            "sha256": "5f101480b9061ac4d687b30c7aa73e9165f9951f0be6f0bd86f340b4f0a25547"
+          },
+          "steps": 256,
+          "trace": {
+            "bytes": 37564319,
+            "sha256": "fd02533f9b26db6878d8510bce51eaf2f49f4616387d71f978be10acfcb0abe3"
+          }
+        },
+        "second_end": 0.00013049865327755097
+      },
+      "2": {
+        "first": {
+          "checkpoint": {
+            "bytes": 4896,
+            "sha256": "d950bdd604bf4c46eadd0cbe228aec2f16d871db9ddd6264b02e457dd56c0b3a"
+          },
+          "steps": 256,
+          "trace": {
+            "bytes": 37564256,
+            "sha256": "37f197fceb1b84fd0a481e92322bfedb9aae2751ce35c761be235feabd5177f0"
+          }
+        },
+        "first_start": 0.0,
+        "handoff": 6.524932663877549e-05,
+        "same_raw_handoff": true,
+        "second": {
+          "checkpoint": {
+            "bytes": 4896,
+            "sha256": "4477729f203113af48cd29674f4057676c19da3c6160f348533eb08d6b195b42"
+          },
+          "steps": 256,
+          "trace": {
+            "bytes": 37564319,
+            "sha256": "2648293a5db4fe2263cd3adc01b79ff1319ca26066c9b785555bafa971c5bf17"
+          }
+        },
+        "second_end": 0.00013049865327755097
+      }
+    },
+    "rejections": {
+      "different-executable": "restart source or executable fingerprint mismatch",
+      "wrong-boost": "different metric wave case",
+      "wrong-cap": "different metric wave case",
+      "wrong-level": "requires level 8"
+    }
+  },
+  "registered_first_window_replays": {
+    "byte_identical": true,
+    "comparisons": {
+      "standing-1.json": {
+        "bytes": 5604,
+        "sha256": "dcf4e4c968558e48caa7b98a2ea820d170191dbd6297ad4790bbd723df5e9b51"
+      },
+      "standing-2.json": {
+        "bytes": 5589,
+        "sha256": "86fc12f37f8729ce13ff526048ea804ebc1f7c184ca65f0336eb86191be4e458"
+      },
+      "travelling-1.json": {
+        "bytes": 5596,
+        "sha256": "e0694768278ef2743743cbd3bb74eff99349b2f7821f25aa6a46cce37e233023"
+      },
+      "travelling-2.json": {
+        "bytes": 5588,
+        "sha256": "96439f3bdd3a4d663a9ad2f6c21bba6f101cf7a73e1557b418d2b857836e38ba"
+      }
+    }
+  },
+  "retained": {
+    "evidence.tar.gz": {
+      "bytes": 97055,
+      "sha256": "1e1c3b1a20b0167e6508a072b03b05f77e676576645f896cea83744b05e98efe"
+    },
+    "first-window-replay.tar.gz": {
+      "bytes": 5260,
+      "sha256": "d92a23ae479b6d2896e5af015851cfee3c2a33cbb5117051d4da04bdaff6ee1d"
+    },
+    "runner.tar.gz": {
+      "bytes": 228019,
+      "sha256": "87a88d6c2d187aa7663bef178658aac530c7de179eea4adf7d1e053483388887"
+    }
+  },
+  "schema": "openmhd.m2c.resolved-face-resume-control-v1",
+  "scope": "Two complete level-eight windows per frame on a 27-cell deforming product",
+  "tested_source_sha256": {
+    "benchmarks/m2/alfven/checkpoint_window_case.py": "32451f717d7a9464e1a50c190a7ed7b8793e858675bb3295c86219b9786acefd",
+    "benchmarks/m2/alfven/evolution_inputs.py": "6d63ea3606da8399334a2532b75a2aa45f082b4bd7308ff1f2d3589c6bb848fe",
+    "benchmarks/m2/alfven/review_boost.py": "71d3b3186a93834386a248c4e9c1767f7e8bdd2488a68b8edd536b0e00b007e2",
+    "benchmarks/m2/alfven/review_checkpoint_window.py": "b1347c93af9b149da279c38828c3c06981a6613f35bbcb773859c0069d14756d",
+    "benchmarks/m2/alfven/test_boost_pair.py": "ec29eaf17c33d70dac5ef602d6293f6eae87ac64198e1a41deced16951631135",
+    "benchmarks/m2/alfven/test_checkpoint_window.py": "a72c5684c971d74fc7fef997bef93457fc880794e318cf12cb80484b40955808",
+    "crates/mhd-vector-pot/examples/m2c-alfven.rs": "f47e343bb8c702c1363e91033a312bbffa4170307f0e829b774038c3fe75c6f9"
+  },
+  "verified_full_native_body_manifest": {
+    "bytes": 2393,
+    "sha256": "aa81ce810369739c09b9b665a4e1626e8f9ea6b87a34a7771c714266590a78b4"
+  },
+  "whole_B01": false,
+  "whole_C02": false
+}

@@ -17,6 +17,9 @@ const REFINED_CORRECTION_FORMAT: u64 = 0x4d32_4333_0000_0008;
 const PERIODIC_CUBIC_FORMAT: u64 = 0x4d32_4333_0000_0009;
 const DIRECTIONAL_UPWIND_FORMAT: u64 = 0x4d32_4333_0000_000a;
 const MESH_SCALED_RESIDUAL_FORMAT: u64 = 0x4d32_4333_0000_000b;
+const SPLIT_TRANSLATED_METRIC_FORMAT: u64 = 0x4d32_4333_0000_000c;
+const SPLIT_RESOLVED_FACES_METRIC_FORMAT: u64 = 0x4d32_4333_0000_000d;
+const SPLIT_RESOLVED_LIMITERS_METRIC_FORMAT: u64 = 0x4d32_4333_0000_000e;
 const RECORD_BYTES: usize = 20 * 8;
 
 const CELL_AVERAGE_FORMATS: [(u64, FaceReconstruction3); 4] = [
@@ -104,6 +107,15 @@ impl PeriodicMhd3 {
     // comparing them. Transient epoch numbers are intentionally absent.
     fn derived_witness(&self) -> [u8; 32] {
         let mut w = Encoder::new();
+        match self.methods.face {
+            FaceReconstruction3::LimitedLinearResolvedFaces => {
+                w.u64(SPLIT_RESOLVED_FACES_METRIC_FORMAT)
+            }
+            FaceReconstruction3::LimitedLinearResolvedLimiters => {
+                w.u64(SPLIT_RESOLVED_LIMITERS_METRIC_FORMAT)
+            }
+            _ => {}
+        }
         match self.methods.induction {
             InductionTransport3::LinearUpwind => {}
             InductionTransport3::LowDissipationPoint => w.u64(LOW_DISSIPATION_POINT_FORMAT),
@@ -170,7 +182,18 @@ impl PeriodicMhd3 {
         let low_dissipation = self.methods.induction == InductionTransport3::LowDissipationPoint;
         let face_format = cell_average_format(self.methods.face);
         let refine = self.methods.correction == InductionCorrection3::RefineResidual;
-        let format = if self.methods.correction == InductionCorrection3::MeshScaledResidual {
+        let format = if let Some(translation) = self.epoch.translation {
+            w.floats(&translation);
+            match self.methods.face {
+                FaceReconstruction3::LimitedLinearResolvedFaces => {
+                    SPLIT_RESOLVED_FACES_METRIC_FORMAT
+                }
+                FaceReconstruction3::LimitedLinearResolvedLimiters => {
+                    SPLIT_RESOLVED_LIMITERS_METRIC_FORMAT
+                }
+                _ => SPLIT_TRANSLATED_METRIC_FORMAT,
+            }
+        } else if self.methods.correction == InductionCorrection3::MeshScaledResidual {
             w.u64(face_format.unwrap_or(FORMAT));
             w.u64(match self.methods.magnetic {
                 MagneticReconstruction3::Topological => FORMAT,
@@ -253,8 +276,22 @@ impl PeriodicMhd3 {
                 .ok()
                 .map(|payload| (payload, face))
         });
-        let mesh_scaled = mhd_io::unseal(bytes, MESH_SCALED_RESIDUAL_FORMAT);
-        let (mut r, methods) = if let Ok(payload) = mesh_scaled {
+        let mut translation = None;
+        let translated = mhd_io::unseal(bytes, SPLIT_TRANSLATED_METRIC_FORMAT)
+            .map(|payload| (payload, SPLIT_TRANSLATED_METRIC))
+            .or_else(|_| {
+                mhd_io::unseal(bytes, SPLIT_RESOLVED_FACES_METRIC_FORMAT)
+                    .map(|payload| (payload, SPLIT_RESOLVED_FACES_METRIC))
+            })
+            .or_else(|_| {
+                mhd_io::unseal(bytes, SPLIT_RESOLVED_LIMITERS_METRIC_FORMAT)
+                    .map(|payload| (payload, SPLIT_RESOLVED_LIMITERS_METRIC))
+            });
+        let (mut r, methods) = if let Ok((payload, methods)) = translated {
+            let mut reader = Decoder::new(payload);
+            translation = Some(reader.floats()?);
+            (reader, methods)
+        } else if let Ok(payload) = mhd_io::unseal(bytes, MESH_SCALED_RESIDUAL_FORMAT) {
             let mut reader = Decoder::new(payload);
             let face = get_face(&mut reader)?;
             let magnetic = get_full_magnetic(&mut reader)?;
@@ -403,19 +440,61 @@ impl PeriodicMhd3 {
             .try_into()
             .map_err(|_| "invalid 3D restart witness length")?;
         r.finish()?;
-        let restored = Self::assemble(
+        let restored = Self::assemble_integrals(
             domain,
             &sites,
-            velocity,
+            (velocity, translation),
             model,
             methods,
-            |c| Ok(states[&c.generator.id]),
             Some(saved),
+            |geometry, owner| Ok(states[&geometry.cell(owner)?.generator.id]),
         )?;
         if restored.derived_witness() != expected {
             return Err("3D restart derived-state mismatch".into());
         }
         Ok((restored, metadata))
+    }
+
+    /// Rebind one reviewed resolved-limiter checkpoint to the opt-in unit
+    /// chart build. The rebuild verifies the stored derived-state witness and
+    /// must reproduce every byte of the rebound file on serialization.
+    #[cfg(feature = "rounded-unit-periodic-chart")]
+    pub fn migrate_rounded_unit_checkpoint(
+        bytes: &[u8],
+        expected_checkpoint: [u8; 32],
+        previous_source: [u8; 32],
+        previous_executable: [u8; 32],
+    ) -> Result<Vec<u8>> {
+        if mhd_io::digest(&[bytes]) != expected_checkpoint {
+            return Err("rounded-chart migration input digest differs".into());
+        }
+        let payload = mhd_io::unseal(bytes, SPLIT_RESOLVED_LIMITERS_METRIC_FORMAT)?;
+        let translation: [f64; 3] = Decoder::new(payload).floats()?;
+        let mut old = Encoder::new();
+        old.floats(&translation);
+        old.bytes(&previous_source);
+        old.bytes(&previous_executable);
+        let old = old.finish();
+        let data = payload
+            .strip_prefix(old.as_slice())
+            .ok_or("rounded-chart migration source or executable fingerprint differs")?;
+
+        let mut current = Encoder::new();
+        current.floats(&translation);
+        current.bytes(&Simulation::restart_fingerprint());
+        current.bytes(&executable_fingerprint()?);
+        let mut rebound = current.finish();
+        rebound.extend_from_slice(data);
+        let candidate = mhd_io::seal(SPLIT_RESOLVED_LIMITERS_METRIC_FORMAT, &rebound);
+        let (restored, metadata) = Self::from_checkpoint(&candidate)?;
+        let domain = restored.geometry().domain();
+        if domain.anchor != [0.; 3] || domain.width != [1.; 3] {
+            return Err("rounded-chart migration requires a periodic unit cube".into());
+        }
+        if restored.checkpoint_bytes(&metadata)? != candidate {
+            return Err("rounded-chart migration changed restored checkpoint data".into());
+        }
+        Ok(candidate)
     }
 
     fn get_correction(reader: &mut Decoder<'_>) -> Result<InductionCorrection3> {

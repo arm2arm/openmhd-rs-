@@ -1,0 +1,65 @@
+{
+  "build": "f1c2e037-a8e8-48e8-b7c1-a7e417a3bd09",
+  "clock_uuid": [
+    "90201d8d-81a6-4c87-b6e7-43dc49193898",
+    "57c31d6a-4737-4082-9ad6-ffc2909caee5"
+  ],
+  "geometry_only_gate": {
+    "bytes": 8146,
+    "sha256": "38786dc8533fc321d6bb65290fe9f36c1cd6dca453d66eeb62a6ffeda024ec62"
+  },
+  "original": "b87442d608e962dbac555542f75639e88b811303",
+  "physical_gate_passed": false,
+  "release_evidence": {
+    "bytes": 6473,
+    "members": {
+      "clock-verification.json": {
+        "bytes": 8146,
+        "sha256": "38786dc8533fc321d6bb65290fe9f36c1cd6dca453d66eeb62a6ffeda024ec62"
+      },
+      "release-coordinator.py": {
+        "bytes": 7549,
+        "sha256": "82c6ab705de90ace9334831d9529c83556e13693eb8d1ad9a8faa004cb1ad5a8"
+      },
+      "release.json": {
+        "bytes": 3234,
+        "sha256": "e052def2f5960c92ddf60b93cf86ca743c84ab6d079e006febd7af4178dd7540"
+      }
+    },
+    "name": "release-evidence.tar.gz",
+    "sha256": "da4aef1d81d3fd97dfda27805f194069783c9d9ed7e34102a1046e4d1398a4d5"
+  },
+  "reviewer": {
+    "imports": "443c4f23-728f-4240-a1bb-e228d90309aa",
+    "source": "b87442d608e962dbac555542f75639e88b811303",
+    "sources": {
+      "checkpoint_pair_data.py": "ef0b4a14c0d42f09eeeb4e12f3066bebf9ef96fd226df6c05f3718d189a03c3d",
+      "clip_exchange_window.py": "67323f2c9682dbcd81c3b41f9285b684c59fe4e9b344ffc3ebe3bb892e15aaf5",
+      "compare_coupled_branches.py": "992275df59fe28a52aef89e69307165cd12066432fd4b395ff60af9b4e856596",
+      "compare_metric_event_windows.py": "685ccd67979f418d993d822d673026d3f13c20c2df3023029f69a1df819baf7a",
+      "evolution_inputs.py": "2fe88309244a175e1e6a5c14137079685006cad248247b05a4ca7bd932f48a5d",
+      "fourier_cell.py": "a792bd1b04bdc8ef1d268793356be439e883bc068179633bd0278bee779a35b7",
+      "galaxy_geometry3_general_bridge.py": "b9dcc0e58efbe21879d28d47368a613395f58388d3a4d55bba328c5e8179b2a9",
+      "galaxy_geometry3_general_reference.py": "06fe8035a84056bb3bcea4fdfff368c1e133607727e2904a3e0d71b209fc2ce7",
+      "galaxy_geometry3_reference.py": "2b9f55d5ed72a08a90c3445fcd62b7702598174e04603e7ecd0d672c387df2df",
+      "initial_geometry.py": "d7e856e954b7d4a814e700fd2acf38c382d7688a2e461597280f23fabe12ba7d",
+      "jitter_geometry.py": "e44b15c9740124448dfd874dd77726863b85578f86c7086515fe7f3d7379cd27",
+      "jitter_reference.py": "54b397f5d4395e20ca01dee7c87ccc965c48314c4440a13085e09c9e3e33062d",
+      "oblique_wave.py": "be3e5454e0251716e999ce2bbcd5e4e0f2a83cfbd1edf00a671c41c175a14752",
+      "reuse_first_window_review.py": "bc50a46b98ff6edaa6e15db6b7137f31cd32c1dac5d3f719920a13f16ac684b6",
+      "review_boost.py": "ab0ad3426561f5c1655dd94204905a0de1f723b28ef22f210cbdac13150616f1",
+      "review_checkpoint_window.py": "d65f86f79963279152ad1e246d0cc066a3ce2e360d66929e90277f2598cdd47b",
+      "review_contact_path.py": "40e1d21a6ac08c1001a8663857048820a8676367b5c0753b2e28617c37410ac2",
+      "review_event_initial.py": "c60bb013c88ee41149e9da0f9b0bd8013ac9766b68c428c6994be4b249e10537",
+      "review_evolution.py": "1a446afefe64d72f953348ee5ea26f8045e9b9204b77c72626e71de13c527c8c",
+      "review_exchange_path.py": "1c72a0909eaa1f824bf624208027f9e4555498894d24c4d3da2ffb86d1e0a040",
+      "review_initial.py": "ab353f5bf90dc51ba7b59ba2a09458d2ac196bd36c99936f058b6b0dba599828",
+      "review_metric_event_step.py": "d430915536b942c86ffb9cf49a1ea1d905d312ddee8ee73cb6dbf61df0128b43",
+      "review_metric_event_window.py": "3a722a7df6d5b80f520f538a040228d1712d5aca94715b5854790cbe48324041",
+      "test_boost_pair.py": "bbea0136ffc01ec10a3ee502f4c35389d5db2dc4a9327c3a5641d1a360cd65d1",
+      "test_checkpoint_window.py": "5fbb47e28d78fee645a10933292d078ebc601c6f407a51cbceaba4051e9e09d3",
+      "test_metric_window_pair.py": "83b6cb1fb335fa7efcadb84aa4874b59815afc089553ff4d87c4505ff4e40e75"
+    }
+  },
+  "source": "51b3bba74c39c8fdb2343370c84d5aee71c59c58"
+}

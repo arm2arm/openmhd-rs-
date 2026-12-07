@@ -9,6 +9,7 @@ description = "Periodic 2D Voronoi reference geometry with deterministic optiona
 
 [features]
 large-geometry-budget = []
+rounded-unit-periodic-chart = []
 
 [dependencies]
 mhd-parallel = { path = "../mhd-parallel" }

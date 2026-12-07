@@ -1,0 +1,7 @@
+--- release_limiters_windows.py
++++ release_limiters_windows.py
+@@ -3,0 +4 @@
++import json
+@@ -94,0 +96,2 @@
++    # Compare the same JSON representation as the original on-disk report.
++    results = json.loads(json.dumps(results, allow_nan=False))
