@@ -6,14 +6,17 @@
 
 The C02 branch `arm2arm/m2c-c02-certified-advance` now contains the
 averaged-screen work from `arm2arm/m2c-scaled-screen`, the C03 pilot from
-`arm2arm/m2c-c03-coupled-pilot` and current `main`. The B01 branch
-`arm2arm/m2c-b01-deforming` stays separate because its solver files conflict
-with the C02 branch. Six of the twelve C02 families have passing ladders with
+`arm2arm/m2c-c03-coupled-pilot` and current `main`. It was merged as PR #78.
+The B01 branch `arm2arm/m2c-b01-deforming` was then reconciled with it on a
+separate branch (owner decision of 7 December 2026). Six of the twelve C02 families have passing ladders with
 three different named reconstructions, so C02 has no qualified configuration
 yet. The rigid jittered $64^3$ full periods run on Newton as self-submitting
 segment chains (jobs 1428 and 1431 onward). The B01 deforming controller has
-reached windows 29 and 30. Choosing one C02 configuration and the deforming
-resolution set need owner decisions.
+reached windows 29 and 30. The owner chose
+`compact-cell-averages-projected-initial-v1` as the single C02 configuration,
+a faster certified event path for the deforming families and a
+resolution-independent preconditioner for the screened projection as the next
+engineering priority.
 [Gate status and what is left](galaxy/M2C_GATE_STATUS.md)
 
 ## M2c checkpoint (2026-12-04, scoped C01 qualification)
