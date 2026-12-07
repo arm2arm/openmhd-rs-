@@ -1330,6 +1330,16 @@ allocations and the completed measurement are archived.
 [Coarse periods, released continuation and original review receipts](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter-averaged-common-ladder-20261206/verification.json)
 [Recovered original travelling period](../../../tests/reference/m2c_oblique_wave/c02-rigid-jittered-fine-measurements-20261206/original-travelling-period.json)
 
+The averaged-screen build also completed all 513 steps of the same
+travelling period. Its four continuation jobs took 4 hours 12 minutes
+of native time. Independent job 1301 passed all six physical checks
+through 1,026 Heun stages. The final magnetic error was 14.5808%.
+The largest absolute difference across the reported endpoint fields
+and diagnostics was $1.06\times10^{-13}$ relative to the original period.
+This confirms the faster preconditioner reproduces the measured
+$32^3$ evolution. The finest-grid accuracy and order gates remain open.
+[Averaged-screen period and verified predecessor records](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter32-averaged-full-period-20261207/verification.json).
+
 A harmonic fit on both completed $32^3$ rigid jittered periods found
 99.998% of the analytic amplitude at initialization. At one period,
 attenuation of the fitted mode dominates the volume-weighted field
