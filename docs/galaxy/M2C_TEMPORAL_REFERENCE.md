@@ -68,3 +68,28 @@ historical=docs/galaxy/results/m2c_temporal/9d1c92a4f8
 python3 -B scripts/review_m2c_temporal.py "$base/advection-6.tar.gz" advection 6 /tmp/heun.json
 python3 -B scripts/review_m2c_endpoint_control.py "$base/advection-6.tar.gz" "$historical/advection-6.tar.gz" advection 6 /tmp/endpoint.json
 ```
+
+## Nonconstant cleaning on a deforming mesh
+
+Newton job 854 checked one Heun step on 27 deforming periodic cells for
+each quadratic stencil. The topological control used $\Delta t=1/256$
+and a cleaning amplitude of 0.002. The periodic-metric control used
+$\Delta t=1/1024$ to keep the endpoint stencil support and amplitude 0.2
+to resolve the cleaning signal on that support.
+
+The difference from a zero-cleaning run isolated the initial magnetic
+source. Applying the shared-face curl to the independently reconstructed
+scalar gradient reproduced it exactly in both controls. Recomputing the
+scalar source from the initial and predictor states, including the
+endpoint divergence and cell radius, gave zero recorded error at both
+Heun stages. The constant guide offset matched exactly and the largest
+component of mean-field drift was $5.55\times10^{-17}$. Using the alternate
+stencil, reusing the old source or radius, or omitting the divergence
+produced detectable errors. The evidence includes the earlier failed
+audits and fixture choices. [Slurm receipts and stage measurements](../../tests/reference/m2c_oblique_wave/c02-deforming-nonconstant-gauge-20261206/verification.json)
+
+The archived $4^3$ and $6^3$ helical comparisons show diagnostic orders
+of 1.985–2.016 for the cleaning scalar at the first predictor and final
+state. All eight series decreased at every refinement and the smallest
+error was 62.5 times its diagnostic reference floor.
+[Archived cleaning scalar measurements](../../tests/reference/m2c_oblique_wave/c02-deforming-nonconstant-gauge-20261206/archived-cleaning-temporal.json)

@@ -16,6 +16,7 @@ const WIDE_CENTER_COMPACT_JUMP_FORMAT: u64 = 0x4d32_4333_0000_0007;
 const REFINED_CORRECTION_FORMAT: u64 = 0x4d32_4333_0000_0008;
 const PERIODIC_CUBIC_FORMAT: u64 = 0x4d32_4333_0000_0009;
 const DIRECTIONAL_UPWIND_FORMAT: u64 = 0x4d32_4333_0000_000a;
+const MESH_SCALED_RESIDUAL_FORMAT: u64 = 0x4d32_4333_0000_000b;
 const RECORD_BYTES: usize = 20 * 8;
 
 const CELL_AVERAGE_FORMATS: [(u64, FaceReconstruction3); 4] = [
@@ -71,6 +72,15 @@ fn get_induction(r: &mut Decoder<'_>) -> Result<InductionTransport3> {
     }
 }
 
+fn get_full_magnetic(reader: &mut Decoder<'_>) -> Result<MagneticReconstruction3> {
+    match reader.u64()? {
+        FORMAT => Ok(MagneticReconstruction3::Topological),
+        PERIODIC_METRIC_FORMAT => Ok(MagneticReconstruction3::PeriodicMetric),
+        PERIODIC_CUBIC_FORMAT => Ok(MagneticReconstruction3::PeriodicMetricCubic),
+        _ => Err("invalid checkpoint magnetic reconstruction".into()),
+    }
+}
+
 fn get_face_methods(
     reader: &mut Decoder<'_>,
     face: FaceReconstruction3,
@@ -116,8 +126,10 @@ impl PeriodicMhd3 {
             w.u64(format);
             w.usize(self.staged.face_reconstruction_fallbacks);
         }
-        if self.methods.correction == InductionCorrection3::RefineResidual {
-            w.u64(REFINED_CORRECTION_FORMAT);
+        match self.methods.correction {
+            InductionCorrection3::Screened => {}
+            InductionCorrection3::RefineResidual => w.u64(REFINED_CORRECTION_FORMAT),
+            InductionCorrection3::MeshScaledResidual => w.u64(MESH_SCALED_RESIDUAL_FORMAT),
         }
         w.bytes(
             &self
@@ -158,7 +170,20 @@ impl PeriodicMhd3 {
         let low_dissipation = self.methods.induction == InductionTransport3::LowDissipationPoint;
         let face_format = cell_average_format(self.methods.face);
         let refine = self.methods.correction == InductionCorrection3::RefineResidual;
-        let format = if self.methods.induction == InductionTransport3::DirectionalUpwind {
+        let format = if self.methods.correction == InductionCorrection3::MeshScaledResidual {
+            w.u64(face_format.unwrap_or(FORMAT));
+            w.u64(match self.methods.magnetic {
+                MagneticReconstruction3::Topological => FORMAT,
+                MagneticReconstruction3::PeriodicMetric => PERIODIC_METRIC_FORMAT,
+                MagneticReconstruction3::PeriodicMetricCubic => PERIODIC_CUBIC_FORMAT,
+            });
+            w.u64(match self.methods.induction {
+                InductionTransport3::LinearUpwind => 0,
+                InductionTransport3::LowDissipationPoint => 1,
+                InductionTransport3::DirectionalUpwind => 2,
+            });
+            MESH_SCALED_RESIDUAL_FORMAT
+        } else if self.methods.induction == InductionTransport3::DirectionalUpwind {
             w.u64(face_format.unwrap_or(FORMAT));
             w.u64(match self.methods.magnetic {
                 MagneticReconstruction3::Topological => FORMAT,
@@ -228,16 +253,30 @@ impl PeriodicMhd3 {
                 .ok()
                 .map(|payload| (payload, face))
         });
-        let (mut r, methods) = if let Ok(payload) = mhd_io::unseal(bytes, DIRECTIONAL_UPWIND_FORMAT)
-        {
+        let mesh_scaled = mhd_io::unseal(bytes, MESH_SCALED_RESIDUAL_FORMAT);
+        let (mut r, methods) = if let Ok(payload) = mesh_scaled {
             let mut reader = Decoder::new(payload);
             let face = get_face(&mut reader)?;
-            let magnetic = match reader.u64()? {
-                FORMAT => MagneticReconstruction3::Topological,
-                PERIODIC_METRIC_FORMAT => MagneticReconstruction3::PeriodicMetric,
-                PERIODIC_CUBIC_FORMAT => MagneticReconstruction3::PeriodicMetricCubic,
-                _ => return Err("invalid checkpoint magnetic reconstruction".into()),
+            let magnetic = get_full_magnetic(&mut reader)?;
+            let induction = match reader.u64()? {
+                0 => InductionTransport3::LinearUpwind,
+                1 => InductionTransport3::LowDissipationPoint,
+                2 => InductionTransport3::DirectionalUpwind,
+                _ => return Err("invalid checkpoint induction transport".into()),
             };
+            (
+                reader,
+                CoupledMethods3 {
+                    induction,
+                    magnetic,
+                    face,
+                    correction: InductionCorrection3::MeshScaledResidual,
+                },
+            )
+        } else if let Ok(payload) = mhd_io::unseal(bytes, DIRECTIONAL_UPWIND_FORMAT) {
+            let mut reader = Decoder::new(payload);
+            let face = get_face(&mut reader)?;
+            let magnetic = get_full_magnetic(&mut reader)?;
             let correction = Self::get_correction(&mut reader)?;
             (
                 reader,

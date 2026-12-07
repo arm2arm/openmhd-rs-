@@ -1,0 +1,128 @@
+{
+  "accepted_steps": 513,
+  "archive": {
+    "bytes": 6069,
+    "sha256": "e9791cc8bc112cbed37d05ed85f6972adfffcf612c370cfea6e315bb38d54e5f"
+  },
+  "full_C02_qualified": false,
+  "maximum_numeric_endpoint_difference": 1.0565159858089146e-13,
+  "members": {
+    "registration/mesh-index.json": {
+      "bytes": 1632,
+      "sha256": "90d34bd4623d810396a91392889c93b658a0cefd55a7710be8c4760c2c04d41c"
+    },
+    "review/dispatch.json": {
+      "bytes": 334,
+      "sha256": "8c602ca8bb424e8225cd40a1efb9393c0554d030272e4eed08de04a0fb661368"
+    },
+    "review/origin.json": {
+      "bytes": 429,
+      "sha256": "92f4612f60e3abae9b498ee894dfd13c43ee248fb06065e53a62dc8b5de4f3b5"
+    },
+    "review/period.json": {
+      "bytes": 3366,
+      "sha256": "314591fabc42a6b3752ea0686afc73d79c263bcba9dfee676d2a499fc9e9277a"
+    },
+    "review/review.json": {
+      "bytes": 10244,
+      "sha256": "9a0e7217844907f9fe464c6ce26db9f79034bfaa4e8e8b8929667a766ac65d94"
+    },
+    "review/slurm-1301.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "review/slurm-1301.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "segment001/dispatch.json": {
+      "bytes": 336,
+      "sha256": "39c0d50494a5a4b77af59b511db9856996d726373deb08555d8b33e2084e8cbb"
+    },
+    "segment001/native-exit.json": {
+      "bytes": 721,
+      "sha256": "44945c2b2369e48c3c3b42376a7fcf838820dce1215c882955ddcb97ce23cb6d"
+    },
+    "segment001/result.json": {
+      "bytes": 1120,
+      "sha256": "01fe527ba331f90d81b4ca4995025b9436469e71621ed1f556a75913a223651e"
+    },
+    "segment002/dispatch.json": {
+      "bytes": 336,
+      "sha256": "97234a63d75b9df656df4251c7b3512cd4d63fec8fc7e85d55081b1805c78901"
+    },
+    "segment002/native-exit.json": {
+      "bytes": 722,
+      "sha256": "dd80e0a7c2c8d5f52720aae73275feb6a022c27a122371322d3fe2d52799de9a"
+    },
+    "segment002/result.json": {
+      "bytes": 1115,
+      "sha256": "e1e6fb60e636905130766f5df78aef332e99a8010d63021f3cac9635487f4fd4"
+    },
+    "segment003/dispatch.json": {
+      "bytes": 336,
+      "sha256": "e48a1155a9b91f01660958b24f27fe0e1db7d93e99d000f843bb4db5d0636e34"
+    },
+    "segment003/native-exit.json": {
+      "bytes": 721,
+      "sha256": "9ab1a5f02c4fa32e68e0e112b4da844b267fd0e3861826f758d9a6dd0dd52d4d"
+    },
+    "segment003/result.json": {
+      "bytes": 1119,
+      "sha256": "990940d3b3207e2d4f6a98491d70a04ad6161297b176e597dc73b1d7f30351a5"
+    },
+    "segment004/dispatch.json": {
+      "bytes": 336,
+      "sha256": "f1ef6d7f5d8f9af50c303656a4a65797894e2664e313c29af1855eb73f95ece8"
+    },
+    "segment004/native-exit.json": {
+      "bytes": 725,
+      "sha256": "adb1beac5195a7a973e656d98379fcd45b1eeeaaecaeac7a0c63f4c0a5e1b142"
+    },
+    "segment004/result.json": {
+      "bytes": 1116,
+      "sha256": "058e4b09a51498e881961a6acfaee10f3d2b4355ce81a723acbb992384c787e8"
+    },
+    "selection.json": {
+      "bytes": 241,
+      "sha256": "5b633363ecb7b22e6c1528fad7b5d4ebde2e4d933c0aedb1be0fb50173ff190d"
+    }
+  },
+  "n32_error_over_transverse_amplitude": 0.14580807367490714,
+  "native_continuation_seconds": {
+    "1170": 3866.586197607001,
+    "1205": 4039.5807570619945,
+    "1252": 3328.534715365997,
+    "1278": 3904.5167454280017
+  },
+  "order_and_finest_error_review_complete": false,
+  "origin": {
+    "input_manifest_sha256": "ea89789194c33ce1c2c00157431b6d98271d83fbd12ee03a674030dbd2ef5a6c",
+    "kind": "slurm-chain",
+    "native_job_ids": [
+      "1101",
+      "1124",
+      "1170",
+      "1205",
+      "1252",
+      "1278"
+    ],
+    "native_stdout_sha256": "d5a83291a779369d5ad2cd2b509cd80b5ea377fcdfb4c4288c5f7e8683737fc4",
+    "review_job_id": "1301",
+    "review_sha256": "9a0e7217844907f9fe464c6ce26db9f79034bfaa4e8e8b8929667a766ac65d94"
+  },
+  "original_period": {
+    "bytes": 3229,
+    "sha256": "4e691691461cd8738562ce088b6644f8ff4cac71b2b635b4bc2e1a97bfc3e3e5"
+  },
+  "physical_checks": {
+    "gas_budgets": true,
+    "gcl": true,
+    "mean_field": true,
+    "positive_stages": true,
+    "projection": true,
+    "quadratic_face_coverage": true
+  },
+  "schema": "openmhd-c02-averaged-rigid-travelling-period-v1",
+  "stages": 1026
+}

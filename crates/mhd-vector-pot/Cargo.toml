@@ -12,6 +12,8 @@ mhd-core = { path = "../mhd-core" }
 moving-mesh = { path = "../moving-mesh" }
 faer = { version = "=0.22.6", default-features = false, features = ["std", "sparse-linalg"] }
 mhd-io = { path = "../mhd-io" }
+rayon = "=1.10.0"
+rustfft = { version = "=6.4.1", default-features = false }
 
 [lints]
 workspace = true

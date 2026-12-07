@@ -315,6 +315,7 @@ impl FrozenEventBranch3<'_> {
             interval.step_arg,
             interval.end.time_arg,
             Some(end),
+            |_| {},
             |s| {
                 let ledger =
                     HeunFaceLedger3::capture(s)?.on_clock(clock, interval, parent_epoch)?;

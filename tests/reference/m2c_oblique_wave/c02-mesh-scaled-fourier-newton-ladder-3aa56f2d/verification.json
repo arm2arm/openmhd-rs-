@@ -1,0 +1,41 @@
+{
+  "accepted_levels": [
+    8,
+    16
+  ],
+  "measured_magnetic_errors": {
+    "16": 0.16994163830351913,
+    "8": 0.5035633858758645
+  },
+  "pending_levels": [
+    32,
+    64
+  ],
+  "published_physical_thresholds": {
+    "error": 0.02,
+    "order": 1.8
+  },
+  "raw_measurements_reexecuted": false,
+  "reduction_controls": [
+    "test_finest_three_order_uncertainty_and_scaled_finest_gate",
+    "test_duplicate_uuid_mixed_cap_and_incomplete_final_time_rejected",
+    "test_newton_period_origins_preserve_the_scientific_ladder_gates",
+    "test_newton_ladder_rejects_repeated_allocations_and_same_job_reviews",
+    "test_checkpointed_and_ordinary_periods_use_the_same_ladder_gates",
+    "test_ladder_rejects_broken_duplicate_and_unfinished_checkpoint_links",
+    "test_induction_profile_cannot_change_between_trace_and_case_or_ladder_levels"
+  ],
+  "rejected_changed_input_manifest": true,
+  "retained_periods": {
+    "standing16-period.json": {
+      "bytes": 3225,
+      "sha256": "f3a6c80ed4ea754067ef259e2f9d1f23964b5b83fa62c80d6d1983f50b9d2cb7"
+    },
+    "standing8-period.json": {
+      "bytes": 3258,
+      "sha256": "6dd09bc4bfa68db740ea381cec9bb557369714f322d7125c6897c781a5114afc"
+    }
+  },
+  "schema": "m2c-newton-ladder-preparation-v1",
+  "whole_C02": false
+}

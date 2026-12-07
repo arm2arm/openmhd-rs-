@@ -1,0 +1,79 @@
+{
+  "archive": {
+    "bytes": 9346,
+    "sha256": "d9e61da6df1ec523098c9f912379a96b03aec771af31e1909dd56dedd0310856"
+  },
+  "archived_tests_passed": 33,
+  "authority": {
+    "authority": {
+      "bytes": 12182,
+      "sha256": "1bcda40b8fa3973b057c645a72dde36c34e32d078f2360350d6265a88afaf1de"
+    },
+    "build": {
+      "input_fit": "1258",
+      "inputs": {
+        "bytes": 163,
+        "sha256": "6872c0fbea2e4948875d3db9f50fd0e8477d407363f068af886dfa04784fcdf7"
+      },
+      "job": "1288",
+      "mode": "eight-initial-projection-fits-v1",
+      "parent": "1202"
+    },
+    "inputs": {
+      "bytes": 240,
+      "sha256": "5b87653dc56bdd84014e743e5b6cfe44cce9d7b1e51b34c60cec1093c4c9e796"
+    },
+    "job": "1289",
+    "old_window": "1240"
+  },
+  "cells": 32768,
+  "eight_fit_error": 0.00249001763017084,
+  "evolution_executed": false,
+  "fit_errors": [
+    0.04549062944686251,
+    0.004146748892139533,
+    0.0034450423343796582,
+    0.0031201692678483454,
+    0.002916257083748451,
+    0.002770225304108029,
+    0.0026575497254485293,
+    0.0025663411461522927,
+    0.0024900176301708445
+  ],
+  "independently_matched_snapshot": "c635e1fb4e09bf0299081e81bd870d5e5a2f97d0df171de95364e696f2c5c9f5",
+  "inspection_seconds": 1.8149454350059386,
+  "job": "1289",
+  "maximum_potential_change": 0.006934442648495151,
+  "mean_field": [
+    0.2672612419124244,
+    0.5345224838248488,
+    0.8017837257372732
+  ],
+  "minimum_pressure": 0.09981811810034577,
+  "original_error": 0.003445042334379629,
+  "original_parent_manifest_failure": {
+    "bytes": 120,
+    "sha256": "068b0ae69c3c6a46b7b20e9cba9f12ced3721358ce9c19c5c483b7f0b7123eee"
+  },
+  "parent_test_job": "1281",
+  "parent_tests": {
+    "low_beta_directional_curl_preserves_the_cartesian_root_exchange": {
+      "stdout": {
+        "bytes": 761,
+        "sha256": "5afa74e0f3877f2a4811ef37c18e542c5f214402c34c46c47e9eb4165c42418d"
+      },
+      "test_exit": 101
+    },
+    "mesh_scaled_residual_preserves_the_compact_wave_restart": {
+      "stdout": {
+        "bytes": 667,
+        "sha256": "8cbec6f128fbc21d5233de9415dd4d2da1dfd0d7799834b5506627d1b32366b7"
+      },
+      "test_exit": 101
+    }
+  },
+  "polygons": 517700,
+  "relative_error_reduction": 0.27721711709553387,
+  "schema": "m2c-c02-standing-initial-projection-fit-diagnostic-v1",
+  "scope": "initial-fit-only"
+}

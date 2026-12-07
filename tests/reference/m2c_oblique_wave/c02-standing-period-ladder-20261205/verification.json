@@ -1,0 +1,93 @@
+{
+  "binary_sha256": "fb142be2592da37a2ebc2921b1b77c2cb3fd57319da880b584fc34d48894532e",
+  "completed_periods": {
+    "16": {
+      "archived_report": "tests/reference/m2c_oblique_wave/c02-fourier-standing-newton-20261205/n16-period.json",
+      "final_steps": 257,
+      "magnetic_error": 0.16994163830351913,
+      "origin": {
+        "input_manifest_sha256": "2bf3c0e748bd502ab690b9e22b7cf780c091598db86dc6b7c2caf81462557b6d",
+        "kind": "login",
+        "native_stdout_sha256": "5c163b0f1c32abc5c430de8f3ee677fec7fc4fad55275951c4b6a6778696bc88",
+        "review_sha256": "b07e556d9afa7c19595eaef89cd65ef1a379e6af1a9d0e24a099b646d139fa5f"
+      },
+      "period": {
+        "bytes": 3234,
+        "sha256": "f9530c5756dd71221499288b39c47dc076e77a45ae0c723d10862ce154b166f1"
+      }
+    },
+    "32": {
+      "archived_report": "tests/reference/m2c_oblique_wave/c02-fourier-standing-newton-reducer-recovery-20261205/review536/period.json",
+      "final_steps": 513,
+      "magnetic_error": 0.022234145243068652,
+      "origin": {
+        "input_manifest_sha256": "b772f5880d21c689724dc80ef14e417b59e35d7e7689dbd851070e8054a30be6",
+        "kind": "slurm",
+        "native_job_id": "523",
+        "native_stdout_sha256": "5609fe1b794b93cba37d6556c36253cbb74350b5867538dfa11da47825378888",
+        "review_job_id": "536",
+        "review_sha256": "6752635383a0774c5e164e92597ad491ba2a0d06789e9001cb2d18b55eec3d52"
+      },
+      "period": {
+        "bytes": 3302,
+        "sha256": "80ecc8075740a035a1fb1b6d54524e16e9267545842ecf027cc87692b8637dd9"
+      }
+    },
+    "8": {
+      "archived_report": "tests/reference/m2c_oblique_wave/c02-fourier-standing-newton-20261205/n8-period.json",
+      "final_steps": 128,
+      "magnetic_error": 0.5035633858758645,
+      "origin": {
+        "input_manifest_sha256": "31d98c8e5dfe7e3e9ec9c88c71d6a10f460804ced5d33752a07c302797d67896",
+        "kind": "login",
+        "native_stdout_sha256": "c3230b5ac69e2196b966fd28c76705bba9a6d4c8169d6892135622d49404a3b3",
+        "review_sha256": "7b341fddd331faa84021062ccf66f441fb5979da26a8cf45aa89622c6bf32bc9"
+      },
+      "period": {
+        "bytes": 3267,
+        "sha256": "e397bf9593d132b91095a51772057822f07ecac3eb0df44934723b422f7b8ea0"
+      }
+    }
+  },
+  "finest_input_manifest": {
+    "bytes": 38266,
+    "sha256": "a3d6d7b526afade9fb94fe1cc917a6358317e1ff121f0b7e3bb560486949f8a9"
+  },
+  "finest_native_job": "537",
+  "finest_review_job": "538",
+  "ladder_reduced": false,
+  "planned_resolutions": [
+    8,
+    16,
+    32,
+    64
+  ],
+  "preflight_recreated_periods": [
+    8,
+    16,
+    32
+  ],
+  "preflight_returncode": 0,
+  "runner": {
+    "bytes": 1494,
+    "sha256": "e2d40f2bfeca9ccf29eecf97a1e665584bef8ebbc7df447cdcc8b845dd10714b"
+  },
+  "schema": "m2c-newton-standing-period-ladder-submission-v1",
+  "source": "d5bb608ecdf5932a59c6d321d28a10a6a6b28da5",
+  "stage_manifest": {
+    "bytes": 1392,
+    "sha256": "cb26076f1a367595449901125e4c35d40e1a487650f396d0e6e321dc508896da"
+  },
+  "submission": {
+    "cpus": 1,
+    "dependency": "afterok:538(unfulfilled)",
+    "job_id": "561",
+    "released": true,
+    "released_utc": "2026-12-05T18:56:42Z",
+    "retrieved_batch_script_matches": true,
+    "state": "PENDING",
+    "verified_binding": true,
+    "walltime": "00:15:00"
+  },
+  "whole_C02": false
+}

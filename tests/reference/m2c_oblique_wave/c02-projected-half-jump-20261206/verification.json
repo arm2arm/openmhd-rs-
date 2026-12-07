@@ -1,0 +1,190 @@
+{
+  "artifacts": {
+    "replay-evidence.tar.gz": {
+      "bytes": 95962,
+      "sha256": "2cd3ab90c7d44115427d22b29b42f731cdd4b84834e31fbac87258cf2cca06a9"
+    },
+    "standing.json": {
+      "bytes": 4392,
+      "sha256": "b04b6c7afe57563e8c0e0d123f96501f3cc2642889e6845a5d15ef81f2e5f157"
+    },
+    "travelling.json": {
+      "bytes": 4399,
+      "sha256": "b85cfb6ebd9ec9c209aef87907e0fd6ad8524c2ebe79d4f25f1be644fcb6572c"
+    }
+  },
+  "bounded_evolution_eligible": true,
+  "cases": {
+    "standing": {
+      "amplitude_rates": {
+        "baseline": -2.2296308366302826,
+        "half-jump": -1.1269408751449583
+      },
+      "damping_reduction": 0.49456167512997684,
+      "file": "standing.json",
+      "initial_B_L1_over_amplitude": 0.019088747243123545,
+      "phase_rates": {
+        "baseline": 9.188846151804837,
+        "half-jump": 9.183352075870344
+      },
+      "terminal": {
+        "ExitCode": "0:0",
+        "JobId": "1199",
+        "JobState": "COMPLETED",
+        "NodeList": "nnew002",
+        "NumCPUs": "4",
+        "RunTime": "00:00:37"
+      }
+    },
+    "travelling": {
+      "amplitude_rates": {
+        "baseline": -3.9683922361181043,
+        "half-jump": -1.9963815816778936
+      },
+      "damping_reduction": 0.4969293701595482,
+      "file": "travelling.json",
+      "initial_B_L1_over_amplitude": 0.019088747243123545,
+      "phase_rates": {
+        "baseline": 32.20526172319687,
+        "half-jump": 32.20081578308455
+      },
+      "terminal": {
+        "ExitCode": "0:0",
+        "JobId": "1200",
+        "JobState": "COMPLETED",
+        "NodeList": "nnew002",
+        "NumCPUs": "4",
+        "RunTime": "00:00:34"
+      }
+    }
+  },
+  "evaluated_only_initial_rate": true,
+  "evolution_performed": false,
+  "preflight": {
+    "face_mean_control": true,
+    "format": true,
+    "release": true,
+    "strict_clippy": true,
+    "terminal": {
+      "ExitCode": "0:0",
+      "JobId": "1198",
+      "JobState": "COMPLETED",
+      "NodeList": "nnew002",
+      "NumCPUs": "3",
+      "RunTime": "00:03:59"
+    }
+  },
+  "replay_members": {
+    "build/build-dispatch.json": {
+      "bytes": 332,
+      "sha256": "fc10b85e06f5687bf5ad936213039cbeb2c4a1893ee48750e6f4ee3dd282893a"
+    },
+    "build/build.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "build/build.sbatch": {
+      "bytes": 2856,
+      "sha256": "5ffa6224848b5585698a3e8aa6dafa1c3c1b1af25bd555c32383dac527c362c4"
+    },
+    "build/cargo.txt": {
+      "bytes": 36,
+      "sha256": "c8cd2e547fb0745a8738926a5c1318d17af1507f07b382d13dc704cc38684566"
+    },
+    "build/clippy.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "build/face-control.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "build/face-control.stdout": {
+      "bytes": 216,
+      "sha256": "bafe263c6260175a1fa9c5e03cec3a0be890739da2a1483218b01c7ad63e83cd"
+    },
+    "build/format.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "build/m2c-alfven.rs": {
+      "bytes": 64451,
+      "sha256": "e7c116e5ed78a2c7147f4d0eeeed3a107ce1f214d2ae3234b1f91a0b5889da33"
+    },
+    "build/moving3.rs": {
+      "bytes": 92244,
+      "sha256": "aa0aec8c795fe85dc7bb346bb724cbbe375646d678280848ab1854fa96ec445f"
+    },
+    "build/recovery_support.py": {
+      "bytes": 5417,
+      "sha256": "50872de59a96031690647931c4fb61f8c1e03eb6a4aeb38fc49c4fc8fb6441a6"
+    },
+    "build/rustc.txt": {
+      "bytes": 196,
+      "sha256": "e569d7e196207e57f20aae13320a6b747b909de88c603c401bdb14ee3eeb121c"
+    },
+    "build/source.formatted.sha256": {
+      "bytes": 96860,
+      "sha256": "72a938c99607081b4d503ba20d09f681655ac1f92203a7b5829dc5526b189c93"
+    },
+    "build/stage.rs": {
+      "bytes": 43976,
+      "sha256": "32df6e9f777cd63563848e7a38b21f6833dc6dc2b409c1eb0f64a536a4008b40"
+    },
+    "build/stage.sha256": {
+      "bytes": 473,
+      "sha256": "952f652efe36974c1d21f3c09d7ac64e05ef0594b1bca333494843f2881fa22c"
+    },
+    "build/submit.py": {
+      "bytes": 1795,
+      "sha256": "bec9e39174c4846807eda5ea476d4203d2e5dbaa4af0e736451ef1958f77923d"
+    },
+    "probe/dispatch.json": {
+      "bytes": 212,
+      "sha256": "818c8ec43a9df7c6988036c9f1a37eeb23a632c103d55fb88f8eb5c03d905e0d"
+    },
+    "probe/plan.json": {
+      "bytes": 651,
+      "sha256": "582e201efe3f2be7af2eda6d7c404e02abd9d0853168fe6933974f25647e382c"
+    },
+    "probe/probe.py": {
+      "bytes": 9882,
+      "sha256": "b582b580d18e741b375344d676d7eee9a1bcac38bd310c0bcab89f9a614190c0"
+    },
+    "probe/probe.sbatch": {
+      "bytes": 462,
+      "sha256": "8d1054ded6e3cbbd7397453449b9c69b325cce560aa6c7d9e5d5fef3829b16e3"
+    },
+    "probe/recovery_support.py": {
+      "bytes": 5417,
+      "sha256": "50872de59a96031690647931c4fb61f8c1e03eb6a4aeb38fc49c4fc8fb6441a6"
+    },
+    "probe/stage.sha256": {
+      "bytes": 392,
+      "sha256": "d5f0e76c7e8fb97cbc8e3892d4aa7089e20747d974220448bb249fd2f53c1357"
+    },
+    "probe/standing/native.json": {
+      "bytes": 532,
+      "sha256": "0658d2b171fe48255f240814a6af2c032a39122a786fee3a6a7b0ec26a2ba263"
+    },
+    "probe/standing/stderr.txt": {
+      "bytes": 25,
+      "sha256": "8145bd865b6c73d3244255baed82a2350d1026100d15c97003ad98725dd8ba5e"
+    },
+    "probe/submit.py": {
+      "bytes": 2421,
+      "sha256": "6dd3af18560c1fd2903e39ee7902c9265be09b3e4e203ba137de3f7e5097819c"
+    },
+    "probe/travelling/native.json": {
+      "bytes": 534,
+      "sha256": "92d535da770f60193ea34fcc9a07c20b268f51b3b1733321ea5e1bc7304a0a0f"
+    },
+    "probe/travelling/stderr.txt": {
+      "bytes": 25,
+      "sha256": "8145bd865b6c73d3244255baed82a2350d1026100d15c97003ad98725dd8ba5e"
+    }
+  },
+  "schema": "m2c-c02-projected-half-jump-publication-v1",
+  "source_parent_build": "904",
+  "whole_C02": false
+}

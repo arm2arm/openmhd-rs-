@@ -1,0 +1,546 @@
+{
+  "archive": {
+    "bytes": 308183,
+    "manifest": {
+      "bytes": 39639,
+      "sha256": "4c18e0d55db066ddb763243ab17be1b978ca50e06476a4c02954bd914e9088b3"
+    },
+    "name": "verified-rest-segments.tar.gz",
+    "results_path": "results/newton_slurm_20261204/c02-rigid-rest-segment-controls-20261206",
+    "sha256": "fabe3ced76e2dc2aa721033eac2769d9115da77b2aa839e863708f3e52ced8a3"
+  },
+  "archive_members": {
+    "c02-rigid-rest-cross-node-20261206/dispatch.json": {
+      "bytes": 265,
+      "sha256": "01dd39c9985b867c593b1eb358d61bc1b4b6a20c420e553e16076c0617130719"
+    },
+    "c02-rigid-rest-cross-node-20261206/inputs.sha256": {
+      "bytes": 729,
+      "sha256": "4f351a84d3ce186e2e59a50042c5e5669637eb3274f0d73013ab8443e4b42c33"
+    },
+    "c02-rigid-rest-cross-node-20261206/native-exit.json": {
+      "bytes": 280,
+      "sha256": "14afbf967f76c68860f66fc8e227701282b03dbfa266569a6382a8487bf55287"
+    },
+    "c02-rigid-rest-cross-node-20261206/parent-terminal.json": {
+      "bytes": 2721,
+      "sha256": "bc0a1d626be7cc2a46eab5ac7a4e07cca8d3ffd9a7b61cee79e9f177f2e55857"
+    },
+    "c02-rigid-rest-cross-node-20261206/plan.json": {
+      "bytes": 1194,
+      "sha256": "6d803502c1713ec2a6a277b9932c2301b992553b6c51c2bf564f6ed50c47192f"
+    },
+    "c02-rigid-rest-cross-node-20261206/second.bin": {
+      "bytes": 82496,
+      "sha256": "c54caec5b59383ca894ce2fa6b927fadf94ae7a8ba610cd31bd3e3ff278089f9"
+    },
+    "c02-rigid-rest-cross-node-20261206/slurm-764.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "c02-rigid-rest-cross-node-20261206/slurm-764.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "c02-rigid-rest-cross-node-20261206/stage.sha256": {
+      "bytes": 318,
+      "sha256": "9723f2ae3a02c1487f8a6d0966c3daf20fad64159c029fdd9250f8e4f4890d4c"
+    },
+    "c02-rigid-rest-cross-node-20261206/verification.json": {
+      "bytes": 2906,
+      "sha256": "dfc2693d764b4764d86a41bbd8ab4b8240ce9c2f3491fe82ce375efb88d5009b"
+    },
+    "c02-rigid-rest-segment-controls-20261206/binary.sha256": {
+      "bytes": 191,
+      "sha256": "66737b7a721f732197367dded96059c9e2ecf033865d8ebb3bb6b7c76661ece1"
+    },
+    "c02-rigid-rest-segment-controls-20261206/build.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "c02-rigid-rest-segment-controls-20261206/clippy.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "c02-rigid-rest-segment-controls-20261206/discovery.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "c02-rigid-rest-segment-controls-20261206/dispatch.json": {
+      "bytes": 382,
+      "sha256": "8fbd8fb62c145c31de518d5cc43c68677c932a74ce6e1d3260841bd962e875cd"
+    },
+    "c02-rigid-rest-segment-controls-20261206/format.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "c02-rigid-rest-segment-controls-20261206/frame-rejection.returncode": {
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "c02-rigid-rest-segment-controls-20261206/frame-rejection.stderr": {
+      "bytes": 68,
+      "sha256": "670bd96ac33b04f1325c92792ceaee9a319084f5211b6f4d05d1a9fd84420fa2"
+    },
+    "c02-rigid-rest-segment-controls-20261206/geometry-limits.txt": {
+      "bytes": 45,
+      "sha256": "3d4c7680afb165e02d9c11c30a1c196d896222b8b27c859ae9eb685b80652ca4"
+    },
+    "c02-rigid-rest-segment-controls-20261206/inputs.sha256": {
+      "bytes": 653,
+      "sha256": "443b78aeaae97b57cab730b7eac3d33f554c17cbaffd4df451b7c304f328f040"
+    },
+    "c02-rigid-rest-segment-controls-20261206/projected/case.json": {
+      "bytes": 757,
+      "sha256": "d6ade28de545cb4e994d0862c74fd0d0d12d8649b81277b2866bfacb29ad1c27"
+    },
+    "c02-rigid-rest-segment-controls-20261206/projected/first.json": {
+      "bytes": 813,
+      "sha256": "4d229f5237a5a38338c23e90434adaa29511d94b7599bd38ef490b4214f8a94a"
+    },
+    "c02-rigid-rest-segment-controls-20261206/projected/lab_first.json": {
+      "bytes": 790,
+      "sha256": "534ca2908902dbea122f0af4b078257680abc889727ea02d117a07b39c5b1295"
+    },
+    "c02-rigid-rest-segment-controls-20261206/projected/lab_to_rest.json": {
+      "bytes": 481,
+      "sha256": "577a48978cad4528d377e57c8362f8d974fb222d5f27b31f6baf5269d18bb466"
+    },
+    "c02-rigid-rest-segment-controls-20261206/projected/rest_to_lab.json": {
+      "bytes": 454,
+      "sha256": "764e6b96e41f86fc14a5ba00b90fc273de9d663f17dd27b53e3ff153d7283775"
+    },
+    "c02-rigid-rest-segment-controls-20261206/projected/second.bin": {
+      "bytes": 82496,
+      "sha256": "c54caec5b59383ca894ce2fa6b927fadf94ae7a8ba610cd31bd3e3ff278089f9"
+    },
+    "c02-rigid-rest-segment-controls-20261206/projected/second.json": {
+      "bytes": 897,
+      "sha256": "c9ecc569bddadcbf2579ce9c598ffa8c149713f848b1fa9dc79a59017281d9dd"
+    },
+    "c02-rigid-rest-segment-controls-20261206/projected/slurm-762.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "c02-rigid-rest-segment-controls-20261206/projected/slurm-762.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "c02-rigid-rest-segment-controls-20261206/projected/verification.json": {
+      "bytes": 11315,
+      "sha256": "c3230a7ecfa553f4f8f68de33022c4cc3af4e6a2ab639d43f07f99545504acc4"
+    },
+    "c02-rigid-rest-segment-controls-20261206/projected/whole.bin": {
+      "bytes": 82496,
+      "sha256": "c54caec5b59383ca894ce2fa6b927fadf94ae7a8ba610cd31bd3e3ff278089f9"
+    },
+    "c02-rigid-rest-segment-controls-20261206/projected/whole.json": {
+      "bytes": 812,
+      "sha256": "7bbc6e1cd2f906dac585c37bd18c0e6c9c27b62553908bfb3a196fde5682d386"
+    },
+    "c02-rigid-rest-segment-controls-20261206/projected/wrong_cap.json": {
+      "bytes": 478,
+      "sha256": "391f9dbce0309fc91bcd66106c4046019868d96f7d5c53816d1c52a7db3b6983"
+    },
+    "c02-rigid-rest-segment-controls-20261206/projected/wrong_profile.json": {
+      "bytes": 485,
+      "sha256": "37bd1a687f59a829edb24442e64a103b4c4b7ed70e16c9cb37e4d05ecdb83c70"
+    },
+    "c02-rigid-rest-segment-controls-20261206/projection-tests.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "c02-rigid-rest-segment-controls-20261206/projection-tests.stdout": {
+      "bytes": 685,
+      "sha256": "b0181e0a6709985a5aefec7b860c03e817c6a59c985354085f8dfdc9f669bb76"
+    },
+    "c02-rigid-rest-segment-controls-20261206/reader-tests.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "c02-rigid-rest-segment-controls-20261206/reader-tests.stderr": {
+      "bytes": 110,
+      "sha256": "0ab9bdea23a887856aa29db6580363817662dd71546372011a083ce2e7dfaf53"
+    },
+    "c02-rigid-rest-segment-controls-20261206/sampled/case.json": {
+      "bytes": 763,
+      "sha256": "21ac9582f5a6f1e752e19b7aca587143c5744472cf0439df2f43b18a7324665a"
+    },
+    "c02-rigid-rest-segment-controls-20261206/sampled/first.json": {
+      "bytes": 816,
+      "sha256": "b8964390ed4ba71c391e51f8380815e51188e5823d01fec3ec2f6d1fe9e4c92f"
+    },
+    "c02-rigid-rest-segment-controls-20261206/sampled/lab_first.json": {
+      "bytes": 793,
+      "sha256": "251e506deb53597153047899c5d8a8f32059b9315bee06e1a9d4c7460e513b80"
+    },
+    "c02-rigid-rest-segment-controls-20261206/sampled/lab_to_rest.json": {
+      "bytes": 483,
+      "sha256": "2a5443cac21e0da7b6da25b7885df50f0211635e9b37244be8bd6c958d92f8ac"
+    },
+    "c02-rigid-rest-segment-controls-20261206/sampled/rest_to_lab.json": {
+      "bytes": 457,
+      "sha256": "656ee21af225900fa03db03ee9bf74430ef338ff4fe45a0a5f43cc76a9767544"
+    },
+    "c02-rigid-rest-segment-controls-20261206/sampled/second.bin": {
+      "bytes": 82499,
+      "sha256": "e155ddba122d256e2b39008405c203ab976acc0a3084215c40bd3bf30a04a769"
+    },
+    "c02-rigid-rest-segment-controls-20261206/sampled/second.json": {
+      "bytes": 900,
+      "sha256": "c58bb49a349819221b3b76407df2e33eb076d51db8a812dd2132f7861e6c0039"
+    },
+    "c02-rigid-rest-segment-controls-20261206/sampled/slurm-763.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "c02-rigid-rest-segment-controls-20261206/sampled/slurm-763.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "c02-rigid-rest-segment-controls-20261206/sampled/verification.json": {
+      "bytes": 11349,
+      "sha256": "0f7f8e65a6dbb41bfa159f307794a6e47d851a795a5f9ee7294fc783958a64de"
+    },
+    "c02-rigid-rest-segment-controls-20261206/sampled/whole.bin": {
+      "bytes": 82499,
+      "sha256": "e155ddba122d256e2b39008405c203ab976acc0a3084215c40bd3bf30a04a769"
+    },
+    "c02-rigid-rest-segment-controls-20261206/sampled/whole.json": {
+      "bytes": 816,
+      "sha256": "10937a2de821af68b8e3bcbf9319e3f312d475094f4ebb3719ef10fdc349c12b"
+    },
+    "c02-rigid-rest-segment-controls-20261206/sampled/wrong_cap.json": {
+      "bytes": 481,
+      "sha256": "4198114a5773f942b718ab645cf4ff3e1e354d357ff82e596732117e27e8ca25"
+    },
+    "c02-rigid-rest-segment-controls-20261206/sampled/wrong_profile.json": {
+      "bytes": 482,
+      "sha256": "59dfe6828ec1c9ec96b011af3fea342386681c5385b701e717a5d48a1fec9048"
+    },
+    "c02-rigid-rest-segment-controls-20261206/slurm-761.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "c02-rigid-rest-segment-controls-20261206/slurm-761.out": {
+      "bytes": 689,
+      "sha256": "64fdc2f313f2f340abed864e84ff0eda35386f1ecefcf968bd6b3aade1a19c51"
+    },
+    "c02-rigid-rest-segment-controls-20261206/source.sha256": {
+      "bytes": 96860,
+      "sha256": "d7b90f4794471fb348d6fde0dae9b950125c9308b1329e3b6296503893a8ed78"
+    },
+    "c02-rigid-rest-segment-controls-20261206/source.txt": {
+      "bytes": 41,
+      "sha256": "29560175cc4edfb90e13bdec0e4c081ec35957cecd72661cc407882320544f88"
+    },
+    "c02-rigid-rest-segment-controls-20261206/wave-tests.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "c02-rigid-rest-segment-controls-20261206/wave-tests.stdout": {
+      "bytes": 1443,
+      "sha256": "4fb69bdfd24b0d02cc0d8ae5f6410f49f31280a5260053aac99498b3e5db7b14"
+    }
+  },
+  "build": "761",
+  "calibration_release": {
+    "archive": {
+      "bytes": 2883,
+      "manifest": {
+        "bytes": 4674,
+        "sha256": "62c77a6128d738b6f84bdcaba8c8d30ec2758be1f22fcb06ddf36a663e0fb332"
+      },
+      "name": "verified-release.tar.gz",
+      "results_path": "results/newton_slurm_20261204/c02-rigid-rest32-checkpoint-calibration-20261206",
+      "sha256": "bcf7be2b6f5b1691803ed940c8b72917abd8d1baabcc46b37e7480a0e5e83f0a"
+    },
+    "calibration_verified": false,
+    "case": {
+      "args": [
+        "--rigid-rest-frame",
+        "evolve-compact-cell-averages-projected-initial-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "512"
+      ],
+      "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+      "cap_count": 512,
+      "catalog_receipt_sha256": "7b000979dba7c4be9b0d21014adc9f4508a7005c0f96ad062242e6aa82dc528a",
+      "catalog_sha256": "35e8891c368709477f04d13a3adf1a245b344b0e2cd3401fa0e98f88bd61caf5",
+      "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+      "frame": "rigid-mesh-rest-v1",
+      "memory": "16Gi",
+      "mesh": "jitter",
+      "motion": "rigid",
+      "n": 32,
+      "program": "m2c-alfven",
+      "seconds": 14400,
+      "source": "63e37d09949c5c2dc9911b7e813c93063db74adc",
+      "threads": 4,
+      "wave": "standing"
+    },
+    "dispatch": {
+      "controls": {
+        "projected": {
+          "job": "762",
+          "review": {
+            "bytes": 11315,
+            "sha256": "c3230a7ecfa553f4f8f68de33022c4cc3af4e6a2ab639d43f07f99545504acc4"
+          }
+        },
+        "sampled": {
+          "job": "763",
+          "review": {
+            "bytes": 11349,
+            "sha256": "0f7f8e65a6dbb41bfa159f307794a6e47d851a795a5f9ee7294fc783958a64de"
+          }
+        }
+      },
+      "inputs": {
+        "bytes": 391,
+        "sha256": "7b249245fcbf97b552efdd4ef2592c6e9eedae6cf780d37111f2c9ef3c5516a9"
+      },
+      "job": "769",
+      "review_job": "770",
+      "source": "63e37d09949c5c2dc9911b7e813c93063db74adc"
+    },
+    "files": {
+      "case.json": {
+        "bytes": 758,
+        "sha256": "59c084161d03eea69ee3f2868615f742e9e1b49251578210555832a8eda7b555"
+      },
+      "dispatch.json": {
+        "bytes": 596,
+        "sha256": "cf221b4f654915eba5f72c39a2cd59c141198e4f43bdd8d858ab85086fb86d11"
+      },
+      "inputs.sha256": {
+        "bytes": 391,
+        "sha256": "7b249245fcbf97b552efdd4ef2592c6e9eedae6cf780d37111f2c9ef3c5516a9"
+      },
+      "plan.json": {
+        "bytes": 784,
+        "sha256": "492f3d2de3b33dd1491bdbb94f8b07907a3fc167180cf068aba0c7f378683744"
+      },
+      "receipts/openmhd-c02-rest32-calibration-63e37d09-review.held.json": {
+        "bytes": 2652,
+        "sha256": "b7ee478ce4cb7e392cdf04c639819c9fd2f08c35744c0c31d7662b9a3e3bf0e3"
+      },
+      "receipts/openmhd-c02-rest32-calibration-63e37d09-review.intent.json": {
+        "bytes": 1048,
+        "sha256": "1852e9ad6fc80aa7051fa7a065bf595d5f2f87258b3e417f410246977d391d25"
+      },
+      "receipts/openmhd-c02-rest32-calibration-63e37d09-review.released.json": {
+        "bytes": 70,
+        "sha256": "ccf99d9ed0ccebe6da4965644f14bc92534426c061e23add87c526b410d117a6"
+      },
+      "receipts/openmhd-c02-rest32-calibration-63e37d09-review.submit.json": {
+        "bytes": 75,
+        "sha256": "a7fbd6a9f62fec138b8a386108000af56acfc4aab32fbb0971951968bd612a9c"
+      },
+      "receipts/openmhd-c02-rest32-calibration-63e37d09.held.json": {
+        "bytes": 2521,
+        "sha256": "8a54789319d31974d3cd03c3d3017aca3fe9ba23f7801835553a98c3c3942765"
+      },
+      "receipts/openmhd-c02-rest32-calibration-63e37d09.intent.json": {
+        "bytes": 977,
+        "sha256": "8e19d8321bc318b7d16ad1ec02735abdcbd7e7336129b00cd6722c354085e8ac"
+      },
+      "receipts/openmhd-c02-rest32-calibration-63e37d09.released.json": {
+        "bytes": 70,
+        "sha256": "23b4fb35a0d849c174eb7848d76fb6d4f2102545c5da0334b3f14c125bfa58f2"
+      },
+      "receipts/openmhd-c02-rest32-calibration-63e37d09.submit.json": {
+        "bytes": 75,
+        "sha256": "8a16b6662fd2d859e74652b93c0086a930f70dc3fc2239e86ebc0cea77120b1a"
+      },
+      "stage.sha256": {
+        "bytes": 559,
+        "sha256": "336ec0acc973272bd2c00641a98ba83e8d050052c8242640da608d4435e28569"
+      }
+    },
+    "full_period": false,
+    "preregistered": {
+      "arguments": [
+        "--rigid-rest-frame",
+        "--time-stages",
+        "evolve-projected-initial-segment-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "512",
+        "2",
+        "checkpoint.bin"
+      ],
+      "controls": {
+        "projected": {
+          "job": "762",
+          "review": {
+            "bytes": 11315,
+            "sha256": "c3230a7ecfa553f4f8f68de33022c4cc3af4e6a2ab639d43f07f99545504acc4"
+          }
+        },
+        "sampled": {
+          "job": "763",
+          "review": {
+            "bytes": 11349,
+            "sha256": "0f7f8e65a6dbb41bfa159f307794a6e47d851a795a5f9ee7294fc783958a64de"
+          }
+        }
+      },
+      "executable": {
+        "bytes": 6563688,
+        "sha256": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d"
+      },
+      "request": {
+        "previous": null,
+        "seconds": 1500,
+        "steps": 2
+      }
+    }
+  },
+  "cross_node": {
+    "case": {
+      "args": [
+        "--rigid-rest-frame",
+        "evolve-compact-cell-averages-projected-initial-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "128"
+      ],
+      "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+      "cap_count": 128,
+      "catalog_receipt_sha256": "3430f77c3467b9b1110758646c3f663bdd607b72c2adfd11e8231dc5920829d5",
+      "catalog_sha256": "7a916a07e55bb0ed15c0473c299dc97f327ca9d0d5da3aad7df04a0e66c2630e",
+      "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+      "frame": "rigid-mesh-rest-v1",
+      "memory": "16Gi",
+      "mesh": "jitter",
+      "motion": "rigid",
+      "n": 8,
+      "program": "m2c-alfven",
+      "seconds": 14400,
+      "source": "63e37d09949c5c2dc9911b7e813c93063db74adc",
+      "threads": 4,
+      "wave": "standing"
+    },
+    "final_checkpoint_sha256": "c54caec5b59383ca894ce2fa6b927fadf94ae7a8ba610cd31bd3e3ff278089f9",
+    "job": "764",
+    "native_seconds": 24.912496855999052,
+    "node": "nnew001",
+    "parent_job": "762",
+    "parent_node": "nnew002",
+    "passed": true,
+    "period_sha256": "60cf69ce40b394b33f024c17a031014d09319eb7b01d3b9fa68e996823d9b23a",
+    "results_path": "results/newton_slurm_20261204/c02-rigid-rest-cross-node-20261206"
+  },
+  "finer_spatial_gate_closed": false,
+  "profiles": {
+    "projected": {
+      "case": {
+        "args": [
+          "--rigid-rest-frame",
+          "evolve-compact-cell-averages-projected-initial-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128"
+        ],
+        "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+        "cap_count": 128,
+        "catalog_receipt_sha256": "3430f77c3467b9b1110758646c3f663bdd607b72c2adfd11e8231dc5920829d5",
+        "catalog_sha256": "7a916a07e55bb0ed15c0473c299dc97f327ca9d0d5da3aad7df04a0e66c2630e",
+        "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+        "frame": "rigid-mesh-rest-v1",
+        "memory": "16Gi",
+        "mesh": "jitter",
+        "motion": "rigid",
+        "n": 8,
+        "program": "m2c-alfven",
+        "seconds": 14400,
+        "source": "63e37d09949c5c2dc9911b7e813c93063db74adc",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "checkpoints": [
+        "eae70f30ced0c77b455fbd65d357d662b167d01712f5a7ce2047c7244df1936e",
+        "c54caec5b59383ca894ce2fa6b927fadf94ae7a8ba610cd31bd3e3ff278089f9"
+      ],
+      "final_checkpoint_equal": true,
+      "job": "762",
+      "period_bytes": 6592432,
+      "period_sha256": "60cf69ce40b394b33f024c17a031014d09319eb7b01d3b9fa68e996823d9b23a",
+      "physical_checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "previous_projected_stdout_equal": true,
+      "rejections": {
+        "lab_to_rest": 1,
+        "rest_to_lab": 1,
+        "wrong_cap": 1,
+        "wrong_profile": 1
+      },
+      "uninterrupted_stdout_equal": true
+    },
+    "sampled": {
+      "case": {
+        "args": [
+          "--rigid-rest-frame",
+          "evolve-compact-cell-averages-mesh-scaled-residual-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128"
+        ],
+        "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+        "cap_count": 128,
+        "catalog_receipt_sha256": "3430f77c3467b9b1110758646c3f663bdd607b72c2adfd11e8231dc5920829d5",
+        "catalog_sha256": "7a916a07e55bb0ed15c0473c299dc97f327ca9d0d5da3aad7df04a0e66c2630e",
+        "face_reconstruction": "compact-cell-averages-mesh-scaled-residual-v1",
+        "frame": "rigid-mesh-rest-v1",
+        "memory": "16Gi",
+        "mesh": "jitter",
+        "motion": "rigid",
+        "n": 8,
+        "program": "m2c-alfven",
+        "seconds": 14400,
+        "source": "63e37d09949c5c2dc9911b7e813c93063db74adc",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "checkpoints": [
+        "4a7e29e9ba0bf96d354cf73d84204b96aa3bab548020f3f704117963778e32da",
+        "e155ddba122d256e2b39008405c203ab976acc0a3084215c40bd3bf30a04a769"
+      ],
+      "final_checkpoint_equal": true,
+      "job": "763",
+      "period_bytes": 6592435,
+      "period_sha256": "7b09e49ebd01571de4c79277f16e452c3b000389a82ba9ba5ab36a5a77f7c59e",
+      "physical_checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "previous_projected_stdout_equal": null,
+      "rejections": {
+        "lab_to_rest": 1,
+        "rest_to_lab": 1,
+        "wrong_cap": 1,
+        "wrong_profile": 1
+      },
+      "uninterrupted_stdout_equal": true
+    }
+  },
+  "schema": "m2c-slurm-rigid-rest-segment-verification-v1",
+  "source": "63e37d09949c5c2dc9911b7e813c93063db74adc"
+}

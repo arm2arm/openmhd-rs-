@@ -1,0 +1,182 @@
+{
+  "build_job": "870",
+  "candidate_admitted": false,
+  "candidate_marker_observed": false,
+  "cause": "The original change only selected the averaged preconditioner in the cubic reconstruction path. The rest-frame wave uses the quadratic shared-face path.",
+  "comparison_job": "871",
+  "comparison_status": "rejected_before_paired_verdict",
+  "original_build_archive": {
+    "bytes": 55632,
+    "sha256": "de9a2b0947847932c042c0ff7ca80b59a5fb957d04298922df1085ed41578ee3"
+  },
+  "original_candidate": "a568d2987d0808a297a5e25e40514139c1bf688788687301735f21f985d1ef78",
+  "original_compared_prefixes": {
+    "run01": {
+      "bytes": 25791492,
+      "sha256": "34d9bf513c850c663b4b1b02198b0e0f4f319dc7bd9f1bcb5838dfbe6eb81f72"
+    },
+    "run02": {
+      "bytes": 25791492,
+      "sha256": "34d9bf513c850c663b4b1b02198b0e0f4f319dc7bd9f1bcb5838dfbe6eb81f72"
+    }
+  },
+  "original_comparison_archive": {
+    "bytes": 12859175,
+    "sha256": "c1faadde9ccd63b88763c3fc54385516a369b7e69ec465c3fb0f10072fe2bf1e"
+  },
+  "retained_build_files": {
+    "build-dispatch.json": {
+      "bytes": 344,
+      "sha256": "8d70110ff9a0d1e23dc03a190de0b04da001fbb18b29c4311335ec835ebb93cf"
+    },
+    "build.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "build.stderr": {
+      "bytes": 2432,
+      "sha256": "88d3b3aa3db622578417ead6b4c96a33eda81546b640f5cc6ded4a5df1633426"
+    },
+    "build.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate.sha256": {
+      "bytes": 179,
+      "sha256": "fc46208635677e468845dfb0811c1d6f3c9fabb49b50394a9277d6bb01ab93ec"
+    },
+    "clippy.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "clippy.stderr": {
+      "bytes": 2930,
+      "sha256": "c2107ee779d2ffc941dd275af5b9444fc1d96594c84164c94815715904f4eabb"
+    },
+    "clippy.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "format-source.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "format-source.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "format-source.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "format.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "format.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "format.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "projection-controls.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "projection-controls.stderr": {
+      "bytes": 373,
+      "sha256": "d3f23f8659d710bb4c51584515b0a5070861acc7239c5e750c1153a0e1f1a191"
+    },
+    "projection-controls.stdout": {
+      "bytes": 792,
+      "sha256": "d50ca77a364bad693a30ef63e27b9208abe978320d9405e3ff875ed76cf2fa66"
+    },
+    "slurm-870.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "slurm-870.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source.formatted.sha256": {
+      "bytes": 96860,
+      "sha256": "161467f082aa91c86fd74eaf2e8211c1dbe6966ea77ea4f68911f72682297665"
+    },
+    "source/crates/mhd-vector-pot/src/moving3/magnetic.rs": {
+      "bytes": 5914,
+      "sha256": "99f93c4b82f4d8142fc42853072efa263430e961d3c7323065440e631ae91da2"
+    },
+    "source/crates/mhd-vector-pot/src/moving3/projection.rs": {
+      "bytes": 30247,
+      "sha256": "56edb357b15f1d305589de777c5b736863c1fd019379fe55dabde90d8837f95c"
+    },
+    "source/crates/mhd-vector-pot/src/moving3/projection/spectral.rs": {
+      "bytes": 11604,
+      "sha256": "1a0dfcf9efcf020987de23826d50ceeb21a5e9441853d3748bc6c79690247669"
+    },
+    "stage.sha256": {
+      "bytes": 483,
+      "sha256": "6ae35c57fb2d7972c4e4fac44511b6b6847bfcd970a077e2c672543e91e778e2"
+    }
+  },
+  "retained_comparison_files": {
+    "dispatch.json": {
+      "bytes": 477,
+      "sha256": "809879efe5a9b8baf12ea641597d4b67f294765e3e9f3b91df24642d769905e7"
+    },
+    "run01/checkpoint.bin": {
+      "bytes": 655936,
+      "sha256": "1b4ec870ac8397244d6dd57d07610417eaaa2c0f195a9a00b5e55124d6bf86d5"
+    },
+    "run01/native.json": {
+      "bytes": 509,
+      "sha256": "a6b7b7e52787bbe0e58cb0bb9652b1dcdc756b20fa5f36abc772bb9539b197ad"
+    },
+    "run01/stderr.txt": {
+      "bytes": 476,
+      "sha256": "138337e7ff1759f2bf19f115bd57e3509b4e182f673e463887b136b4a3a00c8d"
+    },
+    "run01/stdout.raw": {
+      "bytes": 25791492,
+      "sha256": "34d9bf513c850c663b4b1b02198b0e0f4f319dc7bd9f1bcb5838dfbe6eb81f72"
+    },
+    "run02/checkpoint.bin": {
+      "bytes": 655936,
+      "sha256": "cb0ffbb82c8df23d73fea6ff6f9fe6c54c5c5cf172047103cfef3cab916db273"
+    },
+    "run02/native.json": {
+      "bytes": 508,
+      "sha256": "d3fda4721be5bad61561441e27ab6b8ddeb6604a7a725feb00de0f91c3ee43a5"
+    },
+    "run02/stderr.txt": {
+      "bytes": 476,
+      "sha256": "0bade44fa64746d1bd80baeb91b2c30fa8a27842c803ebfb6920c10bdc070e03"
+    },
+    "run02/stdout.raw": {
+      "bytes": 25791492,
+      "sha256": "34d9bf513c850c663b4b1b02198b0e0f4f319dc7bd9f1bcb5838dfbe6eb81f72"
+    },
+    "slurm-871.err": {
+      "bytes": 671,
+      "sha256": "6287d0ec3acd7256f42b4c040462e1cd114d0f6e175478025a47fe201ef7545b"
+    },
+    "slurm-871.out": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stage.sha256": {
+      "bytes": 411,
+      "sha256": "2edb6b71bb7bf7afeb292d2089e9dcb79a4ae4f254dabbf88e97e16cdcc16dcf"
+    }
+  },
+  "routed_build_job": "904",
+  "routed_comparison_job": "905",
+  "routed_stage": {
+    "bytes": 26300,
+    "sha256": "b662bb1cc0ecae41cea2674dc4089cb8ec821e0a8c3cae95ec6724111208ded2"
+  },
+  "schema": "m2c-c02-averaged-screen-activation-rejection-v1"
+}

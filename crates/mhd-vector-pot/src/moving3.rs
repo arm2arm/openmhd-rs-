@@ -91,6 +91,8 @@ pub enum InductionCorrection3 {
     Screened,
     /// Reapply the same screened solve to the remaining physical defect.
     RefineResidual,
+    /// Scale the normal-matrix screen by the squared cell-to-box length ratio.
+    MeshScaledResidual,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -117,7 +119,7 @@ pub struct CellMaterial3 {
 }
 #[derive(Clone, Copy, Debug)]
 pub struct SolveReport {
-    /// Total iterations when the screened correction uses two solves.
+    /// Conjugate-gradient iterations summed over normal solves. Direct solves add zero.
     pub iterations: usize,
     /// Largest normal-equation RHS norm over the solves.
     pub rhs_norm: f64,
@@ -171,6 +173,15 @@ pub struct InductionRateDiagnostics3 {
     /// Finite-volume rate reconstructed from the stored stage defect.
     pub target: Vec<Vec3>,
     pub solve: SolveReport,
+}
+
+/// Finite-volume induction rates on one geometry with two magnetic fields.
+#[derive(Debug)]
+pub struct InductionTargetComparison3 {
+    pub stored_field_target: Vec<Vec3>,
+    pub supplied_field_target: Vec<Vec3>,
+    pub face_fallbacks: [usize; 2],
+    pub max_pressure_difference: f64,
 }
 
 /// Current-stage curl rates on the accepted gas and mesh, with a second
@@ -238,12 +249,25 @@ pub struct StepWallTimes3 {
     pub geometry_operators: Duration,
     /// Advancing both Heun stages and committing the accepted state.
     pub heun_advance: Duration,
+    /// Screening the start-of-step induction defect.
+    pub predictor_projection: Duration,
+    /// Reconstructing the predicted endpoint rates.
+    pub predictor_rates: Duration,
+    /// Screening the predicted induction defect and averaging the increments.
+    pub corrector_projection: Duration,
+    /// Reconstructing rates from the accepted state.
+    pub accepted_rates: Duration,
 }
 
 enum StepPhase {
     PathPreparation,
     Tessellation,
     GeometryOperators,
+    HeunPhaseStart,
+    PredictorProjection,
+    PredictorRates,
+    CorrectorProjection,
+    AcceptedRates,
     HeunAdvance,
 }
 
@@ -869,6 +893,65 @@ impl PeriodicMhd3 {
         })
     }
 
+    /// Reevaluate the physical induction target using supplied cell means.
+    /// Adjust the diagnostic total energies for the substituted magnetic energy
+    /// so density, velocity and gas pressure refer to the same material state.
+    pub fn induction_target_comparison(
+        &self,
+        field: &[Vec3],
+    ) -> Result<InductionTargetComparison3> {
+        if field.len() != self.state.len() || field.iter().flatten().any(|b| !b.is_finite()) {
+            return Err("supply one finite magnetic field per accepted cell".into());
+        }
+        let epoch = &self.epoch;
+        let stage = epoch.stage_geometry(DepartureSide3::Future);
+        let evaluate = |state: &[CellState3], closure: &Closure| -> Result<_> {
+            let mut target = Vec::with_capacity(state.len());
+            let rates = stage.rates_observing(
+                state,
+                closure,
+                &self.model,
+                &self.velocity,
+                self.methods.induction,
+                |_, rate| target.push(rate),
+            )?;
+            Ok((target, rates))
+        };
+        let (stored_field_target, stored) = evaluate(&self.state, &self.closure)?;
+        if stored.raw != self.staged.raw || stored.defect != self.staged.defect {
+            return Err("target comparison did not reproduce the accepted rates".into());
+        }
+
+        let mut state = self.state.clone();
+        let geometry = self.geometry();
+        for (((candidate, cell), &old), &b) in state
+            .iter_mut()
+            .zip(geometry.cells())
+            .zip(self.field())
+            .zip(field)
+        {
+            candidate.conserved[4] += 0.5 * cell.volume * (dot(b, b) - dot(old, old));
+        }
+        let supplied =
+            epoch.close_with_field(&self.model, &state, self.origin.position, field.to_vec())?;
+        let (supplied_field_target, evaluated) = evaluate(&state, &supplied)?;
+        let max_pressure_difference = self
+            .primitives()
+            .iter()
+            .zip(&supplied.gas)
+            .map(|(old, new)| (old.pressure - new.pressure).abs())
+            .fold(0., f64::max);
+        Ok(InductionTargetComparison3 {
+            stored_field_target,
+            supplied_field_target,
+            face_fallbacks: [
+                stored.face_reconstruction_fallbacks,
+                evaluated.face_reconstruction_fallbacks,
+            ],
+            max_pressure_difference,
+        })
+    }
+
     /// Inspect the two linear traces, geometric donor signal and actual rate weight.
     pub fn potential_donor_observations(&self) -> Result<Vec<PotentialDonorObservation3>> {
         let epoch = &self.epoch;
@@ -1026,6 +1109,7 @@ impl PeriodicMhd3 {
     ) -> Result<(StepReport3, PredictorState3, StepWallTimes3)> {
         let mut times = StepWallTimes3::default();
         let mut previous = Instant::now();
+        let mut heun_start = previous;
         let observe = |phase| {
             let now = Instant::now();
             let elapsed = now.duration_since(previous);
@@ -1033,8 +1117,16 @@ impl PeriodicMhd3 {
             match phase {
                 StepPhase::PathPreparation => times.path_preparation = elapsed,
                 StepPhase::Tessellation => times.tessellation = elapsed,
-                StepPhase::GeometryOperators => times.geometry_operators = elapsed,
-                StepPhase::HeunAdvance => times.heun_advance = elapsed,
+                StepPhase::GeometryOperators => {
+                    times.geometry_operators = elapsed;
+                    heun_start = now;
+                }
+                StepPhase::HeunPhaseStart => {}
+                StepPhase::PredictorProjection => times.predictor_projection = elapsed,
+                StepPhase::PredictorRates => times.predictor_rates = elapsed,
+                StepPhase::CorrectorProjection => times.corrector_projection = elapsed,
+                StepPhase::AcceptedRates => times.accepted_rates = elapsed,
+                StepPhase::HeunAdvance => times.heun_advance = now.duration_since(heun_start),
             }
         };
         let (report, predictor) = self.step_observing::<false, _>(
@@ -1137,7 +1229,8 @@ impl PeriodicMhd3 {
             None
         };
         observe(StepPhase::GeometryOperators);
-        let accepted = self.advance_to::<FINITE_ENDPOINT, T>(dt, end_time, rebuilt, capture)?;
+        let accepted =
+            self.advance_to::<FINITE_ENDPOINT, T>(dt, end_time, rebuilt, &mut observe, capture)?;
         observe(StepPhase::HeunAdvance);
         Ok(accepted)
     }
@@ -1332,6 +1425,7 @@ impl PeriodicMhd3 {
         dt: f64,
         end_time: f64,
         rebuilt: Option<Arc<Epoch>>,
+        mut observe: impl FnMut(StepPhase),
         capture: impl FnOnce(AcceptedStages<'_>) -> Result<T>,
     ) -> Result<(StepReport3, T)> {
         let end = rebuilt.as_deref().unwrap_or(&self.epoch);
@@ -1341,11 +1435,13 @@ impl PeriodicMhd3 {
         let old_motion = self.epoch.magnetic.rates.cells_and_faces();
         let end_g = end.support.geometry();
         let predictor_sweep = SharedSweeps3::euler(g, old_motion, end_g, dt)?;
+        observe(StepPhase::HeunPhaseStart);
         let predictor_increment = if FINITE_ENDPOINT {
             None
         } else {
             Some(self.epoch.screen.correction(&old.defect, dt)?)
         };
+        observe(StepPhase::PredictorProjection);
         let bg = self.field_on_epoch(end)?;
         let op = self.origin.shifted(domain, self.closure.bulk, dt)?;
         let (trial, closure_p, predictor) = self.trial_stage(
@@ -1361,6 +1457,7 @@ impl PeriodicMhd3 {
         )?;
         // The Heun quadrature approaches the endpoint from this interval.
         let arrival = end.stage_geometry(DepartureSide3::Past);
+        observe(StepPhase::HeunPhaseStart);
         let predicted = arrival.rates(
             &trial,
             &closure_p,
@@ -1368,6 +1465,7 @@ impl PeriodicMhd3 {
             &self.velocity,
             self.methods.induction,
         )?;
+        observe(StepPhase::PredictorRates);
         let face_reconstruction_fallbacks = [
             old.face_reconstruction_fallbacks,
             predicted.face_reconstruction_fallbacks,
@@ -1386,6 +1484,7 @@ impl PeriodicMhd3 {
             arrival.magnetic.rates.cells_and_faces(),
             dt,
         )?;
+        observe(StepPhase::HeunPhaseStart);
         let corrector_increment = if let Some((zp, _)) = predictor_increment {
             let (mut zh, solve) = end.screen.correction(&predicted.defect, 0.5 * dt)?;
             for (v, p) in zh.iter_mut().zip(zp) {
@@ -1395,6 +1494,7 @@ impl PeriodicMhd3 {
         } else {
             None
         };
+        observe(StepPhase::CorrectorProjection);
         let origin = self.origin.shifted(
             domain,
             add(self.closure.bulk, closure_p.bulk).map(|x| 0.5 * x),
@@ -1413,6 +1513,7 @@ impl PeriodicMhd3 {
         )?;
         let offset = self.gauge_offset_after(dt)?;
         // Recompute the accepted right-hand side for the next interval.
+        observe(StepPhase::HeunPhaseStart);
         let staged = end.stage_geometry(DepartureSide3::Future).rates(
             &state,
             &closure,
@@ -1420,6 +1521,7 @@ impl PeriodicMhd3 {
             &self.velocity,
             self.methods.induction,
         )?;
+        observe(StepPhase::AcceptedRates);
         if dt > staged.timestep_limit {
             return Err("corrector CFL exceeded".into());
         }
@@ -1479,6 +1581,57 @@ mod tests {
                 }
             })
             .collect()
+    }
+
+    #[test]
+    fn supplied_magnetic_target_preserves_material_pressure_and_the_accepted_state() {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites = cubic_jitter_sites();
+        let velocity = sites.iter().map(|g| (g.id, [0.; 3])).collect();
+        let wave = ObliqueWave3::Standing;
+        let methods = CoupledMethods3 {
+            face: FaceReconstruction3::CompactCellAverages,
+            correction: InductionCorrection3::RefineResidual,
+            ..CoupledMethods3::default()
+        };
+        let sim = PeriodicMhd3::from_conserved_integrals_with_methods(
+            domain,
+            &sites,
+            velocity,
+            wave.model().unwrap(),
+            methods,
+            |g, owner| Ok(wave.sample(g, owner, 0.)?.state),
+        )
+        .unwrap();
+        let before = sim
+            .checkpoint_bytes(b"induction target comparison")
+            .unwrap();
+        let same = sim.induction_target_comparison(sim.field()).unwrap();
+        assert_eq!(same.stored_field_target, same.supplied_field_target);
+        assert_eq!(same.max_pressure_difference, 0.);
+
+        let geometry = sim.geometry();
+        let analytic: Vec<_> = (0..sites.len())
+            .map(|i| {
+                wave.sample(geometry, geometry.cell_ref(i).unwrap(), 0.)
+                    .unwrap()
+                    .mean_field
+            })
+            .collect();
+        let replaced = sim.induction_target_comparison(&analytic).unwrap();
+        assert_eq!(same.stored_field_target, replaced.stored_field_target);
+        assert_ne!(replaced.stored_field_target, replaced.supplied_field_target);
+        assert!(replaced.max_pressure_difference < 1e-12);
+        assert!(sim.induction_target_comparison(&analytic[..1]).is_err());
+        assert_eq!(
+            sim.checkpoint_bytes(b"induction target comparison")
+                .unwrap(),
+            before
+        );
     }
 
     #[test]
@@ -1670,23 +1823,53 @@ mod tests {
 
     #[test]
     fn refined_induction_defect_preserves_the_compact_wave_restart() {
+        check_compact_wave_correction_restart(
+            InductionCorrection3::RefineResidual,
+            ObliqueWave3::Travelling,
+            [0.; 3],
+        );
+    }
+
+    #[test]
+    fn mesh_scaled_residual_preserves_the_compact_wave_restart() {
+        check_compact_wave_correction_restart(
+            InductionCorrection3::MeshScaledResidual,
+            ObliqueWave3::Standing,
+            [1. / 256., -1. / 512., 1. / 1024.],
+        );
+    }
+
+    fn check_compact_wave_correction_restart(
+        correction: InductionCorrection3,
+        wave: ObliqueWave3,
+        first_generator_offset: Vec3,
+    ) {
         let domain = Domain3 {
             anchor: [0.; 3],
             width: [1.; 3],
             boundary: Boundary3::Periodic,
         };
         let sites: Vec<_> = (0..64)
-            .map(|i| Generator3 {
-                id: CellId::new(EntityId::new(1, i + 1)),
-                position: [i % 4, (i / 4) % 4, i / 16].map(|x| (x as f64 + 0.5) / 4.),
-                winding: Image3::ZERO,
+            .map(|i| {
+                let center = [i % 4, (i / 4) % 4, i / 16].map(|x| (x as f64 + 0.5) / 4.);
+                // Break the standing mode's exact lattice symmetry so the
+                // restart test exercises an iterative correction.
+                let position = if i == 0 {
+                    add(center, first_generator_offset)
+                } else {
+                    center
+                };
+                Generator3 {
+                    id: CellId::new(EntityId::new(1, i + 1)),
+                    position,
+                    winding: Image3::ZERO,
+                }
             })
             .collect();
         let velocity = BTreeMap::from_iter(sites.iter().map(|g| (g.id, [0.; 3])));
-        let wave = ObliqueWave3::Travelling;
         let methods = CoupledMethods3 {
             face: FaceReconstruction3::CompactCellAverages,
-            correction: InductionCorrection3::RefineResidual,
+            correction,
             ..CoupledMethods3::default()
         };
         let mut sim = PeriodicMhd3::from_conserved_integrals_with_methods(
@@ -1705,6 +1888,7 @@ mod tests {
         let report = sim.step(dt).unwrap();
         assert_eq!(report.face_reconstruction_fallbacks, [0; 2]);
         assert!(report.corrector.solve.iterations > 0);
+        assert!(report.corrector.solve.true_residual <= 1e-9);
         let checkpoint = sim.checkpoint_bytes(b"refined correction").unwrap();
         let (mut resumed, metadata) = PeriodicMhd3::from_checkpoint(&checkpoint).unwrap();
         assert_eq!(resumed.methods, methods);
@@ -1914,7 +2098,8 @@ mod tests {
             },
             ObliqueWave3::Travelling,
             false,
-        );
+        )
+        .unwrap();
     }
 
     #[test]
@@ -1926,12 +2111,13 @@ mod tests {
             },
             ObliqueWave3::Travelling,
             false,
-        );
+        )
+        .unwrap();
     }
 
     #[test]
-    fn low_beta_directional_curl_preserves_the_cartesian_root_exchange() {
-        check_cartesian_root(
+    fn unprojected_low_beta_cartesian_root_rejects_nonpositive_pressure() {
+        let error = check_cartesian_root(
             CoupledMethods3 {
                 magnetic: MagneticReconstruction3::PeriodicMetricCubic,
                 induction: InductionTransport3::DirectionalUpwind,
@@ -1939,6 +2125,11 @@ mod tests {
             },
             ObliqueWave3::TravellingLowBeta,
             false,
+        )
+        .expect_err("the unprojected cell field exhausts the supplied thermal energy");
+        assert_eq!(
+            error.to_string(),
+            "primitive state requires finite values, positive density and pressure"
         );
     }
 
@@ -1952,10 +2143,15 @@ mod tests {
             },
             ObliqueWave3::TravellingLowBeta,
             true,
-        );
+        )
+        .unwrap();
     }
 
-    fn check_cartesian_root(methods: CoupledMethods3, wave: ObliqueWave3, project_initial: bool) {
+    fn check_cartesian_root(
+        methods: CoupledMethods3,
+        wave: ObliqueWave3,
+        project_initial: bool,
+    ) -> Result<()> {
         use moving_mesh::three_d::kinetic::clock::DyadicClock3;
 
         let domain = Domain3 {
@@ -2009,8 +2205,7 @@ mod tests {
                 methods,
                 initial,
             )
-        }
-        .unwrap();
+        }?;
         let clock = DyadicClock3::new(0., 256. * dt, 1.).unwrap();
         let mut branch = sim.event_branch(clock, 8, &[]).unwrap();
         let (old_update, _) = branch
@@ -2157,6 +2352,7 @@ mod tests {
             );
         }
         assert_eq!(sim.time(), 0.);
+        Ok(())
     }
 
     fn check_cubic_stage_field(sim: &PeriodicMhd3) -> f64 {
@@ -2218,6 +2414,9 @@ mod tests {
         let mut rebuilt =
             PeriodicMhd3::from_conserved_integrals(domain, &sites, velocity.clone(), model, init)
                 .unwrap();
+        let mut timed =
+            PeriodicMhd3::from_conserved_integrals(domain, &sites, velocity.clone(), model, init)
+                .unwrap();
         let original = reused.geometry().epoch();
         let dt = 1. / 1024.;
         for _ in 0..3 {
@@ -2231,6 +2430,7 @@ mod tests {
                     dt,
                     time,
                     Some(Arc::new(next)),
+                    |_| {},
                     ledger::HeunFaceLedger3::capture,
                 )
                 .unwrap();
@@ -2238,13 +2438,28 @@ mod tests {
             assert_ne!(separate.geometry_epochs()[1], start);
             assert_eq!(cached.predictor.exchanges, baseline.predictor.exchanges);
             assert_eq!(cached.corrector.exchanges, baseline.corrector.exchanges);
+            let (_, _, times) = timed.step_with_certified_predictor_timed(dt, 64).unwrap();
+            assert!(
+                times.predictor_projection
+                    + times.predictor_rates
+                    + times.corrector_projection
+                    + times.accepted_rates
+                    <= times.heun_advance
+            );
+            let cached_bytes = reused
+                .checkpoint_bytes(b"identical-stationary-wave")
+                .unwrap();
             assert_eq!(
-                reused
-                    .checkpoint_bytes(b"identical-stationary-wave")
-                    .unwrap(),
+                cached_bytes,
                 rebuilt
                     .checkpoint_bytes(b"identical-stationary-wave")
                     .unwrap()
+            );
+            assert_eq!(
+                cached_bytes,
+                timed
+                    .checkpoint_bytes(b"identical-stationary-wave")
+                    .unwrap(),
             );
         }
     }

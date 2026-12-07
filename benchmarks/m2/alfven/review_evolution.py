@@ -11,7 +11,8 @@ from pathlib import Path
 from tempfile import TemporaryFile
 from uuid import UUID
 
-from evolution_inputs import (COMPACT_RESIDUAL_CORRECTION, FACE_RECONSTRUCTIONS, boost_velocity, catalog_rows,
+from evolution_inputs import (COMPACT_PROJECTED_INITIAL, FACE_RECONSTRUCTIONS, RESIDUAL_PROFILES,
+                              RIGID_REST_FRAME, RIGID_VELOCITY, boost_velocity, catalog_rows,
                               evolution_profile, sha, verify_selection)
 from fourier_cell import tau_interval
 from initial_geometry import harmonic, require
@@ -109,6 +110,8 @@ def header(line, case, parallel):
     fields = line.split()
     profile = evolution_profile(case)
     tag = b"m2c-oblique-alfven-v1" if profile is None else b"m2c-oblique-alfven-" + profile.encode()
+    if case.get("frame") == RIGID_REST_FRAME:
+        tag += b"-" + RIGID_REST_FRAME.encode()
     require(len(fields) == 18 and fields[:4] == [tag, case["wave"].capitalize().encode(),
             str(case["threads"]).encode(), str(case["cap_count"]).encode()], "wave evolution header or selection")
     z=list(map(number,fields[4:]))
@@ -198,7 +201,7 @@ def scan(stream, original, velocity, case, native, parallel):
     return steps,elapsed,final,winding,baseline,scales,extrema,last
 
 
-def compare_cell(z, cell, rotation, time, parallel, boost=(0., 0., 0.)):
+def compare_cell(z, cell, rotation, time, parallel, boost=(0., 0., 0.), *, projected_initial=False):
     v = cell["volume"]
     volume = z[6]
     q = z[7:12]
@@ -223,14 +226,17 @@ def compare_cell(z, cell, rotation, time, parallel, boost=(0., 0., 0.)):
     if time == 0:
         if any(boost):
             require(maximum(q,reference_q)/v <= LOCAL_LIMIT and abs(rho-1.) <= LOCAL_LIMIT
-                    and maximum(z[12:16], [*a,0.]) <= LOCAL_LIMIT, "boosted analytic initialization")
+                    and abs(z[15]) <= LOCAL_LIMIT, "boosted analytic initialization")
+            if not projected_initial:
+                require(maximum(z[12:15], a) <= LOCAL_LIMIT, "boosted centroid potential")
         else:
-            field_values(z,cell,parallel)
+            field_values(z,cell,parallel,projected_initial=projected_initial)
     return math.dist(z[16:19],ref["magnetic"]), math.dist(z[12:15],a)
 
 
 class SnapshotMeasurement:
-    def __init__(self, stream, cover, step, time, parallel, baseline, scales, boost, observe_cell):
+    def __init__(self, stream, cover, step, time, parallel, baseline, scales, boost, observe_cell, *,
+                 projected_initial=False):
         self.stream = stream
         self.step = step
         self.time = time
@@ -239,6 +245,7 @@ class SnapshotMeasurement:
         self.scales = scales
         self.boost = boost
         self.observe_cell = observe_cell
+        self.projected_initial = projected_initial
         self.nfaces = snapshot_header(stream.line(), step, len(cover.points), time)
         self.seen = bytearray(self.nfaces)
         self.pending = {}
@@ -252,7 +259,8 @@ class SnapshotMeasurement:
         require(len(fields)==40 and fields[:2]==[b"CELL",owner.encode()] and tuple(map(int,fields[2:5]))==winding,
                 "different cell identity or winding on measured pass")
         z = list(map(number,fields[5:]))
-        error_b, error_a = compare_cell(z, cell, self.rotation, self.time, self.parallel, self.boost)
+        error_b, error_a = compare_cell(z, cell, self.rotation, self.time, self.parallel, self.boost,
+                                        projected_initial=self.projected_initial)
         if self.observe_cell is not None:
             self.observe_cell(self.step, self.time, owner, winding, z)
         v = z[6]
@@ -323,8 +331,9 @@ def measure_snapshots(cover, workers, measurements, observe_face=None):
 
 
 def snapshot(stream, cover, workers, step, time, parallel, baseline, scales, *,
-             observe_face=None, boost=(0., 0., 0.), observe_cell=None):
-    measurement = SnapshotMeasurement(stream, cover, step, time, parallel, baseline, scales, boost, observe_cell)
+             observe_face=None, boost=(0., 0., 0.), observe_cell=None, projected_initial=False):
+    measurement = SnapshotMeasurement(stream, cover, step, time, parallel, baseline, scales, boost, observe_cell,
+                                      projected_initial=projected_initial)
     return measure_snapshots(cover, workers, [measurement], observe_face)[0]
 
 
@@ -336,7 +345,8 @@ def skip_stage_rows(stream, steps, quadratic):
             require(stream.line().startswith(b"FACE_RECONSTRUCTION "), "missing measured face reconstruction")
 
 
-def stationary_snapshots(stream, cover, workers, steps, parallel, baseline, scales, quadratic, boost):
+def stationary_snapshots(stream, cover, workers, steps, parallel, baseline, scales, quadratic, boost, *,
+                         projected_initial=False, observe_cell=None):
     # The initial snapshot is replayed from the same raw pass that supplies the
     # final snapshot and checks the native hash. Keep the spool off the heap.
     with TemporaryFile() as first:
@@ -347,8 +357,9 @@ def stationary_snapshots(stream, cover, workers, steps, parallel, baseline, scal
         require(raw.split() == [b"END_SNAPSHOT", b"0"], "end of initial stationary snapshot")
         first.seek(0)
         skip_stage_rows(stream, steps, quadratic)
-        initial = SnapshotMeasurement(RawLines(first), cover, 0, 0., parallel, baseline, scales, boost, None)
-        final = SnapshotMeasurement(stream, cover, steps, END, parallel, baseline, scales, boost, None)
+        initial = SnapshotMeasurement(RawLines(first), cover, 0, 0., parallel, baseline, scales, boost, observe_cell,
+                                      projected_initial=projected_initial)
+        final = SnapshotMeasurement(stream, cover, steps, END, parallel, baseline, scales, boost, observe_cell)
         return measure_snapshots(cover, workers, [initial, final])
 
 
@@ -358,24 +369,27 @@ def measure(file, case, native, original, velocity, workers, *, observe_cell=Non
     require(type(workers) is int and 1<=workers<=case["threads"],"declared review workers")
     with gzip.GzipFile(fileobj=file) as gz:
         steps,elapsed,final,winding,baseline,scales,extrema,last = scan(RawLines(gz),original,velocity,case,native,parallel)
-    fixed_cartesian = case.get("mesh") == "regular" and case["motion"] == "fixed" and not any(boost)
-    cartesian = FixedCartesianCover(case["n"], original) if fixed_cartesian else None
+    stationary = all(not any(speed) for speed in velocity.values())
+    cartesian = FixedCartesianCover(case["n"], original) if case.get("mesh") == "regular" and stationary else None
     require(cartesian is None or (final == original and winding == cartesian.winding),
             "stationary Cartesian endpoint")
     file.seek(0)
     with gzip.GzipFile(fileobj=file) as gz:
         stream=RawLines(gz)
         header(stream.line(),case,parallel)
-        quadratic = evolution_profile(case) in FACE_RECONSTRUCTIONS
+        profile = evolution_profile(case)
+        quadratic = profile in FACE_RECONSTRUCTIONS
+        projected = profile == COMPACT_PROJECTED_INITIAL
         starting = cartesian or PeriodicCover(case["n"],original)
-        fixed_jitter = case.get("mesh") == "jitter" and case["motion"] == "fixed" and not any(boost)
-        if fixed_jitter and observe_cell is None and final == original and winding == starting.winding:
-            a,b = stationary_snapshots(stream, starting, workers, steps, parallel, baseline, scales, quadratic, boost)
+        if case.get("mesh") == "jitter" and stationary and final == original and winding == starting.winding:
+            a,b = stationary_snapshots(stream, starting, workers, steps, parallel, baseline, scales, quadratic, boost,
+                                       projected_initial=projected, observe_cell=observe_cell)
         else:
-            a=snapshot(stream,starting,workers,0,0.,parallel,baseline,scales,boost=boost,observe_cell=observe_cell)
+            a=snapshot(stream,starting,workers,0,0.,parallel,baseline,scales,boost=boost,observe_cell=observe_cell,
+                       projected_initial=projected)
             skip_stage_rows(stream, steps, quadratic)
-            rigid = (2,-1,F(1,2)) if case["motion"]=="rigid" else (0,0,0)
-            shift=tuple((x+F(b))*elapsed for x,b in zip(rigid,boost))
+            rigid = RIGID_VELOCITY if case["motion"] == "rigid" else (0., 0., 0.)
+            shift=tuple((F(x)+F(b))*elapsed for x,b in zip(rigid,boost))
             end=cartesian or PeriodicCover(case["n"],final,original=original,winding=winding,translation=shift)
             b=snapshot(stream,end,workers,steps,END,parallel,baseline,scales,boost=boost,observe_cell=observe_cell)
         stream.finish(native)
@@ -492,12 +506,92 @@ def review(inputs, outputs, workers, *, observe_cell=None):
                 native_result_sha256=service["outputs"]["result.json"]["sha256"],**science)
 
 
+NEWTON_PERIOD_SCHEMA = "m2c-newton-full-period-wave-v1"
+
+
+def newton_period_ids(origin):
+    digests = ("input_manifest_sha256", "native_stdout_sha256", "review_sha256")
+    for field in digests:
+        digest = origin[field]
+        require(type(digest) is str and len(digest) == 64
+                and all(c in "0123456789abcdef" for c in digest),
+                "invalid Newton period " + field)
+    if origin["kind"] == "login":
+        return ["newton-login:" + origin["native_stdout_sha256"]]
+    if origin["kind"] == "slurm":
+        native = [origin["native_job_id"]]
+    else:
+        require(origin["kind"] == "slurm-chain", "unknown Newton period execution kind")
+        native = origin["native_job_ids"]
+        require(type(native) is list and len(native) >= 2, "ordered Newton Slurm segment jobs")
+    reviewer = origin["review_job_id"]
+    for job in (*native, reviewer):
+        require(type(job) is str and job.isascii() and job.isdecimal()
+                and job[0] != "0", "invalid Newton Slurm job identity")
+    require(reviewer not in native, "Newton native period and independent review share a job")
+    require(len(native) == len(set(native)), "duplicate Newton Slurm segment jobs")
+    return ["newton-slurm:" + job for job in native]
+
+
+def newton_period(case, science, origin):
+    newton_period_ids(origin)
+    return dict(schema=NEWTON_PERIOD_SCHEMA, case=case, origin=origin, **science)
+
+
+def read_newton_period(case_file, review_file, input_manifest, origin_file):
+    case, origin = read(case_file), read(origin_file)
+    reviewed_bytes = review_file.read_bytes()
+    require(sha(reviewed_bytes) == origin["review_sha256"]
+            and sha(input_manifest.read_bytes()) == origin["input_manifest_sha256"],
+            "Newton period review or inputs differ from the captured receipts")
+    reviewed = json.loads(reviewed_bytes)
+    if origin["kind"] == "slurm-chain":
+        require(reviewed["schema"] == "m2c-slurm-rigid-rest32-period-v1"
+                and reviewed["job"] == origin["review_job_id"] and reviewed["passed"] is True,
+                "original independent Newton segmented-period review")
+        chain, assembled = reviewed["chain"], reviewed["assembled"]
+        require([entry["job"] for entry in chain] == origin["native_job_ids"]
+                and len(chain) == assembled["part_count"] == len(assembled["segments"])
+                and assembled["sha256"] == origin["native_stdout_sha256"],
+                "the complete original Newton segment jobs and trace")
+        first, parent, time = 0, "-", 0.
+        for index, (entry, proof) in enumerate(zip(chain, assembled["segments"])):
+            final = index == len(chain) - 1
+            marker = entry["checkpoint"]
+            require({key: proof[key] for key in marker} == marker
+                    and marker["first"] == first and marker["parent"] == parent
+                    and marker["last"] > first and marker["finished"] is final
+                    and time < marker["time"] <= END and (marker["time"] == END) is final,
+                    "continuous Newton restart checkpoint chain")
+            first, parent, time = marker["last"], marker["digest"], marker["time"]
+        require(assembled["final_checkpoint"] == parent
+                and assembled["accepted_steps"] == first == reviewed["physical"]["final"]["step"]
+                and assembled["final_time"] == time == reviewed["physical"]["final"]["time"] == END,
+                "exact independently reviewed Newton chain endpoint")
+    else:
+        require(reviewed["native"]["stdout_sha256"] == origin["native_stdout_sha256"],
+                "Newton period review names a different native trace")
+    if "case" in reviewed:
+        require(reviewed["case"] == case, "Newton period review names a different case")
+        science = reviewed["physical"]
+    else:
+        require(origin["kind"] == "login" and reviewed["executable"]["sha256"] == case["binary"]
+                and case["build"] == "newton-login-" + reviewed["source_manifest"]["sha256"],
+                "Newton login review names a different executable or build")
+        science = reviewed["measurement"]
+    require(science["initial"]["cells"] == science["final"]["cells"] == case["n"]**3,
+            "Newton period resolution differs from the case")
+    return newton_period(case, science, origin)
+
+
 def period_workflows(report):
+    if report["schema"] == NEWTON_PERIOD_SCHEMA:
+        return newton_period_ids(report["origin"])
     if report["schema"] == "m2c-full-period-wave-v1":
         return [str(UUID(report["workflow"]))]
     mixed = report["schema"] == "m2c-segmented-full-period-wave-v2"
     require((mixed or report["schema"] == "m2c-segmented-full-period-wave-v1")
-            and evolution_profile(report["case"]) == COMPACT_RESIDUAL_CORRECTION, "full-period measurement schema")
+            and evolution_profile(report["case"]) in RESIDUAL_PROFILES, "full-period measurement schema")
     if mixed:
         from slurm_residual_segments import slurm_identity
 
@@ -546,14 +640,15 @@ def ladder(rows):
     require(all("boost" not in r["case"] for r in rows), "B01 boost comparisons use their own reduction")
     rows=sorted(rows,key=lambda r:r["case"]["n"])
     origins = [period_workflows(row) for row in rows]
-    ids = [uid for chain in origins for uid in chain]
+    ids = [uid.removeprefix("newton-slurm:").removeprefix("slurm/") for chain in origins for uid in chain]
     require([r["case"]["n"] for r in rows]==[8,16,32,64] and len(set(ids))==len(ids),
             "four distinct original resolutions and native workflows")
     def family(r):
         case=r["case"]
         ratio,rest=divmod(case["cap_count"],case["n"])
         require(not rest and ratio in (16,32),"registered timestep cap")
-        return case["wave"],case["mesh"],case["motion"],ratio,case["source"],case["binary"],evolution_profile(case)
+        return (case["wave"], case["mesh"], case["motion"], ratio, case["source"], case["binary"],
+                evolution_profile(case), case.get("frame"), boost_velocity(case))
     expected = family(rows[0])
     require(all(family(r)==expected for r in rows),
             "mixed wave, mesh, motion, cap, induction profile, face reconstruction or native generation")
@@ -582,17 +677,23 @@ def ladder(rows):
         profile = {"face_reconstruction": expected[6]}
     else:
         profile = {} if expected[6] is None else {"induction_transport": expected[6]}
-    segmented = any(row["schema"] == "m2c-segmented-full-period-wave-v1" for row in rows)
-    mixed = any(row["schema"] == "m2c-segmented-full-period-wave-v2" for row in rows)
-    if mixed:
+    if any(row["schema"] == NEWTON_PERIOD_SCHEMA for row in rows):
+        schema = "m2c-full-period-wave-ladder-v3"
+        provenance = dict(
+            native_runs=origins,
+            newton_period_origins=[row.get("origin") for row in rows],
+        )
+    elif any(row["schema"] == "m2c-segmented-full-period-wave-v2" for row in rows):
         schema, provenance = "m2c-full-period-wave-ladder-v3", {"native_origins": origins}
-    elif segmented:
+    elif any(row["schema"] == "m2c-segmented-full-period-wave-v1" for row in rows):
         schema, provenance = "m2c-full-period-wave-ladder-v2", {"native_workflows": origins}
     else:
         schema, provenance = "m2c-full-period-wave-ladder-v1", {"workflows": [r["workflow"] for r in rows]}
+    builds = [r["case"].get("build") if r["schema"] == NEWTON_PERIOD_SCHEMA and r["origin"]["kind"] != "login"
+              else r["case"]["build"] for r in rows]
     return dict(schema=schema,wave=expected[0],mesh=expected[1],motion=expected[2],cap_per_axis=expected[3],
-                **provenance,
-                native_builds=[r["case"]["build"] for r in rows], source=rows[0]["case"]["source"],binary=rows[0]["case"]["binary"],
+                **provenance, **({"frame": expected[7]} if expected[7] is not None else {}),
+                native_builds=builds, source=rows[0]["case"]["source"],binary=rows[0]["case"]["binary"],
                 resolutions=[8,16,32,64],B_L1_over_amplitude=errors,finest_three_order=slope,
                 slope_standard_error=uncertainty,checks=checks,passed=all(checks.values()),**profile)
 
@@ -605,11 +706,22 @@ if __name__ == "__main__":
     one.add_argument("outputs",type=Path)
     one.add_argument("result",type=Path)
     one.add_argument("--workers",type=int,default=1)
+    newton = sub.add_parser("newton-period")
+    newton.add_argument("case_file", type=Path)
+    newton.add_argument("review_file", type=Path)
+    newton.add_argument("input_manifest", type=Path)
+    newton.add_argument("origin_file", type=Path)
+    newton.add_argument("result", type=Path)
     four=sub.add_parser("ladder")
     four.add_argument("reports",nargs=4,type=Path)
     four.add_argument("result",type=Path)
     args=parser.parse_args()
-    data=review(args.inputs,args.outputs,args.workers) if args.command=="case" else ladder(list(map(read,args.reports)))
+    if args.command == "case":
+        data = review(args.inputs, args.outputs, args.workers)
+    elif args.command == "newton-period":
+        data = read_newton_period(args.case_file, args.review_file, args.input_manifest, args.origin_file)
+    else:
+        data = ladder(list(map(read, args.reports)))
     with args.result.open("x") as dest:
         json.dump(data,dest,sort_keys=True,indent=2,allow_nan=False)
         dest.write("\n")

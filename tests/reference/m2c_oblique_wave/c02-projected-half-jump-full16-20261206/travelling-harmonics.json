@@ -1,0 +1,46 @@
+{
+  "authorities": {
+    "original": {
+      "bytes": 7537,
+      "sha256": "f1458e6f1ff6adc921548f00148f45014bb0f754228268e1696b0f8fb23b7295"
+    },
+    "variant": {
+      "bytes": 2299,
+      "sha256": "fa8b43c28b5486d9656659de1f82a68aacbb101824e70dbaec51605fc91cd951"
+    }
+  },
+  "half_jump": {
+    "amplitude_ratio": 0.5396020656196875,
+    "in_phase": 0.5307576962828873,
+    "phase_radians": -0.1813036783196769,
+    "quadrature": -0.09729674741488493,
+    "relative_residual_rms": 0.038671050668971994
+  },
+  "half_jump_trace_sha256": "77b1ac77a2334f59afb0a5b5577f684203ac575810b2e646d1fe9fe28a057b5b",
+  "job": "1235",
+  "limits": {
+    "added_phase_error_radians": 0.02,
+    "amplitude_error_reduction": 0.2,
+    "total_error_reduction": 0.15
+  },
+  "measured": {
+    "added_phase_error_radians": -0.00645100168777113,
+    "amplitude_error_reduction": 0.3433128293347407,
+    "total_error_reduction": 0.3223880788730096
+  },
+  "original": {
+    "amplitude_ratio": 0.2989082854871297,
+    "in_phase": 0.29365521390140215,
+    "phase_radians": -0.18775468000744802,
+    "quadrature": -0.05579227976501061,
+    "relative_residual_rms": 0.021416269547157887
+  },
+  "original_trace_sha256": "524feb21704a753a7b27e2d9fc58ac1da1a7af7622bad80109981ed9e7051dc2",
+  "passes_short_window_diagnostic": {
+    "added_phase": true,
+    "amplitude": true,
+    "total_error": true
+  },
+  "schema": "m2c-c02-projected-half-jump-full-period-harmonic-v1",
+  "wave": "travelling"
+}

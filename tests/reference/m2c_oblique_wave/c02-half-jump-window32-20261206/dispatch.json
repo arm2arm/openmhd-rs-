@@ -1,0 +1,61 @@
+{
+  "full_period_released": false,
+  "inputs": {
+    "bytes": 397,
+    "sha256": "0c3bb1ebe5929d828e1274541050c63f4f73b4877d64ae4963414d8ea4452e37"
+  },
+  "jobs": {
+    "standing": {
+      "job": "1240",
+      "witnesses": {
+        "binary": {
+          "bytes": 6578664,
+          "sha256": "6ea7cceec914c228a34cc435570334a73ac3e21886290ebf0319f46bab165874"
+        },
+        "catalog": {
+          "bytes": 391,
+          "sha256": "7b249245fcbf97b552efdd4ef2592c6e9eedae6cf780d37111f2c9ef3c5516a9"
+        },
+        "n16_harmonic": {
+          "bytes": 1475,
+          "sha256": "a0c190c28054b9b142c0528341802d4cf1dde1036f365990d2d2677a60c9bc9d"
+        },
+        "original_run": "2",
+        "previous": {
+          "bytes": 13464,
+          "sha256": "c744890ab24dd5620ec48db178fc6679d56822e1c3b2eda877cb8ccce10ecf15"
+        },
+        "reader": {
+          "bytes": 662,
+          "sha256": "972da65e0ea6883f8597e01ec28da87c3cca6d91a46150132e41289c4c0336b0"
+        }
+      }
+    },
+    "travelling": {
+      "job": "1241",
+      "witnesses": {
+        "binary": {
+          "bytes": 6578664,
+          "sha256": "6ea7cceec914c228a34cc435570334a73ac3e21886290ebf0319f46bab165874"
+        },
+        "catalog": {
+          "bytes": 391,
+          "sha256": "7ec0a87185d2527520afe541570a93ec4abb241f7fba71e5fca10230c26025e3"
+        },
+        "n16_harmonic": {
+          "bytes": 1471,
+          "sha256": "c03212b3b8f0949ecb2901ae53984e90c1a9e62e17d8e8ab1d7cfbb907e3e204"
+        },
+        "original_run": "2",
+        "previous": {
+          "bytes": 13272,
+          "sha256": "cae28ce5f97472dce25eac7a6649b0ed0d2f4d9303ef2705a5ee50e4971e9b52"
+        },
+        "reader": {
+          "bytes": 662,
+          "sha256": "972da65e0ea6883f8597e01ec28da87c3cca6d91a46150132e41289c4c0336b0"
+        }
+      }
+    }
+  }
+}

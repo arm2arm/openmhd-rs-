@@ -1,0 +1,155 @@
+{
+  "finest_periods_complete": false,
+  "waves": {
+    "standing": {
+      "dependency": "afterok:1130(unfulfilled)",
+      "final_segment": {
+        "cpus": 8,
+        "index": 4,
+        "job": "1130",
+        "launcher": {
+          "bytes": 412,
+          "sha256": "5a6255f9a176a7783e19aff5f76b73044ec4090fd74c2b667201684160d9483a"
+        },
+        "role": "segment",
+        "waits": [
+          "1104"
+        ]
+      },
+      "ladder_follow": {
+        "cpus": 1,
+        "index": 4,
+        "job": "1132",
+        "launcher": {
+          "bytes": 448,
+          "sha256": "54a8ec1e523cbf207cd4bf07dd491181e5b2622ebe10d4adc19ab3abab48f206"
+        },
+        "role": "ladder-s004",
+        "waits": [
+          "1130"
+        ]
+      },
+      "result": {
+        "elapsed_seconds": 3408.9865502330067,
+        "extrema": {
+          "fallback_count": 0,
+          "gas": 1.7053025658242404e-12,
+          "gcl": 0.0,
+          "mean": 1.1265875940537388e-12,
+          "minimum_density": 0.9996277983678349,
+          "minimum_pressure": 0.10004904926937494,
+          "solve": 1.2691586537465084e-15
+        },
+        "index": 3,
+        "job": "1104",
+        "marker": {
+          "digest": "b29f46e4600f9d68fa9b96485d8396ee1562c8c573df1cff9d7799c26992e6d5",
+          "finished": false,
+          "first": 528,
+          "last": 784,
+          "parent": "b728e9f24c5b1151631032d1ac0637d12c8e6f58890cd1421817599a604e0c0d",
+          "size": 41943616,
+          "time": 0.20462188833919848
+        },
+        "native": {
+          "bytes": 713,
+          "sha256": "9d6bf5a43641683ca255f4911771fb374660e6f486e5555bb0bf440d661751e4"
+        },
+        "passed": true,
+        "request": {
+          "index": 3,
+          "parent": {
+            "digest": "b728e9f24c5b1151631032d1ac0637d12c8e6f58890cd1421817599a604e0c0d",
+            "finished": false,
+            "first": 272,
+            "last": 528,
+            "parent": "57c56f038730f88414e8cff108aaa3c5fa9eba8af0a1dc080ffb19f71d197765",
+            "size": 41943616,
+            "time": 0.13780657786109296
+          },
+          "predecessor": "1079"
+        },
+        "total_seconds": 10491.559131673013
+      },
+      "result_pin": {
+        "bytes": 1176,
+        "sha256": "24750311d8a013f402dadb776e882cc7e4463bedca57b84a4a0ce2a737ad6a23"
+      }
+    },
+    "travelling": {
+      "dependency": "afterok:1129(unfulfilled)",
+      "final_segment": {
+        "cpus": 8,
+        "index": 4,
+        "job": "1129",
+        "launcher": {
+          "bytes": 412,
+          "sha256": "5a6255f9a176a7783e19aff5f76b73044ec4090fd74c2b667201684160d9483a"
+        },
+        "role": "segment",
+        "waits": [
+          "1105"
+        ]
+      },
+      "ladder_follow": {
+        "cpus": 1,
+        "index": 4,
+        "job": "1131",
+        "launcher": {
+          "bytes": 448,
+          "sha256": "54a8ec1e523cbf207cd4bf07dd491181e5b2622ebe10d4adc19ab3abab48f206"
+        },
+        "role": "ladder-s004",
+        "waits": [
+          "1129"
+        ]
+      },
+      "result": {
+        "elapsed_seconds": 3407.092844911007,
+        "extrema": {
+          "fallback_count": 0,
+          "gas": 1.7524287449882378e-12,
+          "gcl": 0.0,
+          "mean": 1.240711450838679e-12,
+          "minimum_density": 0.9990336933249452,
+          "minimum_pressure": 0.0999911624286242,
+          "solve": 1.2597909813826374e-15
+        },
+        "index": 3,
+        "job": "1105",
+        "marker": {
+          "digest": "41485847fb8743565c338322f7b801d5db4d7ea2969861c16728da6f14c4a653",
+          "finished": false,
+          "first": 528,
+          "last": 784,
+          "parent": "3256100d8a9d3fd54d447317faa2efa514d8fdfa8b9a141374b6de2b3bfaaa07",
+          "size": 41943616,
+          "time": 0.20462188833919848
+        },
+        "native": {
+          "bytes": 714,
+          "sha256": "773c5a1aadc3a323380b8ce08a6cd0a682874e2d9ea3d1cea071a855195697ea"
+        },
+        "passed": true,
+        "request": {
+          "index": 3,
+          "parent": {
+            "digest": "3256100d8a9d3fd54d447317faa2efa514d8fdfa8b9a141374b6de2b3bfaaa07",
+            "finished": false,
+            "first": 272,
+            "last": 528,
+            "parent": "b4ee719828436c97d54d1ed158051e84bf9738e445a4b9bd4741db13a4d35aa8",
+            "size": 41943616,
+            "time": 0.13780657786109296
+          },
+          "predecessor": "1080"
+        },
+        "total_seconds": 10419.580850640996
+      },
+      "result_pin": {
+        "bytes": 1173,
+        "sha256": "e4a5a72f6282b7d32e7acd76f06195e6906fea2a2296ada3f0f62d1adef45272"
+      }
+    }
+  }
+}

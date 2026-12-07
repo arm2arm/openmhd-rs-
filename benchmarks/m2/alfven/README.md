@@ -791,6 +791,875 @@ radians. At $64^3$ the phase component dominates the fitted mode error,
 with a relative nonmodal RMS of 0.00135. The independent ladder verdict
 remains failed. [Four harmonic fits and original trace identities](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/standing-harmonics/verification.json)
 
+### Mesh-scaled induction screen pilot
+
+The opt-in `compact-cell-averages-mesh-scaled-residual-v1` profile retains the
+compact face traces, the shared-face curl $C$ and both residual solves. It
+changes the positive screen in the normal system from $D$ to
+$D_i(V_i/V_{\rm box})^{2/3}$, where $D$ is the diagonal of $C^T V C$ and $V$ is
+the cell-volume weight. On a regular grid, $D_i$ scales as $V_i/h^2$. The new
+factor gives a screen proportional to $V_i/L^2$, where $L=V_{\rm box}^{1/3}$.
+For a reachable mode with curl magnitude $k_h$ on that grid, the fraction
+left after two corrections is $[D_i^\star/(V_i k_h^2 + D_i^\star)]^2$.
+This motivates testing the response to a smooth mode as the grid refines.
+
+Validate the Fourier response and checkpoint continuation before running
+separate fixed, regular standing-wave periods at $16^3$ and $32^3$. Use the
+original catalogs and cap $T/(16N)$, with four CPU threads and 16 GiB each.
+Retain the prior compact residual scheme as the same-grid comparator. Require
+all independent physical checks, zero face reconstruction fallbacks and
+smaller full-field magnetic error and absolute phase lag on both grids
+before extending the pilot. Any later standing-wave qualification also
+requires the original finest error limit of 2% and finest-three order of
+at least 1.8 on one binary at all four registered resolutions.
+
+The corrected build passed formatting, strict Clippy, release
+compilation and test discovery. Independent workflows passed the
+Fourier response and both restart controls. The original build failed
+on the new test's scalar types before executing a control.
+
+Four-step, four-thread calibrations projected 487 seconds at $16^3$ and
+23,413 seconds at $32^3$, with zero reconstruction fallbacks. The
+$32^3$ projection exceeds the four-hour allocation. Its separate
+eight- and sixteen-thread timings compare the stage words and the final
+checkpoint to the four-thread calibration before any larger allocation
+is used. [Build, controls and original calibration decisions](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-screen-controls-b19fec8c63/verification.json)
+
+The $16^3$ run completed its period in 355 native seconds and passed
+every independent physical check. Its magnetic error fell from 18.27%
+to 16.99%, and the fitted absolute phase lag fell from 0.03334 to
+0.01471 radians. The eight- and sixteen-thread $32^3$ runs reproduced
+every calibrated stage and checkpoint word. Their projected periods
+took 6.75 and 7.84 hours, compared with 6.50 hours on four threads.
+Allow an eight-hour allocation for one four-thread, 16 GiB standing
+period at $32^3$ and cap $T/512$. The original four-hour hold remains
+part of the timing evidence. [Reviewed $16^3$ period, harmonic fit and thread timings](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-screen-standing16-b19fec8c63/verification.json)
+
+The complete $32^3$ period took 2,793 native seconds with all 1,026 Heun
+stages and no reconstruction fallbacks. Every independent physical check
+passed. The magnetic error fell from 3.767% to 2.223%, and the absolute
+magnetic phase lag fell from 0.020593 to 0.000212 radians. The measured
+full period was shorter than the four-step runtime projection. [Complete
+$32^3$ period and harmonic](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-screen-standing32-b19fec8c63/verification.json).
+
+Both measured pilot grids meet the field and phase release checks. Round
+out the fixed standing ladder at $8^3$ and $64^3$ using the same binary
+and the registered $T/(16N)$ caps. Calibrate the $64^3$ case with 16 steps
+on its registered eight threads and 32 GiB. Bill initialization and the
+first four steps at their measured cost, then project the remaining
+steps with the maximum of the next twelve. The twelve-hour allocation
+and original validation thresholds apply to this ladder.
+
+The first $8^3$ attempt stopped before native launch when its mesh-index
+check received the per-resolution file. The grouped published $8^3$
+index passed the input control with the same catalog, executable and
+arguments. The replacement reached one period in 128 steps and passed
+all independent physical checks. Its relative magnetic error was
+50.356%. [Original input rejection, corrected release and reviewed
+period](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-screen-standing8-b19fec8c63/verification.json).
+
+### Initial induction target with analytic magnetic cell means
+
+On the registered fixed and rigid periodic $16^3$ jittered standing-wave
+catalogs, evaluate the compact face-flux kernel at $t=0$ twice. Supply the
+stored magnetic field for the first evaluation and the analytic magnetic cell
+means for the second. Keep geometry, density, momentum and potential fixed,
+and adjust each diagnostic total energy by
+$\tfrac12 V_i (|B_{i,\mathrm{analytic}}|^2-|B_{i,\mathrm{stored}}|^2)$
+to preserve gas pressure. Use the analytic transverse cell means as the
+common reference for both fits.
+
+| Mesh motion | Exact phase rate | Stored-field phase error | Analytic-field phase error | Stored-field residual RMS | Analytic-field residual RMS |
+|---|---:|---:|---:|---:|---:|
+| Fixed | 0 | 8.5317 | 0.000329 | 2.1824 | 0.6568 |
+| Rigid | $3\pi$ | 4.8898 | 0.2531 | 4.1230 | 1.7144 |
+
+Phase errors are absolute, and all rates use inverse code time. All 4,096
+owner, position, volume and magnetic records matched the earlier diagnostic
+for each motion. The directly observed stored-field targets agreed with the
+earlier reconstructed targets to $2.23\times10^{-16}$ in maximum component
+error. Pressure changed by at most $3.06\times10^{-16}$ and both
+evaluations used zero face-reconstruction fallbacks.
+[Earlier native targets](https://github.com/arm2arm/openmhd-rs-/blob/1b24f9a1dd843f6307caa5be2a7a38327c289cf8/tests/reference/m2c_oblique_wave/c02-mesh-scaled-jitter-rate-screen-20261206/verification.json)
+
+The initial magnetic field error is 34.55% of the transverse amplitude.
+Substituting the analytic means removes over 99.99% of the fixed phase error
+and 94.8% of the rigid phase error in this initial target. The fitted rigid
+amplitude rate changes from $-0.9446$ to $-2.2710$, so accurate initial
+magnetic means alone leave a measurable damping error. The comparison covers
+only $t=0$. A self-consistent initializer and evolved wave still require
+their own validation.
+[Native observations and matched review](../../../tests/reference/m2c_oblique_wave/c02-analytic-field-target-20261206/verification.json)
+
+### Projected magnetic initialization
+
+The `compact-cell-averages-projected-initial-v1` profile uses the
+mesh-scaled residual correction and compact face reconstruction. Its
+initializer starts from the analytic centroid potential, then applies
+two screened corrections toward the analytic magnetic cell means. The
+harmonic field is the prescribed mean, the cell field comes from the
+discrete shared-face curl, and the conserved state uses the prescribed
+mass, momentum and total-energy integrals. The solver checks the recovered
+pressure before evolving the state.
+
+The full-period command is
+`m2c-alfven evolve-compact-cell-averages-projected-initial-v1 WAVE CATALOG THREADS CAP_COUNT`.
+The checkpoint commands are `evolve-projected-initial-segment-v1` and
+`resume-projected-initial-segment-v1` with the usual segment arguments.
+The profile has a distinct trace name and checkpoint tag.
+
+The matched standing-wave pilots cover the fixed and rigid periodic
+jittered meshes. Compare complete $8^3$ periods at cap $T/128$ against
+the sampled-potential mesh-scaled profile. On the original $16^3$ meshes,
+compare the initial field to the retained cell-mean references and check
+the first two accepted Heun steps at cap $T/256$. The C02 endpoint
+thresholds apply to the full spatial ladders.
+
+On both $16^3$ meshes, projection reduced the initial magnetic L1 error
+from 34.55% to 1.91% of the transverse amplitude. The four measured Heun
+stages per case passed conservation, mean-field, geometry, projection and
+positivity checks. The fixed $8^3$ pair passed both independent full-period
+reviews, with a final magnetic error of 41.81% for the projected profile
+and 54.65% for the sampled-potential profile.
+[Measured pilots and full-period dispatch](../../../tests/reference/m2c_oblique_wave/c02-projected-initial-20261206/verification.json)
+
+Both rigid $8^3$ periods passed the same six physical checks. Projection
+reduced the initial magnetic L1 error from 74.63% to 6.06% of the transverse
+amplitude. The final error fell from 67.88% to 67.31%, and all three final
+RMS divergence diagnostics increased. Jobs 651 and 652 completed the
+sampled and projected rigid $16^3$ periods in 257 accepted steps. Each
+passed all six physical checks. The final magnetic error fell from
+60.57% to 48.48%. Final RMS divergence rose from 0.02846 to 0.03855
+for cell least squares, from 0.03937 to 0.05406 for the arithmetic
+face mean, and from 0.06579 to 0.09187 for the limited face field.
+
+The fixed $16^3$ projected checkpoint after step 2 resumed for two steps.
+All six recorded stage and reconstruction lines matched steps 3 and 4
+from the uninterrupted run byte for byte. The sampled-potential command
+rejected the same checkpoint before advancing a stage.
+[Rigid periods and checkpoint controls](../../../tests/reference/m2c_oblique_wave/c02-projected-initial-20261206/rigid-periods-restart.json)
+
+The matched fixed $16^3$ runs finished a full period in 257 accepted steps.
+Both passed all six checks in the independent review. Projection reduced
+the final magnetic L1 error from 32.33% to 14.14% of the transverse
+amplitude. The four-step fixed $32^3$ comparison passed the same six
+checks and reduced the initial error from 4.55% to 0.34%. The early timing
+with four CPUs projects about 40 hours for a full projected period.
+Job 678 continues accepted steps 5 through 36 from the verified step-four
+checkpoint. Full-period spatial convergence remains open.
+
+The matched $16^3$ FFT preconditioner trial passed the physical checks and
+agreed with the diagonal preconditioner to a relative initial field
+difference of $4.31\times10^{-12}$. Its two-step Heun time increased
+from 26.48 to 32.52 seconds, so the working solver retains the diagonal
+preconditioner for this case.
+[Fixed-mesh results, continuation and FFT timing](../../../tests/reference/m2c_oblique_wave/c02-projected-scale-20261206/verification.json)
+
+### Standing-wave amplitude and phase
+
+Eight separate Slurm allocations replayed the native endpoints and all
+accepted stages. Each reproduced its original six physical checks.
+A complex volume-weighted fit gives an amplitude $a$ and phase $\phi$
+relative to the analytic transverse cell-average mode. The squared
+normalized magnetic RMS error is the sum of $(a-1)^2$,
+$4a\sin^2(\phi/2)$ and the squared residual outside the fitted mode.
+
+| Resolution and motion | Sampled initial potential | Projected initial potential |
+| --- | ---: | ---: |
+| $8^3$ fixed | 20.61% | 39.61% |
+| $8^3$ rigid | 2.07% | 4.43% |
+| $16^3$ fixed | 64.81% | 85.16% |
+| $16^3$ rigid | 33.99% | 47.21% |
+
+The table reports the fitted magnetic amplitude after one period. The
+amplitude deficit accounts for 87.3%–99.5% of the squared magnetic error
+across the eight endpoints. At $16^3$ the projected fixed and rigid
+magnetic phase lags are 0.00795 and 0.07468 radians. The projected velocity
+mode retains 85.17% of its analytic amplitude on the fixed mesh and 47.26%
+on the rigid mesh, close to the corresponding magnetic amplitudes. Both
+fields attenuate during rigid evolution. The spatial gate requires the
+finer results.
+[Native and replay identities and measured mode fits](../../../tests/reference/m2c_oblique_wave/c02-standing-period-harmonics-20261206/verification.json)
+
+### Evolving a rigid mesh in its rest frame
+
+The opt-in `--rigid-rest-frame` option applies a uniform Galilean
+transformation to a mesh-scaled full-period run or checkpoint segment.
+All catalog generators
+must have the same nonzero velocity $w$. The run keeps their original
+positions and transforms the gas, generator and reference velocities
+by $-w$. The stored gas mass $m$, momentum $p$ and energy $E$ obey
+
+$$
+x'=x-wt,\qquad p'=p-mw,\qquad
+E'=E-w\cdot p+\tfrac12 m|w|^2 .
+$$
+
+The magnetic field and gas pressure are invariant. The analytic
+reference uses the same translated phase and reference velocity.
+The stationary generators let the existing stationary geometry path
+reuse its geometry and curl operators at both Heun stages. The output
+identifies the frame, and the reducer requires the same frame at all
+four spatial resolutions.
+
+Use the same frame option on every segment of a checkpointed run.
+
+```sh
+m2c-alfven --rigid-rest-frame evolve-projected-initial-segment-v1 standing catalog.txt 4 128 47 first.bin
+m2c-alfven --rigid-rest-frame resume-projected-initial-segment-v1 standing catalog.txt 4 128 81 first.bin final.bin
+```
+
+The rest-frame checkpoint tag joins the catalog bytes, cap, wave and
+induction profile in the case identity. The laboratory-frame and
+rest-frame commands reject each other's checkpoints before a step.
+The segment reducer checks continuous stage times and exact parent
+checkpoint hashes. The known $8^3$ jittered case uses a 47-step split
+at cap $T/128$ for comparison with the uninterrupted raw stream.
+The Newton ladder reader retains each native allocation in a completed
+checkpoint chain. It checks the ordered checkpoint links against the
+independent period review and uses the executable digest and source
+revision for the same-build check across resolutions.
+
+Both the sampled and projected rest-frame profiles reproduced all 128
+accepted steps and the final checkpoint byte for byte after the split.
+The projected trace also matched the earlier unsegmented run. Resuming
+its step-47 checkpoint on the other Newton node reproduced the original
+Heun stages, final checkpoint and complete trace.
+[Restart, rejection and cross-node receipts](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/verification.json)
+
+The projected $32^3$ standing wave reached its second accepted step in
+job 769. Initialization took 349.59 seconds and the two Heun advances
+took about 135 seconds each. The independent review passed all six
+pertinent checks through the checkpoint. The initial magnetic L1 error
+was 0.3445% of the transverse amplitude. The ladder reader passed five
+controls covering the chain and the existing ordinary period formats.
+[Calibration, continuation and reader controls](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/calibration.json)
+
+The $16^3$ standing wave reached one period in 257 steps at cap $T/256$.
+The six physical checks passed across all 514 stages. Review job 760 calculated and
+saved the physical report, then failed while publishing its manifest
+link. Slurm canceled admission 771. Job 780 passed the new publication
+regression, verified the original raw trace and published the same
+physical report from job 760. The recovered admission 781 released
+job 782 on Newton's second node from the original step-two checkpoint
+with a 32-step limit.
+
+Job 782 completed through step 34 in 4,674 native seconds. All 64
+predictor and corrector stages passed the partial checks. The maximum
+normalized material and mean-field errors were $1.34\times10^{-14}$
+and $1.01\times10^{-14}$. Job 820 loaded the exact step-34 checkpoint.
+[First continuation, stage records and checkpoint link](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/standing-continuation-and-travelling-admission.json)
+
+Job 820 continued to step 66 at $t=0.03445164$ in 4,900 native seconds.
+Independent replay of the retained 64 stage records reproduced the
+maximum normalized gas-budget error of $1.67\times10^{-14}$, the mean-field
+drift of $1.03\times10^{-14}$ and the zero GCL residual. The next allocation,
+852, loaded the exact step-66 checkpoint.
+[Second continuation and next allocation](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/standing-second-continuation.json)
+
+Independent job 825 verified the chain through step 34 using the
+calibration's `native.json` and the continuation's `result.json`.
+The full-period entry point rejected that prefix and produced no
+terminal result. The full physical review requires the period endpoint.
+[Chain reader](review_slurm_rigid_chain.py) ·
+[Prefix and terminal guard receipts](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/rigid-chain-review-preflight.json)
+
+The rigid spatial ladder uses one binary at every resolution. Standing
+reviews 783 and 785 passed the six physical checks on the calibrated
+binary. The new $16^3$ standing wave reproduced job 759's scientific
+trace byte for byte. Travelling review 806 passed the same checks from
+the $8^3$ native job 805. It used the corresponding rigid jitter
+catalog and cap $T/(16N)$, with only the wave selection changed.
+
+| Wave | Resolution | Accepted steps | Final magnetic L1 error over wave amplitude |
+| --- | ---: | ---: | ---: |
+| Standing | $8^3$ | 128 | 67.31% |
+| Standing | $16^3$ | 257 | 48.48% |
+| Travelling | $8^3$ | 128 | 69.43% |
+| Travelling | $16^3$ | 257 | 64.70% |
+
+Job 807 reached the full $16^3$ travelling period. Independent job 808
+passed all six physical checks across 514 stages and released job 822,
+the $32^3$ travelling calibration. Job 822 passed through step two
+using the same rigid catalog and executable as the standing calibration.
+Review 823 used the standing-wave reference velocity and rejected the
+travelling header. Slurm cancelled its dependent comparison 824.
+Review 831 used the travelling-wave reference and passed all six bounds
+on the original four stages and checkpoint. The initial magnetic L1
+error was 0.3445% of the transverse amplitude.
+
+Preflight 833 checked the continuation arguments and reproduced the
+stage diagnostics from the original native trace. Job 832 compared
+steps three and four at four and eight workers from the reviewed
+checkpoint. Both runs produced byte-identical scientific output and
+step-four checkpoints. Median Heun time fell from 138.39 to 86.67
+seconds. Admission job 834 released an eight-worker, 64-step
+continuation from the identical step-four state. Job 835 began the
+first segment of the full period.
+The $32^3$ and $64^3$ full-period endpoints are required for the
+spatial tests.
+[Coarse same-build results and native trace hashes](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/coarse-periods.json)
+[Completed $16^3$ travelling period and independent review](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/travelling16-period.json)
+[Original $32^3$ calibration, review correction and continuation preflight](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/travelling32-calibration-recovery.json)
+[Matched worker counts and first travelling continuation request](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/travelling32-eight-worker-admission.json)
+[Complete coarse review, recovery and allocation receipts](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/period-admission.json)
+
+Job 788 timed the next two $32^3$ steps from the same accepted
+checkpoint at four, eight and twelve workers in one allocation on
+Newton's second node. Median Heun times were 180.52, 100.49 and
+77.44 seconds. The twelve-worker run was 2.33 times as fast as the
+four-worker run on these steps. All three reproduced the scientific
+trace and the step-four checkpoint byte for byte.
+[Matched worker counts and original timing records](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/thread-sweep.json)
+
+Job 869 replayed the same two $32^3$ standing-wave steps with 16, 12 and
+24 workers in one 24-CPU allocation. The median Heun step times were
+60.76, 89.11 and 51.85 seconds. All three raw scientific traces and
+step-four checkpoints matched the original run byte for byte.
+The 24-worker run was 1.72 times as fast as the matched 12-worker run.
+The 16-worker layout used the fewest allocated CPU-seconds per measured
+step. These measurements cover steps three and four.
+[Exact inputs, CPU affinity and output checks](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/worker-ceiling.json)
+
+Timed replay 804 measured the screened projections and rate
+reconstruction inside the same $32^3$ Heun steps. The projections
+used a median 97.21% of the time on steps three and four, taking
+136.52 and 138.13 seconds. Rate reconstruction took about 1.4 seconds
+per step. The new executable created its own step-two checkpoint
+after job 802 recorded the cross-build restart rejection. Both new
+segments reproduced the original scientific trace and checkpoint
+state bytes.
+[Phase timings, build checks and restart evidence](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/heun-phase-profile.json)
+
+In job 814, two runs per compiler target used the same $16^3$
+catalog, four cores and two steps. The portable and `x86-64-v3`
+builds produced the same scientific bytes and saved state. Their
+median Heun times were 8.47 and 9.49 seconds. The tuned build's
+12.08% slowdown missed the prospectively registered speed gate
+for a larger trial.
+[Compiler target, measured phase times and original controls](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/compiler-target-timing.json)
+
+An experimental spatial block Jacobi preconditioner used principal
+blocks of the screened normal operator for periodic $4\times4\times4$
+groups of cells. Job 819 passed the algebraic control. Job 821 compared
+two matched four-core runs per preconditioner on the $16^3$ rigid
+standing wave over two steps. The bounded physical checks passed.
+Median Heun time increased from 7.21 to 12.13 seconds and the four
+stage solves took 14,604 iterations versus 11,280 with the diagonal
+preconditioner. The trial missed its speed gate for $32^3$. The
+ongoing runs use the diagonal preconditioner.
+[Trial and verification records](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/spatial-block-trial.json) ·
+[Tested experimental patch](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/spatial-block4.patch)
+
+A second trial cached the screen diagonals and formed both scalar
+sums as it updated the residual. Job 836 passed
+formatting, strict Clippy, release build and all six screened-curl
+controls. In job 837, the four matched two-step $16^3$ runs each
+used 5,640 iterations and produced the same scientific trace and
+restart payload. Median Heun time fell from 6.78 to 6.72 seconds.
+The 0.88% reduction fell below the 10% trial threshold for $32^3$.
+[Measured trial and native controls](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/fused-cg-trial.json) ·
+[Tested patch](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/fused-cg.patch)
+
+The periodic averaged-row preconditioner passed the seven screened-curl
+controls in build 870. Comparison 871 stopped on the missing activation
+marker after the first candidate prefix. Its build selected the new
+preconditioner only for cubic magnetic reconstruction. The matched
+jittered standing-wave fixture uses the quadratic shared-face route.
+Build 904 and comparison 905 use a separate stage that selects the
+preconditioner on that route after attempting the exact periodic solve.
+The original comparison has no paired timing verdict.
+[Original activation rejection and follow-up job identities](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/averaged-screen-activation-rejection.json)
+
+In the repaired comparison on the $16^3$ jittered standing wave, job 905
+passed all four bounded physical checks and both exact within-build
+repeats. The FFT approximates the inverse using the periodic average
+of the curl rows. Each PCG iteration still uses the original
+screened normal operator. The median Heun time fell from 7.73 to
+3.15 seconds, a 59.3% reduction. The accumulated stage-solve
+iterations fell from 11,280 to 3,632 across the matched samples.
+The largest compared state difference was $1.61\times10^{-11}$
+against $10^{-8}$. Jobs 904 and 905 establish this two-step result.
+Job 911 compares the same executables on the calibrated $32^3$
+jittered standing-wave selection on 16 physical cores.
+[Exact build and timing records](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/averaged-screen-n16-trial.json) · [Tested quadratic-route patch](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/averaged-screen-quadratic.patch)
+
+In job 911 the diagonal baseline reached step two. Its reader rejected
+the header because the saved calibration declared four workers and
+this allocation used 16. The retained baseline output reproduced the
+rejection with the old worker count and passed with the actual worker
+count. The corrected replay checked all 32,768 initial cells and
+the four Heun stage records. Job 912 repeats the full matched timing
+comparison with the same binaries, scientific inputs and gates.
+[Original prefix, corrected replay and replacement receipt](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/averaged-screen-n32-reader-replay.json)
+
+The repaired $32^3$ comparison in job 912 passed on 16 physical
+cores. Median Heun time fell from 65.76 to 26.76 seconds, a 59.3%
+reduction. Across the two repeats per build, stage-solve iterations
+fell from 22,712 to 6,808. The physical checks and both within-build
+raw and checkpoint repeats passed. The largest compared state
+difference was $2.42\times10^{-12}$ against $10^{-8}$.
+This two-step result qualifies the candidate for a separate full-period
+calibration.
+[Verified $32^3$ comparison and candidate checkpoint](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/averaged-screen-n32-trial.json)
+
+Job 921 resumed the verified step-two checkpoint on the same candidate
+binary. The first 128-step segment passed through step 130 at $0.253906T$
+in 62.35 minutes on 16 physical cores. The saved trace contains all 256
+predictor and corrector stages. Recomputing its extrema gave a maximum
+normalized gas error of $1.42\times10^{-14}$, normalized mean-field
+error of $1.06\times10^{-14}$ and projection residual of
+$1.00\times10^{-11}$. The recorded geometric conservation residual
+was zero. Minimum density and pressure were 0.99642 and 0.099351,
+and no reconstruction fallback occurred. The checkpoint hash matches
+its trace receipt. Independent job 922 passed all six physical checks
+through step 513 at one period. The final relative magnetic $L_1$ error
+was 9.2893% on this $32^3$ mesh.
+[First segment, checkpoint lineage and raw artifact identities](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/averaged-screen-n32-period-progress.json)
+[Complete standing-period review](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/averaged-screen-n32-standing-period.json)
+
+The matched $32^3$ rigid jittered travelling trial used the same two
+executables on eight physical cores. Job 1101 ran each executable twice
+for two steps. The averaged screen reduced median projection time from
+93.33 to 34.04 seconds and median Heun time from 96.50 to 37.16 seconds
+per step, a 61.5% reduction. Stage-solve iterations decreased from
+22,742 to 6,818. The largest compared state difference was
+$2.45\times10^{-12}$, and all four trials passed the physical checks.
+[Measured travelling comparison and checkpoint identities](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-segment-20261206/averaged-screen-n32-travelling-trial.json)
+
+A second Fourier preconditioner averaged the normal matrices of 64
+spatially sampled curl rows and retained the exact mean positive screen.
+The same sparse normal system and residual checks governed every solve.
+Job 1193 repeated the two-step $32^3$ travelling comparison on eight
+physical cores. The largest checked state difference was
+$1.26\times10^{-12}$. The sampled preconditioner reduced the iteration
+count from 6,818 to 6,446 and median Heun time from 30.63 to 29.32 seconds.
+The 4.3% time reduction falls below the 10% gate for finer calibration.
+[Matched measurements, eight Rust controls and source replay](../../../tests/reference/m2c_oblique_wave/c02-sampled-normal-20261206/verification.json)
+
+A separate trial seeded the two corrector solves from their matching
+predictor solutions when both stages used the same geometry epoch. The
+actual sparse normal residual certified each seed. The new build passed
+eight Rust controls, including rejection of a deliberately poor seed.
+In job 1228 all four runs passed their physical checks, and the largest
+state difference was 1.75e-13. The iteration count fell from
+6,818 to 6,302, while median Heun time changed
+from 39.491 to 39.472 seconds per step. The
+0.047% reduction fell below the 10% gate for finer calibration.
+[Corrector-seed comparison and source receipts](../../../tests/reference/m2c_oblique_wave/c02-corrector-seed-20261206/verification.json)
+
+Another trial parallelized the vertical FFT columns by tiles. Its
+controls reproduced the serial FFT binary64 words at sides 16, 17,
+32 and 64. In job 1233 all four physical checks passed and both
+executables produced identical stdout and checkpoint payloads. The
+first comparison included the build fingerprint in the envelope
+equality test. The preserved scientific payload hashes match. Both
+executables used 6,818 iterations. Median Heun time changed
+from 37.387 to 37.259 seconds per step, a
+0.344% reduction against the 10% calibration gate.
+[FFT tiling comparison and original checkpoint receipts](../../../tests/reference/m2c_oblique_wave/c02-fft-column-tiles-20261206/verification.json)
+
+A separate comparison tested a smaller averaged Fourier shift, from
+$1/16$ to $1/64$. The first two runs completed on the same eight-core
+allocation. The comparison script then reused the cell-table variable for
+a timing counter and stopped. The independent read-only recovery checked
+the two original traces and checkpoints. Their largest state difference was
+$1.83\times10^{-12}$. The smaller shift increased the solve count from
+3,409 to 5,328 iterations and the median Heun step from 37.745 to 57.062
+seconds. The retained pair covers two steps of each selection, and the
+smaller shift missed the performance threshold for finer calibration.
+[Retained traces and recovered comparison](../../../tests/reference/m2c_oblique_wave/c02-pcg-screen-retained-pair-20261207/verification.json)
+
+
+
+Job 1124 compared eight and sixteen physical cores in alternating
+order from the same travelling-wave step-two checkpoint. The four
+replays of steps three and four produced identical scientific traces
+and checkpoints. Median Heun step time fell from 41.06 to 30.79 seconds
+on sixteen cores.
+[Same-checkpoint layout comparison](../../../tests/reference/m2c_oblique_wave/c02-averaged-travelling-thread-layout-20261206/verification.json)
+
+The next standing and travelling calibrations use the registered $64^3$
+rigid jittered catalog with all 262,144 original generators. Each native
+job starts the averaged-periodic-screen executable tested in job 1101
+and takes two accepted steps at cap $T/1024$. Each allocation has 16
+physical cores and 48 GiB. Separate jobs check the original cell words,
+four Heun stages, six physical limits and final checkpoint. This gives
+an initial setup, memory and per-step cost measurement before committing
+to either complete period.
+[Registered inputs and Slurm release receipts](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter64-averaged-calibration-20261206/release.json)
+
+Both $64^3$ calibrations passed all six independent physical checks.
+The standing steps took 460–477 seconds and the travelling steps took
+378–392 seconds. The screened projections accounted for 92.4–93.7% of
+step time. Each projection took 1,603 or 1,604 iterations. Geometry and
+operator reuse made their measured per-step costs negligible. At the
+measured step rates, a cap-limited 1,025-step period would take about
+134 hours for standing and 110 hours for travelling, above the 12-hour
+registered budget. These estimates use the two-step calibrations.
+[Fine timing, stage iterations and physical reviews](../../../tests/reference/m2c_oblique_wave/c02-rigid-jittered-fine-measurements-20261206/verification.json)
+
+Four coarse registrations now use the same averaged-screen binary as
+those fine calibrations. Both $8^3$ cases passed their independent checks
+through 128 steps and both $16^3$ cases passed through 257 steps.
+The largest absolute change in normalized magnetic error across the
+four cases was $4.26\times10^{-14}$ relative to the preceding build.
+[All four coarse period reviews](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter-averaged-common-ladder-20261206/coarse-periods-verified.json)
+
+Job 1169 checked the original
+step-four travelling checkpoint at $32^3$, then released job 1170 for
+the first 128-step segment on 16 physical cores. The measured prefix
+gives an estimated native period time of 4 hours 35 minutes.
+
+
+Job 1205 advanced the same checkpoint chain through step 260
+(50.78% of the period). The 256 additional Heun stages passed the
+recorded gas, magnetic-mean, GCL and projection checks. Neither face
+reconstruction side used a fallback. The largest true projection
+residual was 1.01e-11. The controller released job 1252 from
+the verified step-260 checkpoint.
+[Second accepted segment and continuation receipts](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter-averaged-common-ladder-20261206/n32-segment002-verification.json)
+
+The original $32^3$ travelling simulation reached the full period at
+step 513. Its first independent reviewer passed a raw trace to a gzip
+reader. The replacement verified the same stitched bytes and passed
+all six physical checks. Its archived exporter lacked the segmented
+Slurm provenance reader. The current reader published the unchanged
+measurement with a final magnetic error of 14.58%. Both failed
+allocations and the completed measurement are archived.
+[Coarse periods, released continuation and original review receipts](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter-averaged-common-ladder-20261206/verification.json)
+[Recovered original travelling period](../../../tests/reference/m2c_oblique_wave/c02-rigid-jittered-fine-measurements-20261206/original-travelling-period.json)
+
+The averaged-screen build also completed all 513 steps of the same
+travelling period. Its four continuation jobs took 4 hours 12 minutes
+of native time. Independent job 1301 passed all six physical checks
+through 1,026 Heun stages. The final magnetic error was 14.5808%.
+The largest absolute difference across the reported endpoint fields
+and diagnostics was $1.06\times10^{-13}$ relative to the original period.
+This confirms the faster preconditioner reproduces the measured
+$32^3$ evolution. The finest-grid accuracy and order gates remain open.
+[Averaged-screen period and verified predecessor records](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter32-averaged-full-period-20261207/verification.json).
+
+A harmonic fit on both completed $32^3$ rigid jittered periods found
+99.998% of the analytic amplitude at initialization. At one period,
+attenuation of the fitted mode dominates the volume-weighted field
+error on both traces.
+
+| Wave | Final amplitude / analytic amplitude | Phase shift (rad) | Squared field error in fitted mode |
+| --- | ---: | ---: | ---: |
+| Standing | 90.53% | −0.00280 | 98.93% |
+| Travelling | 85.10% | −0.00360 | 99.69% |
+
+The first reader rejected the rigid-rest-frame headers. The corrected
+replay matched both full native trace hashes, all 1,026 Heun stage records
+per trace and the independently measured magnetic L1 errors. The finest
+endpoints still determine the registered convergence decision.
+[Harmonic fits and replay source](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter32-period-harmonics-20261206/verification.json)
+
+On the original $16^3$ rigid jittered catalogs, jobs 1199 and 1200
+measured the response to halving the compact face jump. They evaluated
+the same Riemann flux using
+$Q'_L=(3Q_L+Q_R)/4$ and $Q'_R=(Q_L+3Q_R)/4$. The pair mean and face
+orientation are preserved. Each probe matched the original projected
+and analytic magnetic words for all 4,096 cells.
+
+| Wave | Original amplitude rate | Half-jump amplitude rate | Reduction in initial damping |
+| --- | ---: | ---: | ---: |
+| Standing | −2.230 | −1.127 | 49.46% |
+| Travelling | −3.968 | −1.996 | 49.69% |
+
+Both tangent comparisons passed the residual, volume-integrated field
+and zero-fallback checks. The extra phase-rate error was at most
+0.0055 radians per code time. Both probes meet the registered screen
+for a bounded evolution comparison. These measurements cover the
+initial time.
+[Paired probes, face control and replay source](../../../tests/reference/m2c_oblique_wave/c02-projected-half-jump-20261206/verification.json)
+
+Both matched $32$-step evolutions passed every independent physical
+check at the same endpoint, approximately $T/8$. The standing magnetic
+error fell from 7.98% to 5.17% of the analytic amplitude, and the
+travelling error fell from 12.63% to 7.58%. Restarting at step 16
+reproduced the uninterrupted native traces and checkpoints exactly.
+Jobs 1223 and 1225 started the full-period continuations from the
+passing step-32 checkpoints. Independent reviews 1224 and 1226 follow
+those exact runs.
+[Matched windows, restart controls and full-period release](../../../tests/reference/m2c_oblique_wave/c02-projected-half-jump-window-20261206/verification.json)
+
+Both $16^3$ rigid jittered continuations reached $T$ at step 257.
+The independent reader binds the measured catalog to the registered
+original case and the evolved trace to the actual half-jump arguments.
+Jobs 1230 and 1231 passed all six physical checks on the two original
+runs. The first review attempts refused the short-window invocation
+label. The replacement reviews reassembled the same trace bytes.
+
+| Wave | Original normalized magnetic error | Half-jump error | Error reduction | Half-jump amplitude / reference | Half-jump phase (rad) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Standing | 48.48% | 30.08% | 37.96% | 67.73% | −0.06691 |
+| Travelling | 64.70% | 43.84% | 32.24% | 53.96% | −0.18130 |
+
+The magnetic errors are volume-weighted $L_1$ divided by the imposed
+wave amplitude. A read-only fit on the original full-period traces
+measured reductions in harmonic amplitude deficit of 38.87% for standing
+and 34.33% for travelling. Absolute phase error also fell, by 0.00777 and
+0.00645 radians respectively. The $32^3$ and $64^3$ accuracy and
+convergence measurements for this candidate remain open.
+[Full-period measurements and original execution receipts](../../../tests/reference/m2c_oblique_wave/c02-projected-half-jump-full16-20261206/verification.json)
+
+At $32^3$, both eight-step windows passed their bounded physical checks.
+The half-jump change lowered the harmonic amplitude deficit by 48.60% for
+standing and 49.15% for travelling. Total normalized magnetic error fell
+by 3.12% and 8.54%, below the 15% continuation threshold for both waves.
+The initial magnetic error was 0.3445% of the wave amplitude in all four
+runs, and the paired runs used the same projected initial field.
+[Standing review](../../../tests/reference/m2c_oblique_wave/c02-half-jump-window32-20261206/standing.json) ·
+[Travelling review](../../../tests/reference/m2c_oblique_wave/c02-half-jump-window32-20261206/travelling.json)
+
+A separate standing-wave diagnostic reapplied the screened fit on the
+same $32^3$ initial geometry. The first two corrections reproduced the
+original magnetic error. Eight corrections lowered it from 0.3445% to
+0.2490% of the wave amplitude, a 27.72% reduction. The independently
+matched snapshot retained the same 32,768 cells, prescribed gas
+integrals and magnetic mean, and all initial pressures were positive.
+This diagnostic measures the starting field for the next paired
+evolution comparison.
+[Initial fit and regression controls](../../../tests/reference/m2c_oblique_wave/c02-rigid-initial-eight-fits-20261207/verification.json)
+
+Two controls failed on both the original and the diagnostic builds. The
+unprojected low-beta split had nonpositive recovered thermal pressure,
+and the exact standing lattice gave a zero residual in the restart test.
+The revised controls require the pressure rejection on that same input
+and exercise an iterative restart with a dyadically displaced generator.
+The projected low-beta event still checks the full incoming and outgoing
+exchange. All 31 moving-3D controls passed on the updated branch after
+formatting and strict Clippy.
+[Branch control results](../../../tests/reference/m2c_oblique_wave/c02-revised-regression-controls-20261207/verification.json)
+
+Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
+same build and registered rigid catalog. Both use projected initial
+cell averages. Each runs in a separate four-CPU, 16 GiB allocation on
+the same compute node. The independent comparison reconstructs both
+sets of physical checks and transforms positions, winding, conserved
+gas and magnetic fields into the laboratory frame. Require the same
+accepted-step count, the established $10^{-8}$ normalized field and
+gas comparison, and at least a factor of two in native wall time before
+using this path at finer resolutions. The registered full-period error
+and convergence thresholds still apply.
+
+The matched runs accepted 128 steps. Native wall time fell from 443.72
+to 38.28 seconds on `nnew002`, a factor of 11.59. The final normalized
+state difference was $1.11\times10^{-14}$, and the maximum transformed
+geometry difference was $2.61\times10^{-14}$. Both endpoints passed the
+six physical checks. The first rest-frame review compared the projected
+potential with the unprojected centroid formula. Job 756 replayed the
+unchanged native trace with the corrected projected-initial check, and
+job 757 passed the pair comparison. Job 759 advances the projected
+$16^3$ rigid standing wave, with its independent review in job 760.
+[Build and original release](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-frame-20261206/release.json) ·
+[Matched result, replay and finer release](../../../tests/reference/m2c_oblique_wave/c02-rigid-rest-frame-20261206/verification.json) ·
+[Frame comparison](review_slurm_rigid_frame.py) ·
+[Existing boost norms](#joint-fluid-and-mesh-boosts).
+
+### Contiguous coefficients for the screened curl transpose
+
+Store each column's gradient coefficients next to its source row indices.
+The transpose still sums the original oriented terms in the same order.
+On the fixed jittered $16^3$ standing wave, alternate two measurements per
+build on the same four reserved CPUs. Each measurement starts from the
+original mesh and takes two accepted steps at cap $T/256$. Median Heun
+time fell from 28.18 to 15.00 seconds, a 46.8% reduction. Peak resident
+memory rose by 6.5%. All six physical checks passed in each run, with
+identical scientific traces and iteration counts.
+
+The original whole-file checkpoint comparison failed across the two
+builds. The separate audit verified identical saved state bytes and
+validated both build fingerprints and the envelope checksum in each
+file. Each executable rejected the other executable's checkpoint before
+a stage. Both resumed their own checkpoint and produced the same
+third-step trace.
+
+At $32^3$, job 690 repeated the two-step comparison with 32,768 cells
+and 258,850 faces on four CPUs. Heun time fell from 607.17 to 271.74
+seconds (55.25%) and total wall time fell from 1,145.86 to 628.82
+seconds (45.12%). Peak resident memory rose by 6.37%. Independent job
+691 passed the physical and timing checks and verified exact matches
+in the scientific output, solver iteration counts and checkpoint state.
+The period controller, job 702, accepted that review and released job
+709 from the packed build's own second-step checkpoint. It completed
+accepted steps 3–34 in 4,551 seconds. The partial conservation,
+geometric and positivity checks passed. Job 758 continues from the
+step-34 checkpoint. The full-period physical review remains pending.
+A follow-up trial stored both curl actions in contiguous arrays with
+one offset per row or column. Jobs 717 and 718 reproduced the scientific
+trace, solver iteration counts and checkpoint state exactly on the same
+two $32^3$ steps. Heun time decreased by 6.27% against the registered 10%
+threshold. Peak resident memory increased by 0.29%. The implementation
+retains the qualified packed transpose layout.
+[Timing, restart audit and larger comparison](../../../tests/reference/m2c_oblique_wave/c02-packed-transpose-20261206/verification.json)
+
+### Fourier solve for the mesh-scaled screen
+
+The original eight-thread $64^3$ calibration completed 16 accepted steps.
+Its forecast was 275,433 seconds, above the 43,200-second allocation.
+Each of the first two Heun stages needed 390 conjugate-gradient iterations
+across the two screened solves. [Original calibration and runtime hold](../../../tests/reference/m2c_oblique_wave/c02-scaled-64-standing-calibration-b19fec8c63/hold.json).
+
+For a uniform periodic lattice the rows of the shared curl are translates.
+Map the actual owners to lattice indices and transform one assembled row.
+For each Fourier mode with stencil symbol $g$, set $w=\sqrt V g$.
+The corresponding screened normal matrix is
+$Q-ww^\ast$, where $Q=\operatorname{diag}(|w|^2+S_i)$ and $S$ is the
+original mesh-scaled screen. Solve this diagonal plus rank-one system in
+Fourier space using the same scalar screen, then evaluate the relative
+residual against the full assembled sparse matrix. A direct result must
+meet $10^{-11}$. The sparse conjugate-gradient path handles other meshes
+and any Fourier candidate that misses this tolerance. Both normal solves
+still run for each stage of the mesh-scaled profile.
+
+First compare the two solves on shuffled owners of the same regular mesh.
+Check that a deliberately different sparse row triggers the fallback and
+that the Fourier coefficients match at one and four threads. Use the same
+published $64^3$ standing catalog, 16-step calibration, cap, eight threads,
+and 32 GiB as before. Recompute the wall-time forecast by charging setup
+and the first four accepted timesteps at their measured cost, then
+projecting the remaining timesteps with the maximum of the next twelve
+accepted-step costs. Release a full period only after the actual build,
+solver checks, positivity, conservation, mean field, geometry and runtime
+checks pass. Reuse the original published catalogs for the four spatial
+levels, all on the new binary. The original 2% error and 1.8 order
+thresholds govern the complete ladder.
+
+The Newton build passed formatting, strict Clippy for the MHD package, and
+locked metadata checks for both the workspace and MPI build. All seven
+screened-solver controls passed. The fixed $8^3$ standing period passed all
+independent physical checks through 256 stages. It used zero conjugate-gradient
+iterations, and its final magnetic error agreed with the original
+mesh-scaled run to $2.22\times10^{-16}$.
+
+Slurm job 494 was submitted for the matched $64^3$ calibration on the
+alternate volume and was pending at submission. The original 16-step
+calibration's 275,433-second forecast was reproduced by the independent
+calibration reader. The new $64^3$ runtime and full standing-wave ladder
+still require measured results. [Build, controls and calibration release](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-fourier-3aa56f2d/verification.json).
+
+The compute-node check found that GNU time was unavailable. Job 494 was
+cancelled before allocation, and job 495 keeps the original executable,
+catalog, 16-step request and resource limits. Its launcher measures
+elapsed time and child peak RSS with Python. The corrected launcher
+completed four $16^3$ steps with eight checked stages and no
+conjugate-gradient iterations. The new $64^3$ timing remains pending.
+[Corrected launch and timing checks](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-fourier-3aa56f2d-portable-timing/verification.json).
+
+Job 495 reached the compute node and exited before its first accepted
+step. The default executable admitted 32,768 generators, and the
+$64^3$ catalog contains 262,144. Build the large-mesh executable with
+the existing geometry budget feature and check both reported capacities
+before staging the calibration.
+
+```sh
+cargo build --locked --release -p mhd-vector-pot --example m2c-alfven \
+  --features moving-mesh/large-geometry-budget
+target/release/examples/m2c-alfven geometry-limits
+```
+
+The two limits are the product-mesh and indexed-mesh generator counts.
+The $64^3$ continuation pins the feature-enabled binary throughout
+calibration, the four resolution runs and any checkpoint restarts.
+[Original failure and verified feature build](../../../tests/reference/m2c_oblique_wave/c02-large-geometry-budget-20261205/verification.json)
+
+The original Fourier build completed the $16^3$ fixed standing period in 37.46
+seconds on the Newton login host. Independent review passed all 514
+stages and reproduced the published magnetic error and phase to within
+$2.3\times10^{-16}$. The four-step $32^3$ test also used zero
+conjugate-gradient iterations. Slurm job 496 completed that build's full
+$32^3$ period in 822 seconds. Its separate review, job 497, passed all
+1,026 stages and measured 2.2234% relative magnetic L1 error.
+[Standing-wave review and original submission receipts](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-fourier-standing16-32-3aa56f2d/verification.json).
+
+The feature-enabled $8^3$ and $16^3$ periods passed their independent
+reviews and matched the previous magnetic error and phase within
+$2.3\times10^{-16}$. The feature-enabled $64^3$ calibration, Slurm
+job 522, completed its 16 accepted steps in 243 seconds with zero
+conjugate-gradient iterations and 8.37 GiB peak RSS. The same 16-step
+forecast rule gave 3.68 hours for a full period, compared with 76.51 hours
+from the previous calibration.
+
+Job 523 finished the feature-enabled $32^3$ period. Review job 524
+passed the physical checks and then failed when its older reducer
+received the final Newton receipt command. The corrected reducer
+replayed the retained review and reproduced all 1,026 stages and the
+2.2234% magnetic error. Job 536 independently replayed the original
+native output and closed the missing receipt.
+[Verified feature-enabled $32^3$ period](../../../tests/reference/m2c_oblique_wave/c02-fourier-standing-newton-reducer-recovery-20261205/review536/verification.json).
+
+Jobs 525 and 526 were still unstarted and were canceled. Job 537 runs
+the original $64^3$ input after job 536 succeeds. Job 538 uses the
+verified reducer and its matching input module to review the $64^3$
+output after successful native exit.
+[Measured calibration and original submissions](../../../tests/reference/m2c_oblique_wave/c02-fourier-standing-newton-20261205/verification.json) ·
+[Retained failure, receipt replay and new scheduler identities](../../../tests/reference/m2c_oblique_wave/c02-fourier-standing-newton-reducer-recovery-20261205/verification.json).
+
+Use the same convergence reducer for Newton login controls and Slurm
+periods. Attach each independently measured period to its exact digest
+receipts before evaluating the four resolutions.
+
+```sh
+python3 -B benchmarks/m2/alfven/review_evolution.py newton-period \
+  case.json review.json inputs.sha256 origin.json period.json
+python3 -B benchmarks/m2/alfven/review_evolution.py ladder \
+  n8/period.json n16/period.json n32/period.json n64/period.json ladder.json
+```
+
+The origin records the digests of the input manifest, native stdout and
+review as `input_manifest_sha256`, `native_stdout_sha256` and
+`review_sha256`. Set `kind` to `login` for the Newton controls or to
+`slurm` with the distinct decimal `native_job_id` and
+`review_job_id` strings. The reducer checks four complete endpoints on
+the same binary, then applies the registered 2% error and 1.8 order
+thresholds. [Verified Newton 8³ and 16³ inputs to the ladder](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-fourier-newton-ladder-3aa56f2d/verification.json).
+
+The feature-enabled $8^3$, $16^3$ and $32^3$ reads reproduced their
+archived period reports byte for byte with the same reducer staged for
+$64^3$. Their relative magnetic errors were 50.356%, 16.994% and
+2.223%. Slurm job 561 waits for the successful $64^3$ review in job
+538, checks the original finest input and review receipts, then
+applies the unchanged full-period convergence gates.
+[Verified inputs and reduction dependency](../../../tests/reference/m2c_oblique_wave/c02-standing-period-ladder-20261205/verification.json)
+
+### Mesh-scaled checkpoint segments
+
+The mesh-scaled profile can advance a bounded number of accepted steps per
+allocation. Keep the wave, catalog, timestep cap and executable pinned
+throughout the chain.
+
+```sh
+m2c-alfven evolve-mesh-scaled-residual-segment-v1 standing catalog.txt 8 1024 128 first.bin
+m2c-alfven resume-mesh-scaled-residual-segment-v1 standing catalog.txt 8 1024 128 first.bin next.bin
+```
+
+Record stdout and stderr separately for each segment. Use
+`stitch_residual_segments.py CASE period.raw STDOUT STDERR CHECKPOINT ...`
+in allocation order to verify the parent hashes and reconstruct the
+complete raw period. A segmented spatial qualification uses one binary
+for all four grid sizes.
+
+On Newton the $8^3$ standing period split after 47 steps and finished
+after 81 more. The verified combined trace matched the uninterrupted
+2,592,398-byte output. The original residual commands reproduced their
+scientific trace, and four rejection checks covered wrong profiles, a
+changed timestep cap and a checkpoint from another executable.
+[Restart, replay and compatibility evidence](../../../tests/reference/m2c_oblique_wave/c02-mesh-scaled-segment-control/verification.json).
+
+Slurm selects the resume command from the registered reconstruction
+profile. The integrated worker passed 43 Python controls and all 92
+coupled Rust tests. On the fixed jittered $8^3$ mesh, the projected
+standing wave advanced steps 1 through 64 in one Slurm array and steps
+65 through 128 in another. The separate physical review passed all six
+checks. The stitched 6,592,157-byte trace reproduced the earlier complete
+period byte for byte, including the 41.81% final magnetic L1 error.
+[Integrated build, checkpoint receipts and full-period review](../../../tests/reference/m2c_oblique_wave/c02-integrated-projected-slurm-a31a7346/verification.json).
+
+### Fixed jittered continuation
+
 On the fixed jittered $64^3$ mesh, both waves reached the first checkpoint
 after 128 steps and 256 Heun stages. Both reproduced the verified calibration
 prefix. Each used eight threads and peaked at 21.42 GiB. The native standing
@@ -856,6 +1725,47 @@ submitter. The final controller accepts the original held receipt and
 places one hold flag in the submitted successor command.
 [Preflight and original dependency receipts](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-after558-20261206/verification.json) · [Continuation controller](advance_slurm_residual_segment.py)
 
+Standing job 796 and travelling job 803 both reached the exact period
+$T=1/\sqrt{14}$ after 1,025 steps. The missing intermediate REANA segments
+were recovered from their original allocations. Their native traces and
+all 120 checkpoint pieces match the recorded hashes and the checkpoints
+used by Slurm. Job 923 compared the two final magnetic fields with their
+native exported references and measured relative errors of 1.164% and
+1.719%, respectively. Job 920 independently certified the shared periodic
+tessellation and checked all 262,144 cells and 2,070,686 shared faces in
+each final snapshot. Both final magnetic errors pass the registered 2%
+limit, at 1.16366% for standing and 1.71862% for travelling. Both endpoints
+and their final-segment stages passed the six physical checks.
+[Independent finest endpoint review](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-period-recovery-20261206/finest-endpoint-pair.json)
+
+Job 936 checked the original initial snapshots, all six linked native
+segments per wave and the full predictor and corrector clocks. Job 937
+joined that evidence to the exact final snapshots. Both full periods
+passed all six physical checks across 2,050 stages per wave. The highest
+normalized gas and mean-field errors were $6.95\times10^{-14}$ and
+$4.68\times10^{-14}$, respectively. The largest projection residual was
+$9.04\times10^{-12}$. Both waves maintained positive density and
+pressure with zero geometric-conservation residual and zero face
+fallbacks.
+[Full-period physical checks and all 12 original execution identities](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-period-recovery-20261206/finest-full-periods.json)
+
+The earlier coarse replays used a different binary. The new $8^3$ replays
+use the exact finest executable and both passed all six independent
+physical checks. Both matching $16^3$ replays also passed those checks
+through 257 accepted steps. Their relative magnetic errors were 35.49%
+for standing and 67.94% for travelling. Both matching $32^3$ runs
+completed 513 accepted steps with the same $T/(16N)$ timestep cap
+and passed all six checks.
+[Native endpoints and read-only recovery](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-period-recovery-20261206/verification.json) · [Independent 16³ reviews](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-period-recovery-20261206/coarse16.json)
+
+The two common-executable fixed jittered wave ladders passed from
+$8^3$ through $64^3$. The orders fitted over the finest three grids
+were 2.465 for standing and 2.652 for travelling, above the 1.8
+threshold. The finest relative magnetic errors were 1.164% and
+1.719%, both below 2%. All eight original full periods passed their
+individual physical checks.
+[Measured ladders](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-period-recovery-20261206/common-binary-ladders.json) · [Coarse and finest evidence receipts](../../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-period-recovery-20261206/common-binary-ladder-receipt.json)
+
 ![Measured magnetic error and phase lag for oblique Alfvén waves on fixed 3D meshes](../../../docs/images/m2c_moving/fixed-wave-residual-correction.png)
 
 The figure uses the archived numerical reports and harmonic fits.
@@ -892,6 +1802,75 @@ magnetic error. The regular rigid standing and travelling waves measured
 7.71% and 12.32%, respectively. All three passed independent positivity,
 gas budgets, geometric conservation, mean field, projection and zero
 fallback checks. [Fixed standing and rigid travelling reports](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/n32-fixed-standing-rigid-travelling/verification.json) · [Rigid standing report and original workflows](../../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/n32-regular-rigid-standing/verification.json)
+
+For the regular rigid $64^3$ entries, calibrate the projected-initial
+residual profile in the rigid mesh rest frame. Use the original
+regular rigid catalog, the already reviewed checkpoint-control
+executable and cap $T/1024$. Each wave gets 16 accepted steps on
+eight cores with 32 GiB. The independent reviews check the initial
+catalog and conservation baseline, positivity, projection, GCL,
+mean field and face coverage for all 32 stages. Retain the timing
+breakdown and checkpoint for the subsequent full-period decisions.
+[Registered regular rigid catalogs and full-period resources](../../../tests/reference/m2c_oblique_wave/6b65d5afa4/motion-n64.json).
+
+The matching regular rigid $8^3$ and $16^3$ waves use the same
+executable and projected initialization for their full periods at
+cap $T/(16N)$. The $32^3$ waves first measure 16 accepted steps to
+set the continuation budget. Each run has a separate original
+catalog binding and independent physical reviewer.
+
+The four same-build coarse periods passed their independent physical
+checks. At $8^3$ the final magnetic errors were 64.93% for standing and
+72.13% for travelling. At $16^3$ they fell to 33.30% and 53.25%.
+
+Both finer resolutions passed the independent review of the first 16
+accepted steps for each wave. The original travelling review used the
+standing-wave header. Reviews 1029 and 1030 consumed the same native
+traces and checkpoint receipts with the travelling-wave header. The
+first continuation allocations start at step 16 and each can accept
+up to 256 additional steps before saving another checkpoint.
+
+| Resolution | Standing first segment | Travelling first segment | Standing estimated native period | Travelling estimated native period |
+| --- | ---: | ---: | ---: | ---: |
+| $32^3$ | 1039 | 1040 | 14 min | 14 min |
+| $64^3$ | 1041 | 1042 | 5 h 05 min | 3 h 44 min |
+
+The estimates use the slowest measured accepted step, initialization
+and the registered timestep cap. On the regular rigid $64^3$ prefixes,
+Heun advances took over 99% of the timed per-step work after geometry
+and operator reuse. The four refined endpoints and their independent
+reviews still determine the convergence result.
+[Coarse periods, calibration and exact checkpoint releases](../../../tests/reference/m2c_oblique_wave/c02-regular-rigid-checkpoint-release-20261206/verification.json)
+
+Both $32^3$ waves completed 513 accepted steps with zero face fallbacks.
+Independent reviews 1059 and 1069 passed the full-period physical
+checks. The final magnetic errors were 5.66% for standing and 10.53%
+for travelling, each lower than at $16^3$. The $64^3$ endpoints are
+required for the finest-grid error and spatial order tests.
+[Full-period physical reviews and verified trace identities](../../../tests/reference/m2c_oblique_wave/c02-regular-rigid-checkpoint-release-20261206/n32-periods.json)
+
+Slurm jobs 1125 and 1126 attach to the original $64^3$ checkpoint
+sequences. The preparation rechecked the six independently reviewed
+coarse periods. Each controller releases its spatial fit after the
+original finest-period review succeeds. The reducer uses all four
+registered resolutions and applies the finest-three order cut at 1.8
+and the finest relative field-error limit of 2%.
+[Exact scheduler dependencies and six coarse period identities](../../../tests/reference/m2c_oblique_wave/c02-regular-rigid-ladders-20261206/verification.json)
+
+Both finest waves passed the third checkpoint segment through step 784.
+Jobs 1130 and 1129 copied the corresponding checkpoints for the final
+native segment. Their convergence controllers waited on those exact jobs.
+[Passing checkpoints and final segment releases](../../../tests/reference/m2c_oblique_wave/c02-regular-rigid-ladders-20261206/last-native-block-started.json)
+
+Both regular rigid ladders passed. Independent jobs 1166 and 1164
+reviewed the $64^3$ standing and travelling waves at one period after
+1,025 steps. The fitted orders were 2.738 and 2.613 against the 1.8
+minimum. Their respective finest magnetic errors were 0.748% and
+1.423% against the 2% limit. All eight physical reviews used the common
+projected-initial rest-frame executable.
+[Independent reviews and four-resolution reductions](../../../tests/reference/m2c_oblique_wave/c02-regular-rigid-full-period-ladders-20261206/verification.json)
+
+![Standing and travelling Alfvén-wave magnetic error on regular rigid meshes](../../../docs/images/m2c_moving/regular-rigid-full-period-ladders.png)
 
 The fixed standing wave on the same $32^3$ catalog also passed its physical
 review at cap $T/1024$. Magnetic errors at $T/512$ and $T/1024$ were
@@ -1029,12 +2008,18 @@ and permits comparisons across thread counts before a full-period
 allocation. The final magnetic error and spatial order use the separate
 full-period outputs.
 
-Prefix an ordinary wave evolution or a compact calibration with
-`--time-stages` to record wall time on stderr. `C02_INIT_WALL` records
+Prefix an ordinary wave evolution, checkpoint segment or compact
+calibration with `--time-stages` to record wall time on stderr.
+`C02_INIT_WALL` records
 solver initialization. Each `C02_STEP_WALL` line gives the accepted step
 number and four binary64 hexadecimal times in seconds, in order of path
 preparation, endpoint tessellation, geometry operators and the Heun
-advance. The scientific trace remains on stdout.
+advance. Each `C02_HEUN_WALL` line for the timed certified advance gives
+the accepted step number and four durations inside the Heun advance.
+They cover the predictor projection, predictor rates, corrector
+projection and accepted-state rates in that order. The full Heun
+duration also includes the two trial updates, swept volumes and the
+accepted state capture. The scientific trace remains on stdout.
 
 Three four-step measurements reproduced the archived residual-correction
 stage words exactly. In the $8^3$ rigid jittered run, tessellation took
@@ -1875,14 +2860,14 @@ against the registered limit of $10^{-4}$. It also passed the final state
 comparison. Job 588 uses the verified integer-ratio reducer for the finer
 comparison after standing job 546 finishes successfully.
 
-Job 589 checks both standing comparisons and prepares the fifth window from
-the certified level-ten checkpoint. Its three dependent refinements use
-eight review workers with the original four native threads. The next
-standing and travelling comparisons read each interval count from its
-certified event schedule. The historical control recovered the original
-258 and 514 counts and rejected a foreign workflow. Jobs 595–598 wait for
-the corresponding reviewed native runs. The superseded allocations had
-zero runtime.
+The original fifth standing window waits behind job 589. That gate
+uses the same successor ordinal check that rejected the travelling
+handoff. Corrected gate 710 requires job 588 to pass and job 589 to fail
+before it can prepare any replacement inputs. Jobs 711–713 can use either
+compute node after the corrected gate verifies the checkpoint and all
+three loaders. Their comparisons, jobs 714 and 715, read the interval
+counts from the certified fifth-window schedules. The original jobs and
+their dependency receipts are retained.
 [Passing lower comparison and verified Slurm release](../../../tests/reference/m2c_oblique_wave/c02-slurm-accelerated-ladders-20261205/verification.json)
 
 On the fifth standing window, jobs 711 and 712 independently passed
@@ -1926,6 +2911,30 @@ kept its independently reviewed coarse endpoint from job 582. Jobs 612
 and 613 restart the other two refinements from the same third-window
 checkpoint, with the original case manifests. Jobs 614 and 615 compare
 the adjacent refinements after their required native runs succeed.
+
+Job 614 compared the 258-interval and 514-interval fourth travelling
+runs. Its endpoint and exchange checks passed. The largest normalized
+exchange difference, including the clock bound, was $2.86\times10^{-9}$
+across 1,594,179 face/time bins against the $10^{-4}$ limit. The fifth
+travelling gate waited for the finest run 613 and its comparison 615.
+The finest run passed independent review of 1,026 intervals. Job 615
+passed the endpoint comparison and bounded the exchange difference at
+$9.16\times10^{-9}$ across 3,184,695 face/time bins.
+
+Job 669 stopped before submitting any fifth-window runs because the
+checkpoint check used window four as the successor. Job 703 reproduced
+that error with a focused control, passed it with the corrected
+window-five request and verified all three loaders against the genuine
+checkpoint. It released the three refinements in jobs 704–706 and their
+adjacent comparisons in jobs 707 and 708. The coarse run in job 704
+reached $5T/128$ and passed independent review of 257 intervals and
+3,099 compulsory face samples. Its maximum normalized per-cell gas
+error was zero. Job 707 passed the comparison of the 257- and
+513-interval refinements. The maximum normalized exchange difference,
+including the clock bound, was $2.77\times10^{-9}$ across 1,590,720
+face and time bins against the $10^{-4}$ limit. The finest endpoint and
+its adjacent comparison are pending.
+[Fourth-window comparison, fifth-window preflight and passing lower pair](../../../tests/reference/m2c_oblique_wave/c02-slurm-travelling-fourth-finer-20261206/verification.json).
 
 The two fixed $64^3$ jittered runs resume from accepted steps 589
 and 583 in jobs 624 and 626. Each uses its original 256-step segment
@@ -1975,8 +2984,13 @@ At common tick 4,096 the cell states differed in both retained solutions.
 Both grouped reports matched the separate reports byte for byte. Flipping
 a native polygon sign in one solution still failed that solution's
 orientation check. Median review time for the two snapshots fell from
-10.34 to 5.25 seconds with four workers. Job 599 is queued to compare the
-entire two archived windows with their previous reports and compact records.
+10.34 to 5.25 seconds with four workers.
+The full replay of the archived 258- and 514-interval standing windows
+also completed on Newton. After allocation 599 failed on its node,
+job 628 ran the same review inputs on two CPUs. Both per-case
+reports, both paired state records and the final comparison matched
+their archived identities. The actual elapsed review time was 2 hours
+18 minutes.
 [Grouped snapshot measurements and travelling gate receipt](../../../tests/reference/m2c_oblique_wave/c02-grouped-checkpoint-review-20261205/verification.json)
 
 ### Reusing exact halfspace calculations

@@ -1,0 +1,195 @@
+{
+  "calibration_job": "522",
+  "calibration_replay_returncode": 0,
+  "files": {
+    "calibration-native.txt": {
+      "bytes": 7874,
+      "sha256": "adab33b1b4a237b610471879dfbcdcddff286cc81a153ed0fb9820d78df788e7"
+    },
+    "calibration-plan.json": {
+      "bytes": 1656,
+      "sha256": "3627969bfff287dd151ace8ac408756fa62f09b7e759c995fb013db9f491852e"
+    },
+    "calibration-timing.json": {
+      "bytes": 90,
+      "sha256": "d9e8ec7e02c266b974540ef95b11f25ae4cab882100d9b897d05829859ce9072"
+    },
+    "calibration.json": {
+      "bytes": 1616,
+      "sha256": "c537e0ce92cb6431f294c04e899e9d7f515814a82618b0e9d4ce809e21f164bb"
+    },
+    "n16-period.json": {
+      "bytes": 3234,
+      "sha256": "f9530c5756dd71221499288b39c47dc076e77a45ae0c723d10862ce154b166f1"
+    },
+    "n8-period.json": {
+      "bytes": 3267,
+      "sha256": "e397bf9593d132b91095a51772057822f07ecac3eb0df44934723b422f7b8ea0"
+    },
+    "periods-launchers.tar.gz": {
+      "bytes": 6629,
+      "sha256": "1c218000ac8c1ab522feee40603c5b11c6879d81d47e5419f69e5b1553fcdc17"
+    },
+    "periods-plan.json": {
+      "bytes": 1382,
+      "sha256": "968eb0ed72b68a53f794fe0463f17ee594366aeb709a2f208c105b0a97f23769"
+    },
+    "previous-n32-period.json": {
+      "bytes": 3293,
+      "sha256": "e873258f28060dd16edc64710f364543117fd00ca5bf009e28a6bc42f574a643"
+    },
+    "submissions.json": {
+      "bytes": 473,
+      "sha256": "83de2511b8c96e5b6fb3038ea7a158194fb2efed41dc4d6bb70dfa47c5625a91"
+    }
+  },
+  "four_resolution_gate_passed": false,
+  "measured_coarse_periods": {
+    "16": {
+      "cg_iterations": {
+        "maximum": 0,
+        "total": 0
+      },
+      "compressed": {
+        "bytes": 1432519,
+        "sha256": "e7e433a3d05db80123d2bf55e510e8eef0e97dc87e39c756cb7fa3922457f023"
+      },
+      "differences_from_previous": {
+        "magnetic_L1_relative": 2.220446049250313e-16,
+        "magnetic_phase_radians": -2.237793284010081e-16
+      },
+      "raw": {
+        "counts": {
+          "CELL": 8192,
+          "END_SNAPSHOT": 2,
+          "FACE_RECONSTRUCTION": 257,
+          "POLYGON": 49152,
+          "SNAPSHOT": 2,
+          "STAGE": 514,
+          "m2c-oblique-alfven-compact-cell-averages-mesh-scaled-residual-v1": 1
+        },
+        "native_stdout_bytes": 19946256,
+        "stdout_sha256": "5c163b0f1c32abc5c430de8f3ee677fec7fc4fad55275951c4b6a6778696bc88"
+      },
+      "review": {
+        "bytes": 5755,
+        "sha256": "b07e556d9afa7c19595eaef89cd65ef1a379e6af1a9d0e24a099b646d139fa5f"
+      },
+      "timing": {
+        "elapsed_seconds": 36.71716756501701,
+        "peak_rss_kib": 142872,
+        "returncode": 0
+      }
+    },
+    "8": {
+      "cg_iterations": {
+        "maximum": 0,
+        "total": 0
+      },
+      "compressed": {
+        "bytes": 153333,
+        "sha256": "1e947d1604a9721a17b2c3c8b26146208d39280d5c92d639fafe4708f5424b8c"
+      },
+      "differences_from_previous": {
+        "magnetic_L1_relative": 0.0,
+        "magnetic_phase_radians": 0.0
+      },
+      "raw": {
+        "counts": {
+          "CELL": 1024,
+          "END_SNAPSHOT": 2,
+          "FACE_RECONSTRUCTION": 128,
+          "POLYGON": 6144,
+          "SNAPSHOT": 2,
+          "STAGE": 256,
+          "m2c-oblique-alfven-compact-cell-averages-mesh-scaled-residual-v1": 1
+        },
+        "native_stdout_bytes": 2592398,
+        "stdout_sha256": "c3230b5ac69e2196b966fd28c76705bba9a6d4c8169d6892135622d49404a3b3"
+      },
+      "review": {
+        "bytes": 5656,
+        "sha256": "7b341fddd331faa84021062ccf66f441fb5979da26a8cf45aa89622c6bf32bc9"
+      },
+      "timing": {
+        "elapsed_seconds": 1.9741009770077653,
+        "peak_rss_kib": 20352,
+        "returncode": 0
+      }
+    }
+  },
+  "observations": {
+    "first_staging": "CLI selected a service launcher after checking the catalog; exited before submission",
+    "initial_ssh_stage": "banner exchange timed out before creating a staging directory",
+    "selected_staging": "called the existing catalog validator without launching a solver"
+  },
+  "previous_32_period": {
+    "native": {
+      "counts": {
+        "CELL": 65536,
+        "END_SNAPSHOT": 2,
+        "FACE_RECONSTRUCTION": 513,
+        "POLYGON": 393216,
+        "SNAPSHOT": 2,
+        "STAGE": 1026,
+        "m2c-oblique-alfven-compact-cell-averages-mesh-scaled-residual-v1": 1
+      },
+      "native_stdout_bytes": 158198546,
+      "stdout_sha256": "5609fe1b794b93cba37d6556c36253cbb74350b5867538dfa11da47825378888"
+    },
+    "review": {
+      "bytes": 5733,
+      "sha256": "d6bd63ac793f8042c8567a4f8d8750e491d7c73199b611a82aa0a9736b7a8bac"
+    },
+    "same_build": false,
+    "timing": {
+      "elapsed_seconds": 821.818795412,
+      "peak_rss_kib": 1136372,
+      "returncode": 0
+    }
+  },
+  "previous_failed_calibration_job": "495",
+  "program": {
+    "bytes": 6431456,
+    "sha256": "fb142be2592da37a2ebc2921b1b77c2cb3fd57319da880b584fc34d48894532e"
+  },
+  "retrieved_transports": {
+    "calibration-522.tar.gz": {
+      "bytes": 7824,
+      "sha256": "f854bb91a176bfbfa091f2bb9c29f07c604e5d7dd92c5aa0d4a5674e1c59a423"
+    },
+    "original-standing32.tar.gz": {
+      "bytes": 10974505,
+      "sha256": "ff6074ebbafcde84496c272c9621af3dc191c437fd0cbe55e53c5f27df755b11"
+    },
+    "period-submit-receipts-a03.tar.gz": {
+      "bytes": 34894,
+      "sha256": "8fcb6218de1a516bedf5b43b35212941fef0faa9c6d16307b5e758e3e06e3986"
+    },
+    "settled-small-and-submit.tar.gz": {
+      "bytes": 1251453,
+      "sha256": "66da610399ef28888b0f857047a4ee5379a769623d89f581ee8eac834596af7c"
+    }
+  },
+  "schema": "openmhd-c02-fourier-standing-newton-release-v1",
+  "source": "d5bb608ecdf5932a59c6d321d28a10a6a6b28da5",
+  "submission_receipts": {
+    "standing32-native-submission": {
+      "bytes": 263,
+      "sha256": "c44c31cdd62e913b7e5620487c64397d2ae07c9b62ce7ab1ed42facd4eb1b34c"
+    },
+    "standing32-review-submission": {
+      "bytes": 264,
+      "sha256": "cf47f584283a9f6c8b551dd10e2a4b2a76835e22efe3c982960fb6c2e3a7c7b6"
+    },
+    "standing64-native-submission": {
+      "bytes": 264,
+      "sha256": "50e1f9dcb2d699e91c100ba32d2d359f7ea5e6b7c96400d51cfb1fc4a050c321"
+    },
+    "standing64-review-submission": {
+      "bytes": 264,
+      "sha256": "76cc818f4a31a91bcef8ec6cbb48efbe2a471b243bb8cfcf0f591f71b5f4b41c"
+    }
+  },
+  "whole_C02": false
+}

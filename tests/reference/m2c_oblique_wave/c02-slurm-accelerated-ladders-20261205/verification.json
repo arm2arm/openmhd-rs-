@@ -336,5 +336,81 @@
     },
     "whole_C02": false
   },
+  "standing_successor_correction": {
+    "explicit_node_pin": false,
+    "fifth_window_executed": false,
+    "gate_dependency": {
+      "dependency": "afterok:588(unfulfilled),afternotok:589(unfulfilled)",
+      "job": "710",
+      "policy": "afterok:588,afternotok:589"
+    },
+    "initial_preparation": {
+      "cause": "the provisional comparison-job mapping used the superseding job IDs",
+      "result": "rejected before allocation",
+      "returncode": 1
+    },
+    "launch": {
+      "jobs": {
+        "gate": "710",
+        "pair-8-9": "714",
+        "pair-9-10": "715",
+        "prior-9-10": "588",
+        "window-10": "713",
+        "window-8": "711",
+        "window-9": "712"
+      },
+      "manifest": {
+        "bytes": 3641,
+        "sha256": "507b399fb531310ec52223795e90b79f5002213a3faef8eb030fccbc902281f3"
+      },
+      "original": {
+        "gate": "589",
+        "pair-8-9": "593",
+        "pair-9-10": "594",
+        "prior-9-10": "588",
+        "window-10": "592",
+        "window-8": "590",
+        "window-9": "591"
+      },
+      "requires_failed_original_gate": "589"
+    },
+    "launch_archive": {
+      "bytes": 2510,
+      "sha256": "94cdb2742e0de2796f5d149f2dbab1a6298d619092c221bdf7ef00cdc324fd95"
+    },
+    "original_frozen_allocations": {
+      "gate": "589",
+      "pair-8-9": "593",
+      "pair-9-10": "594",
+      "prior-9-10": "588",
+      "window-10": "592",
+      "window-8": "590",
+      "window-9": "591"
+    },
+    "original_replacement_pairs": [
+      "595",
+      "596"
+    ],
+    "preflight": true,
+    "results_path": "results/newton_slurm_20261204/c02-standing-fifth-corrected-ladder-20261206-a02",
+    "retained_artifacts": {
+      "dispatch.json": {
+        "bytes": 524,
+        "sha256": "2a53c5093265374f33d12bdaf7afb6e3bd139c11a1df9bdacf9b79b38b604f7b"
+      },
+      "ladder/allocations.json": {
+        "bytes": 150,
+        "sha256": "c0de6262f8aef222c2a1ecc08791424dc66b2e629fe529bfd738311020768e97"
+      },
+      "ladder/stage.sha256": {
+        "bytes": 3641,
+        "sha256": "507b399fb531310ec52223795e90b79f5002213a3faef8eb030fccbc902281f3"
+      },
+      "receipts/gate-dependency.json": {
+        "bytes": 133,
+        "sha256": "0bab258dcf2bb6e1816ade5ab5b218c4e407e3d4d41958e59cdb7287019a0119"
+      }
+    }
+  },
   "whole_C02": false
 }

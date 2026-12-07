@@ -1,0 +1,1004 @@
+{
+  "archive": {
+    "compressed": {
+      "bytes": 16181,
+      "sha256": "9134b74958e5f2a5fbd8416ec81fbfe16c3c75d8fe91262922c880d40d8e04e8"
+    },
+    "files": 44,
+    "manifest": {
+      "bytes": 52588,
+      "sha256": "e6593392b4d2b84043da68e83e95bb9cd051e153120bce716b0c3edc0e8b57fe"
+    },
+    "results_path": "results/newton_slurm_20261204/c02-standing-period-harmonics-20261206"
+  },
+  "cases": {
+    "16-fixed-projected": {
+      "amplitude_fraction_of_squared_error": 0.873288719309782,
+      "case": {
+        "args": [
+          "evolve-compact-cell-averages-projected-initial-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "256"
+        ],
+        "binary": "bad0578b11df901596fda3d34346393fc89b1a46c49256f4822a2684c0100506",
+        "cap_count": 256,
+        "catalog_receipt_sha256": "f4daf72d854fa5fa8929b482be0035e9546affeca111b2a0de2eb61bcf1f7552",
+        "catalog_sha256": "dde5d9c5bb4bebb967e1b34d436a5457bd952a2a5bf86b5e9345d1c01f609313",
+        "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+        "memory": "16Gi",
+        "mesh": "jitter",
+        "motion": "fixed",
+        "n": 16,
+        "program": "m2c-alfven",
+        "seconds": 14400,
+        "source": "4e6609cfb32e060673f8c1d35ad2b65643634995",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "final_B_L1_over_amplitude": 0.14140388917424215,
+      "final_divergence_rms": {
+        "cell_ls": 0.06868791217303341,
+        "face_limited": 0.16913916681387237,
+        "face_mean": 0.09671839030271208
+      },
+      "final_harmonics": {
+        "magnetic": {
+          "amplitude_ratio": 0.8516381408730194,
+          "in_phase": 0.8516112422758865,
+          "phase_radians": -0.007947918489753798,
+          "quadrature": -0.006768679263654999,
+          "relative_residual_rms": 0.056035350459206684
+        },
+        "potential": {
+          "amplitude_ratio": 1.3461549118646756,
+          "in_phase": 1.346103448057636,
+          "phase_radians": -0.008744194644047774,
+          "quadrature": -0.011770890566821426,
+          "relative_residual_rms": 2.6206305653313837
+        },
+        "velocity": {
+          "amplitude_ratio": 0.8517056111312843,
+          "in_phase": 0.8516845305722339,
+          "phase_radians": 0.007035779194210855,
+          "quadrature": 0.005992363178922296,
+          "relative_residual_rms": 0.07611477457534352
+        }
+      },
+      "final_magnetic_error_terms": {
+        "amplitude_error": 0.14836185912698063,
+        "amplitude_ratio": 0.8516381408730194,
+        "nonmodal": 0.056035350459206684,
+        "phase_error": 0.0073346570653207155,
+        "phase_radians": -0.007947918489753798,
+        "total": 0.1587608230608736
+      },
+      "harmonic_report": {
+        "bytes": 2630,
+        "sha256": "eabeb6a0aa98417d91bca8f0fdc0873310beb0dbdc622204c5db408d2588519c"
+      },
+      "independent_review_job": "745",
+      "initial_B_L1_over_amplitude": 0.01908874724310591,
+      "initial_harmonics": {
+        "magnetic": {
+          "amplitude_ratio": 0.9992840672200469,
+          "in_phase": 0.999284067198086,
+          "phase_radians": -6.629724292295774e-06,
+          "quadrature": -6.624977855304336e-06,
+          "relative_residual_rms": 0.02269554462785833
+        },
+        "potential": {
+          "amplitude_ratio": 1.5837177283410624,
+          "in_phase": 1.5837177216952758,
+          "phase_radians": -9.16113554331923e-05,
+          "quadrature": -0.0001450865275139578,
+          "relative_residual_rms": 3.758515557313018
+        },
+        "velocity": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 4.107523122670848e-19,
+          "quadrature": 4.107523122670848e-19,
+          "relative_residual_rms": 4.5575070410693344e-20
+        }
+      },
+      "input_plan": {
+        "bytes": 726,
+        "sha256": "2cd044c134a0f3056a60dd764e6ff627af32d61bf299c9df93e81c7c818233e9"
+      },
+      "mode_transfer": {
+        "magnetic": {
+          "amplitude": 0.852248293362897,
+          "phase_radians": -0.007941288765461503
+        },
+        "potential": {
+          "amplitude": 0.8499967435956955,
+          "phase_radians": -0.00865258328861458
+        },
+        "velocity": {
+          "amplitude": 0.8517056111312843,
+          "phase_radians": 0.007035779194210855
+        }
+      },
+      "native_job": "644",
+      "origin": {
+        "bytes": 350,
+        "sha256": "b67d9156d0f7fa313fc6a9d2e416fff9830f4e25f9b29a85333ee4b12caab97d"
+      },
+      "period": {
+        "bytes": 3097,
+        "sha256": "2f977546ddf17f64c2ef8f9cdd7a7a99da00403aa5fc68fff2ea63086758005d"
+      },
+      "physical_review": {
+        "bytes": 7054,
+        "sha256": "b8bb9b104aec2b7490bf4ed4a66c1f4a4a45d9a9410d32e859cbbaea9e386087"
+      }
+    },
+    "16-fixed-sampled": {
+      "amplitude_fraction_of_squared_error": 0.9805980934309962,
+      "case": {
+        "args": [
+          "evolve-compact-cell-averages-mesh-scaled-residual-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "256"
+        ],
+        "binary": "bad0578b11df901596fda3d34346393fc89b1a46c49256f4822a2684c0100506",
+        "cap_count": 256,
+        "catalog_receipt_sha256": "f4daf72d854fa5fa8929b482be0035e9546affeca111b2a0de2eb61bcf1f7552",
+        "catalog_sha256": "dde5d9c5bb4bebb967e1b34d436a5457bd952a2a5bf86b5e9345d1c01f609313",
+        "face_reconstruction": "compact-cell-averages-mesh-scaled-residual-v1",
+        "memory": "16Gi",
+        "mesh": "jitter",
+        "motion": "fixed",
+        "n": 16,
+        "program": "m2c-alfven",
+        "seconds": 14400,
+        "source": "4e6609cfb32e060673f8c1d35ad2b65643634995",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "final_B_L1_over_amplitude": 0.3233256988830942,
+      "final_divergence_rms": {
+        "cell_ls": 0.0526627472760394,
+        "face_limited": 0.12807724899945805,
+        "face_mean": 0.07374495589911234
+      },
+      "final_harmonics": {
+        "magnetic": {
+          "amplitude_ratio": 0.6480789905315506,
+          "in_phase": 0.647927855629677,
+          "phase_radians": -0.02159692156286497,
+          "quadrature": -0.013995423091927263,
+          "relative_residual_rms": 0.04634833756144645
+        },
+        "potential": {
+          "amplitude_ratio": 1.0237196199603653,
+          "in_phase": 1.0234675604145915,
+          "phase_radians": -0.022191413735933536,
+          "quadrature": -0.02271592108630382,
+          "relative_residual_rms": 2.0046136112356217
+        },
+        "velocity": {
+          "amplitude_ratio": 0.7259682206460897,
+          "in_phase": 0.725794130099298,
+          "phase_radians": 0.021900421164744013,
+          "quadrature": 0.015897738878618554,
+          "relative_residual_rms": 0.06577158676121315
+        }
+      },
+      "final_magnetic_error_terms": {
+        "amplitude_error": 0.3519210094684494,
+        "amplitude_ratio": 0.6480789905315506,
+        "nonmodal": 0.04634833756144645,
+        "phase_error": 0.01738590819448723,
+        "phase_radians": -0.02159692156286497,
+        "total": 0.3553854739627795
+      },
+      "harmonic_report": {
+        "bytes": 2641,
+        "sha256": "e349e860ca94083e6c64995f357d958330feffac2e85bd349e4a2d95a2e43ceb"
+      },
+      "independent_review_job": "744",
+      "initial_B_L1_over_amplitude": 0.345536857714631,
+      "initial_harmonics": {
+        "magnetic": {
+          "amplitude_ratio": 0.6272505505564708,
+          "in_phase": 0.6272505503942823,
+          "phase_radians": -2.274073133699769e-05,
+          "quadrature": -1.4264136249959162e-05,
+          "relative_residual_rms": 0.07686039691144536
+        },
+        "potential": {
+          "amplitude_ratio": 1.0000000000000002,
+          "in_phase": 1.0000000000000002,
+          "phase_radians": -1.6337856581977683e-20,
+          "quadrature": -1.6337856581977686e-20,
+          "relative_residual_rms": 2.219739705139411e-16
+        },
+        "velocity": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 4.107523122670848e-19,
+          "quadrature": 4.107523122670848e-19,
+          "relative_residual_rms": 4.5575070410693344e-20
+        }
+      },
+      "input_plan": {
+        "bytes": 724,
+        "sha256": "98be4b2f6ab7cc31b8f5d932ca0ba865b9254c1517314211ab8f464d0e0c88dd"
+      },
+      "mode_transfer": {
+        "magnetic": {
+          "amplitude": 1.033205933349284,
+          "phase_radians": -0.021574180831527977
+        },
+        "potential": {
+          "amplitude": 1.023719619960365,
+          "phase_radians": -0.022191413735933536
+        },
+        "velocity": {
+          "amplitude": 0.7259682206460897,
+          "phase_radians": 0.021900421164744013
+        }
+      },
+      "native_job": "643",
+      "origin": {
+        "bytes": 350,
+        "sha256": "35616dc40c2fe4d04e4b2e985de64b4474a079c20d969ddb241976193873955d"
+      },
+      "period": {
+        "bytes": 3102,
+        "sha256": "666d498af7272e325b4ed997ca1b2b4f71a065eef77bdeb6f6ab6798c315109c"
+      },
+      "physical_review": {
+        "bytes": 7068,
+        "sha256": "2511b48bd44c7fe037dae3e6fd634a7679fb68e508c5bf167411b3b065b27bdb"
+      }
+    },
+    "16-rigid-projected": {
+      "amplitude_fraction_of_squared_error": 0.9867711470380129,
+      "case": {
+        "args": [
+          "evolve-compact-cell-averages-projected-initial-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "256"
+        ],
+        "binary": "bad0578b11df901596fda3d34346393fc89b1a46c49256f4822a2684c0100506",
+        "cap_count": 256,
+        "catalog_receipt_sha256": "afa5100ae78238b44f68c555c76f1f0a35d91ea8d189df2a7e77631da7a13c29",
+        "catalog_sha256": "f60e2403dcb1d96c8e6b06e486fdc817050575ce39c787d58c398da55b12f805",
+        "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+        "memory": "16Gi",
+        "mesh": "jitter",
+        "motion": "rigid",
+        "n": 16,
+        "program": "m2c-alfven",
+        "seconds": 14400,
+        "source": "4e6609cfb32e060673f8c1d35ad2b65643634995",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "final_B_L1_over_amplitude": 0.48483100773040083,
+      "final_divergence_rms": {
+        "cell_ls": 0.038546512109179094,
+        "face_limited": 0.09186975926799401,
+        "face_mean": 0.05405844515891845
+      },
+      "final_harmonics": {
+        "magnetic": {
+          "amplitude_ratio": 0.4720529803067055,
+          "in_phase": 0.47073726028825214,
+          "phase_radians": -0.07467965309833328,
+          "quadrature": -0.03521999421852938,
+          "relative_residual_rms": 0.03324521735598646
+        },
+        "potential": {
+          "amplitude_ratio": 0.7475864232988079,
+          "in_phase": 0.7450810906543336,
+          "phase_radians": -0.08189141082739052,
+          "quadrature": -0.0611525032198452,
+          "relative_residual_rms": 1.6639792215404376
+        },
+        "velocity": {
+          "amplitude_ratio": 0.4726424049861138,
+          "in_phase": 0.4717368056649151,
+          "phase_radians": -0.06191360159535294,
+          "quadrature": -0.029244301532430805,
+          "relative_residual_rms": 0.04142626213721069
+        }
+      },
+      "final_magnetic_error_terms": {
+        "amplitude_error": 0.5279470196932945,
+        "amplitude_ratio": 0.4720529803067055,
+        "nonmodal": 0.03324521735598646,
+        "phase_error": 0.05129756365468749,
+        "phase_radians": -0.07467965309833328,
+        "total": 0.5314741198938904
+      },
+      "harmonic_report": {
+        "bytes": 2627,
+        "sha256": "bd201f66f02e21bbaf845f754f95c13195ce220d1f65f8f46cbeda5dc36568ad"
+      },
+      "independent_review_job": "747",
+      "initial_B_L1_over_amplitude": 0.01908874724310591,
+      "initial_harmonics": {
+        "magnetic": {
+          "amplitude_ratio": 0.9992840672200469,
+          "in_phase": 0.999284067198086,
+          "phase_radians": -6.629724292295774e-06,
+          "quadrature": -6.624977855304336e-06,
+          "relative_residual_rms": 0.02269554462785833
+        },
+        "potential": {
+          "amplitude_ratio": 1.5837177283410624,
+          "in_phase": 1.5837177216952758,
+          "phase_radians": -9.16113554331923e-05,
+          "quadrature": -0.0001450865275139578,
+          "relative_residual_rms": 3.758515557313018
+        },
+        "velocity": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 4.107523122670848e-19,
+          "quadrature": 4.107523122670848e-19,
+          "relative_residual_rms": 4.5575070410693344e-20
+        }
+      },
+      "input_plan": {
+        "bytes": 726,
+        "sha256": "84f7cd1a9d1bb5a0cc33fe4f1d00d045eb6479a684e8cc866e1fba47f5bc8ec8"
+      },
+      "mode_transfer": {
+        "magnetic": {
+          "amplitude": 0.4723911806378849,
+          "phase_radians": -0.07467302337404098
+        },
+        "potential": {
+          "amplitude": 0.4720452451346248,
+          "phase_radians": -0.08179979947195731
+        },
+        "velocity": {
+          "amplitude": 0.4726424049861138,
+          "phase_radians": -0.06191360159535293
+        }
+      },
+      "native_job": "652",
+      "origin": {
+        "bytes": 350,
+        "sha256": "c266a00988edadeb7bf65ba7041779ad2f358ff5e4c01f60d9388db5dd16078a"
+      },
+      "period": {
+        "bytes": 3120,
+        "sha256": "66f3ffb4e40264b0f2d3a74ecb302a9dbd213d1b9ef00170b957473d2bc19d91"
+      },
+      "physical_review": {
+        "bytes": 7074,
+        "sha256": "a3c3ba498a67ebf62af1cac5cb86fb554e8d95e2f663129030d3b727b3dd4dc6"
+      }
+    },
+    "16-rigid-sampled": {
+      "amplitude_fraction_of_squared_error": 0.9895350483142262,
+      "case": {
+        "args": [
+          "evolve-compact-cell-averages-mesh-scaled-residual-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "256"
+        ],
+        "binary": "bad0578b11df901596fda3d34346393fc89b1a46c49256f4822a2684c0100506",
+        "cap_count": 256,
+        "catalog_receipt_sha256": "afa5100ae78238b44f68c555c76f1f0a35d91ea8d189df2a7e77631da7a13c29",
+        "catalog_sha256": "f60e2403dcb1d96c8e6b06e486fdc817050575ce39c787d58c398da55b12f805",
+        "face_reconstruction": "compact-cell-averages-mesh-scaled-residual-v1",
+        "memory": "16Gi",
+        "mesh": "jitter",
+        "motion": "rigid",
+        "n": 16,
+        "program": "m2c-alfven",
+        "seconds": 14400,
+        "source": "4e6609cfb32e060673f8c1d35ad2b65643634995",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "final_B_L1_over_amplitude": 0.6056508783216044,
+      "final_divergence_rms": {
+        "cell_ls": 0.028457053644014914,
+        "face_limited": 0.0657912416050287,
+        "face_mean": 0.039366928230170635
+      },
+      "final_harmonics": {
+        "magnetic": {
+          "amplitude_ratio": 0.33985201424657363,
+          "in_phase": 0.3378891722142484,
+          "phase_radians": -0.10752810576103523,
+          "quadrature": -0.03647326264297282,
+          "relative_residual_rms": 0.026136646915899096
+        },
+        "potential": {
+          "amplitude_ratio": 0.5383129726683293,
+          "in_phase": 0.5347550419943266,
+          "phase_radians": -0.11503653941353158,
+          "quadrature": -0.06178917060990107,
+          "relative_residual_rms": 1.2768087671920612
+        },
+        "velocity": {
+          "amplitude_ratio": 0.43007190196567546,
+          "in_phase": 0.42981074267315045,
+          "phase_radians": -0.034851316183327964,
+          "quadrature": -0.014985537799105105,
+          "relative_residual_rms": 0.03222058842604864
+        }
+      },
+      "final_magnetic_error_terms": {
+        "amplitude_error": 0.6601479857534264,
+        "amplitude_ratio": 0.33985201424657363,
+        "nonmodal": 0.026136646915899096,
+        "phase_error": 0.06265527962311294,
+        "phase_radians": -0.10752810576103523,
+        "total": 0.6636295438503043
+      },
+      "harmonic_report": {
+        "bytes": 2647,
+        "sha256": "fc47544bb1663d564a3af3a5a9c5d3a9cf19fd34167f90cf6b2712a17283b18c"
+      },
+      "independent_review_job": "746",
+      "initial_B_L1_over_amplitude": 0.345536857714631,
+      "initial_harmonics": {
+        "magnetic": {
+          "amplitude_ratio": 0.6272505505564708,
+          "in_phase": 0.6272505503942823,
+          "phase_radians": -2.274073133699769e-05,
+          "quadrature": -1.4264136249959162e-05,
+          "relative_residual_rms": 0.07686039691144536
+        },
+        "potential": {
+          "amplitude_ratio": 1.0000000000000002,
+          "in_phase": 1.0000000000000002,
+          "phase_radians": -1.6337856581977683e-20,
+          "quadrature": -1.6337856581977686e-20,
+          "relative_residual_rms": 2.219739705139411e-16
+        },
+        "velocity": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 4.107523122670848e-19,
+          "quadrature": 4.107523122670848e-19,
+          "relative_residual_rms": 4.5575070410693344e-20
+        }
+      },
+      "input_plan": {
+        "bytes": 724,
+        "sha256": "e4b73c5314f7b22db9cb250b4840143590b66781017ba41884131a68655e98d8"
+      },
+      "mode_transfer": {
+        "magnetic": {
+          "amplitude": 0.5418122215198871,
+          "phase_radians": -0.10750536502969824
+        },
+        "potential": {
+          "amplitude": 0.5383129726683291,
+          "phase_radians": -0.11503653941353158
+        },
+        "velocity": {
+          "amplitude": 0.4300719019656754,
+          "phase_radians": -0.034851316183327964
+        }
+      },
+      "native_job": "651",
+      "origin": {
+        "bytes": 350,
+        "sha256": "4f2975af0b31f66448b32f1590aa50a219b95c68244bbd44620ba61eb5d87fbf"
+      },
+      "period": {
+        "bytes": 3120,
+        "sha256": "de294dddb2b5a028105cb6d64bd951ec0342213a4c711617a61c841b508b29b7"
+      },
+      "physical_review": {
+        "bytes": 7086,
+        "sha256": "9d15308fe47aa163e267d29c80ee9225826e088564e5117aad6431a48f9a299e"
+      }
+    },
+    "8-fixed-projected": {
+      "amplitude_fraction_of_squared_error": 0.9779711049727978,
+      "case": {
+        "args": [
+          "evolve-compact-cell-averages-projected-initial-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128"
+        ],
+        "binary": "bad0578b11df901596fda3d34346393fc89b1a46c49256f4822a2684c0100506",
+        "cap_count": 128,
+        "catalog_receipt_sha256": "887da196ce3bafaf0de3333f843deb38d39693b0cb43e4316fc7d2fbbe7af09b",
+        "catalog_sha256": "77290e26248cafbef2f0a670401f44debf5dd32b422b22ca64bb778b272de274",
+        "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+        "memory": "16Gi",
+        "mesh": "jitter",
+        "motion": "fixed",
+        "n": 8,
+        "program": "m2c-alfven",
+        "seconds": 14400,
+        "source": "4e6609cfb32e060673f8c1d35ad2b65643634995",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "final_B_L1_over_amplitude": 0.41812727002155925,
+      "final_divergence_rms": {
+        "cell_ls": 0.05220618696902263,
+        "face_limited": 0.06740373714333817,
+        "face_mean": 0.05994132403101004
+      },
+      "final_harmonics": {
+        "magnetic": {
+          "amplitude_ratio": 0.39613941972215555,
+          "in_phase": 0.39582179180424454,
+          "phase_radians": -0.040047860903542176,
+          "quadrature": -0.015860296046524135,
+          "relative_residual_rms": 0.08705439171175071
+        },
+        "potential": {
+          "amplitude_ratio": 4.274522306913083,
+          "in_phase": -4.259393183371573,
+          "phase_radians": 3.057432549124623,
+          "quadrature": 0.3593197207854243,
+          "relative_residual_rms": 4.957662629384949
+        },
+        "velocity": {
+          "amplitude_ratio": 0.36810302638564507,
+          "in_phase": 0.3673367525256976,
+          "phase_radians": 0.0645353510071408,
+          "quadrature": 0.02373917180832789,
+          "relative_residual_rms": 0.14008085940131978
+        }
+      },
+      "final_magnetic_error_terms": {
+        "amplitude_error": 0.6038605802778445,
+        "amplitude_ratio": 0.39613941972215555,
+        "nonmodal": 0.08705439171175071,
+        "phase_error": 0.025204282092969117,
+        "phase_radians": -0.040047860903542176,
+        "total": 0.6106237166746965
+      },
+      "harmonic_report": {
+        "bytes": 2616,
+        "sha256": "a6f2ce32cf37bb4857c744873bffcfc302fcd4cc5bd825854829260234c14f93"
+      },
+      "independent_review_job": "741",
+      "initial_B_L1_over_amplitude": 0.06059315273281577,
+      "initial_harmonics": {
+        "magnetic": {
+          "amplitude_ratio": 0.9855332287294705,
+          "in_phase": 0.9855332245984778,
+          "phase_radians": 9.156016651451871e-05,
+          "quadrature": 9.023558640198344e-05,
+          "relative_residual_rms": 0.09536459046340724
+        },
+        "potential": {
+          "amplitude_ratio": 10.993703499359542,
+          "in_phase": -10.993461862294625,
+          "phase_radians": 3.1349624699217733,
+          "quadrature": 0.07288973935901925,
+          "relative_residual_rms": 13.360828013736938
+        },
+        "velocity": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 1.6985122479951318e-18,
+          "quadrature": 1.6985122479951318e-18,
+          "relative_residual_rms": 6.493594710772421e-19
+        }
+      },
+      "input_plan": {
+        "bytes": 713,
+        "sha256": "b65441ab18df3edafd16a4925151869506c39da7730edca1545118fba6f0a9c3"
+      },
+      "mode_transfer": {
+        "magnetic": {
+          "amplitude": 0.4019544021187905,
+          "phase_radians": -0.0401394210700567
+        },
+        "potential": {
+          "amplitude": 0.3888154985407876,
+          "phase_radians": -0.07752992079715007
+        },
+        "velocity": {
+          "amplitude": 0.36810302638564507,
+          "phase_radians": 0.0645353510071408
+        }
+      },
+      "native_job": "639",
+      "origin": {
+        "bytes": 350,
+        "sha256": "1b279fc0d5991a15672ec9cbd80463d1d7988da03e05e417e337f2ce00d1e051"
+      },
+      "period": {
+        "bytes": 3093,
+        "sha256": "a430faa59c6dd3f65ffcaf12f1359d201f0eed8977854d552a0302e785481d3a"
+      },
+      "physical_review": {
+        "bytes": 4856,
+        "sha256": "a41ec56f9e62e1692180248800692bc69b4d98543bb8941e5da2ff65240771a7"
+      }
+    },
+    "8-fixed-sampled": {
+      "amplitude_fraction_of_squared_error": 0.9951648421281136,
+      "case": {
+        "args": [
+          "evolve-compact-cell-averages-mesh-scaled-residual-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128"
+        ],
+        "binary": "bad0578b11df901596fda3d34346393fc89b1a46c49256f4822a2684c0100506",
+        "cap_count": 128,
+        "catalog_receipt_sha256": "887da196ce3bafaf0de3333f843deb38d39693b0cb43e4316fc7d2fbbe7af09b",
+        "catalog_sha256": "77290e26248cafbef2f0a670401f44debf5dd32b422b22ca64bb778b272de274",
+        "face_reconstruction": "compact-cell-averages-mesh-scaled-residual-v1",
+        "memory": "16Gi",
+        "mesh": "jitter",
+        "motion": "fixed",
+        "n": 8,
+        "program": "m2c-alfven",
+        "seconds": 14400,
+        "source": "4e6609cfb32e060673f8c1d35ad2b65643634995",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "final_B_L1_over_amplitude": 0.5464970281540756,
+      "final_divergence_rms": {
+        "cell_ls": 0.025022294811468778,
+        "face_limited": 0.03354443326044749,
+        "face_mean": 0.029074444478743827
+      },
+      "final_harmonics": {
+        "magnetic": {
+          "amplitude_ratio": 0.20607118933256757,
+          "in_phase": 0.2059019184690325,
+          "phase_radians": 0.04053472178589295,
+          "quadrature": 0.008350751086627167,
+          "relative_residual_rms": 0.05219173343697329
+        },
+        "potential": {
+          "amplitude_ratio": 2.207416932727035,
+          "in_phase": -2.2074143583863193,
+          "phase_radians": -3.140065418590968,
+          "quadrature": -0.003371243086118727,
+          "relative_residual_rms": 2.4093773593864456
+        },
+        "velocity": {
+          "amplitude_ratio": 0.19237109393458382,
+          "in_phase": 0.19091403182499894,
+          "phase_radians": 0.12315686482847886,
+          "quadrature": 0.023631974820394704,
+          "relative_residual_rms": 0.07744403133940511
+        }
+      },
+      "final_magnetic_error_terms": {
+        "amplitude_error": 0.7939288106674325,
+        "amplitude_ratio": 0.20607118933256757,
+        "nonmodal": 0.05219173343697329,
+        "phase_error": 0.01839950344629298,
+        "phase_radians": 0.04053472178589295,
+        "total": 0.7958551848006207
+      },
+      "harmonic_report": {
+        "bytes": 2639,
+        "sha256": "506ccabf48119d1c1b3fb815064a660da3988285bf3000d2a832721ca2fd9e39"
+      },
+      "independent_review_job": "740",
+      "initial_B_L1_over_amplitude": 0.7463348794147324,
+      "initial_harmonics": {
+        "magnetic": {
+          "amplitude_ratio": 0.08558385453423095,
+          "in_phase": -0.08558381247580364,
+          "phase_radians": -3.1406012611357883,
+          "quadrature": -8.484717367107875e-05,
+          "relative_residual_rms": 0.03808797980782186
+        },
+        "potential": {
+          "amplitude_ratio": 1.0000000000000002,
+          "in_phase": 1.0000000000000002,
+          "phase_radians": -9.815103374160816e-19,
+          "quadrature": -9.815103374160818e-19,
+          "relative_residual_rms": 2.2181635181137244e-16
+        },
+        "velocity": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 1.6985122479951318e-18,
+          "quadrature": 1.6985122479951318e-18,
+          "relative_residual_rms": 6.493594710772421e-19
+        }
+      },
+      "input_plan": {
+        "bytes": 711,
+        "sha256": "48055d99c0905222bcb5512485a09444a34c9ea5c6f0abced90ca65412c5b0c1"
+      },
+      "mode_transfer": {
+        "magnetic": {
+          "amplitude": 2.4078278602203564,
+          "phase_radians": -3.102049324257905
+        },
+        "potential": {
+          "amplitude": 2.2074169327270345,
+          "phase_radians": -3.140065418590968
+        },
+        "velocity": {
+          "amplitude": 0.19237109393458382,
+          "phase_radians": 0.12315686482847886
+        }
+      },
+      "native_job": "640",
+      "origin": {
+        "bytes": 350,
+        "sha256": "aa6878466a07025af8f2c38c050d222aa5cd7ec36d81126389844c83347ca56e"
+      },
+      "period": {
+        "bytes": 3137,
+        "sha256": "9ff8043e12c623b0bbf6e961a74ce16273a839e7685a8bf610cedbda6d7a2570"
+      },
+      "physical_review": {
+        "bytes": 4912,
+        "sha256": "24dd200214f79d50fd489ed6df4eb77024b698ad77b69d6d4f4b97478a8fb6a3"
+      }
+    },
+    "8-rigid-projected": {
+      "amplitude_fraction_of_squared_error": 0.9519445552042495,
+      "case": {
+        "args": [
+          "evolve-compact-cell-averages-projected-initial-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128"
+        ],
+        "binary": "bad0578b11df901596fda3d34346393fc89b1a46c49256f4822a2684c0100506",
+        "cap_count": 128,
+        "catalog_receipt_sha256": "3430f77c3467b9b1110758646c3f663bdd607b72c2adfd11e8231dc5920829d5",
+        "catalog_sha256": "7a916a07e55bb0ed15c0473c299dc97f327ca9d0d5da3aad7df04a0e66c2630e",
+        "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+        "memory": "16Gi",
+        "mesh": "jitter",
+        "motion": "rigid",
+        "n": 8,
+        "program": "m2c-alfven",
+        "seconds": 14400,
+        "source": "4e6609cfb32e060673f8c1d35ad2b65643634995",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "final_B_L1_over_amplitude": 0.6730545491936599,
+      "final_divergence_rms": {
+        "cell_ls": 0.007677144227999881,
+        "face_limited": 0.011970193624759347,
+        "face_mean": 0.008472378837906724
+      },
+      "final_harmonics": {
+        "magnetic": {
+          "amplitude_ratio": 0.044260999058264264,
+          "in_phase": 0.021991813295668166,
+          "phase_radians": -1.0508118958230241,
+          "quadrature": -0.03841088629027119,
+          "relative_residual_rms": 0.03966310467761563
+        },
+        "potential": {
+          "amplitude_ratio": 0.4843229707479093,
+          "in_phase": -0.23845329122168465,
+          "phase_radians": 2.0855765315561645,
+          "quadrature": 0.421555177763987,
+          "relative_residual_rms": 1.5428468812678648
+        },
+        "velocity": {
+          "amplitude_ratio": 0.03947347348816753,
+          "in_phase": 0.02480799138302797,
+          "phase_radians": -0.8912085076686392,
+          "quadrature": -0.030703724086186598,
+          "relative_residual_rms": 0.041765025492217056
+        }
+      },
+      "final_magnetic_error_terms": {
+        "amplitude_error": 0.9557390009417357,
+        "amplitude_ratio": 0.044260999058264264,
+        "nonmodal": 0.03966310467761563,
+        "phase_error": 0.2110411607369335,
+        "phase_radians": -1.0508118958230241,
+        "total": 0.9795655012907339
+      },
+      "harmonic_report": {
+        "bytes": 2624,
+        "sha256": "beee3bcd59c6f6e8615d65581269df9521721eeb16e8436eb9fe8922576c6bda"
+      },
+      "independent_review_job": "743",
+      "initial_B_L1_over_amplitude": 0.06059315273281577,
+      "initial_harmonics": {
+        "magnetic": {
+          "amplitude_ratio": 0.9855332287294705,
+          "in_phase": 0.9855332245984778,
+          "phase_radians": 9.156016651451871e-05,
+          "quadrature": 9.023558640198344e-05,
+          "relative_residual_rms": 0.09536459046340724
+        },
+        "potential": {
+          "amplitude_ratio": 10.993703499359542,
+          "in_phase": -10.993461862294625,
+          "phase_radians": 3.1349624699217733,
+          "quadrature": 0.07288973935901925,
+          "relative_residual_rms": 13.360828013736938
+        },
+        "velocity": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 1.6985122479951318e-18,
+          "quadrature": 1.6985122479951318e-18,
+          "relative_residual_rms": 6.493594710772421e-19
+        }
+      },
+      "input_plan": {
+        "bytes": 713,
+        "sha256": "2ca9deed0903f41cde4386e0571d6a717d35217b89d373f1243bdf148c25f4b3"
+      },
+      "mode_transfer": {
+        "magnetic": {
+          "amplitude": 0.044910712057192284,
+          "phase_radians": -1.0509034559895387
+        },
+        "potential": {
+          "amplitude": 0.044054578220717386,
+          "phase_radians": -1.0493859383656088
+        },
+        "velocity": {
+          "amplitude": 0.03947347348816753,
+          "phase_radians": -0.8912085076686392
+        }
+      },
+      "native_job": "641",
+      "origin": {
+        "bytes": 350,
+        "sha256": "2c0384feb52b4acb2275c52910b6d8943c94a0bb63f27fed9787b13fc161f357"
+      },
+      "period": {
+        "bytes": 3112,
+        "sha256": "827946e53b002e9ee746993cb06b3bc089ea6c0a186fdea84bd9be83b8cb8bf0"
+      },
+      "physical_review": {
+        "bytes": 4875,
+        "sha256": "9278c6996eb4e3926ca2cb8fb844dc222cbcbddc92b2dfe0b8465dc88fe6c0a2"
+      }
+    },
+    "8-rigid-sampled": {
+      "amplitude_fraction_of_squared_error": 0.9830491188495973,
+      "case": {
+        "args": [
+          "evolve-compact-cell-averages-mesh-scaled-residual-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128"
+        ],
+        "binary": "bad0578b11df901596fda3d34346393fc89b1a46c49256f4822a2684c0100506",
+        "cap_count": 128,
+        "catalog_receipt_sha256": "3430f77c3467b9b1110758646c3f663bdd607b72c2adfd11e8231dc5920829d5",
+        "catalog_sha256": "7a916a07e55bb0ed15c0473c299dc97f327ca9d0d5da3aad7df04a0e66c2630e",
+        "face_reconstruction": "compact-cell-averages-mesh-scaled-residual-v1",
+        "memory": "16Gi",
+        "mesh": "jitter",
+        "motion": "rigid",
+        "n": 8,
+        "program": "m2c-alfven",
+        "seconds": 14400,
+        "source": "4e6609cfb32e060673f8c1d35ad2b65643634995",
+        "threads": 4,
+        "wave": "standing"
+      },
+      "final_B_L1_over_amplitude": 0.6788248189096211,
+      "final_divergence_rms": {
+        "cell_ls": 0.0039109154341401215,
+        "face_limited": 0.006028864277934167,
+        "face_mean": 0.004303087659559213
+      },
+      "final_harmonics": {
+        "magnetic": {
+          "amplitude_ratio": 0.020653347121910227,
+          "in_phase": 0.012605120731484265,
+          "phase_radians": -0.9143336761401575,
+          "quadrature": -0.01636067476245473,
+          "relative_residual_rms": 0.021019330394062525
+        },
+        "potential": {
+          "amplitude_ratio": 0.2269835791357397,
+          "in_phase": -0.13775772856572846,
+          "phase_radians": 2.222958351896555,
+          "quadrature": 0.1804005360792525,
+          "relative_residual_rms": 0.7302574046129171
+        },
+        "velocity": {
+          "amplitude_ratio": 0.019102342032043352,
+          "in_phase": 0.011691775460885408,
+          "phase_radians": -0.912133698879492,
+          "quadrature": -0.015106351567516491,
+          "relative_residual_rms": 0.023193985725344656
+        }
+      },
+      "final_magnetic_error_terms": {
+        "amplitude_error": 0.9793466528780898,
+        "amplitude_ratio": 0.020653347121910227,
+        "nonmodal": 0.021019330394062525,
+        "phase_error": 0.12687179663286843,
+        "phase_radians": -0.9143336761401575,
+        "total": 0.987754084544622
+      },
+      "harmonic_report": {
+        "bytes": 2644,
+        "sha256": "855d249263c060e13151e473d6a64817ba4a58602c327b86ddac7d4d1d5092cd"
+      },
+      "independent_review_job": "742",
+      "initial_B_L1_over_amplitude": 0.7463348794147324,
+      "initial_harmonics": {
+        "magnetic": {
+          "amplitude_ratio": 0.08558385453423095,
+          "in_phase": -0.08558381247580364,
+          "phase_radians": -3.1406012611357883,
+          "quadrature": -8.484717367107875e-05,
+          "relative_residual_rms": 0.03808797980782186
+        },
+        "potential": {
+          "amplitude_ratio": 1.0000000000000002,
+          "in_phase": 1.0000000000000002,
+          "phase_radians": -9.815103374160816e-19,
+          "quadrature": -9.815103374160818e-19,
+          "relative_residual_rms": 2.2181635181137244e-16
+        },
+        "velocity": {
+          "amplitude_ratio": 1.0,
+          "in_phase": 1.0,
+          "phase_radians": 1.6985122479951318e-18,
+          "quadrature": 1.6985122479951318e-18,
+          "relative_residual_rms": 6.493594710772421e-19
+        }
+      },
+      "input_plan": {
+        "bytes": 711,
+        "sha256": "be7e75127aadc90606a460ab09fc5d8083762545ee1fb3f670faf11f74b7b6cd"
+      },
+      "mode_transfer": {
+        "magnetic": {
+          "amplitude": 0.24132293683558637,
+          "phase_radians": 2.226267584995631
+        },
+        "potential": {
+          "amplitude": 0.22698357913573966,
+          "phase_radians": 2.222958351896555
+        },
+        "velocity": {
+          "amplitude": 0.019102342032043352,
+          "phase_radians": -0.9121336988794921
+        }
+      },
+      "native_job": "642",
+      "origin": {
+        "bytes": 350,
+        "sha256": "71d9efea6bcd21193412a0b86de2e1199fd577d40d6f0b53700103e2de0e1699"
+      },
+      "period": {
+        "bytes": 3124,
+        "sha256": "d03a484615a781272a8d99160c6e2e2652e27d10d52c43434a5ee0d35915277b"
+      },
+      "physical_review": {
+        "bytes": 4899,
+        "sha256": "e9aa8e0215e619295a5dce53aa083601cb003035a194340aa560c0553905706b"
+      }
+    }
+  },
+  "full_spatial_gate_closed": false,
+  "independent_physical_reviews_passed": true,
+  "schema": "m2c-slurm-standing-wave-harmonics-v1",
+  "source": "f20c9376b77406c4f970d8c38155e1527d7ca80b"
+}

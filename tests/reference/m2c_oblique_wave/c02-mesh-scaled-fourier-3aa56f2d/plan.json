@@ -1,0 +1,38 @@
+{
+  "args": [
+    "calibrate-compact-cell-averages-mesh-scaled-residual-v1",
+    "standing",
+    "catalog.txt",
+    "8",
+    "1024",
+    "16"
+  ],
+  "baseline": {
+    "binary": "c439c352c30f9c4aebc0214d46746309f3eee79409a0e302ac6fd2ea2dc5a986",
+    "projected_seconds": 275432.988123136,
+    "source": "b19fec8c63391db0877afd8eb05305efd4ce92fe",
+    "workflow": "1beddd28-b878-4a3f-a2cf-683a189646a5"
+  },
+  "catalog": {
+    "bytes": 21495836,
+    "sha256": "fbf54e6445e95b2b4b25b12e4923706fb2c10ceae421ac9a7f47c07ff98255ae"
+  },
+  "compiled_sources": {
+    "bytes": 63898,
+    "sha256": "cea218ce83ebf39b42b1b522847ecf071036160ad2d6f833210f4f1461354b6e"
+  },
+  "full_period_seconds": 43200,
+  "memory_mib": 32768,
+  "n8_review": {
+    "bytes": 2966,
+    "sha256": "f132abb8dc3c9041c64761ce0e5582e6b1beab7a3b125344c908f83359960d2e"
+  },
+  "program": {
+    "bytes": 6430600,
+    "sha256": "f327029907173b108f8c49b7955717b1b76cefeb0ad0ba3bd6f841c59f7bdc42"
+  },
+  "schema": "openmhd-c02-mesh-scaled-fourier-calibration-plan-v1",
+  "source": "3aa56f2d821b0a2bed656237b90f38c1c6e2e3f8",
+  "threads": 8,
+  "wall_seconds": 3600
+}

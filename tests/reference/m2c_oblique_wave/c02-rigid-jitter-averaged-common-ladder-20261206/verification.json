@@ -1,0 +1,146 @@
+{
+  "archives": {
+    "coarse-preceding-builds.tar.gz": {
+      "bytes": 2789,
+      "sha256": "c56548bd165919954a7f7f3100de2d51df8cbc4d16d4daffb4483b443d297980"
+    },
+    "coarse-release-and-eight-results.tar.gz": {
+      "bytes": 9408,
+      "sha256": "0b98805880c2834b2b847bc42da205b45622f6e85eca7adf057de044688c5cbd"
+    },
+    "coarse-sources.tar.gz": {
+      "bytes": 30097,
+      "sha256": "f9544026e54ff838f018cb60d0a4752bd4c4ab7c70f2a9b31f5036ae2d81bf61"
+    },
+    "n32-continuation-sources.tar.gz": {
+      "bytes": 11168,
+      "sha256": "a1b9b51f9b41db7688a744123a43be4c0af9e1a3edb509c48d715428ef10b541"
+    },
+    "n32-original-review-failure.tar.gz": {
+      "bytes": 982,
+      "sha256": "73b4873f12978d0090036153ac05baa79e1b4ed4026c44a0b2b65b0a4314a899"
+    },
+    "n32-original-terminal.tar.gz": {
+      "bytes": 3783,
+      "sha256": "1cf8a3dd508d802210bf8160d6eaafadb635af54c52b16eac23ed8d7027ea5da"
+    },
+    "n32-review-repair-release.tar.gz": {
+      "bytes": 1780,
+      "sha256": "87d4867cf5aafbdc62bf1da07877d8b6a589b78d75d37aac8d8c3dee61f15ad8"
+    },
+    "n32-review-repair-sources.tar.gz": {
+      "bytes": 10138,
+      "sha256": "df0e2f0ececfcf302c8d6e67d30ff680229299274c1d78212b675a305bd2efd8"
+    },
+    "n32-seed-and-first-segment.tar.gz": {
+      "bytes": 3454,
+      "sha256": "1d363b97251404b8def2bca323eed64cd3541343d0cbf36843997d359e0380ff"
+    }
+  },
+  "coarse": {
+    "standing-n16": {
+      "independent_review": "1159",
+      "inputs": {
+        "bytes": 560,
+        "sha256": "428bfbb1fd85774f2f16a43f2fae22abe3aa5fd0cd79d509fb36f882024c527f"
+      },
+      "native_job": "1158",
+      "preceding_build": {
+        "bytes": 3209,
+        "sha256": "6e5ce5554246671b72b6fd08b111c7b3fd9f300a918048d91b09d5feb5dc8791"
+      }
+    },
+    "standing-n8": {
+      "absolute_error_delta": 7.771561172376096e-15,
+      "independent_review": "1157",
+      "inputs": {
+        "bytes": 560,
+        "sha256": "3044ba9d410a8f034bd7c4ee5cb7db6e97c6d729202590fbce12dae176725a53"
+      },
+      "native_job": "1156",
+      "period": {
+        "bytes": 3391,
+        "sha256": "24bcedfbd9cad7e4021cfab1590832c3fe9a7ba06deaae7e78d5b88ff0ed901a"
+      },
+      "preceding_build": {
+        "bytes": 3206,
+        "sha256": "192f979c5e5cb113e5a2d3b9657c1d6ab5094a26be98fa4988fc2e24a493202a"
+      },
+      "preceding_build_relative_B_L1": 0.6730545491936605,
+      "relative_B_L1": 0.6730545491936683
+    },
+    "travelling-n16": {
+      "independent_review": "1163",
+      "inputs": {
+        "bytes": 560,
+        "sha256": "a3f8a3ebc519bd590ec679ab5b70926c421dc9129076dc6c301c42e031569bc2"
+      },
+      "native_job": "1162",
+      "preceding_build": {
+        "bytes": 3084,
+        "sha256": "57ca4938c3679fad50fd995ddbcc824d046a3005f6133da71044f54ca1d1fdea"
+      }
+    },
+    "travelling-n8": {
+      "absolute_error_delta": 1.5765166949677223e-14,
+      "independent_review": "1161",
+      "inputs": {
+        "bytes": 560,
+        "sha256": "802d792d6977530786bd2a3adcceebcb4ccc7a3556d43e1ad14ef04478d27ba3"
+      },
+      "native_job": "1160",
+      "period": {
+        "bytes": 3263,
+        "sha256": "084d8f7479ccb479e43ca33b065e46eaa4b91a2f397fd1404acadf48885bd5dd"
+      },
+      "preceding_build": {
+        "bytes": 3111,
+        "sha256": "f2e271fb457c33f3d7ff054df56cf21e58faaff25d569ab3c429c3fd2c2db339"
+      },
+      "preceding_build_relative_B_L1": 0.6942568290278104,
+      "relative_B_L1": 0.6942568290278262
+    }
+  },
+  "common_executable": {
+    "bytes": 6566480,
+    "sha256": "2b7edc30140f760c901dafa601d320fe63e6755b7441b8bf0d8377763281971e"
+  },
+  "common_sources": {
+    "bytes": 96860,
+    "sha256": "63453229800855281183da2993a2e4f49dcd49bd55ef6dc94e32c294b4ba8004"
+  },
+  "complete_spatial_ladder": false,
+  "n32": {
+    "aggregate_budget_seconds": 28800,
+    "estimated_native_seconds": 16482.789689922975,
+    "first_block_steps": 128,
+    "first_job": "1170",
+    "physical_cores": 16,
+    "saved_checkpoint": {
+      "digest": "b9ab3fdf7555504b79c830ba2e13e50bf5ae540c11314e003b3b80f2bfba5077",
+      "finished": false,
+      "first": 2,
+      "last": 4,
+      "parent": "4e20afe738a817c4b6b426187ee11ded1fc61e6b8236331328722ff6d8f23d09",
+      "size": 5243456,
+      "time": 0.0020879784524408156
+    },
+    "seed": "1169"
+  },
+  "original_n32": {
+    "native_endpoint": {
+      "digest": "8f3c87a5e8c212116ce72621f7c01b89debc0b04c74d2d292d152047a19330d8",
+      "finished": true,
+      "first": 452,
+      "last": 513,
+      "parent": "81bb4a0a5cecb04ec783717ff8da074406e8e475b25be7b2a50b8f035aabf4a0",
+      "size": 5243456,
+      "time": 0.2672612419124244
+    },
+    "native_job": "1117",
+    "original_review_failed": "1154",
+    "replay_scientific_evidence_pending": true,
+    "retry": "1155"
+  },
+  "schema": "m2c-c02-rigid-jitter-common-averaged-screen-progress-v1"
+}

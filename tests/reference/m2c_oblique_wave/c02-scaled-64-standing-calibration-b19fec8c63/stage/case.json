@@ -1,0 +1,25 @@
+{
+  "args": [
+    "calibrate-compact-cell-averages-mesh-scaled-residual-v1",
+    "standing",
+    "catalog.txt",
+    "8",
+    "1024",
+    "16"
+  ],
+  "binary": "c439c352c30f9c4aebc0214d46746309f3eee79409a0e302ac6fd2ea2dc5a986",
+  "build": "948b2a09-2dc3-49a9-8135-3e7bbd8e5925",
+  "cap_count": 1024,
+  "catalog_receipt_sha256": "d5c32f9d7d6c1f5bdb98c5e24077526a6273007e2459be92ac5f9b5cb2728082",
+  "catalog_sha256": "fbf54e6445e95b2b4b25b12e4923706fb2c10ceae421ac9a7f47c07ff98255ae",
+  "memory": "32Gi",
+  "mesh": "regular",
+  "motion": "fixed",
+  "n": 64,
+  "program": "m2c-alfven",
+  "runner": "2b01e7258f5ed2b49d20bd062458dbe8f5c6b8e0be908d73f72e488e6a281d8e",
+  "seconds": 3600,
+  "source": "b19fec8c63391db0877afd8eb05305efd4ce92fe",
+  "threads": 8,
+  "wave": "standing"
+}

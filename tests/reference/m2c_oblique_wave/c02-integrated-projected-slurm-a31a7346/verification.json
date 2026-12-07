@@ -1,0 +1,511 @@
+{
+  "artifact_archives": {
+    "native-controls-verified.tar.gz": {
+      "bytes": 3932,
+      "sha256": "1eb7830876f3aa861766338dff1ba9ef917f3b3432d569d9d75aad9c77470ac3"
+    },
+    "period-verified.tar.gz": {
+      "bytes": 1687789,
+      "sha256": "0628238935370318b943cdd03d4c5d5f4569a061d77974c53c54aa492656bc9c"
+    },
+    "preflight-verified.tar.gz": {
+      "bytes": 5634,
+      "sha256": "86f2baf713a8cc61388632903ef88d2ffca12a6eaf2e5472850026fb4cd3cb86"
+    }
+  },
+  "b01_travelling_continuation": {
+    "observed_state": "all three running after retargeting the pending allocations",
+    "pair_checks_passed": 2,
+    "readback_archive": {
+      "bytes": 3907,
+      "sha256": "3ca318af9179541c52db191485954dde620a29b19c380e62bed530239eec747d"
+    },
+    "released_jobs": {
+      "travelling-0": "659",
+      "travelling-1": "660",
+      "travelling-2": "661"
+    },
+    "reviewed_end": 0.006263935357322447,
+    "reviewed_window": 3,
+    "scaled_mean_differences": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "fixed_jittered_8_standing_projected_full_period": {
+    "assembled": {
+      "accepted_steps": 128,
+      "bytes": 6592157,
+      "counts": {
+        "CELL": 1024,
+        "END_SNAPSHOT": 2,
+        "FACE_RECONSTRUCTION": 128,
+        "POLYGON": 16252,
+        "SNAPSHOT": 2,
+        "STAGE": 256,
+        "m2c-oblique-alfven-compact-cell-averages-projected-initial-v1": 1
+      },
+      "final_checkpoint": "d91899291443b47825cbf591eb02b6fbdf50299565a03b5e3fd05af423c97067",
+      "final_time": 0.2672612419124244,
+      "part_count": 2,
+      "segments": [
+        {
+          "counts": {
+            "CELL": 512,
+            "END_SNAPSHOT": 1,
+            "FACE_RECONSTRUCTION": 64,
+            "POLYGON": 8126,
+            "SNAPSHOT": 1,
+            "STAGE": 128,
+            "m2c-oblique-alfven-compact-cell-averages-projected-initial-v1": 1
+          },
+          "digest": "6a9ae876902e0ac9c00cf51f3099224c0e622b9b755ee717be2186c873d61cb4",
+          "finished": false,
+          "first": 0,
+          "last": 64,
+          "parent": "-",
+          "size": 82480,
+          "stdout_bytes": 3296177,
+          "stdout_sha256": "91e7e055b205da6249f967db508b0b91670f58a165d657b3a3e2144678f53fd2",
+          "time": 0.13363062095621214
+        },
+        {
+          "counts": {
+            "CELL": 512,
+            "END_SNAPSHOT": 1,
+            "FACE_RECONSTRUCTION": 64,
+            "POLYGON": 8126,
+            "SNAPSHOT": 1,
+            "STAGE": 128
+          },
+          "digest": "d91899291443b47825cbf591eb02b6fbdf50299565a03b5e3fd05af423c97067",
+          "finished": true,
+          "first": 64,
+          "last": 128,
+          "parent": "6a9ae876902e0ac9c00cf51f3099224c0e622b9b755ee717be2186c873d61cb4",
+          "size": 82480,
+          "stdout_bytes": 3295980,
+          "stdout_sha256": "7e9d3575cd4be67bae649000db7aaa7fd98c8838cb7b6f0979adb246284e3ab8",
+          "time": 0.2672612419124244
+        }
+      ],
+      "sha256": "df6823c96c05a3732f85db97717b6bdc0fd721afd9d15dee3909d040c554e21d"
+    },
+    "case": {
+      "args": [
+        "evolve-compact-cell-averages-projected-initial-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "128"
+      ],
+      "binary": "ebacc721f4a69efd82dea52988d9b3eb09117b068d9c11744206ad3d0cd7f434",
+      "cap_count": 128,
+      "catalog_receipt_sha256": "887da196ce3bafaf0de3333f843deb38d39693b0cb43e4316fc7d2fbbe7af09b",
+      "catalog_sha256": "77290e26248cafbef2f0a670401f44debf5dd32b422b22ca64bb778b272de274",
+      "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+      "memory": "16Gi",
+      "mesh": "jitter",
+      "motion": "fixed",
+      "n": 8,
+      "program": "m2c-alfven",
+      "seconds": 14400,
+      "source": "a31a7346d6e36a3a6e82f075933798f5eea87c6c",
+      "threads": 4,
+      "wave": "standing"
+    },
+    "exact_prior_trace": true,
+    "native": {
+      "counts": {
+        "CELL": 1024,
+        "END_SNAPSHOT": 2,
+        "FACE_RECONSTRUCTION": 128,
+        "POLYGON": 16252,
+        "SNAPSHOT": 2,
+        "STAGE": 256,
+        "m2c-oblique-alfven-compact-cell-averages-projected-initial-v1": 1
+      },
+      "native_stdout_bytes": 6592157,
+      "stdout_sha256": "df6823c96c05a3732f85db97717b6bdc0fd721afd9d15dee3909d040c554e21d"
+    },
+    "origins": [
+      {
+        "args": [
+          "evolve-projected-initial-segment-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128",
+          "64",
+          "checkpoint.bin"
+        ],
+        "artifacts": {
+          "checkpoint.bin": {
+            "bytes": 82480,
+            "sha256": "6a9ae876902e0ac9c00cf51f3099224c0e622b9b755ee717be2186c873d61cb4"
+          },
+          "stderr.txt": {
+            "bytes": 109,
+            "sha256": "67b651b63525c753ac455e3e41254546e5c6258d3f0f62cdedcdd0cbb9980577"
+          },
+          "stdout.raw": {
+            "bytes": 3296177,
+            "sha256": "91e7e055b205da6249f967db508b0b91670f58a165d657b3a3e2144678f53fd2"
+          }
+        },
+        "case": {
+          "args": [
+            "evolve-compact-cell-averages-projected-initial-v1",
+            "standing",
+            "catalog.txt",
+            "4",
+            "128"
+          ],
+          "binary": "ebacc721f4a69efd82dea52988d9b3eb09117b068d9c11744206ad3d0cd7f434",
+          "cap_count": 128,
+          "catalog_receipt_sha256": "887da196ce3bafaf0de3333f843deb38d39693b0cb43e4316fc7d2fbbe7af09b",
+          "catalog_sha256": "77290e26248cafbef2f0a670401f44debf5dd32b422b22ca64bb778b272de274",
+          "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+          "memory": "16Gi",
+          "mesh": "jitter",
+          "motion": "fixed",
+          "n": 8,
+          "program": "m2c-alfven",
+          "seconds": 14400,
+          "source": "a31a7346d6e36a3a6e82f075933798f5eea87c6c",
+          "threads": 4,
+          "wave": "standing"
+        },
+        "receipt": {
+          "digest": "6a9ae876902e0ac9c00cf51f3099224c0e622b9b755ee717be2186c873d61cb4",
+          "finished": false,
+          "first": 0,
+          "last": 64,
+          "parent": "-",
+          "size": 82480,
+          "time": 0.13363062095621214
+        },
+        "request": {
+          "previous": null,
+          "seconds": 480,
+          "steps": 64
+        },
+        "returncode": 0,
+        "seconds": 28.115741796999828,
+        "slurm": {
+          "array_id": "662",
+          "job_id": "662",
+          "task": 0
+        }
+      },
+      {
+        "args": [
+          "resume-projected-initial-segment-v1",
+          "standing",
+          "catalog.txt",
+          "4",
+          "128",
+          "64",
+          "previous.bin",
+          "checkpoint.bin"
+        ],
+        "artifacts": {
+          "checkpoint.bin": {
+            "bytes": 82480,
+            "sha256": "d91899291443b47825cbf591eb02b6fbdf50299565a03b5e3fd05af423c97067"
+          },
+          "stderr.txt": {
+            "bytes": 174,
+            "sha256": "c12c23b3d3fc18719ab534cf38b510bc4f0a348def5c1b4a302f1e57e94e8748"
+          },
+          "stdout.raw": {
+            "bytes": 3295980,
+            "sha256": "7e9d3575cd4be67bae649000db7aaa7fd98c8838cb7b6f0979adb246284e3ab8"
+          }
+        },
+        "case": {
+          "args": [
+            "evolve-compact-cell-averages-projected-initial-v1",
+            "standing",
+            "catalog.txt",
+            "4",
+            "128"
+          ],
+          "binary": "ebacc721f4a69efd82dea52988d9b3eb09117b068d9c11744206ad3d0cd7f434",
+          "cap_count": 128,
+          "catalog_receipt_sha256": "887da196ce3bafaf0de3333f843deb38d39693b0cb43e4316fc7d2fbbe7af09b",
+          "catalog_sha256": "77290e26248cafbef2f0a670401f44debf5dd32b422b22ca64bb778b272de274",
+          "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+          "memory": "16Gi",
+          "mesh": "jitter",
+          "motion": "fixed",
+          "n": 8,
+          "program": "m2c-alfven",
+          "seconds": 14400,
+          "source": "a31a7346d6e36a3a6e82f075933798f5eea87c6c",
+          "threads": 4,
+          "wave": "standing"
+        },
+        "receipt": {
+          "digest": "d91899291443b47825cbf591eb02b6fbdf50299565a03b5e3fd05af423c97067",
+          "finished": true,
+          "first": 64,
+          "last": 128,
+          "parent": "6a9ae876902e0ac9c00cf51f3099224c0e622b9b755ee717be2186c873d61cb4",
+          "size": 82480,
+          "time": 0.2672612419124244
+        },
+        "request": {
+          "previous": {
+            "bytes": 82480,
+            "sha256": "6a9ae876902e0ac9c00cf51f3099224c0e622b9b755ee717be2186c873d61cb4",
+            "slurm": {
+              "array_id": "662",
+              "job_id": "662",
+              "task": 0
+            },
+            "step": 64
+          },
+          "seconds": 480,
+          "steps": 64
+        },
+        "returncode": 0,
+        "seconds": 28.817956930000037,
+        "slurm": {
+          "array_id": "663",
+          "job_id": "663",
+          "task": 0
+        }
+      }
+    ],
+    "physical": {
+      "checks": {
+        "gas_budgets": true,
+        "gcl": true,
+        "mean_field": true,
+        "positive_stages": true,
+        "projection": true,
+        "quadratic_face_coverage": true
+      },
+      "extrema": {
+        "gas_budget": 2.1055953915304704e-15,
+        "gcl": 0.0,
+        "mean_field": 2.4032273299803364e-15,
+        "minimum_density": 0.9699218164837914,
+        "minimum_pressure": 0.09492784907720446,
+        "quadratic_face_fallbacks": 0,
+        "solve_residual": 9.98201207099814e-12
+      },
+      "final": {
+        "A_L1": 0.028823950856725365,
+        "B_L1_over_amplitude": 0.41812727002155925,
+        "cells": 512,
+        "divergence_rms": {
+          "cell_ls": 0.05220618696902263,
+          "face_limited": 0.06740373714333817,
+          "face_mean": 0.05994132403101004
+        },
+        "faces": 4063,
+        "gas": [
+          1.0,
+          0.2672612419124244,
+          0.5345224838248488,
+          0.8017837257372732,
+          1.16
+        ],
+        "gas_budget": 0.0,
+        "minimum_density": 0.9718992281053676,
+        "minimum_pressure": 0.0998020448918946,
+        "scaled_mean_drift": 0.0,
+        "step": 128,
+        "time": 0.2672612419124244,
+        "volume": 1.0,
+        "volume_mean_B": [
+          0.2672612419124244,
+          0.5345224838248488,
+          0.8017837257372732
+        ]
+      },
+      "heun_stages": 256,
+      "initial": {
+        "A_L1": 0.07106742832715768,
+        "B_L1_over_amplitude": 0.06059315273281577,
+        "cells": 512,
+        "divergence_rms": {
+          "cell_ls": 0.13932078339242476,
+          "face_limited": 0.17609193359875525,
+          "face_mean": 0.15895232554179023
+        },
+        "faces": 4063,
+        "gas": [
+          1.0,
+          0.2672612419124244,
+          0.5345224838248488,
+          0.8017837257372732,
+          1.16
+        ],
+        "gas_budget": 0.0,
+        "minimum_density": 1.0,
+        "minimum_pressure": 0.09471906769419278,
+        "scaled_mean_drift": 0.0,
+        "step": 0,
+        "time": 0.0,
+        "volume": 1.0,
+        "volume_mean_B": [
+          0.2672612419124244,
+          0.5345224838248488,
+          0.8017837257372732
+        ]
+      },
+      "passed": true
+    },
+    "previous_full_period": {
+      "job": "639",
+      "stdout_sha256": "df6823c96c05a3732f85db97717b6bdc0fd721afd9d15dee3909d040c554e21d"
+    },
+    "slurm": {
+      "array_id": "664",
+      "job_id": "664",
+      "task": 0
+    }
+  },
+  "integration_parents": [
+    "59f34b9a",
+    "5a06e15c"
+  ],
+  "native_coupled_controls": {
+    "discovery_output": {
+      "bytes": 7540,
+      "sha256": "15e822d276f4edaf6989460887f783144f1846034cb466dee8f092a98cb591cf"
+    },
+    "job": "658",
+    "target": "m2c_coupled",
+    "test_output": {
+      "bytes": 8185,
+      "sha256": "b1b20c25875cdad4d8ca8bd3cbfdd65d624a32539b153534b6ea39bc8dd482e8"
+    },
+    "tests_discovered": 92,
+    "tests_passed": 92
+  },
+  "native_preflight": {
+    "binary_sha256": "ebacc721f4a69efd82dea52988d9b3eb09117b068d9c11744206ad3d0cd7f434",
+    "command_logs": {
+      "build": {
+        "stderr": {
+          "bytes": 2522,
+          "sha256": "a6344d94d6efa7e6ad6d1de44ff1d270f31e1f7e07f4d703270830244ab59b4f"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "clippy": {
+        "stderr": {
+          "bytes": 3020,
+          "sha256": "e91dac32699cb580726a2589965b12f33d8c85e56332c98b39a13855be7ad0d3"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "format": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "native-tests": {
+        "stderr": {
+          "bytes": 414,
+          "sha256": "8cf3b9aebe6976048807142c846142f67ed36a7a296adee395ced66f1869d2ae"
+        },
+        "stdout": {
+          "bytes": 113,
+          "sha256": "df166913f47ff1f04202cae9b31df67ed272d692d99a0023a8117dc3029100dd"
+        }
+      }
+    },
+    "example_test_probe_executed": 0,
+    "format_passed": true,
+    "job": "657",
+    "release_example_built": true,
+    "rustc": "1.85.1",
+    "strict_example_clippy_passed": true
+  },
+  "reviewer_controls": {
+    "earlier_staging_errors": [
+      {
+        "errors": 4,
+        "job": "653",
+        "reason": "Shared coupled-branch comparison module omitted from staged imports"
+      },
+      {
+        "cancelled_native_dependency": "655",
+        "errors": 2,
+        "job": "654",
+        "reason": "Measured checkpoint handoff and compact codec fixtures omitted"
+      }
+    ],
+    "fixture_pins": {
+      "first-end.txt": {
+        "bytes": 146933,
+        "sha256": "2474546128c768944bc36faf9055783234b557499f71c8709e3188e3ddc3e1f3"
+      },
+      "first.bin": {
+        "bytes": 4860,
+        "sha256": "4d92601b6dad1f1ed2934095051c811b3c48c8134d75273128bc7071ee27a37d"
+      },
+      "restart.json": {
+        "bytes": 1569,
+        "sha256": "48078a31b74be498d101346cbf2d22f1370e6290e887d86541ce424513c5c34e"
+      },
+      "sample-native.gz": {
+        "bytes": 1493315,
+        "sha256": "b1acbbff0184d96190f802162d038544db7611f78e02390c2e770e404ef1ebef"
+      },
+      "sample-native.json": {
+        "bytes": 1680,
+        "sha256": "17e05257d66bce69871cf0b4d6884267f85176b5d6cde6749e5ee2a6bbe60c5e"
+      },
+      "sample-origin.json": {
+        "bytes": 449,
+        "sha256": "6ddb718375cd36dc3f3ac8fce5d44aace0b250f247c29de2dd72c27bed28c93a"
+      },
+      "second-start.txt": {
+        "bytes": 146933,
+        "sha256": "2474546128c768944bc36faf9055783234b557499f71c8709e3188e3ddc3e1f3"
+      },
+      "second.bin": {
+        "bytes": 4860,
+        "sha256": "91eb1f5ffca6a43f39703b7de94af2b62d83ebbb5229e4914783bffac73552dc"
+      }
+    },
+    "job": "656",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "stderr": {
+      "bytes": 5046,
+      "sha256": "6fe1d5b9e98150e2584758b136df959afe1557f509d5d0783aa1bd79a74aaaa4"
+    },
+    "stdout": {
+      "bytes": 302,
+      "sha256": "6de6ef4338af37cbb43b614b10fe19a159686d252896e26671b8e6cf6a68ae07"
+    },
+    "tests_passed": 43
+  },
+  "schema": "m2c-c02-integrated-projected-slurm-v1",
+  "scope": "Integrated checkpoint continuation and scoped fixed-wave physical replay",
+  "source": "a31a7346d6e36a3a6e82f075933798f5eea87c6c"
+}

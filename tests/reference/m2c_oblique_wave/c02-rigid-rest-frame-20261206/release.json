@@ -1,0 +1,358 @@
+{
+  "archive": {
+    "bytes": 71860,
+    "name": "verified-release.tar.gz",
+    "results_path": "results/newton_slurm_20261204/c02-rigid-rest-frame-20261206-a02",
+    "sha256": "81dd3c31a085c497387510eb637c55563c5a0a9cb503a5c4988026e0eb919eb0"
+  },
+  "build_job": "748",
+  "comparison_prerequisites": [
+    "749",
+    "750"
+  ],
+  "compiled_source_revision": "80e68c3978ab3298e3083b8f1a4dd986e1abebb9",
+  "endpoint_equivalence_verified": false,
+  "executable": {
+    "bytes": 6563744,
+    "sha256": "ebe62cf3957a3511b8bb7ba5405a37a0352a0fbcb053254ccff261e37b7f570f"
+  },
+  "files": {
+    "c02-rigid-rest-frame-20261206-a02/binary.sha256": {
+      "bytes": 184,
+      "sha256": "5e1d9d3101b02e00bd3646622cce4ab51e863a42f715f1c669ddff5b9055aece"
+    },
+    "c02-rigid-rest-frame-20261206-a02/build.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "c02-rigid-rest-frame-20261206-a02/build.stderr": {
+      "bytes": 2462,
+      "sha256": "c13028abd4a7fc716568eb51cede63c5d63986fae8429c876d322c0a262a7628"
+    },
+    "c02-rigid-rest-frame-20261206-a02/build.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "c02-rigid-rest-frame-20261206-a02/clippy.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "c02-rigid-rest-frame-20261206-a02/clippy.stderr": {
+      "bytes": 2960,
+      "sha256": "9405014f0be3f1d3e7a013870c957ab8636c9c781eef0f60478a09a4f5abb664"
+    },
+    "c02-rigid-rest-frame-20261206-a02/clippy.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "c02-rigid-rest-frame-20261206-a02/discovery.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "c02-rigid-rest-frame-20261206-a02/discovery.stderr": {
+      "bytes": 379,
+      "sha256": "8691ad5d289e0467bbf1f4c7abfc5bf15a07dac751d97d1f093a26a38145aa1b"
+    },
+    "c02-rigid-rest-frame-20261206-a02/discovery.stdout": {
+      "bytes": 7540,
+      "sha256": "15e822d276f4edaf6989460887f783144f1846034cb466dee8f092a98cb591cf"
+    },
+    "c02-rigid-rest-frame-20261206-a02/dispatch.json": {
+      "bytes": 367,
+      "sha256": "5dc42398f94026f9dbbd409023a854eae103a8daff411b513d3f37546bece016"
+    },
+    "c02-rigid-rest-frame-20261206-a02/fixed-input.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "c02-rigid-rest-frame-20261206-a02/fixed-input.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "c02-rigid-rest-frame-20261206-a02/fixed-input.stdout": {
+      "bytes": 57418,
+      "sha256": "77290e26248cafbef2f0a670401f44debf5dd32b422b22ca64bb778b272de274"
+    },
+    "c02-rigid-rest-frame-20261206-a02/format.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "c02-rigid-rest-frame-20261206-a02/format.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "c02-rigid-rest-frame-20261206-a02/format.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "c02-rigid-rest-frame-20261206-a02/frame-rejection.returncode": {
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    "c02-rigid-rest-frame-20261206-a02/frame-rejection.stderr": {
+      "bytes": 68,
+      "sha256": "670bd96ac33b04f1325c92792ceaee9a319084f5211b6f4d05d1a9fd84420fa2"
+    },
+    "c02-rigid-rest-frame-20261206-a02/frame-rejection.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "c02-rigid-rest-frame-20261206-a02/geometry-limits.txt": {
+      "bytes": 45,
+      "sha256": "3d4c7680afb165e02d9c11c30a1c196d896222b8b27c859ae9eb685b80652ca4"
+    },
+    "c02-rigid-rest-frame-20261206-a02/inputs.sha256": {
+      "bytes": 484,
+      "sha256": "814fdf132a922e9c977d5592af14f051281b111a7f4439d117ac7ed1c6373800"
+    },
+    "c02-rigid-rest-frame-20261206-a02/pair-stage.sha256": {
+      "bytes": 421,
+      "sha256": "0b1610a223ab37a45458979ac827319895cc8fd8867e9883678a21f1bdcd6eea"
+    },
+    "c02-rigid-rest-frame-20261206-a02/projection-tests.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "c02-rigid-rest-frame-20261206-a02/projection-tests.stderr": {
+      "bytes": 383,
+      "sha256": "a5a908b76c008f1a797a1bcc27edd7c4b380c65d656def4eb167c3811bafd87f"
+    },
+    "c02-rigid-rest-frame-20261206-a02/projection-tests.stdout": {
+      "bytes": 685,
+      "sha256": "584bdc75343006d16121e9889bafa93aa328b814bb76859e56bcaa7128a31590"
+    },
+    "c02-rigid-rest-frame-20261206-a02/reader-tests.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "c02-rigid-rest-frame-20261206-a02/reader-tests.stderr": {
+      "bytes": 107,
+      "sha256": "b0824f13a79b51f05dec39cca69915faf0e5b0bbf692345acbca76490af25658"
+    },
+    "c02-rigid-rest-frame-20261206-a02/reader-tests.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "c02-rigid-rest-frame-20261206-a02/receipts/openmhd-c02-rigid-rest-build-80e68c39-a02.held.json": {
+      "bytes": 2416,
+      "sha256": "d901fbe79b2a6add0aae37394904319e631f56053415fd976e427bb0b0112447"
+    },
+    "c02-rigid-rest-frame-20261206-a02/receipts/openmhd-c02-rigid-rest-build-80e68c39-a02.intent.json": {
+      "bytes": 844,
+      "sha256": "66756cd4d6587203009259f0e016175a7d5d7aec3df4ba3583005271e539a666"
+    },
+    "c02-rigid-rest-frame-20261206-a02/receipts/openmhd-c02-rigid-rest-build-80e68c39-a02.released.json": {
+      "bytes": 70,
+      "sha256": "e5cb76a551c4588fc7c8f37cb9694f4af4a3ced0cd9a60113562b40747f46e05"
+    },
+    "c02-rigid-rest-frame-20261206-a02/receipts/openmhd-c02-rigid-rest-build-80e68c39-a02.submit.json": {
+      "bytes": 75,
+      "sha256": "8456cdbfe16fd31bc57d0eb0769ab948521589690a914060fb26fbc20a970e62"
+    },
+    "c02-rigid-rest-frame-20261206-a02/receipts/scheduler-build.sbatch": {
+      "bytes": 3921,
+      "sha256": "6ab4b283a86bd8aff4a5a9e761da25a05fad2953eba30bdaf2396d5ac19b73f2"
+    },
+    "c02-rigid-rest-frame-20261206-a02/slurm-748.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "c02-rigid-rest-frame-20261206-a02/slurm-748.out": {
+      "bytes": 637,
+      "sha256": "aa8f73fdd2a13a631d40eb1683cb4addc001eb990b748591e6998a7d55dbc5e9"
+    },
+    "c02-rigid-rest-frame-20261206-a02/source.sha256": {
+      "bytes": 96860,
+      "sha256": "7dd46897e45af7603e6b9db4f2e45dbdb5378da88f327ac96f2a30239e0a7756"
+    },
+    "c02-rigid-rest-frame-20261206-a02/source.txt": {
+      "bytes": 41,
+      "sha256": "78f0b61e102b3c1e128f06853097b40063740e8eb81aa37632891b44ac301dac"
+    },
+    "c02-rigid-rest-frame-20261206-a02/standing8-pair/build-observed.json": {
+      "bytes": 2514,
+      "sha256": "c5b4d57fb973d04cacfac59cd96880475f96faa0bb61e809e2945e3998181da1"
+    },
+    "c02-rigid-rest-frame-20261206-a02/standing8-pair/dispatch.json": {
+      "bytes": 497,
+      "sha256": "2bf2b255b5a35cfeda77bcb7175282ac07f544b5f78ed0c36b065e09f583d1fc"
+    },
+    "c02-rigid-rest-frame-20261206-a02/standing8-pair/lab/case.json": {
+      "bytes": 698,
+      "sha256": "a0b8adcaf746390d362def0d6f53c46c6a2edd5a24af8f919bcf81ea5d0d522e"
+    },
+    "c02-rigid-rest-frame-20261206-a02/standing8-pair/lab/inputs.sha256": {
+      "bytes": 560,
+      "sha256": "3e0a36f48a7255370c33465b62e4bc8bf3b5dea124ad37cb2d317582458ae53f"
+    },
+    "c02-rigid-rest-frame-20261206-a02/standing8-pair/native-plan.sha256": {
+      "bytes": 88,
+      "sha256": "e5f90174a7889da5fdb4624f0ffad9c136fab4461db30434f1663c6e62316cab"
+    },
+    "c02-rigid-rest-frame-20261206-a02/standing8-pair/pair-native-plan.json": {
+      "bytes": 959,
+      "sha256": "a7331e43b64e2ee10724ad5ee153e45b661c3249025d836ada6d48f585696416"
+    },
+    "c02-rigid-rest-frame-20261206-a02/standing8-pair/receipts/openmhd-c02-rigid-rest8-80e68c39-compare.held.json": {
+      "bytes": 2656,
+      "sha256": "41a39ddab89adbea27e8d606828e1724942a892e89fdc86cbbd0c1a65ae0d3c2"
+    },
+    "c02-rigid-rest-frame-20261206-a02/standing8-pair/receipts/openmhd-c02-rigid-rest8-80e68c39-compare.intent.json": {
+      "bytes": 1012,
+      "sha256": "52b70856b91f7aecf49d4b495fe3deb66e98ffbf8c47e39237d1a86996247822"
+    },
+    "c02-rigid-rest-frame-20261206-a02/standing8-pair/receipts/openmhd-c02-rigid-rest8-80e68c39-compare.released.json": {
+      "bytes": 70,
+      "sha256": "3e5a14352dacf82e37442246bd5d5df18bc40d0914372aea4e13d9456bb5a7df"
+    },
+    "c02-rigid-rest-frame-20261206-a02/standing8-pair/receipts/openmhd-c02-rigid-rest8-80e68c39-compare.submit.json": {
+      "bytes": 75,
+      "sha256": "43f366eb579f987a79a8e6bbadff6126529643d300af9da4924f0857c56ee958"
+    },
+    "c02-rigid-rest-frame-20261206-a02/standing8-pair/receipts/openmhd-c02-rigid-rest8-80e68c39-lab.held.json": {
+      "bytes": 2554,
+      "sha256": "24a26f7c2a530467c71b0f6ac678db89978380d2522df793f87355ff332e6275"
+    },
+    "c02-rigid-rest-frame-20261206-a02/standing8-pair/receipts/openmhd-c02-rigid-rest8-80e68c39-lab.intent.json": {
+      "bytes": 989,
+      "sha256": "f0ee71e8e0ba5559e8ca704a50d36b0181ae0ebc2d1f15adf6020a55ec8fea81"
+    },
+    "c02-rigid-rest-frame-20261206-a02/standing8-pair/receipts/openmhd-c02-rigid-rest8-80e68c39-lab.released.json": {
+      "bytes": 70,
+      "sha256": "4e98818dad609990879c735db603632720be10d999949600d661cf57feb5b0c8"
+    },
+    "c02-rigid-rest-frame-20261206-a02/standing8-pair/receipts/openmhd-c02-rigid-rest8-80e68c39-lab.submit.json": {
+      "bytes": 75,
+      "sha256": "9cd420eeee155e042415d6288338a3476ded05325fd9543fd9e02d87af5269c3"
+    },
+    "c02-rigid-rest-frame-20261206-a02/standing8-pair/receipts/openmhd-c02-rigid-rest8-80e68c39-rest.held.json": {
+      "bytes": 2562,
+      "sha256": "ebee08380be83cbb0808affe3f902e395e304e6c1e480bdc69799c3d7034917b"
+    },
+    "c02-rigid-rest-frame-20261206-a02/standing8-pair/receipts/openmhd-c02-rigid-rest8-80e68c39-rest.intent.json": {
+      "bytes": 994,
+      "sha256": "13e0bc1c04278b4374756ca5257ab5a978d2a8a5cbff9f1e0e77067d141f917f"
+    },
+    "c02-rigid-rest-frame-20261206-a02/standing8-pair/receipts/openmhd-c02-rigid-rest8-80e68c39-rest.released.json": {
+      "bytes": 70,
+      "sha256": "3e492732b2e5ded359d1aed35a969c3bfb35e113430a3292f8b4a6f6cc3ca8c7"
+    },
+    "c02-rigid-rest-frame-20261206-a02/standing8-pair/receipts/openmhd-c02-rigid-rest8-80e68c39-rest.submit.json": {
+      "bytes": 75,
+      "sha256": "69fe86958effb195a066e2ca6ea3822567565befffe335d2e83fd00f82188a03"
+    },
+    "c02-rigid-rest-frame-20261206-a02/standing8-pair/rest/case.json": {
+      "bytes": 757,
+      "sha256": "98c7058500ece02e7fbc0447eae3dd70026b5d1cbe3a9a5f166b44d3a344da6e"
+    },
+    "c02-rigid-rest-frame-20261206-a02/standing8-pair/rest/inputs.sha256": {
+      "bytes": 560,
+      "sha256": "8e8e4decbac56498d5827821ec058cedb4fd620acc3a1861228c2d80b6e725fa"
+    },
+    "c02-rigid-rest-frame-20261206-a02/wave-tests.returncode": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "c02-rigid-rest-frame-20261206-a02/wave-tests.stderr": {
+      "bytes": 230,
+      "sha256": "f137c4a23a76e00a288bd91ac02b3b5a137b41f3525f9043415e557cb8db343d"
+    },
+    "c02-rigid-rest-frame-20261206-a02/wave-tests.stdout": {
+      "bytes": 1443,
+      "sha256": "a7a139a2cdd84ac2ee9c6414c0beb30cf160f2ac1b0ad6281bcace2e0d44f40f"
+    },
+    "c02-rigid-rest-frame-20261206/receipts/openmhd-c02-rigid-rest-build-80e68c39.intent.json": {
+      "bytes": 843,
+      "sha256": "936be3b6990f0b744b837c205814943baec9dab477989db5c21144681fe4f606"
+    },
+    "c02-rigid-rest-frame-20261206/receipts/openmhd-c02-rigid-rest-build-80e68c39.submit.json": {
+      "bytes": 140,
+      "sha256": "52ff52a78606f443c482621e59290b68c51efc49d46a2a9abbb16d44d27b6e85"
+    }
+  },
+  "jobs": {
+    "openmhd-c02-rigid-rest8-80e68c39-compare": "751",
+    "openmhd-c02-rigid-rest8-80e68c39-lab": "749",
+    "openmhd-c02-rigid-rest8-80e68c39-rest": "750"
+  },
+  "native_cases": {
+    "laboratory": {
+      "args": [
+        "evolve-compact-cell-averages-projected-initial-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "128"
+      ],
+      "binary": "ebe62cf3957a3511b8bb7ba5405a37a0352a0fbcb053254ccff261e37b7f570f",
+      "cap_count": 128,
+      "catalog_receipt_sha256": "3430f77c3467b9b1110758646c3f663bdd607b72c2adfd11e8231dc5920829d5",
+      "catalog_sha256": "7a916a07e55bb0ed15c0473c299dc97f327ca9d0d5da3aad7df04a0e66c2630e",
+      "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+      "memory": "16Gi",
+      "mesh": "jitter",
+      "motion": "rigid",
+      "n": 8,
+      "program": "m2c-alfven",
+      "seconds": 14400,
+      "source": "80e68c3978ab3298e3083b8f1a4dd986e1abebb9",
+      "threads": 4,
+      "wave": "standing"
+    },
+    "rigid-mesh-rest-v1": {
+      "args": [
+        "--rigid-rest-frame",
+        "evolve-compact-cell-averages-projected-initial-v1",
+        "standing",
+        "catalog.txt",
+        "4",
+        "128"
+      ],
+      "binary": "ebe62cf3957a3511b8bb7ba5405a37a0352a0fbcb053254ccff261e37b7f570f",
+      "cap_count": 128,
+      "catalog_receipt_sha256": "3430f77c3467b9b1110758646c3f663bdd607b72c2adfd11e8231dc5920829d5",
+      "catalog_sha256": "7a916a07e55bb0ed15c0473c299dc97f327ca9d0d5da3aad7df04a0e66c2630e",
+      "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+      "frame": "rigid-mesh-rest-v1",
+      "memory": "16Gi",
+      "mesh": "jitter",
+      "motion": "rigid",
+      "n": 8,
+      "program": "m2c-alfven",
+      "seconds": 14400,
+      "source": "80e68c3978ab3298e3083b8f1a4dd986e1abebb9",
+      "threads": 4,
+      "wave": "standing"
+    }
+  },
+  "native_nodes": {
+    "laboratory": "nnew002",
+    "rigid-mesh-rest-v1": "nnew002"
+  },
+  "previous_rejected_submission": {
+    "job": "",
+    "returncode": 1,
+    "stderr": "sbatch: error: Batch job submission failed: Invalid node name specified\n",
+    "stdout": ""
+  },
+  "schema": "m2c-slurm-rigid-rest-frame-release-v1",
+  "source": "80e68c3978ab3298e3083b8f1a4dd986e1abebb9",
+  "terminal_preflight": {
+    "Rust_wave_controls": 14,
+    "checks": {
+      "build": 0,
+      "clippy": 0,
+      "discovery": 0,
+      "fixed-input": 0,
+      "format": 0,
+      "frame-rejection": 1,
+      "projection-tests": 0,
+      "reader-tests": 0,
+      "wave-tests": 0
+    },
+    "exit_code": "0:0",
+    "node": "nnew001",
+    "run_time": "00:03:25",
+    "state": "COMPLETED"
+  }
+}

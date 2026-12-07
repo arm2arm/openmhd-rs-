@@ -1,0 +1,133 @@
+--- a/crates/mhd-vector-pot/src/moving3/projection.rs
++++ b/crates/mhd-vector-pot/src/moving3/projection.rs
+@@ -15 +15,2 @@
+-    screen_scales: Option<Vec<f64>>,
++    regularizer: Vec<Vec3>,
++    preconditioner_diagonal: Vec<Vec3>,
+@@ -25,0 +27,10 @@
++}
++
++fn preconditioned(value: Vec3, diagonal: Vec3) -> Vec3 {
++    std::array::from_fn(|k| {
++        if diagonal[k] == 0. {
++            0.
++        } else {
++            value[k] / diagonal[k]
++        }
++    })
+@@ -64 +75 @@
+-        if let Some(scales) = &operator.screen_scales {
++        if method == InductionCorrection3::MeshScaledResidual {
+@@ -69 +80 @@
+-                operator.diagonal[0].map(|d| d * scales[0]),
++                operator.regularizer[0],
+@@ -106,26 +117,37 @@
+-        let screen_scales = if method == InductionCorrection3::MeshScaledResidual {
+-            let total: f64 = volumes.iter().sum();
+-            if !total.is_finite() || total <= 0. {
+-                return Err("invalid box volume for mesh-scaled curl screen".into());
+-            }
+-            let scales: Vec<_> = volumes
+-                .iter()
+-                .map(|&volume| (volume / total).cbrt().powi(2))
+-                .collect();
+-            if scales
+-                .iter()
+-                .zip(&volumes)
+-                .zip(&diagonal)
+-                .any(|((&scale, &v), d)| {
+-                    v <= 0.
+-                        || !scale.is_finite()
+-                        || scale <= 0.
+-                        || d.iter().any(|&v| v > 0. && v * scale == 0.)
+-                })
+-            {
+-                return Err("invalid mesh-scaled curl screen".into());
+-            }
+-            Some(scales)
+-        } else {
+-            None
+-        };
++        let (regularizer, preconditioner_diagonal) =
++            if method == InductionCorrection3::MeshScaledResidual {
++                let total: f64 = volumes.iter().sum();
++                if !total.is_finite() || total <= 0. {
++                    return Err("invalid box volume for mesh-scaled curl screen".into());
++                }
++                let scales: Vec<_> = volumes
++                    .iter()
++                    .map(|&volume| (volume / total).cbrt().powi(2))
++                    .collect();
++                if scales
++                    .iter()
++                    .zip(&volumes)
++                    .zip(&diagonal)
++                    .any(|((&scale, &v), d)| {
++                        v <= 0.
++                            || !scale.is_finite()
++                            || scale <= 0.
++                            || d.iter().any(|&v| v > 0. && v * scale == 0.)
++                    })
++                {
++                    return Err("invalid mesh-scaled curl screen".into());
++                }
++                let regularizer: Vec<_> = diagonal
++                    .iter()
++                    .zip(scales)
++                    .map(|(column, scale)| column.map(|value| scale * value))
++                    .collect();
++                let preconditioner = diagonal
++                    .iter()
++                    .zip(&regularizer)
++                    .map(|(&column, &screen)| add(column, screen))
++                    .collect();
++                (regularizer, preconditioner)
++            } else {
++                (diagonal.clone(), diagonal.clone())
++            };
+@@ -143 +165,2 @@
+-            screen_scales,
++            regularizer,
++            preconditioner_diagonal,
+@@ -177,2 +200 @@
+-            let scale = self.screen_scales.as_ref().map_or(1., |scales| scales[i]);
+-            std::array::from_fn(|k| y[k] + (scale * self.diagonal[i][k]) * x[i][k])
++            std::array::from_fn(|k| y[k] + self.regularizer[i][k] * x[i][k])
+@@ -195,5 +217,4 @@
+-        for (i, ((slot, r), &column)) in output.iter_mut().zip(x).zip(&self.diagonal).enumerate() {
+-            let d = self.screen_scales.as_ref().map_or(column, |scales| {
+-                column.map(|value| value + scales[i] * value)
+-            });
+-            *slot = std::array::from_fn(|k| if d[k] == 0. { 0. } else { r[k] / d[k] });
++        for ((slot, &residual), &column) in
++            output.iter_mut().zip(x).zip(&self.preconditioner_diagonal)
++        {
++            *slot = preconditioned(residual, column);
+@@ -289,5 +310,15 @@
+-            for i in 0..x.len() {
+-                x[i] = axpy(x[i], alpha, p[i]);
+-                r[i] = axpy(r[i], -alpha, hp[i]);
+-            }
+-            if inner(&r, &r).sqrt() <= SOLVE_TOLERANCE * norm {
++            // Both sums still visit cells in order. Compute each residual and
++            // preconditioned value while its input state is in cache.
++            let mut next = -0.;
++            let residual_squared = (0..x.len())
++                .map(|i| {
++                    x[i] = axpy(x[i], alpha, p[i]);
++                    let residual = axpy(r[i], -alpha, hp[i]);
++                    let scaled = preconditioned(residual, self.preconditioner_diagonal[i]);
++                    r[i] = residual;
++                    z[i] = scaled;
++                    next += dot(residual, scaled);
++                    dot(residual, residual)
++                })
++                .sum::<f64>();
++            if residual_squared.sqrt() <= SOLVE_TOLERANCE * norm {
+@@ -307,2 +338 @@
+-            self.precondition_into(&r, &mut z);
+-            let next = inner(&r, &z);
++            let beta = next / rz;
+@@ -310 +340 @@
+-                *direction = axpy(v, next / rz, *direction);
++                *direction = axpy(v, beta, *direction);

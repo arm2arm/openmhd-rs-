@@ -1,0 +1,644 @@
+{
+  "archived_cleaning_diagnostics": {
+    "bytes": 12522,
+    "file": "archived-cleaning-temporal.json",
+    "log_log_order_range": [
+      1.9848447011880788,
+      2.0156985633293503
+    ],
+    "minimum_error_to_floor": 62.45972706711926,
+    "sha256": "a0d2648ea37b3a5209fefb9a7e94c60201e63243493607bf1eaeb61d021fcb34"
+  },
+  "execution_backend": "Newton Slurm",
+  "full_gauge_accepted": false,
+  "one_step": {
+    "PeriodicMetric": {
+      "amplitude": 0.2,
+      "cells": 27,
+      "corrector_error": 0.0,
+      "curl_error": 0.0,
+      "curl_signal": 0.000631993721532172,
+      "dt": 0.0009765625,
+      "gradient_signal": 0.007033475818952623,
+      "mean_drift": 5.551115123125783e-17,
+      "omitted_divergence": 1.7544624641985251e-09,
+      "predictor_error": 0.0,
+      "stale_radius": 7.745188040919615e-08,
+      "stale_source": 2.1423628121519656e-07,
+      "volume_change": 0.00011911692271837637,
+      "wrong_stencil": 0.004883817991101371
+    },
+    "Topological": {
+      "amplitude": 0.002,
+      "cells": 27,
+      "corrector_error": 0.0,
+      "curl_error": 0.0,
+      "curl_signal": 0.00010130862775253169,
+      "dt": 0.00390625,
+      "gradient_signal": 0.0008702102516286981,
+      "mean_drift": 5.551115123125783e-17,
+      "omitted_divergence": 8.406355891769912e-09,
+      "predictor_error": 0.0,
+      "stale_radius": 1.2324237870248861e-08,
+      "stale_source": 2.5803056397273594e-08,
+      "volume_change": 0.00047786449977138545,
+      "wrong_stencil": 0.00010729896435798591
+    }
+  },
+  "original_failed_attempts": [
+    {
+      "archive": {
+        "bytes": 48066,
+        "sha256": "a8041a55a676cb5a8d3fb5b96811558c2cc4e7a4c2fcc6429840edfe947b8dff"
+      },
+      "artifacts": {
+        "cargo.txt": {
+          "bytes": 36,
+          "sha256": "c8cd2e547fb0745a8738926a5c1318d17af1507f07b382d13dc704cc38684566"
+        },
+        "clippy.returncode": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "clippy.stderr": {
+          "bytes": 2990,
+          "sha256": "2176386c34d1078f7daaf682124b63a48612c0dcc242a6a26a7443fb7d7f6bc9"
+        },
+        "clippy.stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "dispatch.json": {
+          "bytes": 324,
+          "sha256": "62a59b8aea9153408b73e3eb04f57db40ac8da195b81635d66b1b25bc909653f"
+        },
+        "format-source.returncode": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "format-source.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "format-source.stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "format.returncode": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "format.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "format.stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "gauge.returncode": {
+          "bytes": 4,
+          "sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c"
+        },
+        "gauge.stderr": {
+          "bytes": 3102,
+          "sha256": "d380e6e58b99497f9b688468a06540af2843aca3ae79dae0b8275382d7b77872"
+        },
+        "gauge.stdout": {
+          "bytes": 327,
+          "sha256": "b7cf1fb476a0a23801b41beb20ae005b2f46efdb8693686708f376f615b1114f"
+        },
+        "rustc.txt": {
+          "bytes": 196,
+          "sha256": "e569d7e196207e57f20aae13320a6b747b909de88c603c401bdb14ee3eeb121c"
+        },
+        "slurm-849.err": {
+          "bytes": 87,
+          "sha256": "d579f4e5c4974b1879d265e9825392e9fab820041f5f670c66642f7e5915ca5e"
+        },
+        "slurm-849.out": {
+          "bytes": 2893,
+          "sha256": "56a991c4908ae9d0cfc5e1d23ba690376a34b29a9870c20b1755670620945d98"
+        },
+        "source.formatted.sha256": {
+          "bytes": 96992,
+          "sha256": "759babc93ab75881baf9b77eca5873244b8c14cd18625dfdaa81d277d22a366d"
+        },
+        "stage.sha256": {
+          "bytes": 407,
+          "sha256": "fc2e66455678839626d782df5c88e8e839173d83e1d67e86684cfc83b7e89f2a"
+        }
+      },
+      "baseline_build": "801",
+      "command_returncodes": {
+        "clippy": 0,
+        "format": 0,
+        "format-source": 0,
+        "gauge": 101
+      },
+      "formatted_test_sources": {
+        "crates/mhd-vector-pot/tests/m2c_coupled.rs": {
+          "bytes": 5486,
+          "sha256": "4a7361adc80cc2c613df988c6ecf8d82dac4b09fcdc82016f8de9c19791c8a47"
+        },
+        "crates/mhd-vector-pot/tests/m2c_coupled/gauge_transport.rs": {
+          "bytes": 6226,
+          "sha256": "633db9ac89a4c97ede56465f4b96fca4b3f874cf609ee8cecfc5ffd32413877b"
+        }
+      },
+      "observation": "The original audit paired a metric gradient with a topological solver and compared against a recorded magnetic curl.",
+      "original_retained_copy": {
+        "bytes": 47323,
+        "sha256": "450ee6839302f4517dabc373dfbda669b3f0f09c83c8bfb9bed5d2307e617504"
+      },
+      "returncode": 101,
+      "slurm_job_id": 849
+    },
+    {
+      "archive": {
+        "bytes": 48530,
+        "sha256": "b0ab72b6b9ee767da033a539b9adc04137d2659a0f9719158ffe508d86de6b8e"
+      },
+      "artifacts": {
+        "cargo.txt": {
+          "bytes": 36,
+          "sha256": "c8cd2e547fb0745a8738926a5c1318d17af1507f07b382d13dc704cc38684566"
+        },
+        "clippy.returncode": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "clippy.stderr": {
+          "bytes": 3014,
+          "sha256": "083a9cd998627ccfd714a90d9cc1331af98e6d2aa59b94f2e6bef0cd774ae7ef"
+        },
+        "clippy.stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "dispatch.json": {
+          "bytes": 324,
+          "sha256": "5407ce700ba80de6f0c2282fd867ba617401f624a3096df4f37d54ad893ebffb"
+        },
+        "format-source.returncode": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "format-source.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "format-source.stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "format.returncode": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "format.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "format.stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "gauge.returncode": {
+          "bytes": 4,
+          "sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c"
+        },
+        "gauge.stderr": {
+          "bytes": 3106,
+          "sha256": "b0fe741744f1abdfe673a8799b6c30ad96f614ba5c519cc6dc5db0f7d17f9e8d"
+        },
+        "gauge.stdout": {
+          "bytes": 327,
+          "sha256": "3e1ec67431aa5a624888ec4608fd934c599e4cdd7b45df8202bc66cc72c9810c"
+        },
+        "rustc.txt": {
+          "bytes": 196,
+          "sha256": "e569d7e196207e57f20aae13320a6b747b909de88c603c401bdb14ee3eeb121c"
+        },
+        "slurm-850.err": {
+          "bytes": 87,
+          "sha256": "7af85d6e0670149470e3d93b7c4924e09e57eb73b4a41199b61317941ad9425f"
+        },
+        "slurm-850.out": {
+          "bytes": 2938,
+          "sha256": "502b32d45725d2c06f2fc7683ff55835401877194413289323c525caffd35608"
+        },
+        "source.formatted.sha256": {
+          "bytes": 96992,
+          "sha256": "b9f1a29636c8c12c46d7b142c0b93ff5435576f13659656b6b3f118bef916020"
+        },
+        "stage.sha256": {
+          "bytes": 407,
+          "sha256": "d518bf0ab4e37e4571d723cac0a8a3d40dc602777afcf76bc4de91a9a1ac35e2"
+        }
+      },
+      "baseline_build": "801",
+      "command_returncodes": {
+        "clippy": 0,
+        "format": 0,
+        "format-source": 0,
+        "gauge": 101
+      },
+      "formatted_test_sources": {
+        "crates/mhd-vector-pot/tests/m2c_coupled.rs": {
+          "bytes": 5486,
+          "sha256": "4a7361adc80cc2c613df988c6ecf8d82dac4b09fcdc82016f8de9c19791c8a47"
+        },
+        "crates/mhd-vector-pot/tests/m2c_coupled/gauge_transport.rs": {
+          "bytes": 8278,
+          "sha256": "21886e155e8c7d44af879c3ddde1940896d0deaab83050af088c3e275579bef4"
+        }
+      },
+      "observation": "The matched-stencil audit still compared a potential gradient to a magnetic curl. The scalar predictor and corrector comparisons were exactly zero.",
+      "returncode": 101,
+      "slurm_job_id": 850
+    },
+    {
+      "archive": {
+        "bytes": 49026,
+        "sha256": "100325d8aa168cc075e06401c3f202c49e3db4ce5979ff84f610bccc488d4eb2"
+      },
+      "artifacts": {
+        "cargo.txt": {
+          "bytes": 36,
+          "sha256": "c8cd2e547fb0745a8738926a5c1318d17af1507f07b382d13dc704cc38684566"
+        },
+        "clippy.returncode": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "clippy.stderr": {
+          "bytes": 3014,
+          "sha256": "07fa59b6bf43cc20211286f263cec435712028c6aef52c0311a9108ad2f63c21"
+        },
+        "clippy.stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "dispatch.json": {
+          "bytes": 324,
+          "sha256": "822707cd5a5ae057788680eea327866ebb74b7b13fe09a5ca8de6d4ae25bae34"
+        },
+        "format-source.returncode": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "format-source.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "format-source.stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "format.returncode": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "format.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "format.stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "gauge-metric.returncode": {
+          "bytes": 4,
+          "sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c"
+        },
+        "gauge-metric.stderr": {
+          "bytes": 640,
+          "sha256": "bfdd37e0d318800b40d11c9e7439772fe87449c79eeec951538d34cd8d997149"
+        },
+        "gauge-metric.stdout": {
+          "bytes": 297,
+          "sha256": "8470acd6a3d1d48ba16bbcb723febb6a9d93adb777d8e88ea223f1acf88358bf"
+        },
+        "gauge.returncode": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "gauge.stderr": {
+          "bytes": 2693,
+          "sha256": "8e5db650f138f6f7c6b99dde7cc62a575b60a163cd1623e62e9e8f1c8d9b1cce"
+        },
+        "gauge.stdout": {
+          "bytes": 681,
+          "sha256": "0eb772fd83c1c5b9ae68565948bb16afac8e6ab487a9eee2b9f552de1a250017"
+        },
+        "rustc.txt": {
+          "bytes": 196,
+          "sha256": "e569d7e196207e57f20aae13320a6b747b909de88c603c401bdb14ee3eeb121c"
+        },
+        "slurm-851.err": {
+          "bytes": 87,
+          "sha256": "4aec105413e2270b4c4421f7853445a1aff885c282ce7095cb4f48691a00ffa9"
+        },
+        "slurm-851.out": {
+          "bytes": 1178,
+          "sha256": "9946558b539ede9c9c4a22ce6c66934ef0b446aa0496528ccc9d34d56af73d83"
+        },
+        "source.formatted.sha256": {
+          "bytes": 96992,
+          "sha256": "7e45277436fe09e01f0a7460d9d080f93d01ebf927d7ce6db6e5a31a4cb5559d"
+        },
+        "stage.sha256": {
+          "bytes": 407,
+          "sha256": "c0a867626dacce8dcf28cc94954dcdecdcd805f08d202986ebcf28d814d7c625"
+        }
+      },
+      "baseline_build": "801",
+      "command_returncodes": {
+        "clippy": 0,
+        "format": 0,
+        "format-source": 0,
+        "gauge": 0,
+        "gauge-metric": 101
+      },
+      "formatted_test_sources": {
+        "crates/mhd-vector-pot/tests/m2c_coupled.rs": {
+          "bytes": 5486,
+          "sha256": "4a7361adc80cc2c613df988c6ecf8d82dac4b09fcdc82016f8de9c19791c8a47"
+        },
+        "crates/mhd-vector-pot/tests/m2c_coupled/gauge_transport.rs": {
+          "bytes": 9359,
+          "sha256": "499eed122481b11f63585da77747b4455134773d4ef74bfa3a0ef15a5a66dead"
+        }
+      },
+      "observation": "The topological check passed. The metric solver rejected a support change during the longer step, before accepting a new state.",
+      "returncode": 101,
+      "slurm_job_id": 851
+    },
+    {
+      "archive": {
+        "bytes": 49062,
+        "sha256": "f5d6ecba0305cc6fe725fbb9e1bcb87e13001a0c8eaf91ac61ea4510875f3d68"
+      },
+      "artifacts": {
+        "cargo.txt": {
+          "bytes": 36,
+          "sha256": "c8cd2e547fb0745a8738926a5c1318d17af1507f07b382d13dc704cc38684566"
+        },
+        "clippy.returncode": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "clippy.stderr": {
+          "bytes": 3014,
+          "sha256": "f347608ad691418e5e385590d504bab76e80dedc405a2b2caf12b2b39a677b31"
+        },
+        "clippy.stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "dispatch.json": {
+          "bytes": 324,
+          "sha256": "891fabf2da60c3b46890e966dd48beb1b7f8dc704eefc40313c0a91b135c948d"
+        },
+        "format-source.returncode": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "format-source.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "format-source.stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "format.returncode": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "format.stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "format.stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "gauge-metric.returncode": {
+          "bytes": 4,
+          "sha256": "39b8dc3fc8b44765c8e6f1adee04c5b465e555ab791cc42d0d9e810d5b64297c"
+        },
+        "gauge-metric.stderr": {
+          "bytes": 612,
+          "sha256": "139d96f1f9443a6acb36b632d853f25c52e95f19ed813a9f86736e3701d390db"
+        },
+        "gauge-metric.stdout": {
+          "bytes": 297,
+          "sha256": "c957428d8f50f06e445d095423b1263178d8b2ec15565110e388c9cf5b7ae53c"
+        },
+        "gauge.returncode": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "gauge.stderr": {
+          "bytes": 2693,
+          "sha256": "7f0e1c9a3c6c7068dc2f436eb32717aec35900e0fa68374a36367f421ec6f01a"
+        },
+        "gauge.stdout": {
+          "bytes": 681,
+          "sha256": "0eb772fd83c1c5b9ae68565948bb16afac8e6ab487a9eee2b9f552de1a250017"
+        },
+        "rustc.txt": {
+          "bytes": 196,
+          "sha256": "e569d7e196207e57f20aae13320a6b747b909de88c603c401bdb14ee3eeb121c"
+        },
+        "slurm-853.err": {
+          "bytes": 87,
+          "sha256": "015f4e2ba9926805704dd2d7d844a502b219a6a42ffde5ad7b67cda83d879210"
+        },
+        "slurm-853.out": {
+          "bytes": 1150,
+          "sha256": "312b54558d77bc3a56a86cfd1fa030e98abaa4ee2c2e3d193e2a3a52cd92f3f3"
+        },
+        "source.formatted.sha256": {
+          "bytes": 96992,
+          "sha256": "4c82babf8d208e5f343ecec93e87827fb267a9b314573c8bf7f4a4132098cb90"
+        },
+        "stage.sha256": {
+          "bytes": 407,
+          "sha256": "99da035be237a587ef5b9df15f7c2dd9dca7c77d55efb594618778e1f30f82be"
+        }
+      },
+      "baseline_build": "801",
+      "command_returncodes": {
+        "clippy": 0,
+        "format": 0,
+        "format-source": 0,
+        "gauge": 0,
+        "gauge-metric": 101
+      },
+      "formatted_test_sources": {
+        "crates/mhd-vector-pot/tests/m2c_coupled.rs": {
+          "bytes": 5486,
+          "sha256": "4a7361adc80cc2c613df988c6ecf8d82dac4b09fcdc82016f8de9c19791c8a47"
+        },
+        "crates/mhd-vector-pot/tests/m2c_coupled/gauge_transport.rs": {
+          "bytes": 9497,
+          "sha256": "c139bb5e6bcbf1fb8c77ffd73a4e348c4db8ec7eff8968036743aa2ac69caeec"
+        }
+      },
+      "observation": "At the shorter metric step the stage completed, but the original cleaning amplitude did not resolve the preregistered gradient signal. The final control increased this amplitude with tolerances fixed.",
+      "returncode": 101,
+      "slurm_job_id": 853
+    }
+  ],
+  "run": {
+    "archive": {
+      "bytes": 49291,
+      "sha256": "d3341387df533504ffbd1c7389421a4c19ad6f3366e67904f5ff1e13f6dd5038"
+    },
+    "artifacts": {
+      "cargo.txt": {
+        "bytes": 36,
+        "sha256": "c8cd2e547fb0745a8738926a5c1318d17af1507f07b382d13dc704cc38684566"
+      },
+      "clippy.returncode": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "clippy.stderr": {
+        "bytes": 3014,
+        "sha256": "ca11a1d66fbc45e18dfdfe72a3ada1a7e9d217279a47e7d2dc48a40fd462922c"
+      },
+      "clippy.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "constant-gauge.returncode": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "constant-gauge.stderr": {
+        "bytes": 239,
+        "sha256": "7b8b95f3343654eb973981ef3c51bca7ef54783ea6c867929fc0fb6549abfc8e"
+      },
+      "constant-gauge.stdout": {
+        "bytes": 187,
+        "sha256": "9e8a29d3c3913b5398d01bc0089d7ba5b45c8f2e28ecf691f73509ceb30c7ff3"
+      },
+      "dispatch.json": {
+        "bytes": 324,
+        "sha256": "19618f8cdfcd4f2060e1d0644ad421222cab7db77d61e81c321c7f5cc574d8d4"
+      },
+      "format-source.returncode": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "format-source.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "format-source.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "format.returncode": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "format.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "format.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "gauge-metric.returncode": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "gauge-metric.stderr": {
+        "bytes": 239,
+        "sha256": "6a847c4b5376a5d08e64e488ce3dd09b268fdc45ad5d38dc70b7118f6526e3db"
+      },
+      "gauge-metric.stdout": {
+        "bytes": 702,
+        "sha256": "cfe3ffe59d0c98eaa12da9cb9dd79859572192a3906d64aeedc92fba3804656e"
+      },
+      "gauge.returncode": {
+        "bytes": 2,
+        "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      "gauge.stderr": {
+        "bytes": 2693,
+        "sha256": "705aaa48f803fa6dfc87220fb6dcf74ace87dc26a1264ceb66ac7ee11da23aad"
+      },
+      "gauge.stdout": {
+        "bytes": 714,
+        "sha256": "bf815d9bd1df22eb6620bdc000bd8b2fac762d28bd7e50d59e28baf98cd0ef20"
+      },
+      "rustc.txt": {
+        "bytes": 196,
+        "sha256": "e569d7e196207e57f20aae13320a6b747b909de88c603c401bdb14ee3eeb121c"
+      },
+      "slurm-854.err": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "slurm-854.out": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source.formatted.sha256": {
+        "bytes": 96992,
+        "sha256": "77472d8abac1079eaa13a3d33546fe61e1532acff1304e9bfbf1b31c8ee0c926"
+      },
+      "stage.sha256": {
+        "bytes": 407,
+        "sha256": "0515d9e5560985be97ceb6e630c22505cf372a8a8fb17d193effb0befcba204e"
+      },
+      "verified-scheduler.txt": {
+        "bytes": 174,
+        "sha256": "4903866a640237d48a00dc118d579488743711acd0c7e8de0e2174b89973c61a"
+      }
+    },
+    "baseline_build": "801",
+    "command_returncodes": {
+      "clippy": 0,
+      "constant-gauge": 0,
+      "format": 0,
+      "format-source": 0,
+      "gauge": 0,
+      "gauge-metric": 0
+    },
+    "formatted_test_sources": {
+      "crates/mhd-vector-pot/tests/m2c_coupled.rs": {
+        "bytes": 5486,
+        "sha256": "4a7361adc80cc2c613df988c6ecf8d82dac4b09fcdc82016f8de9c19791c8a47"
+      },
+      "crates/mhd-vector-pot/tests/m2c_coupled/gauge_transport.rs": {
+        "bytes": 9859,
+        "sha256": "10f92d6e1b2fb0aed3801b065ad66870ebe3e0aaeaec29b4925b6c5396da76f6"
+      }
+    },
+    "passed_tests": {
+      "constant-gauge": "finite_step_preserves_uniform_gas_and_advances_constant_gauge",
+      "gauge": "gauge_transport::nonconstant_cleaning_uses_both_geometries_and_preserves_mean_field",
+      "gauge-metric": "gauge_transport::nonconstant_cleaning_on_the_periodic_metric_stencil"
+    },
+    "returncode": 0,
+    "scheduler": {
+      "EndTime": "2026-12-06T09:11:31",
+      "MinMemoryNode": "12G",
+      "NumCPUs": "3",
+      "RunTime": "00:02:52",
+      "StartTime": "2026-12-06T09:08:39"
+    },
+    "slurm_job_id": 854
+  },
+  "schema": "m2c-c02-deforming-nonconstant-gauge-control-v1",
+  "scientific_source": "61f817a0197c2823bda5dc604c65c485338e2bd0",
+  "scope": "One prescribed deforming periodic product-mesh step per quadratic stencil, with a shorter step and larger cleaning amplitude for the metric support, and diagnostic-only replay of archived smooth helix data."
+}

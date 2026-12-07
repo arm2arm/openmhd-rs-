@@ -1,0 +1,91 @@
+{
+  "assets": {
+    "fine-calibrations.tar.gz": {
+      "bytes": 3349,
+      "sha256": "c0b226d1ca28dea028e37f58c047ec20f9098d89631cacf88e79abbaf4127c16"
+    },
+    "fine-projection-iterations.txt": {
+      "bytes": 480,
+      "sha256": "76d7fe6b0dab74f18d6672ea756038c941749388d4fe090c40d7694d0ca6dd3c"
+    },
+    "original-travelling-period.json": {
+      "bytes": 3229,
+      "sha256": "4e691691461cd8738562ce088b6644f8ff4cac71b2b635b4bc2e1a97bfc3e3e5"
+    },
+    "original-travelling-physical-review.tar.gz": {
+      "bytes": 4633,
+      "sha256": "2da171eadbe45f7f3dedc547157d0a61fd4a9b2294f40c4739e7063dc798a8f5"
+    }
+  },
+  "fine_step_calibrations": {
+    "standing": {
+      "cap_limited_extrapolation_hours": 133.7193557144893,
+      "initial_seconds": 1076.233026399,
+      "memory_kib": 23986684,
+      "native_job": "1150",
+      "projection_fraction": [
+        0.9357284483698242,
+        0.9371639252265509
+      ],
+      "report": {
+        "bytes": 2955,
+        "sha256": "d8b7d408f524e9e36f5b440db1f12bee84f51f8553acb8b7e4aa5797f1f7d4aa"
+      },
+      "review_job": "1151",
+      "stage_projection_iterations": [
+        1603,
+        1603,
+        1604,
+        1604
+      ],
+      "step_seconds": [
+        477.25844887799997,
+        459.938521943
+      ]
+    },
+    "travelling": {
+      "cap_limited_extrapolation_hours": 109.91300269626085,
+      "initial_seconds": 989.079816789,
+      "memory_kib": 23988520,
+      "native_job": "1152",
+      "projection_fraction": [
+        0.9243663487618831,
+        0.9268726302798755
+      ],
+      "report": {
+        "bytes": 2956,
+        "sha256": "3635556a596bf88eb9645e346b2fdc0842ef54cf6b571d159f3c4e2fa047620a"
+      },
+      "review_job": "1153",
+      "stage_projection_iterations": [
+        1603,
+        1604,
+        1604,
+        1604
+      ],
+      "step_seconds": [
+        391.99512809000004,
+        378.14678389
+      ]
+    }
+  },
+  "full_fine_periods_complete": false,
+  "original_travelling_n32": {
+    "B_L1_over_amplitude": 0.14580807367490403,
+    "accepted_steps": 513,
+    "exporter_failure": "archived reader missing the segmented Slurm provenance branch",
+    "independent_review": "1155",
+    "previous_failed_gzip_review": "1154",
+    "publication_method": "Existing newton-period reader applied to the unchanged independent measurement",
+    "publication_reader": {
+      "identity": {
+        "bytes": 39815,
+        "sha256": "b7b1bd231d51e3a87fb51cdced4b12ca260c3bbf72a19119a7e06a8202e61e14"
+      },
+      "path": "benchmarks/m2/alfven/review_evolution.py",
+      "source": "69f848919e1ad04626b316d7900a92d675fa6ba0"
+    }
+  },
+  "registered_fine_budget_hours": 12,
+  "schema": "m2c-c02-rigid-jittered-fine-measurements-v1"
+}

@@ -1,0 +1,550 @@
+{
+  "allocated_cpu_seconds_per_heun_step": {
+    "12": 1069.354647336,
+    "16": 972.2078372,
+    "24": 1244.329656348
+  },
+  "archive": {
+    "bytes": 22549645,
+    "sha256": "d0054a3f77841569dd5b8fb05b5a3d8b108e918567a5798f6b2019a489ae330d"
+  },
+  "dispatch": {
+    "allocation_cpus": 24,
+    "baseline_workers": 12,
+    "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+    "catalog": {
+      "bytes": 3766618,
+      "sha256": "35e8891c368709477f04d13a3adf1a245b344b0e2cd3401fa0e98f88bd61caf5"
+    },
+    "checkpoint": {
+      "bytes": 5243456,
+      "sha256": "8ce9493694dde69f2693ce98634d05252ea0c98a4ac260668caf9769a27da063"
+    },
+    "checkpoint_job": "769",
+    "historical_checkpoint": {
+      "bytes": 5243456,
+      "sha256": "e29063aa0cbccac70bf0f52779e3235f0af6506d35de292be55fa391704bc42e"
+    },
+    "historical_job": "788",
+    "historical_stdout": {
+      "bytes": 2180,
+      "sha256": "2c3d78e803bd47326cad0640ad274aad565093a07f30184624b2fdf7b63c1eaa"
+    },
+    "job": "869",
+    "minimum_speedup": 1.1,
+    "order": [
+      16,
+      12,
+      24
+    ],
+    "physical_assessment": "two steps from the same restart state",
+    "source": "63e37d09949c5c2dc9911b7e813c93063db74adc"
+  },
+  "median_heun_seconds": {
+    "12": 89.112887278,
+    "16": 60.762989825,
+    "24": 51.8470690145
+  },
+  "raw_stdout_and_checkpoint_byte_match": true,
+  "report": {
+    "baseline_workers": 12,
+    "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+    "checkpoint_job": "769",
+    "faster_proven_layouts": [
+      16,
+      24
+    ],
+    "full_period": false,
+    "historical_job": "788",
+    "job": "869",
+    "minimum_speedup": 1.1,
+    "order": [
+      16,
+      12,
+      24
+    ],
+    "parent": {
+      "digest": "8ce9493694dde69f2693ce98634d05252ea0c98a4ac260668caf9769a27da063",
+      "finished": false,
+      "first": 0,
+      "last": 2,
+      "parent": "-",
+      "size": 5243456,
+      "time": 0.0010439892262204078
+    },
+    "records": {
+      "12": {
+        "arguments": [
+          "--rigid-rest-frame",
+          "--time-stages",
+          "resume-projected-initial-segment-v1",
+          "standing",
+          "catalog.txt",
+          "12",
+          "512",
+          "2",
+          "previous.bin",
+          "checkpoint.bin"
+        ],
+        "checkpoint": {
+          "bytes": 5243456,
+          "sha256": "e29063aa0cbccac70bf0f52779e3235f0af6506d35de292be55fa391704bc42e"
+        },
+        "cpus": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          32,
+          33,
+          34,
+          35
+        ],
+        "extrema": {
+          "gas_budget": 7.993605777301127e-15,
+          "gcl": 0.0,
+          "mean_field": 5.435593087072584e-15,
+          "min_density": 0.9998531278483618,
+          "min_pressure": 0.09966574061950519,
+          "quadratic_face_fallbacks": 0,
+          "solve_residual": 1.011154276625284e-11
+        },
+        "initial_seconds": 85.29946567,
+        "marker": {
+          "digest": "e29063aa0cbccac70bf0f52779e3235f0af6506d35de292be55fa391704bc42e",
+          "finished": false,
+          "first": 2,
+          "last": 4,
+          "parent": "8ce9493694dde69f2693ce98634d05252ea0c98a4ac260668caf9769a27da063",
+          "size": 5243456,
+          "time": 0.0020879784524408156
+        },
+        "median_heun_seconds": 89.112887278,
+        "stdout": {
+          "bytes": 2180,
+          "sha256": "2c3d78e803bd47326cad0640ad274aad565093a07f30184624b2fdf7b63c1eaa"
+        },
+        "steps": [
+          {
+            "geometry": 5.8e-07,
+            "heun": 89.606376456,
+            "operators": 7.9e-08,
+            "path": 0.007057822
+          },
+          {
+            "geometry": 2.9e-07,
+            "heun": 88.6193981,
+            "operators": 6.9e-08,
+            "path": 0.007158876
+          }
+        ],
+        "threads": 12,
+        "wall_seconds": 265.72053782199873
+      },
+      "16": {
+        "arguments": [
+          "--rigid-rest-frame",
+          "--time-stages",
+          "resume-projected-initial-segment-v1",
+          "standing",
+          "catalog.txt",
+          "16",
+          "512",
+          "2",
+          "previous.bin",
+          "checkpoint.bin"
+        ],
+        "checkpoint": {
+          "bytes": 5243456,
+          "sha256": "e29063aa0cbccac70bf0f52779e3235f0af6506d35de292be55fa391704bc42e"
+        },
+        "cpus": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "extrema": {
+          "gas_budget": 7.993605777301127e-15,
+          "gcl": 0.0,
+          "mean_field": 5.435593087072584e-15,
+          "min_density": 0.9998531278483618,
+          "min_pressure": 0.09966574061950519,
+          "quadratic_face_fallbacks": 0,
+          "solve_residual": 1.011154276625284e-11
+        },
+        "initial_seconds": 66.949853541,
+        "marker": {
+          "digest": "e29063aa0cbccac70bf0f52779e3235f0af6506d35de292be55fa391704bc42e",
+          "finished": false,
+          "first": 2,
+          "last": 4,
+          "parent": "8ce9493694dde69f2693ce98634d05252ea0c98a4ac260668caf9769a27da063",
+          "size": 5243456,
+          "time": 0.0020879784524408156
+        },
+        "median_heun_seconds": 60.762989825,
+        "stdout": {
+          "bytes": 2180,
+          "sha256": "2c3d78e803bd47326cad0640ad274aad565093a07f30184624b2fdf7b63c1eaa"
+        },
+        "steps": [
+          {
+            "geometry": 1.1e-07,
+            "heun": 61.044151002,
+            "operators": 7.7e-08,
+            "path": 0.00418917
+          },
+          {
+            "geometry": 1.04e-07,
+            "heun": 60.481828648,
+            "operators": 8e-08,
+            "path": 0.004705375
+          }
+        ],
+        "threads": 16,
+        "wall_seconds": 190.28680199200244
+      },
+      "24": {
+        "arguments": [
+          "--rigid-rest-frame",
+          "--time-stages",
+          "resume-projected-initial-segment-v1",
+          "standing",
+          "catalog.txt",
+          "24",
+          "512",
+          "2",
+          "previous.bin",
+          "checkpoint.bin"
+        ],
+        "checkpoint": {
+          "bytes": 5243456,
+          "sha256": "e29063aa0cbccac70bf0f52779e3235f0af6506d35de292be55fa391704bc42e"
+        },
+        "cpus": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47
+        ],
+        "extrema": {
+          "gas_budget": 7.993605777301127e-15,
+          "gcl": 0.0,
+          "mean_field": 5.435593087072584e-15,
+          "min_density": 0.9998531278483618,
+          "min_pressure": 0.09966574061950519,
+          "quadratic_face_fallbacks": 0,
+          "solve_residual": 1.011154276625284e-11
+        },
+        "initial_seconds": 50.889094023,
+        "marker": {
+          "digest": "e29063aa0cbccac70bf0f52779e3235f0af6506d35de292be55fa391704bc42e",
+          "finished": false,
+          "first": 2,
+          "last": 4,
+          "parent": "8ce9493694dde69f2693ce98634d05252ea0c98a4ac260668caf9769a27da063",
+          "size": 5243456,
+          "time": 0.0020879784524408156
+        },
+        "median_heun_seconds": 51.8470690145,
+        "stdout": {
+          "bytes": 2180,
+          "sha256": "2c3d78e803bd47326cad0640ad274aad565093a07f30184624b2fdf7b63c1eaa"
+        },
+        "steps": [
+          {
+            "geometry": 1.86e-07,
+            "heun": 52.019235582,
+            "operators": 7.7e-08,
+            "path": 0.004094962
+          },
+          {
+            "geometry": 2.76e-07,
+            "heun": 51.674902447,
+            "operators": 7.1e-08,
+            "path": 0.008707822
+          }
+        ],
+        "threads": 24,
+        "wall_seconds": 156.73712768300175
+      }
+    },
+    "relative_heun_speed": {
+      "12": 1.0,
+      "16": 1.466565215678967,
+      "24": 1.718764222777529
+    },
+    "schema": "m2c-c02-rest32-resume-worker-ceiling-v1",
+    "scientific_bytes_identical": true,
+    "source": "63e37d09949c5c2dc9911b7e813c93063db74adc",
+    "topology": [
+      {
+        "core": 26,
+        "cpu": 20,
+        "socket": 0
+      },
+      {
+        "core": 27,
+        "cpu": 21,
+        "socket": 0
+      },
+      {
+        "core": 28,
+        "cpu": 22,
+        "socket": 0
+      },
+      {
+        "core": 29,
+        "cpu": 23,
+        "socket": 0
+      },
+      {
+        "core": 0,
+        "cpu": 24,
+        "socket": 1
+      },
+      {
+        "core": 1,
+        "cpu": 25,
+        "socket": 1
+      },
+      {
+        "core": 2,
+        "cpu": 26,
+        "socket": 1
+      },
+      {
+        "core": 3,
+        "cpu": 27,
+        "socket": 1
+      },
+      {
+        "core": 9,
+        "cpu": 32,
+        "socket": 1
+      },
+      {
+        "core": 10,
+        "cpu": 33,
+        "socket": 1
+      },
+      {
+        "core": 11,
+        "cpu": 34,
+        "socket": 1
+      },
+      {
+        "core": 12,
+        "cpu": 35,
+        "socket": 1
+      },
+      {
+        "core": 13,
+        "cpu": 36,
+        "socket": 1
+      },
+      {
+        "core": 16,
+        "cpu": 37,
+        "socket": 1
+      },
+      {
+        "core": 17,
+        "cpu": 38,
+        "socket": 1
+      },
+      {
+        "core": 18,
+        "cpu": 39,
+        "socket": 1
+      },
+      {
+        "core": 19,
+        "cpu": 40,
+        "socket": 1
+      },
+      {
+        "core": 20,
+        "cpu": 41,
+        "socket": 1
+      },
+      {
+        "core": 21,
+        "cpu": 42,
+        "socket": 1
+      },
+      {
+        "core": 25,
+        "cpu": 43,
+        "socket": 1
+      },
+      {
+        "core": 26,
+        "cpu": 44,
+        "socket": 1
+      },
+      {
+        "core": 27,
+        "cpu": 45,
+        "socket": 1
+      },
+      {
+        "core": 28,
+        "cpu": 46,
+        "socket": 1
+      },
+      {
+        "core": 29,
+        "cpu": 47,
+        "socket": 1
+      }
+    ]
+  },
+  "selected_files": {
+    "dispatch.json": {
+      "bytes": 909,
+      "sha256": "2944d965d31f8019c3ca1e124e8d5dda90669e28aac6099d80a6264d418f5d83"
+    },
+    "receipts/sweep.stored.sbatch": {
+      "bytes": 379,
+      "sha256": "8d81483ad34675b93c12447789845a34f6e28fd75bdc49109326d3ea83898a17"
+    },
+    "slurm-869.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "slurm-869.out": {
+      "bytes": 102,
+      "sha256": "27c8db5f083cd08407b81eda4703d71f00490a12e2c427afaa59700560ec31f5"
+    },
+    "stage.sha256": {
+      "bytes": 323,
+      "sha256": "8aedd27b28eb0628efc30a950baca7d45f96b4e3b6cea9d97127c3763f2d4135"
+    },
+    "threads12/catalog.txt": {
+      "bytes": 3766618,
+      "sha256": "35e8891c368709477f04d13a3adf1a245b344b0e2cd3401fa0e98f88bd61caf5"
+    },
+    "threads12/checkpoint.bin": {
+      "bytes": 5243456,
+      "sha256": "e29063aa0cbccac70bf0f52779e3235f0af6506d35de292be55fa391704bc42e"
+    },
+    "threads12/exit.json": {
+      "bytes": 385,
+      "sha256": "ca797b4b83b0300bdda2df7faf45b7fed7b1801f95f8f59cda54258c2d8169bf"
+    },
+    "threads12/previous.bin": {
+      "bytes": 5243456,
+      "sha256": "8ce9493694dde69f2693ce98634d05252ea0c98a4ac260668caf9769a27da063"
+    },
+    "threads12/stderr.txt": {
+      "bytes": 372,
+      "sha256": "866bb0aa07a9335e3a06b694412816ceecf4e92e610ba6ce871e8723a23fe362"
+    },
+    "threads12/stdout.raw": {
+      "bytes": 2180,
+      "sha256": "2c3d78e803bd47326cad0640ad274aad565093a07f30184624b2fdf7b63c1eaa"
+    },
+    "threads12/verification.json": {
+      "bytes": 1534,
+      "sha256": "c5342d134730da5c53ba4f1207c47d489253b6934f25aec2e43961f8d7c7e142"
+    },
+    "threads16/catalog.txt": {
+      "bytes": 3766618,
+      "sha256": "35e8891c368709477f04d13a3adf1a245b344b0e2cd3401fa0e98f88bd61caf5"
+    },
+    "threads16/checkpoint.bin": {
+      "bytes": 5243456,
+      "sha256": "e29063aa0cbccac70bf0f52779e3235f0af6506d35de292be55fa391704bc42e"
+    },
+    "threads16/exit.json": {
+      "bytes": 417,
+      "sha256": "4f7f28327fd9e37426ff2e488235d986e15712df1d74f63410cd30796818f6f6"
+    },
+    "threads16/previous.bin": {
+      "bytes": 5243456,
+      "sha256": "8ce9493694dde69f2693ce98634d05252ea0c98a4ac260668caf9769a27da063"
+    },
+    "threads16/stderr.txt": {
+      "bytes": 372,
+      "sha256": "6d7b05101d2ccf8d7615aaba9b73602473e7b8ab89a8832126218238b887924a"
+    },
+    "threads16/stdout.raw": {
+      "bytes": 2180,
+      "sha256": "2c3d78e803bd47326cad0640ad274aad565093a07f30184624b2fdf7b63c1eaa"
+    },
+    "threads16/verification.json": {
+      "bytes": 1567,
+      "sha256": "5658333476f192ada9ca8054003d23505ccdbb0c43650f1619d6a6e4044a06c2"
+    },
+    "threads24/catalog.txt": {
+      "bytes": 3766618,
+      "sha256": "35e8891c368709477f04d13a3adf1a245b344b0e2cd3401fa0e98f88bd61caf5"
+    },
+    "threads24/checkpoint.bin": {
+      "bytes": 5243456,
+      "sha256": "e29063aa0cbccac70bf0f52779e3235f0af6506d35de292be55fa391704bc42e"
+    },
+    "threads24/exit.json": {
+      "bytes": 481,
+      "sha256": "edf6b8c8bcfd014f05486ab1fac875fd309dd184e79ff62bd683a517199b4d29"
+    },
+    "threads24/previous.bin": {
+      "bytes": 5243456,
+      "sha256": "8ce9493694dde69f2693ce98634d05252ea0c98a4ac260668caf9769a27da063"
+    },
+    "threads24/stderr.txt": {
+      "bytes": 372,
+      "sha256": "0adf087a01515413edbfe15dccedb14973ca97ac023d01157179686e91197c9a"
+    },
+    "threads24/stdout.raw": {
+      "bytes": 2180,
+      "sha256": "2c3d78e803bd47326cad0640ad274aad565093a07f30184624b2fdf7b63c1eaa"
+    },
+    "threads24/verification.json": {
+      "bytes": 1636,
+      "sha256": "594f3f7da25fafca3e1d0b61a0592edfd6a955d34131441c048a853ae42a2f3b"
+    },
+    "verification.json": {
+      "bytes": 8105,
+      "sha256": "77fce752ebffccfaac6a3a53b42905b319e24b50595cfa14d0b83a223872630d"
+    }
+  }
+}

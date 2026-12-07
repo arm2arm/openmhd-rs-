@@ -1,0 +1,8 @@
+{
+  "inputs": "c8a5e558ba4170890b612fed4f54ac35fa4e1f10c4d15a32317c84bfc3578cd1",
+  "observed_status": "pending",
+  "spec": "a1dbfd4de36d22fae64abef80f2b26d5c2524e5eb10f40fbbc7bbad8bcc2ca2e",
+  "start_acknowledged": true,
+  "uuid": "1beddd28-b878-4a3f-a2cf-683a189646a5",
+  "workflow": "openmhd-c02-mesh-scaled-64-cost-compressed-55269be99df5.1"
+}
