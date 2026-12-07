@@ -1,0 +1,38 @@
+{
+  "schema": "openmhd-c1-box128-block-probe-v1",
+  "source": "e0ba3f3161477b188b336f4862fed4bc9d663cb5",
+  "binary": {
+    "bytes": 1389768,
+    "sha256": "7a407820033d6cc9e557a306ff88f75b33de84ffc5f91c14a14488ee25e9dc09"
+  },
+  "initial": {
+    "job_id": "1271",
+    "movie_snapshot": 14,
+    "particles": 2097152,
+    "box_length": 50.0,
+    "scale_factor": 0.7578582832551989,
+    "raw": {
+      "bytes": 485643625,
+      "sha256": "8df3427eee0f393243d15f73f149a490450fc91940f531414ed09436b05d79b4"
+    }
+  },
+  "scale_factor_end": 0.7587682590713977,
+  "omega_m": 0.308,
+  "hubble_today": 100.0,
+  "gravitational_constant": 43.0187083681447,
+  "mesh": 512,
+  "softening": 0.01,
+  "eta": 0.0025,
+  "maximum_bin": 12,
+  "selections": {
+    "uniform": {"cap": 0.0003125, "steps": 4},
+    "block": {"cap": 0.00125, "steps": 1},
+    "block-half": {"cap": 0.000625, "steps": 2}
+  },
+  "comparison_limits": {
+    "position_rms_over_softening": 0.002078725518853157,
+    "relative_velocity_rms": 0.0005504117359477694
+  },
+  "resources": {"threads": 16, "memory_gib": 32, "minutes": 180},
+  "review_resources": {"threads": 2, "memory_gib": 12, "minutes": 30}
+}
