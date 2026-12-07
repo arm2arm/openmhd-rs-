@@ -488,7 +488,7 @@ the original high-redshift particle state.
 [Job, clock and endpoint identities](../tests/reference/c1_periodic_dark_matter/32ab5c1/acceleration-clock/verification.json) ·
 [Direct adaptive comparison](../tests/reference/c1_periodic_dark_matter/32ab5c1/acceleration-clock/adaptive-pair.json).
 
-## Adaptive block steps for split gravity
+### Adaptive block steps for split gravity
 
 The opt-in Gaussian-split solver assigns a dyadic time bin to each
 particle using the acceleration at the synchronized start of each mesh
@@ -531,8 +531,32 @@ bin log across one and two Rayon threads. Its peak momentum error was
 about 30 times smaller than the single macrostep against the 128-step
 synchronized reference. [Build, controls and CLI evidence](../tests/reference/c1_periodic_dark_matter/adaptive-block-step/verification.json).
 
-The nonlinear box comparison must measure accumulated time error, force
-resolution and cost at fixed spatial parameters before production use.
+#### Short nonlinear box comparison
+
+The Newton comparison started all three runs from the same 262,144-particle
+snapshot at $a=0.5946035575$ and advanced to $a=0.6060090340$. The box
+was $100\,h^{-1}\,\mathrm{Mpc}$ on a $512^3$ Gaussian-split TSC force mesh
+with comoving softening $\epsilon=0.01\,h^{-1}\,\mathrm{Mpc}$. Both adaptive
+runs used $\eta=0.0025$ and a maximum bin of 12. The 61-step run reproduced
+the previously registered fine-clock endpoint byte for byte.
+
+| Clock | Cap in $\Delta\ln a$ | Mesh intervals | Deepest bin used | Position RMS / $\epsilon$ vs. reference | Relative peculiar-velocity RMS vs. reference | Elapsed |
+|---|---:|---:|---:|---:|---:|---:|
+| Shared reference | 0.0003125 | 61 | — | — | — | 804 s |
+| Adaptive | 0.00125 | 16 | 3 | $7.84\times10^{-4}$ | 0.0185% | 288 s |
+| Adaptive, half cap | 0.000625 | 31 | 2 | $6.99\times10^{-4}$ | 0.0164% | 487 s |
+
+Both adaptive runs used multiple bins in every interval. Halving the cap
+reduced both RMS errors and met the registered limits of $2.08\times10^{-3}$
+softening lengths and 0.0550% in relative velocity RMS. The maximum
+periodic displacement difference was about $0.059\epsilon$ for either cap.
+The elapsed times describe concurrent jobs on the same Newton node. The
+full-box power spectrum, halo counts and scaling still require a
+comparison from the high-redshift initial state.
+[Registered limits and measured endpoint comparisons](../tests/reference/c1_periodic_dark_matter/adaptive-block-step-nonlinear/comparison.json) ·
+[Slurm jobs, hashes and retained run records](../tests/reference/c1_periodic_dark_matter/adaptive-block-step-nonlinear/delivery-verification.json).
+
+### Matched-box follow-up for the global clock
 
 The registered Newton follow-up uses the original high-redshift catalogue,
 the three matched scale factors and the original GADGET-4 snapshots. It
