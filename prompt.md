@@ -1379,3 +1379,9 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 
 > why this is in milestone still open:
 > Validate the separately named shared-face cell-average curl for periodic moving MHD. Candidate and gates.
+
+## 2026-12-07
+
+**21:15:00 · Orca (dispatched to Claude Code)**
+
+> Work on M2c to finalize, then report what is left.

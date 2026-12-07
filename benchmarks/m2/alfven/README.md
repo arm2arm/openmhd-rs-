@@ -1340,6 +1340,30 @@ This confirms the faster preconditioner reproduces the measured
 $32^3$ evolution. The finest-grid accuracy and order gates remain open.
 [Averaged-screen period and verified predecessor records](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter32-averaged-full-period-20261207/verification.json).
 
+### Full rigid jittered periods at 64³
+
+Both $64^3$ rigid jittered waves continue from the independently reviewed
+two-step calibrations in jobs 1150 and 1152. The chain reuses their
+averaged-screen executable, case, catalog and step-two checkpoints. Each
+segment resumes the previous checkpoint on 16 cores and rechecks the gas
+budget, mean field, GCL, projection residual, positivity and reconstruction
+fallbacks before it submits the next segment. The last segment submits the
+same independent full-period reviewer used for the $32^3$ chain.
+
+| Wave | Seed job | First segment | Steps per segment | Native time estimate |
+| --- | ---: | ---: | ---: | ---: |
+| Travelling | 1427 | 1428 | 38 | 119.6 h |
+| Standing | 1430 | 1431 | 31 | 146.5 h |
+
+The calibrations exceeded the 12-hour planning envelope, so the native
+budget was revised to 160 hours before launch. The final time, cap
+$T/1024$ and all thresholds are unchanged. The first standing seed (job
+1429) stopped before any native step because it checked the initial header
+with the travelling-wave reference velocity. Its records are archived with
+the corrected launch.
+[Driver, receipts and seed qualifications](../../../tests/reference/m2c_oblique_wave/c02-rigid-jitter64-averaged-period-20261207/release.json) ·
+[Gate status](../../../docs/galaxy/M2C_GATE_STATUS.md#c02-family-matrix)
+
 A harmonic fit on both completed $32^3$ rigid jittered periods found
 99.998% of the analytic amplitude at initialization. At one period,
 attenuation of the fitted mode dominates the volume-weighted field

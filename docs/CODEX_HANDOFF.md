@@ -2,6 +2,20 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## M2c checkpoint (2026-12-07, consolidated C02 branch and gate status)
+
+The C02 branch `arm2arm/m2c-c02-certified-advance` now contains the
+averaged-screen work from `arm2arm/m2c-scaled-screen`, the C03 pilot from
+`arm2arm/m2c-c03-coupled-pilot` and current `main`. The B01 branch
+`arm2arm/m2c-b01-deforming` stays separate because its solver files conflict
+with the C02 branch. Six of the twelve C02 families have passing ladders with
+three different named reconstructions, so C02 has no qualified configuration
+yet. The rigid jittered $64^3$ full periods run on Newton as self-submitting
+segment chains (jobs 1428 and 1431 onward). The B01 deforming controller has
+reached windows 29 and 30. Choosing one C02 configuration and the deforming
+resolution set need owner decisions.
+[Gate status and what is left](galaxy/M2C_GATE_STATUS.md)
+
 ## M2c checkpoint (2026-12-04, scoped C01 qualification)
 
 The registered periodic uniform-state suite passed six smooth trajectories,
