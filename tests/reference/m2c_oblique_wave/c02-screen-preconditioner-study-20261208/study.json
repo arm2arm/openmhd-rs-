@@ -178,5 +178,6 @@
   "Local smoothing cuts iteration counts up to 2.9x at 32^3 (radius 3), but each iteration needs two extra operator applications plus dense patch solves, so it does not beat the production Fourier preconditioner on cost. The earlier block-Jacobi trial (job 821) failed its speed gate for the same reason."
  ],
  "decision": "The jittered fixed reruns do not wait for a new preconditioner. They use the averaged-screen executable of the jittered rigid ladders. A resolution-independent solver needs either a research track (for example a spectral GenEO-type coarse space, or a curl that admits an exact discrete gradient) or a method change; both are owner choices.",
- "gates_changed": false
+ "gates_changed": false,
+ "owner_decision": "8 December 2026 (relayed by the Orca coordinator): option A. Close the item with this study and move engineering to the faster certified event path once the jittered fixed reruns are launched. Do not start a GenEO-type track or change the curl operator."
 }

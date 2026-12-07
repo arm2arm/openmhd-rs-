@@ -1310,7 +1310,8 @@ trial is not cheaper than the production preconditioner. The jittered
 fixed reruns therefore keep the averaged-screen executable. A
 resolution-independent solver needs a research coarse space, such as
 local spectral (GenEO-type) modes, or a curl with an exact discrete
-gradient. The second option changes the method.
+gradient. The second option changes the method. The owner closed the
+item with this study and pursues neither option.
 [Measurements, spectra and decision](../../../tests/reference/m2c_oblique_wave/c02-screen-preconditioner-study-20261208/study.json) ·
 [Rust probe patch](../../../tests/reference/m2c_oblique_wave/c02-screen-preconditioner-study-20261208/probe.patch) ·
 [Analysis scripts](../../../tests/reference/m2c_oblique_wave/c02-screen-preconditioner-study-20261208/analysis/)

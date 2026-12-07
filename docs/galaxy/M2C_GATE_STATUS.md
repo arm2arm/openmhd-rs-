@@ -94,8 +94,11 @@ cap and thresholds are unchanged.
    executable of the passing regular rigid ladders. Item 4 found no
    resolution-independent preconditioner. The jittered fixed families
    therefore use the averaged-screen executable of the jittered rigid
-   ladders. At its measured cost each jittered fixed 64³ period takes about
-   4–6 days.
+   ladders. They were launched on 8 December 2026: 8³ and 16³ as single
+   periods (jobs 1458–1465), and 32³ and 64³ as checkpointed chains on 16
+   workers after an 8³ fixed-frame restart control (job 1466; calibrations
+   1467–1470 start the chains). At its measured cost each jittered fixed 64³
+   period takes about 4–6 days.
 2. **Finish the jittered rigid 64³ periods.** The chains above produce the
    finest-grid verdicts. From the 16³–32³ ratios, the standing wave is projected
    to land near 1.3–1.8% and the travelling wave near 2.1–3.3%. The
@@ -124,7 +127,9 @@ cap and thresholds are unchanged.
    near-kernel of about N³ high-frequency modes differs from the averaged
    operator's kernel. A resolution-independent solver needs a research coarse
    space or a curl with an exact discrete gradient, which would change the
-   method. Both options are owner choices.
+   method. On 8 December 2026 the owner closed this item with the study and
+   moved engineering to the faster certified event path (item 3). Neither
+   option will be pursued.
    [Study](../../tests/reference/m2c_oblique_wave/c02-screen-preconditioner-study-20261208/study.json)
 5. **B01.** Finish the 128 deforming 8³ windows and run the remaining
    fixtures (uniform mean field, rigid prescribed loop, coupled nonsmooth
