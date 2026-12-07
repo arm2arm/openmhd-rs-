@@ -1404,6 +1404,16 @@ runs, and the paired runs used the same projected initial field.
 [Standing review](../../../tests/reference/m2c_oblique_wave/c02-half-jump-window32-20261206/standing.json) ·
 [Travelling review](../../../tests/reference/m2c_oblique_wave/c02-half-jump-window32-20261206/travelling.json)
 
+A separate standing-wave diagnostic reapplied the screened fit on the
+same $32^3$ initial geometry. The first two corrections reproduced the
+original magnetic error. Eight corrections lowered it from 0.3445% to
+0.2490% of the wave amplitude, a 27.72% reduction. The independently
+matched snapshot retained the same 32,768 cells, prescribed gas
+integrals and magnetic mean, and all initial pressures were positive.
+This diagnostic measures the starting field for the next paired
+evolution comparison.
+[Initial fit and regression controls](../../../tests/reference/m2c_oblique_wave/c02-rigid-initial-eight-fits-20261207/verification.json)
+
 Compare two full $8^3$ jittered standing periods at cap $T/128$ on the
 same build and registered rigid catalog. Both use projected initial
 cell averages. Each runs in a separate four-CPU, 16 GiB allocation on
