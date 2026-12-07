@@ -1,0 +1,45 @@
+{
+  "schema": "openmhd-c1-box128-gadget-reference-v1",
+  "gadget_commit": "c64a4a2dd3c95fc97f3c1efb4b7287599ea9ea4b",
+  "gadget_tree": "1fa5c7210ea3744cba999181c9400ac76530873c",
+  "initial": {
+    "job_id": "1270",
+    "particles": 2097152,
+    "scale_factor": 0.015625,
+    "box_length": 50.0,
+    "hdf5": {
+      "bytes": 109064787,
+      "sha256": "962384658a16da489f18373041efa265c6aadbec16ecf9ab5d84a71e9f0375b2"
+    }
+  },
+  "force_mesh": 512,
+  "compile_options": [
+    "PERIODIC",
+    "SELFGRAVITY",
+    "RANDOMIZE_DOMAINCENTER",
+    "PMGRID=512",
+    "ASMTH=1.5",
+    "NSOFTCLASSES=1",
+    "NTYPES=2",
+    "DOUBLEPRECISION=2",
+    "DOUBLEPRECISION_FFTW",
+    "OUTPUT_IN_DOUBLEPRECISION",
+    "ENLARGE_DYNAMIC_RANGE_IN_TIME",
+    "IDS_32BIT"
+  ],
+  "softening_comoving_mpc_over_h": 0.01,
+  "epochs": [0.015625, 0.3535533905932738, 0.5946035575013605, 1.0],
+  "selections": {
+    "gadget-base": {"ErrTolForceAcc": 0.002, "ErrTolIntAccuracy": 0.01, "MaxSizeTimestep": 0.005},
+    "gadget-time": {"ErrTolForceAcc": 0.002, "ErrTolIntAccuracy": 0.0025, "MaxSizeTimestep": 0.0025},
+    "gadget-force": {"ErrTolForceAcc": 0.001, "ErrTolIntAccuracy": 0.0025, "MaxSizeTimestep": 0.0025}
+  },
+  "canary": {
+    "end": 0.01565,
+    "ranks": 12,
+    "memory_gib": 48,
+    "minutes": 45,
+    "wall_seconds": 2100
+  },
+  "resources": {"ranks": 16, "memory_gib": 48, "hours": 12, "wall_seconds": 39600}
+}
