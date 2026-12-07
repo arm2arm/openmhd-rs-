@@ -488,6 +488,52 @@ the original high-redshift particle state.
 [Job, clock and endpoint identities](../tests/reference/c1_periodic_dark_matter/32ab5c1/acceleration-clock/verification.json) ·
 [Direct adaptive comparison](../tests/reference/c1_periodic_dark_matter/32ab5c1/acceleration-clock/adaptive-pair.json).
 
+## Adaptive block steps for split gravity
+
+The opt-in Gaussian-split solver assigns a dyadic time bin to each
+particle using the acceleration at the synchronized start of each mesh
+interval. Let $w=\ln(a_c/a)$ be the mesh interval width. Particle $i$ uses
+the smallest bin $b_i$ satisfying
+
+$$
+2^{-b_i}w \le H(a_c)\sqrt{2\eta\epsilon a^3/|\boldsymbol g_i|}.
+$$
+
+The norm uses the full cached force. A zero force uses bin zero. A
+short-range pair uses bin $\max(b_i,b_j)$ and gives reciprocal canonical
+momentum impulses at the same positions and time. The long-range PM
+force uses the two synchronized mesh kick endpoints. The accepted
+endpoint PM force can supply the next opening kick. Between kicks, all
+positions use the comoving drift integral already used by the global
+solver. Each level uses a symmetric kick–subdivision–kick around its
+midpoint in $\ln a$. The clock chooses bins again at the next mesh
+interval. [Hierarchical Hamiltonian integration](https://arxiv.org/abs/1205.5668) ·
+[GADGET-4 time integration](https://arxiv.org/pdf/2010.03567#page=32).
+
+Select `--gaussian-split-tsc EPS --block-step ETA MAXIMUM_BIN` after the
+optional `--threads` flag. The existing maximum log-step argument sets
+the upper mesh interval. The driver reports particles and reciprocal
+pair kicks per bin in `block_timesteps.csv`, and writes synchronized
+snapshots at the requested epochs. A bin that exceeds the supplied depth
+rejects the proposed interval before its state changes.
+
+The four-particle control placed a fast pair across the periodic seam and
+a slower pair inside the box. Two particles used bin zero and two used
+bin three. The two pairs received 2 and 16 reciprocal kicks, respectively.
+Against a 64-step synchronized reference, the largest component error in
+specific canonical momentum fell from $1.367\times10^{-4}$ with one
+global step to $4.543\times10^{-6}$ with one block interval. The controls
+also checked momentum conservation, the single-bin limit, rejected-state
+atomicity and byte-exact synchronized restart. The Newton build passed
+formatting, strict Clippy and all 20 test selections. The command-line
+replay reproduced the initial and final particle files and the complete
+bin log across one and two Rayon threads. Its peak momentum error was
+about 30 times smaller than the single macrostep against the 128-step
+synchronized reference. [Build, controls and CLI evidence](../tests/reference/c1_periodic_dark_matter/adaptive-block-step/verification.json).
+
+The nonlinear box comparison must measure accumulated time error, force
+resolution and cost at fixed spatial parameters before production use.
+
 The registered Newton follow-up uses the original high-redshift catalogue,
 the three matched scale factors and the original GADGET-4 snapshots. It
 compares both clock settings at $512^3$ and checks mesh refinement at the

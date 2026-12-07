@@ -144,16 +144,35 @@ impl<'a> ShortRange<'a> {
         particles: &[ComovingParticle],
         gravity: f64,
     ) -> Vec3 {
+        let mut force = [0.0; 3];
+        self.for_each_within(
+            target,
+            |_| true,
+            |source, delta, radial| {
+                let factor = gravity * particles[source].mass() * radial;
+                for (value, d) in force.iter_mut().zip(delta) {
+                    *value += factor * d;
+                }
+            },
+        );
+        force
+    }
+
+    pub(crate) fn for_each_within(
+        &self,
+        target: usize,
+        select: impl Fn(usize) -> bool,
+        mut visit: impl FnMut(usize, Vec3, f64),
+    ) {
         let axes = self.coordinates[target].map(|i| adjacent(i, self.bins));
         let count = self.bins.min(3);
         let origin = self.positions[target];
         let limit = self.split.cutoff * self.split.cutoff;
-        let mut force = [0.0; 3];
         for &z in &axes[2][..count] {
             for &y in &axes[1][..count] {
                 for &x in &axes[0][..count] {
                     for &source in &self.members[flat([x, y, z], self.bins)] {
-                        if source == target {
+                        if source == target || !select(source) {
                             continue;
                         }
                         let position = self.positions[source];
@@ -163,18 +182,12 @@ impl<'a> ShortRange<'a> {
                         });
                         let square = delta.iter().map(|d| d * d).sum::<f64>();
                         if square < limit {
-                            let factor = gravity
-                                * particles[source].mass()
-                                * self.split.radial_factor(square.sqrt());
-                            for (value, d) in force.iter_mut().zip(delta) {
-                                *value += factor * d;
-                            }
+                            visit(source, delta, self.split.radial_factor(square.sqrt()));
                         }
                     }
                 }
             }
         }
-        force
     }
 }
 

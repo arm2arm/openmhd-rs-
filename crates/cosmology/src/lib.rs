@@ -2,10 +2,12 @@
 //! The momentum per unit mass is q = a² dx/dt = a v_pec.
 
 mod background;
+mod block;
 mod mesh;
 mod split;
 
 pub use background::FlatLambdaCdm;
+pub use block::BlockStepReport;
 pub use galaxy_types::{EntityId, ParticleId};
 pub use mesh::ParticleMesh;
 pub use mhd_core::Vec3;
@@ -118,6 +120,7 @@ pub struct ComovingSystem {
     scale_factor: f64,
     particles: Vec<ComovingParticle>,
     force: Vec<Vec3>,
+    block_mesh_force: Option<Vec<Vec3>>,
 }
 
 impl ComovingSystem {
@@ -155,6 +158,7 @@ impl ComovingSystem {
             scale_factor,
             particles,
             force,
+            block_mesh_force: None,
         })
     }
 
@@ -248,6 +252,7 @@ impl ComovingSystem {
         self.scale_factor = scale_end;
         self.particles = next;
         self.force = force;
+        self.block_mesh_force = None;
         Ok(())
     }
 }
