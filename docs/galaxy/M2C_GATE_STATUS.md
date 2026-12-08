@@ -88,9 +88,17 @@ cap and thresholds are unchanged.
 1. **Rerun the fixed C02 families with the chosen configuration.** On 7
    December 2026 the owner chose `compact-cell-averages-projected-initial-v1`
    as the single C02 configuration. The regular and jittered fixed families
-   must be rerun with it at 8³–64³. At the measured projection cost, each
-   jittered fixed 64³ period takes about 4–6 days. A solver change after the
-   reruns would invalidate them, so their schedule depends on item 4.
+   must be rerun with it at 8³–64³. The regular fixed families use the exact
+   Fourier projection and do not depend on the preconditioner. They were
+   launched on Newton on 8 December 2026 (jobs 1436–1453) with the
+   executable of the passing regular rigid ladders. Item 4 found no
+   resolution-independent preconditioner. The jittered fixed families
+   therefore use the averaged-screen executable of the jittered rigid
+   ladders. They were launched on 8 December 2026: 8³ and 16³ as single
+   periods (jobs 1458–1465), and 32³ and 64³ as checkpointed chains on 16
+   workers after an 8³ fixed-frame restart control (job 1466; calibrations
+   1467–1470 start the chains). At its measured cost each jittered fixed 64³
+   period takes about 4–6 days.
 2. **Finish the jittered rigid 64³ periods.** The chains above produce the
    finest-grid verdicts. From the 16³–32³ ratios, the standing wave is projected
    to land near 1.3–1.8% and the travelling wave near 2.1–3.3%. The
@@ -110,10 +118,19 @@ cap and thresholds are unchanged.
 4. **Projection cost.** The screened projection takes 92–94% of each jittered
    64³ step, and its iteration count roughly doubles per grid halving (about 850
    per solve at 32³, 1,603 at 64³). Three cheaper preconditioner trials missed
-   the 10% calibration gate. A preconditioner whose iteration count does not
-   grow with resolution, such as multigrid or auxiliary-space preconditioning
-   for the screened curl system, is the main lever for every remaining 64³
-   case. The owner made it the next engineering priority on 7 December 2026.
+   the 10% calibration gate. On 7 December 2026 the owner made a
+   resolution-independent preconditioner the next engineering priority. The
+   study on 8 December 2026 tested Fourier, Schwarz (patches up to 343
+   cells), gradient auxiliary-space and algebraic multigrid variants at
+   8³–32³. Every variant grew by 1.8–2.2 times per doubling of N. The jittered
+   quadratic shared-face curl has no exact discrete gradient, and its
+   near-kernel of about N³ high-frequency modes differs from the averaged
+   operator's kernel. A resolution-independent solver needs a research coarse
+   space or a curl with an exact discrete gradient, which would change the
+   method. On 8 December 2026 the owner closed this item with the study and
+   moved engineering to the faster certified event path (item 3). Neither
+   option will be pursued.
+   [Study](../../tests/reference/m2c_oblique_wave/c02-screen-preconditioner-study-20261208/study.json)
 5. **B01.** Finish the 128 deforming 8³ windows and run the remaining
    fixtures (uniform mean field, rigid prescribed loop, coupled nonsmooth
    loop, rotations and permutations, restart pairs). The B01 deforming branch

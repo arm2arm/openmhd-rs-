@@ -1270,6 +1270,52 @@ seconds. The retained pair covers two steps of each selection, and the
 smaller shift missed the performance threshold for finer calibration.
 [Retained traces and recovered comparison](../../../tests/reference/m2c_oblique_wave/c02-pcg-screen-retained-pair-20261207/verification.json)
 
+#### Search for a resolution-independent preconditioner (8 December 2026)
+
+On 7 December 2026 the owner asked for a screened-projection
+preconditioner whose iteration count does not grow with resolution.
+The study assembled the actual screened normal operator
+$A = C^{\mathsf T} V C + S$ on the registered jittered catalogs at
+$8^3$, $16^3$ and $32^3$. It used the production stopping rule
+$\lVert r\rVert \le 10^{-11}\lVert b\rVert$, with the true residual
+checked at exit and a zero initial guess. An ignored Rust probe and
+Python scripts on the dumped sparse rows gave the same Fourier counts.
+
+| Preconditioner | $8^3$ | $16^3$ | $32^3$ |
+| --- | ---: | ---: | ---: |
+| Diagonal | 298 | 701 | 1,407 |
+| Averaged Fourier, shift $D/16$ (production) | 117 | 223 | 419 |
+| Averaged Fourier, exact screen | 205 | 694 | 2,446 |
+| Multiplicative Schwarz, radius 1, with the production Fourier preconditioner | 65 | 123 | 232 |
+| Multiplicative Schwarz, radius 3 (343 cells), with the production Fourier preconditioner | — | 80 | 146 |
+| Gradient auxiliary space with exact auxiliary solve | 73 | 131 | — |
+| Smoothed-aggregation AMG | 208 | 430 | — |
+
+Every variant grew by 1.8–2.2 times per doubling of $N$. Frequency-weighted
+shifts, longitudinal penalties and two-level Jacobi–Fourier cycles
+did the same. The jittered quadratic shared-face curl has three exact
+kernel vectors at $8^3$, against 528 on the regular lattice. It
+therefore has no exact discrete gradient. Its near-kernel of about
+$N^3$ modes sits at high lattice frequency and differs from the
+averaged operator's kernel. The lowest preconditioned eigenvalue fell
+from 0.058 to 0.018 between $8^3$ and $16^3$. At $8^3$, 24% of the
+eigenvalues lie below 0.2, so deflation would need a large basis.
+Auxiliary-space and multigrid theory for curl problems needs an exact
+or $h$-accurate discrete gradient. The averaged and jittered row
+gradients both have curl norms that grow with $N$.
+
+Radius-3 patches cut the $32^3$ count 2.9 times. Each iteration then
+needs two extra operator applications and dense patch solves, so the
+trial is not cheaper than the production preconditioner. The jittered
+fixed reruns therefore keep the averaged-screen executable. A
+resolution-independent solver needs a research coarse space, such as
+local spectral (GenEO-type) modes, or a curl with an exact discrete
+gradient. The second option changes the method. The owner closed the
+item with this study and pursues neither option.
+[Measurements, spectra and decision](../../../tests/reference/m2c_oblique_wave/c02-screen-preconditioner-study-20261208/study.json) ·
+[Rust probe patch](../../../tests/reference/m2c_oblique_wave/c02-screen-preconditioner-study-20261208/probe.patch) ·
+[Analysis scripts](../../../tests/reference/m2c_oblique_wave/c02-screen-preconditioner-study-20261208/analysis/)
+
 
 
 Job 1124 compared eight and sixteen physical cores in alternating

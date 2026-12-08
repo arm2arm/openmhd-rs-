@@ -1394,3 +1394,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > (d) Make the resolution-independent preconditioner (multigrid or auxiliary-space) for the screened projection the next engineering priority.
 >
 > Suggested order: B01 reconciliation; preconditioner (decide whether to wait for it before committing the projected-initial-v1 reruns; don't run the same certified ladder twice if a solver change would invalidate the first run); projected-initial-v1 fixed-family reruns; faster event path for deforming C02. No threshold or gate changes. One PR per coherent piece; do not merge.
+
+**23:50:00 · Orca (owner decision relayed to Claude Code on the preconditioner study)**
+
+> The owner chose A. Close (d) with the study in PR #80, then move engineering to (b), the faster certified event path, once the jittered fixed reruns are launched. Do not start the GenEO track or change the curl operator.
