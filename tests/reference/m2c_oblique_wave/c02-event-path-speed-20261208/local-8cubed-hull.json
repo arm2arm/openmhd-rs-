@@ -1,0 +1,116 @@
+{
+  "schema": "openmhd-c02-event-path-local-v1",
+  "purpose": "Wall time and byte identity of deforming metric-event steps and B01 window 1 before and after exact hull reuse in re-tessellation (event path, part 2)",
+  "machine": "Apple M5 Max (18 logical CPUs), macOS, rustc 1.85.1, release profile, no extra features",
+  "catalog": {
+    "mesh": "regular 8^3",
+    "motion": "deforming",
+    "sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+    "note": "the registered B01 8^3 catalog"
+  },
+  "threads": 4,
+  "base": {
+    "label": "part 1 (PR #82)",
+    "revision": "0ea4a68b6b2763c8e0ac683dbb11938ed064824b",
+    "binary_sha256": "c6ecea351c1ddd3617f3ef8c824cabe22446cec8dbfc3f0803429b12aa6e05d0"
+  },
+  "new": {
+    "label": "part 2",
+    "binary_sha256": "1c643e1ffab29b1a9bb184a88b151376e3206558d01441ae9f627197a74acdc8",
+    "note": "built from the committed part-2 source; the revision is the commit that adds this file"
+  },
+  "steps": {
+    "command": "m2c-alfven metric-event-step WAVE catalog.txt 4 128 8",
+    "cases": [
+      {
+        "wave": "standing",
+        "stdout_sha256": "dffe54ac81c5384ff97bad3fe90e9c0a094dc01c946e0b10b1d2d9d1db70c367",
+        "stdout_bytes": 6727651,
+        "identical": true,
+        "seconds": {
+          "base": 29.3,
+          "new": 25.33
+        },
+        "user_cpu_seconds": {
+          "base": 88.59,
+          "new": 80.99
+        }
+      },
+      {
+        "wave": "travelling",
+        "stdout_sha256": "7b8f4369168a88df9b675b3652c641befc1c86f8dc5dd6084feeff1c1d5822ec",
+        "stdout_bytes": 6727653,
+        "identical": true,
+        "seconds": {
+          "base": 30.31,
+          "new": 26.06
+        },
+        "user_cpu_seconds": {
+          "new": 84.05
+        }
+      }
+    ],
+    "note": "a single step is dominated by the certified event plan, which part 2 only touches through the kinetic face-contact clipping"
+  },
+  "windows": {
+    "command": "m2c-alfven metric-event-split-resolved-limiters-checkpoint WAVE catalog.txt 4 128 8 0 checkpoint.bin",
+    "note": "B01 resolved-limiter window 1: one certified event plan, then 256 steps of 4,096 ticks",
+    "differing_line": "EVENT_CHECKPOINT only (the checkpoint envelope binds the executable fingerprint)",
+    "cases": [
+      {
+        "wave": "standing",
+        "stdout_lines": 2523609,
+        "stdout_sha256_without_checkpoint_line": "253979faf7ed6890d95e2d31432dd81aab73da5dd7874c9e6a00e340a19f8123",
+        "identical_without_checkpoint_line": true,
+        "seconds": {
+          "original": 359.3,
+          "base": 195.0,
+          "new": 147.56
+        },
+        "user_cpu_seconds": {
+          "original": 1170.82,
+          "new": 435.62
+        },
+        "note": "original is the pre-part-1 binary fc8bc015 from local-8cubed.json; base timing as recorded there"
+      },
+      {
+        "wave": "travelling",
+        "stdout_lines": 2523609,
+        "stdout_sha256_without_checkpoint_line": "041bf91e5e29cd265cab878592e96e91113fd7e34a20635d9bb7f4c2b95b9c04",
+        "identical_without_checkpoint_line": true,
+        "seconds": {
+          "base": 193.56,
+          "new": 146.82
+        },
+        "user_cpu_seconds": {
+          "base": 590.15,
+          "new": 433.61
+        }
+      }
+    ]
+  },
+  "intermediate_standing_window_seconds": {
+    "index_hull": 169.32,
+    "index_hull_plus_triple_cache": 155.6,
+    "plus_packed_keys": 154.78,
+    "plus_validated_signs": 147.56,
+    "note": "cumulative builds; the 169.32 and 155.6 s runs included a 10 s sampling profile and the 154.78 s run overlapped a release build, so only the final 147.56 s is a clean measurement"
+  },
+  "profile": {
+    "before": "in the part-1 window steps the exact projected hull (clip::convex_loop) took about two thirds of owner clipping, mostly exact orientation determinants (5,132 of 13,063 samples) and lexicographic comparisons, plus vertex clones",
+    "after": "exact orientation on first-seen vertex triples remains the largest single cost of clipping; the unchanged floating moment, fit and operator work is next"
+  },
+  "checks": {
+    "cargo_fmt_check": "pass",
+    "cargo_clippy_all_targets_all_features_deny_warnings": "pass",
+    "new_unit_tests": [
+      "index_hull_matches_the_vertex_cloning_reference",
+      "cached_clipping_sequences_match_direct_hull_predicates",
+      "validated_vertex_signs_match_direct_sides_of_scaled_copies",
+      "packed_triples_are_distinct_and_large_indices_are_not_cached"
+    ],
+    "cargo_test_workspace_debug": "779 passed, 0 failed, 10 ignored in 67 suites"
+  },
+  "not_done": "a certified binary64 sign filter with exact fallback was considered and not implemented: exact.rs documents no float predicate tolerance for the accepted M2a oracle, so it awaits an owner decision",
+  "gates_changed": false
+}

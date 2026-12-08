@@ -1,4 +1,4 @@
-use super::clip::{self, Budget, Halfspace, Plane};
+use super::clip::{self, Budget, Plane};
 use super::exact::{D, Point, dot as exact_dot};
 use super::moments::{self, FaceIntegral, Sum};
 use super::*;
@@ -526,9 +526,10 @@ impl OwnerClipping<'_> {
         }
     }
     fn clip(&self, planes: &[Plane], budget: &mut Budget) -> Result<Vec<clip::Polygon>> {
-        let mut polygons = clip::initial_box(planes, budget)?;
+        let mut cache = clip::HullCache::default();
+        let mut polygons = clip::initial_box(planes, budget, &mut cache)?;
         for new in 6..planes.len() {
-            clip::clip(&mut polygons, new, planes, budget)?;
+            clip::clip(&mut polygons, new, planes, budget, &mut cache)?;
         }
         Ok(polygons)
     }
@@ -555,7 +556,7 @@ impl OwnerClipping<'_> {
     ) -> Result<()> {
         let generator = self.generators[owner];
         polygons.sort_by_key(|p| (planes[p.plane].key, planes[p.plane].sign));
-        clip::validate(&polygons, planes, &mut assembled.budget)?;
+        let validated = clip::validate(&polygons, planes, &mut assembled.budget)?;
         let integrals = moments::integrate(&polygons, planes, self.length)?;
         assembled.quality.maximum_normal_closure = assembled
             .quality
@@ -579,7 +580,7 @@ impl OwnerClipping<'_> {
             minimum_generator_face_distance: integrals.minimum_distance,
             incidences: Vec::new(),
         });
-        for (polygon, integral) in polygons.into_iter().zip(integrals.faces) {
+        for (face, (polygon, integral)) in polygons.into_iter().zip(integrals.faces).enumerate() {
             if polygon.plane != integral.plane {
                 return Err(GeometryError3::InvalidTopology("face integration order"));
             }
@@ -591,10 +592,10 @@ impl OwnerClipping<'_> {
             let entry = assembled.raw.entry(plane.key).or_default();
             let mut support = Vec::new();
             if self.supported && plane.sign == 1 {
-                for v in &polygon.vertices {
+                for (k, v) in polygon.vertices.iter().enumerate() {
                     let mut active = Vec::new();
-                    for p in planes {
-                        if p.side(&v.point, &mut assembled.budget)? == 0 {
+                    for (index, p) in planes.iter().enumerate() {
+                        if validated.side(face, k, &v.point, index, &mut assembled.budget)? == 0 {
                             let neighbour =
                                 p.neighbour.ok_or(GeometryError3::InvalidDomain)? as u32;
                             active.push(VertexPlane3 {

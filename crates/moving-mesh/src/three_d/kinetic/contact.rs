@@ -97,9 +97,11 @@ enum MovingPlane {
         offset: D,
         drift: D,
     },
+    /// Boxed to keep the variants of similar size: each exact coordinate
+    /// stores its short significands inline.
     Bisector {
-        start: [D; 3],
-        drift: [D; 3],
+        start: Box<[D; 3]>,
+        drift: Box<[D; 3]>,
     },
 }
 
@@ -231,8 +233,8 @@ impl KineticCellPath3 {
                 }
                 indices.insert(OwnerConstraint3::Neighbour(other.id, image), rows.len());
                 rows.push(MovingPlane::Bisector {
-                    start,
-                    drift: drift.clone(),
+                    start: Box::new(start),
+                    drift: Box::new(drift.clone()),
                 });
             }
         }
@@ -316,9 +318,10 @@ impl FaceContact3 {
 
 fn clip_equations(planes: &[Equation]) -> Result<(Vec<Vertex>, Vec<usize>)> {
     let mut budget = Budget::default();
-    let mut faces = clip::initial_box(planes, &mut budget)?;
+    let mut cache = clip::HullCache::default();
+    let mut faces = clip::initial_box(planes, &mut budget, &mut cache)?;
     for new in 6..planes.len() {
-        clip::clip(&mut faces, new, planes, &mut budget)?;
+        clip::clip(&mut faces, new, planes, &mut budget, &mut cache)?;
     }
     clip::validate(&faces, planes, &mut budget)?;
     let facets = faces.iter().map(|face| face.plane).collect();
@@ -472,6 +475,98 @@ mod tests {
             32,
         )
         .unwrap()
+    }
+
+    #[test]
+    fn prefix_minors_match_direct_cofactor_minors_in_any_row_order() {
+        use predicates::{PlaneColumn3, PrefixMinors3};
+        let positions = [
+            [0.5, 0.5, 0.5],
+            [0.25, 0.5625, 0.4375],
+            [0.75, 0.4375, 0.53125],
+            [0.5625, 0.21875, 0.5],
+            [0.46875, 0.8125, 0.5625],
+            [0.5, 0.53125, 0.1875],
+            [0.4375, 0.5, 0.84375],
+            [0.6875, 0.6875, 0.6875],
+        ];
+        let sites: Vec<_> = positions
+            .into_iter()
+            .enumerate()
+            .map(|(i, position)| generator(i as u64 + 1, position))
+            .collect();
+        let velocities: Vec<_> = (0..sites.len())
+            .map(|i| {
+                let k = i as f64;
+                [
+                    0.015625 * (k - 3.),
+                    -0.015625 * (k - 2.5),
+                    0.0009765625 * (k * k - 9.),
+                ]
+            })
+            .collect();
+        let path = KineticCellPath3::new(
+            unit_box(Boundary3::Bounded),
+            [0.03125, -0.0625, 0.],
+            &sites,
+            &velocities,
+            sites[0].id,
+            1.,
+            32,
+        )
+        .unwrap();
+        let halfspaces = path.predicate_rows(1.).unwrap();
+        let keys: Vec<_> = halfspaces.constraints().collect();
+        assert!(keys.len() >= 10);
+        let all_columns = [
+            PlaneColumn3::X,
+            PlaneColumn3::Y,
+            PlaneColumn3::Z,
+            PlaneColumn3::Offset,
+        ];
+        let mut subsets = Vec::new();
+        for mask in 1_u32..1 << keys.len() {
+            if mask.count_ones() <= 4 {
+                subsets.push(
+                    (0..keys.len())
+                        .filter(|i| mask & (1 << i) != 0)
+                        .collect::<Vec<_>>(),
+                );
+            }
+        }
+        // Lexicographic order shares prefixes; the reversed rows in reverse
+        // order change every prefix and orientation between queries.
+        subsets.sort();
+        let reversed: Vec<_> = subsets
+            .iter()
+            .rev()
+            .map(|rows| rows.iter().rev().copied().collect::<Vec<_>>())
+            .collect();
+        let mut nonzero = 0;
+        for order in [subsets, reversed] {
+            let mut table = PrefixMinors3::new(&halfspaces, &keys).unwrap();
+            for rows in &order {
+                for mask in (1_u8..16).filter(|m| m.count_ones() as usize == rows.len()) {
+                    let columns: Vec<_> = (0..4)
+                        .filter(|c| mask & (1 << c) != 0)
+                        .map(|c| all_columns[c])
+                        .collect();
+                    let row_keys: Vec<_> = rows.iter().map(|&i| keys[i]).collect();
+                    let direct = halfspaces.minor(&row_keys, &columns).unwrap();
+                    let shared = table.minor(rows, mask).unwrap();
+                    assert!(
+                        shared.coefficients().eq(direct.coefficients()),
+                        "rows {rows:?} mask {mask:#06b}"
+                    );
+                    nonzero += usize::from(direct.coefficients().len() > 1);
+                }
+            }
+        }
+        assert!(nonzero > 1000);
+        let mut table = PrefixMinors3::new(&halfspaces, &keys).unwrap();
+        for (rows, mask) in [(&[0, 0][..], 0b0011), (&[0, 1], 0b0111), (&[0], 16)] {
+            assert!(table.minor(rows, mask).is_err());
+        }
     }
 
     #[test]

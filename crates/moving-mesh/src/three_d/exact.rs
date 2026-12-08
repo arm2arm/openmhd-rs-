@@ -3,6 +3,8 @@
 //! tolerance, epsilon snapping, random perturbation or third-party code.
 use super::GeometryError3;
 use std::cmp::Ordering;
+mod limbs;
+use limbs::Limbs;
 
 const MAX_WORDS: usize = 1024;
 type Result<T> = std::result::Result<T, GeometryError3>;
@@ -10,7 +12,7 @@ type Result<T> = std::result::Result<T, GeometryError3>;
 #[derive(Clone, Debug)]
 pub(crate) struct D {
     sign: i8,
-    words: Vec<u32>,
+    words: Limbs,
     exponent: i32,
 }
 
@@ -18,7 +20,7 @@ impl D {
     pub fn zero() -> Self {
         Self {
             sign: 0,
-            words: Vec::new(),
+            words: Limbs::new(),
             exponent: 0,
         }
     }
@@ -31,7 +33,7 @@ impl D {
     pub fn dyadic(numerator: u64, fraction_bits: u8) -> Self {
         let mut value = Self {
             sign: 1,
-            words: vec![numerator as u32, (numerator >> 32) as u32],
+            words: Limbs::from_slice(&[numerator as u32, (numerator >> 32) as u32]),
             exponent: -i32::from(fraction_bits),
         };
         value.normalize();
@@ -53,7 +55,7 @@ impl D {
         }
         let mut result = Self {
             sign: if bits >> 63 == 0 { 1 } else { -1 },
-            words: vec![significand as u32, (significand >> 32) as u32],
+            words: Limbs::from_slice(&[significand as u32, (significand >> 32) as u32]),
             exponent: if e == 0 { -1074 } else { e - 1023 - 52 },
         };
         result.normalize();
@@ -70,17 +72,18 @@ impl D {
         }
         let whole = self.words.iter().take_while(|v| **v == 0).count();
         if whole != 0 {
-            self.words.drain(..whole);
+            self.words.remove_low(whole);
             self.exponent += (32 * whole) as i32;
         }
         let shift = self.words[0].trailing_zeros();
         if shift != 0 {
-            for i in 0..self.words.len() {
-                let upper = self.words.get(i + 1).copied().unwrap_or(0);
-                self.words[i] = (self.words[i] >> shift) | (upper << (32 - shift));
+            let last = self.words.len() - 1;
+            for i in 0..last {
+                self.words[i] = (self.words[i] >> shift) | (self.words[i + 1] << (32 - shift));
             }
+            self.words[last] >>= shift;
             self.exponent += shift as i32;
-            while self.words.last() == Some(&0) {
+            if self.words[last] == 0 {
                 self.words.pop();
             }
         }
@@ -91,7 +94,7 @@ impl D {
         (
             self.sign,
             if self.sign == 0 { 0 } else { self.exponent },
-            &self.words,
+            &self.words[..],
         )
     }
 
@@ -121,12 +124,12 @@ impl D {
         let mut exponent = first.exponent;
         for value in nonzero {
             exponent = exponent.min(value.exponent);
-            if gcd.words != [1] {
+            if gcd.words[..] != [1] {
                 gcd = gcd.odd_gcd(value.odd_magnitude())?;
             }
         }
         for value in coefficients.iter_mut().filter(|value| value.sign != 0) {
-            if gcd.words != [1] {
+            if gcd.words[..] != [1] {
                 value.words = value.odd_magnitude().quotient_words(&gcd)?;
             }
             value.exponent = value
@@ -148,7 +151,7 @@ impl D {
     fn odd_gcd(mut self, mut other: Self) -> Result<Self> {
         // The difference between unequal odd integers is even. Normalization
         // has already removed its trailing powers of two after subtraction.
-        while self.words != [1] && other.words != [1] {
+        while self.words[..] != [1] && other.words[..] != [1] {
             match self.cmp(&other)? {
                 Ordering::Less => std::mem::swap(&mut self, &mut other),
                 Ordering::Equal => return Ok(self),
@@ -160,11 +163,11 @@ impl D {
         Ok(Self::one())
     }
 
-    fn quotient_words(mut self, divisor: &Self) -> Result<Vec<u32>> {
+    fn quotient_words(mut self, divisor: &Self) -> Result<Limbs> {
         // Subtract the greatest integer power-of-two multiple that fits.
         // The remainder stays exact even when normalization moves its twos
         // into the exponent.
-        let mut quotient = vec![0u32; self.words.len()];
+        let mut quotient = Limbs::zeroed(self.words.len());
         let mut shifted = divisor.clone();
         while self.sign != 0 {
             let mut bit = self.leading_exponent() - divisor.leading_exponent();
@@ -221,43 +224,45 @@ impl D {
         let (left_whole, left_bits, left_len) = self.shifted_layout(exponent)?;
         let (right_whole, right_bits, right_len) = other.shifted_layout(exponent)?;
         let length = left_len.max(right_len);
-        let left = self.aligned_words(left_whole, left_bits, length);
-        let right = other.aligned_words(right_whole, right_bits, length);
-        let same_sign = self.sign == other_sign;
-        let (left, right, sign) = if same_sign {
-            (left, right, self.sign)
-        } else {
-            let magnitude = self
-                .leading_exponent()
-                .cmp(&other.leading_exponent())
-                .then_with(|| left.clone().rev().cmp(right.clone().rev()));
-            match magnitude {
-                Ordering::Less => (right, left, other_sign),
-                Ordering::Equal => return Ok(Self::zero()),
-                Ordering::Greater => (left, right, self.sign),
-            }
-        };
-        let mut words = Vec::with_capacity(length + 1);
-        if same_sign {
+        // Both magnitudes on the common exponent, zero-padded to one length.
+        let mut words = Limbs::zeroed(length);
+        self.write_aligned(left_whole, left_bits, &mut words);
+        let mut right = Limbs::zeroed(length);
+        other.write_aligned(right_whole, right_bits, &mut right);
+        let mut sign = self.sign;
+        if self.sign == other_sign {
             let mut carry = 0_u64;
-            for (a, b) in left.zip(right) {
-                let sum = u64::from(a) + u64::from(b) + carry;
-                words.push(sum as u32);
+            for (a, &b) in words.iter_mut().zip(right.iter()) {
+                let sum = u64::from(*a) + u64::from(b) + carry;
+                *a = sum as u32;
                 carry = sum >> 32;
             }
             if carry != 0 {
+                if length + 1 > MAX_WORDS {
+                    return Err(GeometryError3::ResourceLimit("dyadic words"));
+                }
                 words.push(carry as u32);
             }
         } else {
-            let mut borrow = 0_i64;
-            for (a, b) in left.zip(right) {
-                let difference = i64::from(a) - i64::from(b) - borrow;
-                words.push(difference as u32);
-                borrow = i64::from(difference < 0);
+            let mut borrow = 0_u64;
+            for (a, &b) in words.iter_mut().zip(right.iter()) {
+                let difference = u64::from(*a)
+                    .wrapping_sub(u64::from(b))
+                    .wrapping_sub(borrow);
+                *a = difference as u32;
+                borrow = difference >> 63;
             }
-        }
-        if words.len() > MAX_WORDS {
-            return Err(GeometryError3::ResourceLimit("dyadic words"));
+            // A final borrow means |other| > |self|: negate the two's
+            // complement to recover the magnitude, with the other sign.
+            if borrow != 0 {
+                let mut carry = 1_u64;
+                for a in words.iter_mut() {
+                    let sum = u64::from(!*a) + carry;
+                    *a = sum as u32;
+                    carry = sum >> 32;
+                }
+                sign = other_sign;
+            }
         }
         let mut result = Self {
             sign,
@@ -275,15 +280,17 @@ impl D {
         if self.words.len() + other.words.len() > MAX_WORDS {
             return Err(GeometryError3::ResourceLimit("dyadic product words"));
         }
-        let mut words = vec![0; self.words.len() + other.words.len()];
-        for (i, a) in self.words.iter().enumerate() {
+        let right = &other.words[..];
+        let mut words = Limbs::zeroed(self.words.len() + right.len());
+        for (i, &a) in self.words.iter().enumerate() {
+            let row = &mut words[i..=i + right.len()];
             let mut carry = 0_u64;
-            for (j, b) in other.words.iter().enumerate() {
-                let product = u64::from(*a) * u64::from(*b) + u64::from(words[i + j]) + carry;
-                words[i + j] = product as u32;
+            for (slot, &b) in row.iter_mut().zip(right) {
+                let product = u64::from(a) * u64::from(b) + u64::from(*slot) + carry;
+                *slot = product as u32;
                 carry = product >> 32;
             }
-            words[i + other.words.len()] = carry as u32;
+            row[right.len()] = carry as u32;
         }
         let mut result = Self {
             sign: self.sign * other.sign,
@@ -292,6 +299,22 @@ impl D {
         };
         result.normalize();
         Ok(result)
+    }
+
+    /// Write the magnitude shifted left by 32 * whole + bits into `out`,
+    /// whose length is at least the layout length.
+    fn write_aligned(&self, whole: usize, bits: usize, out: &mut [u32]) {
+        let target = &mut out[whole..];
+        if bits == 0 {
+            target[..self.words.len()].copy_from_slice(&self.words);
+            return;
+        }
+        let mut lower = 0_u32;
+        for (slot, &word) in target.iter_mut().zip(self.words.iter()) {
+            *slot = (word << bits) | (lower >> (32 - bits));
+            lower = word;
+        }
+        target[self.words.len()] = lower >> (32 - bits);
     }
 
     pub fn cmp(&self, other: &Self) -> Result<Ordering> {
@@ -463,10 +486,15 @@ pub(crate) fn dot(a: &[D; 3], b: &[D; 3]) -> Result<D> {
 }
 
 pub(crate) fn det(rows: &[[D; 3]; 3]) -> Result<D> {
+    det_of(rows.each_ref().map(|row| row.each_ref()))
+}
+
+/// The same first-row cofactor expansion as `det`, over borrowed entries.
+pub(crate) fn det_of(rows: [[&D; 3]; 3]) -> Result<D> {
     let minor = |a: usize, b: usize| {
         rows[1][a]
-            .mul(&rows[2][b])?
-            .sub(&rows[1][b].mul(&rows[2][a])?)
+            .mul(rows[2][b])?
+            .sub(&rows[1][b].mul(rows[2][a])?)
     };
     rows[0][0]
         .mul(&minor(1, 2)?)?
@@ -689,7 +717,7 @@ mod tests {
         ));
         let full = D {
             sign: 1,
-            words: vec![u32::MAX; MAX_WORDS],
+            words: Limbs::from_slice(&[u32::MAX; MAX_WORDS]),
             exponent: 0,
         };
         assert!(matches!(
@@ -821,7 +849,7 @@ mod tests {
         let two64 = b.mul(&b).unwrap();
         let multi = two64.sub(&D::one()).unwrap();
         assert_eq!(multi.exponent, 0);
-        assert_eq!(multi.words, vec![u32::MAX; 2]);
+        assert_eq!(multi.words[..], [u32::MAX; 2]);
         let square = multi.mul(&multi).unwrap();
         // Independent power-of-two decodes give the binomial reference
         // (2^64-1)^2 = 2^128-2^65+1, without another multi-limb product.
@@ -830,24 +858,159 @@ mod tests {
         let expected = two128.sub(&two65).unwrap().add(&D::one()).unwrap();
         assert_eq!(square.cmp(&expected).unwrap(), Ordering::Equal);
         assert_eq!(square.exponent, 0);
-        assert_eq!(square.words, vec![1, 0, u32::MAX - 1, u32::MAX]);
+        assert_eq!(square.words[..], [1, 0, u32::MAX - 1, u32::MAX]);
 
         // Borrow through four words: 2^128-1 = sum_{k=0}^3 (2^32-1)*2^(32*k).
         let borrowed = two128.sub(&D::one()).unwrap();
         assert_eq!(borrowed.exponent, 0);
-        assert_eq!(borrowed.words, vec![u32::MAX; 4]);
+        assert_eq!(borrowed.words[..], [u32::MAX; 4]);
         // A half-bit alignment yields 2^128-1/2 = (2^129-1)*2^-1;
         // adding the remaining half then carries back to the power of two.
         let aligned = borrowed.add(&D::one().half()).unwrap();
         assert_eq!(aligned.exponent, -1);
         assert_eq!(
-            aligned.words,
-            vec![u32::MAX, u32::MAX, u32::MAX, u32::MAX, 1]
+            aligned.words[..],
+            [u32::MAX, u32::MAX, u32::MAX, u32::MAX, 1]
         );
         assert_eq!(
             aligned.add(&D::one().half()).unwrap().cmp(&two128).unwrap(),
             Ordering::Equal
         );
+    }
+
+    /// The virtual-limb sum and the schoolbook product used before the
+    /// slice loops, kept here as an independent reference.
+    fn reference_add_signed(left: &D, right: &D, right_sign: i8) -> Result<D> {
+        if left.sign == 0 {
+            let mut result = right.clone();
+            result.sign = right_sign;
+            return Ok(result);
+        }
+        if right_sign == 0 {
+            return Ok(left.clone());
+        }
+        let exponent = left.exponent.min(right.exponent);
+        let (left_whole, left_bits, left_len) = left.shifted_layout(exponent)?;
+        let (right_whole, right_bits, right_len) = right.shifted_layout(exponent)?;
+        let length = left_len.max(right_len);
+        let a = left.aligned_words(left_whole, left_bits, length);
+        let b = right.aligned_words(right_whole, right_bits, length);
+        let same_sign = left.sign == right_sign;
+        let (a, b, sign) = if same_sign {
+            (a, b, left.sign)
+        } else {
+            match left
+                .leading_exponent()
+                .cmp(&right.leading_exponent())
+                .then_with(|| a.clone().rev().cmp(b.clone().rev()))
+            {
+                Ordering::Less => (b, a, right_sign),
+                Ordering::Equal => return Ok(D::zero()),
+                Ordering::Greater => (a, b, left.sign),
+            }
+        };
+        let mut words = Vec::new();
+        let mut carry = 0_i64;
+        for (x, y) in a.zip(b) {
+            let value = if same_sign {
+                i64::from(x) + i64::from(y) + carry
+            } else {
+                i64::from(x) - i64::from(y) - carry
+            };
+            words.push(value as u32);
+            carry = if same_sign {
+                value >> 32
+            } else {
+                i64::from(value < 0)
+            };
+        }
+        if same_sign && carry != 0 {
+            words.push(carry as u32);
+        }
+        if words.len() > MAX_WORDS {
+            return Err(GeometryError3::ResourceLimit("dyadic words"));
+        }
+        let mut result = D {
+            sign,
+            words: Limbs::from_slice(&words),
+            exponent,
+        };
+        result.normalize();
+        Ok(result)
+    }
+
+    fn reference_mul(left: &D, right: &D) -> D {
+        if left.sign == 0 || right.sign == 0 {
+            return D::zero();
+        }
+        let mut words = vec![0_u32; left.words.len() + right.words.len()];
+        for (i, &a) in left.words.iter().enumerate() {
+            let mut carry = 0_u64;
+            for (j, &b) in right.words.iter().enumerate() {
+                let product = u64::from(a) * u64::from(b) + u64::from(words[i + j]) + carry;
+                words[i + j] = product as u32;
+                carry = product >> 32;
+            }
+            words[i + right.words.len()] = carry as u32;
+        }
+        let mut result = D {
+            sign: left.sign * right.sign,
+            words: Limbs::from_slice(&words),
+            exponent: left.exponent + right.exponent,
+        };
+        result.normalize();
+        result
+    }
+
+    #[test]
+    fn slice_arithmetic_matches_virtual_limb_reference_across_inline_spill() {
+        // Deterministic multiword operands, from one limb to beyond the
+        // inline capacity, with dense, sparse and all-ones limb patterns.
+        let mut state = 0x2545_f491_4f6c_dd1d_u64;
+        let mut next = || {
+            state ^= state << 13;
+            state ^= state >> 7;
+            state ^= state << 17;
+            state
+        };
+        let mut values = vec![D::zero(), D::one(), D::one().neg()];
+        for length in [1, 2, 3, 7, 15, 16, 17, 31, 40] {
+            for pattern in 0..3 {
+                let words: Vec<u32> = (0..length)
+                    .map(|_| match pattern {
+                        0 => next() as u32,
+                        1 => u32::MAX,
+                        _ => (next() as u32) & 0x8000_0001,
+                    })
+                    .collect();
+                let mut value = D {
+                    sign: if next() % 2 == 0 { 1 } else { -1 },
+                    words: Limbs::from_slice(&words),
+                    exponent: (next() % 200) as i32 - 100,
+                };
+                value.normalize();
+                // A neighbour one unit away cancels all but its lowest limbs.
+                values.push(value.add(&D::from_f64(2f64.powi(value.exponent))).unwrap());
+                values.push(value);
+            }
+        }
+        for left in &values {
+            for right in &values {
+                for sign in [right.sign, -right.sign] {
+                    assert_eq!(
+                        left.add_signed(right, sign).unwrap().components(),
+                        reference_add_signed(left, right, sign)
+                            .unwrap()
+                            .components(),
+                        "{left:?} {sign} {right:?}"
+                    );
+                }
+                assert_eq!(
+                    left.mul(right).unwrap().components(),
+                    reference_mul(left, right).components()
+                );
+            }
+        }
     }
 
     #[test]

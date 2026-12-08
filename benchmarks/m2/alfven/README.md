@@ -1270,6 +1270,52 @@ seconds. The retained pair covers two steps of each selection, and the
 smaller shift missed the performance threshold for finer calibration.
 [Retained traces and recovered comparison](../../../tests/reference/m2c_oblique_wave/c02-pcg-screen-retained-pair-20261207/verification.json)
 
+#### Search for a resolution-independent preconditioner (8 December 2026)
+
+On 7 December 2026 the owner asked for a screened-projection
+preconditioner whose iteration count does not grow with resolution.
+The study assembled the actual screened normal operator
+$A = C^{\mathsf T} V C + S$ on the registered jittered catalogs at
+$8^3$, $16^3$ and $32^3$. It used the production stopping rule
+$\lVert r\rVert \le 10^{-11}\lVert b\rVert$, with the true residual
+checked at exit and a zero initial guess. An ignored Rust probe and
+Python scripts on the dumped sparse rows gave the same Fourier counts.
+
+| Preconditioner | $8^3$ | $16^3$ | $32^3$ |
+| --- | ---: | ---: | ---: |
+| Diagonal | 298 | 701 | 1,407 |
+| Averaged Fourier, shift $D/16$ (production) | 117 | 223 | 419 |
+| Averaged Fourier, exact screen | 205 | 694 | 2,446 |
+| Multiplicative Schwarz, radius 1, with the production Fourier preconditioner | 65 | 123 | 232 |
+| Multiplicative Schwarz, radius 3 (343 cells), with the production Fourier preconditioner | — | 80 | 146 |
+| Gradient auxiliary space with exact auxiliary solve | 73 | 131 | — |
+| Smoothed-aggregation AMG | 208 | 430 | — |
+
+Every variant grew by 1.8–2.2 times per doubling of $N$. Frequency-weighted
+shifts, longitudinal penalties and two-level Jacobi–Fourier cycles
+did the same. The jittered quadratic shared-face curl has three exact
+kernel vectors at $8^3$, against 528 on the regular lattice. It
+therefore has no exact discrete gradient. Its near-kernel of about
+$N^3$ modes sits at high lattice frequency and differs from the
+averaged operator's kernel. The lowest preconditioned eigenvalue fell
+from 0.058 to 0.018 between $8^3$ and $16^3$. At $8^3$, 24% of the
+eigenvalues lie below 0.2, so deflation would need a large basis.
+Auxiliary-space and multigrid theory for curl problems needs an exact
+or $h$-accurate discrete gradient. The averaged and jittered row
+gradients both have curl norms that grow with $N$.
+
+Radius-3 patches cut the $32^3$ count 2.9 times. Each iteration then
+needs two extra operator applications and dense patch solves, so the
+trial is not cheaper than the production preconditioner. The jittered
+fixed reruns therefore keep the averaged-screen executable. A
+resolution-independent solver needs a research coarse space, such as
+local spectral (GenEO-type) modes, or a curl with an exact discrete
+gradient. The second option changes the method. The owner closed the
+item with this study and pursues neither option.
+[Measurements, spectra and decision](../../../tests/reference/m2c_oblique_wave/c02-screen-preconditioner-study-20261208/study.json) ·
+[Rust probe patch](../../../tests/reference/m2c_oblique_wave/c02-screen-preconditioner-study-20261208/probe.patch) ·
+[Analysis scripts](../../../tests/reference/m2c_oblique_wave/c02-screen-preconditioner-study-20261208/analysis/)
+
 
 
 Job 1124 compared eight and sixteen physical cores in alternating
@@ -4345,6 +4391,82 @@ header check rejected the multiline capture because it expected the
 first line to contain only its schema word. The corrected checker
 verified the original capture with the full header and face count.
 [Exact clock, raw timings and build and test receipts](../../../tests/reference/m2c_oblique_wave/c02-owner-clip-reuse-6d6788927f/verification.json).
+
+### Faster certified owner-path planning (8 December 2026)
+
+On the regular deforming $8^3$ lattice, certified owner-path topology
+planning took about 91% of a metric-event step. Three exact changes
+reduce it without changing any certified result.
+
+1. The enumerated minors are expanded along their last row. The
+   lower-order minors of the current leading rows are kept, so each is
+   formed once per prefix. With exact normalized coefficients every
+   minor is the same polynomial as the direct cofactor expansion, which
+   remains the reference.
+2. Root isolation divides out the exact start root $s^k$. Sturm chains
+   are built for the cofactor only when an interval-Horner enclosure
+   does not already exclude every root on $[0,1]$. The cofactor has the
+   same distinct roots and multiplicities on $(0,1]$. In the profiled
+   step every one of the 2,556,304 isolations had a start root and no
+   other root. Building their Sturm chains had taken 135 of the 139
+   CPU-seconds spent in isolation.
+3. Dyadic significands of up to 16 limbs are stored inline. Addition,
+   subtraction and multiplication use plain slice loops.
+
+The same minors, strict signs, roots, bases and witnesses are still
+checked, and no gate changes. With the registered B01 $8^3$ catalog,
+four threads and cap $T/128$, one metric-event step emitted
+byte-identical output. The standing wave dropped from 152.4 to 29.3 s
+and the travelling wave from 164.6 to 30.3 s, measured locally. The
+complete standing B01 window 1 (one plan, then 256 steps) took 359.3 s
+before and 195 s after. Its 2,523,609 output lines agree, apart from
+the checkpoint line that binds the executable fingerprint. The steps now
+dominate the window, mostly exact halfspace clipping during
+re-tessellation. New unit tests compare each path with the previous
+implementation.
+[Local timings and hashes](../../../tests/reference/m2c_oblique_wave/c02-event-path-speed-20261208/local-8cubed.json)
+
+Newton repeated the comparison with both sources built by the same Linux
+toolchain (jobs 1485–1494). The build job also ran `cargo fmt`, clippy
+and the 285 moving-mesh release tests. On four cores the resolved-limiter
+step took 462.6 s before and 96.1 s after, for both waves. B01 window 1
+took 1,170.9 s and 1,169.3 s before and 626.7 s and 626.6 s after. All
+four outputs agree line for line apart from the one `EVENT_CHECKPOINT`
+line per window. The checkpoint files have the same length and differ in
+95 and 96 of 82,500 bytes. The comparison counts these bytes but does
+not decode them.
+[Newton comparison](../../../tests/reference/m2c_oblique_wave/c02-event-path-speed-20261208/newton-comparison.json)
+
+### Exact hull reuse in re-tessellation (8 December 2026)
+
+After the planning change, the 256 steps took most of a B01 window. About
+two thirds of their owner clipping was the exact projected hull, which each
+cut runs again on every face of the cell. Three exact changes reduce it.
+
+1. The hull sorts and chains vertex indices, so each vertex moves into the
+   result once instead of being cloned into the sorted list and both
+   chains. The second projected axis is compared only when the first ties.
+   The extreme vertex is found by index before any exact comparison.
+2. Within one cell's clipping sequence a vertex's defining plane triple
+   fixes its stored homogeneous point. Hull order, equality and orientation
+   results are therefore kept by triple, and an unchanged face does not
+   recompute them after the next cut. Every query still ticks the
+   predicate budget.
+3. `validate` keeps the exact plane signs of each distinct final vertex,
+   and the supported-face vertex lists reuse them. A homogeneous side value
+   is the point's denominator times that of the rational point, so a copy
+   whose denominator has the other sign takes the opposite sign.
+
+Tests compare the hull with the previous implementation, cached with
+direct clipping sequences, and kept with direct signs. On the $8^3$ B01
+catalog with four threads, window 1 took 147.6 s for the standing wave
+(195 s with the planning change alone, 359.3 s before it) and 146.8 s for
+the travelling wave (193.6 s). Apart from the checkpoint line, both
+windows and both single steps are byte-identical to the planning-change
+output. A certified binary64 sign filter with exact fallback could remove
+most of the remaining exact work. The exact module excludes float
+predicates, so that filter waits for an owner decision.
+[Local timings and hashes](../../../tests/reference/m2c_oblique_wave/c02-event-path-speed-20261208/local-8cubed-hull.json)
 
 ### Parallel shared-face experiment
 

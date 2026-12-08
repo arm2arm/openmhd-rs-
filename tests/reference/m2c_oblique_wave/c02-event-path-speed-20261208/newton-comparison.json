@@ -1,0 +1,178 @@
+{
+  "all_identical_apart_from_executable_binding": true,
+  "binaries": [
+    "ff31d10f29840e06de1edcf1d7f27aa54124c10603cf71c1e73f2c4dd428127d  bin/base/m2c-alfven",
+    "121c3f7ed9a60a2c2c5f0b029ea4dc27adc6b3d29774b43937ae06f48d7cefdc  bin/new/m2c-alfven"
+  ],
+  "cases": [
+    {
+      "args": [
+        "metric-event-split-resolved-limiters-step",
+        "standing",
+        "catalog.txt",
+        "4",
+        "128",
+        "8",
+        "0"
+      ],
+      "first_difference": null,
+      "hosts": {
+        "base": "nnew001",
+        "new": "nnew002"
+      },
+      "identical_apart_from_executable_binding": true,
+      "mode": "step",
+      "returncode": {
+        "base": 0,
+        "new": 0
+      },
+      "seconds": {
+        "base": 462.640851020813,
+        "new": 96.1114592552185
+      },
+      "speedup": 4.813586793977361,
+      "stdout_lines": {
+        "different": 0,
+        "executable_bound": 0,
+        "identical": 16407,
+        "lines": 16407
+      },
+      "stdout_sha256": {
+        "base": "9e37c4ef2c4818924ee087fd0f2968470b9170dd7957140b34023596e6227b4b",
+        "new": "9e37c4ef2c4818924ee087fd0f2968470b9170dd7957140b34023596e6227b4b"
+      },
+      "wave": "standing"
+    },
+    {
+      "args": [
+        "metric-event-split-resolved-limiters-checkpoint",
+        "standing",
+        "catalog.txt",
+        "4",
+        "128",
+        "8",
+        "0",
+        "checkpoint.bin"
+      ],
+      "checkpoint": {
+        "bytes": [
+          82500,
+          82500
+        ],
+        "differing_bytes": 95
+      },
+      "first_difference": null,
+      "hosts": {
+        "base": "nnew002",
+        "new": "nnew002"
+      },
+      "identical_apart_from_executable_binding": true,
+      "mode": "window",
+      "returncode": {
+        "base": 0,
+        "new": 0
+      },
+      "seconds": {
+        "base": 1170.8821847438812,
+        "new": 626.6611387729645
+      },
+      "speedup": 1.8684454999659468,
+      "stdout_lines": {
+        "different": 0,
+        "executable_bound": 1,
+        "identical": 2523608,
+        "lines": 2523609
+      },
+      "stdout_sha256": {
+        "base": "46fdf8d2dc50e562603399a8ed0b97f349ec1a9d9c95bb586c0a4c1d1e778f60",
+        "new": "f527f1446d19174f9f956af8c4dcc17c3cad21c78945ed44e50b018e0e11ef73"
+      },
+      "wave": "standing"
+    },
+    {
+      "args": [
+        "metric-event-split-resolved-limiters-step",
+        "travelling",
+        "catalog.txt",
+        "4",
+        "128",
+        "8",
+        "0"
+      ],
+      "first_difference": null,
+      "hosts": {
+        "base": "nnew001",
+        "new": "nnew002"
+      },
+      "identical_apart_from_executable_binding": true,
+      "mode": "step",
+      "returncode": {
+        "base": 0,
+        "new": 0
+      },
+      "seconds": {
+        "base": 462.8620240688324,
+        "new": 96.12441730499268
+      },
+      "speedup": 4.815238802438925,
+      "stdout_lines": {
+        "different": 0,
+        "executable_bound": 0,
+        "identical": 16407,
+        "lines": 16407
+      },
+      "stdout_sha256": {
+        "base": "d5150eff559f9b64c4b74931eb79617e6ed046e9d5d738dd06cd8b0c1464a57f",
+        "new": "d5150eff559f9b64c4b74931eb79617e6ed046e9d5d738dd06cd8b0c1464a57f"
+      },
+      "wave": "travelling"
+    },
+    {
+      "args": [
+        "metric-event-split-resolved-limiters-checkpoint",
+        "travelling",
+        "catalog.txt",
+        "4",
+        "128",
+        "8",
+        "0",
+        "checkpoint.bin"
+      ],
+      "checkpoint": {
+        "bytes": [
+          82500,
+          82500
+        ],
+        "differing_bytes": 96
+      },
+      "first_difference": null,
+      "hosts": {
+        "base": "nnew002",
+        "new": "nnew002"
+      },
+      "identical_apart_from_executable_binding": true,
+      "mode": "window",
+      "returncode": {
+        "base": 0,
+        "new": 0
+      },
+      "seconds": {
+        "base": 1169.3176782131195,
+        "new": 626.6023554801941
+      },
+      "speedup": 1.8661239747766634,
+      "stdout_lines": {
+        "different": 0,
+        "executable_bound": 1,
+        "identical": 2523608,
+        "lines": 2523609
+      },
+      "stdout_sha256": {
+        "base": "2c62e0d73a2c76b4a2bd3757e2b82ae4b268733db771b259c3d62e6cfb7b02fe",
+        "new": "9052cb76f8f04b488d09a8a7e904135af12f51f51144c8c18d8afcb5153c8634"
+      },
+      "wave": "travelling"
+    }
+  ],
+  "schema": "openmhd-c02-event-path-speed-v1"
+}
