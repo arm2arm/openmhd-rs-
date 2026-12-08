@@ -41,7 +41,20 @@ def load_run(folder):
     size, digest = sha256_file(folder / "initial.txt")
     require((size, digest) == (pin["bytes"], pin["sha256"]), "initial export bytes of the report")
     require(report["final_time"] == case["end"] and report["accepted_steps"] > 0, "a run that reached its end")
+    frozen_row(case)
     return case, report
+
+
+def frozen_row(case):
+    """The single freeze_v1.json row this case runs, with its frozen threads, cap and endpoint."""
+    from run_c03_case import FREEZE, driver_fixture, driver_motion
+
+    rows = [row for row in json.loads(FREEZE.read_bytes())["matrix"]
+            if (driver_fixture(row), row["n"], driver_motion(row)) == (case["fixture"], case["n"], case["motion"])]
+    require(len(rows) == 1 and rows[0]["threads"] == case["threads"] and rows[0]["cap_count"] == case["cap_count"]
+            and float(rows[0]["end_time"]) == case["end"] and case["audit"] is False,
+            "the case is a frozen C03 matrix row")
+    return rows[0]
 
 
 def initial_cells(folder, n):

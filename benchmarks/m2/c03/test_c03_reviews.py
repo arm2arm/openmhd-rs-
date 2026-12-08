@@ -50,6 +50,17 @@ class CampaignTests(unittest.TestCase):
         self.assertTrue(all(plan["segments"] == 1 for name, plan in plans.items() if "vortex-n64" not in name))
 
 
+    def test_phase2_launch_follows_the_phase1_stop_decision(self):
+        rows = launch.phase_rows(json.loads(FREEZE.read_bytes()), "phase2")
+        decision = dict(schema="openmhd-c03-phase1-review-v1", staging_margins_passed=True,
+                        phase2_may_start=dict(blast=True, vortex=False))
+        allowed, stopped = launch.allowed_phase2(rows, decision)
+        self.assertEqual([row["id"] for row in allowed], ["blast-n64-fixed", "blast-n64-rigid"])
+        self.assertEqual(stopped, ["vortex-n64-fixed", "vortex-n64-rigid"])
+        decision.update(staging_margins_passed=False, phase2_may_start=dict(blast=True, vortex=True))
+        self.assertEqual(launch.allowed_phase2(rows, decision)[0], [])
+
+
 class BoostTests(unittest.TestCase):
     def test_undo_boost_inverts_the_joint_galilean_transform(self):
         mass, momentum, energy, boost = 2., [1., -2., .5], 7., (10., 7., -3.)

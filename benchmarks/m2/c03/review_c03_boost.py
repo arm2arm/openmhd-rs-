@@ -23,9 +23,13 @@ from review_initial import LOCAL_LIMIT, require
 
 
 SCHEMA = "openmhd-c03-joint-boost-v1"
-# Frozen in freeze_v1.json: the tube_z loop gate covers its magnetic field only.
+FROZEN = json.loads(Path(__file__).with_name("freeze_v1.json").read_bytes())["limits"]["boost"]
+# The tube_z loop gate covers its magnetic field only; every other gate is BOOST_LIMIT.
 LOOP_FIELD = "c03-field-advection-v1:tube_z"
-LOOP_LIMIT = 1e-3
+LOOP_LIMIT = FROZEN["limits"][LOOP_FIELD]
+require(FROZEN["geometry"] == LOCAL_LIMIT and LOOP_LIMIT == 1e-3
+        and all(v == BOOST_LIMIT for k, v in FROZEN["limits"].items() if k != LOOP_FIELD),
+        "boost limits equal freeze_v1.json")
 GROUPS = ("mass_density", "momentum_density", "energy_density", "pressure", "magnetic")
 
 
@@ -103,7 +107,7 @@ def review(base_folder, boosted_folder):
         snapshots.append(compare(old, new, time, boost, scale))
     loop = fixture == LOOP_FIELD
     gated = ("magnetic",) if loop else GROUPS
-    limit = LOOP_LIMIT if loop else BOOST_LIMIT
+    limit = FROZEN["limits"][fixture]
     largest = max(row["measures"][name]["maximum"] for row in snapshots for name in gated)
     physical = [base_report["physical"]["passed"], report["physical"]["passed"]]
     return dict(schema=SCHEMA, fixture=fixture, n=n, boost=list(boost), base_motion="fixed", motion=case["motion"],

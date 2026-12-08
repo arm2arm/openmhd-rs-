@@ -106,12 +106,30 @@ def control(driver, program, fixture, end, motion, targets, folder):
                 stitched={key: value for key, value in stitched.items() if key != "case"}, case=case)
 
 
+def altered_targets(source, folder):
+    """The same field and mesh with one target word moved by one ulp, and a non-canonical copy."""
+    lines = source.read_bytes().split(b"\n")
+    words = lines[1].split(b" ")
+    words[-1] = f"{int(words[-1], 16) + 1:016x}".encode()
+    moved = folder / "moved-targets.txt"
+    moved.write_bytes(b"\n".join([lines[0], b" ".join(words), *lines[2:]]))
+    words[-1] = words[-1].upper() if words[-1].upper() != words[-1] else b"+" + words[-1][1:]
+    uppercase = folder / "noncanonical-targets.txt"
+    uppercase.write_bytes(b"\n".join([lines[0], b" ".join(words), *lines[2:]]))
+    return moved, uppercase
+
+
 def rejections(driver, targets, folder):
     sphere = targets["c03-field-advection-v1:sphere"]
     tube = targets["c03-field-advection-v1:tube_z"]
     state = folder / "origin.bin"
     base = ["periodic-orszag-tang-v1", "8", "2", "fixed", "0.001953125", "4"]
     success(invoke(driver, [OPTION], "segment", base, (1, state)), "rejection fixture checkpoint")
+    advected = folder / "sphere.bin"
+    sphere_case = ["c03-field-advection-v1:sphere", "8", "2", "fixed", "0.0078125", "4"]
+    success(invoke(driver, [OPTION, "--targets", str(sphere["path"])], "segment", sphere_case, (1, advected)),
+            "sphere rejection checkpoint")
+    moved, noncanonical = altered_targets(sphere["path"], folder)
     unused = folder / "unused.bin"
     cases = dict(
         default_profile_rest=([], "evolve", ["periodic-blast-v1", "8", "2", "rigid-rest", "0.02", "16"],
@@ -129,6 +147,10 @@ def rejections(driver, targets, folder):
                             "different C03 evolution case"),
         advection_on_default=([], "evolve", ["c03-field-advection-v1:sphere", "8", "2", "fixed", "1", "512"],
                               "expected periodic-blast-v1 or periodic-orszag-tang-v1"),
+        other_targets_resume=([OPTION, "--targets", str(moved)], "resume", [*sphere_case, 1, advected, unused],
+                              "different C03 evolution case"),
+        noncanonical_target_word=([OPTION, "--targets", str(noncanonical)], "initial", sphere_case[:4],
+                                  "16-digit binary64 words"),
     )
     outcomes = {}
     for label, (prefix, mode, args, message) in cases.items():

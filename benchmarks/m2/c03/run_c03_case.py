@@ -111,7 +111,8 @@ def segment(root, identifier, driver, steps, targets):
     row = matrix_row(identifier)
     require(sha256_file(driver) == case["program_sha256"], "the registered executable")
     done = segments(folder)
-    require(not done or not done[-1]["finished"], "an unfinished chain")
+    require(not done or (done[-1]["returncode"] == 0 and not done[-1]["finished"]),
+            "an unfinished chain whose last segment succeeded")
     index = len(done)
     stem = folder / f"seg-{index:03d}"
     out, err, state = (stem.with_suffix(suffix) for suffix in (".out", ".err", ".ckpt"))

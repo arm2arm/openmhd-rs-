@@ -19,6 +19,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -37,7 +38,7 @@ def load(path):
 
 
 def write(path, value):
-    with Path(path).open("x") as stream:
+    with Path(path).open("w") as stream:
         json.dump(value, stream, sort_keys=True, indent=2, allow_nan=False)
         stream.write("\n")
 
@@ -70,9 +71,10 @@ def run_status(runs, row):
 
 
 def reviewer(script, *args, output):
-    """Run one frozen reviewer; its exit status only reports its own verdict."""
+    """Run one frozen reviewer afresh; its exit status only reports its own verdict."""
+    Path(output).unlink(missing_ok=True)
     result = subprocess.run([sys.executable, "-B", str(HERE / script), *map(str, args)], capture_output=True)
-    if Path(output).exists():
+    if Path(output).exists() and result.returncode in (0, 1):
         return load(output)
     return dict(passed=False, error=result.stderr.decode("utf8", "replace")[-1200:])
 
@@ -122,7 +124,9 @@ def phase1(campaign):
                    staging_margins_passed=margins_ok, phase2_may_start=go)
     write(out / "phase1.json", summary)
     print(json.dumps(dict(staging=staging, phase2_may_start=go, all_physical_passed=summary["all_physical_passed"],
-                          failed=[k for k, v in status.items() if not v["physical_passed"]],
+                          failed=[k for k, v in status.items() if v["state"] not in ("finished", "incomplete")
+                                  or (v["state"] == "finished" and not v["physical_passed"])],
+                          incomplete=[k for k, v in status.items() if v["state"] == "incomplete"],
                           boosts={k: v["passed"] for k, v in summary["boosts"].items()},
                           ladders={k: v["passed"] for k, v in summary["ladders"].items()}), sort_keys=True))
 
@@ -170,18 +174,29 @@ def phase2(campaign, ct_root, ct_list):
                 extract_snapshot(runs / row["id"] / "stitched.txt", snapshot)
             inputs = work / "inputs"
             if not inputs.exists():
-                subprocess.run([sys.executable, "-B", str(HERE / "voronoi_cartesian_remap.py"), str(snapshot),
-                                str(runs / row["id"] / "initial.txt"), str(row["n"]), "16", str(inputs)], check=True)
+                # Build the inputs aside and rename them, so a failure leaves nothing to reuse.
+                staging = work / "inputs.partial"
+                if staging.exists():
+                    shutil.rmtree(staging)
+                remap = subprocess.run([sys.executable, "-B", str(HERE / "voronoi_cartesian_remap.py"),
+                                        str(snapshot), str(runs / row["id"] / "initial.txt"), str(row["n"]), "16",
+                                        str(staging)], capture_output=True)
+                if remap.returncode != 0:
+                    entry["accuracy"] = dict(passed=False, error=remap.stderr.decode("utf8", "replace")[-1200:])
+                    entry["accuracy_passed"] = entry["passed"] = False
+                    results[row["id"]] = entry
+                    continue
                 levels = [32, 64, 128]
-                files = {name: sha256_pin(inputs / name) for name in ("remap.json", "grid.npz")}
+                files = {name: sha256_pin(staging / name) for name in ("remap.json", "grid.npz")}
                 cycles = {}
                 for n in levels:
                     cycle, path = tables[fixture, n]
-                    (inputs / f"ct-n{n}.tab.gz").symlink_to(path)
+                    (staging / f"ct-n{n}.tab.gz").symlink_to(path)
                     files[f"ct-n{n}.tab.gz"] = sha256_pin(path)
                     cycles[str(n)] = cycle
-                write(inputs / "case.json", dict(fixture=fixture, time=float(row["end_time"]), comparison_n=16,
-                                                 ct_levels=levels, ct_cycles=cycles, files=files))
+                write(staging / "case.json", dict(fixture=fixture, time=float(row["end_time"]), comparison_n=16,
+                                                  ct_levels=levels, ct_cycles=cycles, files=files))
+                staging.rename(inputs)
             target = work / "accuracy.json"
             if target.exists():
                 target.unlink()
@@ -190,12 +205,15 @@ def phase2(campaign, ct_root, ct_list):
             snapshot.unlink()
             accuracy = entry["accuracy"].get("reference_accuracy", {})
             entry["accuracy_passed"] = accuracy.get("passed", False)
+        entry["passed"] = (status["physical_passed"] and entry.get("divergence", {}).get("passed", False)
+                           and entry.get("accuracy_passed", False))
         results[row["id"]] = entry
     summary = dict(schema="openmhd-c03-phase2-review-v1", rows={
         key: dict(state=value["run"]["state"], physical_passed=value["run"]["physical_passed"],
                   minimum_cfl_to_dt=value["run"].get("minimum_cfl_to_dt"),
                   minimum_pressure=value["run"].get("minimum_pressure"),
                   divergence=value.get("divergence"), accuracy_passed=value.get("accuracy_passed"),
+                  passed=value["passed"],
                   accuracy=value.get("accuracy", {}).get("reference_accuracy"),
                   error=value.get("accuracy", {}).get("error"))
         for key, value in results.items()})

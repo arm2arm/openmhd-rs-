@@ -113,7 +113,9 @@ impl Targets {
             }
             let mut target = [0.; 3];
             for (value, word) in target.iter_mut().zip([x, y, z]) {
-                if word.len() != 16 {
+                // Only the canonical lowercase form, as the Python writer emits.
+                if word.len() != 16 || !word.bytes().all(|c| matches!(c, b'0'..=b'9' | b'a'..=b'f'))
+                {
                     return Err("F02 targets are 16-digit binary64 words".into());
                 }
                 *value = f64::from_bits(u64::from_str_radix(word, 16)?);

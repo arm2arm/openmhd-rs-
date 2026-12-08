@@ -3,7 +3,10 @@
     python3 launch.py CAMPAIGN phase1|phase2 [--dry-run]
 
 Phase 1 is every staging, ladder and boost row; phase 2 is the four 64^3
-accuracy rows. Threads and memory come from freeze_v1.json. A row whose
+accuracy rows, filtered by the stop decision in reviews/phase1.json: nothing
+starts unless both staging margins passed, and a fixture starts only if its own
+staging runs passed their physical checks. Threads and memory come from
+freeze_v1.json. A row whose
 estimated wall time exceeds 10 hours runs as a self-chaining chain of segments
 of about 8 hours each. Each segment gets one spare step for a shorter final
 step, and a time limit of twice its estimate plus 30 minutes.
@@ -31,6 +34,16 @@ def phase_rows(freeze, phase):
     return [row for row in rows if row["role"] != "accuracy"]
 
 
+def allowed_phase2(rows, decision):
+    """Apply the Phase 1 stop decision: margins gate everything, physics gates each fixture."""
+    assert decision["schema"] == "openmhd-c03-phase1-review-v1", "a Phase 1 review"
+    if not decision["staging_margins_passed"]:
+        return [], [row["id"] for row in rows]
+    tags = {"periodic-blast-v1": "blast", "periodic-orszag-tang-v1": "vortex"}
+    allowed = [row for row in rows if decision["phase2_may_start"][tags[row["fixture"]]] is True]
+    return allowed, [row["id"] for row in rows if row not in allowed]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("campaign", type=Path)
@@ -42,6 +55,10 @@ def main():
     freeze = json.loads((source / "benchmarks/m2/c03/freeze_v1.json").read_text())
     rows = phase_rows(freeze, args.phase)
     assert len(rows) == (24 if args.phase == "phase1" else 4), "the frozen phase size"
+    stopped = []
+    if args.phase == "phase2":
+        rows, stopped = allowed_phase2(rows, json.loads((campaign / "reviews" / "phase1.json").read_text()))
+        print("stopped by the Phase 1 stop rules:", stopped or "none")
     record = campaign / f"launch-{args.phase}.json"
     assert args.dry_run or not record.exists(), "phase already launched"
     (campaign / "logs").mkdir(exist_ok=True)
@@ -58,7 +75,8 @@ def main():
         submitted.append(dict(id=row["id"], job=job, command=command, **schedule))
         print(row["id"], job, schedule)
     if not args.dry_run:
-        record.write_text(json.dumps(dict(phase=args.phase, rows=submitted), indent=2, sort_keys=True) + "\n")
+        record.write_text(json.dumps(dict(phase=args.phase, rows=submitted, stopped=stopped), indent=2,
+                                     sort_keys=True) + "\n")
 
 
 if __name__ == "__main__":

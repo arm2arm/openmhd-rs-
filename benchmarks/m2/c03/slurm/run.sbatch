@@ -38,8 +38,11 @@ if [ ! -e "$runs/$id/case.json" ]; then
     bound "$py" -B "$runner" prepare "$runs" "$id" "$driver" "${targets[@]}"
 fi
 start=$(date +%s.%N)
-status=$(bound "$py" -B "$runner" segment "$runs" "$id" "$driver" "$steps" "${targets[@]}")
-printf '%s segment %s %s %s\n' "$SLURM_JOB_ID" "$status" "$start" "$(date +%s.%N)" >> "$runs/$id/jobs.log"
+code=0
+status=$(bound "$py" -B "$runner" segment "$runs" "$id" "$driver" "$steps" "${targets[@]}") || code=$?
+printf '%s segment %s %s %s %s\n' "$SLURM_JOB_ID" "${status:-failed}" "$code" "$start" "$(date +%s.%N)" \
+    >> "$runs/$id/jobs.log"
+test "$code" = 0
 "$py" -B "$runner" stitch "$runs" "$id" "${targets[@]}" > "$runs/$id/review-$SLURM_JOB_ID.json"
 if [ "$status" = continue ]; then
     next=$(sbatch --parsable --job-name="$SLURM_JOB_NAME" --partition="$SLURM_JOB_PARTITION" --nodes=1 --ntasks=1 \

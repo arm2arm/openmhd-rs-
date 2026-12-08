@@ -50,7 +50,13 @@ def endpoint_error(folder, field, motion):
     lower, upper, info = intervals(field, n, end, shift)
     error = magnetic_error(magnetic, lower, upper, volumes)
     physical = report["physical"]
+    misfit = physical["initial"]
+    # The t=0 projection misfit bounds what E_n can say about transport alone.
+    initial = dict(target_l1=misfit["target_l1_over_scale"] * scale,
+                   target_l1_over_scale=misfit["target_l1_over_scale"],
+                   max_target_deviation_over_scale=misfit["max_target_deviation_over_scale"])
     return dict(n=n, case=case, trace_sha256=report["sha256"], chart_shift=list(shift), evaluator=info,
+                initial_projection_misfit=initial,
                 l1_error_interval=error, l1_error_interval_over_scale=[e / scale for e in error],
                 stitched_physical_passed=physical["passed"], stages=physical["stages"],
                 divergence_reported=physical["endpoint"]["dimensionless_divergence_rms"])
