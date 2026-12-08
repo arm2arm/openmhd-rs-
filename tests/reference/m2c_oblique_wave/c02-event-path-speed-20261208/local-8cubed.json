@@ -1,0 +1,38 @@
+{
+  "schema": "openmhd-c02-event-path-local-v1",
+  "purpose": "Wall time and byte identity of one deforming metric-event step before and after the faster certified owner-path planning",
+  "machine": "Apple M5 Max (18 logical CPUs), macOS, rustc 1.85.1, release profile, no extra features",
+  "command": "m2c-alfven metric-event-step WAVE catalog.txt 4 128 8",
+  "catalog": {"mesh": "regular 8^3", "motion": "deforming", "sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3", "note": "the registered B01 8^3 catalog"},
+  "threads": 4,
+  "base": {"revision": "fc8bc015511b46b844260df0944bc05a2131afa6", "binary_sha256": "b827ab0bfd0b2b9c9ac2af71c646231358e9a83c82f6a786e05b52fa092bb410"},
+  "new": {"revision": "0ea4a68b6b2763c8e0ac683dbb11938ed064824b", "binary_sha256": "c6ecea351c1ddd3617f3ef8c824cabe22446cec8dbfc3f0803429b12aa6e05d0"},
+  "cases": [
+    {"wave": "standing", "stdout_sha256": "dffe54ac81c5384ff97bad3fe90e9c0a094dc01c946e0b10b1d2d9d1db70c367", "stdout_bytes": 6727651,
+     "identical": true, "seconds": {"base": [152.42], "new": [29.30]}, "user_cpu_seconds": {"base": [514.83], "new": [88.59]}},
+    {"wave": "travelling", "stdout_sha256": "7b8f4369168a88df9b675b3652c641befc1c86f8dc5dd6084feeff1c1d5822ec", "stdout_bytes": 6727653,
+     "identical": true, "seconds": {"base": [164.58], "new": [30.31]}, "user_cpu_seconds": {"base": [561.82], "new": [92.25]}}
+  ],
+  "standing_increments": {
+    "note": "Development builds on the same standing step; each produced the same stdout bytes. Single runs, so differences of a few percent are within run-to-run variation.",
+    "rows": [
+      {"build": "base", "seconds": 152.42, "user_cpu_seconds": 514.83},
+      {"build": "+ prefix-shared minors", "seconds": 83.02, "user_cpu_seconds": 255.98},
+      {"build": "+ start-root cofactor isolation with enclosure prescreen", "seconds": 45.21, "user_cpu_seconds": 138.33},
+      {"build": "+ 16 inline limbs", "seconds": 42.66, "user_cpu_seconds": 129.95},
+      {"build": "+ slice-loop add/sub/mul", "seconds": 28.50, "user_cpu_seconds": 85.23},
+      {"build": "same with 8 inline limbs (not adopted)", "seconds": 31.39, "user_cpu_seconds": 92.10}
+    ]
+  },
+  "profile_before": {
+    "tool": "macOS sample, 20 s of the base standing step",
+    "certified_planning_share_of_main_thread": 0.91,
+    "isolation": "2,556,304 isolate calls took 139.1 CPU-seconds, 135.4 of them building Sturm chains; every call had an exact root at s = 0 and no other root in (0,1] (instrumented build with shared minors, same predicates)"
+  },
+  "checks": {
+    "cargo_fmt_check": "pass",
+    "cargo_clippy_all_targets_all_features_deny_warnings": "pass",
+    "cargo_test_workspace": "775 passed, 0 failed, 10 ignored in 67 suites (debug profile)"
+  },
+  "gates_changed": false
+}

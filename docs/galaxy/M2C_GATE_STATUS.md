@@ -106,7 +106,12 @@ cap and thresholds are unchanged.
    out of reach with the current geometry path and Newton allocation. The
    owner chose a faster certified event path (7 December 2026). It must keep
    every certified check: GCL, budgets, projection residual, positivity and
-   fallbacks. This page does not change the gate.
+   fallbacks. This page does not change the gate. The first part (8 December)
+   shares minors across the exact enumeration, isolates roots on the
+   start-root cofactor and stores short dyadics inline. One deforming $8^3$
+   step gives byte-identical output in about one fifth of the time
+   ([local evidence](../../tests/reference/m2c_oblique_wave/c02-event-path-speed-20261208/local-8cubed.json)).
+   A Newton comparison of B01 window 1 on both waves is running.
 4. **Projection cost.** The screened projection takes 92–94% of each jittered
    64³ step, and its iteration count roughly doubles per grid halving (about 850
    per solve at 32³, 1,603 at 64³). Three cheaper preconditioner trials missed
