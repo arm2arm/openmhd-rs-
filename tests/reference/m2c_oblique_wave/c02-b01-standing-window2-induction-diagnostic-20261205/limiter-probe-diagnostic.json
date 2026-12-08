@@ -1,0 +1,267 @@
+{
+  "pairs": [
+    {
+      "common_donor_rows": 6124,
+      "executions": [
+        {
+          "binary": {
+            "bytes": 3120024,
+            "sha256": "37b4e3e4c569ed8b8ff5c51ae1d748ea0e2caa67631f7e6b65a1ec2080cd2c66"
+          },
+          "catalog": {
+            "bytes": 84636,
+            "sha256": "56d3ec0ae150cf0d1f12ce097dbb156a0cf75f9ab65c4753b8458092c30654f3"
+          },
+          "checkpoint": {
+            "bytes": 82496,
+            "sha256": "e4c9e4c2ff149421ef2d9ea1a67cc580a3ca0f4647723db6467fb5b795224b13"
+          },
+          "location": "initial",
+          "observation": {
+            "bytes": 132896,
+            "sha256": "04494c151daac06e24b6b504df2ecf2a8e889994bbb977a67044717d6e7397d5"
+          },
+          "raw_sha256": "f4d609a36ee980e221079f0c4c5ce1d6039c70fb8d55ae96e17d5bae46302bdb",
+          "returncode": 0,
+          "review": {
+            "bytes": 1035389,
+            "sha256": "a5d37cda8b04e8718ae2e7d249530bf6f949562668ed46bcfd73a0896e85d0fd"
+          },
+          "snapshot_sha256": "9cb96a6b3b3bcaa8832d9dd9fcf87c7775c010a63ae8629459b23fa3172cad9d",
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 1547971,
+            "sha256": "716e50b406d04f4c7b6ab824a18ef7df6b083a2797eae5464bfcb65f4da52ed9"
+          },
+          "workflow": "slurm/550"
+        },
+        {
+          "binary": {
+            "bytes": 3120024,
+            "sha256": "37b4e3e4c569ed8b8ff5c51ae1d748ea0e2caa67631f7e6b65a1ec2080cd2c66"
+          },
+          "catalog": {
+            "bytes": 84668,
+            "sha256": "1e63ec48558a5812fea373729e04ae39240564b0ea8142621801f038c878b372"
+          },
+          "checkpoint": {
+            "bytes": 82496,
+            "sha256": "1c8e478251cc04bb02af7db6c629585b8b41c02044901eff788b7ea7c7068d45"
+          },
+          "location": "initial",
+          "observation": {
+            "bytes": 132896,
+            "sha256": "b54e690316fd8f0394a333191738e54e11967a81bcf28402a5f41d1cd245b98f"
+          },
+          "raw_sha256": "e67613216407fe2aa498ff3e570a7bf32af7c1e221f3cd6149df0ba8edc0d7fe",
+          "returncode": 0,
+          "review": {
+            "bytes": 1035578,
+            "sha256": "9aa0e3d3cd5a374dc2e013974936467e4dee15aadb838f5f61401a3724154098"
+          },
+          "snapshot_sha256": "5bdbae43fb7d3dd449637525523b1580da60df349b1d44cbc308864bf08e94e1",
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 1552703,
+            "sha256": "681d4ef0e1f176478ba77373167dfdf5ea51a1e6d38846394d7b4773b3e69a93"
+          },
+          "workflow": "slurm/551"
+        }
+      ],
+      "frames": [
+        {
+          "boost": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "original": [
+            25,
+            4.064559419185826e-12
+          ],
+          "resolved_limiter": [
+            25,
+            4.064431254083575e-12
+          ],
+          "time": 0.0020879784524408156
+        },
+        {
+          "boost": [
+            2.0,
+            -1.0,
+            0.5
+          ],
+          "original": [
+            25,
+            4.064364910455992e-12
+          ],
+          "resolved_limiter": [
+            25,
+            4.064412612220889e-12
+          ],
+          "time": 0.0020879784524408156
+        }
+      ],
+      "geometric_donor_flips": 0,
+      "largest_geometric_donor_flips": [],
+      "location": "initial",
+      "maximum_unmatched_face_area": [
+        2.2491850646134826e-21,
+        2.952786270227582e-21
+      ],
+      "rates_over_wave_amplitude": {
+        "correction": 4.818707349787205e-05,
+        "geometry": 3.5873113213917283e-09,
+        "raw": 5.464355664945715e-05,
+        "realized": 1.5366320620464123e-05,
+        "resolved_limiter_correction": 1.520225157550121e-08,
+        "resolved_limiter_raw": 3.985520188487591e-08,
+        "resolved_limiter_realized": 3.579711721892433e-08,
+        "resolved_limiter_target": 4.019220735844575e-08,
+        "target": 4.0192207350138615e-08
+      },
+      "unique_donor_rows": [
+        74,
+        96
+      ]
+    },
+    {
+      "common_donor_rows": 6124,
+      "executions": [
+        {
+          "binary": {
+            "bytes": 3120024,
+            "sha256": "37b4e3e4c569ed8b8ff5c51ae1d748ea0e2caa67631f7e6b65a1ec2080cd2c66"
+          },
+          "catalog": {
+            "bytes": 84828,
+            "sha256": "421bc0528341d6a83272d63bfd9d13f4155bdc233ab0c1fa97958e7a8928c99f"
+          },
+          "checkpoint": {
+            "bytes": 82496,
+            "sha256": "ee9de584280c103339fead222852b5bb2fd9b16a12e94f830d96dd0e9703a6e1"
+          },
+          "location": "final",
+          "observation": {
+            "bytes": 132896,
+            "sha256": "1fcf1e2c03dfb106b45efa9cf7cb9c73a85eed006db6e9e358cf8c503a6f4c16"
+          },
+          "raw_sha256": "f4d609a36ee980e221079f0c4c5ce1d6039c70fb8d55ae96e17d5bae46302bdb",
+          "returncode": 0,
+          "review": {
+            "bytes": 1035389,
+            "sha256": "a5d37cda8b04e8718ae2e7d249530bf6f949562668ed46bcfd73a0896e85d0fd"
+          },
+          "snapshot_sha256": "26a54572f1ad6be2faebbc94ef9070b1070d2cca3d2048b3c8c6071d0fb39002",
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 1547971,
+            "sha256": "6af0a3fedf900264ac45cddf400dc1cab59a6c405c42c5e439595208de686c82"
+          },
+          "workflow": "slurm/550"
+        },
+        {
+          "binary": {
+            "bytes": 3120024,
+            "sha256": "37b4e3e4c569ed8b8ff5c51ae1d748ea0e2caa67631f7e6b65a1ec2080cd2c66"
+          },
+          "catalog": {
+            "bytes": 84748,
+            "sha256": "7748fdbb9b98b87eee79561e561f2876bf1b46f8b109363fe3fa9a8327897d77"
+          },
+          "checkpoint": {
+            "bytes": 82496,
+            "sha256": "082e40de3a07804fefb750fe0c962d9b803abfcd2a2fb2515f74b079bb569e7b"
+          },
+          "location": "final",
+          "observation": {
+            "bytes": 132896,
+            "sha256": "49382549674c1673827317938689f4b2ccfa3112bcb1e0cf170405b935653597"
+          },
+          "raw_sha256": "e67613216407fe2aa498ff3e570a7bf32af7c1e221f3cd6149df0ba8edc0d7fe",
+          "returncode": 0,
+          "review": {
+            "bytes": 1035578,
+            "sha256": "9aa0e3d3cd5a374dc2e013974936467e4dee15aadb838f5f61401a3724154098"
+          },
+          "snapshot_sha256": "8ffc74527fc99abd50856387654e77f4622dd4fedca436fc42f103a8857f12a5",
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 1552703,
+            "sha256": "7f39b6dcfa224fa3e3f16957dbd86a87ab959271ede22f63e2f406fedc085c38"
+          },
+          "workflow": "slurm/551"
+        }
+      ],
+      "frames": [
+        {
+          "boost": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "original": [
+            25,
+            5.375144052455834e-12
+          ],
+          "resolved_limiter": [
+            25,
+            5.375576565404529e-12
+          ],
+          "time": 0.004175956904881631
+        },
+        {
+          "boost": [
+            2.0,
+            -1.0,
+            0.5
+          ],
+          "original": [
+            25,
+            5.374354685540128e-12
+          ],
+          "resolved_limiter": [
+            25,
+            5.375597140517034e-12
+          ],
+          "time": 0.004175956904881631
+        }
+      ],
+      "geometric_donor_flips": 0,
+      "largest_geometric_donor_flips": [],
+      "location": "final",
+      "maximum_unmatched_face_area": [
+        8.992792618088964e-21,
+        1.1808886050496297e-20
+      ],
+      "rates_over_wave_amplitude": {
+        "correction": 5.4245491743796344e-05,
+        "geometry": 2.6189864816144466e-08,
+        "raw": 6.141216966015401e-05,
+        "realized": 1.676123120415562e-05,
+        "resolved_limiter_correction": 7.247662397467945e-08,
+        "resolved_limiter_raw": 2.866835874269005e-07,
+        "resolved_limiter_realized": 2.7746160945916254e-07,
+        "resolved_limiter_target": 3.0809168906166256e-07,
+        "target": 3.080916890681785e-07
+      },
+      "unique_donor_rows": [
+        74,
+        96
+      ]
+    }
+  ],
+  "schema": "m2c-b01-potential-limiter-checkpoint-diagnostic-v1"
+}

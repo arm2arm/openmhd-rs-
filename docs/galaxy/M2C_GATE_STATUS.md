@@ -30,7 +30,7 @@ single named solver configuration has passed all 12 yet.
 | F02 | Smooth bump order ≥1.8; nonsmooth errors decrease; rigid drift ≤1e-10 | Scoped qualification for `openmhd-f02-periodic-kinematic-characteristic-v1` | All 144 crossings and 48 ladders passed; sphere orders 3.008–3.183 | [F02 qualification](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-qualification.json) |
 | C01 | Gas budgets and uniform-state drift ≤1e-10; exact per-face antisymmetry | Passed (scoped C01 suite) | Six smooth trajectories, the 319-interval topology trajectory and six oblique permutations passed; maximum uniform-state drift 2.97e-15 | [C01 qualification](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-uniform-qualification.json) · [Stage review](M2C_C01_STAGE_REVIEW.md#scoped-c01-qualification) |
 | C02 | Finest-three B L1 order ≥1.8; finest B error / 0.1 ≤ 0.02; budgets ≤1e-10; positive states. Two waves × regular/jitter × fixed/rigid/deforming at N=8–64 | **Open** | 6 of 12 families have a passing ladder, using three different named reconstructions; the matrix below lists each family | [C02 matrix](#c02-family-matrix) |
-| B01 | Smooth boost differences ≤1e-8 (amplitude and fixed-state normalization); mean field ≤1e-9; budgets ≤1e-10 | **Open** | All 16 fixed and rigid 8³ wave pairs passed, the largest difference 3.51e-13. The deforming 8³ pairs have archived passing evidence for windows 1–15 of 128 (largest 2.31e-12); the automatic controller has advanced to windows 29–30, which are running. Other B01 fixtures not started | [Fixed and rigid pairs](../../benchmarks/m2/alfven/README.md#joint-fluid-and-mesh-boosts) · [Deforming windows (branch `arm2arm/m2c-b01-deforming`)](https://github.com/arm2arm/openmhd-rs-/blob/12eb1a13/tests/reference/m2c_oblique_wave/c02-b01-rounded-window15-20261207/window15-and-continuation.json) |
+| B01 | Smooth boost differences ≤1e-8 (amplitude and fixed-state normalization); mean field ≤1e-9; budgets ≤1e-10 | **Open** | All 16 fixed and rigid 8³ wave pairs passed, the largest difference 3.51e-13. The deforming 8³ pairs have archived passing evidence for windows 1–15 of 128 (largest 2.31e-12); the automatic controller has advanced to windows 29–30, which are running. Other B01 fixtures not started | [Fixed and rigid pairs](../../benchmarks/m2/alfven/README.md#joint-fluid-and-mesh-boosts) · [Deforming windows](../../tests/reference/m2c_oblique_wave/c02-b01-rounded-window15-20261207/window15-and-continuation.json) |
 | C03 | Benchmark-specific limits frozen before execution; positivity, budget, boost and GCL gates apply | **Not started as a gate** | Initial conditions, independent constrained-transport references and native controls exist. The gate depends on C02 and B01, and its limits are not yet frozen | [C03 preparation](../../benchmarks/m2/c03/README.md) |
 | S-ORDER | Temporal order ≥1.8 above spatial and solve floors on nonrigid meshes; physical B spatial order ≥1.8 | Partly measured | All 24 fitted predictor and final temporal orders exceeded 1.8 at fixed 4³ and 6³. The labelled old-endpoint comparison and branch-history review are open | [Temporal reference](M2C_TEMPORAL_REFERENCE.md#measured-temporal-convergence) |
 | Shared-face cell-average curl | Moving-MHD qualification of the named curl, including strict three-operator divergence decrease | Open | 16³–64³ orders 2.084 and 2.056; cell least-squares and arithmetic-face divergence increased on the first refinement | [Shared-face validation](M2C_SHARED_FACE_VALIDATION.md#finer-grid-diagnostic) |
@@ -85,11 +85,12 @@ cap and thresholds are unchanged.
 
 ## What is left
 
-1. **Choose one C02 solver configuration (owner decision).** No configuration
-   has passed every family. The projected-initial profile is the only one with
-   no recorded ladder failure. If it is chosen, the regular and jittered fixed
-   families must be rerun with it at 8³–64³. The jittered fixed 64³ periods cost
-   about 4–6 days each at the measured projection cost.
+1. **Rerun the fixed C02 families with the chosen configuration.** On 7
+   December 2026 the owner chose `compact-cell-averages-projected-initial-v1`
+   as the single C02 configuration. The regular and jittered fixed families
+   must be rerun with it at 8³–64³. At the measured projection cost, each
+   jittered fixed 64³ period takes about 4–6 days. A solver change after the
+   reruns would invalidate them, so their schedule depends on item 4.
 2. **Finish the jittered rigid 64³ periods.** The chains above produce the
    finest-grid verdicts. From the 16³–32³ ratios, the standing wave is projected
    to land near 1.3–1.8% and the travelling wave near 2.1–3.3%. The
@@ -97,27 +98,27 @@ cap and thresholds are unchanged.
    (85.10% of the analytic amplitude retained). A failure would point to the
    advective dissipation of the compact reconstruction under a uniform flow of
    speed 2.29 through the jittered mesh, rather than to the initialization.
-3. **Deforming C02 families (owner decision).** The certified event clock
+3. **Deforming C02 families.** The certified event clock
    resolves every topology event. At 8³ one period needs 128 checkpointed
    windows of 256–1,024 intervals, and the deforming chains have reached
    windows 4–6 (three-level temporal check) and 29–30 (B01). The cost grows with the
    number of faces and events, so the registered 16³–64³ deforming ladders are
-   out of reach with the current geometry path and Newton allocation. Options
-   need an owner decision: a faster certified event path, more nodes with
-   distributed geometry (M3), or a revised deforming resolution set registered
-   before any further runs. This page does not change the gate.
+   out of reach with the current geometry path and Newton allocation. The
+   owner chose a faster certified event path (7 December 2026). It must keep
+   every certified check: GCL, budgets, projection residual, positivity and
+   fallbacks. This page does not change the gate.
 4. **Projection cost.** The screened projection takes 92–94% of each jittered
    64³ step, and its iteration count roughly doubles per grid halving (about 850
    per solve at 32³, 1,603 at 64³). Three cheaper preconditioner trials missed
    the 10% calibration gate. A preconditioner whose iteration count does not
    grow with resolution, such as multigrid or auxiliary-space preconditioning
    for the screened curl system, is the main lever for every remaining 64³
-   case.
-5. **B01.** Finish the 128 deforming 8³ windows on the B01 branch and run the
-   remaining fixtures (uniform mean field, rigid prescribed loop, coupled
-   nonsmooth loop, rotations and permutations, restart pairs). The B01 branch
-   is not in this consolidation because its solver files conflict with the
-   C02 branch; it needs its own reconciliation.
+   case. The owner made it the next engineering priority on 7 December 2026.
+5. **B01.** Finish the 128 deforming 8³ windows and run the remaining
+   fixtures (uniform mean field, rigid prescribed loop, coupled nonsmooth
+   loop, rotations and permutations, restart pairs). The B01 deforming branch
+   was reconciled with the consolidated C02 work on 7 December 2026 (owner
+   decision); its window evidence through window 15 is now in this tree.
 6. **C03.** After C02 and B01, freeze the blast and vortex limits from the
    existing reference-uncertainty studies before execution.
 7. **Remaining stage packets.** S-ORDER's labelled endpoint comparison,

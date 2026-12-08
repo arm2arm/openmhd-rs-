@@ -1,0 +1,21 @@
+test_actual_checkpoint_words_and_same_native_handoff (test_checkpoint_window.WindowReviewTests) ... ok
+test_exact_native_digest_rejects_changed_physical_word_in_projected_trace (test_checkpoint_window.WindowReviewTests) ... ok
+test_midperiod_clock_checks_absolute_time_and_compulsory_face (test_checkpoint_window.WindowReviewTests) ... ok
+test_pair_counts_nonuniform_bins_and_rejects_a_different_plan (test_checkpoint_window.WindowReviewTests) ... ok
+test_periodic_winding_is_measured_relative_to_the_checkpoint (test_checkpoint_window.WindowReviewTests) ... ok
+test_resolved_face_continuation_keeps_parent_profile_boost_and_level (test_checkpoint_window.WindowReviewTests) ... ok
+test_split_checkpoint_binds_translation_and_wave_case (test_checkpoint_window.WindowReviewTests) ... ok
+test_terminal_clock_stays_on_the_exact_period (test_checkpoint_window.WindowReviewTests) ... ok
+test_correct_geometry_does_not_hide_pressure_or_magnetic_changes (test_boost_pair.BoostPairTests) ... ok
+test_deboosts_moving_cells_pressure_and_conserved_energy (test_boost_pair.BoostPairTests) ... ok
+test_deforming_window_matches_only_complete_physical_endpoints (test_boost_pair.BoostPairTests) ... ok
+test_wrong_winding_keeps_state_comparison_but_fails_geometry (test_boost_pair.BoostPairTests) ... ok
+test_exact_period_requires_all_windows_and_both_boosts (test_review_b01_period.B01PeriodTests) ... ok
+test_rejects_changed_report_bytes_or_reused_workflow (test_review_b01_period.B01PeriodTests) ... ok
+test_rejects_resealed_report_that_substitutes_a_parent_or_handoff (test_review_b01_period.B01PeriodTests) ... ok
+test_slurm_windows_keep_native_identity_and_pinned_handoffs (test_review_b01_period.B01PeriodTests) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.892s
+
+OK

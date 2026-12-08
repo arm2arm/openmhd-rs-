@@ -1,0 +1,22 @@
+{
+  "cases": {
+    "travelling-0": {
+      "bytes": 3289,
+      "sha256": "f81a1c1b130538493639d3bc1e05a8a36e1d7e74c06e4dd4a073c9899b2f8b89"
+    },
+    "travelling-1": {
+      "bytes": 3289,
+      "sha256": "aab2f5e6daf082107b7cc4d58142b2e5441263aacd5a674532912fa7e13f90e3"
+    },
+    "travelling-2": {
+      "bytes": 3289,
+      "sha256": "61eef3be45a85ec27a4dea40d897a47f069b1e6bb5b5d0118a809acddf13b335"
+    }
+  },
+  "parent": {
+    "bytes": 15168,
+    "sha256": "4f99182bf7ac266a30babf7dbab60b0e082b6b86a723d12da1c3490868f0d353"
+  },
+  "wave": "travelling",
+  "window": 2
+}

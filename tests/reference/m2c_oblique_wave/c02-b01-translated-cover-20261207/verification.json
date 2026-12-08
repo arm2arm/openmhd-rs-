@@ -1,0 +1,108 @@
+{
+  "archive": {
+    "bytes": 338246,
+    "sha256": "e7d5cb785f7ca5fbacde780e6b598c4513e34d8579816cc83e946bb3c6592f4d"
+  },
+  "archived_job": "1208",
+  "full_original_window_replayed": true,
+  "identical_science": true,
+  "independent_report": {
+    "bytes": 1032502,
+    "sha256": "410a72334959e010df0e65a5f3177dcf2b0464fc076c0cfd63841101b2719de6"
+  },
+  "intervals": 257,
+  "job": "1280",
+  "members": {
+    "full/dispatch.json": {
+      "bytes": 713,
+      "sha256": "d66169ea8424cd48af02a0185f83485db416499819603c751c57e7b530c9aaa8"
+    },
+    "full/full_replay.py": {
+      "bytes": 8129,
+      "sha256": "9ead64ef27f7b59035544f805ed394f512bd313146567fa7f7f25ffa851a097d"
+    },
+    "full/inputs.sha256": {
+      "bytes": 498,
+      "sha256": "4a21d7bf999bbec22b79ab2b2c4c3b568b7927a9c0c7287804449b6eae03ee02"
+    },
+    "full/prefix-state.json": {
+      "bytes": 195,
+      "sha256": "8893af332af36c6bf268b32e702faf9e525f31acfd57bff5ee4ed1dd65dacf22"
+    },
+    "full/replay.sbatch": {
+      "bytes": 293,
+      "sha256": "953451f8d5c90f5f5309550c6cb9b770ae695fcfec690ca8c559f738fa55188a"
+    },
+    "full/scientific.json": {
+      "bytes": 1032502,
+      "sha256": "410a72334959e010df0e65a5f3177dcf2b0464fc076c0cfd63841101b2719de6"
+    },
+    "full/translated_reader.py": {
+      "bytes": 12671,
+      "sha256": "630d9a6a72ad479036eaffb1dfea26b249eb26e7eeada646e74697d8a753cdc9"
+    },
+    "full/verification.json": {
+      "bytes": 1226,
+      "sha256": "50071d1a5d1bd29bcdba6375b10220ebaa06f09d94ee33c1a93dab9912a6e84e"
+    },
+    "prefix/dispatch.json": {
+      "bytes": 869,
+      "sha256": "515041246e1e1313ea4e906f3df5be5cc397d2ab685109e6df37ee3b8121e0af"
+    },
+    "prefix/inputs.sha256": {
+      "bytes": 493,
+      "sha256": "5d53a14637c583b9ad723d7df2e5d62dc0ae5ba9621dd34a0230e3472f56b3ad"
+    },
+    "prefix/sample1.json": {
+      "bytes": 1630,
+      "sha256": "a75681ef56cb4b643e8604a16e0a918eed536b8c8819bf69168dc79ed591b12d"
+    },
+    "prefix/sample2.json": {
+      "bytes": 1629,
+      "sha256": "69d80eff0198c4932c8bc83098822b9388c3060109b68c2185911473b4f3d42a"
+    },
+    "prefix/sample3.json": {
+      "bytes": 1630,
+      "sha256": "facbc77fd74d8aa7aac2b35eed67043e83b85ca4f9c782d8cb7621d6a373e9f0"
+    },
+    "prefix/sample4.json": {
+      "bytes": 1630,
+      "sha256": "e0c38f448c23aa37825ad6e06f92d0330b06c92ea6013447f4ca53ad5d4c7b5a"
+    },
+    "prefix/verification.json": {
+      "bytes": 8121,
+      "sha256": "f44deaf693c6c23f1f95e8be8c766e9889fecf49587a6dcc6d104954ba519e99"
+    }
+  },
+  "native_executed": false,
+  "original_review_seconds": 1610.9923442760046,
+  "prefix": {
+    "bytes": 8121,
+    "sha256": "f44deaf693c6c23f1f95e8be8c766e9889fecf49587a6dcc6d104954ba519e99"
+  },
+  "reader": {
+    "bytes": 12671,
+    "sha256": "630d9a6a72ad479036eaffb1dfea26b249eb26e7eeada646e74697d8a753cdc9"
+  },
+  "relative_reduction": 0.4549811263574979,
+  "replay_seconds": 878.0212329240021,
+  "schema": "m2c-b01-translated-cover-full-review-v1",
+  "snapshots": 258,
+  "source": {
+    "inputs": {
+      "bytes": 3197,
+      "sha256": "c62a38de0a48542a5e995d9458d1d6b198681fd93c26944a66fe6d5ae81fcd54"
+    },
+    "job": "1208",
+    "native": {
+      "bytes": 114597,
+      "sha256": "08d41764c66c9c88fedb430d3c69dd42f160e0b322f1fb5fab0d51b36af6e986"
+    },
+    "review": {
+      "bytes": 1034119,
+      "sha256": "2d1d7a738f3b64a1c77d18edefa19d32a41e94e8183c281b2a8bd44de80d9dc4"
+    }
+  },
+  "trace_sha256": "32521220a6a01de0ce927a687b57f343895012125d505328507a794cd8003c46",
+  "workers": 12
+}

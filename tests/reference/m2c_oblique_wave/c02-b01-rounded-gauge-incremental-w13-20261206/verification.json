@@ -1,0 +1,378 @@
+{
+  "added_heun_stages": 3084,
+  "archive": {
+    "bytes": 31771,
+    "sha256": "d170b54fb27f984fafc74fae1550b1767b03b493791c8a7e03d96399cb059a17"
+  },
+  "full_period": false,
+  "greatest_added_gauge_roundoff": 8.009038465867453e-15,
+  "greatest_added_mean_drift": 4.582895748869779e-15,
+  "members": {
+    "continuation.json": {
+      "bytes": 6531,
+      "sha256": "1920ef5ed0897185e542cbef49af23de4197cf74b65e0fc9a39a333e597ae86a"
+    },
+    "dispatch.json": {
+      "bytes": 1340,
+      "sha256": "ed0e60e2a9c1d8cf019995867c3c060c219072663ae62533b21c7dad0214cc74"
+    },
+    "extend.py": {
+      "bytes": 6328,
+      "sha256": "92420a464ddafdf7b3f442132557a26127658739eb11662c5785215b1a118ce4"
+    },
+    "gauge.sbatch": {
+      "bytes": 495,
+      "sha256": "5c4cb4a50cd1a88a22139089852d6e1c0339bd8de1c346bedb192ef30ab034fe"
+    },
+    "inputs.sha256": {
+      "bytes": 496,
+      "sha256": "9912a8872f42c0ffb7b0ce13959b8e57e5d35b31035fb2dd738f0dfb2b906590"
+    },
+    "plan.sha256": {
+      "bytes": 528,
+      "sha256": "5a11e12d450f18adbeb86b9521edecb3b9d75dd0c82a89bf7e66b70670f1e31f"
+    },
+    "prefix.json": {
+      "bytes": 14271,
+      "sha256": "23fc1ee501e0ea3969d54ee90162fdb8a8de030a6c7be46c132a145da8bb0593"
+    },
+    "recovery_support.py": {
+      "bytes": 5417,
+      "sha256": "50872de59a96031690647931c4fb61f8c1e03eb6a4aeb38fc49c4fc8fb6441a6"
+    },
+    "review_checkpoint_gauge.py": {
+      "bytes": 10919,
+      "sha256": "5e45b82290c721b1f108f4cf88f4782914d6ff04a67d07a42ace43e62f492cb9"
+    },
+    "standing-0/outputs.sha256": {
+      "bytes": 78,
+      "sha256": "11e1f3676dc84c6428a0ef3b41aa968792999d31baed827d58b3549e7c0e4c6b"
+    },
+    "standing-0/plan.json": {
+      "bytes": 2573,
+      "sha256": "b8c08fad56f6fd4d269f1c1e70525ed44035a9dea5dd09a5cd53a787049e5ff4"
+    },
+    "standing-0/review.json": {
+      "bytes": 11815,
+      "sha256": "ef80aead3d5cc5f4bbee3a6f417a2478e0b39eabffa4902369146e6c3f3a2a0c"
+    },
+    "standing-1/outputs.sha256": {
+      "bytes": 78,
+      "sha256": "1736c360f04982483f756f239e878d45bd3680ada04cc1b830bd93fc94d9d32c"
+    },
+    "standing-1/plan.json": {
+      "bytes": 2573,
+      "sha256": "fe043b2210d0e1e4af8b1630f01e93bf38d0a842a64fe38b99c6f199f511e500"
+    },
+    "standing-1/review.json": {
+      "bytes": 13427,
+      "sha256": "50eeeef7bb07dd198689f981db49ea836036084442ef4c392327edd4be6e3ba2"
+    },
+    "standing-2/outputs.sha256": {
+      "bytes": 78,
+      "sha256": "a272d4650ddb325f0b6d4308218d1c0a15746cdd47f6c82319a9e276dbc2df00"
+    },
+    "standing-2/plan.json": {
+      "bytes": 2573,
+      "sha256": "4513a51ffb95736c72c7a21e5f75ff879f748b264d4b1c27cb61a1e312819a1c"
+    },
+    "standing-2/review.json": {
+      "bytes": 13328,
+      "sha256": "b5506dbd8dc5efefcfe3dee76ddea9ccca0a8f0b72a23607a63689f68fccee2c"
+    },
+    "travelling-0/outputs.sha256": {
+      "bytes": 78,
+      "sha256": "65595ea6f2afdd2b05513444f741452cf309e05595a615c1ce5f685c7c2f7afd"
+    },
+    "travelling-0/plan.json": {
+      "bytes": 2579,
+      "sha256": "33ddb244970027b269aae051f193a40ff2aade127c06318efceb5349826ad827"
+    },
+    "travelling-0/review.json": {
+      "bytes": 11771,
+      "sha256": "775a6393eb4105d3094f072e974d820730f36e70ecff617715eea3bd903879f5"
+    },
+    "travelling-1/outputs.sha256": {
+      "bytes": 78,
+      "sha256": "7cd8039f8313cd33287257d8f60857ac61aaa39d2579d6511988bba988304e01"
+    },
+    "travelling-1/plan.json": {
+      "bytes": 2579,
+      "sha256": "0013f9ae7b94b49fd3d3187c7c41dd8ef607309d1598d621f3fefb58ea8d61b1"
+    },
+    "travelling-1/review.json": {
+      "bytes": 13377,
+      "sha256": "3d945818d2289f4defee8959940a9fa2d721615e11b6afe89e7176cc0862d663"
+    },
+    "travelling-2/outputs.sha256": {
+      "bytes": 78,
+      "sha256": "11a22ba521650ff927293de897d102a7014d10cfb2c7036613d349bb8b2da8b1"
+    },
+    "travelling-2/plan.json": {
+      "bytes": 2586,
+      "sha256": "7c0ed190b2f4933ed02975f2106cf0d2fb3acd91a91a2f38c2b58b566abee55a"
+    },
+    "travelling-2/review.json": {
+      "bytes": 13288,
+      "sha256": "b7eff18d67bb2fb0136b60a35dd3c5b32ed949885bc3ba3691de5df3f63fb60e"
+    }
+  },
+  "newly_replayed_windows_per_frame": 1,
+  "passed": true,
+  "records": {
+    "standing-0": {
+      "added_window": {
+        "absolute_offset_roundoff": 0.0,
+        "accepted_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_steps": 257,
+        "checkpoint": {
+          "bytes": 82500,
+          "sha256": "57205aa55609120fb2f648ec697188b9d3f8011e8e5abe4c1087eabe716c27a4"
+        },
+        "end": 0.027143719881730595,
+        "entering_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "faces_born": 174,
+        "job": "1175",
+        "max_stage_normalized_mean_drift": 4.3566196695376986e-15,
+        "native_sha256": "6e9d706844392975033454b78523848e32528db608a0bfdf034e71ea709ec806",
+        "review": {
+          "bytes": 1034012,
+          "sha256": "75e518964444e05e56815e823280f1d3f1d39e89e6886f5789cbb4c80c5320d2"
+        },
+        "window": 13
+      },
+      "report": {
+        "bytes": 11815,
+        "sha256": "ef80aead3d5cc5f4bbee3a6f417a2478e0b39eabffa4902369146e6c3f3a2a0c"
+      },
+      "review_job": "1217",
+      "terminal": {
+        "ExitCode": "0:0",
+        "JobId": "1217",
+        "JobState": "COMPLETED",
+        "NumCPUs": "1",
+        "RunTime": "00:00:11"
+      }
+    },
+    "standing-1": {
+      "added_window": {
+        "absolute_offset_roundoff": 1.981325246806241e-15,
+        "accepted_offset": [
+          -0.02901785714285913,
+          -0.039899553571427,
+          0.03627232142857283
+        ],
+        "accepted_steps": 257,
+        "checkpoint": {
+          "bytes": 82500,
+          "sha256": "e81808918523a53465c1d59be460cad10b3f1c95de89ffac8b2b1b0baea198be"
+        },
+        "end": 0.027143719881730595,
+        "entering_offset": [
+          -0.02678571428571589,
+          -0.036830357142855825,
+          0.03348214285714401
+        ],
+        "faces_born": 1943,
+        "job": "1176",
+        "max_stage_normalized_mean_drift": 4.582895748869779e-15,
+        "native_sha256": "6238497c3c7bc6eb01833543e7263f66ae0aa38ba447e60220bac1816b12734d",
+        "review": {
+          "bytes": 1033906,
+          "sha256": "bd5fb98cfb241e88243550a71cedd2195912285add8f8481ff80020cbfe8e76d"
+        },
+        "window": 13
+      },
+      "report": {
+        "bytes": 13427,
+        "sha256": "50eeeef7bb07dd198689f981db49ea836036084442ef4c392327edd4be6e3ba2"
+      },
+      "review_job": "1218",
+      "terminal": {
+        "ExitCode": "0:0",
+        "JobId": "1218",
+        "JobState": "COMPLETED",
+        "NumCPUs": "1",
+        "RunTime": "00:00:11"
+      }
+    },
+    "standing-2": {
+      "added_window": {
+        "absolute_offset_roundoff": 8.009038465867453e-15,
+        "accepted_offset": [
+          0.1958705357142933,
+          -0.23939732142857945,
+          0.09430803571428725
+        ],
+        "accepted_steps": 257,
+        "checkpoint": {
+          "bytes": 82500,
+          "sha256": "71d6f41696851fa907304457ffd1cf4b8fc918924688b624f55fda57dc3b36d7"
+        },
+        "end": 0.027143719881730595,
+        "entering_offset": [
+          0.180803571428578,
+          -0.22098214285714884,
+          0.08705357142857195
+        ],
+        "faces_born": 1026,
+        "job": "1177",
+        "max_stage_normalized_mean_drift": 4.158845394745521e-15,
+        "native_sha256": "28db69e93641ffbd9a3d9fad3ace656bfd6d59ab8c9261d29be8a23c31a75909",
+        "review": {
+          "bytes": 1034180,
+          "sha256": "6507f75f6bf63be5b1b5d51461e97a0f39bd93afe37fb7906f5d0045f7e9506c"
+        },
+        "window": 13
+      },
+      "report": {
+        "bytes": 13328,
+        "sha256": "b5506dbd8dc5efefcfe3dee76ddea9ccca0a8f0b72a23607a63689f68fccee2c"
+      },
+      "review_job": "1219",
+      "terminal": {
+        "ExitCode": "0:0",
+        "JobId": "1219",
+        "JobState": "COMPLETED",
+        "NumCPUs": "1",
+        "RunTime": "00:00:11"
+      }
+    },
+    "travelling-0": {
+      "added_window": {
+        "absolute_offset_roundoff": 0.0,
+        "accepted_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_steps": 257,
+        "checkpoint": {
+          "bytes": 82500,
+          "sha256": "cf042b09e1c4bb8be0b838f3415efe0d169fb2b3903a4f233b35ec17dd3e4dfb"
+        },
+        "end": 0.027143719881730595,
+        "entering_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "faces_born": 174,
+        "job": "1171",
+        "max_stage_normalized_mean_drift": 4.482264046686864e-15,
+        "native_sha256": "9cffd961b531bdafc31afe6288c4febb3736c6a16d6061d9f0e634c0f5d0cd47",
+        "review": {
+          "bytes": 1033978,
+          "sha256": "317e44b6c676c4c599fdd5af807ed3f4b4b77cb33584c6c920406b458445a8ac"
+        },
+        "window": 13
+      },
+      "report": {
+        "bytes": 11771,
+        "sha256": "775a6393eb4105d3094f072e974d820730f36e70ecff617715eea3bd903879f5"
+      },
+      "review_job": "1220",
+      "terminal": {
+        "ExitCode": "0:0",
+        "JobId": "1220",
+        "JobState": "COMPLETED",
+        "NumCPUs": "1",
+        "RunTime": "00:00:10"
+      }
+    },
+    "travelling-1": {
+      "added_window": {
+        "absolute_offset_roundoff": 1.9829360614625053e-15,
+        "accepted_offset": [
+          -0.02901785714285913,
+          -0.039899553571427,
+          0.03627232142857283
+        ],
+        "accepted_steps": 257,
+        "checkpoint": {
+          "bytes": 82500,
+          "sha256": "46acee1b7caf057e38c0188dd9a361b9daef4f81dd3c983f78ef66ecca9f7839"
+        },
+        "end": 0.027143719881730595,
+        "entering_offset": [
+          -0.02678571428571589,
+          -0.036830357142855825,
+          0.03348214285714401
+        ],
+        "faces_born": 1943,
+        "job": "1172",
+        "max_stage_normalized_mean_drift": 4.582895748869779e-15,
+        "native_sha256": "fad641464bc1c1837400233012ee45bd0b3b23189000b17d4f532fdf036dc506",
+        "review": {
+          "bytes": 1033756,
+          "sha256": "2e6a0809a02bd7a4a7d22bf4e463737a227b9d5aaa528ab27c1c85ed862b3d7c"
+        },
+        "window": 13
+      },
+      "report": {
+        "bytes": 13377,
+        "sha256": "3d945818d2289f4defee8959940a9fa2d721615e11b6afe89e7176cc0862d663"
+      },
+      "review_job": "1221",
+      "terminal": {
+        "ExitCode": "0:0",
+        "JobId": "1221",
+        "JobState": "COMPLETED",
+        "NumCPUs": "1",
+        "RunTime": "00:00:10"
+      }
+    },
+    "travelling-2": {
+      "added_window": {
+        "absolute_offset_roundoff": 7.996151948617339e-15,
+        "accepted_offset": [
+          0.1958705357142933,
+          -0.23939732142857945,
+          0.09430803571428725
+        ],
+        "accepted_steps": 257,
+        "checkpoint": {
+          "bytes": 82500,
+          "sha256": "94da38879f39a12433ea079454ec5efb0acabfcb95b8360f9db208ad51fad743"
+        },
+        "end": 0.027143719881730595,
+        "entering_offset": [
+          0.180803571428578,
+          -0.22098214285714884,
+          0.08705357142857195
+        ],
+        "faces_born": 1026,
+        "job": "1173",
+        "max_stage_normalized_mean_drift": 4.370254350957383e-15,
+        "native_sha256": "1c8389101422b96c9af95c3c418567cf3e03a7280f11d551c6752edf4404b4c1",
+        "review": {
+          "bytes": 1033869,
+          "sha256": "184ac384f63372ecb7313922f5fa256f7bf5a6fdb75cf93997d57c9394dd0d48"
+        },
+        "window": 13
+      },
+      "report": {
+        "bytes": 13288,
+        "sha256": "b7eff18d67bb2fb0136b60a35dd3c5b32ed949885bc3ba3691de5df3f63fb60e"
+      },
+      "review_job": "1222",
+      "terminal": {
+        "ExitCode": "0:0",
+        "JobId": "1222",
+        "JobState": "COMPLETED",
+        "NumCPUs": "1",
+        "RunTime": "00:00:10"
+      }
+    }
+  },
+  "reused_windows_per_frame": 12,
+  "schema": "m2c-b01-rounded-gauge-incremental-w13-publication-v1"
+}

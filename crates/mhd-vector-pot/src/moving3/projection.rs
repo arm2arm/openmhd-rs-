@@ -15,6 +15,7 @@ pub(super) struct ScreenedCurl {
     screen_scales: Option<Vec<f64>>,
     periodic: Option<PeriodicScreen>,
     method: InductionCorrection3,
+    pub(super) require_true_residual: bool,
 }
 
 const CELL_GRAIN: NonZeroUsize = NonZeroUsize::new(64).unwrap();
@@ -143,6 +144,7 @@ impl ScreenedCurl {
             screen_scales,
             periodic: None,
             method,
+            require_true_residual: false,
         })
     }
     fn curl_row(&self, x: &[Vec3], i: usize) -> Vec3 {
@@ -294,6 +296,14 @@ impl ScreenedCurl {
                 let true_residual = self.residual_norm(&x, &b, &mut weighted, &mut hp) / norm;
                 if !true_residual.is_finite() || true_residual > 1e-9 {
                     return Err("screened induction true residual exceeds tolerance".into());
+                }
+                if self.require_true_residual && true_residual > SOLVE_TOLERANCE {
+                    // Recursive CG residuals can round below the target
+                    // before the recomputed residual does. Restart from b-Hx.
+                    r.copy_from_slice(&hp);
+                    self.precondition_into(&r, &mut p);
+                    rz = inner(&r, &p);
+                    continue;
                 }
                 return Ok((
                     x,
@@ -470,6 +480,7 @@ mod tests {
             &mesh,
             &velocity,
             MagneticReconstruction3::PeriodicMetricCubic,
+            None,
         )
         .unwrap();
         let screen = stage.screen(InductionCorrection3::Screened).unwrap();

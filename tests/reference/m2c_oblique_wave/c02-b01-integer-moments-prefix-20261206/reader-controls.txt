@@ -1,0 +1,26 @@
+test_archived_jitter_cell_replays_and_rejects_a_singular_support (test_initial_wave.InitialWaveTests) ... ok
+test_catalog_receipt_rejects_changed_bytes_and_a_different_role (test_initial_wave.InitialWaveTests) ... ok
+test_fixed_point_simplex_agrees_with_the_independent_rational_series (test_initial_wave.InitialWaveTests) ... ok
+test_outward_rounding_of_unreduced_ratios_at_grid_boundaries (test_initial_wave.InitialWaveTests) ... ok
+test_point_momentum_fails_volume_average_check (test_initial_wave.InitialWaveTests) ... ok
+test_polygon_rotation_is_allowed_with_opposed_reciprocal_incidences (test_initial_wave.InitialWaveTests) ... ok
+test_regular_cell_averages_match_the_separable_sinc_factors (test_initial_wave.InitialWaveTests) ... ok
+test_actual_checkpoint_words_and_same_native_handoff (test_checkpoint_window.WindowReviewTests) ... ok
+test_exact_native_digest_rejects_changed_physical_word_in_projected_trace (test_checkpoint_window.WindowReviewTests) ... ok
+test_midperiod_clock_checks_absolute_time_and_compulsory_face (test_checkpoint_window.WindowReviewTests) ... ok
+test_pair_counts_nonuniform_bins_and_rejects_a_different_plan (test_checkpoint_window.WindowReviewTests) ... ok
+test_periodic_winding_is_measured_relative_to_the_checkpoint (test_checkpoint_window.WindowReviewTests) ... ok
+test_resolved_face_continuation_keeps_parent_profile_boost_and_level (test_checkpoint_window.WindowReviewTests) ... ok
+test_split_checkpoint_binds_translation_and_wave_case (test_checkpoint_window.WindowReviewTests) ... ok
+test_terminal_clock_stays_on_the_exact_period (test_checkpoint_window.WindowReviewTests) ... ok
+test_exact_period_requires_all_windows_and_both_boosts (test_review_b01_period.B01PeriodTests) ... ok
+test_limiters_period_keeps_its_own_checkpoint_chain (test_review_b01_period.B01PeriodTests) ... ok
+test_rejects_changed_report_bytes_or_reused_workflow (test_review_b01_period.B01PeriodTests) ... ok
+test_rejects_resealed_report_that_substitutes_a_parent_or_handoff (test_review_b01_period.B01PeriodTests) ... ok
+test_rounded_period_binds_the_original_handoff_and_the_new_executable (test_review_b01_period.B01PeriodTests) ... ok
+test_slurm_windows_keep_native_identity_and_pinned_handoffs (test_review_b01_period.B01PeriodTests) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 1.367s
+
+OK

@@ -1,0 +1,10 @@
+{
+  "archive_sha256": "87c429c7020026da13099ea3ff102c1733ca263baf1f918e4568579283f76a11",
+  "base": "a37bdab5e0e1ae40b88792af20c91c0d4bc88a2f",
+  "patches": {
+    "crates/mhd-vector-pot/examples/m2c-b01-induction-rates.rs": "221c6b3968cdaf3c7ba8619473aa2524e60ee1fcf3aad12507fffb893e22194e",
+    "crates/mhd-vector-pot/src/moving3.rs": "5d1597a85867fe7355fbdc87e28698eb8fdc92a5dac79d8fcb484bce7d94eb1c"
+  },
+  "source_manifest_sha256": "9baf1ff5b01ae4893ad1ed827e9826f9380974392d33d21bc15cb45cf4f632d4",
+  "source_members": 268
+}

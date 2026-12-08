@@ -1,0 +1,128 @@
+{
+  "archive": {
+    "bytes": 731748,
+    "name": "verified-window1.tar.gz",
+    "results_path": "results/newton_slurm_20261204/b01-strict-travelling-period-20261206",
+    "sha256": "044f64d6633af70b8dab837811e6439162ea3e8297f8c68b6a87c33afcc10328"
+  },
+  "end": 0.0020879784524408156,
+  "files": {
+    "b01-strict-travelling-period-20261206/travelling/window1/case-directories.json": {
+      "bytes": 419,
+      "sha256": "41a548b5c1d2b8ecaba900bbd64df9b0f7eb3c22298573680d37313436b8784b"
+    },
+    "b01-strict-travelling-period-20261206/travelling/window1/cases/travelling-0/runs/737/checkpoint.bin": {
+      "bytes": 82500,
+      "sha256": "c0638c90160b850880ab6f691299152554bf96aa33f3f2836dbe22811fd08ae4"
+    },
+    "b01-strict-travelling-period-20261206/travelling/window1/cases/travelling-0/runs/737/review.json": {
+      "bytes": 1032040,
+      "sha256": "7a08bb01c70ef169be529e76d0612c97326609dd4a91aa22512992c66fe696ec"
+    },
+    "b01-strict-travelling-period-20261206/travelling/window1/cases/travelling-0/runs/737/verified.json": {
+      "bytes": 694,
+      "sha256": "921b06767641e87472bc3aa6fc3636b13bcf8f1d4c2de4c94483b960d0624a7a"
+    },
+    "b01-strict-travelling-period-20261206/travelling/window1/cases/travelling-1/runs/738/checkpoint.bin": {
+      "bytes": 82500,
+      "sha256": "b47c1495f2b659efb8548821f2a43641a67b10a6af3d962d2fe9fd84670d3e69"
+    },
+    "b01-strict-travelling-period-20261206/travelling/window1/cases/travelling-1/runs/738/review.json": {
+      "bytes": 1031883,
+      "sha256": "2966d8d393b5d44b5b3f721c6e995e5ccd3546e3d00d8f9a9dc1fe725f15c9d8"
+    },
+    "b01-strict-travelling-period-20261206/travelling/window1/cases/travelling-1/runs/738/verified.json": {
+      "bytes": 694,
+      "sha256": "185c439eaeeabfc276bc7dc0a7edb14e82ead33429e52803afc086397310de8d"
+    },
+    "b01-strict-travelling-period-20261206/travelling/window1/comparison/slurm-739.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "b01-strict-travelling-period-20261206/travelling/window1/comparison/slurm-739.out": {
+      "bytes": 411,
+      "sha256": "35bb198dc3457e77f6e474519b7869eb9e02af73315186ee674c2d94b7dead8c"
+    },
+    "b01-strict-travelling-period-20261206/travelling/window1/comparison/verified-period-step.json": {
+      "bytes": 329,
+      "sha256": "a59bdfe7cab6100bb5304433483075377fef541ba66da31821a4a4f39476cef9"
+    },
+    "b01-strict-travelling-period-20261206/travelling/window1/dispatch.json": {
+      "bytes": 254,
+      "sha256": "1cfef02b6e18756c79773557dec1c6a3869359ea6098c61a8c8350b3f582bbe9"
+    },
+    "b01-strict-travelling-period-20261206/travelling/window1/submissions.json": {
+      "bytes": 216,
+      "sha256": "717d00a8f3edfcc6ef28f609dc55f33bc337f04238cc79f33bbf53b17725f151"
+    },
+    "b01-strict-travelling-period-20261206/travelling/window2/dispatch.json": {
+      "bytes": 254,
+      "sha256": "9f9e1e2cfcba62b97037b944996c9aa1a4fffffb086a41d3d4b4caa02107e137"
+    },
+    "b01-strict-travelling-period-20261206/travelling/window2/parent-window.json": {
+      "bytes": 15178,
+      "sha256": "ed88f8386c9c759eebd569ab9b1c8d39864b33831b1504370a7128c8dfd1e598"
+    },
+    "b01-strict-travelling-period-20261206/travelling/window2/prepared.json": {
+      "bytes": 578,
+      "sha256": "cdef26ff638b329211056c707b7376cce02bee3ee6b3f31fdfd9626bd55442cc"
+    },
+    "b01-strict-travelling-period-20261206/travelling/window2/submissions.json": {
+      "bytes": 216,
+      "sha256": "437abf083a421b53367b73824239580eed0ad6a9a04f0a4c21dbd0e36a245360"
+    },
+    "b01-true-residual-travelling-frame2-20261206-a02/case/runs/736/checkpoint.bin": {
+      "bytes": 82500,
+      "sha256": "d6988ccdd2969075554c72f2828e7aeaa99834dbdc585dcc37e8a4b774e7367d"
+    },
+    "b01-true-residual-travelling-frame2-20261206-a02/case/runs/736/review.json": {
+      "bytes": 1031878,
+      "sha256": "0e777a75313d48867324a5f4fff4f50c38ab1f67dd3f2cce38b1559057e8a1e9"
+    },
+    "b01-true-residual-travelling-frame2-20261206-a02/case/runs/736/verified.json": {
+      "bytes": 694,
+      "sha256": "19c8878b004518a404003ea3e42f0df8f3f1adad4036288d2476212e9a457125"
+    }
+  },
+  "first": {
+    "end": 0.0020879784524408156,
+    "gate": "739",
+    "native_jobs": {
+      "travelling-0": "737",
+      "travelling-1": "738",
+      "travelling-2": "736"
+    },
+    "next_decision": {
+      "bytes": 15178,
+      "sha256": "ed88f8386c9c759eebd569ab9b1c8d39864b33831b1504370a7128c8dfd1e598"
+    },
+    "passed": true,
+    "period_complete": false
+  },
+  "intervals": [
+    [
+      256,
+      256
+    ],
+    [
+      256,
+      256
+    ]
+  ],
+  "maximum_normalized_L1": 6.336925884208167e-13,
+  "passed": true,
+  "second": {
+    "gate": "768",
+    "jobs": {
+      "travelling-0": "765",
+      "travelling-1": "766",
+      "travelling-2": "767"
+    },
+    "submission": {
+      "bytes": 216,
+      "sha256": "437abf083a421b53367b73824239580eed0ad6a9a04f0a4c21dbd0e36a245360"
+    },
+    "window": 2
+  },
+  "source": "2e09bd5504d8521c7f0f2134516a3ca90de949fa"
+}

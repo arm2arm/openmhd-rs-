@@ -14,6 +14,7 @@ mod temporal;
 
 const END: f64 = 1. / 32.;
 const AMPLITUDE: f64 = 0.05;
+const GAUGE_AMPLITUDE: f64 = 1. / 64.;
 #[derive(Clone, Copy, PartialEq)]
 enum Field {
     Uniform,
@@ -21,6 +22,13 @@ enum Field {
     Alfven,
     LowBeta,
     StationaryHelix,
+    GaugeControl,
+    GaugeGradient,
+}
+impl Field {
+    fn is_gauge(self) -> bool {
+        matches!(self, Self::GaugeControl | Self::GaugeGradient)
+    }
 }
 #[derive(Clone, Copy)]
 enum Motion {
@@ -66,7 +74,7 @@ impl Case {
         }
     }
     fn amplitude(self) -> f64 {
-        if self.field == Field::Uniform {
+        if self.field == Field::Uniform || self.field.is_gauge() {
             0.
         } else {
             AMPLITUDE
@@ -95,9 +103,13 @@ impl Case {
                 w0 + fraction * (w1 - w0),
             );
         }
-        let t = match self.n {
-            3 => [0.125, 0.4375, 0.8125][j],
-            _ => (j as f64 + 0.5 + [-0.125, 0., 0.125, 0.][(j + axis) % 4]) / self.n as f64,
+        let t = if self.field.is_gauge() && matches!(self.motion, Motion::Comoving) {
+            (j as f64 + 0.5) / self.n as f64
+        } else {
+            match self.n {
+                3 => [0.125, 0.4375, 0.8125][j],
+                _ => (j as f64 + 0.5 + [-0.125, 0., 0.125, 0.][(j + axis) % 4]) / self.n as f64,
+            }
         };
         let w = match self.motion {
             Motion::Fixed => 0.,
@@ -128,6 +140,15 @@ impl Case {
             width[k] = right - left;
         }
         (center, width)
+    }
+    fn initial_gauge_gradient(self, center: Vec3) -> Vec3 {
+        let wave = if matches!(self.motion, Motion::Comoving) {
+            [1., 1., 1.]
+        } else {
+            [1., 1., 2.]
+        };
+        let amplitude = GAUGE_AMPLITUDE * (TAU * dot(wave, center)).cos() / dot(wave, wave).sqrt();
+        wave.map(|k| amplitude * k)
     }
     fn analytic(self, id: usize, t: f64) -> (CellState3, Vec3, Vec3, Vec3) {
         let (center, width) = self.center_width(id, t);
@@ -257,9 +278,15 @@ fn initialize(case: Case) -> Result<PeriodicMhd3> {
         motion,
         model,
         |c| {
-            Ok(case
-                .analytic(c.generator.id.entity().counter() as usize, 0.)
-                .0)
+            let id = c.generator.id.entity().counter() as usize;
+            let mut state = case.analytic(id, 0.).0;
+            if case.field == Field::GaugeGradient {
+                let center = std::array::from_fn(|k| {
+                    c.generator.position[k] + c.centroid_offset[k] + c.generator.winding.0[k] as f64
+                });
+                state.potential = case.initial_gauge_gradient(center);
+            }
+            Ok(state)
         },
     )
 }
@@ -267,9 +294,57 @@ fn initialize(case: Case) -> Result<PeriodicMhd3> {
 #[derive(Clone, Copy)]
 enum Segment<'a> {
     Full,
+    OriginAudit,
     Write(usize, &'a Path),
     Resume(usize, &'a Path),
     Temporal(temporal::Method),
+}
+
+fn gauge_bulk(geometry: &ValidatedGeometry3, state: &[CellState3]) -> [f64; 6] {
+    // Reconstruct velocity from the extensive momentum and mass directly.
+    // Compensated sums are independent of the stage closure's primitive reduction.
+    let mut total = [0.; 7];
+    let mut correction = [0.; 7];
+    for (cell, state) in geometry.cells().iter().zip(state) {
+        let weighted: Vec3 =
+            std::array::from_fn(|k| cell.volume * (state.conserved[1 + k] / state.conserved[0]));
+        for (k, term) in std::iter::once(cell.volume)
+            .chain(weighted)
+            .chain(weighted.map(f64::abs))
+            .enumerate()
+        {
+            let corrected = term - correction[k];
+            let sum = total[k] + corrected;
+            correction[k] = (sum - total[k]) - corrected;
+            total[k] = sum;
+        }
+    }
+    std::array::from_fn(|k| total[1 + k] / total[0])
+}
+
+fn origin_words(origin: AuxiliaryOrigin3) -> impl Iterator<Item = f64> {
+    origin
+        .position
+        .into_iter()
+        .chain(origin.winding.0.map(|turns| turns as f64))
+}
+
+fn gauge_origin_step(sim: &mut PeriodicMhd3, dt: f64, step: usize) -> Result<StepReport3> {
+    let old = sim.origin();
+    let old_bulk = gauge_bulk(sim.geometry(), sim.cells());
+    let (report, predictor) = sim.step_with_predictor(dt)?;
+    let predictor_bulk = gauge_bulk(sim.geometry(), &predictor.cells);
+    row(
+        "ORIGIN",
+        [step as f64]
+            .into_iter()
+            .chain(origin_words(old))
+            .chain(origin_words(predictor.origin))
+            .chain(origin_words(sim.origin()))
+            .chain(old_bulk)
+            .chain(predictor_bulk),
+    );
+    Ok(report)
 }
 
 fn run(case: Case, steps: usize, segment: Segment<'_>) -> Result<()> {
@@ -278,6 +353,9 @@ fn run(case: Case, steps: usize, segment: Segment<'_>) -> Result<()> {
     }
     if !(1..=8192).contains(&steps) || !matches!(case.n, 3..=8 | 16 | 32) {
         return Err("expected 1..8192 steps and 3..8, 16 or 32 planes".into());
+    }
+    if matches!(segment, Segment::OriginAudit) && !case.field.is_gauge() {
+        return Err("the auxiliary-origin audit requires a gauge fixture".into());
     }
     if let Segment::Write(j, _) | Segment::Resume(j, _) = segment {
         if !(1..steps).contains(&j) {
@@ -304,7 +382,11 @@ fn run(case: Case, steps: usize, segment: Segment<'_>) -> Result<()> {
     };
     for j in start..end {
         let limit = sim.timestep_limit();
-        let step = sim.step(dt)?;
+        let step = if matches!(segment, Segment::OriginAudit) {
+            gauge_origin_step(&mut sim, dt, j)?
+        } else {
+            sim.step(dt)?
+        };
         for (stage, report) in [step.predictor, step.corrector].into_iter().enumerate() {
             let signed: Vec3 =
                 std::array::from_fn(|k| report.magnetic_transfers.iter().map(|v| v[k]).sum());
@@ -365,6 +447,9 @@ fn run(case: Case, steps: usize, segment: Segment<'_>) -> Result<()> {
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let (args,segment)=match args.len() {
+        6|7 if args.last().is_some_and(|last| last == "--origin-audit") => {
+            (&args[..args.len()-1], Segment::OriginAudit)
+        }
         5|6 => (args.as_slice(), Segment::Full),
         7|8 if args[args.len()-2] == "--temporal" => {
             let (case, tail) = args.split_at(args.len()-2);
@@ -381,7 +466,7 @@ fn main() -> Result<()> {
             };
             (case,mode)
         }
-        _=>return Err("usage: m2c-smooth-step FIELD MOTION STEPS BOOST N [THREADS] [--save-after|--resume-after STEP FILE | --temporal heun|rk4|endpoint-v1]".into()),
+        _=>return Err("usage: m2c-smooth-step FIELD MOTION STEPS BOOST N [THREADS] [--save-after|--resume-after STEP FILE | --temporal heun|rk4|endpoint-v1 | --origin-audit]".into()),
     };
     let field = match args[0].as_str() {
         "uniform" => Field::Uniform,
@@ -389,6 +474,8 @@ fn main() -> Result<()> {
         "stationary" => Field::StationaryHelix,
         "alfven" => Field::Alfven,
         "low-beta" => Field::LowBeta,
+        "gauge-control" => Field::GaugeControl,
+        "gauge-gradient" => Field::GaugeGradient,
         _ => return Err("unknown field".into()),
     };
     let motion = match args[1].as_str() {

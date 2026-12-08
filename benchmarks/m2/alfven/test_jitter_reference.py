@@ -2,7 +2,9 @@
 import copy
 from fractions import Fraction as F
 from itertools import product
+from math import floor
 import unittest
+from unittest.mock import patch
 
 import galaxy_geometry3_general_reference as geometry
 from jitter_geometry import PeriodicCover, cycle
@@ -129,3 +131,44 @@ class JitterCoverTests(unittest.TestCase):
             compare_original(row, old)
         with self.assertRaisesRegex(ValueError, "identity"):
             compare_original(row, dict(row, id="another"))
+
+    def test_support_proposals_follow_periodic_winding(self):
+        shift = (F(5, 8), F(-1, 2), F(5, 16))
+        for n in (1, 2):
+            with self.subTest(n=n):
+                points = sites(n, jitter=False)
+                initial = PeriodicCover(n, points, previous_supports={})
+                previous = {owner: initial.polygons(owner)[1]["support_identities"] for owner in points}
+                if n == 1:
+                    self.assertEqual({sign for triples in previous.values() for triple in triples
+                                      for _, sign in triple}, {-1, 1})
+                lifted = {owner: tuple(x + dx for x, dx in zip(point, shift))
+                          for owner, point in points.items()}
+                wrapped = {owner: tuple(x % 1 for x in point) for owner, point in lifted.items()}
+                winding = {owner: tuple(map(floor, point)) for owner, point in lifted.items()}
+                self.assertTrue(any(any(turns) for turns in winding.values()))
+                reference = PeriodicCover(n, wrapped, original=points, winding=winding, translation=shift)
+                continued = PeriodicCover(n, wrapped, original=points, winding=winding, translation=shift,
+                                          previous_supports=previous)
+                expected = {owner: reference.polygons(owner)[0] for owner in points}
+                with patch.object(geometry, "exact_vertices", side_effect=AssertionError("unexpected fallback")):
+                    for owner in points:
+                        self.assertEqual(continued.polygons(owner)[0], expected[owner])
+
+    def test_incomplete_support_proposal_rebuilds_at_the_current_sites(self):
+        points = sites(2, jitter=False)
+        owner = min(points)
+        initial = PeriodicCover(2, points, previous_supports={})
+        polygons, certificate = initial.polygons(owner)
+        previous = {owner: certificate["support_identities"][:1]}
+        x, y, z = points[owner]
+        moved = {**points, owner: (x + F(1, 16), y - F(1, 32), z + F(1, 16))}
+        expected = PeriodicCover(2, moved, original=points).polygons(owner)[0]
+        self.assertNotEqual(polygons, expected)
+        continued = PeriodicCover(2, moved, original=points, previous_supports=previous)
+        with patch.object(geometry, "exact_vertices", wraps=geometry.exact_vertices) as rebuild:
+            row, _, _ = continued.cell(owner)
+            rebuild.assert_called_once()
+        self.assertEqual(continued.polygons(owner)[0], expected)
+        self.assertEqual(len(row["support_identities"]), len(row["vertex_support_triples"]))
+        self.assertEqual(previous[owner], certificate["support_identities"][:1])

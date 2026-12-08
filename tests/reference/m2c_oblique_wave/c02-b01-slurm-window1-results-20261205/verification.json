@@ -1,0 +1,279 @@
+{
+  "actual_independent_reviews": 6,
+  "actual_pair_comparisons": 4,
+  "files": {
+    "standing-parent-window.json": {
+      "bytes": 15183,
+      "sha256": "32fd628690a397ce535765dc912a93db91f65055bd3c625eb9b8d422f293c977"
+    },
+    "standing-prepared.json": {
+      "bytes": 570,
+      "sha256": "d7bc5c597d49b93aebd6224008f7349f078a86d5fc0bf09b47fcaa199f2f560f"
+    },
+    "standing-submissions.json": {
+      "bytes": 255,
+      "sha256": "801e2e58814aa76a8205e9d45f1ea330fc0af6585d7ab687c60eaf140f6f09dc"
+    },
+    "travelling-parent-window.json": {
+      "bytes": 15168,
+      "sha256": "4f99182bf7ac266a30babf7dbab60b0e082b6b86a723d12da1c3490868f0d353"
+    },
+    "travelling-prepared.json": {
+      "bytes": 578,
+      "sha256": "da14e0f2b9ba909e68464a8c510c140873c8f4eff9a1fcfca7cd244836ff161d"
+    },
+    "travelling-submissions.json": {
+      "bytes": 261,
+      "sha256": "20cd2368cf914f6ccc04741ba24e995744cc5964372c08dc22f5c1d78a17fc99"
+    }
+  },
+  "full_B01": false,
+  "maximum_normalized_L1": 2.7137972759793275e-09,
+  "maximum_scaled_mean_difference": 0.0,
+  "recorded_utc": "2026-12-05T18:37:54.895821+00:00",
+  "runs": {
+    "standing": {
+      "standing-0": {
+        "closed_outputs": {
+          "bytes": 786,
+          "sha256": "87edfa20b7ac42efd7a3a9b71007782a3d3be3c4531816d4140c34ce54b4d8e4"
+        },
+        "compulsory_face_samples": 3036,
+        "intervals": 256,
+        "job": "527",
+        "next_job": "550",
+        "raw_trace_bytes": 1422177213,
+        "reviewed_face_exchange_error": 4.14909625713909e-16,
+        "reviewed_volume_error": 5.739853026142722e-14,
+        "verified": {
+          "capture": {
+            "bytes": 363,
+            "sha256": "818993fdd022e09973a21a980683ddb1d653a73c54dec55ab2779a89bc85f749"
+          },
+          "checkpoint": {
+            "bytes": 82496,
+            "sha256": "e4c9e4c2ff149421ef2d9ea1a67cc580a3ca0f4647723db6467fb5b795224b13"
+          },
+          "native": {
+            "bytes": 96562,
+            "sha256": "192fb785b179f36e796b9e09baaa8a2fddcf408c7c71a565df2044e493f1c3de"
+          },
+          "passed": true,
+          "plan": {
+            "bytes": 4276,
+            "sha256": "c45500532f6f0237cefe76e68a72ced57d3064733e86ad2c6e5e8d5fd5c7354b"
+          },
+          "review": {
+            "bytes": 1032277,
+            "sha256": "e29e3c79662c17e481e170e4a2e015e137b487c74e19ef90e5227dff0c2952fa"
+          },
+          "whole_B01": false,
+          "whole_C02": false,
+          "workflow": "slurm/527"
+        }
+      },
+      "standing-1": {
+        "closed_outputs": {
+          "bytes": 786,
+          "sha256": "b9e3ccfba9e451d568667cab2988956c0f898309cf093e1ddadbb7a7e7a975ee"
+        },
+        "compulsory_face_samples": 3036,
+        "intervals": 256,
+        "job": "528",
+        "next_job": "551",
+        "raw_trace_bytes": 1428233036,
+        "reviewed_face_exchange_error": 4.152962734487114e-16,
+        "reviewed_volume_error": 3.6193282988800735e-14,
+        "verified": {
+          "capture": {
+            "bytes": 363,
+            "sha256": "ae51f4ed4278eb0e1085dac1aae29b6287dc83974fd0a39ed0e48b6a1fe33fa7"
+          },
+          "checkpoint": {
+            "bytes": 82496,
+            "sha256": "1c8e478251cc04bb02af7db6c629585b8b41c02044901eff788b7ea7c7068d45"
+          },
+          "native": {
+            "bytes": 97942,
+            "sha256": "b2aff79db9fa5041f096503f1e2031605ddd282349478e91855ff3db56d2bc74"
+          },
+          "passed": true,
+          "plan": {
+            "bytes": 4276,
+            "sha256": "d3666e3ea97e9ee751f939a378562378fe592818315326d6b11b6338253d53b6"
+          },
+          "review": {
+            "bytes": 1032361,
+            "sha256": "d97c5f2608475e248a851e4159b147b38ba6b784f9756f44e9ce063780b56553"
+          },
+          "whole_B01": false,
+          "whole_C02": false,
+          "workflow": "slurm/528"
+        }
+      },
+      "standing-2": {
+        "closed_outputs": {
+          "bytes": 786,
+          "sha256": "d734dd1a5147538488c30a89a571416ae078b78f62170d65f296f306af8fef4d"
+        },
+        "compulsory_face_samples": 3036,
+        "intervals": 256,
+        "job": "529",
+        "next_job": "552",
+        "raw_trace_bytes": 1430272620,
+        "reviewed_face_exchange_error": 4.1465886379964294e-16,
+        "reviewed_volume_error": 3.652643962990139e-14,
+        "verified": {
+          "capture": {
+            "bytes": 363,
+            "sha256": "2d6ee4286b9f451fc08e13fba96dcb4ec1cd1f48daf8232209616a7b3dd77822"
+          },
+          "checkpoint": {
+            "bytes": 82496,
+            "sha256": "79dd258aff72b92113135cf9398078ad7cf555c46054bc8ca8fc5ae0cc92d5ff"
+          },
+          "native": {
+            "bytes": 98076,
+            "sha256": "51b38acf4598bb33716a1a2c734fd3b3ac4cd97dec409ec541e08ee7a1788c4e"
+          },
+          "passed": true,
+          "plan": {
+            "bytes": 4276,
+            "sha256": "5725ffa175d1502764e96c31706859d12a5646840795d71d1bc5d6ecf7bd78e2"
+          },
+          "review": {
+            "bytes": 1032352,
+            "sha256": "e2502637b428129a0193989b7c4f4bcc34aac442e45ce9039ef4be0319854acf"
+          },
+          "whole_B01": false,
+          "whole_C02": false,
+          "workflow": "slurm/529"
+        }
+      }
+    },
+    "travelling": {
+      "travelling-0": {
+        "closed_outputs": {
+          "bytes": 786,
+          "sha256": "48e77d95e009c41a9ff6de82a1dc76c4696537c2148bb42f3e9e06b75c2729ea"
+        },
+        "compulsory_face_samples": 3036,
+        "intervals": 256,
+        "job": "530",
+        "next_job": "553",
+        "raw_trace_bytes": 1422177215,
+        "reviewed_face_exchange_error": 4.152884462597459e-16,
+        "reviewed_volume_error": 5.739853026142722e-14,
+        "verified": {
+          "capture": {
+            "bytes": 363,
+            "sha256": "51b8ea6af1a2e1c56cee29edcbdb2219f1c628fdb574b049e9e3d31bbd11df5b"
+          },
+          "checkpoint": {
+            "bytes": 82496,
+            "sha256": "2922b7806468a8af0bb68a57ab9c5d9309428ef3adaa4617d15582b585761fb1"
+          },
+          "native": {
+            "bytes": 97256,
+            "sha256": "c90711d86b0226ed9a65f8ea7a507cee1a4695569e6f034d01fd46633127670a"
+          },
+          "passed": true,
+          "plan": {
+            "bytes": 4276,
+            "sha256": "9632623c0cea2e96888f95dc5254ccf5b19bc9a59f7068ccf6533e504cb40c83"
+          },
+          "review": {
+            "bytes": 1032038,
+            "sha256": "862dc25e2136125724698ad77ef0f943163465967fb7e9c340267210ac7a2855"
+          },
+          "whole_B01": false,
+          "whole_C02": false,
+          "workflow": "slurm/530"
+        }
+      },
+      "travelling-1": {
+        "closed_outputs": {
+          "bytes": 786,
+          "sha256": "2195f4acf65cedc52b960e78308b68df06fa919f1e76b8e7f53f374977b50694"
+        },
+        "compulsory_face_samples": 3036,
+        "intervals": 256,
+        "job": "531",
+        "next_job": "554",
+        "raw_trace_bytes": 1428233038,
+        "reviewed_face_exchange_error": 4.153284195295448e-16,
+        "reviewed_volume_error": 3.6193282988800735e-14,
+        "verified": {
+          "capture": {
+            "bytes": 363,
+            "sha256": "c6eaf7c173473a109242d40ab8ff21bbc12a84f4da6d7f7908d5f2d815e45f98"
+          },
+          "checkpoint": {
+            "bytes": 82496,
+            "sha256": "5ae215090e91a5bfdc1a884948f0e1270775f60289e2a1ae24ec93097afac74b"
+          },
+          "native": {
+            "bytes": 98222,
+            "sha256": "c78879ac37d9a92a95fa2420f31af1a2ef48c17b9062df5f92fb5e32a8423b09"
+          },
+          "passed": true,
+          "plan": {
+            "bytes": 4276,
+            "sha256": "77e6436b7805b057361a1a9ced29bf6722ff2537a9d506e2cd2d81d5c37f9281"
+          },
+          "review": {
+            "bytes": 1031872,
+            "sha256": "5aed18956fde2a161298b432258492173aa5290d4fa0d1ac6b58cdd3e4ec6e5f"
+          },
+          "whole_B01": false,
+          "whole_C02": false,
+          "workflow": "slurm/531"
+        }
+      },
+      "travelling-2": {
+        "closed_outputs": {
+          "bytes": 786,
+          "sha256": "f8fd2d23ff524c9569e8f8924e1dd43a3e5d468114265a2f3af2e41c40f7b774"
+        },
+        "compulsory_face_samples": 3036,
+        "intervals": 256,
+        "job": "532",
+        "next_job": "555",
+        "raw_trace_bytes": 1430272622,
+        "reviewed_face_exchange_error": 4.149607643304388e-16,
+        "reviewed_volume_error": 3.652643962990139e-14,
+        "verified": {
+          "capture": {
+            "bytes": 363,
+            "sha256": "4a2408708856c43e35387b02f847475d5c477d93eca6b3daaf878001e90d6039"
+          },
+          "checkpoint": {
+            "bytes": 82496,
+            "sha256": "a9ceae7cb80b45608becac8743be8b902d9253ab8f2ef82d74d2106d02b5413a"
+          },
+          "native": {
+            "bytes": 98635,
+            "sha256": "e98d13dfa600817e77ae9d70bea9b078df25df8e88e931775598cd5a0505e4f6"
+          },
+          "passed": true,
+          "plan": {
+            "bytes": 4276,
+            "sha256": "a54667bc8a9af67f554a9f06f159eb67a655c4cdd608e4d6dc7d0d48f264a82a"
+          },
+          "review": {
+            "bytes": 1031866,
+            "sha256": "c5b6e032b6ea77663b46f7bb9995d339ce105f4b9370f3c0d3df28ab310e66b8"
+          },
+          "whole_B01": false,
+          "whole_C02": false,
+          "workflow": "slurm/532"
+        }
+      }
+    }
+  },
+  "schema": "openmhd-b01-first-window-follow-up-v1",
+  "source_collection": {
+    "bytes": 44611,
+    "sha256": "1905e59432c18a4626114d2814d6bb8fd697cd84c316dc64a91dba9d460ad84d"
+  }
+}

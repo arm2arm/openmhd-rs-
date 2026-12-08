@@ -1,0 +1,42 @@
+{
+  "cells_per_window": 512,
+  "evidence": {
+    "standing-inputs.tar.gz": {
+      "bytes": 1254271,
+      "sha256": "2ff3e22a5e4f92cbcbc179f02177ccb3104cb15487fc2eddd476df981aecc644"
+    },
+    "standing-outputs.tar.gz": {
+      "bytes": 2439,
+      "sha256": "1710e4b532c55c7c8528a10f54ae4cfba80afb5579ed8f066683b34a247b07f4"
+    },
+    "standing-verification.json": {
+      "bytes": 20651,
+      "sha256": "a75ba65fc3acbd4c58b27720b2590e43a66cb6ccab23e2a30c7ebddd1eb0fb5f"
+    },
+    "travelling-inputs.tar.gz": {
+      "bytes": 1391687,
+      "sha256": "0f54079cc019cb53118283b75008afd6f380514880f3a68c1f7f86a4914ef7b2"
+    },
+    "travelling-outputs.tar.gz": {
+      "bytes": 2441,
+      "sha256": "f1dddcfbd43a549ba531a1716a5e84b6ae041834704fb5d99b20019bc6513ef7"
+    },
+    "travelling-verification.json": {
+      "bytes": 21517,
+      "sha256": "7c41bf190ac5fa0130ca5606bbec8bb52b182884de0ee4913f11b3e04c102013"
+    }
+  },
+  "execution": "Lightweight endpoint comparisons on the Newton login host",
+  "intervals_per_window": 256,
+  "maximum_geometry": 1.2212453272763092e-15,
+  "maximum_normalized_L1": 2.7137972678788962e-09,
+  "maximum_scaled_mean_difference": 0.0,
+  "pairs": 4,
+  "passed": true,
+  "schema": "openmhd.m2c.resolved-face-window-newton-v1",
+  "source": "39e1acbc1e2c088f195da9d1b433db9db211f8d4",
+  "travelling_raw_transfer_at_comparison": "Bulk native trace transfer continued separately. The finished workflow receipts, independently reviewed endpoints and original checkpoint bytes were checked.",
+  "whole_B01": false,
+  "whole_C02": false,
+  "windows": 6
+}

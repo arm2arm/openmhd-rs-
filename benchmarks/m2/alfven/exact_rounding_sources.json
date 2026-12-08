@@ -1,0 +1,13 @@
+{
+  "verified_commit": "225760a",
+  "files": {
+    "fourier_cell.py": {
+      "previous": {"bytes": 6256, "sha256": "a792bd1b04bdc8ef1d268793356be439e883bc068179633bd0278bee779a35b7"},
+      "replacement": {"bytes": 6438, "sha256": "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8"}
+    },
+    "initial_geometry.py": {
+      "previous": {"bytes": 10090, "sha256": "d7e856e954b7d4a814e700fd2acf38c382d7688a2e461597280f23fabe12ba7d"},
+      "replacement": {"bytes": 10400, "sha256": "4d47bd3d1001abedaa5ac3cc7bf31152d1a74dcf884b62e28a60d190d2ed6aa5"}
+    }
+  }
+}

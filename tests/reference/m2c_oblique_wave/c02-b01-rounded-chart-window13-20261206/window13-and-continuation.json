@@ -1,0 +1,199 @@
+{
+  "archive": {
+    "bytes": 13569,
+    "sha256": "4a2e96ac712defa0d979f712fc7d89f1a3aa280534bedd26d524dd5c3cd05666"
+  },
+  "both_windows_passed": true,
+  "full_period": false,
+  "members": {
+    "standing/comparison/comparison.json": {
+      "bytes": 729,
+      "sha256": "93c3727bc86e815299dc15602bbb473330d42ff5cbd9e5b12ad057d8c4350ff6"
+    },
+    "standing/comparison/dispatch.json": {
+      "bytes": 768,
+      "sha256": "33a68eda7c95c40504ac6f42647cc7c842cbd5b587450a90a3d9f4fbc1dda0da"
+    },
+    "standing/window13/parent-window.json": {
+      "bytes": 16526,
+      "sha256": "4676823547ec24239677bce6bbdf1b96fcb69de555d1230dee5503837c90b72e"
+    },
+    "standing/window13/prepared.json": {
+      "bytes": 571,
+      "sha256": "ac93303a985db4583fcdc69a67891e31ad961299a8c3b0399b3adbd85ffbd2a8"
+    },
+    "standing/window13/submissions.json": {
+      "bytes": 258,
+      "sha256": "b753ddf928ff40cec56c74895599af882b380f9eecabe50f0795278caca84bba"
+    },
+    "standing/window13/verified/standing-0.json": {
+      "bytes": 695,
+      "sha256": "4431d39dc7b7cfc73afe360c7199a0780787d7941ec5e5d173e9c7033cc0b94b"
+    },
+    "standing/window13/verified/standing-1.json": {
+      "bytes": 696,
+      "sha256": "b415660c3ef6dfd2dc3344d269c4e3bd5896102dffd45a5e0a15b474c45f1504"
+    },
+    "standing/window13/verified/standing-2.json": {
+      "bytes": 696,
+      "sha256": "ee4279d6b26a81c6dafbef4a8c35f341be6b37e54ef9dc1c167de71b163c96d5"
+    },
+    "standing/window14/cases/standing-0.json": {
+      "bytes": 1104,
+      "sha256": "c2a80121d88e3aca3e58a35d52a8e66b6ed5c5240ea2e30c7d13ee9434089f63"
+    },
+    "standing/window14/cases/standing-1.json": {
+      "bytes": 1104,
+      "sha256": "29d684135b7a423adec29488ae0c302c340511a3f991f7aa3fbebcd6e8e5c0c7"
+    },
+    "standing/window14/cases/standing-2.json": {
+      "bytes": 1104,
+      "sha256": "45735e9a4e7718c5255957b77c5d5f0df0bb89955f7bc39f3a0a5ab512235c20"
+    },
+    "standing/window14/parent-window.json": {
+      "bytes": 18410,
+      "sha256": "98b67698379a08ac4d0be196fa0c6d1bdd25068423b431fdf38732f20b1f69a4"
+    },
+    "standing/window14/prepared.json": {
+      "bytes": 571,
+      "sha256": "e2ba07f6efb93941968ef235890fac84e2262282bcce2b606fa9e8e58ea60bdf"
+    },
+    "standing/window14/submissions.json": {
+      "bytes": 258,
+      "sha256": "2240835cc51d2c5eb280f0ced4dee6a9f3aad912c4974a9d9def32d10a148992"
+    },
+    "travelling/comparison/comparison.json": {
+      "bytes": 737,
+      "sha256": "cf94c3ffdb07832e42c187cbb29d5b3dcf3c19c63deb951c5410d88e6e13271b"
+    },
+    "travelling/comparison/dispatch.json": {
+      "bytes": 778,
+      "sha256": "ba71863b15582fc8677081592a50c1fcf7c8057c60230986028918836e04bcb6"
+    },
+    "travelling/window13/parent-window.json": {
+      "bytes": 16537,
+      "sha256": "431cf2f0673f03f4f3bfe2cbf94c33d84a8e12de465b0604a7c463bd25c5fcee"
+    },
+    "travelling/window13/prepared.json": {
+      "bytes": 579,
+      "sha256": "3e53332ff1efbc5e36adf9b8afcbc3618bf4a6de44ee310737c1b870d7dfb276"
+    },
+    "travelling/window13/submissions.json": {
+      "bytes": 264,
+      "sha256": "5b39ee3ade5b40fdc6e7f44200d4c3e9977f083c7875d315c8df56f6af15d2f4"
+    },
+    "travelling/window13/verified/travelling-0.json": {
+      "bytes": 695,
+      "sha256": "64ab0705bf2396e48a0d610cc424a9f5ae16862b8f1a0257117f4503d55d118d"
+    },
+    "travelling/window13/verified/travelling-1.json": {
+      "bytes": 696,
+      "sha256": "39f0905448030766285ebbb1d0b793fa15265c1cdada30ee0a4c891de16238c9"
+    },
+    "travelling/window13/verified/travelling-2.json": {
+      "bytes": 696,
+      "sha256": "01b41b443e91f189f8c1eea5e7ebb6128b3d95d51aee251f939ec23369746abc"
+    },
+    "travelling/window14/cases/travelling-0.json": {
+      "bytes": 1108,
+      "sha256": "c123386b3edd28ec9e9a0d2d38299e39f4228692cede2f44cc1d71ef7f62f84e"
+    },
+    "travelling/window14/cases/travelling-1.json": {
+      "bytes": 1108,
+      "sha256": "2e5a5230caab1625ad0be7083245f151cedc73dad86f6351166bf81c602f9b69"
+    },
+    "travelling/window14/cases/travelling-2.json": {
+      "bytes": 1108,
+      "sha256": "e01167fd8e7f6b0af20cc887c5a96e095fa267e225ed72cae73749b91c43f578"
+    },
+    "travelling/window14/parent-window.json": {
+      "bytes": 18406,
+      "sha256": "ad49cb0dea403a88e655204a9cf78b411032891fa434bea0a74125128980a92b"
+    },
+    "travelling/window14/prepared.json": {
+      "bytes": 579,
+      "sha256": "072837aa0bb8fc4be0e44f71b5c08789ca6f010913cf13660aab5abe7c0f6bbe"
+    },
+    "travelling/window14/submissions.json": {
+      "bytes": 264,
+      "sha256": "97185fb4227e1fbebcb19c37f4ee4ae018c331f43d58d7b399a3c87abc51a2fc"
+    }
+  },
+  "schema": "m2c-b01-rounded-gzip-window-continuation-v1",
+  "waves": {
+    "standing": {
+      "capture_level": 1,
+      "comparison_job": "1178",
+      "end": 0.027143719881730595,
+      "pairs": [
+        {
+          "boost": [
+            2.0,
+            -1.0,
+            0.5
+          ],
+          "maximum_geometry": 1.4988015920781753e-14,
+          "maximum_normalized_L1": 1.0699449169130662e-13
+        },
+        {
+          "boost": [
+            10.0,
+            7.0,
+            -3.0
+          ],
+          "maximum_geometry": 1.2878588980508722e-14,
+          "maximum_normalized_L1": 1.8771580947009564e-12
+        }
+      ],
+      "reader_and_capture_verified_before_window14": true,
+      "window13_jobs": {
+        "standing-0": "1175",
+        "standing-1": "1176",
+        "standing-2": "1177"
+      },
+      "window14_jobs": {
+        "standing-0": "1213",
+        "standing-1": "1214",
+        "standing-2": "1215"
+      }
+    },
+    "travelling": {
+      "capture_level": 1,
+      "comparison_job": "1174",
+      "end": 0.027143719881730595,
+      "pairs": [
+        {
+          "boost": [
+            2.0,
+            -1.0,
+            0.5
+          ],
+          "maximum_geometry": 1.4988015920781753e-14,
+          "maximum_normalized_L1": 6.817246374300064e-14
+        },
+        {
+          "boost": [
+            10.0,
+            7.0,
+            -3.0
+          ],
+          "maximum_geometry": 1.2878588980508722e-14,
+          "maximum_normalized_L1": 2.14636034858323e-12
+        }
+      ],
+      "reader_and_capture_verified_before_window14": true,
+      "window13_jobs": {
+        "travelling-0": "1171",
+        "travelling-1": "1172",
+        "travelling-2": "1173"
+      },
+      "window14_jobs": {
+        "travelling-0": "1206",
+        "travelling-1": "1207",
+        "travelling-2": "1208"
+      }
+    }
+  },
+  "whole_B01": false,
+  "window": 13
+}

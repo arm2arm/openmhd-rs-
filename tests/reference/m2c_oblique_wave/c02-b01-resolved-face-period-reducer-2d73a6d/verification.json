@@ -1,0 +1,52 @@
+{
+  "base": "2d73a6d30a1b4618c5f48004725739c9f83ae953",
+  "control": {
+    "maximum_normalized_L1": 2.7137972678788962e-09,
+    "prefix_complete": false,
+    "prefix_passed": false,
+    "reducer_returncode": 1,
+    "verified_native_windows": 6,
+    "verified_original_comparisons": 4
+  },
+  "evidence": {
+    "bytes": 5274,
+    "sha256": "81415092cb3cf3c2226a559f25c49822ca2171ad1a91004c8be184f0189f89e4"
+  },
+  "executed_on": "Newton Rocky Linux 9 login node",
+  "historical_review_archives": {
+    "standing-inputs.tar.gz": {
+      "bytes": 1254271,
+      "sha256": "2ff3e22a5e4f92cbcbc179f02177ccb3104cb15487fc2eddd476df981aecc644"
+    },
+    "travelling-inputs.tar.gz": {
+      "bytes": 1391687,
+      "sha256": "0f54079cc019cb53118283b75008afd6f380514880f3a68c1f7f86a4914ef7b2"
+    }
+  },
+  "original_prefix_body_manifest": {
+    "bytes": 1422,
+    "sha256": "fa8f91acdb7f7f1d5fa416181f5ec5572c133858526d436bd2fe7f351665bc65"
+  },
+  "prefix_input": {
+    "bytes": 1199,
+    "sha256": "4394648b6fdef00945c3ffce975cb679f421a0e3e052133bdab180332d12167a"
+  },
+  "prefix_output": {
+    "bytes": 6290,
+    "sha256": "b87701a98b07f6086d18ab7bc6825a880cec77e66d0ed4857331d35c11f0c81f"
+  },
+  "reader_unit_tests": 15,
+  "schema": "openmhd.m2c.resolved-face-period-reducer-control-v1",
+  "scope": "Registered first-window prefix replay and full-chain verifier controls",
+  "staged_input_archive": {
+    "bytes": 1567436,
+    "sha256": "7840118d03b1f369cb568b74e55a9346c9282b5e46a2ad22f778159336fc6984"
+  },
+  "tested_source_sha256": {
+    "benchmarks/m2/alfven/review_b01_period.py": "bfc32bd584f64e4334e40e77dd37f70ef0478b9abab28e5bd0588936af38f9b2",
+    "benchmarks/m2/alfven/review_checkpoint_window.py": "b5c4e71c8991b1bb8fdd95fb3b6fe595ca35789cb17c61e40f14678ee2f07a1f",
+    "benchmarks/m2/alfven/test_review_b01_period.py": "13bee9f7c6b9685d9f542691c2a4f3cc6402d0ec2492ff4c60d20737caca691f"
+  },
+  "whole_B01": false,
+  "whole_C02": false
+}

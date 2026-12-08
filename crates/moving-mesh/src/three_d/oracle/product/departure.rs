@@ -534,6 +534,19 @@ impl<const N: usize> CartesianDeparture3<N> {
         &self.motion
     }
 
+    /// Translate the physical motions while keeping the oriented moments
+    /// in the moving generator chart.
+    pub fn with_periodic_translation(
+        mut self,
+        support: &SupportedGeometry3,
+        translation: Vec3,
+    ) -> Result<Self> {
+        self.motion = self
+            .motion
+            .with_periodic_translation(support.geometry(), translation)?;
+        Ok(self)
+    }
+
     pub fn faces(&self) -> &BTreeMap<FaceKey3, OrientedFaceMomentRate3<N>> {
         &self.faces
     }

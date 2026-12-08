@@ -1,0 +1,138 @@
+{
+  "final_max_normalized_L1": 2.1222618873543396e-08,
+  "first_clock_inspection_error": {
+    "bytes": 126,
+    "sha256": "f61d3c96ad6a78a523b184dd75bd04ab9bd96239ab5b51c35a6b6be8d7230f37"
+  },
+  "frames": {
+    "standing-0": {
+      "end": 0.004175956904881631,
+      "face_samples": 3099,
+      "intervals": 258,
+      "manifest": {
+        "bytes": 3289,
+        "sha256": "f9d6a6724646fbd5b8fba90c6b92962bd2f8957cfce617317436e82a234eb96f"
+      },
+      "outputs": {
+        "bytes": 786,
+        "sha256": "05b61f89f27826b9db5d2ed03ff9b69ea2f3b3781739f4a5238d99a0b67fb0b7"
+      },
+      "start": 0.0020879784524408156,
+      "verified": {
+        "capture": {
+          "bytes": 425,
+          "sha256": "bf6f6d227a9014f0902cdba5044541fe003c17ab41ea3e70aeadd3020138cbc6"
+        },
+        "checkpoint": {
+          "bytes": 82496,
+          "sha256": "ee9de584280c103339fead222852b5bb2fd9b16a12e94f830d96dd0e9703a6e1"
+        },
+        "native": {
+          "bytes": 98157,
+          "sha256": "5a2a3df44373cef6765626a3dd4867dfb02256872e57273566ad6718ea920657"
+        },
+        "passed": true,
+        "plan": {
+          "bytes": 4538,
+          "sha256": "eb6616f48d7d6d8c249a6b4e27980d8aa4db338e3f915327757a3c9624a60a1e"
+        },
+        "review": {
+          "bytes": 1035389,
+          "sha256": "a5d37cda8b04e8718ae2e7d249530bf6f949562668ed46bcfd73a0896e85d0fd"
+        },
+        "whole_B01": false,
+        "whole_C02": false,
+        "workflow": "slurm/550"
+      }
+    },
+    "standing-1": {
+      "end": 0.004175956904881631,
+      "face_samples": 3110,
+      "intervals": 258,
+      "manifest": {
+        "bytes": 3289,
+        "sha256": "195bcbc44b85b1235c583917d94572cd85cf5243bbd0143b21878096df1101b0"
+      },
+      "outputs": {
+        "bytes": 786,
+        "sha256": "50330502d7e0abade97f3ef7b72e754b7796ef04ea7ff8b789f9cf342a464830"
+      },
+      "start": 0.0020879784524408156,
+      "verified": {
+        "capture": {
+          "bytes": 425,
+          "sha256": "99db746ffb64b2ad8998b26459d0a0fdec8e686db6b379d833100908baab8ee0"
+        },
+        "checkpoint": {
+          "bytes": 82496,
+          "sha256": "082e40de3a07804fefb750fe0c962d9b803abfcd2a2fb2515f74b079bb569e7b"
+        },
+        "native": {
+          "bytes": 99675,
+          "sha256": "f5a948381791fbb57fd0c0fd837cda8cffe9a80d5e5498ed0a98a54e87e559fd"
+        },
+        "passed": true,
+        "plan": {
+          "bytes": 4538,
+          "sha256": "446e6f1458ffa8f15ec7cbdbf74775dd6e8b1f75f7dfc4bdebb456f995d5be8d"
+        },
+        "review": {
+          "bytes": 1035578,
+          "sha256": "9aa0e3d3cd5a374dc2e013974936467e4dee15aadb838f5f61401a3724154098"
+        },
+        "whole_B01": false,
+        "whole_C02": false,
+        "workflow": "slurm/551"
+      }
+    }
+  },
+  "gate": 1e-08,
+  "native_rerun": false,
+  "original_failed_pass_enforcing_replay": {
+    "returncode": 1,
+    "stderr": {
+      "bytes": 308,
+      "sha256": "c5089146952ade1e257887b52154d20635b6460c994fc85a19751c0d8f0c4870"
+    }
+  },
+  "passed": false,
+  "pre_divergent_partition_sample": {
+    "geometry": 1.110223024445146e-15,
+    "index": 129,
+    "magnetic": 1.0818520402232594e-08,
+    "max_state": 1.0818520402232594e-08,
+    "passed": false,
+    "pressure": 3.65200110374167e-09,
+    "tick": 524288,
+    "time": 0.0031319676786612234
+  },
+  "remaining_case": "552",
+  "retained": {
+    "clock-diagnostic.json": {
+      "bytes": 2742,
+      "sha256": "ceafe353769bc3e44953d531e042909a3104d4c1aae0326e225cc5cf487c8dcb"
+    },
+    "comparison.json": {
+      "bytes": 9599,
+      "sha256": "9cf789f41751b0c100046ae386e8211f52e2f25c2085a397e7ce35bd386f8c5c"
+    },
+    "diagnose_clock.py": {
+      "bytes": 4276,
+      "sha256": "8f09463fa778dedc0367faead345d47db3cc933b2ba56dbbb7dbba37c501cee5"
+    },
+    "diagnose_states.py": {
+      "bytes": 3182,
+      "sha256": "ea4972a7ee9b91988b0beb318af7cfbc9fb9c9681614866896b52a461992e6ac"
+    },
+    "state-diagnostic.json": {
+      "bytes": 4454,
+      "sha256": "e44921e1372d56274f67c958c40581e0f50a8956c1d59846dac255ca9db508e8"
+    }
+  },
+  "schema": "m2c-b01-window2-standing-rejection-v1",
+  "whole_B01": false,
+  "worker_case": [
+    "550",
+    "551"
+  ]
+}

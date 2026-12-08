@@ -1,0 +1,75 @@
+{
+  "binary": "778a90425586d33537a828c2da4c4bdc105e9573c615fcd275aab3793a7a83bf",
+  "controller": "578",
+  "controller_dependency": "afterok:573",
+  "controller_sha256": "19f13c27e03e70a140a27dc60861e81ac5aed61665e1b89bc2f9e71b0f8b94b7",
+  "files": {
+    "limiters_window_controller.sbatch": {
+      "bytes": 415,
+      "sha256": "d825cba5ad9f2e4e25d9b86afc17cd60841636ebb041509d3602927531fb9c0b"
+    },
+    "prepare_limiters_windows.py": {
+      "bytes": 4657,
+      "sha256": "9a34306c81ae7e8681e3c7510e0db19619959844de87f2b7ca6e74bc9d35ce29"
+    },
+    "release_limiters_windows.py": {
+      "bytes": 7984,
+      "sha256": "c42c195fd437bddb430d1c60a1001252746665d3db9c41f25788aa36210fd408"
+    },
+    "run_resolved_limiters_window_controls.sh": {
+      "bytes": 4838,
+      "sha256": "9c9b3aab553e25195a0e0942cf0a0e10e9bdcbd255e2facfa1394393403312cc"
+    },
+    "window-control.json": {
+      "bytes": 970,
+      "sha256": "dcafae77984c90941664ed80f32aeb7dd8951cacc178e67cc97ff8b52f6cb905"
+    },
+    "window-controls-a02.sh": {
+      "bytes": 4138,
+      "sha256": "020c5fd97818bc5f317acd420cd691c3d6f26a9a28b423c2acf076f9791a9bae"
+    },
+    "window-controls-source.json": {
+      "bytes": 166,
+      "sha256": "a4d0558260323d13c67a1f4a4b74aaf720f94bf83825e4b72ec7c706db94f585"
+    }
+  },
+  "first_window_inputs": {
+    "standing-0": {
+      "bytes": 5671,
+      "sha256": "a4d08ec512c8b86c10af1f143f8122916e0dd0bf519d91eacb0d35140f191cca"
+    },
+    "standing-1": {
+      "bytes": 5671,
+      "sha256": "ee326993daa5e0d3acec20bbcb71c7d3a112e31db41c1f5d2448858690860436"
+    },
+    "standing-2": {
+      "bytes": 5671,
+      "sha256": "e0195cdd55a0a31169f6817852e5cf349d5d962259d57982735234123cf70799"
+    }
+  },
+  "fmt": 0,
+  "native_source": "c0977a768a9064653a1d1dae951c88a90dcb2c72",
+  "reader_controls": {
+    "failed": 0,
+    "fixture": {
+      "bytes": 15074,
+      "sha256": "3ca18f5ddd3d13962f2f667eb585cd6fa8678366932c66a225e1ee31b407d5a6"
+    },
+    "original_attempt_error": "new reader fixture lacked its source identity",
+    "passed": 12
+  },
+  "registered_first_step_jobs": [
+    "570",
+    "571",
+    "572"
+  ],
+  "registered_first_step_pair": "573",
+  "release_build": 0,
+  "release_sha256": "a8a35e95b4f44c25a0188f6b8f5ec74d2cf21386fa290ffcadaccbd0a636f627",
+  "restart_control_passed": true,
+  "schema": "m2c-b01-resolved-limiters-two-window-release-v1",
+  "strict_clippy": 0,
+  "two_window_standing_comparison_passed": false,
+  "whole_B01": false,
+  "whole_M2c": false
+}

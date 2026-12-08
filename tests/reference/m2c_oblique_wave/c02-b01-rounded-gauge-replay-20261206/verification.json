@@ -1,0 +1,169 @@
+{
+  "archive": {
+    "bytes": 8732,
+    "members": {
+      "dispatch.json": {
+        "bytes": 1948,
+        "sha256": "b151fecf27ca1a7f66c4fa416cd7db286beee2022efcd0643d200058d5ca1211"
+      },
+      "inputs.sha256": {
+        "bytes": 557,
+        "sha256": "b4e8c703e5a8ceb216a46faf3ad84a2cfd49cc0cd524bb292b522ba02f810661"
+      },
+      "plan.sha256": {
+        "bytes": 626,
+        "sha256": "2602464cc413043eb13172093c2d449153248d502084a8aaa6cc2f9bbf9c2cbf"
+      },
+      "source.sha256": {
+        "bytes": 15888,
+        "sha256": "09a970af3cbf773e6b7e7bc63329505c4bb87c277c310f3cad846eba4d7de697"
+      },
+      "travelling-2-external/review.json": {
+        "bytes": 1568,
+        "sha256": "1fd3f6427c51203976162f390a6ac9cebf14d247d59e9f9c068ff0b0ef2e2d83"
+      },
+      "travelling-2-external/slurm-1094.err": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "travelling-2-external/slurm-1094.out": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "sha256": "53280b7fccdce25ca6b1edf3bfeff0caa33d3bb583093e8f6367505c56c93180"
+  },
+  "external_job": "1094",
+  "external_readonly_smoke": {
+    "boost": 2,
+    "family": {
+      "binary": "2f128c8e82e20cbf88b63c7695e37e3282e5bdfe1cc5aa0eea0d060a02ed4df7",
+      "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+      "source": "2e09bd5504d8521c7f0f2134516a3ca90de949fa"
+    },
+    "guide": [
+      0.2672612419124244,
+      0.5345224838248488,
+      0.8017837257372732
+    ],
+    "passed": true,
+    "plan": {
+      "bytes": 470,
+      "sha256": "6f958de28265a289a05e0f3736ef2ea835e633ff719b91655b53af0545f68a2a"
+    },
+    "reference_velocity": [
+      10.0,
+      7.0,
+      -3.0
+    ],
+    "rounded_rate": [
+      7.216053531635459,
+      -8.819620983110005,
+      3.4743961448615166
+    ],
+    "schema": "m2c-b01-deforming-gauge-replay-v1",
+    "wave": "travelling",
+    "windows": [
+      {
+        "absolute_offset_roundoff": 3.9426980082276167e-17,
+        "accepted_offset": [
+          0.015066964285714326,
+          -0.018415178571428537,
+          0.007254464285714247
+        ],
+        "accepted_steps": 256,
+        "checkpoint": {
+          "bytes": 82500,
+          "sha256": "d6988ccdd2969075554c72f2828e7aeaa99834dbdc585dcc37e8a4b774e7367d"
+        },
+        "end": 0.0020879784524408156,
+        "entering_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "faces_born": 12453,
+        "job": "736",
+        "max_stage_normalized_mean_drift": 5.426886021118362e-15,
+        "native_sha256": "22bf82e129835e537342ac87b9ab3419d34a18db94152f4cb559fd4bdf9f8021",
+        "review": {
+          "bytes": 1031878,
+          "sha256": "0e777a75313d48867324a5f4fff4f50c38ab1f67dd3f2cce38b1559057e8a1e9"
+        },
+        "window": 1
+      }
+    ]
+  },
+  "queued_ten_window_jobs": {
+    "standing-0": {
+      "job": "1095",
+      "plan": {
+        "bytes": 2114,
+        "sha256": "7ef5228e4653a21c795238806d3c5474a8a1a4a5b031f20c877a0212b58bbf0c"
+      },
+      "required_gate": "1089",
+      "waits": [
+        "1089"
+      ]
+    },
+    "standing-1": {
+      "job": "1096",
+      "plan": {
+        "bytes": 2114,
+        "sha256": "2ffbacf19078cc4834e0ec9df61b054eeea39900799a6fa0d24cda7bd9355d88"
+      },
+      "required_gate": "1089",
+      "waits": [
+        "1089"
+      ]
+    },
+    "standing-2": {
+      "job": "1097",
+      "plan": {
+        "bytes": 2114,
+        "sha256": "ee9706af7b73c4d0a9b978fe23e74fccb015d92873a1ab35b5ed59ed94be0386"
+      },
+      "required_gate": "1089",
+      "waits": [
+        "1089"
+      ]
+    },
+    "travelling-0": {
+      "job": "1098",
+      "plan": {
+        "bytes": 2114,
+        "sha256": "05cd1b373813f6b60b39f6db76db4608340dee0335360cc8b5a8897e28536f65"
+      },
+      "required_gate": "1090",
+      "waits": [
+        "1090"
+      ]
+    },
+    "travelling-1": {
+      "job": "1099",
+      "plan": {
+        "bytes": 2114,
+        "sha256": "1f2bd052ba667d4ad76bac75bccf67f4cd9873eae6cede6cef8c79508e9fce0a"
+      },
+      "required_gate": "1090",
+      "waits": [
+        "1090"
+      ]
+    },
+    "travelling-2": {
+      "job": "1100",
+      "plan": {
+        "bytes": 2121,
+        "sha256": "8c0714ae9e8f516ffa9425abd898b58f2352fd70a6462cfde28f47c8a34a8ae9"
+      },
+      "required_gate": "1090",
+      "waits": [
+        "1090"
+      ]
+    }
+  },
+  "schema": "m2c-b01-rounded-chart-gauge-audit-release-v1",
+  "source": "3224203c2c73670da4bf6386ca0498ed8a6a2c9d",
+  "ten_window_rounding_review_passed": false,
+  "whole_B01": false
+}

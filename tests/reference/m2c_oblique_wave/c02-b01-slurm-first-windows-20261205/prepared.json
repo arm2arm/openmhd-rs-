@@ -1,0 +1,106 @@
+{
+  "cases": [
+    {
+      "manifest": {
+        "bytes": 3113,
+        "sha256": "721717d5fe2dbe66c8e2f1ca43a73f45d499959626540edf4f70fb9dfb3c48f9"
+      },
+      "members": 33,
+      "name": "standing-0",
+      "plan": {
+        "bytes": 4276,
+        "sha256": "c45500532f6f0237cefe76e68a72ced57d3064733e86ad2c6e5e8d5fd5c7354b"
+      },
+      "preflight": {
+        "bytes": 284,
+        "sha256": "305a98b167aa49f1169ba0c1b08254e2891d157ba934aba43dd20bb8740958b3"
+      }
+    },
+    {
+      "manifest": {
+        "bytes": 3113,
+        "sha256": "e4c9a9ec22a4b95a35012a594aa73de089a467d0aa32fc1b2a89a5d25715cec2"
+      },
+      "members": 33,
+      "name": "standing-1",
+      "plan": {
+        "bytes": 4276,
+        "sha256": "d3666e3ea97e9ee751f939a378562378fe592818315326d6b11b6338253d53b6"
+      },
+      "preflight": {
+        "bytes": 284,
+        "sha256": "4022c767c850b5526f4d644cbff53abae489fc2769b38304bf73f671359e43c9"
+      }
+    },
+    {
+      "manifest": {
+        "bytes": 3113,
+        "sha256": "a2204f39aa50ac1477e9fafe5db4f8eff563d8cbd887206deac548ce0a4dcb61"
+      },
+      "members": 33,
+      "name": "standing-2",
+      "plan": {
+        "bytes": 4276,
+        "sha256": "5725ffa175d1502764e96c31706859d12a5646840795d71d1bc5d6ecf7bd78e2"
+      },
+      "preflight": {
+        "bytes": 284,
+        "sha256": "e192713293eefc8d8cda6358dc94ce3e87eec85ddd3eff550a514abcdd9e4c9c"
+      }
+    },
+    {
+      "manifest": {
+        "bytes": 3113,
+        "sha256": "bb4ebd81f819e0db488b05081babc51e187d4c1618768f6ba208c3956c1d14e5"
+      },
+      "members": 33,
+      "name": "travelling-0",
+      "plan": {
+        "bytes": 4276,
+        "sha256": "9632623c0cea2e96888f95dc5254ccf5b19bc9a59f7068ccf6533e504cb40c83"
+      },
+      "preflight": {
+        "bytes": 284,
+        "sha256": "b7509388c784bf737e0dec7d0cfae38926cbc55faedd2f7c9dda712ad0b2fe95"
+      }
+    },
+    {
+      "manifest": {
+        "bytes": 3113,
+        "sha256": "5a097d9833be0f9d3e7ec515918be44cb481928e79c5b68132f952795962df67"
+      },
+      "members": 33,
+      "name": "travelling-1",
+      "plan": {
+        "bytes": 4276,
+        "sha256": "77e6436b7805b057361a1a9ced29bf6722ff2537a9d506e2cd2d81d5c37f9281"
+      },
+      "preflight": {
+        "bytes": 284,
+        "sha256": "24eeffb244351a6d84d5d4bf7eeeacc61b87c62a8867cf7aa49b2d60ac0f38a9"
+      }
+    },
+    {
+      "manifest": {
+        "bytes": 3113,
+        "sha256": "bc468ac11fa6a5e8a6981489fa8548e98079e6d7d95310b627a5654884953411"
+      },
+      "members": 33,
+      "name": "travelling-2",
+      "plan": {
+        "bytes": 4276,
+        "sha256": "a54667bc8a9af67f554a9f06f159eb67a655c4cdd608e4d6dc7d0d48f264a82a"
+      },
+      "preflight": {
+        "bytes": 284,
+        "sha256": "559429c26edd251885834b96c97945235f594544fee5303880b7228de24a7995"
+      }
+    }
+  ],
+  "release": {
+    "bytes": 589,
+    "sha256": "8bb8702122d190007a58cb1bf62f06a17ee6eb038efeef38c9ddd18a4d5028ab"
+  },
+  "schema": "m2c-b01-slurm-first-windows-v1",
+  "whole_B01": false
+}

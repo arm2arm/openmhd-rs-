@@ -1,0 +1,36 @@
+{
+  "adopted": false,
+  "candidate": {
+    "file": {
+      "bytes": 556,
+      "sha256": "2ad1c7a3730636ce48c67726b1dcd659b4fdd5dc9b98957122ae5fac9b35fa5c"
+    },
+    "record": {
+      "compared_job": "996",
+      "elapsed_fraction": 0.947323206820917,
+      "elapsed_seconds": 1385.0372762670013,
+      "exact_same_science": true,
+      "intervals": 257,
+      "job": "1012",
+      "native_executed": false,
+      "original_seconds": 1462.0535697789892,
+      "scientific": {
+        "bytes": 1032135,
+        "sha256": "f3bdebfcbe27a24c4b79a8a138720ac4a87e43bc90d7f946f161e5ad1d2f6402"
+      },
+      "snapshot_block_size": 8,
+      "snapshots": 258,
+      "source": {
+        "bytes": 1299,
+        "sha256": "fef6af0b869fdc2f9ce8d716a325dc439114e9341ec1bf26c72b0512e5c917b1"
+      },
+      "workers": 8
+    }
+  },
+  "integrated_replay_archive": {
+    "bytes": 338364,
+    "sha256": "b145300f8877b6b0e7dc879ad641ab64449e8db84da7805e7d360fe8c837e6e8"
+  },
+  "relative_walltime_reduction": 0.052676793179083026,
+  "schema": "m2c-b01-snapshot-block-timing-v1"
+}

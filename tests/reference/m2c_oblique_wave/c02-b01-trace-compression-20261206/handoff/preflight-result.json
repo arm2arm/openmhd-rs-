@@ -1,0 +1,146 @@
+{
+  "capture_replay": {
+    "bytes": 1441152123,
+    "gzip": {
+      "bytes": 572220779,
+      "sha256": "ed8ada7144e71a1d3d261afe7644cec810c482726781973f2dd092c89fcee15e"
+    },
+    "part_count": 818,
+    "raw": "fda63b36fa2534e509b0bd9076a8d36d5ec90922f390eaf6f8241e795339c515"
+  },
+  "job": "1145",
+  "modified_packer_rejected": true,
+  "modified_reader_rejected": true,
+  "native_executed": false,
+  "packer": {
+    "level": 1,
+    "previous": {
+      "bytes": 2610,
+      "sha256": "0a0cd2c4d893aa4a9628ac3a3fa12fe4270f24fe1c62f8cf4fceae30224422ce"
+    },
+    "qualification": {
+      "bytes": 4108,
+      "sha256": "476eb9d179efefdb2aa9998dac2c87cd15f46a4f6ec62b43f98aad72c1dda3ba"
+    },
+    "replacement": {
+      "bytes": 2627,
+      "sha256": "dbc5e80cbc9170c450ba386940ab555ea68d92f06d90cc83c57550b7e791941c"
+    }
+  },
+  "prepared_sources": {
+    "bytes": 22958,
+    "sha256": "dc05712dac140d299385798f26ca0f7208323ab3209a577419faf5518ca52ea6"
+  },
+  "reader": {
+    "prefix": {
+      "bytes": 3097,
+      "sha256": "7a5f06612bc5269e9064bb1d82f2dec44198b3ebc2aa575db5a84f0c763fbb10"
+    },
+    "previous": {
+      "bytes": 10400,
+      "sha256": "4d47bd3d1001abedaa5ac3cc7bf31152d1a74dcf884b62e28a60d190d2ed6aa5"
+    },
+    "qualification": {
+      "bytes": 4709,
+      "sha256": "dec6fd9ffd98daa387186a87d9cba2fe5715fca28a17a47e0ae1b77098b3faf0"
+    },
+    "replacement": {
+      "bytes": 11087,
+      "sha256": "364a06a444dd668021ee5a64fd8f9fcccd72d69069dfaf8127a565cfc34ee5ac"
+    }
+  },
+  "waves": {
+    "standing": {
+      "cases": {
+        "standing-0": {
+          "input_manifest": {
+            "bytes": 3197,
+            "sha256": "9a08611660df00a8dd32964ed8c565007a5087082ab0051cd99dc4b466d3e99a"
+          },
+          "preflight": {
+            "bytes": 262,
+            "sha256": "cc038afb8bb83907cef49a27c50a580b6be11493d18cd3df1d8663b44b56c81d"
+          }
+        },
+        "standing-1": {
+          "input_manifest": {
+            "bytes": 3197,
+            "sha256": "16cf8da2ab7e0c4b0d5470c2ad0ed86bc88b04becd2b035a4f14a4449c40dde4"
+          },
+          "preflight": {
+            "bytes": 262,
+            "sha256": "0955f942986127ca9ed56b5658ff977b7424bb0170ab0606105fa49f84163333"
+          }
+        },
+        "standing-2": {
+          "input_manifest": {
+            "bytes": 3197,
+            "sha256": "cdbc2e6bb6251f94ae91aca4f6f6adf17a184a7f123cb5238c5bc6a0d7e1d6e4"
+          },
+          "preflight": {
+            "bytes": 262,
+            "sha256": "37006de9b2e73e5c00815eb3ab3bd250b050dcc4f806d4dc831832dac41edfd6"
+          }
+        }
+      },
+      "original": {
+        "bytes": 571,
+        "sha256": "0de91e9d2febf03a1f6905d988bf8c1f754bbdebeb7fbbd7a4ced26ec3e0ae4b"
+      },
+      "rehearsed": {
+        "bytes": 571,
+        "sha256": "cdb93cb87bc5a068750a49d17f915cbd1058d31d4931ccf4054e52d83907d92c"
+      },
+      "unchanged_submissions": {
+        "bytes": 258,
+        "sha256": "b8b82f7e442e3fd9342e9b92382844e7b35aae1e9728fb2eb2f2841943632709"
+      }
+    },
+    "travelling": {
+      "cases": {
+        "travelling-0": {
+          "input_manifest": {
+            "bytes": 3197,
+            "sha256": "ca7492fd0cbb6747f17ab03bea59295ab9b2908efc9f9f89a5011420f86d4a9d"
+          },
+          "preflight": {
+            "bytes": 262,
+            "sha256": "36900964fa0173273c87a9fa905ad98875cf44601dddf0b9f8c837f4ba4fb1c9"
+          }
+        },
+        "travelling-1": {
+          "input_manifest": {
+            "bytes": 3197,
+            "sha256": "d84bea80f542b3eafc7b4a7f699178208899d638bffd4d95e53dd8d515a32848"
+          },
+          "preflight": {
+            "bytes": 262,
+            "sha256": "eaa6931f3d5c5deb70c568ed5295424f0a386e41960a543c0d2bbfb487c9164d"
+          }
+        },
+        "travelling-2": {
+          "input_manifest": {
+            "bytes": 3197,
+            "sha256": "58e19b9c8bda96ba53d60927401cb9617bd217c1687306d3c7b7b71daed81ac8"
+          },
+          "preflight": {
+            "bytes": 262,
+            "sha256": "ef3f119da8c0f05b090c79b4a26b4f0aa3fdba5814c808ae9f86362ac06c146e"
+          }
+        }
+      },
+      "original": {
+        "bytes": 579,
+        "sha256": "6484d9391fd081f272fd2fbd25c30ad9a22cbb8bb7e77987aeb659ebb0ab6569"
+      },
+      "rehearsed": {
+        "bytes": 579,
+        "sha256": "998df3172d36f8c2745f3735e16ab851e656f0e6e8b3b30490df855de9131802"
+      },
+      "unchanged_submissions": {
+        "bytes": 264,
+        "sha256": "9e2a504d5919815e8c42bd5481a0fa0589bb9b25faa2306c60d14351d9a2be75"
+      }
+    }
+  }
+}

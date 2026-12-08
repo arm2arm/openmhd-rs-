@@ -54,15 +54,30 @@ class FixedCartesianCover:
         return oriented_cell(owner, self.points, self.winding, polygons)
 
 
+def continued_vertices(planes, identities, seeds):
+    indices = {identity: index for index, identity in enumerate(identities)}
+    require(len(indices) == len(planes), "unique oriented supports in the new cover")
+    for seed in seeds:
+        try:
+            support = tuple(indices[identity] for identity in seed)
+        except KeyError as exc:
+            raise ValueError("a prior support has no current periodic image") from exc
+        point = geometry.intersection(planes, support)
+        require(point is not None, "the current support triple has rank three")
+        yield point, support
+
+
 class PeriodicCover:
     """A finite set of candidate planes, certified from the actual dyadic sites in a unit cube."""
 
-    def __init__(self, n, points, *, original=None, winding=None, translation=(0, 0, 0), dual_proposal=False):
+    def __init__(self, n, points, *, original=None, winding=None, translation=(0, 0, 0),
+                 dual_proposal=False, previous_supports=None):
         require(type(n) is int and 1 <= n <= 64 and n & (n - 1) == 0, "power-of-two bin count")
         require(len(points) == n**3, "one generator per bin in the original catalog")
         original = points if original is None else original
         self.winding = dict.fromkeys(points, (0, 0, 0)) if winding is None else winding
         require(points.keys() == original.keys() == self.winding.keys(), "persistent endpoint owner inventory")
+        self.previous_supports = previous_supports
         self.dual_proposal = dual_proposal
         if self.dual_proposal:
             try:
@@ -143,16 +158,33 @@ class PeriodicCover:
 
     def polygons(self, owner):
         planes = self.planes(owner)
-        if self.dual_proposal:
-            vertices, faces, certificate = geometry.certify_cell(planes, self.width)
-        else:
-            vertices, faces, certificate = geometry.certified_surface(
-                planes, self.width, geometry.exact_vertices(planes))
+        surface = identities = None
+        if self.previous_supports is not None:
+            # The sign distinguishes opposite incidences of a periodic self-image.
+            identities = tuple((plane["key"], plane["sign"]) for plane in planes)
+            seeds = self.previous_supports.get(owner)
+            if seeds is not None:
+                try:
+                    surface = geometry.certified_surface(
+                        planes, self.width, continued_vertices(planes, identities, seeds))
+                except ValueError:
+                    # A topology change can invalidate the proposed surface.
+                    pass
+        if surface is None:
+            if self.dual_proposal:
+                surface = geometry.certify_cell(planes, self.width)
+            else:
+                surface = geometry.certified_surface(planes, self.width, geometry.exact_vertices(planes))
+        vertices, faces, certificate = surface
         require(all(geometry.dot(v, v) <= self.radius_squared for v in vertices),
                 "a reference vertex exceeds the generator covering radius")
         polygons = {(plane["other"], plane["image"]): [vertices[k] for k in loop]
                     for plane, loop in faces}
         require(len(polygons) == len(faces), "unique oriented reference faces")
+        if identities is not None:
+            certificate["support_identities"] = tuple(
+                tuple(identities[index] for index in triple)
+                for triple in certificate["vertex_support_triples"])
         return polygons, certificate
 
     def cell(self, owner):
@@ -160,4 +192,6 @@ class PeriodicCover:
         row, volume, faces = oriented_cell(owner, self.points, self.winding, polygons)
         row["exact_halfspaces"] = certificate["exact_halfspaces"]
         row["vertex_support_triples"] = certificate["vertex_support_triples"]
+        if self.previous_supports is not None:
+            row["support_identities"] = certificate["support_identities"]
         return row, volume, faces

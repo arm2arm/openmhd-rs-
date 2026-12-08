@@ -1,0 +1,76 @@
+{
+  "accepted": false,
+  "audited_files": {
+    "compare_donor_rates.py": {
+      "bytes": 6787,
+      "sha256": "8f936477214c08adf85534777fd0fd5b757c7c924d2729d77f569b74e708ef94"
+    },
+    "diagnose_induction.py": {
+      "bytes": 11480,
+      "sha256": "977fb04a2687a1b04fba1761c94290ed183f573dcec8b9c665d10bd8ca31643f"
+    },
+    "donor-probe-diagnostic.json": {
+      "bytes": 8374,
+      "sha256": "86fa0006d4018ff8ec40b87e4014f3acaa702606a2c6ea94c5846fd90fdcd3b2"
+    },
+    "export_induction_observation.py": {
+      "bytes": 4311,
+      "sha256": "1c8ebf9abbc03f83c41af67f5c540450f650985fc6125c45a4e5541c3c4db84b"
+    },
+    "induction-diagnostic.json": {
+      "bytes": 20433,
+      "sha256": "b7b42aba6985a8287217ff6d91e3e08ac8ce8ef2291cc1879993238d5fd94563"
+    },
+    "induction-probe.patch": {
+      "bytes": 9667,
+      "sha256": "fe994b2db59a4f83740f558fd7cd6546c64407e600dac77e6edc9e5e9eebb328"
+    },
+    "limiter-probe-diagnostic.json": {
+      "bytes": 8655,
+      "sha256": "a24d9c4800452993bf53f2f9b03915c02774521e2d49e32410cbc6b1aca4413a"
+    },
+    "potential-limiter-probe.patch": {
+      "bytes": 3996,
+      "sha256": "18713cdd982edbf9c9bdbd622103f971436b4086638c2bbfed8250bfcf2bcb80"
+    },
+    "probe-a02-source.json": {
+      "bytes": 530,
+      "sha256": "68c577ed33b924a0da84ea7193fe30d19bbd0426498f32cae185c35339a149bd"
+    },
+    "probe-a03-source.json": {
+      "bytes": 648,
+      "sha256": "216049a13e528b4522faa7fed797c284d478affa23b11deea329ffdd536bf5a4"
+    },
+    "probe1-2-checks.txt": {
+      "bytes": 704,
+      "sha256": "51d37a1fcc465be543282214b8446ef582ae7a6e3b9e3655ff21316e0ca006fb"
+    },
+    "probe3-checks.txt": {
+      "bytes": 626,
+      "sha256": "ad56d2bb0363b73dad02dd903337780804443fd0547866e4c4deb688cc438a67"
+    },
+    "run_induction_observation_probe.sh": {
+      "bytes": 3382,
+      "sha256": "5026b0b595ef084a137c6cf48763ff123bdec90dd68f8c1337487fd69f18a2f9"
+    }
+  },
+  "full_evolution_with_resolved_potential_limiter_executed": false,
+  "maximum_reassociated_target_norm_difference": 8.307136663853642e-18,
+  "original_standing_pair_passed": false,
+  "rejected_checkpoint_probe": {
+    "outcomes": [
+      "3D restart source or executable fingerprint mismatch",
+      "3D restart source or executable fingerprint mismatch",
+      "3D restart source or executable fingerprint mismatch",
+      "3D restart source or executable fingerprint mismatch"
+    ],
+    "returncode": 1
+  },
+  "replay_patch_option": "--unidiff-zero",
+  "schema": "m2c-b01-window2-standing-induction-evidence-v1",
+  "source": "a37bdab5e0e1ae40b88792af20c91c0d4bc88a2f",
+  "successful_probe_subprocesses": [
+    4,
+    4
+  ]
+}

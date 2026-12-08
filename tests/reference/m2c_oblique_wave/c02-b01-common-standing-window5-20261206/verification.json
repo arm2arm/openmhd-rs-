@@ -1,0 +1,125 @@
+{
+  "archive": {
+    "bytes": 1111787,
+    "name": "standing-window5-verified.tar.gz",
+    "results_path": "results/newton_slurm_20261204/b01-resolved-limiters-period-20261206-a02",
+    "sha256": "3fee8addabbb4056ab3d010b95e18ae84baf0f21e57281fadecb7262d62200ab"
+  },
+  "bodies": {
+    "standing/window5/cases/standing-0/runs/720/checkpoint.bin": {
+      "bytes": 82500,
+      "sha256": "02c8c4212b5bfc33b323eac98c3721edf41e3f5379a94da159cc267fb8028185"
+    },
+    "standing/window5/cases/standing-0/runs/720/review.json": {
+      "bytes": 1033941,
+      "sha256": "8d5100185d432ddfcdad19baaa928bf827a8d57c9f0990b172c45f2f06fc8db2"
+    },
+    "standing/window5/cases/standing-0/runs/720/verified.json": {
+      "bytes": 694,
+      "sha256": "32bbfe3835425a98d244de74f74c543829baa175855ecbdbed26247f83e97914"
+    },
+    "standing/window5/cases/standing-1/runs/721/checkpoint.bin": {
+      "bytes": 82500,
+      "sha256": "6a2b1fc85d704eaba2152387d2777286ed517cb0926d25f9955edfa854909d67"
+    },
+    "standing/window5/cases/standing-1/runs/721/review.json": {
+      "bytes": 1034059,
+      "sha256": "3df902790fdec6e388e7b9ba440338d95339ea248c6bfa7f208a02223afb8dac"
+    },
+    "standing/window5/cases/standing-1/runs/721/verified.json": {
+      "bytes": 694,
+      "sha256": "2fd3c7182a3921f0bbd6bbce71064bd3079aec75d3842516c806e41c93546342"
+    },
+    "standing/window5/cases/standing-2/runs/722/checkpoint.bin": {
+      "bytes": 82500,
+      "sha256": "7f0fa8231a8e032a8944205d3f2fb15072286285aefaad4e03170abe6dff46ff"
+    },
+    "standing/window5/cases/standing-2/runs/722/review.json": {
+      "bytes": 1035581,
+      "sha256": "26daadf912806bbb394f76f2e5c05f19b77b1fc7ab8bc6592d4fcaec78c52cac"
+    },
+    "standing/window5/cases/standing-2/runs/722/verified.json": {
+      "bytes": 695,
+      "sha256": "36c0e53261a3dac6fe1670cc20d06cd3fd03edd8a0670437eae8ff5856206a0e"
+    },
+    "standing/window5/comparison/slurm-723.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "standing/window5/comparison/slurm-723.out": {
+      "bytes": 353,
+      "sha256": "c274b5d00e67435f3fd046104530f3aff52390d903c55de0ae82b37054e8be10"
+    },
+    "standing/window5/comparison/verified-period-step.json": {
+      "bytes": 322,
+      "sha256": "474a8b47fadd179abd053fda001807f1d5a78b97bec860a757a81651fb754255"
+    },
+    "standing/window5/dispatch.json": {
+      "bytes": 248,
+      "sha256": "e3a9c5bd3ff8dd9ead08b138b5fe1fcaefc258326da7e5b7b2758896530a780f"
+    },
+    "standing/window5/submissions.json": {
+      "bytes": 210,
+      "sha256": "3b0e66cf87152f069a963a7eaae1652cc20e6f6b176ef99363ee401f8f8cba0d"
+    },
+    "standing/window6/dispatch.json": {
+      "bytes": 248,
+      "sha256": "dee97b498ccce1b3476fa5760e153af5987a5f72b9a5f9bc90a2e52d6c23ffc9"
+    },
+    "standing/window6/parent-window.json": {
+      "bytes": 16497,
+      "sha256": "f44d93496c1d0e48219bab3a22a2c86d8a8dca7d5b93e162f594ebd74ebd2236"
+    },
+    "standing/window6/prepared.json": {
+      "bytes": 570,
+      "sha256": "e4f059612e89c4ac9c2a07ab794cd2d8cbb0e198cc5dd75871bbbf9361a361ab"
+    },
+    "standing/window6/submissions.json": {
+      "bytes": 210,
+      "sha256": "2b6404e5466719e500d0383e07b3d4098046d23f5567abb45d83de1095d2c7c6"
+    }
+  },
+  "end": 0.010439892262204077,
+  "fifth": {
+    "end": 0.010439892262204077,
+    "gate": "723",
+    "native_jobs": {
+      "standing-0": "720",
+      "standing-1": "721",
+      "standing-2": "722"
+    },
+    "next_decision": {
+      "bytes": 16497,
+      "sha256": "f44d93496c1d0e48219bab3a22a2c86d8a8dca7d5b93e162f594ebd74ebd2236"
+    },
+    "passed": true,
+    "period_complete": false
+  },
+  "intervals": [
+    [
+      257,
+      257
+    ],
+    [
+      257,
+      258
+    ]
+  ],
+  "maximum_normalized_L1": 1.4095590468344403e-12,
+  "passed": true,
+  "scope": "Fifth standing-wave B01 window on the common resolved-limiters binary",
+  "sixth": {
+    "gate": "755",
+    "jobs": {
+      "standing-0": "752",
+      "standing-1": "753",
+      "standing-2": "754"
+    },
+    "submission": {
+      "bytes": 210,
+      "sha256": "2b6404e5466719e500d0383e07b3d4098046d23f5567abb45d83de1095d2c7c6"
+    },
+    "window": 6
+  },
+  "source": "c0977a768a9064653a1d1dae951c88a90dcb2c72"
+}

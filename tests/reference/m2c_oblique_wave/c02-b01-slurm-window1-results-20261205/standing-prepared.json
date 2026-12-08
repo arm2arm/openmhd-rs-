@@ -1,0 +1,22 @@
+{
+  "cases": {
+    "standing-0": {
+      "bytes": 3289,
+      "sha256": "f9d6a6724646fbd5b8fba90c6b92962bd2f8957cfce617317436e82a234eb96f"
+    },
+    "standing-1": {
+      "bytes": 3289,
+      "sha256": "195bcbc44b85b1235c583917d94572cd85cf5243bbd0143b21878096df1101b0"
+    },
+    "standing-2": {
+      "bytes": 3289,
+      "sha256": "e7883392f7c3e1a83e007e2b5ed795d76880bdbf7624f73ed1f9cd3308d7b9e7"
+    }
+  },
+  "parent": {
+    "bytes": 15183,
+    "sha256": "32fd628690a397ce535765dc912a93db91f65055bd3c625eb9b8d422f293c977"
+  },
+  "wave": "standing",
+  "window": 2
+}

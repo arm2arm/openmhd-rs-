@@ -1,0 +1,18 @@
+{
+  "inputs": {
+    "bytes": 3197,
+    "sha256": "8a316549117970db573453bfd49524ed21d2fc6a56d4fa612d84adcf879d2bb9"
+  },
+  "intervals": 6,
+  "minimum_fractional_time_reduction": 0.25,
+  "native_job": "879",
+  "native_stdout_sha256": "1633a808440f7a163823e16dced1e1b375dcd855c6810bce9d9e733c9d87d171",
+  "outputs": {
+    "bytes": 786,
+    "sha256": "0519a94cbdf69371e5e40b64e4d7925f3049a2ee982d16621637e55227375f16"
+  },
+  "verified": {
+    "bytes": 695,
+    "sha256": "31ddf6153cac079d7a6de425bbb38a339211f128c57343b5f096875597885346"
+  }
+}

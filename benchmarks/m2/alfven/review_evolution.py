@@ -130,7 +130,14 @@ def snapshot_header(line, step, owners, time):
     return faces
 
 
-def positions(stream, original, velocity, step, elapsed, *, starting_winding=None):
+def rounded_unit_lift(lifted):
+    winding = math.floor(lifted)
+    return F(float(lifted - winding)) + winding
+
+
+def positions(stream, original, velocity, step, elapsed, *, starting_winding=None,
+              once_rounded=False, round_primary=False):
+    require(not round_primary or once_rounded, "primary rounding requires a split periodic translation")
     points, windings = {}, {}
     mass = [array("d") for _ in range(5)]
     row = stream.line()
@@ -142,6 +149,15 @@ def positions(stream, original, velocity, step, elapsed, *, starting_winding=Non
         anchor = (0, 0, 0) if starting_winding is None else starting_winding[owner]
         if step == 0:
             require(w == anchor and p == start, owner+" different original generator")
+        elif once_rounded:
+            expected = tuple(F(float(x + image + elapsed * v))
+                             for x, image, v in zip(start, anchor, velocity[owner]))
+            if round_primary:
+                expected = tuple(map(rounded_unit_lift, expected))
+            require(all(0 <= point < 1 and -(1 << 63) <= image < (1 << 63)
+                        for point, image in zip(p, w))
+                    and tuple(x + image for x, image in zip(p, w)) == expected,
+                    owner+" different rounded split translation")
         elif starting_winding is None:
             check_motion(owner, p, w, start, velocity[owner], elapsed, step)
         else:
@@ -302,7 +318,7 @@ class SnapshotMeasurement:
                     divergence_rms=dict(zip(("cell_ls","face_mean","face_limited"),(math.sqrt(v/volume) for v in result[11:14]))))
 
 
-def measure_snapshots(cover, workers, measurements, observe_face=None):
+def measure_snapshots(cover, workers, measurements, observe_face=None, *, next_supports=None):
     pairs = FacePairs()
     earlier = measurements[:-1]
     last = measurements[-1]
@@ -310,6 +326,8 @@ def measure_snapshots(cover, workers, measurements, observe_face=None):
     volume_lo = volume_hi = count = 0
     for cell, exact_volume, exact_faces in cells(cover,workers):
         count += 1
+        if next_supports is not None:
+            next_supports[cell["id"]] = cell["support_identities"]
         quotient, remainder = divmod(exact_volume.numerator*quant,exact_volume.denominator)
         volume_lo += quotient
         volume_hi += quotient+bool(remainder)
@@ -331,10 +349,11 @@ def measure_snapshots(cover, workers, measurements, observe_face=None):
 
 
 def snapshot(stream, cover, workers, step, time, parallel, baseline, scales, *,
-             observe_face=None, boost=(0., 0., 0.), observe_cell=None, projected_initial=False):
+             observe_face=None, boost=(0., 0., 0.), observe_cell=None, projected_initial=False,
+             next_supports=None):
     measurement = SnapshotMeasurement(stream, cover, step, time, parallel, baseline, scales, boost, observe_cell,
                                       projected_initial=projected_initial)
-    return measure_snapshots(cover, workers, [measurement], observe_face)[0]
+    return measure_snapshots(cover, workers, [measurement], observe_face, next_supports=next_supports)[0]
 
 
 def skip_stage_rows(stream, steps, quadratic):

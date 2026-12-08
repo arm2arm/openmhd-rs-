@@ -1,0 +1,94 @@
+--- a/crates/mhd-vector-pot/examples/m2c-b01-induction-rates.rs
++++ b/crates/mhd-vector-pot/examples/m2c-b01-induction-rates.rs
+@@ -1 +1 @@
+-//! Reevaluate two linear potential donors on independently exported B01 cell values.
++//! Evaluate the effect of excluding roundoff-area faces from the potential limiter.
+@@ -147 +147 @@
+-    let directional = compare.directional;
++    let resolved = compare.resolved_limiter;
+@@ -151 +151 @@
+-        "m2c-b01-induction-rates-v1 {} {}",
++        "m2c-b01-potential-limiter-rates-v1 {} {}",
+@@ -158 +158 @@
+-        original.solve.iterations, directional.solve.iterations
++        original.solve.iterations, resolved.solve.iterations
+@@ -165 +165 @@
+-            directional.solve.true_residual,
++            resolved.solve.true_residual,
+@@ -181,3 +181,3 @@
+-                .chain(directional.raw[i])
+-                .chain(directional.correction[i])
+-                .chain(directional.target[i]),
++                .chain(resolved.raw[i])
++                .chain(resolved.correction[i])
++                .chain(resolved.target[i]),
+@@ -185,0 +186,6 @@
++    let areas: BTreeMap<_, _> = sim
++        .geometry()
++        .faces()
++        .iter()
++        .map(|f| (f.key, f.area))
++        .collect();
+@@ -203 +209,2 @@
+-                .chain(row.neighbour_minus_owner),
++                .chain(row.neighbour_minus_owner)
++                .chain([areas[&row.face]]),
+--- a/crates/mhd-vector-pot/src/moving3.rs
++++ b/crates/mhd-vector-pot/src/moving3.rs
+@@ -208 +208 @@
+-    pub directional: InductionRateDiagnostics3,
++    pub resolved_limiter: InductionRateDiagnostics3,
+@@ -978,2 +978 @@
+-    /// Compare the two linear potential donors on a frozen stage with the supplied auxiliary origin.
+-    /// Both rates use the same cell values, face fluxes and cleaning rate.
++    /// Compare the linear potential limiter with and without roundoff-area faces.
+@@ -986,5 +985,17 @@
+-        let rates = |transport| {
+-            geometry.rates(&self.state, &closed, &self.model, &self.velocity, transport)
+-        };
+-        let original = rates(InductionTransport3::LinearUpwind)?;
+-        let directional = rates(InductionTransport3::DirectionalUpwind)?;
++        let rates = |mask| {
++            geometry.rates_observing(
++                &self.state,
++                &closed,
++                &self.model,
++                &self.velocity,
++                (InductionTransport3::LinearUpwind, mask),
++                |_, _| {},
++            )
++        };
++        let original = rates(None)?;
++        let mask = self
++            .epoch
++            .gas_limiter_faces
++            .as_deref()
++            .ok_or("expected the registered resolved face mask")?;
++        let resolved = rates(Some(mask))?;
+@@ -996 +1007 @@
+-            .eq(directional.face_flux.iter().map(face_words))
++            .eq(resolved.face_flux.iter().map(face_words))
+@@ -1001 +1012 @@
+-                .eq(directional.chi.iter().map(|v| v.to_bits()))
++                .eq(resolved.chi.iter().map(|v| v.to_bits()))
+@@ -1009 +1020 @@
+-            directional: self.diagnose_induction_rates(&directional)?,
++            resolved_limiter: self.diagnose_induction_rates(&resolved)?,
+@@ -1089 +1100 @@
+-                self.methods.induction,
++                (self.methods.induction, None),
+--- a/crates/mhd-vector-pot/src/moving3/stage.rs
++++ b/crates/mhd-vector-pot/src/moving3/stage.rs
+@@ -795 +795 @@
+-            induction_transport,
++            (induction_transport, None),
+@@ -806 +806 @@
+-        induction_transport: InductionTransport3,
++        transport: (InductionTransport3, Option<&[bool]>),
+@@ -808,0 +809 @@
++        let (induction_transport, potential_limiter_faces) = transport;
+@@ -856 +857,3 @@
+-                Donor::Linear(parallel::map(n, |i| limited(mesh, i, &a, &a_grad, true)))
++                Donor::Linear(parallel::map(n, |i| {
++                    limited_on_faces(mesh, i, &a, &a_grad, true, potential_limiter_faces)
++                }))

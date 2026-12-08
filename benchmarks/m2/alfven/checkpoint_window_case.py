@@ -3,6 +3,7 @@
 import json
 from pathlib import Path
 
+from evolution_inputs import SPLIT_CHECKPOINT_PROFILES, split_checkpoint_translation
 from run import digest, main as run_native
 
 
@@ -22,7 +23,15 @@ def verify_inputs(case):
             and case["wave"] in ("travelling", "standing"), "selected metric wave window")
     first = window == 1
     mode = "metric-event-checkpoint" if first else "metric-event-resume"
+    if split_checkpoint_translation(case) is not None:
+        mode = case["args"][0]
+    elif "boost" in case:
+        require(first and type(case["boost"]) is int and case["boost"] in (1, 2),
+                "registered first-window B01 boost")
+        mode = "metric-event-boost-checkpoint"
     command = [mode, case["wave"], "catalog.txt", str(case["threads"]), str(case["cap_count"]), str(level)]
+    if "boost" in case:
+        command.append(str(case["boost"]))
     parent = Path("parent.bin")
     if first:
         require(case.get("parent_sha256") is None and not parent.exists(), "first window has no parent")
@@ -44,10 +53,14 @@ def capture(case, native):
     data = target.read_bytes() if target.is_file() else None
     pin = dict(bytes=len(data), sha256=digest(data)) if data is not None else None
     counts = native["counts"]
+    args = case.get("args")
+    split_profile = SPLIT_CHECKPOINT_PROFILES.get(args[0]) if args else None
+    profile = split_profile or PROFILE
     steps = counts.get("EVENT_STEP", 0)
     if native["returncode"] != 0 or native["timed_out"] is not False:
         reason = "native_return"
-    elif (counts.get(PROFILE) != 1 or counts.get("EVENT_WINDOW_BEGIN") != 1 or counts.get("CLOCK") != 1
+    elif (counts.get(profile) != 1 or (split_profile is not None and counts.get("SPLIT_TRANSLATION") != 1)
+          or counts.get("EVENT_WINDOW_BEGIN") != 1 or counts.get("CLOCK") != 1
           or counts.get("EVENT_PLAN") != 1 or counts.get("EVENT_LEVEL") != 3
           or counts.get("EVENT_WINDOW_END") != 1 or counts.get("EVENT_CHECKPOINT") != 1
           or steps < 1 << case["event_level"] or counts.get("EVENT_STAGE") != 2 * steps

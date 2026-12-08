@@ -1,0 +1,67 @@
+{
+  "jobs": {
+    "standing-0": "527",
+    "standing-1": "528",
+    "standing-2": "529",
+    "travelling-0": "530",
+    "travelling-1": "531",
+    "travelling-2": "532"
+  },
+  "launchers": {
+    "slurm_b01_window.py": {
+      "bytes": 4641,
+      "sha256": "d671842bed87abb18ef8ba7e16d376a5e90e4c3d41456e57d7027d6a37837c40"
+    },
+    "slurm_b01_window.sbatch": {
+      "bytes": 699,
+      "sha256": "2f596d215453ee55280d3b01e376444ed513b214f64ab50b801d88328e69690f"
+    }
+  },
+  "native_source": "d3a7559bde35dba9f5163ea2790e70d5ba00f9ae",
+  "preflights": 6,
+  "program_sha256": "4af4f79061aecc513b58c58f641a5f24afdf7eab20f47bbda5ce8e3a21c3abaa",
+  "receipts": {
+    "standing-0": {
+      "bytes": 196,
+      "sha256": "8f2c3152b6dfffdf5a023f7cbba8b7d51f51d7689d2ffd6edb75922065d9504c"
+    },
+    "standing-1": {
+      "bytes": 196,
+      "sha256": "5d325d530a50b06f5a024fb00ad3e56d37c827f004c8caa075527d1110d16f2b"
+    },
+    "standing-2": {
+      "bytes": 196,
+      "sha256": "07e73c0190dadb25d70b5413e469b409e736c488f41caae7ea735bcf95486bbe"
+    },
+    "travelling-0": {
+      "bytes": 196,
+      "sha256": "93791ddf6718795b0963420a2558746fc5eebdc1e8abfcfde573a2b21f82b3cf"
+    },
+    "travelling-1": {
+      "bytes": 196,
+      "sha256": "b858a27dec90c1917df942d8d0cb7c897effe899d4a44d795d84e3a7df76172d"
+    },
+    "travelling-2": {
+      "bytes": 196,
+      "sha256": "aa8abda98a939eea347945f3fe09b29f32e7eb69a2e6e1f817145b7d68eca5ba"
+    }
+  },
+  "retained": {
+    "prepared.json": {
+      "bytes": 3021,
+      "sha256": "de14e568feb460c76bfff532b53ee794936d832b7f8c70da42dc77497e70142b"
+    },
+    "release.json": {
+      "bytes": 589,
+      "sha256": "8bb8702122d190007a58cb1bf62f06a17ee6eb038efeef38c9ddd18a4d5028ab"
+    },
+    "submissions.json": {
+      "bytes": 337,
+      "sha256": "22c8667f6d1f1c21ad1a223ab97ee5a98504081d086035b0aeec3eebd67698f3"
+    }
+  },
+  "reviewer_source": "88df976cb9e8843290c79db512faec5860277be6",
+  "schema": "m2c-b01-slurm-first-window-release-v1",
+  "whole_B01": false,
+  "whole_C02": false
+}

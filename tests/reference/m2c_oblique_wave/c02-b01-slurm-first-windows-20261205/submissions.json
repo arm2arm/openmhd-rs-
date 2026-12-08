@@ -1,0 +1,15 @@
+{
+  "jobs": {
+    "standing-0": "527",
+    "standing-1": "528",
+    "standing-2": "529",
+    "travelling-0": "530",
+    "travelling-1": "531",
+    "travelling-2": "532"
+  },
+  "plan": {
+    "bytes": 3021,
+    "sha256": "de14e568feb460c76bfff532b53ee794936d832b7f8c70da42dc77497e70142b"
+  },
+  "utc": "2026-12-05T16:57:19.288905+00:00"
+}

@@ -1,0 +1,336 @@
+{
+  "added_heun_stages": 3084,
+  "archive": {
+    "bytes": 34679,
+    "sha256": "f0a50320056190370766096dcad50154e340facef96ee74271be7f05ee8024c8"
+  },
+  "full_period": false,
+  "greatest_added_gauge_roundoff": 1.2067990335347054e-14,
+  "greatest_added_mean_drift": 5.2807139768844055e-15,
+  "members": {
+    "continuation.json": {
+      "bytes": 9778,
+      "sha256": "ced0ebc7eedd15ef6dec6d34011d3db573379083cebc7fa0452fa4c5632fb638"
+    },
+    "dispatch.json": {
+      "bytes": 1340,
+      "sha256": "5d5ec553f890185c9e782d9823badddce1f59588681a1922bbe87c3770d16b57"
+    },
+    "extend.py": {
+      "bytes": 6328,
+      "sha256": "0db66f72d35afb05fdccbc19c6bca3e75a08c81a8b49cdde4a9f4e365a0afd86"
+    },
+    "gauge.sbatch": {
+      "bytes": 495,
+      "sha256": "5c4cb4a50cd1a88a22139089852d6e1c0339bd8de1c346bedb192ef30ab034fe"
+    },
+    "inputs.sha256": {
+      "bytes": 496,
+      "sha256": "9c89b4683ff1f196938ccdaec16f438397090e34c970b082270a1e83ebbf72d9"
+    },
+    "plan.sha256": {
+      "bytes": 528,
+      "sha256": "ea7d2f2beba542856e4c714074fe7bac7a37b9333ef285dd518e252173ab3315"
+    },
+    "prefix.json": {
+      "bytes": 12096,
+      "sha256": "71b7bc0d4d6107a55490b298fc7bd40810dc2d2d0f0c72b954836723cb71dca7"
+    },
+    "recovery_support.py": {
+      "bytes": 5417,
+      "sha256": "50872de59a96031690647931c4fb61f8c1e03eb6a4aeb38fc49c4fc8fb6441a6"
+    },
+    "review_checkpoint_gauge.py": {
+      "bytes": 10919,
+      "sha256": "5e45b82290c721b1f108f4cf88f4782914d6ff04a67d07a42ace43e62f492cb9"
+    },
+    "standing-0/outputs.sha256": {
+      "bytes": 78,
+      "sha256": "bf21b14ecb630c48154ac37393f05549aa989baa91dac0b3f5924ff314a61dc4"
+    },
+    "standing-0/plan.json": {
+      "bytes": 2879,
+      "sha256": "096a9919ac9b26de5acd16a8c6fa3a31022fca98544db90de892620fcf96e654"
+    },
+    "standing-0/review.json": {
+      "bytes": 13337,
+      "sha256": "eb6bef34ac1529ef53a2ff7c8ac6b3774baf4460430440c791c9458ecc7a9460"
+    },
+    "standing-1/outputs.sha256": {
+      "bytes": 78,
+      "sha256": "fc28ccb5496c1fbfe08c0c2969f2f65aa9b9a7b5e2c6098fe03635de8170eb5b"
+    },
+    "standing-1/plan.json": {
+      "bytes": 2879,
+      "sha256": "0666b8f7ac6d97d97e6acb1969c693f7dae9d45b3fc2bccb4f5a0f5e986394ac"
+    },
+    "standing-1/review.json": {
+      "bytes": 15195,
+      "sha256": "6028f18ce73597cdf1ef65d5b03822810865e239893b1896d3a14730c15ee29f"
+    },
+    "standing-2/outputs.sha256": {
+      "bytes": 78,
+      "sha256": "f7bc19c9efe7a1c6ca3c2804695bf12994c863e0193e93278f0fbad417466277"
+    },
+    "standing-2/plan.json": {
+      "bytes": 2879,
+      "sha256": "892381cdd23360c228762797d1e2270d759b0225d14a0982d264896d42d2279a"
+    },
+    "standing-2/review.json": {
+      "bytes": 15082,
+      "sha256": "41e461dd7db8cf731a37b740e650f3e71a5f8865fb0f79a0d9fa6679d71d7029"
+    },
+    "travelling-0/outputs.sha256": {
+      "bytes": 78,
+      "sha256": "22ff3e85c41357d464e6ca710d6f524bd9301015e0fb29d1183b36a6d0f6e05f"
+    },
+    "travelling-0/plan.json": {
+      "bytes": 2889,
+      "sha256": "db746e296cad472432a9335f19c35902b7517d2f8d7aa2dc1a36dcd0a6196c2a"
+    },
+    "travelling-0/review.json": {
+      "bytes": 13295,
+      "sha256": "4c7f88a8f5e8fe2536f043e8a6192dbd42899deb07167f00198b766739350831"
+    },
+    "travelling-1/outputs.sha256": {
+      "bytes": 78,
+      "sha256": "c6ed5d059695a7ea677d7df2e8b18673a812d12c672798fe3ab2b327c1079d26"
+    },
+    "travelling-1/plan.json": {
+      "bytes": 2889,
+      "sha256": "f8e9d151b1ec4d4d3fa624b6b98b688e5095e12cb6fc5f0322566285afb0680a"
+    },
+    "travelling-1/review.json": {
+      "bytes": 15144,
+      "sha256": "77a53d39a2c039573a5a83f781e767d08370f38ef4e051fb87f9a98e3114c30c"
+    },
+    "travelling-2/outputs.sha256": {
+      "bytes": 78,
+      "sha256": "416ed8237c0da7794e0e406066380e1bd84886852ccadcf3cf4452474054c956"
+    },
+    "travelling-2/plan.json": {
+      "bytes": 2896,
+      "sha256": "ce304b99ec6acb182858cb4b01be5be3eeab4e011ab0fc94b9ffadfe01071b99"
+    },
+    "travelling-2/review.json": {
+      "bytes": 15042,
+      "sha256": "b9839d9638a32add3c31e216f5ce6317d6bcc7bf0b1f52b841a8b88ef124e82b"
+    }
+  },
+  "newly_replayed_windows_per_frame": 1,
+  "passed": true,
+  "records": {
+    "standing-0": {
+      "added_window": {
+        "absolute_offset_roundoff": 0.0,
+        "accepted_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_steps": 257,
+        "checkpoint": {
+          "bytes": 82500,
+          "sha256": "56b7bc87f313d0a054cca714caae17784f4370f14064ff00ac9a192eb00f7a78"
+        },
+        "end": 0.031319676786612224,
+        "entering_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "faces_born": 174,
+        "job": "1242",
+        "max_stage_normalized_mean_drift": 4.385586178582028e-15,
+        "native_sha256": "5bb0e625b052ea13c4a59fe60665beb2b23cedc166c7986b8c345f33e8f60f75",
+        "review": {
+          "bytes": 1033989,
+          "sha256": "aca15a532f5f08a57bbe41c4d3853af922474563f89af5ae045c03a43290bbb4"
+        },
+        "window": 15
+      },
+      "report": {
+        "bytes": 13337,
+        "sha256": "eb6bef34ac1529ef53a2ff7c8ac6b3774baf4460430440c791c9458ecc7a9460"
+      },
+      "review_job": "1290"
+    },
+    "standing-1": {
+      "added_window": {
+        "absolute_offset_roundoff": 2.0790688477883037e-15,
+        "accepted_offset": [
+          -0.033482142857144716,
+          -0.04603794642856935,
+          0.041852678571430484
+        ],
+        "accepted_steps": 257,
+        "checkpoint": {
+          "bytes": 82500,
+          "sha256": "89224d3da49623500b9c1538a603760193bebe017829ba89d65d2ca887627ca0"
+        },
+        "end": 0.031319676786612224,
+        "entering_offset": [
+          -0.031250000000002366,
+          -0.042968749999998175,
+          0.03906250000000166
+        ],
+        "faces_born": 1957,
+        "job": "1243",
+        "max_stage_normalized_mean_drift": 4.4178170056979386e-15,
+        "native_sha256": "34c4606cf9e5e0c8b5c0577ae4335df189aaa9e7513fd0cb0706cc4ffa30943d",
+        "review": {
+          "bytes": 1034031,
+          "sha256": "14841c630b562c48609c5217d161d2315a7867c76b62f02ea89f9bef5aa8a26d"
+        },
+        "window": 15
+      },
+      "report": {
+        "bytes": 15195,
+        "sha256": "6028f18ce73597cdf1ef65d5b03822810865e239893b1896d3a14730c15ee29f"
+      },
+      "review_job": "1291"
+    },
+    "standing-2": {
+      "added_window": {
+        "absolute_offset_roundoff": 1.2067990335347054e-14,
+        "accepted_offset": [
+          0.2260044642857239,
+          -0.27622767857144065,
+          0.10881696428571785
+        ],
+        "accepted_steps": 257,
+        "checkpoint": {
+          "bytes": 82500,
+          "sha256": "89323329f8944c97e068cb5f2d583aa24d4cd15695c01b0b000836657288f7f7"
+        },
+        "end": 0.031319676786612224,
+        "entering_offset": [
+          0.2109375000000086,
+          -0.25781250000001005,
+          0.10156250000000255
+        ],
+        "faces_born": 935,
+        "job": "1244",
+        "max_stage_normalized_mean_drift": 4.766936658921755e-15,
+        "native_sha256": "7dfce0f461e58aa13667df890847c2aa439de82664222c47f647e3c512de5ac1",
+        "review": {
+          "bytes": 1034082,
+          "sha256": "2975da0ad0aade0caa51ef5e55e0f413ee52d5eae1eb5da7ad959421981f7d3c"
+        },
+        "window": 15
+      },
+      "report": {
+        "bytes": 15082,
+        "sha256": "41e461dd7db8cf731a37b740e650f3e71a5f8865fb0f79a0d9fa6679d71d7029"
+      },
+      "review_job": "1292"
+    },
+    "travelling-0": {
+      "added_window": {
+        "absolute_offset_roundoff": 0.0,
+        "accepted_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_steps": 257,
+        "checkpoint": {
+          "bytes": 82500,
+          "sha256": "9290a0e03c2dc8e78e779c70427551edf38c27a784b0fa36627203096b7f2a5b"
+        },
+        "end": 0.031319676786612224,
+        "entering_offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "faces_born": 174,
+        "job": "1236",
+        "max_stage_normalized_mean_drift": 4.8443909600510516e-15,
+        "native_sha256": "ebd51c2afe4999ed49f0c4009fc72ad19e4ef4b694b4274a36d46558a05bcef6",
+        "review": {
+          "bytes": 1034076,
+          "sha256": "f8dafc31816fe27e27f296dd62a45b73ebe67682f8f72fac6539770f435fc6fc"
+        },
+        "window": 15
+      },
+      "report": {
+        "bytes": 13295,
+        "sha256": "4c7f88a8f5e8fe2536f043e8a6192dbd42899deb07167f00198b766739350831"
+      },
+      "review_job": "1293"
+    },
+    "travelling-1": {
+      "added_window": {
+        "absolute_offset_roundoff": 2.0827861123796825e-15,
+        "accepted_offset": [
+          -0.033482142857144716,
+          -0.04603794642856935,
+          0.041852678571430484
+        ],
+        "accepted_steps": 257,
+        "checkpoint": {
+          "bytes": 82500,
+          "sha256": "4fa08c9dcd3f69bd7c412625c936306ff75ef1f2cdda88f320239bf90c4ed2a6"
+        },
+        "end": 0.031319676786612224,
+        "entering_offset": [
+          -0.031250000000002366,
+          -0.042968749999998175,
+          0.03906250000000166
+        ],
+        "faces_born": 1957,
+        "job": "1237",
+        "max_stage_normalized_mean_drift": 5.2807139768844055e-15,
+        "native_sha256": "74ca1c26772f903f517830e0b322dcf9c7f35243ce0091e45f382cd8fb2911e1",
+        "review": {
+          "bytes": 1033886,
+          "sha256": "870e31c05eea980340008a2991b2106325eb5243a7d6eb241888e5f255388128"
+        },
+        "window": 15
+      },
+      "report": {
+        "bytes": 15144,
+        "sha256": "77a53d39a2c039573a5a83f781e767d08370f38ef4e051fb87f9a98e3114c30c"
+      },
+      "review_job": "1294"
+    },
+    "travelling-2": {
+      "added_window": {
+        "absolute_offset_roundoff": 1.2053121276981538e-14,
+        "accepted_offset": [
+          0.2260044642857239,
+          -0.27622767857144065,
+          0.10881696428571785
+        ],
+        "accepted_steps": 257,
+        "checkpoint": {
+          "bytes": 82500,
+          "sha256": "33949f177397bd65d48051c824163072072232c9fabc231dfbff43798566657a"
+        },
+        "end": 0.031319676786612224,
+        "entering_offset": [
+          0.2109375000000086,
+          -0.25781250000001005,
+          0.10156250000000255
+        ],
+        "faces_born": 935,
+        "job": "1238",
+        "max_stage_normalized_mean_drift": 4.581564092369526e-15,
+        "native_sha256": "9abc8fb4dea6b91a7576c60a010a071730a4a9ab5ed0f916f79090cb3718d21c",
+        "review": {
+          "bytes": 1034024,
+          "sha256": "2a3ffe71321582ff6af09a264ce23ba6ff102299d6339ea1476b87cefb7b436a"
+        },
+        "window": 15
+      },
+      "report": {
+        "bytes": 15042,
+        "sha256": "b9839d9638a32add3c31e216f5ce6317d6bcc7bf0b1f52b841a8b88ef124e82b"
+      },
+      "review_job": "1295"
+    }
+  },
+  "reused_windows_per_frame": 14,
+  "schema": "m2c-b01-rounded-gauge-incremental-evidence-v1"
+}

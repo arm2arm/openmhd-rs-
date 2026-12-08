@@ -1,0 +1,132 @@
+{
+  "comparison": {
+    "baseline_seconds": 184.31166562900034,
+    "selected_level": 1,
+    "selected_seconds": 38.24477176849905,
+    "size_increase": 0.13592775674464375,
+    "time_reduction": 0.7924994511987012
+  },
+  "outputs": {
+    "bytes": 1567,
+    "sha256": "f52f6cedccfcd270760a848400739905174a2d7881888b28e5492af81b217a45"
+  },
+  "raw_receipt": {
+    "bytes": 3229,
+    "sha256": "10599d8114874fc3c21920f227ebfefe142b8193a00716ce8ff704fe4ac4c65f"
+  },
+  "results": {
+    "job": "1127",
+    "medians": {
+      "1": {
+        "gzip": {
+          "bytes": 572220779,
+          "sha256": "ed8ada7144e71a1d3d261afe7644cec810c482726781973f2dd092c89fcee15e"
+        },
+        "parts": 818,
+        "seconds": 38.24477176849905
+      },
+      "3": {
+        "gzip": {
+          "bytes": 550931578,
+          "sha256": "f6e803322412281f0bd7c1a814c224ef95049277c9d109729501ba22cebb7293"
+        },
+        "parts": 788,
+        "seconds": 49.36472647450137
+      },
+      "9": {
+        "gzip": {
+          "bytes": 503747510,
+          "sha256": "89ba77effe42f68b249aa6f38d439df49014efbccc65e88f43e8791cbc00a50d"
+        },
+        "parts": 720,
+        "seconds": 184.31166562900034
+      }
+    },
+    "native": {
+      "bytes": 101245,
+      "sha256": "4991df6077f03e7a01e345f2264b019398cdabc762306d8727a63d2cf2a5fbdc"
+    },
+    "native_rerun": false,
+    "original_job": "1088",
+    "raw_scientific_bytes_identical": true,
+    "trials": [
+      {
+        "decode_seconds": 13.324725016995217,
+        "gzip": {
+          "bytes": 503747510,
+          "sha256": "89ba77effe42f68b249aa6f38d439df49014efbccc65e88f43e8791cbc00a50d"
+        },
+        "level": 9,
+        "parts": 720,
+        "raw_bytes": 1441152123,
+        "raw_sha256": "fda63b36fa2534e509b0bd9076a8d36d5ec90922f390eaf6f8241e795339c515",
+        "seconds": 184.35766238400538
+      },
+      {
+        "decode_seconds": 12.689940953001496,
+        "gzip": {
+          "bytes": 550931578,
+          "sha256": "f6e803322412281f0bd7c1a814c224ef95049277c9d109729501ba22cebb7293"
+        },
+        "level": 3,
+        "parts": 788,
+        "raw_bytes": 1441152123,
+        "raw_sha256": "fda63b36fa2534e509b0bd9076a8d36d5ec90922f390eaf6f8241e795339c515",
+        "seconds": 49.364109079004265
+      },
+      {
+        "decode_seconds": 12.71044119799626,
+        "gzip": {
+          "bytes": 572220779,
+          "sha256": "ed8ada7144e71a1d3d261afe7644cec810c482726781973f2dd092c89fcee15e"
+        },
+        "level": 1,
+        "parts": 818,
+        "raw_bytes": 1441152123,
+        "raw_sha256": "fda63b36fa2534e509b0bd9076a8d36d5ec90922f390eaf6f8241e795339c515",
+        "seconds": 38.338253034002264
+      },
+      {
+        "decode_seconds": 12.708223352994537,
+        "gzip": {
+          "bytes": 572220779,
+          "sha256": "ed8ada7144e71a1d3d261afe7644cec810c482726781973f2dd092c89fcee15e"
+        },
+        "level": 1,
+        "parts": 818,
+        "raw_bytes": 1441152123,
+        "raw_sha256": "fda63b36fa2534e509b0bd9076a8d36d5ec90922f390eaf6f8241e795339c515",
+        "seconds": 38.151290502995835
+      },
+      {
+        "decode_seconds": 12.70716941000137,
+        "gzip": {
+          "bytes": 550931578,
+          "sha256": "f6e803322412281f0bd7c1a814c224ef95049277c9d109729501ba22cebb7293"
+        },
+        "level": 3,
+        "parts": 788,
+        "raw_bytes": 1441152123,
+        "raw_sha256": "fda63b36fa2534e509b0bd9076a8d36d5ec90922f390eaf6f8241e795339c515",
+        "seconds": 49.36534386999847
+      },
+      {
+        "decode_seconds": 13.364276048989268,
+        "gzip": {
+          "bytes": 503747510,
+          "sha256": "89ba77effe42f68b249aa6f38d439df49014efbccc65e88f43e8791cbc00a50d"
+        },
+        "level": 9,
+        "parts": 720,
+        "raw_bytes": 1441152123,
+        "raw_sha256": "fda63b36fa2534e509b0bd9076a8d36d5ec90922f390eaf6f8241e795339c515",
+        "seconds": 184.2656688739953
+      }
+    ]
+  },
+  "schema": "openmhd-newton-matched-compression-evidence-v1",
+  "sources": {
+    "bytes": 4603,
+    "sha256": "b9f7111b579ecf766aaae1fc59dde2667112bae9f88479a0d6e47c45e67f961f"
+  }
+}

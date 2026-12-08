@@ -45,5 +45,5 @@ class ContinuationParentTests(unittest.TestCase):
                 self.assertEqual(parent["checkpoint"], file_pin(checkpoint_file))
 
                 load.return_value["window"] = 3
-                with self.assertRaisesRegex(ValueError, "same previously reviewed finest-window checkpoint"):
+                with self.assertRaisesRegex(ValueError, "same previously reviewed checkpoint at the required parent level"):
                     closed_parent(root, root, plan, runs, finest, case)

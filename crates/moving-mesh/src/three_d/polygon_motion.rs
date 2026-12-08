@@ -50,6 +50,30 @@ impl PrescribedPolygonRates3 {
         })
     }
 
+    /// Add a common translation after computing the shape and covariance
+    /// derivatives from the original deformation velocities. The motion
+    /// receipt binds both parts without rounding their sum at each owner.
+    pub fn with_periodic_translation(
+        mut self,
+        support: &SupportedGeometry3,
+        translation: Vec3,
+    ) -> Result<Self, GeometryError3> {
+        self.rates = self
+            .rates
+            .with_periodic_translation(support.geometry(), translation)?;
+        if translation != [0.; 3] {
+            for face in &mut self.faces {
+                face.centroid_velocity = add(face.centroid_velocity, translation);
+                if !face.centroid_velocity.into_iter().all(f64::is_finite) {
+                    return Err(GeometryError3::Unrepresentable(
+                        "translated face centroid velocity",
+                    ));
+                }
+            }
+        }
+        Ok(self)
+    }
+
     /// Compute each face's smooth vertex motion once. The extension adds
     /// moments only for callers that require them.
     fn smooth_face_rates<T: Send>(
@@ -418,7 +442,7 @@ mod tests {
     use super::*;
     use crate::three_d::{
         Boundary3, Domain3, Generator3, HalfSpaceOracle3, Image3, ValidatedGeometry3,
-        kinetic::frozen_periodic_cloud3,
+        kinetic::{frozen_periodic_cloud3, frozen_translated_periodic_cloud3},
     };
     use galaxy_types::EntityId;
     use std::time::Instant;
@@ -428,6 +452,15 @@ mod tests {
     }
 
     fn registered_shear_at(elapsed: f64) -> (Domain3, Vec<Generator3>, BTreeMap<CellId, Vec3>) {
+        let (domain, sites, velocities) = registered_shear();
+        let base = HalfSpaceOracle3::try_supported_product(domain, &sites)
+            .unwrap()
+            .unwrap();
+        let moved = frozen_periodic_cloud3(base.geometry(), &velocities, elapsed).unwrap();
+        (domain, moved, velocities)
+    }
+
+    fn registered_shear() -> (Domain3, Vec<Generator3>, BTreeMap<CellId, Vec3>) {
         let domain = Domain3 {
             anchor: [0.; 3],
             width: [1.; 3],
@@ -458,11 +491,79 @@ mod tests {
                 }
             })
             .collect();
-        let base = HalfSpaceOracle3::try_supported_product(domain, &sites)
+        (domain, sites, velocities)
+    }
+
+    #[test]
+    fn split_shear_rates_survive_the_first_small_boost_node() {
+        check_split_shear_node([2., -1., 0.5]);
+    }
+
+    #[test]
+    fn split_shear_rates_survive_the_first_large_boost_node() {
+        check_split_shear_node([10., 7., -3.]);
+    }
+
+    fn check_split_shear_node(translation: Vec3) {
+        let (domain, sites, deformation) = registered_shear();
+        let initial = HalfSpaceOracle3::try_supported_product(domain, &sites)
             .unwrap()
             .unwrap();
-        let moved = frozen_periodic_cloud3(base.geometry(), &velocities, elapsed).unwrap();
-        (domain, moved, velocities)
+        let elapsed = f64::from_bits(0x3ee1_1ace_e560_242a);
+        let represented = frozen_translated_periodic_cloud3(
+            initial.geometry(),
+            &deformation,
+            translation,
+            elapsed,
+        )
+        .unwrap();
+        let support =
+            HalfSpaceOracle3::build_supported_indexed_periodic(domain, &represented).unwrap();
+        let geometry = support.geometry();
+        let deformation_rates = PrescribedPolygonRates3::build(&support, &deformation).unwrap();
+        let physical = PrescribedPolygonRates3::build(&support, &deformation)
+            .unwrap()
+            .with_periodic_translation(&support, translation)
+            .unwrap();
+        assert_ne!(
+            physical.cells_and_faces().trajectory_digest(),
+            deformation_rates.cells_and_faces().trajectory_digest(),
+        );
+        for (i, face) in geometry.faces().iter().enumerate() {
+            let handle = geometry.face_ref(i).unwrap();
+            let a = deformation_rates.face(handle).unwrap();
+            let b = physical.face(handle).unwrap();
+            assert_eq!(a.area_vector_rate, b.area_vector_rate);
+            assert_eq!(a.covariance_rate, b.covariance_rate);
+            assert_eq!(add(a.centroid_velocity, translation), b.centroid_velocity);
+            let a = deformation_rates.cells_and_faces().face(handle).unwrap();
+            let b = physical.cells_and_faces().face(handle).unwrap();
+            assert_eq!(a.normal_speed_gradient, b.normal_speed_gradient);
+            assert_eq!(a.central_moment_flux, b.central_moment_flux);
+            assert_eq!(
+                a.normal_speed + dot(translation, face.normal),
+                b.normal_speed
+            );
+            assert_eq!(face.area * b.normal_speed, b.volume_flux);
+        }
+        for i in 0..geometry.cells().len() {
+            let handle = geometry.cell_ref(i).unwrap();
+            let a = deformation_rates.cells_and_faces().cell(handle).unwrap();
+            let b = physical.cells_and_faces().cell(handle).unwrap();
+            assert_eq!(a.volume_rate, b.volume_rate);
+            assert_eq!(add(a.centroid_velocity, translation), b.centroid_velocity);
+            let sum: f64 = geometry.cells()[i]
+                .incidences
+                .iter()
+                .map(|incidence| {
+                    let face = geometry.face_ref(incidence.face as usize).unwrap();
+                    f64::from(incidence.sign)
+                        * physical.cells_and_faces().face(face).unwrap().volume_flux
+                })
+                .sum();
+            assert!((sum - b.volume_rate).abs() <= 1e-12);
+        }
+        assert!(area_rate_closure(geometry, &physical) <= 1e-12);
     }
 
     fn area_rate_closure(geometry: &ValidatedGeometry3, motion: &PrescribedPolygonRates3) -> f64 {

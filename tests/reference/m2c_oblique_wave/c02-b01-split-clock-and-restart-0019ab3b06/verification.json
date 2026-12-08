@@ -1,0 +1,837 @@
+{
+  "archived_physical_wave_steps": 0,
+  "artifact": {
+    "bytes": 136530,
+    "members": {
+      "build/coupled/inputs.json": {
+        "bytes": 3773,
+        "sha256": "c5b4c870bd008cd502c2dc8ebde6dd15b4af8ccf8ac8ae73bbe502ef5b31d381"
+      },
+      "build/coupled/outputs/outputs/runtime.json": {
+        "bytes": 2256,
+        "sha256": "ea40f45a3dbcbaba12a47a77f3357291f48ae0ed90ee91f5c5a38875c69b7e63"
+      },
+      "build/coupled/outputs/outputs/smooth/build-0.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "build/coupled/outputs/outputs/smooth/build-1.log": {
+        "bytes": 3538,
+        "sha256": "99ec64754d3cb76b85f030e7167e6509ad5a064868e8580e8e3bf2a819f9f70b"
+      },
+      "build/coupled/outputs/outputs/smooth/build-2.log": {
+        "bytes": 99361,
+        "sha256": "5381c86e7ae114d18f0a23c68726f44e8fea09c945ff53f5a27464d9f991130e"
+      },
+      "build/coupled/outputs/outputs/smooth/build-3.log": {
+        "bytes": 99017,
+        "sha256": "9e64a67e642f36bfc3bea370aa12ac1f33891215d10d01fa2c7717af9c70d715"
+      },
+      "build/coupled/outputs/outputs/smooth/build.json": {
+        "bytes": 23132,
+        "sha256": "7c735f2bb159c43d3ae2a7ea4759092b7b8c8dc8a07693c2b9333576e43b38bd"
+      },
+      "build/coupled/reana.yaml": {
+        "bytes": 1901,
+        "sha256": "0988b14ce00b7c43a9ac2de985f43707bd3b1b96fca348f3ae6535edcece474c"
+      },
+      "build/coupled/result.json": {
+        "bytes": 1773,
+        "sha256": "2733cddb9606607dc2711e91db230c1923482fe75767012f1d938e89d2f42691"
+      },
+      "build/coupled/terminal.json": {
+        "bytes": 193,
+        "sha256": "df0e7140d48fea2936b69b57a8e9935aba19727ad5380b0da53ae898bcb44203"
+      },
+      "build/coupled/verified-start.json": {
+        "bytes": 326,
+        "sha256": "059b8bf951046d5370168fbf0f70e6fafe68b21423696eaf6d549776c102021e"
+      },
+      "build/split-clock/inputs.json": {
+        "bytes": 3773,
+        "sha256": "b1199967d5936cf65b157edf343eff4a3efb876d76728f4de9b9b9e10a643ea0"
+      },
+      "build/split-clock/outputs/outputs/runtime.json": {
+        "bytes": 2257,
+        "sha256": "7fc2483b4aa0edcc676659422b2234ebf54ba7a277e495855b01759f70a5fbf1"
+      },
+      "build/split-clock/outputs/outputs/smooth/build-0.log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "build/split-clock/outputs/outputs/smooth/build-1.log": {
+        "bytes": 3538,
+        "sha256": "cd95fa08b862ba49ddf07c442c69e14a0d456692b287089ee9a6ba60f3563c77"
+      },
+      "build/split-clock/outputs/outputs/smooth/build-2.log": {
+        "bytes": 99361,
+        "sha256": "eab2b7c007ce42b977f4c7a0cc4decc5d490a97bd89b4d1ad8f662de2acb6a0a"
+      },
+      "build/split-clock/outputs/outputs/smooth/build-3.log": {
+        "bytes": 99017,
+        "sha256": "02d4a05ad12e52ef73dad53008cc5bbed2c806727cedffac64ab7578d2be444a"
+      },
+      "build/split-clock/outputs/outputs/smooth/build.json": {
+        "bytes": 23046,
+        "sha256": "8ef465acb0635610fca30199b7f1f3b83c45664b3c026d7686611a8712ebb111"
+      },
+      "build/split-clock/reana.yaml": {
+        "bytes": 1901,
+        "sha256": "0988b14ce00b7c43a9ac2de985f43707bd3b1b96fca348f3ae6535edcece474c"
+      },
+      "build/split-clock/result.json": {
+        "bytes": 1773,
+        "sha256": "7d524ead1441a50fa716989b1561c08435923bee767cc4c42dd35c78218a71ee"
+      },
+      "build/split-clock/terminal.json": {
+        "bytes": 193,
+        "sha256": "0ae26db426dccc31daa700a459a7ba916c2f8c49eb1f4a4b1fc990c6c0070ea4"
+      },
+      "build/split-clock/verified-start.json": {
+        "bytes": 327,
+        "sha256": "d655844e355bab55a90f32c26a476397d5aa3114de75d7d96c56ba65dfc0c0fa"
+      },
+      "coupled/controls/ordinary-root/inputs.json": {
+        "bytes": 862,
+        "sha256": "faaf488105bcb4eb11ad8a908f6d353210dc75a1ae8fa1cac415273a420de491"
+      },
+      "coupled/controls/ordinary-root/outputs/result.json": {
+        "bytes": 826,
+        "sha256": "b8f31f1a1ff96d0439a807196d99004c88c5ccd0aa32cb19e66cf73891743b46"
+      },
+      "coupled/controls/ordinary-root/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "coupled/controls/ordinary-root/outputs/stdout.gz": {
+        "bytes": 223,
+        "sha256": "bddc10d66bbf4e161f4891059d3ebf5943aae57049f76b234f2e34365b792ffb"
+      },
+      "coupled/controls/ordinary-root/reana.yaml": {
+        "bytes": 885,
+        "sha256": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60"
+      },
+      "coupled/controls/ordinary-root/result.json": {
+        "bytes": 694,
+        "sha256": "a317becf5ac58db7fd24e14e6dde880635d49e45ae4c82eb5d147bf55b11e24b"
+      },
+      "coupled/controls/ordinary-root/terminal.json": {
+        "bytes": 237,
+        "sha256": "5962bf494ca08726e7c895432440c07f681048381fec70b8508c2dfc85247bed"
+      },
+      "coupled/controls/ordinary-root/verified-start.json": {
+        "bytes": 348,
+        "sha256": "04c01c781ab24e7925cd03e57d0e48193dd7c3178466c7f86ba1ef2c5faf6af9"
+      },
+      "coupled/controls/split-clock/inputs.json": {
+        "bytes": 862,
+        "sha256": "5af97ad962a3ce3e6c43038ddb569516718aff5fe9ece588f4eb83379253114e"
+      },
+      "coupled/controls/split-clock/outputs/result.json": {
+        "bytes": 851,
+        "sha256": "afccb532571fe0ee99da1115a67dc2249077f11d763352f2e751527ec297802a"
+      },
+      "coupled/controls/split-clock/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "coupled/controls/split-clock/outputs/stdout.gz": {
+        "bytes": 163,
+        "sha256": "34b41a312c086ee1200376cf6d80f0c5af4466715edc5b83685e8a0ddd432f5a"
+      },
+      "coupled/controls/split-clock/reana.yaml": {
+        "bytes": 885,
+        "sha256": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60"
+      },
+      "coupled/controls/split-clock/result.json": {
+        "bytes": 692,
+        "sha256": "8ed70e434faf843e66ad487023e4459c4ca412625058303cde54c802ec817a18"
+      },
+      "coupled/controls/split-clock/terminal.json": {
+        "bytes": 233,
+        "sha256": "d6809aaddf782cdb0e4078284f6b2a39256bc78a45d48ac03e5a184108840120"
+      },
+      "coupled/controls/split-clock/verified-start.json": {
+        "bytes": 346,
+        "sha256": "ccd35a9cd08ee17e42b89d544fd02d3ffe2a73ab49587001813918703549b621"
+      },
+      "coupled/controls/split-step-restart/inputs.json": {
+        "bytes": 862,
+        "sha256": "14e89fbdd8a46bb81bd0d4df612add04246eb72597001bb8af50539a7f710b7a"
+      },
+      "coupled/controls/split-step-restart/outputs/result.json": {
+        "bytes": 834,
+        "sha256": "0f0c62862add66d7dc148e7613f525e832634dcb8e63e9c62f7ddc0d7523cf62"
+      },
+      "coupled/controls/split-step-restart/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "coupled/controls/split-step-restart/outputs/stdout.gz": {
+        "bytes": 158,
+        "sha256": "85125d0d6f936e047dd1f7da8680a3ce92cd3ef3f63ea7090282e51459175419"
+      },
+      "coupled/controls/split-step-restart/reana.yaml": {
+        "bytes": 885,
+        "sha256": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60"
+      },
+      "coupled/controls/split-step-restart/result.json": {
+        "bytes": 699,
+        "sha256": "0b9810a411528431ae744048beccaf22cca596846d92ce0029e59f4dee21c098"
+      },
+      "coupled/controls/split-step-restart/terminal.json": {
+        "bytes": 247,
+        "sha256": "8737778c42d6fc168c9eb6022490ba1b2e5eb86c5b810d77054f8fe8a9b4d670"
+      },
+      "coupled/controls/split-step-restart/verified-start.json": {
+        "bytes": 353,
+        "sha256": "c5a22348bb6d8b611b2a31abafdd6ab8947adcb1f8a9500244bd9676d2824a38"
+      },
+      "coupled/controls/summary.json": {
+        "bytes": 5950,
+        "sha256": "a5c7dd966b7bf99716606e881ea0bcf45c6f7bd7de40b4ecb42f116799d49c0f"
+      },
+      "coupled/stage/snapshot.json": {
+        "bytes": 35518,
+        "sha256": "a574be14437ed206cd31560d98a83eacd1392cfed831e4e4f0d9f06962ea76e9"
+      },
+      "coupled/verified.json": {
+        "bytes": 25653,
+        "sha256": "d3d286a6ec2786b447129bfc759b85181c9d40c24f3bfd0654308778d5d69589"
+      },
+      "geometry/1/case.json": {
+        "bytes": 942,
+        "sha256": "9526a033859e34031051d4f00c4e5fc9891cca65e7710529b36a36105e62de03"
+      },
+      "geometry/1/catalog.txt": {
+        "bytes": 67356,
+        "sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3"
+      },
+      "geometry/1/inputs.json": {
+        "bytes": 723,
+        "sha256": "7d625a9e7be6a41922f5a480acdc70dddccd950da0b424c2c91d911b8f1fb707"
+      },
+      "geometry/1/native.gz": {
+        "bytes": 10944,
+        "sha256": "c29efffd8606a0e5bab8746eee717a0250669d341f06430dfe855cb8dc185938"
+      },
+      "geometry/1/outputs/result.json": {
+        "bytes": 1652,
+        "sha256": "7344ccf3d4268bfb43366f58d7e0761c9f711c025c7b1ae452f545e906c4cf7a"
+      },
+      "geometry/1/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "geometry/1/reana.yaml": {
+        "bytes": 837,
+        "sha256": "0ec2f176fa4cffe92999b1fb64024a6ba2754380a34107498719d7523c0245ad"
+      },
+      "geometry/1/result.json": {
+        "bytes": 550,
+        "sha256": "a13112f0b9ece6df5d58626317a0f7a10787b09fba7200278a17a235f5f99e63"
+      },
+      "geometry/1/terminal.json": {
+        "bytes": 205,
+        "sha256": "ce799791dad8694ad8af7546d801a60c5e2b2c7a6f249da118b3d6eecbd108b6"
+      },
+      "geometry/1/verification.json": {
+        "bytes": 2781,
+        "sha256": "7b42254886b7e4a09c93e4f625c04c47c791205482ee53d904bde4ff00022278"
+      },
+      "geometry/1/verified-start.json": {
+        "bytes": 333,
+        "sha256": "e463d770f465305af6db3b77168f06bfc9b4b20ad7ef4df1b95b89e27efd3b33"
+      },
+      "geometry/2/case.json": {
+        "bytes": 942,
+        "sha256": "4b775749fac9d266ab4312f0a0a47d56e8d13afd228435bfbbb3e6c28946224f"
+      },
+      "geometry/2/catalog.txt": {
+        "bytes": 67356,
+        "sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3"
+      },
+      "geometry/2/inputs.json": {
+        "bytes": 723,
+        "sha256": "98a54383b342541475526a956dce125035d42feab2aab0d44c07a3ce5eff9ac3"
+      },
+      "geometry/2/native.gz": {
+        "bytes": 10953,
+        "sha256": "6470586f46904d58f3f73a90eca6f715de17069ec209dbd8fba9fc48112dec20"
+      },
+      "geometry/2/outputs/result.json": {
+        "bytes": 1653,
+        "sha256": "427a825cbb3d8c96e0b958649aa8da9ad3a1e3406b8a68d6b7298c1ff93193ba"
+      },
+      "geometry/2/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "geometry/2/reana.yaml": {
+        "bytes": 837,
+        "sha256": "0ec2f176fa4cffe92999b1fb64024a6ba2754380a34107498719d7523c0245ad"
+      },
+      "geometry/2/result.json": {
+        "bytes": 550,
+        "sha256": "c62dbdb0f01dbc848f2fc54829b29fa61357f73e4d396499d4f96bafe01055e2"
+      },
+      "geometry/2/terminal.json": {
+        "bytes": 205,
+        "sha256": "335248d8c0d3cc13635717f4de4f74d1854f9163b595ec209b18179cc843947b"
+      },
+      "geometry/2/verification.json": {
+        "bytes": 2782,
+        "sha256": "110c84ef65a4d489395a397795aa1b8ae4e2da6450a38a53a4ecdecc00ffd4bb"
+      },
+      "geometry/2/verified-start.json": {
+        "bytes": 332,
+        "sha256": "44d5ea69261cb5e7c5c6f3a35fc2d72a18d9ede87a432a3403f879b00f548a02"
+      },
+      "geometry/clocks.json": {
+        "bytes": 6688,
+        "sha256": "4a8ddd38eb1e9cd3d4786004d42defdedc5d612e383c21420e55fb398306f795"
+      },
+      "geometry/coordinator.py": {
+        "bytes": 7647,
+        "sha256": "4bbe736db8d24a2db6f5af2a974ab4c10278a03d071eb41f7c3c059800193bed"
+      },
+      "geometry/previous-test.json": {
+        "bytes": 2011,
+        "sha256": "83a9ccc31e3632ed431a3e2fc1546a7a344700ae165d3ef51a2b0d4747d59a52"
+      },
+      "reader/control/inputs.json": {
+        "bytes": 3956,
+        "sha256": "8ccce22a0b904dce50a5fdbb9c6b21b4821abf7e0ef44003efaa8bed6c2262bd"
+      },
+      "reader/control/outputs/test.json": {
+        "bytes": 140,
+        "sha256": "c358a5efe16f30a060f750860caee8855cd290126790af4ae7989878ac17d45b"
+      },
+      "reader/control/outputs/test.txt": {
+        "bytes": 258,
+        "sha256": "3e50cb1d5b06a5451bb43df51044d8da3a32e4867a251b865fae62557414f2a0"
+      },
+      "reader/control/reana.yaml": {
+        "bytes": 1715,
+        "sha256": "4d03a078d1d49bbada98e6544882d2a61a6a937e4c771c06c02747a431a493b7"
+      },
+      "reader/control/result.json": {
+        "bytes": 553,
+        "sha256": "19e812ade55210c7ab8406731aaf9d705476c45b7e3a26e27c5274f157a50dcd"
+      },
+      "reader/control/terminal.json": {
+        "bytes": 217,
+        "sha256": "c90247890d7cafdf3eb79e4c679a34042568a61f909b7acfbe7181d80bfde74c"
+      },
+      "reader/control/verified-start.json": {
+        "bytes": 339,
+        "sha256": "288be7e11e8250342693d3c5646390500508bcf1c527c72b1f7bdc6826afbe27"
+      },
+      "reader/import/inputs.json": {
+        "bytes": 4093,
+        "sha256": "c0c21018b6e5d08f32b29428f73fe3d1e0845c1927f23f8957e80ac3aaa01006"
+      },
+      "reader/import/outputs/verified-import.json": {
+        "bytes": 2475,
+        "sha256": "5ae8e7248413163b65ceeb627cc34d2f62e1868f7fde63b9d210688a34dd766a"
+      },
+      "reader/import/reana.yaml": {
+        "bytes": 1640,
+        "sha256": "251a1d12d8793a0cafd7f016cd5eabae59686e6d6397f24e2edc973e30f48dba"
+      },
+      "reader/import/result.json": {
+        "bytes": 437,
+        "sha256": "d6a8bf3ca5a7bd807aa64d33acdf4abe4cc8f9de0ef04104335a01d27331ac1b"
+      },
+      "reader/import/terminal.json": {
+        "bytes": 217,
+        "sha256": "8cbd4549e0d958bf05c4e53afebab616b233bb786d552830c7d47189ab77f104"
+      },
+      "reader/import/verified-start.json": {
+        "bytes": 339,
+        "sha256": "e2e13ef68c2c0f051308db77ca1563d634222d672721d95c9dc4c73a3618aa7a"
+      },
+      "reader/verified.json": {
+        "bytes": 3711,
+        "sha256": "afbd226cb68329138b2eae5b2fbb1b0aa01ee4adc445ac355959e242f78a9fe4"
+      },
+      "split-clock/controls/ordinary-paired-seam/inputs.json": {
+        "bytes": 862,
+        "sha256": "d93b45fcb88a894ddd9a363a3b8d2e0903d0bb256f76f5a4accc2f488b13044f"
+      },
+      "split-clock/controls/ordinary-paired-seam/outputs/result.json": {
+        "bytes": 905,
+        "sha256": "a58a9f202d869bd9834035b035b6972ba7bf53bc8dd795296fde4820e8935578"
+      },
+      "split-clock/controls/ordinary-paired-seam/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "split-clock/controls/ordinary-paired-seam/outputs/stdout.gz": {
+        "bytes": 181,
+        "sha256": "43d39893e20d7de3f03a952063e1ed2462d39c03300c8a7bac853d458f266dbe"
+      },
+      "split-clock/controls/ordinary-paired-seam/reana.yaml": {
+        "bytes": 885,
+        "sha256": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60"
+      },
+      "split-clock/controls/ordinary-paired-seam/result.json": {
+        "bytes": 699,
+        "sha256": "e25a1485448dc561e00c2248b321a56451783734e827a4f250766cea71f4668e"
+      },
+      "split-clock/controls/ordinary-paired-seam/terminal.json": {
+        "bytes": 247,
+        "sha256": "09439e4be7e6c6762a9a4667e9f448625ee62ee8c1d77a4a560b0b82b95aa060"
+      },
+      "split-clock/controls/ordinary-paired-seam/verified-start.json": {
+        "bytes": 354,
+        "sha256": "9efd0b637b0d83d7471e6a267802d21c1326df8f8d8cb4bb2a72921bd10d6824"
+      },
+      "split-clock/controls/summary.json": {
+        "bytes": 4100,
+        "sha256": "c4e4601318d07a95a567c65109a95a0e3df329fe8a8de0100a9049052d511553"
+      },
+      "split-clock/controls/translated-seam/inputs.json": {
+        "bytes": 862,
+        "sha256": "3dcb81da3ce1b2ad7ed8b7acb479e5d450e5e2f0c65af67d304fdadc5bbc9e6f"
+      },
+      "split-clock/controls/translated-seam/outputs/result.json": {
+        "bytes": 850,
+        "sha256": "e1518a8ef4be6d41a0f15b47ce896e3248de632d239f8ff8858402ca2ea8ff4a"
+      },
+      "split-clock/controls/translated-seam/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "split-clock/controls/translated-seam/outputs/stdout.gz": {
+        "bytes": 163,
+        "sha256": "0beef29692c885ab48171feb1ce00e147c71c7b2b6485bac9d4cb9fc6e862bb9"
+      },
+      "split-clock/controls/translated-seam/reana.yaml": {
+        "bytes": 885,
+        "sha256": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60"
+      },
+      "split-clock/controls/translated-seam/result.json": {
+        "bytes": 694,
+        "sha256": "3dd61f6d2d83e547b8656d06a05e139ca61968e695652ef81ce01602e2b8efea"
+      },
+      "split-clock/controls/translated-seam/terminal.json": {
+        "bytes": 237,
+        "sha256": "6c589c41560666318e425162a557dc9c1ec4f92bc7c4e73620e3e6cf1c1add6b"
+      },
+      "split-clock/controls/translated-seam/verified-start.json": {
+        "bytes": 348,
+        "sha256": "c4b30fac8fa99d702b27ce94c8a3b7cb81754ccb1fec1e1aee5326b3fdb39ca7"
+      },
+      "split-clock/stage/snapshot.json": {
+        "bytes": 35518,
+        "sha256": "e221448d0666ab12af48982d3e4c4f3cb8b21a9da50cfb246a0aac269eb922b8"
+      },
+      "split-clock/verified.json": {
+        "bytes": 25565,
+        "sha256": "db1c2b8c7062e94ee60c7cd6062683be5bfaa8253d9b3f7f37f1df1bb00f48f8"
+      }
+    },
+    "name": "evidence.tar.gz",
+    "sha256": "5261f21a4b6fb67ae2289d0216a2bfc05d30c434b6924a372b383d4877125130"
+  },
+  "b01_qualified": false,
+  "c02_qualified": false,
+  "clocks": {
+    "c02_qualified": false,
+    "controls": {
+      "bytes": 4100,
+      "sha256": "c4e4601318d07a95a567c65109a95a0e3df329fe8a8de0100a9049052d511553"
+    },
+    "geometry": {
+      "bytes": 8621,
+      "sha256": "639fd8c31e568a701f4007392ed696f27430ab6486cad8b38b26c19e05bae105"
+    },
+    "passed": true,
+    "physical_steps": 0,
+    "results": {
+      "1": {
+        "held_clouds": 1,
+        "intervals": {
+          "10": 1024,
+          "8": 256,
+          "9": 512
+        },
+        "passed": true,
+        "report": {
+          "compressed": {
+            "bytes": 10944,
+            "sha256": "c29efffd8606a0e5bab8746eee717a0250669d341f06430dfe855cb8dc185938"
+          },
+          "observed": {
+            "case": {
+              "args": [
+                "geometry-split-boost-clock",
+                "standing",
+                "catalog.txt",
+                "4",
+                "128",
+                "1"
+              ],
+              "binary": "79dbb74633b2e12d9c89437bda042e338021d3fba22f09fcca0ab4811e281663",
+              "boost": 1,
+              "build": "262b3ef6-59bd-4c43-b66e-78b471f933a7",
+              "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+              "local_geometry": "ea4130e3-e732-4c11-b128-bfb2d71d17f8",
+              "original": {
+                "receipt": {
+                  "bytes": 8829,
+                  "sha256": "f95f9509ea2d46387ccbfbb89b1a83fb46c7b8462217bc5d984313d4ea7dc8ea"
+                },
+                "trace": {
+                  "bytes": 10898,
+                  "sha256": "b39f612935c543c30c1bc661ade85148cf0551cd795984fc2f0e4e5cc3502372"
+                },
+                "workflow": "b3f96d28-33d0-425c-8703-91f2aa32e58e"
+              },
+              "runner": "0a0cd2c4d893aa4a9628ac3a3fa12fe4270f24fe1c62f8cf4fceae30224422ce",
+              "schema": "openmhd-c02-b01-split-clock-v1",
+              "seconds": 1000,
+              "source": "d32ca34edf3e9a1e5142f0e669f7131149e6b0a3"
+            },
+            "counts": {
+              "CLOCK": 1,
+              "EVENT_FACE": 3036,
+              "EVENT_LEVEL": 3,
+              "EVENT_PLAN": 1,
+              "SPLIT_TRANSLATION": 1,
+              "m2c-oblique-indexed-split-boost-clock-v1": 1
+            },
+            "native_stdout_bytes": 532162,
+            "parts": {
+              "stdout.part0000": {
+                "bytes": 10944,
+                "sha256": "c29efffd8606a0e5bab8746eee717a0250669d341f06430dfe855cb8dc185938"
+              }
+            },
+            "peak_rss_kib": 40584,
+            "returncode": 0,
+            "seconds": 478.471123078838,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_sha256": "057da67464bc4cdad7941689379e32c94372811c52f29ec4a62e90d4199247d1",
+            "timed_out": false
+          },
+          "workflow": {
+            "inputs": "7d625a9e7be6a41922f5a480acdc70dddccd950da0b424c2c91d911b8f1fb707",
+            "outputs": {
+              "result.json": {
+                "bytes": 1652,
+                "sha256": "7344ccf3d4268bfb43366f58d7e0761c9f711c025c7b1ae452f545e906c4cf7a"
+              },
+              "stderr.txt": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              }
+            },
+            "spec": "0ec2f176fa4cffe92999b1fb64024a6ba2754380a34107498719d7523c0245ad",
+            "uuid": "321728aa-9fd5-4f83-be82-911bd7f311d2",
+            "workflow": "openmhd-c02-b01-split-clock-9526a033859e.1"
+          }
+        },
+        "witnesses": 3036
+      },
+      "2": {
+        "held_clouds": 1,
+        "intervals": {
+          "10": 1024,
+          "8": 256,
+          "9": 512
+        },
+        "passed": true,
+        "report": {
+          "compressed": {
+            "bytes": 10953,
+            "sha256": "6470586f46904d58f3f73a90eca6f715de17069ec209dbd8fba9fc48112dec20"
+          },
+          "observed": {
+            "case": {
+              "args": [
+                "geometry-split-boost-clock",
+                "standing",
+                "catalog.txt",
+                "4",
+                "128",
+                "2"
+              ],
+              "binary": "79dbb74633b2e12d9c89437bda042e338021d3fba22f09fcca0ab4811e281663",
+              "boost": 2,
+              "build": "262b3ef6-59bd-4c43-b66e-78b471f933a7",
+              "catalog_sha256": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+              "local_geometry": "f31d897b-a945-4524-9804-1d75e9e2017c",
+              "original": {
+                "receipt": {
+                  "bytes": 8829,
+                  "sha256": "f95f9509ea2d46387ccbfbb89b1a83fb46c7b8462217bc5d984313d4ea7dc8ea"
+                },
+                "trace": {
+                  "bytes": 10898,
+                  "sha256": "b39f612935c543c30c1bc661ade85148cf0551cd795984fc2f0e4e5cc3502372"
+                },
+                "workflow": "b3f96d28-33d0-425c-8703-91f2aa32e58e"
+              },
+              "runner": "0a0cd2c4d893aa4a9628ac3a3fa12fe4270f24fe1c62f8cf4fceae30224422ce",
+              "schema": "openmhd-c02-b01-split-clock-v1",
+              "seconds": 1000,
+              "source": "d32ca34edf3e9a1e5142f0e669f7131149e6b0a3"
+            },
+            "counts": {
+              "CLOCK": 1,
+              "EVENT_FACE": 3036,
+              "EVENT_LEVEL": 3,
+              "EVENT_PLAN": 1,
+              "SPLIT_TRANSLATION": 1,
+              "m2c-oblique-indexed-split-boost-clock-v1": 1
+            },
+            "native_stdout_bytes": 532162,
+            "parts": {
+              "stdout.part0000": {
+                "bytes": 10953,
+                "sha256": "6470586f46904d58f3f73a90eca6f715de17069ec209dbd8fba9fc48112dec20"
+              }
+            },
+            "peak_rss_kib": 42124,
+            "returncode": 0,
+            "seconds": 209.1611906499602,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_sha256": "83fa6e3275e4619a36e71cf0c723586e325f202b3db118b85afd36e8e2293136",
+            "timed_out": false
+          },
+          "workflow": {
+            "inputs": "98a54383b342541475526a956dce125035d42feab2aab0d44c07a3ce5eff9ac3",
+            "outputs": {
+              "result.json": {
+                "bytes": 1653,
+                "sha256": "427a825cbb3d8c96e0b958649aa8da9ad3a1e3406b8a68d6b7298c1ff93193ba"
+              },
+              "stderr.txt": {
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              }
+            },
+            "spec": "0ec2f176fa4cffe92999b1fb64024a6ba2754380a34107498719d7523c0245ad",
+            "uuid": "3d4ecb46-791a-4924-9584-1b2c0ae0235a",
+            "workflow": "openmhd-c02-b01-split-clock-4b775749fac9.1"
+          }
+        },
+        "witnesses": 3036
+      }
+    },
+    "schema": "openmhd-c02-b01-split-clock-v1",
+    "source": "d32ca34edf3e9a1e5142f0e669f7131149e6b0a3"
+  },
+  "coupled": {
+    "errors": {},
+    "f02_qualified": false,
+    "passed": true,
+    "results": {
+      "ordinary-root": {
+        "result": {
+          "case": {
+            "args": [
+              "--exact",
+              "moving3::tests::metric_cartesian_root_uses_incoming_then_outgoing_curl",
+              "--nocapture"
+            ],
+            "kind": "test",
+            "program_sha256": "600b408b857dc5ce12f2674d1c4e70ae0f2c7e5d14670eea16e86507c3e0d47f",
+            "timeout": 600
+          },
+          "complete": true,
+          "passed": true,
+          "returncode": 0,
+          "schema": "openmhd-c02-b01-split-coupled-control-v1",
+          "seconds": 2.265556692960672,
+          "selection": {
+            "build": "f709efa0-17f3-4a42-a266-d7d67a453d02",
+            "program": "600b408b857dc5ce12f2674d1c4e70ae0f2c7e5d14670eea16e86507c3e0d47f",
+            "selector": "moving3::tests::metric_cartesian_root_uses_incoming_then_outgoing_curl",
+            "source": "0019ab3b069744654d27ba644a5f89a5aa2fd3ba"
+          },
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "f8448d480208b3977c1c5bc20ad784a960e438f15fce8cabae78b916ae572db0"
+        },
+        "workflow": {
+          "inputs": "faaf488105bcb4eb11ad8a908f6d353210dc75a1ae8fa1cac415273a420de491",
+          "outputs": {
+            "result.json": {
+              "bytes": 826,
+              "sha256": "b8f31f1a1ff96d0439a807196d99004c88c5ccd0aa32cb19e66cf73891743b46"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 223,
+              "sha256": "bddc10d66bbf4e161f4891059d3ebf5943aae57049f76b234f2e34365b792ffb"
+            }
+          },
+          "spec": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60",
+          "uuid": "f8b74f7d-8074-43e5-b714-254694423fd0",
+          "workflow": "openmhd-c02-split-boost-coupled-ordinary-root-0019ab3b06.1"
+        }
+      },
+      "split-clock": {
+        "result": {
+          "case": {
+            "args": [
+              "--exact",
+              "moving3::event::tests::split_translation_keeps_lifted_face_witnesses_across_a_seam",
+              "--nocapture"
+            ],
+            "kind": "test",
+            "program_sha256": "600b408b857dc5ce12f2674d1c4e70ae0f2c7e5d14670eea16e86507c3e0d47f",
+            "timeout": 600
+          },
+          "complete": true,
+          "passed": true,
+          "returncode": 0,
+          "schema": "openmhd-c02-b01-split-coupled-control-v1",
+          "seconds": 0.3070135280722752,
+          "selection": {
+            "build": "f709efa0-17f3-4a42-a266-d7d67a453d02",
+            "program": "600b408b857dc5ce12f2674d1c4e70ae0f2c7e5d14670eea16e86507c3e0d47f",
+            "selector": "moving3::event::tests::split_translation_keeps_lifted_face_witnesses_across_a_seam",
+            "source": "0019ab3b069744654d27ba644a5f89a5aa2fd3ba"
+          },
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "6538c4245bec411accb2c12b74ffc36a6d0009ee126ee9716a0fc4c679569cd0"
+        },
+        "workflow": {
+          "inputs": "5af97ad962a3ce3e6c43038ddb569516718aff5fe9ece588f4eb83379253114e",
+          "outputs": {
+            "result.json": {
+              "bytes": 851,
+              "sha256": "afccb532571fe0ee99da1115a67dc2249077f11d763352f2e751527ec297802a"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 163,
+              "sha256": "34b41a312c086ee1200376cf6d80f0c5af4466715edc5b83685e8a0ddd432f5a"
+            }
+          },
+          "spec": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60",
+          "uuid": "cea857dc-e14f-4870-9a01-573f86be169b",
+          "workflow": "openmhd-c02-split-boost-coupled-split-clock-0019ab3b06.1"
+        }
+      },
+      "split-step-restart": {
+        "result": {
+          "case": {
+            "args": [
+              "--exact",
+              "moving3::event::tests::split_metric_event_restarts_its_accepted_first_step",
+              "--nocapture"
+            ],
+            "kind": "test",
+            "program_sha256": "600b408b857dc5ce12f2674d1c4e70ae0f2c7e5d14670eea16e86507c3e0d47f",
+            "timeout": 600
+          },
+          "complete": true,
+          "passed": true,
+          "returncode": 0,
+          "schema": "openmhd-c02-b01-split-coupled-control-v1",
+          "seconds": 39.13483265298419,
+          "selection": {
+            "build": "f709efa0-17f3-4a42-a266-d7d67a453d02",
+            "program": "600b408b857dc5ce12f2674d1c4e70ae0f2c7e5d14670eea16e86507c3e0d47f",
+            "selector": "moving3::event::tests::split_metric_event_restarts_its_accepted_first_step",
+            "source": "0019ab3b069744654d27ba644a5f89a5aa2fd3ba"
+          },
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "8dfedd38e5e27c85cc95a9d7e98f3611fac4384b9be885092d92c40ee8fb3daa"
+        },
+        "workflow": {
+          "inputs": "14e89fbdd8a46bb81bd0d4df612add04246eb72597001bb8af50539a7f710b7a",
+          "outputs": {
+            "result.json": {
+              "bytes": 834,
+              "sha256": "0f0c62862add66d7dc148e7613f525e832634dcb8e63e9c62f7ddc0d7523cf62"
+            },
+            "stderr.txt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout.gz": {
+              "bytes": 158,
+              "sha256": "85125d0d6f936e047dd1f7da8680a3ce92cd3ef3f63ea7090282e51459175419"
+            }
+          },
+          "spec": "56f49eeaf59fa78d52370b55b47c5af7037524a88b9dd7d1e99b493899626f60",
+          "uuid": "38fb4024-6c90-490d-bcf9-cf422251b1d0",
+          "workflow": "openmhd-c02-split-boost-coupled-split-step-restart-0019ab3b06.1"
+        }
+      }
+    },
+    "utc": "2026-12-04T10:07:50.266898+00:00"
+  },
+  "reader": {
+    "control": {
+      "inputs": "8ccce22a0b904dce50a5fdbb9c6b21b4821abf7e0ef44003efaa8bed6c2262bd",
+      "outputs": {
+        "test.json": {
+          "bytes": 140,
+          "sha256": "c358a5efe16f30a060f750860caee8855cd290126790af4ae7989878ac17d45b"
+        },
+        "test.txt": {
+          "bytes": 258,
+          "sha256": "3e50cb1d5b06a5451bb43df51044d8da3a32e4867a251b865fae62557414f2a0"
+        }
+      },
+      "spec": "4d03a078d1d49bbada98e6544882d2a61a6a937e4c771c06c02747a431a493b7",
+      "uuid": "129428b0-b2d5-4475-b0bf-11b77b4557b6",
+      "workflow": "openmhd-c02-b01-split-step-reader-4bbc6d5be375.1"
+    },
+    "identity": {
+      "source": "c9db895d5e52721fd25e01365cf631753fb0ca90",
+      "sources": {
+        "checkpoint_pair_data.py": "ef0b4a14c0d42f09eeeb4e12f3066bebf9ef96fd226df6c05f3718d189a03c3d",
+        "clip_exchange_window.py": "67323f2c9682dbcd81c3b41f9285b684c59fe4e9b344ffc3ebe3bb892e15aaf5",
+        "compare_coupled_branches.py": "992275df59fe28a52aef89e69307165cd12066432fd4b395ff60af9b4e856596",
+        "compare_metric_event_windows.py": "685ccd67979f418d993d822d673026d3f13c20c2df3023029f69a1df819baf7a",
+        "evolution_inputs.py": "2fe88309244a175e1e6a5c14137079685006cad248247b05a4ca7bd932f48a5d",
+        "fourier_cell.py": "a792bd1b04bdc8ef1d268793356be439e883bc068179633bd0278bee779a35b7",
+        "galaxy_geometry3_general_bridge.py": "b9dcc0e58efbe21879d28d47368a613395f58388d3a4d55bba328c5e8179b2a9",
+        "galaxy_geometry3_general_reference.py": "06fe8035a84056bb3bcea4fdfff368c1e133607727e2904a3e0d71b209fc2ce7",
+        "galaxy_geometry3_reference.py": "2b9f55d5ed72a08a90c3445fcd62b7702598174e04603e7ecd0d672c387df2df",
+        "initial_geometry.py": "d7e856e954b7d4a814e700fd2acf38c382d7688a2e461597280f23fabe12ba7d",
+        "jitter_geometry.py": "e44b15c9740124448dfd874dd77726863b85578f86c7086515fe7f3d7379cd27",
+        "jitter_reference.py": "54b397f5d4395e20ca01dee7c87ccc965c48314c4440a13085e09c9e3e33062d",
+        "oblique_wave.py": "be3e5454e0251716e999ce2bbcd5e4e0f2a83cfbd1edf00a671c41c175a14752",
+        "review_boost.py": "ab0ad3426561f5c1655dd94204905a0de1f723b28ef22f210cbdac13150616f1",
+        "review_checkpoint_window.py": "f9bdd59091abb4760b22a653694dfe8ffc135ded85194fa12a04e8d933369949",
+        "review_contact_path.py": "40e1d21a6ac08c1001a8663857048820a8676367b5c0753b2e28617c37410ac2",
+        "review_event_initial.py": "c60bb013c88ee41149e9da0f9b0bd8013ac9766b68c428c6994be4b249e10537",
+        "review_evolution.py": "b689de12c53572c9abb15d9d70f009b96fb8a679d3b51d9b62b9f8302ad17630",
+        "review_exchange_path.py": "1c72a0909eaa1f824bf624208027f9e4555498894d24c4d3da2ffb86d1e0a040",
+        "review_initial.py": "ab353f5bf90dc51ba7b59ba2a09458d2ac196bd36c99936f058b6b0dba599828",
+        "review_metric_event_step.py": "d430915536b942c86ffb9cf49a1ea1d905d312ddee8ee73cb6dbf61df0128b43",
+        "review_metric_event_window.py": "69bcc516790c489d577f82aef23e36367ab0a30cd746fc5b7862870896f4b1a6",
+        "review_split_boost_step.py": "f3f8243ce61e0248346ba5383deb65c89dcdd373b478777f2c269f704d3b33b4",
+        "test_metric_window_pair.py": "83b6cb1fb335fa7efcadb84aa4874b59815afc089553ff4d87c4505ff4e40e75",
+        "test_split_boost_step.py": "6fbfb87d3d39aa851f9ad06cd84d4f6d540856128d4cc826d884ae7827f06a89"
+      }
+    },
+    "imports": {
+      "inputs": "c0c21018b6e5d08f32b29428f73fe3d1e0845c1927f23f8957e80ac3aaa01006",
+      "outputs": {
+        "verified-import.json": {
+          "bytes": 2475,
+          "sha256": "5ae8e7248413163b65ceeb627cc34d2f62e1868f7fde63b9d210688a34dd766a"
+        }
+      },
+      "spec": "251a1d12d8793a0cafd7f016cd5eabae59686e6d6397f24e2edc973e30f48dba",
+      "uuid": "f9a97a58-cf7c-4bc5-9c67-215c86198aa0",
+      "workflow": "openmhd-c02-b01-split-step-import-4bbc6d5be375.1"
+    }
+  },
+  "schema": "openmhd-c02-b01-split-clock-and-restart-evidence-v1"
+}

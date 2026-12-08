@@ -1,0 +1,279 @@
+{
+  "archive": {
+    "bytes": 8859,
+    "sha256": "05fdddd16f1843fe72390683f4abe9c9a8ac1bdb2a32d190089a9318c01e799c"
+  },
+  "control_output": "test_sub_ulp_corner_cut_volume_and_area (test_geometry3_reference_edges.ExactEdgeTests) ... ok\ntest_non_simple_pyramid_with_point_and_edge_contacts (test_geometry3_reference_edges.ExactEdgeTests) ... ok\ntest_unbounded_direction_rejects (test_geometry3_reference_edges.ExactEdgeTests) ... ok\ntest_exact_supports_follow_periodic_winding (test_support_continuity.SupportContinuityTests) ... ok\ntest_incomplete_surface_falls_back_to_all_exact_vertices (test_support_continuity.SupportContinuityTests) ... ok\ntest_opposed_self_images_keep_distinct_support_keys (test_support_continuity.SupportContinuityTests) ... ok\ntest_prior_supports_are_recomputed_at_changed_sites (test_support_continuity.SupportContinuityTests) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.410s\n\nOK\n",
+  "dispatch": {
+    "earlier": {
+      "bytes": 587,
+      "sha256": "fd664371406ace7851b2bdd85f475099e0b6b3644721925db17869eaefd89989"
+    },
+    "job": "958",
+    "selection": {
+      "bytes": 541,
+      "sha256": "48f249e9b77914a6baebe6f960898709a940aa5851ea26e13878884e981934a6"
+    },
+    "source": {
+      "bytes": 854,
+      "sha256": "b695b1c2ba2097193fd64c2c78c6ddbef8945394fce5c42a418b4e9bd5f10c2c"
+    }
+  },
+  "files": {
+    "bench.sbatch": {
+      "bytes": 826,
+      "sha256": "159d531b1bf12978f17beb32a843b34c5b4ceceae3412f15a3485d339e55af5b"
+    },
+    "compare_supports.py": {
+      "bytes": 5199,
+      "sha256": "aa3ebd6b5a54455d37f164bfb6e01008f5ef5ab91d86993a2b260edc2d0865ee"
+    },
+    "controls.log": {
+      "bytes": 818,
+      "sha256": "235b55f85d35f902072976210e4ccf654696535a81d03624bd8919173063db84"
+    },
+    "dispatch.json": {
+      "bytes": 377,
+      "sha256": "b53aea87e362c38cb4db0c197d61ffc51b66f48301a8380e4870fc6bdc0052bb"
+    },
+    "earlier-reference.json": {
+      "bytes": 587,
+      "sha256": "fd664371406ace7851b2bdd85f475099e0b6b3644721925db17869eaefd89989"
+    },
+    "receipts/bench.stored.sbatch": {
+      "bytes": 826,
+      "sha256": "159d531b1bf12978f17beb32a843b34c5b4ceceae3412f15a3485d339e55af5b"
+    },
+    "run01-supports.json": {
+      "bytes": 39,
+      "sha256": "f574e035509fbc69ddc2f66a354736b9b90a8a51f2e53032aee265a46c09cabd"
+    },
+    "run01.json": {
+      "bytes": 4396,
+      "sha256": "f44009dcd2cbf75c911f2d9ef077a0a9d0d349d507f37fc59955840e5fe98551"
+    },
+    "run02-supports.json": {
+      "bytes": 83,
+      "sha256": "cd36a6856799b1523addd89265873f50da4a29d8cf666632ad51f8557ceae6dc"
+    },
+    "run02.json": {
+      "bytes": 4394,
+      "sha256": "ff3efe37121150388811639ddb44a17cb1c22139531f8ddddeac2f97babe698a"
+    },
+    "run03-supports.json": {
+      "bytes": 83,
+      "sha256": "cd36a6856799b1523addd89265873f50da4a29d8cf666632ad51f8557ceae6dc"
+    },
+    "run03.json": {
+      "bytes": 4395,
+      "sha256": "377eb54b3bbc9741eab588003af6afeb989b83eae4da0d6bd3a077a8566e2a55"
+    },
+    "run04-supports.json": {
+      "bytes": 39,
+      "sha256": "f574e035509fbc69ddc2f66a354736b9b90a8a51f2e53032aee265a46c09cabd"
+    },
+    "run04.json": {
+      "bytes": 4395,
+      "sha256": "fe01a071d1c0de96bfae8cfe5274ba6d91b9ad068d17dd47410714a89b3faffe"
+    },
+    "selection.json": {
+      "bytes": 541,
+      "sha256": "48f249e9b77914a6baebe6f960898709a940aa5851ea26e13878884e981934a6"
+    },
+    "slurm-958.err": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "slurm-958.out": {
+      "bytes": 315,
+      "sha256": "b288a890fa0895b6340938109d4afd8fad38bb9546596ffff36f3419e0942274"
+    },
+    "stage.sha256": {
+      "bytes": 854,
+      "sha256": "b695b1c2ba2097193fd64c2c78c6ddbef8945394fce5c42a418b4e9bd5f10c2c"
+    },
+    "support_continuity.py": {
+      "bytes": 2970,
+      "sha256": "e7527b21f3f377abd82094b96f62c2037cfeef84d1e197d62cdd7320605ae70f"
+    },
+    "test_geometry3_reference_edges.py": {
+      "bytes": 2759,
+      "sha256": "5f71e8038af75a2ad34f6b8ac3320191a029082892a931c9a7f284c5595d5826"
+    },
+    "test_support_continuity.py": {
+      "bytes": 3514,
+      "sha256": "d18d28fe7ad0b040b0f6c55e2f064fe681fda5acce7810f78ae042154e650288"
+    },
+    "verification.json": {
+      "bytes": 1787,
+      "sha256": "0eb17139142c711af7537ed3e4326f05b0b76134d13789e68c8e87399100a70e"
+    }
+  },
+  "first_control_error": {
+    "body": {
+      "bytes": 4054,
+      "sha256": "51b48a1bed5932fb10defefc37e869ffe2375f848c0914466927cc240a86d3f7"
+    },
+    "error": "the reused sub-ulp control called the optional SciPy entry point",
+    "job": "957"
+  },
+  "job": "958",
+  "measured_against": {
+    "bytes": 23326,
+    "sha256": "d60bc9a6a8f741c5134cdc82a72ebeea630609e2a1d0ab4486a9ad2b98f5fe90"
+  },
+  "repetitions": [
+    {
+      "cold": 3584,
+      "method": "edge",
+      "timing": {
+        "cpu_seconds": 398.659936,
+        "cpus": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seconds": 103.53361000400037
+      }
+    },
+    {
+      "cold": 512,
+      "continued": 2792,
+      "fallback": 280,
+      "method": "continued",
+      "timing": {
+        "cpu_seconds": 300.349104,
+        "cpus": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seconds": 79.0752145890001
+      }
+    },
+    {
+      "cold": 512,
+      "continued": 2792,
+      "fallback": 280,
+      "method": "continued",
+      "timing": {
+        "cpu_seconds": 300.959489,
+        "cpus": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seconds": 79.11215661099413
+      }
+    },
+    {
+      "cold": 3584,
+      "method": "edge",
+      "timing": {
+        "cpu_seconds": 398.54897,
+        "cpus": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "seconds": 103.05744850100018
+      }
+    }
+  ],
+  "result": {
+    "activity": [
+      {
+        "cold": 3584,
+        "method": "edge"
+      },
+      {
+        "cold": 512,
+        "continued": 2792,
+        "fallback": 280,
+        "method": "continued"
+      },
+      {
+        "cold": 512,
+        "continued": 2792,
+        "fallback": 280,
+        "method": "continued"
+      },
+      {
+        "cold": 3584,
+        "method": "edge"
+      }
+    ],
+    "fractional_reduction": 0.2342971068316333,
+    "independent_outputs_identical": true,
+    "job": "958",
+    "median_seconds": {
+      "continued": 79.09368559999712,
+      "edge": 103.29552925250027
+    },
+    "native_executed": false,
+    "original_prefix_matched": true,
+    "result_pins": {
+      "1": {
+        "bytes": 4396,
+        "sha256": "f44009dcd2cbf75c911f2d9ef077a0a9d0d349d507f37fc59955840e5fe98551"
+      },
+      "2": {
+        "bytes": 4394,
+        "sha256": "ff3efe37121150388811639ddb44a17cb1c22139531f8ddddeac2f97babe698a"
+      },
+      "3": {
+        "bytes": 4395,
+        "sha256": "377eb54b3bbc9741eab588003af6afeb989b83eae4da0d6bd3a077a8566e2a55"
+      },
+      "4": {
+        "bytes": 4395,
+        "sha256": "fe01a071d1c0de96bfae8cfe5274ba6d91b9ad068d17dd47410714a89b3faffe"
+      }
+    },
+    "schema": "m2c-b01-exact-support-continuity-replay-v1",
+    "selection": {
+      "inputs": {
+        "bytes": 3197,
+        "sha256": "8a316549117970db573453bfd49524ed21d2fc6a56d4fa612d84adcf879d2bb9"
+      },
+      "intervals": 6,
+      "minimum_fractional_time_reduction": 0.25,
+      "native_job": "879",
+      "native_stdout_sha256": "1633a808440f7a163823e16dced1e1b375dcd855c6810bce9d9e733c9d87d171",
+      "outputs": {
+        "bytes": 786,
+        "sha256": "0519a94cbdf69371e5e40b64e4d7925f3049a2ee982d16621637e55227375f16"
+      },
+      "verified": {
+        "bytes": 695,
+        "sha256": "31ddf6153cac079d7a6de425bbb38a339211f128c57343b5f096875597885346"
+      }
+    },
+    "workers": 4
+  },
+  "schema": "m2c-b01-exact-support-continuity-replay-evidence-v1",
+  "source_members": [
+    "159d531b1bf12978f17beb32a843b34c5b4ceceae3412f15a3485d339e55af5b  bench.sbatch",
+    "aa3ebd6b5a54455d37f164bfb6e01008f5ef5ab91d86993a2b260edc2d0865ee  compare_supports.py",
+    "fd664371406ace7851b2bdd85f475099e0b6b3644721925db17869eaefd89989  earlier-reference.json",
+    "50872de59a96031690647931c4fb61f8c1e03eb6a4aeb38fc49c4fc8fb6441a6  recovery_support.py",
+    "5265415f64fc87da531da5058b5032d8f11bba19f57a0ddd72e11eb2f64c0af8  replay.py",
+    "48f249e9b77914a6baebe6f960898709a940aa5851ea26e13878884e981934a6  selection.json",
+    "19b73902a1152467a97b34e5f4f7c71bbfd3e1d82854c7880ee9a607da20d136  submit.py",
+    "e7527b21f3f377abd82094b96f62c2037cfeef84d1e197d62cdd7320605ae70f  support_continuity.py",
+    "5f71e8038af75a2ad34f6b8ac3320191a029082892a931c9a7f284c5595d5826  test_geometry3_reference_edges.py",
+    "d18d28fe7ad0b040b0f6c55e2f064fe681fda5acce7810f78ae042154e650288  test_support_continuity.py"
+  ],
+  "terminal": {
+    "ExitCode": "0:0",
+    "JobId": "958",
+    "JobState": "COMPLETED",
+    "NodeList": "nnew001",
+    "NumCPUs": "4",
+    "RunTime": "00:06:11"
+  }
+}

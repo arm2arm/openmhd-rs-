@@ -37,6 +37,29 @@ RIGID_VELOCITY = (2., -1., 0.5)
 RIGID_REST_FRAME = "rigid-mesh-rest-v1"
 RIGID_REST_OPTION = "--rigid-rest-frame"
 RIGID_REST_PROFILES = (COMPACT_MESH_SCALED_RESIDUAL, COMPACT_PROJECTED_INITIAL)
+SPLIT_BOOST_CHECKPOINT_MODE = "metric-event-split-boost-checkpoint"
+SPLIT_BOOST_CHECKPOINT_PROFILE = "m2c-oblique-metric-split-boost-checkpoint-v1"
+RESOLVED_FACE_CHECKPOINT_MODE = "metric-event-split-resolved-face-checkpoint"
+RESOLVED_FACE_RESUME_MODE = "metric-event-split-resolved-face-resume"
+RESOLVED_FACE_CHECKPOINT_PROFILE = "m2c-oblique-metric-split-resolved-face-checkpoint-v1"
+RESOLVED_LIMITERS_CHECKPOINT_MODE = "metric-event-split-resolved-limiters-checkpoint"
+RESOLVED_LIMITERS_RESUME_MODE = "metric-event-split-resolved-limiters-resume"
+RESOLVED_LIMITERS_CHECKPOINT_PROFILE = "m2c-oblique-metric-split-resolved-limiters-checkpoint-v1"
+RESOLVED_WINDOW_MODES = {
+    RESOLVED_FACE_CHECKPOINT_MODE: RESOLVED_FACE_RESUME_MODE,
+    RESOLVED_LIMITERS_CHECKPOINT_MODE: RESOLVED_LIMITERS_RESUME_MODE,
+}
+RESOLVED_RESUME_PARENTS = {resume: first for first, resume in RESOLVED_WINDOW_MODES.items()}
+ROUNDED_CHART = "rounded-unit-v1"
+ROUNDED_CHART_FIRST_WINDOW = 10
+ROUNDED_CHART_MIGRATION = "m2c-b01-rounded-chart-parent-v1"
+SPLIT_CHECKPOINT_PROFILES = {
+    SPLIT_BOOST_CHECKPOINT_MODE: SPLIT_BOOST_CHECKPOINT_PROFILE,
+    RESOLVED_FACE_CHECKPOINT_MODE: RESOLVED_FACE_CHECKPOINT_PROFILE,
+    RESOLVED_FACE_RESUME_MODE: RESOLVED_FACE_CHECKPOINT_PROFILE,
+    RESOLVED_LIMITERS_CHECKPOINT_MODE: RESOLVED_LIMITERS_CHECKPOINT_PROFILE,
+    RESOLVED_LIMITERS_RESUME_MODE: RESOLVED_LIMITERS_CHECKPOINT_PROFILE,
+}
 DOMAIN = b"domain periodic 0 0 0 1 1 1\n"
 ZERO_TAIL = b" 0 0 0 0\n"
 
@@ -183,6 +206,20 @@ def boost_velocity(case):
     index = case["boost"]
     require(type(index) is int and index in BOOSTS, "registered B01 boost")
     return BOOSTS[index]
+
+
+def split_checkpoint_translation(case):
+    """Return the common translation for the registered split B01 window."""
+    args = case.get("args")
+    if not args or args[0] not in SPLIT_CHECKPOINT_PROFILES:
+        return None
+    index = case.get("boost")
+    window = case["window"]
+    require((case["n"], case["mesh"], case["motion"], case["event_level"],
+             case["cap_count"], case["threads"]) == (8, "regular", "deforming", 8, 128, 4)
+            and type(window) is int and (window > 1 if args[0] in RESOLVED_RESUME_PARENTS else window == 1)
+            and type(index) is int and (index == 0 or index in BOOSTS), "registered split B01 window")
+    return (0., 0., 0.) if index == 0 else BOOSTS[index]
 
 
 def verify_selection(case, catalog, witness, index):

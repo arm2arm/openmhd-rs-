@@ -1,7 +1,8 @@
 //! Instantaneous Reynolds rates on a smooth branch of an accepted Voronoi geometry.
 use super::moments::{Sum, add, dot, norm, scale, sub};
 use super::{
-    CellRef3, FaceRef3, GeometryEpoch3, GeometryError3, SharedFace3, ValidatedGeometry3, Vec3,
+    Boundary3, CellRef3, FaceRef3, GeometryEpoch3, GeometryError3, SharedFace3, ValidatedGeometry3,
+    Vec3,
 };
 use galaxy_types::CellId;
 use std::collections::BTreeMap;
@@ -61,6 +62,50 @@ impl MotionRates3 {
         self.cells
             .get(cell.index() as usize)
             .ok_or(GeometryError3::InvalidLocalIndex)
+    }
+
+    pub(crate) fn with_periodic_translation(
+        mut self,
+        geometry: &ValidatedGeometry3,
+        translation: Vec3,
+    ) -> Result<Self, GeometryError3> {
+        if self.epoch != geometry.epoch() {
+            return Err(GeometryError3::EpochMismatch);
+        }
+        if geometry.domain().boundary != Boundary3::Periodic {
+            return Err(GeometryError3::InvalidDomain);
+        }
+        if !translation.into_iter().all(f64::is_finite) {
+            return Err(GeometryError3::Unrepresentable(
+                "periodic motion translation",
+            ));
+        }
+        if translation == [0.; 3] {
+            return Ok(self);
+        }
+        for (rate, face) in self.faces.iter_mut().zip(geometry.faces()) {
+            rate.normal_speed += dot(translation, face.normal);
+            rate.volume_flux = rate.normal_speed * face.area;
+            if !rate.normal_speed.is_finite() || !rate.volume_flux.is_finite() {
+                return Err(GeometryError3::Unrepresentable("translated normal speed"));
+            }
+        }
+        for rate in &mut self.cells {
+            // A uniform translation contributes zero to the closed surface
+            // volume derivative and translates each physical centroid.
+            rate.centroid_velocity = add(rate.centroid_velocity, translation);
+            if !rate.centroid_velocity.into_iter().all(f64::is_finite) {
+                return Err(GeometryError3::Unrepresentable(
+                    "translated centroid velocity",
+                ));
+            }
+        }
+        let mut trajectory = mhd_io::Encoder::new();
+        trajectory.string("m2c-periodic-translation-velocity-v1");
+        trajectory.bytes(&self.trajectory_digest);
+        trajectory.floats(&translation);
+        self.trajectory_digest = mhd_io::digest(&[&trajectory.finish()]);
+        Ok(self)
     }
 }
 

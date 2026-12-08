@@ -1,0 +1,235 @@
+{
+  "build": "f1c2e037-a8e8-48e8-b7c1-a7e417a3bd09",
+  "cases": [
+    {
+      "complete": true,
+      "counts": {
+        "clouds": 8,
+        "levels": [
+          263,
+          519,
+          1031
+        ],
+        "witnesses": 3068
+      },
+      "error": "",
+      "native": {
+        "case": {
+          "args": [
+            "geometry-clock",
+            "standing",
+            "catalog.txt",
+            "4",
+            "128"
+          ],
+          "binary": "468b0d5d8367b78f6cbde73b639c05ad66c6f37af75eba52db95c51b89d19c96",
+          "boost": 1,
+          "build": "f1c2e037-a8e8-48e8-b7c1-a7e417a3bd09",
+          "original_catalog": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+          "parent": "fc38cde8-b9f5-4e68-a21c-3701b1256306",
+          "seconds": 1000,
+          "shifted_catalog": "b04253a56043570b1d79276b2c612c685c64aa9b3f3d409fdd104cf1f07e5d5a",
+          "source": "51b3bba74c39c8fdb2343370c84d5aee71c59c58"
+        },
+        "counts": {
+          "CLOCK": 1,
+          "EVENT_FACE": 3068,
+          "EVENT_LEVEL": 3,
+          "EVENT_PLAN": 1,
+          "m2c-oblique-indexed-geometry-clock-v1": 1
+        },
+        "native_stdout_bytes": 537696,
+        "parts": {
+          "stdout.part0000": {
+            "bytes": 11332,
+            "sha256": "2a9484f32f31e2a079d067057ede739dd8ab37a112221f48be836e672fe806c6"
+          }
+        },
+        "peak_rss_kib": 43548,
+        "returncode": 0,
+        "seconds": 328.06637559714727,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "0bb2aae7d2476b752357255086d830320948ca5fb7807d49ee1fe58c7279f8ab",
+        "timed_out": false
+      },
+      "workflow": {
+        "inputs": "3b186d4e2815afc71a129c7fc76a48cc58f83943eb5d635b8d30109fe066b6c9",
+        "outputs": {
+          "result.json": {
+            "bytes": 1202,
+            "sha256": "493275cda09cd4e1d3a237a184c4117405d9767548866bb521074df589ef9835"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "spec": "0ec2f176fa4cffe92999b1fb64024a6ba2754380a34107498719d7523c0245ad",
+        "uuid": "90201d8d-81a6-4c87-b6e7-43dc49193898",
+        "workflow": "openmhd-c02-b01-content-clock1-51b3bba74c.1"
+      }
+    },
+    {
+      "complete": true,
+      "counts": {
+        "clouds": 18,
+        "levels": [
+          265,
+          521,
+          1033
+        ],
+        "witnesses": 3120
+      },
+      "error": "",
+      "native": {
+        "case": {
+          "args": [
+            "geometry-clock",
+            "standing",
+            "catalog.txt",
+            "4",
+            "128"
+          ],
+          "binary": "468b0d5d8367b78f6cbde73b639c05ad66c6f37af75eba52db95c51b89d19c96",
+          "boost": 2,
+          "build": "f1c2e037-a8e8-48e8-b7c1-a7e417a3bd09",
+          "original_catalog": "f31243c3888da60ca66d3b401da2bedde8a444bd6b4cab7d0c1cdf1068e4ffc3",
+          "parent": "bc3e7c87-e202-4294-bb38-6525c3a2c69c",
+          "seconds": 1000,
+          "shifted_catalog": "85fac1e9923ff8fef86407b8669e14b0136e1141eb681f8eaee65c5bd40e5815",
+          "source": "51b3bba74c39c8fdb2343370c84d5aee71c59c58"
+        },
+        "counts": {
+          "CLOCK": 1,
+          "EVENT_FACE": 3120,
+          "EVENT_LEVEL": 3,
+          "EVENT_PLAN": 1,
+          "m2c-oblique-indexed-geometry-clock-v1": 1
+        },
+        "native_stdout_bytes": 546818,
+        "parts": {
+          "stdout.part0000": {
+            "bytes": 11827,
+            "sha256": "712e752f6f6dd38368184f51cfcb250cede361d70e22d2b96683258dc50af3ba"
+          }
+        },
+        "peak_rss_kib": 45048,
+        "returncode": 0,
+        "seconds": 351.2170292350929,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "5af402c5191cb905218f4df85a9934428b801a54d5f0cdad50ca3d1b3bfa01bb",
+        "timed_out": false
+      },
+      "workflow": {
+        "inputs": "8bc0046af5e0bff14bb8b6e39ebb6480852175ec9f7048ca4e43de26f3e01e68",
+        "outputs": {
+          "result.json": {
+            "bytes": 1201,
+            "sha256": "01824708a9dacca244322317081217a361dd381f594bdc135386379e2a325900"
+          },
+          "stderr.txt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "spec": "0ec2f176fa4cffe92999b1fb64024a6ba2754380a34107498719d7523c0245ad",
+        "uuid": "57c31d6a-4737-4082-9ad6-ffc2909caee5",
+        "workflow": "openmhd-c02-b01-content-clock2-51b3bba74c.1"
+      }
+    }
+  ],
+  "evidence": {
+    "bytes": 45157,
+    "members": {
+      "build/verified.json": {
+        "bytes": 25161,
+        "sha256": "114be9f1b688f40dfa9a6f71c684a939411180f4594d6c87f76f1b396ee344e9"
+      },
+      "clocks/1/inputs.json": {
+        "bytes": 723,
+        "sha256": "3b186d4e2815afc71a129c7fc76a48cc58f83943eb5d635b8d30109fe066b6c9"
+      },
+      "clocks/1/inputs/catalog.txt": {
+        "bytes": 64796,
+        "sha256": "b04253a56043570b1d79276b2c612c685c64aa9b3f3d409fdd104cf1f07e5d5a"
+      },
+      "clocks/1/native.gz": {
+        "bytes": 11332,
+        "sha256": "2a9484f32f31e2a079d067057ede739dd8ab37a112221f48be836e672fe806c6"
+      },
+      "clocks/1/outputs/result.json": {
+        "bytes": 1202,
+        "sha256": "493275cda09cd4e1d3a237a184c4117405d9767548866bb521074df589ef9835"
+      },
+      "clocks/1/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "clocks/1/reana.yaml": {
+        "bytes": 837,
+        "sha256": "0ec2f176fa4cffe92999b1fb64024a6ba2754380a34107498719d7523c0245ad"
+      },
+      "clocks/1/result.json": {
+        "bytes": 551,
+        "sha256": "8cc503223cabb9894690c5186a29e0b35c993e59f68c93558717b2a7fb2b7057"
+      },
+      "clocks/1/terminal.json": {
+        "bytes": 207,
+        "sha256": "ff0275ab799d7349f7f897701ef4f8650a9d7c21c2c52c16644b84a8995ef6c1"
+      },
+      "clocks/1/verified-start.json": {
+        "bytes": 334,
+        "sha256": "80b025cd6bdd963f9b98ac71cb340379385c6658644ea9202a8d7122a3e39032"
+      },
+      "clocks/2/inputs.json": {
+        "bytes": 723,
+        "sha256": "8bc0046af5e0bff14bb8b6e39ebb6480852175ec9f7048ca4e43de26f3e01e68"
+      },
+      "clocks/2/inputs/catalog.txt": {
+        "bytes": 63900,
+        "sha256": "85fac1e9923ff8fef86407b8669e14b0136e1141eb681f8eaee65c5bd40e5815"
+      },
+      "clocks/2/native.gz": {
+        "bytes": 11827,
+        "sha256": "712e752f6f6dd38368184f51cfcb250cede361d70e22d2b96683258dc50af3ba"
+      },
+      "clocks/2/outputs/result.json": {
+        "bytes": 1201,
+        "sha256": "01824708a9dacca244322317081217a361dd381f594bdc135386379e2a325900"
+      },
+      "clocks/2/outputs/stderr.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "clocks/2/reana.yaml": {
+        "bytes": 837,
+        "sha256": "0ec2f176fa4cffe92999b1fb64024a6ba2754380a34107498719d7523c0245ad"
+      },
+      "clocks/2/result.json": {
+        "bytes": 551,
+        "sha256": "03d6f00ed701e097941f509b7addbbc3eed7a1c61be84420b1218bef6b166c78"
+      },
+      "clocks/2/terminal.json": {
+        "bytes": 207,
+        "sha256": "9a81719c5bf5c715186cb569f51a01622d69ffdf9609623b22a4248ec29bdc2f"
+      },
+      "clocks/2/verified-start.json": {
+        "bytes": 333,
+        "sha256": "04e0461e6e32ff84aed9e2a9d5124bc456836009391b050b6219c63c021b82d4"
+      },
+      "controls/summary.json": {
+        "bytes": 7958,
+        "sha256": "fbf93817572b0fb9c1ed16146e34f9933ef124be8fb8e552a3e0494a46dab4c7"
+      },
+      "coordinator.py": {
+        "bytes": 7180,
+        "sha256": "94844f1f8d38d00e630c42fe0bc95edf2158ac9eed683d6a59a1fadb8c4b5f0d"
+      }
+    },
+    "name": "clock-evidence.tar.gz",
+    "sha256": "1fa74ff65903b766720cedb619c1bb75a79799670ff838b16986f1a0b37223e3"
+  },
+  "passed": true,
+  "source": "51b3bba74c39c8fdb2343370c84d5aee71c59c58",
+  "windows_executed": 0
+}

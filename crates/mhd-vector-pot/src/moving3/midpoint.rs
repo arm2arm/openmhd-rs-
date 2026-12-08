@@ -161,6 +161,9 @@ impl PeriodicMhd3 {
         clock: DyadicClock3,
         law: MeshMotionLaw3,
     ) -> Result<MidpointPrediction3> {
+        if self.epoch.translation.is_some() {
+            return Err("split translation requires a prescribed event trajectory".into());
+        }
         if clock.stage(0)?.time_arg.to_bits() != self.time.to_bits() {
             return Err("midpoint clock does not start at the accepted state".into());
         }

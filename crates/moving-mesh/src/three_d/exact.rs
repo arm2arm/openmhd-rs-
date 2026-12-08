@@ -109,6 +109,82 @@ impl D {
         r
     }
 
+    /// Remove positive common content from a row of exact polynomial coefficients.
+    /// Every nonzero significand is odd, so aligning to the smallest exponent
+    /// cannot change their odd gcd.
+    pub(super) fn remove_common_content(coefficients: &mut [Self]) -> Result<()> {
+        let mut nonzero = coefficients.iter().filter(|value| value.sign != 0);
+        let Some(first) = nonzero.next() else {
+            return Ok(());
+        };
+        let mut gcd = first.odd_magnitude();
+        let mut exponent = first.exponent;
+        for value in nonzero {
+            exponent = exponent.min(value.exponent);
+            if gcd.words != [1] {
+                gcd = gcd.odd_gcd(value.odd_magnitude())?;
+            }
+        }
+        for value in coefficients.iter_mut().filter(|value| value.sign != 0) {
+            if gcd.words != [1] {
+                value.words = value.odd_magnitude().quotient_words(&gcd)?;
+            }
+            value.exponent = value
+                .exponent
+                .checked_sub(exponent)
+                .ok_or(GeometryError3::ResourceLimit("polynomial content exponent"))?;
+        }
+        Ok(())
+    }
+
+    fn odd_magnitude(&self) -> Self {
+        Self {
+            sign: 1,
+            words: self.words.clone(),
+            exponent: 0,
+        }
+    }
+
+    fn odd_gcd(mut self, mut other: Self) -> Result<Self> {
+        // The difference between unequal odd integers is even. Normalization
+        // has already removed its trailing powers of two after subtraction.
+        while self.words != [1] && other.words != [1] {
+            match self.cmp(&other)? {
+                Ordering::Less => std::mem::swap(&mut self, &mut other),
+                Ordering::Equal => return Ok(self),
+                Ordering::Greater => {}
+            }
+            self = self.sub(&other)?;
+            self.exponent = 0;
+        }
+        Ok(Self::one())
+    }
+
+    fn quotient_words(mut self, divisor: &Self) -> Result<Vec<u32>> {
+        // Subtract the greatest integer power-of-two multiple that fits.
+        // The remainder stays exact even when normalization moves its twos
+        // into the exponent.
+        let mut quotient = vec![0u32; self.words.len()];
+        let mut shifted = divisor.clone();
+        while self.sign != 0 {
+            let mut bit = self.leading_exponent() - divisor.leading_exponent();
+            shifted.exponent = bit as i32;
+            if shifted.cmp(&self)?.is_gt() {
+                bit -= 1;
+                shifted.exponent -= 1;
+            }
+            let bit = usize::try_from(bit).map_err(|_| {
+                GeometryError3::InvalidTopology("inexact polynomial content quotient")
+            })?;
+            quotient[bit / 32] |= 1 << (bit % 32);
+            self = self.sub(&shifted)?;
+        }
+        while quotient.last() == Some(&0) {
+            quotient.pop();
+        }
+        Ok(quotient)
+    }
+
     fn shifted_layout(&self, exponent: i32) -> Result<(usize, usize, usize)> {
         let bits = self
             .exponent
@@ -498,6 +574,18 @@ impl Point {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn polynomial_content_divides_odd_multiword_factors_and_common_power() {
+        let large_odd = D::from_f64(2f64.powi(660)).add(&D::one()).unwrap();
+        let scale = large_odd.mul(&D::from_f64(0.375)).unwrap();
+        let expected = [D::from_f64(-9.), D::zero(), D::from_f64(10.)];
+        let mut row = expected.clone().map(|value| value.mul(&scale).unwrap());
+        D::remove_common_content(&mut row).unwrap();
+        for (result, reference) in row.iter().zip(&expected) {
+            assert_eq!(result.cmp(reference).unwrap(), Ordering::Equal);
+        }
+    }
 
     #[test]
     fn shared_plane_minors_match_four_direct_determinants() {

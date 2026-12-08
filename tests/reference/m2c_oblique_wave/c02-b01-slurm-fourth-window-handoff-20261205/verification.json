@@ -1,0 +1,136 @@
+{
+  "dispatches": [
+    {
+      "cpus": 1,
+      "dependency": "afterok:559(unfulfilled)",
+      "held_binding_verified": true,
+      "job": "565",
+      "memory": "2G",
+      "preceding_controller": "559",
+      "released": true,
+      "released_utc": "2026-12-05T19:35:26.914879+00:00",
+      "stored_script_matches": true,
+      "walltime": "00:10:00",
+      "wave": "standing"
+    },
+    {
+      "cpus": 1,
+      "dependency": "afterok:560(unfulfilled)",
+      "held_binding_verified": true,
+      "job": "566",
+      "memory": "2G",
+      "preceding_controller": "560",
+      "released": true,
+      "released_utc": "2026-12-05T19:35:26.939931+00:00",
+      "stored_script_matches": true,
+      "walltime": "00:10:00",
+      "wave": "travelling"
+    }
+  ],
+  "handoff_script": {
+    "bytes": 383,
+    "sha256": "009e87e557cdeeb5e78048752ce6131cab162becc579accd85fde855d4c7b925"
+  },
+  "native_fourth_window_executed": false,
+  "next_controller_submitted": false,
+  "preflight": {
+    "controller": {
+      "bytes": 2998,
+      "sha256": "21cd1db0ed732bc9ddeba71ac0e0dba1f4050fd1251dcebdfc0a5e05408bbf78"
+    },
+    "controls": {
+      "native_executed": false,
+      "preflight_views": {
+        "standing": {
+          "active": [
+            "550",
+            "551",
+            "552"
+          ],
+          "completed": [],
+          "jobs": {
+            "standing-0": "550",
+            "standing-1": "551",
+            "standing-2": "552"
+          },
+          "prepared": {
+            "bytes": 570,
+            "sha256": "d7bc5c597d49b93aebd6224008f7349f078a86d5fc0bf09b47fcaa199f2f560f"
+          },
+          "submitted": {
+            "bytes": 255,
+            "sha256": "801e2e58814aa76a8205e9d45f1ea330fc0af6585d7ab687c60eaf140f6f09dc"
+          },
+          "wave": "standing",
+          "window": 2
+        },
+        "travelling": {
+          "active": [
+            "553",
+            "554",
+            "555"
+          ],
+          "completed": [],
+          "jobs": {
+            "travelling-0": "553",
+            "travelling-1": "554",
+            "travelling-2": "555"
+          },
+          "prepared": {
+            "bytes": 578,
+            "sha256": "da14e0f2b9ba909e68464a8c510c140873c8f4eff9a1fcfca7cd244836ff161d"
+          },
+          "submitted": {
+            "bytes": 261,
+            "sha256": "20cd2368cf914f6ccc04741ba24e995744cc5964372c08dc22f5c1d78a17fc99"
+          },
+          "wave": "travelling",
+          "window": 2
+        }
+      },
+      "reader_upgrade_exact": true,
+      "repeated_upgrade_rejected": true,
+      "scheduler_mutated": false
+    },
+    "live_third_controller": {
+      "bytes": 2830,
+      "sha256": "99317f41c3b3aacddf618fc3cb6768b138457624b1ff72ffc82e66dd653c4522"
+    },
+    "replay": {
+      "bytes": 8490,
+      "sha256": "cce7553861f4c1801464cc655a1ac3989f91e0f52a514ff76691a52ea754e6ef"
+    },
+    "upgraded_readers": {
+      "fourier_cell.py": {
+        "previous": {
+          "bytes": 6438,
+          "sha256": "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8"
+        },
+        "replacement": {
+          "bytes": 6438,
+          "sha256": "7a1cf968a5c8ef57225a91855556ff3e30a6951f0a58796a2acf4f7d482278a8"
+        }
+      },
+      "initial_geometry.py": {
+        "previous": {
+          "bytes": 10400,
+          "sha256": "4d47bd3d1001abedaa5ac3cc7bf31152d1a74dcf884b62e28a60d190d2ed6aa5"
+        },
+        "replacement": {
+          "bytes": 11668,
+          "sha256": "b1669fa884ddf9cc993fd4377619a5535824b625e3b06ee1678787ed83501235"
+        }
+      }
+    }
+  },
+  "runner": {
+    "bytes": 7693,
+    "sha256": "af817e239b7f59c9c47a609b2c468af6f60bf5a25030a6390eff8ce1525c1e19"
+  },
+  "schema": "m2c-b01-window4-handoff-submission-v1",
+  "upgrades": {
+    "bytes": 832,
+    "sha256": "3e002deab4dfb11333d454eb6edfb20ac6ec8f161540b345ed0926a1a261b272"
+  },
+  "whole_B01": false
+}
