@@ -1,7 +1,13 @@
-//! Initialize and evolve the C03 blast and 3D Orszag–Tang fixtures.
-use mhd_core::{IdealGas, dot};
+//! Initialize and evolve the C03 blast, 3D Orszag–Tang and field-advection fixtures.
+//!
+//! Without a profile option the driver keeps its original default operators and
+//! output. `--projected-initial-v1` selects the frozen C03 configuration: the
+//! compact-cell-averages faces, the mesh-scaled residual correction and the two
+//! screened projections of the initial field onto analytic cell averages.
+use mhd_core::{Conservative, IdealGas, dot};
 use mhd_vector_pot::moving3::{
-    CellMaterial3, CellState3, Model3, PeriodicMhd3, Result, StageReport3,
+    CellMaterial3, CellState3, CoupledMethods3, FaceReconstruction3, InductionCorrection3, Model3,
+    PeriodicMhd3, Result, StageReport3,
 };
 use mhd_vector_pot::operators3::independent_divergence;
 use moving_mesh::three_d::{
@@ -14,45 +20,94 @@ use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 use std::{fs, io::ErrorKind};
 
+#[path = "m2c_c03/advection.rs"]
+mod advection;
+use advection::{AdvectedField, Targets};
+
 const GAMMA: f64 = 5. / 3.;
 const EPSILON: f64 = 0.2;
 const PATH_IMAGE_BUDGET: usize = 100_000;
+const PROJECTED_OPTION: &str = "--projected-initial-v1";
 
-#[derive(Clone, Copy)]
+/// `compact-cell-averages-projected-initial-v1`, as in the scoped C02 executable.
+fn projected_methods() -> CoupledMethods3 {
+    CoupledMethods3 {
+        face: FaceReconstruction3::CompactCellAverages,
+        correction: InductionCorrection3::MeshScaledResidual,
+        ..CoupledMethods3::default()
+    }
+}
+
+#[derive(Clone, Copy, PartialEq)]
 enum Fixture {
     Blast,
     Vortex,
+    Advection(AdvectedField),
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq)]
 enum Motion {
     Fixed,
     Rigid,
     Separable,
+    /// The registered rigid translation evolved in the mesh rest frame.
+    RigidRest,
+    /// Joint fluid, generator and reference-frame boosts of the fixed case.
+    Boost1,
+    Boost2,
+}
+
+/// Operator profile: the original default operators, or the frozen C03 profile.
+#[derive(Clone, Copy, PartialEq)]
+enum Profile {
+    Default,
+    ProjectedInitial,
 }
 
 impl Motion {
-    fn select(name: &str) -> Result<Self> {
-        match name {
-            "fixed" => Ok(Self::Fixed),
-            "rigid" => Ok(Self::Rigid),
-            "separable" => Ok(Self::Separable),
-            _ => Err("select fixed, rigid or separable mesh motion".into()),
+    fn select(name: &str, profile: Profile) -> Result<Self> {
+        match (profile, name) {
+            (Profile::Default | Profile::ProjectedInitial, "fixed") => Ok(Self::Fixed),
+            (Profile::Default, "rigid") => Ok(Self::Rigid),
+            (Profile::Default, "separable") => Ok(Self::Separable),
+            (Profile::ProjectedInitial, "rigid-rest") => Ok(Self::RigidRest),
+            (Profile::ProjectedInitial, "boost-b1") => Ok(Self::Boost1),
+            (Profile::ProjectedInitial, "boost-b2") => Ok(Self::Boost2),
+            (Profile::Default, _) => Err("select fixed, rigid or separable mesh motion".into()),
+            (Profile::ProjectedInitial, _) => {
+                Err("select fixed, rigid-rest, boost-b1 or boost-b2 mesh motion".into())
+            }
         }
     }
 
+    /// The registered laboratory-frame generator velocity parameters.
     fn parameters(self) -> Vec3 {
         match self {
             Self::Fixed => [0.; 3],
-            Self::Rigid => [0.5, -0.25, 0.125],
+            Self::Rigid | Self::RigidRest => [0.5, -0.25, 0.125],
             Self::Separable => [0.25, -0.1875, 0.125],
+            Self::Boost1 => [2., -1., 0.5],
+            Self::Boost2 => [10., 7., -3.],
+        }
+    }
+
+    /// Velocity added to the fluid, the generators and the reference frame.
+    fn frame_shift(self) -> Vec3 {
+        match self {
+            Self::Fixed | Self::Rigid | Self::Separable => [0.; 3],
+            Self::RigidRest => self.parameters().map(|v| -v),
+            Self::Boost1 | Self::Boost2 => self.parameters(),
         }
     }
 
     fn velocity(self, position: Vec3) -> Vec3 {
         let parameters = self.parameters();
         match self {
-            Self::Fixed | Self::Rigid => parameters,
+            Self::Fixed | Self::Rigid | Self::Boost1 | Self::Boost2 => parameters,
+            Self::RigidRest => {
+                let shift = self.frame_shift();
+                std::array::from_fn(|k| parameters[k] + shift[k])
+            }
             Self::Separable => {
                 std::array::from_fn(|k| parameters[k] * (0.25 - (position[k] - 0.5).abs()))
             }
@@ -60,11 +115,27 @@ impl Motion {
     }
 }
 
+/// Galilean transformation of conserved integrals by a frame velocity.
+fn shift_frame(q: Conservative, shift: Vec3) -> Conservative {
+    if shift == [0.; 3] {
+        return q;
+    }
+    let momentum = [q[1], q[2], q[3]];
+    [
+        q[0],
+        momentum[0] + q[0] * shift[0],
+        momentum[1] + q[0] * shift[1],
+        momentum[2] + q[0] * shift[2],
+        q[4] + dot(shift, momentum) + 0.5 * q[0] * dot(shift, shift),
+    ]
+}
+
 impl Fixture {
-    fn select(name: &str) -> Result<Self> {
-        match name {
-            "periodic-blast-v1" => Ok(Self::Blast),
-            "periodic-orszag-tang-v1" => Ok(Self::Vortex),
+    fn select(name: &str, profile: Profile) -> Result<Self> {
+        match (profile, name) {
+            (_, "periodic-blast-v1") => Ok(Self::Blast),
+            (_, "periodic-orszag-tang-v1") => Ok(Self::Vortex),
+            (Profile::ProjectedInitial, _) => AdvectedField::select(name).map(Self::Advection),
             _ => Err("expected periodic-blast-v1 or periodic-orszag-tang-v1".into()),
         }
     }
@@ -72,7 +143,7 @@ impl Fixture {
     fn end_time(self) -> f64 {
         match self {
             Self::Blast => 0.02,
-            Self::Vortex => 1.,
+            Self::Vortex | Self::Advection(_) => 1.,
         }
     }
 
@@ -81,6 +152,7 @@ impl Fixture {
         let (mean_field, field_scale) = match self {
             Self::Blast => ([oblique, 0., oblique], 10.),
             Self::Vortex => ([0.; 3], (2. * TAU).sqrt().recip()),
+            Self::Advection(_) => ([0.; 3], advection::AMPLITUDE),
         };
         Ok(Model3 {
             eos: IdealGas::new(GAMMA)?,
@@ -123,6 +195,16 @@ impl Fixture {
                     [0., 0., az],
                 )
             }
+            Self::Advection(field) => {
+                let velocity = advection::FLOW;
+                (
+                    1.,
+                    velocity,
+                    1.,
+                    dot(velocity, velocity),
+                    field.potential(center),
+                )
+            }
         };
         let gas_energy = pressure / (GAMMA - 1.) + 0.5 * density * speed_squared;
         CellMaterial3 {
@@ -140,6 +222,33 @@ impl Fixture {
     }
 }
 
+impl Fixture {
+    /// Analytic cell-average target of the projected initialization.
+    fn target_field(
+        self,
+        center: Vec3,
+        width: f64,
+        targets: Option<&Targets>,
+        id: CellId,
+    ) -> Result<Vec3> {
+        match self {
+            Self::Blast => self.model().map(|model| model.mean_field),
+            Self::Vortex => {
+                let scale = (2. * TAU).sqrt().recip();
+                Ok([
+                    -(TAU * center[1]).sin() * sinc(0.5 * TAU * width) * scale,
+                    (2. * TAU * center[0]).sin() * sinc(TAU * width) * scale,
+                    0.,
+                ])
+            }
+            Self::Advection(field) => targets
+                .filter(|t| t.field == field)
+                .ok_or("field advection requires its own F02 target file")?
+                .get(id),
+        }
+    }
+}
+
 fn sinc(x: f64) -> f64 {
     x.sin() / x
 }
@@ -151,15 +260,9 @@ fn words(out: &mut impl Write, values: impl IntoIterator<Item = f64>) -> io::Res
     writeln!(out)
 }
 
-fn initialize(fixture: Fixture, n: u32, motion: Motion) -> Result<PeriodicMhd3> {
+fn cartesian_sites(n: u32) -> Result<Vec<Generator3>> {
     let width = f64::from(n).recip();
-    let count = n.pow(3);
-    let domain = Domain3 {
-        anchor: [0.; 3],
-        width: [1.; 3],
-        boundary: Boundary3::Periodic,
-    };
-    let sites: Vec<_> = (0..count)
+    (0..n.pow(3))
         .map(|i| {
             let entity = format!("{:016x}{i:016x}", 303_u64).parse()?;
             Ok(Generator3 {
@@ -168,7 +271,88 @@ fn initialize(fixture: Fixture, n: u32, motion: Motion) -> Result<PeriodicMhd3> 
                 winding: Image3::ZERO,
             })
         })
-        .collect::<Result<_>>()?;
+        .collect()
+}
+
+const DOMAIN: Domain3 = Domain3 {
+    anchor: [0.; 3],
+    width: [1.; 3],
+    boundary: Boundary3::Periodic,
+};
+
+/// Initialize with the selected operator profile and frame.
+fn initialize_case(
+    fixture: Fixture,
+    n: u32,
+    motion: Motion,
+    profile: Profile,
+    targets: Option<&Targets>,
+) -> Result<PeriodicMhd3> {
+    match profile {
+        Profile::Default => initialize(fixture, n, motion),
+        Profile::ProjectedInitial => initialize_projected(fixture, n, motion, targets),
+    }
+}
+
+/// The frozen C03 initialization: registered gas integrals in the selected
+/// frame, `V |B_target|^2 / 2` added to the energy, the registered potential as
+/// seed and two screened projections onto the analytic cell-average target.
+fn initialize_projected(
+    fixture: Fixture,
+    n: u32,
+    motion: Motion,
+    targets: Option<&Targets>,
+) -> Result<PeriodicMhd3> {
+    if let Some(targets) = targets {
+        let field = match fixture {
+            Fixture::Advection(field) => Some(field),
+            Fixture::Blast | Fixture::Vortex => None,
+        };
+        targets.check(field, n)?;
+    }
+    let width = f64::from(n).recip();
+    let sites = cartesian_sites(n)?;
+    let shift = motion.frame_shift();
+    let mesh_velocity = sites
+        .iter()
+        .map(|g| (g.id, motion.velocity(g.position)))
+        .collect();
+    let mut model = fixture.model()?;
+    for (reference, s) in model.reference_velocity.iter_mut().zip(shift) {
+        *reference += s;
+    }
+    PeriodicMhd3::from_conserved_integrals_with_projected_field(
+        DOMAIN,
+        &sites,
+        mesh_velocity,
+        model,
+        projected_methods(),
+        |g, owner| {
+            let cell = g.cell(owner)?;
+            if cell.volume != width.powi(3) || cell.centroid_offset != [0.; 3] {
+                return Err("C03 seed requires the registered Cartesian cells".into());
+            }
+            let center = cell.generator.position;
+            let material = fixture.material(center, width, cell.volume);
+            let target = fixture.target_field(center, width, targets, cell.generator.id)?;
+            let mut conserved = shift_frame(material.gas_conserved, shift);
+            conserved[4] += 0.5 * cell.volume * dot(target, target);
+            Ok((
+                CellState3 {
+                    conserved,
+                    potential: material.potential,
+                    phi: material.phi,
+                },
+                target,
+            ))
+        },
+    )
+}
+
+fn initialize(fixture: Fixture, n: u32, motion: Motion) -> Result<PeriodicMhd3> {
+    let width = f64::from(n).recip();
+    let domain = DOMAIN;
+    let sites = cartesian_sites(n)?;
     let mesh_velocity = sites
         .iter()
         .map(|g| (g.id, motion.velocity(g.position)))
@@ -189,7 +373,7 @@ fn initialize(fixture: Fixture, n: u32, motion: Motion) -> Result<PeriodicMhd3> 
 }
 
 fn prepare(out: &mut impl Write, name: &str, n: u32) -> Result<()> {
-    let fixture = Fixture::select(name)?;
+    let fixture = Fixture::select(name, Profile::Default)?;
     let model = fixture.model()?;
     let count = n.pow(3);
     let sim = initialize(fixture, n, Motion::Fixed)?;
@@ -205,6 +389,45 @@ fn prepare(out: &mut impl Write, name: &str, n: u32) -> Result<()> {
             .into_iter()
             .chain(model.mean_field),
     )?;
+    write_initial_cells(out, &sim, count)
+}
+
+/// Export the projected initial state in the original cell grammar, preceded
+/// by the frame. Fixed blast cells must equal the default export byte for byte.
+fn prepare_projected(
+    out: &mut impl Write,
+    name: &str,
+    n: u32,
+    motion_name: &str,
+    targets: Option<&Targets>,
+) -> Result<()> {
+    let fixture = Fixture::select(name, Profile::ProjectedInitial)?;
+    let motion = Motion::select(motion_name, Profile::ProjectedInitial)?;
+    let model = fixture.model()?;
+    let count = n.pow(3);
+    let sim = initialize_projected(fixture, n, motion, targets)?;
+    writeln!(
+        out,
+        "openmhd-c03-projected-initial-v1 {name} {n} {} {motion_name} {count} {}",
+        moving_mesh::parallel::team_size(),
+        Targets::label(targets)
+    )?;
+    write!(out, "MODEL")?;
+    words(
+        out,
+        [GAMMA, fixture.end_time(), model.field_scale]
+            .into_iter()
+            .chain(model.mean_field),
+    )?;
+    write!(out, "FRAME")?;
+    words(
+        out,
+        motion.parameters().into_iter().chain(motion.frame_shift()),
+    )?;
+    write_initial_cells(out, &sim, count)
+}
+
+fn write_initial_cells(out: &mut impl Write, sim: &PeriodicMhd3, count: u32) -> Result<()> {
     for (i, cell) in sim.geometry().cells().iter().enumerate() {
         let state = sim.cells()[i];
         let primitive = &sim.primitives()[i];
@@ -321,6 +544,7 @@ fn write_stage_audit(
 }
 
 const SEGMENT_CHECKPOINT: &str = "openmhd-c03-cartesian-segment-v1";
+const PROJECTED_SEGMENT_CHECKPOINT: &str = "openmhd-c03-projected-initial-segment-v1";
 
 struct EvolutionCase<'a> {
     name: &'a str,
@@ -329,26 +553,46 @@ struct EvolutionCase<'a> {
     end: f64,
     cap_count: u32,
     audit: bool,
+    profile: Profile,
+    targets: Option<&'a Targets>,
 }
 
 impl EvolutionCase<'_> {
+    fn checkpoint_tag(&self) -> &'static str {
+        match self.profile {
+            Profile::Default => SEGMENT_CHECKPOINT,
+            Profile::ProjectedInitial => PROJECTED_SEGMENT_CHECKPOINT,
+        }
+    }
+
     fn checkpoint_identity(&self) -> [u8; 32] {
         let mut key = mhd_io::Encoder::new();
-        key.string(SEGMENT_CHECKPOINT);
+        key.string(self.checkpoint_tag());
         key.string(self.name);
         key.u64(u64::from(self.n));
         key.string(self.motion);
         key.float(self.end);
         key.u64(u64::from(self.cap_count));
         key.boolean(self.audit);
+        if self.profile == Profile::ProjectedInitial {
+            key.bytes(self.targets.map_or(&[][..], |t| &t.digest[..]));
+        }
         mhd_io::digest(&[&key.finish()])
     }
 
     fn restore(&self, bytes: &[u8]) -> Result<(PeriodicMhd3, usize)> {
         let (sim, metadata) = PeriodicMhd3::from_checkpoint(bytes)?;
         let mut reader = mhd_io::Decoder::new(&metadata);
-        if reader.string()? != SEGMENT_CHECKPOINT || reader.bytes()? != self.checkpoint_identity() {
+        if reader.string()? != self.checkpoint_tag()
+            || reader.bytes()? != self.checkpoint_identity()
+        {
             return Err("checkpoint belongs to a different C03 evolution case".into());
+        }
+        if self.profile == Profile::ProjectedInitial
+            && (sim.face_reconstruction() != FaceReconstruction3::CompactCellAverages
+                || sim.induction_correction() != InductionCorrection3::MeshScaledResidual)
+        {
+            return Err("checkpoint does not use the projected-initial C03 operators".into());
         }
         let step = reader.usize()?;
         let time = reader.float()?;
@@ -432,9 +676,11 @@ fn evolve(
         end,
         cap_count,
         audit,
+        profile,
+        targets,
     } = case;
-    let fixture = Fixture::select(name)?;
-    let prescribed = Motion::select(motion)?;
+    let fixture = Fixture::select(name, profile)?;
+    let prescribed = Motion::select(motion, profile)?;
     if !end.is_finite() || end <= 0. || end > fixture.end_time() || cap_count == 0 {
         return Err(
             "expected positive end time within the fixture duration and nonzero cap count".into(),
@@ -450,20 +696,29 @@ fn evolve(
         let (sim, first) = case.restore(&bytes)?;
         (sim, first, checkpoint_digest(&bytes))
     } else {
-        (initialize(fixture, n, prescribed)?, 0, String::from("-"))
+        (
+            initialize_case(fixture, n, prescribed, profile, targets)?,
+            0,
+            String::from("-"),
+        )
     };
     if first == 0 {
         let model = fixture.model()?;
-        let schema = if audit {
-            "openmhd-c03-cartesian-face-audit-v1"
-        } else {
-            "openmhd-c03-cartesian-evolution-v1"
+        let schema = match (profile, audit) {
+            (Profile::Default, true) => "openmhd-c03-cartesian-face-audit-v1",
+            (Profile::Default, false) => "openmhd-c03-cartesian-evolution-v1",
+            (Profile::ProjectedInitial, true) => "openmhd-c03-projected-initial-face-audit-v1",
+            (Profile::ProjectedInitial, false) => "openmhd-c03-projected-initial-evolution-v1",
         };
-        writeln!(
+        write!(
             out,
             "{schema} {name} {n} {} {motion} {cap_count}",
             moving_mesh::parallel::team_size()
         )?;
+        if profile == Profile::ProjectedInitial {
+            write!(out, " {}", Targets::label(targets))?;
+        }
+        writeln!(out)?;
         write!(out, "EVOLUTION")?;
         words(
             out,
@@ -532,7 +787,7 @@ fn evolve(
     }
     if let Some(path) = output {
         let mut metadata = mhd_io::Encoder::new();
-        metadata.string(SEGMENT_CHECKPOINT);
+        metadata.string(case.checkpoint_tag());
         metadata.bytes(&case.checkpoint_identity());
         metadata.usize(step);
         metadata.float(sim.time());
@@ -553,8 +808,37 @@ fn evolve(
 
 fn main() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let (name, side, threads, evolution, segment) = match args.as_slice() {
-        [name, side, threads] => (name, side, threads, None, None),
+    let profile = if args.first().is_some_and(|arg| arg == PROJECTED_OPTION) {
+        Profile::ProjectedInitial
+    } else {
+        Profile::Default
+    };
+    let args = &args[usize::from(profile == Profile::ProjectedInitial)..];
+    let (targets, args) = match args {
+        [option, path, rest @ ..] if option == "--targets" => {
+            if profile != Profile::ProjectedInitial {
+                return Err("F02 targets require the projected-initial profile".into());
+            }
+            (Some(Targets::read(Path::new(path))?), rest)
+        }
+        _ => (None, args),
+    };
+    if let [command, name, side, threads, motion] = args {
+        if command != "initial" || profile != Profile::ProjectedInitial {
+            return Err(
+                "initial FIXTURE N THREADS MOTION requires the projected-initial profile".into(),
+            );
+        }
+        let n = cartesian_side(side)?;
+        return moving_mesh::parallel::with_threads(threads.parse()?, || -> Result<()> {
+            let mut output = io::BufWriter::new(io::stdout().lock());
+            prepare_projected(&mut output, name, n, motion, targets.as_ref())?;
+            output.flush()?;
+            Ok(())
+        })?;
+    }
+    let (name, side, threads, evolution, segment) = match args {
+        [name, side, threads] if profile == Profile::Default => (name, side, threads, None, None),
         [command, name, side, threads, motion, end, cap]
             if matches!(command.as_str(), "evolve" | "audit") =>
         {
@@ -580,14 +864,13 @@ fn main() -> Result<()> {
             concat!(
                 "expected FIXTURE N THREADS, evolve/audit FIXTURE N THREADS MOTION END_TIME CAP_COUNT, ",
                 "segment/audit-segment FIXTURE N THREADS MOTION END_TIME CAP_COUNT STEPS OUTPUT, or ",
-                "resume/audit-resume FIXTURE N THREADS MOTION END_TIME CAP_COUNT STEPS PARENT OUTPUT"
+                "resume/audit-resume FIXTURE N THREADS MOTION END_TIME CAP_COUNT STEPS PARENT OUTPUT. ",
+                "Prefix --projected-initial-v1 [--targets F02_TARGETS] for the frozen C03 profile, ",
+                "which also takes initial FIXTURE N THREADS MOTION"
             ).into(),
         ),
     };
-    let n: u32 = side.parse()?;
-    if ![8, 16, 32, 64].contains(&n) {
-        return Err("select 8, 16, 32 or 64 cells per side".into());
-    }
+    let n = cartesian_side(side)?;
     moving_mesh::parallel::with_threads(threads.parse()?, || -> Result<()> {
         let mut output = io::BufWriter::new(io::stdout().lock());
         if let Some((motion, end, cap_count, audit)) = evolution {
@@ -598,6 +881,8 @@ fn main() -> Result<()> {
                 end: end.parse()?,
                 cap_count: cap_count.parse()?,
                 audit,
+                profile,
+                targets: targets.as_ref(),
             };
             evolve(&mut output, &case, segment)?;
         } else {
@@ -607,4 +892,12 @@ fn main() -> Result<()> {
         Ok(())
     })??;
     Ok(())
+}
+
+fn cartesian_side(side: &str) -> Result<u32> {
+    let n: u32 = side.parse()?;
+    if ![8, 16, 32, 64].contains(&n) {
+        return Err("select 8, 16, 32 or 64 cells per side".into());
+    }
+    Ok(n)
 }

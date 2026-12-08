@@ -133,13 +133,13 @@ def unpack_snapshot(snapshot, n):
     return records, time
 
 
-def axis_overlap_table(coordinates, target_n):
-    """Fold exact midpoint intervals into periodic Cartesian target bins."""
+def axis_overlap_table(coordinates, target_n, shift=Fraction(0)):
+    """Fold exact midpoint intervals, translated by shift, into periodic Cartesian target bins."""
     left = [coordinates[-1] - 1, *coordinates[:-1]]
     right = [*coordinates[1:], coordinates[0] + 1]
     result = {}
     for previous, point, following in zip(left, coordinates, right):
-        lower, upper = (previous + point) / 2, (point + following) / 2
+        lower, upper = (previous + point) / 2 + shift, (point + following) / 2 + shift
         pieces = defaultdict(Fraction)
         for index in range(math.floor(lower * target_n), math.ceil(upper * target_n)):
             a = max(lower, Fraction(index, target_n))
@@ -152,22 +152,37 @@ def axis_overlap_table(coordinates, target_n):
     return result
 
 
-def cartesian_overlap_tables(cover, target_n):
+def cartesian_overlap_tables(cover, target_n, translation=(Fraction(0),) * 3):
     # The validated distinct n^3 generators exhaust the product if each
     # axis has exactly n coordinates. Squared distance separates by axis,
     # so the Voronoi cells are the products of the midpoint intervals.
     coordinates = [sorted({p[axis] for p in cover.points.values()}) for axis in range(3)]
     if not all(len(positions) == cover.n for positions in coordinates):
         return None
-    return [axis_overlap_table(positions, target_n) for positions in coordinates]
+    return [axis_overlap_table(positions, target_n, shift) for positions, shift in zip(coordinates, translation)]
 
 
-def project(cells, original, source_n, target_n):
+def laboratory_state(conserved, velocity):
+    """Return rest-frame integrals in a frame where the rest frame moves with velocity."""
+    mass, *momentum, energy = conserved
+    if not any(velocity):
+        return tuple(conserved)
+    moved = tuple(m + mass * u for m, u in zip(momentum, velocity))
+    gain = math.fsum((*(u * m for u, m in zip(velocity, momentum)), .5 * mass * math.fsum(u * u for u in velocity)))
+    return (mass, *moved, energy + gain)
+
+
+def project(cells, original, source_n, target_n, *, frame_velocity=(0., 0., 0.), time=0.):
+    """Project cells; a rest-frame snapshot of a frame moving with frame_velocity is
+    translated exactly by frame_velocity * time and Galilean-transformed back."""
     require(type(target_n) is int and target_n > 0, "positive Cartesian resolution")
+    require(len(frame_velocity) == 3 and all(math.isfinite(u) for u in frame_velocity)
+            and math.isfinite(time) and time >= 0, "finite rest-frame velocity and time")
+    translation = tuple(Fraction(u) * Fraction(time) for u in frame_velocity)
     points = {owner: cell.point for owner, cell in cells.items()}
     windings = {owner: cell.winding for owner, cell in cells.items()}
     cover = PeriodicCover(source_n, points, original=original, winding=windings)
-    axes = cartesian_overlap_tables(cover, target_n)
+    axes = cartesian_overlap_tables(cover, target_n, translation)
     shape = (target_n,) * 3 + (len(CHANNELS),)
     result = np.zeros(shape, dtype=np.float64)
     compensation = np.zeros_like(result)
@@ -178,7 +193,7 @@ def project(cells, original, source_n, target_n):
         cell = cells[owner]
         if axes is None:
             local, _ = cover.polygons(owner)
-            global_faces = tuple(tuple(tuple(x + o for x, o in zip(p, cell.point)) for p in loop)
+            global_faces = tuple(tuple(tuple(x + o + d for x, o, d in zip(p, cell.point, translation)) for p in loop)
                                  for loop in local.values())
             cell_volume = volume(global_faces)
         else:
@@ -189,7 +204,7 @@ def project(cells, original, source_n, target_n):
         require(error <= LOCAL_LIMIT, "native and independently rebuilt source cell volume")
         largest_volume_error = max(largest_volume_error, error)
         field = (*cell.magnetic, .5 * math.fsum(b * b for b in cell.magnetic))
-        conserved = np.asarray(cell.conserved, dtype=np.float64)
+        conserved = np.asarray(laboratory_state(cell.conserved, frame_velocity), dtype=np.float64)
         diagnostics = np.asarray((cell.pressure, *field), dtype=np.float64)
         if axes is None:
             weights = overlaps(global_faces, target_n)
@@ -213,27 +228,56 @@ def project(cells, original, source_n, target_n):
             "exact Cartesian target coverage")
     grid = result * target_n**3
     require(np.isfinite(grid).all(), "finite projected cell means")
-    expected = [math.fsum(cell.conserved[i] for cell in cells.values()) for i in range(5)]
+    moved = [laboratory_state(cell.conserved, frame_velocity) for cell in cells.values()]
+    expected = [math.fsum(q[i] for q in moved) for i in range(5)]
     measured = [math.fsum(grid[..., i].flat) / target_n**3 for i in range(5)]
     error = [abs(a - b) / s for a, b, s in zip(expected, measured, initial_scales(expected))]
     require(max(error) <= BUDGET_LIMIT, "conservative material transfer with fixed input scales")
     return grid, dict(
         source_cells=len(cells), target_cells=len(occupied), positive_intersections=pieces,
         exact_source_and_target_volume=True, max_native_volume_error=largest_volume_error,
+        frame_velocity=list(frame_velocity), frame_translation=[str(d) for d in translation],
         input_conserved=expected, projected_conserved=measured, normalized_conserved_error=error,
     )
 
 
-def c03_origin_points(initial, n):
+REST_FRAMES = {b"fixed": (0., 0., 0.), b"rigid-rest": (.5, -.25, .125)}
+
+
+def c03_origin(initial, n):
+    """Return the registered origin points, fixture and rest-frame velocity of a C03 initial export."""
     lines = initial.splitlines()
-    require(len(lines) == n**3 + 3, "complete C03 initial inventory")
-    tag = lines[0].split()
-    require(len(tag) == 5 and tag[0] == b"openmhd-c03-cartesian-initial-v1"
-            and tag[1] in (b"periodic-blast-v1", b"periodic-orszag-tang-v1")
-            and int(tag[2]) == n and int(tag[3]) > 0 and int(tag[4]) == n**3
-            and lines[-1] == f"END {n**3}".encode(), "same C03 initial mesh")
+    tag = lines[0].split() if lines else []
+    fixtures = (b"periodic-blast-v1", b"periodic-orszag-tang-v1")
+    if tag[:1] == [b"openmhd-c03-projected-initial-v1"]:
+        # Only meshes at rest in the evolved frame are remapped. The frame
+        # row stores the laboratory mesh velocity, then the frame shift.
+        require(len(lines) == n**3 + 4 and len(tag) == 7 and tag[1] in fixtures and tag[4] in REST_FRAMES
+                and int(tag[2]) == n and int(tag[3]) > 0 and int(tag[5]) == n**3 and tag[6] == b"-"
+                and lines[-1] == f"END {n**3}".encode(), "same C03 projected initial mesh")
+        velocity = REST_FRAMES[tag[4]]
+        frame = lines[2].split()
+        require(len(frame) == 7 and frame[0] == b"FRAME"
+                and tuple(map(number, frame[1:4])) == velocity
+                and tuple(map(number, frame[4:])) == tuple(-u for u in velocity),
+                "registered rest frame of the remapped mesh")
+        cells = lines[3:-1]
+    else:
+        require(len(lines) == n**3 + 3 and len(tag) == 5 and tag[0] == b"openmhd-c03-cartesian-initial-v1"
+                and tag[1] in fixtures and int(tag[2]) == n and int(tag[3]) > 0 and int(tag[4]) == n**3
+                and lines[-1] == f"END {n**3}".encode(), "same C03 initial mesh")
+        velocity = REST_FRAMES[b"fixed"]
+        cells = lines[2:-1]
+    return c03_cell_points(cells, n), tag[1].decode("ascii"), velocity
+
+
+def c03_origin_points(initial, n):
+    return c03_origin(initial, n)[0]
+
+
+def c03_cell_points(lines, n):
     points = {}
-    for i, line in enumerate(lines[2:-1]):
+    for i, line in enumerate(lines):
         words = line.split()
         owner = f"{303:016x}{i:016x}"
         require(len(words) == 20 and words[:2] == [b"CELL", owner.encode()],
@@ -255,15 +299,15 @@ def main():
     args = parser.parse_args()
     snapshot, catalog = args.snapshot.read_bytes(), args.catalog.read_bytes()
     cells, time = unpack_snapshot(snapshot, args.source_n)
+    velocity = (0., 0., 0.)
     if snapshot.startswith(b"C03_SNAPSHOT "):
-        original = c03_origin_points(catalog, args.source_n)
-        fixture = catalog.split(b"\n", 1)[0].split()[1].decode("ascii")
+        original, fixture, velocity = c03_origin(catalog, args.source_n)
         origin = {"c03_initial_sha256": sha(catalog), "fixture": fixture}
     else:
         original = {line.split()[1].decode("ascii"): tuple(map(Fraction, point))
                     for line, point, _ in catalog_rows(catalog, args.source_n)}
         origin = {"catalog_sha256": sha(catalog)}
-    grid, report = project(cells, original, args.source_n, args.target_n)
+    grid, report = project(cells, original, args.source_n, args.target_n, frame_velocity=velocity, time=time)
     args.output.mkdir()
     with (args.output / "grid.npz").open("xb") as stream:
         np.savez_compressed(stream, fields=grid)
