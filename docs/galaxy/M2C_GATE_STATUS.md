@@ -98,11 +98,14 @@ scope of the qualification.
 
 On jittered meshes the projected-initial runs use the averaged-screen
 executable (source `61f817a0`, binary `2b7edc30`). The fixed standing wave
-reached 1.989% at $32^3$, just below the 2% limit, with a $16^3$-to-$32^3$
-error ratio of 7.11. The fixed travelling wave reached 10.32% at $32^3$ (review job 1506), a $16^3$-to-$32^3$ ratio of 5.12. If that ratio held, its $64^3$ error would land near the 2% limit. Neither jittered fixed family has a
-projected-initial $64^3$ result, so neither has a projected-initial ladder
-verdict. The earlier residual-correction passes for both jittered fixed
-families stand, but they used a different named profile.
+reached 1.989% at $32^3$ (review job 1500), already below the 2% limit that
+applies at $64^3$, with a $16^3$-to-$32^3$ error ratio of 7.11. The fixed
+travelling wave reached 10.32% at $32^3$ (review job 1506), a ratio of 5.12.
+If that ratio held, its $64^3$ error would land near the 2% limit. Neither
+jittered fixed family has a projected-initial $64^3$ result, so neither has
+a projected-initial ladder verdict. The earlier residual-correction passes
+for both jittered fixed families stand, but they used a different named
+profile.
 
 ## Stopped Newton chains (8 December 2026)
 
