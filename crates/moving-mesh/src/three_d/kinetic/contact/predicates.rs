@@ -231,6 +231,86 @@ impl KineticHalfspaces3 {
     }
 }
 
+/// Oriented minors over one fixed row order with ascending columns, for a
+/// lexicographic enumeration of row subsets. Each minor is expanded along
+/// its last row. The lower-order minors of the leading rows are kept only
+/// while that prefix is current, so an enumeration computes each of them
+/// once per prefix rather than once per enclosing minor. All coefficients
+/// are exact and normalized, so every result is the same polynomial as the
+/// direct cofactor expansion in [`KineticHalfspaces3::minor`].
+pub(super) struct PrefixMinors3<'a> {
+    rows: Vec<&'a [Polynomial]>,
+    /// Entry k holds minors of order k + 1 of the listed leading rows,
+    /// indexed by column mask (bit c selects column c of [x, y, z, b]).
+    prefixes: [(Vec<usize>, [Option<Polynomial>; 16]); 3],
+}
+
+impl<'a> PrefixMinors3<'a> {
+    pub(super) fn new(planes: &'a KineticHalfspaces3, keys: &[OwnerConstraint3]) -> Result<Self> {
+        let rows = keys
+            .iter()
+            .map(|&key| planes.row(key).map(Vec::as_slice))
+            .collect::<Result<_>>()?;
+        Ok(Self {
+            rows,
+            prefixes: Default::default(),
+        })
+    }
+
+    /// The minor of the indexed rows, in the given order, and the columns
+    /// selected by `mask` in ascending order.
+    pub(super) fn minor(&mut self, rows: &[usize], mask: u8) -> Result<KineticPredicate3> {
+        if !(1..=4).contains(&rows.len())
+            || mask >= 16
+            || mask.count_ones() as usize != rows.len()
+            || rows.iter().any(|&row| row >= self.rows.len())
+            || rows.iter().enumerate().any(|(i, r)| rows[..i].contains(r))
+        {
+            return Err(GeometryError3::InvalidTopology(
+                "invalid kinetic minor indices",
+            ));
+        }
+        Ok(KineticPredicate3(self.polynomial(rows, mask)?))
+    }
+
+    fn polynomial(&mut self, rows: &[usize], mask: u8) -> Result<Polynomial> {
+        let order = rows.len();
+        let last: &'a [Polynomial] = self.rows[rows[order - 1]];
+        let columns = (0..4).filter(|column| mask & (1 << column) != 0);
+        if order == 1 {
+            return Ok(last[mask.trailing_zeros() as usize].clone());
+        }
+        let prefix = &rows[..order - 1];
+        let level = order - 2;
+        if self.prefixes[level].0 != prefix {
+            self.prefixes[level] = (prefix.to_vec(), Default::default());
+        }
+        let mut sum = Polynomial::zero();
+        for (position, column) in columns.enumerate() {
+            let entry = &last[column];
+            // A zero entry contributes an exact zero term.
+            if entry.coefficients().is_empty() {
+                continue;
+            }
+            let rest = usize::from(mask & !(1 << column));
+            if self.prefixes[level].1[rest].is_none() {
+                let value = self.polynomial(prefix, rest as u8)?;
+                self.prefixes[level].1[rest] = Some(value);
+            }
+            let Some(cofactor) = &self.prefixes[level].1[rest] else {
+                unreachable!("the prefix minor was stored above");
+            };
+            let term = entry.mul(cofactor)?;
+            sum = sum.add(&if (order - 1 + position) % 2 == 0 {
+                term
+            } else {
+                term.neg()
+            })?;
+        }
+        Ok(sum)
+    }
+}
+
 pub struct VertexBasis3<'a> {
     planes: &'a KineticHalfspaces3,
     pub determinant: KineticPredicate3,
