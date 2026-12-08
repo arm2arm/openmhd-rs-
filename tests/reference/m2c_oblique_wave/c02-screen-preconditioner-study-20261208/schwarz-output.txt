@@ -1,0 +1,9 @@
+N=16 unknowns=12288 A nnz/row=5149
+  mult:0.0625:2:2  iterations    88 true residual 9.52e-12  (26.0s)
+  mult:0.0625:2:4  iterations   109 true residual 9.28e-12  (18.4s)
+N=32 unknowns=98304 A nnz/row=5162
+  fft:0.0625       iterations   419 true residual 9.84e-12  (156.4s)
+  mult:0.0625:1:2  iterations   232 true residual 9.34e-12  (306.3s)
+N=32 unknowns=98304 A nnz/row=5162
+  mult:0.0625:3:4  iterations   146 true residual 8.76e-12  (304.2s)
+  multq:0.25:3:4:1 iterations   156 true residual 9.55e-12  (304.5s)

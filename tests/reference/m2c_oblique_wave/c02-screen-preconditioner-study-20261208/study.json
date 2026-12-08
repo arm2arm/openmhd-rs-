@@ -1,0 +1,183 @@
+{
+ "schema": "m2c-c02-screen-preconditioner-study-v1",
+ "date": "2026-12-08",
+ "question": "Owner decision (d), 7 December 2026: a resolution-independent preconditioner (multigrid or auxiliary-space) for the screened projection on jittered meshes.",
+ "operator": {
+  "system": "A = C^T V C + S with S = diag(s_i D_i), s_i = (V_i/V_total)^(2/3), D = diag(C^T V C)",
+  "curl": "quadratic shared-face curl (Topological reconstruction, SharedFaceCurl3::from_validated); lattice stencil radius 3, normal-operator coupling radius about 6 (5,149-5,162 nonzeros per row)",
+  "geometry": "Epoch::support_at (indexed periodic tessellation, feature moving-mesh/large-geometry-budget)",
+  "meshes": "registered jittered fixed generator catalogs (+-0.15h jitter)",
+  "catalog_sha256": {
+   "8": "77290e26248cafbef2f0a670401f44debf5dd32b422b22ca64bb778b272de274",
+   "16": "dde5d9c5bb4bebb967e1b34d436a5457bd952a2a5bf86b5e9345d1c01f609313",
+   "32": "f4a404ddf1912e5861dfdd14302ab1b6608c7467534abaa2770ecec7d550b072"
+  },
+  "sparse_dump_sha256": {
+   "8": {
+    "rows.f64": "97390ad0583def173a1c11ec61409ca43f328d797b45e25217a5bfd58dd237b5",
+    "cells.f64": "78af08e2c860147732d0a8037cad3c352bcc3fa5597b3aa67b26d2cb416604ea"
+   },
+   "16": {
+    "rows.f64": "c142c65f8b58000c5f068add98bb3b1060813ffd1145238b51d6c10f71110dcb",
+    "cells.f64": "bd2bdcda3dd0f10d657c4459047bdb5e2ffd9d1398c92ec17d63858ee291757f"
+   },
+   "32": {
+    "rows.f64": "a2bea21feea13cac2abfc5afcd2257cc9f77592151028ad5fbe86a06cf76ba27",
+    "cells.f64": "a7c19570bd81d15043322029319562381b8ad7340b523d0b9a23f442daa4f33b"
+   }
+  },
+  "dump_layout": "rows.f64: (i, j, g0, g1, g2) per curl coefficient block, (C A)_i = sum_j g_ij x A_j; cells.f64: (S x3, D x3, V, lattice slot) per cell"
+ },
+ "solver": {
+  "method": "preconditioned conjugate gradients, production stopping rule ||r|| <= 1e-11 ||b||, true residual recomputed at exit",
+  "right_hand_sides": "random: b = C^T V d with the deterministic defect d_ik = ((13 i (k+1) + 37 k) mod 97)/64 - 0.75 for cell i and component k; smooth: d_i = (0, sin phi, cos phi) with phi = 2 pi (x + 2 y). The Python sparse scripts use the random right-hand side and reproduce the Rust Fourier counts exactly.",
+  "note": "Counts are for a zero initial guess. Production solves start from the previous stage and use a different right-hand side, so absolute counts differ (production 64^3 projections take about 1,600 iterations)."
+ },
+ "rust_probe": {
+  "patch": {
+   "bytes": 25771,
+   "sha256": "a3d5d67eaddb3251a2f75abcea9c5fb0165e2dad044a243781a27fd8efe96ecd"
+  },
+  "base_commit": "fc8bc015",
+  "command": "cargo test --release -p mhd-vector-pot --features moving-mesh/large-geometry-budget --lib projection::probe -- --ignored --nocapture",
+  "output": {
+   "bytes": 5014,
+   "sha256": "4d6436c43008bc1bb9a07bb1dab485e03ad94782dca02462ed088a420abf9431"
+  }
+ },
+ "iterations_random_rhs": {
+  "diagonal (Jacobi)": {
+   "8": 298,
+   "16": 701,
+   "32": 1407
+  },
+  "averaged Fourier, shift D/16 (production preconditioner)": {
+   "8": 117,
+   "16": 223,
+   "32": 419
+  },
+  "averaged Fourier, exact screen (no shift)": {
+   "8": 205,
+   "16": 694,
+   "32": 2446
+  },
+  "averaged Fourier, screen x2": {
+   "8": 156,
+   "16": 502,
+   "32": 1742
+  },
+  "Jacobi-Fourier-Jacobi two-level (iterations; 3 operator applications each)": {
+   "8": 88,
+   "16": 171,
+   "32": 323
+  },
+  "multiplicative Schwarz radius 1 stride 2 + Fourier (shift D/16)": {
+   "8": 65,
+   "16": 123,
+   "32": 232
+  },
+  "multiplicative Schwarz radius 2 stride 2 + Fourier": {
+   "16": 88
+  },
+  "multiplicative Schwarz radius 2 stride 4 + Fourier": {
+   "16": 109
+  },
+  "multiplicative Schwarz radius 3 stride 2 + Fourier (sigma^2-weighted shift D/4)": {
+   "16": 71
+  },
+  "multiplicative Schwarz radius 3 stride 4 + Fourier (shift D/16)": {
+   "16": 80,
+   "32": 146
+  },
+  "multiplicative Schwarz radius 3 stride 4 + Fourier (sigma^2-weighted shift D/4)": {
+   "16": 84,
+   "32": 156
+  },
+  "additive Schwarz radius 1 stride 2 + Fourier": {
+   "16": 198
+  },
+  "Fourier with sigma^2-weighted shift D/4": {
+   "8": 119,
+   "16": 238
+  },
+  "Fourier with sigma^2-weighted shift D": {
+   "16": 240
+  },
+  "Fourier with sigma^4-weighted shift D": {
+   "8": 174,
+   "16": 386
+  },
+  "gradient auxiliary space X-F-X, averaged gradient (exact auxiliary solve)": {
+   "8": 77,
+   "16": 136
+  },
+  "gradient auxiliary space X-F-X, jittered row gradient (exact auxiliary solve)": {
+   "8": 73,
+   "16": 131
+  },
+  "smoothed-aggregation AMG (pyamg, 3 constant near-null vectors, theta 0)": {
+   "8": 214,
+   "16": 450
+  },
+  "smoothed-aggregation AMG (pyamg, theta 0.1)": {
+   "8": 208,
+   "16": 430
+  },
+  "averaged Fourier, exact screen, longitudinal weight eta = 0.03 / 0.1 / 0.3": {
+   "16": [
+    693,
+    1082,
+    1667
+   ]
+  }
+ },
+ "spectra": {
+  "curl_singular_values_8": {
+   "regular_exact_zeros": 528,
+   "jittered_exact_zeros": 3,
+   "jittered_below_1pct_of_max": 172,
+   "jittered_below_5pct_of_max": 520,
+   "unknowns": 1536
+  },
+  "fourier_shift_preconditioned_kappa": {
+   "8": 98.2,
+   "16": 355.1
+  },
+  "fourier_exact_screen_preconditioned_kappa": {
+   "8": 316
+  },
+  "eigenvalue_range": {
+   "8": [
+    0.0585,
+    5.74
+   ],
+   "16": [
+    0.0182,
+    6.46
+   ]
+  },
+  "lowest_modes_16": "four lowest generalized eigenvectors: 66-68% of energy at |k| >= 7 (per-axis Nyquist 8), curl/screen energy 0.15-0.16 (near-kernel of the jittered curl that the averaged operator does not share)",
+  "highest_modes_16": "four highest: 44-51% of energy at |k| >= 7, curl/screen energy 135-138 (near-kernel of the averaged curl lifted by the jitter)",
+  "full_spectrum_8": {
+   "below_0.1": 105,
+   "below_0.2": 364,
+   "below_0.5": 640,
+   "kappa_after_deflating_100": 58.5,
+   "kappa_after_deflating_300": 33.5
+  },
+  "gradient_basis_curl_ratio": {
+   "8": 0.636,
+   "16": 1.273
+  }
+ },
+ "findings": [
+  "Every tested family grows by 1.8-2.2x per doubling of N (kappa roughly proportional to N^2). None is resolution-independent.",
+  "The jittered quadratic shared-face curl has only three exact kernel vectors, against 528 for the regular lattice at 8^3, so it has no exact discrete gradient complex. Its near-kernel of about N^3 modes is rotated away from the averaged operator's kernel at high lattice frequency.",
+  "Hiptmair-Xu and Arnold-Falk-Winther robustness needs an exact (or h-accurate) discrete gradient. Averaged and jitter-row gradients have curl norms growing with N (0.64 to 1.27), and local patches up to radius 3 (343 cells) do not remove the growth.",
+  "The low tail of the preconditioned spectrum is dense (24% of 8^3 eigenvalues below 0.2), so deflation or Krylov recycling cannot remove it with a small basis.",
+  "Local smoothing cuts iteration counts up to 2.9x at 32^3 (radius 3), but each iteration needs two extra operator applications plus dense patch solves, so it does not beat the production Fourier preconditioner on cost. The earlier block-Jacobi trial (job 821) failed its speed gate for the same reason."
+ ],
+ "decision": "The jittered fixed reruns do not wait for a new preconditioner. They use the averaged-screen executable of the jittered rigid ladders. A resolution-independent solver needs either a research track (for example a spectral GenEO-type coarse space, or a curl that admits an exact discrete gradient) or a method change; both are owner choices.",
+ "gates_changed": false,
+ "owner_decision": "8 December 2026 (relayed by the Orca coordinator): option A. Close the item with this study and move engineering to the faster certified event path once the jittered fixed reruns are launched. Do not start a GenEO-type track or change the curl operator."
+}
