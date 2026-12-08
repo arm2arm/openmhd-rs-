@@ -113,7 +113,7 @@
   "window": {
     "command": "m2c-alfven metric-event-split-resolved-limiters-checkpoint standing catalog.txt 4 128 8 0 checkpoint.bin",
     "note": "B01 resolved-limiter window 1 from the catalog: one certified event plan, then 256 steps of 4,096 ticks",
-    "stdout_lines": 2523610,
+    "stdout_lines": 2523609,
     "stdout_bytes": 1422177217,
     "differing_lines": 1,
     "differing_line": "EVENT_CHECKPOINT (the checkpoint envelope binds the executable fingerprint)",
