@@ -1,0 +1,727 @@
+{
+ "schema": "openmhd-c03-scoped-freeze-v1",
+ "frozen_utc": "2026-12-08",
+ "status": "frozen before execution; no C03 run has started",
+ "authorization": "On 8 December 2026 the owner decided that C03, the final M2 gate, runs within the scoped C02 (fixed or rigidly moving meshes, the projected-initial-v1 configuration, no state-dependent motion and no deforming meshes), relayed by the Orca coordinator (prompt.md). Limits are frozen before execution; no existing threshold is changed. Multi-day cluster runs need the owner's approval before they start.",
+ "scope": {
+  "id": "openmhd-c03-regular-fixed-rigid-projected-initial-v1",
+  "builds_on": {
+   "id": "openmhd-c02-regular-fixed-rigid-projected-initial-v1",
+   "record": "tests/reference/m2c_oblique_wave/m2c-scoped-close-20261208/scoped-close.json"
+  },
+  "mesh": "regular Cartesian generators at cell centres of the periodic unit cube, N^3 cells",
+  "motions": {
+   "fixed": {
+    "generator_velocity": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "rigid": {
+    "generator_velocity": [
+     0.5,
+     -0.25,
+     0.125
+    ],
+    "frame": "rigid-mesh-rest-v1",
+    "note": "the registered C03 driver velocity; evolved in the mesh rest frame as the scoped C02 rigid families were"
+   },
+   "boost": {
+    "velocities": [
+     [
+      2,
+      -1,
+      0.5
+     ],
+     [
+      10,
+      7,
+      -3
+     ]
+    ],
+    "frame": "laboratory",
+    "note": "joint fluid, generator and reference-frame boost of the fixed case"
+   }
+  },
+  "excluded": [
+   "jittered or other irregular generator sets",
+   "deforming meshes and topology changes",
+   "state-dependent mesh motion and bounded U1-U4",
+   "MPI, local timesteps and nonperiodic boundaries"
+  ]
+ },
+ "configuration": {
+  "profile": "compact-cell-averages-projected-initial-v1",
+  "methods": {
+   "face": "FaceReconstruction3::CompactCellAverages",
+   "correction": "InductionCorrection3::MeshScaledResidual",
+   "remaining": "CoupledMethods3::default()"
+  },
+  "initializer": "PeriodicMhd3::from_conserved_integrals_with_projected_field: registered gas integrals with V|B_target|^2/2 added to the energy, the registered centroid potential as seed, two screened projections onto the analytic cell-average target field",
+  "targets": {
+   "periodic-blast-v1": "uniform 10*(1,0,1)/sqrt(2); zero seed potential (the projection is a no-op and the initial state must equal the reviewed C03 initial state byte for byte)",
+   "periodic-orszag-tang-v1": "exact Cartesian cell averages of (-sin(2*pi*y), sin(4*pi*x), 0)/sqrt(4*pi); seed A_z=(2*cos(2*pi*y)+cos(4*pi*x))/(4*pi)^(3/2) at the centroid",
+   "c03-field-advection-v1": "midpoint of the independent F02 cell-average interval (width <= 1e-7) on the initial cells; seed is the F02 potential at the centroid"
+  },
+  "c02_executable": {
+   "program": "m2c-alfven",
+   "source": "63e37d09949c5c2dc9911b7e813c93063db74adc",
+   "binary_sha256": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d"
+  },
+  "identity_requirement": "The C03 executable may differ from the C02 source only in example (driver) code, or must first reproduce the archived C02 regular fixed and rigid 8^3 and 16^3 projected-initial standing and travelling full periods with byte-identical native stdout",
+  "timestep": {
+   "rule": "dt = min(T/(c*N), old-stage CFL limit, T - t), the existing C03 driver clock",
+   "cap_per_axis": {
+    "periodic-blast-v1": 16,
+    "periodic-orszag-tang-v1": 96,
+    "c03-field-advection-v1": 64
+   },
+   "binding_cap_required": true,
+   "minimum_cfl_to_dt_margin": 1.25,
+   "margin_check": "every accepted step except a shorter final step uses the cap; every stage of the blast and vortex 32^3 staging runs has cfl/dt >= 1.25; otherwise stop and report before the 64^3 runs",
+   "reason": "with dt equal to the old-stage CFL limit the existing driver's vortex step was rejected at step 1 (predictor CFL exceeded) at 8^3, 16^3 and 32^3"
+  }
+ },
+ "fixtures": {
+  "periodic-blast-v1": {
+   "initial_conditions": "benchmarks/m2/c03/README.md (periodic-blast-v1)",
+   "end_time": 0.02,
+   "field_scale": 10.0,
+   "reference": "Athena++ HLLE donor-cell CT at 32^3, 64^3, 128^3 and 64^3 half CFL (benchmarks/m2/c03/reference_accuracy_v1.json)"
+  },
+  "periodic-orszag-tang-v1": {
+   "initial_conditions": "benchmarks/m2/c03/README.md (periodic-orszag-tang-v1)",
+   "end_time": 1.0,
+   "field_scale": "1/sqrt(4*pi)",
+   "reference": "Athena++ HLLD linear CT at 32^3, 64^3, 128^3 and 64^3 half CFL (benchmarks/m2/c03/reference_accuracy_v1.json)"
+  },
+  "c03-field-advection-v1": {
+   "initial_conditions": "F02 compact potentials (benchmarks/m2/advection/COMPACT_FIELDS.md): sphere and tube_z, A0=1e-3, zero imposed field, in uniform gas with the C01 values rho=p=1, gamma=5/3, moving with the F02 flow v=(1,1/2,-1/4)",
+   "fields": [
+    "sphere",
+    "tube_z"
+   ],
+   "end_time": 1.0,
+   "field_scale": 0.001,
+   "reference": "analytic translated cell averages from the independent F02 interval evaluator (benchmarks/m2/advection/compact_cell.py, reana/m2c_compact_mesh.py)",
+   "note": "the coupled field is weak (plasma beta at least about 2e4) but not passive; the analytic kinematic solution is the reference, as for the M1 coupled loop"
+  }
+ },
+ "limits": {
+  "every_stage": {
+   "applies_to": "every accepted predictor and corrector stage and the terminal state of every run",
+   "positivity": "density > 0 and pressure > 0",
+   "budget": 1e-10,
+   "normalized_mean_field": 1e-09,
+   "gcl": 1e-12,
+   "projection_residual": 1e-09,
+   "terminal_unit_volume": 1e-12,
+   "sources": [
+    "benchmarks/m2/alfven/review_initial.py (BUDGET_LIMIT, MEAN_LIMIT)",
+    "benchmarks/m2/c03/stitch_segments.py (GCL_LIMIT, PROJECTION_LIMIT)"
+   ]
+  },
+  "boost": {
+   "comparison": "base fixed run and its laboratory-frame joint boost at 16^3, matched by cell ID at t=0 and t=T after removing b*t; p'=p-M*b and E'=E-b.p+M|b|^2/2; volume-weighted L1 normalized by fixed nonzero scales: initial mean density, initial mean pressure, initial mean energy density, rho_mean*c_mean for momentum and the field scale for B",
+   "geometry": 2e-11,
+   "limits": {
+    "periodic-blast-v1": 1e-08,
+    "periodic-orszag-tang-v1": 1e-08,
+    "c03-field-advection-v1:sphere": 1e-08,
+    "c03-field-advection-v1:tube_z": 0.001
+   },
+   "tube_scope": "magnetic field only, as for the M1 coupled loop; gas differences are reported",
+   "sources": [
+    "benchmarks/m2/alfven/review_boost.py (BOOST_LIMIT, LOCAL_LIMIT)",
+    "docs/galaxy/MESH_3D_SPEC.md section 9 (wave/shock boost 1e-8, loop boost .001)"
+   ]
+  },
+  "accuracy": {
+   "periodic-blast-v1": {
+    "time": 0.02,
+    "candidate_n": 64,
+    "comparison_n": 16,
+    "ct_levels": [
+     32,
+     64,
+     128
+    ],
+    "rule": "Voronoi 64^3 to CT 128^3 absolute volume-weighted L1 on the common 16^3 grid <= (CT 64^3 to 128^3 spatial difference) + (CT 64^3 half-CFL difference), per field",
+    "field_limits": {
+     "Bcc1": 0.023906927211468646,
+     "Bcc2": 0.012106341145149711,
+     "Bcc3": 0.0239069272114685,
+     "Etot": 0.3495729102151999,
+     "dens": 0.006150874900240015,
+     "gas_energy": 0.23585985376798926,
+     "magnetic_energy": 0.3193144864870373,
+     "magnetic_vector": 0.03971490634482901,
+     "mom1": 0.024415277993365733,
+     "mom2": 0.0227414817327637,
+     "mom3": 0.024415277993365753,
+     "press": 0.1492879307927964
+    },
+    "magnetic_spectrum_limit": 0.02469374472286464,
+    "central_inversion_limits": {
+     "Bcc1": 0.023906927211474898,
+     "Bcc2": 0.012106341145149769,
+     "Bcc3": 0.02390692721147452,
+     "Etot": 0.34957291021523396,
+     "dens": 0.006150874900240619,
+     "gas_energy": 0.23585985376803323,
+     "magnetic_energy": 0.3193144864870687,
+     "magnetic_vector": 0.03971490634483837,
+     "mom1": 0.024415277993365934,
+     "mom2": 0.022741481732763774,
+     "mom3": 0.024415277993365958,
+     "press": 0.14928793079279767
+    },
+    "central_inversion_rule": "Voronoi central-inversion residual (odd momentum, even B) <= CT 128^3 inversion residual + the field limit, per field"
+   },
+   "periodic-orszag-tang-v1": {
+    "time": 1.0,
+    "candidate_n": 64,
+    "comparison_n": 16,
+    "ct_levels": [
+     32,
+     64,
+     128
+    ],
+    "rule": "Voronoi 64^3 to CT 128^3 absolute volume-weighted L1 on the common 16^3 grid <= (CT 64^3 to 128^3 spatial difference) + (CT 64^3 half-CFL difference), per field",
+    "field_limits": {
+     "Bcc1": 0.03228523196418396,
+     "Bcc2": 0.03224199433352685,
+     "Bcc3": 0.013500462013939993,
+     "Etot": 0.0180414319907839,
+     "dens": 0.012258099429967471,
+     "gas_energy": 0.01995100153159258,
+     "magnetic_energy": 0.009661286281459541,
+     "magnetic_vector": 0.05387457531279516,
+     "mom1": 0.014968906661992082,
+     "mom2": 0.016906394480023554,
+     "mom3": 0.007675575902956388,
+     "press": 0.014438357444550205
+    },
+    "magnetic_spectrum_limit": 0.0033339510934849597
+   },
+   "c03-field-advection-v1": {
+    "rule": "F02 ladder_trend on the 8^3, 16^3, 32^3 cell-average B L1 error intervals against the translated analytic field",
+    "sphere": "lower bound of log2(E8/E32)/2 >= 1.8",
+    "tube_z": "each finer upper error bound < the preceding lower bound",
+    "source": "benchmarks/m2/advection/compact_diagnostics.py (ladder_trend)"
+   }
+  },
+  "divergence": {
+   "measure": "volume-weighted RMS of r*div(B)/(|B|+1e-12*field_scale), r=(3V/(4*pi))^(1/3), limited-face operator from the native endpoint",
+   "limits": {
+    "periodic-orszag-tang-v1": 0.1,
+    "periodic-blast-v1": 0.1
+   },
+   "applies_to": "the 64^3 accuracy runs; all three operators are reported for every run",
+   "source": "docs/galaxy/MESH_3D_SPEC.md section 9 (vortex divergence .1); docs/M0_ENGINEERING_DECISIONS.md (dimensionless form)",
+   "blast_note": "the existing vortex value applied to the blast; no new number",
+   "advection": "reported only, as registered for F02"
+  },
+  "not_gated": [
+   "vortex symmetry (no registered reference residual)",
+   "blast and vortex resolution order (finite CT reference only)",
+   "advection divergence and level-set topology (reported, as for F02)"
+  ]
+ },
+ "matrix": [
+  {
+   "id": "blast-n16-fixed",
+   "fixture": "periodic-blast-v1",
+   "n": 16,
+   "motion": "fixed",
+   "role": "staging",
+   "end_time": 0.02,
+   "cap_count": 256,
+   "threads": 4,
+   "memory": "8G",
+   "estimated_steps": 256,
+   "estimated_wall_hours": 0.012,
+   "estimated_node_hours": 0.001
+  },
+  {
+   "id": "blast-n32-fixed",
+   "fixture": "periodic-blast-v1",
+   "n": 32,
+   "motion": "fixed",
+   "role": "staging",
+   "end_time": 0.02,
+   "cap_count": 512,
+   "threads": 4,
+   "memory": "16G",
+   "estimated_steps": 512,
+   "estimated_wall_hours": 0.225,
+   "estimated_node_hours": 0.019
+  },
+  {
+   "id": "blast-n64-fixed",
+   "fixture": "periodic-blast-v1",
+   "n": 64,
+   "motion": "fixed",
+   "role": "accuracy",
+   "end_time": 0.02,
+   "cap_count": 1024,
+   "threads": 8,
+   "memory": "32G",
+   "estimated_steps": 1024,
+   "estimated_wall_hours": 3.96,
+   "estimated_node_hours": 0.66
+  },
+  {
+   "id": "blast-n64-rigid",
+   "fixture": "periodic-blast-v1",
+   "n": 64,
+   "motion": "rigid",
+   "role": "accuracy",
+   "end_time": 0.02,
+   "cap_count": 1024,
+   "threads": 8,
+   "memory": "32G",
+   "estimated_steps": 1024,
+   "estimated_wall_hours": 3.96,
+   "estimated_node_hours": 0.66,
+   "frame": "rigid-mesh-rest-v1"
+  },
+  {
+   "id": "blast-n16-boost-b1",
+   "fixture": "periodic-blast-v1",
+   "n": 16,
+   "motion": "rigid",
+   "role": "boost",
+   "end_time": 0.02,
+   "cap_count": 256,
+   "threads": 4,
+   "memory": "8G",
+   "estimated_steps": 256,
+   "estimated_wall_hours": 0.071,
+   "estimated_node_hours": 0.006,
+   "boost": [
+    2,
+    -1,
+    0.5
+   ],
+   "frame": "laboratory"
+  },
+  {
+   "id": "blast-n16-boost-b2",
+   "fixture": "periodic-blast-v1",
+   "n": 16,
+   "motion": "rigid",
+   "role": "boost",
+   "end_time": 0.02,
+   "cap_count": 256,
+   "threads": 4,
+   "memory": "8G",
+   "estimated_steps": 256,
+   "estimated_wall_hours": 0.071,
+   "estimated_node_hours": 0.006,
+   "boost": [
+    10,
+    7,
+    -3
+   ],
+   "frame": "laboratory"
+  },
+  {
+   "id": "vortex-n16-fixed",
+   "fixture": "periodic-orszag-tang-v1",
+   "n": 16,
+   "motion": "fixed",
+   "role": "staging",
+   "end_time": 1.0,
+   "cap_count": 1536,
+   "threads": 4,
+   "memory": "8G",
+   "estimated_steps": 1536,
+   "estimated_wall_hours": 0.075,
+   "estimated_node_hours": 0.006
+  },
+  {
+   "id": "vortex-n32-fixed",
+   "fixture": "periodic-orszag-tang-v1",
+   "n": 32,
+   "motion": "fixed",
+   "role": "staging",
+   "end_time": 1.0,
+   "cap_count": 3072,
+   "threads": 4,
+   "memory": "16G",
+   "estimated_steps": 3072,
+   "estimated_wall_hours": 1.349,
+   "estimated_node_hours": 0.112
+  },
+  {
+   "id": "vortex-n64-fixed",
+   "fixture": "periodic-orszag-tang-v1",
+   "n": 64,
+   "motion": "fixed",
+   "role": "accuracy",
+   "end_time": 1.0,
+   "cap_count": 6144,
+   "threads": 8,
+   "memory": "32G",
+   "estimated_steps": 6144,
+   "estimated_wall_hours": 23.762,
+   "estimated_node_hours": 3.96
+  },
+  {
+   "id": "vortex-n64-rigid",
+   "fixture": "periodic-orszag-tang-v1",
+   "n": 64,
+   "motion": "rigid",
+   "role": "accuracy",
+   "end_time": 1.0,
+   "cap_count": 6144,
+   "threads": 8,
+   "memory": "32G",
+   "estimated_steps": 6144,
+   "estimated_wall_hours": 23.762,
+   "estimated_node_hours": 3.96,
+   "frame": "rigid-mesh-rest-v1"
+  },
+  {
+   "id": "vortex-n16-boost-b1",
+   "fixture": "periodic-orszag-tang-v1",
+   "n": 16,
+   "motion": "rigid",
+   "role": "boost",
+   "end_time": 1.0,
+   "cap_count": 1536,
+   "threads": 4,
+   "memory": "8G",
+   "estimated_steps": 1536,
+   "estimated_wall_hours": 0.427,
+   "estimated_node_hours": 0.036,
+   "boost": [
+    2,
+    -1,
+    0.5
+   ],
+   "frame": "laboratory"
+  },
+  {
+   "id": "vortex-n16-boost-b2",
+   "fixture": "periodic-orszag-tang-v1",
+   "n": 16,
+   "motion": "rigid",
+   "role": "boost",
+   "end_time": 1.0,
+   "cap_count": 1536,
+   "threads": 4,
+   "memory": "8G",
+   "estimated_steps": 1536,
+   "estimated_wall_hours": 0.427,
+   "estimated_node_hours": 0.036,
+   "boost": [
+    10,
+    7,
+    -3
+   ],
+   "frame": "laboratory"
+  },
+  {
+   "id": "advection-sphere-n8-fixed",
+   "fixture": "c03-field-advection-v1",
+   "n": 8,
+   "motion": "fixed",
+   "role": "ladder",
+   "end_time": 1.0,
+   "cap_count": 512,
+   "threads": 4,
+   "memory": "8G",
+   "estimated_steps": 512,
+   "estimated_wall_hours": 0.003,
+   "estimated_node_hours": 0.0,
+   "field": "sphere"
+  },
+  {
+   "id": "advection-sphere-n16-fixed",
+   "fixture": "c03-field-advection-v1",
+   "n": 16,
+   "motion": "fixed",
+   "role": "ladder",
+   "end_time": 1.0,
+   "cap_count": 1024,
+   "threads": 4,
+   "memory": "8G",
+   "estimated_steps": 1024,
+   "estimated_wall_hours": 0.05,
+   "estimated_node_hours": 0.004,
+   "field": "sphere"
+  },
+  {
+   "id": "advection-sphere-n32-fixed",
+   "fixture": "c03-field-advection-v1",
+   "n": 32,
+   "motion": "fixed",
+   "role": "ladder",
+   "end_time": 1.0,
+   "cap_count": 2048,
+   "threads": 4,
+   "memory": "16G",
+   "estimated_steps": 2048,
+   "estimated_wall_hours": 0.899,
+   "estimated_node_hours": 0.075,
+   "field": "sphere"
+  },
+  {
+   "id": "advection-sphere-n8-rigid",
+   "fixture": "c03-field-advection-v1",
+   "n": 8,
+   "motion": "rigid",
+   "role": "ladder",
+   "end_time": 1.0,
+   "cap_count": 512,
+   "threads": 4,
+   "memory": "8G",
+   "estimated_steps": 512,
+   "estimated_wall_hours": 0.003,
+   "estimated_node_hours": 0.0,
+   "field": "sphere",
+   "frame": "rigid-mesh-rest-v1"
+  },
+  {
+   "id": "advection-sphere-n16-rigid",
+   "fixture": "c03-field-advection-v1",
+   "n": 16,
+   "motion": "rigid",
+   "role": "ladder",
+   "end_time": 1.0,
+   "cap_count": 1024,
+   "threads": 4,
+   "memory": "8G",
+   "estimated_steps": 1024,
+   "estimated_wall_hours": 0.05,
+   "estimated_node_hours": 0.004,
+   "field": "sphere",
+   "frame": "rigid-mesh-rest-v1"
+  },
+  {
+   "id": "advection-sphere-n32-rigid",
+   "fixture": "c03-field-advection-v1",
+   "n": 32,
+   "motion": "rigid",
+   "role": "ladder",
+   "end_time": 1.0,
+   "cap_count": 2048,
+   "threads": 4,
+   "memory": "16G",
+   "estimated_steps": 2048,
+   "estimated_wall_hours": 0.899,
+   "estimated_node_hours": 0.075,
+   "field": "sphere",
+   "frame": "rigid-mesh-rest-v1"
+  },
+  {
+   "id": "advection-sphere-n16-boost-b1",
+   "fixture": "c03-field-advection-v1",
+   "n": 16,
+   "motion": "rigid",
+   "role": "boost",
+   "end_time": 1.0,
+   "cap_count": 1024,
+   "threads": 4,
+   "memory": "8G",
+   "estimated_steps": 1024,
+   "estimated_wall_hours": 0.284,
+   "estimated_node_hours": 0.024,
+   "field": "sphere",
+   "boost": [
+    2,
+    -1,
+    0.5
+   ],
+   "frame": "laboratory"
+  },
+  {
+   "id": "advection-sphere-n16-boost-b2",
+   "fixture": "c03-field-advection-v1",
+   "n": 16,
+   "motion": "rigid",
+   "role": "boost",
+   "end_time": 1.0,
+   "cap_count": 1024,
+   "threads": 4,
+   "memory": "8G",
+   "estimated_steps": 1024,
+   "estimated_wall_hours": 0.284,
+   "estimated_node_hours": 0.024,
+   "field": "sphere",
+   "boost": [
+    10,
+    7,
+    -3
+   ],
+   "frame": "laboratory"
+  },
+  {
+   "id": "advection-tube_z-n8-fixed",
+   "fixture": "c03-field-advection-v1",
+   "n": 8,
+   "motion": "fixed",
+   "role": "ladder",
+   "end_time": 1.0,
+   "cap_count": 512,
+   "threads": 4,
+   "memory": "8G",
+   "estimated_steps": 512,
+   "estimated_wall_hours": 0.003,
+   "estimated_node_hours": 0.0,
+   "field": "tube_z"
+  },
+  {
+   "id": "advection-tube_z-n16-fixed",
+   "fixture": "c03-field-advection-v1",
+   "n": 16,
+   "motion": "fixed",
+   "role": "ladder",
+   "end_time": 1.0,
+   "cap_count": 1024,
+   "threads": 4,
+   "memory": "8G",
+   "estimated_steps": 1024,
+   "estimated_wall_hours": 0.05,
+   "estimated_node_hours": 0.004,
+   "field": "tube_z"
+  },
+  {
+   "id": "advection-tube_z-n32-fixed",
+   "fixture": "c03-field-advection-v1",
+   "n": 32,
+   "motion": "fixed",
+   "role": "ladder",
+   "end_time": 1.0,
+   "cap_count": 2048,
+   "threads": 4,
+   "memory": "16G",
+   "estimated_steps": 2048,
+   "estimated_wall_hours": 0.899,
+   "estimated_node_hours": 0.075,
+   "field": "tube_z"
+  },
+  {
+   "id": "advection-tube_z-n8-rigid",
+   "fixture": "c03-field-advection-v1",
+   "n": 8,
+   "motion": "rigid",
+   "role": "ladder",
+   "end_time": 1.0,
+   "cap_count": 512,
+   "threads": 4,
+   "memory": "8G",
+   "estimated_steps": 512,
+   "estimated_wall_hours": 0.003,
+   "estimated_node_hours": 0.0,
+   "field": "tube_z",
+   "frame": "rigid-mesh-rest-v1"
+  },
+  {
+   "id": "advection-tube_z-n16-rigid",
+   "fixture": "c03-field-advection-v1",
+   "n": 16,
+   "motion": "rigid",
+   "role": "ladder",
+   "end_time": 1.0,
+   "cap_count": 1024,
+   "threads": 4,
+   "memory": "8G",
+   "estimated_steps": 1024,
+   "estimated_wall_hours": 0.05,
+   "estimated_node_hours": 0.004,
+   "field": "tube_z",
+   "frame": "rigid-mesh-rest-v1"
+  },
+  {
+   "id": "advection-tube_z-n32-rigid",
+   "fixture": "c03-field-advection-v1",
+   "n": 32,
+   "motion": "rigid",
+   "role": "ladder",
+   "end_time": 1.0,
+   "cap_count": 2048,
+   "threads": 4,
+   "memory": "16G",
+   "estimated_steps": 2048,
+   "estimated_wall_hours": 0.899,
+   "estimated_node_hours": 0.075,
+   "field": "tube_z",
+   "frame": "rigid-mesh-rest-v1"
+  },
+  {
+   "id": "advection-tube_z-n16-boost-b1",
+   "fixture": "c03-field-advection-v1",
+   "n": 16,
+   "motion": "rigid",
+   "role": "boost",
+   "end_time": 1.0,
+   "cap_count": 1024,
+   "threads": 4,
+   "memory": "8G",
+   "estimated_steps": 1024,
+   "estimated_wall_hours": 0.284,
+   "estimated_node_hours": 0.024,
+   "field": "tube_z",
+   "boost": [
+    2,
+    -1,
+    0.5
+   ],
+   "frame": "laboratory"
+  },
+  {
+   "id": "advection-tube_z-n16-boost-b2",
+   "fixture": "c03-field-advection-v1",
+   "n": 16,
+   "motion": "rigid",
+   "role": "boost",
+   "end_time": 1.0,
+   "cap_count": 1024,
+   "threads": 4,
+   "memory": "8G",
+   "estimated_steps": 1024,
+   "estimated_wall_hours": 0.284,
+   "estimated_node_hours": 0.024,
+   "field": "tube_z",
+   "boost": [
+    10,
+    7,
+    -3
+   ],
+   "frame": "laboratory"
+  }
+ ],
+ "totals": {
+  "all_runs": {
+   "count": 28,
+   "wall_hours": 63.04,
+   "node_hours": 9.87
+  },
+  "gate_runs": {
+   "count": 24,
+   "wall_hours": 61.38,
+   "node_hours": 9.74
+  },
+  "longest_run_hours": 23.762,
+  "cores_per_node": 48,
+  "note": "estimates exclude reviewers and reducers; node-hours = wall hours x threads / 48"
+ },
+ "calibration": "tests/reference/m2c_c03_initial/c03-cost-calibration-20261208/calibration.json",
+ "reference_accuracy": {
+  "path": "benchmarks/m2/c03/reference_accuracy_v1.json",
+  "sha256": "4639fffc682d0820a60d9fdf04ac27a49d1907129b0552ae79d9d6dcba2ac7f5"
+ },
+ "not_claimed": [
+  "AREPO or Springel-Mayer-Pakmor equivalence, or reproduction of the paper's figures and resolutions",
+  "machine-precision magnetic divergence",
+  "jittered, deforming, topology-changing or state-dependent meshes",
+  "Galilean invariance beyond the two registered boosts at 16^3",
+  "convergence order for the blast or vortex",
+  "strict C02, strict F01 or B01 beyond its scoped pairs",
+  "MPI, local timesteps or nonperiodic boundaries"
+ ]
+}

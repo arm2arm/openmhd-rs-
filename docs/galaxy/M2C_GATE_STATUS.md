@@ -38,7 +38,7 @@ The close changes no threshold or gate definition.
 | F01 | Scoped qualification (1 December 2026), unchanged | `openmhd-f01-periodic-kinematic-low-dissipation-v1` | Strict F01 gate; the four Cartesian strict divergence verdicts stay failed |
 | F02 | Scoped qualification, unchanged | `openmhd-f02-periodic-kinematic-characteristic-v1` | — |
 | C01 | Passed (scoped C01 suite), unchanged | Six smooth trajectories, the 319-interval topology trajectory and six oblique permutations | — |
-| C03 | Carried forward | Initial conditions, constrained-transport references and native controls exist | Frozen blast and vortex limits and the gate itself |
+| C03 | Carried forward; limits frozen before execution (8 December 2026) | Scope `openmhd-c03-regular-fixed-rigid-projected-initial-v1` within the scoped C02: regular fixed and rigid meshes, `compact-cell-averages-projected-initial-v1`. Initial conditions, constrained-transport references and native controls exist. [Frozen limits and run plan](../../benchmarks/m2/c03/FREEZE.md) | The gate itself: driver wiring and the frozen campaign, which awaits the owner's approval |
 | Stage packets | Carried forward | S-ORDER temporal orders measured at $4^3$ and $6^3$ | Everything listed under [Carried forward](#carried-forward) |
 
 ## Gate table
@@ -54,7 +54,7 @@ The close changes no threshold or gate definition.
 | C01 | Gas budgets and uniform-state drift ≤1e-10; exact per-face antisymmetry | Passed (scoped C01 suite) | Six smooth trajectories, the 319-interval topology trajectory and six oblique permutations passed; maximum uniform-state drift 2.97e-15 | [C01 qualification](../../tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-uniform-qualification.json) · [Stage review](M2C_C01_STAGE_REVIEW.md#scoped-c01-qualification) |
 | C02 | Finest-three B L1 order ≥1.8; finest B error / 0.1 ≤ 0.02; budgets ≤1e-10; positive states. Two waves × regular/jitter × fixed/rigid/deforming at N=8–64 | Scoped qualification `openmhd-c02-regular-fixed-rigid-projected-initial-v1` (owner decision, 8 Dec 2026); strict gate open | The four regular fixed and rigid families pass with `compact-cell-averages-projected-initial-v1` ($64^3$ errors 0.169–1.423%, orders 2.61–2.91). The jittered fixed families passed only with `compact-cell-averages-residual-correction-v1`. With projected-initial they were reviewed through $32^3$ (standing 1.989%, travelling 10.32%). The jittered rigid $64^3$ periods and all deforming families have no verdict | [C02 matrix](#c02-family-matrix) |
 | B01 | Smooth boost differences ≤1e-8 (amplitude and fixed-state normalization); mean field ≤1e-9; budgets ≤1e-10 | Scoped to the fixed and rigid pairs (owner decision, 8 Dec 2026); deforming windows and other fixtures open | All 16 fixed and rigid 8³ wave pairs passed, the largest difference 3.51e-13. The deforming 8³ pairs passed standing windows 1–31 and travelling windows 1–32 of 128 (largest 2.62e-12). Their chains were stopped on 8 December 2026. Other B01 fixtures not started | [Fixed and rigid pairs](../../benchmarks/m2/alfven/README.md#joint-fluid-and-mesh-boosts) · [Windows 1–15](../../tests/reference/m2c_oblique_wave/c02-b01-rounded-window15-20261207/window15-and-continuation.json) · [Windows 16–32](../../tests/reference/m2c_oblique_wave/m2c-scoped-close-20261208/b01-deforming-windows.json) |
-| C03 | Benchmark-specific limits frozen before execution; positivity, budget, boost and GCL gates apply | **Carried forward (not started as a gate)** | Initial conditions, independent constrained-transport references and native controls exist. The gate depends on C02 and B01, and its limits are not yet frozen | [C03 preparation](../../benchmarks/m2/c03/README.md) |
+| C03 | Benchmark-specific limits frozen before execution; positivity, budget, boost and GCL gates apply | **Limits frozen (8 Dec 2026); not executed** | On 8 December 2026 the owner scoped C03 to the scoped C02 (fixed or rigid meshes, projected-initial-v1, no state-dependent or deforming motion). The limits were frozen from the existing reference-uncertainty studies and reviewers; none is new. No C03 run has started | [Frozen limits and run plan](../../benchmarks/m2/c03/FREEZE.md) · [C03 preparation](../../benchmarks/m2/c03/README.md) |
 | S-ORDER | Temporal order ≥1.8 above spatial and solve floors on nonrigid meshes; physical B spatial order ≥1.8 | Partly measured; carried forward | All 24 fitted predictor and final temporal orders exceeded 1.8 at fixed 4³ and 6³. The labelled old-endpoint comparison and branch-history review are open | [Temporal reference](M2C_TEMPORAL_REFERENCE.md#measured-temporal-convergence) |
 | Shared-face cell-average curl | Moving-MHD qualification of the named curl, including strict three-operator divergence decrease | Open; carried forward | 16³–64³ orders 2.084 and 2.056; cell least-squares and arithmetic-face divergence increased on the first refinement | [Shared-face validation](M2C_SHARED_FACE_VALIDATION.md#finer-grid-diagnostic) |
 | Advective gauge and mean field on moving cells | Mean ≤1e-9 B scale | Open; carried forward | Constant gauge and harmonic mean passed on 768 jittered rigid stages (largest drift 2.32e-15); deforming flows and nonconstant gauge transport not yet validated | [Gauge audit](../../tests/reference/m2c_oblique_wave/c02-rigid-standing-gauge-audit-20261206/verification.json) |
@@ -179,9 +179,11 @@ their thresholds.
    research coarse space or a curl with an exact discrete gradient, which
    would change the method. The owner closed this item with the study.
    [Study](../../tests/reference/m2c_oblique_wave/c02-screen-preconditioner-study-20261208/study.json)
-5. **C03.** Freeze the blast and vortex limits from the existing
-   reference-uncertainty studies before execution. The gate depends on C02
-   and B01.
+5. **C03.** On 8 December 2026 the owner scoped C03 to the scoped C02. Its
+   limits and run plan were frozen before execution
+   ([freeze](../../benchmarks/m2/c03/FREEZE.md)). The C03 driver must be wired to the frozen
+   configuration before the campaign. The two $64^3$ vortex runs need about
+   one day each and await the owner's approval.
 6. **Stage packets.**
    - S-ORDER's labelled endpoint comparison.
    - S-PARTITION.

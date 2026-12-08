@@ -1432,3 +1432,33 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 >    - Do not merge.
 >
 > Report when the PR is green and clean. The 32³ travelling result goes in when its review finishes; I will send it to you tonight, or you can add it if it lands while you are still working.
+
+**09:36:50 · Orca (owner decision relayed to Claude Code; time recorded when filed)**
+
+> The scoped M2c close is in PR #85 (branch arm2arm/m2c-scoped-close, checks green, waiting for the owner's merge decision). It defines the C02 scope that C03 builds on: openmhd-c02-regular-fixed-rigid-projected-initial-v1. Base your C03 PR on main. If #85 merges first, rebase onto main; if not, say so in the PR (both touch the gate page). Do not merge anything.
+>
+> Newton run folders are under /lnnew26/arm2arm/ (jobs run as user arm2arm, partition pilot, nodes nnew001–002, sacct disabled). Existing M2c runs live in /lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/.
+>
+> The owner decided on 2026-12-08 that C03, the final M2 gate, runs **within the scoped C02**:
+> - fixed or rigidly moving meshes;
+> - the projected-initial-v1 configuration;
+> - no state-dependent motion and no deforming meshes.
+>
+> The gate is 3D field advection, MHD blast and Orszag–Tang vortex, with quantitative conservation and uniform-boost tests, compared with the Springel–Mayer–Pakmor reference (issue #9).
+>
+> Step 1 (now): **freeze C03 before execution**, in one PR to main.
+> - Register the benchmark-specific limits from the existing reference-uncertainty studies, before any C03 run: positivity, budgets, boost, GCL, and per-benchmark error limits.
+> - Use the initial conditions, independent constrained-transport references and native controls that already exist.
+> - State the scope explicitly (fixed/rigid, projected-initial-v1) and what C03 will **not** claim.
+> - Write a run plan. For each benchmark and resolution give the expected cost on Newton (node-hours and wall time, 2 nodes in partition pilot) and say whether it fits in hours or needs days. Prefer the cheapest set that can meet the gate.
+> - Do not change any existing threshold.
+>
+> Step 2: **stop and report.** The owner wants to approve any multi-day cluster runs before they start. You may run short calibrations or smoke tests (under about 2 hours each) to estimate cost. Do not launch the full C03 campaign until I pass on the owner's approval.
+>
+> Rules:
+> - Don't touch GitHub issues.
+> - Don't merge.
+> - Don't touch the C1 cosmology jobs.
+> - Newton access: [access command redacted], then `ssh nnewl2`.
+>
+> You own the pull request you open until it is ready to merge: watch its checks and reviews, fix what fails or is asked, then report with the PR link, the frozen limits, and the costed run plan (node-hours and wall time per benchmark and resolution).
