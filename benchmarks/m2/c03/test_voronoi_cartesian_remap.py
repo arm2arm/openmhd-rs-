@@ -16,7 +16,7 @@ import numpy as np
 
 from evolution_inputs import sha
 from review_evolution import RawLines
-from voronoi_cartesian_remap import CellState, overlaps, project, unpack_snapshot
+from voronoi_cartesian_remap import CellState, c03_origin, laboratory_state, overlaps, project, unpack_snapshot
 
 
 class VoronoiRemapTests(unittest.TestCase):
@@ -88,6 +88,56 @@ class VoronoiRemapTests(unittest.TestCase):
         np.testing.assert_array_equal(separable, reference)
         self.assertEqual(measured, expected)
         self.assertTrue(measured["exact_source_and_target_volume"])
+
+    def test_rest_frame_endpoint_is_translated_and_boosted_exactly(self):
+        original, cells = {}, {}
+        for counter, index in enumerate(product(range(2), repeat=3)):
+            owner = f"{303:016x}{counter:016x}"
+            point = tuple(Fraction(2 * i + 1, 4) for i in index)
+            original[owner] = point
+            q = (.125 * (1 + index[0]), .125 * (index[1] - .5), 0., .0625, .125 * (3 + index[2]))
+            cells[owner] = CellState(point, (0, 0, 0), .125, q, 1. + index[0], (.25, 0., -.5))
+        velocity = (.5, -.25, .125)
+        # t = 2 translates by (1, -1/2, 1/4): whole bins of the 4^3 target,
+        # so each source cell fills eight target cells of its own.
+        for polygons in (False, True):
+            with patch("voronoi_cartesian_remap.cartesian_overlap_tables",
+                       **({"return_value": None} if polygons else {"wraps": __import__(
+                           "voronoi_cartesian_remap").cartesian_overlap_tables})):
+                grid, report = project(cells, original, 2, 4, frame_velocity=velocity, time=2.)
+            self.assertEqual(report["frame_translation"], ["1", "-1/2", "1/4"])
+            self.assertEqual(report["normalized_conserved_error"], [0.] * 5)
+            for owner, cell in cells.items():
+                x, y, z = (int(4 * (c + d - Fraction(1, 4))) % 4 for c, d in
+                           zip(cell.point, map(Fraction, ("1", "-1/2", "1/4"))))
+                expected = 8 * np.asarray(laboratory_state(cell.conserved, velocity))
+                np.testing.assert_allclose(grid[x, y, z, :5], expected, rtol=0, atol=1e-15)
+                self.assertEqual(grid[x, y, z, 5], cell.pressure)
+        mass, momentum, energy = 2., (1., -2., .5), 7.
+        moved = laboratory_state((mass, *momentum, energy), velocity)
+        self.assertEqual(moved[:4], (2., 2., -2.5, .75))
+        self.assertEqual(moved[4], energy + .5 - (-.5) + .0625 + .5 * mass * (.25 + .0625 + .015625))
+
+    def test_reads_projected_rest_frame_origin_and_rejects_boosted_meshes(self):
+        def word(value):
+            return struct.pack(">d", value).hex().encode()
+
+        def export(motion, velocity, shift, label=b"-"):
+            rows = [b" ".join((b"openmhd-c03-projected-initial-v1", b"periodic-blast-v1", b"1", b"2",
+                               motion, b"1", label)),
+                    b"MODEL " + b" ".join(word(v) for v in (5 / 3, .02, 10., 1., 0., 1.)),
+                    b"FRAME " + b" ".join(word(v) for v in (*velocity, *shift)),
+                    b"CELL " + f"{303:016x}{0:016x}".encode() + b" " + b" ".join(word(.5) for _ in range(18)),
+                    b"END 1"]
+            return b"\n".join(rows) + b"\n"
+
+        points, fixture, velocity = c03_origin(export(b"rigid-rest", (.5, -.25, .125), (-.5, .25, -.125)), 1)
+        self.assertEqual((fixture, velocity), ("periodic-blast-v1", (.5, -.25, .125)))
+        self.assertEqual(list(points.values()), [(Fraction(1, 2),) * 3])
+        with self.assertRaisesRegex(ValueError, "same C03 projected initial mesh"):
+            c03_origin(export(b"boost-b1", (2., -1., .5), (2., -1., .5)), 1)
+        with self.assertRaisesRegex(ValueError, "registered rest frame"):
+            c03_origin(export(b"rigid-rest", (.5, -.25, .125), (.5, -.25, .125)), 1)
 
     def test_rejects_mismatched_native_volume_before_projecting_material(self):
         point = (Fraction(1, 2),) * 3

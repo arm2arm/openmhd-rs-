@@ -1462,3 +1462,33 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > - Newton access: [access command redacted], then `ssh nnewl2`.
 >
 > You own the pull request you open until it is ready to merge: watch its checks and reviews, fix what fails or is asked, then report with the PR link, the frozen limits, and the costed run plan (node-hours and wall time per benchmark and resolution).
+
+**12:43:00 · Orca (owner approval relayed to Claude Code; time recorded when filed)**
+
+> The owner approved C03 on 8 December 2026. PR #86 (the freeze) is merged into main at 8062f9e1. Run the campaign exactly as frozen in benchmarks/m2/c03/FREEZE.md:
+> - Full plan, Phases 0, 1 and 2: 28 runs, about 9.9 node-hours and 25 h wall.
+> - Vortex cap c = 96. The blast reuses the M1 divergence limit of 0.1. Field advection uses the F02 sphere and tube_z in uniform gas with rho = p = 1 and the F02 flow.
+> - Follow the stop rules:
+>   - A failed physical check stops the runs that depend on it.
+>   - A staging margin below 1.25 stops everything before Phase 2.
+>   - No rerun with changed limits.
+>   - Accuracy and boost failures are reported as failures.
+> - Phase 2 may start without asking again if Phase 1 passes its stop rules. Anything beyond the frozen plan needs my OK first: extra runs, longer runs, or more than about 12 node-hours in total.
+>
+> Steps:
+> 1. Phase 0:
+>    - Wire the driver.
+>    - Get an independent source review.
+>    - Build on Newton and run fmt, strict Clippy and the identity check (byte-identical C02 8³/16³ periods).
+>    - Run the 8³ controls.
+>    - Open the driver code as a PR to main.
+> 2. Phase 1: launch on Newton. When it finishes, report briefly to me: the staging margins, positivity, and whether Phase 2 is going.
+> 3. Phase 2: launch it if Phase 1 passed. Use self-chaining checkpointed segments for the vortex. Report when Phase 2 starts and when it ends.
+> 4. At the end, write the comparison report against the Athena++ CT references and Springel–Mayer–Pakmor. It lists each gate's verdict against the frozen limits, with evidence archived as in the C02 records. Put it in a PR to main.
+>
+> Newton:
+> - Submit every job as user arm2arm, not root: `sudo -u arm2arm sbatch ...` or `su - arm2arm -c '...'`. The calibration jobs went in as root. Check with squeue that the owner is arm2arm.
+> - Access path: [access command redacted], then `ssh nnewl2`. Partition pilot, nodes nnew001–002.
+> - Do not touch the held B01 or C1 jobs, or any C1 work.
+>
+> Rules: don't touch GitHub issues and don't merge. You own each PR you open until it is ready to merge: watch its checks and reviews, fix what fails or is asked, then report.
