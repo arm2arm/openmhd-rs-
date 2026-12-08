@@ -4368,6 +4368,17 @@ re-tessellation. New unit tests compare each path with the previous
 implementation.
 [Local timings and hashes](../../../tests/reference/m2c_oblique_wave/c02-event-path-speed-20261208/local-8cubed.json)
 
+Newton repeated the comparison with both sources built by the same Linux
+toolchain (jobs 1485–1494). The build job also ran `cargo fmt`, clippy
+and the 285 moving-mesh release tests. On four cores the resolved-limiter
+step took 462.6 s before and 96.1 s after, for both waves. B01 window 1
+took 1,170.9 s and 1,169.3 s before and 626.7 s and 626.6 s after. All
+four outputs agree line for line apart from the one `EVENT_CHECKPOINT`
+line per window. The checkpoint files have the same length and differ in
+95 and 96 of 82,500 bytes. The comparison counts these bytes but does
+not decode them.
+[Newton comparison](../../../tests/reference/m2c_oblique_wave/c02-event-path-speed-20261208/newton-comparison.json)
+
 ### Parallel shared-face experiment
 
 The indexed tessellator stages matched owner polygons in bounded batches.
