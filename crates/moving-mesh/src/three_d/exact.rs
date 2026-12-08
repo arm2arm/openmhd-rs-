@@ -486,10 +486,15 @@ pub(crate) fn dot(a: &[D; 3], b: &[D; 3]) -> Result<D> {
 }
 
 pub(crate) fn det(rows: &[[D; 3]; 3]) -> Result<D> {
+    det_of(rows.each_ref().map(|row| row.each_ref()))
+}
+
+/// The same first-row cofactor expansion as `det`, over borrowed entries.
+pub(crate) fn det_of(rows: [[&D; 3]; 3]) -> Result<D> {
     let minor = |a: usize, b: usize| {
         rows[1][a]
-            .mul(&rows[2][b])?
-            .sub(&rows[1][b].mul(&rows[2][a])?)
+            .mul(rows[2][b])?
+            .sub(&rows[1][b].mul(rows[2][a])?)
     };
     rows[0][0]
         .mul(&minor(1, 2)?)?
