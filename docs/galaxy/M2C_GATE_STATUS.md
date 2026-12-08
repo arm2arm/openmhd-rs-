@@ -52,6 +52,8 @@ one executable at $N=8,16,32,64$.
 | Travelling | regular | fixed | original compact | 2.254% | 2.243 | Fail (retained) | [Ladder](../../tests/reference/m2c_oblique_wave/c02-fixed-travelling-four-resolutions-20261203/verification.json) |
 | Standing | regular | fixed | `compact-cell-averages-residual-correction-v1` | 2.102% | 1.560 | Fail (retained) | [Ladder](../../tests/reference/m2c_oblique_wave/c02-residual-correction-20261203/regular-fixed-standing-ladder/verification.json) |
 | Standing | regular | fixed | `compact-cell-averages-mesh-scaled-residual-v1` | 0.2318% | 3.098 | Pass | [Ladder](../../tests/reference/m2c_oblique_wave/c02-slurm-regular-standing-ladder-20261205/verification.json) |
+| Standing | regular | fixed | `compact-cell-averages-projected-initial-v1` | 0.1691% | 2.907 | Pass | [Ladders](../../tests/reference/m2c_oblique_wave/c02-regular-fixed-projected-20261208/verification.json) |
+| Travelling | regular | fixed | `compact-cell-averages-projected-initial-v1` | 0.9909% | 2.702 | Pass | [Ladders](../../tests/reference/m2c_oblique_wave/c02-regular-fixed-projected-20261208/verification.json) |
 | Standing | regular | rigid | `compact-cell-averages-projected-initial-v1` | 0.748% | 2.738 | Pass | [Ladders](../../tests/reference/m2c_oblique_wave/c02-regular-rigid-full-period-ladders-20261206/verification.json) |
 | Travelling | regular | rigid | `compact-cell-averages-projected-initial-v1` | 1.423% | 2.613 | Pass | [Ladders](../../tests/reference/m2c_oblique_wave/c02-regular-rigid-full-period-ladders-20261206/verification.json) |
 | Standing | jitter | fixed | `compact-cell-averages-residual-correction-v1` | 1.164% | 2.465 | Pass | [Ladders](../../tests/reference/m2c_oblique_wave/c02-fixed-jitter64-period-recovery-20261206/common-binary-ladders.json) |
@@ -64,8 +66,9 @@ one executable at $N=8,16,32,64$.
 The residual-correction profile fails the regular fixed standing family, so it
 cannot qualify C02 alone. The mesh-scaled profile has one passing family. The
 projected-initial profile uses the mesh-scaled evolution with a projected
-initial field. It has two passing families and no recorded ladder failure. It
-has not yet been run on the four fixed families at all four resolutions.
+initial field. It passes the two regular rigid families and, since 8 December
+2026, the two regular fixed families. No ladder with it has failed. The
+jittered fixed families are being rerun with it.
 
 ## Jobs running on 7 December 2026
 
@@ -90,9 +93,10 @@ cap and thresholds are unchanged.
    as the single C02 configuration. The regular and jittered fixed families
    must be rerun with it at 8³–64³. The regular fixed families use the exact
    Fourier projection and do not depend on the preconditioner. They were
-   launched on Newton on 8 December 2026 (jobs 1436–1453) with the
-   executable of the passing regular rigid ladders. Item 4 found no
-   resolution-independent preconditioner. The jittered fixed families
+   run on Newton on 8 December 2026 (jobs 1436–1453) with the executable of
+   the passing regular rigid ladders, and both passed: 64³ errors 0.169%
+   standing and 0.991% travelling, finest-three orders 2.91 and 2.70. Item 4
+   found no resolution-independent preconditioner. The jittered fixed families
    therefore use the averaged-screen executable of the jittered rigid
    ladders. They were launched on 8 December 2026: 8³ and 16³ as single
    periods (jobs 1458–1465), and 32³ and 64³ as checkpointed chains on 16

@@ -1942,6 +1942,18 @@ projected-initial rest-frame executable.
 
 ![Standing and travelling Alfvén-wave magnetic error on regular rigid meshes](../../../docs/images/m2c_moving/regular-rigid-full-period-ladders.png)
 
+The owner made `compact-cell-averages-projected-initial-v1` the single C02
+configuration on 7 December 2026. The regular fixed families were then
+rerun with it at all four resolutions, on the same qualified executable
+(source `63e37d09`, binary `8c2813ee`). Each case ran one uninterrupted
+full period (jobs 1436–1450, even numbers), followed by an independent
+replay review (the next odd job) and a ladder fit (1452 standing, 1453
+travelling). Both ladders passed. The finest-three orders were 2.907
+(standing) and 2.702 (travelling) against the 1.8 minimum. The $64^3$
+magnetic errors were 0.169% and 0.991% against the 2% limit. The $64^3$
+periods took 14,257 s and 13,413 s.
+[Reviews, ladder fits and the archived case records](../../../tests/reference/m2c_oblique_wave/c02-regular-fixed-projected-20261208/verification.json)
+
 The fixed standing wave on the same $32^3$ catalog also passed its physical
 review at cap $T/1024$. Magnetic errors at $T/512$ and $T/1024$ were
 3.76723% and 3.76740% of the wave amplitude, respectively. Both runs used
