@@ -111,7 +111,11 @@ cap and thresholds are unchanged.
    start-root cofactor and stores short dyadics inline. One deforming $8^3$
    step gives byte-identical output in about one fifth of the time
    ([local evidence](../../tests/reference/m2c_oblique_wave/c02-event-path-speed-20261208/local-8cubed.json)).
-   A Newton comparison of B01 window 1 on both waves is running.
+   A Newton comparison of B01 window 1 on both waves is running. The second
+   part reuses exact hull predicates during re-tessellation. B01 window 1
+   then takes about 147 s on four threads, down from 359 s, with identical
+   output apart from the checkpoint line
+   ([local evidence](../../tests/reference/m2c_oblique_wave/c02-event-path-speed-20261208/local-8cubed-hull.json)).
 4. **Projection cost.** The screened projection takes 92–94% of each jittered
    64³ step, and its iteration count roughly doubles per grid halving (about 850
    per solve at 32³, 1,603 at 64³). Three cheaper preconditioner trials missed

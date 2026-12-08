@@ -4368,6 +4368,37 @@ re-tessellation. New unit tests compare each path with the previous
 implementation.
 [Local timings and hashes](../../../tests/reference/m2c_oblique_wave/c02-event-path-speed-20261208/local-8cubed.json)
 
+### Exact hull reuse in re-tessellation (8 December 2026)
+
+After the planning change, the 256 steps took most of a B01 window. About
+two thirds of their owner clipping was the exact projected hull, which each
+cut runs again on every face of the cell. Three exact changes reduce it.
+
+1. The hull sorts and chains vertex indices, so each vertex moves into the
+   result once instead of being cloned into the sorted list and both
+   chains. The second projected axis is compared only when the first ties.
+   The extreme vertex is found by index before any exact comparison.
+2. Within one cell's clipping sequence a vertex's defining plane triple
+   fixes its stored homogeneous point. Hull order, equality and orientation
+   results are therefore kept by triple, and an unchanged face does not
+   recompute them after the next cut. Every query still ticks the
+   predicate budget.
+3. `validate` keeps the exact plane signs of each distinct final vertex,
+   and the supported-face vertex lists reuse them. A homogeneous side value
+   is the point's denominator times that of the rational point, so a copy
+   whose denominator has the other sign takes the opposite sign.
+
+Tests compare the hull with the previous implementation, cached with
+direct clipping sequences, and kept with direct signs. On the $8^3$ B01
+catalog with four threads, window 1 took 147.6 s for the standing wave
+(195 s with the planning change alone, 359.3 s before it) and 146.8 s for
+the travelling wave (193.6 s). Apart from the checkpoint line, both
+windows and both single steps are byte-identical to the planning-change
+output. A certified binary64 sign filter with exact fallback could remove
+most of the remaining exact work. The exact module excludes float
+predicates, so that filter waits for an owner decision.
+[Local timings and hashes](../../../tests/reference/m2c_oblique_wave/c02-event-path-speed-20261208/local-8cubed-hull.json)
+
 ### Parallel shared-face experiment
 
 The indexed tessellator stages matched owner polygons in bounded batches.
