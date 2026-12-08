@@ -4359,8 +4359,13 @@ The same minors, strict signs, roots, bases and witnesses are still
 checked, and no gate changes. With the registered B01 $8^3$ catalog,
 four threads and cap $T/128$, one metric-event step emitted
 byte-identical output. The standing wave dropped from 152.4 to 29.3 s
-and the travelling wave from 164.6 to 30.3 s, measured locally.
-New unit tests compare each path with the previous implementation.
+and the travelling wave from 164.6 to 30.3 s, measured locally. The
+complete standing B01 window 1 (one plan, then 256 steps) took 359.3 s
+before and 195 s after. Its 2,523,610 output lines agree, apart from
+the checkpoint line that binds the executable fingerprint. The steps now
+dominate the window, mostly exact halfspace clipping during
+re-tessellation. New unit tests compare each path with the previous
+implementation.
 [Local timings and hashes](../../../tests/reference/m2c_oblique_wave/c02-event-path-speed-20261208/local-8cubed.json)
 
 ### Parallel shared-face experiment
