@@ -1,0 +1,6 @@
+periodic-blast-v1 32 597 c03-ct-blast-donor-ladder-20261206-a02/n32/output/evolution/endpoint.tab.gz
+periodic-blast-v1 64 1290 c03-ct-blast-donor-full-pair-20261206-a03/n64/output/evolution/endpoint.tab.gz
+periodic-blast-v1 128 2744 c03-ct-blast-donor-full-pair-20261206-a03/n128/output/evolution/endpoint.tab.gz
+periodic-orszag-tang-v1 32 333 c03-ct-common-grid-reference-replay-20261205/vortex32.tab.gz
+periodic-orszag-tang-v1 64 702 c03-ct-common-grid-reference-replay-20261205/vortex64.tab.gz
+periodic-orszag-tang-v1 128 1467 c03-ct-wheel-runtime-recovery-20261205/vortex128-spatial/output/evolution/endpoint.tab.gz
