@@ -1,5 +1,9 @@
 # C03 initial conditions for the 3D blast and vortex
 
+**Frozen gate (8 December 2026).** The owner scoped C03 to the scoped C02.
+Its limits, scope and costed run plan are frozen before execution in
+[FREEZE.md](FREEZE.md). No C03 run has started under it.
+
 The two named fixtures initialize ideal MHD at time zero on Cartesian
 Voronoi cells in the periodic unit cube. They use `gamma = 5/3`, magnetic
 units with `mu0 = 1`, and the default shared-face curl for initial field

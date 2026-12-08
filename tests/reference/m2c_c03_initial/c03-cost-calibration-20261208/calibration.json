@@ -1,0 +1,409 @@
+{
+ "schema": "openmhd-c03-cost-calibration-v1",
+ "date_utc": "2026-12-08",
+ "purpose": "Short Newton calibrations for the C03 run plan: CFL-limited clock behaviour and step counts with the existing C03 driver, and per-step cost and thread scaling of the compact-cell-averages-projected-initial-v1 operators at 64^3. Calibration only: none of these runs is C03 evidence, and the C03 driver runs used its default operators, not the C03 configuration.",
+ "newton": {
+  "partition": "pilot",
+  "nodes": [
+   "nnew001",
+   "nnew002"
+  ],
+  "cores_per_node": 48,
+  "memory_mb_per_node": 360000,
+  "max_time": "7-00:00:00",
+  "folder": "c03-cost-calibration-20261208 in the Newton project scratch root"
+ },
+ "executables": {
+  "m2c-c03-initial": {
+   "sha256": "dedcee0a20208119d3dce7f8276706875b094e87c9f0011b7fd8083b86448660",
+   "build": "c03-segmented-pilot-d60ab8d-a03 (source d60ab8dc), default CoupledMethods3"
+  },
+  "m2c-alfven": {
+   "sha256": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+   "source": "63e37d09949c5c2dc9911b7e813c93063db74adc",
+   "note": "the scoped C02 executable; at most 24 threads"
+  }
+ },
+ "inputs": {
+  "catalog_n64_regular_fixed_sha256": "fbf54e6445e95b2b4b25b12e4923706fb2c10ceae421ac9a7f47c07ff98255ae"
+ },
+ "jobs": {
+  "1507": "blast 16^3 fixed, cap 256",
+  "1508": "vortex 16^3 fixed, cap 256 (CFL-limited)",
+  "1509": "blast 32^3 fixed, cap 512",
+  "1510": "vortex 32^3 fixed, cap 512 (CFL-limited)",
+  "1511": "laboratory-frame rigid segments, 4 steps",
+  "1512": "64^3 thread scaling, 3 steps",
+  "1513": "vortex 16^3 fixed, cap 2048",
+  "1514": "vortex 32^3 fixed, cap 4096; cancelled at t=0.353 (41 min 57 s), past the CFL minimum",
+  "1515": "laboratory-frame rigid vortex segments with a binding cap"
+ },
+ "commands": {
+  "steps": "m2c-c03-initial evolve FIXTURE N 8 fixed END CAP_COUNT",
+  "rigid": "m2c-c03-initial segment FIXTURE N 8 rigid END CAP_COUNT 4 checkpoint.bin",
+  "threads": "m2c-alfven --time-stages evolve-projected-initial-segment-v1 standing catalog.txt T 1024 3 checkpoint.bin"
+ },
+ "runs": {
+  "steps-periodic-blast-v1-n16": {
+   "result": {
+    "fixture": "periodic-blast-v1",
+    "n": 16,
+    "end": 0.02,
+    "cap": 256,
+    "threads": 8,
+    "returncode": 0,
+    "wall_seconds": 41.027384519577026,
+    "job": "1507",
+    "node": "nnew001"
+   },
+   "stderr_tail": [],
+   "stages": 514,
+   "last_step": 257,
+   "last_time": 0.02,
+   "dt_first": 7.8125e-05,
+   "cfl_first": 0.00013514665050365466,
+   "cfl_min": 0.00013514665050365466,
+   "cfl_over_dt_min": 1.7298771264467796,
+   "density_min": 0.38984633657374973,
+   "pressure_min": 0.4220130824570608,
+   "projection_iterations_max": 32,
+   "stage_trace_sha256": "9c01fdd5333b46518cae5faecb1a88bc51b84b1f16be1c59ca169b1d357298b0"
+  },
+  "steps-periodic-blast-v1-n32": {
+   "result": {
+    "fixture": "periodic-blast-v1",
+    "n": 32,
+    "end": 0.02,
+    "cap": 512,
+    "threads": 8,
+    "returncode": 0,
+    "wall_seconds": 916.364538192749,
+    "job": "1509",
+    "node": "nnew001"
+   },
+   "stderr_tail": [],
+   "stages": 1026,
+   "last_step": 513,
+   "last_time": 0.02,
+   "dt_first": 3.90625e-05,
+   "cfl_first": 6.757332525182733e-05,
+   "cfl_min": 6.685710818144247e-05,
+   "cfl_over_dt_min": 1.7115419694449272,
+   "density_min": 0.2963898765969071,
+   "pressure_min": 0.22050080836598343,
+   "projection_iterations_max": 35,
+   "stage_trace_sha256": "656aeb3d91b0331ae521a4408e97847cb6f7dac0816be8cf892328c678614832"
+  },
+  "steps-periodic-orszag-tang-v1-n16-cap2048": {
+   "result": {
+    "fixture": "periodic-orszag-tang-v1",
+    "n": 16,
+    "end": 1,
+    "cap": 2048,
+    "threads": 8,
+    "returncode": 0,
+    "wall_seconds": 329.5673336982727,
+    "job": "1513",
+    "node": "nnew001"
+   },
+   "stderr_tail": [],
+   "stages": 4096,
+   "last_step": 2048,
+   "last_time": 1.0,
+   "dt_first": 0.00048828125,
+   "cfl_first": 0.0015682895264439733,
+   "cfl_min": 0.0011477713586417,
+   "cfl_over_dt_min": 2.3506357424982016,
+   "density_min": 0.04276146350394542,
+   "pressure_min": 0.008618678304824953,
+   "projection_iterations_max": 32,
+   "stage_trace_sha256": "05071593a5c30e5baa17064bdb07c52ca6a97293679ecd9871e893224c7f2e34"
+  },
+  "steps-periodic-orszag-tang-v1-n16-cflcap-rejected": {
+   "result": {
+    "fixture": "periodic-orszag-tang-v1",
+    "n": 16,
+    "end": 1,
+    "cap": 256,
+    "threads": 8,
+    "returncode": 1,
+    "wall_seconds": 0.551887035369873,
+    "job": "1508",
+    "node": "nnew001"
+   },
+   "stderr_tail": [
+    "srun: Terminating StepId=1508.0"
+   ],
+   "stages": 0
+  },
+  "steps-periodic-orszag-tang-v1-n32-cap4096": {
+   "result": {
+    "fixture": "periodic-orszag-tang-v1",
+    "n": 32,
+    "end": 1,
+    "cap": 4096,
+    "returncode": null,
+    "cancelled": true,
+    "cancelled_at": "2026-12-08T10:07:40Z",
+    "elapsed_at_cancel": "41:57 (squeue)",
+    "reason": "bounded calibration: cancelled after t>=0.35, past the 16^3 CFL minimum at t=0.18",
+    "job": "1514",
+    "node": "nnew001"
+   },
+   "stderr_tail": [],
+   "stages": 2890,
+   "last_step": 1445,
+   "last_time": 0.352783203125,
+   "dt_first": 0.000244140625,
+   "cfl_first": 0.0007723488580879345,
+   "cfl_min": 0.0005565010926814605,
+   "cfl_over_dt_min": 2.2794284756232623,
+   "density_min": 0.03567476693434702,
+   "pressure_min": 0.006287927523376124,
+   "projection_iterations_max": 34,
+   "stage_trace_sha256": "f95965ff2f7b5760123c1d3122bbfdbf4b2c9fcf5cc1605f19f97939f2a85d7f"
+  },
+  "steps-periodic-orszag-tang-v1-n32-cflcap-rejected": {
+   "result": {
+    "fixture": "periodic-orszag-tang-v1",
+    "n": 32,
+    "end": 1,
+    "cap": 512,
+    "threads": 8,
+    "returncode": 1,
+    "wall_seconds": 3.9960432052612305,
+    "job": "1510",
+    "node": "nnew001"
+   },
+   "stderr_tail": [
+    "srun: Terminating StepId=1510.0"
+   ],
+   "stages": 0
+  },
+  "rigid-periodic-blast-v1-n16": {
+   "result": {
+    "fixture": "periodic-blast-v1",
+    "n": 16,
+    "steps": 4,
+    "threads": 8,
+    "returncode": 0,
+    "wall_seconds": 6.174654006958008,
+    "job": "1511",
+    "node": "nnew001"
+   },
+   "stderr_tail": [],
+   "stages": 8,
+   "last_step": 4,
+   "last_time": 0.0003125,
+   "dt_first": 7.8125e-05,
+   "cfl_first": 0.00013514665050365466,
+   "cfl_min": 0.00013514665050365466,
+   "cfl_over_dt_min": 1.7298771264467796,
+   "density_min": 0.9984659433542716,
+   "pressure_min": 0.9875823353798837,
+   "projection_iterations_max": 32,
+   "stage_trace_sha256": "cdf8b71d26e891d61fe86b2fdb5eca97216136bb20b5be832b584b240908d67e"
+  },
+  "rigid-periodic-blast-v1-n8": {
+   "result": {
+    "fixture": "periodic-blast-v1",
+    "n": 8,
+    "steps": 4,
+    "threads": 8,
+    "returncode": 0,
+    "wall_seconds": 5.795612335205078,
+    "job": "1511",
+    "node": "nnew001"
+   },
+   "stderr_tail": [],
+   "stages": 8,
+   "last_step": 4,
+   "last_time": 0.000625,
+   "dt_first": 0.00015625,
+   "cfl_first": 0.0002702933010073093,
+   "cfl_min": 0.0002702933010073093,
+   "cfl_over_dt_min": 1.7298771264467796,
+   "density_min": 0.9981108304558682,
+   "pressure_min": 0.993454363076675,
+   "projection_iterations_max": 23,
+   "stage_trace_sha256": "000208d84ae1206156bf1932ecb2e33c7eb7e1d2e66926f3434e1e5962359701"
+  },
+  "rigid-periodic-orszag-tang-v1-n16-cap2048": {
+   "result": {
+    "fixture": "periodic-orszag-tang-v1",
+    "n": 16,
+    "steps": 4,
+    "threads": 8,
+    "returncode": 0,
+    "wall_seconds": 2.545457363128662,
+    "job": "1515",
+    "node": "nnew001"
+   },
+   "stderr_tail": [],
+   "stages": 8,
+   "last_step": 4,
+   "last_time": 0.001953125,
+   "dt_first": 0.00048828125,
+   "cfl_first": 0.0014198413698114918,
+   "cfl_min": 0.0014190325498156797,
+   "cfl_over_dt_min": 2.906178662022512,
+   "density_min": 0.22032066848846507,
+   "pressure_min": 0.13206187234814343,
+   "projection_iterations_max": 30,
+   "stage_trace_sha256": "e29a4cd3ef61fb86de47256b39b597582460793bbd9db8b588a177c82eba1d3f"
+  },
+  "rigid-periodic-orszag-tang-v1-n16-cflcap-rejected": {
+   "result": {
+    "fixture": "periodic-orszag-tang-v1",
+    "n": 16,
+    "steps": 4,
+    "threads": 8,
+    "returncode": 1,
+    "wall_seconds": 0.9185159206390381,
+    "job": "1511",
+    "node": "nnew001"
+   },
+   "stderr_tail": [
+    "srun: Terminating StepId=1511.2"
+   ],
+   "stages": 0
+  },
+  "rigid-periodic-orszag-tang-v1-n8-cap1024": {
+   "result": {
+    "fixture": "periodic-orszag-tang-v1",
+    "n": 8,
+    "steps": 4,
+    "threads": 8,
+    "returncode": 0,
+    "wall_seconds": 0.52298903465271,
+    "job": "1515",
+    "node": "nnew001"
+   },
+   "stderr_tail": [],
+   "stages": 8,
+   "last_step": 4,
+   "last_time": 0.00390625,
+   "dt_first": 0.0009765625,
+   "cfl_first": 0.002988812890794859,
+   "cfl_min": 0.0029858100438191508,
+   "cfl_over_dt_min": 3.0574694848708104,
+   "density_min": 0.21977090406804198,
+   "pressure_min": 0.1325322951962721,
+   "projection_iterations_max": 23,
+   "stage_trace_sha256": "c562ae67cead1440da9a64f1a60b00b38c5099d4906e82ab2da1fec8b459c976"
+  },
+  "rigid-periodic-orszag-tang-v1-n8-cflcap-rejected": {
+   "result": {
+    "fixture": "periodic-orszag-tang-v1",
+    "n": 8,
+    "steps": 4,
+    "threads": 8,
+    "returncode": 1,
+    "wall_seconds": 0.18445348739624023,
+    "job": "1511",
+    "node": "nnew001"
+   },
+   "stderr_tail": [
+    "srun: Terminating StepId=1511.0"
+   ],
+   "stages": 0
+  }
+ },
+ "thread_scaling": {
+  "threads-n64-t16": {
+   "threads": 16,
+   "returncode": 0,
+   "init_seconds": 25.094656603,
+   "step_seconds": [
+    11.638,
+    11.247,
+    11.26
+   ],
+   "error": []
+  },
+  "threads-n64-t24": {
+   "threads": 24,
+   "returncode": 0,
+   "init_seconds": 22.187566272,
+   "step_seconds": [
+    11.295,
+    10.898,
+    10.84
+   ],
+   "error": []
+  },
+  "threads-n64-t48": {
+   "threads": 48,
+   "returncode": 1,
+   "init_seconds": null,
+   "step_seconds": [],
+   "error": [
+    "Error: \"threads must be between 1 and 24\""
+   ]
+  },
+  "threads-n64-t8": {
+   "threads": 8,
+   "returncode": 0,
+   "init_seconds": 33.863085131,
+   "step_seconds": [
+    12.866,
+    12.436,
+    12.348
+   ],
+   "error": []
+  }
+ },
+ "c02_full_run_step_seconds": {
+  "source": "tests/reference/m2c_oblique_wave/c02-regular-fixed-projected-20261208/verification.json",
+  "note": "native seconds / (16 N) steps of the regular fixed standing full periods, including initialization and per-step text output; 4 threads below 64^3, 8 threads at 64^3",
+  "values": {
+   "8": 0.0197,
+   "16": 0.1754,
+   "32": 1.5811,
+   "64": 13.923
+  }
+ },
+ "c02_rigid_rest_frame_64": {
+  "source": "Newton c02-regular-rigid-full-period-20261206/n64-standing, segments 1041, 1079, 1104, 1130",
+  "total_seconds": 13800.077626909013,
+  "steps": 1024,
+  "step_seconds": 13.477
+ },
+ "vortex_cfl_scaling": {
+  "note": "smallest predictor CFL limit of the cap-bound default-operator vortex runs; 64^3 is projected with the 16^3/32^3 ratio at matching times (1.955-2.149 up to t=0.35)",
+  "n16": {
+   "cfl_min": 0.0011477713586417,
+   "time": 0.181640625,
+   "fraction_of_initial": 0.7319
+  },
+  "n32": {
+   "cfl_min": 0.0005565010926814605,
+   "time": 0.24267578125,
+   "fraction_of_initial": 0.7205,
+   "traced_until": 0.352783203125
+  },
+  "n64_projected": {
+   "cfl_min_range": [
+    0.000259,
+    0.000285
+   ],
+   "cap_count_c96": 6144,
+   "dt": 0.00016276041666666666,
+   "margin_range": [
+    1.59,
+    1.75
+   ]
+  },
+  "n32_staging_margin_c96": 1.71
+ },
+ "planning_step_seconds": {
+  "8": 0.0197,
+  "16": 0.1754,
+  "32": 1.5811,
+  "64": 13.923
+ },
+ "planning_lab_frame_step_seconds": {
+  "16": 1.0
+ },
+ "planning_note": "Planning uses the C02 full-run averages (conservative: they include the C02 per-step face output) and 1.0 s per laboratory-frame 16^3 step, an upper estimate from the 4-step default-operator segments (2.5-6.2 s including initialization). Thread scaling at 64^3 is flat: 12.35 s per step at 8 threads, 11.25 s at 16 and 10.84 s at 24, so 8 threads per 64^3 run is the node-hour optimum."
+}

@@ -153,6 +153,7 @@ with its results. [Scoped acceptance](../tests/reference/m2b_static_operators/ac
 - [x] Pass the uniform midpoint slab temporal order gate for the rounded-endpoint profile. All five independently reviewed refinements passed. The minimum measured lower order was 1.99958 against the registered 1.8 bound, and the finest endpoint error was bounded by $4.33783\times10^{-12}$. [Clock audit and comparator](galaxy/MIDPOINT_FROZEN_MESH_MOTION_SPEC.md#rounded-endpoint-motion-comparator) · [Complete REANA evidence](../tests/reference/m2c_oblique_wave/c02-midpoint-rounded-ladder-20261203/verification.json).
 
 **Gate:** 3D field advection, blast and vortex; quantitative conservation and uniform-boost tests.
+On 8 December 2026 the owner scoped C03 to the scoped C02 (regular fixed or rigid meshes, `compact-cell-averages-projected-initial-v1`). Its limits, scope and costed run plan were frozen before execution; no threshold changed and no C03 run has started. [Frozen C03 gate](../benchmarks/m2/c03/FREEZE.md)
 
 ## M3 — Hybrid MPI + Rayon (3–6 weeks)
 

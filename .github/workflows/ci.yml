@@ -15,3 +15,4 @@ jobs:
       - run: cargo test --workspace --locked
       - run: python3 scripts/check_m0_spec.py
       - run: python3 scripts/check_reference_packet.py
+      - run: python3 benchmarks/m2/c03/check_freeze.py
