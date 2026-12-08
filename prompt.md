@@ -1398,3 +1398,37 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **23:50:00 · Orca (owner decision relayed to Claude Code on the preconditioner study)**
 
 > The owner chose A. Close (d) with the study in PR #80, then move engineering to (b), the faster certified event path, once the jittered fixed reruns are launched. Do not start the GenEO track or change the curl operator.
+
+## 2026-12-08
+
+**06:11:07 · Orca (owner decisions relayed to Claude Code)**
+
+> The owner approved merging all four PRs. #81, #82 and #83 are merged into main (#83 was retargeted to main after #82; merge commits b4705b15, 424f8e8f, a015c8ae). PR #84 (regular fixed projected-initial ladders) now conflicts with main, most likely in docs/galaxy/M2C_GATE_STATUS.md or benchmarks/m2/alfven/README.md. Update #84 from main, resolve the conflict so the gate page keeps both the preconditioner/event-path records and the new regular fixed results, keep the evidence files unchanged, push, and wait for checks. Report when it is green and clean. Do not merge it; I will merge it under the owner's approval. No speedup work for the event path for now (owner chose none). Leave the Newton jobs running.
+
+**08:03:33 · Orca (owner decision relayed to Claude Code)**
+
+> The owner decided on 2026-12-08 to **close M2c with a scoped qualification**, as was done for F01, F02 and C01. Strict C02 cannot pass: the four deforming families have no ladders and are not feasible at 16³–64³, and jitter rigid travelling was projected above 2% at 64³.
+>
+> Already done on Newton (by me, at 09:03 CET):
+> - Cancelled the 64³ chains: 1497 and 1498 (jitter rigid travelling/standing, segment 3), 1499 and 1505 (jittered fixed n64 standing/travelling, segment 2).
+> - Cancelled the B01 deforming chains: 1483, 1501, 1502, 1503, and the dependent compares 1484 and 1504. Finished segments and checkpoints are untouched.
+> - Left alone: the old held jobs (B01 952, 962, 995, 1137, 1143; C1 464, 467) and the 32³ runs.
+> - 32³ jittered fixed **standing** with projected-initial-v1 finished and reviewed (review job 1500, passed). B L1/amplitude is 1.989% at 32³. Folder: `/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-jitter-fixed-chains-20261208/n32-standing/review`.
+> - 32³ jittered fixed **travelling** segment 2 (job 1496) is still running and will chain into its review today.
+>
+> Please make one PR to main that records the scoped close:
+> 1. Update `docs/galaxy/M2C_GATE_STATUS.md` (and anything that states M2c status, such as the roadmap) with the owner decision and date. For each gate, give its scoped verdict and what is carried forward as open.
+>    - C02 scoped to the families that pass with projected-initial-v1: regular fixed and regular rigid, both waves.
+>    - Record the jittered fixed results: the earlier residual-correction passes, and the projected-initial-v1 8³–32³ results so far.
+>    - Jitter rigid and all deforming families stay open.
+>    - B01 is scoped to the fixed and rigid pairs, with the deforming windows archived so far.
+>    - C03 and the stage packets are carried forward.
+> 2. List the stopped Newton chains: job IDs, last passing segment, and where the checkpoints are, so they can be resumed later.
+> 3. Archive the 32³ standing evidence the way earlier ladders were archived.
+> 4. Rules:
+>    - Do not change any threshold or gate definition.
+>    - No AREPO-equivalence or machine-precision div(B) claim.
+>    - Do not touch GitHub issues.
+>    - Do not merge.
+>
+> Report when the PR is green and clean. The 32³ travelling result goes in when its review finishes; I will send it to you tonight, or you can add it if it lands while you are still working.

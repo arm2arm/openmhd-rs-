@@ -1954,6 +1954,26 @@ magnetic errors were 0.169% and 0.991% against the 2% limit. The $64^3$
 periods took 14,257 s and 13,413 s.
 [Reviews, ladder fits and the archived case records](../../../tests/reference/m2c_oblique_wave/c02-regular-fixed-projected-20261208/verification.json)
 
+The jittered fixed families were rerun with the same profile on the
+averaged-screen executable of the jittered rigid ladders (source
+`61f817a0`, binary `2b7edc30`). The $8^3$ and $16^3$ periods ran in one job
+each (jobs 1458–1465). The $32^3$ and $64^3$ periods ran as checkpointed
+chains after an $8^3$ fixed-frame restart control (job 1466). Every
+reviewed period passed the budget, mean-field, GCL, projection, positivity
+and face-coverage checks.
+
+| Wave | $8^3$ | $16^3$ | $32^3$ | $64^3$ |
+| --- | ---: | ---: | ---: | --- |
+| Standing | 41.81% | 14.14% | 1.989% (jobs 1467, 1471, 1495; review 1500) | stopped at 3.3% of the period |
+| Travelling | 70.61% | 52.79% | 10.32% (jobs 1468, 1472, 1496; review 1506) | stopped at 3.8% of the period |
+
+On 8 December 2026 the owner closed M2c with a scoped qualification, and the
+$64^3$ chains were cancelled. Neither jittered fixed family therefore has a
+projected-initial ladder verdict. The earlier residual-correction ladders
+for both families still pass.
+[Jittered fixed periods and stopped chains](../../../tests/reference/m2c_oblique_wave/c02-jitter-fixed-projected-20261208/verification.json) ·
+[Scoped close](../../../docs/galaxy/M2C_GATE_STATUS.md#scoped-close-owner-decision-8-december-2026)
+
 The fixed standing wave on the same $32^3$ catalog also passed its physical
 review at cap $T/1024$. Magnetic errors at $T/512$ and $T/1024$ were
 3.76723% and 3.76740% of the wave amplitude, respectively. Both runs used

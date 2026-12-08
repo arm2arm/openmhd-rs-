@@ -1,0 +1,918 @@
+{
+ "schema": "openmhd-m2c-stopped-chains-v1",
+ "date_utc": "2026-12-08",
+ "cancelled_at": "2026-12-08T09:02:53 CET (Newton local time)",
+ "reason": "Owner decision of 8 December 2026 to close M2c with a scoped qualification. The coordinator cancelled the 64^3 chains and the B01 deforming chains; finished segments, reviews and checkpoints were left in place.",
+ "untouched": [
+  "B01 held jobs 952, 962, 995, 1137, 1143",
+  "C1 held jobs 464, 467",
+  "32^3 jittered fixed chains (allowed to finish)"
+ ],
+ "scratch_root": "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS",
+ "chains": {
+  "c02_jitter_rigid_travelling_64": {
+   "gate": "C02",
+   "family": "jitter rigid travelling",
+   "n": 64,
+   "folder": "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-rigid-jitter64-averaged-period-20261207/travelling",
+   "seed_job": "1427",
+   "finished_segments": [
+    {
+     "index": 1,
+     "job": "1428",
+     "passed": true,
+     "first": 2,
+     "last": 40,
+     "time": 0.010439892262204075,
+     "checkpoint_sha256": "65c03929207fd83337d29406871d75c5f93021ab6553cb0e0e35d7761404149e",
+     "wall_total_seconds": 15221.463461748994
+    },
+    {
+     "index": 2,
+     "job": "1473",
+     "passed": true,
+     "first": 40,
+     "last": 78,
+     "time": 0.020357789911297962,
+     "checkpoint_sha256": "9d9b9857504c1880575e1057da8c96c5e5e74215a538c94844a9f912324c85fe",
+     "wall_total_seconds": 29655.530708314007
+    }
+   ],
+   "cancelled": {
+    "index": 3,
+    "job": "1497",
+    "state": "cancelled while running at 2026-12-08T09:02:53 CET; no checkpoint written"
+   },
+   "resume_checkpoint": {
+    "path": "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-rigid-jitter64-averaged-period-20261207/travelling/segment002/checkpoint.bin",
+    "sha256": "9d9b9857504c1880575e1057da8c96c5e5e74215a538c94844a9f912324c85fe",
+    "bytes": 41943616,
+    "step": 78,
+    "time": 0.020357789911297962,
+    "period_fraction": 0.07617187500000004
+   },
+   "steps_per_segment": 38,
+   "estimate_seconds": 430659.9768218781,
+   "segment_budget_seconds": 21600,
+   "resume": {
+    "pending_request": {
+     "parent": {
+      "digest": "9d9b9857504c1880575e1057da8c96c5e5e74215a538c94844a9f912324c85fe",
+      "finished": false,
+      "first": 40,
+      "last": 78,
+      "parent": "65c03929207fd83337d29406871d75c5f93021ab6553cb0e0e35d7761404149e",
+      "size": 41943616,
+      "time": 0.020357789911297962
+     },
+     "predecessor": "1473",
+     "previous": 2
+    },
+    "original_submission": [
+     "sbatch",
+     "--hold",
+     "--parsable",
+     "--no-requeue",
+     "--partition=pilot",
+     "--nodes=1",
+     "--ntasks=1",
+     "--cpus-per-task=16",
+     "--mem=48G",
+     "--time=07:00:00",
+     "--job-name=openmhd-c02-jitter64-travelling-averaged-period-s003",
+     "--chdir=/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-rigid-jitter64-averaged-period-20261207/travelling/segment003",
+     "--output=/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-rigid-jitter64-averaged-period-20261207/travelling/segment003/slurm-%j.out",
+     "--error=/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-rigid-jitter64-averaged-period-20261207/travelling/segment003/slurm-%j.err",
+     "--threads-per-core=1",
+     "--kill-on-invalid-dep=yes",
+     "--dependency=afterok:1473",
+     "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-rigid-jitter64-averaged-period-20261207/travelling/period64.sbatch",
+     "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-rigid-jitter64-averaged-period-20261207/travelling",
+     "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-averaged-screen-20261206-a02/build",
+     "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-rigid-jitter64-averaged-calibration-20261206/travelling",
+     "segment",
+     "3"
+    ],
+    "procedure": "Move segment003 aside (its dispatch.json names cancelled job 1497), recreate segment003 with the same request.json, and submit role 'segment' index 3 through the pinned period64.sbatch with the same root, build and calibration arguments and no dependency (segment 2 finished). The runner checks the parent digest before it continues."
+   },
+   "records": "rigid-jitter64-chains.tar.gz"
+  },
+  "c02_jitter_rigid_standing_64": {
+   "gate": "C02",
+   "family": "jitter rigid standing",
+   "n": 64,
+   "folder": "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-rigid-jitter64-averaged-period-20261207/standing",
+   "seed_job": "1430",
+   "finished_segments": [
+    {
+     "index": 1,
+     "job": "1431",
+     "passed": true,
+     "first": 2,
+     "last": 33,
+     "time": 0.008612911116318366,
+     "checkpoint_sha256": "47f32683cbd50dda2c8308cbca27df997161db7dff30ab03d3cf0bf6cd08428b",
+     "wall_total_seconds": 15943.054876525988
+    },
+    {
+     "index": 2,
+     "job": "1474",
+     "passed": true,
+     "first": 33,
+     "last": 64,
+     "time": 0.016703827619526518,
+     "checkpoint_sha256": "8657af569746ccf578c0007c3f34c50addf6baeacd86687a51953aba7b022719",
+     "wall_total_seconds": 30365.238284821986
+    }
+   ],
+   "cancelled": {
+    "index": 3,
+    "job": "1498",
+    "state": "cancelled while running at 2026-12-08T09:02:53 CET; no checkpoint written"
+   },
+   "resume_checkpoint": {
+    "path": "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-rigid-jitter64-averaged-period-20261207/standing/segment002/checkpoint.bin",
+    "sha256": "8657af569746ccf578c0007c3f34c50addf6baeacd86687a51953aba7b022719",
+    "bytes": 41943616,
+    "step": 64,
+    "time": 0.016703827619526518,
+    "period_fraction": 0.06249999999999997
+   },
+   "steps_per_segment": 31,
+   "estimate_seconds": 527335.811417693,
+   "segment_budget_seconds": 21600,
+   "resume": {
+    "pending_request": {
+     "parent": {
+      "digest": "8657af569746ccf578c0007c3f34c50addf6baeacd86687a51953aba7b022719",
+      "finished": false,
+      "first": 33,
+      "last": 64,
+      "parent": "47f32683cbd50dda2c8308cbca27df997161db7dff30ab03d3cf0bf6cd08428b",
+      "size": 41943616,
+      "time": 0.016703827619526518
+     },
+     "predecessor": "1474",
+     "previous": 2
+    },
+    "original_submission": [
+     "sbatch",
+     "--hold",
+     "--parsable",
+     "--no-requeue",
+     "--partition=pilot",
+     "--nodes=1",
+     "--ntasks=1",
+     "--cpus-per-task=16",
+     "--mem=48G",
+     "--time=07:00:00",
+     "--job-name=openmhd-c02-jitter64-standing-averaged-period-s003",
+     "--chdir=/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-rigid-jitter64-averaged-period-20261207/standing/segment003",
+     "--output=/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-rigid-jitter64-averaged-period-20261207/standing/segment003/slurm-%j.out",
+     "--error=/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-rigid-jitter64-averaged-period-20261207/standing/segment003/slurm-%j.err",
+     "--threads-per-core=1",
+     "--kill-on-invalid-dep=yes",
+     "--dependency=afterok:1474",
+     "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-rigid-jitter64-averaged-period-20261207/standing/period64.sbatch",
+     "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-rigid-jitter64-averaged-period-20261207/standing",
+     "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-averaged-screen-20261206-a02/build",
+     "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-rigid-jitter64-averaged-calibration-20261206/standing",
+     "segment",
+     "3"
+    ],
+    "procedure": "Move segment003 aside (its dispatch.json names cancelled job 1498), recreate segment003 with the same request.json, and submit role 'segment' index 3 through the pinned period64.sbatch with the same root, build and calibration arguments and no dependency (segment 2 finished). The runner checks the parent digest before it continues."
+   },
+   "records": "rigid-jitter64-chains.tar.gz"
+  },
+  "c02_jitter_fixed_standing_64": {
+   "gate": "C02",
+   "family": "jitter fixed standing (projected-initial)",
+   "n": 64,
+   "folder": "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-jitter-fixed-chains-20261208/n64-standing",
+   "calibration_job": "1469",
+   "finished_segments": [
+    {
+     "index": 1,
+     "job": "1475",
+     "first": 2,
+     "last": 34,
+     "time": 0.008873908422873467,
+     "checkpoint_sha256": "bd9d9c50d095da08266d60edc81ae165392e6555d9e4229db5baad01fe3e8c74",
+     "wall_total_seconds": 17979.759345585975
+    }
+   ],
+   "cancelled": {
+    "index": 2,
+    "job": "1499",
+    "state": "cancelled while running on 8 December 2026"
+   },
+   "resume_checkpoint": {
+    "path": "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-jitter-fixed-chains-20261208/n64-standing/segment001/checkpoint.bin",
+    "sha256": "bd9d9c50d095da08266d60edc81ae165392e6555d9e4229db5baad01fe3e8c74",
+    "bytes": 41943600,
+    "step": 34,
+    "time": 0.008873908422873467,
+    "period_fraction": 0.033203125
+   },
+   "steps_per_segment": 32,
+   "estimate_seconds": 515509.0219248022,
+   "resume": {
+    "pending_request": {
+     "parent": {
+      "digest": "bd9d9c50d095da08266d60edc81ae165392e6555d9e4229db5baad01fe3e8c74",
+      "finished": false,
+      "first": 2,
+      "last": 34,
+      "parent": "95647ed67a5f07d41723e8f05e10afbb26e42b0a98a385a3d5b26aca13313864",
+      "size": 41943600,
+      "time": 0.008873908422873467
+     },
+     "predecessor": "1475",
+     "previous": 1
+    },
+    "original_submission": [
+     "sbatch",
+     "--hold",
+     "--parsable",
+     "--no-requeue",
+     "--partition=pilot",
+     "--nodes=1",
+     "--ntasks=1",
+     "--cpus-per-task=16",
+     "--mem=48G",
+     "--time=07:00:00",
+     "--job-name=openmhd-c02-jitter-fixed-n64-standing-s002",
+     "--chdir=/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-jitter-fixed-chains-20261208/n64-standing/segment002",
+     "--output=/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-jitter-fixed-chains-20261208/n64-standing/segment002/slurm-%j.out",
+     "--error=/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-jitter-fixed-chains-20261208/n64-standing/segment002/slurm-%j.err",
+     "--threads-per-core=1",
+     "--kill-on-invalid-dep=yes",
+     "--dependency=afterok:1475",
+     "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-jitter-fixed-chains-20261208/chain.sbatch",
+     "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-jitter-fixed-chains-20261208",
+     "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-averaged-screen-20261206-a02/build",
+     "n64-standing",
+     "segment",
+     "2"
+    ],
+    "procedure": "Move segment002 aside (its dispatch.json names cancelled job 1499), recreate it with the same request.json, and submit 'n64-standing segment 2' through the pinned chain.sbatch with the same root and build and no dependency. The runner checks the parent digest before it continues."
+   },
+   "records": "../c02-jitter-fixed-projected-20261208/evidence.tar.gz"
+  },
+  "c02_jitter_fixed_travelling_64": {
+   "gate": "C02",
+   "family": "jitter fixed travelling (projected-initial)",
+   "n": 64,
+   "folder": "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-jitter-fixed-chains-20261208/n64-travelling",
+   "calibration_job": "1470",
+   "finished_segments": [
+    {
+     "index": 1,
+     "job": "1476",
+     "first": 2,
+     "last": 39,
+     "time": 0.010178894955648974,
+     "checkpoint_sha256": "362702fb44e08fe74efed3b822cfb34f611c6f89a3ca312893967420f19ccbf0",
+     "wall_total_seconds": 18465.96775949601
+    }
+   ],
+   "cancelled": {
+    "index": 2,
+    "job": "1505",
+    "state": "cancelled on 8 December 2026 before it started"
+   },
+   "resume_checkpoint": {
+    "path": "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-jitter-fixed-chains-20261208/n64-travelling/segment001/checkpoint.bin",
+    "sha256": "362702fb44e08fe74efed3b822cfb34f611c6f89a3ca312893967420f19ccbf0",
+    "bytes": 41943600,
+    "step": 39,
+    "time": 0.010178894955648974,
+    "period_fraction": 0.03808593749999999
+   },
+   "steps_per_segment": 37,
+   "estimate_seconds": 440606.40854429244,
+   "resume": {
+    "pending_request": {
+     "parent": {
+      "digest": "362702fb44e08fe74efed3b822cfb34f611c6f89a3ca312893967420f19ccbf0",
+      "finished": false,
+      "first": 2,
+      "last": 39,
+      "parent": "e01a83d66341bc3c1883f8c8516774fbd5b7f77140e82bf3cdf36d805cb505c4",
+      "size": 41943600,
+      "time": 0.010178894955648974
+     },
+     "predecessor": "1476",
+     "previous": 1
+    },
+    "original_submission": [
+     "sbatch",
+     "--hold",
+     "--parsable",
+     "--no-requeue",
+     "--partition=pilot",
+     "--nodes=1",
+     "--ntasks=1",
+     "--cpus-per-task=16",
+     "--mem=48G",
+     "--time=07:00:00",
+     "--job-name=openmhd-c02-jitter-fixed-n64-travelling-s002",
+     "--chdir=/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-jitter-fixed-chains-20261208/n64-travelling/segment002",
+     "--output=/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-jitter-fixed-chains-20261208/n64-travelling/segment002/slurm-%j.out",
+     "--error=/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-jitter-fixed-chains-20261208/n64-travelling/segment002/slurm-%j.err",
+     "--threads-per-core=1",
+     "--kill-on-invalid-dep=yes",
+     "--dependency=afterok:1476",
+     "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-jitter-fixed-chains-20261208/chain.sbatch",
+     "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-jitter-fixed-chains-20261208",
+     "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c02-averaged-screen-20261206-a02/build",
+     "n64-travelling",
+     "segment",
+     "2"
+    ],
+    "procedure": "Move segment002 aside (its dispatch.json names cancelled job 1505), recreate it with the same request.json, and submit 'n64-travelling segment 2' through the pinned chain.sbatch with the same root and build and no dependency. The runner checks the parent digest before it continues."
+   },
+   "records": "../c02-jitter-fixed-projected-20261208/evidence.tar.gz"
+  },
+  "b01_deforming_standing_8": {
+   "gate": "B01",
+   "family": "regular deforming standing, 8^3 rounded chart",
+   "n": 8,
+   "folder": "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/b01-rounded-chart-window10-20261206/standing",
+   "last_passing_window": 31,
+   "window_end_time": 0.0647273320256653,
+   "last_passing_window_jobs": {
+    "standing-0": "1454",
+    "standing-1": "1455",
+    "standing-2": "1456"
+   },
+   "stopped_window": {
+    "window": 32,
+    "jobs": {
+     "standing-0": "1481",
+     "standing-1": "1482",
+     "standing-2": "1483"
+    },
+    "state": "runs 1481 and 1482 verified; run 1483 native finished, review cancelled; comparison 1484 cancelled"
+   },
+   "resume_checkpoints": {
+    "standing-0": {
+     "path": "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/b01-rounded-chart-window10-20261206/standing/window31/cases/standing-0/runs/1454/checkpoint.bin",
+     "bytes": 82500,
+     "sha256": "03e9ac2bc2fc042f91e3e5b22343bbd8c5a7cc3a91ef4bb8daf557f80e157533"
+    },
+    "standing-1": {
+     "path": "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/b01-rounded-chart-window10-20261206/standing/window31/cases/standing-1/runs/1455/checkpoint.bin",
+     "bytes": 82500,
+     "sha256": "757b525f7256e5362a6fe7a0c94c51e81f81d0d092b16dd82152e27736653720"
+    },
+    "standing-2": {
+     "path": "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/b01-rounded-chart-window10-20261206/standing/window31/cases/standing-2/runs/1456/checkpoint.bin",
+     "bytes": 82500,
+     "sha256": "1c9e37cbb978c20cad568f7bda7e292e2182e825a6d6f9b5487e1f838a835410"
+    }
+   },
+   "resume": {
+    "original_comparison_submission": [
+     "sbatch",
+     "--hold",
+     "--parsable",
+     "--no-requeue",
+     "--partition=pilot",
+     "--nodes=1",
+     "--ntasks=1",
+     "--cpus-per-task=1",
+     "--mem=4G",
+     "--time=00:20:00",
+     "--job-name=openmhd-b01-rounded-standing-w032-gzip-compare",
+     "--chdir=/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/b01-rounded-chart-window10-20261206/b01-rounded-integer-gzip-period-20261206/standing/gzip-compare-032",
+     "--output=/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/b01-rounded-chart-window10-20261206/b01-rounded-integer-gzip-period-20261206/standing/gzip-compare-032/slurm-%j.out",
+     "--error=/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/b01-rounded-chart-window10-20261206/b01-rounded-integer-gzip-period-20261206/standing/gzip-compare-032/slurm-%j.err",
+     "--kill-on-invalid-dep=yes",
+     "--dependency=afterok:1481:1482:1483",
+     "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/b01-rounded-chart-window10-20261206/b01-rounded-integer-gzip-period-20261206/continue.sbatch",
+     "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/b01-rounded-chart-window10-20261206/b01-rounded-integer-gzip-period-20261206",
+     "standing",
+     "gzip-compare",
+     "32"
+    ],
+    "procedure": "The controller (continue.sbatch <gzip root> standing gzip-compare <window>) verifies a window's three runs, writes comparison.json and prepares the next window from parent-window.json. Resubmit the window-32 runs from the window-31 checkpoints above (or reuse the verified runs), then the window-32 gzip-compare."
+   },
+   "records": "b01-deforming-windows.tar.gz"
+  },
+  "b01_deforming_travelling_8": {
+   "gate": "B01",
+   "family": "regular deforming travelling, 8^3 rounded chart",
+   "n": 8,
+   "folder": "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/b01-rounded-chart-window10-20261206/travelling",
+   "last_passing_window": 32,
+   "window_end_time": 0.06681531047810611,
+   "last_passing_window_jobs": {
+    "travelling-0": "1477",
+    "travelling-1": "1478",
+    "travelling-2": "1479"
+   },
+   "stopped_window": {
+    "window": 33,
+    "jobs": {
+     "travelling-0": "1501",
+     "travelling-1": "1502",
+     "travelling-2": "1503"
+    },
+    "state": "runs 1501 and 1502 cancelled while running; 1503 and comparison 1504 cancelled before they started"
+   },
+   "resume_checkpoints": {
+    "travelling-0": {
+     "path": "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/b01-rounded-chart-window10-20261206/travelling/window32/cases/travelling-0/runs/1477/checkpoint.bin",
+     "bytes": 82500,
+     "sha256": "319983a0d246f5868ebb1d567e83604caaafcd3c97cff6079d897d1eb3139eea"
+    },
+    "travelling-1": {
+     "path": "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/b01-rounded-chart-window10-20261206/travelling/window32/cases/travelling-1/runs/1478/checkpoint.bin",
+     "bytes": 82500,
+     "sha256": "4beb2cd6266bdec29202b9c44906855d69394854e69d1e1e9b3ee093ecfa1ddf"
+    },
+    "travelling-2": {
+     "path": "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/b01-rounded-chart-window10-20261206/travelling/window32/cases/travelling-2/runs/1479/checkpoint.bin",
+     "bytes": 82500,
+     "sha256": "4a624b7a57fcfba992e1ca57c1ffaa4184b90a0c0ab4e9521692f0aca0700283"
+    }
+   },
+   "resume": {
+    "original_comparison_submission": [
+     "sbatch",
+     "--hold",
+     "--parsable",
+     "--no-requeue",
+     "--partition=pilot",
+     "--nodes=1",
+     "--ntasks=1",
+     "--cpus-per-task=1",
+     "--mem=4G",
+     "--time=00:20:00",
+     "--job-name=openmhd-b01-rounded-travelling-w033-gzip-compare",
+     "--chdir=/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/b01-rounded-chart-window10-20261206/b01-rounded-integer-gzip-period-20261206/travelling/gzip-compare-033",
+     "--output=/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/b01-rounded-chart-window10-20261206/b01-rounded-integer-gzip-period-20261206/travelling/gzip-compare-033/slurm-%j.out",
+     "--error=/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/b01-rounded-chart-window10-20261206/b01-rounded-integer-gzip-period-20261206/travelling/gzip-compare-033/slurm-%j.err",
+     "--kill-on-invalid-dep=yes",
+     "--dependency=afterok:1501:1502:1503",
+     "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/b01-rounded-chart-window10-20261206/b01-rounded-integer-gzip-period-20261206/continue.sbatch",
+     "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/b01-rounded-chart-window10-20261206/b01-rounded-integer-gzip-period-20261206",
+     "travelling",
+     "gzip-compare",
+     "33"
+    ],
+    "procedure": "The controller (continue.sbatch <gzip root> travelling gzip-compare <window>) verifies a window's three runs, writes comparison.json and prepares the next window from parent-window.json. Resubmit the window-33 runs from the window-32 checkpoints above (or reuse the verified runs), then the window-33 gzip-compare."
+   },
+   "records": "b01-deforming-windows.tar.gz"
+  }
+ },
+ "archives": {
+  "rigid-jitter64-chains.tar.gz": {
+   "bytes": 33694,
+   "sha256": "356e6af532ba6fbe3cef9689f884b7c3b800e74af505ea43811ecb2ca599c44f",
+   "members": {
+    "standing/inputs.sha256": {
+     "bytes": 493,
+     "sha256": "ec0ca0e7adc88f38278c8a6a5bb263578e5381c4cb6f9db9a135c7640ea9f310"
+    },
+    "standing/partial_trace.py": {
+     "bytes": 1905,
+     "sha256": "2b1ac9c6ce3933d758947b7a820eb2dfa4f8dad8164ce1c36829a90bb639eff9"
+    },
+    "standing/period64.py": {
+     "bytes": 17371,
+     "sha256": "b62dbf8ef99c88c5ad68b004d00a6e67ad68492964018a61ba88e625dbf2e689"
+    },
+    "standing/period64.sbatch": {
+     "bytes": 492,
+     "sha256": "2a8d3a3ab702d26a263120c8efa1d597cb5e2617eac45b309bb4608834136bb3"
+    },
+    "standing/phase_support.py": {
+     "bytes": 9375,
+     "sha256": "e471c2e3c694a9727221010e22c0e8e781ada47072ea9944e1e70461f30f313f"
+    },
+    "standing/qualification.json": {
+     "bytes": 826,
+     "sha256": "415a7e131d8d51145222bfe51f91a736c7cd168d0258e9cfc4a1b62a6beb2a65"
+    },
+    "standing/recovery_support.py": {
+     "bytes": 5417,
+     "sha256": "50872de59a96031690647931c4fb61f8c1e03eb6a4aeb38fc49c4fc8fb6441a6"
+    },
+    "standing/registration/case.json": {
+     "bytes": 932,
+     "sha256": "13f239fd705885d02070a1554fa7f8efa77a0260c4a1010ef8cda4688c3ed487"
+    },
+    "standing/registration/catalog.json": {
+     "bytes": 628,
+     "sha256": "b74234a41b5d8d199b02bc2617c5413a36a073582760a5c8f67957bd40c06c14"
+    },
+    "standing/registration/inputs.sha256": {
+     "bytes": 315,
+     "sha256": "fb2ff2a193765900cb2a5b8a21982da4608f898b37a91affae8ae7ad78b8af60"
+    },
+    "standing/registration/mesh-index.json": {
+     "bytes": 1632,
+     "sha256": "90d34bd4623d810396a91392889c93b658a0cefd55a7710be8c4760c2c04d41c"
+    },
+    "standing/seed/dispatch.json": {
+     "bytes": 318,
+     "sha256": "8bf210431cc2018a483b7d5dfab846080f730c0fdfc6535c79720868a5c896f7"
+    },
+    "standing/seed/slurm-1430.err": {
+     "bytes": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "standing/seed/slurm-1430.out": {
+     "bytes": 15,
+     "sha256": "1a41db0eaabdda237ff20d59eb30e6a52cd946e3ea4db04277bd6259fd2db404"
+    },
+    "standing/seed/submission/openmhd-c02-jitter64-standing-averaged-period-seed.held.json": {
+     "bytes": 2632,
+     "sha256": "f794a15e7239e62d6262d3fba5f77c8535e63fbda8fae35d114700970e563afe"
+    },
+    "standing/seed/submission/openmhd-c02-jitter64-standing-averaged-period-seed.intent.json": {
+     "bytes": 1169,
+     "sha256": "fee020f1da1ee1613b7acd2beb8634027749344248009ec29accec00fabd7c4c"
+    },
+    "standing/seed/submission/openmhd-c02-jitter64-standing-averaged-period-seed.release-intent.json": {
+     "bytes": 20,
+     "sha256": "9d585ba6826498fcc493edefcc6120074f05bdfa175aad0e344263338d2daa80"
+    },
+    "standing/seed/submission/openmhd-c02-jitter64-standing-averaged-period-seed.released.json": {
+     "bytes": 71,
+     "sha256": "b73c84547d164c859538d5ce00fa90fc8bccef17ff693b5b22f822d5112e832b"
+    },
+    "standing/seed/submission/openmhd-c02-jitter64-standing-averaged-period-seed.submit.json": {
+     "bytes": 77,
+     "sha256": "fc9aafd6294553d0b4d8463204cb8084f66b2e08cba51fb8c21f7660719c8adb"
+    },
+    "standing/seed/submission/scheduler.sbatch": {
+     "bytes": 492,
+     "sha256": "2a8d3a3ab702d26a263120c8efa1d597cb5e2617eac45b309bb4608834136bb3"
+    },
+    "standing/segment001/dispatch.json": {
+     "bytes": 336,
+     "sha256": "e566910b4510da0921866af84310f8ff7e185e347475c538c8d4e422e05fb566"
+    },
+    "standing/segment001/native-exit.json": {
+     "bytes": 719,
+     "sha256": "b9d1a4cfc4d7867b80de17ed8dd23a744e56705dc2e1e3cef66618dc1bb797e8"
+    },
+    "standing/segment001/request.json": {
+     "bytes": 278,
+     "sha256": "f7fa4f3aac36bef91a18e63f96f4897fd1792b5d06d4c20f2b3f45b47cee547a"
+    },
+    "standing/segment001/result.json": {
+     "bytes": 1059,
+     "sha256": "168314137d8d7658d1a9da15b84bfdf31ff0908f0952e4d937a6e3dad0f9389f"
+    },
+    "standing/segment001/slurm-1431.err": {
+     "bytes": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "standing/segment001/slurm-1431.out": {
+     "bytes": 15,
+     "sha256": "d73248398860df84ece14394aea3d3c01189b42880ebf49255a5ccb9a4f0656c"
+    },
+    "standing/segment001/submission/openmhd-c02-jitter64-standing-averaged-period-s001.held.json": {
+     "bytes": 2795,
+     "sha256": "cc33bb67b7c47693983f1d9891384758e088893cca2b90c697125a29d6e53b8c"
+    },
+    "standing/segment001/submission/openmhd-c02-jitter64-standing-averaged-period-s001.intent.json": {
+     "bytes": 1257,
+     "sha256": "c7934766bf923f2c051de57c4b12fffba8226fe22116e8ba2b357b4f66ef8587"
+    },
+    "standing/segment001/submission/openmhd-c02-jitter64-standing-averaged-period-s001.release-intent.json": {
+     "bytes": 20,
+     "sha256": "b60502daec73a1e615b339bdf2e1017a2953bff7e9d201f5e23b4193e5a6a6a3"
+    },
+    "standing/segment001/submission/openmhd-c02-jitter64-standing-averaged-period-s001.released.json": {
+     "bytes": 71,
+     "sha256": "47daf2cbad53956ed4e271cee5befbf5cf115414afb6c4120a3fcc0558bf47a5"
+    },
+    "standing/segment001/submission/openmhd-c02-jitter64-standing-averaged-period-s001.submit.json": {
+     "bytes": 77,
+     "sha256": "747e96b936ff2224cab53bb9e185c3b477eb05aa557f0d196157932c4feec6af"
+    },
+    "standing/segment001/submission/scheduler.sbatch": {
+     "bytes": 492,
+     "sha256": "2a8d3a3ab702d26a263120c8efa1d597cb5e2617eac45b309bb4608834136bb3"
+    },
+    "standing/segment002/dispatch.json": {
+     "bytes": 336,
+     "sha256": "f30dd015ef70be0da165496f452bb8a5b5437d0316dee04a07f691881e07c3bc"
+    },
+    "standing/segment002/native-exit.json": {
+     "bytes": 719,
+     "sha256": "57db6fc0d8de0ecd6a0149238c815b05fd1515917d3ff005f11476d6d0b408f7"
+    },
+    "standing/segment002/request.json": {
+     "bytes": 338,
+     "sha256": "7f72cbf997f52250abf7c936e0f2d296554fb589d7710b33c5400997e410b304"
+    },
+    "standing/segment002/result.json": {
+     "bytes": 1120,
+     "sha256": "df50659210b14ae50981b35319473f8ce1b3dfe6f666956756e534f1f6d27bd6"
+    },
+    "standing/segment002/slurm-1474.err": {
+     "bytes": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "standing/segment002/slurm-1474.out": {
+     "bytes": 15,
+     "sha256": "6612d44ec27b7b7a453170050c984922804f4587e03095028fc311c8f81405a6"
+    },
+    "standing/segment002/submission/openmhd-c02-jitter64-standing-averaged-period-s002.held.json": {
+     "bytes": 2795,
+     "sha256": "6032275da807a5f80a17af981bc4bdcc8e33df4ade94a1e892cebf5d3e423b73"
+    },
+    "standing/segment002/submission/openmhd-c02-jitter64-standing-averaged-period-s002.intent.json": {
+     "bytes": 1257,
+     "sha256": "35bb043a83cb05783b1d14b9120f6f8cafc03a175d10b34a3cd396cf5aaba001"
+    },
+    "standing/segment002/submission/openmhd-c02-jitter64-standing-averaged-period-s002.release-intent.json": {
+     "bytes": 20,
+     "sha256": "c7f72f0d27bc7d9f41455fa9bcf49517380a6222c66e4507f753f474b876aac5"
+    },
+    "standing/segment002/submission/openmhd-c02-jitter64-standing-averaged-period-s002.released.json": {
+     "bytes": 71,
+     "sha256": "b727c8bcceb92c23a6464d2480f98f38142fb70e26a4ab108cfec1ef0314697d"
+    },
+    "standing/segment002/submission/openmhd-c02-jitter64-standing-averaged-period-s002.submit.json": {
+     "bytes": 77,
+     "sha256": "ca0a781c65c633c05603bd7e14693ee9ab7d1e34a9a011b994b45eb15c961f59"
+    },
+    "standing/segment002/submission/scheduler.sbatch": {
+     "bytes": 492,
+     "sha256": "2a8d3a3ab702d26a263120c8efa1d597cb5e2617eac45b309bb4608834136bb3"
+    },
+    "standing/segment003/dispatch.json": {
+     "bytes": 336,
+     "sha256": "21a319c108cfd50bed94153abb9b6f1662c4c0dd6bf4ee4d15318ccd9eb14538"
+    },
+    "standing/segment003/request.json": {
+     "bytes": 339,
+     "sha256": "bf4a01b8a723ee16bcc94107658b32f095f2b8f23fb0c37c045d2f0944f1fd99"
+    },
+    "standing/segment003/slurm-1498.err": {
+     "bytes": 314,
+     "sha256": "28c07b28ce484aafc952a56e96be19d635524d94ece76df6a860c8db18ac38f2"
+    },
+    "standing/segment003/slurm-1498.out": {
+     "bytes": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "standing/segment003/submission/openmhd-c02-jitter64-standing-averaged-period-s003.held.json": {
+     "bytes": 2795,
+     "sha256": "6b62d6e515e5bc78c3b3142087b9c9e4f8a5ee87c57843de611216f6b68378d1"
+    },
+    "standing/segment003/submission/openmhd-c02-jitter64-standing-averaged-period-s003.intent.json": {
+     "bytes": 1257,
+     "sha256": "1d2be9c792f9860ddeaf3a02d34f65349a992d734ade480312889facc40be27f"
+    },
+    "standing/segment003/submission/openmhd-c02-jitter64-standing-averaged-period-s003.release-intent.json": {
+     "bytes": 20,
+     "sha256": "34c42fe16073412adb91fed62048cf76b4864e4a49f1682af3f5bb6a4ade79a3"
+    },
+    "standing/segment003/submission/openmhd-c02-jitter64-standing-averaged-period-s003.released.json": {
+     "bytes": 71,
+     "sha256": "d109b3fbe769ec9beed5e089d84d287db63635a99d2a845d4b422d6efeab184f"
+    },
+    "standing/segment003/submission/openmhd-c02-jitter64-standing-averaged-period-s003.submit.json": {
+     "bytes": 77,
+     "sha256": "6f4383df53ef70a55f5002f7585fca72eead0d7f3de3e5a04bfdc89897decdd8"
+    },
+    "standing/segment003/submission/scheduler.sbatch": {
+     "bytes": 492,
+     "sha256": "2a8d3a3ab702d26a263120c8efa1d597cb5e2617eac45b309bb4608834136bb3"
+    },
+    "standing/selection.json": {
+     "bytes": 734,
+     "sha256": "0f0313cfe95ce3a0b2531da814463d194de52fa18fc3462eaa3d625ebeba7b99"
+    },
+    "travelling/inputs.sha256": {
+     "bytes": 493,
+     "sha256": "bbd4ffa6f1acf565d42655e1234608eaa02a6635f515ec52a31e5229e9c97f90"
+    },
+    "travelling/partial_trace.py": {
+     "bytes": 1905,
+     "sha256": "2b1ac9c6ce3933d758947b7a820eb2dfa4f8dad8164ce1c36829a90bb639eff9"
+    },
+    "travelling/period64.py": {
+     "bytes": 17341,
+     "sha256": "6d203c583f1587d2a3814334c09f5d5b904277b1cfd9c02486a4f3782fc1d63c"
+    },
+    "travelling/period64.sbatch": {
+     "bytes": 492,
+     "sha256": "2a8d3a3ab702d26a263120c8efa1d597cb5e2617eac45b309bb4608834136bb3"
+    },
+    "travelling/phase_support.py": {
+     "bytes": 9375,
+     "sha256": "e471c2e3c694a9727221010e22c0e8e781ada47072ea9944e1e70461f30f313f"
+    },
+    "travelling/qualification.json": {
+     "bytes": 771,
+     "sha256": "c82572fae0390eb9948e7917ba622c94386df6214481056004179c15624ebf75"
+    },
+    "travelling/recovery_support.py": {
+     "bytes": 5417,
+     "sha256": "50872de59a96031690647931c4fb61f8c1e03eb6a4aeb38fc49c4fc8fb6441a6"
+    },
+    "travelling/registration/case.json": {
+     "bytes": 936,
+     "sha256": "bb3a30bcc5673bd5003c6499b66c6a528a895a29ae7a324c52587ee808bcce53"
+    },
+    "travelling/registration/catalog.json": {
+     "bytes": 628,
+     "sha256": "b74234a41b5d8d199b02bc2617c5413a36a073582760a5c8f67957bd40c06c14"
+    },
+    "travelling/registration/inputs.sha256": {
+     "bytes": 315,
+     "sha256": "f50180a776c0c58b326791a5fd2dd2ba7adad7ffdc7d4b72a971b1bbedda9269"
+    },
+    "travelling/registration/mesh-index.json": {
+     "bytes": 1632,
+     "sha256": "90d34bd4623d810396a91392889c93b658a0cefd55a7710be8c4760c2c04d41c"
+    },
+    "travelling/seed/dispatch.json": {
+     "bytes": 318,
+     "sha256": "0814ba2d743aaae1a9d9d538899214c3d8b8251b04ebe1ee99636d6fe3b630dc"
+    },
+    "travelling/seed/slurm-1427.err": {
+     "bytes": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "travelling/seed/slurm-1427.out": {
+     "bytes": 15,
+     "sha256": "f0c88e5809f049b75c53bcc7112464007269a11780b82e6fbd13ddc5c9d48844"
+    },
+    "travelling/seed/submission/openmhd-c02-jitter64-travelling-averaged-period-seed.held.json": {
+     "bytes": 2650,
+     "sha256": "baedaa8d78bdb48df5a3b0fa3d05b7c5ec8e985ac4c2167b87f073396132c24a"
+    },
+    "travelling/seed/submission/openmhd-c02-jitter64-travelling-averaged-period-seed.intent.json": {
+     "bytes": 1183,
+     "sha256": "a688b53748171b5636c193231ce79c64faa008b4c171bf8d4378054c1d898b27"
+    },
+    "travelling/seed/submission/openmhd-c02-jitter64-travelling-averaged-period-seed.release-intent.json": {
+     "bytes": 20,
+     "sha256": "69732071aad8d8b72d19f5559af6b0f4d2a489391aca203a0a8e506e472ecdc8"
+    },
+    "travelling/seed/submission/openmhd-c02-jitter64-travelling-averaged-period-seed.released.json": {
+     "bytes": 71,
+     "sha256": "314c367984cd6b893ca9106b2fa22521fe0601b31ca25f0dc106fbb267c83f51"
+    },
+    "travelling/seed/submission/openmhd-c02-jitter64-travelling-averaged-period-seed.submit.json": {
+     "bytes": 77,
+     "sha256": "754bfa02fc5e7cba46e3f7344cf227d343f42ef9c134a67d693fc614a05b89f4"
+    },
+    "travelling/seed/submission/scheduler.sbatch": {
+     "bytes": 492,
+     "sha256": "2a8d3a3ab702d26a263120c8efa1d597cb5e2617eac45b309bb4608834136bb3"
+    },
+    "travelling/segment001/dispatch.json": {
+     "bytes": 336,
+     "sha256": "3b6b4bc3b6b887bd386544c8f1980032f788af925abc68539a7ff55e90ff8be5"
+    },
+    "travelling/segment001/native-exit.json": {
+     "bytes": 720,
+     "sha256": "a7af170335f9016923371b03474563b6b928cd9a9003ebde38d44f1c3df09c55"
+    },
+    "travelling/segment001/request.json": {
+     "bytes": 278,
+     "sha256": "e9462dbd5fbee7fcc51b3902f17e17bcaa4440dee1703f396e63370e4eb7e359"
+    },
+    "travelling/segment001/result.json": {
+     "bytes": 1057,
+     "sha256": "60405586e58085e57b23792de833dfad84c50893f26e1e809497116b02aebc70"
+    },
+    "travelling/segment001/slurm-1428.err": {
+     "bytes": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "travelling/segment001/slurm-1428.out": {
+     "bytes": 15,
+     "sha256": "99d533c00be8714577fae4e7a15bda94b0ba549aea5e24f113ed8996b4ccc376"
+    },
+    "travelling/segment001/submission/openmhd-c02-jitter64-travelling-averaged-period-s001.held.json": {
+     "bytes": 2813,
+     "sha256": "4e29d9155ccef32b4d8667c7d5599ab2bdd9b4fbd536ecab71da5e55c1431bc0"
+    },
+    "travelling/segment001/submission/openmhd-c02-jitter64-travelling-averaged-period-s001.intent.json": {
+     "bytes": 1271,
+     "sha256": "5926f6721c3b0134d46d5d1a1191ca562cdb43e47a3987cca53f0840dc52f5bb"
+    },
+    "travelling/segment001/submission/openmhd-c02-jitter64-travelling-averaged-period-s001.release-intent.json": {
+     "bytes": 20,
+     "sha256": "57749efc1bba1d746e570651df0092d4667ef64dd0e8f101809cdc75db2eb6d6"
+    },
+    "travelling/segment001/submission/openmhd-c02-jitter64-travelling-averaged-period-s001.released.json": {
+     "bytes": 71,
+     "sha256": "9ec9e3ae1da07cff719aa9632247d560753ca5a7593694212040388de50fd575"
+    },
+    "travelling/segment001/submission/openmhd-c02-jitter64-travelling-averaged-period-s001.submit.json": {
+     "bytes": 77,
+     "sha256": "bef40357a21a6d50b575774d457277009f49068d758081760d91773f5c88c05c"
+    },
+    "travelling/segment001/submission/scheduler.sbatch": {
+     "bytes": 492,
+     "sha256": "2a8d3a3ab702d26a263120c8efa1d597cb5e2617eac45b309bb4608834136bb3"
+    },
+    "travelling/segment002/dispatch.json": {
+     "bytes": 336,
+     "sha256": "89d226c3ce1a5ef4692dc43a1ce98d7d638127e63f6a230473dabfd063645900"
+    },
+    "travelling/segment002/native-exit.json": {
+     "bytes": 721,
+     "sha256": "d9dc866234035c8eb1166792bd9661545971d7bc0f985a41bdafa10065ebd93f"
+    },
+    "travelling/segment002/request.json": {
+     "bytes": 338,
+     "sha256": "a9bda7d744a735ddaf272ecbe06190c9ecb03b71ee218a15a283c8a81f4b1f58"
+    },
+    "travelling/segment002/result.json": {
+     "bytes": 1119,
+     "sha256": "7b1c4970767d9287579fd86a2c8cfa506350294c45711b404db6b41096ef9d76"
+    },
+    "travelling/segment002/slurm-1473.err": {
+     "bytes": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "travelling/segment002/slurm-1473.out": {
+     "bytes": 15,
+     "sha256": "4225f6bdcc1c4b50a41ea56a59fdea2c42eee8f5e8dbbc18c2cebc1ed8c3b184"
+    },
+    "travelling/segment002/submission/openmhd-c02-jitter64-travelling-averaged-period-s002.held.json": {
+     "bytes": 2813,
+     "sha256": "0a5c8ae368b69415f5a556842e81e85852767f55c977e5beb2c6d7274b29fa88"
+    },
+    "travelling/segment002/submission/openmhd-c02-jitter64-travelling-averaged-period-s002.intent.json": {
+     "bytes": 1271,
+     "sha256": "94dd83f34777452e70210e608fe9b0d4efb708771fa767fad10b32575683aa44"
+    },
+    "travelling/segment002/submission/openmhd-c02-jitter64-travelling-averaged-period-s002.release-intent.json": {
+     "bytes": 20,
+     "sha256": "8af66feaba6958366689f1046dec567d385a2e3eb71627625bfcd07b0f2da744"
+    },
+    "travelling/segment002/submission/openmhd-c02-jitter64-travelling-averaged-period-s002.released.json": {
+     "bytes": 71,
+     "sha256": "fbd4c2a14b2a853dbeb632faaac8a983eeecfcefee9ce57770f3bf1bc11f1d5c"
+    },
+    "travelling/segment002/submission/openmhd-c02-jitter64-travelling-averaged-period-s002.submit.json": {
+     "bytes": 77,
+     "sha256": "b97fc11d01c2ad8790a9bc25a964e4fe94bdab89267e775b26a20306b4c87317"
+    },
+    "travelling/segment002/submission/scheduler.sbatch": {
+     "bytes": 492,
+     "sha256": "2a8d3a3ab702d26a263120c8efa1d597cb5e2617eac45b309bb4608834136bb3"
+    },
+    "travelling/segment003/dispatch.json": {
+     "bytes": 336,
+     "sha256": "bf2da36953d2c3e5030555d7dc105a80ec6e0b3a03b1cd710e4552dcd05f684d"
+    },
+    "travelling/segment003/request.json": {
+     "bytes": 339,
+     "sha256": "0a05e2265f9f4220e5da47f33eda4da07013e0d75d1652fa3cef0c05bef6ecc7"
+    },
+    "travelling/segment003/slurm-1497.err": {
+     "bytes": 314,
+     "sha256": "6dc5e45c5bb22d49b3c3168a71d16513d1f0736b238b3dbad1d5728526a483d3"
+    },
+    "travelling/segment003/slurm-1497.out": {
+     "bytes": 0,
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "travelling/segment003/submission/openmhd-c02-jitter64-travelling-averaged-period-s003.held.json": {
+     "bytes": 2813,
+     "sha256": "0036b00b3c861417e90ceee69bacf683b31f8d148f231cdb66c8bc757924c219"
+    },
+    "travelling/segment003/submission/openmhd-c02-jitter64-travelling-averaged-period-s003.intent.json": {
+     "bytes": 1271,
+     "sha256": "220f6ac0abbd265d28f4ebe1a17cf52a3e17741e06e1e49acc79c300f48bfebe"
+    },
+    "travelling/segment003/submission/openmhd-c02-jitter64-travelling-averaged-period-s003.release-intent.json": {
+     "bytes": 20,
+     "sha256": "00e964aadae8b16e7389f2dd5907742cffc3e8ee45083fe8f7d44f65e118d741"
+    },
+    "travelling/segment003/submission/openmhd-c02-jitter64-travelling-averaged-period-s003.released.json": {
+     "bytes": 71,
+     "sha256": "ffabe238dc34c5a5b204cb2aba7322ac3bc0023af783ed945dc9de8c15ca9728"
+    },
+    "travelling/segment003/submission/openmhd-c02-jitter64-travelling-averaged-period-s003.submit.json": {
+     "bytes": 77,
+     "sha256": "10363e0ee0fa6b0896484c3e7c569ea2e9f5e93b5f8e3f242764366a8d4fd910"
+    },
+    "travelling/segment003/submission/scheduler.sbatch": {
+     "bytes": 492,
+     "sha256": "2a8d3a3ab702d26a263120c8efa1d597cb5e2617eac45b309bb4608834136bb3"
+    },
+    "travelling/selection.json": {
+     "bytes": 738,
+     "sha256": "237f0b2533b14bfd417a212dc97adc7b29d4b4d840dfadd81e497b8866a882d9"
+    }
+   }
+  }
+ }
+}

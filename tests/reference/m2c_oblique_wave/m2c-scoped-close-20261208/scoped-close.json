@@ -1,0 +1,250 @@
+{
+ "schema": "openmhd.m2c.scoped-close.v1",
+ "milestone": "M2c",
+ "decision": "closed with a scoped qualification",
+ "date_utc": "2026-12-08",
+ "authorization": "On 8 December 2026 the project owner decided to close M2c with a scoped qualification, as was done for F01, F02 and C01 (relayed by the Orca coordinator; prompt.md). Strict C02 cannot pass: the four deforming families have no ladders and are not feasible at 16^3-64^3, and the jittered rigid travelling family was projected above 2% at 64^3. No threshold or gate definition changed.",
+ "claims_excluded": [
+  "AREPO equivalence",
+  "machine-precision magnetic divergence",
+  "strict C02",
+  "strict F01",
+  "B01 beyond the fixed and rigid pairs",
+  "C03",
+  "state-dependent motion"
+ ],
+ "gates": {
+  "M01": "passed",
+  "M02": "passed",
+  "S_CENTROID": "passed",
+  "S_CDOT": "passed",
+  "restart": "passed",
+  "midpoint_uniform_slab": "passed",
+  "F01": {
+   "verdict": "scoped qualification (1 December 2026), unchanged",
+   "qualification": "openmhd-f01-periodic-kinematic-low-dissipation-v1",
+   "strict_gate": "open",
+   "record": {
+    "path": "tests/reference/m2c_one_box_transport/low-dissipation-point-v1/f01-qualification.json",
+    "bytes": 49655,
+    "sha256": "6b068bb801c9af1ca881673bd50a7d8b20eb2707a23e1902963d02f924ba4b07"
+   }
+  },
+  "F02": {
+   "verdict": "scoped qualification, unchanged",
+   "qualification": "openmhd-f02-periodic-kinematic-characteristic-v1",
+   "record": {
+    "path": "tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-qualification.json",
+    "bytes": 2103,
+    "sha256": "441517379106698ef2bfb3039f277cca71be4f43d2536b71757e06447844525b"
+   }
+  },
+  "C01": {
+   "verdict": "passed (scoped C01 suite), unchanged",
+   "record": {
+    "path": "tests/reference/m2c_compact_fields/20261202-low-dissipation/c01-uniform-qualification.json",
+    "bytes": 28552,
+    "sha256": "f7801665c73304824ae7e10db463be6584534511a9303b22b4f4ffedbb2ec28b"
+   }
+  },
+  "C02": {
+   "verdict": "scoped qualification",
+   "qualification": "openmhd-c02-regular-fixed-rigid-projected-initial-v1",
+   "strict_gate": "open",
+   "scope": {
+    "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+    "source": "63e37d09949c5c2dc9911b7e813c93063db74adc",
+    "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+    "meshes": [
+     "regular (Cartesian)"
+    ],
+    "motions": [
+     "fixed",
+     "rigid (rest frame)"
+    ],
+    "waves": [
+     "standing",
+     "travelling"
+    ],
+    "resolutions": [
+     8,
+     16,
+     32,
+     64
+    ],
+    "cap_per_axis": 16
+   },
+   "gate": {
+    "minimum_finest_three_order": 1.8,
+    "maximum_finest_error": 0.02,
+    "changed": false
+   },
+   "families": [
+    {
+     "wave": "standing",
+     "mesh": "regular",
+     "motion": "fixed",
+     "passed": true,
+     "finest_three_order": 2.906977354314553,
+     "B_L1_over_amplitude": {
+      "8": 0.39639092363832207,
+      "16": 0.09511751650074335,
+      "32": 0.013180971583593111,
+      "64": 0.0016907747041713349
+     },
+     "ladder_job": "1452",
+     "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+     "source": "63e37d09949c5c2dc9911b7e813c93063db74adc"
+    },
+    {
+     "wave": "travelling",
+     "mesh": "regular",
+     "motion": "fixed",
+     "passed": true,
+     "finest_three_order": 2.7016417540970177,
+     "B_L1_over_amplitude": {
+      "8": 0.7173087752585078,
+      "16": 0.4193403696823665,
+      "32": 0.07451214596896832,
+      "64": 0.009908690484839255
+     },
+     "ladder_job": "1453",
+     "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+     "source": "63e37d09949c5c2dc9911b7e813c93063db74adc"
+    },
+    {
+     "wave": "standing",
+     "mesh": "regular",
+     "motion": "rigid",
+     "frame": "rigid-mesh-rest-v1",
+     "passed": true,
+     "finest_three_order": 2.7380770480969225,
+     "B_L1_over_amplitude": {
+      "8": 0.6493402316108166,
+      "16": 0.3329602510472901,
+      "32": 0.056584763007033176,
+      "64": 0.007480071453463378
+     },
+     "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+     "source": "63e37d09949c5c2dc9911b7e813c93063db74adc"
+    },
+    {
+     "wave": "travelling",
+     "mesh": "regular",
+     "motion": "rigid",
+     "frame": "rigid-mesh-rest-v1",
+     "passed": true,
+     "finest_three_order": 2.6127603984402183,
+     "B_L1_over_amplitude": {
+      "8": 0.7213218353937656,
+      "16": 0.5324543654680438,
+      "32": 0.10525457388900741,
+      "64": 0.014231277567590761
+     },
+     "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+     "source": "63e37d09949c5c2dc9911b7e813c93063db74adc"
+    }
+   ],
+   "records": [
+    {
+     "path": "tests/reference/m2c_oblique_wave/c02-regular-fixed-projected-20261208/verification.json",
+     "bytes": 50578,
+     "sha256": "b14fead7d8207c0deeb0e0325e818ddb2244e3fc44ecaa4021cb5b495605481d"
+    },
+    {
+     "path": "tests/reference/m2c_oblique_wave/c02-regular-rigid-full-period-ladders-20261206/verification.json",
+     "bytes": 13256,
+     "sha256": "e812530faf712410c343c8f3d1e22a9394ff56324664ddc53927272490890178"
+    }
+   ],
+   "carried_forward": {
+    "jitter_fixed": {
+     "residual_correction_v1": "both waves passed 8^3-64^3 (standing 1.164%/2.465, travelling 1.719%/2.652)",
+     "residual_correction_record": {
+      "path": "tests/reference/m2c_oblique_wave/c02-fixed-jitter64-period-recovery-20261206/common-binary-ladders.json",
+      "bytes": 5985,
+      "sha256": "56c0ef6692c8c7f7b11e55b12ded373f5310b97e749939ecbb9b33c614a8c7f7"
+     },
+     "projected_initial_v1": {
+      "standing": {
+       "8": 0.4181272700218679,
+       "16": 0.14140388917440902,
+       "32": 0.019892419962636715
+      },
+      "travelling": {
+       "8": 0.7061011166068838,
+       "16": 0.5279227776672377,
+       "32": 0.10315475502458787
+      }
+     },
+     "projected_initial_record": {
+      "path": "tests/reference/m2c_oblique_wave/c02-jitter-fixed-projected-20261208/verification.json",
+      "bytes": 84977,
+      "sha256": "a55e17264cb54a255a8656ea914cabaf0e9996dc678f517f1836cf1ff488ff20"
+     },
+     "status": "no projected-initial 64^3 result; chains stopped"
+    },
+    "jitter_rigid": {
+     "reviewed": {
+      "16": {
+       "standing": 0.4848,
+       "travelling": 0.647
+      },
+      "32": {
+       "standing": 0.0929,
+       "travelling": 0.1458
+      }
+     },
+     "status": "64^3 chains stopped; travelling projected at 2.1-3.3%"
+    },
+    "deforming": "no ladders for the four families; 16^3-64^3 out of reach with the current certified geometry path"
+   }
+  },
+  "B01": {
+   "verdict": "scoped to the fixed and rigid pairs",
+   "fixed_and_rigid": "all 16 fixed and rigid 8^3 wave pairs passed; largest difference 3.51e-13",
+   "deforming_windows_archived": {
+    "standing": "windows 1-31 of 128",
+    "travelling": "windows 1-32 of 128",
+    "largest_difference": 2.6239363901115394e-12,
+    "records": [
+     {
+      "path": "tests/reference/m2c_oblique_wave/c02-b01-rounded-window15-20261207/window15-and-continuation.json",
+      "bytes": 9778,
+      "sha256": "ced0ebc7eedd15ef6dec6d34011d3db573379083cebc7fa0452fa4c5632fb638"
+     },
+     {
+      "path": "tests/reference/m2c_oblique_wave/m2c-scoped-close-20261208/b01-deforming-windows.json",
+      "bytes": 158778,
+      "sha256": "5b3ac8be45a05e7e4939fc0220ccfb0754fef809e9e38ee3454b5635a756f381"
+     }
+    ]
+   },
+   "carried_forward": [
+    "remaining deforming windows",
+    "uniform mean field",
+    "rigid prescribed loop",
+    "coupled nonsmooth loop",
+    "rotations and permutations",
+    "restart pairs"
+   ]
+  },
+  "C03": "carried forward (not started as a gate; limits not frozen)",
+  "stage_packets": {
+   "verdict": "carried forward",
+   "open": [
+    "S-ORDER labelled endpoint comparison",
+    "S-PARTITION",
+    "nonconstant advective gauge on deforming meshes",
+    "strict shared-face divergence requirement",
+    "coupled flux validation on further topology paths",
+    "state-dependent motion and bounded U1-U4"
+   ]
+  }
+ },
+ "stopped_chains": {
+  "path": "tests/reference/m2c_oblique_wave/m2c-scoped-close-20261208/stopped-chains.json",
+  "bytes": 39632,
+  "sha256": "c1109dbc156f988ac6332d8f9710ee484a61231e96042bc5fb59debd7da9f6a2"
+ }
+}

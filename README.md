@@ -246,6 +246,14 @@ from $8^3$ through $64^3$. The standing and travelling magnetic errors at
 $64^3$ were 0.748% and 1.423%, with fitted orders of 2.738 and 2.613.
 [Regular rigid convergence plot](docs/images/m2c_moving/regular-rigid-full-period-ladders.png)
 
+The regular fixed waves passed the same refinement with the same executable,
+at 0.169% (standing) and 0.991% (travelling) on $64^3$. On 8 December 2026
+the owner closed M2c with a scoped qualification covering these four regular
+fixed and rigid families. B01 is scoped to its fixed and rigid wave pairs.
+The jittered and deforming families, the remaining B01 fixtures, the 3D blast
+and vortex benchmarks and the stage packets are carried forward as open
+work. [Gate status and scoped close](docs/galaxy/M2C_GATE_STATUS.md)
+
 Deforming 3D MHD, cross-node MPI scaling, mesh adaptation, local timesteps,
 general Galilean invariance and the full-duration magnetized merger retain separate
 validation gates. M1 acceptance

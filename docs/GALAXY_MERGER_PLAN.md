@@ -20,9 +20,12 @@ consistency execution also pass. Default-profile failures, the original failed
 metadata suite and measured limiter tradeoffs remain preserved.
 
 M2a accepted the static serial geometry reference on November 26. M2b accepted the
-static 3D spatial operators under revision 2 on November 27. M2c is the next mesh
-milestone and starts with prescribed motion and geometric conservation. The gravity
-and galaxy-component campaigns proceed under their own criteria. [M2a decision](../tests/reference/m2a_static_geometry/acceptance.json) · [M2b decision](../tests/reference/m2b_static_operators/acceptance.json) · [3D motion plan](galaxy/MESH_3D_SPEC.md).
+static 3D spatial operators under revision 2 on November 27. M2c covered prescribed
+motion, geometric conservation and coupled moving-mesh MHD. On December 8 the owner
+closed it with a scoped qualification for the regular fixed and rigid wave families.
+The deforming and jittered wave families, C03 and state-dependent motion are carried
+forward as open gates. The gravity and galaxy-component campaigns proceed under their
+own criteria. [M2a decision](../tests/reference/m2a_static_geometry/acceptance.json) · [M2b decision](../tests/reference/m2b_static_operators/acceptance.json) · [M2c scoped close](galaxy/M2C_GATE_STATUS.md) · [3D motion plan](galaxy/MESH_3D_SPEC.md).
 
 ## Intended components and model choices
 
