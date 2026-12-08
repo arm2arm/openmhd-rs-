@@ -35,7 +35,7 @@
   "1511": "laboratory-frame rigid segments, 4 steps",
   "1512": "64^3 thread scaling, 3 steps",
   "1513": "vortex 16^3 fixed, cap 2048",
-  "1514": "vortex 32^3 fixed, cap 4096 (bounded by the 1 h 55 min limit)",
+  "1514": "vortex 32^3 fixed, cap 4096; cancelled at t=0.353 (41 min 57 s), past the CFL minimum",
   "1515": "laboratory-frame rigid vortex segments with a binding cap"
  },
  "commands": {
@@ -70,19 +70,29 @@
    "stage_trace_sha256": "9c01fdd5333b46518cae5faecb1a88bc51b84b1f16be1c59ca169b1d357298b0"
   },
   "steps-periodic-blast-v1-n32": {
-   "result": null,
+   "result": {
+    "fixture": "periodic-blast-v1",
+    "n": 32,
+    "end": 0.02,
+    "cap": 512,
+    "threads": 8,
+    "returncode": 0,
+    "wall_seconds": 916.364538192749,
+    "job": "1509",
+    "node": "nnew001"
+   },
    "stderr_tail": [],
-   "stages": 563,
-   "last_step": 282,
-   "last_time": 0.011015624999999937,
+   "stages": 1026,
+   "last_step": 513,
+   "last_time": 0.02,
    "dt_first": 3.90625e-05,
    "cfl_first": 6.757332525182733e-05,
    "cfl_min": 6.685710818144247e-05,
    "cfl_over_dt_min": 1.7115419694449272,
-   "density_min": 0.3103250133925685,
+   "density_min": 0.2963898765969071,
    "pressure_min": 0.22050080836598343,
    "projection_iterations_max": 35,
-   "stage_trace_sha256": "8f8aa1e6fa9067de7876df04b8d2f8d3b5af77ab527673796fae7396b16eae37"
+   "stage_trace_sha256": "656aeb3d91b0331ae521a4408e97847cb6f7dac0816be8cf892328c678614832"
   },
   "steps-periodic-orszag-tang-v1-n16-cap2048": {
    "result": {
@@ -127,19 +137,31 @@
    "stages": 0
   },
   "steps-periodic-orszag-tang-v1-n32-cap4096": {
-   "result": null,
+   "result": {
+    "fixture": "periodic-orszag-tang-v1",
+    "n": 32,
+    "end": 1,
+    "cap": 4096,
+    "returncode": null,
+    "cancelled": true,
+    "cancelled_at": "2026-12-08T10:07:40Z",
+    "elapsed_at_cancel": "41:57 (squeue)",
+    "reason": "bounded calibration: cancelled after t>=0.35, past the 16^3 CFL minimum at t=0.18",
+    "job": "1514",
+    "node": "nnew001"
+   },
    "stderr_tail": [],
-   "stages": 487,
-   "last_step": 244,
-   "last_time": 0.0595703125,
+   "stages": 2890,
+   "last_step": 1445,
+   "last_time": 0.352783203125,
    "dt_first": 0.000244140625,
    "cfl_first": 0.0007723488580879345,
-   "cfl_min": 0.0007268141565163952,
-   "cfl_over_dt_min": 2.977030785091155,
-   "density_min": 0.17212929263525983,
-   "pressure_min": 0.08763926830942345,
-   "projection_iterations_max": 33,
-   "stage_trace_sha256": "71188a2ccc3dbe7edc367db30fa5193970bfa984a14ac294dcebcbcb782885ab"
+   "cfl_min": 0.0005565010926814605,
+   "cfl_over_dt_min": 2.2794284756232623,
+   "density_min": 0.03567476693434702,
+   "pressure_min": 0.006287927523376124,
+   "projection_iterations_max": 34,
+   "stage_trace_sha256": "f95965ff2f7b5760123c1d3122bbfdbf4b2c9fcf5cc1605f19f97939f2a85d7f"
   },
   "steps-periodic-orszag-tang-v1-n32-cflcap-rejected": {
    "result": {
@@ -346,6 +368,33 @@
   "total_seconds": 13800.077626909013,
   "steps": 1024,
   "step_seconds": 13.477
+ },
+ "vortex_cfl_scaling": {
+  "note": "smallest predictor CFL limit of the cap-bound default-operator vortex runs; 64^3 is projected with the 16^3/32^3 ratio at matching times (1.955-2.149 up to t=0.35)",
+  "n16": {
+   "cfl_min": 0.0011477713586417,
+   "time": 0.181640625,
+   "fraction_of_initial": 0.7319
+  },
+  "n32": {
+   "cfl_min": 0.0005565010926814605,
+   "time": 0.24267578125,
+   "fraction_of_initial": 0.7205,
+   "traced_until": 0.352783203125
+  },
+  "n64_projected": {
+   "cfl_min_range": [
+    0.000259,
+    0.000285
+   ],
+   "cap_count_c96": 6144,
+   "dt": 0.00016276041666666666,
+   "margin_range": [
+    1.59,
+    1.75
+   ]
+  },
+  "n32_staging_margin_c96": 1.71
  },
  "planning_step_seconds": {
   "8": 0.0197,

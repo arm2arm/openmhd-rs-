@@ -223,8 +223,8 @@ Everything except the two $64^3$ vortex runs fits in hours. Those two need
 **about one day each**, run concurrently. No run needs several days. The
 $64^3$ resolution is fixed by the registered CT allowances, so no cheaper
 vortex run can meet the accuracy gate. The cap per axis of 96 keeps a
-predicted CFL margin of about 1.5. A cap of 80 (17.6–19.8 hours) would leave
-a margin of 1.3–1.4.
+predicted CFL margin of about 1.6–1.75. A cap of 80 (17.6–19.8 hours) would
+leave a margin of 1.3–1.45.
 
 **Cheaper option.** Dropping the two rigid $64^3$ runs saves 4.6 node-hours
 but no wall time. C03 would then claim fixed-mesh accuracy only, with rigid
@@ -249,16 +249,18 @@ The C03 driver runs used its default operators, not the C03 configuration.
 | --- | --- |
 | Vortex with $\Delta t$ = CFL limit, $8^3$, $16^3$, $32^3$ | Rejected at step 1: `predictor CFL exceeded` (jobs 1508, 1510, 1511) |
 | Vortex $16^3$, cap 2,048 | Reached $t=1$ in 2,048 steps (330 s). Smallest CFL limit $1.148\times10^{-3}$ at $t=0.18$, 0.732 of the initial value; margin at least 2.35 |
-| Vortex $32^3$, cap 4,096 | Initial CFL limit $7.72\times10^{-4}$, 2.03 times smaller than at $16^3$ |
+| Vortex $32^3$, cap 4,096 | Cancelled at $t=0.353$ after 1,445 steps (42 min), past the minimum. Initial CFL limit $7.72\times10^{-4}$; smallest $5.565\times10^{-4}$ at $t=0.24$, 0.721 of the initial value and 2.06 times smaller than at $16^3$. With $c=96$ the margin would be 1.71 |
 | Blast $16^3$, cap 256 | Reached $t=0.02$ in 257 steps. The CFL limit stayed at $1.351\times10^{-4}$ (the cleaning bound in the hot gas), margin 1.73 |
-| Blast $32^3$, cap 512 | Margin 1.71 |
+| Blast $32^3$, cap 512 | Reached $t=0.02$ in 513 steps (916 s on 8 threads). Margin 1.71 |
 | Laboratory-frame rigid, 4 steps | $8^3$ and $16^3$ took 0.5–6.2 s including initialization |
 | $64^3$ projected-initial step (C02 executable) | 12.35 s at 8 threads, 11.25 s at 16, 10.84 s at 24; initialization 34, 25 and 22 s |
 
-Projected to $64^3$, the vortex CFL limit is about $2.5$–$2.8\times10^{-4}$
+The $16^3$ to $32^3$ CFL ratio stayed between 1.96 and 2.15 up to $t=0.35$.
+Projected to $64^3$, the vortex CFL limit is about $2.6$–$2.85\times10^{-4}$
 at its smallest. With $c=96$ the step is $1.63\times10^{-4}$, a margin of
-about 1.5–1.7. The vortex minimum pressure fell to 0.0086 at $16^3$ with the
-default operators, below the CT reference's 0.088. Positivity is a real risk,
+about 1.6–1.75. The vortex minimum pressure fell to 0.0086 at $16^3$ and to
+0.0063 at $32^3$ (by $t=0.35$) with the default operators, below the CT
+reference's 0.088. Positivity is a real risk,
 which the staging runs test first.
 
 ## Decisions for the owner
