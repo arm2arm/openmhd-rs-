@@ -1,0 +1,149 @@
+{
+  "caps": {
+    "maximum_finest_error": 0.02,
+    "minimum_finest_three_order": 1.8
+  },
+  "decision": {
+    "B_L1_over_amplitude": [
+      0.39639092363832207,
+      0.09511751650074335,
+      0.013180971583593111,
+      0.0016907747041713349
+    ],
+    "binary": "8c2813ee966b95c409acce2f79fba1f7866fd08b66fa939a09eee1a957a6e80d",
+    "cap_per_axis": 16,
+    "checks": {
+      "all_cases": true,
+      "finest_relative_error": true,
+      "finest_three_order": true
+    },
+    "face_reconstruction": "compact-cell-averages-projected-initial-v1",
+    "finest_three_order": 2.906977354314553,
+    "mesh": "regular",
+    "motion": "fixed",
+    "native_builds": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "native_runs": [
+      [
+        "newton-slurm:1436"
+      ],
+      [
+        "newton-slurm:1440"
+      ],
+      [
+        "newton-slurm:1444"
+      ],
+      [
+        "newton-slurm:1448"
+      ]
+    ],
+    "newton_period_origins": [
+      {
+        "input_manifest_sha256": "fd8fb1278616ad0415c27e1c8738bc2606bf115d422bb400b11f557a5c294968",
+        "kind": "slurm",
+        "native_job_id": "1436",
+        "native_stdout_sha256": "812abe59b27e2e79a7ebca262a2aee8c1d94435ad7df25d10e7e89e89d08f6ae",
+        "review_job_id": "1437",
+        "review_sha256": "a33b4255a5472a22ed7c96449de8ede8b6a6512d7433f778774afdf8c02a44c9"
+      },
+      {
+        "input_manifest_sha256": "645478a2da28bc329b876e1023e6405f6e545bc33d574b4147fcaae83b9dbd81",
+        "kind": "slurm",
+        "native_job_id": "1440",
+        "native_stdout_sha256": "305545d28b78adb760a4fdc3e333cfae7b36ba72ac895962ea775921f2f991f7",
+        "review_job_id": "1441",
+        "review_sha256": "56fcdecdc77ff8f6702ad0208cbdcdaec2b335b7b90f47cb8e170fed9748e674"
+      },
+      {
+        "input_manifest_sha256": "8f6199168f55b736935ec9ddbc568a90c0c31a34f90c1a3c807cb83a40d2f991",
+        "kind": "slurm",
+        "native_job_id": "1444",
+        "native_stdout_sha256": "f47228db811bd74a37d159164ebce9625d43fa3c5a422c9efd141cfda22e5df6",
+        "review_job_id": "1445",
+        "review_sha256": "6cba72177d68ca5be8041c0f4a7b182d4f3a9070dea46e7779459fb37ac23312"
+      },
+      {
+        "input_manifest_sha256": "249a55c9984756c266a4058070ff67c61a680176704a37e2d9a1d1fcc345576d",
+        "kind": "slurm",
+        "native_job_id": "1448",
+        "native_stdout_sha256": "fd04bc7074fcf014a8d4575f59ebec71445b721cdfa00ff679e203f92d476341",
+        "review_job_id": "1449",
+        "review_sha256": "cadefcbc7cffdf1f663ab981e60065c2a840feaa807f9f8deeec45dd6f767255"
+      }
+    ],
+    "passed": true,
+    "resolutions": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "schema": "m2c-full-period-wave-ladder-v3",
+    "slope_standard_error": 0.03217170295599047,
+    "source": "63e37d09949c5c2dc9911b7e813c93063db74adc",
+    "wave": "standing"
+  },
+  "job": "1452",
+  "origins": [
+    {
+      "origin": {
+        "input_manifest_sha256": "fd8fb1278616ad0415c27e1c8738bc2606bf115d422bb400b11f557a5c294968",
+        "kind": "slurm",
+        "native_job_id": "1436",
+        "native_stdout_sha256": "812abe59b27e2e79a7ebca262a2aee8c1d94435ad7df25d10e7e89e89d08f6ae",
+        "review_job_id": "1437",
+        "review_sha256": "a33b4255a5472a22ed7c96449de8ede8b6a6512d7433f778774afdf8c02a44c9"
+      },
+      "period": {
+        "bytes": 3145,
+        "sha256": "891aa96d3301fef384569743246bd4a63b1665fe287b2d95a922c7717b9b794b"
+      }
+    },
+    {
+      "origin": {
+        "input_manifest_sha256": "645478a2da28bc329b876e1023e6405f6e545bc33d574b4147fcaae83b9dbd81",
+        "kind": "slurm",
+        "native_job_id": "1440",
+        "native_stdout_sha256": "305545d28b78adb760a4fdc3e333cfae7b36ba72ac895962ea775921f2f991f7",
+        "review_job_id": "1441",
+        "review_sha256": "56fcdecdc77ff8f6702ad0208cbdcdaec2b335b7b90f47cb8e170fed9748e674"
+      },
+      "period": {
+        "bytes": 3105,
+        "sha256": "d8f64dd3847d460d50ea253316a19b69fdc72a07ab9a48de2f2d450f73139537"
+      }
+    },
+    {
+      "origin": {
+        "input_manifest_sha256": "8f6199168f55b736935ec9ddbc568a90c0c31a34f90c1a3c807cb83a40d2f991",
+        "kind": "slurm",
+        "native_job_id": "1444",
+        "native_stdout_sha256": "f47228db811bd74a37d159164ebce9625d43fa3c5a422c9efd141cfda22e5df6",
+        "review_job_id": "1445",
+        "review_sha256": "6cba72177d68ca5be8041c0f4a7b182d4f3a9070dea46e7779459fb37ac23312"
+      },
+      "period": {
+        "bytes": 3112,
+        "sha256": "0aac17d3451cd6dd3e1d9ce650e30572d0ce73c752aba0df7c361865d3c6f3a7"
+      }
+    },
+    {
+      "origin": {
+        "input_manifest_sha256": "249a55c9984756c266a4058070ff67c61a680176704a37e2d9a1d1fcc345576d",
+        "kind": "slurm",
+        "native_job_id": "1448",
+        "native_stdout_sha256": "fd04bc7074fcf014a8d4575f59ebec71445b721cdfa00ff679e203f92d476341",
+        "review_job_id": "1449",
+        "review_sha256": "cadefcbc7cffdf1f663ab981e60065c2a840feaa807f9f8deeec45dd6f767255"
+      },
+      "period": {
+        "bytes": 3123,
+        "sha256": "dcf84ac7515daef970f24a923bbd3cf555dfef9709d83706de6c1168c800da4c"
+      }
+    }
+  ]
+}
