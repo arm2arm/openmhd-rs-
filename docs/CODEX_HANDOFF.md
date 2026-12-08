@@ -2,6 +2,26 @@
 
 *Prepared November 3, 2026. This is a curated, faithful project-context summary of the ChatGPT discussion, **not** a verbatim export of the ChatGPT conversation or a transferable Codex chat session.*
 
+## M2c checkpoint (2026-12-08, scoped close)
+
+On 8 December 2026 the owner closed M2c with a scoped qualification, as was
+done for F01, F02 and C01. C02 holds the scoped qualification
+`openmhd-c02-regular-fixed-rigid-projected-initial-v1`. It covers the regular
+fixed and rigid standing and travelling families with
+`compact-cell-averages-projected-initial-v1` on one executable at
+$8^3$–$64^3$. B01 is scoped to the 16 fixed and rigid wave pairs. The
+deforming $8^3$ windows are archived through window 31 (standing) and window
+32 (travelling) of 128. The strict C02 gate is open: the deforming families
+have no ladders, and the jittered rigid travelling family was projected above
+2% at $64^3$. The jittered fixed families are open too. They passed with the
+residual-correction profile, but with projected-initial they were reviewed
+only through $32^3$. The jittered C02 families, the remaining B01 work, C03
+and the stage packets are carried forward. The four jittered $64^3$ chains
+and the two B01 deforming chains were stopped on Newton with verified
+checkpoints, recorded for a later resume. No threshold or gate definition
+changed.
+[Gate status, stopped chains and carried-forward items](galaxy/M2C_GATE_STATUS.md)
+
 ## M2c checkpoint (2026-12-07, consolidated C02 branch and gate status)
 
 The C02 branch `arm2arm/m2c-c02-certified-advance` now contains the
