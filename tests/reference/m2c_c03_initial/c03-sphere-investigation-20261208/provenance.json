@@ -1,0 +1,109 @@
+{
+  "authorization": "On 8 December 2026 the owner asked for an investigation of the failed C03 sphere field-advection ladder using only existing data: no new Newton runs, no change to the freeze, limits or ladder, and no rerun (relayed by the Orca coordinator; prompt.md).",
+  "binary_sha256": "a0a0370d3d9fa7a3065bc392d4bfe9df5238cf40c1e37709a7d834119f0057b4",
+  "campaign": "c03-campaign-20261208-a02 in the Newton project scratch root (Phase 1 jobs 1527-1542, ladder reduction job 1543)",
+  "command": "PYTHONPATH=benchmarks/m2/c03:benchmarks/m2/c03/athena:benchmarks/m2/advection:benchmarks/m2/alfven:scripts:reana python3 -B benchmarks/m2/c03/diagnose_sphere_ladder.py RUNS TARGETS REVIEWS diagnosis.json (local, numpy, about 3 s); a second run reproduced the same JSON",
+  "date_utc": "2026-12-08",
+  "diagnosis": {
+    "file": "diagnosis.json",
+    "sha256": "37cd1d92420eb853ce76d4aa755fb91f5b9a307eef377e802db3750557699d80"
+  },
+  "extraction": "On the Newton login node, without a job: awk '/^C03_SNAPSHOT /{i=1} i{print} /^END_SNAPSHOT /{i=0}' stitched.txt. Each full stitched.txt hash equals the trace_sha256 of its reviewed ladder level; the copied snapshot blocks, initial exports and targets were re-hashed locally and match.",
+  "not_archived": "the snapshot blocks (up to 64 MB at 32^3), initial exports and targets stay on Newton; their hashes are above",
+  "phase1_ladder_reviews": {
+    "ladder-sphere-fixed.json": "18e83b4dec1519318b01fbb36e35108ebb9fcf7a125cd8b97bfe50fab2ceb3f9",
+    "ladder-sphere-rigid.json": "a75e4263d538011192a67c5b55c2ddd24941bd12c1ac21904b8598d1886ee753",
+    "ladder-tube_z-fixed.json": "2e5803437376da1a3cfdb948f165c417f322386a7843136474dc79089bd7de3f",
+    "ladder-tube_z-rigid.json": "00f12a1f8f4e38b976db145e540c1ddfefd9da64852b35c9136409f2e0db8ad6"
+  },
+  "runs": {
+    "advection-sphere-n16-fixed": {
+      "initial_sha256": "1b8558af13aa1ad17653776f264e73f36eb352f138b2fe8fc5cb7c0d5c2a4e41",
+      "snapshot_block_sha256": "dc1e9914a196d3a05cae8de5a96dee02b55f35498446d5b7e969a40fb21865e6",
+      "stitched_trace_sha256": "dbbf052d17f75ec37178fbf6a6b3f4efcf28b13ca1d5dd821815aa369ef2fbab"
+    },
+    "advection-sphere-n16-rigid": {
+      "initial_sha256": "865a0ce84b0d9aaaab68f0bc53f479369753fdad795b9cd08e8a5123e30de3e8",
+      "snapshot_block_sha256": "7145594ca7fc13607e89b8ec380f6e9cf1c60a6a018ce31ae1d888c448fc358f",
+      "stitched_trace_sha256": "37334cf187d0f0ea3777c52812f8adc29c0c88dbee3b5df5153d7955578f2a9f"
+    },
+    "advection-sphere-n32-fixed": {
+      "initial_sha256": "9af266e09c2150c76dec5ea4520edea0894524f65462b13035a605a728a05f84",
+      "snapshot_block_sha256": "906e5456c3da655aadbe820e41eb2aa65ab8717bd46acdb52aec1e4451cbed39",
+      "stitched_trace_sha256": "2b7fd6e5dd0a8fad8d7258c002fa811855b71d4740515b8e38d6a2aa7577f96a"
+    },
+    "advection-sphere-n32-rigid": {
+      "initial_sha256": "57a871c40d49d7ff57a2d5308d44968fe601cf1c506ddede9086edeb3e8ce7f7",
+      "snapshot_block_sha256": "ebcfe431d47cd34b7d0f206953f1d11857a4ee15bd16084c2fa066b1ba750164",
+      "stitched_trace_sha256": "1c502cccb5f1c1507d5cc27e2a8538a4ccd44b787a8f6cbe4ccd6234552903c4"
+    },
+    "advection-sphere-n8-fixed": {
+      "initial_sha256": "6be15344b2d34cf190f4faafbbeec16b403c420f45ffe907f89851da4105c6d2",
+      "snapshot_block_sha256": "7ee69e32a3b21015afe3b689c2732192a9c46b108cd692102339cda9dcf6de61",
+      "stitched_trace_sha256": "41ef40e0c731c4cd892f8b5e029c792f63f517fff63e22a03a738322945a7390"
+    },
+    "advection-sphere-n8-rigid": {
+      "initial_sha256": "7d76d0a40d3dec0bc465d4e1e449c009c130779075b3963cb6c7a39349c9e9ec",
+      "snapshot_block_sha256": "e5136b3dc6ba7b0795ac3bac7156556584daca1acc76d208dad499510f346169",
+      "stitched_trace_sha256": "40a5164a4239b3d8da3b5295b609b1151c58215ef99def08c7636b31ccc0ec3d"
+    },
+    "advection-tube_z-n16-fixed": {
+      "initial_sha256": "89d0f1a441051d54f441df8367d5ec791f526df1e56190c6cf843612c9b9cf57",
+      "snapshot_block_sha256": "de6b26da467f8ac0934d6d6d92021c3c922125db593ea08fea71b8a9a9f53349",
+      "stitched_trace_sha256": "30e8e77d7649c62f088c5140857d86992294dbdec53b8d3bad4f7a9e71e6fd46"
+    },
+    "advection-tube_z-n16-rigid": {
+      "initial_sha256": "1d6267f3d47865061a8339157a7b2272928e07e8699b264b4168db7d69d5841d",
+      "snapshot_block_sha256": "47ba74038408735efb7d0112800e421522f3dd8ef01173758f978189c627df08",
+      "stitched_trace_sha256": "612023bcb9107e7b94d7f1baf915e331b529c577d1c4710b904f33a7ca7bc232"
+    },
+    "advection-tube_z-n32-fixed": {
+      "initial_sha256": "b86cbbe6790a0ec21e77996f47f3b555eef3be32c946501c5d40998d9f402d29",
+      "snapshot_block_sha256": "db119313f19d00d0fadd7cb0fcd3ad800616817ba39d9cea0a52e133f39b846f",
+      "stitched_trace_sha256": "4bbc3de84f6611a9c0a6de541f2175512986b4d50a30fe1800791c60e2bbf2f0"
+    },
+    "advection-tube_z-n32-rigid": {
+      "initial_sha256": "3d18ef4bfcc93c3fec43a2c79c75f244bdb7948a0a720005c80ccfe83ec8dfa9",
+      "snapshot_block_sha256": "1476818bb6b77c16f98b60c3ab0738244ca6747806fa1f3016f2c46c7cc95df1",
+      "stitched_trace_sha256": "fa21f79a3375c13ff8ac451b239fda3b8b416326ef49f350834dc94626ada0bb"
+    },
+    "advection-tube_z-n8-fixed": {
+      "initial_sha256": "d5e2f67f0b9fe18ab79cb5312d21357cc6a269babc462cf0cbcca1eb4378205d",
+      "snapshot_block_sha256": "a3852144aa255fb180ce2a3b5277d57e8048c1b30da40adc43589b66787674e2",
+      "stitched_trace_sha256": "7ce74b2bf0e7c8fc0820fcc590181cf5095348fdf279fc06060ace9d163d0ba3"
+    },
+    "advection-tube_z-n8-rigid": {
+      "initial_sha256": "5de1edb26dc7a8dfc4b1d029aa3627a9f008432e378634559cab6e67e80f3331",
+      "snapshot_block_sha256": "ff4df0333b452a290cb187899c5b3b1004fc937e565f415e6a9a95b7ce52d8ef",
+      "stitched_trace_sha256": "84fee989de98891165171600b60a19496f05d621afe3b35ea3cb0aeac9a85747"
+    }
+  },
+  "schema": "openmhd-c03-sphere-investigation-provenance-v1",
+  "source_of_runs": "dea3a7c4c3fc00e6823184422c6573a63faa9703",
+  "targets": {
+    "sphere-16": {
+      "record_sha256": "863c00e82009aa5200a1827bc0ae96349314a2329216b9c9ebf39f110d5b32f0",
+      "targets_sha256": "a06661a5216e634c62e3822000768640504e1095184d4178a124777ce3f48c8f"
+    },
+    "sphere-32": {
+      "record_sha256": "132bc19464ebb4ab6f872d81beeda976d0bedc5f3a8bda9d144458e272effeb6",
+      "targets_sha256": "fed5f259a5f2c2a1d7a11fec1e1fe86cd863a44e9b650f0a47010780ca86bb4d"
+    },
+    "sphere-8": {
+      "record_sha256": "1836f91b4c2971a6f669937dc3e2fa3d4d09ee7e8992c6a56ecf26f23e3a3156",
+      "targets_sha256": "c0f25a4e2de149e9a207c98c3c9a54ddcd18bc565722f3abc51eda2773dc67c5"
+    },
+    "tube_z-16": {
+      "record_sha256": "1ada4c98681c5c11731ac8b7046f76ccc1ae9cb7225faf654b4285bd2ff4e16a",
+      "targets_sha256": "bc1a80d266140989c8699e146cb073faf95cb4d2d59afa9eb3e1523451e69915"
+    },
+    "tube_z-32": {
+      "record_sha256": "a3671c1fadc332c679a293b7f78167815a4cd7402c2983a34df6b98f499031ef",
+      "targets_sha256": "d3c9f1f360b95f3ab05a9ca447a094d23698b9e4f6aeab89aaf457f4adf38c0a"
+    },
+    "tube_z-8": {
+      "record_sha256": "7ff1ddd1d9b7f0154fcf43bbc90e01e2cc56648c3cbb38f59ea69356b32ea6a2",
+      "targets_sha256": "83d23f9dda87d1278f1a2319d303b34f6ac6787387ae9889dbef889c2250e0a9"
+    }
+  }
+}

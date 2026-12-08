@@ -1492,3 +1492,24 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > - Do not touch the held B01 or C1 jobs, or any C1 work.
 >
 > Rules: don't touch GitHub issues and don't merge. You own each PR you open until it is ready to merge: watch its checks and reviews, fix what fails or is asked, then report.
+
+**14:51:14 · Orca (owner decision relayed to Claude Code; time recorded when filed)**
+
+> The owner decided on 8 December 2026:
+> - PR #87 is merged into main at 4030df90.
+> - Investigate now why the sphere field-advection ladder fails: order 0.64 fixed and 0.68 rigid over 8–16–32, against the frozen limit of 1.8. The tube passes.
+>
+> Rules for this investigation:
+> - No new Newton runs. Use only what already exists: the Phase 1 traces and endpoints, the F02 records and targets, and the M2c F02 history. Local analysis is fine, and so are cheap local evaluations under a few minutes that need no campaign run.
+> - No change to the freeze, the limits or the ladder, and no rerun.
+> - Phase 2 (jobs 1544–1547) keeps running untouched under its stop rules. It comes first: report its start, any stop, and its end as planned.
+>
+> Questions to answer, each with evidence and labelled as measured or interpreted:
+> 1. Where does the sphere error come from at each resolution? Split it into initial projection misfit (finding N2: at 8³ it is about E8), advection or transport error, and reconstruction or limiter clipping at the sphere edge. Give per-resolution numbers.
+> 2. Is the low order a pre-asymptotic effect of 8³? What do the 16→32 ratio alone and the error trend suggest? Is the 8³ point dominated by the projection misfit?
+> 3. How does this compare with the earlier F02 sphere results in M2c (characteristic-v1 and the scoped F02 verdict)? Is this a known limit of the sphere's shape (a sharp edge or a compact-support kink) on this operator?
+> 4. What would actually change the verdict, and what would each option cost? For example a 64³ point, or a different fixture. State plainly that any such change is post hoc and needs the owner's approval. Do not do any of it.
+>
+> Write the findings in a short note: benchmarks/m2/c03/SPHERE_INVESTIGATION.md. It can go in the final report PR, or in its own small PR to main if the report is still far off. Then report to me in a few lines.
+>
+> Same rules as before: don't touch issues, don't merge, don't touch C1 or the held jobs, and submit any Newton job only as arm2arm. This investigation needs none.
