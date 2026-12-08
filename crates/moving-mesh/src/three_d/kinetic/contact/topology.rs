@@ -2,7 +2,7 @@
 mod enclosure;
 use super::{
     KineticCell3, KineticCellPath3, OwnerConstraint3,
-    predicates::{KineticHalfspaces3, KineticPredicate3, PlaneColumn3},
+    predicates::{KineticHalfspaces3, KineticPredicate3, PlaneColumn3, PrefixMinors3},
 };
 use crate::three_d::{
     GeometryError3,
@@ -549,6 +549,7 @@ fn enumerate_minors(
     // signs consumed by the phase sweep for positive-area facets.
     let masks = (1_u8..16)
         .filter(|mask| matches!(scope, MinorScope::Exhaustive) || matches!(*mask, 0b0111 | 0b1111));
+    let mut minors = PrefixMinors3::new(halfspaces, inventory.keys)?;
     for order in 1..=4 {
         let columns_for_order: Vec<_> = masks
             .clone()
@@ -584,7 +585,7 @@ fn enumerate_minors(
                     .filter(|(i, _)| mask & (1 << i) != 0)
                     .map(|(_, column)| column)
                     .collect();
-                let predicate = halfspaces.minor(&rows, &columns)?;
+                let predicate = minors.minor(&row_indices, mask)?;
                 if predicate.coefficients().next().is_none() {
                     inventory.persistent_minors += 1;
                     inventory.first_open_signs.push(0);

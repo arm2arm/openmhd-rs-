@@ -4380,6 +4380,51 @@ first line to contain only its schema word. The corrected checker
 verified the original capture with the full header and face count.
 [Exact clock, raw timings and build and test receipts](../../../tests/reference/m2c_oblique_wave/c02-owner-clip-reuse-6d6788927f/verification.json).
 
+### Faster certified owner-path planning (8 December 2026)
+
+On the regular deforming $8^3$ lattice, certified owner-path topology
+planning took about 91% of a metric-event step. Three exact changes
+reduce it without changing any certified result.
+
+1. The enumerated minors are expanded along their last row. The
+   lower-order minors of the current leading rows are kept, so each is
+   formed once per prefix. With exact normalized coefficients every
+   minor is the same polynomial as the direct cofactor expansion, which
+   remains the reference.
+2. Root isolation divides out the exact start root $s^k$. Sturm chains
+   are built for the cofactor only when an interval-Horner enclosure
+   does not already exclude every root on $[0,1]$. The cofactor has the
+   same distinct roots and multiplicities on $(0,1]$. In the profiled
+   step every one of the 2,556,304 isolations had a start root and no
+   other root. Building their Sturm chains had taken 135 of the 139
+   CPU-seconds spent in isolation.
+3. Dyadic significands of up to 16 limbs are stored inline. Addition,
+   subtraction and multiplication use plain slice loops.
+
+The same minors, strict signs, roots, bases and witnesses are still
+checked, and no gate changes. With the registered B01 $8^3$ catalog,
+four threads and cap $T/128$, one metric-event step emitted
+byte-identical output. The standing wave dropped from 152.4 to 29.3 s
+and the travelling wave from 164.6 to 30.3 s, measured locally. The
+complete standing B01 window 1 (one plan, then 256 steps) took 359.3 s
+before and 195 s after. Its 2,523,609 output lines agree, apart from
+the checkpoint line that binds the executable fingerprint. The steps now
+dominate the window, mostly exact halfspace clipping during
+re-tessellation. New unit tests compare each path with the previous
+implementation.
+[Local timings and hashes](../../../tests/reference/m2c_oblique_wave/c02-event-path-speed-20261208/local-8cubed.json)
+
+Newton repeated the comparison with both sources built by the same Linux
+toolchain (jobs 1485–1494). The build job also ran `cargo fmt`, clippy
+and the 285 moving-mesh release tests. On four cores the resolved-limiter
+step took 462.6 s before and 96.1 s after, for both waves. B01 window 1
+took 1,170.9 s and 1,169.3 s before and 626.7 s and 626.6 s after. All
+four outputs agree line for line apart from the one `EVENT_CHECKPOINT`
+line per window. The checkpoint files have the same length and differ in
+95 and 96 of 82,500 bytes. The comparison counts these bytes but does
+not decode them.
+[Newton comparison](../../../tests/reference/m2c_oblique_wave/c02-event-path-speed-20261208/newton-comparison.json)
+
 ### Parallel shared-face experiment
 
 The indexed tessellator stages matched owner polygons in bounded batches.

@@ -260,30 +260,69 @@ pub(super) fn isolate(p: Polynomial, bits: u8) -> Result<CircuitRoots3> {
     let start_sign = p.sign_at(&a)?;
     let end_sign = p.sign_at(&b)?;
     let first_open_sign = p.side(&a, true)?;
-    let mut chains = vec![Sturm::new(p)?];
-    loop {
-        let gcd = chains.last().unwrap().0.last().unwrap();
-        if gcd.0.len() <= 1 {
-            break;
-        }
-        chains.push(Sturm::new(gcd.clone())?);
+    // A root at the start has the multiplicity k of the vanishing low
+    // coefficients. The cofactor p / s^k is nonzero at the start and has
+    // the same distinct roots, with the same multiplicities, on (0,1].
+    // Isolating them on the cofactor alone gives the same bins and
+    // multiplicities as the chains of p, whose gcd members carry s^(k-j).
+    let start_multiplicity = p.0.iter().take_while(|c| c.sign() == 0).count();
+    let mut roots = Vec::new();
+    if start_multiplicity > 0 {
+        roots.push(DyadicRoot3 {
+            lower: 0,
+            upper: 0,
+            multiplicity: u8::try_from(start_multiplicity)
+                .map_err(|_| GeometryError3::ResourceLimit("root multiplicity"))?,
+        });
     }
-    let mut work = Isolation {
-        bits,
-        chains,
-        roots: Vec::new(),
-    };
-    let unit = 1_u64 << bits;
-    work.point(0, &a)?;
-    work.between(0, unit, &a, &b)?;
-    work.point(unit, &b)?;
+    let cofactor = Polynomial(p.0[start_multiplicity..].to_vec());
+    // A certified strict sign on the closed interval excludes every root,
+    // so the Sturm chains would bracket nothing.
+    if enclosure_sign(&cofactor, &a, &b)? == 0 {
+        let mut chains = vec![Sturm::new(cofactor)?];
+        loop {
+            let gcd = chains.last().unwrap().0.last().unwrap();
+            if gcd.0.len() <= 1 {
+                break;
+            }
+            chains.push(Sturm::new(gcd.clone())?);
+        }
+        let mut work = Isolation {
+            bits,
+            chains,
+            roots,
+        };
+        let unit = 1_u64 << bits;
+        work.point(0, &a)?;
+        work.between(0, unit, &a, &b)?;
+        work.point(unit, &b)?;
+        roots = work.roots;
+    }
     Ok(CircuitRoots3::Isolated {
         degree: degree as u8,
         fraction_bits: bits,
         start_sign,
         end_sign,
         first_open_sign,
-        roots: work.roots,
+        roots,
+    })
+}
+
+/// Horner interval arithmetic for 0 <= lo <= hi. A nonzero result is a
+/// strict sign of the polynomial throughout the closed interval. Zero means
+/// only that the enclosure contains zero.
+fn enclosure_sign(p: &Polynomial, lo: &D, hi: &D) -> Result<i8> {
+    let (mut lower, mut upper) = (D::zero(), D::zero());
+    for c in p.0.iter().rev() {
+        lower = lower.mul(if lower.sign() >= 0 { lo } else { hi })?.add(c)?;
+        upper = upper.mul(if upper.sign() >= 0 { hi } else { lo })?.add(c)?;
+    }
+    Ok(if lower.sign() > 0 {
+        1
+    } else if upper.sign() < 0 {
+        -1
+    } else {
+        0
     })
 }
 
@@ -291,16 +330,9 @@ pub(super) fn isolate(p: Polynomial, bits: u8) -> Result<CircuitRoots3> {
 /// root. Horner interval arithmetic usually proves separated guard planes
 /// directly. Sturm's distinct-root count also detects a tangent contact.
 pub(super) fn strict_sign(p: &Polynomial, lo: &D, hi: &D) -> Result<i8> {
-    let (mut lower, mut upper) = (D::zero(), D::zero());
-    for c in p.0.iter().rev() {
-        lower = lower.mul(if lower.sign() >= 0 { lo } else { hi })?.add(c)?;
-        upper = upper.mul(if upper.sign() >= 0 { hi } else { lo })?.add(c)?;
-    }
-    if lower.sign() > 0 {
-        return Ok(1);
-    }
-    if upper.sign() < 0 {
-        return Ok(-1);
+    let enclosed = enclosure_sign(p, lo, hi)?;
+    if enclosed != 0 {
+        return Ok(enclosed);
     }
     let start = p.sign_at(lo)?;
     if start == 0 || start != p.sign_at(hi)? {
@@ -538,6 +570,90 @@ mod tests {
         assert_eq!(compare(&a, &repeated), Ordering::Greater);
         assert_eq!(compare(&repeated, &a), Ordering::Less);
         assert_eq!(compare(&b, &repeated.neg()), Ordering::Equal);
+    }
+
+    /// Isolation with the chains of the full polynomial, as before the
+    /// start-root cofactor and the enclosure prescreen.
+    fn isolate_with_full_chains(p: Polynomial, bits: u8) -> Result<CircuitRoots3> {
+        if p.0.is_empty() {
+            return Ok(CircuitRoots3::Persistent);
+        }
+        let degree = p.0.len() - 1;
+        let a = D::zero();
+        let b = D::one();
+        let start_sign = p.sign_at(&a)?;
+        let end_sign = p.sign_at(&b)?;
+        let first_open_sign = p.side(&a, true)?;
+        let mut chains = vec![Sturm::new(p)?];
+        loop {
+            let gcd = chains.last().unwrap().0.last().unwrap();
+            if gcd.0.len() <= 1 {
+                break;
+            }
+            chains.push(Sturm::new(gcd.clone())?);
+        }
+        let mut work = Isolation {
+            bits,
+            chains,
+            roots: Vec::new(),
+        };
+        let unit = 1_u64 << bits;
+        work.point(0, &a)?;
+        work.between(0, unit, &a, &b)?;
+        work.point(unit, &b)?;
+        Ok(CircuitRoots3::Isolated {
+            degree: degree as u8,
+            fraction_bits: bits,
+            start_sign,
+            end_sign,
+            first_open_sign,
+            roots: work.roots,
+        })
+    }
+
+    #[test]
+    fn start_root_cofactor_isolation_matches_the_full_chains() {
+        // Cofactors with no root, simple, repeated, irrational, dyadic and
+        // endpoint roots in (0,1], and roots outside it.
+        let irrational = p(&[1., -8., 8.]);
+        let cofactors = [
+            p(&[3.]),
+            p(&[-0.5]),
+            p(&[1., 1.]),
+            p(&[-1., 3.]),
+            p(&[-1., 1.]),
+            p(&[0.25, -1., 1.]),
+            p(&[2., -3., 1.]),
+            irrational.clone(),
+            irrational.mul(&irrational).unwrap(),
+            irrational.mul(&p(&[-1., 2.])).unwrap(),
+            irrational
+                .mul(&irrational)
+                .unwrap()
+                .mul(&p(&[-1., 3.]))
+                .unwrap(),
+            p(&[5., -1., 0.5, 2.]),
+            p(&[-1048577., 3145728.]).mul(&p(&[-1., 3.])).unwrap(),
+        ];
+        let start = p(&[0., 1.]);
+        for cofactor in cofactors {
+            let mut power = Polynomial::one();
+            for _ in 0..4 {
+                let full = power.mul(&cofactor).unwrap();
+                for value in [full.clone(), full.neg()] {
+                    for bits in [4, 12, 60] {
+                        let expected = isolate_with_full_chains(value.clone(), bits);
+                        let result = isolate(value.clone(), bits);
+                        match (&result, &expected) {
+                            (Ok(a), Ok(b)) => assert_eq!(a, b, "{value:?} at {bits} bits"),
+                            (Err(a), Err(b)) => assert_eq!(a, b),
+                            _ => panic!("{value:?} at {bits}: {result:?} vs {expected:?}"),
+                        }
+                    }
+                }
+                power = power.mul(&start).unwrap();
+            }
+        }
     }
 
     #[test]
