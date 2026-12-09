@@ -1513,3 +1513,52 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > Write the findings in a short note: benchmarks/m2/c03/SPHERE_INVESTIGATION.md. It can go in the final report PR, or in its own small PR to main if the report is still far off. Then report to me in a few lines.
 >
 > Same rules as before: don't touch issues, don't merge, don't touch C1 or the held jobs, and submit any Newton job only as arm2arm. This investigation needs none.
+
+**17:19:00 · Orca (owner decisions relayed to Claude Code; time recorded when filed)**
+
+> The owner decided on 8 December 2026. First, I merge PR #88 once its checks pass, so keep owning it until then. Second, C03 records the failed sphere advection gate as a failure and narrows its claim: no 64³ sphere run, no characteristic transport and no new fixture. In the final comparison report, state the sphere verdict as failed against the frozen 1.8, cite SPHERE_INVESTIGATION.md, and state that the field-advection claim rests on the tube ladder only. Keep the freeze and limits unchanged. Phase 2 continues as planned.
+
+**18:38:36 · Orca (coordinator handoff with an owner-approved action, relayed to Claude Code; time recorded when filed)**
+
+> Phase 2: rigid 64³ vortex lost positivity; 64³ blast fails field accuracy
+>
+> I checked Newton at 19:25 CET. Two Phase 2 results need your attention.
+>
+> 1. The rigid 64³ vortex (job 1547, runs/vortex-n64-rigid) failed at 19:20, at step 1091, t = 0.1774. The error was "primitive state requires finite values, positive density and pressure". The fixed 64³ vortex (job 1546) was then at step 1087, t = 0.1768, just behind it.
+> 2. reviews/phase2.json shows both 64³ blasts finished and passed their physical checks: minimum pressure 0.30, CFL margin 1.69, divergence 2.7e-4 against 0.1, and the spectrum and inversion checks pass. But all 12 field-accuracy checks fail, by about 1.3–1.8 times the frozen limits. For example, fixed-mesh density is 0.0102 against 0.00615 and pressure is 0.230 against 0.149.
+>
+> What to do:
+> - Apply the frozen stop rules. Do not rerun, change limits or add runs.
+> - Leave the fixed vortex running. If it fails the same way, record it.
+> - Diagnose without new runs:
+>   - Vortex: where and when pressure went non-positive (the cell, its neighbours, the state history, and the trend from 16³ and 32³, where the 32³ minimum was 0.005).
+>   - Blast: where the field errors sit (the shock front, or the core), and how they compare with the 32³→64³ and 64³→128³ CT differences.
+> - Report to me in a few lines as soon as the fixed vortex either fails or passes t = 0.25. Then put it all in the final report as failures, with the sphere result.
+>
+> On the owner's OK I cancelled five old held B01 jobs (952, 962, 995, 1137 and 1143). The two held C1 jobs stay.
+
+**20:06:39 · Orca (owner approval relayed to Claude Code; time recorded when filed)**
+
+> Owner approved: replay the rigid 64³ vortex to step 1091 with per-cell output
+>
+> The owner approved a replay of the rigid 64³ vortex to find where its pressure collapsed (job 1547, step 1091). This is a new diagnostic run outside the frozen plan. It is not a rerun of the gate: the vortex verdict stays failed, and no limit, configuration or physics changes.
+>
+> How:
+> - Use the same commit, binary, configuration, mesh, rigid motion and seed as job 1547. If bitwise reproduction depends on the thread count, use the same thread count.
+> - Any per-cell output you add must be diagnostics only and opt-in. Show that it leaves the evolution unchanged.
+> - First check that the replay reproduces 1547's per-step trace (dt and global minima) byte for byte through at least step 1072. If it diverges, stop and report before going further.
+> - From about step 1060 until the failure, record the few lowest-pressure cells and their neighbours. For each, record:
+>   - primitive state and total energy;
+>   - the energy split: total minus kinetic minus curl-derived magnetic;
+>   - cell volume and face geometry;
+>   - per-face energy flux contributions;
+>   - mesh and face velocities.
+>   Change this set if you find a better one.
+> - Budget: about 3.7 h on 8 threads. Submit as arm2arm with `sudo -u arm2arm sbatch` on partition pilot, and check with squeue that the job runs as arm2arm. Don't disturb the fixed vortex (job 1546) or the held C1 jobs 464 and 467. The campaign total must stay under about 12 node-hours; ask me first if it would go over.
+>
+> Report:
+> - which cell failed, where it is, and what drove its pressure down (which term, which faces);
+> - whether this looks like a defect in the rigid-motion path or a resolution effect;
+> - what it would take to fix it.
+>
+> Put the diagnosis in the final C03 report next to the failure; the verdict is unchanged. Rules as before: don't touch GitHub issues, and don't merge.

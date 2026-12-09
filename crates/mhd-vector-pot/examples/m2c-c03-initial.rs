@@ -543,6 +543,178 @@ fn write_stage_audit(
     Ok(())
 }
 
+/// Opt-in, output-only watch (`--watch COUNT FIRST IDS`): after accepted step
+/// FIRST, every stage writes the COUNT lowest-pressure cells, the COUNT cells
+/// whose pressure fell most (relative to the last accepted step), any listed
+/// cells (comma-separated IDs, or `-`) and the face neighbours of all of them.
+/// It only reads the stage results, so the trace, the checkpoint and its
+/// identity are those of the same command without the option.
+struct Watch {
+    count: usize,
+    first: usize,
+    ids: Vec<CellId>,
+}
+
+impl Watch {
+    fn parse(count: &str, first: &str, ids: &str) -> Result<Self> {
+        let ids = if ids == "-" {
+            Vec::new()
+        } else {
+            ids.split(',')
+                .map(|text| Ok(CellId::new(text.parse()?)))
+                .collect::<Result<_>>()?
+        };
+        Ok(Self {
+            count: count.parse()?,
+            first: first.parse()?,
+            ids,
+        })
+    }
+}
+
+/// Density, velocity, total, kinetic and curl-field magnetic energy densities
+/// and the pressure they leave, with the expression of `IdealGas::recover`.
+fn gas_split(volume: f64, conserved: Conservative, b: Vec3) -> [f64; 8] {
+    let u = conserved.map(|x| x / volume);
+    let velocity = [u[1] / u[0], u[2] / u[0], u[3] / u[0]];
+    let kinetic = 0.5 * (u[0] * dot(velocity, velocity));
+    let magnetic = 0.5 * dot(b, b);
+    let pressure = (GAMMA - 1.0) * (u[4] - 0.5 * (u[0] * dot(velocity, velocity) + dot(b, b)));
+    [
+        u[0],
+        velocity[0],
+        velocity[1],
+        velocity[2],
+        u[4],
+        kinetic,
+        magnetic,
+        pressure,
+    ]
+}
+
+fn watch_pressures(
+    geometry: &ValidatedGeometry3,
+    cells: &[CellState3],
+    field: &[Vec3],
+) -> Vec<f64> {
+    geometry
+        .cells()
+        .iter()
+        .zip(cells)
+        .zip(field)
+        .map(|((c, s), &b)| gas_split(c.volume, s.conserved, b)[7])
+        .collect()
+}
+
+fn watch_index(geometry: &ValidatedGeometry3, id: CellId) -> Result<usize> {
+    geometry
+        .cells()
+        .binary_search_by_key(&id, |c| c.generator.id)
+        .map_err(|_| "watched cell is not in the geometry".into())
+}
+
+#[allow(clippy::too_many_arguments)]
+fn write_watch(
+    out: &mut impl Write,
+    watch: &Watch,
+    step: usize,
+    label: &str,
+    stage: &StageReport3,
+    geometry: &ValidatedGeometry3,
+    cells: &[CellState3],
+    field: &[Vec3],
+    pressures: &[f64],
+    previous: &[f64],
+) -> Result<()> {
+    let mut order: Vec<usize> = (0..pressures.len()).collect();
+    let mut roles = std::collections::BTreeMap::<usize, String>::new();
+    order.sort_by(|&a, &b| pressures[a].total_cmp(&pressures[b]).then(a.cmp(&b)));
+    for (rank, &i) in order.iter().take(watch.count).enumerate() {
+        roles.entry(i).or_insert_with(|| format!("low{rank}"));
+    }
+    let fall = |i: usize| (previous[i] - pressures[i]) / previous[i];
+    order.sort_by(|&a, &b| fall(b).total_cmp(&fall(a)).then(a.cmp(&b)));
+    for (rank, &i) in order.iter().take(watch.count).enumerate() {
+        roles.entry(i).or_insert_with(|| format!("drop{rank}"));
+    }
+    for &id in &watch.ids {
+        roles
+            .entry(watch_index(geometry, id)?)
+            .or_insert_with(|| "listed".into());
+    }
+    let centres: Vec<usize> = roles.keys().copied().collect();
+    for &i in &centres {
+        for face in geometry.oriented_faces(geometry.cell_ref(i)?)? {
+            let (peer, _) = face
+                .incidence
+                .neighbour
+                .ok_or("wall face in periodic C03")?;
+            roles
+                .entry(watch_index(geometry, peer)?)
+                .or_insert_with(|| "nb".into());
+        }
+    }
+    write!(out, "WATCH_STAGE {step} {label} {}", roles.len())?;
+    // The minimum over all cells, folded as in the stage report.
+    words(
+        out,
+        [pressures.iter().copied().fold(f64::INFINITY, f64::min)],
+    )?;
+    for (&i, role) in &roles {
+        let c = &geometry.cells()[i];
+        let id = c.generator.id.entity();
+        let [ix, iy, iz] = c.generator.winding.0;
+        let s = cells[i];
+        write!(out, "WATCH_CELL {step} {label} {role} {id} {ix} {iy} {iz}")?;
+        words(
+            out,
+            c.generator
+                .position
+                .into_iter()
+                .chain([c.volume])
+                .chain(s.conserved)
+                .chain(s.potential)
+                .chain([s.phi])
+                .chain(field[i])
+                .chain(stage.target_field[i])
+                .chain(stage.magnetic_transfers[i])
+                .chain(gas_split(c.volume, s.conserved, field[i]))
+                .chain([previous[i]]),
+        )?;
+        if role == "nb" {
+            continue;
+        }
+        for face in geometry.oriented_faces(geometry.cell_ref(i)?)? {
+            let (peer, image) = face
+                .incidence
+                .neighbour
+                .ok_or("wall face in periodic C03")?;
+            let [jx, jy, jz] = image.0;
+            let exchange = stage
+                .exchanges
+                .get(&face.shared.key)
+                .copied()
+                .unwrap_or([f64::NAN; 8]);
+            write!(
+                out,
+                "WATCH_FACE {step} {label} {id} {} {} {} {jx} {jy} {jz}",
+                face.handle.index(),
+                face.incidence.sign,
+                peer.entity()
+            )?;
+            words(
+                out,
+                [face.shared.area]
+                    .into_iter()
+                    .chain(face.outward_normal())
+                    .chain(face.centroid_offset())
+                    .chain(exchange),
+            )?;
+        }
+    }
+    Ok(())
+}
+
 const SEGMENT_CHECKPOINT: &str = "openmhd-c03-cartesian-segment-v1";
 const PROJECTED_SEGMENT_CHECKPOINT: &str = "openmhd-c03-projected-initial-segment-v1";
 
@@ -555,6 +727,8 @@ struct EvolutionCase<'a> {
     audit: bool,
     profile: Profile,
     targets: Option<&'a Targets>,
+    /// Output only; not part of the checkpoint identity.
+    watch: Option<&'a Watch>,
 }
 
 impl EvolutionCase<'_> {
@@ -678,6 +852,7 @@ fn evolve(
         audit,
         profile,
         targets,
+        watch,
     } = case;
     let fixture = Fixture::select(name, profile)?;
     let prescribed = Motion::select(motion, profile)?;
@@ -729,6 +904,17 @@ fn evolve(
                 .chain(sim.conservation_scales()),
         )?;
     }
+    let mut previous =
+        watch.map(|w| (w, watch_pressures(sim.geometry(), sim.cells(), sim.field())));
+    if let Some(w) = watch {
+        let ids: Vec<String> = w.ids.iter().map(|id| id.entity().to_string()).collect();
+        let ids = if ids.is_empty() {
+            String::from("-")
+        } else {
+            ids.join(",")
+        };
+        writeln!(out, "WATCH {} {} {ids}", w.count, w.first)?;
+    }
     let mut step = first;
     let steps = segment.map_or(usize::MAX, |spec| spec.steps);
     while sim.time() < end && step - first < steps {
@@ -777,6 +963,26 @@ fn evolve(
             if audit {
                 write_stage_audit(out, stage, sim.geometry(), cells, field)?;
             }
+            if let Some((w, last)) = previous.as_mut() {
+                let pressures = watch_pressures(sim.geometry(), cells, field);
+                if step > w.first {
+                    write_watch(
+                        out,
+                        w,
+                        step,
+                        label,
+                        stage,
+                        sim.geometry(),
+                        cells,
+                        field,
+                        &pressures,
+                        last,
+                    )?;
+                }
+                if label == "corrector" {
+                    *last = pressures;
+                }
+            }
         }
     }
     let finished = sim.time().to_bits() == end.to_bits();
@@ -823,8 +1029,14 @@ fn main() -> Result<()> {
         }
         _ => (None, args),
     };
+    let (watch, args) = match args {
+        [option, count, first, ids, rest @ ..] if option == "--watch" => {
+            (Some(Watch::parse(count, first, ids)?), rest)
+        }
+        _ => (None, args),
+    };
     if let [command, name, side, threads, motion] = args {
-        if command != "initial" || profile != Profile::ProjectedInitial {
+        if command != "initial" || profile != Profile::ProjectedInitial || watch.is_some() {
             return Err(
                 "initial FIXTURE N THREADS MOTION requires the projected-initial profile".into(),
             );
@@ -866,7 +1078,8 @@ fn main() -> Result<()> {
                 "segment/audit-segment FIXTURE N THREADS MOTION END_TIME CAP_COUNT STEPS OUTPUT, or ",
                 "resume/audit-resume FIXTURE N THREADS MOTION END_TIME CAP_COUNT STEPS PARENT OUTPUT. ",
                 "Prefix --projected-initial-v1 [--targets F02_TARGETS] for the frozen C03 profile, ",
-                "which also takes initial FIXTURE N THREADS MOTION"
+                "which also takes initial FIXTURE N THREADS MOTION. ",
+                "An evolution may also take the output-only --watch COUNT FIRST IDS after those options"
             ).into(),
         ),
     };
@@ -883,8 +1096,11 @@ fn main() -> Result<()> {
                 audit,
                 profile,
                 targets: targets.as_ref(),
+                watch: watch.as_ref(),
             };
             evolve(&mut output, &case, segment)?;
+        } else if watch.is_some() {
+            return Err("--watch applies to evolve, segment and resume commands".into());
         } else {
             prepare(&mut output, name, n)?;
         }
