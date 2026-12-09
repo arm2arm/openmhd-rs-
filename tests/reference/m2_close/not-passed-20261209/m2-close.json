@@ -1,0 +1,193 @@
+{
+ "schema": "openmhd.m2.close.v1",
+ "milestone": "M2",
+ "decision": "closed as executed but not passed",
+ "decided_utc": "2026-12-09",
+ "authority": "The project owner, 9 December 2026, relayed by the Orca coordinator after merging the C03 results (pull request 89); the request is filed in prompt.md under 2026-12-09.",
+ "source_revision": "026d6524e78ede2fedc3ba182faeb895afcf4f91",
+ "m2_accepted": false,
+ "thresholds_changed": false,
+ "statement": "C03 failed against its frozen limits, so the M2 physical gate (3D field advection, blast and vortex; quantitative conservation and uniform-boost tests) is not accepted. Nothing is loosened, reinterpreted or rerun. What passed stays as recorded.",
+ "gates_passed": {
+  "M2a": {
+   "verdict": "accepted (26 November 2026), unchanged",
+   "record": {
+    "path": "tests/reference/m2a_static_geometry/acceptance.json",
+    "bytes": 17461,
+    "sha256": "4a1675e5ec20dc5ade820e2d1ac10e0a88f1da7b60ca6dba935c423d98cd9948"
+   }
+  },
+  "M2b": {
+   "verdict": "accepted, revision 2 (27 November 2026), unchanged",
+   "record": {
+    "path": "tests/reference/m2b_static_operators/acceptance.json",
+    "bytes": 6553,
+    "sha256": "c3aad3e0483906a26de4574adf6163c5246613372d091dc3bb1d25e9d6ca1044"
+   }
+  },
+  "M2c": {
+   "verdict": "scoped qualifications (8 December 2026), unchanged; their strict gates stay open",
+   "passed": [
+    "M01",
+    "M02",
+    "S_CENTROID",
+    "S_CDOT",
+    "restart",
+    "midpoint_uniform_slab"
+   ],
+   "scoped": {
+    "F01": "scoped qualification (1 December 2026), unchanged",
+    "F02": "scoped qualification, unchanged",
+    "C01": "passed (scoped C01 suite), unchanged",
+    "C02": "scoped qualification",
+    "B01": "scoped to the fixed and rigid pairs"
+   },
+   "record": {
+    "path": "tests/reference/m2c_oblique_wave/m2c-scoped-close-20261208/scoped-close.json",
+    "bytes": 8316,
+    "sha256": "29378d3149fda05461dbdb7582882f117f174cdcb5770174918d7bccea6689e5"
+   }
+  },
+  "C03_checks": {
+   "scope": "openmhd-c03-regular-fixed-rigid-projected-initial-v1",
+   "passed": [
+    "phase0 build, fmt, strict clippy, C02 identity, 8^3 controls",
+    "phase1 stage budgets, mean field, GCL, projection, positivity",
+    "staging margin",
+    "uniform boosts 16^3",
+    "field advection tube_z ladder (fixed, rigid)",
+    "blast 64^3 stages and divergence (fixed, rigid)",
+    "blast 64^3 central inversion",
+    "vortex 64^3 fixed stages, positivity and divergence"
+   ],
+   "record": {
+    "path": "tests/reference/m2c_c03_initial/c03-campaign-20261208-a02/verification.json",
+    "bytes": 13313,
+    "sha256": "a5d90873269e3fbd024d868c483f5d576eefd4b94de28b2f710fc997376866c5"
+   }
+  }
+ },
+ "gates_failed": {
+  "C03": {
+   "verdict": "failed against the frozen limits (campaign 8-9 December 2026)",
+   "failed": [
+    {
+     "gate": "field advection sphere ladder (fixed, rigid)",
+     "limit": "order lower bound >= 1.8",
+     "measured": {
+      "fixed": 0.642,
+      "rigid": 0.679
+     },
+     "note": "benchmarks/m2/c03/SPHERE_INVESTIGATION.md"
+    },
+    {
+     "gate": "blast 64^3 common-grid accuracy, 12 fields",
+     "limit": "CT 64->128 plus half-CFL difference",
+     "measured": {
+      "fixed": {
+       "Bcc1": 1.381,
+       "Bcc2": 1.481,
+       "Bcc3": 1.381,
+       "Etot": 1.716,
+       "dens": 1.661,
+       "gas_energy": 1.635,
+       "magnetic_energy": 1.36,
+       "magnetic_vector": 1.402,
+       "mom1": 1.777,
+       "mom2": 1.423,
+       "mom3": 1.777,
+       "press": 1.543
+      },
+      "rigid": {
+       "Bcc1": 1.314,
+       "Bcc2": 1.404,
+       "Bcc3": 1.306,
+       "Etot": 1.644,
+       "dens": 1.56,
+       "gas_energy": 1.579,
+       "magnetic_energy": 1.288,
+       "magnetic_vector": 1.33,
+       "mom1": 1.673,
+       "mom2": 1.346,
+       "mom3": 1.668,
+       "press": 1.502
+      }
+     }
+    },
+    {
+     "gate": "blast 64^3 spectrum",
+     "limit": 0.02469374472286464,
+     "measured": {
+      "fixed": 0.03999873156643063,
+      "rigid": 0.03769026723802925
+     }
+    },
+    {
+     "gate": "vortex 64^3 rigid rest positivity",
+     "limit": "rho, p > 0 at every stage",
+     "measured": "pressure non-positive in step 1092 (t = 0.1774); last accepted p_min 7.7e-4 at step 1091",
+     "note": "run stopped by the frozen stop rule; no accuracy or divergence verdict"
+    },
+    {
+     "gate": "vortex 64^3 fixed common-grid accuracy, 12 fields",
+     "limit": "CT 64->128 plus half-CFL difference",
+     "measured": {
+      "fixed": {
+       "Bcc1": 1.347,
+       "Bcc2": 1.156,
+       "Bcc3": 1.232,
+       "Etot": 1.261,
+       "dens": 1.201,
+       "gas_energy": 1.242,
+       "magnetic_energy": 1.092,
+       "magnetic_vector": 1.254,
+       "mom1": 1.281,
+       "mom2": 1.112,
+       "mom3": 1.177,
+       "press": 1.105
+      }
+     }
+    },
+    {
+     "gate": "vortex 64^3 fixed spectrum",
+     "limit": 0.0033339510934849597,
+     "measured": {
+      "fixed": 0.005063963522536359
+     }
+    }
+   ],
+   "report": {
+    "path": "benchmarks/m2/c03/RESULTS.md",
+    "bytes": 30490,
+    "sha256": "7c0b65c6a8cc67fdf8743596978697f9ad6019ee08ca64083aefc1b5d062518b"
+   }
+  },
+  "M2_physical_gate": "not accepted"
+ },
+ "carried_forward": [
+  "C03 rerun under a new freeze after a method change",
+  "sphere field advection (characteristic transport); benchmarks/m2/c03/SPHERE_INVESTIGATION.md",
+  "jittered C02 families",
+  "deforming C02 families",
+  "B01 deforming windows and other B01 fixtures",
+  "stage packets: S-ORDER labelled endpoint comparison; S-PARTITION; nonconstant advective gauge on deforming meshes; strict shared-face divergence requirement; coupled flux validation on further topology paths; state-dependent motion and bounded U1-U4",
+  "strict F01 and strict C02 gates"
+ ],
+ "follow_up": {
+  "next": "pressure robustness in kinetic-dominated cells: a positivity-preserving limiter or a dual-energy/entropy update, to be chosen later",
+  "reason": "the C03 rigid rest vortex lost positivity through a face-flux internal-energy drain in a kinetic-dominated cell (benchmarks/m2/c03/RESULTS.md)",
+  "before": "MHD per-cell time steps (M4, hierarchical local timesteps; GitHub issue 14)",
+  "independent": "the gravity time bins (C1 branch) do not depend on it and may proceed now"
+ },
+ "claims_excluded": [
+  "M2 physical gate acceptance",
+  "matching the 3D published MHD benchmarks",
+  "AREPO equivalence",
+  "machine-precision magnetic divergence",
+  "strict C02",
+  "strict F01",
+  "B01 beyond the fixed and rigid pairs",
+  "state-dependent motion"
+ ],
+ "new_runs": false
+}
