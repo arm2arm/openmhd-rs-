@@ -1,0 +1,1168 @@
+{
+  "all_physical_passed": true,
+  "boosts": {
+    "advection-sphere-n16-boost-b1": {
+      "error": null,
+      "limit": 1e-08,
+      "maximum": 2.251810314220851e-15,
+      "passed": true
+    },
+    "advection-sphere-n16-boost-b2": {
+      "error": null,
+      "limit": 1e-08,
+      "maximum": 2.9592960990449785e-14,
+      "passed": true
+    },
+    "advection-tube_z-n16-boost-b1": {
+      "error": null,
+      "limit": 0.001,
+      "maximum": 1.8010484618277022e-15,
+      "passed": true
+    },
+    "advection-tube_z-n16-boost-b2": {
+      "error": null,
+      "limit": 0.001,
+      "maximum": 1.2151792499891356e-14,
+      "passed": true
+    },
+    "blast-n16-boost-b1": {
+      "error": null,
+      "limit": 1e-08,
+      "maximum": 7.517315208886607e-13,
+      "passed": true
+    },
+    "blast-n16-boost-b2": {
+      "error": null,
+      "limit": 1e-08,
+      "maximum": 5.92664408738935e-13,
+      "passed": true
+    },
+    "vortex-n16-boost-b1": {
+      "error": null,
+      "limit": 1e-08,
+      "maximum": 4.679897344846669e-13,
+      "passed": true
+    },
+    "vortex-n16-boost-b2": {
+      "error": null,
+      "limit": 1e-08,
+      "maximum": 5.849947999331739e-13,
+      "passed": true
+    }
+  },
+  "ladders": {
+    "sphere-fixed": {
+      "error": null,
+      "passed": false,
+      "trend": {
+        "adjacent_errors_strictly_decrease": [
+          true,
+          true
+        ],
+        "order_interval": [
+          0.6421423840753853,
+          0.6421447983116582
+        ],
+        "passed": false
+      }
+    },
+    "sphere-rigid": {
+      "error": null,
+      "passed": false,
+      "trend": {
+        "adjacent_errors_strictly_decrease": [
+          true,
+          true
+        ],
+        "order_interval": [
+          0.6792494158199275,
+          0.6792518439498128
+        ],
+        "passed": false
+      }
+    },
+    "tube_z-fixed": {
+      "error": null,
+      "passed": true,
+      "trend": {
+        "adjacent_errors_strictly_decrease": [
+          true,
+          true
+        ],
+        "order_interval": [
+          0.8639006441587974,
+          0.8639183324389308
+        ],
+        "passed": true
+      }
+    },
+    "tube_z-rigid": {
+      "error": null,
+      "passed": true,
+      "trend": {
+        "adjacent_errors_strictly_decrease": [
+          true,
+          true
+        ],
+        "order_interval": [
+          0.8784145899700447,
+          0.8784327688970063
+        ],
+        "passed": true
+      }
+    }
+  },
+  "margin_limit": 1.25,
+  "phase2_may_start": {
+    "blast": true,
+    "vortex": true
+  },
+  "runs": {
+    "advection-sphere-n16-boost-b1": {
+      "capped_steps": 1024,
+      "endpoint": {
+        "budget_error": 1.4427263258365293e-16,
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.09563920436476457,
+          "face_limited": 0.10944063472797173,
+          "face_mean": 0.09563920436476461
+        },
+        "mean_field": [
+          1.6304505355244444e-22,
+          2.5255504311863183e-22,
+          -1.6797582548508475e-22
+        ],
+        "normalized_mean_error": 3.443597206991101e-19,
+        "reported_divergence_rms": {
+          "cell_ls": 9.606080758552451e-05,
+          "face_limited": 0.0002128458037019605,
+          "face_mean": 9.606080758552463e-05
+        },
+        "totals": [
+          1.0,
+          3.0,
+          -0.5,
+          0.25,
+          6.156250175757602
+        ],
+        "volume": 1.0
+      },
+      "final_shorter_step": false,
+      "id": "advection-sphere-n16-boost-b1",
+      "maximum_budget_error": 6.203723201097076e-15,
+      "maximum_gcl_error": 0.0,
+      "maximum_mean_error": 4.777604258414372e-17,
+      "maximum_projection_residual": 3.2600052649843606e-14,
+      "minimum_cfl_to_dt": 1.3838841360753493,
+      "minimum_density": 0.999985538286431,
+      "minimum_pressure": 0.9999764516708012,
+      "physical_passed": true,
+      "state": "finished",
+      "steps": 1024,
+      "trace_sha256": "bb395387b17fb1dd869f5f565c489318a51a612a712ab7c794541575b6ea2640"
+    },
+    "advection-sphere-n16-boost-b2": {
+      "capped_steps": 1024,
+      "endpoint": {
+        "budget_error": 0.0,
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.09563920436470459,
+          "face_limited": 0.10944063472792462,
+          "face_mean": 0.09563920436470463
+        },
+        "mean_field": [
+          5.179507727774423e-22,
+          -1.5070196784950473e-23,
+          -9.333569989924515e-23
+        ],
+        "normalized_mean_error": 5.265089426852774e-19,
+        "reported_divergence_rms": {
+          "cell_ls": 9.606080758552486e-05,
+          "face_limited": 0.00021284580370195557,
+          "face_mean": 9.606080758552497e-05
+        },
+        "totals": [
+          1.0,
+          11.0,
+          7.5,
+          -3.25,
+          95.4062501757576
+        ],
+        "volume": 1.0
+      },
+      "final_shorter_step": false,
+      "id": "advection-sphere-n16-boost-b2",
+      "maximum_budget_error": 6.40489225420743e-15,
+      "maximum_gcl_error": 0.0,
+      "maximum_mean_error": 4.330934371156426e-17,
+      "maximum_projection_residual": 3.2686733596290857e-14,
+      "minimum_cfl_to_dt": 1.3838841360753624,
+      "minimum_density": 0.99998553828643,
+      "minimum_pressure": 0.999976451670809,
+      "physical_passed": true,
+      "state": "finished",
+      "steps": 1024,
+      "trace_sha256": "e580a1095b101eeef980c5075f79d26771ac6ae2ad2fc05998a87c7f8143e80a"
+    },
+    "advection-sphere-n16-fixed": {
+      "capped_steps": 1024,
+      "endpoint": {
+        "budget_error": 0.0,
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.09563920436476867,
+          "face_limited": 0.1094406347279675,
+          "face_mean": 0.09563920436476872
+        },
+        "mean_field": [
+          5.530219382799836e-22,
+          -7.275311981345301e-23,
+          3.801153408622585e-23
+        ],
+        "normalized_mean_error": 5.590806358524044e-19,
+        "reported_divergence_rms": {
+          "cell_ls": 9.60608075855244e-05,
+          "face_limited": 0.00021284580370196224,
+          "face_mean": 9.60608075855245e-05
+        },
+        "totals": [
+          1.0,
+          1.0,
+          0.5,
+          -0.25,
+          2.156250175757602
+        ],
+        "volume": 1.0
+      },
+      "final_shorter_step": false,
+      "id": "advection-sphere-n16-fixed",
+      "maximum_budget_error": 6.590540779995066e-15,
+      "maximum_gcl_error": 0.0,
+      "maximum_mean_error": 4.3400128293415137e-17,
+      "maximum_projection_residual": 3.255136615806597e-14,
+      "minimum_cfl_to_dt": 1.3838841360753504,
+      "minimum_density": 0.9999855382864319,
+      "minimum_pressure": 0.9999764516708016,
+      "physical_passed": true,
+      "state": "finished",
+      "steps": 1024,
+      "trace_sha256": "dbbf052d17f75ec37178fbf6a6b3f4efcf28b13ca1d5dd821815aa369ef2fbab"
+    },
+    "advection-sphere-n16-rigid": {
+      "capped_steps": 1024,
+      "endpoint": {
+        "budget_error": 0.0,
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.09045569503454098,
+          "face_limited": 0.10598684885632725,
+          "face_mean": 0.09045569503454104
+        },
+        "mean_field": [
+          -5.747612787536428e-23,
+          1.9788034333343737e-22,
+          -1.4339951400431003e-23
+        ],
+        "normalized_mean_error": 2.065569407196742e-19,
+        "reported_divergence_rms": {
+          "cell_ls": 9.529328380281092e-05,
+          "face_limited": 0.00022093846934121943,
+          "face_mean": 9.529328380281096e-05
+        },
+        "totals": [
+          1.0,
+          0.5,
+          0.75,
+          -0.375,
+          1.9765626757576018
+        ],
+        "volume": 1.0
+      },
+      "final_shorter_step": false,
+      "id": "advection-sphere-n16-rigid",
+      "maximum_budget_error": 5.3922605982207555e-15,
+      "maximum_gcl_error": 0.0,
+      "maximum_mean_error": 4.684987910574725e-17,
+      "maximum_projection_residual": 3.626042974022189e-14,
+      "minimum_cfl_to_dt": 1.3838822331994827,
+      "minimum_density": 0.9999840350676144,
+      "minimum_pressure": 0.9999743959585792,
+      "physical_passed": true,
+      "state": "finished",
+      "steps": 1024,
+      "trace_sha256": "37334cf187d0f0ea3777c52812f8adc29c0c88dbee3b5df5153d7955578f2a9f"
+    },
+    "advection-sphere-n32-fixed": {
+      "capped_steps": 2048,
+      "endpoint": {
+        "budget_error": 0.0,
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.09314910311345083,
+          "face_limited": 0.14406814860260472,
+          "face_mean": 0.09314910311345086
+        },
+        "mean_field": [
+          -3.9594415678076743e-22,
+          9.493220291011867e-23,
+          3.0864782451060055e-23
+        ],
+        "normalized_mean_error": 4.0833385021811763e-19,
+        "reported_divergence_rms": {
+          "cell_ls": 0.0001265869575330227,
+          "face_limited": 0.00024480178859274336,
+          "face_mean": 0.0001265869575330228
+        },
+        "totals": [
+          1.0,
+          1.0,
+          0.5,
+          -0.25,
+          2.156250204274206
+        ],
+        "volume": 1.0
+      },
+      "final_shorter_step": false,
+      "id": "advection-sphere-n32-fixed",
+      "maximum_budget_error": 2.4424906541753444e-14,
+      "maximum_gcl_error": 0.0,
+      "maximum_mean_error": 1.3547885929048168e-16,
+      "maximum_projection_residual": 9.933670234501523e-14,
+      "minimum_cfl_to_dt": 1.3838688423081027,
+      "minimum_density": 0.9999712220501394,
+      "minimum_pressure": 0.999952541772285,
+      "physical_passed": true,
+      "state": "finished",
+      "steps": 2048,
+      "trace_sha256": "2b7fd6e5dd0a8fad8d7258c002fa811855b71d4740515b8e38d6a2aa7577f96a"
+    },
+    "advection-sphere-n32-rigid": {
+      "capped_steps": 2048,
+      "endpoint": {
+        "budget_error": 2.791964797020712e-17,
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.08390995299364054,
+          "face_limited": 0.12803275493456953,
+          "face_mean": 0.08390995299364058
+        },
+        "mean_field": [
+          -1.3539226027195467e-22,
+          -1.6689792594419076e-22,
+          -2.652269008033187e-23
+        ],
+        "normalized_mean_error": 2.1653968438860954e-19,
+        "reported_divergence_rms": {
+          "cell_ls": 0.00013055219519329103,
+          "face_limited": 0.00024982995684696226,
+          "face_mean": 0.00013055219519329106
+        },
+        "totals": [
+          1.0,
+          0.49999999999999994,
+          0.75,
+          -0.375,
+          1.9765627042742058
+        ],
+        "volume": 1.0
+      },
+      "final_shorter_step": false,
+      "id": "advection-sphere-n32-rigid",
+      "maximum_budget_error": 2.5757174171303632e-14,
+      "maximum_gcl_error": 0.0,
+      "maximum_mean_error": 1.4376468529234656e-16,
+      "maximum_projection_residual": 1.009175037619869e-13,
+      "minimum_cfl_to_dt": 1.3838705131274276,
+      "minimum_density": 0.9999713823371621,
+      "minimum_pressure": 0.999952841858893,
+      "physical_passed": true,
+      "state": "finished",
+      "steps": 2048,
+      "trace_sha256": "1c502cccb5f1c1507d5cc27e2a8538a4ccd44b787a8f6cbe4ccd6234552903c4"
+    },
+    "advection-sphere-n8-fixed": {
+      "capped_steps": 512,
+      "endpoint": {
+        "budget_error": 0.0,
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.15063316319233763,
+          "face_limited": 0.12003455910032015,
+          "face_mean": 0.15063316319233777
+        },
+        "mean_field": [
+          5.639303826080266e-22,
+          2.7379678275505216e-22,
+          2.274746684520826e-22
+        ],
+        "normalized_mean_error": 6.668784592883754e-19,
+        "reported_divergence_rms": {
+          "cell_ls": 4.1307648564121404e-05,
+          "face_limited": 7.046619135398051e-05,
+          "face_mean": 4.1307648564121444e-05
+        },
+        "totals": [
+          1.0,
+          1.0,
+          0.5,
+          -0.25,
+          2.1562501240903083
+        ],
+        "volume": 1.0
+      },
+      "final_shorter_step": false,
+      "id": "advection-sphere-n8-fixed",
+      "maximum_budget_error": 2.059544043098514e-15,
+      "maximum_gcl_error": 0.0,
+      "maximum_mean_error": 1.6723238078157476e-17,
+      "maximum_projection_residual": 1.6717248528131077e-14,
+      "minimum_cfl_to_dt": 1.3838983315152122,
+      "minimum_density": 0.9999967116592119,
+      "minimum_pressure": 0.9999972589425808,
+      "physical_passed": true,
+      "state": "finished",
+      "steps": 512,
+      "trace_sha256": "41ef40e0c731c4cd892f8b5e029c792f63f517fff63e22a03a738322945a7390"
+    },
+    "advection-sphere-n8-rigid": {
+      "capped_steps": 512,
+      "endpoint": {
+        "budget_error": 2.79196485365201e-17,
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.09879075576395363,
+          "face_limited": 0.10378188184260267,
+          "face_mean": 0.0987907557639537
+        },
+        "mean_field": [
+          2.0886310466963949e-22,
+          2.6387061540441583e-22,
+          2.46293027387664e-22
+        ],
+        "normalized_mean_error": 4.170272814887852e-19,
+        "reported_divergence_rms": {
+          "cell_ls": 3.651677461125687e-05,
+          "face_limited": 7.837406229977956e-05,
+          "face_mean": 3.65167746112569e-05
+        },
+        "totals": [
+          1.0,
+          0.49999999999999994,
+          0.75,
+          -0.375,
+          1.9765626240903083
+        ],
+        "volume": 1.0
+      },
+      "final_shorter_step": false,
+      "id": "advection-sphere-n8-rigid",
+      "maximum_budget_error": 2.359114073388757e-15,
+      "maximum_gcl_error": 0.0,
+      "maximum_mean_error": 1.562061290003921e-17,
+      "maximum_projection_residual": 1.6856075907022096e-14,
+      "minimum_cfl_to_dt": 1.383898022051907,
+      "minimum_density": 0.9999969471266291,
+      "minimum_pressure": 0.9999974718275126,
+      "physical_passed": true,
+      "state": "finished",
+      "steps": 512,
+      "trace_sha256": "40a5164a4239b3d8da3b5295b609b1151c58215ef99def08c7636b31ccc0ec3d"
+    },
+    "advection-tube_z-n16-boost-b1": {
+      "capped_steps": 1024,
+      "endpoint": {
+        "budget_error": 0.0,
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.07987223722866207,
+          "face_limited": 0.14804760466048966,
+          "face_mean": 0.0798722372286621
+        },
+        "mean_field": [
+          4.707433167250996e-22,
+          8.013312184107456e-23,
+          -2.38137543535774e-24
+        ],
+        "normalized_mean_error": 4.775209507511771e-19,
+        "reported_divergence_rms": {
+          "cell_ls": 5.603991002466456e-05,
+          "face_limited": 0.00016285934545979237,
+          "face_mean": 5.603991002466461e-05
+        },
+        "totals": [
+          1.0,
+          3.0,
+          -0.5,
+          0.25,
+          6.1562501280414965
+        ],
+        "volume": 1.0
+      },
+      "final_shorter_step": false,
+      "id": "advection-tube_z-n16-boost-b1",
+      "maximum_budget_error": 1.509903313490213e-14,
+      "maximum_gcl_error": 0.0,
+      "maximum_mean_error": 1.0100653310754962e-16,
+      "maximum_projection_residual": 3.585712604228621e-14,
+      "minimum_cfl_to_dt": 1.3839009230419688,
+      "minimum_density": 0.9999996474141923,
+      "minimum_pressure": 0.9999994104988843,
+      "physical_passed": true,
+      "state": "finished",
+      "steps": 1024,
+      "trace_sha256": "81b6961e426a1589f3b84be6028dcdf39c4592ff4e318b14d33cf5a9d90f91b1"
+    },
+    "advection-tube_z-n16-boost-b2": {
+      "capped_steps": 1024,
+      "endpoint": {
+        "budget_error": 0.0,
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.07987223722866651,
+          "face_limited": 0.14804760466031858,
+          "face_mean": 0.07987223722866653
+        },
+        "mean_field": [
+          -4.0997139109659434e-22,
+          5.505791705335379e-22,
+          -1.3352827661622605e-24
+        ],
+        "normalized_mean_error": 6.864515624012672e-19,
+        "reported_divergence_rms": {
+          "cell_ls": 5.603991002466478e-05,
+          "face_limited": 0.0001628593454597645,
+          "face_mean": 5.603991002466482e-05
+        },
+        "totals": [
+          1.0,
+          11.0,
+          7.5,
+          -3.25,
+          95.40625012804149
+        ],
+        "volume": 1.0
+      },
+      "final_shorter_step": false,
+      "id": "advection-tube_z-n16-boost-b2",
+      "maximum_budget_error": 1.509903313490213e-14,
+      "maximum_gcl_error": 0.0,
+      "maximum_mean_error": 4.41768337692637e-17,
+      "maximum_projection_residual": 3.397443346035952e-14,
+      "minimum_cfl_to_dt": 1.3839009230418993,
+      "minimum_density": 0.9999996474141899,
+      "minimum_pressure": 0.9999994104988825,
+      "physical_passed": true,
+      "state": "finished",
+      "steps": 1024,
+      "trace_sha256": "e9c529a42828781a3bdf3aba88fec30b5d3573cc09ff7b5ebdbf95518d555e06"
+    },
+    "advection-tube_z-n16-fixed": {
+      "capped_steps": 1024,
+      "endpoint": {
+        "budget_error": 2.059544039324534e-16,
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.0798722372286664,
+          "face_limited": 0.14804760466046146,
+          "face_mean": 0.07987223722866642
+        },
+        "mean_field": [
+          -1.438001796135154e-22,
+          2.8871188317514894e-22,
+          2.064720357114784e-24
+        ],
+        "normalized_mean_error": 3.2254814557453777e-19,
+        "reported_divergence_rms": {
+          "cell_ls": 5.6039910024664596e-05,
+          "face_limited": 0.0001628593454597959,
+          "face_mean": 5.603991002466462e-05
+        },
+        "totals": [
+          1.0,
+          0.9999999999999998,
+          0.49999999999999994,
+          -0.25,
+          2.1562501280414965
+        ],
+        "volume": 1.0
+      },
+      "final_shorter_step": false,
+      "id": "advection-tube_z-n16-fixed",
+      "maximum_budget_error": 1.509903313490213e-14,
+      "maximum_gcl_error": 0.0,
+      "maximum_mean_error": 1.1940279517415336e-16,
+      "maximum_projection_residual": 3.604317912914883e-14,
+      "minimum_cfl_to_dt": 1.3839009230419699,
+      "minimum_density": 0.9999996474141936,
+      "minimum_pressure": 0.9999994104988879,
+      "physical_passed": true,
+      "state": "finished",
+      "steps": 1024,
+      "trace_sha256": "30e8e77d7649c62f088c5140857d86992294dbdec53b8d3bad4f7a9e71e6fd46"
+    },
+    "advection-tube_z-n16-rigid": {
+      "capped_steps": 1024,
+      "endpoint": {
+        "budget_error": 2.220446049250313e-16,
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.07650246339657857,
+          "face_limited": 0.1087017014451067,
+          "face_mean": 0.0765024633965786
+        },
+        "mean_field": [
+          3.945263780965808e-24,
+          -6.211867906331815e-22,
+          1.0113575458167877e-24
+        ],
+        "normalized_mean_error": 6.212001423112675e-19,
+        "reported_divergence_rms": {
+          "cell_ls": 5.8586561777792204e-05,
+          "face_limited": 0.00016403145496233452,
+          "face_mean": 5.8586561777792204e-05
+        },
+        "totals": [
+          1.0000000000000002,
+          0.5,
+          0.75,
+          -0.375,
+          1.9765626280414963
+        ],
+        "volume": 1.0
+      },
+      "final_shorter_step": false,
+      "id": "advection-tube_z-n16-rigid",
+      "maximum_budget_error": 1.4604039472736633e-14,
+      "maximum_gcl_error": 0.0,
+      "maximum_mean_error": 1.2886467429149494e-16,
+      "maximum_projection_residual": 3.797242991573872e-14,
+      "minimum_cfl_to_dt": 1.383900939569798,
+      "minimum_density": 0.9999996610742623,
+      "minimum_pressure": 0.9999994191178665,
+      "physical_passed": true,
+      "state": "finished",
+      "steps": 1024,
+      "trace_sha256": "612023bcb9107e7b94d7f1baf915e331b529c577d1c4710b904f33a7ca7bc232"
+    },
+    "advection-tube_z-n32-fixed": {
+      "capped_steps": 2048,
+      "endpoint": {
+        "budget_error": 0.0,
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.10394296614022645,
+          "face_limited": 0.18095690803457987,
+          "face_mean": 0.10394296614022648
+        },
+        "mean_field": [
+          -1.5664515755701845e-22,
+          1.5555842277398598e-22,
+          -4.138427417661846e-25
+        ],
+        "normalized_mean_error": 2.2076299406333527e-19,
+        "reported_divergence_rms": {
+          "cell_ls": 3.73199146455041e-05,
+          "face_limited": 6.376625222859135e-05,
+          "face_mean": 3.731991464550411e-05
+        },
+        "totals": [
+          1.0,
+          1.0,
+          0.5,
+          -0.25,
+          2.1562501351683614
+        ],
+        "volume": 1.0
+      },
+      "final_shorter_step": false,
+      "id": "advection-tube_z-n32-fixed",
+      "maximum_budget_error": 5.96189764223709e-14,
+      "maximum_gcl_error": 0.0,
+      "maximum_mean_error": 2.9115336654908615e-16,
+      "maximum_projection_residual": 1.651227688219194e-13,
+      "minimum_cfl_to_dt": 1.3839007146468367,
+      "minimum_density": 0.9999995732750718,
+      "minimum_pressure": 0.9999992592957884,
+      "physical_passed": true,
+      "state": "finished",
+      "steps": 2048,
+      "trace_sha256": "4bbc3de84f6611a9c0a6de541f2175512986b4d50a30fe1800791c60e2bbf2f0"
+    },
+    "advection-tube_z-n32-rigid": {
+      "capped_steps": 2048,
+      "endpoint": {
+        "budget_error": 1.1233876476983883e-16,
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.1396171636168479,
+          "face_limited": 0.23408727608910232,
+          "face_mean": 0.13961716361684795
+        },
+        "mean_field": [
+          -2.228823620239928e-22,
+          -1.9414263201207884e-22,
+          -4.32825890589423e-25
+        ],
+        "normalized_mean_error": 2.955809469573829e-19,
+        "reported_divergence_rms": {
+          "cell_ls": 3.980929822522409e-05,
+          "face_limited": 6.816730259756754e-05,
+          "face_mean": 3.98092982252241e-05
+        },
+        "totals": [
+          1.0,
+          0.5,
+          0.75,
+          -0.375,
+          1.9765626351683616
+        ],
+        "volume": 1.0
+      },
+      "final_shorter_step": false,
+      "id": "advection-tube_z-n32-rigid",
+      "maximum_budget_error": 6.751559762667314e-14,
+      "maximum_gcl_error": 0.0,
+      "maximum_mean_error": 2.99479284107479e-16,
+      "maximum_projection_residual": 1.7086304734167735e-13,
+      "minimum_cfl_to_dt": 1.3839007123745288,
+      "minimum_density": 0.9999995684343084,
+      "minimum_pressure": 0.9999992528716932,
+      "physical_passed": true,
+      "state": "finished",
+      "steps": 2048,
+      "trace_sha256": "fa21f79a3375c13ff8ac451b239fda3b8b416326ef49f350834dc94626ada0bb"
+    },
+    "advection-tube_z-n8-fixed": {
+      "capped_steps": 512,
+      "endpoint": {
+        "budget_error": 2.6731028486155056e-17,
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.02203736976849789,
+          "face_limited": 0.12028754892492287,
+          "face_mean": 0.022037369768497864
+        },
+        "mean_field": [
+          -2.812414082680294e-22,
+          -1.4434301689050333e-22,
+          1.1580528575742387e-23
+        ],
+        "normalized_mean_error": 3.163317007378965e-19,
+        "reported_divergence_rms": {
+          "cell_ls": 3.419581543160265e-05,
+          "face_limited": 0.00022323057354305104,
+          "face_mean": 3.419581543160266e-05
+        },
+        "totals": [
+          1.0,
+          1.0,
+          0.49999999999999994,
+          -0.25000000000000006,
+          2.156250113065662
+        ],
+        "volume": 1.0
+      },
+      "final_shorter_step": false,
+      "id": "advection-tube_z-n8-fixed",
+      "maximum_budget_error": 3.295270485805942e-15,
+      "maximum_gcl_error": 0.0,
+      "maximum_mean_error": 3.7382676635182934e-17,
+      "maximum_projection_residual": 1.7397977235255227e-14,
+      "minimum_cfl_to_dt": 1.3839011860068773,
+      "minimum_density": 0.9999998007525668,
+      "minimum_pressure": 0.9999996526357566,
+      "physical_passed": true,
+      "state": "finished",
+      "steps": 512,
+      "trace_sha256": "7ce74b2bf0e7c8fc0820fcc590181cf5095348fdf279fc06060ace9d163d0ba3"
+    },
+    "advection-tube_z-n8-rigid": {
+      "capped_steps": 512,
+      "endpoint": {
+        "budget_error": 5.583929722876725e-17,
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.02520732854239371,
+          "face_limited": 0.10475863957688335,
+          "face_mean": 0.025207328542393728
+        },
+        "mean_field": [
+          3.341809674714232e-22,
+          1.5658528995628814e-21,
+          -7.031035206700735e-24
+        ],
+        "normalized_mean_error": 1.6011313679850561e-18,
+        "reported_divergence_rms": {
+          "cell_ls": 3.800418746228548e-05,
+          "face_limited": 0.00020412503253915395,
+          "face_mean": 3.800418746228548e-05
+        },
+        "totals": [
+          1.0,
+          0.5,
+          0.7499999999999999,
+          -0.37500000000000006,
+          1.976562613065662
+        ],
+        "volume": 1.0
+      },
+      "final_shorter_step": false,
+      "id": "advection-tube_z-n8-rigid",
+      "maximum_budget_error": 3.2578242147555953e-15,
+      "maximum_gcl_error": 0.0,
+      "maximum_mean_error": 3.3073096064196063e-17,
+      "maximum_projection_residual": 1.7612182826287113e-14,
+      "minimum_cfl_to_dt": 1.3839012223281444,
+      "minimum_density": 0.9999998162522676,
+      "minimum_pressure": 0.9999997283232094,
+      "physical_passed": true,
+      "state": "finished",
+      "steps": 512,
+      "trace_sha256": "84fee989de98891165171600b60a19496f05d621afe3b35ea3cb0aeac9a85747"
+    },
+    "blast-n16-boost-b1": {
+      "capped_steps": 256,
+      "endpoint": {
+        "budget_error": 0.0,
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.0005879367613092406,
+          "face_limited": 0.000950229164586315,
+          "face_mean": 0.0005879367613093132
+        },
+        "mean_field": [
+          7.071067811865475,
+          5.1750249258422685e-19,
+          7.071067811865475
+        ],
+        "normalized_mean_error": 5.1750249258422686e-20,
+        "reported_divergence_rms": {
+          "cell_ls": 0.14571139057029128,
+          "face_limited": 0.2177551023304257,
+          "face_mean": 0.14571139057030633
+        },
+        "totals": [
+          1.0,
+          2.0,
+          -1.0,
+          0.5,
+          55.28515624999999
+        ],
+        "volume": 1.0
+      },
+      "final_shorter_step": true,
+      "id": "blast-n16-boost-b1",
+      "maximum_budget_error": 1.021405182655144e-14,
+      "maximum_gcl_error": 1.7519319328581704e-13,
+      "maximum_mean_error": 8.71139593268227e-15,
+      "maximum_projection_residual": 9.955351634843292e-12,
+      "minimum_cfl_to_dt": 1.6748758334718266,
+      "minimum_density": 0.2616297948736568,
+      "minimum_pressure": 0.5630655625726273,
+      "physical_passed": true,
+      "state": "finished",
+      "steps": 257,
+      "trace_sha256": "9a64adce959e365d7f9e18eeb6aec3b9272b14ad4be2f4d65525031063588a6e"
+    },
+    "blast-n16-boost-b2": {
+      "capped_steps": 256,
+      "endpoint": {
+        "budget_error": 0.0,
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.0005879367613091694,
+          "face_limited": 0.0009502291645860781,
+          "face_mean": 0.0005879367613091728
+        },
+        "mean_field": [
+          7.071067811865475,
+          4.454945591051075e-19,
+          7.071067811865475
+        ],
+        "normalized_mean_error": 4.4549455910510757e-20,
+        "reported_divergence_rms": {
+          "cell_ls": 0.14571139057027357,
+          "face_limited": 0.21775510233035994,
+          "face_mean": 0.14571139057027466
+        },
+        "totals": [
+          1.0,
+          10.0,
+          7.0,
+          -3.0,
+          131.66015625
+        ],
+        "volume": 1.0
+      },
+      "final_shorter_step": true,
+      "id": "blast-n16-boost-b2",
+      "maximum_budget_error": 8.43769498715119e-15,
+      "maximum_gcl_error": 2.1016565224239522e-13,
+      "maximum_mean_error": 7.268425885209528e-15,
+      "maximum_projection_residual": 9.990227510468712e-12,
+      "minimum_cfl_to_dt": 1.6748758334718332,
+      "minimum_density": 0.2616297948736635,
+      "minimum_pressure": 0.5630655625732668,
+      "physical_passed": true,
+      "state": "finished",
+      "steps": 257,
+      "trace_sha256": "748300238ca24a6740865240cc15224ec281ea50e5d3b2cb522e05326db87e16"
+    },
+    "blast-n16-fixed": {
+      "capped_steps": 256,
+      "endpoint": {
+        "budget_error": 1.8559651921278137e-19,
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.0005879367613093542,
+          "face_limited": 0.0009502291645861708,
+          "face_mean": 0.0005879367613093538
+        },
+        "mean_field": [
+          7.071067811865475,
+          -1.473764536328578e-18,
+          7.071067811865475
+        ],
+        "normalized_mean_error": 1.473764536328578e-19,
+        "reported_divergence_rms": {
+          "cell_ls": 0.14571139057031035,
+          "face_limited": 0.21775510233039916,
+          "face_mean": 0.14571139057031027
+        },
+        "totals": [
+          1.0,
+          1.9046969943399957e-18,
+          1.1778845127601976e-20,
+          -1.3835731050340117e-18,
+          52.66015624999999
+        ],
+        "volume": 1.0
+      },
+      "final_shorter_step": true,
+      "id": "blast-n16-fixed",
+      "maximum_budget_error": 9.325873406851315e-15,
+      "maximum_gcl_error": 0.0,
+      "maximum_mean_error": 8.113596153673767e-15,
+      "maximum_projection_residual": 6.036464286058464e-14,
+      "minimum_cfl_to_dt": 1.674875833471845,
+      "minimum_density": 0.26162979487367216,
+      "minimum_pressure": 0.5630655625742947,
+      "physical_passed": true,
+      "state": "finished",
+      "steps": 257,
+      "trace_sha256": "4281d5d0668452428d3c45caf8e2b3452e0571970d07e6cdcb8d5d29683fa3a5"
+    },
+    "blast-n32-fixed": {
+      "capped_steps": 512,
+      "endpoint": {
+        "budget_error": 1.8717589573270929e-19,
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.0002565245776580887,
+          "face_limited": 0.00040557147666646923,
+          "face_mean": 0.00025652457765808846
+        },
+        "mean_field": [
+          7.071067811865475,
+          1.5948662595481788e-20,
+          7.071067811865475
+        ],
+        "normalized_mean_error": 1.5948662595481789e-21,
+        "reported_divergence_rms": {
+          "cell_ls": 0.12421088567226078,
+          "face_limited": 0.18500936305023255,
+          "face_mean": 0.12421088567226066
+        },
+        "totals": [
+          1.0,
+          -5.365209775292578e-21,
+          1.3473231845403625e-18,
+          -1.922888156500806e-18,
+          52.76892089843749
+        ],
+        "volume": 1.0
+      },
+      "final_shorter_step": true,
+      "id": "blast-n32-fixed",
+      "maximum_budget_error": 2.9219428981066634e-14,
+      "maximum_gcl_error": 0.0,
+      "maximum_mean_error": 2.0021086178624677e-14,
+      "maximum_projection_residual": 2.0134989994528225e-13,
+      "minimum_cfl_to_dt": 1.667169663661561,
+      "minimum_density": 0.2517230815244894,
+      "minimum_pressure": 0.43120907246938606,
+      "physical_passed": true,
+      "state": "finished",
+      "steps": 513,
+      "trace_sha256": "91f98b5423e0c2accf08c57271f417fc3856eac0ba94238b96fe352849962f00"
+    },
+    "vortex-n16-boost-b1": {
+      "capped_steps": 1536,
+      "endpoint": {
+        "budget_error": 1.190365783334403e-16,
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.05787871517820285,
+          "face_limited": 0.049161246808633104,
+          "face_mean": 0.057878715178203616
+        },
+        "mean_field": [
+          1.5998334791265598e-19,
+          8.92560968169219e-20,
+          -9.69058631218123e-20
+        ],
+        "normalized_mean_error": 7.346778983925204e-19,
+        "reported_divergence_rms": {
+          "cell_ls": 0.06672912303716248,
+          "face_limited": 0.0825227260087147,
+          "face_mean": 0.06672912303716264
+        },
+        "totals": [
+          0.2210485320720769,
+          0.4420970641441538,
+          -0.2210485320720769,
+          0.11052426603603845,
+          0.9326738387214443
+        ],
+        "volume": 1.0
+      },
+      "final_shorter_step": true,
+      "id": "vortex-n16-boost-b1",
+      "maximum_budget_error": 8.036049019411886e-15,
+      "maximum_gcl_error": 2.7611246622426245e-13,
+      "maximum_mean_error": 1.2068545274989072e-16,
+      "maximum_projection_residual": 1.0002286231261786e-11,
+      "minimum_cfl_to_dt": 1.7057272360276605,
+      "minimum_density": 0.036899682201990386,
+      "minimum_pressure": 0.0059049774589721256,
+      "physical_passed": true,
+      "state": "finished",
+      "steps": 1537,
+      "trace_sha256": "f245f9becc2d79a6eb487b57508dae7b0481b4e6a3eff68cb559a2cc5c19aafa"
+    },
+    "vortex-n16-boost-b2": {
+      "capped_steps": 1536,
+      "endpoint": {
+        "budget_error": 0.0,
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.057878715179620406,
+          "face_limited": 0.04916124680926051,
+          "face_mean": 0.057878715179620566
+        },
+        "mean_field": [
+          -2.5802741155734124e-19,
+          -1.776651606865895e-19,
+          4.7380905487037425e-21
+        ],
+        "normalized_mean_error": 1.1106683141426872e-18,
+        "reported_divergence_rms": {
+          "cell_ls": 0.06672912303715499,
+          "face_limited": 0.08252272600872824,
+          "face_mean": 0.06672912303715497
+        },
+        "totals": [
+          0.2210485320720769,
+          2.210485320720769,
+          1.5473397245045382,
+          -0.6631455962162307,
+          17.815255475726318
+        ],
+        "volume": 1.0
+      },
+      "final_shorter_step": true,
+      "id": "vortex-n16-boost-b2",
+      "maximum_budget_error": 7.784922487555265e-15,
+      "maximum_gcl_error": 2.149426470143813e-13,
+      "maximum_mean_error": 1.4326589931453204e-16,
+      "maximum_projection_residual": 9.998854506455313e-12,
+      "minimum_cfl_to_dt": 1.705727236027643,
+      "minimum_density": 0.03689968220198432,
+      "minimum_pressure": 0.005904977458970192,
+      "physical_passed": true,
+      "state": "finished",
+      "steps": 1537,
+      "trace_sha256": "2783d32c1205946393fa07b8d976c304628d98b25b82e7f6bd3a5c5ece8f5721"
+    },
+    "vortex-n16-fixed": {
+      "capped_steps": 1536,
+      "endpoint": {
+        "budget_error": 8.081609268514209e-18,
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.057878715179624535,
+          "face_limited": 0.04916124680953826,
+          "face_mean": 0.057878715179624576
+        },
+        "mean_field": [
+          -3.993760346304026e-19,
+          -4.404571325722362e-20,
+          9.489415987208333e-20
+        ],
+        "normalized_mean_error": 1.4635195279353888e-18,
+        "reported_divergence_rms": {
+          "cell_ls": 0.06672912303718607,
+          "face_limited": 0.08252272600876304,
+          "face_mean": 0.06672912303718612
+        },
+        "totals": [
+          0.2210485320720769,
+          1.753411140375605e-18,
+          1.9294215262467823e-18,
+          4.0034383594708965e-19,
+          0.3524214420322424
+        ],
+        "volume": 1.0
+      },
+      "final_shorter_step": true,
+      "id": "vortex-n16-fixed",
+      "maximum_budget_error": 9.293299249211328e-15,
+      "maximum_gcl_error": 0.0,
+      "maximum_mean_error": 6.54290227154619e-17,
+      "maximum_projection_residual": 4.7790923791476984e-14,
+      "minimum_cfl_to_dt": 1.705727236027667,
+      "minimum_density": 0.03689968220200891,
+      "minimum_pressure": 0.0059049774589782405,
+      "physical_passed": true,
+      "state": "finished",
+      "steps": 1537,
+      "trace_sha256": "3cfa7b7520ac3d7648b8b3a831d06d0135dcf01b8070b145458375668028a858"
+    },
+    "vortex-n32-fixed": {
+      "capped_steps": 3071,
+      "endpoint": {
+        "budget_error": 3.2208564099895128e-18,
+        "dimensionless_divergence_rms": {
+          "cell_ls": 0.015989382048977537,
+          "face_limited": 0.025732507777422677,
+          "face_mean": 0.015989382048977548
+        },
+        "mean_field": [
+          -6.088049308390284e-21,
+          2.88831617568816e-19,
+          5.077565472095505e-20
+        ],
+        "normalized_mean_error": 1.0398062999957625e-18,
+        "reported_divergence_rms": {
+          "cell_ls": 0.08283784007620904,
+          "face_limited": 0.11305076504191566,
+          "face_mean": 0.08283784007620905
+        },
+        "totals": [
+          0.2210485320720769,
+          -4.327048992689658e-18,
+          3.836273015889749e-18,
+          1.7423655908610314e-18,
+          0.35335946467100054
+        ],
+        "volume": 1.0
+      },
+      "final_shorter_step": true,
+      "id": "vortex-n32-fixed",
+      "maximum_budget_error": 2.7498355238300048e-14,
+      "maximum_gcl_error": 0.0,
+      "maximum_mean_error": 6.218961208420238e-17,
+      "maximum_projection_residual": 3.644277602781776e-13,
+      "minimum_cfl_to_dt": 1.4937483204648931,
+      "minimum_density": 0.03262365461337167,
+      "minimum_pressure": 0.005033096389457539,
+      "physical_passed": true,
+      "state": "finished",
+      "steps": 3072,
+      "trace_sha256": "cf6d9a0dbda5183440a952a6ffa7a7deffb36b411919410b40af6629754c6786"
+    }
+  },
+  "schema": "openmhd-c03-phase1-review-v1",
+  "staging": {
+    "blast": {
+      "margin_passed": true,
+      "minimum_cfl_to_dt": 1.667169663661561,
+      "physical_passed": true
+    },
+    "vortex": {
+      "margin_passed": true,
+      "minimum_cfl_to_dt": 1.4937483204648931,
+      "physical_passed": true
+    }
+  },
+  "staging_margins_passed": true
+}

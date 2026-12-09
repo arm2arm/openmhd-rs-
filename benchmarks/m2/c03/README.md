@@ -2,8 +2,9 @@
 
 **Frozen gate (8 December 2026).** The owner scoped C03 to the scoped C02.
 Its limits, scope and costed run plan are frozen before execution in
-[FREEZE.md](FREEZE.md). The campaign started on 8 December 2026. Its
-sphere field-advection ladder failed in Phase 1; the cause is analysed in
+[FREEZE.md](FREEZE.md). The campaign ran on 8–9 December 2026 and failed
+against the frozen limits; see [RESULTS.md](RESULTS.md). Its sphere
+field-advection ladder failed in Phase 1; the cause is analysed in
 [SPHERE_INVESTIGATION.md](SPHERE_INVESTIGATION.md).
 
 The two named fixtures initialize ideal MHD at time zero on Cartesian

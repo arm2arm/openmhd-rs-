@@ -1,0 +1,332 @@
+{
+  "rows": {
+    "blast-n64-fixed": {
+      "accuracy": {
+        "blast_inversion": {
+          "checks": {
+            "Bcc1": true,
+            "Bcc2": true,
+            "Bcc3": true,
+            "Etot": true,
+            "dens": true,
+            "gas_energy": true,
+            "magnetic_energy": true,
+            "magnetic_vector": true,
+            "mom1": true,
+            "mom2": true,
+            "mom3": true,
+            "press": true
+          },
+          "errors": {
+            "Bcc1": 1.6046192152785466e-16,
+            "Bcc2": 9.845499102392542e-17,
+            "Bcc3": 1.6566609195578508e-16,
+            "Etot": 2.2273849431542203e-15,
+            "dens": 2.4879729353111113e-16,
+            "gas_energy": 3.927413949611491e-15,
+            "magnetic_energy": 2.1441182163073336e-15,
+            "magnetic_vector": 3.673427008278232e-16,
+            "mom1": 4.2206073502365504e-16,
+            "mom2": 1.0979779187404235e-16,
+            "mom3": 4.1950335988791943e-16,
+            "press": 2.264193606910103e-15
+          },
+          "limits": {
+            "Bcc1": 0.023906927211474898,
+            "Bcc2": 0.012106341145149769,
+            "Bcc3": 0.02390692721147452,
+            "Etot": 0.34957291021523396,
+            "dens": 0.006150874900240619,
+            "gas_energy": 0.23585985376803323,
+            "magnetic_energy": 0.3193144864870687,
+            "magnetic_vector": 0.03971490634483837,
+            "mom1": 0.024415277993365934,
+            "mom2": 0.022741481732763774,
+            "mom3": 0.024415277993365958,
+            "press": 0.14928793079279767
+          }
+        },
+        "fields": {
+          "checks": {
+            "Bcc1": false,
+            "Bcc2": false,
+            "Bcc3": false,
+            "Etot": false,
+            "dens": false,
+            "gas_energy": false,
+            "magnetic_energy": false,
+            "magnetic_vector": false,
+            "mom1": false,
+            "mom2": false,
+            "mom3": false,
+            "press": false
+          },
+          "errors": {
+            "Bcc1": 0.03301738456111846,
+            "Bcc2": 0.017933538209244284,
+            "Bcc3": 0.033017384561118565,
+            "Etot": 0.5998770410010869,
+            "dens": 0.010214972840374377,
+            "gas_energy": 0.3855972465119011,
+            "magnetic_energy": 0.4341600823003991,
+            "magnetic_vector": 0.05567132694147063,
+            "mom1": 0.04337924931257941,
+            "mom2": 0.03236098447080162,
+            "mom3": 0.04337924931257941,
+            "press": 0.23031503355799293
+          },
+          "limits": {
+            "Bcc1": 0.023906927211468646,
+            "Bcc2": 0.012106341145149711,
+            "Bcc3": 0.0239069272114685,
+            "Etot": 0.3495729102151999,
+            "dens": 0.006150874900240015,
+            "gas_energy": 0.23585985376798926,
+            "magnetic_energy": 0.3193144864870373,
+            "magnetic_vector": 0.03971490634482901,
+            "mom1": 0.024415277993365733,
+            "mom2": 0.0227414817327637,
+            "mom3": 0.024415277993365753,
+            "press": 0.1492879307927964
+          }
+        },
+        "passed": false,
+        "registration": {
+          "bytes": 7859,
+          "sha256": "4639fffc682d0820a60d9fdf04ac27a49d1907129b0552ae79d9d6dcba2ac7f5"
+        },
+        "schema": "openmhd-c03-common-grid-accuracy-v1",
+        "spectrum": {
+          "error": 0.03999873156643063,
+          "limit": 0.02469374472286464,
+          "passed": false
+        }
+      },
+      "accuracy_passed": false,
+      "divergence": {
+        "face_limited": 0.00026925320291463595,
+        "limit": 0.1,
+        "passed": true,
+        "reported": {
+          "cell_ls": 0.00016839377561917696,
+          "face_limited": 0.00026925320291463595,
+          "face_mean": 0.00016839377561917728
+        }
+      },
+      "error": null,
+      "minimum_cfl_to_dt": 1.6870830733858353,
+      "minimum_pressure": 0.3037043838311699,
+      "passed": false,
+      "physical_passed": true,
+      "state": "finished"
+    },
+    "blast-n64-rigid": {
+      "accuracy": {
+        "blast_inversion": {
+          "checks": {
+            "Bcc1": true,
+            "Bcc2": true,
+            "Bcc3": true,
+            "Etot": true,
+            "dens": true,
+            "gas_energy": true,
+            "magnetic_energy": true,
+            "magnetic_vector": true,
+            "mom1": true,
+            "mom2": true,
+            "mom3": true,
+            "press": true
+          },
+          "errors": {
+            "Bcc1": 0.00034062564415253405,
+            "Bcc2": 0.00017527894519442502,
+            "Bcc3": 0.0003745543433265881,
+            "Etot": 0.0056439989250149855,
+            "dens": 0.0001206419584824979,
+            "gas_energy": 0.0028282644483808763,
+            "magnetic_energy": 0.004605015489286464,
+            "magnetic_vector": 0.0006047330163125883,
+            "mom1": 0.0004943880565289881,
+            "mom2": 0.00032806045341969776,
+            "mom3": 0.0005528735887734822,
+            "press": 0.0013117717971673857
+          },
+          "limits": {
+            "Bcc1": 0.023906927211474898,
+            "Bcc2": 0.012106341145149769,
+            "Bcc3": 0.02390692721147452,
+            "Etot": 0.34957291021523396,
+            "dens": 0.006150874900240619,
+            "gas_energy": 0.23585985376803323,
+            "magnetic_energy": 0.3193144864870687,
+            "magnetic_vector": 0.03971490634483837,
+            "mom1": 0.024415277993365934,
+            "mom2": 0.022741481732763774,
+            "mom3": 0.024415277993365958,
+            "press": 0.14928793079279767
+          }
+        },
+        "fields": {
+          "checks": {
+            "Bcc1": false,
+            "Bcc2": false,
+            "Bcc3": false,
+            "Etot": false,
+            "dens": false,
+            "gas_energy": false,
+            "magnetic_energy": false,
+            "magnetic_vector": false,
+            "mom1": false,
+            "mom2": false,
+            "mom3": false,
+            "press": false
+          },
+          "errors": {
+            "Bcc1": 0.03140335047486771,
+            "Bcc2": 0.016991941979947127,
+            "Bcc3": 0.031232717427196723,
+            "Etot": 0.5745844714526946,
+            "dens": 0.009597945614679745,
+            "gas_energy": 0.3724093008466626,
+            "magnetic_energy": 0.41126845688418,
+            "magnetic_vector": 0.052825923169463426,
+            "mom1": 0.040852901434885444,
+            "mom2": 0.030609461829076017,
+            "mom3": 0.04073039930670585,
+            "press": 0.22419340263525062
+          },
+          "limits": {
+            "Bcc1": 0.023906927211468646,
+            "Bcc2": 0.012106341145149711,
+            "Bcc3": 0.0239069272114685,
+            "Etot": 0.3495729102151999,
+            "dens": 0.006150874900240015,
+            "gas_energy": 0.23585985376798926,
+            "magnetic_energy": 0.3193144864870373,
+            "magnetic_vector": 0.03971490634482901,
+            "mom1": 0.024415277993365733,
+            "mom2": 0.0227414817327637,
+            "mom3": 0.024415277993365753,
+            "press": 0.1492879307927964
+          }
+        },
+        "passed": false,
+        "registration": {
+          "bytes": 7859,
+          "sha256": "4639fffc682d0820a60d9fdf04ac27a49d1907129b0552ae79d9d6dcba2ac7f5"
+        },
+        "schema": "openmhd-c03-common-grid-accuracy-v1",
+        "spectrum": {
+          "error": 0.03769026723802925,
+          "limit": 0.02469374472286464,
+          "passed": false
+        }
+      },
+      "accuracy_passed": false,
+      "divergence": {
+        "face_limited": 0.00024015150853832747,
+        "limit": 0.1,
+        "passed": true,
+        "reported": {
+          "cell_ls": 0.0001684504657293198,
+          "face_limited": 0.00024015150853832747,
+          "face_mean": 0.00016845046572931988
+        }
+      },
+      "error": null,
+      "minimum_cfl_to_dt": 1.6868905469365691,
+      "minimum_pressure": 0.30366370487997096,
+      "passed": false,
+      "physical_passed": true,
+      "state": "finished"
+    },
+    "vortex-n64-fixed": {
+      "accuracy": {
+        "fields": {
+          "checks": {
+            "Bcc1": false,
+            "Bcc2": false,
+            "Bcc3": false,
+            "Etot": false,
+            "dens": false,
+            "gas_energy": false,
+            "magnetic_energy": false,
+            "magnetic_vector": false,
+            "mom1": false,
+            "mom2": false,
+            "mom3": false,
+            "press": false
+          },
+          "errors": {
+            "Bcc1": 0.0434805510249819,
+            "Bcc2": 0.03726232761392034,
+            "Bcc3": 0.016631797974498513,
+            "Etot": 0.022758506564920032,
+            "dens": 0.01471819700982261,
+            "gas_energy": 0.024778253870999613,
+            "magnetic_energy": 0.010547941132739835,
+            "magnetic_vector": 0.06753475248916196,
+            "mom1": 0.01916838152914742,
+            "mom2": 0.01880483841041303,
+            "mom3": 0.0090359191672028,
+            "press": 0.015954060283864584
+          },
+          "limits": {
+            "Bcc1": 0.03228523196418396,
+            "Bcc2": 0.03224199433352685,
+            "Bcc3": 0.013500462013939993,
+            "Etot": 0.0180414319907839,
+            "dens": 0.012258099429967471,
+            "gas_energy": 0.01995100153159258,
+            "magnetic_energy": 0.009661286281459541,
+            "magnetic_vector": 0.05387457531279516,
+            "mom1": 0.014968906661992082,
+            "mom2": 0.016906394480023554,
+            "mom3": 0.007675575902956388,
+            "press": 0.014438357444550205
+          }
+        },
+        "passed": false,
+        "registration": {
+          "bytes": 7859,
+          "sha256": "4639fffc682d0820a60d9fdf04ac27a49d1907129b0552ae79d9d6dcba2ac7f5"
+        },
+        "schema": "openmhd-c03-common-grid-accuracy-v1",
+        "spectrum": {
+          "error": 0.005063963522536359,
+          "limit": 0.0033339510934849597,
+          "passed": false
+        }
+      },
+      "accuracy_passed": false,
+      "divergence": {
+        "face_limited": 0.016960567436547013,
+        "limit": 0.1,
+        "passed": true,
+        "reported": {
+          "cell_ls": 0.015985141328463907,
+          "face_limited": 0.016960567436547013,
+          "face_mean": 0.015985141328463914
+        }
+      },
+      "error": null,
+      "minimum_cfl_to_dt": 1.5424680805200002,
+      "minimum_pressure": 0.0007812005014736779,
+      "passed": false,
+      "physical_passed": true,
+      "state": "finished"
+    },
+    "vortex-n64-rigid": {
+      "accuracy": null,
+      "accuracy_passed": null,
+      "divergence": null,
+      "error": null,
+      "minimum_cfl_to_dt": null,
+      "minimum_pressure": null,
+      "passed": false,
+      "physical_passed": false,
+      "state": "failed_segment"
+    }
+  },
+  "schema": "openmhd-c03-phase2-review-v1"
+}

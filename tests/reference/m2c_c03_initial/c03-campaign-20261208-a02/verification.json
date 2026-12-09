@@ -1,0 +1,374 @@
+{
+  "schema": "openmhd-c03-campaign-verification-v1",
+  "campaign": "c03-campaign-20261208-a02 in the Newton project scratch root (user arm2arm, partition pilot)",
+  "scope": "openmhd-c03-regular-fixed-rigid-projected-initial-v1",
+  "profile": "compact-cell-averages-projected-initial-v1",
+  "freeze": "benchmarks/m2/c03/FREEZE.md (limits unchanged; no rerun, no added run)",
+  "source_commit": "dea3a7c4c3fc00e6823184422c6573a63faa9703",
+  "binaries": {
+    "bin/m2c-alfven": "3a703450b686d77da07c6184f8d031e03f1af065575822b46d9be2be4435385b",
+    "bin/m2c-c03-initial": "a0a0370d3d9fa7a3065bc392d4bfe9df5238cf40c1e37709a7d834119f0057b4"
+  },
+  "jobs": {
+    "phase0": "1518",
+    "phase1": "1519-1543",
+    "phase2": {
+      "blast_fixed": "1544",
+      "blast_rigid": "1545",
+      "vortex_fixed": "1546, 1557, 1558 (chained segments)",
+      "vortex_rigid": "1547"
+    },
+    "post_processing": "reviews 1543, 1550, 1559; diagnostic dumps 1552, 1560; plane extraction 1551, 1561 (no simulation)"
+  },
+  "phase2_window_utc": {
+    "start": "2026-12-08T14:36:10Z",
+    "end": "2026-12-09T11:43:22Z"
+  },
+  "cost_node_hours": {
+    "phase0": 0.04,
+    "phase1": 0.7,
+    "phase2": 5.35,
+    "frozen_plan": 6.05,
+    "frozen_estimate": 9.87,
+    "diagnostic_replay": 0.67,
+    "campaign": 6.76,
+    "cap": 12
+  },
+  "authorization": [
+    "Dispatch: run C03 exactly as frozen (Phases 0-2, 28 runs); accuracy and boost failures are reported as failures.",
+    "Owner decision, 8 December 2026: record the sphere field-advection gate as failed and narrow the claim to the tube_z ladder; no 64^3 sphere, characteristic transport or new fixture.",
+    "Coordinator, 8 December 2026: apply the frozen stop rules after the rigid vortex positivity failure; leave the fixed vortex running; diagnose without new runs.",
+    "Owner, 8 December 2026 (via the coordinator): one diagnostic replay of the rigid 64^3 vortex to find where its pressure collapsed; not a rerun of the gate; the verdict stays failed; output-only, opt-in instrumentation shown not to change the evolution."
+  ],
+  "diagnostic_replay": {
+    "job": "1556 (1553 cancelled after 6 min; 1555 cancelled before start)",
+    "threads": 8,
+    "cost_node_hours": 0.67,
+    "watch_patch_sha256": "b743ea9efa7e0e153520349c830b4ab05c6c78f2cc8b1bb7e28f2074e954237e",
+    "binaries": {
+      "bin/m2c-c03-watch": "520ee40a48d86a2052c3242651b1ff37742b7242cc9b4f1749d4a277fc155cee",
+      "/lnnew26/arm2arm/openmhd-slurm-20261204.bv2SSVcS/c03-campaign-20261208-a02/bin/m2c-c03-initial": "a0a0370d3d9fa7a3065bc392d4bfe9df5238cf40c1e37709a7d834119f0057b4"
+    },
+    "reproduction": [
+      "w-seg identical-prefix 678661 2120",
+      "w1 identical-tail 1 62 stages 4053 watched cell lines"
+    ],
+    "output_only": "8^3 vortex: registered, new and new --watch traces identical after removing watch lines; new-executable checkpoints identical with and without --watch",
+    "failing_cell": {
+      "ijk": [
+        60,
+        30,
+        14
+      ],
+      "rest_frame": [
+        0.9453125,
+        0.4765625,
+        0.2265625
+      ],
+      "laboratory": [
+        0.0341,
+        0.4322,
+        0.2488
+      ],
+      "step": 1091,
+      "pressure": 0.0007745
+    },
+    "finding": "steady internal-energy drain (-2.5 to -3.2e-3 per step per volume) from a downwind (-x, +y) versus upwind (+x, -y) face imbalance in a kinetic-dominated, mesh-relative Mach 3.5-30 rarefaction; truncation effect amplified by the uniform flow through the static rest-frame mesh, not a rigid-path defect",
+    "analysis": "diagnosis-rigid-vortex.json; evidence.tar.gz replay/"
+  },
+  "verdict": "failed",
+  "gates": [
+    {
+      "gate": "phase0 build, fmt, strict clippy, C02 identity, 8^3 controls",
+      "verdict": "pass"
+    },
+    {
+      "gate": "phase1 stage budgets, mean field, GCL, projection, positivity",
+      "limit": "1e-10, 1e-9, 1e-12, 1e-9, >0",
+      "measured": "6.8e-14, 2.0e-14, 2.8e-13, 1.0e-11, min p 0.00503",
+      "verdict": "pass"
+    },
+    {
+      "gate": "staging margin",
+      "limit": 1.25,
+      "measured": {
+        "blast": 1.667,
+        "vortex": 1.494
+      },
+      "verdict": "pass"
+    },
+    {
+      "gate": "uniform boosts 16^3",
+      "limit": "1e-8 (tube_z field 1e-3)",
+      "measured": "<= 7.5e-13",
+      "verdict": "pass"
+    },
+    {
+      "gate": "field advection tube_z ladder (fixed, rigid)",
+      "limit": "strict decrease",
+      "verdict": "pass"
+    },
+    {
+      "gate": "field advection sphere ladder (fixed, rigid)",
+      "limit": "order lower bound >= 1.8",
+      "measured": {
+        "fixed": 0.642,
+        "rigid": 0.679
+      },
+      "verdict": "fail",
+      "note": "benchmarks/m2/c03/SPHERE_INVESTIGATION.md"
+    },
+    {
+      "gate": "blast 64^3 stages and divergence (fixed, rigid)",
+      "limit": "as phase 1; face-limited dimensionless RMS <= 0.1",
+      "measured": {
+        "fixed": 0.00026925320291463595,
+        "rigid": 0.00024015150853832747
+      },
+      "verdict": "pass"
+    },
+    {
+      "gate": "blast 64^3 common-grid accuracy, 12 fields",
+      "limit": "CT 64->128 plus half-CFL difference",
+      "measured_over_limit": {
+        "fixed": {
+          "Bcc1": 1.381,
+          "Bcc2": 1.481,
+          "Bcc3": 1.381,
+          "Etot": 1.716,
+          "dens": 1.661,
+          "gas_energy": 1.635,
+          "magnetic_energy": 1.36,
+          "magnetic_vector": 1.402,
+          "mom1": 1.777,
+          "mom2": 1.423,
+          "mom3": 1.777,
+          "press": 1.543
+        },
+        "rigid": {
+          "Bcc1": 1.314,
+          "Bcc2": 1.404,
+          "Bcc3": 1.306,
+          "Etot": 1.644,
+          "dens": 1.56,
+          "gas_energy": 1.579,
+          "magnetic_energy": 1.288,
+          "magnetic_vector": 1.33,
+          "mom1": 1.673,
+          "mom2": 1.346,
+          "mom3": 1.668,
+          "press": 1.502
+        }
+      },
+      "verdict": "fail"
+    },
+    {
+      "gate": "blast 64^3 spectrum",
+      "limit": 0.02469374472286464,
+      "measured": {
+        "fixed": 0.03999873156643063,
+        "rigid": 0.03769026723802925
+      },
+      "verdict": "fail"
+    },
+    {
+      "gate": "blast 64^3 central inversion",
+      "verdict": "pass"
+    },
+    {
+      "gate": "vortex 64^3 rigid rest positivity",
+      "limit": "rho, p > 0 at every stage",
+      "measured": "pressure non-positive in step 1092 (t = 0.1774); last accepted p_min 7.7e-4 at step 1091",
+      "verdict": "fail",
+      "note": "run stopped by the frozen stop rule; no accuracy or divergence verdict"
+    },
+    {
+      "gate": "vortex 64^3 fixed stages, positivity and divergence",
+      "limit": "as phase 1; rho, p > 0; face-limited dimensionless RMS <= 0.1",
+      "measured": {
+        "budget": 8.65e-14,
+        "mean_field": 7.5e-17,
+        "gcl": 0.0,
+        "projection": 9.67e-13,
+        "minimum_density": 0.028853767580862638,
+        "minimum_pressure": 0.0007812005014736779,
+        "divergence": 0.016960567436547013
+      },
+      "verdict": "pass"
+    },
+    {
+      "gate": "vortex 64^3 fixed common-grid accuracy, 12 fields",
+      "limit": "CT 64->128 plus half-CFL difference",
+      "measured_over_limit": {
+        "fixed": {
+          "Bcc1": 1.347,
+          "Bcc2": 1.156,
+          "Bcc3": 1.232,
+          "Etot": 1.261,
+          "dens": 1.201,
+          "gas_energy": 1.242,
+          "magnetic_energy": 1.092,
+          "magnetic_vector": 1.254,
+          "mom1": 1.281,
+          "mom2": 1.112,
+          "mom3": 1.177,
+          "press": 1.105
+        }
+      },
+      "verdict": "fail"
+    },
+    {
+      "gate": "vortex 64^3 fixed spectrum",
+      "limit": 0.0033339510934849597,
+      "measured": {
+        "fixed": 0.005063963522536359
+      },
+      "verdict": "fail"
+    }
+  ],
+  "traces_on_newton": {
+    "advection-sphere-n16-boost-b1": {
+      "stitched_trace_sha256": "bb395387b17fb1dd869f5f565c489318a51a612a712ab7c794541575b6ea2640",
+      "bytes": 9725307,
+      "steps": 1024
+    },
+    "advection-sphere-n16-boost-b2": {
+      "stitched_trace_sha256": "e580a1095b101eeef980c5075f79d26771ac6ae2ad2fc05998a87c7f8143e80a",
+      "bytes": 9729403,
+      "steps": 1024
+    },
+    "advection-sphere-n16-fixed": {
+      "stitched_trace_sha256": "dbbf052d17f75ec37178fbf6a6b3f4efcf28b13ca1d5dd821815aa369ef2fbab",
+      "bytes": 9721208,
+      "steps": 1024
+    },
+    "advection-sphere-n16-rigid": {
+      "stitched_trace_sha256": "37334cf187d0f0ea3777c52812f8adc29c0c88dbee3b5df5153d7955578f2a9f",
+      "bytes": 9721213,
+      "steps": 1024
+    },
+    "advection-sphere-n32-fixed": {
+      "stitched_trace_sha256": "2b7fd6e5dd0a8fad8d7258c002fa811855b71d4740515b8e38d6a2aa7577f96a",
+      "bytes": 74002041,
+      "steps": 2048
+    },
+    "advection-sphere-n32-rigid": {
+      "stitched_trace_sha256": "1c502cccb5f1c1507d5cc27e2a8538a4ccd44b787a8f6cbe4ccd6234552903c4",
+      "bytes": 74002046,
+      "steps": 2048
+    },
+    "advection-sphere-n8-fixed": {
+      "stitched_trace_sha256": "41ef40e0c731c4cd892f8b5e029c792f63f517fff63e22a03a738322945a7390",
+      "bytes": 1456928,
+      "steps": 512
+    },
+    "advection-sphere-n8-rigid": {
+      "stitched_trace_sha256": "40a5164a4239b3d8da3b5295b609b1151c58215ef99def08c7636b31ccc0ec3d",
+      "bytes": 1456933,
+      "steps": 512
+    },
+    "advection-tube_z-n16-boost-b1": {
+      "stitched_trace_sha256": "81b6961e426a1589f3b84be6028dcdf39c4592ff4e318b14d33cf5a9d90f91b1",
+      "bytes": 9725307,
+      "steps": 1024
+    },
+    "advection-tube_z-n16-boost-b2": {
+      "stitched_trace_sha256": "e9c529a42828781a3bdf3aba88fec30b5d3573cc09ff7b5ebdbf95518d555e06",
+      "bytes": 9729403,
+      "steps": 1024
+    },
+    "advection-tube_z-n16-fixed": {
+      "stitched_trace_sha256": "30e8e77d7649c62f088c5140857d86992294dbdec53b8d3bad4f7a9e71e6fd46",
+      "bytes": 9721208,
+      "steps": 1024
+    },
+    "advection-tube_z-n16-rigid": {
+      "stitched_trace_sha256": "612023bcb9107e7b94d7f1baf915e331b529c577d1c4710b904f33a7ca7bc232",
+      "bytes": 9721213,
+      "steps": 1024
+    },
+    "advection-tube_z-n32-fixed": {
+      "stitched_trace_sha256": "4bbc3de84f6611a9c0a6de541f2175512986b4d50a30fe1800791c60e2bbf2f0",
+      "bytes": 74002041,
+      "steps": 2048
+    },
+    "advection-tube_z-n32-rigid": {
+      "stitched_trace_sha256": "fa21f79a3375c13ff8ac451b239fda3b8b416326ef49f350834dc94626ada0bb",
+      "bytes": 74002046,
+      "steps": 2048
+    },
+    "advection-tube_z-n8-fixed": {
+      "stitched_trace_sha256": "7ce74b2bf0e7c8fc0820fcc590181cf5095348fdf279fc06060ace9d163d0ba3",
+      "bytes": 1456928,
+      "steps": 512
+    },
+    "advection-tube_z-n8-rigid": {
+      "stitched_trace_sha256": "84fee989de98891165171600b60a19496f05d621afe3b35ea3cb0aeac9a85747",
+      "bytes": 1456933,
+      "steps": 512
+    },
+    "blast-n16-boost-b1": {
+      "stitched_trace_sha256": "9a64adce959e365d7f9e18eeb6aec3b9272b14ad4be2f4d65525031063588a6e",
+      "bytes": 9232732,
+      "steps": 257
+    },
+    "blast-n16-boost-b2": {
+      "stitched_trace_sha256": "748300238ca24a6740865240cc15224ec281ea50e5d3b2cb522e05326db87e16",
+      "bytes": 9232984,
+      "steps": 257
+    },
+    "blast-n16-fixed": {
+      "stitched_trace_sha256": "4281d5d0668452428d3c45caf8e2b3452e0571970d07e6cdcb8d5d29683fa3a5",
+      "bytes": 9231727,
+      "steps": 257
+    },
+    "blast-n32-fixed": {
+      "stitched_trace_sha256": "91f98b5423e0c2accf08c57271f417fc3856eac0ba94238b96fe352849962f00",
+      "bytes": 73020528,
+      "steps": 513
+    },
+    "vortex-n16-boost-b1": {
+      "stitched_trace_sha256": "f245f9becc2d79a6eb487b57508dae7b0481b4e6a3eff68cb559a2cc5c19aafa",
+      "bytes": 10059673,
+      "steps": 1537
+    },
+    "vortex-n16-boost-b2": {
+      "stitched_trace_sha256": "2783d32c1205946393fa07b8d976c304628d98b25b82e7f6bd3a5c5ece8f5721",
+      "bytes": 10063167,
+      "steps": 1537
+    },
+    "vortex-n16-fixed": {
+      "stitched_trace_sha256": "3cfa7b7520ac3d7648b8b3a831d06d0135dcf01b8070b145458375668028a858",
+      "bytes": 10049452,
+      "steps": 1537
+    },
+    "vortex-n32-fixed": {
+      "stitched_trace_sha256": "cf6d9a0dbda5183440a952a6ffa7a7deffb36b411919410b40af6629754c6786",
+      "bytes": 74657325,
+      "steps": 3072
+    },
+    "blast-n64-fixed": {
+      "stitched_trace_sha256": "f5f55d9a841e594af0fd729cc488cd798a7fd22afbd660a803ef831f116ee1bd",
+      "bytes": 583716715,
+      "steps": 1025
+    },
+    "blast-n64-rigid": {
+      "stitched_trace_sha256": "84515acaa25cada087fd9bab2560f5dc60aa59336231e6322a655c286399a472",
+      "bytes": 583716720,
+      "steps": 1025
+    },
+    "vortex-n64-fixed": {
+      "stitched_trace_sha256": "a65dc66039b66f939132408dc104bd54dbc8f447851012d5796cb7827d7b59c3",
+      "bytes": 587003761,
+      "steps": 6145
+    }
+  },
+  "not_archived": "stdout traces, checkpoints and snapshots (up to 0.6 GB each) stay on Newton; their hashes are above",
+  "files": {
+    "diagnosis-phase2.json": "de28d64029012a6583558e07f2d562bc3dafae9a12613f24b1c749167cbe6d96",
+    "diagnosis-rigid-vortex.json": "feb5da9ae7ce8f4293caa2f9fdbedb31ea9a96b50448aea31331bb5a82c3bf3a",
+    "evidence.tar.gz": "4f4d14c408d051ec5535f89c3246f806140c3e48886ee264951394cd1c7cafb7",
+    "phase1.json": "a6907e4ed0a39fb5a5076c776a3900cd085f49576de9e505fbc415f747644dbf",
+    "phase2.json": "15647b2133ff8545e5494e448237d281c5f37685ce01ddbd622227a1ef21bf1c"
+  }
+}
