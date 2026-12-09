@@ -6,6 +6,7 @@
 dark matter/stars, self-gravitating gas and a published multiphase ISM/star
 formation model. [The staged goal](GALAXY_MERGER_PLAN.md) extends this roadmap
 with gravity/particle, ISM and equilibrium-galaxy gates. M1, M2a static geometry and M2b static spatial operators have scoped acceptance.
+**On 9 December 2026 the owner closed M2 as executed but not passed.** C03 failed against its frozen limits, so the M2 physical gate is not accepted. Nothing was loosened, reinterpreted or rerun, and everything that passed stays as recorded. The next step is pressure robustness in kinetic-dominated cells, before the M4 per-cell time steps. [M2 close record](../tests/reference/m2_close/not-passed-20261209/m2-close.json) · [C03 results](../benchmarks/m2/c03/RESULTS.md)
 On 8 December 2026 the owner closed M2c with a scoped qualification. The registered periodic M02 motion prerequisite passed six smooth shear trajectories and all 54 transient-face paths. The opt-in F01 kinematic transport holds its scoped qualification. The named F02 characteristic profile passed all 144 compact-field crossings and 48 refinement comparisons. C01 validates the coupled uniform magnetized state through smooth motion and topology change. [F02 qualification](../tests/reference/m2c_compact_fields/20261202-low-dissipation/characteristic-qualification.json) · [M02 results](../benchmarks/m2/motion/README.md)
 C02 holds the scoped qualification `openmhd-c02-regular-fixed-rigid-projected-initial-v1`. All four regular fixed and rigid wave families passed with `compact-cell-averages-projected-initial-v1` on one executable. B01 is scoped to its 16 fixed and rigid wave pairs. The strict C02 gate stays open: the four deforming families have no ladders, and the jittered rigid travelling family was projected above 2% at $64^3$. The jittered C02 families, the deforming B01 windows and other B01 fixtures and the stage packets are carried forward; C03 ran on 8–9 December and failed (see below). No threshold changed. [Gate-by-gate status and stopped chains, 8 December 2026](galaxy/M2C_GATE_STATUS.md) · [Scoped close record](../tests/reference/m2c_oblique_wave/m2c-scoped-close-20261208/scoped-close.json)
 The smooth translating and laboratory-stationary helices passed their 8³–32³ spatial ladders. Their finest relative L1 magnetic-field errors were 0.216% and 0.522%, respectively. One-box field transport, coupled evolution across face connectivity changes, and the 3D blast and vortex benchmarks remain open.
@@ -72,6 +73,37 @@ Historical default-profile failures remain; this does not yet complete M1.
 The historical [projected-limiter experiment](M1_PROJECTED_CONTROLS.md) passes both small fixed-cap standing-wave controls and the 48-run boost subset following separate AI review. Its completed finest-three irregular-wave order is **1.641**, below 1.8; that failed control is preserved alongside the separately accepted candidate. [Serial full-state restart](CHECKPOINT_RESTART.md) is implemented independently of these scientific gates; the M3 hybrid driver also supports layout-independent 2.5D and gravity checkpoints.
 
 ## M2 — Full 3D moving Voronoi mesh (4–8 weeks)
+
+**December 9, 2026. M2 is closed as executed but not passed (owner decision).**
+C03 failed against its frozen limits in six gates:
+
+- the sphere advection order;
+- the blast and fixed-vortex $64^3$ accuracy and spectrum;
+- the rigid rest vortex positivity.
+
+The M2 physical gate is therefore not accepted. No threshold changed and
+nothing was rerun. What passed stays as recorded:
+
+- M2a and M2b acceptance;
+- the M2c scoped qualifications (F01, F02, C01, C02 and the scoped B01);
+- the C03 checks that passed: budgets, GCL, mean field, projection, boosts,
+  `tube_z` advection, blast divergence and inversion, and the fixed vortex's
+  physical checks.
+
+Carried forward as open work:
+
+- a C03 rerun under a new freeze after a method change;
+- sphere field advection with characteristic transport;
+- the jittered and deforming C02 families;
+- the deforming B01 windows and other B01 fixtures;
+- the stage packets.
+
+The follow-up the owner chose is pressure robustness in kinetic-dominated
+cells, either a positivity-preserving limiter or a dual-energy/entropy update
+(to be chosen later). It comes before the M4 per-cell time steps.
+[Close record](../tests/reference/m2_close/not-passed-20261209/m2-close.json) ·
+[C03 results](../benchmarks/m2/c03/RESULTS.md) ·
+[Gate status](galaxy/M2C_GATE_STATUS.md#m2-close-owner-decision-9-december-2026)
 
 **November 26, 2026. M2a is accepted for the serial static 3D geometry
 reference.** All 678 workspace selections, 252 analytic mesh comparisons
@@ -154,6 +186,7 @@ with its results. [Scoped acceptance](../tests/reference/m2b_static_operators/ac
 
 **Gate:** 3D field advection, blast and vortex; quantitative conservation and uniform-boost tests.
 On 8 December 2026 the owner scoped C03 to the scoped C02 (regular fixed or rigid meshes, `compact-cell-averages-projected-initial-v1`) and froze its limits and costed run plan. The campaign ran on 8–9 December with no threshold or run changed, and **failed**: the sphere advection order, the blast and vortex $64^3$ accuracy and spectrum, and the rigid rest vortex positivity miss their frozen limits. The fixed $64^3$ vortex reached $t=1$ with every physical check passing. An owner-approved replay traced the vortex failure to numerical internal-energy loss in a kinetic-dominated cell, not a rigid-motion defect. [C03 results](../benchmarks/m2/c03/RESULTS.md) · [Frozen C03 gate](../benchmarks/m2/c03/FREEZE.md)
+**Verdict: not passed.** On 9 December 2026 the owner closed M2 without accepting this gate. [Close record](../tests/reference/m2_close/not-passed-20261209/m2-close.json)
 
 ## M3 — Hybrid MPI + Rayon (3–6 weeks)
 
@@ -182,7 +215,7 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 
 - [ ] Adaptive cell insertion/removal and conservative remapping.
 - [ ] A transfer and mean-field consistency during topology changes.
-- [ ] Hierarchical local timesteps and deferred flux accounting.
+- [ ] Hierarchical local timesteps and deferred flux accounting ([issue #14](https://github.com/arm2arm/openmhd-rs-/issues/14)). The MHD per-cell time steps have a prerequisite, set by the owner on 9 December 2026: pressure robustness in kinetic-dominated cells comes first, either a positivity-preserving limiter or a dual-energy/entropy update (to be chosen). The reason is the C03 rigid vortex, which lost positivity through numerical internal-energy loss in such a cell. The gravity time bins (C1 branch) do not depend on it and may proceed. [M2 close record](../tests/reference/m2_close/not-passed-20261209/m2-close.json)
 - [ ] Optional self-gravity only after core MHD validation.
 - [ ] MRI and magnetic collapse cases with necessary boundary physics.
 

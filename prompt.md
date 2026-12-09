@@ -1562,3 +1562,40 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > - what it would take to fix it.
 >
 > Put the diagnosis in the final C03 report next to the failure; the verdict is unchanged. Rules as before: don't touch GitHub issues, and don't merge.
+
+## 2026-12-09
+
+**12:44:41 · Orca (owner decision relayed to Claude Code; time recorded when filed)**
+
+> The owner decided on 9 December 2026. I merged PR #89 (the C03 results) at 026d6524. M2 now closes as executed but **not passed**. Please record that close in one small PR to main, the same way PR #85 recorded the scoped M2c close.
+>
+> The decision:
+> - C03 failed against its frozen limits. M2's physical gate is not accepted, and nothing is loosened, reinterpreted or rerun.
+> - What passed stays as recorded:
+>   - M2a and M2b acceptance;
+>   - the M2c scoped qualifications (F01, F02, C01, C02, B01 scoped);
+>   - the C03 checks that passed: budgets, GCL, mean field, projection, boosts, tube_z advection, blast divergence and inversion, and the fixed vortex's physical checks.
+> - Carried forward as open work:
+>   - a C03 rerun under a new freeze after a method change;
+>   - sphere field advection (characteristic transport);
+>   - the jittered and deforming C02 families, B01 deforming and other fixtures, and the stage packets.
+> - Follow-up the owner chose: **pressure robustness in kinetic-dominated cells** (a positivity-preserving limiter or a dual-energy/entropy update; to be chosen later) comes **before the MHD per-cell time steps** (M4, issue #14). The gravity time bins (C1 branch) do not depend on it and may proceed now.
+>
+> What to change:
+> - docs/ROADMAP.md:
+>   - the status line near the top;
+>   - the M2 section: M2 closed as not passed on 9 December 2026, with links to RESULTS.md and the close record;
+>   - the M4 local-timestep entry: note the pressure-robustness prerequisite.
+> - docs/galaxy/M2C_GATE_STATUS.md: an M2 close summary at the top.
+> - A machine-readable close record, modelled on the M2c close record from #85:
+>   - decision, decided date and authority;
+>   - source revision 026d6524;
+>   - gates passed, gates failed and carried-forward lists;
+>   - `thresholds_changed: false`, `m2_accepted: false`.
+>
+> Rules:
+> - No new runs and no Newton jobs.
+> - Don't touch GitHub issues (including #9 and #14), and don't merge.
+> - No limit or threshold changes.
+> - Branch from current main.
+> - You own the PR until it is ready to merge: watch its checks and reviews, fix what fails or is asked, then report with the PR link and head commit.

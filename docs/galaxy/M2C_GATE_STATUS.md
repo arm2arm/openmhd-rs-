@@ -1,4 +1,4 @@
-# M2c gate status, 8 December 2026
+# M2c gate status and M2 close, 9 December 2026
 
 This page lists every registered M2c gate with its current verdict and the
 evidence behind it. It adds no new thresholds and changes none. The gate
@@ -9,6 +9,28 @@ definitions come from the fixture table in
 [roadmap](../ROADMAP.md#m2--full-3d-moving-voronoi-mesh-48-weeks). The status covers the
 periodic prescribed-motion scope only. Nothing here claims AREPO equivalence or
 machine-precision magnetic divergence.
+
+## M2 close (owner decision, 9 December 2026)
+
+**M2 is closed as executed but not passed.** C03 failed against its frozen
+limits, so the M2 physical gate is not accepted. Nothing is loosened,
+reinterpreted or rerun, and no threshold changed. The source revision is
+`026d6524`, the merge of the C03 results.
+
+| Status | Items |
+| --- | --- |
+| Accepted or passed, unchanged | M2a and M2b acceptance. The M2c gates M01, M02, S-CENTROID, S-CDOT, C01, restart and the uniform midpoint slab. The scoped qualifications of F01, F02 and C02, and B01 scoped to the fixed and rigid pairs. The C03 checks that passed: Phase 0, stage budgets, GCL, mean field, projection, positivity in Phase 1, staging margins, uniform boosts, the `tube_z` ladder, blast divergence and inversion, and the fixed $64^3$ vortex's stages, positivity and divergence |
+| Failed (C03, frozen limits) | Sphere advection order (0.642 and 0.679 against 1.8). Blast $64^3$ accuracy (1.29–1.78 times the limit) and spectrum. Fixed vortex $64^3$ accuracy (1.09–1.35 times) and spectrum. Rigid rest vortex positivity (step 1092) |
+| Carried forward | A C03 rerun under a new freeze after a method change. Sphere field advection with characteristic transport. The jittered and deforming C02 families. The deforming B01 windows and other B01 fixtures. The stage packets. The strict F01 and C02 gates |
+
+**Next.** The follow-up the owner chose is pressure robustness in
+kinetic-dominated cells: a positivity-preserving limiter or a
+dual-energy/entropy update, to be chosen later. It comes before the M4
+per-cell MHD time steps. The gravity time bins (C1 branch) do not depend on
+it and may proceed.
+
+[M2 close record](../../tests/reference/m2_close/not-passed-20261209/m2-close.json) ·
+[C03 results](../../benchmarks/m2/c03/RESULTS.md)
 
 ## Summary
 
