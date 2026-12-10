@@ -1766,3 +1766,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **21:15:00 · Orca (coordinator relaying PR #97 worker evidence, time recorded when filed)**
 
 > The PR #97 worker has already measured that 2dc71e9c gives byte-identical traces across thread counts, so you can skip the Mac 8-vs-16 check in step 3. On the Mac, the 2dc71e9c traces at 1, 2, 4, 8 and 16 threads differ only in the first header line, which records the thread count. Newton job 1567 found equal full-trace SHA-256 for 2dc71e9c and 58317933 at 8, 16 and 24 threads (64³ fixed with dual energy, 7 and 13 steps). Use at least 16 threads, or 24 if the 1567 timings show a gain. Keep the identity criterion on STAGE and DUAL lines only: the header will differ from the cancelled 8-thread runs. Record this evidence in the freeze amendment.
+
+**21:18:00 · Orca (coordinator decision, recorded when filed)**
+
+> Yes. Freeze exact equality for every available record: 5287 lines through STAGE 1322 corrector for fixed, and 5316 lines through 1329 for rigid-rest. Record the missing DUAL 1322 corrector record as unavailable because the job was cancelled mid-step, then proceed. For job 1567, I have asked the PR #97 worker to send you its 24-thread timing and output directory directly. Do not wait for it: submit at 16 threads now (2.43 s/step measured), unless that data arrives first and shows 24 is faster.
