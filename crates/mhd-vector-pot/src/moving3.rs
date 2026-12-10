@@ -1994,8 +1994,8 @@ impl PeriodicMhd3 {
             old: self,
             endpoint: end_g,
             rates: &predicted,
-            predictor_sweep: &predictor_sweep,
-            sweep: &heun_sweep,
+            predictor_sweep,
+            sweep: heun_sweep,
             dt,
             end_time,
         })?;
