@@ -1,5 +1,6 @@
 //! Explicit local thread pools. Outside `with_threads`, all maps remain serial.
 //! Only independent outputs are parallelized; no floating-point reduction changes.
+pub mod curve;
 pub mod halo;
 pub mod layout;
 pub mod partition;
@@ -50,6 +51,9 @@ pub fn map_indexed<T: Send>(
     work: impl Fn(usize) -> T + Sync + Send,
 ) -> Vec<T> {
     if team_size() > 1 {
+        if let Some(schedule) = curve::installed(len) {
+            return schedule.map(work);
+        }
         (0..len)
             .into_par_iter()
             .with_min_len(min_grain.get())
@@ -67,6 +71,14 @@ pub fn fill_indexed<T: Send>(
     work: impl Fn(usize) -> T + Sync + Send,
 ) {
     if team_size() > 1 {
+        if let Some(schedule) = curve::installed(output.len()) {
+            let values = schedule.map(work);
+            output
+                .par_iter_mut()
+                .zip(values)
+                .for_each(|(slot, value)| *slot = value);
+            return;
+        }
         output
             .par_iter_mut()
             .with_min_len(min_grain.get())
@@ -91,6 +103,13 @@ pub fn visit_ordered<T: Send, E>(
     if team_size() == 1 {
         for i in 0..len {
             commit(i, compute(i))?;
+        }
+    } else if curve::installed(len).is_some() {
+        // A curve schedule evaluates everything along the curve first; the
+        // commits still run in ascending ordinal order.
+        let completed = map_indexed(len, min_grain, compute);
+        for (i, item) in completed.into_iter().enumerate() {
+            commit(i, item)?;
         }
     } else {
         for start in (0..len).step_by(batch.get()) {

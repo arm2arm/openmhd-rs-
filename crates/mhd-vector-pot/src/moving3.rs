@@ -701,6 +701,16 @@ pub struct PeriodicMhd3 {
     dual: Option<DualState3>,
     /// Swept-volume catalogs of the last stationary step; see [`StationarySweeps`].
     stationary_sweeps: Option<StationarySweeps>,
+    /// Peano–Hilbert work schedules of the current epoch; see [`CurveSchedules`].
+    curve_schedules: Option<CurveSchedules>,
+}
+
+/// Peano–Hilbert schedules of one epoch's cells and faces. They only decide
+/// which team member evaluates which cell or face: results stay at their
+/// indices and every reduction keeps its order, so no output depends on them.
+struct CurveSchedules {
+    epoch: Arc<Epoch>,
+    schedules: [Arc<parallel::curve::CurveSchedule>; 2],
 }
 
 /// The Euler and Heun swept-volume catalogs depend only on the epoch's geometry,
@@ -725,6 +735,34 @@ fn volume_still(geometry: &ValidatedGeometry3, rates: &MotionRates3) -> Result<b
         }
     }
     Ok(true)
+}
+
+/// Cells in Peano–Hilbert order of their generators, cost 1 + faces; faces
+/// in the order of their left cells, cost one per polygon vertex.
+fn curve_schedules3(
+    g: &ValidatedGeometry3,
+) -> std::result::Result<[Arc<parallel::curve::CurveSchedule>; 2], String> {
+    use parallel::curve::{CurveSchedule, hilbert_key3};
+    let domain = g.domain();
+    let (cells, faces) = (g.cells(), g.faces());
+    let keys = parallel::map(cells.len(), |i| {
+        hilbert_key3(cells[i].generator.position, domain.anchor, domain.width)
+    })
+    .into_iter()
+    .collect::<std::result::Result<Vec<_>, _>>()?;
+    let cost: Vec<_> = cells
+        .iter()
+        .map(|c| 1 + c.incidences.len() as u64)
+        .collect();
+    let face_keys: Vec<_> = faces.iter().map(|f| keys[f.left as usize]).collect();
+    let face_cost: Vec<_> = faces
+        .iter()
+        .map(|f| f.polygon.len().max(1) as u64)
+        .collect();
+    Ok([
+        Arc::new(CurveSchedule::new(&keys, &cost)?),
+        Arc::new(CurveSchedule::new(&face_keys, &face_cost)?),
+    ])
 }
 
 const SPLIT_TRANSLATED_METRIC: CoupledMethods3 = CoupledMethods3 {
@@ -1124,6 +1162,7 @@ impl PeriodicMhd3 {
             gauge_offset,
             dual: None,
             stationary_sweeps: None,
+            curve_schedules: None,
         })
     }
 
@@ -1597,6 +1636,40 @@ impl PeriodicMhd3 {
     }
 
     fn step_observing<const FINITE_ENDPOINT: bool, T>(
+        &mut self,
+        dt: f64,
+        path_image_budget: Option<usize>,
+        observe: impl FnMut(StepPhase),
+        capture: impl FnOnce(AcceptedStages<'_>) -> Result<T>,
+    ) -> Result<(StepReport3, T)> {
+        let schedules = self.curve_schedules();
+        parallel::curve::with_schedules(&schedules, || {
+            self.step_on_schedules::<FINITE_ENDPOINT, T>(dt, path_image_budget, observe, capture)
+        })
+    }
+
+    /// Peano–Hilbert schedules of the current epoch, built once per epoch and
+    /// only inside a team. Without them the maps keep their index ranges.
+    fn curve_schedules(&mut self) -> Vec<Arc<parallel::curve::CurveSchedule>> {
+        if parallel::team_size() <= 1 {
+            return Vec::new();
+        }
+        if let Some(cached) = &self.curve_schedules {
+            if Arc::ptr_eq(&cached.epoch, &self.epoch) {
+                return cached.schedules.to_vec();
+            }
+        }
+        let Ok(schedules) = curve_schedules3(self.geometry()) else {
+            return Vec::new();
+        };
+        self.curve_schedules = Some(CurveSchedules {
+            epoch: self.epoch.clone(),
+            schedules: schedules.clone(),
+        });
+        schedules.to_vec()
+    }
+
+    fn step_on_schedules<const FINITE_ENDPOINT: bool, T>(
         &mut self,
         dt: f64,
         path_image_budget: Option<usize>,
