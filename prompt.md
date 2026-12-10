@@ -1742,3 +1742,27 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > Do not touch Newton jobs 1564 and 1565, their run folder, or the freeze. They were built from 58317933, and this merge changes no code they use. Note that in the PR or the results file only if you think it needs saying.
 >
 > Reply with the new head SHA, the mergeable state and the check results.
+
+**19:50:29 · Codex (user, in this session)**
+
+> do we need to keep them running up to end? looks very slow, can we speedup?
+
+**20:00:06 · Codex (user, in this session)**
+
+> this test make nonsense 22h only one test?  improve now !
+
+**20:51:07 · Codex (owner decision, recorded at cancellation in UTC)**
+
+> why we need to run this test up to end? the outcome is clear, stop them
+
+**21:14:00 · Codex (user, time recorded on receipt of the planning task)**
+
+> go over project and review the roadmap and milesyones, what are the most show stoppers, plan speedup on massively parallel implementation,  just plan and make boost speedup implementations plans: multimestepping , Peano-Hilbert space-filling curves to distribute load balance
+
+**21:14:12 · Orca (owner decision relayed by coordinator, time recorded when filed)**
+
+> Rerun both 64³ C03 vortex cases to t = 1 on PR #97 source 2dc71e9c, and check them against the runs cancelled at 21:51 (jobs 1564 and 1565). Commit the freeze amendment first. Compare every STAGE and DUAL line through the cancelled prefixes and cancel on a difference. Use one job per node after checking drain reasons. Report solver startup, the prefix verdict after both pass step 1330, and the endpoint results. Open a results PR, watch checks, and leave merging to the owner.
+
+**21:15:00 · Orca (coordinator relaying PR #97 worker evidence, time recorded when filed)**
+
+> The PR #97 worker has already measured that 2dc71e9c gives byte-identical traces across thread counts, so you can skip the Mac 8-vs-16 check in step 3. On the Mac, the 2dc71e9c traces at 1, 2, 4, 8 and 16 threads differ only in the first header line, which records the thread count. Newton job 1567 found equal full-trace SHA-256 for 2dc71e9c and 58317933 at 8, 16 and 24 threads (64³ fixed with dual energy, 7 and 13 steps). Use at least 16 threads, or 24 if the 1567 timings show a gain. Keep the identity criterion on STAGE and DUAL lines only: the header will differ from the cancelled 8-thread runs. Record this evidence in the freeze amendment.
