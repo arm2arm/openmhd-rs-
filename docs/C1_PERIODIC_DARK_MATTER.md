@@ -64,8 +64,27 @@ an application of those limits. [Calibration record](https://github.com/arm2arm/
 
 At late time in the original Newton $128^3$ restart, the one- and two-interval
 adaptive runs took 916 and 1,118 seconds. The four shared steps over the same
-window took 277 seconds. The adaptive runs applied 16.14 and 16.77 billion
-direct short-range pair kicks. Every active-bin kick also rebuilt its spatial
-index. The fast clocks in clustered regions increase that work. A separate
-timing breakdown is still needed to quantify each cost. The full evolution
-and matched power and halo checks remain open.
+window took 277 seconds. The adaptive runs scheduled 16.14 and 16.77 billion
+direct short-range pair kicks and rebuilt the spatial index at every active-bin
+kick.
+
+The adaptive integrator now reuses the neighbour index while positions are
+unchanged. A drift that moves any particle invalidates it. The synchronized
+endpoint force gather and the next adaptive interval reuse the endpoint
+index. The clock sums each bin's short-range kick factors between drifts
+before evaluating the reciprocal pair impulses. Pair ownership, the
+kick and drift integrals, and the long-range PM endpoints follow the original
+schedule. The bin log counts scheduled pair kicks, including both factors
+when a pair receives one fused impulse.
+
+The [optimization freeze](../benchmarks/cosmology/gravity_kick_fusion_freeze.json)
+keeps the original physical limits. It requires the index-only stage to
+replay byte for byte. Fusion changes the floating-point addition order and
+has a same-schedule tolerance of $10^{-10}$ softening lengths in position RMS
+and $10^{-11}$ in relative peculiar-velocity RMS. The full evolution and
+matched power and halo checks remain open.
+
+Run the registered replay on the index-only and fused builds, then pass the
+PR #92, index-only and fused replay directories to the
+[equivalence checker](../benchmarks/cosmology/check_gravity_kick_fusion.py).
+[Mac timings, endpoint errors and cluster sizing](https://github.com/arm2arm/openmhd-rs-/pull/93).
