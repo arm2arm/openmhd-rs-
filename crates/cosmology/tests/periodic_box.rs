@@ -150,6 +150,17 @@ fn block_step_failure_and_restart_keep_synchronized_state() {
     assert_eq!(reused.pair_kicks_per_bin, refreshed.pair_kicks_per_bin);
     assert_eq!(system.particles(), restored.particles());
     assert_eq!(system.forces(), restored.forces());
+
+    // A shared-clock drift between adaptive steps must discard the index
+    // along with the mesh-force cache.
+    system.step_to(1.007).unwrap();
+    let mut restored =
+        ComovingSystem::new(background, clock_mesh(), 1.007, system.particles().to_vec()).unwrap();
+    let resumed = system.block_step_to(1.009, 0.001, 8).unwrap();
+    let refreshed = restored.block_step_to(1.009, 0.001, 8).unwrap();
+    assert_eq!(resumed, refreshed);
+    assert_eq!(system.particles(), restored.particles());
+    assert_eq!(system.forces(), restored.forces());
 }
 
 fn particle(index: usize, mass: f64, position: Vec3, velocity: Vec3, a: f64) -> ComovingParticle {

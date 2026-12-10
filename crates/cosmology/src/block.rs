@@ -9,6 +9,7 @@ use std::sync::Arc;
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct BlockStepReport {
     pub particles_per_bin: Vec<usize>,
+    /// Scheduled pair kicks, counting each half kick in a fused impulse.
     pub pair_kicks_per_bin: Vec<u64>,
     pub finest_intervals: u32,
     pub mesh_evaluations: u8,
@@ -87,8 +88,10 @@ impl ComovingSystem {
             bins: &bins,
             pair_kicks: vec![0; bins.len()],
             short_range: self.block_short_range.clone(),
+            pending_kicks: vec![(0.0, 0); bins.len()],
         };
         integrator.advance(0, start, end)?;
+        integrator.flush_kicks()?;
         let short_range = integrator.short_range;
         let report = BlockStepReport {
             particles_per_bin: bins.iter().map(Vec::len).collect(),
@@ -131,13 +134,15 @@ struct BlockIntegrator<'a> {
     bins: &'a [Vec<usize>],
     pair_kicks: Vec<u64>,
     short_range: Option<Arc<ShortRange>>,
+    pending_kicks: Vec<(f64, u64)>,
 }
 
 impl BlockIntegrator<'_> {
     fn advance(&mut self, bin: usize, start: f64, end: f64) -> Result<(), Error> {
         let (first, drift, last) = self.background.log_step_factors(start, end)?;
-        self.kick_pairs(bin, first)?;
+        self.queue_kick(bin, first);
         if bin + 1 == self.bins.len() {
+            self.flush_kicks()?;
             let length = self.mesh.box_length();
             let move_particle = |p: &mut ComovingParticle| -> Result<bool, Error> {
                 let position =
@@ -166,10 +171,31 @@ impl BlockIntegrator<'_> {
             self.advance(bin + 1, start, midpoint)?;
             self.advance(bin + 1, midpoint, end)?;
         }
-        self.kick_pairs(bin, last)
+        self.queue_kick(bin, last);
+        Ok(())
     }
 
-    fn kick_pairs(&mut self, bin: usize, factor: f64) -> Result<(), Error> {
+    fn queue_kick(&mut self, bin: usize, factor: f64) {
+        let (sum, count) = &mut self.pending_kicks[bin];
+        *sum += factor;
+        *count += 1;
+    }
+
+    fn flush_kicks(&mut self) -> Result<(), Error> {
+        // Between drifts, each pair sees one geometry and belongs to one
+        // bin. Combine that bin's closing and opening factors before computing
+        // reciprocal impulses. Flush before a drift uses the new momentum or
+        // the PM endpoint changes the bin assignments.
+        for bin in 0..self.bins.len() {
+            let (factor, count) = std::mem::take(&mut self.pending_kicks[bin]);
+            if count > 0 {
+                self.kick_pairs(bin, factor, count)?;
+            }
+        }
+        Ok(())
+    }
+
+    fn kick_pairs(&mut self, bin: usize, factor: f64, multiplicity: u64) -> Result<(), Error> {
         let active = &self.bins[bin];
         if active.is_empty() {
             return Ok(());
@@ -214,8 +240,11 @@ impl BlockIntegrator<'_> {
                 }
             }
         }
+        let scheduled = count
+            .checked_mul(multiplicity)
+            .ok_or(Error::Nonrepresentable("block pair count"))?;
         self.pair_kicks[bin] = self.pair_kicks[bin]
-            .checked_add(count)
+            .checked_add(scheduled)
             .ok_or(Error::Nonrepresentable("block pair count"))?;
         Ok(())
     }
