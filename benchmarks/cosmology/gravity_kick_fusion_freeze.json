@@ -1,0 +1,24 @@
+{
+  "schema": "openmhd-gravity-kick-fusion-freeze-v1",
+  "baseline_revision": "e823534efb65685d90d77f3643399a74938b2f32",
+  "baseline": "Same-Mac PR #92 replay using the registered inputs, schedules and Rayon thread counts",
+  "replay_plan": "gravity_time_bins_validation.json",
+  "shared_clock_gate": {
+    "position_rms_over_softening": 0.00207873,
+    "relative_velocity_rms": 0.0005504,
+    "rule": "At both pinned windows every adaptive PM interval must use mixed bins. The half cap must stay within both limits and strictly improve both RMS errors relative to the coarse cap, against the shared clock.",
+    "basis": "Unchanged PR #92 limits, rounded from the nonlinear 64 cubed 31-step versus 61-step shared-clock differences."
+  },
+  "same_schedule_gate": {
+    "reuse_only": "Byte-identical native outputs to PR #92 for both adaptive schedules and the shared clock in both windows.",
+    "reuse_and_fusion_shared": "Byte-identical shared-clock native outputs to PR #92 in both windows.",
+    "reuse_and_fusion_adaptive": {
+      "position_rms_over_softening": 1e-10,
+      "relative_velocity_rms": 1e-11,
+      "rule": "Compare each adaptive endpoint to the same-schedule PR #92 endpoint with minimum-image position differences and velocity RMS normalized by the PR #92 RMS speed. Require exact particle IDs, masses, synchronized epochs and bin populations.",
+      "basis": "At a fixed position, the force is linear in the kick factor and each pair belongs to one bin. Summing factors and changing the addition order can change f64 round-off. The late replay schedules about 8000 pair kicks per particle on average, with two particle contributions per pair and a nonuniform distribution. The bounds allow accumulated rounding and its transfer through drifts, while sitting over seven orders of magnitude below the physical RMS limits."
+    }
+  },
+  "other_checks": "Rerun the original 20 release controls and require byte-identical scientific output and bin logs between the one-thread and two-thread adaptive CLI fixture.",
+  "timing_protocol": "Measure the two pinned windows on the Mac at registered thread counts. Record whole-command wall time for the shared clock, both reuse-only adaptive schedules and both reuse-plus-fusion adaptive schedules, with speed ratios against archived PR #92 Mac times and the measured shared clock. Run timed executables sequentially. Scale the corresponding PR #92 Newton late-rate budget by the measured Mac new-to-PR-92 time ratio for each schedule."
+}
