@@ -1599,3 +1599,23 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > - No limit or threshold changes.
 > - Branch from current main.
 > - You own the PR until it is ready to merge: watch its checks and reviews, fix what fails or is asked, then report with the PR link and head commit.
+
+## 2026-12-10
+
+**10:19:47 · Orca (owner decision and task relayed to Codex; time recorded when filed)**
+
+> The owner decided on 10 December 2026, after your answer on the gravity time bins:
+>
+> 1. Codex builds the PR (now you). Use the path you proposed: split a small PR off current main, not the whole C1 branch.
+> 2. PR first, with the 128³ slowdown documented. Kick fusion and neighbour-index reuse go in a later follow-up PR, not this one. Leave that experiment parked on the C1 branch.
+> 3. Newton jobs 464 and 467 are cancelled (I did it; the queue for arm2arm is empty). The older 64³ global acceleration-clock study is retired.
+>
+> What to do:
+> - Start a fresh branch from current origin/main (for example arm2arm/gravity-time-bins). Bring over only what the time bins need. That means the minimal PM and Gaussian-split gravity prerequisites, then the opt-in dyadic time bins (e0ba3f31, 80a1ac19, f1f8dfb0, 3dc41ea7 and whatever they depend on). If the prerequisites are large, open them as a first PR and stack the bins PR on it. Say which you did.
+> - Keep the bins opt-in, so the default behaviour on main does not change.
+> - Before you rerun anything, write the comparison tolerances into the PR (description or a checked-in json). Write where each number comes from. Take position RMS ≤ 0.00207873 softening lengths and relative peculiar-velocity RMS ≤ 0.05504%: if they are values you measured in the late 128³ probe, say so plainly. Do not loosen them later.
+> - Rerun on main the Rust checks and pinned comparisons that fit on this Mac. That is the 20 controls, the short 64³ nonlinear comparison and the late 128³ accuracy probe. Report the numbers against the frozen tolerances.
+> - Document the slowdown in the PR: 916 s and 1,118 s adaptive versus 277 s shared at 128³, and the cause as you understand it.
+> - No Newton or other cluster runs without the owner's OK. If something needs the cluster (the full adaptive run, the power and halo checks), list it with an estimated cost in node-hours and stop there.
+> - Do not merge. Do not comment on, label or close GitHub issues. Per-cell MHD (#14) stays out of this work.
+> - You own the pull request you open until it is ready to merge. Watch its checks and reviews, and fix what fails or is asked. Then report with the PR link(s), the head commit, the check results and the measured numbers against the tolerances.
