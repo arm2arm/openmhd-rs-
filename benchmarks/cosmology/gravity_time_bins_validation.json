@@ -1,0 +1,47 @@
+{
+  "schema": "openmhd-gravity-time-bins-validation-v1",
+  "limits": {
+    "position_rms_over_softening": 0.00207873,
+    "relative_velocity_rms": 0.0005504
+  },
+  "limit_basis": {
+    "source": "https://github.com/arm2arm/openmhd-rs-/blob/80a1ac1931f0b3fc5b6a9105ba5f878dc875a50a/tests/reference/c1_periodic_dark_matter/96536cb/timestep-fine-slurm.json",
+    "description": "Owner-frozen rounded RMS differences between the earlier 31- and 61-step shared-clock runs in the nonlinear 64 cubed box.",
+    "position_rms_over_softening": 0.002078725518853157,
+    "relative_velocity_rms": 0.0005504117359477694
+  },
+  "gate": "Both adaptive schedules must use mixed bins. The half-cap run must meet both RMS limits and reduce both errors relative to the coarse-cap run, against the same-build shared-clock reference.",
+  "background": {"omega_m": 0.308, "hubble_today": 100.0, "gravitational_constant": 43.0187083681447},
+  "force": {"profile": "gaussian-split-tsc-v1", "mesh": 512, "softening_comoving_mpc_over_h": 0.01},
+  "adaptive": {"eta": 0.0025, "maximum_bin": 12},
+  "windows": {
+    "box64": {
+      "source": "Original 64 cubed nonlinear snapshot from Workflow b98013f3-dcdc-4d00-b9b2-a14d73c8f676",
+      "input": {"bytes": 60197684, "sha256": "82969c49e9f331847f6540ebc8717d0778d3863dedf3d064663d3da6c0dbef15"},
+      "particles": 262144,
+      "length_mpc_over_h": 100.0,
+      "start": 0.5946035575013605,
+      "end": 0.6060090340080124,
+      "threads": 8,
+      "selections": {
+        "shared": {"cap": 0.0003125, "steps": 61},
+        "block": {"cap": 0.00125, "steps": 16},
+        "block_half": {"cap": 0.000625, "steps": 31}
+      }
+    },
+    "box128": {
+      "source": "Snapshot 14 from the original L50 128 cubed movie, Newton job 1271",
+      "input": {"bytes": 485643625, "sha256": "8df3427eee0f393243d15f73f149a490450fc91940f531414ed09436b05d79b4"},
+      "particles": 2097152,
+      "length_mpc_over_h": 50.0,
+      "start": 0.7578582832551989,
+      "end": 0.7587682590713977,
+      "threads": 16,
+      "selections": {
+        "shared": {"cap": 0.0003125, "steps": 4},
+        "block": {"cap": 0.00125, "steps": 1},
+        "block_half": {"cap": 0.000625, "steps": 2}
+      }
+    }
+  }
+}
