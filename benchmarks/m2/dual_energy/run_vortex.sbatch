@@ -50,7 +50,16 @@ argv=(--projected-initial-v1 --dual-energy-v1 evolve periodic-orszag-tang-v1 64 
 printf '%s\n' "${argv[@]}" > argv.txt
 code=0
 start=$SECONDS
-bound "$driver" "${argv[@]}" > trace.txt 2> evolution.err || code=$?
-printf 'wall_elapsed_seconds=%d\nexit_status=%d\n' "$((SECONDS - start))" "$code" > timing.txt
-sha256sum trace.txt evolution.err timing.txt > outputs.sha256
+export TIMEFORMAT=$'wall_seconds=%3R\nuser_cpu_seconds=%3U\nsystem_cpu_seconds=%3S'
+# Time the solver on the compute node. Keep solver stderr separate from Bash's
+# timing output and preserve its exit status through srun.
+bound bash -c '{ time "${@:2}" 2>&3; } 3>&2 2>"$1"' bash "$run/timing.txt" \
+    "$driver" "${argv[@]}" > trace.txt 2> evolution.err || code=$?
+if [[ ! -s timing.txt ]]; then
+    printf 'srun_wall_seconds=%d\nsolver_cpu_seconds=unavailable\n' "$((SECONDS - start))" > timing.txt
+fi
+printf 'exit_status=%d\n' "$code" >> timing.txt
+if ! sha256sum trace.txt evolution.err timing.txt > outputs.sha256 && (( code == 0 )); then
+    code=1
+fi
 exit "$code"

@@ -1677,3 +1677,18 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **14:29:00 · Codex (worktree handoff; time recorded when received)**
 
 > You are taking over an in-progress task from Claude Code, at the user's request ("can u handoff to codex?"). You now own it until the PR is ready to merge. Work in THIS worktree: /Users/arm2arm/orca/workspaces/openmhd-rs-/mhd-dual-energy, branch arm2arm/mhd-dual-energy, base origin/main d5289376. All code so far is UNCOMMITTED in this worktree (nothing committed, pushed, or submitted yet). Do not discard it.
+
+**15:10:07 · Opi (owner decision and task relayed to Codex; time recorded when received)**
+
+> From Opi. Newton jobs 1562 and 1563 both failed at 16:02:21 CET, before the solver started. Each built successfully, but then evolution.err shows `execve(): /usr/bin/time: No such file or directory` on nnew001, and srun ended with exit code 2. The cause is line 52 of run_vortex.sbatch, `bound /usr/bin/time -v -o timing.txt ...`. The owner approved a retry of the same two runs.
+>
+> Do this now:
+> 1. Fix the timing wrapper, so it no longer depends on /usr/bin/time. For example, use bash's `time` builtin with TIMEFORMAT, or `date +%s.%N` before and after, plus the peak RSS if the node can give it. Keep a timing.txt with wall and CPU time. Keep the failure handling: capture the solver's exit code, record it in finished.txt, and fail the job when the solver fails. If the sbatch template is in the repository, commit the fix to the PR branch.
+> 2. Keep the solver source frozen. The binary must be built from 58317933 (or reuse the binary already built in the failed run folders, if its hash matches binary.sha256). The freeze, endpoints, thresholds and inputs stay unchanged.
+> 3. Keep the failed attempt's logs. Leave the original run folders as they are, or move them into an attempt-1 subfolder. Run the retry in a new folder, for example dual-energy-20261210-58317933-r2.
+> 4. Run squeue -u arm2arm and look at the run folders for an existing retry. Submit only if there is none. Submit the same two runs, fixed and rigid-rest, as two independent jobs under arm2arm with the same resources. Do not run anything else.
+> 5. Wait until each job has actually reached solver startup, meaning the trace shows the first evolution steps. Then send me the new job IDs, the run folder, the time each reached solver startup, and a revised finish estimate. Do not report a job as running before that point.
+
+**15:10:07 · Orca (coordinator reply relaying owner approval; time recorded when received)**
+
+> Yes. The owner approved this retry. Submit exactly one replacement for each motion, fixed and rigid-rest, from 58317933 with the same frozen arguments and resources, as two independent jobs under arm2arm. Run squeue -u arm2arm first and make sure no replacement is already queued. Keep the failed job records and use new run directories. Run the solver directly under srun and take the elapsed time from the shell built-in, but keep the exit-code capture, finished.txt and failing the job when the solver fails. If the sbatch template lives in the repository, commit the fix to the PR branch. Do not report a job as running from squeue alone, because the earlier jobs showed RUNNING while they were building. Send me the new job IDs, the run folder, the time each one reached solver startup (non-empty trace with the first evolution steps) and the revised finish estimate. Nothing else runs on Newton.
