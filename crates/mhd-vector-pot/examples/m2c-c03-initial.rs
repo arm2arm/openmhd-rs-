@@ -731,9 +731,6 @@ fn write_dual_stage(
     step: usize,
     label: &str,
     report: &DualStageReport3,
-    geometry: &ValidatedGeometry3,
-    cells: &[CellState3],
-    field: &[Vec3],
 ) -> Result<()> {
     let count = |flags: &[bool]| flags.iter().filter(|&&f| f).count();
     let entropy_pre_shock = report
@@ -742,15 +739,6 @@ fn write_dual_stage(
         .zip(&report.pre_shock)
         .filter(|&(&e, &p)| e && p)
         .count();
-    let mut smallest = [f64::INFINITY; 2];
-    for (i, c) in geometry.cells().iter().enumerate() {
-        if report.entropy_branch[i] {
-            let density = cells[i].conserved[0] / c.volume;
-            let from_entropy = report.entropy[i] / c.volume * density.powf(GAMMA - 1.);
-            smallest[0] = smallest[0].min(from_entropy);
-            smallest[1] = smallest[1].min(gas_split(c.volume, cells[i].conserved, field[i])[7]);
-        }
-    }
     write!(
         out,
         "DUAL {step} {label} {} {} {} {entropy_pre_shock} {} {} {}",
@@ -765,7 +753,7 @@ fn write_dual_stage(
         out,
         [report.injected, report.injected_before]
             .into_iter()
-            .chain(smallest),
+            .chain(report.min_entropy_branch_pressures),
     )?;
     Ok(())
 }
@@ -1055,7 +1043,7 @@ fn evolve(
                 .chain(stage.mean_field),
             )?;
             if let Some(report) = &stage.dual {
-                write_dual_stage(out, step, label, report, sim.geometry(), cells, field)?;
+                write_dual_stage(out, step, label, report)?;
                 if label == "corrector" {
                     for (count, &entropy) in entropy_stages.iter_mut().zip(&report.entropy_branch) {
                         *count += u64::from(entropy);

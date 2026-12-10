@@ -172,6 +172,9 @@ pub struct DualStageReport3 {
     pub injected: f64,
     /// Cumulative injection of the accepted steps before this one.
     pub injected_before: f64,
+    /// Minimum entropy pressure and minimum pre-reset energy pressure in
+    /// entropy-branch cells. Both are infinite if the branch was unused.
+    pub min_entropy_branch_pressures: [f64; 2],
 }
 #[derive(Debug)]
 pub struct StepReport3 {
@@ -1780,6 +1783,7 @@ impl PeriodicMhd3 {
             shock_faces: old.shock_faces + next.map_or(0, |r| r.shock_faces),
             injected: 0.,
             injected_before: accepted.injected,
+            min_entropy_branch_pressures: [f64::INFINITY; 2],
         };
         for (i, (cell, c)) in trial
             .iter_mut()
@@ -1799,10 +1803,17 @@ impl PeriodicMhd3 {
                 frame,
                 shocked,
             );
-            if choice.branch == Branch::Entropy {
+            if let Some(pressures) = choice.entropy_branch_pressures {
                 let before = cell.conserved[4];
                 cell.conserved[4] = choice.energy * c.volume;
                 report.injected += cell.conserved[4] - before;
+                for (minimum, pressure) in report
+                    .min_entropy_branch_pressures
+                    .iter_mut()
+                    .zip(pressures)
+                {
+                    *minimum = minimum.min(pressure);
+                }
             }
             report.entropy.push(choice.entropy * c.volume);
             report.entropy_branch.push(choice.branch == Branch::Entropy);

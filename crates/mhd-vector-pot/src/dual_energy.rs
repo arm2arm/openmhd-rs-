@@ -66,6 +66,8 @@ pub struct Selection {
     pub entropy: f64,
     /// Energy density added by the reset: `energy` minus the conservative value.
     pub injected: f64,
+    /// Pressures from the entropy and unmodified energy, on the entropy branch.
+    pub entropy_branch_pressures: Option<[f64; 2]>,
     /// The cold test held. With `shocked` false and a positive entropy, the
     /// branch is the entropy branch exactly when the energy update did not
     /// raise the entropy.
@@ -124,6 +126,7 @@ pub fn select(
             energy,
             entropy: s,
             injected: energy - u[4],
+            entropy_branch_pressures: Some([from_entropy, thermal].map(|e| (gamma - 1.) * e)),
             cold,
             invalid_entropy: false,
         };
@@ -138,6 +141,7 @@ pub fn select(
         energy: u[4],
         entropy,
         injected: 0.,
+        entropy_branch_pressures: None,
         cold,
         invalid_entropy: !valid,
     }
@@ -237,6 +241,9 @@ mod tests {
         assert!(x.injected > 0.);
         let q = gas.recover([u[0], u[1], u[2], u[3], x.energy], b).unwrap();
         assert!((q.pressure - 0.04).abs() < 1e-14);
+        let [entropy_pressure, energy_pressure] = x.entropy_branch_pressures.unwrap();
+        assert!((entropy_pressure - q.pressure).abs() < 1e-14);
+        assert!((energy_pressure - 0.001).abs() < 1e-14);
         // A negative energy-derived pressure is also replaced.
         let mut negative = u;
         negative[4] -= 0.01;
