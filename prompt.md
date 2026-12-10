@@ -1659,3 +1659,11 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > For both: list dependencies and blockers plainly, and say these are future, unscheduled milestones with no dates or cost claims. Add the target papers to docs/REFERENCES.md in its existing style, as a short section for future disc physics. Do not regenerate the knowledge graph; the owner refreshes it on request only.
 >
 > Open one PR to main. You own the pull request you open until it is ready to merge: watch its checks and fix what fails. Then report with the PR link, the head commit, the check results and a two-line summary of what each new milestone says. Do not merge. Do not comment on, label or close GitHub issues, and do not create issues.
+
+**18:49:05 · Orca**
+
+> pick some task which can be developed without interruption or distraction of other parallel developments,  which milestone or issue could be tackled now?
+
+**18:50:48 · Orca**
+
+> ok go

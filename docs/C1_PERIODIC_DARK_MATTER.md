@@ -38,6 +38,52 @@ have separate entry points and validation gates.
 
 [Frozen C1 foundation source](https://github.com/arm2arm/openmhd-rs-/tree/5dafe52c39136caa2e362016ea2b46c51964e300/crates/cosmology)
 
+## Replay the matched GADGET-4 verdicts
+
+Run the command from the repository root.
+
+```sh
+python3 benchmarks/cosmology/replay_matched_boxes.py
+```
+
+The command uses Python's standard library and reads the original reduced
+epoch reports and frozen protocols from Git. If the archive revision is absent,
+fetch the historical branch with
+`git fetch origin arm2arm/c1-periodic-dark-matter`. The replay checks the
+recorded artifact hashes, recalculates power and halo decisions, and prints
+the failing bins with the checks each one missed. Pass `--json` for all
+recomputed bin metrics. Exit status zero means the archival verdicts were
+reproduced. Scientific failures are shown in the report.
+
+The input spectra use direct, mass-weighted particle Fourier coefficients,
+with one wavevector per conjugate pair. The power bins are in units of the
+fundamental mode `k_f = 2π/L`. The gate requires at least 12 independent modes
+and reference power greater than four times the Poisson level. The matched
+comparison requires at most 5% relative power error and coherence of at least
+0.98. The final halo comparison uses periodic friends-of-friends with a
+linking length of 0.2 mean particle spacings. Its two required bins use halo
+particle counts as mass proxies in these equal-mass boxes.
+
+| Campaign | Matched power bands passed | Largest matched power error | Final matched halo bins |
+| --- | ---: | ---: | --- |
+| 32³ particles | 0/12 | 16.96% | Both bins had fewer than 20 reference haloes (17 and 7). |
+| 64³ particles | 6/12 | 14.23% | The two resolved bins exceeded their count tolerances (49 vs 72 and 32 vs 43). |
+
+Both campaigns retain their failed verdicts. The 64³ GADGET-4 force and
+timestep comparisons passed all registered power bands, while the OpenMHD-RS
+timestep comparison passed one of twelve. Issue #66 remains open.
+[32³ verification](https://github.com/arm2arm/openmhd-rs-/blob/3dc41ea7184cf5d8ea4db7c5df7478bfb4ce20af/tests/reference/c1_periodic_dark_matter/3ebd072099/matched-box32/verification.json) ·
+[64³ verification](https://github.com/arm2arm/openmhd-rs-/blob/3dc41ea7184cf5d8ea4db7c5df7478bfb4ce20af/tests/reference/c1_periodic_dark_matter/6542b4e3b/matched-box64-slurm/verification.json)
+
+To remeasure a prepared epoch from its particle snapshots, use
+`python3 benchmarks/cosmology/review_matched_box.py INPUT_DIRECTORY OUTPUT.json`
+with NumPy, SciPy and h5py. The input directory contains the resolved
+`validation.json`, `review-input.json`, the shared `particles.csv.gz` and
+the checksum-pinned snapshot and run-receipt files listed in the manifest.
+The [GADGET-4 snapshot importer](../benchmarks/cosmology/gadget_snapshot.py)
+also converts a complete set of native HDF5 shards to a sorted common
+particle CSV and writes the source, epoch and units receipt.
+
 ## Adaptive gravity time bins
 
 Select `--gaussian-split-tsc EPS --block-step ETA MAXIMUM_BIN` after the
