@@ -14,6 +14,8 @@ Collisionless gravity has its own validation sequence.
 
 **Owner goal, 2026-11-29.** Follow galaxy formation within cosmological large-scale structure (LSS), from high-redshift initial conditions in an expanding universe. Work starts with a periodic dark-matter-only box. [Cosmology milestones](#cosmological-large-scale-structure-and-galaxy-formation)
 
+**Owner goal, 2026-12-10.** Add self-gravitating protoplanetary disc physics as future milestones: magnetised gravitoturbulence in a 2D shearing sheet, then gas and dust discs with vertical structure. Both are unscheduled. [Disc milestones](#m6--self-gravitating-disc-physics-future-unscheduled)
+
 ## M0 — Paper-to-code numerical specification (1–2 weeks)
 
 - [x] Read [arXiv:2609.35989v1](https://arxiv.org/abs/2609.35989v1) in full, including appendices and all test setups; [M0 extraction and outstanding review](PAPER_IMPLEMENTATION_SPEC.md).
@@ -233,6 +235,81 @@ The follow-up compared 21 families through eight MPI ranks and 16 Rayon threads 
 **Gate:** scientific claims supported by public numerical evidence.
 
 **Priority:** Do not optimize MPI or claim exact magnetic divergence before validating the paper-specific magnetic potential scheme.
+
+## M6 — Self-gravitating disc physics (future, unscheduled)
+
+The owner added this milestone on 10 December 2026. It is future work with no
+schedule, dates or cost estimate. It applies the method to local models of
+self-gravitating protoplanetary discs in two stages. M6a works in a 2D
+shearing sheet. M6b adds dust and vertical structure in 3D and depends on
+M6a. As for earlier milestones, each gate is registered and frozen before any
+run. [Target papers](REFERENCES.md#future-disc-physics)
+
+### M6a — 2D magnetised gravitoturbulence in a local shearing sheet
+
+Target: Riols & Latter (2016), *Gravitoturbulence in magnetised protostellar
+discs*, MNRAS 460, 2223, [arXiv:1605.01873](https://arxiv.org/abs/1605.01873).
+The paper evolves a razor-thin disc in a 2D shearing sheet with ideal and
+resistive MHD and an imposed toroidal field. Self-gravity has no smoothing
+length. Cooling removes internal energy at the rate $U/\tau_c$, with
+$\Omega\tau_c$ from 1 to 50. M6a builds on the accepted 2.5D vector-potential
+solver (M1).
+
+- [ ] Shearing-sheet source terms (Coriolis and tidal forces) and shear-periodic boundaries for the moving Voronoi mesh.
+- [ ] Vector-potential and gauge consistency across the shear-periodic boundary, including the imposed mean toroidal field, the cleaning scalar and the auxiliary grid. This is the main technical risk.
+- [ ] Self-gravity of the razor-thin gas disc coupled to the MHD update. This needs a 2D FFT Poisson solve with the kernel $\Phi_k=-2\pi G\Sigma_k/|k|$ on the shear-periodic domain, plus deposit from Voronoi cells to the FFT grid and interpolation back. Before each transform the paper shifts the density back to the last time the domain was periodic (its Section 2.3). The periodic particle-mesh gravity in the `cosmology` crate (PRs #91–#93) is the starting point. It is 3D and fully periodic, so the 2D kernel, the shear shift and the cell deposit are new.
+- [ ] β-cooling, $t_{\rm cool}=\beta/\Omega$.
+- [ ] Explicit Ohmic resistivity for the paper's resistive runs. Its Section 4 varies the magnetic Reynolds number from 10 to 5000. Its ideal runs rely on grid diffusion.
+- [ ] Explicit viscosity and thermal conduction, with viscous and Ohmic heating. The paper uses a uniform viscosity (Reynolds number 1000) and thermal conductivity $\kappa_{\rm th}=0.06$ in its runs (Section 2.4.3).
+
+Dependencies and blockers:
+
+- M1's acceptance covers periodic, single-process, fixed or rigid 2.5D meshes. A mesh that follows the shear flow deforms continuously, which is outside that scope. M6a needs a deforming-mesh qualification for shear flow, or a declared mesh-motion choice with its own gates.
+- With AREPO's default scheme, Zier & Springel (2022) found grid noise once strong shear left the mesh unstructured. Higher-order integration of the face fluxes corrected it. [arXiv:2205.07916](https://arxiv.org/abs/2205.07916)
+- Gravitoturbulence is shock-dominated and cooled, so pressure robustness applies here too. Open draft PR #94 adds an opt-in dual-energy entropy closure to the 2.5D and 3D drivers.
+- The paper's runs use $2048^2$ cells (51 per initial scale height) in a box 40 scale heights wide. Runs of that size need the parallel 2.5D path from M3.
+
+Validation outline. Its gates are frozen before runs:
+
+- [ ] Shearing-sheet controls: steady shear flow across the shear-periodic boundary, epicyclic oscillations, and hydrodynamic and magnetised shearing waves with analytic solutions. Record mass, momentum, mean toroidal flux and the energy budget, including work done by the shearing boundaries, with independent magnetic-divergence diagnostics.
+- [ ] Linear gravitational instability: axisymmetric growth rates and oscillation frequencies against the dispersion relation as a function of Toomre $Q$ (the paper's Appendix A), then non-axisymmetric waves. The paper's test is isothermal, so it needs an isothermal closure or the adiabatic form of the dispersion relation.
+- [ ] Saturated hydrodynamic gravitoturbulence: the stress parameter α against the cooling-time energy-balance relation for $\gamma=5/3$ and 2, as in the paper's Fig. 1, and the mean $Q$. The paper describes fragmentation as stochastic and resolution dependent, so its boundary is a comparison only.
+- [ ] The paper's magnetised results: ideal runs at $\Omega\tau_c=20$ and $\gamma=2$ over its range of initial plasma β, the resistive runs and the zero-net-flux decay.
+
+**Gate (frozen before runs):** the shearing-sheet, linear-instability and saturated-stress checks pass their registered tolerances, and the magnetised results are compared quantitatively with the target paper.
+
+### M6b — Self-gravitating gas and dust discs with vertical structure
+
+Targets:
+
+- Rendon Restrepo, Ziegler, Villenave & Gressel (2025), *Gravito-turbulent bi-fluid protoplanetary discs I. An analytical perspective to stratification*, A&A 697, A126, [arXiv:2503.13136](https://arxiv.org/abs/2503.13136). Paper I approximates the vertical hydrostatic equilibrium of a self-gravitating gas and dust disc and defines a bi-fluid Toomre parameter. It also gives exact solutions for benchmarking self-gravity solvers.
+- The announced paper II of the same series. Paper I describes it as 3D hydrodynamical shearing-box simulations. No arXiv identifier for it was found on 10 December 2026.
+- Rendon Restrepo & Gressel (2026), A&A 706, A65, [arXiv:2510.10070](https://arxiv.org/abs/2510.10070): a spectral Poisson solver for the shearing box with vertical vacuum boundaries. This is a methods paper, not paper II.
+- Background: Riols, Latter & Paardekooper (2017), [arXiv:1706.06537](https://arxiv.org/abs/1706.06537), on 3D stratified gravitoturbulence, and Riols et al. (2020), [arXiv:2003.01167](https://arxiv.org/abs/2003.01167), on dust settling in 3D self-gravitating shearing boxes.
+
+Paper I describes paper II as hydrodynamical, so the first M6b target needs no magnetic field. Magnetised gas and dust discs would follow.
+
+- [ ] A pressureless dust fluid on the moving mesh. Its fluxes are separate from the gas fluxes because dust moves relative to the cells.
+- [ ] Drag coupling with equal and opposite momentum exchange. Small stopping times make it stiff, so the update must be implicit or exponential and stay accurate when the time step exceeds the stopping time.
+- [ ] Self-gravity of gas plus dust: a 3D Poisson solve with shear-periodic horizontal boundaries and vacuum vertical boundaries.
+- [ ] 3D vertically stratified shearing boxes: vertical tidal gravity, vertical boundary conditions and the low-density gas above the disc. In those cells internal energy is a small part of the total energy, the regime of the M2 pressure-robustness follow-up.
+- [ ] The 3D extension of M6a's shear-periodic mesh and vector potential, with M6a's β-cooling as the default thermal model.
+
+Dependencies and blockers:
+
+- Accepted 3D moving-mesh MHD. On 9 December 2026 M2 was closed as executed but not passed. Its pressure-robustness follow-up, an opt-in dual-energy entropy closure, is in open draft PR #94. A C03 rerun under a new freeze is carried forward. The deforming C02 families are open, and a shearing box deforms its mesh.
+- M6a, for the shear-periodic boundary, self-gravity coupling and cooling.
+- The open inter-node item in M3. Riols et al. (2017) found results independent of box size only for horizontal sizes above about 40 scale heights.
+- Paper I's analytic model also has turbulent dust diffusion and a stopping time that varies with gas density. Paper II will settle which of these the simulations need.
+
+Validation outline. Its gates are frozen before runs:
+
+- [ ] Drag: relaxation of a uniform gas and dust velocity difference against the exponential solution, also with time steps far above the stopping time, and a dusty sound wave against its analytic dispersion relation. Total momentum is conserved to round-off.
+- [ ] Vertical structure: hydrostatic gas and dust profiles against paper I's exact solutions, including the self-gravitating $\mathrm{sech}^2$ gas slab, and dust settling against the terminal-velocity solution.
+- [ ] Self-gravity: the 3D Poisson solve against analytic potentials with vacuum vertical boundaries.
+- [ ] Stratified gravitoturbulence against Riols et al. (2017), dust scale heights against Riols et al. (2020), then the paper II results.
+
+**Gate (frozen before runs):** the drag, vertical-equilibrium and Poisson checks pass their registered tolerances, and then the 3D results are compared quantitatively with the target papers.
 
 ## Cosmological large-scale structure and galaxy formation
 
