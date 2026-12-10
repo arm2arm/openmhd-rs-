@@ -11,6 +11,23 @@ Springel, V., Mayer, A. C. & Pakmor, R. (2026), *Divergence-free magnetohydrodyn
 - Pakmor, R., Bauer, A. & Springel, V. (2011), *Magnetohydrodynamics on an unstructured moving grid*, [arXiv:1108.1792](https://arxiv.org/abs/1108.1792).
 - Mocz, P. et al. (2016), *A moving mesh unstaggered constrained transport scheme for magnetohydrodynamics*, [arXiv:1606.02310](https://arxiv.org/abs/1606.02310). **Do not assume it is numerically equivalent to the 2026 gauge.**
 
+## Future disc physics
+
+Targets for the unscheduled [M6 milestones](ROADMAP.md#m6--self-gravitating-disc-physics-future-unscheduled), added on 10 December 2026. They are not yet in the knowledge graph.
+
+- Riols, A. & Latter, H. (2016), *Gravitoturbulence in magnetised protostellar discs*, MNRAS 460, 2223, [arXiv:1605.01873](https://arxiv.org/abs/1605.01873). M6a target.
+- Rendon Restrepo, S., Ziegler, U., Villenave, M. & Gressel, O. (2025), *Gravito-turbulent bi-fluid protoplanetary discs I. An analytical perspective to stratification*, A&A 697, A126, [doi:10.1051/0004-6361/202453434](https://doi.org/10.1051/0004-6361/202453434), [arXiv:2503.13136](https://arxiv.org/abs/2503.13136). M6b target.
+- The announced paper II of the same series, which paper I describes as 3D shearing-box simulations. No arXiv identifier was found on 10 December 2026. M6b target.
+- Rendon Restrepo, S. & Gressel, O. (2026), *An efficient spectral Poisson solver for the nirvana-III code: the shearing-box case with vertical vacuum boundary conditions*, A&A 706, A65, [arXiv:2510.10070](https://arxiv.org/abs/2510.10070). Method for the M6b Poisson solve; **not paper II**.
+- Riols, A., Latter, H. & Paardekooper, S.-J. (2017), *Gravito-turbulence and the excitation of small-scale parametric instability in astrophysical discs*, MNRAS, [doi:10.1093/mnras/stx1548](https://doi.org/10.1093/mnras/stx1548), [arXiv:1706.06537](https://arxiv.org/abs/1706.06537). M6b background.
+- Riols, A., Roux, B., Latter, H. & Lesur, G. (2020), *Dust dynamics and vertical settling in gravitoturbulent protoplanetary discs*, MNRAS, [doi:10.1093/mnras/staa567](https://doi.org/10.1093/mnras/staa567), [arXiv:2003.01167](https://arxiv.org/abs/2003.01167). M6b background.
+
+Earlier moving-mesh shearing-box work with AREPO (prior work, not targets; **no equivalence is assumed**):
+
+- Zier, O. & Springel, V. (2022), *Simulating cold shear flows on a moving mesh*, [doi:10.1093/mnras/stac1783](https://doi.org/10.1093/mnras/stac1783), [arXiv:2205.07916](https://arxiv.org/abs/2205.07916).
+- Zier, O. & Springel, V. (2022), *Simulating the magnetorotational instability on a moving mesh with the shearing box approximation*, [doi:10.1093/mnras/stac2831](https://doi.org/10.1093/mnras/stac2831), [arXiv:2208.01065](https://arxiv.org/abs/2208.01065).
+- Zier, O. & Springel, V. (2023), *Gravito-turbulence in local disk simulations with an adaptive moving mesh*, [doi:10.1093/mnras/stad319](https://doi.org/10.1093/mnras/stad319), [arXiv:2212.02526](https://arxiv.org/abs/2212.02526).
+
 ## Engineering candidates
 
 - Rust MPI / rsmpi: <https://crates.io/crates/mpi>.

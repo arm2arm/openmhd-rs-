@@ -1633,3 +1633,29 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > - Keep the shared clock and the default behaviour unchanged.
 > - Do not merge. Do not comment on, label or close GitHub issues. Per-cell MHD (#14) stays out of this work.
 > - You own the pull request you open until it is ready to merge. Watch its checks and reviews, and fix what fails or is asked. Then report with the PR link, the head commit, the check results, the timings and the accuracy numbers against the frozen criteria.
+
+**16:48:13 · Orca (owner task relayed through the coordinator; time recorded when filed)**
+
+> Repository arm2arm/openmhd-rs-. This is a docs-only PR to main, with no code changes.
+>
+> Owner request (10 December 2026): add self-gravitating disc physics to docs/ROADMAP.md as future milestones. Read the whole ROADMAP first and follow its existing format, numbering and wording style. Put the new entries after the milestones already planned (M4 is per-cell MHD time stepping, #14). Leave every existing milestone's status, scope and gates unchanged.
+>
+> Add two future milestones, or one milestone with two stages if that fits the roadmap's structure better:
+>
+> A. 2D magnetised gravitoturbulence in a local shearing sheet. Target paper: Riols & Latter 2016, "Gravitoturbulence in magnetised protostellar discs", MNRAS 460, 2223, arXiv:1605.01873. It is 2D, so it builds on the accepted 2.5D moving-mesh vector-potential solver (M1). It needs:
+> - shearing-sheet source terms (Coriolis and tidal forces) and shear-periodic boundaries for the moving Voronoi mesh;
+> - vector-potential and gauge consistency across the shear-periodic boundary, including the mean field. This is the main technical risk;
+> - self-gravity of a razor-thin gas disc coupled to the MHD: a 2D Poisson solve with the |k| kernel on the shear-periodic domain, plus deposit and interpolation between Voronoi cells and the FFT grid. The periodic PM work in the cosmology crate (PRs #91–#93) can serve as a starting point;
+> - simple β-cooling (t_cool = β/Ω);
+> - optionally explicit Ohmic resistivity, if the paper's parameter study needs it.
+> Validation outline, with gates to be frozen before runs as usual: shearing-wave and epicyclic tests; linear gravitational-instability growth rates against the dispersion relation and Toomre Q; the saturated gravitoturbulent stress against the cooling-time relation; then the paper's magnetised results.
+>
+> B. Self-gravitating gas and dust (bi-fluid) discs with vertical structure. Target papers:
+> - Rendon Restrepo, Ziegler, Villenave & Gressel 2025, "Gravito-turbulent bi-fluid protoplanetary discs. I. An analytical perspective to stratification", A&A, DOI 10.1051/0004-6361/202453434, arXiv:2503.13136;
+> - the 2026 follow-up by Rendon Restrepo & Gressel. Find it on arXiv or ADS and cite it only if you can verify its title and identifier; otherwise name it as the announced paper II without details;
+> - for background, Riols, Latter & Paardekooper 2017 (arXiv:1706.06537) and Riols et al. 2020 (arXiv:2003.01167).
+> It needs: a dust fluid (pressureless) with stiff drag coupling, which needs an implicit or exponential update; self-gravity of gas plus dust; and 3D vertically stratified shearing boxes. Its prerequisites are accepted 3D moving-mesh MHD (M2 closed as not passed, and the dual-energy fix is in PR #94) and milestone A.
+>
+> For both: list dependencies and blockers plainly, and say these are future, unscheduled milestones with no dates or cost claims. Add the target papers to docs/REFERENCES.md in its existing style, as a short section for future disc physics. Do not regenerate the knowledge graph; the owner refreshes it on request only.
+>
+> Open one PR to main. You own the pull request you open until it is ready to merge: watch its checks and fix what fails. Then report with the PR link, the head commit, the check results and a two-line summary of what each new milestone says. Do not merge. Do not comment on, label or close GitHub issues, and do not create issues.
