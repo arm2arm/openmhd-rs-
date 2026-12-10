@@ -1,3 +1,4 @@
 Order	UTC date	Series	Local label	Change
 01	2026-11-28	requests	4bce811d	Track project prompts and owner decisions in UTC
 02	2026-11-28	requests	48a37f16	Record owner approval to publish the redacted project tracker
+03	2026-12-10	sweeps	adac694c	Reuse stationary geometric sweeps in opt-in dual-energy steps
