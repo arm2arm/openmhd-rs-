@@ -1,7 +1,7 @@
 # Dual-energy validation
 
 The Mac controls passed all 22 frozen Brio–Wu comparisons and 29 switch-off
-checks. The two 64³ C03 verdicts remain unevaluated after a launch failure.
+checks. Both 64³ C03 replacements have completed their first steps. Endpoint verdicts are pending.
 [Preregistered criteria](freeze_v1.json)
 
 ## Brio–Wu
@@ -73,9 +73,14 @@ Both jobs verified the source archive and built the pinned executable. Each
 stopped after 81 seconds when Slurm attempted to start `/usr/bin/time`, which
 was absent on the pilot node. Both traces are empty and both vortices have
 zero evaluated stages. Positivity, pressure minima, budgets, divergence,
-field accuracy and spectrum are all unevaluated. The runner now starts the
-solver directly and records elapsed time with Bash. Replacement runs require
-owner approval. [First-attempt evidence](evidence/newton-attempt-v1.json)
+field accuracy and spectrum are all unevaluated. [First-attempt evidence](evidence/newton-attempt-v1.json)
+
+The owner approved one replacement per motion. Jobs **1564** (fixed) and
+**1565** (rigid-rest) use the identical solver archive, frozen arguments and
+resources. On 10 December at 15:16:21 UTC each trace contained the first
+accepted predictor and corrector steps. The solver is timed with Bash on the
+compute node. The estimated finish for both jobs is 17:16 UTC on 11 December.
+[Replacement input hashes and startup proof](evidence/newton-replacement-startup-v1.json)
 
 ## Reproduction
 
