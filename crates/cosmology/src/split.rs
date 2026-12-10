@@ -8,6 +8,11 @@ const CUTOFF_WIDTHS: f64 = 8.0;
 pub(crate) struct GaussianSplit {
     pub(crate) filter: Vec<f64>,
     pub(crate) softening: f64,
+    kernel: ShortRangeKernel,
+}
+
+#[derive(Clone, Copy)]
+struct ShortRangeKernel {
     cutoff: f64,
     inv_diameter: f64,
     spline_radius: f64,
@@ -53,13 +58,17 @@ impl GaussianSplit {
         Ok(Self {
             filter,
             softening,
-            cutoff,
-            inv_diameter,
-            spline_radius,
-            inv_spline_cube,
+            kernel: ShortRangeKernel {
+                cutoff,
+                inv_diameter,
+                spline_radius,
+                inv_spline_cube,
+            },
         })
     }
+}
 
+impl ShortRangeKernel {
     fn radial_factor(&self, distance: f64) -> f64 {
         let t = distance * self.inv_diameter;
         let tail = FRAC_2_SQRT_PI * t * (-t * t).exp();
@@ -94,8 +103,8 @@ impl GaussianSplit {
 
 /// Buckets are at least one cutoff radius wide. Each target visits every
 /// nearest-image source within the cutoff once, in a fixed order.
-pub(crate) struct ShortRange<'a> {
-    split: &'a GaussianSplit,
+pub(crate) struct ShortRange {
+    kernel: ShortRangeKernel,
     length: f64,
     bins: usize,
     coordinates: Vec<[usize; 3]>,
@@ -103,13 +112,13 @@ pub(crate) struct ShortRange<'a> {
     members: Vec<Vec<usize>>,
 }
 
-impl<'a> ShortRange<'a> {
+impl ShortRange {
     pub(crate) fn new(
-        split: &'a GaussianSplit,
+        split: &GaussianSplit,
         length: f64,
         particles: &[ComovingParticle],
     ) -> Result<Self, Error> {
-        let bins = (length / split.cutoff).floor() as usize;
+        let bins = (length / split.kernel.cutoff).floor() as usize;
         let width = length / bins as f64;
         let positions: Vec<_> = particles
             .iter()
@@ -129,7 +138,7 @@ impl<'a> ShortRange<'a> {
             members[flat(coord, bins)].push(i);
         }
         Ok(Self {
-            split,
+            kernel: split.kernel,
             length,
             bins,
             coordinates,
@@ -167,7 +176,7 @@ impl<'a> ShortRange<'a> {
         let axes = self.coordinates[target].map(|i| adjacent(i, self.bins));
         let count = self.bins.min(3);
         let origin = self.positions[target];
-        let limit = self.split.cutoff * self.split.cutoff;
+        let limit = self.kernel.cutoff * self.kernel.cutoff;
         for &z in &axes[2][..count] {
             for &y in &axes[1][..count] {
                 for &x in &axes[0][..count] {
@@ -182,7 +191,7 @@ impl<'a> ShortRange<'a> {
                         });
                         let square = delta.iter().map(|d| d * d).sum::<f64>();
                         if square < limit {
-                            visit(source, delta, self.split.radial_factor(square.sqrt()));
+                            visit(source, delta, self.kernel.radial_factor(square.sqrt()));
                         }
                     }
                 }

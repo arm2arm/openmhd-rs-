@@ -1,12 +1,15 @@
+use crate::split::ShortRange;
 use crate::{ComovingParticle, ComovingSystem, Error, FlatLambdaCdm, ParticleMesh, Vec3};
 use crate::{finite_vector, positive, wrap};
 use rayon::prelude::*;
+use std::sync::Arc;
 
 /// Work at one synchronized coarse endpoint. Bin zero uses the coarse
 /// interval, and every increment in bin number halves the interval.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct BlockStepReport {
     pub particles_per_bin: Vec<usize>,
+    /// Scheduled pair kicks, counting each half kick in a fused impulse.
     pub pair_kicks_per_bin: Vec<u64>,
     pub finest_intervals: u32,
     pub mesh_evaluations: u8,
@@ -84,8 +87,12 @@ impl ComovingSystem {
             particle_bins: &particle_bins,
             bins: &bins,
             pair_kicks: vec![0; bins.len()],
+            short_range: self.block_short_range.clone(),
+            pending_kicks: vec![(0.0, 0); bins.len()],
         };
         integrator.advance(0, start, end)?;
+        integrator.flush_kicks()?;
+        let short_range = integrator.short_range;
         let report = BlockStepReport {
             particles_per_bin: bins.iter().map(Vec::len).collect(),
             pair_kicks_per_bin: integrator.pair_kicks,
@@ -94,11 +101,17 @@ impl ComovingSystem {
         };
         let mesh_at_end = self.mesh.mesh_forces(&next, gravity)?;
         mesh_kick(&mut next, &mesh_at_end, last_kick)?;
-        let force = self.mesh.complete_forces(&next, gravity, &mesh_at_end)?;
+        let force = ParticleMesh::complete_forces_with_index(
+            &next,
+            gravity,
+            &mesh_at_end,
+            short_range.as_deref(),
+        )?;
         self.scale_factor = scale_end;
         self.particles = next;
         self.force = force;
         self.block_mesh_force = Some(mesh_at_end);
+        self.block_short_range = short_range;
         Ok(report)
     }
 }
@@ -120,45 +133,79 @@ struct BlockIntegrator<'a> {
     particle_bins: &'a [u8],
     bins: &'a [Vec<usize>],
     pair_kicks: Vec<u64>,
+    short_range: Option<Arc<ShortRange>>,
+    pending_kicks: Vec<(f64, u64)>,
 }
 
 impl BlockIntegrator<'_> {
     fn advance(&mut self, bin: usize, start: f64, end: f64) -> Result<(), Error> {
         let (first, drift, last) = self.background.log_step_factors(start, end)?;
-        self.kick_pairs(bin, first)?;
+        self.queue_kick(bin, first);
         if bin + 1 == self.bins.len() {
+            self.flush_kicks()?;
             let length = self.mesh.box_length();
-            let move_particle = |p: &mut ComovingParticle| -> Result<(), Error> {
+            let move_particle = |p: &mut ComovingParticle| -> Result<bool, Error> {
                 let position =
                     std::array::from_fn(|i| p.position[i] + drift * p.canonical_momentum[i]);
-                p.position =
+                let position =
                     finite_vector(position, "block drift position")?.map(|x| wrap(x, length));
-                Ok(())
+                let changed = position.map(f64::to_bits) != p.position.map(f64::to_bits);
+                p.position = position;
+                Ok(changed)
             };
-            if mhd_parallel::team_size() > 1 {
-                self.particles.par_iter_mut().try_for_each(move_particle)?;
+            let changed = if mhd_parallel::team_size() > 1 {
+                self.particles
+                    .par_iter_mut()
+                    .map(move_particle)
+                    .try_reduce(|| false, |left, right| Ok(left || right))?
             } else {
-                self.particles.iter_mut().try_for_each(move_particle)?;
+                self.particles.iter_mut().try_fold(false, |changed, p| {
+                    move_particle(p).map(|moved| changed || moved)
+                })?
+            };
+            if changed {
+                self.short_range = None;
             }
         } else {
             let midpoint = (start + end) / 2.0;
             self.advance(bin + 1, start, midpoint)?;
             self.advance(bin + 1, midpoint, end)?;
         }
-        self.kick_pairs(bin, last)
+        self.queue_kick(bin, last);
+        Ok(())
     }
 
-    fn kick_pairs(&mut self, bin: usize, factor: f64) -> Result<(), Error> {
+    fn queue_kick(&mut self, bin: usize, factor: f64) {
+        let (sum, count) = &mut self.pending_kicks[bin];
+        *sum += factor;
+        *count += 1;
+    }
+
+    fn flush_kicks(&mut self) -> Result<(), Error> {
+        // Between drifts, each pair sees one geometry and belongs to one
+        // bin. Combine that bin's closing and opening factors before computing
+        // reciprocal impulses. Flush before a drift uses the new momentum or
+        // the PM endpoint changes the bin assignments.
+        for bin in 0..self.bins.len() {
+            let (factor, count) = std::mem::take(&mut self.pending_kicks[bin]);
+            if count > 0 {
+                self.kick_pairs(bin, factor, count)?;
+            }
+        }
+        Ok(())
+    }
+
+    fn kick_pairs(&mut self, bin: usize, factor: f64, multiplicity: u64) -> Result<(), Error> {
         let active = &self.bins[bin];
         if active.is_empty() {
             return Ok(());
         }
-        let short = self
-            .mesh
-            .short_range(self.particles)?
-            .ok_or(Error::Invalid(
-                "block timestep without Gaussian-split gravity",
-            ))?;
+        if self.short_range.is_none() {
+            self.short_range = self.mesh.short_range(self.particles)?.map(Arc::new);
+        }
+        let short = self.short_range.as_deref().ok_or(Error::Invalid(
+            "block timestep without Gaussian-split gravity",
+        ))?;
         let scaled_gravity = self.background.gravitational_constant() * factor;
         let mut count = 0_u64;
         // Compute disjoint owner lists in parallel and apply impulses in
@@ -193,8 +240,11 @@ impl BlockIntegrator<'_> {
                 }
             }
         }
+        let scheduled = count
+            .checked_mul(multiplicity)
+            .ok_or(Error::Nonrepresentable("block pair count"))?;
         self.pair_kicks[bin] = self.pair_kicks[bin]
-            .checked_add(count)
+            .checked_add(scheduled)
             .ok_or(Error::Nonrepresentable("block pair count"))?;
         Ok(())
     }

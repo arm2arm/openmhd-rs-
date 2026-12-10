@@ -1619,3 +1619,17 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 > - No Newton or other cluster runs without the owner's OK. If something needs the cluster (the full adaptive run, the power and halo checks), list it with an estimated cost in node-hours and stop there.
 > - Do not merge. Do not comment on, label or close GitHub issues. Per-cell MHD (#14) stays out of this work.
 > - You own the pull request you open until it is ready to merge. Watch its checks and reviews, and fix what fails or is asked. Then report with the PR link(s), the head commit, the check results and the measured numbers against the tolerances.
+
+**11:28:50 · Orca (owner task relayed through the coordinator; time recorded when filed)**
+
+> Follow-up to the gravity time bins in arm2arm/openmhd-rs-. On 10 December 2026 the owner merged PR #91 (merge d1b0431f) and PR #92 (merge e823534e) into main. PR #92 documents the late-time slowdown of the opt-in `--block-step` clock. In the late 128³ window the adaptive runs took 2.7× and 3.6× the shared-clock wall time on the Mac (916 s and 1,118 s against 277 s on Newton). The cause is about 16 billion short-range pair kicks plus a neighbour-index rebuild at every active-bin kick, including successive kicks at identical positions. The owner deferred the full-box cluster checks until this speed fix lands.
+>
+> Task: one PR to main that makes the `--block-step` path cheaper without changing its physics.
+> - Branch from current origin/main (e823534e or later), for example arm2arm/gravity-kick-fusion.
+> - Implement neighbour-index reuse, so the index is not rebuilt when positions have not changed since it was built. Then implement kick fusion: successive kicks at identical positions are combined. Time the two changes separately, so the PR shows what each one buys.
+> - Before you measure anything, commit the acceptance criteria to the PR. That covers: the frozen limits from #92 (0.00207873 softening lengths in position RMS and 0.05504% in relative peculiar-velocity RMS, half cap against the shared clock) must still pass; the half cap must still improve on the coarse cap; and you must set an explicit bound on how far the fused/reused results may differ from the unfused #92 path. If the change is exact, the bound is byte-identical output. If summation order changes, use a round-off-level bound that you state and justify. Do not loosen any of these afterwards.
+> - Rerun on the Mac: the 20 release controls, the one- and two-thread determinism check, the pinned 64³ replay and the late 128³ window. Report wall times against the shared clock and against #92.
+> - Recompute the cluster budget estimates from #92 (the full 128³ adaptive trajectories and the shared reference) with the new rate. Do not run anything on Newton or any other cluster.
+> - Keep the shared clock and the default behaviour unchanged.
+> - Do not merge. Do not comment on, label or close GitHub issues. Per-cell MHD (#14) stays out of this work.
+> - You own the pull request you open until it is ready to merge. Watch its checks and reviews, and fix what fails or is asked. Then report with the PR link, the head commit, the check results, the timings and the accuracy numbers against the frozen criteria.
