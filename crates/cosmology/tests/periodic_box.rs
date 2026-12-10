@@ -7,6 +7,151 @@ fn id(index: usize) -> ParticleId {
     ParticleId::new(EntityId::new(1, index as u64))
 }
 
+fn clock_fixture() -> (FlatLambdaCdm, Vec<ComovingParticle>) {
+    let background = FlatLambdaCdm::new(1.0, 0.3, 1.0).unwrap();
+    let mass = background.mean_density_today();
+    let particles = [
+        (0.25, [0.997, 0.5, 0.5], [0.06, 0.02, 0.]),
+        (0.25, [0.009, 0.5, 0.5], [-0.06, -0.02, 0.]),
+        (0.25, [0.455, 0.5, 0.5], [0.0; 3]),
+        (0.25, [0.540, 0.5, 0.5], [0.0; 3]),
+    ]
+    .into_iter()
+    .enumerate()
+    .map(|(i, (weight, x, velocity))| particle(i, mass * weight, x, velocity, 1.0))
+    .collect();
+    (background, particles)
+}
+
+fn clock_mesh() -> ParticleMesh {
+    ParticleMesh::gaussian_split_tsc(32, 1.0, 0.01).unwrap()
+}
+
+#[test]
+fn single_block_bin_matches_synchronized_gaussian_split_step() {
+    let (background, particles) = clock_fixture();
+    let mut uniform = ComovingSystem::new(background, clock_mesh(), 1., particles.clone()).unwrap();
+    let mut block = ComovingSystem::new(background, clock_mesh(), 1., particles).unwrap();
+    let report = block.block_step_to(1.0001, 1., 0).unwrap();
+    uniform.step_to(1.0001).unwrap();
+    assert_eq!(report.particles_per_bin, [4]);
+    assert_eq!(report.pair_kicks_per_bin, [4]);
+    assert_eq!(report.finest_intervals, 1);
+    for (a, b) in block.particles().iter().zip(uniform.particles()) {
+        assert_eq!(a.id(), b.id());
+        assert_eq!(a.mass(), b.mass());
+        for (x, y) in a.position().into_iter().zip(b.position()) {
+            assert!((x - y).abs() <= 2e-15, "{x} versus {y}");
+        }
+        for (x, y) in a
+            .canonical_momentum()
+            .into_iter()
+            .zip(b.canonical_momentum())
+        {
+            assert!((x - y).abs() <= 2e-14, "{x} versus {y}");
+        }
+    }
+}
+
+#[test]
+fn block_clocks_refine_close_periodic_pair_and_conserve_momentum() {
+    let (background, particles) = clock_fixture();
+    let total_momentum = |particles: &[ComovingParticle]| -> Vec3 {
+        std::array::from_fn(|axis| {
+            particles
+                .iter()
+                .map(|p| p.mass() * p.canonical_momentum()[axis])
+                .sum()
+        })
+    };
+    let initial_momentum = total_momentum(&particles);
+    let mut block = ComovingSystem::new(background, clock_mesh(), 1., particles.clone()).unwrap();
+    let mut coarse = ComovingSystem::new(background, clock_mesh(), 1., particles.clone()).unwrap();
+    let mut fine = ComovingSystem::new(background, clock_mesh(), 1., particles).unwrap();
+    let end = 1.004_f64;
+    let report = block.block_step_to(end, 0.001, 12).unwrap();
+    coarse.step_to(end).unwrap();
+    for tick in 1..=64 {
+        let a = if tick == 64 {
+            end
+        } else {
+            end.powf(f64::from(tick) / 64.)
+        };
+        fine.step_to(a).unwrap();
+    }
+    assert_eq!(block.scale_factor(), end);
+    assert_eq!(report.particles_per_bin.iter().sum::<usize>(), 4);
+    assert!(
+        report
+            .particles_per_bin
+            .iter()
+            .filter(|&&count| count > 0)
+            .count()
+            >= 2
+    );
+    assert_eq!(report.particles_per_bin.last(), Some(&2));
+    assert_eq!(
+        report.pair_kicks_per_bin.last(),
+        Some(&(2 * u64::from(report.finest_intervals)))
+    );
+    assert!(report.pair_kicks_per_bin.iter().sum::<u64>() < 4 * u64::from(report.finest_intervals));
+    assert_eq!(report.mesh_evaluations, 2);
+    for (a, b) in total_momentum(block.particles())
+        .into_iter()
+        .zip(initial_momentum)
+    {
+        assert!((a - b).abs() <= 2e-14);
+    }
+    let error = |system: &ComovingSystem| {
+        system
+            .particles()
+            .iter()
+            .zip(fine.particles())
+            .flat_map(|(a, b)| {
+                a.canonical_momentum()
+                    .into_iter()
+                    .zip(b.canonical_momentum())
+            })
+            .map(|(a, b)| (a - b).abs())
+            .fold(0., f64::max)
+    };
+    eprintln!(
+        "mixed bins {:?}, pair kicks {:?}, momentum errors {:.5e} and {:.5e}",
+        report.particles_per_bin,
+        report.pair_kicks_per_bin,
+        error(&block),
+        error(&coarse)
+    );
+    assert!(error(&block) < 0.25 * error(&coarse));
+}
+
+#[test]
+fn block_step_failure_and_restart_keep_synchronized_state() {
+    let (background, particles) = clock_fixture();
+    let mut system = ComovingSystem::new(background, clock_mesh(), 1., particles.clone()).unwrap();
+    let forces = system.forces().to_vec();
+    assert!(system.block_step_to(1.004, 0.001, 0).is_err());
+    assert!(system.block_step_to(1.004, f64::NAN, 8).is_err());
+    assert_eq!(system.scale_factor(), 1.);
+    assert_eq!(system.particles(), particles);
+    assert_eq!(system.forces(), forces);
+    let ordinary_pm = ParticleMesh::new(16, 1.).unwrap();
+    let mut unsupported = ComovingSystem::new(background, ordinary_pm, 1., particles).unwrap();
+    assert!(unsupported.block_step_to(1.002, 0.001, 8).is_err());
+    assert_eq!(unsupported.scale_factor(), 1.);
+    system.block_step_to(1.002, 0.001, 8).unwrap();
+    let mut restored =
+        ComovingSystem::new(background, clock_mesh(), 1.002, system.particles().to_vec()).unwrap();
+    let reused = system.block_step_to(1.005, 0.001, 8).unwrap();
+    let refreshed = restored.block_step_to(1.005, 0.001, 8).unwrap();
+    assert_eq!(reused.mesh_evaluations, 1);
+    assert_eq!(refreshed.mesh_evaluations, 2);
+    assert_eq!(reused.particles_per_bin, refreshed.particles_per_bin);
+    assert_eq!(reused.pair_kicks_per_bin, refreshed.pair_kicks_per_bin);
+    assert_eq!(system.particles(), restored.particles());
+    assert_eq!(system.forces(), restored.forces());
+}
+
 fn particle(index: usize, mass: f64, position: Vec3, velocity: Vec3, a: f64) -> ComovingParticle {
     ComovingParticle::from_peculiar_velocity(id(index), mass, position, velocity, a).unwrap()
 }

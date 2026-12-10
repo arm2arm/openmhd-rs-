@@ -54,6 +54,10 @@ impl FlatLambdaCdm {
     pub fn step_factors(self, a_start: f64, a_end: f64) -> Result<(f64, f64, f64), Error> {
         let start = positive(a_start, "starting scale factor")?.ln();
         let end = positive(a_end, "ending scale factor")?.ln();
+        self.log_step_factors(start, end)
+    }
+
+    pub(crate) fn log_step_factors(self, start: f64, end: f64) -> Result<(f64, f64, f64), Error> {
         let midpoint = (start + end) / 2.0;
         if !(start < midpoint && midpoint < end) {
             return Err(Error::Invalid("advancing scale factor interval"));
