@@ -7,8 +7,9 @@ checks. The two 64³ C03 positivity and accuracy verdicts are pending.
 ## Brio–Wu
 
 The paired matrix used the release `vector-potential` from `9aacecdf`, the
-frozen iterative M1 candidate and one thread per case on Apple arm64. Both
-variants reached their endpoints with positive density and pressure. The
+frozen iterative M1 candidate and one thread per case on Apple arm64. The
+release build from `58317933` reproduced all 44 sets of scientific files
+byte for byte. Both variants reached their endpoints with positive density and pressure. The
 registered profile, boost, magnetic and seam checks passed on their
 applicable meshes. The largest injection-corrected sampled budget residual
 was $2.92\times10^{-14}$ against the $10^{-10}$ limit. The largest raw
@@ -54,6 +55,19 @@ own restart chains, including their executable-specific seals.
 | C03 projected initial, segment/restart and fail-closed controls | Passed on both builds with locally generated F02 targets |
 | Archived C02 8³ and 16³ full-period inputs | 8/8 byte-identical, with catalog hashes verified against the archives |
 | M1 Brio–Wu, Orszag–Tang, Alfvén and default-profile Alfvén | 4/4 scientific output sets byte-identical |
+
+The Mac candidate passed formatting and strict Clippy. `cargo test --workspace`
+passed with 806 tests on `58317933` and 797 on `d5289376`. Both suites
+reported ten ignored tests.
+
+## Newton vortex jobs
+
+Slurm accepted jobs **1562** (fixed) and **1563** (rigid-rest) independently
+on `pilot` under `arm2arm`. Both run `periodic-orszag-tang-v1` at 64³ with the
+opt-in switch, through $t=1$ with a cap of $1/6144$. Both use the exact
+pushed source `58317933bb5fc3d5c3add30ce84ff8684a861170`. Each job has eight
+threads, 48 GiB and a 48-hour wall limit. The estimate is 26 wall hours and
+4.33 node-hours per job. [Launch inputs and checksums](evidence/newton-launch-v1.json)
 
 ## Reproduction
 

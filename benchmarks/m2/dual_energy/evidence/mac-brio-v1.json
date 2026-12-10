@@ -4711,5 +4711,11 @@
       "--potential-limiter",
       "smooth-extrema"
     ]
+  },
+  "source_confirmation": {
+    "source_commit": "58317933bb5fc3d5c3add30ce84ff8684a861170",
+    "candidate_binary_sha256": "c11001cf03d9100a23d9c0eca03a1a90829e5ad4881a1315fbb94a1373e50a64",
+    "passing_replayed_evolutions": 44,
+    "all_scientific_output_bytes_match": true
   }
 }
