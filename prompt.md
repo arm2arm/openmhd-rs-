@@ -1770,3 +1770,7 @@ The initial backfill covers **275 submissions** from **2026-11-03 through 2026-1
 **21:18:00 · Orca (coordinator decision, recorded when filed)**
 
 > Yes. Freeze exact equality for every available record: 5287 lines through STAGE 1322 corrector for fixed, and 5316 lines through 1329 for rigid-rest. Record the missing DUAL 1322 corrector record as unavailable because the job was cancelled mid-step, then proceed. For job 1567, I have asked the PR #97 worker to send you its 24-thread timing and output directory directly. Do not wait for it: submit at 16 threads now (2.43 s/step measured), unless that data arrives first and shows 24 is faster.
+
+**21:22:00 · Orca (owner decision relayed through coordinator, recorded when filed)**
+
+> The owner's standing rule is to use most of the available resources. Job 1567 measured 2dc71e9c at 1.97 s/step with 32 threads, against 2.43 s/step with 16, with equal trace hashes at every thread count. Each job has a 48-core node to itself, so 32 threads finishes about 45 minutes sooner (about 3.4 h). Jobs 1570 and 1571 are only a few minutes in. Please cancel both now and resubmit the same two cases at 32 threads, one per node, from the same binary if the sbatch allows. Record the thread-count change in the freeze amendment with the 1567 evidence; the identity criterion and gates stay unchanged. Report the new job IDs once the traces show steps. If you judge that the restart costs more than it saves, for example because of a long rebuild, keep 1570 and 1571 running and tell me why.

@@ -43,12 +43,17 @@ test "$(rustc --version)" = 'rustc 1.85.1 (4eb161250 2025-03-15)'
     "$python" -V
     uname -sm
 } > environment.txt
-(
-    cd source
-    bound cargo build --locked --release -p mhd-vector-pot \
-        --features moving-mesh/large-geometry-budget --example m2c-c03-initial
-) > build.out 2> build.err
-driver="$CARGO_TARGET_DIR/release/examples/m2c-c03-initial"
+if [[ -f binary-input.sha256 ]]; then
+    sha256sum --strict -c binary-input.sha256
+    driver="$run/m2c-c03-initial"
+else
+    (
+        cd source
+        bound cargo build --locked --release -p mhd-vector-pot \
+            --features moving-mesh/large-geometry-budget --example m2c-c03-initial
+    ) > build.out 2> build.err
+    driver="$CARGO_TARGET_DIR/release/examples/m2c-c03-initial"
+fi
 sha256sum "$driver" > binary.sha256
 argv=(--projected-initial-v1 --dual-energy-v1 evolve periodic-orszag-tang-v1 64 "$threads" "$motion" 1.0 6144)
 printf '%s\n' "${argv[@]}" > argv.txt
