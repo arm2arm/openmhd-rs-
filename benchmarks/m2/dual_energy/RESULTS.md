@@ -1,7 +1,7 @@
 # Dual-energy validation
 
 The Mac controls passed all 22 frozen Brio–Wu comparisons and 29 switch-off
-checks. The two 64³ C03 positivity and accuracy verdicts are pending.
+checks. The two 64³ C03 verdicts remain unevaluated after a launch failure.
 [Preregistered criteria](freeze_v1.json)
 
 ## Brio–Wu
@@ -68,6 +68,14 @@ opt-in switch, through $t=1$ with a cap of $1/6144$. Both use the exact
 pushed source `58317933bb5fc3d5c3add30ce84ff8684a861170`. Each job has eight
 threads, 48 GiB and a 48-hour wall limit. The estimate is 26 wall hours and
 4.33 node-hours per job. [Launch inputs and checksums](evidence/newton-launch-v1.json)
+
+Both jobs verified the source archive and built the pinned executable. Each
+stopped after 81 seconds when Slurm attempted to start `/usr/bin/time`, which
+was absent on the pilot node. Both traces are empty and both vortices have
+zero evaluated stages. Positivity, pressure minima, budgets, divergence,
+field accuracy and spectrum are all unevaluated. The runner now starts the
+solver directly and records elapsed time with Bash. Replacement runs require
+owner approval. [First-attempt evidence](evidence/newton-attempt-v1.json)
 
 ## Reproduction
 

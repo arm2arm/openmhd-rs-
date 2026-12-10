@@ -49,6 +49,8 @@ sha256sum "$driver" > binary.sha256
 argv=(--projected-initial-v1 --dual-energy-v1 evolve periodic-orszag-tang-v1 64 8 "$motion" 1.0 6144)
 printf '%s\n' "${argv[@]}" > argv.txt
 code=0
-bound /usr/bin/time -v -o timing.txt "$driver" "${argv[@]}" > trace.txt 2> evolution.err || code=$?
+start=$SECONDS
+bound "$driver" "${argv[@]}" > trace.txt 2> evolution.err || code=$?
+printf 'wall_elapsed_seconds=%d\nexit_status=%d\n' "$((SECONDS - start))" "$code" > timing.txt
 sha256sum trace.txt evolution.err timing.txt > outputs.sha256
 exit "$code"
