@@ -708,9 +708,23 @@ pub struct PeriodicMhd3 {
 /// step with the same epoch and the same dt bits reuses them unchanged.
 struct StationarySweeps {
     epoch: Arc<Epoch>,
-    dt: u64,
+    /// The dt bits the catalogs were built for, or `None` when no face moves
+    /// any volume. dt enters a catalog only as `dt * (share * flux)`, so with
+    /// every flux a signed zero each raw sweep is that same signed zero at any
+    /// positive dt, and the catalogs are bitwise independent of dt.
+    dt: Option<u64>,
     euler: Arc<SharedSweeps3>,
     heun: Arc<SharedSweeps3>,
+}
+
+/// Whether no face of `geometry` moves any volume under `rates`.
+fn volume_still(geometry: &ValidatedGeometry3, rates: &MotionRates3) -> Result<bool> {
+    for i in 0..geometry.faces().len() {
+        if rates.face(geometry.face_ref(i)?)?.volume_flux != 0. {
+            return Ok(false);
+        }
+    }
+    Ok(true)
 }
 
 const SPLIT_TRANSLATED_METRIC: CoupledMethods3 = CoupledMethods3 {
@@ -1962,7 +1976,9 @@ impl PeriodicMhd3 {
     ) -> Result<(StepReport3, T)> {
         let stationary = rebuilt.is_none();
         let reused = self.stationary_sweeps.take().filter(|cached| {
-            stationary && Arc::ptr_eq(&cached.epoch, &self.epoch) && cached.dt == dt.to_bits()
+            stationary
+                && Arc::ptr_eq(&cached.epoch, &self.epoch)
+                && cached.dt.is_none_or(|bits| bits == dt.to_bits())
         });
         let end = rebuilt.as_deref().unwrap_or(&self.epoch);
         let g = self.geometry();
@@ -2029,6 +2045,16 @@ impl PeriodicMhd3 {
                 arrival.magnetic.rates.cells_and_faces(),
                 dt,
             )?),
+        };
+        let sweep_dt = match &reused {
+            Some(cached) => cached.dt,
+            None if stationary
+                && volume_still(g, old_motion)?
+                && volume_still(end_g, arrival.magnetic.rates.cells_and_faces())? =>
+            {
+                None
+            }
+            None => Some(dt.to_bits()),
         };
         observe(StepPhase::HeunPhaseStart);
         let corrector_increment = if let Some((zp, _)) = predictor_increment {
@@ -2102,7 +2128,7 @@ impl PeriodicMhd3 {
         if stationary {
             self.stationary_sweeps = Some(StationarySweeps {
                 epoch: Arc::clone(&self.epoch),
-                dt: dt.to_bits(),
+                dt: sweep_dt,
                 euler: predictor_sweep,
                 heun: heun_sweep,
             });
@@ -3085,6 +3111,50 @@ mod tests {
         assert!(field_error < 1e-12, "cubic endpoint residual {field_error}");
         assert!(error(&quadratic) > 1e-6);
         field_error
+    }
+
+    #[test]
+    fn still_stationary_sweeps_are_reused_across_changing_dt_with_rebuilt_bytes() {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let mut sites: Vec<_> = (0..27)
+            .map(|i| Generator3 {
+                id: CellId::new(EntityId::new(1, i + 1)),
+                position: [i % 3, (i / 3) % 3, i / 9].map(|x| (x as f64 + 0.5) / 3.),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        sites[13].position = [0.5 + 1. / 128., 0.5 - 1. / 256., 0.5 + 1. / 512.];
+        let velocity = BTreeMap::from_iter(sites.iter().map(|g| (g.id, [0.; 3])));
+        let wave = ObliqueWave3::Travelling;
+        let model = wave.model().unwrap();
+        let init =
+            |geometry: &ValidatedGeometry3, owner| Ok(wave.sample(geometry, owner, 0.)?.state);
+        let new = || {
+            PeriodicMhd3::from_conserved_integrals(domain, &sites, velocity.clone(), model, init)
+                .unwrap()
+        };
+        let (mut reused, mut rebuilt) = (new(), new());
+        let mut first = None;
+        for dt in [1. / 1024., 1. / 2048., 3. / 4096., 1. / 1024.] {
+            // Without a cache every step builds both catalogs for its own dt.
+            rebuilt.stationary_sweeps = None;
+            let (cached, _) = reused.step_with_face_ledger(dt).unwrap();
+            let (baseline, _) = rebuilt.step_with_face_ledger(dt).unwrap();
+            assert_eq!(cached.predictor.exchanges, baseline.predictor.exchanges);
+            assert_eq!(cached.corrector.exchanges, baseline.corrector.exchanges);
+            assert_eq!(
+                reused.checkpoint_bytes(b"still-changing-dt").unwrap(),
+                rebuilt.checkpoint_bytes(b"still-changing-dt").unwrap()
+            );
+            let sweeps = reused.stationary_sweeps.as_ref().unwrap();
+            assert_eq!(sweeps.dt, None);
+            let euler = first.get_or_insert_with(|| Arc::clone(&sweeps.euler));
+            assert!(Arc::ptr_eq(euler, &sweeps.euler));
+        }
     }
 
     #[test]
