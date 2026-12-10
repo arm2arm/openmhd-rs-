@@ -121,6 +121,7 @@ pub struct ComovingSystem {
     particles: Vec<ComovingParticle>,
     force: Vec<Vec3>,
     block_mesh_force: Option<Vec<Vec3>>,
+    block_short_range: Option<std::sync::Arc<split::ShortRange>>,
 }
 
 impl ComovingSystem {
@@ -159,6 +160,7 @@ impl ComovingSystem {
             particles,
             force,
             block_mesh_force: None,
+            block_short_range: None,
         })
     }
 
@@ -253,6 +255,7 @@ impl ComovingSystem {
         self.particles = next;
         self.force = force;
         self.block_mesh_force = None;
+        self.block_short_range = None;
         Ok(())
     }
 }

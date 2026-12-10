@@ -1,6 +1,8 @@
+use crate::split::ShortRange;
 use crate::{ComovingParticle, ComovingSystem, Error, FlatLambdaCdm, ParticleMesh, Vec3};
 use crate::{finite_vector, positive, wrap};
 use rayon::prelude::*;
+use std::sync::Arc;
 
 /// Work at one synchronized coarse endpoint. Bin zero uses the coarse
 /// interval, and every increment in bin number halves the interval.
@@ -84,8 +86,10 @@ impl ComovingSystem {
             particle_bins: &particle_bins,
             bins: &bins,
             pair_kicks: vec![0; bins.len()],
+            short_range: self.block_short_range.clone(),
         };
         integrator.advance(0, start, end)?;
+        let short_range = integrator.short_range;
         let report = BlockStepReport {
             particles_per_bin: bins.iter().map(Vec::len).collect(),
             pair_kicks_per_bin: integrator.pair_kicks,
@@ -94,11 +98,17 @@ impl ComovingSystem {
         };
         let mesh_at_end = self.mesh.mesh_forces(&next, gravity)?;
         mesh_kick(&mut next, &mesh_at_end, last_kick)?;
-        let force = self.mesh.complete_forces(&next, gravity, &mesh_at_end)?;
+        let force = ParticleMesh::complete_forces_with_index(
+            &next,
+            gravity,
+            &mesh_at_end,
+            short_range.as_deref(),
+        )?;
         self.scale_factor = scale_end;
         self.particles = next;
         self.force = force;
         self.block_mesh_force = Some(mesh_at_end);
+        self.block_short_range = short_range;
         Ok(report)
     }
 }
@@ -120,6 +130,7 @@ struct BlockIntegrator<'a> {
     particle_bins: &'a [u8],
     bins: &'a [Vec<usize>],
     pair_kicks: Vec<u64>,
+    short_range: Option<Arc<ShortRange>>,
 }
 
 impl BlockIntegrator<'_> {
@@ -128,17 +139,27 @@ impl BlockIntegrator<'_> {
         self.kick_pairs(bin, first)?;
         if bin + 1 == self.bins.len() {
             let length = self.mesh.box_length();
-            let move_particle = |p: &mut ComovingParticle| -> Result<(), Error> {
+            let move_particle = |p: &mut ComovingParticle| -> Result<bool, Error> {
                 let position =
                     std::array::from_fn(|i| p.position[i] + drift * p.canonical_momentum[i]);
-                p.position =
+                let position =
                     finite_vector(position, "block drift position")?.map(|x| wrap(x, length));
-                Ok(())
+                let changed = position.map(f64::to_bits) != p.position.map(f64::to_bits);
+                p.position = position;
+                Ok(changed)
             };
-            if mhd_parallel::team_size() > 1 {
-                self.particles.par_iter_mut().try_for_each(move_particle)?;
+            let changed = if mhd_parallel::team_size() > 1 {
+                self.particles
+                    .par_iter_mut()
+                    .map(move_particle)
+                    .try_reduce(|| false, |left, right| Ok(left || right))?
             } else {
-                self.particles.iter_mut().try_for_each(move_particle)?;
+                self.particles.iter_mut().try_fold(false, |changed, p| {
+                    move_particle(p).map(|moved| changed || moved)
+                })?
+            };
+            if changed {
+                self.short_range = None;
             }
         } else {
             let midpoint = (start + end) / 2.0;
@@ -153,12 +174,12 @@ impl BlockIntegrator<'_> {
         if active.is_empty() {
             return Ok(());
         }
-        let short = self
-            .mesh
-            .short_range(self.particles)?
-            .ok_or(Error::Invalid(
-                "block timestep without Gaussian-split gravity",
-            ))?;
+        if self.short_range.is_none() {
+            self.short_range = self.mesh.short_range(self.particles)?.map(Arc::new);
+        }
+        let short = self.short_range.as_deref().ok_or(Error::Invalid(
+            "block timestep without Gaussian-split gravity",
+        ))?;
         let scaled_gravity = self.background.gravitational_constant() * factor;
         let mut count = 0_u64;
         // Compute disjoint owner lists in parallel and apply impulses in

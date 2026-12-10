@@ -224,7 +224,7 @@ impl ParticleMesh {
     pub(crate) fn short_range(
         &self,
         particles: &[ComovingParticle],
-    ) -> Result<Option<ShortRange<'_>>, Error> {
+    ) -> Result<Option<ShortRange>, Error> {
         self.split
             .as_ref()
             .map(|split| ShortRange::new(split, self.box_length, particles))
@@ -238,9 +238,23 @@ impl ParticleMesh {
         long_range: &[Vec3],
     ) -> Result<Vec<Vec3>, Error> {
         let short = self.short_range(particles)?;
+        Self::complete_forces_with_index(
+            particles,
+            gravitational_constant,
+            long_range,
+            short.as_ref(),
+        )
+    }
+
+    pub(crate) fn complete_forces_with_index(
+        particles: &[ComovingParticle],
+        gravitational_constant: f64,
+        long_range: &[Vec3],
+        short: Option<&ShortRange>,
+    ) -> Result<Vec<Vec3>, Error> {
         mhd_parallel::map(particles.len(), |i| {
             let mut force = long_range[i];
-            if let Some(short) = &short {
+            if let Some(short) = short {
                 for (value, g) in
                     force
                         .iter_mut()
