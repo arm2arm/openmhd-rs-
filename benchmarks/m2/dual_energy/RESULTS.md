@@ -76,11 +76,35 @@ zero evaluated stages. Positivity, pressure minima, budgets, divergence,
 field accuracy and spectrum are all unevaluated. [First-attempt evidence](evidence/newton-attempt-v1.json)
 
 The owner approved one replacement per motion. Jobs **1564** (fixed) and
-**1565** (rigid-rest) use the identical solver archive, frozen arguments and
-resources. On 10 December at 15:16:21 UTC each trace contained the first
-accepted predictor and corrector steps. The solver is timed with Bash on the
-compute node. The estimated finish for both jobs is 17:16 UTC on 11 December.
-[Replacement input hashes and startup proof](evidence/newton-replacement-startup-v1.json)
+**1565** (rigid-rest) used the same solver archive, frozen arguments and
+resources. Both reached solver startup on December 10 at 15:16:21 UTC. The
+owner cancelled them at 20:51:07 UTC. The fixed trace ends with its step
+1322 corrector stage and lacks the corresponding DUAL line. The rigid trace
+contains every record through step 1329. Both were still positive in the
+last visible corrector stage. [Replacement input hashes and startup proof](evidence/newton-replacement-startup-v1.json)
+
+The accelerated reruns use pinned source `2dc71e9c`. Jobs **1570** and
+**1571** reached solver startup at 16 threads and were stopped when the
+32-thread calibration arrived. Jobs **1580** and **1581** reuse their
+verified executables at 32 threads, on `nnew001` and `nnew002`. The latter
+jobs both passed step 1330 and their complete archived trace comparisons.
+The fixed comparison includes 5,287 available records and the rigid-rest
+comparison includes 5,316. [Execution amendment](vortex_rerun_v2.json)
+
+The live comparisons explicitly flushed each line through step 1331. The
+wrapper then copied the remaining stream using a buffered output file. On
+Newton the file buffering follows the 4 MiB filesystem block size. At a
+read-only inspection after step 1331, both solver processes were active
+and had written more than 2.6 MB each to their output pipes, while the
+files still showed their flushed prefixes. The stream is published when
+the buffer fills or the wrapper closes the file. The runner now flushes
+each available block after the prefix check for future jobs.
+
+The endpoint reducer independently reproduced all twelve published
+field errors and the magnetic spectrum of the archived fixed vortex at
+the original tolerances, using the pinned Athena++ CT128 endpoint. This
+checks the reducer before applying it to the accelerated endpoints.
+[Historical C03 results](../c03/RESULTS.md)
 
 ## Reproduction
 
