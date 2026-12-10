@@ -5,7 +5,6 @@ import hashlib
 import json
 from datetime import datetime, timezone
 from pathlib import Path
-import shutil
 import sys
 
 
@@ -39,7 +38,12 @@ def guard(stream, trace, expected, receipts):
                 if next_row is not None:
                     raise ValueError('Reached step 1331 with an incomplete prefix')
                 receipt(receipts / 'passed-1330.json', matched=matched)
-                shutil.copyfileobj(stream, trace)
+                # Filesystem-sized buffers can hold the remaining stage
+                # records until the solver writes its endpoint. Publish each
+                # available block so observers can still track progress.
+                while chunk := stream.read1(65536):
+                    trace.write(chunk)
+                    trace.flush()
                 return
     if next_row is not None:
         receipt(receipts / 'difference.json', matched=matched, expected=next_row.decode('ascii'), actual='EOF')
