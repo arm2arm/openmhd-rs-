@@ -13,17 +13,56 @@ pub fn integrated_fluxes<'a>(
     predicted: Option<&BTreeMap<FaceKey3, [f64; 8]>>,
     dt: f64,
 ) -> BTreeMap<FaceKey3, [f64; 8]> {
-    keys.map(|&key| {
-        let initial = old.get(&key).copied().unwrap_or([0.; 8]);
-        let rate = match predicted {
+    let keys: Vec<_> = keys.collect();
+    let rows = integrated_rows(keys.iter().copied(), old, predicted, dt);
+    keys.into_iter().copied().zip(rows).collect()
+}
+
+/// [`integrated_fluxes`] as rows in the order of `keys`.
+pub fn integrated_rows<'a, const N: usize>(
+    keys: impl Iterator<Item = &'a FaceKey3>,
+    old: &BTreeMap<FaceKey3, [f64; N]>,
+    predicted: Option<&BTreeMap<FaceKey3, [f64; N]>>,
+    dt: f64,
+) -> Vec<[f64; N]> {
+    let mut old = Aligned::new(old);
+    let mut predicted = predicted.map(Aligned::new);
+    keys.map(|key| {
+        let initial = old.get(key).unwrap_or([0.; N]);
+        let rate = match predicted.as_mut() {
             None => initial,
-            Some(stage) => {
-                super::add(initial, stage.get(&key).copied().unwrap_or([0.; 8])).map(|x| 0.5 * x)
-            }
+            Some(stage) => super::add(initial, stage.get(key).unwrap_or([0.; N])).map(|x| 0.5 * x),
         };
-        (key, rate.map(|x| dt * x))
+        rate.map(|x| dt * x)
     })
     .collect()
+}
+
+/// Map lookups for a sequence of keys. Ascending keys advance one merged
+/// pass over the map; any other key falls back to an ordinary lookup.
+pub(super) struct Aligned<'a, K, V> {
+    map: &'a BTreeMap<K, V>,
+    entries: std::iter::Peekable<std::collections::btree_map::Iter<'a, K, V>>,
+    last: Option<&'a K>,
+}
+
+impl<'a, K: Ord, V: Copy> Aligned<'a, K, V> {
+    pub(super) fn new(map: &'a BTreeMap<K, V>) -> Self {
+        Self {
+            map,
+            entries: map.iter().peekable(),
+            last: None,
+        }
+    }
+
+    pub(super) fn get(&mut self, key: &'a K) -> Option<V> {
+        if self.last.is_some_and(|last| key <= last) {
+            return self.map.get(key).copied();
+        }
+        self.last = Some(key);
+        while self.entries.next_if(|&(k, _)| k < key).is_some() {}
+        self.entries.next_if(|&(k, _)| k == key).map(|(_, v)| *v)
+    }
 }
 
 /// Rates include face area, and are oriented outward from the canonical left owner.
