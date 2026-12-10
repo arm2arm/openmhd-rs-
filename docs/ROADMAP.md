@@ -244,6 +244,9 @@ The existing collisionless merger starts from two assembled galaxies in isolated
 
 ### C1 — Periodic dark-matter cosmology
 
+The [periodic collisionless reference](C1_PERIODIC_DARK_MATTER.md) supplies
+the comoving particle-mesh and Gaussian-split gravity foundation.
+
 - [ ] Evolve a small dark-matter-only box in an expanding ΛCDM universe. Specify the expansion history, scale-factor integration and comoving units. Read the same high-redshift particle initial conditions as a pinned GADGET-4 run, with explicit mass, position and velocity conventions.
 - [ ] Compute periodic gravitational forces from the density contrast. Check the uniform-density force, the force and linear growth of a single density mode, and convergence with timestep and force resolution.
 - [ ] Compare the matter power spectrum and halo mass function at matched redshifts using the same estimators and halo definition. Register tolerances and statistically resolved scales and mass bins before running. Archive the inputs, reference version, REANA outputs and measured differences. C1 passes when the analytic checks and matched-box comparisons meet those thresholds. [GitHub milestone](https://github.com/arm2arm/openmhd-rs-/milestone/1) · [Tracking issue #66](https://github.com/arm2arm/openmhd-rs-/issues/66)

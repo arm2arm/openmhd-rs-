@@ -1,0 +1,523 @@
+use crate::{
+    ComovingParticle, Error, Vec3, finite_vector, positive,
+    split::{GaussianSplit, ShortRange},
+    wrap,
+};
+use rayon::prelude::*;
+use rustfft::{Fft, FftPlanner, num_complex::Complex64};
+use std::{f64::consts::PI, sync::Arc};
+
+const FFT_TILE_COLUMNS: usize = 128;
+
+#[derive(Clone, Copy)]
+enum Assignment {
+    Cic,
+    Tsc,
+}
+
+/// A cubic periodic mesh with matched mass assignment and force gather.
+pub struct ParticleMesh {
+    side: usize,
+    cells: usize,
+    box_length: f64,
+    cell_width: f64,
+    wave_numbers: Vec<f64>,
+    forward: Arc<dyn Fft<f64>>,
+    inverse: Arc<dyn Fft<f64>>,
+    split: Option<GaussianSplit>,
+    assignment: Assignment,
+}
+
+impl ParticleMesh {
+    pub fn new(side: usize, box_length: f64) -> Result<Self, Error> {
+        if side < 3 {
+            return Err(Error::Invalid(
+                "mesh dimension with no resolved gradient modes",
+            ));
+        }
+        let cells = side.checked_pow(3).ok_or(Error::Allocation)?;
+        // Check the largest individual buffer before planning the transforms.
+        std::alloc::Layout::array::<Complex64>(cells).map_err(|_| Error::Allocation)?;
+        positive(box_length, "periodic comoving box length")?;
+        positive(box_length.powi(3), "comoving box volume")?;
+        let cell_width = positive(box_length / side as f64, "force cell width")?;
+        let fundamental = positive(2.0 * PI / box_length, "fundamental wavenumber")?;
+        positive(fundamental * fundamental, "squared fundamental wavenumber")?;
+        positive(
+            3.0 * (fundamental * (side / 2) as f64).powi(2),
+            "largest squared wavenumber",
+        )?;
+        let wave_numbers = (0..side)
+            .map(|index| {
+                let mode = if index <= side / 2 {
+                    index as f64
+                } else {
+                    -((side - index) as f64)
+                };
+                fundamental * mode
+            })
+            .collect();
+        let mut planner = FftPlanner::new();
+        Ok(Self {
+            side,
+            cells,
+            box_length,
+            cell_width,
+            wave_numbers,
+            forward: planner.plan_fft_forward(side),
+            inverse: planner.plan_fft_inverse(side),
+            split: None,
+            assignment: Assignment::Cic,
+        })
+    }
+
+    /// Use a Gaussian-filtered, CIC-compensated mesh with a periodic local
+    /// correction. Softening is a comoving Plummer-equivalent spline length.
+    pub fn gaussian_split(side: usize, box_length: f64, softening: f64) -> Result<Self, Error> {
+        Self::with_split(side, box_length, softening, Assignment::Cic)
+    }
+
+    /// Use the same Gaussian split with matched triangular-shaped-cloud weights.
+    pub fn gaussian_split_tsc(side: usize, box_length: f64, softening: f64) -> Result<Self, Error> {
+        Self::with_split(side, box_length, softening, Assignment::Tsc)
+    }
+
+    fn with_split(
+        side: usize,
+        box_length: f64,
+        softening: f64,
+        assignment: Assignment,
+    ) -> Result<Self, Error> {
+        let mut mesh = Self::new(side, box_length)?;
+        let power = match assignment {
+            Assignment::Cic => 4,
+            Assignment::Tsc => 6,
+        };
+        mesh.split = Some(GaussianSplit::new(
+            &mesh.wave_numbers,
+            mesh.cell_width,
+            box_length,
+            softening,
+            power,
+        )?);
+        mesh.assignment = assignment;
+        Ok(mesh)
+    }
+
+    pub fn box_length(&self) -> f64 {
+        self.box_length
+    }
+
+    pub fn cells_per_axis(&self) -> usize {
+        self.side
+    }
+
+    pub(crate) fn comoving_softening(&self) -> Option<f64> {
+        self.split.as_ref().map(|split| split.softening)
+    }
+
+    /// Evaluate -grad_x(a Φ) in input order. The zero Fourier mode is omitted.
+    pub fn forces(
+        &self,
+        particles: &[ComovingParticle],
+        gravitational_constant: f64,
+    ) -> Result<Vec<Vec3>, Error> {
+        match self.assignment {
+            Assignment::Cic => {
+                self.forces_with(particles, gravitational_constant, |x| self.stencil(x))
+            }
+            Assignment::Tsc => {
+                self.forces_with(particles, gravitational_constant, |x| self.tsc_stencil(x))
+            }
+        }
+    }
+
+    fn forces_with<const N: usize>(
+        &self,
+        particles: &[ComovingParticle],
+        gravitational_constant: f64,
+        stencil: impl Fn(Vec3) -> [(usize, f64); N] + Sync + Send,
+    ) -> Result<Vec<Vec3>, Error> {
+        let volume = self.box_length.powi(3);
+        let coefficient = positive(
+            4.0 * PI * gravitational_constant / volume,
+            "Fourier force scale",
+        )?;
+        let stencils = mhd_parallel::map(particles.len(), |i| stencil(particles[i].position()));
+        let zero = Complex64::new(0.0, 0.0);
+        let mut mass = allocate(self.cells, zero)?;
+        for (particle, stencil) in particles.iter().zip(&stencils) {
+            for &(index, weight) in stencil {
+                mass[index].re += particle.mass() * weight;
+            }
+        }
+        if mass.iter().any(|m| !m.re.is_finite()) {
+            return Err(Error::Nonrepresentable("deposited mesh mass"));
+        }
+
+        let scratch_len = self
+            .forward
+            .get_inplace_scratch_len()
+            .max(self.inverse.get_inplace_scratch_len());
+        let mut scratch = allocate(scratch_len, zero)?;
+        let mut line = allocate(self.side, zero)?;
+        let tile_cells = if mhd_parallel::team_size() > 1 && self.side >= 32 {
+            self.side * FFT_TILE_COLUMNS
+        } else {
+            0
+        };
+        let mut tile = allocate(tile_cells, zero)?;
+        transform(
+            self.side,
+            self.forward.as_ref(),
+            &mut mass,
+            &mut line,
+            &mut scratch,
+            &mut tile,
+        );
+        if mass.iter().any(|z| !z.re.is_finite() || !z.im.is_finite()) {
+            return Err(Error::Nonrepresentable("mesh mass spectrum"));
+        }
+        mass[0] = zero;
+        if let Some(split) = &self.split {
+            apply_filter(self.side, &split.filter, &mut mass);
+        }
+
+        let mut work = allocate(self.cells, zero)?;
+        let mut long_range = allocate(particles.len(), [0.0; 3])?;
+        for axis in 0..3 {
+            self.spectral_force(&mass, &mut work, axis, coefficient);
+            transform(
+                self.side,
+                self.inverse.as_ref(),
+                &mut work,
+                &mut line,
+                &mut scratch,
+                &mut tile,
+            );
+            // Gather while this inverse transform is still in the work buffer.
+            // Every particle component sees its stencil in the same order.
+            let gather = |(force, stencil): (&mut Vec3, &[(usize, f64); N])| {
+                for &(index, weight) in stencil {
+                    force[axis] += weight * work[index].re;
+                }
+            };
+            if mhd_parallel::team_size() > 1 {
+                long_range.par_iter_mut().zip(&stencils).for_each(gather);
+            } else {
+                long_range.iter_mut().zip(&stencils).for_each(gather);
+            }
+        }
+
+        let short = self
+            .split
+            .as_ref()
+            .map(|split| ShortRange::new(split, self.box_length, particles))
+            .transpose()?;
+        mhd_parallel::map(particles.len(), |i| {
+            let mut force = long_range[i];
+            if let Some(short) = &short {
+                for (value, g) in
+                    force
+                        .iter_mut()
+                        .zip(short.acceleration(i, particles, gravitational_constant))
+                {
+                    *value += g;
+                }
+            }
+            finite_vector(force, "particle-mesh force")
+        })
+        .into_iter()
+        .collect()
+    }
+
+    fn stencil(&self, position: Vec3) -> [(usize, f64); 8] {
+        let axes = position.map(|x| {
+            let u = wrap(x, self.box_length) / self.cell_width;
+            let base = u.floor();
+            let upper = u - base;
+            let index = base as usize % self.side;
+            ([index, (index + 1) % self.side], [1.0 - upper, upper])
+        });
+        std::array::from_fn(|corner| {
+            let (x, y, z) = (corner & 1, (corner >> 1) & 1, corner >> 2);
+            let index = axes[0].0[x] + self.side * (axes[1].0[y] + self.side * axes[2].0[z]);
+            let weight = axes[0].1[x] * axes[1].1[y] * axes[2].1[z];
+            (index, weight)
+        })
+    }
+
+    fn tsc_stencil(&self, position: Vec3) -> [(usize, f64); 27] {
+        let axes = position.map(|x| {
+            let scaled = wrap(x, self.box_length) / self.cell_width;
+            let center = scaled.round();
+            let d = scaled - center;
+            let node = center as usize % self.side;
+            let left = if node == 0 { self.side - 1 } else { node - 1 };
+            (
+                [left, node, (node + 1) % self.side],
+                [
+                    0.5 * (0.5 - d).powi(2),
+                    0.75 - d * d,
+                    0.5 * (0.5 + d).powi(2),
+                ],
+            )
+        });
+        std::array::from_fn(|point| {
+            let (x, y, z) = (point % 3, point / 3 % 3, point / 9);
+            let index = axes[0].0[x] + self.side * (axes[1].0[y] + self.side * axes[2].0[z]);
+            let weight = axes[0].1[x] * axes[1].1[y] * axes[2].1[z];
+            (index, weight)
+        })
+    }
+
+    fn spectral_force(&self, mass: &[Complex64], field: &mut [Complex64], axis: usize, scale: f64) {
+        let n = self.side;
+        let fill = |(row, (mass, field)): (usize, (&[Complex64], &mut [Complex64]))| {
+            let (y, z) = (row % n, row / n);
+            for (x, (mass, value)) in mass.iter().zip(field).enumerate() {
+                let index = [x, y, z];
+                let k = index.map(|i| self.wave_numbers[i]);
+                // The even-mesh Nyquist mode contributes to Poisson's
+                // denominator and has zero gradient along its own axis.
+                if k[axis] == 0.0 || (n % 2 == 0 && index[axis] == n / 2) {
+                    *value = Complex64::new(0.0, 0.0);
+                } else {
+                    let k2 = k.iter().map(|value| value * value).sum::<f64>();
+                    // The inverse FFT is unnormalized. Input mass per
+                    // node contributes the 1/L³ factor in scale.
+                    *value = Complex64::new(0.0, scale * (k[axis] / k2)) * *mass;
+                }
+            }
+        };
+        if mhd_parallel::team_size() > 1 {
+            mass.par_chunks_exact(n)
+                .zip(field.par_chunks_exact_mut(n))
+                .enumerate()
+                .for_each(fill);
+        } else {
+            mass.chunks_exact(n)
+                .zip(field.chunks_exact_mut(n))
+                .enumerate()
+                .for_each(fill);
+        }
+    }
+}
+
+fn apply_filter(n: usize, filter: &[f64], mass: &mut [Complex64]) {
+    let apply = |(row, line): (usize, &mut [Complex64])| {
+        let weight = filter[row % n] * filter[row / n];
+        for (value, w) in line.iter_mut().zip(filter) {
+            *value *= weight * w;
+        }
+    };
+    if mhd_parallel::team_size() > 1 {
+        mass.par_chunks_mut(n).enumerate().for_each(apply);
+    } else {
+        mass.chunks_mut(n).enumerate().for_each(apply);
+    }
+}
+
+fn allocate<T: Clone>(size: usize, value: T) -> Result<Vec<T>, Error> {
+    let mut buffer = Vec::new();
+    buffer
+        .try_reserve_exact(size)
+        .map_err(|_| Error::Allocation)?;
+    buffer.resize(size, value);
+    Ok(buffer)
+}
+
+fn transform(
+    n: usize,
+    fft: &dyn Fft<f64>,
+    grid: &mut [Complex64],
+    line: &mut [Complex64],
+    scratch: &mut [Complex64],
+    tile: &mut [Complex64],
+) {
+    if !tile.is_empty() {
+        transform_parallel(n, fft, grid, tile);
+        return;
+    }
+    // Consecutive x-lines can be transformed as a batch.
+    fft.process_with_scratch(grid, scratch);
+    for z in 0..n {
+        for x in 0..n {
+            transform_line(fft, grid, line, scratch, z * n * n + x, n);
+        }
+    }
+    for base in 0..n * n {
+        transform_line(fft, grid, line, scratch, base, n * n);
+    }
+}
+
+fn transform_parallel(
+    n: usize,
+    fft: &dyn Fft<f64>,
+    grid: &mut [Complex64],
+    tile: &mut [Complex64],
+) {
+    let plane_cells = n * n;
+    let scratch_len = fft.get_inplace_scratch_len();
+    let zero = Complex64::new(0.0, 0.0);
+    // Both horizontal transforms stay within the same disjoint z plane.
+    grid.par_chunks_mut(plane_cells).for_each_init(
+        || (vec![zero; n], vec![zero; scratch_len]),
+        |(line, scratch), plane| {
+            fft.process_with_scratch(plane, scratch);
+            for x in 0..n {
+                transform_line(fft, plane, line, scratch, x, n);
+            }
+        },
+    );
+
+    // Gather adjacent columns together so the strided z pass touches each
+    // plane in contiguous blocks. Only this bounded tile is transposed.
+    let tile_columns = tile.len() / n;
+    for start in (0..plane_cells).step_by(tile_columns) {
+        let end = (start + tile_columns).min(plane_cells);
+        let values = &mut tile[..(end - start) * n];
+        for (z, plane) in grid.chunks_exact(plane_cells).enumerate() {
+            for (line, value) in values.chunks_exact_mut(n).zip(&plane[start..end]) {
+                line[z] = *value;
+            }
+        }
+        values.par_chunks_mut(n * 8).for_each_init(
+            || vec![zero; scratch_len],
+            |scratch, lines| fft.process_with_scratch(lines, scratch),
+        );
+        for (z, plane) in grid.chunks_exact_mut(plane_cells).enumerate() {
+            for (line, value) in values.chunks_exact(n).zip(&mut plane[start..end]) {
+                *value = line[z];
+            }
+        }
+    }
+}
+
+fn transform_line(
+    fft: &dyn Fft<f64>,
+    grid: &mut [Complex64],
+    line: &mut [Complex64],
+    scratch: &mut [Complex64],
+    base: usize,
+    stride: usize,
+) {
+    for (i, slot) in line.iter_mut().enumerate() {
+        *slot = grid[base + i * stride];
+    }
+    fft.process_with_scratch(line, scratch);
+    for (i, value) in line.iter().enumerate() {
+        grid[base + i * stride] = *value;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn periodic_tsc_stencil_preserves_weight_and_first_moment() {
+        let mesh = ParticleMesh::new(8, 1.0).unwrap();
+        for point in [[1.0 / 64.0, 0.125, 0.5], [63.0 / 64.0, 0.9375, 0.015625]] {
+            let stencil = mesh.tsc_stencil(point);
+            assert_eq!(
+                stencil,
+                mesh.tsc_stencil([point[0] + 1.0, point[1] - 1.0, point[2] + 2.0])
+            );
+            let mut weight = 0.0;
+            let mut moment = [0.0; 3];
+            for (index, w) in stencil {
+                assert!(w >= 0.0);
+                weight += w;
+                let coordinate = [
+                    index % mesh.side,
+                    index / mesh.side % mesh.side,
+                    index / (mesh.side * mesh.side),
+                ];
+                for (value, (node, x)) in moment.iter_mut().zip(coordinate.into_iter().zip(point)) {
+                    let delta = node as f64 * mesh.cell_width - x;
+                    *value += w * (delta - delta.round());
+                }
+            }
+            assert!((weight - 1.0).abs() <= 2e-15);
+            assert!(moment.into_iter().all(|value| value.abs() < 2e-16));
+        }
+    }
+
+    #[test]
+    fn odd_mesh_transform_round_trips_three_axes() {
+        let mesh = ParticleMesh::new(5, 1.0).unwrap();
+        let signal: Vec<_> = (0..mesh.cells)
+            .map(|i| Complex64::new((i as f64).sin(), (i as f64 / 3.0).cos()))
+            .collect();
+        let mut work = signal.clone();
+        let mut line = vec![Complex64::default(); mesh.side];
+        let scratch_len = mesh
+            .forward
+            .get_inplace_scratch_len()
+            .max(mesh.inverse.get_inplace_scratch_len());
+        let mut scratch = vec![Complex64::default(); scratch_len];
+        transform(
+            mesh.side,
+            mesh.forward.as_ref(),
+            &mut work,
+            &mut line,
+            &mut scratch,
+            &mut [],
+        );
+        transform(
+            mesh.side,
+            mesh.inverse.as_ref(),
+            &mut work,
+            &mut line,
+            &mut scratch,
+            &mut [],
+        );
+        for (reference, measured) in signal.into_iter().zip(work) {
+            assert!((reference - measured / mesh.cells as f64).norm() < 3e-15);
+        }
+    }
+
+    #[test]
+    fn parallel_fft_preserves_every_serial_coefficient() {
+        for n in [32, 33] {
+            let mesh = ParticleMesh::new(n, 1.0).unwrap();
+            let signal: Vec<_> = (0..mesh.cells)
+                .map(|i| Complex64::new((i % 131) as f64 / 128.0, (i % 23) as f64 / 16.0))
+                .collect();
+            for fft in [&mesh.forward, &mesh.inverse] {
+                let zero = Complex64::new(0.0, 0.0);
+                let mut serial = signal.clone();
+                let mut parallel = signal.clone();
+                let mut line = vec![zero; n];
+                let mut scratch = vec![zero; fft.get_inplace_scratch_len()];
+                transform(
+                    n,
+                    fft.as_ref(),
+                    &mut serial,
+                    &mut line,
+                    &mut scratch,
+                    &mut [],
+                );
+                mhd_parallel::with_threads(2, || {
+                    let mut tile = vec![zero; n * FFT_TILE_COLUMNS];
+                    transform(
+                        n,
+                        fft.as_ref(),
+                        &mut parallel,
+                        &mut line,
+                        &mut scratch,
+                        &mut tile,
+                    );
+                })
+                .unwrap();
+                for (a, b) in serial.into_iter().zip(parallel) {
+                    assert_eq!(
+                        [a.re.to_bits(), a.im.to_bits()],
+                        [b.re.to_bits(), b.im.to_bits()]
+                    );
+                }
+            }
+        }
+    }
+}
