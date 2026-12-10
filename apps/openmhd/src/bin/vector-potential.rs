@@ -4,6 +4,7 @@ use mhd_vector_pot::benchmarks::{
     alfven_initial, brio_initial, loop_amplitude, loop_initial, vortex_initial,
 };
 use mhd_vector_pot::diagnostics::{Diagnostics, Divergence, Norms};
+use mhd_vector_pot::dual_energy::DualEnergy;
 use mhd_vector_pot::general::{Config, Initial, Motion, Profile, Simulation, StepControl};
 use mhd_vector_pot::operators::PotentialLimiter;
 use moving_mesh::Mesh;
@@ -273,6 +274,112 @@ fn polygons(mesh: &Mesh) -> Result<String, String> {
     }
     Ok(csv)
 }
+const DUAL_STAGE_HEADER: &str = "step,time,stage,entropy_cells,shocked_cells,pre_shock_cells,entropy_shocked_cells,entropy_pre_shock_cells,cold_cells,invalid_entropy,shock_faces,injected,injected_total";
+const DUAL_CELL_HEADER: &str = "step,time,stage,id,x,y,shocked,pre_shock";
+
+/// Accepted-step counts of the dual-energy switch (both Heun closures).
+#[derive(Default)]
+struct DualReport {
+    closures: usize,
+    entropy: usize,
+    shocked: usize,
+    pre_shock: usize,
+    entropy_shocked: usize,
+    entropy_pre_shock: usize,
+    cold: usize,
+    invalid: usize,
+    first_entropy_time: Option<f64>,
+}
+
+impl DualReport {
+    fn record(
+        &mut self,
+        sim: &Simulation,
+        stages: &mut impl std::io::Write,
+        cells: &mut impl std::io::Write,
+    ) -> Result<(), String> {
+        let last = sim
+            .dual_last_step()
+            .ok_or("dual-energy observer without a recorded step")?;
+        let step = sim.counters().steps;
+        let time = sim.time();
+        let mesh = &sim.state().mesh;
+        for (k, stage) in last.iter().enumerate() {
+            let count = |flags: &[bool]| flags.iter().filter(|&&x| x).count();
+            let both = |flags: &[bool]| {
+                stage
+                    .entropy_branch
+                    .iter()
+                    .zip(flags)
+                    .filter(|(e, f)| **e && **f)
+                    .count()
+            };
+            let entropy = count(&stage.entropy_branch);
+            let row = [
+                entropy,
+                count(&stage.shocked),
+                count(&stage.pre_shock),
+                both(&stage.shocked),
+                both(&stage.pre_shock),
+                count(&stage.cold),
+                stage.invalid_entropy,
+                stage.shock_faces,
+            ];
+            self.closures += 1;
+            self.entropy += row[0];
+            self.shocked += row[1];
+            self.pre_shock += row[2];
+            self.entropy_shocked += row[3];
+            self.entropy_pre_shock += row[4];
+            self.cold += row[5];
+            self.invalid += row[6];
+            if entropy > 0 && self.first_entropy_time.is_none() {
+                self.first_entropy_time = Some(time);
+            }
+            write!(stages, "{step},{time:.17e},{k}").map_err(|e| e.to_string())?;
+            for value in row {
+                write!(stages, ",{value}").map_err(|e| e.to_string())?;
+            }
+            writeln!(
+                stages,
+                ",{:.17e},{:.17e}",
+                stage.injected,
+                sim.injected_energy()
+            )
+            .map_err(|e| e.to_string())?;
+            for (i, _) in stage.entropy_branch.iter().enumerate().filter(|(_, e)| **e) {
+                let c = &mesh.cells[i].centroid;
+                writeln!(
+                    cells,
+                    "{step},{time:.17e},{k},{i},{:.17e},{:.17e},{},{}",
+                    c[0].rem_euclid(mesh.lengths[0]),
+                    c[1].rem_euclid(mesh.lengths[1]),
+                    u8::from(stage.shocked[i]),
+                    u8::from(stage.pre_shock[i]),
+                )
+                .map_err(|e| e.to_string())?;
+            }
+        }
+        Ok(())
+    }
+
+    fn json(&self) -> String {
+        format!(
+            "\"closures\":{},\"entropy_cell_closures\":{},\"shocked_cell_closures\":{},\"pre_shock_cell_closures\":{},\"entropy_shocked_cell_closures\":{},\"entropy_pre_shock_cell_closures\":{},\"cold_cell_closures\":{},\"invalid_entropy_closures\":{},\"first_entropy_time\":{}",
+            self.closures,
+            self.entropy,
+            self.shocked,
+            self.pre_shock,
+            self.entropy_shocked,
+            self.entropy_pre_shock,
+            self.cold,
+            self.invalid,
+            self.first_entropy_time
+                .map_or("null".into(), |t| format!("{t:.17e}")),
+        )
+    }
+}
+
 fn run() -> Result<(), String> {
     // Restart options are separate from the physical configuration, which a
     // resumed run restores from its checkpoint (ported from arm2arm/M0).
@@ -316,6 +423,7 @@ fn run() -> Result<(), String> {
     let mut diagnostic_trace = false;
     let mut snapshot_stride: Option<std::num::NonZeroUsize> = None;
     let mut rate_trace = false;
+    let mut dual_energy = false;
     let output = options.output.clone().unwrap_or_else(|| {
         options
             .resume
@@ -358,6 +466,9 @@ fn run() -> Result<(), String> {
                 "arm2arm/M0 (2026-11-05) explicit experiments: --profile bulk-frame-hll-v1|bulk-frame-hll-quadratic-v1|bulk-frame-hll-consistent-v1|bulk-frame-hll-matched-v1|bulk-frame-hll-compact-v1|bulk-frame-hll-projected-v1 and --case brio|vortex (the same setups as brio-wu|orszag-tang, with --ny defaulting to N). These names add polygons.csv and the quadratic_condition, nx, ny, lengths and signal-travel summary fields. --nx is --n. --mesh-cache FILE stores or reuses the exact initial lattice mesh; --mesh-only stops after writing it."
             );
             println!(
+                "--dual-energy-v1 opts into the dual-energy-entropy-v1 switch (docs/DUAL_ENERGY.md): Heun profiles, fresh serial runs only; adds dual_energy.csv, dual_energy_cells.csv and the summary dual_energy block. Without it every output is unchanged."
+            );
+            println!(
                 "Restart: --checkpoint-steps N [--restart-out FILE] writes full accepted-step state (default DIR/restart.chk).\n  --resume FILE [--output DIR] resumes the saved configuration and target schedule.\n  --stop-after-steps N saves and stops cleanly at accepted step N (requires checkpointing).\n  --checkpoint T remains an analysis CSV time; it is not a restart file.\n  Restart covers paper-global-v2, bulk-frame-v1 and the arm2arm/M0 profiles with default options; other configurations are refused."
             );
             return Ok(());
@@ -384,6 +495,10 @@ fn run() -> Result<(), String> {
         }
         if arg == "--trace-frozen-rates" {
             rate_trace = true;
+            continue;
+        }
+        if arg == "--dual-energy-v1" {
+            dual_energy = true;
             continue;
         }
         let value = args
@@ -530,6 +645,11 @@ fn run() -> Result<(), String> {
     {
         return Err("restart options do not support --trace-energy, --trace-diagnostics, --trace-frozen-rates or --snapshot-stride".into());
     }
+    if restartable && dual_energy {
+        return Err(
+            "--dual-energy-v1 states have no checkpoint format; run without restart options".into(),
+        );
+    }
     moving_mesh::parallel::with_threads(threads, || {
         let started = std::time::Instant::now();
         let default_ny = if case == "brio-wu" { 4 } else { n };
@@ -667,8 +787,14 @@ fn run() -> Result<(), String> {
                 }
                 q
             })?;
+            let sim = if dual_energy {
+                sim.with_dual_energy(DualEnergy::V1)?
+            } else {
+                sim
+            };
             (sim, mesh_seconds, initialized.elapsed().as_secs_f64())
         };
+        let mut dual_report = DualReport::default();
         let initial_active_cells = limiter_active_cells(&sim)?;
         let mut evolution_seconds = 0.;
         fs::create_dir_all(&output).map_err(|e| e.to_string())?;
@@ -846,12 +972,34 @@ fn run() -> Result<(), String> {
             checkpoints.push(time);
             checkpoints.sort_by(f64::total_cmp);
             checkpoints.dedup();
+            let mut dual_streams = if dual_energy {
+                use std::io::Write;
+                let mut stages = std::io::BufWriter::new(
+                    fs::File::create(output.join("dual_energy.csv")).map_err(|e| e.to_string())?,
+                );
+                let mut cells = std::io::BufWriter::new(
+                    fs::File::create(output.join("dual_energy_cells.csv"))
+                        .map_err(|e| e.to_string())?,
+                );
+                writeln!(stages, "{DUAL_STAGE_HEADER}").map_err(|e| e.to_string())?;
+                writeln!(cells, "{DUAL_CELL_HEADER}").map_err(|e| e.to_string())?;
+                Some((stages, cells))
+            } else {
+                None
+            };
             let mut history = vec![format!("{{\"time\":0,\"diagnostics\":{initial}}}")];
             let mut failure = None;
             for target in checkpoints {
                 let advanced = std::time::Instant::now();
-                failure = if trace.is_some() || step_trace.is_some() || snapshot_stride.is_some() {
+                failure = if trace.is_some()
+                    || step_trace.is_some()
+                    || snapshot_stride.is_some()
+                    || dual_streams.is_some()
+                {
                     sim.advance_to_observed(target, |s| {
+                        if let Some((stages, cells)) = &mut dual_streams {
+                            dual_report.record(s, stages, cells)?;
+                        }
                         if let Some(stream) = &mut trace {
                             trace_energy(s, stream)?;
                         }
@@ -903,6 +1051,11 @@ fn run() -> Result<(), String> {
             if let Some(stream) = &mut step_trace {
                 use std::io::Write;
                 stream.flush().map_err(|e| e.to_string())?;
+            }
+            if let Some((stages, cells)) = &mut dual_streams {
+                use std::io::Write;
+                stages.flush().map_err(|e| e.to_string())?;
+                cells.flush().map_err(|e| e.to_string())?;
             }
             fs::write(
                 output.join("history.json"),
@@ -1043,6 +1196,27 @@ fn run() -> Result<(), String> {
                 &format!(
                     "{{\n\"ny\":{ny},\"jitter_mode\":\"{}\",\n",
                     if column_jitter { "columns" } else { "planar" }
+                ),
+                1,
+            )
+        } else {
+            summary
+        };
+        // Recorded only with the opt-in switch; default bytes are unchanged.
+        let summary = if let Some(params) = sim.dual_energy() {
+            let d = sim.diagnostics()?;
+            // The energy budget after the recorded entropy-reset injection.
+            let corrected = d.normalized_budget[4] - sim.injected_energy() / d.budget_scales[4];
+            summary.replacen(
+                "{\n",
+                &format!(
+                    "{{\n\"dual_energy\":{{\"name\":\"{}\",\"cold_fraction\":{},\"shock_mach\":{},\"injected_energy\":{:.17e},\"corrected_energy_budget\":{:.17e},{}}},\n",
+                    DualEnergy::NAME,
+                    params.cold_fraction,
+                    params.shock_mach,
+                    sim.injected_energy(),
+                    corrected,
+                    dual_report.json(),
                 ),
                 1,
             )

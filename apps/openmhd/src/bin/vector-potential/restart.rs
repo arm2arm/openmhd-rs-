@@ -59,6 +59,7 @@ impl Options {
                         | "--trace-energy"
                         | "--trace-diagnostics"
                         | "--trace-frozen-rates"
+                        | "--dual-energy-v1"
                 );
                 out.physical.push(arg.clone());
                 if !flag {

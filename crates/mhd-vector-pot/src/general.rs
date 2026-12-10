@@ -298,6 +298,46 @@ pub struct Simulation {
     pub(crate) initial_mean: Vec3,
     // Curl closure of `state`, already computed when its step was accepted.
     closure: Option<Closure>,
+    /// Opt-in dual-energy closure (`docs/DUAL_ENERGY.md`); `None` by default.
+    pub(crate) dual: Option<DualState2>,
+}
+
+/// Accepted entropy of the opt-in dual-energy closure.
+#[derive(Clone, Debug)]
+pub(crate) struct DualState2 {
+    params: crate::dual_energy::DualEnergy,
+    /// Cell-integrated ∫ρA dV.
+    entropy: Vec<f64>,
+    /// Total energy added by entropy-branch resets in accepted steps.
+    injected: f64,
+    /// The predictor and final closures of the last accepted step.
+    last: Option<[DualStage2; 2]>,
+}
+
+/// What the dual-energy switch did at one closure of an accepted step.
+#[derive(Clone, Debug, Default)]
+pub struct DualStage2 {
+    /// Pressure from the entropy (true) or from the total energy.
+    pub entropy_branch: Vec<bool>,
+    /// Post-shock side of a detected shock face in the rates of this stage.
+    pub shocked: Vec<bool>,
+    /// Pre-shock side of a detected shock face (reported only).
+    pub pre_shock: Vec<bool>,
+    pub cold: Vec<bool>,
+    pub invalid_entropy: usize,
+    pub shock_faces: usize,
+    /// Total energy added by the resets of this closure.
+    pub injected: f64,
+}
+
+/// Entropy rate and shock flags of one stage evaluation.
+#[derive(Clone, Debug)]
+struct DualRate2 {
+    /// d/dt ∫ρA dV from the mass fluxes and upwind face values of A.
+    rate: Vec<f64>,
+    shocked: Vec<bool>,
+    pre_shock: Vec<bool>,
+    shock_faces: usize,
 }
 /// Stencils are immutable and shared: a rigid translation leaves them unchanged,
 /// so a translated geometry reuses them instead of copying every sample.
@@ -388,6 +428,7 @@ struct FluidRate {
     fallbacks: usize,
     volume_rate: Vec<f64>,
     max_signal_x: f64,
+    dual: Option<DualRate2>,
 }
 struct Prepared {
     geometry: Arc<Geometry>,
@@ -425,6 +466,8 @@ impl From<String> for StageError {
 }
 struct Accepted {
     state: State,
+    /// Entropy, injection and the two closure reports of a dual-energy step.
+    dual: Option<(Vec<f64>, [DualStage2; 2])>,
     closure: Closure,
     geometry: Arc<Geometry>,
     fallbacks: usize,
@@ -453,6 +496,9 @@ fn rejection_margin(bound_over_step: f64) -> &'static str {
 }
 /// First trial step of the controller. A fraction of one multiplies exactly,
 /// so the default is the historical `bound.min(cap).min(remaining)`.
+fn eos_for_dual(gamma: f64) -> Result<IdealGas, TrialError> {
+    IdealGas::new(gamma).map_err(TrialError::State)
+}
 fn first_trial(bound: f64, fraction: f64, cap: f64, remaining: f64) -> f64 {
     (fraction * bound).min(cap).min(remaining)
 }
@@ -484,6 +530,7 @@ fn signal_x(eos: IdealGas, q: Primitive, frame: f64) -> Result<f64, String> {
     }
     Ok(speed)
 }
+#[allow(clippy::too_many_arguments)]
 fn fluid_rate(
     physics: (
         IdealGas,
@@ -498,6 +545,7 @@ fn fluid_rate(
     cell_paths: &[Vec2],
     dt: f64,
     attempted_fallbacks: &mut usize,
+    dual_energy: Option<crate::dual_energy::DualEnergy>,
 ) -> Result<FluidRate, String> {
     let _timer = timing::scope("fluid/rate");
     let (eos, completion, track_signal, solver, distribution) = physics;
@@ -598,6 +646,77 @@ fn fluid_rate(
     {
         return Err("fluid rate overflow".into());
     }
+    // Dual energy: a separate pass over the same face traces. The entropy flux
+    // is the mass flux times A = P/ρ^γ of the upwind trace; the detector uses
+    // the two cell states. The pass leaves every other rate unchanged.
+    let dual = dual_energy
+        .map(|params| -> Result<DualRate2, String> {
+            if distribution.is_some() {
+                return Err("dual energy is serial only".into());
+            }
+            let gamma = eos.gamma();
+            let entropy_flux = |f: usize| -> Result<_, String> {
+                let face = &mesh.faces[f];
+                let trace = |i| -> Result<f64, String> {
+                    let d = mesh.displacement(face, i);
+                    let q = predict(
+                        eos,
+                        old[i],
+                        grad[i],
+                        [cell_paths[i][0] + d[0], cell_paths[i][1] + d[1]],
+                        dt,
+                    )?;
+                    Ok(q.pressure / q.density.powf(gamma))
+                };
+                let mass = fluxes[f].fluid[0];
+                let upwind = if mass >= 0. {
+                    trace(face.left)?
+                } else {
+                    trace(face.right)?
+                };
+                let cell = |q: Primitive| crate::dual_energy::ShockState {
+                    density: q.density,
+                    velocity: q.velocity,
+                    pressure: q.pressure,
+                };
+                let side = crate::dual_energy::shock_side(
+                    gamma,
+                    params.shock_mach,
+                    cell(old[face.left]),
+                    cell(old[face.right]),
+                    [face.normal[0], face.normal[1], 0.],
+                );
+                Ok((face.area * mass * upwind, side))
+            };
+            let n = mesh.cells.len();
+            let mut rate = DualRate2 {
+                rate: vec![0.; n],
+                shocked: vec![false; n],
+                pre_shock: vec![false; n],
+                shock_faces: 0,
+            };
+            let computed = moving_mesh::parallel::map(mesh.faces.len(), entropy_flux);
+            for (face, result) in mesh.faces.iter().zip(computed) {
+                let (flux, side) = result?;
+                rate.rate[face.left] -= flux;
+                rate.rate[face.right] += flux;
+                if let Some(right_high) = side {
+                    let (high, low) = if right_high {
+                        (face.right, face.left)
+                    } else {
+                        (face.left, face.right)
+                    };
+                    rate.shocked[high] = true;
+                    rate.pre_shock[low] = true;
+                    rate.shock_faces += 1;
+                }
+            }
+            if !rate.rate.iter().all(|x| x.is_finite()) {
+                return Err("entropy rate overflow".into());
+            }
+            Ok(rate)
+        })
+        .transpose()?;
     Ok(FluidRate {
         q,
         fluxes,
@@ -605,6 +724,7 @@ fn fluid_rate(
         fallbacks,
         volume_rate,
         max_signal_x,
+        dual,
     })
 }
 
@@ -952,9 +1072,136 @@ impl Simulation {
             budget_scales,
             initial_mean,
             closure: None,
+            dual: None,
         };
         result.generator_velocities(&primitive)?;
         Ok(result)
+    }
+
+    /// Enable the opt-in dual-energy closure on a Heun profile
+    /// (`docs/DUAL_ENERGY.md`). The entropy ∫ρA dV starts from the pressure of
+    /// every cell. Serial runs only; it has no checkpoint format.
+    pub fn with_dual_energy(
+        mut self,
+        params: crate::dual_energy::DualEnergy,
+    ) -> Result<Self, String> {
+        params.validate()?;
+        if !self.config.profile.is_heun() {
+            return Err("dual energy requires a Heun profile".into());
+        }
+        if !matches!(self.config.motion, Motion::Fixed | Motion::Rigid(_)) {
+            return Err("dual energy requires fixed or rigid generator motion".into());
+        }
+        if self.dual.is_some() {
+            return Err("dual energy is already enabled".into());
+        }
+        let gamma = self.config.gamma;
+        let entropy: Vec<f64> = self
+            .primitives()?
+            .iter()
+            .zip(&self.state.mesh.cells)
+            .map(|(q, c)| {
+                c.volume * crate::dual_energy::entropy_density(gamma, q.density, q.pressure)
+            })
+            .collect();
+        if !entropy.iter().all(|s| s.is_finite() && *s > 0.) {
+            return Err("initial entropy must be finite and positive".into());
+        }
+        self.dual = Some(DualState2 {
+            params,
+            entropy,
+            injected: 0.,
+            last: None,
+        });
+        Ok(self)
+    }
+
+    /// The dual-energy parameters, when the closure is enabled.
+    pub fn dual_energy(&self) -> Option<crate::dual_energy::DualEnergy> {
+        self.dual.as_ref().map(|d| d.params)
+    }
+
+    /// Accepted cell-integrated entropy ∫ρA dV, when the closure is enabled.
+    pub fn entropy(&self) -> Option<&[f64]> {
+        self.dual.as_ref().map(|d| d.entropy.as_slice())
+    }
+
+    /// Total energy added by entropy-branch resets in the accepted steps.
+    pub fn injected_energy(&self) -> f64 {
+        self.dual.as_ref().map_or(0., |d| d.injected)
+    }
+
+    /// The predictor and final closures of the last accepted dual-energy step.
+    pub fn dual_last_step(&self) -> Option<&[DualStage2; 2]> {
+        self.dual.as_ref().and_then(|d| d.last.as_ref())
+    }
+
+    /// Apply the switch to every cell of a closed stage. `rates` are the
+    /// stage evaluations whose fluxes produced `state`; their shock flags are
+    /// combined. Entropy-branch cells get E = e_S + K + M.
+    fn dual_closure(
+        &self,
+        params: crate::dual_energy::DualEnergy,
+        state: &mut State,
+        entropy: &mut [f64],
+        magnetic: &[Vec3],
+        frame: &[Vec2],
+        rates: &[&DualRate2],
+    ) -> Result<DualStage2, String> {
+        use crate::dual_energy::{Branch, select};
+        let n = state.conserved.len();
+        let mut report = DualStage2 {
+            shock_faces: rates.iter().map(|r| r.shock_faces).sum(),
+            ..DualStage2::default()
+        };
+        for i in 0..n {
+            let volume = state.mesh.cells[i].volume;
+            let shocked = rates.iter().any(|r| r.shocked[i]);
+            let choice = select(
+                params,
+                self.config.gamma,
+                state.conserved[i].map(|x| x / volume),
+                magnetic[i],
+                entropy[i] / volume,
+                [frame[i][0], frame[i][1], 0.],
+                shocked,
+            );
+            if choice.branch == Branch::Entropy {
+                let before = state.conserved[i][4];
+                state.conserved[i][4] = choice.energy * volume;
+                report.injected += state.conserved[i][4] - before;
+            }
+            entropy[i] = choice.entropy * volume;
+            report.entropy_branch.push(choice.branch == Branch::Entropy);
+            report.shocked.push(shocked);
+            report.pre_shock.push(rates.iter().any(|r| r.pre_shock[i]));
+            report.cold.push(choice.cold);
+            report.invalid_entropy += usize::from(choice.invalid_entropy);
+        }
+        if !report.injected.is_finite() || !entropy.iter().all(|s| s.is_finite()) {
+            return Err("nonfinite dual-energy closure".into());
+        }
+        Ok(report)
+    }
+
+    /// The magnetic fit of a stage state, as the stage evaluation computes it.
+    fn stage_fit(&self, state: &State, geometry: &Geometry) -> Result<MagneticFit, String> {
+        match geometry.jet_fit(
+            self.config.profile,
+            (&state.potential, &state.phi),
+            self.config.mean_magnetic,
+            self.config.limited,
+        ) {
+            Some(fit) => fit,
+            None => MagneticFit::with_valid_mesh(
+                &geometry.mesh,
+                geometry.magnetic_stencil(),
+                &state.potential,
+                &state.phi,
+                self.config.mean_magnetic,
+                self.config.effective_potential_limiter(),
+            ),
+        }
     }
     pub fn state(&self) -> &State {
         &self.state
@@ -1136,22 +1383,7 @@ impl Simulation {
         let Closure { fit, primitive } = match closure {
             Some(closure) => closure,
             None => {
-                let fit = match geometry.jet_fit(
-                    self.config.profile,
-                    (&state.potential, &state.phi),
-                    self.config.mean_magnetic,
-                    self.config.limited,
-                ) {
-                    Some(fit) => fit?,
-                    None => MagneticFit::with_valid_mesh(
-                        &geometry.mesh,
-                        geometry.magnetic_stencil(),
-                        &state.potential,
-                        &state.phi,
-                        self.config.mean_magnetic,
-                        self.config.effective_potential_limiter(),
-                    )?,
-                };
+                let fit = self.stage_fit(state, &geometry)?;
                 let primitive = recover(eos, state, &fit)?;
                 Closure { fit, primitive }
             }
@@ -1209,6 +1441,7 @@ impl Simulation {
             &vec![[0.; 2]; primitive.len()],
             0.,
             attempted,
+            self.dual.as_ref().map(|d| d.params),
         )?;
         let sound: Vec<_> = primitive.iter().map(|&q| sound(eos, q)).collect();
         let bound = || {
@@ -1374,6 +1607,7 @@ impl Simulation {
             &paths,
             dt,
             attempted,
+            None,
         )?;
         let rate = self.config.profile.potential_rate(PotentialStage {
             mesh: &geometry.mesh,
@@ -1529,6 +1763,7 @@ impl Simulation {
             (0., 0.)
         };
         Ok(Accepted {
+            dual: None,
             state: next,
             closure: Closure {
                 fit: final_fit,
@@ -1580,13 +1815,48 @@ impl Simulation {
         };
         // Closure uses Q*/V and curl(A*), including refreshed limiting and auxiliary
         // samples. No continuum primitive predictor or frozen cleaning source.
-        let star = match self.prepare_state(&next, &geometry, attempted, Some(dt), None, ranks) {
-            Ok(star) => star,
-            Err(StageError::Cfl) => return Err(TrialError::Cfl),
-            Err(StageError::State(e)) => {
-                return Err(TrialError::State(format!("Heun predictor: {e}")));
+        // Dual energy closes Y* here, after the switch, with the same fit.
+        let mut dual_stages = None;
+        let star_closure = match &self.dual {
+            None => None,
+            Some(accepted) => {
+                let rates = old
+                    .fluid
+                    .dual
+                    .as_ref()
+                    .ok_or_else(|| TrialError::State("dual-energy rates are missing".into()))?;
+                let mut entropy: Vec<f64> = accepted
+                    .entropy
+                    .iter()
+                    .zip(&rates.rate)
+                    .map(|(s, r)| s + dt * r)
+                    .collect();
+                let predictor = |e: String| TrialError::State(format!("Heun predictor: {e}"));
+                let fit = self.stage_fit(&next, &geometry).map_err(predictor)?;
+                let report = self
+                    .dual_closure(
+                        accepted.params,
+                        &mut next,
+                        &mut entropy,
+                        &fit.magnetic,
+                        &old.generator_velocity,
+                        &[rates],
+                    )
+                    .map_err(predictor)?;
+                let primitive =
+                    recover(eos_for_dual(self.config.gamma)?, &next, &fit).map_err(predictor)?;
+                dual_stages = Some((entropy, report));
+                Some(Closure { fit, primitive })
             }
         };
+        let star =
+            match self.prepare_state(&next, &geometry, attempted, Some(dt), star_closure, ranks) {
+                Ok(star) => star,
+                Err(StageError::Cfl) => return Err(TrialError::Cfl),
+                Err(StageError::State(e)) => {
+                    return Err(TrialError::State(format!("Heun predictor: {e}")));
+                }
+            };
         // Already decided inside the evaluation; kept as the stated condition.
         if dt > star.bound * (1. + 1e-12) {
             return Err(TrialError::Cfl);
@@ -1632,6 +1902,32 @@ impl Simulation {
             self.config.effective_potential_limiter(),
         )?;
         let eos = IdealGas::new(self.config.gamma)?;
+        let dual = match (&self.dual, dual_stages) {
+            (Some(accepted), Some((_, predictor))) => {
+                let missing = || TrialError::State("dual-energy rates are missing".into());
+                let initial = old.fluid.dual.as_ref().ok_or_else(missing)?;
+                let staged = star.fluid.dual.as_ref().ok_or_else(missing)?;
+                let mut entropy: Vec<f64> = accepted
+                    .entropy
+                    .iter()
+                    .enumerate()
+                    .map(|(i, s)| s + 0.5 * dt * (initial.rate[i] + staged.rate[i]))
+                    .collect();
+                let report = self
+                    .dual_closure(
+                        accepted.params,
+                        &mut next,
+                        &mut entropy,
+                        &fit.magnetic,
+                        &old.generator_velocity,
+                        &[initial, staged],
+                    )
+                    .map_err(|e| TrialError::State(format!("Heun final: {e}")))?;
+                Some((entropy, [predictor, report]))
+            }
+            (None, None) => None,
+            _ => return Err(TrialError::State("dual-energy stage mismatch".into())),
+        };
         let closed =
             recover(eos, &next, &fit).map_err(|e| TrialError::State(format!("Heun final: {e}")))?;
         let sound_bound: Vec<_> = closed
@@ -1685,6 +1981,7 @@ impl Simulation {
         };
         Ok(Accepted {
             state: next,
+            dual,
             closure: Closure {
                 fit,
                 primitive: closed,
@@ -1722,6 +2019,9 @@ impl Simulation {
     /// Advance the existing solver with spatially owned finite-volume faces and
     /// projected-rate rows. Checkpoint bytes include the mesh, state, clock and configuration.
     pub fn advance_on(&mut self, target: f64, exchange: &dyn Exchange) -> Result<(), String> {
+        if self.dual.is_some() {
+            return Err("dual energy is serial only".into());
+        }
         let state = self.parallel_checkpoint_bytes(&target.to_bits().to_le_bytes())?;
         exchange.agree_bytes(&mhd_io::digest(&[&state]))?;
         self.advance_impl(target, |_| Ok(StepControl::Continue), Some(exchange))?;
@@ -1806,6 +2106,11 @@ impl Simulation {
             self.counters.max_signal_x = self.counters.max_signal_x.max(next.jet_signal.0);
             self.counters.max_face_signal = self.counters.max_face_signal.max(next.jet_signal.1);
             self.counters.integrated_signal_travel += dt * next.jet_signal.0.max(next.jet_signal.1);
+            if let (Some(accepted), Some((entropy, stages))) = (self.dual.as_mut(), next.dual) {
+                accepted.entropy = entropy;
+                accepted.injected += stages[1].injected;
+                accepted.last = Some(stages);
+            }
             self.state = next.state;
             self.closure = Some(next.closure);
             self.geometry = next.geometry;
@@ -2149,6 +2454,111 @@ mod tests {
         .unwrap()
     }
 
+    fn state_bits(sim: &Simulation) -> Vec<u64> {
+        sim.state
+            .conserved
+            .iter()
+            .flatten()
+            .chain(sim.state.potential.iter().flatten())
+            .chain(&sim.state.phi)
+            .chain(&sim.state.gauge_offset)
+            .chain(&sim.state.auxiliary_origin)
+            .chain(sim.primitives().unwrap().iter().map(|q| &q.pressure))
+            .chain([&sim.time])
+            .map(|x| x.to_bits())
+            .collect()
+    }
+
+    #[test]
+    fn dual_energy_without_cold_cells_keeps_every_default_bit() {
+        let mut plain = projected_candidate();
+        let mut dual = projected_candidate()
+            .with_dual_energy(crate::dual_energy::DualEnergy::V1)
+            .unwrap();
+        assert!(dual.checkpoint_bytes(b"dual").is_err());
+        assert!(plain.entropy().is_none());
+        plain.advance_to(0.002).unwrap();
+        let mut stages = 0;
+        dual.advance_to_observed(0.002, |s| {
+            for stage in s.dual_last_step().unwrap() {
+                assert!(stage.entropy_branch.iter().all(|&e| !e));
+                assert!(stage.cold.iter().all(|&c| !c));
+                assert_eq!(stage.injected, 0.);
+                stages += 1;
+            }
+            Ok(())
+        })
+        .unwrap();
+        assert!(stages >= 8);
+        assert_eq!(state_bits(&plain), state_bits(&dual));
+        assert_eq!(plain.counters().steps, dual.counters().steps);
+        assert_eq!(dual.injected_energy(), 0.);
+        let gamma = dual.config.gamma;
+        for ((s, q), c) in dual
+            .entropy()
+            .unwrap()
+            .iter()
+            .zip(dual.primitives().unwrap())
+            .zip(&dual.state.mesh.cells)
+        {
+            let expected = c.volume * q.pressure * q.density.powf(1. - gamma);
+            assert!((s - expected).abs() <= 1e-14 * expected);
+        }
+    }
+
+    #[test]
+    fn cold_supersonic_flow_takes_the_entropy_pressure() {
+        let cold = |x: Vec2| Initial {
+            pressure: 0.001,
+            velocity: [
+                3. + 0.03 * (TAU * x[1]).sin(),
+                -2. + 0.02 * (TAU * x[0]).cos(),
+                0.04,
+            ],
+            ..projected_initial(x)
+        };
+        let config = Config {
+            motion: Motion::Fixed,
+            max_dt: 0.0002,
+            ..projected_config()
+        };
+        let mut sim = Simulation::new(Mesh::lattice(8, 8, [1.; 2], 0.15).unwrap(), config, cold)
+            .unwrap()
+            .with_dual_energy(crate::dual_energy::DualEnergy::V1)
+            .unwrap();
+        let initial: Conservative =
+            std::array::from_fn(|k| sim.state.conserved.iter().map(|q| q[k]).sum());
+        let gamma = sim.config.gamma;
+        let mut entropy_cells = 0;
+        sim.advance_to_observed(0.001, |s| {
+            let [_, last] = s.dual_last_step().unwrap();
+            entropy_cells += last.entropy_branch.iter().filter(|&&e| e).count();
+            for (((&e, &shocked), q), (entropy, c)) in last
+                .entropy_branch
+                .iter()
+                .zip(&last.shocked)
+                .zip(s.primitives().unwrap())
+                .zip(s.entropy().unwrap().iter().zip(&s.state.mesh.cells))
+            {
+                assert!(!(e && shocked));
+                let from_entropy = entropy / c.volume * q.density.powf(gamma - 1.);
+                if e {
+                    assert!((q.pressure - from_entropy).abs() <= 1e-11 * from_entropy);
+                }
+            }
+            Ok(())
+        })
+        .unwrap();
+        assert!(entropy_cells > 0);
+        let now: Conservative =
+            std::array::from_fn(|k| sim.state.conserved.iter().map(|q| q[k]).sum());
+        for k in 0..4 {
+            assert!((now[k] - initial[k]).abs() <= 1e-12 * sim.budget_scales[k]);
+        }
+        let injected = sim.injected_energy();
+        assert!((now[4] - initial[4] - injected).abs() <= 1e-12 * sim.budget_scales[4]);
+    }
+
     #[test]
     fn trial_stage_stops_at_its_bound_and_otherwise_equals_the_full_evaluation() {
         let sim = projected_candidate();
@@ -2311,6 +2721,7 @@ mod fallback_accounting_test {
             &vec![[0.; 2]; n],
             0.,
             &mut attempted,
+            None,
         );
         assert!(result.is_err());
         assert!(

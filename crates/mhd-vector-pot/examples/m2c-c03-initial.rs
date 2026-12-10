@@ -4,10 +4,13 @@
 //! output. `--projected-initial-v1` selects the frozen C03 configuration: the
 //! compact-cell-averages faces, the mesh-scaled residual correction and the two
 //! screened projections of the initial field onto analytic cell averages.
+//! `--dual-energy-v1`, after that option, adds the opt-in dual-energy closure
+//! `dual-energy-entropy-v1` (docs/DUAL_ENERGY.md) to a single `evolve` run.
 use mhd_core::{Conservative, IdealGas, dot};
+use mhd_vector_pot::dual_energy::DualEnergy;
 use mhd_vector_pot::moving3::{
-    CellMaterial3, CellState3, CoupledMethods3, FaceReconstruction3, InductionCorrection3, Model3,
-    PeriodicMhd3, Result, StageReport3,
+    CellMaterial3, CellState3, CoupledMethods3, DualStageReport3, FaceReconstruction3,
+    InductionCorrection3, Model3, PeriodicMhd3, Result, StageReport3,
 };
 use mhd_vector_pot::operators3::independent_divergence;
 use moving_mesh::three_d::{
@@ -28,6 +31,8 @@ const GAMMA: f64 = 5. / 3.;
 const EPSILON: f64 = 0.2;
 const PATH_IMAGE_BUDGET: usize = 100_000;
 const PROJECTED_OPTION: &str = "--projected-initial-v1";
+const DUAL_ENERGY_OPTION: &str = "--dual-energy-v1";
+const DUAL_ENERGY_SCHEMA: &str = "openmhd-c03-projected-initial-dual-energy-evolution-v1";
 
 /// `compact-cell-averages-projected-initial-v1`, as in the scoped C02 executable.
 fn projected_methods() -> CoupledMethods3 {
@@ -715,6 +720,80 @@ fn write_watch(
     Ok(())
 }
 
+/// One line per stage of a dual-energy run: the branch counts and the injection.
+/// Counts: entropy branch, post-shock flags, pre-shock flags, entropy branch
+/// on a pre-shock cell, cold cells, invalid entropies, detected shock faces.
+/// Words: injected energy at this stage, cumulative injection before the step,
+/// smallest entropy pressure and smallest energy-derived pressure over the
+/// entropy-branch cells (infinite when there are none).
+fn write_dual_stage(
+    out: &mut impl Write,
+    step: usize,
+    label: &str,
+    report: &DualStageReport3,
+    geometry: &ValidatedGeometry3,
+    cells: &[CellState3],
+    field: &[Vec3],
+) -> Result<()> {
+    let count = |flags: &[bool]| flags.iter().filter(|&&f| f).count();
+    let entropy_pre_shock = report
+        .entropy_branch
+        .iter()
+        .zip(&report.pre_shock)
+        .filter(|&(&e, &p)| e && p)
+        .count();
+    let mut smallest = [f64::INFINITY; 2];
+    for (i, c) in geometry.cells().iter().enumerate() {
+        if report.entropy_branch[i] {
+            let density = cells[i].conserved[0] / c.volume;
+            let from_entropy = report.entropy[i] / c.volume * density.powf(GAMMA - 1.);
+            smallest[0] = smallest[0].min(from_entropy);
+            smallest[1] = smallest[1].min(gas_split(c.volume, cells[i].conserved, field[i])[7]);
+        }
+    }
+    write!(
+        out,
+        "DUAL {step} {label} {} {} {} {entropy_pre_shock} {} {} {}",
+        count(&report.entropy_branch),
+        count(&report.shocked),
+        count(&report.pre_shock),
+        count(&report.cold),
+        report.invalid_entropy,
+        report.shock_faces
+    )?;
+    words(
+        out,
+        [report.injected, report.injected_before]
+            .into_iter()
+            .chain(smallest),
+    )?;
+    Ok(())
+}
+
+/// After the endpoint snapshot: the accepted entropy and the number of accepted
+/// corrector stages each cell spent on the entropy branch.
+fn write_dual_endpoint(
+    out: &mut impl Write,
+    sim: &PeriodicMhd3,
+    step: usize,
+    entropy: &[f64],
+    stages: &[u64],
+) -> Result<()> {
+    write!(out, "DUAL_ENDPOINT {step} {}", entropy.len())?;
+    words(out, [sim.injected_energy()])?;
+    for (i, cell) in sim.geometry().cells().iter().enumerate() {
+        write!(
+            out,
+            "DUAL_CELL {} {}",
+            cell.generator.id.entity(),
+            stages[i]
+        )?;
+        words(out, [entropy[i]])?;
+    }
+    writeln!(out, "END_DUAL_ENDPOINT {step}")?;
+    Ok(())
+}
+
 const SEGMENT_CHECKPOINT: &str = "openmhd-c03-cartesian-segment-v1";
 const PROJECTED_SEGMENT_CHECKPOINT: &str = "openmhd-c03-projected-initial-segment-v1";
 
@@ -729,6 +808,8 @@ struct EvolutionCase<'a> {
     targets: Option<&'a Targets>,
     /// Output only; not part of the checkpoint identity.
     watch: Option<&'a Watch>,
+    /// Opt-in dual-energy closure (single `evolve` runs only).
+    dual: bool,
 }
 
 impl EvolutionCase<'_> {
@@ -853,7 +934,11 @@ fn evolve(
         profile,
         targets,
         watch,
+        dual,
     } = case;
+    if dual && (segment.is_some() || audit || profile != Profile::ProjectedInitial) {
+        return Err("--dual-energy-v1 applies to a projected-initial evolve run".into());
+    }
     let fixture = Fixture::select(name, profile)?;
     let prescribed = Motion::select(motion, profile)?;
     if !end.is_finite() || end <= 0. || end > fixture.end_time() || cap_count == 0 {
@@ -871,11 +956,13 @@ fn evolve(
         let (sim, first) = case.restore(&bytes)?;
         (sim, first, checkpoint_digest(&bytes))
     } else {
-        (
-            initialize_case(fixture, n, prescribed, profile, targets)?,
-            0,
-            String::from("-"),
-        )
+        let sim = initialize_case(fixture, n, prescribed, profile, targets)?;
+        let sim = if dual {
+            sim.with_dual_energy(DualEnergy::V1)?
+        } else {
+            sim
+        };
+        (sim, 0, String::from("-"))
     };
     if first == 0 {
         let model = fixture.model()?;
@@ -883,6 +970,7 @@ fn evolve(
             (Profile::Default, true) => "openmhd-c03-cartesian-face-audit-v1",
             (Profile::Default, false) => "openmhd-c03-cartesian-evolution-v1",
             (Profile::ProjectedInitial, true) => "openmhd-c03-projected-initial-face-audit-v1",
+            (Profile::ProjectedInitial, false) if dual => DUAL_ENERGY_SCHEMA,
             (Profile::ProjectedInitial, false) => "openmhd-c03-projected-initial-evolution-v1",
         };
         write!(
@@ -903,7 +991,13 @@ fn evolve(
                 .chain(model.mean_field)
                 .chain(sim.conservation_scales()),
         )?;
+        if let Some(params) = sim.dual_energy() {
+            write!(out, "DUAL_ENERGY {}", DualEnergy::NAME)?;
+            words(out, [params.cold_fraction, params.shock_mach])?;
+        }
     }
+    // Accepted corrector stages each cell spent on the entropy branch.
+    let mut entropy_stages = vec![0_u64; sim.cells().len()];
     let mut previous =
         watch.map(|w| (w, watch_pressures(sim.geometry(), sim.cells(), sim.field())));
     if let Some(w) = watch {
@@ -960,6 +1054,14 @@ fn evolve(
                 .chain(totals)
                 .chain(stage.mean_field),
             )?;
+            if let Some(report) = &stage.dual {
+                write_dual_stage(out, step, label, report, sim.geometry(), cells, field)?;
+                if label == "corrector" {
+                    for (count, &entropy) in entropy_stages.iter_mut().zip(&report.entropy_branch) {
+                        *count += u64::from(entropy);
+                    }
+                }
+            }
             if audit {
                 write_stage_audit(out, stage, sim.geometry(), cells, field)?;
             }
@@ -988,6 +1090,9 @@ fn evolve(
     let finished = sim.time().to_bits() == end.to_bits();
     if finished {
         write_endpoint(out, &sim, step)?;
+        if let Some(entropy) = sim.entropy() {
+            write_dual_endpoint(out, &sim, step, entropy, &entropy_stages)?;
+        }
     } else if output.is_none() || sim.time() >= end {
         return Err("C03 did not reach its represented endpoint".into());
     }
@@ -1020,6 +1125,11 @@ fn main() -> Result<()> {
         Profile::Default
     };
     let args = &args[usize::from(profile == Profile::ProjectedInitial)..];
+    let dual = args.first().is_some_and(|arg| arg == DUAL_ENERGY_OPTION);
+    if dual && profile != Profile::ProjectedInitial {
+        return Err("--dual-energy-v1 requires the projected-initial profile".into());
+    }
+    let args = &args[usize::from(dual)..];
     let (targets, args) = match args {
         [option, path, rest @ ..] if option == "--targets" => {
             if profile != Profile::ProjectedInitial {
@@ -1036,7 +1146,7 @@ fn main() -> Result<()> {
         _ => (None, args),
     };
     if let [command, name, side, threads, motion] = args {
-        if command != "initial" || profile != Profile::ProjectedInitial || watch.is_some() {
+        if command != "initial" || profile != Profile::ProjectedInitial || watch.is_some() || dual {
             return Err(
                 "initial FIXTURE N THREADS MOTION requires the projected-initial profile".into(),
             );
@@ -1077,7 +1187,8 @@ fn main() -> Result<()> {
                 "expected FIXTURE N THREADS, evolve/audit FIXTURE N THREADS MOTION END_TIME CAP_COUNT, ",
                 "segment/audit-segment FIXTURE N THREADS MOTION END_TIME CAP_COUNT STEPS OUTPUT, or ",
                 "resume/audit-resume FIXTURE N THREADS MOTION END_TIME CAP_COUNT STEPS PARENT OUTPUT. ",
-                "Prefix --projected-initial-v1 [--targets F02_TARGETS] for the frozen C03 profile, ",
+                "Prefix --projected-initial-v1 [--dual-energy-v1] [--targets F02_TARGETS] for the frozen C03 profile ",
+                "(--dual-energy-v1 adds the opt-in dual-energy closure to an evolve run), ",
                 "which also takes initial FIXTURE N THREADS MOTION. ",
                 "An evolution may also take the output-only --watch COUNT FIRST IDS after those options"
             ).into(),
@@ -1097,9 +1208,10 @@ fn main() -> Result<()> {
                 profile,
                 targets: targets.as_ref(),
                 watch: watch.as_ref(),
+                dual,
             };
             evolve(&mut output, &case, segment)?;
-        } else if watch.is_some() {
+        } else if watch.is_some() || dual {
             return Err("--watch applies to evolve, segment and resume commands".into());
         } else {
             prepare(&mut output, name, n)?;

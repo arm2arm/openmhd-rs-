@@ -73,6 +73,7 @@ impl Simulation {
             &vec![[0.; 2]; old.primitive.len()],
             0.,
             &mut 0,
+            None,
         )?;
         Ok(old
             .fluid

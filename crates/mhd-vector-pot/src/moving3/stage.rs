@@ -786,6 +786,7 @@ impl StageGeometry<'_> {
         model: &Model3,
         velocity: &BTreeMap<CellId, Vec3>,
         induction_transport: InductionTransport3,
+        entropy: Option<(&[f64], crate::dual_energy::DualEnergy)>,
     ) -> Result<Rates> {
         self.rates_observing(
             state,
@@ -793,10 +794,12 @@ impl StageGeometry<'_> {
             model,
             velocity,
             induction_transport,
+            entropy,
             |_, _| {},
         )
     }
 
+    #[allow(clippy::too_many_arguments)]
     pub(super) fn rates_observing(
         &self,
         state: &[CellState3],
@@ -804,6 +807,7 @@ impl StageGeometry<'_> {
         model: &Model3,
         velocity: &BTreeMap<CellId, Vec3>,
         induction_transport: InductionTransport3,
+        dual_energy: Option<(&[f64], crate::dual_energy::DualEnergy)>,
         mut observe: impl FnMut(RawPotentialRate3, Vec3),
     ) -> Result<Rates> {
         let g = self.epoch.support.geometry();
@@ -847,6 +851,36 @@ impl StageGeometry<'_> {
         let q_lim = parallel::map(n, |i| {
             limited_on_faces(mesh, i, &q, &q_grad, false, limiter_faces)
         });
+        // Dual energy: the entropy function A = (∫ρA dV)/m of each cell and its
+        // gradient, limited like the gas primitives on the same faces.
+        let entropy = dual_energy.map(|(s, _)| s);
+        let entropy_function = entropy
+            .map(|s| -> Result<_> {
+                if s.len() != n {
+                    return Err("one entropy per cell is required".into());
+                }
+                let values: Vec<[f64; 1]> = mesh
+                    .cells()
+                    .iter()
+                    .zip(s)
+                    .zip(&closed.gas)
+                    .map(|((c, &s), g)| [s / (c.volume * g.density)])
+                    .collect();
+                if !values.iter().all(|a| a[0].is_finite() && a[0] > 0.) {
+                    return Err("entropy function must be finite and positive".into());
+                }
+                let grad: Vec<_> =
+                    parallel::map(n, |i| gradients(&self.epoch.fits[i].linear, &values))
+                        .into_iter()
+                        .collect::<Result<_>>()?;
+                let lim = parallel::map(n, |i| {
+                    limited_on_faces(mesh, i, &values, &grad, false, limiter_faces)
+                });
+                Ok((values, lim))
+            })
+            .transpose()?;
+        let gamma = model.eos.gamma();
+        let shock_mach = dual_energy.map_or(f64::INFINITY, |(_, p)| p.shock_mach);
         enum Donor {
             Linear(Vec<[Vec3; 3]>),
             CompactPoint(Vec<PotentialJet>),
@@ -939,12 +973,40 @@ impl StageGeometry<'_> {
                 magnetic: flux.magnetic,
                 max_speed: flux.max_speed,
             };
-            Ok((entry, target, sample, fallback))
+            // Entropy flux: mass flux times the upwind face value of A, and the
+            // compressive-face shock detector on the two cell states.
+            let dual = entropy_function.as_ref().map(|(a, lim)| {
+                let trace = |i: usize, d: Vec3| {
+                    if limiter_faces.is_some_and(|faces| !faces[j]) {
+                        a[i][0]
+                    } else {
+                        a[i][0] + dot(lim[i][0], d)
+                    }
+                };
+                let mass = flux.fluid[0];
+                let face_entropy = crate::dual_energy::upwind(mass, trace(l, dl), trace(r, dr));
+                let cell = |i: usize| crate::dual_energy::ShockState {
+                    density: q[i][0],
+                    velocity: [q[i][1], q[i][2], q[i][3]],
+                    pressure: q[i][4],
+                };
+                let side =
+                    crate::dual_energy::shock_side(gamma, shock_mach, cell(l), cell(r), f.normal);
+                (f.area * mass * face_entropy, side)
+            });
+            Ok((entry, target, sample, fallback, dual))
         };
         let mut face_flux = BTreeMap::new();
         let mut solutions = Vec::with_capacity(mesh.faces().len());
         let mut db = vec![[0.; 3]; n];
         let mut face_reconstruction_fallbacks = 0;
+        let mut dual = entropy.map(|_| DualRates {
+            entropy_flux: BTreeMap::new(),
+            entropy_averages: BTreeMap::new(),
+            shocked: vec![false; n],
+            pre_shock: vec![false; n],
+            shock_faces: 0,
+        });
         // One solve per canonical face. Scatter the two incidences in
         // their original order to preserve each cell's floating-point sum.
         parallel::visit_ordered(
@@ -953,7 +1015,7 @@ impl StageGeometry<'_> {
             STAGE_GRAIN,
             solve_face,
             |j, result| -> Result<()> {
-                let (entry, target, sample, fallback) = result?;
+                let (entry, target, sample, fallback, face_dual) = result?;
                 let f = &mesh.faces()[j];
                 let l = f.left;
                 let r = f.right.expect("periodic operator");
@@ -961,12 +1023,32 @@ impl StageGeometry<'_> {
                     db[l] = sub(db[l], target);
                     db[r] = add(db[r], target);
                 }
+                if let (Some(rates), Some((flux, side))) = (dual.as_mut(), face_dual) {
+                    rates.entropy_flux.insert(g.faces()[j].key, [flux]);
+                    if let Some(right_high) = side {
+                        let (high, low) = if right_high { (r, l) } else { (l, r) };
+                        rates.shocked[high] = true;
+                        rates.pre_shock[low] = true;
+                        rates.shock_faces += 1;
+                    }
+                }
                 face_flux.insert(g.faces()[j].key, entry);
                 solutions.push(sample);
                 face_reconstruction_fallbacks += fallback;
                 Ok(())
             },
         )?;
+        if let (Some(rates), Some(s)) = (dual.as_mut(), entropy) {
+            rates.entropy_averages = mesh
+                .cells()
+                .iter()
+                .zip(s)
+                .map(|(c, &s)| (c.id, [s / c.volume]))
+                .collect();
+            if !rates.entropy_flux.values().all(|x| x[0].is_finite()) {
+                return Err("nonfinite entropy flux".into());
+            }
+        }
         let geom_rate = self.magnetic.rate(&self.epoch.support, &a)?;
         let cell_rate = |i: usize| -> Result<_> {
             let c = &mesh.cells()[i];
@@ -1083,6 +1165,7 @@ impl StageGeometry<'_> {
             face_flux,
             averages,
             face_reconstruction_fallbacks,
+            dual,
         })
     }
 }
