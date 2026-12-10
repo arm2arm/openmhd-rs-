@@ -122,17 +122,26 @@ impl ParticleMesh {
         particles: &[ComovingParticle],
         gravitational_constant: f64,
     ) -> Result<Vec<Vec3>, Error> {
+        let long_range = self.mesh_forces(particles, gravitational_constant)?;
+        self.complete_forces(particles, gravitational_constant, &long_range)
+    }
+
+    pub(crate) fn mesh_forces(
+        &self,
+        particles: &[ComovingParticle],
+        gravitational_constant: f64,
+    ) -> Result<Vec<Vec3>, Error> {
         match self.assignment {
             Assignment::Cic => {
-                self.forces_with(particles, gravitational_constant, |x| self.stencil(x))
+                self.mesh_forces_with(particles, gravitational_constant, |x| self.stencil(x))
             }
             Assignment::Tsc => {
-                self.forces_with(particles, gravitational_constant, |x| self.tsc_stencil(x))
+                self.mesh_forces_with(particles, gravitational_constant, |x| self.tsc_stencil(x))
             }
         }
     }
 
-    fn forces_with<const N: usize>(
+    fn mesh_forces_with<const N: usize>(
         &self,
         particles: &[ComovingParticle],
         gravitational_constant: f64,
@@ -209,11 +218,26 @@ impl ParticleMesh {
             }
         }
 
-        let short = self
-            .split
+        Ok(long_range)
+    }
+
+    pub(crate) fn short_range(
+        &self,
+        particles: &[ComovingParticle],
+    ) -> Result<Option<ShortRange<'_>>, Error> {
+        self.split
             .as_ref()
             .map(|split| ShortRange::new(split, self.box_length, particles))
-            .transpose()?;
+            .transpose()
+    }
+
+    pub(crate) fn complete_forces(
+        &self,
+        particles: &[ComovingParticle],
+        gravitational_constant: f64,
+        long_range: &[Vec3],
+    ) -> Result<Vec<Vec3>, Error> {
+        let short = self.short_range(particles)?;
         mhd_parallel::map(particles.len(), |i| {
             let mut force = long_range[i];
             if let Some(short) = &short {

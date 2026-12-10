@@ -102,6 +102,13 @@ enum ForceProfile {
     GaussianTsc(f64),
 }
 
+#[derive(Clone, Copy)]
+enum Timestep {
+    Logarithmic,
+    Acceleration(f64),
+    Block { eta: f64, maximum_bin: u8 },
+}
+
 fn force_mesh(side: usize, length: f64, profile: ForceProfile) -> Result<ParticleMesh> {
     Ok(match profile {
         ForceProfile::ParticleMesh => ParticleMesh::new(side, length)?,
@@ -129,20 +136,26 @@ fn run(args: &[String]) -> Result<()> {
     if args.first().is_some_and(|arg| arg == "--initial-forces") {
         return initial_forces(&args[1..], profile);
     }
-    let (accuracy, args) = if args.first().is_some_and(|arg| arg == "--acceleration-step") {
-        let eta = args
-            .get(1)
-            .ok_or("acceleration timestepping requires an accuracy parameter")?
-            .parse::<f64>()?;
+    let (timestep, args) = match args {
+        [option, eta, rest @ ..] if option == "--acceleration-step" => {
+            (Timestep::Acceleration(eta.parse()?), rest)
+        }
+        [option, eta, maximum_bin, rest @ ..] if option == "--block-step" => (
+            Timestep::Block {
+                eta: eta.parse()?,
+                maximum_bin: maximum_bin.parse()?,
+            },
+            rest,
+        ),
+        _ => (Timestep::Logarithmic, args),
+    };
+    if let Timestep::Acceleration(eta) | Timestep::Block { eta, .. } = timestep {
         if !(eta.is_finite() && eta > 0.0) {
-            return Err("acceleration timestep accuracy must be positive and finite".into());
+            return Err("timestep accuracy must be positive and finite".into());
         }
         if matches!(profile, ForceProfile::ParticleMesh) {
-            return Err("acceleration timestepping requires a softened Gaussian split".into());
+            return Err("force-limited timesteps require a softened Gaussian split".into());
         }
-        (Some(eta), &args[2..])
-    } else {
-        (None, args)
     };
     let [
         input,
@@ -159,7 +172,8 @@ fn run(args: &[String]) -> Result<()> {
     else {
         return Err(concat!(
             "usage: cosmology-box [--threads N] [--gaussian-split SOFTENING | --gaussian-split-tsc SOFTENING] ",
-            "[--acceleration-step ETA] INPUT BOX_LENGTH MESH_SIDE OMEGA_M H0 G ",
+            "[--acceleration-step ETA | --block-step ETA MAXIMUM_BIN] ",
+            "INPUT BOX_LENGTH MESH_SIDE OMEGA_M H0 G ",
             "INITIAL_A MAX_LOG_STEP OUTPUT_EPOCHS OUTPUT_DIRECTORY"
         )
         .into());
@@ -204,19 +218,32 @@ fn run(args: &[String]) -> Result<()> {
         "omega_m={omega_m:.17e}\nhubble_today={hubble_today:.17e}\ng={gravitational_constant:.17e}"
     )?;
     writeln!(header, "max_log_step={max_step:.17e}")?;
-    let mut adaptive = if let Some(eta) = accuracy {
-        writeln!(
-            header,
-            "timestep=acceleration-limited-global-v1\nacceleration_step_eta={eta:.17e}"
-        )?;
-        let mut log = BufWriter::new(fs::File::create_new(dir.join("timesteps.csv"))?);
-        writeln!(
-            log,
-            "step,scale_start,scale_ceiling,scale_end,maximum_force_norm"
-        )?;
-        Some((eta, log))
-    } else {
-        None
+    let mut timestep_log = match timestep {
+        Timestep::Logarithmic => None,
+        Timestep::Acceleration(eta) => {
+            writeln!(
+                header,
+                "timestep=acceleration-limited-global-v1\nacceleration_step_eta={eta:.17e}"
+            )?;
+            let mut log = BufWriter::new(fs::File::create_new(dir.join("timesteps.csv"))?);
+            writeln!(
+                log,
+                "step,scale_start,scale_ceiling,scale_end,maximum_force_norm"
+            )?;
+            Some(log)
+        }
+        Timestep::Block { eta, maximum_bin } => {
+            writeln!(
+                header,
+                "timestep=gaussian-split-adaptive-block-v1\nacceleration_step_eta={eta:.17e}\nmaximum_bin={maximum_bin}"
+            )?;
+            let mut log = BufWriter::new(fs::File::create_new(dir.join("block_timesteps.csv"))?);
+            writeln!(
+                log,
+                "step,scale_start,scale_end,bin,particles,pair_kicks,finest_intervals,mesh_evaluations"
+            )?;
+            Some(log)
+        }
     };
     let mut index = BufWriter::new(fs::File::create_new(dir.join("snapshots.csv"))?);
     writeln!(index, "snapshot,scale_factor,redshift,step")?;
@@ -233,15 +260,33 @@ fn run(args: &[String]) -> Result<()> {
                 target_log.exp().min(end)
             };
             steps = steps.checked_add(1).ok_or("step count overflow")?;
-            if let Some((eta, log)) = &mut adaptive {
-                let (target, g_max) = system.acceleration_limited_epoch(ceiling, *eta)?;
-                system.step_to(target)?;
-                writeln!(
-                    log,
-                    "{steps},{start:.17e},{ceiling:.17e},{target:.17e},{g_max:.17e}"
-                )?;
-            } else {
-                system.step_to(ceiling)?;
+            match timestep {
+                Timestep::Logarithmic => system.step_to(ceiling)?,
+                Timestep::Acceleration(eta) => {
+                    let (target, g_max) = system.acceleration_limited_epoch(ceiling, eta)?;
+                    system.step_to(target)?;
+                    let log = timestep_log.as_mut().unwrap();
+                    writeln!(
+                        log,
+                        "{steps},{start:.17e},{ceiling:.17e},{target:.17e},{g_max:.17e}"
+                    )?;
+                }
+                Timestep::Block { eta, maximum_bin } => {
+                    let report = system.block_step_to(ceiling, eta, maximum_bin)?;
+                    let log = timestep_log.as_mut().unwrap();
+                    for (bin, (particles, pairs)) in report
+                        .particles_per_bin
+                        .into_iter()
+                        .zip(report.pair_kicks_per_bin)
+                        .enumerate()
+                    {
+                        writeln!(
+                            log,
+                            "{steps},{start:.17e},{ceiling:.17e},{bin},{particles},{pairs},{},{}",
+                            report.finest_intervals, report.mesh_evaluations,
+                        )?;
+                    }
+                }
             }
         }
         write_snapshot(dir, i + 1, &system)?;
@@ -253,7 +298,7 @@ fn run(args: &[String]) -> Result<()> {
         )?;
     }
     index.flush()?;
-    if let Some((_, mut log)) = adaptive {
+    if let Some(mut log) = timestep_log {
         log.flush()?;
     }
     Ok(())

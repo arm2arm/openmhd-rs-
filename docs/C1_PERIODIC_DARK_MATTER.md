@@ -37,3 +37,35 @@ collisionless reference and the existing isolated-gravity and MHD drivers
 have separate entry points and validation gates.
 
 [Frozen C1 foundation source](https://github.com/arm2arm/openmhd-rs-/tree/5dafe52c39136caa2e362016ea2b46c51964e300/crates/cosmology)
+
+## Adaptive gravity time bins
+
+Select `--gaussian-split-tsc EPS --block-step ETA MAXIMUM_BIN` after the
+optional `--threads N`. At each synchronized PM endpoint the solver chooses
+the smallest dyadic bin $b_i$ with
+
+$$
+2^{-b_i}\Delta\ln a \le H(a_c)\sqrt{2\eta\epsilon a^3/|\boldsymbol{g}_i|},
+$$
+
+where $a_c$ is the proposed PM endpoint and $\boldsymbol{g}_i$ is the full
+starting comoving force per unit mass. A zero force uses bin zero. Short-range
+pairs kick on the faster endpoint's clock and exchange equal-and-opposite
+canonical momenta. The long-range PM force uses the shared endpoints. The
+driver saves the bin populations and pair kick counts in `block_timesteps.csv`.
+
+The [frozen replay protocol](../benchmarks/cosmology/gravity_time_bins_validation.json)
+uses the original short $64^3$ and late $128^3$ restart windows. The position
+RMS limit is 0.00207873 comoving softening lengths. The peculiar-velocity
+RMS limit is 0.05504% of the shared reference's RMS speed. These are the
+rounded differences between the earlier 31- and 61-step shared-clock
+endpoints on the nonlinear $64^3$ window. The late $128^3$ measurements are
+an application of those limits. [Calibration record](https://github.com/arm2arm/openmhd-rs-/blob/80a1ac1931f0b3fc5b6a9105ba5f878dc875a50a/tests/reference/c1_periodic_dark_matter/96536cb/timestep-fine-slurm.json)
+
+At late time in the original Newton $128^3$ restart, the one- and two-interval
+adaptive runs took 916 and 1,118 seconds. The four shared steps over the same
+window took 277 seconds. The adaptive runs applied 16.14 and 16.77 billion
+direct short-range pair kicks. Every active-bin kick also rebuilt its spatial
+index. The fast clocks in clustered regions increase that work. A separate
+timing breakdown is still needed to quantify each cost. The full evolution
+and matched power and halo checks remain open.
