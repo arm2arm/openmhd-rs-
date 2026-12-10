@@ -146,6 +146,35 @@ pub struct StageReport3 {
     pub target_field: Vec<Vec3>,
     /// Corrected, time-integrated gas (5) and completed induction (3) exchanges.
     pub exchanges: BTreeMap<FaceKey3, [f64; 8]>,
+    /// The dual-energy switch at this stage; `None` without the opt-in closure.
+    pub dual: Option<DualStageReport3>,
+}
+
+/// What the opt-in dual-energy switch did at one stage closure.
+#[derive(Clone, Debug)]
+pub struct DualStageReport3 {
+    /// Cell-integrated entropy ∫ρA dV after the switch, in cell order.
+    pub entropy: Vec<f64>,
+    /// Branch taken by each cell (true: pressure from the entropy).
+    pub entropy_branch: Vec<bool>,
+    /// Cells flagged as the post-shock side of a detected shock face by the
+    /// rates that produced this stage.
+    pub shocked: Vec<bool>,
+    /// Cells on the pre-shock (low-pressure) side of a detected shock face.
+    pub pre_shock: Vec<bool>,
+    /// Cells whose cold test held.
+    pub cold: Vec<bool>,
+    /// Cells whose advected entropy was not finite and positive.
+    pub invalid_entropy: usize,
+    /// Detected shock faces in the rates that produced this stage.
+    pub shock_faces: usize,
+    /// Total energy added by the entropy-branch resets at this stage (code units).
+    pub injected: f64,
+    /// Cumulative injection of the accepted steps before this one.
+    pub injected_before: f64,
+    /// Minimum entropy pressure and minimum pre-reset energy pressure in
+    /// entropy-branch cells. Both are infinite if the branch was unused.
+    pub min_entropy_branch_pressures: [f64; 2],
 }
 #[derive(Debug)]
 pub struct StepReport3 {
@@ -458,6 +487,31 @@ struct Rates {
     averages: BTreeMap<CellId, [f64; 8]>,
     timestep_limit: f64,
     face_reconstruction_fallbacks: usize,
+    /// Entropy fluxes and shock flags; present only with the dual-energy closure.
+    dual: Option<DualRates>,
+}
+
+/// Rates of the advected entropy ∫ρA dV and the stage's shock flags.
+struct DualRates {
+    /// Mass flux times the upwind face value of A, with face area.
+    entropy_flux: BTreeMap<FaceKey3, [f64; 1]>,
+    /// Entropy density ρA of each cell, for the geometric correction.
+    entropy_averages: BTreeMap<CellId, [f64; 1]>,
+    /// Post-shock (higher-pressure) side of a detected shock face.
+    shocked: Vec<bool>,
+    /// Pre-shock side of a detected shock face (reported only).
+    pre_shock: Vec<bool>,
+    shock_faces: usize,
+}
+
+/// Accepted entropy of the opt-in dual-energy closure.
+#[derive(Clone, Debug)]
+struct DualState3 {
+    params: crate::dual_energy::DualEnergy,
+    /// Cell-integrated ∫ρA dV in cell order.
+    entropy: Vec<f64>,
+    /// Total energy added by entropy-branch resets in accepted steps.
+    injected: f64,
 }
 
 /// If the sites are a Cartesian product and each plane has one axial speed,
@@ -559,6 +613,7 @@ pub struct PeriodicMhd3 {
     time: f64,
     origin: AuxiliaryOrigin3,
     gauge_offset: Vec3,
+    dual: Option<DualState3>,
 }
 
 const SPLIT_TRANSLATED_METRIC: CoupledMethods3 = CoupledMethods3 {
@@ -921,6 +976,7 @@ impl PeriodicMhd3 {
             &model,
             &velocity,
             methods.induction,
+            None,
         )?;
         let momentum_scale =
             initial_totals[0] * (2. * initial_totals[4] / initial_totals[0]).sqrt();
@@ -955,8 +1011,71 @@ impl PeriodicMhd3 {
             time,
             origin,
             gauge_offset,
+            dual: None,
         })
     }
+
+    /// Enable the opt-in dual-energy closure (`docs/DUAL_ENERGY.md`). The
+    /// entropy ∫ρA dV starts from the accepted pressure of every cell and the
+    /// accepted rates are recomputed with its fluxes and the shock flags.
+    /// Without this call the solver is unchanged.
+    pub fn with_dual_energy(mut self, params: crate::dual_energy::DualEnergy) -> Result<Self> {
+        params.validate()?;
+        if self
+            .velocity
+            .values()
+            .next()
+            .is_some_and(|first| self.velocity.values().any(|w| w != first))
+        {
+            return Err("dual energy requires fixed or rigid generator motion".into());
+        }
+        if self.dual.is_some() {
+            return Err("dual energy is already enabled".into());
+        }
+        let gamma = self.model.eos.gamma();
+        let entropy: Vec<f64> = self
+            .geometry()
+            .cells()
+            .iter()
+            .zip(&self.closure.gas)
+            .map(|(c, q)| {
+                c.volume * crate::dual_energy::entropy_density(gamma, q.density, q.pressure)
+            })
+            .collect();
+        if !entropy.iter().all(|s| s.is_finite() && *s > 0.) {
+            return Err("initial entropy must be finite and positive".into());
+        }
+        self.staged = self.epoch.stage_geometry(DepartureSide3::Future).rates(
+            &self.state,
+            &self.closure,
+            &self.model,
+            &self.velocity,
+            self.methods.induction,
+            Some((&entropy, params)),
+        )?;
+        self.dual = Some(DualState3 {
+            params,
+            entropy,
+            injected: 0.,
+        });
+        Ok(self)
+    }
+
+    /// The dual-energy parameters, when the closure is enabled.
+    pub fn dual_energy(&self) -> Option<crate::dual_energy::DualEnergy> {
+        self.dual.as_ref().map(|d| d.params)
+    }
+
+    /// Accepted cell-integrated entropy ∫ρA dV, when the closure is enabled.
+    pub fn entropy(&self) -> Option<&[f64]> {
+        self.dual.as_ref().map(|d| d.entropy.as_slice())
+    }
+
+    /// Total energy added by entropy-branch resets in the accepted steps.
+    pub fn injected_energy(&self) -> f64 {
+        self.dual.as_ref().map_or(0., |d| d.injected)
+    }
+
     pub fn geometry(&self) -> &ValidatedGeometry3 {
         self.epoch.support.geometry()
     }
@@ -1052,6 +1171,7 @@ impl PeriodicMhd3 {
                 &self.model,
                 &self.velocity,
                 self.methods.induction,
+                None,
                 |_, rate| target.push(rate),
             )?;
             Ok((target, rates))
@@ -1147,6 +1267,7 @@ impl PeriodicMhd3 {
                 &self.model,
                 &self.velocity,
                 self.methods.induction,
+                None,
                 |row, b| {
                     samples.push(row);
                     finite_volume.push(b);
@@ -1420,6 +1541,9 @@ impl PeriodicMhd3 {
         sites: &[Generator3],
         velocity: BTreeMap<CellId, Vec3>,
     ) -> Result<Self> {
+        if self.dual.is_some() {
+            return Err("dual energy supports the smooth prescribed step only".into());
+        }
         let original = self.geometry();
         let saved = Continuation {
             time: self.time,
@@ -1529,13 +1653,28 @@ impl PeriodicMhd3 {
         for (cell, &z) in trial.iter_mut().zip(correction) {
             cell.potential = add(cell.potential, z);
         }
-        let closed = end.close(&self.model, &trial, origin.position)?;
+        let (closed, dual) = match &self.dual {
+            None => (end.close(&self.model, &trial, origin.position)?, None),
+            Some(accepted) => {
+                // The same field `close` computes, needed by the switch first.
+                let field =
+                    end.magnetic_field(self.model.mean_field, trial.iter().map(|s| s.potential))?;
+                let report = self.dual_stage(accepted, end, dt, sweep, new, &mut trial, &field)?;
+                let closed = end.close_with_field(&self.model, &trial, origin.position, field)?;
+                (closed, Some(report))
+            }
+        };
         if closed.auxiliary.intervals() != self.closure.auxiliary.intervals() {
             return Err("auxiliary root changed on smooth step".into());
         }
+        // Entropy-branch resets change the total energy by their recorded injection.
+        let mut expected = self.initial_totals;
+        if let Some(report) = &dual {
+            expected[4] += report.injected_before + report.injected;
+        }
         if totals(&trial)
             .iter()
-            .zip(self.initial_totals)
+            .zip(expected)
             .zip(self.budget_scales)
             .any(|((&v, initial), scale)| !v.is_finite() || (v - initial).abs() > 1e-10 * scale)
         {
@@ -1587,8 +1726,106 @@ impl PeriodicMhd3 {
             magnetic_transfers: transfers,
             target_field,
             exchanges: exchange.faces,
+            dual,
         };
         Ok((trial, closed, report))
+    }
+
+    /// Advance ∫ρA dV with the same sweep as the gas and apply the switch to
+    /// every trial cell. Entropy-branch cells get E = e_S + K + M; the others
+    /// keep E and resynchronize ∫ρA dV from it.
+    #[allow(clippy::too_many_arguments)]
+    fn dual_stage(
+        &self,
+        accepted: &DualState3,
+        end: &Epoch,
+        dt: f64,
+        sweep: &SharedSweeps3,
+        new: Option<&Rates>,
+        trial: &mut [CellState3],
+        field: &[Vec3],
+    ) -> Result<DualStageReport3> {
+        use crate::dual_energy::{Branch, select};
+        let missing = "dual-energy rates are missing";
+        let old = self.staged.dual.as_ref().ok_or(missing)?;
+        let next = new.map(|r| r.dual.as_ref().ok_or(missing)).transpose()?;
+        let integrated: BTreeMap<FaceKey3, [f64; 1]> = sweep
+            .faces()
+            .keys()
+            .map(|&key| {
+                let initial = old.entropy_flux.get(&key).copied().unwrap_or([0.]);
+                let rate = match next {
+                    None => initial,
+                    Some(stage) => add(
+                        initial,
+                        stage.entropy_flux.get(&key).copied().unwrap_or([0.]),
+                    )
+                    .map(|x| 0.5 * x),
+                };
+                (key, rate.map(|x| dt * x))
+            })
+            .collect();
+        let exchange = sweep.exchanges(
+            &integrated,
+            &old.entropy_averages,
+            next.map(|r| &r.entropy_averages),
+        )?;
+        let gamma = self.model.eos.gamma();
+        let translation = end.translation.unwrap_or([0.; 3]);
+        let n = trial.len();
+        let mut report = DualStageReport3 {
+            entropy: Vec::with_capacity(n),
+            entropy_branch: Vec::with_capacity(n),
+            shocked: Vec::with_capacity(n),
+            pre_shock: Vec::with_capacity(n),
+            cold: Vec::with_capacity(n),
+            invalid_entropy: 0,
+            shock_faces: old.shock_faces + next.map_or(0, |r| r.shock_faces),
+            injected: 0.,
+            injected_before: accepted.injected,
+            min_entropy_branch_pressures: [f64::INFINITY; 2],
+        };
+        for (i, (cell, c)) in trial
+            .iter_mut()
+            .zip(end.support.geometry().cells())
+            .enumerate()
+        {
+            let s = accepted.entropy[i] + exchange.cell_increments[&c.generator.id][0];
+            let shocked = old.shocked[i] || next.is_some_and(|r| r.shocked[i]);
+            let pre_shock = old.pre_shock[i] || next.is_some_and(|r| r.pre_shock[i]);
+            let frame = add(self.velocity[&c.generator.id], translation);
+            let choice = select(
+                accepted.params,
+                gamma,
+                cell.conserved.map(|x| x / c.volume),
+                field[i],
+                s / c.volume,
+                frame,
+                shocked,
+            );
+            if let Some(pressures) = choice.entropy_branch_pressures {
+                let before = cell.conserved[4];
+                cell.conserved[4] = choice.energy * c.volume;
+                report.injected += cell.conserved[4] - before;
+                for (minimum, pressure) in report
+                    .min_entropy_branch_pressures
+                    .iter_mut()
+                    .zip(pressures)
+                {
+                    *minimum = minimum.min(pressure);
+                }
+            }
+            report.entropy.push(choice.entropy * c.volume);
+            report.entropy_branch.push(choice.branch == Branch::Entropy);
+            report.shocked.push(shocked);
+            report.pre_shock.push(pre_shock);
+            report.cold.push(choice.cold);
+            report.invalid_entropy += usize::from(choice.invalid_entropy);
+        }
+        if !report.injected.is_finite() || !report.entropy.iter().all(|s| s.is_finite()) {
+            return Err("nonfinite dual-energy stage".into());
+        }
+        Ok(report)
     }
 
     fn advance_to<const FINITE_ENDPOINT: bool, T>(
@@ -1635,6 +1872,10 @@ impl PeriodicMhd3 {
             &self.model,
             &self.velocity,
             self.methods.induction,
+            self.dual
+                .as_ref()
+                .zip(predictor.dual.as_ref())
+                .map(|(d, p)| (p.entropy.as_slice(), d.params)),
         )?;
         observe(StepPhase::PredictorRates);
         let face_reconstruction_fallbacks = [
@@ -1691,6 +1932,10 @@ impl PeriodicMhd3 {
             &self.model,
             &self.velocity,
             self.methods.induction,
+            self.dual
+                .as_ref()
+                .zip(corrector.dual.as_ref())
+                .map(|(d, c)| (c.entropy.as_slice(), d.params)),
         )?;
         observe(StepPhase::AcceptedRates);
         if dt > staged.timestep_limit {
@@ -1709,6 +1954,10 @@ impl PeriodicMhd3 {
             dt,
             end_time,
         })?;
+        if let (Some(accepted), Some(stage)) = (self.dual.as_mut(), corrector.dual.as_ref()) {
+            accepted.entropy.clone_from(&stage.entropy);
+            accepted.injected += stage.injected;
+        }
         self.staged = staged;
         self.time = end_time;
         if let Some(end) = rebuilt {
@@ -2073,6 +2322,140 @@ mod tests {
         );
     }
 
+    fn dual_wave(wave: ObliqueWave3, dual: bool) -> PeriodicMhd3 {
+        let domain = Domain3 {
+            anchor: [0.; 3],
+            width: [1.; 3],
+            boundary: Boundary3::Periodic,
+        };
+        let sites: Vec<_> = (0..64)
+            .map(|i| Generator3 {
+                id: CellId::new(EntityId::new(1, i + 1)),
+                position: [i % 4, (i / 4) % 4, i / 16].map(|x| (x as f64 + 0.5) / 4.),
+                winding: Image3::ZERO,
+            })
+            .collect();
+        let velocity = BTreeMap::from_iter(sites.iter().map(|g| (g.id, [0.; 3])));
+        let methods = CoupledMethods3 {
+            face: FaceReconstruction3::CompactCellAverages,
+            correction: InductionCorrection3::MeshScaledResidual,
+            ..CoupledMethods3::default()
+        };
+        let sim = PeriodicMhd3::from_conserved_integrals_with_methods(
+            domain,
+            &sites,
+            velocity,
+            wave.model().unwrap(),
+            methods,
+            |g, owner| Ok(wave.sample(g, owner, 0.)?.state),
+        )
+        .unwrap();
+        if dual {
+            sim.with_dual_energy(crate::dual_energy::DualEnergy::V1)
+                .unwrap()
+        } else {
+            sim
+        }
+    }
+
+    #[test]
+    fn dual_energy_without_cold_cells_keeps_every_default_bit() {
+        let mut plain = dual_wave(ObliqueWave3::Travelling, false);
+        let mut dual = dual_wave(ObliqueWave3::Travelling, true);
+        assert!(plain.entropy().is_none() && plain.dual_energy().is_none());
+        assert!(dual.checkpoint_bytes(b"dual").is_err());
+        let bits = |sim: &PeriodicMhd3| -> Vec<u64> {
+            sim.cells()
+                .iter()
+                .flat_map(|c| c.conserved.into_iter().chain(c.potential).chain([c.phi]))
+                .chain(sim.field().iter().flatten().copied())
+                .chain(sim.primitives().iter().map(|q| q.pressure))
+                .chain([sim.timestep_limit()])
+                .map(f64::to_bits)
+                .collect()
+        };
+        assert_eq!(bits(&plain), bits(&dual));
+        for _ in 0..3 {
+            let a = plain.step(1. / 4096.).unwrap();
+            let b = dual.step(1. / 4096.).unwrap();
+            assert!(a.corrector.dual.is_none());
+            for stage in [&b.predictor, &b.corrector] {
+                let report = stage.dual.as_ref().unwrap();
+                assert!(report.entropy_branch.iter().all(|&e| !e));
+                assert!(report.cold.iter().all(|&c| !c));
+                assert_eq!(report.injected, 0.);
+                assert_eq!(report.invalid_entropy, 0);
+            }
+            assert_eq!(bits(&plain), bits(&dual));
+        }
+        assert_eq!(dual.injected_energy(), 0.);
+        // The resynchronized entropy is the entropy of the energy pressure.
+        let gamma = dual.model.eos.gamma();
+        for ((s, q), c) in dual
+            .entropy()
+            .unwrap()
+            .iter()
+            .zip(dual.primitives())
+            .zip(dual.geometry().cells())
+        {
+            let expected = c.volume * q.pressure * q.density.powf(1. - gamma);
+            assert!((s - expected).abs() <= 1e-14 * expected);
+        }
+    }
+
+    #[test]
+    fn low_beta_wave_takes_the_entropy_pressure_and_records_the_injection() {
+        let mut sim = dual_wave(ObliqueWave3::TravellingLowBeta, true);
+        let initial = totals(sim.cells());
+        let gamma = sim.model.eos.gamma();
+        let mut entropy_cells = 0;
+        let mut injected = 0.;
+        for _ in 0..4 {
+            let report = sim.step(1. / 4096.).unwrap();
+            let stage = report.corrector.dual.as_ref().unwrap();
+            assert!(stage.cold.iter().all(|&c| c));
+            // The wave is barely resolved at 4³: its jumps trip the detector
+            // in some cells, which then keep the energy pressure.
+            assert!(
+                stage
+                    .shocked
+                    .iter()
+                    .zip(&stage.entropy_branch)
+                    .all(|(&shocked, &entropy)| !(shocked && entropy))
+            );
+            entropy_cells += stage.entropy_branch.iter().filter(|&&e| e).count();
+            injected += stage.injected;
+            assert_eq!(
+                stage.injected_before.to_bits(),
+                (injected - stage.injected).to_bits()
+            );
+            for (((&s, &e), q), c) in stage
+                .entropy
+                .iter()
+                .zip(&stage.entropy_branch)
+                .zip(sim.primitives())
+                .zip(sim.geometry().cells())
+            {
+                let from_entropy = s / c.volume * q.density.powf(gamma - 1.);
+                if e {
+                    assert!((q.pressure - from_entropy).abs() <= 1e-12 * from_entropy);
+                } else {
+                    assert!(q.pressure >= from_entropy * (1. - 1e-12));
+                }
+            }
+        }
+        assert!(entropy_cells > 0);
+        assert_eq!(sim.injected_energy(), injected);
+        let now = totals(sim.cells());
+        let scale = sim.conservation_scales();
+        for k in 0..4 {
+            assert!((now[k] - initial[k]).abs() <= 1e-12 * scale[k]);
+        }
+        assert!((now[4] - initial[4] - injected).abs() <= 1e-12 * scale[4]);
+        // The 4³ low-beta wave is barely resolved; its reset stays small.
+        assert!(injected > 0. && injected <= 1e-4 * scale[4]);
+    }
+
     #[test]
     fn quadratic_cell_average_faces_change_the_shared_flux_and_restart_exactly() {
         let domain = Domain3 {
@@ -2412,6 +2795,7 @@ mod tests {
                     &model,
                     &velocity,
                     sim.methods.induction,
+                    None,
                 )
                 .unwrap();
             let (increment, _) = epoch.screen.correction(&rate.defect, 0.5 * dt).unwrap();
